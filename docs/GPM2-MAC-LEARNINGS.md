@@ -61,10 +61,10 @@ Upstream reports 2,613 final functions versus 2,461 in Ghidra, but the raw total
 
 ## Highest-value reverse-engineering findings
 
-1. **BUG-022: engines 13/14 reuse engine 3's manufacturer.** In `FUN_00431410` the immediate bytes at file offsets `0x30992` and `0x30996` are `02`. Upstream identifies these as engine-manufacturer immediates for entries 12 and 13. The point hook starts before `c6 45 9e 0e` at VA `0x431597`. Byte claim confirmed locally; semantic interpretation still needs reconstruction.
-2. **BUG-024: `DEFAULTS.GCF` version 0 is misread.** `FUN_004adb60` treats version 0 differently from version 1 even though the bundled file has 30 entries, causing a 14-byte misalignment and footer-check failure. The point hook rewrites version 0 to 1 before `cmp eax,1` at VA `0x4ae353`. Bytes confirmed locally. This is directly relevant to `docs/FILE-LOADERS.md`.
-3. **BUG-023: fastest lap is not persisted correctly.** Upstream's partial analysis says the fastest-lap branch of `FUN_004972e0` compares a qualifying/pole-time field (`0x638818 + car*0xe`) but writes the race-best time from car offset `0x4f4`, suggesting copied pole-position logic. They deliberately did not hook it because they could not prove it in a live race. This is a good candidate for our controlled equivalence testing.
-4. **BUG-025/026: network chat/window defects.** Less important for single-player, but the window-manager analysis around `FUN_004f50e0` and VA `0x4f51c6` may help reconstruct owned secondary windows and view-state restoration.
+1. **BUG-022: engines 13/14 reuse engine 3's manufacturer.** In `FUN_00431410` the immediate bytes at file offsets `0x30992` and `0x30996` are `02`. Upstream identifies these as engine-manufacturer immediates for entries 12 and 13. Now byte-pinned locally: the engine manufacturer index `0x0069defd` reads through `0x006b60d0`, and `FUN_004bf630` performs the season-end upgrade deduplication.
+2. **BUG-024: `DEFAULTS.GCF` version 0 is misread.** `FUN_004adb60` treats version 0 differently from version 1 even though the bundled file has 30 entries, causing a 14-byte misalignment and footer-check failure. Now byte-pinned locally for both `FUN_004adb60` (reader) and `FUN_004ae600` (writer) and documented in `docs/FILE-LOADERS.md`.
+3. **BUG-023: fastest lap hypothesis refuted.** Upstream's partial analysis said the fastest-lap branch of `FUN_004972e0` compares a qualifying/pole-time field (`0x638818 + car*0xe`). Locally refuted and byte-pinned: `0x00638818` holds the current lap copied from `car+0x4e4/4e6/4e8`, not a qualifying time. See `docs/RACE-CAR-STATE.md`.
+4. **BUG-025/026: network chat/window defects.** BUG-026 is now byte-pinned locally: `FUN_004f50e0` calls `BringWindowToTop`, `SetActiveWindow` and `FUN_004f81f0` around VA `0x004f51b8`. Less important for single-player, but the window-manager analysis may help reconstruct owned secondary windows and view-state restoration.
 5. **Official patch-note evidence.** The upstream bug catalog records primary-source evidence that the electronic-problem retirement rule was removed in 1.02b, and that 1.02 fixed the repeated TOP CARS report, wet-setup-in-dry first race and network audio bugs. The catalog's evidence grading is well organized and can be mined alongside `docs/COMMUNITY-SOURCES.md`.
 6. **Single-player GDI text surface is small.** Upstream concludes that normal game screens use the game's own bitmap fonts (`FONT15/FONTGSM/FONTGLG/HANDFONT/THINFONT.EDY`) in the WinG framebuffer. `CreateFontA`, `DrawTextA`, `TextOutA` and related calls are mostly network chat/lobby/debug-window code. In single player, Windows fonts mainly affect `MessageBoxA` and the `EDITAMOUNT` dialog.
 7. **DirectPlay analysis.** `docs/plans/10` identifies `DPLAYX.dll` ordinals #1/#2, use of `IDirectPlay2A`, the vtable offsets actually called, session name `GPM_JOINER`, and a separate modem/serial path using ZMODEM at 19200 bps. This is useful primary analysis for a subsystem we have not started, but their own implementation was only loopback-tested.
@@ -154,10 +154,10 @@ These are modern-port ideas, not evidence for changing the faithful core.
 
 ## Recommended follow-up work here
 
-1. Add byte-evidence tests for the confirmed BUG-022, BUG-024 and BUG-026 hook bytes, then investigate the semantic claims.
-2. Investigate BUG-023 as a controlled race-result/fastest-lap equivalence scenario.
-3. Add relocation-seeded function/callback discovery to our inventory tooling and reconcile it with Ghidra, classifying thunks and dead scan candidates separately.
-4. Record MSVCRT20 semantics (rand, qsort ordering, formatting, x87 precision) as explicit equivalence requirements before M5 simulation work.
+1. ~~Add byte-evidence tests for the confirmed BUG-022, BUG-024 and BUG-026 hook bytes~~ — done; pinned in `tests/test_community_claims.py` (`test_gpm2_mac_bug_pins_and_fastest_lap_evidence`).
+2. ~~Investigate BUG-023~~ — done; the upstream `0x00638818` hypothesis was refuted (it holds the current lap, not a qualifying time) and the fastest-lap persistence path is byte-pinned and documented in `docs/RACE-CAR-STATE.md`.
+3. ~~Add relocation-seeded function/callback discovery~~ — done; `tools/pe_inventory.py` now implements `relocations()` and `discover_code_entries()` with thunk/callback/dead-candidate classification, pinned by `tests/test_pe_inventory.py`.
+4. ~~Record MSVCRT20 semantics~~ — done; rand/qsort/formatting/x87 equivalence requirements are recorded in `docs/BASELINE.md`.
 5. Use the upstream import census as a prioritization cross-check for M2/M4 platform reconstruction.
 6. Mine the upstream bug catalog when designing simulation tests, but only adopt claims after oracle verification.
 7. Keep the VFS, host/backend split, import telemetry and differential-testing designs as references for rungs 3-4 of the roadmap.

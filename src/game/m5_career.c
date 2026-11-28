@@ -1,0 +1,647 @@
+#include "m5_career.h"
+
+#include <string.h>
+
+static const uint32_t gpm2_sponsor_exposure_table[5] = { 750u, 500u, 350u, 175u, 0u };
+static const uint32_t gpm2_sponsor_zone_rate[5] = { 45u, 25u, 15u, 10u, 5u };
+static const uint32_t gpm2_sponsor_zone_tier[22] = {
+    0u, 0u, 1u, 1u, 0u, 1u, 1u, 4u, 4u, 4u, 4u,
+    4u, 4u, 3u, 3u, 3u, 3u, 3u, 3u, 2u, 1u, 1u
+};
+
+static int32_t gpm2_sponsor_category_index(int16_t category)
+{
+    int32_t index = category;
+    if (index < 0) {
+        index = 0;
+    }
+    if (index > 4) {
+        index = 4;
+    }
+    return index;
+}
+
+uint32_t gpm2_sponsor_zone_value(const gpm2_sponsor_negotiation_ctx_t *ctx, int32_t sponsor_index, int32_t zone)
+{
+    uint32_t base;
+    uint32_t relationship_percent;
+    uint32_t total;
+    uint32_t exposure;
+    int32_t category;
+
+    if (ctx == 0 || sponsor_index < 0 || sponsor_index >= 22 || zone < 0 || zone >= 22) {
+        return 0u;
+    }
+
+    category = gpm2_sponsor_category_index(ctx->category);
+    base = ((uint32_t)ctx->initial_budget * gpm2_sponsor_zone_rate[gpm2_sponsor_zone_tier[zone]]) / 100u;
+    if (ctx->remaining_budget < base) {
+        base = 0u;
+    }
+
+    exposure = gpm2_sponsor_exposure_table[category];
+    if (exposure == 0u) {
+        relationship_percent = 100u;
+    } else {
+        relationship_percent = ((uint32_t)ctx->relationship * 100u) / exposure;
+        if (relationship_percent >= 100u) {
+            relationship_percent = 100u;
+        }
+    }
+    if (ctx->game_mode == 3 && relationship_percent < 10u) {
+        relationship_percent = 10u;
+    }
+
+    total = (base * relationship_percent) / 100u;
+    total += (uint32_t)(sponsor_index / 10) * 1000u;
+    total = (total / 1000u) * 1000u;
+
+    if (ctx->remaining_budget < total) {
+        total = ctx->remaining_budget;
+    }
+    return total;
+}
+
+int32_t gpm2_sponsor_available(const gpm2_sponsor_negotiation_ctx_t *ctx, int32_t team, int32_t sponsor_index)
+{
+    int32_t same_count;
+    int32_t slot;
+    int32_t category;
+    uint32_t threshold;
+    int32_t position_limit;
+
+    if (ctx == 0 || sponsor_index < 0 || sponsor_index >= 22) {
+        return 0;
+    }
+
+    if (ctx->contracted_team < 14) {
+        if (ctx->contracted_team_status != 1 && ctx->contracted_team != team) {
+            return 0;
+        }
+    }
+
+    if (ctx->game_mode == 3) {
+        return 1;
+    }
+
+    same_count = 0;
+    for (slot = 0; slot < 22; ++slot) {
+        if (ctx->team_slots[slot] == (uint8_t)sponsor_index) {
+            ++same_count;
+        }
+    }
+    if (same_count >= 5) {
+        return 0;
+    }
+
+    category = gpm2_sponsor_category_index(ctx->category);
+    if (category != 4) {
+        position_limit = 14 - (4 - category) * 2;
+        if (!(position_limit > (int32_t)ctx->team_position)) {
+            return 0;
+        }
+    }
+
+    threshold = gpm2_sponsor_exposure_table[category];
+    if ((uint32_t)ctx->relationship <= threshold / 2u) {
+        return 0;
+    }
+
+    if (ctx->remaining_budget <= 1000u) {
+        return 0;
+    }
+    return gpm2_sponsor_zone_value(ctx, sponsor_index, 7) != 0u;
+}
+
+gpm2_sponsor_offer_term_t gpm2_make_sponsor_offer_term(const gpm2_sponsor_negotiation_ctx_t *ctx, uint32_t zone_value)
+{
+    gpm2_sponsor_offer_term_t term;
+    int32_t percent;
+    int32_t length;
+    int32_t category;
+    uint32_t exposure;
+
+    term.length = 0;
+    term.total = 0;
+    term.valid = 0;
+    if (ctx == 0) {
+        return term;
+    }
+
+    category = gpm2_sponsor_category_index(ctx->category);
+    exposure = gpm2_sponsor_exposure_table[category];
+    if (exposure == 0u) {
+        return term;
+    }
+
+    percent = (int32_t)(((uint32_t)ctx->relationship * 16u) / exposure);
+    if (percent < 4) {
+        percent = 4;
+    } else if (percent > 16) {
+        percent = 16;
+    }
+    percent = (percent >> 1) << 1;
+    length = 20 - percent;
+
+    term.length = (uint8_t)length;
+    term.total = (zone_value * (uint32_t)length) >> 4;
+    term.valid = (term.total >> 4) > 1000u;
+    return term;
+}
+
+int32_t gpm2_evaluate_sponsor_offer(const gpm2_sponsor_negotiation_ctx_t *ctx, int32_t team, int32_t sponsor_index, int32_t zone, int32_t money, int32_t races, uint8_t *attempt_count)
+{
+    uint32_t zone_value;
+    int32_t per_race;
+
+    if (attempt_count != 0) {
+        *attempt_count = (uint8_t)(*attempt_count + 1u);
+    }
+    if (ctx == 0 || races == 0) {
+        return 0;
+    }
+
+    zone_value = gpm2_sponsor_zone_value(ctx, sponsor_index, zone);
+    if (!gpm2_sponsor_available(ctx, team, sponsor_index)) {
+        return 0;
+    }
+
+    per_race = money / races;
+    return per_race <= (int32_t)(zone_value >> 4);
+}
+
+int32_t gpm2_evaluate_driver_offer(const gpm2_driver_offer_ctx_t *ctx, uint8_t *attempts) {
+    int32_t base_pct;
+    int32_t pre_nat_pct;
+    int32_t diff;
+    if (ctx->avail_ok == 0 || ctx->max_length == 0 || ctx->length > ctx->max_length) {
+        return 0x4b;
+    }
+    if (*attempts >= 5u) {
+        if (ctx->current_team == ctx->offer_team && ctx->current_remaining == 0u) {
+            return 0x47;
+        }
+        return -1;
+    }
+    *attempts = (uint8_t)(*attempts + 1u);
+    if (ctx->pay_flag != 0u) {
+        return (ctx->backing * 11) / 10 < ctx->offered_salary ? 0x12 : 0;
+    }
+    if (ctx->length >= 0x31) {
+        return 0x10;
+    }
+    if (ctx->current_team == ctx->offer_team) {
+        if (ctx->current_salary < ctx->offered_salary) {
+            int32_t drop = (int32_t)ctx->curr_pos - (int32_t)ctx->prev_pos + 1;
+            if (drop < 1 || ((drop * 5 + 100) * ctx->current_salary) / 100 <= ctx->offered_salary) {
+                if (ctx->length < (int32_t)ctx->current_remaining) {
+                    return 0xd;
+                }
+                if ((int32_t)ctx->current_remaining < ctx->length &&
+                    ctx->offered_salary < ctx->current_salary + (ctx->current_salary * 5) / 100 +
+                        ((ctx->length >> 4) * ctx->current_salary * 5) / 100) {
+                    return 9;
+                }
+                if (ctx->param5 < ctx->min_salary) {
+                    return 6;
+                }
+                if (ctx->param6 < ctx->min_bonus) {
+                    return 6;
+                }
+                return 0;
+            }
+            return 2;
+        }
+        if (ctx->offered_salary < ctx->current_salary) {
+            if (ctx->current_salary <= (ctx->offered_salary * 100) / 0x5a) {
+                return 9;
+            }
+            if (ctx->current_salary <= (ctx->offered_salary * 100) / 0x4b) {
+                return 10;
+            }
+            if (ctx->morale < 2u) {
+                return 0xb;
+            }
+            return 1;
+        }
+        return 0xe;
+    }
+    if (ctx->offered_salary < (((5 - (int32_t)ctx->character) * -5 + 0x78) * ctx->current_salary) / 100) {
+        return 1;
+    }
+    if (ctx->offered_salary < (((5 - (int32_t)ctx->ambition) * -2 + 0x6e) * ctx->current_salary) / 100) {
+        return 1;
+    }
+    if (ctx->length < 0x10 && ctx->min_length > 0x10u) {
+        return 5;
+    }
+    switch (ctx->morale) {
+    case 0:
+        base_pct = 0x32;
+        break;
+    case 1:
+        base_pct = 100;
+        break;
+    case 2:
+        base_pct = 0x69;
+        break;
+    case 3:
+        base_pct = 0x6e;
+        break;
+    case 4:
+        base_pct = 0x7d;
+        break;
+    default:
+        base_pct = 0;
+        break;
+    }
+    if (ctx->seat == 2u) {
+        base_pct -= 5;
+    }
+    if (ctx->curr_pos < ctx->offer_pos) {
+        diff = (int32_t)ctx->offer_pos - (int32_t)ctx->curr_pos;
+        base_pct += diff * 10;
+        if (7 - (int32_t)ctx->ambition <= diff) {
+            return 0x11;
+        }
+    }
+    pre_nat_pct = base_pct < 1 ? 0 : base_pct;
+    if (ctx->offer_team_nat == ctx->nationality) {
+        base_pct -= 5;
+    }
+    if (ctx->offer_engine_mfr == ctx->nationality) {
+        base_pct -= 5;
+    }
+    if (base_pct < 1) {
+        base_pct = 0;
+    }
+    if (ctx->offered_salary < (ctx->current_salary * base_pct) / 100 && ctx->morale > 2u) {
+        return 9;
+    }
+    if (ctx->offered_salary < (ctx->current_salary * pre_nat_pct) / 100) {
+        return 3;
+    }
+    if (ctx->morale < 3u || ctx->length > 0xf) {
+        if (ctx->curr_pos < 3u && ctx->param5 < ctx->min_salary && ctx->param6 < ctx->min_bonus) {
+            return 6;
+        }
+        if (ctx->current_team < 0xdu && (ctx->curr_team_status == 1u || ctx->curr_team_status == 0u) &&
+            ctx->seat < 2u && ctx->seat_role == 2) {
+            return 7;
+        }
+        if (ctx->seat_role == 1 && ctx->seat == 0u && ctx->curr_pos < ctx->offer_pos) {
+            return 8;
+        }
+        if (ctx->offer_rejections < 6u) {
+            return 0;
+        }
+        return 0xf;
+    }
+    if (ctx->curr_pos < ctx->offer_pos && ctx->length < 0x1f) {
+        return 0xd;
+    }
+    return 0xc;
+}
+
+/* FUN_00423180 (VA 0x00423180): staff contract offer evaluation.
+ * Self-contained arithmetic reconstruction; per-team bytes and finance
+ * globals are passed in through the context. Return codes match the
+ * original: 0 accept, 1 counter-offer, 2..0xe rejection reasons,
+ * 0x47/-1 the negotiation-exhausted special cases. */
+int32_t gpm2_evaluate_staff_offer(const gpm2_staff_offer_ctx_t *ctx, uint8_t *attempts) {
+    int32_t percent;
+    int32_t diff;
+    int32_t counter;
+    if (*attempts >= 3u) {
+        if (ctx->offer_team == ctx->current_team && ctx->flag8 == 0) {
+            return 0x47;
+        }
+        return -1;
+    }
+    *attempts = (uint8_t)(*attempts + 1u);
+    if (ctx->length > 5) {
+        return 0xe;
+    }
+    if (ctx->offer_team == ctx->current_team) {
+        /* Renegotiation with an already-employed staff member. */
+        int32_t threshold;
+        int32_t drop;
+        if (ctx->current_salary >= ctx->offered_salary) {
+            return 7;
+        }
+        threshold = ctx->fin_b0 >> 2;
+        threshold = (ctx->quality_a_staff >> 2) * threshold;
+        /* original: round-toward-zero signed division by 32 via and/add/sar */
+        threshold = threshold / 32;
+        threshold += ctx->fin_a8;
+        if (ctx->offered_salary < threshold) {
+            return 7;
+        }
+        drop = ctx->quality_a_staff - ctx->quality_b_staff + 1;
+        if (drop > 0) {
+            counter = ((drop * 5 + 100) * ctx->current_salary) / 100;
+            if (counter > ctx->offered_salary) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    if (ctx->current_salary > ctx->offered_salary) {
+        /* Lowball poaching attempt. */
+        if ((ctx->offered_salary * 100) / 0x5a >= ctx->current_salary) {
+            return 7;
+        }
+        if ((ctx->offered_salary * 100) / 0x4b >= ctx->current_salary) {
+            return 8;
+        }
+        if (ctx->rounds < 2) {
+            return 9;
+        }
+        return 1;
+    }
+    if (ctx->offer_team == ctx->current_team) {
+        /* unreachable in practice (the branch above returns first) but present
+         * in the original control flow */
+        if (ctx->length < 1) {
+            return 0xa;
+        }
+        if (ctx->param6 < ctx->min_param1 || ctx->param7 < ctx->min_param2) {
+            return 5;
+        }
+    }
+    if (ctx->length < 1) {
+        return 2;
+    }
+    switch (ctx->rounds) {
+    case 0:
+        percent = 0x32;
+        break;
+    case 1:
+        percent = 0x64;
+        break;
+    case 2:
+        percent = 0x66;
+        break;
+    case 3:
+        percent = 0x69;
+        break;
+    case 4:
+        percent = 0x6e;
+        break;
+    default:
+        /* original reads an uninitialized stack slot here; documented unknown */
+        percent = 0;
+        break;
+    }
+    if (ctx->offer_team == 0xd) {
+        percent = ctx->personality * 20 + 20;
+    }
+    diff = ctx->quality_a_staff - ctx->quality_a_offer;
+    percent += diff * 10;
+    if (percent <= 1) {
+        percent = 1;
+    }
+    counter = (ctx->current_salary * percent) / 100;
+    if (counter >= ctx->offered_salary) {
+        if (ctx->rounds >= 2) {
+            return 8;
+        }
+        if (ctx->rounds > 1) {
+            /* dead code in the original (rounds < 2 implies rounds <= 1);
+             * it compared FUN_0041de80(staff_type, current_team) against
+             * FUN_0041de80(staff_type, offer_team) and returned 6 when the
+             * current team quality was not lower */
+            return 6;
+        }
+    }
+    diff = ctx->quality_a_offer - ctx->quality_a_staff;
+    if (diff > 5) {
+        return 4;
+    }
+    if (ctx->rounds > 2) {
+        int32_t min_length = 2;
+        if (ctx->quality_a_staff < ctx->quality_a_offer) {
+            min_length = 3;
+        }
+        if (ctx->length < min_length) {
+            return 3;
+        }
+    }
+    if (ctx->quality_a_staff < 3) {
+        if (ctx->staff_type == 7) {
+            if (ctx->param6 <= 9) {
+                uint32_t scaled = ((uint32_t)ctx->team_invested * (uint32_t)ctx->param6) / 100u;
+                if (scaled < (uint32_t)((ctx->fin_b8 * 75) / 100)) {
+                    return 5;
+                }
+            }
+        } else {
+            if ((ctx->fin_b8 * 75) / 100 > ctx->param6) {
+                return 5;
+            }
+            if ((ctx->fin_d0 * 75) / 100 > ctx->param7) {
+                return 5;
+            }
+        }
+    }
+    if (ctx->staff_type != 7) {
+        if (ctx->param6 < ctx->min_param1 || ctx->param7 < ctx->min_param2) {
+            return 5;
+        }
+    }
+    if (ctx->player_team_byte2 > 5) {
+        return 0xc;
+    }
+    if (ctx->age >= 0x41) {
+        return 0xd;
+    }
+    return 0;
+}
+
+static int32_t gpm2_rand_below(gpm2_rng_t *rng, int32_t n) {
+    return (gpm2_msvc_rand(rng) * n) / 0x7fff;
+}
+
+int32_t gpm2_season_end_driver_step(gpm2_driver_t *d, gpm2_driver_t *seat1_teammate, gpm2_rng_t *rng) {
+    if (gpm2_rand_below(rng, 4) == 0 && d->attr[GPM2_ATTR_STAMINA] < 4) {
+        d->attr[GPM2_ATTR_STAMINA] = (int8_t)(d->attr[GPM2_ATTR_STAMINA] + 1);
+    }
+    if (d->season_points != 0u && d->attr[GPM2_ATTR_QUICKNESS] < 4) {
+        d->attr[GPM2_ATTR_QUICKNESS] = (int8_t)(d->attr[GPM2_ATTR_QUICKNESS] + 1);
+    }
+    if (d->seat == 0u && seat1_teammate != NULL) {
+        if (seat1_teammate->attr[GPM2_ATTR_QUICKNESS] < d->attr[GPM2_ATTR_QUICKNESS] &&
+            seat1_teammate->attr[GPM2_ATTR_QUICKNESS] < 4) {
+            seat1_teammate->attr[GPM2_ATTR_QUICKNESS] =
+                (int8_t)(seat1_teammate->attr[GPM2_ATTR_QUICKNESS] + 1);
+        }
+    }
+    if (d->season_races > 0xcu) {
+        if (d->attr[GPM2_ATTR_EXPERIENCE] < 4) {
+            d->attr[GPM2_ATTR_EXPERIENCE] = (int8_t)(d->attr[GPM2_ATTR_EXPERIENCE] + 1);
+        } else {
+            int32_t tries = 0;
+            int32_t done = 0;
+            do {
+                int32_t idx = gpm2_rand_below(rng, 0xc);
+                if (d->attr[idx] < 4) {
+                    d->attr[idx] = (int8_t)(d->attr[idx] + 1);
+                    done = 1;
+                } else {
+                    tries += 1;
+                    if (tries > 0x13) {
+                        done = 1;
+                    }
+                }
+            } while (done == 0);
+        }
+    }
+    if ((int32_t)d->attr[GPM2_ATTR_QUICKNESS] * 2 + 0x1e < (int32_t)d->age) {
+        int32_t retired = 0;
+        if (d->attr[GPM2_ATTR_QUICKNESS] < 1) {
+            retired = 1;
+        } else {
+            d->attr[GPM2_ATTR_QUICKNESS] = (int8_t)(d->attr[GPM2_ATTR_QUICKNESS] - 1);
+        }
+        if (d->attr[GPM2_ATTR_RELIABILITY] > 0) {
+            d->attr[GPM2_ATTR_RELIABILITY] = (int8_t)(d->attr[GPM2_ATTR_RELIABILITY] - 1);
+        }
+        if (d->attr[GPM2_ATTR_WET_WEATHER] > 0) {
+            d->attr[GPM2_ATTR_WET_WEATHER] = (int8_t)(d->attr[GPM2_ATTR_WET_WEATHER] - 1);
+        }
+        if (d->attr[GPM2_ATTR_LUCK] > 0) {
+            d->attr[GPM2_ATTR_LUCK] = (int8_t)(d->attr[GPM2_ATTR_LUCK] - 1);
+        }
+        if (d->attr[GPM2_ATTR_STAMINA] > 0) {
+            d->attr[GPM2_ATTR_STAMINA] = (int8_t)(d->attr[GPM2_ATTR_STAMINA] - 1);
+        }
+        d->field60 = d->field38;
+        d->field37 = 0;
+        d->field38 = 0;
+        d->field62 = d->season_points;
+        d->season_points = 0;
+        d->age = (uint8_t)(d->age + 1u);
+        d->field53 = 0;
+        return retired;
+    }
+    d->field60 = d->field38;
+    d->field37 = 0;
+    d->field38 = 0;
+    d->field62 = d->season_points;
+    d->season_points = 0;
+    d->age = (uint8_t)(d->age + 1u);
+    d->field53 = 0;
+    return 0;
+}
+
+void gpm2_season_end_team_status_check(uint8_t *status, uint32_t balance, uint8_t season, uint8_t special_flag) {
+    if (*status == 1u && (balance == 0u || season == 0xau || (season == 2u && special_flag != 0u))) {
+        *status = 5u;
+    }
+}
+
+void gpm2_season_end_leadership_mentoring(int8_t leader_attr, gpm2_driver_t *seat1, gpm2_driver_t *seat2, gpm2_rng_t *rng) {
+    gpm2_driver_t *seats[2];
+    int32_t s;
+    int32_t i;
+    seats[0] = seat1;
+    seats[1] = seat2;
+    for (s = 0; s < 2; s++) {
+        if (seats[s] != NULL) {
+            for (i = 0; i < (int32_t)leader_attr; i++) {
+                int32_t idx = gpm2_rand_below(rng, 0xc);
+                if (seats[s]->attr[idx] < 4) {
+                    seats[s]->attr[idx] = (int8_t)(seats[s]->attr[idx] + 1);
+                }
+            }
+        }
+    }
+}
+
+void gpm2_calendar_reset(gpm2_calendar_queue_t *q) {
+    memset(q->records, 0, sizeof(q->records));
+    q->final_count = 0;
+    q->cursor = 0;
+    q->build_count = 0;
+}
+
+void gpm2_calendar_append(gpm2_calendar_queue_t *q, uint8_t team_status, const gpm2_calendar_record_t *rec) {
+    if (team_status == 1u) {
+        gpm2_calendar_append_raw(q, rec);
+    }
+}
+
+void gpm2_calendar_append_raw(gpm2_calendar_queue_t *q, const gpm2_calendar_record_t *rec) {
+    if (q->build_count < 80u) {
+        q->records[q->build_count] = *rec;
+    }
+    q->build_count += 1u;
+}
+
+void gpm2_calendar_finalize(gpm2_calendar_queue_t *q) {
+    q->final_count = (uint8_t)q->build_count;
+    q->build_count = 0;
+    q->cursor = 0xffu;
+}
+
+void gpm2_post_race_team_economy_step(gpm2_team_economy_t *econ, int32_t team_index) {
+    int32_t s;
+    int32_t premium;
+    int32_t seat_premiums[3];
+    int32_t sponsor_income = 0;
+    if (team_index < 13) {
+        memset(econ->fin.current_race_ledger, 0, sizeof(econ->fin.current_race_ledger));
+    }
+    premium = gpm2_calc_insurance_premiums(econ->seat_salary, econ->seat_exp, econ->seat_policy,
+                                         econ->seat_present, seat_premiums);
+    econ->insurance_premium = premium;
+    gpm2_finance_transaction(&econ->fin, 26, premium);
+    if (econ->prev_pos < 5u && econ->penalty_countdown == 0u) {
+        gpm2_finance_transaction(&econ->fin, 8, (5 - (int32_t)econ->prev_pos) * 25000);
+    }
+    for (s = 0; s < 30; s++) {
+        if (econ->sponsors[s].active != 0u && econ->sponsors[s].races != 0u) {
+            int32_t per_race = econ->sponsors[s].total / (int32_t)econ->sponsors[s].races;
+            gpm2_balance_adjust(&econ->fin.bank_balance, per_race);
+            gpm2_ledger_update(&econ->fin, econ->sponsors[s].kind, per_race);
+            sponsor_income += per_race;
+        }
+    }
+    if (sponsor_income != 0) {
+        gpm2_finance_transaction(&econ->fin, 10,
+                                 (econ->commercial_commission_pct * sponsor_income) / 100);
+    }
+    for (s = 0; s < 20; s++) {
+        if (econ->merchandising[s].kind == 0u && econ->merchandising[s].amount != 0) {
+            gpm2_finance_transaction(&econ->fin, 5, econ->merchandising[s].amount);
+        } else if (econ->merchandising[s].kind == 0x1au) {
+            gpm2_finance_transaction(&econ->fin, 29, econ->merchandising[s].amount);
+        }
+    }
+    gpm2_supplier_contract_step(&econ->suppliers, econ->status, econ->team_quality,
+                                econ->engine_fuel_supplier, econ->fuel_users, econ->tyre_users,
+                                econ->parts_users);
+    gpm2_finance_transaction(&econ->fin, 19, econ->parts_cost);
+    gpm2_finance_transaction(&econ->fin, 17, econ->fuel_cost);
+    gpm2_finance_transaction(&econ->fin, 23, econ->security_cost);
+    gpm2_finance_transaction(&econ->fin, 18, econ->tyres_cost);
+    gpm2_finance_transaction(&econ->fin, 11, econ->design_payroll / (int32_t)econ->races_in_season);
+    gpm2_finance_transaction(&econ->fin, 12, econ->eng_payroll / (int32_t)econ->races_in_season);
+    gpm2_finance_transaction(&econ->fin, 13, econ->mech_payroll / (int32_t)econ->races_in_season);
+    gpm2_finance_transaction(&econ->fin, 10, econ->comm_payroll / (int32_t)econ->races_in_season);
+    gpm2_finance_transaction(&econ->fin, 14, econ->drivers_payroll / (int32_t)econ->races_in_season);
+    gpm2_finance_transaction(&econ->fin, 20, (int32_t)econ->transport_cost);
+    if (econ->prev_pos < 0xau || econ->current_points != 0u) {
+        gpm2_finance_transaction(&econ->fin, 9, (int32_t)(econ->transport_cost / 10u));
+    }
+    gpm2_post_race_loan_step(&econ->fin, &econ->loan);
+    gpm2_post_race_overheads(&econ->fin, econ->total_dept_staff, econ->has_test_driver,
+                             econ->facility_status);
+    if (econ->status == 0u) {
+        econ->fin.bank_balance = econ->saved_prev_balance;
+    }
+    econ->saved_prev_balance = econ->fin.bank_balance;
+    if (econ->is_final_race != 0) {
+        econ->eos_balance = econ->fin.bank_balance;
+    }
+}

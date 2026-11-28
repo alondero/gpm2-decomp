@@ -6,6 +6,8 @@ EXE = ROOT / "GPM2" / "GPM2.EXE"
 IMAGE_BASE = 0x400000
 TEXT_RVA = 0x1000
 TEXT_RAW_OFFSET = 0x400
+DATA_RVA = 0x315000
+DATA_RAW_OFFSET = 0x13D200
 
 
 def text_file_offset(va):
@@ -14,6 +16,10 @@ def text_file_offset(va):
 
 def text_va(file_offset):
     return IMAGE_BASE + (file_offset - TEXT_RAW_OFFSET) + TEXT_RVA
+
+
+def data_file_offset(va):
+    return (va - IMAGE_BASE) - DATA_RVA + DATA_RAW_OFFSET
 
 
 class CommunityClaimEvidenceTests(unittest.TestCase):
@@ -1107,6 +1113,1045 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004C452D, bytes.fromhex("e8 5e 8a 02 00"))
         self.assert_bytes_at_va(0x004ED014, bytes.fromhex("68 80 d0 4e 00"))
 
+    def test_finance_ledger_control_types_and_clear_callers(self):
+        self.assert_bytes_at_va(
+            0x004752C6,
+            bytes.fromhex("83 7d 0c 02 0f 8f 6d 00 00 00 83 7d 0c 01 0f 85 2f 00 00 00"),
+        )
+        self.assert_bytes_at_va(0x004752FB, bytes.fromhex("05 6a 0a 00 00 50 e8 e8 48 0c 00 83 c4 0c"))
+        self.assert_bytes_at_va(0x0047532A, bytes.fromhex("05 ea 09 00 00 50 e8 b9 48 0c 00 83 c4 0c"))
+        target = 0x004752C0
+        hits = []
+        text_end = TEXT_RAW_OFFSET + 0x13CB4A
+        for offset in range(TEXT_RAW_OFFSET, text_end - 5):
+            if self.data[offset] != 0xE8:
+                continue
+            source = text_va(offset)
+            relative = int.from_bytes(self.data[offset + 1:offset + 5], "little", signed=True)
+            if (source + 5 + relative) & 0xFFFFFFFF == target:
+                hits.append(source)
+        self.assertEqual(
+            hits,
+            [0x004306D7, 0x004753A2, 0x00477428, 0x004B8310, 0x004B8D19, 0x004B8D34, 0x004C44F4],
+        )
+        self.assertEqual(self.data.count(bytes.fromhex("c0 52 47 00")), 0)
+        text = self.data[TEXT_RAW_OFFSET:text_end]
+        self.assertEqual(text.count(bytes.fromhex("96 f5 69 00")), 0)
+        self.assertEqual(text.count(bytes.fromhex("16 f6 69 00")), 0)
+        self.assert_bytes_at_va(0x0042E7E1, bytes.fromhex("83 bd 88 fd ff ff 0d 0f 8d 5d 18 00 00"))
+        self.assert_bytes_at_va(0x0042F5F2, bytes.fromhex("05 ea 09 00 00 50 e8 f1 a5 10 00 83 c4 0c"))
+        self.assert_bytes_at_va(0x0042F624, bytes.fromhex("05 6a 0a 00 00 50 e8 bf a5 10 00 83 c4 0c"))
+        self.assert_bytes_at_va(0x00430617, bytes.fromhex("83 bd 88 fd ff ff 0d 0f 8d de 00 00 00"))
+        self.assert_bytes_at_va(
+            0x004306CC,
+            bytes.fromhex("6a 00 6a 01 8b 85 88 fd ff ff 50 e8 e4 4b 04 00 83 c4 0c"),
+        )
+        self.assert_bytes_at_va(
+            0x004B82FE,
+            bytes.fromhex("83 7d c8 0d 0f 8d 43 00 00 00 6a 00 6a 02 8b 45 c8 50 e8 ab cf fb ff 83 c4 0c"),
+        )
+        self.assert_bytes_at_va(
+            0x004BB8E3,
+            bytes.fromhex(
+                "83 7d c8 0d 0f 8d 19 00 00 00 6a ff 6a 00 6a 01 8b 45 c8 50 6a 21 "
+                "e8 42 83 00 00 83 c4 14 e9 da ff ff ff 6a ff 6a 64 6a 01 6a 00 "
+                "6a 21 e8 2b 83 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004C44C6,
+            bytes.fromhex(
+                "83 b8 84 a1 5c 00 64 0f 85 3a 00 00 00 c7 45 f4 00 00 00 00 "
+                "e9 03 00 00 00 ff 45 f4 83 7d f4 0d 0f 8d 15 00 00 00 6a 00 "
+                "6a 01 8b 45 f4 50 e8 c7 0d fb ff 83 c4 0c e9 de"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004C450D,
+            bytes.fromhex("83 7d f0 00 0f 84 0c 00 00 00 c7 45 fc 01 00 00 00 e9 05 00 00 00 e8 38 c3 fa ff"),
+        )
+        self.assert_bytes_at_va(
+            0x004AF71F,
+            bytes.fromhex("68 90 ca 00 00 68 30 eb 69 00 8b 45 08 50 ff 15 20 06 72 00"),
+        )
+
+    def test_finance_ledger_ordering_quirks_and_direct_accesses(self):
+        self.assert_bytes_at_va(0x004B8CD4, bytes.fromhex("e8 77 ed f4 ff"))
+        self.assert_bytes_at_va(0x004B8D0F, bytes.fromhex("6a 04 0f bf 05 e0 c7 6d 00 50 e8 a2 c5 fb ff 83 c4 0c"))
+        self.assert_bytes_at_va(0x004B8D2A, bytes.fromhex("6a 03 0f bf 05 e0 c7 6d 00 50 e8 87 c5 fb ff 83 c4 0c"))
+        self.assert_bytes_at_va(0x0047741E, bytes.fromhex("6a 16 0f bf 05 e0 c7 6d 00 50 e8 93 de ff ff 83 c4 0c"))
+        self.assert_bytes_at_va(0x004774D1, bytes.fromhex("e8 7a 05 f9 ff"))
+        self.assert_bytes_at_va(0x004C6E69, bytes.fromhex("83 3c 85 3a f5 69 00 00"))
+        self.assert_bytes_at_va(0x004B2188, bytes.fromhex("8b 04 85 56 f5 69 00"))
+        self.assert_bytes_at_va(0x004B21A9, bytes.fromhex("8b 04 85 d6 f5 69 00"))
+        self.assert_bytes_at_va(0x004B22D5, bytes.fromhex("89 04 8d 56 f5 69 00"))
+        self.assert_bytes_at_va(0x004B22F7, bytes.fromhex("89 04 8d d6 f5 69 00"))
+
+    def test_security_adviser_breach_roll_and_season_end_espionage_bytes(self):
+        self.assert_bytes_at_va(
+            0x004BAD45,
+            bytes.fromhex(
+                "8a 04 85 50 eb 69 00 25 ff 00 00 00 c1 f8 01 83 c0 02 89 45 d0 "
+                "e8 59 ee 07 00 0f af 45 d0 b9 ff 7f 00 00 99 f7 f9 85 c0 0f 85 6b 00 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004BADC8,
+            bytes.fromhex("8b 45 e4 50 0f bf 05 e0 c7 6d 00 50 6a 2c e8 d5 ab 02 00 83 c4 0c"),
+        )
+        self.assert_bytes_at_va(
+            0x004BF12B,
+            bytes.fromhex(
+                "8a 1c 85 50 eb 69 00 43 e8 80 aa 07 00 0f af d8 b9 ff 7f 00 00 "
+                "8b c3 99 f7 f9 85 c0 0f 8e 14 00 00 00 8b 45 98 50 8b 45 e8 50 "
+                "8b 45 9c 50 e8 22 59 fa ff 83 c4 0c"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F2D99,
+            bytes.fromhex("83 7d 10 01 0f 8d 05 00 00 00 e9 75 00 00 00 83 7d 10 10 0f 8e 61 00 00 00"),
+        )
+        self.assert_bytes_at_va(
+            0x004F2D39,
+            bytes.fromhex(
+                "8b 45 0c 83 e8 08 99 83 e2 03 03 c2 c1 f8 02 03 c0 89 45 f8 "
+                "8b 45 08 c1 e0 02 8b 84 c0 50 fa 6d 00 89 45 fc 68 fa 00 00 00 "
+                "8b 45 f8 50 8b 45 fc 50 e8 f1 ef ff ff 83 c4 0c"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F1DC6,
+            bytes.fromhex("83 7d 0c 00 0f 8c 1c 00 00 00 8b 45 10 50 8b 45 0c 50 8b 45 08 50 e8 1f ff ff ff"),
+        )
+        self.assert_bytes_at_va(
+            0x004F1D06,
+            bytes.fromhex("8b 45 0c 83 c0 64 0f af 45 08 89 45 08 b9 64 00 00 00 8b 45 08 2b d2 f7 f1 89 45 08"),
+        )
+        self.assert_bytes_at_va(
+            0x004F1D66,
+            bytes.fromhex("b8 64 00 00 00 2b 45 0c 0f af 45 08 89 45 08 b9 64 00 00 00 8b 45 08 2b d2 f7 f1 89"),
+        )
+
+    def test_gpm2_mac_bug_pins_and_fastest_lap_evidence(self):
+        self.assertEqual(self.data[0x30992], 0x02)
+        self.assertEqual(text_va(0x30992), 0x00431592)
+        self.assertEqual(self.data[0x30996], 0x02)
+        self.assertEqual(text_va(0x30996), 0x00431596)
+        self.assert_bytes_at_va(
+            0x0043158F,
+            bytes.fromhex("c6 45 9c 02 c6 45 9d 02 c6 45 9e 0e c6 45 9f 0f"),
+        )
+        self.assert_bytes_at_va(
+            0x00431632,
+            bytes.fromhex("8b 45 8c 8a 44 05 90 8b 4d 8c c1 e1 05 88 81 fd de 69 00"),
+        )
+        self.assert_bytes_at_va(
+            0x004AE345,
+            bytes.fromhex(
+                "c7 85 f4 fe ff ff 10 00 00 00 0f bf 45 fc 83 f8 01 0f 85 0a 00 00 00 "
+                "c7 85 f4 fe ff ff 1e 00 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(0x004AE647, bytes.fromhex("66 c7 45 fc 03 00"))
+        self.assert_bytes_at_va(0x004AEEEE, bytes.fromhex("83 f8 10 0f 8d 34 00 00 00"))
+        self.assert_bytes_at_va(
+            0x004F51B8,
+            bytes.fromhex("8b 84 80 cc ab 58 00 50 ff 15 cc 07 72 00 8b 45 08 50 e8 21 30 00 00 83 c4 04"),
+        )
+        self.assert_bytes_at_va(0x0049845C, bytes.fromhex("89 04 4d 18 88 63 00 8b 45 08"))
+        self.assert_bytes_at_va(
+            0x00499399,
+            bytes.fromhex("0f bf 04 45 18 88 63 00 50 6a 00 e8 87 9e 02 00 83 c4 20 85 c0"),
+        )
+        self.assert_bytes_at_va(
+            0x004996D2,
+            bytes.fromhex("66 8b 84 08 f4 04 00 00 66 a3 58 c4 6a 00"),
+        )
+        self.assert_bytes_at_va(
+            0x00499770,
+            bytes.fromhex("66 8b 84 08 f4 04 00 00 66 a3 28 d1 66 00"),
+        )
+        self.assert_bytes_at_va(
+            0x0049980E,
+            bytes.fromhex(
+                "66 8b 84 08 f4 04 00 00 0f bf 0d 24 eb 69 00 0f bf 0c 4d 0e cf 69 00 "
+                "8b d1 8d 0c c9 8d 0c 8a 66 89 04 8d 08 66 6b 00"
+            ),
+        )
+
+    def test_post_race_economy_overheads_loans_and_prizes(self):
+        self.assert_bytes_at_va(
+            0x004B9A35,
+            bytes.fromhex(
+                "c7 45 fc 05 00 00 00 8b 45 e0 0f af 45 e0 0f af 45 fc 89 45 fc "
+                "8b 45 fc 50 6a 1b 0f bf 05 e0 c7 6d 00 50 e8 33 b9 fb ff"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004B9A9A,
+            bytes.fromhex(
+                "8a 84 81 5a eb 69 00 25 ff 00 00 00 89 45 d0 83 7d d0 00 0f 84 0d 00 00 00 "
+                "8b 45 d0 8b 04 85 b0 76 71 00 01 45 f8"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004B9AC5,
+            bytes.fromhex("8b 45 f8 01 45 fc 8b 45 fc 50 6a 1b 0f bf 05 e0 c7 6d 00 50 e8 b2 b8 fb ff"),
+        )
+        self.assert_bytes_at_va(
+            0x004BA89B,
+            bytes.fromhex(
+                "85 c0 0f 85 3c 00 00 00 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 "
+                "8d 04 80 8d 04 80 03 c1 8b 04 85 04 f5 69 00 0f bf 0d e0 c7 6d 00 "
+                "8b d1 8d 0c c9 8d 0c 8a 8d 0c 89 8d 0c 89 03 ca 89 04 8d ec f4 69 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004B8900,
+            bytes.fromhex(
+                "03 ca 8a 0c 8d a8 f2 69 00 81 e1 ff 00 00 00 2b c1 8b c8 c1 e0 05 "
+                "2b c1 8d 04 81 8d 04 80 8d 04 80 c1 e0 03 50 6a 08 0f bf 05 e0 c7 6d 00 "
+                "50 e8 5c ca fb ff"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004B9354,
+            bytes.fromhex("8a 04 85 a8 f2 69 00 25 ff 00 00 00 83 f8 0a"),
+        )
+        self.assert_bytes_at_va(
+            0x004B93AC,
+            bytes.fromhex("b9 0a 00 00 00 8b 04 85 12 f5 69 00 2b d2 f7 f1 50 6a 09 0f bf 05 e0 c7 6d 00 50 e8 c4 bf fb ff"),
+        )
+        self.assert_bytes_at_va(
+            0x004B95C0,
+            bytes.fromhex(
+                "8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 c7 04 85 00 f5 69 00 "
+                "00 00 00 00 e9 5f 00 00 00 0f bf"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004C63C3,
+            bytes.fromhex("8b 45 c0 0f bf 04 45 d0 37 6b 00 8d 04 80 8d 04 80 8d 04 80 8d 04 80 c1 e0 04 50 6a"),
+        )
+        self.assert_bytes_at_va(0x004C640B, bytes.fromhex("68 10 27 00 00 6a 08 33 c0 a0"))
+        self.assert_bytes_at_va(0x004C6E00, bytes.fromhex("68 88 13 00 00 6a 08 8b 45 a4"))
+        self.assert_bytes_at_va(
+            0x004C81D6,
+            bytes.fromhex("33 c9 8a 0d 0c cf 69 00 8b 80 24 db 6a 00 2b d2 f7 f1 50 6a 1e"),
+        )
+
+    def test_wave1_insurance_workforce_suppliers_and_tech_dev(self):
+        self.assert_bytes_at_va(
+            0x00475057,
+            bytes.fromhex("f6 84 81 20 ec 69 00 04 0f 84 c2 00 00 00 b8 1b 00 00 00 8b 4d f4 8b d1 c1"),
+        )
+        self.assert_bytes_at_va(
+            0x004750BA,
+            bytes.fromhex("81 7d f0 10 27 00 00 0f 8d 07 00 00 00 c7 45 f0 10 27 00 00"),
+        )
+        self.assert_bytes_at_va(
+            0x00475175,
+            bytes.fromhex("f6 84 81 20 ec 69 00 02 0f 84 c0 00 00 00 b8 07 00 00 00 8b 4d"),
+        )
+        self.assert_bytes_at_va(
+            0x004751D6,
+            bytes.fromhex("81 7d f0 88 13 00 00 0f 8d 07 00 00 00 c7 45 f0 88 13 00 00"),
+        )
+        self.assert_bytes_at_va(
+            0x00475296,
+            bytes.fromhex("05 09 3d 00 00 8b 4d 08 8b d1 8d 0c c9 8d 0c 8a 8d 0c 89 8d 0c 89 03 ca 89 04 8d 2c ec 69 00"),
+        )
+        self.assert_bytes_at_va(
+            0x004C1171,
+            bytes.fromhex("0f bf 04 85 cc ee 69 00 0f af 45 f8 b9 64 00 00 00 99 f7 f9"),
+        )
+        self.assert_bytes_at_va(
+            0x004C15B6,
+            bytes.fromhex("0f be 04 85 60 d1 6a 00 8d 04 80 8d 04 80 03 c0 89 45 fc"),
+        )
+        self.assert_bytes_at_va(
+            0x004C1292,
+            bytes.fromhex(
+                "8b 45 08 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 8a 04 85 5a eb 69 00 "
+                "25 ff 00 00 00 83 f8 02 0f 85 0d 00 00 00 8b 45"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004C1415,
+            bytes.fromhex(
+                "25 ff 00 00 00 83 f8 02 0f 85 0d 00 00 00 8b 45 f8 8d 04 40 89 45 f8 "
+                "c1 7d f8 01 8b 45 08 50 e8 b7 00 01 00 83 c4 04 85 c0 0f 84 21 00 00 00 "
+                "8b 45 f8 8b c8 8d 04 c0 8d 04 81 8d 04 40 2b c1 89 45 f8 b9 64 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004C1478,
+            bytes.fromhex("0f bf 04 85 b4 ee 69 00 0f af 45 f8 b9 64 00 00 00 99 f7 f9"),
+        )
+        self.assert_bytes_at_va(0x004CBDA9, bytes.fromhex("fe 0c 85 4b eb 69 00"))
+        self.assert_bytes_at_va(
+            0x004C1F2A,
+            bytes.fromhex("c7 45 dc 00 00 00 00 c7 85 2c ff ff ff 00 00 00 00 e9 06 00 00 00 ff 85"),
+        )
+        self.assert_bytes_at_va(
+            0x004C216B,
+            bytes.fromhex("ff 45 dc 83 7d dc 0a 0f 8e 05 00 00 00 e9 05 00 00 00 e9 90"),
+        )
+
+
+    def test_waves2_to_6_negotiation_race_wear_fuel_and_results_bytes(self):
+        self.assert_bytes_at_va(
+            0x00419E6B,
+            bytes.fromhex(
+                "c7 45 e8 32 00 00 00 e9 5d 00 00 00 c7 45 e8 64 00 00 00 e9 51 00 00 00 "
+                "c7 45 e8 69 00 00 00 e9 45 00 00 00 c7 45 e8 6e 00 00 00 e9 39 00 00 00 "
+                "c7 45 e8 7d 00 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x00487136,
+            bytes.fromhex(
+                "0f be 05 b6 d3 66 00 83 f8 02 0f 8d 10 00 00 00 0f be 05 ca 5f 64 00 "
+                "83 f8 02 0f 8c 0f 00 00 00 b8 06 00 00 00 e9 0f 00 00 00 e9 0a 00 00 00 "
+                "b8 09 00 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x00514662,
+            bytes.fromhex(
+                "83 45 f8 02 8b 45 08 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d a8 8b 63 00 "
+                "0f be 44 08 7f 8b 4d f8 3b c1 0f 8c 02 00 00 00 8b c1 85 c0 0f 8f 02 00 00 00 "
+                "33 c0 89 45 f8"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004952A7,
+            bytes.fromhex(
+                "81 7d f8 b8 0b 00 00 0f 8d 07 00 00 00 c7 45 f8 a0 0f 00 00 8b 45 f8 e9 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x0049C64B,
+            bytes.fromhex(
+                "23 00 00 00 e8 64 d5 09 00 8d 04 80 8d 04 80 03 c0 b9 ff 7f 00 00 99 f7 f9 "
+                "83 c0 14 8b 4d f4 66 89 01 e9"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x0049C672,
+            bytes.fromhex("8b 45 f4 66 c7 00 00 00 6a 04 8b 45 08 50 e8 5b 31 08 00 83 c4 08"),
+        )
+        self.assert_bytes_at_va(
+            0x004C643E,
+            bytes.fromhex(
+                "a0 a7 8b 63 00 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 66 8b 80 "
+                "5a db 6a 00 25 ff ff 00 00 0f bf 0d fa 37 6b 00 03 c1 33 c9 8a 0d a7 8b "
+                "63 00 8b d1 c1 e1 03 2b ca 8d 0c 89 8d"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004C6485,
+            bytes.fromhex(
+                "0f bf 05 24 eb 69 00 8b 4d ec 8b d1 c1 e1 03 2b ca 8d 0c 89 8d 0c 89 "
+                "2b c2 8a 84 08 6d db 6a 00 25 ff 00 00 00 0f bf 0d fa 37 6b 00 03 c1 "
+                "0f bf 0d 24 eb 69 00 8b 55 ec 8b da c1 e2 03 2b d3 8d 14 92 8d 14 92 "
+                "2b cb 88 84 11 6d db 6a 00"
+            ),
+        )
+
+
+    def test_wave7_driver_performance_supplier_and_timing_table_bytes(self):
+        # Driver performance: team-quality cube root adjustment, car-age penalty,
+        # the uninitialized minimum-local consume, final cap and excluded components.
+        self.assert_bytes_at_va(
+            0x00511343,
+            bytes.fromhex("c7 45 e8 00 00 00 00 83 7d f8 ff 0f 85 07 00 00 00 33 c0 e9 42 02 00 00"),
+        )
+        self.assert_bytes_at_va(
+            0x0051135B,
+            bytes.fromhex("8b 45 f8 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 0f be 80 2c db 6a 00 03 c0 01 45 e8"),
+        )
+        self.assert_bytes_at_va(
+            0x00511379,
+            bytes.fromhex("8b 45 f8 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 0f be 80 34 db 6a 00 01 45 e8"),
+        )
+        self.assert_bytes_at_va(
+            0x00511395,
+            bytes.fromhex("8b 45 f8 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 0f be 80 2f db 6a 00 83 e8 02 01 45 e8"),
+        )
+        self.assert_bytes_at_va(
+            0x005113B4,
+            bytes.fromhex("8b 45 f8 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 0f be 80 30 db 6a 00 99 2b c2 c1 f8 01 01 45 e8"),
+        )
+        self.assert_bytes_at_va(
+            0x005113D6,
+            bytes.fromhex("8b 45 f8 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 0f be 80 2d db 6a 00 99 2b c2 c1 f8 01 01 45 e8"),
+        )
+        self.assert_bytes_at_va(
+            0x005113F8,
+            bytes.fromhex("0f be 05 b6 d3 66 00 83 f8 02 0f 8c 1e 00 00 00 8b 45 f8 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80 2b c1 0f be 80 2e db 6a 00 03 c0 01 45 e8"),
+        )
+        self.assert_bytes_at_va(
+            0x00511426,
+            bytes.fromhex(
+                "b8 09 00 00 00 8b 4d e0 8b d1 8d 0c c9 8d 0c 8a 8d 0c 89 8d 0c 89 03 ca "
+                "8a 0c 8d a3 f2 69 00 81 e1 ff 00 00 00 2b c1 89 45 dc db 45 dc dd 55 f0 "
+                "dc 4d f0 dc 4d f0 dd 5d f0 8b 45 f4 50 8b 45 f0 50 e8 24 88 02 00 83 c4 08 "
+                "dd 55 f0 e8 c5 87 02 00 01 45 e8"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x0051148F,
+            bytes.fromhex(
+                "8a 44 08 26 25 ff 00 00 00 8d 04 c0 c1 e0 04 8b 4d e0 8d 0c 49 8d 0c c9 "
+                "c1 e1 04 0f bf 84 08 fa 47 6b 00 33 c9 8a 0d 1e db 6a 00 3b c1 0f 8d 04 "
+                "00 00 00 83 6d e8 32"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x00511523,
+            bytes.fromhex(
+                "8b 45 e4 8b 4d 08 8d 0c c9 c1 e1 04 8d 04 41 8b 4d e0 8d 0c 49 8d 0c c9 "
+                "c1 e1 04 0f bf 84 08 ae 47 6b 00 89 45 ec 8b 45 fc 39 45 ec 0f 8d 06 00 "
+                "00 00 8b 45 ec 89 45 fc e9 9a ff ff ff 83 7d fc 05 0f 8d 0c 00 00 00 c7 "
+                "45 e8 00 00 00 00 e9 0e 00 00 00 83 7d fc 28 0f 8d 04 00 00 00 83 6d e8 14"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x00511584,
+            bytes.fromhex("83 7d e8 37 0f 8e 07 00 00 00 c7 45 e8 32 00 00 00"),
+        )
+        self.assert_bytes_at_va(
+            0x005115B6,
+            bytes.fromhex(
+                "83 7d 10 09 0f 84 1e 00 00 00 83 7d 10 08 0f 84 14 00 00 00 83 7d 10 0a "
+                "0f 84 0a 00 00 00 83 7d 10 10 0f 85 0c 00 00 00 33 c0 e9 1e 00 00 00 e9 "
+                "19 00 00 00"
+            ),
+        )
+
+        # Supplier length gates and exact expected-price formulae. The two 8..48
+        # suppliers share the divide-by-eight-times-five discount; parts use the
+        # subtract-four/divide-four/times-two form; security uses subtract-eight.
+        self.assert_bytes_at_va(0x004F07E9, bytes.fromhex("83 7d 10 08 0f 8d 61 00 00 00"))
+        self.assert_bytes_at_va(0x004F0854, bytes.fromhex("83 7d 10 30 0f 8e 61 00 00 00"))
+        self.assert_bytes_at_va(0x004F08E9, bytes.fromhex("83 7d 10 08 0f 8d 61 00 00 00"))
+        self.assert_bytes_at_va(0x004F0954, bytes.fromhex("83 7d 10 30 0f 8e 61 00 00 00"))
+        self.assert_bytes_at_va(0x004F09E9, bytes.fromhex("83 7d 10 10 0f 8d 61 00 00 00"))
+        self.assert_bytes_at_va(0x004F0A54, bytes.fromhex("83 7d 10 30 0f 8e 61 00 00 00"))
+        self.assert_bytes_at_va(0x004F2D99, bytes.fromhex("83 7d 10 01 0f 8d 05 00 00 00 e9 75 00 00 00 83 7d 10 10"))
+        self.assert_bytes_at_va(
+            0x004F0F39,
+            bytes.fromhex(
+                "8b 45 0c 83 e8 08 99 83 e2 07 03 c2 c1 f8 03 8d 04 80 89 45 f8 8b 45 08 "
+                "c1 e0 02 8b 84 c0 30 ec 6b 00 89 45 fc 68 fa 00 00 00 8b 45 f8 50 8b 45 "
+                "fc 50 e8 f0 0d 00 00 83 c4 0c"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F1B29,
+            bytes.fromhex(
+                "8b 45 0c 83 e8 08 99 83 e2 07 03 c2 c1 f8 03 8d 04 80 89 45 f8 8b 45 08 "
+                "c1 e0 02 8b 84 c0 30 8b 6e 00 89 45 fc 68 fa 00 00 00 8b 45 f8 50 8b 45 "
+                "fc 50 e8 00 02 00 00 83 c4 0c"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F2019,
+            bytes.fromhex(
+                "8b 45 0c 83 e8 04 99 83 e2 03 03 c2 c1 f8 02 03 c0 89 45 f8 8b 45 08 c1 "
+                "e0 02 8b 84 c0 70 e7 6b 00 89 45 fc 68 fa 00 00 00 8b 45 f8 50 8b 45 fc "
+                "50 e8 11 fd ff ff 83 c4 0c"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F2D39,
+            bytes.fromhex(
+                "8b 45 0c 83 e8 08 99 83 e2 03 03 c2 c1 f8 02 03 c0 89 45 f8 8b 45 08 c1 "
+                "e0 02 8b 84 c0 50 fa 6d 00 89 45 fc 68 fa 00 00 00 8b 45 f8 50 8b 45 fc "
+                "50 e8 f1 ef ff ff 83 c4 0c"
+            ),
+        )
+
+        # Screen/helper mapping is pinned by the unique validator and price-helper calls.
+        self.assert_bytes_at_va(0x004F3911, bytes.fromhex("e8 ca ce ff ff"))
+        self.assert_bytes_at_va(0x004F39A1, bytes.fromhex("e8 8a d5 ff ff"))
+        self.assert_bytes_at_va(0x004F3D81, bytes.fromhex("e8 5a cb ff ff"))
+        self.assert_bytes_at_va(0x004F3E0F, bytes.fromhex("e8 0c dd ff ff"))
+        self.assert_bytes_at_va(0x004F41D1, bytes.fromhex("e8 0a c8 ff ff"))
+        self.assert_bytes_at_va(0x004F425A, bytes.fromhex("e8 b1 dd ff ff"))
+        self.assert_bytes_at_va(0x004F4641, bytes.fromhex("e8 4a e7 ff ff"))
+        self.assert_bytes_at_va(0x004F46CD, bytes.fromhex("e8 5e e6 ff ff"))
+
+        # The four contract screens adjust expected price by the team's signed
+        # negotiation percentage, round to 100, then reject offers below that floor.
+        self.assert_bytes_at_va(
+            0x004F3B0C,
+            bytes.fromhex(
+                "6a 64 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 "
+                "c1 0f bf 04 85 68 f9 69 00 50 8b 45 fc 50 e8 89 e2 ff ff 83 c4 0c 89 45 "
+                "fc 8b 45 fc 39 85 c0 fe ff ff 0f 82 87 01 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F3F70,
+            bytes.fromhex(
+                "6a 64 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 "
+                "c1 0f bf 04 85 6a f9 69 00 50 8b 45 fc 50 e8 25 de ff ff 83 c4 0c 89 45 "
+                "fc 8b 45 fc 39 85 c4 fe ff ff 0f 82 69 01 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F43C5,
+            bytes.fromhex(
+                "6a 64 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 "
+                "c1 0f bf 04 85 6c f9 69 00 50 8b 45 fc 50 e8 d0 d9 ff ff 83 c4 0c 89 45 "
+                "fc 8b 45 fc 39 85 c4 fe ff ff 0f 82 87 01 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x004F4838,
+            bytes.fromhex(
+                "6a 64 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 "
+                "c1 0f bf 04 85 6e f9 69 00 50 8b 45 fc 50 e8 5d d5 ff ff 83 c4 0c 89 45 "
+                "fc 8b 45 fc 39 85 c4 fe ff ff 0f 82 69 01 00 00"
+            ),
+        )
+
+        # Qualifying timing insertion: 13-word records, capacity 30, constructor copies
+        # car/driver/team and six timing/selector words, then insertion marks qualifying rows.
+        self.assertEqual(13 * 2, 0x1A)
+        self.assertEqual(30 * 0x1A, 0x30C)
+        self.assert_bytes_at_va(
+            0x00522DA9,
+            bytes.fromhex(
+                "8b 45 0c 66 89 45 e4 8b 45 0c 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d "
+                "a8 8b 63 00 66 8b 44 08 22 66 89 45 e6 8b 45 0c 8b c8 c1 e0 09 03 c1 03 "
+                "c1 8d 04 40 8b 0d a8 8b 63 00 66 8b 44 08 24 66 89 45 e8 8b 45 10 66 89 "
+                "45 ea 8b 45 14 66 89 45 ec 8b 45 18 66 89 45 ee 8b 45 1c 66 89 45 f0 8b "
+                "45 20 66 89 45 f2 8d 45 e4 50 8b 45 08 50 e8 14 00 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x00522E6E,
+            bytes.fromhex(
+                "8b 45 0c 66 8b 40 0e 8b 4d 08 0f bf 89 0c 03 00 00 8b d1 8d 0c 89 8d 0c "
+                "89 03 ca 8b 55 08 66 89 44 11 0e 8b 45 08 0f bf 80 0c 03 00 00 8b c8 8d "
+                "04 80 8d 04 80 03 c1 8b 4d 08 66 c7 44 08 06 0f 27"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x00522FF3,
+            bytes.fromhex(
+                "81 7d 08 a0 1c 6b 00 0f 85 17 00 00 00 8b 45 f0 8b c8 8d 04 80 8d 04 80 "
+                "03 c1 8b 4d 08 66 c7 44 08 10 01 00 8b 45 08 66 ff 80 0c 03 00 00"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x0052302B,
+            bytes.fromhex(
+                "8b 45 f0 8b c8 8d 04 80 8d 04 80 03 c1 8b 4d 08 0f bf 44 08 02 8b 4d 0c "
+                "0f bf 49 02 3b c1 0f 85 07 00 00 00 33 c0 e9 d2 00 00 00"
+            ),
+        )
+        # FUN_0050cd80 is pinned only as an ordering/scoring lead. These bytes prove
+        # the condition/performance inputs, adjustment thresholds, negated score and
+        # six-byte qsort records; they do not prove a qualifying lap-time generator.
+        self.assert_bytes_at_va(
+            0x0050D086,
+            bytes.fromhex(
+                "0f bf 84 08 02 48 6b 00 89 85 94 fe ff ff b9 64 00 00 00 8b 85 94 fe ff "
+                "ff 2b d2 f7 f1 8d 0c 45 00 00 00 00 8b 85 80 fe ff ff 8b d0 c1 e0 09 03 "
+                "c2 03 c2 8d 04 40 8b 15 a8 8b 63 00 bb 0a 00 00 00 0f bf 84 10 a2 05 00 "
+                "00 2b d2 f7 f3 2b c8 8b 85 80 fe ff ff 8d 04 40 89 8c 45 94 fd ff ff"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x0050D110,
+            bytes.fromhex(
+                "8b 85 80 fe ff ff 50 e8 e4 41 00 00 83 c4 04 8b 8d 80 fe ff ff 8d 0c 49 "
+                "01 84 4d 94 fd ff ff 33 db 8b 85 80 fe ff ff 50 e8 a3 40 00 00 83 c4 04 "
+                "2b d8 f7 db 8b 85 80 fe ff ff 8d 04 40 29 9c 45 94 fd ff ff"
+            ),
+        )
+        self.assert_bytes_at_va(0x0050D16C, bytes.fromhex("8a 44 08 21 25 ff 00 00 00 83 f8 32"))
+        self.assert_bytes_at_va(0x0050D1D7, bytes.fromhex("8a 44 08 21 25 ff 00 00 00 83 f8 1e"))
+        self.assert_bytes_at_va(0x0050D240, bytes.fromhex("8a 44 08 21 25 ff 00 00 00 83 f8 0a"))
+        self.assert_bytes_at_va(0x0050D2A1, bytes.fromhex("0f bf 84 08 02 05 00 00 83 f8 08"))
+        self.assert_bytes_at_va(
+            0x0050D3DC,
+            bytes.fromhex(
+                "8b 85 80 fe ff ff 8d 04 40 83 bc 45 94 fd ff ff 0a 0f 83 14 00 00 00 "
+                "8b 85 80 fe ff ff 8d 04 40 c7 84 45 94 fd ff ff 0a 00 00 00 b8 ff ff ff "
+                "ff 8b 8d 80 fe ff ff 8d 0c 49 2b 84 4d 94 fd ff ff 8b 8d 80 fe ff ff 8d "
+                "0c 49 89 84 4d 94 fd ff ff"
+            ),
+        )
+        self.assert_bytes_at_va(
+            0x0050D431,
+            bytes.fromhex("68 10 16 51 00 6a 06 0f bf 05 6a d2 66 00 50 8d 85 94 fd ff ff 50 e8 d8 c7 02 00"),
+        )
+
+        self.assert_bytes_at_va(0x00499279, bytes.fromhex("0f bf 84 08 e8 04 00 00"))
+        self.assert_bytes_at_va(0x00499297, bytes.fromhex("0f bf 84 08 e6 04 00 00"))
+        self.assert_bytes_at_va(0x004992B5, bytes.fromhex("0f bf 84 08 e4 04 00 00"))
+        self.assert_bytes_at_va(
+            0x004992BE,
+            bytes.fromhex("6a 00 8b 45 08 50 68 a0 1c 6b 00 e8 d2 9a 08 00"),
+        )
+
+
+    def test_wave8_race_tick_timer_weather_and_retirement_bytes(self):
+        # per-tick minute pacing: 600 ticks per race minute, 5-minute backup cadence, 50-tick save scan
+        self.assert_bytes_at_va(0x00493A77, bytes.fromhex("3d 58 02 00 00"))
+        self.assert_bytes_at_va(0x00493A9B, bytes.fromhex("b9 05 00 00 00"))
+        self.assert_bytes_at_va(0x00493A52, bytes.fromhex("b9 32 00 00 00"))
+        # weather change rolls: rand*3 scaling, ==1 compare, increment wrap to 1, decrement wrap to 4
+        self.assert_bytes_at_va(0x00493C3A, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x00493C3D, bytes.fromhex("b9 ff 7f 00 00"))
+        self.assert_bytes_at_va(0x00493C45, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x00493C4E, bytes.fromhex("fe 05 b6 d3 66 00"))
+        self.assert_bytes_at_va(0x00493C64, bytes.fromhex("c6 05 b6 d3 66 00 01"))
+        self.assert_bytes_at_va(0x00493C93, bytes.fromhex("fe 0d b6 d3 66 00"))
+        self.assert_bytes_at_va(0x00493CA9, bytes.fromhex("c6 05 b6 d3 66 00 04"))
+        self.assert_bytes_at_va(0x00493C8A, bytes.fromhex("83 f8 01"))
+        # lap/session fraction jitter: rand*90 via x9 x5 x2 chain, tenths half flag at 5, freeze at 10
+        self.assert_bytes_at_va(0x0048C8D4, bytes.fromhex("8d 04 c0 8d 04 80 03 c0"))
+        self.assert_bytes_at_va(0x0048C8DC, bytes.fromhex("b9 ff 7f 00 00"))
+        self.assert_bytes_at_va(0x0048C8BF, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0048C9C1, bytes.fromhex("83 f8 0a"))
+        # session time cascade: seconds and minutes roll at 60, hours at 2, freeze state 0x87
+        self.assert_bytes_at_va(0x0048CA2C, bytes.fromhex("83 f8 3c"))
+        self.assert_bytes_at_va(0x0048CA97, bytes.fromhex("83 f8 3c"))
+        self.assert_bytes_at_va(0x0048CB02, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x0048CC9C, bytes.fromhex("66 c7 44 08 06 87 00"))
+        # wreck state 0x8c timeout: counter increments at car+0x62, terminal at 9, out state 0x82
+        self.assert_bytes_at_va(0x0048D915, bytes.fromhex("66 c7 44 08 06 8c 00"))
+        self.assert_bytes_at_va(0x0048D9CD, bytes.fromhex("83 f8 09"))
+        self.assert_bytes_at_va(0x0048DA12, bytes.fromhex("66 c7 44 08 06 82 00"))
+        # retirement severity: threshold base 10, rand*300 chain, driver byte at 0x006adb32 lane
+        self.assert_bytes_at_va(0x0048DB4C, bytes.fromhex("bb 0a 00 00 00"))
+        self.assert_bytes_at_va(0x0048DB8D, bytes.fromhex("c1 e0 02 8d 04 80 8d 04 40 8d 04 80"))
+        self.assert_bytes_at_va(0x0048DBA1, bytes.fromhex("3b d8"))
+        # severity rolls: rand*7+1 via x7 lea chain, two rand*a terms plus 2, catastrophic ==1 compare
+        self.assert_bytes_at_va(0x0048DBED, bytes.fromhex("8d 0c c5 00 00 00"))
+        self.assert_bytes_at_va(0x0048DC00, bytes.fromhex("40"))
+        self.assert_bytes_at_va(0x0048DC0C, bytes.fromhex("0f af 85 ac f8 ff ff"))
+        self.assert_bytes_at_va(0x0048DC22, bytes.fromhex("0f af 85 ac f8 ff ff"))
+        self.assert_bytes_at_va(0x0048DC31, bytes.fromhex("03 d8 83 c3 02"))
+        self.assert_bytes_at_va(0x0048DC52, bytes.fromhex("83 f8 01"))
+        # participation byte penalty: car+0x514 += 0x14 on terminal mechanical retirement
+        self.assert_bytes_at_va(0x0048DD7E, bytes.fromhex("83 c0 14"))
+
+    def test_wave9_sponsor_negotiation_arithmetic(self):
+        # FUN_0047e590 zone rates are the five immediates 45,25,15,10,5.
+        self.assert_bytes_at_va(0x0047E599, bytes.fromhex(
+            "c7 45 e4 2d 00 00 00 c7 45 e8 19 00 00 00 c7 45 ec 0f 00 00 00"
+            "c7 45 f0 0a 00 00 00 c7 45 f4 05 00 00 00 c7 45 e0 00 00 00 00"
+            "c7 45 f8 00 00 00 00"))
+        # Zone tier lookup, sponsor initial-budget multiply, unsigned /100.
+        self.assert_bytes_at_va(0x0047E5CA, bytes.fromhex(
+            "8b 45 10 8b 04 85 f0 80 71 00 8b 44 85 e4 8b 4d 0c 8b d1"
+            "8d 0c 89 8d 0c 89 0f af 84 11 46 2e 6b 00 b9 64 00 00 00"
+            "2b d2 f7 f1 89 45 dc"))
+        # Relationship scaling: relationship*4*5*5 / exposure table, capped at 100.
+        self.assert_bytes_at_va(0x0047E646, bytes.fromhex(
+            "8b 45 0c 8b 4d 08 8b d1 8d 0c c9 8d 0c 8a 8d 0c 89 8d 0c 89"
+            "03 ca c1 e1 02 66 8b 84 41 cc ec 69 00 25 ff ff 00 00 c1 e0 02"
+            "8d 04 80 8d 04 80 8b 4d 0c 8b d1 8d 0c 89 8d 0c 89"
+            "0f bf 8c 11 40 2e 6b 00 2b d2 f7 34 8d c8 7e 71 00 89 45 fc"))
+        # Scaled value adds truncating sponsor/10*1000, then rounds down to a 1000 multiple.
+        self.assert_bytes_at_va(0x0047E6E1, bytes.fromhex(
+            "8b 45 dc 0f af 45 fc 89 45 dc b9 64 00 00 00 8b 45 dc 2b d2"
+            "f7 f1 89 45 dc b9 0a 00 00 00 8b 45 0c 99 f7 f9 8d 04 80"
+            "8d 04 80 8d 04 80 c1 e0 03 01 45 dc b9 e8 03 00 00 8b 45 dc"
+            "2b d2 f7 f1 89 45 dc 8b 45 dc 8d 04 80 8d 04 80 8d 04 80"
+            "c1 e0 03 89 45 dc"))
+        # Final value is capped by remaining sponsor budget.
+        self.assert_bytes_at_va(0x0047E735, bytes.fromhex(
+            "8b 45 0c 8b c8 8d 04 80 8d 04 80 8b 84 08 42 2e 6b 00"
+            "8b 4d dc 3b c1 0f 82 02 00 00 00 8b c1 89 45 dc 8b 45 dc"))
+        # Availability position rule: 14-(4-category)*2 must be greater than team position.
+        self.assert_bytes_at_va(0x0047E489, bytes.fromhex(
+            "b8 0e 00 00 00 b9 04 00 00 00 8b 55 0c 8b da 8d 14 92"
+            "8d 14 92 0f bf 94 1a 40 2e 6b 00 2b ca 03 c9 2b c1"
+            "8b 4d 08 8b d1 8d 0c c9 8d 0c 8a 8d 0c 89 8d 0c 89 03 ca"
+            "8a 0c 8d a8 f2 69 00 81 e1 ff 00 00 00 3b c1 0f 8f 07 00 00 00"))
+        # Relationship must be strictly greater than half the category exposure entry.
+        self.assert_bytes_at_va(0x0047E4DB, bytes.fromhex(
+            "8b 45 0c 8b c8 8d 04 80 8d 04 80 0f bf 84 08 40 2e 6b 00"
+            "8b 04 85 c8 7e 71 00 66 89 45 f4 8b 45 0c 8b 4d 08 8b d1"
+            "8d 0c c9 8d 0c 8a 8d 0c 89 8d 0c 89 03 ca c1 e1 02"
+            "66 8b 84 41 cc ec 69 00 25 ff ff 00 00 8b 4d f4"
+            "81 e1 ff ff 00 00 c1 f9 01 3b c1 0f 8f 07 00 00 00"))
+        # Remaining budget must exceed 1000 and zone 7 must produce a nonzero value.
+        self.assert_bytes_at_va(0x0047E53A, bytes.fromhex(
+            "8b 45 0c 8b c8 8d 04 80 8d 04 80 81 bc 08 42 2e 6b 00"
+            "e8 03 00 00 0f 8f 07 00 00 00 33 c0 e9 2b 00 00 00 6a 07"
+            "8b 45 0c 50 8b 45 08 50 e8 24 00 00 00 83 c4 0c 85 c0"))
+        # Offer acceptance divides money by races and compares against zone value >> 4.
+        self.assert_bytes_at_va(0x0047B09E, bytes.fromhex(
+            "8b 45 14 99 f7 7d 18 8b 4d fc c1 f9 04 3b c1 0f 8f 2b 00 00 00"))
+        # Recommendation term: relationship*16 / exposure, signed division.
+        self.assert_bytes_at_va(0x0047B3B8, bytes.fromhex(
+            "0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80"
+            "8d 04 80 03 c1 8b 4d b4 03 c9 66 8b 84 81 cc ec 69 00"
+            "25 ff ff 00 00 c1 e0 04 8b 4d b4 8b d1 8d 0c 89 8d 0c 89"
+            "0f bf 8c 11 40 2e 6b 00 99 f7 3c 8d c8 7e 71 00 89 45 f8"))
+        # Clamp 4..16, round down to even with SAR/SHL, then length = 20 - value.
+        self.assert_bytes_at_va(0x0047B402, bytes.fromhex(
+            "83 7d f8 04 0f 8d 0c 00 00 00 c7 45 f8 04 00 00 00"
+            "e9 11 00 00 00 83 7d f8 10 0f 8e 07 00 00 00 c7 45 f8 10 00 00 00"
+            "c1 7d f8 01 c1 65 f8 01 b8 14 00 00 00 2b 45 f8 89 45"))
+        # .data tables: sponsor exposure [750,500,350,175,0] and 22 zone tiers.
+        off = data_file_offset(0x00717EC8)
+        self.assertEqual(self.data[off:off + 20], bytes.fromhex(
+            "ee 02 00 00 f4 01 00 00 5e 01 00 00 af 00 00 00 00 00 00 00"))
+        off = data_file_offset(0x007180F0)
+        self.assertEqual(self.data[off:off + 88], bytes.fromhex(
+            "00 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00"
+            "00 00 00 00 01 00 00 00 01 00 00 00 04 00 00 00"
+            "04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00"
+            "04 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00"
+            "03 00 00 00 03 00 00 00 03 00 00 00 02 00 00 00"
+            "01 00 00 00 01 00 00 00"))
+
+    def test_wave10_staff_offer_evaluation(self):
+        # FUN_00423180 (VA 0x00423180) staff contract offer evaluation.
+        # Exhausted-attempts special: attempts byte >= 3, then 0x47/-1 split.
+        self.assert_bytes_at_va(0x00423546, bytes.fromhex(
+            "8b 45 f8 8a 00 25 ff 00 00 00 83 f8 03 0f 8c 2f 00 00 00"
+            "8b 45 e4 39 45 08 0f 85 19 00 00 00 83 7d e0 00 0f 85 0f 00 00 00 b8"))
+        # Attempt counter increments before checks; contract length above 5 -> 0xe.
+        self.assert_bytes_at_va(0x004235B4, bytes.fromhex(
+            "8b 45 f8 fe 00 83 7d 18 05 0f 8e 0a 00 00 00 b8 0e 00 00 00 e9 6d"))
+        # Lowball tiers: offered*100/90 >= current -> 7, offered*100/75 >= current -> 8.
+        self.assert_bytes_at_va(0x004236E7, bytes.fromhex(
+            "8b 45 14 c1 e0 02 8d 04 80 8d 04 80 b9 5a 00 00 00 99 f7 f9"
+            "3b 45 f0 0f 8c 0a 00 00 00 b8 07 00 00 00 e9 2c 04 00 00"
+            "8b 45 14 c1 e0 02 8d 04 80 8d 04 80 b9 4b 00 00 00 99 f7 f9 3b 45 f0"))
+        # Renegotiation counter-offer: (drop*5+100)*current/100 vs offered.
+        self.assert_bytes_at_va(0x004236A2, bytes.fromhex(
+            "8b 45 e8 8d 04 80 83 c0 64 0f af 45 f0 b9 64 00 00 00 99 f7 f9"
+            "3b 45 14 0f 8e 0a"))
+        # Renegotiation threshold: fin_b0>>2 times quality>>2, signed /32, plus fin_a8.
+        self.assert_bytes_at_va(0x004235F2, bytes.fromhex(
+            "a1 b0 74 6b 00 c1 f8 02 89 45 e8 8b 45 e4 8b c8 8d 04 c0"
+            "8d 04 81 8d 04 80 8d 04 80 03 c1 8a 04 85 a6 f2 69 00"
+            "25 ff 00 00 00 c1 f8 02 0f af 45 e8 89 45 e8"))
+        # Negotiation-rounds percent ladder 50,100,102,105,110.
+        self.assert_bytes_at_va(0x004237B4, bytes.fromhex(
+            "c7 45 e8 32 00 00 00 e9 5d 00 00 00 c7 45 e8 64 00 00 00"
+            "e9 51 00 00 00 c7 45 e8 66 00 00 00 e9 45 00 00 00"
+            "c7 45 e8 69 00 00 00 e9 39 00 00 00 c7 45 e8 6e"))
+        # Player team (0xd) override: percent = personality*20+20.
+        self.assert_bytes_at_va(0x0042381D, bytes.fromhex(
+            "83 7d 08 0d 0f 85 0f 00 00 00 8b 45 fc c1 e0 02 8d 04 80"
+            "83 c0 14 89 45"))
+        # Quality diff scales percent by 10 per point; clamped to minimum 1.
+        self.assert_bytes_at_va(0x00423875, bytes.fromhex(
+            "2b c1 8d 04 80 03 c0 01 45 e8 8b 45 e8 83 f8 01"
+            "0f 8f 05 00 00 00 b8 01 00 00 00 89 45 e8 8b 45 f0 0f"))
+        # Counter demand: current*percent/100 compared against offered.
+        self.assert_bytes_at_va(0x00423893, bytes.fromhex(
+            "8b 45 f0 0f af 45 e8 b9 64 00 00 00 99 f7 f9 3b 45 14 0f 8c"))
+        # Budget-proportional demand: 75% of fin_b8/fin_d0 vs offered params.
+        self.assert_bytes_at_va(0x00423A6A, bytes.fromhex(
+            "a1 b8 74 6b 00 8d 04 80 8d 04 40 8d 04 80 b9 64 00 00 00"
+            "99 f7 f9 3b 45 1c 0f 8f 1f 00 00 00 a1 d0 74 6b 00"
+            "8d 04 80 8d 04 40 8d 04 80 b9 64 00 00 00 99 f7"))
+        # Terminal gates: facility byte > 5 -> 0xc, age >= 0x41 -> 0xd.
+        self.assert_bytes_at_va(0x00423B0C, bytes.fromhex(
+            "83 f8 05 0f 8e 0a 00 00 00 b8 0c 00 00 00 e9 1b 00 00 00"
+            "83 7d f4 41 0f 8c 0a 00 00 00 b8 0d 00 00 00 e9 07 00 00 00 33"))
+
+        # FUN_0048b350 alternate per-tick clock cascade: car+0x4e6 increments by
+        # one per tick with rollover at 0x3c into car+0x4e4, then into car+0x4e2.
+        self.assert_bytes_at_va(0x0048C458, bytes.fromhex(
+            "66 ff 84 08 e6 04 00 00 8b 85 80 f8 ff ff 8b c8 c1 e0 09"
+            "03 c1 03 c1 8d 04 40 8b 0d a8 8b 63 00 0f bf 84 08 e6 04 00 00"))
+        self.assert_bytes_at_va(0x0048C4C3, bytes.fromhex(
+            "66 ff 84 08 e4 04 00 00 8b 85 80 f8 ff ff 8b c8 c1 e0 09"
+            "03 c1 03 c1 8d 04 40 8b 0d a8 8b 63 00 0f bf 84 08 e4 04 00 00"
+            "83 f8 3c 0f"))
+        # Slow-lap retirement: car+0x4e4 minute word above 4 forces state 0x82.
+        self.assert_bytes_at_va(0x0048C795, bytes.fromhex(
+            "0f bf 84 08 e4 04 00 00 83 f8 04 0f 8e f4 00 00 00"
+            "8b 85 80 f8 ff ff 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 66 c7 44 08 06 82 00"))
+        # Retirement severity byte car+0x514 gains 0x14 (byte-wide addition).
+        self.assert_bytes_at_va(0x0048C7DD, bytes.fromhex(
+            "8a 84 08 14 05 00 00 25 ff 00 00 00 83 c0 14"
+            "8b 8d 80 f8 ff ff 8b d1 c1 e1 09 03 ca 03 ca 8d 0c 49"
+            "8b 15 a8 8b 63 00 88"))
+
+    def test_wave11_movement_integration_bytes(self):
+        # FUN_0048b350 movement integration: per-tick speed delta uses the
+        # pace*0x6e0 LEA chain (x5, x11, x55, shl 5 = x1760) divided by
+        # 3600000 (dead result) and by 36000 (0x8ca0) for the accumulator.
+        self.assert_bytes_at_va(0x0048EB83, bytes.fromhex(
+            "8b c8 8d 04 80 8d 04 41 8d 04 80 c1 e0 05 b9 80 ee 36 00 99 f7 f9"))
+        self.assert_bytes_at_va(0x0048EBC2, bytes.fromhex(
+            "8b d0 8d 04 80 8d 04 42 8d 04 80 c1 e0 05 bb a0 8c 00 00 99 f7 fb"))
+        # Accumulator threshold compare against word DAT_00661208.
+        self.assert_bytes_at_va(0x0048EC53, bytes.fromhex(
+            "0f bf 44 08 0e 0f bf 0d 08 12 66 00 3b c1 0f 8c 86 28 00 00"))
+        # Track-table byte offset: AND 0xfffffffe, shl 3 - sub = (pos&~1)*7,
+        # then movswl at 0x006811aa (speed class field).
+        self.assert_bytes_at_va(0x0048ED3E, bytes.fromhex(
+            "0f bf 44 08 04 83 e0 fe c1 f8 00 8b c8 c1 e0 03 2b c1"
+            "0f bf 80 aa 11 68 00"))
+        # Position advance car+4 += 2.
+        self.assert_bytes_at_va(0x0048ED75, bytes.fromhex(
+            "0f bf 44 08 04 83 c0 02 8b 8d 80 f8 ff ff 8b d1 c1 e1 09"
+            "03 ca 03 ca 8d 0c 49 8b 15 a8 8b 63 00 66 89 44 11"))
+        # Sector marker compare against DAT_0066d258 then call with argument 1.
+        self.assert_bytes_at_va(0x0048EDB2, bytes.fromhex(
+            "0f bf 44 08 04 3b 05 58 d2 66 00 0f 85 16 00 00 00 6a 01"
+            "8b 85 80 f8 ff ff 50 e8 1f bb 00 00 83 c4 08"))
+        # Wrap compare against track length word DAT_0066d3b4.
+        self.assert_bytes_at_va(0x0048F30E, bytes.fromhex(
+            "0f bf 44 08 04 0f bf 0d b4 d3 66 00 3b c1 0f 8c 87 00 00 00"))
+        # Wrap subtracts the track length then adds 2 again.
+        self.assert_bytes_at_va(0x0048F33F, bytes.fromhex(
+            "0f bf 0d b4 d3 66 00 2b c1"))
+        self.assert_bytes_at_va(0x0048F37D, bytes.fromhex(
+            "0f bf 44 08 04 83 c0 02"))
+        # Blocked-behind-slower-car clamp: threshold*2 compare, reset to
+        # threshold - 0x1e.
+        self.assert_bytes_at_va(0x004903BE, bytes.fromhex(
+            "0f bf 0d 08 12 66 00 03 c9 3b c1 0f 8e 6b 00 00 00"
+            "0f bf 05 08 12 66 00 83 e8"))
+
+    def test_wave11_overtake_bytes(self):
+        # State 0x71 resolution: crash threshold 4 - driverbyte (lane
+        # 0x006adb30, driver record stride 0xae), crash roll scale 0xfa
+        # emitted as three LEA x5 chains plus a final ADD EAX,EAX doubling.
+        self.assert_bytes_at_va(0x0048FBCB, bytes.fromhex(
+            "bb 04 00 00 00 8b 85 80 f8 ff ff 8b c8 c1 e0 09 03 c1 03 c1"
+            "8d 04 40 8b 0d a8 8b 63 00 0f bf 44 08 22 8b c8 c1 e0 03 2b c1"
+            "8d 04 80 8d 04 80 2b c1 0f be 80 30 db 6a 00 2b d8 e8 ae 9f 0a 00"
+            "8d 04 80 8d 04 80 8d 04 80 03 c0 b9 ff 7f 00 00 99 f7 f9 3b d8 0f"))
+        # Incident byte: (rand()*3)/0x7fff + 10 into DAT_00647460 lane.
+        self.assert_bytes_at_va(0x0048FC9B, bytes.fromhex(
+            "e8 18 9f 0a 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 83 c0 0a"
+            "8b 8d 80 f8 ff ff"))
+        # Both-crash gate: second (rand()*3)/0x7fff roll compared to zero.
+        self.assert_bytes_at_va(0x0048FCD4, bytes.fromhex(
+            "e8 df 9e 0a 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 85 c0 0f"))
+
+    def test_wave11_pit_decision_bytes(self):
+        # FUN_004972e0 pit decision: first roll scaled x100 (shl 2 then two
+        # LEA x5), strictly below the desire byte car+0x50d.
+        self.assert_bytes_at_va(0x0049A532, bytes.fromhex(
+            "e8 81 f6 09 00 c1 e0 02 8d 04 80 8d 04 80 b9 ff 7f 00 00"
+            "99 f7 f9 3b d8 0f"))
+        # Driver byte gate: second rand scaled x6 (LEA x3 then ADD EAX,EAX),
+        # driver byte lane 0x006adb2d must not exceed the roll.
+        self.assert_bytes_at_va(0x0049A5AA, bytes.fromhex(
+            "e8 09 f6 09 00 8d 04 40 03 c0 b9 ff 7f 00 00 99 f7 f9 3b d8 0f"))
+        # Decision lock: desire byte becomes 0x64 (100).
+        self.assert_bytes_at_va(0x0049A5D9, bytes.fromhex(
+            "c6 84 08 0d 05 00 00 64"))
+        # Entry position: third rand times (tracklen - 4), /0x7fff, + 2.
+        self.assert_bytes_at_va(0x0049A5E1, bytes.fromhex(
+            "e8 d2 f5 09 00 0f bf 0d b4 d3 66 00 83 e9 04 0f af c1"
+            "b9 ff 7f 00 00 99 f7 f9 83"))
+
+    def test_wave11_pitlane_and_probe_bytes(self):
+        # FUN_00495a20 pit-lane progress: car+0x57a times dword DAT_0068ec62
+        # truncated to 32 bits, then unsigned divide by 0xbe (190) --
+        # note SUB EDX,EDX + DIV (unsigned), not IDIV.
+        self.assert_bytes_at_va(0x00495AA3, bytes.fromhex(
+            "0f bf 84 08 7a 05 00 00 0f af 05 62 ec 68 00 b9 be 00 00 00"
+            "2b d2 f7"))
+        # FUN_0049b730 probe clamps: x and y clamped to zero below and to
+        # 0x27e / 0x1b7 above.
+        self.assert_bytes_at_va(0x0049B867, bytes.fromhex(
+            "83 7d 0c 00 0f 8d 07 00 00 00 c7 45 0c 00 00 00 00"
+            "83 7d 10 00 0f 8d 07 00 00 00 c7 45 10 00 00 00 00"))
+        self.assert_bytes_at_va(0x0049B889, bytes.fromhex(
+            "81 7d 0c 7e 02 00 00 0f 8e 07 00 00 00 c7 45 0c 7e 02 00 00"
+            "81 7d 10 b7 01 00 00 0f 8e 07 00 00 00 c7 45 10 b7 01 00 00"))
+        # Pit-service delay roll: x100 scale, strictly below 4 - driver byte
+        # triggers the 0x32 tick delay.
+        self.assert_bytes_at_va(0x00495F8F, bytes.fromhex(
+            "c1 e0 02 8d 04 80 8d 04 80 b9 ff 7f 00 00 99 f7 f9 3b d8"))
+        self.assert_bytes_at_va(0x00495FBD, bytes.fromhex(
+            "66 c7 44 08 64 32 00"))
+        # Pit exit: car+0x530 = 0x1b58 (7000), car+0x536 dword = 0x3e80
+        # (16000); car+0x80 scaling x220 (x5 x9 -pos x5 chain) divided by
+        # the signed word at 0x006811a0 with signed division.
+        self.assert_bytes_at_va(0x00496E11, bytes.fromhex(
+            "66 c7 84 08 30 05 00 00 58 1b"))
+        self.assert_bytes_at_va(0x00496E30, bytes.fromhex(
+            "c7 84 08 36 05 00 00 80 3e 00 00"))
+        self.assert_bytes_at_va(0x00496E57, bytes.fromhex(
+            "8d 04 80 8d 04 c0 2b c1 8d 04 80 0f bf 0d a0 11 68 00 99 f7"))
+        # State 0x80 tile probes and tick limit: tile_plus below 0x60 exits,
+        # tile_minus above 0x75 exits, tick byte reaches 0x14 exits.
+        self.assert_bytes_at_va(0x0048D895, bytes.fromhex("83 f8 60 0f 8c 5f 00 00 00"))
+        self.assert_bytes_at_va(0x0048D8CA, bytes.fromhex("83 f8 75 0f 8f 2a 00 00 00"))
+        self.assert_bytes_at_va(0x0048D8F4, bytes.fromhex("83 f8 14 0f 8c 5b"))
+        # Heading translation table inside .text at VA 0x0049b857.
+        self.assert_bytes_at_va(0x0049B857, bytes.fromhex(
+            "00 00 01 02 02 02 03 04 04 04 05 06 06 06 07 08"))
+        # Nine-way jump table at VA 0x0049b82f; entries 0 and 8 share the
+        # y += 3 case and class 5 falls into the same net (-3,-3) adjustment
+        # as class 3, so the (+3,-3) diagonal probe never occurs.
+        self.assert_bytes_at_va(0x0049B82F, bytes.fromhex(
+            "bd b7 49 00 b3 b7 49 00 eb b7 49 00 c8 b7 49 00 d2 b7 49 00"
+            "e1 b7 49 00 00 b8 49 00 fa b7 49 00 bd b7 49 00"))
+        # State 0x80 exit comparisons: band [5, 0x1c2] / [5, 0x276].
+        self.assert_bytes_at_va(0x0048D826, bytes.fromhex(
+            "83 f8 05 0f 8c ce 00 00 00 8b 85 9c f8 ff ff 0f bf 00"
+            "3d c2 01 00 00 0f 8f ba 00 00 00 8b 85 b0 f8 ff ff 0f bf 00"
+            "83 f8 05 0f 8c a8 00 00 00 8b 85 b0 f8 ff ff 0f bf 00 3d 76 02 00 00"))
+
+    def test_wave12_proximity_primitive_bytes(self):
+        # FUN_00403710 whole function: signed absolute x/y deltas, maximum
+        # written to DAT_006be6e4, then an inclusive signed Chebyshev radius
+        # test. No square root or Euclidean distance is involved.
+        self.assert_bytes_at_va(0x00403710, bytes.fromhex(
+            "55 8b ec 53 56 57 8b 45 08 39 45 10 0f 8d 0f 00 00 00"
+            "33 c0 2b 45 10 f7 d8 29 45 08 e9 09 00 00 00 8b 45 10"
+            "2b 45 08 89 45 08 8b 45 14 39 45 0c 0f 8e 0f 00 00 00"
+            "33 c0 2b 45 14 f7 d8 29 45 0c e9 09 00 00 00 8b 45 14"
+            "2b 45 0c 89 45 0c 8b 45 08 a3 e4 e6 6b 00 8b 45 08"
+            "39 45 0c 0f 8e 08 00 00 00 8b 45 0c a3 e4 e6 6b 00"
+            "8b 45 18 39 45 08 0f 8e 07 00 00 00 33 c0 e9 1d 00 00 00"
+            "8b 45 18 39 45 0c 0f 8e 07 00 00 00 33 c0 e9 0a 00 00 00"
+            "b8 01 00 00 00 e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave12_lateral_mover_bytes(self):
+        # FUN_004a1b80 heading dispatch: unsigned heading > 15 bypasses the
+        # table; headings map in pairs through the byte table, then indirect
+        # jump table. The table bytes are embedded in .text after the jump.
+        self.assert_bytes_at_va(0x004A1C3D, bytes.fromhex(
+            "83 7d f0 0f 0f 87 49 00 00 00 8b 45 f0 8a 80 80 1c 4a 00"
+            "25 ff 00 00 00 ff 24 85 5c 1c 4a 00"))
+        self.assert_bytes_at_va(0x004A1C5C, bytes.fromhex(
+            "ee 1b 4a 00 e4 1b 4a 00 03 1c 4a 00 fd 1b 4a 00"
+            "18 1c 4a 00 12 1c 4a 00 2d 1c 4a 00 23 1c 4a 00 90 1c 4a 00"))
+        self.assert_bytes_at_va(0x004A1C80, bytes.fromhex(
+            "00 00 01 01 02 02 03 03 04 04 05 05 06 06 07 07"))
+        # Direction case bodies. Despite the verbose zero/sub/neg sequence,
+        # each is simply +/- delta on x/y: class 0 x-=d, 1 x/y-=d,
+        # 2 y-=d, 3 x+=d/y-=d, 4 x+=d, 5 x/y+=d, 6 y+=d, 7 x-=d/y+=d.
+        self.assert_bytes_at_va(0x004A1BE4, bytes.fromhex(
+            "33 c0 2b 45 0c f7 d8 29 45 f8 33 c0 2b 45 0c f7 d8"
+            "29 45 fc e9 93 00 00 00 8b 45 0c 01 45 fc 33 c0"
+            "2b 45 0c f7 d8 29 45 f8 e9 7e 00 00 00 8b 45 0c"
+            "01 45 f8 8b 45 0c 01 45 fc e9 6d 00 00 00 33 c0"
+            "2b 45 0c f7 d8 29 45 fc 8b 45 0c 01 45 f8 e9 58 00 00 00"))
+        # Lower clamps first, then upper clamps; note the strict upper tests:
+        # x >= 0x27d becomes 0x27c and y >= 0x1b8 becomes 0x1b7. Result packs
+        # x into the low word and y into the high word of EAX.
+        self.assert_bytes_at_va(0x004A1C90, bytes.fromhex(
+            "83 7d fc 03 0f 8d 07 00 00 00 c7 45 fc 03 00 00 00"
+            "83 7d f8 03 0f 8d 07 00 00 00 c7 45 f8 03 00 00 00"
+            "81 7d fc 7d 02 00 00 0f 8c 07 00 00 00 c7 45 fc 7c 02 00 00"
+            "81 7d f8 b8 01 00 00 0f 8c 07 00 00 00 c7 45 f8 b7 01 00 00"
+            "8b 45 fc 66 89 45 f4 8b 45 f8 66 89 45 f6 8b 45 f4"))
+
+    def test_wave12_inverse_pixel_mapping_bytes(self):
+        # FUN_00524aa0 exact-match scan over rows, stride 14 bytes, signed
+        # count read from the word immediately before the row array.
+        self.assert_bytes_at_va(0x00524AA9, bytes.fromhex(
+            "0f bf 05 a0 11 68 00 89 45 fc b8 a0 11 68 00 83 c0 02"
+            "89 45 f8 c7 45 f0 00 00 00 00 e9 03 00 00 00 ff 45 f0"
+            "8b 45 f0 39 45 fc 0f 8e 30 00 00 00 8b 45 f8 0f bf 00"
+            "3b 45 08 0f 85 18 00 00 00 8b 45 f8 0f bf 40 02 3b 45 0c"
+            "0f 85 08 00 00 00 8b 45 f0 e9 e7 01 00 00"))
+        # Three fallback scans have independent row loops and nested dx/dy
+        # loops: [-1,1], [-4,5], then [-14,15]. dx is the outer loop.
+        self.assert_bytes_at_va(0x00524B2F, bytes.fromhex(
+            "c7 45 ec ff ff ff ff e9 03 00 00 00 ff 45 ec 83 7d ec 02"
+            "0f 8d 54 00 00 00 c7 45 f4 ff ff ff ff e9 03 00 00 00"
+            "ff 45 f4 83 7d f4 02 0f 8d 36 00 00 00"))
+        self.assert_bytes_at_va(0x00524BCB, bytes.fromhex(
+            "c7 45 ec fc ff ff ff e9 03 00 00 00 ff 45 ec 83 7d ec 06"
+            "0f 8d 54 00 00 00 c7 45 f4 fc ff ff ff e9 03 00 00 00"
+            "ff 45 f4 83 7d f4 06 0f 8d 36 00 00 00"))
+        self.assert_bytes_at_va(0x00524C67, bytes.fromhex(
+            "c7 45 ec f2 ff ff ff e9 03 00 00 00 ff 45 ec 83 7d ec 10"
+            "0f 8d 54 00 00 00 c7 45 f4 f2 ff ff ff e9 03 00 00 00"
+            "ff 45 f4 83 7d f4 10 0f 8d 36 00 00 00"))
+        self.assert_bytes_at_va(0x00524CDD, bytes.fromhex(
+            "b8 ff ff ff ff e9 00 00 00 00"))
+
+    def test_wave12_movement_collision_test_bytes(self):
+        # FUN_0049aa90 passes radius 9 (not 5) to FUN_00403710 for the
+        # movement-step collision scan.
+        self.assert_bytes_at_va(0x0049AC48, bytes.fromhex(
+            "6a 09 8b 45 10 50 8b 45 0c 50"))
+        # Track-gap relevance: absolute gap <= 0x1f4 is always relevant;
+        # otherwise the scan continues only when either car position is <= 0x32
+        # (the start/finish wrap allowance).
+        self.assert_bytes_at_va(0x0049AD4B, bytes.fromhex(
+            "81 7d 88 f4 01 00 00 0f 8e 4b 00 00 00"
+            "8b 45 08 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 0f bf 44 08 04 83 f8 32 0f 8e 28 00 00 00"))
+        # Yield/avoidance roll: driver record stride arithmetic x0xae, signed
+        # byte lane +0x34, then rand*57/0x7fff. The x57 chain is r*7 then
+        # r + (r*7)*8.
+        self.assert_bytes_at_va(0x0049AE7E, bytes.fromhex(
+            "0f bf 44 08 22 8b c8 c1 e0 03 2b c1 8d 04 80 8d 04 80"
+            "2b c1 0f be 98 34 db 6a 00 e8 1a ed 09 00"
+            "8d 0c c5 00 00 00 00 2b c8 8d 04 c8 b9 ff 7f 00 00 99 f7 f9 3b d8"))
+        # Special repositioning: other car+4 becomes self car+4 + 0x12; when
+        # the result reaches twice DAT_00678a00 it subtracts that doubled
+        # scalar and adds 2.
+        self.assert_bytes_at_va(0x0049AF5A, bytes.fromhex(
+            "0f bf 44 08 04 83 c0 12"))
+        self.assert_bytes_at_va(0x0049AFC2, bytes.fromhex(
+            "8b 45 84 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 0f bf 44 08 04 0f bf 0d 00 8a 67 00"
+            "03 c9 3b c1 0f 8c 42 00 00 00"))
+        self.assert_bytes_at_va(0x0049B007, bytes.fromhex(
+            "0f bf 0d 00 8a 67 00 03 c9 2b c1 83 c0 02"))
+        # Lateral evasion probes use deltas +7 then -7 and the two tile-map
+        # offsets (y*5 + 0xf)*0x80 + x + 3 and (y*5 - 0xf)*0x80 + x - 3.
+        self.assert_bytes_at_va(0x0049B13A, bytes.fromhex("6a 07"))
+        self.assert_bytes_at_va(0x0049B14F, bytes.fromhex(
+            "0f bf 45 92 8d 44 80 0f c1 e0 07 0f bf 4d 90 83 c1 03 03 c1"))
+        self.assert_bytes_at_va(0x0049B18C, bytes.fromhex(
+            "0f bf 45 92 8d 44 80 f1 c1 e0 07 0f bf 4d 90 83 e9 03 03 c1"))
+        self.assert_bytes_at_va(0x0049B1D5, bytes.fromhex("6a f9"))
+
+    def test_wave12_lap_clock_branch_bytes(self):
+        # The actual path selector is the stripped lap fraction at car+0x4e8:
+        # below 10 it remains a tenth and joins the jitter roll; at 10 it is
+        # reset and the whole-second lap clock cascade runs. This is not a
+        # session-mode or alternate-clock mode switch.
+        self.assert_bytes_at_va(0x0048C2A0, bytes.fromhex(
+            "0f bf 84 08 e8 04 00 00 83 f8 0a 0f 8c ee 05 00 00"
+            "8b 85 80 f8 ff ff 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 66 c7 84 08 e8 04 00 00"))
+        # State 0x8f has an additional retirement branch on a fraction roll.
+        # Since the fraction has just been reset to zero, the CMP fraction,2
+        # is dead arithmetic; the operative test is seconds == 0.
+        self.assert_bytes_at_va(0x0048C2EB, bytes.fromhex(
+            "0f bf 44 08 06 3d 8f 00 00 00 0f 85 45 01 00 00"))
+        self.assert_bytes_at_va(0x0048C313, bytes.fromhex(
+            "0f bf 84 08 e8 04 00 00 83 f8 02 0f 8d 28 00 00 00"))
+        self.assert_bytes_at_va(0x0048C33C, bytes.fromhex(
+            "0f bf 84 08 e6 04 00 00 85 c0 0f 84 f4 00 00 00"))
+        # VA 0x0048c483 is only the no-minute-rollover join after incrementing
+        # seconds; VA 0x0048c7a0 is only the no-slow-lap-retirement join.
+        self.assert_bytes_at_va(0x0048C478, bytes.fromhex(
+            "0f bf 84 08 e6 04 00 00 83 f8 3c 0f 8c 11 04 00 00"))
+        self.assert_bytes_at_va(0x0048C4E3, bytes.fromhex(
+            "0f bf 84 08 e4 04 00 00 83 f8 3c 0f 8c 42 00 00 00"))
+        # The intervening disqualification path requires minute > 0, lap byte
+        # zero and session mode byte 5 in that order.
+        self.assert_bytes_at_va(0x0048C54E, bytes.fromhex(
+            "0f bf 84 08 e4 04 00 00 85 c0 0f 8e 1f 02 00 00"
+            "8b 85 80 f8 ff ff 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 8a 44 08 21 25 ff 00 00 00 85 c0"
+            "0f 85 f6 01 00 00 33 c0 a0 37 dc 66 00 83 f8 05"))
+        self.assert_bytes_at_va(0x0048C795, bytes.fromhex(
+            "0f bf 84 08 e4 04 00 00 83 f8 04 0f 8e f4 00 00 00"))
 
 if __name__ == "__main__":
     unittest.main()

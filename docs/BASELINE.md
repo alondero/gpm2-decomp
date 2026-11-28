@@ -138,3 +138,12 @@ Earlier search-snippet claims about `.EDY` files being headerless raw 8-bit pale
 ## Driver subsystem static baseline
 
 A focused static-analysis pass exported additional functions under `analysis/ghidra/baseline-initial/functions` and recorded the results in `docs/DRIVER-SEASON-END.md`. Byte-backed findings now include the 78-by-`0xae` driver table, the scratch record at index 78, the race-result table layout (thirty 26-byte records followed by a two-byte count), key season-end copy/reset operations, retirement writes and the separate ten-season checks. `tools/driver_field_uses.py` produces a direct field-use table from exported assembly. Driver attribute names and the exact race-result producer remain unresolved.
+
+## MSVCRT20 simulation equivalence requirements
+
+`GPM2.EXE` imports 81 functions from `MSVCRT20.dll`. The following exact semantics are required for M5 simulation equivalence:
+
+1. `rand`/`srand`: the MSVC 2.0 linear congruential generator `state = (state * 214013 + 2531011) & 0xffffffff`, returning `(state >> 16) & 0x7fff` (range `0..0x7fff`). Game code frequently computes `(rand() * N) / 0x7fff` using signed 32-bit `idiv`, where `rand() == 0x7fff` produces `N`.
+2. `qsort`: the non-stable MSVC 2.0 quicksort; equal-element ordering is observable in sorting paths (for example the security adviser sorting in `FUN_004777f0`).
+3. `sprintf` / `_itoa` / `_ltoa`: MSVC 2.0 formatting rules, including precision/exponent widths and signed-integer conversion.
+4. x87 floating-point and math imports (`_controlfp`, `_ftol`, `sqrt`, `sin`, `cos`, `asin`, `acos`, `atan2`): 80-bit x87 intermediate precision and truncation-toward-zero `_ftol` semantics.
