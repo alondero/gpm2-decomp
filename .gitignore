@@ -1,6 +1,9 @@
 # Supplied copyrighted game content and local media
 GPM2/
 
+# BuildMesh worktree containers
+.worktrees/
+
 # Local machine and agent configuration
 .claude/
 .devin/

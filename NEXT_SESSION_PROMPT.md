@@ -9,13 +9,15 @@ The north star is a byte-matching decompilation of the pinned Windows executable
 Before choosing detailed work, read these files in this order:
 
 1. `README.md` for the pinned target and repository boundary.
-2. `docs/ROADMAP.md` for the proof ladder and milestone model.
-3. This file, `NEXT_SESSION_PROMPT.md`.
-4. `docs/FINANCE.md` and `docs/CAR-COMPONENTS.md` for the active reconstruction arc.
-5. `docs/GPM2-MAC-LEARNINGS.md` for newly reviewed external evidence and reusable leads.
-6. `docs/COMMUNITY-SOURCES.md` when a claim originated outside local analysis.
+2. `AGENTS.md` for the project contract and non-negotiable rules.
+3. `docs/ROADMAP.md` for the proof ladder and milestone model.
+4. This file, `NEXT_SESSION_PROMPT.md`.
+5. `docs/WORKTREE.md` when running inside a worktree.
+6. `docs/FINANCE.md` and `docs/CAR-COMPONENTS.md` for the active reconstruction arc.
+7. `docs/GPM2-MAC-LEARNINGS.md` for newly reviewed external evidence and reusable leads.
+8. `docs/COMMUNITY-SOURCES.md` when a claim originated outside local analysis.
 
-Also check `git status --short --branch` before editing. If the session starts inside a path containing `.worktrees`, stay inside that worktree.
+Also check `git status --short --branch` before editing. If the session starts inside a path containing `.worktrees`, stay inside that worktree; BuildMesh hydrates local inputs according to `.worktreeinclude`.
 
 ## Non-negotiable rules
 
