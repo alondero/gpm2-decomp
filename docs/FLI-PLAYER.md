@@ -1,0 +1,103 @@
+# FLI/FLC player
+
+Address convention: executable virtual addresses in the pinned Grand Prix Manager 2 1.02b image. Ghidra pseudocode remains a hypothesis until checked against the bytes; the constants listed here are byte-pinned in `tests/test_community_claims.py`.
+
+## Player entry and timing
+
+`FUN_004ed300` is the FLI playback entry point. It:
+
+1. closes any current animation;
+2. opens the requested animation through `FUN_004edbb0`;
+3. optionally opens a text sound-script sidecar through `FUN_004ee2b0`;
+4. creates a 320×200 off-screen WinG bitmap through `FUN_004ee970`;
+5. installs the animation palette with `WinGSetDIBColorTable`;
+6. decodes the first frame immediately;
+7. installs window timer 31 through `FUN_004ed4e0`.
+
+The timer interval is computed as `1000 / param_3`, where `param_3` is the caller's frames-per-second-like divisor. The drag-and-drop path passes 10, giving a 100 ms interval. Timer 31 invokes `FUN_004ee1b0` for subsequent frames.
+
+Playback flags include:
+
+| Flag | Behaviour |
+|---:|---|
+| `0x0001` | draw at double size using `WinGStretchBlt` with doubled destination dimensions |
+| `0x0002` | stretch the 320×200 source over the full 640×460 framebuffer |
+| `0x0200` | ignore the caller's x/y position and centre at 160,130 |
+
+Without stretching flags, frames are blitted at the caller-selected x/y position. In the drag-and-drop path that position is 155,126.
+
+## Header handling
+
+`FUN_004edbb0` first opens the exact path read-only, then retries beneath runtime prefix `0x00715008`. It reads a 128-byte header and accepts only:
+
+| Magic | Meaning in this player |
+|---:|---|
+| `0xaf11` | original FLI header; first frame forced to offset `0x80` |
+| `0xaf12` | FLC header; first-frame offset read from header field `+0x50` |
+
+The header frame rate field at `+0x10` is converted as `rate * 1000 / 70`, although the actual timer interval used by the high-level player is separately derived from the caller argument.
+
+For `0xaf11`, `FUN_004ee240` still computes the second-frame position by reading the first frame and adding its size. Local supplied files such as `FLIS/AAPAL.FLI` are 320×200, 8-bit, 13-frame `0xaf11` files with header speed 5.
+
+## Frame and chunk decoding
+
+Each frame begins with a 16-byte frame header. The player requires frame magic `0xf1fa`. It allocates the remaining frame payload with `GlobalAlloc`, reads it in chunks of at most `0xfff0` bytes, decodes it, then unlocks and frees the allocation.
+
+`FUN_004edd70` dispatches the standard Autodesk FLI/FLC chunk types:
+
+| Chunk | Decoder | Standard meaning |
+|---:|---|---|
+| 4 | `FUN_004ed5e0` | 256-colour palette update |
+| 7 | `FUN_004ed9a0` | SS2 compressed frame |
+| 11 | `FUN_004ed5e0` | 64-level palette update |
+| 12 | `FUN_004ed860` | line-compressed delta frame |
+| 13 | `FUN_004edb60` | black frame |
+| 15 | `FUN_004ed780` | byte-run-length compressed frame |
+| 16 | `FUN_004edb80` | uncompressed copy frame |
+
+Chunk types 5, 6, 8, 9, 10 and 14 are explicitly ignored. Palette chunks set distinct palette-state values before sharing `FUN_004ed5e0`; exact palette application details remain the next decoder target.
+
+## Chunk decoder details
+
+The off-screen image is exactly 320×200 bytes at row stride `0x140`. Decoder output origin values `0x005b04b0` and `0x005b08d4` are normally zero.
+
+### Palette chunks
+
+Chunk types 4 and 11 share `FUN_004ed5e0`. Packet count zero means 256 entries. Palette state values are:
+
+- type 4: shift 0, preserving 8-bit channel values;
+- type 11: shift 2, expanding 6-bit VGA channel values.
+
+Incoming red, green and blue triplets are rearranged into Windows palette byte order blue, green, red, zero. The logical palette object is recreated, selected into both the animation context and main framebuffer context, and copied into both WinG DIB colour tables.
+
+### BRUN chunk type 15
+
+Each row starts with a packet-count byte that is read but not otherwise used. A positive signed packet count repeats the following byte that many times. A negative count is negated and copies that many literal bytes. Rows are clipped by the current image width.
+
+### Line-delta chunk type 12
+
+The first word is a number of initial lines to skip; the second is the number of encoded lines. Each encoded row starts with a packet count. Within a packet, the first byte is an x skip. A positive signed size copies that many literal bytes; a negative size repeats the following byte.
+
+### SS2 chunk type 7
+
+The first word is the number of encoded lines. Positive row words are packet counts. Negative row words with bit `0x4000` are row-skip counts. Packet encoding uses byte skip followed by a signed byte count in units of pixel pairs: positive counts copy literal bytes, while negative counts repeat a two-byte pixel pair.
+
+The decoder contains a byte-pinned argument-order defect for the SS2 end-of-line pixel marker. Helper `FUN_004ee560` expects `(x,y,pixel)`, but the call passes the sign-extended marker word as x, the right-edge coordinate as y, and the row number as the pixel value. A conforming stream that uses this marker can therefore write outside the intended end-of-line position. This is original behaviour to preserve; the supplied animations may simply avoid the marker.
+
+### Black and copy chunks
+
+- type 13 fills all 64,000 image bytes with palette index 10, not zero;
+- type 16 copies exactly 64,000 bytes directly into the image.
+
+Neither decoder validates compressed input length. Corrupt or malicious FLI data can overrun the allocated frame buffer or destination image, another original behaviour that must remain explicit in the faithful reconstruction.
+
+
+## Looping, sound script and shutdown
+
+The normal frame count comes from header offset `+6`. Special filename `flisb.fli` forces the loop count to `0x27` frames.
+
+If looping is disabled, reaching the end closes the animation and invokes the caller completion callback. If looping is enabled, playback seeks back to the second frame rather than the first. This is the standard FLI loop behaviour: frame 1 establishes the initial image and frames 2 onward form the repeatable cycle.
+
+The optional sound sidecar is a text file whose first line must be `#FLI_snd`. `FUN_004ee3d0` then reads a sound-event count and fixed-width entries containing a filename plus three numeric fields. The exact trigger semantics are still open.
+
+`FUN_004edd10` kills timer 31, closes the animation file, closes the sound script and invokes the completion callback when requested.

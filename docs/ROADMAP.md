@@ -1,0 +1,92 @@
+# Decompilation roadmap
+
+North star: a byte-matching decompilation — reconstructed source that compiles to the same bytes as the pinned 1.02b executable — then a modern port built on that faithful core.
+
+The pinned executable is the **oracle**. Every claim about the game is checked against it; Ghidra pseudocode and forum posts are hypotheses until the oracle confirms them.
+
+## Ladder of proof
+
+Recovered code climbs this ladder. When reporting progress, name the rung; unvalidated Ghidra pseudocode is below rung 1.
+
+1. **Byte evidence** — instructions, constants, data layouts verified mechanically against the oracle's bytes. `tests/test_community_claims.py` is the pattern.
+2. **Function equivalence** — a reconstructed function compiles and matches oracle behaviour on controlled inputs.
+3. **Subsystem equivalence** — a recovered subsystem (file loader, renderer, season-end processing) reproduces oracle outputs and state.
+4. **Standalone game** — game logic runs from reconstructed source without executing the oracle.
+5. **Byte-matching build** — the reconstruction links to the oracle's bytes. Requires identifying the compiler, runtime library, optimization style and linker layout; assembly fragments stand in where codegen cannot yet be reproduced. First target: matching `.text` and critical initialized data, then the complete image.
+
+Rungs 1–3 are the working gates while subsystems are being recovered; rungs 4–5 are the final proof. Byte-matching is not the gate for each individual function — per-function work is validated by evidence and equivalence tests as it lands, because exact codegen depends on toolchain facts established late.
+
+## Milestones
+
+### M0 — pinned baseline inventory (complete)
+
+- Identify exact executable bytes, architecture, imports, resources and data inventory.
+- Establish local Ghidra project and repeatable export scripts.
+- Confirm version identity.
+- Record community-source limitations.
+
+### M1 — controlled runtime (mostly complete)
+
+- Replace the obsolete WinG dependency with a tested compatibility shim.
+- Launch the original executable without modifying it.
+- Capture visual runtime evidence.
+- Remaining: automate input, sound and longer soak tests.
+
+### M2 — startup and platform layer
+
+- Recover the real Windows entry point, initialization and shutdown paths.
+- Recover window procedure, message loop, timer/input behaviour and renderer boundaries.
+- Validate recovered functions against runtime observations.
+
+### M3 — file and asset loaders
+
+- Identify central file-open/read abstractions.
+- Recover installation-path resolution and CD validation behaviour.
+- Parse PCX first because it is a documented format, then use loader evidence for EDY, FLI, WTD, track, car, sponsor and sound formats.
+- Build independent asset extraction tests.
+
+### M4 — menu and game-state shell
+
+- Recover menu resource loading, screen state machine, save/load and configuration behaviour.
+- Use UI resource strings and dialog identifiers as anchors.
+
+### M5 — career and race simulation
+
+- Recover driver, team, contract, sponsor, car-development, qualifying and race simulation systems.
+- Preserve exact arithmetic, ordering, randomness and original quirks.
+
+### M6 — standalone faithful game
+
+- Ladder rung 4: game logic runs from reconstructed source without executing the oracle.
+- Original assets remain user-supplied local inputs.
+- Differential tests compare recovered behaviour with the oracle.
+
+### M7 — byte-matching build
+
+- Ladder rung 5: reconstructed source compiles and links to the oracle's bytes.
+- Identify compiler, CRT, optimization style and linker layout first; expect this toolchain research to be its own effort.
+- Assembly fragments fill gaps where exact codegen is not yet reproducible.
+
+### M8 — modern port
+
+- Replace Windows/GDI/WinG/DirectPlay boundaries behind portable platform modules.
+- The faithful core stays unchanged; porting and modding extensions build on it.
+
+## Working rules
+
+- Treat Ghidra pseudocode as a hypothesis until checked against assembly and runtime behaviour.
+- State whether every address is a virtual address, relative virtual address or file offset.
+- Do not apply community hex patches to the original executable. Community offsets are leads only.
+- Do not publish original game assets, executable bytes, generated Ghidra data or raw decompiler dumps.
+- Keep compatibility shims and test harnesses separate from faithful recovered game logic.
+- Add or update tests before changing shim or reconstructed behaviour.
+
+## Next concrete tasks
+
+1. Rename startup functions and important globals in the Ghidra project; the byte-checked startup chain is documented in `docs/STARTUP-PLATFORM.md`.
+2. Export and inspect `FUN_00401710`, `FUN_004015f0`, `FUN_00403110`, `FUN_0044d760` and renderer callers in detail.
+3. Classify the callers of `FUN_00403340` from `function-calls.tsv` and group remaining file-format loads; the helper, initial interface preload, EDY sprite cells and core PCX loader are documented in `docs/FILE-LOADERS.md` and `docs/PCX-LOADER.md`.
+4. Write a small black-box runtime probe that can launch, capture and close the game repeatably.
+5. Test shim palette behaviour against menu screenshots and focused bitmap fixtures.
+6. Continue the driver/season-end reconstruction from `docs/DRIVER-SEASON-END.md`: attribute ordering, direct behavioural uses, exact main season-end development branches and the main `car+0x514` state machine are reconstructed. Remaining work is precise response/state naming, unexplained car-status values 6 and 7, and detailed behaviour of individual contract-offer screens. The central contract-completion path and the fallback/swap paths are already proven to omit the retired-driver check.
+7. Continue the calendar/season-limit reconstruction from `docs/CALENDAR-SEASON-LIMIT.md`: worst-case race-processing queue usage is bounded below the 80-record capacity, network replication is reconstructed, season-gated event types 1 and `0x1e` are reconstructed, and no fixed ten-year financial/regulation table has been found. Remaining work is user-action calendar appends outside the bounded race-processing segment and identification of the data following the queue

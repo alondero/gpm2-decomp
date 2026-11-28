@@ -1,0 +1,35 @@
+# Supplied copyrighted game content and local media
+GPM2/
+
+# Local machine and agent configuration
+.claude/
+.devin/
+CLAUDE.local.md
+
+# Generated native build and runtime artifacts
+build/
+runtime/
+*.exe
+*.obj
+*.exp
+*.lib
+*.ilk
+*.pdb
+
+# Large local reverse-engineering state and raw outputs
+analysis/ghidra/
+analysis/reports/
+analysis/*.png
+.playwright-cli/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[co]
+.pytest_cache/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Accidental Windows shell output file
+NUL

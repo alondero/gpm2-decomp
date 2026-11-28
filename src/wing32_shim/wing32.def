@@ -1,0 +1,12 @@
+LIBRARY WING32
+EXPORTS
+    WinGCreateDC
+    WinGRecommendDIBFormat
+    WinGCreateBitmap
+    WinGGetDIBPointer
+    WinGGetDIBColorTable
+    WinGSetDIBColorTable
+    WinGCreateHalftonePalette
+    WinGCreateHalftoneBrush
+    WinGStretchBlt
+    WinGBitBlt
