@@ -42,76 +42,57 @@ The car-component arc is documented through:
 - legitimate and covert technology acquisition, including the confirmed trade-helper indexing defect;
 - security enquiries, repeat-offence escalation, security adviser records, contract hiring, termination, expiry, automatic computer-team renewal and per-race security costs.
 
-The finance arc has started. `docs/FINANCE.md` currently documents:
+The finance ledger control semantics are completely closed in `docs/FINANCE.md`:
 
-- the two 32-category team ledgers at `0x0069f51a` and `0x0069f59a`;
-- the balance-sign rule in `FUN_00475390`;
-- transaction-category names for types 3-30, including type 23 as Security;
-- types 0-2 are control operations rather than displayed categories; type 1 additionally clears the year-to-date ledger, and all three clear the current-race ledger.
+- control types 0/1/2 resolved, with the complete census of 7 direct `FUN_004752c0` call sites and 69 `FUN_00475390` call sites;
+- the exact lifecycle clear timeline for new game, save load, race completion and season rollover;
+- ordering quirks, including the Security Officer enquiry insufficient-funds ledger-overstatement bug;
+- category 31 proven unused and unreachable via static `.text` scan (no direct calls or literal references).
 
-The GPM2-Mac external review has added locally validated facts:
+Post-race career economy and race-result financial formulas are byte-pinned in `docs/FINANCE.md`, including:
 
-- the upstream static recompiler mechanically translates the same oracle and compiles, but this is not decompilation evidence;
-- BUG-022 immediate bytes at file offsets `0x30992` and `0x30996` are confirmed, and VA `0x431597` is `c6 45 9e 0e`;
-- BUG-024 VA `0x4ae353` is confirmed as `83 f8 01`;
-- BUG-026 VA `0x4f51c6` is confirmed as `8b 45 08`;
-- the executable has 52,954 relocation entries;
-- relocation-seeded discovery, MSVCRT20 semantics and the upstream bug catalogue are valuable leads, but upstream gameplay and completion claims remain unproven.
+- the Overheads double-charge bug and the facility-upkeep status-index bug (`0x007176b0` indexed by status byte instead of facility index);
+- AI bank-balance rollback to `0x0069f504`;
+- 32-installment loan amortization, FIA grants, prize money, department/driver payroll and pay-driver sponsor income.
 
-## Immediate phase: close the finance ledger control semantics
+The security adviser model is closed in `docs/CAR-COMPONENTS.md`:
 
-This is the next work item. Do not reprioritize away from it unless the user explicitly redirects you.
+- `FUN_004b82a0` VA `0x004bad45` computes `(adviser >> 1) + 2` for a headline-only newspaper breach story (`0x2c`, `"%s Lose %s Technology - Security Breach Blamed"`, inverted frequency, no state mutation);
+- actual espionage protection is in season-end `FUN_004bedf0` VA `0x004bf12b` (`(rand() * (adviser + 1)) / 0x7fff > 0` gating `FUN_00464a80`);
+- negotiation helpers `FUN_004f2d90`, `FUN_004f2d30` and `FUN_004f1dc0`/`FUN_004f1d00`/`FUN_004f1d60` decoded and pinned.
 
-Complete these questions in order:
+The GPM2-Mac evidence consolidation is complete:
 
-1. Identify every caller and exact meaning of finance transaction control types 0, 1 and 2.
-2. Determine exactly when the current-race ledger and year-to-date ledger are cleared, especially around:
-   - race completion;
-   - season rollover;
-   - loading a save;
-   - starting a new game.
-3. Resolve category 31, or prove it is unused/unreachable and document the evidence boundary precisely.
-4. Preserve and document the exact order of ledger clearing, balance mutation and any UI/news side effects.
+- BUG-022 byte-pinned (`0x0069defd` -> `0x006b60d0` manufacturer index and `FUN_004bf630` season-end upgrade deduplication);
+- BUG-024 byte-pinned (`FUN_004adb60` vs `FUN_004ae600` `.gcf` 16 vs 30 engine-byte mismatch, documented in `docs/FILE-LOADERS.md`);
+- BUG-026 byte-pinned (`FUN_004f50e0` `BringWindowToTop`/`SetActiveWindow`/`FUN_004f81f0`);
+- BUG-023 resolved: upstream's `0x00638818` qualifying-time hypothesis is refuted — the field holds the current lap copied from `car+0x4e4/4e6/4e8`, documented in `docs/RACE-CAR-STATE.md`;
+- relocation-seeded discovery added to `tools/pe_inventory.py`: 52,954 relocations, 259 import thunks (149 missing from Ghidra), 1,650 direct-called + 418 reloc-only + 206 dead-scan `55 8b ec` prologues (0 missing from Ghidra);
+- MSVCRT20 simulation equivalence requirements recorded in `docs/BASELINE.md`.
 
-Required outputs:
+The first Rung 2 (function equivalence) reconstructed M5 simulation core has landed:
 
-- byte pins in `tests/test_community_claims.py` before relying on each new claim;
-- an updated `docs/FINANCE.md` with evidence boundaries clearly marked;
-- a short note in this prompt's handoff section saying what is now complete and what remains;
-- full verification green.
+- `src/game/m5_sim.h` and `src/game/m5_sim.c` compile cleanly with MSVC x86 `/W4 /WX /O2` via `tools/build_m5_sim.py`;
+- `tests/native/m5_sim_test.c` verifies the RNG, ledger/transaction semantics, both overhead bugs, loan amortization, security helpers and rolls, part costs, car score, 107% cutoff, lap-time compare and driver performance;
+- `tests/test_m5_sim.py` builds and runs the native suite inside the standard verification gate.
 
-Useful method:
+Wave 7 added byte-pinned driver-performance, supplier/security-contract and qualifying timing-table evidence:
 
-1. Start from direct call references to `FUN_004752c0` and `FUN_00475390`.
-2. Classify callers by control type and subsystem.
-3. Pin the exact instructions that clear one or both ledgers.
-4. Trace season rollover and race-completion paths already documented in `docs/DRIVER-SEASON-END.md`, `docs/CALENDAR-SEASON-LIMIT.md` and related files.
-5. Use Ghidra only as a map; confirm against assembly bytes.
+- `FUN_00511300` driver performance is reconstructed in `gpm2_driver_performance_full`: exact attribute weights, wet-weather addition, team-quality cube/square-root adjustment, stale-car penalty, player-team component minimum, component exclusions, final `>55 -> 50` cap and the uninitialized-minimum evidence boundary;
+- the four supplier/security negotiation screens are mapped: tyres `FUN_004f38d0`, fuel `FUN_004f3d40`, parts `FUN_004f4190`, security `FUN_004f4600`; their inclusive length gates, price-discount formulas, 250/100 rounding and signed team-negotiation adjustments are reconstructed in `src/game/m5_sim.c` and documented in `docs/FINANCE.md`;
+- qualifying timing-table record construction, insertion ordering, duplicate-driver replacement, capacity and qualifying active flags are reconstructed in `gpm2_timing_table_insert` and documented in `docs/RACE-CAR-STATE.md`;
+- no self-contained AI qualifying lap-time generation formula has been isolated; `FUN_004972e0` remains intertwined race/session logic and must not be misrepresented as a proven qualifying generator;
+- staff negotiation and full downstream supplier-screen state machines remain open evidence boundaries (sponsor negotiation was later closed in wave 9).
 
-## Following objective: finish the security-effect question
+## Immediate phase: expand M5 career and race simulation recovery and Rung 2 equivalence
 
-After finance control semantics are complete, return to the unfinished security model:
+1. Reconstruct and byte-pin the remaining career simulation subsystems: merchandising negotiation and valuation, contract-offer screen state machines and merchandising negotiation, plus downstream branches of the now-mapped supplier/security screens. Sponsor negotiation/valuation was closed in wave 9.
+2. Reconstruct and byte-pin the core race-weekend simulation loop (`FUN_004972e0` lap progression, qualifying lap generation, fuel/tyre wear, pit-stop state machine, `FUN_00494890` pace/overtaking score, `FUN_0049bba0` close-racing/spin logic, and `FUN_004c5be0` full race-result and points processing). Treat `FUN_0050cd80` as an unproven ordering/scoring lead, not as confirmed qualifying generation.
+3. Expand `src/game/m5_sim.c` and `tests/native/m5_sim_test.c` alongside each byte-pinned formula to climb from Rung 2 (function equivalence) toward Rung 3 (subsystem equivalence) for post-race economy, season-end rollover and lap/race simulation.
 
-- In `FUN_004b82a0`, around instruction VA `0x004bad45`, the security adviser index is read and `(adviser >> 1) + 2` is combined with randomness. Determine the exact protection or espionage effect.
-- Decode negotiation helpers `FUN_004f2d90`, `FUN_004f2d30` and `FUN_004f1dc0` only as needed for that question.
+## Following objective
 
-Preserve these already documented quirks:
-
-- the security contract remaining-length byte can wrap from zero to 255;
-- the regular reset loop omits team 13;
-- the technology trade helper reads 19 bytes beyond the canonical technology-level position.
-
-## Then consolidate the GPM2-Mac evidence
-
-After the active finance/security arc is closed, perform a small evidence-consolidation phase rather than drifting into a full porting effort:
-
-1. Add permanent byte pins for the already confirmed BUG-022, BUG-024 and BUG-026 bytes.
-2. Investigate the semantic meaning of BUG-022 and BUG-024 in the relevant loader/new-career documentation.
-3. Investigate BUG-023 only as a controlled fastest-lap/race-result scenario; do not accept upstream's interpretation without proof.
-4. Add relocation-seeded callback/function discovery to our inventory tooling. Classify import thunks, dead scan candidates and true functions separately before comparing against Ghidra.
-5. Record MSVCRT20 equivalence requirements in the appropriate docs before deep simulation work: exact `rand`, exact `qsort` ordering, MSVC-specific formatting and x87 precision boundaries.
-
-Do not vendor or copy upstream GPM2-Mac code. It has no license grant. Reimplement useful ideas cleanly.
+Continue earlier incomplete milestones (M2 startup/platform, M3 remaining loaders, M4 menu/game-state shell) as needed to connect the faithful M5 simulation core toward M6 standalone execution.
 
 ## Completion direction
 
@@ -136,6 +117,15 @@ Before ending any session:
 
 ## Latest handoff state
 
-- `docs/GPM2-MAC-LEARNINGS.md` has been added as an evidence report from the external GPM2-Mac review.
-- No finance control semantics have been completed beyond the facts already recorded in `docs/FINANCE.md`.
-- The next session should start with finance control types 0, 1 and 2.
+- `python tools/verify.py` reports exactly: `verification green: python compile, shim build, native shim test, Python tests`.
+- Finance ledger control semantics, post-race career economy, race-result finances and the security adviser model are fully closed, byte-pinned and documented in `docs/FINANCE.md` and `docs/CAR-COMPONENTS.md`.
+- The GPM2-Mac evidence consolidation (BUG-022/023/024/026, relocation-seeded discovery, MSVCRT20 equivalence notes) is complete.
+- The first Rung 2 M5 simulation core (`src/game/m5_sim.h`, `src/game/m5_sim.c`, `tests/native/m5_sim_test.c`, `tools/build_m5_sim.py`, `tests/test_m5_sim.py`) is landed and green.
+- Wave 7 driver performance, supplier/security pricing and qualifying timing-table insertion are reconstructed, byte-pinned, documented and natively tested.
+- Wave 9 closed sponsor negotiation/valuation: `FUN_0047e350` availability, `FUN_0047e590` zone valuation, `FUN_0047b040` acceptance and the `FUN_0047b280` offer-term recommendation arithmetic are byte-pinned and reconstructed as `gpm2_sponsor_zone_value`, `gpm2_sponsor_available`, `gpm2_make_sponsor_offer_term` and `gpm2_evaluate_sponsor_offer` in `src/game/m5_career.c`. Important quirks: zone value has no final `sponsor * 1000` term after rounding; network mode floors relationship percentage at 10 rather than dividing value by 10; availability accepts immediately in network mode; contract length uses `relationship*16/exposure`, clamp 4..16, round down to even, then `20 - ratio`. Staff evidence was narrowed: `FUN_0041fa00` creates replacement/free-agent staff records and `FUN_0041fd80` opens the contract screen, while indirect callback `FUN_00422a10` is the next unexported decision-flow lead. Merchandising negotiation, staff decision arithmetic and full contract-screen state machines remain open.
+- Wave 8 added byte-pinned per-tick race-loop pieces: the 600-tick race minute and 1/10-second tick resolution, the per-car lap/session timer cascade with cosmetic `rand()*90/0x7fff` jitter hundredths, the two-hour session freeze to state `0x87`, weather change arithmetic (1..4 cycling with exact two-roll ordering), the wreck-state `0x8c` nine-tick timeout and the terminal mechanical-retirement severity rolls including the player-team write-off case (`gpm2_race_car_timer_step`, `gpm2_race_weather_step`, `gpm2_race_retirement_severity` in `src/game/m5_race.c`). `FUN_004972e0` is now mapped as the per-car lap-completion handler (not the per-tick loop): completion counters, wear/best-lap calling order, time-accelerated extra wear loops, qualifying insertion with genuine simulated lap times, finish detection and the first-finisher field freeze. The AI qualifying lap-time question is resolved as a boundary: no separate generation formula exists � times emerge from the per-tick movement/pace simulation, whose track-movement integration (`car+4` advancement, overtaking states `0x71/0x72`, pit states `0x84/0x85/0x86`, spin states `0x0c/0x80/0x83`) is the next open recovery target.
+- Wave 10 closed staff contract negotiation: `FUN_00423180` (reached from the `FUN_00422a10` decision callback registered by `FUN_0041fd80`) is byte-pinned and reconstructed as `gpm2_evaluate_staff_offer` in `src/game/m5_career.c` � attempt cap 3 with the `0x47`/`-1` specials, length > 5 -> `0xe`, the renegotiation threshold `(fin_b0>>2)*(quality_a>>2)/32 + fin_a8`, the `(drop*5+100)*current/100` counter, lowball tiers `offered*100/90` and `offered*100/75` (note mild lowballs reject while deep lowballs counter), rounds percent ladder 50/100/102/105/110 with the player-team (`0xd`) override `personality*20+20`, quality-diff scaling `*10` clamped to minimum 1, the rounds>2 minimum length 2/3, the weak-department 75% budget demands (type 7 uses unsigned `team_invested*param6/100` vs `fin_b8*75/100` when `param6 <= 9`), terminal facility `> 5` -> `0xc` and age `>= 0x41` -> `0xd` gates. Documented in `docs/DRIVER-SEASON-END.md`. Remaining staff boundaries: `FUN_0041de80` quality helper, `FUN_00422a10` control plumbing, `FUN_00423b40` hire/fire record writes.
+- Wave 10 also pinned race movement pieces in `docs/RACE-CAR-STATE.md`: the alternate per-tick clock cascade at VA `0x0048c458` (plain +1 per tick, rolls at `0x3c` � wave 12 later resolved the relationship as one integrated lap-clock cascade, so treat this helper as an isolated arithmetic fragment rather than a competing clock model), the slow-lap retirement (car+0x4e4 > 4 forces state `0x82`, severity byte +`0x14`), and the spin/off-track recovery counter arithmetic (phase wraps at `0x10`). Reconstructed as `gpm2_race_alt_clock_step`, `gpm2_race_recovery_counters`, `gpm2_race_slow_lap_retirement`, `gpm2_race_retirement_severity_add` in `src/game/m5_race.c`. Precise evidence boundaries recorded for spin exit table reload, state `0x80` tile/boundary exits, overtaking states `0x71/0x72`, pit states `0x84/0x85/0x86` and car+4 movement integration � all inseparable from tile/collision world state so far.
+- The next session should continue with merchandising contract screens, remaining staff/contract plumbing, or integrating the now-recovered race movement arithmetic into a higher-level subsystem-equivalence harness.
+- Wave 11 recovered the race movement integration arithmetic (the last major M5 gap) with the track tables as data inputs, documented in `docs/RACE-CAR-STATE.md`: per-tick `car+0xe` distance accumulator `(pace*0x6e0)/36000` clamped at zero (plus the dead `/3600000` computation), the threshold word `DAT_00661208` triggering one step of `car+4 += 2` per tick, exact-equality sector markers `DAT_0066d258`/`DAT_0066d25c`, wrap `car+4 = car+4 - len + 2` mapping positions into `[2, len)`, the speed-class/braking-flag update and the `(4 - driverbyte)*4` aggression byte. Track-row byte offset is `(pos & 0xfffffffe) * 7` over 7-word rows at `0x006811a2` (x/y/heading at +0/+2/+4, speed class at +8). Tile semantics resolved: tiles `0x71`/`0x72`/`0x73` are overtaking-lane markers latched into `car+0x6c` (not states), tile `0x70` is the pit-entry tile. Overtaking resolution byte-pinned: crash roll `(rand()*250)/0x7fff < 4 - driverbyte` (lanes `0x006adb30`/`0x006adb34`), incident bytes `(rand()*3)/0x7fff + 10` and the both-crash roll in exact rand order; position restores to pre-step after the manoeuvre. `FUN_0049b730` collision scan fully mapped: heading-probe offsets +/-3 through the byte table at `0x0049b857` (class 5 duplicates the (-3,-3) probe so (+3,-3) never occurs — preserved), clamps x `[0,0x27e]`/y `[0,0x1b7]`, skip states `0x0f/0x87/0x82/0x8d/0x85/0x13/0x8e`, radius-5 proximity via `FUN_00403710` into `DAT_00645dd8`. Pit decisions byte-pinned: desire clamp up to `4 - driverbyte(0x2f)` past half distance, `(rand()*100)/0x7fff < car+0x50d` then `driverbyte(0x2d) <= (rand()*6)/0x7fff` locks `car+0x50d = 100` and `car+0x50e = (rand()*(len-4))/0x7fff + 2`; reaching that position swerves into state `0x80` toward the pit tile. `FUN_00495a20` pit lane: `car+0x578 = (uint32)(car+0x57a * pitlen) / 0xbe` unsigned, per-team bay rows at `0x006907c2`, service counter `car+0x64`, fumbled-stop delay `(rand()*100)/0x7fff < 4 - driverbyte` sets `0x32`, exit constants `car+0x530 = 7000`/`car+0x536 = 16000` and `car+0x80 = (car+4 * 0xdc)/(word at 0x006811a0)`. State `0x80` exit condition byte-pinned (bands `[5,0x1c2]`/`[5,0x276]`, probe tiles `0x60`/`0x75` asymmetric, tick byte `0x14`). Reconstructed as `gpm2_race_movement_speed_delta`/`gpm2_race_movement_accumulate`/`gpm2_race_movement_step`/`gpm2_race_track_row_offset`/`gpm2_race_blocked_speed_clamp`/`gpm2_race_collision_probe`/`gpm2_race_collision_skip_state`/`gpm2_race_overtake_crash_resolution`/`gpm2_race_pit_decide`/`gpm2_race_pit_desire_clamp`/`gpm2_race_pitlane_progress`/`gpm2_race_pitstop_delay_roll`/`gpm2_race_pit_exit_scale`/`gpm2_race_tile_offline`/`gpm2_race_state80_exit` in `src/game/m5_race.c`. Those wave-11 remnants were closed in wave 12; see the next bullet.
+- Wave 12 closed the final small movement/collision callee arithmetic in `docs/RACE-CAR-STATE.md`: `FUN_00403710` is an inclusive Chebyshev-square proximity test that always exports the larger absolute delta through `DAT_006be6e4`; `FUN_004a1b80` maps heading pairs through eight direction classes, unsigned-bypasses headings outside 0..15, clamps x/y to `[3,0x27c]`/`[3,0x1b7]` with strict upper triggers and packs x/y in EAX; `FUN_00524aa0` exact-scans then fallback-scans geometry rows in offset bands [-1,1], [-4,5] and [-14,15] with rows outermost, dx next and dy innermost; `FUN_0049aa90` uses radius 9, absolute `car+4` gap relevance `<=0x1f4` or either position `<=0x32`, mode/ordering gates and the first `(rand()*0x39)/0x7fff` avoidance roll against signed driver byte lane `0x006adb34`; the timer mystery is resolved as one integrated lap clock, not an alternate-clock selector. Reconstructed as `gpm2_race_proximity_test`, `gpm2_race_lateral_move`, `gpm2_track_position_from_pixel`, `gpm2_race_collision_test_candidate`, `gpm2_race_collision_reposition_pos`, `gpm2_race_evade_tile_offsets`, `gpm2_race_collision_evade_choice` and `gpm2_race_lap_clock_step` in `src/game/m5_race.c` with native coverage in `tests/native/m5_sim_test.c`. Remaining race boundary: global-loop integration and the later incident/commentary random rolls/message side effects around `FUN_0049aa90`, rather than the small arithmetic callees themselves.

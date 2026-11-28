@@ -199,6 +199,80 @@ class PEImage:
         walk(root_offset, [])
         return results
 
+    def relocations(self):
+        directory = self.directory(5)
+        offset = self.rva_to_offset(directory['rva'])
+        if offset is None:
+            return []
+        entries = []
+        pos = offset
+        end = offset + directory['size']
+        while pos + 8 <= end:
+            page_rva, block_size = struct.unpack_from('<II', self.data, pos)
+            if page_rva == 0 or block_size < 8:
+                break
+            for index in range((block_size - 8) // 2):
+                entry = struct.unpack_from('<H', self.data, pos + 8 + index * 2)[0]
+                rtype = entry >> 12
+                if rtype == 0:
+                    continue
+                site_rva = page_rva + (entry & 0xfff)
+                entries.append({'rva': site_rva, 'va': self.image_base + site_rva, 'type': rtype})
+            pos += block_size
+        return entries
+
+    def discover_code_entries(self, ghidra_functions=None):
+        text = next((s for s in self.sections if s['name'] == '.text'), None)
+        if text is None:
+            raise PEFormatError('missing .text section')
+        text_va = text['va']
+        code = self.data[text['raw_offset']:text['raw_offset'] + text['virtual_size']]
+        iat_vas = {entry['va'] for module in self.imports() for entry in module['entries']}
+        import_thunks = set()
+        e8_targets = set()
+        prologues = set()
+        for index in range(len(code)):
+            byte = code[index]
+            if byte == 0xE8 and index + 5 <= len(code):
+                relative = struct.unpack_from('<i', code, index + 1)[0]
+                target = text_va + index + 5 + relative
+                if text_va <= target < text_va + text['virtual_size']:
+                    e8_targets.add(target)
+            elif byte == 0xFF and index + 6 <= len(code) and code[index + 1] == 0x25:
+                if struct.unpack_from('<I', code, index + 2)[0] in iat_vas:
+                    import_thunks.add(text_va + index)
+            if byte == 0x55 and code[index:index + 3] == b'\x55\x8b\xec' and (index == 0 or code[index - 1] in (0xCC, 0xC3, 0x90)):
+                prologues.add(text_va + index)
+        reloc_code_targets = set()
+        relocation_count = 0
+        for entry in self.relocations():
+            relocation_count += 1
+            if entry['type'] != 3:
+                continue
+            entry_offset = self.rva_to_offset(entry['rva'])
+            if entry_offset is None or entry_offset + 4 > len(self.data):
+                continue
+            value = struct.unpack_from('<I', self.data, entry_offset)[0]
+            if text_va <= value < text_va + text['virtual_size']:
+                reloc_code_targets.add(value)
+        result = {
+            'relocation_count': relocation_count,
+            'import_thunks': sorted(import_thunks),
+            'direct_called_functions': sorted(prologues & e8_targets),
+            'reloc_only_callbacks': sorted((prologues & reloc_code_targets) - e8_targets),
+            'dead_scan_candidates': sorted(prologues - e8_targets - reloc_code_targets),
+            'other_reloc_code_targets': sorted(reloc_code_targets - import_thunks - prologues),
+        }
+        if ghidra_functions is not None:
+            ghidra_set = set(ghidra_functions)
+            result['ghidra_comparison'] = {
+                'ghidra_count': len(ghidra_set),
+                'thunks_missing_from_ghidra': sorted(set(result['import_thunks']) - ghidra_set),
+                'prologues_missing_from_ghidra': sorted(prologues - ghidra_set),
+                'other_reloc_targets_not_in_ghidra': sorted(set(result['other_reloc_code_targets']) - ghidra_set),
+            }
+        return result
+
     def resource_summary(self):
         rows = []
         for resource in self.resources():
@@ -272,8 +346,33 @@ def main():
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--strings', type=Path)
     parser.add_argument('--resource-strings', type=Path)
+    parser.add_argument('--discover-functions', action='store_true')
+    parser.add_argument('--ghidra-functions', type=Path)
     args = parser.parse_args()
     image = PEImage(args.exe)
+    if args.discover_functions:
+        ghidra_functions = None
+        if args.ghidra_functions:
+            ghidra_functions = []
+            for line in args.ghidra_functions.read_text(encoding='utf-8').splitlines()[1:]:
+                column = line.split('\t')[0]
+                if column:
+                    ghidra_functions.append(int(column, 16))
+        discovered = image.discover_code_entries(ghidra_functions)
+        counts = {'relocation_count': discovered['relocation_count']}
+        for key, value in discovered.items():
+            if key in ('relocation_count', 'ghidra_comparison'):
+                continue
+            counts[key] = {'count': len(value), 'vas': value}
+        comparison = discovered.get('ghidra_comparison')
+        if comparison is not None:
+            counts['ghidra_comparison'] = {
+                'ghidra_count': comparison['ghidra_count'],
+                'thunks_missing_from_ghidra': {'count': len(comparison['thunks_missing_from_ghidra']), 'vas': comparison['thunks_missing_from_ghidra']},
+                'prologues_missing_from_ghidra': {'count': len(comparison['prologues_missing_from_ghidra']), 'vas': comparison['prologues_missing_from_ghidra']},
+                'other_reloc_targets_not_in_ghidra': {'count': len(comparison['other_reloc_targets_not_in_ghidra']), 'vas': comparison['other_reloc_targets_not_in_ghidra']},
+            }
+        print(json.dumps(counts, indent=2))
     if args.strings:
         with args.strings.open('w', encoding='utf-8', newline='\n') as stream:
             stream.write('file_offset\trva\tva\tencoding\tvalue_json\n')

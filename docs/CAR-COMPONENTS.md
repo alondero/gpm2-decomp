@@ -377,7 +377,35 @@ current: 0x0069f14e + team * 0xe78
 limit:   0x0069f152 + team * 0xe78
 ```
 
-This directly connects the development input consumed by the component-progress loop to a visible progress/resource bar. The same helper uses `0x0069f142/0x0069f146` for selector 0 and `0x0069f136/0x0069f13a` for selector 2; their exact user-facing names remain open.
+This directly connects the development input consumed by the component-progress loop to a visible progress/resource bar. All three bars are now resolved by `FUN_004c1130`: selector 0 (`0x0069f142`/`0x0069f146`) is the Design output (chassis design), selector 1 (`0x0069f14e`/`0x0069f152`) is the Engineering output (component development), and selector 2 (`0x0069f136`/`0x0069f13a`) is the Mechanics output.
+
+### Workforce production outputs (`FUN_004c1130`, `FUN_004c1580`, `FUN_004d14f0`)
+
+`FUN_004c1130` computes each team's per-race workforce outputs. Each department total is split by its allocation percentage word into a primary part (`pct * total / 100`) and a secondary part (`(100 - pct) * total / 100`):
+
+| Department | Total formula | Facility boost |
+|---|---|---|
+| Mechanics (`0x0069f132`/`0x0069f136`) | `chief_ability * 50 + sum_{k=0..4}(count[k] * (k + 1) * 20)` via `FUN_004c1580` | none |
+| Design (`0x0069f13e`/`0x0069f142`) | `sum_{k=0..4}(count[k] * (k + 1) * 20)` | facility 0 (`0x0069eb5a == 2`): `* 3 >> 1` |
+| Engineering (`0x0069f14a`/`0x0069f14e`) | `sum_{k=0..4}(count[k] * (k + 1) * 20)` | facility 1 (`0x0069eb5b == 2`): `* 3 >> 1`; active test driver plus test car (`FUN_004d14f0`): `* 110 / 100` |
+
+Only Mechanics includes the chief's ability term; Design and Engineering sum only the staff-count terms. `FUN_004d14f0` also boosts technology manufacturing by `* 105 / 100` inside `FUN_004c1e10`.
+
+### Supplier contract expiry and auto-renewal (`FUN_004cbd90`)
+
+All four supplier contract bytes decrement unconditionally once per regular team update (byte arithmetic, wrapping from 0 to 255):
+
+| Contract | Selector byte | Supplier byte | Length byte |
+|---|---|---|---|
+| Fuel | `0x0069eb4b` | `0x0069eb48` | `0x0069eb4a` |
+| Tyres | `0x0069eb3f` | `0x0069eb3c` | `0x0069eb3e` |
+| Parts | `0x0069f971` | `0x0069eb44` | `0x0069f970` |
+| Security | `0x0069eb52` | `0x0069eb50` | `0x0069eb51` |
+
+When a decrement reaches exactly zero:
+
+- player-controlled teams (`0x0069eb3b == 1`) get the expiry event and their supplier/adviser byte is set to 5 (`None`);
+- AI-controlled teams (`0x0069eb3b == 0`) auto-renew: Fuel picks the engine's fuel-supplier byte `0x0069df02` with contract length `16 + (4 - users) * 2` via `FUN_004f1c20`; Tyres and Parts pick `team_quality_byte (0x0069f2a3) >> 1` with length `n >= 5 ? 16 : 16 + (5 - n) * 2` via `FUN_004f0da0` and `FUN_004f1f20`; Security picks `team_quality_byte >> 1` with fixed length 16.
 
 ## Player-facing allocation controls
 
@@ -482,7 +510,7 @@ For each incomplete line, `FUN_004c1e10`:
 2. multiplies those rates by 4 in the final update of a season;
 3. scales all three rates by 105% when `FUN_004d14f0(team)` is true;
 4. calculates a target workload from the current progress decile and a per-line base cost;
-5. multiplies that workload by a batch count derived from the progress byte;
+5. multiplies that workload by a batch count derived from the progress byte (see the `local_28` quirk below);
 6. adds the three rates into the three progress dwords when they are below their thresholds;
 7. uses full target progress for the first two dwords and quarter target progress for the third;
 8. when all thresholds are satisfied, increments the progress byte and resets the three progress dwords for the next stage;
@@ -504,6 +532,8 @@ The initial per-line base workload values are:
 | 8 | ABS | 900 |
 
 The exact meanings of the three production rates are not yet proven, but they are separate parallel inputs into three production stages rather than one combined workforce value.
+
+The `local_28` batch counter carries across technologies: it is zeroed once before the nine-line loop (VA `0x004c1f2a`) and incremented inside the per-line batch loop (VA `0x004c216b`) without being reset between lines, and the loop stops at `local_28 >= 0xb`. Batches consumed by earlier lines therefore reduce the multiplier available to later lines in the same update. Preserve this quirk.
 
 `FUN_004641b0` stop-work behaviour for technologies is now clear: it clears all three per-line words and all three progress dwords for the affected technology line, then displays the Chief Engineer message about acquiring a part currently being manufactured.
 
@@ -927,4 +957,29 @@ remaining_contract_length = 16
 
 The team quality byte used here is `0x0069f2a3 + team * 0xe78`.
 
-In the same outer update, `FUN_004b82a0` performs financial transaction type `0x17` using the dword at `0x0069eb54`. Thus the stored contract cost is processed once per regular race/update cycle. The exact transaction-category name remains open, but the type and timing are byte-proven.
+In the same outer update, `FUN_004b82a0` performs financial transaction type `0x17` using the dword at `0x0069eb54`. Thus the stored contract cost is processed once per regular race/update cycle. In `docs/FINANCE.md`, transaction type `0x17` (23) is now byte-proven as Security.
+
+### Security contract negotiation helpers
+
+`FUN_004f2d90` validates the negotiated contract length: a length below 1 race is silently rejected, and a length above 16 races is rejected with the `Contracts Department` message `"I'm sorry, we will not sign any contract longer than 16 races."`. The accepted range is therefore 1–16 races.
+
+`FUN_004f2d30(adviser_index, length_races)` computes the expected per-race price:
+
+```text
+discount_pct = ((length_races - 8) / 4) * 2   # signed C division toward zero
+expected     = FUN_004f1d60(base_cost, discount_pct, 250)
+```
+
+where `base_cost` is `dword[0x006dfa50 + adviser_index * 0x24]`. Because the division truncates toward zero, a contract of 1–4 races yields a negative `discount_pct` (-2), so the expected price is 102% of base cost rather than a discount.
+
+`FUN_004f1d00(value, pct, round_step)` scales by `(100 + pct) / 100` and `FUN_004f1d60(value, pct, round_step)` scales by `(100 - pct) / 100`, each rounding up to the next multiple of `round_step` whenever `round_step > 1`. `FUN_004f1dc0(value, signed_pct, round_step)` is the signed wrapper dispatching `signed_pct >= 0` to `FUN_004f1d00` and `signed_pct < 0` to `FUN_004f1d60(value, -signed_pct, round_step)`.
+
+### Post-race security-breach news vs season-end espionage protection
+
+`FUN_004b82a0` (VA `0x004bac6f..0x004badde`) runs a post-race security-breach headline roll. It picks one team — with 60% probability uniformly from `0 .. FUN_004ab610()-1` (the controlled-team count) and with 40% probability from `FUN_004ab610() .. FUN_004ab610() + FUN_004ab760() - 1` (the AI-team count) — checks the team is active (`status == 0` or `1`), computes `denom = (adviser_index >> 1) + 2` from adviser byte `0x0069eb50` (VA `0x004bad45`), and rolls `(rand() * denom) / 0x7fff == 0`. On a hit it picks a random component `0..18`, excluding `8` (Fuel Injection), `9` (Radiator) and `16` (Skirt) via `FUN_004ce4c0` and `10` (Fuel Tank); if `FUN_004c9950(team, component) > 1` it emits newspaper story `0x2c` via `FUN_004e59b0(0x2c, team, component)` — `FUN_004e5b00` formats resource string `0x271e` `"%s Lose %s Technology - Security Breach Blamed"` with image `img12519.pcx`.
+
+This path ONLY appends a newspaper item to `0x005b4300`; it does not remove, downgrade or copy any team part or technology data. Moreover, because adviser index `0` is A1 Security (strongest) and `5` is None (weakest), `1 / ((index >> 1) + 2)` makes stronger advisers trigger the breach headline MORE often: 1/2 for A1 Security / Data Force, 1/3 for Silva / Champion, 1/4 for Sentry / None. Both quirks must be preserved.
+
+`FUN_004bedf0` (VA `0x004bf0ac..0x004bf161`), called during season-end rollover `FUN_004bc0b0`, is where `0x0069eb50` provides actual espionage protection. If the 13th-place team (`FUN_004c3bb0(12)`) is AI-controlled (`status == 0`), it picks a random victim `0..12` and a random component/technology `0..27`, reads the victim's adviser byte `0x0069eb50`, and rolls `(rand() * (adviser_index + 1)) / 0x7fff > 0` (VA `0x004bf12b..0x004bf147`). On success it calls `FUN_00464a80(victim, thief, component)` to genuinely copy superior part slots (for `component < 19`) or technology level (for `component >= 19`) to the thief. Here index `0` (A1 Security) gives a 1/32768 breach chance (`rand == 0x7fff` only), while index `5` (None) gives roughly a 5/6 breach chance.
+
+Separately, `FUN_004bbba0` (every 3rd race) performs AI-to-AI copying via `FUN_00464a80` without consulting `0x0069eb50` at all.

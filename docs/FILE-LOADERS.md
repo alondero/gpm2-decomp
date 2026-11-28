@@ -376,3 +376,12 @@ Each wrapper passes the file to shared remapping engine `FUN_0040fae0`. `FUN_004
 ### `records.dat`
 
 `records.dat` is exactly 962 bytes. The record display, loader and writer all use size `0x3c2`. The in-memory layout is sixteen 60-byte records (960 bytes) followed by a trailing count or status field at offset `0x3c0`. `FUN_004e5540` sorts the sixteen entries with `qsort` using comparator `FUN_004e5610`, compacts/validates the first fifteen entries, updates the trailing count and writes the fixed-size file through `FUN_00403510`. This is the persistent best-results/records table, not a season-indexed career structure.
+
+## Game configuration files (.gcf)
+
+`FUN_004ae600` is the `.gcf` writer and `FUN_004adb60` is the matching reader, and they disagree on the engine-table record size:
+
+- Writer `FUN_004ae600`: emits version word `3` (VA `0x004ae647`) and writes 1 byte (`engine+0x11`) for each of `0x10` = 16 engines at `0x0069def0 + i * 0x20 + 0x11` (VA `0x004aeeee`).
+- Reader `FUN_004adb60`: defaults the engine count to `0x10` = 16, raising it to `0x1e` = 30 ONLY when `version == 1` (VA `0x004ae353`); reading 30 engine bytes overflows past the 16-entry engine table `0x0069def0..0x0069e0ef` into `0x0069e0f0` and beyond.
+
+Evidence boundary: the bundled `DEFAULTS.GCF` is outside this worktree's hydration set, so its on-disk version word and entry count are not re-verified locally.

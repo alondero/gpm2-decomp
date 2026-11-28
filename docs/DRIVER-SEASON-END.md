@@ -300,3 +300,33 @@ They are not the same code path and should not be treated as redundant without f
 4. Ordinary hiring: locate the normal AI contract offer/acceptance scan and determine whether it reads `+0x6e` indirectly. Direct references alone are insufficient proof of absence if field pointers are used.
 5. Calendar rollover: reconstruct `DAT_005ca094`/`DAT_005ca098` progression and the effect of the 80-entry fixed calendar block.
 6. Career/history region: interpret `0x00716000`..`0x00716200` and `persname.dat` before treating the embedded driver/team/track strings there as simple static data.
+
+
+## Pole-position bonus attribution bug (`FUN_004c5be0`)
+
+Pinned at VA `0x004c643e`..`0x004c64ec`. After the 20-entry finisher loop, the pole-bonus block uses two different drivers: season points and team (constructor) points are credited to the actual pole sitter `DAT_00638ba7`, but the per-race, last-race and career pole bonus points are credited to `local_18` — the leftover driver index from the finisher loop (`[ebp-0x14]`), not the pole sitter. Preserve this split attribution exactly.
+
+## Driver contract negotiation base percentages (`FUN_00419950`)
+
+Pinned at VA `0x00419e6b`: the morale/prestige switch selects base acceptance percentages `50`, `100`, `105`, `110` and `125`. Pay drivers use an `11/10` acceptance threshold: the offer is rejected when `offered_salary > (backing * 11) / 10`.
+
+## Staff contract offer evaluation (`FUN_00423180`, VA `0x00423180`)
+
+Reached as the decision callback `FUN_00422a10` registered by `FUN_0041fd80` (the staff contract-input screen). `FUN_00422a10` itself is UI flow: it reads the four input-control values (control ids `0x64`, `0x96`, `0xc8`, `0xfa` via `FUN_00539c06`) and calls `FUN_00423180` with seven arguments: team word `0x006dc7e0`, staff type byte `0x006e9328` (4..7), roster index `DAT_0069c994`, then the four input values in order `0x64` (offered salary), `0x96` (contract length), `0xc8`, `0xfa` (the two up-front/bonus-style demands).
+
+Record fields are read from the type-specific staff tables (type 4 at `0x006b3d30` stride `0x4c`, type 5 at `0x006ac4e0` stride `0x4c`, type 6 at `0x006ad150` stride `0x4c`, type 7 at `0x0069d244` stride `0x4e`): byte `+1` current team, dword `+4` current salary, byte `+8` flag, word `+0xe` age, byte `+0x10` personality, word `+0x12` negotiation rounds, dword `+0x14`/`+0x18` minimum param1/param2. The per-negotiation attempt counter byte lives in the table at `0x0069eb30 + team*3704 + roster_index` plus a per-type offset (`0x785`/`0x7c7`/`0x7a6` for types 4/5/6); when it reaches 2 the global `DAT_0069c998` is set to 1.
+
+Evaluation order, all pinned in `test_wave10_staff_offer_evaluation`:
+
+1. attempts byte `>= 3`: return `0x47` when the staff member already belongs to the offering team and flag `+8` is zero, else `-1`. No increment in this path.
+2. Increment the attempt byte. Length above 5 returns `0xe`.
+3. Same-team renegotiation (`offer_team == current team`): no raise (`current >= offered`) returns 7. Otherwise a threshold `(fin_b0>>2) * (quality_a>>2) / 32 + fin_a8` must be met or 7 (globals `0x006b74b0`/`0x006b74a8`, quality byte `0x0069f2a6` per team at stride 3704). Counter-offer: when `drop = quality_a - quality_b + 1` (byte `0x0069f2a8`) is positive and `(drop*5+100)*current/100` exceeds the offer, return 1; otherwise accept (0).
+4. Poaching with `current > offered` (lowball): `offered*100/90 >= current` returns 7; else `offered*100/75 >= current` returns 8; else rounds `< 2` returns 9, otherwise counter 1. Note the tier ordering: mild lowballs are rejected outright while deep lowballs produce counter-offers.
+5. Poaching with `offered >= current`: length `< 1` returns 2. Percent ladder on rounds: 50/100/102/105/110 for rounds 0..4; rounds above 4 reads an uninitialised stack slot in the original (documented unknown, 0 in the port). When the offering team is `0xd` the ladder is overridden entirely by `personality*20+20`. The percent is then shifted by `(quality_a[current_team] - quality_a[offer_team]) * 10` and clamped to a minimum of 1. Counter demand `current*percent/100 >= offered` returns 8 when rounds `>= 2` (the `rounds > 1` quality-comparison branch beneath it is dead code in the original: `rounds < 2` implies `rounds <= 1`; it compared `FUN_0041de80` team qualities and returned 6).
+6. Moving down more than 5 quality points (`quality_a[offer] - quality_a[current] > 5`) returns 4.
+7. Rounds `> 2` impose a minimum length: 2, or 3 when moving up in quality; shorter offers return 3.
+8. Weak current department (`quality_a < 3`): type 7 compares `team_invested*param6/100` (unsigned, per-team dword `0x0069ed00`) against `fin_b8*75/100` (`0x006b74b8`) when `param6 <= 9`, returning 5; other types require both `param6` and `param7` to be at least `75%` of `fin_b8`/`fin_d0` (`0x006b74d0`), strictly, returning 5.
+9. Non-type-7 staff then enforce the record minimums: `param6 < +0x14` or `param7 < +0x18` returns 5.
+10. Terminal gates: byte `0x0069f2a2` of team `0x006dc7e0` above 5 returns `0xc`; age `>= 0x41` returns `0xd`; otherwise accept (0).
+
+Reconstructed as `gpm2_evaluate_staff_offer` in `src/game/m5_career.c` with native coverage in `tests/native/m5_sim_test.c` (`test_staff_negotiation`). The `FUN_0041de80` staff-quality helper, the control-input plumbing in `FUN_00422a10`, and the hire-fire record writes in `FUN_00423b40` remain UI/state-side evidence boundaries, not yet reconstructed.

@@ -41,5 +41,23 @@ class PEInventoryTests(unittest.TestCase):
         self.assertEqual(by_id[1], 'PUT IT RIGHT')
         self.assertEqual(by_id[3], 'THE DRIVER')
 
+    def test_relocation_seeded_discovery_and_classification(self):
+        self.assertEqual(len(self.image.relocations()), 52954)
+        result = self.image.discover_code_entries()
+        self.assertEqual(len(result['import_thunks']), 259)
+        self.assertEqual(len(result['direct_called_functions']), 1650)
+        self.assertEqual(len(result['reloc_only_callbacks']), 418)
+        self.assertEqual(len(result['dead_scan_candidates']), 206)
+        functions_tsv = ROOT / 'analysis' / 'ghidra' / 'baseline-initial' / 'exports' / 'functions.tsv'
+        if functions_tsv.exists():
+            ghidra_functions = []
+            for line in functions_tsv.read_text(encoding='utf-8').splitlines()[1:]:
+                column = line.split('\t')[0]
+                if column:
+                    ghidra_functions.append(int(column, 16))
+            comparison = self.image.discover_code_entries(ghidra_functions)['ghidra_comparison']
+            self.assertEqual(len(comparison['thunks_missing_from_ghidra']), 149)
+            self.assertEqual(comparison['prologues_missing_from_ghidra'], [])
+
 if __name__ == '__main__':
     unittest.main()
