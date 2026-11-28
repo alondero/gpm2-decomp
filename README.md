@@ -79,6 +79,11 @@ The runtime patch changes only the copied executable's built-in default CD drive
 
 Do not publish or commit the supplied game assets, original executable, generated Ghidra project, runtime executable copies, or raw decompiler output. Publishable work should be reconstructed source, clean tooling, tests and focused documentation.
 
+
+## Worktrees
+
+BuildMesh worktree hydration is defined in `.worktreeinclude` and documented in `docs/WORKTREE.md`. The default hydration set supports static recovery and verification without copying the complete 486 MB game asset tree into every worktree.
+
 ## Licence and content boundary
 
 The reconstructed source, compatibility tooling, tests and documentation in this repository are available under the MIT licence; see `LICENSE`.

@@ -1,0 +1,19 @@
+# BuildMesh copies these local, gitignored inputs into each spawned worktree.
+# Entries are root-relative. Directories copy recursively; missing entries are skipped.
+
+# Oracle executable and game data required by the byte-evidence tests, plus
+# the small SYSTEM directory used by the runtime launcher. TRACKS is about
+# 7.7 MB. The remaining GPM2 assets are roughly 478 MB and are not part of the
+# default worktree hydration set.
+GPM2/GPM2.EXE
+GPM2/DEFAULTS.GPS
+GPM2/TRACKS
+GPM2/SYSTEM
+
+# Local machine facts: Ghidra, Java, MSVC and shim/runtime locations.
+CLAUDE.local.md
+
+# Ghidra baseline project and exported evidence. Recovery sessions need the
+# pseudocode, assembly TSVs and export tables; keeping the project also lets a
+# worktree export additional functions without touching the main checkout.
+analysis/ghidra/baseline-initial
