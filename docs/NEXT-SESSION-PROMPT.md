@@ -11,7 +11,7 @@ Read `docs/ROADMAP.md` for the proof ladder, then read `docs/CAR-COMPONENTS.md` 
 - State whether addresses are virtual addresses, relative virtual addresses, or file offsets. Existing analysis normally uses virtual addresses.
 - Preserve original behaviour and quirks, including arithmetic overflow, indexing defects, asymmetric loops, and missing validation.
 - Do not modify files under `GPM2/`.
-- The project directory is not a Git repository; do not spend time trying to commit or push.
+- The project is a Git repository with the private GitHub remote `alondero/gpm2-decomp`. Preserve the ignore boundary: supplied game content, raw analysis output, local machine configuration and generated binaries stay out of Git.
 - Before handoff, run `python tools/verify.py` and require the exact success line: `verification green: python compile, shim build, native shim test, Python tests`.
 
 ## Current state
