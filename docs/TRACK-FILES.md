@@ -42,7 +42,7 @@ During race initialization `FUN_00487f10` consumes five-word groups for active c
 car+0x04 = word0
 car+0x00 = word1
 car+0x02 = word2
-car+0x10 = word3 * 2
+car+0x0a = word3 * 2
 car+0x66 = word4
 car+0x62 = car+0x66
 ```
@@ -62,3 +62,9 @@ u16 record_count
 Record zero begins at file offset 2. The first two record words are consistent with signed x/y centre-line coordinates. Later fields are edited by the track-data editor path `FUN_00525320`; exact meanings remain open. That editor can interpolate or fill selected fields across a range and can rewrite the entire fixed-size file through `FUN_00403510`.
 
 The record count is a signed/unsigned 16-bit value read as a word at the start of the destination buffer. It is normally close to the `.trk` stored sample count but is not byte-identical for every supplied track. The game does not appear to validate the relationship when loading. This distinction must be preserved: `.trk` and `.trd` are related, but one is not simply a redundant copy of the other.
+
+## Controlled standalone track loader
+
+`src/game/m5_track.c` is the first M6 asset-driven vertical slice. `gpm2_track_load` reads the three principal track files through host file input, truncating each read at the same maximum byte counts used by `FUN_00489800`: 20,000 bytes for `.trk`, `0x140` bytes for `.ttd` and `0xf63e` bytes for `.trd`. It returns a bitmask reporting which files opened; unlike the oracle caller, controlled callers are expected to check that mask and the recorded byte counts. The uppercase filename retry is only a host-filesystem adaptation for the supplied asset tree, not recovered oracle behaviour.
+
+The loader preserves the raw `.trk` words as well as the documented x/y point interpretation. This distinction matters because the oracle indexes the loaded buffer directly by track position: `gpm2_track_position_pixel` reproduces the pinned reads at word indexes `position` and `position + 1`, followed by the `-4` x/y bias. The derived doubled track length and even one-third/two-thirds sector positions are byte-pinned in `test_track_loader_sizes_and_derived_position_bytes`.

@@ -4,6 +4,12 @@
 #include "m5_sim.h"
 #include "m5_career.h"
 #include "m5_race.h"
+#include "m5_track.h"
+#include "m5_pcx.h"
+
+static int16_t test_s16_at(const uint8_t *bytes, int32_t offset);
+static void test_put_s16(uint8_t *bytes, int32_t offset, int16_t value);
+
 
 static int failures = 0;
 
@@ -1188,6 +1194,410 @@ static void test_car_pace(void) {
     CHECK(gpm2_calc_car_pace(&in, &heat, &rng) == 9000);
 }
 
+static void test_base_tyre_wear_calculation(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_base_wear_in_t in;
+    gpm2_race_base_wear_out_t out;
+    gpm2_rng_t rng;
+    memset(&in,0,sizeof(in)); in.wear_rate=90; in.session_mode=5;
+    memset(car,0,sizeof(car)); gpm2_msvc_srand(&rng,1);
+    in.tyre_type=6; in.wet_level=0; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==20);
+    in.wet_level=1; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==3);
+    in.wet_level=2; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==1);
+    in.tyre_type=7; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==10);
+    in.tyre_type=8; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==5);
+    in.tyre_type=9; in.session_mode=2; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==6);
+    in.session_mode=5; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==3);
+    in.tyre_type=10; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==2);
+    in.tyre_type=11; CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==1);
+    CHECK(out.rand_calls==0);
+
+    memset(&out,0,sizeof(out)); in.tyre_type=6; in.wet_level=0; in.player_controlled=0; car[0x21]=5;
+    gpm2_msvc_srand(&rng,1);
+    CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==20);
+    CHECK(car[0x78]==1 && car[0x79]==0);
+
+    memset(&out,0,sizeof(out)); car[0x78]=0; car[0x79]=0; in.player_controlled=1; in.correct_weather_tyre=7;
+    CHECK(gpm2_race_base_tyre_wear(car,&in,&rng,&out)==20);
+    CHECK(out.wrong_tyre_events==1 && car[0x78]==0 && car[0x79]==0);
+}
+
+static void test_raw_car_wear_view_roundtrip(void) {
+    uint8_t raw[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_car_wear_t view;
+    memset(raw,0,sizeof(raw));
+    raw[0x06]=8; raw[0x07]=0; raw[0x1a]=2; raw[0x1b]=0; raw[0x1e]=60; raw[0x1f]=0;
+    raw[0x21]=3; raw[0x72]=0x30; raw[0x5a1]=90; raw[0x70]=0x17; raw[0x7e]=10;
+    raw[0x511]=1; raw[0x517+3]=9; raw[0x518+3]=4; raw[0x519+3]=50;
+    gpm2_race_wear_view_load(raw,&view);
+    CHECK(view.state==8 && view.pit_phase==2 && view.laps_target==60 && view.current_lap==3);
+    CHECK(view.stability_input==0x30 && view.stability==90 && view.fuel_mix==0x17 && view.fuel==10);
+    CHECK(view.tyre_type==9 && view.tyre_age==4 && view.tyre_life==50);
+    raw[0x50d]=99; raw[0x50e]=0x34; raw[0x50f]=0x12;
+    gpm2_race_wear_view_load(raw,&view);
+    CHECK(view.pit_desire==99 && view.pit_schedule_position==0x1234);
+    raw[0x78]=0x56; raw[0x79]=0x34;
+    gpm2_race_wear_view_load(raw,&view);
+    CHECK(view.damage==0x3456);
+    view.stability=91; view.tyre_life=45; view.fuel=9; view.state=0x82;
+    gpm2_race_wear_view_store(raw,&view);
+    CHECK(raw[0x5a1]==91 && raw[0x519+3]==45 && raw[0x7e]==9 && raw[0x06]==0x82 && raw[0x07]==0);
+
+    memset(raw,0,sizeof(raw));
+    raw[0x5a2]=111; raw[0x5a3]=0; raw[0x5a4]=77; raw[0x5a5]=0;
+    gpm2_race_wear_view_load(raw,&view);
+    CHECK(view.wear_score==77);
+    view.wear_score=55;
+    gpm2_race_wear_view_store(raw,&view);
+    CHECK(raw[0x5a2]==55 && raw[0x5a3]==0);
+    CHECK(raw[0x5a4]==77 && raw[0x5a5]==0);
+}
+
+static void test_component_wear_step(void) {
+    int16_t condition[19];
+    uint8_t age[19];
+    uint8_t quality[19];
+    gpm2_race_component_wear_in_t in;
+    gpm2_race_component_wear_out_t out;
+    gpm2_rng_t rng;
+    int32_t i;
+
+    memset(&in,0,sizeof(in));
+    in.component_quality=quality;
+    in.condition=condition;
+    in.age=age;
+    for (i=0; i<19; i++) { condition[i]=30; quality[i]=10; }
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_component_wear_step(&in,&rng,&out);
+    CHECK(out.rand_calls==0 && out.components_worn==0);
+    CHECK(age[0]==1 && age[18]==1 && condition[3]==30);
+
+    memset(age,0,sizeof(age));
+    in.availability_mask=1u<<12;
+    condition[12]=30;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_component_wear_step(&in,&rng,&out);
+    CHECK(condition[12]==29 && age[12]==1);
+    CHECK(out.rand_calls==1 && out.components_worn==1);
+
+    memset(age,0,sizeof(age));
+    memset(&out,0,sizeof(out));
+    condition[12]=1;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_component_wear_step(&in,&rng,&out);
+    CHECK(condition[12]==48);
+    CHECK(out.rand_calls==2 && out.component_refills==1);
+
+    memset(age,0,sizeof(age));
+    memset(&out,0,sizeof(out));
+    condition[12]=1;
+    in.is_player_team=1;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_component_wear_step(&in,&rng,&out);
+    CHECK(condition[12]==0);
+    CHECK(out.rand_calls==1 && out.component_failures==1 && out.component_refills==0);
+
+    for (i=0; i<19; i++) { condition[i]=30; quality[i]=10; }
+    memset(age,0,sizeof(age));
+    memset(&out,0,sizeof(out));
+    in.availability_mask=1u<<3;
+    condition[3]=25;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_component_wear_step(&in,&rng,&out);
+    CHECK(condition[3]==24);
+    CHECK(out.rand_calls==2 && out.components_worn==1 && out.low_condition_warnings==1);
+}
+
+static void test_wear_service_tail(void) {
+    gpm2_race_car_wear_t car;
+    gpm2_race_wear_service_tail_in_t in;
+    gpm2_race_wear_service_tail_out_t out;
+    gpm2_rng_t rng;
+
+    memset(&car,0,sizeof(car));
+    memset(&in,0,sizeof(in));
+    car.tyre_type=9; car.tyre_life=50; car.fuel=10; car.current_lap=2;
+    in.weather_a=2; in.weather_b=3;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_wear_service_tail(&car,&in,&rng,&out);
+    CHECK(car.tyre_type==6 && car.damage==0);
+    CHECK(out.rand_calls==1 && out.tyre_correction_events==1);
+
+    memset(&car,0,sizeof(car));
+    memset(&out,0,sizeof(out));
+    car.tyre_type=9; car.tyre_life=50; car.fuel=10; car.current_lap=5;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_wear_service_tail(&car,&in,&rng,&out);
+    CHECK(car.tyre_type==9 && car.damage==1);
+    CHECK(out.rand_calls==1 && out.tyre_correction_events==1 && out.damage_writes==1);
+
+    memset(&car,0,sizeof(car));
+    memset(&out,0,sizeof(out));
+    car.tyre_type=6; car.tyre_life=10; car.fuel=2; car.current_lap=2;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_wear_service_tail(&car,&in,&rng,&out);
+    CHECK(car.damage==1);
+    CHECK(out.rand_calls==1 && out.damage_writes==2);
+
+    memset(&car,0,sizeof(car));
+    memset(&out,0,sizeof(out));
+    car.tyre_type=9; car.tyre_life=50; car.fuel=10; car.current_lap=2;
+    in.is_player_team=1;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_wear_service_tail(&car,&in,&rng,&out);
+    CHECK(out.rand_calls==1 && out.spin_incidents==1 && out.spin_messages==1);
+
+    memset(&out,0,sizeof(out));
+    in.player_spin_check=1;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_wear_service_tail(&car,&in,&rng,&out);
+    CHECK(out.rand_calls==0 && out.spin_incidents==1);
+}
+
+static void test_reliability_assessment(void) {
+    gpm2_race_car_wear_t car;
+    gpm2_race_reliability_assessment_in_t in;
+    gpm2_race_reliability_assessment_out_t out;
+    gpm2_rng_t rng;
+
+    memset(&car,0,sizeof(car));
+    memset(&in,0,sizeof(in));
+    car.fuel=1;
+    in.session_kind=5;
+    in.table_word_16=1;
+    in.table_word_18=1;
+    in.table_word_1a=50;
+    in.table_word_2c=50;
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK(out.reliability_flags==0 && out.incident_code==0 && out.incident_events==0);
+
+    in.table_word_16=0;
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK((out.reliability_flags&0x80u)!=0 && out.incident_code==0x11 && out.incident_events==1);
+
+    in.table_word_16=1;
+    in.table_word_1a=-91;
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK((out.reliability_flags&8u)!=0 && out.incident_code==0x0c);
+
+    in.table_word_1a=-1;
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK((out.reliability_flags&4u)!=0 && out.incident_code==0x0c);
+
+    in.table_word_1a=50;
+    in.table_word_2c=81;
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK((out.reliability_flags&2u)!=0 && out.incident_code==0x0c);
+
+    car.fuel=0;
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK((out.reliability_flags&0x100u)!=0 && out.incident_code==2);
+
+    {
+        gpm2_race_incident_context_t reliability_context;
+        uint8_t reliability_incidents[32];
+        gpm2_rng_t reliability_rng;
+        memset(reliability_incidents,0,sizeof(reliability_incidents));
+        memset(&reliability_context,0,sizeof(reliability_context));
+        reliability_context.session_kind=5;
+        reliability_context.track_length=100;
+        reliability_context.car_index=7;
+        reliability_context.incident_bytes=reliability_incidents;
+        in.session_kind=5;
+        in.table_word_16=0;
+        in.table_word_1a=50;
+        in.table_word_2c=50;
+        in.incident_context=&reliability_context;
+        car.state=8;
+        car.fuel=1;
+        gpm2_msvc_srand(&reliability_rng,1);
+        gpm2_race_reliability_assessment(&car,&in,&reliability_rng,&out);
+        CHECK(out.rand_calls==1 && out.incident_applications==1);
+        CHECK(reliability_incidents[7]==0x11);
+        CHECK(car.pit_desire==100 && car.pit_schedule_position==2);
+        in.incident_context=0;
+    }
+    in.session_kind=4;
+    memset(&out,0,sizeof(out));
+    gpm2_race_reliability_assessment(&car,&in,&rng,&out);
+    CHECK(out.incident_events==0 && out.incident_code==0);
+}
+
+static void test_component_table_view(void) {
+    uint8_t raw[0x90];
+    gpm2_race_component_table_view_t view;
+    int32_t i;
+    memset(raw,0,sizeof(raw));
+    raw[1]=1; raw[2]=2; raw[0xb]=3; raw[0xc]=4; raw[0x11]=5;
+    test_put_s16(raw,0x16,6); test_put_s16(raw,0x18,7); test_put_s16(raw,0x1a,-8);
+    test_put_s16(raw,0x2a,9); test_put_s16(raw,0x2c,10);
+    raw[0x84]=0x60; raw[0x85]=0;
+    for (i=0;i<19;i++) { test_put_s16(raw,0x2e+i*2,(int16_t)(20+i)); raw[0x56+i]=(uint8_t)(40+i); }
+    memset(&view,0,sizeof(view));
+    gpm2_race_component_table_view_load(raw,&view);
+    CHECK(view.byte_02==2 && view.word_1a==-8 && view.word_2c==10);
+    CHECK(view.quality[1]==1 && view.quality[2]==2 && view.quality[18]==0);
+    CHECK(view.flags_84==0x60 && view.condition[18]==38 && view.age[18]==58);
+    memset(raw,0,sizeof(raw));
+    gpm2_race_component_table_view_store(raw,&view);
+    CHECK(raw[1]==1 && test_s16_at(raw,0x1a)==-8 && test_s16_at(raw,0x2e+18*2)==38);
+    CHECK(raw[0x56+18]==58 && raw[0x84]==0x60);
+}
+
+static void test_component_quality_availability(void) {
+    uint8_t raw[0x90];
+    int32_t i;
+    memset(raw,0,sizeof(raw));
+    for (i=0;i<19;i++) raw[i]=(uint8_t)(i+1);
+    CHECK(gpm2_race_component_quality_access(raw,3,0,2)==4);
+    CHECK(gpm2_race_component_quality_access(raw,3,77,1)==77);
+    CHECK(raw[3]==77);
+    CHECK(gpm2_race_component_availability_mask(raw)==0x6f8ffu);
+    for (i=0;i<19;i++) raw[i]=10;
+    CHECK(gpm2_race_component_available(raw,0)==1);
+    CHECK(gpm2_race_component_available(raw,8)==0);
+    CHECK(gpm2_race_component_available(raw,9)==0);
+    CHECK(gpm2_race_component_available(raw,10)==0);
+    CHECK(gpm2_race_component_available(raw,16)==0);
+    CHECK(gpm2_race_component_available(raw,15)==1);
+    raw[15]=5;
+    CHECK(gpm2_race_component_available(raw,15)==0);
+    raw[15]=10;
+    raw[17]=0;
+    CHECK(gpm2_race_component_available(raw,17)==0);
+    raw[17]=1;
+    CHECK(gpm2_race_component_available(raw,17)==1);
+    {
+        gpm2_race_component_table_view_t view;
+        gpm2_race_late_failure_in_t late_in;
+        gpm2_race_reliability_assessment_in_t reliability_in;
+        memset(&view,0,sizeof(view));
+        memset(&late_in,0,sizeof(late_in));
+        memset(&reliability_in,0,sizeof(reliability_in));
+        view.quality[1]=1; view.quality[2]=2; view.quality[0x0b]=11;
+        view.quality[0x0c]=12; view.quality[0x11]=17;
+        view.word_16=-1; view.word_18=0; view.word_1a=-95; view.word_2a=6; view.word_2c=81;
+        gpm2_race_component_table_fill_assessment_inputs(&view,&late_in,&reliability_in);
+        CHECK(late_in.table_byte_01==1 && late_in.table_byte_02==2);
+        CHECK(late_in.table_byte_0b==11 && late_in.table_byte_0c==12 && late_in.table_byte_11==17);
+        CHECK(late_in.table_word_2a==6);
+        CHECK(reliability_in.table_word_16==-1 && reliability_in.table_word_18==0);
+        CHECK(reliability_in.table_word_1a==-95 && reliability_in.table_word_2c==81);
+    }
+    memset(raw,0,sizeof(raw));
+    raw[1]=1; raw[2]=1; raw[0x0b]=4; raw[0x0c]=3; raw[0x11]=2;
+    test_put_s16(raw,0x2a,6);
+    CHECK(gpm2_race_component_failure_allowance_test(raw,695)==1);
+    CHECK(gpm2_race_component_failure_allowance_test(raw,696)==0);
+    CHECK(gpm2_race_component_weighted_score_test(raw,780)==1);
+    CHECK(gpm2_race_component_weighted_score_test(raw,782)==0);
+    {
+        uint8_t team_record[0xe78];
+        uint8_t threshold_table[4*32];
+        memset(team_record,0,sizeof(team_record));
+        memset(threshold_table,0,sizeof(threshold_table));
+        team_record[0]=2;
+        test_put_s16(threshold_table,2*32,777);
+        CHECK(gpm2_race_team_component_threshold_word(team_record,threshold_table)==777);
+    }
+}
+
+static void test_incident_apply(void) {
+    gpm2_race_car_wear_t car;
+    gpm2_race_incident_context_t context;
+    gpm2_race_incident_out_t out;
+    uint8_t incident_bytes[32];
+    gpm2_rng_t rng;
+
+    memset(&car,0,sizeof(car));
+    memset(&context,0,sizeof(context));
+    memset(incident_bytes,0,sizeof(incident_bytes));
+    car.state=8;
+    context.session_kind=5;
+    context.track_length=100;
+    context.car_index=7;
+    context.incident_bytes=incident_bytes;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_incident_apply(&car,0x11,&context,&rng,&out);
+    CHECK(out.applied==1 && out.rand_calls==1 && out.message_events==1);
+    CHECK(car.pit_schedule_position==2 && car.pit_desire==100);
+    CHECK(incident_bytes[7]==0x11);
+
+    car.state=0x84;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_incident_apply(&car,0x11,&context,&rng,&out);
+    CHECK(out.applied==0 && out.rand_calls==0 && rng.seed==1);
+}
+
+static void test_race_event_queue_push(void) {
+    uint32_t queue[12];
+    int32_t count;
+
+    memset(queue,0,sizeof(queue));
+    count=0;
+    CHECK(gpm2_race_event_queue_push(7,5,9,1,queue,&count)==1);
+    CHECK(count==1 && queue[0]==7 && queue[1]==5 && queue[2]==9);
+    CHECK(gpm2_race_event_queue_push(8,6,10,0,queue,&count)==0);
+    CHECK(count==1 && queue[3]==0);
+    CHECK(gpm2_race_event_queue_push(9,0x1b,11,0,queue,&count)==1);
+    CHECK(gpm2_race_event_queue_push(10,0x1c,12,0,queue,&count)==1);
+    CHECK(count==3 && queue[3]==9 && queue[4]==0x1b && queue[5]==11);
+    CHECK(queue[6]==10 && queue[7]==0x1c && queue[8]==12);
+}
+
+static void test_late_failure_rolls(void) {
+    gpm2_race_car_wear_t car;
+    gpm2_race_late_failure_in_t in;
+    gpm2_race_late_failure_out_t out;
+    gpm2_race_incident_context_t incident_context;
+    uint8_t incident_bytes[32];
+    gpm2_rng_t rng;
+
+    memset(&car,0,sizeof(car));
+    memset(&in,0,sizeof(in));
+    car.current_lap=48;
+    in.word_67d830=12;
+    in.threshold_word=1000;
+    in.team_control_byte=0;
+    memset(incident_bytes,0,sizeof(incident_bytes));
+    memset(&incident_context,0,sizeof(incident_context));
+    incident_context.session_kind=5;
+    incident_context.track_length=100;
+    incident_context.car_index=4;
+    incident_context.incident_bytes=incident_bytes;
+    in.incident_context=&incident_context;
+    gpm2_msvc_srand(&rng,73);
+    gpm2_race_late_failure_rolls(&car,&in,&rng,&out);
+    CHECK(out.rand_calls==3 && out.failure9_events==1 && out.failure47_events==0);
+    CHECK(out.incident_applications==1 && incident_bytes[4]==9);
+    CHECK(car.pit_desire==100 && car.pit_schedule_position==19);
+    CHECK((out.reliability_flags&0x20u)!=0 && (out.reliability_flags&0x40u)==0);
+    in.incident_context=0;
+
+    memset(&out,0,sizeof(out));
+    in.threshold_word=1000;
+    in.table_byte_02=20;
+    in.team_control_byte=1;
+    gpm2_msvc_srand(&rng,1104);
+    gpm2_race_late_failure_rolls(&car,&in,&rng,&out);
+    CHECK(out.rand_calls==1 && out.failure9_events==0 && out.failure47_events==1);
+    CHECK((out.reliability_flags&0x40u)!=0);
+
+    memset(&car,0,sizeof(car));
+    memset(&out,0,sizeof(out));
+    car.current_lap=10;
+    car.byte_535=7;
+    in.word_67d830=15;
+    in.lap_trigger_source=31;
+    in.table_byte_02=0;
+    in.table_word_2a=7;
+    in.threshold_word=600;
+    gpm2_msvc_srand(&rng,375);
+    gpm2_race_late_failure_rolls(&car,&in,&rng,&out);
+    CHECK(out.rand_calls==1 && car.byte_535==6);
+    CHECK(out.byte535_decrements==1 && out.lap_message_events==1);
+}
+
 static void test_lap_wear_step(void) {
     gpm2_race_car_wear_t car;
     gpm2_lap_wear_events_t ev;
@@ -1292,12 +1702,44 @@ static void test_lap_wear_step(void) {
     gpm2_lap_wear_and_failure_step(&car, 5, 0, 1, 5, &rng, &ev);
     CHECK(car.condition[3] == 0);
     CHECK(ev.component_failures == 1u);
+
+    memset(&car, 0, sizeof(car));
+    car.state = 1;
+    car.stability_input = 0x17;
+    car.stability = 90;
+    car.tyre_life = 4;
+    car.fuel = 10;
+    car.fuel_mix = 0x17;
+    car.tyre_type = 9;
+    car.current_lap = 2;
+    car.laps_target = 60;
+    car.puncture_limit = 30000;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_lap_wear_and_failure_step(&car, 5, 0, 1, 5, &rng, &ev);
+    CHECK(car.tyre_life == 0 && ev.puncture == 1u);
+    CHECK(car.pit_desire == 100u && car.pit_schedule_position == 39);
+    CHECK(ev.rand_calls == 1);
+
+    memset(&car, 0, sizeof(car)); memset(&ev,0,sizeof(ev));
+    car.state = 1;
+    car.pit_phase = -1;
+    car.stability_input = 0x17;
+    car.stability = 90;
+    car.tyre_life = 50;
+    car.fuel = 10;
+    car.fuel_mix = 0x17;
+    car.tyre_type = 9;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_lap_wear_and_failure_step(&car, 5, 0, 1, 5, &rng, &ev);
+    CHECK(car.stability == 90u && car.tyre_life == 50 && car.fuel == 10);
+    CHECK(ev.rand_calls == 0);
 }
 
 static void test_fastest_lap_persistence(void) {
     gpm2_fastest_lap_state_t st;
     gpm2_lap_time_t lap;
     memset(&st, 0, sizeof(st));
+    memset(&lap, 0, sizeof(lap));
     st.car_best_lap.minute = 9999;
     st.session_fastest.minute = 9999;
     lap.minute = 1;
@@ -1803,6 +2245,10 @@ static void test_wave11_movement_integration(void) {
     CHECK(x == 103 && y == 103);
     gpm2_race_collision_probe(15, 100, 100, &x, &y);
     CHECK(x == 100 && y == 103);
+    gpm2_race_collision_probe(16, 100, 100, &x, &y);
+    CHECK(x == 100 && y == 100);
+    gpm2_race_collision_probe(-1, 100, 100, &x, &y);
+    CHECK(x == 100 && y == 100);
     /* clamps */
     gpm2_race_collision_probe(6, 1, 1, &x, &y);
     CHECK(x == 0 && y == 0);
@@ -1922,6 +2368,15 @@ static void test_wave11_overtake_and_pitdecide(void) {
         gpm2_msvc_srand(&rng, (uint32_t)(i + 100));
         CHECK(gpm2_race_pitstop_delay_roll(4, &rng) == 0);
     }
+}
+
+static int16_t test_s16_at(const uint8_t *bytes, int32_t offset) {
+    return (int16_t)((uint16_t)bytes[offset] | ((uint16_t)bytes[offset + 1] << 8));
+}
+
+static void test_put_s16(uint8_t *bytes, int32_t offset, int16_t value) {
+    bytes[offset] = (uint8_t)((uint16_t)value & 0xffu);
+    bytes[offset + 1] = (uint8_t)(((uint16_t)value >> 8) & 0xffu);
 }
 
 static int16_t wave12_packed_x(uint32_t packed) {
@@ -2104,6 +2559,2544 @@ static void test_wave12_collision_helpers(void) {
                                            &packed, &delta) == 0);
 }
 
+static void test_wave13_collision_scan_integration(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    int8_t driver_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    gpm2_race_collision_scan_in_t in;
+    gpm2_race_collision_scan_out_t out;
+    gpm2_rng_t rng;
+    gpm2_rng_t expected;
+    int16_t last;
+    gpm2_track_t track;
+
+    memset(cars, 0, sizeof(cars));
+    memset(driver_bytes, 0, sizeof(driver_bytes));
+    memset(zero_flags, 0, sizeof(zero_flags));
+    test_put_s16(cars[0], 0x04, 100);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[1], 0x00, 105);
+    test_put_s16(cars[1], 0x02, 100);
+    test_put_s16(cars[1], 0x04, 130);
+    test_put_s16(cars[1], 0x06, 8);
+    test_put_s16(cars[1], 0x0c, 3);
+    test_put_s16(cars[1], 0x22, 1);
+    cars[1][0x21] = 3;
+    driver_bytes[1] = 100;
+    last = 0;
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    in.car_count = GPM2_RACE_CAR_COUNT;
+    in.driver_count = GPM2_RACE_CAR_COUNT;
+    in.driver_collision_bytes = driver_bytes;
+    in.zero_flags = zero_flags;
+    in.track_length = 4000;
+    in.wrap_scalar = 2000;
+    in.last_collision_index = &last;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_msvc_srand(&expected, 1);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
+    CHECK(out.collision_reason == GPM2_COLLISION_REASON_ORDER);
+    CHECK(out.collision_index == 1 && last == 1);
+    CHECK(out.avoidance_rolls == 0 && rng.seed == expected.seed);
+
+    test_put_s16(cars[1], 0x0c, 5);
+    driver_bytes[1] = -1;
+    last = 0;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
+    CHECK(out.collision_reason == GPM2_COLLISION_REASON_AVOIDANCE);
+    CHECK(out.avoidance_rolls == 1);
+
+    driver_bytes[1] = 100;
+    in.session_mode = 4;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 0);
+    CHECK(out.scan_abort == 1 && out.scan_abort_index == 1);
+    CHECK(out.avoidance_rolls == 0);
+
+    in.session_mode = 5;
+    cars[0][0x21] = 11;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_msvc_srand(&expected, 1);
+    (void)gpm2_msvc_rand(&expected);
+    (void)gpm2_msvc_rand(&expected);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 0);
+    CHECK(out.avoidance_rolls == 1);
+    CHECK(out.contact_commentary_rolls == 1);
+    CHECK(out.contact_commentary_events == 0);
+    CHECK(rng.seed == expected.seed);
+
+    memset(&track, 0, sizeof(track));
+    track.trd_row_count = 100;
+    track.trd_rows[59].x = 100;
+    track.trd_rows[59].y = 100;
+    in.track = &track;
+    in.tilemap = tilemap;
+    in.interaction_flag = 1;
+    memset(tilemap, 0, sizeof(tilemap));
+    tilemap[66030] = 0x60;
+    tilemap[62184] = 0x60;
+    test_put_s16(cars[1], 0x0a, 8);
+    test_put_s16(cars[1], 0x6c, 0x71);
+    cars[1][0x534] = 2;
+    last = 0;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 0);
+    CHECK(out.evasions == 1);
+    CHECK(test_s16_at(cars[1], 0x04) == 118);
+    CHECK(test_s16_at(cars[1], 0x00) == 107);
+    CHECK(test_s16_at(cars[1], 0x02) == 100);
+    CHECK(test_s16_at(cars[1], 0x6c) == 0x73);
+    CHECK(cars[1][0x534] == 1);
+
+    cars[1][0x16] = 1;
+    test_put_s16(cars[1], 0x6c, 0x71);
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_msvc_srand(&expected, 1);
+    (void)gpm2_msvc_rand(&expected);
+    (void)gpm2_msvc_rand(&expected);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
+    CHECK(out.collision_reason == GPM2_COLLISION_REASON_INCIDENT);
+    CHECK(out.incident_rolls == 1);
+    CHECK(out.damage_events == 0);
+    CHECK(rng.seed == expected.seed);
+    cars[1][0x16] = 0;
+
+    memset(tilemap, 0, sizeof(tilemap));
+    test_put_s16(cars[1], 0x6c, 0x71);
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
+    CHECK(out.collision_reason == GPM2_COLLISION_REASON_NO_EVASION);
+}
+
+static int32_t wave14_lap_hook_order;
+static void wave14_lap_hook(uint8_t *car, int32_t stage, void *user) {
+    int32_t *order = (int32_t *)user;
+    (void)car;
+    *order = *order * 10 + stage;
+    wave14_lap_hook_order = *order;
+}
+
+static void test_post_wear_score_update(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_post_wear_score_in_t in;
+    gpm2_race_post_wear_score_out_t out;
+
+    memset(car,0,sizeof(car));
+    memset(&in,0,sizeof(in));
+    test_put_s16(car,0x22,0);
+    test_put_s16(car,0x1a,10);
+    car[0x511]=0;
+    car[0x517]=8;
+    car[0x519]=60;
+    car[0x7e]=5;
+    test_put_s16(car,0x576,100);
+    in.position_reference=100;
+    in.session_kind=5;
+    CHECK(gpm2_race_post_wear_score_update(car,&in,&out)==1);
+
+    CHECK(out.score==-7 && test_s16_at(car,0x532)==-7);
+    CHECK(out.table_value==1 && out.remaining_margin==10);
+
+    car[0x519]=10;
+    CHECK(gpm2_race_post_wear_score_update(car,&in,&out)==1);
+    CHECK(out.score==-2007 && test_s16_at(car,0x532)==-2007);
+
+    memset(car,0,sizeof(car));
+    test_put_s16(car,0x22,0);
+    test_put_s16(car,0x1a,10);
+    car[0x511]=0;
+    car[0x517]=6;
+    car[0x519]=80;
+    test_put_s16(car,0x576,100);
+    in.weather=2;
+    in.driver_weather_byte=0;
+    in.position_reference=100;
+    CHECK(gpm2_race_post_wear_score_update(car,&in,&out)==1);
+    CHECK(out.table_value==1);
+    CHECK(out.score==-590 && test_s16_at(car,0x532)==-590);
+
+    test_put_s16(car,0x1a,0);
+    CHECK(gpm2_race_post_wear_score_update(car,&in,&out)==1);
+    CHECK(out.score==-790 && test_s16_at(car,0x532)==-790);
+
+    test_put_s16(car,0x22,-1);
+    test_put_s16(car,0x532,123);
+    CHECK(gpm2_race_post_wear_score_update(car,&in,&out)==0);
+    CHECK(test_s16_at(car,0x532)==123);
+}
+
+static void test_best_lap_sample_update(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_best_lap_sample_in_t in;
+    gpm2_race_best_lap_sample_out_t out;
+    int32_t i;
+
+    memset(car,0,sizeof(car));
+    memset(&in,0,sizeof(in));
+    in.session_kind=5;
+    in.car_index=3;
+    in.focus_car=3;
+    test_put_s16(car,0x1a,3);
+    test_put_s16(car,0x4e4,2);
+    test_put_s16(car,0x4e6,20);
+    test_put_s16(car,0x4e8,10);
+    test_put_s16(car,0x4f4,3);
+    test_put_s16(car,0x4f6,0);
+    test_put_s16(car,0x4f8,0);
+    for (i=0;i<0x118;i++) {
+        car[0x82+i]=(uint8_t)(i+1);
+        car[0x2b2+i]=(uint8_t)(0x80+i);
+    }
+    CHECK(gpm2_race_best_lap_sample_update(car,&in,&out)==1);
+    CHECK(out.compare_result==1 && out.copied==1);
+    CHECK(memcmp(car+0x19a,car+0x82,0x118)!=0);
+    for (i=0;i<0x118;i++) {
+        CHECK(car[0x19a+i]==(uint8_t)(i+1));
+        CHECK(car[0x3ca+i]==(uint8_t)(0x80+i));
+    }
+    CHECK(car[0x82]==0 && car[0x82+0x117]==0);
+    CHECK(car[0x2b2]==0 && car[0x2b2+3]==0 && car[0x2b2+4]==(uint8_t)0x84);
+    CHECK(test_s16_at(car,0x80)==0);
+    CHECK(out.focus_events==1);
+
+    in.network_flags=8;
+    CHECK(gpm2_race_best_lap_sample_update(car,&in,&out)==1);
+    CHECK(out.network_events==1);
+
+    memset(car,0,sizeof(car));
+    test_put_s16(car,0x1a,2);
+    test_put_s16(car,0x4e4,2);
+    test_put_s16(car,0x4f4,3);
+    in.network_flags=0;
+    CHECK(gpm2_race_best_lap_sample_update(car,&in,&out)==1);
+    CHECK(out.compare_result==0 && out.copied==0);
+}
+
+static void test_wave14_lap_completion_core(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t current_record[7];
+    int16_t total_record[7];
+    uint8_t lap_order[0x27 * 0x5a];
+    uint8_t lap_current_records[0x438];
+    uint8_t lap_total_records[0x438];
+    gpm2_race_lap_completion_core_in_t in;
+    gpm2_race_lap_completion_core_out_t out;
+    int32_t order;
+
+    memset(car, 0, sizeof(car));
+    memset(current_record, 0, sizeof(current_record));
+    memset(total_record, 0, sizeof(total_record));
+    memset(lap_order, 0, sizeof(lap_order));
+    memset(lap_current_records, 0, sizeof(lap_current_records));
+    memset(lap_total_records, 0, sizeof(lap_total_records));
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    in.current_record = current_record;
+    in.total_record = total_record;
+    in.lap_order_bytes = lap_order;
+    in.lap_current_records = lap_current_records;
+    in.lap_total_records = lap_total_records;
+    in.hook = wave14_lap_hook;
+    in.hook_user = &order;
+
+    car[0x21] = 1;
+    test_put_s16(car, 0x4e4, 0);
+    test_put_s16(car, 0x4e6, 29);
+    CHECK(gpm2_race_lap_completion_core(car, &in, &out) == 0);
+    CHECK(out.accepted == 0);
+    CHECK(car[0x21] == 1);
+
+    memset(car, 0, sizeof(car));
+    memset(current_record, 0, sizeof(current_record));
+    memset(total_record, 0, sizeof(total_record));
+    memset(lap_current_records, 0, sizeof(lap_current_records));
+    memset(lap_total_records, 0, sizeof(lap_total_records));
+    car[0x21] = 1;
+    car[0x22] = 7;
+    test_put_s16(car, 0x24, 3);
+    test_put_s16(car, 0x0c, 5);
+    test_put_s16(car, 0x1a, 0);
+    test_put_s16(car, 0x1c, 20);
+    test_put_s16(car, 0x4e2, 0);
+    test_put_s16(car, 0x4e4, 1);
+    test_put_s16(car, 0x4e6, 10);
+    test_put_s16(car, 0x4e8, 10);
+    total_record[3] = 0;
+    total_record[4] = 0;
+    total_record[5] = 55;
+    total_record[6] = 995;
+    order = 0;
+    CHECK(gpm2_race_lap_completion_core(car, &in, &out) == 0);
+    CHECK(out.accepted == 1);
+    CHECK(car[0x21] == 2);
+    CHECK(test_s16_at(car, 0x1a) == 1);
+    CHECK(test_s16_at(car, 0x1c) == 19);
+    CHECK(order == 12345);
+    CHECK(current_record[0] == 7 && current_record[1] == 3 && current_record[2] == 2);
+    CHECK(current_record[3] == 0 && current_record[4] == 1 &&
+          current_record[5] == 10 && current_record[6] == 10);
+    CHECK(total_record[4] == 2 && total_record[5] == 6 && total_record[6] == 5);
+    CHECK(test_s16_at(car, 0x4ec) == 2);
+    CHECK(test_s16_at(car, 0x4ee) == 6);
+    CHECK(test_s16_at(car, 0x4f0) == 5);
+    CHECK(lap_order[2] == 5);
+    CHECK(test_s16_at(lap_current_records, 1 * 0xc + 4) == 1);
+    CHECK(test_s16_at(lap_current_records, 1 * 0xc + 6) == 10);
+    CHECK(test_s16_at(lap_current_records, 1 * 0xc + 8) == 10);
+    CHECK(test_s16_at(lap_total_records, 1 * 0xc + 4) == 2);
+    CHECK(test_s16_at(lap_total_records, 1 * 0xc + 6) == 6);
+    CHECK(test_s16_at(lap_total_records, 1 * 0xc + 8) == 5);
+    CHECK(lap_current_records[1 * 0xc + 0xb] == 1);
+    CHECK(test_s16_at(car, 0x4e4) == 0 && test_s16_at(car, 0x4e6) == 0 &&
+          test_s16_at(car, 0x4e8) == 0 && test_s16_at(car, 0x4e2) == 0);
+
+    memset(car, 0, sizeof(car));
+    car[0x21] = 0;
+    test_put_s16(car, 0x4e4, 1);
+    test_put_s16(car, 0x4e6, 10);
+    test_put_s16(car, 0x4e8, 10);
+    CHECK(gpm2_race_lap_completion_core(car, &in, &out) == 0);
+    CHECK(out.accepted == 1);
+    CHECK(car[0x21] == 1);
+    CHECK(test_s16_at(car, 0x4e4) == 1 && test_s16_at(car, 0x4e6) == 10);
+
+    {
+        gpm2_race_raw_wear_in_t wear_in;
+        gpm2_rng_t wear_rng;
+        memset(&wear_in,0,sizeof(wear_in));
+        wear_in.session_mode=5; wear_in.is_player_team=1; wear_in.base_tyre_wear=5;
+        in.raw_wear=&wear_in; in.rng=&wear_rng;
+        memset(car, 0, sizeof(car));
+        car[0x21]=1; car[0x511]=1; car[0x517+3]=9; car[0x518+3]=4; car[0x519+3]=50;
+        car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+        test_put_s16(car,0x06,8); test_put_s16(car,0x1a,0); test_put_s16(car,0x1e,60);
+        test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+        gpm2_msvc_srand(&wear_rng,1);
+        order=0;
+        CHECK(gpm2_race_lap_completion_core(car, &in, &out) == 0);
+        CHECK(out.raw_wear_applied==1);
+        CHECK(order==1345);
+        CHECK(car[0x519+3]==45 && car[0x518+3]==5 && car[0x7e]==9 && car[0x5a1]==91);
+        CHECK(out.raw_wear_rand_calls==0);
+
+        {
+            gpm2_race_base_wear_in_t base_in;
+            memset(&base_in,0,sizeof(base_in)); base_in.tyre_type=8; base_in.wear_rate=90; base_in.session_mode=5;
+            wear_in.base_input=&base_in; wear_in.base_tyre_wear=999;
+            memset(car, 0, sizeof(car));
+            car[0x21]=1; car[0x511]=1; car[0x519+3]=50; car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+            test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+            test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+            gpm2_msvc_srand(&wear_rng,1);
+            CHECK(gpm2_race_lap_completion_core(car, &in, &out) == 0);
+            CHECK(car[0x519+3]==45);
+            wear_in.base_input=0;
+        }
+        in.raw_wear=0; in.rng=0;
+    }
+}
+
+static void test_wave14_raw_wear_world_components(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t condition[19];
+    uint8_t age[19];
+    uint8_t quality[19];
+    gpm2_race_lap_completion_core_in_t in;
+    gpm2_race_lap_completion_core_out_t out;
+    gpm2_race_raw_wear_in_t wear_in;
+    gpm2_race_base_wear_in_t base_in;
+    gpm2_race_reliability_assessment_in_t reliability_in;
+    gpm2_race_late_failure_in_t late_in;
+    uint32_t event_queue[12];
+    int32_t event_queue_count;
+    uint8_t component_table[0x90];
+    gpm2_rng_t rng;
+    int32_t order;
+    int32_t i;
+
+    memset(&in,0,sizeof(in));
+    in.session_mode=5;
+    in.hook=wave14_lap_hook;
+    in.hook_user=&order;
+    memset(&wear_in,0,sizeof(wear_in));
+    wear_in.session_mode=5;
+    wear_in.base_tyre_wear=5;
+    memset(&base_in,0,sizeof(base_in));
+    base_in.tyre_type=8;
+    base_in.wear_rate=91;
+    base_in.session_mode=5;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x5a4,100);
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    wear_in.supplemental.wear_score=-1000;
+    wear_in.base_input=&base_in;
+    in.raw_wear=&wear_in; in.rng=&rng;
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(out.raw_wear_events.rand_calls==0);
+    CHECK(out.raw_wear_rand_calls==1);
+    CHECK(test_s16_at(car,0x5a2)==55);
+    wear_in.base_input=0;
+    wear_in.supplemental.wear_score=0;
+
+    for (i=0; i<19; i++) { condition[i]=30; quality[i]=10; age[i]=0; }
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    wear_in.supplemental.wear_mask=1u<<12;
+    wear_in.supplemental.condition[12]=30;
+    wear_in.supplemental.comp_quality=10;
+    wear_in.components.availability_mask=1u<<12;
+    wear_in.components.component_quality=quality;
+    wear_in.components.condition=condition;
+    wear_in.components.age=age;
+    wear_in.components.is_player_team=0;
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(condition[12]==29);
+    CHECK(age[0]==1 && age[12]==1 && age[18]==1);
+    CHECK(out.raw_wear_rand_calls==1);
+
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1a,-2); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    wear_in.base_input=&base_in;
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(out.raw_wear_applied==0);
+    CHECK(out.raw_wear_rand_calls==0);
+    CHECK(car[0x519+3]==50 && car[0x7e]==10 && car[0x5a1]==90);
+    wear_in.base_input=0;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=4; car[0x511]=1; car[0x517+3]=9; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    wear_in.wet_level=2;
+    wear_in.weather_b=3;
+    wear_in.is_player_team=0;
+    memset(&reliability_in,0,sizeof(reliability_in));
+    reliability_in.session_kind=5;
+    reliability_in.table_word_16=0;
+    reliability_in.table_word_18=1;
+    reliability_in.table_word_1a=50;
+    reliability_in.table_word_2c=50;
+    wear_in.reliability=&reliability_in;
+    wear_in.supplemental.wear_mask=0;
+    wear_in.components.availability_mask=0;
+    wear_in.components.condition=0;
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(test_s16_at(car,0x78)==1);
+    CHECK(out.raw_wear_rand_calls==1);
+    CHECK(out.raw_reliability_incident_code==0x11);
+    CHECK((out.raw_reliability_flags&0x80u)!=0);
+    wear_in.wet_level=0;
+    wear_in.weather_b=0;
+    wear_in.reliability=0;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=4; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50; car[0x535]=7;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    memset(&late_in,0,sizeof(late_in));
+    late_in.word_67d830=15;
+    late_in.lap_trigger_source=26;
+    late_in.table_word_2a=7;
+    wear_in.late_failures=&late_in;
+    gpm2_msvc_srand(&rng,375);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(car[0x535]==6);
+    CHECK(out.raw_wear_rand_calls==1);
+    CHECK(out.raw_late_failure_events.byte535_decrements==1);
+    wear_in.late_failures=0;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=47; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    memset(&late_in,0,sizeof(late_in));
+    late_in.word_67d830=12;
+    late_in.threshold_word=1000;
+    late_in.team_control_byte=0;
+    memset(&reliability_in,0,sizeof(reliability_in));
+    reliability_in.session_kind=5;
+    reliability_in.table_word_16=1;
+    reliability_in.table_word_18=1;
+    reliability_in.table_word_1a=50;
+    reliability_in.table_word_2c=50;
+    wear_in.late_failures=&late_in;
+    wear_in.reliability=&reliability_in;
+    gpm2_msvc_srand(&rng,73);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(out.raw_wear_rand_calls==2);
+    CHECK(out.raw_late_failure_events.failure9_events==1);
+    CHECK((out.raw_reliability_flags&0x20u)!=0);
+    CHECK(out.raw_reliability_incident_events==0);
+    wear_in.late_failures=0;
+    wear_in.reliability=0;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    memset(event_queue,0,sizeof(event_queue));
+    event_queue_count=0;
+    wear_in.is_player_team=1;
+    wear_in.event_queue=event_queue;
+    wear_in.event_queue_count=&event_queue_count;
+    in.car_index=7;
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(out.pre_service_display_events==1);
+    CHECK(out.pre_service_queue_events==1);
+    CHECK(event_queue_count==1 && event_queue[0]==7 && event_queue[1]==0x1c && event_queue[2]==0);
+    in.car_index=0;
+    wear_in.is_player_team=0;
+    wear_in.event_queue=0;
+    wear_in.event_queue_count=0;
+
+    memset(car,0,sizeof(car));
+    memset(component_table,0,sizeof(component_table));
+    for (i=0;i<19;i++) {
+        component_table[i]=10;
+        test_put_s16(component_table,0x2e+i*2,30);
+    }
+    test_put_s16(component_table,0x16,0);
+    test_put_s16(component_table,0x18,100);
+    test_put_s16(component_table,0x1a,100);
+    test_put_s16(component_table,0x2c,50);
+    memset(&reliability_in,0,sizeof(reliability_in));
+    reliability_in.session_kind=5;
+    reliability_in.table_word_16=100;
+    reliability_in.table_word_18=100;
+    reliability_in.table_word_1a=100;
+    reliability_in.table_word_2c=50;
+    wear_in.reliability=&reliability_in;
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    wear_in.component_table=component_table;
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+
+    CHECK(test_s16_at(component_table,0x2e)==29);
+    CHECK(test_s16_at(component_table,0x2e+1*2)==29);
+    CHECK(test_s16_at(component_table,0x2e+12*2)==30);
+    CHECK(test_s16_at(component_table,0x2e+17*2)==29);
+    CHECK(component_table[0x56]==1 && component_table[0x56+12]==1 && component_table[0x56+18]==1);
+    CHECK(out.raw_wear_rand_calls==17);
+    CHECK((out.raw_reliability_flags&0x80u)!=0);
+    CHECK(out.raw_reliability_incident_code==0x11);
+    CHECK(out.raw_reliability_incident_events==1);
+    wear_in.component_table=0;
+    wear_in.reliability=0;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=0; car[0x517]=8; car[0x519]=60;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x22,0);
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1a,9); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    test_put_s16(car,0x576,100);
+    {
+        gpm2_race_post_wear_score_in_t score_in;
+        memset(&score_in,0,sizeof(score_in));
+        score_in.position_reference=100;
+        score_in.session_kind=5;
+        gpm2_race_best_lap_sample_in_t best_in;
+        memset(&best_in,0,sizeof(best_in));
+        best_in.session_kind=5;
+        best_in.car_index=0;
+        best_in.focus_car=0;
+        wear_in.post_wear_score=&score_in;
+        wear_in.best_lap_sample=&best_in;
+        gpm2_msvc_srand(&rng,1);
+        order=0;
+        CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+        CHECK(out.post_wear_score_calls==1);
+        CHECK(out.best_lap_sample_calls==1);
+        CHECK(test_s16_at(car,0x532)!=0);
+        wear_in.post_wear_score=0;
+        wear_in.best_lap_sample=0;
+    }
+}
+
+static void test_wave14_lap_finish_check(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_lap_finish_in_t in;
+    gpm2_race_lap_finish_out_t out;
+    int32_t finish_count;
+    int16_t first_finisher;
+    uint8_t finish_zero_flags[GPM2_RACE_CAR_COUNT];
+    uint32_t result_queue[4 * 4];
+    int32_t result_queue_count;
+
+    memset(cars, 0, sizeof(cars));
+    memset(finish_zero_flags, 1, sizeof(finish_zero_flags));
+    memset(result_queue, 0, sizeof(result_queue));
+    result_queue_count = 0;
+    finish_count = 0;
+    first_finisher = -1;
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    in.finish_count = &finish_count;
+    in.first_finisher = &first_finisher;
+    in.zero_flags = finish_zero_flags;
+    in.result_queue = result_queue;
+    in.result_queue_count = &result_queue_count;
+    in.focus_car = 0;
+    cars[0][0x21] = 21;
+    test_put_s16(cars[0], 0x1e, 20);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[1], 0x06, 8);
+    test_put_s16(cars[2], 0x06, 0x85);
+    CHECK(gpm2_race_lap_finish_check(cars, 0, &in, &out) == 1);
+    CHECK(cars[0][0x21] == 20);
+    CHECK(test_s16_at(cars[0], 0x06) == 0x87);
+    CHECK(finish_count == 1 && first_finisher == 0);
+    CHECK(test_s16_at(cars[1], 0x08) == 8);
+    CHECK(test_s16_at(cars[1], 0x06) == 0x87);
+    CHECK(test_s16_at(cars[2], 0x08) == 0x85);
+    CHECK(test_s16_at(cars[2], 0x06) == 0x87);
+    CHECK(out.cascaded_cars == 38);
+    CHECK(finish_zero_flags[1] == 0 && finish_zero_flags[2] == 0);
+    CHECK(result_queue_count == 1);
+    CHECK(result_queue[0] == 9 && result_queue[1] == 0 && result_queue[2] == 0xffffffffu);
+
+    memset(cars, 0, sizeof(cars));
+    finish_count = 3;
+    first_finisher = 2;
+    cars[0][0x21] = 20;
+    test_put_s16(cars[0], 0x1e, 20);
+    test_put_s16(cars[0], 0x06, 8);
+    CHECK(gpm2_race_lap_finish_check(cars, 0, &in, &out) == 0);
+    CHECK(cars[0][0x21] == 20 && test_s16_at(cars[0], 0x06) == 8);
+
+    in.session_mode = 2;
+    cars[0][0x21] = 20;
+    CHECK(gpm2_race_lap_finish_check(cars, 0, &in, &out) == 1);
+    CHECK(cars[0][0x21] == 20);
+    CHECK(test_s16_at(cars[0], 0x78) == 2);
+}
+
+static int32_t wave14_compose_order;
+static void wave14_compose_tail_hook(uint8_t *car, void *user) {
+    int32_t *order = (int32_t *)user;
+    (void)car;
+    *order = *order * 10 + 9;
+    wave14_compose_order = *order;
+}
+
+static void wave14_compose_pre_finish_hook(uint8_t *car, void *user) {
+    int32_t *order = (int32_t *)user;
+    (void)car;
+    *order = *order * 10 + 8;
+    wave14_compose_order = *order;
+}
+
+static int32_t wave14_wear_hook_calls;
+static void wave14_wear_hook(uint8_t *car, void *user) {
+    int32_t *calls = (int32_t *)user;
+    (void)car;
+    (*calls)++;
+    wave14_wear_hook_calls = *calls;
+}
+
+static void test_wave14_fastest_lap_update(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_fastest_state_t state;
+    gpm2_race_fastest_in_t in;
+    gpm2_race_fastest_out_t out;
+    gpm2_rng_t rng;
+
+    memset(car, 0, sizeof(car));
+    memset(&state, 0, sizeof(state));
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    in.time_acceleration_allowed = 1;
+    in.state = &state;
+    state.session_fastest.minute = 9999;
+    test_put_s16(car, 0x1a, 1);
+    test_put_s16(car, 0x06, 8);
+    test_put_s16(car, 0x4e4, 1);
+    test_put_s16(car, 0x4e6, 23);
+    test_put_s16(car, 0x4e8, 456);
+    test_put_s16(car, 0x4f4, 9999);
+    car[0x21] = 3;
+    car[0x22] = 42;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_race_fastest_lap_update(car, &in, &rng, &out);
+    CHECK(out.outer_started == 1);
+    CHECK(out.personal_best_updated == 1);
+    CHECK(test_s16_at(car, 0x06) == 0x8d);
+    CHECK(test_s16_at(car, 0x4f4) == 1 && test_s16_at(car, 0x4f6) == 23 &&
+          test_s16_at(car, 0x4f8) == 456);
+    CHECK(car[0x505] == 2);
+    CHECK(car[0x504] == 1);
+    CHECK((test_s16_at(car, 0x74) & 0x20) != 0);
+    CHECK(out.rand_calls == 2);
+    CHECK(out.session_fastest_updated == 1);
+    CHECK(state.session_fastest.minute == 1 && state.session_fastest.second == 23);
+    CHECK(state.session_driver == 42);
+
+    memset(car, 0, sizeof(car));
+    memset(&state, 0, sizeof(state));
+    memset(&out, 0, sizeof(out));
+    in.session_mode = 2;
+    state.track_fastest.minute = 9999;
+    test_put_s16(car, 0x1a, 1);
+    test_put_s16(car, 0x06, 8);
+    test_put_s16(car, 0x4e4, 1);
+    test_put_s16(car, 0x4e6, 20);
+    test_put_s16(car, 0x4f4, 9999);
+    car[0x21] = 3;
+    car[0x22] = 9;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_race_fastest_lap_update(car, &in, &rng, &out);
+    CHECK(out.personal_best_updated == 1);
+    CHECK(out.rand_calls == 3);
+    CHECK(out.qualifying_insert_events == 1);
+    CHECK(out.track_fastest_updated == 1);
+    CHECK(state.track_fastest.second == 20 && state.track_driver == 9);
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    in.time_acceleration_allowed = 1;
+    in.network_flags = 8;
+    in.accelerated_wear_count = 3;
+    in.wear_hook = wave14_wear_hook;
+    in.wear_hook_user = &wave14_wear_hook_calls;
+    wave14_wear_hook_calls = 0;
+    test_put_s16(car, 0x1a, 1);
+    test_put_s16(car, 0x06, 8);
+    test_put_s16(car, 0x4e4, 1);
+    test_put_s16(car, 0x4f4, 1);
+    car[0x511] = 1;
+    car[0x519 + 3] = 4;
+    car[0x7e] = 2;
+    car[0x5a1] = 3;
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_race_fastest_lap_update(car, &in, &rng, &out);
+    CHECK(out.accelerated_wear_calls == 3);
+    CHECK(wave14_wear_hook_calls == 3);
+    CHECK(car[0x519 + 3] == 100 && car[0x7e] == 10 && car[0x5a1] == 100);
+    in.network_flags = 0;
+    in.wear_hook = 0;
+
+    {
+        gpm2_race_raw_wear_in_t raw_wear;
+        int16_t condition[19];
+        uint8_t age[19];
+        uint8_t quality[19];
+        int32_t component_index;
+        memset(&raw_wear,0,sizeof(raw_wear));
+        raw_wear.session_mode=5; raw_wear.base_tyre_wear=5;
+        for (component_index=0; component_index<19; component_index++) {
+            condition[component_index]=30; quality[component_index]=10; age[component_index]=0;
+        }
+        raw_wear.supplemental.wear_mask=1u<<12;
+        raw_wear.supplemental.condition[12]=30;
+        raw_wear.supplemental.comp_quality=10;
+        raw_wear.components.availability_mask=1u<<12;
+        raw_wear.components.component_quality=quality;
+        raw_wear.components.condition=condition;
+        raw_wear.components.age=age;
+        in.raw_wear=&raw_wear;
+        memset(car, 0, sizeof(car)); memset(&out,0,sizeof(out));
+        test_put_s16(car,0x1a,1); test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+        test_put_s16(car,0x4e4,1); test_put_s16(car,0x4f4,9999);
+        car[0x511]=1; car[0x517+3]=9; car[0x519+3]=50; car[0x72]=0x17; car[0x5a1]=90;
+        car[0x70]=0x17; car[0x7e]=10; car[0x21]=2;
+        gpm2_msvc_srand(&rng,1);
+        gpm2_race_fastest_lap_update(car,&in,&rng,&out);
+        CHECK(out.accelerated_wear_calls==2);
+        CHECK(out.raw_wear_rand_calls==2);
+        CHECK(car[0x519+3]==40 && car[0x7e]==8 && car[0x5a1]==92);
+        CHECK(condition[12]==29);
+        CHECK(age[0]==2 && age[12]==2 && age[18]==2);
+        in.raw_wear=0;
+    }
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    test_put_s16(car, 0x1a, 1);
+    test_put_s16(car, 0x06, 8);
+    test_put_s16(car, 0x4e4, 1);
+    test_put_s16(car, 0x4e6, 30);
+    test_put_s16(car, 0x4f4, 1);
+    test_put_s16(car, 0x4f6, 20);
+    gpm2_msvc_srand(&rng, 1);
+    gpm2_race_fastest_lap_update(car, &in, &rng, &out);
+    CHECK(out.personal_best_updated == 0);
+    CHECK(out.rand_calls == 0);
+    CHECK(test_s16_at(car, 0x4f4) == 1 && test_s16_at(car, 0x4f6) == 20);
+}
+
+static void test_wave14_lap_completion_compose(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t current_record[7];
+    int16_t total_record[7];
+    gpm2_race_lap_completion_core_in_t core_in;
+    gpm2_race_lap_finish_in_t finish_in;
+    gpm2_race_fastest_state_t fastest_state;
+    gpm2_race_fastest_in_t fastest_in;
+    gpm2_race_post_lap_tail_in_t tail_in;
+    gpm2_race_lap_completion_compose_in_t in;
+    gpm2_race_lap_completion_compose_out_t out;
+    int32_t finish_count;
+    int16_t first_finisher;
+    uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    int32_t order;
+    gpm2_rng_t rng;
+
+    memset(cars, 0, sizeof(cars));
+    gpm2_msvc_srand(&rng, 1);
+    memset(current_record, 0, sizeof(current_record));
+    memset(total_record, 0, sizeof(total_record));
+    memset(&core_in, 0, sizeof(core_in));
+    core_in.session_mode = 5;
+    core_in.car_index = 0;
+    core_in.current_record = current_record;
+    core_in.total_record = total_record;
+    finish_count = 0;
+    first_finisher = -1;
+    memset(zero_flags, 1, sizeof(zero_flags));
+    memset(&finish_in, 0, sizeof(finish_in));
+    finish_in.session_mode = 5;
+    finish_in.focus_car = 0;
+    finish_in.finish_count = &finish_count;
+    finish_in.first_finisher = &first_finisher;
+    finish_in.zero_flags = zero_flags;
+    memset(&fastest_state, 0, sizeof(fastest_state));
+    fastest_state.session_fastest.minute = 9999;
+    memset(&fastest_in, 0, sizeof(fastest_in));
+    fastest_in.session_mode = 5;
+    fastest_in.state = &fastest_state;
+    memset(&tail_in, 0, sizeof(tail_in));
+    tail_in.session_mode = 5;
+    tail_in.focus_car = 1;
+    memset(&in, 0, sizeof(in));
+    in.core = &core_in;
+    in.fastest = &fastest_in;
+    in.rng = &rng;
+    in.finish = &finish_in;
+    in.ordinary_tail_hook = wave14_compose_tail_hook;
+    in.ordinary_tail_user = &order;
+
+    cars[0][0x21] = 2;
+    cars[0][0x22] = 42;
+    test_put_s16(cars[0], 0x1e, 20);
+    test_put_s16(cars[0], 0x4e4, 1);
+    test_put_s16(cars[0], 0x4e6, 23);
+    test_put_s16(cars[0], 0x4e8, 456);
+    test_put_s16(cars[0], 0x4f4, 9999);
+    order = 1;
+    CHECK(gpm2_race_lap_completion_compose(cars, 0, &in, &out) == 0);
+    CHECK(out.core.accepted == 1);
+    CHECK(out.fastest_detail.outer_started == 1);
+    CHECK(out.fastest_detail.personal_best_updated == 1);
+    CHECK(out.fastest_detail.session_fastest_updated == 1);
+    CHECK(fastest_state.session_driver == 42);
+    CHECK(test_s16_at(cars[0], 0x4f4) == 1);
+    CHECK(test_s16_at(cars[0], 0x4e4) == 0);
+    CHECK(out.finish_called == 1 && out.finish_result == 0);
+    CHECK(order == 19);
+
+    memset(cars, 0, sizeof(cars));
+    finish_count = 0;
+    first_finisher = -1;
+    memset(zero_flags, 1, sizeof(zero_flags));
+    cars[0][0x21] = 20;
+    test_put_s16(cars[0], 0x1e, 20);
+    test_put_s16(cars[0], 0x4e4, 1);
+    order = 1;
+    CHECK(gpm2_race_lap_completion_compose(cars, 0, &in, &out) == 1);
+    CHECK(out.finish_result == 1);
+    CHECK(cars[0][0x21] == 20);
+    CHECK(test_s16_at(cars[0], 0x06) == 0x87);
+    CHECK(order == 1);
+
+    memset(cars, 0, sizeof(cars));
+    cars[0][0x21] = 1;
+    test_put_s16(cars[0], 0x4e4, 0);
+    test_put_s16(cars[0], 0x4e6, 10);
+    order = 1;
+    CHECK(gpm2_race_lap_completion_compose(cars, 0, &in, &out) == 0);
+    CHECK(out.core.fast_lap_rejected == 1);
+    CHECK(out.fastest_detail.outer_started == 0 && out.finish_called == 0);
+    CHECK(order == 1);
+
+    memset(cars, 0, sizeof(cars));
+    finish_count = 0;
+    first_finisher = -1;
+    memset(zero_flags, 1, sizeof(zero_flags));
+    tail_in.network_flags = 8;
+    in.post_lap_tail = &tail_in;
+    cars[0][0x21] = 2;
+    test_put_s16(cars[0], 0x1e, 20);
+    test_put_s16(cars[0], 0x4e4, 1);
+    test_put_s16(cars[0], 0x4f4, 1);
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_lap_completion_compose(cars, 0, &in, &out) == 1);
+    CHECK(out.finish_result == 0);
+    CHECK(out.post_tail.end_hook_events == 1);
+    CHECK(out.ordinary_tail_calls == 0);
+    in.post_lap_tail = 0;
+    tail_in.network_flags = 0;
+}
+
+static void test_wave14_post_lap_ordinary_tail(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_post_lap_tail_in_t in;
+    gpm2_race_post_lap_tail_out_t out;
+    gpm2_rng_t rng;
+
+    memset(car, 0, sizeof(car));
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    in.focus_car = 0;
+    in.race_laps_scalar = 0;
+    in.driver_byte_2f = 0;
+    in.driver_byte_2d = 0;
+    in.track_length = 20;
+    car[0x21] = 20;
+    car[0x50d] = 0;
+    test_put_s16(car, 0x1a, 1);
+    test_put_s16(car, 0x06, 8);
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_post_lap_ordinary_tail(car, 0, &in, &rng, &out) == 0);
+    CHECK(car[0x50d] == 100);
+    CHECK(test_s16_at(car, 0x50e) == 5);
+    CHECK(out.rand_calls == 3);
+    CHECK(out.focus_events == 1);
+    CHECK(out.ordering_events == 1);
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    in.driver_byte_2d = 6;
+    in.safety_global = 15;
+    in.team_quality_byte = 6;
+    car[0x21] = 4;
+    car[0x50d] = 50;
+    test_put_s16(car, 0x0c, 8);
+    test_put_s16(car, 0x1a, 1);
+    gpm2_msvc_srand(&rng, 8);
+    CHECK(gpm2_race_post_lap_ordinary_tail(car, 0, &in, &rng, &out) == 0);
+    CHECK(out.rand_calls == 4);
+    CHECK(out.safety_events == 1);
+    CHECK(out.safety_period == 9);
+    CHECK(car[0x50d] == 50);
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    in.network_flags = 8;
+    car[0x21] = 4;
+    car[0x50d] = 0;
+    test_put_s16(car, 0x1a, 1);
+    test_put_s16(car, 0x06, 0x84);
+    car[0x511] = 0;
+    car[0x519] = 0;
+    car[0x7e] = 5;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_post_lap_ordinary_tail(car, 0, &in, &rng, &out) == 1);
+    CHECK(car[0x50d] == 0);
+    CHECK(out.end_hook_events == 1);
+}
+
+static void test_wave15_pit_swerve_check(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incident;
+    gpm2_race_pit_swerve_in_t in;
+    gpm2_race_pit_swerve_out_t out;
+
+    memset(car, 0, sizeof(car));
+    memset(&in, 0, sizeof(in));
+    incident = 0;
+    in.incident_byte = &incident;
+    car[0x50d] = 100;
+    test_put_s16(car, 0x50e, 12);
+    test_put_s16(car, 0x04, 12);
+    test_put_s16(car, 0x06, 8);
+    test_put_s16(car, 0x0a, 7);
+    car[0x511] = 1;
+    car[0x519 + 3] = 20;
+    CHECK(gpm2_race_pit_swerve_check(car, &in, &out) == 1);
+    CHECK(test_s16_at(car, 0x06) == 0x80);
+    CHECK(car[0x6a] == 0);
+    CHECK(test_s16_at(car, 0x62) == 7);
+    CHECK(incident == 0x0c);
+    CHECK(out.ordering_events == 1);
+    CHECK(out.service_events == 1 && out.service_reason == 2);
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    incident = 0x47;
+    car[0x50d] = 100;
+    test_put_s16(car, 0x50e, 12);
+    test_put_s16(car, 0x04, 12);
+    test_put_s16(car, 0x06, 8);
+    car[0x511] = 0;
+    car[0x519] = 0;
+    in.player_team = 1;
+    CHECK(gpm2_race_pit_swerve_check(car, &in, &out) == 1);
+    CHECK(out.service_reason == 5);
+    CHECK(out.player_team_events == 1);
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    car[0x50d] = 100;
+    test_put_s16(car, 0x50e, 12);
+    test_put_s16(car, 0x04, 11);
+    test_put_s16(car, 0x06, 8);
+    CHECK(gpm2_race_pit_swerve_check(car, &in, &out) == 0);
+    CHECK(test_s16_at(car, 0x06) == 8);
+}
+
+static void test_wave15_pitlane_movement_prefix(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_pitlane_row_t rows[3];
+    gpm2_race_pitlane_movement_in_t in;
+    gpm2_race_pitlane_movement_out_t out;
+    memset(car,0,sizeof(car)); memset(rows,0,sizeof(rows)); memset(&in,0,sizeof(in));
+    rows[0].x=50; rows[0].y=60; rows[0].heading=7;
+    rows[1].x=70; rows[1].y=80; rows[1].heading=8; rows[2].x=90; rows[2].y=100; rows[2].heading=9;
+    in.rows=rows; in.row_count=3; in.pitlane_len=20;
+    test_put_s16(car,0x06,0x84); test_put_s16(car,0x57a,18); test_put_s16(car,0x578,1);
+    CHECK(gpm2_race_pitlane_movement_tick(car,&in,&out)==1);
+    CHECK(test_s16_at(car,0x57a)==19);
+    CHECK(test_s16_at(car,0x578)==(19*20)/190);
+    CHECK(out.position_updated==1);
+    CHECK(test_s16_at(car,0x00)==rows[(19*20)/190].x-4);
+    CHECK(test_s16_at(car,0x02)==rows[(19*20)/190].y-4);
+    CHECK(test_s16_at(car,0x0a)==rows[(19*20)/190].heading);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out));
+    in.multiplayer_enabled=1;
+    in.collision_hit=1;
+    in.blocker_index=0;
+    in.self_index=1;
+    in.blocker_position=30;
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x04,20); test_put_s16(car,0x57a,18); test_put_s16(car,0x578,1);
+    CHECK(gpm2_race_pitlane_movement_tick(car,&in,&out)==0);
+    CHECK(out.blocked_by_collision==1);
+    CHECK(test_s16_at(car,0x57a)==18);
+    CHECK(test_s16_at(car,0x578)==1);
+    in.multiplayer_enabled=0; in.collision_hit=0;
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out));
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x64,1); test_put_s16(car,0x57a,4); test_put_s16(car,0x578,3);
+    CHECK(gpm2_race_pitlane_movement_tick(car,&in,&out)==0);
+    CHECK(out.service_wait==1);
+    CHECK(test_s16_at(car,0x57a)==4 && test_s16_at(car,0x578)==3);
+}
+
+static void test_wave15_pit_service_countdown(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_pitlane_row_t rows[1];
+    uint8_t team_busy;
+    uint8_t incident;
+    gpm2_race_pit_service_in_t in;
+    gpm2_race_pit_service_out_t out;
+    gpm2_rng_t rng;
+    memset(rows,0,sizeof(rows)); rows[0].x=50; rows[0].y=60;
+    memset(&in,0,sizeof(in)); in.rows=rows; in.row_count=1; in.driver_byte_d=0;
+    in.team_busy=&team_busy; in.incident_byte=&incident; in.session_mode=5;
+
+    memset(car,0,sizeof(car)); team_busy=1; incident=0;
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x64,2); test_put_s16(car,0x78,3);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_service_countdown(car,&in,&rng,&out)==0);
+    CHECK(test_s16_at(car,0x64)==1 && out.released==0 && out.rand_calls==0);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=1; incident=0;
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x64,1); test_put_s16(car,0x78,3);
+    test_put_s16(car,0x506,9); car[0x7e]=5; test_put_s16(car,0x578,0);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_service_countdown(car,&in,&rng,&out)==1);
+    CHECK(out.released==1 && out.rand_calls==1 && out.damage_events==1);
+    CHECK(test_s16_at(car,0x64)==0 && test_s16_at(car,0x506)==0 && test_s16_at(car,0x78)==0);
+    CHECK(team_busy==0);
+    CHECK(test_s16_at(car,0x00)==46 && test_s16_at(car,0x02)==56);
+    CHECK(test_s16_at(car,0x06)==0x85);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=1; incident=0;
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x64,1); car[0x7e]=0;
+    car[0x514]=1; gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_service_countdown(car,&in,&rng,&out)==1);
+    CHECK(out.retired==1);
+    CHECK(test_s16_at(car,0x06)==0x82 && incident==2 && car[0x514]==21);
+}
+
+static void test_wave15_player_pit_arrival_branch(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_pitlane_row_t rows[41];
+    uint8_t team_control;
+    gpm2_race_player_arrival_in_t in;
+    gpm2_race_player_arrival_out_t out;
+    memset(rows,0,sizeof(rows)); rows[40].x=50; rows[40].y=60;
+    memset(&in,0,sizeof(in)); in.rows=rows; in.row_count=41; in.pitlane_len=40;
+    in.network_enabled=1; in.interactive_available=1; in.team_control=&team_control;
+    team_control=1;
+
+    memset(car,0,sizeof(car));
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x57a,191);
+    CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==2);
+    CHECK(out.interactive_wait==1);
+    CHECK(test_s16_at(car,0x57a)==190 && test_s16_at(car,0x578)==40);
+    CHECK(test_s16_at(car,0x508)==46 && test_s16_at(car,0x50a)==56);
+    CHECK(test_s16_at(car,0x00)==46 && test_s16_at(car,0x02)==56);
+    CHECK(team_control==0 && test_s16_at(car,0x06)==0x84 && test_s16_at(car,0x64)==0);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_control=1;
+    in.interactive_available=0; test_put_s16(car,0x06,0x85);
+    CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==1);
+    CHECK(out.noninteractive_service==1 && test_s16_at(car,0x64)==0x96);
+    CHECK(team_control==1);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_control=1;
+    in.interactive_available=1; test_put_s16(car,0x78,3); test_put_s16(car,0x06,0x85);
+    CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==0);
+    CHECK(out.damage_skipped==1 && test_s16_at(car,0x64)==0);
+}
+
+static void test_wave15_ai_pit_service_setup(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_ai_service_in_t in;
+    gpm2_race_ai_service_out_t out;
+    memset(&in,0,sizeof(in)); in.session_mode=2; in.weather_tyre=9;
+    memset(car,0,sizeof(car)); car[0x511]=1; car[0x519+3]=20; car[0x7e]=7;
+    CHECK(gpm2_race_ai_pit_service_setup(car,&in,&out)==1);
+    CHECK(car[0x519+3]==100 && test_s16_at(car,0x64)==0x96);
+    CHECK(car[0x7e]==30 && car[0x517+3]==9);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out));
+    in.session_mode=5; in.race_fuel=40; in.stop_duration=25; in.converted_counter=88;
+    car[0x511]=0; car[0x519]=20; car[0x7e]=10;
+    CHECK(gpm2_race_ai_pit_service_setup(car,&in,&out)==1);
+    CHECK(car[0x7e]==40 && test_s16_at(car,0x512)==25 && test_s16_at(car,0x64)==88);
+    CHECK(out.service_events==6);
+}
+
+static void test_wave15_pit_service_positioning(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_pit_position_out_t out;
+    memset(car,0,sizeof(car));
+    test_put_s16(car,0x00,100); test_put_s16(car,0x02,100); test_put_s16(car,0x0a,6);
+    CHECK(gpm2_race_pit_service_positioning(car,4,&out)==1);
+    CHECK(test_s16_at(car,0x508)==test_s16_at(car,0x00));
+    CHECK(test_s16_at(car,0x50a)==test_s16_at(car,0x02));
+    CHECK(out.x==test_s16_at(car,0x00) && out.y==test_s16_at(car,0x02));
+    CHECK(out.x!=100 || out.y!=100);
+}
+
+static void test_wave15_pit_exit_tail(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_pitlane_row_t lanes[2];
+    gpm2_track_t track;
+    uint8_t incident;
+    gpm2_race_pit_exit_in_t in;
+    gpm2_race_pit_exit_out_t out;
+    gpm2_rng_t rng;
+    memset(lanes,0,sizeof(lanes)); lanes[1].x=50; lanes[1].y=60;
+    memset(&track,0,sizeof(track)); track.trd_row_count=5;
+    track.trd_rows[3].x=50; track.trd_rows[3].y=60;
+    memset(&in,0,sizeof(in)); in.rows=lanes; in.row_count=2; in.pitlane_len=2; in.track=&track;
+    incident=5; in.incident_byte=&incident; in.session_mode=2; in.driver_byte_d=1; in.track_scalar=100;
+    memset(car,0,sizeof(car)); test_put_s16(car,0x06,0x85); test_put_s16(car,0x578,2);
+    test_put_s16(car,0x00,20); test_put_s16(car,0x02,30); car[0x21]=0; car[0x7e]=5;
+    test_put_s16(car,0x4e2,1); test_put_s16(car,0x4e4,2); test_put_s16(car,0x4e6,3); test_put_s16(car,0x4e8,4);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_exit_tail(car,&in,&rng,&out)==1);
+    CHECK(out.exited==1);
+    CHECK(out.inverse_x==50 && out.inverse_y==60);
+    CHECK(test_s16_at(car,0x06)==8 && test_s16_at(car,0x1a)==-1);
+    CHECK(test_s16_at(car,0x04)==6);
+    CHECK(test_s16_at(car,0x4e2)==0 && test_s16_at(car,0x4e4)==0 && test_s16_at(car,0x4e6)==0 && test_s16_at(car,0x4e8)==0);
+    CHECK(test_s16_at(car,0x530)==7000);
+    CHECK(car[0x536]==0x80 && car[0x537]==0x3e && car[0x538]==0 && car[0x539]==0);
+    CHECK(test_s16_at(car,0x80)==(6*220)/100);
+    CHECK(car[0x50d]==99 && incident==0);
+    CHECK(out.rand_calls==1);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); incident=5;
+    test_put_s16(car,0x06,0x85); test_put_s16(car,0x578,2); car[0x7e]=0; car[0x21]=1; test_put_s16(car,0x1e,4);
+    in.session_mode=5; gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_exit_tail(car,&in,&rng,&out)==1);
+    CHECK(out.retired==1 && test_s16_at(car,0x06)==0x82 && incident==2);
+}
+
+static void test_wave15_pit_arrival_check(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t team_busy;
+    uint8_t incident;
+    gpm2_race_pit_arrival_in_t in;
+    gpm2_race_pit_arrival_out_t out;
+    gpm2_rng_t rng;
+    memset(&in,0,sizeof(in)); in.session_mode=5; in.pitbox_position=10;
+    team_busy=0; incident=0; in.team_busy=&team_busy; in.incident_byte=&incident;
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out));
+    test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10); test_put_s16(car,0x506,8);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==1);
+    CHECK(out.lap_events==1 && out.accepted_service==1);
+    CHECK(team_busy==1 && test_s16_at(car,0x06)==0x85);
+    CHECK(test_s16_at(car,0x64)==0 && out.rand_calls==1);
+
+    {
+        gpm2_race_ai_service_in_t ai;
+        memset(&ai,0,sizeof(ai)); ai.session_mode=5; ai.race_fuel=40; ai.stop_duration=25; ai.converted_counter=88;
+        in.ai_service=&ai; in.lateral_delta=4;
+        memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0;
+        test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10); test_put_s16(car,0x00,100); test_put_s16(car,0x02,100);
+        test_put_s16(car,0x0a,6); car[0x7e]=10;
+        gpm2_msvc_srand(&rng,1000);
+        CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==1);
+        CHECK(out.positioned==1 && out.ai_service_applied==1);
+        CHECK(test_s16_at(car,0x508)==test_s16_at(car,0x00));
+        CHECK(test_s16_at(car,0x50a)==test_s16_at(car,0x02));
+        CHECK(test_s16_at(car,0x64)==88 && car[0x7e]==40 && test_s16_at(car,0x512)==25);
+        in.ai_service=0;
+    }
+
+
+    {
+        gpm2_race_player_arrival_in_t player_branch;
+        uint8_t team_control;
+        memset(&player_branch,0,sizeof(player_branch)); team_control=1; player_branch.team_control=&team_control;
+        in.player_controlled=1; in.player_arrival=&player_branch; in.lateral_delta=4;
+        memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0;
+        test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10);
+        gpm2_msvc_srand(&rng,1000);
+        CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==1);
+        CHECK(out.player_branch_applied==1 && out.ai_service_applied==0);
+        CHECK(test_s16_at(car,0x64)==0x96 && test_s16_at(car,0x06)==0x85);
+        CHECK(out.rand_calls==1);
+        in.player_controlled=0; in.player_arrival=0;
+    }
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=1;
+    test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10); test_put_s16(car,0x506,8); test_put_s16(car,0x1a,2);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==2);
+    CHECK(out.occupied_wait==1);
+    CHECK(team_busy==0 && test_s16_at(car,0x1a)==-1 && test_s16_at(car,0x506)==0);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0; incident=0;
+    test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10); test_put_s16(car,0x78,2);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==3);
+    CHECK(out.retired==1);
+    CHECK(test_s16_at(car,0x06)==0x82 && incident==13);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out));
+    test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,9);
+    CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==0);
+
+    in.session_mode=2; in.lateral_delta=0;
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0;
+    test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10);
+    test_put_s16(car,0x00,100); test_put_s16(car,0x02,100); test_put_s16(car,0x0a,6);
+    CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==4);
+    CHECK(out.positioned==1);
+    CHECK(test_s16_at(car,0x508)==test_s16_at(car,0x00));
+    CHECK(test_s16_at(car,0x50a)==test_s16_at(car,0x02));
+
+    {
+        gpm2_race_player_arrival_in_t player_branch;
+        uint8_t team_control;
+        memset(&player_branch,0,sizeof(player_branch)); team_control=1; player_branch.team_control=&team_control;
+        in.player_controlled=1; in.player_arrival=&player_branch;
+        memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0;
+        test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10);
+        CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==4);
+        CHECK(out.player_branch_applied==1 && out.ai_service_applied==0);
+        CHECK(test_s16_at(car,0x64)==0x96);
+        in.player_controlled=0; in.player_arrival=0;
+    }
+}
+
+static void test_wave15_pit_state_dispatch(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_pitlane_row_t rows[3];
+    uint8_t team_busy;
+    uint8_t incident;
+    gpm2_race_pitlane_movement_in_t move_in;
+    gpm2_race_pit_service_in_t service_in;
+    gpm2_race_pit_arrival_in_t arrival_in;
+    gpm2_race_pit_exit_in_t exit_in;
+    gpm2_race_normal_tick_in_t normal_in;
+    gpm2_track_t exit_track;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+    memset(cars,0,sizeof(cars)); memset(rows,0,sizeof(rows));
+    rows[1].x=50; rows[1].y=60; rows[1].heading=7;
+    memset(&exit_track,0,sizeof(exit_track));
+    exit_track.trd_row_count = 5;
+    exit_track.trd_rows[3].x = 50;
+    exit_track.trd_rows[3].y = 60;
+    memset(&exit_in,0,sizeof(exit_in)); exit_in.rows=rows; exit_in.row_count=3; exit_in.pitlane_len=2;
+    exit_in.track=&exit_track; exit_in.session_mode=5; exit_in.incident_byte=&incident; exit_in.track_scalar=100;
+    memset(&move_in,0,sizeof(move_in)); move_in.rows=rows; move_in.row_count=3; move_in.pitlane_len=40;
+    memset(&service_in,0,sizeof(service_in)); service_in.rows=rows; service_in.row_count=3;
+    team_busy=1; incident=0; service_in.team_busy=&team_busy; service_in.incident_byte=&incident; service_in.session_mode=5;
+    memset(&arrival_in,0,sizeof(arrival_in)); arrival_in.session_mode=5; arrival_in.pitbox_position=1;
+    arrival_in.team_busy=&team_busy; arrival_in.incident_byte=&incident;
+    memset(&normal_in,0,sizeof(normal_in)); normal_in.pitlane_movement=&move_in; normal_in.pit_service=&service_in; normal_in.pit_arrival=&arrival_in; normal_in.pit_exit=&exit_in;
+    test_put_s16(cars[0],0x06,0x85); test_put_s16(cars[0],0x64,1);
+    cars[0][0x7e]=5;
+    gpm2_msvc_srand(&rng,1000);
+    memset(&out,0,sizeof(out));
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&normal_in,&rng,&out)==4);
+    CHECK(out.action==GPM2_RACE_STATE_TICK_PIT);
+    CHECK(out.pit_service.released==1);
+    CHECK(test_s16_at(cars[0],0x64)==0);
+
+    memset(cars,0,sizeof(cars)); memset(&out,0,sizeof(out)); team_busy=0; incident=0;
+    test_put_s16(cars[0],0x06,0x84); test_put_s16(cars[0],0x57a,18);
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&normal_in,&rng,&out)==4);
+    CHECK(out.pit_arrival.accepted_service==1);
+    CHECK(test_s16_at(cars[0],0x06)==0x85);
+
+    memset(cars,0,sizeof(cars)); memset(&out,0,sizeof(out)); team_busy=0; incident=5;
+    test_put_s16(cars[0],0x06,0x85); test_put_s16(cars[0],0x57a,189); cars[0][0x7e]=5; cars[0][0x21]=1;
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&normal_in,&rng,&out)==4);
+    CHECK(out.pit_exit.exited==1);
+    CHECK(test_s16_at(cars[0],0x06)==8);
+
+    memset(cars,0,sizeof(cars)); memset(&out,0,sizeof(out)); team_busy=1; incident=0;
+    test_put_s16(cars[0],0x06,0x85); test_put_s16(cars[0],0x57a,189); test_put_s16(cars[0],0x578,2); test_put_s16(cars[0],0x64,2); cars[0][0x7e]=5;
+    gpm2_msvc_srand(&rng,1000);
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&normal_in,&rng,&out)==4);
+    CHECK(test_s16_at(cars[0],0x64)==1);
+    CHECK(out.pit_exit.exited==0);
+}
+
+static void test_race_state_tick_session_jitter_after_rollover(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    test_put_s16(cars[0],0x06,0x83);
+    test_put_s16(cars[0],0x4e8,1000);
+    in.lap_clock_enabled=1;
+    in.lap_clock_session_mode=4;
+    gpm2_msvc_srand(&rng,100u);
+
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&in,&rng,&out)==2);
+    CHECK(out.session_timer_applied==1 && out.session_timer.jitter==1);
+    CHECK(test_s16_at(cars[0],0x4e8)==1);
+    CHECK(test_s16_at(cars[0],0x4e6)==1);
+    CHECK(test_s16_at(cars[0],0x4f0)==101);
+}
+
+static void test_race_state8c_timeout_step(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t teams[0xe78*2];
+    uint8_t incident;
+    gpm2_race_state8c_in_t in;
+    gpm2_race_state8c_out_t out;
+    gpm2_rng_t rng;
+
+    gpm2_msvc_srand(&rng,1u);
+    memset(car,0,sizeof(car));
+    memset(teams,0,sizeof(teams));
+    memset(&in,0,sizeof(in));
+    incident=0;
+    test_put_s16(car,0x06,0x8c);
+    test_put_s16(car,0x62,9);
+    test_put_s16(car,0x24,1);
+    in.incident_byte=&incident;
+    in.team_records=teams;
+    in.car_check_result=1;
+    in.session_mode=5;
+    CHECK(gpm2_race_state8c_timeout_step(car,&in,&rng,&out)==2);
+    CHECK(out.counter_before==9 && out.counter_after==10 && out.timeout==1);
+    CHECK(test_s16_at(car,0x06)==0x82 && incident==0x0c);
+    CHECK(teams[0xe78+0xdd]==1 && out.team_record_writes==1);
+    CHECK(out.unrecovered_tail==1);
+
+    memset(car,0,sizeof(car));
+    incident=7;
+    test_put_s16(car,0x06,0x8c);
+    test_put_s16(car,0x62,8);
+    CHECK(gpm2_race_state8c_timeout_step(car,&in,&rng,&out)==1);
+    CHECK(out.timeout==0 && test_s16_at(car,0x62)==9 && test_s16_at(car,0x06)==0x8c);
+    CHECK(incident==7);
+}
+
+static void test_race_mode4_predispatch_maneuver(void) {
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t c8,c6,c7;
+    gpm2_race_mode4_predispatch_in_t in;
+    gpm2_race_mode4_predispatch_out_t out;
+    gpm2_rng_t rng;
+
+    memset(tilemap,0x60,sizeof(tilemap));
+    memset(car,0,sizeof(car));
+    memset(&in,0,sizeof(in));
+    c8=c6=c7=0;
+    test_put_s16(car,0x06,8);
+    test_put_s16(car,0x04,701);
+    test_put_s16(car,0x1a,1);
+    test_put_s16(car,0x00,100);
+    test_put_s16(car,0x02,100);
+    test_put_s16(car,0x0a,0);
+    in.message_c8=&c8; in.message_c6=&c6; in.message_c7=&c7;
+    in.tilemap=tilemap;
+    gpm2_msvc_srand(&rng,920u);
+
+    CHECK(gpm2_race_mode4_predispatch(car,&in,&rng,&out)==1);
+    CHECK(out.notification_rolls==0);
+    CHECK(out.maneuver_rolls==1 && out.maneuver_roll==1 && out.maneuver==1);
+    CHECK(out.maneuver_delta==4);
+    CHECK(test_s16_at(car,0x6c)==0x73);
+    CHECK(out.commentary8_rolls==1 && out.commentary8_roll==0 && out.commentary8_events==1);
+    CHECK(c6==1 && c7==0 && out.commentary10_rolls==0);
+}
+
+static void test_race_driver_name_table_select(void) {
+    int32_t index,stride;
+    CHECK(gpm2_race_driver_name_table_select(3,&index,&stride)==0 && index==3 && stride==21);
+    CHECK(gpm2_race_driver_name_table_select((int8_t)-4,&index,&stride)==1 && index==3 && stride==20);
+    CHECK(gpm2_race_driver_name_table_select(0x50,&index,&stride)==1 && index==0xaf && stride==20);
+}
+
+static void test_race_driver_value_adjustment_projection(void) {
+    int16_t selectors[8];
+    static uint8_t adjustments[2048];
+    memset(selectors,0,sizeof(selectors));
+    memset(adjustments,0,sizeof(adjustments));
+    selectors[2]=3;
+    adjustments[3*148]=49;
+    CHECK(gpm2_race_driver_value_adjustment(selectors,2,adjustments)==49);
+    CHECK(gpm2_race_scaled_skill_value(40,49)==20);
+}
+
+static void test_race_frame_pre_scan_index_writes(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t order[GPM2_RACE_GRID_SLOTS];
+    uint8_t visited[GPM2_RACE_CAR_COUNT];
+    gpm2_race_frame_tick_in_t in;
+    gpm2_race_frame_tick_out_t out;
+    gpm2_rng_t rng;
+    memset(cars,0,sizeof(cars));
+    memset(order,0xff,sizeof(order));
+    memset(visited,0,sizeof(visited));
+    memset(&in,0,sizeof(in));
+    in.order_words=order; in.visited_bytes=visited; in.pre_scan_stale_car_index=3;
+    gpm2_msvc_srand(&rng,1u);
+    (void)gpm2_race_frame_tick(cars,4,2,&in,&rng,&out);
+    CHECK(out.pre_scan_index_writes==4 && test_s16_at(cars[3],0x0c)==3);
+
+    {
+        uint8_t stage=0;
+        uint32_t clear=9;
+        memset(&in,0,sizeof(in)); memset(&out,0,sizeof(out));
+        memset(visited,0,sizeof(visited));
+        in.order_words=order; in.visited_bytes=visited;
+        in.active_car_count=6; in.safety_stage_byte=&stage; in.safety_clear_dword=&clear;
+        gpm2_msvc_srand(&rng,3u);
+        (void)gpm2_race_frame_tick(cars,4,5,&in,&rng,&out);
+        CHECK(out.safety_random_rolls==1 && out.safety_stage_writes==1);
+        CHECK(stage==1 && clear==0 && out.safety_helper_calls==0);
+        memset(&out,0,sizeof(out)); memset(visited,0,sizeof(visited));
+        (void)gpm2_race_frame_tick(cars,4,5,&in,&rng,&out);
+        CHECK(out.safety_random_rolls==0 && out.safety_helper_calls==1);
+    }
+}
+
+static void test_race_replacement_seat_scan(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t replacement[4096];
+    gpm2_race_replacement_scan_out_t out;
+    int32_t base;
+    int32_t offset;
+
+    memset(cars,0,sizeof(cars));
+    memset(replacement,0,sizeof(replacement));
+    cars[3][0x514]=9;
+    cars[4][0x514]=9;
+    cars[5][0x514]=9;
+    base=1*432;
+    offset=base+0*144;
+    replacement[offset]=0xff; replacement[offset+1]=0xff;
+    offset=base+1*144;
+    replacement[offset]=100; replacement[offset+1]=0;
+    offset=base+2*144;
+    replacement[offset]=20; replacement[offset+1]=0;
+
+    CHECK(gpm2_race_replacement_seat_scan(cars,1,replacement,&out)==1);
+    CHECK(out.scanned_seats==3 && out.selected_seat==2);
+
+    cars[5][0x514]=8;
+    CHECK(gpm2_race_replacement_seat_scan(cars,1,replacement,&out)==1);
+    CHECK(out.selected_seat==1);
+}
+
+static void test_race_state8c_replacement_random_gate(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incident;
+    uint8_t replacement[4096];
+    gpm2_race_state8c_in_t in;
+    gpm2_race_state8c_out_t out;
+    gpm2_rng_t rng;
+    int32_t offset;
+
+    memset(car,0,sizeof(car));
+    memset(replacement,0,sizeof(replacement));
+    memset(&in,0,sizeof(in));
+    incident=0;
+    test_put_s16(car,0x06,0x8c);
+    test_put_s16(car,0x62,9);
+    test_put_s16(car,0x24,3);
+    car[0x26]=2;
+    in.incident_byte=&incident;
+    in.driver_byte_0x12=6;
+    in.car_check_result=1;
+    in.session_mode=5;
+    in.player_team=0;
+    in.network_flags=0;
+    in.replacement_table=replacement;
+    gpm2_msvc_srand(&rng,3u);
+
+    CHECK(gpm2_race_state8c_timeout_step(car,&in,&rng,&out)==2);
+    CHECK(out.severe==0 && out.replacement_random_rolls==1 && out.replacement_roll==1);
+    CHECK(out.replacement_triggered==1 && out.replacement_table_writes==1);
+    offset=2*144+3*432;
+    CHECK(out.replacement_write_offset==offset);
+    CHECK(replacement[offset]==0xff && replacement[offset+1]==0xff);
+}
+
+static void test_race_state8c_replacement_scan_integration(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incident;
+    uint8_t replacement[4096];
+    int16_t counter_word;
+    uint8_t value_lookup[256];
+    uint32_t ui_queue[80];
+    uint8_t ui_count;
+    uint8_t drivers[174];
+    uint32_t event_queue[60];
+    int32_t event_count;
+    gpm2_race_state8c_in_t in;
+    gpm2_race_state8c_out_t out;
+    gpm2_rng_t rng;
+    int32_t offset;
+
+    memset(cars,0,sizeof(cars));
+    memset(replacement,0,sizeof(replacement));
+    memset(&in,0,sizeof(in));
+    incident=0;
+    counter_word=3;
+    test_put_s16(cars[3],0x06,0x8c);
+    test_put_s16(cars[3],0x62,9);
+    test_put_s16(cars[3],0x24,1);
+    cars[3][0x26]=0;
+    cars[3][0x514]=9;
+    cars[4][0x514]=9;
+    cars[5][0x514]=8;
+    offset=1*432+1*144;
+    replacement[offset]=100;
+    in.incident_byte=&incident;
+    in.driver_records=drivers;
+    in.driver_byte_0x12=6;
+    in.car_check_result=1;
+    in.session_mode=2;
+    in.player_team=1;
+    in.network_flags=0;
+    memset(value_lookup,0,sizeof(value_lookup));
+    memset(ui_queue,0,sizeof(ui_queue));
+    memset(drivers,0,sizeof(drivers));
+    memset(event_queue,0,sizeof(event_queue));
+    ui_count=0;
+    event_count=0;
+    value_lookup[replacement[1*432+0x0a]]=40;
+    in.replacement_table=replacement;
+    in.driver_value_lookup=value_lookup;
+    in.driver_value_adjustment=49;
+    in.replacement_counter_word=&counter_word;
+    in.substitution_ui_queue=ui_queue;
+    in.substitution_ui_count=&ui_count;
+    in.substitution_event_queue=event_queue;
+    in.substitution_event_count=&event_count;
+    in.substitution_team_flag=1;
+    in.cars_flat=(const uint8_t *)cars;
+    gpm2_msvc_srand(&rng,3u);
+
+    CHECK(gpm2_race_state8c_timeout_step(cars[3],&in,&rng,&out)==2);
+    CHECK(out.replacement_scan_runs==1 && out.replacement_selected_seat==1);
+    CHECK(out.replacement_counter_writes==1 && counter_word==2);
+    CHECK(out.replacement_missing_retirements==0);
+    CHECK(out.substitution_copy_events==1 && out.substitution_table_writes==1);
+    CHECK(out.substitution_fuel_writes==1 && cars[3][0x7e]==0);
+    CHECK(cars[3][0x7f]==20);
+    CHECK(out.substitution_format_events==1 && out.substitution_ordering_events==1);
+    CHECK(out.substitution_name_table==0 && out.substitution_name_index==0 && out.substitution_name_stride==21);
+    CHECK(out.substitution_queue18_events==1 && out.substitution_tail_events==1);
+    CHECK(event_count==1 && event_queue[1]==0x18 && event_queue[2]==0);
+    CHECK(ui_count==1 && ui_queue[0]==2 && ui_queue[1]==1 && ui_queue[2]==0 && ui_queue[3]==0);
+    CHECK(replacement[1*432+1*144+0x7a]==0xff);
+    CHECK(replacement[1*432+1*144+0x7b]==0xff);
+}
+
+static void test_race_state_tick_mode4_state85_skip(void) {
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t c8,c6,c7;
+    gpm2_race_mode4_predispatch_in_t mode4;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(tilemap,0x60,sizeof(tilemap));
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    memset(&mode4,0,sizeof(mode4));
+    c8=c6=c7=0;
+    test_put_s16(cars[0],0x06,0x85);
+    mode4.message_c8=&c8; mode4.message_c6=&c6; mode4.message_c7=&c7;
+    mode4.tilemap=tilemap;
+    in.mode4_predispatch=&mode4;
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_car_state_tick(cars,0,0,tilemap,0,0,&in,&rng,&out)==0);
+    CHECK(out.mode4_applied==1 && out.mode4.state85_exit==1);
+    CHECK(out.action!=GPM2_RACE_STATE_TICK_PIT);
+}
+
+static void test_race_state8c_injury_severity(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t drivers[174*2];
+    uint8_t incident;
+    gpm2_race_state8c_in_t in;
+    gpm2_race_state8c_out_t out;
+    gpm2_rng_t rng;
+
+    memset(car,0,sizeof(car));
+    memset(drivers,0,sizeof(drivers));
+    memset(&in,0,sizeof(in));
+    incident=0;
+    test_put_s16(car,0x06,0x8c);
+    test_put_s16(car,0x62,9);
+    test_put_s16(car,0x22,1);
+    car[0x514]=3;
+    in.incident_byte=&incident;
+    in.driver_records=drivers;
+    in.car_check_result=1;
+    in.session_mode=5;
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_state8c_timeout_step(car,&in,&rng,&out)==2);
+    CHECK(out.severe==1 && out.severity_random_rolls==5);
+    CHECK(out.severity_a==4 && out.severity_b==5 && out.catastrophic==0);
+    CHECK(drivers[174+0x58]==4 && drivers[174+0x59]==5);
+    CHECK(out.driver_injury_writes==2 && out.participation_retirements==1);
+    CHECK(car[0x514]==0x17 && test_s16_at(car,0x06)==0x82);
+}
+
+static void test_race_state_tick_state8c_dispatch(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incident;
+    gpm2_race_state8c_in_t crash;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    memset(&crash,0,sizeof(crash));
+    incident=0;
+    test_put_s16(cars[0],0x06,0x8c);
+    test_put_s16(cars[0],0x62,8);
+    crash.incident_byte=&incident;
+    in.state8c=&crash;
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&in,&rng,&out)==6);
+    CHECK(out.action==GPM2_RACE_STATE_TICK_CRASH_STATE);
+    CHECK(out.state8c.counter_after==9 && out.state8c.timeout==0);
+    CHECK(test_s16_at(cars[0],0x06)==0x8c && incident==0);
+}
+
+static void test_race_state_tick_pit_swerve_then_offline(void) {
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incident;
+    gpm2_race_pit_swerve_in_t swerve;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(tilemap,0x60,sizeof(tilemap));
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    memset(&swerve,0,sizeof(swerve));
+    incident=0;
+    test_put_s16(cars[0],0x06,8);
+    test_put_s16(cars[0],0x04,20);
+    test_put_s16(cars[0],0x50e,10);
+    test_put_s16(cars[0],0x0a,3);
+    test_put_s16(cars[0],0x00,100);
+    test_put_s16(cars[0],0x02,100);
+    cars[0][0x50d]=100;
+    cars[0][0x511]=0;
+    cars[0][0x519]=50;
+    swerve.incident_byte=&incident;
+    in.pit_swerve=&swerve;
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_car_state_tick(cars,0,0,tilemap,0,0,&in,&rng,&out)==3);
+    CHECK(out.pit_swerve_entered==1 && out.pit_swerve.service_events==1);
+    CHECK(out.action==GPM2_RACE_STATE_TICK_OFFLINE);
+    CHECK(test_s16_at(cars[0],0x06)==0x80);
+    CHECK(test_s16_at(cars[0],0x62)==3 && test_s16_at(cars[0],0x0a)==4);
+    CHECK(incident==0x0c && cars[0][0x6a]==1);
+}
+
+static void test_race_state_tick_session_time_up_freeze(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    test_put_s16(cars[0],0x06,0x83);
+    test_put_s16(cars[1],0x06,8);
+    test_put_s16(cars[2],0x06,0x87);
+    test_put_s16(cars[0],0x4ea,1);
+    test_put_s16(cars[0],0x4ec,59);
+    test_put_s16(cars[0],0x4ee,59);
+    test_put_s16(cars[0],0x4f0,900);
+    in.lap_clock_enabled=1;
+    in.lap_clock_session_mode=4;
+    gpm2_msvc_srand(&rng,100u);
+
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&in,&rng,&out)==0);
+    CHECK(out.session_timer_applied==1 && out.session_timer.session_time_up==1);
+    CHECK(test_s16_at(cars[0],0x08)==0x83 && test_s16_at(cars[0],0x06)==0x87);
+    CHECK(test_s16_at(cars[1],0x08)==8 && test_s16_at(cars[1],0x06)==0x87);
+    CHECK(test_s16_at(cars[2],0x06)==0x87 && test_s16_at(cars[2],0x08)==0);
+}
+
+static void test_race_frame_tick(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t order[3]={1,0,2};
+    uint8_t visited[GPM2_RACE_CAR_COUNT];
+    gpm2_race_frame_tick_in_t in;
+    gpm2_race_frame_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    memset(&out,0xff,sizeof(out));
+    memset(visited,0xaa,sizeof(visited));
+    test_put_s16(cars[0],0x06,0x83);
+    test_put_s16(cars[1],0x06,0x83);
+    test_put_s16(cars[2],0x06,0x87);
+    in.order_words=order;
+    in.visited_bytes=visited;
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_frame_tick(cars,3,4,&in,&rng,&out)==2);
+    CHECK(out.scanned_slots==3 && out.selected_cars==2 && out.skipped_cars==1);
+    CHECK(out.action_counts[GPM2_RACE_STATE_TICK_SPIN]==2);
+    CHECK(out.select_zero_random_rolls==1 && out.driver_helper_calls==2);
+    CHECK(visited[0]==1 && visited[1]==1 && visited[2]==1);
+    CHECK(cars[1][0x6a]==1 && cars[0][0x6a]==1);
+}
+
+static void test_race_frame_select_car(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t order[3]={1,0,2};
+    uint8_t visited[GPM2_RACE_CAR_COUNT];
+    gpm2_race_frame_select_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(visited,0,sizeof(visited));
+    test_put_s16(cars[0],0x06,8);
+    test_put_s16(cars[1],0x06,8);
+    test_put_s16(cars[2],0x06,0x87);
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_frame_select_car(cars,order,visited,0,3,&rng,&out)==1);
+    CHECK(out.selected==1 && out.car_index==1 && out.visited_writes==1);
+    CHECK(visited[1]==1 && rng.seed==1u);
+
+    CHECK(gpm2_race_frame_select_car(cars,order,visited,1,3,&rng,&out)==1);
+    CHECK(out.selected==1 && out.car_index==0 && out.zero_random_rolls==1);
+    CHECK(out.zero_random_events==0 && out.driver_helper_calls==1);
+
+    CHECK(gpm2_race_frame_select_car(cars,order,visited,2,3,&rng,&out)==0);
+    CHECK(out.selected==0 && out.car_index==2 && out.visited_writes==1);
+    CHECK(visited[2]==1);
+
+    visited[1]=1;
+    CHECK(gpm2_race_frame_select_car(cars,order,visited,0,3,&rng,&out)==0);
+    CHECK(out.selected==0 && out.visited_writes==0);
+}
+
+static void test_race_state_tick_lap_clock_prefix(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incidents[GPM2_RACE_CAR_COUNT];
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(incidents,0,sizeof(incidents));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    gpm2_msvc_srand(&rng,1u);
+    test_put_s16(cars[0],0x06,8);
+    test_put_s16(cars[0],0x4e4,4);
+    test_put_s16(cars[0],0x4e6,59);
+    test_put_s16(cars[0],0x4e8,1000);
+    cars[0][0x514]=3;
+    cars[0][0x21]=1;
+    in.lap_clock_enabled=1;
+    in.lap_clock_session_mode=4;
+    in.lap_clock_incident_bytes=incidents;
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&in,&rng,&out)==5);
+    CHECK(out.action==GPM2_RACE_STATE_TICK_LAP_CLOCK_RETIRED);
+    CHECK(out.lap_clock_applied==1 && out.lap_clock.retire_reason==GPM2_LAP_CLOCK_RETIRE_SLOW);
+    CHECK(test_s16_at(cars[0],0x06)==0x82);
+    CHECK(test_s16_at(cars[0],0x4e4)==5 && test_s16_at(cars[0],0x4e6)==0 && test_s16_at(cars[0],0x4e8)==0);
+    CHECK(cars[0][0x514]==0x17 && incidents[0]==1);
+    CHECK(out.lap_clock_message_events==1 && out.lap_clock_network_events==0);
+}
+
+static void test_race_seed_frame_car_order(void) {
+    int16_t order_words[GPM2_RACE_CAR_COUNT];
+    int32_t i;
+    for (i=0;i<GPM2_RACE_CAR_COUNT;i++) order_words[i]=-1;
+    CHECK(gpm2_race_seed_frame_car_order(0,5,4,order_words)==0);
+    CHECK(order_words[0]==-1);
+    CHECK(gpm2_race_seed_frame_car_order(0,2,4,order_words)==1);
+    CHECK(order_words[0]==0 && order_words[1]==1 && order_words[2]==2 && order_words[3]==3);
+    CHECK(order_words[4]==-1);
+    for (i=0;i<GPM2_RACE_CAR_COUNT;i++) order_words[i]=-1;
+    CHECK(gpm2_race_seed_frame_car_order(8,5,2,order_words)==1);
+    CHECK(order_words[0]==0 && order_words[1]==1 && order_words[2]==-1);
+}
+
+static void test_race_count_active_cars(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint16_t active_word;
+    uint16_t copied_word;
+    uint8_t marker_byte;
+    gpm2_race_active_count_out_t out;
+
+    memset(cars,0,sizeof(cars));
+    active_word=99; copied_word=88; marker_byte=77;
+    test_put_s16(cars[0],0x06,8);
+    test_put_s16(cars[0],0x6c,1000);
+    test_put_s16(cars[1],0x06,0x87);
+    test_put_s16(cars[2],0x06,8);
+    cars[2][0x514]=8;
+    gpm2_race_count_active_cars(cars,3,&active_word,&copied_word,&marker_byte,&out);
+    CHECK(out.active_count==1 && out.overtake_markers==1 && out.scanned_cars==3);
+    CHECK(active_word==1 && copied_word==1 && marker_byte==1);
+
+    memset(cars,0,sizeof(cars));
+    test_put_s16(cars[0],0x06,0x82);
+    test_put_s16(cars[1],0x06,0x8d);
+    test_put_s16(cars[2],0x06,0x13);
+    test_put_s16(cars[3],0x06,0x8e);
+    test_put_s16(cars[4],0x06,8);
+    gpm2_race_count_active_cars(cars,5,&active_word,&copied_word,&marker_byte,&out);
+    CHECK(out.active_count==1 && active_word==1 && copied_word==1 && marker_byte==0);
+}
+
+static void test_wave15_state80_tick(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    gpm2_race_state80_out_t out;
+    int32_t f,r;
+    memset(car,0,sizeof(car)); memset(tilemap,0,sizeof(tilemap));
+    test_put_s16(car,0x06,0x80); test_put_s16(car,0x00,100); test_put_s16(car,0x02,100);
+    test_put_s16(car,0x0a,15); test_put_s16(car,0x62,6); car[0x6a]=0x13;
+    gpm2_race_evade_tile_offsets(100,101,&f,&r); tilemap[f]=0x60; tilemap[r]=0x60;
+    CHECK(gpm2_race_state80_tick(car,tilemap,&out)==1);
+    CHECK(out.moved==1 && out.exited==1);
+    CHECK(test_s16_at(car,0x0a)==0);
+    CHECK(test_s16_at(car,0x00)!=100 || test_s16_at(car,0x02)!=101);
+    CHECK(test_s16_at(car,0x06)==0x8c && car[0x6a]==0 && test_s16_at(car,0x62)==0);
+
+    {
+        uint8_t state_cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+        gpm2_race_state_tick_out_t state_out;
+        memset(state_cars,0,sizeof(state_cars));
+        test_put_s16(state_cars[0],0x06,0x80);
+        test_put_s16(state_cars[0],0x00,100);
+        test_put_s16(state_cars[0],0x02,100);
+        test_put_s16(state_cars[0],0x62,6);
+        memset(&state_out,0,sizeof(state_out));
+        CHECK(gpm2_race_car_state_tick(state_cars,0,0,tilemap,0,0,0,0,&state_out)==3);
+        CHECK(state_out.action==GPM2_RACE_STATE_TICK_OFFLINE);
+        CHECK(state_out.offline.moved==1);
+    }
+}
+
+static void test_wave15_spin_recovery_tick(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_spin_recovery_out_t out;
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x06, 0x83);
+    test_put_s16(car, 0x0a, 15);
+    car[0x6a] = 10;
+    CHECK(gpm2_race_spin_recovery_tick(car, 0, 0, &out) == 1);
+    CHECK(out.exited == 0);
+    CHECK(test_s16_at(car, 0x0a) == 0);
+    CHECK(car[0x6a] == 11);
+    CHECK(test_s16_at(car, 0x06) == 0x83);
+
+    CHECK(gpm2_race_spin_recovery_tick(car, 0, 0, &out) == 1);
+    CHECK(out.exited == 1);
+    CHECK(test_s16_at(car, 0x06) == 8);
+    CHECK(test_s16_at(car, 0x62) == 0);
+    CHECK(car[0x6a] == 0);
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x06, 0x83);
+    test_put_s16(car, 0x0a, 15);
+    car[0x6a] = 11;
+    {
+        gpm2_track_t track;
+        memset(&track, 0, sizeof(track));
+        track.trd_row_count = 3;
+        track.trd_rows[2].x = 111;
+        track.trd_rows[2].y = 122;
+        track.trd_rows[2].heading = 9;
+        memset(car, 0, sizeof(car));
+        test_put_s16(car, 0x06, 0x83);
+        test_put_s16(car, 0x04, 4);
+        car[0x6a] = 11;
+        memset(&out, 0, sizeof(out));
+        CHECK(gpm2_race_spin_recovery_tick(car, &track, 0, &out) == 1);
+        CHECK(out.exited == 1);
+        CHECK(test_s16_at(car, 0x0a) == 9);
+        CHECK(test_s16_at(car, 0x00) == 111);
+        CHECK(test_s16_at(car, 0x02) == 122);
+        CHECK(test_s16_at(car, 0x06) == 8);
+
+        memset(car, 0, sizeof(car));
+        test_put_s16(car, 0x06, 0x83);
+        test_put_s16(car, 0x04, 4);
+        car[0x6a] = 11;
+        memset(&out, 0, sizeof(out));
+        CHECK(gpm2_race_spin_recovery_tick(car, &track, 1, &out) == 1);
+        CHECK(out.terminal_collision == 1);
+        CHECK(test_s16_at(car, 0x06) == 0x8c);
+    }
+
+    {
+        uint8_t state_cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+        gpm2_race_state_tick_out_t state_out;
+        memset(state_cars, 0, sizeof(state_cars));
+        memcpy(state_cars[0], car, sizeof(car));
+        gpm2_track_t track;
+        gpm2_race_normal_tick_in_t normal_in;
+        memset(&track, 0, sizeof(track));
+        track.trd_row_count = 3;
+        track.trd_rows[2].x = 111;
+        track.trd_rows[2].y = 122;
+        track.trd_rows[2].heading = 9;
+        memset(&normal_in, 0, sizeof(normal_in));
+        normal_in.interaction_car_count = 2;
+        test_put_s16(state_cars[0], 0x04, 4);
+        test_put_s16(state_cars[0], 0x06, 0x83);
+        state_cars[0][0x6a] = 11;
+        test_put_s16(state_cars[1], 0x00, 111);
+        test_put_s16(state_cars[1], 0x02, 122);
+        test_put_s16(state_cars[1], 0x06, 8);
+        memset(&state_out, 0, sizeof(state_out));
+        CHECK(gpm2_race_car_state_tick(state_cars, 0, &track, 0, 0, 0, &normal_in, 0, &state_out) == 2);
+        CHECK(state_out.action == GPM2_RACE_STATE_TICK_SPIN);
+        CHECK(state_out.spin.exited == 1);
+        CHECK(state_out.spin.terminal_collision == 1);
+        CHECK(test_s16_at(state_cars[0], 0x06) == 0x8c);
+    }
+}
+
+static void test_wave14_surface_tile_tail(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    gpm2_track_t track;
+    gpm2_race_surface_tail_in_t in;
+    gpm2_race_surface_tail_out_t out;
+    int32_t index;
+    int32_t center_index;
+
+    memset(&track, 0, sizeof(track));
+    memset(tilemap, 0, sizeof(tilemap));
+    track.track_length = 20;
+    track.trd_row_count = 10;
+    track.trk_word_count = 64;
+    for (index = 0; index < 10; index++) {
+        track.trd_rows[index].x = 100;
+        track.trd_rows[index].y = 100;
+        track.trd_rows[index].heading = 8;
+    }
+    for (index = 0; index < 64; index += 2) {
+        track.trk_words[index] = 104;
+        track.trk_words[index + 1] = 104;
+    }
+    center_index = 100 * 640 + 100;
+
+    memset(car, 0, sizeof(car));
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    test_put_s16(car, 0x04, 12);
+    test_put_s16(car, 0x28, 4);
+    tilemap[center_index] = 0x69;
+    CHECK(gpm2_race_surface_tile_tail(car, &track, tilemap, &in, &out) == 1);
+    CHECK(out.tile == 0x69 && out.speed_zone == 1);
+    CHECK(test_s16_at(car, 0x5a6) == 1);
+    CHECK(test_s16_at(car, 0x0a) == 8);
+    CHECK(test_s16_at(car, 0x28) == 0);
+    CHECK(test_s16_at(car, 0x7a) == 1);
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x04, 12);
+    tilemap[center_index] = 0x71;
+    CHECK(gpm2_race_surface_tile_tail(car, &track, tilemap, &in, &out) == 1);
+    CHECK(test_s16_at(car, 0x6c) == 0x71 && out.lane_marker_written == 1);
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x04, 12);
+    test_put_s16(car, 0x00, 100);
+    test_put_s16(car, 0x02, 100);
+    car[0x21] = 2;
+    test_put_s16(car, 0x1e, 20);
+    car[0x5e] = 2;
+    test_put_s16(car, 0x578, 9);
+    test_put_s16(car, 0x57a, 9);
+    tilemap[center_index] = 0x70;
+    CHECK(gpm2_race_surface_tile_tail(car, &track, tilemap, &in, &out) == 1);
+    CHECK(out.pit_entry == 1 && out.pit_slot == 0);
+    CHECK(test_s16_at(car, 0x06) == 0x84);
+    CHECK(test_s16_at(car, 0x578) == 0 && test_s16_at(car, 0x57a) == 0);
+    CHECK(test_s16_at(car, 0x0e) == 0 && test_s16_at(car, 0x6c) == 0x73);
+    CHECK(test_s16_at(car, 0x00) == 96 && test_s16_at(car, 0x02) == 96);
+
+    memset(car, 0, sizeof(car));
+    memset(&out, 0, sizeof(out));
+    test_put_s16(car, 0x04, 12);
+    car[0x21] = 2;
+    test_put_s16(car, 0x1e, 20);
+    car[0x5e] = 2;
+    test_put_s16(car, 0x78, 1);
+    tilemap[center_index] = 0x70;
+    CHECK(gpm2_race_surface_tile_tail(car, &track, tilemap, &in, &out) == 1);
+    CHECK(out.pit_notification_events == 2);
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x04, 12);
+    test_put_s16(car, 0x06, 0x0f);
+    test_put_s16(car, 0x6c, 0x71);
+    car[0x21] = 1;
+    tilemap[center_index] = 0x73;
+    CHECK(gpm2_race_surface_tile_tail(car, &track, tilemap, &in, &out) == 1);
+    CHECK(test_s16_at(car, 0x6c) == 0x73);
+    CHECK(test_s16_at(car, 0x06) == 8 && out.state8_written == 1);
+}
+
+static void test_wave13_probe_collision_scan(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t last;
+
+    memset(cars, 0, sizeof(cars));
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[0], 0x0a, 8);
+    test_put_s16(cars[1], 0x00, 100);
+    test_put_s16(cars[1], 0x02, 97);
+    test_put_s16(cars[1], 0x06, 8);
+    test_put_s16(cars[2], 0x00, 100);
+    test_put_s16(cars[2], 0x02, 97);
+    test_put_s16(cars[2], 0x06, 8);
+    last = 0;
+    CHECK(gpm2_race_collision_scan_probe(cars, GPM2_RACE_CAR_COUNT, 0, 100, 100, &last) == 1);
+    CHECK(last == 1);
+
+    test_put_s16(cars[0], 0x06, 0x80);
+    last = 0;
+    CHECK(gpm2_race_collision_scan_probe(cars, GPM2_RACE_CAR_COUNT, 0, 100, 100, &last) == 0);
+    CHECK(last == 0);
+
+    test_put_s16(cars[0], 0x06, 8);
+    cars[1][0x18] = 1;
+    last = 0;
+    CHECK(gpm2_race_collision_scan_probe(cars, GPM2_RACE_CAR_COUNT, 0, 100, 100, &last) == 1);
+    CHECK(last == 2);
+}
+
+static void test_wave13_post_collision_resolution(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    uint8_t in_progress;
+    gpm2_race_post_collision_in_t in;
+    gpm2_race_post_collision_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars, 0, sizeof(cars));
+    memset(zero_flags, 0, sizeof(zero_flags));
+    in_progress = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[0], 0x68, 5);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    test_put_s16(cars[1], 0x04, 14);
+    test_put_s16(cars[1], 0x06, 9);
+    test_put_s16(cars[1], 0x0c, 5);
+    test_put_s16(cars[1], 0x00, 120);
+    test_put_s16(cars[1], 0x02, 110);
+    cars[0][0x18] = 3;
+    cars[1][0x18] = 7;
+    memset(&in, 0, sizeof(in));
+    in.session_mode = 5;
+    in.threshold = 100;
+    in.self_pace = 5000;
+    in.other_pace = 4000;
+    in.overtake_in_progress = &in_progress;
+    in.zero_flags = zero_flags;
+
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
+    CHECK(out.action == GPM2_POST_COLLISION_SWAP);
+    CHECK(test_s16_at(cars[0], 0x04) == 14);
+    CHECK(test_s16_at(cars[1], 0x04) == 10);
+    CHECK(test_s16_at(cars[0], 0x06) == 9);
+    CHECK(test_s16_at(cars[1], 0x06) == 8);
+    CHECK(cars[0][0x18] == 7 && cars[1][0x18] == 3);
+    CHECK(test_s16_at(cars[0], 0x00) == 120);
+    CHECK(test_s16_at(cars[1], 0x00) == 100);
+
+    memset(cars, 0, sizeof(cars));
+    memset(zero_flags, 0, sizeof(zero_flags));
+    in_progress = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[0], 0x0a, 8);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    test_put_s16(cars[1], 0x04, 14);
+    test_put_s16(cars[1], 0x0c, 3);
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
+    CHECK(out.action == GPM2_POST_COLLISION_MANEUVER);
+    CHECK(out.overtake_commentary_rolls == 1);
+    CHECK(out.crash_resolution.crash == 0);
+    CHECK(test_s16_at(cars[0], 0x00) == 109);
+    CHECK(test_s16_at(cars[0], 0x02) == 100);
+    CHECK(test_s16_at(cars[0], 0x6c) == 1000);
+    CHECK(in_progress == 1);
+    CHECK(test_s16_at(cars[0], 0x0e) == 0);
+    CHECK(test_s16_at(cars[0], 0x04) == 10);
+
+    memset(cars, 0, sizeof(cars));
+    memset(zero_flags, 0, sizeof(zero_flags));
+    in_progress = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[0], 0x0a, 8);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    test_put_s16(cars[1], 0x04, 14);
+    test_put_s16(cars[1], 0x0c, 3);
+    test_put_s16(cars[1], 0x0a, 6);
+    gpm2_msvc_srand(&rng, 42);
+    CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
+    CHECK(out.action == GPM2_POST_COLLISION_MANEUVER);
+    CHECK(out.crash_resolution.crash == 1);
+    CHECK(test_s16_at(cars[0], 0x06) == 0x80);
+    CHECK(cars[0][0x6a] == 0);
+    CHECK(test_s16_at(cars[0], 0x62) == 8);
+    CHECK(zero_flags[0] >= 10 && zero_flags[0] <= 12);
+    CHECK(test_s16_at(cars[0], 0x04) == 10);
+
+    memset(cars, 0, sizeof(cars));
+    in_progress = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    cars[0][0x16] = 6;
+    test_put_s16(cars[1], 0x0c, 3);
+    in.other_pace = 4000;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
+    CHECK(out.action == GPM2_POST_COLLISION_NONE);
+    CHECK(test_s16_at(cars[0], 0x6c) == 0x71);
+    CHECK(in_progress == 0);
+
+    memset(cars, 0, sizeof(cars));
+    in_progress = 0;
+    test_put_s16(cars[0], 0x0e, 250);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    test_put_s16(cars[1], 0x0c, 3);
+    in.other_pace = 6000;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
+    CHECK(out.action == GPM2_POST_COLLISION_BLOCKED);
+    CHECK(test_s16_at(cars[0], 0x0e) == 70);
+}
+
+static int32_t wave13_lap_hook_calls;
+static int32_t wave13_lap_hook_seen_xy;
+static int16_t wave13_lap_hook_pos;
+
+static int32_t wave13_lap_hook(int32_t car_index, void *user) {
+    uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE] = user;
+    (void)car_index;
+    wave13_lap_hook_calls++;
+    wave13_lap_hook_pos = test_s16_at(cars[0], 0x04);
+    wave13_lap_hook_seen_xy = test_s16_at(cars[0], 0x00) == 100 &&
+                              test_s16_at(cars[0], 0x02) == 100;
+    return 7;
+}
+
+static void test_wave13_normal_driving_tick_prefix(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    int8_t driver_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    gpm2_track_t track;
+    gpm2_race_collision_scan_in_t scan;
+    gpm2_race_post_collision_in_t post;
+    gpm2_race_lap_completion_core_in_t lap_core_in;
+    gpm2_race_lap_finish_in_t lap_finish_in;
+    gpm2_race_lap_completion_compose_in_t lap_compose_in;
+    int32_t lap_finish_count;
+    int16_t lap_first_finisher;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_normal_tick_out_t out;
+    gpm2_rng_t rng;
+    uint8_t post_in_progress;
+    int32_t stuck_car;
+    int32_t stuck_ticks;
+    int16_t last;
+    int32_t index;
+    int32_t forward;
+    int32_t rear;
+
+    memset(cars, 0, sizeof(cars));
+    memset(driver_bytes, 0, sizeof(driver_bytes));
+    memset(zero_flags, 0, sizeof(zero_flags));
+    memset(&track, 0, sizeof(track));
+    memset(tilemap, 0, sizeof(tilemap));
+    track.track_length = 20;
+    track.trd_row_count = 10;
+    track.trk_word_count = 64;
+    for (index = 0; index < 10; index++) {
+        track.trd_rows[index].x = 100;
+        track.trd_rows[index].y = 100;
+        track.trd_rows[index].heading = 8;
+        track.trd_rows[index].word4 = 20000;
+    }
+    for (index = 0; index < 64; index += 2) {
+        track.trk_words[index] = 104;
+        track.trk_words[index + 1] = 104;
+    }
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x6c, 0x73);
+    gpm2_race_evade_tile_offsets(100, 100, &forward, &rear);
+    tilemap[forward] = 0x60;
+    tilemap[rear] = 0x60;
+    last = 0;
+    memset(&scan, 0, sizeof(scan));
+    scan.session_mode = 5;
+    scan.car_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_collision_bytes = driver_bytes;
+    scan.zero_flags = zero_flags;
+    scan.track = &track;
+    scan.tilemap = tilemap;
+    scan.track_length = 20;
+    scan.wrap_scalar = 10;
+    scan.last_collision_index = &last;
+    memset(&in, 0, sizeof(in));
+    in.collision_scan = &scan;
+    in.first_lap_helper_result = 0;
+    in.lap_completion_hook = wave13_lap_hook;
+    in.lap_completion_user = cars;
+    in.movement_pace_valid = 1;
+    in.movement_pace = 36000;
+    gpm2_msvc_srand(&rng, 1);
+
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(out.movement_pace_applied == 1 && out.movement_dead_scale == 17);
+    CHECK(out.movement_accum_before == 100 && out.movement_accum_after == 1760);
+    CHECK(test_s16_at(cars[0], 0x0e) == 1760);
+    in.movement_pace_valid = 0;
+    CHECK(test_s16_at(cars[0], 0x04) == 12);
+    CHECK(test_s16_at(cars[0], 0x68) == 0);
+    CHECK(out.xy_applied == 1 && out.lap_completion_calls == 0);
+
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[1], 0x00, 100);
+    test_put_s16(cars[1], 0x02, 100);
+    test_put_s16(cars[1], 0x04, 14);
+    test_put_s16(cars[1], 0x06, 8);
+    test_put_s16(cars[1], 0x0c, 3);
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 2);
+    CHECK(out.collision_detected == 1 && out.xy_applied == 0);
+    CHECK(test_s16_at(cars[0], 0x04) == 10);
+    CHECK(test_s16_at(cars[0], 0x68) == 1);
+
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x68, 0);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    post_in_progress = 0;
+    memset(&post, 0, sizeof(post));
+    post.session_mode = 5;
+    post.threshold = 100;
+    post.self_pace = 5000;
+    post.other_pace = 4000;
+    post.overtake_in_progress = &post_in_progress;
+    post.zero_flags = zero_flags;
+    in.post_collision = &post;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 2);
+    CHECK(out.post_collision.action == GPM2_POST_COLLISION_MANEUVER);
+    CHECK(test_s16_at(cars[0], 0x00) == 109);
+    CHECK(test_s16_at(cars[0], 0x6c) == 1000);
+    CHECK(post_in_progress == 1);
+    in.post_collision = 0;
+
+    memset(cars[1], 0, sizeof(cars[1]));
+    test_put_s16(cars[0], 0x04, 18);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x68, 0);
+    test_put_s16(cars[0], 0x6c, 0x73);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    wave13_lap_hook_calls = 0;
+    wave13_lap_hook_seen_xy = 0;
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(test_s16_at(cars[0], 0x04) == 2);
+    CHECK(test_s16_at(cars[0], 0x0e) == 0);
+    CHECK(out.lap_completion_calls == 1 && out.lap_completion_result == 7);
+    CHECK(wave13_lap_hook_calls == 1 && wave13_lap_hook_seen_xy == 1);
+    CHECK(wave13_lap_hook_pos == 2);
+
+    scan.session_mode = 4;
+    test_put_s16(cars[0], 0x04, 18);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x1a, 0);
+    wave13_lap_hook_calls = 0;
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(out.lap_completion_calls == 0);
+    CHECK(wave13_lap_hook_calls == 0);
+    CHECK(test_s16_at(cars[0], 0x1a) == 1);
+    scan.session_mode = 5;
+
+    memset(cars, 0, sizeof(cars));
+    memset(&scan, 0, sizeof(scan));
+    scan.session_mode = 5;
+    scan.car_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_collision_bytes = driver_bytes;
+    scan.zero_flags = zero_flags;
+    scan.track = &track;
+    scan.tilemap = tilemap;
+    scan.track_length = 20;
+    scan.wrap_scalar = 10;
+    scan.last_collision_index = &last;
+    memset(&in, 0, sizeof(in));
+    in.collision_scan = &scan;
+    in.interaction_flag = 1;
+    in.interaction_car_count = GPM2_RACE_CAR_COUNT;
+    in.stuck_car = &stuck_car;
+    in.stuck_ticks = &stuck_ticks;
+    stuck_car = 1;
+    stuck_ticks = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x0a, 8);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    test_put_s16(cars[0], 0x6c, 0x73);
+    test_put_s16(cars[1], 0x00, 102);
+    test_put_s16(cars[1], 0x02, 98);
+    test_put_s16(cars[1], 0x06, 8);
+    memset(&out, 0, sizeof(out));
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 3);
+    CHECK(out.interaction_hit == 1 && out.xy_applied == 0);
+    CHECK(test_s16_at(cars[0], 0x04) == 10);
+    CHECK(stuck_car == 0 && stuck_ticks == 0);
+    CHECK(out.interaction_spun == 1);
+    CHECK(test_s16_at(cars[0], 0x06) == 0x83);
+    CHECK(cars[0][0x6a] == 0);
+    CHECK(test_s16_at(cars[0], 0x62) == 8);
+
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[1], 0x00, 102);
+    test_put_s16(cars[1], 0x02, 99);
+    stuck_car = 0;
+    stuck_ticks = 7;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 3);
+    CHECK(out.interaction_spun == 1 && stuck_ticks == 8);
+
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[1], 0x00, 200);
+    test_put_s16(cars[1], 0x02, 200);
+    stuck_car = 0;
+    stuck_ticks = 4;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(stuck_car == 99 && stuck_ticks == 0);
+
+    memset(cars, 0, sizeof(cars));
+    memset(&scan, 0, sizeof(scan));
+    scan.session_mode = 5;
+    scan.car_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_collision_bytes = driver_bytes;
+    scan.zero_flags = zero_flags;
+    scan.track = &track;
+    scan.tilemap = tilemap;
+    scan.track_length = 20;
+    scan.wrap_scalar = 10;
+    scan.last_collision_index = &last;
+    memset(&in, 0, sizeof(in));
+    in.collision_scan = &scan;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    test_put_s16(cars[0], 0x6c, 0x73);
+    memset(cars[1], 0, sizeof(cars[1]));
+    test_put_s16(cars[0], 0x04, 18);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x6c, 0x73);
+    test_put_s16(cars[0], 0x4e4, 1);
+    test_put_s16(cars[0], 0x4e6, 10);
+    test_put_s16(cars[0], 0x4e8, 10);
+    memset(&lap_core_in, 0, sizeof(lap_core_in));
+    lap_core_in.session_mode = 5;
+    lap_core_in.car_index = 0;
+    in.lap_completion_core = &lap_core_in;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(out.lap_completion_result == 0);
+    CHECK(cars[0][0x21] == 1);
+    CHECK(out.lap_core.wear_hook_calls == 0);
+    CHECK(test_s16_at(cars[0], 0x4e4) == 1);
+    in.lap_completion_core = 0;
+
+    memset(cars, 0, sizeof(cars));
+    memset(&lap_core_in, 0, sizeof(lap_core_in));
+    lap_core_in.session_mode = 5;
+    lap_core_in.car_index = 0;
+    lap_finish_count = 0;
+    lap_first_finisher = -1;
+    memset(zero_flags, 1, sizeof(zero_flags));
+    memset(&lap_finish_in, 0, sizeof(lap_finish_in));
+    lap_finish_in.session_mode = 5;
+    lap_finish_in.focus_car = 99;
+    lap_finish_in.finish_count = &lap_finish_count;
+    lap_finish_in.first_finisher = &lap_first_finisher;
+    lap_finish_in.zero_flags = zero_flags;
+    memset(&lap_compose_in, 0, sizeof(lap_compose_in));
+    lap_compose_in.core = &lap_core_in;
+    lap_compose_in.finish = &lap_finish_in;
+    lap_compose_in.rng = &rng;
+    in.lap_completion_compose = &lap_compose_in;
+    in.lap_completion_hook = 0;
+    test_put_s16(cars[0], 0x04, 18);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x6c, 0x73);
+    test_put_s16(cars[0], 0x1e, 20);
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(out.lap_compose.core.accepted == 1);
+    CHECK(cars[0][0x21] == 1);
+    CHECK(out.lap_completion_result == 0);
+    in.lap_completion_compose = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+
+    tilemap[100 * 640 + 100] = 0x71;
+    memset(&out, 0, sizeof(out));
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 1);
+    CHECK(out.surface_tail.tile == 0x71);
+    CHECK(test_s16_at(cars[0], 0x6c) == 0x71);
+    CHECK(test_s16_at(cars[0], 0x5a6) == 1);
+}
+
 static void test_wave12_lap_clock_step(void) {
     int16_t hour;
     int16_t minute;
@@ -2169,6 +5162,480 @@ static void test_wave12_lap_clock_step(void) {
 #undef W12_CLOCK_RESET
 }
 
+static void test_m6_grid_seed_positions(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int16_t ttd[GPM2_TRACK_TTD_WORDS];
+    gpm2_race_grid_seed_result_t result;
+    int32_t index;
+    static const int32_t zeroed_words[] = {
+        0x68, 0x28, 0x1a,
+        0x4e2, 0x4e4, 0x4e6, 0x4e8,
+        0x4ea, 0x4ec, 0x4ee, 0x4f0
+    };
+    static const int32_t sentinel_words[] = {0x4f2, 0x4f4, 0x4f6, 0x4f8};
+
+    memset(cars, 0, sizeof(cars));
+    memset(ttd, 0, sizeof(ttd));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        cars[index][0x514] = 8;
+    }
+    for (index = 0; index < 32; index++) {
+        ttd[index * 5] = (int16_t)(1000 + index * 10);
+        ttd[index * 5 + 1] = (int16_t)(10 + index);
+        ttd[index * 5 + 2] = (int16_t)(20 + index);
+        ttd[index * 5 + 3] = (int16_t)(index + 1);
+        ttd[index * 5 + 4] = (int16_t)(index - 4);
+    }
+
+    test_put_s16(cars[5], 0x502, 0);
+    test_put_s16(cars[5], 0x24, 2);
+    cars[5][0x514] = 0;
+    test_put_s16(cars[7], 0x502, 2);
+    test_put_s16(cars[7], 0x24, 4);
+    cars[7][0x514] = 0;
+    test_put_s16(cars[9], 0x502, 1);
+    test_put_s16(cars[9], 0x24, 3);
+    cars[9][0x514] = 8;
+
+    for (index = 0; index < (int32_t)(sizeof(zeroed_words) / sizeof(zeroed_words[0])); index++) {
+        test_put_s16(cars[5], zeroed_words[index], 0x1234);
+        test_put_s16(cars[7], zeroed_words[index], 0x1234);
+    }
+    for (index = 0; index < (int32_t)(sizeof(sentinel_words) / sizeof(sentinel_words[0])); index++) {
+        test_put_s16(cars[5], sentinel_words[index], 0x1234);
+        test_put_s16(cars[7], sentinel_words[index], 0x1234);
+    }
+
+    gpm2_race_seed_grid_positions(cars, ttd, 57, &result);
+    CHECK(result.matched_cars == 2);
+    CHECK(result.consumed_groups == 2);
+    CHECK(result.team_car_counts[2] == 1);
+    CHECK(result.team_car_counts[4] == 1);
+    CHECK(result.team_car_counts[3] == 0);
+
+    CHECK(test_s16_at(cars[5], 0x04) == 1000);
+    CHECK(test_s16_at(cars[5], 0x00) == 10);
+    CHECK(test_s16_at(cars[5], 0x02) == 20);
+    CHECK(test_s16_at(cars[5], 0x0a) == 2);
+    CHECK(test_s16_at(cars[5], 0x66) == -4);
+    CHECK(test_s16_at(cars[5], 0x62) == -4);
+    CHECK(test_s16_at(cars[5], 0x1c) == 57);
+    CHECK(test_s16_at(cars[5], 0x1e) == 57);
+    CHECK(test_s16_at(cars[5], 0x0c) == 0);
+
+    CHECK(test_s16_at(cars[7], 0x04) == 1010);
+    CHECK(test_s16_at(cars[7], 0x00) == 11);
+    CHECK(test_s16_at(cars[7], 0x02) == 21);
+    CHECK(test_s16_at(cars[7], 0x0a) == 4);
+    CHECK(test_s16_at(cars[7], 0x66) == -3);
+    CHECK(test_s16_at(cars[7], 0x62) == -3);
+    CHECK(test_s16_at(cars[7], 0x1c) == 57);
+    CHECK(test_s16_at(cars[7], 0x1e) == 57);
+    CHECK(test_s16_at(cars[7], 0x0c) == 2);
+
+    for (index = 0; index < (int32_t)(sizeof(zeroed_words) / sizeof(zeroed_words[0])); index++) {
+        CHECK(test_s16_at(cars[5], zeroed_words[index]) == 0);
+        CHECK(test_s16_at(cars[7], zeroed_words[index]) == 0);
+    }
+    for (index = 0; index < (int32_t)(sizeof(sentinel_words) / sizeof(sentinel_words[0])); index++) {
+        CHECK(test_s16_at(cars[5], sentinel_words[index]) == 9999);
+        CHECK(test_s16_at(cars[7], sentinel_words[index]) == 9999);
+    }
+    CHECK(test_s16_at(cars[9], 0x04) == 0);
+}
+
+static void test_m6_track_movement_position_step(void) {
+    gpm2_track_t track;
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_grid_seed_result_t seed;
+    gpm2_race_movement_step_out_t step;
+    int32_t index;
+
+    CHECK(gpm2_track_load("GPM2/TRACKS", 1, &track) ==
+          (GPM2_TRACK_LOAD_TRK | GPM2_TRACK_LOAD_TTD | GPM2_TRACK_LOAD_TRD));
+    memset(cars, 0, sizeof(cars));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        cars[index][0x514] = 8;
+    }
+    test_put_s16(cars[0], 0x502, 0);
+    test_put_s16(cars[0], 0x24, 0);
+    cars[0][0x514] = 0;
+    test_put_s16(cars[0], 0x6c, 0x73);
+    gpm2_race_seed_grid_positions(cars, track.ttd_words, 57, &seed);
+    CHECK(seed.matched_cars == 1);
+    CHECK(test_s16_at(cars[0], 0x04) == 4342);
+
+    track.trd_rows[1].heading = 9;
+    test_put_s16(cars[0], 0x0e, 105);
+    CHECK(gpm2_race_movement_position_step_on_track(cars[0], &track, 100, 1, &step) == 1);
+    CHECK(step.lap_crossed == 1);
+    CHECK(step.pos == 2);
+    CHECK(step.accum == 5);
+    CHECK(test_s16_at(cars[0], 0x04) == 2);
+    CHECK(test_s16_at(cars[0], 0x0e) == 5);
+    CHECK(test_s16_at(cars[0], 0x0a) == 9);
+
+    track.trd_rows[1].word4 = 17000;
+    track.trd_rows[2].word4 = 18000;
+    test_put_s16(cars[0], 0x0e, 105);
+    test_put_s16(cars[0], 0x1a, 1);
+    CHECK(gpm2_race_movement_position_step_on_track(cars[0], &track, 100, 1, &step) == 1);
+    CHECK(step.lap_crossed == 0);
+    CHECK(step.pos == 4);
+    CHECK(step.speed_class == 18000);
+    CHECK(step.braking == 0);
+    CHECK(test_s16_at(cars[0], 0x04) == 4);
+    CHECK(test_s16_at(cars[0], 0x28) == 18000);
+    CHECK(test_s16_at(cars[0], 0x7a) == 0);
+    CHECK(cars[0][0x2a] == 12);
+
+    test_put_s16(cars[0], 0x0e, 99);
+    CHECK(gpm2_race_movement_position_step_on_track(cars[0], &track, 100, 1, &step) == 0);
+    CHECK(test_s16_at(cars[0], 0x04) == 4);
+    CHECK(test_s16_at(cars[0], 0x0e) == 99);
+}
+
+static void test_m6_pcx_rle_decoder(void) {
+    uint8_t dest[640 * 3];
+    uint8_t encoded_plain[] = { 1, 2, 0xc2, 9, 0xc3, 7, 3 };
+    uint8_t encoded_transparent[] = { 0, 2, 0xc2, 0, 0xc2, 7, 0, 0 };
+    uint8_t encoded_clipped[] = { 0xc4, 9, 0xc4, 8 };
+    gpm2_pcx_clip_t clip;
+    uint32_t consumed;
+
+    memset(dest, 0xaa, sizeof(dest));
+    consumed = 0;
+    CHECK(gpm2_pcx_decode_rle(dest, encoded_plain, sizeof(encoded_plain), 2, 6, 2, 0, 0, &consumed) == 1);
+    CHECK(consumed == sizeof(encoded_plain));
+    CHECK(dest[2] == 1 && dest[3] == 2 && dest[4] == 9 && dest[5] == 9);
+    CHECK(dest[642] == 7 && dest[643] == 7 && dest[644] == 7 && dest[645] == 3);
+    CHECK(dest[0] == 0xaa && dest[6] == 0xaa);
+
+    memset(dest, 0xaa, sizeof(dest));
+    consumed = 0;
+    CHECK(gpm2_pcx_decode_rle(dest, encoded_transparent, sizeof(encoded_transparent), 2, 6, 2, 0x20, 0, &consumed) == 1);
+    CHECK(dest[2] == 0xaa && dest[3] == 2 && dest[4] == 0xaa && dest[5] == 0xaa);
+    CHECK(dest[642] == 7 && dest[643] == 7 && dest[644] == 0xaa && dest[645] == 0xaa);
+
+    memset(dest, 0xaa, sizeof(dest));
+    clip.min_x = 3;
+    clip.max_x = 4;
+    clip.min_y = 0;
+    clip.max_y = 0;
+    consumed = 0;
+    CHECK(gpm2_pcx_decode_rle(dest, encoded_clipped, sizeof(encoded_clipped), 2, 6, 2, 0x200, &clip, &consumed) == 1);
+    CHECK(dest[2] == 0xaa && dest[3] == 9 && dest[4] == 9 && dest[5] == 0xaa);
+    CHECK(dest[642] == 0xaa && dest[643] == 0xaa && dest[644] == 0xaa && dest[645] == 0xaa);
+
+    CHECK(gpm2_pcx_decode_rle(dest, encoded_plain, 2, 2, 6, 2, 0, 0, &consumed) == 0);
+}
+
+static void test_m6_pcx_loads_real_track_image(void) {
+    gpm2_pcx_image_t image;
+
+    memset(&image, 0, sizeof(image));
+    CHECK(gpm2_pcx_load_file("GPM2/TRACKS/TRACK1.PCX", 0x14, &image) == 1);
+    CHECK(image.rows == 459);
+    CHECK(image.width == 640);
+    CHECK(image.compressed_bytes_consumed == 176094);
+    CHECK(image.pixels[0] == 0x44);
+    CHECK(image.pixels[147 * 640 + 121] == 0x60);
+    CHECK(image.pixels[152 * 640 + 126] == 0x6f);
+    CHECK(image.pixels[151 * 640 + 131] == 0x6f);
+    CHECK(image.pixels[148 * 640 + 120] == 0x60);
+    CHECK(image.pixels[143 * 640 + 117] == 0x6f);
+    CHECK(image.pixels[458 * 640] == 0x10);
+    CHECK(image.pixels[458 * 640 + 639] == 0x10);
+    {
+        uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+        memset(tilemap, 0, sizeof(tilemap));
+        gpm2_race_tilemap_copy_from_frame(tilemap, image.pixels);
+        CHECK(tilemap[147 * 640 + 121] == 0x60);
+        CHECK(tilemap[(152 + 3) * 640 + 126 + 3] == 0x6f);
+        CHECK(tilemap[(152 - 3) * 640 + 126 - 3] == 0x6f);
+    }
+}
+
+static void test_m6_track_graphics_load_real_assets(void) {
+    static gpm2_race_track_graphics_t graphics;
+
+    memset(&graphics, 0, sizeof(graphics));
+    CHECK(gpm2_race_load_track_graphics("GPM2/TRACKS", 1, &graphics) == 1);
+    CHECK(graphics.loaded_mask == (GPM2_RACE_TRACK_GRAPHICS_TILE |
+                                   GPM2_RACE_TRACK_GRAPHICS_ART |
+                                   GPM2_RACE_TRACK_GRAPHICS_BASE));
+    CHECK(graphics.tile_rows == 459 && graphics.tile_width == 640);
+    CHECK(graphics.art_rows == 459 && graphics.art_width == 640);
+    CHECK(graphics.base_rows == 459 && graphics.base_width == 640);
+    CHECK(graphics.tilemap[147 * 640 + 121] == 0x60);
+    CHECK(graphics.tilemap[143 * 640 + 117] == 0x6f);
+    CHECK(graphics.background[0] == 0x44);
+    CHECK(graphics.background[147 * 640 + 121] == 0x64);
+    CHECK(graphics.background[100 * 640 + 100] == 0x8b);
+    CHECK(graphics.background[430 * 640 + 10] == 0x43);
+    CHECK(graphics.background[430 * 640 + 320] == 0x45);
+    CHECK(graphics.background[458 * 640 + 639] == 0x42);
+}
+
+static void test_m6_initial_tyre_set_write(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+
+    memset(car, 0xff, sizeof(car));
+    gpm2_race_initialize_first_tyre_set(car, 0, 0);
+    CHECK(car[0x517] == 9);
+    CHECK(car[0x518] == 0);
+    CHECK(car[0x519] == 100);
+    CHECK(car[0x511] == 0);
+
+    memset(car, 0xff, sizeof(car));
+    gpm2_race_initialize_first_tyre_set(car, 2, 0);
+    CHECK(car[0x517] == 6);
+    CHECK(car[0x518] == 0);
+    CHECK(car[0x519] == 100);
+    CHECK(car[0x511] == 0);
+}
+
+static void test_m6_grid_level_initialization_order(void) {
+    gpm2_track_t track;
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t controls[GPM2_RACE_TEAM_COUNT] = {0};
+    gpm2_race_grid_seed_result_t result;
+    gpm2_rng_t rng;
+    int32_t index;
+
+    CHECK(gpm2_track_load("GPM2/TRACKS", 1, &track) != 0);
+    memset(cars, 0, sizeof(cars));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        cars[index][0x514] = 8;
+    }
+    test_put_s16(cars[3], 0x502, 0);
+    test_put_s16(cars[3], 0x24, 0);
+    cars[3][0x514] = 0;
+    cars[3][0x7f] = 40;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_seed_grid_and_initialize_cars(cars, track.ttd_words, 57, controls,
+                                                  0, 0, 0, 0, &rng, &result) == 1);
+    CHECK(result.matched_cars == 1);
+    CHECK(test_s16_at(cars[3], 0x04) == track.ttd_words[0]);
+    CHECK(cars[3][0x517] == 9);
+    CHECK(cars[3][0x5e] == 13 && cars[3][0x5f] == 28 && cars[3][0x60] == 40);
+    CHECK(cars[3][0x7e] == 15);
+}
+
+static void test_m6_grid_car_initialization_tail_order(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_rng_t rng;
+    gpm2_race_pit_seed_out_t out;
+
+    memset(car, 0xff, sizeof(car));
+    memset(car + 0x5e, 0xaa, 4);
+    test_put_s16(car, 0x1c, 57);
+    test_put_s16(car, 0x1e, 57);
+    car[0x21] = 0;
+    car[0x7f] = 40;
+    car[0x7e] = 5;
+    car[0x26] = 0;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_initialize_grid_car_tail(car, 0, 1, 1, 0, 0, 57, &rng, &out) == 1);
+    CHECK(car[0x517] == 9);
+    CHECK(car[0x519] == 100);
+    CHECK(car[0x518] == 0);
+    CHECK(car[0x511] == 0);
+    CHECK(car[0x5e] == 13 && car[0x5f] == 28 && car[0x60] == 40 && car[0x61] == 0xff);
+    CHECK(car[0x7e] == 15);
+    CHECK(out.rand_calls == 4);
+
+    memset(car, 0xff, sizeof(car));
+    test_put_s16(car, 0x1c, 57);
+    test_put_s16(car, 0x1e, 57);
+    car[0x7f] = 40;
+    car[0x7e] = 5;
+    car[0x21] = 0;
+    gpm2_msvc_srand(&rng, 3334);
+    CHECK(gpm2_race_initialize_grid_car_tail(car, 1, 0, 0, 2, 0, 57, &rng, &out) == 1);
+    CHECK(car[0x517] == 0xff);
+    CHECK(car[0x510] == 0 && car[0x511] == 0);
+    CHECK(test_s16_at(car, 0x80) == 0 && test_s16_at(car, 0x512) == 0);
+    CHECK(car[0x5e] == 19 && car[0x5f] == 36);
+    CHECK(car[0x7e] == 21);
+}
+
+static void test_m6_pit_schedule_and_fuel_seed(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_rng_t rng;
+    gpm2_race_pit_seed_out_t out;
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x1c, 57);
+    test_put_s16(car, 0x1e, 57);
+    car[0x21] = 0;
+    car[0x7f] = 40;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_seed_pit_schedule_and_fuel(car, 57, 0, 0, 57, &rng, &out) == 1);
+    CHECK(out.three_stop_branch == 1);
+    CHECK(out.rand_calls == 4);
+    CHECK(car[0x5e] == 13 && car[0x5f] == 28 && car[0x60] == 40 && car[0x61] == 0xff);
+    CHECK(out.fuel_load == 15);
+    CHECK(car[0x7e] == 15);
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x1c, 57);
+    test_put_s16(car, 0x1e, 57);
+    car[0x7f] = 40;
+    car[0x26] = 1;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_seed_pit_schedule_and_fuel(car, 57, 0, 0, 57, &rng, &out) == 1);
+    CHECK(car[0x5e] == 10 && car[0x5f] == 25 && car[0x60] == 37 && car[0x61] == 0xff);
+    CHECK(out.fuel_load == 12);
+    CHECK(car[0x7e] == 12);
+
+    memset(car, 0, sizeof(car));
+    test_put_s16(car, 0x1c, 57);
+    test_put_s16(car, 0x1e, 57);
+    car[0x7f] = 40;
+    gpm2_msvc_srand(&rng, 3334);
+    CHECK(gpm2_race_seed_pit_schedule_and_fuel(car, 57, 0, 0, 57, &rng, &out) == 1);
+    CHECK(out.three_stop_branch == 0);
+    CHECK(out.rand_calls == 2);
+    CHECK(car[0x5e] == 19 && car[0x5f] == 36 && car[0x60] == 0xff && car[0x61] == 0xff);
+    CHECK(out.fuel_load == 21);
+    CHECK(car[0x7e] == 21);
+
+    memset(car, 0, sizeof(car));
+    car[0x7e] = 77;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_seed_pit_schedule_and_fuel(car, 57, 1, 0, 57, &rng, &out) == 0);
+    CHECK(out.rand_calls == 0);
+    CHECK(car[0x5e] == 0 && car[0x7e] == 77);
+    CHECK(rng.seed == 1);
+}
+
+static void test_m6_track_init_scan_real_assets(void) {
+    gpm2_track_t track;
+    static gpm2_race_track_graphics_t graphics;
+    static gpm2_race_track_init_scan_t scan;
+    int32_t index;
+    int32_t nonzero_pairs;
+    int32_t odd_nonzero;
+
+    CHECK(gpm2_track_load("GPM2/TRACKS", 1, &track) ==
+          (GPM2_TRACK_LOAD_TRK | GPM2_TRACK_LOAD_TTD | GPM2_TRACK_LOAD_TRD));
+    CHECK(gpm2_race_load_track_graphics("GPM2/TRACKS", 1, &graphics) == 1);
+    memset(&scan, 0, sizeof(scan));
+    CHECK(gpm2_race_build_track_init_scan(&track, graphics.tilemap, &scan) == 1);
+    CHECK(scan.sample_interval == 9);
+    CHECK(scan.positions_scanned == 2171);
+    CHECK(scan.samples_written == 241);
+    CHECK(scan.speed_samples[0] == 191);
+    CHECK(scan.speed_samples[9] == 184);
+    CHECK(scan.speed_samples[10] == 180);
+    CHECK(scan.speed_samples[22] == 187);
+    CHECK(scan.speed_samples[26] == 191);
+    CHECK(scan.paired_values[0] == 3);
+    CHECK(scan.paired_values[168] == 2);
+    CHECK(scan.paired_values[176] == 1);
+    CHECK(scan.paired_values[3824] == 3);
+    nonzero_pairs = 0;
+    odd_nonzero = 0;
+    for (index = 0; index < GPM2_RACE_TRACK_PAIR_DWORDS; index++) {
+        if (scan.paired_values[index] != 0) {
+            nonzero_pairs++;
+            if ((index & 1) != 0) {
+                odd_nonzero++;
+            }
+        }
+    }
+    CHECK(nonzero_pairs == 20);
+    CHECK(odd_nonzero == 0);
+}
+
+static void test_m6_movement_xy_step(void) {
+    gpm2_track_t track;
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_grid_seed_result_t seed;
+    gpm2_race_movement_step_out_t step;
+    gpm2_race_movement_xy_out_t xy;
+    static gpm2_race_track_graphics_t graphics;
+    int16_t old_pos;
+    int32_t index;
+
+    CHECK(gpm2_track_load("GPM2/TRACKS", 1, &track) ==
+          (GPM2_TRACK_LOAD_TRK | GPM2_TRACK_LOAD_TTD | GPM2_TRACK_LOAD_TRD));
+    memset(cars, 0, sizeof(cars));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        cars[index][0x514] = 8;
+    }
+    test_put_s16(cars[0], 0x502, 0);
+    test_put_s16(cars[0], 0x24, 0);
+    cars[0][0x514] = 0;
+    gpm2_race_seed_grid_positions(cars, track.ttd_words, 57, &seed);
+    CHECK(seed.matched_cars == 1);
+    CHECK(test_s16_at(cars[0], 0x00) == 131);
+    CHECK(test_s16_at(cars[0], 0x02) == 151);
+
+    old_pos = test_s16_at(cars[0], 0x04);
+    test_put_s16(cars[0], 0x06, 8);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    cars[0][0x21] = 0;
+    test_put_s16(cars[0], 0x0e, 105);
+    CHECK(gpm2_race_movement_position_step_on_track(cars[0], &track, 100, 1, &step) == 1);
+    CHECK(gpm2_race_load_track_graphics("GPM2/TRACKS", 1, &graphics) == 1);
+    CHECK(graphics.tilemap[99329] == 0x6f);
+    CHECK(graphics.tilemap[95483] == 0x6f);
+    CHECK(gpm2_race_movement_xy_step(cars[0], &track, old_pos, 4, 1,
+                                     graphics.tilemap[99329], graphics.tilemap[95483], &xy) == 1);
+    CHECK(xy.shrink_applied == 1);
+    CHECK(xy.negative_coordinate_fallback == 0);
+    CHECK(xy.on_tile_surface == 1);
+    CHECK(xy.x == 126);
+    CHECK(xy.y == 152);
+    CHECK(xy.positive_probe_index == 99329);
+    CHECK(xy.negative_probe_index == 95483);
+    CHECK(test_s16_at(cars[0], 0x00) == 126);
+    CHECK(test_s16_at(cars[0], 0x02) == 152);
+    CHECK(test_s16_at(cars[0], 0x6c) == 0x71);
+
+    test_put_s16(cars[0], 0x06, 0x0f);
+    CHECK(gpm2_race_movement_xy_step(cars[0], &track, old_pos, 4, 1, 0x5f, 0x75, &xy) == 1);
+    CHECK(xy.shrink_applied == 0);
+    CHECK(xy.on_tile_surface == 0);
+    CHECK(test_s16_at(cars[0], 0x06) == 8);
+    CHECK(test_s16_at(cars[0], 0x6c) == 0x73);
+}
+
+static void test_m6_track_loads_real_assets(void) {
+    gpm2_track_t track;
+    uint32_t loaded;
+    int16_t pixel_x;
+    int16_t pixel_y;
+
+    loaded = gpm2_track_load("GPM2/TRACKS", 1, &track);
+    CHECK(loaded == (GPM2_TRACK_LOAD_TRK | GPM2_TRACK_LOAD_TTD | GPM2_TRACK_LOAD_TRD));
+    CHECK(track.logical_length == 2172);
+    CHECK(track.track_length == 4344);
+    CHECK(track.sector1_position == 1448);
+    CHECK(track.sector2_position == 2896);
+    CHECK(track.point_count == 2175);
+    CHECK(track.points[0].x == 121 && track.points[0].y == 147);
+    CHECK(track.points[2171].x == 124 && track.points[2171].y == 145);
+    CHECK(track.points[2174].x == 121 && track.points[2174].y == 147);
+    CHECK(track.ttd_words[0] == 4342);
+    CHECK(track.ttd_words[1] == 131);
+    CHECK(track.ttd_words[2] == 151);
+    CHECK(track.ttd_words[3] == 1);
+    CHECK(track.ttd_words[4] == -6);
+    CHECK(track.trd_row_count == 2175);
+    CHECK(track.trd_rows[0].x == 121 && track.trd_rows[0].y == 147);
+    CHECK(track.trd_rows[2171].x == 124 && track.trd_rows[2171].y == 145);
+    CHECK(track.trd_rows[2174].word4 == 22000);
+    CHECK(gpm2_track_position_pixel(&track, 2, &pixel_x, &pixel_y) == 1);
+    CHECK(pixel_x == 117 && pixel_y == 143);
+    CHECK(gpm2_track_position_pixel(&track, 4342, &pixel_x, &pixel_y) == 1);
+    CHECK(pixel_x == 121 && pixel_y == 141);
+    CHECK(gpm2_track_position_pixel(&track, 4332, &pixel_x, &pixel_y) == 1);
+    CHECK(pixel_x == 126 && pixel_y == 138);
+}
+
 int main(void) {
     test_rng();
     test_balance_adjust();
@@ -2196,6 +5663,16 @@ int main(void) {
     test_timing_table_insertion();
     test_race_tyres_fuel_grid();
     test_car_pace();
+    test_base_tyre_wear_calculation();
+    test_raw_car_wear_view_roundtrip();
+    test_component_wear_step();
+    test_wear_service_tail();
+    test_reliability_assessment();
+    test_component_table_view();
+    test_component_quality_availability();
+    test_incident_apply();
+    test_race_event_queue_push();
+    test_late_failure_rolls();
     test_lap_wear_step();
     test_fastest_lap_persistence();
     test_race_results();
@@ -2206,8 +5683,63 @@ int main(void) {
     test_wave11_overtake_and_pitdecide();
     test_wave12_proximity_lateral_and_inverse();
     test_wave12_collision_helpers();
+    test_wave13_collision_scan_integration();
+    test_wave13_normal_driving_tick_prefix();
+    test_post_wear_score_update();
+    test_best_lap_sample_update();
+    test_wave14_lap_completion_core();
+    test_wave14_raw_wear_world_components();
+    test_wave14_fastest_lap_update();
+    test_wave14_lap_completion_compose();
+    test_wave14_lap_finish_check();
+    test_wave14_post_lap_ordinary_tail();
+    test_wave15_pit_swerve_check();
+    test_wave15_pitlane_movement_prefix();
+    test_wave15_pit_service_countdown();
+    test_wave15_player_pit_arrival_branch();
+    test_wave15_ai_pit_service_setup();
+    test_wave15_pit_service_positioning();
+    test_wave15_pit_exit_tail();
+    test_wave15_pit_arrival_check();
+    test_wave15_pit_state_dispatch();
+    test_race_driver_name_table_select();
+    test_race_driver_value_adjustment_projection();
+    test_race_frame_pre_scan_index_writes();
+    test_race_replacement_seat_scan();
+    test_race_state8c_replacement_random_gate();
+    test_race_state8c_replacement_scan_integration();
+    test_race_state_tick_mode4_state85_skip();
+    test_race_mode4_predispatch_maneuver();
+    test_race_state8c_injury_severity();
+    test_race_state_tick_state8c_dispatch();
+    test_race_state8c_timeout_step();
+    test_race_state_tick_pit_swerve_then_offline();
+    test_race_state_tick_session_time_up_freeze();
+    test_race_state_tick_session_jitter_after_rollover();
+    test_race_frame_tick();
+    test_race_frame_select_car();
+    test_race_state_tick_lap_clock_prefix();
+    test_race_seed_frame_car_order();
+    test_race_count_active_cars();
+    test_wave15_state80_tick();
+    test_wave15_spin_recovery_tick();
+    test_wave14_surface_tile_tail();
+    test_wave13_probe_collision_scan();
+    test_wave13_post_collision_resolution();
     test_wave12_lap_clock_step();
     test_wave9_sponsor_negotiation();
+    test_m6_grid_seed_positions();
+    test_m6_track_movement_position_step();
+    test_m6_pcx_rle_decoder();
+    test_m6_pcx_loads_real_track_image();
+    test_m6_track_graphics_load_real_assets();
+    test_m6_initial_tyre_set_write();
+    test_m6_grid_level_initialization_order();
+    test_m6_grid_car_initialization_tail_order();
+    test_m6_pit_schedule_and_fuel_seed();
+    test_m6_track_init_scan_real_assets();
+    test_m6_movement_xy_step();
+    test_m6_track_loads_real_assets();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;

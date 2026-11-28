@@ -614,6 +614,144 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004EDA1B, bytes.fromhex("8b 45 e8 50 8b 45 f8 50 0f bf 45 fc 50 e8 33 0b 00 00"))
         self.assert_bytes_at_va(0x004EDB6B, bytes.fromhex("6a 0a a1 d8 03 5b 00"))
 
+    def test_track_loader_sizes_and_derived_position_bytes(self):
+        self.assert_bytes_at_va(0x00489852, bytes.fromhex("68 20 4e 00 00"))
+        self.assert_bytes_at_va(0x00489899, bytes.fromhex("68 40 01 00 00"))
+        self.assert_bytes_at_va(0x004898E0, bytes.fromhex("68 3e f6 00 00"))
+        self.assert_bytes_at_va(0x004898AF, bytes.fromhex("0f bf 05 00 8a 67 00 03 c0 66 a3 b4 d3 66 00"))
+        self.assert_bytes_at_va(0x004898F6, bytes.fromhex("b9 03 00 00 00 0f bf 05 b4 d3 66 00 99 f7 f9 a3 58 d2 66 00"))
+        self.assert_bytes_at_va(0x0048990A, bytes.fromhex("0f bf 05 b4 d3 66 00 03 c0 b9 03 00 00 00 99 f7 f9 a3 5c d2 66 00"))
+        self.assert_bytes_at_va(0x00489920, bytes.fromhex("83 25 58 d2 66 00 fe 83 25 5c d2 66 00 fe"))
+        self.assert_bytes_at_va(0x0048EC84, bytes.fromhex("0f bf 04 45 00 8a 67 00 83 e8 04"))
+        self.assert_bytes_at_va(0x0048ECB2, bytes.fromhex("0f bf 04 45 02 8a 67 00 83 e8 04"))
+        self.assert_bytes_at_va(0x0048F44C, bytes.fromhex("3d e8 03 00 00"))
+        self.assert_bytes_at_va(0x0048F4A0, bytes.fromhex("66 89 44 11 0a"))
+
+    def test_tilemap_framebuffer_copy_helper_bytes(self):
+        self.assert_bytes_at_va(0x00412720, bytes.fromhex("55 8b ec 83 ec 08 53 56 57 a1 f4 d4 6d 00 89 45 fc a1 20 d8 67 00 89 45 f8 68 80 7b 04 00"))
+        self.assert_bytes_at_va(0x00412746, bytes.fromhex("e8 97 74 12 00"))
+
+    def test_track_graphics_loader_bytes(self):
+        self.assert_bytes_at_va(0x004815CC, bytes.fromhex("0f bf 05 78 87 71 00 50 68 dc 87 71 00"))
+        self.assert_bytes_at_va(0x004815E8, bytes.fromhex("6a 14 8d 85 38 ff ff ff 50 e8 8a 07 f9 ff"))
+        self.assert_bytes_at_va(0x004815F9, bytes.fromhex("e8 22 11 f9 ff"))
+        self.assert_bytes_at_va(0x004815FE, bytes.fromhex("83 7d 08 00 0f 84 46 00 00 00"))
+        self.assert_bytes_at_va(0x00481624, bytes.fromhex("6a 04 8d 85 38 ff ff ff 50 e8 4e 07 f9 ff"))
+        self.assert_bytes_at_va(0x00481635, bytes.fromhex("6a 34 68 04 88 71 00 e8 3f 07 f9 ff"))
+        self.assert_bytes_at_va(0x00481644, bytes.fromhex("e8 97 10 f9 ff"))
+        self.assert_bytes_at_va(0x0048166A, bytes.fromhex("6a 14 8d 85 38 ff ff ff 50 e8 08 07 f9 ff"))
+        self.assert_bytes_at_va(0x0048168F, bytes.fromhex("c6 05 80 50 71 00 12"))
+        self.assert_bytes_at_va(0x004126E0, bytes.fromhex("55 8b ec 83 ec 08 53 56 57 a1 f4 d4 6d 00 89 45 fc a1 f0 75 6b 00 89 45 f8 68 80 7b 04 00"))
+
+    def test_pcx_rle_decoder_bytes(self):
+        self.assert_bytes_at_va(0x00412389, bytes.fromhex("f6 45 1d 02"))
+        self.assert_bytes_at_va(0x0041251E, bytes.fromhex("f6 45 1c 20"))
+        self.assert_bytes_at_va(0x00412563, bytes.fromhex("25 c0 00 00 00"))
+        self.assert_bytes_at_va(0x00412573, bytes.fromhex("83 e0 3f"))
+        self.assert_bytes_at_va(0x0041259D, bytes.fromhex("8a 45 f4 8b 4d 08 88 01 ff 45 08"))
+        self.assert_bytes_at_va(0x004124D6, bytes.fromhex("33 c0 8a 45 f4 85 c0"))
+        self.assert_bytes_at_va(0x00412445, bytes.fromhex("8b 45 fc 39 45 e4"))
+        self.assert_bytes_at_va(0x004125C5, bytes.fromhex("33 c0 8b 4d 14 2b 4d 10 2b c1 f7 d8 29 45 08 81 45 08"))
+
+    def test_initial_tyre_set_bytes(self):
+        self.assert_bytes_at_va(0x00487136, bytes.fromhex("0f be 05 b6 d3 66 00 83 f8 02 0f 8d 10 00 00 00 0f be 05 ca 5f 64 00 83 f8 02"))
+        self.assert_bytes_at_va(0x00487156, bytes.fromhex("b8 06 00 00 00"))
+        self.assert_bytes_at_va(0x00487165, bytes.fromhex("b8 09 00 00 00"))
+        self.assert_bytes_at_va(0x004870A6, bytes.fromhex("e8 85 00 00 00 8b 4d 08"))
+        self.assert_bytes_at_va(0x004870C0, bytes.fromhex("88 84 11 17 05 00 00"))
+        self.assert_bytes_at_va(0x004870DC, bytes.fromhex("c6 84 08 19 05 00 00 64"))
+        self.assert_bytes_at_va(0x004870F9, bytes.fromhex("c6 84 08 18 05 00 00 00"))
+        self.assert_bytes_at_va(0x00487116, bytes.fromhex("c6 84 08 11 05 00 00 00"))
+
+    def test_grid_car_initialization_tail_bytes(self):
+        self.assert_bytes_at_va(0x004884D8, bytes.fromhex("83 f8 01 0f 84 92 00 00 00"))
+        self.assert_bytes_at_va(0x004884F6, bytes.fromhex("c6 44 08 7e 14"))
+        self.assert_bytes_at_va(0x00488573, bytes.fromhex("0f be 05 37 11 66 00 85 c0 0f 85 b5 00 00 00"))
+        self.assert_bytes_at_va(0x00488597, bytes.fromhex("0f be 44 08 7e 83 f8 0a 0f 8d 1a 00 00 00"))
+        self.assert_bytes_at_va(0x004885BA, bytes.fromhex("c6 44 08 7e 14"))
+        self.assert_bytes_at_va(0x0048860E, bytes.fromhex("66 c7 84 08 80 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x0048862D, bytes.fromhex("66 c7 84 08 12 05 00 00 00 00"))
+
+    def test_pit_schedule_and_fuel_seed_bytes(self):
+        self.assert_bytes_at_va(0x0048868C, bytes.fromhex("0f be 05 37 11 66 00 85 c0 0f 84 10 00 00 00 33 c0 a0 40 12 65 00 83 f8 01"))
+        self.assert_bytes_at_va(0x004886DE, bytes.fromhex("c6 44 08 5e ff"))
+        self.assert_bytes_at_va(0x004886F2, bytes.fromhex("e8 c1 14 0b 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 85 c0"))
+        self.assert_bytes_at_va(0x0048870A, bytes.fromhex("83 7d ec 32 0f 8e a3 00 00 00"))
+        self.assert_bytes_at_va(0x00488714, bytes.fromhex("8b 45 ec 99 83 e2 03 03 c2 c1 f8 02 89 45 ec"))
+        self.assert_bytes_at_va(0x00488723, bytes.fromhex("8b 5d ec e8 8d 14 0b 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 2b d8"))
+        self.assert_bytes_at_va(0x00488751, bytes.fromhex("8b 5d ec 03 db e8 5d 14 0b 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 2b d8"))
+        self.assert_bytes_at_va(0x00488781, bytes.fromhex("8b 5d ec 8d 1c 5b e8 2c 14 0b 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 2b d8"))
+        self.assert_bytes_at_va(0x004887B7, bytes.fromhex("b9 03 00 00 00 8b 45 ec 99 f7 f9 89 45 ec"))
+        self.assert_bytes_at_va(0x004887E1, bytes.fromhex("8b 5d ec 03 db e8 cd 13 0b 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9 2b d8"))
+        self.assert_bytes_at_va(0x00488826, bytes.fromhex("8a 44 08 26 25 ff 00 00 00 83 f8 01"))
+        self.assert_bytes_at_va(0x00488899, bytes.fromhex("8a 44 08 5e 25 ff 00 00 00 83 e8 03"))
+        self.assert_bytes_at_va(0x004888C8, bytes.fromhex("8b 45 e8 50 e8 5f bc 08 00 83 c4 04"))
+
+    def test_track_init_scan_bytes(self):
+        self.assert_bytes_at_va(0x004894B6, bytes.fromhex("b9 dc 00 00 00 0f bf 05 b4 d3 66 00 99 f7 f9 99 2b c2 c1 f8 01"))
+        self.assert_bytes_at_va(0x00481287, bytes.fromhex("c6 45 f4 b4 c6 45 f5 b8 c6 45 f6 bb c6 45 f7 bf c6 45 f8 c2"))
+        self.assert_bytes_at_va(0x0048131C, bytes.fromhex("8b 45 d8 0f bf 04 45 02 8a 67 00 8d 04 80 c1 e0 07 8b 4d d8 0f bf 0c 4d 00 8a 67 00 03 c1 8b 0d 20 d8 67 00 8a 04 08"))
+        self.assert_bytes_at_va(0x0048134B, bytes.fromhex("83 7d e0 69 0f 8c 22 00 00 00 83 7d e0 6d 0f 8f 18 00 00 00"))
+        self.assert_bytes_at_va(0x00481377, bytes.fromhex("83 7d e0 70 0f 85 13 00 00 00"))
+        self.assert_bytes_at_va(0x004813A5, bytes.fromhex("0f bf 05 78 2c 66 00 3b 45 ec 0f 8f 5f 00 00 00"))
+        self.assert_bytes_at_va(0x004813BC, bytes.fromhex("8b 45 d8 83 e0 fe c1 f8 00 8b c8 c1 e0 03 2b c1 0f bf 80 aa 11 68 00"))
+        self.assert_bytes_at_va(0x004813D3, bytes.fromhex("b9 88 13 00 00 2d d0 07 00 00 99 f7 f9"))
+        self.assert_bytes_at_va(0x004813E3, bytes.fromhex("8b 45 dc 83 f8 04 0f 8c 05 00 00 00 b8 04 00 00 00 85 c0 0f 8f 02 00 00 00 33 c0"))
+        self.assert_bytes_at_va(0x00481404, bytes.fromhex("8a 44 05 f4 8b 4d e8 88 81 10 11 65 00"))
+        self.assert_bytes_at_va(0x00481459, bytes.fromhex("8b 45 dc 39 45 fc 0f 84 13 00 00 00 8b 45 dc 8b 4d f0 89 04 8d 90 74 64 00 8b 45 dc 89 45 fc"))
+        self.assert_bytes_at_va(0x00481478, bytes.fromhex("83 45 f0 02 e9 87 fe ff ff"))
+
+    def test_movement_xy_tile_integration_bytes(self):
+        self.assert_bytes_at_va(0x004904E4, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0049050E, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x00490526, bytes.fromhex("0f be c0 83 f8 01"))
+        self.assert_bytes_at_va(0x00490537, bytes.fromhex("83 bd 88 f8 ff ff 00 0f 84 17 00 00 00 0f 8e 0b 00 00 00 ff 8d 88 f8 ff ff"))
+        self.assert_bytes_at_va(0x0049055B, bytes.fromhex("83 bd 8c f8 ff ff 00 0f 84 17 00 00 00 0f 8e 0b 00 00 00 ff 8d 8c f8 ff ff"))
+        self.assert_bytes_at_va(0x0049082A, bytes.fromhex("8b 85 5c ff ff ff 03 85 88 f8 ff ff 8b 8d b0 f8 ff ff 66 89 01 8b 85 40 ff ff ff 03 85 8c f8 ff ff 8b 8d 9c f8 ff ff 66 89 01"))
+        self.assert_bytes_at_va(0x004908A4, bytes.fromhex("8d 44 80 0f c1 e0 07"))
+        self.assert_bytes_at_va(0x004908B4, bytes.fromhex("83 c1 03 03 c1 8b 0d 20 d8 67 00 8a 04 08"))
+        self.assert_bytes_at_va(0x004908F7, bytes.fromhex("8d 44 80 f1 c1 e0 07"))
+        self.assert_bytes_at_va(0x00490907, bytes.fromhex("83 e9 03 03 c1 8b 0d 20 d8 67 00 8a 04 08"))
+        self.assert_bytes_at_va(0x0049096D, bytes.fromhex("83 f8 0f"))
+        self.assert_bytes_at_va(0x004909AD, bytes.fromhex("66 c7 44 08 6c 73 00"))
+
+    def test_track1_pcx_centerline_surface_evidence(self):
+        data = (ROOT / "GPM2" / "TRACKS" / "TRACK1.PCX").read_bytes()
+        rows = int.from_bytes(data[10:12], "little")
+        width = int.from_bytes(data[66:68], "little")
+        image = bytearray(640 * rows)
+        cursor = 0x80
+        for row in range(rows):
+            x = 0
+            while x < width:
+                token = data[cursor]
+                cursor += 1
+                if (token & 0xC0) == 0xC0:
+                    count = token & 0x3F
+                    value = data[cursor]
+                    cursor += 1
+                    image[row * 640 + x:row * 640 + x + count] = bytes([value]) * count
+                    x += count
+                else:
+                    image[row * 640 + x] = token
+                    x += 1
+        trd = (ROOT / "GPM2" / "TRACKS" / "FILE1.TRD").read_bytes()
+        row_count = int.from_bytes(trd[:2], "little")
+        invalid = []
+        probes = [0, 0, 0]
+        for row in range(row_count):
+            base = 2 + row * 14
+            x = int.from_bytes(trd[base:base + 2], "little", signed=True)
+            y = int.from_bytes(trd[base + 2:base + 4], "little", signed=True)
+            if not 0x60 <= image[y * 640 + x] <= 0x75:
+                invalid.append((row, x, y, image[y * 640 + x]))
+            positive = image[(y + 3) * 640 + x + 3] if 0 <= y + 3 < rows and 0 <= x + 3 < 640 else 0
+            negative = image[(y - 3) * 640 + x - 3] if 0 <= y - 3 and 0 <= x - 3 else 0
+            valid_count = (0x60 <= positive <= 0x75) + (0x60 <= negative <= 0x75)
+            probes[2 - valid_count] += 1
+        self.assertEqual(invalid, [])
+        self.assertEqual(probes, [1941, 234, 0])
+
     def test_track_asset_container_sizes_and_counts(self):
         root = Path(__file__).resolve().parents[1] / "GPM2" / "tracks"
         for index in range(1, 21):
@@ -857,6 +995,19 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004881F9, bytes.fromhex("66 89 44 11 1c"))
         self.assert_bytes_at_va(0x00488219, bytes.fromhex("66 89 44 11 1e"))
         self.assert_bytes_at_va(0x00488236, bytes.fromhex("66 89 44 11 0c"))
+
+    def test_grid_seed_scan_and_initialization_bytes(self):
+        self.assert_bytes_at_va(0x00487F82, bytes.fromhex("83 7d fc 1a"))
+        self.assert_bytes_at_va(0x00487F9B, bytes.fromhex("83 7d e8 27"))
+        self.assert_bytes_at_va(0x00487FEC, bytes.fromhex("83 f8 08"))
+        self.assert_bytes_at_va(0x00487FFF, bytes.fromhex("83 7d e8 27"))
+        self.assert_bytes_at_va(0x00488084, bytes.fromhex("fe 80 fa 15 65 00"))
+        self.assert_bytes_at_va(0x004880A2, bytes.fromhex("66 c7 44 08 68 00 00"))
+        self.assert_bytes_at_va(0x004881BB, bytes.fromhex("66 c7 44 08 28 00 00"))
+        self.assert_bytes_at_va(0x004881D7, bytes.fromhex("66 c7 44 08 1a 00 00"))
+        self.assert_bytes_at_va(0x00488250, bytes.fromhex("66 c7 84 08 e8 04 00 00 00 00"))
+        self.assert_bytes_at_va(0x0048831D, bytes.fromhex("66 c7 84 08 f0 04 00 00 00 00"))
+        self.assert_bytes_at_va(0x004883EA, bytes.fromhex("66 c7 84 08 f8 04 00 00 0f 27"))
 
     def test_timing_sentinel_and_best_lap_copy_bytes(self):
         self.assert_bytes_at_va(0x00488DF3, bytes.fromhex("66 c7 84 08 fc 04 00 00 0f 27"))
@@ -1720,10 +1871,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048C8DC, bytes.fromhex("b9 ff 7f 00 00"))
         self.assert_bytes_at_va(0x0048C8BF, bytes.fromhex("83 f8 05"))
         self.assert_bytes_at_va(0x0048C9C1, bytes.fromhex("83 f8 0a"))
+        # Both the no-rollover path and the post-whole-second path join the
+        # jitter roll: VA 0x0048c89a is an unconditional jump to 0x0048c8cf.
+        # Thus non-retired cars consume the jitter rand even when the stripped
+        # lap fraction rolls at ten.
+        self.assert_bytes_at_va(0x0048C2AB, bytes.fromhex("0f 8c ee 05 00 00"))
+        self.assert_bytes_at_va(0x0048C89A, bytes.fromhex("e9 30 00 00 00"))
         # session time cascade: seconds and minutes roll at 60, hours at 2, freeze state 0x87
         self.assert_bytes_at_va(0x0048CA2C, bytes.fromhex("83 f8 3c"))
         self.assert_bytes_at_va(0x0048CA97, bytes.fromhex("83 f8 3c"))
         self.assert_bytes_at_va(0x0048CB02, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x0048CC62, bytes.fromhex("66 8b 44 08 06"))
+        self.assert_bytes_at_va(0x0048CC7F, bytes.fromhex("66 89 44 11 08"))
         self.assert_bytes_at_va(0x0048CC9C, bytes.fromhex("66 c7 44 08 06 87 00"))
         # wreck state 0x8c timeout: counter increments at car+0x62, terminal at 9, out state 0x82
         self.assert_bytes_at_va(0x0048D915, bytes.fromhex("66 c7 44 08 06 8c 00"))
@@ -2008,6 +2167,992 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "3d c2 01 00 00 0f 8f ba 00 00 00 8b 85 b0 f8 ff ff 0f bf 00"
             "83 f8 05 0f 8c a8 00 00 00 8b 85 b0 f8 ff ff 0f bf 00 3d 76 02 00 00"))
 
+    def test_wave13_interaction_probe_bytes(self):
+        # FUN_0049b730 aborts immediately for self states 0x8c/0x80, and its
+        # heading dispatch is an unsigned <= 15 range test.
+        self.assert_bytes_at_va(0x0049B75A, bytes.fromhex(
+            "3d 8c 00 00 00 0f 84 25 00 00 00"))
+        self.assert_bytes_at_va(0x0049B77F, bytes.fromhex(
+            "3d 80 00 00 00 0f 85 07 00 00 00"))
+        self.assert_bytes_at_va(0x0049B810, bytes.fromhex(
+            "83 7d f4 0f 0f 87 4d 00 00 00"))
+        # Candidate scan ordering: participation byte below 8, then the first
+        # skip-state comparison before the self and byte-0x18 exclusions.
+        self.assert_bytes_at_va(0x0049B8F1, bytes.fromhex(
+            "83 f8 08 0f 8c 05 00 00 00 e9 be ff ff ff"))
+        self.assert_bytes_at_va(0x0049B919, bytes.fromhex(
+            "83 f8 0f 0f 85 05 00 00 00 e9 96 ff ff ff"))
+        # Radius five is the last pushed argument; the matching candidate is
+        # written to the shared collision-index word before return one.
+        self.assert_bytes_at_va(0x0049BA5D, bytes.fromhex("6a 05"))
+        self.assert_bytes_at_va(0x0049BAAD, bytes.fromhex(
+            "8b 4d f8 66 89 0d d8 5d 64 00 b0 01"))
+        # Interaction-hit integration restores the pre-step position, gates the
+        # sticky-car path on the global being at most three, counts repeats and
+        # writes the spin-state tail.
+        self.assert_bytes_at_va(0x0049060E, bytes.fromhex(
+            "83 3d 7c 87 71 00 03 0f 8e 05 00 00 00 e9 0a 02 00 00"))
+        self.assert_bytes_at_va(0x0049063B, bytes.fromhex("66 89 44 11 04"))
+        self.assert_bytes_at_va(0x00490662, bytes.fromhex(
+            "83 bd ec f7 ff ff 07 0f 8c 76 00 00 00"))
+        self.assert_bytes_at_va(0x00490687, bytes.fromhex(
+            "66 c7 44 08 06 83 00"))
+        self.assert_bytes_at_va(0x004906A6, bytes.fromhex("c6 44 08 6a 00"))
+        self.assert_bytes_at_va(0x004906E0, bytes.fromhex("66 89 44 11 62"))
+        # A cleared interaction resets the sticky globals to 99/0.
+        self.assert_bytes_at_va(0x00490816, bytes.fromhex(
+            "c7 05 7c 87 71 00 63 00 00 00 c7 05 80 87 71 00 00 00 00 00"))
+
+    def test_wave14_lap_completion_core_bytes(self):
+        # Fast-lap guard: minute below one, nonzero lap byte and second below
+        # 0x1e returns zero before any counters are mutated.
+        self.assert_bytes_at_va(0x0049737F, bytes.fromhex(
+            "83 f8 01 0f 8d 53 00 00 00"))
+        self.assert_bytes_at_va(0x004973A6, bytes.fromhex(
+            "85 c0 0f 8e 2d 00 00 00"))
+        self.assert_bytes_at_va(0x004973CB, bytes.fromhex(
+            "83 f8 1e 0f 8d 07 00 00 00 32 c0"))
+        # Accepted laps increment the lap byte and pit phase, then decrement
+        # remaining laps in that order.
+        self.assert_bytes_at_va(0x004973F0, bytes.fromhex("fe 44 08 21"))
+        self.assert_bytes_at_va(0x00497409, bytes.fromhex("66 ff 44 08 1a"))
+        self.assert_bytes_at_va(0x00497423, bytes.fromhex("66 ff 4c 08 1c"))
+        # Current-lap telemetry uses seven-word records: driver/team/lap then
+        # hour/minute/second/fraction copies.
+        self.assert_bytes_at_va(0x0049842C, bytes.fromhex("66 89 04 4d 16 88 63 00"))
+        self.assert_bytes_at_va(0x004984E5, bytes.fromhex("66 89 04 4d 50 12 65 00"))
+        # Accumulated race time first adds thousandths with a 1000 carry, then
+        # seconds and minutes with 0x3c carries, and copies the totals into
+        # car+0x4ea..0x4f0.
+        self.assert_bytes_at_va(0x00498632, bytes.fromhex(
+            "3d e8 03 00 00 0f 8c 40 00 00 00"))
+        self.assert_bytes_at_va(0x004986D2, bytes.fromhex(
+            "83 f8 3c 0f 8c 3e 00 00 00"))
+        self.assert_bytes_at_va(0x004987DC, bytes.fromhex("66 89 84 11 ea 04 00 00"))
+        self.assert_bytes_at_va(0x00498869, bytes.fromhex("66 89 84 11 f0 04 00 00"))
+        # Per-lap total/current records use the entry lap slot. The validity
+        # byte belongs to the current-lap table record, not the total table.
+        self.assert_bytes_at_va(0x004988E7, bytes.fromhex("66 89 41 02"))
+        self.assert_bytes_at_va(0x00498977, bytes.fromhex("66 89 41 04"))
+        self.assert_bytes_at_va(0x00498A03, bytes.fromhex(
+            "83 f8 01 0f 8f 0c 00 00 00"))
+        self.assert_bytes_at_va(0x00498A0F, bytes.fromhex("c6 40 0b 00"))
+        self.assert_bytes_at_va(0x00498A1B, bytes.fromhex("c6 40 0b 01"))
+
+    def test_wave14_fastest_update_bytes(self):
+        # Personal-best improvement copies minute/second/fraction from the
+        # current lap into car+0x4f4..0x4f8 and stores lap-1 at +0x505.
+        self.assert_bytes_at_va(0x00498D58, bytes.fromhex(
+            "83 f8 01 0f 85 96 05 00 00"))
+        self.assert_bytes_at_va(0x00498D7E, bytes.fromhex(
+            "85 c0 0f 8e 71 05 00 00"))
+        self.assert_bytes_at_va(0x00498DB8, bytes.fromhex("66 89 84 11 f4 04 00 00"))
+        self.assert_bytes_at_va(0x00498E68, bytes.fromhex("88 84 11 05 05 00 00"))
+        # Single-player time acceleration consumes one rand scaled x2 before
+        # adding the lap-number jitter.
+        self.assert_bytes_at_va(0x00498EAB, bytes.fromhex(
+            "e8 08 0d 0a 00 03 c0 b9 ff 7f 00 00 99 f7 f9"))
+        # The best-lap flag and bit-0x20 marker are written before the
+        # commentary rand scaled x23.
+        self.assert_bytes_at_va(0x004990A6, bytes.fromhex("c6 84 08 04 05 00 00 01"))
+        self.assert_bytes_at_va(0x004990C8, bytes.fromhex("83 c8 20"))
+        self.assert_bytes_at_va(0x004990F9, bytes.fromhex(
+            "e8 ba 0a 0a 00 8d 0c 40 c1 e1 03 2b c8"))
+        # Qualifying lap bytes at most three consume one further rand scaled
+        # x3; lap four and above take the no-rand branch.
+        self.assert_bytes_at_va(0x004991B2, bytes.fromhex(
+            "83 f8 03 0f 8e 4a 00 00 00"))
+        self.assert_bytes_at_va(0x00499205, bytes.fromhex(
+            "e8 ae 09 0a 00 8d 04 40 b9 ff 7f 00 00 99 f7 f9"))
+        # Fastest/session handling precedes the lap-timer reset, which in turn
+        # precedes finish detection.
+        self.assertLess(0x00498D58, 0x004992F7)
+        self.assertLess(0x004992F7, 0x00499F36)
+        self.assertLess(0x00499F36, 0x00499FE5)
+        self.assert_bytes_at_va(0x00499F36, bytes.fromhex(
+            "66 c7 84 08 e8 04 00 00 00 00"))
+
+    def test_wave14_lap_finish_bytes(self):
+        # Mode 2 finishes on lap >= target; every other mode finishes only on
+        # lap > target, then non-mode-2 restores the overshot lap byte.
+        self.assert_bytes_at_va(0x0049A02D, bytes.fromhex(
+            "3b c1 0f 8d 50 00 00 00"))
+        self.assert_bytes_at_va(0x0049A07D, bytes.fromhex(
+            "3b c1 0f 8e 4d 03 00 00"))
+        self.assert_bytes_at_va(0x0049A0AA, bytes.fromhex("fe 4c 08 21"))
+        # In race mode the finisher enters state 0x87 and the finish counter
+        # increments. Other finished sessions write focus-car damage value 2.
+        self.assert_bytes_at_va(0x0049A0E7, bytes.fromhex(
+            "66 c7 44 08 78 02 00"))
+        self.assert_bytes_at_va(0x0049A118, bytes.fromhex(
+            "66 c7 44 08 06 87 00"))
+        self.assert_bytes_at_va(0x0049A11F, bytes.fromhex(
+            "66 ff 05 4e d2 66 00"))
+        # The first-finisher cascade scans all 0x27 cars, keeps state 0x85
+        # eligible, saves the old state at +8, writes state 0x87 and clears the
+        # per-car zero flag.
+        self.assert_bytes_at_va(0x0049A247, bytes.fromhex(
+            "83 7d 8c 27 0f 8d 5e 01 00 00"))
+        self.assert_bytes_at_va(0x0049A340, bytes.fromhex(
+            "3d 8e 00 00 00"))
+        self.assert_bytes_at_va(0x0049A37F, bytes.fromhex("66 89 44 11 08"))
+        self.assert_bytes_at_va(0x0049A399, bytes.fromhex(
+            "66 c7 44 08 06 87 00"))
+        self.assert_bytes_at_va(0x0049A3A3, bytes.fromhex(
+            "c6 80 60 74 64 00 00"))
+        # First finisher records a 0x10-byte queue entry: type 9, car index,
+        # terminator -1, then increments the queue counter.
+        self.assert_bytes_at_va(0x0049A1F4, bytes.fromhex(
+            "c7 80 a0 de 66 00 09 00 00 00"))
+        self.assert_bytes_at_va(0x0049A20A, bytes.fromhex("89 81 a4 de 66 00"))
+        self.assert_bytes_at_va(0x0049A218, bytes.fromhex(
+            "c7 80 a8 de 66 00 ff ff ff ff"))
+        self.assert_bytes_at_va(0x0049A222, bytes.fromhex("ff 05 0c e5 66 00"))
+
+    def test_wave15_base_tyre_wear_bytes(self):
+        # FUN_0049d3a0 subtracts six and unsigned-dispatches tyre types 6..11.
+        # The emitted case values are 20/3-or-1 for type 6 by wetness, then
+        # 10, 5, mode-dependent 6/3, 2 and 1. Type 6 can write damage word 1
+        # for AI cars after lap four or emit the player wrong-tyre message.
+        self.assert_bytes_at_va(0x0049D51B, bytes.fromhex("83 6d f4 06"))
+        self.assert_bytes_at_va(0x0049D51F, bytes.fromhex("83 7d f4 05"))
+        self.assert_bytes_at_va(0x0049D52C, bytes.fromhex("ff 24 85 33 d5 49 00"))
+        self.assert_bytes_at_va(0x0049D3CA, bytes.fromhex("c7 45 f8 14 00 00 00"))
+        self.assert_bytes_at_va(0x0049D3E6, bytes.fromhex("c7 45 f8 03 00 00 00"))
+        self.assert_bytes_at_va(0x0049D50A, bytes.fromhex("c7 45 f8 0a 00 00 00"))
+        self.assert_bytes_at_va(0x0049D4BE, bytes.fromhex("c7 45 f8 05 00 00 00"))
+        self.assert_bytes_at_va(0x0049D4DA, bytes.fromhex("c7 45 f8 06 00 00 00"))
+        self.assert_bytes_at_va(0x0049D4E6, bytes.fromhex("c7 45 f8 03 00 00 00"))
+        self.assert_bytes_at_va(0x0049D4F2, bytes.fromhex("c7 45 f8 02 00 00 00"))
+        self.assert_bytes_at_va(0x0049D4FE, bytes.fromhex("c7 45 f8 01 00 00 00"))
+        self.assert_bytes_at_va(0x0049D482, bytes.fromhex("66 c7 44 08 78 01 00"))
+        # Wear rate is signed-clamped with the below-minus-90-to-180 quirk,
+        # then one x3 roll decrements below 90 or increments above 90.
+        self.assert_bytes_at_va(0x0049D5A7, bytes.fromhex("83 7d fc a6"))
+        self.assert_bytes_at_va(0x0049D5B1, bytes.fromhex("c7 45 fc b4 00 00 00"))
+        self.assert_bytes_at_va(0x0049D5C2, bytes.fromhex("c7 45 fc 00 00 00 00"))
+        self.assert_bytes_at_va(0x0049D5EB, bytes.fromhex("ff 4d f8"))
+        self.assert_bytes_at_va(0x0049D615, bytes.fromhex("ff 45 f8"))
+
+    def test_wave15_raw_wear_projection_bytes(self):
+        # FUN_0049bba0 derives the active tyre record pointer from byte +0x511
+        # times three plus +0x517, reads stability input byte +0x72 and reads
+        # or writes stability byte +0x5a1.
+        self.assert_bytes_at_va(0x0049BC03, bytes.fromhex("8a 84 08 11 05 00 00"))
+        self.assert_bytes_at_va(0x0049BC29, bytes.fromhex("05 17 05 00 00"))
+        self.assert_bytes_at_va(0x0049BCA7, bytes.fromhex("0f be 44 08 72"))
+        self.assert_bytes_at_va(0x0049BCF9, bytes.fromhex("8a 8c 08 a1 05 00 00"))
+        self.assert_bytes_at_va(0x0049BD2A, bytes.fromhex("88 8c 10 a1 05 00 00"))
+
+    def test_wave15_raw_wear_world_integration_bytes(self):
+        # FUN_0049bba0 computes the per-lap stability wear score as
+        # stability*5-500 plus signed word +0x5a4, then writes signed word
+        # +0x5a2. The input and output words are distinct.
+        self.assert_bytes_at_va(0x0049BF29, bytes.fromhex("8d 84 80 0c fe ff ff"))
+        self.assert_bytes_at_va(0x0049BF45, bytes.fromhex("0f bf 8c 11 a4 05 00 00"))
+        self.assert_bytes_at_va(0x0049BF64, bytes.fromhex("66 89 84 11 a2 05 00 00"))
+        # Tyre-condition exhaustion zeroes the active tyre byte, consumes one
+        # rand scaled by signed word 0x0066d3b4-4, writes schedule word +0x50e
+        # and locks desire byte +0x50d to 100.
+        self.assert_bytes_at_va(0x0049C09E, bytes.fromhex("c6 40 02 00"))
+        self.assert_bytes_at_va(0x0049C0A7, bytes.fromhex("0f bf 0d b4 d3 66 00"))
+        self.assert_bytes_at_va(0x0049C0AE, bytes.fromhex("83 e9 04"))
+        self.assert_bytes_at_va(0x0049C0BC, bytes.fromhex("83 c0 02"))
+        self.assert_bytes_at_va(0x0049C0D4, bytes.fromhex("66 89 84 11 0e 05 00 00"))
+        self.assert_bytes_at_va(0x0049C0F1, bytes.fromhex("c6 84 08 0d 05 00 00 64"))
+        # The component loop scans 19 components, resolves availability through
+        # FUN_005115b0 and addresses condition words at component table +0x2e.
+        self.assert_bytes_at_va(0x0049C4FF, bytes.fromhex("83 7d dc 13"))
+        self.assert_bytes_at_va(0x0049C515, bytes.fromhex("e8 96 50 07 00"))
+        self.assert_bytes_at_va(0x0049C542, bytes.fromhex("05 80 47 6b 00"))
+        self.assert_bytes_at_va(0x0049C547, bytes.fromhex("83 c0 2e"))
+        # Components 0..7 consume the x5 wear roll and, when it is zero, the
+        # x230 quality roll against 100-quality*6 for one or two wear points.
+        self.assert_bytes_at_va(0x0049C554, bytes.fromhex("83 7d dc 07"))
+        self.assert_bytes_at_va(0x0049C57E, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049C591, bytes.fromhex("c7 45 e8 01 00 00 00"))
+        self.assert_bytes_at_va(0x0049C5B0, bytes.fromhex("b9 64 00 00 00"))
+        self.assert_bytes_at_va(0x0049C5B8, bytes.fromhex("8d 14 52"))
+        self.assert_bytes_at_va(0x0049C5BB, bytes.fromhex("03 d2"))
+        self.assert_bytes_at_va(0x0049C5BD, bytes.fromhex("2b ca"))
+        self.assert_bytes_at_va(0x0049C5C7, bytes.fromhex("c7 45 e8 02 00 00 00"))
+        # Components 11..18 consume the x13 roll. Failure/refill subtracts the
+        # amount using signed condition arithmetic; AI refill is x50 plus 20,
+        # player failure writes zero, and the player warning threshold is 25.
+        self.assert_bytes_at_va(0x0049C5D3, bytes.fromhex("83 7d dc 0b"))
+        self.assert_bytes_at_va(0x0049C5E2, bytes.fromhex("8d 0c 40"))
+        self.assert_bytes_at_va(0x0049C5E5, bytes.fromhex("8d 04 88"))
+        self.assert_bytes_at_va(0x0049C602, bytes.fromhex("0f bf 00"))
+        self.assert_bytes_at_va(0x0049C605, bytes.fromhex("2b 45 e8"))
+        self.assert_bytes_at_va(0x0049C608, bytes.fromhex("85 c0"))
+        self.assert_bytes_at_va(0x0049C664, bytes.fromhex("83 c0 14"))
+        self.assert_bytes_at_va(0x0049C675, bytes.fromhex("66 c7 00 00 00"))
+        self.assert_bytes_at_va(0x0049C6E7, bytes.fromhex("83 f8 19"))
+        # Component age bytes at table +0x56+component increment at the common
+        # loop tail even when the availability test skipped wear processing.
+        self.assert_bytes_at_va(0x0049C51F, bytes.fromhex("0f 84 59 02 00 00"))
+        self.assert_bytes_at_va(0x0049C798, bytes.fromhex("fe 84 08 d6 47 6b 00"))
+
+    def test_wave15_wear_service_tail_bytes(self):
+        # After the component loop the oracle calls the empty helper at
+        # FUN_0049d630 before the service tail. The player/AI split reads the
+        # team-control byte through team stride 3704 at 0x0069eb3b.
+        self.assert_bytes_at_va(0x0049C7A8, bytes.fromhex("e8 83 0e 00 00"))
+        self.assert_bytes_at_va(0x0049D630, bytes.fromhex("55 8b ec 53 56 57 5f 5e 5b c9 c3"))
+        self.assert_bytes_at_va(0x0049C87D, bytes.fromhex("8a 04 85 3b eb 69 00"))
+        self.assert_bytes_at_va(0x0049C889, bytes.fromhex("83 f8 01"))
+        # AI wrong-tyre correction uses weather byte 0x00645fca, consumes one
+        # x3 roll, corrects before lap five or writes damage word +0x78 to 1.
+        self.assert_bytes_at_va(0x0049C8A4, bytes.fromhex("0f be 05 ca 5f 64 00"))
+        self.assert_bytes_at_va(0x0049C8B9, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x0049C8EA, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0049C934, bytes.fromhex("88 84 11 17 05 00 00"))
+        self.assert_bytes_at_va(0x0049C955, bytes.fromhex("66 c7 44 08 78 01 00"))
+        # The non-wet branch repeats the x3 correction roll in wet weather and
+        # consumes a second x3 roll at exactly weather value 2; roll 1 clears
+        # damage to zero.
+        self.assert_bytes_at_va(0x0049C968, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0049C976, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x0049CA20, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x0049CA2E, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x0049CA39, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0049CA57, bytes.fromhex("66 c7 44 08 78 00 00"))
+        # AI service urgency writes damage 1 when signed active tyre condition
+        # is at most 10, or when fuel is at most 2 and one x2 roll returns 0.
+        self.assert_bytes_at_va(0x0049CA7E, bytes.fromhex("83 f8 0a"))
+        self.assert_bytes_at_va(0x0049CA9C, bytes.fromhex("66 c7 44 08 78 01 00"))
+        self.assert_bytes_at_va(0x0049CAB8, bytes.fromhex("0f be 44 08 7e"))
+        self.assert_bytes_at_va(0x0049CACB, bytes.fromhex("03 c0"))
+        self.assert_bytes_at_va(0x0049CAF2, bytes.fromhex("66 c7 44 08 78 01 00"))
+        # The player branch uses message 0x65/0x66 boundaries, the external
+        # spin predicate, then one x5 wrong-tyre spin roll in weather above 2.
+        self.assert_bytes_at_va(0x0049CB10, bytes.fromhex("6a 65"))
+        self.assert_bytes_at_va(0x0049CB53, bytes.fromhex("03 c0"))
+        self.assert_bytes_at_va(0x0049CB67, bytes.fromhex("6a 66"))
+        self.assert_bytes_at_va(0x0049CB86, bytes.fromhex("e8 15 2d 08 00"))
+        self.assert_bytes_at_va(0x0049CBF9, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x0049CC07, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049CC8E, bytes.fromhex("83 7d cc 06"))
+
+    def test_wave15_incident_apply_bytes(self):
+        # FUN_0051f7e0 skips session kind 4 and pit-lane state 0x84. Otherwise
+        # it consumes one track-length-minus-four roll, writes schedule +2 and
+        # desire 100, stores the incident byte by car index at 0x00647460 and
+        # emits message boundary 0x68.
+        self.assert_bytes_at_va(0x0051F7E8, bytes.fromhex("a0 37 dc 66 00"))
+        self.assert_bytes_at_va(0x0051F810, bytes.fromhex("3d 84 00 00 00"))
+        self.assert_bytes_at_va(0x0051F825, bytes.fromhex("0f bf 0d b4 d3 66 00"))
+        self.assert_bytes_at_va(0x0051F82C, bytes.fromhex("83 e9 04"))
+        self.assert_bytes_at_va(0x0051F83A, bytes.fromhex("83 c0 02"))
+        self.assert_bytes_at_va(0x0051F852, bytes.fromhex("66 89 84 11 0e 05 00 00"))
+        self.assert_bytes_at_va(0x0051F86F, bytes.fromhex("c6 84 08 0d 05 00 00 64"))
+        self.assert_bytes_at_va(0x0051F87D, bytes.fromhex("88 81 60 74 64 00"))
+        self.assert_bytes_at_va(0x0051F885, bytes.fromhex("6a 68"))
+
+    def test_wave15_pre_service_event_queue_bytes(self):
+        # After empty FUN_0049d630, non-pit-lane states call the large display
+        # boundary FUN_00482840(0x18,1). Player-controlled cars in pit phase
+        # at least one then queue event 0x1c through FUN_00528070.
+        self.assert_bytes_at_va(0x0049C7C5, bytes.fromhex("0f bf 44 08 06"))
+        self.assert_bytes_at_va(0x0049C7CA, bytes.fromhex("3d 84 00 00 00"))
+        self.assert_bytes_at_va(0x0049C7D5, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x0049C7D7, bytes.fromhex("6a 18"))
+        self.assert_bytes_at_va(0x0049C7D9, bytes.fromhex("e8 62 60 fe ff"))
+        self.assert_bytes_at_va(0x0049C835, bytes.fromhex("0f bf 44 08 1a"))
+        self.assert_bytes_at_va(0x0049C83A, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0049C845, bytes.fromhex("6a 1c"))
+        self.assert_bytes_at_va(0x0049C84B, bytes.fromhex("e8 20 b8 08 00"))
+        # FUN_00528070 accepts event 0x1c or 0x1b unconditionally, otherwise
+        # only for team-control byte 1. Accepted events append car/code/value
+        # triplets at 0x0066d270 and increment count dword 0x0066d3a8.
+        self.assert_bytes_at_va(0x00528079, bytes.fromhex("a1 a8 d3 66 00"))
+        self.assert_bytes_at_va(0x00528081, bytes.fromhex("83 7d 0c 1c"))
+        self.assert_bytes_at_va(0x00528090, bytes.fromhex("83 7d 0c 1b"))
+        self.assert_bytes_at_va(0x005280C9, bytes.fromhex("8a 04 85 3b eb 69 00"))
+        self.assert_bytes_at_va(0x005280D5, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x005280EC, bytes.fromhex("89 04 8d 70 d2 66 00"))
+        self.assert_bytes_at_va(0x005280FC, bytes.fromhex("89 04 8d 74 d2 66 00"))
+        self.assert_bytes_at_va(0x0052810C, bytes.fromhex("89 04 8d 78 d2 66 00"))
+        self.assert_bytes_at_va(0x00528113, bytes.fromhex("ff 05 a8 d3 66 00"))
+
+    def test_wave15_late_failure_roll_bytes(self):
+        # FUN_0049d1f0 computes table byte +2 * 25 + 0x294, adjusts it by
+        # +10/+20 when table word +0x2a is 6/5, and reports whether that limit
+        # reaches the caller-supplied threshold.
+        self.assert_bytes_at_va(0x0049D21B, bytes.fromhex("8a 40 02"))
+        self.assert_bytes_at_va(0x0049D223, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049D226, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049D229, bytes.fromhex("05 94 02 00 00"))
+        self.assert_bytes_at_va(0x0049D234, bytes.fromhex("0f bf 40 2a"))
+        self.assert_bytes_at_va(0x0049D238, bytes.fromhex("83 f8 06"))
+        self.assert_bytes_at_va(0x0049D241, bytes.fromhex("83 45 fc 0a"))
+        self.assert_bytes_at_va(0x0049D251, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0049D25A, bytes.fromhex("83 45 fc 14"))
+        self.assert_bytes_at_va(0x0049D261, bytes.fromhex("39 45 fc"))
+        # FUN_0049d290 computes byte+1*14 + byte+0x11*10 + byte+0x0c*25 +
+        # byte+0x0b*18 and compares it with threshold_word-600.
+        self.assert_bytes_at_va(0x0049D2C2, bytes.fromhex("8a 40 01"))
+        self.assert_bytes_at_va(0x0049D2CC, bytes.fromhex("c1 e0 03"))
+        self.assert_bytes_at_va(0x0049D2D9, bytes.fromhex("8a 40 11"))
+        self.assert_bytes_at_va(0x0049D2E1, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049D2EC, bytes.fromhex("8a 40 0c"))
+        self.assert_bytes_at_va(0x0049D2F4, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049D300, bytes.fromhex("8a 40 0b"))
+        self.assert_bytes_at_va(0x0049D308, bytes.fromhex("03 c0"))
+        self.assert_bytes_at_va(0x0049D30A, bytes.fromhex("8d 04 c0"))
+        self.assert_bytes_at_va(0x0049D323, bytes.fromhex("8a 04 85 35 eb 69 00"))
+        self.assert_bytes_at_va(0x0049D32F, bytes.fromhex("c1 e0 05"))
+        self.assert_bytes_at_va(0x0049D332, bytes.fromhex("0f bf 80 f2 de 69 00"))
+        self.assert_bytes_at_va(0x0049D339, bytes.fromhex("2d 58 02 00 00"))
+        self.assert_bytes_at_va(0x0049D33E, bytes.fromhex("3b 45 fc"))
+        # Both late-race failure blocks are gated by signed word 0x0067d830
+        # above 11 and unsigned lap byte above 47. Control byte 0 uses x120
+        # rolls; control byte 1 uses x11 for the first failure and x9 for the
+        # second. Successful rolls set flags 0x20/0x40.
+        self.assert_bytes_at_va(0x0049CC9D, bytes.fromhex("0f bf 05 30 d8 67 00"))
+        self.assert_bytes_at_va(0x0049CCA4, bytes.fromhex("83 f8 0b"))
+        self.assert_bytes_at_va(0x0049CCCB, bytes.fromhex("83 f8 2f"))
+        self.assert_bytes_at_va(0x0049CD06, bytes.fromhex("e8 e5 04 00 00"))
+        self.assert_bytes_at_va(0x0049CD42, bytes.fromhex("c1 e0 03"))
+        self.assert_bytes_at_va(0x0049CD45, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x0049CD48, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0049CD89, bytes.fromhex("8d 0c 80"))
+        self.assert_bytes_at_va(0x0049CD8C, bytes.fromhex("8d 04 48"))
+        self.assert_bytes_at_va(0x0049CDA0, bytes.fromhex("6a 09"))
+        self.assert_bytes_at_va(0x0049CDB1, bytes.fromhex("83 88 84 00 00 00 20"))
+        self.assert_bytes_at_va(0x0049CE05, bytes.fromhex("e8 86 04 00 00"))
+        self.assert_bytes_at_va(0x0049CE41, bytes.fromhex("c1 e0 03"))
+        self.assert_bytes_at_va(0x0049CE88, bytes.fromhex("8d 04 c0"))
+        self.assert_bytes_at_va(0x0049CE9C, bytes.fromhex("6a 47"))
+        self.assert_bytes_at_va(0x0049CEAD, bytes.fromhex("83 88 84 00 00 00 40"))
+        # The lap-triggered byte+0x535 decrement uses lap equality against
+        # byte 0x0066d188-0x15, signed word 0x0067d830 above 14, one roll
+        # scaled by table byte +2 * 2 + 0x1a, then equality with word +0x2a.
+        self.assert_bytes_at_va(0x0049CF0E, bytes.fromhex("8a 44 08 21"))
+        self.assert_bytes_at_va(0x0049CF19, bytes.fromhex("8a 0d 88 d1 66 00"))
+        self.assert_bytes_at_va(0x0049CF1F, bytes.fromhex("83 e9 15"))
+        self.assert_bytes_at_va(0x0049CF31, bytes.fromhex("83 f8 0e"))
+        self.assert_bytes_at_va(0x0049CF3D, bytes.fromhex("8a 40 02"))
+        self.assert_bytes_at_va(0x0049CF45, bytes.fromhex("03 c0"))
+        self.assert_bytes_at_va(0x0049CF47, bytes.fromhex("83 c0 1a"))
+        self.assert_bytes_at_va(0x0049CF52, bytes.fromhex("0f af 45 e0"))
+        self.assert_bytes_at_va(0x0049CF7C, bytes.fromhex("8a 84 08 35 05 00 00"))
+        self.assert_bytes_at_va(0x0049CF8B, bytes.fromhex("0f bf 49 2a"))
+        self.assert_bytes_at_va(0x0049CFAC, bytes.fromhex("fe 8c 08 35 05 00 00"))
+
+    def test_wave15_reliability_assessment_bytes(self):
+        # The final reliability assessment is skipped only when byte
+        # 0x0066dc37 equals 4. Missing words +0x16/+0x18 set flag 0x80 and
+        # select incident code 0x11.
+        self.assert_bytes_at_va(0x0049CFD2, bytes.fromhex("a0 37 dc 66 00"))
+        self.assert_bytes_at_va(0x0049CFDA, bytes.fromhex("0f 84 3a 01 00 00"))
+        self.assert_bytes_at_va(0x0049CFEA, bytes.fromhex("0f bf 40 16"))
+        self.assert_bytes_at_va(0x0049CFF9, bytes.fromhex("0f bf 40 18"))
+        self.assert_bytes_at_va(0x0049D005, bytes.fromhex("c7 45 e8 11 00 00 00"))
+        self.assert_bytes_at_va(0x0049D00F, bytes.fromhex("81 88 84 00 00 00 80 00 00 00"))
+        # Table word +0x1a has the below-minus-90-to-180 quirk, then negative
+        # clamping to zero; below 10 sets flag 4 and above 170 sets flag 8.
+        self.assert_bytes_at_va(0x0049D01C, bytes.fromhex("0f bf 40 1a"))
+        self.assert_bytes_at_va(0x0049D023, bytes.fromhex("83 7d ec a6"))
+        self.assert_bytes_at_va(0x0049D02D, bytes.fromhex("c7 45 ec b4 00 00 00"))
+        self.assert_bytes_at_va(0x0049D03E, bytes.fromhex("c7 45 ec 00 00 00 00"))
+        self.assert_bytes_at_va(0x0049D045, bytes.fromhex("83 7d ec 0a"))
+        self.assert_bytes_at_va(0x0049D052, bytes.fromhex("83 88 84 00 00 00 04"))
+        self.assert_bytes_at_va(0x0049D065, bytes.fromhex("81 7d ec aa 00 00 00"))
+        self.assert_bytes_at_va(0x0049D075, bytes.fromhex("83 88 84 00 00 00 08"))
+        # Table word +0x2c outside [30,80] sets flag 2. Zero fuel sets flag
+        # 0x100 and overrides the incident code with 2 before the final call.
+        self.assert_bytes_at_va(0x0049D086, bytes.fromhex("0f bf 40 2c"))
+        self.assert_bytes_at_va(0x0049D08A, bytes.fromhex("83 f8 50"))
+        self.assert_bytes_at_va(0x0049D09D, bytes.fromhex("83 88 84 00 00 00 02"))
+        self.assert_bytes_at_va(0x0049D0B0, bytes.fromhex("83 f8 1e"))
+        self.assert_bytes_at_va(0x0049D0DF, bytes.fromhex("0f be 44 08 7e"))
+        self.assert_bytes_at_va(0x0049D0EF, bytes.fromhex("81 88 84 00 00 00 00 01 00 00"))
+        self.assert_bytes_at_va(0x0049D0F9, bytes.fromhex("c7 45 e8 02 00 00 00"))
+        self.assert_bytes_at_va(0x0049D112, bytes.fromhex("e8 c9 26 08 00"))
+
+    def test_wave15_player_pit_branch_bytes(self):
+        # The player-team branch is not the AI fuel/tyre service tail. Damage
+        # 3 skips it. With network interaction available the original backs
+        # the lane tick up, recomputes lane position, copies the biased lane
+        # row into +0x508/+0x50a and x/y, clears team control, returns to
+        # state 0x84 and clears +0x64. Without interaction it calls the
+        # service helper and sets +0x64 to 150.
+        self.assert_bytes_at_va(0x0049682B, bytes.fromhex("0f bf 44 08 78"))
+        self.assert_bytes_at_va(0x00496830, bytes.fromhex("83 f8 03 0f 84 19 02 00 00"))
+        self.assert_bytes_at_va(0x00496839, bytes.fromhex("83 3d ee b2 57 00 00"))
+        self.assert_bytes_at_va(0x00496846, bytes.fromhex("83 3d e6 b2 57 00 00"))
+        self.assert_bytes_at_va(0x00496875, bytes.fromhex("66 ff 8c 08 7a 05 00 00"))
+        self.assert_bytes_at_va(0x0049689A, bytes.fromhex("0f af 05 62 ec 68 00"))
+        self.assert_bytes_at_va(0x004968A1, bytes.fromhex("b9 be 00 00 00 2b d2 f7 f1"))
+        self.assert_bytes_at_va(0x0049690B, bytes.fromhex("66 89 84 11 08 05 00 00"))
+        self.assert_bytes_at_va(0x00496945, bytes.fromhex("66 89 04 11"))
+        self.assert_bytes_at_va(0x0049698D, bytes.fromhex("66 89 84 11 0a 05 00 00"))
+        self.assert_bytes_at_va(0x004969C7, bytes.fromhex("66 89 44 11 02"))
+        self.assert_bytes_at_va(0x004969E6, bytes.fromhex("c6 80 a0 15 65 00 00"))
+        self.assert_bytes_at_va(0x00496A02, bytes.fromhex("66 c7 44 08 06 84 00"))
+        self.assert_bytes_at_va(0x00496A1E, bytes.fromhex("66 c7 44 08 64 00 00"))
+        self.assert_bytes_at_va(0x00496A2E, bytes.fromhex("e8 8d ac fe ff"))
+        self.assert_bytes_at_va(0x00496A4B, bytes.fromhex("66 c7 44 08 64 96 00"))
+
+    def test_wave15_ai_service_setup_bytes(self):
+        # AI service restores active tyre condition to 100 and initially uses
+        # 150 ticks. In race mode the fuel delta drives stop-duration and
+        # converted service-counter hooks; otherwise fuel is simply set to 30.
+        # Weather tyre selection is written into the active three-byte record.
+        self.assert_bytes_at_va(0x00496AA3, bytes.fromhex("c6 40 02 64"))
+        self.assert_bytes_at_va(0x00496ABC, bytes.fromhex("66 c7 44 08 64 96 00"))
+        self.assert_bytes_at_va(0x00496AE8, bytes.fromhex("0f be 44 08 7e"))
+        self.assert_bytes_at_va(0x00496AF7, bytes.fromhex("e8 e4 9c 08 00"))
+        self.assert_bytes_at_va(0x00496B03, bytes.fromhex("e8 78 9e 08 00"))
+        self.assert_bytes_at_va(0x00496B25, bytes.fromhex("2b 85 5c ff ff ff"))
+        self.assert_bytes_at_va(0x00496B73, bytes.fromhex("66 89 84 11 12 05 00 00"))
+        self.assert_bytes_at_va(0x00496BA0, bytes.fromhex("66 89 44 11 64"))
+        self.assert_bytes_at_va(0x00496BE0, bytes.fromhex("e8 eb 93 09 00"))
+        self.assert_bytes_at_va(0x00496C02, bytes.fromhex("c6 44 08 7e 1e"))
+        self.assert_bytes_at_va(0x00496C07, bytes.fromhex("e8 24 05 ff ff"))
+        self.assert_bytes_at_va(0x00496C12, bytes.fromhex("88 01"))
+
+    def test_wave15_pit_positioning_bytes(self):
+        # The common post-arrival positioning path passes the lateral delta
+        # byte to FUN_004a1b80, stores low/high packed words at +0x508/+0x50a
+        # and copies those same words into x/y.
+        self.assert_bytes_at_va(0x00496708, bytes.fromhex(
+            "0f be 05 a0 d1 66 00 50"))
+        self.assert_bytes_at_va(0x00496714, bytes.fromhex("e8 67 b4 00 00"))
+        self.assert_bytes_at_va(0x0049673E, bytes.fromhex("66 89 84 11 08 05 00 00"))
+        self.assert_bytes_at_va(0x00496778, bytes.fromhex("66 89 04 11"))
+        self.assert_bytes_at_va(0x00496798, bytes.fromhex("66 89 84 11 0a 05 00 00"))
+        self.assert_bytes_at_va(0x004967D2, bytes.fromhex("66 89 44 11 02"))
+
+    def test_wave15_pit_exit_bytes(self):
+        # Pit exit uses raw lane-end coordinates for the inverse row lookup
+        # (the -4 lane-pixel bias is added back before the call), doubles the
+        # row into car+4, restores normal state and writes fixed pace values.
+        self.assert_bytes_at_va(0x00496C36, bytes.fromhex(
+            "3b 05 62 ec 68 00 0f 8c 8e 06 00 00"))
+        self.assert_bytes_at_va(0x00496CD2, bytes.fromhex("66 c7 44 08 06 08 00"))
+        self.assert_bytes_at_va(0x00496CEE, bytes.fromhex("66 c7 44 08 0e 00 00"))
+        self.assert_bytes_at_va(0x00496CFB, bytes.fromhex("83 c0 04"))
+        self.assert_bytes_at_va(0x00496D05, bytes.fromhex("83 c0 04"))
+        self.assert_bytes_at_va(0x00496D11, bytes.fromhex("03 c0"))
+        self.assert_bytes_at_va(0x00496D28, bytes.fromhex("66 89 44 11 04"))
+        self.assert_bytes_at_va(0x00496D42, bytes.fromhex("66 c7 44 08 1a ff ff"))
+        self.assert_bytes_at_va(0x00496E11, bytes.fromhex("66 c7 84 08 30 05 00 00 58 1b"))
+        self.assert_bytes_at_va(0x00496E30, bytes.fromhex("c7 84 08 36 05 00 00 80 3e 00 00"))
+        self.assert_bytes_at_va(0x00496E81, bytes.fromhex("66 89 84 11 80 00 00 00"))
+        # Empty fuel retires only inside the original mode/lap gate. Otherwise
+        # incident state is cleared, desire may become 99, the damage roll is
+        # scaled by driver byte times twenty plus eleven, and race mode
+        # consumes the final x3 commentary roll.
+        self.assert_bytes_at_va(0x00496F3A, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x00496F44, bytes.fromhex("c6 80 60 74 64 00 02"))
+        self.assert_bytes_at_va(0x00496FC5, bytes.fromhex("c6 84 08 0d 05 00 00 63"))
+        self.assert_bytes_at_va(0x00496FD0, bytes.fromhex("c6 80 60 74 64 00 00"))
+        self.assert_bytes_at_va(0x00497007, bytes.fromhex(
+            "c1 e0 02 8d 04 80 83 c0 0b"))
+        self.assert_bytes_at_va(0x00497016, bytes.fromhex("e8 9d 2b 0a 00"))
+
+    def test_wave15_pit_arrival_bytes(self):
+        # State 0x84 arrival compares team pitbox position with lane +0x578,
+        # invokes lap completion first, then either consumes the occupied-team
+        # branch or performs race-mode service acceptance. Damage 2 retires;
+        # damage 3 starts with 0x23 service ticks; otherwise service starts at
+        # zero. The race commentary roll is scaled x3.
+        self.assert_bytes_at_va(0x00496342, bytes.fromhex(
+            "3b c1 0f 8f cf 08 00 00"))
+        self.assert_bytes_at_va(0x0049634E, bytes.fromhex("e8 8d 0f 00 00"))
+        self.assert_bytes_at_va(0x00496395, bytes.fromhex("66 c7 44 08 06 85 00"))
+        self.assert_bytes_at_va(0x004963D5, bytes.fromhex("c6 80 a0 15 65 00 00"))
+        self.assert_bytes_at_va(0x004963F1, bytes.fromhex("66 c7 44 08 1a ff ff"))
+        self.assert_bytes_at_va(0x0049649A, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x004964A4, bytes.fromhex("c6 80 60 74 64 00 0d"))
+        self.assert_bytes_at_va(0x00496537, bytes.fromhex("c6 80 a0 15 65 00 01"))
+        self.assert_bytes_at_va(0x00496553, bytes.fromhex("66 c7 44 08 06 85 00"))
+        self.assert_bytes_at_va(0x00496592, bytes.fromhex("66 c7 44 08 64 23 00"))
+        self.assert_bytes_at_va(0x004965C3, bytes.fromhex("66 c7 44 08 64 00 00"))
+        self.assert_bytes_at_va(0x004965DA, bytes.fromhex(
+            "e8 d9 35 0a 00 8d 04 40 b9 ff 7f 00 00"))
+        self.assert_bytes_at_va(0x004966AB, bytes.fromhex("66 c7 44 08 06 8d 00"))
+
+    def test_wave15_pit_service_bytes(self):
+        # State 0x85 decrements service counter +0x64. Reaching zero consumes
+        # exactly one x100 roll; values below 4-driver byte extend service to
+        # 0x32, otherwise service state is cleared in oracle order and lane
+        # x/y are restored with the -4 pixel bias before the fuel-retirement
+        # branch.
+        self.assert_bytes_at_va(0x00495F2C, bytes.fromhex("66 ff 4c 08 64"))
+        self.assert_bytes_at_va(0x00495F8A, bytes.fromhex(
+            "e8 29 3c 0a 00 c1 e0 02 8d 04 80 8d 04 80"))
+        self.assert_bytes_at_va(0x00495FA0, bytes.fromhex(
+            "3b d8 0f 8e 21 00 00 00"))
+        self.assert_bytes_at_va(0x00495FBD, bytes.fromhex("66 c7 44 08 64 32 00"))
+        self.assert_bytes_at_va(0x00496021, bytes.fromhex("66 c7 44 08 64 00 00"))
+        self.assert_bytes_at_va(0x00496042, bytes.fromhex("c6 80 a0 15 65 00 00"))
+        self.assert_bytes_at_va(0x0049607D, bytes.fromhex("66 c7 44 08 78 00 00"))
+        self.assert_bytes_at_va(0x004960B0, bytes.fromhex("83 e8 04"))
+        self.assert_bytes_at_va(0x004960C8, bytes.fromhex("66 89 04 11"))
+        self.assert_bytes_at_va(0x004960F8, bytes.fromhex("83 e8 04"))
+        self.assert_bytes_at_va(0x00496110, bytes.fromhex("66 89 44 11 02"))
+        self.assert_bytes_at_va(0x00496146, bytes.fromhex(
+            "0f be 44 08 7e 85 c0 0f 8f 86 01 00 00"))
+        self.assert_bytes_at_va(0x00496168, bytes.fromhex("c6 44 08 7e 00"))
+
+    def test_wave15_pitlane_movement_bytes(self):
+        # Pit-lane movement is skipped while service counter +0x64 is nonzero.
+        # Otherwise +0x57a increments, the low 32-bit product with the lane
+        # scalar is unsigned-divided by 0xbe and written to +0x578. Lane x/y
+        # use the -4 pixel bias and heading comes from lane row word +4.
+        self.assert_bytes_at_va(0x00495A41, bytes.fromhex(
+            "0f bf 44 08 64 85 c0 0f 85 43 04 00 00"))
+        self.assert_bytes_at_va(0x00495A63, bytes.fromhex("66 ff 84 08 7a 05 00 00"))
+        self.assert_bytes_at_va(0x00495AAB, bytes.fromhex(
+            "0f af 05 62 ec 68 00 b9 be 00 00 00 2b d2 f7 f1"))
+        self.assert_bytes_at_va(0x00495AD0, bytes.fromhex("66 89 84 11 78 05 00 00"))
+        self.assert_bytes_at_va(0x00495CF3, bytes.fromhex("83 e8 04"))
+        self.assert_bytes_at_va(0x00495D0B, bytes.fromhex("66 89 04 11"))
+        self.assert_bytes_at_va(0x00495D3B, bytes.fromhex("83 e8 04"))
+        self.assert_bytes_at_va(0x00495D53, bytes.fromhex("66 89 44 11 02"))
+        self.assert_bytes_at_va(0x00495D99, bytes.fromhex("66 89 44 11 0a"))
+        # In multiplayer state 0x85, a collision ahead (or equal-position
+        # lower-index blocker) rewinds both lane counters and skips movement.
+        self.assert_bytes_at_va(0x00495B79, bytes.fromhex(
+            "3d 85 00 00 00 0f 85 1a 01 00 00"))
+        self.assert_bytes_at_va(0x00495BD9, bytes.fromhex("66 ff 8c 08 7a 05 00 00"))
+        self.assert_bytes_at_va(0x00495BFC, bytes.fromhex("66 89 84 11 78 05 00 00"))
+
+    def test_wave15_mode4_predispatch_bytes(self):
+        # Session mode 4 skips state 0x85 outright. Its first notification
+        # roll is scaled by 147 through the x9/plus-x8-times/plus-x2-times
+        # chain and is consumed only after the car-byte, pit-phase and
+        # message-byte gates pass.
+        self.assert_bytes_at_va(0x0048CD24, bytes.fromhex("3d 85 00 00 00"))
+        self.assert_bytes_at_va(0x0048CD2F, bytes.fromhex("e9 d8 f2 ff ff"))
+        self.assert_bytes_at_va(0x0048CD61, bytes.fromhex("0f bf 44 08 1a"))
+        self.assert_bytes_at_va(0x0048CD7D, bytes.fromhex("e8 36 ce 0a 00"))
+        self.assert_bytes_at_va(0x0048CD82, bytes.fromhex("8d 0c c0 8d 0c c8 8d 04 48"))
+        self.assert_bytes_at_va(0x0048CDF0, bytes.fromhex("c6 05 c8 d1 66 00 01"))
+        # The lateral manoeuvre requires position >0x2bc and positive pit
+        # phase, consumes an independent x11 roll and triggers on roll 1.
+        self.assert_bytes_at_va(0x0048CE14, bytes.fromhex("3d bc 02 00 00"))
+        self.assert_bytes_at_va(0x0048CE37, bytes.fromhex("0f bf 44 08 1a"))
+        self.assert_bytes_at_va(0x0048CE49, bytes.fromhex("8d 0c 80 8d 04 48"))
+        self.assert_bytes_at_va(0x0048CE57, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0048CE60, bytes.fromhex("6a 04"))
+        self.assert_bytes_at_va(0x0048CF2B, bytes.fromhex("6a fc"))
+        self.assert_bytes_at_va(0x0048CFA1, bytes.fromhex("66 c7 44 08 6c 73 00"))
+        # Commentary uses x47 for event 8 and x147 for event 10; the event-10
+        # roll is skipped only when event 8 was actually emitted.
+        self.assert_bytes_at_va(0x0048CFBE, bytes.fromhex("c1 e1 04 8d 0c 49 2b c8"))
+        self.assert_bytes_at_va(0x0048CFFB, bytes.fromhex("c6 05 c6 d1 66 00 01"))
+        self.assert_bytes_at_va(0x0048D01B, bytes.fromhex("8d 0c c0 8d 0c c8 8d 04 48"))
+        self.assert_bytes_at_va(0x0048D057, bytes.fromhex("c6 05 c7 d1 66 00 01"))
+
+    def test_wave15_state8c_timeout_core_bytes(self):
+        # State 0x8c reads the old crash counter before incrementing it; the
+        # timeout test uses that pre-increment value. At nine or above the
+        # core writes state 0x82, initializes incident byte 0x0c when empty,
+        # and writes byte 1 at team-record offset 0xdd.
+        self.assert_bytes_at_va(0x0048D99D, bytes.fromhex("66 8b 44 08 62"))
+        self.assert_bytes_at_va(0x0048D9C1, bytes.fromhex("66 ff 44 08 62"))
+        self.assert_bytes_at_va(0x0048D9CD, bytes.fromhex("83 f8 09"))
+        self.assert_bytes_at_va(0x0048DA12, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x0048DA34, bytes.fromhex("c6 80 60 74 64 00 0c"))
+        self.assert_bytes_at_va(0x0048DA7B, bytes.fromhex("c6 04 85 12 ec 69 00 01"))
+        # The severe-injury branch writes the two rolled durations at driver
+        # record offsets 0x58/0x59, adds 0x14 to participation byte +0x514,
+        # writes state 0x82, and uses state 0x8e instead outside race mode.
+        self.assert_bytes_at_va(0x0048DCE5, bytes.fromhex("88 81 8a db 6a 00"))
+        self.assert_bytes_at_va(0x0048DD1D, bytes.fromhex("88 81 8b db 6a 00"))
+        self.assert_bytes_at_va(0x0048DD7E, bytes.fromhex("83 c0 14"))
+        self.assert_bytes_at_va(0x0048DDB8, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x0048DDE7, bytes.fromhex("66 c7 44 08 06 8e 00"))
+        # The non-severe continuation consumes one x6 roll. Roll 1, network
+        # bit 8 clear and session mode not 4 lead to a -1 word write at
+        # replacement-table byte offset (car+0x26)*144 + team*432.
+        self.assert_bytes_at_va(0x0048DED4, bytes.fromhex("e8 df bc 0a 00"))
+        self.assert_bytes_at_va(0x0048DED9, bytes.fromhex("8d 04 40 03 c0"))
+        self.assert_bytes_at_va(0x0048DEE6, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0048DEF7, bytes.fromhex("a8 08"))
+        self.assert_bytes_at_va(0x0048DF06, bytes.fromhex("83 f8 04"))
+        self.assert_bytes_at_va(0x0048DF30, bytes.fromhex("8d 04 c0 c1 e0 04"))
+        self.assert_bytes_at_va(0x0048DF53, bytes.fromhex("8d 0c 49 8d 0c c9 c1 e1 04"))
+        self.assert_bytes_at_va(0x0048DF5C, bytes.fromhex("66 c7 84 08 fa 47 6b 00 ff ff"))
+        # When the team replacement counter word is exactly three, the scan
+        # visits three seats in order. It requires participation byte >8,
+        # ignores negative and >=0xff allocation words, and keeps the last
+        # matching seat. A successful scan decrements the counter word.
+        self.assert_bytes_at_va(0x0048DF90, bytes.fromhex("0f bf 80 b8 15 65 00"))
+        self.assert_bytes_at_va(0x0048DF97, bytes.fromhex("83 f8 03"))
+        self.assert_bytes_at_va(0x0048DFBF, bytes.fromhex("83 bd 7c f8 ff ff 03"))
+        self.assert_bytes_at_va(0x0048E010, bytes.fromhex("83 f8 08"))
+        self.assert_bytes_at_va(0x0048E013, bytes.fromhex("0f 8e 93 00 00 00"))
+        self.assert_bytes_at_va(0x0048E095, bytes.fromhex("3d ff 00 00 00"))
+        self.assert_bytes_at_va(0x0048E0A0, bytes.fromhex("8b 85 7c f8 ff ff"))
+        self.assert_bytes_at_va(0x0048E210, bytes.fromhex("66 ff 88 b8 15 65 00"))
+        # A successful substitution copies 0x90 bytes from the selected
+        # 144-byte replacement entry into the current seat entry, marks the
+        # selected entry used at +0x7a, calls the controlled car reset helper
+        # and clears fuel byte +0x7e.
+        self.assert_bytes_at_va(0x0048E217, bytes.fromhex("68 90 00 00 00"))
+        self.assert_bytes_at_va(0x0048E2AB, bytes.fromhex("e8 32 b9 0a 00"))
+        self.assert_bytes_at_va(0x0048E2E5, bytes.fromhex("66 c7 84 08 fa 47 6b 00 ff ff"))
+        self.assert_bytes_at_va(0x0048E2F6, bytes.fromhex("e8 45 b6 ff ff"))
+        self.assert_bytes_at_va(0x0048E316, bytes.fromhex("c6 44 08 7e 00"))
+        # FUN_00489940 stores the nested helper result at +0x7f, compares
+        # unsigned +0x510 plus signed +0x7e with signed +0x7f, then may copy
+        # +0x7f into +0x7e and clear +0x510.
+        self.assert_bytes_at_va(0x0048994A, bytes.fromhex("e8 d1 00 00 00"))
+        self.assert_bytes_at_va(0x00489967, bytes.fromhex("88 44 11 7f"))
+        self.assert_bytes_at_va(0x004899A1, bytes.fromhex("0f be 4c 11 7e"))
+        self.assert_bytes_at_va(0x004899BD, bytes.fromhex("0f be 4c 11 7f"))
+        self.assert_bytes_at_va(0x004899F8, bytes.fromhex("88 44 11 7e"))
+        self.assert_bytes_at_va(0x00489A11, bytes.fromhex("c6 84 08 10 05 00 00 00"))
+        # FUN_004568d0 resolves a signed outer selector word, a signed x148
+        # adjustment-table index, increments the resulting byte, multiplies
+        # by the input and signed-divides by 100.
+        self.assert_bytes_at_va(0x004568D9, bytes.fromhex("0f bf 05 24 eb 69 00"))
+        self.assert_bytes_at_va(0x004568E0, bytes.fromhex("0f bf 04 45 0e cf 69 00"))
+        self.assert_bytes_at_va(0x004568EA, bytes.fromhex("8d 04 c0 8d 04 81"))
+        self.assert_bytes_at_va(0x004568F0, bytes.fromhex("8a 04 85 68 66 6b 00"))
+        self.assert_bytes_at_va(0x004568FF, bytes.fromhex("ff 45 fc"))
+        self.assert_bytes_at_va(0x00456905, bytes.fromhex("0f af 45 08"))
+        self.assert_bytes_at_va(0x0045690C, bytes.fromhex("b9 64 00 00 00"))
+        # FUN_0051dff0 is a 20-slot four-word queue. Argument zero clears
+        # 0x140 bytes; otherwise the slot is count*16, four words are written
+        # and the byte count wraps at 20.
+        self.assert_bytes_at_va(0x0051DFF6, bytes.fromhex("83 7d 08 00"))
+        self.assert_bytes_at_va(0x0051E007, bytes.fromhex("68 40 01 00 00"))
+        self.assert_bytes_at_va(0x0051E02B, bytes.fromhex("c1 e1 04"))
+        self.assert_bytes_at_va(0x0051E070, bytes.fromhex("fe 05 20 e1 54 00"))
+        self.assert_bytes_at_va(0x0051E07D, bytes.fromhex("83 f8 14"))
+        self.assert_bytes_at_va(0x0051E086, bytes.fromhex("c6 05 20 e1 54 00 00"))
+        # Successful substitution emits the ordering/message helper before a
+        # gated event-0x18 queue push, then appends UI queue record type 2.
+        self.assert_bytes_at_va(0x0048E37D, bytes.fromhex("6a 00 6a 67"))
+        self.assert_bytes_at_va(0x0048E38F, bytes.fromhex("e8 5c 43 08 00"))
+        self.assert_bytes_at_va(0x0048E3C4, bytes.fromhex("8a 04 85 3b eb 69 00"))
+        self.assert_bytes_at_va(0x0048E3D0, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0048E3E0, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0048E3F1, bytes.fromhex("a8 08"))
+        self.assert_bytes_at_va(0x0048E3FB, bytes.fromhex("6a 18"))
+        self.assert_bytes_at_va(0x0048E42E, bytes.fromhex("6a 02"))
+        self.assert_bytes_at_va(0x0048E430, bytes.fromhex("e8 bb fb 08 00"))
+        # FUN_004087b0 resolves driver-name table entries. Negative bytes use
+        # abs(value)-1 in the x20 special table, bytes above 0x4e use
+        # 0xff-value in that table, and other bytes use x21 normal entries.
+        self.assert_bytes_at_va(0x004087BE, bytes.fromhex("c1 e0 03 2b c1"))
+        self.assert_bytes_at_va(0x004087C3, bytes.fromhex("8d 04 80 8d 04 80 2b c1"))
+        self.assert_bytes_at_va(0x004087E4, bytes.fromhex("f7 d8"))
+        self.assert_bytes_at_va(0x004087E9, bytes.fromhex("fe 4d fc"))
+        self.assert_bytes_at_va(0x004087F0, bytes.fromhex("c1 e0 02"))
+        self.assert_bytes_at_va(0x00408808, bytes.fromhex("83 f8 4e"))
+        self.assert_bytes_at_va(0x00408816, bytes.fromhex("0f be 4d fc 2b c1"))
+        self.assert_bytes_at_va(0x0040883D, bytes.fromhex("8d 04 80"))
+
+    def test_wave15_frame_scan_bound_bytes(self):
+        # The frame-loop scan bound is fixed at 26 grid slots in race mode 5;
+        # other session modes use signed car-count word 0x0066d26a.
+        self.assert_bytes_at_va(0x0048B39D, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0048B3A6, bytes.fromhex("c7 85 50 ff ff ff 1a 00 00 00"))
+        self.assert_bytes_at_va(0x0048B3B5, bytes.fromhex("0f bf 05 6a d2 66 00"))
+        self.assert_bytes_at_va(0x0048C012, bytes.fromhex("8b 85 90 f8 ff ff"))
+        self.assert_bytes_at_va(0x0048C018, bytes.fromhex("39 85 50 ff ff ff"))
+        # In non-race sessions a pre-scan loop writes each loop index to
+        # car+0x0c, but the target car comes from the pre-existing local in
+        # ebp-0x780 rather than the loop index.
+        self.assert_bytes_at_va(0x0048BFA5, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0048BFA8, bytes.fromhex("0f 84 4f 00 00 00"))
+        self.assert_bytes_at_va(0x0048BFDB, bytes.fromhex("8b 8d 80 f8 ff ff"))
+        self.assert_bytes_at_va(0x0048BFF3, bytes.fromhex("66 89 44 11 0c"))
+
+    def test_wave15_frame_car_selection_bytes(self):
+        # The main frame scan iterates slot order through signed words at
+        # 0x00651480, rejects signed car indexes outside 0..0x26, skips a
+        # visited byte exactly equal to one, marks the byte before the
+        # participation/state filters, and only then reaches the per-car body.
+        self.assert_bytes_at_va(0x0048C024, bytes.fromhex("8b 85 90 f8 ff ff"))
+        self.assert_bytes_at_va(0x0048C02A, bytes.fromhex("0f bf 04 45 80 14 65 00"))
+        self.assert_bytes_at_va(0x0048C038, bytes.fromhex("83 bd 80 f8 ff ff 27"))
+        self.assert_bytes_at_va(0x0048C045, bytes.fromhex("83 bd 80 f8 ff ff 00"))
+        self.assert_bytes_at_va(0x0048C05D, bytes.fromhex("0f be 80 30 74 64 00"))
+        self.assert_bytes_at_va(0x0048C064, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x0048C07D, bytes.fromhex("c6 80 30 74 64 00 01"))
+        self.assert_bytes_at_va(0x0048C09C, bytes.fromhex("8a 84 08 14 05 00 00"))
+        self.assert_bytes_at_va(0x0048C0CE, bytes.fromhex("0f bf 44 08 06"))
+        self.assert_bytes_at_va(0x0048C0D3, bytes.fromhex("3d 87 00 00 00"))
+        self.assert_bytes_at_va(0x0048C100, bytes.fromhex("3d 82 00 00 00"))
+        self.assert_bytes_at_va(0x0048C12D, bytes.fromhex("3d 8d 00 00 00"))
+        self.assert_bytes_at_va(0x0048C15A, bytes.fromhex("83 f8 13"))
+        self.assert_bytes_at_va(0x0048C185, bytes.fromhex("3d 8e 00 00 00"))
+        # For selected car zero only, the oracle consumes one random roll,
+        # scales it by 20000 through four x5 steps plus shift-by-five, and
+        # calls the zero-car helper only when the truncating quotient is zero.
+        self.assert_bytes_at_va(0x0048C1A2, bytes.fromhex("e8 11 da 0a 00"))
+        self.assert_bytes_at_va(0x0048C1A7, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0048C1B3, bytes.fromhex("c1 e0 05"))
+        self.assert_bytes_at_va(0x0048C1B6, bytes.fromhex("b9 ff 7f 00 00"))
+        self.assert_bytes_at_va(0x0048C1BC, bytes.fromhex("f7 f9"))
+        self.assert_bytes_at_va(0x0048C1C6, bytes.fromhex("e8 05 f9 01 00"))
+        self.assert_bytes_at_va(0x0048C1D2, bytes.fromhex("e8 59 77 09 00"))
+        # The composed scan uses 26 slots in race mode and the car-count word
+        # otherwise, clears 39 visited bytes before slot zero, and loops while
+        # the slot is below the selected scan count.
+        self.assert_bytes_at_va(0x0048B398, bytes.fromhex("a0 37 dc 66 00"))
+        self.assert_bytes_at_va(0x0048B39D, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0048B3A6, bytes.fromhex("c7 85 50 ff ff ff 1a 00 00 00"))
+        self.assert_bytes_at_va(0x0048B3B5, bytes.fromhex("0f bf 05 6a d2 66 00"))
+        self.assert_bytes_at_va(0x0048BF88, bytes.fromhex("6a 27 6a 00 68 30 74 64 00"))
+        self.assert_bytes_at_va(0x0048C012, bytes.fromhex("8b 85 90 f8 ff ff"))
+        self.assert_bytes_at_va(0x0048C018, bytes.fromhex("39 85 50 ff ff ff"))
+        self.assert_bytes_at_va(0x0048C01E, bytes.fromhex("0f 8e c5 6a 00 00"))
+
+    def test_wave15_active_car_count_bytes(self):
+        # The frame loop zeroes active-count word 0x0067d830 and marker byte
+        # 0x00638a32, scans cars in index order, skips participation byte >=8
+        # and states 0x87/0x82/0x8d/0x13/0x8e, counts marker word +0x6c ==1000,
+        # increments the active count, then copies it to 0x0067d82c.
+        self.assert_bytes_at_va(0x0048B8F7, bytes.fromhex("66 c7 05 30 d8 67 00 00 00"))
+        self.assert_bytes_at_va(0x0048B900, bytes.fromhex("c6 05 32 8a 63 00 00"))
+        self.assert_bytes_at_va(0x0048BAC9, bytes.fromhex("8a 84 08 14 05 00 00"))
+        self.assert_bytes_at_va(0x0048BAD5, bytes.fromhex("83 f8 08"))
+        self.assert_bytes_at_va(0x0048BB00, bytes.fromhex("3d 87 00 00 00"))
+        self.assert_bytes_at_va(0x0048BB2D, bytes.fromhex("3d 82 00 00 00"))
+        self.assert_bytes_at_va(0x0048BB5A, bytes.fromhex("3d 8d 00 00 00"))
+        self.assert_bytes_at_va(0x0048BB87, bytes.fromhex("83 f8 13"))
+        self.assert_bytes_at_va(0x0048BBB2, bytes.fromhex("3d 8e 00 00 00"))
+        self.assert_bytes_at_va(0x0048BBDA, bytes.fromhex("0f bf 44 08 6c"))
+        self.assert_bytes_at_va(0x0048BBDF, bytes.fromhex("3d e8 03 00 00"))
+        self.assert_bytes_at_va(0x0048BBEA, bytes.fromhex("fe 05 32 8a 63 00"))
+        self.assert_bytes_at_va(0x0048BBF0, bytes.fromhex("66 ff 05 30 d8 67 00"))
+        self.assert_bytes_at_va(0x0048BBFC, bytes.fromhex("66 a1 30 d8 67 00"))
+        self.assert_bytes_at_va(0x0048BC02, bytes.fromhex("66 a3 2c d8 67 00"))
+        # Immediately before that scan, the frame-order word array is initialized
+        # when network bit 3 is set or the session is not race mode; it is skipped
+        # only for the non-network race-mode case.
+        self.assert_bytes_at_va(0x0048BA28, bytes.fromhex("66 a1 08 e5 66 00"))
+        self.assert_bytes_at_va(0x0048BA2E, bytes.fromhex("a8 08"))
+        self.assert_bytes_at_va(0x0048BA38, bytes.fromhex("a0 37 dc 66 00"))
+        self.assert_bytes_at_va(0x0048BA3D, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x0048BA6E, bytes.fromhex("66 0f be 85 80 f8 ff ff"))
+        self.assert_bytes_at_va(0x0048BA7C, bytes.fromhex("66 89 04 4d 00 d2 66 00"))
+
+    def test_wave15_best_lap_sample_bytes(self):
+        # FUN_004c3230 is a signed lexicographic four-field greater-than
+        # comparison. FUN_004a18f0 compares current time +0x4e4..+0x4e8
+        # against stored time +0x4f4..+0x4f8, clamps the result in early pit
+        # phases, copies two 0x118-byte sample blocks, clears the live blocks,
+        # and keeps network/focus helper calls as outer boundaries.
+        self.assert_bytes_at_va(0x004C3236, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x004C3239, bytes.fromhex("39 45 18"))
+        self.assert_bytes_at_va(0x004C3264, bytes.fromhex("8b 45 0c"))
+        self.assert_bytes_at_va(0x004C3267, bytes.fromhex("39 45 1c"))
+        self.assert_bytes_at_va(0x004C3292, bytes.fromhex("8b 45 10"))
+        self.assert_bytes_at_va(0x004C3295, bytes.fromhex("39 45 20"))
+        self.assert_bytes_at_va(0x004C32C0, bytes.fromhex("8b 45 24"))
+        self.assert_bytes_at_va(0x004C32C3, bytes.fromhex("39 45 14"))
+        self.assert_bytes_at_va(0x004A19B1, bytes.fromhex("e8 7a 18 02 00"))
+        self.assert_bytes_at_va(0x004A19BE, bytes.fromhex("a0 37 dc 66 00"))
+        self.assert_bytes_at_va(0x004A19F4, bytes.fromhex("0f bf 44 08 1a"))
+        self.assert_bytes_at_va(0x004A1A02, bytes.fromhex("c7 45 f8 00 00 00 00"))
+        self.assert_bytes_at_va(0x004A1A13, bytes.fromhex("68 18 01 00 00"))
+        self.assert_bytes_at_va(0x004A1A2D, bytes.fromhex("05 82 00 00 00"))
+        self.assert_bytes_at_va(0x004A1A48, bytes.fromhex("05 9a 01 00 00"))
+        self.assert_bytes_at_va(0x004A1A4E, bytes.fromhex("e8 8f 81 09 00"))
+        self.assert_bytes_at_va(0x004A1A70, bytes.fromhex("05 b2 02 00 00"))
+        self.assert_bytes_at_va(0x004A1A8B, bytes.fromhex("05 ca 03 00 00"))
+        self.assert_bytes_at_va(0x004A1AA1, bytes.fromhex("a8 08"))
+        self.assert_bytes_at_va(0x004A1AD4, bytes.fromhex("e8 b7 e9 07 00"))
+        self.assert_bytes_at_va(0x004A1AF1, bytes.fromhex("66 c7 84 08 80 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004A1AFB, bytes.fromhex("68 18 01 00 00"))
+        self.assert_bytes_at_va(0x004A1B25, bytes.fromhex("6a 04"))
+        self.assert_bytes_at_va(0x004A1B6D, bytes.fromhex("e8 de fc ff ff"))
+
+    def test_wave15_post_wear_score_bytes(self):
+        # FUN_004952d0 uses the active tyre record, exits for driver word +0x22
+        # equal to -1, scores weather/tyre-table pressure, fuel/position margin,
+        # early-race pressure and dry-weather tyre-condition bands before writing
+        # signed word car+0x532.
+        self.assert_bytes_at_va(0x004952F1, bytes.fromhex("8a 84 08 11 05 00 00"))
+        self.assert_bytes_at_va(0x00495317, bytes.fromhex("8a 84 08 19 05 00 00"))
+        self.assert_bytes_at_va(0x00495422, bytes.fromhex("0f bf 44 08 22"))
+        self.assert_bytes_at_va(0x00495427, bytes.fromhex("83 f8 ff"))
+        self.assert_bytes_at_va(0x0049545E, bytes.fromhex("0f be 80 2e db 6a 00"))
+        self.assert_bytes_at_va(0x004954A3, bytes.fromhex("8a 84 08 17 05 00 00"))
+        self.assert_bytes_at_va(0x004954B2, bytes.fromhex("0f be 05 ca 5f 64 00"))
+        self.assert_bytes_at_va(0x0049553C, bytes.fromhex("8d 0c 8d e8 ff ff ff"))
+        self.assert_bytes_at_va(0x00495549, bytes.fromhex("8b 84 05 74 ff ff ff"))
+        self.assert_bytes_at_va(0x004955A9, bytes.fromhex("0f bf 84 08 76 05 00 00"))
+        self.assert_bytes_at_va(0x004955B1, bytes.fromhex("0f bf 0d fa ce 69 00"))
+        self.assert_bytes_at_va(0x004955D2, bytes.fromhex("0f be 44 08 7e"))
+        self.assert_bytes_at_va(0x004955F6, bytes.fromhex("83 f8 07"))
+        self.assert_bytes_at_va(0x0049563E, bytes.fromhex("0f bf 44 08 1a"))
+        self.assert_bytes_at_va(0x004956A1, bytes.fromhex("bb 64 00 00 00"))
+        self.assert_bytes_at_va(0x004956AA, bytes.fromhex("f7 fb"))
+        self.assert_bytes_at_va(0x004956CF, bytes.fromhex("83 f8 0b"))
+        self.assert_bytes_at_va(0x004956EB, bytes.fromhex("83 f8 1b"))
+        self.assert_bytes_at_va(0x00495707, bytes.fromhex("83 f8 25"))
+        self.assert_bytes_at_va(0x00495723, bytes.fromhex("83 f8 38"))
+        self.assert_bytes_at_va(0x0049573F, bytes.fromhex("83 f8 62"))
+        self.assert_bytes_at_va(0x0049576C, bytes.fromhex("66 89 84 11 32 05 00 00"))
+
+    def test_wave15_lap_completion_outer_call_order_bytes(self):
+        # FUN_004972e0 calls per-lap wear first, then the two following
+        # per-car helpers before the session-kind/player-team branches.
+        self.assert_bytes_at_va(0x00497491, bytes.fromhex("e8 0a 47 00 00"))
+        self.assert_bytes_at_va(0x0049749D, bytes.fromhex("e8 2e de ff ff"))
+        self.assert_bytes_at_va(0x004974AB, bytes.fromhex("e8 40 a4 00 00"))
+
+    def test_wave15_state80_tick_bytes(self):
+        # State 0x80 increments/wraps +0x0a, temporarily replaces it with
+        # collision heading +0x62 for one FUN_004a1b80(car,1) movement step,
+        # restores the saved heading, increments +0x6a and writes packed x/y
+        # back. The terminal branch uses the asymmetric probe tests and exits
+        # at tick count 0x14.
+        self.assert_bytes_at_va(0x0048D700, bytes.fromhex("66 ff 44 08 0a"))
+        self.assert_bytes_at_va(0x0048D722, bytes.fromhex(
+            "83 f8 10 0f 8c 1f 00 00 00"))
+        self.assert_bytes_at_va(0x0048D785, bytes.fromhex("66 8b 44 08 62"))
+        self.assert_bytes_at_va(0x0048D7A2, bytes.fromhex("66 89 44 11 0a"))
+        self.assert_bytes_at_va(0x0048D7A7, bytes.fromhex(
+            "6a 01 8b 85 80 f8 ff ff 50 e8 cb 43 01 00"))
+        self.assert_bytes_at_va(0x0048D7DC, bytes.fromhex("66 89 44 11 0a"))
+        self.assert_bytes_at_va(0x0048D7F9, bytes.fromhex("fe 44 08 6a"))
+        self.assert_bytes_at_va(0x0048D895, bytes.fromhex(
+            "83 f8 60 0f 8c 5f 00 00 00"))
+        self.assert_bytes_at_va(0x0048D8CA, bytes.fromhex(
+            "83 f8 75 0f 8f 2a 00 00 00"))
+        self.assert_bytes_at_va(0x0048D8F4, bytes.fromhex(
+            "83 f8 14 0f 8c 5b 00 00 00"))
+        self.assert_bytes_at_va(0x0048D915, bytes.fromhex("66 c7 44 08 06 8c 00"))
+        self.assert_bytes_at_va(0x0048D934, bytes.fromhex("66 c7 44 08 62 00 00"))
+        self.assert_bytes_at_va(0x0048D953, bytes.fromhex("c6 44 08 6a 00"))
+
+    def test_wave15_pit_swerve_bytes(self):
+        # The locked pit decision exits only for states other than 0x8c/0x80,
+        # clears +0x6a, writes state 0x80 and copies heading +0x0a into +0x62
+        # before the 0x67 ordering/message call. A zero incident byte becomes
+        # 0x0c immediately after that call.
+        self.assert_bytes_at_va(0x0048D120, bytes.fromhex(
+            "3d 8c 00 00 00 0f 84 21 02 00 00"))
+        self.assert_bytes_at_va(0x0048D148, bytes.fromhex(
+            "3d 80 00 00 00 0f 84 f9 01 00 00"))
+        self.assert_bytes_at_va(0x0048D16B, bytes.fromhex("c6 44 08 6a 00"))
+        self.assert_bytes_at_va(0x0048D188, bytes.fromhex("66 c7 44 08 06 80 00"))
+        self.assert_bytes_at_va(0x0048D1A7, bytes.fromhex("66 8b 44 08 0a"))
+        self.assert_bytes_at_va(0x0048D1C4, bytes.fromhex("66 89 44 11 62"))
+        self.assert_bytes_at_va(0x0048D1FE, bytes.fromhex("c6 80 60 74 64 00 0c"))
+
+    def test_wave15_spin_recovery_bytes(self):
+        # State 0x83 increments heading +0x0a, wraps it at 0x10, copies the
+        # resulting word back, increments recovery byte +0x6a and exits to
+        # normal state 8 once that byte is above eleven. The exit clears
+        # collision heading +0x62 and the recovery byte.
+        self.assert_bytes_at_va(0x0048D3F0, bytes.fromhex("66 ff 44 08 0a"))
+        self.assert_bytes_at_va(0x0048D412, bytes.fromhex(
+            "83 f8 10 0f 8c 1f 00 00 00"))
+        self.assert_bytes_at_va(0x0048D433, bytes.fromhex("66 c7 44 08 0a 00 00"))
+        self.assert_bytes_at_va(0x0048D47B, bytes.fromhex("66 89 44 11 0a"))
+        self.assert_bytes_at_va(0x0048D498, bytes.fromhex("fe 44 08 6a"))
+        self.assert_bytes_at_va(0x0048D4BD, bytes.fromhex(
+            "83 f8 0b 0f 8e f5 01 00 00"))
+        self.assert_bytes_at_va(0x0048D4DE, bytes.fromhex("66 c7 44 08 06 08 00"))
+        self.assert_bytes_at_va(0x0048D4FD, bytes.fromhex("66 c7 44 08 62 00 00"))
+        self.assert_bytes_at_va(0x0048D51C, bytes.fromhex("c6 44 08 6a 00"))
+        # The normal-state exit reloads heading/x/y from the indexed geometry
+        # row, probes for an immediate collision and can replace state 8 with
+        # terminal state 0x8c.
+        self.assert_bytes_at_va(0x0048D54B, bytes.fromhex("66 8b 80 a6 11 68 00"))
+        self.assert_bytes_at_va(0x0048D599, bytes.fromhex("66 8b 80 a2 11 68 00"))
+        self.assert_bytes_at_va(0x0048D5E6, bytes.fromhex("66 8b 80 a4 11 68 00"))
+        self.assert_bytes_at_va(0x0048D64C, bytes.fromhex("e8 df e0 00 00"))
+        self.assert_bytes_at_va(0x0048D678, bytes.fromhex("66 c7 44 08 06 8c 00"))
+
+    def test_wave14_post_lap_tail_bytes(self):
+        # Late-race pit desire is raised only after (race_laps/2)+0xf laps,
+        # when the team flag bit 0x10 is clear and the driver-derived ceiling
+        # exceeds the current desire byte.
+        self.assert_bytes_at_va(0x0049A414, bytes.fromhex(
+            "c1 f9 01 83 c1 0f 3b c1"))
+        self.assert_bytes_at_va(0x0049A458, bytes.fromhex(
+            "a8 10 0f 85 b4 00 00 00"))
+        self.assert_bytes_at_va(0x0049A50D, bytes.fromhex("88 84 11 0d 05 00 00"))
+        # The first pit roll is unconditional and scaled x100. If it falls
+        # below desire and desire is below 100, a second x6 roll is compared
+        # with driver byte +0x2d; success writes desire 100 and schedules a
+        # random even-parity-range position plus two at +0x50e.
+        self.assert_bytes_at_va(0x0049A532, bytes.fromhex(
+            "e8 81 f6 09 00 c1 e0 02 8d 04 80 8d 04 80"))
+        self.assert_bytes_at_va(0x0049A548, bytes.fromhex(
+            "3b d8 0f 8e cb 00 00 00"))
+        self.assert_bytes_at_va(0x0049A5BC, bytes.fromhex(
+            "3b d8 0f 8f 57 00 00 00"))
+        self.assert_bytes_at_va(0x0049A5D9, bytes.fromhex("c6 84 08 0d 05 00 00 64"))
+        self.assert_bytes_at_va(0x0049A5FB, bytes.fromhex("83 c0 02"))
+        self.assert_bytes_at_va(0x0049A613, bytes.fromhex("66 89 84 11 0e 05 00 00"))
+        # Safety-car rolls are gated by race mode, lap byte above three,
+        # desire below 100, order above seven, global above 0xe and team byte
+        # above five; the first roll is scaled x61, the second x5 plus five.
+        self.assert_bytes_at_va(0x0049A649, bytes.fromhex(
+            "83 f8 03 0f 8e da 00 00 00"))
+        self.assert_bytes_at_va(0x0049A6F3, bytes.fromhex(
+            "8d 0c 80 8d 0c 49 8d 04 88"))
+        self.assert_bytes_at_va(0x0049A711, bytes.fromhex(
+            "8d 04 80 b9 ff 7f 00 00 99 f7 f9 83 c0 05"))
+        # Pit-state cars with an empty active tyre or fuel byte clear desire;
+        # the network end hook runs only when bit 8 is set and lap phase is
+        # positive.
+        self.assert_bytes_at_va(0x0049A88F, bytes.fromhex("c6 84 08 0d 05 00 00 00"))
+        self.assert_bytes_at_va(0x0049A89F, bytes.fromhex("a8 08"))
+
+    def test_wave14_surface_tile_tail_bytes(self):
+        # Centreline tile lookup uses y*640+x through the raw position pixel
+        # arrays, then the driving-surface counter increments for 0x61..0x75.
+        self.assert_bytes_at_va(0x00490C61, bytes.fromhex(
+            "0f bf 04 45 02 8a 67 00 8d 04 80 c1 e0 07"))
+        self.assert_bytes_at_va(0x00490C8C, bytes.fromhex(
+            "0f bf 0c 4d 00 8a 67 00 03 c1 8b 0d 20 d8 67 00 8a 04 08"))
+        self.assert_bytes_at_va(0x00490CDC, bytes.fromhex(
+            "66 ff 84 08 a6 05 00 00"))
+        # Heading reload and speed-zone writes/branching.
+        self.assert_bytes_at_va(0x00490D2D, bytes.fromhex("66 89 44 11 0a"))
+        self.assert_bytes_at_va(0x00490D32, bytes.fromhex(
+            "83 bd 84 f8 ff ff 69 0f 8c 40 01 00 00"
+            "83 bd 84 f8 ff ff 6d 0f 8f 33 01 00 00"))
+        self.assert_bytes_at_va(0x00490D75, bytes.fromhex("83 e8 69"))
+        self.assert_bytes_at_va(0x00490D90, bytes.fromhex("66 89 44 11 28"))
+        self.assert_bytes_at_va(0x00490DD6, bytes.fromhex(
+            "66 c7 44 08 7a 01 00"))
+        self.assert_bytes_at_va(0x00490DFA, bytes.fromhex(
+            "66 c7 44 08 7a 00 00"))
+        self.assert_bytes_at_va(0x00490E7B, bytes.fromhex("88 44 11 2a"))
+        # Tile 0x70 zeroes both pit counters before the scheduled-stop scan;
+        # matching entry writes state 0x84, accumulator zero, marker 0x73 and
+        # centreline x/y minus four.
+        self.assert_bytes_at_va(0x00490FB5, bytes.fromhex(
+            "66 c7 84 08 78 05 00 00 00 00"))
+        self.assert_bytes_at_va(0x00490FD7, bytes.fromhex(
+            "66 c7 84 08 7a 05 00 00 00 00"))
+        self.assert_bytes_at_va(0x004910D9, bytes.fromhex(
+            "66 c7 44 08 06 84 00"))
+        self.assert_bytes_at_va(0x0049114A, bytes.fromhex(
+            "66 c7 44 08 0e 00 00"))
+        self.assert_bytes_at_va(0x00491169, bytes.fromhex(
+            "66 c7 44 08 6c 73 00"))
+        self.assert_bytes_at_va(0x00491195, bytes.fromhex("83 e8 04"))
+        # The damage/repair branch is independent of the scheduled-stop loop,
+        # so a scheduled damage stop performs the entry writes twice.
+        self.assert_bytes_at_va(0x00491366, bytes.fromhex(
+            "0f bf 44 08 78 83 f8 01 0f 8c 34 01 00 00"))
+        self.assert_bytes_at_va(0x0049138C, bytes.fromhex(
+            "66 c7 44 08 06 84 00"))
+        # Lane markers 0x71/0x72 write directly, while tile 0x73 is gated by
+        # mode/lap phase and converts state 0x0f to state 8.
+        self.assert_bytes_at_va(0x00490EAE, bytes.fromhex("66 89 44 11 6c"))
+        self.assert_bytes_at_va(0x00490F4E, bytes.fromhex("66 89 44 11 6c"))
+        self.assert_bytes_at_va(0x00490F91, bytes.fromhex(
+            "66 c7 44 08 06 08 00"))
+
     def test_wave12_proximity_primitive_bytes(self):
         # FUN_00403710 whole function: signed absolute x/y deltas, maximum
         # written to DAT_006be6e4, then an inclusive signed Chebyshev radius
@@ -2118,6 +3263,80 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0049B18C, bytes.fromhex(
             "0f bf 45 92 8d 44 80 f1 c1 e0 07 0f bf 4d 90 83 e9 03 03 c1"))
         self.assert_bytes_at_va(0x0049B1D5, bytes.fromhex("6a f9"))
+        # The scan itself is bounded by the signed active-car count at
+        # 0x0066d26a and increments one candidate slot at a time.
+        self.assert_bytes_at_va(0x0049AAAB, bytes.fromhex(
+            "0f bf 05 6a d2 66 00 3b 45 84 0f 8e 5f 0c 00 00"))
+        # Contact commentary consumes rand before the lap/zero-flag gates and
+        # scales it by 51: r + (r*25)*2.
+        self.assert_bytes_at_va(0x0049B625, bytes.fromhex(
+            "8d 0c 80 8d 0c 89 8d 04 48 b9 ff 7f 00 00 99 f7 f9"))
+        # The incident path consumes an independent rand*100/0x7fff roll
+        # before conditionally writing damage word car+0x78 = 3.
+        self.assert_bytes_at_va(0x0049B301, bytes.fromhex(
+            "c1 e0 02 8d 04 80 8d 04 80 b9 ff 7f 00 00 99 f7 f9"))
+        self.assert_bytes_at_va(0x0049B32F, bytes.fromhex(
+            "66 c7 44 08 78 03 00"))
+        # Successful evasion writes lateral marker 0x73 and decrements byte
+        # car+0x534 only when it is nonzero.
+        self.assert_bytes_at_va(0x0049B49E, bytes.fromhex(
+            "66 c7 44 08 6c 73 00"))
+        self.assert_bytes_at_va(0x0049B4E3, bytes.fromhex(
+            "fe 8c 08 34 05 00 00"))
+        # Post-evasion commentary consumes rand and scales it by 31 using
+        # (r << 5) - r.
+        self.assert_bytes_at_va(0x0049B52C, bytes.fromhex(
+            "8b c8 c1 e1 05 2b c8 bb ff 7f 00 00 8b c1 99 f7 fb"))
+        # Normal-driving integration: the radius-9 scan is called only while
+        # car+0x68 is below 5; a hit restores the pre-step car+4 and then
+        # increments that counter. No hit falls through to a counter reset.
+        self.assert_bytes_at_va(0x0048F4BD, bytes.fromhex(
+            "0f bf 44 08 68 83 f8 05 0f 8d 99 0f 00 00"))
+        self.assert_bytes_at_va(0x0048F4E0, bytes.fromhex(
+            "e8 ab b5 00 00 83 c4 0c 83 f8 01"))
+        self.assert_bytes_at_va(0x0048F50C, bytes.fromhex("66 89 44 11 04"))
+        self.assert_bytes_at_va(0x0048F529, bytes.fromhex("66 ff 44 08 68"))
+        self.assert_bytes_at_va(0x0049047C, bytes.fromhex(
+            "66 c7 44 08 68 00 00"))
+        # Lap completion happens only after x/y writes and both tile probes.
+        # The lap branch first zeroes the movement accumulator; mode 4 uses
+        # the pit-phase cascade, while other modes call FUN_004972e0.
+        self.assert_bytes_at_va(0x0049082A, bytes.fromhex(
+            "8b 85 5c ff ff ff 03 85 88 f8 ff ff 8b 8d b0 f8 ff ff 66 89 01"))
+        self.assert_bytes_at_va(0x00490A4D, bytes.fromhex(
+            "66 c7 44 08 0e 00 00"))
+        self.assert_bytes_at_va(0x00490B75, bytes.fromhex("e8 66 67 00 00"))
+
+    def test_wave13_post_collision_ordering_bytes(self):
+        # When the blocked counter reaches five it is reset before choosing
+        # between the manoeuvre path and the ordering/position swap.
+        self.assert_bytes_at_va(0x0048F56C, bytes.fromhex(
+            "66 c7 44 08 68 00 00"))
+        self.assert_bytes_at_va(0x0048F5A9, bytes.fromhex(
+            "0f bf 4c 11 0c 3b c1 0f 8c bc 02 00 00"))
+        # The swap includes byte car+0x18 and x/y words, then zeroes the other
+        # car's blocked counter.
+        self.assert_bytes_at_va(0x0048F727, bytes.fromhex("88 44 11 18"))
+        self.assert_bytes_at_va(0x0048F7A5, bytes.fromhex("66 89 04 11"))
+        self.assert_bytes_at_va(0x0048F866, bytes.fromhex(
+            "66 c7 44 08 68 00 00"))
+        # The byte-6 contact prefix consumes rand scaled by 0x83 through
+        # r + ((r << 6) + r) * 2.
+        self.assert_bytes_at_va(0x0048F8E4, bytes.fromhex(
+            "8b c8 c1 e1 06 03 c8 8d 04 48 b9 ff 7f 00 00 99 f7 f9"))
+        # Manoeuvres are closed by marker 0x73, an in-progress overtake byte or
+        # session mode 4; otherwise the other-car pace is compared before the
+        # marker 0x71/0x72 switch.
+        self.assert_bytes_at_va(0x0048F95E, bytes.fromhex(
+            "0f bf 44 08 6c 83 f8 73 0f 84 24 00 00 00"))
+        self.assert_bytes_at_va(0x0048FA09, bytes.fromhex(
+            "e8 82 4e 00 00 83 c4 08 3b 85 48 ff ff ff 0f 8d 84 09 00 00"))
+        self.assert_bytes_at_va(0x0049037D, bytes.fromhex(
+            "83 bd e8 f7 ff ff 71 0f 84 9f f7 ff ff"
+            "83 bd e8 f7 ff ff 72 0f 84 ba fb ff ff"))
+        # Every non-swap outcome restores the pre-step position after the
+        # resolution tail.
+        self.assert_bytes_at_va(0x00490455, bytes.fromhex("66 89 44 11 04"))
 
     def test_wave12_lap_clock_branch_bytes(self):
         # The actual path selector is the stripped lap fraction at car+0x4e8:
@@ -2152,6 +3371,49 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "0f 85 f6 01 00 00 33 c0 a0 37 dc 66 00 83 f8 05"))
         self.assert_bytes_at_va(0x0048C795, bytes.fromhex(
             "0f bf 84 08 e4 04 00 00 83 f8 04 0f 8e f4 00 00 00"))
+        # All three lap-clock retirement branches write state 0x82, add 0x14
+        # to participation/severity byte car+0x514 with byte-width arithmetic,
+        # write their incident code to 0x00647460+car, emit the message call,
+        # and jump back to the next-car continuation rather than entering the
+        # state dispatcher. These pins cover the state-0x8f, first-lap and
+        # slow-lap forms.
+        self.assert_bytes_at_va(0x0048C364, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x0048C38F, bytes.fromhex("83 c0 14"))
+        self.assert_bytes_at_va(0x0048C3B7, bytes.fromhex("c6 80 60 74 64 00 0e"))
+        self.assert_bytes_at_va(0x0048C43B, bytes.fromhex("e9 cc fb ff ff"))
+        self.assert_bytes_at_va(0x0048C6A1, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x0048C6CC, bytes.fromhex("83 c0 14"))
+        self.assert_bytes_at_va(0x0048C6F4, bytes.fromhex("c6 80 60 74 64 00 47"))
+        self.assert_bytes_at_va(0x0048C778, bytes.fromhex("e9 8f f8 ff ff"))
+        self.assert_bytes_at_va(0x0048C7BE, bytes.fromhex("66 c7 44 08 06 82 00"))
+        self.assert_bytes_at_va(0x0048C7E9, bytes.fromhex("83 c0 14"))
+        self.assert_bytes_at_va(0x0048C811, bytes.fromhex("c6 80 60 74 64 00 01"))
+        self.assert_bytes_at_va(0x0048C895, bytes.fromhex("e9 72 f7 ff ff"))
+
+
+    def test_component_quality_access_bytes(self):
+        self.assert_bytes_at_va(0x00456DD7, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x00456DDA, bytes.fromhex("8d 04 c0"))
+        self.assert_bytes_at_va(0x00456DDD, bytes.fromhex("c1 e0 04"))
+        self.assert_bytes_at_va(0x00456DE3, bytes.fromhex("8d 0c c9"))
+        self.assert_bytes_at_va(0x00456DE6, bytes.fromhex("c1 e1 04"))
+        self.assert_bytes_at_va(0x00456DEB, bytes.fromhex("05 80 47 6b 00"))
+        self.assert_bytes_at_va(0x004570B9, bytes.fromhex("83 7d f8 12"))
+        self.assert_bytes_at_va(0x00457119, bytes.fromhex("83 7d 18 01"))
+        self.assert_bytes_at_va(0x00457129, bytes.fromhex("88 01"))
+        self.assert_bytes_at_va(0x0045712E, bytes.fromhex("8a 00"))
+
+    def test_component_availability_bytes(self):
+        self.assert_bytes_at_va(0x005115B6, bytes.fromhex("83 7d 10 09"))
+        self.assert_bytes_at_va(0x005115C0, bytes.fromhex("83 7d 10 08"))
+        self.assert_bytes_at_va(0x005115CA, bytes.fromhex("83 7d 10 0a"))
+        self.assert_bytes_at_va(0x005115D4, bytes.fromhex("83 7d 10 10"))
+        self.assert_bytes_at_va(0x004CE429, bytes.fromhex("83 7d 10 11"))
+        self.assert_bytes_at_va(0x004CE463, bytes.fromhex("83 7d 10 0f"))
+        self.assert_bytes_at_va(0x004CE48A, bytes.fromhex("8a 80 80 5f 71 00"))
+        table_offset = data_file_offset(0x00715F80)
+        self.assertEqual(self.data[table_offset + 15], 6)
+        self.assertEqual(self.data[table_offset + 17], 6)
 
 if __name__ == "__main__":
     unittest.main()

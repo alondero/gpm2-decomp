@@ -63,6 +63,8 @@ Status (substantially recovered): the career and race systems are reconstructed 
 - Original assets remain user-supplied local inputs.
 - Differential tests compare recovered behaviour with the oracle.
 
+Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` track data through reconstructed C, seeds grid positions from real supplied track assets, advances deterministic car-position and x/y movement steps, loads the PCX tile/visual track graphics and reproduces the post-load track initialization scan without executing the oracle. This is enabling evidence toward rung 4, not rung 4 completion: the full game-state shell, complete race loop, collision/contact ordering, incident/commentary side effects, menus, renderer and differential oracle harness remain open.
+
 ### M7 — byte-matching build
 
 - Ladder rung 5: reconstructed source compiles and links to the oracle's bytes.

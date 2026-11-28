@@ -70,6 +70,10 @@ Thus flag `0x10` suppresses palette loading only when flag `0x80` is clear. The 
 
 The row loop is controlled by the configured start and end columns, not by a separate safety limit. A run is written for its full count even if it crosses the intended row width; the decoder then considers the row complete. There is no compressed-input length check and no output bounds check. Malformed files can therefore corrupt adjacent framebuffer memory or decode rows out of alignment. This is original behaviour to preserve.
 
+The controlled reconstruction of this decoder is `gpm2_pcx_decode_rle` in `src/game/m5_pcx.c`. It preserves the run marker, six-bit count, row stride, transparent-zero and clipped-write arithmetic. Its compressed-input size and byte-count result are controlled-interface safety additions; the oracle has no equivalent bounds check.
+
+`gpm2_pcx_load_file` and `gpm2_pcx_load_file_into` now implement the asset-driven core of the wrapper for supplied files: they read the file, apply the effective header-version validation quirk, take row count directly from header offset 10 with the 460-row clamp, take row width directly from header offset 66 and decode from offset `0x80`. The `_into` form writes into the caller-selected frame memory, matching the wrapper's shared-framebuffer use; the image form clears and returns an independent image. Native coverage uses real `TRACK1.PCX` data. Palette installation, positioning flags, repaint and fallback-path opening remain outside this controlled seam.
+
 ## Positioning flags
 
 Before decoding, the loader positions the destination within the framebuffer:
@@ -115,3 +119,16 @@ The exact use of flag `0x80` remains open because the direct callers inspected s
 | `dumgame.pcx` | `0a 05 01 08` | 4 | 4 | 6 | `0x0c` at final-769 |
 
 These are examples only; the loader behaviour is defined by the pinned code above, not by assuming all PCX files share those dimensions.
+
+For Track 1, every `FILE1.TRD` centreline coordinate lands on a raw decoded `TRACK1.PCX` pixel in the race-surface range `0x60..0x75`. The exact oracle probe expression `(y*5 +/- 0x0f) * 0x80 + x +/- 3` simplifies to `(y +/- 3) * 640 + x +/- 3`; using that correction, the centreline probe distribution is 1941 both-valid, 234 one-valid and 0 neither-valid.
+
+A previously unexported helper at virtual address `0x00412720` copies exactly `0x47b80` bytes from the framebuffer pointer `0x006dd4f4` into the race tile-buffer pointer `0x0067d820`. Its containing loader has now been recovered at virtual address `0x004815c0`. The proven order is:
+
+1. format `tracks	rack%d.pcx` using the selected track number and load it with flags `0x14`;
+2. copy the framebuffer verbatim into the race tile buffer through `FUN_00412720`;
+3. format `tracks	rack%da.pcx` and load it into the same framebuffer. The containing function passes flags `0x04` when its parameter is nonzero and `0x14` when zero; the difference is palette/repaint side effects, not pixel decoding;
+4. load `tracks	rakbase.pcx` into the same framebuffer with flags `0x34`, so zero-valued pixels are transparent;
+5. copy the resulting framebuffer into the background buffer pointer `0x006b75f0` through `FUN_004126e0`;
+6. write byte `0x12` to `0x00715080`.
+
+This resolves the tile-map provenance question: `track%d.pcx` is the tile/surface classification plane copied verbatim into the race tile buffer, while `track%da.pcx` plus transparent `trakbase.pcx` forms the visual background. The controlled reconstruction is `gpm2_race_load_track_graphics` in `src/game/m5_race.c`; native coverage loads real Track 1 assets and pins both tile-map and composited-background pixels. Palette installation, repaint ordering and the exact meaning of the caller parameter are outside that headless seam.
