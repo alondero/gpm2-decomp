@@ -1,5 +1,6 @@
 #include "m5_race.h"
 #include "m5_pcx.h"
+#include "m5_ui.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -792,6 +793,204 @@ int32_t gpm2_race_post_wear_score_update(uint8_t *car,
     race_record_write_s16(car, 0x532, (int16_t)score);
     out->written = 1;
     out->score = score;
+    return 1;
+}
+
+int32_t gpm2_race_event_queue_count(const int32_t *queue_count) {
+    if (queue_count == 0) {
+        return -1;
+    }
+    return *queue_count;
+}
+
+static uint32_t race_event_queue_read_u32(const uint8_t *record, int32_t offset) {
+    return (uint32_t)record[offset] |
+           ((uint32_t)record[offset + 1] << 8) |
+           ((uint32_t)record[offset + 2] << 16) |
+           ((uint32_t)record[offset + 3] << 24);
+}
+
+int32_t gpm2_race_event_queue_sync(const gpm2_race_event_queue_sync_in_t *in,
+                                   gpm2_race_event_queue_sync_out_t *out) {
+    uint8_t payload[GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_LIMIT];
+    int32_t count;
+    int32_t count_low;
+    int32_t player;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->event_queue_count == 0) {
+        return -1;
+    }
+    count = gpm2_race_event_queue_count(in->event_queue_count);
+    out->count = count;
+    if (count == 0 || in->freeze_word == 0 ||
+        in->redraw_callback_695f00 == 0x513da0u) {
+        return 0;
+    }
+    if (in->ui_records == 0 || in->ui_record_count < 1) {
+        return -1;
+    }
+    if (race_event_queue_read_u32(in->ui_records, 0x20) == 0x513da0u) {
+        return 0;
+    }
+
+    out->tail_entered = 1;
+    if (in->ui_state == 0 || in->field_66d3ac == 0) {
+        return -1;
+    }
+    count_low = (int32_t)(uint8_t)count;
+    if (in->network_mode != 0 && in->network_secondary == 0) {
+        out->network_loop_entered = 1;
+        if (in->network_player_count > 1) {
+            int32_t event_index;
+            if (in->suffix_661140 == 0 || in->event_queue_capacity < 0 ||
+                count_low > in->event_queue_capacity) {
+                return -1;
+            }
+            if (count_low != 0) {
+                if (in->event_queue == 0 || in->cars == 0 || in->car_count < 0) {
+                    return -1;
+                }
+                for (event_index = 0; event_index < count_low; event_index++) {
+                    int32_t car_index = (int32_t)in->event_queue[event_index * 3];
+                    if (car_index < 0 || car_index >= in->car_count) {
+                        return -1;
+                    }
+                }
+            }
+        }
+
+        for (player = 1; player < in->network_player_count; player++) {
+            int32_t event_index;
+            int32_t payload_size = 1;
+            int32_t matched = 0;
+            size_t suffix_length;
+            out->players_scanned++;
+            payload[0] = (uint8_t)count;
+            for (event_index = 0; event_index < count_low; event_index++) {
+                int32_t car_index = (int32_t)in->event_queue[event_index * 3];
+                const uint8_t *car = in->cars + (uint32_t)car_index * GPM2_RACE_CAR_RECORD_SIZE;
+                int32_t car_player = race_record_read_s16(car, 0x24);
+                out->event_reads++;
+                if (car_player == player) {
+                    if (payload_size + 12 > GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_LIMIT) {
+                        return -1;
+                    }
+                    memcpy(payload + payload_size, in->event_queue + event_index * 3, 12);
+                    payload_size += 12;
+                    matched++;
+                    out->matched_events++;
+                }
+            }
+            suffix_length = strlen(in->suffix_661140);
+            if (payload_size + (int32_t)suffix_length + 1 > GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_LIMIT) {
+                return -1;
+            }
+            memcpy(payload + payload_size, in->suffix_661140, suffix_length + 1);
+            payload_size += (int32_t)suffix_length + 1;
+            if (matched != 0) {
+                int32_t detail = out->send_calls;
+                out->send_calls++;
+                if (detail < GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS) {
+                    int32_t copy_size = payload_size;
+                    if (copy_size > GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_DETAIL) {
+                        copy_size = GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_DETAIL;
+                    }
+                    out->send_players[detail] = player;
+                    out->send_matches[detail] = matched;
+                    out->send_payload_sizes[detail] = payload_size;
+                    out->send_leads[detail] = 0x3c;
+                    out->send_arg2s[detail] = 0;
+                    out->send_message_ids[detail] = 0xfd;
+                    out->send_arg4s[detail] = 0;
+                    memcpy(out->send_payloads[detail], payload, (size_t)copy_size);
+                }
+            }
+        }
+    }
+
+    out->restore_calls = 1;
+    out->restore_result = gpm2_ui_record_restore(0, in->ui_records,
+                                                 in->ui_record_count,
+                                                 in->ui_state);
+    if (out->restore_result != 1) {
+        return -1;
+    }
+    *in->field_66d3ac = 0;
+    out->field66d3ac_writes = 1;
+    out->helper5274b0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_race_command_queue_count(const int32_t *queue_count) {
+    if (queue_count == 0) {
+        return -1;
+    }
+    return *queue_count;
+}
+
+int32_t gpm2_race_control_strip_busy_enter(uint32_t *busy_651108,
+                                           uint32_t *deferred_66d1a8) {
+    if (busy_651108 == 0 || deferred_66d1a8 == 0) {
+        return -1;
+    }
+    *busy_651108 = 1;
+    *deferred_66d1a8 = 0;
+    return 1;
+}
+
+static void race_command_queue_write_u32(uint8_t *bytes, int32_t offset, uint32_t value) {
+    bytes[offset] = (uint8_t)(value & 0xffu);
+    bytes[offset + 1] = (uint8_t)((value >> 8) & 0xffu);
+    bytes[offset + 2] = (uint8_t)((value >> 16) & 0xffu);
+    bytes[offset + 3] = (uint8_t)((value >> 24) & 0xffu);
+}
+
+int32_t gpm2_race_command_queue_broadcast(const gpm2_race_command_queue_broadcast_in_t *in,
+                                          gpm2_race_command_queue_broadcast_out_t *out) {
+    int32_t count;
+    int32_t index;
+    int32_t offset;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        out->lead = -1;
+        out->arg2 = -1;
+        out->message_id = -1;
+        out->arg4 = -1;
+        out->payload_size = -1;
+    }
+    if (in == 0 || out == 0 || in->command_queue_count == 0) {
+        return -1;
+    }
+    if (in->network_mode == 0 || in->network_secondary != 0) {
+        return 1;
+    }
+    count = gpm2_race_command_queue_count(in->command_queue_count);
+    out->count = count;
+    if (count > 0) {
+        if (in->command_queue == 0 || count > in->command_queue_capacity ||
+            count > GPM2_RACE_COMMAND_QUEUE_BROADCAST_MAX_ENTRIES) {
+            return -1;
+        }
+    }
+    race_command_queue_write_u32(out->payload, 0, (uint32_t)count);
+    offset = 4;
+    for (index = 0; index < count; index++) {
+        const uint8_t *entry = in->command_queue + (size_t)index * 16u;
+        race_command_queue_write_u32(out->payload, offset, race_event_queue_read_u32(entry, 0));
+        race_command_queue_write_u32(out->payload, offset + 4, race_event_queue_read_u32(entry, 4));
+        race_command_queue_write_u32(out->payload, offset + 8, race_event_queue_read_u32(entry, 8));
+        offset += 12;
+        out->entries_copied++;
+    }
+    out->send_calls = 1;
+    out->lead = 0x42;
+    out->arg2 = 0;
+    out->message_id = 0xfd;
+    out->arg4 = 0;
+    out->payload_size = offset;
     return 1;
 }
 
@@ -2235,7 +2434,17 @@ int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR
             }
             out->lap_clock_message_events++;
             if (normal_in->lap_clock_network_active) {
+                gpm2_race_action_forward_in_t action_in;
+                memset(&action_in, 0, sizeof(action_in));
+                action_in.network_mode = (uint32_t)normal_in->lap_clock_network_active;
+                action_in.freeze_word = normal_in->lap_clock_action_freeze_word;
+                action_in.session_kind = normal_in->lap_clock_session_mode;
+                action_in.network_flags = normal_in->lap_clock_action_network_flags;
                 out->lap_clock_network_events++;
+                (void)gpm2_race_action_forward(1, self_index, 0x70,
+                                               race_record_read_s16(car, 0x06),
+                                               car[0x514], &action_in,
+                                               &out->lap_clock_action);
             }
             out->action = GPM2_RACE_STATE_TICK_LAP_CLOCK_RETIRED;
             return 5;
@@ -4906,4 +5115,1481 @@ void gpm2_race_seed_grid_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_C
         race_record_write_s16(car, 0x4f4, 9999);
         race_record_write_s16(car, 0x4f2, 9999);
     }
+}
+
+static int32_t race_focus_marker_product(int32_t value, int32_t multiplier) {
+    return (int32_t)((uint32_t)value * (uint32_t)multiplier);
+}
+
+int32_t gpm2_race_focus_marker_update(const uint8_t *car,
+                                      int32_t erase_only,
+                                      gpm2_race_focus_marker_state_t *marker,
+                                      const gpm2_race_focus_marker_in_t *in,
+                                      gpm2_race_focus_marker_out_t *out) {
+    int16_t state;
+    int32_t source_x = 0;
+    int32_t source_y = 0;
+    int32_t x;
+    int32_t y;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (car == 0 || marker == 0 || in == 0 || out == 0) {
+        return -1;
+    }
+
+    state = race_record_read_s16(car, 0x06);
+    if (state == 0x87 || state == 0x82 || state == 0x8d || state == 0x8e) {
+        return 0;
+    }
+
+    if (state == 0x84 || state == 0x86 || state == 0x85) {
+        int16_t lane;
+        if (in->pit_rows == 0 || in->pit_row_count <= 0) {
+            return -1;
+        }
+        lane = race_record_read_s16(car, 0x578);
+        if (lane < 0 || lane >= in->pit_row_count) {
+            return -1;
+        }
+        source_x = in->pit_rows[lane].x;
+        source_y = in->pit_rows[lane].y;
+        out->used_pit_row = 1;
+    } else {
+        int32_t position;
+        if (in->track_rows == 0 || in->track_row_count <= 0) {
+            return -1;
+        }
+        position = race_record_read_s16(car, 0x04);
+        int32_t row = 0;
+        out->fallback_row = 1;
+        if ((position >> 1) + 0x0c < (int32_t)in->track_row_count &&
+            position >= 0x0c) {
+            row = (position & ~1) / 2;
+            out->fallback_row = 0;
+        }
+        if (row < 0 || row >= in->track_row_count) {
+            return -1;
+        }
+        source_x = in->track_rows[row].x;
+        source_y = in->track_rows[row].y;
+        out->used_track_row = row;
+    }
+
+    out->source_x = source_x;
+    out->source_y = source_y;
+    x = race_focus_marker_product(source_x, 267) / 640 + 0x18;
+    y = race_focus_marker_product(source_y, 147) / 460 + 0x23;
+    out->screen_x = x;
+    out->screen_y = y;
+
+    if (marker->valid != 0) {
+        out->erase_calls = 1;
+        out->erase_x = marker->x - 0x0e;
+        out->erase_y = marker->y - 0x0e;
+        out->erase_width = 0x1c;
+        out->erase_height = 0x1c;
+    }
+    if (erase_only != 0) {
+        return 1;
+    }
+
+    marker->color = 220;
+    out->line_calls = 4;
+    out->lines[0][0] = x - 4;
+    out->lines[0][1] = y - 4;
+    out->lines[0][2] = x + 4;
+    out->lines[0][3] = y + 4;
+    out->lines[0][4] = 220;
+    out->lines[1][0] = x + 4;
+    out->lines[1][1] = y - 4;
+    out->lines[1][2] = x - 4;
+    out->lines[1][3] = y + 4;
+    out->lines[1][4] = 220;
+    x--;
+    out->lines[2][0] = x - 4;
+    out->lines[2][1] = y - 4;
+    out->lines[2][2] = x + 4;
+    out->lines[2][3] = y + 4;
+    out->lines[2][4] = 220;
+    out->lines[3][0] = x + 4;
+    out->lines[3][1] = y - 4;
+    out->lines[3][2] = x - 4;
+    out->lines[3][3] = y + 4;
+    out->lines[3][4] = 220;
+
+    marker->x = x;
+    marker->y = y;
+    marker->valid = 1;
+    return 1;
+}
+
+int32_t gpm2_race_focus_marker_window_update(const uint8_t *car,
+                                             int32_t erase_only,
+                                             gpm2_race_focus_marker_state_t *marker,
+                                             const gpm2_race_focus_marker_window_in_t *in,
+                                             gpm2_race_focus_marker_window_out_t *out) {
+    int32_t counter = 4;
+    int32_t old_counter;
+    int32_t marker_result = 0;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (car == 0 || marker == 0 || in == 0 || out == 0 || in->marker_in == 0) {
+        return -1;
+    }
+
+    out->window_lookup_calls = 1;
+    if (in->window_index != -1) {
+        uint32_t first;
+        uint32_t second;
+        out->window_activate_calls++;
+        if (in->ui_records == 0 || in->ui_record_index < 0 ||
+            in->ui_record_index >= in->ui_record_count) {
+            return -1;
+        }
+        out->record_offset = (uint32_t)in->ui_record_index * 21850u;
+        memcpy(&first, in->ui_records + out->record_offset, sizeof(first));
+        memcpy(&second, in->ui_records + out->record_offset + 4, sizeof(second));
+        if (first != 0 && second != 0) {
+            out->marker_calls++;
+            marker_result = gpm2_race_focus_marker_update(car, erase_only, marker,
+                                                          in->marker_in, &out->marker);
+            if (marker_result < 0) {
+                return -1;
+            }
+            if (erase_only == 0) {
+                out->post_draw_helper_calls = 2;
+            }
+        }
+        out->window_close_calls++;
+    }
+
+    out->network_tail_gate_open = in->network_mode == 2 &&
+                                  in->network_secondary == 0 &&
+                                  (in->freeze_word != 0 || in->session_kind == 5);
+    old_counter = counter;
+    counter--;
+    if (out->network_tail_gate_open && old_counter == 0) {
+        counter = 4;
+        out->network_message_calls++;
+    }
+    (void)counter;
+    return marker_result == 1;
+}
+
+static void race_session_message47(gpm2_race_session_minute_weather_tail_out_t *out,
+                                   int32_t code) {
+    if (out->message47_count < 2) {
+        out->message47_codes[out->message47_count] = code;
+    }
+    out->message47_count++;
+}
+
+static int32_t race_session_weather_action066(const gpm2_race_session_minute_weather_tail_in_t *in,
+                                              uint8_t target_weather,
+                                              uint8_t current_weather,
+                                              gpm2_race_session_minute_weather_tail_out_t *out) {
+    gpm2_race_action_message_in_t action_in;
+    int32_t slot;
+    if (in->network_mode == 0 || in->network_secondary != 0 ||
+        (in->network_flags & 8u) != 0) {
+        return 0;
+    }
+    if (out->action066_calls >= 2) {
+        return -1;
+    }
+    memset(&action_in, 0, sizeof(action_in));
+    action_in.network_value = in->network_secondary;
+    slot = out->action066_calls;
+    out->action066_calls++;
+    return gpm2_race_action_message(1, 0, 0x66,
+                                    (int32_t)(int8_t)target_weather,
+                                    (int32_t)(int8_t)current_weather,
+                                    &action_in, &out->action066[slot]);
+}
+
+int32_t gpm2_race_session_minute_weather_tail(const gpm2_race_session_minute_weather_tail_in_t *in,
+                                              gpm2_rng_t *rng,
+                                              gpm2_race_session_minute_weather_tail_out_t *out) {
+    int32_t action_result;
+    int32_t changed;
+    uint8_t new_target;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || rng == 0 || out == 0 || in->tick_counter == 0 ||
+        in->de62_word == 0 || in->minute_counter == 0 || in->d1cc == 0 ||
+        in->current_weather == 0 || in->target_weather == 0 ||
+        in->weather_minute_counter == 0 || in->weather_mirror == 0) {
+        return -1;
+    }
+
+    if (*in->tick_counter % 50u == 0u) {
+        out->periodic_helper_calls = 1;
+    }
+    if (*in->tick_counter < 600u) {
+        return 1;
+    }
+
+    *in->tick_counter = 0;
+    *in->de62_word = 0;
+    *in->minute_counter = (uint16_t)(*in->minute_counter + 1u);
+    out->minute_rollovers = 1;
+
+    if ((int16_t)*in->minute_counter % 5 == 0) {
+        if (in->network_mode != 0 && in->network_secondary == 0) {
+            out->backup_calls = 1;
+        }
+        if (in->session_kind == 5u && *in->d1cc == 2u) {
+            *in->d1cc = 0;
+            out->d1cc_clears = 1;
+        }
+        if (in->network_mode == 0 || in->network_secondary == 0) {
+            out->weather_drift_steps = 1;
+            if ((int8_t)*in->current_weather < (int8_t)*in->target_weather) {
+                *in->current_weather = (uint8_t)(*in->current_weather + 1u);
+                if ((int8_t)*in->current_weather > 3) {
+                    race_session_message47(out, 5);
+                }
+            } else if ((int8_t)*in->current_weather > (int8_t)*in->target_weather) {
+                *in->current_weather = (uint8_t)(*in->current_weather - 1u);
+            }
+            out->refresh_helper_calls++;
+            action_result = race_session_weather_action066(in, *in->target_weather,
+                                                           *in->current_weather, out);
+            if (action_result < 0) {
+                return -1;
+            }
+        }
+    }
+
+    if (in->network_mode == 0 || in->network_secondary == 0) {
+        *in->weather_minute_counter = (uint8_t)(*in->weather_minute_counter + 1u);
+        out->weather_minute_steps = 1;
+        if (*in->weather_minute_counter >= in->weather_volatility) {
+            *in->weather_minute_counter = 0;
+            if ((int8_t)*in->target_weather > 0) {
+                out->weather_change_attempts = 1;
+                new_target = gpm2_race_weather_step(*in->target_weather, rng, &changed);
+                *in->target_weather = new_target;
+                if (changed != 0) {
+                    out->weather_changes = 1;
+                    action_result = race_session_weather_action066(in, *in->target_weather,
+                                                                   *in->current_weather, out);
+                    if (action_result < 0) {
+                        return -1;
+                    }
+                    *in->weather_mirror = (uint32_t)(int32_t)(int8_t)*in->target_weather;
+                    out->weather_mirror_writes = 1;
+                    out->region_helper_calls = 1;
+                    if ((int8_t)*in->target_weather != 0) {
+                        if ((int8_t)*in->target_weather == 1) {
+                            race_session_message47(out, 2);
+                        } else if ((int8_t)*in->current_weather < 2) {
+                            race_session_message47(out, 1);
+                        } else if ((int8_t)*in->current_weather > (int8_t)*in->target_weather) {
+                            race_session_message47(out, 4);
+                        } else {
+                            race_session_message47(out, 3);
+                        }
+                    }
+                    out->refresh_helper_calls++;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+int32_t gpm2_race_screen_update(const gpm2_race_screen_update_in_t *in,
+                                gpm2_race_screen_update_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+    if ((in->flags_66e508 & 8u) != 0) {
+        return 0;
+    }
+    if (in->ui_state == 0) {
+        return -1;
+    }
+    out->helper_4877e0_calls = 1;
+    if (gpm2_ui_screen_refresh_entry(0, in->ui_state,
+                                     &out->screen_refresh) != 1) {
+        return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_car_index_queue_clear(uint8_t *count_byte) {
+    if (count_byte == 0) {
+        return -1;
+    }
+    *count_byte = 0;
+    return 1;
+}
+
+int32_t gpm2_race_car_index_queue_append(uint8_t car_index,
+                                         uint8_t *queue,
+                                         int32_t queue_capacity,
+                                         uint8_t *count_byte) {
+    if (queue == 0 || count_byte == 0 || queue_capacity <= 0 ||
+        *count_byte >= queue_capacity) {
+        return -1;
+    }
+    queue[*count_byte] = car_index;
+    *count_byte = (uint8_t)(*count_byte + 1u);
+    return 1;
+}
+
+int32_t gpm2_race_car_index_queue_remove(int32_t remove_index,
+                                         uint8_t *queue,
+                                         int32_t queue_capacity,
+                                         uint8_t *count_byte) {
+    int32_t scan;
+    int32_t kept;
+    if (queue == 0 || count_byte == 0 || queue_capacity <= 0) {
+        return -1;
+    }
+    if (*count_byte == 0) {
+        return 0;
+    }
+    if (*count_byte > queue_capacity) {
+        return -1;
+    }
+    kept = 0;
+    for (scan = 0; scan < *count_byte; scan++) {
+        if (scan != remove_index) {
+            queue[kept] = queue[scan];
+            kept++;
+        }
+    }
+    *count_byte = (uint8_t)(*count_byte - 1u);
+    return 1;
+}
+
+int32_t gpm2_race_car_index_queue_process_first(const gpm2_race_queue_first_process_in_t *in,
+                                                gpm2_race_queue_first_process_out_t *out) {
+    const uint8_t *car;
+    int32_t car_index;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->count_byte == 0) {
+        return -1;
+    }
+    out->count_result = gpm2_race_car_index_queue_count(in->count_byte);
+    if (out->count_result < 1) {
+        out->helper_5166c0_calls = 1;
+        return 1;
+    }
+    if (in->queue == 0 || in->cars == 0 || in->queue_capacity <= 0 ||
+        out->count_result > in->queue_capacity || in->car_count <= 0) {
+        return -1;
+    }
+    car_index = in->queue[0];
+    if (car_index >= in->car_count) {
+        return -1;
+    }
+    out->processed_car_index = car_index;
+    car = in->cars + (uint32_t)car_index * GPM2_RACE_CAR_RECORD_SIZE;
+    out->helper_5131c0_calls = 1;
+    out->helper_5131c0_args[0] = race_record_read_s16(car, 0x24);
+    out->helper_5131c0_args[1] = car[0x26];
+    out->helper_5131c0_args[2] = 1;
+    out->remove_calls = 1;
+    out->remove_result = gpm2_race_car_index_queue_remove(0, in->queue,
+                                                          in->queue_capacity,
+                                                          in->count_byte);
+    if (out->remove_result == -1) {
+        return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_car_index_queue_count(const uint8_t *count_byte) {
+    if (count_byte == 0) {
+        return -1;
+    }
+    return *count_byte;
+}
+
+int32_t gpm2_race_frame_focus_ordered_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                           int32_t car_count,
+                                           uint8_t session_kind,
+                                           const gpm2_race_frame_tick_in_t *frame_in,
+                                           const gpm2_race_frame_focus_in_t *focus_in,
+                                           gpm2_rng_t *rng,
+                                           gpm2_race_frame_focus_out_t *out) {
+    int32_t erase_result;
+    int32_t frame_result;
+    int32_t redraw_result;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (cars == 0 || frame_in == 0 || focus_in == 0 || rng == 0 || out == 0 ||
+        focus_in->marker == 0 || focus_in->window_in == 0) {
+        return -1;
+    }
+    if (focus_in->focus_car_index < 0 || focus_in->focus_car_index >= car_count ||
+        focus_in->focus_car_index >= GPM2_RACE_CAR_COUNT) {
+        return -1;
+    }
+
+    out->erase_calls = 1;
+    erase_result = gpm2_race_focus_marker_window_update(cars[focus_in->focus_car_index], 1,
+                                                        focus_in->marker,
+                                                        focus_in->window_in,
+                                                        &out->erase);
+    if (erase_result < 0) {
+        return -1;
+    }
+    out->erase_result = erase_result;
+
+    frame_result = gpm2_race_frame_tick(cars, car_count, session_kind,
+                                        frame_in, rng, &out->frame);
+    if (frame_result < 0) {
+        return -1;
+    }
+    out->frame_result = frame_result;
+
+    if (focus_in->session_tail != 0) {
+        out->session_tail_calls = 1;
+        if (gpm2_race_session_minute_weather_tail(focus_in->session_tail, rng,
+                                                  &out->session_tail) != 1) {
+            return -1;
+        }
+    }
+
+    out->helper_4816f0_calls = 1;
+    out->helper_4816f0_result = focus_in->helper_4816f0_result;
+    if (focus_in->car_index_queue_count_byte != 0) {
+        out->helper_4816f0_result =
+            gpm2_race_car_index_queue_count(focus_in->car_index_queue_count_byte);
+        if (out->helper_4816f0_result < 0) {
+            return -1;
+        }
+    }
+    if (out->helper_4816f0_result < 1) {
+        out->helper_528050_calls = 1;
+        out->helper_528050_result = focus_in->helper_528050_result;
+        if (focus_in->event_queue_count != 0) {
+            out->helper_528050_result =
+                gpm2_race_event_queue_count(focus_in->event_queue_count);
+        }
+        if (out->helper_528050_result < 1) {
+            out->helper_517190_calls = 1;
+            if (focus_in->zero_event_handler != 0) {
+                out->helper_517190_result =
+                    gpm2_race_zero_event_queue_handler(focus_in->zero_event_handler,
+                                                       &out->zero_event_handler);
+                if (out->helper_517190_result < 0) {
+                    return -1;
+                }
+            }
+        } else {
+            out->helper_5272f0_calls = 1;
+            if (focus_in->event_queue_sync != 0) {
+                out->helper_5272f0_result =
+                    gpm2_race_event_queue_sync(focus_in->event_queue_sync,
+                                               &out->event_queue_sync);
+                if (out->helper_5272f0_result < 0) {
+                    return -1;
+                }
+            }
+        }
+        if (focus_in->window_in->freeze_word == 0) {
+            if (focus_in->field_67d9d6 == 0) {
+                out->helper_494020_calls = 1;
+                if (focus_in->screen_update != 0) {
+                    int32_t update_result = gpm2_race_screen_update(focus_in->screen_update,
+                                                                    &out->helper_494020);
+                    if (update_result == -1) {
+                        return -1;
+                    }
+                    out->helper_494020_result = update_result;
+                }
+            }
+        } else {
+            int32_t lookup_result;
+            out->record_lookup_calls = 1;
+            lookup_result = gpm2_ui_record_index_from_id(1u,
+                                                         focus_in->window_in->ui_records,
+                                                         focus_in->window_in->ui_record_count);
+            if (lookup_result == -2) {
+                return -1;
+            }
+            out->record_lookup_result = lookup_result;
+            out->record_group_calls = 1;
+            out->record_group_index = lookup_result;
+            if (focus_in->ui_cycle != 0) {
+                int32_t group_result = gpm2_ui_record_window_cycle_forward(
+                    lookup_result, focus_in->window_in->ui_records,
+                    focus_in->window_in->ui_record_count,
+                    focus_in->ui_cycle->state,
+                    focus_in->ui_cycle->window_visible,
+                    focus_in->ui_cycle->client_input,
+                    &out->record_group_activation_result,
+                    &out->record_group_draw_calls,
+                    &out->record_group_client_events,
+                    &out->record_group_close_calls);
+                if (group_result == -1) {
+                    return -1;
+                }
+                out->record_group_result = group_result;
+            }
+            out->redraw_calls = 1;
+            redraw_result = gpm2_race_focus_marker_window_update(cars[focus_in->focus_car_index], 0,
+                                                                 focus_in->marker,
+                                                                 focus_in->window_in,
+                                                                 &out->redraw);
+            if (redraw_result < 0) {
+                return -1;
+            }
+            out->redraw_result = redraw_result;
+        }
+    } else if (focus_in->positive_branch != 0) {
+        int32_t positive_result;
+        out->positive_branch_calls = 1;
+        positive_result = gpm2_race_positive_queue_branch(
+            (const gpm2_race_positive_queue_branch_in_t *)focus_in->positive_branch,
+            (gpm2_race_positive_queue_branch_out_t *)focus_in->positive_branch_out);
+        out->positive_branch_result = positive_result;
+        if (positive_result < 0) {
+            return -1;
+        }
+    }
+    return 1;
+}
+
+int32_t gpm2_race_action_forward(int32_t arg1,
+                                 int32_t arg2,
+                                 int32_t arg3,
+                                 int32_t arg4,
+                                 int32_t arg5,
+                                 const gpm2_race_action_forward_in_t *in,
+                                 gpm2_race_action_forward_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+    if (in->network_mode == 0 ||
+        (in->freeze_word == 0 && in->session_kind != 5u) ||
+        (in->network_flags & 8u) != 0u) {
+        return 0;
+    }
+    gpm2_race_action_message_in_t message_in;
+    out->inner_calls = 1;
+    out->args[0] = arg1;
+    out->args[1] = arg2;
+    out->args[2] = arg3;
+    out->args[3] = arg4;
+    out->args[4] = arg5;
+    memset(&message_in, 0, sizeof(message_in));
+    message_in.car_records = in->car_records;
+    message_in.car_count = in->car_count;
+    message_in.action107_table = in->action107_table;
+    message_in.action107_entry_count = in->action107_entry_count;
+    message_in.network_value = in->network_value;
+    if (gpm2_race_action_message(arg1, arg2, arg3, arg4, arg5,
+                                 &message_in, &out->message) != 1) {
+        return -1;
+    }
+    return 1;
+}
+
+static void gpm2_race_action_message_emit(gpm2_race_action_message_out_t *out,
+                                          int32_t lead,
+                                          int32_t message_id,
+                                          int32_t payload_size) {
+    gpm2_race_action_message_send_t *send = &out->sends[out->send_calls];
+    send->first_arg = lead;
+    send->second_arg = 0;
+    send->message_id = message_id;
+    send->fourth_arg = 0;
+    send->payload_pointer_passed = 1;
+    send->payload_size = payload_size;
+    out->send_calls++;
+}
+
+static int32_t gpm2_race_action_message_byte(const uint8_t *bytes,
+                                             int32_t total_bytes,
+                                             int32_t offset,
+                                             uint8_t *value) {
+    if (offset < 0 || offset >= total_bytes) {
+        return -1;
+    }
+    *value = bytes[offset];
+    return 1;
+}
+
+int32_t gpm2_race_action_message(int32_t arg1,
+                                 int32_t arg2,
+                                 int32_t arg3,
+                                 int32_t arg4,
+                                 int32_t arg5,
+                                 const gpm2_race_action_message_in_t *in,
+                                 gpm2_race_action_message_out_t *out) {
+    int32_t lead;
+    int32_t payload_size;
+    int32_t payload[6];
+    const uint8_t *car;
+    int32_t car_offset;
+    int32_t total_bytes;
+    int32_t uses_car;
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    memset(payload, 0, sizeof(payload));
+    lead = arg1 != 0 ? 0x89 : 0x33;
+    payload_size = 0x10;
+    payload[0] = arg2;
+    payload[1] = arg3;
+    payload[2] = arg4;
+    payload[3] = arg5;
+    uses_car = arg3 == 4 || arg3 == 11 || arg3 == 105 || arg3 == 106 || arg3 == 107;
+    total_bytes = in->car_count > 0 ? in->car_count * GPM2_RACE_CAR_RECORD_SIZE : 0;
+    car_offset = 0;
+    car = in->car_records;
+    if (uses_car) {
+        if (in->car_records == 0 || in->car_count <= 0 ||
+            arg2 < 0 || arg2 >= in->car_count) {
+            return -1;
+        }
+        car_offset = arg2 * GPM2_RACE_CAR_RECORD_SIZE;
+        car = in->car_records + car_offset;
+    }
+    if (arg3 == 4) {
+        payload[2] = car[0x16];
+        payload[3] = race_record_read_s16(car, 0x6e);
+        payload[4] = race_record_read_s16(car, 0x70);
+        payload[5] = race_record_read_s16(car, 0x72);
+        payload_size = 0x18;
+    } else if (arg3 == 11) {
+        payload[2] = car[0x5e];
+        payload[3] = car[0x5f];
+        payload[4] = car[0x60];
+        payload[5] = car[0x61];
+        payload_size = 0x18;
+    } else if (arg3 == 105) {
+        uint8_t triple_index;
+        uint8_t value;
+        payload[2] = (int8_t)car[0x7e];
+        payload[3] = car[0x21];
+        triple_index = car[0x511];
+        if (gpm2_race_action_message_byte(in->car_records, total_bytes,
+                                          car_offset + 0x519 + (int32_t)triple_index * 3,
+                                          &value) != 1) {
+            return -1;
+        }
+        payload[4] = (int8_t)value;
+        payload_size = 0x14;
+    } else if (arg3 == 106) {
+        int32_t dynamic_index;
+        uint8_t value;
+        dynamic_index = race_record_read_s16(car, 0x80);
+        payload[2] = dynamic_index;
+        if (gpm2_race_action_message_byte(in->car_records, total_bytes,
+                                          car_offset + dynamic_index + 0x19a,
+                                          &value) != 1) {
+            return -1;
+        }
+        payload[3] = value;
+        if (gpm2_race_action_message_byte(in->car_records, total_bytes,
+                                          car_offset + dynamic_index + 0x82,
+                                          &value) != 1) {
+            return -1;
+        }
+        payload[4] = value;
+        payload[5] = race_record_read_s16(car, 4);
+        payload_size = 0x18;
+    } else if (arg3 == 107) {
+        const uint8_t *entry;
+        if (in->action107_table == 0 || arg2 < 0 || arg2 >= in->action107_entry_count) {
+            return -1;
+        }
+        entry = in->action107_table + arg2 * 14;
+        payload[2] = race_record_read_s16(car, 0x0c);
+        payload[3] = race_record_read_s16(entry, 0);
+        payload[4] = race_record_read_s16(entry, 2);
+        payload[5] = race_record_read_s16(entry, 4);
+        payload_size = 0x18;
+    } else if (arg3 == 12 || arg3 == 14) {
+        memcpy(&payload[3], &in->network_value, sizeof(in->network_value));
+    }
+    out->payload_size = payload_size;
+    memcpy(out->payload, payload, sizeof(out->payload));
+    if (arg3 >= 200) {
+        gpm2_race_action_message_emit(out, lead, 0xfe, payload_size);
+    }
+    if (arg3 >= 100 && in->network_value == 0) {
+        gpm2_race_action_message_emit(out, lead, 0xfd, payload_size);
+    }
+    if (arg3 < 100) {
+        gpm2_race_action_message_emit(out, lead, 0xfc, payload_size);
+    }
+    return 1;
+}
+
+int32_t gpm2_race_key_one_icon_cycle(uint8_t *cycle_index,
+                                     uint32_t *control_flag,
+                                     const gpm2_race_key_one_icon_cycle_in_t *in,
+                                     gpm2_race_key_one_icon_cycle_out_t *out) {
+    int32_t offset;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (cycle_index == 0 || control_flag == 0 || in == 0 || out == 0) {
+        return -1;
+    }
+    *control_flag = 1;
+    out->window_lookup_calls = 1;
+    if (*cycle_index == 0) {
+        offset = 0;
+    } else if (*cycle_index == 1) {
+        offset = 1;
+    } else if (*cycle_index == 2) {
+        offset = 2;
+    } else {
+        offset = 3;
+    }
+    out->icon_calls = 1;
+    out->icon_code = (in->window_state_result != 0 ? 0x2b : 0x27) + offset;
+    out->icon_second_arg = 0;
+    *cycle_index = (uint8_t)(*cycle_index + 1u);
+    if (*cycle_index >= 4u) {
+        *cycle_index = 0;
+    }
+    out->next_cycle_index = *cycle_index;
+    return 1;
+}
+
+static int32_t race_control_strip_read_s32(const uint8_t *record, int32_t offset) {
+    int32_t value;
+    memcpy(&value, record + offset, sizeof(value));
+    return value;
+}
+
+static const uint8_t *race_control_strip_record(
+    const gpm2_race_control_strip_redraw_in_t *in,
+    int32_t index) {
+    if (in->control_records == 0 || index < 0 || index >= in->control_record_count) {
+        return 0;
+    }
+    return in->control_records + index * GPM2_RACE_CONTROL_RECORD_STRIDE;
+}
+
+int32_t gpm2_race_control_strip_redraw(int32_t ignored,
+                                       int32_t repaint,
+                                       uint32_t *deferred_flag,
+                                       const gpm2_race_control_strip_redraw_in_t *in,
+                                       gpm2_race_control_strip_redraw_out_t *out) {
+    static const int32_t control_ids[GPM2_RACE_CONTROL_STRIP_COUNT] = {
+        0x0b, 0x0a, 0x0c, 0x1b, 0x10, 0x1d
+    };
+    static const int32_t base_cells[5] = { 0x0d, 0x0b, 0x0f, 0x2f, 0x11 };
+    static const int32_t activation_ids[4] = { 3, 5, 6, 1 };
+    int32_t slot;
+
+    (void)ignored;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (deferred_flag == 0 || in == 0 || out == 0) {
+        return -1;
+    }
+    if (in->freeze_word == 0) {
+        return 0;
+    }
+    if (in->busy_dword != 0) {
+        *deferred_flag = 1;
+        out->deferred_writes = 1;
+        return 0;
+    }
+
+    for (slot = 0; slot < GPM2_RACE_CONTROL_STRIP_COUNT; slot++) {
+        out->lookup_ids[slot] = control_ids[slot];
+    }
+    out->lookup_calls = GPM2_RACE_CONTROL_STRIP_COUNT;
+
+    for (slot = 0; slot < 5; slot++) {
+        int32_t index = in->lookup_results[slot];
+        const uint8_t *record;
+        int32_t cell;
+        gpm2_race_control_strip_draw_t *draw;
+        if (index == -1) {
+            continue;
+        }
+        record = race_control_strip_record(in, index);
+        if (record == 0) {
+            return -1;
+        }
+        if ((record[0x38] & 1u) != 0u) {
+            continue;
+        }
+        cell = base_cells[slot];
+        if (slot < 4) {
+            if (out->activation_calls < 4) {
+                out->activation_ids[out->activation_calls] = activation_ids[slot];
+            }
+            out->activation_calls++;
+            if (in->activation_results[slot] != 0) {
+                cell--;
+            }
+        } else if ((in->network_flags & 0x10u) != 0u) {
+            cell--;
+        }
+        draw = &out->draws[out->draw_calls];
+        memset(draw, 0, sizeof(*draw));
+        draw->control_id = control_ids[slot];
+        draw->record_index = index;
+        draw->cell_index = cell;
+        draw->x = race_control_strip_read_s32(record, 0);
+        draw->y = race_control_strip_read_s32(record, 4);
+        draw->width = 0x1e;
+        draw->height = 0x1c;
+        draw->sprite_base = 0x651b80u;
+        draw->repaint = repaint != 0;
+        out->draw_calls++;
+        if (repaint != 0) {
+            out->repaint_calls++;
+        }
+    }
+
+    if (in->network_mode != 0 && in->network_secondary != 0) {
+        out->final_network_suppressed = 1;
+        return 1;
+    }
+    slot = 5;
+    if (in->lookup_results[slot] != -1) {
+        const uint8_t *record = race_control_strip_record(in, in->lookup_results[slot]);
+        gpm2_race_control_strip_draw_t *draw;
+        if (record == 0) {
+            return -1;
+        }
+        draw = &out->draws[out->draw_calls];
+        memset(draw, 0, sizeof(*draw));
+        draw->control_id = control_ids[slot];
+        draw->record_index = in->lookup_results[slot];
+        draw->cell_index = (in->network_flags & 0x100u) != 0u ? 0x25 : 0x24;
+        draw->x = race_control_strip_read_s32(record, 0);
+        draw->y = race_control_strip_read_s32(record, 4);
+        draw->width = 0x1e;
+        draw->height = 0x1c;
+        draw->sprite_base = 0x651b80u;
+        draw->repaint = repaint != 0;
+        out->draw_calls++;
+        if (repaint != 0) {
+            out->repaint_calls++;
+        }
+    }
+    return 1;
+}
+
+
+int32_t gpm2_race_frame_timer_stop(const gpm2_race_frame_timer_stop_in_t *in,
+                                   gpm2_race_frame_timer_stop_out_t *out) {
+    int32_t strip_result;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        out->field638cf4_write = -1;
+    }
+    if (in == 0 || out == 0 || in->flags_66e508 == 0 ||
+        in->field_66d3b8 == 0 || in->field_638cf4 == 0) {
+        return -1;
+    }
+    if (in->redraw_callback_695f00 == 0x481250u &&
+        (in->strip_in == 0 || in->strip_deferred_flag == 0)) {
+        return -1;
+    }
+
+    *in->field_66d3b8 = 0;
+    out->field66d3b8_writes = 1;
+    if (*in->field_638cf4 == 0) {
+        uint32_t latched = (*in->flags_66e508 & 0x100u) != 0u ? 1u : 0u;
+        *in->field_638cf4 = latched;
+        out->field638cf4_write = (int32_t)latched;
+    }
+    *in->flags_66e508 = (uint16_t)(*in->flags_66e508 & 0xfeffu);
+    out->timer_stop_calls = 1;
+
+    if (in->redraw_callback_695f00 == 0x481250u) {
+        out->control_strip_calls = 1;
+        out->control_strip_first_arg = 0;
+        out->control_strip_repaint_arg = 1;
+        strip_result = gpm2_race_control_strip_redraw(0, 1,
+                                                      in->strip_deferred_flag,
+                                                      in->strip_in,
+                                                      &out->control_strip);
+        out->control_strip_result = strip_result;
+        if (strip_result < 0) {
+            return -1;
+        }
+    }
+    return 1;
+}
+
+
+static void race_control_table_write_u32(uint8_t *record, int32_t offset, uint32_t value) {
+    record[offset] = (uint8_t)(value & 0xffu);
+    record[offset + 1] = (uint8_t)((value >> 8) & 0xffu);
+    record[offset + 2] = (uint8_t)((value >> 16) & 0xffu);
+    record[offset + 3] = (uint8_t)((value >> 24) & 0xffu);
+}
+
+int32_t gpm2_media_playback_stop(const gpm2_media_stop_in_t *in,
+                                 gpm2_media_stop_out_t *out) {
+    uint16_t device;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->device_id_7191f4 == 0 || in->field_61b23c == 0) {
+        return -1;
+    }
+    device = *in->device_id_7191f4;
+    if (device != 0) {
+        out->mci_calls = 1;
+        out->mci_args[0] = device;
+        out->mci_args[1] = 0x808;
+        out->mci_args[2] = 2;
+        out->mci_args[3] = 0;
+    }
+    *in->field_61b23c = 0;
+    out->field61b23c_writes = 1;
+    return 1;
+}
+
+int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,
+                                gpm2_media_close_out_t *out) {
+    gpm2_media_stop_in_t stop_in;
+    uint16_t device;
+    int32_t result;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->device_id_7191f4 == 0 || in->field_61b23c == 0) {
+        return -1;
+    }
+    stop_in.device_id_7191f4 = in->device_id_7191f4;
+    stop_in.field_61b23c = in->field_61b23c;
+    result = gpm2_media_playback_stop(&stop_in, &out->stop);
+    out->stop_calls = 1;
+    if (result < 0) {
+        return -1;
+    }
+    device = *in->device_id_7191f4;
+    if (device != 0) {
+        out->close_mci_calls = 1;
+        out->close_mci_args[0] = device;
+        out->close_mci_args[1] = 0x804;
+        out->close_mci_args[2] = 2;
+        out->close_mci_args[3] = 0;
+        *in->device_id_7191f4 = 0;
+        out->device_id_writes = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_mode_refresh(const gpm2_race_mode_refresh_in_t *in,gpm2_race_mode_refresh_out_t *out){
+ int32_t i;if(!in||!out||!in->enabled_71b320)return -1;memset(out,0,sizeof(*out));if(*in->enabled_71b320){for(i=1;i<7;i++){if(out->loop_calls<6)out->loop_args[out->loop_calls]=i;out->loop_calls++;}}
+ out->final_calls=1;out->final_arg=in->value_71b324;return 1;
+}
+
+int32_t gpm2_race_mode1_forward(int32_t value,const gpm2_race_mode1_forward_in_t *in,gpm2_race_mode1_forward_out_t *out){
+ if(!in||!out)return -1;memset(out,0,sizeof(*out));out->helper52c510_calls=1;out->helper52c510_args[0]=1;out->helper52c510_args[1]=value;return 1;
+}
+
+int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_race_command_cleanup_out_t *out){
+ if(!in||!out||!in->busy_71be94||!in->gate_57b2ee||!in->command_6510d0||!in->dword_5caf60)return -1;memset(out,0,sizeof(*out));
+ if(*in->busy_71be94!=0)return 0;out->entered=1;*in->busy_71be94=1;
+ if(*in->gate_57b2ee!=0)out->delay_calls=1;
+ *in->busy_71be94=0;
+ out->prep_calls[0]=1;out->prep_calls[1]=1;out->prep_calls[2]=1;out->prep_calls[3]=1;out->prep_calls[4]=1;
+ if(*in->command_6510d0==0x14){out->command14_calls[0]=1;out->command14_calls[1]=1;}
+ else if(*in->command_6510d0>=1&&*in->command_6510d0<=10){
+  out->command_range_calls[0]=1;out->command_range_calls[1]=1;out->command_range_calls[2]=1;out->command_range_calls[3]=1;out->command_range_calls[4]=1;*in->dword_5caf60=0;out->dword_writes=1;out->command_range_calls[5]=1;out->command_range_calls[6]=1;
+ }
+ out->tail_calls[0]=1;out->tail_calls[1]=1;out->tail_calls[2]=1;return 1;
+}
+
+int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_handler_in_t *in,
+                                           gpm2_race_zero_event_queue_handler_out_t *out) {
+    static const int32_t create_args[2][5] = {
+        {0x71bfc8, 1, 0x517fd0, 1, 0},
+        {0x71bfc8, 1, 0x518200, 1, 0}
+    };
+    int32_t count;
+    uint32_t record_callback;
+    uint32_t control_index;
+    uint32_t entry_capacity;
+    uint8_t command_code;
+    int32_t result;
+
+    if (out != 0) {
+        int32_t i;
+        int32_t j;
+        memset(out, 0, sizeof(*out));
+        out->busy_enter_result = -1;
+        out->timer_stop_result = -1;
+        out->group_update_result = -1;
+        out->capture_result = -1;
+        out->helper406770_arg = -1;
+        out->helper40faa0_arg = -1;
+        out->helper517340_result = -1;
+        for (i = 0; i < 6; i++) {
+            out->helper405b30_args[i] = -1;
+        }
+        for (i = 0; i < 2; i++) {
+            out->control_type_write_indexes[i] = -1;
+            for (j = 0; j < 5; j++) {
+                out->helper406630_args[i][j] = -1;
+            }
+        }
+        out->helper411d80_args[0] = -1;
+        out->helper411d80_args[1] = -1;
+    }
+    if (in == 0 || out == 0 || in->flags_66e508 == 0) {
+        return -1;
+    }
+    if ((*in->flags_66e508 & 8u) != 0u) {
+        return 0;
+    }
+    if (in->command_queue_count == 0) {
+        return -1;
+    }
+    count = gpm2_race_command_queue_count(in->command_queue_count);
+    out->command_count_calls = 1;
+    out->command_count = count;
+    if (count == 0 || in->freeze_word_66d40a == 0) {
+        return 0;
+    }
+    if (in->ui_records == 0 || in->ui_record_count < 1 || in->ui_state == 0) {
+        return -1;
+    }
+    record_callback = race_event_queue_read_u32(in->ui_records, 0x20);
+    if (in->ui_state->field_695f00 == record_callback ||
+        in->ui_state->screen_callback == record_callback) {
+        return 0;
+    }
+
+    if (in->busy_651108 == 0 || in->deferred_66d1a8 == 0 ||
+        in->timer_stop == 0 || in->field_54df40 == 0 ||
+        in->command_queue == 0 || in->command_queue_capacity < 1 ||
+        in->command_code_6510d0 == 0 || in->field_647488 == 0 ||
+        in->field_71508c == 0 || in->field_61b250 == 0 ||
+        in->field_61b258 == 0) {
+        return -1;
+    }
+    entry_capacity = GPM2_UI_CONTROL_TABLE_BYTES / 64u;
+    if (in->ui_state->control_count == 0u || in->ui_state->control_count > entry_capacity ||
+        in->control_count_after_first_create == 0u ||
+        in->control_count_after_first_create > entry_capacity) {
+        return -1;
+    }
+
+    out->main_entered = 1;
+    result = gpm2_race_control_strip_busy_enter(in->busy_651108, in->deferred_66d1a8);
+    out->busy_enter_calls = 1;
+    out->busy_enter_result = result;
+    if (result < 0) {
+        return -1;
+    }
+    out->helper520e70_calls = 1;
+    if (in->command_queue_broadcast != 0) {
+        result = gpm2_race_command_queue_broadcast(in->command_queue_broadcast,
+                                                   &out->command_queue_broadcast);
+        out->command_queue_broadcast_result = result;
+        if (result < 0) {
+            return -1;
+        }
+    }
+    result = gpm2_race_frame_timer_stop(in->timer_stop, &out->timer_stop);
+    out->timer_stop_calls = 1;
+    out->timer_stop_result = result;
+    if (result < 0) {
+        return -1;
+    }
+
+    *in->field_54df40 = 0;
+    out->field54df40_writes = 1;
+    result = gpm2_ui_record_group_update(in->ui_records, in->ui_record_count,
+                                         in->ui_state, out->group_hidden_window_handles);
+    out->group_update_calls = 1;
+    out->group_update_result = result;
+    if (result < 0) {
+        return -1;
+    }
+    command_code = in->command_queue[0];
+    *in->command_code_6510d0 = command_code;
+    out->command_code = command_code;
+    out->command_code_writes = 1;
+    *in->field_647488 = 0;
+    out->field647488_writes = 1;
+
+    out->helper405b30_calls = 1;
+    out->helper405b30_args[0] = 0x71bfc8;
+    out->helper405b30_args[1] = 0;
+    out->helper405b30_args[2] = 0;
+    out->helper405b30_args[3] = 1;
+    out->helper405b30_args[4] = 0x517fd0;
+    out->helper405b30_args[5] = 0x518200;
+    *in->field_71508c |= 0x20u;
+    out->field71508c_or_writes = 1;
+
+    control_index = in->ui_state->control_count - 1u;
+    race_control_table_write_u32(in->ui_state->control_records,
+                                 (int32_t)(control_index * 64u + 0x38u), 0x400du);
+    out->control_type_write_indexes[0] = (int32_t)(control_index * 16u + 14u);
+    out->control_type_write_values[0] = 0x400du;
+    memcpy(out->helper406630_args[0], create_args[0], sizeof(create_args[0]));
+    if (in->control_create_first != 0) {
+        result = gpm2_ui_control_create_wrapper(0x71bfc8, 1, 0x517fd0, 1, 0,
+                                                in->control_create_first,
+                                                &out->control_create[0]);
+        out->control_create_results[0] = result;
+        if (result < 0) {
+            return -1;
+        }
+    }
+
+    control_index = in->control_count_after_first_create - 1u;
+    race_control_table_write_u32(in->ui_state->control_records,
+                                 (int32_t)(control_index * 64u + 0x38u), 0x4020u);
+    out->control_type_write_indexes[1] = (int32_t)(control_index * 16u + 14u);
+    out->control_type_write_values[1] = 0x4020u;
+    memcpy(out->helper406630_args[1], create_args[1], sizeof(create_args[1]));
+    if (in->control_create_second != 0) {
+        result = gpm2_ui_control_create_wrapper(0x71bfc8, 1, 0x518200, 1, 0,
+                                                in->control_create_second,
+                                                &out->control_create[1]);
+        out->control_create_results[1] = result;
+        if (result < 0) {
+            return -1;
+        }
+    }
+    out->helper406630_calls = 2;
+
+    result = gpm2_ui_record_capture(0, in->capture_value_6e932c,
+                                    in->ui_records, in->ui_record_count,
+                                    in->ui_state);
+    out->capture_calls = 1;
+    out->capture_result = result;
+    if (result < 0) {
+        return -1;
+    }
+    out->helper406770_calls = 1;
+    out->helper406770_arg = 0;
+    if (in->control_redraw_update != 0) {
+        result = gpm2_ui_control_redraw_update(0, in->control_redraw_update,
+                                               &out->control_redraw_update);
+        out->control_redraw_update_result = result;
+        if (result < 0) {
+            return -1;
+        }
+    }
+
+    if (command_code != 0x14u) {
+        out->command_body_entered = 1;
+        out->helper4b38b0_calls = 1;
+        if (in->media_close != 0) {
+            result = gpm2_media_device_close(in->media_close, &out->media_close);
+            out->media_close_result = result;
+            if (result < 0) {
+                return -1;
+            }
+        }
+        *in->field_61b250 = 0;
+        *in->field_61b258 = 0;
+        out->field61b250_writes = 1;
+        out->field61b258_writes = 1;
+        out->helper40faa0_calls = 1;
+        out->helper40faa0_arg = 1;
+        result = gpm2_ui_715a28_update(1, &out->ui_715a28_update);
+        out->ui_715a28_update_result = result;
+        if (result < 0) {
+            return -1;
+        }
+        out->helper411d80_calls = 1;
+        out->helper411d80_args[0] = 0x71bfcc;
+        out->helper411d80_args[1] = 0x20;
+        if (in->window_region_update != 0) {
+            result = gpm2_ui_window_region_update(0x71bfcc, 0x20,
+                                                  in->window_region_update,
+                                                  &out->window_region_update);
+            out->window_region_update_result = result;
+            if (result < 0) {
+                return -1;
+            }
+        }
+        out->helper517340_calls = 1;
+        out->helper517340_result = in->helper517340_result;
+        if (in->helper517340_result == 0) {
+            out->helper518200_calls = 1;
+            if (in->command_cleanup != 0) {
+                out->command_cleanup_result = gpm2_race_command_cleanup(in->command_cleanup,
+                                                                         &out->command_cleanup);
+                if (out->command_cleanup_result < 0) return -1;
+            }
+        }
+    }
+    return 1;
+}
+
+int32_t gpm2_race_player_message_notice(int32_t value,
+                                        const gpm2_race_player_message_notice_in_t *in,
+                                        gpm2_race_player_message_notice_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+    if (in->network_mode == 0) {
+        return 0;
+    }
+    out->send_calls = 1;
+    out->lead = 0x1d;
+    out->arg2 = 0;
+    out->message_id = 0xfb;
+    out->arg4 = 0;
+    out->payload_size = 8;
+    out->payload[0] = 5;
+    out->payload[1] = value;
+    return 1;
+}
+
+
+int32_t gpm2_race_player_slot_flag(int32_t player_index,
+                                   int32_t slot_index,
+                                   const gpm2_race_player_slot_flag_in_t *in,
+                                   gpm2_race_player_slot_flag_out_t *out) {
+    int32_t mapped;
+    int32_t car_index;
+    int16_t state;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        out->network_byte_result = -1;
+        out->checked_car_index = -1;
+        out->checked_car_state = -1;
+    }
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+    out->dead_index = player_index * 3 + slot_index;
+    out->helper_50bb50_calls = 1;
+    out->helper_50bb50_args[0] = player_index;
+    out->helper_50bb50_args[1] = slot_index;
+    mapped = in->helper_50bb50_result;
+
+    if (in->network_mode != 0 && in->network_secondary != 0) {
+        if (slot_index < 0 || in->network_slot_bytes == 0 ||
+            slot_index >= in->network_slot_byte_count) {
+            return -1;
+        }
+        out->network_byte_result = in->network_slot_bytes[slot_index];
+        return out->network_byte_result;
+    }
+    if (in->field_67db2b == 0 && in->session_kind == 5) {
+        return 1;
+    }
+    if (in->session_kind < 5 && mapped != slot_index) {
+        car_index = player_index * 3 + mapped;
+        if (car_index < 0 || in->cars == 0 || car_index >= in->car_count) {
+            return -1;
+        }
+        state = race_record_read_s16(in->cars + (size_t)car_index * GPM2_RACE_CAR_RECORD_SIZE, 6);
+        out->checked_car_index = car_index;
+        out->checked_car_state = state;
+        if (state == 0x8d) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+
+int32_t gpm2_race_player_message(int32_t player_index,
+                                 int32_t arg2,
+                                 int32_t arg3,
+                                 const gpm2_race_player_message_in_t *in,
+                                 gpm2_race_player_message_out_t *out) {
+    int32_t slot;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+
+    out->payload[0] = 2;
+    out->payload[1] = in->field_67db2b;
+    out->payload[2] = in->session_kind;
+    out->payload[6] = arg2;
+    out->payload[7] = arg3;
+    out->payload[8] = in->flags_66e508;
+    out->payload[9] = (int32_t)in->field_718758_initial;
+
+    if (in->network_mode != 0) {
+        out->helper_531520_calls = 1;
+        out->helper_531520_arg = player_index;
+        for (slot = 0; slot < 3; slot++) {
+            gpm2_race_player_slot_flag_in_t nested_in;
+            gpm2_race_player_slot_flag_out_t nested_out;
+            int32_t result;
+            memset(&nested_in, 0, sizeof(nested_in));
+            nested_in.network_mode = in->network_mode;
+            nested_in.network_secondary = in->network_secondary;
+            nested_in.network_slot_bytes = in->network_slot_bytes;
+            nested_in.network_slot_byte_count = in->network_slot_byte_count;
+            nested_in.field_67db2b = in->field_67db2b;
+            nested_in.session_kind = in->session_kind;
+            nested_in.helper_50bb50_result = in->helper_50bb50_results[slot];
+            nested_in.cars = in->cars;
+            nested_in.car_count = in->car_count;
+            result = gpm2_race_player_slot_flag(player_index, slot, &nested_in, &nested_out);
+            if (result < 0) {
+                return -1;
+            }
+            out->slot_flag_slots[slot] = slot;
+            out->slot_flag_results[slot] = result;
+            out->payload[3 + slot] = result;
+            out->helper50bb50_calls += nested_out.helper_50bb50_calls;
+        }
+        out->slot_flag_calls = 3;
+        for (slot = 0; slot < 3; slot++) {
+            int32_t car_index = player_index * 3 + slot;
+            const uint8_t *car;
+            if (car_index < 0 || in->cars == 0 || car_index >= in->car_count) {
+                return -1;
+            }
+            car = in->cars + (size_t)car_index * GPM2_RACE_CAR_RECORD_SIZE;
+            out->car_states[slot] = race_record_read_s16(car, 6);
+            out->payload[10 + slot] = out->car_states[slot];
+        }
+        for (slot = 0; slot < 3; slot++) {
+            int32_t car_index = player_index * 3 + slot;
+            const uint8_t *car = in->cars + (size_t)car_index * GPM2_RACE_CAR_RECORD_SIZE;
+            out->car_bytes[slot] = car[0x21];
+            out->payload[13 + slot] = out->car_bytes[slot];
+        }
+        if (!(in->field_718758_before_send == 0 && in->field_71be78 != 0)) {
+            out->send_calls = 1;
+            out->lead = 0x1d;
+            out->arg2 = 0;
+            out->message_id = player_index;
+            out->arg4 = 0;
+            out->payload_size = 0x40;
+        }
+    }
+    return 1;
+}
+
+
+int32_t gpm2_race_positive_queue_branch(const gpm2_race_positive_queue_branch_in_t *in,
+                                        gpm2_race_positive_queue_branch_out_t *out) {
+    uint8_t seen[4] = { 0, 0, 0, 0 };
+    int32_t result;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        out->queued_car_index = -1;
+        out->player_index = -1;
+        out->seen_write_index = -1;
+    }
+    if (in == 0 || out == 0 || in->count_byte == 0) {
+        return -1;
+    }
+    out->initial_count = gpm2_race_car_index_queue_count(in->count_byte);
+    if (out->initial_count < 1) {
+        return 1;
+    }
+    if (in->freeze_word == 0 && in->field_67d9d6 == 0) {
+        return 1;
+    }
+    out->branch_entered = 1;
+    if (in->timer_stop == 0) {
+        return -1;
+    }
+    out->timer_stop_calls = 1;
+    result = gpm2_race_frame_timer_stop(in->timer_stop, &out->timer_stop);
+    out->timer_stop_result = result;
+    if (result < 0) {
+        return -1;
+    }
+
+    if (in->network_mode != 0) {
+        out->network_branch = 1;
+        out->second_count = gpm2_race_car_index_queue_count(in->count_byte);
+        if (out->second_count > 0) {
+            const uint8_t *car;
+            int32_t player;
+            int32_t car_index;
+            if (in->queue == 0 || in->queue_capacity < 1 || in->cars == 0) {
+                return -1;
+            }
+            car_index = in->queue[0];
+            player = 0;
+            if (car_index < 0 || car_index >= in->car_count || car_index >= 4) {
+                return -1;
+            }
+            car = in->cars + (size_t)car_index * GPM2_RACE_CAR_RECORD_SIZE;
+            player = race_record_read_s16(car, 0x24);
+            if (player < 0 || player >= 4) {
+                return -1;
+            }
+            out->queued_car_index = car_index;
+            out->player_index = player;
+            if (seen[player] != 0) {
+                out->duplicate_seen = 1;
+                return 1;
+            }
+            if (in->notice == 0 || in->message == 0) {
+                return -1;
+            }
+            out->notice_calls = 1;
+            result = gpm2_race_player_message_notice(player, in->notice, &out->notice);
+            out->notice_result = result;
+            if (result < 0) {
+                return -1;
+            }
+            out->message_calls = 1;
+            result = gpm2_race_player_message(player, car[0x26], 1, in->message, &out->message);
+            out->message_result = result;
+            if (result < 0) {
+                return -1;
+            }
+            seen[car_index] = 1;
+            out->seen_write_index = car_index;
+            return 1;
+        }
+    }
+
+    if (in->queue == 0 || in->cars == 0) {
+        return -1;
+    }
+    {
+        gpm2_race_queue_first_process_in_t process_in;
+        memset(&process_in, 0, sizeof(process_in));
+        process_in.queue = in->queue;
+        process_in.queue_capacity = in->queue_capacity;
+        process_in.count_byte = in->count_byte;
+        process_in.cars = in->cars;
+        process_in.car_count = in->car_count;
+        out->queue_process_calls = 1;
+        result = gpm2_race_car_index_queue_process_first(&process_in, &out->queue_process);
+        out->queue_process_result = result;
+        if (result < 0) {
+            return -1;
+        }
+    }
+    return 1;
 }

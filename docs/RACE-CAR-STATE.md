@@ -265,7 +265,7 @@ Byte `0x0066d260` counts minutes; when it reaches byte `0x0066d3d0` (a per-weeke
 2. Otherwise a second `rand()*3/0x7fff` roll is consumed; if it equals 1 weather decreases by one, wrapping values below 1 up to 4 (`DEC`/`MOV` at VAs `0x00493c93/0x00493ca9`).
 3. The second roll is consumed only when the first is not 1 â€” ordering matters for exact-stream equivalence.
 
-Weather can never leave the 1..4 band through this path. Reconstructed as `gpm2_race_weather_step`.
+Weather can never leave the 1..4 band through this path. Reconstructed as `gpm2_race_weather_step`; wave 41 now composes the surrounding minute, drift, network-message and commentary tail.
 
 ### Wreck timeout and terminal mechanical retirement (VA `0x0048d97a`..`0x0048de00`)
 
@@ -520,7 +520,7 @@ The outer lap-completion call order is byte-pinned at virtual addresses `0x00497
 
 The frame function at virtual address `0x0048b350` begins the controlled global-loop reconstruction. Before its main car update, it conditionally initializes the frame-order words at `0x0066d200`: initialization occurs when network low bit 3 is set or the session is not race mode, and is skipped only for the non-network race-mode case. The written value is the low signed byte of the loop index widened to a word.
 
-The per-car body runs the lap-clock prefix before state dispatch when the controlled integration is enabled. `gpm2_race_car_state_tick` now projects hour/minute/second/fraction `car+0x4e2..+0x4e8`, state `car+6` and lap byte `car+0x21` through `gpm2_race_lap_clock_step` and stores them back in place. On the three retirement outcomes it reproduces the common oracle tail: state `0x82`, byte-width `car+0x514 += 0x14`, the incident code in the controlled incident-byte lane, one message boundary and one optional network boundary; it then returns `GPM2_RACE_STATE_TICK_LAP_CLOCK_RETIRED` without entering the normal state dispatcher, matching the original jumps back to the next-car continuation. The qualifying insertion-table writes on the first-lap retirement path and the message/network helper bodies remain controlled boundaries.
+The per-car body runs the lap-clock prefix before state dispatch when the controlled integration is enabled. `gpm2_race_car_state_tick` now projects hour/minute/second/fraction `car+0x4e2..+0x4e8`, state `car+6` and lap byte `car+0x21` through `gpm2_race_lap_clock_step` and stores them back in place. On the three retirement outcomes it reproduces the common oracle tail: state `0x82`, byte-width `car+0x514 += 0x14`, the incident code in the controlled incident-byte lane, one message boundary and the optional gated network action forwarder described in wave 17; it then returns `GPM2_RACE_STATE_TICK_LAP_CLOCK_RETIRED` without entering the normal state dispatcher, matching the original jumps back to the next-car continuation. The qualifying insertion-table writes on the first-lap retirement path, the message helper body and the forwarded `FUN_005329d0` record/message body remain controlled boundaries.
 
 The ordered per-car scan is now represented by `gpm2_race_frame_select_car`. It reads the signed order word for the current scan slot, accepts signed car indexes 0 through 0x26, skips a visited byte exactly equal to one, marks that byte before applying the participation/state filters, skips participation byte `car+0x514 >= 8` and states `0x87`, `0x82`, `0x8d`, `0x13` and `0x8e`, and counts the unconditional per-selected-car driver helper boundary. For selected car zero it consumes exactly one random roll, scales it by 20000 through the original multiply chain, and counts the zero-roll helper boundary without reconstructing either helper body.
 
@@ -533,3 +533,519 @@ State `0x8c` now has a controlled timeout core, `gpm2_race_state8c_timeout_step`
 The first injury-severity slice is also connected. The timeout consumes the initial x300 threshold roll in all cases; when the controlled availability check passes in race mode it consumes the x7 duration roll, two duration-sum rolls and the catastrophic x100 roll in oracle order. Rolled durations are written to controlled driver-record bytes `driver*174+0x58/+0x59`, catastrophic player-team outcomes become 100/100, participation byte `car+0x514` increases by `0x14` with byte-width arithmetic, race mode keeps state `0x82`, and non-race mode uses state `0x8e`. The first replacement-driver gate is also connected for the non-severe path only (the severe branch jumps past it in the original): one x6 roll is consumed, and roll 1 with network bit 8 clear in a non-mode-4 session writes word -1 at replacement-table byte offset `(car+0x26)*144 + team*432`. When the controlled replacement counter word is exactly three, the original scans three seats in order: candidate cars are `team*3+seat`, participation byte must be above 8, allocation words below zero or at least `0xff` are ignored, and the last matching seat wins. A successful scan decrements the counter word, copies `0x90` bytes from the selected 144-byte replacement entry into the current seat entry, marks the selected entry used by writing word `-1` at entry `+0x7a`, invokes the still-controlled car-reset helper and clears fuel byte `car+0x7e`. A missing candidate writes terminal state `0x82` (or `0x8e` outside race mode) and adds `0x14` to participation byte `+0x514`. The outer reset helper `FUN_00489940` is reconstructed: it writes the nested helper result to `car+0x7f`, compares unsigned `car+0x510` plus signed `car+0x7e` against signed `car+0x7f`, and may copy `+0x7f` into `+0x7e` while clearing `+0x510`. The nested value calculation is now reduced to byte-pinned arithmetic: replacement entry byte `+0x0a` indexes the controlled lookup table corresponding to `0x00718770`, and `FUN_004568d0` computes `(adjustment_byte + 1) * lookup_value / 100` with signed division. The adjustment-byte projection is also reconstructed: signed selector word `0x0069eb24` indexes signed words at `0x0069cf0e`; that result is scaled by 148 and selects a byte at `0x006b6668`. Explosion/camera effects, injury helper call, commentary internals remain controlled, but the driver-name table selection used by that formatting path is reconstructed: negative encoded bytes select `(abs(value)-1)*20` in the special table, bytes above `0x4e` select `(0xff-value)*20`, and other bytes select `value*21` in the normal table. Network events remain unrecovered. The final substitution helper is now identified as the byte-pinned 20-slot four-word UI queue writer `FUN_0051dff0`; the replacement path writes `(2, team, 0, 0)` and wraps the count at 20. Other later UI continuation remains unrecovered; the output explicitly marks that tail as unrecovered rather than pretending the branch is complete.
 
 The function then zeroes active-count word `0x0067d830` and overtake-marker byte `0x00638a32`, scans cars in ascending index order, skips participation byte `car+0x514 >= 8` and states `0x87`, `0x82`, `0x8d`, `0x13` and `0x8e`, increments the marker byte when signed word `car+0x6c` equals 1000, increments the active count for each surviving car, and copies the active count to `0x0067d82c`. These slices are reconstructed as `gpm2_race_seed_frame_car_order` and `gpm2_race_count_active_cars` with controlled global memory passed by pointer.
+
+## Wave 16: focus-car marker UI tail
+
+Virtual addresses in this section.
+
+`FUN_004f7070` is the focus-car marker erase/redraw helper. It first rejects car states `0x87`, `0x82`, `0x8d` and `0x8e` in that order; unlike the frame scan it does not reject state `0x13`. States `0x84`, `0x86` and `0x85` select the pit geometry row indexed by signed word `car+0x578`. Both pit and track geometry rows are seven signed words (14 bytes), with x at row `+0` and y at row `+2`. Other active states use the track rows: row zero is used when `(position >> 1) + 0x0c` is greater than or equal to the signed row count or when raw signed position `car+4` is below `0x0c`; otherwise the row index is `(position & ~1) / 2`.
+
+The marker screen position is `x*267/640 + 24` and `y*147/460 + 35`, using signed truncating division. Before the draw gate, a valid old marker at dword `0x005b01f8` is erased through the controlled copy/blit boundary `FUN_0049d850` at `(old_x - 14, old_y - 14)` with size `0x1c` by `0x1c`; the old x/y dwords are `0x005b0200` and `0x005b0138`. A nonzero second argument is erase-only. A zero second argument writes colour word `0x00645ddc = 220`, emits four line-boundary calls to `FUN_00405530` in the original diagonal order, decrements the local x once after the first pair, stores that decremented x and the y coordinate back to the marker globals, and sets the valid dword. The third argument passed by the caller is never read by the oracle helper. Reconstructed as `gpm2_race_focus_marker_update`, with erase and line side effects exposed in exact argument order rather than executed.
+
+`FUN_004f6bb0` is the immediate window wrapper. It looks up window record 7 through controlled boundary `FUN_004f58c0`, activates a valid window through `FUN_004f86d0`, and reads two dwords at offsets `+0` and `+4` within the record indexed by dword `0x0071b33c` from base `0x0058abc8`. The oracle multiply chain gives a record stride of 21,850 bytes (`0x555a`). When both dwords are nonzero it invokes `FUN_004f7070(car, draw_gate, 1)`; when the draw gate is zero it then invokes `FUN_004a1450` and `FUN_004f5fd0` in that order. `FUN_004f8830` runs before leaving the valid-window branch regardless of whether the record dwords allowed drawing. The network/message tail is gated by network mode 2, zero secondary state and either the signed freeze word or race mode, but its five-argument `FUN_00532960` call is unreachable from this wrapper: the counter is a stack local reset to 4 on every entry, so the post-decrement old value is never zero. This composition is reconstructed as `gpm2_race_focus_marker_window_update`; window manager, post-draw and network-message bodies remain counted boundaries.
+
+The controlled frame-level ordering slice is now reconstructed in wave 40. Remaining boundaries are the intervening race-frame body, the positive-`FUN_004816f0` branch internals, and the internals of the window-manager and post-draw helpers. The apparent `FUN_00532960` call site in `FUN_004f6bb0` is dead because of the local-counter bug above.
+
+## Wave 17: gated five-argument action forwarder
+
+Virtual addresses in this section.
+
+`FUN_00532960` is a small gated forwarder, not itself the large record/message implementation. It first requires network-mode dword `0x0057b2ee` to be nonzero. It then requires either signed freeze word `0x0066d40a` to be nonzero or session-kind byte `0x0066dc37` to equal race mode 5. Finally it suppresses the operation when bit 3 (`0x08`) is set in network-flag word `0x0066e508`. When all gates pass it forwards all five caller arguments unchanged and in logical order to `FUN_005329d0`, then removes the 20-byte argument block after the callee returns. The callee body at virtual address `0x005329d0` is 997 bytes and remains a separate controlled boundary.
+
+The reconstruction is `gpm2_race_action_forward`. It exposes the would-be callee invocation as a counted boundary with the exact five argument values; this keeps the small oracle gate byte-equivalent without pretending that `FUN_005329d0` has been reconstructed. Oracle pins are in `test_wave17_action_forward_gate_bytes`, and native gate/order coverage is `test_wave17_action_forward_gate`.
+
+The three lap-clock retirement tails share one call shape at virtual addresses `0x0048c433`, `0x0048c770` and `0x0048c88d`. Each is behind its own outer network-mode nonzero check, reads participation byte `car+0x514` after the byte-width `+0x14` update, sign-extends current state word `car+6` (already `0x82` on these paths), and invokes the forwarder as `(1, car_index, 0x70, state, participation)`. `gpm2_race_car_state_tick` now composes that exact tail after the message boundary for all three lap-clock retirement outcomes. The outer `lap_clock_network_events` count still means that the network-mode call site was reached, while `lap_clock_action.inner_calls` records whether the forwarder's own freeze/session/network-flag gates allowed the controlled `FUN_005329d0` boundary. Oracle pins are in `test_wave17_lap_clock_action_forward_call_bytes`; native integration coverage is `test_race_state_tick_lap_clock_action_forward`.
+
+Other direct `FUN_00532960` callers and the remaining internals of larger race-frame message paths remain open integration boundaries. The focus-marker wrapper placement itself is now controlled by wave 40.
+
+## Wave 18: key-one icon cycle and control-strip redraw
+
+Virtual addresses in this section.
+
+`FUN_004810e0` is a small icon-cycle helper. It writes dword `0x0061b258 = 1` before querying controlled window-state boundary `FUN_004f5890(1)`. It reads cycle byte `0x00718784`; a zero helper result selects icon codes `0x27`, `0x28`, `0x29` or `0x2a`, while a nonzero result selects `0x2b` through `0x2e`. Cycle values 0, 1 and 2 select the first three entries and every other value selects the fourth. Exactly one controlled `FUN_004b3530(code,0)` boundary is emitted. The cycle byte is then incremented with byte-width arithmetic, read back as an unsigned byte and cleared when the widened value reaches 4. The byte-width increment means an initial value 255 wraps directly to zero. Reconstructed as `gpm2_race_key_one_icon_cycle`; oracle pins are in `test_wave18_key_one_icon_cycle_bytes` and native coverage is `test_wave18_key_one_icon_cycle`.
+
+`FUN_004823f0` redraws a six-control strip using 30 by 28 sprite cells. Its first stack argument is never read; its second argument gates repaint rectangles. The helper is inactive when signed freeze word `0x0066d40a` is zero. When freeze is active but busy dword `0x00651108` is nonzero, it writes dword `0x0066d1a8 = 1` and returns without any control lookup. Otherwise it looks up control identifiers `0x0b`, `0x0a`, `0x0c`, `0x1b`, `0x10` and `0x1d` in that order through controlled boundary `FUN_0044ff50`. Lookup results index 64-byte control records based at `0x00692f74`; x/y dwords are record `+0/+4` and the first five controls are skipped when bit 0 of record byte `+0x38` is set.
+
+The first four visible controls start at cell indexes `0x0d`, `0x0b`, `0x0f` and `0x2f`. They query controlled window-state boundary `FUN_004f5890` with identifiers 3, 5, 6 and 1 respectively, decrementing the cell when the result is nonzero. Control `0x10` instead starts at `0x11` and decrements when network flag bit `0x10` is set. Each visible control is drawn through controlled compositor boundary `FUN_004097f0` as `(cell,x,y,30,28,0x00651b80)`. When the second argument is nonzero, the same rectangle `(x,y,30,28)` is immediately repainted through controlled boundary `FUN_0044d6a0`.
+
+The final `0x1d` lookup is performed before a network suppression pair: if network-mode dword `0x0057b2ee` and secondary dword `0x0057b2e6` are both nonzero, the earlier five controls have already been processed but the final control is skipped. Otherwise a valid final index is drawn without the record byte `+0x38` test, using cell `0x25` when network flag bit `0x100` is set and cell `0x24` otherwise. Reconstructed as `gpm2_race_control_strip_redraw`; oracle pins are in `test_wave18_control_strip_redraw_bytes` and native coverage is `test_wave18_control_strip_redraw`.
+
+The lookup, window-state, icon-write, compositor and repaint helper internals remain controlled boundaries. Exact integration into the larger race-frame/key-action callers also remains open; these two reconstructions currently pin the leaf arithmetic, gates and emitted boundary order.
+
+## Wave 38: action message composer
+
+`FUN_005329d0` is now reconstructed as `gpm2_race_action_message`. It initializes payload dwords 0..3 from arguments 2..5, uses payload size 16 and selects lead value `0x33` when argument 1 is zero or `0x89` when nonzero. A subtract-four jump table handles exactly actions 4, 11, 12, 14, 105, 106 and 107; every other action keeps the initial payload.
+
+The case-specific payload evidence is:
+
+| Action | Size | Reconstructed payload behavior |
+|---:|---:|---|
+| 4 | 24 | byte `car+0x16`, signed words `+0x6e`, `+0x70`, `+0x72` |
+| 11 | 24 | unsigned bytes `car+0x5e..+0x61` |
+| 12 or 14 | 16 | payload dword 3 is replaced with network dword `0x0057b2e6` |
+| 105 | 20 | signed byte `+0x7e`, byte `+0x21`, then signed byte at `+0x519 + car[+0x511]*3` |
+| 106 | 24 | signed word `+0x80`; bytes at `+0x19a` and `+0x82` plus that signed dynamic index; signed word `+4` |
+| 107 | 24 | signed word `car+0x0c` and the first three signed words of the 14-byte entry indexed by car at `0x00638818` |
+
+Car indexing uses the established 1,542-byte (`0x606`) record stride. The dynamic byte reads are across the car-array base and can therefore cross a single record boundary in the uncontrolled original; the controlled reconstruction rejects offsets outside the supplied car array instead of reading out of bounds.
+
+Message emission is cumulative rather than exclusive: action 200 or above first emits message `0xfe`; action 100 or above additionally emits `0xfd` when network dword `0x0057b2e6` is zero; action below 100 emits `0xfc`. Consequently action 200 with a zero network dword emits both `0xfe` and `0xfd`, while action 12 emits `0xfc` regardless of that dword. Every send passes `(lead, 0, message_id, 0, payload_pointer, payload_size)` to controlled boundary `FUN_00506c40`. Oracle pins are in `test_wave38_action_message_bytes`; native coverage is `test_wave38_action_message`.
+
+## Wave 39: action forwarder integration
+
+`gpm2_race_action_forward` now executes reconstructed `gpm2_race_action_message` whenever the wave-17 network/freeze/session gates open, replacing the former counted inner boundary. The exact five argument values are still exposed, while `gpm2_race_action_forward_out_t.message` contains the reconstructed payload and ordered message-send boundary events. The controlled input carries the car array, action-107 table and network dword `0x0057b2e6` only when the selected action needs them; default actions such as lap-clock retirement action `0x70` do not require car-table input. Native integration coverage is in `test_wave17_action_forward_gate`.
+
+## Wave 40: focus-marker frame ordering
+
+Virtual addresses in this section.
+
+`FUN_0048b350` invokes the focus-marker wrapper twice with the signed focus-car word at `0x00645d00`. Near frame entry, at `0x0048b48e`, it passes erase-only argument 1. Near the frame tail it first calls `FUN_004816f0`; only a nonpositive result enters the screen-update branch. That branch calls `FUN_00528050`, then `FUN_00517190` when the result is nonpositive or `FUN_005272f0` when positive. If signed freeze word `0x0066d40a` is zero, no focus redraw occurs: zero `0x0067d9d6` instead reaches `FUN_00494020`, while nonzero `0x0067d9d6` skips that helper. If the freeze word is nonzero, the oracle performs `FUN_004f58c0(1)`, passes that result to `FUN_004f54e0`, and only then calls `FUN_004f6bb0(focus_car,0)` at `0x00494009`. A positive first `FUN_004816f0` result bypasses this redraw branch entirely; its separate rendering/network path remains outside this controlled slice.
+
+The reconstruction is `gpm2_race_frame_focus_ordered_tick`. It places the erase-only wrapper invocation before the already controlled car-scan ordering composition and the redraw decision after that scan. The wave-43 `FUN_004816f0` count read, wave-54 `FUN_00528050` count read, wave-55 positive event synchronization and wave-58 zero-count command handler can now execute in their oracle branch positions when controlled backing inputs are supplied. Wave 42 changed the freeze-active record path: `FUN_004f58c0(1)` executes the reconstructed identity lookup and, when the optional controlled user-interface environment is supplied, the result is passed through the reconstructed `FUN_004f54e0` forwarder into the record-window activation cycle before redraw. Wave 44 similarly executes `FUN_00494020` in the freeze-zero branch. This remains an ordering slice, not a claim that the complete 37-kilobyte frame function is reconstructed: the pre-frame renderer/commentary work, most post-scan message/randomness, the internals of `FUN_004877e0`, window-manager internals and the controlled sub-boundaries inside `FUN_00517190` remain outside the reconstruction. Oracle pins are in `test_wave40_frame_focus_marker_order_bytes`; native coverage is `test_wave40_frame_focus_order`.
+
+## Wave 41: session-minute weather tail
+
+Virtual addresses in this section.
+
+The weather tail uses tick word `0x0066d3bc` after the increment near frame entry at `0x0048b617`. At the post-scan tail, the oracle first performs the 50-tick modulo scan and invokes controlled helper `FUN_0052e910` when the remainder is zero. If the tick count is below 600, control jumps directly toward the wave-40 focus/render branch. At 600 it clears the tick word, clears word `0x0066de62`, increments minute word `0x0067d82e` with word-width wrap and tests the signed minute value modulo five.
+
+On every fifth minute the ordering is:
+
+1. if primary network mode is nonzero and secondary network mode is zero, call controlled backup boundary `FUN_004ac150(0x80, "Backup.Gps")`;
+2. in session mode 5, clear byte `0x0066d1cc` only when it equals 2;
+3. unless both network primary and secondary states are active, move signed current-weather byte `0x00645fca` one step toward signed target-weather byte `0x0066d3b6`; upward movement past 3 emits commentary type 5 through the controlled `FUN_004b4010(0x47,0,code,0,0,0,0)` boundary;
+4. call controlled refresh boundary `FUN_00481230(1)`;
+5. when primary networking is active, secondary networking is zero and network flag bit 3 is clear, directly compose action `0x66` as `(1,0,0x66,target,current)`.
+
+The weather-volatility counter `0x0066d260` then increments under the same single-player-or-zero-secondary condition. At controlled threshold byte `0x0066d3d0` it resets; positive signed target weather invokes reconstructed `gpm2_race_weather_step`, preserving exact first/second random-roll consumption. A changed target repeats the action-`0x66` network gate before writing the sign-extended target to dword `0x0066de70`, calling controlled region boundary `FUN_005209f0(-1,-1,0x14)`, selecting commentary type 2 for target 1, type 1 for current below 2, type 4 for current above target, otherwise type 3, and finally calling `FUN_00481230(1)` again.
+
+The reconstruction is `gpm2_race_session_minute_weather_tail`. Direct action-`0x66` calls execute reconstructed `gpm2_race_action_message`; because action `0x66` is decimal 102 and the secondary network value is zero on the allowed path, each exposed message is a `0xfd` send with lead `0x89` and a 16-byte payload. `gpm2_race_frame_focus_ordered_tick` now executes this tail after the controlled car scan and before the wave-40 `FUN_004816f0`/focus-marker decision when the controlled tail input is supplied. The tick increment itself, the session-mode-2 qualifying helpers immediately before this slice, intervening rendering/commentary work and the positive-`FUN_004816f0` branch remain outside the controlled composition. Oracle pins are in `test_wave41_session_minute_weather_tail_bytes`; native coverage is `test_wave41_session_minute_weather_tail` and integration coverage is `test_wave41_frame_focus_weather_integration`.
+## Wave 42: record-window cycle forwarder integration
+
+Virtual addresses in this section.
+
+`FUN_004f54e0` is a 23-byte forwarder to `FUN_004f5770`; it has no independent gate or state access. The reconstruction is `gpm2_ui_record_window_cycle_forward` in `src/game/m5_ui.c`. The freeze-active tail of `gpm2_race_frame_focus_ordered_tick` now executes the already reconstructed `FUN_004f58c0` identity lookup and exposes both the lookup result and the exact forwarder argument. When the frame composition is given the optional user-interface execution environment, it also executes the forwarder at the oracle position before the focus-marker redraw. A missing identity therefore produces forwarder argument -1, which the reconstructed cycle handles by exiting without window activation, while the later redraw still occurs exactly as in the oracle. Oracle pins are in `test_wave42_record_window_cycle_forwarder_bytes`; native coverage is `test_wave42_record_window_cycle_forwarder` plus the integrated assertions in `test_wave40_frame_focus_order`.
+## Wave 43: car-index queue count
+
+Virtual addresses in this section.
+
+`FUN_004816f0` returns the zero-extended byte at `0x0067dbcc`; the trailing zero-displacement jump only reaches the epilogue. Nearby byte-pinned helpers establish the meaning of that byte as a queue count: frame-start helper `FUN_004816a0` clears it, while `FUN_004816c0` stores its argument byte at `0x006510e0 + count` and then increments the count. The reconstruction is therefore named `gpm2_race_car_index_queue_count`; the higher-level purpose of the queue remains an inference from its later player-message use rather than a closed semantic fact.
+
+`gpm2_race_frame_focus_ordered_tick` now executes this count read when the controlled input supplies `car_index_queue_count_byte`, and exposes the effective result in `helper_4816f0_result`. The legacy injected result remains only as a compatibility input for older controlled slices that do not yet model the queue byte. Oracle pins are in `test_wave43_car_index_queue_count_bytes`; native coverage is `test_wave43_car_index_queue_count` plus the integrated positive-count assertions in `test_wave40_frame_focus_order`.
+## Wave 44: screen-update gate
+
+Virtual addresses in this section.
+
+`FUN_00494020` reads word `0x0066e508` but tests only low-byte bit 3. When that bit is set the function jumps directly to its epilogue. When clear it calls `FUN_004877e0` first and `FUN_0044ead0(0)` second. The reconstruction is `gpm2_race_screen_update`: `FUN_004877e0` remains a counted controlled boundary, while the second call executes the reconstructed user-interface screen-refresh forwarding path. Controlled coverage includes the low-byte width quirk: value `0x100` does not suppress the gate, while value `8` does.
+
+`gpm2_race_frame_focus_ordered_tick` now executes this helper in the freeze-zero, zero-`0x0067d9d6` branch when the optional controlled screen-update input is supplied. The integrated fixture also preserves the record-zero backing for redraw callback global `0x00695f00`, because the preceding user-interface cycle can restore that global from record offset `+0x20` before the screen-update branch runs. Oracle pins are in `test_wave44_screen_update_gate_bytes`; native coverage is `test_wave44_screen_update_gate` plus the integrated assertions in `test_wave40_frame_focus_order`.
+## Wave 45: car-index queue mutation helpers
+
+Virtual addresses in this section.
+
+The three small queue mutation helpers around `FUN_004816f0` are now reconstructed. `FUN_004816a0` is `gpm2_race_car_index_queue_clear`: it writes only count byte `0x0067dbcc` to zero and does not clear queued bytes. `FUN_004816c0` is `gpm2_race_car_index_queue_append`: it stores the low argument byte at `0x006510e0 + count` and increments the count with byte-width arithmetic. The oracle performs no capacity check; the controlled `queue_capacity` input is validation-only protection against out-of-bounds memory access.
+
+`FUN_00481710` is `gpm2_race_car_index_queue_remove`. If the count is zero it exits without touching the queue. Otherwise it scans indexes 0 through count-1, copies every entry whose scan index is not equal to the signed dword removal argument into a second ascending output index, and then decrements the count. Because equality is the only skip test, an out-of-range positive or negative removal index copies every entry and still decrements the count, effectively dropping the final logical entry. Stale bytes beyond the new count are not erased. Oracle pins are in `test_wave43_car_index_queue_count_bytes` and `test_wave45_car_index_queue_remove_bytes`; native coverage is `test_wave45_car_index_queue_mutations`. These helpers are not yet integrated into the frame composition because the per-car append site inside `FUN_00495a20` remains outside the controlled scan.
+## Wave 46: queue-first processing step
+
+Virtual addresses in this section.
+
+`FUN_00481790` first calls the wave-43 count read. A zero count takes the empty path and calls controlled boundary `FUN_005166c0`. A nonzero count reads queue byte zero at `0x006510e0`, multiplies it by the 1,542-byte car-record stride and reads the car record through base pointer `0x00638ba8`. It passes `(signed word car+0x24, byte car+0x26, 1)` to controlled boundary `FUN_005131c0`, then calls `FUN_00481710(0)` to remove the first queue entry. The reconstruction is `gpm2_race_car_index_queue_process_first`; the count and removal operations execute the wave-43/45 reconstructions, while the two helper side effects remain counted controlled boundaries. Controlled validation rejects missing car input or an out-of-range queued car index before mutating the queue. Oracle pins are in `test_wave46_queue_first_process_bytes`; native coverage is `test_wave46_queue_first_process`. This helper is not yet integrated into the positive frame branch because that branch and its surrounding loop remain unreconstructed.
+
+## Wave 47: frame timer stop helper
+
+Virtual addresses in this section.
+
+`FUN_00487760` is now reconstructed as `gpm2_race_frame_timer_stop`. The function first writes dword `0x0066d3b8` to zero. If dword `0x00638cf4` is zero, it latches whether bit `0x100` was already set in word `0x0066e508`: a set bit writes 1 and a clear bit writes 0. When `0x00638cf4` is already nonzero it is left unchanged. The helper then clears bit `0x100` from `0x0066e508` and calls controlled timer boundary `FUN_00407920` exactly once. After that boundary it compares redraw-callback dword `0x00695f00` with race-screen callback value `0x00481250`; only equality invokes the wave-18 control-strip redraw as `FUN_004823f0(0,1)`.
+
+The reconstruction preserves that ordering and now executes the control-strip redraw through `gpm2_race_control_strip_redraw`. `FUN_00407920` remains a counted controlled boundary. Oracle pins are in `test_wave47_frame_timer_stop_bytes`; native coverage is `test_wave47_frame_timer_stop`, including the no-latch case, zero-latch case, word-width bit clear and exact redraw arguments. This helper is not yet integrated into the positive frame branch because that branch and its player-message loop remain unreconstructed.
+
+## Wave 48: player-message notice
+
+Virtual addresses in this section.
+
+`FUN_00533bf0` is now reconstructed as `gpm2_race_player_message_notice`. It is suppressed when network-mode dword `0x0057b2ee` is zero. When networking is active it builds an eight-byte local payload whose dwords are constant 5 and the function's dword argument, then emits that payload through controlled network-send boundary `FUN_00506c40` with exact arguments `(0x1d,0,0xfb,0,payload,8)`. The reconstruction preserves signed dword argument values unchanged; the send helper remains a counted boundary. Oracle pins are in `test_wave48_player_message_notice_bytes`; native coverage is `test_wave48_player_message_notice`. This helper is a prerequisite for the positive car-index queue branch, which remains separate because `FUN_00513300` and the branch composition are not yet reconstructed.
+
+## Wave 49: player-slot status flag
+
+Virtual addresses in this section.
+
+`FUN_005134f0` is now reconstructed as `gpm2_race_player_slot_flag`. It first computes local value `player*3 + slot`, but the oracle never reads that local; it is preserved only as dead arithmetic evidence. The function then calls controlled boundary `FUN_0050bb50(player,slot)` and uses mutually exclusive result lanes:
+
+1. when network-mode dword `0x0057b2ee` and secondary network dword `0x0057b2e6` are both nonzero, it returns the zero-extended byte at `0x0054e124 + slot` without reading car state;
+2. otherwise, when signed byte `0x0067db2b` is zero and session-kind byte `0x0066dc37` is exactly 5, it returns 1;
+3. if signed byte `0x0067db2b` is nonzero, session 5 does not use that lane: session values 5 and above fall through toward zero;
+4. only when the session kind is below 5 and the `FUN_0050bb50` result differs from the slot argument does it read signed state word `+0x06` from car index `player*3 + mapped_result`, returning 1 only for state `0x8d` and zero otherwise.
+
+The Ghidra function-size export omits the epilogue; the byte pin therefore includes the real epilogue at `0x005135c6`. Controlled validation rejects missing network-byte input or missing/out-of-range car input only on lanes that actually read them. Oracle pins are in `test_wave49_player_slot_flag_bytes`; native coverage is `test_wave49_player_slot_flag`. `FUN_0050bb50` remains a controlled boundary.
+
+## Wave 50: player-message composer
+
+Virtual addresses in this section.
+
+`FUN_00513300` is now reconstructed as `gpm2_race_player_message`. It always initializes a 16-dword (64-byte) payload: constant 2, sign-extended byte `0x0067db2b`, zero-extended session-kind byte `0x0066dc37`, three zero slots, the second and third function arguments, zero-extended network-flag word `0x0066e508`, dword `0x00718758`, then six zero slots. When network-mode dword `0x0057b2ee` is nonzero it calls controlled boundary `FUN_00531520(player)`, then the wave-49 `FUN_005134f0(player,0/1/2)` lane in ascending slot order and stores those results in payload slots 3..5.
+
+The car payload uses three records per player: `player*3`, `player*3+1` and `player*3+2`. The first multiply chain is instruction-different from the other two but produces the same `player*3` record index. Signed state word `+0x06` is copied into payload slots 10..12 in ascending order, then zero-extended byte `+0x21` into slots 13..15 in ascending order. The reconstruction validates the controlled car input only on this network branch.
+
+The network send is suppressed only when the reread dword `0x00718758` is zero and dword `0x0071be78` is nonzero. Otherwise the exact send shape is `FUN_00506c40(0x1d,0,player,0,payload,0x40)`. Controlled input separates the initial `0x00718758` value captured into payload slot 9 from the reread gate value because intervening controlled boundaries may mutate that global in the uncontrolled oracle.
+
+A three-argument `FUN_005131c0` block is byte-present at `0x005134d8`, but it is unreachable: both the send path and the send-suppressed path jump directly to the epilogue at `0x005134ea`. The reconstruction therefore does not call `FUN_005131c0`. Oracle pins are the complete real function bytes in `test_wave50_player_message_bytes`; native coverage is `test_wave50_player_message`.
+
+## Wave 51: positive car-index queue branch
+
+Virtual addresses in this section.
+
+The positive-count tail of `FUN_0048b350` is now reconstructed as `gpm2_race_positive_queue_branch`. After the first queue-count read, the branch is entered only when the count is positive and either signed freeze word `0x0066d40a` or signed word `0x0067d9d6` is nonzero. It then executes the wave-47 `FUN_00487760` reconstruction. With network mode active it zeroes a four-byte local seen array and rereads the count. Although loop initialization, condition and increment bytes are present, both body exits jump directly to the frame end after processing queue index zero; there is no reachable increment edge, so later queue entries are never scanned in this branch.
+
+For queue byte zero the oracle uses that byte as a car index, reads signed word `car+0x24` as the player/message index, tests the seen byte indexed by that signed player value, calls `FUN_00533bf0(player)`, calls `FUN_00513300(player, zero-extended car+0x26, 1)`, and finally writes seen byte index `raw queue byte` to 1. The seen array is only four bytes, so out-of-range player or queue indexes are memory-unsafe in the original; the controlled reconstruction rejects them. When networking is inactive, or when the reread count is nonpositive, the branch instead executes reconstructed `FUN_00481790`. Oracle pins are in `test_wave51_positive_queue_branch_bytes`; native coverage is `test_wave51_positive_queue_branch`. Exact integration into `gpm2_race_frame_focus_ordered_tick` remains the next step.
+
+## Wave 52: positive branch frame integration
+
+`gpm2_race_frame_focus_ordered_tick` now accepts an optional controlled positive-branch input. When the reconstructed queue-count result is positive, the frame slice executes `gpm2_race_positive_queue_branch` instead of falling through silently. Detailed branch evidence is exposed through the caller-supplied positive-branch output object, while the frame output records call and result counts. Existing negative-count rendering behavior is unchanged.
+
+## Wave 53: positive-branch integrated coverage
+
+The controlled frame-ordering slice now has native integrated coverage for both sides of the positive car-index queue branch. In network mode the test verifies that the frame executes the wave-51 composition, stops the frame timer, emits the player notice and 64-byte player message in order, and leaves the car-index queue unprocessed. With networking disabled it verifies that the same frame position instead executes queue-first processing, passes the queued car's signed player word and seat byte to the controlled `FUN_005131c0` boundary, and compacts the queue exactly once. This coverage closes the wave-52 integration seam; no new oracle function is claimed by wave 53.
+
+## Wave 54: event-queue count read
+
+Virtual addresses in this section.
+
+`FUN_00528050` is now reconstructed as `gpm2_race_event_queue_count`. It is a 21-byte function that returns dword `0x0066d3a8` unchanged. That dword is the count for the car/code/value event triplets appended at `0x0066d270` by wave-15 `FUN_00528070`; therefore the frame-tail decision formerly modeled as an injected `FUN_00528050` result is a count test on this event queue. The byte pin covers the complete function, including the zero-displacement jump that only reaches the epilogue.
+
+`gpm2_race_frame_focus_ordered_tick` now executes the reconstructed count read when the controlled `event_queue_count` backing input is supplied. The legacy injected result remains only for older controlled slices that do not model the backing dword. Oracle pins are in `test_wave54_event_queue_count_bytes`; native coverage is `test_wave54_event_queue_count` plus the integrated positive-count assertions in `test_wave40_frame_focus_order`.
+
+## Wave 55: positive event-count synchronization helper
+
+Virtual addresses in this section.
+
+`FUN_005272f0` is now reconstructed as `gpm2_race_event_queue_sync`. It first executes the wave-54 event-queue count read. A zero count or zero signed freeze word exits immediately. It also exits when either redraw-callback dword `0x00695f00` or the record-zero backing dword at `0x0058abe0` (record offset `+0x20`) equals race-screen callback value `0x00513da0`. Passing those gates reaches the main tail.
+
+When network-mode dword `0x0057b2ee` is nonzero and secondary network dword `0x0057b2e6` is zero, the oracle scans player indexes from 1 upward while strictly below dword `0x0057b2ea`. For each player it starts a local payload with only the low byte of the dword event count, scans that many 12-byte car/code/value triplets in ascending order, and copies a triplet only when signed word `car+0x24` for its first-dword car index equals the current player. It then appends the NUL-terminated byte string at `0x00661140`, including the terminator. Nonempty filtered payloads are emitted through controlled network-send boundary `FUN_00506c40` with exact shape `(0x3c,0,0xfd,0,payload,payload_size)`. The send payload size is therefore `1 + matched*12 + strlen(0x00661140) + 1`.
+
+The original local payload area has only 524 bytes before adjacent local variables; larger unfiltered input is memory-unsafe in the oracle. The controlled reconstruction rejects overflow rather than corrupting memory, and likewise rejects out-of-range queue or car indexes. After the network lane — or directly when that lane is inactive — the function executes reconstructed `FUN_004f81f0(0)`, writes dword `0x0066d3ac` to zero, and counts final boundary `FUN_005274b0`. Oracle pins are the complete real function bytes in `test_wave55_event_queue_sync_bytes`; native coverage is `test_wave55_event_queue_sync`, including the low-byte count quirk, early gates, network-disabled tail, payload layout and integrated restore/clear ordering.
+
+## Wave 56: positive event-count frame integration
+
+`gpm2_race_frame_focus_ordered_tick` now accepts an optional controlled `FUN_005272f0` input. When the wave-54 count read is positive, the frame slice executes `gpm2_race_event_queue_sync` rather than merely counting the helper. The integrated native coverage proves the ordering chain: event-count read, player-filtered network payload evidence, UI record-zero restore, `0x0066d3ac` clear, counted `FUN_005274b0`, then the freeze-active record-window cycle and focus-marker redraw.
+
+## Wave 57: zero-count handler prerequisites
+
+Virtual addresses in this section.
+
+`FUN_00520e50` is reconstructed as `gpm2_race_command_queue_count`. It is a 21-byte helper returning dword `0x0066e50c` unchanged. That dword counts the 16-byte command entries based at `0x0066dea0`; race-finish and network message-`0x42` evidence shows those entries carrying operation, parameter and unused/negative-one fields.
+
+`FUN_00518580` is reconstructed as `gpm2_race_control_strip_busy_enter`. It writes dword `0x00651108` to 1 and dword `0x0066d1a8` to zero. This is distinct from nearby `FUN_005185a0`, which conditionally redraws through `FUN_004823f0(0,1)` and then clears both fields. Oracle pins are in `test_wave57_zero_count_prerequisite_bytes`; native coverage is `test_wave57_zero_count_prerequisites`.
+
+## Wave 58: zero-event-count command handler
+
+Virtual addresses in this section.
+
+`FUN_00517190` is reconstructed as `gpm2_race_zero_event_queue_handler`. It first skips when bit 3 of word `0x0066e508` is set, when reconstructed `FUN_00520e50` returns zero, when signed freeze word `0x0066d40a` is zero, or when either screen-callback backing dword equals record-zero offset `+0x20`. Passing those gates enters the command/menu transition sequence.
+
+The preserved ordering is: reconstructed `FUN_00518580`; wave-60 `FUN_00520e70` when its controlled network input is supplied; reconstructed `FUN_00487760`; clear byte `0x0054df40`; reconstructed record-group update `FUN_004f5540`; copy command-queue byte `0x0066dea0` to `0x006510d0`; clear dword `0x00647488`; counted `FUN_00405b30(0x71bfc8,0,0,1,0x517fd0,0x518200)`; OR dword `0x0071508c` with `0x20`; write control type `0x400d` at control-record offset `(control_count-1)*64+0x38`, execute wave-68 `FUN_00406630(0x71bfc8,1,0x517fd0,1,0)` when controlled input is supplied, write control type `0x4020` at the post-create control record offset `+0x38`, execute wave-68 `FUN_00406630(0x71bfc8,1,0x518200,1,0)` when controlled input is supplied, execute reconstructed root capture `FUN_004f7d80(0,0x006e932c)`, and execute wave-66 `FUN_00406770(0)` when controlled input is supplied.
+
+When the copied command byte is not `0x14`, the byte-present body executes wave-62 `FUN_004b38b0` when controlled media input is supplied (otherwise counting that boundary), clears dwords `0x0061b250` and `0x0061b258`, executes wave-64 `FUN_0040faa0(1)` and, when controlled input is supplied, wave-64 `FUN_00411d80(0x71bfcc,0x20)`, then counts `FUN_00517340`. If that controlled result is zero it also counts `FUN_00518200`. The apparent loop has no reachable repeat edge: after the conditional call both paths jump straight to the epilogue, so at most one command body executes. The controlled reconstruction rejects out-of-range control-table positions rather than reproducing memory corruption, and uses an explicit post-first-create count because the control-creation boundary is not yet reconstructed. Oracle pins are the complete real function bytes in `test_wave58_zero_event_handler_bytes`; native coverage is `test_wave58_zero_event_queue_handler`.
+
+## Wave 59: zero-count frame integration
+
+`gpm2_race_frame_focus_ordered_tick` now accepts an optional controlled `FUN_00517190` input. When the car-index queue count is nonpositive and the wave-54 event-queue count is also nonpositive, the frame slice executes `gpm2_race_zero_event_queue_handler` rather than merely counting the helper. Integrated native coverage in `test_wave40_frame_focus_order` proves that the command/menu transition runs before the subsequent freeze-active record-window cycle and focus-marker redraw. Both event-queue branches of the frame tail are therefore reconstructed behind controlled inputs.
+
+## Wave 60: command-queue network broadcast
+
+Virtual addresses in this section.
+
+`FUN_00520e70` is reconstructed as `gpm2_race_command_queue_broadcast`. It runs only when network dword `0x0057b2ee` is nonzero and secondary network dword `0x0057b2e6` is zero. The helper writes count dword `0x0066e50c` into the first payload dword, then scans ascending 16-byte command entries at `0x0066dea0` and copies only their first three dwords. The original therefore emits a packed count followed by 12-byte command triplets, discarding every fourth entry dword.
+
+The exact network-send shape is `(0x42,0,0xfd,0,payload,payload_size)` through controlled boundary `FUN_00506c40`. Payload size is four bytes plus twelve per copied entry. The oracle stack payload has room for at most 83 entries; larger positive counts are memory-unsafe and are rejected by the controlled reconstruction. Negative counts produce the oracle's count-only four-byte send because the signed copy loop makes no iterations. Oracle pins are the complete real function bytes in `test_wave60_command_queue_broadcast_bytes`; native coverage is `test_wave60_command_queue_broadcast`.
+
+## Wave 61: command-broadcast integration
+
+`gpm2_race_zero_event_queue_handler` now accepts optional controlled `FUN_00520e70` input and executes `gpm2_race_command_queue_broadcast` in the exact position formerly occupied by the counted boundary. The standalone handler coverage verifies count/triplet payload construction before timer stop, and the frame-ordering coverage verifies the same reconstructed broadcast inside the integrated zero-event-count frame branch.
+
+## Wave 62: media stop and close helpers
+
+Virtual addresses in this section.
+
+`FUN_004b38f0` is reconstructed as `gpm2_media_playback_stop`. When zero-extended media-device word `0x007191f4` is nonzero, it counts controlled `mciSendCommandA(device,0x808,2,0)`; dword `0x0061b23c` is then cleared unconditionally. `FUN_004b38b0` is reconstructed as `gpm2_media_device_close`. It executes the stop helper, then for a nonzero device word counts controlled `mciSendCommandA(device,0x804,2,0)` and clears the device word. The multimedia command boundary itself remains controlled, but exact device, message, flag and parameter values are pinned by oracle bytes.
+
+## Wave 63: media-close integration
+
+`gpm2_race_zero_event_queue_handler` now accepts optional controlled media input and executes `gpm2_media_device_close` at the exact start of the non-`0x14` command body. Standalone handler coverage verifies the stop/close command order and state clearing before dwords `0x0061b250` and `0x0061b258` are cleared.
+
+## Wave 64: command-body wrapper helpers
+
+Virtual addresses in this section.
+
+`FUN_0040faa0` is reconstructed as `gpm2_ui_715a28_update`, a thin forwarder that counts controlled `FUN_0040fae0(0x00715a28,arg)` with the caller argument preserved. `FUN_00411d80` is reconstructed as `gpm2_ui_window_region_update`. When sign-extended byte `0x006e9328` equals `0x0b`, it counts `strncmp(arg1,0x00715c44,3)`; a nonzero controlled result clears byte `0x007153fc`. It then always counts controlled `FUN_00411de0(arg1,0,0,0x280,0x1cc,arg2)`. The string compare result remains controlled because the oracle compares fixed UI memory that is not yet modeled. Complete oracle bytes are pinned in `test_wave64_command_body_wrapper_bytes`; native coverage is `test_wave64_command_body_wrappers`.
+
+## Wave 65: command-body wrapper integration
+
+`gpm2_race_zero_event_queue_handler` now executes `gpm2_ui_715a28_update(1)` in the exact `FUN_0040faa0` position and executes `gpm2_ui_window_region_update(0x71bfcc,0x20)` when its controlled input is supplied. The reconstruction preserves the ordering after media close and the `0x0061b250`/`0x0061b258` clears, before controlled command processor `FUN_00517340`.
+
+## Wave 66: control redraw/update helper
+
+Virtual addresses in this section.
+
+`FUN_00406770` is reconstructed as `gpm2_ui_control_redraw_update`. It writes byte `0x006e8ef0` to `0x0b`, conditionally counts layout boundary `FUN_00405830(0x006e8eec,0x006be744,0x006f734c>>5,0x006e9330>>5,0x00713d00)` when bit `0x20` of dword `0x0071508c` is clear, writes the mode byte to `0x0a`, counts the indirect callback at `0x006be6f0`, counts ascending `FUN_00406830(index,4)` boundaries below signed control count `0x00715088`, executes wave-70 `FUN_004079d0(5)` when controlled callback input is supplied, and executes wave-70 `FUN_0044d670(0,0,0x280,0x1cb)` when bit 4 of the function argument is clear. Positive counts above the 190-entry control-table capacity are memory-unsafe in the oracle and rejected in the controlled reconstruction. Complete oracle bytes are pinned in `test_wave66_control_redraw_update_bytes`; native coverage is `test_wave66_control_redraw_update`.
+
+## Wave 67: control redraw/update integration
+
+`gpm2_race_zero_event_queue_handler` now accepts optional controlled input and executes `gpm2_ui_control_redraw_update(0)` in the exact post-capture position. Because the preceding zero-handler sequence ORs dword `0x0071508c` with `0x20`, the integrated lane correctly skips the conditional layout helper while preserving the indirect callback, ascending control redraw count, `FUN_004079d0(5)` and rectangle boundary evidence.
+
+## Wave 68: control-creation wrapper
+
+Virtual addresses in this section.
+
+`FUN_00406630` is reconstructed as `gpm2_ui_control_create_wrapper`. It counts controlled `FUN_00405f00(arg1,0x007152c8,arg2,arg3,0,0,0,0,4)`, then updates the newest 64-byte control record using the controlled post-create count: entry offset `+0x2c` receives entry offset `+0x24` plus the fourth wrapper argument, and entry offset `+0x30` receives entry offset `+0x28` plus the fifth wrapper argument. Control records are based at `0x006e5700`; consequently the zero-handler type values at `0x006e5738` are record offset `+0x38`, not record offset zero. The earlier controlled test expectation was corrected against this byte-level layout before the implementation was fixed. Counts outside 1 through 190 are memory-unsafe in the oracle and rejected. Complete oracle bytes are pinned in `test_wave68_control_create_wrapper_bytes`; native coverage is `test_wave68_control_create_wrapper`.
+
+## Wave 69: control-creation integration
+
+`gpm2_race_zero_event_queue_handler` now accepts optional controlled inputs for both control-creation wrapper calls. The exact type-write/create ordering is preserved: write `0x400d` at the current record's offset `+0x38`, execute the first wrapper, write `0x4020` at the post-first-create record's offset `+0x38`, then execute the second wrapper. The controlled post-create counts remain explicit because `FUN_00405f00` is still a boundary.
+
+## Wave 70: small redraw helpers
+
+Virtual addresses in this section.
+
+`FUN_0044d670` is reconstructed as `gpm2_ui_rectangle_forward`, a thin four-argument forwarder into controlled `FUN_0044d6a0`. `FUN_004079d0` is reconstructed as `gpm2_ui_callback_mode_dispatch`. Bit 1 of its argument selects local mode 2 versus 4; the argument is then masked with `~2` on the oracle stack. Masked value zero selects the first enabled indirect callback and masked value one selects the second. Notably the wave-66 argument 5 remains 5 after the mask, so neither callback lane is selected in that integrated use. Complete oracle bytes are pinned in `test_wave70_redraw_small_helper_bytes`; native coverage is `test_wave70_redraw_small_helpers`.
+
+## Wave 71: small redraw helper integration
+
+`gpm2_ui_control_redraw_update` now executes the wave-70 callback dispatcher when controlled callback input is supplied and always executes the rectangle forwarder in the bit-4-clear lane. Exact forwarded rectangle arguments `(0,0,0x280,0x1cb)` are preserved through to controlled `FUN_0044d6a0` evidence.
+
+## Wave 72: rectangle blit chain
+
+Virtual addresses in this section.
+
+`FUN_0044d6a0` is reconstructed as `gpm2_ui_rectangle_blit_forward`, a thin four-argument forwarder into `FUN_004f8630`. `FUN_004f8630` is reconstructed as `gpm2_ui_window_blit`. A negative signed selected-window dword `0x0071b33c` exits. Otherwise the compiler's strength-reduced multiplication is exactly the 21,850-byte record stride; the helper reads record offset `+0x0c` as the window handle, counts `GetDC(handle)`, executes wave-74 `FUN_00408740(dc,0x00713cf4,0)` when controlled palette input is supplied, counts `WinGBitBlt(dc,x,y,width,height,0x006f7380,x,y)`, and counts `ReleaseDC(handle,dc)`. The device-context result is a controlled input because the Windows API boundary is not executed. Complete oracle bytes are pinned in `test_wave72_rectangle_blit_chain_bytes`; native coverage is `test_wave72_rectangle_blit_chain`.
+
+## Wave 73: rectangle blit integration
+
+`gpm2_ui_rectangle_forward` now executes the wave-72 forwarder chain instead of stopping at `FUN_0044d6a0`, and `gpm2_ui_control_redraw_update` can pass controlled window-blit input through the full chain. Integrated coverage proves the `(0,0,0x280,0x1cb)` rectangle reaches `WinGBitBlt` with matching source and destination coordinates before the controlled `ReleaseDC` boundary.
+
+## Wave 74: palette selection helper
+
+Virtual addresses in this section.
+
+`FUN_00408740` is reconstructed as `gpm2_ui_palette_select`. Zero device context or palette returns zero without API evidence. Otherwise it counts `SelectPalette(dc,palette,flags)`, conditionally counts `DeleteObject(previous)` whenever the controlled previous palette differs from the input palette—including the zero-previous case—and then counts `RealizePalette(dc)`. The controlled realize result is returned to preserve the oracle EAX lane. Complete oracle bytes are pinned in `test_wave74_palette_select_bytes`; native coverage is `test_wave74_palette_select`.
+
+## Wave 75: palette selection integration
+
+`gpm2_ui_window_blit` now accepts optional controlled palette input and executes `gpm2_ui_palette_select(dc,0x00713cf4,0)` in the exact position between `GetDC` and `WinGBitBlt`. Integrated coverage proves the device-context propagation, conditional previous-palette deletion and realize call before the blit.
+
+
+## Wave 76: command-processor small drawing helpers
+
+Virtual addresses in this section.
+
+`FUN_00403d00` is reconstructed as `gpm2_ui_centered_text_draw`. It first counts controlled `FUN_00407d40(arg1,arg4)`, subtracts the arithmetic-shifted half width from the second argument, then counts controlled `FUN_004039a0(arg1,adjusted_arg2,arg3,arg4)`. The controlled draw result is returned to preserve the oracle EAX lane. Negative widths use floor-style arithmetic-shift behavior rather than truncating C division.
+
+`FUN_00427b70` is reconstructed as `gpm2_ui_palette_rect_fill`. It counts `GetSystemPaletteEntries(0x00713cf4,0,0x100,entries)`, reads the red/green/blue bytes of the indexed four-byte palette entry, counts `CreateSolidBrush` with the exact packed color value, builds rectangle `(x,y,x+width,y+height)`, counts `FillRect(0x006f7380,rect,brush)`, then counts `DeleteObject(brush)` and returns the controlled delete result. Palette indexes outside 0 through 255 are memory-unsafe in the oracle and rejected by the controlled reconstruction. Complete oracle bytes are pinned in `test_wave76_command_processor_small_helper_bytes`; native coverage is `test_wave76_command_processor_small_helpers`.
+
+## Wave 77: text-width helpers and centered-text integration
+
+Virtual addresses in this section.
+
+`FUN_00403d60` is reconstructed as `gpm2_ui_character_width`. Its font argument is reduced by two and unsigned-dispatched through the byte-present nine-entry jump table. Fonts 2, 5 and 6 call the width helper at `0x00404530`; font 4 first adds one and then uses the same helper; font 3 uses `0x00404210`; font 7 uses `0x00404890`; font 8 uses `0x00404ba0`; fonts 9 and 10 use `0x00403e30`. Values outside that range return zero without a helper call. The five leaf width calculations remain controlled boundary results.
+
+`FUN_00407d40` is reconstructed as `gpm2_ui_text_width`. It scans the controlled NUL-terminated text forward, calls the wave-77 character-width dispatcher once per nonzero byte in order, and accumulates width with dword wraparound. The preserved calling lane composes the character argument from the font value's upper 24 bits and the text byte's low 8 bits, matching the oracle partial-register write.
+
+`gpm2_ui_centered_text_draw` now executes the reconstructed text-width helper when controlled text backing is supplied, while retaining the explicit controlled measure-result lane for callers that have not mapped string memory. Integrated coverage proves three per-character width calls, centered adjustment and exact forwarded draw arguments. Complete oracle bytes are pinned in `test_wave77_text_width_helper_bytes`; native coverage is `test_wave77_text_width_helpers`.
+
+
+## Wave 78: leaf font-width helpers
+
+Virtual addresses in this section.
+
+The five leaf character-width helpers are reconstructed as table-driven pure lookups: `FUN_00403e30` as `gpm2_ui_font_width_403e30`, `FUN_00404210` as `gpm2_ui_font_width_404210`, `FUN_00404530` as `gpm2_ui_font_width_404530`, `FUN_00404890` as `gpm2_ui_font_width_404890`, and `FUN_00404ba0` as `gpm2_ui_font_width_404ba0`. Each oracle helper zero-extends only the low byte of its character argument, uses a byte-indexed case table plus jump table to select a width body, and returns the width local. The reconstruction preserves the effective width for all 256 possible low-byte inputs.
+
+Two epilogue quirks are preserved in the effective tables: `FUN_00403e30` increments the selected width before returning, while `FUN_00404210` decrements it. `FUN_00404ba0` uses the oracle's add-`0x5d` table indexing lane rather than the subtract-`0x20` shape used by the nearby smaller-font helpers. Because these helpers are pure lookups with no externally visible ordering or memory writes, the reconstruction uses explicit 256-entry result tables extracted from the byte-pinned jump/case tables rather than reproducing the compiler's jump-table control flow. Complete code plus embedded table bytes, excluding only inter-function padding, are pinned in `test_wave78_font_width_leaf_bytes`; native coverage is `test_wave78_font_width_leaves`.
+
+## Wave 79: font-width integration
+
+`gpm2_ui_character_width` now executes the reconstructed leaf helpers instead of consuming controlled leaf results. `gpm2_ui_text_width` and the integrated centered-text path therefore compute real oracle widths when controlled string backing is supplied. The former controlled input structure remains source-compatible but no longer supplies substitute widths. Integrated coverage now proves width 21 for text `abc` in font 2, centered adjustment 10 and exact null-boundary behavior through `gpm2_ui_centered_text_draw`.
+
+
+## Wave 80: text renderer
+
+Virtual addresses in this section.
+
+`FUN_004039a0` is reconstructed as `gpm2_ui_text_render`. The complete 853-byte body through its final `ret`, including the embedded font-style jump table, is pinned in `test_wave80_text_renderer_bytes`; native coverage is `test_wave80_text_renderer`.
+
+The reconstruction preserves the renderer's control-marker behavior. Byte `~` adds 15 to the vertical position, resets the horizontal position to the initial x coordinate, advances one byte and bypasses the `\&` escape check for the immediately following byte. A recognized `\&` pair consumes both bytes and latches underline mode for all following drawn characters. If the pair lands exactly on the terminating NUL, the oracle continues past the terminator; that memory-unsafe lane is rejected by the controlled reconstruction.
+
+For each drawn byte the oracle writes the current x/y position and zero-extended byte-minus-`0x20` character index to globals `0x006e5714`, `0x006e5718` and `0x006dfb08`, then unsigned-dispatches `font-1`. Fonts/styles 1 through 11 select the byte-present effect sequences; all other values use the default single-effect lane. Effect helper `FUN_00408b40` remains a counted controlled boundary, but the reconstruction preserves exact constant/color arguments, global-position mutations and call ordering for every lane, including the eight-call style-11 shadow sequence. Because the helper is still controlled, its injected result models the otherwise unknown EAX upper bits participating in the oracle's partial-register color arguments.
+
+After each effect sequence the renderer calls reconstructed `gpm2_ui_character_width`. Its character argument preserves the oracle's distinct partial-register lane here: the upper 24 bits come from the current text pointer and the low 8 bits are the drawn byte. The width is added to the x coordinate with dword wraparound, and the final x coordinate is returned. In underline mode controlled boundary `FUN_00405530` receives `(initial_x,y+12,updated_x,y+12,sign_extended_color)` after the width update. The two drawing helpers themselves remain controlled boundaries.
+
+## Wave 81: centered-text renderer integration
+
+`gpm2_ui_centered_text_draw` now executes `gpm2_ui_text_render` when controlled draw-string backing and controlled effect-boundary input are supplied. The explicit controlled draw-result lane remains for callers that have not mapped string memory. Integrated coverage in `test_wave81_centered_text_render_integration` proves measure width 21 for `abc` in font 2, center adjustment 10, renderer start x 90, three ordered effect-boundary calls and final return x 111. Missing controlled effect input is rejected, while the pre-integration controlled lane remains source-compatible.
+
+
+## Wave 82: glyph-effect dimension dispatcher
+
+Virtual addresses in this section.
+
+`FUN_00408b40` is reconstructed as `gpm2_ui_glyph_effect_dispatch`. It first loads framebuffer dword `0x006dd4f4`; that value is the effective return lane when the character-index gate exits without drawing. Signed character index `0x006dfb08` values below zero exit, as does exact index `0x83`. Otherwise the low byte of the mode argument is sign-extended and selects glyph dimensions: mode 4 uses `(16,24)`, mode 6 uses `(20,16)`, modes 9 and 10 use `(26,26)`, and every other mode uses `(16,16)`.
+
+The inner `FUN_00408c30` boundary receives exact width/height ordering. Its color argument preserves the oracle's partial-register composition: the upper 24 bits come from the sign-extended mode lane and the low 8 bits come from the outer color argument. Negative-index and index-`0x83` lanes return the controlled framebuffer dword rather than a substitute zero. Complete oracle bytes are pinned in `test_wave82_glyph_effect_dispatch_bytes`; native coverage is `test_wave82_glyph_effect_dispatch`.
+
+## Wave 83: glyph dispatch integration
+
+`gpm2_ui_text_render` now executes reconstructed `gpm2_ui_glyph_effect_dispatch` for every effect-boundary event instead of treating `FUN_00408b40` as opaque. Integrated evidence preserves the outer effect arguments and exposes the inner dimension-dispatch arguments. Glyph index `0x83` coverage proves the no-inner-call lane and the framebuffer-dword partial-register result lane.
+
+## Wave 84: line-draw dispatcher
+
+Virtual addresses in this section.
+
+`FUN_00405530` is reconstructed as `gpm2_ui_line_draw`. It first writes the fifth color argument to dword `0x006dfb08`. Equal vertical coordinates select horizontal primitive `FUN_00405230(x,y,length)` after swapping x endpoints when needed. Equal horizontal coordinates select vertical primitive `FUN_00405280(x,y,length)` after swapping y endpoints when needed. Other lines normalize points so the second y coordinate is not below the first, use absolute x delta, select shallow primitive `FUN_00405410` when `dy < abs(dx)`, otherwise select steep primitive `FUN_004054a0`, and pass direction `+1` or `-1` exactly. The four rasterizers remain counted controlled boundaries. Complete oracle bytes are pinned in `test_wave84_line_draw_dispatch_bytes`; native coverage is `test_wave84_line_draw_dispatch`.
+
+## Wave 85: underline line-dispatch integration
+
+`gpm2_ui_text_render` now executes reconstructed `gpm2_ui_line_draw` for underline boundaries. Since underline lines are horizontal, integrated coverage proves ordered `FUN_00405230(initial_x,y+12,width_delta)` primitive arguments for each underlined character. Primitive results remain controlled but are dead in the oracle caller: the renderer either reinitializes EAX for the next character dispatch or returns the final x coordinate.
+
+## Wave 86: glyph blitter
+
+Virtual addresses in this section.
+
+`FUN_00408c30` is reconstructed as `gpm2_ui_glyph_blit`. The mode low byte is sign-extended, reduced by two and unsigned-dispatched through the embedded jump table. Mode 2 selects immediate font base `0x006cccd0`; modes 3 and 4 read controlled pointer dwords `0x00713cf0` and `0x006be740`; mode 5 selects `0x006becd0`; mode 6 and out-of-range modes retain initial base `0x006e9340`; modes 7 and 8 select `0x006f7cf0` and `0x00705cf0`. Modes 9 and 10 use controlled low/high extended font pairs from `0x006f7360`/`0x006f7368` and `0x006f7364`/`0x006f736c`; indexes at least `0x9f` subtract `0x9f` and select the high table, while resulting indexes above `0x5a` exit.
+
+The reconstruction preserves the signed clipping gates: negative x/y exit, `y+height > 459` exits, and `x+width > 639` calls controlled right-edge helper `FUN_00408ea0(font_base,zero_extended_color,width,height)` before glyph-source offset calculation. The normal lane offsets the selected font by `width*height*character_index`, computes the framebuffer target as `y*640+x`, scans rows then columns, treats source byte zero as transparent, replaces source byte `0x0f` with the low color byte, copies other nonzero bytes verbatim, and advances rows by `640-width`. Controlled memory sizing rejects out-of-range font/framebuffer accesses rather than reproducing memory corruption. Complete oracle bytes, including the embedded jump table and excluding only trailing padding, are pinned in `test_wave86_glyph_blit_bytes`; native coverage is `test_wave86_glyph_blit`.
+
+## Wave 87: glyph-blit integration
+
+`gpm2_ui_glyph_effect_dispatch` now executes `gpm2_ui_glyph_blit` when controlled framebuffer/font backing is supplied, while retaining the explicit controlled inner-result lane for unmapped memory. `gpm2_ui_text_render` propagates the current mutated global x/y position and character index into that backing for every effect call. Integrated coverage proves real color-key replacement into a controlled framebuffer through both the standalone dispatcher and renderer, while right-edge clipping executes the wave-88 reconstructed `FUN_00408ea0` helper.
+
+
+## Wave 88: right-edge glyph clipping blitter
+
+Virtual addresses in this section.
+
+`FUN_00408ea0` is reconstructed as `gpm2_ui_glyph_clip_blit`. It offsets the selected font by `width*height*character_index`, offsets the framebuffer by `y*640+x`, then scans rows and columns with the same transparent-zero and color-key `0x0f` replacement rules as the normal glyph blitter. The helper preserves an important oracle quirk: the local x-coordinate copy used for the `x < 640` clipping test is never incremented inside the column loop. Consequently, once the initial x coordinate is below 640, every column in the width is processed even when the linear framebuffer write crosses the visible right edge; when the initial x coordinate is at least 640, no columns are processed. The row end still advances the destination by `640-width` exactly as in the oracle.
+
+`gpm2_ui_glyph_blit` now executes this reconstruction for the right-overflow lane instead of using a controlled result lane. Integrated native coverage proves that a glyph starting at x 638 writes linear framebuffer positions 638 and beyond, including the edge-crossing behavior, and returns the row count. Complete oracle bytes are pinned in `test_wave88_glyph_clip_blit_bytes`; native coverage is `test_wave88_glyph_clip_blit` plus the clipping lane in `test_wave86_glyph_blit`.
+
+
+## Wave 89: framebuffer line rasterizers
+
+Virtual addresses in this section.
+
+`FUN_004051f0` is reconstructed as `gpm2_ui_pixel_plot`. It computes the linear framebuffer target as `y*640+x` and writes the low byte of the color dword at `0x006dfb08`. `FUN_00405230` and `FUN_00405280` are reconstructed as `gpm2_ui_line_horizontal` and `gpm2_ui_line_vertical`. Both write the initial point before decrementing their length argument, so a positive length writes exactly that many pixels, while a zero or negative length still writes one pixel. Horizontal advancement is one byte and vertical advancement is 640 bytes.
+
+`FUN_00405410` and `FUN_004054a0` are reconstructed as `gpm2_ui_line_shallow` and `gpm2_ui_line_steep`. They preserve the oracle's Bresenham setup and post-decrement loop shape: the initial point is plotted before the loop, and a nonnegative major-axis delta produces delta plus one total points. The shallow form increments y only when the error term is nonnegative, while the steep form increments y unconditionally and x only when the error term is nonnegative. X movement uses the signed direction argument exactly. Controlled memory sizing rejects out-of-range framebuffer writes rather than reproducing memory corruption.
+
+`gpm2_ui_line_draw` now executes these reconstructions when raster backing is supplied, overwriting the backing color with the low byte of the line color exactly as the dispatcher's write to `0x006dfb08` implies. Because horizontal length is `x2-x1`, the horizontal endpoint coordinate itself is not written. `gpm2_ui_text_render` propagates optional raster backing for underline lines; integrated coverage proves a ten-wide `\&A` underline writes x positions 100 through 109 and leaves x 110 untouched. Complete oracle bytes for all five rasterizers are pinned in `test_wave89_line_rasterizer_bytes`; native coverage is `test_wave89_line_rasterizers`.
+
+
+## Wave 90: control creator
+
+Virtual addresses in this section.
+
+`FUN_00405f00` is reconstructed as `gpm2_ui_control_create`. The function creates the current 64-byte control record at count dword `0x00715088`, using record base `0x006e5700`, then copies the source text into the 50-byte string slot at `0x006dd500 + count*50` and increments the count. The reconstruction preserves the initial width-unit scaling, positional flag priority, unsigned division lanes, control-type priority, image-control resizing, key lowercasing gate, text-width accumulation, truncation-width side writes, centered text offset, type-to-font-dimension jump table, image override writes and final string-copy/count ordering.
+
+Important preserved details include:
+
+- width units are reduced by two for record offset `+0x48` and scaled by 32, while the width argument itself is scaled by 32 in-place;
+- positional flags write back over the x/y argument lanes rather than separate oracle locals;
+- the width/right lane at record offset `+0x58` intentionally uses the pre-initialized record x value before record x is written;
+- control type 2 suppresses the later `+0x58` recomputation;
+- key conversion reads `text[text_limit-1]` only when key, limit and the bit-`0x4000` gate allow it, with `tolower` still a controlled CRT boundary;
+- when the mutable text limit decrements to zero, the current character width minus one is written to `+0x50` and the prior accumulated width to `+0x54`, then the same character is measured again for the total;
+- types 1, 2, 8, 16 and 32 map to dimension pairs `(12,9)`, `(18,15)`, `(3,2)`, `(5,4)` and `(1,0)`; other types leave those fields unchanged unless image control data overrides them;
+- nonzero image data extends right/bottom/width-next positions by `(60,44)` or `(20,20)` for high-bit types, writes image minus one/image to `+0x40/+0x44`, and finally rewrites `+0x34` to one.
+
+Controlled memory sizing rejects an already-full 190-control table, oversized strings and out-of-string key indexing rather than reproducing memory corruption. `gpm2_ui_control_create_wrapper` now executes the reconstruction when source-text and creation backing are supplied; integrated coverage proves the wrapper's separate right/bottom writes are `x+arg4` and `y+arg5`, not additions to the creator's prior right/bottom values. Complete oracle bytes, including the embedded jump table and post-table epilogue omitted by the function-size export, are pinned in `test_wave90_control_create_bytes`; native coverage is `test_wave90_control_create`.
+
+
+## Wave 91: per-control redraw helper
+
+Virtual addresses in this section.
+
+`FUN_00406830` is reconstructed as `gpm2_ui_control_draw`. The helper uses 64-byte control records at `0x006e5700` and 50-byte control text slots at `0x006dd500`. It preserves the early `-1` and hidden-bit exits, the type 4/9/10 content skip, selected image mode-bit `0x40` behavior, special type 8/16/32 and disabled type-2 sprite lanes, immediate type-3 redraw forwarding, repeated type-1 sprite strip construction, image-control sprite selection, color byte `0x006dd4f8 = 0x0b`, type-specific text coordinates, two underline line passes and final rectangle refresh ordering.
+
+Important preserved details include:
+
+- sprite helper `FUN_004097f0` and type-3 helper `FUN_0046f310` were initially counted controlled boundaries and are now optional reconstructed lanes;
+- normal type-1 strip construction emits repeat count plus two sprites, increments the sprite image before and after the repeat loop, and advances x by 32 pixels per repeated cell;
+- type 3 returns immediately after its controlled helper and never reaches the final rectangle refresh;
+- text rendering and underline drawing execute reconstructed `FUN_004039a0` and `FUN_00405530` when controlled backing is supplied;
+- final rectangle refreshes use `(record+0x24, record+0x28, record+0x58, record+0x30+1)` through the reconstructed rectangle chain;
+- controlled memory validation rejects out-of-range control indexes rather than reproducing memory corruption.
+
+`gpm2_ui_control_redraw_update` now executes this reconstruction for each control when controlled control-state and redraw backing are supplied. Complete oracle bytes are pinned in `test_wave91_control_draw_bytes`; native coverage is `test_wave91_control_draw`.
+
+
+## Wave 92: zero-handler control backing integration
+
+`test_wave58_zero_event_queue_handler` now supplies reconstructed backing for both control-creation wrappers and the control redraw update. The integrated zero-event-count path therefore executes `FUN_00405f00` through both `FUN_00406630` wrapper calls, copies text into control slots one and two, increments the controlled control count from one to three, and executes `FUN_00406830` for the redraw pass.
+
+The deeper integration exposed two oracle-ordering details now represented by the test:
+
+- wrapper right/bottom writes are additions to the creator's reconstructed x/y positions, not constants controlled by the wrapper arguments;
+- redraw control index one has control type 4 at record offset `+0x20`, so the type 4/9/10 lane skips content in the mode-4 redraw pass. The preceding type writes at record offset `+0x38` do not determine the redraw type lane.
+
+
+## Wave 93: sprite draw helper
+
+Virtual addresses in this section.
+
+`FUN_004097f0` is reconstructed as `gpm2_ui_sprite_draw`. The helper stages a width-by-height sprite at `0x006ba800`, selecting the sprite cell with signed 32-bit `image*width*height` arithmetic and reading existing screen bytes through base dword `0x006b75f0` at row width 640. Sprite byte values 1–6 are remapped through `0x006bd6e0`; zero and values above 6 copy directly. Controlled boundary `FUN_004112e0` selects the alternate offset-table base. The exact final `FUN_004091c0(0,x,y,width,height,0x006ba800)` blit boundary is counted.
+
+The reconstruction preserves the offset-table quirk: normal sprite values 1–6 use offsets `(0,0x100,0x400,0x500,0x600,0x700)`, while the alternate base makes them use `(0x700,0x800,0x900,0xc00,0xd00,0xe00)`. `gpm2_ui_control_draw` now executes this reconstruction when sprite backing is supplied. Complete oracle bytes are pinned in `test_wave93_sprite_draw_bytes`; native coverage is `test_wave93_sprite_draw` and the integrated type-8 lane in `test_wave91_control_draw`.
+
+
+## Wave 94: transparent blit
+
+`FUN_004091c0` is reconstructed as `gpm2_ui_blit`. Negative image indexes exit before both framebuffer-base global writes; otherwise those writes occur before clipping. The blit is fully clipped unless x/y are nonnegative, `x+width <= 0x27f` and `y+height <= 0x1cb`. It preserves signed image-times-cell source indexing, row width 640, transparent zero source bytes and the exact destination stride. `gpm2_ui_sprite_draw` now executes this reconstruction when blit backing is supplied. Complete oracle bytes are pinned in `test_wave94_blit_bytes`; native coverage is `test_wave94_blit` and integrated sprite coverage in `test_wave93_sprite_draw`.
+
+
+## Wave 95: palette entry probe
+
+`FUN_004112e0` is reconstructed as `gpm2_ui_palette_entry_probe`. A nonzero palette dword `0x00713cf4` counts `GetPaletteEntries(palette,0x68,1,entry)`; the boolean result is exactly `peRed == 0`. Sprite drawing now uses the reconstruction when probe backing is supplied. Complete oracle bytes are pinned in `test_wave95_palette_entry_probe_bytes`.
+
+
+## Wave 96: type-3 control draw setup
+
+`FUN_0046f310` is reconstructed as `gpm2_ui_type3_draw`. It copies control-record x/y/right/bottom fields into the `0x006803a0` draw-state block, writes x+5, normal image field `+0x44`, the caller-supplied text x argument and a zero byte, then forwards `(text,arg4)` to controlled boundary `FUN_00470430`. Type-3 redraw now executes this reconstruction when backing is supplied. Complete oracle bytes are pinned in `test_wave96_type3_draw_bytes`.
+
+
+## Wave 97: window type-3 draw setup
+
+`FUN_0046f3a0` is reconstructed as `gpm2_ui_window_type3_draw`. It is the window-record variant of the wave-96 type-3 setup helper, reading positions at record offsets +4/+8/+12/+16 and normal image at +36 before the same `0x006803a0` draw-state writes and `(text,arg4)` forwarding to controlled `FUN_00470430`. Complete oracle bytes are pinned in `test_wave97_window_type3_draw_bytes`; native coverage is `test_wave97_window_type3_draw`.
+
+## Wave 98: type-3 text and border draw helper
+
+`FUN_00470430` is reconstructed as `gpm2_ui_type3_text_draw`. It consumes the shared `0x006803a0` draw state written by both type-3 setup helpers. The reconstruction preserves the byte-wise flag lanes of the second argument: bit `0x200` selects the byte-present but otherwise unused 28-pixel height local instead of 14; bit `0x100` selects controlled fill boundary `FUN_0049d850`; otherwise, when bit `0x20` is clear, controlled fill boundary `FUN_00409ad0` receives `(x+1,y,width,height,0x700)`. Unless bit `0x80` is set, it draws the four border lines through reconstructed `FUN_00405530`, swapping color 10 and 11 according to bit 1. The second fill lane preserves its asymmetric width arithmetic: the `FUN_0049d850` lane uses full control width and y+12, while the `FUN_00409ad0` lane uses image y and `right-text_x`.
+
+For bit 4 the helper measures exactly the unsigned count stored at `0x0068039c` through reconstructed character-width leaf `FUN_00404210`, then uses `strlen` to choose either five pixels or the width of the character at that count before drawing the color-11 caret line. The controlled loop permits the terminator byte at `text[length]` as the oracle does, but rejects reading beyond it. The helper then writes color byte `0x006dd4f8 = 0x0b`, renders `(text,text_x,image_y,0)` through reconstructed `FUN_004039a0`, and finally refreshes the full control rectangle through reconstructed `FUN_0044d670` when bit 2 is set. `FUN_0049d850` and `FUN_00409ad0` remain counted controlled fill boundaries.
+
+Type-3 control redraw now executes this downstream reconstruction when text backing is supplied; the window-record setup helper has the same optional lane. Complete oracle bytes are pinned in `test_wave98_type3_text_draw_bytes`; native coverage is `test_wave98_type3_text_draw` and integrated coverage in `test_wave91_control_draw`.
+
+## Wave 99: fill and framebuffer copy helpers
+
+`FUN_00409ad0` is reconstructed as `gpm2_ui_remap_fill`. It copies exactly `width` by `height` pixels from screen base `0x006b75f0` to destination base `0x006dd4f4`, using row width 640 and remapping every source byte through `0x006bd6e0 + byte + offset`. Nonpositive dimensions perform no writes. Controlled memory sizing validates both framebuffer ranges and the remap table rather than reproducing out-of-range memory access.
+
+`FUN_0049d850` is reconstructed as `gpm2_ui_framebuffer_copy`. It copies source screen bytes directly to the destination base without remap lookup. Its post-decrement loops are inclusive: nonnegative width and height arguments copy width+1 columns and height+1 rows. The end-of-row adjustment preserves the oracle's net 640-byte row advance. Negative width still performs the outer row count without byte writes; negative height exits before all rows.
+
+Both helpers are integrated behind type-3 text drawing when framebuffer backing is supplied. Complete oracle bytes are pinned in `test_wave99_fill_helper_bytes`; native coverage is `test_wave99_fill_helpers` and integrated coverage in `test_wave91_control_draw`.
+
+## Wave 100: post-command cleanup
+
+`FUN_00518200` is reconstructed as `gpm2_race_command_cleanup`. A nonzero busy byte exits before all side effects. Otherwise it sets then clears the busy byte, conditionally counts the `FUN_00507f90(0x1388)` delay boundary, counts the fixed preparation sequence and applies the command-byte lanes exactly: command `0x14` uses two controlled calls, commands 1 through 10 use the menu/window sequence and clear dword `0x005caf60`, and every entered path ends with the same three controlled tail calls. The reconstruction is integrated behind the zero-event handler when controlled cleanup backing is supplied. Complete oracle bytes are pinned in `test_wave100_command_cleanup_bytes`; native coverage is `test_wave100_command_cleanup`.
+
+## Wave 101: mode-one forwarder
+
+`FUN_00481230` is reconstructed as `gpm2_race_mode1_forward`. It preserves the exact controlled boundary call `FUN_0052c510(1,value)`. Complete oracle bytes are pinned in `test_wave101_mode1_forward_bytes`; native coverage is `test_wave101_mode1_forward`.
+
+## Wave 102: horizontal line strip
+
+`FUN_00407da0` is reconstructed as `gpm2_ui_horizontal_line_strip`. It draws the same horizontal line `(x,y,x2,y,color)` through reconstructed `FUN_00405530` once for every inclusive scanline from y through the final y argument, mutating the oracle y argument lane as it increments. Complete oracle bytes are pinned in `test_wave102_horizontal_line_strip_bytes`; native coverage is `test_wave102_horizontal_line_strip`.
+
+## Wave 103: mode refresh
+
+`FUN_004f55b0` is reconstructed as `gpm2_race_mode_refresh`. When byte `0x0071b320` is nonzero it counts controlled `FUN_004f5610` for modes 1 through 6 in ascending order; every valid path then counts `FUN_004f50e0` with dword `0x0071b324`. Complete oracle bytes are pinned in `test_wave103_mode_refresh_bytes`; native coverage is `test_wave103_mode_refresh`.
+
+## Wave 104: user-interface mode activation
+
+`FUN_00406e20` is reconstructed as `gpm2_ui_mode_activate`. It only enters when signed byte mode `0x006e8ef0` is 10, preserves both bit-8 suppression lanes for controlled `FUN_00408280(2)`, writes mode 11 and color 10, counts `FUN_00407980`, clears the two mode-state dwords, copies byte `0x006e8b00` to `0x007153fc`, and refreshes `(0,0,640,459)` through the reconstructed rectangle chain unless argument bit 4 is set. Complete oracle bytes are pinned in `test_wave104_mode_activate_bytes`; native coverage is `test_wave104_mode_activate`.

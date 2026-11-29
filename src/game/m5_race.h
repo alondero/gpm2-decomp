@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "m5_sim.h"
 #include "m5_track.h"
+#include "m5_ui.h"
 
 #define GPM2_RACE_CAR_COUNT 0x27
 #define GPM2_RACE_CAR_RECORD_SIZE 0x606
@@ -1071,6 +1072,111 @@ int32_t gpm2_race_event_queue_push(int32_t car_index,
                                    uint32_t *queue,
                                    int32_t *queue_count);
 
+/* FUN_00528050 controlled event-queue count read. The oracle returns dword
+   0x0066d3a8 unchanged; the controlled input is the backing dword. Returns -1
+   for invalid controlled input, which is indistinguishable from a legitimate
+   negative dword bit pattern in the oracle projection. */
+int32_t gpm2_race_event_queue_count(const int32_t *queue_count);
+
+#define GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_LIMIT 524
+#define GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS 4
+#define GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_DETAIL 64
+
+typedef struct {
+    const int32_t *event_queue_count;
+    int16_t freeze_word;
+    uint32_t redraw_callback_695f00;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    int32_t network_player_count;
+    const uint32_t *event_queue;
+    int32_t event_queue_capacity;
+    const uint8_t *cars;
+    int32_t car_count;
+    const char *suffix_661140;
+    const uint8_t *ui_records;
+    int32_t ui_record_count;
+    gpm2_ui_state_t *ui_state;
+    uint32_t *field_66d3ac;
+} gpm2_race_event_queue_sync_in_t;
+
+typedef struct {
+    int32_t count;
+    int32_t tail_entered;
+    int32_t network_loop_entered;
+    int32_t players_scanned;
+    int32_t event_reads;
+    int32_t matched_events;
+    int32_t send_calls;
+    int32_t send_players[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    int32_t send_matches[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    int32_t send_payload_sizes[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    int32_t send_leads[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    int32_t send_arg2s[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    int32_t send_message_ids[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    int32_t send_arg4s[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS];
+    uint8_t send_payloads[GPM2_RACE_EVENT_QUEUE_SYNC_SEND_DETAILS]
+                         [GPM2_RACE_EVENT_QUEUE_SYNC_PAYLOAD_DETAIL];
+    int32_t restore_calls;
+    int32_t restore_result;
+    int32_t field66d3ac_writes;
+    int32_t helper5274b0_calls;
+} gpm2_race_event_queue_sync_out_t;
+
+/* FUN_005272f0 controlled positive-event-count synchronization helper. It
+   reconstructs the screen/freeze gates, per-player event filtering, network
+   payload construction, UI record-zero restore, dword 0x0066d3ac clear and
+   final FUN_005274b0 boundary ordering. FUN_00506c40 and FUN_005274b0 remain
+   counted controlled boundaries. Returns 1 when the main tail executes, 0 for
+   an oracle early exit and -1 for controlled-input failure. */
+int32_t gpm2_race_event_queue_sync(const gpm2_race_event_queue_sync_in_t *in,
+                                   gpm2_race_event_queue_sync_out_t *out);
+
+/* FUN_00520e50 controlled command-queue count read. The oracle returns dword
+   0x0066e50c unchanged; the controlled input is the backing dword. Returns -1
+   for invalid controlled input, indistinguishable from a legitimate negative
+   dword bit pattern. */
+int32_t gpm2_race_command_queue_count(const int32_t *queue_count);
+
+/* FUN_00518580 controlled control-strip busy enter helper. It writes busy
+   dword 0x00651108 to 1 and deferred-redraw dword 0x0066d1a8 to zero. Returns
+   1 for a valid controlled invocation and -1 for invalid controlled input. */
+int32_t gpm2_race_control_strip_busy_enter(uint32_t *busy_651108,
+                                           uint32_t *deferred_66d1a8);
+
+#define GPM2_RACE_COMMAND_QUEUE_BROADCAST_PAYLOAD_BYTES 1000u
+#define GPM2_RACE_COMMAND_QUEUE_BROADCAST_MAX_ENTRIES 83
+
+typedef struct {
+    int32_t network_mode;
+    int32_t network_secondary;
+    const int32_t *command_queue_count;
+    const uint8_t *command_queue;
+    int32_t command_queue_capacity;
+} gpm2_race_command_queue_broadcast_in_t;
+
+typedef struct {
+    int32_t count;
+    int32_t entries_copied;
+    int32_t send_calls;
+    int32_t lead;
+    int32_t arg2;
+    int32_t message_id;
+    int32_t arg4;
+    int32_t payload_size;
+    uint8_t payload[GPM2_RACE_COMMAND_QUEUE_BROADCAST_PAYLOAD_BYTES];
+} gpm2_race_command_queue_broadcast_out_t;
+
+/* FUN_00520e70 controlled command-queue network broadcast. In the primary
+   network lane it copies count dword 0x0066e50c and ascending 12-byte triplets
+   from the 16-byte entries at 0x0066dea0, then sends shape
+   (0x42,0,0xfd,0,payload,payload_size) through controlled boundary
+   FUN_00506c40. Counts above 83 overflow the oracle stack payload and are
+   rejected here. Returns 1 for a valid controlled invocation, including gated
+   invocations, and -1 for invalid controlled input. */
+int32_t gpm2_race_command_queue_broadcast(const gpm2_race_command_queue_broadcast_in_t *in,
+                                          gpm2_race_command_queue_broadcast_out_t *out);
+
 
 typedef struct {
     int8_t weather;
@@ -1499,6 +1605,8 @@ typedef struct {
     int32_t lap_clock_enabled;
     uint8_t lap_clock_session_mode;
     int32_t lap_clock_network_active;
+    int16_t lap_clock_action_freeze_word;
+    uint16_t lap_clock_action_network_flags;
     uint8_t *lap_clock_incident_bytes;
     int16_t *session_time_up_hour_word;
     int32_t *stuck_car;
@@ -1550,10 +1658,53 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
 
 
 typedef struct {
+    const uint8_t *car_records;
+    int32_t car_count;
+    const uint8_t *action107_table;
+    int32_t action107_entry_count;
+    uint32_t network_value;
+} gpm2_race_action_message_in_t;
+
+typedef struct {
+    int32_t first_arg;
+    int32_t second_arg;
+    int32_t message_id;
+    int32_t fourth_arg;
+    int32_t payload_pointer_passed;
+    int32_t payload_size;
+} gpm2_race_action_message_send_t;
+
+typedef struct {
+    int32_t send_calls;
+    gpm2_race_action_message_send_t sends[2];
+    int32_t payload_size;
+    int32_t payload[6];
+} gpm2_race_action_message_out_t;
+
+typedef struct {
+    uint32_t network_mode;
+    int16_t freeze_word;
+    uint8_t session_kind;
+    uint16_t network_flags;
+    const uint8_t *car_records;
+    int32_t car_count;
+    const uint8_t *action107_table;
+    int32_t action107_entry_count;
+    uint32_t network_value;
+} gpm2_race_action_forward_in_t;
+
+typedef struct {
+    int32_t inner_calls;
+    int32_t args[5];
+    gpm2_race_action_message_out_t message;
+} gpm2_race_action_forward_out_t;
+
+typedef struct {
     int32_t action;
     int32_t lap_clock_applied;
     int32_t lap_clock_message_events;
     int32_t lap_clock_network_events;
+    gpm2_race_action_forward_out_t lap_clock_action;
     gpm2_race_lap_clock_out_t lap_clock;
     int32_t session_timer_applied;
     gpm2_race_session_timer_out_t session_timer;
@@ -1662,5 +1813,705 @@ int32_t gpm2_race_movement_xy_step(uint8_t *car,
                                    uint8_t positive_probe_tile,
                                    uint8_t negative_probe_tile,
                                    gpm2_race_movement_xy_out_t *out);
+
+typedef struct {
+    int32_t valid;
+    int32_t x;
+    int32_t y;
+    int16_t color;
+} gpm2_race_focus_marker_state_t;
+
+typedef struct {
+    const gpm2_track_geometry_row_t *track_rows;
+    int16_t track_row_count;
+    const gpm2_track_geometry_row_t *pit_rows;
+    int16_t pit_row_count;
+} gpm2_race_focus_marker_in_t;
+
+typedef struct {
+    int32_t erase_calls;
+    int32_t erase_x;
+    int32_t erase_y;
+    int32_t erase_width;
+    int32_t erase_height;
+    int32_t line_calls;
+    int32_t lines[4][5];
+    int32_t screen_x;
+    int32_t screen_y;
+    int32_t source_x;
+    int32_t source_y;
+    int32_t used_pit_row;
+    int32_t used_track_row;
+    int32_t fallback_row;
+} gpm2_race_focus_marker_out_t;
+
+/* FUN_004f7070 focus-car marker helper. Active pit states use the 14-byte
+   pit geometry row indexed by car+0x578; other active states use track rows
+   with the original row-zero fallback near the ends. A nonzero erase_only
+   argument performs only the old-marker erase boundary. The line/erase
+   callee side effects remain controlled boundaries, exposed here in exact
+   argument order. Returns 1 when the marker position was evaluated, 0 for a
+   skipped car state and -1 for controlled-input failure. */
+int32_t gpm2_race_focus_marker_update(const uint8_t *car,
+                                      int32_t erase_only,
+                                      gpm2_race_focus_marker_state_t *marker,
+                                      const gpm2_race_focus_marker_in_t *in,
+                                      gpm2_race_focus_marker_out_t *out);
+
+typedef struct {
+    int32_t window_index;
+    const uint8_t *ui_records;
+    int32_t ui_record_count;
+    int32_t ui_record_index;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    int16_t freeze_word;
+    uint8_t session_kind;
+    const gpm2_race_focus_marker_in_t *marker_in;
+} gpm2_race_focus_marker_window_in_t;
+
+typedef struct {
+    int32_t window_lookup_calls;
+    int32_t window_activate_calls;
+    uint32_t record_offset;
+    int32_t marker_calls;
+    gpm2_race_focus_marker_out_t marker;
+    int32_t post_draw_helper_calls;
+    int32_t window_close_calls;
+    int32_t network_tail_gate_open;
+    int32_t network_message_calls;
+} gpm2_race_focus_marker_window_out_t;
+
+/* FUN_004f6bb0 controlled composition for window record 7. Window manager and
+   post-draw helper bodies remain counted boundaries; the marker helper itself
+   is reconstructed. The oracle's network-message tail is unreachable because
+   its counter is a stack local reset to four on every entry. Returns 1 when
+   the marker position is evaluated, 0 when the helper is not invoked or skips
+   the car state, and -1 for controlled-input failure. */
+int32_t gpm2_race_focus_marker_window_update(const uint8_t *car,
+                                             int32_t erase_only,
+                                             gpm2_race_focus_marker_state_t *marker,
+                                             const gpm2_race_focus_marker_window_in_t *in,
+                                             gpm2_race_focus_marker_window_out_t *out);
+
+typedef struct {
+    uint16_t *tick_counter;
+    uint16_t *de62_word;
+    uint16_t *minute_counter;
+    uint8_t session_kind;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint16_t network_flags;
+    uint8_t *d1cc;
+    uint8_t *current_weather;
+    uint8_t *target_weather;
+    uint8_t *weather_minute_counter;
+    uint8_t weather_volatility;
+    uint32_t *weather_mirror;
+} gpm2_race_session_minute_weather_tail_in_t;
+
+typedef struct {
+    int32_t periodic_helper_calls;
+    int32_t minute_rollovers;
+    int32_t backup_calls;
+    int32_t d1cc_clears;
+    int32_t weather_drift_steps;
+    int32_t refresh_helper_calls;
+    int32_t action066_calls;
+    gpm2_race_action_message_out_t action066[2];
+    int32_t weather_minute_steps;
+    int32_t weather_change_attempts;
+    int32_t weather_changes;
+    int32_t weather_mirror_writes;
+    int32_t region_helper_calls;
+    int32_t message47_count;
+    int32_t message47_codes[2];
+} gpm2_race_session_minute_weather_tail_out_t;
+
+/* Post-scan session-minute and weather tail of FUN_0048b350. The input tick
+   counter is the value already incremented near frame entry. Helper and
+   commentary side effects are counted in oracle order; direct action-0x66
+   network messages execute the reconstructed composer. Returns 1 for a valid
+   controlled invocation and -1 for controlled-input failure. */
+int32_t gpm2_race_session_minute_weather_tail(const gpm2_race_session_minute_weather_tail_in_t *in,
+                                              gpm2_rng_t *rng,
+                                              gpm2_race_session_minute_weather_tail_out_t *out);
+
+typedef struct {
+    uint16_t flags_66e508;
+    gpm2_ui_state_t *ui_state;
+} gpm2_race_screen_update_in_t;
+
+typedef struct {
+    int32_t helper_4877e0_calls;
+    gpm2_ui_screen_refresh_events_t screen_refresh;
+} gpm2_race_screen_update_out_t;
+
+/* FUN_00494020 controlled screen-update gate. When low-byte bit 3 of word
+   0x0066e508 is clear, the oracle calls FUN_004877e0 and then
+   FUN_0044ead0(0). FUN_004877e0 remains a counted controlled boundary; the
+   screen refresh forwarding path is reconstructed. Returns 1 when the gate
+   opens, 0 when suppressed and -1 for controlled-input failure. */
+int32_t gpm2_race_screen_update(const gpm2_race_screen_update_in_t *in,
+                                gpm2_race_screen_update_out_t *out);
+
+/* FUN_004816a0 controlled car-index queue count clear. */
+int32_t gpm2_race_car_index_queue_clear(uint8_t *count_byte);
+
+/* FUN_004816c0 controlled car-index queue append. The oracle performs no
+   bounds validation; queue_capacity is controlled-input validation only.
+   Returns 1 after append and -1 for invalid controlled input. */
+int32_t gpm2_race_car_index_queue_append(uint8_t car_index,
+                                         uint8_t *queue,
+                                         int32_t queue_capacity,
+                                         uint8_t *count_byte);
+
+/* FUN_00481710 controlled car-index queue removal/compaction. Returns 1 when
+   the oracle decrements the count, 0 when the already-empty queue path is
+   taken and -1 for invalid controlled input. */
+int32_t gpm2_race_car_index_queue_remove(int32_t remove_index,
+                                         uint8_t *queue,
+                                         int32_t queue_capacity,
+                                         uint8_t *count_byte);
+
+#define GPM2_RACE_CONTROL_STRIP_COUNT 6
+#define GPM2_RACE_CONTROL_RECORD_STRIDE 64
+
+typedef struct {
+    int16_t freeze_word;
+    uint32_t busy_dword;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint16_t network_flags;
+    int32_t lookup_results[GPM2_RACE_CONTROL_STRIP_COUNT];
+    int32_t activation_results[4];
+    const uint8_t *control_records;
+    int32_t control_record_count;
+} gpm2_race_control_strip_redraw_in_t;
+
+typedef struct {
+    int32_t control_id;
+    int32_t record_index;
+    int32_t cell_index;
+    int32_t x;
+    int32_t y;
+    int32_t width;
+    int32_t height;
+    uint32_t sprite_base;
+    int32_t repaint;
+} gpm2_race_control_strip_draw_t;
+
+typedef struct {
+    int32_t deferred_writes;
+    int32_t lookup_calls;
+    int32_t lookup_ids[GPM2_RACE_CONTROL_STRIP_COUNT];
+    int32_t activation_calls;
+    int32_t activation_ids[4];
+    int32_t draw_calls;
+    gpm2_race_control_strip_draw_t draws[GPM2_RACE_CONTROL_STRIP_COUNT];
+    int32_t repaint_calls;
+    int32_t final_network_suppressed;
+} gpm2_race_control_strip_redraw_out_t;
+
+/* FUN_004823f0 controlled race-control strip redraw. Lookup, window-state,
+   sprite-compositor and repaint helpers remain counted boundaries. The first
+   argument is present for call-shape compatibility but is not read by the
+   oracle. Returns 1 when the freeze/busy gate opens, 0 when the function is
+   suppressed before redrawing, and -1 for controlled-input failure. */
+int32_t gpm2_race_control_strip_redraw(int32_t ignored,
+                                       int32_t repaint,
+                                       uint32_t *deferred_flag,
+                                       const gpm2_race_control_strip_redraw_in_t *in,
+                                       gpm2_race_control_strip_redraw_out_t *out);
+
+
+typedef struct {
+    uint32_t network_mode;
+} gpm2_race_player_message_notice_in_t;
+
+typedef struct {
+    int32_t send_calls;
+    int32_t lead;
+    int32_t arg2;
+    int32_t message_id;
+    int32_t arg4;
+    int32_t payload_size;
+    int32_t payload[2];
+} gpm2_race_player_message_notice_out_t;
+
+/* FUN_00533bf0 controlled network player-message notice. When network mode
+   is nonzero it emits payload [5,arg] through FUN_00506c40 with exact call
+   shape (0x1d,0,0xfb,0,payload,8). The send helper remains a counted
+   controlled boundary. Returns 1 when emitted, 0 when suppressed and -1 for
+   invalid controlled input. */
+int32_t gpm2_race_player_message_notice(int32_t value,
+                                        const gpm2_race_player_message_notice_in_t *in,
+                                        gpm2_race_player_message_notice_out_t *out);
+
+typedef struct {
+    uint16_t *device_id_7191f4;
+    uint32_t *field_61b23c;
+} gpm2_media_stop_in_t;
+
+typedef struct {
+    int32_t mci_calls;
+    uint32_t mci_args[4];
+    int32_t field61b23c_writes;
+} gpm2_media_stop_out_t;
+
+/* FUN_004b38f0 controlled media stop helper. When zero-extended device word
+   0x007191f4 is nonzero it counts mciSendCommandA(device,0x808,2,0); dword
+   0x0061b23c is then cleared unconditionally. The Windows API remains a
+   controlled boundary. */
+int32_t gpm2_media_playback_stop(const gpm2_media_stop_in_t *in,
+                                 gpm2_media_stop_out_t *out);
+
+typedef struct {
+    uint16_t *device_id_7191f4;
+    uint32_t *field_61b23c;
+} gpm2_media_close_in_t;
+
+typedef struct {
+    int32_t stop_calls;
+    gpm2_media_stop_out_t stop;
+    int32_t close_mci_calls;
+    uint32_t close_mci_args[4];
+    int32_t device_id_writes;
+} gpm2_media_close_out_t;
+
+/* FUN_004b38b0 controlled media close helper. It executes FUN_004b38f0, then
+   for a nonzero device word counts mciSendCommandA(device,0x804,2,0) and
+   clears the device word. */
+int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,
+                                gpm2_media_close_out_t *out);
+
+typedef struct{uint8_t *busy_71be94;uint32_t *gate_57b2ee;uint8_t *command_6510d0;uint32_t *dword_5caf60;}gpm2_race_command_cleanup_in_t;
+typedef struct{int32_t entered;int32_t delay_calls;int32_t prep_calls[5];int32_t command14_calls[2];int32_t command_range_calls[8];int32_t tail_calls[3];int32_t dword_writes;}gpm2_race_command_cleanup_out_t;
+int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_race_command_cleanup_out_t *out);
+
+typedef struct {
+    uint16_t *flags_66e508;
+    uint32_t *field_66d3b8;
+    uint32_t *field_638cf4;
+    uint32_t redraw_callback_695f00;
+    const gpm2_race_control_strip_redraw_in_t *strip_in;
+    uint32_t *strip_deferred_flag;
+} gpm2_race_frame_timer_stop_in_t;
+
+typedef struct {
+    int32_t field66d3b8_writes;
+    int32_t field638cf4_write;
+    int32_t timer_stop_calls;
+    int32_t control_strip_calls;
+    int32_t control_strip_first_arg;
+    int32_t control_strip_repaint_arg;
+    int32_t control_strip_result;
+    gpm2_race_control_strip_redraw_out_t control_strip;
+} gpm2_race_frame_timer_stop_out_t;
+
+/* FUN_00487760 controlled frame-timer stop helper. The oracle clears dword
+   0x0066d3b8, conditionally latches prior bit 0x100 state into dword
+   0x00638cf4, clears bit 0x100 from word 0x0066e508, calls FUN_00407920,
+   and redraws the race-control strip as FUN_004823f0(0,1) when callback
+   dword 0x00695f00 equals race-screen callback 0x00481250. FUN_00407920
+   remains a counted boundary; the control-strip redraw is reconstructed.
+   Returns 1 for a valid controlled invocation and -1 for invalid input. */
+int32_t gpm2_race_frame_timer_stop(const gpm2_race_frame_timer_stop_in_t *in,
+                                   gpm2_race_frame_timer_stop_out_t *out);
+
+typedef struct {
+    uint16_t *flags_66e508;
+    const int32_t *command_queue_count;
+    const gpm2_race_command_queue_broadcast_in_t *command_queue_broadcast;
+    const gpm2_media_close_in_t *media_close;
+    const gpm2_ui_window_region_update_in_t *window_region_update;
+    const gpm2_ui_control_redraw_update_in_t *control_redraw_update;
+    const gpm2_ui_control_create_wrapper_in_t *control_create_first;
+    const gpm2_ui_control_create_wrapper_in_t *control_create_second;
+    int16_t freeze_word_66d40a;
+    uint32_t *busy_651108;
+    uint32_t *deferred_66d1a8;
+    const gpm2_race_frame_timer_stop_in_t *timer_stop;
+    uint8_t *field_54df40;
+    uint8_t *ui_records;
+    int32_t ui_record_count;
+    gpm2_ui_state_t *ui_state;
+    const uint8_t *command_queue;
+    int32_t command_queue_capacity;
+    uint8_t *command_code_6510d0;
+    uint32_t *field_647488;
+    uint32_t *field_71508c;
+    uint32_t control_count_after_first_create;
+    uint32_t capture_value_6e932c;
+    uint32_t *field_61b250;
+    uint32_t *field_61b258;
+    int32_t helper517340_result;
+    const gpm2_race_command_cleanup_in_t *command_cleanup;
+} gpm2_race_zero_event_queue_handler_in_t;
+
+typedef struct {
+    int32_t command_count_calls;
+    int32_t command_count;
+    int32_t main_entered;
+    int32_t busy_enter_calls;
+    int32_t busy_enter_result;
+    int32_t helper520e70_calls;
+    int32_t command_queue_broadcast_result;
+    gpm2_race_command_queue_broadcast_out_t command_queue_broadcast;
+    int32_t timer_stop_calls;
+    int32_t timer_stop_result;
+    gpm2_race_frame_timer_stop_out_t timer_stop;
+    int32_t field54df40_writes;
+    int32_t group_update_calls;
+    int32_t group_update_result;
+    uint32_t group_hidden_window_handles[6];
+    int32_t command_code;
+    int32_t command_code_writes;
+    int32_t field647488_writes;
+    int32_t helper405b30_calls;
+    int32_t helper405b30_args[6];
+    int32_t field71508c_or_writes;
+    int32_t helper406630_calls;
+    int32_t helper406630_args[2][5];
+    int32_t control_create_results[2];
+    gpm2_ui_control_create_wrapper_out_t control_create[2];
+    int32_t control_type_write_indexes[2];
+    uint32_t control_type_write_values[2];
+    int32_t capture_calls;
+    int32_t capture_result;
+    int32_t helper406770_calls;
+    int32_t helper406770_arg;
+    int32_t control_redraw_update_result;
+    gpm2_ui_control_redraw_update_out_t control_redraw_update;
+    int32_t command_body_entered;
+    int32_t helper4b38b0_calls;
+    int32_t media_close_result;
+    gpm2_media_close_out_t media_close;
+    int32_t field61b250_writes;
+    int32_t field61b258_writes;
+    int32_t helper40faa0_calls;
+    int32_t helper40faa0_arg;
+    int32_t ui_715a28_update_result;
+    gpm2_ui_715a28_update_out_t ui_715a28_update;
+    int32_t helper411d80_calls;
+    int32_t helper411d80_args[2];
+    int32_t window_region_update_result;
+    gpm2_ui_window_region_update_out_t window_region_update;
+    int32_t helper517340_calls;
+    int32_t helper517340_result;
+    int32_t helper518200_calls;
+    int32_t command_cleanup_result;
+    gpm2_race_command_cleanup_out_t command_cleanup;
+} gpm2_race_zero_event_queue_handler_out_t;
+
+/* FUN_00517190 controlled zero-event-count command handler. The oracle's loop
+   scaffolding has no reachable repeat edge: at most one command body executes,
+   then both paths reach the epilogue. UI creation and command-processing
+   helpers remain counted controlled boundaries; their exact arguments are
+   exposed in the output. Returns 1 when the main sequence is entered, 0 when
+   an oracle gate exits first and -1 for invalid controlled input. */
+int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_handler_in_t *in,
+                                           gpm2_race_zero_event_queue_handler_out_t *out);
+
+typedef struct {
+    uint8_t *queue;
+    int32_t queue_capacity;
+    uint8_t *count_byte;
+    const uint8_t *cars;
+    int32_t car_count;
+} gpm2_race_queue_first_process_in_t;
+
+typedef struct {
+    int32_t count_result;
+    int32_t processed_car_index;
+    int32_t helper_5131c0_calls;
+    int32_t helper_5131c0_args[3];
+    int32_t remove_calls;
+    int32_t remove_result;
+    int32_t helper_5166c0_calls;
+} gpm2_race_queue_first_process_out_t;
+
+/* FUN_00481790 controlled queue-first processing step. The nonempty branch
+   reads queue byte zero, passes car (+0x24 signed word, +0x26 byte, 1) to the
+   still-controlled FUN_005131c0 boundary, then removes queue index zero using
+   the wave-45 reconstruction. The empty branch counts FUN_005166c0. Returns 1
+   for a valid controlled invocation and -1 for controlled-input failure. */
+int32_t gpm2_race_car_index_queue_process_first(const gpm2_race_queue_first_process_in_t *in,
+                                                gpm2_race_queue_first_process_out_t *out);
+
+/* FUN_004816f0 controlled car-index queue count read. The exact purpose of the
+   queue is still inferred from its frame-time append/remove use; this helper
+   preserves only the zero-extended byte read. Returns -1 for invalid
+   controlled input. */
+int32_t gpm2_race_car_index_queue_count(const uint8_t *count_byte);
+
+typedef struct {
+    gpm2_ui_state_t *state;
+    uint32_t window_visible;
+    const gpm2_ui_client_update_input_t *client_input;
+} gpm2_race_frame_ui_cycle_in_t;
+
+typedef struct {
+    int32_t focus_car_index;
+    gpm2_race_focus_marker_state_t *marker;
+    const gpm2_race_focus_marker_window_in_t *window_in;
+    int32_t helper_4816f0_result;
+    const uint8_t *car_index_queue_count_byte;
+    int32_t helper_528050_result;
+    const int32_t *event_queue_count;
+    const gpm2_race_event_queue_sync_in_t *event_queue_sync;
+    const gpm2_race_zero_event_queue_handler_in_t *zero_event_handler;
+    int16_t field_67d9d6;
+    const gpm2_race_session_minute_weather_tail_in_t *session_tail;
+    const gpm2_race_frame_ui_cycle_in_t *ui_cycle;
+    const gpm2_race_screen_update_in_t *screen_update;
+    const void *positive_branch;
+    void *positive_branch_out;
+} gpm2_race_frame_focus_in_t;
+
+typedef struct {
+    int32_t erase_calls;
+    int32_t erase_result;
+    gpm2_race_focus_marker_window_out_t erase;
+    int32_t frame_result;
+    gpm2_race_frame_tick_out_t frame;
+    int32_t session_tail_calls;
+    gpm2_race_session_minute_weather_tail_out_t session_tail;
+    int32_t helper_4816f0_calls;
+    int32_t helper_4816f0_result;
+    int32_t helper_528050_calls;
+    int32_t helper_528050_result;
+    int32_t helper_517190_calls;
+    int32_t helper_517190_result;
+    gpm2_race_zero_event_queue_handler_out_t zero_event_handler;
+    int32_t helper_5272f0_calls;
+    int32_t helper_5272f0_result;
+    gpm2_race_event_queue_sync_out_t event_queue_sync;
+    int32_t helper_494020_calls;
+    int32_t helper_494020_result;
+    gpm2_race_screen_update_out_t helper_494020;
+    int32_t record_lookup_calls;
+    int32_t record_lookup_result;
+    int32_t record_group_calls;
+    int32_t record_group_index;
+    int32_t record_group_result;
+    int32_t record_group_activation_result;
+    int32_t record_group_draw_calls;
+    int32_t record_group_close_calls;
+    gpm2_ui_client_update_events_t record_group_client_events;
+    int32_t redraw_calls;
+    int32_t redraw_result;
+    gpm2_race_focus_marker_window_out_t redraw;
+    int32_t positive_branch_calls;
+    int32_t positive_branch_result;
+} gpm2_race_frame_focus_out_t;
+
+/* Controlled ordering slice of FUN_0048b350 around the two focus-marker
+   wrapper calls. The erase call is placed before the reconstructed car scan;
+   after that scan the oracle helper chain is counted in order and the redraw
+   call is reached only on the negative FUN_004816f0 path when the freeze word
+   is nonzero. When car_index_queue_count_byte is supplied, FUN_004816f0 executes
+   as the reconstructed count read; otherwise the legacy injected result is
+   used. When event_queue_count is supplied, FUN_00528050 executes as the
+   reconstructed count read; otherwise the legacy injected result is used.
+   When event_queue_sync is supplied, positive counts execute reconstructed
+   FUN_005272f0 instead of only counting that boundary. When screen_update is
+   supplied, FUN_00494020 similarly executes in
+   the freeze-zero branch. The freeze-active record lookup executes the
+   reconstructed
+   identity helper. When the optional controlled user-interface environment is
+   supplied, the wave-42 FUN_004f54e0 forwarder executes before redraw;
+   otherwise only its argument is exposed as a counted boundary. The positive
+   FUN_004816f0 branch and the intervening race-loop
+   body remain outside this slice unless positive_branch is supplied. Returns 1 for a valid controlled invocation
+   and -1 for controlled-input failure. */
+int32_t gpm2_race_frame_focus_ordered_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                           int32_t car_count,
+                                           uint8_t session_kind,
+                                           const gpm2_race_frame_tick_in_t *frame_in,
+                                           const gpm2_race_frame_focus_in_t *focus_in,
+                                           gpm2_rng_t *rng,
+                                           gpm2_race_frame_focus_out_t *out);
+
+/* FUN_00532960 gated five-argument forwarder. The callee body at
+   FUN_005329d0 remains a controlled boundary; this reconstruction preserves
+   the oracle gate and exposes the exact forwarded argument order. Returns 1
+   when forwarding occurs, 0 when suppressed and -1 for controlled-input
+   failure. */
+int32_t gpm2_race_action_forward(int32_t arg1,
+                                 int32_t arg2,
+                                 int32_t arg3,
+                                 int32_t arg4,
+                                 int32_t arg5,
+                                 const gpm2_race_action_forward_in_t *in,
+                                 gpm2_race_action_forward_out_t *out);
+
+
+/* FUN_005329d0 controlled race action message composer. The network send
+   helper FUN_00506c40 remains a counted boundary; payload construction and
+   message-id ordering are reconstructed. Returns 1 for a valid controlled
+   invocation and -1 for invalid controlled input. */
+int32_t gpm2_race_action_message(int32_t arg1,
+                                 int32_t arg2,
+                                 int32_t arg3,
+                                 int32_t arg4,
+                                 int32_t arg5,
+                                 const gpm2_race_action_message_in_t *in,
+                                 gpm2_race_action_message_out_t *out);
+
+typedef struct {
+    int32_t window_state_result;
+} gpm2_race_key_one_icon_cycle_in_t;
+
+typedef struct {
+    int32_t window_lookup_calls;
+    int32_t icon_calls;
+    int32_t icon_code;
+    int32_t icon_second_arg;
+    uint8_t next_cycle_index;
+} gpm2_race_key_one_icon_cycle_out_t;
+
+/* FUN_004810e0 controlled key-one icon cycle. The window-state query and
+   icon-write helper remain counted boundaries; the oracle's global control
+   write, code selection, byte increment and wrap are reconstructed. Returns
+   1 when the icon boundary is emitted and -1 for controlled-input failure. */
+int32_t gpm2_race_key_one_icon_cycle(uint8_t *cycle_index,
+                                     uint32_t *control_flag,
+                                     const gpm2_race_key_one_icon_cycle_in_t *in,
+                                     gpm2_race_key_one_icon_cycle_out_t *out);
+
+typedef struct {
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    const uint8_t *network_slot_bytes;
+    int32_t network_slot_byte_count;
+    int8_t field_67db2b;
+    uint8_t session_kind;
+    int32_t helper_50bb50_result;
+    const uint8_t *cars;
+    int32_t car_count;
+} gpm2_race_player_slot_flag_in_t;
+
+typedef struct {
+    int32_t dead_index;
+    int32_t helper_50bb50_calls;
+    int32_t helper_50bb50_args[2];
+    int32_t network_byte_result;
+    int32_t checked_car_index;
+    int32_t checked_car_state;
+} gpm2_race_player_slot_flag_out_t;
+
+/* FUN_005134f0 controlled player-slot status flag. FUN_0050bb50 remains an
+   injected counted boundary. The oracle's network-byte, session and car-state
+   lanes are reconstructed; car input is required only on the lane that reads
+   state word +0x06. Returns the oracle byte/flag result or -1 for invalid
+   controlled input. */
+int32_t gpm2_race_player_slot_flag(int32_t player_index,
+                                   int32_t slot_index,
+                                   const gpm2_race_player_slot_flag_in_t *in,
+                                   gpm2_race_player_slot_flag_out_t *out);
+
+typedef struct {
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    const uint8_t *network_slot_bytes;
+    int32_t network_slot_byte_count;
+    int8_t field_67db2b;
+    uint8_t session_kind;
+    uint16_t flags_66e508;
+    uint32_t field_718758_initial;
+    uint32_t field_718758_before_send;
+    uint32_t field_71be78;
+    int32_t helper_50bb50_results[3];
+    const uint8_t *cars;
+    int32_t car_count;
+} gpm2_race_player_message_in_t;
+
+typedef struct {
+    int32_t helper_531520_calls;
+    int32_t helper_531520_arg;
+    int32_t slot_flag_calls;
+    int32_t slot_flag_slots[3];
+    int32_t slot_flag_results[3];
+    int32_t helper50bb50_calls;
+    int32_t car_states[3];
+    int32_t car_bytes[3];
+    int32_t send_calls;
+    int32_t lead;
+    int32_t arg2;
+    int32_t message_id;
+    int32_t arg4;
+    int32_t payload_size;
+    int32_t payload[16];
+    int32_t helper5131c0_calls;
+} gpm2_race_player_message_out_t;
+
+/* FUN_00513300 controlled player-message composer/sender. It integrates the
+   wave-49 slot flag helper, preserves the 16-dword payload and network-send
+   gate, and keeps FUN_00531520/FUN_00506c40 as counted boundaries. The
+   byte-present FUN_005131c0 block at the end of the oracle is unreachable and
+   therefore is not executed. Returns 1 for a valid controlled invocation and
+   -1 for invalid controlled input. */
+int32_t gpm2_race_player_message(int32_t player_index,
+                                 int32_t arg2,
+                                 int32_t arg3,
+                                 const gpm2_race_player_message_in_t *in,
+                                 gpm2_race_player_message_out_t *out);
+
+typedef struct {
+    uint8_t *queue;
+    int32_t queue_capacity;
+    uint8_t *count_byte;
+    const uint8_t *cars;
+    int32_t car_count;
+    int16_t freeze_word;
+    int16_t field_67d9d6;
+    uint32_t network_mode;
+    const gpm2_race_frame_timer_stop_in_t *timer_stop;
+    const gpm2_race_player_message_notice_in_t *notice;
+    const gpm2_race_player_message_in_t *message;
+} gpm2_race_positive_queue_branch_in_t;
+
+typedef struct {
+    int32_t initial_count;
+    int32_t branch_entered;
+    int32_t timer_stop_calls;
+    int32_t timer_stop_result;
+    gpm2_race_frame_timer_stop_out_t timer_stop;
+    int32_t network_branch;
+    int32_t second_count;
+    int32_t queued_car_index;
+    int32_t player_index;
+    int32_t duplicate_seen;
+    int32_t notice_calls;
+    int32_t notice_result;
+    gpm2_race_player_message_notice_out_t notice;
+    int32_t message_calls;
+    int32_t message_result;
+    gpm2_race_player_message_out_t message;
+    int32_t seen_write_index;
+    int32_t queue_process_calls;
+    int32_t queue_process_result;
+    gpm2_race_queue_first_process_out_t queue_process;
+} gpm2_race_positive_queue_branch_out_t;
+
+/* Positive-count tail branch of FUN_0048b350. The reconstruction composes
+   FUN_00487760, FUN_00533bf0, FUN_00513300 and FUN_00481790 in oracle order.
+   The oracle's network loop has no reachable increment edge and therefore can
+   process only queue index zero. The four-byte seen array is memory-unsafe for
+   out-of-range player or queue indexes in the original; the controlled
+   reconstruction rejects those inputs instead. Returns 1 for a valid
+   controlled invocation and -1 for invalid controlled input. */
+int32_t gpm2_race_positive_queue_branch(const gpm2_race_positive_queue_branch_in_t *in,
+                                        gpm2_race_positive_queue_branch_out_t *out);
+
+
+typedef struct{int32_t placeholder;}gpm2_race_mode1_forward_in_t;
+typedef struct{int32_t helper52c510_calls;int32_t helper52c510_args[2];}gpm2_race_mode1_forward_out_t;
+int32_t gpm2_race_mode1_forward(int32_t value,const gpm2_race_mode1_forward_in_t *in,gpm2_race_mode1_forward_out_t *out);
+
+typedef struct{const uint8_t *enabled_71b320;uint32_t value_71b324;}gpm2_race_mode_refresh_in_t;
+typedef struct{int32_t loop_calls;int32_t loop_args[6];int32_t final_calls;uint32_t final_arg;}gpm2_race_mode_refresh_out_t;
+int32_t gpm2_race_mode_refresh(const gpm2_race_mode_refresh_in_t *in,gpm2_race_mode_refresh_out_t *out);
 
 #endif

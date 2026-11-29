@@ -17,7 +17,7 @@ def main():
     content = '\r\n'.join([
         '@echo off',
         'call "%s" x86 %s >nul' % (VCVARS, SDK_VERSION),
-        'cl /nologo /W4 /WX /O2 /Isrc\\game src\\game\\m5_sim.c src\\game\\m5_career.c src\\game\\m5_race.c src\\game\\m5_track.c src\\game\\m5_pcx.c tests\\native\\m5_sim_test.c /link /OUT:build\\m5-sim-test.exe || exit /b 1',
+        'cl /nologo /W4 /WX /O2 /Isrc\\game src\\game\\m5_sim.c src\\game\\m5_career.c src\\game\\m5_race.c src\\game\\m5_track.c src\\game\\m5_pcx.c src\\game\\m5_ui.c tests\\native\\m5_sim_test.c /link /OUT:build\\m5-sim-test.exe || exit /b 1',
         'exit /b 0',
         ''
     ])

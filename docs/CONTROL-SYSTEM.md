@@ -196,3 +196,137 @@ Control 14 calls `FUN_00465780(3)`. Controls 15 and 16 call `FUN_00464f30(2)` an
 
 The Internal “not your team” dialog uses the same pair of design-plan messages as the External path, with adjacent resource IDs.
 
+
+
+## UI record restore
+
+Virtual addresses in this section.
+
+`FUN_004f81f0(index)` is the central UI record restore helper. It first writes the argument to selected-window dword `0x0071b33c`, then selects a 21,850-byte (`0x555a`) record from base `0x0058abc0`. The multiply chain is 8x, 24x, 97x, 873x, 874x, 4370x, with the final times-five folded into x86 memory addressing. This is the same record stride used by the race focus-marker window wrapper. That wrapper's compared addresses `0x0058abc8` and `0x0058abcc` are therefore record offsets `+8` and `+0x0c`, not offsets zero and four from the true record base.
+
+The helper restores these dwords in oracle order:
+
+| Record offset | Restored global | Current meaning |
+|---:|---:|---|
+| `+0x000c` | `0x00713d40` | unknown |
+| `+0x5542` | `0x006dd4f4` | WinG framebuffer pointer |
+| `+0x5546` | `0x006f7380` | WinG memory context |
+| `+0x554a` | `0x006b75f0` | background buffer pointer |
+| `+0x0018` | `0x006909fc` | unknown |
+| `+0x001c` | `0x006b741c` | unknown |
+| `+0x0020` | `0x00695f00` | unknown |
+| `+0x0024` | `0x00695f04` | current screen callback |
+| `+0x0028` | `0x00695f08` | unknown |
+| `+0x002c` | `0x006be6f0` | unknown |
+| `+0x0030` | `0x006be6f4` | unknown |
+| `+0x0034` | `0x006be6f8` | unknown |
+| `+0x0038` | `0x0071760c` | primary control count |
+| `+0x003c` | `0x00695f14` | focused/default control |
+| `+0x0044` | `0x00690a00` | unknown |
+| `+0x0048` | `0x006973c0` | input/state value |
+| `+0x004c` | `0x00695f10` | unknown |
+| `+0x0050` | `0x00695f18` | unknown |
+| `+0x0054` | `0x00690a08` | unknown |
+| `+0x0058` | `0x00695ef0` | unknown |
+
+After those scalar restores it performs three ordered `MSVCRT20.dll::memcpy` operations:
+
+1. 12,160 bytes (`0x2f80`) from record `+0x005c` to the primary control table at `0x00692f70`;
+2. 50 bytes (`0x32`) from record `+0x2fdc` to the table at `0x00692f30`;
+3. 9,500 bytes (`0x251c`) from record `+0x300e` to the control text table at `0x00690a10`.
+
+The three source payloads are contiguous: the first ends at `+0x2fdc`, the second at `+0x300e`, and the third at `+0x552a`. Only after the copies does the helper restore record dword `+0x552a` to `0x00692f6c`. Record bytes `+0x552e..+0x5541` and the final `+0x554e..+0x5559` are not restored by this function.
+
+This is reconstructed as `gpm2_ui_record_restore` in `src/game/m5_ui.c`. `gpm2_ui_state_t` projects the restored globals and copied tables without executing renderer or window-manager side effects. Controlled validation rejects negative or out-of-range record indexes instead of reproducing out-of-bounds memory access. Oracle byte pins are in `test_wave19_ui_record_restore_bytes`; native coverage is `test_wave19_ui_record_restore`. The semantic meaning of the unknown scalar fields, exact caller integration and the window-manager helpers that consume the restored state remain open.
+
+## UI record capture
+
+Virtual addresses in this section.
+
+`FUN_004f7d80(index,value)` is the capture counterpart to `FUN_004f81f0`. It uses the same 21,850-byte record stride and true record base `0x0058abc0`, but writes live UI state into the selected record. The first four captures depend on the index:
+
+| Record offset | Index zero source | Nonzero index source |
+|---:|---:|---:|
+| `+0x000c` | dword `0x006e932c` | argument `value` |
+| `+0x5542` | dword `0x0058aa10` | dword `0x006dd4f4` |
+| `+0x5546` | dword `0x006dfa20` | dword `0x006f7380` |
+| `+0x554a` | dword `0x006b75ec` | dword `0x006b75f0` |
+
+The nonzero branch is entered for every index other than zero, so negative indexes would use it in the uncontrolled original. The zero branch therefore ignores `value` entirely. Within the zero branch the write order is `+0x000c`, `+0x5542`, `+0x554a`, `+0x5546`; within the nonzero branch it is `+0x000c`, `+0x5546`, `+0x5542`, `+0x554a`. These fields do not overlap, but the reconstruction preserves the oracle order.
+
+After that branch the helper writes constant dword 1 to record offset `+8`; this is an enable/active flag rather than captured state. It then captures the same scalar lane as the restore helper at offsets `+0x18`, `+0x1c`, `+0x20`, `+0x24`, `+0x28`, `+0x2c`, `+0x30`, `+0x34`, `+0x38`, `+0x3c`, `+0x44`, `+0x48`, `+0x4c`, `+0x50`, `+0x54` and `+0x58`, in that order, from the corresponding live globals listed in the restore table. The capture has one additional dword in this sequence: record `+0x40` receives live dword `0x00717610`. `FUN_004f81f0` does not restore `+0x40`.
+
+The next capture is also not mirrored by restore: byte `0x006e8ef0` is sign-extended to a dword and written at record `+0x553e`. The three table copies then run in the opposite direction to restore, in this order:
+
+1. 12,160 bytes (`0x2f80`) from the primary control table at `0x00692f70` to record `+0x005c`;
+2. 50 bytes (`0x32`) from the table at `0x00692f30` to record `+0x2fdc`;
+3. 9,500 bytes (`0x251c`) from the control text table at `0x00690a10` to record `+0x300e`.
+
+Only after those copies does record `+0x552a` receive live dword `0x00692f6c`. The original helper returns void.
+
+This is reconstructed as `gpm2_ui_record_capture` in `src/game/m5_ui.c`. The controlled interface returns 1 after a valid capture and -1 for null or out-of-range controlled inputs; it does not attempt to reproduce uncontrolled out-of-bounds memory access. Oracle byte pins are in `test_wave20_ui_record_capture_bytes`; native coverage is `test_wave20_ui_record_capture`. Exact caller integration, the meaning of the index-zero backing fields and the reason restore omits `+0x40`/`+0x553e` remain open.
+
+## Root UI record initialization
+
+`FUN_004f8990` is the small startup/root-record wrapper around capture. It writes record-zero dwords `+0=-1`, `+4=0`, `+0x14=0` and `+0x10=0` in that order, then calls `FUN_004f7d80(0, dword 0x006e932c)`. Because index-zero capture ignores its second argument and independently reloads `0x006e932c`, the argument is redundant but preserved in the reconstruction. This is reconstructed as `gpm2_ui_root_record_capture`; byte pins are `test_wave21_root_record_capture_bytes` and native coverage is `test_wave21_root_record_capture`.
+
+## Record-group update
+
+`FUN_004f5540` copies selected-window dword `0x0071b33c` to `0x0071b324`, invokes reconstructed `FUN_004f56e0`/`gpm2_ui_record_hide_window` for indexes 1 through 6 in ascending order, then calls `FUN_004f7d80(0, dword 0x006e932c)` only when `0x00713d40` equals `0x006e932c`. Reconstructed as `gpm2_ui_record_group_update`; the hide outcomes are exposed as controlled handles. Pins: `test_wave22_record_group_update_bytes`; native coverage: `test_wave22_record_group_update`.
+
+## Record-window hide
+
+`FUN_004f56e0(index)` exits for a signed negative index. Otherwise it uses the stride-21,850 record table and requires both record `+0x0c` (window handle/value) and record `+8` (active flag) to be nonzero. When both are nonzero it calls `USER32.dll::ShowWindow(record[+0x0c], 0)`, hiding the window. Reconstructed as `gpm2_ui_record_hide_window`; pins `test_wave23_record_hide_window_bytes`, native coverage `test_wave23_record_hide_window`. Wave 24 integrates this helper into the wave-22 group update: valid controlled input now supplies at least seven records, records 1..6 are hidden in ascending order and the controlled output reports which handles would reach `ShowWindow`.
+
+## Window activation stack
+
+`FUN_004f86d0(index)` activates a UI record using byte depth `0x0071b344`. If depth is 10, it emits `MessageBeep(0x10)` and returns -1; argument -1 also returns -1 without a beep unless depth is already 10. Otherwise it pushes the current handle/context/framebuffer/background/window index into five parallel dword stacks at `0x005b01d0`, `0x005b0140`, `0x005b0170`, `0x005b01a0` and `0x0058aae0`, selects the new record, preloads its handle and three buffer fields, calls `FUN_004f81f0(index)`, increments the byte depth and returns `index`. Reconstructed as `gpm2_ui_window_activate`; pins `test_wave25_window_activate_bytes`, native coverage `test_wave25_window_activate`.
+
+## Window close/pop
+
+`FUN_004f8830` pops byte depth `0x0071b344`. Depth zero emits `MessageBeep(0x30)` and returns the current window index. Otherwise depth is decremented first; if the stacked background pointer is zero it emits `MessageBeep(0)` and returns the current index. For a nonzero background it reads the stacked record index, queries `IsWindowVisible` with that record's `+0x0c` handle, and skips restore only when visibility is false and the index is nonzero; that path calls `FUN_004f50e0(0)`. Otherwise it writes the stacked index to the selected-window global, restores the four stacked state fields in oracle order, invokes `FUN_004f81f0(index)` and returns the selected window index. Reconstructed as `gpm2_ui_window_close` with controlled visibility and integrated `FUN_004f50e0(0)` focus events; pins `test_wave26_window_close_bytes`, native coverage `test_wave26_window_close`.
+
+## Record-window focus/activation
+
+`FUN_004f50e0(index)` requires both record `+0x0c` and active flag `+8` to be nonzero. When modal/hook globals `0x00715000` and `0x006e5710` are both nonzero it first calls `SetWindowLongA(0x00715000,-4,0x006973d4)`, sends `SendMessageA(0x00715000,0x112,0xf060,0)` and clears `0x00715000`. It then calls `BringWindowToTop(record[+0x0c])`, `SetActiveWindow(record[+0x0c])` and `FUN_004f81f0(index)` in that order. Reconstructed as `gpm2_ui_record_focus_window`; pins `test_wave27_record_focus_window_bytes`, native coverage `test_wave27_record_focus_window`.
+
+Wave 28 integrates the reconstructed focus helper into `gpm2_ui_window_close`: the invisible nonzero-index branch now executes `gpm2_ui_record_focus_window(0)` and exposes its controlled window events rather than merely counting the boundary.
+
+## Record identity lookup and validation
+
+`FUN_004f58c0(identity)` scans records 0 through 6 in ascending order. A match requires active flag `+8` to be nonzero and record identity dword `+0` to equal the argument; it returns the first index or -1. `FUN_004f5810(index)` returns 1 only for signed index 0..6 with both record `+0x0c` and active flag `+8` nonzero, otherwise 0. `FUN_004f5890(identity)` composes lookup with validation; although the pseudocode signature looks void, the validator result remains in EAX and is therefore the effective return value. These are reconstructed as `gpm2_ui_record_index_from_id`, `gpm2_ui_record_index_active` and `gpm2_ui_record_id_active`. Pins `test_wave29_record_lookup_validation_bytes`; native coverage `test_wave29_record_lookup_validation`.
+
+## Record-window activation cycle
+
+`FUN_004f5770(index)` starts with a local success value of 1, exits for a signed negative index and requires both record `+0x0c` and active flag `+8` to be nonzero. It then calls `FUN_004f86d0(index)`. Only activation result -1 changes success to zero. Regardless of that result it calls the still-controlled `FUN_004f5ec0` helper; finally it calls `FUN_004f8830` only when success remains nonzero. The reconstruction is `gpm2_ui_record_window_cycle`, with the helper counted as a controlled boundary. Pins `test_wave30_record_window_cycle_bytes`; native coverage `test_wave30_record_window_cycle`.
+
+## Ascending activation-cycle caller
+
+`FUN_004f5500` is a narrow ascending loop: local index starts at 1, the loop continues while signed index is below 7, and each iteration calls `FUN_004f5770(index)` before incrementing. It is reconstructed as `gpm2_ui_record_window_cycle_group`, which executes the reconstructed cycle for records 1 through 6 and exposes controlled ordering/count evidence for the remaining `FUN_004f5ec0` boundary. Pins `test_wave31_record_window_cycle_group_bytes`; native coverage `test_wave31_record_window_cycle_group`.
+
+## Identity-one window-title update
+
+`FUN_004f6460` allocates a 200-byte stack buffer, calls `FUN_004f6370` to format it, then looks up active record identity 1 using `FUN_004f58c0`. Only when the lookup result is not -1 does it call `SetWindowTextA(record[+0x0c], title)`; the title argument is pushed before the record-handle calculation. The reconstruction is `gpm2_ui_record_one_title_update`. `FUN_004f6370` remains a controlled formatter boundary represented by the supplied title string. Pins `test_wave32_record_one_title_update_bytes`; native coverage `test_wave32_record_one_title_update`.
+
+## Window batch update composition
+
+`FUN_004a1850` zeroes a stack local that is never read, then performs exactly three operations in order: `FUN_004f6460` identity-one title update, `FUN_004f5500` ascending record-window cycle group, and `FUN_004f81f0(0)` full restore of record zero. The trailing zero-displacement jump simply reaches the epilogue. It is reconstructed as `gpm2_ui_window_batch_update`, composing the controlled reconstructions of all three steps. Pins `test_wave33_window_batch_update_bytes`; native coverage `test_wave33_window_batch_update`.
+
+## Current-record client update
+
+`FUN_004f5ec0` first calls `GetClientRect` for global handle `0x00713d40`, then reads selected record byte `+0x14` using global window index `0x0071b33c`. Bit 4 has priority and calls `FUN_0044ead0(0)` only. Otherwise bit 1 enables a conditional indirect callback through the parallel pointer array at `0x0058ab10`; in that bit-1 path the six-argument `FUN_004f60b0` helper runs only when bit 8 is also set. When bit 1 is clear, `FUN_004f60b0` runs unconditionally. Its arguments are `(window_index, 0, 0, right-left, bottom-top, 0)`. The reconstruction is `gpm2_ui_current_record_client_update`; the indirect callback and `FUN_004f60b0` remain counted controlled boundaries, while the bit-4 branch now executes the reconstructed `FUN_0044ead0` forwarding layer and screen refresh pipeline. Pins `test_wave34_current_record_client_update_bytes`; native coverage `test_wave34_current_record_client_update`.
+
+## Client-update integration
+
+Following the wave-34 reconstruction, `gpm2_ui_record_window_cycle` no longer treats `FUN_004f5ec0` as a counted opaque draw boundary. It now executes `gpm2_ui_current_record_client_update` at the oracle position: after activation, regardless of whether activation produced -1, and before the success-gated close. The injected client rectangle and callback-presence input are controlled environment evidence rather than extra oracle reads. `gpm2_ui_record_window_cycle_group` and `gpm2_ui_window_batch_update` pass that controlled environment through unchanged.
+
+## Screen refresh pipeline
+
+`FUN_0044eaf0(flags)` begins by indirectly invoking the redraw callback at `0x00695f00` unconditionally. If byte `0x00690a04` is nonzero it calls `FUN_00451140`. It then loops signed index 0 upward while below control count `0x0071760c`, calling `FUN_0044eb90(index, 4)` in ascending order. After the loop it calls `FUN_004079d0(4)`, indirectly invokes `0x006b741c` when nonzero and, unless bit 2 of `flags` is set, calls `FUN_0044d670(0, 0, 640, 459)`. Finally it writes zero to `0x00717608`. The reconstruction is `gpm2_ui_screen_refresh`; indirect callbacks and the four helpers remain counted controlled boundaries. Pins `test_wave36_screen_refresh_bytes`; native coverage `test_wave36_screen_refresh`.
+
+## Screen refresh forwarding integration
+
+`FUN_0044ead0(flags)` is a thin forwarding layer: it passes `flags` unchanged to `FUN_0044eaf0` and returns. It is reconstructed as `gpm2_ui_screen_refresh_entry`. The bit-4 path of `gpm2_ui_current_record_client_update` now executes that reconstruction with argument zero rather than treating `FUN_0044ead0` as an opaque boundary. Pins `test_wave37_screen_refresh_entry_bytes`; native coverage `test_wave37_screen_refresh_entry` plus the integrated bit-4 assertions in `test_wave34_current_record_client_update`.
+## Record-window cycle forwarder
+
+`FUN_004f54e0(index)` is a thin forwarding layer into `FUN_004f5770(index)`: it loads the single argument, calls the record-window activation cycle and leaves that callee's result in EAX as its own effective result. It is reconstructed as `gpm2_ui_record_window_cycle_forward`; the wider controlled interface carries the same environment required by the reconstructed callee. Pins `test_wave42_record_window_cycle_forwarder_bytes`; native coverage `test_wave42_record_window_cycle_forwarder`.

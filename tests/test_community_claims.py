@@ -1,6 +1,8 @@
 import unittest
 from pathlib import Path
 
+from tools.pe_inventory import PEImage
+
 ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT / "GPM2" / "GPM2.EXE"
 IMAGE_BASE = 0x400000
@@ -3390,6 +3392,1957 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048C811, bytes.fromhex("c6 80 60 74 64 00 01"))
         self.assert_bytes_at_va(0x0048C895, bytes.fromhex("e9 72 f7 ff ff"))
 
+
+    def test_wave16_focus_marker_helper_bytes(self):
+        # FUN_004f7070 first rejects inactive/terminal car states in this
+        # order: 0x87, 0x82, 0x8d and 0x8e. Unlike the frame scan it does not
+        # reject state 0x13. States 0x84/0x86/0x85 select the pit-lane
+        # geometry row indexed by car+0x578.
+        self.assert_bytes_at_va(0x004F7093, bytes.fromhex(
+            "3d 87 00 00 00 0f 84 a6 03 00 00"))
+        self.assert_bytes_at_va(0x004F70B8, bytes.fromhex(
+            "3d 82 00 00 00 0f 84 81 03 00 00"))
+        self.assert_bytes_at_va(0x004F70DD, bytes.fromhex(
+            "3d 8d 00 00 00 0f 84 5c 03 00 00"))
+        self.assert_bytes_at_va(0x004F7102, bytes.fromhex(
+            "3d 8e 00 00 00 0f 84 37 03 00 00"))
+        self.assert_bytes_at_va(0x004F7127, bytes.fromhex(
+            "3d 84 00 00 00 0f 84 4a 00 00 00"))
+        self.assert_bytes_at_va(0x004F714C, bytes.fromhex(
+            "3d 86 00 00 00 0f 84 25 00 00 00"))
+        self.assert_bytes_at_va(0x004F7171, bytes.fromhex(
+            "3d 85 00 00 00 0f 85 92 00 00 00"))
+        # Pit rows use the 14-byte row stride: lane * 7 words, emitted as
+        # SHL 3 - SUB and a times-two memory scale. The x pixel is row+0 and
+        # the y pixel row+2. Screen x is x*267/640+24 and y is y*147/460+35,
+        # both signed truncating divisions. The x multiply chain is 5x,
+        # 11x, 89x then 267x; the y chain is 9y, 73y then 147y.
+        self.assert_bytes_at_va(0x004F7191, bytes.fromhex(
+            "0f bf 84 08 78 05 00 00 8b c8 c1 e0 03 2b c1"
+            "0f bf 04 45 6a ec 68 00"))
+        self.assert_bytes_at_va(0x004F71A8, bytes.fromhex(
+            "8b c8 8d 04 80 8d 04 41 8d 04 c1 8d 04 40"))
+        self.assert_bytes_at_va(0x004F71B6, bytes.fromhex(
+            "b9 80 02 00 00 99 f7 f9 83 c0 18 89 45 fc"))
+        self.assert_bytes_at_va(0x004F71F0, bytes.fromhex(
+            "8b c8 8d 04 c0 8d 04 c1 8d 04 41"))
+        self.assert_bytes_at_va(0x004F71FB, bytes.fromhex(
+            "b9 cc 01 00 00 99 f7 f9 83 c0 23 89 45 f8"))
+        # Normal states use row zero when fewer than twelve rows remain or
+        # the raw position is below 0x0c. Otherwise the even raw position is
+        # converted directly to the 14-byte row offset, again as pos*7 bytes.
+        self.assert_bytes_at_va(0x004F7223, bytes.fromhex(
+            "0f bf 44 08 04 c1 f8 01 83 c0 0c"
+            "0f bf 0d a0 11 68 00 3b c1"))
+        self.assert_bytes_at_va(0x004F7257, bytes.fromhex(
+            "83 f8 0c 0f 8d 48 00 00 00"))
+        self.assert_bytes_at_va(0x004F72C2, bytes.fromhex(
+            "83 e0 fe c1 f8 00 8b c8 c1 e0 03 2b c1"
+            "0f bf 80 a2 11 68 00"))
+        self.assert_bytes_at_va(0x004F72D6, bytes.fromhex(
+            "8b c8 8d 04 80 8d 04 41 8d 04 c1 8d 04 40"))
+        # A previously valid marker is erased before the draw gate: the helper
+        # passes old x/y-14 and 0x1c by 0x1c to the controlled erase boundary.
+        self.assert_bytes_at_va(0x004F7339, bytes.fromhex(
+            "83 3d f8 01 5b 00 00 0f 84 1e 00 00 00"
+            "6a 1c 6a 1c a1 38 01 5b 00 83 e8 0e 50"
+            "a1 00 02 5b 00 83 e8 0e 50 e8 ef 64 fa ff"))
+        # A nonzero second argument is erase-only. Zero draws four colour-220
+        # line-boundary calls, decrements x once after the first pair, stores
+        # that decremented x with y and marks the marker valid.
+        self.assert_bytes_at_va(0x004F7364, bytes.fromhex(
+            "83 7d 0c 00 0f 85 d6 00 00 00"))
+        self.assert_bytes_at_va(0x004F736E, bytes.fromhex(
+            "66 c7 05 dc 5d 64 00 dc 00"))
+        self.assert_bytes_at_va(0x004F7377, bytes.fromhex(
+            "0f bf 05 dc 5d 64 00 50 8b 45 f8 83 c0 04 50"
+            "8b 45 fc 83 c0 04 50 8b 45 f8 83 e8 04 50"
+            "8b 45 fc 83 e8 04 50 e8 90 e1 f0 ff"))
+        self.assert_bytes_at_va(0x004F73A3, bytes.fromhex(
+            "0f bf 05 dc 5d 64 00 50 8b 45 f8 83 c0 04 50"
+            "8b 45 fc 83 e8 04 50 8b 45 f8 83 e8 04 50"
+            "8b 45 fc 83 c0 04 50 e8 64 e1 f0 ff"))
+        self.assert_bytes_at_va(0x004F73CF, bytes.fromhex(
+            "ff 4d fc 0f bf 05 dc 5d 64 00"))
+        self.assert_bytes_at_va(0x004F73D2, bytes.fromhex(
+            "0f bf 05 dc 5d 64 00 50 8b 45 f8 83 c0 04 50"
+            "8b 45 fc 83 c0 04 50 8b 45 f8 83 e8 04 50"
+            "8b 45 fc 83 e8 04 50 e8 35 e1 f0 ff"))
+        self.assert_bytes_at_va(0x004F73FE, bytes.fromhex(
+            "0f bf 05 dc 5d 64 00 50 8b 45 f8 83 c0 04 50"
+            "8b 45 fc 83 e8 04 50 8b 45 f8 83 e8 04 50"
+            "8b 45 fc 83 c0 04 50 e8 09 e1 f0 ff"))
+        self.assert_bytes_at_va(0x004F742A, bytes.fromhex(
+            "8b 45 fc a3 00 02 5b 00 8b 45 f8 a3 38 01 5b 00"
+            "c7 05 f8 01 5b 00 01 00 00 00"))
+
+
+    def test_wave16_focus_marker_window_wrapper_bytes(self):
+        # FUN_004f6bb0 looks up window record 7, activates it, requires both
+        # stride-21850 record dwords to be nonzero, then forwards
+        # (car, draw_gate, 1) to FUN_004f7070. The two post-draw helpers run
+        # only when the draw-gate argument is zero.
+        self.assert_bytes_at_va(0x004F6BB9, bytes.fromhex(
+            "6a 07 e8 00 ed ff ff 83 c4 04 89 45 f8"))
+        self.assert_bytes_at_va(0x004F6BC6, bytes.fromhex(
+            "c7 45 fc 04 00 00 00"))
+        self.assert_bytes_at_va(0x004F6BCD, bytes.fromhex(
+            "83 7d f8 ff 0f 84 83 00 00 00"))
+        self.assert_bytes_at_va(0x004F6BE3, bytes.fromhex(
+            "a1 3c b3 71 00 8b c8 c1 e0 03 8d 04 40"
+            "8d 04 81 8d 04 c0 03 c1 8d 04 80"))
+        self.assert_bytes_at_va(0x004F6BFB, bytes.fromhex(
+            "83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F6C21, bytes.fromhex(
+            "83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F6C2F, bytes.fromhex(
+            "6a 01 8b 45 0c 50 8b 45 08 50 e8 32 04 00 00"))
+        self.assert_bytes_at_va(0x004F6C41, bytes.fromhex(
+            "83 7d 0c 00 0f 85 0a 00 00 00"
+            "e8 00 a8 fa ff e8 7b f3 ff ff"))
+        self.assert_bytes_at_va(0x004F6C55, bytes.fromhex(
+            "e8 d6 1b 00 00"))
+        # The network/message tail is gated by network mode 2, clear secondary
+        # state, and either the signed freeze word or race mode. Its counter is
+        # nevertheless a stack local reset to 4 at the start of every call, so
+        # the post-decrement old value is never zero and the five-argument
+        # message boundary is unreachable from this wrapper.
+        self.assert_bytes_at_va(0x004F6C5A, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 67 00 00 00"))
+        self.assert_bytes_at_va(0x004F6C67, bytes.fromhex(
+            "83 3d ee b2 57 00 02 0f 85 5a 00 00 00"))
+        self.assert_bytes_at_va(0x004F6C74, bytes.fromhex(
+            "83 3d e6 b2 57 00 00 0f 85 4d 00 00 00"))
+        self.assert_bytes_at_va(0x004F6C81, bytes.fromhex(
+            "0f bf 05 0a d4 66 00 85 c0 0f 85 10 00 00 00"
+            "33 c0 a0 37 dc 66 00 83 f8 05"))
+        self.assert_bytes_at_va(0x004F6CA0, bytes.fromhex(
+            "8b 45 fc 89 45 f4 ff 4d fc 83 7d f4 00"
+            "0f 85 1b 00 00 00 c7 45 fc 04 00 00 00"))
+        self.assert_bytes_at_va(0x004F6CBA, bytes.fromhex(
+            "6a 00 6a 00 6a 6a 8b 45 08 50 6a 00 e8 95 bc 03 00"))
+
+    def test_wave17_action_forward_gate_bytes(self):
+        # FUN_00532960 forwards only when network mode is nonzero and either
+        # the signed freeze word is nonzero or the session kind is race mode.
+        # Network flag bit 3 then suppresses forwarding.
+        self.assert_bytes_at_va(0x00532966, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 1f 00 00 00"))
+        self.assert_bytes_at_va(0x00532973, bytes.fromhex(
+            "0f bf 05 0a d4 66 00 85 c0 0f 85 15 00 00 00"
+            "33 c0 a0 37 dc 66 00 83 f8 05 0f 84 05 00 00 00"))
+        self.assert_bytes_at_va(0x00532997, bytes.fromhex(
+            "33 c0 66 a1 08 e5 66 00 a8 08"
+            "0f 84 05 00 00 00"))
+        # All five caller arguments are forwarded unchanged and in order to
+        # the controlled FUN_005329d0 boundary.
+        self.assert_bytes_at_va(0x005329AC, bytes.fromhex(
+            "8b 45 18 50 8b 45 14 50 8b 45 10 50"
+            "8b 45 0c 50 8b 45 08 50 e8 0b 00 00 00"))
+
+    def test_wave17_lap_clock_action_forward_call_bytes(self):
+        # All three lap-clock retirement tails apply the same outer network
+        # gate, read the widened participation byte after its +0x14 update,
+        # sign-extend the current car state, then pass
+        # (1, car_index, 0x70, state, participation) to FUN_00532960.
+        for gate_va in (0x0048C3D8, 0x0048C715, 0x0048C832):
+            self.assert_bytes_at_va(gate_va, bytes.fromhex(
+                "83 3d ee b2 57 00 00 0f 84 56 00 00 00"))
+        for va, call_bytes in (
+            (0x0048C3F7, "e8 28 65 0a 00"),
+            (0x0048C734, "e8 eb 61 0a 00"),
+            (0x0048C851, "e8 ce 60 0a 00"),
+        ):
+            self.assert_bytes_at_va(va, bytes.fromhex(
+                "8b 0d a8 8b 63 00 8a 84 08 14 05 00 00"
+                "25 ff 00 00 00 50"))
+            tail_va = va + 0x2b
+            self.assert_bytes_at_va(tail_va, bytes.fromhex(
+                "0f bf 44 08 06 50 6a 70"
+                "8b 85 80 f8 ff ff 50 6a 01" + call_bytes))
+
+    def test_wave18_key_one_icon_cycle_bytes(self):
+        # FUN_004810e0 sets the control dword before querying boundary
+        # FUN_004f5890(1). A zero result selects icon codes 0x27..0x2a;
+        # nonzero selects 0x2b..0x2e. Values 0/1/2 are explicit and every
+        # other cycle byte uses the fourth code.
+        self.assert_bytes_at_va(0x004810E9, bytes.fromhex(
+            "c7 05 58 b2 61 00 01 00 00 00"
+            "6a 01 e8 96 47 07 00 83 c4 04 85 c0"))
+        self.assert_bytes_at_va(0x00481105, bytes.fromhex(
+            "33 c0 a0 84 87 71 00 89 45 fc"))
+        self.assert_bytes_at_va(0x00481114, bytes.fromhex(
+            "6a 00 6a 27 e8 13 24 03 00"))
+        self.assert_bytes_at_va(0x00481147, bytes.fromhex(
+            "6a 00 6a 2a e8 e0 23 03 00"))
+        self.assert_bytes_at_va(0x00481194, bytes.fromhex(
+            "6a 00 6a 2b e8 93 23 03 00"))
+        self.assert_bytes_at_va(0x004811C7, bytes.fromhex(
+            "6a 00 6a 2e e8 60 23 03 00"))
+        self.assert_bytes_at_va(0x0048115D, bytes.fromhex(
+            "83 7d fc 00 0f 84 ad ff ff ff"
+            "83 7d fc 01 0f 84 b4 ff ff ff"
+            "83 7d fc 02 0f 84 bb ff ff ff"))
+        # The cycle byte is incremented after the icon boundary call, read
+        # back as an unsigned byte and cleared when the widened value reaches 4.
+        self.assert_bytes_at_va(0x00481200, bytes.fromhex(
+            "fe 05 84 87 71 00"
+            "33 c0 a0 84 87 71 00 83 f8 04 0f 8c 07 00 00 00"
+            "c6 05 84 87 71 00 00"))
+
+    def test_wave18_control_strip_redraw_bytes(self):
+        # FUN_004823f0 is active only when the signed freeze word is nonzero.
+        # A nonzero busy dword does not redraw; it writes deferred-update
+        # dword 0x0066d1a8 = 1 and returns.
+        self.assert_bytes_at_va(0x004823F9, bytes.fromhex(
+            "0f bf 05 0a d4 66 00 85 c0 0f 85 0a 00 00 00"))
+        self.assert_bytes_at_va(0x00482412, bytes.fromhex(
+            "83 3d 08 11 65 00 00 0f 84 0f 00 00 00"))
+        self.assert_bytes_at_va(0x0048241F, bytes.fromhex(
+            "c7 05 a8 d1 66 00 01 00 00 00"))
+        # Control lookup identifiers are 0x0b, 0x0a, 0x0c, 0x1b, 0x10 and
+        # 0x1d in this exact order.
+        for va, control in ((0x0048242E, 0x0b), (0x004824D3, 0x0a),
+                            (0x00482578, 0x0c), (0x0048261D, 0x1b),
+                            (0x004826C2, 0x10), (0x00482765, 0x1d)):
+            self.assert_bytes_at_va(va, bytes([0x6A, control]))
+        # The first five controls use 64-byte records: index << 6, x/y at
+        # record +0/+4, and skip when bit 0 of record byte +0x38 is set.
+        self.assert_bytes_at_va(0x00482445, bytes.fromhex(
+            "8b 45 fc c1 e0 06 f6 80 ac 2f 69 00 01"))
+        # The first four cell indexes start at 0x0d/0x0b/0x0f/0x2f and are
+        # decremented when the corresponding window-state query is nonzero.
+        self.assert_bytes_at_va(0x00482458, bytes.fromhex(
+            "c7 45 f8 0d 00 00 00 6a 03 e8 2a 34 07 00"
+            "83 c4 04 85 c0 0f 84 03 00 00 00 ff 4d f8"))
+        self.assert_bytes_at_va(0x004824FD, bytes.fromhex(
+            "c7 45 f8 0b 00 00 00 6a 05"))
+        self.assert_bytes_at_va(0x004825A2, bytes.fromhex(
+            "c7 45 f8 0f 00 00 00 6a 06"))
+        self.assert_bytes_at_va(0x00482647, bytes.fromhex(
+            "c7 45 f8 2f 00 00 00 6a 01"))
+        self.assert_bytes_at_va(0x004826EC, bytes.fromhex(
+            "c7 45 f8 11 00 00 00"))
+        # The sprite compositor receives cell, x, y, 30, 28 and sprite base
+        # 0x00651b80; repaint is separately gated by the second argument.
+        self.assert_bytes_at_va(0x00482474, bytes.fromhex(
+            "68 80 1b 65 00 6a 1c 6a 1e"))
+        self.assert_bytes_at_va(0x00482497, bytes.fromhex(
+            "8b 45 f8 50 e8 50 73 f8 ff 83 c4 18"))
+        self.assert_bytes_at_va(0x004824A3, bytes.fromhex(
+            "83 7d 0c 00 0f 84 26 00 00 00 6a 1c 6a 1e"))
+        # Control 0x10 uses network flag 0x10 rather than a window-state
+        # query for its cell decrement.
+        self.assert_bytes_at_va(0x004826F3, bytes.fromhex(
+            "33 c0 66 a1 08 e5 66 00 a8 10"
+            "0f 84 03 00 00 00 ff 4d f8"))
+        # The final 0x1d control is looked up before the network pair gate.
+        # Network mode and secondary state both nonzero suppress only that
+        # final icon. Otherwise network flag bit 8 selects cell 0x25 instead
+        # of 0x24.
+        self.assert_bytes_at_va(0x00482772, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 12 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 84 05 00 00 00"))
+        self.assert_bytes_at_va(0x0048279B, bytes.fromhex(
+            "33 c0 66 a1 08 e5 66 00 f6 c4 01"))
+        self.assert_bytes_at_va(0x004827CF, bytes.fromhex(
+            "6a 25 e8 1a 70 f8 ff"))
+        self.assert_bytes_at_va(0x00482801, bytes.fromhex(
+            "6a 24 e8 e8 6f f8 ff"))
+
+    def test_wave19_ui_record_restore_bytes(self):
+        # FUN_004f81f0 writes the selected window index before restoring the
+        # record. The repeated multiply chain is 8x, 24x, 97x, 873x, 874x,
+        # 4370x and finally x5 in the memory addressing mode: 21,850 bytes.
+        self.assert_bytes_at_va(0x004F81F6, bytes.fromhex(
+            "8b 45 08 a3 3c b3 71 00"))
+        self.assert_bytes_at_va(0x004F81FE, bytes.fromhex(
+            "8b 45 08 8b c8 c1 e0 03 8d 04 40 8d 04 81"
+            "8d 04 c0 03 c1 8d 04 80"))
+        scalar_restores = (
+            (0x004F8214, 0x0058ABCC, 0x00713D40),
+            (0x004F8236, 0x00590102, 0x006DD4F4),
+            (0x004F8258, 0x00590106, 0x006F7380),
+            (0x004F827A, 0x0059010A, 0x006B75F0),
+            (0x004F829C, 0x0058ABD8, 0x006909FC),
+            (0x004F82BE, 0x0058ABDC, 0x006B741C),
+            (0x004F82E0, 0x0058ABE0, 0x00695F00),
+            (0x004F8302, 0x0058ABE4, 0x00695F04),
+            (0x004F8324, 0x0058ABE8, 0x00695F08),
+            (0x004F8346, 0x0058ABEC, 0x006BE6F0),
+            (0x004F8368, 0x0058ABF0, 0x006BE6F4),
+            (0x004F838A, 0x0058ABF4, 0x006BE6F8),
+            (0x004F83AC, 0x0058ABF8, 0x0071760C),
+            (0x004F83CE, 0x0058ABFC, 0x00695F14),
+            (0x004F83F0, 0x0058AC04, 0x00690A00),
+            (0x004F8412, 0x0058AC08, 0x006973C0),
+            (0x004F8434, 0x0058AC0C, 0x00695F10),
+            (0x004F8456, 0x0058AC10, 0x00695F18),
+            (0x004F8478, 0x0058AC14, 0x00690A08),
+            (0x004F849A, 0x0058AC18, 0x00695EF0),
+            (0x004F8559, 0x005900EA, 0x00692F6C),
+        )
+        for va, load_base, global_va in scalar_restores:
+            expected = (bytes.fromhex("8b 84 80") +
+                        load_base.to_bytes(4, "little") +
+                        bytes.fromhex("a3") +
+                        global_va.to_bytes(4, "little"))
+            self.assert_bytes_at_va(va, expected)
+        # Three contiguous record payloads are then copied in order: the
+        # 12,160-byte control table at +0x5c, the 50-byte table at +0x2fdc,
+        # and the 9,500-byte text table at +0x300e.
+        self.assert_bytes_at_va(0x004F84A6, bytes.fromhex("68 80 2f 00 00"))
+        self.assert_bytes_at_va(0x004F84C1, bytes.fromhex(
+            "8d 04 80 05 c0 ab 58 00 83 c0 5c 50"
+            "68 70 2f 69 00 e8 0b 17 04 00"))
+        self.assert_bytes_at_va(0x004F84DA, bytes.fromhex("6a 32"))
+        self.assert_bytes_at_va(0x004F84F2, bytes.fromhex(
+            "8d 04 80 05 c0 ab 58 00 05 dc 2f 00 00 50"
+            "68 30 2f 69 00 e8 d8 16 04 00"))
+        self.assert_bytes_at_va(0x004F850D, bytes.fromhex("68 1c 25 00 00"))
+        self.assert_bytes_at_va(0x004F852B, bytes.fromhex(
+            "05 c0 ab 58 00 05 0e 30 00 00 50"
+            "68 10 0a 69 00 e8 a2 16 04 00"))
+        # The shared copy target is the import-thunk jump for MSVCRT20 memcpy.
+        self.assert_bytes_at_va(0x00539BE2, bytes.fromhex("ff 25 2c 07 72 00"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x0072072C), "memcpy")
+
+    def test_wave20_ui_record_capture_bytes(self):
+        # FUN_004f7d80 captures current UI state back into the selected
+        # 21,850-byte record. Index zero uses a different set of backing
+        # fields for the first four values and ignores the caller-supplied
+        # record value; nonzero indices use argument 2 and the WinG fields.
+        self.assert_bytes_at_va(0x004F7D86, bytes.fromhex(
+            "83 7d 08 00 0f 85 8d 00 00 00"))
+        chain = bytes.fromhex(
+            "8b 4d 08 8b d1 c1 e1 03 8d 0c 49"
+            "8d 0c 8a 8d 0c c9 03 ca 8d 0c 89"
+            "89 84 89")
+
+        def save_pattern(prefix, destination):
+            return prefix + chain + destination.to_bytes(4, "little")
+
+        def global_save(va, source, destination):
+            prefix = bytes.fromhex("a1") + source.to_bytes(4, "little")
+            self.assert_bytes_at_va(va, save_pattern(prefix, destination))
+
+        zero_branch = (
+            (0x004F7D90, 0x006E932C, 0x0058ABCC),
+            (0x004F7DB2, 0x0058AA10, 0x00590102),
+            (0x004F7DD4, 0x006B75EC, 0x0059010A),
+            (0x004F7DF6, 0x006DFA20, 0x00590106),
+        )
+        for va, source, destination in zero_branch:
+            global_save(va, source, destination)
+
+        self.assert_bytes_at_va(0x004F7E1D, save_pattern(
+            bytes.fromhex("8b 45 0c"), 0x0058ABCC))
+        nonzero_branch = (
+            (0x004F7E3D, 0x006F7380, 0x00590106),
+            (0x004F7E5F, 0x006DD4F4, 0x00590102),
+            (0x004F7E81, 0x006B75F0, 0x0059010A),
+        )
+        for va, source, destination in nonzero_branch:
+            global_save(va, source, destination)
+
+        # Record offset +8 is an enable/active flag, not captured state: the
+        # oracle always writes 1 after the same 21,850 multiply chain.
+        self.assert_bytes_at_va(0x004F7EA3, bytes.fromhex(
+            "8b 45 08 8b c8 c1 e0 03 8d 04 40"
+            "8d 04 81 8d 04 c0 03 c1 8d 04 80"
+            "c7 84 80 c8 ab 58 00 01 00 00 00"))
+
+        scalar_captures = (
+            (0x004F7EC4, 0x006909FC, 0x0058ABD8),
+            (0x004F7EE6, 0x006B741C, 0x0058ABDC),
+            (0x004F7F08, 0x00695F00, 0x0058ABE0),
+            (0x004F7F2A, 0x00695F04, 0x0058ABE4),
+            (0x004F7F4C, 0x00695F08, 0x0058ABE8),
+            (0x004F7F6E, 0x006BE6F0, 0x0058ABEC),
+            (0x004F7F90, 0x006BE6F4, 0x0058ABF0),
+            (0x004F7FB2, 0x006BE6F8, 0x0058ABF4),
+            (0x004F7FD4, 0x0071760C, 0x0058ABF8),
+            (0x004F7FF6, 0x00695F14, 0x0058ABFC),
+            (0x004F8018, 0x00717610, 0x0058AC00),
+            (0x004F803A, 0x00690A00, 0x0058AC04),
+            (0x004F805C, 0x006973C0, 0x0058AC08),
+            (0x004F807E, 0x00695F10, 0x0058AC0C),
+            (0x004F80A0, 0x00695F18, 0x0058AC10),
+            (0x004F80C2, 0x00690A08, 0x0058AC14),
+            (0x004F80E4, 0x00695EF0, 0x0058AC18),
+            (0x004F81C7, 0x00692F6C, 0x005900EA),
+        )
+        for va, source, destination in scalar_captures:
+            global_save(va, source, destination)
+
+        # The value stored at record +0x553e is a sign-extended byte. The
+        # +0x40 and +0x553e captures have no counterpart in FUN_004f81f0's
+        # restore list.
+        self.assert_bytes_at_va(0x004F8106,
+            bytes.fromhex("0f be 05") +
+            0x006E8EF0.to_bytes(4, "little") + chain +
+            0x005900FE.to_bytes(4, "little"))
+
+        # Copies go in the opposite direction from restore: live tables are
+        # the memcpy sources and the indexed record payloads are destinations.
+        self.assert_bytes_at_va(0x004F812A, bytes.fromhex("68 80 2f 00 00"))
+        self.assert_bytes_at_va(0x004F812F, bytes.fromhex("68 70 2f 69 00"))
+        self.assert_bytes_at_va(0x004F8134, bytes.fromhex(
+            "8b 45 08 8b c8 c1 e0 03 8d 04 40"
+            "8d 04 81 8d 04 c0 03 c1 8d 04 80"
+            "8d 04 80"))
+        self.assert_bytes_at_va(0x004F814D, bytes.fromhex(
+            "05 c0 ab 58 00 83 c0 5c 50"
+            "e8 87 1a 04 00 83 c4 0c"))
+        self.assert_bytes_at_va(0x004F815E, bytes.fromhex("6a 32"))
+        self.assert_bytes_at_va(0x004F8160, bytes.fromhex("68 30 2f 69 00"))
+        self.assert_bytes_at_va(0x004F817E, bytes.fromhex(
+            "05 c0 ab 58 00 05 dc 2f 00 00 50"
+            "e8 54 1a 04 00 83 c4 0c"))
+        self.assert_bytes_at_va(0x004F8191, bytes.fromhex("68 1c 25 00 00"))
+        self.assert_bytes_at_va(0x004F8196, bytes.fromhex("68 10 0a 69 00"))
+        self.assert_bytes_at_va(0x004F81B4, bytes.fromhex(
+            "05 c0 ab 58 00 05 0e 30 00 00 50"
+            "e8 1e 1a 04 00 83 c4 0c"))
+
+    def test_wave21_root_record_capture_bytes(self):
+        # FUN_004f8990 initializes four root-record header dwords in order,
+        # then calls FUN_004f7d80(0, dword 0x006e932c).
+        self.assert_bytes_at_va(0x004F8996, bytes.fromhex(
+            "c7 05 c0 ab 58 00 ff ff ff ff"))
+        self.assert_bytes_at_va(0x004F89A0, bytes.fromhex(
+            "c7 05 c4 ab 58 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F89AA, bytes.fromhex(
+            "c7 05 d4 ab 58 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F89B4, bytes.fromhex(
+            "c7 05 d0 ab 58 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F89BE, bytes.fromhex(
+            "a1 2c 93 6e 00 50 6a 00 e8 b5 f3 ff ff 83 c4 08"))
+
+    def test_wave22_record_group_update_bytes(self):
+        # FUN_004f5540 copies selected window dword 0x0071b33c to
+        # 0x0071b324, calls FUN_004f56e0 for indexes 1..6, then recaptures
+        # root record zero only when 0x00713d40 equals dword 0x006e932c.
+        self.assert_bytes_at_va(0x004F5549, bytes.fromhex(
+            "c7 45 fc 01 00 00 00 a1 3c b3 71 00 a3 24 b3 71 00"))
+        self.assert_bytes_at_va(0x004F555F, bytes.fromhex(
+            "ff 45 fc 83 7d fc 07 0f 8d 11 00 00 00"
+            "8b 45 fc 50 e8 6b 01 00 00 83 c4 04"))
+        self.assert_bytes_at_va(0x004F557D, bytes.fromhex(
+            "a1 2c 93 6e 00 39 05 40 3d 71 00 0f 85 10 00 00 00"
+            "a1 2c 93 6e 00 50 6a 00 e8 e5 27 00 00 83 c4 08"))
+
+    def test_wave23_record_hide_window_bytes(self):
+        # FUN_004f56e0 hides a record window only for nonnegative indexes
+        # whose record value (+0x0c) and active flag (+8) are both nonzero.
+        self.assert_bytes_at_va(0x004F56E6, bytes.fromhex(
+            "83 7d 08 00 0f 8c 6e 00 00 00"))
+        self.assert_bytes_at_va(0x004F56F0, bytes.fromhex(
+            "8b 45 08 8b c8 c1 e0 03 8d 04 40"
+            "8d 04 81 8d 04 c0 03 c1 8d 04 80"))
+        self.assert_bytes_at_va(0x004F5706, bytes.fromhex(
+            "83 bc 80 cc ab 58 00 00 0f 84 4a 00 00 00"))
+        self.assert_bytes_at_va(0x004F572A, bytes.fromhex(
+            "83 bc 80 c8 ab 58 00 00 0f 84 26 00 00 00"))
+        self.assert_bytes_at_va(0x004F5738, bytes.fromhex(
+            "6a 00 8b 45 08 8b c8 c1 e0 03 8d 04 40"
+            "8d 04 81 8d 04 c0 03 c1 8d 04 80"
+            "8b 84 80 cc ab 58 00 50 ff 15 f4 08 72 00"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x007208F4), "ShowWindow")
+
+    def test_wave25_window_activate_bytes(self):
+        # FUN_004f86d0 uses byte depth 0x0071b344. At depth 10, or for
+        # argument -1, it returns -1; depth 10 also emits MessageBeep(0x10).
+        self.assert_bytes_at_va(0x004F86D8, bytes.fromhex(
+            "a0 44 b3 71 00 83 f8 0a 0f 84 0a 00 00 00"
+            "83 7d 08 ff 0f 85 22 00 00 00"))
+        self.assert_bytes_at_va(0x004F8700, bytes.fromhex(
+            "6a 10 ff 15 9c 08 72 00"))
+        # Otherwise five current values are pushed into parallel dword stacks
+        # indexed by the byte depth, in this exact order.
+        pushes = (
+            (0x004F8712, 0x00713D40, 0x005B01D0),
+            (0x004F8726, 0x006F7380, 0x005B0140),
+            (0x004F873A, 0x006DD4F4, 0x005B0170),
+            (0x004F874E, 0x006B75F0, 0x005B01A0),
+            (0x004F8762, 0x0071B33C, 0x0058AAE0),
+        )
+        for va, source, stack in pushes:
+            self.assert_bytes_at_va(va,
+                bytes.fromhex("a1") + source.to_bytes(4,"little") +
+                bytes.fromhex("33 c9 8a 0d 44 b3 71 00 89 04 8d") +
+                stack.to_bytes(4,"little"))
+        # The new record's handle and three buffer fields are preloaded before
+        # the full restore call, then the byte depth increments.
+        self.assert_bytes_at_va(0x004F8794, bytes.fromhex(
+            "8b 84 80 cc ab 58 00 a3 40 3d 71 00"))
+        self.assert_bytes_at_va(0x004F87B6, bytes.fromhex(
+            "8b 84 80 06 01 59 00 a3 80 73 6f 00"))
+        self.assert_bytes_at_va(0x004F87D8, bytes.fromhex(
+            "8b 84 80 02 01 59 00 a3 f4 d4 6d 00"))
+        self.assert_bytes_at_va(0x004F87FA, bytes.fromhex(
+            "8b 84 80 0a 01 59 00 a3 f0 75 6b 00"))
+        self.assert_bytes_at_va(0x004F8806, bytes.fromhex(
+            "8b 45 08 50 e8 e1 f9 ff ff 83 c4 04 fe 05 44 b3 71 00"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x0072089C), "MessageBeep")
+
+    def test_wave26_window_close_bytes(self):
+        # FUN_004f8830 pops byte depth 0x0071b344. Empty depth beeps 0x30;
+        # a zero stacked background beeps 0 after decrementing depth.
+        self.assert_bytes_at_va(0x004F883B, bytes.fromhex(
+            "a0 44 b3 71 00 85 c0 0f 84 ea 00 00 00"))
+        self.assert_bytes_at_va(0x004F8848, bytes.fromhex(
+            "fe 0d 44 b3 71 00 33 c0 a0 44 b3 71 00"
+            "83 3c 85 a0 01 5b 00 00 0f 85 12 00 00 00"))
+        # Otherwise the stacked record's handle is queried through
+        # IsWindowVisible. Restore is skipped only for an invisible nonzero
+        # record index, which instead calls FUN_004f50e0(0).
+        self.assert_bytes_at_va(0x004F889C, bytes.fromhex(
+            "8b 84 80 cc ab 58 00 50 ff 15 d8 07 72 00"))
+        self.assert_bytes_at_va(0x004F88AA, bytes.fromhex(
+            "85 c0 0f 85 0a 00 00 00 83 7d fc 00 0f 85 67 00 00 00"))
+        self.assert_bytes_at_va(0x004F88BC, bytes.fromhex(
+            "8b 45 fc a3 3c b3 71 00"))
+        self.assert_bytes_at_va(0x004F88C4, bytes.fromhex(
+            "33 c0 a0 44 b3 71 00 8b 04 85 d0 01 5b 00"
+            "a3 40 3d 71 00"))
+        self.assert_bytes_at_va(0x004F8910, bytes.fromhex(
+            "a1 3c b3 71 00 50 e8 d5 f8 ff ff 83 c4 04"))
+        self.assert_bytes_at_va(0x004F8923, bytes.fromhex(
+            "6a 00 e8 b6 c7 ff ff 83 c4 04"))
+        self.assert_bytes_at_va(0x004F8932, bytes.fromhex(
+            "6a 30 ff 15 9c 08 72 00"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x007207D8), "IsWindowVisible")
+        self.assertEqual(imported.get(0x0072089C), "MessageBeep")
+
+    def test_wave27_record_focus_window_bytes(self):
+        # FUN_004f50e0 requires both record +0x0c and active flag +8. It first
+        # closes the modal/hook window lane when both globals are nonzero,
+        # then brings the record window to top, activates it and restores UI state.
+        self.assert_bytes_at_va(0x004F50FC, bytes.fromhex(
+            "83 bc 80 cc ab 58 00 00 0f 84 c8 00 00 00"))
+        self.assert_bytes_at_va(0x004F5120, bytes.fromhex(
+            "83 bc 80 c8 ab 58 00 00 0f 84 a4 00 00 00"))
+        self.assert_bytes_at_va(0x004F512E, bytes.fromhex(
+            "83 3d 00 50 71 00 00 0f 84 43 00 00 00"
+            "83 3d 10 57 6e 00 00 0f 84 36 00 00 00"))
+        self.assert_bytes_at_va(0x004F5148, bytes.fromhex(
+            "a1 d4 73 69 00 50 6a fc a1 00 50 71 00 50 ff 15 90 07 72 00"))
+        self.assert_bytes_at_va(0x004F515C, bytes.fromhex(
+            "6a 00 68 60 f0 00 00 68 12 01 00 00"
+            "a1 00 50 71 00 50 ff 15 84 07 72 00"))
+        self.assert_bytes_at_va(0x004F5174, bytes.fromhex(
+            "c7 05 00 50 71 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F5194, bytes.fromhex(
+            "8b 84 80 cc ab 58 00 50 ff 15 a4 08 72 00"))
+        self.assert_bytes_at_va(0x004F51B8, bytes.fromhex(
+            "8b 84 80 cc ab 58 00 50 ff 15 cc 07 72 00"))
+        self.assert_bytes_at_va(0x004F51C6, bytes.fromhex(
+            "8b 45 08 50 e8 21 30 00 00 83 c4 04"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x00720790), "SetWindowLongA")
+        self.assertEqual(imported.get(0x00720784), "SendMessageA")
+        self.assertEqual(imported.get(0x007208A4), "BringWindowToTop")
+        self.assertEqual(imported.get(0x007207CC), "SetActiveWindow")
+
+    def test_wave43_car_index_queue_count_bytes(self):
+        # FUN_004816f0 returns the zero-extended byte at 0x0067dbcc. Nearby
+        # frame-start and per-car helpers clear that byte and use it as the
+        # append index for the byte queue at 0x006510e0, establishing it as
+        # the queue count even though the exact player-message meaning remains
+        # a higher-level inference.
+        self.assert_bytes_at_va(0x004816F0, bytes.fromhex(
+            "55 8b ec 53 56 57 33 c0"
+            "a0 cc db 67 00"
+            "e9 00 00 00 00"
+            "5f 5e 5b c9 c3"))
+        self.assert_bytes_at_va(0x004816A0, bytes.fromhex(
+            "55 8b ec 53 56 57"
+            "c6 05 cc db 67 00 00"
+            "5f 5e 5b c9 c3"))
+        self.assert_bytes_at_va(0x004816C0, bytes.fromhex(
+            "55 8b ec 53 56 57 8a 45 08 33 c9"
+            "8a 0d cc db 67 00"
+            "88 81 e0 10 65 00"
+            "fe 05 cc db 67 00"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave44_screen_update_gate_bytes(self):
+        # FUN_00494020 reads word 0x0066e508 but tests only low-byte bit 3.
+        # When clear it calls FUN_004877e0 first and FUN_0044ead0(0) second;
+        # when set it jumps directly to the epilogue.
+        self.assert_bytes_at_va(0x00494020, bytes.fromhex(
+            "55 8b ec 53 56 57 33 c0"
+            "66 a1 08 e5 66 00 a8 08"
+            "0f 84 05 00 00 00"
+            "e9 0f 00 00 00"
+            "e8 a0 37 ff ff"
+            "6a 00 e8 89 aa fb ff 83 c4 04"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave45_car_index_queue_remove_bytes(self):
+        # FUN_00481710 compacts the byte queue at 0x006510e0 while skipping
+        # the dword index argument, then decrements count byte 0x0067dbcc.
+        # Equality is the only skip test, so an out-of-range removal index
+        # drops the final queued byte after copying every entry.
+        self.assert_bytes_at_va(0x00481710, bytes.fromhex(
+            "55 8b ec 83 ec 08 53 56 57"
+            "c7 45 fc 00 00 00 00"
+            "33 c0 a0 cc db 67 00 85 c0"
+            "0f 85 05 00 00 00 e9 4b 00 00 00"
+            "c7 45 f8 00 00 00 00 e9 03 00 00 00 ff 45 f8"
+            "33 c0 a0 cc db 67 00 3b 45 f8"
+            "0f 8e 26 00 00 00"
+            "8b 45 08 39 45 f8 0f 84 15 00 00 00"
+            "8b 45 f8 8a 80 e0 10 65 00"
+            "8b 4d fc 88 81 e0 10 65 00 ff 45 fc"
+            "e9 c7 ff ff ff"
+            "fe 0d cc db 67 00"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave46_queue_first_process_bytes(self):
+        # FUN_00481790 rereads the queue count, and only the nonzero path
+        # reads queue byte zero, scales it by the 1,542-byte car-record
+        # stride, passes (+0x24 word, +0x26 byte, 1) to FUN_005131c0 and then
+        # removes queue index zero. The empty path instead calls FUN_005166c0.
+        self.assert_bytes_at_va(0x00481790, bytes.fromhex(
+            "55 8b ec 53 56 57"
+            "e8 55 ff ff ff 85 c0"
+            "0f 84 5b 00 00 00"
+            "6a 01 33 c0 a0 e0 10 65 00"
+            "8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00"
+            "8a 44 08 26 25 ff 00 00 00 50"
+            "33 c0 a0 e0 10 65 00"
+            "8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00"
+            "0f bf 44 08 24 50"
+            "e8 d4 19 09 00 83 c4 0c"
+            "6a 00 e8 1a ff ff ff 83 c4 04"
+            "e9 05 00 00 00"
+            "e8 bd 4e 09 00"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave47_frame_timer_stop_bytes(self):
+        # FUN_00487760 first clears dword 0x0066d3b8, latches whether word
+        # 0x0066e508 bit 0x100 was set when dword 0x00638cf4 is zero, then
+        # clears bit 0x100 and calls FUN_00407920. If redraw callback dword
+        # 0x00695f00 is the race-screen callback 0x00481250, the tail calls
+        # FUN_004823f0(0,1).
+        self.assert_bytes_at_va(0x00487760, bytes.fromhex(
+            "55 8b ec 53 56 57"
+            "c7 05 b8 d3 66 00 00 00 00 00"
+            "83 3d f4 8c 63 00 00"
+            "0f 85 2a 00 00 00"
+            "33 c0 66 a1 08 e5 66 00 f6 c4 01"
+            "0f 84 0f 00 00 00"
+            "c7 05 f4 8c 63 00 01 00 00 00"
+            "e9 0a 00 00 00"
+            "c7 05 f4 8c 63 00 00 00 00 00"
+            "66 a1 08 e5 66 00 25 ff fe 00 00"
+            "66 a3 08 e5 66 00"
+            "e8 63 01 f8 ff"
+            "81 3d 00 5f 69 00 50 12 48 00"
+            "0f 85 0c 00 00 00"
+            "6a 01 6a 00 e8 1a ac ff ff 83 c4 08"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave48_player_message_notice_bytes(self):
+        # FUN_00533bf0 is network-gated. When active it builds an eight-byte
+        # local payload [5,arg] and emits it through FUN_00506c40 with the
+        # exact six-argument order (0x1d,0,0xfb,0,payload,8).
+        self.assert_bytes_at_va(0x00533BF0, bytes.fromhex(
+            "55 8b ec 83 ec 08 53 56 57"
+            "83 3d ee b2 57 00 00"
+            "0f 84 26 00 00 00"
+            "c7 45 f8 05 00 00 00"
+            "8b 45 08 89 45 fc"
+            "6a 08 8d 45 f8 50 6a 00 68 fb 00 00 00 6a 00 6a 1d"
+            "e8 17 30 fd ff 83 c4 18"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave49_player_slot_flag_bytes(self):
+        # FUN_005134f0 computes a dead local index, queries FUN_0050bb50,
+        # and then uses mutually exclusive network/session/car-state lanes.
+        # The epilogue starts at 0x005135c6; Ghidra's reported size omits it.
+        self.assert_bytes_at_va(0x005134F0, bytes.fromhex(
+            "55 8b ec 83 ec 08 53 56 57"
+            "8b 45 08 8d 04 40 03 45 0c 89 45 f8"
+            "8b 45 0c 50 8b 45 08 50 e8 3e 86 ff ff 83 c4 08"
+            "89 45 fc"))
+        self.assert_bytes_at_va(0x00513518, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 25 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 84 18 00 00 00"
+            "8b 45 0c 8a 80 24 e1 54 00 25 ff 00 00 00"
+            "e9 81 00 00 00"))
+        self.assert_bytes_at_va(0x0051354A, bytes.fromhex(
+            "0f be 05 2b db 67 00 85 c0 0f 85 10 00 00 00"
+            "33 c0 a0 37 dc 66 00 83 f8 05"
+            "0f 84 53 00 00 00"
+            "33 c0 a0 37 dc 66 00 83 f8 05"
+            "0f 8d 3c 00 00 00"
+            "8b 45 0c 39 45 fc 0f 84 30 00 00 00"))
+        self.assert_bytes_at_va(0x00513585, bytes.fromhex(
+            "8b 45 08 8d 04 40 03 45 fc"
+            "8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00"
+            "0f bf 44 08 06 3d 8d 00 00 00"
+            "0f 85 05 00 00 00 e9 07 00 00 00"
+            "33 c0 e9 0a 00 00 00"
+            "b8 01 00 00 00 e9 00 00 00 00"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave50_player_message_bytes(self):
+        # FUN_00513300 builds a 16-dword/64-byte player-message payload. The
+        # final FUN_005131c0 block at 0x005134d8 is byte-present but dead: both
+        # the send and no-send paths jump directly to the epilogue at
+        # 0x005134ea. The pin is the complete real function through ret.
+        self.assert_bytes_at_va(0x00513300, bytes.fromhex(
+            "55 8b ec 83 ec 40 53 56 57 c7 45 c0 02 00 00 00"
+            "0f be 05 2b db 67 00 89 45 c4 33 c0 a0 37 dc 66"
+            "00 89 45 c8 c7 45 cc 00 00 00 00 c7 45 d0 00 00"
+            "00 00 c7 45 d4 00 00 00 00 8b 45 0c 89 45 d8 8b"
+            "45 10 89 45 dc 33 c0 66 a1 08 e5 66 00 89 45 e0"
+            "a1 58 87 71 00 89 45 e4 c7 45 e8 00 00 00 00 c7"
+            "45 ec 00 00 00 00 c7 45 f0 00 00 00 00 c7 45 f4"
+            "00 00 00 00 c7 45 f8 00 00 00 00 c7 45 fc 00 00"
+            "00 00 83 3d ee b2 57 00 00 0f 84 5b 01 00 00 8b"
+            "45 08 50 e8 88 e1 01 00 83 c4 04 6a 00 8b 45 08"
+            "50 e8 4a 01 00 00 83 c4 08 89 45 cc 6a 01 8b 45"
+            "08 50 e8 39 01 00 00 83 c4 08 89 45 d0 6a 02 8b"
+            "45 08 50 e8 28 01 00 00 83 c4 08 89 45 d4 8b 45"
+            "08 8b c8 c1 e0 09 03 c1 03 c1 8d 04 c0 8b 0d a8"
+            "8b 63 00 0f bf 44 08 06 89 45 e8 8b 45 08 8d 04"
+            "40 40 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d"
+            "a8 8b 63 00 0f bf 44 08 06 89 45 ec 8b 45 08 8d"
+            "04 40 83 c0 02 8b c8 c1 e0 09 03 c1 03 c1 8d 04"
+            "40 8b 0d a8 8b 63 00 0f bf 44 08 06 89 45 f0 8b"
+            "45 08 8b c8 c1 e0 09 03 c1 03 c1 8d 04 c0 8b 0d"
+            "a8 8b 63 00 8a 44 08 21 25 ff 00 00 00 89 45 f4"
+            "8b 45 08 8d 04 40 40 8b c8 c1 e0 09 03 c1 03 c1"
+            "8d 04 40 8b 0d a8 8b 63 00 8a 44 08 21 25 ff 00"
+            "00 00 89 45 f8 8b 45 08 8d 04 40 83 c0 02 8b c8"
+            "c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d a8 8b 63 00"
+            "8a 44 08 21 25 ff 00 00 00 89 45 fc 83 3d 58 87"
+            "71 00 00 0f 85 12 00 00 00 83 3d 78 be 71 00 00"
+            "0f 84 05 00 00 00 e9 18 00 00 00 6a 40 8d 45 c0"
+            "50 6a 00 8b 45 08 50 6a 00 6a 1d e8 70 37 ff ff"
+            "83 c4 18 e9 12 00 00 00 6a 01 8b 45 0c 50 8b 45"
+            "08 50 e8 d9 fc ff ff 83 c4 0c 5f 5e 5b c9 c3"))
+
+    def test_wave51_positive_queue_branch_bytes(self):
+        # Tail of FUN_0048b350: positive queue count enters this branch only
+        # when freeze or field 0x0067d9d6 is nonzero. The network loop is
+        # structurally present but both body exits jump to the frame end after
+        # queue index zero, so no increment edge is reachable.
+        self.assert_bytes_at_va(0x00493E00, bytes.fromhex(
+            "e8 eb d8 fe ff 85 c0 0f 8e 96 01 00 00 0f bf 05"
+            "0a d4 66 00 85 c0 0f 85 0f 00 00 00 0f bf 05 d6"
+            "d9 67 00 85 c0 0f 84 6e 01 00 00 e8 30 39 ff ff"
+            "83 3d ee b2 57 00 00 0f 84 57 01 00 00 c7 85 80"
+            "f8 ff ff 00 00 00 00 e9 06 00 00 00 ff 85 80 f8"
+            "ff ff 83 bd 80 f8 ff ff 04 0f 8d 13 00 00 00 8b"
+            "85 80 f8 ff ff c6 84 05 24 f8 ff ff 00 e9 da ff"
+            "ff ff e8 79 d8 fe ff 89 85 ac f8 ff ff c7 85 80"
+            "f8 ff ff 00 00 00 00 e9 06 00 00 00 ff 85 80 f8"
+            "ff ff 8b 85 80 f8 ff ff 39 85 ac f8 ff ff 0f 8e"
+            "f0 00 00 00 8b 85 80 f8 ff ff 8a 80 e0 10 65 00"
+            "25 ff 00 00 00 8b c8 c1 e0 09 03 c1 03 c1 8d 04"
+            "40 8b 0d a8 8b 63 00 0f bf 44 08 24 8a 84 05 24"
+            "f8 ff ff 25 ff 00 00 00 85 c0 0f 85 aa 00 00 00"
+            "8b 85 80 f8 ff ff 8a 80 e0 10 65 00 25 ff 00 00"
+            "00 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d a8"
+            "8b 63 00 0f bf 44 08 24 50 e8 e2 fc 09 00 83 c4"
+            "04 6a 01 8b 85 80 f8 ff ff 8a 80 e0 10 65 00 25"
+            "ff 00 00 00 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 8a 44 08 26 25 ff 00 00 00 50"
+            "8b 85 80 f8 ff ff 8a 80 e0 10 65 00 25 ff 00 00"
+            "00 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d a8"
+            "8b 63 00 0f bf 44 08 24 50 e8 92 f3 07 00 83 c4"
+            "0c 8b 85 80 f8 ff ff 8a 80 e0 10 65 00 25 ff 00"
+            "00 00 c6 84 05 24 f8 ff ff 01 e9 82 00 00 00 e9"
+            "f8 fe ff ff e8 f7 d7 fe ff"))
+        # Queue byte zero supplies the car index. The duplicate-test index is
+        # signed car word +0x24, while the final seen-write index is the raw
+        # queue byte; the local seen array is only four bytes.
+        self.assert_bytes_at_va(0x00493EA4, bytes.fromhex(
+            "8b 85 80 f8 ff ff 8a 80 e0 10 65 00 25 ff 00 00 00"
+            "8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"
+            "8b 0d a8 8b 63 00 0f bf 44 08 24"))
+        self.assert_bytes_at_va(0x00493F71, bytes.fromhex(
+            "8b 85 80 f8 ff ff 8a 80 e0 10 65 00 25 ff 00 00 00"
+            "c6 84 05 24 f8 ff ff 01 e9 82 00 00 00"
+            "e9 f8 fe ff ff e8 f7 d7 fe ff"))
+
+    def test_wave54_event_queue_count_bytes(self):
+        # FUN_00528050 is the exact dword count read for the event queue whose
+        # triplets are appended by FUN_00528070 at 0x0066d270. The zero-time
+        # jump only reaches the epilogue.
+        self.assert_bytes_at_va(0x00528050, bytes.fromhex(
+            "55 8b ec 53 56 57 a1 a8 d3 66 00 e9 00 00 00 00"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave55_event_queue_sync_bytes(self):
+        # Complete real bytes of FUN_005272f0, excluding the padding byte at
+        # 0x005274af. The helper reads the event-queue count through
+        # FUN_00528050, requires nonzero count and freeze word, exits when
+        # either screen-callback copy is 0x00513da0, filters 12-byte event
+        # triplets by signed car player word +0x24, sends nonempty per-player
+        # payloads as (0x3c,0,0xfd,0,payload,size), then restores UI record 0,
+        # clears dword 0x0066d3ac and calls FUN_005274b0.
+        self.assert_bytes_at_va(0x005272F0, bytes.fromhex(
+            "558bec81ec24020000535657e84f0d00008945fc837dfc000f840f0000000fbf"
+            "050ad4660085c00f8505000000e988010000813d005f6900a03d51000f841000"
+            "0000813de0ab5800a03d51000f8505000000e963010000833deeb25700000f84"
+            "3d010000833de6b25700000f8530010000c745f801000000e903000000ff45f8"
+            "8b45f83905eab257000f8e12010000c785e0fdffff00000000c745f00c000000"
+            "8d85e5fdffff8945f4c785dcfdffff000000008a45fc8885e4fdffffc785e0fd"
+            "ffff00000000e906000000ff85e0fdffff33c08a85e4fdffff3b85e0fdffff0f"
+            "8e620000008b85e0fdffff8d04408b048570d266008bc8c1e00903c103c18d04"
+            "408b0da88b63000fbf4408243b45f80f852d0000008b45f0508b85e0fdffff8d"
+            "04408d048570d26600508b45f450e8bf27010083c40c8b45f00145f4ff85dcfd"
+            "ffffe984ffffff68401166008b45f450e84927010083c4086840116600e84e27"
+            "010083c404400145f483bddcfdffff000f84260000008b45f48d8de4fdffff2b"
+            "c1508d85e4fdffff506a0068fd0000006a006a3ce8b7f7fdff83c418e9dcfeff"
+            "ff6a00e8580dfdff83c404c705acd3660000000000e8060000005f5e5bc9c3"))
+        # The count copied into each payload is only the low byte of the dword
+        # count; the scan comparison zero-extends that byte before comparing
+        # with the ascending event index.
+        self.assert_bytes_at_va(0x005273A3, bytes.fromhex(
+            "8a 45 fc 88 85 e4 fd ff ff"))
+        self.assert_bytes_at_va(0x005273C1, bytes.fromhex(
+            "33 c0 8a 85 e4 fd ff ff 3b 85 e0 fd ff ff"))
+
+    def test_wave57_zero_count_prerequisite_bytes(self):
+        # FUN_00520e50 returns dword 0x0066e50c, the count for the 16-byte
+        # command triplets at 0x0066dea0. Its zero-displacement jump only
+        # reaches the epilogue.
+        self.assert_bytes_at_va(0x00520E50, bytes.fromhex(
+            "55 8b ec 53 56 57 a1 0c e5 66 00 e9 00 00 00 00"
+            "5f 5e 5b c9 c3"))
+        # FUN_00518580 marks the race control strip busy and clears the
+        # deferred redraw dword used by FUN_004823f0/FUN_005185a0.
+        self.assert_bytes_at_va(0x00518580, bytes.fromhex(
+            "55 8b ec 53 56 57 c7 05 08 11 65 00 01 00 00 00"
+            "c7 05 a8 d1 66 00 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave104_mode_activate_bytes(self):
+        self.assert_bytes_at_va(0x00406E20, bytes.fromhex(
+            "558bec5356570fbe05f08e6e0083f80a0f8405000000e972000000f64508080f8517000000f6058c507100080f850a0000006a02e82714000083c404c605f08e6e000bc605f8d46d000ae8110b0000c705ec8e6e0000000000c70544e76b0000000000a0008b6e00a2fc537100f64508040f851600000068cb01000068800200006a006a00e8c667040083c4105f5e5bc9c3"))
+
+    def test_wave103_mode_refresh_bytes(self):
+        self.assert_bytes_at_va(0x004F55B0, bytes.fromhex(
+            "558bec83ec04535657c745fc0100000033c0a020b3710085c00f8423000000e903000000ff45fc837dfc070f8d110000008b45fc50e82600000083c404e9e2ffffffa124b3710050e8e3faffff83c4045f5e5bc9c3"))
+
+    def test_wave102_horizontal_line_strip_bytes(self):
+        self.assert_bytes_at_va(0x00407DA0, bytes.fromhex(
+            "558bec535657e903000000ff450c8b450c3945140f8c210000008b4518508b450c508b4510508b450c508b450850e85dd7ffff83c414e9d0ffffff5f5e5bc9c3"))
+
+    def test_wave101_mode1_forward_bytes(self):
+        self.assert_bytes_at_va(0x00481230, bytes.fromhex(
+            "558bec5356578b4508506a01e8cfb20a"
+            "0083c4085f5e5bc9c3"))
+
+    def test_wave100_command_cleanup_bytes(self):
+        # Complete FUN_00518200 post-command cleanup.
+        self.assert_bytes_at_va(0x00518200, bytes.fromhex(
+            "558bec53565733c0a094be710085c00f"
+            "8405000000e9ef000000c60594be7100"
+            "01833deeb25700000f840d0000006888"
+            "130000e858fdfeff83c404c60594be71"
+            "0000e849b10000e854030000e85fd3fd"
+            "ffe8da8b00006a00e883cefdff83c404"
+            "33c0a0d010650083f8140f8519000000"
+            "6a00e8a9ebeeff83c4046a01e8af8ff6"
+            "ff83c404e96900000033c0a0d0106500"
+            "83f8010f8c5900000033c0a0d0106500"
+            "83f80a0f8f49000000e8b2bcf9ff6a01"
+            "e89b77efff83c404680401000068a8c0"
+            "7100e8b99aefff83c4086a04e84febee"
+            "ff83c404e887a4efffc70560af5c0000"
+            "0000006a00e8e667f3ff83c404e8ee8d"
+            "f6ffe8b9d2fdffe8a4f2f6ff68007f00"
+            "00e84a1bffff83c4045f5e5bc9c3"))
+
+    def test_wave99_fill_helper_bytes(self):
+        # Complete FUN_00409ad0 remapped fill and FUN_0049d850 framebuffer copy.
+        self.assert_bytes_at_va(0x00409AD0, bytes.fromhex(
+            "558bec83ec14535657c745f800000000"
+            "a1f0756b008945fca1f4d46d008945ec"
+            "8b450c8d0480c1e0070345080145fc8b"
+            "450c8d0480c1e0070345080145ecc745"
+            "f000000000e903000000ff45f08b4514"
+            "3945f00f8d66000000c745f400000000"
+            "e903000000ff45f48b45103945f40f8d"
+            "240000008b45fc8a0025ff0000008b4d"
+            "188a8408e0d66b008b4dec8801ff45fc"
+            "ff45ece9cdffffff8145fc8002000033"
+            "c02b4510f7d82945fc8145ec80020000"
+            "33c02b4510f7d82945ece98bffffff5f"
+            "5e5bc9c3"))
+        self.assert_bytes_at_va(0x0049D850, bytes.fromhex(
+            "558bec83ec10535657a1f0756b008945"
+            "fca1f4d46d008945f8c745f000000000"
+            "8b450c8d0480c1e0070345088945f4e9"
+            "03000000ff4d14837d14000f8c480000"
+            "008b45108945f0e903000000ff4df083"
+            "7df0000f8c1a0000008b45f48b4dfc8a"
+            "04088b4df48b55f8880411ff45f4e9d9"
+            "ffffff8145f47f02000033c02b4510f7"
+            "d82945f4e9abffffff5f5e5bc9c3"))
+
+    def test_wave98_type3_text_draw_bytes(self):
+        # Complete FUN_00470430 type-3 text and border draw helper.
+        self.assert_bytes_at_va(0x00470430, bytes.fromhex(
+            "558bec83ec1c535657a1a40368008945"
+            "f8f6450d020f840c000000c745fc1c00"
+            "0000e907000000c745fc0e000000f645"
+            "0d010f8430000000a1ac0368002b05a4"
+            "03680050a1a80368002b05a003680050"
+            "8b45f850a1a00368004050e8c0d30200"
+            "83c410e93c000000f6450c200f853200"
+            "00006800070000a1ac0368002b05a403"
+            "680050a1a80368002b05a003680050a1"
+            "a403680050a1a00368004050e8ff95f9"
+            "ff83c414f6450c800f851f010000f645"
+            "0c010f848d0000006a0ba1a403680050"
+            "a1a803680050a1a403680050a1a00368"
+            "0050e82950f9ff83c4146a0ba1ac0368"
+            "0050a1a803680050a1a403680050a1a8"
+            "03680050e80750f9ff83c4146a0aa1ac"
+            "03680050a1a003680050a1ac03680050"
+            "a1a803680050e8e54ff9ff83c4146a0a"
+            "a1a403680050a1a003680050a1ac0368"
+            "0050a1a003680050e8c34ff9ff83c414"
+            "e9880000006a0aa1a403680050a1a803"
+            "680050a1a403680050a1a003680050e8"
+            "9c4ff9ff83c4146a0aa1ac03680050a1"
+            "a803680050a1a403680050a1a8036800"
+            "50e87a4ff9ff83c4146a0ba1ac036800"
+            "50a1a003680050a1ac03680050a1a803"
+            "680050e8584ff9ff83c4146a0ba1a403"
+            "680050a1a003680050a1ac03680050a1"
+            "a003680050e8364ff9ff83c414f6450d"
+            "010f842a0000006a01a1a80368002b05"
+            "a003680050a1b403680083c00c50a1b0"
+            "03680050e827d2020083c410e9310000"
+            "00f6450c200f85270000006800070000"
+            "6a01a1a80368002b05b003680050a1b4"
+            "03680050a1b003680050e87194f9ff83"
+            "c414f6450c040f84af000000a1b00368"
+            "008945eca19c0368008945f0c745f400"
+            "0000008b45f08945e8ff4df0837de800"
+            "0f8e230000008b45f48945e4ff45f48b"
+            "45088b4de48a040850e8623bf9ff83c4"
+            "040145ece9caffffff8b450850e8de94"
+            "0c0083c4043b059c0368000f870c0000"
+            "00c745f405000000e917000000a19c03"
+            "68008b4d088a040850e8223bf9ff83c4"
+            "048945f46a0ba1b403680083c00c508b"
+            "45f40345ec50a1b403680083c00c508b"
+            "45ec50e8184ef9ff83c414c605f8d46d"
+            "000b6a00a1b403680050a1b003680050"
+            "8b450850e86732f9ff83c410f6450c02"
+            "0f8420000000a1ac03680050a1a80368"
+            "0050a1a403680050a1a003680050e80d"
+            "cffdff83c4105f5e5bc9c3"))
+
+    def test_wave97_window_type3_draw_bytes(self):
+        self.assert_bytes_at_va(0x0046F3A0, bytes.fromhex(
+            "558bec5356578b4508c1e0068b80742f"
+            "6900a3a00368008b4508c1e0068b8078"
+            "2f6900a3a40368008b4508c1e0068b80"
+            "7c2f6900a3a80368008b4508c1e0068b"
+            "80802f6900a3ac036800a1a003680083"
+            "c005a3b00368008b4508c1e0068b8094"
+            "2f6900a3b40368008b450ca3bc036800"
+            "c605c8036800008b4514508b451050e8"
+            "0c10000083c4085f5e5bc9c3"))
+
+    def test_wave96_type3_draw_bytes(self):
+        self.assert_bytes_at_va(0x0046F310, bytes.fromhex(
+            "558bec5356578b4508c1e0068b802457"
+            "6e00a3a00368008b4508c1e0068b8028"
+            "576e00a3a40368008b4508c1e0068b80"
+            "2c576e00a3a80368008b4508c1e0068b"
+            "8030576e00a3ac036800a1a003680083"
+            "c005a3b00368008b4508c1e0068b8044"
+            "576e00a3b40368008b450ca3bc036800"
+            "c605c8036800008b4514508b451050e8"
+            "9c10000083c4085f5e5bc9c3"))
+
+    def test_wave95_palette_entry_probe_bytes(self):
+        self.assert_bytes_at_va(0x004112E0, bytes.fromhex(
+            "558bec83ec04535657833df43c710000"
+            "0f84140000008d45fc506a016a68a1f4"
+            "3c710050ff158805720033c08a45fc85"
+            "c00f850f000000b801000000e90c0000"
+            "00e90700000033c0e9000000005f5e5b"
+            "c9c3"))
+
+    def test_wave94_blit_bytes(self):
+        # Complete FUN_004091c0 transparent framebuffer blit.
+        self.assert_bytes_at_va(0x004091C0, bytes.fromhex(
+            "558bec83ec105356578b451c8945f883"
+            "7d08000f8d05000000e905010000a1f4"
+            "d46d00a3f4a66b00a1f4d46d00a3e0e6"
+            "6b00837d0c000f8d05000000e9e20000"
+            "008b451403450c3d7f0200000f8e0500"
+            "0000e9cc000000837d10000f8d050000"
+            "00e9bd0000008b45180345103dcb0100"
+            "000f8e05000000e9a70000008b45180f"
+            "af45140faf450801451c8b45108d0480"
+            "c1e00703450c0105f4a66b00a1f4a66b"
+            "008945fcc745f000000000e903000000"
+            "ff45f08b45f03945180f8e64000000c7"
+            "45f400000000e903000000ff45f48b45"
+            "f43945140f8e2d0000008b451c8a0025"
+            "ff00000085c00f840d0000008b451c8a"
+            "008b0df4a66b008801ff451cff05f4a6"
+            "6b00e9c4ffffff33c02b4514f7d82905"
+            "f4a66b008105f4a66b0080020000e98d"
+            "ffffff5f5e5bc9c3"))
+
+    def test_wave93_sprite_draw_bytes(self):
+        # Complete FUN_004097f0 sprite draw helper.
+        self.assert_bytes_at_va(0x004097F0, bytes.fromhex(
+            "558bec83ec4c535657a1f0756b008945"
+            "f88b451c8945fcc745f400a86b00c745"
+            "b800000000c745bc00000000c745c000"
+            "010000c745c400040000c745c8000500"
+            "00c745cc00060000c745d000070000c7"
+            "45d400080000c745d800090000c745dc"
+            "000c0000c745e0000d0000c745e4000e"
+            "0000c745e8000f00008d45b88945b48b"
+            "45108d0480c1e00703450c0145f88b45"
+            "180faf45140faf45080145fce84f7a00"
+            "0085c00f84060000008d45d08945b4c7"
+            "45ec00000000e903000000ff45ec8b45"
+            "183945ec0f8d9a000000c745f0000000"
+            "00e903000000ff45f08b45143945f00f"
+            "8d690000008b45fc8a0025ff00000083"
+            "f8060f8f3e0000008b45fc8a0025ff00"
+            "000085c00f842c0000008b45fc8a0025"
+            "ff0000008b4db48b04818b4df88a0981"
+            "e1ff0000008a8408e0d66b008b4df488"
+            "01e90a0000008b45fc8a008b4df48801"
+            "ff45f8ff45fcff45f4e988ffffff8145"
+            "f88002000033c02b4514f7d82945f8e9"
+            "57ffffff6800a86b008b4518508b4514"
+            "508b4510508b450c506a00e850f8ffff"
+            "83c4185f5e5bc9c3"))
+
+    def test_wave91_control_draw_bytes(self):
+        # Complete FUN_00406830 per-control redraw helper.
+        self.assert_bytes_at_va(0x00406830, bytes.fromhex(
+            "558bec83ec205356578b4508c1e0068b"
+            "8024576e008945ec8b4508c1e0068b80"
+            "28576e008945e48b4508c1e0068b8048"
+            "576e008945e88b45ec8945f4c745fc00"
+            "000000c745f800000000837d08ff0f84"
+            "130000008b4508c1e006f6805c576e00"
+            "010f8405000000e9f50400008b4508c1"
+            "e00683b820576e00040f84960400008b"
+            "4508c1e00683b820576e00090f848304"
+            "00008b4508c1e00683b820576e000a0f"
+            "8470040000f6450c400f84220000008b"
+            "4508c1e0068b8040576e008945f0c745"
+            "fc01000000c745f801000000e90f0000"
+            "008b4508c1e0068b8044576e008945f0"
+            "8b4508c1e00683b820576e00080f8426"
+            "0000008b4508c1e00683b820576e0010"
+            "0f84130000008b4508c1e00683b82057"
+            "6e00200f85730000006800b36d006a14"
+            "6a148b45e4508b45ec508b45f050e88d"
+            "2e000083c418f6450c040f8405000000"
+            "e91c0400008b4508c1e0068b8030576e"
+            "0040508b4508c1e0068b8058576e0050"
+            "8b4508c1e0068b8028576e00508b4508"
+            "c1e0068b8024576e0050e8c16c040083"
+            "c410e9da030000e9310100008b4508c1"
+            "e00683b820576e00020f85860000008b"
+            "4508c1e00683b848576e00fe0f857300"
+            "00006810fb6d006a206a208b45e4508b"
+            "45ec508b45f050e8f42d000083c418f6"
+            "450c040f8405000000e9830300008b45"
+            "08c1e0068b8030576e0040508b4508c1"
+            "e0068b8058576e00508b4508c1e0068b"
+            "8028576e00508b4508c1e0068b802457"
+            "6e0050e8286c040083c410e941030000"
+            "e9980000008b4508c1e00683b820576e"
+            "00030f8585000000f6450c040f843c00"
+            "00008b4508c1e0068b8040576e00508b"
+            "45088d04808d04808d044500d56d0050"
+            "8b4508c1e0068b803c576e00508b4508"
+            "50e86a88060083c410e93a0000008b45"
+            "08c1e0068b8040576e0083c802508b45"
+            "088d04808d04808d044500d56d00508b"
+            "4508c1e0068b803c576e00508b450850"
+            "e82b88060083c410e9a40200008b4508"
+            "c1e00683b834576e00000f8594000000"
+            "6810fb6d006a206a208b45e4508b45ec"
+            "508b45f050e8d62c000083c418ff45f0"
+            "837de8000f8e41000000c745e0000000"
+            "00e903000000ff45e08b45e03945e80f"
+            "8e260000008345ec206810fb6d006a20"
+            "6a208b45e4508b45ec508b45f050e88d"
+            "2c000083c418e9cbffffffff45f08345"
+            "ec206810fb6d006a206a208b45e4508b"
+            "45ec508b45f050e8642c000083c418e9"
+            "570000008b4508c1e00681b820576e00"
+            "0080ffff0f8523000000a150736f0050"
+            "6a146a148b45e4508b45ec508b45f050"
+            "e82b2c000083c418e91e000000a17473"
+            "6f00506a2c6a3c8b45e4508b45ec508b"
+            "45f050e8082c000083c418c605f8d46d"
+            "000b8b4508c1e00683b820576e00020f"
+            "852f0000008345f4286a0b8b45e483c0"
+            "08508b45f4508b45088d04808d04808d"
+            "044500d56d0050e874cdffff83c410e9"
+            "440000008b4508c1e0068b803c576e00"
+            "0345fc8945f46a0b8b4508c1e0068b80"
+            "28576e000345f883c008508b45f4508b"
+            "45088d04808d04808d044500d56d0050"
+            "e82bcdffff83c4108b4508c1e00683b8"
+            "50576e00000f84ba0000006a0a8b4508"
+            "c1e0068b8028576e000345f883c01350"
+            "8b4508c1e0068b8050576e008b4d08c1"
+            "e106038154576e000345f448508b4508"
+            "c1e0068b8028576e000345f883c01350"
+            "8b4508c1e0068b8054576e000345f448"
+            "50e84ae8ffff83c4146a0b8b4508c1e0"
+            "068b8028576e000345f883c014508b45"
+            "08c1e0068b8050576e008b4d08c1e106"
+            "038154576e000345f4508b4508c1e006"
+            "8b8028576e000345f883c014508b4508"
+            "c1e0068b8054576e000345f450e8eee7"
+            "ffff83c414f6450c040f8405000000e9"
+            "3d0000008b4508c1e0068b8030576e00"
+            "40508b4508c1e0068b8058576e00508b"
+            "4508c1e0068b8028576e00508b4508c1"
+            "e0068b8024576e0050e8e268040083c4"
+            "105f5e5bc9c3"))
+
+    def test_wave90_control_create_bytes(self):
+        # Complete FUN_00405f00 control creator, including the embedded type
+        # jump table and the post-table epilogue omitted by the function-size export.
+        self.assert_bytes_at_va(0x00405F00, bytes.fromhex(
+            "55 8b ec 83 ec 18 53 56 57 c7 45 f0 1a 00 00 00 c7 45 f4 00 00 00 00 8b 45 0c 89 45 fc 8b 45 18"
+            "83 e8 02 8b 0d 88 50 71 00 c1 e1 06 89 81 48 57 6e 00 8b 45 08 8b 0d 88 50 71 00 c1 e1 06 89 81"
+            "4c 57 6e 00 a1 88 50 71 00 c1 e0 06 c7 80 5c 57 6e 00 00 00 00 00 8b 45 18 83 e8 02 c1 e0 05 89"
+            "45 f8 c1 65 18 05 a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 03 45 18 8b 0d 88 50 71 00 c1 e1 06"
+            "89 81 58 57 6e 00 f6 45 28 80 0f 84 0c 00 00 00 c7 45 10 10 00 00 00 e9 cd 00 00 00 f6 45 29 01"
+            "0f 84 13 00 00 00 a1 4c 73 6f 00 83 e8 50 2b 45 f8 89 45 10 e9 b0 00 00 00 f6 45 29 02 0f 84 16"
+            "00 00 00 a1 4c 73 6f 00 83 e8 40 2b 45 f8 c1 e8 01 89 45 10 e9 90 00 00 00 f6 45 29 10 0f 84 16"
+            "00 00 00 a1 4c 73 6f 00 83 e8 50 2b 45 f8 83 e8 4a 89 45 10 e9 70 00 00 00 f6 45 29 20 0f 84 18"
+            "00 00 00 a1 4c 73 6f 00 83 e8 50 2b 45 f8 2d 94 00 00 00 89 45 10 e9 4e 00 00 00 f6 45 29 04 0f"
+            "84 1d 00 00 00 a1 4c 73 6f 00 8b 4d 18 03 c9 2b c1 b9 03 00 00 00 2b d2 f7 f1 89 45 10 e9 27 00"
+            "00 00 f6 45 29 08 0f 84 1d 00 00 00 a1 4c 73 6f 00 8b 4d 18 03 c9 2b c1 b9 03 00 00 00 2b d2 f7"
+            "f1 03 c0 03 45 18 89 45 10 f6 45 29 40 0f 84 0b 00 00 00 a1 30 93 6e 00 83 e8 2d 89 45 14 f6 45"
+            "28 04 0f 84 17 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 04 00 00 00 e9 f9 00 00 00 f6"
+            "45 28 02 0f 84 1e 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 02 00 00 00 c7 45 18 20 00"
+            "00 00 e9 d1 00 00 00 f6 45 28 08 0f 84 25 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 08"
+            "00 00 00 c7 45 18 14 00 00 00 c7 45 f0 14 00 00 00 e9 a2 00 00 00 f6 45 28 10 0f 84 25 00 00 00"
+            "a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 10 00 00 00 c7 45 18 14 00 00 00 c7 45 f0 14 00 00 00"
+            "e9 73 00 00 00 f6 45 28 20 0f 84 25 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 20 00 00"
+            "00 c7 45 18 14 00 00 00 c7 45 f0 14 00 00 00 e9 44 00 00 00 f7 45 28 00 80 ff ff 0f 84 25 00 00"
+            "00 a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 00 80 ff ff c7 45 18 14 00 00 00 c7 45 f0 14 00 00"
+            "00 e9 12 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 20 57 6e 00 01 00 00 00 8b 45 24 8b 0d 88 50 71"
+            "00 c1 e1 06 89 81 34 57 6e 00 a1 88 50 71 00 c1 e0 06 83 b8 34 57 6e 00 00 0f 84 26 00 00 00 a1"
+            "88 50 71 00 c1 e0 06 81 b8 20 57 6e 00 00 80 ff ff 0f 84 0e 00 00 00 c7 45 18 3c 00 00 00 c7 45"
+            "f0 2c 00 00 00 f6 45 28 02 0f 85 20 00 00 00 a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 03 45 18"
+            "8b 0d 88 50 71 00 c1 e1 06 89 81 58 57 6e 00 8b 45 10 03 05 ec 8e 6e 00 8b 0d 88 50 71 00 c1 e1"
+            "06 89 81 24 57 6e 00 8b 45 14 03 05 44 e7 6b 00 8b 0d 88 50 71 00 c1 e1 06 89 81 28 57 6e 00 a1"
+            "88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 03 45 18 8b 0d 88 50 71 00 c1 e1 06 89 81 2c 57 6e 00 a1"
+            "88 50 71 00 c1 e0 06 8b 80 28 57 6e 00 03 45 f0 8b 0d 88 50 71 00 c1 e1 06 89 81 30 57 6e 00 83"
+            "7d 1c 00 0f 84 2b 00 00 00 83 7d 20 00 0f 84 21 00 00 00 f6 45 1d 40 0f 85 17 00 00 00 8b 45 20"
+            "8b 4d 0c 0f be 44 08 ff 50 e8 2e 39 13 00 83 c4 04 89 45 1c 8b 45 1c 8b 0d 88 50 71 00 c1 e1 06"
+            "89 81 38 57 6e 00 a1 88 50 71 00 c1 e0 06 c7 80 50 57 6e 00 00 00 00 00 a1 88 50 71 00 c1 e0 06"
+            "c7 80 54 57 6e 00 00 00 00 00 c7 45 f4 00 00 00 00 83 7d fc 00 0f 84 66 00 00 00 8b 45 fc 0f be"
+            "00 85 c0 0f 84 58 00 00 00 ff 4d 20 0f 85 30 00 00 00 8b 45 fc 8a 00 50 e8 f3 de ff ff 83 c4 04"
+            "48 8b 0d 88 50 71 00 c1 e1 06 89 81 50 57 6e 00 8b 45 f4 8b 0d 88 50 71 00 c1 e1 06 89 81 54 57"
+            "6e 00 8b 45 fc 89 45 ec ff 45 fc 8b 45 ec 8a 00 50 e8 ba de ff ff 83 c4 04 01 45 f4 e9 9a ff ff"
+            "ff a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 8b 4d 18 2b 4d f4 c1 f9 01 03 c1 8b 0d 88 50 71 00"
+            "c1 e1 06 89 81 3c 57 6e 00 a1 88 50 71 00 c1 e0 06 8b 80 20 57 6e 00 89 45 e8 e9 d2 00 00 00 a1"
+            "88 50 71 00 c1 e0 06 c7 80 40 57 6e 00 0c 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 44 57 6e 00 09"
+            "00 00 00 e9 03 01 00 00 a1 88 50 71 00 c1 e0 06 c7 80 40 57 6e 00 12 00 00 00 a1 88 50 71 00 c1"
+            "e0 06 c7 80 44 57 6e 00 0f 00 00 00 e9 da 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 40 57 6e 00 03"
+            "00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 44 57 6e 00 02 00 00 00 e9 b1 00 00 00 a1 88 50 71 00 c1"
+            "e0 06 c7 80 40 57 6e 00 05 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 44 57 6e 00 04 00 00 00 e9 88"
+            "00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 40 57 6e 00 01 00 00 00 a1 88 50 71 00 c1 e0 06 c7 80 44"
+            "57 6e 00 00 00 00 00 e9 5f 00 00 00 e9 5a 00 00 00 ff 4d e8 83 7d e8 1f 0f 87 4d 00 00 00 8b 45"
+            "e8 8a 80 ab 64 40 00 25 ff 00 00 00 ff 24 85 93 64 40 00 9f 63 40 00 c8 63 40 00 f1 63 40 00 1a"
+            "64 40 00 43 64 40 00 cb 64 40 00 00 01 05 05 05 05 05 02 05 05 05 05 05 05 05 03 05 05 05 05 05"
+            "05 05 05 05 05 05 05 05 05 05 04 8b 45 24 8b 0d 88 50 71 00 c1 e1 06 89 81 34 57 6e 00 a1 88 50"
+            "71 00 c1 e0 06 83 b8 34 57 6e 00 00 0f 84 14 01 00 00 a1 88 50 71 00 c1 e0 06 81 b8 20 57 6e 00"
+            "00 80 ff ff 0f 85 65 00 00 00 a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 83 c0 14 8b 0d 88 50 71"
+            "00 c1 e1 06 89 81 2c 57 6e 00 a1 88 50 71 00 c1 e0 06 8b 80 28 57 6e 00 83 c0 14 8b 0d 88 50 71"
+            "00 c1 e1 06 89 81 30 57 6e 00 a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 83 c0 14 8b 0d 88 50 71"
+            "00 c1 e1 06 89 81 58 57 6e 00 e9 60 00 00 00 a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 83 c0 3c"
+            "8b 0d 88 50 71 00 c1 e1 06 89 81 2c 57 6e 00 a1 88 50 71 00 c1 e0 06 8b 80 28 57 6e 00 83 c0 2c"
+            "8b 0d 88 50 71 00 c1 e1 06 89 81 30 57 6e 00 a1 88 50 71 00 c1 e0 06 8b 80 24 57 6e 00 83 c0 3c"
+            "8b 0d 88 50 71 00 c1 e1 06 89 81 58 57 6e 00 8b 45 24 48 8b 0d 88 50 71 00 c1 e1 06 89 81 40 57"
+            "6e 00 8b 45 24 8b 0d 88 50 71 00 c1 e1 06 89 81 44 57 6e 00 a1 88 50 71 00 c1 e0 06 c7 80 34 57"
+            "6e 00 01 00 00 00 8b 45 0c 50 a1 88 50 71 00 8d 04 80 8d 04 80 8d 04 45 00 d5 6d 00 50 e8 6c 35"
+            "13 00 83 c4 08 ff 05 88 50 71 00 5f 5e 5b c9 c3"))
+
+    def test_wave89_line_rasterizer_bytes(self):
+        # FUN_004051f0 pixel plot.
+        self.assert_bytes_at_va(0x004051F0, bytes.fromhex(
+            "55 8b ec 83 ec 0c 53 56 57 a1 f4 d4 6d 00 89 45 f4 8b 45 08 89 45 f8 8b 45 0c 89 45 fc 8b 45 fc"
+            "8d 04 80 c1 e0 07 03 45 f8 01 45 f4 a0 08 fb 6d 00 8b 4d f4 88 01 5f 5e 5b c9 c3"))
+
+        # FUN_00405230 horizontal rasterizer.
+        self.assert_bytes_at_va(0x00405230, bytes.fromhex(
+            "55 8b ec 83 ec 0c 53 56 57 a1 f4 d4 6d 00 89 45 f4 8b 45 08 89 45 f8 8b 45 0c 89 45 fc 8b 45 fc"
+            "8d 04 80 c1 e0 07 03 45 f8 01 45 f4 a0 08 fb 6d 00 8b 4d f4 88 01 ff 45 f4 ff 4d 10 83 7d 10 00"
+            "0f 8f e6 ff ff ff 5f 5e 5b c9 c3"))
+
+        # FUN_00405280 vertical rasterizer.
+        self.assert_bytes_at_va(0x00405280, bytes.fromhex(
+            "55 8b ec 83 ec 0c 53 56 57 a1 f4 d4 6d 00 89 45 f4 8b 45 08 89 45 f8 8b 45 0c 89 45 fc 8b 45 fc"
+            "8d 04 80 c1 e0 07 03 45 f8 01 45 f4 a0 08 fb 6d 00 8b 4d f4 88 01 81 45 f4 80 02 00 00 ff 4d 10"
+            "83 7d 10 00 0f 8f e2 ff ff ff 5f 5e 5b c9 c3"))
+
+        # FUN_00405410 shallow Bresenham rasterizer.
+        self.assert_bytes_at_va(0x00405410, bytes.fromhex(
+            "55 8b ec 83 ec 10 53 56 57 8b 45 14 03 c0 89 45 f4 8b 45 f4 8b 4d 10 03 c9 2b c1 89 45 f8 8b 45"
+            "f4 2b 45 10 89 45 fc 8b 45 0c 50 8b 45 08 50 e8 ac fd ff ff 83 c4 08 8b 45 10 89 45 f0 ff 4d 10"
+            "83 7d f0 00 0f 84 39 00 00 00 83 7d fc 00 0f 8c 0e 00 00 00 ff 45 0c 8b 45 f8 01 45 fc e9 06 00"
+            "00 00 8b 45 f4 01 45 fc 8b 45 18 01 45 08 8b 45 0c 50 8b 45 08 50 e8 65 fd ff ff 83 c4 08 e9 b4"
+            "ff ff ff 5f 5e 5b c9 c3"))
+
+        # FUN_004054a0 steep Bresenham rasterizer.
+        self.assert_bytes_at_va(0x004054A0, bytes.fromhex(
+            "55 8b ec 83 ec 10 53 56 57 8b 45 10 03 c0 89 45 f4 8b 45 f4 8b 4d 14 03 c9 2b c1 89 45 fc 8b 45"
+            "f4 2b 45 14 89 45 f8 8b 45 0c 50 8b 45 08 50 e8 1c fd ff ff 83 c4 08 8b 45 14 89 45 f0 ff 4d 14"
+            "83 7d f0 00 0f 84 39 00 00 00 83 7d f8 00 0f 8c 11 00 00 00 8b 45 18 01 45 08 8b 45 fc 01 45 f8"
+            "e9 06 00 00 00 8b 45 f4 01 45 f8 ff 45 0c 8b 45 0c 50 8b 45 08 50 e8 d5 fc ff ff 83 c4 08 e9 b4"
+            "ff ff ff 5f 5e 5b c9 c3"))
+
+    def test_wave88_glyph_clip_blit_bytes(self):
+        # FUN_00408ea0 right-edge glyph blit helper. The local x-coordinate
+        # copy is never incremented, which is an intentional oracle quirk.
+        self.assert_bytes_at_va(0x00408EA0, bytes.fromhex(
+            "55 8b ec 83 ec 1c 53 56 57 a1 f4 d4 6d 00 89 45 f4 a1 14 57 6e 00 89 45 f8 8a 45 0c 88 45 f0 a1"
+            "08 fb 6d 00 0f af 45 10 0f af 45 14 01 45 08 a1 18 57 6e 00 8d 04 80 c1 e0 07 03 05 14 57 6e 00"
+            "01 45 f4 8b 45 f4 89 45 fc c7 45 e4 00 00 00 00 e9 03 00 00 00 ff 45 e4 8b 45 14 39 45 e4 0f 8d"
+            "8d 00 00 00 a1 14 57 6e 00 89 45 ec c7 45 e8 00 00 00 00 e9 03 00 00 00 ff 45 e8 8b 45 10 39 45"
+            "e8 0f 8d 54 00 00 00 81 7d ec 80 02 00 00 0f 8d 47 00 00 00 8b 45 08 8a 00 25 ff 00 00 00 83 f8"
+            "0f 0f 85 0d 00 00 00 8a 45 f0 8b 4d f4 88 01 e9 1c 00 00 00 8b 45 08 8a 00 25 ff 00 00 00 85 c0"
+            "0f 84 0a 00 00 00 8b 45 08 8a 00 8b 4d f4 88 01 ff 45 08 ff 45 f4 e9 9d ff ff ff 33 c0 2b 45 10"
+            "f7 d8 29 45 f4 81 45 f4 80 02 00 00 e9 64 ff ff ff 5f 5e 5b c9 c3"))
+
+    def test_wave86_glyph_blit_bytes(self):
+        # FUN_00408c30 glyph blitter, including its embedded font-selection
+        # jump table. The body ends at the RET before two padding bytes.
+        self.assert_bytes_at_va(0x00408C30, bytes.fromhex(
+            "55 8b ec 83 ec 18 53 56 57 a1 f4 d4 6d 00 89 45 f8 c7 45 f4 40 93 6e 00 0f be 45 0c 89 45 e8 e9 db 00 00 00 c7 45 f4 d0 cc 6c 00 e9 0b 01 00 00"
+            "a1 f0 3c 71 00 89 45 f4 e9 fe 00 00 00 a1 40 e7 6b 00 89 45 f4 e9 f1 00 00 00 c7 45 f4 d0 ec 6b 00 e9 e5 00 00 00 c7 45 f4 f0 7c 6f 00 e9 d9 00"
+            "00 00 c7 45 f4 f0 5c 70 00 e9 cd 00 00 00 81 3d 08 fb 6d 00 9f 00 00 00 0f 8c 17 00 00 00 81 2d 08 fb 6d 00 9f 00 00 00 a1 68 73 6f 00 89 45 f4"
+            "e9 08 00 00 00 a1 60 73 6f 00 89 45 f4 83 3d 08 fb 6d 00 5a 0f 8e 05 00 00 00 e9 ba 01 00 00 e9 87 00 00 00 81 3d 08 fb 6d 00 9f 00 00 00 0f 8c"
+            "17 00 00 00 81 2d 08 fb 6d 00 9f 00 00 00 a1 6c 73 6f 00 89 45 f4 e9 08 00 00 00 a1 64 73 6f 00 89 45 f4 83 3d 08 fb 6d 00 5a 0f 8e 05 00 00 00"
+            "e9 74 01 00 00 e9 41 00 00 00 e9 3c 00 00 00 83 6d e8 02 83 7d e8 08 0f 87 2e 00 00 00 8b 45 e8 ff 24 85 47 8d 40 00 54 8c 40 00 60 8c 40 00 6d"
+            "8c 40 00 7a 8c 40 00 6b 8d 40 00 86 8c 40 00 92 8c 40 00 9e 8c 40 00 e4 8c 40 00 83 3d 14 57 6e 00 00 0f 8d 05 00 00 00 e9 1c 01 00 00 83 3d 18"
+            "57 6e 00 00 0f 8d 05 00 00 00 e9 0a 01 00 00 8b 45 14 03 05 18 57 6e 00 3d cb 01 00 00 0f 8e 05 00 00 00 e9 f1 00 00 00 8b 45 10 03 05 14 57 6e"
+            "00 3d 7f 02 00 00 0f 8e 1f 00 00 00 8b 45 14 50 8b 45 10 50 33 c0 8a 45 08 50 8b 45 f4 50 e8 cd 00 00 00 83 c4 10 e9 be 00 00 00 8b 45 14 0f af"
+            "45 10 0f af 05 08 fb 6d 00 01 45 f4 a1 18 57 6e 00 8d 04 80 c1 e0 07 03 05 14 57 6e 00 01 45 f8 8b 45 f8 89 45 fc c7 45 ec 00 00 00 00 e9 03 00"
+            "00 00 ff 45 ec 8b 45 ec 39 45 14 0f 8e 78 00 00 00 c7 45 f0 00 00 00 00 e9 03 00 00 00 ff 45 f0 8b 45 f0 39 45 10 0f 8e 47 00 00 00 8b 45 f4 8a"
+            "00 25 ff 00 00 00 83 f8 0f 0f 85 0d 00 00 00 8a 45 08 8b 4d f8 88 01 e9 1c 00 00 00 8b 45 f4 8a 00 25 ff 00 00 00 85 c0 0f 84 0a 00 00 00 8b 45"
+            "f4 8a 00 8b 4d f8 88 01 ff 45 f4 ff 45 f8 e9 aa ff ff ff 33 c0 2b 45 10 f7 d8 29 45 f8 81 45 f8 80 02 00 00 e9 79 ff ff ff 5f 5e 5b c9 c3"))
+
+    def test_wave84_line_draw_dispatch_bytes(self):
+        # FUN_00405530 horizontal/vertical/diagonal line dispatcher.
+        self.assert_bytes_at_va(0x00405530, bytes.fromhex(
+            "55 8b ec 83 ec 0c 53 56 57 8b 45 18 a3 08 fb 6d 00 8b 45 0c 39 45 14 0f 85 3a 00 00 00 8b 45 08 39 45 10 0f 8d 12 00 00 00 8b 45 08 89 45 f8 8b"
+            "45 10 89 45 08 8b 45 f8 89 45 10 8b 45 10 2b 45 08 50 8b 45 0c 50 8b 45 08 50 e8 b1 fc ff ff 83 c4 0c e9 29 01 00 00 8b 45 08 39 45 10 0f 85 3a"
+            "00 00 00 8b 45 0c 39 45 14 0f 8d 12 00 00 00 8b 45 0c 89 45 f8 8b 45 14 89 45 0c 8b 45 f8 89 45 14 8b 45 14 2b 45 0c 50 8b 45 0c 50 8b 45 08 50"
+            "e8 bb fc ff ff 83 c4 0c e9 e3 00 00 00 8b 45 0c 39 45 14 0f 8d 24 00 00 00 8b 45 0c 89 45 f8 8b 45 14 89 45 0c 8b 45 f8 89 45 14 8b 45 08 89 45"
+            "f8 8b 45 10 89 45 08 8b 45 f8 89 45 10 8b 45 10 2b 45 08 89 45 fc 8b 45 14 2b 45 0c 89 45 f4 83 7d fc 00 0f 8e 4a 00 00 00 8b 45 fc 39 45 f4 0f"
+            "8d 1f 00 00 00 6a 01 8b 45 f4 50 8b 45 fc 50 8b 45 0c 50 8b 45 08 50 e8 d4 fd ff ff 83 c4 14 e9 1a 00 00 00 6a 01 8b 45 f4 50 8b 45 fc 50 8b 45"
+            "0c 50 8b 45 08 50 e8 45 fe ff ff 83 c4 14 e9 4d 00 00 00 8b 45 fc f7 d8 89 45 fc 8b 45 fc 39 45 f4 0f 8d 1f 00 00 00 6a ff 8b 45 f4 50 8b 45 fc"
+            "50 8b 45 0c 50 8b 45 08 50 e8 82 fd ff ff 83 c4 14 e9 1a 00 00 00 6a ff 8b 45 f4 50 8b 45 fc 50 8b 45 0c 50 8b 45 08 50 e8 f3 fd ff ff 83 c4 14"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave82_glyph_effect_dispatch_bytes(self):
+        # FUN_00408b40 glyph-effect dimension dispatcher.
+        self.assert_bytes_at_va(0x00408B40, bytes.fromhex(
+            "55 8b ec 83 ec 08 53 56 57 a1 f4 d4 6d 00 89 45 fc c7 45 f8 40 93 6e 00 83 3d 08 fb 6d 00 00 0f 8c 10 00 00 00 81 3d 08 fb 6d 00 83 00 00 00 0f"
+            "85 05 00 00 00 e9 b1 00 00 00 0f be 45 0c 83 f8 04 0f 85 19 00 00 00 6a 18 6a 10 8a 45 0c 50 8a 45 08 50 e8 98 00 00 00 83 c4 10 e9 86 00 00 00"
+            "0f be 45 0c 83 f8 06 0f 85 19 00 00 00 6a 10 6a 14 8a 45 0c 50 8a 45 08 50 e8 72 00 00 00 83 c4 10 e9 60 00 00 00 0f be 45 0c 83 f8 09 0f 85 19"
+            "00 00 00 6a 1a 6a 1a 8a 45 0c 50 8a 45 08 50 e8 4c 00 00 00 83 c4 10 e9 3a 00 00 00 0f be 45 0c 83 f8 0a 0f 85 19 00 00 00 6a 1a 6a 1a 8a 45 0c"
+            "50 8a 45 08 50 e8 26 00 00 00 83 c4 10 e9 14 00 00 00 6a 10 6a 10 8a 45 0c 50 8a 45 08 50 e8 0d 00 00 00 83 c4 10 e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave80_text_renderer_bytes(self):
+        # FUN_004039a0 text renderer, including its embedded font-style jump
+        # table. The body ends at the RET immediately before padding.
+        self.assert_bytes_at_va(0x004039A0, bytes.fromhex(
+            "55 8b ec 83 ec 10 53 56 57 8b 45 0c 89 45 f4 8b 45 08 8a 00 25 ff 00 00 00 85 c0 0f 84 27 03 00 00 8b 45 0c 89 45 fc c7 45 f8 00 00 00 00 8b 45"
+            "08 8a 00 25 ff 00 00 00 83 f8 7e 0f 85 29 00 00 00 83 45 10 0f ff 45 08 8b 45 f4 89 45 0c 8b 45 08 8a 00 25 ff 00 00 00 85 c0 0f 85 05 00 00 00"
+            "e9 e3 02 00 00 e9 32 00 00 00 8b 45 08 8a 00 25 ff 00 00 00 83 f8 5c 0f 85 1f 00 00 00 8b 45 08 8a 40 01 25 ff 00 00 00 83 f8 26 0f 85 0b 00 00"
+            "00 c7 45 f8 01 00 00 00 83 45 08 02 8b 45 0c a3 14 57 6e 00 8b 45 10 a3 18 57 6e 00 8b 45 08 8a 00 25 ff 00 00 00 83 e8 20 a3 08 fb 6d 00 8b 45"
+            "14 89 45 f0 e9 ef 01 00 00 8b 45 14 50 a0 f8 d4 6d 00 50 e8 c8 50 00 00 83 c4 08 e9 1b 02 00 00 6a 00 a0 f8 d4 6d 00 50 e8 b3 50 00 00 83 c4 08"
+            "ff 05 14 57 6e 00 6a 00 a0 f8 d4 6d 00 50 e8 9d 50 00 00 83 c4 08 e9 f0 01 00 00 ff 05 14 57 6e 00 ff 05 18 57 6e 00 6a 00 6a 0a e8 80 50 00 00"
+            "83 c4 08 ff 05 14 57 6e 00 ff 05 18 57 6e 00 6a 00 a0 f8 d4 6d 00 50 e8 64 50 00 00 83 c4 08 e9 b7 01 00 00 ff 0d 14 57 6e 00 ff 0d 18 57 6e 00"
+            "6a 00 6a 0a e8 47 50 00 00 83 c4 08 83 05 14 57 6e 00 02 6a 00 6a 0a e8 34 50 00 00 83 c4 08 83 05 18 57 6e 00 02 6a 00 6a 0a e8 21 50 00 00 83"
+            "c4 08 ff 0d 14 57 6e 00 6a 00 6a 0a e8 0f 50 00 00 83 c4 08 6a 00 6a 0a e8 03 50 00 00 83 c4 08 ff 0d 18 57 6e 00 6a 00 6a 0a e8 f1 4f 00 00 83"
+            "c4 08 ff 0d 18 57 6e 00 6a 00 6a 0a e8 df 4f 00 00 83 c4 08 83 05 18 57 6e 00 02 ff 0d 18 57 6e 00 6a 00 a0 f8 d4 6d 00 50 e8 c2 4f 00 00 83 c4"
+            "08 e9 15 01 00 00 6a 05 a0 f8 d4 6d 00 50 e8 ad 4f 00 00 83 c4 08 e9 00 01 00 00 6a 05 a0 f8 d4 6d 00 50 e8 98 4f 00 00 83 c4 08 ff 05 14 57 6e"
+            "00 6a 05 a0 f8 d4 6d 00 50 e8 82 4f 00 00 83 c4 08 e9 d5 00 00 00 ff 0d 14 57 6e 00 ff 0d 18 57 6e 00 6a 05 6a 0a e8 65 4f 00 00 83 c4 08 ff 05"
+            "14 57 6e 00 ff 05 18 57 6e 00 6a 05 a0 f8 d4 6d 00 50 e8 49 4f 00 00 83 c4 08 e9 9c 00 00 00 6a 02 a0 f8 d4 6d 00 50 e8 34 4f 00 00 83 c4 08 e9"
+            "87 00 00 00 6a 01 a0 f8 d4 6d 00 50 e8 1f 4f 00 00 83 c4 08 e9 72 00 00 00 6a 07 a0 f8 d4 6d 00 50 e8 0a 4f 00 00 83 c4 08 e9 5d 00 00 00 6a 00"
+            "a0 f8 d4 6d 00 50 e8 f5 4e 00 00 83 c4 08 e9 48 00 00 00 e9 43 00 00 00 ff 4d f0 83 7d f0 0a 0f 87 d9 ff ff ff 8b 45 f0 ff 24 85 6f 3c 40 00 80"
+            "3a 40 00 14 3c 40 00 ab 3a 40 00 9b 3b 40 00 c6 3b 40 00 86 3b 40 00 ff 3b 40 00 29 3c 40 00 69 3a 40 00 69 3a 40 00 e4 3a 40 00 8b 45 14 50 8b"
+            "45 08 8a 00 50 e8 b6 00 00 00 83 c4 08 01 45 0c 83 7d f8 00 0f 84 26 00 00 00 0f be 05 f8 d4 6d 00 50 8b 45 10 83 c0 0c 50 8b 45 0c 50 8b 45 10"
+            "83 c0 0c 50 8b 45 fc 50 e8 53 18 00 00 83 c4 14 ff 45 08 e9 c7 fc ff ff 8b 45 0c e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave78_font_width_leaf_bytes(self):
+        self.assert_bytes_at_va(0x00403E30, bytes.fromhex(
+"558bec83ec08535657c745fc0000000033c08a45088945f8e901010000c745fc"
+            "05000000e9a3030000c745fc06000000e997030000c745fc07000000e98b0300"
+            "00c745fc08000000e97f030000c745fc09000000e973030000c745fc0b000000"
+            "e967030000c745fc0c000000e95b030000c745fc0d000000e94f030000c745fc"
+            "0e000000e943030000c745fc0f000000e937030000c745fc11000000e92b0300"
+            "00c745fc10000000e91f030000c745fc11000000e913030000c745fc12000000"
+            "e907030000c745fc13000000e9fb020000c745fc14000000e9ef020000c745fc"
+            "15000000e9e3020000c745fc17000000e9d7020000c745fc18000000e9cb0200"
+            "00c745fc19000000e9bf020000c745fc0c000000e9b3020000e9ae020000836d"
+            "f821817df8ff0000000f87deffffff8b45f88a80fc40400025ff000000ff2485"
+            "743f40004d3e4000713e4000f53e4000ad3e4000193f4000c53e4000713e4000"
+            "893e4000b93e40004d3e4000953e40004d3e40007d3e4000ad3e40007d3e4000"
+            "ad3e4000b93e4000ad3e4000a13e4000ad3e40004d3e4000b93e4000ad3e4000"
+            "253f4000f53e4000c53e4000dd3e4000b93e4000a13e4000e93e4000c53e4000"
+            "4d3e4000a13e4000dd3e4000ad3e4000013f4000dd3e4000f53e4000b93e4000"
+            "f53e4000c53e4000b93e4000c53e4000dd3e4000313f4000dd3e4000e93e4000"
+            "b93e4000653e40007d3e4000653e4000b93e4000a13e4000593e4000ad3e4000"
+            "7d3e4000ad3e4000a13e40004d3e4000653e4000ad3e40004d3e40000d3f4000"
+            "a13e4000b93e4000ad3e40007d3e4000a13e40007d3e4000a13e4000b93e4000"
+            "0d3f4000b93e4000a13e4000ad3e4000f53e4000313f4000dd3e4000b93e4000"
+            "c53e4000f53e4000b93e4000f53e4000d13e4000c53e4000c53e40000d3f4000"
+            "ad3e40004d3e4000a13e4000b93e4000b93e4000b93e4000a13e4000b93e4000"
+            "c53e4000c53e40003d3f40000001020304056106060708090a0b0c0d0e0f0f10"
+            "11111112131414151515161718191a1a1b1c1d1e1f2021222324252627282929"
+            "2a2b2c2d2e2f30313233343536363636363738393a3b3c3d3e3f404141424344"
+            "4546474848496161616161616161616161616161616161616161616161616161"
+            "6161616161616161616161616161616161616161616161616161616161616161"
+            "616161616161616161614a4b4b4b4b4b4b4c4d614e616161616161614f616161"
+            "61505152616161536161615454616161555657575757575858585861595a5a5a"
+            "615b615c5d5d5d5d61615e616161616161616161615f61616161616161616161"
+            "6161616161616161616161608b45fc40e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00404210, bytes.fromhex(
+"558bec83ec08535657c745fc0000000033c08a45088945f8e9a1000000c745fc"
+            "0f000000e9e3020000c745fc08000000e9d7020000c745fc03000000e9cb0200"
+            "00c745fc04000000e9bf020000c745fc05000000e9b3020000c745fc06000000"
+            "e9a7020000c745fc08000000e99b020000c745fc09000000e98f020000c745fc"
+            "0a000000e983020000c745fc0b000000e977020000c745fc0c000000e96b0200"
+            "00c745fc0d000000e95f020000c745fc07000000e953020000e94e020000836d"
+            "f820817df8d70000000f87deffffff8b45f88a804444400025ff000000ff2485"
+            "f44240005d4240004542400081424000a5424000754240004542400051424000"
+            "5142400069424000454240005d42400045424000514240005d4240005d424000"
+            "8142400075424000814240007542400045424000754240008142400075424000"
+            "8142400081424000754240007542400081424000b1424000754240005d424000"
+            "5d424000454240005d4240004542400051424000694240004542400081424000"
+            "5d4240005d424000994240002d424000394240002d4240003942400045424000"
+            "81424000814240008d42400045424000694240005d424000a54240005d424000"
+            "75424000694240005d42400099424000754240005d424000514240005d424000"
+            "514240005d424000514240005d4240007542400099424000994240008d424000"
+            "99424000754240005d424000694240008d424000754240008d42400081424000"
+            "69424000a54240005d42400099424000bd424000000153025303040506065353"
+            "07080953530a53535353535353530b0c0d530e53530f10101053531112135314"
+            "5315161753181919531a1b1c1d1d1d1e531f5353205353535353215353222324"
+            "25265353535327532853532953535353535353532a2b2c2d5353535353535353"
+            "5353535353535353535353535353535353535353532e2f533031323334353637"
+            "38393a3b3c3c3c3c3d533e3f4041424344444453454545454647474853535353"
+            "49494a4a4b4c4d4d4d4d4d534e4e4e4e4e4e534f535353535353505353535353"
+            "5151515153535353535353528b45fc48e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00404530, bytes.fromhex(
+"558bec83ec08535657c745fc0000000033c08a45088945f8e9a1000000c745fc"
+            "02000000e923030000c745fc03000000e917030000c745fc04000000e90b0300"
+            "00c745fc05000000e9ff020000c745fc06000000e9f3020000c745fc08000000"
+            "e9e7020000c745fc09000000e9db020000c745fc0a000000e9cf020000c745fc"
+            "0b000000e9c3020000c745fc0c000000e9b7020000c745fc0d000000e9ab0200"
+            "00c745fc10000000e99f020000c745fc07000000e993020000e98e020000836d"
+            "f820817df8df0000000f87deffffff8b45f88a809c47400025ff000000ff2485"
+            "1446400071454000594540009545400089454000b94540008945400059454000"
+            "6545400065454000714540005945400071454000894540005945400065454000"
+            "714540007d45400071454000a14540009545400089454000a14540004d454000"
+            "a145400095454000ad454000a1454000ad45400095454000ad454000a1454000"
+            "95454000a1454000d1454000a145400071454000714540005945400071454000"
+            "594540006545400059454000b9454000714540007145400089454000b9454000"
+            "95454000894540005945400089454000ad45400089454000c545400059454000"
+            "b9454000714540008945400071454000b945400095454000714540007d454000"
+            "65454000954540007d454000654540007d454000654540007145400089454000"
+            "a1454000ad454000a145400089454000ad454000c5454000ad454000a1454000"
+            "6545400071454000b9454000a1454000b9454000a1454000ad454000a1454000"
+            "89454000c5454000894540007145400089454000b94540008945400095454000"
+            "8945400095454000dd45400000016102030405060707616108090a61610b6161"
+            "0c61616161610d0e0f10116161121212121314151516611718191a1b1c1d1e1f"
+            "202020212222222361246161256161616161266161272861292a616161612b61"
+            "2c612d2e2f306161616161616161616161616161616161616161616161616161"
+            "616161616161616161616161613132333435366161373839613a3b3c3d613e3e"
+            "3f404142434445464748494a4b4b4b4b4b4b4c4d4e4e4e4e4f4f505051525353"
+            "5353536161545454545556575757575757575859595959595a5a5a5a5b5b5b5b"
+            "5b5b5b5b5c5d5d5d5d5e5f608b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00404890, bytes.fromhex(
+"558bec83ec08535657c745fc0000000033c08a45088945f8e995000000c745fc"
+            "03000000e9d7020000c745fc04000000e9cb020000c745fc05000000e9bf0200"
+            "00c745fc06000000e9b3020000c745fc08000000e9a7020000c745fc09000000"
+            "e99b020000c745fc0a000000e98f020000c745fc0b000000e983020000c745fc"
+            "0c000000e977020000c745fc0d000000e96b020000c745fc0f000000e95f0200"
+            "00c745fc07000000e953020000e94e020000836df820817df8df0000000f87de"
+            "ffffff8b45f88a80b04a400025ff000000ff248568494000c5484000ad484000"
+            "e94840000d494000dd484000ad484000b9484000b9484000c5484000ad484000"
+            "c5484000ad484000b9484000c5484000d1484000c5484000e9484000dd484000"
+            "e9484000dd484000e9484000ad484000e9484000dd48400001494000e9484000"
+            "f5484000dd484000e948400025494000f548400001494000f5484000c5484000"
+            "c5484000ad484000c5484000ad484000b9484000ad48400001494000c5484000"
+            "c5484000dd48400001494000e9484000dd484000b9484000e9484000b9484000"
+            "d148400001494000b9484000dd484000c548400001494000e9484000b9484000"
+            "c5484000dd484000d1484000ad484000c5484000b9484000dd4840000d494000"
+            "e948400019494000dd484000b9484000c5484000f5484000e9484000e9484000"
+            "01494000dd48400001494000c5484000c5484000e9484000e948400031494000"
+            "00015102510304050606515107080951510a51515151515151510b0c0d0e0f51"
+            "5110101112131314141551161718191919191a1b1c1c1c1d1e1f202151225151"
+            "23515151515124515125265127285151515129512a512b2c2d2e515151515151"
+            "5151515151515151515151515151515151515151515151515151515151515151"
+            "512f515130303151323334355136373839513a3a3a3b3c3d3e3f3f4041414151"
+            "42424242424243444444444445454646474848484848485149494949494a4b51"
+            "5151515151514c51515151514d4d4d4d515151515151514e51515151514f5150"
+            "8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00404BA0, bytes.fromhex(
+"558bec83ec08535657c745fc0000000033c08a45088945f8e989000000c745fc"
+            "03000000e9b0030000c745fc04000000e9a4030000c745fc05000000e9980300"
+            "00c745fc06000000e98c030000c745fc08000000e980030000c745fc09000000"
+            "e974030000c745fc0a000000e968030000c745fc0b000000e95c030000c745fc"
+            "0c000000e950030000c745fc0d000000e944030000c745fc07000000e9380300"
+            "00e9330300008345f85d817df85c0100000f87deffffff8b45f88a801c4e4000"
+            "25ff000000ff24856c4c4000f94b4000e14b4000ed4b4000d54b4000c94b4000"
+            "f94b4000ed4b40001d4c4000f94b4000c94b4000c94b4000e14b4000c94b4000"
+            "d54b4000ed4b4000e14b4000ed4b4000ed4b4000ed4b4000c94b4000ed4b4000"
+            "e14b4000ed4b4000e14b40001d4c4000f94b4000054c4000f94b4000114c4000"
+            "f94b4000e14b4000ed4b4000114c4000f94b4000294c4000054c4000114c4000"
+            "f94b4000114c4000054c4000ed4b4000054c4000294c4000054c4000f94b4000"
+            "d54b4000d54b4000ed4b4000e14b4000ed4b4000ed4b4000c94b4000d54b4000"
+            "ed4b4000c94b4000054c4000ed4b4000ed4b4000e14b4000054c4000ed4b4000"
+            "d54b4000bd4b4000d54b4000c94b4000054c4000c94b4000e14b40001d4c4000"
+            "d54b4000f94b4000ed4b40001d4c4000054c4000d54b4000ed4b4000e14b4000"
+            "d54b4000ed4b4000e14b4000c94b4000e14b4000d54b4000f94b40001d4c4000"
+            "294c4000f94b4000114c4000054c4000f94b4000e14b4000054c4000f94b4000"
+            "114c4000114c4000054c4000ed4b4000f94b4000e14b4000054c4000e14b4000"
+            "ed4b4000ed4b4000e14b4000ed4b4000ed4b4000ed4b4000354c4000006b6b6b"
+            "6b6b6b6b6b6b016b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b"
+            "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b026b6b6b6b6b6b6b6b6b6b6b6b6b6b6b"
+            "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b"
+            "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b03046b05060708"
+            "6b09096b6b0a0b0c0d0e0f106b116b121212121313141516171819191a1a1b1b"
+            "1c1d1e1f2021222324252627282929292a2b2b2c2d6b2e6b2f30316b6b6b6b6b"
+            "326b33343536376b386b393a3a3a6b6b3b6b3c6b3d3e3f6b6b6b6b6b6b6b6b6b"
+            "6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b406b6b6b4142"
+            "436b444546476b48494a4b4c6b4d4e4f50515252535454556b56565656565657"
+            "58595959595a5a5a5a5b5c5d5d5d5d5d6b5e5f5f5f5f5f606162626262626263"
+            "6b6b6b6b6b64646464656b666666666667686b6b6b6b696b6a8b45fce9000000"
+            "005f5e5bc9c3"))
+
+    def test_wave77_text_width_helper_bytes(self):
+        self.assert_bytes_at_va(0x00403D60, bytes.fromhex(
+            "558bec83ec08535657c745fc000000008b450c8945f8e96c0000008a450850e8"
+            "0c0b000083c4040145fce994000000ff45fc8a450850e89507000083c4040145"
+            "fce97d0000008a450850e88100000083c4040145fce9690000008a450850e8dd"
+            "0d000083c4040145fce9550000008a450850e83904000083c4040145fce94100"
+            "0000e93c000000836df802837df8080f87d9ffffff8b45f8ff2485ff3d400092"
+            "3d4000ce3d40008f3d4000923d4000923d40007b3d4000ba3d4000a63d4000a6"
+            "3d40008b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407D40, bytes.fromhex(
+            "558bec83ec0c535657c745f400000000c745f8000000008b45f88b4d088a0408"
+            "8845fcff45f80fbe45fc85c00f84180000008b450c508a45fc50e8e1bfffff83"
+            "c4080145f4e9cdffffff8b45f4e9000000005f5e5bc9c3"))
+
+    def test_wave76_command_processor_small_helper_bytes(self):
+        self.assert_bytes_at_va(0x00403D00, bytes.fromhex(
+            "558bec83ec085356578b45088945fcc745f8000000008b4514508b450850e81d40"
+            "000083c4088945f833c08b4df8c1f9012bc1f7d829450c8b4514508b4510508b45"
+            "0c508b450850e853fcffff83c410e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00427B70, bytes.fromhex(
+            "558bec81ec140400005356578d8500fcffff5068000100006a00a1f43c710050ff"
+            "15880572008b45188a848501fcffff25ff000000c1e0088b4d188a8c8d00fcffff"
+            "81e1ff0000000bc18b4d188a8c8d02fcffff81e1ff000000c1e1100bc150ff1564"
+            "0572008985fcfbffff8b45088985ecfbffff8b450c8985f0fbffff8b4510034508"
+            "8985f4fbffff8b451403450c8985f8fbffff8b85fcfbffff508d85ecfbffff50a1"
+            "80736f0050ff15b00772008b85fcfbffff50ff15840572005f5e5bc9c3"))
+
+    def test_wave74_palette_select_bytes(self):
+        # Complete real bytes of FUN_00408740: gated SelectPalette,
+        # conditional DeleteObject of the previous palette, RealizePalette and
+        # the zero-return lane.
+        self.assert_bytes_at_va(0x00408740, bytes.fromhex(
+            "558bec83ec04535657837d0c000f8444000000837d08000f843a0000008b4510"
+            "508b450c508b450850ff15800572008945fc8b450c3945fc0f840a0000008b45"
+            "fc50ff15840572008b450850ff1568057200e90700000033c0e9000000005f5e"
+            "5bc9c3"))
+
+    def test_wave72_rectangle_blit_chain_bytes(self):
+        # Complete real bytes of forwarder FUN_0044d6a0 and window blit helper
+        # FUN_004f8630. The latter uses the 21,850-byte record stride through
+        # compiler strength reduction and reads record offset +0x0c.
+        self.assert_bytes_at_va(0x0044d6a0, bytes.fromhex(
+            "558bec5356578b4514508b4510508b450c508b450850e875af0a0083c4105f5e"
+            "5bc9c3"))
+        self.assert_bytes_at_va(0x004f8630, bytes.fromhex(
+            "558bec83ec0c5356578b450c8945f8833d3cb37100000f8c78000000a13cb371"
+            "008bc8c1e0038d04408d04818d04c003c18d04808b8480ccab58008945f48b45"
+            "f450ff15f00872008945fc6a00a1f43c7100508b45fc50e8b400f1ff83c40c8b"
+            "45f8508b450850a180736f00508b4514508b4510508b450c508b4508508b45fc"
+            "50e89c1404008b45fc508b45f450ff15d40872005f5e5bc9c3"))
+
+    def test_wave70_redraw_small_helper_bytes(self):
+        # Complete real bytes of rectangle forwarder FUN_0044d670 and callback
+        # mode dispatcher FUN_004079d0.
+        self.assert_bytes_at_va(0x0044d670, bytes.fromhex(
+            "558bec5356578b4514508b4510508b450c508b450850e81500000083c4105f5e"
+            "5bc9c3"))
+        self.assert_bytes_at_va(0x004079d0, bytes.fromhex(
+            "558bec83ec04535657f64508020f840c000000c745fc02000000e907000000c7"
+            "45fc04000000836508fd0f851f000000833d68507100000f84120000008b45fc"
+            "50ff15383d710083c404e924000000837d08010f851a000000833d6c50710000"
+            "0f840d0000008b45fc50ff153c3d710083c4045f5e5bc9c3"))
+
+    def test_wave68_control_create_wrapper_bytes(self):
+        # Complete real bytes of FUN_00406630. After controlled control creation
+        # it updates the newest 64-byte control record position using offsets
+        # +0x24/+0x28 as sources and +0x2c/+0x30 as destinations.
+        self.assert_bytes_at_va(0x00406630, bytes.fromhex(
+            "558bec5356576a046a006a006a006a008b4510508b450c5068c85271008b4508"
+            "50e8aaf8ffff83c424a18850710048c1e0068b8024576e000345148b0d885071"
+            "0049c1e10689812c576e00a18850710048c1e0068b8028576e000345188b0d88"
+            "50710049c1e106898130576e005f5e5bc9c3"))
+
+    def test_wave66_control_redraw_update_bytes(self):
+        # Complete real bytes of FUN_00406770, including mode-byte writes,
+        # optional layout helper, indirect callback, ascending control redraws,
+        # helper 0x4079d0(5) and the flags bit-4 rectangle boundary.
+        self.assert_bytes_at_va(0x00406770, bytes.fromhex(
+            "558bec83ec04535657c745fc00000000c605f08e6e000bf6058c507100200f85"
+            "2b00000068003d7100a130936e00c1e80550a14c736f00c1e80550a144e76b00"
+            "50a1ec8e6e0050e874f0ffff83c414c605f08e6e000aff15f0e66b00e9030000"
+            "00ff45fca1885071003945fc0f8d130000006a048b45fc50e84300000083c408"
+            "e9dcffffff6a05e8d411000083c404f64508040f851600000068cb0100006880"
+            "0200006a006a00e8546e040083c4105f5e5bc9c3"))
+
+    def test_wave64_command_body_wrapper_bytes(self):
+        # Complete real bytes of thin wrapper FUN_0040faa0 and region helper
+        # wrapper FUN_00411d80.
+        self.assert_bytes_at_va(0x0040faa0, bytes.fromhex(
+            "558bec5356578b45085068285a7100e82c00000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00411d80, bytes.fromhex(
+            "558bec5356570fbe0528936e0083f80b0f85220000006a0368445c71008b4508"
+            "50e8547e120083c40c85c00f8407000000c605fc537100008b450c5068cc0100"
+            "0068800200006a006a008b450850e80d00000083c418e9000000005f5e5bc9c3"))
+
+    def test_wave62_media_stop_close_bytes(self):
+        # Complete real bytes of FUN_004b38f0 and FUN_004b38b0. The helpers
+        # issue MCI stop 0x808 and close 0x804 commands through mciSendCommandA.
+        self.assert_bytes_at_va(0x004b38f0, bytes.fromhex(
+            "558bec53565733c066a1f491710085c00f84170000006a006a02680808000033"
+            "c066a1f491710050e86f610800c7053cb26100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b38b0, bytes.fromhex(
+            "558bec535657e83500000033c066a1f491710085c00f84200000006a006a0268"
+            "0408000033c066a1f491710050e8aa61080066c705f491710000005f5e5bc9c3"))
+
+    def test_wave60_command_queue_broadcast_bytes(self):
+        # Complete real bytes of FUN_00520e70. In the primary network lane it
+        # copies the command count and ascending 12-byte command triplets into
+        # a stack payload, then emits message 0x42 through FUN_00506c40.
+        self.assert_bytes_at_va(0x00520e70, bytes.fromhex(
+            "558bec81ecf00300005356578d8514fcffff8945fc833deeb25700000f84bb00"
+            "0000833de6b25700000f85ae000000a10ce566008b4dfc89018345fc04c78510"
+            "fcffff00000000e906000000ff8510fcffff8b8510fcffff39050ce566000f8e"
+            "4d0000008b8510fcffffc1e0048b80a0de66008b4dfc89018345fc048b8510fc"
+            "ffffc1e0048b80a4de66008b4dfc89018345fc048b8510fcffffc1e0048b80a8"
+            "de66008b4dfc89018345fc04e99bffffff8b45fc8d8d14fcffff2bc1c1f802c1"
+            "e002508d8514fcffff506a0068fd0000006a006a42e8f65cfeff83c4185f5e5b"
+            "c9c3"))
+
+    def test_wave58_zero_event_handler_bytes(self):
+        # Complete real bytes of FUN_00517190, including the epilogue omitted
+        # by the Ghidra body-size export. The helper gates on flag bit 3,
+        # FUN_00520e50 count, freeze and both screen-callback copies, then
+        # performs the control-strip/menu transition and capture sequence.
+        self.assert_bytes_at_va(0x00517190, bytes.fromhex(
+            "558bec83ec0c535657c745f8ffffffffc745fcffffffff33c066a108e56600a8"
+            "080f851c000000e8949c000085c00f840f0000000fbf050ad4660085c00f8505"
+            "000000e959010000813d005f6900a03d51000f8410000000813de0ab5800a03d"
+            "51000f8505000000e934010000e87e130000e8699c0000e85405f7ffc60540df"
+            "540000e828e3fdffa0a0de6600a2d0106500c705887464000000000068008251"
+            "0068d07f51006a016a006a0068c8bf7100e8eae8eeff83c418830d8c50710020"
+            "68cc01000068800200006a006a006a00e8cbf3eeff83c414a18850710048c1e0"
+            "06c78038576e000d40000068cc01000068800200006a006a006a00e8a0f3eeff"
+            "83c414a18850710048c1e006c78038576e0020400000a12c936e00506a00e8cd"
+            "0afeff83c4086a00e8b3f4eeff83c40433c0a0d01065008945f4e953000000e9"
+            "5d000000e8d7c5f9ffc70550b2610000000000c70558b26100000000006a01e8"
+            "ac87efff83c4046a2068ccbf7100e87daaefff83c408e83500000085c00f8505"
+            "000000e8e80e0000e914000000e90f000000837df4140f8405000000e9a3ffff"
+            "ff5f5e5bc9c3"))
+        # The apparent loop has no reachable repeat edge: after the conditional
+        # FUN_00518200 call both paths jump directly to the epilogue. The jump
+        # at 0x0051732c is therefore byte-present but unreachable.
+        self.assert_bytes_at_va(0x00517306, bytes.fromhex(
+            "e8 35 00 00 00 85 c0 0f 85 05 00 00 00"
+            "e8 e8 0e 00 00 e9 14 00 00 00"))
+        self.assert_bytes_at_va(0x00517322, bytes.fromhex(
+            "83 7d f4 14 0f 84 05 00 00 00 e9 a3 ff ff ff"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave30_record_window_cycle_bytes(self):
+        # FUN_004f5770 starts with success=1, rejects negative indexes and
+        # requires both record handle/value +0x0c and active flag +8.
+        self.assert_bytes_at_va(0x004F5779, bytes.fromhex(
+            "c7 45 fc 01 00 00 00 83 7d 08 00"
+            "0f 8c 78 00 00 00"))
+        self.assert_bytes_at_va(0x004F578A, bytes.fromhex(
+            "8b 45 08 8b c8 c1 e0 03 8d 04 40"
+            "8d 04 81 8d 04 c0 03 c1 8d 04 80"
+            "83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F57C4, bytes.fromhex(
+            "83 bc 80 c8 ab 58 00 00"))
+        # The selected record is activated. Only result -1 changes the local
+        # success flag to zero; the following helper is still invoked.
+        self.assert_bytes_at_va(0x004F57D2, bytes.fromhex(
+            "8b 45 08 50 e8 f5 2e 00 00 83 c4 04"
+            "83 f8 ff 0f 85 07 00 00 00"
+            "c7 45 fc 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F57EE, bytes.fromhex(
+            "e8 cd 06 00 00"))
+        # The close/pop helper is conditional on the local success flag.
+        self.assert_bytes_at_va(0x004F57F3, bytes.fromhex(
+            "83 7d fc 00 0f 84 05 00 00 00 e8 2e 30 00 00"))
+
+    def test_wave42_record_window_cycle_forwarder_bytes(self):
+        # FUN_004f54e0 is a thin one-argument forwarder into the already
+        # reconstructed FUN_004f5770 record-window cycle. The oracle leaves
+        # the callee's EAX result in place as its own effective result.
+        self.assert_bytes_at_va(0x004F54E0, bytes.fromhex(
+            "55 8b ec 53 56 57 8b 45 08 50"
+            "e8 81 02 00 00 83 c4 04"
+            "5f 5e 5b c9 c3"))
+
+    def test_wave31_record_window_cycle_group_bytes(self):
+        # FUN_004f5500 is an ascending 1..6 loop around FUN_004f5770. The
+        # unusual jump-to-test shape and increment-before-retest order are
+        # preserved by the byte pins.
+        self.assert_bytes_at_va(0x004F5509, bytes.fromhex(
+            "c7 45 fc 01 00 00 00 e9 03 00 00 00"
+            "ff 45 fc 83 7d fc 07 0f 8d 11 00 00 00"))
+        self.assert_bytes_at_va(0x004F5522, bytes.fromhex(
+            "8b 45 fc 50 e8 45 02 00 00 83 c4 04"
+            "e9 e2 ff ff ff"))
+
+    def test_wave32_record_one_title_update_bytes(self):
+        # FUN_004f6460 formats into a 200-byte stack buffer, looks up record
+        # identity 1 and, only when found, passes the record window handle and
+        # formatted title to SetWindowTextA in that order.
+        self.assert_bytes_at_va(0x004F646C, bytes.fromhex(
+            "8d 85 38 ff ff ff 50 e8 f8 fe ff ff 83 c4 04"))
+        self.assert_bytes_at_va(0x004F647B, bytes.fromhex(
+            "6a 01 e8 3e f4 ff ff 83 c4 04"))
+        self.assert_bytes_at_va(0x004F6485, bytes.fromhex(
+            "89 85 34 ff ff ff 83 bd 34 ff ff ff ff"
+            "0f 84 2e 00 00 00"))
+        self.assert_bytes_at_va(0x004F6498, bytes.fromhex(
+            "8d 85 38 ff ff ff 50"))
+        self.assert_bytes_at_va(0x004F64B8, bytes.fromhex(
+            "8b 84 80 cc ab 58 00 50 ff 15 6c 08 72 00"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x0072086C), "SetWindowTextA")
+
+    def test_wave33_window_batch_update_bytes(self):
+        # FUN_004a1850 has one dead zeroed stack local, then performs three
+        # operations in order: identity-one title update, ascending record
+        # cycle group, and full restore of record zero.
+        self.assert_bytes_at_va(0x004A1859, bytes.fromhex(
+            "c7 45 fc 00 00 00 00"))
+        self.assert_bytes_at_va(0x004A1860, bytes.fromhex(
+            "e8 fb 4b 05 00"))
+        self.assert_bytes_at_va(0x004A1865, bytes.fromhex(
+            "e8 96 3c 05 00"))
+        self.assert_bytes_at_va(0x004A186A, bytes.fromhex(
+            "6a 00 e8 7f 69 05 00 83 c4 04"
+            "e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave34_current_record_client_update_bytes(self):
+        # FUN_004f5ec0 first queries GetClientRect for the current UI handle,
+        # then tests record +0x14 bits in priority order: bit 4, bit 1, bit 8.
+        self.assert_bytes_at_va(0x004F5EC9, bytes.fromhex(
+            "8d 45 f0 50 a1 40 3d 71 00 50 ff 15 d0 07 72 00"))
+        self.assert_bytes_at_va(0x004F5EF1, bytes.fromhex(
+            "f6 84 80 d4 ab 58 00 04"))
+        self.assert_bytes_at_va(0x004F5F26, bytes.fromhex(
+            "f6 84 80 d4 ab 58 00 01"))
+        self.assert_bytes_at_va(0x004F5F6B, bytes.fromhex(
+            "f6 84 80 d4 ab 58 00 08"))
+        # The bit-1 path conditionally invokes a function pointer from the
+        # parallel callback array at 0x58ab10.
+        self.assert_bytes_at_va(0x004F5F34, bytes.fromhex(
+            "a1 3c b3 71 00 83 3c 85 10 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F5F47, bytes.fromhex(
+            "a1 3c b3 71 00 ff 14 85 10 ab 58 00"))
+        # Width is right-left and height is bottom-top before the six-arg
+        # helper call; the first argument is the selected window index.
+        self.assert_bytes_at_va(0x004F5F79, bytes.fromhex(
+            "6a 00 8b 45 fc 2b 45 f4 50"
+            "8b 45 f8 2b 45 f0 50 6a 00 6a 00"
+            "a1 3c b3 71 00 50 e8 18 01 00 00 83 c4 18"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x007207D0), "GetClientRect")
+
+    def test_wave36_screen_refresh_bytes(self):
+        # FUN_0044eaf0 begins by invoking the redraw callback at 0x695f00,
+        # optionally invokes FUN_00451140 when byte 0x690a04 is nonzero, then
+        # redraws controls 0..count-1 with mode 4 in ascending order.
+        self.assert_bytes_at_va(0x0044EAF9, bytes.fromhex(
+            "c7 45 fc 00 00 00 00 ff 15 00 5f 69 00"))
+        self.assert_bytes_at_va(0x0044EB06, bytes.fromhex(
+            "33 c0 a0 04 0a 69 00 85 c0 0f 84 05 00 00 00"
+            "e8 26 26 00 00"))
+        self.assert_bytes_at_va(0x0044EB1A, bytes.fromhex(
+            "e9 03 00 00 00 ff 45 fc 8b 45 fc"
+            "39 05 0c 76 71 00 0f 8e 13 00 00 00"
+            "6a 04 8b 45 fc 50 e8 54 00 00 00"
+            "83 c4 08 e9 db ff ff ff"))
+        # It then calls FUN_004079d0(4), conditionally invokes the callback
+        # at 0x6b741c, and skips the final rectangle helper only when bit 2
+        # of the argument is set.
+        self.assert_bytes_at_va(0x0044EB44, bytes.fromhex(
+            "6a 04 e8 85 8e fb ff 83 c4 04"
+            "83 3d 1c 74 6b 00 00"))
+        self.assert_bytes_at_va(0x0044EB5B, bytes.fromhex(
+            "ff 15 1c 74 6b 00"))
+        self.assert_bytes_at_va(0x0044EB61, bytes.fromhex(
+            "f6 45 08 04"))
+        self.assert_bytes_at_va(0x0044EB6B, bytes.fromhex(
+            "68 cb 01 00 00 68 80 02 00 00 6a 00 6a 00"
+            "e8 f2 ea ff ff 83 c4 10"))
+        self.assert_bytes_at_va(0x0044EB81, bytes.fromhex(
+            "c7 05 08 76 71 00 00 00 00 00"))
+
+    def test_wave37_screen_refresh_entry_bytes(self):
+        # FUN_0044ead0 is only a forwarding layer: it passes its argument
+        # unchanged to FUN_0044eaf0 and then reaches the epilogue.
+        self.assert_bytes_at_va(0x0044EAD6, bytes.fromhex(
+            "8b 45 08 50 e8 11 00 00 00 83 c4 04"))
+
+    def test_wave38_action_message_bytes(self):
+        # FUN_005329d0 initializes a six-dword payload lane with arguments
+        # 2..5, payload size 16 and lead value 0x33 or 0x89 depending on arg1.
+        self.assert_bytes_at_va(0x005329D9, bytes.fromhex(
+            "c7 45 fc 33 00 00 00 c7 45 d8 10 00 00 00"
+            "8b 45 0c 89 45 dc 8b 45 10 89 45 e0"
+            "8b 45 14 89 45 e4 8b 45 18 89 45 e8"))
+        # The action jump table subtracts 4, accepts unsigned values through
+        # 0x67 and uses a byte-to-case map followed by a dword target table.
+        self.assert_bytes_at_va(0x00532D08, bytes.fromhex(
+            "83 6d d4 04 83 7d d4 67 0f 87 9d 00 00 00"
+            "8b 45 d4 8a 80 4b 2d 53 00 25 ff 00 00 00"
+            "ff 24 85 2b 2d 53 00"))
+        self.assert_bytes_at_va(0x00532D2B, bytes.fromhex(
+            "ea 2a 53 00 fe 2b 53 00 f6 2c 53 00 f6 2c 53 00"
+            "6e 2b 53 00 1b 2a 53 00 8e 2c 53 00"))
+        self.assert_bytes_at_va(0x00532D4B, bytes.fromhex(
+            "00 07 07 07 07 07 07 01 02 07 03"))
+        # Payload sizes are overwritten to 24 for actions 4, 11, 106 and
+        # 107, and to 20 for action 105.
+        self.assert_bytes_at_va(0x00532ADE, bytes.fromhex(
+            "c7 45 d8 18 00 00 00"))
+        self.assert_bytes_at_va(0x00532B62, bytes.fromhex(
+            "c7 45 d8 18 00 00 00"))
+        self.assert_bytes_at_va(0x00532BF2, bytes.fromhex(
+            "c7 45 d8 14 00 00 00"))
+        self.assert_bytes_at_va(0x00532C82, bytes.fromhex(
+            "c7 45 d8 18 00 00 00"))
+        # Message emission is cumulative: action >=200 first emits 0xfe,
+        # action >=100 may emit 0xfd when dword 0x57b2e6 is zero, and only
+        # action <100 emits 0xfc.
+        self.assert_bytes_at_va(0x00532DB3, bytes.fromhex(
+            "81 7d 10 c8 00 00 00 0f 8c 1d 00 00 00"
+            "8b 45 d8 50 8d 45 dc 50 6a 00 68 fe 00 00 00"
+            "6a 00 8b 45 fc 50 e8 66 3e fd ff 83 c4 18"))
+        self.assert_bytes_at_va(0x00532DDD, bytes.fromhex(
+            "83 7d 10 64 0f 8c 2f 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 85 22 00 00 00"))
+        self.assert_bytes_at_va(0x00532E16, bytes.fromhex(
+            "83 7d 10 64 0f 8d 1d 00 00 00"
+            "8b 45 d8 50 8d 45 dc 50 6a 00 68 fc 00 00 00"))
+
+    def test_wave29_record_lookup_validation_bytes(self):
+        # FUN_004f58c0 scans records 0..6 in order: active flag +8 must be
+        # nonzero and record identity dword +0 must equal the argument.
+        self.assert_bytes_at_va(0x004F58C9, bytes.fromhex(
+            "c7 45 fc 00 00 00 00 e9 03 00 00 00 ff 45 fc"
+            "83 7d fc 07"))
+        self.assert_bytes_at_va(0x004F58F8, bytes.fromhex(
+            "83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F591C, bytes.fromhex(
+            "8b 4d 08 39 8c 80 c0 ab 58 00"))
+        self.assert_bytes_at_va(0x004F5939, bytes.fromhex(
+            "b8 ff ff ff ff"))
+        # FUN_004f5810 accepts signed indexes 0..6 only and requires both the
+        # record handle/value at +0x0c and active flag +8 to be nonzero.
+        self.assert_bytes_at_va(0x004F5816, bytes.fromhex(
+            "83 7d 08 00 0f 8c 61 00 00 00"
+            "83 7d 08 07 0f 8d 57 00 00 00"))
+        self.assert_bytes_at_va(0x004F5840, bytes.fromhex(
+            "83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F5864, bytes.fromhex(
+            "83 bc 80 c8 ab 58 00 00"))
+        # FUN_004f5890 forwards the lookup result to the validator and leaves
+        # that validator's EAX result intact as its own return value.
+        self.assert_bytes_at_va(0x004F5896, bytes.fromhex(
+            "8b 45 08 50 e8 21 00 00 00 83 c4 04"
+            "50 e8 68 ff ff ff 83 c4 04"))
+
+    def test_wave40_frame_focus_marker_order_bytes(self):
+        # The global race loop erases the focus marker near frame entry using
+        # the signed word at 0x00645d00 as its car index.
+        self.assert_bytes_at_va(0x0048B484, bytes.fromhex(
+            "6a 01 0f bf 05 00 5d 64 00 50 e8 1d b7 06 00"
+            "83 c4 08"))
+        # The tail helper chain tests FUN_004816f0 first; a nonpositive
+        # result jumps to the screen-update branch at 0x00493fa3.
+        self.assert_bytes_at_va(0x00493E00, bytes.fromhex(
+            "e8 eb d8 fe ff 85 c0 0f 8e 96 01 00 00"))
+        # That branch chooses between FUN_005272f0 and FUN_00517190 through
+        # FUN_00528050.
+        self.assert_bytes_at_va(0x00493FA3, bytes.fromhex(
+            "e8 a8 40 09 00 85 c0 0f 8e 0a 00 00 00"
+            "e8 3b 33 09 00 e9 05 00 00 00 e8 d1 31 08 00"))
+        # The redraw path is gated by nonzero freeze word 0x0066d40a. A zero
+        # freeze word instead consults 0x0067d9d6 before FUN_00494020.
+        self.assert_bytes_at_va(0x00493FBF, bytes.fromhex(
+            "0f bf 05 0a d4 66 00 85 c0 0f 85 1e 00 00 00"
+            "0f bf 05 d6 d9 67 00 85 c0 0f 84 05 00 00 00"
+            "e9 05 00 00 00 e8 39 00 00 00"))
+        # Before the tail redraw, the oracle performs the record-one lookup and
+        # group update, then calls the focus wrapper with erase_only zero.
+        self.assert_bytes_at_va(0x00493FEC, bytes.fromhex(
+            "6a 01 e8 cd 18 06 00 83 c4 04"
+            "50 e8 e4 14 06 00 83 c4 04"
+            "6a 00 0f bf 05 00 5d 64 00 50 e8 a2 2b 06 00"
+            "83 c4 08"))
+
+    def test_wave41_session_minute_weather_tail_bytes(self):
+        # Every 50 ticks the oracle invokes the periodic helper before the
+        # 600-tick minute rollover test.
+        self.assert_bytes_at_va(0x00493A52, bytes.fromhex(
+            "b9 32 00 00 00 33 c0 66 a1 bc d3 66 00"
+            "99 f7 f9 85 d2 0f 85 05 00 00 00 e8 a1 ae 09 00"))
+        # Minute rollover clears the tick counter and word 0x0066de62, then
+        # increments minute counter 0x0067d82e and tests modulo five.
+        self.assert_bytes_at_va(0x00493A6F, bytes.fromhex(
+            "33 c0 66 a1 bc d3 66 00 3d 58 02 00 00"
+            "0f 8c 7e 03 00 00"
+            "66 c7 05 bc d3 66 00 00 00"
+            "66 c7 05 62 de 66 00 00 00"
+            "66 ff 05 2e d8 67 00 b9 05 00 00 00"))
+        # The five-minute network backup is gated by nonzero primary network
+        # mode and zero secondary mode before the race-session byte clear.
+        self.assert_bytes_at_va(0x00493AB2, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 1f 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 85 12 00 00 00"
+            "68 2c 89 71 00 68 80 00 00 00 e8 75 86 01 00"))
+        backup_offset = data_file_offset(0x0071892C)
+        self.assertEqual(self.data[backup_offset:backup_offset + 11], b"Backup.Gps" + bytes(1))
+        # Weather drift toward the target is skipped only for the active
+        # network pair; upward drift emits message type 5 after crossing 3.
+        self.assert_bytes_at_va(0x00493B05, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 12 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 84 05 00 00 00"
+            "e9 b5 00 00 00"))
+        self.assert_bytes_at_va(0x00493B24, bytes.fromhex(
+            "0f be 05 ca 5f 64 00 0f be 0d b6 d3 66 00"
+            "3b c1 0f 8d 31 00 00 00 fe 05 ca 5f 64 00"
+            "0f be 05 ca 5f 64 00 83 f8 03 0f 8e 16 00 00 00"))
+        # The post-drift order is refresh helper, then the network-pair/flag
+        # gate and direct five-argument action 0x66 message call.
+        self.assert_bytes_at_va(0x00493B87, bytes.fromhex(
+            "6a 01 e8 a2 d6 fe ff 83 c4 04"
+            "83 3d ee b2 57 00 00 0f 84 3b 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 85 2e 00 00 00"
+            "33 c0 66 a1 08 e5 66 00 a8 08 0f 85 1e 00 00 00"
+            "0f be 05 ca 5f 64 00 50 0f be 05 b6 d3 66 00 50"
+            "6a 66 6a 00 6a 01 e8 fa ed 09 00 83 c4 14"))
+        # The volatility minute counter also runs for single-player or a zero
+        # secondary network state, resets at the controlled threshold and then
+        # rejects nonpositive signed target weather.
+        self.assert_bytes_at_va(0x00493BD9, bytes.fromhex(
+            "83 3d ee b2 57 00 00 0f 84 12 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 84 05 00 00 00"
+            "e9 08 02 00 00 fe 05 60 d2 66 00"
+            "33 c0 a0 60 d2 66 00 33 c9 8a 0d d0 d3 66 00"))
+        self.assert_bytes_at_va(0x00493C15, bytes.fromhex(
+            "c6 05 60 d2 66 00 00 0f be 05 b6 d3 66 00"
+            "85 c0 0f 8e d5 01 00 00"))
+        # A successful weather change sends action 0x66 before writing the
+        # sign-extended target mirror and calling the region helper.
+        self.assert_bytes_at_va(0x00493CBA, bytes.fromhex(
+            "83 bd 80 f8 ff ff 01 0f 85 39 01 00 00"
+            "83 3d ee b2 57 00 00 0f 84 3b 00 00 00"
+            "83 3d e6 b2 57 00 00 0f 85 2e 00 00 00"))
+        self.assert_bytes_at_va(0x00493D0F, bytes.fromhex(
+            "0f be 05 b6 d3 66 00 a3 70 de 66 00"
+            "6a 14 6a ff 6a ff e8 ca cc 08 00 83 c4 0c"))
+        # Message selection: target 1 uses type 2; otherwise current weather
+        # below 2 uses type 1, current above target uses type 4, otherwise 3.
+        self.assert_bytes_at_va(0x00493DD7, bytes.fromhex(
+            "83 bd c4 f7 ff ff 00 0f 84 12 00 00 00"
+            "83 bd c4 f7 ff ff 01 0f 84 4f ff ff ff"
+            "e9 65 ff ff ff"))
+        self.assert_bytes_at_va(0x00493D5B, bytes.fromhex(
+            "0f be 05 ca 5f 64 00 83 f8 02 0f 8d 1b 00 00 00"
+            "6a 00 6a 00 6a 00 6a 00 6a 01 6a 00 6a 47"))
+        # The signed minute modulo operation uses word 0x0067d82e, and the
+        # race-session byte clear is exactly mode 5 plus byte value 2.
+        self.assert_bytes_at_va(0x00493A9B, bytes.fromhex(
+            "b9 05 00 00 00 0f bf 05 2e d8 67 00"
+            "99 f7 f9 85 d2 0f 85 27 01 00 00"))
+        self.assert_bytes_at_va(0x00493ADE, bytes.fromhex(
+            "33 c0 a0 37 dc 66 00 83 f8 05 0f 85 17 00 00 00"
+            "0f be 05 cc d1 66 00 83 f8 02 0f 85 07 00 00 00"
+            "c6 05 cc d1 66 00 00"))
+        # Downward weather drift is a byte decrement immediately before the
+        # refresh helper; there is no message on that path.
+        self.assert_bytes_at_va(0x00493B6B, bytes.fromhex(
+            "0f be 05 ca 5f 64 00 0f be 0d b6 d3 66 00"
+            "3b c1 0f 8e 06 00 00 00 fe 0d ca 5f 64 00"
+            "6a 01 e8 a2 d6 fe ff"))
+        # The post-change network message repeats the exact push order and
+        # direct FUN_005329d0 call used by the drift path.
+        self.assert_bytes_at_va(0x00493CE1, bytes.fromhex(
+            "33 c0 66 a1 08 e5 66 00 a8 08 0f 85 1e 00 00 00"
+            "0f be 05 ca 5f 64 00 50 0f be 05 b6 d3 66 00 50"
+            "6a 66 6a 00 6a 01 e8 c4 ec 09 00 83 c4 14"))
+        # Weather-change message types 4 and 3 share the same seven-argument
+        # commentary boundary shape after the signed current/target compare.
+        self.assert_bytes_at_va(0x00493D86, bytes.fromhex(
+            "0f be 05 ca 5f 64 00 0f be 0d b6 d3 66 00"
+            "3b c1 0f 8e 1b 00 00 00"
+            "6a 00 6a 00 6a 00 6a 00 6a 04 6a 00 6a 47"))
 
     def test_component_quality_access_bytes(self):
         self.assert_bytes_at_va(0x00456DD7, bytes.fromhex("8d 04 40"))

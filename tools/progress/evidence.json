@@ -1,22 +1,1138 @@
 {
-  "00401510": {"title": "Application entry and message loop", "area": "Startup & platform", "doc": "STARTUP-PLATFORM.md", "pin": "test_startup_window_and_message_loop_evidence"},
-  "00401710": {"title": "Window procedure", "area": "Startup & platform", "doc": "STARTUP-PLATFORM.md", "pin": "test_window_procedure_message_dispatch_evidence"},
-  "00403340": {"title": "Central file read and fallback path", "area": "Asset loaders", "doc": "FILE-LOADERS.md", "pin": "test_central_file_helper_unchecked_read_and_fallback_path"},
-  "00412380": {"title": "PCX run-length decoding", "area": "Asset loaders", "doc": "PCX-LOADER.md", "pin": "test_pcx_rle_decoder_core_evidence", "source": ["m5_pcx.c", "gpm2_pcx_decode_rle", "test_m6_pcx_rle_decoder"]},
-  "00423180": {"title": "Staff offer evaluation", "area": "Career simulation", "doc": "DRIVER-SEASON-END.md", "pin": "test_wave10_staff_offer_evaluation", "source": ["m5_career.c", "gpm2_evaluate_staff_offer", "test_staff_negotiation"]},
-  "0044f520": {"title": "Primary mouse press handling", "area": "Menus & save data", "doc": "CONTROL-SYSTEM.md", "pin": "test_primary_control_mouse_and_keyboard_dispatch_evidence"},
-  "004752c0": {"title": "Finance ledger updates and clears", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_finance_ledger_control_types_and_clear_callers", "source": ["m5_sim.c", "gpm2_ledger_update", "test_ledger_and_transaction"]},
-  "00475390": {"title": "Finance transaction ordering", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_finance_ledger_ordering_quirks_and_direct_accesses", "source": ["m5_sim.c", "gpm2_finance_transaction", "test_ledger_and_transaction"]},
-  "0047b040": {"title": "Sponsor offer acceptance", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_wave9_sponsor_negotiation_arithmetic", "source": ["m5_career.c", "gpm2_evaluate_sponsor_offer", "test_wave9_sponsor_negotiation"]},
-  "0047e350": {"title": "Sponsor availability", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_wave9_sponsor_negotiation_arithmetic", "source": ["m5_career.c", "gpm2_sponsor_available", "test_wave9_sponsor_negotiation"]},
-  "0047e590": {"title": "Sponsor zone valuation", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_wave9_sponsor_negotiation_arithmetic", "source": ["m5_career.c", "gpm2_sponsor_zone_value", "test_wave9_sponsor_negotiation"]},
-  "00489800": {"title": "Track container loading", "area": "Asset loaders", "doc": "TRACK-FILES.md", "pin": "test_track_loader_sizes_and_derived_position_bytes", "source": ["m5_track.c", "gpm2_track_load", "test_m6_track_loads_real_assets"]},
-  "0048b350": {"title": "Race frame selection and dispatch", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave15_frame_car_selection_bytes", "source": ["m5_race.c", "gpm2_race_frame_tick", "test_race_frame_tick"]},
-  "00495a20": {"title": "Pit arrival and service dispatch", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave15_pit_arrival_bytes", "source": ["m5_race.c", "gpm2_race_pit_arrival_check", "test_wave15_pit_arrival_check"]},
-  "004972e0": {"title": "Per-car lap completion", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave14_lap_completion_core_bytes", "source": ["m5_race.c", "gpm2_race_lap_completion_core", "test_wave14_lap_completion_core"]},
-  "0049b730": {"title": "Heading-probe collision scan", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave11_pitlane_and_probe_bytes", "source": ["m5_race.c", "gpm2_race_collision_scan_probe", "test_wave13_probe_collision_scan"]},
-  "0049bba0": {"title": "Tyre wear and service decisions", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave15_wear_service_tail_bytes", "source": ["m5_race.c", "gpm2_race_wear_service_tail", "test_wear_service_tail"]},
-  "004b28a0": {"title": "Save container decompression", "area": "Menus & save data", "doc": "SAVE-FILES.md", "pin": "test_save_compression_container_and_signature_evidence"},
-  "004ed300": {"title": "FLI animation playback", "area": "Asset loaders", "doc": "FLI-PLAYER.md", "pin": "test_fli_player_header_frame_and_timer_evidence"},
-  "00511300": {"title": "Driver performance scoring", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave7_driver_performance_supplier_and_timing_table_bytes", "source": ["m5_race.c", "gpm2_driver_performance_full", "test_driver_performance"]}
+  "00401510": {
+    "title": "Application entry and message loop",
+    "area": "Startup & platform",
+    "doc": "STARTUP-PLATFORM.md",
+    "pin": "test_startup_window_and_message_loop_evidence"
+  },
+  "00401710": {
+    "title": "Window procedure",
+    "area": "Startup & platform",
+    "doc": "STARTUP-PLATFORM.md",
+    "pin": "test_window_procedure_message_dispatch_evidence"
+  },
+  "00403340": {
+    "title": "Central file read and fallback path",
+    "area": "Asset loaders",
+    "doc": "FILE-LOADERS.md",
+    "pin": "test_central_file_helper_unchecked_read_and_fallback_path"
+  },
+  "00412380": {
+    "title": "PCX run-length decoding",
+    "area": "Asset loaders",
+    "doc": "PCX-LOADER.md",
+    "pin": "test_pcx_rle_decoder_core_evidence",
+    "source": [
+      "m5_pcx.c",
+      "gpm2_pcx_decode_rle",
+      "test_m6_pcx_rle_decoder"
+    ]
+  },
+  "00423180": {
+    "title": "Staff offer evaluation",
+    "area": "Career simulation",
+    "doc": "DRIVER-SEASON-END.md",
+    "pin": "test_wave10_staff_offer_evaluation",
+    "source": [
+      "m5_career.c",
+      "gpm2_evaluate_staff_offer",
+      "test_staff_negotiation"
+    ]
+  },
+  "0044ead0": {
+    "title": "UI screen refresh forwarding entry",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave37_screen_refresh_entry_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_screen_refresh_entry",
+      "test_wave37_screen_refresh_entry"
+    ]
+  },
+  "0044eaf0": {
+    "title": "UI screen refresh pipeline",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave36_screen_refresh_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_screen_refresh",
+      "test_wave36_screen_refresh"
+    ]
+  },
+  "0044f520": {
+    "title": "Primary mouse press handling",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_primary_control_mouse_and_keyboard_dispatch_evidence"
+  },
+  "004752c0": {
+    "title": "Finance ledger updates and clears",
+    "area": "Career simulation",
+    "doc": "FINANCE.md",
+    "pin": "test_finance_ledger_control_types_and_clear_callers",
+    "source": [
+      "m5_sim.c",
+      "gpm2_ledger_update",
+      "test_ledger_and_transaction"
+    ]
+  },
+  "00475390": {
+    "title": "Finance transaction ordering",
+    "area": "Career simulation",
+    "doc": "FINANCE.md",
+    "pin": "test_finance_ledger_ordering_quirks_and_direct_accesses",
+    "source": [
+      "m5_sim.c",
+      "gpm2_finance_transaction",
+      "test_ledger_and_transaction"
+    ]
+  },
+  "0047b040": {
+    "title": "Sponsor offer acceptance",
+    "area": "Career simulation",
+    "doc": "FINANCE.md",
+    "pin": "test_wave9_sponsor_negotiation_arithmetic",
+    "source": [
+      "m5_career.c",
+      "gpm2_evaluate_sponsor_offer",
+      "test_wave9_sponsor_negotiation"
+    ]
+  },
+  "0047e350": {
+    "title": "Sponsor availability",
+    "area": "Career simulation",
+    "doc": "FINANCE.md",
+    "pin": "test_wave9_sponsor_negotiation_arithmetic",
+    "source": [
+      "m5_career.c",
+      "gpm2_sponsor_available",
+      "test_wave9_sponsor_negotiation"
+    ]
+  },
+  "0047e590": {
+    "title": "Sponsor zone valuation",
+    "area": "Career simulation",
+    "doc": "FINANCE.md",
+    "pin": "test_wave9_sponsor_negotiation_arithmetic",
+    "source": [
+      "m5_career.c",
+      "gpm2_sponsor_zone_value",
+      "test_wave9_sponsor_negotiation"
+    ]
+  },
+  "004810e0": {
+    "title": "Key-one icon cycle",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave18_key_one_icon_cycle_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_key_one_icon_cycle",
+      "test_wave18_key_one_icon_cycle"
+    ]
+  },
+  "004816a0": {
+    "title": "Race car-index queue clear",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave43_car_index_queue_count_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_car_index_queue_clear",
+      "test_wave45_car_index_queue_mutations"
+    ]
+  },
+  "004816c0": {
+    "title": "Race car-index queue append",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave43_car_index_queue_count_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_car_index_queue_append",
+      "test_wave45_car_index_queue_mutations"
+    ]
+  },
+  "004816f0": {
+    "title": "Race car-index queue count",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave43_car_index_queue_count_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_car_index_queue_count",
+      "test_wave43_car_index_queue_count"
+    ]
+  },
+  "00481710": {
+    "title": "Race car-index queue removal",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave45_car_index_queue_remove_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_car_index_queue_remove",
+      "test_wave45_car_index_queue_mutations"
+    ]
+  },
+  "00481790": {
+    "title": "Race car-index queue first processing",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave46_queue_first_process_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_car_index_queue_process_first",
+      "test_wave46_queue_first_process"
+    ]
+  },
+  "004823f0": {
+    "title": "Race control-strip redraw",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave18_control_strip_redraw_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_strip_redraw",
+      "test_wave18_control_strip_redraw"
+    ]
+  },
+  "00487760": {
+    "title": "Race frame timer stop helper",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave47_frame_timer_stop_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_frame_timer_stop",
+      "test_wave47_frame_timer_stop"
+    ]
+  },
+  "00489800": {
+    "title": "Track container loading",
+    "area": "Asset loaders",
+    "doc": "TRACK-FILES.md",
+    "pin": "test_track_loader_sizes_and_derived_position_bytes",
+    "source": [
+      "m5_track.c",
+      "gpm2_track_load",
+      "test_m6_track_loads_real_assets"
+    ]
+  },
+  "0048b350": {
+    "title": "Race frame ordering and positive queue branch",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave51_positive_queue_branch_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_positive_queue_branch",
+      "test_wave51_positive_queue_branch"
+    ]
+  },
+  "00494020": {
+    "title": "Race screen-update gate",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave44_screen_update_gate_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_screen_update",
+      "test_wave44_screen_update_gate"
+    ]
+  },
+  "00495a20": {
+    "title": "Pit arrival and service dispatch",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave15_pit_arrival_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_pit_arrival_check",
+      "test_wave15_pit_arrival_check"
+    ]
+  },
+  "004972e0": {
+    "title": "Per-car lap completion",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave14_lap_completion_core_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_lap_completion_core",
+      "test_wave14_lap_completion_core"
+    ]
+  },
+  "0049b730": {
+    "title": "Heading-probe collision scan",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave11_pitlane_and_probe_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_collision_scan_probe",
+      "test_wave13_probe_collision_scan"
+    ]
+  },
+  "0049bba0": {
+    "title": "Tyre wear and service decisions",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave15_wear_service_tail_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_wear_service_tail",
+      "test_wear_service_tail"
+    ]
+  },
+  "004a1850": {
+    "title": "UI window batch update composition",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave33_window_batch_update_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_window_batch_update",
+      "test_wave33_window_batch_update"
+    ]
+  },
+  "004b28a0": {
+    "title": "Save container decompression",
+    "area": "Menus & save data",
+    "doc": "SAVE-FILES.md",
+    "pin": "test_save_compression_container_and_signature_evidence"
+  },
+  "004ed300": {
+    "title": "FLI animation playback",
+    "area": "Asset loaders",
+    "doc": "FLI-PLAYER.md",
+    "pin": "test_fli_player_header_frame_and_timer_evidence"
+  },
+  "004f50e0": {
+    "title": "UI record-window focus and activation",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave27_record_focus_window_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_focus_window",
+      "test_wave27_record_focus_window"
+    ]
+  },
+  "004f54e0": {
+    "title": "UI record-window cycle forwarder",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave42_record_window_cycle_forwarder_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_window_cycle_forward",
+      "test_wave42_record_window_cycle_forwarder"
+    ]
+  },
+  "004f5500": {
+    "title": "UI ascending record-window cycle caller",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave31_record_window_cycle_group_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_window_cycle_group",
+      "test_wave31_record_window_cycle_group"
+    ]
+  },
+  "004f5540": {
+    "title": "UI record-group update",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave22_record_group_update_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_group_update",
+      "test_wave22_record_group_update"
+    ]
+  },
+  "004f56e0": {
+    "title": "UI record-window hide",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave23_record_hide_window_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_hide_window",
+      "test_wave23_record_hide_window"
+    ]
+  },
+  "004f5770": {
+    "title": "UI record-window activation cycle",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave30_record_window_cycle_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_window_cycle",
+      "test_wave30_record_window_cycle"
+    ]
+  },
+  "004f5810": {
+    "title": "UI record active validation",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave29_record_lookup_validation_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_index_active",
+      "test_wave29_record_lookup_validation"
+    ]
+  },
+  "004f5890": {
+    "title": "UI record identity validation",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave29_record_lookup_validation_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_id_active",
+      "test_wave29_record_lookup_validation"
+    ]
+  },
+  "004f58c0": {
+    "title": "UI record identity lookup",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave29_record_lookup_validation_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_index_from_id",
+      "test_wave29_record_lookup_validation"
+    ]
+  },
+  "004f5ec0": {
+    "title": "UI current-record client update",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave34_current_record_client_update_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_current_record_client_update",
+      "test_wave34_current_record_client_update"
+    ]
+  },
+  "004f6460": {
+    "title": "UI identity-one window-title update",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave32_record_one_title_update_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_one_title_update",
+      "test_wave32_record_one_title_update"
+    ]
+  },
+  "004f6bb0": {
+    "title": "Focus marker window wrapper",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave16_focus_marker_window_wrapper_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_focus_marker_window_update",
+      "test_wave16_focus_marker_window_wrapper"
+    ]
+  },
+  "004f7070": {
+    "title": "Focus-car marker erase/redraw",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave16_focus_marker_helper_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_focus_marker_update",
+      "test_wave16_focus_marker_update"
+    ]
+  },
+  "004f7d80": {
+    "title": "UI record capture",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave20_ui_record_capture_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_capture",
+      "test_wave20_ui_record_capture"
+    ]
+  },
+  "004f81f0": {
+    "title": "UI record restore",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave19_ui_record_restore_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_restore",
+      "test_wave19_ui_record_restore"
+    ]
+  },
+  "004f86d0": {
+    "title": "UI window activation stack push",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave25_window_activate_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_window_activate",
+      "test_wave25_window_activate"
+    ]
+  },
+  "004f8830": {
+    "title": "UI window close stack pop",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave26_window_close_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_window_close",
+      "test_wave26_window_close"
+    ]
+  },
+  "004f8990": {
+    "title": "Root UI record initialization",
+    "area": "Menus & save data",
+    "doc": "CONTROL-SYSTEM.md",
+    "pin": "test_wave21_root_record_capture_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_root_record_capture",
+      "test_wave21_root_record_capture"
+    ]
+  },
+  "00511300": {
+    "title": "Driver performance scoring",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave7_driver_performance_supplier_and_timing_table_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_driver_performance_full",
+      "test_driver_performance"
+    ]
+  },
+  "00513300": {
+    "title": "Race player-message composer",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave50_player_message_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_player_message",
+      "test_wave50_player_message"
+    ]
+  },
+  "005134f0": {
+    "title": "Race player-slot status flag",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave49_player_slot_flag_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_player_slot_flag",
+      "test_wave49_player_slot_flag"
+    ]
+  },
+  "00532960": {
+    "title": "Gated five-argument action forwarder",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave17_action_forward_gate_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_action_forward",
+      "test_wave17_action_forward_gate"
+    ]
+  },
+  "005329d0": {
+    "title": "race action message composer",
+    "area": "Race weekend",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave38_action_message_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_action_message",
+      "test_wave38_action_message"
+    ]
+  },
+  "00533bf0": {
+    "title": "Race player-message notice",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave48_player_message_notice_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_player_message_notice",
+      "test_wave48_player_message_notice"
+    ]
+  },
+  "00528050": {
+    "title": "Race event-queue count read",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave54_event_queue_count_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_event_queue_count",
+      "test_wave54_event_queue_count"
+    ]
+  },
+  "005272f0": {
+    "title": "Race event-queue synchronization",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave55_event_queue_sync_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_event_queue_sync",
+      "test_wave55_event_queue_sync"
+    ]
+  },
+  "00520e50": {
+    "title": "Race command-queue count read",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave57_zero_count_prerequisite_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_command_queue_count",
+      "test_wave57_zero_count_prerequisites"
+    ]
+  },
+  "00518580": {
+    "title": "Race control-strip busy enter",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave57_zero_count_prerequisite_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_strip_busy_enter",
+      "test_wave57_zero_count_prerequisites"
+    ]
+  },
+  "00517190": {
+    "title": "Race zero-event-count command handler",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave58_zero_event_handler_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_zero_event_queue_handler",
+      "test_wave58_zero_event_queue_handler"
+    ]
+  },
+  "00520e70": {
+    "title": "Race command-queue network broadcast",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave60_command_queue_broadcast_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_command_queue_broadcast",
+      "test_wave60_command_queue_broadcast"
+    ]
+  },
+  "004b38f0": {
+    "title": "Media playback stop helper",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave62_media_stop_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_playback_stop",
+      "test_wave62_media_stop_close"
+    ]
+  },
+  "004b38b0": {
+    "title": "Media device close helper",
+    "area": "Race simulation",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave62_media_stop_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_device_close",
+      "test_wave62_media_stop_close"
+    ]
+  },
+  "0040faa0": {
+    "title": "UI 0x715a28 update forwarder",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave64_command_body_wrapper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_715a28_update",
+      "test_wave64_command_body_wrappers"
+    ]
+  },
+  "00411d80": {
+    "title": "UI window region update wrapper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave64_command_body_wrapper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_window_region_update",
+      "test_wave64_command_body_wrappers"
+    ]
+  },
+  "00406770": {
+    "title": "UI control redraw update",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave66_control_redraw_update_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_control_redraw_update",
+      "test_wave66_control_redraw_update"
+    ]
+  },
+  "00406630": {
+    "title": "UI control creation wrapper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave68_control_create_wrapper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_control_create_wrapper",
+      "test_wave68_control_create_wrapper"
+    ]
+  },
+  "0044d670": {
+    "title": "UI rectangle forwarder",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave70_redraw_small_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_rectangle_forward",
+      "test_wave70_redraw_small_helpers"
+    ]
+  },
+  "004079d0": {
+    "title": "UI callback mode dispatcher",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave70_redraw_small_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_callback_mode_dispatch",
+      "test_wave70_redraw_small_helpers"
+    ]
+  },
+  "0044d6a0": {
+    "title": "UI rectangle blit forwarder",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave72_rectangle_blit_chain_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_rectangle_blit_forward",
+      "test_wave72_rectangle_blit_chain"
+    ]
+  },
+  "004f8630": {
+    "title": "UI window blit helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave72_rectangle_blit_chain_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_window_blit",
+      "test_wave72_rectangle_blit_chain"
+    ]
+  },
+  "00408740": {
+    "title": "UI palette selection helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave74_palette_select_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_palette_select",
+      "test_wave74_palette_select"
+    ]
+  },
+  "00403d00": {
+    "title": "UI centered text draw forwarding helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave76_command_processor_small_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_centered_text_draw",
+      "test_wave76_command_processor_small_helpers"
+    ]
+  },
+  "00427b70": {
+    "title": "UI system-palette rectangle fill",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave76_command_processor_small_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_palette_rect_fill",
+      "test_wave76_command_processor_small_helpers"
+    ]
+  },
+  "00403d60": {
+    "title": "UI character-width font dispatch",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave77_text_width_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_character_width",
+      "test_wave77_text_width_helpers"
+    ]
+  },
+  "00407d40": {
+    "title": "UI text-width accumulation helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave77_text_width_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_text_width",
+      "test_wave77_text_width_helpers"
+    ]
+  },
+  "00403e30": {
+    "title": "UI large-font width lookup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave78_font_width_leaf_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_font_width_403e30",
+      "test_wave78_font_width_leaves"
+    ]
+  },
+  "00404210": {
+    "title": "UI small-font width lookup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave78_font_width_leaf_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_font_width_404210",
+      "test_wave78_font_width_leaves"
+    ]
+  },
+  "00404530": {
+    "title": "UI primary-font width lookup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave78_font_width_leaf_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_font_width_404530",
+      "test_wave78_font_width_leaves"
+    ]
+  },
+  "00404890": {
+    "title": "UI alternate-font width lookup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave78_font_width_leaf_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_font_width_404890",
+      "test_wave78_font_width_leaves"
+    ]
+  },
+  "00404ba0": {
+    "title": "UI shifted-font width lookup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave78_font_width_leaf_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_font_width_404ba0",
+      "test_wave78_font_width_leaves"
+    ]
+  },
+  "004039a0": {
+    "title": "UI text renderer",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave80_text_renderer_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_text_render",
+      "test_wave80_text_renderer"
+    ]
+  },
+  "00408b40": {
+    "title": "UI glyph-effect dimension dispatch",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave82_glyph_effect_dispatch_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_glyph_effect_dispatch",
+      "test_wave82_glyph_effect_dispatch"
+    ]
+  },
+  "00405530": {
+    "title": "UI line-draw dispatcher",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave84_line_draw_dispatch_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_line_draw",
+      "test_wave84_line_draw_dispatch"
+    ]
+  },
+  "00408c30": {
+    "title": "UI glyph blitter",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave86_glyph_blit_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_glyph_blit",
+      "test_wave86_glyph_blit"
+    ]
+  },
+  "00408ea0": {
+    "title": "UI right-edge glyph clipping blitter",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave88_glyph_clip_blit_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_glyph_clip_blit",
+      "test_wave88_glyph_clip_blit"
+    ]
+  },
+  "004051f0": {
+    "title": "UI framebuffer pixel plot",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave89_line_rasterizer_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_pixel_plot",
+      "test_wave89_line_rasterizers"
+    ]
+  },
+  "00405230": {
+    "title": "UI horizontal line rasterizer",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave89_line_rasterizer_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_line_horizontal",
+      "test_wave89_line_rasterizers"
+    ]
+  },
+  "00405280": {
+    "title": "UI vertical line rasterizer",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave89_line_rasterizer_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_line_vertical",
+      "test_wave89_line_rasterizers"
+    ]
+  },
+  "00405410": {
+    "title": "UI shallow Bresenham line rasterizer",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave89_line_rasterizer_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_line_shallow",
+      "test_wave89_line_rasterizers"
+    ]
+  },
+  "004054a0": {
+    "title": "UI steep Bresenham line rasterizer",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave89_line_rasterizer_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_line_steep",
+      "test_wave89_line_rasterizers"
+    ]
+  },
+  "00405f00": {
+    "title": "UI control creator",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave90_control_create_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_control_create",
+      "test_wave90_control_create"
+    ]
+  },
+  "00406830": {
+    "title": "UI per-control redraw helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave91_control_draw_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_control_draw",
+      "test_wave91_control_draw"
+    ]
+  },
+  "004097f0": {
+    "title": "UI sprite draw helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave93_sprite_draw_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_sprite_draw",
+      "test_wave93_sprite_draw"
+    ]
+  },
+  "004091c0": {
+    "title": "UI transparent framebuffer blit",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave94_blit_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_blit",
+      "test_wave94_blit"
+    ]
+  },
+  "004112e0": {
+    "title": "UI palette entry probe",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave95_palette_entry_probe_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_palette_entry_probe",
+      "test_wave95_palette_entry_probe"
+    ]
+  },
+  "0046f310": {
+    "title": "UI type-3 control draw setup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave96_type3_draw_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_type3_draw",
+      "test_wave91_control_draw"
+    ]
+  },
+  "0046f3a0": {
+    "title": "UI window type-3 draw setup",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave97_window_type3_draw_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_window_type3_draw",
+      "test_wave97_window_type3_draw"
+    ]
+  },
+  "00470430": {
+    "title": "UI type-3 text and border draw",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave98_type3_text_draw_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_type3_text_draw",
+      "test_wave98_type3_text_draw"
+    ]
+  },
+  "00409ad0": {
+    "title": "UI remapped framebuffer fill",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave99_fill_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_remap_fill",
+      "test_wave99_fill_helpers"
+    ]
+  },
+  "0049d850": {
+    "title": "UI framebuffer copy",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave99_fill_helper_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_framebuffer_copy",
+      "test_wave99_fill_helpers"
+    ]
+  },
+  "00518200": {
+    "title": "Race post-command cleanup",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave100_command_cleanup_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_command_cleanup",
+      "test_wave100_command_cleanup"
+    ]
+  },
+  "00481230": {
+    "title": "Race mode-one forwarder",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave101_mode1_forward_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_mode1_forward",
+      "test_wave101_mode1_forward"
+    ]
+  },
+  "00407da0": {
+    "title": "UI horizontal line strip",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave102_horizontal_line_strip_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_horizontal_line_strip",
+      "test_wave102_horizontal_line_strip"
+    ]
+  },
+  "004f55b0": {
+    "title": "Race mode refresh",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave103_mode_refresh_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_mode_refresh",
+      "test_wave103_mode_refresh"
+    ]
+  },
+  "00406e20": {
+    "title": "UI mode activation",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave104_mode_activate_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_mode_activate",
+      "test_wave104_mode_activate"
+    ]
+  }
 }
