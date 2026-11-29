@@ -1,0 +1,53 @@
+import json
+from io import StringIO
+import re
+
+import pytest
+
+from tools import gpm2_progress as atlas
+
+
+def test_export_keeps_only_inventory_metadata():
+    inventory = atlas.read_inventory(StringIO(
+        "entry_va\tname\tbody_bytes\tsignature\n"
+        "00402000\tORIGINAL_NAME\t0\tORIGINAL_SIGNATURE\n"
+        "00401000\tOTHER_NAME\t42\tOTHER_SIGNATURE\n"
+    ))
+    html = atlas.render({"inventory": list(inventory.items()), "label": "</script><script>bad()</script>"}, "../../")
+    payload = re.search(r'<script id="atlas-data" type="application/json">(.*?)</script>', html)[1]
+    assert json.loads(payload) == {
+        "inventory": [["00401000", 42], ["00402000", 0]],
+        "label": "</script><script>bad()</script>", "repo_prefix": "../../",
+    }
+    assert "<" not in payload
+    assert "ORIGINAL_NAME" not in html
+    assert "ORIGINAL_SIGNATURE" not in html
+
+
+def test_duplicate_inventory_entry_is_rejected():
+    with pytest.raises(ValueError, match="duplicate function"):
+        atlas.read_inventory(StringIO("entry_va\tbody_bytes\n00401000\t40\n00401000\t42\n"))
+
+
+def test_check_counts_follow_suite_entry_points():
+    pins = """
+def test_unrelated(): pass
+class CommunityClaimEvidenceTests:
+    def test_first(self): pass
+    def helper(self): pass
+"""
+    native = """
+static void test_live(void) {
+    run_fixture();
+}
+static void test_unused(void) {
+    run_other_fixture();
+}
+int main(void) {
+    test_live();
+    test_live();
+    return 0;
+}
+"""
+    assert atlas.byte_tests(pins) == {"test_first"}
+    assert set(atlas.native_tests(native)) == {"test_live"}

@@ -119,6 +119,7 @@ Before ending any session:
 ## Latest handoff state
 
 - `python tools/verify.py` reports exactly: `verification green: python compile, shim build, native shim test, Python tests`.
+- Generate the local recovery atlas with `python tools/gpm2_progress.py` and open `build/progress/index.html` to browse the function inventory, selected byte pins and C checks, check history and the roadmap. See `docs/PROGRESS.md` for accounting and evidence index updates.
 - Finance ledger control semantics, post-race career economy, race-result finances and the security adviser model are fully closed, byte-pinned and documented in `docs/FINANCE.md` and `docs/CAR-COMPONENTS.md`.
 - The GPM2-Mac evidence consolidation (BUG-022/023/024/026, relocation-seeded discovery, MSVCRT20 equivalence notes) is complete.
 - The first Rung 2 M5 simulation core (`src/game/m5_sim.h`, `src/game/m5_sim.c`, `tests/native/m5_sim_test.c`, `tools/build_m5_sim.py`, `tests/test_m5_sim.py`) is landed and green.
