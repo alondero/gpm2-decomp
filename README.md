@@ -24,6 +24,16 @@ The initial baseline is working:
 
 See `docs/BASELINE.md` for evidence and exact technical findings, `docs/COMMUNITY-SOURCES.md` for extracted community reverse-engineering claims and their verification status, and `docs/ROADMAP.md` for the recovery plan.
 
+## Recovery atlas
+
+Generate the offline dashboard from the current checkout, then open `build/progress/index.html` in a browser.
+
+```sh
+python tools/gpm2_progress.py
+```
+
+The atlas shows the byte-weighted Ghidra function inventory, searchable evidence links, check counts over Git history, and the roadmap. Regenerate it to see new work. See [Recovery atlas](docs/PROGRESS.md) for metric definitions and how to index another recovered behaviour.
+
 ## Build and test the shim
 
 Run the full local verification gate:

@@ -1,0 +1,22 @@
+{
+  "00401510": {"title": "Application entry and message loop", "area": "Startup & platform", "doc": "STARTUP-PLATFORM.md", "pin": "test_startup_window_and_message_loop_evidence"},
+  "00401710": {"title": "Window procedure", "area": "Startup & platform", "doc": "STARTUP-PLATFORM.md", "pin": "test_window_procedure_message_dispatch_evidence"},
+  "00403340": {"title": "Central file read and fallback path", "area": "Asset loaders", "doc": "FILE-LOADERS.md", "pin": "test_central_file_helper_unchecked_read_and_fallback_path"},
+  "00412380": {"title": "PCX run-length decoding", "area": "Asset loaders", "doc": "PCX-LOADER.md", "pin": "test_pcx_rle_decoder_core_evidence", "source": ["m5_pcx.c", "gpm2_pcx_decode_rle", "test_m6_pcx_rle_decoder"]},
+  "00423180": {"title": "Staff offer evaluation", "area": "Career simulation", "doc": "DRIVER-SEASON-END.md", "pin": "test_wave10_staff_offer_evaluation", "source": ["m5_career.c", "gpm2_evaluate_staff_offer", "test_staff_negotiation"]},
+  "0044f520": {"title": "Primary mouse press handling", "area": "Menus & save data", "doc": "CONTROL-SYSTEM.md", "pin": "test_primary_control_mouse_and_keyboard_dispatch_evidence"},
+  "004752c0": {"title": "Finance ledger updates and clears", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_finance_ledger_control_types_and_clear_callers", "source": ["m5_sim.c", "gpm2_ledger_update", "test_ledger_and_transaction"]},
+  "00475390": {"title": "Finance transaction ordering", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_finance_ledger_ordering_quirks_and_direct_accesses", "source": ["m5_sim.c", "gpm2_finance_transaction", "test_ledger_and_transaction"]},
+  "0047b040": {"title": "Sponsor offer acceptance", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_wave9_sponsor_negotiation_arithmetic", "source": ["m5_career.c", "gpm2_evaluate_sponsor_offer", "test_wave9_sponsor_negotiation"]},
+  "0047e350": {"title": "Sponsor availability", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_wave9_sponsor_negotiation_arithmetic", "source": ["m5_career.c", "gpm2_sponsor_available", "test_wave9_sponsor_negotiation"]},
+  "0047e590": {"title": "Sponsor zone valuation", "area": "Career simulation", "doc": "FINANCE.md", "pin": "test_wave9_sponsor_negotiation_arithmetic", "source": ["m5_career.c", "gpm2_sponsor_zone_value", "test_wave9_sponsor_negotiation"]},
+  "00489800": {"title": "Track container loading", "area": "Asset loaders", "doc": "TRACK-FILES.md", "pin": "test_track_loader_sizes_and_derived_position_bytes", "source": ["m5_track.c", "gpm2_track_load", "test_m6_track_loads_real_assets"]},
+  "0048b350": {"title": "Race frame selection and dispatch", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave15_frame_car_selection_bytes", "source": ["m5_race.c", "gpm2_race_frame_tick", "test_race_frame_tick"]},
+  "00495a20": {"title": "Pit arrival and service dispatch", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave15_pit_arrival_bytes", "source": ["m5_race.c", "gpm2_race_pit_arrival_check", "test_wave15_pit_arrival_check"]},
+  "004972e0": {"title": "Per-car lap completion", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave14_lap_completion_core_bytes", "source": ["m5_race.c", "gpm2_race_lap_completion_core", "test_wave14_lap_completion_core"]},
+  "0049b730": {"title": "Heading-probe collision scan", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave11_pitlane_and_probe_bytes", "source": ["m5_race.c", "gpm2_race_collision_scan_probe", "test_wave13_probe_collision_scan"]},
+  "0049bba0": {"title": "Tyre wear and service decisions", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave15_wear_service_tail_bytes", "source": ["m5_race.c", "gpm2_race_wear_service_tail", "test_wear_service_tail"]},
+  "004b28a0": {"title": "Save container decompression", "area": "Menus & save data", "doc": "SAVE-FILES.md", "pin": "test_save_compression_container_and_signature_evidence"},
+  "004ed300": {"title": "FLI animation playback", "area": "Asset loaders", "doc": "FLI-PLAYER.md", "pin": "test_fli_player_header_frame_and_timer_evidence"},
+  "00511300": {"title": "Driver performance scoring", "area": "Race simulation", "doc": "RACE-CAR-STATE.md", "pin": "test_wave7_driver_performance_supplier_and_timing_table_bytes", "source": ["m5_race.c", "gpm2_driver_performance_full", "test_driver_performance"]}
+}
