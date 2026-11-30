@@ -24,7 +24,7 @@ INVENTORY = Path("analysis/ghidra/baseline-initial/exports")
 ROADMAP = Path("docs/ROADMAP.md")
 PINS = Path("tests/test_community_claims.py")
 NATIVE = Path("tests/native/m5_sim_test.c")
-NATIVE_TEST = re.compile(r"^static void (test_\w+)\(void\) \{(.*?)^\}", re.M | re.S)
+NATIVE_TEST = re.compile(r"^static void (test_\w+)\(void\)\s*\{(.*?)^\}", re.M | re.S)
 
 
 def oracle_inventory(root):
@@ -69,6 +69,10 @@ def native_tests(text):
     return {name: body for name, body in NATIVE_TEST.findall(text) if name in invoked}
 
 
+def implementation_definition_pattern(symbol):
+    return rf"^[\w\s\*]+{re.escape(symbol)}\([^{{;]*\)\s*\{{"
+
+
 def read_evidence(root, inventory, pins, native):
     records = json.loads((ASSETS / "evidence.json").read_text(encoding="utf-8"))
     for va, record in records.items():
@@ -78,7 +82,7 @@ def read_evidence(root, inventory, pins, native):
         if "source" in record:
             filename, symbol, test_name = record["source"]
             implementation = (root / "src/game" / filename).read_text(encoding="utf-8")
-            definition = rf"^\w+ +{re.escape(symbol)}\([^{{;]*\)\s*\{{"
+            definition = implementation_definition_pattern(symbol)
             call = rf"\b{re.escape(symbol)}\("
             if not re.search(definition, implementation, re.M) or not re.search(call, native.get(test_name, "")):
                 raise ValueError(f"Missing C implementation or native test call for {symbol} (VA 0x{va})")

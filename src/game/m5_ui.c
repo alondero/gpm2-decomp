@@ -160,6 +160,33 @@ int32_t gpm2_ui_record_hide_window(int32_t index,
     return 1;
 }
 
+int32_t gpm2_ui_record_show_window(int32_t index,
+                                   const uint8_t *records,
+                                   int32_t record_count,
+                                   int8_t mode_6e8ef0,
+                                   uint32_t field_695f00,
+                                   uint32_t *show_window_handle) {
+    const uint8_t *record;
+    uint32_t handle;
+    if (records == 0 || show_window_handle == 0 || index >= record_count) {
+        return -1;
+    }
+    if (index < 0) {
+        return 0;
+    }
+    record = records + (uint32_t)index * GPM2_UI_RECORD_STRIDE;
+    handle = ui_record_read_u32(record, 0x000c);
+    if (handle == 0 || ui_record_read_u32(record, 0x0008) == 0) {
+        return 0;
+    }
+    if (ui_record_read_u32(record, 0x0000) == 1u &&
+        (mode_6e8ef0 != 0x0b || field_695f00 != 0x00481250u)) {
+        return 0;
+    }
+    *show_window_handle = handle;
+    return 1;
+}
+
 int32_t gpm2_ui_window_activate(int32_t index,
                                 const uint8_t *records,
                                 int32_t record_count,
@@ -2142,6 +2169,25 @@ int32_t gpm2_ui_mode_activate(int32_t flags,const gpm2_ui_mode_activate_in_t *in
 int32_t gpm2_ui_horizontal_line_strip(int32_t x,int32_t y,int32_t x2,int32_t y_end,int32_t color,const gpm2_ui_line_strip_in_t *in,gpm2_ui_line_strip_out_t *out){
  gpm2_ui_line_draw_in_t li;gpm2_ui_line_draw_out_t lo;if(!in||!out)return -1;memset(out,0,sizeof(*out));memset(&li,0,sizeof(li));if(in->line_draw)li=*in->line_draw;
  while(y<=y_end){int32_t n=out->line_calls;if(n<8){out->line_args[n][0]=x;out->line_args[n][1]=y;out->line_args[n][2]=x2;out->line_args[n][3]=y;out->line_args[n][4]=color;out->line_results[n]=gpm2_ui_line_draw(x,y,x2,y,color,&li,&lo);}out->line_calls++;y++;}
+ return 1;
+}
+
+int32_t gpm2_ui_border_draw(int32_t left,int32_t top,int32_t right,int32_t bottom,int32_t color_a,int32_t color_b,uint32_t flags,const gpm2_ui_border_draw_in_t *in,gpm2_ui_border_draw_out_t *out){
+ gpm2_ui_line_draw_in_t li;gpm2_ui_line_draw_out_t lo;int32_t args[4][5];int32_t i;int32_t bottom_plus;
+ if(!in||!out)return -1;memset(out,0,sizeof(*out));memset(&li,0,sizeof(li));if(in->line_draw)li=*in->line_draw;
+ bottom_plus=ui_i32_add(bottom,1);out->inverted_colors=(flags&1u)!=0u?1:0;
+ if(out->inverted_colors){
+  args[0][0]=left;args[0][1]=top;args[0][2]=right;args[0][3]=top;args[0][4]=color_a;
+  args[1][0]=right;args[1][1]=top;args[1][2]=right;args[1][3]=bottom_plus;args[1][4]=color_b;
+  args[2][0]=right;args[2][1]=bottom;args[2][2]=left;args[2][3]=bottom;args[2][4]=color_b;
+  args[3][0]=left;args[3][1]=bottom;args[3][2]=left;args[3][3]=top;args[3][4]=color_a;
+ }else{
+  args[0][0]=left;args[0][1]=top;args[0][2]=right;args[0][3]=top;args[0][4]=color_b;
+  args[1][0]=right;args[1][1]=top;args[1][2]=right;args[1][3]=bottom_plus;args[1][4]=color_a;
+  args[2][0]=right;args[2][1]=bottom;args[2][2]=left;args[2][3]=bottom;args[2][4]=color_a;
+  args[3][0]=left;args[3][1]=bottom;args[3][2]=left;args[3][3]=top;args[3][4]=color_b;
+ }
+ for(i=0;i<4;i++){out->line_args[i][0]=args[i][0];out->line_args[i][1]=args[i][1];out->line_args[i][2]=args[i][2];out->line_args[i][3]=args[i][3];out->line_args[i][4]=args[i][4];out->line_results[i]=gpm2_ui_line_draw(args[i][0],args[i][1],args[i][2],args[i][3],args[i][4],&li,&lo);out->line_calls++;}
  return 1;
 }
 

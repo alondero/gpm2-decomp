@@ -51,3 +51,14 @@ int main(void) {
 """
     assert atlas.byte_tests(pins) == {"test_first"}
     assert set(atlas.native_tests(native)) == {"test_live"}
+
+
+def test_implementation_definition_pattern_accepts_pointer_return_types():
+    pattern = atlas.implementation_definition_pattern("gpm2_race_driver_surname")
+    assert re.search(
+        pattern,
+        "const char *gpm2_race_driver_surname(const char *name) {\n"
+        "    return name;\n"
+        "}\n",
+        re.M,
+    )
