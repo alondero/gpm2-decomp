@@ -1,3 +1,5 @@
+Wave 355 reconstructed thirty table/state wrappers through `FUN_00408210`; native tests and byte pins are green. The atlas now has 1,230 of 2,460 entries (50.0%). The 50% evidence target is reached. Continue harvesting `build/simple-missing-frontier.txt` in large test-first batches; use the canonical root `NEXT_SESSION_PROMPT.md` for the active handoff.
+
 Wave 334 reconstructed packet forward/setup helpers `FUN_00506b60` and `FUN_00506b90`; verification is green. Next: core packet dispatcher `FUN_00506c40` or unresolved multi-entry helper `FUN_005068a0`.
 
 Wave 333 reconstructed communication setters plus player insertion/removal `FUN_00506700` through `FUN_00506800`; verification is green. Next: command/file helper `FUN_005068a0` or helper `FUN_00503d30`.
@@ -381,3 +383,6 @@ This file is superseded by the canonical prompt at the repository root:
 `NEXT_SESSION_PROMPT.md`
 
 Keep only one active handoff prompt. Update the root file before ending a session.
+
+
+Batch-export triage: the easiest next functions are pure accessors/no-ops already exported as pseudocode: `FUN_004e2610` (dword comparator at offset 4), empty `FUN_004e83e0`/`FUN_004d6ed0`/`FUN_0047d490`, equality `FUN_0049d370`, table byte readers `FUN_0046eef0`/`FUN_0046ee70`/`FUN_0042ae40`, table bound `FUN_004c1760`, and paired table threshold `FUN_004e2710`. Prioritize large batches of these table accessors before irregular UI chains; validate every pseudocode width against assembly because Ghidra `DAT`/`_DAT` names overlap.
