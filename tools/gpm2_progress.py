@@ -85,18 +85,44 @@ def implementation_definition_pattern(symbol):
     return rf"[\w\s\*]+{re.escape(symbol)}\([^{{;]*\)\s*\{{"
 
 
+def implementation_defines_symbol(implementation, symbol):
+    needle = symbol + "("
+    pos = implementation.find(needle)
+    while pos != -1:
+        if pos == 0 or not (implementation[pos - 1].isalnum() or implementation[pos - 1] == "_"):
+            line_start = implementation.rfind("\n", 0, pos) + 1
+            prefix = implementation[line_start:pos]
+            if re.fullmatch(r"[\w\s\*]*", prefix) and re.search(r"[A-Za-z_]", prefix):
+                depth = 1
+                scan = pos + len(needle)
+                while scan < len(implementation) and depth:
+                    if implementation[scan] == "(":
+                        depth += 1
+                    elif implementation[scan] == ")":
+                        depth -= 1
+                    scan += 1
+                while scan < len(implementation) and implementation[scan].isspace():
+                    scan += 1
+                if depth == 0 and scan < len(implementation) and implementation[scan] == "{":
+                    return True
+        pos = implementation.find(needle, pos + 1)
+    return False
+
+
 def read_evidence(root, inventory, pins, native):
     records = json.loads((ASSETS / "evidence.json").read_text(encoding="utf-8"))
+    implementations = {}
     for va, record in records.items():
         doc = Path("docs") / record["doc"]
         if va not in inventory or record["pin"] not in pins or not (root / doc).is_file():
             raise ValueError(f"Missing inventory entry, byte check or documentation for VA 0x{va}")
         if "source" in record:
             filename, symbol, test_name = record["source"]
-            implementation = (root / "src/game" / filename).read_text(encoding="utf-8")
-            definition = implementation_definition_pattern(symbol)
+            if filename not in implementations:
+                implementations[filename] = (root / "src/game" / filename).read_text(encoding="utf-8")
+            implementation = implementations[filename]
             call = rf"\b{re.escape(symbol)}\("
-            if not re.search(definition, implementation, re.M) or not re.search(call, native.get(test_name, "")):
+            if not implementation_defines_symbol(implementation, symbol) or not re.search(call, native.get(test_name, "")):
                 raise ValueError(f"Missing C implementation or native test call for {symbol} (VA 0x{va})")
     return records
 

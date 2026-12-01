@@ -34,7 +34,7 @@ Also check `git status --short --branch` before editing. If the session starts i
 
 ## Current verified state
 
-Current recovery-atlas count: **888 of 2,460 exported inventory entries** (about 36.1%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
+Current recovery-atlas count: **1,230 of 2,460 exported inventory entries** (50.0%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
 
 The car-component arc is documented through:
 
@@ -273,20 +273,22 @@ The merge combines two parallel recovery lines:
 - the main line through wave 334, including the deeper command, commentary, packet, communication and network machinery;
 - the worktree line through wave 253, including additional tiny wrappers, import/runtime thunks, compiler-arranged fragments, DirectPlay helpers, stream helpers and user-interface helpers.
 
-The recovery atlas evidence union now covers **888 of 2,460 exported inventory entries** (about 36.1%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
+The recovery atlas evidence union now covers **1,230 of 2,460 exported inventory entries** (50.0%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
 
-The concrete next frontier remains the next sorted block of missing functions at or below 100 bytes:
+Waves 335 through 355 continued controlled test-first reconstruction. Wave 355 completed the 50% evidence target: 30 table, dialog, drawing, state and Windows-boundary helpers ending at `FUN_00408210` are implemented, byte-pinned and represented in the evidence atlas.
 
-1. `FUN_0040fa50` (71 bytes)
-2. `FUN_0040fba0` (32 bytes)
-3. `FUN_0040fbc0` (79 bytes)
-4. `FUN_00410830` (55 bytes)
-5. `FUN_00410870` (64 bytes)
-6. `FUN_00410f50` (31 bytes)
-7. `FUN_004111c0` (56 bytes)
-8. `FUN_00411200` (62 bytes)
-9. `FUN_00411260` (33 bytes)
-10. `FUN_004112b0` (33 bytes)
+The concrete next frontier is the next sorted block of missing functions at or below 100 bytes:
+
+1. `FUN_00411780` (41 bytes)
+2. `FUN_00411980` (35 bytes)
+3. `FUN_004119b0` (54 bytes)
+4. `FUN_004119f0` (79 bytes)
+5. `FUN_00411b50` (41 bytes)
+6. `FUN_00411cd0` (34 bytes)
+7. `FUN_00411d00` (47 bytes)
+8. `FUN_00411d30` (77 bytes)
+9. `FUN_004126e0` (51 bytes)
+10. `FUN_00412720` (51 bytes)
 
 Use the existing disassembly inventory before implementing: some apparent small functions are compiler-arranged entries into shared epilogues or continuations. For those, pin only the active entry bytes and document the shared-tail ownership explicitly rather than treating the full exported extent as a standalone body.
 

@@ -9554,6 +9554,464 @@ static void test_wave150_speech_timer_helpers(void){
  threshold=9;memset(&out,0,sizeof(out));CHECK(gpm2_race_speech_timer_stop(&in,&out)==1&&out.killtimer_events==1&&out.threshold_value==0&&out.icon_events==0);
 }
 
+static void test_wave355_table_state_wrappers(void){
+ static uint8_t t[0x50000],t2[0x1000],so[256];gpm2_wave355_in_t in;gpm2_wave343_out_t out;uint32_t o;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);in.string_out=so;
+ memset(t,0,sizeof(t));in.arg[0]=1;in.arg[1]=6;in.arg[2]=7;in.arg[3]=2;o=0x10;*(uint32_t *)(t+o)=1;*(uint32_t *)(t+o+4)=2;*(uint32_t *)(t+o+8)=3;*(uint32_t *)(t+0x4c)=4;*(uint32_t *)(t+0x60)=5;*(uint32_t *)(t+0x5c)=8;CHECK(gpm2_table_forward_screen46f210(&in,&out)==1&&out.events[0].helper==0x46f8b0&&out.final_values[0]==1&&out.final_values[3]==4&&out.final_values[4]==5&&out.final_values[7]==10&&out.final_values[8]==1);
+ memset(t,0,sizeof(t));o=0x40;*(uint32_t *)(t+o)=5;*(uint32_t *)(t+o+4)=7;in.value_71760c=2;in.arg[3]=3;in.arg[4]=4;CHECK(gpm2_button_relative_size44e800(&in,&out)==1&&*(uint32_t *)(t+o+8)==8&&*(uint32_t *)(t+o+0xc)==11&&out.events[0].helper==0x44e240);
+ in.arg[3]=2;in.arg[4]=4;CHECK(gpm2_button_grid_size44e900(&in,&out)==1&&*(uint32_t *)(t+o+8)==0x45&&*(uint32_t *)(t+o+0xc)==0x27&&out.events[0].args[5]==(4|4));
+ in.arg[1]=10;in.arg[2]=11;in.arg[3]=12;in.arg[4]=13;CHECK(gpm2_button_absolute_rect44ea10(&in,&out)==1&&*(uint32_t *)(t+o)==10&&*(uint32_t *)(t+o+4)==11&&*(uint32_t *)(t+o+8)==12&&*(uint32_t *)(t+o+0xc)==13);
+ memset(t,0,sizeof(t));in.value_715088=2;o=0x10;*(uint32_t *)(t+o)=5;*(uint32_t *)(t+o+4)=7;in.arg[3]=2;in.arg[4]=4;CHECK(gpm2_screen_grid_size44e880(&in,&out)==1&&*(uint32_t *)(t+o+8)==0x45&&*(uint32_t *)(t+0x4c)==0x27);
+ in.arg[1]=10;in.arg[2]=11;in.arg[3]=12;in.arg[4]=13;CHECK(gpm2_screen_absolute_rect4066f0(&in,&out)==1&&*(uint32_t *)(t+o)==10&&*(uint32_t *)(t+o+4)==11&&*(uint32_t *)(t+o+8)==12&&*(uint32_t *)(t+0x4c)==13);
+ in.value_69c874=0x24;in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.arg[3]=4;in.arg[4]=5;in.arg[5]=6;CHECK(gpm2_format_forward4a6290(&in,&out)==1&&out.events[0].helper==0x4a6450&&out.events[1].helper==0x443340&&out.events[1].args[4]==6);CHECK(gpm2_format_forward_alt4a6300(&in,&out)==1&&out.events[1].helper==0x4433b0);
+ memset(t,0,sizeof(t));in.arg[0]=1;*(uint32_t *)(t+0xc)=5;*(uint32_t *)(t+0x10)=6;in.arg[1]=1;CHECK(gpm2_icon_marker_draw4d6460(&in,&out)==1&&out.event_count==2&&out.events[0].args[0]==5&&out.events[1].helper==0x44d6a0);in.arg[1]=0;CHECK(gpm2_icon_marker_draw4d6460(&in,&out)==1&&out.event_count==1);
+ memset(t,0,sizeof(t));in.arg[0]=2;in.helper_result[0]=9;CHECK(gpm2_car_status_init4870a0(&in,&out)==1&&t[2*0x606+0x517]==9&&t[2*0x606+0x519]==100&&t[2*0x606+0x518]==0&&t[2*0x606+0x511]==0);
+ memset(t,0,sizeof(t));*(uint32_t *)(t+0x44)=1;in.helper_result[0]=0;CHECK((uint32_t)gpm2_stream_guard53a4c0(&in,&out)==0xfffffd96u);in.helper_result[0]=1;CHECK(gpm2_stream_guard53a4c0(&in,&out)==0);*(uint32_t *)(t+0x44)=0;CHECK(gpm2_stream_guard53a4c0(&in,&out)==0&&out.event_count==0);
+ in.value_5c9490=3;CHECK(gpm2_track_config_send4d6240(&in,&out)==1&&out.events[0].helper==0x506c40&&out.events[0].args[0]==0xfe&&out.events[0].args[2]==0xfb);
+ in.value_6e5864=10;in.value_6e5868=20;CHECK(gpm2_centred_heading46d880(&in,&out)==1&&out.final_values[0]==0xb&&out.events[1].args[1]==40&&out.events[1].args[2]==21);
+ CHECK(gpm2_stripe_draw_loop4a1880(&in,&out)==1&&out.event_count==270&&out.events[0].args[0]==0x17&&out.events[269].args[0]==0x17+269&&out.events[269].args[2]==0x17+269);
+ in.arg[0]=1;in.arg[2]=3;in.value_53e1ac_state=0;CHECK(gpm2_save_dialog4ad480(&in,&out)==1&&out.final_values[0]==1&&out.final_values[1]==3&&out.final_values[2]==2&&out.events[0].helper==0x6f000020u);in.value_53e1ac_state=2;CHECK(gpm2_save_dialog4ad480(&in,&out)==1&&out.final_values[3]==0);
+ in.value_6e8ed0=9;in.value_6e8b04=9;CHECK(gpm2_options_resources4d21d0(&in,&out)==1&&out.final_values[0]==9&&out.final_values[1]==0&&out.final_values[2]==0&&out.event_count==4);
+ in.arg[0]=1;in.arg[2]=3;in.value_53e1ac_state=1;CHECK(gpm2_open_dialog4ad420(&in,&out)==1&&out.final_values[2]==0x1004&&out.events[0].helper==0x6f000021u);
+ CHECK(gpm2_confirm_mode453320(&in,&out)==1&&out.final_values[0]==9&&out.final_values[1]==0x10e&&out.final_values[2]==0xd8&&out.events[2].args[0]==1);CHECK(gpm2_confirm_mode_alt4534a0(&in,&out)==1&&out.events[2].args[0]==0x10);
+ in.value_69c994=5;in.value_718794=5;in.value_713cf0=99;CHECK(gpm2_animated_button4a8000(&in,&out)==1&&out.final_values[0]==0&&out.event_count==3&&out.events[1].args[5]==99);in.value_718794=1;CHECK(gpm2_animated_button4a8000(&in,&out)==1&&out.final_values[0]==2);
+ in.helper_result[0]=44;CHECK(gpm2_two_part_heading4733b0(&in,&out)==1&&out.event_count==6&&out.events[4].args[1]==54&&out.events[5].helper==0x473450);
+ in.value_6b7414=8;in.value_69c920=9;in.value_6e8eec=100;in.helper_result[0]=7;CHECK(gpm2_formatted_resource_draw418f70(&in,&out)==1&&out.final_values[0]==0xb&&out.events[3].args[1]==125);
+ in.arg[0]=4;in.arg[1]=5;CHECK(gpm2_editor_mode_register4de790(&in,&out)==1&&out.final_values[0]==4&&out.final_values[1]==5&&out.final_values[2]==5&&out.event_count==4);
+ memset(t,0,sizeof(t));in.value_5c9490=1;in.value_719f20=0;*(uint32_t *)(t+0xc)=1;CHECK(gpm2_track_countdown4d6e60(&in,&out)==1&&out.final_values[0]==1&&*(uint32_t *)(t+0xc)==100&&out.events[1].helper==0x4d6340);
+ in.helper_result[0]=1;in.helper_result[1]=1;in.helper_result[2]=0;CHECK(gpm2_message_pump53a630(&in,&out)==0&&out.event_count==7&&out.events[1].helper==0x6f000023u&&out.events[6].helper==0x6f000022u);
+ in.helper_result[0]=0;in.helper_result[1]=0x100;CHECK(gpm2_style_add5378f0(&in,&out)==1&&out.event_count==4&&out.events[2].args[2]==0x80100);in.helper_result[0]=0x80000;CHECK(gpm2_style_add5378f0(&in,&out)==1&&out.event_count==0);
+ in.helper_result[0]=0x80000;in.helper_result[1]=0x80100;CHECK(gpm2_style_remove537890(&in,&out)==1&&out.event_count==4&&out.events[2].args[2]==0x100);in.helper_result[0]=0;CHECK(gpm2_style_remove537890(&in,&out)==1&&out.event_count==0);
+ CHECK(gpm2_speed_labels524fb0(&in,&out)==1&&out.event_count==7&&out.final_values[0]==0xb&&out.events[6].helper==0x5250f0);
+ in.value_715088=5;CHECK(gpm2_sixteen_button_redraw452e80(&in,&out)==1&&out.event_count==19&&out.events[2].args[1]==4&&out.events[18].args[0]==15);
+ memset(t,0,sizeof(t));t[0]=1;t[2]=2;CHECK(gpm2_global_handle_release408210(&in,&out)==1&&out.event_count==4&&t[0]==0&&t[2]==0);
+}
+
+static void test_wave354_small_wrappers(void){
+ static uint8_t t[0x50000],t2[0x1000],so[256];gpm2_wave354_in_t in;gpm2_wave343_out_t out;uint32_t o;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);in.string_out=so;
+ in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;CHECK(gpm2_dde_post_advise535470(&in,&out)==1&&out.events[0].helper==0x6f000010u&&out.events[0].args[2]==3);
+ memset(so,0,sizeof(so));in.arg[0]=5;in.string="resource";CHECK(gpm2_load_string_copy47e090(&in,&out)==1&&out.events[0].args[0]==0x906&&strcmp((char *)so,"resource")==0);
+ CHECK(gpm2_edit_text_dialog4130c0(&in,&out)==1&&out.final_values[0]==0x413100&&out.events[0].helper==0x6f000011u);
+ CHECK(gpm2_network_dialog44d190(&in,&out)==1&&out.event_count==3&&out.events[0].helper==0x509e50&&out.events[2].helper==0x6f000011u);
+ CHECK(gpm2_heading_draw43d340(&in,&out)==1&&out.event_count==3&&out.events[1].helper==0x7208a0&&out.events[2].helper==0x406de0);
+ memset(so,0,sizeof(so));in.arg[0]=12;in.arg[1]=1;in.arg[2]=2;in.arg[3]=3;in.arg[4]=4;CHECK(gpm2_decimal_label4432a0(&in,&out)==1&&strcmp((char *)so,"12")==0&&out.events[0].helper==0x4433b0&&out.events[0].args[4]==4);
+ memset(so,0,sizeof(so));CHECK(gpm2_long_label4432f0(&in,&out)==1&&strcmp((char *)so,"12")==0&&out.events[0].helper==0x4433b0);
+ CHECK(gpm2_color_heading428990(&in,&out)==1&&out.final_values[0]==0xb&&out.events[1].helper==0x406de0);
+ CHECK(gpm2_timearea_draw4488f0(&in,&out)==1&&out.events[0].helper==0x403340&&out.events[1].helper==0x4091c0&&out.events[1].args[5]==0x690);
+ CHECK(gpm2_track_edit_dialog4d5750(&in,&out)==1&&out.final_values[0]==0&&out.final_values[1]==0x4d5790&&out.events[0].helper==0x6f000011u);
+ CHECK(gpm2_track_mode_register4ce7e0(&in,&out)==1&&out.event_count==3&&out.events[0].args[0]==0x4ce860&&out.events[2].helper==0x44ead0);
+ CHECK(gpm2_driver_edit_dialog4d5000(&in,&out)==1&&out.final_values[0]==0&&out.final_values[1]==0x4d5040);
+ CHECK(gpm2_position_mode_register521050(&in,&out)==1&&out.event_count==3&&out.events[0].args[0]==0x5210b0);
+ in.arg[0]=7;in.arg[1]=8;in.arg[2]=9;in.arg[3]=10;in.arg[4]=11;in.value_69c874=0x24;CHECK(gpm2_formatted_text_draw4a61e0(&in,&out)==1&&out.events[0].helper==0x4a6450&&out.events[1].helper==0x4039a0&&out.events[1].args[1]==9);
+ CHECK(gpm2_race_screen_register4eb8a0(&in,&out)==1&&out.event_count==4&&out.events[0].helper==0x4ec420&&out.events[3].helper==0x44ead0);
+ CHECK(gpm2_system_menu_label523290(&in,&out)==1&&out.event_count==3&&out.events[2].helper==0x6f000012u);
+ memset(t,0,sizeof(t));o=0x40;*(uint32_t *)(t+o)=77;in.arg[0]=1;in.value_715090=6;CHECK(gpm2_screen_entry_refresh46f430(&in,&out)==1&&out.final_values[0]==0&&out.final_values[1]==6&&out.events[0].helper==0x46f210&&out.events[0].args[1]==77);
+ memset(t,0,sizeof(t));*(uint32_t *)(t+o)=88;in.value_717610=8;CHECK(gpm2_button_entry_refresh46f490(&in,&out)==1&&out.final_values[1]==8&&out.events[0].helper==0x46f290&&out.events[0].args[1]==88);
+ CHECK(gpm2_confirm_dialog47bb50(&in,&out)==1&&out.event_count==4&&out.events[1].helper==0x405b30&&out.events[3].helper==0x406770);
+ CHECK(gpm2_radar_screen_draw4757c0(&in,&out)==1&&out.final_values[0]==0xb&&out.events[2].helper==0x411d80);
+ in.value_6be738=0xabc;CHECK(gpm2_mode2_screen_register4aa1c0(&in,&out)==1&&out.final_values[0]==0xabc&&out.event_count==3&&out.events[0].args[0]==0x4aa220);
+ in.arg[0]=0x12345678;in.helper_result[0]=99;CHECK(gpm2_subclass_window44d950(&in,&out)==1&&out.final_values[0]==0x5678&&out.final_values[1]==0x44d9a0&&out.final_values[2]==99);
+ memset(t,0,sizeof(t));in.arg[0]=2;in.arg[1]=1234;in.value_66dc37=5;t[2*0x606+0x21]=9;CHECK(gpm2_result_marker_write52ffd0(&in,&out)==1&&out.events[0].helper==0x522da0&&out.events[0].args[3]==1&&out.events[0].args[4]==2&&out.events[0].args[5]==9);in.value_66dc37=0;CHECK(gpm2_result_marker_write52ffd0(&in,&out)==1&&out.event_count==0);
+ CHECK(gpm2_handfont_screen424860(&in,&out)==1&&out.event_count==4&&out.events[0].helper==0x403340&&out.events[3].helper==0x44ead0);
+ memset(t,0,sizeof(t));o=0xb7c+2*0x2a;*(int16_t *)(t+o)=7;in.arg[0]=1;in.arg[1]=2;CHECK(gpm2_pit_sign_negative4d8530(&in,&out)==1&&*(int16_t *)(t+o)==-7&&out.events[0].helper==0x4de6b0);
+ memset(t,0,sizeof(t));in.value_6dc7e0=1;in.value_6e8eec=100;in.value_6be744=200;*(uint32_t *)(t+0xe78)=444;CHECK(gpm2_money_draw410350(&in,&out)==1&&out.event_count==3&&out.events[2].helper==0x4a61e0&&out.events[2].args[1]==444);
+ in.arg[0]=0x006400c8;CHECK(gpm2_split_windows535250(&in,&out)==0&&out.event_count==2&&out.events[0].args[3]==200&&out.events[0].args[4]==50&&out.events[1].args[2]==50);
+ memset(t,0,sizeof(t));*(uint32_t *)(t+0x18)=1;CHECK(gpm2_optional_format_callback53c080(&in,&out)==1&&out.event_count==2&&out.events[1].helper==0xffff0002u);*(uint32_t *)(t+0x18)=0;CHECK(gpm2_optional_format_callback53c080(&in,&out)==1&&out.event_count==0);
+ CHECK(gpm2_practice_screen52f3b0(&in,&out)==1&&out.event_count==5&&out.events[0].helper==0x427b70&&out.events[4].helper==0x4875a0);
+ in.arg[0]=9;in.arg[1]=3;in.arg[2]=4;in.arg[3]=0x55;in.value_6e8eec=100;in.value_6be744=200;in.value_6dd4f8=0xb;CHECK(gpm2_colored_text_wrapper427c40(&in,&out)==1&&out.final_values[0]==0x55&&out.final_values[1]==0xb&&out.events[0].args[1]==103&&out.events[0].args[2]==204);
+}
+
+static void test_wave353_scan_branch_helpers(void){
+ static uint8_t t[0x50000],t2[0x10000];gpm2_wave353_in_t in;gpm2_wave343_out_t out;uint32_t o;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);
+ in.value_715088=2;in.helper_result[0]=0;in.helper_result[1]=1;CHECK(gpm2_hit_scan4074b0(&in,&out)==1&&out.events[1].helper==0x403630);in.value_715088=1;CHECK(gpm2_hit_scan4074b0(&in,&out)==9999);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.arg[0]=1;in.byte_6e8ef0=11;t[0x40]=1;CHECK(gpm2_flag_test450060(&in,&out)==1);in.byte_6e8ef0=0;t2[0x40]=1;CHECK(gpm2_flag_test450060(&in,&out)==1);t2[0x40]=0;CHECK(gpm2_flag_test450060(&in,&out)==0);in.arg[0]=-1;CHECK(gpm2_flag_test450060(&in,&out)==1);
+ in.arg[0]=1;in.byte_6e8ef0=11;t[0x40]=2;CHECK(gpm2_flag_test4500e0(&in,&out)==1);t[0x40]=0;in.byte_6e8ef0=0;t2[0x40]=2;CHECK(gpm2_flag_test4500e0(&in,&out)==1);in.arg[0]=-1;CHECK(gpm2_flag_test4500e0(&in,&out)==1);
+ memset(t,0,sizeof(t));in.helper_result[0]=7;in.helper_result[1]=0;CHECK(gpm2_inactive_team_scan444910(&in,&out)==1&&out.event_count==3&&out.events[1].helper==0x5032e0&&out.events[1].args[1]==7);
+ memset(t,0,sizeof(t));o=0x1b0;*(int16_t *)(t+o+0x1a)=0;t[o+0x28]=1;in.arg[0]=1;in.helper_result[0]=1;CHECK(gpm2_track_eligibility4d14f0(&in,&out)==1);*(int16_t *)(t+o+0x1a)=-1;CHECK(gpm2_track_eligibility4d14f0(&in,&out)==0);in.helper_result[0]=0;CHECK(gpm2_track_eligibility4d14f0(&in,&out)==0);
+ memset(t,0,sizeof(t));o=0x40;*(uint32_t *)(t+o)=5;*(uint32_t *)(t+o+4)=6;in.arg[0]=1;in.arg[1]=0;in.arg[2]=1;CHECK(gpm2_button_panel_draw44f3c0(&in,&out)==1&&out.event_count==2&&out.events[0].args[0]==1&&out.events[0].args[1]==5);in.arg[1]=0x40;CHECK(gpm2_button_panel_draw44f3c0(&in,&out)==1&&out.events[0].args[0]==0);in.arg[0]=0;CHECK(gpm2_button_panel_draw44f3c0(&in,&out)==1&&out.event_count==0);
+ memset(t,0,sizeof(t));in.value_690a04=1;in.arg[1]=0x72;*(uint32_t *)(t+0x40)=100;*(uint32_t *)(t+0xc0)=201;CHECK(gpm2_skip_button_scan4088f0(&in,&out)==1&&out.events[0].helper==0x451200&&out.events[0].args[0]==1);
+ memset(t,0,sizeof(t));in.value_71760c=3;t[0x38]=1;in.helper_result[1]=1;CHECK(gpm2_visible_button_scan44fce0(&in,&out)==1);in.helper_result[1]=0;CHECK(gpm2_visible_button_scan44fce0(&in,&out)==9999);
+ in.helper_result[0]=5;in.arg[0]=0;in.value_54dfc8=9;in.value_54dfac=0;CHECK(gpm2_range_select524f00(&in,&out)==1&&out.final_values[0]==5&&out.final_values[1]==9&&out.events[1].helper==0x524cf0);in.helper_result[0]=-1;CHECK(gpm2_range_select524f00(&in,&out)==1&&out.event_count==1);
+ in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.arg[3]=4;in.helper_result[0]=7;in.value_716250=1;CHECK(gpm2_color_text_draw407610(&in,&out)==1&&out.events[0].args[1]==2&&out.events[1].helper==0x403830&&out.events[1].args[1]==12);
+ in.value_697434=1;CHECK(gpm2_mode34_branch448770(&in,&out)==1&&out.event_count==3&&out.events[2].helper==0x482840);in.value_697434=3;CHECK(gpm2_mode34_branch448770(&in,&out)==1&&out.event_count==6&&out.events[5].helper==0x448530);
+ in.value_717610=1;CHECK(gpm2_race_mode_switch477dc0(&in,&out)==1&&out.final_values[0]==6&&out.events[0].helper==0x453c40);in.value_717610=4;CHECK(gpm2_race_mode_switch477dc0(&in,&out)==1&&out.events[0].helper==0x46a170&&out.final_values[1]==0);in.value_717610=5;CHECK(gpm2_race_mode_switch477dc0(&in,&out)==1&&out.events[0].helper==0x477e50);
+ in.value_69c900=1;in.value_71625a=3;CHECK(gpm2_screen_counter448590(&in,&out)==1&&out.final_values[0]==2&&out.event_count==1);in.value_69c900=2;in.value_6ba645=0;in.byte_6e8ef0=10;CHECK(gpm2_screen_counter448590(&in,&out)==1&&out.event_count==5&&out.events[4].args[0]==0);
+ in.value_717610=1;in.value_57b2ee=1;in.value_67d9d6=0;CHECK(gpm2_network_refresh52a7a0(&in,&out)==1&&out.events[0].helper==0x506c40&&out.events[1].helper==0x519760);in.value_67d9d6=1;in.value_57b2e6=1;CHECK(gpm2_network_refresh52a7a0(&in,&out)==1&&out.events[1].helper==0x52bcb0&&out.final_values[0]==0);
+ memset(t,0,sizeof(t));*(int16_t *)(t+2*0x1b0+3*0x90)=10;in.arg[0]=2;in.arg[1]=3;in.helper_result[0]=14;CHECK(gpm2_threshold_band4e2630(&in,&out)==1&&out.final_values[0]==1);in.helper_result[0]=6;CHECK(gpm2_threshold_band4e2630(&in,&out)==2);in.helper_result[0]=10;CHECK(gpm2_threshold_band4e2630(&in,&out)==0);
+ in.value_6f7380=8;in.value_715054=9;CHECK(gpm2_startup_chain401490(&in,&out)==1&&out.event_count==12&&out.events[6].helper==0x403510&&out.events[11].helper==0x408210);in.value_6f7380=0;in.value_715054=0;CHECK(gpm2_startup_chain401490(&in,&out)==1&&out.event_count==10);
+ in.value_57b2ee=0;CHECK(gpm2_network_mode8_send416e90(&in,&out)==1&&out.final_values[0]==8&&out.events[0].helper==0x416f20);in.value_57b2ee=1;in.value_69c994=7;CHECK(gpm2_network_mode8_send416e90(&in,&out)==1&&out.event_count==4&&out.events[3].helper==0x506b90);
+ in.value_713cf4=1;CHECK(gpm2_shutdown_chain402a10(&in,&out)==1&&out.events[5].helper==0x6f000001u&&out.final_values[0]==0&&out.events[out.event_count-1].helper==0x6f000004u);
+ in.helper_result[0]=1;in.value_71b944=0;in.value_57b2ee=1;CHECK(gpm2_startup_result_branch411ac0(&in,&out)==1&&out.events[2].helper==0x6f000005u);in.value_57b2ee=2;CHECK(gpm2_startup_result_branch411ac0(&in,&out)==1&&out.events[2].helper==0x50a830);in.helper_result[0]=0;CHECK(gpm2_startup_result_branch411ac0(&in,&out)==1&&out.final_values[0]==1);
+ in.helper_result[0]='a';in.helper_result[1]='f';CHECK(gpm2_hex_pair_parse53ca70(&in,&out)==0xaf);in.helper_result[0]='1';in.helper_result[1]='2';CHECK(gpm2_hex_pair_parse53ca70(&in,&out)==0x12);in.helper_result[1]='g';CHECK(gpm2_hex_pair_parse53ca70(&in,&out)==-1);
+ in.value_66d3ac=1;in.helper_result[0]=4;CHECK(gpm2_position_advance527fb0(&in,&out)==1&&out.final_values[0]==2&&out.events[2].helper==0x5274b0);in.value_66d3ac=4;in.helper_result[1]=0;in.byte_6e8ef0=10;CHECK(gpm2_position_advance527fb0(&in,&out)==1&&out.events[3].helper==0x520e50&&out.events[4].helper==0x5270a0);
+ in.arg[0]=4;CHECK(gpm2_message_class535870(&in,&out)==1);in.arg[0]=0xfc;CHECK(gpm2_message_class535870(&in,&out)==1);in.arg[0]=5;CHECK(gpm2_message_class535870(&in,&out)==0);
+ in.value_54df34=0;CHECK(gpm2_menu_mode_branch52bcb0(&in,&out)==1&&out.events[0].helper==0x480420);in.value_54df34=1;in.value_57b2ee=1;in.value_57b2e6=1;CHECK(gpm2_menu_mode_branch52bcb0(&in,&out)==1&&out.events[0].helper==0x523130&&out.events[1].helper==0x532960&&out.final_values[0]==0);
+ memset(t,0,sizeof(t));*(int16_t *)(t+2*0x1b0+3*0x90)=12;in.arg[0]=2;in.arg[1]=3;in.helper_result[0]=9;in.helper_result[1]=8;CHECK(gpm2_class_compare4e2aa0(&in,&out)==1);in.helper_result[1]=10;CHECK(gpm2_class_compare4e2aa0(&in,&out)==2);in.helper_result[1]=9;CHECK(gpm2_class_compare4e2aa0(&in,&out)==0);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));*(int16_t *)t2=3;*(int16_t *)t=7;*(int16_t *)(t+0x2a)=7;*(int16_t *)(t+0x54)=8;in.arg[0]=0;in.arg[1]=7;CHECK(gpm2_count_matching_pit4de500(&in,&out)==2);
+}
+
+static void test_wave352_small_state_helpers(void){
+ static uint8_t t[0x40000],t2[0x10000],so[256];gpm2_wave352_in_t in;gpm2_wave343_out_t out;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);in.string_out=so;
+ in.rand_result[0]=32767;in.arg[0]=10;CHECK(gpm2_bounded_random4035a0(&in,&out)==9);in.arg[0]=1;CHECK(gpm2_bounded_random4035a0(&in,&out)==0);
+ memset(so,0,sizeof(so));in.string="abc   ";CHECK(gpm2_trim_spaces477ad0(&in,&out)==1&&strcmp((char *)so,"abc")==0);
+ in.byte_6e8ef0=10;in.value_715090=3;CHECK(gpm2_clear_mode_selection450770(&in,&out)==1&&out.final_values[0]==9999&&out.events[0].helper==0x406830);in.byte_6e8ef0=11;in.value_717610=4;CHECK(gpm2_clear_mode_selection450770(&in,&out)==1&&out.final_values[1]==9999&&out.events[0].helper==0x44eb90);
+ in.arg[0]=9;in.value_57b2ee=0;CHECK(gpm2_network_mode_write52b4d0(&in,&out)==1&&out.final_values[0]==9&&out.events[0].helper==0x44ead0);in.value_57b2ee=1;in.value_57b2e6=1;CHECK(gpm2_network_mode_write52b4d0(&in,&out)==1&&out.events[0].helper==0x509e50&&out.events[1].helper==0x506c40);
+ in.arg[0]=-3;CHECK(gpm2_resource_select457e40(&in,&out)==0x26ae);in.arg[0]=0;CHECK(gpm2_resource_select457e40(&in,&out)==0x26ad);in.arg[0]=9;CHECK(gpm2_resource_select457e40(&in,&out)==0x26b0);
+ in.value_6dc7e0=7;in.arg[0]=0;CHECK(gpm2_mode_switch453970(&in,&out)==1&&out.final_values[0]==7&&out.events[0].helper==0x453c40);in.arg[0]=3;CHECK(gpm2_mode_switch453970(&in,&out)==1&&out.events[0].helper==0x46a170);in.arg[0]=6;CHECK(gpm2_mode_switch453970(&in,&out)==1&&out.events[0].helper==0x4618a0);
+ memset(t2,0,sizeof(t2));in.arg[1]=2;CHECK(gpm2_availability469520(&in,&out)==1);in.arg[1]=3;in.helper_result[0]=2;t2[0xae]=3;CHECK(gpm2_availability469520(&in,&out)==1);t2[0xae]=2;CHECK(gpm2_availability469520(&in,&out)==0);
+ memset(t,0,sizeof(t));in.arg[0]=3;t[13]=2;CHECK(gpm2_mode2_scan4aa140(&in,&out)==1&&out.events[0].helper==0x4aa1c0);memset(t,0,sizeof(t));CHECK(gpm2_mode2_scan4aa140(&in,&out)==1&&out.events[0].helper==0x50b100&&out.events[1].helper==0x526e60);
+ in.value_6be730=10;in.value_6be734=20;in.arg[0]=1;in.arg[1]=2;in.arg[2]=30;in.arg[3]=40;CHECK(gpm2_hit_encode403630(&in,&out)==1);in.value_6be730=0;CHECK((uint32_t)gpm2_hit_encode403630(&in,&out)==0);
+ in.value_6be730=10;in.value_6be734=20;in.arg[0]=1;in.arg[1]=2;CHECK(gpm2_hit_encode324036a0(&in,&out)==1);
+}
+
+static void test_wave351_controlled_state_chains(void){
+ static uint8_t t[0x40000],t2[0x10000];gpm2_wave351_in_t in;gpm2_wave343_out_t out;uint32_t o;memset(&in,0,sizeof(in));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);
+ in.arg[1]=1;in.helper_result[0]=0;CHECK(gpm2_conditional_callback4a2080(&in,&out)==1&&out.event_count==4&&out.events[2].helper==0x4a2100&&out.events[3].helper==0x4f55b0);in.helper_result[0]=1;CHECK(gpm2_conditional_callback4a2080(&in,&out)==1&&out.events[2].helper==0xffff0000);
+ in.arg[0]=8;in.arg[1]=9;in.arg[2]=15;in.helper_result[0]=1;in.helper_result[1]=77;CHECK(gpm2_mode15_guard46e8c0(&in,&out)==77&&out.events[1].helper==0x4ce400);in.arg[2]=2;CHECK(gpm2_mode15_guard46e8c0(&in,&out)==1&&out.event_count==1);in.helper_result[0]=0;CHECK(gpm2_mode15_guard46e8c0(&in,&out)==0);
+ in.value_717610=1;in.byte_6e8ef0=10;in.value_71508c=1;CHECK(gpm2_race_bit_refresh524e90(&in,&out)==1&&out.event_count==2&&out.events[0].helper==0x524f00);in.value_71508c=2;CHECK(gpm2_race_bit_refresh524e90(&in,&out)==1&&out.event_count==0);in.byte_6e8ef0=0;in.value_690a00=1;CHECK(gpm2_race_bit_refresh524e90(&in,&out)==1&&out.event_count==2);
+ memset(t,0,sizeof(t));in.value_6dc7e0=0;t[0xe78]=1;CHECK(gpm2_next_active_team40bbf0(&in,&out)==1&&out.final_values[0]==1&&out.events[0].helper==0x40d760);
+ in.value_57b2e6=0;in.value_715078=0xabc;CHECK(gpm2_track_mode_send4d6660(&in,&out)==1&&out.events[0].helper==0x4d66d0&&out.events[0].args[1]==0xabc);in.value_57b2e6=2;CHECK(gpm2_track_mode_send4d6660(&in,&out)==1&&out.events[0].helper==0x506c40&&out.events[0].args[0]==0xfc);
+ in.value_57b2ee=0;CHECK(gpm2_timer_branch4a3d80(&in,&out)==1&&out.events[0].helper==0x4a3e80);in.value_57b2ee=1;in.value_57b2e6=1;in.value_69c994=0;CHECK(gpm2_timer_branch4a3d80(&in,&out)==1&&out.event_count==2&&out.events[0].helper==0x509ed0&&out.events[1].args[0]==0xfc);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.helper_result[0]=2;CHECK(gpm2_availability_test42b140(&in,&out)==1);t[0x30]=1;t[0x32]=6;t2[0xae]=5;CHECK(gpm2_availability_test42b140(&in,&out)==1);t2[0xae]=7;CHECK(gpm2_availability_test42b140(&in,&out)==0&&out.events[1].helper==0x42aef0);
+ in.arg[1]=99;in.arg[0]=4;CHECK(gpm2_four_case_dispatch4415c0(&in,&out)==1&&out.events[0].helper==0x441650&&out.events[0].args[0]==99);in.arg[0]=7;CHECK(gpm2_four_case_dispatch4415c0(&in,&out)==1&&out.events[0].helper==0x441770);in.arg[0]=8;CHECK(gpm2_four_case_dispatch4415c0(&in,&out)==1&&out.event_count==0);
+ in.value_717610=1;in.value_57b2ee=0;CHECK(gpm2_race_screen_setup4a8080(&in,&out)==1&&out.event_count==7&&out.events[3].helper==0x411d80);in.value_57b2ee=1;CHECK(gpm2_race_screen_setup4a8080(&in,&out)==1&&out.event_count==8&&out.events[7].helper==0x538980);in.value_717610=0;CHECK(gpm2_race_screen_setup4a8080(&in,&out)==1&&out.event_count==0);
+ memset(t,0,sizeof(t));in.arg[0]=0;in.arg[1]=1;t[0xe78]=1;CHECK(gpm2_next_matching_team4ab510(&in,&out)==1);in.arg[1]=2;CHECK(gpm2_next_matching_team4ab510(&in,&out)==-1);in.arg[0]=0;in.arg[1]=1;t[12*0xe78]=1;CHECK(gpm2_prev_matching_team4ab590(&in,&out)==12);in.arg[1]=3;CHECK(gpm2_prev_matching_team4ab590(&in,&out)==-1);
+ in.value_66dc37=1;in.value_57b2ee=0;CHECK(gpm2_startup_branch411700(&in,&out)==1&&out.event_count==2&&out.events[1].helper==0x4117b0);in.value_57b2ee=1;CHECK(gpm2_startup_branch411700(&in,&out)==1&&out.events[1].helper==0x509e50&&out.events[3].helper==0x4119f0);in.value_57b2ee=0;CHECK(gpm2_startup_branch411a40(&in,&out)==1&&out.events[1].helper==0x411ac0);in.value_57b2ee=1;CHECK(gpm2_startup_branch411a40(&in,&out)==1&&out.events[3].helper==0x4119f0);
+ in.value_71755c=1;CHECK(gpm2_timer_or_mode_callback4506e0(&in,&out)==1&&out.events[0].helper==0x450770);in.value_71755c=0;in.byte_6e8ef0=10;in.helper_result[0]=5;in.value_715090=5;CHECK(gpm2_timer_or_mode_callback4506e0(&in,&out)==1&&out.events[1].helper==0xffff0000);in.byte_6e8ef0=11;in.value_717610=5;CHECK(gpm2_timer_or_mode_callback4506e0(&in,&out)==1&&out.events[1].helper==0xffff0001);in.value_717610=6;CHECK(gpm2_timer_or_mode_callback4506e0(&in,&out)==1&&out.event_count==1);
+ memset(t,0,sizeof(t));in.value_6dc7e0=7;in.value_717610=1;*(uint32_t *)(t+0x40)=0x20;CHECK(gpm2_mode_table_dispatch4860d0(&in,&out)==1&&out.final_values[0]==7&&out.events[1].helper==0x453c40);*(uint32_t *)(t+0x40)=0x21;CHECK(gpm2_mode_table_dispatch4860d0(&in,&out)==1&&out.events[1].helper==0x457140);*(uint32_t *)(t+0x40)=0x22;CHECK(gpm2_mode_table_dispatch4860d0(&in,&out)==1&&out.events[1].helper==0x458c60);
+ memset(t,0,sizeof(t));*(uint32_t *)(t+0x4c)=11;*(uint32_t *)(t+0x3000+0x4c)=22;*(uint32_t *)(t+0x6000+0x4c)=33;*(uint32_t *)(t+0x9000+0x4e)=44;in.arg[1]=1;in.arg[0]=4;CHECK(gpm2_switch_table_lookup41ddc0(&in,&out)==11);in.arg[0]=5;CHECK(gpm2_switch_table_lookup41ddc0(&in,&out)==22);in.arg[0]=6;CHECK(gpm2_switch_table_lookup41ddc0(&in,&out)==33);in.arg[0]=7;CHECK(gpm2_switch_table_lookup41ddc0(&in,&out)==44);
+ in.arg[0]=100;in.arg[2]=5;in.value_6e5718=20;CHECK(gpm2_vertical_copy_loop405150(&in,&out)==1&&out.event_count==5&&out.final_values[0]==164&&out.final_values[1]==36&&out.events[0].helper==0x408fa0);
+ in.helper_result[0]=0x777;CHECK(gpm2_thirteen_button_init447210(&in,&out)==1&&out.event_count==15&&out.final_values[0]==0x777&&out.events[13].args[0]==12&&out.events[14].helper==0x447270);
+ in.arg[0]=5;in.arg[1]=0;CHECK(gpm2_conditional_button_state44f460(&in,&out)==1&&out.events[0].args[1]==4);in.arg[1]=1;CHECK(gpm2_conditional_button_state44f460(&in,&out)==1&&out.events[0].args[1]==0);in.arg[0]=0;CHECK(gpm2_conditional_button_state44f460(&in,&out)==1&&out.event_count==0);
+ CHECK(gpm2_mode99_button_loop446620(&in,&out)==1&&out.event_count==16&&out.events[2].helper==0x44ad40&&out.events[3].helper==0x446680&&out.events[15].args[0]==12);
+ in.value_57b2ee=1;in.value_57b2e6=0;in.value_717610=1;CHECK(gpm2_network_mode_refresh4a5140(&in,&out)==1&&out.event_count==2&&out.events[0].helper==0x506c40&&out.events[1].helper==0x4a5360);in.value_57b2e6=1;CHECK(gpm2_network_mode_refresh4a5140(&in,&out)==1&&out.event_count==1);
+ memset(t,0,sizeof(t));in.arg[0]=1;in.helper_result[0]=0;CHECK(gpm2_track_width_write4d1570(&in,&out)==1&&*(uint16_t *)(t+0xe7a)==0);in.helper_result[0]=1;CHECK(gpm2_track_width_write4d1570(&in,&out)==1&&*(uint16_t *)(t+0xe7a)==200);
+ CHECK(gpm2_sixteen_item_loop452ae0(&in,&out)==1&&out.event_count==19&&out.events[2].helper==0x406de0&&out.events[3].helper==0x452f10&&out.events[18].args[0]==15);
+ memset(t,0,sizeof(t));o=0x40;*(uint32_t *)(t+o)=1;*(uint32_t *)(t+o+4)=2;*(uint32_t *)(t+o+8)=3;*(uint32_t *)(t+o+0xc)=4;*(uint32_t *)(t+o+0x20)=5;*(uint32_t *)(t+o+0x1c)=8;in.arg[0]=1;in.arg[1]=6;in.arg[2]=7;in.arg[3]=2;CHECK(gpm2_table_forward_init46f290(&in,&out)==1&&out.events[0].helper==0x46f8b0&&out.final_values[0]==1&&out.final_values[3]==4&&out.final_values[4]==5&&out.final_values[5]==6&&out.final_values[6]==7&&out.final_values[7]==10&&out.final_values[8]==1);
+ in.value_69c99c=2;in.arg[0]=0;CHECK(gpm2_heading_redraw447270(&in,&out)==1&&out.event_count==3&&out.events[1].args[0]==0x3b36);in.arg[0]=1;CHECK(gpm2_heading_redraw447270(&in,&out)==1&&out.event_count==4&&out.events[3].helper==0x44d6a0);
+}
+
+static void test_wave350_mixed_state_chains(void){
+ static uint8_t t[0x40000],t2[0x10000];gpm2_wave350_in_t in;gpm2_wave343_out_t out;uint32_t o;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);
+ memset(t,0,sizeof(t));*(uint32_t *)(t+0x40)=7;in.arg[0]=1;in.arg[1]=0;CHECK(gpm2_button_enable44fe90(&in,&out)==1&&*(uint32_t *)(t+0x40)==4&&out.events[0].helper==0x44eb90&&out.events[0].args[1]==4);in.arg[1]=1;CHECK(gpm2_button_enable44fe90(&in,&out)==1&&out.events[0].args[1]==0);
+ in.arg[0]=1;in.helper_result[0]=0;CHECK(gpm2_track_length_write4d15d0(&in,&out)==1&&*(uint16_t *)(t+0xe78)==0);in.helper_result[0]=2;CHECK(gpm2_track_length_write4d15d0(&in,&out)==1&&*(uint16_t *)(t+0xe78)==0x15e);
+ in.value_6dc7e0=3;in.helper_result[0]=1;in.arg[0]=8;in.arg[1]=2;CHECK(gpm2_sync_marks46ef50(&in,&out)==1&&out.event_count==5&&out.events[4].helper==0x46ef20&&out.events[4].args[0]==3);in.helper_result[0]=2;CHECK(gpm2_sync_marks46ef50(&in,&out)==1&&out.event_count==1);
+ in.value_6dc7e0=4;in.arg[1]=3;in.helper_result[0]=10;in.helper_result[1]=20;in.helper_result[2]=30;CHECK(gpm2_sum_fixed_cost4d0030(&in,&out)==60&&out.event_count==3&&out.events[0].args[1]==10);CHECK(gpm2_sum_indexed_cost4cffd0(&in,&out)==60&&out.events[2].args[1]==2);
+ in.rand_result[0]=in.rand_result[1]=in.rand_result[2]=32767;CHECK(gpm2_random_grid_init4e5700(&in,&out)==1&&out.final_values[0]==10&&out.final_values[1]==10&&out.final_values[2]==10&&out.events[0].helper==0x4e5330);
+ memset(t,0,sizeof(t));in.arg[0]=1;in.arg[1]=2;in.arg[2]=9;o=0xb7c+2*0x2a;*(int16_t *)(t+o)=4;*(int32_t *)(t+o+2)=0;CHECK(gpm2_pit_button_select4d8130(&in,&out)==1&&out.events[0].helper==0x450270);*(int32_t *)(t+o+2)=1;CHECK(gpm2_pit_button_select4d8130(&in,&out)==1&&out.events[0].helper==0x450010);
+ in.arg[0]=1;in.arg[1]=2;in.helper_result[0]=0;CHECK(gpm2_table_or_minus42ae80(&in,&out)==-1);in.helper_result[0]=1;o=(2+4)*0x34+0xe78;t[o]=77;CHECK(gpm2_table_or_minus42ae80(&in,&out)==77);
+ in.value_69c998=0;CHECK(gpm2_password_flash4d3950(&in,&out)==1&&out.final_values[0]==1&&out.events[0].helper==0x40d810&&out.events[0].args[3]==0xe0);in.value_69c998=1;CHECK(gpm2_password_flash4d3950(&in,&out)==1&&out.final_values[0]==0&&out.events[0].args[3]==10);
+ in.helper_result[0]=0;CHECK(gpm2_table_dword42b270(&in,&out)==0);in.helper_result[0]=1;in.helper_result[1]=0x20;*(uint32_t *)(t+0x22)=0x12345678;CHECK(gpm2_table_dword42b270(&in,&out)==0x12345678&&out.events[1].helper==0x42aef0);
+ in.value_69c998=0;CHECK(gpm2_password_flash_alt4d39c0(&in,&out)==1&&out.final_values[0]==1&&out.events[0].args[4]==0xf&&out.events[1].helper==0x44d6a0);in.value_69c998=1;CHECK(gpm2_password_flash_alt4d39c0(&in,&out)==1&&out.events[0].args[4]==0xb);
+ in.value_717610=1;in.value_645d02=0;CHECK(gpm2_race_mode_branch4ec130(&in,&out)==1&&out.events[0].helper==0x4e8400);in.value_645d02=10;CHECK(gpm2_race_mode_branch4ec130(&in,&out)==1&&out.events[0].helper==0x4c3df0);in.value_645d02=2;CHECK(gpm2_race_mode_branch4ec130(&in,&out)==1&&out.events[0].helper==0x480000);in.value_717610=0;CHECK(gpm2_race_mode_branch4ec130(&in,&out)==1&&out.event_count==0);
+ in.arg[0]=0;CHECK(gpm2_race_menu_select4707e0(&in,&out)==1&&out.events[0].helper==0x473290);in.arg[0]=1;CHECK(gpm2_race_menu_select4707e0(&in,&out)==1&&out.final_values[0]==0&&out.events[0].helper==0x470860);in.arg[0]=2;CHECK(gpm2_race_menu_select4707e0(&in,&out)==1&&out.final_values[1]==1&&out.events[0].helper==0x472180);
+ memset(t,0,0x3000);in.value_57b2e6=1;in.byte_6adb1e=10;CHECK(gpm2_track_mode_init4d2150(&in,&out)==1&&out.final_values[0]==1&&out.final_values[1]==0x19&&out.events[0].helper==0x4ce7e0);in.byte_6adb1e=0;CHECK(gpm2_track_mode_init4d2150(&in,&out)==1&&out.final_values[1]==0x18);*(int32_t *)(t+0xe78)=1;CHECK(gpm2_track_mode_init4d2150(&in,&out)==1&&out.final_values[1]==0x39);
+ in.arg[0]=2;in.value_66e508=1;in.value_6e8ed0=0x444;CHECK(gpm2_race_display_mode480000(&in,&out)==1&&out.final_values[0]==9&&out.final_values[1]==0x444&&out.final_values[2]==2&&out.event_count==3);in.arg[0]=4;CHECK(gpm2_race_display_mode480000(&in,&out)==1&&out.final_values[0]==0);
+ in.value_6be730=1;in.value_6be734=2;in.value_6803a8=3;in.value_6803ac=4;in.arg[0]=9;CHECK(gpm2_position_swap470770(&in,&out)==1&&out.final_values[0]==3&&out.final_values[1]==4&&out.final_values[2]==1&&out.final_values[3]==2&&out.events[0].helper==0x46f490);
+ memset(t,0,0x200);memset(t2,0,0x200);*(uint32_t *)(t+0x40)=11;*(uint32_t *)(t2+0x40)=22;in.value_715090=1;in.byte_6e8ef0=10;CHECK(gpm2_menu_value_refresh4193c0(&in,&out)==1&&out.final_values[0]==11&&out.event_count==3);in.byte_6e8ef0=0;in.value_717610=1;CHECK(gpm2_menu_value_refresh4193c0(&in,&out)==1&&out.final_values[0]==22);
+ in.value_645d02=10;CHECK(gpm2_race_exit_branch424d10(&in,&out)==1&&out.events[0].helper==0x406e20&&out.events[1].helper==0x4c3df0);in.value_645d02=0;in.value_6b7420=8;CHECK(gpm2_race_exit_branch424d10(&in,&out)==1&&out.events[1].helper==0x413200);in.value_6b7420=0;CHECK(gpm2_race_exit_branch424d10(&in,&out)==1&&out.events[1].helper==0x41b090);
+ in.value_6dc7e0=5;in.value_6e8b04=5;CHECK(gpm2_owner_buttons416e20(&in,&out)==1&&out.events[0].helper==0x450270&&out.event_count==3);in.value_6e8b04=4;CHECK(gpm2_owner_buttons416e20(&in,&out)==1&&out.events[0].helper==0x450160);
+ in.value_57b2ee=0;CHECK(gpm2_multiplayer_prompt4793d0(&in,&out)==1&&out.events[0].helper==0x479430);in.value_57b2ee=1;CHECK(gpm2_multiplayer_prompt4793d0(&in,&out)==1&&out.events[0].helper==0x509ed0&&out.events[1].helper==0x506b90);
+ in.value_57b2ee=0;in.value_6dc7e0=7;in.value_6e8ed0=0x333;CHECK(gpm2_personnel_resources413200(&in,&out)==1&&out.final_values[0]==7&&out.final_values[1]==0&&out.final_values[2]==0x333&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x715cd0&&out.events[1].args[0]==0x715ce0&&out.events[2].helper==0x413280);
+ CHECK(gpm2_mtcstrip_loop444ce0(&in,&out)==1&&out.event_count==16&&out.events[0].helper==0x40bd30&&out.events[3].helper==0x4452f0&&out.events[13].args[0]==10&&out.events[15].helper==0x4039a0&&out.final_values[0]==10);
+ memset(t,0,sizeof(t));o=2*0x555au;*(uint32_t *)(t+o)=1;*(uint32_t *)(t+o+4)=1;CHECK(gpm2_first_active_screen4f5050(&in,&out)==1&&out.events[0].helper==0x4f50e0&&out.events[0].args[0]==2);memset(t,0,sizeof(t));CHECK(gpm2_first_active_screen4f5050(&in,&out)==1&&out.events[0].args[0]==7);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.arg[0]=1;memcpy(t+0x46,"b2",3);memcpy(t2,"b0",3);memcpy(t2+10,"b1",3);memcpy(t2+20,"b2",3);CHECK(gpm2_team_name_index535fb0(&in,&out)==2);memcpy(t+0x46,"zz",3);CHECK(gpm2_team_name_index535fb0(&in,&out)==0);
+ in.helper_result[0]=9999;in.helper_result[1]=5;in.value_715074=4;CHECK(gpm2_front_screen_refresh40ad20(&in,&out)==1&&out.event_count==6&&out.events[0].helper==0x40ac00&&out.events[1].args[0]==9999&&out.events[5].helper==0x409cf0);in.helper_result[0]=1;CHECK(gpm2_front_screen_refresh40ad20(&in,&out)==1&&out.event_count==2);
+}
+
+static void test_wave349_ui_branches(void){
+ gpm2_wave348_in_t in;gpm2_wave343_out_t out;memset(&in,0,sizeof(in));in.state1=10;
+ CHECK(gpm2_mtcstrip_mode10_429f90(&in,&out)==1&&out.event_count==3&&out.events[0].helper==0x411d80&&out.events[0].args[0]==0x715f44&&out.events[2].helper==0x403d00&&out.events[2].args[1]==300&&out.final_values[0]==10);in.state1=9;CHECK(gpm2_mtcstrip_mode10_429f90(&in,&out)==1&&out.event_count==0);
+ CHECK(gpm2_track_dialog_setup4d6290(&in,&out)==1&&out.event_count==5&&out.events[2].helper==0x44e0e0&&out.events[2].args[0]==0x4d62f0&&out.events[4].helper==0x720880&&out.events[4].args[2]==500&&out.final_values[0]==0x4d6e60);
+ in.state1=0x6000;CHECK(gpm2_pit_resources4618a0(&in,&out)==1&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x717a50&&out.events[0].args[1]==0x6000&&out.events[0].args[2]==0x7bc0&&out.events[1].args[0]==0x717a60&&out.events[1].args[1]==0x6f7344&&out.events[2].helper==0x461900&&out.final_values[0]==0&&out.final_values[1]==9);
+ in.state1=0x1000;in.state2=0x2000;in.count=4;CHECK(gpm2_button_row_loop42a450(&in,&out)==1&&out.event_count==4&&out.events[0].helper==0x44af20&&out.events[0].args[0]==0x1014&&out.events[0].args[2]==0x1fd8&&out.events[2].helper==0x42a4c0&&out.events[2].args[0]==3&&out.events[3].helper==0x42a680);
+ in.state1=0;CHECK(gpm2_sponsor_branch47b000(&in,&out)==1&&out.event_count==1&&out.events[0].args[0]==0);in.state1=1;CHECK(gpm2_sponsor_branch47b000(&in,&out)==1&&out.event_count==2&&out.events[1].helper==0x47bb50);
+ in.state1=0;CHECK(gpm2_sponsor_branch47c640(&in,&out)==1&&out.event_count==1);in.state1=1;CHECK(gpm2_sponsor_branch47c640(&in,&out)==1&&out.events[1].helper==0x47a9f0);
+ in.state1=0;CHECK(gpm2_sound_branch428180(&in,&out)==1&&out.events[0].helper==0x406e20&&out.events[1].helper==0x41d550&&out.events[1].args[0]==1);in.state1=1;CHECK(gpm2_sound_branch428180(&in,&out)==1&&out.events[1].args[0]==0);
+ in.state1=0;CHECK(gpm2_sound_menu_branch4289f0(&in,&out)==1&&out.event_count==2&&out.events[1].helper==0x429910);in.state1=1;CHECK(gpm2_sound_menu_branch4289f0(&in,&out)==1&&out.event_count==1&&out.events[0].args[0]==0);in.state1=2;CHECK(gpm2_sound_menu_branch4289f0(&in,&out)==1&&out.event_count==0);
+ in.state1=0x4544d0;CHECK(gpm2_callback_branch46ec20(&in,&out)==1&&out.event_count==2&&out.events[0].helper==0x453b20&&out.events[1].helper==0x44ea90);in.state1=0x457870;CHECK(gpm2_callback_branch46ec20(&in,&out)==1&&out.events[0].helper==0x453a20);in.state1=0;CHECK(gpm2_callback_branch46ec20(&in,&out)==1&&out.event_count==1);
+ in.state1=0x111;in.state2=0x222;in.arg[0]=1;CHECK(gpm2_icon_draw46af70(&in,&out)==1&&out.event_count==3&&out.events[0].helper==0x49d850&&out.events[1].helper==0x4091c0&&out.events[1].args[2]==0x111&&out.events[1].args[5]==0x9282&&out.events[2].helper==0x44d6a0);in.arg[0]=0;CHECK(gpm2_icon_draw46af70(&in,&out)==1&&out.event_count==1);
+}
+
+static void test_wave348_loops_and_chains(void){
+ static uint8_t t[0x4000];gpm2_wave348_in_t in;gpm2_wave343_out_t out;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table_capacity=sizeof(t);
+ in.state1=1;CHECK(gpm2_race_mode_select467da0(&in,&out)==1&&out.events[0].args[0]==4);in.state1=0;CHECK(gpm2_race_mode_select467da0(&in,&out)==1&&out.events[0].args[0]==3);
+ CHECK(gpm2_mainmenu_reset449e00(&in,&out)==1&&out.event_count==4&&out.events[0].helper==0x40fba0&&out.events[1].helper==0x4126e0&&out.events[2].helper==0x44d6a0&&out.events[3].helper==0x449e50&&out.final_values[0]==0&&out.final_values[1]==0);
+ in.arg[0]=0;CHECK(gpm2_track_edit_select4d6120(&in,&out)==1&&out.events[0].helper==0x4ce500);in.arg[0]=1;in.state2=1;CHECK(gpm2_track_edit_select4d6120(&in,&out)==1&&*(uint32_t *)(t+0xe78)==0);
+ CHECK(gpm2_mode99_slot_loop43fe10(&in,&out)==1&&out.event_count==26&&out.events[0].helper==0x40bd30&&out.events[1].helper==0x411340&&out.events[25].args[0]==0x17);
+ in.count=3;CHECK(gpm2_track_redraw_loop4d62f0(&in,&out)==1&&out.event_count==5&&out.events[0].helper==0x412760&&out.events[3].helper==0x4d64d0&&out.events[4].helper==0x4d6340);
+ in.state1=7;in.state2=1;CHECK(gpm2_track_timer_cleanup4d6600(&in,&out)==1&&out.events[0].helper==0x720884&&out.events[1].helper==0x40b0a0&&out.final_values[0]==0);
+ in.flag=8;in.limit=3;CHECK(gpm2_conditional_car_loop48a030(&in,&out)==1&&out.event_count==3&&out.events[2].args[0]==2);in.flag=0;CHECK(gpm2_conditional_car_loop48a030(&in,&out)==1&&out.event_count==0);
+ memset(t,0,sizeof(t));*(int32_t *)(t+0x40)=9;in.count=3;in.arg[0]=9;in.arg[1]=5;CHECK(gpm2_matching_buttons44ffb0(&in,&out)==1&&out.event_count==1&&out.events[0].helper==0x450270&&out.events[0].args[0]==1&&out.events[0].args[1]==5);
+ in.helper_result[0]=1;in.helper_result[1]=1;in.helper_result[2]=1;CHECK(gpm2_three_zero_scan464e40(&in,&out)==1&&out.event_count==3);in.helper_result[1]=0;CHECK(gpm2_three_zero_scan464e40(&in,&out)==0&&out.event_count==2);
+ CHECK(gpm2_nested_pair_loop430b50(&in,&out)==1&&out.event_count==39&&out.events[0].helper==0x430bb0&&out.events[38].args[0]==12&&out.events[38].args[1]==2);
+}
+
+static void test_wave347_pure_state_helpers(void){
+ static uint8_t t[0x40000],t2[0x10000],dst[0x50000];gpm2_wave347_in_t in;gpm2_wave343_out_t out;int32_t i;uint32_t base;
+ memset(&in,0,sizeof(in));memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));memset(dst,0,sizeof(dst));in.table=t;in.table2=t2;in.dest=dst;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);in.dest_capacity=sizeof(dst);in.string="c:" "\\" "dir" "\\" "file.txt";
+ in.arg[0]=1996;in.arg[1]=3;in.arg[2]=1;CHECK(gpm2_date_serial53d610(&in,&out)==2450144);in.arg[1]=1;CHECK(gpm2_date_serial53d610(&in,&out)==2450084);
+ CHECK(gpm2_path_basename53c460(&in,&out)==7);in.string="c:file";CHECK(gpm2_path_basename53c460(&in,&out)==2);in.string="plain";CHECK(gpm2_path_basename53c460(&in,&out)==0);
+ in.arg[0]=0;CHECK(gpm2_table_entry_address408860(&in,&out)==0x6b1620);in.arg[0]=-1;CHECK(gpm2_table_entry_address408860(&in,&out)==0x6b3940);
+ memset(t,0,sizeof(t));memset(dst,0,sizeof(dst));t[0x6a]=1;t[0]=2;t[0xae+0x6a]=1;t[0xae]=13;t[2*0xae+0x6a]=1;t[2*0xae]=3;CHECK(gpm2_collect_active41a8f0(&in,&out)==2&&dst[0]==0&&dst[1]==2);
+ in.rand_result=0;in.byte_680396=0;CHECK(gpm2_random_lock464470(&in,&out)==0&&out.final_values[0]==1);in.rand_result=30000;in.byte_680396=0;CHECK(gpm2_random_lock464470(&in,&out)==1);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.arg[0]=1;in.arg[1]=2;in.mask_69cefc=3;t[0xe78]=1;t[0xe78+1]=1;t[0xe78+2]=1;CHECK(gpm2_available_bits4c9870(&in,&out)==1&&*(uint16_t *)(t2+0x1b0+2*0x90)==4);
+ memset(t,0xaa,0x100);CHECK(gpm2_race_words_reset52bc30(&in,&out)==1);for(i=0;i<3;i++)CHECK(*(uint16_t *)(t+i*2)==0xffff);CHECK(*(uint16_t *)(t+0xa+0x27*2)==0xffff&&*(uint16_t *)(t+6)==0&&*(uint16_t *)(t+8)==0&&*(uint16_t *)(t+0x5c)==0);
+ memset(dst,0,0x5000);memset(t,0,sizeof(t));dst[2*0x280+3]=4;dst[2*0x280+4]=5;t[9+4]=44;t[9+5]=45;in.arg[0]=3;in.arg[1]=2;in.arg[2]=2;in.arg[3]=1;in.arg[4]=9;CHECK(gpm2_lookup_rect409ba0(&in,&out)==1&&dst[2*0x280+3]==44&&dst[2*0x280+4]==45);
+ memset(t,0,sizeof(t));CHECK(gpm2_distance_defaults430c60(&in,&out)==1&&*(uint16_t *)t==1500&&*(uint16_t *)(t+0x20)==1000&&*(uint16_t *)(t+0xc0)==1400&&*(uint16_t *)(t+0x160)==1300&&*(uint16_t *)(t+0x100)==1100);
+ in.mode_716250=0;CHECK(gpm2_editor_mode_costs43d790(&in,&out)==1&&out.final_values[0]==0x24&&out.final_values[1]==0x24);in.mode_716250=1;CHECK(gpm2_editor_mode_costs43d790(&in,&out)==1&&out.final_values[0]==0x7b&&out.final_values[1]==0xa3);in.mode_716250=2;CHECK(gpm2_editor_mode_costs43d790(&in,&out)==1&&out.final_values[0]==0x7c&&out.final_values[1]==0xa5);
+ memset(t,0,sizeof(t));in.base_638ba8=0x100;in.arg[0]=1;base=0x100+0x606+6;*(int16_t *)(t+base)=0x84;CHECK(gpm2_car_status_boolean4aba40(&in,&out)==1);*(int16_t *)(t+base)=0x1234;CHECK(gpm2_car_status_boolean4aba40(&in,&out)==0x1200);
+ memset(t,0,sizeof(t));in.arg[0]=2;base=2*0x4c;*(int8_t *)(t+base)=2;*(int16_t *)(t+base+0xc)=1;*(int16_t *)(t+base+0xe)=2;CHECK(gpm2_weighted_staff_score4c1580(&in,&out)==100+20+80);
+ memset(t,0,sizeof(t));in.arg[0]=1;base=0xae;t[base]=13;t[base+8]=8;CHECK(gpm2_table_predicate429720(&in,&out)==1);t[base+8]=9;CHECK(gpm2_table_predicate429720(&in,&out)==0);t[base]=14;CHECK(gpm2_table_predicate429720(&in,&out)==1);
+ memset(t,0,sizeof(t));in.arg[0]=1;in.arg[1]=2;base=0x1b0+2*0x90;CHECK(gpm2_all_zero_scan464eb0(&in,&out)==1);*(int16_t *)(t+base+10*2)=3;CHECK(gpm2_all_zero_scan464eb0(&in,&out)==0);
+ memset(t,0,sizeof(t));in.arg[0]=1;in.arg[1]=2;base=0x1b0+2*0x90;t[base]=4;*(int16_t *)(t+base+0x28)=6;in.arg[2]=4*0x19+0x29e;CHECK(gpm2_cost_threshold49d1f0(&in,&out)==1);in.arg[2]++;CHECK(gpm2_cost_threshold49d1f0(&in,&out)==0);
+ in.arg[0]=30;CHECK(gpm2_range_class4d1da0(&in,&out)==2);in.arg[0]=31;CHECK(gpm2_range_class4d1da0(&in,&out)==1);in.arg[0]=61;CHECK(gpm2_range_class4d1da0(&in,&out)==0);
+ in.arg[0]=0;CHECK(gpm2_bit8_toggle40e580(&in,&out)==1&&out.final_values[0]==8&&out.final_values[1]==0);in.arg[0]=8;CHECK(gpm2_bit8_toggle40e580(&in,&out)==1&&out.final_values[0]==0);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));memset(dst,0,0x3000);in.byte_6adb1e=2;in.arg[0]=1;in.arg[1]=2;base=0x1b0+2*0x90;*(int16_t *)(t+base)=-1;dst[0xe78]=3;*(int32_t *)(t2+3*0x20)=77;CHECK(gpm2_finance_cost4cff40(&in,&out)==270077);in.arg[1]=3;CHECK(gpm2_finance_cost4cff40(&in,&out)==270000);
+}
+
+static void test_wave346_chains_and_state(void){
+ static uint8_t t[0x10000];gpm2_wave346_in_t in;gpm2_wave343_out_t out;int32_t i;
+ memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table_capacity=sizeof(t);in.mode_717610=1;in.state_715090=0;in.byte_6e8ef0=10;in.callback_6be6f0=0x44a4c0;in.value_697444=0x777;in.value_6dc7e0=1;
+ CHECK(gpm2_conditional_refresh444db0(&in,&out)==1&&out.event_count==1&&out.events[0].helper==0x444fd0);in.mode_717610=0;CHECK(gpm2_conditional_refresh444db0(&in,&out)==1&&out.event_count==0);in.mode_717610=1;
+ CHECK(gpm2_mode13_chain47e7d0(&in,&out)==1&&out.event_count==3&&out.events[0].helper==0x47e770&&out.events[1].helper==0x40bd30&&out.events[1].args[0]==0xd&&out.events[2].helper==0x47e8e0);
+ CHECK(gpm2_shutdown_chain4a8f00(&in,&out)==1&&out.events[0].helper==0x4f50e0&&out.events[1].helper==0x4ab0e0&&out.final_values[0]==1);
+ in.arg[0]=22;CHECK(gpm2_timed_draw465570(&in,&out)==1&&out.events[0].helper==0x411d00&&out.events[1].helper==0x403d00&&out.events[1].args[0]==22&&out.events[1].args[1]==0x140&&out.final_values[0]==10);
+ in.arg[0]=33;CHECK(gpm2_restore_video44ea90(&in,&out)==1&&out.events[0].helper==0x509e50&&out.events[0].args[0]==0x7f02&&out.events[1].helper==0x44ead0&&out.events[1].args[0]==33&&out.events[2].args[0]==0x7f00);
+ in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;CHECK(gpm2_dialog_setup44e0e0(&in,&out)==1&&out.final_values[0]==1&&out.events[0].helper==0x4f50e0&&out.events[1].helper==0x44e120&&out.events[1].args[3]==1);
+ in.helper_result[0]=88;CHECK(gpm2_load_helmet414540(&in,&out)==1&&out.events[0].helper==0x414580&&out.events[1].helper==0x403460&&out.events[1].args[0]==0x715cf4&&out.events[1].args[1]==0x713cf0&&out.events[1].args[2]==0x1000&&out.events[1].args[3]==88);
+ in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.arg[3]=4;in.arg[4]=5;CHECK(gpm2_triple_draw443340(&in,&out)==1&&out.event_count==3&&out.events[0].helper==0x407d40&&out.events[1].helper==0x409ad0&&out.events[1].args[3]==0x10&&out.events[2].helper==0x4039a0);
+ CHECK(gpm2_conditional_mode11_4cf1b0(&in,&out)==1&&out.final_values[0]==0xb&&out.events[0].helper==0x4e4e90);in.mode_717610=0;CHECK(gpm2_conditional_mode11_4cf1b0(&in,&out)==1&&out.event_count==0);in.mode_717610=1;
+ in.arg[0]=7;CHECK(gpm2_set_editor_index43be10(&in,&out)==1&&out.final_values[0]==7&&out.events[0].helper==0x44ead0);in.arg[0]=-1;CHECK(gpm2_set_editor_index43be10(&in,&out)==1&&out.final_values[0]==0);
+ CHECK(gpm2_conditional_sound_restore494090(&in,&out)==1&&out.event_count==2);in.state_715090=1;CHECK(gpm2_conditional_sound_restore494090(&in,&out)==1&&out.event_count==0);in.state_715090=0;
+ in.arg[0]=0;CHECK(gpm2_zero_input_write44c7c0(&in,&out)==1&&out.events[0].helper==0x506c40&&out.events[0].args[0]==0xf&&out.events[0].args[5]==1);in.arg[0]=1;CHECK(gpm2_zero_input_write44c7c0(&in,&out)==1&&out.event_count==0);
+ CHECK(gpm2_write_four_and_refresh4d65c0(&in,&out)==1&&out.events[0].helper==0x506c40&&out.events[0].args[0]==0xfc&&out.events[0].args[5]==4&&out.events[1].helper==0x4d6600);
+ CHECK(gpm2_loop_five_slots41b640(&in,&out)==1&&out.event_count==5&&out.events[0].args[0]==1&&out.events[4].args[0]==5&&out.events[0].helper==0x41d970);
+ in.arg[0]=9;CHECK(gpm2_loop_three_rows46eeb0(&in,&out)==1&&out.event_count==3&&out.events[0].helper==0x46ee00&&out.events[0].args[0]==9&&out.events[2].args[1]==2);
+ CHECK(gpm2_conditional_menu_close44ac00(&in,&out)==1&&out.event_count==2&&out.events[0].helper==0x406e20&&out.events[1].helper==0x44ac50&&out.events[1].args[0]==0x777);in.byte_6e8ef0=9;CHECK(gpm2_conditional_menu_close44ac00(&in,&out)==1&&out.event_count==0);in.byte_6e8ef0=10;
+ in.helper_result[0]=12;in.helper_result[1]=34;in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.arg[3]=4;CHECK(gpm2_two_line_measure4e4810(&in,&out)==34&&out.events[0].helper==0x4039a0&&out.events[1].args[1]==15&&out.events[1].args[3]==6);
+ in.arg[0]=5;in.arg[1]=1;CHECK(gpm2_conditional_restore4a2050(&in,&out)==1&&out.event_count==3&&out.events[2].helper==0x4f55b0);in.arg[1]=0;CHECK(gpm2_conditional_restore4a2050(&in,&out)==1&&out.event_count==2);
+ in.arg[0]=6;CHECK(gpm2_editor_index_chain43d670(&in,&out)==1&&out.final_values[0]==6&&out.events[0].helper==0x43d790&&out.events[1].helper==0x43cf50);in.arg[0]=-1;CHECK(gpm2_editor_index_chain43d670(&in,&out)==1&&out.event_count==1&&out.events[0].helper==0x43cf50);
+ in.arg[0]=0;CHECK(gpm2_conditional_rect44f4e0(&in,&out)==1&&out.event_count==3&&out.events[2].helper==0x44d670);in.arg[0]=4;CHECK(gpm2_conditional_rect44f4e0(&in,&out)==1&&out.event_count==2);
+ memset(t,0,0x200);*(int32_t *)(t+0x40)=20;in.helper_result[0]=1;CHECK(gpm2_selected_scroll517140(&in,&out)==1&&out.events[0].helper==0x44fce0&&out.events[1].helper==0x512ff0&&out.events[1].args[0]==420);in.helper_result[0]=9999;CHECK(gpm2_selected_scroll517140(&in,&out)==1&&out.event_count==1);
+ memset(t,0xaa,0x4000);in.arg[0]=1;in.arg[1]=2;CHECK(gpm2_mark_six_one46ed50(&in,&out)==1);for(i=0;i<6;i++)CHECK(t[0xe78+2+i*3]==1);CHECK(out.events[0].helper==0x46efc0);memset(t,0xaa,0x4000);CHECK(gpm2_mark_six_zero46ee00(&in,&out)==1);for(i=0;i<6;i++)CHECK(t[0xe78+2+i*3]==0);
+ memset(t,0,0x4000);CHECK(gpm2_default_driver42a010(&in,&out)==1&&strcmp((char *)t+0xe78+1,"Malcolm Dugdale")==0&&t[0xe78]==0&&out.final_values[0]==4&&out.final_values[1]==0&&out.events[0].helper==0x424860);
+ in.helper_result[0]=0x253d8c;in.arg[3]=1;in.arg[4]=2;in.arg[5]=3;CHECK(gpm2_time_serial53d950(&in,&out)==3600+120+3);in.helper_result[0]=0x253d8b;CHECK(gpm2_time_serial53d950(&in,&out)==0);
+}
+
+static void test_wave345_small_wrappers(void){
+ static uint8_t t[0x10000];static uint8_t src[0x50000];static uint8_t dst[0x50000];gpm2_wave345_in_t in;gpm2_wave343_out_t out;uint32_t o;
+ memset(&in,0,sizeof(in));memset(t,0,sizeof(t));memset(src,0,sizeof(src));memset(dst,0,sizeof(dst));in.table=t;in.source=src;in.dest=dst;in.table_capacity=sizeof(t);in.copy_capacity=sizeof(src);in.string="adam";in.value_69c874=0x111;in.value_697438=0x222;in.value_6dc7e0=0x333;in.value_69c99c=0x444;in.value_69c994=2;in.value_69c998=3;in.count_71760c=3;in.byte_5c9488=0x55;in.byte_5c9489=0x66;in.flags_690a00=2;
+ in.arg[0]=11;in.arg[1]=22;in.arg[2]=33;in.arg[3]=44;in.arg[4]=55;in.arg[5]=66;
+ CHECK(gpm2_forward_type2_4555a0(&in,&out)==1&&out.event_count==1&&out.events[0].helper==0x4555d0&&out.events[0].args[0]==2&&out.events[0].args[1]==11&&out.events[0].args[4]==1);
+ CHECK(gpm2_load_mbex42cbf0(&in,&out)==1&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x716328&&out.events[0].args[1]==0x6f7378&&out.events[0].args[2]==0x3de0);
+ CHECK(gpm2_forward_five44b000(&in,&out)==1&&out.events[0].helper==0x409ad0&&out.events[0].args[0]==11&&out.events[0].args[4]==55);
+ CHECK(gpm2_load_hotbutts42bf40(&in,&out)==1&&out.events[0].args[0]==0x7162e8&&out.events[0].args[1]==0x6f7350&&out.events[0].args[2]==0xd480);
+ CHECK(gpm2_load_mainbutt42cbc0(&in,&out)==1&&out.events[0].args[0]==0x716318&&out.events[0].args[1]==0x6be73c&&out.events[0].args[2]==0xce40);
+ CHECK(gpm2_invoke_active47a030(&in,&out)==1&&out.events[0].helper==0x47a060&&out.events[0].args[0]==0x333&&out.events[0].args[1]==0&&out.events[0].args[2]==0x444&&out.events[0].args[3]==0xffffffffu&&out.events[0].args[4]==1);
+ CHECK(gpm2_format_state4a63f0(&in,&out)==0x69eaf0&&out.events[0].helper==0x4a6450&&out.events[0].args[0]==0x111&&out.events[0].args[1]==0x69eaf0&&out.events[0].args[2]==11);
+ CHECK(gpm2_format_state4a6420(&in,&out)==0x69eb10&&out.events[0].args[1]==0x69eb10);
+ CHECK(gpm2_format_mode4a6370(&in,&out)==0x69eaf0&&out.events[0].args[0]==0x222&&out.events[0].args[2]==0x718b5c);
+ CHECK(gpm2_format_mode4a63b0(&in,&out)==0x69eb10&&out.events[0].args[1]==0x69eb10&&out.events[0].args[2]==0x718b60);
+ CHECK(gpm2_draw_team_cell45f640(&in,&out)==1&&out.events[0].helper==0x406de0&&out.events[0].args[0]==2*0x1b0+3*0x90+0x6b47ea&&out.events[0].args[1]==0x21&&out.events[0].args[4]==0xb);
+ in.arg[0]=0x1234;in.arg[1]=0x56;o=((0x56*2)^((0x1234>>7)&0xfffffffe));*(uint16_t *)(t+o)=0x7777;CHECK(gpm2_hash_mixer53a220(&in,&out)==(int32_t)(uint16_t)(0x7777^0x3400));
+ in.arg[0]=77;CHECK(gpm2_chain_pair4428c0(&in,&out)==1&&out.event_count==2&&out.events[0].helper==0x4428f0&&out.events[1].helper==0x442b50&&out.events[0].args[0]==77&&out.events[1].args[0]==77);
+ CHECK(gpm2_clear_and_refresh494860(&in,&out)==1&&out.events[0].helper==0x49d850&&out.events[0].args[2]==0x280&&out.events[0].args[3]==400&&out.events[1].helper==0x481230);
+ CHECK(gpm2_mode29_draw4d2660(&in,&out)==1&&out.events[0].helper==0x40bd30&&out.events[0].args[0]==0x1d&&out.events[1].helper==0x4d2dd0&&out.events[1].args[0]==2);
+ CHECK(gpm2_mode29_bytes4de820(&in,&out)==1&&out.events[1].helper==0x4d85a0&&out.events[1].args[0]==0x66&&out.events[1].args[1]==0x55);
+ CHECK(gpm2_mode29_values4d7af0(&in,&out)==1&&out.events[1].args[0]==0x333&&out.events[1].args[1]==0x444);
+ CHECK(gpm2_load_radgfx477e70(&in,&out)==1&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x717e7c&&out.events[0].args[2]==5000&&out.events[1].helper==0x477ea0);
+ in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.arg[3]=4;CHECK(gpm2_paired_draw473050(&in,&out)==1&&out.events[0].helper==0x473090&&out.events[0].args[0]==1&&out.events[0].args[1]==2&&out.events[0].args[2]==0&&out.events[0].args[3]==4&&out.events[1].helper==0x472f60&&out.events[1].args[0]==3&&out.events[1].args[1]==4);
+ memset(t,0,0x100);in.arg[0]=2;CHECK(gpm2_name_copy44f4a0(&in,&out)==1&&strcmp((char *)t+2*0x32,"adam")==0&&out.events[0].helper==0x44eb90&&out.events[0].args[0]==2);
+ CHECK(gpm2_qualdlog_draw494050(&in,&out)==1&&out.events[0].helper==0x411d80&&out.events[0].args[0]==0x718938&&out.events[0].args[1]==0x34&&out.events[1].helper==0x406de0&&out.events[1].args[0]==0x661140&&out.events[1].args[4]==0xdc);
+ src[5*0x280+7]=0x9a;in.arg[0]=7;in.arg[1]=5;CHECK(gpm2_copy_framebuffer_pixel49d810(&in,&out)==1&&dst[5*0x280+7]==0x9a);
+ memset(t,0,0x200);in.count_71760c=3;in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.arg[3]=4;in.arg[4]=5;in.arg[5]=66;
+ CHECK(gpm2_button_kind9_44e980(&in,&out)==1&&out.events[0].helper==0x44e800&&*(uint32_t *)(t+2*0x40)==9);
+ CHECK(gpm2_button_payload44e7c0(&in,&out)==1&&*(uint32_t *)(t+2*0x40+0x18)==66);
+ CHECK(gpm2_button_kind11_44e780(&in,&out)==1&&out.events[0].helper==0x44e7c0&&*(uint32_t *)(t+2*0x40)==0xb);
+ CHECK(gpm2_button_kind10_44e9c0(&in,&out)==1&&*(uint32_t *)(t+2*0x40)==10&&out.final_flags==0x12);
+}
+
+static void test_wave344_pure_mixed_accessors(void){
+ static uint8_t t[0x50000];static uint8_t t2[0x50000];gpm2_wave344_in_t in;uint32_t base;
+ memset(&in,0,sizeof(in));memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);
+ in.index_69eb24=2;*(int16_t *)(t+4)=1;t2[0x94]=4;in.arg1=50;CHECK(gpm2_nested_scaled_value4568d0(&in)==2);
+ base=0xe78;*(uint32_t *)(t+base)=10;*(uint32_t *)(t+base+4)=2;*(uint32_t *)(t+base+8)=9;*(uint32_t *)(t+base+12)=3;in.arg1=1;CHECK(gpm2_table_quotient_sum474e70(&in)==8);
+ base=in.arg1*0x1b0+in.arg2*0x90;*(int16_t *)(t+base)=100;in.base_69cefa=50;CHECK(gpm2_table_scaled_offset4e26c0(&in)==60);CHECK(gpm2_table_scaled_threshold4e2c60(&in)==1);*(int16_t *)(t+base)=90;CHECK(gpm2_table_scaled_threshold4e2c60(&in)==0);
+ in.arg1=0;CHECK(gpm2_empty_delay53a1d0(&in)==0);in.arg1=5;CHECK(gpm2_empty_delay53a1d0(&in)==5&&gpm2_empty_delay53da80(&in)==5);
+ t[0x70]=0x44;t[0x71]=0x33;t[0x72]=0x22;t[0x73]=0x11;CHECK(gpm2_endian_bytes53b940(&in)==0x11223344);
+ memset(t,0,sizeof(t));in.arg1=1;base=0x62;*(int16_t *)(t+base)=10;in.byte_66dc37=1;in.word_645d02=5;in.arg2=4;CHECK(gpm2_conditional_word_subtract45c000(&in)==1&&*(int16_t *)(t+base)==6);in.arg2=20;CHECK(gpm2_conditional_word_subtract45c000(&in)==0&&*(int16_t *)(t+base)==6);in.word_645d02=4;CHECK(gpm2_conditional_word_subtract45c000(&in)==1&&*(int16_t *)(t+base)==6);
+ in.arg1=-100;in.rand_result=3000;CHECK(gpm2_randomized_low_bound427750(&in)==52);in.arg1=0;CHECK(gpm2_randomized_low_bound427750(&in)==49);
+ memset(t,0,sizeof(t));in.arg1=1;in.arg2=2;base=0xe78+2*0x18;*(int16_t *)(t+base)=3;*(int16_t *)(t+base+2)=5;*(int16_t *)(t+base+4)=10;*(int16_t *)(t+base+6)=-2;CHECK(gpm2_variable_subtract_sum476ab0(&in)==87);
+ memset(t,0,sizeof(t));in.arg1=5;in.arg2=7;t[0x34+2*0xe78]=7;CHECK(gpm2_scan_table41d4d0(&in)==2);in.arg2=8;CHECK(gpm2_scan_table41d4d0(&in)==0xe);
+ memset(t,0,sizeof(t));in.limit_71760c=3;*(int32_t *)(t+0x40)=2;in.arg1=2;CHECK(gpm2_scan_dword_table44ff50(&in)==1);in.arg1=9;CHECK(gpm2_scan_dword_table44ff50(&in)==-1);
+ memset(t,0,sizeof(t));t[0]=7;t[6]=1;t[0xe78]=7;t[0xe78+6]=2;t[2*0xe78]=8;in.arg1=7;CHECK(gpm2_count_type_filter452350(&in)==1);
+ memset(t,0xaa,0x12000);in.arg1=0;CHECK(gpm2_table_ratios_reset4724d0(&in)==1);CHECK(*(uint32_t *)t==0&&*(uint32_t *)(t+4)==0&&*(uint32_t *)(t+8)==0&&*(uint32_t *)(t+12)==1&&*(uint32_t *)(t+0x10)==1&&*(uint32_t *)(t+0x14)==1&&*(uint32_t *)(t+12*0xe78+0x14)==1);
+ memset(t,0,sizeof(t));t[2*0xe78]=5;CHECK(gpm2_scan_type5_4cf360(&in)==2);t[2*0xe78]=0;CHECK(gpm2_scan_type5_4cf360(&in)==-1);
+}
+
+static void test_wave343_state_loops(void){
+ static uint8_t t[0x50000];static uint8_t t2[0x50000];static uint8_t rec[0x3800];static uint8_t srcbuf[2048];static uint8_t dstbuf[2048];static uint8_t newrec[0xf0];
+ gpm2_wave343_in_t in;gpm2_wave343_out_t out;int32_t i;int32_t x;
+ memset(&in,0,sizeof(in));memset(rec,0,sizeof(rec));memset(newrec,0x5a,sizeof(newrec));*(int16_t *)(rec+0x3660)=1;in.record=rec;in.new_record=newrec;in.record_capacity=sizeof(rec);
+ CHECK(gpm2_record240_append4e77e0(&in,&out)==1);CHECK(out.result==1&&out.bytes_copied==0xf0&&memcmp(rec+0xf0,newrec,0xf0)==0&&*(int16_t *)(rec+0x3660)==2);*(int16_t *)(rec+0x3660)=0x3a;CHECK(gpm2_record240_append4e77e0(&in,&out)==0);
+ memset(t,0xaa,4*0x46+1);in.table=t;in.table_capacity=sizeof(t);CHECK(gpm2_clear4_records536d70(&in,&out)==1);for(i=0;i<4;i++)CHECK(t[i*0x46]==0&&*(uint32_t *)(t+i*0x46+0x14)==0&&t[i*0x46+0x18]==0);
+ memset(srcbuf,0,sizeof(srcbuf));memset(dstbuf,0,sizeof(dstbuf));srcbuf[0]=7;srcbuf[16+3]=9;in.source=srcbuf;in.dest=dstbuf;CHECK(gpm2_expand_bytes4d1fa0(&in,&out)==1);CHECK(*(uint32_t *)dstbuf==7&&*(uint32_t *)(dstbuf+0x68+3*4)==9);
+ x=1;in.allocation=&x;CHECK(gpm2_free_alt_allocation4a3cf0(&in,&out)==1);CHECK(out.event_count==1&&out.events[0].helper==0x539b94&&out.final_allocation_66e538==0);in.allocation=0;CHECK(gpm2_free_alt_allocation4a3cf0(&in,&out)==1&&out.event_count==0);
+ in.dword_66d108=1;in.timer_67d824=0x777;CHECK(gpm2_timer_state_cleanup4a3e30(&in,&out)==1);CHECK(out.final_66d108==0&&out.final_timer_67d824==0&&out.events[0].helper==0x720884);in.dword_66d108=0;CHECK(gpm2_timer_state_cleanup4a3e30(&in,&out)==1&&out.event_count==0&&out.final_timer_67d824==0x777);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));*(uint32_t *)(t+0x80)=2;*(uint32_t *)(t2+0x80)=4;in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);in.arg1=2;in.byte_6e8ef0=11;CHECK(gpm2_conditional_flag_set450010(&in,&out)==1&&*(uint32_t *)(t+0x80)==3&&*(uint32_t *)(t2+0x80)==4);in.byte_6e8ef0=10;CHECK(gpm2_conditional_flag_set450010(&in,&out)==1&&*(uint32_t *)(t2+0x80)==5);in.arg1=-1;CHECK(gpm2_conditional_flag_set450010(&in,&out)==1&&*(uint32_t *)(t2+0x80)==5);
+ in.byte_690a04=1;CHECK(gpm2_state_reset450a70(&in,&out)==1);for(i=0;i<5;i++)CHECK(out.final_values[i]==0xffffffff);CHECK(out.final_values[5]==0);
+ memset(t,0,sizeof(t));*(uint16_t *)(t+0x502)=0x1234;*(uint16_t *)(t+0x26*0x606+0x502)=0x5678;in.byte_6b1fac=0x11;in.byte_6b1ca2=0x22;CHECK(gpm2_car_words_copy487020(&in,&out)==1);CHECK(*(uint16_t *)(t+0xc)==0x1234&&*(uint16_t *)(t+0x26*0x606+0xc)==0x5678&&out.final_645dda==0x11&&out.final_638ba7==0x22);
+ in.byte_66d3b6=1;in.byte_645fca=1;CHECK(gpm2_conditional_nine_or_six487130(&in,&out)==9);in.byte_645fca=2;CHECK(gpm2_conditional_nine_or_six487130(&in,&out)==6);
+ memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.arg1=1;t[0xae]=3;t2[3*0xe78]=1;CHECK(gpm2_nested_table_predicate42b2c0(&in,&out)==0);t2[3*0xe78]=2;CHECK(gpm2_nested_table_predicate42b2c0(&in,&out)==1);t[0xae]=13;CHECK(gpm2_nested_table_predicate42b2c0(&in,&out)==1);
+ memset(t,0,64);in.limit_66d3b4=6;in.arg1=5;in.arg2=7;*(int16_t *)(t+4)=5;*(int16_t *)(t+6)=7;CHECK(gpm2_pair_scan49d7a0(&in,&out)==2);in.arg2=8;CHECK(gpm2_pair_scan49d7a0(&in,&out)==6);
+}
+
+static void test_wave342_pure_state_helpers(void){
+ static uint8_t t[0x40000];gpm2_wave342_in_t in;gpm2_wave342_out_t out;uint32_t base;int32_t i;
+ memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table_capacity=sizeof(t);
+ in.arg1=1;t[2*0xe78]=1;CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==2);memset(t,0,4*0xe78);CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==0);
+ memset(t,0,0x1000);in.arg1=1;base=0x62;t[base]=3;t[base+1]=4;t[base+2]=1;CHECK(gpm2_stride62_value4a76f0(&in)==20000);t[base+2]=0;CHECK(gpm2_stride62_value4a76f0(&in)==12000);
+ memset(t,0,0x40000);t[2*0xe78]=7;in.arg1=7;CHECK(gpm2_dead_type_scan4c3bb0(&in,&out)==1&&out.scan_count==2);in.arg1=8;CHECK(gpm2_dead_type_scan4c3bb0(&in,&out)==1&&out.scan_count==13);
+ in.arg1=0;in.byte_645fca=2;CHECK(gpm2_conditional_increment4d1d60(&in)==1);in.arg1=1;CHECK(gpm2_conditional_increment4d1d60(&in)==1);in.byte_645fca=1;in.arg1=0;CHECK(gpm2_conditional_increment4d1d60(&in)==0);
+ in.byte_6ac4d1=10;in.dword_645fca=2;CHECK(gpm2_base_plus_five4e2bd0(&in)==15);in.dword_645fca=1;CHECK(gpm2_base_plus_five4e2bd0(&in)==10);
+ memset(t,0,0x40000);in.arg1=1;in.arg2=2;base=0xe78+2;for(i=0;i<26;i++)t[base+i*6]=1;CHECK(gpm2_subtract26_offset407cc0(&in)==74);
+ for(i=0;i<19;i++)t[0xe78+i]=2;CHECK(gpm2_subtract19_461fe0(&in)==62);
+ for(i=0;i<26;i++)t[0xe78+i*6]=1;CHECK(gpm2_subtract26_47f2a0(&in)==74);
+ memset(t,1,0x27*0x606+0x596);CHECK(gpm2_car_words_reset489770(&in)==1);CHECK(*(uint16_t *)(t+0x57c)==0xffff&&*(uint16_t *)(t+0x588)==0xffff&&*(uint16_t *)(t+0x594)==0xffff&&*(uint16_t *)(t+0x26*0x606+0x594)==0xffff);
+ CHECK(gpm2_empty_nested_loops4d2020()==1);
+ memset(t,0xaa,0x400);CHECK(gpm2_records_default4e54c0(&in,&out)==1);CHECK(*(uint16_t *)(t+0x2a)==0xff&&*(uint16_t *)(t+0x2c)==0&&*(uint16_t *)(t+0x2e)==0&&t[0x3a]==0&&*(uint16_t *)(t+0x3c0)==0);CHECK(*(uint16_t *)(t+15*0x3c+0x2a)==0xff);
+ in.byte_6ac4d1=80;in.dword_645fca=2;CHECK(gpm2_clamped_mode_value4e2c10(&in)==0x57);in.byte_6ac4d1=10;CHECK(gpm2_clamped_mode_value4e2c10(&in)==22);in.dword_645fca=1;CHECK(gpm2_clamped_mode_value4e2c10(&in)==17);
+ CHECK(gpm2_membership_low4c3a00(0)==1&&gpm2_membership_low4c3a00(8)==1&&gpm2_membership_low4c3a00(3)==0);CHECK(gpm2_membership_high4ce4c0(8)==0&&gpm2_membership_high4ce4c0(0x10)==0&&gpm2_membership_high4ce4c0(9)==0&&gpm2_membership_high4ce4c0(7)==1);
+}
+
+static void test_wave341_pure_loops(void){
+ static uint8_t t[0x40000];gpm2_wave341_in_t in;uint32_t base;int32_t i;
+ memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table_capacity=sizeof(t);
+ t[0]=1;t[0xe78]=2;t[2*0xe78]=0;t[3*0xe78]=2;
+ CHECK(gpm2_count_type1_4ab610(&in)==1);CHECK(gpm2_count_type2_4ab680(&in)==2);CHECK(gpm2_count_not_type2_4ab6f0(&in)==11);CHECK(gpm2_count_type0_4ab760(&in)==10);
+ in.arg1=1;base=0xe78;t[base]=2;t[base+1]=0;t[base+2]=2;t[base+3]=1;t[base+4]=0;t[base+5]=2;CHECK(gpm2_count6_type2_4617c0(&in)==3&&gpm2_count6_type0_461830(&in)==2);
+ memset(t,0,0x4e*0xae);t[0]=1;t[0xae]=2;t[2*0xae]=3;CHECK(gpm2_count_nonzero_stride_41a890(&in)==3);
+ memset(t,0,0x40000);for(i=0;i<3;i++){*(int16_t *)(t+i*0x1a)=(int16_t)(i==1?6:5);*(uint32_t *)(t+i*0x1a+2)=(uint32_t)((i+1)*10);}in.arg1=5;CHECK(gpm2_sum_matching_word_47bae0(&in)==40);
+ memset(t,0,sizeof(t));in.arg1=1;base=0xe78;for(i=0;i<20;i++)*(uint32_t *)(t+0x2f4+base+i*4)=(uint32_t)(i+1);t[0x2e0+base+2]=1;CHECK(gpm2_sum_zero_flags_47df70(&in)==207);
+ memset(t,0xff,0x2000);for(i=0;i<30;i++)*(uint32_t *)(t+0x20e+base+i*4)=2;t[0x1f0+base]=0;t[0x1f0+base+1]=1;CHECK(gpm2_sum_active_entries_47e000(&in)==4);
+}
+
+static void test_wave340_pure_accessors(void){
+ static uint8_t table[0x40000];static uint8_t frame[0x47b80];static uint8_t back[0x47b80];static uint8_t dest[64];static uint8_t src[64];
+ gpm2_wave340_in_t in;gpm2_wave340_out_t out;uint32_t off;
+ memset(&in,0,sizeof(in));memset(table,0,sizeof(table));in.table=table;in.table_capacity=sizeof(table);
+ in.arg1=2;in.arg2=3;off=2*0xe78+3;table[off]=4;CHECK(gpm2_table69f339_below5_417310(&in,&out)==1&&out.result==1);table[off]=5;CHECK(gpm2_table69f339_below5_417310(&in,&out)==1&&out.result==0);
+ off=2*0xe78;table[off]=7;in.arg2=7;CHECK(gpm2_table69eb35_equals4522f0(&in,&out)==1&&out.result==1);in.arg2=8;CHECK(gpm2_table69eb35_equals4522f0(&in,&out)==1&&out.result==0);
+ in.arg1=1;in.arg2=2;off=in.arg1*0x1b0+in.arg2*0x90;*(int16_t *)(table+off)=700;CHECK(gpm2_table6b47f4_scaled46d020(&in,&out)==1&&out.result==32);
+ off=2*0x606+0x5a0;table[off]=0x55;in.arg1=2;CHECK(gpm2_car_table_read522490(&in)==0x55);
+ memset(frame,0,sizeof(frame));memset(back,0x5a,sizeof(back));in.framebuffer=frame;in.background=back;CHECK(gpm2_framebuffer_from_background412760(&in,&out)==1);CHECK(out.bytes_copied==0x47b80&&frame[0]==0x5a&&frame[sizeof(frame)-1]==0x5a);
+ in.arg1=1;in.arg2=2;in.text="abc";off=in.arg1*0xe78+in.arg2*0x42;CHECK(gpm2_table_name_copy46ec70(&in,&out)==1);CHECK(memcmp(table+off,"abc",4)==0&&out.bytes_copied==4);
+ table[off]=9;in.arg1=2;in.arg2=1;in.arg3=3;off=2*0xe78+1+3*3;table[off]=9;CHECK(gpm2_table69f978_clear46edc0(&in,&out)==1&&table[off]==0);
+ in.arg1=2;in.arg2=0x5c;off=2*0xe78;CHECK(gpm2_table69f977_write46ef20(&in,&out)==1&&table[off]==0x5c);
+ memset(dest,0,sizeof(dest));memset(src,0x33,sizeof(src));in.dest=dest;in.source=src;in.copy_size=17;CHECK(gpm2_copy_to5ca010_4cb710(&in,&out)==1&&out.bytes_copied==17&&dest[0]==0x33&&dest[16]==0x33&&dest[17]==0);
+ memset(dest,0,sizeof(dest));CHECK(gpm2_copy_to5c94e0_4cb730(&in,&out)==1&&dest[16]==0x33);
+}
+
+static void test_wave339_table_accessors(void){
+ static uint8_t table[0x40000];gpm2_wave339_in_t in;uint32_t off;
+ memset(&in,0,sizeof(in));in.table=table;in.table_capacity=sizeof(table);in.left_value=9;in.right_value=4;
+ CHECK(gpm2_compare_offset4_4e2610(&in)==5);CHECK(gpm2_noop4e83e0()==1&&gpm2_noop4d6ed0()==1&&gpm2_noop47d490()==1);CHECK(gpm2_equals_two49d370(2)==1&&gpm2_equals_two49d370(3)==0);
+ in.arg1=2;off=2*0xe78;table[off]=0x42;CHECK(gpm2_table69f977_read46eef0(&in)==0x42);
+ in.arg1=2;in.arg2=1;in.arg3=3;off=in.arg1*0xe78+in.arg2+in.arg3*3;table[off]=0x43;CHECK(gpm2_table69f978_read46ee70(&in)==0x43);
+ in.arg1=1;in.arg2=7;off=in.arg1*0xe78;*(int32_t *)(table+off)=7;CHECK(gpm2_table69f136_limit4c1760(&in)==1);in.arg2=8;CHECK(gpm2_table69f136_limit4c1760(&in)==0);
+ in.arg1=2;in.arg2=3;off=in.arg1*0xe78+(in.arg2+4)*0x34;table[off]=0x44;CHECK(gpm2_table69ef14_read42ae40(&in)==0x44);
+ in.arg1=1;in.arg2=2;in.base_value=50;off=in.arg1*0x1b0+in.arg2*0x90;*(int16_t *)(table+off)=151;CHECK(gpm2_table6b47f4_threshold4e2710(&in)==1);*(int16_t *)(table+off)=150;CHECK(gpm2_table6b47f4_threshold4e2710(&in)==0);
+}
+
+static void test_wave338_small_chains_frontier(void){
+ static uint8_t framebuffer[0x1000];static uint8_t background[0x1000];static uint8_t record[1024];static uint8_t newrec[0x1a];
+ gpm2_wave338_in_t in;gpm2_wave338_out_t out;uint32_t rect[4]={1,2,3,4};int32_t i;
+ memset(&in,0,sizeof(in));
+ for(i=0;i<0x1000;i++){framebuffer[i]=0;background[i]=(uint8_t)i;}
+ in.framebuffer=framebuffer;in.background=background;in.copy_capacity=sizeof(framebuffer);in.row_start=1;in.row_end=3;
+ CHECK(gpm2_framebuffer_rows_copy407ee0(&in,&out)==1);CHECK(out.bytes_copied==0x500&&framebuffer[0x280]==0x80&&framebuffer[0x77f]==0x7f&&framebuffer[0x27f]==0&&out.events[0].helper==0x539be2);
+ CHECK(gpm2_ui_shutdown_chain530fa0(&out)==1);CHECK(out.event_count==3&&out.events[0].helper==0x4aa220&&out.events[1].helper==0x4aae80&&out.events[2].helper==0x44d6a0&&out.events[2].args[2]==0x280&&out.events[2].args[3]==0x1cc);
+ in.rect=rect;in.draw_source=0x1234;in.draw_flags=0x20;CHECK(gpm2_ui_rect_draw4129e0(&in,&out)==1);CHECK(out.rect_6b7600[0]==1&&out.rect_6b7600[3]==4&&out.event_count==1&&out.events[0].helper==0x411de0&&out.events[0].args[0]==0x1234&&out.events[0].args[3]==0x280&&out.events[0].args[4]==0x1cc&&out.events[0].args[5]==0x220);
+ in.alloc_cars=0xaaaa;in.alloc_framebuffer=0xbbbb;CHECK(gpm2_ui_allocations_reset4a7780(&in,&out)==1);CHECK(out.event_count==4&&out.events[0].helper==0x4a3d20&&out.events[1].helper==0x4a3cf0&&out.events[2].helper==0x539c66&&out.events[2].args[0]==0x27&&out.events[2].args[1]==0x606&&out.events[3].args[0]==1&&out.events[3].args[1]==0x47b80);CHECK(out.final_alloc_638ba8==0xaaaa&&out.final_alloc_66e53c==0xaaaa&&out.final_alloc_67d820==0xbbbb&&out.final_alloc_66e538==0xbbbb);
+ in.mode_715078=1;in.mode_717610=7;in.dispatch_695f04=0x465a70;CHECK(gpm2_ui_mode_close44fa20(&in,&out)==1);CHECK(out.event_count==2&&out.events[0].helper==0x44eb90&&out.events[0].args[0]==7&&out.events[1].helper==0x465a70&&out.final_mode_717610==9999&&out.final_mode_715078==0);
+ in.mode_717610=9999;CHECK(gpm2_ui_mode_close44fa20(&in,&out)==1);CHECK(out.event_count==0&&out.final_mode_717610==9999&&out.final_mode_715078==0);
+ in.main_window_6e932c=0xabc;in.byte_6e8ef0=9;in.dispatch_695f04=0x1111;in.dispatch_6be6f4=0x2222;CHECK(gpm2_timer_dispatch4505d0(&in,&out)==1);CHECK(out.event_count==2&&out.events[0].helper==0x720880&&out.events[0].args[0]==0xabc&&out.events[0].args[1]==10&&out.events[0].args[2]==500&&out.events[1].helper==0x1111);
+ in.byte_6e8ef0=10;CHECK(gpm2_timer_dispatch4505d0(&in,&out)==1);CHECK(out.events[1].helper==0x2222);
+ in.data_buffer_6e8ed0=0x6000;in.data_buffer_6be738=0x7000;in.word_645d00=-3;CHECK(gpm2_dumgame_setup52aa10(&in,&out)==1);CHECK(out.event_count==4&&out.events[0].helper==0x50ac70&&out.events[1].helper==0x4f8bf0&&out.events[2].helper==0x411d80&&out.events[2].args[0]==0x71c548&&out.events[2].args[1]==4&&out.events[3].helper==0x52aa70&&out.events[3].args[0]==0xfffffffd);CHECK(out.final_67db2a==0&&out.final_69c994==0xfffffffd&&out.intermediate_6dc704==0x6000&&out.final_6dc704==0x7000);
+ memset(record,0,sizeof(record));memset(newrec,0x5a,sizeof(newrec));*(int16_t *)(record+0x30c)=2;in.record=record;in.new_record=newrec;CHECK(gpm2_record26_append522d30(&in,&out)==1);CHECK(out.result==1&&memcmp(record+2*0x1a,newrec,0x1a)==0&&*(int16_t *)(record+0x30c)==3);
+ *(int16_t *)(record+0x30c)=30;CHECK(gpm2_record26_append522d30(&in,&out)==0);CHECK(out.result==0&&*(int16_t *)(record+0x30c)==30);
+}
+
+static void test_wave337_exported_small_frontier(void){
+ static uint32_t source[11];static uint32_t table[33];
+ gpm2_wave337_in_t in;gpm2_wave337_out_t out;int32_t i;
+ memset(&in,0,sizeof(in));in.main_window_6e932c=0xabc;
+ CHECK(gpm2_ui_timer_pair_close450620(&in,&out)==1);CHECK(out.event_count==2&&out.events[0].helper==0x720884&&out.events[0].args[0]==0xabc&&out.events[0].args[1]==10&&out.events[1].args[1]==0xb);
+ in.dword_717610=1;CHECK(gpm2_conditional_shutdown_chain4aae50(&in,&out)==1);CHECK(out.event_count==3&&out.events[0].helper==0x4aae80&&out.events[1].helper==0x526e60&&out.events[2].helper==0x50b100);
+ in.dword_717610=0;CHECK(gpm2_conditional_shutdown_chain4aae50(&in,&out)==1);CHECK(out.event_count==0);
+ CHECK(gpm2_cfgmain_screen_draw444d80(&out)==1);CHECK(out.event_count==1&&out.events[0].helper==0x411de0&&out.events[0].args[0]==0x717298&&out.events[0].args[3]==0x280&&out.events[0].args[4]==0x1cc&&out.events[0].args[5]==0x14);
+ in.loader_result=0;CHECK(gpm2_records_load_or_default4e5490(&in,&out)==1);CHECK(out.event_count==2&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x71abc8&&out.events[0].args[1]==0x5be7c0&&out.events[0].args[2]==0x3c2&&out.events[1].helper==0x4e54c0);
+ in.loader_result=1;CHECK(gpm2_records_load_or_default4e5490(&in,&out)==1);CHECK(out.event_count==1);
+ in.byte_5ca098=0x55;CHECK(gpm2_state_reset_chain4c3dc0(&in,&out)==1);CHECK(out.final_byte_5ca008==0x55&&out.final_dword_5ca098==0&&out.final_byte_5ca094==0xff&&out.event_count==2&&out.events[0].helper==0x50ab30&&out.events[1].helper==0x4c3df0);
+ in.mode_715078=0x20;in.dispatch_695f04=0x465a70;CHECK(gpm2_dispatch_mode32_reset465a70(&in,&out)==1);CHECK(out.final_717610==8&&out.final_mode_715078==0&&out.event_count==1&&out.events[0].helper==in.dispatch_695f04);
+ in.mode_715078=0x21;CHECK(gpm2_dispatch_mode32_reset465a70(&in,&out)==1);CHECK(out.event_count==0&&out.final_mode_715078==0x21);
+ in.data_buffer_6e8ed0=0x6000;CHECK(gpm2_chasbutt_load4d0100(&in,&out)==1);CHECK(out.final_6dc704==0x6000&&out.event_count==2&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x7199e0&&out.events[0].args[1]==0x6000&&out.events[0].args[2]==0x2940&&out.events[1].helper==0x4d0300);
+ for(i=0;i<11;i++)source[i]=(uint32_t)(0x100+i);memset(table,0,sizeof(table));in.index_5ca008=2;in.dword_5ca098=9;in.copy_source=source;in.copy_table=table;in.copy_table_capacity=sizeof(table);CHECK(gpm2_record44_copy4cbc60(&in,&out)==1);CHECK(out.copied_dwords==11&&table[22]==0x100&&table[32]==0x10a&&out.final_dword_5ca098==10&&out.final_byte_5ca008==3);
+ i=7;in.allocation_66e53c=&i;CHECK(gpm2_allocation_free4a3d20(&in,&out)==1);CHECK(out.event_count==1&&out.events[0].helper==0x539b94&&out.events[0].args[0]==(uint32_t)(uintptr_t)&i&&out.final_allocation_66e53c==0&&out.final_638ba8==0);
+ in.allocation_66e53c=0;CHECK(gpm2_allocation_free4a3d20(&in,&out)==1);CHECK(out.event_count==0);
+ in.index1=2;in.index2=3;CHECK(gpm2_table_cell_address42aef0(&in,&out)==2*0xe78+(3+4)*0x34);CHECK(out.result_offset==2*0xe78+(3+4)*0x34);
+}
+
+static void test_wave336_ui_small_frontier(void){
+ static uint8_t frame[0x47b80];static uint8_t background[0x47b80];static uint8_t third[0x47b80];
+ gpm2_ui_wave336_in_t in;gpm2_ui_wave336_out_t out;
+ memset(&in,0,sizeof(in));
+ CHECK(gpm2_ui_callback411780(&in,&out)==1);CHECK(out.event_count==4&&out.events[0].helper==0x4119f0&&out.events[1].helper==0x50ab30&&out.events[2].helper==0x509e50&&out.events[2].args[0]==0x7f00&&out.events[3].helper==0x4117b0);
+ in.main_window_6e932c=0xabc;CHECK(gpm2_ui_callback411980(&in,&out)==1);CHECK(out.event_count==3&&out.events[0].helper==0x4119f0&&out.events[1].helper==0x504cf0&&out.events[2].helper==0x72087c&&out.events[2].args[0]==0xabc);
+ in.palette_probe_result=1;CHECK(gpm2_ui_callback4119b0(&in,&out)==1);CHECK(out.event_count==5&&out.events[0].helper==0x4119f0&&out.events[1].helper==0x4112e0&&out.events[2].helper==0x4a2100&&out.events[2].args[0]==0x407550&&out.events[3].helper==0x504cf0&&out.events[4].helper==0x43b8a0);
+ in.palette_probe_result=0;CHECK(gpm2_ui_callback4119b0(&in,&out)==1);CHECK(out.event_count==4&&out.events[2].helper==0x504cf0&&out.events[3].helper==0x43b8a0);
+ in.dword_7153f4=7;in.timer_7153f8=0x777;in.killtimer_result=1;CHECK(gpm2_ui_timer_cleanup4119f0(&in,&out)==1);CHECK(out.final_7153f4==0&&out.final_timer_7153f8==0&&out.event_count==1&&out.events[0].helper==0x720884&&out.events[0].args[0]==0&&out.events[0].args[1]==0x777);
+ in.killtimer_result=0;CHECK(gpm2_ui_timer_cleanup4119f0(&in,&out)==1);CHECK(out.final_timer_7153f8==0x777);
+ CHECK(gpm2_ui_callback411b50(&in,&out)==1);CHECK(out.event_count==4&&out.events[0].helper==0x4119f0&&out.events[1].helper==0x509e50&&out.events[1].args[0]==0x7f00&&out.events[2].helper==0x50ab30&&out.events[3].helper==0x411ac0);
+ CHECK(gpm2_ui_mtcstrip_load411cd0(&out)==1);CHECK(out.event_count==1&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x715c34&&out.events[0].args[1]==0x6b7610&&out.events[0].args[2]==0x1f40);
+ in.framebuffer_58aa10=0xfeed;CHECK(gpm2_ui_mtcstrip_draw411d00(&in,&out)==1);CHECK(out.event_count==1&&out.events[0].helper==0x412380&&out.events[0].args[0]==0xfeed&&out.events[0].args[1]==0x6b7690&&out.events[0].args[2]==0&&out.events[0].args[3]==0x280&&out.events[0].args[4]==0x15&&out.events[0].args[5]==0);
+ in.base_text_6dadf0="base:";in.arg1_text="x";in.arg1=0x1234;in.arg2=0x20;CHECK(gpm2_ui_text_prepare411d30(&in,&out)==1);CHECK(strcmp(out.concatenated,"base:x")==0&&out.event_count==3&&out.events[0].helper==0x539b8e&&out.events[1].helper==0x539bac&&out.events[2].helper==0x411d80&&out.events[2].args[0]==0x1234&&out.events[2].args[1]==0x20);
+ memset(frame,0x5a,sizeof(frame));memset(background,0,sizeof(background));memset(third,0,sizeof(third));in.framebuffer_6dd4f4=frame;in.background_6b75f0=background;in.buffer_67d820=third;in.copy_capacity=sizeof(frame);
+ CHECK(gpm2_ui_framebuffer_to_background4126e0(&in,&out)==1);CHECK(out.event_count==1&&out.events[0].helper==0x539be2&&out.events[0].args[2]==0x47b80&&out.bytes_copied==0x47b80&&background[0]==0x5a&&background[sizeof(background)-1]==0x5a);
+ CHECK(gpm2_ui_framebuffer_to_buffer412720(&in,&out)==1);CHECK(out.bytes_copied==0x47b80&&third[0]==0x5a&&third[sizeof(third)-1]==0x5a);
+}
+
+static void test_wave335_small_frontier(void){
+ static uint8_t framebuffer[0x47b80];
+ uint8_t cheat_text[32];uint8_t table[4096];uint8_t small[16];char photo[16];
+ gpm2_ui_remapfli_in_t ri;gpm2_ui_remapfli_out_t ro;
+ gpm2_ui_framebuffer_fill_in_t fi;gpm2_ui_framebuffer_fill_out_t fo;
+ gpm2_ui_cheat_mode_text_in_t ci;gpm2_ui_cheat_mode_text_out_t co;
+ gpm2_ui_conditional_mode_dispatch_in_t di;gpm2_ui_conditional_mode_dispatch_out_t dout;
+ gpm2_ui_photo_filename_in_t pi;gpm2_ui_photo_filename_out_t po;
+ gpm2_ui_mode0_refresh_chain_out_t chain;
+ gpm2_word_table_in_t wi;gpm2_word_table_out_t wo;
+ memset(&ri,0,sizeof(ri));ri.window_device_context_6dacd0=0x111;ri.wing_memory_context_6f7380=0x222;
+ CHECK(gpm2_ui_remapfli_update(1,&ri,&ro)==1);CHECK(ro.helper40fae0_calls==1&&ro.helper40fae0_args[0]==0x715a18&&ro.helper40fae0_args[1]==0);CHECK(ro.wingbitblt_calls==1&&ro.wingbitblt_args[0]==0x111&&ro.wingbitblt_args[3]==0x280&&ro.wingbitblt_args[4]==0x1cc&&ro.wingbitblt_args[5]==0x222);
+ memset(&ro,0,sizeof(ro));CHECK(gpm2_ui_remapfli_update(0,&ri,&ro)==1&&ro.wingbitblt_calls==0);
+ memset(framebuffer,0xff,sizeof(framebuffer));memset(&fi,0,sizeof(fi));fi.framebuffer_6dd4f4=framebuffer;fi.framebuffer_capacity=sizeof(framebuffer);
+ CHECK(gpm2_ui_framebuffer_fill10(&fi,&fo)==1);CHECK(fo.memset_calls==1&&fo.memset_args[0]==(uint32_t)(uintptr_t)framebuffer&&fo.memset_args[1]==0xa&&fo.memset_args[2]==0x47b80&&fo.bytes_written==0x47b80);CHECK(framebuffer[0]==0xa&&framebuffer[sizeof(framebuffer)-1]==0xa);
+ memset(cheat_text,0,sizeof(cheat_text));memset(&ci,0,sizeof(ci));ci.cheat_flag_6ba644=1;ci.text_6dd6f4=cheat_text;ci.text_capacity=sizeof(cheat_text);
+ CHECK(gpm2_ui_cheat_mode_text_update(&ci,&co)==1);CHECK(strcmp((char*)cheat_text,"Cheat Mode: On")==0&&co.strcpy_calls==1&&co.strcpy_destination==0x6dd6f4&&co.strcpy_source==0x715a44);
+ ci.cheat_flag_6ba644=0;memset(cheat_text,0,sizeof(cheat_text));memset(&co,0,sizeof(co));CHECK(gpm2_ui_cheat_mode_text_update(&ci,&co)==1);CHECK(strcmp((char*)cheat_text,"Cheat Mode: Off")==0&&co.strcpy_source==0x715a54);
+ memset(&di,0,sizeof(di));di.dword_717610=1;di.word_645d02=10;CHECK(gpm2_ui_conditional_mode_dispatch(&di,&dout)==1&&dout.helper4c3df0_calls==1&&dout.helper4cf1e0_calls==0);
+ di.word_645d02=9;memset(&dout,0,sizeof(dout));CHECK(gpm2_ui_conditional_mode_dispatch(&di,&dout)==1&&dout.helper4c3df0_calls==0&&dout.helper4cf1e0_calls==1);
+ di.dword_717610=0;memset(&dout,0,sizeof(dout));CHECK(gpm2_ui_conditional_mode_dispatch(&di,&dout)==1&&dout.helper4c3df0_calls==0&&dout.helper4cf1e0_calls==0);
+ memset(photo,0,sizeof(photo));memset(&pi,0,sizeof(pi));pi.word_6dc7e0=3;pi.helper4108b0_result=2;pi.dest=photo;pi.dest_capacity=sizeof(photo);
+ CHECK(gpm2_ui_photo_filename_format(&pi,&po)==1);CHECK(po.helper4108b0_calls==1&&po.helper4108b0_arg==3&&po.sprintf_calls==1&&po.sprintf_format==0x715c08&&po.sprintf_value==0x63&&po.result_character==0x63);CHECK(strcmp(photo,"photc.pcx")==0);
+ CHECK(gpm2_ui_mode0_refresh_chain(&chain)==1);CHECK(chain.helper406e20_calls==1&&chain.helper406e20_arg==0&&chain.helper523390_calls==1&&chain.helper5270a0_calls==1);
+ memset(table,0,sizeof(table));table[0xeb0]=0x34;table[0xeb1]=0x12;memset(&wi,0,sizeof(wi));wi.table=table;wi.table_capacity=sizeof(table);
+ CHECK(gpm2_word69f3e0_read(1,2,&wi,&wo)==0x1234);CHECK(wo.byte_offset==0xeb0&&wo.index1==1&&wo.index2==2);
+ memset(&wo,0,sizeof(wo));CHECK(gpm2_word69f3e0_write(1,2,0x89abcdefu,&wi,&wo)==0x89abcdefu);CHECK(table[0xeb0]==0xef&&table[0xeb1]==0xcd&&wo.value==0x89abcdefu);
+ memset(small,0,sizeof(small));wi.table=small;wi.table_capacity=sizeof(small);memset(&wo,0,sizeof(wo));CHECK(gpm2_word71615a_write(3,0xabcd1234u,&wi,&wo)==0xabcd1234u);CHECK(small[6]==0x34&&small[7]==0x12&&wo.byte_offset==6);
+ memset(small,0,sizeof(small));memset(&wo,0,sizeof(wo));CHECK(gpm2_word7161fa_write(2,0x5678u,&wi,&wo)==0x5678u);CHECK(small[4]==0x78&&small[5]==0x56&&wo.byte_offset==4);
+}
+
 static void test_wave334_packet_setup(void){
  gpm2_packet_forward_out_t fo;gpm2_packet_setup_in_t in;gpm2_packet_setup_out_t out;gpm2_packet_forward(&fo);CHECK(fo.forward_calls==1);
  in.mode=0;gpm2_packet_setup(&in,&out);CHECK(out.state_writes==3&&out.clear_iterations==4&&out.copy_bytes==24&&out.protocol==7&&out.flags_or2==0&&out.forward_calls==1);
@@ -14423,6 +14881,27 @@ int main(void) {
     test_wave152_music_sample_play();
     test_wave151_sound_file_play();
     test_wave150_speech_timer_helpers();
+    test_wave355_table_state_wrappers();
+    test_wave354_small_wrappers();
+    test_wave353_scan_branch_helpers();
+    test_wave352_small_state_helpers();
+    test_wave351_controlled_state_chains();
+    test_wave350_mixed_state_chains();
+    test_wave349_ui_branches();
+    test_wave348_loops_and_chains();
+    test_wave347_pure_state_helpers();
+    test_wave346_chains_and_state();
+    test_wave345_small_wrappers();
+    test_wave344_pure_mixed_accessors();
+    test_wave343_state_loops();
+    test_wave342_pure_state_helpers();
+    test_wave341_pure_loops();
+    test_wave340_pure_accessors();
+    test_wave339_table_accessors();
+    test_wave338_small_chains_frontier();
+    test_wave337_exported_small_frontier();
+    test_wave336_ui_small_frontier();
+    test_wave335_small_frontier();
     test_wave334_packet_setup();
     test_wave333_player_table();
     test_wave332_comm_process();

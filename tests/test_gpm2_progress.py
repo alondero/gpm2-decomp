@@ -24,6 +24,13 @@ def test_export_keeps_only_inventory_metadata():
     assert "ORIGINAL_SIGNATURE" not in html
 
 
+def test_progress_atlas_displays_evidence_percentage():
+    html = atlas.render({"inventory": [["00401000", 42]], "evidence": {"00401000": {}}}, "../../")
+    assert "const evidenceCount" in html
+    assert "evidenceCount / inventory.length * 100" in html
+    assert "evidencePercent.toFixed(1)" in html
+
+
 def test_duplicate_inventory_entry_is_rejected():
     with pytest.raises(ValueError, match="duplicate function"):
         atlas.read_inventory(StringIO("entry_va\tbody_bytes\n00401000\t40\n00401000\t42\n"))
@@ -64,3 +71,23 @@ def test_implementation_definition_pattern_accepts_pointer_return_types():
         "}\n",
         re.M,
     )
+
+
+def test_implementation_definition_lookup_rejects_prototypes_and_calls():
+    source = """
+int32_t gpm2_example(const void *in, void *out);
+static int32_t helper(void) {
+    return gpm2_example(in, out);
+}
+int32_t gpm2_example(const void *in, void *out) {
+    return in != out;
+}
+"""
+    assert atlas.implementation_defines_symbol(source, "gpm2_example")
+    assert not atlas.implementation_defines_symbol(source, "gpm2_missing")
+
+
+def test_implementation_definition_lookup_scales_with_large_sources():
+    source = "\n".join(f"static int filler_{index}(void) {{ return {index}; }}" for index in range(2000))
+    source += "\nint32_t gpm2_target(int value) { return value; }\n"
+    assert atlas.implementation_defines_symbol(source, "gpm2_target")
