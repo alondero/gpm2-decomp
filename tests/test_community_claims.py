@@ -1858,6 +1858,7 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # per-tick minute pacing: 600 ticks per race minute, 5-minute backup cadence, 50-tick save scan
         self.assert_bytes_at_va(0x00493A77, bytes.fromhex("3d 58 02 00 00"))
         self.assert_bytes_at_va(0x00493A9B, bytes.fromhex("b9 05 00 00 00"))
+        self.assert_bytes_at_va(0x0048B617, bytes.fromhex("66 ff 05 bc d3 66 00"))
         self.assert_bytes_at_va(0x00493A52, bytes.fromhex("b9 32 00 00 00"))
         # weather change rolls: rand*3 scaling, ==1 compare, increment wrap to 1, decrement wrap to 4
         self.assert_bytes_at_va(0x00493C3A, bytes.fromhex("8d 04 40"))
@@ -1903,6 +1904,34 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048DC52, bytes.fromhex("83 f8 01"))
         # participation byte penalty: car+0x514 += 0x14 on terminal mechanical retirement
         self.assert_bytes_at_va(0x0048DD7E, bytes.fromhex("83 c0 14"))
+
+    def test_wave37_frame_clock_weather_tail_bytes(self):
+        # The end-of-frame clock tail services the 50-tick helper before the
+        # 600-tick minute rollover, resets both tick counters, increments the
+        # session minute and performs five-minute backup/weather-display work.
+        self.assert_bytes_at_va(0x00493A52, bytes.fromhex("b9 32 00 00 00"))
+        self.assert_bytes_at_va(0x00493A82, bytes.fromhex("66 c7 05 bc d3 66 00 00 00"))
+        self.assert_bytes_at_va(0x00493A8B, bytes.fromhex("66 c7 05 62 de 66 00 00 00"))
+        self.assert_bytes_at_va(0x00493A94, bytes.fromhex("66 ff 05 2e d8 67 00"))
+        self.assert_bytes_at_va(0x00493ACC, bytes.fromhex("68 2c 89 71 00 68 80 00 00 00 e8 75 86 01 00"))
+        # Displayed weather moves one step toward target weather, with the
+        # form-5 commentary only when an increment passes value three.
+        self.assert_bytes_at_va(0x00493B3A, bytes.fromhex("fe 05 ca 5f 64 00"))
+        self.assert_bytes_at_va(0x00493B58, bytes.fromhex("6a 05"))
+        self.assert_bytes_at_va(0x00493B81, bytes.fromhex("fe 0d ca 5f 64 00"))
+        self.assert_bytes_at_va(0x00493BD1, bytes.fromhex("e8 fa ed 09 00"))
+        # The target-weather minute counter is reset before the x3 rolls;
+        # successful changes are mirrored, reconfigure weather through
+        # FUN_005209f0(-1,-1,0x14), select commentary forms 1..4 and redraw.
+        self.assert_bytes_at_va(0x00493BF8, bytes.fromhex("fe 05 60 d2 66 00"))
+        self.assert_bytes_at_va(0x00493C15, bytes.fromhex("c6 05 60 d2 66 00 00"))
+        self.assert_bytes_at_va(0x00493D16, bytes.fromhex("a3 70 de 66 00"))
+        self.assert_bytes_at_va(0x00493D21, bytes.fromhex("e8 ca cc 08 00"))
+        self.assert_bytes_at_va(0x00493D48, bytes.fromhex("6a 02"))
+        self.assert_bytes_at_va(0x00493D73, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x00493DA4, bytes.fromhex("6a 04"))
+        self.assert_bytes_at_va(0x00493DBF, bytes.fromhex("6a 03"))
+        self.assert_bytes_at_va(0x00493DF8, bytes.fromhex("e8 33 d4 fe ff"))
 
     def test_wave9_sponsor_negotiation_arithmetic(self):
         # FUN_0047e590 zone rates are the five immediates 45,25,15,10,5.
@@ -2771,7 +2800,7 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048DDE7, bytes.fromhex("66 c7 44 08 06 8e 00"))
         # The non-severe continuation consumes one x6 roll. Roll 1, network
         # bit 8 clear and session mode not 4 lead to a -1 word write at
-        # replacement-table byte offset (car+0x26)*144 + team*432.
+        # replacement-table byte offset (car+0x26)*144 + team*432 + 0x7a.
         self.assert_bytes_at_va(0x0048DED4, bytes.fromhex("e8 df bc 0a 00"))
         self.assert_bytes_at_va(0x0048DED9, bytes.fromhex("8d 04 40 03 c0"))
         self.assert_bytes_at_va(0x0048DEE6, bytes.fromhex("83 f8 01"))
@@ -2782,13 +2811,16 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048DF5C, bytes.fromhex("66 c7 84 08 fa 47 6b 00 ff ff"))
         # When the team replacement counter word is exactly three, the scan
         # visits three seats in order. It requires participation byte >8,
-        # ignores negative and >=0xff allocation words, and keeps the last
-        # matching seat. A successful scan decrements the counter word.
+        # reads the allocation word at entry +0x7a, ignores negative and
+        # >=0xff allocation words, and keeps the last matching seat. A
+        # successful scan decrements the counter word.
         self.assert_bytes_at_va(0x0048DF90, bytes.fromhex("0f bf 80 b8 15 65 00"))
         self.assert_bytes_at_va(0x0048DF97, bytes.fromhex("83 f8 03"))
         self.assert_bytes_at_va(0x0048DFBF, bytes.fromhex("83 bd 7c f8 ff ff 03"))
         self.assert_bytes_at_va(0x0048E010, bytes.fromhex("83 f8 08"))
         self.assert_bytes_at_va(0x0048E013, bytes.fromhex("0f 8e 93 00 00 00"))
+        self.assert_bytes_at_va(0x0048E04B, bytes.fromhex("0f bf 84 08 fa 47 6b 00"))
+        self.assert_bytes_at_va(0x0048E08D, bytes.fromhex("0f bf 84 08 fa 47 6b 00"))
         self.assert_bytes_at_va(0x0048E095, bytes.fromhex("3d ff 00 00 00"))
         self.assert_bytes_at_va(0x0048E0A0, bytes.fromhex("8b 85 7c f8 ff ff"))
         self.assert_bytes_at_va(0x0048E210, bytes.fromhex("66 ff 88 b8 15 65 00"))
@@ -2852,6 +2884,923 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00408816, bytes.fromhex("0f be 4d fc 2b c1"))
         self.assert_bytes_at_va(0x0040883D, bytes.fromhex("8d 04 80"))
 
+    def test_wave16_state8c_driver_message_bytes(self):
+        self.assert_bytes_at_va(0x004087CB, bytes.fromhex("8a 80 20 db 6a 00"))
+        self.assert_bytes_at_va(0x004087F3, bytes.fromhex("8d 84 80 40 39 6b 00"))
+        self.assert_bytes_at_va(0x00408840, bytes.fromhex("8d 84 81 20 16 6b 00"))
+        self.assert_bytes_at_va(0x0048DD50, bytes.fromhex("6a 01 e8 99 02 09 00"))
+        self.assert_bytes_at_va(0x0048DDF8, bytes.fromhex("68 05 23 00 00"))
+        self.assert_bytes_at_va(0x0048DE31, bytes.fromhex("e8 7a a9 f7 ff"))
+        self.assert_bytes_at_va(0x0048DE48, bytes.fromhex("e8 77 bd 0a 00"))
+        self.assert_bytes_at_va(0x0048DE50, bytes.fromhex("6a 00 6a 71"))
+        self.assert_bytes_at_va(0x0048DEBE, bytes.fromhex("6a 17"))
+        self.assert_bytes_at_va(0x0048E152, bytes.fromhex("6a 00 6a 67"))
+        self.assert_bytes_at_va(0x0048E1D0, bytes.fromhex("6a 19"))
+        self.assert_bytes_at_va(0x0048E31B, bytes.fromhex("68 ff 00 00 00"))
+        self.assert_bytes_at_va(0x0048E325, bytes.fromhex("68 0c 24 00 00"))
+        self.assert_bytes_at_va(0x0048E35E, bytes.fromhex("e8 4d a4 f7 ff"))
+        self.assert_bytes_at_va(0x0048E375, bytes.fromhex("e8 4a b8 0a 00"))
+        self.assert_bytes_at_va(0x0048E447, bytes.fromhex("68 06 23 00 00"))
+        self.assert_bytes_at_va(0x0048E480, bytes.fromhex("e8 2b a3 f7 ff"))
+        self.assert_bytes_at_va(0x0048E497, bytes.fromhex("e8 28 b7 0a 00"))
+        self.assert_bytes_at_va(0x0048E49F, bytes.fromhex("6a 00 6a 67"))
+        self.assert_bytes_at_va(0x0048E51D, bytes.fromhex("6a 0a"))
+
+    def test_wave17_radio_message_dispatch_bytes(self):
+        # FUN_005126f0 resolves the radio car number and driver surname before
+        # dispatching kind words. The first jump table selects trouble-prefix,
+        # pass-through, or race-only initial behavior for kinds 0x67..0x71.
+        self.assert_bytes_at_va(0x00512709, bytes.fromhex("e8 72 4a 01 00"))
+        self.assert_bytes_at_va(0x0051272C, bytes.fromhex("0f bf 44 08 22"))
+        self.assert_bytes_at_va(0x00512732, bytes.fromhex("e8 79 60 ef ff"))
+        self.assert_bytes_at_va(0x0051273B, bytes.fromhex("e8 10 dd 00 00"))
+        self.assert_bytes_at_va(0x0051290C, bytes.fromhex("83 ad 04 ff ff ff 67"))
+        self.assert_bytes_at_va(0x00512913, bytes.fromhex("83 bd 04 ff ff ff 0a"))
+        self.assert_bytes_at_va(0x00512926, bytes.fromhex("8a 80 4c 29 51 00"))
+        self.assert_bytes_at_va(0x00512931, bytes.fromhex("ff 24 85 38 29 51 00"))
+        self.assert_bytes_at_va(0x00512938, bytes.fromhex("57 27 51 00 ed 28 51 00 57 27 51 00 57 27 51 00 f2 28 51 00"))
+        self.assert_bytes_at_va(0x0051294C, bytes.fromhex("00 01 02 02 04 04 04 04 04 04 03"))
+        # The non-race player-team trouble prefix uses resource 0x242d,
+        # normalizes reason byte zero to one, invokes the controlled reason
+        # append helper/FIA popup boundary, and latches per-car sent byte 0x651b50.
+        self.assert_bytes_at_va(0x0051275E, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x00512791, bytes.fromhex("8a 04 85 3b eb 69 00"))
+        self.assert_bytes_at_va(0x0051279D, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x005127A9, bytes.fromhex("8a 80 50 1b 65 00"))
+        self.assert_bytes_at_va(0x005127B4, bytes.fromhex("85 c0"))
+        self.assert_bytes_at_va(0x005127C6, bytes.fromhex("68 2d 24 00 00"))
+        self.assert_bytes_at_va(0x00512801, bytes.fromhex("0f be 80 60 74 64 00"))
+        self.assert_bytes_at_va(0x00512813, bytes.fromhex("c6 80 60 74 64 00 01"))
+        self.assert_bytes_at_va(0x00512823, bytes.fromhex("e8 72 73 02 00"))
+        self.assert_bytes_at_va(0x00512837, bytes.fromhex("e8 04 f5 00 00"))
+        self.assert_bytes_at_va(0x00512870, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x00512879, bytes.fromhex("0f bf 05 0a d4 66 00"))
+        self.assert_bytes_at_va(0x00512892, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x005128AA, bytes.fromhex("68 04 24 00 00"))
+        self.assert_bytes_at_va(0x005128DB, bytes.fromhex("e8 20 f2 01 00"))
+        self.assert_bytes_at_va(0x005128E6, bytes.fromhex("c6 80 50 1b 65 00 01"))
+        self.assert_bytes_at_va(0x005128F9, bytes.fromhex("83 f8 05"))
+        # The second jump table covers kinds 0x65..0x79. Kinds 0x6d/0x6e are
+        # in range but jump directly to exit without formatting or appending.
+        self.assert_bytes_at_va(0x00512EB8, bytes.fromhex("83 ad 00 ff ff ff 65"))
+        self.assert_bytes_at_va(0x00512EBF, bytes.fromhex("83 bd 00 ff ff ff 14"))
+        self.assert_bytes_at_va(0x00512ED2, bytes.fromhex("ff 24 85 d9 2e 51 00"))
+        self.assert_bytes_at_va(0x00512ED9, bytes.fromhex("f3 29 51 00 3a 2a 51 00 c1 2a 51 00 08 2b 51 00 4f 2b 51 00 96 2b 51 00 dd 2b 51 00 24 2c 51 00 ae 2e 51 00 ae 2e 51 00 6b 2c 51 00 b2 2c 51 00 f9 2c 51 00 40 2d 51 00 81 2a 51 00 87 2d 51 00 d9 2d 51 00 ac 29 51 00 65 29 51 00 20 2e 51 00 67 2e 51 00"))
+        self.assert_bytes_at_va(0x00512EAE, bytes.fromhex("e9 89 00 00 00"))
+        # Resource selection for every formatting case. Cases using the car
+        # number pass the FUN_00527180 result; driver-name cases pass the
+        # surname suffix returned by FUN_00520450; kind 0x74 additionally
+        # indexes a controlled component-name pointer table with argument four.
+        self.assert_bytes_at_va(0x0051296F, bytes.fromhex("68 ba 26 00 00"))
+        self.assert_bytes_at_va(0x005129B6, bytes.fromhex("68 bb 26 00 00"))
+        self.assert_bytes_at_va(0x005129FD, bytes.fromhex("68 0b 23 00 00"))
+        self.assert_bytes_at_va(0x00512A44, bytes.fromhex("68 0c 23 00 00"))
+        self.assert_bytes_at_va(0x00512A8B, bytes.fromhex("68 0d 23 00 00"))
+        self.assert_bytes_at_va(0x00512ACB, bytes.fromhex("68 0e 23 00 00"))
+        self.assert_bytes_at_va(0x00512B12, bytes.fromhex("68 0f 23 00 00"))
+        self.assert_bytes_at_va(0x00512B59, bytes.fromhex("68 10 23 00 00"))
+        self.assert_bytes_at_va(0x00512BA0, bytes.fromhex("68 11 23 00 00"))
+        self.assert_bytes_at_va(0x00512BE7, bytes.fromhex("68 0f 23 00 00"))
+        self.assert_bytes_at_va(0x00512C2E, bytes.fromhex("68 13 23 00 00"))
+        self.assert_bytes_at_va(0x00512C75, bytes.fromhex("68 14 23 00 00"))
+        self.assert_bytes_at_va(0x00512CBC, bytes.fromhex("68 17 23 00 00"))
+        self.assert_bytes_at_va(0x00512D03, bytes.fromhex("68 18 23 00 00"))
+        self.assert_bytes_at_va(0x00512D4A, bytes.fromhex("68 19 23 00 00"))
+        self.assert_bytes_at_va(0x00512D91, bytes.fromhex("68 1a 23 00 00"))
+        self.assert_bytes_at_va(0x00512DAC, bytes.fromhex("8b 45 14"))
+        self.assert_bytes_at_va(0x00512DE3, bytes.fromhex("68 e8 25 00 00"))
+        self.assert_bytes_at_va(0x00512E2A, bytes.fromhex("68 47 27 00 00"))
+        self.assert_bytes_at_va(0x00512E71, bytes.fromhex("68 48 27 00 00"))
+        self.assert_bytes_at_va(0x00512F2D, bytes.fromhex("8d 85 68 ff ff ff"))
+        self.assert_bytes_at_va(0x00512F34, bytes.fromhex("e8 17 00 00 00"))
+        # FUN_00512f50 is the rotating ten-visible-row radio log. It copies
+        # 151-byte rows down for ten iterations (the tenth copy is overwritten),
+        # appends at row nine offset 0x54f, writes position word nine and calls
+        # the controlled redraw boundary.
+        self.assert_bytes_at_va(0x00512F68, bytes.fromhex("83 7d fc 09"))
+        self.assert_bytes_at_va(0x00512F78, bytes.fromhex("8d 04 c0 8d 04 41 c1 e0 03 2b c1 05 80 60 64 00"))
+        self.assert_bytes_at_va(0x00512F9F, bytes.fromhex("e8 ea 6b 02 00"))
+        self.assert_bytes_at_va(0x00512FB0, bytes.fromhex("b8 80 60 64 00"))
+        self.assert_bytes_at_va(0x00512FB5, bytes.fromhex("05 4f 05 00 00"))
+        self.assert_bytes_at_va(0x00512FC3, bytes.fromhex("66 c7 05 d4 db 67 00 09 00"))
+        self.assert_bytes_at_va(0x00512FD6, bytes.fromhex("e8 55 f5 ff ff"))
+        # FUN_00527180 reads the control-byte indexed team car-number byte.
+        # Control byte three instead chooses byte one when car-1 is retired,
+        # otherwise byte zero when car-2 is retired; otherwise byte three.
+        self.assert_bytes_at_va(0x0052719E, bytes.fromhex("8a 44 08 26"))
+        self.assert_bytes_at_va(0x005271BC, bytes.fromhex("0f bf 4c 11 24"))
+        self.assert_bytes_at_va(0x005271D1, bytes.fromhex("8a 84 88 1e f6 69 00"))
+        self.assert_bytes_at_va(0x005271FE, bytes.fromhex("83 f8 03"))
+        self.assert_bytes_at_va(0x0052721D, bytes.fromhex("8a 84 08 14 05 00 00"))
+        self.assert_bytes_at_va(0x0052725C, bytes.fromhex("8a 04 85 1f f6 69 00"))
+        self.assert_bytes_at_va(0x00527288, bytes.fromhex("8a 84 08 14 05 00 00"))
+        self.assert_bytes_at_va(0x005272C7, bytes.fromhex("8a 04 85 1e f6 69 00"))
+        # FUN_00520450 returns the suffix after the final space, falling back
+        # to the original string when no space exists.
+        self.assert_bytes_at_va(0x00520459, bytes.fromhex("6a 20"))
+        self.assert_bytes_at_va(0x0052045F, bytes.fromhex("e8 cc 97 01 00"))
+        self.assert_bytes_at_va(0x00520467, bytes.fromhex("40"))
+        self.assert_bytes_at_va(0x0052046B, bytes.fromhex("83 7d fc 01"))
+        self.assert_bytes_at_va(0x00520475, bytes.fromhex("8b 45 08"))
+
+    def test_wave18_radio_reason_resource_bytes(self):
+        # FUN_00521d40 decrements the reason code, accepts table indexes
+        # 0..0x45 (original reasons 1..0x46), and uses a byte-map plus jump
+        # table. Out-of-range inputs fall through to the engine resource.
+        self.assert_bytes_at_va(0x00522137, bytes.fromhex("ff 4d b4"))
+        self.assert_bytes_at_va(0x0052213A, bytes.fromhex("83 7d b4 45"))
+        self.assert_bytes_at_va(0x0052213E, bytes.fromhex("0f 87 b7 ff ff ff"))
+        self.assert_bytes_at_va(0x00522147, bytes.fromhex("8a 80 a1 21 52 00"))
+        self.assert_bytes_at_va(0x00522152, bytes.fromhex("ff 24 85 59 21 52 00"))
+        self.assert_bytes_at_va(0x00522159, bytes.fromhex("54 1d 52 00 8b 1d 52 00 67 1e 52 00 9e 1e 52 00 d5 1e 52 00 0c 1f 52 00 43 1f 52 00 7a 1f 52 00 b1 1f 52 00 c2 1d 52 00 f9 1d 52 00 30 1e 52 00 e8 1f 52 00 1f 20 52 00 56 20 52 00 c4 20 52 00 8d 20 52 00 fb 20 52 00"))
+        self.assert_bytes_at_va(0x005221A1, bytes.fromhex("00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 11 0f 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 10"))
+        # Every distinct target loads its resource into global scratch memory
+        # and appends it at the caller-supplied string terminator with strcpy.
+        self.assert_bytes_at_va(0x00521D5E, bytes.fromhex("68 24 23 00 00"))
+        self.assert_bytes_at_va(0x00521D7E, bytes.fromhex("e8 0b 7e 01 00"))
+        self.assert_bytes_at_va(0x00521D95, bytes.fromhex("68 25 23 00 00"))
+        self.assert_bytes_at_va(0x00521DCC, bytes.fromhex("68 57 23 00 00"))
+        self.assert_bytes_at_va(0x00521E03, bytes.fromhex("68 26 23 00 00"))
+        self.assert_bytes_at_va(0x00521E3A, bytes.fromhex("68 27 23 00 00"))
+        self.assert_bytes_at_va(0x00521E71, bytes.fromhex("68 28 23 00 00"))
+        self.assert_bytes_at_va(0x00521EA8, bytes.fromhex("68 29 23 00 00"))
+        self.assert_bytes_at_va(0x00521EDF, bytes.fromhex("68 2a 23 00 00"))
+        self.assert_bytes_at_va(0x00521F16, bytes.fromhex("68 2b 23 00 00"))
+        self.assert_bytes_at_va(0x00521F4D, bytes.fromhex("68 2c 23 00 00"))
+        self.assert_bytes_at_va(0x00521F84, bytes.fromhex("68 2d 23 00 00"))
+        self.assert_bytes_at_va(0x00521FBB, bytes.fromhex("68 2e 23 00 00"))
+        self.assert_bytes_at_va(0x00521FF2, bytes.fromhex("68 2f 23 00 00"))
+        self.assert_bytes_at_va(0x00522029, bytes.fromhex("68 30 23 00 00"))
+        self.assert_bytes_at_va(0x00522060, bytes.fromhex("68 31 23 00 00"))
+        self.assert_bytes_at_va(0x00522097, bytes.fromhex("68 08 24 00 00"))
+        self.assert_bytes_at_va(0x005220CE, bytes.fromhex("68 6e 27 00 00"))
+        self.assert_bytes_at_va(0x00522105, bytes.fromhex("68 32 23 00 00"))
+        # Import thunks used by this path are confirmed by the import table:
+        # 0x539b8e strcpy, 0x539b9a strchr and 0x539bc4 sprintf.
+        self.assert_bytes_at_va(0x00539B8E, bytes.fromhex("ff 25 54 07 72 00"))
+        self.assert_bytes_at_va(0x00539B9A, bytes.fromhex("ff 25 40 07 72 00"))
+        self.assert_bytes_at_va(0x00539BC4, bytes.fromhex("ff 25 d0 06 72 00"))
+
+    def test_wave19_fia_network_packet_bytes(self):
+        # FUN_00531b00 is a thin ordering wrapper: it first routes the same
+        # four display arguments through FUN_00531b40 with type word 0xfe,
+        # then invokes the local display boundary FUN_0044d6d0. The network
+        # wrapper adds leading/trailing zero bytes before reaching the packet
+        # constructor at FUN_00531b70.
+        self.assert_bytes_at_va(0x00531B16, bytes.fromhex("68 fe 00 00 00 e8 20 00 00 00"))
+        self.assert_bytes_at_va(0x00531B33, bytes.fromhex("e8 98 bb f1 ff"))
+        self.assert_bytes_at_va(0x00531B5A, bytes.fromhex("6a 00 e8 0f 00 00 00"))
+        # The packet constructor requires network state dword 0x57b2ee,
+        # rejects state dword 0x57b2e6, and rejects network-flags bit 8.
+        self.assert_bytes_at_va(0x00531B7C, bytes.fromhex("83 3d ee b2 57 00 00"))
+        self.assert_bytes_at_va(0x00531B89, bytes.fromhex("83 3d e6 b2 57 00 00"))
+        self.assert_bytes_at_va(0x00531B96, bytes.fromhex("33 c0 66 a1 08 e5 66 00 a8 08"))
+        # The binary packet is byte0, byte1, first text, NUL, second text,
+        # NUL. The stack-reuse quirk leaves the second text pointer as the
+        # remaining strcpy source argument after the two-argument strchr
+        # cleanup. Length is strlen(second)+strlen(first)+4.
+        self.assert_bytes_at_va(0x00531BA6, bytes.fromhex("8a 45 08 88 85 04 ff ff ff 8a 45 1c 88 85 05"))
+        self.assert_bytes_at_va(0x00531BC3, bytes.fromhex("e8 c6 7f 00 00"))
+        self.assert_bytes_at_va(0x00531BD8, bytes.fromhex("e8 bd 7f 00 00 83 c4 08"))
+        self.assert_bytes_at_va(0x00531BEE, bytes.fromhex("e8 ad 7f 00 00"))
+        self.assert_bytes_at_va(0x00531BFC, bytes.fromhex("e8 9f 7f 00 00"))
+        self.assert_bytes_at_va(0x00531C06, bytes.fromhex("83 c3 04"))
+        self.assert_bytes_at_va(0x00531C19, bytes.fromhex("6a 34 e8 20 50 fd ff"))
+
+    def test_wave20_radio_redraw_bytes(self):
+        # FUN_00512530 exits when word 0x0066d40a is zero, otherwise writes
+        # redraw control byte 0x006dd4f8 to 0x0b. Mode one loads a controlled
+        # resource string and formats the constant data string "%d: %s" with
+        # the FUN_00527180 number for car word 0x00645d00.
+        self.assert_bytes_at_va(0x0051253C, bytes.fromhex("0f bf 05 0a d4 66 00 85 c0"))
+        self.assert_bytes_at_va(0x00512550, bytes.fromhex("c6 05 f8 d4 6d 00 0b"))
+        self.assert_bytes_at_va(0x00512561, bytes.fromhex("68 ff 00 00 00"))
+        self.assert_bytes_at_va(0x0051258C, bytes.fromhex("0f bf 05 00 5d 64 00 50"))
+        self.assert_bytes_at_va(0x00512594, bytes.fromhex("e8 e7 4b 01 00"))
+        self.assert_bytes_at_va(0x0051259D, bytes.fromhex("68 08 bf 71 00"))
+        self.assert_bytes_at_va(0x005125A9, bytes.fromhex("e8 16 76 02 00"))
+        # Mode zero copies row N from the radio log. The arithmetic is
+        # ((N*19)*8-N)=151*N plus base 0x00646080.
+        self.assert_bytes_at_va(0x005125B6, bytes.fromhex("8b 45 0c 8b c8 8d 04 c0 8d 04 41 c1 e0 03 2b c1 05 80 60 64 00 50"))
+        self.assert_bytes_at_va(0x005125D3, bytes.fromhex("e8 b6 75 02 00"))
+        # The network mirror uses the same gate as the FIA packet path and
+        # sends strlen(text)+1 through controlled boundary FUN_00506c40 with
+        # leading constants 0x36, 2, 0xfd, 0.
+        self.assert_bytes_at_va(0x005125DB, bytes.fromhex("83 3d ee b2 57 00 00"))
+        self.assert_bytes_at_va(0x005125E8, bytes.fromhex("83 3d e6 b2 57 00 00"))
+        self.assert_bytes_at_va(0x005125F5, bytes.fromhex("33 c0 66 a1 08 e5 66 00 a8 08"))
+        self.assert_bytes_at_va(0x0051260C, bytes.fromhex("e8 8f 75 02 00"))
+        self.assert_bytes_at_va(0x0051261D, bytes.fromhex("6a 00 68 fd 00 00 00 6a 02"))
+        self.assert_bytes_at_va(0x00512628, bytes.fromhex("e8 13 46 ff ff"))
+        self.assert_bytes_at_va(0x00512637, bytes.fromhex("e8 14 00 00 00"))
+        # FUN_00512650 gates the drawing calls on screen dword 0x00695f00
+        # equal to 0x00481250 and byte 0x006e8ef0 equal to 0x0b, then calls
+        # the clear/mode-2/text/final drawing boundaries in order.
+        self.assert_bytes_at_va(0x00512660, bytes.fromhex("81 3d 00 5f 69 00 50 12 48 00"))
+        self.assert_bytes_at_va(0x00512670, bytes.fromhex("0f be 05 f0 8e 6e 00 83 f8 0b"))
+        self.assert_bytes_at_va(0x0051268D, bytes.fromhex("e8 be b1 f8 ff"))
+        self.assert_bytes_at_va(0x005126AC, bytes.fromhex("e8 8f 01 f7 ff"))
+        self.assert_bytes_at_va(0x005126C0, bytes.fromhex("e8 db 12 ef ff"))
+        self.assert_bytes_at_va(0x005126D5, bytes.fromhex("e8 c6 af f3 ff"))
+
+    def test_wave21_component_name_table_bytes(self):
+        # Kind 0x74 indexes the 28-entry component-name pointer table at
+        # data VA 0x0071d330 with argument four. Entry zero is Electrical
+        # System and entry 27 is ABS; the following bytes are ASCII data,
+        # not another pointer-table entry.
+        table = bytes.fromhex("a8 d1 71 00 bc d1 71 00 cc d1 71 00 d8 d1 71 00 e4 d1 71 00 f4 d1 71 00 04 d2 71 00 0c d2 71 00 1c d2 71 00 2c d2 71 00 38 d2 71 00 44 d2 71 00 50 d2 71 00 58 d2 71 00 64 d2 71 00 70 d2 71 00 80 d2 71 00 88 d2 71 00 90 d2 71 00 9c d2 71 00 b0 d2 71 00 c4 d2 71 00 cc d2 71 00 e0 d2 71 00 e8 d2 71 00 00 d3 71 00 18 d3 71 00 2c d3 71 00")
+        off = data_file_offset(0x0071D330)
+        self.assertEqual(self.data[off:off+len(table)], table)
+        first = bytes.fromhex("45 6c 65 63 74 72 69 63 61 6c 20 53 79 73 74 65 6d 00")
+        last = bytes.fromhex("41 42 53 00")
+        self.assertEqual(self.data[data_file_offset(0x0071D1A8):data_file_offset(0x0071D1A8)+len(first)], first)
+        self.assertEqual(self.data[data_file_offset(0x0071D32C):data_file_offset(0x0071D32C)+len(last)], last)
+
+    def test_wave35_network_mode_signal_bytes(self):
+        # FUN_004079d0 derives callback mode 2 when input bit 1 is set,
+        # otherwise 4, clears that bit only in its local argument copy, and
+        # selects the listener callback for a zeroed mode or the session
+        # callback for mode 1. Other modes emit no callback.
+        self.assert_bytes_at_va(0x004079D9, bytes.fromhex("f6 45 08 02"))
+        self.assert_bytes_at_va(0x004079E3, bytes.fromhex("c7 45 fc 02 00 00 00"))
+        self.assert_bytes_at_va(0x004079EF, bytes.fromhex("c7 45 fc 04 00 00 00"))
+        self.assert_bytes_at_va(0x004079F6, bytes.fromhex("83 65 08 fd"))
+        self.assert_bytes_at_va(0x00407A00, bytes.fromhex("83 3d 68 50 71 00 00"))
+        self.assert_bytes_at_va(0x00407A11, bytes.fromhex("ff 15 38 3d 71 00"))
+        self.assert_bytes_at_va(0x00407A1F, bytes.fromhex("83 7d 08 01"))
+        self.assert_bytes_at_va(0x00407A29, bytes.fromhex("83 3d 6c 50 71 00 00"))
+        self.assert_bytes_at_va(0x00407A3A, bytes.fromhex("ff 15 3c 3d 71 00"))
+
+    def test_wave34_menu_shutdown_step_bytes(self):
+        # FUN_0044eaf0 invokes the active screen handler, optionally refreshes
+        # sound state, closes dword 0x0071760c subscreens in ascending index
+        # order, invokes network mode 4, invokes an optional callback,
+        # optionally posts the sized menu boundary and clears 0x00717608.
+        self.assert_bytes_at_va(0x0044EB00, bytes.fromhex("ff 15 00 5f 69 00"))
+        self.assert_bytes_at_va(0x0044EB08, bytes.fromhex("a0 04 0a 69 00"))
+        self.assert_bytes_at_va(0x0044EB15, bytes.fromhex("e8 26 26 00 00"))
+        self.assert_bytes_at_va(0x0044EB25, bytes.fromhex("39 05 0c 76 71 00"))
+        self.assert_bytes_at_va(0x0044EB31, bytes.fromhex("6a 04"))
+        self.assert_bytes_at_va(0x0044EB37, bytes.fromhex("e8 54 00 00 00"))
+        self.assert_bytes_at_va(0x0044EB46, bytes.fromhex("e8 85 8e fb ff"))
+        self.assert_bytes_at_va(0x0044EB5B, bytes.fromhex("ff 15 1c 74 6b 00"))
+        self.assert_bytes_at_va(0x0044EB61, bytes.fromhex("f6 45 08 04"))
+        self.assert_bytes_at_va(0x0044EB6B, bytes.fromhex("68 cb 01 00 00"))
+        self.assert_bytes_at_va(0x0044EB79, bytes.fromhex("e8 f2 ea ff ff"))
+        self.assert_bytes_at_va(0x0044EB81, bytes.fromhex("c7 05 08 76 71 00 00 00 00 00"))
+
+    def test_wave33_network_close_dispatch_bytes(self):
+        # FUN_00407920 clears network listener dword 0x00715068, invokes the
+        # imported close boundary with (0x006e932c,1), conditionally invokes
+        # FUN_004edd10(1), then either invokes FUN_00407840(1) or clears
+        # dword 0x00715060. FUN_0044ead0 is a one-argument forwarder to
+        # FUN_0044eaf0.
+        self.assert_bytes_at_va(0x00407926, bytes.fromhex("c7 05 68 50 71 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x00407930, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x00407932, bytes.fromhex("a1 2c 93 6e 00"))
+        self.assert_bytes_at_va(0x00407938, bytes.fromhex("ff 15 84 08 72 00"))
+        self.assert_bytes_at_va(0x0040793E, bytes.fromhex("83 3d cc b1 71 00 00"))
+        self.assert_bytes_at_va(0x0040794D, bytes.fromhex("e8 be 63 0e 00"))
+        self.assert_bytes_at_va(0x00407955, bytes.fromhex("83 3d 6c 50 71 00 00"))
+        self.assert_bytes_at_va(0x00407964, bytes.fromhex("e8 d7 fe ff ff"))
+        self.assert_bytes_at_va(0x00407971, bytes.fromhex("c7 05 60 50 71 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x0044EAD6, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x0044EADA, bytes.fromhex("e8 11 00 00 00"))
+
+    def test_wave31_shutdown_dispatch_bytes(self):
+        # FUN_00482840 selects one of two large drawing/action implementations
+        # from signed word 0x0067d9d6. FUN_00487760 performs the race shutdown
+        # flag updates and two controlled downstream calls. FUN_00494020 skips
+        # its shutdown pair only while bit 3 of 0x0066e508 is set.
+        self.assert_bytes_at_va(0x00482846, bytes.fromhex("0f bf 05 d6 d9 67 00"))
+        self.assert_bytes_at_va(0x0048285D, bytes.fromhex("e8 6e 9d 0a 00"))
+        self.assert_bytes_at_va(0x00482872, bytes.fromhex("e8 09 00 00 00"))
+        self.assert_bytes_at_va(0x00487766, bytes.fromhex("c7 05 b8 d3 66 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x0048777F, bytes.fromhex("66 a1 08 e5 66 00"))
+        self.assert_bytes_at_va(0x0048778E, bytes.fromhex("c7 05 f4 8c 63 00 01 00 00 00"))
+        self.assert_bytes_at_va(0x004877AD, bytes.fromhex("25 ff fe 00 00"))
+        self.assert_bytes_at_va(0x004877B8, bytes.fromhex("e8 63 01 f8 ff"))
+        self.assert_bytes_at_va(0x004877BD, bytes.fromhex("81 3d 00 5f 69 00 50 12 48 00"))
+        self.assert_bytes_at_va(0x004877D1, bytes.fromhex("e8 1a ac ff ff"))
+        self.assert_bytes_at_va(0x0049402E, bytes.fromhex("a8 08"))
+        self.assert_bytes_at_va(0x0049403B, bytes.fromhex("e8 a0 37 ff ff"))
+        self.assert_bytes_at_va(0x00494042, bytes.fromhex("e8 89 aa fb ff"))
+
+    def test_wave38_frame_shutdown_tail_bytes(self):
+        # FUN_004816f0 reads screen-count byte 0x0067dbcc. The post-scan tail
+        # uses it to select the shutdown/player path or the inactive-screen
+        # rendering path.
+        self.assert_bytes_at_va(0x004816F6, bytes.fromhex("33 c0 a0 cc db 67 00"))
+        self.assert_bytes_at_va(0x00493E00, bytes.fromhex("e8 eb d8 fe ff"))
+        self.assert_bytes_at_va(0x00493E2B, bytes.fromhex("e8 30 39 ff ff"))
+        # In the network-active player path the oracle checks a four-entry
+        # local processed table through the signed player word at record
+        # +0x24, calls FUN_00533bf0(player), then FUN_00513300(player,
+        # record byte +0x26, 1), but marks the table through the slot-index
+        # byte instead. The following unconditional jump leaves the whole
+        # frame function after the first examined slot, making the loop
+        # increment unreachable in the valid-index path.
+        self.assert_bytes_at_va(0x00493ECC, bytes.fromhex("8a 84 05 24 f8 ff ff"))
+        self.assert_bytes_at_va(0x00493F09, bytes.fromhex("e8 e2 fc 09 00"))
+        self.assert_bytes_at_va(0x00493F69, bytes.fromhex("e8 92 f3 07 00"))
+        self.assert_bytes_at_va(0x00493F82, bytes.fromhex("c6 84 05 24 f8 ff ff 01"))
+        self.assert_bytes_at_va(0x00493F8A, bytes.fromhex("e9 82 00 00 00"))
+        # In the inactive-screen path FUN_00528050 selects between the two
+        # controlled rendering helpers, then the final tail either performs
+        # the three word-0x66d40a UI calls or the shutdown dispatcher.
+        self.assert_bytes_at_va(0x00493FA3, bytes.fromhex("e8 a8 40 09 00"))
+        self.assert_bytes_at_va(0x00493FB0, bytes.fromhex("e8 3b 33 09 00"))
+        self.assert_bytes_at_va(0x00493FBA, bytes.fromhex("e8 d1 31 08 00"))
+        self.assert_bytes_at_va(0x00493FE2, bytes.fromhex("e8 39 00 00 00"))
+        self.assert_bytes_at_va(0x00493FEC, bytes.fromhex("6a 01 e8 cd 18 06 00"))
+        self.assert_bytes_at_va(0x00493FF7, bytes.fromhex("e8 e4 14 06 00"))
+        self.assert_bytes_at_va(0x00494009, bytes.fromhex("e8 a2 2b 06 00"))
+
+    def test_wave40_screen_redraw_wrapper_bytes(self):
+        # FUN_00481230 is a thin argument-ordering wrapper: it forwards its
+        # argument as the second parameter to FUN_0052c510 with first
+        # parameter one.
+        self.assert_bytes_at_va(0x00481236, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x00481239, bytes.fromhex("50 6a 01 e8 cf b2 0a 00"))
+        self.assert_bytes_at_va(0x00481241, bytes.fromhex("83 c4 08"))
+
+    def test_wave41_inactive_gate_and_ui_forward_bytes(self):
+        # FUN_00528050 is the inactive-screen gate read of dword 0x0066d3a8.
+        # FUN_004f54e0 is a thin wrapper forwarding its argument unchanged to
+        # FUN_004f5770.
+        self.assert_bytes_at_va(0x00528056, bytes.fromhex("a1 a8 d3 66 00"))
+        self.assert_bytes_at_va(0x004F54E6, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x004F54E9, bytes.fromhex("50 e8 81 02 00 00"))
+        self.assert_bytes_at_va(0x004F54EF, bytes.fromhex("83 c4 04"))
+
+    def test_wave42_player_disconnect_packet_bytes(self):
+        # FUN_00533bf0 is gated by network dword 0x0057b2ee, builds an
+        # eight-byte packet containing dword 5 then the player argument, and
+        # forwards it to the controlled network boundary with type 0x1d,
+        # zero, code 0xfb, zero, packet, length eight.
+        self.assert_bytes_at_va(0x00533BF9, bytes.fromhex("83 3d ee b2 57 00 00"))
+        self.assert_bytes_at_va(0x00533C06, bytes.fromhex("c7 45 f8 05 00 00 00"))
+        self.assert_bytes_at_va(0x00533C0D, bytes.fromhex("8b 45 08 89 45 fc"))
+        self.assert_bytes_at_va(0x00533C13, bytes.fromhex("6a 08 8d 45 f8 50 6a 00 68 fb 00 00 00 6a 00 6a 1d"))
+        self.assert_bytes_at_va(0x00533C24, bytes.fromhex("e8 17 30 fd ff"))
+
+    def test_wave43_ui_record_lookup_bytes(self):
+        # FUN_004f58c0 scans seven 21850-byte UI records. An entry matches
+        # when dword +8 is nonzero and dword +0 equals the argument; the
+        # return is the index or -1.
+        self.assert_bytes_at_va(0x004F58D8, bytes.fromhex("83 7d fc 07"))
+        self.assert_bytes_at_va(0x004F58E5, bytes.fromhex("8b c8 c1 e0 03 8d 04 40 8d 04 81 8d 04 c0 03 c1 8d 04 80"))
+        self.assert_bytes_at_va(0x004F58F8, bytes.fromhex("83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F591F, bytes.fromhex("39 8c 80 c0 ab 58 00"))
+        self.assert_bytes_at_va(0x004F5939, bytes.fromhex("b8 ff ff ff ff"))
+
+    def test_wave44_ui_activate_step_bytes(self):
+        # FUN_004f5770 validates a nonnegative UI record index through the
+        # 21850-byte stride, requires dwords +0xc and +8, invokes the index
+        # validation boundary, always performs the middle UI boundary, and
+        # performs the final activation boundary only when validation did
+        # not return -1.
+        self.assert_bytes_at_va(0x004F5780, bytes.fromhex("83 7d 08 00"))
+        self.assert_bytes_at_va(0x004F57A0, bytes.fromhex("83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F57C4, bytes.fromhex("83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F57D6, bytes.fromhex("e8 f5 2e 00 00"))
+        self.assert_bytes_at_va(0x004F57EE, bytes.fromhex("e8 cd 06 00 00"))
+        self.assert_bytes_at_va(0x004F57FD, bytes.fromhex("e8 2e 30 00 00"))
+
+    def test_wave45_screen_slot_remove_bytes(self):
+        # FUN_00481710 compacts screen slot table 0x006510e0, skipping the
+        # argument slot, then decrements nonzero screen-count byte 0x0067dbcc.
+        self.assert_bytes_at_va(0x00481722, bytes.fromhex("a0 cc db 67 00"))
+        self.assert_bytes_at_va(0x00481756, bytes.fromhex("39 45 f8"))
+        self.assert_bytes_at_va(0x00481762, bytes.fromhex("8a 80 e0 10 65 00"))
+        self.assert_bytes_at_va(0x0048176B, bytes.fromhex("88 81 e0 10 65 00"))
+        self.assert_bytes_at_va(0x00481779, bytes.fromhex("fe 0d cc db 67 00"))
+
+    def test_wave46_reset_byte_715084_bytes(self):
+        # FUN_00402aa0 is an empty-bodied reset helper whose only write clears
+        # byte 0x00715084.
+        self.assert_bytes_at_va(0x00402AA6, bytes.fromhex("c6 05 84 50 71 00 00"))
+
+    def test_wave47_empty_00407550_bytes(self):
+        # FUN_00407550 consists only of the standard frame setup/teardown and
+        # has no observable body.
+        self.assert_bytes_at_va(0x00407550, bytes.fromhex("55 8b ec 53 56 57 5f 5e 5b c9 c3"))
+
+    def test_wave48_empty_00409c40_bytes(self):
+        self.assert_bytes_at_va(0x00409C40, bytes.fromhex("55 8b ec 53 56 57 5f 5e 5b c9 c3"))
+
+    def test_wave49_inactive_screen_step_bytes(self):
+        # FUN_005166c0 selects the inactive-screen display car through
+        # FUN_004a1f20(dword 0x0069c998, dword 0x0069c994), stores the result
+        # and low words of those inputs, copies dword 0x006e8ed0, performs two
+        # unconditional downstream calls, selects a mode-dependent call pair
+        # through signed word 0x0067d9d6, and conditionally calls FUN_004875a0.
+        self.assert_bytes_at_va(0x005166C6, bytes.fromhex("a1 94 c9 69 00"))
+        self.assert_bytes_at_va(0x005166CC, bytes.fromhex("a1 98 c9 69 00"))
+        self.assert_bytes_at_va(0x005166D2, bytes.fromhex("e8 49 b8 f8 ff"))
+        self.assert_bytes_at_va(0x005166DA, bytes.fromhex("66 a3 00 5d 64 00"))
+        self.assert_bytes_at_va(0x005166E5, bytes.fromhex("66 a3 2c db 67 00"))
+        self.assert_bytes_at_va(0x005166F0, bytes.fromhex("66 a3 f0 8c 63 00"))
+        self.assert_bytes_at_va(0x005166F6, bytes.fromhex("a1 d0 8e 6e 00"))
+        self.assert_bytes_at_va(0x005166FB, bytes.fromhex("a3 04 c7 6d 00"))
+        self.assert_bytes_at_va(0x00516700, bytes.fromhex("e8 8b 24 00 00"))
+        self.assert_bytes_at_va(0x00516705, bytes.fromhex("e8 e6 5b ff ff"))
+        self.assert_bytes_at_va(0x00516719, bytes.fromhex("e8 92 55 01 00"))
+        self.assert_bytes_at_va(0x00516723, bytes.fromhex("e8 f8 9c f6 ff"))
+        self.assert_bytes_at_va(0x00516737, bytes.fromhex("e8 64 0e f7 ff"))
+
+    def test_wave50_player_message_step_bytes(self):
+        # FUN_005131c0 is inactive only when both signed control words
+        # 0x0066d40a and 0x0067d9d6 are zero. Otherwise it clears three
+        # control fields, reads a bit field through the exact player*87 byte
+        # scaling chain, either calls FUN_00516460 when bit zero is set, or
+        # forwards the three inputs to FUN_00513600 and dispatches the final
+        # callback indirectly through FUN_004a20c0 only when FUN_004112e0 is
+        # nonzero.
+        self.assert_bytes_at_va(0x005131C6, bytes.fromhex("0f bf 05 0a d4 66 00"))
+        self.assert_bytes_at_va(0x005131D5, bytes.fromhex("0f bf 05 d6 d9 67 00"))
+        self.assert_bytes_at_va(0x005131E9, bytes.fromhex("c7 05 28 d8 67 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x005131F3, bytes.fromhex("c7 05 2c e1 54 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x005131FD, bytes.fromhex("c6 05 2a db 67 00 00"))
+        self.assert_bytes_at_va(0x00513209, bytes.fromhex("8d 04 80 8d 04 41 8d 04 c0 2b c1"))
+        self.assert_bytes_at_va(0x00513214, bytes.fromhex("0f bf 80 d4 15 65 00"))
+        self.assert_bytes_at_va(0x00513223, bytes.fromhex("e8 38 32 00 00"))
+        self.assert_bytes_at_va(0x00513239, bytes.fromhex("e8 c2 03 00 00"))
+        self.assert_bytes_at_va(0x00513241, bytes.fromhex("e8 9a e0 ef ff"))
+        self.assert_bytes_at_va(0x00513255, bytes.fromhex("e8 66 ee f8 ff"))
+        self.assert_bytes_at_va(0x00513262, bytes.fromhex("e8 29 04 00 00"))
+
+    def test_wave51_player_message_prepare_bytes(self):
+        # FUN_00513600 records its first input, resolves a group value through
+        # FUN_0050bbd0(first, second), reselects the display car through
+        # FUN_004a1f20(second, first), invokes FUN_00489940 with that display
+        # car, mirrors the three inputs, and copies byte +0x511 from the
+        # selected car-scaled 1542-byte team record into dword 0x0054dfa4.
+        self.assert_bytes_at_va(0x00513609, bytes.fromhex("a3 94 c9 69 00"))
+        self.assert_bytes_at_va(0x00513616, bytes.fromhex("e8 b5 85 ff ff"))
+        self.assert_bytes_at_va(0x0051361E, bytes.fromhex("a3 98 c9 69 00"))
+        self.assert_bytes_at_va(0x0051362B, bytes.fromhex("e8 f0 e8 f8 ff"))
+        self.assert_bytes_at_va(0x00513633, bytes.fromhex("a3 9c c9 69 00"))
+        self.assert_bytes_at_va(0x0051363E, bytes.fromhex("e8 fd 62 f7 ff"))
+        self.assert_bytes_at_va(0x00513649, bytes.fromhex("a3 cc df 54 00"))
+        self.assert_bytes_at_va(0x00513651, bytes.fromhex("a3 c4 df 54 00"))
+        self.assert_bytes_at_va(0x00513659, bytes.fromhex("a3 c0 df 54 00"))
+        self.assert_bytes_at_va(0x00513665, bytes.fromhex("c1 e0 09 03 c1 03 c1 8d 04 40"))
+        self.assert_bytes_at_va(0x00513675, bytes.fromhex("8a 84 08 11 05 00 00"))
+        self.assert_bytes_at_va(0x00513681, bytes.fromhex("a3 a4 df 54 00"))
+
+    def test_wave52_callback_query_bytes(self):
+        # FUN_004112e0 conditionally invokes the imported callback-query
+        # boundary as (handle from dword 0x00713cf4, 0x68, 1, &local_byte),
+        # reads only the low result byte, returns 1 when it is zero and 0
+        # otherwise.
+        self.assert_bytes_at_va(0x004112E9, bytes.fromhex("83 3d f4 3c 71 00 00"))
+        self.assert_bytes_at_va(0x004112F6, bytes.fromhex("8d 45 fc 50 6a 01 6a 68"))
+        self.assert_bytes_at_va(0x004112FE, bytes.fromhex("a1 f4 3c 71 00"))
+        self.assert_bytes_at_va(0x00411304, bytes.fromhex("ff 15 88 05 72 00"))
+        self.assert_bytes_at_va(0x0041130C, bytes.fromhex("8a 45 fc"))
+        self.assert_bytes_at_va(0x00411317, bytes.fromhex("b8 01 00 00 00"))
+        self.assert_bytes_at_va(0x00411326, bytes.fromhex("33 c0"))
+
+    def test_wave53_callback_scheduler_bytes(self):
+        # FUN_004a20c0 calls its pre-boundary, queries FUN_004112e0, sends
+        # the callback through FUN_004a2100 when that query is nonzero but
+        # invokes the callback pointer directly when zero, then conditionally
+        # calls the post-boundary according to its second input.
+        self.assert_bytes_at_va(0x004A20C6, bytes.fromhex("e8 75 34 05 00"))
+        self.assert_bytes_at_va(0x004A20CB, bytes.fromhex("e8 10 f2 f6 ff"))
+        self.assert_bytes_at_va(0x004A20DC, bytes.fromhex("e8 1f 00 00 00"))
+        self.assert_bytes_at_va(0x004A20E9, bytes.fromhex("ff 55 08"))
+        self.assert_bytes_at_va(0x004A20EC, bytes.fromhex("83 7d 0c 00"))
+        self.assert_bytes_at_va(0x004A20F6, bytes.fromhex("e8 b5 34 05 00"))
+
+    def test_wave54_bit_blocked_screen_step_bytes(self):
+        # FUN_00516460 clears dword 0x0071be78, optionally forwards word
+        # 0x006dc7e0 when both network dwords are set, then selects among
+        # network inactive-screen paths, presenter refresh, display-car copy
+        # and a final player-message recursion through FUN_005131c0. Its
+        # ordering includes a possible duplicate FUN_004449a0 translation.
+        self.assert_bytes_at_va(0x00516469, bytes.fromhex("c7 05 78 be 71 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x00516473, bytes.fromhex("83 3d ee b2 57 00 00"))
+        self.assert_bytes_at_va(0x00516480, bytes.fromhex("83 3d e6 b2 57 00 00"))
+        self.assert_bytes_at_va(0x00516495, bytes.fromhex("e8 86 b0 01 00"))
+        self.assert_bytes_at_va(0x005164C6, bytes.fromhex("e8 85 d6 01 00"))
+        self.assert_bytes_at_va(0x005164CB, bytes.fromhex("e8 f0 01 00 00"))
+        self.assert_bytes_at_va(0x005164D5, bytes.fromhex("c6 05 c6 d9 67 00 01"))
+        self.assert_bytes_at_va(0x00516505, bytes.fromhex("e8 86 b2 f6 ff"))
+        self.assert_bytes_at_va(0x00516554, bytes.fromhex("e8 47 e4 f2 ff"))
+        self.assert_bytes_at_va(0x00516569, bytes.fromhex("66 a3 00 5d 64 00"))
+        self.assert_bytes_at_va(0x0051656F, bytes.fromhex("e8 1c 26 00 00"))
+        self.assert_bytes_at_va(0x00516576, bytes.fromhex("e8 55 48 ff ff"))
+        self.assert_bytes_at_va(0x00516589, bytes.fromhex("e8 12 e4 f2 ff"))
+        self.assert_bytes_at_va(0x005165AD, bytes.fromhex("e8 0e 01 00 00"))
+        self.assert_bytes_at_va(0x005165B7, bytes.fromhex("c6 05 68 d2 66 00 01"))
+        self.assert_bytes_at_va(0x005165BE, bytes.fromhex("c6 05 80 50 71 00 00"))
+        self.assert_bytes_at_va(0x005165D7, bytes.fromhex("e8 e4 cb ff ff"))
+
+    def test_wave55_network_alternate_screen_bytes(self):
+        # FUN_005165f0 copies the prepared display car, extracts word +0x24
+        # and byte +0x26 through the exact 1542-byte team-record scaling
+        # chain, then performs its fixed helper, imported-window, text,
+        # redraw and six-argument display boundaries in original order.
+        self.assert_bytes_at_va(0x005165FE, bytes.fromhex("66 a3 00 5d 64 00"))
+        self.assert_bytes_at_va(0x0051660B, bytes.fromhex("c1 e0 09 03 c1 03 c1 8d 04 40"))
+        self.assert_bytes_at_va(0x0051661B, bytes.fromhex("66 8b 44 08 24"))
+        self.assert_bytes_at_va(0x00516620, bytes.fromhex("66 a3 f0 8c 63 00"))
+        self.assert_bytes_at_va(0x0051663D, bytes.fromhex("8a 44 08 26"))
+        self.assert_bytes_at_va(0x00516646, bytes.fromhex("66 a3 2c db 67 00"))
+        self.assert_bytes_at_va(0x0051664C, bytes.fromhex("e8 3f 25 00 00"))
+        self.assert_bytes_at_va(0x00516655, bytes.fromhex("e8 c6 97 f3 ff"))
+        self.assert_bytes_at_va(0x00516672, bytes.fromhex("ff 15 a0 08 72 00"))
+        self.assert_bytes_at_va(0x00516687, bytes.fromhex("e8 d4 16 ff ff"))
+        self.assert_bytes_at_va(0x0051668F, bytes.fromhex("e8 5c 40 ff ff"))
+        self.assert_bytes_at_va(0x005166A6, bytes.fromhex("e8 95 05 ff ff"))
+
+    def test_wave56_empty_00410f40_bytes(self):
+        self.assert_bytes_at_va(0x00410F40, bytes.fromhex("55 8b ec 53 56 57 5f 5e 5b c9 c3"))
+
+    def test_wave57_ui_middle_step_bytes(self):
+        # FUN_004f5ec0 queries a 16-byte window rectangle, scales the current
+        # UI record index by the exact 21850-byte stride, then uses record
+        # flag byte +0xc4: bit 4 selects menu forwarding, bit 1 enables an
+        # optional record callback and bit 8 gates geometry forwarding in
+        # that path; without bit 1 geometry forwarding is unconditional.
+        self.assert_bytes_at_va(0x004F5EC9, bytes.fromhex("8d 45 f0 50"))
+        self.assert_bytes_at_va(0x004F5ED3, bytes.fromhex("ff 15 d0 07 72 00"))
+        self.assert_bytes_at_va(0x004F5EE0, bytes.fromhex("c1 e0 03 8d 04 40 8d 04 81 8d 04 c0 03 c1 8d 04 80"))
+        self.assert_bytes_at_va(0x004F5EF1, bytes.fromhex("f6 84 80 d4 ab 58 00 04"))
+        self.assert_bytes_at_va(0x004F5F01, bytes.fromhex("e8 ca 8b f5 ff"))
+        self.assert_bytes_at_va(0x004F5F26, bytes.fromhex("f6 84 80 d4 ab 58 00 01"))
+        self.assert_bytes_at_va(0x004F5F39, bytes.fromhex("83 3c 85 10 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F5F4C, bytes.fromhex("ff 14 85 10 ab 58 00"))
+        self.assert_bytes_at_va(0x004F5F6B, bytes.fromhex("f6 84 80 d4 ab 58 00 08"))
+        self.assert_bytes_at_va(0x004F5F93, bytes.fromhex("e8 18 01 00 00"))
+        self.assert_bytes_at_va(0x004F5FBA, bytes.fromhex("e8 f1 00 00 00"))
+
+    def test_wave58_ui_activation_step_bytes(self):
+        # FUN_004f8830 pops one entry from byte count 0x0071b344, probes the
+        # candidate record window through its exact 21850-byte stride, and on
+        # success restores five dword slots from the per-entry tables before
+        # invoking FUN_004f81f0. Empty and inactive paths use distinct
+        # imported-boundary constants; an invalid nonzero candidate uses
+        # FUN_004f50e0(0).
+        self.assert_bytes_at_va(0x004F883B, bytes.fromhex("a0 44 b3 71 00"))
+        self.assert_bytes_at_va(0x004F8848, bytes.fromhex("fe 0d 44 b3 71 00"))
+        self.assert_bytes_at_va(0x004F8855, bytes.fromhex("83 3c 85 a0 01 5b 00 00"))
+        self.assert_bytes_at_va(0x004F8865, bytes.fromhex("ff 15 9c 08 72 00"))
+        self.assert_bytes_at_va(0x004F887C, bytes.fromhex("8b 04 85 e0 aa 58 00"))
+        self.assert_bytes_at_va(0x004F889C, bytes.fromhex("8b 84 80 cc ab 58 00"))
+        self.assert_bytes_at_va(0x004F88A4, bytes.fromhex("ff 15 d8 07 72 00"))
+        self.assert_bytes_at_va(0x004F88BF, bytes.fromhex("a3 3c b3 71 00"))
+        self.assert_bytes_at_va(0x004F88CB, bytes.fromhex("8b 04 85 d0 01 5b 00"))
+        self.assert_bytes_at_va(0x004F88DE, bytes.fromhex("8b 04 85 40 01 5b 00"))
+        self.assert_bytes_at_va(0x004F88F1, bytes.fromhex("8b 04 85 70 01 5b 00"))
+        self.assert_bytes_at_va(0x004F8904, bytes.fromhex("8b 04 85 a0 01 5b 00"))
+        self.assert_bytes_at_va(0x004F8916, bytes.fromhex("e8 d5 f8 ff ff"))
+        self.assert_bytes_at_va(0x004F8925, bytes.fromhex("e8 b6 c7 ff ff"))
+        self.assert_bytes_at_va(0x004F8934, bytes.fromhex("ff 15 9c 08 72 00"))
+
+    def test_wave59_ui_validation_step_bytes(self):
+        # FUN_004f86d0 rejects a full ten-entry history or index -1, otherwise
+        # pushes five current state dwords into the per-entry tables, selects
+        # the requested record, reads its window and three state dwords
+        # through the exact 21850-byte scale-chain offsets, invokes
+        # FUN_004f81f0(index), increments the history byte and returns index.
+        self.assert_bytes_at_va(0x004F86D8, bytes.fromhex("a0 44 b3 71 00"))
+        self.assert_bytes_at_va(0x004F86DD, bytes.fromhex("83 f8 0a"))
+        self.assert_bytes_at_va(0x004F86E6, bytes.fromhex("83 7d 08 ff"))
+        self.assert_bytes_at_va(0x004F8702, bytes.fromhex("ff 15 9c 08 72 00"))
+        self.assert_bytes_at_va(0x004F871F, bytes.fromhex("89 04 8d d0 01 5b 00"))
+        self.assert_bytes_at_va(0x004F8733, bytes.fromhex("89 04 8d 40 01 5b 00"))
+        self.assert_bytes_at_va(0x004F8747, bytes.fromhex("89 04 8d 70 01 5b 00"))
+        self.assert_bytes_at_va(0x004F875B, bytes.fromhex("89 04 8d a0 01 5b 00"))
+        self.assert_bytes_at_va(0x004F876F, bytes.fromhex("89 04 8d e0 aa 58 00"))
+        self.assert_bytes_at_va(0x004F8779, bytes.fromhex("a3 3c b3 71 00"))
+        self.assert_bytes_at_va(0x004F879B, bytes.fromhex("a3 40 3d 71 00"))
+        self.assert_bytes_at_va(0x004F87B6, bytes.fromhex("8b 84 80 06 01 59 00"))
+        self.assert_bytes_at_va(0x004F87D8, bytes.fromhex("8b 84 80 02 01 59 00"))
+        self.assert_bytes_at_va(0x004F87FA, bytes.fromhex("8b 84 80 0a 01 59 00"))
+        self.assert_bytes_at_va(0x004F880A, bytes.fromhex("e8 e1 f9 ff ff"))
+        self.assert_bytes_at_va(0x004F8812, bytes.fromhex("fe 05 44 b3 71 00"))
+
+    def test_wave60_ui_final_step_bytes(self):
+        # FUN_004f6bb0 looks up key 7, pushes it through FUN_004f86d0, gates
+        # the three-argument FUN_004f7070 call on the corrected UI record
+        # active/window dwords, performs two extra helpers only when the
+        # second input is zero, always invokes activation restore FUN_004f8830,
+        # and contains a network countdown whose local initial value makes the
+        # packet branch dead within each invocation.
+        self.assert_bytes_at_va(0x004F6BBB, bytes.fromhex("e8 00 ed ff ff"))
+        self.assert_bytes_at_va(0x004F6BC6, bytes.fromhex("c7 45 fc 04 00 00 00"))
+        self.assert_bytes_at_va(0x004F6BDB, bytes.fromhex("e8 f0 1a 00 00"))
+        self.assert_bytes_at_va(0x004F6BFB, bytes.fromhex("83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F6C21, bytes.fromhex("83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F6C39, bytes.fromhex("e8 32 04 00 00"))
+        self.assert_bytes_at_va(0x004F6C4B, bytes.fromhex("e8 00 a8 fa ff"))
+        self.assert_bytes_at_va(0x004F6C50, bytes.fromhex("e8 7b f3 ff ff"))
+        self.assert_bytes_at_va(0x004F6C55, bytes.fromhex("e8 d6 1b 00 00"))
+        self.assert_bytes_at_va(0x004F6C67, bytes.fromhex("83 3d ee b2 57 00 02"))
+        self.assert_bytes_at_va(0x004F6C81, bytes.fromhex("0f bf 05 0a d4 66 00"))
+        self.assert_bytes_at_va(0x004F6CA6, bytes.fromhex("ff 4d fc"))
+        self.assert_bytes_at_va(0x004F6CC6, bytes.fromhex("e8 95 bc 03 00"))
+
+    def test_wave61_ui_repaint_step_bytes(self):
+        # FUN_004f5fd0 queries the current 16-byte window rectangle and then
+        # invokes FUN_004f60b0 with the exact tuple (current record, left,
+        # top, width, height, 0).
+        self.assert_bytes_at_va(0x004F5FD9, bytes.fromhex("8d 45 f0 50"))
+        self.assert_bytes_at_va(0x004F5FE3, bytes.fromhex("ff 15 d0 07 72 00"))
+        self.assert_bytes_at_va(0x004F5FEB, bytes.fromhex("8b 45 fc 2b 45 f4"))
+        self.assert_bytes_at_va(0x004F5FF2, bytes.fromhex("8b 45 f8 2b 45 f0"))
+        self.assert_bytes_at_va(0x004F6007, bytes.fromhex("e8 a4 00 00 00"))
+
+    def test_wave62_ui_zero_display_step_bytes(self):
+        # FUN_004a1450 always resolves words 0x00638cf0/0x0067db2c through
+        # FUN_004417d0 and decrements the result before testing word
+        # 0x0066d40a. The active path draws two rectangles, writes byte
+        # 0x006dd4f8, formats the bounded result, emits two text boundaries
+        # using exact argument tuples, scales the selector by 3704 for a
+        # byte table and by 20 for the selected string, then calls FUN_004a1580.
+        self.assert_bytes_at_va(0x004A1459, bytes.fromhex("0f bf 05 2c db 67 00"))
+        self.assert_bytes_at_va(0x004A1461, bytes.fromhex("0f bf 05 f0 8c 63 00"))
+        self.assert_bytes_at_va(0x004A1469, bytes.fromhex("e8 62 03 fa ff"))
+        self.assert_bytes_at_va(0x004A1471, bytes.fromhex("48"))
+        self.assert_bytes_at_va(0x004A1475, bytes.fromhex("0f bf 05 0a d4 66 00"))
+        self.assert_bytes_at_va(0x004A1496, bytes.fromhex("e8 d5 66 f8 ff"))
+        self.assert_bytes_at_va(0x004A14AE, bytes.fromhex("e8 bd 66 f8 ff"))
+        self.assert_bytes_at_va(0x004A14B6, bytes.fromhex("c6 05 f8 d4 6d 00 dc"))
+        self.assert_bytes_at_va(0x004A14C1, bytes.fromhex("e8 ea 72 f6 ff"))
+        self.assert_bytes_at_va(0x004A14D3, bytes.fromhex("e8 ec 86 09 00"))
+        self.assert_bytes_at_va(0x004A14E5, bytes.fromhex("e8 b6 24 f6 ff"))
+        self.assert_bytes_at_va(0x004A150D, bytes.fromhex("8a 04 85 30 eb 69 00"))
+        self.assert_bytes_at_va(0x004A1525, bytes.fromhex("e8 76 24 f6 ff"))
+        self.assert_bytes_at_va(0x004A152D, bytes.fromhex("e8 4e 00 00 00"))
+
+    def test_wave63_display_pair_helper_bytes(self):
+        # FUN_004a1540 performs two fixed four-argument display-boundary
+        # calls in order: (0x1a, 6, 0x82, 0xe), then (0xa6, 6, 0x7f, 0xe).
+        self.assert_bytes_at_va(0x004A1546, bytes.fromhex("6a 0e 68 82 00 00 00 6a 06 6a 1a"))
+        self.assert_bytes_at_va(0x004A1551, bytes.fromhex("e8 4a c1 fa ff"))
+        self.assert_bytes_at_va(0x004A1559, bytes.fromhex("6a 0e 6a 7f 6a 06 68 a6 00 00 00"))
+        self.assert_bytes_at_va(0x004A1564, bytes.fromhex("e8 37 c1 fa ff"))
+
+    def test_wave64_display_status_step_bytes(self):
+        # FUN_004a1580 draws two fixed rectangles, writes byte 0x006dd4f8,
+        # selects the first status resource through display-car comparison,
+        # car field +0x4e4 and pit phase +0x1a, formats either no values or
+        # the three 14-byte-strided split words, then selects the second
+        # resource through car field +0x4f4 and formats either no values or
+        # fields +0x4f4/+0x4f6/+0x4f8 before two exact text-boundary tuples.
+        self.assert_bytes_at_va(0x004A1599, bytes.fromhex("e8 d2 65 f8 ff"))
+        self.assert_bytes_at_va(0x004A15B1, bytes.fromhex("e8 ba 65 f8 ff"))
+        self.assert_bytes_at_va(0x004A15B9, bytes.fromhex("c6 05 f8 d4 6d 00 0a"))
+        self.assert_bytes_at_va(0x004A15C0, bytes.fromhex("0f bf 05 00 5d 64 00"))
+        self.assert_bytes_at_va(0x004A15C7, bytes.fromhex("0f bf 0d 6a d2 66 00"))
+        self.assert_bytes_at_va(0x004A15EF, bytes.fromhex("0f bf 84 08 e4 04 00 00"))
+        self.assert_bytes_at_va(0x004A160C, bytes.fromhex("68 05 1c 00 00"))
+        self.assert_bytes_at_va(0x004A1652, bytes.fromhex("0f bf 44 08 1a"))
+        self.assert_bytes_at_va(0x004A166A, bytes.fromhex("68 71 26 00 00"))
+        self.assert_bytes_at_va(0x004A16A1, bytes.fromhex("68 06 1c 00 00"))
+        self.assert_bytes_at_va(0x004A16C7, bytes.fromhex("0f bf 04 45 1c 88 63 00"))
+        self.assert_bytes_at_va(0x004A171E, bytes.fromhex("e8 7d 22 f6 ff"))
+        self.assert_bytes_at_va(0x004A173F, bytes.fromhex("0f bf 84 08 f4 04 00 00"))
+        self.assert_bytes_at_va(0x004A175C, bytes.fromhex("68 07 1c 00 00"))
+        self.assert_bytes_at_va(0x004A17F9, bytes.fromhex("68 08 1c 00 00"))
+        self.assert_bytes_at_va(0x004A182E, bytes.fromhex("e8 6d 21 f6 ff"))
+
+    def test_wave66_ui_record_close_step_bytes(self):
+        # FUN_004f50e0 gates all work on the selected 21850-byte UI record's
+        # window dword (+0x0c) and active dword (+0x08). If the transient
+        # window handle and its companion dword are both nonzero it issues
+        # the exact two imported window-boundary tuples and clears the handle.
+        # It then invokes two window-close boundaries and FUN_004f81f0(index).
+        self.assert_bytes_at_va(0x004F50FC, bytes.fromhex("83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F5120, bytes.fromhex("83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F512E, bytes.fromhex("83 3d 00 50 71 00 00"))
+        self.assert_bytes_at_va(0x004F513B, bytes.fromhex("83 3d 10 57 6e 00 00"))
+        self.assert_bytes_at_va(0x004F5156, bytes.fromhex("ff 15 90 07 72 00"))
+        self.assert_bytes_at_va(0x004F516E, bytes.fromhex("ff 15 84 07 72 00"))
+        self.assert_bytes_at_va(0x004F5174, bytes.fromhex("c7 05 00 50 71 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F519C, bytes.fromhex("ff 15 a4 08 72 00"))
+        self.assert_bytes_at_va(0x004F51C0, bytes.fromhex("ff 15 cc 07 72 00"))
+        self.assert_bytes_at_va(0x004F51CA, bytes.fromhex("e8 21 30 00 00"))
+
+    def test_wave67_ui_record_gate_step_bytes(self):
+        # FUN_004f51e0 rejects a negative record index and requires both the
+        # selected 21850-byte UI record window dword (+0x0c) and active dword
+        # (+0x08) before forwarding the unchanged index to FUN_004f5250.
+        self.assert_bytes_at_va(0x004F51E6, bytes.fromhex("83 7d 08 00"))
+        self.assert_bytes_at_va(0x004F5206, bytes.fromhex("83 bc 80 cc ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F522A, bytes.fromhex("83 bc 80 c8 ab 58 00 00"))
+        self.assert_bytes_at_va(0x004F523C, bytes.fromhex("e8 0f 00 00 00"))
+
+    def test_wave68_ui_record_action_step_bytes(self):
+        # FUN_004f5250 ignores record zero. For nonzero records it performs
+        # the exact cleanup ordering: FUN_0044e090(record +0x5546), imported
+        # close of record +0x554e, clears +0x554e/+0x554a, imported close of
+        # window +0x0c, clears active/window +0x08/+0x0c, then decrements the
+        # record key into a seven-entry jump table. Keys 3 and 7 look up and
+        # gate keys 7 and 3; key 1 clears dword 0x0066d264 and calls
+        # FUN_004810e0. Every terminal path calls FUN_004f50e0(0), and the
+        # final sound/helper boundary is gated by dword 0x00695f00 and keys
+        # one through six.
+        self.assert_bytes_at_va(0x004F5259, bytes.fromhex("83 7d 08 00"))
+        self.assert_bytes_at_va(0x004F5279, bytes.fromhex("8b 84 80 06 01 59 00"))
+        self.assert_bytes_at_va(0x004F5281, bytes.fromhex("e8 0a 8e f5 ff"))
+        self.assert_bytes_at_va(0x004F529F, bytes.fromhex("8b 84 80 0e 01 59 00"))
+        self.assert_bytes_at_va(0x004F52C3, bytes.fromhex("c7 84 80 0e 01 59 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F52E4, bytes.fromhex("c7 84 80 0a 01 59 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F530D, bytes.fromhex("ff 15 7c 08 72 00"))
+        self.assert_bytes_at_va(0x004F5329, bytes.fromhex("c7 84 80 c8 ab 58 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F534A, bytes.fromhex("c7 84 80 cc ab 58 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F536B, bytes.fromhex("8b 84 80 c0 ab 58 00"))
+        self.assert_bytes_at_va(0x004F542C, bytes.fromhex("ff 4d fc"))
+        self.assert_bytes_at_va(0x004F543C, bytes.fromhex("ff 24 85 43 54 4f 00"))
+        self.assert_bytes_at_va(0x004F53A4, bytes.fromhex("c7 05 64 d2 66 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x004F53AE, bytes.fromhex("e8 2d bd f8 ff"))
+        self.assert_bytes_at_va(0x004F5461, bytes.fromhex("e8 7a fc ff ff"))
+        self.assert_bytes_at_va(0x004F5469, bytes.fromhex("81 3d 00 5f 69 00 50 12 48 00"))
+        self.assert_bytes_at_va(0x004F54C8, bytes.fromhex("e8 23 cf f8 ff"))
+
+    def test_wave39_frame_presenter_bytes(self):
+        # FUN_00481790 re-reads the screen-count gate. A nonzero count sends
+        # the first slot player's record+0x24/+0x26 values through
+        # FUN_005131c0(player, byte, 1), then invokes FUN_00481710(0); zero
+        # instead invokes the inactive-screen helper FUN_005166c0.
+        self.assert_bytes_at_va(0x00481796, bytes.fromhex("e8 55 ff ff ff"))
+        self.assert_bytes_at_va(0x004817A3, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x004817A7, bytes.fromhex("a0 e0 10 65 00"))
+        self.assert_bytes_at_va(0x004817AC, bytes.fromhex("8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"))
+        self.assert_bytes_at_va(0x004817E1, bytes.fromhex("0f bf 44 08 24"))
+        self.assert_bytes_at_va(0x004817E7, bytes.fromhex("e8 d4 19 09 00"))
+        self.assert_bytes_at_va(0x004817EF, bytes.fromhex("6a 00 e8 1a ff ff ff"))
+        self.assert_bytes_at_va(0x004817FE, bytes.fromhex("e8 bd 4e 09 00"))
+
+    def test_wave30_car_reposition_bytes(self):
+        # FUN_0050c940 subtracts its second argument from signed word
+        # 0x0066d3b4, stores the low word as car+4, clears service/pace
+        # fields, selects normal-driving state 8, marks pit phase -1,
+        # reloads x/y from the seven-word track rows four pixels before the
+        # even-position row, then invokes empty downstream FUN_0049d630.
+        self.assert_bytes_at_va(0x0050C946, bytes.fromhex("0f bf 05 b4 d3 66 00"))
+        self.assert_bytes_at_va(0x0050C94D, bytes.fromhex("2b 45 0c"))
+        self.assert_bytes_at_va(0x0050C965, bytes.fromhex("66 89 44 11 04"))
+        self.assert_bytes_at_va(0x0050C97F, bytes.fromhex("66 c7 44 08 28 00 00"))
+        self.assert_bytes_at_va(0x0050C99B, bytes.fromhex("66 c7 44 08 7a 00 00"))
+        self.assert_bytes_at_va(0x0050C9B7, bytes.fromhex("66 c7 44 08 06 08 00"))
+        self.assert_bytes_at_va(0x0050C9D3, bytes.fromhex("66 c7 44 08 1a ff ff"))
+        self.assert_bytes_at_va(0x0050C9F4, bytes.fromhex("83 e0 fe"))
+        self.assert_bytes_at_va(0x0050CA01, bytes.fromhex("0f bf 80 a2 11 68 00"))
+        self.assert_bytes_at_va(0x0050CA4B, bytes.fromhex("0f bf 80 a4 11 68 00"))
+        self.assert_bytes_at_va(0x0050CA73, bytes.fromhex("e8 b8 0b f9 ff"))
+
+    def test_wave29_display_car_select_bytes(self):
+        # FUN_004a1f20 first probes car arg1+arg2*3, requiring state not
+        # 0x8e and participation below 8. If that probe fails it scans all
+        # 39 cars for team word +0x24 == arg2, byte +0x26 == arg1 and state
+        # not 0x8e, falling back to signed word 0x00645d00.
+        self.assert_bytes_at_va(0x004A1F29, bytes.fromhex("0f bf 05 00 5d 64 00"))
+        self.assert_bytes_at_va(0x004A1F3A, bytes.fromhex("8b 45 0c 8d 04 40 03 45 08"))
+        self.assert_bytes_at_va(0x004A1F5B, bytes.fromhex("0f bf 44 08 06"))
+        self.assert_bytes_at_va(0x004A1F80, bytes.fromhex("8a 84 08 14 05 00 00"))
+        self.assert_bytes_at_va(0x004A1FB3, bytes.fromhex("ff 45 f8"))
+        self.assert_bytes_at_va(0x004A1FB6, bytes.fromhex("83 7d f8 27"))
+        self.assert_bytes_at_va(0x004A1FD5, bytes.fromhex("0f bf 44 08 24"))
+        self.assert_bytes_at_va(0x004A1FF8, bytes.fromhex("8a 44 08 26"))
+        self.assert_bytes_at_va(0x004A201F, bytes.fromhex("0f bf 44 08 06"))
+        self.assert_bytes_at_va(0x004A203C, bytes.fromhex("8b 45 fc"))
+
+    def test_wave28_frame_preflight_reset_bytes(self):
+        # FUN_004816a0, FUN_00520e30 and FUN_00528030 are the three tiny
+        # pre-loop reset calls in FUN_0048b350. Each stores zero to one
+        # controlled global and returns without other work.
+        self.assert_bytes_at_va(0x004816A6, bytes.fromhex("c6 05 cc db 67 00 00"))
+        self.assert_bytes_at_va(0x00520E36, bytes.fromhex("c7 05 0c e5 66 00 00 00 00 00"))
+        self.assert_bytes_at_va(0x00528036, bytes.fromhex("c7 05 a8 d3 66 00 00 00 00 00"))
+
+    def test_wave27_safety_car_step_bytes(self):
+        # FUN_004abdd0 consumes one x7 rand roll after the display-blocker
+        # gate, scans the active ordering index through FUN_004a0a20,
+        # either emits the form-4 safety commentary tuple and increments
+        # the counter or terminates the stage by storing the limit and byte
+        # 2. A repeated ordering index terminates without commentary.
+        self.assert_bytes_at_va(0x004ABDD9, bytes.fromhex("83 3d ec 91 71 00 00"))
+        self.assert_bytes_at_va(0x004ABDEB, bytes.fromhex("8d 0c c5 00 00 00 00 2b c8"))
+        self.assert_bytes_at_va(0x004ABE06, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x004ABE09, bytes.fromhex("39 05 3c 12 65 00"))
+        self.assert_bytes_at_va(0x004ABE1B, bytes.fromhex("e8 00 4c ff ff"))
+        self.assert_bytes_at_va(0x004ABE29, bytes.fromhex("39 05 9c 87 71 00"))
+        self.assert_bytes_at_va(0x004ABE35, bytes.fromhex("c7 05 9c 87 71 00 ff ff ff ff"))
+        self.assert_bytes_at_va(0x004ABE47, bytes.fromhex("c6 05 cc d1 66 00 02"))
+        self.assert_bytes_at_va(0x004ABE74, bytes.fromhex("0f bf 44 08 22"))
+        self.assert_bytes_at_va(0x004ABE88, bytes.fromhex("0f be 80 20 db 6a 00"))
+        self.assert_bytes_at_va(0x004ABEA4, bytes.fromhex("ff 05 3c 12 65 00"))
+        self.assert_bytes_at_va(0x004ABEB2, bytes.fromhex("a3 3c 12 65 00"))
+        self.assert_bytes_at_va(0x004ABEB7, bytes.fromhex("c6 05 cc d1 66 00 02"))
+
+    def test_wave26_safety_commentary_tick_bytes(self):
+        # FUN_004abcf0 gates on the safety/commentary counter and display
+        # blocker, consumes one x7 rand roll, selects a driver-index word
+        # either at 0x006b1ca2 or counter*26 bytes later, reads the signed
+        # driver personality byte through the 174-byte record stride, emits
+        # one of two FUN_004b4010 tuples and increments the counter.
+        self.assert_bytes_at_va(0x004ABCF6, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x004ABCF9, bytes.fromhex("39 05 3c 12 65 00"))
+        self.assert_bytes_at_va(0x004ABD05, bytes.fromhex("83 3d ec 91 71 00 00"))
+        self.assert_bytes_at_va(0x004ABD17, bytes.fromhex("8d 0c c5 00 00 00 00 2b c8"))
+        self.assert_bytes_at_va(0x004ABD20, bytes.fromhex("bb ff 7f 00 00 8b c1 99 f7 fb"))
+        self.assert_bytes_at_va(0x004ABD45, bytes.fromhex("0f bf 05 a2 1c 6b 00"))
+        self.assert_bytes_at_va(0x004ABD5B, bytes.fromhex("0f be 80 20 db 6a 00"))
+        self.assert_bytes_at_va(0x004ABD87, bytes.fromhex("0f bf 84 08 a2 1c 6b 00"))
+        self.assert_bytes_at_va(0x004ABD9E, bytes.fromhex("0f be 80 20 db 6a 00"))
+        self.assert_bytes_at_va(0x004ABDBA, bytes.fromhex("ff 05 3c 12 65 00"))
+
+    def test_wave25_frame_order_sort_bytes(self):
+        # FUN_004abed0 builds a thirty-nine-entry index array and a key
+        # array using signed position word +0x04 for active cars or -3 for
+        # inactive cars, bubble-sorts descending adjacent keys over 38x38
+        # iterations, then writes the first 26 sorted indexes as words to
+        # the frame-order table at 0x00651480.
+        self.assert_bytes_at_va(0x004ABEF1, bytes.fromhex("83 bd 5c ff ff ff 27"))
+        self.assert_bytes_at_va(0x004ABF0A, bytes.fromhex("89 84 8d 64 ff ff ff"))
+        self.assert_bytes_at_va(0x004ABF37, bytes.fromhex("8a 0d 37 dc 66 00"))
+        self.assert_bytes_at_va(0x004ABF71, bytes.fromhex("83 c1 14"))
+        self.assert_bytes_at_va(0x004ABFA8, bytes.fromhex("c7 84 85 bc fe ff ff fd ff ff ff"))
+        self.assert_bytes_at_va(0x004ABFD0, bytes.fromhex("0f bf 44 08 04"))
+        self.assert_bytes_at_va(0x004ABFFC, bytes.fromhex("83 bd 5c ff ff ff 26"))
+        self.assert_bytes_at_va(0x004AC01E, bytes.fromhex("83 bd 58 ff ff ff 26"))
+        self.assert_bytes_at_va(0x004AC03E, bytes.fromhex("39 8c 85 c0 fe ff ff"))
+        self.assert_bytes_at_va(0x004AC091, bytes.fromhex("8b 84 85 68 ff ff ff"))
+        self.assert_bytes_at_va(0x004AC0A4, bytes.fromhex("8b 84 85 64 ff ff ff"))
+        self.assert_bytes_at_va(0x004AC0EF, bytes.fromhex("83 bd 5c ff ff ff 1a"))
+        self.assert_bytes_at_va(0x004AC10F, bytes.fromhex("66 89 04 4d 80 14 65 00"))
+
+    def test_wave24_driver_speed_step_bytes(self):
+        # FUN_00523930 derives a team/seat setup record, reads the signed
+        # track-row speed class, applies the +0x7a reduction and race-mode
+        # ordering-scan boost, accumulates signed pace into dword +0x536,
+        # degrades it through team/setup controls, clamps or advances the
+        # curve index, interpolates the +0x53c/+0x540 dword pair, and writes
+        # the low word to +0x530.
+        self.assert_bytes_at_va(0x0052394E, bytes.fromhex("8a 44 08 26"))
+        self.assert_bytes_at_va(0x00523957, bytes.fromhex("8d 04 c0 c1 e0 04"))
+        self.assert_bytes_at_va(0x00523972, bytes.fromhex("0f bf 4c 11 24"))
+        self.assert_bytes_at_va(0x00523977, bytes.fromhex("8d 0c 49 8d 0c c9 c1 e1 04"))
+        self.assert_bytes_at_va(0x00523982, bytes.fromhex("05 80 47 6b 00"))
+        self.assert_bytes_at_va(0x005239A4, bytes.fromhex("83 e0 fe"))
+        self.assert_bytes_at_va(0x005239AC, bytes.fromhex("c1 e0 03 2b c1"))
+        self.assert_bytes_at_va(0x005239B1, bytes.fromhex("0f bf 80 aa 11 68 00"))
+        self.assert_bytes_at_va(0x005239D5, bytes.fromhex("83 f8 01"))
+        self.assert_bytes_at_va(0x00523A06, bytes.fromhex("a0 37 dc 66 00"))
+        self.assert_bytes_at_va(0x00523A65, bytes.fromhex("e8 b6 cf f7 ff"))
+        self.assert_bytes_at_va(0x00523AA5, bytes.fromhex("0f bf 05 aa 11 68 00"))
+        self.assert_bytes_at_va(0x00523AE1, bytes.fromhex("01 84 11 36 05 00 00"))
+        self.assert_bytes_at_va(0x00523B12, bytes.fromhex("8a 04 85 3b eb 69 00"))
+        self.assert_bytes_at_va(0x00523CBB, bytes.fromhex("81 bc 08 36 05 00 00 b0 36 00 00"))
+        self.assert_bytes_at_va(0x00523D48, bytes.fromhex("c7 84 08 36 05 00 00 40 1f 00 00"))
+        self.assert_bytes_at_va(0x00523F03, bytes.fromhex("0f af 84 11 36 05 00 00"))
+        self.assert_bytes_at_va(0x00523F0B, bytes.fromhex("b9 80 3e 00 00 2b d2 f7 f1"))
+        self.assert_bytes_at_va(0x00524057, bytes.fromhex("99 f7 f9"))
+        self.assert_bytes_at_va(0x005241C8, bytes.fromhex("81 bc 08 36 05 00 00 e8 03 00 00"))
+        self.assert_bytes_at_va(0x005242A2, bytes.fromhex("66 89 84 11 30 05 00 00"))
+
+    def test_wave23_order0_active_car_bytes(self):
+        # FUN_004a0a20 scans the thirty-nine car records and returns the
+        # first index whose signed ordering word at +0x0c equals argument
+        # one and whose participation byte is the session kind or that
+        # kind plus 0x14. Failure also returns zero, preserving the oracle's
+        # car-zero/no-match ambiguity.
+        self.assert_bytes_at_va(0x004A0A53, bytes.fromhex("0f bf 44 08 0c"))
+        self.assert_bytes_at_va(0x004A0A58, bytes.fromhex("3b 45 08"))
+        self.assert_bytes_at_va(0x004A0A76, bytes.fromhex("8a 84 08 14 05 00 00"))
+        self.assert_bytes_at_va(0x004A0A84, bytes.fromhex("8a 0d 37 dc 66 00"))
+        self.assert_bytes_at_va(0x004A0ABB, bytes.fromhex("83 c1 14"))
+        self.assert_bytes_at_va(0x004A0AF3, bytes.fromhex("83 7d f4 27"))
+        self.assert_bytes_at_va(0x004A0B07, bytes.fromhex("33 c0"))
+
+    def test_wave22_zero_roll_helper_bytes(self):
+        # FUN_004abad0 scans thirty-nine cars, accepts participation bytes 5 or
+        # 0x19, separates state-0x82 retirees into signed driver-index words,
+        # and chooses one of three FUN_004b4010 commentary argument forms.
+        self.assert_bytes_at_va(0x004ABB0F, bytes.fromhex("83 bd 5c ff ff ff 27"))
+        self.assert_bytes_at_va(0x004ABB40, bytes.fromhex("83 f8 05"))
+        self.assert_bytes_at_va(0x004ABB6D, bytes.fromhex("83 f8 19"))
+        self.assert_bytes_at_va(0x004ABBC4, bytes.fromhex("3d 82 00"))
+        self.assert_bytes_at_va(0x004ABC25, bytes.fromhex("83 bd 58 ff ff ff 01"))
+        self.assert_bytes_at_va(0x004ABC32, bytes.fromhex("83 bd 58 ff ff ff 07"))
+        self.assert_bytes_at_va(0x004ABC3F, bytes.fromhex("e8 74 df 08 00"))
+        self.assert_bytes_at_va(0x004ABBE7, bytes.fromhex("0f bf 44 08 22"))
+        self.assert_bytes_at_va(0x004ABBEC, bytes.fromhex("8b c8 c1 e0 03 2b c1"))
+        self.assert_bytes_at_va(0x004ABBF3, bytes.fromhex("8d 04 80 8d 04 80 2b c1"))
+        self.assert_bytes_at_va(0x004ABBFB, bytes.fromhex("0f be 80 20 db 6a 00"))
+        self.assert_bytes_at_va(0x004ABC08, bytes.fromhex("89 84 8d 64 ff ff ff"))
+        self.assert_bytes_at_va(0x004ABC44, bytes.fromhex("8d 04 40 b9 ff 7f 00 00 99 f7 f9"))
+        self.assert_bytes_at_va(0x004ABC5C, bytes.fromhex("8d 04 40 b9 ff 7f 00 00 99 f7 f9"))
+        self.assert_bytes_at_va(0x004ABC99, bytes.fromhex("6a 03"))
+        self.assert_bytes_at_va(0x004ABCB9, bytes.fromhex("6a 02"))
+        self.assert_bytes_at_va(0x004ABCD9, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x004ABC9F, bytes.fromhex("e8 6c 83 00 00"))
+
     def test_wave15_frame_scan_bound_bytes(self):
         # The frame-loop scan bound is fixed at 26 grid slots in race mode 5;
         # other session modes use signed car-count word 0x0066d26a.
@@ -2880,6 +3829,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048C05D, bytes.fromhex("0f be 80 30 74 64 00"))
         self.assert_bytes_at_va(0x0048C064, bytes.fromhex("83 f8 01"))
         self.assert_bytes_at_va(0x0048C07D, bytes.fromhex("c6 80 30 74 64 00 01"))
+        # Car zero consumes rand(), scales it through four multiply-by-five
+        # LEA steps and a shift by five (equivalent to *20000), divides by
+        # 0x7fff, calls FUN_004abad0 only for roll zero, then unconditionally
+        # calls driver helper FUN_00523930 with the car index.
+        self.assert_bytes_at_va(0x0048C1A2, bytes.fromhex("e8 11 da 0a 00"))
+        self.assert_bytes_at_va(0x0048C1A7, bytes.fromhex("8d 04 80 8d 04 80 8d 04 80 8d 04 80 c1 e0 05 b9 ff 7f"))
+        self.assert_bytes_at_va(0x0048C1C6, bytes.fromhex("e8 05 f9 01 00"))
+        self.assert_bytes_at_va(0x0048C1D1, bytes.fromhex("50 e8 59 77 09 00"))
         self.assert_bytes_at_va(0x0048C09C, bytes.fromhex("8a 84 08 14 05 00 00"))
         self.assert_bytes_at_va(0x0048C0CE, bytes.fromhex("0f bf 44 08 06"))
         self.assert_bytes_at_va(0x0048C0D3, bytes.fromhex("3d 87 00 00 00"))
@@ -4240,1215 +5197,1750 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "55 8b ec 53 56 57 c7 05 08 11 65 00 01 00 00 00"
             "c7 05 a8 d1 66 00 00 00 00 00 5f 5e 5b c9 c3"))
 
-    def test_wave124_commentary_dispatcher_bytes(self):
-        # Complete 3066-byte body of FUN_004b4010. The dispatcher covers
-        # commentary types 0x33 through 0x4e, mutating cyclic selector state
-        # 0x00719388..0x007193a8, composing speech fragments, then applying
-        # the network-forward and speech-restart tail.
-        self.assert_bytes_at_va(0x004B4010, bytes.fromhex(
-            "558bec81ec98000000535657f6450c010f8512000000833dec917100000f8405000000e909240000c60560b26100008b"
-            "45088945dce935220000837d14000f8d05000000e9e82300008b45108945d8e9f5000000e84f5b080003c0b9ff7f0000"
-            "99f7f985c00f8503000000ff4510e934010000e8305b0800c1e002b9ff7f000099f7f98945fc837dfc030f8d0b000000"
-            "8b45fc014510e907000000c745100f000000e900010000e8fc5a08008d04c0b9ff7f000099f7f98945fc837dfc040f8d"
-            "0b0000008b45fc014510e91f000000837dfc080f8d0e0000008b45fc83c017894510e907000000c7451017000000e9b4"
-            "000000e8b05a08008d0440b9ff7f000099f7f9014510e99c000000e8985a08008d0480b9ff7f000099f7f98945fc837d"
-            "fc040f8d0b0000008b45fc014510e907000000c7451027000000e968000000e963000000e95e000000ff4dd8837dd81f"
-            "0f87510000008b45d88a8097414b0025ff000000ff24857b414b0064404b0064404b0083404b00b7404b0003414b001b"
-            "414b004f414b0000060106020606060606030606060604060606060606060606060606060606058b45108945d4e99703"
-            "00006a008b451450e88322000083c4086a016a018b451050e8a324000083c40c6a018b451850e8053d000083c4086a02"
-            "6a018b451050e88524000083c40ce9110400006a008b451450e84222000083c4086a006a018b451050e86224000083c4"
-            "0ce9ee0300006a008b451450e81f22000083c4086a006a018b451050e83f24000083c40c6a018b451850e8613b000083"
-            "c408e9bd0300006a008b451450e8ee21000083c4086a018b451850e8403b000083c408e99c030000e9c42100006a008b"
-            "451450e8e822000083c4086a006a018b451050e8e823000083c40ce9740300006a008b451450e8c522000083c4086a00"
-            "6a018b45104850e8c423000083c40c6a018b451850e8a622000083c4086a006a018b451050e8a623000083c40ce93203"
-            "00006a008b452050e81323000083c4086a006a018b451050e88323000083c40ce90f030000e9372100006a008b451450"
-            "e83b21000083c4086a018b451850e88d3a000083c4086a006a018b451050e84d23000083c40ce9d90200006a008b4514"
-            "50e80a21000083c4086a018b451850e8fc20000083c4086a018b451c50e87e21000083c4086a006a018b451050e80e23"
-            "000083c40ce99a0200006a008b451450e8cb20000083c4086a018b452050e86d22000083c4086a006a018b451050e8dd"
-            "22000083c40ce9690200006a008b451450e89a20000083c4086a018b451850e88c20000083c4086a018b451c50e87e20"
-            "000083c4086a006a018b451050e89e22000083c40ce92a0200006a008b451450e87b21000083c4086a018b451850e86d"
-            "21000083c4086a018b451c50e85f21000083c4086a006a016a0ee86122000083c40ce9ed0100006a016a008b451050e8"
-            "4c22000083c40c6a018b451c50e8be21000083c4086a018b451450e80020000083c4086a026a018b451050e820220000"
-            "83c40c6a018b451850e8823a000083c4086a036a018b451050e80222000083c40ce98e0100006a008b451450e8bf1f00"
-            "0083c4086a018b451850e84120000083c4086a006a018b451050e8d121000083c40ce95d0100006a006a008b451050e8"
-            "bc21000083c40c6a018b45204050e82d21000083c408e9390100006a006a008b451050e89821000083c40ce924010000"
-            "6a016a008b451050e88321000083c40c6a018b452050e8f520000083c4086a026a018b451050e86521000083c40c6a01"
-            "8b451850e8273c000083c408e9e30000006a008b451450e8141f000083c4086a006a018b451050e83421000083c40ce9"
-            "c0000000e9bb000000ff4dd4837dd4280f87ae0000008b45d4ff248570454b00c2414b0003424b0026424b0057424b00"
-            "7d424b00a0424b00e2424b0014464b000a434b000a434b003b434b003b434b007a434b00ab434b00ea434b0027444b00"
-            "03424b0003424b0078424b0014464b0014464b007a434b0086444b0014464b0014464b0014464b00b7444b00db444b00"
-            "05434b000a434b0014464b00f0444b00e2424b00e2424b007d424b0003424b00e2424b0014464b00e2424b0031454b00"
-            "03424b00e9ee1c0000837d14000f8d05000000e9191e0000a188937100894510ff0588937100833d88937100050f8e0a"
-            "000000c70588937100010000008b45108945d0e94b0000006a008b451850e80d1f000083c4086a006a018b451050e82d"
-            "21000083c40ce9370000006a008b451450e8ca1d000083c4086a006a018b451050e80a21000083c40ce914000000e90f"
-            "000000837dd0030f84abffffffe9c9ffffffe9501c0000837d14000f8d05000000e97b1d0000a18c937100894510ff05"
-            "8c937100833d8c937100050f8e0a000000c7058c937100020000008b45108945cce9760000006a008b451850e86f1e00"
-            "0083c4086a018b451450e8d11d000083c4086a018b451050e8b326000083c408e9600000006a008b451850e8401e0000"
-            "83c4086a018b451050e89226000083c408e93f0000006a008b451450e8ff1c000083c4086a018b451050e87126000083"
-            "c408e91e000000e919000000837dcc040f8480ffffff837dcc050f84a5ffffffe9c1ffffffe97d1b0000837d14000f8d"
-            "05000000e9a81c0000a190937100894510ff0590937100833d90937100050f8e0a000000c70590937100010000006a00"
-            "8b451050e89726000083c408e9361b0000837d14000f8d05000000e9611c0000a194937100894510ff0594937100833d"
-            "94937100060f8e0a000000c70594937100010000008b45108945c8e93d0000006a008b451450e8351c000083c4086a00"
-            "6a018b451050e8b521000083c40ce93d0000006a006a008b451050e8a021000083c40ce928000000e923000000837dc8"
-            "010f84b9ffffff837dc8040f8cd2ffffff837dc8050f8ea5ffffffe9c3ffffffe9921a0000837d14000f8d05000000e9"
-            "bd1b0000a198937100894510ff0598937100833d989371000c0f8e0a000000c70598937100070000006a008b451450e8"
-            "9c1b000083c4086a006a018b451050e81c21000083c40ce93b1a0000837d14000f8d05000000e9661b0000a19c937100"
-            "894510ff059c937100833d9c937100090f8e0a000000c7059c937100010000008b45108945c4e9800000006a008b4510"
-            "50e8ea21000083c4086a018b451450e82c1b000083c4086a016a01e8d021000083c408e97f0000006a008b451050e8bd"
-            "21000083c4086a018b451450e8ff1a000083c4086a016a03e8a321000083c408e9520000006a008b451450e8e01a0000"
-            "83c4086a018b451050e88221000083c408e931000000e92c000000836dc404837dc4040f87ccffffff8b45c4ff2485a3"
-            "494b000b494b000b494b0038494b0065494b0038494b00e94b190000837d14000f8d05000000e9761a0000a1a0937100"
-            "894510ff05a0937100833da0937100070f8e0a000000c705a0937100010000008b45108945c0e9930000006a008b4510"
-            "50e88a21000083c4086a018b451450e83c1a000083c4086a016a01e8e020000083c408e9910000006a008b451450e81d"
-            "1a000083c4086a016a01e8c120000083c4086a018b451050e84321000083c408e9640000006a008b451050e830210000"
-            "83c408e9510000006a008b451450e8dd19000083c4086a018b451050e80f21000083c408e930000000e92b000000ff4d"
-            "c0837dc0040f87cdffffff8b45c0ff2485a54a4b00fb494b00fb494b00284a4b00554a4b00554a4b00e949180000837d"
-            "14000f8d05000000e974190000a1a4937100894510ff05a4937100833da4937100050f8e0a000000c705a49371000100"
-            "00008b45108945bce9860000006a006a008b451050e81621000083c40c6a018b451450e83819000083c4086a016a01e8"
-            "dc1f000083c408e97a0000006a008b451450e81919000083c4086a016a01e8bd1f000083c4086a006a018b451050e8cd"
-            "20000083c40ce94b0000006a008b451450e8ea18000083c4086a006a018b451050e8aa20000083c40ce928000000e923"
-            "000000837dbc010f8470ffffff837dbc020f8495ffffff837dbc040f845cffffffe9b5ffffffe95c170000837d14000f"
-            "8d05000000e987180000837d18000f8d05000000e978180000a1a8937100894510ff05a8937100833da8937100090f8e"
-            "0a000000c705a8937100010000008b45108945b8e9a30000006a008b451450e84c18000083c4086a018b"))
+    def test_wave334_packet_forward_bytes(self):
+        self.assert_bytes_at_va(0x00506B60, bytes.fromhex("558bec5356576a008b4510508b450c508b450850e81700000083c4105f5e5bc9c3"))
 
-    def test_wave126_speech_path_build_bytes(self):
-        # Complete 132-byte body of FUN_004b3f80. The normal lane deliberately
-        # truncates the configured base path at byte three before appending
-        # gpm2\spchexc\; alternate byte 0x007191f0 selects spchexc\ directly.
-        self.assert_bytes_at_va(0x004B3F80, bytes.fromhex(
-            "558bec83ec645356570fbe05f091710083f8010f851a00000068d89471008d459c50e8e75b080083c408c645a400e926"
-            "00000068085071008d459c50e8cd5b080083c408c6459f0068e49471008d459c50e8d65b080083c4088b4508508d459c"
-            "50e8c65b080083c4088d459c5068e0af5c00e8975b080083c408e9000000005f5e5bc9c3"))
 
-    def test_wave127_speech_wave_append_bytes(self):
-        # Complete 353-byte body of FUN_004b3280. Only the path argument is
-        # consumed; the first and third call arguments are dead lanes. The
-        # helper appends one wave chunk at the accumulated offset and patches
-        # primary-header size fields according to byte 0x005cafd4.
-        self.assert_bytes_at_va(0x004B3280, bytes.fromhex(
-            "558bec83ec04535657813d34b26100007102000f8f0d000000833d34b26100010f8d0700000032c0e92f0100006a008b"
-            "450c50ff151c0672008945fc837dfcff0f850700000032c0e90f0100006a38a134b2610005e0b05c00508b45fc50ff15"
-            "18067200a134b2610005e0b05c00a380315f00a180315f008b402ca34cb26100813d4cb26100007102000f8f0d000000"
-            "833d4cb26100010f8d0d000000a180315f008b4028a34cb26100813d4cb26100007102000f8f0d000000833d4cb26100"
-            "010f8d110000008b45fc50ff15e005720032c0e9840000000fbe05d4af5c0085c00f852f000000a14cb261008b0ddcb0"
-            "5c00014104a14cb261008b0ddcb05c0001412ca14cb261008b0ddcb05c00014134e90e000000a14cb261008b0ddcb05c"
-            "00014128a14cb2610050a134b2610005e0b05c00508b45fc50ff15180672008b45fc50ff15e00572008b0d4cb2610001"
-            "0d34b26100b001e9000000005f5e5bc9c3"))
+    def test_wave334_packet_setup_bytes(self):
+        self.assert_bytes_at_va(0x00506B90, bytes.fromhex("558bec83ec085356578b4514a3b0d55500c70548d5550000000000c7054cd5550000000000c745f800000000e903000000ff45f8837df8040f8d160000008b45f88d0440c704c564d5550000000000e9ddffffffbf30d555008b7510b906000000f3a5837d14000f850c000000c745fc07000000e90b000000c745fc03000000834d0c0268840000006830d555008b450c508b4508506a018b45fc50e80f00000083c4185f5e5bc9c3"))
 
-    def test_wave128_speech_wave_build_bytes(self):
-        # Complete 761-byte body of FUN_004b2f80. It parses bang-delimited
-        # wave fragment names, builds spchexc paths for speech tokens, reads
-        # the first wave header/data, appends later fragments through
-        # FUN_004b3280, averages the accumulated wave with the 0x005f3190
-        # mixing bytes, appends literal fade.wav, and stores the unsigned
-        # duration quotient at 0x0061b248.
-        self.assert_bytes_at_va(0x004B2F80, bytes.fromhex(
-            "558bec81ec000200005356578b450c508d85f0feffff50e8f26b080083c4088b450c508d8508feffff50e8df6b080083"
-            "c4086a218d8508feffff50e8da6b080083c4088945f0837df0000f840d0000008b45f0c600008b45f0408945f48d8508"
-            "feffff50e8970f000083c4046a0068e0af5c00ff151c067200898504feffff83bd04feffffff0f850700000032c0e961"
-            "0200006a3868e0b05c008b8504feffff50ff1518067200c705dcb05c00e0b05c00a1dcb05c008b402ca34cb26100c605"
-            "d4af5c0000813d4cb26100007102000f8f0d000000833d4cb26100010f8d14000000c605d4af5c0001a1dcb05c008b40"
-            "28a34cb26100a1dcb05c008b4004a334b26100813d4cb26100007102000f8f0d000000833d4cb26100010f8d14000000"
-            "8b8504feffff50ff15e005720032c0e9c0010000a14cb2610050b8e0b05c0083c038508b8504feffff50ff1518067200"
-            "8b8504feffff50ff15e0057200837df4000f84c8000000c785ecfeffff0000000083bdecfeffff000f85b10000006a21"
-            "8b45f450e8916a080083c40889450c837d0c000f84870000008b450c0fbe0085c00f84790000008b45f4508d8508feff"
-            "ff50e8576a080083c4086a218d8508feffff50e8526a080083c4088945f0837df0000f84060000008b45f0c600008b45"
-            "f0408945f48d8508feffff50e80f0e000083c4048b45105068e0af5c008b450850e8fa00000083c40c0fbec085c00f85"
-            "0700000032c0e9d9000000e90a000000c785ecfeffff01000000e942ffffff813d34b26100007102000f8f0d00000083"
-            "3d34b26100010f8d0700000032c0e9a1000000c745f8e0b05c008345f838c745fc90315f00c78500feffff00000000e9"
-            "06000000ff8500feffffa134b26100398500feffff0f8d310000008b45fc8a0025ff0000008b4df88a0981e1ff000000"
-            "03c18945ecc16dec018a45ec8b4df88801ff45f8ff45fce9b8ffffff8b45105068d89371008b450850e83200000083c4"
-            "0ca134b261008d8480e8feffff03c0b9112b00002bd2f7f1a348b26100b001e9000000005f5e5bc9c3"))
 
-    def test_wave168_network_reset_cleanup_bytes(self):
-        self.assert_bytes_at_va(0x00509f70, bytes.fromhex("558bec535657833decb97100000f8405000000e808dfffff68007f0000e8befeffff83c4045f5e5bc9c3"))
+    def test_wave333_comm_set_all_bytes(self):
+        self.assert_bytes_at_va(0x00506700, bytes.fromhex("558bec5356578b450ca3f6b257008b4508a3f2b257008b4510a3fab257005f5e5bc9c3"))
 
-    def test_wave170_network_message_worker_refresh_bytes(self):
-        self.assert_bytes_at_va(0x0050abc0, bytes.fromhex("558bec535657833deeb25700000f8441000000833de6b25700000f8505000000e92f000000813d005f690000c452000f8410000000813d005f6900501248000f850a000000e816000000e905000000e85c0000005f5e5bc9c3"))
 
-    def test_wave171_network_message_worker_callback_bytes(self):
-        self.assert_bytes_at_va(0x0050ad10, bytes.fromhex("558bec535657e855ffffffc705f8b97100010000000fbe05f08e6e0083f80a0f8515000000813df0e66b0090e651000f8505000000e91c0000006a01e83f8f020083c40468027f0000e8f2f0ffff83c404e8aafdffff5f5e5bc9c21000"))
+    def test_wave333_comm_set_first_bytes(self):
+        self.assert_bytes_at_va(0x00506730, bytes.fromhex("558bec5356578b4508a3f2b257005f5e5bc9c3"))
 
-    def test_wave172_network_noop_a_bytes(self):
-        self.assert_bytes_at_va(0x005072c0, bytes.fromhex("558bec5356575f5e5bc9c3"))
 
-    def test_wave172_network_constant_byte_one_bytes(self):
-        self.assert_bytes_at_va(0x00509940, bytes.fromhex("558bec535657b001e9000000005f5e5bc9c3"))
+    def test_wave333_comm_set_second_bytes(self):
+        self.assert_bytes_at_va(0x00506750, bytes.fromhex("558bec5356578b4508a3f6b257005f5e5bc9c3"))
 
-    def test_wave172_network_noop_b_bytes(self):
-        self.assert_bytes_at_va(0x00509960, bytes.fromhex("558bec5356575f5e5bc9c3"))
 
-    def test_wave172_network_noop_c_bytes(self):
-        self.assert_bytes_at_va(0x00509d40, bytes.fromhex("558bec5356575f5e5bc9c3"))
+    def test_wave333_comm_set_third_bytes(self):
+        self.assert_bytes_at_va(0x00506770, bytes.fromhex("558bec5356578b4508a3fab257005f5e5bc9c3"))
 
-    def test_wave172_network_queue_byte_append_bytes(self):
-        self.assert_bytes_at_va(0x00509370, bytes.fromhex("558bec5356578a45088b0da8db55008801ff05a8db5500fe05feb257005f5e5bc9c3"))
 
-    def test_wave172_network_tenths_state_bytes(self):
-        self.assert_bytes_at_va(0x005094c0, bytes.fromhex("558bec535657b90a0000008b450899f7f9a3c8b35700b90a0000008b450c99f7f9a3ccdb55005f5e5bc9c3"))
-
-    def test_wave172_network_busy_gate_zero_bytes(self):
-        self.assert_bytes_at_va(0x00507bf0, bytes.fromhex("558bec83ec04535657894dfc833d00dc5500000f840f000000b8a3fdffffe90c000000e90700000033c0e9000000005f5e5bc9c3"))
-
-    def test_wave173_network_triple_dword_send_bytes(self):
-        self.assert_bytes_at_va(0x0050a340, bytes.fromhex("558bec83ec0c535657833deeb25700000f842a0000008b450c8945f48b45108945f88b45148945fc6a0c8d45f4506a008b4508506a006a60e8c3c8ffff83c4185f5e5bc9c3"))
-
-    def test_wave174_network_session_worker_callback_bytes(self):
-        self.assert_bytes_at_va(0x0050a690, bytes.fromhex("558bec83ec18535657833deeb25700000f843d00000033c0a037dc660085c00f8424000000c745f87500000068702650008d45e8506a0068fe000000e8bfc4ffff83c410e90a000000e8b2d7ffffe8cd7effff5f5e5bc9c21000"))
-
-    def test_wave175_network_session_connect_gate_bytes(self):
-        self.assert_bytes_at_va(0x00509ed0, bytes.fromhex("558bec535657833deeb25700630f840d000000833deeb25700010f8505000000e80b0000005f5e5bc9c3"))
-
-    def test_wave175_network_session_connect_start_bytes(self):
-        self.assert_bytes_at_va(0x00509f00, bytes.fromhex("558bec83ec145356578d45f050ff15a808720050ff15d007720068ff00000068e0ac6d0068583b0000a148736f0050ff15a0087200c745ece0ac6d006a006a018b45ec50e877ddffff83c40ca3ecb9710068027f0000e8f5feffff83c404a310dc55005f5e5bc9c3"))
-
-    def test_wave176_network_shutdown_message_bytes(self):
-        self.assert_bytes_at_va(0x0050a530, bytes.fromhex("558bec83ec14535657e882c1ffffc70594b2570000000000e8a3a7ffffe83ed9ffff0fbe45088945ece90501000068ff00000068e0ac6d0068643b0000a148736f0050ff15a0087200c745fce0ac6d006a0068305071008b45fc50a12c936e0050e8ca31f4ff83c410e9e800000068ff00000068e0ac6d0068653b0000a148736f0050ff15a0087200c745f8e0ac6d006a0068305071008b45f850a12c936e0050e88a31f4ff83c410e9a800000068ff00000068e0ac6d0068663b0000a148736f0050ff15a0087200c745f4e0ac6d006a0068305071008b45f450a12c936e0050e84a31f4ff83c410e96800000068ff00000068e0ac6d0068603b0000a148736f0050ff15a0087200c745f0e0ac6d006a0068305071008b45f050a12c936e0050e80a31f4ff83c410e928000000e923000000837dec010f8431ffffff837dec020f84e7feffff837dec030f845dffffffe998ffffffe81512f3ff5f5e5bc9c3"))
-
-    def test_wave177_network_flood_queue_prune_bytes(self):
-        self.assert_bytes_at_va(0x0050a3d0, bytes.fromhex("558bec81ecb0000000535657833deeb25700000f8417000000833deeb25700020f8505000000e805b60200e905000000e921010000a194b25700506838be71008d458450e8abf7020083c40c8d458450e86bf6ffff83c404a194b257008bc8c1e0072bc18945f4c745fcd0ec5300c745ec00000000e903000000ff45eca194b257003945ec0f8da20000008b45fc8a400425ff0000008945f88b45fc83c0058945f08b45fc83c0178945e8837df8020f853f0000008b45f08b400250e8dfb3020083c40485c00f851f0000008b45f0837802330f850d0000008b45e8837802660f8405000000e9090000008345fc7fe9300000008b45f483e87f508b45fc83c07f508b45fc50e819f7020083c40cff0d94b257000f890a000000c70594b2570000000000836df47fe94dffffffa194b25700506848be71008d8550ffffff50e8b0f6020083c40c8d8550ffffff50e86df5ffff83c4045f5e5bc9c3"))
-
-    def test_wave178_network_flood_queue_refresh_bytes(self):
-        self.assert_bytes_at_va(0x0050a390, bytes.fromhex("558bec535657833deeb25700000f841c000000833deeb25700020f850a000000e84bb60200e905000000e8110000005f5e5bc9c3"))
-
-    def test_wave179_network_diagnostic_message_bytes(self):
-        self.assert_bytes_at_va(0x00509a90, bytes.fromhex("558bec83ec045356578b4508506a006880010000a1d6b2570050ff15840772008945fc6a008b45fc506886010000a1d6b2570050ff15840772005f5e5bc9c3"))
-
-    def test_wave179_network_diagnostic_message_mirror_bytes(self):
-        self.assert_bytes_at_va(0x00509ad0, bytes.fromhex("558bec83ec045356578b4508506a006880010000a1d6b2570050ff15840772008945fc6a008b45fc506886010000a1d6b2570050ff15840772005f5e5bc9c3"))
-
-    def test_wave180_network_queue_bytes_append_bytes(self):
-        self.assert_bytes_at_va(0x005093a0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc8b45083945fc0f83160000008b450c8a0050e8a1ffffff83c404ff450ce9dbffffff5f5e5bc9c3"))
-
-    def test_wave181_network_baton_result_bytes(self):
-        self.assert_bytes_at_va(0x005092d0, bytes.fromhex("558bec83ec08535657c645fc008a450850e8aaf1ffff83c4048845fc0fbe45088945f8e94e0000000fbe45fc83f8010f852a00000068f8bc7100e88107000083c404c605fae7540000c60554d2660000c705ccb3570000000000e90d0000006804bd7100e85707000083c404e91e000000e919000000837df8010f84a8ffffff837df8070f849effffffe9000000008a45fce900000000"))
-
-    def test_wave182_network_timeout_monitor_bytes(self):
-        self.assert_bytes_at_va(0x005093e0, bytes.fromhex("558bec83ec04535657a1ccdb55008945fc833d98b97100000f8e6b000000ff0598b97100813d98b97100d30000000f8e2b000000833de6b25700000f850f0000006a03e80811000083c404e90a0000006a01e8f910000083c404e974000000833d9cb97100000f8e1d000000ff059cb97100833d9cb97100330f8e0a0000006a02e8ca10000083c4040fbe05fae7540085c00f8505000000e936000000833de6b25700000f8508000000a1c8b357008945fcff05ccb357008b45fc3905ccb357000f8e0c0000006a006a01e8b0fbffff83c4085f5e5bc9c3"))
-
-    def test_wave183_network_zero_shutdown_bytes(self):
-        self.assert_bytes_at_va(0x00508000, bytes.fromhex("558bec535657837d08000f850f000000e87bfeffffe886ccffffe88138f3ff5f5e5bc9c3"))
-
-    def test_wave183_network_cleanup_pair_bytes(self):
-        self.assert_bytes_at_va(0x005080b0, bytes.fromhex("558bec535657e885080300e8700603005f5e5bc9c3"))
-
-    def test_wave184_network_message_route_bytes(self):
-        self.assert_bytes_at_va(0x00508fc0, bytes.fromhex("558bec535657833deeb25700630f840d000000833deeb25700010f85510000008a4508a2a0b457008b4510508b450c50b8a0b457004050e8e60b030083c40c837d14000f84140000008b451040506a06e84b00000083c408e90f0000008b451040506a05e83700000083c408e91d0000008b4510508b450c506a0068fe0000006a008b450850e8f5dbffff83c4185f5e5bc9c3"))
-
-    def test_wave185_network_type_range_check_bytes(self):
-        self.assert_bytes_at_va(0x00507600, bytes.fromhex("558bec83ec045356578b45088945fce91600000033c0e928000000b801000000e91e000000e919000000837dfc080f8ce7ffffff837dfc0a0f8ed6ffffffe9d8ffffff"))
-
-    def test_wave186_network_join_reset_bytes(self):
-        self.assert_bytes_at_va(0x00509c50, bytes.fromhex("558bec83ec24535657a1c0b257008945f8c6058cb9710001c70578b9710001000000e859e4ffffc705ccd5550001000000c7059cd6550000000000a1cab257008945fc8b0da4b97100e842080300c745dc507650006a008b45dc508b45f8506a6d6a00ff1508087200a3a8b971006a00a1a0b97100506a008b45fc8b806608000050e81908030083c4108945f4a1a8b9710050ff157c087200c6058cb9710000c60514d4550000c70578b9710000000000a138dc55008945e26a008d45e050ff15f6b2570083c408e8536df4ffc705000a690010000000c705c0736900030000005f5e5bc9c3"))
-
-    def test_wave187_network_packet_forward_bytes(self):
-        self.assert_bytes_at_va(0x00509d50, bytes.fromhex("558bec83ec6c535657833deeb25700630f840d000000833deeb25700010f856a00000068f0d36d006828be71008d459c50e83efe020083c40c6a008d459c50ff150c0672008945946a048d4510508b459450ff15100672008b4518508b4514508b459450ff15100672008b459450ff15e00572008b450c508d459c508b450850e8cbcaffff83c40ce9670000008b451883c00450e817fe020083c404894598837d98000f844b0000008b45108b4d9889018b4518508b4514508b459883c00450e8cdfd020083c40c834518048b4518508b4598506a008b4508506a008b450c50e80bceffff83c4188b459850e853fd020083c4045f5e5bc9c3"))
-
-    def test_wave188_network_timeout_text_callback_bytes(self):
-        self.assert_bytes_at_va(0x00507950, bytes.fromhex("558bec83ec08535657894df8c745fc000000006808bb71008b45f850e8fd24030083c40885c00f8522000000fe05d0db550033c0a0d0db550083f8030f8c0c0000006a006a04e8c516000083c4085f5e5bc9c3"))
-
-    def test_wave189_network_inbound_gate_bytes(self):
-        self.assert_bytes_at_va(0x00508490, bytes.fromhex("558bec83ec04535657c645fc000fbe0588b9710083f8010f85190000006820bb7100e8d915000083c404e83110000032c0e9bd000000c60588b97100010fbe450883f8040f852e00000033c0a014d4550085c00f851a000000e802100000c60514d4550001c60588b971000032c0e980000000e95d0000000fbe450883f8010f840d0000000fbe450883f8070f8505000000e93e0000000fbe05fae7540085c00f841c000000833d94b25700000f850f00000033c0a014d4550085c00f8413000000e8990f0000c60588b971000032c0e91e0000008a450850e82200000083c4048845fcc60588b97100008a45fce9000000005f5e5bc9c3"))
-
-    def test_wave190_network_dialog_open_once_bytes(self):
-        self.assert_bytes_at_va(0x0050a140, bytes.fromhex("558bec83ec08535657a1c0b257008945f8a1c4b257008945fc833d44c75600000f8405000000e9530000008b45085068d0e85400e815fa020083c4088b450c506800b35700e804fa020083c408c70540c75600d0a150006a00a140c7560050a12c936e005068880000008b45fc50ff1578087200c70544c75600000000005f5e5bc9c3"))
-
-    def test_wave191_network_helper44c2b0_forward_bytes(self):
-        self.assert_bytes_at_va(0x005081b0, bytes.fromhex("558bec535657e8f540f4ffe94a000000a1e6b25700"))
-
-    def test_wave192_network_queue_command_send_bytes(self):
-        self.assert_bytes_at_va(0x00509060, bytes.fromhex("558bec83ec14535657a1cab257008b80660800008945f8833deeb25700630f840d000000833deeb25700010f850c000000c745f001000000e907000000c745f000000000837df0000f840a000000837df8000f8505000000e908020000c605feb2570000c705a8db5500a81e54000fbe45088945ece91c0100008b45f88b4df8ff5054c645fc05a184b97100a310d45500e93f01000068e8bc7100e89009000083c4048b45f88b4df8ff5054c645fc20c70510d4550020dc5500c60590b9710001e8aa0d0000e90a0100008b45f88b4df8ff50546a1268a0b2570068a0b45700e89d0a030083c40ca1a6b2570050a1c8e8540050b8a0b4570083c01250e8800a030083c40ca1a6b2570083c0128845fcc70510d45500a0b45700e9b60000008b45f88b4df8ff5054837d0c630f8511000000c645fc018d45fca310d45500e91a000000c645fc788b450cc1e0038d04408d048005b0e95400a310d45500e9730000008b45f88b4df8ff50548a450c8845fcc70510d45500a0b45700e955000000c645fc018d45fca310d45500e944000000e93f000000ff4dec837dec090f87ddffffff8b45ecff24850d925000da9050002b9150007f915000f6905000c2915000c2915000da905000e0915000e0915000da9050006a00e83401000083c4046a00e82a01000083c4046a00e82001000083c4048b450c50e81401000083c4048a450850e80801000083c404a110d455005033c08a45fc50e82401000083c408a0feb25700a2a81e540068a81e540033d233c98a0dfeb25700e8330f0300"))
-        self.assert_bytes_at_va(0x0050920d, bytes.fromhex("da9050002b9150007f915000f6905000c2915000c2915000da905000e0915000e0915000da905000"))
-
-    def test_wave193_network_progress_bar_update_bytes(self):
-        self.assert_bytes_at_va(0x005079b0, bytes.fromhex("558bec81ec2c010000535657898dd4feffffa1a8b9710050ff15f0087200898524ffffff8d85dcfeffff50a1a8b9710050ff15d00772008d85ecfeffff508b8524ffffff50ff15280572008b85dcfeffff83c00f8945f08b85e4feffff2b85dcfeffff8b4df003c92bc18945f88b85ecfeffff8d044083c0058945f48b85ecfeffff992bc2c1f8018b4df403c8038decfeffff894dfc8b85d4feffff8b0decdb550039480c0f84160100006a04ff157c057200508d45f0508b8524ffffff50ff15b00772008b85d4feffff8b8dd4feffff8b491039480c0f8f600000008b85d4feffff837810000f8e500000008b85d4feffff83780c000f8e400000008b85d4feffff8b400c0faf45f88b8dd4feffff99f779108945f88b45f03945f80f8c1a0000006a02ff157c057200508d45f0508b8524ffffff50ff15b007720068ff00000068e0ac6d0068833e0000a148736f0050ff15a0087200c785d8feffffe0ac6d008b85d4feffff8b4010508b85d4feffff8b400c508b85d8feffff508d8528ffffff50e88b20030083c4108d8528ffffff50e85820030083c404508d8528ffffff508b45f42b85ecfeffff83e814508b45f0508b8524ffffff50ff151c0572008b8524ffffff50a1a8b9710050ff15d40872008b85d4feffff8b4030a3e4db55008b85d4feffff8b4040a3e8db55008b85d4feffff8b400ca3ecdb55008b85d4feffff8b4038a3f0db55008b85d4feffff8b404ca3f4db55008b85d4feffff8b4010a3f8db55008b85d4feffff0fbe405aa3fcdb55005f5e5bc9c3"))
-
-    def test_wave194_network_player_status_broadcast_bytes(self):
-        self.assert_bytes_at_va(0x00506540, bytes.fromhex("558bec81ec98010000535657a1e6b257008bc8c1e00503c103c105009f580083c004506868ba71008d8538ffffff50e85036030083c40c8d8538ffffff50e81d36030083c40489856cfeffff66c78570feffffc7008d8570feffff506a0068c4000000a1dab2570050ff158407720001856cfeffff8d8570feffff508d8538ffffff50e8e435030083c4088b856cfeffffc6840538ffffff00c78568feffff00000000e906000000ff8568feffff8b8568feffff3905eab257000f8e4f0000008b8568feffff3905e6b257000f841c00000033c0a070b97100ba010000008a8d68feffffd3e285c20f841c0000008d8538ffffff506a008b8568feffff506a016a00e8f905000083c414e999ffffff833d68b97100000f84080000006a00ff159c087200833d64b97100000f840a0000006a00e868eafeff83c4045f5e5bc9c3"))
-
-    def test_wave195_network_receive_poll_bytes(self):
-        self.assert_bytes_at_va(0x00509970, bytes.fromhex("558bec83ec0c535657a1cab257008b80660800008945f80fbe0588b9710085c00f850a000000837df8000f8505000000e9e500000033c0a0e8b9710085c00f8405000000e9d10000000fbe0590b9710085c00f8e1f000000833d94b25700000f840d000000833d74b97100000f8405000000e900000000833deeb25700630f840d000000833deeb25700010f850c000000c745f401000000e907000000c745f400000000837df4000f84100000000fbe058cb9710083f8010f8505000000e957000000c605e8b97100016a7fba102354008b45f88b4df8ff505c8945fc8b45f8837818000f86240000008b45f88b4018c680102354000033c0a0102354003dab0000000f8505000000e8d2eeffffe85df9ffffc605e8b97100005f5e5bc9c3"))
-
-    def test_wave196_network_file_copy_bytes(self):
-        self.assert_bytes_at_va(0x00509fa0, bytes.fromhex("558bec83ec10535657c745fc00ff000068008000008b450850e83efd020083c4088945f0837df0ff0f850c000000e80bfd02008b00e95b010000688001000068028500008b450c50e80ffd020083c40c8945f8e8e6fc02008338110f8519000000688001000068028300008b450c50e8e8fc020083c40c8945f8837df8ff0f850c000000e8b5fc02008b00e9050100008b45f050e8bdfc020083c4043b45fc0f830f0000008b45f050e8a8fc020083c4048945fc8b45fc50e8a3fb020083c4048945f4837df4000f852a000000c745fce02e00008b45fc50e883fb020083c4048945f4837df4000f850a000000b80c000000e99e0000008b45f050e850fc020083c40485c00f855f0000008b45fc508b45f4508b45f050e82efc020083c40c8945fc837dfcff0f850c000000e80dfc02008b00e95d0000008b45fc508b45f4508b45f850e8fbfb020083c40c8945fc837dfcff0f850c000000e8e0fb02008b00e930000000e98dffffff8b45f050e8c5fb020083c4048b45f850e8b9fb020083c4048b45f450e869fa020083c40433c0e9000000005f5e5bc9c3"))
-
-    def test_wave197_network_text_dialog_proc_bytes(self):
-        self.assert_bytes_at_va(0x0050a1d0, bytes.fromhex("558bec83ec4c5356578b450c8945b8e90a010000a12c936e00508b450850e83d97ffff83c4086800b357008b450850ff156c0872006a058b450850ff15f4087200b801000000e9180100008b451025ffff00008945b4e91b0000006a008b450850ff1574087200b801000000e9f2000000e912000000817db4030400000f84d8ffffffe900000000e9cf000000e80ef7ffffe9c50000008d45c0508b450850ff15b80872008945bc68701e54008b450850ff15d00772008305701e54000a832d781e5400148305741e540014832d7c1e5400286a008b45bc50ff1594057200681001000068701e540068d0e85400e8ddf8020083c4045068d0e854008b45bc50ff15000872008d45c0508b450850ff15bc087200e943000000e93e000000837db8440f87150000000f845fffffff837db80f0f845fffffffe91f000000817db8100100000f84cafeffff817db8110100000f84f4feffffe90000000033c0e900"))
-
-    def test_wave198_network_flood_queue_resend_bytes(self):
-        self.assert_bytes_at_va(0x00509780, bytes.fromhex("558bec81ecdc000000535657833d94b25700010f8d05000000e99901000068b0bd7100e8e802000083c404c745fc00000000c745f4a81e54008b45fc8bc8c1e0072bc105d0ec53008945f88b45f88a00a2feb257008b45f88a40048845f0c745ec00000000e903000000ff45ec33c0a0feb257003b45ec0f8e150000008b45f88a008b4df48801ff45f8ff45f4e9d8ffffff8b45f4c600008a45f050e86fedffff83c4040fbec085c00f85c4000000c745ec00000000e903000000ff45eca194b257002b45fc3b45ec0f8e320000006a7f8b45fc0345ec8bc8c1e0072bc105d0ec5300508b45ec8bc8c1e0072bc105d0ec530050e87b03030083c40ce9baffffff33c02b45fcf7d8290594b257000f890a000000c70594b25700000000000fbe05fae7540083f8010f85190000006a006a01e8a9f7ffff83c40868c4bd7100e8cc01000083c4048b45fc50a194b257005068fcbd71008d458850e8e502030083c4108d458850e8a501000083c404e944000000ff45fca194b257003945fc0f8caefeffffc70594b2570000000000a194b25700506818be71008d8524ffffff50e89f02030083c40c8d8524ffffff50e85c01000083c4045f5e5bc9c3"))
-
-    def test_wave199_network_flood_queue_store_bytes(self):
-        self.assert_bytes_at_va(0x005094f0, bytes.fromhex("558bec83ec0c53565733c0a0ac1e540083f8010f841000000033c0a0ac1e540083f8070f8505000000e957020000833d94b25700000f8e59010000c745f8a81e5400c745f400000000e903000000ff45f4a194b257003945f40f8d350100008b45f48bc8c1e0072bc105d0ec53008945fc33c0a0ac1e540083f8030f8505000000e9d700000033c0a0ac1e540083f8060f85710000008b45f48bc8c1e0072bc10fbe80d4ec530083f8060f85520000008b45f48bc8c1e0072bc10fbe80d5ec530033c98a0dad1e54003bc10f85310000006a7f68a81e54008b45f48bc8c1e0072bc105d0ec530050e81706030083c40c6818bd7100e8a604000083c404e983010000e95600000033c0a0ac1e540083f8020f85460000008b45f48bc8c1e0072bc10fbe80d7ec530083f8520f852c0000006a7f68a81e54008b45f48bc8c1e0072bc105d0ec530050e8b705030083c40c6838bd7100e84604000083c40433c0a0feb25700508b45f8508b45fc50e87006030083c40c85c00f8512000000685cbd7100e81904000083c404e9f6000000e9bafeffff6880bd7100e80204000083c404c745f8a81e5400a194b257008bc8c1e0072bc105d0ec53008945fcc745f400000000e903000000ff45f433c0a0feb257003b45f40f8e150000008b45f88a008b4dfc8801ff45f8ff45fce9d8ffffff8b45f8c60000ff0594b25700833d94b25700140f8e580000006890bd7100e88d03000083c404833d94b25700140f8e05000000e8b80c0000833d94b25700630f8e0a000000c70594b257006300000033c0a037dc660085c00f8413000000c60500116600086a016a20e8f290f7ff83c408833d94b257001e0f8e1700000068a0bd7100e82803000083c404c70594b25700000000005f5e5bc9c3"))
-
-    def test_wave200_network_link_transmit_retry_bytes(self):
-        self.assert_bytes_at_va(0x00508590, bytes.fromhex("558bec83ec28535657a1cab257008b80660800008945f4c745f00000000033c0a0e4b9710085c00f840700000032c0e9fc020000b8a81e540083c0178945fc33c0a0ac1e540083f8020f853100000033c0a0af1e540083f8030f8521000000e83cf6ffff85c00f85140000008b4dfc837910750f8507000000b001e9b0020000c605e4b9710001c645f8ab8b45f433d28a55f88b4df4ff502468c80000006a01ba102354008b4df4e8231a03008b45f4837818000f860d0000008b45f48b4018c680102354000033c0a0102354003d830000000f847e00000033c0a0102354003dab0000000f850d0000006848bb7100e80b14000083c404ff45f0837df0030f8e40000000685cbb7100e8f113000083c404e82902000085c00f840e000000c605e4b971000032c0e903020000e82e0e0000c605e4b971000032c0e9f0010000e9120000006874bb7100e8b113000083c404e930ffffff33c0a0feb2570050baa81e54008b45f48b4df4ff505868c80000006a02ba102354008b4df4e84f1903008b45f4837818000f860d0000008b45f48b4018c680102354000033c0a0102354003d970000000f845a000000ff45f0837df0030f8e3b0000006888bb7100e83c13000083c404e87401000085c00f840e000000c605e4b971000032c0e94e010000e8790d0000c605e4b971000032c0e93b01000068a0bb7100e80113000083c404e980feffff33c0a0112354000fbe4d083bc10f841200000068b0bb7100e8dc12000083c404e981ffffffc605e4b971000033c0a0ac1e54008945d8e9b8000000e9e200000033c0a0ac1e540083f8040f851c00000068d0070000e89ff7ffff83c404c70574b9710001000000e81d130000833df6b25700000f8470000000b8a81e540083c0058d4ddc8b1089118b50048951048b50088951088b500c89510c668b4010668941108b45de8945eac745de0c000000c645dc01833de6b25700000f850c000000c745e601000000e907000000c745e600000000b8a81e540083c005508d45dc50ff15f6b2570083c408e934000000e92f000000ff4dd8837dd8050f87220000008b45d8ff2485a1885000d287"))
-
-    def test_wave201_network_wait_dialog_proc_bytes(self):
-        self.assert_bytes_at_va(0x00507650, bytes.fromhex("558bec83ec785356578b450c894590e9a0020000a12c936e00508b450850e8bdc2ffff83c4088b4514a3a01e54008b451489458ce91601000068ff00000068e0ac6d0068863e0000a148736f0050ff15a0087200c745a4e0ac6d008b45a4508b450850ff156c08720068ff00000068e0ac6d0068f9120000a148736f0050ff15a0087200c745a0e0ac6d008b45a0506a028b450850ff158807720050ff156c087200e9cb00000068ff00000068e0ac6d0068873e0000a148736f0050ff15a0087200c7459ce0ac6d008b459c508b450850ff156c08720068ff00000068e0ac6d0068f9120000a148736f0050ff15a0087200c74598e0ac6d008b4598506a028b450850ff158807720050ff156c087200e95d00000068ff00000068e0ac6d00689f3a0000a148736f0050ff15a0087200c74594e0ac6d008b4594508b450850ff156c087200e928000000e923000000837d8c000f844effffff837d8c010f84d6feffff837d8c020f84a8ffffffe9000000006a0068f0ba7100ff151c0672008945bc837dbcff0f8522000000833dccd55500010f85150000006a006a028b450850ff158807720050ff15f40872008b45bc50ff15e00572006a058b450850ff15f4087200b801000000e92b0100008b451025ffff0000894588e92d000000c70500dc550001000000c705c8d5550001000000e849060000b801000000e9f8000000e914000000e90f000000837d88020f84c9ffffffe900000000e9d3000000e8fc200000e9c90000008d45c0508b450850ff15b80872008945b88d45a8508b450850ff15d00772008b45083905c4d555000f853e0000008345a80a836db0148345ac14836db42868100100008d45a850b8c0d5550083c01450e8d222030083c40450b8c0d5550083c014508b45b850ff15000872008d45c0508b450850ff15bc08720033c0e94f000000e943000000e93e000000837d90440f87150000000f845bffffff837d900f0f845bffffffe91f000000817d90100100000f8434fdffff817d9011010000"))
-
-    def test_wave202_network_game_state_reset_bytes(self):
-        self.assert_bytes_at_va(0x0050add0, bytes.fromhex("558bec83ec04535657e892feffff66c705481b650000006a00e85202000083c40466c70508e56600000033c066a108e56600a8080f851000000033c0a037dc660083f8050f840e00000066c70552d266000300e910000000a088d1660025ff00ffff66a352d26600837d08000f841700000033c0a037dc660083f8040f8c07000000c6053711660001833deeb25700000f8405000000e90c0000008b450850e88c74010083c404c605401265000033c0a037dc660083f8040f850900000066c70552d26600010033c0a037dc660083f8050f8405000000e8f448010033c0a037dc66004883f8020f85280000000fbf05481b650085c00f8519000000e90f000000e80ac9f7ff6a00e853e0f9ff83c404e93300000033c0a037dc660083f8050f841000000033c0a037dc660083f8040f850a000000e806d0f7ffe90900000066c7056ad26600000033c0a037dc660083f8010f8517000000c605c6d9670000c60568d266000066c7055c746400ffff33c0a037dc660083f8040f8d3e000000c745fc00000000e903000000ff45fc0fbf056ad266003b45fc0f8e1f0000008b45fc8bc8c1e00903c103c18d04408b0da88b6300c644081600e9ceffffff33c0a056476b00c1e802a8010f848f00000033c0a037dc660083f8040f857f00000033c0a0c6d9670085c00f857000000033c0a056476b00c1e804a8010f851200000033c0a056476b00c1e803a8010f844c000000c60568d2660001fe0d37dc6600e82cb2f7fffe0537dc6600c605c6d967000166c705025d64000000c70594c969000c000000c605401265000166c70562b261000400e8a7e10000e90a000000"))
-
-    def test_wave203_small_state_forwarders_bytes(self):
-        self.assert_bytes_at_va(0x00412a40, bytes.fromhex("558bec535657e85586ffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004707d0, bytes.fromhex("558bec535657e8c5a8f9ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00402aa0, bytes.fromhex("558bec535657c60584507100005f5e5bc9c3"))
-
-    def test_wave204_compiled_out_noop_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00407550, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00409c40, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00410f40, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004127a0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004148b0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00430ce0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-
-    def test_wave205_compiled_out_noop_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00431870, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0043bc70, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004a1430, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004a1440, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004a1840, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3600, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3610, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3640, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3650, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3660, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3ba0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ccce0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ee6c0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004f8620, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004fbcb0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-
-    def test_wave206_compiled_out_noop_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00536cd0, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00537950, bytes.fromhex("558bec5356575f5e5bc9c3"))
-
-    def test_wave207_small_forwarders_bytes(self):
-        self.assert_bytes_at_va(0x004757b0, bytes.fromhex("558bec535657e8e558f9ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004d71a0, bytes.fromhex("558bec535657e8f53ef3ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004e8400, bytes.fromhex("558bec535657e8952cf2ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004eea60, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
-
-    def test_wave208_small_forwarders_bytes(self):
-        self.assert_bytes_at_va(0x004ef280, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ef350, bytes.fromhex("558bec535657e845bdf1ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050c5f0, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00514a40, bytes.fromhex("558bec535657e9000000005f5e5bc9c3"))
-
-    def test_wave209_ui_small_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x004030f0, bytes.fromhex("558bec5356576a0a6860bc6d008b450850e8a06a130083c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004076a0, bytes.fromhex("558bec5356576a03a12c936e0050ff15840872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004076c0, bytes.fromhex("558bec5356576a018b450c508b450850e82b00000083c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004076e0, bytes.fromhex("558bec5356576a008b450c508b450850e80b00000083c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407790, bytes.fromhex("558bec5356576a008b450c508b450850e82b00000083c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004077b0, bytes.fromhex("558bec5356576a018b450c508b450850e80b00000083c40c5f5e5bc9c3"))
-
-    def test_wave210_lookup_and_helper_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x0040fac0, bytes.fromhex("558bec5356578b45085068385a7100e80c00000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00411240, bytes.fromhex("558bec5356578b45080fbf04455a617100e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00411290, bytes.fromhex("558bec5356578b45080fbf0445fa617100e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0042a200, bytes.fromhex("558bec535657e885feffffff05a45c71005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0043cc80, bytes.fromhex("558bec5356576a01e8c372000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00443f30, bytes.fromhex("558bec5356576a00e81300000083c4045f5e5bc9c3"))
-
-    def test_wave211_more_small_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x004488d0, bytes.fromhex("558bec5356576a06a12c936e0050ff15840872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0044b5d0, bytes.fromhex("558bec83ec04535657c745fc050000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0044d650, bytes.fromhex("558bec81ecbc0b00005356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0044ead0, bytes.fromhex("558bec5356578b450850e81100000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00450890, bytes.fromhex("558bec5356576a016a15e85100000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004508b0, bytes.fromhex("558bec5356576a006a15e83100000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004508d0, bytes.fromhex("558bec535657830dac2f6900016a006a00e80a00000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00453480, bytes.fromhex("558bec5356576a00e89339fbff83c4045f5e5bc9c3"))
-
-    def test_wave212_stateful_small_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x00453950, bytes.fromhex("558bec53565766c705025d64000000e83c77fbff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00462e60, bytes.fromhex("558bec5356578a4508a2da096900e80d0000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00475710, bytes.fromhex("558bec535657e88559f9ffe90a000000e80b000000"))
-        self.assert_bytes_at_va(0x00477e50, bytes.fromhex("558bec53565766c705025d64000000e8ccd8ffffe8e7ecffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00481250, bytes.fromhex("558bec5356576a01e81300000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004875a0, bytes.fromhex("558bec535657833df48c6300000f8405000000e8080000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004a3d60, bytes.fromhex("558bec535657c70594c9690001000000e80b0100005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004a3e10, bytes.fromhex("558bec535657e875400600e8100000005f5e5bc9c21000"))
-
-    def test_wave213_media_and_compare_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x004ac130, bytes.fromhex("558bec53565768f0d36d00e896da080083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b2dc0, bytes.fromhex("558bec5356576a038b450850e8b56c08005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3620, bytes.fromhex("558bec5356576a036a00e857640800e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004b3670, bytes.fromhex("558bec535657a138b2610050e811640800e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004c9de0, bytes.fromhex("558bec5356578b45088b40048b4d0c2b4104e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004d7160, bytes.fromhex("558bec535657e8353ff3ffe92b000000e83bcafdff"))
-
-    def test_wave214_network_packet_receive_bytes(self):
-        self.assert_bytes_at_va(0x00508950, bytes.fromhex("558bec83ec4c535657a1cab257008b80660800008945c4c745c800000000c745f400000000c745fc00000000c745c000000000c745ec000000008b45c4ba830000008b4dc4ff502468c80000006a05baa0d655008b4dc4e8b41603008945cc33c0a0a0d655003dab0000000f850d000000ff45ec837dec0a0f8cbcffffff837dcc000f84a400000068d8bb7100e8ae10000083c404c745d400000000c745ec000000008b45c48b40185068a0d655008b45d4051023540050e8d511030083c40c8b45c48b40180345d48945d4837dd4050f8d1e00000068c8000000b8050000002b45d450baa0d655008b4dc4e81f1603008945cc837dd4050f8d0d000000ff45ec837dec0a0f8c98ffffff837dd4050f841200000068f8bb7100e82110000083c404e943050000e9140000006a0568a0d655006810235400e85511030083c40c8b45c4837818000f861d0500000fbe05102354008945c033c0a0112354008945f433c0a0122354008945fc0fbe05132354008945f80fbe05142354008945f0837dc0050f8e04000000836dc005817dc0000500000f8605000000e9cb04000068c80000008b45c050baa0d655008b4dc4e85b1503008945cc837dcc000f84a80000006828bc7100e8740f000083c404c745d400000000c745ec000000008b45c48b40185068a0d655008b45d4051023540050e89b10030083c40c8b45c48b40180345d48945d48b45d43945c00f8e1c00000068c80000008b45c02b45d450baa0d655008b4dc4e8e51403008945cc8b45d43945c00f8e0d000000ff45ec837dec0a0f8c96ffffff8b45d43945c00f84120000006848bc7100e8e30e000083c404e905040000e9160000008b45c05068a0d655006810235400e81510030083c40c8b45c4837818000f860d0000008b45c48b4018c6801023540000c165f4088165fcff0000008b45fc0145f48b45c083c005a290e85300c60591e8530000c60592e85300008a45f8a293e853008a45f0a294e85300837dc0010f8d2d000000c60520c85600a168c80000006a02ba20c856008b4dc4e8c71403006880bc7100e83d0e000083c404e95f030000c745d000000000e903000000ff45d08b45c03945d00f8d170000008b45d08a80102354008b4dd0888195e85300e9daffffff6890e853008b4dc033d283c105e83115030025ffff00008945c88b45c83945f40f842d000000c60520c85600a168c80000006a02ba20c856008b4dc4e8421403006890bc7100e8b80d000083c404e9da020000c60520c85600978a45f0a221c8560068c80000006a02ba20c856008b4dc4e80d1403008b45f08945b4e96d020000833de6b25700000f8422000000c705ccb3570000000000c605fae75400016a006a01e82b03000083c408e97d02000068a0bc7100e8490d000083c404c705ccb3570000000000c605fae7540001833d94b97100000f8ef5000000ff0594b97100833d94b97100050f8ebc000000833d9cb97100000f85af000000c70594b9710000000000c70598b9710000000000c7059cb9710000000000e8e5f0ffff68ff00000068e0ac6d0068633b0000a148736f0050ff15a0087200c745b8e0ac6d006a0068305071008b45b850a12c936e0050e87d49f4ff83c410c70544b97100010000006a646a64e8c706000083c408833de6b25700000f8429000000a0e6b257008845bca04cc969008845bd6a028d45bc506a0068fc0000006a006a72e811deffff83c418e926000000833d94b97100020f8519000000833de6b25700000f850c0000006a006a0ae80602000083c408e81e090000e953010000833de6b25700000f850f000000c7059cb9710001000000e937010000e93201000068acbc7100e8fe0b000083c404bf20dc55008d3595e85300b908000000f3a5e8a40d0000e909010000b890e8530083c01750b890e8530083c00550e808e4ffff83c408e9ea000000837df8630f852800000068bcbc7100e8ac0b000083c404b840dc550083c012506840dc5500e8d6e3ffff83c408e93200000068d4bc7100e8840b000083c4046a78b890e8530083c005508b45f8c1e0038d04408d04800540dc550050e8b10c030083c40ce981000000837dc0780f8e07000000c745c07800000033c0a095e853008945da8b45c0488945deb890e8530083c006508d45d850ff15f6b2570083c408e944000000e93f000000ff4db4837db4090f87320000008b45b4ff2485928f50003d8d5000b18e5000d08e5000888e5000398f5000398f50000e8d5000ba8f5000ba8f5000678e50005f5e5bc9c3"))
-
-    def test_wave215_network_data_send_wrapper_bytes(self):
-        self.assert_bytes_at_va(0x00508fc0, bytes.fromhex("558bec535657833deeb25700630f840d000000833deeb25700010f85510000008a4508a2a0b457008b4510508b450c50b8a0b457004050e8e60b030083c40c837d14000f84140000008b451040506a06e84b00000083c408e90f0000008b451040506a05e83700000083c408e91d0000008b4510508b450c506a0068fe0000006a008b450850e8f5dbffff83c4185f5e5bc9c3"))
-
-    def test_wave216_network_join_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005094c0, bytes.fromhex("558bec535657b90a0000008b450899f7f9a3c8b35700b90a0000008b450c99f7f9a3ccdb55005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00509c50, bytes.fromhex("558bec83ec24535657a1c0b257008945f8c6058cb9710001c70578b9710001000000e859e4ffffc705ccd5550001000000c7059cd6550000000000a1cab257008945fc8b0da4b97100e842080300c745dc507650006a008b45dc508b45f8506a6d6a00ff1508087200a3a8b971006a00a1a0b97100506a008b45fc8b806608000050e81908030083c4108945f4a1a8b9710050ff157c087200c6058cb9710000c60514d4550000c70578b9710000000000a138dc55008945e26a008d45e050ff15f6b2570083c408e8536df4ffc705000a690010000000c705c0736900030000005f5e5bc9c3"))
-
-    def test_wave217_network_file_send_bytes(self):
-        self.assert_bytes_at_va(0x005068a0, bytes.fromhex("558bec81ece4000000535657e9860000008b450c506800e85400e8cf32030083c4086a5c8b450c50e86333030083c4088945fc837dfc000f84170000008b45fc40506820dc5500e8a232030083c408e9110000008b450c506820dc5500e88c32030083c4088b4510a338dc55008b4508a33cdc5500c70574b9710000000000c60514d45500006a006a04e83127000083c408e91b020000e9ab0000006a5c8b450c50e8e932030083c4088945fc837dfc000f8408000000ff45fce9060000008b450c8945fca1e6b2570050b8c0e6540083c034506870ba71008d852cffffff50e83f32030083c4108d852cffffff508b450c50e80836000083c408c60510235400028a4510a211235400a1e6b25700506880ba7100b81023540083c00250e80132030083c40c688000000068102354006a008b4508506a006a17e86102000083c418e96b0100006a108b450c50ff151c067200898524ffffff6a026a008b8524ffffff50ff15140672008945f4a1f6e754008945f8a1f6e7540083c00350e8dd31030083c404898520ffffff83bd20ffffff000f84fd0000006a018d8528ffffff506a008b4508506a006a63e8ef01000083c41868d0070000e83215000083c404c78528ffffff000000008b8520ffffffc600038a45108b8d20ffffff8841016a006a008b8524ffffff50ff15140672008a8528ffffff8b8d20ffffff8841028b45f8508b8520ffffff83c003508b8524ffffff50ff151806720089851cffffff8b851cffffff3945f80f84190000008b8520ffffff8a400225ff0000000c808b8d20ffffff8841028b851cffffff83c003508b8520ffffff506a008b4508506a006a17e83701000083c418ff8528ffffff833df2e75400020f85080000006a14ff15f00572008b851cffffff3945f80f845bffffff8b8520ffffff50e85230030083c4048b8524ffffff50ff15e00572005f5e5bc9c3"))
-
-    def test_wave218_network_table_send_bytes(self):
-        self.assert_bytes_at_va(0x00506b60, bytes.fromhex("558bec5356576a008b4510508b450c508b450850e81700000083c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00506b90, bytes.fromhex("558bec83ec085356578b4514a3b0d55500c70548d5550000000000c7054cd5550000000000c745f800000000e903000000ff45f8837df8040f8d160000008b45f88d0440c704c564d5550000000000e9ddffffffbf30d555008b7510b906000000f3a5837d14000f850c000000c745fc07000000e90b000000c745fc03000000834d0c0268840000006830d555008b450c508b4508506a018b45fc50e80f00000083c4185f5e5bc9c3"))
-
-    def test_wave219_network_wait_and_shutdown_bytes(self):
-        self.assert_bytes_at_va(0x00507f90, bytes.fromhex("558bec83ec04535657833deeb25700630f840d000000833deeb25700010f854100000068027f0000e8931e000083c4048945fcc705b4985400010000008b450850e8baf7020083c404c705b4985400000000008b45fc25ffff000050e85f1e000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00508000, bytes.fromhex("558bec535657837d08000f850f000000e87bfeffffe886ccffffe88138f3ff5f5e5bc9c3"))
-
-    def test_wave220_network_session_small_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005040a0, bytes.fromhex("558bec83ec18535657c705d09f5800010000008b4508a3c09f5800c745f8190000008d45e8506a0068fe000000e88e2a000083c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005040e0, bytes.fromhex("558bec83ec14535657833deeb25700000f8434000000833de6b25700000f8522000000c745ee4f000000c745f6000000006a008d45ec50ff15f6b2570083c408e905000000e8060000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504130, bytes.fromhex("558bec5356576a4f0fbf05e0c76d005068fc000000e81600000083c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504870, bytes.fromhex("558bec83ec08535657a1e6b257008945f8c645fc035f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504890, bytes.fromhex("558bec83ec04535657c605283d6b0001833deeb25700000f84310000008a45088845fc8a450c8845fd8a45108845fe8a45148845ff6a048d45fc506a0068fe0000006a006a50e86523000083c4185f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504c20, bytes.fromhex("558bec83ec04535657c745fc000000008b45fc8d04808d0480833c4530d45500010f8512000000837dfc050f8d08000000ff45fce9d7ffffff837dfc050f8c0f000000b8ffffffffe90d000000e9080000008b45fce900000000"))
-        self.assert_bytes_at_va(0x00504c80, bytes.fromhex("558bec83ec04535657e892ffffff8945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504ca0, bytes.fromhex("558bec535657e8151a0000833deeb25700000f841a0000006a016800c76d006a0068fe0000006a006a12e8711f000083c418c70544b9710000000000b801000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504cf0, bytes.fromhex("558bec535657e8c5190000e8f0ccf0ffe8eb5900006a11a1c0b2570050ff15840872006a01a1c0b2570050ff1584087200833deeb25700020f851b000000833de6b25700000f840e0000006a1ea12c936e0050ff1584087200e862330000c705eeb2570000000000b801000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00504d70, bytes.fromhex("558bec53565768c0e65400e810f2ffff83c404e818ffffffe873020000a1cab2570050e8fc4d030083c404b801000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00505000, bytes.fromhex("558bec535657a1c4b257005068b0b97100ff15c8077200e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005051e0, bytes.fromhex("558bec535657833dd2b25700000f840f000000b801000000e90c000000e90700000033c0e900000000"))
-
-    def test_wave221_network_window_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00504420, bytes.fromhex("558bec83ec105356578b45088b400a8945f48b45088b40068945fc8b450c8b008945f88b450c8b40108945f0e90a000000e90a000000e905000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00505030, bytes.fromhex("558bec5356578b450850b8d0b3570083c00450e8464b030083c408833dd0b35700000f84250000006a016a00a1d0b3570050ff15b40872008b450c50a1d0b3570050ff156c087200e9320000006a00a1c4b25700506a006a006a6468900100006a006a00680000c4008b450c5068d0b971006a00ff15ec087200a3d0b357006a05a1d0b3570050ff15f4087200a1d0b3570050ff15a40872006a036a006a006a006a006affa1d0b3570050ff15f4077200a1d0b35700e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005050f0, bytes.fromhex("558bec83ec1c535657c745ec0a000000c745f00a000000c745f42c010000c745f8c80000006a00a1c4b25700506a006a008b45f8508b45f4508b45f0508b45ec506800000f00a1ceb257005068b0b971006a00ff15ec087200a3d2b257006a00a1d2b2570050ff15980872008945e86820ba71006a0068000c00006a068b45e850ff15f80772008945fc68ff00000068e0ac6d0068893b0000a148736f0050ff15a0087200c745e4e0ac6d008b45e4506a0168000400006a068b45e850ff15f80772008945fc6a05a1d2b2570050ff15f40872006a01a1dab2570050e8ab490300a1d2b25700e9000000005f5e5bc9c3"))
-
-    def test_wave222_network_mode_small_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00505a40, bytes.fromhex("558bec83ec485356578b450c8945b8e92e0000008d45c0508b450850ff15b80872008945bc8d45c0508b450850ff15bc087200e923000000e91e000000e919000000837db8010f840f000000837db80f0f84beffffffe9000000008b4514508b4510508b450c508b450850ff15c0087200e9000000005f5e5bc9c21000"))
-        self.assert_bytes_at_va(0x0050b040, bytes.fromhex("558bec83ec04535657833deeb25700000f844f000000833de6b25700000f85420000000fbe052bdb67003b45080f843200000033c066a108e56600a8080f85220000008b45088945fc6a048d45fc506a0068fe0000006a006888000000e89ebbffff83c4188a4508a22bdb67005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050b0c0, bytes.fromhex("558bec53565766c705025d64000000c70594c969000c00000066c7050ad46600010066c70562b261000400e8e0e000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050bca0, bytes.fromhex("558bec535657e87547f7ffe8f0b8f7ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050be40, bytes.fromhex("558bec5356576a028b450850e8fffcffff83c408a398c96900a198c9690066a32cdb67008b4508a394c96900a194c9690066a3f08c63008b45088d044066a3005d6400a194c9690050a198c9690050e88c60f9ff83c40866a3005d64005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050beb0, bytes.fromhex("558bec83ec04535657e8728cfeffa037dc66008845fcfe0537dc660033c08a45fc83f8050f8c0a000000e821000000e90a0000006a00e8e5eeffff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050bf00, bytes.fromhex("558bec5356576a006820bf5000e83e61f9ff83c4085f5e5bc9c3"))
-
-    def test_wave223_network_mode_rotation_bytes(self):
-        self.assert_bytes_at_va(0x0050bb50, bytes.fromhex("558bec83ec0c535657c745f4000000008b450c8945f8e903000000ff45f4837df4030f8d48000000837d0c020f850c000000c7450c00000000e903000000ff450c8b450c508b450850e83200000083c4088945fc8b45fc89450c8b45fc3945f80f8405000000e905000000e9abffffff8b450ce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050bbd0, bytes.fromhex("558bec83ec10535657c745f4000000000fbf05005d64008945f066c705005d6400ffffe903000000ff45f4837df4030f8d7a0000008b45f403450c8945fc837dfc020f8e04000000836dfc038b4508508b45fc50e8f762f9ff83c4088945f80fbf05005d64003b45f80f843b0000008b45f88bc8c1e00903c103c18d04408b0da88b63008a84081405000025ff00000083f8080f8d110000008b45f066a3005d64008b45fce916000000e979ffffff8b45f066a3005d64008b450ce9000000005f5e5bc9c3"))
-
-    def test_wave224_network_mode_orchestrators_bytes(self):
-        self.assert_bytes_at_va(0x0050bab0, bytes.fromhex("558bec535657833d10767100000f8505000000e97a00000033c0a037dc660083f8050f85390000006a006a30e84f7afaff83c4086a00e82545f4ff83c4046a01e81b45f4ff83c404e823beefff6a086820b95000e887bcefff83c408e931000000e88a01000068dc050000e870c4ffff83c404833deeb25700000f8412000000833deeb25700020f8505000000e80e7601005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050bd90, bytes.fromhex("558bec83ec04535657833deeb25700000f846a000000833de6b25700000f855d000000c745fc00000000e903000000ff45fc8b45fc3905eab257000f8e1f0000008b45fc50e86600000083c404a0005d64008b4dfc888157606400e9cfffffffa1e6b2570066a3f08c63000fbf05f08c630050e83800000083c404e91c00000066a1e0c76d0066a3f08c63000fbf05e0c76d0050e81700000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050bf20, bytes.fromhex("558bec535657680401000068d0be7100e84b5ef0ff83c408e80300f2ff33c066a108e56600a8080f840a000000e84e000000e905000000e8240e0000c60580507100ff33c066a108e56600a8080f850a000000e868b8f9ffe9130000006a01a12c936e0050ff1598087200e8703c01005f5e5bc9c3"))
-
-    def test_wave225_network_mode_animation_bytes(self):
-        self.assert_bytes_at_va(0x0050b920, bytes.fromhex("558bec83ec1c535657c745e800000000c745ecb4010000c745f070010000c745f430010000c745f8f0000000c745fcb0000000ff05fc106600833dfc106600050f8f4c000000a144736f0005204e0000506a1c6a186a7ca1fc1066008b4485e850b8050000002b05fc10660050e82ed8efff83c4186a1c6a186a7ca1fc1066008b4485e850e8f61cf4ff83c410e9ed000000833dfc106600050f8ee00000006a01e89a46f4ff83c40485c00f84c9000000833dfc106600050f8eb7000000833deeb25700000f8412000000833de6b25700000f8405000000e967000000e81ebfefffc745e400000000e903000000ff45e4837de4050f8d32000000a144736f0005204e0000506a1c6a186a7cb8050000002b45e48b4485e8508b45e483c00550e87bd7efff83c418e9c1ffffff6a1c8b45ec83c018506a7c8b45fc50e83f1cf4ff83c410833deeb25700000f8412000000833de6b25700000f8405000000e91200000068bc02000068c0bc5000e84ebcefff83c408e905000000e881beefff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0050bfa0, bytes.fromhex("558bec83ec08535657e80adc020003c0b9ff7f000099f7f985c00f85c00100000fbf05e0c76d0050e88356f3ff83c4048945f88b45f88bc88d04c08d04410fbf0485423d6b0083f8040f8d130000008b45f88bc88d04c08d044166ff0485423d6b000fbf05e0c76d0050e80157f3ff83c4048945fc8b45fc8bc88d04c08d04410fbf048562d16a0083f8040f8d130000008b45fc8bc88d04c08d044166ff048562d16a000fbf05e0c76d0050e85f56f3ff83c4048945fc8b45fc8bc88d04c08d04410fbf0485f2c46a0083f8040f8d130000008b45fc8bc88d04c08d044166ff0485f2c46a006a000fbf05e0c76d0050e83b57f3ff83c408488945fc8b45fc8bc8c1e0032bc18d04808d04802bc10fbe8036db6a0083f8040f8d180000008b45fc8bc8c1e0032bc18d04808d04802bc1fe8036db6a006a010fbf05e0c76d0050e8eb56f3ff83c408488945fc8b45fc8bc8c1e0032bc18d04808d04802bc10fbe8036db6a0083f8040f8d180000008b45fc8bc8c1e0032bc18d04808d04802bc1fe8036db6a006a020fbf05e0c76d0050e89b56f3ff83c408488945fc837dfc000f8c3a0000008b45fc8bc8c1e0032bc18d04808d04802bc10fbe8036db6a0083f8040f8d180000008b45fc8bc8c1e0032bc18d04808d04802bc1fe8036db6a005f5e5bc9c3"))
-
-    def test_wave226_race_small_helpers_bytes(self):
-        self.assert_bytes_at_va(0x0050cbb0, bytes.fromhex("558bec83ec045356578b45088bc8c1e00903c103c18d04408b0da88b63008a84081105000025ff0000008d04408b4d088bd1c1e10903ca03ca8d0c4903c10305a88b630005170500008945fc8b45fcc6400103e8b0cf02008d048003c0b9ff7f000099f7f983c0238b4dfc8841025f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005115b0, bytes.fromhex("558bec535657837d10090f841e000000837d10080f8414000000837d100a0f840a000000837d10100f850c00000033c0e91e000000e9190000008b4510508b450c508b450850e805cefbff83c40ce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00511610, bytes.fromhex("558bec83ec085356578b45088b008945fc8b450c8b008945f88b45fc3945f80f830f000000b801000000e927000000e9220000008b45fc3945f80f860f000000b8ffffffffe90c000000e90700000033c0e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005120e0, bytes.fromhex("558bec5356576a00e8334defff83c404e8ab4f0100e8a654f7ffe891120100e8bc8affff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00512230, bytes.fromhex("558bec5356576a00e8e34befff83c404e85b4e0100e85653f7ffe8411101005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00512500, bytes.fromhex("558bec5356576a00e81349efff83c404e88b4b0100e88650f7ffe8710e01005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00513120, bytes.fromhex("558bec83ec045356578b450803c0408945fc837d0c000f8503000000ff45fc33c066a108e56600f6c4010f840c0000008b45fc50e8a7e9ffff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00513170, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc8b45fc39050c7671000f8e220000008b45fcc1e0068b4d0839889c2f69000f85080000008b45fce905000000e9ccffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005135d0, bytes.fromhex("558bec5356578b4510508b450c508b450850e81900000083c40ce8a10000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00514450, bytes.fromhex("558bec535657833d78507100200f852b0000006a02e8f6bbf3ff83c40485c00f8519000000c7051076710002000000e84c0b0000c70578507100000000005f5e5bc9c3"))
-
-    def test_wave227_race_screen_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005121a0, bytes.fromhex("558bec83ec105356570fbf05005d64008a80808b630025ff0000008945f80fbf05005d64008a8010e5660025ff0000008945fcc745f410000000c745f000000000e903000000ff45f0837df00a0f8d310000008345f4106a0b6a008b45f4506a148b45f08bc88d04c08d0441c1e0032bc1058060640050e8c44befff83c414e9c2ffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00512650, bytes.fromhex("558bec83ec04535657c745fcb6010000813d005f6900501248000f856d0000000fbe05f08e6e0083f80b0f855d0000006a1068870000008b45fc506a23e8beb1f8ff83c41033c0a037dc660083f8020f850f0000006a006800020000e88f01f7ff83c4086a008b45fc506a238b450850e8db12efff83c4106a1268870000008b45fc506a23e8c6aff3ff83c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00512f50, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc090f8d3a0000008b45fc408bc88d04c08d0441c1e0032bc10580606400508b45fc8bc88d04c08d0441c1e0032bc1058060640050e8ea6b020083c408e9b9ffffff8b450850b880606400054f05000050e8ce6b020083c40866c705d4db670009000fbf05d4db6700506a00e855f5ffff83c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005130a0, bytes.fromhex("558bec5356570fbf05005d64008a80808b630025ff0000000fbf0d005d64008a8910e5660081e1ff0000003bc10f8505000000e9380000000fbf05005d64008a80b05d640025ff0000000fbf0d005d64008d0c898a8448405e640025ff00000005e8030000506a01e823f4ffff83c4085f5e5bc9c3"))
-
-    def test_wave228_race_control_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005117d0, bytes.fromhex("558bec83ec14535657c645ec008d45f0506a06e888feffff83c408e903000000fe45ec33c08a45ec83f80d0f8d2f00000033c08a45ec8d048033c98a4dec8a4c0df081e1ff0000008bd18d0c898d0c4a8d0cc92bca88810e166500e9c0ffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00513600, bytes.fromhex("558bec5356578b4508a394c969008b450c508b450850e8b585ffff83c408a398c969008b4508508b450c50e8f0e8f8ff83c408a39cc96900a19cc9690050e8fd62f7ff83c4048b4508a3ccdf54008b450ca3c4df54008b4510a3c0df5400a19cc969008bc8c1e00903c103c18d04408b0da88b63008a84081105000025ff000000a3a4df54005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005144a0, bytes.fromhex("558bec83ec68535657837d08000f84130000006a106a166a7268fb000000e88d93f8ff83c410c605f8d46d000ba19cc9690050e85800000083c4048945988b4598506890bf71008d459c50e8d456020083c40c6a006a7268fb0000008d459c50e89bf4eeff83c410837d08000f84130000006a106a166a7268fb000000e87e91f3ff83c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00514f50, bytes.fromhex("558bec83ec30535657c745d005000000c745d400000000c745d801000000c745dc02000000c745e003000000c745e404000000c745e805000000c745ec00000000c745f001000000c745f402000000c745f803000000c745fc040000008b45088b4485d005c41d0000e9000000005f5e5bc9c3"))
-
-    def test_wave229_race_screen_orchestration_bytes(self):
-        self.assert_bytes_at_va(0x00512110, bytes.fromhex("558bec83ec04535657e84256f7ffe8cd110100e8184f010068ff00000068e0ac6d0068a7230000a148736f0050ff15a0087200c745fce0ac6d00683022510068a02151006a00680001000068400100008b45fc50e8c739efff83c4186a01e81d3befff83c4046a00e8f345efff83c404a12c936e00506a00e8f35bfeff83c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00512260, bytes.fromhex("558bec83ec04535657e8f254f7ffe87d100100e8c84d010068ff00000068e0ac6d006825240000a148736f0050ff15a0087200c745fce0ac6d00680025510068f02251006a00687001000068e20100008b45fc50e87738efff83c4186a01e8cd39efff83c4046a00e8a344efff83c404a12c936e00506a00e8a35afeff83c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00512ff0, bytes.fromhex("558bec83ec0453565768ff00000068e0ac6d008b4508054c04000050a148736f0050ff15a0087200c745fce0ac6d00c605f8d46d000b33c0a037dc660083f8020f85290000006a006800020000e8fef7f6ff83c4086a0068b60100006a238b45fc50e84909efff83c410e91a0000006a00688700000068b60100006a238b45fc50e83a03f3ff83c4146a10688700000068b60100006a23e814a6f3ff83c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005131c0, bytes.fromhex("558bec5356570fbf050ad4660085c00f85140000000fbf05d6d9670085c00f8505000000e97e000000c70528d8670000000000c7052ce1540000000000c6052adb6700008b45088bc88d04808d04418d04c02bc10fbf80d4156500a8010f840a000000e838320000e93a0000008b4510508b450c508b450850e8c203000083c40ce89ae0efff85c00f84140000006a006890365100e866eef8ff83c408e905000000e8290400005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00513270, bytes.fromhex("558bec83ec04535657833deeb25700000f8464000000833de6b25700000f8552000000c7055887710001000000c745fc00000000e903000000ff45fc8b45fc3905eab257000f8e200000006a018b45fc50e83a8a000083c404508b45fc50e82d00000083c40ce9ceffffffc7055887710000000000e90e0000006a016a006a00e8cbfeffff83c40c5f5e5bc9c3"))
-
-    def test_wave230_race_table_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00511a30, bytes.fromhex("558bec83ec08535657c745fc00000000e903000000ff45fc837dfc270f8d410000008b45fcc680d0896700008b45fcc680b05d6400008b45fcc680105e6400008b45fcc680808b6300008b45fcc680201b6500008b45fcc68010e5660000e9b2ffffffc745fc00000000e903000000ff45fc837dfc0a0f8d41000000c745f800000000e903000000ff45f8817df8970000000f8d200000008b45fc8bc88d04c08d0441c1e0032bc18b4df8c684088060640000e9d0ffffffe9b2ffffff66c705d4db670009005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00511c50, bytes.fromhex("558bec83ec0c5356570fbf05005d64008a80808b630025ff0000008945f80fbf05005d64008a8010e5660025ff0000008945fc0fbf05005d640005b05d64008945f40fbf05d4db670085c00f8e1900000066ff0dd4db67000fbf05d4db6700506a00e87908000083c4088b45f83945fc0f8505000000e96f0000008b45f48b00403b45fc0f84160000008b45f48338090f850f000000837dfc000f8505000000e9450000008b45f4ff008b45f483380a0f85090000008b45f4c700000000000fbf05005d64008d04808b4df48b098a8441405e640025ff00000005e8030000506a01e8f907000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00511d40, bytes.fromhex("558bec83ec105356570fbf05005d64008a80808b630025ff0000008945f80fbf05005d64008a8010e5660025ff0000008945fc0fbf05005d640005b05d64008945f40fbf05d4db670083f8090f8d1900000066ff05d4db67000fbf05d4db6700506a00e88807000083c4088b45f83945fc0f8505000000e95e0000008b45f48b4df839080f8505000000e94b0000008b45f48b008945f08b45f4ff08837df0000f85090000008b45f4c700090000000fbf05005d64008d04808b4df48b098a8441405e640025ff00000005e8030000506a01e81907000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00511e20, bytes.fromhex("558bec83ec04535657e8428effffe82d59f7ffe8b8140100e80352010068ff00000068e0ac6d0068a7230000a148736f0050ff15a0087200c745fce0ac6d0068e020510068c01e51006a00680001000068400100008b45fc50e8b23cefff83c418830d8c5071002068cc01000068800200006a006a006a00e85348efff83c4146a00e8c948efff83c404a12c936e00506a00e8c95efeff83c4085f5e5bc9c3"))
-
-    def test_wave231_race_small_state_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005185a0, bytes.fromhex("558bec535657833da8d16600000f840c0000006a016a00e8349ef6ff83c408c7050811650000000000c705a8d16600000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00518af0, bytes.fromhex("558bec5356576a00e8d3fbfdff83c4046a00e819e3eeff83c404e821fdfdffe88ce50000e877a80000e832b00100e87dfaffffe888f400005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00518b30, bytes.fromhex("558bec5356576800d0000068008d630068d8c07100e8f6a7eeff83c40c68b0360000b8008d630005b03600005068e8c07100e8d9a7eeff83c40c6878f5000068801b650068f8c07100e8c2a7eeff83c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00518c50, bytes.fromhex("558bec53565768ae000000a1f03c710005a8610000506860c17100e8d0a6eeff83c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00519640, bytes.fromhex("558bec5356576810d466006a206a406a376a066a00e866fbeeff83c4185f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00519760, bytes.fromhex("558bec535657833deeb25700000f8407000000c60580507100ffe8a16cf6ff33c0a037dc660083f8050f85140000000fbe052bdb670085c00f8505000000e905000000e8f8ddf6ff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0051bbc0, bytes.fromhex("558bec5356576a55e86301efff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0051bd00, bytes.fromhex("558bec83ec08535657c745fc00000000c745fc00000000e903000000ff45fc837dfc030f8d430000008b45088d04400345fc8945f88b45f88bc8c1e00903c103c18d04408b0da88b63008a84081405000025ff00000083f8080f8d080000008b45fce90c000000e9b0ffffff33c0e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0051dfa0, bytes.fromhex("558bec83ec04535657c745fc00000000a1d08e6e00a304c76d00c6052adb6700006800a00000a144736f005068c8c27100e86a53eeff83c40ce8e27a00005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0051f7a0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc270f8d0f0000008b45fcc680e05d640000e9e4ffffffc705b0df5400000000005f5e5bc9c3"))
-
-    def test_wave232_race_utility_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00520420, bytes.fromhex("558bec535657833d10767100000f840f000000e8b838f8ffe8e338f8ffe85eaceeff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00520450, bytes.fromhex("558bec83ec045356576a208b450850e8cc97010083c408408945fc837dfc010f85060000008b45088945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00520e30, bytes.fromhex("558bec535657c7050ce56600000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00521710, bytes.fromhex("558bec535657833d10767100000f8405000000e8286ffcff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00522c70, bytes.fromhex("558bec5356578b450866c7800c0300000000b801000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00523130, bytes.fromhex("558bec5356576a01a12c936e0050ff15980872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00524a80, bytes.fromhex("558bec5356576a00e86302000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00524f90, bytes.fromhex("558bec5356576a01e863ffffff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005250c0, bytes.fromhex("558bec5356576a01e80336fdff83c4048b450850e81700000083c404e84f37fdff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00525ac0, bytes.fromhex("558bec535657c70594c969000a000000e84bcd00005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00527040, bytes.fromhex("558bec53565733c0a037dc660085c00f843a000000e8961bfdffe8e1e4fcffe82c0efeff833deeb25700000f841e0000000fbf05025d640083f8050f840e000000a1e6b2570050e814cb000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005270a0, bytes.fromhex("558bec53565733c0a037dc660085c00f842c000000e8661bfdffe8f1e4fcff833deeb25700000f84150000000fbf05025d640083f8050f8405000000e86fca00005f5e5bc9c3"))
-
-    def test_wave233_race_forwarding_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00528030, bytes.fromhex("558bec535657c705a8d36600000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0052c4f0, bytes.fromhex("558bec5356570fbe05b6d366008d044533000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00530520, bytes.fromhex("558bec535657833d10767100010f8523000000e8183600000fbf05d6d9670085c00f840a000000e864b7ffffe905000000e80a92feff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00530560, bytes.fromhex("558bec535657b92c0100008b450899f7f90596000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00530970, bytes.fromhex("558bec83ec0453565768ff00000068e0ac6d0068213b0000a148736f0050ff15a0087200c745fce0ac6d006a006a018b45fc50e8b873fdff83c40ce83037fdffe8db81feff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00531840, bytes.fromhex("558bec83ec185356578a450c8845e88d45e9508b450c8bc8c1e00903c103c18d04400305a88b630050e8b2feffff83c4086a178d45e8506a008b4508506a006a1ee8ba53fdff83c4185f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00531b00, bytes.fromhex("558bec5356578b4514508b4510508b450c508b45085068fe000000e82000000083c4148b4514508b4510508b450c508b450850e898bbf1ff83c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00531b40, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b4508506a00e80f00000083c4185f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005328d0, bytes.fromhex("558bec5356578b4508a3a8df5400e82d000000c705d0df540030295300a1d0df54005068102700006a006a00ff1580087200a328e154005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00532910, bytes.fromhex("558bec535657a128e15400506a00ff15840872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00532930, bytes.fromhex("558bec535657e8d5ffffffa1e6b25700a3a49f5800c7051076710001000000e81c6dfeff5f5e5bc9c21000"))
-        self.assert_bytes_at_va(0x00533b50, bytes.fromhex("558bec83ec08535657833deeb25700000f8427000000c745f806000000c745fc000000006a088d45f8506a0068fe0000006a006a1de8b630fdff83c4185f5e5bc9c3"))
-
-    def test_wave234_media_utility_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00533ba0, bytes.fromhex("558bec83ec08535657833deeb25700000f8426000000c745f80a0000008b45088945fc6a088d45f8506a0068fb0000006a006a1de86730fdff83c4185f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00533c40, bytes.fromhex("558bec83ec08535657833deeb25700000f8427000000c745f809000000c745fc000000006a088d45f8506a0068fe0000006a006a1de8c62ffdff83c4185f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00533fb0, bytes.fromhex("558bec5356576a006a006865040000a1ec24540050e80613000083c410833d7cb95400000f840c000000a17cb9540050ff15d40572005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00533ff0, bytes.fromhex("558bec535657c7052ccc5400a06153006a00a12ccc540050a1ec245400506a66a1f888540050ff157808720033c0a030cc5400e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00534c60, bytes.fromhex("558bec83ec045356578b450c50e88e4f000083c4048945fc837dfc000f850a000000b808000000e9150000008b45fc8b4d088901ff05fcc7710033c0e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00534e40, bytes.fromhex("558bec5356578b45088b0050e8434d000083c4048b4508c70000000000ff0dfcc771005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00535380, bytes.fromhex("558bec535657837d0c000f840a000000837d10000f8505000000e93b000000833da4cc5400000f842e0000006a006aff68904000006a01a1a4cc540050a1e4c87100508b4510508b450c50e880460000c705f8c77100010000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005353e0, bytes.fromhex("558bec83ec64535657a158cb54005068d0ca71008d459c50e8c747000083c40c8d459c50e88746fdff83c404c60500c87100015f5e5bc9c21000"))
-        self.assert_bytes_at_va(0x00535420, bytes.fromhex("558bec535657833d04c87100000f8400000000c70504c8710000000000833d08c87100000f8420000000a108c87100506a00ff158408720085c00f840a000000c70508c87100000000005f5e5bc9c3"))
-
-    def test_wave235_stream_scan_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005354c0, bytes.fromhex("558bec5356578b4510508b450c508b450850e83900000083c40c33c0a000c8710085c00f841a000000a1a4cc540050a1e498540050a1dcc8710050e870ffffff83c40c5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00535bb0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc040f8d310000008b45fc8bc8c1e0032bc18d04800fbe0445b0cc540085c00f840a000000e9d1ffffffe905000000e905000000e9c2ffffff8b45fc"))
-        self.assert_bytes_at_va(0x00535ee0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc030f8d270000008b45fc8bc8c1e0032bc18d04808b4d08390c45c4cc54000f8505000000e905000000e9ccffffff8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00535f40, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc040f8d330000008b45fc8bc8c1e0032bc18d04808d0445b0cc5400508b450850e8f23c000083c40885c00f8505000000e905000000e9c0ffffff8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00537770, bytes.fromhex("558bec83ec045356578b450850e85ee7ffff83c4048945fc5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00537870, bytes.fromhex("558bec535657c705b898540001000000e9000000005f5e5bc9c21000"))
-
-    def test_wave236_directplay_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x00537f10, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f8413000000a1a4ea710050a1a4ea71008b00ff50108945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005380d0, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84170000008b450850a1a4ea710050a1a4ea71008b00ff50248945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538120, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84230000008b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50308945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538210, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84230000008b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50508945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538320, bytes.fromhex("558bec83ec30535657c745d0280000006a018d45d050a1a4ea710050a1a4ea71008b00ff50388945fc8b45d8e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538360, bytes.fromhex("558bec535657833da4ea7100000f840a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538440, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84270000008b4518508b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50648945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x005385d0, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84230000008b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50748945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538940, bytes.fromhex("558bec83ec04535657a1dc87540050e87cf7ffff83c4048945fce8a1000000837dfc000f8d0700000033c0e90a000000b801000000e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538980, bytes.fromhex("558bec83ec04535657e872000000837d08010f85170000006a006a3c6a11a1c0b2570050ff1580087200e9150000006a0068e80300006a11a1c0b2570050ff158008720068d8ea7100e84211fdff83c4045f5e5bc9c3"))
-
-    def test_wave237_network_small_helpers_bytes(self):
-        self.assert_bytes_at_va(0x005389e0, bytes.fromhex("558bec535657e875040000e9f6ffffff5f5e5bc9c20400cccccccccccccccccc"))
-        self.assert_bytes_at_va(0x00538a00, bytes.fromhex("558bec5356576a11a1c0b2570050ff158408720068e8ea7100e8f210fdff83c404833da8ea7100000f841b0000006a00a1a8ea710050ff15c405720068f4ea7100e8ca10fdff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00538a50, bytes.fromhex("558bec83ec08535657c745f8908a53006a008b45f850a1c0b2570050688c000000a1fce66b0050ff15780872008945fc8b45fce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00539830, bytes.fromhex("558bec535657a0eab25700e9000000005f5e5bc9c3"))
-
-    def test_wave238_import_thunks_bytes(self):
-        self.assert_bytes_at_va(0x00539888, bytes.fromhex("ff25cc087200"))
-        self.assert_bytes_at_va(0x0053988e, bytes.fromhex("ff25c8087200"))
-        self.assert_bytes_at_va(0x00539894, bytes.fromhex("ff25c4087200"))
-        self.assert_bytes_at_va(0x005398e8, bytes.fromhex("ff258c087200"))
-        self.assert_bytes_at_va(0x00539a14, bytes.fromhex("ff2554087200"))
-        self.assert_bytes_at_va(0x00539a1a, bytes.fromhex("ff2550087200"))
-        self.assert_bytes_at_va(0x00539a20, bytes.fromhex("ff254c087200"))
-        self.assert_bytes_at_va(0x00539a26, bytes.fromhex("ff2548087200"))
-        self.assert_bytes_at_va(0x00539a2c, bytes.fromhex("ff2544087200"))
-        self.assert_bytes_at_va(0x00539a32, bytes.fromhex("ff2540087200"))
-        self.assert_bytes_at_va(0x00539a38, bytes.fromhex("ff253c087200"))
-        self.assert_bytes_at_va(0x00539a3e, bytes.fromhex("ff2538087200"))
-        self.assert_bytes_at_va(0x00539a44, bytes.fromhex("ff2534087200"))
-        self.assert_bytes_at_va(0x00539a4a, bytes.fromhex("ff2530087200"))
-        self.assert_bytes_at_va(0x00539a50, bytes.fromhex("ff252c087200"))
-        self.assert_bytes_at_va(0x00539a5c, bytes.fromhex("ff2524087200"))
-        self.assert_bytes_at_va(0x00539a62, bytes.fromhex("ff2520087200"))
-        self.assert_bytes_at_va(0x00539a80, bytes.fromhex("ff2500097200"))
-        self.assert_bytes_at_va(0x00539a86, bytes.fromhex("ff2504097200"))
-        self.assert_bytes_at_va(0x00539a8c, bytes.fromhex("ff2508097200"))
-        self.assert_bytes_at_va(0x00539a92, bytes.fromhex("ff250c097200"))
-        self.assert_bytes_at_va(0x00539a98, bytes.fromhex("ff2510097200"))
-        self.assert_bytes_at_va(0x00539b3a, bytes.fromhex("ff251c097200"))
-        self.assert_bytes_at_va(0x00539b40, bytes.fromhex("ff2518097200"))
-        self.assert_bytes_at_va(0x00539b46, bytes.fromhex("ff2524097200"))
-        self.assert_bytes_at_va(0x00539b4c, bytes.fromhex("ff2528097200"))
-        self.assert_bytes_at_va(0x00539b52, bytes.fromhex("ff253c097200"))
-        self.assert_bytes_at_va(0x00539b58, bytes.fromhex("ff252c097200"))
-        self.assert_bytes_at_va(0x00539b5e, bytes.fromhex("ff2530097200"))
-        self.assert_bytes_at_va(0x00539b64, bytes.fromhex("ff2534097200"))
-        self.assert_bytes_at_va(0x00539b6a, bytes.fromhex("ff2538097200"))
-        self.assert_bytes_at_va(0x00539b70, bytes.fromhex("ff2570077200"))
-        self.assert_bytes_at_va(0x00539b76, bytes.fromhex("ff2578077200"))
-        self.assert_bytes_at_va(0x00539b7c, bytes.fromhex("ff2574077200"))
-        self.assert_bytes_at_va(0x00539b82, bytes.fromhex("ff2528067200"))
-        self.assert_bytes_at_va(0x00539b88, bytes.fromhex("ff2550077200"))
-        self.assert_bytes_at_va(0x00539b8e, bytes.fromhex("ff2554077200"))
-        self.assert_bytes_at_va(0x00539b94, bytes.fromhex("ff253c077200"))
-        self.assert_bytes_at_va(0x00539b9a, bytes.fromhex("ff2540077200"))
-        self.assert_bytes_at_va(0x00539ba0, bytes.fromhex("ff2560077200"))
-        self.assert_bytes_at_va(0x00539ba6, bytes.fromhex("ff2564077200"))
-        self.assert_bytes_at_va(0x00539bac, bytes.fromhex("ff2568077200"))
-        self.assert_bytes_at_va(0x00539bb2, bytes.fromhex("ff2558077200"))
-        self.assert_bytes_at_va(0x00539bb8, bytes.fromhex("ff2544077200"))
-        self.assert_bytes_at_va(0x00539bbe, bytes.fromhex("ff255c077200"))
-        self.assert_bytes_at_va(0x00539bc4, bytes.fromhex("ff25d0067200"))
-        self.assert_bytes_at_va(0x00539bca, bytes.fromhex("ff254c077200"))
-        self.assert_bytes_at_va(0x00539bd0, bytes.fromhex("ff2538077200"))
-        self.assert_bytes_at_va(0x00539bd6, bytes.fromhex("ff2534077200"))
-        self.assert_bytes_at_va(0x00539bdc, bytes.fromhex("ff2530077200"))
-        self.assert_bytes_at_va(0x00539be2, bytes.fromhex("ff252c077200"))
-        self.assert_bytes_at_va(0x00539be8, bytes.fromhex("ff252c067200"))
-        self.assert_bytes_at_va(0x00539bee, bytes.fromhex("ff2528077200"))
-        self.assert_bytes_at_va(0x00539bf4, bytes.fromhex("ff2520077200"))
-        self.assert_bytes_at_va(0x00539bfa, bytes.fromhex("ff251c077200"))
-
-    def test_wave239_import_thunks_bytes(self):
-        self.assert_bytes_at_va(0x00539c00, bytes.fromhex("ff250c077200"))
-        self.assert_bytes_at_va(0x00539c06, bytes.fromhex("ff2508077200"))
-        self.assert_bytes_at_va(0x00539c0c, bytes.fromhex("ff2504077200"))
-        self.assert_bytes_at_va(0x00539c12, bytes.fromhex("ff2500077200"))
-        self.assert_bytes_at_va(0x00539c18, bytes.fromhex("ff25fc067200"))
-        self.assert_bytes_at_va(0x00539c1e, bytes.fromhex("ff25f8067200"))
-        self.assert_bytes_at_va(0x00539c24, bytes.fromhex("ff25f4067200"))
-        self.assert_bytes_at_va(0x00539c2a, bytes.fromhex("ff25f0067200"))
-        self.assert_bytes_at_va(0x00539c30, bytes.fromhex("ff25ec067200"))
-        self.assert_bytes_at_va(0x00539c36, bytes.fromhex("ff25e8067200"))
-        self.assert_bytes_at_va(0x00539c3c, bytes.fromhex("ff25e4067200"))
-        self.assert_bytes_at_va(0x00539c42, bytes.fromhex("ff25e0067200"))
-        self.assert_bytes_at_va(0x00539c48, bytes.fromhex("ff25dc067200"))
-        self.assert_bytes_at_va(0x00539c4e, bytes.fromhex("ff25d8067200"))
-        self.assert_bytes_at_va(0x00539c54, bytes.fromhex("ff25d4067200"))
-        self.assert_bytes_at_va(0x00539c5a, bytes.fromhex("ff2530067200"))
-        self.assert_bytes_at_va(0x00539c60, bytes.fromhex("ff25cc067200"))
-        self.assert_bytes_at_va(0x00539c66, bytes.fromhex("ff25c8067200"))
-        self.assert_bytes_at_va(0x00539c6c, bytes.fromhex("ff25c4067200"))
-        self.assert_bytes_at_va(0x00539c72, bytes.fromhex("ff25c0067200"))
-        self.assert_bytes_at_va(0x00539c78, bytes.fromhex("ff25bc067200"))
-        self.assert_bytes_at_va(0x00539c7e, bytes.fromhex("ff25b8067200"))
-        self.assert_bytes_at_va(0x00539c90, bytes.fromhex("ff25ac067200"))
-        self.assert_bytes_at_va(0x00539cc6, bytes.fromhex("ff25a8067200"))
-        self.assert_bytes_at_va(0x00539ccc, bytes.fromhex("ff25a4067200"))
-        self.assert_bytes_at_va(0x00539cd2, bytes.fromhex("ff2588067200"))
-        self.assert_bytes_at_va(0x00539cd8, bytes.fromhex("ff2584067200"))
-        self.assert_bytes_at_va(0x00539cde, bytes.fromhex("ff2580067200"))
-        self.assert_bytes_at_va(0x00539ce4, bytes.fromhex("ff257c067200"))
-        self.assert_bytes_at_va(0x00539cea, bytes.fromhex("ff2578067200"))
-        self.assert_bytes_at_va(0x00539cf0, bytes.fromhex("ff2574067200"))
-        self.assert_bytes_at_va(0x00539cf6, bytes.fromhex("ff2570067200"))
-        self.assert_bytes_at_va(0x00539cfc, bytes.fromhex("ff256c067200"))
-        self.assert_bytes_at_va(0x00539d02, bytes.fromhex("ff2568067200"))
-        self.assert_bytes_at_va(0x00539e6e, bytes.fromhex("ff2564067200"))
-        self.assert_bytes_at_va(0x00539e74, bytes.fromhex("ff2560067200"))
-        self.assert_bytes_at_va(0x00539e92, bytes.fromhex("ff254c067200"))
-        self.assert_bytes_at_va(0x00539f70, bytes.fromhex("ff2538067200"))
-        self.assert_bytes_at_va(0x0053a048, bytes.fromhex("ff2514057200"))
-        self.assert_bytes_at_va(0x0053a04e, bytes.fromhex("ff2510057200"))
-        self.assert_bytes_at_va(0x0053daf0, bytes.fromhex("ff25b0057200"))
-        self.assert_bytes_at_va(0x0053daf6, bytes.fromhex("ff25b4057200"))
-        self.assert_bytes_at_va(0x0053dafc, bytes.fromhex("ff25b8057200"))
-        self.assert_bytes_at_va(0x0053db02, bytes.fromhex("ff25bc057200"))
-        self.assert_bytes_at_va(0x0053db08, bytes.fromhex("ff25c0057200"))
-        self.assert_bytes_at_va(0x0053db0e, bytes.fromhex("ff2518077200"))
-        self.assert_bytes_at_va(0x0053db14, bytes.fromhex("ff2514077200"))
-        self.assert_bytes_at_va(0x0053db1a, bytes.fromhex("ff2510077200"))
-        self.assert_bytes_at_va(0x0053db20, bytes.fromhex("ff25a0067200"))
-        self.assert_bytes_at_va(0x0053db26, bytes.fromhex("ff259c067200"))
-        self.assert_bytes_at_va(0x0053db2c, bytes.fromhex("ff2598067200"))
-        self.assert_bytes_at_va(0x0053db32, bytes.fromhex("ff2594067200"))
-        self.assert_bytes_at_va(0x0053db38, bytes.fromhex("ff2590067200"))
-        self.assert_bytes_at_va(0x0053db3e, bytes.fromhex("ff258c067200"))
-        self.assert_bytes_at_va(0x0053db44, bytes.fromhex("ff2524077200"))
-
-    def test_wave240_runtime_small_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00539e9e, bytes.fromhex("68000003006800000100e8c300000083c408c3"))
-        self.assert_bytes_at_va(0x00539eb1, bytes.fromhex("c3"))
-        self.assert_bytes_at_va(0x0053a4e0, bytes.fromhex("890d88ed7100c3"))
-        self.assert_bytes_at_va(0x0053a690, bytes.fromhex("e95b340000"))
-        self.assert_bytes_at_va(0x0053b700, bytes.fromhex("ff51680bc07e052580000000c3"))
-        self.assert_bytes_at_va(0x0053d280, bytes.fromhex("516a01e8dec9ffff83c408c3"))
-        self.assert_bytes_at_va(0x0053d290, bytes.fromhex("51e8fec8ffff83c404c3"))
-        self.assert_bytes_at_va(0x0053d320, bytes.fromhex("516a01e83ec9ffff83c408c3"))
-        self.assert_bytes_at_va(0x0053d330, bytes.fromhex("51e85ec8ffff83c404c3"))
-        self.assert_bytes_at_va(0x0053d600, bytes.fromhex("ff51500bc07c0783f8011bc0f7d8c3"))
-
-    def test_wave241_runtime_crc_bytes(self):
-        self.assert_bytes_at_va(0x0053dac0, bytes.fromhex("568bf1c1ee0833c08ac233c125ff0000008b048550f6710033c65ec3"))
-
-    def test_wave242_runtime_forward_bytes(self):
-        self.assert_bytes_at_va(0x0053da50, bytes.fromhex("83ec048b4424085052e8c0c1ffff83c40cc20400"))
-
-    def test_wave243_empty_jump_bytes(self):
-        self.assert_bytes_at_va(0x0040f750, bytes.fromhex("558bec83ec04535657e9"))
-
-    def test_wave244_empty_jump_bytes(self):
-        self.assert_bytes_at_va(0x00428040, bytes.fromhex("558bec83ec04535657e9"))
-
-    def test_wave245_empty_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00448530, bytes.fromhex("558bec535657e941000000"))
-        self.assert_bytes_at_va(0x0049d630, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004d5ef0, bytes.fromhex("558bec535657e929000000"))
-
-    def test_wave246_empty_jump_entries_bytes(self):
-        self.assert_bytes_at_va(0x004d6340, bytes.fromhex("558bec83ec0c535657e90c010000"))
-        self.assert_bytes_at_va(0x00537b30, bytes.fromhex("558bec535657e92f000000"))
-        self.assert_bytes_at_va(0x00537b70, bytes.fromhex("558bec83ec0c535657e95e010000"))
-
-    def test_wave247_tiny_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x00447e90, bytes.fromhex("558bec83ec1853565733c0e97a010000e82b0a0000"))
-        self.assert_bytes_at_va(0x004d71b0, bytes.fromhex("558bec5356576a1ee8734bf3ff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004e0f80, bytes.fromhex("558bec5356576a00e8935ef2ff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004e5ae0, bytes.fromhex("558bec5356570fbf0560795b00e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004eafb0, bytes.fromhex("558bec5356576a50e8730df2ff83c4045f5e5bc9c3"))
-
-    def test_wave248_tiny_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x004ec3d0, bytes.fromhex("558bec5356576a47e853f9f1ff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ec9f0, bytes.fromhex("558bec5356576a4ee833f3f1ff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ed030, bytes.fromhex("558bec5356576a4fe8f3ecf1ff83c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ed4c0, bytes.fromhex("558bec5356576a1fa12c936e0050ff15840872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004ef0b0, bytes.fromhex("558bec535657e8b5fbffffe917000000"))
-        self.assert_bytes_at_va(0x004ef290, bytes.fromhex("558bec535657e8c54cfcffe890f8ffff5f5e5bc9c3"))
-
-    def test_wave249_tiny_wrappers_bytes(self):
-        self.assert_bytes_at_va(0x004f4b10, bytes.fromhex("558bec5356578b450850e8c106000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004f8c90, bytes.fromhex("558bec535657c70508767100010000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004f8cb0, bytes.fromhex("558bec535657c70508767100010000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00537ac0, bytes.fromhex("558bec83ec0453565733c0e94f000000833de6b257"))
-
-    def test_wave250_ui_small_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00401350, bytes.fromhex("558bec83ec04535657833d14c76d00000f8440000000c70514c76d0000000000b810c76d0083c008506a08e8d0ad0a0083c4088945fc837dfc000f850a000000b801000000e90200000033c0e90c000000e90700000033c0e900000000"))
-        self.assert_bytes_at_va(0x004015f0, bytes.fromhex("558bec535657833d00e05300000f8e0f000000b801000000e90f000000e90a000000b801000000e900000000"))
-        self.assert_bytes_at_va(0x00402cb0, bytes.fromhex("558bec81ec800000005356578d450c508b4508508d458050ff158c087200683020000068305071008d458050a12c936e0050e879aa040083c41033c0e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004032e0, bytes.fromhex("558bec81ec0401000053565768f0ad6d008d85fcfeffff50e89168130083c4088b4508508d85fcfeffff50e89c68130083c4088b4510508b450c508d85fcfeffff50e81900000083c40ce9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004037b0, bytes.fromhex("558bec5356576a0a6860bc6d008b450850e8e063130083c40c8b4514508b4510508b450c506860bc6d00e8c101000083c410e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004037f0, bytes.fromhex("558bec5356576a0a6860bc6d008b450850e8b863130083c40c8b4514508b4510508b450c506860bc6d00e88101000083c410e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00403950, bytes.fromhex("558bec83ec04535657c645fc00c645fd008b45088a008845fcff45080fbe45fc85c00f84210000008b4514508b4510508b450c508d45fc50e81300000083c4108345100ae9c8ffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004057e0, bytes.fromhex("558bec83ec08535657a1f4d46d008945fcc745f800000000e903000000ff45f8817df8807b04000f8d100000008a45088b4dfc8801ff45fce9e0ffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00405af0, bytes.fromhex("558bec83ec045356570fbe05f08e6e008945fcc605f08e6e000b8b450850e8bd8f040083c4048a45fca2f08e6e005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004066b0, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b450850e861ffffff83c4148b451c8b0d8850710049c1e106898138576e005f5e5bc9c3"))
-
-    def test_wave251_ui_control_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00406da0, bytes.fromhex("558bec5356578b450c508b45088d04808d04808d044500d56d0050e8ce2d130083c4086a008b450850e862faffff83c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00406de0, bytes.fromhex("558bec5356578a4518a2f8d46d008b451450a144e76b0003451050a1ec8e6e0003450c508b450850e893cbffff83c410e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004072a0, bytes.fromhex("558bec535657833d78507100000f8430000000813d905071000f2700000f84200000006a00a19050710050e860f5ffff83c408ff15f4e66b00c705905071000f270000c70578507100000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004073e0, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b450850e831f2ffff83c414a18850710048c1e006c78020576e00090000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407420, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b450850e8f1f1ffff83c414a18850710048c1e006c78020576e000a000000830d8c507100105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407470, bytes.fromhex("558bec535657a144e76b00030530936e0050a1ec8e6e0003054c736f0050a144e76b0050a1ec8e6e0050e8d161040083c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407560, bytes.fromhex("558bec535657f64509400f842c0000008b450825ffbfffff3b450c0f850f000000b801000000e93d000000e90700000033c0e931000000e92c0000008b450850ff15880872000fbfc03b450c0f850f000000b801000000e90c000000e907"))
-        self.assert_bytes_at_va(0x004075d0, bytes.fromhex("558bec53565766ff051cdb6a000fbf051cdb6a0083f8320f850900000066c7051cdb6a0000000fbf051cdb6a00e9000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407700, bytes.fromhex("558bec5356576a008b450c506a03a12c936e0050ff15800872008b45088b4d1089048de08e6e005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407730, bytes.fromhex("558bec5356576a03a12c936e0050ff15840872000fbe05f08e6e0083f8020f8505000000e8e73000000fbe05f08e6e0083f80a0f8510000000e812020000ff15e48e6e00e90b000000e8a2010000ff15e08e6e005f5e5bc9c3"))
-
-    def test_wave252_ui_timer_helpers_bytes(self):
-        self.assert_bytes_at_va(0x004077d0, bytes.fromhex("558bec5356578b45088b4d1089048d383d7100b8e803000099f77d0c8b4d1089048d685071008b451050e84100000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407810, bytes.fromhex("558bec5356578b4508a33c3d71008b450ca36c5071006a01e81300000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407840, bytes.fromhex("558bec5356576a008b45088b048568507100506a01a12c936e0050ff158008720085c00f840f000000c7056050710001000000e9180000008b4508c704856850710000000000c70560507100000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004078a0, bytes.fromhex("558bec535657c70560507100800000006a01a12c936e0050ff15840872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004078d0, bytes.fromhex("558bec535657833d6c507100000f840f0000006a01e856ffffff83c404e926000000833d68507100000f840f0000006a00e83affffff83c404e90a000000c70560507100000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407920, bytes.fromhex("558bec535657c70568507100000000006a01a12c936e0050ff1584087200833dccb17100000f840a0000006a01e8be630e0083c404833d6c507100000f840f0000006a01e8d7feffff83c404e90a000000c70560507100000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407980, bytes.fromhex("558bec535657c7056c507100000000006a01a12c936e0050ff1584087200833d68507100000f840f0000006a00e88efeffff83c404e90a000000c70560507100000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00407c70, bytes.fromhex("558bec83ec04535657c745fcf40100006a076a048b45fc508b45088bc88d04c08d04818d04808d048003c18b0485ecf469005068d8527100e833e5090083c4145f5e5bc9c3"))
-        self.assert_bytes_at_va(0x004081c0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc0e0f8d270000008b45fc833c85a0866e00000f84110000008b45fc8b0485a0866e0050ff15f8057200e9ccffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00408280, bytes.fromhex("558bec5356578b45085068cc01000068800200006a006a00e81300000083c4145f5e5bc9c3"))
-
-    def test_wave253_ui_misc_helpers_bytes(self):
-        self.assert_bytes_at_va(0x00408b00, bytes.fromhex("558bec5356578b4508a308fb6d008b450ca314576e008b4510a318576e008a451450a0f8d46d0050e81300000083c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040a750, bytes.fromhex("558bec5356576a006a036848507100a12c936e0050ff15900872005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040ada0, bytes.fromhex("558bec5356576a018b45142b450c508b45102b4508508b450c508b450850e8edd4ffff83c4148b450866a3e8a66b008b451066a3eca66b008b450c66a3eaa66b008b451466a3eea66b005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040adf0, bytes.fromhex("558bec5356570fbf05e8a66b0085c00f8c3c0000006a020fbf05eea66b000fbf0deaa66b002bc1500fbf05eca66b000fbf0de8a66b002bc1500fbf05eaa66b00500fbf05e8a66b0050e872d4ffff83c4145f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040b2f0, bytes.fromhex("558bec83ec04535657c745fc010000006a01e8290a000083c4045f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040bd00, bytes.fromhex("558bec535657a17850710050e82fdfffff83c404c70578507100000000005f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040d630, bytes.fromhex("558bec53565733c0a0fc53710085c00f84490000006a14688b0000006a0068f4010000e8f801090083c410837d08000f84170000006a000fbf05e0c76d0050e83ca5ffff83c408e9120000006a040fbf05e0c76d0050e825a5ffff83c4085f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040d760, bytes.fromhex("558bec5356570fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048532eb69005068000400006800af6d006838597100e8c75cffff83c4105f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040d7b0, bytes.fromhex("558bec83ec0453565766c705e0c76d000000e899ffffffc745fc00000000e903000000ff45fc837dfc0e0f8d200000008b45fc8bc88d04c08d04818d04808d048003c1c604858af9690000e9d3ffffff5f5e5bc9c3"))
-        self.assert_bytes_at_va(0x0040ee70, bytes.fromhex("558bec83ec04535657c605f8d46d000bc745fc00000000e903000000ff45fc837dfc2a0f8d130000006a008b45fc50e81c00000083c408e9e0ffffffc605f8d46d000a5f5e5bc9c3"))
-
-    def test_wave167_network_reset_bytes(self):
-        self.assert_bytes_at_va(0x00509b20, bytes.fromhex("558bec83ec28535657a1c0b257008945f4c60590b9710000c6058cb9710001c70578b9710001000000c605d0db550000a1cab257008945f8c745fc20dc55008b45fca3e0db5500c705ccd5550001000000c7059cd65500000000008b0da4b97100e85a090300c745d8507650006a018b45d8508b45f4506a6d6a00ff1508087200a3a8b971006a0068b079500068507950006800e854008b45f88b806608000050e8ca06030083c4148945f0a1a8b9710050ff157c087200c6058cb9710000c70578b9710000000000e882030000c60514d4550000c70574b9710000000000813d3cdc5500fb0000000f8530000000a138dc55008945de6a008d45dc50ff15f6b2570083c408e8456ef4ffc705000a690010000000c705c0736900030000005f5e5bc9c3"))
-
-    def test_wave166_network_timeout_tick_bytes(self):
-        self.assert_bytes_at_va(0x005088d0, bytes.fromhex("558bec53565733c0a0ac1e540083f8040f840f00000033c0a040b9710085c00f844d000000fe0540b9710033c0a040b9710083f80a0f8c3700000068d0070000e87bf6ffff83c404c70574b9710001000000c60540b9710000c70594b2570000000000e8e8110000b801000000e90700000033c0e9000000005f5e5bc9c3"))
-
-    def test_wave165_network_dialog_proc_bytes(self):
-        # Complete 352-byte dialog procedure dispatcher body, including all
-        # message lanes and the unusual message-as-result 0x44 exit.
-        self.assert_bytes_at_va(0x005082f0, bytes.fromhex("558bec83ec585356578b450c8945a8e9fa0000008b4508a3a0c65600a12c936e00508b450850e815b6ffff83c408a1ceb25700508b450850ff156c0872006a058b450850ff15f40872006a0068d00700006a018b450850ff1580087200a3a4c65600b801000000e9f7000000a1a8c65600506a006a006a006a09e8d1e8ffff83c414b801000000e9d70000008d45c0508b450850ff15b80872008945bc8d45ac508b450850ff15d00772008d45c0508b450850ff15bc087200b801000000e9a0000000e99b0000006a008b450850ff1574087200b801000000e985000000c705a0c6560000000000a1a4c65600508b450850ff1584087200b801000000e96100000033c0e95a000000e955000000837da8440f871f0000000f8445000000837da80f0f8464ffffff837da8100f84acffffffe9cbffffff817da8100100000f84d0feffff817da8130100000f841bffffff817da8040200000f846affffffe99f"))
-
-    def test_wave164_network_dialog_open_bytes(self):
-        self.assert_bytes_at_va(0x005082b0, bytes.fromhex("558bec83ec045356578b4508a3a8c65600c745fcf08250006a008b45fc50a1c0b25700506a71a1c4b2570050ff15780872005f5e5bc9c3"))
-
-    def test_wave163_network_timer_callback_bytes(self):
-        self.assert_bytes_at_va(0x00508210, bytes.fromhex("558bec83ec18535657a124d45500506a00ff1584087200c745f80100000068708250008d45e8506a0068fe000000e8cdfcffff83c410a120d455005068d00700006a016a00ff1580087200a324d455005f5e5bc9c21000"))
-
-    def test_wave163_network_timer_event_callback_bytes(self):
-        self.assert_bytes_at_va(0x00508270, bytes.fromhex("558bec5356578b450c837810010f8505000000e8080000005f5e5bc9c3"))
-
-    def test_wave163_network_timer_close_callback_bytes(self):
-        self.assert_bytes_at_va(0x00508290, bytes.fromhex("558bec535657a124d45500506a00ff1584087200e8e7fbffff5f5e5bc9c3"))
-
-    def test_wave162_network_mode99_wait_window_bytes(self):
-        self.assert_bytes_at_va(0x00507f90, bytes.fromhex("558bec83ec04535657833deeb25700630f840d000000833deeb25700010f854100000068027f0000e8931e000083c4048945fcc705b4985400010000008b450850e8baf7020083c404c705b4985400000000008b45fc25ffff000050e85f1e000083c4045f5e5bc9c3"))
-
-    def test_wave160_network_session_create_bytes(self):
-        self.assert_bytes_at_va(0x00507d60, bytes.fromhex("558bec83ec04535657a1c0b257008945fc833d74b97100000f840700000033c0e900010000e8060100008b450850b8c0d5550083c01450e8f21d030083c408c705c0d55500507650006a02a1c0d55500508b45fc506a6d6afa8b45fc50ff159807720050ff1508087200a3c4d555008b450ca3ccd555008b4510a39cd65500c705c8d5550000000000c705d0d5550000000000e8882d000085c00f850f000000e80b2d0000c705d0d555000100000068027f0000e83720000083c404c70548b9710090a65000833de6b25700000f840f00000033c0a037dc660085c00f841f000000a148b971005068a86100006a016a00ff1580087200a34cb97100e91a000000a148b971005068983a00006a016a00ff1580087200a34cb97100a1c4d55500e9000000005f5e5bc9c3"))
-
-    def test_wave159_network_session_open_gate_bytes(self):
-        self.assert_bytes_at_va(0x00507cc0, bytes.fromhex("558bec535657e8c50100000fbe05f08e6e0083f80a0f850700000033c0e96f00000033c0a037dc660085c00f844c000000813d005f690000c452000f8430000000813de0ab580000c452000f8420000000813d005f6900501248000f8410000000813de0ab5800501248000f8505000000e90700000033c0e9140000008b4510508b450c508b450850e81200000083c40c5f5e5bc9c3"))
-
-    def test_wave158_network_session_dialog_active_bytes(self):
-        self.assert_bytes_at_va(0x00507c30, bytes.fromhex("558bec535657833dc4d55500000f840a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
-
-    def test_wave158_network_session_ui_close_bytes(self):
-        self.assert_bytes_at_va(0x00507c60, bytes.fromhex("558bec83ec085356570fbe05f08e6e008945fcc605f08e6e000b68ff00000068e0ac6d0068583b0000a148736f0050ff15a0087200c745f8e0ac6d006a006a018b45f850e81700000083c40ce83f2a00008a45fca2f08e6e005f5e5bc9c3"))
-
-    def test_wave157_network_queue_message_send0_bytes(self):
-        self.assert_bytes_at_va(0x00506b60, bytes.fromhex("558bec5356576a008b4510508b450c508b450850e81700000083c4105f5e5bc9c3"))
-
-    def test_wave157_network_queue_message_send_bytes(self):
-        self.assert_bytes_at_va(0x00506b90, bytes.fromhex("558bec83ec085356578b4514a3b0d55500c70548d5550000000000c7054cd5550000000000c745f800000000e903000000ff45f8837df8040f8d160000008b45f88d0440c704c564d5550000000000e9ddffffffbf30d555008b7510b906000000f3a5837d14000f850c000000c745fc07000000e90b000000c745fc03000000834d0c0268840000006830d555008b450c508b4508506a018b45fc50e80f00000083c4185f5e5bc9c3"))
-
-    def test_wave156_network_player_add_bytes(self):
+    def test_wave333_player_insert_bytes(self):
         self.assert_bytes_at_va(0x00506790, bytes.fromhex("558bec83ec04535657c745fc00000000833deab25700040f8c0a000000b8ffffffffe93f000000a1eab25700a3e6b257008b45080fbf4002a3e6b25700a1e6b257008bc8c1e00503c18dbc08009f58008b7508b908000000f3a566a5a1e6b25700e9000000005f5e5bc9c3"))
 
-    def test_wave156_network_player_remove_bytes(self):
+
+    def test_wave333_player_remove_bytes(self):
         self.assert_bytes_at_va(0x00506800, bytes.fromhex("558bec83ec045356578b45083905eab257000f8f0a000000b8ffffffffe9750000008b45088945fce903000000ff45fc8b45fc3905eab257000f8e470000008b45fc408bc8c1e00503c18b55fc8bdac1e20503d38dbc1a009f58008db408009f5800b908000000f3a566a58b45fc403905e6b257000f8506000000ff0de6b25700e9a7ffffff837d08000f8507000000c605009f5800015f5e5bc9c3"))
 
-    def test_wave155_network_modal_enable_bytes(self):
+
+    def test_wave332_comm_process_bytes(self):
+        self.assert_bytes_at_va(0x00506540, bytes.fromhex("558bec81ec98010000535657a1e6b257008bc8c1e00503c103c105009f580083c004506868ba71008d8538ffffff50e85036030083c40c8d8538ffffff50e81d36030083c40489856cfeffff66c78570feffffc7008d8570feffff506a0068c4000000a1dab2570050ff158407720001856cfeffff8d8570feffff508d8538ffffff50e8e435030083c4088b856cfeffffc6840538ffffff00c78568feffff00000000e906000000ff8568feffff8b8568feffff3905eab257000f8e4f0000008b8568feffff3905e6b257000f841c00000033c0a070b97100ba010000008a8d68feffffd3e285c20f841c0000008d8538ffffff506a008b8568feffff506a016a00e8f905000083c414e999ffffff833d68b97100000f84080000006a00ff159c087200833d64b97100000f840a0000006a00e868eafeff83c4045f5e5bc9c3"))
+
+
+    def test_wave332_comm_byte_set_bytes(self):
         self.assert_bytes_at_va(0x00506680, bytes.fromhex("558bec535657c605c8b25700015f5e5bc9c3"))
 
-    def test_wave155_network_modal_disable_bytes(self):
-        self.assert_bytes_at_va(0x005066a0, bytes.fromhex("558bec535657c605c8b25700005f5e5bc9c3"))
 
-    def test_wave155_network_modal_window_close_bytes(self):
-        self.assert_bytes_at_va(0x005066c0, bytes.fromhex("558bec535657833dd2b25700000f841b000000a1d2b2570050ff157c087200b801000000e90c000000e90700000033c0e900000000"))
+    def test_wave332_comm_byte_clear_bytes(self):
+        self.assert_bytes_at_va(0x005066A0, bytes.fromhex("558bec535657c605c8b25700005f5e5bc9c3"))
 
-    def test_wave154_network_constant_one_bytes(self):
-        self.assert_bytes_at_va(0x00507f70, bytes.fromhex("558bec535657b801000000e9000000005f5e5bc9c3"))
 
-    def test_wave153_network_message_worker_start_bytes(self):
-        # Complete 75-byte body of FUN_0050ac20.
-        self.assert_bytes_at_va(0x0050ac20, bytes.fromhex("558bec535657833deeb25700000f8433000000e838000000c705f0b9710010ad5000a1f0b971005068a00f00006a006a00ff1580087200a3f4b97100c705f8b97100000000005f5e5bc9c3"))
+    def test_wave332_comm_update_window_bytes(self):
+        self.assert_bytes_at_va(0x005066C0, bytes.fromhex("558bec535657833dd2b25700000f841b000000a1d2b2570050ff157c087200b801000000e90c000000e90700000033c0e9000000005f5e5bc9c3"))
 
-    def test_wave152_network_message_worker_shutdown_bytes(self):
-        # Complete 26-byte body of FUN_0050aba0: close the message worker,
-        # then explicitly clear the pending dword again.
-        self.assert_bytes_at_va(0x0050aba0, bytes.fromhex("558bec535657e8c5000000c705f8b97100000000005f5e5bc9c3"))
 
-    def test_wave151_network_system_message_fa_bytes(self):
-        # Complete 40-byte body of FUN_0050ad70, a fixed type-FA
-        # two-byte network system message send.
-        self.assert_bytes_at_va(0x0050ad70, bytes.fromhex("558bec5356576a0268e0c76d006a0068fd0000006a0068fa000000e8b0beffff83c4185f5e5bc9c3"))
+    def test_wave331_comm_dialog_proc_bytes(self):
+        self.assert_bytes_at_va(0x00505FB0, bytes.fromhex("558bec83ec38535657c745d40b040000c745d80c040000c745dc0d040000c745e00e040000c745e40f040000c745e810040000c745ec11040000c745f0f2030000c745f4f60300008b450c8945cce902050000a12c936e00508b450850e81ed9ffff83c408c745d000000000e903000000ff45d0837dd0040f8dd90000008b45d03905eab257000f8e0f0000008b45d03905e6b257000f851a0000006a028b45d00505040000508b450850ff15c0077200e94800000033c0a070b97100ba010000008a4dd0d3e285c20f841a0000006a018b45d00505040000508b450850ff15c0077200e9150000006a008b45d00505040000508b450850ff15c00772008b45d03905eab257000f8e450000008b45d08bc88d04c08d04818d04808d048003c18a048530eb690025ff000000c1e0028d048005f0e06900508b45d00505040000508b450850ff158807720050ff156c087200e91affffff833d58b97100000f84110000006a0168f30300008b450850ff15c0077200833d5cb97100000f84110000006a0168090400008b450850ff15c0077200833d60b97100000f84110000006a0168f40300008b450850ff15c0077200833d68b97100000f84110000006a0168f50300008b450850ff15c0077200833d64b97100000f84110000006a01680a0400008b450850ff15c0077200833d6cb97100000f84110000006a0168f80300008b450850ff15c0077200c745d000000000e903000000ff45d0837dd0090f8d190000006a008b45d08b4485d4508b450850ff15c0077200e9daffffff833d54b97100000f841e0000006a01a150b971008b848504feffff508b450850ff15c0077200e9110000006a0168f60300008b450850ff15c0077200b801000000e9020300008b450850ff15f00872008945fc8b45fc508b450850ff15d408720033c0e9e00200008b45108945c8e9630200008b45102d050400003905e6b257000f850700000033c0e9ba0200008b45102d050400003905eab257000f870700000033c0e99f0200008b4510508b450850ff15bc07720083f8011bc0f7d8508b4510508b450850ff15c0077200e93c020000c645f800c745d000000000e903000000ff45d08b45d03905eab257000f8e340000008b45d00505040000508b450850ff15bc07720085c00f841400000033c08a45f8ba010000008a4dd0d3e20ac28845f8e9baffffff8a45f8a270b9710068f30300008b450850ff15bc07720085c00f840f000000c70558b9710001000000e90a000000c70558b971000000000068090400008b450850ff15bc07720085c00f840f000000c7055cb9710001000000e90a000000c7055cb971000000000068f40300008b450850ff15bc07720085c00f840f000000c70560b9710001000000e90a000000c70560b971000000000068f50300008b450850ff15bc07720085c00f840f000000c70568b9710001000000e90a000000c70568b9710000000000680a0400008b450850ff15bc07720085c00f840f000000c70564b9710001000000e90a000000c70564b971000000000068f80300008b450850ff15bc07720085c00f840f000000c7056cb9710001000000e90a000000c7056cb9710000000000c70554b9710001000000c745d000000000e903000000ff45d0837dd0090f8d480000008b45d08b4485d4508b450850ff15bc07720085c00f8429000000837dd0080f850f000000c70554b9710000000000e90b0000008b45d083c074a350b97100e905000000e9abffffff6a018b450850ff1574087200b801000000e977000000e938000000817dc8080400000f872b000000817dc8050400000f8383fdffff837dc8010f84d8fdffff837dc8020f84b7ffffffe905000000e900000000e92e000000e929000000837dcc0f0f8424fdffff817dcc100100000f84e7faffff817dcc110100000f842cfdffffe90000000033c0e9000000005f5e5bc9c2"))
 
-    def test_wave151_network_system_message_fb_bytes(self):
-        # Complete 40-byte body of FUN_0050ada0, a fixed type-FB
-        # two-byte network system message send.
-        self.assert_bytes_at_va(0x0050ada0, bytes.fromhex("558bec5356576a0268e0c76d006a0068fd0000006a0068fb000000e880beffff83c4185f5e5bc9c3"))
 
-    def test_wave150_network_message_worker_close_bytes(self):
-        # Complete 156-byte body of FUN_0050ac70, including worker/thread
-        # clear ordering, network-mode helper lanes, and pending-state clear.
-        self.assert_bytes_at_va(0x0050ac70, bytes.fromhex("558bec535657833df0b97100000f8400000000c705f0b9710000000000833df4b97100000f8420000000a1f4b97100506a00ff158408720085c00f840a000000c705f4b9710000000000833deeb25700000f8436000000833df8b97100000f840a0000006a00e8b58f020083c40468007f0000e868f1ffff83c404e840cfffff85c00f8505000000e833feffffc705f8b97100000000005f5e5bc9c3"))
+    def test_wave330_comm_window_proc_bytes(self):
+        self.assert_bytes_at_va(0x00505AC0, bytes.fromhex("558bec81ecc0010000535657c685c0feffff418b450c898544feffffe90b0400008b4510898540feffffe934000000c785a4feffffb05f50006a008b85a4feffff50a1d2b25700506889000000a148736f0050ff1578087200e917000000e91200000083bd40feffff010f84bfffffffe900000000e9540400008d85c4feffff508b450850ff15b80872008985bcfeffff8d85c4feffff508b450850ff15bc087200e9270400008b450850ff15f00872008985bcfeffff8d8568feffff508b85bcfeffff50ff15280572008d85a8feffff508b450850ff15d00772006a006afa8b450850ff1598077200506a008b4508506a006a006a006a0068000060506a006858ba71006a00ff15ec087200a3ac235400a1ac235400a3d6b257008b450850e8ab4b000083c404a388e85300a188e85300a3dab2570068ff00000068e0ac6d0068803e0000a148736f0050ff15a0087200c7854cfeffffe0ac6d008b854cfeffff508d8504ffffff50e8953f030083c4088d8560feffff508d8504ffffff50e85b3f030083c404508d8504ffffff508b85bcfeffff50ff15200572008b8560feffff8985a0feffff6a006afa8b450850ff1598077200506a008b4508506a006a006a006a0068010000508d8504ffffff506860ba71006a00ff15ec087200a390235400a190235400a3deb257008b85bcfeffff508b450850ff15d4087200a188e8530050ff15f808720033c0e9d7020000837d10000f840a000000837d10020f858a0100008b450850ff15f00872008985bcfeffff8d8568feffff508b85bcfeffff50ff15280572008b451425ffff000089855cfeffff8b4514c1e81025ffff0000898558feffff6a048b8558feffff8b8d68feffff03c983c1182bc12b8568feffff508b855cfeffff83e80a506a056a056a00a1ac23540050ff15f40772006a048b8568feffff83c00a508b855cfeffff83e80a508b8558feffff8b8d68feffff03c983c1182bc1506a056a00a188e8530050ff15f407720068ff00000068e0ac6d0068803e0000a148736f0050ff15a0087200c78548feffffe0ac6d008b8548feffff508d8504ffffff50e8f13d030083c4088d8550feffff508d8504ffffff50e8b73d030083c404508d8504ffffff508b85bcfeffff50ff15200572008b8550feffff83c0148985a0feffff6a048b8568feffff83c005508b85a0feffff83c00a508b8558feffff8b8d68feffff83c10a2bc1508b855cfeffff8b8da0feffff83c10f2bc1506a00a19023540050ff15f40772008b85bcfeffff508b450850ff15d408720033c0e939010000e919010000e9140100008b451425ffff00003b05902354000f8505000000e8ad060000e9f60000008b45148985b8feffff8b85b8feffffc74018aa0000008b85b8feffffc7401cc8000000e9ce000000e9c9000000c705d2b257000000000033c0e9d30000008b450850ff157c08720033c0e9c2000000e9a200000083bd44feffff0f0f873e0000000f843bfcffffff8d44feffff83bd44feffff050f877c0000008b8544feffffff24851f5f5000675b5000c55e50008e5f50008e5f5000d25c5000c05e500083bd44feffff240f87180000000f844effffff83bd44feffff100f847fffffffe93200000083bd44feffff440f842500000081bd44feffff110100000f8401ffffff81bd44feffff120100000f8458fbffffe9000000008b4514508b4510508b450c508b450850ff15c0087200e9000000005f5e5bc9c2"))
 
-    def test_wave149_network_table_counter_clear_bytes(self):
-        # Complete 21-byte body of FUN_0050a830.
-        self.assert_bytes_at_va(0x0050a830, bytes.fromhex("558bec535657c705b8e65400000000005f5e5bc9c3"))
 
-    def test_wave149_network_state_flag_set_bytes(self):
-        # Complete 21-byte body of FUN_0050ab10.
-        self.assert_bytes_at_va(0x0050ab10, bytes.fromhex("558bec535657c7050cdc5500010000005f5e5bc9c3"))
+    def test_wave329_comm_subclass_proc_bytes(self):
+        self.assert_bytes_at_va(0x00505A40, bytes.fromhex("558bec83ec485356578b450c8945b8e92e0000008d45c0508b450850ff15b80872008945bc8d45c0508b450850ff15bc087200e923000000e91e000000e919000000837db8010f840f000000837db80f0f84beffffffe9000000008b4514508b4510508b450c508b450850ff15c0087200e9000000005f5e5bc9c2"))
 
-    def test_wave149_network_state_flag_clear_bytes(self):
-        # Complete 21-byte body of FUN_0050ab30.
-        self.assert_bytes_at_va(0x0050ab30, bytes.fromhex("558bec535657c7050cdc5500000000005f5e5bc9c3"))
 
-    def test_wave149_network_state_flag_is_clear_bytes(self):
-        # Complete 41-byte body of FUN_0050ab50.
-        self.assert_bytes_at_va(0x0050ab50, bytes.fromhex("558bec535657833d0cdc5500000f850a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
+    def test_wave328_comm_main_proc_bytes(self):
+        self.assert_bytes_at_va(0x005053E0, bytes.fromhex("558bec83ec645356578b450c8945a4e9c20500008b45108945a0e933000000a1801e540050ff15f8087200a1801e540050ff157c0872008b450850ff157c08720033c0e908060000e928000000e923000000837da00d0f84c3ffffff837da01b0f84b9ffffff837da0200f84afffffffe900000000e9bb0500008b4514508b4510508b450c508b450850ff15c00872008945c88b45c889459ce90c00000033c0e9ab050000e919000000837d9c0a0f8c0f000000837d9c110f8ee0ffffffe900000000e96d050000ff1504087200a3c4ec530068b02254008b450850ff15b8087200a39c1e5400a1fcb97100506a006a006a006a006a006a006a006a006a006a006a006a00a1dcb9710050ff1554057200a3a8235400a1a823540050a19c1e540050ff1590057200a3ccec53008d45c0506a016848ba7100a19c1e540050ff15200572008b45c0a3b8ec53008b45c4a308235400c705e823540000000000c705ec23540000000000c705f023540090010000c705f4235400c80000006a1068e82354006878e85300e87546030083c40c681004000068e8235400b8d0b3570083c00450e81846030083c40450b8d0b3570083c00450a19c1e540050ff1500087200a304235400c70584e8530000000000a1082354008d0440010584e85300a10423540099f73d082354000faf0508235400010584e85300a1082354008d0440010584e85300a1042454002b05fc235400010584e85300a1042354003905082354000f85ba0000008d45c050b8d0b3570083c00450e88745030083c40450b8d0b3570083c00450a19c1e540050ff15200572008b45c0a3c0ec5300c70578e8530000000000c7057ce8530000000000a1b8ec5300c1e0030305c0ec53003d900100000f8c05000000b890010000a380e85300a180e853008b0d981e54008d0c493bc10f8f020000008bc1a380e853006a06a184e8530050a180e8530083c014506a006a006a008b450850ff15f4077200a12c936e00508b450850e872e2ffff83c4086a01a19c1e540050ff1558057200a3c8ec5300a1042354003905082354000f853d00000083057ce853000a68010100006878e85300b8d0b3570083c00450e89c44030083c40450b8d0b3570083c00450a19c1e540050ff1500087200e9720000006a06a184e8530050a180e8530083c014506a006a006a008b450850ff15f4077200a12c936e00508b450850e8dee1ffff83c40883057ce853000a830578e853000a68100100006878e85300b8d0b3570083c00450e82544030083c40450b8d0b3570083c00450a19c1e540050ff1500087200a1c8ec530050a19c1e540050ff1558057200a1ccec530050a19c1e540050ff159005720050ff15840572006a05a1801e540050ff15f40872008b450850ff15f808720068b02254008b450850ff15bc08720033c0e9430200008b450850ff157c08720033c0e932020000c705d0b3570000000000e908020000a12c936e00508b450850e814e1ffff83c40868ff00000068e0ac6d0068f0120000a148736f0050ff15a0087200c745ace0ac6d008b45ac508d45cc50e84043030083c4086a006afaa12c936e0050ff1598077200506a008b4508506a146a4b6a006a0068010000408d45cc50684cba71006a00ff15ec087200a3801e540068f8235400a1801e540050ff15ac087200a1002454002b05f8235400a3981e540033c0e97d010000837d10000f840a000000837d10020f85e50000008b450850ff15f00872008945bc68b02354008b45bc50ff15280572008b451425ffff00008945b88b4514c1e81025ffff00008945b468ff00000068e0ac6d0068f0120000a148736f0050ff15a0087200c745a8e0ac6d008b45a8508d45cc50e89942030083c4088d45c0508d45cc50e86542030083c404508d45cc508b45bc50ff15200572008b45c003c083c0148945b06a04a1b023540083c00a508b45b083c00a508b45b48b0db023540083c10f2bc1508b45b82b05981e5400992bc2c1f801506a00a1801e540050ff15f40772008b45bc508b450850ff15d408720033c0e984000000e964000000e95f000000837da40f0f87290000000f84e2faffff837da4010f843dfeffff837da4020f8424feffff837da4050f84cffeffffe92c000000817da4840000000f8464faffff817da4000100000f84f1f9ffff817da4110100000f84ddfdffffe9000000008b4514508b4510508b450c508b450850ff15c0087200e9000000005f5e5bc9c2"))
 
-    def test_wave149_network_state_flag_get_bytes(self):
-        # Complete 21-byte body of FUN_0050ab80.
-        self.assert_bytes_at_va(0x0050ab80, bytes.fromhex("558bec535657a10cdc5500e9000000005f5e5bc9c3"))
 
-    def test_wave148_network_table_reset_compiled_out_bytes(self):
-        # Reachable 19-byte body of FUN_0050a850; the oracle jumps directly
-        # to its epilogue, leaving the table machinery compiled out.
-        self.assert_bytes_at_va(0x0050a850, bytes.fromhex("558bec83ec08535657e95c000000a1b8e65400"))
+    def test_wave327_comm_class_proc_bytes(self):
+        self.assert_bytes_at_va(0x00505210, bytes.fromhex("558bec81eca40100005356578b450c89855cfeffffe989010000837d100d0f854b0000006a006a0168f3000000a1deb2570050ff1584077200e8f21200006aff6a0068b1000000a1dab2570050ff15840772006a006a0068f3000000a1deb2570050ff158407720033c0e9590100008b4514508b4510508b450c508b450850a1e2b2570050ff15fc077200e9380100008b4510898530ffffff68c80000008d8538ffffff506a008b8530ffffff50e8b34803008d8538ffffff50e8d148030083c40483e804898534ffffff6828ba71008b8534ffffff8d840538ffffff50e87b4b030083c40885c00f84230000006830ba71008b8534ffffff8d84053affffff50e8584b030083c40885c00f857c0000006834ba71008d8538ffffff50e8ec48030083c408898564feffff8b8564feffff5068c70000008d8568feffff50e8c548030083c40c898560feffff83bd60feffff000f84180000008d8568feffff50a1dab2570050ff156c087200e8bf11000083bd60feffff000f85adffffff8b8564feffff50e87848030083c4048b8530ffffff50e8c7470300e92a000000e92500000081bd5cfeffff000100000f8467feffff81bd5cfeffff330200000f84cdfeffffe9a7feffff5f5e5bc9c2"))
 
-    def test_wave148_network_table_add_compiled_out_bytes(self):
-        # Reachable 19-byte body of FUN_0050a8c0; the oracle jumps directly
-        # to its epilogue, leaving the table machinery compiled out.
-        self.assert_bytes_at_va(0x0050a8c0, bytes.fromhex("558bec83ec04535657e97f000000833db8e654"))
 
-    def test_wave148_network_table_check_compiled_out_bytes(self):
-        # Reachable 19-byte body of FUN_0050a960; the oracle jumps directly
-        # to its epilogue, leaving the table machinery compiled out.
-        self.assert_bytes_at_va(0x0050a960, bytes.fromhex("558bec83ec04535657e93c000000a1b8e65400"))
+    def test_wave326_comm_unregister_bytes(self):
+        self.assert_bytes_at_va(0x00505000, bytes.fromhex("558bec535657a1c4b257005068b0b97100ff15c8077200e9000000005f5e5bc9c3"))
 
-    def test_wave148_network_table_test_compiled_out_bytes(self):
-        # Reachable 31-byte body of FUN_0050a9b0; the oracle jumps directly
-        # to its epilogue, leaving the table machinery compiled out.
-        self.assert_bytes_at_va(0x0050a9b0, bytes.fromhex("558bec83ec10535657c745f400000000b801000000e9e6000000833db8e654"))
 
-    def test_wave148_network_table_pop_compiled_out_bytes(self):
-        # Reachable 19-byte body of FUN_0050aac0; the oracle jumps directly
-        # to its epilogue, leaving the table machinery compiled out.
-        self.assert_bytes_at_va(0x0050aac0, bytes.fromhex("558bec83ec14535657e935000000833db8e654"))
+    def test_wave326_comm_child_window_bytes(self):
+        self.assert_bytes_at_va(0x00505030, bytes.fromhex("558bec5356578b450850b8d0b3570083c00450e8464b030083c408833dd0b35700000f84250000006a016a00a1d0b3570050ff15b40872008b450c50a1d0b3570050ff156c087200e9320000006a00a1c4b25700506a006a006a6468900100006a006a00680000c4008b450c5068d0b971006a00ff15ec087200a3d0b357006a05a1d0b3570050ff15f4087200a1d0b3570050ff15a40872006a036a006a006a006a006affa1d0b3570050ff15f4077200a1d0b35700e9000000005f5e5bc9c3"))
 
-    def test_wave147_network_hidden_window_create_bytes(self):
-        # Complete 149-byte body of FUN_0050a790, including both version-
-        # dependent CreateWindowExA argument lanes.
-        self.assert_bytes_at_va(0x0050a790, bytes.fromhex("558bec83ec04535657e8a2ffffff8945fc837dfc000f84410000006a006afa8b450850ff1598077200506a008b450850680000008068000000806a006a0068840080506a006860be71006a00ff15ec087200e93e000000e9390000006a006afa8b450850ff1598077200506a008b4508506a056a056a006a0068800080506868be7100686cbe71006a00ff15ec087200e900000000"))
 
-    def test_wave146_windows_version_supported_bytes(self):
-        # Complete 71-byte body of FUN_0050a740, including exact low-byte
-        # major-version and high-byte minor-version comparisons.
-        self.assert_bytes_at_va(0x0050a740, bytes.fromhex("558bec83ec04535657ff15ec0572008945fc33c08a45fc83f8040f8d110000008b45fc25ffff000080fc5f0f850a000000b801000000e90700000033c0e9000000005f5e5bc9c3"))
+    def test_wave326_comm_window_create_bytes(self):
+        self.assert_bytes_at_va(0x005050F0, bytes.fromhex("558bec83ec1c535657c745ec0a000000c745f00a000000c745f42c010000c745f8c80000006a00a1c4b25700506a006a008b45f8508b45f4508b45f0508b45ec506800000f00a1ceb257005068b0b971006a00ff15ec087200a3d2b257006a00a1d2b2570050ff15980872008945e86820ba71006a0068000c00006a068b45e850ff15f80772008945fc68ff00000068e0ac6d0068893b0000a148736f0050ff15a0087200c745e4e0ac6d008b45e4506a0168000400006a068b45e850ff15f80772008945fc6a05a1d2b2570050ff15f40872006a01a1dab2570050e8ab490300a1d2b25700e9000000005f5e5bc9c3"))
 
-    def test_wave145_ui_cursor_override_bytes(self):
-        # Complete 117-byte body of FUN_00509e50, including exact operating-
-        # system boundary ordering and low-16-bit cursor truncation.
-        self.assert_bytes_at_va(0x00509e50, bytes.fromhex("558bec83ec085356576a00ff150c0872006af4a12c936e0050ff15e00772008945f88b45f850ff15940772008b4508506a00ff15dc087200668945fc8b45fc25ffff0000506af4a12c936e0050ff15680872008b45fc50ff15b40772008945f86a01ff150c0872008b45f8e9000000005f5e5bc9c3"))
 
-    def test_wave144_network_worker_close_bytes(self):
-        # Complete 79-byte body of FUN_0050a6f0, including the unconditional
-        # worker-pointer clear and guarded two-argument thread-close lane.
-        self.assert_bytes_at_va(0x0050a6f0, bytes.fromhex("558bec535657833d48b97100000f8400000000c70548b9710000000000833d4cb97100000f8420000000a14cb97100506a00ff158408720085c00f840a000000c7054cb97100000000005f5e5bc9c3"))
+    def test_wave326_comm_window_exists_bytes(self):
+        self.assert_bytes_at_va(0x005051E0, bytes.fromhex("558bec535657833dd2b25700000f840f000000b801000000e90c000000e90700000033c0e9000000005f5e5bc9c3"))
 
-    def test_wave143_network_session_close_bytes(self):
-        # Complete 116-byte body of FUN_00507e90, including guarded window
-        # destruction, helper ordering, and the close-state callback lane.
-        self.assert_bytes_at_va(0x00507e90, bytes.fromhex("558bec535657833dc4d55500000f845c000000a1c4d5550050ff157c087200c705c4d5550000000000e83228000068007f0000e8881f000083c404833d9cd65500000f8415000000833dc8d55500011bc0f7d850ff159cd6550083c404833dd0d55500000f8405000000e8312c00005f5e5bc9c3"))
 
-    def test_wave142_network_session_reset_bytes(self):
-        # Complete 117-byte body of FUN_00508030, including exact reset
-        # writes and the stride-34 own-player flag probe.
-        self.assert_bytes_at_va(0x00508030, bytes.fromhex("558bec535657c705c8b357000a000000c705ccdb55000a000000c705ccb3570000000000c70594b2570000000000c605d0db550000c60540b9710000a1e6b257008bc8c1e00503c18a8408009f580025ff00000083f8010f850c000000c605fae7540001e907000000c605fae75400005f5e5bc9c3"))
+    def test_wave325_class_init_bytes(self):
+        self.assert_bytes_at_va(0x00504DB0, bytes.fromhex("558bec83ec34535657837d08000f85110000006afaa1c0b2570050ff15980772008945086a00a1fce66b00506a00a12c936e00506a006a006a006a0068000000406808ba7100680cba71006a00ff15ec0872008945cc6afc8b45cc50ff15980772008945fc8b45fca3e2b25700c745d410525000a1fce66b008945e0c745f000000000c745f414ba71006ae68b45cc50ff15e00772008945d06aec8b45cc50ff15e00772008945d86aee8b45cc50ff15e00772008945dc6af28b45cc50ff15e00772008945e46af48b45cc50ff15e00772008945e86af68b45cc50ff15e00772008945ec8b45cc50ff157c0872008d45d050ff15e408720025ffff00008945f86af2a1c0b2570050ff15e00772008945e468007f00006a00ff15dc0872008945e8c745f000000000c745f4d0b971006a01ff157c0572008945ec8b45088945e0c745d003100000c745d4e0535000c745dc00000000c745d8000000008d45d050ff15e4087200c705d0b35700000000006af2a1c0b2570050ff15e00772008945e468027f00006a00ff15dc0872008945e8c745f000000000c745f4c0b97100c745ec060000008b45088945e0c745d003100000c745d4405a5000c745dc00000000c745d8000000008d45d050ff15e408720068007f00006a00ff15dc0872008945e86af2a1c0b2570050ff15e00772008945e4c745f000000000c745f4b0b971006a01ff157c0572008945ec8b45088945e0c745d003100000c745d4c05a5000c745dc00000000c745d8000000008d45d050ff15e408720025ffff0000e9000000005f5e5bc9c3"))
 
-    def test_wave141_network_status_forward_bytes(self):
-        # Complete 93-byte body of FUN_00507f10, including the six-dword
-        # status-block copy, flag-bit transformation, and type-5 network send.
-        self.assert_bytes_at_va(0x00507f10, bytes.fromhex("558bec83ec04535657c745fc000000008b4514a3b0db55008d3db4db55008b7510b906000000f3a5f6450c010f8408000000834dfc0183650cfe68b0db55008b450c83c804508b4508508b45fc506a05e8dbecffff83c4145f5e5bc9c3"))
 
-    def test_wave140_network_interface_status_read_bytes(self):
-        # Complete 123-byte body of FUN_00508130, including the custom
-        # interface vtable +0x5c boundary and conditional result negation.
-        self.assert_bytes_at_va(0x00508130, bytes.fromhex("558bec83ec08535657a1cab257008945fc837dfc000f850700000033c0e9540000008b4510508b45fc8b4dfc8b99660800008b550c8b8866080000ff535c8b45fc8b80660800008b40188945f88b45fc8b806608000083780c000f8d0e0000008b45f88bc803c02bc1f7d88945f88b45f8e9000000005f5e5bc9c3"))
+    def test_wave324_slot_close_bytes(self):
+        self.assert_bytes_at_va(0x00504BB0, bytes.fromhex("558bec5356578b45088d04808d0480833c4530d45500000f843a0000008b45088d04808d04808b04454cd4550050ff15040672008b45088d04808d0480c7044530d4550000000000b801000000e90c000000e90700000033c0e9000000005f5e5bc9c3"))
 
-    def test_wave138_network_send_bytes(self):
-        # Complete 1,510-byte body of FUN_00506c40, including both embedded
-        # jump tables. Controlled backing supplies the oracle's unspecified
-        # header byte/tail lanes and type-9 payload lane explicitly.
-        self.assert_bytes_at_va(0x00506C40, bytes.fromhex(
-            "558bec83ec74535657a1c0b257008945dc833d44b97100000f8514000000833deeb25700010f850700000033c0e93d06"
-            "0000833de0b97100000f850f000000c705e0b9710001000000e900000000833deeb25700630f840d000000833deeb257"
-            "00010f8558000000a1cab257008945d8837dd8000f850c00000033c0e9ee050000e9170000008b45d883b86608000000"
-            "0f850700000033c0e9d2050000837d0c020f8514000000833d94b257001e0f8e0700000033c0e9b4050000e90d000000"
-            "833deeb25700020f85000000008d45188945b4e8b8130000833deeb25700630f840d000000833deeb25700010f851500"
-            "00008b45d88b4dd88b91660800008b8866080000ff5254c70500dc5500000000008b4510894590e985000000c745ec00"
-            "000000a1eab25700488945fce99f000000c745ec01000000a1eab25700488945fce98a000000c745fc000000008b45fc"
-            "8945ece978000000a1e6b257008945fc8b45fc8945ece9650000008b45108945fc8b45fc8945ec837d10000f8c0f0000"
-            "008b45103905eab257000f8f0700000033c0e9d8040000e934000000e92f000000816d90fb000000837d90040f87b9ff"
-            "ffff8b4590ff2485fc6d50005c6d5000866d5000716d50005c6d5000986d5000c645c01f8b45088945c2a1e6b2570089"
-            "45ca8b450889458ce9220100008345b4048b45b48b40fc8945f48b45f48945e88b45f450e8572d030083c404408945c6"
-            "e93a010000834d1408e9310100008345b4048b45b48b40fc8945bc8d45bc8945e8c745c604000000e9120100008345b4"
-            "048b45b48b40fc8945e8c745c600000000e9f90000008345b4048b45b48b40fc8945bc8d45bc8945e8c745c604000000"
-            "e9da0000008345b4048b45b48b40fc8945d48b45d48945e8c745c684000000e9bb0000008345b4048b45b48b40fc8945"
-            "b88b45b88945e8c745c618000000e99c0000008345b4048b45b48b40fc8945e8c745c61c000000e9830000008345b404"
-            "8b45b48b40fc8945e88345b4048b45b48b40fc8945c6e9640000008345b4048b45b48b40fc8945e88345b4048b45b48b"
-            "40fc8945c6e945000000e940000000837d8c0a0f87d2ffffff8b458cff2485636f50002d6e50007d6e50002b6f5000b5"
-            "6e5000d46e5000f36e50000c6f5000b56e5000966e5000556e50005e6e50008d45c0b9a0b257008b1089118b50048951"
-            "048b50088951088b500c89510c668b4010668941108b45e8a3c8e85400837d08030f85790000008b45ec8945f8e90300"
-            "0000ff45f88b45f83945fc0f8c490000008b45f83905e6b257000f850d000000817d10fe0000000f850f0000008b45f8"
-            "3905e6b257000f84190000008b45d4ff4018817dd430d555000f8406000000ff0548d55500e9a8ffffffbe30d55500bf"
-            "b0c65600b921000000f3a5e914000000c705c8c6560000000000c705ccc65600000000006a106a0068a0e95400e88c2b"
-            "030083c40c8b45ec8945f8e903000000ff45f88b45f83945fc0f8cec0100008b45f83905e6b257000f852f000000817d"
-            "10fe0000000f841d0000006890ba7100e86b2a000083c4048b45e8508d45c050e81b02000083c408e9a90100008d45c0"
-            "b9a0b257008b1089118b50048951048b50088951088b500c89510c668b4010668941108b45e8a3c8e854008b45c2508b"
-            "45c65068a4ba710068b0e95400e8c22a030083c41068b0e95400e8012a000083c404c605b0e95400006a128d45c050b8"
-            "b0e954004050e8b72a030083c40c8b45c650a1c8e8540050b8b0e9540083c01350e89c2a030083c40c837dc2170f850d"
-            "00000068bcba7100e8b329000083c4048b45c683c0135068b0e954006a018b45f88bc8c1e00503c18b84081c9f580050"
-            "a1e6b257008bc8c1e00503c18b84081c9f580050e87713030083c4148945a8e93f0000008b45c683c0135068b0e95400"
-            "6a008b45f88bc8c1e00503c18b84081c9f580050a1e6b257008bc8c1e00503c18b84081c9f580050e83313030083c414"
-            "8945a8837da8000f8c6c000000b8b0e95400408d4d948b1089118b50048951048b50088951088b500c89510c668b4010"
-            "668941108b45968945a2c745960c000000c645940183"))
 
-    def test_wave137_network_self_message_bytes(self):
-        # Complete 754-byte body of FUN_005072d0 plus its adjacent 44-byte
-        # eleven-entry jump table. The type dispatcher covers cases 0-10 and
-        # uses case 2/default callback lanes exactly as exported by Ghidra.
-        self.assert_bytes_at_va(0x005072D0, bytes.fromhex(
-            "558bec83ec345356578b450c8945d48b450c8945fc8b450c8945f48b45fc8945f88b45fc8945f08b45088b40028945cc"
-            "e9a90200008b450c506a006880010000a1d6b2570050ff15840772008945d06a008b45d0506886010000a1d6b2570050"
-            "ff15840772008b45088b400a3905e6b257000f844f000000833d58b97100000f84080000006a00ff159c087200833d5c"
-            "b97100000f840c000000a1d2b2570050ff15a4087200833d60b97100000f8414000000a12c936e0050a1d2b2570050e8"
-            "9cc5ffff83c408e9520200008b45088b400a8b4d0c8b098d0c898d0c89c6844844d45500018b450c8b008d04808d0480"
-            "ff0c453cd455008b450c8b008d04808d0480833c453cd45500000f85320000008b450c8b0050e8c5d7ffff83c4048b45"
-            "0c8b008d04808d04808a044551d4550025ff000000a8010f8405000000e84e100000e9d70100008b450c8b00506a008b"
-            "45088b400a506a006a09e811f8ffff83c414e9b7010000e9b2010000e9ad010000833df2b25700000f84110000008d45"
-            "d8508b45fc50ff15f2b2570083c4088d45d8506a008b45088b400a506a006a04e8cbf7ffff83c414e9710100008b45f0"
-            "c7401401000000a140d555008b4df08941108b45088b400a8d04408d3cc550d555008b75f0b906000000f3a5ff054cd5"
-            "5500a14cd55500390548d555000f8f28000000833db0d55500000f841b000000833d48d55500000f840e0000006830d5"
-            "5500ff15b0d5550083c404e9fe000000833dfab25700000f84180000008d45d8508b45f483c004508b450850ff15fab2"
-            "570083c40c8b45d8508b45e4506a008b45088b400a506a006a06e811f7ffff83c418e9b7000000833db0db5500000f84"
-            "1a0000008b450c50b8b0db550083c004508b450850ff15b0db550083c40ce98b000000833df2b25700000f8411000000"
-            "8d45d8508b45fc50ff15f2b2570083c408e968000000833df6b25700000f84110000008b450c508b450850ff15f6b257"
-            "0083c408e945000000e940000000837dcc0a0f87ceffffff8b45ccff2485c2755000"))
-        self.assert_bytes_at_va(0x005075C2, bytes.fromhex("057350003c74500086755000417450007d745000f074500037755000637550009c7350003774500017745000"))
+    def test_wave324_slot_scan_bytes(self):
+        self.assert_bytes_at_va(0x00504C20, bytes.fromhex("558bec83ec04535657c745fc000000008b45fc8d04808d0480833c4530d45500010f8512000000837dfc050f8d08000000ff45fce9d7ffffff837dfc050f8c0f000000b8ffffffffe90d000000e9080000008b45fce9000000005f5e5bc9c3"))
 
-    def test_wave136_network_window_position_bytes(self):
-        # Complete 142-byte body of FUN_00503930, including dead first
-        # GetClientRect, metric adjustment, desktop rectangle and SetWindowPos.
+
+    def test_wave324_slot_scan_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x00504C80, bytes.fromhex("558bec83ec04535657e892ffffff8945fc8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave324_shutdown_a_bytes(self):
+        self.assert_bytes_at_va(0x00504CA0, bytes.fromhex("558bec535657e8151a0000833deeb25700000f841a0000006a016800c76d006a0068fe0000006a006a12e8711f000083c418c70544b9710000000000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave324_shutdown_b_bytes(self):
+        self.assert_bytes_at_va(0x00504CF0, bytes.fromhex("558bec535657e8c5190000e8f0ccf0ffe8eb5900006a11a1c0b2570050ff15840872006a01a1c0b2570050ff1584087200833deeb25700020f851b000000833de6b25700000f840e0000006a1ea12c936e0050ff1584087200e862330000c705eeb2570000000000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave324_shutdown_final_bytes(self):
+        self.assert_bytes_at_va(0x00504D70, bytes.fromhex("558bec53565768c0e65400e810f2ffff83c404e818ffffffe873020000a1cab2570050e8fc4d030083c404b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave323_comm_init_bytes(self):
+        self.assert_bytes_at_va(0x005048F0, bytes.fromhex("558bec83ec0c535657c745fc00000000c705eab2570000000000c705eeb25700000000008b450ca3c0b257008b4508a3c4b25700c705f6b2570000000000c705f2b2570000000000c705fab25700000000008b4510a3ceb2570068a60800006a01e81053030083c4088945f8837df8000f850c00000033c0e933020000e9080000008b45f8a3cab257008b45f8c700000000008b45f8c780d6070000000000008b45f866c780f807000000008b45f8c780de070000000000008b45f8c780e6070000010000008b45f8c64004008b45f866c780f6070000004b8b45f8c680f2070000088b45f8c680f3070000028b45f8c680f40700004e8b45f8c680f5070000018b45f8c780da070000000000008b45f8c7803e080000000000008b45f8c78042080000000000008b45f8c78046080000000000008b45f8c7804a080000000000008b45f8c7804e080000000000008b45f8c78052080000000000008b45f8c78056080000000000008b45f8c7805a080000000000008b45f8c780fa070000000000008b45f8c7803a080000ffffff008b45f8c780ea070000010000008b45f8c780ee07000001000000a12c936e008b4df88981760800006a006a016a016a00ff15dc0572008b4df889816a0800008b45f883b86a080000000f85270000008b45f88b80a208000050ff15a40572008b45f88b808e08000050ff15a405720033c0e9aa000000c705c4e6540001000000c705c8e65400004b0000c705d0e654004e000000c705d4e6540008000000c705d8e65400010000006800ba7100b8c0e6540083c02050e85350030083c40868c0e65400e8e8f1ffff83c404c745f400000000e903000000ff45f4837df4050f8d190000008b45f48d04808d0480c7044530d4550000000000e9daffffff8b450850e82a02000083c40485c00f8407000000c745fc010000008b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave322_dead_state_bytes(self):
+        self.assert_bytes_at_va(0x00504870, bytes.fromhex("558bec83ec08535657a1e6b257008945f8c645fc035f5e5bc9c3"))
+
+
+    def test_wave322_pack4_message_bytes(self):
+        self.assert_bytes_at_va(0x00504890, bytes.fromhex("558bec83ec04535657c605283d6b0001833deeb25700000f84310000008a45088845fc8a450c8845fd8a45108845fe8a45148845ff6a048d45fc506a0068fe0000006a006a50e86523000083c4185f5e5bc9c3"))
+
+
+    def test_wave321_state_init_bytes(self):
+        self.assert_bytes_at_va(0x00504470, bytes.fromhex("558bec81ecb4010000535657c78550feffff00000000c705eeb2570002000000c705c0e6540002000000833dc4c87100000f84bb030000c60558cb540000a058cb5400a2d8985400a1ccc8710040898530ffffff8b8530ffffffa3eab25700c705e6b2570000000000c78534ffffff00000000e906000000ff8534ffffff83bd34ffffff0e0f8d230000008b8534ffffff8bc88d04c08d04818d04808d048003c1c604853beb690000e9caffffffc78550feffff00000000e906000000ff8550feffff8b8550feffff398530ffffff0f8e45010000c78534ffffff00000000e906000000ff8534ffffff83bd34ffffff0d0f8d630000008b8550feffff8bc8c1e0032bc18d04808d0445b0cc540083c018508b8534ffffff8bc88d04c08d04818d04808d048003c18a048530eb690025ff000000c1e0028d048005f0e0690050e8bd56030083c40885c00f8505000000e905000000e98affffff8b8550feffff8b8d50feffff8bd1c1e10503ca66898411029f58008b8550feffff8bc8c1e00503c1c68408009f5800008b8534ffffff8bc88d04c08d04818d04808d048003c1c604853beb69000183bd50feffff000f8527000000a04cc969008b8d34ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca88048d8af96900e9340000008b8550feffff8bc8c1e0032bc18d04808a0445f2cc54008b8d34ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca88048d8af96900e88b02f4ffe9a3feffffc7854cfeffff01000000e906000000ff854cfeffff83bd4cfeffff040f8d690000008b854cfeffff8bc8c1e0032bc18d0480833c45c4cc5400000f84460000008b854cfeffff8bc8c1e0032bc18d04808a0445f2cc54008b8d4cfeffff8bd1c1e1032bca8d0c890fbf0c4df4cc54008bd18d0cc98d0c8a8d0c898d0c8903ca88048d8af96900e984ffffffc60553a76a0002c605db986a0002c605638a6a0002c605009f580001c78550feffff01000000e906000000ff8550feffff8b8550feffff398530ffffff0f8e82000000c68554feffff1fc68555feffff00c78556feffff16000000c7855afeffff00000000c7855efeffff000000008b8530ffffffc1e0080b8550feffff898562feffff8a8550feffff888568feffff6a128d8554feffff508d8569feffff50e82854030083c40c6a138d8568feffff508b8550feffff50e8ee0c030083c40ce966ffffffe8c17bf3ff837d08020f850f0000006828b971006a08e85b79faff83c408c705a89f580001000000c605d89f580000c705d49f58000100000068f0d36d00682cb971008d8538ffffff50e89b53030083c40c8d8538ffffff506a01e81679faff83c4086a628d8538ffffff5068fb000000e85020000083c40ce808340000c705a89f5800000000005f5e5bc9c3"))
+
+
+    def test_wave320_dead_copy_bytes(self):
+        self.assert_bytes_at_va(0x00504420, bytes.fromhex("558bec83ec105356578b45088b400a8945f48b45088b40068945fc8b450c8b008945f88b450c8b40108945f0e90a000000e90a000000e905000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave319_diag_export_bytes(self):
+        self.assert_bytes_at_va(0x00504160, bytes.fromhex("558bec81ec9400000053565768f0d36d006818b971008d459850e8455a030083c40c6a008d459850ff150c0672008945906a048d450c508b459050ff151006720068780e00008b450c8bc88d04c08d04818d04808d048003c18d048530eb6900508b459050ff15100672006a628b450c8bc88d04808d04418d04c02bc105b0156500508b459050ff151006720068900000008b450c8d04408d04c0c1e0040580476b00508b459050ff151006720068900000008b450c8d04408d04c0c1e0040580476b000590000000508b459050ff151006720068900000008b450c8d04408d04c0c1e0040580476b000520010000508b459050ff15100672008d8570ffffff894594c7458800000000e903000000ff4588837d88040f8d6e0100008b450c508b458883c00450e834d3f3ff83c40889458c8a458c8b4d948801ff45948b458889856cffffffe910010000c745fc00000000e903000000ff45fc837dfc050f8d240000008b458c8bc88d04c08d04418b4dfc03c98a84814c3d6b008b4d948801ff4594e9cfffffffe9f8000000c745fc00000000e903000000ff45fc837dfc050f8d240000008b458c8bc88d04c08d04418b4dfc03c98a8481fcc46a008b4d948801ff4594e9cfffffffe9b6000000c745fc00000000e903000000ff45fc837dfc050f8d240000008b458c8bc88d04c08d04418b4dfc03c98a84816cd16a008b4d948801ff4594e9cfffffffe974000000c745fc00000000e903000000ff45fc837dfc050f8d270000008b45fc8b4d8c8bd18d0c898d0c8903ca8d0c498a84415ed269008b4d948801ff4594e9ccffffffe92f000000e92a00000083bd6cffffff030f871d0000008b856cffffffff2485d5435000ab425000ed4250002f43500071435000e985feffff6a188d8570ffffff508b459050ff15100672008b459050ff15e00572008b4510508d4598508b450850e88824000083c40c5f5e5bc9c3"))
+
+
+    def test_wave318_diag_write_bytes(self):
+        self.assert_bytes_at_va(0x00503F90, bytes.fromhex("558bec81ecc80000005356576838b671008b450883c0205068b0b8710068b8b87100ff15e40572008b45088b40085068c0b871008d8538ffffff50e8f45b030083c40c6838b671008d8538ffffff5068c4b8710068ccb87100ff15e40572008b45088b40045068d4b871008d8538ffffff50e8bd5b030083c40c6838b671008d8538ffffff5068d8b8710068dcb87100ff15e40572008b45088b005068e4b871008d8538ffffff50e8875b030083c40c6838b671008d8538ffffff5068e8b8710068f0b87100ff15e40572006838b671008b450883c0345068f8b871006800b97100ff15e40572006838b671008b450805fc000000506808b971006810b97100ff15e40572005f5e5bc9c3"))
+
+
+    def test_wave318_diag_init_bytes(self):
+        self.assert_bytes_at_va(0x005040A0, bytes.fromhex("558bec83ec18535657c705d09f5800010000008b4508a3c09f5800c745f8190000008d45e8506a0068fe000000e88e2a000083c40c5f5e5bc9c3"))
+
+
+    def test_wave318_diag_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x005040E0, bytes.fromhex("558bec83ec14535657833deeb25700000f8434000000833de6b25700000f8522000000c745ee4f000000c745f6000000006a008d45ec50ff15f6b2570083c408e905000000e8060000005f5e5bc9c3"))
+
+
+    def test_wave318_diag_forward_bytes(self):
+        self.assert_bytes_at_va(0x00504130, bytes.fromhex("558bec5356576a4f0fbf05e0c76d005068fc000000e81600000083c40c5f5e5bc9c3"))
+
+
+    def test_wave317_alt_dialog_bytes(self):
+        self.assert_bytes_at_va(0x005039C0, bytes.fromhex("558bec83ec1c5356578b450c8945f0e916030000a12c936e00508b450850e84dffffff83c4088b4514a374e853008b45148945ece98b000000b8c0e6540083c0205068e80300008b450850ff158807720050ff156c087200e98000000068ff00000068e0ac6d0068a43a0000a148736f0050ff15a0087200c745f4e0ac6d008b45f4508b450850ff156c0872006a006aff8b450850ff158807720050ff15f40872006a0068e80300008b450850ff158807720050ff15f4087200e91e000000e919000000837dec010f848fffffff837dec630f8461ffffffe900000000a1c4e6540005eb0300005068ee03000068eb0300008b450850ff1580077200a1cce6540005ef0300005068f303000068ef0300008b450850ff1580077200b801000000e9350200008b450850ff15f00872008945fc8b45fc508b450850ff15d408720033c0e9130200008b45108945e8e9750100008b45105068ee03000068eb0300008b450850ff1580077200e9b60100008b45105068f303000068ef0300008b450850ff1580077200e999010000833d74e85300630f85210000006a14b8c0e6540083c0205068e80300008b450850ff158807720050ff15f0077200c745f800000000e903000000ff45f8837df8040f8d280000008b45f805eb030000508b450850ff15bc07720085c00f84080000008b45f8a3c4e65400e9cbffffffc745f800000000e903000000ff45f8837df8040f8d980000008b45f805ef030000508b450850ff15bc07720085c00f84780000008b45f8a3cce654008b45f88945e4e941000000c705c8e6540080250000e956000000c705c8e6540040380000e947000000c705c8e65400004b0000e938000000c705c8e6540080700000e929000000e924000000837de4030f871a0000008b45e4ff2485573c5000023c5000113c5000203c50002f3c5000e95bffffff6a018b450850ff1574087200b801000000e998000000e95e000000837de8050f87150000000f84b5feffff837de8020f84cbffffffe93f000000816de8eb030000837de8080f872e0000008b45e88a80dc3c500025ff000000ff2485cc3c5000123b50002f3b50002f3b5000e53c5000000000000101010302e929000000837df00f0f84f1fdffff817df0100100000f84d3fcffff817df0110100000f84f9fdffffe90000000033c0e9000000005f5e5bc9c2"))
+
+
+    def test_wave316_center_dialog_bytes(self):
         self.assert_bytes_at_va(0x00503930, bytes.fromhex("558bec83ec205356578d45f0508b450c50ff15d00772008d45e0508b450850ff15d00772006a08ff15e808720003c00145ec6a04ff15e80872000145ec6a07ff15e808720003c00145e88d45f050ff15a808720050ff15d00772006a016a006a008b45fc2b45ecb90300000099f7f9508b45f82b45e8992bc2c1f801506a008b450850ff15f40772005f5e5bc9c3"))
 
-    def test_wave135_network_slot_global_free_bytes(self):
-        # Complete 94-byte body of FUN_00504bb0, including the 50-byte slot
-        # stride, GlobalFree boundary and active-dword clear.
-        self.assert_bytes_at_va(0x00504BB0, bytes.fromhex("558bec5356578b45088d04808d0480833c4530d45500000f843a0000008b45088d04808d04808b04454cd4550050ff15040672008b45088d04808d0480c7044530d4550000000000b801000000e90c000000e90700000033c0e900000000"))
 
-    def test_wave134_network_dialog_end_bytes(self):
-        # Complete 38-byte body of FUN_00508460.
-        self.assert_bytes_at_va(0x00508460, bytes.fromhex("558bec535657833da0c65600000f840e0000006a00a1a0c6560050ff15740872005f5e5bc9c3"))
+    def test_wave315_file_dialog_create_bytes(self):
+        self.assert_bytes_at_va(0x00503700, bytes.fromhex("558bec83ec085356578b45088945f8e983000000c745fcc03950008b4508508b45fc50a12c936e00506a70a148736f0050ff1578087200e97e000000c745fcc03950008b4508508b45fc50a12c936e00506887000000a148736f0050ff1578087200e953000000c745fcc03750008b4508508b45fc50a12c936e00506886000000a148736f0050ff1578087200e928000000e923000000837df8010f8473ffffff837df8020f84bcffffff837df8630f8487ffffffe9000000005f5e5bc9c3"))
 
-    def test_wave133_directplay_send_retry_bytes(self):
-        # Complete 185-byte body of FUN_00538510. It starts at HRESULT
-        # 0x80004005, increments it for payload type 3, retries the
-        # DirectPlay vtable +0x68 send at most ten times, and uses the
-        # compiled-out diagnostic plus Sleep(200) lane after each failure.
-        self.assert_bytes_at_va(0x00538510, bytes.fromhex(
-            "558bec83ec08535657c745fc05400080c745f80a0000008b45148a0025ff00000083f8030f851000000068acea7100e8cc"
-            "15fdff83c404ff45fc833da4ea7100000f8465000000837dfc000f8d5b000000837df8000f84510000008b4518508b45"
-            "14508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50688945fcff4df8837dfc000f8d1800000068b8"
-            "ea7100e86715fdff83c40468c8000000ff15f0057200e99bffffff8b45fce9000000005f5e5bc9c3"))
 
-    def test_wave132_network_callbacks_and_diagnostic_bytes(self):
-        # Complete oracle bodies for wave-132 network helpers. FUN_00509b10
-        # is an empty compiled-out diagnostic boundary. FUN_00506700 writes
-        # the callback slot, first slot, then third slot; FUN_00506730,
-        # FUN_00506750 and FUN_00506770 write those slots individually.
-        self.assert_bytes_at_va(0x00509B10, bytes.fromhex("558bec5356575f5e5bc9c3"))
-        self.assert_bytes_at_va(0x00506700, bytes.fromhex(
-            "558bec5356578b450ca3f6b257008b4508a3f2b257008b4510a3fab257005f5e5bc9c3"))
+    def test_wave315_file_dialog_proc_bytes(self):
+        self.assert_bytes_at_va(0x005037C0, bytes.fromhex("558bec83ec0c5356578b450c8945f8e91b010000a12c936e00508b450850e84d01000083c408b8c0e6540083c0345068e80300008b450850ff158807720050ff156c087200b801000000e9100100008b450850ff15f00872008945fc8b45fc508b450850ff15d408720033c0e9ee0000008b45108945f4e99000000068c8000000b8c0e6540083c0345068e80300008b450850ff158807720050ff15f0077200b8c0e6540083c03450e83263030083c40483f8010f8637000000b8c0e6540083c03450e81863030083c4040fbe80f3e6540083f85c0f84160000006828b87100b8c0e6540083c03450e8fe62030083c4086a018b450850ff1574087200b801000000e958000000e919000000837df4010f8466ffffff837df4020f84d1ffffffe900000000e92e000000e929000000837df80f0f8416ffffff817df8100100000f84cefeffff817df8110100000f841effffffe90000000033c0e9000000005f5e5bc9c2"))
+
+
+    def test_wave314_player_swap_bytes(self):
+        self.assert_bytes_at_va(0x005032E0, bytes.fromhex("558bec81ec100f00005356578b450850e85be3f3ff83c4048945fc8b450c50e84ce3f3ff83c4048985f0f0ffff8a450c8b4dfc8bd18d0cc98d0c4a88048d313d6b008a45088b8df0f0ffff8bd18d0cc98d0c4a88048d313d6b008b450850e86de3f3ff83c4048945fc8b450c50e85ee3f3ff83c4048985f0f0ffff8a450c8b4dfc8bd18d0cc98d0c4a88048de1c46a008a45088b8df0f0ffff8bd18d0cc98d0c4a88048de1c46a008b450850e87fe3f3ff83c4048945fc8b450c50e870e3f3ff83c4048985f0f0ffff8a450c8b4dfc8bd18d0cc98d0c4a88048d51d16a008a45088b8df0f0ffff8bd18d0cc98d0c4a88048d51d16a008b450850e891e3f3ff83c4048945fc8b450c50e882e3f3ff83c4048985f0f0ffff8a450c8b4dfc8bd18d0c898d0c8903ca88844941d269008a45088b8df0f0ffff8bd18d0c898d0c8903ca88844941d26900c745fc00000000e903000000ff45fc837dfc4e0f8d8c0000008b45fc8bc8c1e0032bc18d04808d04802bc18a8021db6a0025ff0000003b45080f85200000008a450c8b4dfc8bd1c1e1032bca8d0c898d0c892bca888121db6a00e9410000008b45fc8bc8c1e0032bc18d04808d04802bc18a8021db6a0025ff0000003b450c0f851b0000008a45088b4dfc8bd1c1e1032bca8d0c898d0c892bca888121db6a00e967ffffffc745fc00000000e903000000ff45fc837dfc100f8d540000008b45fcc1e0050fbe8000df69003b45080f85140000008a450c8b4dfcc1e105888100df6900e9250000008b45fcc1e0050fbe8000df69003b450c0f850f0000008a45088b4dfcc1e105888100df6900e99fffffff8b450c8bc88d04c08d04818d04808d048003c18a0485a4f2690025ff0000008945fc8b45088bc88d04c08d04818d04808d048003c18a0485a4f2690025ff0000008985f0f0ffff8b45088bc88d04c08d04818d04808d048003c18dbdf4f0ffff8d348530eb6900b99e030000f3a58b450c8bc88d04c08d04818d04808d048003c18b4d088bd18d0cc98d0c8a8d0c898d0c8903ca8d3c8d30eb69008d348530eb6900b99e030000f3a58db5f4f0ffff8b450c8bc88d04c08d04818d04808d048003c18d3c8530eb6900b99e030000f3a58a45fc8b4d0c8bd18d0cc98d0c8a8d0c898d0c8903ca88048da4f269008a85f0f0ffff8b4d088bd18d0cc98d0c8a8d0c898d0c8903ca88048da4f26900c745fc00000000e903000000ff45fc837dfc030f8d960000008b45fc8d04c0c1e0048b4d088d0c498d0cc9c1e1048dbd6cffffff8db40880476b00b924000000f3a58b45fc8d04c0c1e0048b4d0c8d0c498d0cc9c1e1048b55fc8d14d2c1e2048b5d088d1c5b8d1cdbc1e3048dbc1a80476b008db40880476b00b924000000f3a58db56cffffff8b45fc8d04c0c1e0048b4d0c8d0c498d0cc9c1e1048dbc0880476b00b924000000f3a5e95dffffff5f5e5bc9c3cc"))
+
+
+    def test_wave313_action_select_bytes(self):
+        self.assert_bytes_at_va(0x00503290, bytes.fromhex("558bec535657e8f54f0000837d08000f840a000000e80690f4ffe905000000e85c7ff4ff5f5e5bc9c3"))
+
+
+    def test_wave313_swap_forward_bytes(self):
+        self.assert_bytes_at_va(0x005032C0, bytes.fromhex("558bec5356578b4508508b450c50e80d00000083c4085f5e5bc9c3"))
+
+
+    def test_wave312_session_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x005030D0, bytes.fromhex("558bec81ec68010000535657bec0e654008dbd9cfeffffb94e000000f3a566a5c645dc0166c745de0000a024b871008845e08d45e1c70000000000c7400400000000c7400800000000c7400c0000000066c740100000c640120066c745f4004b66c745f602008d45f8c7000000000066c740040000a1c4e654008985a0feffffc785b8feffff05000000c785b8feffff00000000a194c9690089859cfeffff68f0e069008d45e050e8116a030083c408837d08000f8524000000c645dc0066c745de0100b8f0e0690083c014508d45e050e8e869030083c408e911000000837dd8020f850700000033c0e9cc0000008d45dc50e8c835000083c40483f8ff0f850700000033c0e9b00000008d859cfeffff50e8894d000083c40485c00f854c00000068ff00000068e0ac6d00685c3b0000a148736f0050ff15a0087200c78598feffffe0ac6d006a30a1ceb25700508b8598feffff50a1c0b2570050ff15d808720033c0e952000000e943000000833d94c96900630f841c0000008d45dc50e83c35000083c40483f8ff0f850700000033c0e9240000008b859cfeffffa3c0e65400e849400000e8049cffffe86f1e0000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave311_small_forward_bytes(self):
+        self.assert_bytes_at_va(0x00502F50, bytes.fromhex("558bec83ec18535657c745f801000000c745e80200000068902f50008d45e8506a0068fc000000e8944f000083c4105f5e5bc9c3"))
+
+
+    def test_wave311_byte_event_bytes(self):
+        self.assert_bytes_at_va(0x00502F90, bytes.fromhex("558bec83ec105356578b45088b400a8945f48b45088b40068945fc8b450c8b008945f88b450c8b40108945f0e943000000e9570000008b45108a00a22bdb67008b450c8338000f851e0000000fbe052bdb670085c00f840a000000e8d0360100e905000000e8f6350100e91e000000e919000000837df0000f840f000000837df03a0f84aeffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave311_output_event_bytes(self):
+        self.assert_bytes_at_va(0x00503030, bytes.fromhex("558bec83ec105356578b45088b40028945fc8b45088b40068945f88b450c8b008945f48b450c8b40108945f0e93f000000e95d0000008b4510c700010000008b4510c7400ccc9f5800e812520000e9400000008b4510c700010000008b4510c7400c2bdb6700e928000000e923000000837df0000f8419000000837df0010f84b2ffffff837df03a0f84c5ffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave310_record_callback_bytes(self):
+        self.assert_bytes_at_va(0x00502670, bytes.fromhex("558bec83ec20535657c745f000000000c745f8010000008b45088b40108945fc8b450883c0208945f4e903000000ff45f0837df0040f8d380100008b45f4837814000f84220100008b45fc8945e8e96a000000e9120100008b45f48338010f8507000000c745f800000000e9fa0000008b45f48338010f8507000000c745f800000000e9e20000008b45f48338010f8507000000c745f800000000e9ca0000008b45f48338000f8507000000c745f800000000e9b2000000e9ad000000837de8750f87a30000008b45e88a806427500025ff000000ff24854c275000c3265000f8265000c8265000e026500010275000da275000000505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050501050505050505050505050505050505050505050502050505050503050505050505050505050505050505050505050505050505050505050505050505050505050505048345f418e9bbfeffff8b45088b4d088b491c3948180f8d0a000000c70594b25700000000008b45088b4d088b491c3948180f85ee010000c705c8c6560000000000c705ccc65600000000008b45fc8945e4e9220100008b45f88945e0e90a000000e90a000000e905000000e900000000e9b0010000e81c770000837df8011bc04050e8cfd0f1ff83c404e996010000e8027700008b45f850e8b96bf7ff83c404e980010000e8ec760000e8a715faff837df8000f847d00000068ff00000068e0ac6d0068263b0000a148736f0050ff15a0087200c745ece0ac6d006a0068305071008b45ec50a12c936e0050e895aef4ff83c4100fbe05f08e6e0083f80b0f852d000000813d005f6900c05942000f851d000000833d84756b000a0f8510000000a1e6b2570066a3e0c76d00e89587f0ffe9100000008b45088a4028a256476b00e86015faffe9da000000837df8000f8414000000e83c760000e817120300e8b27d0000e905000000e9b7000000e9b2000000e9ad000000837de4750f87a30000008b45e48a808929500025ff000000ff248571295000302850007f2850004f2850006928500025295000ff295000000505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050501050505050505050505050505050505050505050502050505050503050505050505050505050505050505050505050505050505050505050505050505050505050505045f5e5bc9c3"))
+
+
+    def test_wave309_small_create_bytes(self):
+        self.assert_bytes_at_va(0x00502580, bytes.fromhex("558bec83ec18535657c745f80100000068702650008d45e8506a0068fe000000e8eb45000083c4105f5e5bc9c3"))
+
+
+    def test_wave309_record_loop_bytes(self):
+        self.assert_bytes_at_va(0x005025B0, bytes.fromhex("558bec83ec04535657c745fc00000000833dc8c65600000f8512000000833dccc65600000f8505000000e98b000000a1ccc656003905c8c656000f8e60000000ff05ccc656008b45fc8d0440c704c5e4c6560001000000833dc0c65600750f85160000008b45fc8d0440c704c5d0c6560000000000e9110000008b45fc8d0440c704c5d0c656000100000068b0c65600e82b00000083c404ff45fce98fffffff6a0268e0c76d006a0068fe0000006a006a78e8d945000083c4185f5e5bc9c3"))
+
+
+    def test_wave308_save_loader_bytes(self):
+        self.assert_bytes_at_va(0x005022E0, bytes.fromhex("558bec83ec305356576a008b450850ff151c0672008945fc837dfcff0f84710200006a048d45f8508b45fc50ff152006720068780e00008b45f88bc88d04c08d04818d04808d048003c18d048530eb6900508b45fc50ff15200672006a628b45f88bc88d04808d04418d04c02bc105b0156500508b45fc50ff152006720068900000008b45f88d04408d04c0c1e0040580476b00508b45fc50ff152006720068900000008b45f88d04408d04c0c1e0040580476b000590000000508b45fc50ff152006720068900000008b45f88d04408d04c0c1e0040580476b000520010000508b45fc50ff15200672006a188d45d4508b45fc50ff15200672008d45d48945ecc745f400000000e903000000ff45f4837df4040f8d6f0100008b45ec8a0025ff0000008945f8ff45ec8b45f48945d0e92b010000c745f000000000e903000000ff45f0837df0050f8d2b0000008b45ec8a0025ff00ffff8b4df08b55f88bda8d14d28d1453c1e2026689844a4c3d6b00ff45ece9c8ffffffe906010000c745f000000000e903000000ff45f0837df0050f8d2b0000008b45ec8a0025ff00ffff8b4df08b55f88bda8d14d28d1453c1e2026689844afcc46a00ff45ece9c8ffffffe9bd000000c745f000000000e903000000ff45f0837df0050f8d2b0000008b45ec8a0025ff00ffff8b4df08b55f88bda8d14d28d1453c1e2026689844a6cd16a00ff45ece9c8ffffffe974000000c745f000000000e903000000ff45f0837df0050f8d2d0000008b45ec8a0025ff00ffff8b4df08b55f88bda8d14928d149203d38d14526689844a5ed26900ff45ece9c6ffffffe929000000e924000000837dd0030f871a0000008b45d0ff248554255000152450005e245000a7245000f0245000e984feffff8b45fc50ff15e00572005f5e5bc9c3"))
+
+
+    def test_wave307_post_command_bytes(self):
+        self.assert_bytes_at_va(0x00502130, bytes.fromhex("558bec83ec08535657e8f25e0000a1e6b2570066a3e0c76d00e812b6f0ffe83d5d00008b45088945f8e9aa000000e88d1cfcffe8285d0000e927010000e922010000833de6b25700000f843b00000068ff00000068e0ac6d00685e3b0000a148736f0050ff15a0087200c745fce0ac6d006a0068305071008b45fc50a12c936e0050e8a9b5f4ff83c410c60580507100ffe8faaafaffe9c9000000e8c05c0000e88bd1fcff83f8ff0f840a000000e8bdfefcffe905000000e8731bfaffe9a2000000c60580507100ffe8c2aafaffe991000000e98c000000836df820837df8500f87dcffffff8b45f88a804322500025ff000000ff24852b225000722150005e215000632150006d215000cb215000f22150000005050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505010205050505050505050505050505050505050505050503045f5e5bc9c3"))
+
+
+    def test_wave307_pack3_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x005022A0, bytes.fromhex("558bec83ec0c5356578b45088945f48b450c8945f88b45108945fc6a0c8d45f4506a0068fc0000006a006a35e86f49000083c4185f5e5bc9c3"))
+
+
+    def test_wave306_save_transition_bytes(self):
+        self.assert_bytes_at_va(0x004FBCC0, bytes.fromhex("558bec81ecfc0000005356570fbf05e0c76d00898524ffffffc78534ffffff65000000b8100a690005c201000050e819df030083c404898530ffffffc78528ffffff00000000e906000000ff8528ffffff83bd28ffffff130f8da20000008b8528ffffff50a1fca55800500fbf05e0c76d0050e87858010083c40c85c00f84780000000fbf05e0c76d008d04408d04c0c1e0048b8d28ffffff8d04488b0dfca558008d0cc9c1e1040fbf8408ae476b003b8534ffffff0f8d3f0000008b8528ffffff89852cffffff0fbf05e0c76d008d04408d04c0c1e0048b8d28ffffff8d04488b0dfca558008d0cc9c1e1040fbf8408ae476b00898534ffffffe94bffffff83bd30ffffff640f8e7400000068ff00000068008a6e006a68a148736f0050ff15a0087200c78520ffffff008a6e0068ff00000068e0ac6d006834270000a148736f0050ff15a0087200c7851cffffffe0ac6d006a008b8520ffffff508b851cffffff50a12c936e0050e83119f5ff83c410c78530ffffff64000000e9d601000083bd30ffffff030f8d7400000068ff00000068008a6e006a68a148736f0050ff15a0087200c78518ffffff008a6e0068ff00000068e0ac6d006846270000a148736f0050ff15a0087200c78514ffffffe0ac6d006a008b8518ffffff508b8514ffffff50a12c936e0050e8b018f5ff83c410c78530ffffff03000000e95501000083bd34ffffff000f859300000068ff00000068e0ac6d006836270000a148736f0050ff15a0087200c78510ffffffe0ac6d008b852cffffff8b048530d37100508b8510ffffff508d8538ffffff50e8afdc030083c40c68ff00000068008a6e006a68a148736f0050ff15a0087200c7850cffffff008a6e006a008b850cffffff508d8538ffffff50a12c936e0050e80b18f5ff83c410e998040000e9b50000008b8530ffffff398534ffffff0f8da300000068ff00000068e0ac6d006835270000a148736f0050ff15a0087200c78508ffffffe0ac6d008b8534ffffff508b8530ffffff508b852cffffff8b048530d37100508b8508ffffff508d8538ffffff50e8fcdb030083c41468ff00000068008a6e006a68a148736f0050ff15a0087200c78504ffffff008a6e006a008b8504ffffff508d8538ffffff50a12c936e0050e85817f5ff83c4108b8534ffffff898530ffffff8b8530ffffff506828b67100b8100a690005c201000050e891db030083c40c6a006a09e8512bf5ff83c40868027f0000e804de000083c404c78528ffffff00000000e906000000ff8528ffffffa10c767100398528ffffff0f8d150000008b8528ffffffc1e0068388ac2f690003e9d4ffffff6a01e80f00f6ff83c4048b8524ffffff8bc88d04c08d04818d04808d048003c1668b04852af6690025ffff00003d2c0100000f8d920000000fbf05e0c76d008d04408d04c0c1e0048b0dfca558008d0cc9c1e1040fbf8408fa476b000fbf0de0c76d008bd18d0cc98d0c8a8d0c898d0c8903ca0fbf0c8d28f669003bc10f85470000008b8524ffffff8bc88d04c08d04818d04808d048003c1668b04852af6690025ffff0000038530ffffff8b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca6689048d2af669008b8524ffffff8bc88d04c08d04818d04808d048003c1668b04852cf6690025ffff000083f8640f8d470000008b8524ffffff8bc88d04c08d04818d04808d048003c1668b04852cf6690025ffff0000038530ffffff8b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca6689048d2cf669008a8530ffffff8b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca88048d0dec69008b8530ffffff8d04808d04808d0480c1e004506a158b8524ffffff50e88591f7ff83c40cc78528ffffff00000000e906000000ff8528ffffff83bd28ffffff270f8d250000008b8528ffffff8bc8c1e00903c103c18d04408b0da88b6300c684081405000008e9c8ffffffa1403d710050a13cb3710050e81abbffff83c40866c7050ad466000000a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081105000000a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c644082100a1f8a558008bc8c1e00903c103c18d04408b0da88b630066c744081affffa1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684080d05000000a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081405000000a1f8a558008bc8c1e00903c103c18d04408b0da88b630066c744087a0100a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c644087e05a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c644085e03a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c68408190500005aa1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081805000003e8fe71020066c7052cd86700000066c7059615650000000fbf05e0c76d0050a1fca5580050e8d9d6f8ff83c4080fbf05e0c76d0050a1fca5580050e8f3d9f8ff83c4086a14a1f8a5580050e85305010083c408e8cbb1f8ff5f5e5bc9c3"))
+
+
+    def test_wave305_big_list_bytes(self):
+        self.assert_bytes_at_va(0x004FB680, bytes.fromhex("558bec81ec1c010000535657c745f06e000000c745fc32000000c745f84b000000c78524ffffffb9000000c78520ffffffff000000c7851cffffff450100006a5be86a06f1ff83c404e8d29df6ffc605f8d46d000b68ff00000068e0ac6d006821230000a148736f0050ff15a0087200c78504ffffffe0ac6d006a046a328b45fc508b8504ffffff50e89282f0ff83c41083c00a89850cffffff68ff00000068e0ac6d00682c270000a148736f0050ff15a0087200c78500ffffffe0ac6d006a066a328b850cffffff508b8500ffffff50e84a82f0ff83c410c605f8d46d00dc8345f01468ff00000068e0ac6d00682d270000a148736f0050ff15a0087200c785fcfeffffe0ac6d006a008b45f0508b45fc508b85fcfeffff50e80182f0ff83c41068ff00000068e0ac6d00682e270000a148736f0050ff15a0087200c785f8feffffe0ac6d006a008b45f0508b45f8508b85f8feffff50e8c381f0ff83c41068ff00000068e0ac6d00682f270000a148736f0050ff15a0087200c785f4feffffe0ac6d006a008b45f0508b8524ffffff508b85f4feffff50e88281f0ff83c41068ff00000068e0ac6d006830270000a148736f0050ff15a0087200c785f0feffffe0ac6d006a008b45f0508b8520ffffff508b85f0feffff50e84181f0ff83c41068ff00000068e0ac6d006831270000a148736f0050ff15a0087200c785ecfeffffe0ac6d006a008b45f0508b851cffffff508b85ecfeffff50e80081f0ff83c4108345f014c605f8d46d000bc78508ffffff00000000e906000000ff8508ffffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c10fbf048566f969003b8508ffffff0f8ef60200000fbf05e0c76d008bc88d04c08d04818d04808d048003c18b8d08ffffff8bd18d0c498d0c8ac1e1028d04810530eb690005c60b0000898510ffffff6a008b45f0508b45fc508b8508ffffff4050e8707ef0ff83c4106a008b45f0508b45f8508b8510ffffff0fbf0050e854cef0ff83c40450e83b80f0ff83c4106a008b45f0508b8524ffffff508b8510ffffff83c00250e81c80f0ff83c4108b8510ffffff668b402a25ffff000085c00f84150000008b8510ffffff0fbf40123d0f2700000f856000000068ff00000068e0ac6d00682b270000a148736f0050ff15a0087200c785e8feffffe0ac6d008b85e8feffff508d8528ffffff50e8a3e1030083c4086a008b45f0508b851cffffff508d8528ffffff50e8997ff0ff83c4108345f010e9c80100008b8510ffffff0fbf4016508b8510ffffff0fbf4014508b8510ffffff0fbf4012506818b671008d8528ffffff50e87fe1030083c4146a008b45f0508b8520ffffff508d8528ffffff50e83f7ff0ff83c4108b8510ffffff83c01a898514ffffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c10fbf048566f96900483b8508ffffff0f85910000008b8510ffffff8a400c25ff000000898518ffffff8b8510ffffff0fbf0050e87e8af1ff83c404a1f03c7100506a406a406a20681f0200006a00e8e3d6f0ff83c418c605f8d46d000b6a006a2dbb120200006a008b8510ffffff0fbf0050e8afccf0ff83c40450e836c2f0ff83c4082bd8538b8510ffffff0fbf0050e891ccf0ff83c40450e8787ef0ff83c410e90a000000c78518ffffff01000000c745f400000000e903000000ff45f48b45f4398518ffffff0f8e8300000068ff00000068e0ac6d008b8514ffffff668b0025ffff000050a148736f0050ff15a0087200c785e4feffffe0ac6d008b8514ffffff0fbf40028b048530d37100508b85e4feffff508d8528ffffff50e818e0030083c40c6a008b45f0508b851cffffff508d8528ffffff50e8d87df0ff83c410838514ffffff048345f010e96bffffff8345f002e9d9fcffff5f5e5bc9c3"))
+
+
+    def test_wave304_grid_step_bytes(self):
+        self.assert_bytes_at_va(0x004FAA90, bytes.fromhex("558bec81ec0c010000535657c78500ffffff00000000c78504ffffff01000000c78508ffffff02000000c7850cffffff03000000c78510ffffff04000000c78514ffffff05000000c78518ffffff06000000c7851cffffff07000000c78520ffffffffffffffc78524ffffff00000000c78528ffffff01000000c7852cffffff03000000c78530ffffff04000000c78534ffffff06000000c78538ffffff07000000c7853cffffffffffffffc78540ffffffffffffffc78544ffffffffffffffc78548ffffff00000000c7854cffffff02000000c78550ffffff04000000c78554ffffff06000000c78558ffffffffffffffc7855cffffffffffffffc78560ffffffffffffffc78564ffffffffffffffc78568ffffffffffffffc7856cffffff00000000c78570ffffff06000000c78574ffffffffffffffc78578ffffffffffffffc7857cffffffffffffffc74580ffffffffc74584ffffffffc74588ffffffffc7458c00000000c74590ffffffffc74594ffffffffc74598ffffffffc7459cffffffff8d7da033c0b918000000f3ab6a406a406a4c6813010000e8202cfaff83c410833de09f5800050f8ddd000000c785fcfeffff00000000e906000000ff85fcfeffff83bdfcfeffff080f8db6000000c785f4feffff00000000e906000000ff85f4feffff83bdf4feffff080f8d8f000000a1f03c710005001000008985f8feffff8b85f4feffff8b0de09f5800c1e1058d04818b840500ffffffc1e0068b8dfcfeffffc1e10903c10185f8feffff8b85f4feffff8b0de09f5800c1e1058d048183bc0500ffffff000f8c2d0000008b85f8feffff506a016a408b85fcfeffffc1e0030385f4feffff83c04c5068130100006a00e8b5e4f0ff83c418e95effffffe937ffffffe9fe000000833de09f58000a0f8de2000000c785fcfeffff00000000e906000000ff85fcfeffff83bdfcfeffff080f8dbb000000c785f4feffff00000000e906000000ff85f4feffff83bdf4feffff080f8d94000000a1f03c71008985f8feffffb8090000002b05e09f5800c1e0058b8df4feffff8d04888b840500ffffffc1e0068b8dfcfeffffc1e10903c10185f8feffffb8090000002b05e09f5800c1e0058b8df4feffff8d048883bc0500ffffff000f8c2d0000008b85f8feffff506a016a408b85fcfeffffc1e0030385f4feffff83c04c5068130100006a00e8c6e3f0ff83c418e959ffffffe932ffffffe90f000000e80fcbf0ff6a00e8b83cf5ff83c404ff05e09f58006a406a406a4c6813010000e86f28f5ff83c4105f5e5bc9c3"))
+
+
+    def test_wave303_noise_step_bytes(self):
+        self.assert_bytes_at_va(0x004FAE40, bytes.fromhex("558bec83ec10535657c745f000000000e903000000ff45f0817df0900100000f8d61000000e84eed0300c1e006b9ff7f000099f7f98945f8e83bed0300c1e006b9ff7f000099f7f98945f48b45f4c1e0060345f88945fc8b45fc8b0df03c71000fbe0408a308fb6d008b45f483c04c508b45f8051301000050e832a3f0ff83c408e98fffffff6a406a406a4c6813010000e8ca27f5ff83c410ff05e09f5800833de09f5800140f8c0f000000e82fcaf0ff6a00e8d83bf5ff83c4045f5e5bc9"))
+
+
+    def test_wave302_wipe_step_bytes(self):
+        self.assert_bytes_at_va(0x004FAF00, bytes.fromhex("558bec83ec08535657a1e09f5800c1e0028945f88b45f883f8400f8c05000000b84000000085c00f8f0200000033c08945f8b8400000002b45f80f8432000000a1f03c710005001000008945fc8b45fc50b8400000002b45f8506a408b45f883c04c5068130100006a00e851e2f0ff83c418837df8000f8431000000a1f03c71008945fcb8400000002b45f8c1e0060145fc8b45fc508b45f8506a406a4c68130100006a00e816e2f0ff83c418ff05e09f58006a406a406a4c6813010000e8dd26f5ff83c410833de09f5800100f8c0f000000e848c9f0ff6a00e8f13af5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave302_save_byte_bytes(self):
+        self.assert_bytes_at_va(0x004FAFF0, bytes.fromhex("558bec5356570fbe450883f8ff0f84640000008a45080fbf0de0c76d008bd18d0cc98d0c8a8d0c898d0c8903ca88048d0cec69006a01e82502000083c4040fbe450883f8040f852c00000033c0a088d16600506800b67100b8100a690005c201000050e86ceb030083c40c6a006a09e82c3bf5ff83c4085f5e5bc9c3"))
+
+
+    def test_wave302_record_state_bytes(self):
+        self.assert_bytes_at_va(0x004FB070, bytes.fromhex("558bec5356570fbe450883f8ff0f84ba000000a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081905000064a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c6840818050000000fbe450885c00f8524000000a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081705000009e91f000000a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081705000006a1f8a558008bc8c1e00903c103c18d04408b0da88b6300c684081105000000a1f8a5580050e866bb010083c4046a01e80c00000083c4045f5e5bc9c3"))
+
+
+    def test_wave301_save_input_bytes(self):
+        self.assert_bytes_at_va(0x004FA5E0, bytes.fromhex("558bec83ec1c53565766c705025d64000700833d10767100010f8c2b000000833d10767100040f8f1e000000a100a65800a394c96900a1fca55800a398c96900a1f8a55800a39cc96900a1107671008945e8e9fa030000e941040000c705dc9f580001000000e825fbf6ffe92d040000a1fca55800a398c96900b8100a690005c201000050e8a2f5030083c4040fbf0de0c76d008bd18d0cc98d0c8a8d0c898d0c8903ca88048d0dec69006a04e8eeb0f6ff83c404e9e3030000b8100a690005c201000050e862f5030083c4040fbf0de0c76d008bd18d0cc98d0c8a8d0c898d0c8903ca88048d0dec6900e8400f0000e9a8030000b8100a690005c201000050e827f5030083c4040fbf0de0c76d008bd18d0cc98d0c8a8d0c898d0c8903ca88048d0dec69000fbf05e0c76d008bc88d04c08d04818d04808d048003c10fbf048566f9690083f80c0f8d0a000000e88d150000e95c00000068ff00000068008a6e006833270000a148736f0050ff15a0087200c745f0008a6e0068ff00000068e0ac6d006832270000a148736f0050ff15a0087200c745ece0ac6d006a008b45f0508b45ec50a12c936e0050e8cf2ff5ff83c410e9e4020000a1fca5580050e80cf6ffff83c4048945f4a1fca558003945f40f8424010000a1f8a558008bc8c1e00903c103c18d04408b0da88b63000fbf440822a3e49f58008b45f4a3fca558000fbf05e0c76d008d04400345f4a3f8a5580033c0a044a66b0085c00f84d0000000c705e09f580000000000a1f8a558008bc8c1e00903c103c18d04408b0da88b63000fbf4408228945f86800100000a1f03c710050a1f03c7100050010000050e89cf3030083c40c8b45f850e8ee9cf1ff83c404e85ef303008d0440b9ff7f000099f7f98945f88b45f88945e4e9410000006a0a6800af4f00e811cff0ff83c408e9460000006a0a6840ae4f00e8fdcef0ff83c408e9320000006a0a6890aa4f00e8e9cef0ff83c408e91e000000e919000000837de4010f84b5ffffff837de4020f84bfffffffe9ceffffffe90a0000006a00e8f741f5ff83c404e99c010000b8100a690005c201000050e81bf3030083c4048945fce981010000b8100a690005c201000050e800f3030083c4048945fc8b45fc405068f8b57100b8100a690005c201000050e898f2030083c40c6a006a09e85842f5ff83c408e93d010000b8100a690005c201000050e8bcf2030083c4048945fc837dfc010f8e290000008b45fc485068fcb57100b8100a690005c201000050e84af2030083c40c6a006a09e80a42f5ff83c408e9ef000000a110767100c1e0068b807c2f69008945f8a110767100c1e006c7807c2f6900040100006870b04f006a15a11076710050e88de1f4ff83c40c8b45f88b0d10767100c1e10689817c2f6900e9a0000000a110767100c1e0068b807c2f69008945f8a110767100c1e006c7807c2f69000401000068f0af4f006a14a11076710050e83ee1f4ff83c40c8b45f88b0d10767100c1e10689817c2f6900e951000000e94c000000837de80d0f87420000008b45e8ff248545aa4f0037a64f007daa4f007daa4f007daa4f003ca64f0050a64f009aa64f00d5a64f0099a74f00e1a84f00fca84f0040a94f008ea94f00dda94f005f5e5bc9c3"))
+
+
+    def test_wave300_save_empty_bytes(self):
+        self.assert_bytes_at_va(0x004FBCB0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+
+    def test_wave300_save_failure_bytes(self):
+        self.assert_bytes_at_va(0x004FCCF0, bytes.fromhex("558bec535657e8f56ffaffe82070faffe8eba302005f5e5bc9c3"))
+
+
+    def test_wave300_palette_extract_bytes(self):
+        self.assert_bytes_at_va(0x004FCD10, bytes.fromhex("558bec81ec040400005356578d8500fcffff5068000100006a00a1f43c710050ff1588057200c785fcfbffff00000000e906000000ff85fcfbffff81bdfcfbffff000100000f8d610000008b85fcfbffff8a848500fcffff8b8dfcfbffff88048d12a658008b85fcfbffff8a848501fcffff8b8dfcfbffff88048d11a658008b85fcfbffff8a848502fcffff8b8dfcfbffff88048d10a658008b85fcfbffffc6048513a6580000e989ffffff5f5e5bc9c3"))
+
+
+    def test_wave300_palette_rotate_bytes(self):
+        self.assert_bytes_at_va(0x004FCDD0, bytes.fromhex("558bec83ec10535657a1f4d46d008945fcc745f810a65800b810a6580083c0288945f88b45f88b008945f4c745f00a000000e903000000ff45f0817df0fe0000000f83140000008b45f88b40048b4df889018345f804e9dcffffff8b45f48b4df88941fc68000100006810a65800e89d0cf5ff83c408a3f43c71006a00a1f43c710050a1d0ac6d0050e8e2b8f0ff83c40c6810a6580068000100006a00a180736f0050e8d4cc03005f5e5bc9c3"))
+
+
+    def test_wave300_window_register_bytes(self):
+        self.assert_bytes_at_va(0x004FCE80, bytes.fromhex("558bec535657683030500068b0ce4f0068102a5000e86698000083c40c5f5e5bc9c3"))
+
+
+    def test_wave299_save_mode_create_bytes(self):
+        self.assert_bytes_at_va(0x004FB610, bytes.fromhex("558bec535657685075400068f0bb4f006880b64f00e8b62af5ff83c40c6a006a016a00680d4000006a006899010000683a0200006814b671006a00e8f02bf5ff83c4246a00e87634f5ff83c404a12c936e00506a00e816c7ffff83c4085f5e5bc9c3"))
+
+
+    def test_wave299_save_mode_input_bytes(self):
+        self.assert_bytes_at_va(0x004FBBF0, bytes.fromhex("558bec83ec04535657a1107671008945fce97e000000e992000000833dfca55800000f850f000000c705fca5580002000000e906000000ff0dfca55800a1fca5580050e878e1ffff83c404a3fca55800833dfca55800ff0f850f000000e85e000000e899100000e91e000000a100a6580050a1fca5580050e8b362faff83c408a3f8a55800e8c6e2ffffe91e000000e919000000837dfc000f840f000000837dfc010f8473ffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave298_save_list_bytes(self):
+        self.assert_bytes_at_va(0x004FB310, bytes.fromhex("558bec81ecf8000000535657c745f4bc000000c745fc2e000000c745f850000000c78528ffffffff000000c78524ffffff2c010000c605f8d46d006468ff00000068e0ac6d006822270000a148736f0050ff15a0087200c78518ffffffe0ac6d006a008b45f4508b45fc508b8518ffffff50e81986f0ff83c4108345f414c605f8d46d00dc68ff00000068e0ac6d00682d270000a148736f0050ff15a0087200c78514ffffffe0ac6d006a008b45f4508b45fc508b8514ffffff50e8d085f0ff83c41068ff00000068e0ac6d00682e270000a148736f0050ff15a0087200c78510ffffffe0ac6d006a008b45f4508b45f8508b8510ffffff50e89285f0ff83c41068ff00000068e0ac6d006830270000a148736f0050ff15a0087200c7850cffffffe0ac6d006a008b45f4508b8528ffffff508b850cffffff50e85185f0ff83c4108345f412c605f8d46d000bc7851cffffff00000000e906000000ff851cffffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c10fbf048566f969003b851cffffff0f8e400100000fbf05e0c76d008bc88d04c08d04818d04808d048003c18b8d1cffffff8bd18d0c498d0c8ac1e1028d04810530eb690005c60b0000898520ffffff6a008b45f4508b45fc508b851cffffff4050e8c182f0ff83c4106a008b45f4508b45f8508b8520ffffff0fbf0050e8a5d2f0ff83c40450e88c84f0ff83c4108b8520ffffff668b402a25ffff000085c00f84150000008b8520ffffff0fbf40123d0f2700000f854000000068ff00000068e0ac6d00682b270000a148736f0050ff15a0087200c78508ffffffe0ac6d008b8508ffffff508d852cffffff50e813e6030083c408e9350000008b8520ffffff0fbf4016508b8520ffffff0fbf4014508b8520ffffff0fbf4012506804b671008d852cffffff50e80fe6030083c4146a008b45f4508b8528ffffff508d852cffffff50e8cf83f0ff83c4108345f40fe98ffeffff837d08000f841900000068fa000000682c01000068b40000006a2de8a320f5ff83c4105f5e5bc9c3"))
+
+
+    def test_wave297_save_child_a_bytes(self):
+        self.assert_bytes_at_va(0x004FB150, bytes.fromhex("558bec83ec08535657c605f8d46d000ba1f8a558008bc8c1e00903c103c18d04408b0da88b63008a84081705000025ff00000083f8060f854100000068ff00000068e0ac6d00683f3b0000a148736f0050ff15a0087200c745fce0ac6d006a006a646883000000689d0000008b45fc50e8eb81f4ff83c414e93c00000068ff00000068e0ac6d00683e3b0000a148736f0050ff15a0087200c745f8e0ac6d006a006a646883000000689d0000008b45f850e8aa81f4ff83c4146a006a0b6a0a6893000000680401000068800000006899000000e8b8cbf0ff83c41c837d08000f84160000006a106a6968820000006899000000e85824f5ff83c4105f5e5bc9c3"))
+
+
+    def test_wave297_save_child_b_bytes(self):
+        self.assert_bytes_at_va(0x004FB250, bytes.fromhex("558bec83ec04535657c605f8d46d000b68ff00000068e0ac6d000fbf05e0c76d008bc88d04c08d04818d04808d048003c18a04850cec690025ff00000005931d000050a148736f0050ff15a0087200c745fce0ac6d006a006a646899000000689d0000008b45fc50e8f380f4ff83c4146a006a0b6a0a68a9000000680401000068960000006899000000e801cbf0ff83c41c837d08000f84160000006a166a6968980000006899000000e8a123f5ff83c4105f5e5bc9c3"))
+
+
+    def test_wave296_save_paint_bytes(self):
+        self.assert_bytes_at_va(0x004FA210, bytes.fromhex("558bec81ece80000005356570fbe058050710083f85f0f845502000068ccb571008d8534ffffff50e887f9030083c4086a048d8534ffffff50e8327bf1ff83c408e84ab2f6ff68ff7f00006a02a1fca5580050a100a6580050e812dcfaff83c4106a3468dcb57100e8037bf1ff83c408c7852cffffff2e000000c605f8d46d000a6a0968ab0100008b852cffffff83c00250a100a658008bc88d04c08d04818d04808d048003c18a048530eb690025ff000000c1e0028d048005f0e0690050e8cc96f0ff83c410c605f8d46d00e06a0968a90100008b852cffffff50a100a658008bc88d04c08d04818d04808d048003c18a048530eb690025ff000000c1e0028d048005f0e0690050e88296f0ff83c410a100a6580066a3e0c76d00e82f34f1ffc605f8d46d000b68ff00000068e0ac6d006821230000a148736f0050ff15a0087200c78528ffffffe0ac6d006a046a378b852cffffff508b8528ffffff50e82c96f0ff83c410898530ffffff6a066a378b8530ffffff83c007506810d16600e80b96f0ff83c410c605f8d46d00dc68ff00000068e0ac6d006820270000a148736f0050ff15a0087200c78524ffffffe0ac6d006a006a698b852cffffff508b8524ffffff50e8c595f0ff83c410c605f8d46d00dc68ff00000068e0ac6d006821270000a148736f0050ff15a0087200c78520ffffffe0ac6d006a0068820000008b852cffffff508b8520ffffff50e87c95f0ff83c410c605f8d46d00dc68ff00000068e0ac6d00682d3b0000a148736f0050ff15a0087200c7851cffffffe0ac6d006a0068960000008b852cffffff508b851cffffff50e83395f0ff83c410e86b82f1ffc605805071005fe905000000e8da82f1ff0fbe05ca5f640083c04e506890010000a1f03c71005068e8b57100e8ba8ff0ff83c41068000600006a186a186a196862020000e812f6f0ff83c4146a006a0a6a0a6a31687a0200006a196862020000e806d9f0ff83c41ca1f03c7100506a146a146a1b68650200006a00e8cbecf0ff83c418833dfca55800ff0f8505000000e9b6000000a1f8a558008bc8c1e00903c103c18d04408b0da88b63000fbf4408228945fc8b45fc50e80ea0f1ff83c404a1f03c7100506a406a406a4c68130100006a00e873ecf0ff83c418c605f8d46d00dc68ff00000068e0ac6d00681f270000a148736f0050ff15a0087200c78518ffffffe0ac6d006a006a506a2d8b8518ffffff50e81294f0ff83c410c605f8d46d000b6a006a5068820000008b45fc50e806e2f0ff83c40450e8ed93f0ff83c4106a00e8930b000083c4046a00e8890c000083c4046a00e83f0d000083c4045f5e5bc9c3"))
+
+
+    def test_wave295_save_ui_bytes(self):
+        self.assert_bytes_at_va(0x004F9F40, bytes.fromhex("558bec83ec1853565768c0a14f0068e0a54f006810a24f00e88341f5ff83c40c6a006a076a006a696a0068d1000000683a020000689cb571006a00e8c042f5ff83c4246a006a096a006a656a006803010000683a02000068a0b571006a00e89d42f5ff83c4246a006a0b6a006a616a006835010000683a02000068a4b571006a00e87a42f5ff83c4246a006a116a006a636a006867010000683a02000068a8b571006a00e85742f5ff83c424a10c76710083e80250e81660f5ff83c404a10c76710083e80350e80560f5ff83c404a10c76710083e80450e8f45ff5ff83c4046a006a016a00680d4000006a006899010000683a02000068acb571006a00e8fe41f5ff83c4246a006a056a006a726a00689901000068f401000068b0b571006a00e8db41f5ff83c4246a006a136a006a736a00689901000068ae01000068b4b571006a00e8b841f5ff83c42468ff00000068e0ac6d0068931c0000a148736f0050ff15a0087200c745e8e0ac6d006a006a006a016a646a02689000000068130100008b45e8506a00e87441f5ff83c4240fbf05e0c76d008bc88d04c08d04818d04808d048003c18a04850dec690025ff0000005068b8b571008d45ec50e8c3fa030083c40c6a008d45ec506a036a006a7868ab0000006a646883000000e8df54f7ff83c4206a086a006a006a006a026a6468c000000068bcb571006a00e8ff40f5ff83c4246a106a006a006a006a026a6468ac00000068c0b571006a00e8df40f5ff83c4246a206a006a006a006a026880000000688200000068c4b571006a00e8bc40f5ff83c4246a206a006a006a006a026896000000688200000068c8b571006a00e89940f5ff83c4246a00e81f49f5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave295_save_state_bytes(self):
+        self.assert_bytes_at_va(0x004FA1C0, bytes.fromhex("558bec535657833d78507100200f852c0000006a08e8865ef5ff83c40485c00f851a000000c7051076710008000000ff15045f6900c70578507100000000005f5e5bc9c3"))
+
+
+    def test_wave294_selection_cycle_bytes(self):
+        self.assert_bytes_at_va(0x004F9D10, bytes.fromhex("558bec83ec04535657a198c969008945fcff0d98c96900837dfc000f850a000000c70598c9690002000000a198c9690050e86a00000083c404a3fca55800833dfca55800ff0f850f000000e8501f0000e88bd30200e93e0000000fbf05e0c76d00a300a65800a100a6580050a1fca5580050e89981faff83c408a3f8a55800bff09f58008b35a88b6300b981010000f3a566a5e8580100005f5e5bc9c3"))
+
+
+    def test_wave294_candidate_search_bytes(self):
+        self.assert_bytes_at_va(0x004F9DB0, bytes.fromhex("558bec83ec0c535657c745f400000000c745f401000000e903000000ff45f4837df4040f8d0b0100008b45f40345088945f8837df8020f8e04000000836df8038b45f8500fbf05e0c76d0050e8cf79f4ff83c4088945fc837dfc000f8505000000e9c90000008b45fc488bc8c1e0032bc18d04808d04802bc10fbe808bdb6a0085c00f85a70000000fbf05e0c76d008d04408d04c0c1e0048b4df88d0cc9c1e1040fbf8408fa476b0085c00f8c7e0000000fbf05e0c76d008d04408d04c0c1e0048b4df88d0cc9c1e1048a840808486b0025ff00000085c00f8451000000a100a658008d04400345f88bc8c1e00903c103c18d04408b0da88b6300c684081405000001a100a658008d04400345f88bc8c1e00903c103c18d04408b0da88b630066c744080608008b45f8e90f000000e9e8feffffb8ffffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave294_record_save_bytes(self):
+        self.assert_bytes_at_va(0x004F9F00, bytes.fromhex("558bec535657a1d08e6e000500040000a304c76d006840ce0000a104c76d0050688cb57100e81694f0ff83c40ce80e0000005f5e5bc9c3"))
+
+
+    def test_wave293_dialog_proc_bytes(self):
+        self.assert_bytes_at_va(0x004F94F0, bytes.fromhex("558bec81ecdc0000005356578b450c25ffff0000898528ffffffe9f90200008b450850ff15f0087200898530ffffff8b8530ffffff508b450850ff15d408720033c0e90a030000c7852cffffff00000000e906000000ff852cffffff83bd2cffffff050f8d6b0000008b852cffffff05f1030000508b450850ff1588077200898534ffffffb8010000008a8d2cffffffd3e0850524aa58000f841b0000006a006a0168f10000008b8534ffffff50ff1584077200e9160000006a006a0068f10000008b8534ffffff50ff1584077200e982ffffffc7852cffffff00000000e906000000ff852cffffff83bd2cffffff0a0f8d6b0000008b852cffffff05f6030000508b450850ff1588077200898534ffffffb8010000008a8d2cffffffd3e0850520aa58000f841b0000006a006a0168f10000008b8534ffffff50ff1584077200e9160000006a006a0068f10000008b8534ffffff50ff1584077200e982ffffffb801000000e9e60100008b451025ffff0000898524ffffffe96b010000c7852cffffff00000000e906000000ff852cffffff83bd2cffffff050f8d6c0000008b852cffffff05f1030000508b450850ff1588077200898534ffffff6a006a0068f00000008b8534ffffff50ff158407720085c00f8418000000b8010000008a8d2cffffffd3e0090524aa5800e915000000b8010000008a8d2cffffffd3e0f7d0210524aa5800e981ffffffc7852cffffff00000000e906000000ff852cffffff83bd2cffffff0a0f8d6c0000008b852cffffff05f6030000508b450850ff1588077200898534ffffff6a006a0068f00000008b8534ffffff50ff158407720085c00f8418000000b8010000008a8d2cffffffd3e0090520aa5800e915000000b8010000008a8d2cffffffd3e0f7d0210520aa5800e981ffffff68c80000006a2d8d8538ffffff50e85104040083c40cc645ff008d8538ffffff506aff6881010000a134aa580050ff15840772006a008b450850ff1574087200b801000000e96d000000e92500000081bd24ffffff000400000f8485feffff81bd24ffffff010400000f84c5ffffffe900000000e937000000e93200000083bd28ffffff0f0f84fafcffff81bd28ffffff100100000f8412fdffff81bd28ffffff110100000f8426feffffe90000000033c0e9000000005f5e5bc9c2"))
+
+
+    def test_wave292_crosshair_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F93C0, bytes.fromhex("558bec81ec20010000535657f60520aa5800200f84bc0000008d8518ffffff50a138aa580050ff15d00772008d8528ffffff50a138aa580050ff15ac0872008d85e0feffff508b450850ff1528057200a148aa58002b852cffffff50a144aa58002b8528ffffff506858b571008d8538ffffff50e88b07040083c41068aaaaaa008b450850ff15980572008b8524ffffff8b8de0feffff412bc189851cffffff6a008d8538ffffff50e83207040083c404508d8538ffffff508d8518ffffff506a028b851cffffff506a028b450850ff15240572005f5e5bc9c3"))
+
+
+    def test_wave292_callback_install_bytes(self):
+        self.assert_bytes_at_va(0x004F94A0, bytes.fromhex("558bec83ec045356576afaa12c936e0050ff15980772008945fcc70514aa5800f0944f006a00a114aa580050a138aa5800506a6f8b45fc50ff15780872005f5e5bc9c3"))
+
+
+    def test_wave291_hook_install_bytes(self):
+        self.assert_bytes_at_va(0x004F9020, bytes.fromhex("558bec83ec0c5356576afaa12c936e0050ff15980772008945fcb801000000e945000000c745f4d0904f00837df4000f84250000008b45f4506a07ff15e4077200a33caa58008b45f4a340aa5800c745f801000000e907000000c745f8000000008b45f8e9000000005f5e5bc9c3"))
+
+
+    def test_wave291_hook_uninstall_bytes(self):
+        self.assert_bytes_at_va(0x004F9090, bytes.fromhex("558bec535657833d3caa5800000f840e000000a13caa5800506a07ff15e8077200833d40aa5800000f8400000000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave291_hook_proc_bytes(self):
+        self.assert_bytes_at_va(0x004F90D0, bytes.fromhex("558bec83ec08535657837d08000f8c460000008b45108945fc8b45fc8b00a344aa58008b45fc8b4004a348aa5800a138aa580050ff15f00872008945f88b45f850e8aa02000083c4048b45f850a138aa580050ff15d40872008b4510508b450c508b450850a140aa580050ff15ec077200e9000000005f5e5bc9c2"))
+
+
+    def test_wave290_dialog_destroy_bytes(self):
+        self.assert_bytes_at_va(0x004F8EA0, bytes.fromhex("558bec83ec04535657c745fc00000000833d38aa5800000f843d000000f60530aa5800200f841d0000006a0068b0b4710068c0b47100a138aa580050ff15d8087200e913000000a138aa580050ff157c087200c745fc010000008b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave290_dialog_clear_bytes(self):
+        self.assert_bytes_at_va(0x004F8F10, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc010f8d270000008b45fcc704852caa5800000000008b45fc8b04852caa58008b4dfc89048d28aa5800e9ccffffffc7054caa580000000000c70550aa5800000000005f5e5bc9c3"))
+
+
+    def test_wave290_dialog_class_bytes(self):
+        self.assert_bytes_at_va(0x004F8F80, bytes.fromhex("558bec83ec28535657837d08000f85110000006afaa12c936e0050ff159807720089450868007f00006a00ff15dc0872008945f06af2a12c936e0050ff15e00772008945ecc745f86d000000c745fc98b37100c745f4060000008b45088945e8c745d803100000c745dc50914f00c745e400000000c745e0000000008d45d850ff15e408720025ffff0000e9000000005f5e5bc9c3"))
+
+
+    def test_wave289_window0_dc_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F8B70, bytes.fromhex("558bec83ec0c5356578b450c8945f8a1ccab58008945f48b45f450ff15f00872008945fc6a00a1f43c7100508b45fc50e89bfbf0ff83c40c8b45f8508b450850a120fa6d00508b4514508b4510508b450c508b4508508b45fc50e8830f04008b45fc508b45f450ff15d40872005f5e5bc9c3"))
+
+
+    def test_wave289_counter_decrement_bytes(self):
+        self.assert_bytes_at_va(0x004F8BF0, bytes.fromhex("558bec535657ff0d28b371000f890c000000c60520b3710000e907000000c60520b37100015f5e5bc9c3"))
+
+
+    def test_wave289_counter_increment_bytes(self):
+        self.assert_bytes_at_va(0x004F8C20, bytes.fromhex("558bec535657ff0528b371000f880c000000c60520b3710001e907000000c60520b37100005f5e5bc9c3"))
+
+
+    def test_wave289_counter_reset_inactive_bytes(self):
+        self.assert_bytes_at_va(0x004F8C50, bytes.fromhex("558bec535657c60520b3710000c70528b37100f6ffffff5f5e5bc9c3"))
+
+
+    def test_wave289_counter_reset_active_bytes(self):
+        self.assert_bytes_at_va(0x004F8C70, bytes.fromhex("558bec535657c60520b3710001c70528b37100000000005f5e5bc9c3"))
+
+
+    def test_wave289_flag_set_a_bytes(self):
+        self.assert_bytes_at_va(0x004F8C90, bytes.fromhex("558bec535657c70508767100010000005f5e5bc9c3"))
+
+
+    def test_wave289_flag_set_b_bytes(self):
+        self.assert_bytes_at_va(0x004F8CB0, bytes.fromhex("558bec535657c70508767100010000005f5e5bc9c3"))
+
+
+    def test_wave288_context_pop_reset_bytes(self):
+        self.assert_bytes_at_va(0x004F8950, bytes.fromhex("558bec535657e8150000006a00e86efdffff83c4045f5e5bc9c3"))
+
+
+    def test_wave288_depth_decrement_bytes(self):
+        self.assert_bytes_at_va(0x004F8970, bytes.fromhex("558bec53565733c0a044b3710085c00f8406000000fe0d44b371005f5e5bc9c3"))
+
+
+    def test_wave288_window_base_init_bytes(self):
+        self.assert_bytes_at_va(0x004F8990, bytes.fromhex("558bec535657c705c0ab5800ffffffffc705c4ab580000000000c705d4ab580000000000c705d0ab580000000000a12c936e00506a00e8b5f3ffff83c4085f5e5bc9c3"))
+
+
+    def test_wave288_history_lookup_bytes(self):
+        self.assert_bytes_at_va(0x004F89E0, bytes.fromhex("558bec83ec08535657a104025b008945fcc745fc00000000e903000000ff45fca104025b003945fc0f8d230000008b45fcc1e0028b4d08398c8030ab58000f85080000008b45fce97f000000e9ccffffffb8ffffffffe970000000a1fc015b00390504025b000f84550000008b45fc8945f8ff4dfc837df8000f8507000000c745fc060000008b45fcc1e0028b4d08398c8030ab58000f85080000008b45fce927000000a1fc015b003945fc0f850a000000b8ffffffffe90f000000e99affffffb8ffffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave288_history_insert_bytes(self):
+        self.assert_bytes_at_va(0x004F8AB0, bytes.fromhex("558bec83ec08535657a104025b008945fcc745f800000000e903000000ff45f88b45f8390504025b000f8e260000008b45f8c1e0028b4d08398c8030ab58000f850b0000008b45f88945fce905000000e9c8ffffff8b45088b4dfcc1e10289848930ab58006a108b450c508b45fcc1e0028d04800530ab580083c00450e8b010040083c40c8b45fc390504025b000f851d000000ff0504025b00833d04025b00070f850a000000c70504025b00000000008b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave287_push_validation_bytes(self):
+        self.assert_bytes_at_va(0x004F86D0, bytes.fromhex("558bec53565733c0a044b3710083f80a0f840a000000837d08ff0f852200000033c0a044b3710083f80a0f85080000006a10ff159c087200b8ffffffffe90e010000a1403d710033c98a0d44b3710089048dd0015b00a180736f0033c98a0d44b3710089048d40015b00a1f4d46d0033c98a0d44b3710089048d70015b00a1f0756b0033c98a0d44b3710089048da0015b00a13cb3710033c98a0d44b3710089048de0aa58008b4508a33cb371008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab5800a3403d71008b45088bc8c1e0038d04408d04818d04c003c18d04808b848006015900a380736f008b45088bc8c1e0038d04408d04818d04c003c18d04808b848002015900a3f4d46d008b45088bc8c1e0038d04408d04818d04c003c18d04808b84800a015900a3f0756b008b450850e8e1f9ffff83c404fe0544b371008b4508e9000000005f5e5bc9c3"))
+
+
+    def test_wave287_pop_validation_bytes(self):
+        self.assert_bytes_at_va(0x004F8830, bytes.fromhex("558bec83ec0453565733c0a044b3710085c00f84ea000000fe0d44b3710033c0a044b37100833c85a0015b00000f85120000006a00ff159c087200a13cb37100e9cf00000033c0a044b371008b0485e0aa58008945fc8b45fc8bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15d807720085c00f850a000000837dfc000f85670000008b45fca33cb3710033c0a044b371008b0485d0015b00a3403d710033c0a044b371008b048540015b00a380736f0033c0a044b371008b048570015b00a3f4d46d0033c0a044b371008b0485a0015b00a3f0756b00a13cb3710050e8d5f8ffff83c404e90a0000006a00e8b6c7ffff83c404e9080000006a30ff159c087200a13cb37100e9000000005f5e5bc9c3"))
+
+
+    def test_wave286_dc_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F8570, bytes.fromhex("558bec83ec18535657833d3cb37100000f8c86000000a13cb371008bc8c1e0038d04408d04818d04c003c18d04808b8480ccab58008945e88d45ec508b45e850ff15d00772008b45e850ff15f00872008945fc6a00a1f43c7100508b45fc50e86c01f1ff83c40c8b45f0508b45ec50a180736f00508b45f8508b45f4508b45f0508b45ec508b45fc50e8541504008b45fc508b45e850ff15d40872005f5e5bc9c3"))
+
+
+    def test_wave286_noop_callback_bytes(self):
+        self.assert_bytes_at_va(0x004F8620, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+
+    def test_wave286_dc_rect_bytes(self):
+        self.assert_bytes_at_va(0x004F8630, bytes.fromhex("558bec83ec0c5356578b450c8945f8833d3cb37100000f8c78000000a13cb371008bc8c1e0038d04408d04818d04c003c18d04808b8480ccab58008945f48b45f450ff15f00872008945fc6a00a1f43c7100508b45fc50e8b400f1ff83c40c8b45f8508b450850a180736f00508b4514508b4510508b450c508b4508508b45fc50e89c1404008b45fc508b45f450ff15d40872005f5e5bc9c3"))
+
+
+    def test_wave285_window_finalize_bytes(self):
+        self.assert_bytes_at_va(0x004F81F0, bytes.fromhex("558bec5356578b4508a33cb371008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab5800a3403d71008b45088bc8c1e0038d04408d04818d04c003c18d04808b848002015900a3f4d46d008b45088bc8c1e0038d04408d04818d04c003c18d04808b848006015900a380736f008b45088bc8c1e0038d04408d04818d04c003c18d04808b84800a015900a3f0756b008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480d8ab5800a3fc0969008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480dcab5800a31c746b008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480e0ab5800a3005f69008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480e4ab5800a3045f69008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480e8ab5800a3085f69008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ecab5800a3f0e66b008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480f0ab5800a3f4e66b008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480f4ab5800a3f8e66b008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480f8ab5800a30c7671008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480fcab5800a3145f69008b45088bc8c1e0038d04408d04818d04c003c18d04808b848004ac5800a3000a69008b45088bc8c1e0038d04408d04818d04c003c18d04808b848008ac5800a3c07369008b45088bc8c1e0038d04408d04818d04c003c18d04808b84800cac5800a3105f69008b45088bc8c1e0038d04408d04818d04c003c18d04808b848010ac5800a3185f69008b45088bc8c1e0038d04408d04818d04c003c18d04808b848014ac5800a3080a69008b45088bc8c1e0038d04408d04818d04c003c18d04808b848018ac5800a3f05e690068802f00008b45088bc8c1e0038d04408d04818d04c003c18d04808d048005c0ab580083c05c5068702f6900e80b17040083c40c6a328b45088bc8c1e0038d04408d04818d04c003c18d04808d048005c0ab580005dc2f00005068302f6900e8d816040083c40c681c2500008b45088bc8c1e0038d04408d04818d04c003c18d04808d048005c0ab5800050e3000005068100a6900e8a216040083c40c8b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ea005900a36c2f69005f5e5bc9c3"))
+
+
+    def test_wave284_window_activate_bytes(self):
+        self.assert_bytes_at_va(0x004F7D80, bytes.fromhex("558bec535657837d08000f858d000000a12c936e008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489ccab5800a110aa58008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848902015900a1ec756b008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c898984890a015900a120fa6d008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848906015900e9860000008b450c8b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489ccab5800a180736f008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848906015900a1f4d46d008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848902015900a1f0756b008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c898984890a0159008b45088bc8c1e0038d04408d04818d04c003c18d0480c78480c8ab580001000000a1fc0969008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489d8ab5800a11c746b008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489dcab5800a1005f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489e0ab5800a1045f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489e4ab5800a1085f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489e8ab5800a1f0e66b008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489ecab5800a1f4e66b008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489f0ab5800a1f8e66b008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489f4ab5800a10c7671008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489f8ab5800a1145f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489fcab5800a1107671008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848900ac5800a1000a69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848904ac5800a1c07369008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848908ac5800a1105f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c898984890cac5800a1185f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848910ac5800a1080a69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848914ac5800a1f05e69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c8989848918ac58000fbe05f08e6e008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489fe00590068802f000068702f69008b45088bc8c1e0038d04408d04818d04c003c18d04808d048005c0ab580083c05c50e8871a040083c40c6a3268302f69008b45088bc8c1e0038d04408d04818d04c003c18d04808d048005c0ab580005dc2f000050e8541a040083c40c681c25000068100a69008b45088bc8c1e0038d04408d04818d04c003c18d04808d048005c0ab5800050e30000050e81e1a040083c40ca16c2f69008b4d088bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489ea0059005f5e5bc9c3"))
+
+
+    def test_wave283_window_create_bytes(self):
+        self.assert_bytes_at_va(0x004F78A0, bytes.fromhex("558bec81ec44040000535657c785c0fbffff00000000c745f401000000a13cb371008945fce906000000ff85c0fbffff83bdc0fbffff070f8d430000008b85c0fbffff8bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f85170000008b85c0fbffffa33cb37100c745f400000000e905000000e9aaffffff837df4000f840700000033c0e941040000a13cb371008945ecc785c0fbffff00000000e906000000ff85c0fbffff83bdc0fbffff070f8d760000008b85c0fbffff8bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f844a0000008b85c0fbffff8bc8c1e0038d04408d04818d04c003c18d04808b4d08398c80c0ab58000f85210000008b85c0fbffffa33cb371008b85c0fbffff50e81ed7ffff83c40433c0e9a6030000e977ffffff833d3cb37100000f850700000033c0e98d030000e8d665f5ff8945f0a104767100508b45f050ff15900572008945f88b45f8508b45f050ff15900572006a00a1f43c7100508b45f050e8210df1ff83c40cc705403d7100000000008b45f0a380736f008d85c4fbffff508b45f850e802210400a3f4d46d00f64514040f84160000006a008b4520508b451c508b451850e8ba66f5ff83c4106a00a13cb3710050e80a03000083c408837d10000f8507000000c7451018b37100f64514040f84330000006820864f006870854f008b4510508b4514508b450c508b450850a13cb3710050e817d1ffff83c41c8985bcfbffffe936000000f64514020f842c0000008b451c508b4518508b4510508b4514508b450c508b450850a13cb3710050e8dcd0ffff83c41c8985bcfbffff8b45088b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489c0ab58008b45f08b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489060159008b85bcfbffff8b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489ccab5800a1f4d46d008b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489020159008b45148b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489d4ab58008b45fc8b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c89898489d0ab5800f64514040f8428000000a13cb371008bc8c1e0038d04408d04818d04c003c18d0480c78480f8ab580001000000e923000000a13cb371008bc8c1e0038d04408d04818d04c003c18d0480c78480f8ab58000000000068807b04006a00ff15000672008b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c898984890e015900a13cb371008bc8c1e0038d04408d04818d04c003c18d04808b84800e01590050ff15fc0572008b0d3cb371008bd1c1e1038d0c498d0c8a8d0cc903ca8d0c898984890a015900e81f97f0ff83bdbcfbffff000f84a2000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc8006015900000f847c000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc8002015900000f8456000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc800a015900000f8430000000a13cb3710050e8c504000083c404f64515010f840c000000c60520b3710000e907000000c60520b3710001e918000000a13cb3710050e8f5d4ffff83c404c7053cb3710000000000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave282_type6_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F7710, bytes.fromhex("558bec83ec105356576a06e8a0e1ffff83c4048945fc837dfcff0f8465010000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f843f010000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f841901000068e2000000683a0100006a006a00e8c160faff83c410e8b99cfaff6a0b688a00000068080100006a226a1ae8c403f3ff83c41433c0a037dc660083f8010f842000000033c0a037dc660083f8030f841000000033c0a037dc660083f8040f859200000068ff00000068e0ac6d0033c0a037dc6600056102000050a148736f0050ff15a0087200c745f4e0ac6d006a0a8b45f450e82c05f1ff83c4088945f8c605f8d46d000a68ff00000068e0ac6d0033c0a037dc6600056102000050a148736f0050ff15a0087200c745f0e0ac6d006a0a6a5ab99d0000008b45f8992bc2c1f8012bc8518b45f050e837c1f0ff83c410e924000000e86a60faff33c0a037dc660083f8020f850a000000e85564faffe905000000e8fb83faff5f5e5bc9c3"))
+
+
+    def test_wave281_type3_fixed_rect_bytes(self):
+        self.assert_bytes_at_va(0x004F7450, bytes.fromhex("558bec5356576a0068e6000000683a0100006a006a006a03e853e4ffff83c40450e83aecffff83c4185f5e5bc9c3"))
+
+
+    def test_wave281_type5_create_bytes(self):
+        self.assert_bytes_at_va(0x004F7480, bytes.fromhex("558bec83ec14535657c745f000000080c745f400000080c745f83a010000c745fce200000068ff00000068e0ac6d0068f1250000a148736f0050ff15a0087200c745ece0ac6d006a0068507540006840754f006a248b45ec508d45f0506a05e8bc03000083c41c85c00f8442000000a1e6b25700506a036a0c6a006a00e85eb4030083c4146a1468cc01000068800200006a006a006878b37100e8c1a8f1ff83c418e8b9b1f1ff6a00e8a275f5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave281_type5_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F7540, bytes.fromhex("558bec83ec0c53565768e2000000683a0100006a006a00e8f462faff83c410e8ec9efaff33c0a037dc660083f8010f842000000033c0a037dc660083f8030f841000000033c0a037dc660083f8040f859200000068ff00000068e0ac6d0033c0a037dc6600056102000050a148736f0050ff15a0087200c745f8e0ac6d006a0a8b45f850e87707f1ff83c4088945fcc605f8d46d000a68ff00000068e0ac6d0033c0a037dc6600056102000050a148736f0050ff15a0087200c745f4e0ac6d006a0a6a5ab99d0000008b45fc992bc2c1f8012bc8518b45f450e882c3f0ff83c410e924000000e8b562faff33c0a037dc660083f8020f850a000000e86064faffe905000000e80668faff5f5e5bc9c3"))
+
+
+    def test_wave281_type6_create_bytes(self):
+        self.assert_bytes_at_va(0x004F7650, bytes.fromhex("558bec83ec14535657c745f000000080c745f400000080c745f83a010000c745fce200000068ff00000068e0ac6d0068f2250000a148736f0050ff15a0087200c745ece0ac6d006a0068507540006810774f006a248b45ec508d45f0506a06e8ec01000083c41c85c00f8442000000a1e6b25700506a026a0c6a006a00e88eb2030083c4146a1468cc01000068800200006a006a006888b37100e8f1a6f1ff83c418e8e9aff1ff6a00e8d273f5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave280_panel7_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F6AC0, bytes.fromhex("558bec83ec085356576a07e8f0edffff83c4048945fcc745f801000000837dfcff0f84ba0000008b45fc50e8e01b000083c40483f8ff0f8507000000c745f800000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f8469000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f8443000000e8fca8faff6a0a688a00000068080100006a226a1ae80710f3ff83c414c705f8015b0000000000e8650100006a0068e00000000fbf05005d640050e8e104000083c40c837df8000f8405000000e88f1c00005f5e5bc9c3"))
+
+
+    def test_wave280_panel7_input_bytes(self):
+        self.assert_bytes_at_va(0x004F6BB0, bytes.fromhex("558bec83ec0c5356576a07e800edffff83c4048945f8c745fc04000000837df8ff0f84830000008b45f850e8f01a000083c404a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f844c000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f84260000006a018b450c508b450850e83204000083c40c837d0c000f850a000000e800a8faffe87bf3ffffe8d61b0000833deeb25700000f8467000000833deeb25700020f855a000000833de6b25700000f854d0000000fbf050ad4660085c00f851000000033c0a037dc660083f8050f852e0000008b45fc8945f4ff4dfc837df4000f851b000000c745fc040000006a006a006a6a8b4508506a00e895bc030083c4145f5e5bc9c3"))
+
+
+    def test_wave279_panel_create_pair_bytes(self):
+        self.assert_bytes_at_va(0x004F6880, bytes.fromhex("558bec83ec28535657c745e000000080c745e400000080c745e83a010000c745ece2000000c745f000000080c745f400000080c745f83a010000c745fce200000068ff00000068e0ac6d0068ef250000a148736f0050ff15a0087200c745dce0ac6d006a00685075400068f0694f006a248b45dc508d45e0506a03e8a00f000083c41c85c00f8447000000a1e6b25700506a016a0c6a006a00e842c0030083c4146a1468cc01000068800200006a006a006858b37100e8a5b4f1ff83c418e83daffaffe898bdf1ff6a00e88181f5ff83c40468ff00000068e0ac6d0068f0250000a148736f0050ff15a0087200c745d8e0ac6d006a00685075400068c06a4f006a248b45d8508d45f0506a07e80f0f000083c41c85c00f844c000000a1e6b25700506a056a0c6a006a00e8b1bf030083c4146a1468cc01000068800200006a006a006868b37100e814b4f1ff83c418e87caafaffe807030000e802bdf1ff6a00e8eb80f5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave279_panel3_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F69F0, bytes.fromhex("558bec83ec085356576a03e8c0eeffff83c4048945fcc745f801000000837dfcff0f84a40000008b45fc50e8b01c000083c40483f8ff0f8507000000c745f800000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f8453000000a13cb371008bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f842d000000e8cca9faff6a0a688a00000068080100006a226a1ae8d710f3ff83c4140fbf05005d640050e8a7a1faff83c404837df8000f8405000000e8751d00005f5e5bc9c3"))
+
+
+    def test_wave278_record_layout_bytes(self):
+        self.assert_bytes_at_va(0x004F6650, bytes.fromhex("558bec83ec2c535657c745d8010000006a01e859f2ffff83c4048945fc837dfc000f8ef50100008b45fc8bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f84d10100008d45dc508b45fc8bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15d007720033c02b45dcf7d82945e433c02b45e0f7d82945e80fbf05005d64008945d433c066a1e05f640085c00f85230000000fbf05e25f640050e82288020083c40483f8010f850a0000000fbf05e25f64008945d48b45d48bc8c1e00903c103c18d04408b0da88b63000fbf0c088b45e49983e20303c2c1f8022bc8894df08b45d48bc8c1e00903c103c18d04408b0da88b63000fbf4c08028b45e89983e20303c2c1f8022bc8894dec837df0000f8d07000000c745f000000000837dec000f8d07000000c745ec000000008b45e4992bc2c1f8018945f88b45e8992bc2c1f8018945f48b45f80345f03d800200000f8c0b000000b8800200002b45f88945f08b45f40345ec3d900100000f8c0b000000b8900100002b45f48945eca1020159008a0025ff00000085c00f85330000006a00e8da1e000083c40483f8ff0f8507000000c745d8000000006a00e8c082f5ff83c404837dd8000f8405000000e80e200000a106015900a380736f006a068b45f4508b45f8508b45ec508b45f0508b45fc50e869f8ffff83c4188b45fc8bc8c1e0038d04408d04818d04c003c18d04808b848006015900a380736f005f5e5bc9c3"))
+
+
+    def test_wave277_record_text_update_bytes(self):
+        self.assert_bytes_at_va(0x004F6460, bytes.fromhex("558bec81eccc0000005356578d8538ffffff50e8f8feffff83c4046a01e83ef4ffff83c404898534ffffff83bd34ffffffff0f842e0000008d8538ffffff508b8534ffffff8bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff156c0872005f5e5bc9c3"))
+
+
+    def test_wave277_record_navigate_bytes(self):
+        self.assert_bytes_at_va(0x004F64D0, bytes.fromhex("558bec83ec10535657a1785071008945f0e93f01000033c066a1e05f640085c00f840c00000066a1005d640066a3e25f640066c705e05f640000000fbf05e25f64008945f88b45f88945fcff45f8837df8270f8c07000000c745f8000000008b45f88bc8c1e00903c103c18d04408b0da88b63008a84081405000025ff00000033c98a0d37dc66003bc10f8505000000e90c0000008b45f83945fc0f85aaffffffe8eafeffffe8d5000000e9be00000033c066a1e05f640085c00f840c00000066a1005d640066a3e25f640066c705e05f640000000fbf05e25f64008945f88b45f88945fc8b45f88945f4ff4df8837df4000f8f07000000c745f8260000008b45f88bc8c1e00903c103c18d04408b0da88b63008a84081405000025ff00000033c98a0d37dc66003bc10f8505000000e90c0000008b45f83945fc0f85a4ffffffe84afeffffe835000000e91e000000e919000000837df0250f84b7feffff837df0270f8447ffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave276_mode_record_init_bytes(self):
+        self.assert_bytes_at_va(0x004F6310, bytes.fromhex("558bec81ecc80000005356578d8538ffffff50e84800000083c404a1e6b25700506a046a0c6a006a00e822c6030083c414685075400068507540006850664f006a038d8538ffffff506a006a01e83e15000083c41c5f5e5bc9c3"))
+
+
+    def test_wave276_record_text_init_bytes(self):
+        self.assert_bytes_at_va(0x004F6370, bytes.fromhex("558bec83ec0c5356570fbf05005d64008945fc837dfcff0f853700000068ff00000068e0ac6d006821250000a148736f0050ff15a0087200c745f8e0ac6d008b45f8508b450850e8d237040083c408e98e00000033c066a1e05f640085c00f85230000000fbf05e25f640050e83f8b020083c40483f8010f850a0000000fbf05e25f64008945fc68ff00000068e0ac6d006821250000a148736f0050ff15a0087200c745f4e0ac6d008b45fc8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e87723f1ff83c404508b45f4506850b371008b450850e87537040083c4105f5e5bc9c3"))
+
+
+    def test_wave275_window_refresh_object_bytes(self):
+        self.assert_bytes_at_va(0x004F5DC0, bytes.fromhex("558bec83ec085356578b450850e85e00000083c4048945fcc745f801000000837dfcff0f84350000008b45fc50e8de28000083c40483f8ff0f8507000000c745f800000000e8b6000000837df8000f8405000000e8172a0000e9000000005f5e5bc9c3"))
+
+
+    def test_wave275_window_find_object_bytes(self):
+        self.assert_bytes_at_va(0x004F5E30, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc070f8d570000008b45fc8bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f842e0000008b45fc8bc8c1e0038d04408d04818d04c003c18d04808b4d08398c80ccab58000f85080000008b45fce90f000000e99cffffffb8ffffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave275_window_invalidate_current_bytes(self):
+        self.assert_bytes_at_va(0x004F5EC0, bytes.fromhex("558bec83ec105356578d45f050a1403d710050ff15d0077200a13cb371008bc8c1e0038d04408d04818d04c003c18d0480f68480d4ab5800040f840f0000006a00e8ca8bf5ff83c404e9b4000000a13cb371008bc8c1e0038d04408d04818d04c003c18d0480f68480d4ab5800010f846c000000a13cb37100833c8510ab5800000f840c000000a13cb37100ff148510ab5800a13cb371008bc8c1e0038d04408d04818d04c003c18d0480f68480d4ab5800080f84220000006a008b45fc2b45f4508b45f82b45f0506a006a00a13cb3710050e81801000083c418e9220000006a008b45fc2b45f4508b45f82b45f0506a006a00a13cb3710050e8f100000083c4185f5e5bc9c3"))
+
+
+    def test_wave275_window_invalidate_rect_bytes(self):
+        self.assert_bytes_at_va(0x004F5FD0, bytes.fromhex("558bec83ec105356578d45f050a1403d710050ff15d00772006a008b45fc2b45f4508b45f82b45f0508b45f4508b45f050a13cb3710050e8a400000083c4185f5e5bc9c3"))
+
+
+    def test_wave275_window_move_object_bytes(self):
+        self.assert_bytes_at_va(0x004F6020, bytes.fromhex("558bec83ec185356578b450850e8fefdffff83c4048945fcc745e801000000837dfcff0f845d0000008d45ec50a1403d710050ff15d00772006a00e87026000083c40483f8ff0f8507000000c745e8000000006a028b45f82b45f0508b45f42b45ec508b45f0508b45ec508b45fc50e81c00000083c418837de8000f8405000000e88a2700005f5e5bc9c3"))
+
+
+    def test_wave274_slot_active_query_bytes(self):
+        self.assert_bytes_at_va(0x004F5810, bytes.fromhex("558bec535657837d08000f8c61000000837d08070f8d570000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f84330000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f840f000000b801000000e90c000000e90700000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave274_slot_type_active_bytes(self):
+        self.assert_bytes_at_va(0x004F5890, bytes.fromhex("558bec5356578b450850e82100000083c40450e868ffffff83c404e9000000005f5e5bc9c3"))
+
+
+    def test_wave274_slot_find_type_bytes(self):
+        self.assert_bytes_at_va(0x004F58C0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc070f8d570000008b45fc8bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f842e0000008b45fc8bc8c1e0038d04408d04818d04c003c18d04808b4d08398c80c0ab58000f85080000008b45fce90f000000e99cffffffb8ffffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave273_slot_hide_bytes(self):
+        self.assert_bytes_at_va(0x004F56E0, bytes.fromhex("558bec535657837d08000f8c6e0000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f844a0000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f84260000006a008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15f40872005f5e5bc9c3"))
+
+
+    def test_wave273_slot_refresh_bytes(self):
+        self.assert_bytes_at_va(0x004F5770, bytes.fromhex("558bec83ec04535657c745fc01000000837d08000f8c780000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f84540000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f84300000008b450850e8f52e000083c40483f8ff0f8507000000c745fc00000000e8cd060000837dfc000f8405000000e82e3000005f5e5bc9c3"))
+
+
+    def test_wave272_slot_one_a_bytes(self):
+        self.assert_bytes_at_va(0x004F54E0, bytes.fromhex("558bec5356578b450850e88102000083c4045f5e5bc9c3"))
+
+
+    def test_wave272_slot_all_a_bytes(self):
+        self.assert_bytes_at_va(0x004F5500, bytes.fromhex("558bec83ec04535657c745fc01000000e903000000ff45fc837dfc070f8d110000008b45fc50e84502000083c404e9e2ffffff5f5e5bc9c3"))
+
+
+    def test_wave272_slot_all_b_bytes(self):
+        self.assert_bytes_at_va(0x004F5540, bytes.fromhex("558bec83ec04535657c745fc01000000a13cb37100a324b37100e903000000ff45fc837dfc070f8d110000008b45fc50e86b01000083c404e9e2ffffffa12c936e003905403d71000f8510000000a12c936e00506a00e8e527000083c4085f5e5bc9c3"))
+
+
+    def test_wave272_slot_all_c_bytes(self):
+        self.assert_bytes_at_va(0x004F55B0, bytes.fromhex("558bec83ec04535657c745fc0100000033c0a020b3710085c00f8423000000e903000000ff45fc837dfc070f8d110000008b45fc50e82600000083c404e9e2ffffffa124b3710050e8e3faffff83c4045f5e5bc9c3"))
+
+
+    def test_wave272_slot_show_bytes(self):
+        self.assert_bytes_at_va(0x004F5610, bytes.fromhex("558bec535657837d08000f8cb20000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f848e0000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f846a0000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c0ab5800010f85200000000fbe05f08e6e0083f80b0f8536000000813d005f6900501248000f85260000006a058b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15f40872005f5e5bc9c3"))
+
+
+    def test_wave271_window_release_bytes(self):
+        self.assert_bytes_at_va(0x004F5250, bytes.fromhex("558bec83ec04535657837d08000f846d0200008b45088bc8c1e0038d04408d04818d04c003c18d04808b84800601590050e80a8ef5ff83c4048b45088bc8c1e0038d04408d04818d04c003c18d04808b84800e01590050ff15040672008b45088bc8c1e0038d04408d04818d04c003c18d0480c784800e015900000000008b45088bc8c1e0038d04408d04818d04c003c18d0480c784800a015900000000008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff157c0872008b45088bc8c1e0038d04408d04818d04c003c18d0480c78480c8ab5800000000008b45088bc8c1e0038d04408d04818d04c003c18d0480c78480ccab5800000000008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480c0ab58008945fce9b20000006a07e83f05000083c40450e856feffff83c4046a006a016a0e6a006a00e8c4d5030083c414e9bb000000c70564d2660000000000e82dbdf8ff6a006a046a0e6a006a00e89ed5030083c414e9950000006a006a026a0e6a006a00e887d5030083c414e97e0000006a006a036a0e6a006a00e870d5030083c414e9670000006a03e8c104000083c40450e8d8fdffff83c4046a006a056a0e6a006a00e846d5030083c414e93d000000e938000000e933000000ff4dfc837dfc060f87260000008b45fcff248543544f00a4534f0022544f007a534f0022544f00e1534f00ca534f00f8534f006a00e87afcffff83c404813d005f6900501248000f85570000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c0ab5800010f8c330000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c0ab5800060f8f0f0000006a0168ff000000e823cff8ff83c4085f5e5bc9c3"))
+
+
+    def test_wave270_window_destroy_deep_bytes(self):
+        self.assert_bytes_at_va(0x004F50E0, bytes.fromhex("558bec5356578b45088bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f84c80000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f84a4000000833d00507100000f8443000000833d10576e00000f8436000000a1d4736900506afca10050710050ff15900772006a006860f000006812010000a10050710050ff1584077200c70500507100000000008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15a40872008b45088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15cc0772008b450850e82130000083c4045f5e5bc9c3"))
+
+
+    def test_wave270_window_destroy_gate_bytes(self):
+        self.assert_bytes_at_va(0x004F51E0, bytes.fromhex("558bec535657837d08000f8c540000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80ccab5800000f84300000008b45088bc8c1e0038d04408d04818d04c003c18d048083bc80c8ab5800000f840c0000008b450850e80f00000083c4045f5e5bc9c3"))
+
+
+    def test_wave269_window_small_init_bytes(self):
+        self.assert_bytes_at_va(0x004F4A50, bytes.fromhex("558bec83ec2853565768007f00006a00ff15dc0872008945f06848b37100a1fce66b0050ff15e00872008945ecc745f800000000c745fc30b37100c745f406000000a1fce66b008945e8c745d803100000c745dc50594f00c745e400000000c745e0000000008d45d850ff15e4087200c705fc015b0000000000c70504025b00000000005f5e5bc9c3"))
+
+
+    def test_wave269_window_small_close_bytes(self):
+        self.assert_bytes_at_va(0x004F4AE0, bytes.fromhex("558bec535657e845000000a1fce66b00506830b37100ff15c80772005f5e5bc9c3"))
+
+
+    def test_wave269_window_small_one_bytes(self):
+        self.assert_bytes_at_va(0x004F4B10, bytes.fromhex("558bec5356578b450850e8c106000083c4045f5e5bc9c3"))
+
+
+    def test_wave269_window_small_all_bytes(self):
+        self.assert_bytes_at_va(0x004F4B30, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc070f8d110000008b45fc50e88506000083c404e9e2ffffff5f5e5bc9c3"))
+
+
+    def test_wave269_window_small_scan_bytes(self):
+        self.assert_bytes_at_va(0x004F4B70, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc070f8d370000008b45fc8bc8c1e0038d04408d04818d04c003c18d04808b4d08398c80c0ab58000f850c0000008b45fc50e81f06000083c404e9bcffffff5f5e5bc9c3"))
+
+
+    def test_wave268_table_input_bytes(self):
+        self.assert_bytes_at_va(0x004F36F0, bytes.fromhex("558bec83ec0c535657a1905071008945f8e9990100006a00e81337f1ff83c404e9b2010000a120025b008945f4e92d000000e8a9010000e94a000000e80f060000e940000000e8550a0000e936000000e8bb0e0000e92c000000e927000000ff4df4837df4030f871a0000008b45f4ff248566374f0022374f002c374f0036374f0040374f00e94c010000b800d56d0005c800000050e88164040083c4048945fc837dfc640f8d330000008b45fc405068f8b27100b800d56d0005c800000050e80f64040083c40c6a006a04e86f30f1ff83c4086a01e895feffff83c404e9f4000000b800d56d0005c800000050e82964040083c4048945fc837dfc010f8e330000008b45fc485068fcb27100b800d56d0005c800000050e8b763040083c40c6a006a04e81730f1ff83c4086a01e83dfeffff83c404e99c000000b800d56d0005c800000050e8d163040083c4048945fc8b45fc83f8640f8c05000000b86400000083f8010f8f05000000b8010000008945fc8b45fc506800b37100b800d56d0005c800000050e84863040083c40c6a006a04e8a82ff1ff83c4086a01e8cefdffff83c404e92d000000e928000000837df8040f871e0000008b45f8ff2485b3384f0006374f0015374f007b374f00d3374f002b384f005f5e5bc9c3"))
+
+
+    def test_wave267_detail_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004F3660, bytes.fromhex("558bec83ec04535657a120025b008945fce9490000008b450850e821d6ffff83c404e95f0000008b450850e890e3ffff83c404e94e0000008b450850e87fe7ffff83c404e93d0000008b450850e87ef5ffff83c404e92c000000e927000000ff4dfc837dfc030f871a0000008b45fcff2485d6364f0076364f0087364f0098364f00a9364f005f5e5bc9c3"))
+
+
+    def test_wave266_table_paint_bytes(self):
+        self.assert_bytes_at_va(0x004F3110, bytes.fromhex("558bec81ecd4000000535657c78550ffffff00000000c745f432000000c745fc00000000c745f8280000006a036a59682501000068a600000068d4000000e8cd7df5ff83c414c605f8d46d00dca120025b00898530ffffffe9e901000068ff00000068e0ac6d0068ec220000a148736f0050ff15a0087200c7854cffffffe0ac6d00a198c96900c1e0028d04c00510ec6b00508b854cffffff508d855cffffff50e80e6a040083c40c8b8550ffffff8bc88d04c08d04818d04808d048003c18a04853ceb690025ff000000898554ffffffe9a001000068ff00000068e0ac6d0068ec220000a148736f0050ff15a0087200c78548ffffffe0ac6d00a198c96900c1e0028d04c005108b6e00508b8548ffffff508d855cffffff50e89569040083c40c8b8550ffffff8bc88d04c08d04818d04808d048003c18a048548eb690025ff000000898554ffffffe92701000068ff00000068e0ac6d0068ec220000a148736f0050ff15a0087200c78544ffffffe0ac6d00a198c96900c1e0028d04c00550e76b00508b8544ffffff508d855cffffff50e81c69040083c40c8b8550ffffff8bc88d04c08d04818d04808d048003c18a048544eb690025ff000000898554ffffffe9ae00000068ff00000068e0ac6d0068ec220000a148736f0050ff15a0087200c78540ffffffe0ac6d00a198c96900c1e0028d04c00530fa6d00508b8540ffffff508d855cffffff50e8a368040083c40c8b8550ffffff8bc88d04c08d04818d04808d048003c18a048550eb690025ff000000898554ffffffe935000000e930000000ff8d30ffffff83bd30ffffff030f871d0000008b8530ffffffff248576334f006d314f00e6314f005f324f00d8324f0068dc0000006a006a1e6a0f8d855cffffff50e8433af1ff83c414c605f8d46d000bc78558ffffff00000000e906000000ff8550ffffff83bd50ffffff0d0f8dab0100008b8550ffffff8bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f847b010000837dfc030f850b000000c745fc000000008345f414a120025b0089852cffffffe9b90000008b8550ffffff8bc88d04c08d04818d04808d048003c18a04853ceb690025ff000000898554ffffffe9bc0000008b8550ffffff8bc88d04c08d04818d04808d048003c18a048548eb690025ff000000898554ffffffe98f0000008b8550ffffff8bc88d04c08d04818d04808d048003c18a048544eb690025ff000000898554ffffffe9620000008b8550ffffff8bc88d04c08d04818d04808d048003c18a048550eb690025ff000000898554ffffffe935000000e930000000ff8d2cffffff83bd2cffffff030f871d0000008b852cffffffff2485f2344f0019344f0046344f0073344f00a0344f00a198c96900398554ffffff0f855c0000000fbe05f8d46d00506a008b45f4508b45fc8d04c08d048003c00345f8508b8550ffffff8bc88d04c08d04818d04808d048003c18a048530eb690025ff000000c1e0028d048005f0e0690050e87d38f1ff83c414ff45fcff8558ffffffe942feffff83bd58ffffff000f854000000068ff00000068e0ac6d00687d3b0000a148736f0050ff15a0087200c7853cffffffe0ac6d006a0b6a008b45f4508b45f8508b853cffffff50e82238f1ff83c41468ff00000068e0ac6d00680e270000a148736f0050ff15a0087200c78538ffffffe0ac6d0068dc0000006a006a786a128b8538ffffff50e8e337f1ff83c41468ff00000068e0ac6d0068a63a0000a148736f0050ff15a0087200c78534ffffffe0ac6d0068dc0000006a00689b0000006a128b8534ffffff50e8a137f1ff83c4146a00e81700000083c4045f5e5bc9c3"))
+
+
+    def test_wave265_table_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004F2E30, bytes.fromhex("558bec83ec545356578b4508a320025b00a120025b008945ace92901000068ff00000068e0ac6d0068eb220000a148736f0050ff15a0087200c745c4e0ac6d008b45c4508d45cc50e8116d040083c408a198c96900c1e0028b84c030ec6b008945c8e90701000068ff00000068e0ac6d0068f8220000a148736f0050ff15a0087200c745c0e0ac6d008b45c0508d45cc50e8c86c040083c408a198c96900c1e0028b84c0308b6e008945c8e9be00000068ff00000068e0ac6d0068aa3a0000a148736f0050ff15a0087200c745bce0ac6d008b45bc508d45cc50e87f6c040083c408a198c96900c1e0028b84c070e76b008945c8e97500000068ff00000068e0ac6d00687e270000a148736f0050ff15a0087200c745b8e0ac6d008b45b8508d45cc50e8366c040083c408a198c96900c1e0028b84c050fa6d008945c8e92c000000e927000000ff4dac837dac030f871a0000008b45acff24858e2f4f004e2e4f00972e4f00e02e4f00292f4f0068f0364f006810314f006a00681801000068400100008d45cc50e8732bf1ff83c418c705ec8e6e00c8000000c70544e76b003400000068ff00000068e0ac6d0068f0120000a148736f0050ff15a0087200c745b4e0ac6d0068004100006a006a016a6f6a026a006a008b45b4506a00e8ee2ef1ff83c42468ff00000068e0ac6d0068f11e0000a148736f0050ff15a0087200c745b0e0ac6d0068005000006a006a026a636a026a006a008b45b0506a00e8ad2ef1ff83c4246a086a006a006a636a026a78681901000068e8b271006a00e88d2ef1ff83c4246a106a006a006a636a026a78680501000068ecb271006a00e86d2ef1ff83c4246a0068f0b271006a036a00688c00000068040100006a7868d7000000e839c4f7ff83c4208b45c85068f4b271008d45cc50e8f86a040083c40c6a008d45cc506a066a0068b4000000680401000068a000000068d7000000e8fec3f7ff83c4206a00e87436f1ff83c4045f5e5bc9c3"))
+
+
+    def test_wave264_scaled_four_b_bytes(self):
+        self.assert_bytes_at_va(0x004F2D30, bytes.fromhex("558bec83ec085356578b450c83e8089983e20303c2c1f80203c08945f88b4508c1e0028b84c050fa6d008945fc68fa0000008b45f8508b45fc50e8f1efffff83c40c8945fc8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave264_range_validate_bytes(self):
+        self.assert_bytes_at_va(0x004F2D90, bytes.fromhex("558bec83ec08535657837d10010f8d05000000e975000000837d10100f8e6100000068ff00000068008a6e006821220000a148736f0050ff15a0087200c745fc008a6e0068ff00000068e0ac6d006812270000a148736f0050ff15a0087200c745f8e0ac6d006a008b45fc508b45f850a12c936e0050e855a9f5ff83c410e90a000000b801000000e90700000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave263_ranked_six_ui_bytes(self):
+        self.assert_bytes_at_va(0x004F2070, bytes.fromhex("558bec83ec28535657c745d800000000c745fc2f000000c745d800000000e903000000ff45d8837dd8050f8d310000008a45d88b4dd88d0c4988444de0b80a0000008b4dd8c1e1020fbf8cc94efa6d002bc18b4dd88d0c4989444ddce9c2ffffff68101651006a066a058d45dc50e8417b040083c4100fbf05e0c76d00a394c96900a194c969008bc88d04c08d04818d04808d048003c18a048550eb690025ff00000083f8050f8e1d000000a194c969008bc88d04c08d04818d04808d048003c1c6048550eb690005a1d08e6e00a304c76d006840290000a104c76d005068c4b27100e8e811f1ff83c40c0fbf05025d640083f80a0f851c000000685075400068d0284f006890224f00e861bff5ff83c40ce9170000006800bd400068d0284f006890224f00e845bff5ff83c40c6a006a016a00680d4000006a006899010000683a02000068d4b271006a00e87fc0f5ff83c424c745d800000000e903000000ff45d8837dd8050f8d4c0000008345fc266a006a006a006a006a058b45fc506a1b8b45d88d04408a4445e025ff000000c1e0028d04c00530fa6d00508b45d88d04408a4445e025ff00000050e81fc0f5ff83c424e9a7ffffff8345fc286a006a006a006a006a058b45fc506a1bb830fa6d0005b4000000506a05e8f1bff5ff83c4240fbf05025d640083f80a0f850f0000006a00e8a7ddf5ff83c404e905000000e83ae6f5ff6a00e853c8f5ff83c4046a1be819e4feff83c4045f5e5bc9c3"))
+
+
+    def test_wave262_inverse_scale_bytes(self):
+        self.assert_bytes_at_va(0x004F1D60, bytes.fromhex("558bec535657b8640000002b450c0faf4508894508b9640000008b45082bd2f7f1894508837d10010f86250000008b45082bd2f775100faf45103b45080f84100000008b45082bd2f77510400faf45108945088b4508e9000000005f5e5bc9c3"))
+
+
+    def test_wave262_signed_scale_bytes(self):
+        self.assert_bytes_at_va(0x004F1DC0, bytes.fromhex("558bec535657837d0c000f8c1c0000008b4510508b450c508b450850e81fffffff83c40c894508e9190000008b4510508b450cf7d8508b450850e861ffffff83c40c8945088b4508e9000000005f5e5bc9c3"))
+
+
+    def test_wave262_spacing_c_bytes(self):
+        self.assert_bytes_at_va(0x004F1F20, bytes.fromhex("558bec83ec045356578a450850e83e00000083c4048945fc837dfc050f8c0f000000b810000000e919000000e914000000b8050000002b45fc8d044510000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave262_count_c_bytes(self):
+        self.assert_bytes_at_va(0x004F1F70, bytes.fromhex("558bec83ec08535657c745fc00000000c745f800000000e903000000ff45f8837df80d0f8d5c0000008b45f88bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f842f0000008b45f88bc88d04c08d04818d04808d048003c18a048544eb690025ff00000033c98a4d083bc10f8503000000ff45fce997ffffff8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave262_scaled_four_bytes(self):
+        self.assert_bytes_at_va(0x004F2010, bytes.fromhex("558bec83ec085356578b450c83e8049983e20303c2c1f80203c08945f88b4508c1e0028b84c070e76b008945fc68fa0000008b45f8508b45fc50e811fdffff83c40c8945fc8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave261_scaled_alt_bytes(self):
+        self.assert_bytes_at_va(0x004F1B20, bytes.fromhex("558bec83ec085356578b450c83e8089983e20703c2c1f8038d04808945f88b4508c1e0028b84c0308b6e008945fc68fa0000008b45f8508b45fc50e80002000083c40c8945fc8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave261_capped_random_bytes(self):
+        self.assert_bytes_at_va(0x004F1B80, bytes.fromhex("558bec83ec10535657c645f800c645f900c645fa00c645fb00c645fc00c745f400000000e903000000ff45f4837df4100f8d64000000e8fd7f04008d0480b9ff7f000099f7f98845f00fbe45f00fbe4405f883f8050f8c230000000fbe45f083f8040f8c09000000c645f000e9080000000fbe45f0408845f0e9cbffffff8a45f08b4df4c1e105888102df69000fbe45f0fe4405f8e98fffffff5f5e5bc9c3"))
+
+
+    def test_wave261_spacing_alt_bytes(self):
+        self.assert_bytes_at_va(0x004F1C20, bytes.fromhex("558bec83ec045356578a450850e8bef1ffff83c4048945fcb8040000002b45fc8d044510000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave261_count_alt_bytes(self):
+        self.assert_bytes_at_va(0x004F1C60, bytes.fromhex("558bec83ec08535657c745fc00000000c745f800000000e903000000ff45f8837df80d0f8d5c0000008b45f88bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f842f0000008b45f88bc88d04c08d04818d04808d048003c18a048548eb690025ff00000033c98a4d083bc10f8503000000ff45fce997ffffff8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave261_rounding_bytes(self):
+        self.assert_bytes_at_va(0x004F1D00, bytes.fromhex("558bec5356578b450c83c0640faf4508894508b9640000008b45082bd2f7f1894508837d10010f86250000008b45082bd2f775100faf45103b45080f84100000008b45082bd2f77510400faf45108945088b4508e9000000005f5e5bc9c3"))
+
+
+    def test_wave260_five_fixed_ui_bytes(self):
+        self.assert_bytes_at_va(0x004F0F90, bytes.fromhex("558bec5356570fbf05e0c76d00a394c969000fbf05025d640083f80a0f851c000000685075400068c0174f006810114f00e81ad1f5ff83c40ce9170000006800bd400068c0174f006810114f00e8fed0f5ff83c40c6a006a016a00680d4000006a006899010000683a02000068b4b271006a00e838d2f5ff83c4246a006a006a006a006a056a576a1c68108b6e006a00e81bd2f5ff83c4246a006a006a006a006a056a7f6a1cb8108b6e0083c024506a01e8fad1f5ff83c4246a006a006a006a006a0568a70000006a1cb8108b6e0083c048506a02e8d6d1f5ff83c4246a006a006a006a006a0568cf0000006a1cb8108b6e0083c06c506a03e8b2d1f5ff83c4246a006a006a006a006a0568f70000006a1cb8108b6e000590000000506a04e88cd1f5ff83c4240fbf05025d640083f80a0f850f0000006a00e842eff5ff83c404e905000000e8d5f7f5ffe8d88a04008d0480b9ff7f000099f7f9a39cc969006a00e8d9d9f5ff83c4046a1fe89ff5feff83c4045f5e5bc9c3"))
+
+
+    def test_wave259_scaled_call_bytes(self):
+        self.assert_bytes_at_va(0x004F0F30, bytes.fromhex("558bec83ec085356578b450c83e8089983e20703c2c1f8038d04808945f88b4508c1e0028b84c030ec6b008945fc68fa0000008b45f8508b45fc50e8f00d000083c40c8945fc8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave258_spacing_bytes(self):
+        self.assert_bytes_at_va(0x004F0DA0, bytes.fromhex("558bec83ec045356578a450850e83e00000083c4048945fc837dfc050f8c0f000000b810000000e919000000e914000000b8050000002b45fc8d044510000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave258_participation_bytes(self):
+        self.assert_bytes_at_va(0x004F0DF0, bytes.fromhex("558bec83ec08535657c745fc00000000c745f800000000e903000000ff45f8837df80d0f8d5c0000008b45f88bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f842f0000008b45f88bc88d04c08d04818d04808d048003c18a04853ceb690025ff00000033c98a4d083bc10f8503000000ff45fce997ffffff8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave258_random_assign_bytes(self):
+        self.assert_bytes_at_va(0x004F0E90, bytes.fromhex("558bec83ec14535657c645f400c645f500c645f600c645f700c645f800c645f900c645fa00c645fb00c645fc00c645fd00c745f000000000e903000000ff45f0837df0040f8d4d000000e8d98c04008d048003c0b9ff7f000099f7f98845ec0fbe45ec0fbe4405f483f8ff0f8505000000e9d4ffffff660fbe45ec8b4df0c1e102668984c92eec6b000fbe45ecc64405f4ffe9a6ffffff5f5e5bc9c3"))
+
+
+    def test_wave257_table_render_bytes(self):
+        self.assert_bytes_at_va(0x004EF570, bytes.fromhex("558bec81ecf4000000535657c78528ffffff000000006a1ce8a3c7f1ff83c404e8fba9f3ff68ff00000068e0ac6d0068f63a0000a148736f0050ff15a0087200c78520ffffffe0ac6d006a0b6a046a356a1e8b8520ffffff50e81278f1ff83c41483c00a898530ffffff68ff00000068e0ac6d00682c1a0000a148736f0050ff15a0087200c7851cffffffe0ac6d006a0b6a066a358b8530ffffff508b851cffffff50e8c877f1ff83c414c7852cffffff4300000068ff00000068e0ac6d00682d1a0000a148736f0050ff15a0087200c78518ffffffe0ac6d0068dc0000006a008b852cffffff5068c70000008b8518ffffff50e87777f1ff83c41468ff00000068e0ac6d00682e1a0000a148736f0050ff15a0087200c78514ffffffe0ac6d0033c0a074c86900508b8514ffffff508d8534ffffff50e818a5040083c40c68dc0000006a008b852cffffff5068220100008d8534ffffff50e81277f1ff83c414c78530ffffff5e01000068ff00000068e0ac6d00682f1a0000a148736f0050ff15a0087200c78510ffffffe0ac6d0068dc0000006a008b852cffffff508b8530ffffff508b8510ffffff50e8bf76f1ff83c41468ff00000068e0ac6d0068301a0000a148736f0050ff15a0087200c7850cffffffe0ac6d0068dc0000006a008b852cffffff83c00c508b8530ffffff508b850cffffff50e87376f1ff83c41483852cffffff19e906000000ff8528ffffff83bd28ffffff050f8d01020000a194c969008bc88d04c08d04818d04808d048003c18a048544eb690025ff0000003b8528ffffff0f850c000000c605f8d46d0064e907000000c605f8d46d000b0fbe05f8d46d00506a008b8528ffffff8bc88d04c08d044103c003852cffffff5068c70000008b8528ffffffc1e0020fbf84c06ee76b008b048500ce710050e8cd75f1ff83c4140fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048544eb690025ff0000003b8528ffffff0f85380000000fbf05e0c76d008bc88d04c08d04818d04808d048003c18b048572f9690050689cb271008d8534ffffff50e84fa3040083c40ce9250000008b8528ffffffc1e0028b84c070e76b005068a0b271008d8534ffffff50e825a3040083c40c0fbe05f8d46d00506a008b8528ffffff8bc88d04c08d044103c003852cffffff5068300100008d8534ffffff50e80c75f1ff83c414c745fc00000000c78524ffffff00000000e906000000ff8524ffffff83bd24ffffff0d0f8d610000008b8524ffffff8bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f84310000008b8524ffffff8bc88d04c08d04818d04808d048003c18a048544eb690025ff0000003b8528ffffff0f8503000000ff45fce98cffffff6a008b8528ffffff8bc88d04c08d044103c003852cffffff5068770100008b45fc50e8283ef1ff83c410e9ecfdffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048544eb690025ff00000083f8050f84840000000fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048571f9690025ff000000500fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048544eb690025ff000000c1e0028d04c00550e76b00500fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048544eb690025ff00000050e8780b000083c40ce90e0000006a006a006affe8650b000083c40c5f5e5bc9c3"))
+
+
+    def test_wave256_threshold_bytes(self):
+        self.assert_bytes_at_va(0x004EFE60, bytes.fromhex("558bec81ecd40000005356578b450cc1e0020fbf84c06ee76b008945fc8b45fc8bc8c1e00603c18d04408d04818d04818d0480c1e0068945fc8b45088bc88d04c08d04818d04808d048003c18b4dfc390c85ecf469000f820a000000b801000000e99200000068ff00000068e0ac6d006808270000a148736f0050ff15a0087200c78530ffffffe0ac6d008b45fc50e87c64fbff83c404508b8530ffffff508d8534ffffff50e8b99c040083c40c68ff00000068e0ac6d006821220000a148736f0050ff15a0087200c7852cffffffe0ac6d006a008b852cffffff508d8534ffffff50a12c936e0050e812d8f5ff83c41033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave255_ranked_ui_bytes(self):
+        self.assert_bytes_at_va(0x004EFF60, bytes.fromhex("558bec83ec28535657c745d800000000e903000000ff45d8837dd8050f8d310000008a45d88b4dd88d0c4988444de0b80a0000008b4dd8c1e1020fbf8cc92eec6b002bc18b4dd88d0c4989444ddce9c2ffffff68101651006a066a058d45dc50e85f9c040083c4100fbf05e0c76d00a394c969000fbf05025d640083f80a0f851c000000685075400068e00a4f0068f0004f00e8e8e0f5ff83c40ce9170000006800bd400068e00a4f0068f0004f00e8cce0f5ff83c40c6a006a016a00680d4000006a006899010000683a02000068a4b271006a00e806e2f5ff83c424c745fc56000000c745d800000000e903000000ff45d8837dd8050f8d4c0000006a006a006a006a006a058b45fc506a1b8b45d88d04408a4445e025ff000000c1e0028d04c00510ec6b00508b45d88d04408a4445e025ff00000050e8a3e1f5ff83c4248345fc26e9a7ffffff0fbf05025d640083f80a0f850f0000006a00e850fff5ff83c404e905000000e8e307f6ff6a00e8fce9f5ff83c4046a19e8c205ffff83c4045f5e5bc9c3"))
+
+
+    def test_wave254_mode_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004EF360, bytes.fromhex("558bec83ec04535657a1d08e6e00a304c76d00c605f8d46d000b6840290000a104c76d00506888b27100e8b13ff1ff83c40c0fbf05e0c76d00a394c969008b45088945fce95f0000000fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048535eb690025ff000000a3048b6e00e83a23f6ffe955000000e8800b0000e94b000000e856000000e941000000e89c1b0000e937000000e8722c0000e92d000000e928000000837dfc040f871e0000008b45fcff24851cf44e00a9f34e00dbf34e00e5f34e00eff34e00f9f34e005f5e5bc9c3"))
+
+
+    def test_wave254_mode_ui_bytes(self):
+        self.assert_bytes_at_va(0x004EF440, bytes.fromhex("558bec83ec045356570fbf05e0c76d00a394c969000fbf05025d640083f80a0f851c00000068507540006860fa4e006870f54e00e867ecf5ff83c40ce9170000006800bd40006860fa4e006870f54e00e84becf5ff83c40c6a006a016a00680d4000006a006899010000683a0200006898b271006a00e885edf5ff83c424c745fc00000000e903000000ff45fc837dfc050f8d3d0000006a006a006a006a006a058b45fc8bc88d04c08d044103c083c058506a1c8b45fcc1e0028d04c00550e76b00508b45fc50e834edf5ff83c424e9b6ffffff0fbf05025d640083f80a0f850f0000006a00e8e50af6ff83c404e905000000e87813f6ff6a00e891f5f5ff83c40433c066a154476b00a8080f840a0000006a1ae84711ffff83c4045f5e5bc9c3"))
+
+
+    def test_wave253_ui_f0e0_bytes(self):
+        self.assert_bytes_at_va(0x004EF0E0, bytes.fromhex("558bec5356576850754000e81030fbff83c4046a046868b27100e8812cf2ff83c408e86900000068cc01000068800200006a006a00e886e5f5ff83c41068581b00006840f14e00e8b485f1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave253_ui_f140_bytes(self):
+        self.assert_bytes_at_va(0x004EF140, bytes.fromhex("558bec535657e8154efcff6850754000e8ab2ffbff83c404e84385f1ffe83ec7f4ff5f5e5bc9c3"))
+
+
+    def test_wave253_line_text_bytes(self):
+        self.assert_bytes_at_va(0x004EF170, bytes.fromhex("558bec81eca0010000535657c7852cffffff9001000068ff00000068e0ac6d00681c250000a148736f0050ff15a0087200c78560feffffe0ac6d008b8560feffff508d8534ffffff50e8d0a9040083c4086a0a6a376862020000688b0100006a0fe89a89f3ff83c414c605f8d46d000b8d8534ffffff508d8564feffff50e89ba9040083c4088d8534ffffff8945fc6a0a8b45fc50e890a9040083c408898530ffffff83bd30ffffff000f84090000008b8530ffffffc600006a008b852cffffff5068400100008b45fc50e8c04af1ff83c41083852cffffff0f83bd30ffffff000f840a0000008b8530ffffff408945fc83bd30ffffff000f8591ffffff5f5e5bc9c3"))
+
+
+    def test_wave253_ui_f280_bytes(self):
+        self.assert_bytes_at_va(0x004EF280, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
+
+
+    def test_wave253_ui_f290_bytes(self):
+        self.assert_bytes_at_va(0x004EF290, bytes.fromhex("558bec535657e8c54cfcffe890f8ffff5f5e5bc9c3"))
+
+
+    def test_wave253_ui_f2b0_bytes(self):
+        self.assert_bytes_at_va(0x004EF2B0, bytes.fromhex("558bec53565768507540006830f34e006810f34e00e816eef5ff83c40c6a2068cc01000068800200006a006a006a02e8dcf4f5ff83c4186a00e8e2f7f5ff83c40468b80b00006830f34e00e8e083f1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave253_ui_f310_bytes(self):
+        self.assert_bytes_at_va(0x004EF310, bytes.fromhex("558bec5356576a046878b27100e85e2af2ff83c408e846feffff5f5e5bc9c3"))
+
+
+    def test_wave253_ui_f330_bytes(self):
+        self.assert_bytes_at_va(0x004EF330, bytes.fromhex("558bec535657e86583f1ff68a0b84300e8bb2dfbff83c4045f5e5bc9c3"))
+
+
+    def test_wave253_ui_f350_bytes(self):
+        self.assert_bytes_at_va(0x004EF350, bytes.fromhex("558bec535657e845bdf1ff5f5e5bc9c3"))
+
+
+    def test_wave252_marker_render_bytes(self):
+        self.assert_bytes_at_va(0x004EEEC0, bytes.fromhex("558bec83ec5053565733c066a1040b5b008945f833c0a030025b008945b4c745c088130000ff0538025b00833d38025b00030f8ca7010000c70538025b0000000000a108b2710050685cb271008d45c450e8aeac040083c40c833d08b27100010f85130000006a048d45c450e84f2ef2ff83c408e90e0000006a148d45c450e83c2ef2ff83c408ff0508b27100833d08b27100140f8e0a000000c70508b2710001000000a12c025b008b048510035b000145c0c745f814000000b80e0000008b0d2c025b002b048d40025b00992bc2c1f8018d0c40c1e1032bc8014df8c745b800000000e906000000ff45b8ff45c0a12c025b008b4db8390c8540025b000f8e8f00000068ff00000068e0ac6d008b45c050a148736f0050ff15a0087200c745fce0ac6d008b45fc0fbe0083f82a0f850f000000c745bce0000000ff45fce907000000c745bcdc000000c605f8d46d000a6a098b45f883c0025068420100008b45fc50e8d84cf1ff83c4108a45bca2f8d46d006a098b45f85068400100008b45fc50e8b94cf1ff83c4108345f820e956ffffffa12c025b008945b0ff052c025b008b45b0390534025b000f8f14000000c7052c025b0000000000e8f1fbffffe91600000068cc01000068800200006a006a00e809e6f5ff83c410e906000000ff0d28025b005f5e5bc9c3"))
+
+
+    def test_wave252_marker_refresh_callback_bytes(self):
+        self.assert_bytes_at_va(0x004EF0B0, bytes.fromhex("558bec535657e8b5fbffffe917000000833db4045b00000f8405000000e905000000e899fbffff5f5e5bc9c3"))
+
+
+    def test_wave251_scroll_text_bytes(self):
+        self.assert_bytes_at_va(0x004EECC0, bytes.fromhex("558bec83ec7053565733c066a1040b5b0089459833c0a030025b00894594817d98680100000f8d73000000837d946a0f8d6900000068ff00000068e0ac6d008b4594058813000050a148736f0050ff15a0087200c74590e0ac6d008b4590508d459c50e866ae040083c4088d459c50e8bc2ef2ff83c4046a006a0068dc0000008b4598506a148d459c50e8c1eaf1ff83c41883459823ff4594e980ffffff33c066a1040b5b0083e80466a3040b5b0033c066a1040b5b0083f8280f8d3700000033c066a1040b5b0083c02366a3040b5b00fe0530025b0033c0a030025b0083f86a0f851000000066c705040b5b006801c60530025b000068cc01000068800200006a006a00e8d6e8f5ff83c4105f5e5bc9c3"))
+
+
+    def test_wave251_marker_parse_bytes(self):
+        self.assert_bytes_at_va(0x004EEDE0, bytes.fromhex("558bec83ec18535657c745f000000000c745ec00000000c745f800000000c745f40000000068ff00000068e0ac6d008b45f0058813000050a148736f0050ff15a0087200c745e8e0ac6d006a038b45e8508d45fc50e81aae040083c40c0fbe45fc83f82d0f852c0000008b45f88b4dec89048d10035b008b45f02b45f88b4dec89048d40025b00ff45ec8b45f0408945f8e9140000000fbe45fc83f8210f8507000000c745f401000000ff45f0837df4000f846effffff8b45eca334025b00c7052c025b0000000000c70528025b00000000005f5e5bc9c3"))
+
+
+    def test_wave250_ui_a30_bytes(self):
+        self.assert_bytes_at_va(0x004EEA30, bytes.fromhex("558bec535657833de0035b00000f840e000000a1e0035b0050e842f6f5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave250_ui_a60_bytes(self):
+        self.assert_bytes_at_va(0x004EEA60, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
+
+
+    def test_wave250_ui_a70_bytes(self):
+        self.assert_bytes_at_va(0x004EEA70, bytes.fromhex("558bec5356576850754000e88036fbff83c4046850754000683077400068d0ea4e00e849f6f5ff83c40c6a2068cc01000068800200006a006a006a02e80ffdf5ff83c4186a00e81500f6ff83c404e80d0000005f5e5bc9c3"))
+
+
+    def test_wave250_ui_ad0_bytes(self):
+        self.assert_bytes_at_va(0x004EEAD0, bytes.fromhex("558bec5356576a006810b27100e89e32f2ff83c40868b80b00006800eb4e00e8ec8bf1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave250_ui_b00_bytes(self):
+        self.assert_bytes_at_va(0x004EEB00, bytes.fromhex("558bec83ec08535657c745fc7f000000c745f8610100006850754000e8df35fbff83c404e8570700005f5e5bc9c3"))
+
+
+    def test_wave250_ui_b30_bytes(self):
+        self.assert_bytes_at_va(0x004EEB30, bytes.fromhex("558bec5356576850754000e8c035fbff83c40468402e0000a144736f0050681cb27100e8e847f1ff83c40c6a006828b27100e81932f2ff83c40868881300006890eb4e00e8678bf1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave250_ui_b90_bytes(self):
+        self.assert_bytes_at_va(0x004EEB90, bytes.fromhex("558bec5356576850754000e86035fbff83c4046a016834b27100e8e152fcff83c40868f0eb4e006a02688200000068360100006a0a6844b27100684cb27100e82ce7ffff83c41c85c00f8505000000e80c0000005f5e5bc9c3"))
+
+
+    def test_wave250_ui_bf0_bytes(self):
+        self.assert_bytes_at_va(0x004EEBF0, bytes.fromhex("558bec535657c70508b2710001000000c70538025b0003000000e8d10100006850754000e8e734fbff83c4046870ec4e006870ec4e0068c0ee4e00e8b0f4f5ff83c40c6a2068cc01000068800200006a006a006a02e876fbf5ff83c4186a00e87cfef5ff83c4046a0168c0ee4e00e82d8bf1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave250_ui_c70_bytes(self):
+        self.assert_bytes_at_va(0x004EEC70, bytes.fromhex("558bec535657e8a58cf1ff6850754000683077400068e0f04e00e851f4f5ff83c40c6a2068cc01000068800200006a006a006a02e817fbf5ff83c4186a00e81dfef5ff83c4045f5e5bc9c3"))
+
+
+    def test_wave249_bitmap_create_bytes(self):
+        self.assert_bytes_at_va(0x004EE8A0, bytes.fromhex("558bec81ec340400005356578d85d8fbffff50e8acb2040085c00f850700000033c0e9990000008b450cf7d88985e0fbffff8b45088985dcfbffffe87eb204008985d4fbffff83bdd4fbffff000f84620000008d85d0fbffff508d85d8fbffff508b85d4fbffff50e84bb204008985ccfbffff83bdccfbffff000f841e0000008b85ccfbffff508b85d4fbffff50ff1590057200a304767100e9170000008b85d4fbffff50ff1578057200c785d4fbffff000000008b85d4fbffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave249_bitmap_finish_bytes(self):
+        self.assert_bytes_at_va(0x004EE970, bytes.fromhex("558bec81ec2804000053565768c80000006840010000e815ffffff83c408a3e0035b00833de0035b00000f8482000000a10476710050a1e0035b0050ff1590057200a3c0045b00833dc0045b00000f845e000000a1c0045b0050a1e0035b0050ff159005720085c00f84440000008d85d8fbffff50a1c0045b0050e856b10400a380045b00833d80045b00000f84200000008b45085068000100006a00a1e0035b0050e834b10400b801000000e90700000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave248_mem_alloc_bytes(self):
+        self.assert_bytes_at_va(0x004EE700, bytes.fromhex("558bec83ec045356578b450c506a00ff15000672008945fc837dfc000f850a000000b8fbffffffe91f0000008b45fc50ff15fc0572008b4d0889018b45fc8b4d0889410433c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave248_mem_free_bytes(self):
+        self.assert_bytes_at_va(0x004EE750, bytes.fromhex("558bec5356578b4508837804000f841a0000008b45088b400450ff15f80572008b45088b400450ff15040672005f5e5bc9c3"))
+
+
+    def test_wave248_file_open_bytes(self):
+        self.assert_bytes_at_va(0x004EE790, bytes.fromhex("558bec5356576a008b450850ff151c067200a3e4035b00833de4035b00ff0f850a000000b8fcffffffe90700000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave248_file_read_bytes(self):
+        self.assert_bytes_at_va(0x004EE7D0, bytes.fromhex("558bec83ec085356578b450c8945f88b45f8508b450850a1e4035b0050ff15180672008945fc8b45f83945fc0f840f000000b8faffffffe90c000000e90700000033c0e900000000"))
+
+
+    def test_wave248_chunk_read_bytes(self):
+        self.assert_bytes_at_va(0x004EE820, bytes.fromhex("558bec83ec0c5356578b45088b008945fc837d0c000f84500000008b450c3df0ff00000f8205000000b8f0ff00008945f88b45f8508b45fc50e872ffffff83c4088945f4837df4000f8d080000008b45f4e91c0000008b45f80145fc33c02b45f8f7d829450ce9a6ffffff33c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave247_config_close_bytes(self):
+        self.assert_bytes_at_va(0x004EE530, bytes.fromhex("558bec535657833de8035b00000f8418000000a1e8035b0050e8c4b6040083c404c705d8085b00000000005f5e5bc9c3"))
+
+
+    def test_wave247_draw_pixel_bytes(self):
+        self.assert_bytes_at_va(0x004EE560, bytes.fromhex("558bec5356578a45108b4d0c8d0c89c1e106034d088b15d8035b008804115f5e5bc9c3"))
+
+
+    def test_wave247_draw_literal_bytes(self):
+        self.assert_bytes_at_va(0x004EE590, bytes.fromhex("558bec83ec08535657a1d8035b008945fc8b450c8d0480c1e0060145fc8b45080145fc668b4514668945f866ff4d148b45f825ffff000085c00f84150000008b45108a008b4dfc8801ff4510ff45fce9cfffffff5f5e5bc9c3"))
+
+
+    def test_wave247_draw_repeat_bytes(self):
+        self.assert_bytes_at_va(0x004EE5F0, bytes.fromhex("558bec83ec08535657a1d8035b008945fc8b450c8d0480c1e0060145fc8b45080145fc668b4514668945f866ff4d148b45f825ffff000085c00f84100000008a45108b4dfc8801ff45fce9d4ffffff5f5e5bc9c3"))
+
+
+    def test_wave247_draw_words_bytes(self):
+        self.assert_bytes_at_va(0x004EE650, bytes.fromhex("558bec83ec0c535657c16514018b451483e0018945f8c17d14018b450c8d0480c1e0060345080305d8035b008945fcff4d140f8813000000668b45108b4dfc6689018345fc02e9e4ffffff837df8000f840e0000008b45fc8945f48a45108b4df488015f5e5bc9c3"))
+
+
+    def test_wave247_empty_thunk_bytes(self):
+        self.assert_bytes_at_va(0x004EE6C0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+
+    def test_wave247_empty_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x004EE6D0, bytes.fromhex("558bec83ec045356578b45100345088945fc8b4510508b450c508b450850e8cdffffff83c40c5f5e5bc9c3"))
+
+
+    def test_wave246_config_load_bytes(self):
+        self.assert_bytes_at_va(0x004EE2B0, bytes.fromhex("558bec81ec18010000535657837d08000f84270000008b45080fbe0085c00f841900000068e8b171008b450850e890b9040083c40885c00f851e000000837d08000f8500000000c705e8035b0000000000b801000000e9ba00000068f0b171008b450850e805b9040083c408a3e8035b00833de8035b00000f855400000068085071008d85e8feffff50e84fb8040083c4088b4508508d85e8feffff50e85ab8040083c40868f4b171008d85e8feffff50e8b8b8040083c408a3e8035b00833de8035b00000f850700000033c0e943000000a1e8035b00506a4e8d45b050e885b8040083c40c68f8b171008d45b050e8ceb8040083c40885c00f840700000033c0e90f000000e815000000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave246_config_table_bytes(self):
+        self.assert_bytes_at_va(0x004EE3D0, bytes.fromhex("558bec83ec6c535657c7459800000000a1e8035b00506a628d459c50e827b8040083c40ce90b000000ff0dd8085b00e91d0100008d459c50e8ffb7040083c404a3d8085b00a1e8035b00506a628d459c50e8f2b7040083c40c8d459c50e8dab7040083c404a3a4045b00e903000000ff45988b45983905a4045b000f8ed0000000a1e8035b00506a628b45988d0480c1e00405e0085b0050e8abb7040083c40c8b45988d0480c1e00405e0085b0050e81cb7040083c4048945948b45948b4d988d0c89c1e104c68408df085b0000a1e8035b00506a628d459c50e869b7040083c40c8d459c50e851b7040083c4048b4d9889048d90045b00a1e8035b00506a628d459c50e83fb7040083c40c8d459c50e827b7040083c4048b4d9889048d700a5b00a1e8035b00506a628d459c50e815b7040083c40c8d459c50e8fdb6040083c4048b4d9889048d900a5b"))
+
+
+    def test_wave245_frame_decode_bytes(self):
+        self.assert_bytes_at_va(0x004EDED0, bytes.fromhex("558bec83ec245356576a108d45f050e8ec08000083c4088945e4837de4000f8cb80100008b45f425ffff00003dfaf100000f859e0100008b45f083e8108945e0837de0000f8e9a0000008b45e0508d45e850e8d907000083c4088945e4837de4000f8c7d0000008b45e0508d45e850e8dc08000083c4088945e4837de4000f8c540000008b45e8508d45f050e80ffeffff83c4088945e4833de8035b00000f8434000000a1d8085b003905ac045b000f8523000000c745e400000000e903000000ff45e48b45e43905a4045b000f8e05000000e9e9ffffff8d45e850e89f07000083c404f605bc045b00100f8500000000f605bc045b00010f8442000000a1840a5b0050a1d0085b00506a006a00a1e0035b0050a1840a5b0003c050a1d0085b0003c050a1c4045b0050a1b8045b0050a1d0ac6d0050e85fbb0400e96e000000f605bc045b00020f8434000000a1840a5b0050a1d0085b00506a006a00a1e0035b005068cc01000068800200006a006a00a1d0ac6d0050e81ebb0400e92d0000006a006a00a1e0035b0050a1840a5b0050a1d0085b0050a1c4045b0050a1b8045b0050a1d0ac6d0050e8d4ba0400a1ac045b008945dcff05ac045b008b45dc3905d8085b000f8505000000e830030000e907000000c745e4fdffffff8b45e4e9000000005f5e5bc9c3"))
+
+
+    def test_wave245_timer_frame_callback_bytes(self):
+        self.assert_bytes_at_va(0x004EE1B0, bytes.fromhex("558bec535657a1dc085b003905ac045b000f8f0d000000e804fdffff85c00f8d5e000000833dec035b00000f8430000000c705ac045b0001000000e8500000006a00a1ccb171008b405450a1e4035b0050ff1514067200e8c4fcffffe921000000833dec917100000f8514000000c705b4045b00010000006a01e8e1faffff83c4045f5e5bc9c3"))
+
+
+    def test_wave244_blit_select_bytes(self):
+        self.assert_bytes_at_va(0x004EE0C0, bytes.fromhex("558bec535657833df43c7100000f84160000006a00a1f43c710050a1e0035b0050e85aa6f1ff83c40cf605bc045b00010f8442000000a1840a5b0050a1d0085b00506a006a00a1e0035b0050a1840a5b0003c050a1d0085b0003c050a1c4045b0050a1b8045b0050a1d0ac6d0050e837ba0400e96e000000f605bc045b00020f8434000000a1840a5b0050a1d0085b00506a006a00a1e0035b005068cc01000068800200006a006a00a1d0ac6d0050e8f6b90400e92d0000006a006a00a1e0035b0050a1840a5b0050a1d0085b0050a1c4045b0050a1b8045b0050a1d0ac6d0050e8acb904005f5e5bc9c3"))
+
+
+    def test_wave244_offset_update_bytes(self):
+        self.assert_bytes_at_va(0x004EE240, bytes.fromhex("558bec83ec145356576a00a1ccb171008b405050a1e4035b0050ff15140672006a108d45f050e86505000083c4088945ec837dec000f8d080000008b45ece91b000000a1ccb171008b40500345f08b0dccb1710089415433c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave243_record_validate_bytes(self):
+        self.assert_bytes_at_va(0x004EDBB0, bytes.fromhex("558bec81eccc0000005356578b450c50e8cb0b000083c4048945fc837dfc000f8d3f00000068085071008d8534ffffff50e8a8bf040083c4088b450c508d8534ffffff50e8b3bf040083c4088d8534ffffff89450c8b450c50e8820b000083c4048945fc837dfc000f8cdb00000068800000008b450850e8a40b000083c4088945fc837dfc000f8cb30000008b450c8b4d088981840000008b4508668b400425ffff00003d12af00000f853c0000008b45088b40108d04808d04808d0480c1e003b94600000099f7f98b4d088941106a008b45088b405050a1e4035b0050ff151406720033c0e9660000008b4508668b400425ffff00003d11af00000f85360000008b4508c74050800000008b45088b40108d04808d04808d0480c1e003b94600000099f7f98b4d0889411033c0e91e000000e907000000c745fcfeffffff6a01e81a00000083c4048b45fce900000000"))
+
+
+    def test_wave242_rle_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004EDD70, bytes.fromhex("558bec83ec0c535657c745f800000000e903000000ff45f88b45080fbf40063b45f80f8e1f0100008b450c8945fc8b45fc8b0001450c8b45fc668b400425ffff00008945f4e9a80000008b45fc83c00650e89afaffff83c404e9e40000008b45fc83c00650e8a6f9ffff83c404e9d000000066c705a8045b0000008b45fc83c00650e8e9f7ffff83c404e9b30000008b45fc83c00650e895fbffff83c404e99f00000066c705a8045b0002008b45fc83c00650e8b8f7ffff83c404e9820000008b45fc83c00650e824fdffff83c404e96e0000008b45fc83c00650e830fdffff83c404e95a000000e955000000e950000000836df404837df40c0f87420000008b45f48a80a5de4e0025ff000000ff248585de4e00e2dd4e00ffdd4e0013de4e00badd4e0030de4e00cedd4e0044de4e0058de4e0000070701070707020304070506e9cefeffff33c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave241_rle_word_parser_bytes(self):
+        self.assert_bytes_at_va(0x004ED9A0, bytes.fromhex("558bec83ec20535657a1d0085b000305b0045b00488945f88b45088945f48b45f4668b00668945ec8345f402a1d4085b008945e8e90d00000033c00fbf4dfc2bc1f7d82945e88b45f4668b00668945fc8345f4020fbf45fc85c00f8c05000000e9620000008b45fc25ffff0000f6c4400f8405000000e9beffffff8b45e8508b45f8500fbf45fc50e8330b000083c40c8b45f4668b00668945fc8345f4020fbf45fc85c00f851d000000ff45e866ff4dec0fbf45ec85c00f8e05000000e984ffffffe9e9000000a1b0045b008945f08b45f48a0025ff0000000145f0ff45f48b45f40fbe008945e4ff45f48b45e40145e40f88560000008b45e4508b45f4508b45e8508b45f050e8e40a000083c4108b45e40145f08b45e40145f466ff4dfc0fbf45fc85c00f8405000000e99fffffffff45e866ff4dec0fbf45ec85c00f8e05000000e9fefeffffe9630000008b45e4f7d88945e48b45f48945e08345f4028b45e4c1f801508b45e0668b00508b45e8508b45f050e8360b000083c4108b45e40145f066ff4dfc0fbf45fc85c00f8405000000e937ffffffff45e866ff4dec0fbf45ec85c00f8e05000000e996feffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave240_rle_palette_bytes(self):
+        self.assert_bytes_at_va(0x004ED5E0, bytes.fromhex("558bec83ec1c535657c745f8000000008b45088945f08b45f08945e4c745f4000000008b45e4668b00668945ec8345f00266ff4dec0fbf45ec85c00f8cc10000008b45f08a0025ff0000000145f8ff45f08b45f08a0025ff0000008945fcff45f0837dfc000f8507000000c745fc00010000c745e800000000e903000000ff45e88b45fc3945e80f8d700000008b45f08a0025ff0000008a0da8045b00d3e08b4df888048dd2045b00ff45f08b45f08a0025ff0000008a0da8045b00d3e08b4df888048dd1045b00ff45f08b45f08a0025ff0000008a0da8045b00d3e08b4df888048dd0045b00ff45f08b45f8c60485d3045b0000ff45f8e981ffffffe92fffffff833df43c7100000f840c000000a1f43c710050ff1584057200680001000068d0045b00e8d603f6ff83c408a3f43c71006a00a1f43c710050a1e0035b0050e81bb0f1ff83c40c6a00a1f43c710050a1d0ac6d0050e805b0f1ff83c40c68d0045b0068000100006a00a1e0035b0050e8f7c3040068d0045b0068000100006a00a180736f0050e8e0c304005f5e5bc9c3"))
+
+
+    def test_wave240_rle_rows_bytes(self):
+        self.assert_bytes_at_va(0x004ED780, bytes.fromhex("558bec83ec1c535657a1840a5b008945ec8b45088945f8a1d4085b008945f0a1d0085b000305b0045b008945fcff4dec0f889a000000a1b0045b008945f4ff45f8c645e8000fbe45e80145f48b45fc3945f40f8d700000008b45f88a008845e8ff45f80fbe45e885c00f8c2a0000008b45f88945e4ff45f8660fbe45e8508b45e48a00508b45f0508b45f450e8df0d000083c410e92a0000000fbe45e8f7d88845e8660fbe45e8508b45f8508b45f0508b45f450e8570d000083c4100fbe45e80145f8e97dffffffff45f0e95dffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave240_rle_rows_alt_bytes(self):
+        self.assert_bytes_at_va(0x004ED860, bytes.fromhex("558bec83ec205356578b45088945ec8b45ec83c0048945f4c745f000000000c745e8000000008b45ec0fbf000305d4085b008945e88345ec028b45ec668b00668945f866ff4df80fbf45f885c00f8cdc000000817df0800200000f8dcf000000a1b0045b008945f08b45f48a008845fcff45f433c08a45fc85c00f8ea7000000817df0800200000f8d9a0000008b45f48a0025ff0000000145f0ff45f48b45f48a008845e4ff45f40fbe45e485c00f8d430000000fbe45e4f7d88845e48b45f48945e0ff45f4660fbe45e4508b45e08a00508b45e8508b45f050e8b10c000083c4100fbe45e40145f033c08a45fc488845fce92b000000660fbe45e4508b45f4508b45e8508b45f050e8220c000083c4100fbe45e40145f40fbe45e40145f0fe4dfce94cffffffff45e8e914ffffff5f5e5bc9c3"))
+
+
+    def test_wave239_timer_start_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x004ED570, bytes.fromhex("558bec83ec04535657c745fc000000008b4520508b451c508b4518508b4514508b4510508b450c508b450850e85ffdffff83c41c83f8010f85220000008b45105068b0e14e00e8d5a1f1ff83c408c745fc01000000c705ec035b00010000008b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave239_timer_memory_fill_bytes(self):
+        self.assert_bytes_at_va(0x004EDB60, bytes.fromhex("558bec5356576800fa00006a0aa1d8035b0050e876c0040083c40c5f5e5bc9c3"))
+
+
+    def test_wave239_timer_memory_copy_bytes(self):
+        self.assert_bytes_at_va(0x004EDB80, bytes.fromhex("558bec5356576800fa00008b450850a1d8035b0050e848c0040083c40c5f5e5bc9c3"))
+
+
+    def test_wave239_timer_cleanup_bytes(self):
+        self.assert_bytes_at_va(0x004EDD10, bytes.fromhex("558bec535657833dccb17100000f84240000006a1fa12c936e0050ff1584087200a1e4035b0050ff15e0057200c705ccb1710000000000e8e4070000837d08000f8406000000ff157c045b005f5e5bc9c3"))
+
+
+    def test_wave238_timer_control_close_bytes(self):
+        self.assert_bytes_at_va(0x004ED4C0, bytes.fromhex("558bec5356576a1fa12c936e0050ff15840872005f5e5bc9c3"))
+
+
+    def test_wave238_timer_probe_bytes(self):
+        self.assert_bytes_at_va(0x004ED4E0, bytes.fromhex("558bec83ec085356576a0033c066a1dc035b00506a1fa12c936e0050ff15800872008945fc837dfc000f855100000068ff00000068e0ac6d006801230000a148736f0050ff15a0087200c745f8e0ac6d006a0068dcb171008b45f850a12c936e0050e81902f6ff83c4106a01e8bf07000083c40433c0e90f000000e90a000000b801000000e900000000"))
+
+
+    def test_wave237_timer2_init_bytes(self):
+        self.assert_bytes_at_va(0x004ECF90, bytes.fromhex("558bec5356576a006a22e89165fcff83c408c605e00a5b0000c705040b5b005e01000068507540006850d04e006830d04e00e81911f6ff83c40c6a006a016a01680d4000006a026899010000683a02000068acb171006a02e85312f6ff83c4246a00e8d91af6ff83c4046830f20000a144736f005068b0b17100e83163f1ff83c40c6a0f6880d04e00e872a7f1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave237_display4f_bytes(self):
+        self.assert_bytes_at_va(0x004ED030, bytes.fromhex("558bec5356576a4fe8f3ecf1ff83c4045f5e5bc9c3"))
+
+
+    def test_wave237_refresh_gate_bytes(self):
+        self.assert_bytes_at_va(0x004ED050, bytes.fromhex("558bec535657833d10767100000f840a000000e8b8a8f1ffe8836dfdff5f5e5bc9c3"))
+
+
+    def test_wave236_driver_order_bytes(self):
+        self.assert_bytes_at_va(0x004ECA40, bytes.fromhex("558bec83ec5c535657c745fc00000000c70594c9690000000000c745f800000000e903000000ff45f8837df80d0f8d780000008b45f88bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f844b0000008a45f88b0d94c969008d0c4988444da8b8ffffff008b4df88bd18d0cc98d0c8a8d0c898d0c8903ca668b0c8d1cf6690081e1ffff00002bc18b0d94c969008d0c4989444da4ff0594c96900e97bffffff68101651006a06a194c96900508d45a450e823d1040083c410c745f800000000e903000000ff45f88b45f8390594c969000f8e480000008b45f88d04408a4445a825ff0000008bc88d04c08d04818d04808d048003c18d048530eb69008b4df889048dd00b5b008b45f88d04408a4445a88b4df88881b00a5b00e9a6ffffff5f5e5bc9c3"))
+
+
+    def test_wave236_driver_init_bytes(self):
+        self.assert_bytes_at_va(0x004EC960, bytes.fromhex("558bec535657e8d5000000c605e00a5b0000c705040b5b005e01000068507540006810ca4e0068f0c94e00e85017f6ff83c40c6a006a016a01680d4000006a026899010000683a020000688cb171006a02e88a18f6ff83c4246a00e81021f6ff83c4046830f20000a144736f00506890b17100e86869f1ff83c40c6a0f6870cb4e00e8a9adf1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave236_display4e_bytes(self):
+        self.assert_bytes_at_va(0x004EC9F0, bytes.fromhex("558bec5356576a4ee833f3f1ff83c4045f5e5bc9c3"))
+
+
+    def test_wave236_refresh_gate_bytes(self):
+        self.assert_bytes_at_va(0x004ECA10, bytes.fromhex("558bec535657833d10767100000f840a000000e8f8aef1ffe8c373fdff5f5e5bc9c3"))
+
+
+    def test_wave235_sort_compare_bytes(self):
+        self.assert_bytes_at_va(0x00511610, bytes.fromhex("558bec83ec085356578b45088b008945fc8b450c8b008945f88b45fc3945f80f830f000000b801000000e927000000e9220000008b45fc3945f80f860f000000b8ffffffffe90c000000e90700000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave235_sort_build_bytes(self):
+        self.assert_bytes_at_va(0x004EC420, bytes.fromhex("558bec81ecd8010000535657c70594c9690000000000c745fc00000000e903000000ff45fc837dfc4e0f8d810000008a45fc8b4dfc8d0c4988844d2cfeffffb8ffffff008b4dfc8bd1c1e1032bca8d0c898d0c892bca668b895adb6a0081e1ffff00002bc18b4dfc8d0c4989844d28feffff8b45fc8bc8c1e0032bc18d04808d04802bc18a8052db6a0025ff00000085c00f84140000008b45fc8d044083ac4528feffff14ff0594c96900e972ffffff68101651006a066a4e8d8528feffff50e83fd7040083c410c745fc00000000e903000000ff45fc837dfc4e0f8d350000008b45fc8d04408a84452cfeffff25ff0000008bc8c1e0032bc18d04808d04802bc10520db6a008b4dfc89048d100b5b00e9beffffff5f5e5bc9c3"))
+
+
+    def test_wave234_loader_init_bytes(self):
+        self.assert_bytes_at_va(0x004EBD80, bytes.fromhex("558bec5356576830f20000a144736f00506854b17100e8a575f1ff83c40c68507540006830c14e0068f0bd4e00e82e23f6ff83c40c6a006a016a01680d4000006a026899010000683a0200006864b171006a02e86824f6ff83c4246a00e8ee2cf6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave234_standings_init_bytes(self):
+        self.assert_bytes_at_va(0x004EC1C0, bytes.fromhex("558bec5356576a00e8737bfcff83c404685075400068a0c24e006820c24e00e8fc1ef6ff83c40c6a006a016a01680d4000006a026899010000683a0200006868b171006a02e83620f6ff83c4246a00e8bc28f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave234_timer_init_bytes(self):
+        self.assert_bytes_at_va(0x004EC330, bytes.fromhex("558bec5356576a006a22e8f171fcff83c408e8d9000000c605e00a5b0000c705040b5b005e010000685075400068f0c34e0068d0c34e00e8741df6ff83c40c6a006a016a01680d4000006a026899010000683a020000686cb171006a02e8ae1ef6ff83c4246a00e83427f6ff83c4046830f20000a144736f00506870b17100e88c6ff1ff83c40c6a0f6840c54e00e8cdb3f1ff83c4085f5e5bc9c3"))
+
+
+    def test_wave233_mode1_gate_a_bytes(self):
+        self.assert_bytes_at_va(0x004EBCF0, bytes.fromhex("558bec83ec08535657a1107671008945fce95f0000000fbf05025d64008945f8e928000000e8e6c6ffffe937000000e8cc80fdffe92d0000006a01e8d042f9ff83c404e91e000000e919000000837df8000f84ceffffff837df80a0f84ceffffffe9d3ffffffe919000000e914000000e90f000000837dfc010f8497ffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave233_mode1_gate_b_bytes(self):
+        self.assert_bytes_at_va(0x004EC2A0, bytes.fromhex("558bec83ec08535657a1107671008945fce95f0000000fbf05025d64008945f8e928000000e836c1ffffe937000000e81c7bfdffe92d0000006a01e8203df9ff83c404e91e000000e919000000837df8000f84ceffffff837df80a0f84ceffffffe9d3ffffffe919000000e914000000e90f000000837dfc010f8497ffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave233_display47_bytes(self):
+        self.assert_bytes_at_va(0x004EC3D0, bytes.fromhex("558bec5356576a47e853f9f1ff83c4045f5e5bc9c3"))
+
+
+    def test_wave233_refresh_gate_bytes(self):
+        self.assert_bytes_at_va(0x004EC3F0, bytes.fromhex("558bec535657833d10767100000f840a000000e818b5f1ffe8e379fdff5f5e5bc9c3"))
+
+
+    def test_wave232_commentary_dual_init_bytes(self):
+        self.assert_bytes_at_va(0x004EAE90, bytes.fromhex("558bec535657c605e00a5b0000c7057cbe710002000000c705040b5b005e010000833deeb25700000f840d0000006850754000e83872fbff83c4046830f20000a144736f00506820b17100e86084f1ff83c40c689a6e0000a1f03c7100506830b17100e84884f1ff83c40c685075400068d0af4e0068b0af4e00e8d131f6ff83c40c6a006a016a01680d4000006a026899010000683a0200006840b171006a02e80b33f6ff83c4240fbf05025d640083f80a0f8405000000e86359f6ff6a00e87c3bf6ff83c404833deeb25700000f84190000006a016840b04e00e820c8f1ff83c408e8c8000000e90f0000006a0f68f0b34e00e807c8f1ff83c408833deeb25700000f841200000068040100006844b17100e8d86df2ff83c4085f5e5bc9c3"))
+
+
+    def test_wave231_scroll_command_bytes(self):
+        self.assert_bytes_at_va(0x004EAD70, bytes.fromhex("558bec83ec04535657a1107671008945fce9d3000000833dfc537100000f840a0000006a00e826f0f1ff83c404e9df000000e859d6ffffe9d5000000e8dfa0ffffe9cb000000830594c969001033c0a01edb6a00483b0594c969000f8f1900000033c0a01edb6a0048a394c969006a006a03e83950f6ff83c4086a006a04e89d50f6ff83c4086a00e8d33cf6ff83c404e97c000000832d94c9690010833d94c96900000f8f160000006a006a04e8fe4ff6ff83c408c70594c96900000000006a006a03e85850f6ff83c4086a00e88e3cf6ff83c404e937000000e8815cf6ffe92d000000e928000000837dfc040f87e7ffffff8b45fcff24856dae4e0086ad4e00a2ad4e00acad4e00b6ad4e0005ae4e005f5e5bc9c3"))
+
+
+    def test_wave231_display_helper_bytes(self):
+        self.assert_bytes_at_va(0x004EAFB0, bytes.fromhex("558bec5356576a50e8730df2ff83c4045f5e5bc9c3"))
+
+
+    def test_wave231_simple_gate_bytes(self):
+        self.assert_bytes_at_va(0x004EAFD0, bytes.fromhex("558bec83ec04535657833d10767100000f8446000000e835c9f1ff0fbf05025d64008945fce919000000e801d4ffffe928000000e8e78dfdffe91e000000e919000000837dfc000f84ddffffff837dfc0a0f84ddffffffe9000000005f5e5bc9c3"))
+
+
+    def test_wave230_toggle_command_bytes(self):
+        self.assert_bytes_at_va(0x004EA670, bytes.fromhex("558bec83ec04535657a1107671008945fce9fa000000833dfc537100000f840a0000006a00e826f7f1ff83c404e906010000e859ddffffe9fc000000b8010000002b0594c96900a394c96900833d94c96900000f841e0000006a006a006a0f6a006a7068e4b071006a02e8a15cf6ff83c41ce9190000006a006a006a0d6a006a7068e8b071006a02e8835cf6ff83c41c6a00e8c943f6ff83c404e999000000c70598c96900100000006a006a04e86e57f6ff83c4086a006a03e8f256f6ff83c4086a00e89843f6ff83c404e968000000c70598c96900000000006a006a03e83d57f6ff83c4086a006a04e8c156f6ff83c4086a00e86743f6ff83c404e937000000e85a63f6ffe92d000000e928000000837dfc040f87e7ffffff8b45fcff248594a74e0086a64e00a2a64e00aca64e000fa74e0040a74e005f5e5bc9c3"))
+
+
+    def test_wave230_paged_init_bytes(self):
+        self.assert_bytes_at_va(0x004EA7B0, bytes.fromhex("558bec535657a1d08e6e00a304c76d0068a0140000a104c76d0005e03d00005068ecb07100e8668bf1ff83c40cc70594c969000000000068507540006870ad4e0068e0a84e00e8e538f6ff83c40c6a006a016a00680d4000006a006899010000683a02000068f8b071006a00e81f3af6ff83c4246a006a076a006a726a006867010000683a02000068fcb071006a00e8fc39f6ff83c42433c0a01edb6a0083f8100f8c5d0000006a006a056a0068274000006a00689901000068f40100006800b171006a00e8c639f6ff83c4246a006a036a0068254000006a00689901000068ae0100006804b171006a00e8a039f6ff83c4246a00a10c7671004850e86f55f6ff83c4080fbf05025d640083f80a0f8405000000e8e75ff6ff6a00e80042f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave229_commentary_extended_init_bytes(self):
+        self.assert_bytes_at_va(0x004E9F30, bytes.fromhex("558bec535657e895feffffa39cc96900c70594c9690000000000c70598c96900000000006840ce0000a104c76d005068a0b07100e8d793f1ff83c40c6840290000a104c76d0005c07b00005068acb07100e8ba93f1ff83c40c68507540006870a64e006870a04e00e84341f6ff83c40c6a006a016a00680d4000006a026899010000683a02000068b8b071006a02e87d42f6ff83c4246a006a0d6a006a706a026899010000686801000068bcb071006a02e85a42f6ff83c4246a006a056a0068274000006a02689901000068f401000068c0b071006a02e83442f6ff83c4246a006a036a0068254000006a02689901000068ae01000068c4b071006a02e80e42f6ff83c4246a006a04e8e25df6ff83c4080fbf05025d640083f80a0f8405000000e85a68f6ff6a00e8734af6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave228_results_init_bytes(self):
+        self.assert_bytes_at_va(0x004E9040, bytes.fromhex("558bec53565768e03d0000a104c76d00506844b07100e8e5a2f1ff83c40c0fbf05025d640083f80a0f851800000068a0140000a104c76d00506850b07100e8bda2f1ff83c40ce8450d0000a39cc96900c70598c9690000000000685075400068208e4e006860914e00e83250f6ff83c40c6a006a016a01680d4000006a026899010000683a0200006860b071006a02e86c51f6ff83c4246a006a056a0068274000006a02689901000068f40100006864b071006a02e84651f6ff83c4246a006a036a0068254000006a02689901000068ae0100006868b071006a02e82051f6ff83c4246a006a03e8f46cf6ff83c4080fbf05025d640083f80a0f8405000000e86c77f6ff6a00e88559f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave228_simple_init_bytes(self):
+        self.assert_bytes_at_va(0x004E9750, bytes.fromhex("558bec53565768f8d40000a144736f0050687cb07100e8d59bf1ff83c40c685075400068208e4e0068d0974e00e85e49f6ff83c40c6a006a016a01680d4000006a026899010000683a020000688cb071006a02e8984af6ff83c4240fbf05025d640083f80a0f8405000000e8f070f6ff6a00e80953f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave227_commentary_group_counter_bytes(self):
+        self.assert_bytes_at_va(0x004E9DD0, bytes.fromhex("558bec83ec0c535657c745f800000000c745f400000000e903000000ff45f8837df81a0f8d20010000c745fc00000000e903000000ff45fc837dfc4e0f8d020100008b45fc8bc8c1e0032bc18d04808d04802bc18a8058db6a0025ff0000003b45f80f85d70000008b45fc8bc8c1e0032bc18d04808d04802bc18a8022db6a0025ff00000083f8020f8d680000008b45fc8bc8c1e0032bc18d04808d04802bc18a8021db6a0025ff00000083f80e0f84420000008b45fc8bc8c1e0032bc18d04808d04802bc18a8021db6a0025ff0000008bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8020f85260000008b45fc8bc8c1e0032bc18d04808d04802bc1668b805adb6a0025ffff000085c00f8e230000008b45f825ffff0000c1e0108b4dfc81e1ffff00000bc18b4df489048d30746b00ff45f4e9f1feffffe9d3feffff8b45f4e9000000005f5e5bc9c3"))
+
+
+    def test_wave226_commentary_pager_callback_bytes(self):
+        self.assert_bytes_at_va(0x004E8E20, bytes.fromhex("558bec83ec10535657a1107671008945f4e9dc010000833dfc537100000f840a0000006a00e8760ff2ff83c404e9e40100000fbf05025d64008945f0e928000000e89af5ffffe937000000e880affdffe92d0000006a01e88471f9ff83c404e91e000000e919000000837df0000f84ceffffff837df00a0f84ceffffffe9d3ffffffe98f0100000fbe05f08e6e0083f80a0f8516000000a190507100c1e0068b804c576e008945fce911000000a110767100c1e0068b809c2f69008945fc837dfc640f8e0a000000e8e37bf6ffe944010000833d9cc96900000f842c000000830598c9690010a198c9690083c0103b059cc969000f8c0c0000006a006a02e8fd6ef6ff83c408e916000000c70598c96900100000006a006a02e8e26ef6ff83c4086a006a03e8466ff6ff83c4086a00e87c5bf6ff83c404e9da0000000fbe05f08e6e0083f80a0f8516000000a190507100c1e0068b804c576e008945f8e911000000a110767100c1e0068b809c2f69008945f8837df8640f8e0a000000e82e7bf6ffe98f000000832d98c96900100f841b000000833d9cc96900000f8433000000a198c9690083e8100f85250000006a006a02e8b86ef6ff83c408833d98c96900000f850c0000006a006a03e82f6ef6ff83c4086a00e8d55af6ff83c404e933000000e8c87af6ffe929000000e924000000837df4030f87e7ffffff8b45f4ff248526904e00368e4e00528e4e00a78e4e005c8f4e005f5e5bc9c3"))
+
+
+    def test_wave225_commentary_mode_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004E8D00, bytes.fromhex("558bec83ec0c535657a1107671008945f8e9da000000833dfc537100000f840a0000006a00e89610f2ff83c404e9e1000000e8e9affbff0fbf05025d64008945f4e928000000e8b5f6ffffe937000000e89bb0fdffe92d0000006a01e89f72f9ff83c404e91e000000e919000000837df4000f84ceffffff837df40a0f84ceffffffe9d3ffffffe9870000000fbe05f08e6e0083f80a0f8516000000a190507100c1e0068b804c576e008945fce911000000a110767100c1e0068b809c2f69008945fc837dfc640f8e0a000000e8fe7cf6ffe905000000e874820300e932000000e8ea7cf6ffe928000000e923000000837df8000f841cffffff837df8010f842effffff837df8020f847effffffe9ceffffff5f5e5bc9c3"))
+
+
+    def test_wave224_hint_paint_bytes(self):
+        self.assert_bytes_at_va(0x004E8410, bytes.fromhex("558bec83ec04535657c605f8d46d000b68ff00000068e0ac6d0068911b0000a148736f0050ff15a0087200c745fce0ac6d006a006a4668400100008b45fc50e8acb8f1ff83c4106a1468e8af7100e81d99f2ff83c4085f5e5bc9c3"))
+
+
+    def test_wave224_menu_gate_bytes(self):
+        self.assert_bytes_at_va(0x004E85A0, bytes.fromhex("558bec83ec085356570fbf0524eb690085c00f857500000033c0a01edb6a0085c00f856600000068ff00000068008a6e0068961b0000a148736f0050ff15a0087200c745fc008a6e0068ff00000068e0ac6d0068951b0000a148736f0050ff15a0087200c745f8e0ac6d006a308b45fc508b45f850a12c936e0050e84051f6ff83c410e914000000e90a0000006a04e8ece7f1ff83c404e814000000"))
+
+
+    def test_wave224_menu_init_bytes(self):
+        self.assert_bytes_at_va(0x004E8650, bytes.fromhex("558bec535657c7059cc9690000000000685075400068008d4e006810874e00e86c5af6ff83c40c6a006a016a01680d4000006a026899010000683a0200006804b071006a02e8a65bf6ff83c4240fbf05025d640083f80a0f854500000068a0140000a104c76d0005a0140000506808b07100e879acf1ff83c40c6a006a036a016a726a02689901000068f40100006814b071006a02e8565bf6ff83c424e905000000e8b981f6ff6a00e8d263f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave223_commentary_wrap_draw_bytes(self):
+        self.assert_bytes_at_va(0x004E7F30, bytes.fromhex("558bec81ecdc000000535657c745f0000000008d8528ffffff8945fc8b4508508b45fc50e8351c050083c4088b4518508b45fc50e8d7fdf1ff83c4088945f48b451c3945f40f8f2c0000008a4514a2f8d46d008b4518508b4510508b450c508b45fc50e868bdf1ff83c410c745f001000000e9f60000008b45fc50e8f01b050083c40448898524ffffffe906000000ff8d24ffffff83bd24ffffff000f8ccb0000008b8524ffffff8b4dfc8a04088845f80fbe45f883f8200f840d0000000fbe45f883f82d0f859d0000008b8524ffffff8b4dfcc60408008b4518508b45fc50e82bfdf1ff83c4088945f48b451c3945f40f8f620000008b4518508b4510508b450c508b45fc50e8c4bcf1ff83c410837d18090f840a000000837d180a0f85090000008345101be9040000008345100f8b8524ffffff400145fc8b45fc0fbe0085c00f8507000000c745f001000000e919000000e90f0000008a45f88b8d24ffffff8b55fc880411e922ffffff837df0000f84b5feffff"))
+
+
+    def test_wave222_alt_init_bytes(self):
+        self.assert_bytes_at_va(0x004E80B0, bytes.fromhex("558bec5356578b4510a3f4425b008a4508a242b15b008b450ca348b15b0066c705f0425b0000006a006a0033c08a45085068900c5b00e815daffff83c410c70544b15b00900c5b0068a0140000a104c76d005068d8af7100e833b2f1ff83c40c685075400068d0814e006860814e00e8bc5ff6ff83c40c6a006a016a00680d4000006a006899010000683a02000068e4af71006a01e8f660f6ff83c4246a00e87c69f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave222_paint_preserve_bytes(self):
+        self.assert_bytes_at_va(0x004E8160, bytes.fromhex("558bec83ec1053565733c0a080795b008945f833c0a081795b008945f033c0a082795b008945fca194c969008945f4c70594c9690000000000a042b15b00a280795b00e848f9ffff8b45f4a394c969008a45f8a280795b008a45f0a281795b008a45fca282795b005f5e5bc9c3"))
+
+
+    def test_wave222_confirm_callback_bytes(self):
+        self.assert_bytes_at_va(0x004E81D0, bytes.fromhex("558bec81ec34010000535657833d10767100010f85bb00000033c0a042b15b0083f8200f85a500000068ff00000068e0ac6d00683f1f0000a148736f0050ff15a0087200c785d0feffffe0ac6d00a148b15b0050e847e1fbff83c404508b85d0feffff508d85d4feffff50e88419050083c40c68ff00000068008a6e0068de1e0000a148736f0050ff15a0087200c785ccfeffff008a6e006a008b85ccfeffff508d85d4feffff50a12c936e0050e8dd54f6ff83c410a148b15b00506a1b0fbf05e0c76d0050e8f5d0f8ff83c40cff15f4425b005f5e5bc9c3"))
+
+
+    def test_wave221_commentary_paint_callback_bytes(self):
+        self.assert_bytes_at_va(0x004E7AF0, bytes.fromhex("558bec83ec6c535657a194c969008d04408d0480c1e004030544b15b008945f8c605f8d46d000a8b45f8f680ec000000010f84f10000006a37e80242f2ff83c40468400100006a0a6a0a6a4068ba0000008b45f850e8e603000083c4188b45f8f680ec000000020f847d0000008b45f80fbf80e800000083f84e0f8e0c0000008b45f866c780e800000000008b45f80fbf80e800000050e8f4c9f2ff83c404506898af71008d459c50e82620050083c40c6a018d4598508d459c50e890b7f1ff83c40c85c00f851a0000008b45f805c80000005068a8af71008d459c50e8f21f050083c40ce91a0000008b45f805c80000005068b0af71008d459c50e8d31f050083c40c6a37685e01000068000100006a4168680100008d459c50e8d0a1f2ff83c418e95f0000006a36e81141f2ff83c404684e0200006a0a6a0a680e01000068410100008b45f850e8f202000083c4188b45f805c80000005068b8af71008d459c50e86c1f050083c40c6a2768c8000000684e0200006a406a1a8d459c50e86ca1f2ff83c4180fbf0524eb69008a806062710025ff00000083e8038945fc0fbf0524eb69008a807862710025ff000000894594837dfc000f8d070000008345fc1fff4d940fbf05025d640083f80a0f853d00000033c0a094a05c008bc88d04808d04c02bc183b884a15c00000f841f0000000fbf0520617100506a0b8b45fc508d459c50e806d7f8ff83c410e91c0000000fbf0520617100508b4594508b45fc508d459c50e8e5d6f8ff83c4106a076a056862020000a194c9690083c00750e87bbaf1ff83c4106a0768b60100006a198d459c50e856bcf1ff83c4105f5e5bc9c3"))
+
+
+    def test_wave220_commentary_mode_callback_bytes(self):
+        self.assert_bytes_at_va(0x004E7D60, bytes.fromhex("558bec83ec0c5356570fbe05f08e6e0083f80a0f8516000000a190507100c1e0068b804c576e008945f8e911000000a110767100c1e0068b809c2f69008945f88b45f88945f4e94e01000033c0a070ac710085c00f8428000000c60570ac710000a074ac7100a26cac710068ae00000068307a5b006880795b00e8031e050083c40c6a006a00e88584f6ff83c4080fbf05025d640085c00f850a000000e89e32f2ffe91f0000000fbf05025d640083f80a0f850a000000e8d4bffdffe905000000e8ba69feffe9f9000000ff0594c96900a144b15b000fbf8060360000483b0594c969000f850c0000006a006a02e8cd7ff6ff83c4086a006a03e83180f6ff83c4086a00e8676cf6ff83c404e9b3000000ff0d94c969000f850c0000006a006a03e89a7ff6ff83c4086a006a02e8fe7ff6ff83c4086a00e8346cf6ff83c404e9800000006a00a12c936e0050ff15980872008945fc6a006a6468000800008b45fc50ff15c407720068c0af71006a646a008b45fc50ff15c4077200e944000000e8eba2feffe93a000000e8e18bf6ffe930000000e92b000000ff4df4837df4040f87e4ffffff8b45f4ff2485107f4e00"))
+
+
+    def test_wave219_command_loop_4e82b0_bytes(self):
+        self.assert_bytes_at_va(0x004E82B0, bytes.fromhex("558bec83ec045356576a016a046a04e8ecd6ffff83c40cc745fc00000000e903000000ff45fc837dfc360f8d1f000000837dfc220f84100000006a016a048b45fc50e8b9d6ffff83c40ce9d4ffffff6a016a2b6a0ae8a6d6ffff83c40cc60580795b000a5f5e5bc9c3"))
+
+
+    def test_wave219_command_loop_4e8320_bytes(self):
+        self.assert_bytes_at_va(0x004E8320, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc0d0f8d3a0000006a008b45fc506a23e861d6ffff83c40c6a008b45fc506a24e851d6ffff83c40c6a008b45fc506a136800435b00e88cd7ffff83c410e9b9ffffff5f5e5bc9c3"))
+
+
+    def test_wave219_command_loop_4e8390_bytes(self):
+        self.assert_bytes_at_va(0x004E8390, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc360f8d1a0000006a008b45fc506a056800435b00e83cd7ffff83c410e9d9ffffff5f5e5bc9c3"))
+
+
+    def test_wave218_commentary_command_callback_bytes(self):
+        self.assert_bytes_at_va(0x004E7A80, bytes.fromhex("558bec53565733c0a044a66b0085c00f8451000000833d78507100610f8505000000e809080000833d78507100640f8505000000e8d7080000833d78507100740f8505000000e855080000833d78507100630f850e0000006a006a006a00e8cddeffff83c40c5f5e5bc9c3"))
+
+
+    def test_wave217_commentary_mode_entry_bytes(self):
+        self.assert_bytes_at_va(0x004E7900, bytes.fromhex("558bec5356578b450ca344b15b000fbf05025d640083f80a0f8405000000e88dc2fcff8b4508a394c96900a1d08e6e00a304c76d0068e03d0000a104c76d00506880af7100e8f6b9f1ff83c40c68807a4e0068607d4e0068f07a4e00e87f67f6ff83c40c6a006a016a00680d4000006a006899010000683a020000688caf71006a01e8b968f6ff83c424a144b15b000fbf806036000083f8010f8e9e0000006a006a056a0068274000006a00689901000068f40100006890af71006a02e87e68f6ff83c4246a006a036a0068254000006a00689901000068ae0100006894af71006a03e85868f6ff83c4246a0a6a0a6a2868820000006a04e8036ef6ff83c414837d08000f85110000006a006a03e80d84f6ff83c408e922000000a144b15b000fbf8060360000483b45080f8f0c0000006a006a02e8e683f6ff83c4086a0a6a0a68b80100006a0a6a05e8b16df6ff83c4140fbf05025d640083f80a0f8405000000e8698ef6ff6a00e8a285f6ff83c4046a00e85870f6ff83c4045f5e5bc9c3"))
+
+
+    def test_wave216_commentary_word_get_bytes(self):
+        self.assert_bytes_at_va(0x004E5AE0, bytes.fromhex("558bec5356570fbf0560795b00e9000000005f5e5bc9c3"))
+
+
+    def test_wave216_commentary_predicate_bytes(self):
+        self.assert_bytes_at_va(0x004E7850, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc8b45080fbf80603600003b45fc0f8e300000008b45fc8d04408d0480c1e0048b4d080fbf8408e600000033c98a4d0c3bc10f850700000033c0e90f000000e9baffffffb801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave216_commentary_mode_zero_bytes(self):
+        self.assert_bytes_at_va(0x004E78C0, bytes.fromhex("558bec53565768e07a5b006a00e82e00000083c4085f5e5bc9c3"))
+
+
+    def test_wave216_commentary_mode_table_bytes(self):
+        self.assert_bytes_at_va(0x004E78E0, bytes.fromhex("558bec5356576800435b008b450850e80c00000083c4085f5e5bc9c3"))
+
+
+    def test_wave215_commentary_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004E59B0, bytes.fromhex("558bec83ec045356578b45088945fce9b600000066c70560795b00000066c70540b15b00000066c705b0e75b00000066c705f0425b000000c6056cac710000c60574ac710000c60570ac710000e9d00000008b4510508b450c508b45085068e07a5b00e8e800000083c410e9b20000008b4510508b450c508b4508506800435b00e8ca00000083c410e9940000008b4508506800435b00e8041e000083c40885c00f84190000008b4510508b450c508b4508506800435b00e89300000083c410e95d000000e958000000837dfc280f87baffffff8b45fc8a80a95a4e0025ff000000ff2485995a4e00c4594e00025a4e00205a4e003e5a4e0000030303030303030303030303030303030303030303030303030303030303030303010202020202025f5e5bc9c3"))
+
+
+    def test_wave215_commentary_event_write_bytes(self):
+        self.assert_bytes_at_va(0x004C3C40, bytes.fromhex("558bec83ec10535657c645f00033c0a008a05c008945f833c08a450c8bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8010f8405000000e99f0000008a45088b4df88bd18d0c898d0cc92bca888180a15c008a450c8b4df88bd18d0c898d0cc92bca888181a15c008a45108b4df88bd18d0c898d0cc92bca888182a15c008d45148945f48345f4048b45f48b40fc8945fc8b45fc33c98a4df08b55f88bda8d14928d14d22bd389848a84a15c00fe45f0837dfcff0f840e00000033c08a45f083f80a0f82bcffffffc745f400000000ff0598a05c00fe0508a05c005f5e5bc9c3"))
+
+
+    def test_wave214_commentary_reset_bytes(self):
+        self.assert_bytes_at_va(0x004C3C10, bytes.fromhex("558bec535657c60508a05c0000c70598a05c0000000000c60582a15c00015f5e5bc9c3"))
+
+
+    def test_wave214_lookup_6b3d31_bytes(self):
+        self.assert_bytes_at_va(0x00441650, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d290000008b45fc8bc88d04c08d04410fbe0485313d6b003b45080f85080000008b45fce90f000000e9caffffffb80e000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave214_lookup_6ac4e1_bytes(self):
+        self.assert_bytes_at_va(0x004416B0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d290000008b45fc8bc88d04c08d04410fbe0485e1c46a003b45080f85080000008b45fce90f000000e9caffffffb80e000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave214_lookup_6ad151_bytes(self):
+        self.assert_bytes_at_va(0x00441710, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d290000008b45fc8bc88d04c08d04410fbe048551d16a003b45080f85080000008b45fce90f000000e9caffffffb80e000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave214_lookup_69d241_bytes(self):
+        self.assert_bytes_at_va(0x00441770, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d2b0000008b45fc8bc88d04808d048003c10fbe844041d269003b45080f85080000008b45fce90f000000e9c8ffffffb80e000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave214_lookup_pair_6adb21_bytes(self):
+        self.assert_bytes_at_va(0x004417D0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc4e0f8d5a0000008b45fc8bc8c1e0032bc18d04808d04802bc18a8021db6a0025ff0000003b45080f852f0000008b45fc8bc8c1e0032bc18d04808d04802bc18a8022db6a0025ff0000003b450c0f85090000008b45fc40e90c000000e999ffffff33c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave213_save_write_load_table_bytes(self):
+        self.assert_bytes_at_va(0x004B07F0, bytes.fromhex("558bec83ec0853565766c745fc01006a028d45fc508b450850ff151006720083f8ff0f850700000033c0e9e50f000066c745fc00006a028d45fc508b450850ff151006720083f8ff0f850700000033c0e9bf0f0000a13ce5660050e82894080083c404668945f86a028d45f8508b450850ff151006720083f8ff0f850700000033c0e98d0f00008b45f825ffff000050a1a88b6300508b450850ff151006720083f8ff0f850700000033c0e9640f000066c745f85c056a028d45f8508b450850ff151006720083f8ff0f850700000033c0e93e0f00008b45f825ffff00005068b01565008b450850ff151006720083f8ff0f850700000033c0e9160f000068f801000068e00769008b450850ff151006720083f8ff0f850700000033c0e9f20e000068f801000068900f68008b450850ff151006720083f8ff0f850700000033c0e9ce0e00006a02685c7464008b450850ff151006720083f8ff0f850700000033c0e9ad0e00006a0168b6d366008b450850ff151006720083f8ff0f850700000033c0e98c0e00006a0168371166008b450850ff151006720083f8ff0f850700000033c0e96b0e00006a0168401265008b450850ff151006720083f8ff0f850700000033c0e94a0e00006a0268005d64008b450850ff151006720083f8ff0f850700000033c0e9290e00006a02682cdb67008b450850ff151006720083f8ff0f850700000033c0e9080e00006a0268f08c63008b450850ff151006720083f8ff0f850700000033c0e9e70d00006a0268788771008b450850ff151006720083f8ff0f850700000033c0e9c60d00006a0268782c66008b450850ff151006720083f8ff0f850700000033c0e9a50d0000682c01000068101165008b450850ff151006720083f8ff0f850700000033c0e9810d000068220200006840dc66008b450850ff151006720083f8ff0f850700000033c0e95d0d0000682202000068501265008b450850ff151006720083f8ff0f850700000033c0e9390d0000682202000068108863008b450850ff151006720083f8ff0f850700000033c0e9150d000068b60d000068706664008b450850ff151006720083f8ff0f850700000033c0e9f10c00006a276810dc66008b450850ff151006720083f8ff0f850700000033c0e9d00c00006a2768607464008b450850ff151006720083f8ff0f850700000033c0e9af0c00006a2768e05d64008b450850ff151006720083f8ff0f850700000033c0e98e0c00006a0268c65f64008b450850ff151006720083f8ff0f850700000033c0e96d0c00006a0468d0db67008b450850ff151006720083f8ff0f850700000033c0e94c0c00006a026808e566008b450850ff151006720083f8ff0f850700000033c0e92b0c00006a4e6800d266008b450850ff151006720083f8ff0f850700000033c0e90a0c00006a0168371166008b450850ff151006720083f8ff0f850700000033c0e9e90b0000683801000068408a63008b450850ff151006720083f8ff0f850700000033c0e9c50b00006a2768501b65008b450850ff151006720083f8ff0f850700000033c0e9a40b00006a01682adb67008b450850ff151006720083f8ff0f850700000033c0e9830b00006a0168da5d64008b450850ff151006720083f8ff0f850700000033c0e9620b00006a0168c6d967008b450850ff151006720083f8ff0f850700000033c0e9410b00006a016868d266008b450850ff151006720083f8ff0f850700000033c0e9200b00006a0168688771008b450850ff151006720083f8ff0f850700000033c0e9ff0a00006a01686c8771008b450850ff151006720083f8ff0f850700000033c0e9de0a00006a0468741465008b450850ff151006720083f8ff0f850700000033c0e9bd0a00006a026864d266008b450850ff151006720083f8ff0f850700000033c0e99c0a00006a02685c7464008b450850ff151006720083f8ff0f850700000033c0e97b0a00006a02684ed266008b450850ff151006720083f8ff0f850700000033c0e95a0a00006a0168328a63008b450850ff151006720083f8ff0f850700000033c0e9390a000068b600000068e01465008b450850ff151006720083f8ff0f850700000033c0e9150a00006a0468d0db67008b450850ff151006720083f8ff0f850700000033c0e9f40900006a0268081266008b450850ff151006720083f8ff0f850700000033c0e9d309000068e605000068806064008b450850ff151006720083f8ff0f850700000033c0e9af0900006a0268d4db67008b450850ff151006720083f8ff0f850700000033c0e98e0900006a2768307464008b450850ff151006720083f8ff0f850700000033c0e96d0900006a0168b2d366008b450850ff151006720083f8ff0f850700000033c0e94c0900006a0268d85d64008b450850ff151006720083f8ff0f850700000033c0e92b0900006a1068a01565008b450850ff151006720083f8ff0f850700000033c0e90a0900006a0268781b65008b450850ff151006720083f8ff0f850700000033c0e9e90800006a02686cd266008b450850ff151006720083f8ff0f850700000033c0e9c80800006a026808d466008b450850ff151006720083f8ff0f850700000033c0e9a70800006a01682bdb67008b450850ff151006720083f8ff0f850700000033c0e9860800006a04680cd466008b450850ff151006720083f8ff0f850700000033c0e9650800006a01686cb261008b450850ff151006720083f8ff0f850700000033c0e9440800006a0168d11065008b450850ff151006720083f8ff0f850700000033c0e9230800006a0168338a63008b450850ff151006720083f8ff0f850700000033c0e9020800006a016861d266008b450850ff151006720083f8ff0f850700000033c0e9e10700006a0168f81066008b450850ff151006720083f8ff0f850700000033c0e9c0070000684001000068b08b63008b450850ff151006720083f8ff0f850700000033c0e99c070000682c01000068101165008b450850ff151006720083f8ff0f850700000033c0e9780700006a0168401265008b450850ff151006720083f8ff0f850700000033c0e95707000068b60d000068706664008b450850ff151006720083f8ff0f850700000033c0e9330700006a0268ccd366008b450850ff151006720083f8ff0f850700000033c0e9120700006a026862d266008b450850ff151006720083f8ff0f850700000033c0e9f10600006a0268ce1465008b450850ff151006720083f8ff0f850700000033c0e9d00600006a026850d266008b450850ff151006720083f8ff0f850700000033c0e9af0600006a0168d0d366008b450850ff151006720083f8ff0f850700000033c0e98e0600006a0168577464008b450850ff151006720083f8ff0f850700000033c0e96d0600006a016860d266008b450850ff151006720083f8ff0f850700000033c0e94c0600006a01682ed867008b450850ff151006720083f8ff0f850700000033c0e92b0600006a0168ca5f64008b450850ff151006720083f8ff0f850700000033c0e90a0600006a0268bcd366008b450850ff151006720083f8ff0f850700000033c0e9e90500006a0168b6d366008b450850ff151006720083f8ff0f850700000033c0e9c80500006a0168d01065008b450850ff151006720083f8ff0f850700000033c0e9a70500006a286870de66008b450850ff151006720083f8ff0f850700000033c0e9860500006a0268c0d366008b450850ff151006720083f8ff0f850700000033c0e9650500006a02682cd867008b450850ff151006720083f8ff0f850700000033c0e9440500006a016807e566008b450850ff151006720083f8ff0f850700000033c0e9230500006a0268961565008b450850ff151006720083f8ff0f850700000033c0e9020500006a02680c1b65008b450850ff151006720083f8ff0f850700000033c0e9e10400006a0268d21065008b450850ff151006720083f8ff0f850700000033c0e9c00400006a02685a7464008b450850ff151006720083f8ff0f850700000033c0e99f0400006a02680a1266008b450850ff151006720083f8ff0f850700000033c0e97e0400006a026866d266008b450850ff151006720083f8ff0f850700000033c0e95d0400006a0268acd166008b450850ff151006720083f8ff0f850700000033c0e93c0400006a0168001166008b450850ff151006720083f8ff0f850700000033c0e91b0400006a02686ad266008b450850ff151006720083f8ff0f850700000033c0e9fa0300006a0e68101b65008b450850ff151006720083f8ff0f850700000033c0e9d9030000680e03000068b0cb69008b450850ff151006720083f8ff0f850700000033c0e9b5030000680e03000068a01c6b008b450850ff151006720083f8ff0f850700000033c0e991030000680e0300006880336b008b450850ff151006720083f8ff0f850700000033c0e96d030000680e0300006830cf69008b450850ff151006720083f8ff0f850700000033c0e94903000068860100006840d867008b450850ff151006720083f8ff0f850700000033c0e925030000688601000068405e64008b450850ff151006720083f8ff0f850700000033c0e9010300006a2768d08967008b450850ff151006720083f8ff0f850700000033c0e9e00200006a2768b05d64008b450850ff151006720083f8ff0f850700000033c0e9bf0200006a2768105e64008b450850ff151006720083f8ff0f850700000033c0e99e0200006a2768808b63008b450850ff151006720083f8ff0f850700000033c0e97d0200006a2768201b65008b450850ff151006720083f8ff0f850700000033c0e95c0200006a276810e566008b450850ff151006720083f8ff0f850700000033c0e93b0200006a276800db67008b450850ff151006720083f8ff0f850700000033c0e91a0200006a2768e0db67008b450850ff151006720083f8ff0f850700000033c0e9f90100006a026852d266008b450850ff151006720083f8ff0f850700000033c0e9d80100006a0268025d64008b450850ff151006720083f8ff0f850700000033c0e9b70100006a0268d01465008b450850ff151006720083f8ff0f850700000033c0e9960100006a0268ac5d64008b450850ff151006720083f8ff0f850700000033c0e9750100006a0268b0d366008b450850ff151006720083f8ff0f850700000033c0e9540100006a0268008863008b450850ff151006720083f8ff0f850700000033c0e9330100006a0268c85f64008b450850ff151006720083f8ff0f850700000033c0e9120100006a026808e566008b450850ff151006720083f8ff0f850700000033c0e9f10000006a0268782c66008b450850ff151006720083f8ff0f850700000033c0e9d00000006a0268005d64008b450850ff151006720083f8ff0f850700000033c0e9af0000006a0268f08c63008b450850ff151006720083f8ff0f850700000033c0e98e0000006a02682cdb67008b450850ff151006720083f8ff0f850700000033c0e96d0000006a0168a78b63008b450850ff151006720083f8ff0f850700000033c0e94c0000006a02686eb261008b450850ff151006720083f8ff0f850700000033c0e92b0000006a026862b261008b450850ff151006720083f8ff0f850700000033c0e90a000000b801000000e9000000005f5e5bc9c3cccccccccccccc"))
+
+
+    def test_wave212_save_write_table_bytes(self):
+        self.assert_bytes_at_va(0x004B00D0, bytes.fromhex("558bec83ec0453565766c745fc01006a028d45fc508b450850ff151006720083f8ff0f850700000033c0e9a604000066c745fc03006a028d45fc508b450850ff151006720083f8ff0f850700000033c0e980040000683201000068186171008b450850ff151006720083f8ff0f850700000033c0e95c0400006a6068d0ce69008b450850ff151006720083f8ff0f850700000033c0e93b0400006a0268e0c76d008b450850ff151006720083f8ff0f850700000033c0e91a0400006a1468f00a5b008b450850ff151006720083f8ff0f850700000033c0e9f903000068a402000068302e6b008b450850ff151006720083f8ff0f850700000033c0e9d503000068a01700006880476b008b450850ff151006720083f8ff0f850700000033c0e9b103000068b40000006810ec6b008b450850ff151006720083f8ff0f850700000033c0e98d03000068b40000006850e76b008b450850ff151006720083f8ff0f850700000033c0e96903000068d80000006830fa6d008b450850ff151006720083f8ff0f850700000033c0e945030000685401000068d02c6b008b450850ff151006720083f8ff0f850700000033c0e92103000068940000006840c46a008b450850ff151006720083f8ff0f850700000033c0e9fd02000068900b000068f0656b008b450850ff151006720083f8ff0f850700000033c0e9d902000068940000006810d166008b450850ff151006720083f8ff0f850700000033c0e9b50200006a026824eb69008b450850ff151006720083f8ff0f850700000033c0e9940200006a01681edb6a008b450850ff151006720083f8ff0f850700000033c0e9730200006a1a68e0805c008b450850ff151006720083f8ff0f850700000033c0e952020000684c9500006890eb5b008b450850ff151006720083f8ff0f850700000033c0e92e0200006a01686cac71008b450850ff151006720083f8ff0f850700000033c0e90d0200006a696880795b008b450850ff151006720083f8ff0f850700000033c0e9ec01000068b400000068108b6e008b450850ff151006720083f8ff0f850700000033c0e9c801000068220200006840dc66008b450850ff151006720083f8ff0f850700000033c0e9a40100006a0668c0d366008b450850ff151006720083f8ff0f850700000033c0e98301000068b600000068e01465008b450850ff151006720083f8ff0f850700000033c0e95f01000068623600006800435b008b450850ff151006720083f8ff0f850700000033c0e93b010000686236000068e07a5b008b450850ff151006720083f8ff0f850700000033c0e91701000068623600006850b15b008b450850ff151006720083f8ff0f850700000033c0e9f30000006888a400006840e566008b450850ff151006720083f8ff0f850700000033c0e9cf0000006888a4000068802c66008b450850ff151006720083f8ff0f850700000033c0e9ab000000682601000068d0d967008b450850ff151006720083f8ff0f850700000033c0e9870000006a2768607464008b450850ff151006720083f8ff0f850700000033c0e966000000680e03000068b0cb69008b450850ff151006720083f8ff0f850700000033c0e9420000006a2768101166008b450850ff151006720083f8ff0f850700000033c0e9210000006a016837dc66008b450850ff151006720083f8ff0f850700000033c0e9000000005f5e5bc9c3cccccccccccc"))
+
+
+    def test_wave211_save_conditional_read_bytes(self):
+        self.assert_bytes_at_va(0x004B05B0, bytes.fromhex("558bec83ec145356576a048d45fc508b450850ff15200672006a048d45f8508b450850ff15200672000fbf05005d64008bc8c1e00903c103c18d04408b0da88b63000fbf4408243b45fc0f85410000000fbf05005d64008bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc18a8022db6a0025ff0000003b45f80f846600000068ff00000068e0ac6d0068b6170000a148736f0050ff15a0087200c745f0e0ac6d0068ff00000068e0ac6d0068b5170000a148736f0050ff15a0087200c745ece0ac6d006a308b45f0508b45ec50a12c936e0050e8c6d0f9ff83c410b801000000e9ec000000c745f400000000e903000000ff45f40fbf056ad266003b45f40f8ec30000008b45f48bc8c1e00903c103c18d04408b0da88b63000fbf4408243b45fc0f859b0000008b45f48bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc18a8022db6a0025ff0000003b45f80f855e00000068180100008b45f48bc8c1e00903c103c18d04400305a88b6300059a010000508b450850ff152006720068180100008b45f48bc8c1e00903c103c18d04400305a88b630005ca030000508b450850ff1520067200b801000000e90f000000e92affffffb801000000e9000000005f5e5bc9c3cccccccccccccccc"))
+
+
+    def test_wave210_save_indexed_lookup_bytes(self):
+        self.assert_bytes_at_va(0x004B07A0, bytes.fromhex("558bec83ec045356570fbf05005d64008bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc18a8022db6a0025ff0000008945fc5f5e5bc9c3cccccccccccccc"))
+
+
+    def test_wave209_save_load_table_bytes(self):
+        self.assert_bytes_at_va(0x004B1810, bytes.fromhex("558bec83ec08535657c6054e606400006a028d45fc508b450850ff15200672006a028d45fc508b450850ff1520067200e83b5fffff6a028d45f8508b450850ff15200672008b45f825ffff000050a1a88b6300508b450850ff15200672006a028d45f8508b450850ff15200672008b45f825ffff00005068b01565008b450850ff152006720068f801000068e00769008b450850ff152006720068f801000068900f68008b450850ff15200672006a02685c7464008b450850ff15200672006a0168b6d366008b450850ff15200672006a0168371166008b450850ff15200672006a0168401265008b450850ff15200672006a0268005d64008b450850ff15200672006a02682cdb67008b450850ff15200672006a0268f08c63008b450850ff15200672006a0268788771008b450850ff15200672006a0268782c66008b450850ff1520067200682c01000068101165008b450850ff152006720068220200006840dc66008b450850ff1520067200682202000068501265008b450850ff1520067200682202000068108863008b450850ff152006720068b60d000068706664008b450850ff15200672006a276810dc66008b450850ff15200672006a2768607464008b450850ff15200672006a2768e05d64008b450850ff15200672006a0268c65f64008b450850ff15200672006a0468d0db67008b450850ff15200672006a026808e566008b450850ff15200672006a4e6800d266008b450850ff15200672006a0168371166008b450850ff1520067200683801000068408a63008b450850ff15200672006a2768501b65008b450850ff15200672006a01682adb67008b450850ff15200672006a0168da5d64008b450850ff15200672006a0168c6d967008b450850ff15200672006a016868d266008b450850ff15200672006a0168688771008b450850ff15200672006a01686c8771008b450850ff15200672006a0468741465008b450850ff15200672006a026864d266008b450850ff15200672006a02685c7464008b450850ff15200672006a02684ed266008b450850ff15200672006a0168328a63008b450850ff152006720068b600000068e01465008b450850ff15200672006a0468d0db67008b450850ff15200672006a0268081266008b450850ff152006720068e605000068806064008b450850ff15200672006a0268d4db67008b450850ff15200672006a2768307464008b450850ff15200672006a0168b2d366008b450850ff15200672006a0268d85d64008b450850ff15200672006a1068a01565008b450850ff15200672006a0268781b65008b450850ff15200672006a02686cd266008b450850ff15200672006a026808d466008b450850ff15200672006a01682bdb67008b450850ff15200672006a04680cd466008b450850ff15200672006a01686cb261008b450850ff15200672006a0168d11065008b450850ff15200672006a0168338a63008b450850ff15200672006a016861d266008b450850ff15200672006a0168f81066008b450850ff1520067200684001000068b08b63008b450850ff1520067200682c01000068101165008b450850ff15200672006a0168401265008b450850ff152006720068b60d000068706664008b450850ff15200672006a0268ccd366008b450850ff15200672006a026862d266008b450850ff15200672006a0268ce1465008b450850ff15200672006a026850d266008b450850ff15200672006a0168d0d366008b450850ff15200672006a0168577464008b450850ff15200672006a016860d266008b450850ff15200672006a01682ed867008b450850ff15200672006a0168ca5f64008b450850ff15200672006a0268bcd366008b450850ff15200672006a0168b6d366008b450850ff15200672006a0168d01065008b450850ff15200672006a286870de66008b450850ff15200672006a0268c0d366008b450850ff15200672006a02682cd867008b450850ff15200672006a016807e566008b450850ff15200672006a0268961565008b450850ff15200672006a02680c1b65008b450850ff15200672006a0268d21065008b450850ff15200672006a02685a7464008b450850ff15200672006a02680a1266008b450850ff15200672006a026866d266008b450850ff15200672006a0268acd166008b450850ff15200672006a0168001166008b450850ff15200672006a02686ad266008b450850ff15200672006a0e68101b65008b450850ff1520067200680e03000068b0cb69008b450850ff1520067200680e03000068a01c6b008b450850ff1520067200680e0300006880336b008b450850ff1520067200680e0300006830cf69008b450850ff152006720068860100006840d867008b450850ff1520067200688601000068405e64008b450850ff15200672006a2768d08967008b450850ff15200672006a2768b05d64008b450850ff15200672006a2768105e64008b450850ff15200672006a2768808b63008b450850ff15200672006a2768201b65008b450850ff15200672006a276810e566008b450850ff15200672006a276800db67008b450850ff15200672006a2768e0db67008b450850ff15200672006a026852d266008b450850ff15200672006a0268025d64008b450850ff15200672006a0268d01465008b450850ff15200672006a0268ac5d64008b450850ff15200672006a0268b0d366008b450850ff15200672006a0268008863008b450850ff15200672006a0268c85f64008b450850ff15200672006a026808e566008b450850ff15200672006a0268782c66008b450850ff15200672006a0268005d64008b450850ff15200672006a0268f08c63008b450850ff15200672006a02682cdb67008b450850ff15200672006a0168a78b63008b450850ff15200672006a02686eb261008b450850ff15200672006a026862b261008b450850ff152006720066c705025d640000005f5e5bc9c3"))
+
+
+    def test_wave208_save_migrate_bytes(self):
+        self.assert_bytes_at_va(0x004B20E0, bytes.fromhex("558bec83ec28535657c745f000000000c745f800000000b880476b0005a01700008945e868900000008b45e8508b450850ff1520067200a194c969008d04408d04c0c1e0048b0d98c969008d0cc9c1e1048d3d40606b008db40880476b00b924000000f3a5b880476b0005c01800008945f4a194c969008bc88d04c08d04818d04808d048003c18b0485ecf46900a37cbf6a00a194c969008bc88d04c08d04818d04808d048003c18b048556f56900a3e6bf6a00a194c969008bc88d04c08d04818d04808d048003c18b0485d6f56900a366c06a00a194c969008bc88d04c08d04818d04808d048003c18b048536f16900a3c6bb6a008b45f4508b45e850e8ed02000083c4088945fc8b45fc50a194c9690050e868f5000083c40885c00f856100000068ff00000068008a6e0068f81a0000a148736f0050ff15a0087200c745e4008a6e0068ff00000068e0ac6d0068873b0000a148736f0050ff15a0087200c745e0e0ac6d006a008b45e4508b45e050a12c936e0050e804b5f9ff83c410e95a0200008b45fc50a194c9690050e83df5000083c408a1c6bb6a008b0d94c969008bd18d0cc98d0c8a8d0c898d0c8903ca89048d36f16900a17cbf6a008b0d94c969008bd18d0cc98d0c8a8d0c898d0c8903ca89048decf46900a1e6bf6a008b0d94c969008bd18d0cc98d0c8a8d0c898d0c8903ca89048d56f56900a166c06a008b0d94c969008bd18d0cc98d0c8a8d0c898d0c8903ca89048dd6f569008b45e8668b402a8b4df46689412a8b45e8668b40168b4df4668941168b45e8668b40188b4df4668941188b45e8668b401a8b4df46689411a8b45e8668b402c8b4df46689412cc745ec00000000e903000000ff45ec837dec070f8d1b0000008b45ec8b4de8668b44411c8b4dec8b55f46689444a1ce9d8ffffffc745ec00000000e903000000ff45ec837dec040f8d1f0000008b45ec8b4de88a8408890000008b4dec8b55f488841189000000e9d4ffffff8b45e8668b40728b4df4668941728b45e8668b40768b4df466894176a198c9690050a194c9690050e8d37afaff83c4088b4df466894174a194c969008d04408d04c0c1e0048b0d98c969008d0cc9c1e1048dbc0880476b008d3540606b00b924000000f3a5a198c9690050a194c9690050e88a7afaff83c4088b0d94c969008d0c498d0cc9c1e1048b1598c969008d14d2c1e20466898411f4476b00a198c96900500fbf05e0c76d0050e8a1c9fbff83c40868ff00000068008a6e0068f81a0000a148736f0050ff15a0087200c745dc008a6e0068ff00000068e0ac6d0068963b0000a148736f0050ff15a0087200c745d8e0ac6d006a008b45dc508b45d850a12c936e0050e8a5b2f9ff83c410b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave207_save_compression_helper_bytes(self):
+        self.assert_bytes_at_va(0x004B2080, bytes.fromhex("558bec5356576890000000a194c969008d04408d04c0c1e0048b0d98c969008d0cc9c1e10403c10580476b00508b450850ff151006720083f8ff0f850700000033c0e90a000000b801000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B24D0, bytes.fromhex("558bec83ec08535657c745fc000000008b450c0fbf402a8b4d080fbf492a3bc10f84090000008345fc19e945000000c745f800000000e903000000ff45f88b450c0fbf402a3b45f80f8e260000008b45f88b4d0c0fbf44411c8b4df88b55080fbf4c4a1c3bc10f8403000000ff45fce9c7ffffff8b450c0fbf40168b4d080fbf49163bc10f84130000008b450c0fbf40188b4d080fbf49182bc10145fc8b450c0fbf40188b4d080fbf49183bc10f84130000008b450c0fbf40188b4d080fbf49182bc10145fc8b450c0fbf402c8b4d080fbf492c3bc10f84040000008345fc05c745f800000000e903000000ff45f8837df8040f8d360000008b45f88b4d0c8a84088900000025ff0000008b4df88b55088a8c118900000081e1ff0000003bc10f84040000008345fc0ae9bdffffff8b450c0fbf40728b4d080fbf49723bc10f84040000008345fc058b450c0fbf40768b4d080fbf49763bc10f84040000008345fc058b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B2640, bytes.fromhex("558bec83ec0c5356576a5c8b450850e8dc75080083c4088945fcc745f4000000008b45fc8945f8837df8000f8505000000e975000000ff45f8c745f400000000e903000000ff45f4837df4080f8d2f0000008b45f80fbe0085c00f8505000000e91c0000008b45f80fbe0083f82e0f8505000000e908000000ff45f8e9c4ffffff8b45f8c6002eff45f88b45f8c60047ff45f88b45f8c60050ff45f88b45f8c60053ff45f88b45f8c600005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B26F0, bytes.fromhex("558bec83ec24535657c645e45ac645f858c745f0000000006a108b450850ff151c0672008945dc6a008b450c50ff150c0672008945fc837ddcff0f840a000000837dfcff0f851b0000008b45fc50ff15e00572008b45dc50ff15e005720033c0e944010000c745e0000000006850c300006840b361008b45dc50ff15200672008945e0e8880300008945ec817dec50c300000f8607000000c745ec50c300006a018d45f8508b45fc50ff15100672008945e8837de8ff0f840a000000837de8000f850c000000c745f001000000e96b0000008b45ec668945f46a028d45f4508b45fc50ff15100672008945e8837de8ff0f840a000000837de8000f850c000000c745f001000000e9310000008b45ec5068a09d62008b45fc50ff15100672008945e8837de8ff0f840a000000837de8000f8507000000c745f001000000817de050c300000f850a000000837df0000f8418ffffff837df0000f85100000006a018d45e4508b45fc50ff15100672008b45fc50ff15e00572008b45dc50ff15e0057200837df0000f84130000008b450c50e8f973080083c40433c0e90a000000b801000000e9000000005f5e5bc9c3"))
+
+
+    def test_wave206_sound_codec_media_bytes(self):
+        self.assert_bytes_at_va(0x004B2A00, bytes.fromhex("558bec83ec10535657c745f000000000c745f800000000c745f400000000c745fc00000000817dfc50c300000f83bb0000008b45f88a8040b3610025ff00000083f87e0f8e53000000c745f000000000e903000000ff45f08b45f88a8040b3610025ff00000083e87f25ffff00003b45f00f861a0000008b45f88a8041b361008b4dfc8881a09d6200ff45fce9c4ffffffff45f8ff45f8e94c0000008b45f88a8040b3610025ff0000008945f4ff45f8c745f000000000e903000000ff45f08b45f03945f40f861d0000008b45f88a8040b361008b4dfc8881a09d6200ff45f8ff45fce9d4ffffffe938ffffff8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B2B00, bytes.fromhex("558bec83ec18535657c745ec00000000c745fc00000000c745f800000000c745f400000000c745f000000000c745fc00000000c745f800000000c70568b2610000000000817dfc50c300000f83020200008b45ec8945e8e9cf0100008b45fc8a8041b3610025ff0000008b4dfc8a8940b3610081e1ff0000003bc10f854f000000c745ec01000000c70568b26100020000008b45f88945f48b45fc8a8040b3610025ff0000008945f08b45f4c680a09d6200028a45f08b4df48881a19d6200ff45f8ff45f8ff45fcff45fce94f000000c745ec02000000c70568b26100030000008b45f88945f48b45f4c680a09d6200028b45fc8a8040b361008b4df88881a19d62008b45fc8a8041b361008b4df88881a29d62008345f803ff45fcff45fce92a0100008b45f88a809f9d620025ff0000008b4dfc8a8940b3610081e1ff0000003bc10f851b0000008b45f4fe88a09d6200ff4dfcff4df8c745ec00000000e93b0000008b45fc8a8040b361008b4df88881a09d6200ff45f8ff45fc8b45f4fe80a09d6200ff0568b26100833d68b261007f0f8507000000c745ec00000000e9aa0000008b45fc8a8040b3610025ff0000003b45f00f85450000008b45f4fe80a09d6200ff45fcff0568b26100833d68b261007f0f85210000008b45f48a80a09d620025ff00000083c07f8b4df48881a09d6200c745ec00000000e9210000008b45f48a80a09d620025ff00000083c07f8b4df48881a09d6200c745ec00000000e928000000e923000000837de8000f8427feffff837de8010f8465ffffff837de8020f84dbfeffffe900000000e9f1fdffff837dec010f851a0000008b45f48a80a09d620025ff00000083c07f8b4df48881a09d6200ff45f8ff45f88b45f8e900000000"))
+        self.assert_bytes_at_va(0x004B2D90, bytes.fromhex("558bec53565768000001006a00a12c936e00506850af5c006a006838b26100e8cc6c0800e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B2DC0, bytes.fromhex("558bec5356576a038b450850e8b56c08005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B2DE0, bytes.fromhex("558bec83ec1053565733c066a154476b00a8020f846d000000833d3cb26100000f840c000000c7450c01000000e907000000c7450c00000000c745f8020000006a006a02681408000033c066a1f491710050e8556c08008b45f4a330b26100c70558b261000100000068b0937100e88d53000083c4048b4508508b450c50e82d08000083c4085f5e5bc9c3"))
+
+
+    def test_wave205_network_progress_paint_bytes(self):
+        self.assert_bytes_at_va(0x005079B0, bytes.fromhex("558bec81ec2c010000535657898dd4feffffa1a8b9710050ff15f0087200898524ffffff8d85dcfeffff50a1a8b9710050ff15d00772008d85ecfeffff508b8524ffffff50ff15280572008b85dcfeffff83c00f8945f08b85e4feffff2b85dcfeffff8b4df003c92bc18945f88b85ecfeffff8d044083c0058945f48b85ecfeffff992bc2c1f8018b4df403c8038decfeffff894dfc8b85d4feffff8b0decdb550039480c0f84160100006a04ff157c057200508d45f0508b8524ffffff50ff15b00772008b85d4feffff8b8dd4feffff8b491039480c0f8f600000008b85d4feffff837810000f8e500000008b85d4feffff83780c000f8e400000008b85d4feffff8b400c0faf45f88b8dd4feffff99f779108945f88b45f03945f80f8c1a0000006a02ff157c057200508d45f0508b8524ffffff50ff15b007720068ff00000068e0ac6d0068833e0000a148736f0050ff15a0087200c785d8feffffe0ac6d008b85d4feffff8b4010508b85d4feffff8b400c508b85d8feffff508d8528ffffff50e88b20030083c4108d8528ffffff50e85820030083c404508d8528ffffff508b45f42b85ecfeffff83e814508b45f0508b8524ffffff50ff151c0572008b8524ffffff50a1a8b9710050ff15d40872008b85d4feffff8b4030a3e4db55008b85d4feffff8b4040a3e8db55008b85d4feffff8b400ca3ecdb55008b85d4feffff8b4038a3f0db55008b85d4feffff8b404ca3f4db55008b85d4feffff8b4010a3f8db55008b85d4feffff0fbe405aa3fcdb55005f5e5bc9c3"))
+
+
+    def test_wave204_network_timer_chain_bytes(self):
+        self.assert_bytes_at_va(0x00508210, bytes.fromhex("558bec83ec18535657a124d45500506a00ff1584087200c745f80100000068708250008d45e8506a0068fe000000e8cdfcffff83c410a120d455005068d00700006a016a00ff1580087200a324d455005f5e5bc9c2"))
+        self.assert_bytes_at_va(0x00508270, bytes.fromhex("558bec5356578b450c837810010f8505000000e8080000005f5e5bc9c3"))
+
+
+    def test_wave203_network_setup_helper_bytes(self):
+        self.assert_bytes_at_va(0x00508000, bytes.fromhex("558bec535657837d08000f850f000000e87bfeffffe886ccffffe88138f3ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00508030, bytes.fromhex("558bec535657c705c8b357000a000000c705ccdb55000a000000c705ccb3570000000000c70594b2570000000000c605d0db550000c60540b9710000a1e6b257008bc8c1e00503c18a8408009f580025ff00000083f8010f850c000000c605fae7540001e907000000c605fae75400005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005080B0, bytes.fromhex("558bec535657e885080300e8700603005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00508130, bytes.fromhex("558bec83ec08535657a1cab257008945fc837dfc000f850700000033c0e9540000008b4510508b45fc8b4dfc8b99660800008b550c8b8866080000ff535c8b45fc8b80660800008b40188945f88b45fc8b806608000083780c000f8d0e0000008b45f88bc803c02bc1f7d88945f88b45f8e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005081B0, bytes.fromhex("558bec535657e8f540f4ffe94a000000a1e6b257008bc8c1e00503c18a8408009f580025ff00000083f8010f8529000000c70520d4550010825000a120d455005068d00700006a016a00ff1580087200a324d45500e9000000005f5e5bc9c3"))
+
+
+    def test_wave202_network_retry_watch_bytes(self):
+        self.assert_bytes_at_va(0x00507950, bytes.fromhex("558bec83ec08535657894df8c745fc000000006808bb71008b45f850e8fd24030083c40885c00f8522000000fe05d0db550033c0a0d0db550083f8030f8c0c0000006a006a04e8c516000083c4085f5e5bc9c3"))
+
+
+    def test_wave201_network_player_broadcast_bytes(self):
+        self.assert_bytes_at_va(0x00506540, bytes.fromhex("558bec81ec98010000535657a1e6b257008bc8c1e00503c103c105009f580083c004506868ba71008d8538ffffff50e85036030083c40c8d8538ffffff50e81d36030083c40489856cfeffff66c78570feffffc7008d8570feffff506a0068c4000000a1dab2570050ff158407720001856cfeffff8d8570feffff508d8538ffffff50e8e435030083c4088b856cfeffffc6840538ffffff00c78568feffff00000000e906000000ff8568feffff8b8568feffff3905eab257000f8e4f0000008b8568feffff3905e6b257000f841c00000033c0a070b97100ba010000008a8d68feffffd3e285c20f841c0000008d8538ffffff506a008b8568feffff506a016a00e8f905000083c414e999ffffff833d68b97100000f84080000006a00ff159c087200833d64b97100000f840a0000006a00e868eafeff83c4045f5e5bc9c3"))
+
+
+    def test_wave200_network_flag_helper_bytes(self):
+        self.assert_bytes_at_va(0x00506680, bytes.fromhex("558bec535657c605c8b25700015f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005066A0, bytes.fromhex("558bec535657c605c8b25700005f5e5bc9c3"))
+
+
+    def test_wave199_network_timer_dialog_bytes(self):
+        self.assert_bytes_at_va(0x00508210, bytes.fromhex("558bec83ec18535657a124d45500506a00ff1584087200c745f80100000068708250008d45e8506a0068fe000000e8cdfcffff83c410a120d455005068d00700006a016a00ff1580087200a324d455005f5e5bc9c2"))
+        self.assert_bytes_at_va(0x00508270, bytes.fromhex("558bec5356578b450c837810010f8505000000e8080000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005082B0, bytes.fromhex("558bec83ec045356578b4508a3a8c65600c745fcf08250006a008b45fc50a1c0b25700506a71a1c4b2570050ff15780872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005082F0, bytes.fromhex("558bec83ec585356578b450c8945a8e9fa0000008b4508a3a0c65600a12c936e00508b450850e815b6ffff83c408a1ceb25700508b450850ff156c0872006a058b450850ff15f40872006a0068d00700006a018b450850ff1580087200a3a4c65600b801000000e9f7000000a1a8c65600506a006a006a006a09e8d1e8ffff83c414b801000000e9d70000008d45c0508b450850ff15b80872008945bc8d45ac508b450850ff15d00772008d45c0508b450850ff15bc087200b801000000e9a0000000e99b0000006a008b450850ff1574087200b801000000e985000000c705a0c6560000000000a1a4c65600508b450850ff1584087200b801000000e96100000033c0e95a000000e955000000837da8440f871f0000000f8445000000837da80f0f8464ffffff837da8100f84acffffffe9cbffffff817da8100100000f84d0feffff817da8130100000f841bffffff817da8040200000f846affffffe99fffffff5f5e5bc9c2"))
+
+
+    def test_wave198_network_player_add_bytes(self):
+        self.assert_bytes_at_va(0x00506790, bytes.fromhex("558bec83ec04535657c745fc00000000833deab25700040f8c0a000000b8ffffffffe93f000000a1eab25700a3e6b257008b45080fbf4002a3e6b25700a1e6b257008bc8c1e00503c18dbc08009f58008b7508b908000000f3a566a5a1e6b25700e9000000005f5e5bc9c3"))
+
+
+    def test_wave197_network_misc_helper_bytes(self):
+        self.assert_bytes_at_va(0x005066C0, bytes.fromhex("558bec535657833dd2b25700000f841b000000a1d2b2570050ff157c087200b801000000e90c000000e90700000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00506700, bytes.fromhex("558bec5356578b450ca3f6b257008b4508a3f2b257008b4510a3fab257005f5e5bc9c3"))
         self.assert_bytes_at_va(0x00506730, bytes.fromhex("558bec5356578b4508a3f2b257005f5e5bc9c3"))
         self.assert_bytes_at_va(0x00506750, bytes.fromhex("558bec5356578b4508a3f6b257005f5e5bc9c3"))
         self.assert_bytes_at_va(0x00506770, bytes.fromhex("558bec5356578b4508a3fab257005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00508290, bytes.fromhex("558bec535657a124d45500506a00ff1584087200e8e7fbffff5f5e5bc9c3"))
 
-    def test_wave131_network_player_slots_reset_bytes(self):
-        # Complete 81-byte body of FUN_005080d0. It resets the seven network
-        # player-slot dwords at 0x0055dbe4 through 0x0055dbfc to -1.
-        self.assert_bytes_at_va(0x005080D0, bytes.fromhex(
-            "558bec535657c705e4db5500ffffffffc705e8db5500ffffffffc705ecdb5500ffffffffc705f0db5500ffffffff"
-            "c705f4db5500ffffffffc705f8db5500ffffffffc705fcdb5500ffffffff5f5e5bc9c3"))
 
-    def test_wave129_restart_speech_sound_bytes(self):
-        # Complete 265-byte body of FUN_004b2e70. It suppresses duplicate
-        # restart requests, invokes FUN_004b2f80, copies the speech list on
-        # success, starts timer 0x47, closes media, subtracts nine from the
-        # sound level, plays the built wave, stores the restart sound id, and
-        # reaches the end-of-play speech pause except on the duplicate lane.
+    def test_wave196_network_shutdown_notify_bytes(self):
+        self.assert_bytes_at_va(0x0050A690, bytes.fromhex("558bec83ec18535657833deeb25700000f843d00000033c0a037dc660085c00f8424000000c745f87500000068702650008d45e8506a0068fe000000e8bfc4ffff83c410e90a000000e8b2d7ffffe8cd7effff5f5e5bc9c2"))
+
+
+    def test_wave195_network_confirm_proc_bytes(self):
+        self.assert_bytes_at_va(0x0050A1D0, bytes.fromhex("558bec83ec4c5356578b450c8945b8e90a010000a12c936e00508b450850e83d97ffff83c4086800b357008b450850ff156c0872006a058b450850ff15f4087200b801000000e9180100008b451025ffff00008945b4e91b0000006a008b450850ff1574087200b801000000e9f2000000e912000000817db4030400000f84d8ffffffe900000000e9cf000000e80ef7ffffe9c50000008d45c0508b450850ff15b80872008945bc68701e54008b450850ff15d00772008305701e54000a832d781e5400148305741e540014832d7c1e5400286a008b45bc50ff1594057200681001000068701e540068d0e85400e8ddf8020083c4045068d0e854008b45bc50ff15000872008d45c0508b450850ff15bc087200e943000000e93e000000837db8440f87150000000f845fffffff837db80f0f845fffffffe91f000000817db8100100000f84cafeffff817db8110100000f84f4feffffe90000000033c0e9000000005f5e5bc9c21000"))
+
+
+    def test_wave194_network_file_copy_bytes(self):
+        self.assert_bytes_at_va(0x00509FA0, bytes.fromhex("558bec83ec10535657c745fc00ff000068008000008b450850e83efd020083c4088945f0837df0ff0f850c000000e80bfd02008b00e95b010000688001000068028500008b450c50e80ffd020083c40c8945f8e8e6fc02008338110f8519000000688001000068028300008b450c50e8e8fc020083c40c8945f8837df8ff0f850c000000e8b5fc02008b00e9050100008b45f050e8bdfc020083c4043b45fc0f830f0000008b45f050e8a8fc020083c4048945fc8b45fc50e8a3fb020083c4048945f4837df4000f852a000000c745fce02e00008b45fc50e883fb020083c4048945f4837df4000f850a000000b80c000000e99e0000008b45f050e850fc020083c40485c00f855f0000008b45fc508b45f4508b45f050e82efc020083c40c8945fc837dfcff0f850c000000e80dfc02008b00e95d0000008b45fc508b45f4508b45f850e8fbfb020083c40c8945fc837dfcff0f850c000000e8e0fb02008b00e930000000e98dffffff8b45f050e8c5fb020083c4048b45f850e8b9fb020083c4048b45f450e869fa020083c40433c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave193_network_confirm_dialog_bytes(self):
+        self.assert_bytes_at_va(0x0050A140, bytes.fromhex("558bec83ec08535657a1c0b257008945f8a1c4b257008945fc833d44c75600000f8405000000e9530000008b45085068d0e85400e815fa020083c4088b450c506800b35700e804fa020083c408c70540c75600d0a150006a00a140c7560050a12c936e005068880000008b45fc50ff1578087200c70544c75600000000005f5e5bc9c3"))
+
+
+    def test_wave192_network_queue_purge_bytes(self):
+        self.assert_bytes_at_va(0x0050A3D0, bytes.fromhex("558bec81ecb0000000535657833deeb25700000f8417000000833deeb25700020f8505000000e805b60200e905000000e921010000a194b25700506838be71008d458450e8abf7020083c40c8d458450e86bf6ffff83c404a194b257008bc8c1e0072bc18945f4c745fcd0ec5300c745ec00000000e903000000ff45eca194b257003945ec0f8da20000008b45fc8a400425ff0000008945f88b45fc83c0058945f08b45fc83c0178945e8837df8020f853f0000008b45f08b400250e8dfb3020083c40485c00f851f0000008b45f0837802330f850d0000008b45e8837802660f8405000000e9090000008345fc7fe9300000008b45f483e87f508b45fc83c07f508b45fc50e819f7020083c40cff0d94b257000f890a000000c70594b2570000000000836df47fe94dffffffa194b25700506848be71008d8550ffffff50e8b0f6020083c40c8d8550ffffff50e86df5ffff83c4045f5e5bc9c3"))
+
+
+    def test_wave191_network_mode_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x0050A340, bytes.fromhex("558bec83ec0c535657833deeb25700000f842a0000008b450c8945f48b45108945f88b45148945fc6a0c8d45f4506a008b4508506a006a60e8c3c8ffff83c4185f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A390, bytes.fromhex("558bec535657833deeb25700000f841c000000833deeb25700020f850a000000e84bb60200e905000000e8110000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A530, bytes.fromhex("558bec83ec14535657e882c1ffffc70594b2570000000000e8a3a7ffffe83ed9ffff0fbe45088945ece90501000068ff00000068e0ac6d0068643b0000a148736f0050ff15a0087200c745fce0ac6d006a0068305071008b45fc50a12c936e0050e8ca31f4ff83c410e9e800000068ff00000068e0ac6d0068653b0000a148736f0050ff15a0087200c745f8e0ac6d006a0068305071008b45f850a12c936e0050e88a31f4ff83c410e9a800000068ff00000068e0ac6d0068663b0000a148736f0050ff15a0087200c745f4e0ac6d006a0068305071008b45f450a12c936e0050e84a31f4ff83c410e96800000068ff00000068e0ac6d0068603b0000a148736f0050ff15a0087200c745f0e0ac6d006a0068305071008b45f050a12c936e0050e80a31f4ff83c410e928000000e923000000837dec010f8431ffffff837dec020f84e7feffff837dec030f845dffffffe998ffffffe81512f3ff5f5e5bc9c3"))
+
+
+    def test_wave190_network_transfer_receive_bytes(self):
+        self.assert_bytes_at_va(0x00508950, bytes.fromhex("558bec83ec4c535657a1cab257008b80660800008945c4c745c800000000c745f400000000c745fc00000000c745c000000000c745ec000000008b45c4ba830000008b4dc4ff502468c80000006a05baa0d655008b4dc4e8b41603008945cc33c0a0a0d655003dab0000000f850d000000ff45ec837dec0a0f8cbcffffff837dcc000f84a400000068d8bb7100e8ae10000083c404c745d400000000c745ec000000008b45c48b40185068a0d655008b45d4051023540050e8d511030083c40c8b45c48b40180345d48945d4837dd4050f8d1e00000068c8000000b8050000002b45d450baa0d655008b4dc4e81f1603008945cc837dd4050f8d0d000000ff45ec837dec0a0f8c98ffffff837dd4050f841200000068f8bb7100e82110000083c404e943050000e9140000006a0568a0d655006810235400e85511030083c40c8b45c4837818000f861d0500000fbe05102354008945c033c0a0112354008945f433c0a0122354008945fc0fbe05132354008945f80fbe05142354008945f0837dc0050f8e04000000836dc005817dc0000500000f8605000000e9cb04000068c80000008b45c050baa0d655008b4dc4e85b1503008945cc837dcc000f84a80000006828bc7100e8740f000083c404c745d400000000c745ec000000008b45c48b40185068a0d655008b45d4051023540050e89b10030083c40c8b45c48b40180345d48945d48b45d43945c00f8e1c00000068c80000008b45c02b45d450baa0d655008b4dc4e8e51403008945cc8b45d43945c00f8e0d000000ff45ec837dec0a0f8c96ffffff8b45d43945c00f84120000006848bc7100e8e30e000083c404e905040000e9160000008b45c05068a0d655006810235400e81510030083c40c8b45c4837818000f860d0000008b45c48b4018c6801023540000c165f4088165fcff0000008b45fc0145f48b45c083c005a290e85300c60591e8530000c60592e85300008a45f8a293e853008a45f0a294e85300837dc0010f8d2d000000c60520c85600a168c80000006a02ba20c856008b4dc4e8c71403006880bc7100e83d0e000083c404e95f030000c745d000000000e903000000ff45d08b45c03945d00f8d170000008b45d08a80102354008b4dd0888195e85300e9daffffff6890e853008b4dc033d283c105e83115030025ffff00008945c88b45c83945f40f842d000000c60520c85600a168c80000006a02ba20c856008b4dc4e8421403006890bc7100e8b80d000083c404e9da020000c60520c85600978a45f0a221c8560068c80000006a02ba20c856008b4dc4e80d1403008b45f08945b4e96d020000833de6b25700000f8422000000c705ccb3570000000000c605fae75400016a006a01e82b03000083c408e97d02000068a0bc7100e8490d000083c404c705ccb3570000000000c605fae7540001833d94b97100000f8ef5000000ff0594b97100833d94b97100050f8ebc000000833d9cb97100000f85af000000c70594b9710000000000c70598b9710000000000c7059cb9710000000000e8e5f0ffff68ff00000068e0ac6d0068633b0000a148736f0050ff15a0087200c745b8e0ac6d006a0068305071008b45b850a12c936e0050e87d49f4ff83c410c70544b97100010000006a646a64e8c706000083c408833de6b25700000f8429000000a0e6b257008845bca04cc969008845bd6a028d45bc506a0068fc0000006a006a72e811deffff83c418e926000000833d94b97100020f8519000000833de6b25700000f850c0000006a006a0ae80602000083c408e81e090000e953010000833de6b25700000f850f000000c7059cb9710001000000e937010000e93201000068acbc7100e8fe0b000083c404bf20dc55008d3595e85300b908000000f3a5e8a40d0000e909010000b890e8530083c01750b890e8530083c00550e808e4ffff83c408e9ea000000837df8630f852800000068bcbc7100e8ac0b000083c404b840dc550083c012506840dc5500e8d6e3ffff83c408e93200000068d4bc7100e8840b000083c4046a78b890e8530083c005508b45f8c1e0038d04408d04800540dc550050e8b10c030083c40ce981000000837dc0780f8e07000000c745c07800000033c0a095e853008945da8b45c0488945deb890e8530083c006508d45d850ff15f6b2570083c408e944000000e93f000000ff4db4837db4090f87320000008b45b4ff2485928f50003d8d5000b18e5000d08e5000888e5000398f5000398f50000e8d5000ba8f5000ba8f5000678e50005f5e5bc9c3"))
+
+
+    def test_wave189_network_submit_bytes(self):
+        self.assert_bytes_at_va(0x00508FC0, bytes.fromhex("558bec535657833deeb25700630f840d000000833deeb25700010f85510000008a4508a2a0b457008b4510508b450c50b8a0b457004050e8e60b030083c40c837d14000f84140000008b451040506a06e84b00000083c408e90f0000008b451040506a05e83700000083c408e91d0000008b4510508b450c506a0068fe0000006a008b450850e8f5dbffff83c4185f5e5bc9c3"))
+
+
+    def test_wave188_network_end_dialog_bytes(self):
+        self.assert_bytes_at_va(0x00508460, bytes.fromhex("558bec535657833da0c65600000f840e0000006a00a1a0c6560050ff15740872005f5e5bc9c3"))
+
+
+    def test_wave187_network_status_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x00508490, bytes.fromhex("558bec83ec04535657c645fc000fbe0588b9710083f8010f85190000006820bb7100e8d915000083c404e83110000032c0e9bd000000c60588b97100010fbe450883f8040f852e00000033c0a014d4550085c00f851a000000e802100000c60514d4550001c60588b971000032c0e980000000e95d0000000fbe450883f8010f840d0000000fbe450883f8070f8505000000e93e0000000fbe05fae7540085c00f841c000000833d94b25700000f850f00000033c0a014d4550085c00f8413000000e8990f0000c60588b971000032c0e91e0000008a450850e82200000083c4048845fcc60588b97100008a45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave186_network_reliable_handler_bytes(self):
+        self.assert_bytes_at_va(0x00508590, bytes.fromhex("558bec83ec28535657a1cab257008b80660800008945f4c745f00000000033c0a0e4b9710085c00f840700000032c0e9fc020000b8a81e540083c0178945fc33c0a0ac1e540083f8020f853100000033c0a0af1e540083f8030f8521000000e83cf6ffff85c00f85140000008b4dfc837910750f8507000000b001e9b0020000c605e4b9710001c645f8ab8b45f433d28a55f88b4df4ff502468c80000006a01ba102354008b4df4e8231a03008b45f4837818000f860d0000008b45f48b4018c680102354000033c0a0102354003d830000000f847e00000033c0a0102354003dab0000000f850d0000006848bb7100e80b14000083c404ff45f0837df0030f8e40000000685cbb7100e8f113000083c404e82902000085c00f840e000000c605e4b971000032c0e903020000e82e0e0000c605e4b971000032c0e9f0010000e9120000006874bb7100e8b113000083c404e930ffffff33c0a0feb2570050baa81e54008b45f48b4df4ff505868c80000006a02ba102354008b4df4e84f1903008b45f4837818000f860d0000008b45f48b4018c680102354000033c0a0102354003d970000000f845a000000ff45f0837df0030f8e3b0000006888bb7100e83c13000083c404e87401000085c00f840e000000c605e4b971000032c0e94e010000e8790d0000c605e4b971000032c0e93b01000068a0bb7100e80113000083c404e980feffff33c0a0112354000fbe4d083bc10f841200000068b0bb7100e8dc12000083c404e981ffffffc605e4b971000033c0a0ac1e54008945d8e9b8000000e9e200000033c0a0ac1e540083f8040f851c00000068d0070000e89ff7ffff83c404c70574b9710001000000e81d130000833df6b25700000f8470000000b8a81e540083c0058d4ddc8b1089118b50048951048b50088951088b500c89510c668b4010668941108b45de8945eac745de0c000000c645dc01833de6b25700000f850c000000c745e601000000e907000000c745e600000000b8a81e540083c005508d45dc50ff15f6b2570083c408e934000000e92f000000ff4dd8837dd8050f87220000008b45d8ff2485a1885000d2875000d7875000b9885000d7875000d7875000d7875000b001e9000000005f5e5bc9c3"))
+
+
+    def test_wave185_network_retry_helper_bytes(self):
+        self.assert_bytes_at_va(0x00507C30, bytes.fromhex("558bec535657833dc4d55500000f840a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005088D0, bytes.fromhex("558bec53565733c0a0ac1e540083f8040f840f00000033c0a040b9710085c00f844d000000fe0540b9710033c0a040b9710083f80a0f8c3700000068d0070000e87bf6ffff83c404c70574b9710001000000c60540b9710000c70594b2570000000000e8e8110000b801000000e90700000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave184_network_queue_process_bytes(self):
+        self.assert_bytes_at_va(0x00509780, bytes.fromhex("558bec81ecdc000000535657833d94b25700010f8d05000000e99901000068b0bd7100e8e802000083c404c745fc00000000c745f4a81e54008b45fc8bc8c1e0072bc105d0ec53008945f88b45f88a00a2feb257008b45f88a40048845f0c745ec00000000e903000000ff45ec33c0a0feb257003b45ec0f8e150000008b45f88a008b4df48801ff45f8ff45f4e9d8ffffff8b45f4c600008a45f050e86fedffff83c4040fbec085c00f85c4000000c745ec00000000e903000000ff45eca194b257002b45fc3b45ec0f8e320000006a7f8b45fc0345ec8bc8c1e0072bc105d0ec5300508b45ec8bc8c1e0072bc105d0ec530050e87b03030083c40ce9baffffff33c02b45fcf7d8290594b257000f890a000000c70594b25700000000000fbe05fae7540083f8010f85190000006a006a01e8a9f7ffff83c40868c4bd7100e8cc01000083c4048b45fc50a194b257005068fcbd71008d458850e8e502030083c4108d458850e8a501000083c404e944000000ff45fca194b257003945fc0f8caefeffffc70594b2570000000000a194b25700506818be71008d8524ffffff50e89f02030083c40c8d8524ffffff50e85c01000083c4045f5e5bc9c3cccccccc"))
+
+
+    def test_wave183_network_queue_insert_bytes(self):
+        self.assert_bytes_at_va(0x005094F0, bytes.fromhex("558bec83ec0c53565733c0a0ac1e540083f8010f841000000033c0a0ac1e540083f8070f8505000000e957020000833d94b25700000f8e59010000c745f8a81e5400c745f400000000e903000000ff45f4a194b257003945f40f8d350100008b45f48bc8c1e0072bc105d0ec53008945fc33c0a0ac1e540083f8030f8505000000e9d700000033c0a0ac1e540083f8060f85710000008b45f48bc8c1e0072bc10fbe80d4ec530083f8060f85520000008b45f48bc8c1e0072bc10fbe80d5ec530033c98a0dad1e54003bc10f85310000006a7f68a81e54008b45f48bc8c1e0072bc105d0ec530050e81706030083c40c6818bd7100e8a604000083c404e983010000e95600000033c0a0ac1e540083f8020f85460000008b45f48bc8c1e0072bc10fbe80d7ec530083f8520f852c0000006a7f68a81e54008b45f48bc8c1e0072bc105d0ec530050e8b705030083c40c6838bd7100e84604000083c40433c0a0feb25700508b45f8508b45fc50e87006030083c40c85c00f8512000000685cbd7100e81904000083c404e9f6000000e9bafeffff6880bd7100e80204000083c404c745f8a81e5400a194b257008bc8c1e0072bc105d0ec53008945fcc745f400000000e903000000ff45f433c0a0feb257003b45f40f8e150000008b45f88a008b4dfc8801ff45f8ff45fce9d8ffffff8b45f8c60000ff0594b25700833d94b25700140f8e580000006890bd7100e88d03000083c404833d94b25700140f8e05000000e8b80c0000833d94b25700630f8e0a000000c70594b257006300000033c0a037dc660085c00f8413000000c60500116600086a016a20e8f290f7ff83c408833d94b257001e0f8e1700000068a0bd7100e82803000083c404c70594b25700000000005f5e5bc9c3"))
+
+
+    def test_wave182_network_receive_pump_bytes(self):
+        self.assert_bytes_at_va(0x00509970, bytes.fromhex("558bec83ec0c535657a1cab257008b80660800008945f80fbe0588b9710085c00f850a000000837df8000f8505000000e9e500000033c0a0e8b9710085c00f8405000000e9d10000000fbe0590b9710085c00f8e1f000000833d94b25700000f840d000000833d74b97100000f8405000000e900000000833deeb25700630f840d000000833deeb25700010f850c000000c745f401000000e907000000c745f400000000837df4000f84100000000fbe058cb9710083f8010f8505000000e957000000c605e8b97100016a7fba102354008b45f88b4df8ff505c8945fc8b45f8837818000f86240000008b45f88b4018c680102354000033c0a0102354003dab0000000f8505000000e8d2eeffffe85df9ffffc605e8b97100005f5e5bc9c3"))
+
+
+    def test_wave181_network_log_helper_bytes(self):
+        self.assert_bytes_at_va(0x00509940, bytes.fromhex("558bec535657b001e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00509960, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00509A90, bytes.fromhex("558bec83ec045356578b4508506a006880010000a1d6b2570050ff15840772008945fc6a008b45fc506886010000a1d6b2570050ff15840772005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00509AD0, bytes.fromhex("558bec83ec045356578b4508506a006880010000a1d6b2570050ff15840772008945fc6a008b45fc506886010000a1d6b2570050ff15840772005f5e5bc9c3"))
+
+
+    def test_wave180_network_watchdog_bytes(self):
+        self.assert_bytes_at_va(0x005093E0, bytes.fromhex("558bec83ec04535657a1ccdb55008945fc833d98b97100000f8e6b000000ff0598b97100813d98b97100d30000000f8e2b000000833de6b25700000f850f0000006a03e80811000083c404e90a0000006a01e8f910000083c404e974000000833d9cb97100000f8e1d000000ff059cb97100833d9cb97100330f8e0a0000006a02e8ca10000083c4040fbe05fae7540085c00f8505000000e936000000833de6b25700000f8508000000a1c8b357008945fcff05ccb357008b45fc3905ccb357000f8e0c0000006a006a01e8b0fbffff83c4085f5e5bc9c3"))
+
+
+    def test_wave179_network_serializer_bytes(self):
+        self.assert_bytes_at_va(0x00509060, bytes.fromhex("558bec83ec14535657a1cab257008b80660800008945f8833deeb25700630f840d000000833deeb25700010f850c000000c745f001000000e907000000c745f000000000837df0000f840a000000837df8000f8505000000e908020000c605feb2570000c705a8db5500a81e54000fbe45088945ece91c0100008b45f88b4df8ff5054c645fc05a184b97100a310d45500e93f01000068e8bc7100e89009000083c4048b45f88b4df8ff5054c645fc20c70510d4550020dc5500c60590b9710001e8aa0d0000e90a0100008b45f88b4df8ff50546a1268a0b2570068a0b45700e89d0a030083c40ca1a6b2570050a1c8e8540050b8a0b4570083c01250e8800a030083c40ca1a6b2570083c0128845fcc70510d45500a0b45700e9b60000008b45f88b4df8ff5054837d0c630f8511000000c645fc018d45fca310d45500e91a000000c645fc788b450cc1e0038d04408d048005b0e95400a310d45500e9730000008b45f88b4df8ff50548a450c8845fcc70510d45500a0b45700e955000000c645fc018d45fca310d45500e944000000e93f000000ff4dec837dec090f87ddffffff8b45ecff24850d925000da9050002b9150007f915000f6905000c2915000c2915000da905000e0915000e0915000da9050006a00e83401000083c4046a00e82a01000083c4046a00e82001000083c4048b450c50e81401000083c4048a450850e80801000083c404a110d455005033c08a45fc50e82401000083c408a0feb25700a2a81e540068a81e540033d233c98a0dfeb25700e8330f030025ffff00008945f48a45f4a2aa1e5400c16df4088a45f4a2a91e54008a450850e80e00000083c4045f5e5bc9c3cccccccccccc"))
+
+
+    def test_wave178_network_serialize_helper_bytes(self):
+        self.assert_bytes_at_va(0x00509370, bytes.fromhex("558bec5356578a45088b0da8db55008801ff05a8db5500fe05feb257005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005093A0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc8b45083945fc0f83160000008b450c8a0050e8a1ffffff83c404ff450ce9dbffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005092D0, bytes.fromhex("558bec83ec08535657c645fc008a450850e8aaf1ffff83c4048845fc0fbe45088945f8e94e0000000fbe45fc83f8010f852a00000068f8bc7100e88107000083c404c605fae7540000c60554d2660000c705ccb3570000000000e90d0000006804bd7100e85707000083c404e91e000000e919000000837df8010f84a8ffffff837df8070f849effffffe9000000008a45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005094C0, bytes.fromhex("558bec535657b90a0000008b450899f7f9a3c8b35700b90a0000008b450c99f7f9a3ccdb55005f5e5bc9c3"))
+
+
+    def test_wave177_network_file_transfer_bytes(self):
+        self.assert_bytes_at_va(0x005068A0, bytes.fromhex("558bec81ece4000000535657e9860000008b450c506800e85400e8cf32030083c4086a5c8b450c50e86333030083c4088945fc837dfc000f84170000008b45fc40506820dc5500e8a232030083c408e9110000008b450c506820dc5500e88c32030083c4088b4510a338dc55008b4508a33cdc5500c70574b9710000000000c60514d45500006a006a04e83127000083c408e91b020000e9ab0000006a5c8b450c50e8e932030083c4088945fc837dfc000f8408000000ff45fce9060000008b450c8945fca1e6b2570050b8c0e6540083c034506870ba71008d852cffffff50e83f32030083c4108d852cffffff508b450c50e80836000083c408c60510235400028a4510a211235400a1e6b25700506880ba7100b81023540083c00250e80132030083c40c688000000068102354006a008b4508506a006a17e86102000083c418e96b0100006a108b450c50ff151c067200898524ffffff6a026a008b8524ffffff50ff15140672008945f4a1f6e754008945f8a1f6e7540083c00350e8dd31030083c404898520ffffff83bd20ffffff000f84fd0000006a018d8528ffffff506a008b4508506a006a63e8ef01000083c41868d0070000e83215000083c404c78528ffffff000000008b8520ffffffc600038a45108b8d20ffffff8841016a006a008b8524ffffff50ff15140672008a8528ffffff8b8d20ffffff8841028b45f8508b8520ffffff83c003508b8524ffffff50ff151806720089851cffffff8b851cffffff3945f80f84190000008b8520ffffff8a400225ff0000000c808b8d20ffffff8841028b851cffffff83c003508b8520ffffff506a008b4508506a006a17e83701000083c418ff8528ffffff833df2e75400020f85080000006a14ff15f00572008b851cffffff3945f80f845bffffff8b8520ffffff50e85230030083c4048b8524ffffff50ff15e00572005f5e5bc9c3"))
+
+
+    def test_wave176_network_player_remove_bytes(self):
+        self.assert_bytes_at_va(0x00506800, bytes.fromhex("558bec83ec045356578b45083905eab257000f8f0a000000b8ffffffffe9750000008b45088945fce903000000ff45fc8b45fc3905eab257000f8e470000008b45fc408bc8c1e00503c18b55fc8bdac1e20503d38dbc1a009f58008db408009f5800b908000000f3a566a58b45fc403905e6b257000f8506000000ff0de6b25700e9a7ffffff837d08000f8507000000c605009f5800015f5e5bc9c3"))
+
+
+    def test_wave175_network_root_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x00506C40, bytes.fromhex("558bec83ec74535657a1c0b257008945dc833d44b97100000f8514000000833deeb25700010f850700000033c0e93d060000833de0b97100000f850f000000c705e0b9710001000000e900000000833deeb25700630f840d000000833deeb25700010f8558000000a1cab257008945d8837dd8000f850c00000033c0e9ee050000e9170000008b45d883b866080000000f850700000033c0e9d2050000837d0c020f8514000000833d94b257001e0f8e0700000033c0e9b4050000e90d000000833deeb25700020f85000000008d45188945b4e8b8130000833deeb25700630f840d000000833deeb25700010f85150000008b45d88b4dd88b91660800008b8866080000ff5254c70500dc5500000000008b4510894590e985000000c745ec00000000a1eab25700488945fce99f000000c745ec01000000a1eab25700488945fce98a000000c745fc000000008b45fc8945ece978000000a1e6b257008945fc8b45fc8945ece9650000008b45108945fc8b45fc8945ec837d10000f8c0f0000008b45103905eab257000f8f0700000033c0e9d8040000e934000000e92f000000816d90fb000000837d90040f87b9ffffff8b4590ff2485fc6d50005c6d5000866d5000716d50005c6d5000986d5000c645c01f8b45088945c2a1e6b257008945ca8b450889458ce9220100008345b4048b45b48b40fc8945f48b45f48945e88b45f450e8572d030083c404408945c6e93a010000834d1408e9310100008345b4048b45b48b40fc8945bc8d45bc8945e8c745c604000000e9120100008345b4048b45b48b40fc8945e8c745c600000000e9f90000008345b4048b45b48b40fc8945bc8d45bc8945e8c745c604000000e9da0000008345b4048b45b48b40fc8945d48b45d48945e8c745c684000000e9bb0000008345b4048b45b48b40fc8945b88b45b88945e8c745c618000000e99c0000008345b4048b45b48b40fc8945e8c745c61c000000e9830000008345b4048b45b48b40fc8945e88345b4048b45b48b40fc8945c6e9640000008345b4048b45b48b40fc8945e88345b4048b45b48b40fc8945c6e945000000e940000000837d8c0a0f87d2ffffff8b458cff2485636f50002d6e50007d6e50002b6f5000b56e5000d46e5000f36e50000c6f5000b56e5000966e5000556e50005e6e50008d45c0b9a0b257008b1089118b50048951048b50088951088b500c89510c668b4010668941108b45e8a3c8e85400837d08030f85790000008b45ec8945f8e903000000ff45f88b45f83945fc0f8c490000008b45f83905e6b257000f850d000000817d10fe0000000f850f0000008b45f83905e6b257000f84190000008b45d4ff4018817dd430d555000f8406000000ff0548d55500e9a8ffffffbe30d55500bfb0c65600b921000000f3a5e914000000c705c8c6560000000000c705ccc65600000000006a106a0068a0e95400e88c2b030083c40c8b45ec8945f8e903000000ff45f88b45f83945fc0f8cec0100008b45f83905e6b257000f852f000000817d10fe0000000f841d0000006890ba7100e86b2a000083c4048b45e8508d45c050e81b02000083c408e9a90100008d45c0b9a0b257008b1089118b50048951048b50088951088b500c89510c668b4010668941108b45e8a3c8e854008b45c2508b45c65068a4ba710068b0e95400e8c22a030083c41068b0e95400e8012a000083c404c605b0e95400006a128d45c050b8b0e954004050e8b72a030083c40c8b45c650a1c8e8540050b8b0e9540083c01350e89c2a030083c40c837dc2170f850d00000068bcba7100e8b329000083c4048b45c683c0135068b0e954006a018b45f88bc8c1e00503c18b84081c9f580050a1e6b257008bc8c1e00503c18b84081c9f580050e87713030083c4148945a8e93f0000008b45c683c0135068b0e954006a008b45f88bc8c1e00503c18b84081c9f580050a1e6b257008bc8c1e00503c18b84081c9f580050e83313030083c4148945a8837da8000f8c6c000000b8b0e95400408d4d948b1089118b50048951048b50088951088b500c89510c668b4010668941108b45968945a2c745960c000000c6459401833de6b25700000f850c000000c7459e01000000e907000000c7459e000000006a008d459450ff15f6b2570083c408e90d00000068d8ba7100e8ad28000083c404e905feffffc745b400000000c705e0b9710000000000f64514080f84170000008b45e08d04808d04808b04454cd4550050ff15f8057200f6450c010f84000000008b45cee9000000005f5e5bc9c3"))
+
+
+    def test_wave174_network_record_forward_bytes(self):
+        self.assert_bytes_at_va(0x00506B60, bytes.fromhex("558bec5356576a008b4510508b450c508b450850e81700000083c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00506B90, bytes.fromhex("558bec83ec085356578b4514a3b0d55500c70548d5550000000000c7054cd5550000000000c745f800000000e903000000ff45f8837df8040f8d160000008b45f88d0440c704c564d5550000000000e9ddffffffbf30d555008b7510b906000000f3a5837d14000f850c000000c745fc07000000e90b000000c745fc03000000834d0c0268840000006830d555008b450c508b4508506a018b45fc50e80f00000083c4185f5e5bc9c3"))
+
+
+    def test_wave173_network_ui_cleanup_bytes(self):
+        self.assert_bytes_at_va(0x00509E50, bytes.fromhex("558bec83ec085356576a00ff150c0872006af4a12c936e0050ff15e00772008945f88b45f850ff15940772008b4508506a00ff15dc087200668945fc8b45fc25ffff0000506af4a12c936e0050ff15680872008b45fc50ff15b40772008945f86a01ff150c0872008b45f8e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00509ED0, bytes.fromhex("558bec535657833deeb25700630f840d000000833deeb25700010f8505000000e80b0000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00509F00, bytes.fromhex("558bec83ec145356578d45f050ff15a808720050ff15d007720068ff00000068e0ac6d0068583b0000a148736f0050ff15a0087200c745ece0ac6d006a006a018b45ec50e877ddffff83c40ca3ecb9710068027f0000e8f5feffff83c404a310dc55005f5e5bc9c3"))
+
+
+    def test_wave172_network_packet_forward_bytes(self):
+        self.assert_bytes_at_va(0x00509D50, bytes.fromhex("558bec83ec6c535657833deeb25700630f840d000000833deeb25700010f856a00000068f0d36d006828be71008d459c50e83efe020083c40c6a008d459c50ff150c0672008945946a048d4510508b459450ff15100672008b4518508b4514508b459450ff15100672008b459450ff15e00572008b450c508d459c508b450850e8cbcaffff83c40ce9670000008b451883c00450e817fe020083c404894598837d98000f844b0000008b45108b4d9889018b4518508b4514508b459883c00450e8cdfd020083c40c834518048b4518508b4598506a008b4508506a008b450c50e80bceffff83c4188b459850e853fd020083c4045f5e5bc9c3"))
+
+
+    def test_wave171_network_join_dialog_bytes(self):
+        self.assert_bytes_at_va(0x00509C50, bytes.fromhex("558bec83ec24535657a1c0b257008945f8c6058cb9710001c70578b9710001000000e859e4ffffc705ccd5550001000000c7059cd6550000000000a1cab257008945fc8b0da4b97100e842080300c745dc507650006a008b45dc508b45f8506a6d6a00ff1508087200a3a8b971006a00a1a0b97100506a008b45fc8b806608000050e81908030083c4108945f4a1a8b9710050ff157c087200c6058cb9710000c60514d4550000c70578b9710000000000a138dc55008945e26a008d45e050ff15f6b2570083c408e8536df4ffc705000a690010000000c705c0736900030000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00509D40, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+
+    def test_wave170_network_session_dialog_bytes(self):
+        self.assert_bytes_at_va(0x00509B20, bytes.fromhex("558bec83ec28535657a1c0b257008945f4c60590b9710000c6058cb9710001c70578b9710001000000c605d0db550000a1cab257008945f8c745fc20dc55008b45fca3e0db5500c705ccd5550001000000c7059cd65500000000008b0da4b97100e85a090300c745d8507650006a018b45d8508b45f4506a6d6a00ff1508087200a3a8b971006a0068b079500068507950006800e854008b45f88b806608000050e8ca06030083c4148945f0a1a8b9710050ff157c087200c6058cb9710000c70578b9710000000000e882030000c60514d4550000c70574b9710000000000813d3cdc5500fb0000000f8530000000a138dc55008945de6a008d45dc50ff15f6b2570083c408e8456ef4ffc705000a690010000000c705c0736900030000005f5e5bc9c3"))
+
+
+    def test_wave169_network_session_cleanup_bytes(self):
+        self.assert_bytes_at_va(0x00509F70, bytes.fromhex("558bec535657833decb97100000f8405000000e808dfffff68007f0000e8befeffff83c4045f5e5bc9c3"))
+
+
+    def test_wave168_network_window_create_bytes(self):
+        self.assert_bytes_at_va(0x0050A790, bytes.fromhex("558bec83ec04535657e8a2ffffff8945fc837dfc000f84410000006a006afa8b450850ff1598077200506a008b450850680000008068000000806a006a0068840080506a006860be71006a00ff15ec087200e93e000000e9390000006a006afa8b450850ff1598077200506a008b4508506a056a056a006a0068800080506868be7100686cbe71006a00ff15ec087200e9000000005f5e5bc9c3"))
+
+
+    def test_wave167_network_timeout_helper_bytes(self):
+        self.assert_bytes_at_va(0x0050ABA0, bytes.fromhex("558bec535657e8c5000000c705f8b97100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050ABC0, bytes.fromhex("558bec535657833deeb25700000f8441000000833de6b25700000f8505000000e92f000000813d005f690000c452000f8410000000813d005f6900501248000f850a000000e816000000e905000000e85c0000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AC20, bytes.fromhex("558bec535657833deeb25700000f8433000000e838000000c705f0b9710010ad5000a1f0b971005068a00f00006a006a00ff1580087200a3f4b97100c705f8b97100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AC70, bytes.fromhex("558bec535657833df0b97100000f8400000000c705f0b9710000000000833df4b97100000f8420000000a1f4b97100506a00ff158408720085c00f840a000000c705f4b9710000000000833deeb25700000f8436000000833df8b97100000f840a0000006a00e8b58f020083c40468007f0000e868f1ffff83c404e840cfffff85c00f8505000000e833feffffc705f8b97100000000005f5e5bc9c3"))
+
+
+    def test_wave166_network_misc_helper_bytes(self):
+        self.assert_bytes_at_va(0x0050A740, bytes.fromhex("558bec83ec04535657ff15ec0572008945fc33c08a45fc83f8040f8d110000008b45fc25ffff000080fc5f0f850a000000b801000000e90700000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A830, bytes.fromhex("558bec535657c705b8e65400000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A850, bytes.fromhex("558bec83ec08535657e95c000000a1b8e654008bc8c1e0032bc18d048540e154008945fc8b45fcc74004000000008b45fcc7400800000000c745f800000000e903000000ff45f8837df8040f8d130000008b45f88b4dfcc744810c00000000e9e0ffffffff05b8e654005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A8C0, bytes.fromhex("558bec83ec04535657e97f000000833db8e65400000f8472000000833db8e65400320f8c0a000000c705b8e6540000000000a1b8e65400488bc8c1e0032bc18d048540e154008945fc8b45088b4dfc89018b45fcff40048b45fcff40088b450c3905e6b257000f85130000008b450c8b4dfcc744810c02000000e90e0000008b450c8b4dfcc744810c010000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A960, bytes.fromhex("558bec83ec04535657e93c000000a1b8e65400488bc8c1e0032bc18d048540e154008945fc8b45fc837804010f8518000000a1e6b257008b4dfc837c810c020f8505000000e8160100005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050A9B0, bytes.fromhex("558bec83ec10535657c745f400000000b801000000e9e6000000833db8e65400000f84ca000000a1b8e65400488bc8c1e0032bc18d048540e154008945fc837d08000f8c45000000837d08030f8f3b0000008b45088b4dfc837c810c010f8c0a0000008b45088b4dfcff44810c8b45088b4dfc837c810c0a0f8c0f000000e88d000000b801000000e973000000c745f000000000c745f800000000e903000000ff45f88b45f83905eab257000f8e1d0000008b45f88b4dfc837c810c010f850700000033c0e936000000e9d1ffffffe83c000000c745f401000000e90c000000e82b000000c745f401000000e907000000c745f4010000008b45f4e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AAC0, bytes.fromhex("558bec83ec14535657e935000000833db8e65400000f8428000000a1b8e65400488bc8c1e0032bc18b048540e154008945fac745ee0c000000c645ec01ff0db8e654005f5e5bc9c3"))
+
+
+    def test_wave165_network_cleanup_helper_bytes(self):
+        self.assert_bytes_at_va(0x0050A6F0, bytes.fromhex("558bec535657833d48b97100000f8400000000c70548b9710000000000833d4cb97100000f8420000000a14cb97100506a00ff158408720085c00f840a000000c7054cb97100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AB10, bytes.fromhex("558bec535657c7050cdc5500010000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AB30, bytes.fromhex("558bec535657c7050cdc5500000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AB50, bytes.fromhex("558bec535657833d0cdc5500000f850a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050AB80, bytes.fromhex("558bec535657a10cdc5500e9000000005f5e5bc9c3"))
+
+
+    def test_wave164_network_empty_509b10_bytes(self):
+        self.assert_bytes_at_va(0x00509B10, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+
+    def test_wave163_network_sequence_reset_bytes(self):
+        self.assert_bytes_at_va(0x005080D0, bytes.fromhex("558bec535657c705e4db5500ffffffffc705e8db5500ffffffffc705ecdb5500ffffffffc705f0db5500ffffffffc705f4db5500ffffffffc705f8db5500ffffffffc705fcdb5500ffffffff5f5e5bc9c3"))
+
+
+    def test_wave162_network_message_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x005072D0, bytes.fromhex("558bec83ec345356578b450c8945d48b450c8945fc8b450c8945f48b45fc8945f88b45fc8945f08b45088b40028945cce9a90200008b450c506a006880010000a1d6b2570050ff15840772008945d06a008b45d0506886010000a1d6b2570050ff15840772008b45088b400a3905e6b257000f844f000000833d58b97100000f84080000006a00ff159c087200833d5cb97100000f840c000000a1d2b2570050ff15a4087200833d60b97100000f8414000000a12c936e0050a1d2b2570050e89cc5ffff83c408e9520200008b45088b400a8b4d0c8b098d0c898d0c89c6844844d45500018b450c8b008d04808d0480ff0c453cd455008b450c8b008d04808d0480833c453cd45500000f85320000008b450c8b0050e8c5d7ffff83c4048b450c8b008d04808d04808a044551d4550025ff000000a8010f8405000000e84e100000e9d70100008b450c8b00506a008b45088b400a506a006a09e811f8ffff83c414e9b7010000e9b2010000e9ad010000833df2b25700000f84110000008d45d8508b45fc50ff15f2b2570083c4088d45d8506a008b45088b400a506a006a04e8cbf7ffff83c414e9710100008b45f0c7401401000000a140d555008b4df08941108b45088b400a8d04408d3cc550d555008b75f0b906000000f3a5ff054cd55500a14cd55500390548d555000f8f28000000833db0d55500000f841b000000833d48d55500000f840e0000006830d55500ff15b0d5550083c404e9fe000000833dfab25700000f84180000008d45d8508b45f483c004508b450850ff15fab2570083c40c8b45d8508b45e4506a008b45088b400a506a006a06e811f7ffff83c418e9b7000000833db0db5500000f841a0000008b450c50b8b0db550083c004508b450850ff15b0db550083c40ce98b000000833df2b25700000f84110000008d45d8508b45fc50ff15f2b2570083c408e968000000833df6b25700000f84110000008b450c508b450850ff15f6b2570083c408e945000000e940000000837dcc0a0f87ceffffff8b45ccff2485c2755000057350003c74500086755000417450007d745000f074500037755000637550009c73500037745000177450005f5e5bc9c3"))
+
+
+    def test_wave161_network_dialog_proc_bytes(self):
+        self.assert_bytes_at_va(0x00507650, bytes.fromhex("558bec83ec785356578b450c894590e9a0020000a12c936e00508b450850e8bdc2ffff83c4088b4514a3a01e54008b451489458ce91601000068ff00000068e0ac6d0068863e0000a148736f0050ff15a0087200c745a4e0ac6d008b45a4508b450850ff156c08720068ff00000068e0ac6d0068f9120000a148736f0050ff15a0087200c745a0e0ac6d008b45a0506a028b450850ff158807720050ff156c087200e9cb00000068ff00000068e0ac6d0068873e0000a148736f0050ff15a0087200c7459ce0ac6d008b459c508b450850ff156c08720068ff00000068e0ac6d0068f9120000a148736f0050ff15a0087200c74598e0ac6d008b4598506a028b450850ff158807720050ff156c087200e95d00000068ff00000068e0ac6d00689f3a0000a148736f0050ff15a0087200c74594e0ac6d008b4594508b450850ff156c087200e928000000e923000000837d8c000f844effffff837d8c010f84d6feffff837d8c020f84a8ffffffe9000000006a0068f0ba7100ff151c0672008945bc837dbcff0f8522000000833dccd55500010f85150000006a006a028b450850ff158807720050ff15f40872008b45bc50ff15e00572006a058b450850ff15f4087200b801000000e92b0100008b451025ffff0000894588e92d000000c70500dc550001000000c705c8d5550001000000e849060000b801000000e9f8000000e914000000e90f000000837d88020f84c9ffffffe900000000e9d3000000e8fc200000e9c90000008d45c0508b450850ff15b80872008945b88d45a8508b450850ff15d00772008b45083905c4d555000f853e0000008345a80a836db0148345ac14836db42868100100008d45a850b8c0d5550083c01450e8d222030083c40450b8c0d5550083c014508b45b850ff15000872008d45c0508b450850ff15bc08720033c0e94f000000e943000000e93e000000837d90440f87150000000f845bffffff837d900f0f845bffffffe91f000000817d90100100000f8434fdffff817d90110100000f84e1feffffe90000000033c0e9000000005f5e5bc9c2"))
+
+
+    def test_wave160_network_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x00507F90, bytes.fromhex("558bec83ec04535657833deeb25700630f840d000000833deeb25700010f854100000068027f0000e8931e000083c4048945fcc705b4985400010000008b450850e8baf7020083c404c705b4985400000000008b45fc25ffff000050e85f1e000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00507F10, bytes.fromhex("558bec83ec04535657c745fc000000008b4514a3b0db55008d3db4db55008b7510b906000000f3a5f6450c010f8408000000834dfc0183650cfe68b0db55008b450c83c804508b4508508b45fc506a05e8dbecffff83c4145f5e5bc9c3"))
+
+
+    def test_wave159_network_dialog_forwarder_bytes(self):
+        self.assert_bytes_at_va(0x00507CC0, bytes.fromhex("558bec535657e8c50100000fbe05f08e6e0083f80a0f850700000033c0e96f00000033c0a037dc660085c00f844c000000813d005f690000c452000f8430000000813de0ab580000c452000f8420000000813d005f6900501248000f8410000000813de0ab5800501248000f8505000000e90700000033c0e9140000008b4510508b450c508b450850e81200000083c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00507C60, bytes.fromhex("558bec83ec085356570fbe05f08e6e008945fcc605f08e6e000b68ff00000068e0ac6d0068583b0000a148736f0050ff15a0087200c745f8e0ac6d006a006a018b45f850e81700000083c40ce83f2a00008a45fca2f08e6e005f5e5bc9c3"))
+
+
+    def test_wave158_network_dialog_create_bytes(self):
+        self.assert_bytes_at_va(0x00507D60, bytes.fromhex("558bec83ec04535657a1c0b257008945fc833d74b97100000f840700000033c0e900010000e8060100008b450850b8c0d5550083c01450e8f21d030083c408c705c0d55500507650006a02a1c0d55500508b45fc506a6d6afa8b45fc50ff159807720050ff1508087200a3c4d555008b450ca3ccd555008b4510a39cd65500c705c8d5550000000000c705d0d5550000000000e8882d000085c00f850f000000e80b2d0000c705d0d555000100000068027f0000e83720000083c404c70548b9710090a65000833de6b25700000f840f00000033c0a037dc660085c00f841f000000a148b971005068a86100006a016a00ff1580087200a34cb97100e91a000000a148b971005068983a00006a016a00ff1580087200a34cb97100a1c4d55500e9000000005f5e5bc9c3"))
+
+
+    def test_wave157_network_dialog_teardown_bytes(self):
+        self.assert_bytes_at_va(0x00507E90, bytes.fromhex("558bec535657833dc4d55500000f845c000000a1c4d5550050ff157c087200c705c4d5550000000000e83228000068007f0000e8881f000083c404833d9cd65500000f8415000000833dc8d55500011bc0f7d850ff159cd6550083c404833dd0d55500000f8405000000e8312c00005f5e5bc9c3"))
+
+
+    def test_wave156_network_state_helper_bytes(self):
+        self.assert_bytes_at_va(0x00507BF0, bytes.fromhex("558bec83ec04535657894dfc833d00dc5500000f840f000000b8a3fdffffe90c000000e90700000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00507C30, bytes.fromhex("558bec535657833dc4d55500000f840a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
+
+
+    def test_wave155_network_small_helper_bytes(self):
+        self.assert_bytes_at_va(0x005072C0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00507F70, bytes.fromhex("558bec535657b801000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00507600, bytes.fromhex("558bec83ec045356578b45088945fce91600000033c0e928000000b801000000e91e000000e919000000837dfc080f8ce7ffffff837dfc0a0f8ed6ffffffe9d8ffffff5f5e5bc9c3"))
+
+
+    def test_wave154_sound_initialize_bytes(self):
+        self.assert_bytes_at_va(0x004B3460, bytes.fromhex("558bec83ec3c535657c745c8e89371006a008b45c850ff151c0672008945c4837dc4ff0f850700000032c0e9950000006a386890315f008b45c450ff1518067200c705dcb05c0090315f00a1dcb05c008b402ca34cb26100a14cb26100506890315f008b45c450ff15180672008b45c450ff15e005720068f09371006a328d45cc50680094710068089471006810947100ff1508067200c605f091710001681c9471008d45cc50e86667080083c40885c00f8507000000c605f091710000b001e9000000005f5e5bc9c3"))
+
+
+    def test_wave153_mm_wrapper_bytes(self):
+        self.assert_bytes_at_va(0x004B3600, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3610, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3620, bytes.fromhex("558bec5356576a036a00e857640800e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3640, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3650, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3660, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3670, bytes.fromhex("558bec535657a138b2610050e811640800e9000000005f5e5bc9c3"))
+
+
+    def test_wave152_music_sample_play_bytes(self):
+        self.assert_bytes_at_va(0x004B3530, bytes.fromhex("558bec83ec185356578b450885c00f8f0200000033c089450833c066a154476b00a8010f8488000000a160af5c003945080f851f000000833d58b26100000f85120000006828947100e8624c000083c404e972000000c70558b261000100000068ff00000068e0ac6d008b4508056742000050a148736f0050ff15a0087200c745e8e0ac6d008b45e8508d45ec50e8cb65080083c4088d45ec506a00e8bf00000083c4088b4508a360af5c00e90a000000c70558b26100000000006848947100e8eb4b000083c4045f5e5bc9c3"))
+
+
+    def test_wave151_sound_file_play_bytes(self):
+        self.assert_bytes_at_va(0x004B3690, bytes.fromhex("558bec83ec685356576a008b450c50ff151c0672008945fc837dfcff0f855100000068085071008d459850e8ce64080083c408c6459b0033c066a154476b00a8020f841600000068609471008d459850e8c764080083c408e911000000686c9471008d459850e8b164080083c408e904000000c64598008b45fc50ff15e00572008b450c508d459850e88e64080083c4088d45985068c0927100e85f64080083c4088d45985068f8917100e84e64080083c4088d459850a12c936e00506a00e81c00000083c40ce9000000005f5e5bc9"))
+
+
+    def test_wave150_speech_timer_helper_bytes(self):
+        self.assert_bytes_at_va(0x004B33F0, bytes.fromhex("558bec535657ff0554b26100a154b261003905ec9171000f8f1d0000006a47a12c936e0050ff1584087200e8c0dcfcffc705ec917100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3430, bytes.fromhex("558bec5356576a47a12c936e0050ff1584087200c705ec917100000000005f5e5bc9c3"))
+
+
+    def test_wave149_sound_loader_bytes(self):
+        self.assert_bytes_at_va(0x004B2F80, bytes.fromhex("558bec81ec000200005356578b450c508d85f0feffff50e8f26b080083c4088b450c508d8508feffff50e8df6b080083c4086a218d8508feffff50e8da6b080083c4088945f0837df0000f840d0000008b45f0c600008b45f0408945f48d8508feffff50e8970f000083c4046a0068e0af5c00ff151c067200898504feffff83bd04feffffff0f850700000032c0e9610200006a3868e0b05c008b8504feffff50ff1518067200c705dcb05c00e0b05c00a1dcb05c008b402ca34cb26100c605d4af5c0000813d4cb26100007102000f8f0d000000833d4cb26100010f8d14000000c605d4af5c0001a1dcb05c008b4028a34cb26100a1dcb05c008b4004a334b26100813d4cb26100007102000f8f0d000000833d4cb26100010f8d140000008b8504feffff50ff15e005720032c0e9c0010000a14cb2610050b8e0b05c0083c038508b8504feffff50ff15180672008b8504feffff50ff15e0057200837df4000f84c8000000c785ecfeffff0000000083bdecfeffff000f85b10000006a218b45f450e8916a080083c40889450c837d0c000f84870000008b450c0fbe0085c00f84790000008b45f4508d8508feffff50e8576a080083c4086a218d8508feffff50e8526a080083c4088945f0837df0000f84060000008b45f0c600008b45f0408945f48d8508feffff50e80f0e000083c4048b45105068e0af5c008b450850e8fa00000083c40c0fbec085c00f850700000032c0e9d9000000e90a000000c785ecfeffff01000000e942ffffff813d34b26100007102000f8f0d000000833d34b26100010f8d0700000032c0e9a1000000c745f8e0b05c008345f838c745fc90315f00c78500feffff00000000e906000000ff8500feffffa134b26100398500feffff0f8d310000008b45fc8a0025ff0000008b4df88a0981e1ff00000003c18945ecc16dec018a45ec8b4df88801ff45f8ff45fce9b8ffffff8b45105068d89371008b450850e83200000083c40ca134b261008d8480e8feffff03c0b9112b00002bd2f7f1a348b26100b001e9000000005f"))
+
+
+    def test_wave148_sound_concat_file_bytes(self):
+        self.assert_bytes_at_va(0x004B3280, bytes.fromhex("558bec83ec04535657813d34b26100007102000f8f0d000000833d34b26100010f8d0700000032c0e92f0100006a008b450c50ff151c0672008945fc837dfcff0f850700000032c0e90f0100006a38a134b2610005e0b05c00508b45fc50ff1518067200a134b2610005e0b05c00a380315f00a180315f008b402ca34cb26100813d4cb26100007102000f8f0d000000833d4cb26100010f8d0d000000a180315f008b4028a34cb26100813d4cb26100007102000f8f0d000000833d4cb26100010f8d110000008b45fc50ff15e005720032c0e9840000000fbe05d4af5c0085c00f852f000000a14cb261008b0ddcb05c00014104a14cb261008b0ddcb05c0001412ca14cb261008b0ddcb05c00014134e90e000000a14cb261008b0ddcb05c00014128a14cb2610050a134b2610005e0b05c00508b45fc50ff15180672008b45fc50ff15e00572008b0d4cb26100010d34b26100b001e9000000005f5e5bc9c3"))
+
+
+    def test_wave147_track_music_select_bytes(self):
+        self.assert_bytes_at_va(0x004B3D40, bytes.fromhex("558bec83ec045356578b45088bc88d04c08d04818d04808d048003c18a0485a6f2690025ff0000008945fce9d10000006a006a20e8b7f7ffff83c408e9000100006a006a21e8a6f7ffff83c408e9ef0000006a006a12e895f7ffff83c408e9de0000006a006a15e884f7ffff83c408e9cd0000006a006a17e873f7ffff83c408e9bc0000006a006a19e862f7ffff83c408e9ab0000006a006a1ae851f7ffff83c408e99a0000006a006a1be840f7ffff83c408e9890000006a006a1ce82ff7ffff83c408e9780000006a006a1de81ef7ffff83c408e9670000006a006a1ee80df7ffff83c408e9560000006a006a11e8fcf6ffff83c408e945000000e940000000837dfc0a0f87e0ffffff8b45fcff2485553e4b00703d4b00813d4b00923d4b00a33d4b00b43d4b00c53d4b00d63d4b00e73d4b00f83d4b00093e4b001a3e4b005f5e5bc9c3"))
+
+    def test_wave146_music_advance_bytes(self):
+        self.assert_bytes_at_va(0x004B3A50, bytes.fromhex("558bec83ec04535657833d3cb26100000f8405000000e922010000833d50b26100010f851e000000b8c092710083c00b8945fc8b45fc506a01e802fcffff83c408e9d1000000833d58b26100010f85bf00000068a094710068f8917100e8c061080083c40885c00f84a0000000833d60af5c00240f840d000000833d60af5c00250f85110000006a006a23e850faffff83c408e975000000833d60af5c00120f8c1e000000833d60af5c00210f8f110000006a006a22e825faffff83c408e94a000000833d60af5c00260f850a000000e8bbd5fcffe933000000833d60af5c00010f850a000000e874fdffffe91c000000b8f891710083c00b8945fc6a09a160af5c004050e8d6f9ffff83c408e905000000e849fdffffa160af5c0039055cb261000f851500000068f8917100a12c936e00506a00e8e6fbffff83c40c5f5e5bc9c3"))
+
+    def test_wave145_music_select_bytes(self):
+        self.assert_bytes_at_va(0x004B3BB0, bytes.fromhex("558bec83ec04535657e8fa5f0800c1e0028d0480b9ff7f000099f7f985c00f850f000000c70558b2610001000000e90a000000c70558b26100000000000fbf0524eb690083e0078945fce9f5000000833d60af5c00090f840c0000006a006a09e81bf9ffff83c408e907010000833d60af5c000c0f840c0000006a006a0ce8fdf8ffff83c408e9e9000000833d60af5c000d0f840c0000006a006a0de8dff8ffff83c408e9cb000000833d60af5c00100f840c0000006a006a10e8c1f8ffff83c408e9ad000000833d60af5c000b0f840c0000006a006a0be8a3f8ffff83c408e98f000000833d60af5c000a0f840c0000006a006a0ae885f8ffff83c408e971000000833d60af5c000f0f840c0000006a006a0fe867f8ffff83c408e953000000833d60af5c000e0f840c0000006a006a0ee849f8ffff83c408e935000000e930000000837dfc060f87d3ffffff8b45fcff2485083d4b00ff3b4b001d3c4b003b3c4b00593c4b00773c4b00953c4b00b33c4b0068a8947100e8b244000083c4045f5e5bc9c3"))
+
+    def test_wave144_wal_file_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004B3E90, bytes.fromhex("558bec83ec6853565733c066a154476b00a8010f84a90000006a008b450850ff151c0672008945fc837dfcff0f855700000068085071008d459850e8be5c080083c40868c09471008d459850e8cb5c080083c4088b4508508d459850e8bb5c080083c4086a008d459850ff151c0672008945fc837dfcff0f850700000033c0e945000000e9100000008b4508508d459850e8685c080083c4088b45fc50ff15e00572008b450c83c802508d459850e8435b0800b801000000e90c000000e90700000033c0e9000000005f5e5bc9c3"))
+
+    def test_wave143_speech_null_sound_bytes(self):
+        self.assert_bytes_at_va(0x004B3F60, bytes.fromhex("558bec5356576a0068c8947100e81effffff83c408e9000000005f5e5bc9c3"))
+
+    def test_wave142_speech_empty_bytes(self):
+        self.assert_bytes_at_va(0x004B3BA0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+    def test_wave141_speech_path_compose_bytes(self):
+        self.assert_bytes_at_va(0x004B3F80, bytes.fromhex("558bec83ec645356570fbe05f091710083f8010f851a00000068d89471008d459c50e8e75b080083c408c645a400e92600000068085071008d459c50e8cd5b080083c408c6459f0068e49471008d459c50e8d65b080083c4088b4508508d459c50e8c65b080083c4088d459c5068e0af5c00e8975b080083c408e9000000005f5e5bc9c3"))
+
+    def test_wave140_speech_play_bytes(self):
+        self.assert_bytes_at_va(0x004B3770, bytes.fromhex("558bec81ecec0000005356576a03ff15f0057200e82701000033c066a1f491710085c00f8566000000c7851cffffff789471008b4510898520ffffff8d8514ffffff50680022000068030800006a00e8c86208008945fc837dfc000f842200000068c80000008d8534ffffff508b45fc50e8b26208008b45fce9b4000000e90c0000008b8518ffffff66a3f49171008b450c898528fffffff64508010f8410000000a130b2610089852cffffffe90a000000c7852cffffff000000006a03ff15f00572008d8528ffffff506a01680608000033c066a1f491710050e83c6208008945fc837dfc000f842c000000c7053cb261000000000068c80000008d8534ffffff508b45fc50e81c6208008b45fce91e000000e90a000000c7053cb26100010000006a03ff15f005720033c0e9000000005f5e5bc9c3"))
+
+    def test_wave139_speech_control_helper_bytes(self):
+        self.assert_bytes_at_va(0x004B3930, bytes.fromhex("558bec53565733c066a1f491710085c00f841e0000006a006a02680908000033c066a1f491710050e82f610800c60564af5c00015f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3970, bytes.fromhex("558bec53565733c066a1f491710085c00f841e0000006a006a02685508000033c066a1f491710050e8ef600800c60564af5c00005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B39B0, bytes.fromhex("558bec535657c70558b2610000000000c70560af5c000000000033c066a154476b00a8010f841500000068f8917100a12c936e00506a00e884fdffff83c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B3A00, bytes.fromhex("558bec535657c70558b2610000000000c70550b2610000000000688894710068f8917100e86561080083c408e8bffeffff6890947100e8a547000083c4045f5e5bc9c3"))
+
+    def test_wave138_speech_device_helper_bytes(self):
+        self.assert_bytes_at_va(0x004B38B0, bytes.fromhex(
+            "558bec535657e83500000033c066a1f491710085c00f84200000006a006a02680408000033c066a1f491710050e8aa61080066c705f491710000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B38F0, bytes.fromhex(
+            "558bec53565733c066a1f491710085c00f84170000006a006a02680808000033c066a1f491710050e86f610800c7053cb26100000000005f5e5bc9c3"))
+
+    def test_wave137_play_speech_wrapper_bytes(self):
         self.assert_bytes_at_va(0x004B2E70, bytes.fromhex(
-            "558bec83ec6453565733c066a154476b00f6c4010f84d3000000a160af5c003945080f851c000000833d58b26100000f"
-            "850f000000837d0cff0f8405000000e9c00000008b450c506870af5c008b450850e8ba00000083c40c0fbec083f8010f"
-            "857b0000006870af5c008d459c50e8ab6c080083c4088d459c5068c0927100e89a6c080083c4088d459c5068f8917100"
-            "e8896c080083c408c70554b2610000000000a148b26100a3ec9171006a006a646a47a12c936e0050ff1580087200c705"
-            "58b2610000000000e873090000832d14b15c00096a0768e0b05c00e8366b08008b4508a360af5c00e90a000000c70558"
-            "b261000000000068c0937100e86f52000083c4045f5e5bc9c3"))
+            "558bec83ec6453565733c066a154476b00f6c4010f84d3000000a160af5c003945080f851c000000833d58b26100000f850f000000837d0cff0f8405000000e9c00000008b450c506870af5c008b450850e8ba00000083c40c0fbec083f8010f857b0000006870af5c008d459c50e8ab6c080083c4088d459c5068c0927100e89a6c080083c4088d459c5068f8917100e8896c080083c408c70554b2610000000000a148b26100a3ec9171006a006a646a47a12c936e0050ff1580087200c70558b2610000000000e873090000832d14b15c00096a0768e0b05c00e8366b08008b4508a360af5c00e90a000000c70558b261000000000068c0937100e86f52000083c4045f5e5bc9c3"))
 
-    def test_wave123_speech_fragment_fover_bytes(self):
-        self.assert_bytes_at_va(0x004B69E0, bytes.fromhex(
-            "558bec83ec2453565768a09571008d45e050e89731080083c4086a0a8d45f4508b450850e89d31080083c40c8d45f4508d45e050e89331080083c4080fbe45108945dce96200000068a89571008d45e050e87631080083c408e97300000068ac9571008d45e050e86031080083c408e95d00000068b09571008d45e050e84a31080083c408e94700000068b49571008d45e050e83431080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485a16a4b00286a4b003e6a4b00546a4b006a6a4b0068b89571008d45e050e8ed30080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b230080083c408e9110000008d45e0506870af5c00e8ba30080083c4085f5e5bc9c3"))
+    def test_wave136_commentary_dispatch_type_33_bytes(self):
+        self.assert_bytes_at_va(0x004B404A, bytes.fromhex(
+            "837d14000f8d05000000e9e82300008b45108945d8e9f5000000e84f5b080003c0b9ff7f000099f7f985c00f8503000000ff4510e934010000e8305b0800c1e002b9ff7f000099f7f98945fc837dfc030f8d0b0000008b45fc014510e907000000c745100f000000e900010000e8fc5a08008d04c0b9ff7f000099f7f98945fc837dfc040f8d0b0000008b45fc014510e91f000000837dfc080f8d0e0000008b45fc83c017894510e907000000c7451017000000e9b4000000e8b05a08008d0440b9ff7f000099f7f9014510e99c000000e8985a08008d0480b9ff7f000099f7f98945fc837dfc040f8d0b0000008b45fc014510e907000000c7451027000000e968000000e963000000e95e000000ff4dd8837dd81f0f87510000008b45d88a8097414b0025ff000000ff24857b414b0064404b0064404b0083404b00b7404b0003414b001b414b004f414b0000060106020606060606030606060604060606060606060606060606060606058b45108945d4e9970300006a008b451450e88322000083c4086a016a018b451050e8a324000083c40c6a018b451850e8053d000083c4086a026a018b451050e88524000083c40ce9110400006a008b451450e84222000083c4086a006a018b451050e86224000083c40ce9ee0300006a008b451450e81f22000083c4086a006a018b451050e83f24000083c40c6a018b451850e8613b000083c408e9bd0300006a008b451450e8ee21000083c4086a018b451850e8403b000083c408e99c030000e9c42100006a008b451450e8e822000083c4086a006a018b451050e8e823000083c40ce9740300006a008b451450e8c522000083c4086a006a018b45104850e8c423000083c40c6a018b451850e8a622000083c4086a006a018b451050e8a623000083c40ce9320300006a008b452050e81323000083c4086a006a018b451050e88323000083c40ce90f030000e9372100006a008b451450e83b21000083c4086a018b451850e88d3a000083c4086a006a018b451050e84d23000083c40ce9d90200006a008b451450e80a21000083c4086a018b451850e8fc20000083c4086a018b451c50e87e21000083c4086a006a018b451050e80e23000083c40ce99a0200006a008b451450e8cb20000083c4086a018b452050e86d22000083c4086a006a018b451050e8dd22000083c40ce9690200006a008b451450e89a20000083c4086a018b451850e88c20000083c4086a018b451c50e87e20000083c4086a006a018b451050e89e22000083c40ce92a0200006a008b451450e87b21000083c4086a018b451850e86d21000083c4086a018b451c50e85f21000083c4086a006a016a0ee86122000083c40ce9ed0100006a016a008b451050e84c22000083c40c6a018b451c50e8be21000083c4086a018b451450e80020000083c4086a026a018b451050e82022000083c40c6a018b451850e8823a000083c4086a036a018b451050e80222000083c40ce98e0100006a008b451450e8bf1f000083c4086a018b451850e84120000083c4086a006a018b451050e8d121000083c40ce95d0100006a006a008b451050e8bc21000083c40c6a018b45204050e82d21000083c408e9390100006a006a008b451050e89821000083c40ce9240100006a016a008b451050e88321000083c40c6a018b452050e8f520000083c4086a026a018b451050e86521000083c40c6a018b451850e8273c000083c408e9e30000006a008b451450e8141f000083c4086a006a018b451050e83421000083c40ce9c0000000e9bb000000ff4dd4837dd4280f87ae0000008b45d4ff248570454b00c2414b0003424b0026424b0057424b007d424b00a0424b00e2424b0014464b000a434b000a434b003b434b003b434b007a434b00ab434b00ea434b0027444b0003424b0003424b0078424b0014464b0014464b007a434b0086444b0014464b0014464b0014464b00b7444b00db444b0005434b000a434b0014464b00f0444b00e2424b00e2424b007d424b0003424b00e2424b0014464b00e2424b0031454b0003424b00e9ee1c0000"))
 
-    def test_wave123_speech_fragment_time_bytes(self):
-        self.assert_bytes_at_va(0x004B7C00, bytes.fromhex(
-            "558bec83ec2453565768a09771008d45e050e8771f080083c4086a0a8d45f4508b450850e87d1f080083c40c8d45f4508d45e050e8731f080083c4080fbe45108945dce96200000068a89771008d45e050e8561f080083c408e97300000068ac9771008d45e050e8401f080083c408e95d00000068b09771008d45e050e82a1f080083c408e94700000068b49771008d45e050e8141f080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485c17c4b00487c4b005e7c4b00747c4b008a7c4b0068b89771008d45e050e8cd1e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8921e080083c408e9110000008d45e0506870af5c00e89a1e080083c4085f5e5bc9c3"))
+    def test_wave135_commentary_dispatch_type_46_bytes(self):
+        self.assert_bytes_at_va(0x004B5874, bytes.fromhex(
+            "837d14000f8d05000000e9be0b00008b4510894588e934000000e8254308008d0440b9ff7f000099f7f9014510e964000000e80d43080003c0b9ff7f000099f7f9014510e94d000000e948000000836d8806837d88100f873a0000008b45888a80f9584b0025ff000000ff2485e5584b008e584b00a6584b00a6584b00a6584b000a594b0000040401040204040404040404040404038b4510894584e9cb0100006a008b451450e8500c000083c4086a006a018b451050e8d01a000083c40ce9150200006a008b451850e82d0c000083c4086a006a018b451050e8ad1a000083c40ce9f20100006a008b451450e8ea0a000083c4086a018b451850e83c24000083c4086a006a018b451050e87c1a000083c40ce9c10100006a016a008b451050e8671a000083c40c6a018b451450e84925000083c4086a026a018b451050e8491a000083c40ce98e0100006a006a008b451050e8341a000083c40ce9790100006a008b451450e8710a000083c4086a018b451850e8830b000083c4086a006a018b451050e8031a000083c40ce9480100006a008b451450e8400a000083c4086a018b451850e8d224000083c4086a006a018b451050e8d219000083c40ce9170100006a008b451450e80f0a000083c4086a018b451850e8b10b000083c4086a006a018b451050e8a119000083c40ce9e60000006a016a008b451050e88c19000083c40c6a018b451450e8ce09000083c4086a026a018b451050e86e19000083c40c6a018b451850e8600b000083c4086a036a018b451050e85019000083c40ce9950000006a008b451450e88d09000083c4086a006a018b451050e82d19000083c40ce972000000e96d000000ff4d84837d84160f87cbffffff8b45848a80365b4b0025ff000000ff2485025b4b0015594b005b594b005b594b0038594b008c594b00bf594b00d4594b00055a4b0015594b00365a4b00675a4b00365a4b00b85a4b00000c010c020c030c0405060c0708080808080c0c090a0be9b5070000"))
 
-    def test_wave123_speech_fragment_fspin_bytes(self):
-        self.assert_bytes_at_va(0x004B6B00, bytes.fromhex(
-            "558bec83ec2053565768c09571008d45e050e87730080083c4086a0a8d45f4508b450850e87d30080083c40c8d45f4508d45e050e87330080083c40868c89571008d45e050e86230080083c4080fbe450c85c00f85160000008d45e0506870af5c00e82730080083c408e9110000008d45e0506870af5c00e82f30080083c4085f5e5bc9c3"))
+    def test_wave134_commentary_dispatch_type_41_bytes(self):
+        self.assert_bytes_at_va(0x004B5007, bytes.fromhex(
+            "837d14000f8d05000000e92b1400008b45108945a8e984000000e8924b080003c0b9ff7f000099f7f985c00f8503000000ff4510e9a8000000e8734b08008d0440b9ff7f000099f7f9014510e990000000e85b4b080003c0b9ff7f000099f7f985c00f8507000000c7451023000000e96d000000e8384b08008d0440b9ff7f000099f7f9014510837d100f0f8503000000ff4510e948000000e943000000ff4da8837da80c0f87360000008b45a88a80db504b0025ff000000ff2485c7504b0021504b0040504b0058504b007b504b00e8504b00000404040404010404020404038b45108945a4e9f80000006a006a008b451050e8002b000083c40ce9540100006a008b451450e8ed14000083c4086a006a018b451050e8dd2a000083c40ce9310100006a008b451450e81a13000083c4086a018b451850e86c2c000083c4086a006a018b451050e8ac2a000083c40ce900010000e9e01200006a008b451450e8e412000083c4086a018b451850e88614000083c4086a006a018b451050e8762a000083c40ce9ca0000006a008b451450e8d313000083c4086a018b451850e83513000083c4086a006a018b451050e8452a000083c40ce9990000006a008b451450e88212000083c4086a006a018b451050e8222a000083c40ce976000000e971000000836da40a837da4190f87caffffff8b45a48a8042524b0025ff000000ff24850e524b00f3504b0008514b005c514b0008514b005c514b0008514b00f3504b0061514b002b514b0092514b0008514b00f3504b00c3514b00000000010102030405060c0c070c080c0c090c0c0c0a0c0c0c0be9a6100000"))
 
-    def test_wave123_speech_fragment_fblow_bytes(self):
-        self.assert_bytes_at_va(0x004B6B90, bytes.fromhex(
-            "558bec83ec2053565768d09571008d45e050e8e72f080083c4086a0a8d45f4508b450850e8ed2f080083c40c8d45f4508d45e050e8e32f080083c40868d89571008d45e050e8d22f080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8972f080083c408e9110000008d45e0506870af5c00e89f2f080083c4085f5e5bc9c3"))
+    def test_wave133_commentary_dispatch_type_49_bytes(self):
+        self.assert_bytes_at_va(0x004B5C61, bytes.fromhex(
+            "837d14000f8d05000000e9d10700008b451089857cffffffe956000000e8353f08008d0480b9ff7f000099f7f9014510837d10070f8507000000c7451008000000837d10060f8507000000c7451004000000e96d000000e8fb3e080003c0b9ff7f000099f7f9014510e956000000e95100000083ad7cffffff0383bd7cffffff100f873d0000008b857cffffff8a80145d4b0025ff000000ff2485005d4b007e5c4b00b85c4b00b85c4b00b85c4b00255d4b0000040404040401040404040204040404038b4510898578ffffffe9cb0000006a026a008b451050e80019000083c40ce92f0100006a008b451450e8fd06000083c4086a006a018b451050e8dd18000083c40ce90c0100006a006a008b451050e8c818000083c40c6a018b451450e8ca06000083c408e9e90000006a008b451450e86708000083c4086a006a018b451050e89718000083c40ce9c60000006a016a008b451050e88218000083c40c6a018b451450e88406000083c4086a026a018b451050e86418000083c40ce9930000006a006a008b451050e84f18000083c40ce97e000000e979000000ff8d78ffffff83bd78ffffff150f87d3ffffff8b8578ffffff8a80615e4b0025ff000000ff2485295e4b00335d4b00485d4b006b5d4b00485d4b006b5d4b00485d4b006b5d4b00485d4b00485d4b008e5d4b00b15d4b00485d4b00485d4b00e45d4b0000010203040505060707070d0d08080d090d0a0b0d0ce98b040000"))
 
-    def test_wave122_speech_status_bytes(self):
-        self.assert_bytes_at_va(0x004B8200, bytes.fromhex(
-            "558bec81ecc8000000535657a160af5c0050a158b261005068589871008d8538ffffff50e89b19080083c4108d8538ffffff50a12c936e0050ff156c0872005f5e5bc9c3"))
+    def test_wave132_commentary_dispatch_type_42_bytes(self):
+        self.assert_bytes_at_va(0x004B5261, bytes.fromhex(
+            "837d14000f8d05000000e9d1110000837d18000f8d05000000e9c2110000837d1c000f8d05000000e9b31100008b45108945a0e94b000000e81a49080003c0b9ff7f000099f7f985c00f8507000000c745100f000000e941000000e8f748080003c0b9ff7f000099f7f985c00f8507000000c745100b000000e91e000000e919000000837da0020f84abffffff837da0030f84c4ffffffe9000000008b451089459ce9f60000006a008b451450e8ed12000083c4086a006a018b451050e8ed1c000083c40ce9290100006a008b451450e81a11000083c4086a018b451850e80c11000083c4086a018b451c50e88e11000083c4086a006a018b451050e8ae1c000083c40ce9ea0000006a008b451450e8db10000083c4086a016a01e87f17000083c4086a018b451850e8c110000083c4086a016a01e86517000083c4086a006a018b451050e8651c000083c40ce9a10000006a008b451450e8b211000083c4086a006a018b451050e8421c000083c40ce97e0000006a008b451450e86f10000083c4086a006a018b451050e81f1c000083c40ce95b000000e956000000ff4d9c837d9c130f87cbffffff8b459c8a8040544b0025ff000000ff248520544b0008534b002b534b0008534b006a534b0008534b00b3534b00b3534b00d6534b000000010207070707070703070707040705050706e9ae0e0000"))
 
-    def test_wave121_speech_fragment_race_bytes(self):
-        self.assert_bytes_at_va(0x004B79B0, bytes.fromhex(
-            "558bec83ec2453565768609771008d45e050e8c721080083c408837d08000f8e220000006a0a8d45f4508b450850e8c321080083c40c8d45f4508d45e050e8b921080083c4080fbe45108945dce96200000068689771008d45e050e89c21080083c408e973000000686c9771008d45e050e88621080083c408e95d00000068709771008d45e050e87021080083c408e94700000068749771008d45e050e85a21080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff24857b7a4b00027a4b00187a4b002e7a4b00447a4b0068789771008d45e050e81321080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d820080083c408e9110000008d45e0506870af5c00e8e020080083c4085f5e5bc9c3"))
+    def test_wave131_commentary_dispatch_type_43_bytes(self):
+        self.assert_bytes_at_va(0x004B5459, bytes.fromhex(
+            "837d14000f8d05000000e9d90f0000837d18000f8d05000000e9ca0f00008b4510894598e9b5000000e8314708008d04408d0480b9ff7f000099f7f98945fc837dfc040f8d0b0000008b45fc014510e968000000837dfc040f850c000000c7451008000000e952000000837dfc0b0f8d1d000000e8e64608008d044003c0b9ff7f000099f7f983c00c894510e92b000000837dfc0d0f8d1a000000e8bf46080003c0b9ff7f000099f7f983c013894510e907000000c7451017000000e936000000e8994608008d0440b9ff7f000099f7f9014510e91e000000e919000000837d98010f8441ffffff837d98050f84cfffffffe9000000008b4510894594e9f50000006a008b451050e8ca1b000083c408e93a0100006a008b451450e8d70e000083c4086a018b451850e8590f000083c4086a018b451050e89b1b000083c408e90b0100006a008b451850e8a80e000083c4086a018b451050e87a1b000083c408e9ea0000006a008b451450e8870e000083c4086a018b451c50e8d927000083c4086a018b451050e84b1b000083c408e9bb0000006a008b451450e8580e000083c4086a018b451c50e8aa27000083c4086a018b451850e8cc0e000083c4086a018b451050e80e1b000083c408e97e0000006a008b451450e81b0e000083c4086a018b451050e8ed1a000083c408e95d000000e958000000836d9403837d94100f87ccffffff8b45948a8097564b0025ff000000ff248573564b005b554b006e554b009d554b009d554b00be554b00ed554b006e554b009d554b002a564b000001010202080808080308080408050607e95a0c0000"))
 
-    def test_wave120_speech_fragment_qual_bytes(self):
-        self.assert_bytes_at_va(0x004B7640, bytes.fromhex(
-            "558bec83ec2453565768009771008d45e050e83725080083c4086a0a8d45f4508b450850e83d25080083c40c8d45f4508d45e050e83325080083c4080fbe45108945dce93600000068089771008d45e050e81625080083c408e939000000680c9771008d45e050e80025080083c408e923000000e91e000000e919000000837ddc010f84c0ffffff837ddc020f84ccffffffe90000000068109771008d45e050e8c724080083c4080fbe450c85c00f85160000008d45e0506870af5c00e88c24080083c408e9110000008d45e0506870af5c00e89424080083c4085f5e5bc9c3"))
+    def test_wave130_commentary_dispatch_type_45_bytes(self):
+        self.assert_bytes_at_va(0x004B574F, bytes.fromhex(
+            "837d14000f8d05000000e9e30c00008b451089458ce9bf0000006a006a008b451050e86a1b000083c40ce9f10000006a008b451450e8c70c000083c4086a018b451850e81926000083c4086a006a018b451050e8391b000083c40ce9c00000006a016a008b451050e8241b000083c40c6a018b451450e8e625000083c4086a026a018b451050e8061b000083c40c6a018b451850e8680c000083c4086a036a018b451050e8e81a000083c40ce96f0000006a008b451450e8450c000083c4086a006a018b451050e8c51a000083c40ce94c000000e947000000ff4d8c837d8c0c0f87cbffffff8b458c8a8062584b0025ff000000ff24854a584b0069574b007e574b00af574b0069574b0069574b0000584b0000050102050305050505050504e9930a0000"))
 
-    def test_wave120_speech_fragment_seas_bytes(self):
-        self.assert_bytes_at_va(0x004B77B0, bytes.fromhex(
-            "558bec83ec2453565768289771008d45e050e8c723080083c4086a0a8d45f4508b450850e8cd23080083c40c8d45f4508d45e050e8c323080083c4080fbe45108945dce93600000068309771008d45e050e8a623080083c408e93900000068349771008d45e050e89023080083c408e923000000e91e000000e919000000837ddc010f84c0ffffff837ddc020f84ccffffffe90000000068389771008d45e050e85723080083c4080fbe450c85c00f85160000008d45e0506870af5c00e81c23080083c408e9110000008d45e0506870af5c00e82423080083c4085f5e5bc9c3"))
+    def test_wave129_commentary_dispatch_type_44_bytes(self):
+        self.assert_bytes_at_va(0x004B56AD, bytes.fromhex(
+            "837d14000f8d05000000e9850d00008b4510894590e9600000006a006a008b451050e8ec1a000083c40ce96e0000006a008b451450e8890e000083c4086a006a018b451050e8c91a000083c40ce94b0000006a008b451450e8460d000083c4086a006a018b451050e8a61a000083c40ce928000000e923000000837d90010f8496ffffff837d90070f8cc4ffffff837d90080f8e97ffffffe9b5ffffffe9b80b0000"))
 
-    def test_wave119_speech_fragment_pit_bytes(self):
-        self.assert_bytes_at_va(0x004B68C0, bytes.fromhex(
-            "558bec83ec2453565768809571008d45e050e8b732080083c4086a0a8d45f4508b450850e8bd32080083c40c8d45f4508d45e050e8b332080083c4080fbe45108945dce96200000068849571008d45e050e89632080083c408e97300000068889571008d45e050e88032080083c408e95d000000688c9571008d45e050e86a32080083c408e94700000068909571008d45e050e85432080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248581694b0008694b001e694b0034694b004a694b0068949571008d45e050e80d32080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d231080083c408e9110000008d45e0506870af5c00e8da31080083c4085f5e5bc9c3"))
+    def test_wave128_commentary_dispatch_type_4e_bytes(self):
+        self.assert_bytes_at_va(0x004B612E, bytes.fromhex(
+            "837d10050f8513000000e87b3a08008d0440b9ff7f000099f7f90145108b4510898568ffffffe9db0000006a026a008b451050e87a19000083c40ce9020100006a026a006a01e86719000083c40c6a016a016a02e85919000083c40ce9e10000006a026a006a01e84619000083c40c6a026a016a02e83819000083c40ce9c00000006a026a006a01e82519000083c40c6a036a016a02e81719000083c40ce99f0000006a026a006a01e80419000083c40c6a016a016a04e8f618000083c40c6a006a016a05e8e818000083c40ce9700000006a026a006a01e8d518000083c40c6a016a016a04e8c718000083c40c6a046a016a03e8b918000083c40ce941000000e93c000000ff8d68ffffff83bd68ffffff060f87b9ffffff8b8568ffffffff248554624b0059614b006e614b008f614b00b0614b0000624b00d1614b00d1614b00e992000000e9c7010000e988000000"))
 
-    def test_wave119_speech_fragment_ftyre_bytes(self):
-        self.assert_bytes_at_va(0x004B6C20, bytes.fromhex(
-            "558bec83ec2453565768e09571008d45e050e8572f080083c4086a0a8d45f4508b450850e85d2f080083c40c8d45f4508d45e050e8532f080083c4080fbe45108945dce96200000068e89571008d45e050e8362f080083c408e97300000068ec9571008d45e050e8202f080083c408e95d00000068f09571008d45e050e80a2f080083c408e94700000068f49571008d45e050e8f42e080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485e16c4b00686c4b007e6c4b00946c4b00aa6c4b0068f89571008d45e050e8ad2e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8722e080083c408e9110000008d45e0506870af5c00e87a2e080083c4085f5e5bc9c3"))
+    def test_wave127_commentary_dispatch_type_4d_bytes(self):
+        self.assert_bytes_at_va(0x004B5FEA, bytes.fromhex(
+            "8b451089856cffffffe9f90000006a016a006a00e8ad19000083c40c6a018b451450e89f1d000083c4086a026a016a00e89119000083c40ce9020100006a006a008b451050e87c19000083c40c6a018b451450e80e21000083c408e9df0000006a006a006a03e85b19000083c40c6a018b451450e8ed20000083c4086a026a016a03e83f19000083c40ce9b00000006a006a006a03e82c19000083c40c6a018b451450e8be20000083c4086a036a016a03e81019000083c40ce9810000006a006a006a03e8fd18000083c40c6a018b451450e88f20000083c4086a046a016a03e8e118000083c40ce9520000006a006a008b451050e8cc18000083c40ce93d000000e938000000ff8d6cffffff83bd6cffffff050f87d3ffffff8b856cffffffff248511614b00f85f4b00d7604b0027604b004a604b0079604b00a8604b00e9d9010000"))
 
-    def test_wave119_speech_fragment_reti_bytes(self):
-        self.assert_bytes_at_va(0x004B7010, bytes.fromhex(
-            "558bec83ec2453565768509671008d45e050e8672b080083c4086a0a8d45f4508b450850e86d2b080083c40c8d45f4508d45e050e8632b080083c4080fbe45108945dce96200000068589671008d45e050e8462b080083c408e973000000685c9671008d45e050e8302b080083c408e95d00000068609671008d45e050e81a2b080083c408e94700000068649671008d45e050e8042b080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485d1704b0058704b006e704b0084704b009a704b0068689671008d45e050e8bd2a080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8822a080083c408e9110000008d45e0506870af5c00e88a2a080083c4085f5e5bc9c3"))
+    def test_wave126_commentary_dispatch_type_4c_bytes(self):
+        self.assert_bytes_at_va(0x004B5F01, bytes.fromhex(
+            "8b4510898570ffffffe99e000000e92d0500006a016a008b451050e86f19000083c40c6a018b451450e8811e000083c4086a026a018b451050e85119000083c40ce99e0000006a016a006a03e83e19000083c40ce98b0000006a026a006a03e82b19000083c40ce9780000006a036a006a03e81819000083c40ce9650000006a046a006a03e80519000083c40ce9520000006a006a008b451050e8f018000083c40ce93d000000e938000000ff8d70ffffff83bd70ffffff050f87d3ffffff8b8570ffffffff2485cd5f4b000f5f4b00145f4b00475f4b005a5f4b006d5f4b00805f4b00e91d030000"))
 
-    def test_wave119_speech_fragment_early_bytes(self):
-        self.assert_bytes_at_va(0x004B71C0, bytes.fromhex(
-            "558bec83ec2453565768809671008d45e050e8b729080083c4086a0a8d45f4508b450850e8bd29080083c40c8d45f4508d45e050e8b329080083c4080fbe45108945dce96200000068889671008d45e050e89629080083c408e973000000688c9671008d45e050e88029080083c408e95d00000068909671008d45e050e86a29080083c408e94700000068949671008d45e050e85429080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248581724b0008724b001e724b0034724b004a724b0068989671008d45e050e80d29080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d228080083c408e9110000008d45e0506870af5c00e8da28080083c4085f5e5bc9c3"))
+    def test_wave125_commentary_dispatch_type_4b_bytes(self):
+        # Season-end dispatcher lane 0x4b.
+        self.assert_bytes_at_va(0x004B5E8F, bytes.fromhex(
+            "8b4510898574ffffffe94d0000006a016a008b451050e80619000083c40c6a018b451450e8f81e000083c4086a026a018b451050e8e818000083c40ce92c0000006a006a008b451050e8d318000083c40ce917000000e91200000083bd74ffffff020f84a6ffffffe9d4ffffffe906040000"))
 
-    def test_wave119_speech_fragment_midd_bytes(self):
-        self.assert_bytes_at_va(0x004B72E0, bytes.fromhex(
-            "558bec83ec2453565768a09671008d45e050e89728080083c4086a0a8d45f4508b450850e89d28080083c40c8d45f4508d45e050e89328080083c4080fbe45108945dce96200000068a89671008d45e050e87628080083c408e97300000068ac9671008d45e050e86028080083c408e95d00000068b09671008d45e050e84a28080083c408e94700000068b49671008d45e050e83428080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485a1734b0028734b003e734b0054734b006a734b0068b89671008d45e050e8ed27080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b227080083c408e9110000008d45e0506870af5c00e8ba27080083c4085f5e5bc9c3"))
+    def test_wave124_commentary_dispatch_type_48_bytes(self):
+        # Formation-lap dispatcher lane 0x48, including its jump table.
+        self.assert_bytes_at_va(0x004B5B81, bytes.fromhex(
+            "837d14000f8d05000000e9b1080000837d18000f8d05000000e9a20800008b4510894580e9870000006a008b451450e89b08000083c4086a018b451050e8ed19000083c408e9910000006a008b451050e8da19000083c4086a018b451450e86c08000083c4086a016a03e8c019000083c408e9640000006a008b451450e8ad21000083c4086a018b451850e83f08000083c408e9430000006a008b451050e88c19000083c408e930000000e92b000000ff4d80837d80040f87dbffffff8b4580ff2485485c4b00aa5b4b00cb5b4b00aa5b4b00f85b4b00f85b4b00e9a6060000"))
 
-    def test_wave119_speech_fragment_endd_bytes(self):
-        self.assert_bytes_at_va(0x004B7400, bytes.fromhex(
-            "558bec83ec2453565768c09671008d45e050e87727080083c4086a0a8d45f4508b450850e87d27080083c40c8d45f4508d45e050e87327080083c4080fbe45108945dce96200000068c89671008d45e050e85627080083c408e97300000068cc9671008d45e050e84027080083c408e95d00000068d09671008d45e050e82a27080083c408e94700000068d49671008d45e050e81427080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485c1744b0048744b005e744b0074744b008a744b0068d89671008d45e050e8cd26080083c4080fbe450c85c00f85160000008d45e0506870af5c00e89226080083c408e9110000008d45e0506870af5c00e89a26080083c4085f5e5bc9c3"))
+    def test_wave123_commentary_dispatch_types_47_4a_bytes(self):
+        # Small weather and introduction dispatcher lanes.
+        self.assert_bytes_at_va(0x004B5B52, bytes.fromhex(
+            "837d10050f8512000000e85740080003c0b9ff7f000099f7f90145106a008b451050e8a719000083c408e986070000"))  # type47
+        self.assert_bytes_at_va(0x004B5E7C, bytes.fromhex(
+            "6a008b451050e89918000083c408e978040000"))  # type4a
 
-    def test_wave119_speech_fragment_send_bytes(self):
-        self.assert_bytes_at_va(0x004B7890, bytes.fromhex(
-            "558bec83ec2453565768409771008d45e050e8e722080083c4086a0a8d45f4508b450850e8ed22080083c40c8d45f4508d45e050e8e322080083c4080fbe45108945dce96200000068489771008d45e050e8c622080083c408e973000000684c9771008d45e050e8b022080083c408e95d00000068509771008d45e050e89a22080083c408e94700000068549771008d45e050e88422080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248551794b00d8784b00ee784b0004794b001a794b0068589771008d45e050e83d22080083c4080fbe450c85c00f85160000008d45e0506870af5c00e80222080083c408e9110000008d45e0506870af5c00e80a22080083c4085f5e5bc9c3"))
+    def test_wave122_commentary_dispatch_types_3d_to_40_bytes(self):
+        # Dispatcher lanes 0x3d-0x40, including embedded random-selection tables.
+        self.assert_bytes_at_va(0x004B4CE0, bytes.fromhex(
+            "837d14000f8d05000000e9521700008b45108945b4e9530000006a008b451050e81b30000083c4086a018b451450e83d17000083c4086a016a03e80130000083c408e9350000006a008b451450e81e17000083c4086a018b451050e8e02f000083c408e914000000e90f000000837db4020f84a3ffffffe9cbffffffe9a6150000"))  # type3d
+        self.assert_bytes_at_va(0x004B4D61, bytes.fromhex(
+            "837d14000f8d05000000e9d11600008b45108945b0e9c3000000e8384e08008d0440b9ff7f000099f7f940894510e900010000e81f4e08008d044003c0b9ff7f000099f7f983c005894510e9e3000000e8024e080003c0b9ff7f000099f7f985c00f8507000000c7451015000000e9c0000000e8df4d080003c0b9ff7f000099f7f985c00f8507000000c7451017000000e99d000000e8bc4d080003c0b9ff7f000099f7f985c00f8507000000c7451016000000e97a000000e8994d080003c0b9ff7f000099f7f985c00f8503000000ff4510e95b000000e956000000ff4db0837db0170f87490000008b45b08a807c4e4b0025ff000000ff2485604e4b007b4d4b00944d4b00b14d4b00f74d4b00d44d4b001a4e4b00944e4b000006060106060606060606060206060603060406060606058b45108945ace9960000006a006a008b451050e8141a000083c40ce9d60000006a006a006a04e8011a000083c40c6a018b451450e88315000083c4086a006a018b451050e8e319000083c40ce9a50000006a008b451850e88016000083c4086a006a018b451050e8c019000083c40ce982000000e9341500006a008b451450e83815000083c4086a006a018b451050e89819000083c40ce95a000000e955000000836dac03837dac190f87caffffff8b45ac8a80704f4b0025ff000000ff2485584f4b009f4e4b00b44e4b009f4e4b00e54e4b00084f4b000d4f4b000005010101010102050505050505050505050505030505050504e978130000"))  # type3e
+        self.assert_bytes_at_va(0x004B4F8F, bytes.fromhex(
+            "837d14000f8d05000000e9a3140000e8154c080003c0b9ff7f000099f7f985c00f8503000000ff45106a008b451450e88d14000083c4086a018b451050e81f1f000083c408e92e130000"))  # type3f
+        self.assert_bytes_at_va(0x004B4FD9, bytes.fromhex(
+            "837d14000f8d05000000e9591400006a008b451450e85d14000083c4086a016a01e8811f000083c408e900130000"))  # type40
 
-    def test_wave119_speech_fragment_rend_bytes(self):
-        self.assert_bytes_at_va(0x004B7AE0, bytes.fromhex(
-            "558bec83ec2453565768809771008d45e050e89720080083c4086a0a8d45f4508b450850e89d20080083c40c8d45f4508d45e050e89320080083c4080fbe45108945dce96200000068889771008d45e050e87620080083c408e973000000688c9771008d45e050e86020080083c408e95d00000068909771008d45e050e84a20080083c408e94700000068949771008d45e050e83420080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485a17b4b00287b4b003e7b4b00547b4b006a7b4b0068989771008d45e050e8ed1f080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b21f080083c408e9110000008d45e0506870af5c00e8ba1f080083c4085f5e5bc9c3"))
+    def test_wave121_commentary_dispatch_command_type_bytes(self):
+        # Entry, command-processor type lanes 0x34-0x3c, and shared terminal of FUN_004b4010.
+        self.assert_bytes_at_va(0x004B4010, bytes.fromhex(
+            "558bec81ec98000000535657f6450c010f8512000000833dec917100000f8405000000e909240000c60560b26100008b45088945dce935220000"))  # entry
+        self.assert_bytes_at_va(0x004B4619, bytes.fromhex(
+            "837d14000f8d05000000e9191e0000a188937100894510ff0588937100833d88937100050f8e0a000000c70588937100010000008b45108945d0e94b0000006a008b451850e80d1f000083c4086a006a018b451050e82d21000083c40ce9370000006a008b451450e8ca1d000083c4086a006a018b451050e80a21000083c40ce914000000e90f000000837dd0030f84abffffffe9c9ffffffe9501c0000"))  # type34
+        self.assert_bytes_at_va(0x004B46B7, bytes.fromhex(
+            "837d14000f8d05000000e97b1d0000a18c937100894510ff058c937100833d8c937100050f8e0a000000c7058c937100020000008b45108945cce9760000006a008b451850e86f1e000083c4086a018b451450e8d11d000083c4086a018b451050e8b326000083c408e9600000006a008b451850e8401e000083c4086a018b451050e89226000083c408e93f0000006a008b451450e8ff1c000083c4086a018b451050e87126000083c408e91e000000e919000000837dcc040f8480ffffff837dcc050f84a5ffffffe9c1ffffffe97d1b0000"))  # type35
+        self.assert_bytes_at_va(0x004B478A, bytes.fromhex(
+            "837d14000f8d05000000e9a81c0000a190937100894510ff0590937100833d90937100050f8e0a000000c70590937100010000006a008b451050e89726000083c408e9361b0000"))  # type36
+        self.assert_bytes_at_va(0x004B47D1, bytes.fromhex(
+            "837d14000f8d05000000e9611c0000a194937100894510ff0594937100833d94937100060f8e0a000000c70594937100010000008b45108945c8e93d0000006a008b451450e8351c000083c4086a006a018b451050e8b521000083c40ce93d0000006a006a008b451050e8a021000083c40ce928000000e923000000837dc8010f84b9ffffff837dc8040f8cd2ffffff837dc8050f8ea5ffffffe9c3ffffffe9921a0000"))  # type37
+        self.assert_bytes_at_va(0x004B4875, bytes.fromhex(
+            "837d14000f8d05000000e9bd1b0000a198937100894510ff0598937100833d989371000c0f8e0a000000c70598937100070000006a008b451450e89c1b000083c4086a006a018b451050e81c21000083c40ce93b1a0000"))  # type38
+        self.assert_bytes_at_va(0x004B48CC, bytes.fromhex(
+            "837d14000f8d05000000e9661b0000a19c937100894510ff059c937100833d9c937100090f8e0a000000c7059c937100010000008b45108945c4e9800000006a008b451050e8ea21000083c4086a018b451450e82c1b000083c4086a016a01e8d021000083c408e97f0000006a008b451050e8bd21000083c4086a018b451450e8ff1a000083c4086a016a03e8a321000083c408e9520000006a008b451450e8e01a000083c4086a018b451050e88221000083c408e931000000e92c000000836dc404837dc4040f87ccffffff8b45c4ff2485a3494b000b494b000b494b0038494b0065494b0038494b00e94b190000"))  # type39
+        self.assert_bytes_at_va(0x004B49BC, bytes.fromhex(
+            "837d14000f8d05000000e9761a0000a1a0937100894510ff05a0937100833da0937100070f8e0a000000c705a0937100010000008b45108945c0e9930000006a008b451050e88a21000083c4086a018b451450e83c1a000083c4086a016a01e8e020000083c408e9910000006a008b451450e81d1a000083c4086a016a01e8c120000083c4086a018b451050e84321000083c408e9640000006a008b451050e83021000083c408e9510000006a008b451450e8dd19000083c4086a018b451050e80f21000083c408e930000000e92b000000ff4dc0837dc0040f87cdffffff8b45c0ff2485a54a4b00fb494b00fb494b00284a4b00554a4b00554a4b00e949180000"))  # type3a
+        self.assert_bytes_at_va(0x004B4ABE, bytes.fromhex(
+            "837d14000f8d05000000e974190000a1a4937100894510ff05a4937100833da4937100050f8e0a000000c705a4937100010000008b45108945bce9860000006a006a008b451050e81621000083c40c6a018b451450e83819000083c4086a016a01e8dc1f000083c408e97a0000006a008b451450e81919000083c4086a016a01e8bd1f000083c4086a006a018b451050e8cd20000083c40ce94b0000006a008b451450e8ea18000083c4086a006a018b451050e8aa20000083c40ce928000000e923000000837dbc010f8470ffffff837dbc020f8495ffffff837dbc040f845cffffffe9b5ffffffe95c170000"))  # type3b
+        self.assert_bytes_at_va(0x004B4BAB, bytes.fromhex(
+            "837d14000f8d05000000e987180000837d18000f8d05000000e978180000a1a8937100894510ff05a8937100833da8937100090f8e0a000000c705a8937100010000008b45108945b8e9a30000006a008b451450e84c18000083c4086a018b451850e8ce18000083c4086a018b451050e82021000083c4086a016a02e81421000083c408e9a70000006a008b451450e81118000083c4086a018b451850e89318000083c4086a018b451050e8e520000083c408e9780000006a008b451850e8e217000083c4086a018b451050e8c420000083c408e9570000006a008b451050e8b120000083c408e944000000e93f000000ff4db8837db8080f87dbffffff8b45b88a80d24c4b0025ff000000ff2485be4c4b00f94b4b00344c4b00344c4b00634c4b00844c4b00000401010402020303e927160000"))  # type3c
+        self.assert_bytes_at_va(0x004B627F, bytes.fromhex(
+            "836ddc33837ddc1b0f87b40100008b45dcff248597624b004a404b0019464b00b7464b008a474b00d1474b0075484b00cc484b00bc494b00be4a4b00ab4b4b00e04c4b00614d4b008f4f4b00d94f4b0007504b0061524b0059544b00ad564b004f574b0074584b00525b4b00815b4b00615c4b007c5e4b008f5e4b00015f4b00ea5f4b002e614b000fbf05d6d9670085c00f85610000000fbf050ad4660085c00f8519000000837d08490f850f000000837d0c010f8505000000e9390000000fbf050ad4660085c00f8505000000e9ef00000033c0a037dc660083f8010f841000000033c0a037dc660083f8030f8505000000e9ca000000833deeb25700000f8475000000f6450c040f856b000000833de6b25700000f85480000008b45088945e08b450c8945e48b45108945e88b45148945ec8b45188945f08b451c8945f48b45208945f86a1c8d45e0506a0068fe0000006a006a52e86508050083c418e916000000f6450c020f8505000000e94f000000c7450c0000000033c066a154476b00f6c4010f8505000000e9320000000fbe0560b2610085c00f8516000000c70560af5c00000000006a006a32e83fcaffff83c40868f8947100e8a21d000083c4045f5e5bc9c3"))  # jump_and_terminal
 
-    def test_wave118_speech_pause_bytes(self):
-        self.assert_bytes_at_va(0x004B81E0, bytes.fromhex(
-            "558bec81ecc80000005356576a03ff15f00572005f5e5bc9c3"))
-
-    def test_wave117_speech_fragment_lap_bytes(self):
-        self.assert_bytes_at_va(0x004B6680, bytes.fromhex(
-            "558bec83ec2453565768409571008d45e050e8f734080083c4086a0a8d45f4508b450850e8fd34080083c40c8d45f4508d45e050e8f334080083c4088b45108945dce96200000068449571008d45e050e8d734080083c408e97300000068489571008d45e050e8c134080083c408e95d000000684c9571008d45e050e8ab34080083c408e94700000068509571008d45e050e89534080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248540674b00c7664b00dd664b00f3664b0009674b0068549571008d45e050e84e34080083c4080fbe450c85c00f85160000008d45e0506870af5c00e81334080083c408e9110000008d45e0506870af5c00e81b34080083c4085f5e5bc9c3"))
-
-    def test_wave117_speech_fragment_fpits_bytes(self):
-        self.assert_bytes_at_va(0x004B67A0, bytes.fromhex(
-            "558bec83ec2453565768609571008d45e050e8d733080083c4086a0a8d45f4508b450850e8dd33080083c40c8d45f4508d45e050e8d333080083c4080fbe45108945dce96200000068689571008d45e050e8b633080083c408e973000000686c9571008d45e050e8a033080083c408e95d00000068709571008d45e050e88a33080083c408e94700000068749571008d45e050e87433080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248561684b00e8674b00fe674b0014684b002a684b0068789571008d45e050e82d33080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8f232080083c408e9110000008d45e0506870af5c00e8fa32080083c4085f5e5bc9c3"))
-
-    def test_wave116_speech_fragment_ceuro_bytes(self):
-        self.assert_bytes_at_va(0x004B7EF0, bytes.fromhex(
-            "558bec83ec1853565768f09771008d45ec50e8871c080083c4088b45088945e8e97b01000068f49771008d45ec50e8891c080083c408e9cd01000068f89771008d45ec50e8731c080083c408e9b701000068fc9771008d45ec50e85d1c080083c408e9a101000068009871008d45ec50e8471c080083c408e98b01000068049871008d45ec50e8311c080083c408e97501000068089871008d45ec50e81b1c080083c408e95f010000680c9871008d45ec50e8051c080083c408e94901000068109871008d45ec50e8ef1b080083c408e93301000068149871008d45ec50e8d91b080083c408e91d01000068189871008d45ec50e8c31b080083c408e907010000681c9871008d45ec50e8ad1b080083c408e9f100000068209871008d45ec50e8971b080083c408e9db00000068249871008d45ec50e8811b080083c408e9c500000068289871008d45ec50e86b1b080083c408e9af000000682c9871008d45ec50e8551b080083c408e99900000068309871008d45ec50e83f1b080083c408e98300000068349871008d45ec50e8291b080083c408e96d000000e968000000837de8140f87dbffffff8b45e8ff2485a4804b00157f4b002b7f4b00417f4b00577f4b006d7f4b00837f4b00997f4b00af7f4b00c57f4b00db7f4b00f17f4b0007804b001d804b0033804b0049804b0075804b0075804b0075804b0075804b0075804b005f804b00683c9871008d45ec50e8a61a080083c4080fbe450c85c00f85160000008d45ec506870af5c00e86b1a080083c408e9110000008d45ec506870af5c00e8731a080083c4085f5e5bc9c3"))
-
-    def test_wave115_speech_fragment_th_bytes(self):
-        self.assert_bytes_at_va(0x004B7DB0, bytes.fromhex(
-            "558bec83ec20535657ff4508837d08100f8e07000000c60560b261000168d09771008d45e050e8b31d080083c4086a0a8d45f4508b450850e8b91d080083c40c8d45f4508d45e050e8af1d080083c40868d49771008d45e050e89e1d080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8631d080083c408e9110000008d45e0506870af5c00e86b1d080083c4085f5e5bc9c3"))
-
-    def test_wave115_speech_fragment_pos_bytes(self):
-        self.assert_bytes_at_va(0x004B7E50, bytes.fromhex(
-            "558bec83ec20535657ff4508837d08100f8e07000000c60560b261000168e09771008d45e050e8131d080083c4086a0a8d45f4508b450850e8191d080083c40c8d45f4508d45e050e80f1d080083c40868e49771008d45e050e8fe1c080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8c31c080083c408e9110000008d45e0506870af5c00e8cb1c080083c4085f5e5bc9c3"))
-
-    def test_wave115_speech_fragment_g_bytes(self):
-        self.assert_bytes_at_va(0x004B8150, bytes.fromhex(
-            "558bec83ec2053565768489871008d45e050e8271a080083c408ff4d086a0a8d45f4508b450850e82a1a080083c40c8d45f4508d45e050e8201a080083c408684c9871008d45e050e80f1a080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d419080083c408e9110000008d45e0506870af5c00e8dc19080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_ftwoc_bytes(self):
-        self.assert_bytes_at_va(0x004B6D40, bytes.fromhex(
-            "558bec83ec2053565768009671008d45e050e8372e080083c4086a0a8d45f4508b450850e83d2e080083c40c8d45f4508d45e050e8332e080083c40868089671008d45e050e8222e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8e72d080083c408e9110000008d45e0506870af5c00e8ef2d080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_ftens_bytes(self):
-        self.assert_bytes_at_va(0x004B6DD0, bytes.fromhex(
-            "558bec83ec2053565768109671008d45e050e8a72d080083c4086a0a8d45f4508b450850e8ad2d080083c40c8d45f4508d45e050e8a32d080083c40868189671008d45e050e8922d080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8572d080083c408e9110000008d45e0506870af5c00e85f2d080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_fcheq_bytes(self):
-        self.assert_bytes_at_va(0x004B6E60, bytes.fromhex(
-            "558bec83ec2053565768209671008d45e050e8172d080083c4086a0a8d45f4508b450850e81d2d080083c40c8d45f4508d45e050e8132d080083c40868289671008d45e050e8022d080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8c72c080083c408e9110000008d45e0506870af5c00e8cf2c080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_false_bytes(self):
-        self.assert_bytes_at_va(0x004B6EF0, bytes.fromhex(
-            "558bec83ec2053565768309671008d45e050e8872c080083c4086a0a8d45f4508b450850e88d2c080083c40c8d45f4508d45e050e8832c080083c40868389671008d45e050e8722c080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8372c080083c408e9110000008d45e0506870af5c00e83f2c080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_stall_bytes(self):
-        self.assert_bytes_at_va(0x004B6F80, bytes.fromhex(
-            "558bec83ec2053565768409671008d45e050e8f72b080083c4086a0a8d45f4508b450850e8fd2b080083c40c8d45f4508d45e050e8f32b080083c40868489671008d45e050e8e22b080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8a72b080083c408e9110000008d45e0506870af5c00e8af2b080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_pass_bytes(self):
-        self.assert_bytes_at_va(0x004B7130, bytes.fromhex(
-            "558bec83ec2053565768709671008d45e050e8472a080083c4086a0a8d45f4508b450850e84d2a080083c40c8d45f4508d45e050e8432a080083c40868789671008d45e050e8322a080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8f729080083c408e9110000008d45e0506870af5c00e8ff29080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_weat_bytes(self):
-        self.assert_bytes_at_va(0x004B7520, bytes.fromhex(
-            "558bec83ec2053565768e09671008d45e050e85726080083c4086a0a8d45f4508b450850e85d26080083c40c8d45f4508d45e050e85326080083c40868e89671008d45e050e84226080083c4080fbe450c85c00f85160000008d45e0506870af5c00e80726080083c408e9110000008d45e0506870af5c00e80f26080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_form_bytes(self):
-        self.assert_bytes_at_va(0x004B75B0, bytes.fromhex(
-            "558bec83ec2053565768f09671008d45e050e8c725080083c4086a0a8d45f4508b450850e8cd25080083c40c8d45f4508d45e050e8c325080083c40868f89671008d45e050e8b225080083c4080fbe450c85c00f85160000008d45e0506870af5c00e87725080083c408e9110000008d45e0506870af5c00e87f25080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_intro_bytes(self):
-        self.assert_bytes_at_va(0x004B7720, bytes.fromhex(
-            "558bec83ec2053565768189771008d45e050e85724080083c4086a0a8d45f4508b450850e85d24080083c40c8d45f4508d45e050e85324080083c40868209771008d45e050e84224080083c4080fbe450c85c00f85160000008d45e0506870af5c00e80724080083c408e9110000008d45e0506870af5c00e80f24080083c4085f5e5bc9c3"))
-
-    def test_wave114_speech_fragment_ord_bytes(self):
-        self.assert_bytes_at_va(0x004B7D20, bytes.fromhex(
-            "558bec83ec2053565768c09771008d45e050e8571e080083c4086a0a8d45f4508b450850e85d1e080083c40c8d45f4508d45e050e8531e080083c40868c49771008d45e050e8421e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8071e080083c408e9110000008d45e0506870af5c00e80f1e080083c4085f5e5bc9c3"))
-
-    def test_wave113_speech_fragment_d_bytes(self):
-        self.assert_bytes_at_va(0x004B6450, bytes.fromhex(
-            "558bec83ec2053565768089571008d45e050e82737080083c4086a0a8d45f4508b450850e82d37080083c40c8d45f4508d45e050e82337080083c408680c9571008d45e050e81237080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d736080083c408e9110000008d45e0506870af5c00e8df36080083c4085f5e5bc9c3"))
-
-    def test_wave113_speech_fragment_and_bytes(self):
-        self.assert_bytes_at_va(0x004B64E0, bytes.fromhex(
-            "558bec83ec2053565768189571008d45e050e89736080083c4086a0a8d45f4508b450850e89d36080083c40c8d45f4508d45e050e89336080083c408681c9571008d45e050e88236080083c4080fbe450c85c00f85160000008d45e0506870af5c00e84736080083c408e9110000008d45e0506870af5c00e84f36080083c4085f5e5bc9c3"))
-
-    def test_wave113_speech_fragment_t_bytes(self):
-        self.assert_bytes_at_va(0x004B6570, bytes.fromhex(
-            "558bec83ec2053565768289571008d45e050e80736080083c4086a0a8d45f4508b450850e80d36080083c40c8d45f4508d45e050e80336080083c408682c9571008d45e050e8f235080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b735080083c408e9110000008d45e0506870af5c00e8bf35080083c4085f5e5bc9c3"))
-
-    def test_wave113_speech_fragment_plain_bytes(self):
+    def test_wave120_commentary_number_sound_bytes(self):
+        # FUN_004b6600 composes a bare decimal number followed by .wav!.
         self.assert_bytes_at_va(0x004B6600, bytes.fromhex(
             "558bec83ec205356576a0a8d45f4508b450850e88e35080083c40c8d45f4508d45e050e86635080083c40868389571008d45e050e87335080083c4080fbe450c85c00f85160000008d45e0506870af5c00e83835080083c408e9110000008d45e0506870af5c00e84035080083c4085f5e5bc9c3"))
 
-    def test_wave111_command_processor_bytes(self):
-        # Complete 3,206-byte FUN_00517340 through the epilogue at VA
-        # 0x00517fc5. The exported function-size field's 3,066-byte value
-        # stops inside the commentary jump table and is not the complete body.
+    def test_wave119_commentary_remaining_lane_sound_bytes(self):
+        # Complete remaining laneed sound composers. qual/seas use direct lanes
+        # 1/2; race suppresses nonpositive numbers; the rest use decremented lanes.
+        self.assert_bytes_at_va(0x004B7010, bytes.fromhex(
+            "558bec83ec2453565768509671008d45e050e8672b080083c4086a0a8d45f4508b450850e86d2b080083c40c8d45f4508d45e050e8632b080083c4080fbe45108945dce96200000068589671008d45e050e8462b080083c408e973000000685c9671008d45e050e8302b080083c408e95d00000068609671008d45e050e81a2b080083c408e94700000068649671008d45e050e8042b080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485d1704b0058704b006e704b0084704b009a704b0068689671008d45e050e8bd2a080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8822a080083c408e9110000008d45e0506870af5c00e88a2a080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B71C0, bytes.fromhex(
+            "558bec83ec2453565768809671008d45e050e8b729080083c4086a0a8d45f4508b450850e8bd29080083c40c8d45f4508d45e050e8b329080083c4080fbe45108945dce96200000068889671008d45e050e89629080083c408e973000000688c9671008d45e050e88029080083c408e95d00000068909671008d45e050e86a29080083c408e94700000068949671008d45e050e85429080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248581724b0008724b001e724b0034724b004a724b0068989671008d45e050e80d29080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d228080083c408e9110000008d45e0506870af5c00e8da28080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B72E0, bytes.fromhex(
+            "558bec83ec2453565768a09671008d45e050e89728080083c4086a0a8d45f4508b450850e89d28080083c40c8d45f4508d45e050e89328080083c4080fbe45108945dce96200000068a89671008d45e050e87628080083c408e97300000068ac9671008d45e050e86028080083c408e95d00000068b09671008d45e050e84a28080083c408e94700000068b49671008d45e050e83428080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485a1734b0028734b003e734b0054734b006a734b0068b89671008d45e050e8ed27080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b227080083c408e9110000008d45e0506870af5c00e8ba27080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7400, bytes.fromhex(
+            "558bec83ec2453565768c09671008d45e050e87727080083c4086a0a8d45f4508b450850e87d27080083c40c8d45f4508d45e050e87327080083c4080fbe45108945dce96200000068c89671008d45e050e85627080083c408e97300000068cc9671008d45e050e84027080083c408e95d00000068d09671008d45e050e82a27080083c408e94700000068d49671008d45e050e81427080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485c1744b0048744b005e744b0074744b008a744b0068d89671008d45e050e8cd26080083c4080fbe450c85c00f85160000008d45e0506870af5c00e89226080083c408e9110000008d45e0506870af5c00e89a26080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7640, bytes.fromhex(
+            "558bec83ec2453565768009771008d45e050e83725080083c4086a0a8d45f4508b450850e83d25080083c40c8d45f4508d45e050e83325080083c4080fbe45108945dce93600000068089771008d45e050e81625080083c408e939000000680c9771008d45e050e80025080083c408e923000000e91e000000e919000000837ddc010f84c0ffffff837ddc020f84ccffffffe90000000068109771008d45e050e8c724080083c4080fbe450c85c00f85160000008d45e0506870af5c00e88c24080083c408e9110000008d45e0506870af5c00e89424080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B77B0, bytes.fromhex(
+            "558bec83ec2453565768289771008d45e050e8c723080083c4086a0a8d45f4508b450850e8cd23080083c40c8d45f4508d45e050e8c323080083c4080fbe45108945dce93600000068309771008d45e050e8a623080083c408e93900000068349771008d45e050e89023080083c408e923000000e91e000000e919000000837ddc010f84c0ffffff837ddc020f84ccffffffe90000000068389771008d45e050e85723080083c4080fbe450c85c00f85160000008d45e0506870af5c00e81c23080083c408e9110000008d45e0506870af5c00e82423080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7890, bytes.fromhex(
+            "558bec83ec2453565768409771008d45e050e8e722080083c4086a0a8d45f4508b450850e8ed22080083c40c8d45f4508d45e050e8e322080083c4080fbe45108945dce96200000068489771008d45e050e8c622080083c408e973000000684c9771008d45e050e8b022080083c408e95d00000068509771008d45e050e89a22080083c408e94700000068549771008d45e050e88422080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248551794b00d8784b00ee784b0004794b001a794b0068589771008d45e050e83d22080083c4080fbe450c85c00f85160000008d45e0506870af5c00e80222080083c408e9110000008d45e0506870af5c00e80a22080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B79B0, bytes.fromhex(
+            "558bec83ec2453565768609771008d45e050e8c721080083c408837d08000f8e220000006a0a8d45f4508b450850e8c321080083c40c8d45f4508d45e050e8b921080083c4080fbe45108945dce96200000068689771008d45e050e89c21080083c408e973000000686c9771008d45e050e88621080083c408e95d00000068709771008d45e050e87021080083c408e94700000068749771008d45e050e85a21080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff24857b7a4b00027a4b00187a4b002e7a4b00447a4b0068789771008d45e050e81321080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d820080083c408e9110000008d45e0506870af5c00e8e020080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7AE0, bytes.fromhex(
+            "558bec83ec2453565768809771008d45e050e89720080083c4086a0a8d45f4508b450850e89d20080083c40c8d45f4508d45e050e89320080083c4080fbe45108945dce96200000068889771008d45e050e87620080083c408e973000000688c9771008d45e050e86020080083c408e95d00000068909771008d45e050e84a20080083c408e94700000068949771008d45e050e83420080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485a17b4b00287b4b003e7b4b00547b4b006a7b4b0068989771008d45e050e8ed1f080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b21f080083c408e9110000008d45e0506870af5c00e8ba1f080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7C00, bytes.fromhex(
+            "558bec83ec2453565768a09771008d45e050e8771f080083c4086a0a8d45f4508b450850e87d1f080083c40c8d45f4508d45e050e8731f080083c4080fbe45108945dce96200000068a89771008d45e050e8561f080083c408e97300000068ac9771008d45e050e8401f080083c408e95d00000068b09771008d45e050e82a1f080083c408e94700000068b49771008d45e050e8141f080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485c17c4b00487c4b005e7c4b00747c4b008a7c4b0068b89771008d45e050e8cd1e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8921e080083c408e9110000008d45e0506870af5c00e89a1e080083c4085f5e5bc9c3"))
+
+    def test_wave118_commentary_plain_sound_bytes(self):
+        # Complete twelve plain prefix<decimal>.wav! composers.
+        self.assert_bytes_at_va(0x004B6B00, bytes.fromhex(
+            "558bec83ec2053565768c09571008d45e050e87730080083c4086a0a8d45f4508b450850e87d30080083c40c8d45f4508d45e050e87330080083c40868c89571008d45e050e86230080083c4080fbe450c85c00f85160000008d45e0506870af5c00e82730080083c408e9110000008d45e0506870af5c00e82f30080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6B90, bytes.fromhex(
+            "558bec83ec2053565768d09571008d45e050e8e72f080083c4086a0a8d45f4508b450850e8ed2f080083c40c8d45f4508d45e050e8e32f080083c40868d89571008d45e050e8d22f080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8972f080083c408e9110000008d45e0506870af5c00e89f2f080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6D40, bytes.fromhex(
+            "558bec83ec2053565768009671008d45e050e8372e080083c4086a0a8d45f4508b450850e83d2e080083c40c8d45f4508d45e050e8332e080083c40868089671008d45e050e8222e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8e72d080083c408e9110000008d45e0506870af5c00e8ef2d080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6DD0, bytes.fromhex(
+            "558bec83ec2053565768109671008d45e050e8a72d080083c4086a0a8d45f4508b450850e8ad2d080083c40c8d45f4508d45e050e8a32d080083c40868189671008d45e050e8922d080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8572d080083c408e9110000008d45e0506870af5c00e85f2d080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6E60, bytes.fromhex(
+            "558bec83ec2053565768209671008d45e050e8172d080083c4086a0a8d45f4508b450850e81d2d080083c40c8d45f4508d45e050e8132d080083c40868289671008d45e050e8022d080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8c72c080083c408e9110000008d45e0506870af5c00e8cf2c080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6EF0, bytes.fromhex(
+            "558bec83ec2053565768309671008d45e050e8872c080083c4086a0a8d45f4508b450850e88d2c080083c40c8d45f4508d45e050e8832c080083c40868389671008d45e050e8722c080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8372c080083c408e9110000008d45e0506870af5c00e83f2c080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6F80, bytes.fromhex(
+            "558bec83ec2053565768409671008d45e050e8f72b080083c4086a0a8d45f4508b450850e8fd2b080083c40c8d45f4508d45e050e8f32b080083c40868489671008d45e050e8e22b080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8a72b080083c408e9110000008d45e0506870af5c00e8af2b080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7130, bytes.fromhex(
+            "558bec83ec2053565768709671008d45e050e8472a080083c4086a0a8d45f4508b450850e84d2a080083c40c8d45f4508d45e050e8432a080083c40868789671008d45e050e8322a080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8f729080083c408e9110000008d45e0506870af5c00e8ff29080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7520, bytes.fromhex(
+            "558bec83ec2053565768e09671008d45e050e85726080083c4086a0a8d45f4508b450850e85d26080083c40c8d45f4508d45e050e85326080083c40868e89671008d45e050e84226080083c4080fbe450c85c00f85160000008d45e0506870af5c00e80726080083c408e9110000008d45e0506870af5c00e80f26080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B75B0, bytes.fromhex(
+            "558bec83ec2053565768f09671008d45e050e8c725080083c4086a0a8d45f4508b450850e8cd25080083c40c8d45f4508d45e050e8c325080083c40868f89671008d45e050e8b225080083c4080fbe450c85c00f85160000008d45e0506870af5c00e87725080083c408e9110000008d45e0506870af5c00e87f25080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7720, bytes.fromhex(
+            "558bec83ec2053565768189771008d45e050e85724080083c4086a0a8d45f4508b450850e85d24080083c40c8d45f4508d45e050e85324080083c40868209771008d45e050e84224080083c4080fbe450c85c00f85160000008d45e0506870af5c00e80724080083c408e9110000008d45e0506870af5c00e80f24080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7D20, bytes.fromhex(
+            "558bec83ec2053565768c09771008d45e050e8571e080083c4086a0a8d45f4508b450850e85d1e080083c40c8d45f4508d45e050e8531e080083c40868c49771008d45e050e8421e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8071e080083c408e9110000008d45e0506870af5c00e80f1e080083c4085f5e5bc9c3"))
+
+    def test_wave117_commentary_lane_sound_bytes(self):
+        # Complete byte-laned fpits/pit/fover/ftyre sound composers. Lanes 1-4
+        # append a/b/c/d; other lanes append no letter before .wav!.
+        self.assert_bytes_at_va(0x004B67A0, bytes.fromhex(
+            "558bec83ec2453565768609571008d45e050e8d733080083c4086a0a8d45f4508b450850e8dd33080083c40c8d45f4508d45e050e8d333080083c4080fbe45108945dce96200000068689571008d45e050e8b633080083c408e973000000686c9571008d45e050e8a033080083c408e95d00000068709571008d45e050e88a33080083c408e94700000068749571008d45e050e87433080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248561684b00e8674b00fe674b0014684b002a684b0068789571008d45e050e82d33080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8f232080083c408e9110000008d45e0506870af5c00e8fa32080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B68C0, bytes.fromhex(
+            "558bec83ec2453565768809571008d45e050e8b732080083c4086a0a8d45f4508b450850e8bd32080083c40c8d45f4508d45e050e8b332080083c4080fbe45108945dce96200000068849571008d45e050e89632080083c408e97300000068889571008d45e050e88032080083c408e95d000000688c9571008d45e050e86a32080083c408e94700000068909571008d45e050e85432080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248581694b0008694b001e694b0034694b004a694b0068949571008d45e050e80d32080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d231080083c408e9110000008d45e0506870af5c00e8da31080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B69E0, bytes.fromhex(
+            "558bec83ec2453565768a09571008d45e050e89731080083c4086a0a8d45f4508b450850e89d31080083c40c8d45f4508d45e050e89331080083c4080fbe45108945dce96200000068a89571008d45e050e87631080083c408e97300000068ac9571008d45e050e86031080083c408e95d00000068b09571008d45e050e84a31080083c408e94700000068b49571008d45e050e83431080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485a16a4b00286a4b003e6a4b00546a4b006a6a4b0068b89571008d45e050e8ed30080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b230080083c408e9110000008d45e0506870af5c00e8ba30080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6C20, bytes.fromhex(
+            "558bec83ec2453565768e09571008d45e050e8572f080083c4086a0a8d45f4508b450850e85d2f080083c40c8d45f4508d45e050e8532f080083c4080fbe45108945dce96200000068e89571008d45e050e8362f080083c408e97300000068ec9571008d45e050e8202f080083c408e95d00000068f09571008d45e050e80a2f080083c408e94700000068f49571008d45e050e8f42e080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff2485e16c4b00686c4b007e6c4b00946c4b00aa6c4b0068f89571008d45e050e8ad2e080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8722e080083c408e9110000008d45e0506870af5c00e87a2e080083c4085f5e5bc9c3"))
+
+    def test_wave116_commentary_ordinal_sound_bytes(self):
+        # Complete FUN_004b7db0 th and FUN_004b7e50 pos composers. Both
+        # increment the input and set byte 0x0061b260 when the result exceeds 16.
+        self.assert_bytes_at_va(0x004B7DB0, bytes.fromhex(
+            "558bec83ec20535657ff4508837d08100f8e07000000c60560b261000168d09771008d45e050e8b31d080083c4086a0a8d45f4508b450850e8b91d080083c40c8d45f4508d45e050e8af1d080083c40868d49771008d45e050e89e1d080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8631d080083c408e9110000008d45e0506870af5c00e86b1d080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B7E50, bytes.fromhex(
+            "558bec83ec20535657ff4508837d08100f8e07000000c60560b261000168e09771008d45e050e8131d080083c4086a0a8d45f4508b450850e8191d080083c40c8d45f4508d45e050e80f1d080083c40868e49771008d45e050e8fe1c080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8c31c080083c408e9110000008d45e0506870af5c00e8cb1c080083c4085f5e5bc9c3"))
+
+    def test_wave115_commentary_lap_sound_bytes(self):
+        # Complete FUN_004b6680 lap-number sound composer. Lane 1-4 appends
+        # a/b/c/d after the decimal value; other lanes append no letter.
+        self.assert_bytes_at_va(0x004B6680, bytes.fromhex(
+            "558bec83ec2453565768409571008d45e050e8f734080083c4086a0a8d45f4508b450850e8fd34080083c40c8d45f4508d45e050e8f334080083c4088b45108945dce96200000068449571008d45e050e8d734080083c408e97300000068489571008d45e050e8c134080083c408e95d000000684c9571008d45e050e8ab34080083c408e94700000068509571008d45e050e89534080083c408e931000000e92c000000e927000000ff4ddc837ddc030f871a0000008b45dcff248540674b00c7664b00dd664b00f3664b0009674b0068549571008d45e050e84e34080083c4080fbe450c85c00f85160000008d45e0506870af5c00e81334080083c408e9110000008d45e0506870af5c00e81b34080083c4085f5e5bc9c3"))
+
+    def test_wave114_commentary_title_helper_bytes(self):
+        # Complete FUN_004b81e0 Sleep(3), FUN_004b8200 S-ON window title and
+        # FUN_004b8250 S-OFF window title helpers.
+        self.assert_bytes_at_va(0x004B81E0, bytes.fromhex(
+            "558bec81ecc80000005356576a03ff15f00572005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B8200, bytes.fromhex(
+            "558bec81ecc8000000535657a160af5c0050a158b261005068589871008d8538ffffff50e89b19080083c4108d8538ffffff50a12c936e0050ff156c0872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B8250, bytes.fromhex(
+            "558bec81ecc80000005356578b450850a160af5c0050a158b261005068889871008d8538ffffff50e84719080083c4148d8538ffffff50a12c936e0050ff156c0872005f5e5bc9c3"))
+
+    def test_wave113_commentary_g_sound_bytes(self):
+        # Complete FUN_004b8150 g-sound composer; the oracle decrements the
+        # value before base-10 formatting and then replace/appends sound text.
+        self.assert_bytes_at_va(0x004B8150, bytes.fromhex(
+            "558bec83ec2053565768489871008d45e050e8271a080083c408ff4d086a0a8d45f4508b450850e82a1a080083c40c8d45f4508d45e050e8201a080083c408684c9871008d45e050e80f1a080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d419080083c408e9110000008d45e0506870af5c00e8dc19080083c4085f5e5bc9c3"))
+
+    def test_wave112_commentary_cost_sound_bytes(self):
+        # Complete FUN_004b7ef0 cost sound composer. Values 0-14 select digit
+        # sounds, 20 selects 20, and unsigned/default lanes select ceuro.
+        self.assert_bytes_at_va(0x004B7EF0, bytes.fromhex(
+            "558bec83ec1853565768f09771008d45ec50e8871c080083c4088b45088945e8e97b01000068f49771008d45ec50e8891c080083c408e9cd01000068f89771008d45ec50e8731c080083c408e9b701000068fc9771008d45ec50e85d1c080083c408e9a101000068009871008d45ec50e8471c080083c408e98b01000068049871008d45ec50e8311c080083c408e97501000068089871008d45ec50e81b1c080083c408e95f010000680c9871008d45ec50e8051c080083c408e94901000068109871008d45ec50e8ef1b080083c408e93301000068149871008d45ec50e8d91b080083c408e91d01000068189871008d45ec50e8c31b080083c408e907010000681c9871008d45ec50e8ad1b080083c408e9f100000068209871008d45ec50e8971b080083c408e9db00000068249871008d45ec50e8811b080083c408e9c500000068289871008d45ec50e86b1b080083c408e9af000000682c9871008d45ec50e8551b080083c408e99900000068309871008d45ec50e83f1b080083c408e98300000068349871008d45ec50e8291b080083c408e96d000000e968000000837de8140f87dbffffff8b45e8ff2485a4804b00157f4b002b7f4b00417f4b00577f4b006d7f4b00837f4b00997f4b00af7f4b00c57f4b00db7f4b00f17f4b0007804b001d804b0033804b0049804b0075804b0075804b0075804b0075804b0075804b005f804b00683c9871008d45ec50e8a61a080083c4080fbe450c85c00f85160000008d45ec506870af5c00e86b1a080083c408e9110000008d45ec506870af5c00e8731a080083c4085f5e5bc9c3"))
+
+    def test_wave111_commentary_sound_sibling_bytes(self):
+        # Complete sibling composers FUN_004b64e0 (and prefix) and
+        # FUN_004b6570 (t prefix), including replace/append selection.
+        self.assert_bytes_at_va(0x004B64E0, bytes.fromhex(
+            "558bec83ec2053565768189571008d45e050e89736080083c4086a0a8d45f4508b450850e89d36080083c40c8d45f4508d45e050e89336080083c408681c9571008d45e050e88236080083c4080fbe450c85c00f85160000008d45e0506870af5c00e84736080083c408e9110000008d45e0506870af5c00e84f36080083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004B6570, bytes.fromhex(
+            "558bec83ec2053565768289571008d45e050e80736080083c4086a0a8d45f4508b450850e80d36080083c40c8d45f4508d45e050e80336080083c408682c9571008d45e050e8f235080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8b735080083c408e9110000008d45e0506870af5c00e8bf35080083c4085f5e5bc9c3"))
+
+    def test_wave110_commentary_digit_sound_bytes(self):
+        # Complete FUN_004b6450 digit-sound composer: d<decimal>.wav! replaces
+        # sound text for a zero byte argument and appends for nonzero.
+        self.assert_bytes_at_va(0x004B6450, bytes.fromhex(
+            "558bec83ec2053565768089571008d45e050e82737080083c4086a0a8d45f4508b450850e82d37080083c40c8d45f4508d45e050e82337080083c408680c9571008d45e050e81237080083c4080fbe450c85c00f85160000008d45e0506870af5c00e8d736080083c408e9110000008d45e0506870af5c00e8df36080083c4085f5e5bc9c3"))
+
+    def test_wave109_command_processor_bytes(self):
+        # Complete FUN_00517340 command processor: duplicate-queue rescan,
+        # command 3-to-1 rewrite, FLI filename dispatch, strcmp/FLI early
+        # exits, resource-message construction, screen presentation and the
+        # final commentary dispatch. The byte range ends at the oracle ret.
         self.assert_bytes_at_va(0x00517340, bytes.fromhex(
             "558bec81ec34020000535657c78524ffffffffffffffc78530ffffffffffffffc745fc00000000c745fc00000000a188746400c1e0048a80a0de6600a2d0106500a188746400c1e0048b80a4de6600898520ffffffa188746400c1e0048b80a8de6600898528ffffffc7852cffffff00000000e906000000ff852cffffff8b852cffffff3905887464000f8e5f0000008b852cffffffc1e00433c98a0dd01065003988a0de66000f853d0000008b852cffffffc1e0048b8d20ffffff3988a4de66000f85220000008b852cffffffc1e0048b8d28ffffff3988a8de66000f8507000000c745fc01000000e989ffffff837dfc000f841e000000ff0588746400e80c9a00003b05887464000f8f0700000033c0e96a0b0000837dfc010f8406ffffff83bd28ffffffff0f84230000008b8528ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf440824898530ffffff83bd20ffffffff0f84230000008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf440824898524ffffffe88a9900003b05887464000f8f0700000033c0e9e80a000033c0a0d010650083f8030f8507000000c605d01065000133c0a0d01065008985d4fdffffe9880200008b8530ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041508b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c0415068d8bf71008d8534ffffff50e86526020083c410e96b0200008b8530ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041508b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c0415068ecbf71008d8534ffffff50e80026020083c410e9060200008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041506800c071008d8534ffffff50e8c125020083c40ce9c70100008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041506814c071008d8534ffffff50e88225020083c40ce9880100008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041506828c071008d8534ffffff50e84325020083c40ce9490100008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c04150683cc071008d8534ffffff50e80425020083c40ce90a0100008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041506850c071008d8534ffffff50e8c524020083c40ce9cb0000008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041506864c071008d8534ffffff50e88624020083c40ce98c0000008b8524ffffff8bc88d04c08d04818d04808d048003c18a048533eb690025ff00000083c041506878c071008d8534ffffff50e84724020083c40ce94d000000e948000000ff8dd4fdffff83bdd4fdffff090f87350000008b85d4fdffffff2485aa775100027551008976510002755100c87651004677510007775100cc7551000b7651004a765100677551006840df54008d8534ffffff50e88f24020083c40885c00f850700000033c0e9cc07000068a08151006a006a53689b0000006a0a688cc071008d8534ffffff50e8ea5afdff83c41c85c00f850c00000033c0e999070000e9840700008d8534ffffff506840df5400e85023020083c40833c0a0d01065008985d0fdffffe9fd02000068ff00000068e0ac6d006820240000a148736f0050ff15a0087200c785f0fdffffe0ac6d008b8528ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8150fefff83c404508b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8ee0eefff83c404508b85f0fdffff508d85f4fdffff50e8eb22020083c410e9b702000068ff00000068e0ac6d00681e240000a148736f0050ff15a0087200c785ecfdffffe0ac6d008b8528ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8870eefff83c404508b85ecfdffff508d85f4fdffff50e88422020083c40ce95002000068ff00000068e0ac6d006824240000a148736f0050ff15a0087200c785e8fdffffe0ac6d008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8200eefff83c404508b85e8fdffff508d85f4fdffff50e81d22020083c40ce9e901000068ff00000068e0ac6d006821240000a148736f0050ff15a0087200c785e4fdffffe0ac6d008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8b90defff83c404508b85e4fdffff508d85f4fdffff50e8b621020083c40ce98201000068ff00000068e0ac6d006822240000a148736f0050ff15a0087200c785e0fdffffe0ac6d008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8520defff83c404508b85e0fdffff508d85f4fdffff50e84f21020083c40ce91b01000068ff00000068e0ac6d006823240000a148736f0050ff15a0087200c785dcfdffffe0ac6d008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8eb0cefff83c404508b85dcfdffff508d85f4fdffff50e8e820020083c40ce9b400000068ff00000068e0ac6d00681f240000a148736f0050ff15a0087200c785d8fdffffe0ac6d008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250e8840cefff83c404508b85d8fdffff508d85f4fdffff50e88120020083c40ce94d000000e948000000ff8dd0fdffff83bdd0fdffff090f8781ffffff8b85d0fdffffff2485707b5100e1785100e47a5100e47a5100e47a5100e47a510053785100af795100167a51007d7a510048795100c605f8d46d000b6a0e6a10683b010000685e010000689e000000e8b9fff0ff83c4146a00686001000068400100008d85f4fdffff50e82ec1eeff83c410685e0100006a7da180736f00506a14687f010000685e0100006a7da1d0ac6d0050e8571f020033c0a0d01065008985ccfdffffe95c0300006a006a008b8528ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00508b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a3ce88cc3f9ff83c41ce9250300006a006a006a008b8528ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a37e83fc3f9ff83c41ce9d80200006a006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a38e8f2c2f9ff83c41ce98b0200006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408248bc88d04c08d04818d04808d048003c18a048530eb690025ff000000508b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a34e86dc2f9ff83c41ce9060200006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408248bc88d04c08d04818d04808d048003c18a048530eb690025ff000000508b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a35e8e8c1f9ff83c41ce9810100006a006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a36e89bc1f9ff83c41ce9340100006a006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a3ae84ec1f9ff83c41ce9e70000006a006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a3be801c1f9ff83c41ce99a0000006a006a006a008b8520ffffff8bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802bc10fbe8020db6a00506a016a016a39e8b4c0f9ff83c41ce94d000000e948000000ff8dccfdffff83bdccfdffff090f879bffffff8b85ccfdffffff2485897f51008c7c5100177f5100177f51007d7e5100ca7e51000d7c5100267d5100ab7d5100307e5100d97c5100ff0588746400b801000000e9000000005f5e5bc9c3"))
 
-    def test_wave110_media_play_open_bytes(self):
-        # Complete 439-byte FUN_004ed300. The flag test is byte arg6+1 bit 1
-        # (bit 0x200 of the dword), the special flisb.fli comparison is
-        # case-insensitive, and playback success requires the final helper to
-        # return exactly one.
-        self.assert_bytes_at_va(0x004ED300, bytes.fromhex(
-            "558bec83ec045356576a00e8000a000083c4048b4520a37c045b00c705b4045b0000000000c705ec035b00000000008b451ca3bc045b008b45085068f0035b00e86b08000083c4088945fc837dfc000f8c560100008b450c50e8520f000083c40485c00f8e4201000068d0045b00e8fd15000083c40485c00f85110000006a01e88b09000083c40433c0e92301000068d0045b0068000100006a00a1d0ac6d0050e8a6c70400f6451d020f842b00000066c70578045b00000066c7057a045b000000c705b8045b00a0000000c705c4045b0082000000e9220000008b4514a3b8045b008b4518a3c4045b0066c70578045b00000066c7057a045b000000c705b0045b0000000000c705d4085b0000000000a180045b00a3d8035b0033c066a1f8035b00a3d0085b0033c066a1fa035b00a3840a5b00c705ccb17100f0035b00a1ccb17100668b400625ffff0000a3dc085b0068d0b171008b450850e80eca040083c40885c00f850a000000c705dc085b0027000000c705ac045b0001000000e84c0a0000b8e803000099f77d1066a3dc035b00e84800000083f8010f850a000000b801000000e90700000033c0e9000000005f5e5bc9c3"))
-
-    def test_wave109_weather_status_draw_bytes(self):
-        # Complete 461-byte FUN_00517fd0. The 25-dword local table is indexed
-        # as target*5+current; transition values 0..3 select resource IDs
-        # 0x26b6..0x26b9. The leading focus call executes before the command
-        # byte gate, and the body draws weat<target+1>.pcx plus the bordered
-        # weather-status panel.
-        self.assert_bytes_at_va(0x00517FD0, bytes.fromhex(
-            "558bec81ec84000000535657c7459c00000000c745a000000000c745a401000000c745a801000000c745ac01000000c745b000000000c745b400000000c745b801000000c745bc01000000c745c001000000c745c403000000c745c803000000c745cc02000000c745d002000000c745d402000000c745d803000000c745dc03000000c745e002000000c745e402000000c745e802000000c745ec03000000c745f003000000c745f402000000c745f802000000c745fc020000006a00e84ed0fdff83c40433c0a0d010650089857cffffffe9df000000c605f8d46d000b0fbe05b6d3660040506898c071008d458450e8ff1a020083c40c6a348d458450e8ad9cefff83c408c74598020100006a198b459883c01050683d0100008b459850689d000000e8a7fceeff83c4146a006a0b6a0b8b459883c01050683d0100008b459850689d000000e8c4fceeff83c41cc605f8d46d000b68ff00000068e0ac6d000fbe05ca5f64000fbe0db6d36600c1e1028d0c898d04818b44059c05b626000050a148736f0050ff15a0087200c74580e0ac6d006a008b4598405068a00000008b458050e827b8eeff83c410e917000000e91200000083bd7cffffff140f8414ffffffe9000000005f5e5bc9c3"))
-
-    def test_wave108_command_media_callback_bytes(self):
-        # Complete 83-byte FUN_005181a0. Network mode enters only when the
-        # record-base callback dword is exactly VA 0x00481250 and the busy
-        # dword is zero. A zero command-processor result writes command byte
-        # 1 before calling FUN_00518200.
+    def test_wave108_command_processor_wrapper_bytes(self):
+        # Complete FUN_005181a0 command-processor gate: network-free entry, or
+        # network entry only for race callback 0x00481250 with nonzero
+        # 0x0071be78; a zero processor result writes command 1 and invokes
+        # FUN_00518200.
         self.assert_bytes_at_va(0x005181A0, bytes.fromhex(
             "558bec535657833deeb25700000f8422000000813de0ab5800501248000f850d000000833d78be7100000f8405000000e919000000e866f1ffff85c00f850c000000c605d010650001e8120000005f5e5bc9c3"))
 
-    def test_wave107_record_show_window_bytes(self):
-        # Complete 199-byte FUN_004f5610. The strength-reduced record stride
-        # is 21,850 bytes. Record +0x0c is the window handle and record +8 is
-        # the active gate. Record +0 value 1 additionally requires mode byte
-        # 0x006e8ef0 == 11 and dword 0x00695f00 == VA 0x00481250 before the
-        # indirect USER32 ShowWindow(handle,5) call.
+    def test_wave107_command_weather_redraw_bytes(self):
+        # Complete FUN_00517fd0 race-command weather redraw callback. It always
+        # invokes FUN_004f50e0(0); only command byte 0x14 formats weat%d.pcx,
+        # updates the window region, draws the weather strip/border, loads the
+        # table-selected string resource and renders the loaded text.
+        self.assert_bytes_at_va(0x00517FD0, bytes.fromhex(
+            "558bec81ec84000000535657c7459c00000000c745a000000000c745a4010000"
+            "00c745a801000000c745ac01000000c745b000000000c745b400000000c745b8"
+            "01000000c745bc01000000c745c001000000c745c403000000c745c803000000"
+            "c745cc02000000c745d002000000c745d402000000c745d803000000c745dc03"
+            "000000c745e002000000c745e402000000c745e802000000c745ec03000000c7"
+            "45f003000000c745f402000000c745f802000000c745fc020000006a00e84ed0"
+            "fdff83c40433c0a0d010650089857cffffffe9df000000c605f8d46d000b0fbe"
+            "05b6d3660040506898c071008d458450e8ff1a020083c40c6a348d458450e8ad"
+            "9cefff83c408c74598020100006a198b459883c01050683d0100008b45985068"
+            "9d000000e8a7fceeff83c4146a006a0b6a0b8b459883c01050683d0100008b45"
+            "9850689d000000e8c4fceeff83c41cc605f8d46d000b68ff00000068e0ac6d00"
+            "0fbe05ca5f64000fbe0db6d36600c1e1028d0c898d04818b44059c05b6260000"
+            "50a148736f0050ff15a0087200c74580e0ac6d006a008b4598405068a0000000"
+            "8b458050e827b8eeff83c410e917000000e91200000083bd7cffffff140f8414"
+            "ffffffe9000000005f5e5bc9c3"))
+        data_offset = data_file_offset(0x0071C098)
+        self.assertEqual(self.data[data_offset:data_offset + 10], b"weat%d.pcx")
+
+    def test_wave106_record_show_window_bytes(self):
+        # Complete FUN_004f5610 record-window show helper. Negative indexes,
+        # zero record window dword +0x0c and zero active dword +8 suppress the
+        # imported ShowWindow boundary. Record key 1 additionally requires
+        # signed mode byte 0x006e8ef0 == 0x0b and dword 0x00695f00 ==
+        # 0x00481250. The tail invokes ShowWindow(record +0x0c, 5).
         self.assert_bytes_at_va(0x004F5610, bytes.fromhex(
             "558bec535657837d08000f8cb20000008b45088bc8c1e0038d04408d04818d04"
             "c003c18d048083bc80ccab5800000f848e0000008b45088bc8c1e0038d04408d"
@@ -5458,21 +6950,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "088bc8c1e0038d04408d04818d04c003c18d04808b8480ccab580050ff15f408"
             "72005f5e5bc9c3"))
 
-    def test_wave106_driver_name_lookup_bytes(self):
-        # Complete 161-byte FUN_004087b0. The driver index multiplication is
-        # exactly 174 after strength reduction. Both special-name branches
-        # narrow their transformed index through the signed byte local before
-        # multiplication; in particular positive encoded bytes above 0x4e use
-        # (int8_t)(0xff - encoded), not the wider positive integer difference.
-        self.assert_bytes_at_va(0x004087B0, bytes.fromhex(
-            "558bec83ec045356578b45088bc8c1e0032bc18d04808d04802bc18a8020db6a"
-            "008845fc0fbe45fc85c00f8d240000000fbe45fcf7d88845fcfe4dfc0fbe45fc"
-            "c1e0028d848040396b00e94d000000e9480000000fbe45fc83f84e0f8e260000"
-            "00b8ff0000000fbe4dfc2bc18845fc0fbe45fcc1e0028d848040396b00e91a00"
-            "0000e9150000000fbe45fc8bc88d04808d848120166b00e9000000005f5e5bc9"
-            "c3"))
-
     def test_wave105_border_draw_bytes(self):
+        # Complete FUN_00407de0 rectangle border helper. The seventh argument's
+        # low bit selects which of the two colors is used for the top/left
+        # versus right/bottom line pair; the right vertical line ends at
+        # bottom+1 in both lanes.
         self.assert_bytes_at_va(0x00407DE0, bytes.fromhex(
             "558bec535657f64520010f84760000008b4518508b450c508b4510508b450c50"
             "8b450850e827d7ffff83c4148b451c508b451440508b4510508b450c508b4510"
@@ -6610,6 +8092,468 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         table_offset = data_file_offset(0x00715F80)
         self.assertEqual(self.data[table_offset + 15], 6)
         self.assertEqual(self.data[table_offset + 17], 6)
+
+    def test_wave133_directplay_send_retry_bytes(self):
+        # Complete 185-byte body of FUN_00538510. It starts at HRESULT
+        # 0x80004005, increments it for payload type 3, retries the
+        # DirectPlay vtable +0x68 send at most ten times, and uses the
+        # compiled-out diagnostic plus Sleep(200) lane after each failure.
+        self.assert_bytes_at_va(0x00538510, bytes.fromhex(
+            "558bec83ec08535657c745fc05400080c745f80a0000008b45148a0025ff00000083f8030f851000000068acea7100e8cc"
+            "15fdff83c404ff45fc833da4ea7100000f8465000000837dfc000f8d5b000000837df8000f84510000008b4518508b45"
+            "14508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50688945fcff4df8837dfc000f8d1800000068b8"
+            "ea7100e86715fdff83c40468c8000000ff15f0057200e99bffffff8b45fce9000000005f5e5bc9c3"))
+
+    def test_wave151_network_system_message_fa_bytes(self):
+        # Complete 40-byte body of FUN_0050ad70, a fixed type-FA
+        # two-byte network system message send.
+        self.assert_bytes_at_va(0x0050ad70, bytes.fromhex("558bec5356576a0268e0c76d006a0068fd0000006a0068fa000000e8b0beffff83c4185f5e5bc9c3"))
+
+    def test_wave151_network_system_message_fb_bytes(self):
+        # Complete 40-byte body of FUN_0050ada0, a fixed type-FB
+        # two-byte network system message send.
+        self.assert_bytes_at_va(0x0050ada0, bytes.fromhex("558bec5356576a0268e0c76d006a0068fd0000006a0068fb000000e880beffff83c4185f5e5bc9c3"))
+
+    def test_wave171_network_message_worker_callback_bytes(self):
+        self.assert_bytes_at_va(0x0050ad10, bytes.fromhex("558bec535657e855ffffffc705f8b97100010000000fbe05f08e6e0083f80a0f8515000000813df0e66b0090e651000f8505000000e91c0000006a01e83f8f020083c40468027f0000e8f2f0ffff83c404e8aafdffff5f5e5bc9c21000"))
+
+    def test_wave202_network_game_state_reset_bytes(self):
+        self.assert_bytes_at_va(0x0050add0, bytes.fromhex("558bec83ec04535657e892feffff66c705481b650000006a00e85202000083c40466c70508e56600000033c066a108e56600a8080f851000000033c0a037dc660083f8050f840e00000066c70552d266000300e910000000a088d1660025ff00ffff66a352d26600837d08000f841700000033c0a037dc660083f8040f8c07000000c6053711660001833deeb25700000f8405000000e90c0000008b450850e88c74010083c404c605401265000033c0a037dc660083f8040f850900000066c70552d26600010033c0a037dc660083f8050f8405000000e8f448010033c0a037dc66004883f8020f85280000000fbf05481b650085c00f8519000000e90f000000e80ac9f7ff6a00e853e0f9ff83c404e93300000033c0a037dc660083f8050f841000000033c0a037dc660083f8040f850a000000e806d0f7ffe90900000066c7056ad26600000033c0a037dc660083f8010f8517000000c605c6d9670000c60568d266000066c7055c746400ffff33c0a037dc660083f8040f8d3e000000c745fc00000000e903000000ff45fc0fbf056ad266003b45fc0f8e1f0000008b45fc8bc8c1e00903c103c18d04408b0da88b6300c644081600e9ceffffff33c0a056476b00c1e802a8010f848f00000033c0a037dc660083f8040f857f00000033c0a0c6d9670085c00f857000000033c0a056476b00c1e804a8010f851200000033c0a056476b00c1e803a8010f844c000000c60568d2660001fe0d37dc6600e82cb2f7fffe0537dc6600c605c6d967000166c705025d64000000c70594c969000c000000c605401265000166c70562b261000400e8a7e10000e90a000000"))
+
+    def test_wave203_small_state_forwarders_bytes(self):
+        self.assert_bytes_at_va(0x00412a40, bytes.fromhex("558bec535657e85586ffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004707d0, bytes.fromhex("558bec535657e8c5a8f9ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00402aa0, bytes.fromhex("558bec535657c60584507100005f5e5bc9c3"))
+
+    def test_wave204_compiled_out_noop_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00407550, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00409c40, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00410f40, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004127a0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004148b0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00430ce0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+    def test_wave205_compiled_out_noop_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00431870, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0043bc70, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004a1430, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004a1440, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004a1840, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3600, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3610, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3640, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3650, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3660, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3ba0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004ccce0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004ee6c0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004f8620, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004fbcb0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+    def test_wave206_compiled_out_noop_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00536cd0, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00537950, bytes.fromhex("558bec5356575f5e5bc9c3"))
+
+    def test_wave207_small_forwarders_bytes(self):
+        self.assert_bytes_at_va(0x004757b0, bytes.fromhex("558bec535657e8e558f9ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004d71a0, bytes.fromhex("558bec535657e8f53ef3ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004e8400, bytes.fromhex("558bec535657e8952cf2ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004eea60, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
+
+    def test_wave208_small_forwarders_bytes(self):
+        self.assert_bytes_at_va(0x004ef280, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004ef350, bytes.fromhex("558bec535657e845bdf1ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050c5f0, bytes.fromhex("558bec535657e8050000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00514a40, bytes.fromhex("558bec535657e9000000005f5e5bc9c3"))
+
+    def test_wave209_ui_small_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x004030f0, bytes.fromhex("558bec5356576a0a6860bc6d008b450850e8a06a130083c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004076a0, bytes.fromhex("558bec5356576a03a12c936e0050ff15840872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004076c0, bytes.fromhex("558bec5356576a018b450c508b450850e82b00000083c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004076e0, bytes.fromhex("558bec5356576a008b450c508b450850e80b00000083c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407790, bytes.fromhex("558bec5356576a008b450c508b450850e82b00000083c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004077b0, bytes.fromhex("558bec5356576a018b450c508b450850e80b00000083c40c5f5e5bc9c3"))
+
+    def test_wave210_lookup_and_helper_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x0040fac0, bytes.fromhex("558bec5356578b45085068385a7100e80c00000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00411240, bytes.fromhex("558bec5356578b45080fbf04455a617100e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00411290, bytes.fromhex("558bec5356578b45080fbf0445fa617100e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0042a200, bytes.fromhex("558bec535657e885feffffff05a45c71005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0043cc80, bytes.fromhex("558bec5356576a01e8c372000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00443f30, bytes.fromhex("558bec5356576a00e81300000083c4045f5e5bc9c3"))
+
+    def test_wave211_more_small_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x004488d0, bytes.fromhex("558bec5356576a06a12c936e0050ff15840872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0044b5d0, bytes.fromhex("558bec83ec04535657c745fc050000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0044d650, bytes.fromhex("558bec81ecbc0b00005356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0044ead0, bytes.fromhex("558bec5356578b450850e81100000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00450890, bytes.fromhex("558bec5356576a016a15e85100000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004508b0, bytes.fromhex("558bec5356576a006a15e83100000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004508d0, bytes.fromhex("558bec535657830dac2f6900016a006a00e80a00000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00453480, bytes.fromhex("558bec5356576a00e89339fbff83c4045f5e5bc9c3"))
+
+    def test_wave212_stateful_small_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x00453950, bytes.fromhex("558bec53565766c705025d64000000e83c77fbff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00462e60, bytes.fromhex("558bec5356578a4508a2da096900e80d0000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00475710, bytes.fromhex("558bec535657e88559f9ffe90a000000e80b000000"))
+        self.assert_bytes_at_va(0x00477e50, bytes.fromhex("558bec53565766c705025d64000000e8ccd8ffffe8e7ecffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00481250, bytes.fromhex("558bec5356576a01e81300000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004875a0, bytes.fromhex("558bec535657833df48c6300000f8405000000e8080000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004a3d60, bytes.fromhex("558bec535657c70594c9690001000000e80b0100005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004a3e10, bytes.fromhex("558bec535657e875400600e8100000005f5e5bc9c21000"))
+
+    def test_wave213_media_and_compare_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x004ac130, bytes.fromhex("558bec53565768f0d36d00e896da080083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b2dc0, bytes.fromhex("558bec5356576a038b450850e8b56c08005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3620, bytes.fromhex("558bec5356576a036a00e857640800e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004b3670, bytes.fromhex("558bec535657a138b2610050e811640800e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004c9de0, bytes.fromhex("558bec5356578b45088b40048b4d0c2b4104e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004d7160, bytes.fromhex("558bec535657e8353ff3ffe92b000000e83bcafdff"))
+
+    def test_wave222_network_mode_small_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00505a40, bytes.fromhex("558bec83ec485356578b450c8945b8e92e0000008d45c0508b450850ff15b80872008945bc8d45c0508b450850ff15bc087200e923000000e91e000000e919000000837db8010f840f000000837db80f0f84beffffffe9000000008b4514508b4510508b450c508b450850ff15c0087200e9000000005f5e5bc9c21000"))
+        self.assert_bytes_at_va(0x0050b040, bytes.fromhex("558bec83ec04535657833deeb25700000f844f000000833de6b25700000f85420000000fbe052bdb67003b45080f843200000033c066a108e56600a8080f85220000008b45088945fc6a048d45fc506a0068fe0000006a006888000000e89ebbffff83c4188a4508a22bdb67005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050b0c0, bytes.fromhex("558bec53565766c705025d64000000c70594c969000c00000066c7050ad46600010066c70562b261000400e8e0e000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050bca0, bytes.fromhex("558bec535657e87547f7ffe8f0b8f7ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050be40, bytes.fromhex("558bec5356576a028b450850e8fffcffff83c408a398c96900a198c9690066a32cdb67008b4508a394c96900a194c9690066a3f08c63008b45088d044066a3005d6400a194c9690050a198c9690050e88c60f9ff83c40866a3005d64005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050beb0, bytes.fromhex("558bec83ec04535657e8728cfeffa037dc66008845fcfe0537dc660033c08a45fc83f8050f8c0a000000e821000000e90a0000006a00e8e5eeffff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050bf00, bytes.fromhex("558bec5356576a006820bf5000e83e61f9ff83c4085f5e5bc9c3"))
+
+    def test_wave223_network_mode_rotation_bytes(self):
+        self.assert_bytes_at_va(0x0050bb50, bytes.fromhex("558bec83ec0c535657c745f4000000008b450c8945f8e903000000ff45f4837df4030f8d48000000837d0c020f850c000000c7450c00000000e903000000ff450c8b450c508b450850e83200000083c4088945fc8b45fc89450c8b45fc3945f80f8405000000e905000000e9abffffff8b450ce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050bbd0, bytes.fromhex("558bec83ec10535657c745f4000000000fbf05005d64008945f066c705005d6400ffffe903000000ff45f4837df4030f8d7a0000008b45f403450c8945fc837dfc020f8e04000000836dfc038b4508508b45fc50e8f762f9ff83c4088945f80fbf05005d64003b45f80f843b0000008b45f88bc8c1e00903c103c18d04408b0da88b63008a84081405000025ff00000083f8080f8d110000008b45f066a3005d64008b45fce916000000e979ffffff8b45f066a3005d64008b450ce9000000005f5e5bc9c3"))
+
+    def test_wave224_network_mode_orchestrators_bytes(self):
+        self.assert_bytes_at_va(0x0050bab0, bytes.fromhex("558bec535657833d10767100000f8505000000e97a00000033c0a037dc660083f8050f85390000006a006a30e84f7afaff83c4086a00e82545f4ff83c4046a01e81b45f4ff83c404e823beefff6a086820b95000e887bcefff83c408e931000000e88a01000068dc050000e870c4ffff83c404833deeb25700000f8412000000833deeb25700020f8505000000e80e7601005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050bd90, bytes.fromhex("558bec83ec04535657833deeb25700000f846a000000833de6b25700000f855d000000c745fc00000000e903000000ff45fc8b45fc3905eab257000f8e1f0000008b45fc50e86600000083c404a0005d64008b4dfc888157606400e9cfffffffa1e6b2570066a3f08c63000fbf05f08c630050e83800000083c404e91c00000066a1e0c76d0066a3f08c63000fbf05e0c76d0050e81700000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050bf20, bytes.fromhex("558bec535657680401000068d0be7100e84b5ef0ff83c408e80300f2ff33c066a108e56600a8080f840a000000e84e000000e905000000e8240e0000c60580507100ff33c066a108e56600a8080f850a000000e868b8f9ffe9130000006a01a12c936e0050ff1598087200e8703c01005f5e5bc9c3"))
+
+    def test_wave225_network_mode_animation_bytes(self):
+        self.assert_bytes_at_va(0x0050b920, bytes.fromhex("558bec83ec1c535657c745e800000000c745ecb4010000c745f070010000c745f430010000c745f8f0000000c745fcb0000000ff05fc106600833dfc106600050f8f4c000000a144736f0005204e0000506a1c6a186a7ca1fc1066008b4485e850b8050000002b05fc10660050e82ed8efff83c4186a1c6a186a7ca1fc1066008b4485e850e8f61cf4ff83c410e9ed000000833dfc106600050f8ee00000006a01e89a46f4ff83c40485c00f84c9000000833dfc106600050f8eb7000000833deeb25700000f8412000000833de6b25700000f8405000000e967000000e81ebfefffc745e400000000e903000000ff45e4837de4050f8d32000000a144736f0005204e0000506a1c6a186a7cb8050000002b45e48b4485e8508b45e483c00550e87bd7efff83c418e9c1ffffff6a1c8b45ec83c018506a7c8b45fc50e83f1cf4ff83c410833deeb25700000f8412000000833de6b25700000f8405000000e91200000068bc02000068c0bc5000e84ebcefff83c408e905000000e881beefff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0050bfa0, bytes.fromhex("558bec83ec08535657e80adc020003c0b9ff7f000099f7f985c00f85c00100000fbf05e0c76d0050e88356f3ff83c4048945f88b45f88bc88d04c08d04410fbf0485423d6b0083f8040f8d130000008b45f88bc88d04c08d044166ff0485423d6b000fbf05e0c76d0050e80157f3ff83c4048945fc8b45fc8bc88d04c08d04410fbf048562d16a0083f8040f8d130000008b45fc8bc88d04c08d044166ff048562d16a000fbf05e0c76d0050e85f56f3ff83c4048945fc8b45fc8bc88d04c08d04410fbf0485f2c46a0083f8040f8d130000008b45fc8bc88d04c08d044166ff0485f2c46a006a000fbf05e0c76d0050e83b57f3ff83c408488945fc8b45fc8bc8c1e0032bc18d04808d04802bc10fbe8036db6a0083f8040f8d180000008b45fc8bc8c1e0032bc18d04808d04802bc1fe8036db6a006a010fbf05e0c76d0050e8eb56f3ff83c408488945fc8b45fc8bc8c1e0032bc18d04808d04802bc10fbe8036db6a0083f8040f8d180000008b45fc8bc8c1e0032bc18d04808d04802bc1fe8036db6a006a020fbf05e0c76d0050e89b56f3ff83c408488945fc837dfc000f8c3a0000008b45fc8bc8c1e0032bc18d04808d04802bc10fbe8036db6a0083f8040f8d180000008b45fc8bc8c1e0032bc18d04808d04802bc1fe8036db6a005f5e5bc9c3"))
+
+    def test_wave226_race_small_helpers_bytes(self):
+        self.assert_bytes_at_va(0x0050cbb0, bytes.fromhex("558bec83ec045356578b45088bc8c1e00903c103c18d04408b0da88b63008a84081105000025ff0000008d04408b4d088bd1c1e10903ca03ca8d0c4903c10305a88b630005170500008945fc8b45fcc6400103e8b0cf02008d048003c0b9ff7f000099f7f983c0238b4dfc8841025f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005115b0, bytes.fromhex("558bec535657837d10090f841e000000837d10080f8414000000837d100a0f840a000000837d10100f850c00000033c0e91e000000e9190000008b4510508b450c508b450850e805cefbff83c40ce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00511610, bytes.fromhex("558bec83ec085356578b45088b008945fc8b450c8b008945f88b45fc3945f80f830f000000b801000000e927000000e9220000008b45fc3945f80f860f000000b8ffffffffe90c000000e90700000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005120e0, bytes.fromhex("558bec5356576a00e8334defff83c404e8ab4f0100e8a654f7ffe891120100e8bc8affff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00512230, bytes.fromhex("558bec5356576a00e8e34befff83c404e85b4e0100e85653f7ffe8411101005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00512500, bytes.fromhex("558bec5356576a00e81349efff83c404e88b4b0100e88650f7ffe8710e01005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00513120, bytes.fromhex("558bec83ec045356578b450803c0408945fc837d0c000f8503000000ff45fc33c066a108e56600f6c4010f840c0000008b45fc50e8a7e9ffff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00513170, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc8b45fc39050c7671000f8e220000008b45fcc1e0068b4d0839889c2f69000f85080000008b45fce905000000e9ccffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005135d0, bytes.fromhex("558bec5356578b4510508b450c508b450850e81900000083c40ce8a10000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00514450, bytes.fromhex("558bec535657833d78507100200f852b0000006a02e8f6bbf3ff83c40485c00f8519000000c7051076710002000000e84c0b0000c70578507100000000005f5e5bc9c3"))
+
+    def test_wave227_race_screen_helpers_bytes(self):
+        self.assert_bytes_at_va(0x005121a0, bytes.fromhex("558bec83ec105356570fbf05005d64008a80808b630025ff0000008945f80fbf05005d64008a8010e5660025ff0000008945fcc745f410000000c745f000000000e903000000ff45f0837df00a0f8d310000008345f4106a0b6a008b45f4506a148b45f08bc88d04c08d0441c1e0032bc1058060640050e8c44befff83c414e9c2ffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00512650, bytes.fromhex("558bec83ec04535657c745fcb6010000813d005f6900501248000f856d0000000fbe05f08e6e0083f80b0f855d0000006a1068870000008b45fc506a23e8beb1f8ff83c41033c0a037dc660083f8020f850f0000006a006800020000e88f01f7ff83c4086a008b45fc506a238b450850e8db12efff83c4106a1268870000008b45fc506a23e8c6aff3ff83c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00512f50, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc090f8d3a0000008b45fc408bc88d04c08d0441c1e0032bc10580606400508b45fc8bc88d04c08d0441c1e0032bc1058060640050e8ea6b020083c408e9b9ffffff8b450850b880606400054f05000050e8ce6b020083c40866c705d4db670009000fbf05d4db6700506a00e855f5ffff83c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005130a0, bytes.fromhex("558bec5356570fbf05005d64008a80808b630025ff0000000fbf0d005d64008a8910e5660081e1ff0000003bc10f8505000000e9380000000fbf05005d64008a80b05d640025ff0000000fbf0d005d64008d0c898a8448405e640025ff00000005e8030000506a01e823f4ffff83c4085f5e5bc9c3"))
+
+    def test_wave228_race_control_helpers_bytes(self):
+        self.assert_bytes_at_va(0x005117d0, bytes.fromhex("558bec83ec14535657c645ec008d45f0506a06e888feffff83c408e903000000fe45ec33c08a45ec83f80d0f8d2f00000033c08a45ec8d048033c98a4dec8a4c0df081e1ff0000008bd18d0c898d0c4a8d0cc92bca88810e166500e9c0ffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00513600, bytes.fromhex("558bec5356578b4508a394c969008b450c508b450850e8b585ffff83c408a398c969008b4508508b450c50e8f0e8f8ff83c408a39cc96900a19cc9690050e8fd62f7ff83c4048b4508a3ccdf54008b450ca3c4df54008b4510a3c0df5400a19cc969008bc8c1e00903c103c18d04408b0da88b63008a84081105000025ff000000a3a4df54005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005144a0, bytes.fromhex("558bec83ec68535657837d08000f84130000006a106a166a7268fb000000e88d93f8ff83c410c605f8d46d000ba19cc9690050e85800000083c4048945988b4598506890bf71008d459c50e8d456020083c40c6a006a7268fb0000008d459c50e89bf4eeff83c410837d08000f84130000006a106a166a7268fb000000e87e91f3ff83c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00514f50, bytes.fromhex("558bec83ec30535657c745d005000000c745d400000000c745d801000000c745dc02000000c745e003000000c745e404000000c745e805000000c745ec00000000c745f001000000c745f402000000c745f803000000c745fc040000008b45088b4485d005c41d0000e9000000005f5e5bc9c3"))
+
+    def test_wave229_race_screen_orchestration_bytes(self):
+        self.assert_bytes_at_va(0x00512110, bytes.fromhex("558bec83ec04535657e84256f7ffe8cd110100e8184f010068ff00000068e0ac6d0068a7230000a148736f0050ff15a0087200c745fce0ac6d00683022510068a02151006a00680001000068400100008b45fc50e8c739efff83c4186a01e81d3befff83c4046a00e8f345efff83c404a12c936e00506a00e8f35bfeff83c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00512260, bytes.fromhex("558bec83ec04535657e8f254f7ffe87d100100e8c84d010068ff00000068e0ac6d006825240000a148736f0050ff15a0087200c745fce0ac6d00680025510068f02251006a00687001000068e20100008b45fc50e87738efff83c4186a01e8cd39efff83c4046a00e8a344efff83c404a12c936e00506a00e8a35afeff83c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00512ff0, bytes.fromhex("558bec83ec0453565768ff00000068e0ac6d008b4508054c04000050a148736f0050ff15a0087200c745fce0ac6d00c605f8d46d000b33c0a037dc660083f8020f85290000006a006800020000e8fef7f6ff83c4086a0068b60100006a238b45fc50e84909efff83c410e91a0000006a00688700000068b60100006a238b45fc50e83a03f3ff83c4146a10688700000068b60100006a23e814a6f3ff83c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005131c0, bytes.fromhex("558bec5356570fbf050ad4660085c00f85140000000fbf05d6d9670085c00f8505000000e97e000000c70528d8670000000000c7052ce1540000000000c6052adb6700008b45088bc88d04808d04418d04c02bc10fbf80d4156500a8010f840a000000e838320000e93a0000008b4510508b450c508b450850e8c203000083c40ce89ae0efff85c00f84140000006a006890365100e866eef8ff83c408e905000000e8290400005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00513270, bytes.fromhex("558bec83ec04535657833deeb25700000f8464000000833de6b25700000f8552000000c7055887710001000000c745fc00000000e903000000ff45fc8b45fc3905eab257000f8e200000006a018b45fc50e83a8a000083c404508b45fc50e82d00000083c40ce9ceffffffc7055887710000000000e90e0000006a016a006a00e8cbfeffff83c40c5f5e5bc9c3"))
+
+    def test_wave230_race_table_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00511a30, bytes.fromhex("558bec83ec08535657c745fc00000000e903000000ff45fc837dfc270f8d410000008b45fcc680d0896700008b45fcc680b05d6400008b45fcc680105e6400008b45fcc680808b6300008b45fcc680201b6500008b45fcc68010e5660000e9b2ffffffc745fc00000000e903000000ff45fc837dfc0a0f8d41000000c745f800000000e903000000ff45f8817df8970000000f8d200000008b45fc8bc88d04c08d0441c1e0032bc18b4df8c684088060640000e9d0ffffffe9b2ffffff66c705d4db670009005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00511c50, bytes.fromhex("558bec83ec0c5356570fbf05005d64008a80808b630025ff0000008945f80fbf05005d64008a8010e5660025ff0000008945fc0fbf05005d640005b05d64008945f40fbf05d4db670085c00f8e1900000066ff0dd4db67000fbf05d4db6700506a00e87908000083c4088b45f83945fc0f8505000000e96f0000008b45f48b00403b45fc0f84160000008b45f48338090f850f000000837dfc000f8505000000e9450000008b45f4ff008b45f483380a0f85090000008b45f4c700000000000fbf05005d64008d04808b4df48b098a8441405e640025ff00000005e8030000506a01e8f907000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00511d40, bytes.fromhex("558bec83ec105356570fbf05005d64008a80808b630025ff0000008945f80fbf05005d64008a8010e5660025ff0000008945fc0fbf05005d640005b05d64008945f40fbf05d4db670083f8090f8d1900000066ff05d4db67000fbf05d4db6700506a00e88807000083c4088b45f83945fc0f8505000000e95e0000008b45f48b4df839080f8505000000e94b0000008b45f48b008945f08b45f4ff08837df0000f85090000008b45f4c700090000000fbf05005d64008d04808b4df48b098a8441405e640025ff00000005e8030000506a01e81907000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00511e20, bytes.fromhex("558bec83ec04535657e8428effffe82d59f7ffe8b8140100e80352010068ff00000068e0ac6d0068a7230000a148736f0050ff15a0087200c745fce0ac6d0068e020510068c01e51006a00680001000068400100008b45fc50e8b23cefff83c418830d8c5071002068cc01000068800200006a006a006a00e85348efff83c4146a00e8c948efff83c404a12c936e00506a00e8c95efeff83c4085f5e5bc9c3"))
+
+    def test_wave231_race_small_state_helpers_bytes(self):
+        self.assert_bytes_at_va(0x005185a0, bytes.fromhex("558bec535657833da8d16600000f840c0000006a016a00e8349ef6ff83c408c7050811650000000000c705a8d16600000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00518af0, bytes.fromhex("558bec5356576a00e8d3fbfdff83c4046a00e819e3eeff83c404e821fdfdffe88ce50000e877a80000e832b00100e87dfaffffe888f400005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00518b30, bytes.fromhex("558bec5356576800d0000068008d630068d8c07100e8f6a7eeff83c40c68b0360000b8008d630005b03600005068e8c07100e8d9a7eeff83c40c6878f5000068801b650068f8c07100e8c2a7eeff83c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00518c50, bytes.fromhex("558bec53565768ae000000a1f03c710005a8610000506860c17100e8d0a6eeff83c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00519640, bytes.fromhex("558bec5356576810d466006a206a406a376a066a00e866fbeeff83c4185f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00519760, bytes.fromhex("558bec535657833deeb25700000f8407000000c60580507100ffe8a16cf6ff33c0a037dc660083f8050f85140000000fbe052bdb670085c00f8505000000e905000000e8f8ddf6ff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0051bbc0, bytes.fromhex("558bec5356576a55e86301efff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0051bd00, bytes.fromhex("558bec83ec08535657c745fc00000000c745fc00000000e903000000ff45fc837dfc030f8d430000008b45088d04400345fc8945f88b45f88bc8c1e00903c103c18d04408b0da88b63008a84081405000025ff00000083f8080f8d080000008b45fce90c000000e9b0ffffff33c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0051dfa0, bytes.fromhex("558bec83ec04535657c745fc00000000a1d08e6e00a304c76d00c6052adb6700006800a00000a144736f005068c8c27100e86a53eeff83c40ce8e27a00005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0051f7a0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc270f8d0f0000008b45fcc680e05d640000e9e4ffffffc705b0df5400000000005f5e5bc9c3"))
+
+    def test_wave232_race_utility_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00520420, bytes.fromhex("558bec535657833d10767100000f840f000000e8b838f8ffe8e338f8ffe85eaceeff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00520450, bytes.fromhex("558bec83ec045356576a208b450850e8cc97010083c408408945fc837dfc010f85060000008b45088945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00520e30, bytes.fromhex("558bec535657c7050ce56600000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00521710, bytes.fromhex("558bec535657833d10767100000f8405000000e8286ffcff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00522c70, bytes.fromhex("558bec5356578b450866c7800c0300000000b801000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00523130, bytes.fromhex("558bec5356576a01a12c936e0050ff15980872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00524a80, bytes.fromhex("558bec5356576a00e86302000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00524f90, bytes.fromhex("558bec5356576a01e863ffffff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005250c0, bytes.fromhex("558bec5356576a01e80336fdff83c4048b450850e81700000083c404e84f37fdff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00525ac0, bytes.fromhex("558bec535657c70594c969000a000000e84bcd00005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00527040, bytes.fromhex("558bec53565733c0a037dc660085c00f843a000000e8961bfdffe8e1e4fcffe82c0efeff833deeb25700000f841e0000000fbf05025d640083f8050f840e000000a1e6b2570050e814cb000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005270a0, bytes.fromhex("558bec53565733c0a037dc660085c00f842c000000e8661bfdffe8f1e4fcff833deeb25700000f84150000000fbf05025d640083f8050f8405000000e86fca00005f5e5bc9c3"))
+
+    def test_wave233_race_forwarding_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00528030, bytes.fromhex("558bec535657c705a8d36600000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0052c4f0, bytes.fromhex("558bec5356570fbe05b6d366008d044533000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00530520, bytes.fromhex("558bec535657833d10767100010f8523000000e8183600000fbf05d6d9670085c00f840a000000e864b7ffffe905000000e80a92feff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00530560, bytes.fromhex("558bec535657b92c0100008b450899f7f90596000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00530970, bytes.fromhex("558bec83ec0453565768ff00000068e0ac6d0068213b0000a148736f0050ff15a0087200c745fce0ac6d006a006a018b45fc50e8b873fdff83c40ce83037fdffe8db81feff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00531840, bytes.fromhex("558bec83ec185356578a450c8845e88d45e9508b450c8bc8c1e00903c103c18d04400305a88b630050e8b2feffff83c4086a178d45e8506a008b4508506a006a1ee8ba53fdff83c4185f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00531b00, bytes.fromhex("558bec5356578b4514508b4510508b450c508b45085068fe000000e82000000083c4148b4514508b4510508b450c508b450850e898bbf1ff83c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00531b40, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b4508506a00e80f00000083c4185f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005328d0, bytes.fromhex("558bec5356578b4508a3a8df5400e82d000000c705d0df540030295300a1d0df54005068102700006a006a00ff1580087200a328e154005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00532910, bytes.fromhex("558bec535657a128e15400506a00ff15840872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00532930, bytes.fromhex("558bec535657e8d5ffffffa1e6b25700a3a49f5800c7051076710001000000e81c6dfeff5f5e5bc9c21000"))
+        self.assert_bytes_at_va(0x00533b50, bytes.fromhex("558bec83ec08535657833deeb25700000f8427000000c745f806000000c745fc000000006a088d45f8506a0068fe0000006a006a1de8b630fdff83c4185f5e5bc9c3"))
+
+    def test_wave234_media_utility_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00533ba0, bytes.fromhex("558bec83ec08535657833deeb25700000f8426000000c745f80a0000008b45088945fc6a088d45f8506a0068fb0000006a006a1de86730fdff83c4185f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00533c40, bytes.fromhex("558bec83ec08535657833deeb25700000f8427000000c745f809000000c745fc000000006a088d45f8506a0068fe0000006a006a1de8c62ffdff83c4185f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00533fb0, bytes.fromhex("558bec5356576a006a006865040000a1ec24540050e80613000083c410833d7cb95400000f840c000000a17cb9540050ff15d40572005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00533ff0, bytes.fromhex("558bec535657c7052ccc5400a06153006a00a12ccc540050a1ec245400506a66a1f888540050ff157808720033c0a030cc5400e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00534c60, bytes.fromhex("558bec83ec045356578b450c50e88e4f000083c4048945fc837dfc000f850a000000b808000000e9150000008b45fc8b4d088901ff05fcc7710033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00534e40, bytes.fromhex("558bec5356578b45088b0050e8434d000083c4048b4508c70000000000ff0dfcc771005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00535380, bytes.fromhex("558bec535657837d0c000f840a000000837d10000f8505000000e93b000000833da4cc5400000f842e0000006a006aff68904000006a01a1a4cc540050a1e4c87100508b4510508b450c50e880460000c705f8c77100010000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005353e0, bytes.fromhex("558bec83ec64535657a158cb54005068d0ca71008d459c50e8c747000083c40c8d459c50e88746fdff83c404c60500c87100015f5e5bc9c21000"))
+        self.assert_bytes_at_va(0x00535420, bytes.fromhex("558bec535657833d04c87100000f8400000000c70504c8710000000000833d08c87100000f8420000000a108c87100506a00ff158408720085c00f840a000000c70508c87100000000005f5e5bc9c3"))
+
+    def test_wave235_stream_scan_helpers_bytes(self):
+        self.assert_bytes_at_va(0x005354c0, bytes.fromhex("558bec5356578b4510508b450c508b450850e83900000083c40c33c0a000c8710085c00f841a000000a1a4cc540050a1e498540050a1dcc8710050e870ffffff83c40c5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00535bb0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc040f8d310000008b45fc8bc8c1e0032bc18d04800fbe0445b0cc540085c00f840a000000e9d1ffffffe905000000e905000000e9c2ffffff8b45fc"))
+        self.assert_bytes_at_va(0x00535ee0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc030f8d270000008b45fc8bc8c1e0032bc18d04808b4d08390c45c4cc54000f8505000000e905000000e9ccffffff8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00535f40, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc040f8d330000008b45fc8bc8c1e0032bc18d04808d0445b0cc5400508b450850e8f23c000083c40885c00f8505000000e905000000e9c0ffffff8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00537770, bytes.fromhex("558bec83ec045356578b450850e85ee7ffff83c4048945fc5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00537870, bytes.fromhex("558bec535657c705b898540001000000e9000000005f5e5bc9c21000"))
+
+    def test_wave236_directplay_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x00537f10, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f8413000000a1a4ea710050a1a4ea71008b00ff50108945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005380d0, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84170000008b450850a1a4ea710050a1a4ea71008b00ff50248945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538120, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84230000008b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50308945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538210, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84230000008b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50508945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538320, bytes.fromhex("558bec83ec30535657c745d0280000006a018d45d050a1a4ea710050a1a4ea71008b00ff50388945fc8b45d8e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538360, bytes.fromhex("558bec535657833da4ea7100000f840a000000b801000000e90200000033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538440, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84270000008b4518508b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50648945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x005385d0, bytes.fromhex("558bec83ec04535657c745fc05400080833da4ea7100000f84230000008b4514508b4510508b450c508b450850a1a4ea710050a1a4ea71008b00ff50748945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538940, bytes.fromhex("558bec83ec04535657a1dc87540050e87cf7ffff83c4048945fce8a1000000837dfc000f8d0700000033c0e90a000000b801000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538980, bytes.fromhex("558bec83ec04535657e872000000837d08010f85170000006a006a3c6a11a1c0b2570050ff1580087200e9150000006a0068e80300006a11a1c0b2570050ff158008720068d8ea7100e84211fdff83c4045f5e5bc9c3"))
+
+    def test_wave237_network_small_helpers_bytes(self):
+        self.assert_bytes_at_va(0x005389e0, bytes.fromhex("558bec535657e875040000e9f6ffffff5f5e5bc9c20400cccccccccccccccccc"))
+        self.assert_bytes_at_va(0x00538a00, bytes.fromhex("558bec5356576a11a1c0b2570050ff158408720068e8ea7100e8f210fdff83c404833da8ea7100000f841b0000006a00a1a8ea710050ff15c405720068f4ea7100e8ca10fdff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00538a50, bytes.fromhex("558bec83ec08535657c745f8908a53006a008b45f850a1c0b2570050688c000000a1fce66b0050ff15780872008945fc8b45fce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00539830, bytes.fromhex("558bec535657a0eab25700e9000000005f5e5bc9c3"))
+
+    def test_wave238_import_thunks_bytes(self):
+        self.assert_bytes_at_va(0x00539888, bytes.fromhex("ff25cc087200"))
+        self.assert_bytes_at_va(0x0053988e, bytes.fromhex("ff25c8087200"))
+        self.assert_bytes_at_va(0x00539894, bytes.fromhex("ff25c4087200"))
+        self.assert_bytes_at_va(0x005398e8, bytes.fromhex("ff258c087200"))
+        self.assert_bytes_at_va(0x00539a14, bytes.fromhex("ff2554087200"))
+        self.assert_bytes_at_va(0x00539a1a, bytes.fromhex("ff2550087200"))
+        self.assert_bytes_at_va(0x00539a20, bytes.fromhex("ff254c087200"))
+        self.assert_bytes_at_va(0x00539a26, bytes.fromhex("ff2548087200"))
+        self.assert_bytes_at_va(0x00539a2c, bytes.fromhex("ff2544087200"))
+        self.assert_bytes_at_va(0x00539a32, bytes.fromhex("ff2540087200"))
+        self.assert_bytes_at_va(0x00539a38, bytes.fromhex("ff253c087200"))
+        self.assert_bytes_at_va(0x00539a3e, bytes.fromhex("ff2538087200"))
+        self.assert_bytes_at_va(0x00539a44, bytes.fromhex("ff2534087200"))
+        self.assert_bytes_at_va(0x00539a4a, bytes.fromhex("ff2530087200"))
+        self.assert_bytes_at_va(0x00539a50, bytes.fromhex("ff252c087200"))
+        self.assert_bytes_at_va(0x00539a5c, bytes.fromhex("ff2524087200"))
+        self.assert_bytes_at_va(0x00539a62, bytes.fromhex("ff2520087200"))
+        self.assert_bytes_at_va(0x00539a80, bytes.fromhex("ff2500097200"))
+        self.assert_bytes_at_va(0x00539a86, bytes.fromhex("ff2504097200"))
+        self.assert_bytes_at_va(0x00539a8c, bytes.fromhex("ff2508097200"))
+        self.assert_bytes_at_va(0x00539a92, bytes.fromhex("ff250c097200"))
+        self.assert_bytes_at_va(0x00539a98, bytes.fromhex("ff2510097200"))
+        self.assert_bytes_at_va(0x00539b3a, bytes.fromhex("ff251c097200"))
+        self.assert_bytes_at_va(0x00539b40, bytes.fromhex("ff2518097200"))
+        self.assert_bytes_at_va(0x00539b46, bytes.fromhex("ff2524097200"))
+        self.assert_bytes_at_va(0x00539b4c, bytes.fromhex("ff2528097200"))
+        self.assert_bytes_at_va(0x00539b52, bytes.fromhex("ff253c097200"))
+        self.assert_bytes_at_va(0x00539b58, bytes.fromhex("ff252c097200"))
+        self.assert_bytes_at_va(0x00539b5e, bytes.fromhex("ff2530097200"))
+        self.assert_bytes_at_va(0x00539b64, bytes.fromhex("ff2534097200"))
+        self.assert_bytes_at_va(0x00539b6a, bytes.fromhex("ff2538097200"))
+        self.assert_bytes_at_va(0x00539b70, bytes.fromhex("ff2570077200"))
+        self.assert_bytes_at_va(0x00539b76, bytes.fromhex("ff2578077200"))
+        self.assert_bytes_at_va(0x00539b7c, bytes.fromhex("ff2574077200"))
+        self.assert_bytes_at_va(0x00539b82, bytes.fromhex("ff2528067200"))
+        self.assert_bytes_at_va(0x00539b88, bytes.fromhex("ff2550077200"))
+        self.assert_bytes_at_va(0x00539b8e, bytes.fromhex("ff2554077200"))
+        self.assert_bytes_at_va(0x00539b94, bytes.fromhex("ff253c077200"))
+        self.assert_bytes_at_va(0x00539b9a, bytes.fromhex("ff2540077200"))
+        self.assert_bytes_at_va(0x00539ba0, bytes.fromhex("ff2560077200"))
+        self.assert_bytes_at_va(0x00539ba6, bytes.fromhex("ff2564077200"))
+        self.assert_bytes_at_va(0x00539bac, bytes.fromhex("ff2568077200"))
+        self.assert_bytes_at_va(0x00539bb2, bytes.fromhex("ff2558077200"))
+        self.assert_bytes_at_va(0x00539bb8, bytes.fromhex("ff2544077200"))
+        self.assert_bytes_at_va(0x00539bbe, bytes.fromhex("ff255c077200"))
+        self.assert_bytes_at_va(0x00539bc4, bytes.fromhex("ff25d0067200"))
+        self.assert_bytes_at_va(0x00539bca, bytes.fromhex("ff254c077200"))
+        self.assert_bytes_at_va(0x00539bd0, bytes.fromhex("ff2538077200"))
+        self.assert_bytes_at_va(0x00539bd6, bytes.fromhex("ff2534077200"))
+        self.assert_bytes_at_va(0x00539bdc, bytes.fromhex("ff2530077200"))
+        self.assert_bytes_at_va(0x00539be2, bytes.fromhex("ff252c077200"))
+        self.assert_bytes_at_va(0x00539be8, bytes.fromhex("ff252c067200"))
+        self.assert_bytes_at_va(0x00539bee, bytes.fromhex("ff2528077200"))
+        self.assert_bytes_at_va(0x00539bf4, bytes.fromhex("ff2520077200"))
+        self.assert_bytes_at_va(0x00539bfa, bytes.fromhex("ff251c077200"))
+
+    def test_wave239_import_thunks_bytes(self):
+        self.assert_bytes_at_va(0x00539c00, bytes.fromhex("ff250c077200"))
+        self.assert_bytes_at_va(0x00539c06, bytes.fromhex("ff2508077200"))
+        self.assert_bytes_at_va(0x00539c0c, bytes.fromhex("ff2504077200"))
+        self.assert_bytes_at_va(0x00539c12, bytes.fromhex("ff2500077200"))
+        self.assert_bytes_at_va(0x00539c18, bytes.fromhex("ff25fc067200"))
+        self.assert_bytes_at_va(0x00539c1e, bytes.fromhex("ff25f8067200"))
+        self.assert_bytes_at_va(0x00539c24, bytes.fromhex("ff25f4067200"))
+        self.assert_bytes_at_va(0x00539c2a, bytes.fromhex("ff25f0067200"))
+        self.assert_bytes_at_va(0x00539c30, bytes.fromhex("ff25ec067200"))
+        self.assert_bytes_at_va(0x00539c36, bytes.fromhex("ff25e8067200"))
+        self.assert_bytes_at_va(0x00539c3c, bytes.fromhex("ff25e4067200"))
+        self.assert_bytes_at_va(0x00539c42, bytes.fromhex("ff25e0067200"))
+        self.assert_bytes_at_va(0x00539c48, bytes.fromhex("ff25dc067200"))
+        self.assert_bytes_at_va(0x00539c4e, bytes.fromhex("ff25d8067200"))
+        self.assert_bytes_at_va(0x00539c54, bytes.fromhex("ff25d4067200"))
+        self.assert_bytes_at_va(0x00539c5a, bytes.fromhex("ff2530067200"))
+        self.assert_bytes_at_va(0x00539c60, bytes.fromhex("ff25cc067200"))
+        self.assert_bytes_at_va(0x00539c66, bytes.fromhex("ff25c8067200"))
+        self.assert_bytes_at_va(0x00539c6c, bytes.fromhex("ff25c4067200"))
+        self.assert_bytes_at_va(0x00539c72, bytes.fromhex("ff25c0067200"))
+        self.assert_bytes_at_va(0x00539c78, bytes.fromhex("ff25bc067200"))
+        self.assert_bytes_at_va(0x00539c7e, bytes.fromhex("ff25b8067200"))
+        self.assert_bytes_at_va(0x00539c90, bytes.fromhex("ff25ac067200"))
+        self.assert_bytes_at_va(0x00539cc6, bytes.fromhex("ff25a8067200"))
+        self.assert_bytes_at_va(0x00539ccc, bytes.fromhex("ff25a4067200"))
+        self.assert_bytes_at_va(0x00539cd2, bytes.fromhex("ff2588067200"))
+        self.assert_bytes_at_va(0x00539cd8, bytes.fromhex("ff2584067200"))
+        self.assert_bytes_at_va(0x00539cde, bytes.fromhex("ff2580067200"))
+        self.assert_bytes_at_va(0x00539ce4, bytes.fromhex("ff257c067200"))
+        self.assert_bytes_at_va(0x00539cea, bytes.fromhex("ff2578067200"))
+        self.assert_bytes_at_va(0x00539cf0, bytes.fromhex("ff2574067200"))
+        self.assert_bytes_at_va(0x00539cf6, bytes.fromhex("ff2570067200"))
+        self.assert_bytes_at_va(0x00539cfc, bytes.fromhex("ff256c067200"))
+        self.assert_bytes_at_va(0x00539d02, bytes.fromhex("ff2568067200"))
+        self.assert_bytes_at_va(0x00539e6e, bytes.fromhex("ff2564067200"))
+        self.assert_bytes_at_va(0x00539e74, bytes.fromhex("ff2560067200"))
+        self.assert_bytes_at_va(0x00539e92, bytes.fromhex("ff254c067200"))
+        self.assert_bytes_at_va(0x00539f70, bytes.fromhex("ff2538067200"))
+        self.assert_bytes_at_va(0x0053a048, bytes.fromhex("ff2514057200"))
+        self.assert_bytes_at_va(0x0053a04e, bytes.fromhex("ff2510057200"))
+        self.assert_bytes_at_va(0x0053daf0, bytes.fromhex("ff25b0057200"))
+        self.assert_bytes_at_va(0x0053daf6, bytes.fromhex("ff25b4057200"))
+        self.assert_bytes_at_va(0x0053dafc, bytes.fromhex("ff25b8057200"))
+        self.assert_bytes_at_va(0x0053db02, bytes.fromhex("ff25bc057200"))
+        self.assert_bytes_at_va(0x0053db08, bytes.fromhex("ff25c0057200"))
+        self.assert_bytes_at_va(0x0053db0e, bytes.fromhex("ff2518077200"))
+        self.assert_bytes_at_va(0x0053db14, bytes.fromhex("ff2514077200"))
+        self.assert_bytes_at_va(0x0053db1a, bytes.fromhex("ff2510077200"))
+        self.assert_bytes_at_va(0x0053db20, bytes.fromhex("ff25a0067200"))
+        self.assert_bytes_at_va(0x0053db26, bytes.fromhex("ff259c067200"))
+        self.assert_bytes_at_va(0x0053db2c, bytes.fromhex("ff2598067200"))
+        self.assert_bytes_at_va(0x0053db32, bytes.fromhex("ff2594067200"))
+        self.assert_bytes_at_va(0x0053db38, bytes.fromhex("ff2590067200"))
+        self.assert_bytes_at_va(0x0053db3e, bytes.fromhex("ff258c067200"))
+        self.assert_bytes_at_va(0x0053db44, bytes.fromhex("ff2524077200"))
+
+    def test_wave240_runtime_small_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00539e9e, bytes.fromhex("68000003006800000100e8c300000083c408c3"))
+        self.assert_bytes_at_va(0x00539eb1, bytes.fromhex("c3"))
+        self.assert_bytes_at_va(0x0053a4e0, bytes.fromhex("890d88ed7100c3"))
+        self.assert_bytes_at_va(0x0053a690, bytes.fromhex("e95b340000"))
+        self.assert_bytes_at_va(0x0053b700, bytes.fromhex("ff51680bc07e052580000000c3"))
+        self.assert_bytes_at_va(0x0053d280, bytes.fromhex("516a01e8dec9ffff83c408c3"))
+        self.assert_bytes_at_va(0x0053d290, bytes.fromhex("51e8fec8ffff83c404c3"))
+        self.assert_bytes_at_va(0x0053d320, bytes.fromhex("516a01e83ec9ffff83c408c3"))
+        self.assert_bytes_at_va(0x0053d330, bytes.fromhex("51e85ec8ffff83c404c3"))
+        self.assert_bytes_at_va(0x0053d600, bytes.fromhex("ff51500bc07c0783f8011bc0f7d8c3"))
+
+    def test_wave241_runtime_crc_bytes(self):
+        self.assert_bytes_at_va(0x0053dac0, bytes.fromhex("568bf1c1ee0833c08ac233c125ff0000008b048550f6710033c65ec3"))
+
+    def test_wave242_runtime_forward_bytes(self):
+        self.assert_bytes_at_va(0x0053da50, bytes.fromhex("83ec048b4424085052e8c0c1ffff83c40cc20400"))
+
+    def test_wave243_empty_jump_bytes(self):
+        self.assert_bytes_at_va(0x0040f750, bytes.fromhex("558bec83ec04535657e9"))
+
+    def test_wave244_empty_jump_bytes(self):
+        self.assert_bytes_at_va(0x00428040, bytes.fromhex("558bec83ec04535657e9"))
+
+    def test_wave245_empty_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00448530, bytes.fromhex("558bec535657e941000000"))
+        self.assert_bytes_at_va(0x0049d630, bytes.fromhex("558bec5356575f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004d5ef0, bytes.fromhex("558bec535657e929000000"))
+
+    def test_wave246_empty_jump_entries_bytes(self):
+        self.assert_bytes_at_va(0x004d6340, bytes.fromhex("558bec83ec0c535657e90c010000"))
+        self.assert_bytes_at_va(0x00537b30, bytes.fromhex("558bec535657e92f000000"))
+        self.assert_bytes_at_va(0x00537b70, bytes.fromhex("558bec83ec0c535657e95e010000"))
+
+    def test_wave247_tiny_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x00447e90, bytes.fromhex("558bec83ec1853565733c0e97a010000e82b0a0000"))
+        self.assert_bytes_at_va(0x004d71b0, bytes.fromhex("558bec5356576a1ee8734bf3ff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004e0f80, bytes.fromhex("558bec5356576a00e8935ef2ff83c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004e5ae0, bytes.fromhex("558bec5356570fbf0560795b00e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004eafb0, bytes.fromhex("558bec5356576a50e8730df2ff83c4045f5e5bc9c3"))
+
+    def test_wave249_tiny_wrappers_bytes(self):
+        self.assert_bytes_at_va(0x004f4b10, bytes.fromhex("558bec5356578b450850e8c106000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004f8c90, bytes.fromhex("558bec535657c70508767100010000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004f8cb0, bytes.fromhex("558bec535657c70508767100010000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00537ac0, bytes.fromhex("558bec83ec0453565733c0e94f000000833de6b257"))
+
+    def test_wave250_ui_small_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00401350, bytes.fromhex("558bec83ec04535657833d14c76d00000f8440000000c70514c76d0000000000b810c76d0083c008506a08e8d0ad0a0083c4088945fc837dfc000f850a000000b801000000e90200000033c0e90c000000e90700000033c0e900000000"))
+        self.assert_bytes_at_va(0x004015f0, bytes.fromhex("558bec535657833d00e05300000f8e0f000000b801000000e90f000000e90a000000b801000000e900000000"))
+        self.assert_bytes_at_va(0x00402cb0, bytes.fromhex("558bec81ec800000005356578d450c508b4508508d458050ff158c087200683020000068305071008d458050a12c936e0050e879aa040083c41033c0e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004032e0, bytes.fromhex("558bec81ec0401000053565768f0ad6d008d85fcfeffff50e89168130083c4088b4508508d85fcfeffff50e89c68130083c4088b4510508b450c508d85fcfeffff50e81900000083c40ce9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004037b0, bytes.fromhex("558bec5356576a0a6860bc6d008b450850e8e063130083c40c8b4514508b4510508b450c506860bc6d00e8c101000083c410e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004037f0, bytes.fromhex("558bec5356576a0a6860bc6d008b450850e8b863130083c40c8b4514508b4510508b450c506860bc6d00e88101000083c410e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00403950, bytes.fromhex("558bec83ec04535657c645fc00c645fd008b45088a008845fcff45080fbe45fc85c00f84210000008b4514508b4510508b450c508d45fc50e81300000083c4108345100ae9c8ffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004057e0, bytes.fromhex("558bec83ec08535657a1f4d46d008945fcc745f800000000e903000000ff45f8817df8807b04000f8d100000008a45088b4dfc8801ff45fce9e0ffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00405af0, bytes.fromhex("558bec83ec045356570fbe05f08e6e008945fcc605f08e6e000b8b450850e8bd8f040083c4048a45fca2f08e6e005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004066b0, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b450850e861ffffff83c4148b451c8b0d8850710049c1e106898138576e005f5e5bc9c3"))
+
+    def test_wave251_ui_control_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00406da0, bytes.fromhex("558bec5356578b450c508b45088d04808d04808d044500d56d0050e8ce2d130083c4086a008b450850e862faffff83c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00406de0, bytes.fromhex("558bec5356578a4518a2f8d46d008b451450a144e76b0003451050a1ec8e6e0003450c508b450850e893cbffff83c410e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004072a0, bytes.fromhex("558bec535657833d78507100000f8430000000813d905071000f2700000f84200000006a00a19050710050e860f5ffff83c408ff15f4e66b00c705905071000f270000c70578507100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004073e0, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b450850e831f2ffff83c414a18850710048c1e006c78020576e00090000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407420, bytes.fromhex("558bec5356578b4518508b4514508b4510508b450c508b450850e8f1f1ffff83c414a18850710048c1e006c78020576e000a000000830d8c507100105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407470, bytes.fromhex("558bec535657a144e76b00030530936e0050a1ec8e6e0003054c736f0050a144e76b0050a1ec8e6e0050e8d161040083c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407560, bytes.fromhex("558bec535657f64509400f842c0000008b450825ffbfffff3b450c0f850f000000b801000000e93d000000e90700000033c0e931000000e92c0000008b450850ff15880872000fbfc03b450c0f850f000000b801000000e90c000000e907"))
+        self.assert_bytes_at_va(0x004075d0, bytes.fromhex("558bec53565766ff051cdb6a000fbf051cdb6a0083f8320f850900000066c7051cdb6a0000000fbf051cdb6a00e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407700, bytes.fromhex("558bec5356576a008b450c506a03a12c936e0050ff15800872008b45088b4d1089048de08e6e005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407730, bytes.fromhex("558bec5356576a03a12c936e0050ff15840872000fbe05f08e6e0083f8020f8505000000e8e73000000fbe05f08e6e0083f80a0f8510000000e812020000ff15e48e6e00e90b000000e8a2010000ff15e08e6e005f5e5bc9c3"))
+
+    def test_wave252_ui_timer_helpers_bytes(self):
+        self.assert_bytes_at_va(0x004077d0, bytes.fromhex("558bec5356578b45088b4d1089048d383d7100b8e803000099f77d0c8b4d1089048d685071008b451050e84100000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407810, bytes.fromhex("558bec5356578b4508a33c3d71008b450ca36c5071006a01e81300000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407840, bytes.fromhex("558bec5356576a008b45088b048568507100506a01a12c936e0050ff158008720085c00f840f000000c7056050710001000000e9180000008b4508c704856850710000000000c70560507100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004078a0, bytes.fromhex("558bec535657c70560507100800000006a01a12c936e0050ff15840872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004078d0, bytes.fromhex("558bec535657833d6c507100000f840f0000006a01e856ffffff83c404e926000000833d68507100000f840f0000006a00e83affffff83c404e90a000000c70560507100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407920, bytes.fromhex("558bec535657c70568507100000000006a01a12c936e0050ff1584087200833dccb17100000f840a0000006a01e8be630e0083c404833d6c507100000f840f0000006a01e8d7feffff83c404e90a000000c70560507100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407980, bytes.fromhex("558bec535657c7056c507100000000006a01a12c936e0050ff1584087200833d68507100000f840f0000006a00e88efeffff83c404e90a000000c70560507100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00407c70, bytes.fromhex("558bec83ec04535657c745fcf40100006a076a048b45fc508b45088bc88d04c08d04818d04808d048003c18b0485ecf469005068d8527100e833e5090083c4145f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004081c0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc0e0f8d270000008b45fc833c85a0866e00000f84110000008b45fc8b0485a0866e0050ff15f8057200e9ccffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00408280, bytes.fromhex("558bec5356578b45085068cc01000068800200006a006a00e81300000083c4145f5e5bc9c3"))
+
+    def test_wave253_ui_misc_helpers_bytes(self):
+        self.assert_bytes_at_va(0x00408b00, bytes.fromhex("558bec5356578b4508a308fb6d008b450ca314576e008b4510a318576e008a451450a0f8d46d0050e81300000083c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040a750, bytes.fromhex("558bec5356576a006a036848507100a12c936e0050ff15900872005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040ada0, bytes.fromhex("558bec5356576a018b45142b450c508b45102b4508508b450c508b450850e8edd4ffff83c4148b450866a3e8a66b008b451066a3eca66b008b450c66a3eaa66b008b451466a3eea66b005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040adf0, bytes.fromhex("558bec5356570fbf05e8a66b0085c00f8c3c0000006a020fbf05eea66b000fbf0deaa66b002bc1500fbf05eca66b000fbf0de8a66b002bc1500fbf05eaa66b00500fbf05e8a66b0050e872d4ffff83c4145f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040b2f0, bytes.fromhex("558bec83ec04535657c745fc010000006a01e8290a000083c4045f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040bd00, bytes.fromhex("558bec535657a17850710050e82fdfffff83c404c70578507100000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040d630, bytes.fromhex("558bec53565733c0a0fc53710085c00f84490000006a14688b0000006a0068f4010000e8f801090083c410837d08000f84170000006a000fbf05e0c76d0050e83ca5ffff83c408e9120000006a040fbf05e0c76d0050e825a5ffff83c4085f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040d760, bytes.fromhex("558bec5356570fbf05e0c76d008bc88d04c08d04818d04808d048003c18a048532eb69005068000400006800af6d006838597100e8c75cffff83c4105f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040d7b0, bytes.fromhex("558bec83ec0453565766c705e0c76d000000e899ffffffc745fc00000000e903000000ff45fc837dfc0e0f8d200000008b45fc8bc88d04c08d04818d04808d048003c1c604858af9690000e9d3ffffff5f5e5bc9c3"))
+        self.assert_bytes_at_va(0x0040ee70, bytes.fromhex("558bec83ec04535657c605f8d46d000bc745fc00000000e903000000ff45fc837dfc2a0f8d130000006a008b45fc50e81c00000083c408e9e0ffffffc605f8d46d000a5f5e5bc9c3"))
 
 if __name__ == "__main__":
     unittest.main()

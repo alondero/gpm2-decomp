@@ -81,6 +81,10 @@ def native_tests(text):
     return {name: body for name, body in tests.items() if name in invoked}
 
 
+def implementation_definition_pattern(symbol):
+    return rf"[\w\s\*]+{re.escape(symbol)}\([^{{;]*\)\s*\{{"
+
+
 def read_evidence(root, inventory, pins, native):
     records = json.loads((ASSETS / "evidence.json").read_text(encoding="utf-8"))
     for va, record in records.items():
@@ -90,7 +94,7 @@ def read_evidence(root, inventory, pins, native):
         if "source" in record:
             filename, symbol, test_name = record["source"]
             implementation = (root / "src/game" / filename).read_text(encoding="utf-8")
-            definition = rf"\w+ +{re.escape(symbol)}\([^{{;]*\)\s*\{{"
+            definition = implementation_definition_pattern(symbol)
             call = rf"\b{re.escape(symbol)}\("
             if not re.search(definition, implementation, re.M) or not re.search(call, native.get(test_name, "")):
                 raise ValueError(f"Missing C implementation or native test call for {symbol} (VA 0x{va})")

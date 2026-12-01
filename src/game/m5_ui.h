@@ -157,11 +157,10 @@ int32_t gpm2_ui_record_hide_window(int32_t index,
                                    int32_t record_count,
                                    uint32_t *show_window_handle);
 
-/* FUN_004f5610 controlled record-window show. Returns 1 when
-   ShowWindow(handle,5) would be invoked, 0 when oracle gates suppress it and
-   -1 for invalid controlled input. Record dword +0 value 1 additionally
-   requires mode byte 0x006e8ef0 to be 11 and dword 0x00695f00 to equal the
-   FUN_00481250 virtual address 0x00481250. */
+/* FUN_004f5610 controlled record-window show. Returns 1 when ShowWindow
+   would be invoked with command 5, 0 when oracle gates suppress it and -1
+   for invalid controlled input. Record key 1 additionally requires mode
+   0x0b and screen callback value 0x00481250. */
 int32_t gpm2_ui_record_show_window(int32_t index,
                                    const uint8_t *records,
                                    int32_t record_count,
@@ -903,8 +902,8 @@ typedef struct{int32_t line_calls;int32_t line_args[8][5];int32_t line_results[8
 int32_t gpm2_ui_horizontal_line_strip(int32_t x,int32_t y,int32_t x2,int32_t y_end,int32_t color,const gpm2_ui_line_strip_in_t *in,gpm2_ui_line_strip_out_t *out);
 
 typedef struct{const gpm2_ui_line_draw_in_t *line_draw;}gpm2_ui_border_draw_in_t;
-typedef struct{int32_t line_calls;int32_t line_args[4][5];int32_t line_results[4];}gpm2_ui_border_draw_out_t;
-int32_t gpm2_ui_border_draw(int32_t x0,int32_t y0,int32_t x1,int32_t y1,int32_t color_a,int32_t color_b,int32_t flags,const gpm2_ui_border_draw_in_t *in,gpm2_ui_border_draw_out_t *out);
+typedef struct{int32_t line_calls;int32_t line_args[4][5];int32_t line_results[4];int32_t inverted_colors;}gpm2_ui_border_draw_out_t;
+int32_t gpm2_ui_border_draw(int32_t left,int32_t top,int32_t right,int32_t bottom,int32_t color_a,int32_t color_b,uint32_t flags,const gpm2_ui_border_draw_in_t *in,gpm2_ui_border_draw_out_t *out);
 
 typedef struct{uint8_t *screen_6b75f0;uint32_t screen_size;uint8_t *dest_6dd4f4;uint32_t dest_size;const uint8_t *remap_6bd6e0;uint32_t remap_size;}gpm2_ui_fill_blit_in_t;
 typedef struct{int32_t rows;int32_t columns;int32_t bytes_written;int32_t first_offset;int32_t last_offset;}gpm2_ui_fill_blit_out_t;

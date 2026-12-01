@@ -34,7 +34,7 @@ Also check `git status --short --branch` before editing. If the session starts i
 
 ## Current verified state
 
-Current recovery-atlas count: **625 of 2,460 exported inventory entries** (about 25.4%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The tree is uncommitted by design and the most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
+Current recovery-atlas count: **888 of 2,460 exported inventory entries** (about 36.1%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
 
 The car-component arc is documented through:
 
@@ -266,17 +266,16 @@ Wave 124 reconstructed the 3,066-byte commentary dispatcher `FUN_004b4010` as `g
 
 Waves 125-253 continued the bottom-up oracle recovery through commentary integration, speech playback, network send/session/dialog helpers, race screen/control/table/state helpers, stream scan and media utilities, DirectPlay wrappers, import/runtime thunks, compiler-arranged empty fragments, tiny forwarders, and the first block of small user-interface helpers. Network send `FUN_00506c40` is already reconstructed; do not treat it as a remaining target.
 
-## Handoff checkpoint after wave 253
+## Handoff checkpoint after the parallel-worktree merge
 
-The working tree is intentionally uncommitted and was verification-green at this checkpoint. Waves 249-253 added fifty small helpers:
+The merge combines two parallel recovery lines:
 
-- wave 249: `FUN_004f4b10`, byte-identical `FUN_004f8c90`/`FUN_004f8cb0`, and zero-returning shared-continuation entry `FUN_00537ac0`;
-- wave 250: small user-interface helpers `FUN_00401350` through `FUN_004066b0`, including path joining, formatted message display, signed/unsigned decimal rendering, vertical one-character text rendering, the `0x47b80` fill, scoped mode-eleven calls and table stores;
-- wave 251: control wrappers `FUN_00406da0` through `FUN_00407730`, including offset rendering, pending-update completion, type nine/ten table stores, keyboard comparison, modulo-fifty counter behavior, window message/store behavior and timer-close mode dispatch;
-- wave 252: timer helpers `FUN_004077d0` through `FUN_00408280`, including signed `1000/divisor` lane installation, controlled timer messages, status `0x80`, refresh/close selection, stride-926 table indexing, fourteen-handle close scanning and fixed region forwarding;
-- wave 253: miscellaneous UI helpers `FUN_00408b00` through `FUN_0040ee70`, including rectangle storage/redraw, pending clears, display refresh selection, current-record text help, fourteen-record reset scanning and mode-eleven loop reset behavior.
+- the main line through wave 334, including the deeper command, commentary, packet, communication and network machinery;
+- the worktree line through wave 253, including additional tiny wrappers, import/runtime thunks, compiler-arranged fragments, DirectPlay helpers, stream helpers and user-interface helpers.
 
-The concrete next frontier is the next sorted block of missing functions at or below 100 bytes:
+The recovery atlas evidence union now covers **888 of 2,460 exported inventory entries** (about 36.1%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
+
+The concrete next frontier remains the next sorted block of missing functions at or below 100 bytes:
 
 1. `FUN_0040fa50` (71 bytes)
 2. `FUN_0040fba0` (32 bytes)

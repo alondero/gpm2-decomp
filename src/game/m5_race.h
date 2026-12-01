@@ -431,6 +431,7 @@ typedef struct {
     uint8_t *driver_records;
     int32_t driver_byte_0x12;
     int32_t car_check_result;
+    int32_t car_index;
     uint8_t session_mode;
     uint8_t player_team;
     uint16_t network_flags;
@@ -444,6 +445,30 @@ typedef struct {
     int32_t *substitution_event_count;
     int16_t *replacement_counter_word;
     const uint8_t *cars_flat;
+    const uint8_t *normal_driver_names;
+    const uint8_t *special_driver_names;
+    const char *format_resource_2305;
+    const char *format_resource_2306;
+    const char *format_resource_240c;
+    const uint8_t *team_car_numbers;
+    uint8_t *radio_reason_codes;
+    uint8_t *radio_prefix_sent;
+    int16_t radio_fia_word;
+    const char *format_resource_242d;
+    const char *format_resource_230e;
+    const char *format_resource_2318;
+    uint8_t *radio_log;
+    int16_t *radio_position_word;
+    const char *radio_reason_text;
+    uint32_t radio_fia_display_context;
+    const char *radio_fia_resource_2404;
+    int32_t radio_fia_network_state_57b2ee;
+    int32_t radio_fia_network_state_57b2e6;
+    uint16_t radio_fia_network_flags;
+    uint8_t *radio_fia_packet;
+    uint32_t radio_fia_packet_capacity;
+    char *driver_message_buffer;
+    uint32_t driver_message_buffer_size;
 } gpm2_race_state8c_in_t;
 
 typedef struct {
@@ -475,10 +500,38 @@ typedef struct {
     int32_t substitution_name_table;
     int32_t substitution_name_index;
     int32_t substitution_name_stride;
-    uint32_t substitution_name_driver_offset;
     int32_t substitution_ordering_events;
     int32_t substitution_queue18_events;
     int32_t substitution_tail_events;
+    int32_t message_resource_id;
+    int32_t message_format_events;
+    int32_t message_bytes;
+    int32_t message_name_table;
+    int32_t message_name_index;
+    int32_t message_name_stride;
+    int32_t message_name_offset;
+    int32_t ordering_message_kind;
+    int32_t radio_dispatch_events;
+    int32_t radio_car_number;
+    int32_t radio_prefix_events;
+    int32_t radio_reason_resource_id;
+    int32_t radio_fia_popup_events;
+    int32_t radio_fia_network_send_events;
+    int32_t radio_fia_local_display_events;
+    int32_t radio_fia_packet_length;
+    int32_t radio_message_format_events;
+    int32_t radio_message_bytes;
+    int32_t radio_log_append_events;
+    int32_t radio_redraw_row;
+    int32_t severe_ui_queue_events;
+    int32_t severe_ordering_events;
+    int32_t severe_queue17_events;
+    int32_t replacement_missing_ordering_events;
+    int32_t replacement_missing_queue19_events;
+    int32_t replacement_no_spare_format_events;
+    int32_t replacement_no_spare_ordering_events;
+    int32_t replacement_no_spare_queue10_events;
+    int32_t replacement_no_spare_retirements;
     int32_t unrecovered_tail;
 } gpm2_race_state8c_out_t;
 
@@ -487,6 +540,239 @@ typedef struct {
     int32_t scanned_seats;
 } gpm2_race_replacement_scan_out_t;
 
+typedef struct {
+    int32_t table;
+    int32_t index;
+    int32_t stride;
+    int32_t offset;
+    int32_t driver_record_offset;
+    const uint8_t *name;
+} gpm2_race_driver_name_t;
+
+#define GPM2_RACE_RADIO_LOG_SLOT_SIZE 151
+#define GPM2_RACE_RADIO_LOG_SLOTS 11
+
+#define GPM2_RACE_ORDERING_PARAM_NONE 0
+#define GPM2_RACE_ORDERING_PARAM_NUMBER 1
+#define GPM2_RACE_ORDERING_PARAM_SURNAME 2
+#define GPM2_RACE_ORDERING_PARAM_NUMBER_AND_TEXT 3
+
+typedef struct {
+    int32_t initial_gate_passed;
+    int32_t prefix_candidate;
+    int32_t in_message_switch;
+    int32_t resource_id;
+    int32_t parameter_form;
+    int32_t appends_log;
+} gpm2_race_ordering_message_info_t;
+
+typedef struct {
+    uint8_t session_mode;
+    uint8_t team_flag;
+    int16_t fia_word;
+} gpm2_race_radio_prefix_in_t;
+
+typedef struct {
+    int32_t entered;
+    int32_t format_events;
+    int32_t reason_append_events;
+    int32_t reason_resource_id;
+    int32_t fia_popup_events;
+    int32_t reason_code_writes;
+    int32_t prefix_sent_writes;
+} gpm2_race_radio_prefix_out_t;
+
+typedef struct {
+    int32_t shifted_rows;
+    int32_t appended;
+    int32_t redraw_events;
+    int32_t redraw_row;
+    int32_t redraw_step_invocations;
+    int32_t redraw_network_send_events;
+    int32_t redraw_network_packet_length;
+    int32_t redraw_clear_events;
+    int32_t redraw_mode2_display_events;
+} gpm2_race_radio_log_out_t;
+
+typedef struct {
+    int32_t state_57b2ee;
+    int32_t state_57b2e6;
+    uint16_t network_flags;
+} gpm2_race_fia_network_in_t;
+
+typedef struct {
+    int32_t gate_passed;
+    int32_t send_events;
+    int32_t type_code;
+    int32_t message_code;
+    int32_t packet_length;
+} gpm2_race_fia_network_out_t;
+
+typedef struct {
+    gpm2_race_fia_network_in_t network;
+    uint8_t *packet;
+    uint32_t packet_capacity;
+} gpm2_race_fia_message_in_t;
+
+typedef struct {
+    int32_t network_send_events;
+    int32_t network_type_code;
+    int32_t packet_trailing_byte;
+    int32_t packet_length;
+    int32_t local_display_events;
+} gpm2_race_fia_message_out_t;
+
+typedef struct {
+    uint32_t screen_pointer;
+    uint8_t draw_mode_byte;
+    uint8_t session_mode;
+} gpm2_race_radio_redraw_text_in_t;
+
+typedef struct {
+    int32_t gate_passed;
+    int32_t clear_events;
+    int32_t mode2_display_events;
+    int32_t text_draw_events;
+    int32_t final_draw_events;
+} gpm2_race_radio_redraw_text_out_t;
+
+typedef struct {
+    int16_t enable_word;
+    uint8_t *control_byte;
+    int16_t number_car_index;
+    const uint8_t *cars_flat;
+    const uint8_t *team_car_numbers;
+    const char *resource_text;
+    const uint8_t *radio_log;
+    gpm2_race_fia_network_in_t network;
+    uint8_t *text_output;
+    uint32_t text_output_capacity;
+    gpm2_race_radio_redraw_text_in_t redraw;
+} gpm2_race_radio_redraw_in_t;
+
+typedef struct {
+    int32_t active;
+    int32_t control_byte_writes;
+    int32_t resource_format_events;
+    int32_t row_copy_events;
+    int32_t car_number;
+    int32_t text_bytes;
+    int32_t network_send_events;
+    int32_t network_packet_length;
+    int32_t network_message_code;
+    int32_t network_type_code;
+    int32_t network_subtype_code;
+    int32_t redraw_invocations;
+    int32_t clear_events;
+    int32_t mode2_display_events;
+    int32_t text_draw_events;
+    int32_t final_draw_events;
+} gpm2_race_radio_redraw_out_t;
+
+typedef struct {
+    const uint8_t *cars_flat;
+    const uint8_t *team_car_numbers;
+    const uint8_t *driver_records;
+    const uint8_t *normal_driver_names;
+    const uint8_t *special_driver_names;
+    uint8_t *reason_code;
+    uint8_t *prefix_sent;
+    uint8_t team_flag;
+    uint8_t session_mode;
+    int16_t fia_word;
+    uint32_t fia_display_context;
+    const char *fia_resource_2404;
+    int32_t fia_network_state_57b2ee;
+    int32_t fia_network_state_57b2e6;
+    uint16_t fia_network_flags;
+    uint8_t *fia_packet;
+    uint32_t fia_packet_capacity;
+    const char *prefix_format;
+    const char *reason_text;
+    const char *message_format;
+    const char *component_text;
+    const char *const *component_names;
+    int32_t redraw_enabled;
+    gpm2_race_radio_redraw_in_t redraw;
+    uint8_t *radio_log;
+    int16_t *radio_position_word;
+} gpm2_race_ordering_message_in_t;
+
+typedef struct {
+    int32_t initial_gate_passed;
+    int32_t prefix_candidate;
+    int32_t in_message_switch;
+    int32_t resource_id;
+    int32_t parameter_form;
+    int32_t appends_log;
+    int32_t car_number;
+    int32_t driver_index;
+    int32_t driver_name_table;
+    int32_t driver_name_index;
+    int32_t driver_name_offset;
+    int32_t prefix_entered;
+    int32_t reason_resource_id;
+    int32_t fia_popup_events;
+    int32_t fia_network_send_events;
+    int32_t fia_local_display_events;
+    int32_t fia_packet_length;
+    int32_t prefix_sent_writes;
+    int32_t message_format_events;
+    int32_t message_bytes;
+    int32_t log_append_events;
+    int32_t redraw_row;
+    int32_t redraw_step_invocations;
+    int32_t redraw_network_send_events;
+    int32_t redraw_clear_events;
+} gpm2_race_ordering_message_out_t;
+
+const char *gpm2_race_driver_surname(const char *name);
+int32_t gpm2_race_car_number(const uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                             int32_t car_index,
+                             const uint8_t *team_car_numbers);
+int32_t gpm2_race_ordering_message_info(int32_t kind,
+                                        uint8_t session_mode,
+                                        gpm2_race_ordering_message_info_t *out);
+int32_t gpm2_race_ordering_message(int32_t car_index,
+                                   int32_t kind,
+                                   int32_t component_index,
+                                   const gpm2_race_ordering_message_in_t *in,
+                                   gpm2_race_ordering_message_out_t *out);
+int32_t gpm2_race_radio_trouble_prefix_step(uint8_t *reason_code,
+                                            uint8_t *prefix_sent,
+                                            const gpm2_race_radio_prefix_in_t *in,
+                                            gpm2_race_radio_prefix_out_t *out);
+int32_t gpm2_race_radio_reason_resource(int32_t reason_code);
+int32_t gpm2_race_radio_reason_append(uint8_t *destination_end,
+                                      const char *resource_text);
+int32_t gpm2_race_radio_log_append(uint8_t *log,
+                                   const char *message,
+                                   int16_t *position_word,
+                                   gpm2_race_radio_log_out_t *out,
+                                   const gpm2_race_radio_redraw_in_t *redraw_in);
+int32_t gpm2_race_fia_network_packet(uint8_t leading_byte,
+                                     int32_t type_code,
+                                     const char *first_text,
+                                     const char *second_text,
+                                     uint8_t trailing_byte,
+                                     uint8_t *packet,
+                                     uint32_t packet_capacity,
+                                     const gpm2_race_fia_network_in_t *in,
+                                     gpm2_race_fia_network_out_t *out);
+int32_t gpm2_race_fia_message_step(uint32_t display_context,
+                                   const char *first_text,
+                                   const char *second_text,
+                                   uint32_t display_flags,
+                                   const gpm2_race_fia_message_in_t *in,
+                                   gpm2_race_fia_message_out_t *out);
+int32_t gpm2_race_radio_redraw_text(const char *text,
+                                    const gpm2_race_radio_redraw_text_in_t *in,
+                                    gpm2_race_radio_redraw_text_out_t *out);
+int32_t gpm2_race_radio_redraw_step(int32_t mode,
+                                    int32_t row_or_resource,
+                                    const gpm2_race_radio_redraw_in_t *in,
+                                    gpm2_race_radio_redraw_out_t *out);
+
 int32_t gpm2_race_replacement_seat_scan(const uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                         int32_t team_index,
                                         const uint8_t *replacement_table,
@@ -494,23 +780,15 @@ int32_t gpm2_race_replacement_seat_scan(const uint8_t cars[GPM2_RACE_CAR_COUNT][
 
 uint8_t gpm2_race_driver_value_adjustment(const int16_t *selector_table, int16_t selector, const uint8_t *adjustment_table);
 int32_t gpm2_race_driver_name_table_select(int8_t encoded, int32_t *index_out, int32_t *stride_out);
-
-/* FUN_004087b0 controlled driver-name lookup projection. driver_records must
-   expose the oracle's 79 readable 174-byte records (indices 0 through 78,
-   including the scratch record). entry_va is the exact wrapped virtual-address
-   lane projected from the fixed normal-name base 0x006b1620 or special-name
-   base 0x006b3940; it is evidence, not a dereferenceable host pointer. */
-typedef struct {
-    uint32_t driver_offset;
-    int8_t encoded;
-    int32_t table;
-    int32_t name_index;
-    int32_t stride;
-    uint32_t entry_va;
-} gpm2_race_driver_name_lookup_out_t;
-int32_t gpm2_race_driver_name_lookup(int32_t driver_index,
-                                      const uint8_t *driver_records,
-                                      gpm2_race_driver_name_lookup_out_t *out);
+int32_t gpm2_race_driver_name_resolve(const uint8_t *driver_records,
+                                      int16_t driver_index,
+                                      const uint8_t *normal_names,
+                                      const uint8_t *special_names,
+                                      gpm2_race_driver_name_t *out);
+int32_t gpm2_race_format_driver_message(char *output,
+                                        uint32_t output_capacity,
+                                        const char *format,
+                                        const uint8_t *driver_name);
 int32_t gpm2_race_scaled_skill_value(uint8_t lookup_value, uint8_t adjustment_byte);
 int32_t gpm2_race_replacement_car_reset(uint8_t *car, int32_t helper_result);
 
@@ -1740,35 +2018,934 @@ typedef struct {
     gpm2_race_normal_tick_out_t normal;
 } gpm2_race_state_tick_out_t;
 
+typedef struct {
+    const uint8_t *setup_records;
+    const uint8_t *team_records;
+    const uint8_t *track_rows;
+    int16_t track_length;
+    uint8_t session_kind;
+    uint8_t flag_6ac4d1;
+} gpm2_race_driver_speed_in_t;
+
+typedef struct {
+    int32_t setup_record_offset;
+    int32_t position_speed_limit;
+    int32_t active_speed_limit;
+    int32_t ordering_scan_calls;
+    int32_t ordering_scan_result;
+    int32_t ordering_boost;
+    int32_t team_control;
+    int32_t setup_selector;
+    int32_t accumulator_initial;
+    int32_t accumulator_after_pace;
+    int32_t accumulator_final;
+    int32_t curve_index_initial;
+    int32_t curve_index_final;
+    int32_t interpolation_initial;
+    int32_t interpolation_final;
+    int32_t speed_word_writes;
+} gpm2_race_driver_speed_out_t;
+
+int32_t gpm2_race_driver_speed_step(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                    int32_t car_index,
+                                    const gpm2_race_driver_speed_in_t *in,
+                                    gpm2_race_driver_speed_out_t *out);
+
+typedef struct {
+    int32_t callback_mode;
+    int32_t listener_callback_events;
+    int32_t session_callback_events;
+} gpm2_race_network_mode_signal_out_t;
+
+int32_t gpm2_race_network_mode_signal_step(int32_t mode_flags,
+                                           uint32_t listener_active,
+                                           uint32_t session_active,
+                                           gpm2_race_network_mode_signal_out_t *out);
+
+typedef struct {
+    uint32_t sound_active_690a04;
+    uint32_t subscreen_count_71760c;
+    uint32_t callback_present_6b741c;
+    uint32_t *menu_state_717608;
+} gpm2_race_menu_shutdown_in_t;
+
+typedef struct {
+    int32_t screen_handler_calls;
+    int32_t sound_refresh_events;
+    int32_t subscreen_close_events;
+    int32_t network_mode_events;
+    int32_t callback_events;
+    int32_t sized_menu_events;
+    int32_t menu_state_clear_writes;
+} gpm2_race_menu_shutdown_out_t;
+
+int32_t gpm2_race_menu_shutdown_step(int32_t flags,
+                                     const gpm2_race_menu_shutdown_in_t *in,
+                                     gpm2_race_menu_shutdown_out_t *out);
+
+typedef struct {
+    uint32_t *listener_715068;
+    uint32_t network_object_6e932c;
+    uint32_t voice_active_71b1cc;
+    uint32_t session_active_71506c;
+    uint32_t *session_state_715060;
+} gpm2_race_network_close_in_t;
+
+typedef struct {
+    int32_t listener_clear_writes;
+    int32_t imported_close_calls;
+    int32_t voice_close_events;
+    int32_t session_close_events;
+    int32_t session_clear_writes;
+} gpm2_race_network_close_out_t;
+
+int32_t gpm2_race_network_close_step(const gpm2_race_network_close_in_t *in,
+                                     gpm2_race_network_close_out_t *out);
+
+typedef struct {
+    int32_t forwarded_calls;
+    int32_t forwarded_arg;
+} gpm2_race_menu_forward_out_t;
+
+int32_t gpm2_race_menu_forward_step(int32_t arg,
+                                    gpm2_race_menu_forward_out_t *out);
+
+typedef struct {
+    int32_t selected_target;
+    int32_t dispatch_calls;
+    int32_t first_arg;
+    int32_t second_arg;
+} gpm2_race_flagged_dispatch_out_t;
+
+int32_t gpm2_race_flagged_action_dispatch(int32_t first_arg,
+                                          int32_t second_arg,
+                                          int16_t selector_word,
+                                          gpm2_race_flagged_dispatch_out_t *out);
+
+typedef struct {
+    uint32_t *dword_66d3b8;
+    uint32_t *dword_638cf4;
+    uint16_t *word_66e508;
+    const uint32_t *handler_695f00;
+} gpm2_race_shutdown_flags_in_t;
+
+typedef struct {
+    int32_t zero_writes;
+    int32_t shutdown_selector_writes;
+    int32_t flag_clear_writes;
+    int32_t close_events;
+    int32_t rebind_events;
+} gpm2_race_shutdown_flags_out_t;
+
+int32_t gpm2_race_shutdown_flag_step(const gpm2_race_shutdown_flags_in_t *in,
+                                     gpm2_race_shutdown_flags_out_t *out);
+
+typedef struct {
+    int32_t close_events;
+    int32_t menu_events;
+} gpm2_race_interactive_shutdown_out_t;
+
+int32_t gpm2_race_interactive_shutdown_step(uint16_t *word_66e508,
+                                            gpm2_race_interactive_shutdown_out_t *out);
+
+typedef struct {
+    int32_t position_written;
+    int32_t row_offset;
+    int32_t x_written;
+    int32_t y_written;
+    int32_t downstream_calls;
+} gpm2_race_car_reposition_out_t;
+
+int32_t gpm2_race_car_reposition(uint8_t *car,
+                                 int16_t base_position,
+                                 int32_t subtract_position,
+                                 const uint8_t *track_rows,
+                                 gpm2_race_car_reposition_out_t *out);
+
+int32_t gpm2_race_select_display_car(int32_t group_index,
+                                     int32_t selector,
+                                     const uint8_t *cars_flat,
+                                     int16_t current_car);
+
+void gpm2_race_reset_byte_67dbcc(uint8_t *value);
+void gpm2_race_reset_dword_66e50c(uint32_t *value);
+void gpm2_race_reset_dword_66d3a8(uint32_t *value);
+
+typedef struct {
+    int32_t *counter_dword;
+    int32_t display_blocker;
+    int32_t *last_car_dword;
+    uint8_t *stage_byte;
+    const uint8_t *cars_flat;
+    const uint8_t *driver_records;
+    uint8_t session_kind;
+} gpm2_race_safety_car_in_t;
+
+typedef struct {
+    int32_t initial_gate_passed;
+    int32_t random_rolls;
+    int32_t random_roll;
+    int32_t ordering_scan_calls;
+    int32_t ordering_scan_result;
+    int32_t repeated_car;
+    int32_t terminal_writes;
+    int32_t commentary_events;
+    int32_t personality;
+    int32_t commentary_args[7];
+    int32_t counter_after;
+} gpm2_race_safety_car_out_t;
+
+int32_t gpm2_race_safety_car_step(int32_t limit,
+                                  const gpm2_race_safety_car_in_t *in,
+                                  gpm2_rng_t *rng,
+                                  gpm2_race_safety_car_out_t *out);
+
+typedef struct {
+    int32_t *counter_dword;
+    int32_t display_blocker;
+    const uint8_t *driver_index_words;
+    const uint8_t *driver_records;
+} gpm2_race_safety_tick_in_t;
+
+typedef struct {
+    int32_t initial_gate_passed;
+    int32_t random_rolls;
+    int32_t random_roll;
+    int32_t commentary_events;
+    int32_t driver_index;
+    int32_t personality;
+    int32_t commentary_args[7];
+    int32_t counter_after;
+} gpm2_race_safety_tick_out_t;
+
+int32_t gpm2_race_safety_commentary_tick(int32_t threshold,
+                                         const gpm2_race_safety_tick_in_t *in,
+                                         gpm2_rng_t *rng,
+                                         gpm2_race_safety_tick_out_t *out);
+
+typedef struct {
+    int32_t scanned_cars;
+    int32_t active_cars;
+    int32_t comparisons;
+    int32_t swaps;
+    int32_t order_writes;
+} gpm2_race_frame_order_sort_out_t;
+
+int32_t gpm2_race_frame_order_sort(const uint8_t *cars_flat,
+                                   uint8_t session_kind,
+                                   int16_t order_words[GPM2_RACE_GRID_SLOTS],
+                                   gpm2_race_frame_order_sort_out_t *out);
+
+int32_t gpm2_race_order0_active_car(const uint8_t *cars_flat,
+                                    int32_t selector,
+                                    uint8_t session_kind);
+
+
+typedef struct {
+    int16_t *tick_word;
+    int16_t *minute_word;
+    int16_t *minute_reset_word;
+    uint8_t *weather_counter_byte;
+    uint8_t weather_volatility;
+    uint8_t *weather_target_byte;
+    uint8_t *weather_display_byte;
+    uint8_t *race_control_byte;
+    uint32_t network_a;
+    uint32_t network_b;
+    uint16_t network_mode_word;
+    int32_t *weather_mirror_dword;
+} gpm2_race_frame_clock_in_t;
+
+typedef struct {
+    int32_t tick_increments;
+    int32_t periodic_helper_calls;
+    int32_t minute_rollovers;
+    int32_t backup_events;
+    int32_t race_control_clears;
+    int32_t weather_display_steps;
+    int32_t weather_display_commentary_events;
+    int32_t weather_display_commentary_form;
+    int32_t weather_random_rolls;
+    int32_t weather_changes;
+    int32_t weather_network_messages;
+    int32_t weather_mirror_writes;
+    int32_t weather_config_events;
+    int32_t weather_commentary_events;
+    int32_t weather_commentary_forms[4];
+    int32_t weather_refresh_events;
+} gpm2_race_frame_clock_out_t;
+
+int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
+                                   const gpm2_race_frame_clock_in_t *in,
+                                   gpm2_rng_t *rng,
+                                   gpm2_race_frame_clock_out_t *out);
+
+typedef struct {
+    int32_t downstream_events;
+    int32_t first_arg;
+    int32_t second_arg;
+} gpm2_race_screen_redraw_out_t;
+
+int32_t gpm2_race_screen_redraw_step(int32_t arg,
+                                     gpm2_race_screen_redraw_out_t *out);
+
+typedef struct {
+    int32_t downstream_events;
+    int32_t forwarded_arg;
+} gpm2_race_ui_forward_out_t;
+
+int32_t gpm2_race_inactive_screen_gate(const uint32_t *dword_66d3a8);
+int32_t gpm2_race_ui_result_forward(int32_t arg,
+                                    gpm2_race_ui_forward_out_t *out);
+
+typedef struct {
+    int32_t record_index;
+    uint8_t *ui_records;
+    uint32_t *clear_dword;
+    uint32_t special_dword;
+} gpm2_race_ui_record_action_in_t;
+
+typedef struct {
+    int32_t prepare_events;
+    int32_t prepare_arg;
+    int32_t close_events;
+    int32_t close_args[2];
+    int32_t window_close_arg;
+    int32_t clear_events;
+    int32_t lookup_events;
+    int32_t lookup_key;
+    int32_t gate_events;
+    int32_t gate_index;
+    int32_t screen_events;
+    int32_t screen_args[5];
+    int32_t final_close_events;
+    int32_t final_close_arg;
+    int32_t special_events;
+    int32_t special_args[2];
+} gpm2_race_ui_record_action_out_t;
+
+int32_t gpm2_race_ui_record_action_step(const gpm2_race_ui_record_action_in_t *in,
+                                        gpm2_race_ui_record_action_out_t *out);
+
+typedef struct {
+    int32_t forward_events;
+    int32_t forward_arg;
+    int32_t action_events;
+} gpm2_race_ui_record_gate_out_t;
+
+int32_t gpm2_race_ui_record_gate_step(int32_t record_index,
+                                      const uint8_t *ui_records,
+                                      const gpm2_race_ui_record_action_in_t *action,
+                                      gpm2_race_ui_record_gate_out_t *out);
+
+typedef struct {
+    int32_t record_index;
+    const uint8_t *ui_records;
+    uint32_t *transient_handle;
+    uint32_t transient_companion;
+    uint32_t transient_extra;
+} gpm2_race_ui_record_close_in_t;
+
+typedef struct {
+    int32_t transient_events;
+    int32_t transient_args[2][4];
+    int32_t close_events;
+    int32_t close_args[2];
+    int32_t final_events;
+    int32_t final_arg;
+} gpm2_race_ui_record_close_out_t;
+
+int32_t gpm2_race_ui_record_close_step(const gpm2_race_ui_record_close_in_t *in,
+                                       gpm2_race_ui_record_close_out_t *out);
+
+typedef struct {
+    uint8_t *count_byte;
+    uint32_t *current_record_dword;
+    uint32_t *window_dword;
+    uint32_t *state1_dword;
+    uint32_t *state2_dword;
+    uint32_t *state3_dword;
+    uint32_t *active_table;
+    uint32_t *record_table;
+    uint32_t *window_table;
+    uint32_t *state1_table;
+    uint32_t *state2_table;
+    const uint8_t *ui_records;
+} gpm2_race_ui_validation_in_t;
+
+typedef struct {
+    int32_t full_events;
+    uint32_t full_import_arg;
+    int32_t history_writes;
+    int32_t final_events;
+    int32_t final_arg;
+} gpm2_race_ui_validation_out_t;
+
+int32_t gpm2_race_ui_validation_step(int32_t index,
+                                     const gpm2_race_ui_validation_in_t *in,
+                                     gpm2_race_ui_validation_out_t *out);
+
+typedef struct {
+    uint8_t *count_byte;
+    uint32_t *current_record_dword;
+    uint32_t *window_dword;
+    uint32_t *state1_dword;
+    uint32_t *state2_dword;
+    uint32_t *state3_dword;
+    const uint32_t *active_table;
+    const uint32_t *record_table;
+    const uint32_t *window_table;
+    const uint32_t *state1_table;
+    const uint32_t *state2_table;
+    const uint8_t *ui_records;
+    int32_t probe_result;
+    const gpm2_race_ui_record_close_in_t *record_close;
+} gpm2_race_ui_activation_in_t;
+
+typedef struct {
+    int32_t empty_events;
+    uint32_t empty_import_arg;
+    int32_t inactive_events;
+    uint32_t inactive_import_arg;
+    int32_t probe_events;
+    uint32_t probe_arg;
+    int32_t invalid_events;
+    int32_t invalid_arg;
+    int32_t record_close_events;
+    int32_t restore_events;
+    int32_t final_events;
+    int32_t final_arg;
+} gpm2_race_ui_activation_out_t;
+
+int32_t gpm2_race_ui_activation_step(const gpm2_race_ui_activation_in_t *in,
+                                     gpm2_race_ui_activation_out_t *out);
+
+typedef struct {
+    uint32_t window_handle;
+    int32_t current_record;
+    int32_t rect_left;
+    int32_t rect_top;
+    int32_t rect_right;
+    int32_t rect_bottom;
+} gpm2_race_ui_repaint_in_t;
+
+typedef struct {
+    int32_t rect_queries;
+    uint32_t rect_args[2];
+    int32_t geometry_events;
+    int32_t geometry_args[6];
+} gpm2_race_ui_repaint_out_t;
+
+int32_t gpm2_race_ui_repaint_step(const gpm2_race_ui_repaint_in_t *in,
+                                  gpm2_race_ui_repaint_out_t *out);
+
+typedef struct {
+    int32_t boundary_events;
+    int32_t args[2][4];
+} gpm2_display_pair_out_t;
+
+int32_t gpm2_display_pair_helper(gpm2_display_pair_out_t *out);
+
+typedef struct {
+    int16_t display_car;
+    int16_t compare_car;
+    const uint8_t *car_records;
+    const uint8_t *split_table;
+    uint32_t window_handle;
+    uint8_t *mode_byte;
+} gpm2_race_display_status_in_t;
+
+typedef struct {
+    int32_t rectangle_events;
+    int32_t rectangle_args[2][5];
+    int32_t resource_events;
+    int32_t first_resource_id;
+    int32_t first_numeric_count;
+    int32_t first_numeric_values[3];
+    int32_t second_resource_id;
+    int32_t second_numeric_count;
+    int32_t second_numeric_values[3];
+    int32_t format_events;
+    int32_t text_events;
+    int32_t text_args[2][4];
+} gpm2_race_display_status_out_t;
+
+int32_t gpm2_race_display_status_step(const gpm2_race_display_status_in_t *in,
+                                      gpm2_race_display_status_out_t *out);
+
+typedef struct {
+    int16_t selector_word;
+    int16_t group_word;
+    int16_t mode_word;
+    int32_t lookup_result;
+    uint8_t *mode_byte;
+    const uint8_t *selector_table;
+    const gpm2_race_display_status_in_t *status;
+} gpm2_race_ui_zero_display_in_t;
+
+typedef struct {
+    int32_t lookup_events;
+    int32_t lookup_args[2];
+    int32_t bounded_result;
+    int32_t rectangle_events;
+    int32_t rectangle_args[2][5];
+    int32_t format_events;
+    int32_t format_input;
+    int32_t string_format_events;
+    int32_t text_events;
+    int32_t text_args[2][4];
+    uint32_t selector_byte;
+    uint32_t selected_string_offset;
+    int32_t final_events;
+} gpm2_race_ui_zero_display_out_t;
+
+int32_t gpm2_race_ui_zero_display_step(const gpm2_race_ui_zero_display_in_t *in,
+                                       gpm2_race_ui_zero_display_out_t *out);
+
+typedef struct {
+    const uint8_t *ui_records;
+    uint32_t *current_record_dword;
+    const gpm2_race_ui_validation_in_t *validation;
+    const gpm2_race_ui_activation_in_t *activation;
+    const gpm2_race_ui_repaint_in_t *repaint;
+    const gpm2_race_ui_zero_display_in_t *zero_display;
+    uint32_t network_a;
+    uint32_t network_b;
+    int16_t word_66d40a;
+    uint8_t mode_byte;
+} gpm2_race_ui_final_in_t;
+
+typedef struct {
+    int32_t lookup_events;
+    int32_t lookup_result;
+    int32_t validation_events;
+    int32_t activation_events;
+    int32_t forward_events;
+    int32_t forward_args[3];
+    int32_t zero_second_helper_events;
+    int32_t repaint_geometry_events;
+    int32_t zero_display_events;
+    int32_t network_countdowns;
+    int32_t network_message_events;
+    int32_t network_message_args[5];
+} gpm2_race_ui_final_out_t;
+
+int32_t gpm2_race_ui_final_step(int32_t first_arg,
+                                int32_t second_arg,
+                                const gpm2_race_ui_final_in_t *in,
+                                gpm2_race_ui_final_out_t *out);
+
+typedef struct {
+    uint32_t window_handle;
+    int32_t rect_left;
+    int32_t rect_top;
+    int32_t rect_right;
+    int32_t rect_bottom;
+    int32_t record_index;
+    const uint8_t *ui_records;
+    const uint32_t *callback_table;
+} gpm2_race_ui_middle_in_t;
+
+typedef struct {
+    int32_t rect_queries;
+    uint32_t rect_args[2];
+    int32_t menu_forward_events;
+    int32_t menu_forward_arg;
+    int32_t callback_events;
+    int32_t callback_index;
+    int32_t geometry_events;
+    int32_t geometry_args[6];
+} gpm2_race_ui_middle_out_t;
+
+int32_t gpm2_race_ui_middle_step(const gpm2_race_ui_middle_in_t *in,
+                                 gpm2_race_ui_middle_out_t *out);
+
+typedef struct {
+    int32_t validation_events;
+    int32_t middle_events;
+    int32_t middle_geometry_events;
+    int32_t activation_events;
+    int32_t activation_result;
+} gpm2_race_ui_activate_out_t;
+
+typedef struct {
+    int32_t copied_slots;
+    int32_t count_writes;
+} gpm2_race_screen_slot_remove_out_t;
+
+int32_t gpm2_race_screen_slot_remove(int32_t remove_index, uint8_t *count_byte,
+                                     uint8_t slot_bytes[],
+                                     gpm2_race_screen_slot_remove_out_t *out);
+void gpm2_empty_00410f40(void);
+void gpm2_empty_00409c40(void);
+void gpm2_empty_00407550(void);
+void gpm2_reset_byte_715084(uint8_t *value);
+int32_t gpm2_race_ui_record_lookup(int32_t key, const uint8_t *records);
+int32_t gpm2_race_ui_activate_step(int32_t index, const uint8_t *records,
+                                   int32_t validation_result,
+                                   const gpm2_race_ui_validation_in_t *validation,
+                                   const gpm2_race_ui_middle_in_t *middle,
+                                   const gpm2_race_ui_activation_in_t *activation,
+                                   gpm2_race_ui_activate_out_t *out);
+
+typedef struct {
+    int32_t network_events;
+    int32_t packet_dwords[2];
+    int32_t boundary_args[6];
+} gpm2_race_player_disconnect_out_t;
+
+int32_t gpm2_race_player_disconnect_step(int32_t player_index,
+                                         uint32_t network_a,
+                                         gpm2_race_player_disconnect_out_t *out);
+
+typedef struct {
+    uint32_t window_handle;
+    uint8_t result_byte;
+} gpm2_callback_query_in_t;
+
+typedef struct {
+    int32_t imported_calls;
+    uint32_t imported_args[3];
+    int32_t byte_reads;
+} gpm2_callback_query_out_t;
+
+int32_t gpm2_callback_query(const gpm2_callback_query_in_t *in,
+                            gpm2_callback_query_out_t *out);
+
+typedef struct {
+    uint32_t display_value;
+    int16_t *display_word;
+    const uint8_t *team_records;
+    int16_t *selector_word;
+    int16_t *group_word;
+    uint32_t window_handle;
+} gpm2_race_network_alternate_in_t;
+
+typedef struct {
+    int32_t display_copy_events;
+    int32_t record_reads;
+    int32_t helper_events;
+    int32_t pair_events;
+    int32_t pair_args[2];
+    int32_t imported_events;
+    uint32_t imported_args[4];
+    int32_t text_events;
+    uint32_t text_args[3];
+    int32_t redraw_events;
+    int32_t display_events;
+    uint32_t display_args[6];
+} gpm2_race_network_alternate_out_t;
+
+int32_t gpm2_race_network_alternate_screen_step(const gpm2_race_network_alternate_in_t *in,
+                                                gpm2_race_network_alternate_out_t *out);
+
+typedef struct {
+    uint32_t *clear_dword;
+    uint32_t network_a;
+    uint32_t network_b;
+    int16_t network_word;
+    int8_t refresh_byte;
+    uint32_t inactive_gate_dword;
+    uint8_t *network_tail_byte;
+    const gpm2_race_network_alternate_in_t *network_alternate;
+    uint8_t mode_byte;
+    uint16_t flags_word;
+    uint32_t selector_value;
+    uint32_t display_value;
+    int16_t *display_word;
+    uint8_t *final_byte_a;
+    uint8_t *final_byte_b;
+    uint32_t *selector_dword;
+    int32_t translate_result;
+} gpm2_race_bit_blocked_screen_in_t;
+
+typedef struct {
+    int32_t initial_clears;
+    int32_t network_forward_events;
+    int32_t network_forward_arg;
+    int32_t network_close_events;
+    int32_t network_inactive_events;
+    int32_t network_alternate_events;
+    int32_t presenter_events;
+    int32_t translate_calls;
+    int32_t display_copy_events;
+    int32_t display_helper_events;
+    int32_t display_zero_events;
+    int32_t final_message_events;
+    int32_t final_message_args[3];
+} gpm2_race_bit_blocked_screen_out_t;
+
+int32_t gpm2_race_bit_blocked_screen_step(const gpm2_race_bit_blocked_screen_in_t *in,
+                                          gpm2_race_bit_blocked_screen_out_t *out);
+
+typedef struct {
+    const gpm2_callback_query_in_t *query;
+} gpm2_callback_scheduler_in_t;
+
+typedef struct {
+    int32_t pre_events;
+    int32_t query_events;
+    int32_t query_result;
+    int32_t deferred_events;
+    uint32_t deferred_callback;
+    int32_t direct_events;
+    uint32_t direct_callback;
+    int32_t post_events;
+} gpm2_callback_scheduler_out_t;
+
+int32_t gpm2_callback_scheduler_step(uint32_t callback,
+                                     uint32_t post_flag,
+                                     const gpm2_callback_scheduler_in_t *in,
+                                     gpm2_callback_scheduler_out_t *out);
+
+typedef struct {
+    int32_t group_result;
+    const uint8_t *cars_flat;
+    int16_t current_car;
+    const uint8_t *team_records;
+    uint32_t *player_dword;
+    uint32_t *group_dword;
+    uint32_t *display_dword;
+    uint32_t *mirror_player_dword;
+    uint32_t *mirror_second_dword;
+    uint32_t *mirror_third_dword;
+    uint32_t *team_byte_dword;
+} gpm2_race_player_message_prepare_in_t;
+
+typedef struct {
+    int32_t group_queries;
+    int32_t group_query_args[2];
+    int32_t display_selects;
+    int32_t display_select_args[2];
+    int32_t selected_display;
+    int32_t activation_events;
+    int32_t activation_arg;
+} gpm2_race_player_message_prepare_out_t;
+
+int32_t gpm2_race_player_message_prepare(int32_t player_index,
+                                         int32_t second_arg,
+                                         int32_t third_arg,
+                                         const gpm2_race_player_message_prepare_in_t *in,
+                                         gpm2_race_player_message_prepare_out_t *out);
+
+typedef struct {
+    int16_t screen_word;
+    int16_t mode_word;
+    uint32_t *control_dword_a;
+    uint32_t *control_dword_b;
+    uint8_t *control_byte;
+    const uint8_t *flag_table;
+    const gpm2_race_player_message_prepare_in_t *prepare;
+    const gpm2_callback_query_in_t *callback_query;
+    const gpm2_race_bit_blocked_screen_in_t *bit_blocked_screen;
+    int32_t callback_query_result;
+} gpm2_race_player_message_step_in_t;
+
+typedef struct {
+    int32_t inactive_skips;
+    int32_t control_writes;
+    int32_t flag_reads;
+    int32_t bit_blocked_events;
+    int32_t forward_events;
+    int32_t forward_args[3];
+    int32_t callback_queries;
+    int32_t indirect_dispatches;
+    int32_t direct_dispatches;
+} gpm2_race_player_message_step_out_t;
+
+int32_t gpm2_race_player_message_step(int32_t player_index,
+                                      int32_t second_arg,
+                                      int32_t third_arg,
+                                      const gpm2_race_player_message_step_in_t *in,
+                                      gpm2_race_player_message_step_out_t *out);
+
+typedef struct {
+    uint32_t group_value;
+    uint32_t selector_value;
+    const uint8_t *cars_flat;
+    int16_t current_car;
+    int16_t *display_car_word;
+    int16_t *group_word;
+    int16_t *selector_word;
+    uint32_t copied_value;
+    uint32_t *copied_dword;
+    int16_t mode_word;
+    uint8_t refresh_byte;
+} gpm2_race_inactive_screen_in_t;
+
+typedef struct {
+    int32_t display_selects;
+    int32_t selected_car;
+    int32_t first_helper_events;
+    int32_t second_helper_events;
+    int32_t mode_nonzero_events;
+    int32_t mode_zero_events;
+    int32_t final_helper_events;
+} gpm2_race_inactive_screen_out_t;
+
+int32_t gpm2_race_inactive_screen_step(const gpm2_race_inactive_screen_in_t *in,
+                                       gpm2_race_inactive_screen_out_t *out);
+
+typedef struct {
+    uint8_t *screen_count_byte;
+    uint8_t *slot_player_bytes;
+    const uint8_t *team_records;
+    const gpm2_race_inactive_screen_in_t *inactive_screen;
+    const gpm2_race_player_message_step_in_t *player_message;
+} gpm2_race_frame_presenter_in_t;
+
+typedef struct {
+    int32_t screen_gate_reads;
+    int32_t player_message_events;
+    int32_t player_message_args[3];
+    int32_t presenter_reset_events;
+    int32_t inactive_events;
+} gpm2_race_frame_presenter_out_t;
+
+int32_t gpm2_race_frame_presenter_step(const gpm2_race_frame_presenter_in_t *in,
+                                       gpm2_race_frame_presenter_out_t *out);
+
+typedef struct {
+    uint8_t *screen_count_byte;
+    int16_t word_66d40a;
+    int16_t word_67d9d6;
+    int16_t word_645d00;
+    uint32_t network_a;
+    uint8_t *slot_player_bytes;
+    const uint8_t *team_records;
+    const gpm2_race_inactive_screen_in_t *inactive_screen;
+    const gpm2_race_player_message_step_in_t *player_message;
+    const gpm2_race_shutdown_flags_in_t *shutdown_flags;
+    uint16_t *word_66e508;
+    int32_t inactive_gate_result;
+    const uint32_t *inactive_gate_dword;
+    const uint8_t *ui_records;
+    const gpm2_race_ui_final_in_t *final_ui;
+} gpm2_race_frame_tail_in_t;
+
+typedef struct {
+    int32_t screen_gate_reads;
+    int32_t shutdown_flag_steps;
+    int32_t shutdown_close_events;
+    int32_t shutdown_rebind_events;
+    int32_t network_player_scans;
+    int32_t player_disconnect_events;
+    int32_t player_message_events;
+    int32_t checked_player_index;
+    int32_t marked_slot_index;
+    int32_t player_message_args[3];
+    int32_t presenter_events;
+    int32_t inactive_gate_reads;
+    int32_t inactive_primary_events;
+    int32_t inactive_fallback_events;
+    int32_t final_ui_events;
+    int32_t final_ui_lookup_result;
+    int32_t interactive_shutdown_steps;
+    int32_t interactive_close_events;
+    int32_t interactive_menu_events;
+} gpm2_race_frame_tail_out_t;
+
+int32_t gpm2_race_frame_screen_count(const uint8_t *screen_count_byte);
+
+int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
+                                  gpm2_race_frame_tail_out_t *out);
+
 /* Minimal state dispatch composition: state 8 delegates to the supplied
    normal-driving tick path, state 0x83 runs spin recovery, and other states
    return 0 as unsupported controlled boundaries. */
 typedef struct {
     int32_t pre_scan_stale_car_index;
+    int32_t frame_order_sort_enabled; /* order_words has GPM2_RACE_GRID_SLOTS entries */
     int32_t active_car_count;
     int32_t message_busy;
+    int32_t display_blocker;
+    int32_t *safety_counter_dword;
+    int32_t *safety_last_car_dword;
+    const uint8_t *safety_driver_index_words;
     uint8_t *safety_stage_byte;
     uint32_t *safety_clear_dword;
-    const int16_t *order_words;
+    int16_t *order_words;
     uint8_t *visited_bytes;
     const gpm2_track_t *track;
     const uint8_t *tilemap;
     int16_t threshold;
     int32_t driver_byte_0xc;
     const gpm2_race_normal_tick_in_t *normal_in;
+    const uint8_t *driver_records;
+    const gpm2_race_driver_speed_in_t *driver_speed_in;
+    const gpm2_race_frame_clock_in_t *frame_clock;
+    const gpm2_race_frame_tail_in_t *frame_tail;
+    uint8_t *lap_clock_incident_bytes;
+    int32_t lap_clock_network_active;
+    int16_t *session_time_up_hour_word;
 } gpm2_race_frame_tick_in_t;
 
 typedef struct {
+    int32_t frame_order_sorts;
+    int32_t frame_order_active_cars;
+    int32_t frame_order_swaps;
     int32_t pre_scan_index_writes;
     int32_t safety_random_rolls;
     int32_t safety_stage_writes;
     int32_t safety_helper_calls;
+    int32_t safety_commentary_ticks;
+    int32_t safety_commentary_events;
+    int32_t safety_car_steps;
+    int32_t safety_car_commentary_events;
+    int32_t safety_car_terminal_writes;
     int32_t scanned_slots;
     int32_t selected_cars;
     int32_t skipped_cars;
     int32_t action_counts[8];
     int32_t select_zero_random_rolls;
+    int32_t zero_helper_events;
+    int32_t driver_speed_steps;
     int32_t driver_helper_calls;
+    int32_t lap_clock_steps;
+    int32_t lap_clock_half_seconds;
+    int32_t lap_clock_retirements;
+    int32_t lap_clock_message_events;
+    int32_t lap_clock_network_events;
+    int32_t session_timer_steps;
+    int32_t session_time_ups;
+    int32_t timer_retired_cars;
+    int32_t mode4_predispatch_steps;
+    int32_t mode4_state85_exits;
+    int32_t pit_swerve_checks;
+    int32_t pit_swerve_entries;
+    int32_t clock_tick_increments;
+    int32_t clock_periodic_helper_calls;
+    int32_t clock_minute_rollovers;
+    int32_t clock_backup_events;
+    int32_t clock_race_control_clears;
+    int32_t clock_weather_display_steps;
+    int32_t clock_weather_display_commentary_events;
+    int32_t clock_weather_display_commentary_form;
+    int32_t clock_weather_random_rolls;
+    int32_t clock_weather_changes;
+    int32_t clock_weather_network_messages;
+    int32_t clock_weather_mirror_writes;
+    int32_t clock_weather_config_events;
+    int32_t clock_weather_commentary_events;
+    int32_t clock_weather_commentary_forms[4];
+    int32_t clock_weather_refresh_events;
+    int32_t tail_screen_gate_reads;
+    int32_t tail_shutdown_flag_steps;
+    int32_t tail_network_player_scans;
+    int32_t tail_player_disconnect_events;
+    int32_t tail_player_message_events;
+    int32_t tail_checked_player_index;
+    int32_t tail_marked_slot_index;
+    int32_t tail_player_message_args[3];
+    int32_t tail_presenter_events;
+    int32_t tail_inactive_gate_reads;
+    int32_t tail_inactive_primary_events;
+    int32_t tail_inactive_fallback_events;
+    int32_t tail_final_ui_events;
+    int32_t tail_final_ui_lookup_result;
+    int32_t tail_interactive_shutdown_steps;
+    int32_t tail_interactive_close_events;
+    int32_t tail_interactive_menu_events;
 } gpm2_race_frame_tick_out_t;
 
 int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
@@ -1784,14 +2961,42 @@ typedef struct {
     int32_t visited_writes;
     int32_t zero_random_rolls;
     int32_t zero_random_events;
+    int32_t zero_helper_events;
+    int32_t zero_helper_form;
+    int32_t zero_helper_value;
+    int32_t driver_speed_steps;
+    gpm2_race_driver_speed_out_t driver_speed;
     int32_t driver_helper_calls;
 } gpm2_race_frame_select_out_t;
+
+typedef struct {
+    const uint8_t *cars_flat;
+    const uint8_t *driver_records;
+} gpm2_race_zero_roll_in_t;
+
+typedef struct {
+    int32_t scanned_cars;
+    int32_t participants;
+    int32_t retired_count;
+    int32_t active_count;
+    int32_t random_rolls;
+    int32_t helper_events;
+    int32_t helper_form;
+    int32_t helper_value;
+    int32_t helper_values[3];
+} gpm2_race_zero_roll_out_t;
+
+int32_t gpm2_race_zero_roll_helper(const gpm2_race_zero_roll_in_t *in,
+                                   gpm2_rng_t *rng,
+                                   gpm2_race_zero_roll_out_t *out);
 
 int32_t gpm2_race_frame_select_car(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                    const int16_t *order_words,
                                    uint8_t *visited_bytes,
                                    int32_t scan_index,
                                    int32_t scan_count,
+                                   const uint8_t *driver_records,
+                                   const gpm2_race_driver_speed_in_t *driver_speed_in,
                                    gpm2_rng_t *rng,
                                    gpm2_race_frame_select_out_t *out);
 
@@ -2103,430 +3308,9 @@ typedef struct {
 int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,
                                 gpm2_media_close_out_t *out);
 
-typedef struct {
-    uint32_t callback_5b047c;
-    uint32_t field_5b04b4;
-    uint32_t field_5b03ec;
-    uint32_t flags_copy_5b04bc;
-    uint16_t pos_x_5b0478;
-    uint16_t pos_y_5b047a;
-    uint32_t width_5b04b8;
-    uint32_t height_5b04c4;
-    uint32_t field_5b04b0;
-    uint32_t field_5b08d4;
-    uint32_t copy_5b03d8;
-    uint32_t header_width_5b08d0;
-    uint32_t header_height_5b0a84;
-    uint32_t header_pointer_71b1cc;
-    uint32_t frame_count_5b08dc;
-    uint32_t active_5b04ac;
-    uint16_t tick_5b03dc;
-} gpm2_media_state_t;
-
-/* FUN_004ed300 controlled FLI/media open helper. Decoder, palette, frame
-   preparation and start helpers remain counted controlled boundaries; the
-   reconstruction preserves their ordering and all observable media-state
-   writes. Divisor zero is rejected because the oracle integer division is
-   memory-unsafe. */
-typedef struct {
-    const char *path;
-    int32_t type_arg;
-    int32_t divisor;
-    int32_t width;
-    int32_t height;
-    int32_t flags;
-    uint32_t callback;
-    gpm2_media_state_t *state;
-    uint32_t backbuffer_6dacd0;
-    int32_t open_result;
-    int32_t decoder_result;
-    int32_t palette_result;
-    int32_t start_result;
-    uint32_t source_5b0480;
-    uint16_t header_width;
-    uint16_t header_height;
-    uint16_t header_frame_count;
-} gpm2_media_play_open_in_t;
-typedef struct {
-    int32_t reset_calls;
-    int32_t reset_args[2];
-    int32_t open_calls;
-    int32_t decoder_calls;
-    int32_t palette_calls;
-    int32_t wing_color_table_calls;
-    uint32_t wing_color_table_args[4];
-    int32_t prepare_calls;
-    int32_t start_calls;
-    int32_t start_result;
-    int32_t special_6b_path;
-} gpm2_media_play_open_out_t;
-int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,
-                              gpm2_media_play_open_out_t *out);
-
-typedef struct {
-    int32_t sleep_calls;
-    int32_t sleep_milliseconds;
-} gpm2_race_speech_pause_out_t;
-
-int32_t gpm2_race_speech_pause(int32_t unused, gpm2_race_speech_pause_out_t *out);
-
-/* FUN_004b3f80 speech path builder. In the normal lane the oracle copies the
-   configured base path into a 100-byte local and then truncates it at byte
-   three before appending gpm2\spchexc\; controlled backing validates memory
-   instead of reproducing overwrite behaviour. */
-int32_t gpm2_race_speech_path_build(int32_t alternate, const char *base_path,
-                                    const char *fragment, char *path, int32_t capacity);
-
-/* FUN_004b3280 wave fragment append. The oracle ignores param_1 and param_3;
-   only the path argument is consumed. File bytes and the sound buffer are
-   controlled backing for the fixed global wave memory. */
-typedef struct {
-    int32_t offset;
-    int32_t open_result;
-    const uint8_t *file_data;
-    int32_t file_size;
-    uint8_t *sound_buffer;
-    int32_t sound_buffer_capacity;
-    uint8_t fallback_size_source;
-} gpm2_race_speech_wave_append_in_t;
-
-typedef struct {
-    int32_t open_calls;
-    int32_t close_calls;
-    int32_t header_reads;
-    int32_t data_reads;
-    int32_t header_bytes_read;
-    int32_t data_bytes_read;
-    int32_t secondary_header_offset;
-    int32_t chunk_size;
-    int32_t new_offset;
-} gpm2_race_speech_wave_append_out_t;
-
-int32_t gpm2_race_speech_wave_append(int32_t unused_first, const char *path,
-                                    int32_t unused_third,
-                                    const gpm2_race_speech_wave_append_in_t *in,
-                                    gpm2_race_speech_wave_append_out_t *out);
-
-typedef struct {
-    const char *path;
-    int32_t open_result;
-    const uint8_t *data;
-    int32_t size;
-} gpm2_race_speech_file_t;
-
-typedef struct {
-    int32_t alternate;
-    const char *base_path;
-    const char *speech;
-    const gpm2_race_speech_file_t *files;
-    int32_t file_count;
-    uint8_t *sound_buffer;
-    int32_t sound_buffer_capacity;
-    uint8_t *mix_buffer;
-    int32_t mix_buffer_capacity;
-} gpm2_race_speech_wave_build_in_t;
-
-typedef struct {
-    int32_t path_build_calls;
-    int32_t initial_open_calls;
-    int32_t initial_close_calls;
-    int32_t append_calls;
-    int32_t token_count;
-    int32_t initial_chunk_size;
-    int32_t accumulated_size;
-    int32_t mix_iterations;
-    int32_t fade_append_result;
-    int32_t fallback_size_source;
-    uint32_t duration;
-    char first_path[160];
-    char last_path[160];
-} gpm2_race_speech_wave_build_out_t;
-
-int32_t gpm2_race_speech_wave_build(int32_t first_arg, int32_t third_arg,
-                                    const gpm2_race_speech_wave_build_in_t *in,
-                                    gpm2_race_speech_wave_build_out_t *out);
-
-/* FUN_004b2e70 restart speech sound. Windows timer, media close and
-   sndPlaySoundA are exposed as controlled events rather than executed. */
-typedef struct {
-    uint32_t speech_flags;
-    int32_t current_restart_sound;
-    int32_t last_music_index;
-    uint32_t window;
-    int32_t sound_level;
-    const gpm2_race_speech_wave_build_in_t *wave_build;
-    const gpm2_media_close_in_t *media_close;
-} gpm2_race_restart_speech_sound_in_t;
-
-typedef struct {
-    int32_t early_return;
-    int32_t wave_build_calls;
-    int32_t wave_build_result;
-    gpm2_race_speech_wave_build_out_t wave_build;
-    int32_t copied_speech;
-    int32_t speech_state_zero_writes;
-    int32_t network_active;
-    int32_t timer_calls;
-    uint32_t timer_window;
-    uint32_t timer_id;
-    uint32_t timer_milliseconds;
-    int32_t media_close_calls;
-    gpm2_media_close_out_t media_close;
-    int32_t sound_level;
-    int32_t sndplay_calls;
-    uint32_t sndplay_flags;
-    int32_t restart_sound_write;
-    int32_t restart_sound;
-    int32_t last_music_index;
-    gpm2_race_speech_pause_out_t pause;
-} gpm2_race_restart_speech_sound_out_t;
-
-int32_t gpm2_race_restart_speech_sound(int32_t first_arg, int32_t second_arg,
-                                       const gpm2_race_restart_speech_sound_in_t *in,
-                                       gpm2_race_restart_speech_sound_out_t *out);
-
-typedef struct {
-    int32_t network_active;
-    int32_t speech_trigger;
-    int32_t network_mode;
-    uint8_t speech_mode;
-    int32_t send_enabled;
-    int32_t send_busy;
-    uint32_t speech_flags;
-    int32_t cycles[9];
-    int32_t random_count;
-    int32_t random_values[8];
-    char speech[1024];
-    const gpm2_race_restart_speech_sound_in_t *restart_sound;
-    const void *network_send;
-} gpm2_race_commentary_dispatch_in_t;
-
-typedef struct {
-    int32_t entered;
-    int32_t dispatch_completed;
-    int32_t tail_entered;
-    int32_t cycles[9];
-    int32_t random_calls;
-    uint8_t truncation_flag;
-    char speech[1024];
-    int32_t network_send_calls;
-    int32_t network_first_arg;
-    int32_t network_second_arg;
-    int32_t network_message_id;
-    int32_t network_fourth_arg;
-    int32_t network_payload_size;
-    int32_t network_payload[7];
-    int32_t network_reconstructed;
-    int32_t network_result;
-    int32_t network_remote_send_calls;
-    int32_t network_remote_packet_size;
-    int32_t restart_sound_zero_writes;
-    int32_t restart_sound_calls;
-    int32_t restart_sound_first_arg;
-    int32_t restart_sound_second_arg;
-    int32_t restart_reconstructed;
-    int32_t restart_result;
-    gpm2_race_restart_speech_sound_out_t restart;
-    gpm2_race_speech_pause_out_t pause;
-} gpm2_race_commentary_dispatch_out_t;
-
-int32_t gpm2_race_commentary_dispatch(int32_t type, uint32_t flags, int32_t arg3,
-                                      int32_t arg4, int32_t arg5, int32_t arg6,
-                                      int32_t arg7,
-                                      const gpm2_race_commentary_dispatch_in_t *in,
-                                      gpm2_race_commentary_dispatch_out_t *);
-
-
-typedef struct {
-    int32_t restart_sound;
-    int32_t last_music_index;
-    int32_t window;
-} gpm2_race_speech_status_in_t;
-
-typedef struct {
-    int32_t window;
-    char text[200];
-} gpm2_race_speech_status_out_t;
-
-int32_t gpm2_race_speech_status_window_text(const gpm2_race_speech_status_in_t *in, gpm2_race_speech_status_out_t *out);
-
-/* Speech number fragment helpers used by commentary dispatch. append is
-   oracle-significant only in its low byte: zero replaces the speech buffer,
-   nonzero appends. The controlled functions return 1 for valid memory and -1
-   for invalid or insufficient controlled backing. */
-int32_t gpm2_race_speech_fragment_d(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_and(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_t(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_plain(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_ftwoc(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_ftens(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_fcheq(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_false(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_stall(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_pass(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_weat(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_form(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_intro(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_ord(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_th(int32_t value, int32_t append, char *speech, int32_t capacity, uint8_t *over_sixteen_flag);
-int32_t gpm2_race_speech_fragment_pos(int32_t value, int32_t append, char *speech, int32_t capacity, uint8_t *over_sixteen_flag);
-int32_t gpm2_race_speech_fragment_g(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_ceuro(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_lap(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_fpits(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_pit(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_ftyre(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_reti(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_early(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_midd(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_endd(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_send(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_rend(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_qual(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_seas(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_race(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_fover(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_time(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_fspin(int32_t value, int32_t append, char *speech, int32_t capacity);
-int32_t gpm2_race_speech_fragment_fblow(int32_t value, int32_t append, char *speech, int32_t capacity);
-
-/* FUN_00517340 controlled race command processor. The command queue, team,
-   car, driver and media memories are controlled because the oracle freely
-   indexes fixed global memory. Commands outside 1..10 leave the oracle FLI
-   path uninitialized and are rejected here as undefined controlled input. */
-typedef struct {
-    const int32_t *queue_count;
-    const uint8_t *command_queue;
-    int32_t command_queue_capacity;
-    uint32_t *index_647488;
-    uint8_t *command_6510d0;
-    const uint8_t *cars;
-    int32_t car_count;
-    const uint8_t *team_records;
-    int32_t team_count;
-    const uint8_t *driver_records;
-    const uint8_t *normal_names;
-    const uint8_t *special_names;
-    char *current_media;
-    int32_t current_media_capacity;
-    const gpm2_media_play_open_in_t *media_open;
-    const char *message_formats[7];
-    uint32_t resource_instance_6f7348;
-    uint8_t *color_6dd4f8;
-    const gpm2_ui_palette_rect_fill_in_t *palette_fill;
-    const gpm2_ui_centered_text_draw_in_t *centered_text;
-    uint32_t backbuffer_6dacd0;
-    uint32_t wing_target_6f7380;
-    const gpm2_race_commentary_dispatch_in_t *commentary_dispatch;
-} gpm2_race_command_processor_in_t;
-typedef struct {
-    int32_t count_calls;
-    int32_t scan_iterations;
-    int32_t duplicate_skips;
-    uint8_t command;
-    int32_t param1;
-    int32_t param2;
-    int32_t team1;
-    int32_t team2;
-    char fli_path[200];
-    int32_t fli_letters[2];
-    int32_t media_duplicate;
-    int32_t media_open_result;
-    gpm2_media_play_open_out_t media_open;
-    int32_t loadstring_calls;
-    int32_t resource_id;
-    int32_t driver_lookup_calls;
-    int32_t driver_ids[2];
-    int32_t driver_name_indexes[2];
-    int32_t driver_tables[2];
-    char message[300];
-    int32_t color_write;
-    int32_t palette_result;
-    gpm2_ui_palette_rect_fill_out_t palette_fill;
-    int32_t text_result;
-    gpm2_ui_centered_text_draw_out_t centered_text;
-    int32_t blit_calls;
-    uint32_t blit_args[8];
-    int32_t commentary_calls;
-    int32_t commentary_args[7];
-    int32_t commentary_reconstructed;
-    int32_t commentary_result;
-    gpm2_race_commentary_dispatch_out_t commentary;
-    int32_t queue_increment;
-} gpm2_race_command_processor_out_t;
-int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,
-                                     gpm2_race_command_processor_out_t *out);
-
 typedef struct{uint8_t *busy_71be94;uint32_t *gate_57b2ee;uint8_t *command_6510d0;uint32_t *dword_5caf60;}gpm2_race_command_cleanup_in_t;
 typedef struct{int32_t entered;int32_t delay_calls;int32_t prep_calls[5];int32_t command14_calls[2];int32_t command_range_calls[8];int32_t tail_calls[3];int32_t dword_writes;}gpm2_race_command_cleanup_out_t;
 int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_race_command_cleanup_out_t *out);
-
-
-/* FUN_005181a0 controlled media-completion callback. In network mode it only
-   enters when record-base dword +0x20 (0x0058abe0) equals the race-screen
-   callback VA 0x00481250 and dword 0x0071be78 is zero. The oracle is void;
-   the reconstruction returns 1 for valid controlled input and -1 for invalid
-   controlled input. */
-typedef struct {
-    uint32_t network_57b2ee;
-    uint32_t callback_58abe0;
-    uint32_t field_71be78;
-    uint8_t *command_6510d0;
-    int32_t command_processor_result;
-    const gpm2_race_command_processor_in_t *command_processor;
-    const gpm2_race_command_cleanup_in_t *command_cleanup;
-} gpm2_race_command_media_callback_in_t;
-typedef struct {
-    int32_t entered;
-    int32_t command_processor_calls;
-    int32_t command_processor_result;
-    int32_t command_processor_reconstructed;
-    gpm2_race_command_processor_out_t command_processor;
-    int32_t command_write;
-    gpm2_race_command_cleanup_out_t cleanup;
-} gpm2_race_command_media_callback_out_t;
-int32_t gpm2_race_command_media_callback(const gpm2_race_command_media_callback_in_t *in,
-                                          gpm2_race_command_media_callback_out_t *out);
-
-
-/* FUN_00517fd0 controlled weather-status panel draw. It counts the leading
-   FUN_004f50e0(0) focus boundary even when command byte 0x006510d0 is not
-   0x14. The draw body reconstructs the 5-by-5 current/target weather
-   transition table and uses resource base 0x26b6. */
-typedef struct {
-    uint8_t command_6510d0;
-    int8_t current_weather_645fca;
-    int8_t target_weather_66d3b6;
-    uint8_t *color_6dd4f8;
-    const gpm2_ui_window_region_update_in_t *region_update;
-    const gpm2_ui_line_draw_in_t *line_draw;
-    const gpm2_ui_text_render_in_t *text_render;
-    uint32_t resource_instance_6f7348;
-    const char *weather_labels[4];
-} gpm2_race_weather_status_draw_in_t;
-typedef struct {
-    int32_t entered;
-    int32_t focus_helper_calls;
-    int32_t focus_helper_arg;
-    char weather_file[32];
-    int32_t sprintf_arg;
-    int32_t region_update_result;
-    gpm2_ui_window_region_update_out_t region_update;
-    int32_t strip_result;
-    gpm2_ui_line_strip_out_t strip;
-    int32_t border_result;
-    gpm2_ui_border_draw_out_t border;
-    int32_t color_writes;
-    int32_t weather_table_value;
-    int32_t resource_id;
-    int32_t loadstring_calls;
-    uint32_t loadstring_instance;
-    char weather_label[256];
-    int32_t text_result;
-    gpm2_ui_text_render_out_t text_render;
-} gpm2_race_weather_status_draw_out_t;
-int32_t gpm2_race_weather_status_draw(const gpm2_race_weather_status_draw_in_t *in,
-                                       gpm2_race_weather_status_draw_out_t *out);
 
 typedef struct {
     uint16_t *flags_66e508;
@@ -2585,7 +3369,6 @@ typedef struct {
     uint32_t *field_61b250;
     uint32_t *field_61b258;
     int32_t helper517340_result;
-    const gpm2_race_command_processor_in_t *command_processor;
     const gpm2_race_command_cleanup_in_t *command_cleanup;
 } gpm2_race_zero_event_queue_handler_in_t;
 
@@ -2639,8 +3422,6 @@ typedef struct {
     gpm2_ui_window_region_update_out_t window_region_update;
     int32_t helper517340_calls;
     int32_t helper517340_result;
-    int32_t command_processor_reconstructed;
-    gpm2_race_command_processor_out_t command_processor;
     int32_t helper518200_calls;
     int32_t command_cleanup_result;
     gpm2_race_command_cleanup_out_t command_cleanup;
@@ -2948,87 +3729,1044 @@ int32_t gpm2_race_positive_queue_branch(const gpm2_race_positive_queue_branch_in
                                         gpm2_race_positive_queue_branch_out_t *out);
 
 
+typedef struct{uint32_t restart_sound_5caf60;uint32_t last_music_index_61b258;uint32_t window_6e932c;}gpm2_race_commentary_title_in_t;
+typedef struct{int32_t sleep_events;uint32_t sleep_arg;int32_t sprintf_events;int32_t setwindowtext_events;uint32_t setwindowtext_args[2];char title[128];}gpm2_race_commentary_title_out_t;
+int32_t gpm2_race_commentary_sleep_tick(const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
+int32_t gpm2_race_commentary_sound_on_title(const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
+int32_t gpm2_race_commentary_sound_off_title(int32_t index,const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
+
+typedef struct{
+ uint8_t *sound_5caf70;uint8_t *overflow_61b260;uint32_t dword_7191ec;
+ uint32_t variant_719388;uint32_t variant_71938c;uint32_t variant_719390;uint32_t variant_719394;uint32_t variant_719398;uint32_t variant_71939c;uint32_t variant_7193a0;uint32_t variant_7193a4;uint32_t variant_7193a8;
+ uint16_t word_67d9d6;uint16_t word_66d40a;uint8_t byte_66dc37;uint32_t network_mode_57b2ee;uint32_t network_flag_57b2e6;uint16_t sound_flags_6b4754;uint32_t playback_state_5caf60;gpm2_rng_t *rng;
+}gpm2_race_commentary_dispatch_in_t;
+typedef struct{
+ int32_t entered;int32_t case_reached;int32_t terminal_reached;int32_t network_forward_events;uint32_t network_forward_args[6];int32_t playback_events;uint32_t playback_args[2];int32_t sleep_events;char sleep_label[32];uint32_t playback_state_5caf60;uint32_t variants[9];uint8_t overflow_61b260;uint32_t flags_after;int32_t rand_calls;int32_t effective_arg3;char sound_result[256];
+}gpm2_race_commentary_dispatch_out_t;
+int32_t gpm2_race_commentary_dispatch(uint32_t type,uint32_t flags,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6,int32_t arg7,const gpm2_race_commentary_dispatch_in_t *in,gpm2_race_commentary_dispatch_out_t *out);
+
+typedef struct{uint8_t *sound_5caf70;uint8_t *overflow_61b260;}gpm2_race_commentary_digit_sound_in_t;
+typedef struct{int32_t strcpy_events;int32_t strcat_events;int32_t itoa_events;int32_t append_mode;char filename[64];char sound_result[128];}gpm2_race_commentary_digit_sound_out_t;
+int32_t gpm2_race_commentary_digit_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_and_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_fpits_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_pit_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_fover_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_ftyre_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_fspin_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_fblow_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_ftwoc_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_ftens_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_fcheq_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_false_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_stall_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_pass_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_weat_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_form_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_intro_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_ord_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_reti_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_early_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_midd_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_endd_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_send_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_rend_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_time_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_qual_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_seas_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_race_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_th_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_pos_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_number_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_lap_sound(int32_t value,int8_t append,int32_t lane,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_g_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_cost_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+int32_t gpm2_race_commentary_t_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out);
+
+typedef struct{uint16_t mode_word_6b4754;uint32_t *current_5caf60;uint32_t *playback_61b258;uint8_t *sound_5caf70;int32_t loader_result;uint32_t *field_61b254;uint32_t field_61b248;uint32_t *field_7191ec;uint8_t *text_7192c0;uint8_t *text_7191f8;uint32_t window_6e932c;uint32_t *field_5cb114;uint8_t *header_5cb0e0;}gpm2_race_play_speech_in_t;
+typedef struct{int32_t entered;int32_t loader_events;int32_t loader_args[3];int32_t copy_events;char text_7192c0[128];char text_7191f8[128];int32_t sendmessage_events;uint32_t sendmessage_args[4];int32_t helper38b0_events;int32_t buffer_helper_events;int32_t sleep_events;int32_t current_value;uint32_t playback_value;uint32_t field5cb114_value;}gpm2_race_play_speech_out_t;
+int32_t gpm2_race_play_speech(int32_t sound_index,int32_t voice_index,const gpm2_race_play_speech_in_t *in,gpm2_race_play_speech_out_t *out);
+
+typedef struct{uint16_t *device_7191f4;uint32_t *field_61b23c;}gpm2_race_speech_device_in_t;
+typedef struct{int32_t helper38f0_events;int32_t device_command_events;uint32_t device_command_args[4];uint16_t device_value;uint32_t field_value;}gpm2_race_speech_device_out_t;
+int32_t gpm2_race_speech_device_reset(const gpm2_race_speech_device_in_t *in,gpm2_race_speech_device_out_t *out);
+int32_t gpm2_race_speech_device_close(const gpm2_race_speech_device_in_t *in,gpm2_race_speech_device_out_t *out);
+
+typedef struct{uint16_t *device_7191f4;uint8_t *flag_5caf64;uint32_t *playback_61b258;uint32_t *current_5caf60;uint32_t *field_61b250;uint32_t *field_61b23c;uint16_t mode_word_6b4754;uint32_t window_6e932c;uint8_t *text_7191f8;}gpm2_race_speech_control_in_t;
+typedef struct{int32_t device_command_events;uint32_t device_command_args[4];int32_t helper3770_events;uint32_t helper3770_args[3];int32_t reset_events;int32_t copy_events;int32_t sleep_events;uint16_t device_value;uint8_t flag_value;uint32_t playback_value;uint32_t current_value;uint32_t field_value;char text[128];}gpm2_race_speech_control_out_t;
+int32_t gpm2_race_speech_device_mode_set(const gpm2_race_speech_control_in_t *in,gpm2_race_speech_control_out_t *out);
+int32_t gpm2_race_speech_device_mode_clear(const gpm2_race_speech_control_in_t *in,gpm2_race_speech_control_out_t *out);
+int32_t gpm2_race_speech_restart(const gpm2_race_speech_control_in_t *in,gpm2_race_speech_control_out_t *out);
+int32_t gpm2_race_speech_terminate(const gpm2_race_speech_control_in_t *in,gpm2_race_speech_control_out_t *out);
+
+typedef struct{uint16_t *device_7191f4;uint32_t *field_61b23c;uint32_t field_61b230;int32_t open_result;uint16_t opened_device;int32_t play_result;}gpm2_race_speech_play_in_t;
+typedef struct{int32_t sleep_events;int32_t close_events;int32_t open_events;uint32_t open_args[4];int32_t play_events;uint32_t play_args[4];int32_t result;uint16_t device_value;uint32_t field_value;}gpm2_race_speech_play_out_t;
+int32_t gpm2_race_speech_play(int32_t flags,uint32_t window,uint32_t text,const gpm2_race_speech_play_in_t *in,gpm2_race_speech_play_out_t *out);
+
+typedef struct{int8_t mode_7191f0;uint8_t *destination_5cafe0;}gpm2_race_speech_path_in_t;
+typedef struct{int32_t copy_events;int32_t append_events;char path[128];}gpm2_race_speech_path_out_t;
+int32_t gpm2_race_speech_path_compose(const char *suffix,const gpm2_race_speech_path_in_t *in,gpm2_race_speech_path_out_t *out);
+
+typedef struct{int32_t entered;}gpm2_race_speech_empty_out_t;
+int32_t gpm2_race_speech_empty(gpm2_race_speech_empty_out_t *out);
+
+typedef struct{int32_t forward_events;char filename[32];int32_t second_arg;}gpm2_race_speech_null_out_t;
+int32_t gpm2_race_speech_null_sound(gpm2_race_speech_null_out_t *out);
+
+typedef struct{uint16_t mode_word_6b4754;int32_t direct_open_result;int32_t fallback_open_result;}gpm2_race_wal_file_in_t;
+typedef struct{int32_t direct_open_events;int32_t fallback_open_events;int32_t close_events;int32_t forward_events;uint32_t forward_flags;char path[128];int32_t result;}gpm2_race_wal_file_out_t;
+int32_t gpm2_race_wal_file_dispatch(const char *filename,uint32_t flags,const gpm2_race_wal_file_in_t *in,gpm2_race_wal_file_out_t *out);
+
+typedef struct{gpm2_rng_t *rng;int16_t selector_word_69eb24;uint32_t *playback_61b258;uint32_t current_5caf60;}gpm2_race_music_select_in_t;
+typedef struct{int32_t rand_calls;uint32_t playback_value;int32_t selector;int32_t forward_events;int32_t sound_id;int32_t second_arg;int32_t sleep_events;}gpm2_race_music_select_out_t;
+int32_t gpm2_race_music_select(const gpm2_race_music_select_in_t *in,gpm2_race_music_select_out_t *out);
+
+typedef struct{uint32_t field_61b23c;uint32_t field_61b250;uint32_t playback_61b258;uint32_t current_5caf60;uint32_t last_61b25c;int32_t strcmp_result;uint32_t window_6e932c;}gpm2_race_music_advance_in_t;
+typedef struct{int32_t helper3690_events;int32_t play_events;int32_t sound_id;int32_t icon_events;int32_t close_events;int32_t speech_play_events;}gpm2_race_music_advance_out_t;
+int32_t gpm2_race_music_advance(const gpm2_race_music_advance_in_t *in,gpm2_race_music_advance_out_t *out);
+
+typedef struct{const uint8_t *table_69f2a6;}gpm2_race_track_music_in_t;
+typedef struct{int32_t selector;int32_t forward_events;int32_t sound_id;int32_t second_arg;}gpm2_race_track_music_out_t;
+int32_t gpm2_race_track_music_select(uint32_t index,const gpm2_race_track_music_in_t *in,gpm2_race_track_music_out_t *out);
+
+typedef struct{uint32_t *total_61b234;uint8_t *buffer_5cb0e0;uint32_t buffer_size;uint8_t *flag_5cafd4;const uint8_t *file_image;uint32_t file_size;int32_t open_result;}gpm2_race_sound_concat_in_t;
+typedef struct{int32_t open_events;int32_t header_read_events;int32_t payload_read_events;int32_t close_events;uint32_t initial_total;uint32_t final_total;uint32_t rate;uint32_t base_field04;uint32_t base_field28;uint32_t base_field2c;uint32_t base_field34;uint8_t payload[16];int32_t result;}gpm2_race_sound_concat_out_t;
+int32_t gpm2_race_sound_concat_file(int32_t sound_index,const char *path,int32_t voice_index,const gpm2_race_sound_concat_in_t *in,gpm2_race_sound_concat_out_t *out);
+
+typedef struct{const uint8_t *image;uint32_t size;int32_t open_result;}gpm2_race_sound_file_t;
+typedef struct{int8_t mode_7191f0;uint8_t *buffer_5cb0e0;uint32_t buffer_size;uint8_t *mix_5f3190;uint32_t mix_size;gpm2_race_sound_file_t files[8];}gpm2_race_sound_loader_in_t;
+typedef struct{int32_t open_events;int32_t close_events;int32_t concat_calls;int32_t concat_results[8];uint32_t concat_rates[8];uint32_t final_total;uint32_t duration_61b248;uint8_t mixed[16];int32_t result;}gpm2_race_sound_loader_out_t;
+int32_t gpm2_race_sound_load(int32_t sound_index,const char *sound_text,int32_t voice_index,const gpm2_race_sound_loader_in_t *in,gpm2_race_sound_loader_out_t *out);
+typedef struct{const uint8_t *compressed;uint32_t compressed_len;}gpm2_race_sound_decode_in_t;
+typedef struct{uint8_t output[1024];uint32_t output_len;int32_t result;}gpm2_race_sound_codec_out_t;
+typedef struct{const uint8_t *raw;}gpm2_race_sound_encode_in_t;
+int32_t gpm2_race_sound_decode(const gpm2_race_sound_decode_in_t *in,gpm2_race_sound_codec_out_t *out);
+int32_t gpm2_race_sound_encode(const gpm2_race_sound_encode_in_t *in,gpm2_race_sound_codec_out_t *out);
+typedef struct{uint32_t window_6e932c;uint32_t arg0;uint32_t device_61b23c;uint16_t mode_6b4754;uint16_t device_7191f4;int32_t media_result;int32_t helper4b81e0_result;int32_t helper4b3690_result;}gpm2_race_sound_media_in_t;
+typedef struct{int32_t media539a80_events;uint32_t media539a80_args[6];int32_t media539a86_events;uint32_t media539a86_args[2];int32_t media539a8c_events;uint32_t media539a8c_args[4];uint32_t value_61b230_unknown;uint32_t playback_61b258;int32_t helper4b81e0_events;uint32_t helper4b81e0_args[1];int32_t helper4b3690_events;uint32_t helper4b3690_args[2];uint32_t second_arg_after;int32_t result;}gpm2_race_sound_media_out_t;
+int32_t gpm2_race_media_initialize(const gpm2_race_sound_media_in_t *in,gpm2_race_sound_media_out_t *out);
+int32_t gpm2_race_media_command3(uint32_t arg0,const gpm2_race_sound_media_in_t *in,gpm2_race_sound_media_out_t *out);
+int32_t gpm2_race_sound_start(uint32_t arg0,uint32_t arg1,const gpm2_race_sound_media_in_t *in,gpm2_race_sound_media_out_t *out);
+typedef struct{uint32_t index_69c994;uint32_t index_69c998;int32_t write_result;}gpm2_save_write_in_t;
+typedef struct{int32_t write_events;uint32_t write_args[3];int32_t result;}gpm2_save_write_out_t;
+int32_t gpm2_save_write_current(uint32_t handle,const gpm2_save_write_in_t *in,gpm2_save_write_out_t *out);
+typedef struct{uint8_t old_record[144];uint8_t new_record[144];}gpm2_save_diff_in_t;
+typedef struct{int32_t score;int32_t result;}gpm2_save_diff_out_t;
+int32_t gpm2_save_diff_score(const gpm2_save_diff_in_t *in,gpm2_save_diff_out_t *out);
+int32_t gpm2_save_extension_gps(char *path,char *out_path,uint32_t out_size);
+typedef struct{int32_t input_handle;int32_t output_handle;uint32_t read_len;int32_t write_results[8];const uint8_t *raw;}gpm2_save_compress_in_t;
+typedef struct{int32_t open_events;int32_t close_events;int32_t read_events;int32_t encode_events;int32_t write_events;uint32_t write_lens[8];uint8_t write_heads[8][4];uint32_t encoded_len;int32_t delete_events;int32_t result;}gpm2_save_compress_out_t;
+int32_t gpm2_save_compress_write(const gpm2_save_compress_in_t *in,gpm2_save_compress_out_t *out);
+typedef struct{uint32_t index_69c994;uint32_t index_69c998;uint8_t loaded_record[144];uint8_t current_record[144];uint32_t table_values[4];int32_t helper4c1760_result;int32_t helper459eb0_result;int32_t write_result;}gpm2_save_migrate_in_t;
+typedef struct{int32_t read_events;uint32_t read_args[3];int32_t backup_copy_events;uint32_t table_copy_events;int32_t diffscore_events;int32_t helper4c1760_events;int32_t helper4c17b0_events;int32_t helper459eb0_events;int32_t helper46ee00_events;int32_t dialog_events;uint32_t dialog_resource;uint8_t migrated[144];int32_t restore_copy_events;int32_t result;}gpm2_save_migrate_out_t;
+int32_t gpm2_save_migrate(uint32_t handle,const gpm2_save_migrate_in_t *in,gpm2_save_migrate_out_t *out);
+typedef struct{uint16_t len1;uint16_t len2;uint32_t dynamic_destination;}gpm2_save_load_in_t;
+typedef struct{int32_t read_events;uint8_t types[128];uint32_t lens[128];uint32_t addrs[128];int32_t helper4a7780_events;uint32_t helper_after_index;uint8_t byte_64604e;uint16_t word_645d02;int32_t result;}gpm2_save_load_out_t;
+int32_t gpm2_save_load_table(uint32_t handle,const gpm2_save_load_in_t *in,gpm2_save_load_out_t *out);
+typedef struct{int16_t index_645d00;uint32_t base_638ba8;int16_t record_value;uint8_t table_byte;}gpm2_save_indexed_lookup_in_t;
+typedef struct{uint32_t record_offset;uint32_t record_addr;uint32_t table_offset;uint32_t table_addr;int32_t result;}gpm2_save_indexed_lookup_out_t;
+int32_t gpm2_save_indexed_lookup(const gpm2_save_indexed_lookup_in_t *in,gpm2_save_indexed_lookup_out_t *out);
+typedef struct{uint32_t key1;uint32_t key2;int16_t current_index;uint32_t base_638ba8;int16_t count_66d26a;int16_t current_field24;int16_t current_field22;uint8_t current_table_byte;int16_t record_field24[8];int16_t record_field22[8];uint8_t record_table_byte[8];}gpm2_save_conditional_read_in_t;
+typedef struct{int32_t read_events;uint32_t read_lens[4];uint32_t read_addrs[4];int32_t dialog_events;int32_t gettext_events;uint32_t gettext_controls[2];int32_t scan_count;int32_t match_index;uint32_t current_record_addr;uint32_t current_table_addr;uint32_t match_record_base;uint32_t match_table_addr;int32_t result;}gpm2_save_conditional_read_out_t;
+int32_t gpm2_save_conditional_read(uint32_t handle,const gpm2_save_conditional_read_in_t *in,gpm2_save_conditional_read_out_t *out);
+typedef struct{int32_t write_results[40];}gpm2_save_write_table_in_t;
+typedef struct{int32_t write_events;uint8_t types[40];uint32_t lens[40];uint32_t addrs[40];uint16_t header_values[2];int32_t failure_index;int32_t result;}gpm2_save_write_table_out_t;
+int32_t gpm2_save_write_table(uint32_t handle,const gpm2_save_write_table_in_t *in,gpm2_save_write_table_out_t *out);
+typedef struct{uint16_t dynamic_len1;uint32_t dynamic_destination;int32_t write_results[128];}gpm2_save_write_load_table_in_t;
+typedef struct{int32_t write_events;uint8_t types[128];uint32_t lens[128];uint32_t addrs[128];uint16_t header_values[2];uint16_t fixed_len2;int32_t helper539c78_events;uint32_t helper_after_index;int32_t failure_index;int32_t result;}gpm2_save_write_load_table_out_t;
+int32_t gpm2_save_write_load_table(uint32_t handle,const gpm2_save_write_load_table_in_t *in,gpm2_save_write_load_table_out_t *out);
+typedef struct{int32_t key;int8_t values[78];}gpm2_table_lookup_in_t;
+typedef struct{int32_t result;int32_t scanned;int32_t match_index;uint32_t table_base;uint32_t stride;}gpm2_table_lookup_out_t;
+int32_t gpm2_lookup_6b3d31(const gpm2_table_lookup_in_t *in,gpm2_table_lookup_out_t *out);
+int32_t gpm2_lookup_6ac4e1(const gpm2_table_lookup_in_t *in,gpm2_table_lookup_out_t *out);
+int32_t gpm2_lookup_6ad151(const gpm2_table_lookup_in_t *in,gpm2_table_lookup_out_t *out);
+int32_t gpm2_lookup_69d241(const gpm2_table_lookup_in_t *in,gpm2_table_lookup_out_t *out);
+typedef struct{uint32_t key1;uint32_t key2;uint8_t first[78];uint8_t second[78];}gpm2_pair_lookup_in_t;
+typedef struct{int32_t result;int32_t scanned;int32_t match_index;uint32_t table_base;uint32_t stride;}gpm2_pair_lookup_out_t;
+int32_t gpm2_lookup_pair_6adb21(const gpm2_pair_lookup_in_t *in,gpm2_pair_lookup_out_t *out);
+typedef struct{uint8_t byte_5ca008;uint32_t dword_5ca098;uint8_t byte_5ca182;}gpm2_commentary_reset_out_t;
+void gpm2_commentary_reset(gpm2_commentary_reset_out_t *out);
+typedef struct{uint32_t type;uint32_t arg1;uint32_t arg2;int32_t predicate_result;}gpm2_commentary_dispatch_in_t;
+typedef struct{int32_t lane;int32_t reset_writes;int32_t predicate_events;int32_t write_events;uint32_t table;uint32_t args[3];}gpm2_commentary_dispatch_out_t;
+void gpm2_commentary_event_dispatch(const gpm2_commentary_dispatch_in_t *in,gpm2_commentary_dispatch_out_t *out);
+typedef struct{uint8_t gate_byte;uint8_t record_index;uint8_t first;uint8_t second;uint8_t third;int32_t trailing[10];}gpm2_commentary_event_write_in_t;
+typedef struct{int32_t accepted;uint32_t record_offset;uint8_t bytes[3];int32_t stored_count;int32_t trailing[10];int32_t next_index;int32_t dword_increment_events;}gpm2_commentary_event_write_out_t;
+void gpm2_commentary_event_write(const gpm2_commentary_event_write_in_t *in,gpm2_commentary_event_write_out_t *out);
+int32_t gpm2_commentary_word_5b7960(int16_t value);
+typedef struct{int16_t count;uint8_t key;int16_t values[16];}gpm2_commentary_predicate_in_t;
+typedef struct{int32_t result;int32_t scanned;int32_t match_index;uint32_t match_offset;}gpm2_commentary_predicate_out_t;
+int32_t gpm2_commentary_predicate_4e7850(const gpm2_commentary_predicate_in_t *in,gpm2_commentary_predicate_out_t *out);
+typedef struct{uint32_t arg;int32_t helper_result;}gpm2_commentary_mode_in_t;
+typedef struct{uint32_t call_args[2];int32_t result;}gpm2_commentary_mode_out_t;
+int32_t gpm2_commentary_mode_zero(const gpm2_commentary_mode_in_t *in,gpm2_commentary_mode_out_t *out);
+int32_t gpm2_commentary_mode_table(const gpm2_commentary_mode_in_t *in,gpm2_commentary_mode_out_t *out);
+typedef struct{uint32_t arg;uint32_t table;int16_t word_645d02;int16_t table_count;uint32_t value_6e8ed0;}gpm2_commentary_mode_entry_in_t;
+typedef struct{uint32_t stored_table;uint32_t stored_arg;uint32_t copied_value;int32_t grid_events;int32_t final_grid_events;uint32_t loader_args[3];uint32_t callbacks[3];int32_t ui4240_events;uint32_t ui4240_args[3][9];int32_t ui4800_events;uint32_t ui4800_args[2][5];int32_t mode_events;uint32_t mode_args[2];int32_t close450010_events;int32_t close44ead0_events;}gpm2_commentary_mode_entry_out_t;
+void gpm2_commentary_mode_entry(const gpm2_commentary_mode_entry_in_t *in,gpm2_commentary_mode_entry_out_t *out);
+typedef struct{uint8_t enable_6ba644;uint32_t command_715078;}gpm2_commentary_command_in_t;
+typedef struct{int32_t helper4e82b0_events;int32_t helper4e8390_events;int32_t helper4e8320_events;int32_t dispatch_events;uint32_t dispatch_args[3];}gpm2_commentary_command_out_t;
+void gpm2_commentary_command_callback(const gpm2_commentary_command_in_t *in,gpm2_commentary_command_out_t *out);
+typedef struct{int32_t dispatch_events;uint32_t dispatch[64][3];int32_t formatter_events;uint32_t formatter[64][4];uint8_t byte_5b7980;}gpm2_commentary_command_loop_out_t;
+void gpm2_commentary_command_loop_4e82b0(gpm2_commentary_command_loop_out_t *out);
+void gpm2_commentary_command_loop_4e8320(gpm2_commentary_command_loop_out_t *out);
+void gpm2_commentary_command_loop_4e8390(gpm2_commentary_command_loop_out_t *out);
+typedef struct{uint8_t mode_6e8ef0;uint32_t index_715090;uint32_t index_717610;uint32_t table_a;uint32_t table_b;uint8_t flag_71ac70;uint8_t value_71ac74;int16_t word_645d02;int16_t table_count;uint32_t index_69c994;}gpm2_commentary_callback_in_t;
+typedef struct{uint32_t selected;uint32_t case_key;int32_t lane;int32_t copy_events;uint8_t byte_71ac70;uint8_t byte_71ac6c;int32_t helper450270_events;int32_t helper40b0a0_events;int32_t helper4c3df0_events;int32_t helper4ce7e0_events;int32_t mode20_events;uint32_t mode20_args[2];int32_t mode90_events;uint32_t mode90_args[2];int32_t close_events;uint32_t index_out;int32_t menu_events;int32_t helper4d21d0_events;int32_t helper450ad0_events;}gpm2_commentary_callback_out_t;
+void gpm2_commentary_mode_callback(const gpm2_commentary_callback_in_t *in,gpm2_commentary_callback_out_t *out);
+typedef struct{uint32_t index_69c994;uint32_t table_5bb144;uint8_t flags_ec;int16_t value_e8;int32_t helper414580_result;int32_t loader_result;uint8_t position_byte;uint8_t page_byte;int16_t word_645d02;uint32_t event_first;int16_t word_716120;}gpm2_commentary_paint_in_t;
+typedef struct{uint32_t record_offset;uint8_t byte_6dd4f8;int32_t lane;uint32_t command;uint32_t position_args[6];int16_t value_e8_out;int32_t format_events;uint32_t format_ids[2];int32_t loader_events;uint32_t draw_args[6];int32_t position;int32_t page;int32_t finance_events;uint32_t finance_args[4];uint32_t final4037b0[4];uint32_t final4039a0[4];}gpm2_commentary_paint_out_t;
+void gpm2_commentary_paint_callback(const gpm2_commentary_paint_in_t *in,gpm2_commentary_paint_out_t *out);
+typedef struct{uint32_t mode;uint32_t value;uint32_t callback;uint32_t value_6dc704;}gpm2_commentary_alt_init_in_t;
+typedef struct{uint32_t stored_callback;uint8_t stored_mode;uint32_t stored_value;uint16_t word_5b42f0;uint32_t formatter_args[4];uint32_t table_out;uint32_t loader_args[3];uint32_t callbacks[3];uint32_t ui_args[9];int32_t close_events;}gpm2_commentary_alt_init_out_t;
+void gpm2_commentary_alt_init(const gpm2_commentary_alt_init_in_t *in,gpm2_commentary_alt_init_out_t *out);
+typedef struct{uint8_t bytes_5b7980[3];uint8_t override_5bb142;uint32_t index_69c994;}gpm2_commentary_paint_preserve_in_t;
+typedef struct{int32_t paint_events;uint32_t index_during;uint8_t mode_during;uint32_t index_out;uint8_t bytes_out[3];}gpm2_commentary_paint_preserve_out_t;
+void gpm2_commentary_paint_preserve(const gpm2_commentary_paint_preserve_in_t *in,gpm2_commentary_paint_preserve_out_t *out);
+typedef struct{uint32_t mode_717610;uint8_t byte_5bb142;uint32_t value_5bb148;int16_t word_6dc7e0;int32_t helper4a6370_result;}gpm2_commentary_confirm_in_t;
+typedef struct{int32_t gettext_events;uint32_t controls[2];int32_t format_events;int32_t helper_value;int32_t dialog_events;int32_t finance_events;uint32_t finance_args[3];int32_t callback_events;}gpm2_commentary_confirm_out_t;
+void gpm2_commentary_confirm_callback(const gpm2_commentary_confirm_in_t *in,gpm2_commentary_confirm_out_t *out);
+typedef struct{char text[64];uint16_t width_by_len[64];uint32_t x;uint32_t y;uint8_t byte_mode;uint32_t font;uint32_t limit;}gpm2_commentary_wrap_in_t;
+typedef struct{uint8_t byte_6dd4f8;int32_t measure_events;int32_t draw_events;struct{uint32_t len;uint32_t x;uint32_t y;uint32_t font;}draws[8];int32_t split_events;uint32_t split_positions[8];int32_t restore_events;}gpm2_commentary_wrap_out_t;
+void gpm2_commentary_wrap_draw(const gpm2_commentary_wrap_in_t *in,gpm2_commentary_wrap_out_t *out);
+typedef struct{uint8_t byte_6dd4f8;int32_t gettext_events;uint32_t control;uint32_t draw_args[4];uint32_t helper411d80[2];}gpm2_commentary_hint_out_t;
+void gpm2_commentary_hint_paint(gpm2_commentary_hint_out_t *out);
+typedef struct{int16_t word_69eb24;uint8_t byte_6adb1e;}gpm2_commentary_menu_gate_in_t;
+typedef struct{int32_t gettext_events;uint32_t controls[2];int32_t dialog_events;int32_t helper406e20_events;int32_t menu_init_events;}gpm2_commentary_menu_gate_out_t;
+void gpm2_commentary_menu_gate(const gpm2_commentary_menu_gate_in_t *in,gpm2_commentary_menu_gate_out_t *out);
+typedef struct{int16_t word_645d02;uint32_t value_6dc704;}gpm2_commentary_menu_init_in_t;
+typedef struct{uint32_t dword_69c99c;uint32_t callbacks[3];uint32_t ui_args[9];int32_t loader_events;uint32_t loader_args[3];uint32_t second_ui_args[9];int32_t helper4508b0_events;int32_t close_events;}gpm2_commentary_menu_init_out_t;
+void gpm2_commentary_menu_init(const gpm2_commentary_menu_init_in_t *in,gpm2_commentary_menu_init_out_t *out);
+typedef struct{uint32_t mode_717610;uint32_t flag_7153fc;int16_t word_645d02;int8_t byte_6e8ef0;uint32_t index_715090;uint32_t selected_value;}gpm2_commentary_mode_dispatch_in_t;
+typedef struct{int32_t helper409dc0_events;int32_t helper4a3d20_events;int32_t call4e8400_events;int32_t call4c3df0_events;int32_t helper480000_events;int32_t helper450ad0_events;int32_t helper521050_events;}gpm2_commentary_mode_dispatch_out_t;
+void gpm2_commentary_mode_dispatch(const gpm2_commentary_mode_dispatch_in_t *in,gpm2_commentary_mode_dispatch_out_t *out);
+typedef struct{uint32_t mode_717610;uint32_t flag_7153fc;int16_t word_645d02;uint32_t selected_value;uint32_t offset_69c998;uint32_t count_69c99c;}gpm2_commentary_pager_in_t;
+typedef struct{int32_t helper409dc0_events;int32_t call4e8400_events;int32_t call4c3df0_events;int32_t helper480000_events;int32_t helper450ad0_events;int32_t helper521050_events;uint32_t offset_out;int32_t fe20_events;uint32_t fe20_args[4];int32_t fe90_events;uint32_t fe90_args[4];int32_t close_events;}gpm2_commentary_pager_out_t;
+void gpm2_commentary_pager_callback(const gpm2_commentary_pager_in_t *in,gpm2_commentary_pager_out_t *out);
+typedef struct{uint8_t group_58[78];uint8_t byte_22[78];uint8_t byte_21[78];uint16_t word_5a[78];uint8_t driver_state[256];}gpm2_commentary_counter_in_t;
+typedef struct{uint32_t count;uint32_t entries[16];}gpm2_commentary_counter_out_t;
+void gpm2_commentary_group_counter(const gpm2_commentary_counter_in_t *in,gpm2_commentary_counter_out_t *out);
+typedef struct{uint32_t value_6dc704;int16_t word_645d02;gpm2_commentary_counter_in_t counter;}gpm2_commentary_results_init_in_t;
+typedef struct{int32_t loader_events;uint32_t loader_args[2][3];uint32_t count_out;uint32_t offset_out;uint32_t callbacks[3];uint32_t ui_args[3][9];int32_t fe20_events;int32_t helper4508b0_events;int32_t close_events;}gpm2_commentary_results_init_out_t;
+void gpm2_commentary_results_init(const gpm2_commentary_results_init_in_t *in,gpm2_commentary_results_init_out_t *out);
+typedef struct{uint32_t value_6f7344;int16_t word_645d02;}gpm2_commentary_simple_init_in_t;
+typedef struct{uint32_t loader_args[3];uint32_t callbacks[3];uint32_t ui_args[9];int32_t helper4508b0_events;int32_t close_events;}gpm2_commentary_simple_init_out_t;
+void gpm2_commentary_simple_init(const gpm2_commentary_simple_init_in_t *in,gpm2_commentary_simple_init_out_t *out);
+typedef struct{uint32_t value_6dc704;int16_t word_645d02;gpm2_commentary_counter_in_t counter;}gpm2_commentary_extended_init_in_t;
+typedef struct{uint32_t count_out;uint32_t index_out;uint32_t offset_out;uint32_t loader_args[2][3];uint32_t callbacks[3];uint32_t ui_args[4][9];int32_t fe20_events;int32_t helper4508b0_events;int32_t close_events;}gpm2_commentary_extended_init_out_t;
+void gpm2_commentary_extended_init(const gpm2_commentary_extended_init_in_t *in,gpm2_commentary_extended_init_out_t *out);
+typedef struct{uint32_t mode_717610;uint32_t flag_7153fc;uint32_t index_69c994;}gpm2_commentary_toggle_command_in_t;
+typedef struct{int32_t helper409dc0_events;int32_t call4e8400_events;int32_t helper450ad0_events;uint32_t index_out;int32_t label_events;uint32_t label_control;uint32_t label_text;uint32_t offset_out;int32_t fe20_events;uint32_t fe20_first;int32_t fe90_events;uint32_t fe90_first;int32_t close_events;}gpm2_commentary_toggle_command_out_t;
+void gpm2_commentary_toggle_command(const gpm2_commentary_toggle_command_in_t *in,gpm2_commentary_toggle_command_out_t *out);
+typedef struct{uint32_t value_6e8ed0;uint8_t byte_6adb1e;uint32_t value_71760c;int16_t word_645d02;}gpm2_commentary_paged_init_in_t;
+typedef struct{uint32_t copied_value;uint32_t loader_args[3];uint32_t index_out;uint32_t callbacks[3];uint32_t ui_args[4][9];int32_t ui_events;int32_t fe20_events;uint32_t fe20_first;int32_t helper4508b0_events;int32_t close_events;}gpm2_commentary_paged_init_out_t;
+void gpm2_commentary_paged_init(const gpm2_commentary_paged_init_in_t *in,gpm2_commentary_paged_init_out_t *out);
+typedef struct{uint32_t mode_717610;uint32_t flag_7153fc;uint32_t index_69c994;uint8_t byte_6adb1e;}gpm2_commentary_scroll_command_in_t;
+typedef struct{int32_t helper409dc0_events;int32_t call4e8400_events;int32_t call4e4e90_events;int32_t helper450ad0_events;uint32_t index_out;int32_t fe20_events;uint32_t fe20_first;int32_t fe90_events;uint32_t fe90_first;int32_t close_events;}gpm2_commentary_scroll_command_out_t;
+void gpm2_commentary_scroll_command(const gpm2_commentary_scroll_command_in_t *in,gpm2_commentary_scroll_command_out_t *out);
+typedef struct{int32_t helper40bd30_events;uint32_t helper40bd30_arg;}gpm2_commentary_display_helper_out_t;
+void gpm2_commentary_display_helper(gpm2_commentary_display_helper_out_t *out);
+typedef struct{uint32_t mode_717610;int16_t word_645d02;}gpm2_commentary_simple_gate_in_t;
+typedef struct{int32_t helper407920_events;int32_t call4e8400_events;int32_t call4c3df0_events;}gpm2_commentary_simple_gate_out_t;
+void gpm2_commentary_simple_gate(const gpm2_commentary_simple_gate_in_t *in,gpm2_commentary_simple_gate_out_t *out);
+typedef struct{uint32_t flag_57b2ee;uint32_t value_6f7344;uint32_t value_713cf0;int16_t word_645d02;}gpm2_commentary_dual_init_in_t;
+typedef struct{uint8_t byte_5b0ae0;uint32_t dword_71be7c;uint32_t dword_5b0b04;int32_t helper4a2100_events;uint32_t loader_args[2][3];uint32_t callbacks[3];uint32_t ui_args[9];int32_t helper4508b0_events;int32_t close_events;int32_t timer_events;uint32_t timer_args[2];int32_t direct4eb040_events;int32_t helper411d80_events;uint32_t helper411d80_args[2];}gpm2_commentary_dual_init_out_t;
+void gpm2_commentary_dual_init(const gpm2_commentary_dual_init_in_t *in,gpm2_commentary_dual_init_out_t *out);
+typedef struct{uint32_t mode_717610;int16_t word_645d02;}gpm2_commentary_mode1_gate_in_t;
+typedef struct{int32_t call4e8400_events;int32_t call4c3df0_events;int32_t helper480000_events;}gpm2_commentary_mode1_gate_out_t;
+void gpm2_commentary_mode1_gate_a(const gpm2_commentary_mode1_gate_in_t *in,gpm2_commentary_mode1_gate_out_t *out);
+void gpm2_commentary_mode1_gate_b(const gpm2_commentary_mode1_gate_in_t *in,gpm2_commentary_mode1_gate_out_t *out);
+typedef struct{int32_t helper40bd30_events;uint32_t helper40bd30_arg;}gpm2_commentary_display47_out_t;
+void gpm2_commentary_display47(gpm2_commentary_display47_out_t *out);
+typedef struct{uint32_t mode_717610;}gpm2_commentary_refresh_gate_in_t;
+typedef struct{int32_t helper407920_events;int32_t call4c3df0_events;}gpm2_commentary_refresh_gate_out_t;
+void gpm2_commentary_refresh_gate(const gpm2_commentary_refresh_gate_in_t *in,gpm2_commentary_refresh_gate_out_t *out);
+typedef struct{uint32_t value_6f7344;}gpm2_commentary_loader_init_in_t;
+typedef struct{uint32_t loader_args[3];uint32_t callbacks[3];uint32_t ui_args[9];int32_t close_events;}gpm2_commentary_loader_init_out_t;
+void gpm2_commentary_loader_init(const gpm2_commentary_loader_init_in_t *in,gpm2_commentary_loader_init_out_t *out);
+typedef struct{int32_t helper4b3d40_events;uint32_t callbacks[3];uint32_t ui_args[9];int32_t close_events;}gpm2_commentary_standings_init_out_t;
+void gpm2_commentary_standings_init(gpm2_commentary_standings_init_out_t *out);
+typedef struct{uint32_t value_6f7344;}gpm2_commentary_timer_init_in_t;
+typedef struct{uint32_t helper4b3530_args[2];int32_t helper4ec420_events;uint8_t byte_5b0ae0;uint32_t dword_5b0b04;uint32_t callbacks[3];uint32_t ui_args[9];int32_t close_events;uint32_t loader_args[3];uint32_t timer_args[2];}gpm2_commentary_timer_init_out_t;
+void gpm2_commentary_timer_init(const gpm2_commentary_timer_init_in_t *in,gpm2_commentary_timer_init_out_t *out);
+int32_t gpm2_commentary_sort_compare(uint32_t first_score,uint32_t second_score);
+typedef struct{uint16_t word_5a[78];uint8_t byte_52[78];}gpm2_commentary_sort_build_in_t;
+typedef struct{uint32_t active_count;uint8_t order[78];uint32_t pointers[8];}gpm2_commentary_sort_build_out_t;
+void gpm2_commentary_sort_build(const gpm2_commentary_sort_build_in_t *in,gpm2_commentary_sort_build_out_t *out);
+typedef struct{uint8_t driver_state[13];uint16_t score_word[13];}gpm2_commentary_driver_order_in_t;
+typedef struct{uint32_t active_count;uint8_t order[13];uint32_t pointers[4];uint8_t order_bytes[13];}gpm2_commentary_driver_order_out_t;
+void gpm2_commentary_driver_order(const gpm2_commentary_driver_order_in_t *in,gpm2_commentary_driver_order_out_t *out);
+typedef struct{uint32_t value_6f7344;}gpm2_commentary_driver_init_in_t;
+typedef struct{int32_t order_events;uint8_t byte_5b0ae0;uint32_t dword_5b0b04;uint32_t callbacks[3];uint32_t ui_args[9];int32_t close_events;uint32_t loader_args[3];uint32_t timer_args[2];}gpm2_commentary_driver_init_out_t;
+void gpm2_commentary_driver_init(const gpm2_commentary_driver_init_in_t *in,gpm2_commentary_driver_init_out_t *out);
+void gpm2_commentary_display4e(gpm2_commentary_display47_out_t *out);
+typedef struct{uint32_t value_6f7344;}gpm2_commentary_timer2_init_in_t;
+typedef struct{uint32_t helper4b3530_args[2];uint8_t byte_5b0ae0;uint32_t dword_5b0b04;uint32_t callbacks[3];uint32_t ui_args[9];int32_t close_events;uint32_t loader_args[3];uint32_t timer_args[2];}gpm2_commentary_timer2_init_out_t;
+void gpm2_commentary_timer2_init(const gpm2_commentary_timer2_init_in_t *in,gpm2_commentary_timer2_init_out_t *out);
+void gpm2_commentary_display4f(gpm2_commentary_display47_out_t *out);
+typedef struct{uint32_t window_6e932c;}gpm2_timer_control_in_t;
+typedef struct{int32_t import720884_events;uint32_t import720884_args[2];}gpm2_timer_control_out_t;
+void gpm2_timer_control_close(const gpm2_timer_control_in_t *in,gpm2_timer_control_out_t *out);
+typedef struct{uint32_t window_6e932c;uint16_t word_5b03dc;uint32_t probe_result;}gpm2_timer_probe_in_t;
+typedef struct{int32_t import720880_events;uint32_t import720880_args[4];int32_t gettext_events;uint32_t control;int32_t dialog_events;int32_t cleanup_events;int32_t result;}gpm2_timer_probe_out_t;
+void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe_out_t *out);
+typedef struct{uint32_t args[7];int32_t inner_result;}gpm2_timer_start_wrapper_in_t;
+typedef struct{uint32_t forwarded[7];int32_t timer_events;uint32_t timer_args[2];uint32_t dword_5b03ec;int32_t result;}gpm2_timer_start_wrapper_out_t;
+void gpm2_timer_start_wrapper(const gpm2_timer_start_wrapper_in_t *in,gpm2_timer_start_wrapper_out_t *out);
+typedef struct{uint32_t value_5b03d8;}gpm2_timer_memory_in_t;
+typedef struct{uint32_t memory_args[3];}gpm2_timer_memory_out_t;
+void gpm2_timer_memory_fill(const gpm2_timer_memory_in_t *in,gpm2_timer_memory_out_t *out);
+void gpm2_timer_memory_copy(const gpm2_timer_memory_in_t *in,uint32_t source,gpm2_timer_memory_out_t *out);
+typedef struct{uint32_t flag_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;uint32_t final_callback;}gpm2_timer_cleanup_in_t;
+typedef struct{int32_t close_events;int32_t free_events;uint32_t flag_out;int32_t helper4ee530_events;int32_t final_callback_events;}gpm2_timer_cleanup_out_t;
+void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out);
+typedef struct{const uint8_t *data;uint8_t shift_5b04a8;uint32_t existing_713cf4;uint32_t value_5b03e0;uint32_t value_6dacd0;}gpm2_rle_palette_in_t;
+typedef struct{uint8_t table[1024];int32_t free_events;uint32_t create_args[2];uint32_t map1_args[3];uint32_t map2_args[3];uint32_t memory1_args[4];uint32_t memory2_args[4];}gpm2_rle_palette_out_t;
+void gpm2_rle_palette_load(const gpm2_rle_palette_in_t *in,gpm2_rle_palette_out_t *out);
+typedef struct{uint32_t kind;uint32_t x;uint32_t row;uint32_t data;int32_t count;}gpm2_rle_call_t;
+typedef struct{const uint8_t *data;int32_t line_count_5b0a84;uint32_t row_5b08d4;uint32_t limit_base_5b08d0;uint32_t xstart_5b04b0;}gpm2_rle_rows_in_t;
+typedef struct{uint32_t call_count;gpm2_rle_call_t calls[32];}gpm2_rle_rows_out_t;
+void gpm2_rle_rows_decode(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t *out);
+void gpm2_rle_rows_decode_alt(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t *out);
+void gpm2_rle_rows_decode_words(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t *out);
+typedef struct{uint32_t count;uint32_t types[16];uint32_t payload_offsets[16];uint16_t shift_writes[4];uint32_t shift_count;}gpm2_rle_dispatch_out_t;
+void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,gpm2_rle_dispatch_out_t *out);
+typedef struct{int32_t lookup1_result;int32_t lookup2_result;int32_t validate_result;uint32_t value_5b03e4;}gpm2_record_validate_in_t;
+typedef struct{int32_t lookup_calls;int32_t prefix_events;int32_t validate_events;int32_t cleanup_events;int32_t import720614_events;uint32_t stored_path_adjusted;int32_t result;}gpm2_record_validate_out_t;
+void gpm2_record_validate(uint8_t *record,const char *path,const gpm2_record_validate_in_t *in,gpm2_record_validate_out_t *out);
+typedef struct{uint32_t obj_713cf4;uint32_t window_5b03e0;uint8_t flags_5b04bc;uint32_t width_5b08d0;uint32_t height_5b0a84;uint32_t x_5b04b8;uint32_t y_5b04c4;uint32_t target_6dacd0;}gpm2_blit_select_in_t;
+typedef struct{int32_t map_events;int32_t kind;uint32_t args[10];}gpm2_blit_select_out_t;
+void gpm2_blit_select(const gpm2_blit_select_in_t *in,gpm2_blit_select_out_t *out);
+typedef struct{uint32_t base50;uint32_t read0;int32_t validate_result;}gpm2_offset_update_in_t;
+typedef struct{int32_t import_events;int32_t validate_events;uint32_t field54;int32_t result;}gpm2_offset_update_out_t;
+void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out_t *out);
+typedef struct{int32_t validate_result;uint32_t header0;uint32_t header1;int32_t memory_result;int32_t decode_result;int32_t dispatch_result;uint32_t flag_5b03e8;uint32_t frame_5b04ac;uint32_t end_5b08d8;uint32_t delay_5b04a4;uint8_t blit_flags;}gpm2_frame_decode_in_t;
+typedef struct{int32_t validate_events;int32_t memory_events;int32_t decode_events;int32_t dispatch_events;int32_t free_events;int32_t blit_kind;int32_t end_events;uint32_t frame_out;int32_t result;}gpm2_frame_decode_out_t;
+void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out);
+typedef struct{uint32_t frame_5b04ac;uint32_t end_5b08dc;int32_t first_decode_result;uint32_t active_5b03ec;uint32_t exit_7191ec;int32_t second_decode_result;}gpm2_timer_frame_in_t;
+typedef struct{int32_t first_decode_events;int32_t reset_events;int32_t offset_events;int32_t import_events;int32_t second_decode_events;int32_t finish_events;int32_t cleanup_events;uint32_t frame_out;}gpm2_timer_frame_out_t;
+void gpm2_timer_frame_callback(const gpm2_timer_frame_in_t *in,gpm2_timer_frame_out_t *out);
+typedef struct{int32_t contains_result;int32_t open1_result;int32_t open2_result;int32_t validate_result;}gpm2_config_load_in_t;
+typedef struct{int32_t contains_events;int32_t open_events;int32_t fallback_events;int32_t read_events;int32_t validate_events;int32_t init_events;uint32_t flag_out;int32_t result;}gpm2_config_load_out_t;
+void gpm2_config_load(const char *path,const gpm2_config_load_in_t *in,gpm2_config_load_out_t *out);
+typedef struct{uint32_t end_value;uint32_t delay_value;uint32_t values[3][8];}gpm2_config_table_in_t;
+typedef struct{uint32_t end_out;uint32_t delay_out;uint32_t record_events;uint32_t values[3][8];uint8_t nul_events;}gpm2_config_table_out_t;
+void gpm2_config_table_load(const gpm2_config_table_in_t *in,gpm2_config_table_out_t *out);
+typedef struct{uint32_t handle;}gpm2_config_close_in_t;typedef struct{int32_t close_events;uint32_t end_out;}gpm2_config_close_out_t;
+void gpm2_config_close(const gpm2_config_close_in_t *in,gpm2_config_close_out_t *out);
+typedef struct{uint8_t buffer[1024];}gpm2_draw_buffer_t;
+void gpm2_draw_pixel(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint8_t value);
+void gpm2_draw_literal(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,const uint8_t *data,uint16_t count);
+void gpm2_draw_repeat(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint8_t value,uint16_t count);
+void gpm2_draw_words(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint16_t value,int32_t count);
+typedef struct{int32_t empty_calls;uint32_t forwarded[3];uint32_t discarded_sum;}gpm2_empty_wrapper_out_t;
+void gpm2_empty_wrapper(uint32_t a,uint32_t b,uint32_t c,gpm2_empty_wrapper_out_t *out);
+typedef struct{uint32_t alloc_handle;uint32_t lock_ptr;}gpm2_mem_alloc_in_t;
+typedef struct{uint32_t alloc_args[2];int32_t lock_events;uint32_t field0;uint32_t field4;int32_t result;}gpm2_mem_alloc_out_t;
+void gpm2_mem_alloc(uint32_t size,const gpm2_mem_alloc_in_t *in,gpm2_mem_alloc_out_t *out);
+typedef struct{int32_t unlock_events;int32_t free_events;}gpm2_mem_free_out_t;
+void gpm2_mem_free(uint32_t field4,gpm2_mem_free_out_t *out);
+typedef struct{int32_t open_result;}gpm2_file_open_in_t;
+typedef struct{uint32_t handle_out;int32_t result;}gpm2_file_open_out_t;
+void gpm2_file_open(const char *path,const gpm2_file_open_in_t *in,gpm2_file_open_out_t *out);
+typedef struct{uint32_t bytes_read;}gpm2_file_read_in_t;
+typedef struct{uint32_t args[3];int32_t result;}gpm2_file_read_out_t;
+void gpm2_file_read(uint32_t dest,uint32_t size,uint32_t handle,const gpm2_file_read_in_t *in,gpm2_file_read_out_t *out);
+typedef struct{int32_t read_error;}gpm2_chunk_read_in_t;
+typedef struct{uint32_t count;uint32_t chunks[8];int32_t result;}gpm2_chunk_read_out_t;
+void gpm2_chunk_read(uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chunk_read_out_t *out);
+typedef struct{int32_t init_result;uint32_t dc;uint32_t bitmap;}gpm2_bitmap_create_in_t;
+typedef struct{int32_t neg_height;int32_t create_dc_events;int32_t create_bitmap_events;int32_t select_events;int32_t delete_events;uint32_t old_object_out;int32_t result;}gpm2_bitmap_create_out_t;
+void gpm2_bitmap_create(uint32_t width,int32_t height,const gpm2_bitmap_create_in_t *in,gpm2_bitmap_create_out_t *out);
+typedef struct{uint32_t dc;uint32_t bitmap;uint32_t old_object;uint32_t reselect_result;uint32_t info_result;}gpm2_bitmap_finish_in_t;
+typedef struct{int32_t select_events;int32_t info_events;int32_t memory_events;uint32_t memory_args[4];int32_t result;}gpm2_bitmap_finish_out_t;
+void gpm2_bitmap_finish(uint32_t arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out);
+typedef struct{uint32_t n;uint32_t seq[32];}gpm2_ui_chain_out_t;
+void gpm2_ui_chain_a30(uint32_t window,gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_a60(gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_a70(gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_ad0(gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_b00(gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_b30(uint32_t value,gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_b90(int32_t inner_result,gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_bf0(gpm2_ui_chain_out_t *out);
+void gpm2_ui_chain_c70(gpm2_ui_chain_out_t *out);
+typedef struct{uint16_t y;uint8_t index;}gpm2_scroll_text_in_t;
+typedef struct{uint32_t draw_events;uint16_t y_out;uint8_t index_out;int32_t invalidate_events;}gpm2_scroll_text_out_t;
+void gpm2_scroll_text(const gpm2_scroll_text_in_t *in,gpm2_scroll_text_out_t *out);
+typedef struct{uint8_t chars[32];}gpm2_marker_parse_in_t;
+typedef struct{uint32_t count;uint32_t starts[16];uint32_t lengths[16];uint32_t clear1;uint32_t clear2;}gpm2_marker_parse_out_t;
+void gpm2_marker_parse(const gpm2_marker_parse_in_t *in,gpm2_marker_parse_out_t *out);
+typedef struct{uint32_t tick;uint32_t cycle;uint32_t index;uint32_t count;uint32_t starts[4];uint32_t lengths[4];uint8_t chars[8];}gpm2_marker_render_in_t;
+typedef struct{uint32_t tick_out;uint32_t cycle_out;uint32_t index_out;uint32_t format_events;uint32_t text_events;uint32_t char_events;uint32_t draw_events;uint32_t invalidate_events;uint32_t refresh_events;int32_t skipped;}gpm2_marker_render_out_t;
+void gpm2_marker_render(const gpm2_marker_render_in_t *in,gpm2_marker_render_out_t *out);
+void gpm2_marker_refresh_callback(uint32_t flag,gpm2_ui_chain_out_t *out);
+typedef struct{uint32_t draw_count;uint32_t y[8];int32_t box_events;uint8_t color;}gpm2_line_text_out_t;
+void gpm2_line_text_paint(const char *text,gpm2_line_text_out_t *out);
+void gpm2_ui2_f0e0(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f140(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f280(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f290(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f2b0(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f310(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f330(gpm2_ui_chain_out_t *out);
+void gpm2_ui2_f350(gpm2_ui_chain_out_t *out);
+typedef struct{uint32_t source_6e8ed0;int16_t count_6dc7e0;uint8_t table[4096];}gpm2_mode_dispatch_in_t;
+typedef struct{uint32_t copied_source;uint32_t loader_events;int32_t count_out;uint32_t selected_byte;uint32_t lane;}gpm2_mode_dispatch_out_t;
+void gpm2_mode_dispatch(uint32_t mode,const gpm2_mode_dispatch_in_t *in,gpm2_mode_dispatch_out_t *out);
+typedef struct{int16_t count_6dc7e0;int16_t mode_645d02;uint16_t flags_6b4754;}gpm2_mode_ui_in_t;
+typedef struct{int32_t count_out;uint32_t callback_base;uint32_t main_events;uint32_t child_events;uint32_t child_y[5];uint32_t child_ptr[5];uint32_t finalize_call;uint32_t close_events;uint32_t special_events;}gpm2_mode_ui_out_t;
+void gpm2_mode_ui(const gpm2_mode_ui_in_t *in,gpm2_mode_ui_out_t *out);
+typedef struct{int16_t scores[5];int16_t count_6dc7e0;int16_t mode_645d02;}gpm2_ranked_ui_in_t;
+typedef struct{uint8_t order[5];int32_t scores_out[5];int32_t count_out;uint32_t callback_base;uint32_t main_events;uint32_t child_events;uint32_t child_y[5];uint32_t child_ptr[5];uint32_t finalize_call;uint32_t close_events;uint32_t special_arg;}gpm2_ranked_ui_out_t;
+void gpm2_ranked_ui(const gpm2_ranked_ui_in_t *in,gpm2_ranked_ui_out_t *out);
+typedef struct{uint32_t row;int16_t score;}gpm2_threshold_in_t;
+typedef struct{uint32_t scaled;uint32_t row_limit;uint32_t resource_calls;uint32_t format_calls;uint32_t dialog_calls;}gpm2_threshold_out_t;
+uint32_t gpm2_threshold_check(const gpm2_threshold_in_t *in,gpm2_threshold_out_t *out);
+typedef struct{uint8_t selected;uint8_t states[14];uint8_t selections[14];uint32_t detail_color;}gpm2_table_render_in_t;
+typedef struct{uint32_t row_count;uint8_t row_color[5];uint32_t row_y[5];uint32_t row_count_result[5];uint32_t detail_calls;int32_t detail_first;uint32_t detail_ptr;uint32_t detail_third;}gpm2_table_render_out_t;
+void gpm2_table_render(const gpm2_table_render_in_t *in,gpm2_table_render_out_t *out);
+uint32_t gpm2_participation_count(uint8_t selection,const uint8_t *states,const uint8_t *selections);
+uint32_t gpm2_spacing_for_participants(uint8_t selection,const uint8_t *states,const uint8_t *selections);
+typedef struct{int32_t randoms[16];}gpm2_random_assign_in_t;
+typedef struct{int16_t values[5];uint32_t draws;}gpm2_random_assign_out_t;
+void gpm2_random_assign(const gpm2_random_assign_in_t *in,gpm2_random_assign_out_t *out);
+typedef struct{uint32_t table[8];uint32_t helper_result;}gpm2_scaled_call_in_t;
+typedef struct{uint32_t table_value;int32_t scaled;uint32_t third;}gpm2_scaled_call_out_t;
+uint32_t gpm2_scaled_table_call(uint32_t index,int32_t value,const gpm2_scaled_call_in_t *in,gpm2_scaled_call_out_t *out);
+typedef struct{int16_t count_6dc7e0;int16_t mode_645d02;int32_t random_value;}gpm2_five_fixed_ui_in_t;
+typedef struct{int32_t count_out;uint32_t callback_base;uint32_t main_events;uint32_t child_events;uint32_t child_y[5];uint32_t child_ptr[5];uint32_t finalize_call;int32_t random_quotient;uint32_t close_events;uint32_t special_arg;}gpm2_five_fixed_ui_out_t;
+void gpm2_five_fixed_ui(const gpm2_five_fixed_ui_in_t *in,gpm2_five_fixed_ui_out_t *out);
+uint32_t gpm2_scaled_table_call_b(uint32_t index,int32_t value,const gpm2_scaled_call_in_t *in,gpm2_scaled_call_out_t *out);
+uint32_t gpm2_spacing_variant_b(uint8_t selection,const uint8_t *states,const uint8_t *selections);
+uint32_t gpm2_participation_count_b(uint8_t selection,const uint8_t *states,const uint8_t *selections);
+uint32_t gpm2_unsigned_round_helper(uint32_t value,uint32_t percent,uint32_t quantum);
+typedef struct{int32_t randoms[16];}gpm2_capped_random_in_t;
+typedef struct{uint8_t values[16];uint8_t counts[5];uint32_t draws;}gpm2_capped_random_out_t;
+void gpm2_capped_random_distribution(const gpm2_capped_random_in_t *in,gpm2_capped_random_out_t *out);
+uint32_t gpm2_inverse_scale_quantized(uint32_t value,uint32_t amount,uint32_t quantum);
+uint32_t gpm2_signed_scale_select(uint32_t value,int32_t amount,uint32_t quantum);
+uint32_t gpm2_participation_count_c(uint8_t selection,const uint8_t *states,const uint8_t *selections);
+uint32_t gpm2_spacing_variant_c(uint8_t selection,const uint8_t *states,const uint8_t *selections);
+typedef struct{uint32_t table[8];}gpm2_scaled_four_in_t;
+typedef struct{uint32_t table_value;int32_t scaled;uint32_t third;}gpm2_scaled_four_out_t;
+uint32_t gpm2_scaled_four_table_call(uint32_t index,int32_t value,const gpm2_scaled_four_in_t *in,gpm2_scaled_four_out_t *out);
+typedef struct{int16_t scores[5];int16_t count_6dc7e0;int16_t mode_645d02;uint8_t selected;uint32_t source_6e8ed0;}gpm2_ranked_six_ui_in_t;
+typedef struct{uint8_t order[5];int32_t scores_out[5];int32_t count_out;uint8_t selected_out;uint32_t copied_source;uint32_t loader_events;uint32_t callback_base;uint32_t main_events;uint32_t child_events;uint32_t child_y[6];uint32_t child_ptr[6];uint32_t finalize_call;uint32_t close_events;uint32_t special_arg;}gpm2_ranked_six_ui_out_t;
+void gpm2_ranked_six_ui(const gpm2_ranked_six_ui_in_t *in,gpm2_ranked_six_ui_out_t *out);
+uint32_t gpm2_scaled_four_table_call_b(uint32_t index,int32_t value,const gpm2_scaled_four_in_t *in,gpm2_scaled_four_out_t *out);
+typedef struct{uint32_t resource_calls;uint32_t dialog_calls;}gpm2_range_validate_out_t;
+uint32_t gpm2_range_validate_1_16(int32_t value,gpm2_range_validate_out_t *out);
+typedef struct{uint32_t index_69c998;uint32_t table[8];}gpm2_table_dispatch_in_t;
+typedef struct{uint32_t stored_command;uint32_t lane_index;uint32_t resource_id;uint32_t table_base;uint32_t table_value;uint32_t first_callback;uint32_t second_callback;uint32_t create_events;uint32_t draw_events;uint32_t finish_calls;}gpm2_table_dispatch_out_t;
+void gpm2_table_dispatch(uint32_t command,const gpm2_table_dispatch_in_t *in,gpm2_table_dispatch_out_t *out);
+typedef struct{uint32_t command;uint32_t target;uint8_t states[14];uint8_t selections[14];}gpm2_table_paint_in_t;
+typedef struct{uint32_t lane_index;uint32_t selection_offset;uint32_t painted;uint32_t paint_x[14];uint32_t paint_y[14];uint8_t paint_index[14];uint32_t empty_draws;uint32_t footer_draws;uint32_t final_callback;uint32_t final_arg;}gpm2_table_paint_out_t;
+void gpm2_table_paint(const gpm2_table_paint_in_t *in,gpm2_table_paint_out_t *out);
+typedef struct{uint32_t lane_index;uint32_t target;uint32_t passed_arg;uint32_t calls;}gpm2_detail_dispatch_out_t;
+void gpm2_detail_dispatch(uint32_t command,uint32_t arg,gpm2_detail_dispatch_out_t *out);
+typedef struct{uint32_t command;int32_t length;}gpm2_table_input_in_t;
+typedef struct{uint32_t close_calls;uint32_t redraw_lane;uint32_t redraw_target;int32_t length_out;uint32_t update_calls;uint32_t detail_calls;}gpm2_table_input_out_t;
+void gpm2_table_input(uint32_t event,const gpm2_table_input_in_t *in,gpm2_table_input_out_t *out);
+typedef struct{uint32_t handle;}gpm2_winscan_in_t;
+typedef struct{uint32_t class_style;uint32_t class_callback;uint32_t init_extra0;uint32_t init_extra1;uint32_t cleanup_calls;uint32_t cleanup_args[8];uint32_t unregister_calls;uint32_t scan_matches;}gpm2_window_small_out_t;
+void gpm2_window_small_init(gpm2_window_small_out_t *out);
+void gpm2_window_small_close(gpm2_window_small_out_t *out);
+void gpm2_window_small_one(uint32_t arg,gpm2_window_small_out_t *out);
+void gpm2_window_small_all(gpm2_window_small_out_t *out);
+void gpm2_window_small_scan(const uint32_t handles[8],uint32_t needle,gpm2_window_small_out_t *out);
+typedef struct{uint32_t slot_valid;uint32_t object;uint32_t enabled;uint32_t owner;uint32_t peer;}gpm2_window_destroy_in_t;
+typedef struct{uint32_t owner_messages;uint32_t update_calls;uint32_t destroy_calls;uint32_t final_calls;uint32_t forwarded;}gpm2_window_destroy_out_t;
+void gpm2_window_destroy_deep(uint32_t slot,const gpm2_window_destroy_in_t *in,gpm2_window_destroy_out_t *out);
+void gpm2_window_destroy_gate(int32_t slot,const gpm2_window_destroy_in_t *in,gpm2_window_destroy_out_t *out);
+typedef struct{uint32_t type;uint32_t special_active;}gpm2_window_release_in_t;
+typedef struct{uint32_t early_exit;uint32_t release_calls;uint32_t destroy_calls;uint32_t zeroed_fields;uint32_t child_close_type;uint32_t command_kind;uint32_t command_calls;uint32_t deep_calls;uint32_t redraw_calls;}gpm2_window_release_out_t;
+void gpm2_window_release(uint32_t slot,const gpm2_window_release_in_t *in,gpm2_window_release_out_t *out);
+typedef struct{uint32_t byte_flag;uint32_t type;uint32_t object;uint32_t enabled;uint32_t mode_byte;uint32_t special_active;uint32_t current_equal;}gpm2_slot_loop_in_t;
+typedef struct{uint32_t calls5770[8];uint32_t count5770;uint32_t calls56e0[8];uint32_t count56e0;uint32_t calls5610[8];uint32_t count5610;uint32_t final50e0;uint32_t helper7d80;uint32_t show_calls;}gpm2_slot_loop_out_t;
+void gpm2_slot_one_a(uint32_t slot,gpm2_slot_loop_out_t *out);
+void gpm2_slot_all_a(gpm2_slot_loop_out_t *out);
+void gpm2_slot_all_b(const gpm2_slot_loop_in_t *in,gpm2_slot_loop_out_t *out);
+void gpm2_slot_all_c(const gpm2_slot_loop_in_t *in,gpm2_slot_loop_out_t *out);
+void gpm2_slot_show(int32_t slot,const gpm2_slot_loop_in_t *in,gpm2_slot_loop_out_t *out);
+typedef struct{uint32_t object;uint32_t enabled;int32_t validation;}gpm2_slot_visibility_in_t;
+typedef struct{uint32_t hide_calls;uint32_t validation_calls;uint32_t middle_calls;uint32_t final_calls;}gpm2_slot_visibility_out_t;
+void gpm2_slot_hide(int32_t slot,const gpm2_slot_visibility_in_t *in,gpm2_slot_visibility_out_t *out);
+void gpm2_slot_refresh(int32_t slot,const gpm2_slot_visibility_in_t *in,gpm2_slot_visibility_out_t *out);
+typedef struct{uint32_t objects[7];uint32_t enabled[7];uint32_t types[7];}gpm2_slot_query_in_t;
+typedef struct{int32_t index;uint32_t active;uint32_t lookup_calls;}gpm2_slot_query_out_t;
+uint32_t gpm2_slot_active_query(int32_t slot,const gpm2_slot_query_in_t *in);
+int32_t gpm2_slot_find_type(uint32_t type,const gpm2_slot_query_in_t *in);
+uint32_t gpm2_slot_type_active(uint32_t type,const gpm2_slot_query_in_t *in,gpm2_slot_query_out_t *out);
+typedef struct{uint32_t objects[7];uint32_t enabled[7];uint32_t flags;int32_t validation;}gpm2_window_rect_in_t;
+typedef struct{int32_t index;uint32_t validation_calls;uint32_t validation_slot;uint32_t middle_calls;uint32_t final_calls;uint32_t rect_calls;uint32_t rect_mode;uint32_t callback_calls;uint32_t clear_calls;}gpm2_window_rect_out_t;
+int32_t gpm2_window_find_object(uint32_t object,const gpm2_window_rect_in_t *in);
+void gpm2_window_refresh_object(uint32_t object,const gpm2_window_rect_in_t *in,gpm2_window_rect_out_t *out);
+void gpm2_window_invalidate_current(const gpm2_window_rect_in_t *in,gpm2_window_rect_out_t *out);
+void gpm2_window_invalidate_rect(gpm2_window_rect_out_t *out);
+void gpm2_window_move_object(uint32_t object,const gpm2_window_rect_in_t *in,gpm2_window_rect_out_t *out);
+typedef struct{int16_t mode;uint16_t override_flag;int16_t override_mode;uint32_t override_ok;}gpm2_record_text_in_t;
+typedef struct{int32_t effective_mode;uint32_t direct_copy;uint32_t format_copy;uint32_t lookup_stride;uint32_t resource_id;uint32_t command_kind;uint32_t callback;uint32_t child_count;}gpm2_record_text_out_t;
+void gpm2_record_text_init(const gpm2_record_text_in_t *in,gpm2_record_text_out_t *out);
+void gpm2_mode_record_init(gpm2_record_text_out_t *out);
+typedef struct{uint32_t type1_present;uint32_t event;uint16_t override_flag;int16_t current_mode;int16_t override_mode;uint8_t match_byte;uint8_t table[40];}gpm2_record_nav_in_t;
+typedef struct{uint32_t text_init_calls;uint32_t window_update_calls;int32_t start_mode;int32_t candidate;uint32_t steps;uint32_t reset_override;uint32_t finish_calls;}gpm2_record_nav_out_t;
+void gpm2_record_text_update(const gpm2_record_nav_in_t *in,gpm2_record_nav_out_t *out);
+void gpm2_record_navigate(const gpm2_record_nav_in_t *in,gpm2_record_nav_out_t *out);
+typedef struct{int32_t type1_slot;uint32_t enabled;int16_t current_mode;int16_t override_mode;uint16_t override_flag;uint32_t override_ok;int16_t record_width;int16_t record_height;int32_t client_width;int32_t client_height;uint32_t empty_byte;int32_t validation;}gpm2_record_layout_in_t;
+typedef struct{int32_t effective_mode;int32_t x;int32_t y;int32_t width;int32_t height;uint32_t rect_calls;uint32_t rect_mode;uint32_t validation_calls;uint32_t clear_calls;uint32_t final_calls;}gpm2_record_layout_out_t;
+void gpm2_record_layout(const gpm2_record_layout_in_t *in,gpm2_record_layout_out_t *out);
+typedef struct{uint32_t create3_ok;uint32_t create7_ok;int32_t type3_slot;uint32_t active_object;uint32_t active_enabled;int32_t validation;}gpm2_panel_in_t;
+typedef struct{uint32_t create_calls;uint32_t callbacks[2];uint32_t command_calls;uint32_t command_subtypes[2];uint32_t bitmap_calls;uint32_t helper_a_calls;uint32_t helper_b_calls;uint32_t layout_calls;uint32_t clear_calls;uint32_t validation_calls;uint32_t paint_calls;uint32_t final_calls;}gpm2_panel_out_t;
+void gpm2_panel_create_pair(const gpm2_panel_in_t *in,gpm2_panel_out_t *out);
+void gpm2_panel3_paint(const gpm2_panel_in_t *in,gpm2_panel_out_t *out);
+typedef struct{int32_t type7_slot;uint32_t active_object;uint32_t active_enabled;int32_t validation;uint32_t mode;uint32_t arg;uint32_t global_gate;}gpm2_panel7_in_t;
+typedef struct{uint32_t validation_calls;uint32_t paint_calls;uint32_t layout_calls;uint32_t table_calls;uint32_t clear_global;uint32_t reset_calls;uint32_t invalidate_calls;uint32_t final_calls;uint32_t dead_command_calls;}gpm2_panel7_out_t;
+void gpm2_panel7_paint(const gpm2_panel7_in_t *in,gpm2_panel7_out_t *out);
+void gpm2_panel7_input(uint32_t x,uint32_t y,const gpm2_panel7_in_t *in,gpm2_panel7_out_t *out);
+typedef struct{uint32_t create_ok;uint8_t mode;}gpm2_type56_in_t;
+typedef struct{uint32_t rect_calls;int32_t rect_slot_type;uint32_t create_type;uint32_t callback;uint32_t command_subtype;uint32_t bitmap_calls;uint32_t clear_calls;uint32_t background_calls;uint32_t centered_text_calls;uint32_t color;uint32_t fallback_a;uint32_t fallback_b;uint32_t fallback_c;}gpm2_type56_out_t;
+void gpm2_type3_fixed_rect(gpm2_type56_out_t *out);
+void gpm2_type5_create(const gpm2_type56_in_t *in,gpm2_type56_out_t *out);
+void gpm2_type5_paint(const gpm2_type56_in_t *in,gpm2_type56_out_t *out);
+void gpm2_type6_create(const gpm2_type56_in_t *in,gpm2_type56_out_t *out);
+typedef struct{int32_t type6_slot;uint32_t active_object;uint32_t active_enabled;uint8_t mode;}gpm2_type6_paint_in_t;
+typedef struct{uint32_t background_calls;uint32_t frame_calls;uint32_t centered_text_calls;uint32_t color;uint32_t fallback_a;uint32_t fallback_b;uint32_t fallback_c;}gpm2_type6_paint_out_t;
+void gpm2_type6_paint(const gpm2_type6_paint_in_t *in,gpm2_type6_paint_out_t *out);
+typedef struct{uint32_t type;uint32_t flags;uint32_t occupied_mask;uint32_t duplicate_type;uint32_t window_ok;uint32_t resource_ok;}gpm2_window_create_in_t;
+typedef struct{uint32_t result;int32_t slot;uint32_t duplicate_destroy;uint32_t font_calls;uint32_t create_normal;uint32_t create_special;uint32_t state_writes;uint32_t finalize_calls;uint32_t release_calls;uint32_t byte_flag;}gpm2_window_create_out_t;
+void gpm2_window_create_shared(const gpm2_window_create_in_t *in,gpm2_window_create_out_t *out);
+typedef struct{uint32_t object;}gpm2_window_activate_in_t;
+typedef struct{uint32_t object_source;uint32_t alternate_resource_lane;uint32_t dword_copies;uint32_t enabled_value;uint32_t string_copies;uint32_t string_sizes[3];}gpm2_window_activate_out_t;
+void gpm2_window_activate(uint32_t slot,const gpm2_window_activate_in_t *in,gpm2_window_activate_out_t *out);
+typedef struct{uint32_t slot;uint32_t dword_copies;uint32_t string_copies;uint32_t string_sizes[3];uint32_t final_copy;}gpm2_window_finalize_out_t;
+void gpm2_window_finalize(uint32_t slot,gpm2_window_finalize_out_t *out);
+typedef struct{int32_t current_slot;}gpm2_window_dc_in_t;
+typedef struct{uint32_t rect_query;uint32_t dc_get;uint32_t palette_set;uint32_t paint_calls;uint32_t dc_release;}gpm2_window_dc_out_t;
+void gpm2_window_dc_paint(const gpm2_window_dc_in_t *in,gpm2_window_dc_out_t *out);
+void gpm2_window_noop_callback(void);
+void gpm2_window_dc_paint_rect(const gpm2_window_dc_in_t *in,uint32_t x,uint32_t y,uint32_t w,uint32_t h,gpm2_window_dc_out_t *out);
+typedef struct{uint8_t depth;int32_t slot;}gpm2_window_stack_in_t;
+typedef struct{int32_t result;uint32_t message_type;uint32_t push_copies;uint32_t finalize_calls;uint8_t depth_after;}gpm2_window_push_out_t;
+typedef struct{uint8_t depth;uint32_t saved_font;uint32_t window_valid;uint32_t saved_slot;}gpm2_window_pop_in_t;
+typedef struct{int32_t result;uint32_t message_type;uint32_t restore_copies;uint32_t finalize_calls;uint32_t destroy_zero;uint8_t depth_after;}gpm2_window_pop_out_t;
+void gpm2_window_push_validation(const gpm2_window_stack_in_t *in,gpm2_window_push_out_t *out);
+void gpm2_window_pop_validation(const gpm2_window_pop_in_t *in,gpm2_window_pop_out_t *out);
+typedef struct{uint8_t depth;}gpm2_context_reset_in_t;
+typedef struct{uint8_t depth_after;uint32_t pop_calls;uint32_t push_calls;uint32_t activation_calls;uint32_t base_writes;}gpm2_context_reset_out_t;
+void gpm2_context_pop_reset(const gpm2_context_reset_in_t *in,gpm2_context_reset_out_t *out);
+void gpm2_context_depth_decrement(const gpm2_context_reset_in_t *in,gpm2_context_reset_out_t *out);
+void gpm2_window_base_init(gpm2_context_reset_out_t *out);
+typedef struct{uint32_t handle;uint32_t count;uint32_t start;uint32_t entries[7];}gpm2_history_lookup_in_t;
+int32_t gpm2_history_lookup(const gpm2_history_lookup_in_t *in);
+typedef struct{uint32_t handle;uint32_t count;uint32_t entries[7];}gpm2_history_insert_in_t;
+typedef struct{int32_t slot;uint32_t count_after;uint32_t copy_calls;}gpm2_history_insert_out_t;
+void gpm2_history_insert(const gpm2_history_insert_in_t *in,gpm2_history_insert_out_t *out);
+typedef struct{int32_t counter;}gpm2_counter_in_t;
+typedef struct{int32_t counter_after;uint8_t byte_after;uint32_t flag;uint32_t dc_get;uint32_t palette_set;uint32_t paint_calls;uint32_t dc_release;}gpm2_state_callback_out_t;
+void gpm2_window0_dc_paint(uint32_t x,uint32_t y,uint32_t w,uint32_t h,gpm2_state_callback_out_t *out);
+void gpm2_counter_decrement(gpm2_counter_in_t *in,gpm2_state_callback_out_t *out);
+void gpm2_counter_increment(gpm2_counter_in_t *in,gpm2_state_callback_out_t *out);
+void gpm2_counter_reset_inactive(gpm2_state_callback_out_t *out);
+void gpm2_counter_reset_active(gpm2_state_callback_out_t *out);
+void gpm2_flag_set_a(gpm2_state_callback_out_t *out);
+void gpm2_flag_set_b(gpm2_state_callback_out_t *out);
+typedef struct{uint32_t window_exists;uint32_t flags;}gpm2_dialog_destroy_in_t;
+typedef struct{uint32_t result;uint32_t message_calls;uint32_t destroy_calls;}gpm2_dialog_destroy_out_t;
+typedef struct{uint32_t zero_writes;}gpm2_dialog_clear_out_t;
+typedef struct{uint32_t class_arg;uint32_t register_result;}gpm2_dialog_class_in_t;
+typedef struct{uint32_t window_lookup;uint32_t string_load;uint32_t class_writes;uint32_t result;}gpm2_dialog_class_out_t;
+void gpm2_dialog_destroy(const gpm2_dialog_destroy_in_t *in,gpm2_dialog_destroy_out_t *out);
+void gpm2_dialog_clear(gpm2_dialog_clear_out_t *out);
+void gpm2_dialog_register_class(const gpm2_dialog_class_in_t *in,gpm2_dialog_class_out_t *out);
+typedef struct{uint32_t hook_exists;}gpm2_hook_unhook_in_t;
+typedef struct{uint32_t result;uint32_t unhook_calls;}gpm2_hook_out_t;
+typedef struct{int32_t code;int32_t x;int32_t y;}gpm2_hook_proc_in_t;
+typedef struct{uint32_t point_copies;uint32_t dc_get;uint32_t paint_calls;uint32_t dc_release;uint32_t next_calls;}gpm2_hook_proc_out_t;
+uint32_t gpm2_hook_install_deadlane(void);
+void gpm2_hook_uninstall(const gpm2_hook_unhook_in_t *in,gpm2_hook_out_t *out);
+void gpm2_hook_proc(const gpm2_hook_proc_in_t *in,gpm2_hook_proc_out_t *out);
+typedef struct{uint32_t flag20;}gpm2_crosshair_paint_in_t;
+typedef struct{uint32_t rect_queries;uint32_t format_calls;uint32_t color_sets;uint32_t text_calls;}gpm2_crosshair_paint_out_t;
+typedef struct{uint32_t window_lookup;uint32_t callback_value;uint32_t message_calls;}gpm2_callback_install_out_t;
+void gpm2_crosshair_paint(const gpm2_crosshair_paint_in_t *in,gpm2_crosshair_paint_out_t *out);
+void gpm2_dialog_callback_install(gpm2_callback_install_out_t *out);
+typedef struct{uint32_t message;uint32_t command;}gpm2_save_dialog_proc_in_t;
+typedef struct{uint32_t result;uint32_t dc_get;uint32_t dc_release;uint32_t init_writes;uint32_t state_reads;uint32_t text_format;uint32_t list_message;uint32_t redraw;}gpm2_save_dialog_proc_out_t;
+void gpm2_dialog_proc(const gpm2_save_dialog_proc_in_t *in,gpm2_save_dialog_proc_out_t *out);
+typedef struct{uint32_t start;uint32_t valid_mask;}gpm2_candidate_search_in_t;
+typedef struct{uint32_t counter;int32_t search_result;}gpm2_selection_in_t;
+typedef struct{int32_t result;uint32_t byte_writes;uint32_t word_writes;}gpm2_candidate_search_out_t;
+typedef struct{uint32_t counter_after;uint32_t search_arg;uint32_t failure_calls;uint32_t record_copy_bytes;uint32_t save_calls;}gpm2_selection_out_t;
+typedef struct{uint32_t path_base;uint32_t format_calls;uint32_t save_calls;}gpm2_save_out_t;
+int32_t gpm2_candidate_search(const gpm2_candidate_search_in_t *in,gpm2_candidate_search_out_t *out);
+void gpm2_selection_cycle(const gpm2_selection_in_t *in,gpm2_selection_out_t *out);
+void gpm2_record_save(uint32_t base,gpm2_save_out_t *out);
+typedef struct{uint32_t callback_registers;uint32_t control_creates;uint32_t palette_ops;uint32_t text_format;uint32_t display_calls;uint32_t finish_calls;}gpm2_save_ui_out_t;
+typedef struct{uint32_t state;uint32_t helper_result;}gpm2_save_state_in_t;
+typedef struct{uint32_t mode_writes;uint32_t indirect_calls;uint32_t state_after;}gpm2_save_state_out_t;
+void gpm2_save_ui_build(gpm2_save_ui_out_t *out);
+void gpm2_save_state_callback(const gpm2_save_state_in_t *in,gpm2_save_state_out_t *out);
+typedef struct{uint8_t init_state;int32_t selection;}gpm2_save_paint_in_t;
+typedef struct{uint32_t init_calls;uint32_t alt_init_calls;uint32_t chrome_calls;uint32_t detail_calls;uint32_t terminal_a;uint32_t terminal_b;uint8_t state_after;}gpm2_save_paint_out_t;
+void gpm2_save_paint(const gpm2_save_paint_in_t *in,gpm2_save_paint_out_t *out);
+typedef struct{uint32_t record_byte;uint32_t arg;}gpm2_save_child_in_t;
+typedef struct{uint32_t resource_id;uint32_t text_calls;uint32_t border_calls;uint32_t extra_calls;}gpm2_save_child_out_t;
+void gpm2_save_child_a(const gpm2_save_child_in_t *in,gpm2_save_child_out_t *out);
+void gpm2_save_child_b(const gpm2_save_child_in_t *in,uint32_t mode_byte,gpm2_save_child_out_t *out);
+typedef struct{uint32_t count;uint32_t arg;uint16_t rows[3][32];}gpm2_save_list_in_t;
+typedef struct{uint32_t header_draws;uint32_t rows_drawn;uint32_t fallback_dates;uint32_t formatted_dates;uint32_t row_step;uint32_t final_rects;}gpm2_save_list_out_t;
+void gpm2_save_list_paint(const gpm2_save_list_in_t *in,gpm2_save_list_out_t *out);
+typedef struct{uint32_t callback_registers;uint32_t control_creates;uint32_t finish_calls;uint32_t activation_calls;}gpm2_save_mode_ui_out_t;
+typedef struct{uint32_t mode;int32_t selection;int32_t search_result;}gpm2_save_input_in_t;
+typedef struct{int32_t selection_after;uint32_t search_calls;uint32_t failure_calls;uint32_t rebuild_calls;}gpm2_save_input_out_t;
+void gpm2_save_mode_ui_create(gpm2_save_mode_ui_out_t *out);
+void gpm2_save_mode_input(const gpm2_save_input_in_t *in,gpm2_save_input_out_t *out);
+typedef struct{uint32_t calls;}gpm2_call_count_out_t;
+typedef struct{uint8_t entries[256][4];uint32_t iterations;}gpm2_palette_out_t;
+typedef struct{uint32_t first_entry;uint32_t rotations;uint32_t palette_creates;uint32_t palette_applies;}gpm2_palette_rotate_out_t;
+void gpm2_save_empty_callback(void);
+void gpm2_save_failure_sequence(gpm2_call_count_out_t *out);
+void gpm2_palette_extract(const uint8_t source[1024],gpm2_palette_out_t *out);
+void gpm2_palette_rotate(uint32_t entries[256],gpm2_palette_rotate_out_t *out);
+void gpm2_window_callback_register(gpm2_call_count_out_t *out);
+typedef struct{uint32_t mode;int32_t text_len;uint32_t save_count;int32_t search_same;uint32_t sound_enabled;}gpm2_save_dispatch_in_t;
+typedef struct{uint32_t state_copies;uint32_t close_calls;uint32_t byte_writes;uint32_t helper_calls;uint32_t create_ui_calls;uint32_t transition_calls;uint32_t error_calls;uint32_t search_calls;uint32_t sound_paths;uint32_t finish_calls;int32_t length_after;uint32_t format_calls;uint32_t ui_update_calls;uint32_t callback_installs;uint32_t callback_id;}gpm2_save_dispatch_out_t;
+void gpm2_save_input_dispatch(const gpm2_save_dispatch_in_t *in,gpm2_save_dispatch_out_t *out);
+typedef struct{int32_t counter;}gpm2_wipe_in_t;
+typedef struct{int32_t width;uint32_t first_blits;uint32_t second_blits;uint32_t rect_calls;int32_t counter_after;uint32_t finish_calls;}gpm2_wipe_out_t;
+typedef struct{int32_t byte;}gpm2_save_byte_in_t;
+typedef struct{uint32_t byte_writes;uint32_t child_calls;uint32_t format_calls;uint32_t ui_updates;}gpm2_save_byte_out_t;
+typedef struct{uint32_t state_writes;uint32_t record_helpers;uint32_t child_calls;uint32_t selected_byte;}gpm2_record_state_out_t;
+void gpm2_wipe_step(const gpm2_wipe_in_t *in,gpm2_wipe_out_t *out);
+void gpm2_save_byte_update(const gpm2_save_byte_in_t *in,gpm2_save_byte_out_t *out);
+void gpm2_record_state_update(const gpm2_save_byte_in_t *in,gpm2_record_state_out_t *out);
+typedef struct{int32_t counter;}gpm2_noise_in_t;
+typedef struct{uint32_t iterations;uint32_t random_calls;uint32_t pixel_draws;uint32_t rect_calls;int32_t counter_after;uint32_t finish_calls;}gpm2_noise_out_t;
+void gpm2_noise_step(const gpm2_noise_in_t *in,gpm2_noise_out_t *out);
+typedef struct{int32_t counter;}gpm2_grid_in_t;
+typedef struct{uint32_t initial_draws;uint32_t tile_blits;uint32_t rect_calls;int32_t counter_after;uint32_t finish_calls;}gpm2_grid_out_t;
+void gpm2_grid_step(const gpm2_grid_in_t *in,gpm2_grid_out_t *out);
+typedef struct{uint32_t count;uint8_t extra[4];uint16_t length[4];uint16_t year[4];}gpm2_big_list_in_t;
+typedef struct{uint32_t header_draws;uint32_t rows_drawn;uint32_t base_draws;uint32_t fallback_dates;uint32_t formatted_dates;uint32_t detail_lines;uint32_t final_row_effects;}gpm2_big_list_out_t;
+void gpm2_big_list_paint(const gpm2_big_list_in_t *in,gpm2_big_list_out_t *out);
+typedef struct{int32_t text_len;int32_t best;uint32_t flag_count;uint32_t first_stat_low;uint32_t first_target_match;uint32_t second_stat_low;}gpm2_transition_in_t;
+typedef struct{uint32_t scan_iterations;uint32_t clamp_errors;int32_t length_after;uint32_t empty_errors;uint32_t confirm_errors;uint32_t early_return;uint32_t format_calls;uint32_t ui_updates;uint32_t sound_calls;uint32_t flag_iterations;uint32_t stat_adds;uint32_t byte_writes;uint32_t scaled_calls;uint32_t record_reset_iterations;uint32_t activation_calls;uint32_t record_init_writes;uint32_t final_calls;}gpm2_transition_out_t;
+void gpm2_save_transition(const gpm2_transition_in_t *in,gpm2_transition_out_t *out);
+typedef struct{uint32_t command;uint32_t flag;int32_t lookup_result;}gpm2_post_command_in_t;
+typedef struct{uint32_t init_calls;uint32_t base_calls;uint32_t error_calls;uint32_t reset_calls;uint32_t lane_a_calls;uint32_t lane_b_calls;uint32_t lane_c_calls;uint32_t lane_d_calls;uint32_t success_calls;uint32_t failure_calls;}gpm2_post_command_out_t;
+typedef struct{uint32_t pack_calls;uint32_t args[3];}gpm2_pack_out_t;
+void gpm2_post_command(const gpm2_post_command_in_t *in,gpm2_post_command_out_t *out);
+void gpm2_pack3_wrapper(uint32_t a,uint32_t b,uint32_t c,gpm2_pack_out_t *out);
+typedef struct{uint32_t open_ok;uint8_t types[4];}gpm2_loader_in_t;
+typedef struct{uint32_t fixed_reads;uint32_t outer_iterations;uint32_t table_writes;uint32_t type_counts[4];uint32_t close_calls;}gpm2_loader_out_t;
+void gpm2_save_data_loader(const gpm2_loader_in_t *in,gpm2_loader_out_t *out);
+typedef struct{uint32_t create_calls;uint32_t initial_value;}gpm2_small_create_out_t;
+typedef struct{int32_t total;int32_t current;uint32_t mode_is_117;}gpm2_record_loop_in_t;
+typedef struct{uint32_t iterations;uint32_t record_writes;uint32_t mode_zero_writes;uint32_t mode_one_writes;uint32_t callbacks;uint32_t final_calls;}gpm2_record_loop_out_t;
+void gpm2_small_create(gpm2_small_create_out_t *out);
+void gpm2_record_loop(const gpm2_record_loop_in_t *in,gpm2_record_loop_out_t *out);
+typedef struct{uint32_t command;uint32_t valid;uint32_t header_equal;}gpm2_record_callback_in_t;
+typedef struct{uint32_t scan_iterations;uint32_t reset_writes;uint32_t cleanup_calls;uint32_t action_calls;uint32_t error_calls;uint32_t alt_calls;uint32_t bool_arg;int32_t direct_arg;uint32_t final_actions;}gpm2_record_callback_out_t;
+void gpm2_record_callback(const gpm2_record_callback_in_t *in,gpm2_record_callback_out_t *out);
+typedef struct{uint32_t create_calls;uint32_t first_value;uint32_t second_value;}gpm2_small_forward_out_t;
+typedef struct{uint32_t event;uint32_t gate;int32_t byte;}gpm2_byte_event_in_t;
+typedef struct{uint32_t byte_writes;uint32_t nonzero_calls;uint32_t zero_calls;}gpm2_byte_event_out_t;
+typedef struct{uint32_t event;}gpm2_output_event_in_t;
+typedef struct{uint32_t output_writes;uint32_t pointer_id;uint32_t teardown_calls;}gpm2_output_event_out_t;
+void gpm2_small_forward_create(gpm2_small_forward_out_t *out);
+void gpm2_byte_event_callback(const gpm2_byte_event_in_t *in,gpm2_byte_event_out_t *out);
+void gpm2_output_event_callback(const gpm2_output_event_in_t *in,gpm2_output_event_out_t *out);
+typedef struct{uint32_t arg;uint32_t copied_field_is_two;int32_t first_create;int32_t second_create;uint32_t validate_ok;uint32_t global_is_99;}gpm2_session_dispatch_in_t;
+typedef struct{uint32_t copy_operations;uint32_t string_copies;uint32_t create_calls;uint32_t validation_calls;uint32_t error_calls;uint32_t success_calls;uint32_t result;}gpm2_session_dispatch_out_t;
+void gpm2_session_dispatch(const gpm2_session_dispatch_in_t *in,gpm2_session_dispatch_out_t *out);
+typedef struct{uint32_t arg;}gpm2_action_select_in_t;
+typedef struct{uint32_t teardown_calls;uint32_t nonzero_calls;uint32_t zero_calls;}gpm2_action_select_out_t;
+typedef struct{uint32_t forward_calls;uint32_t first;uint32_t second;}gpm2_swap_forward_out_t;
+void gpm2_action_select(const gpm2_action_select_in_t *in,gpm2_action_select_out_t *out);
+void gpm2_swap_forward(uint32_t a,uint32_t b,gpm2_swap_forward_out_t *out);
+typedef struct{uint32_t a;uint32_t b;uint32_t first_a_matches;uint32_t first_b_matches;uint32_t second_a_matches;uint32_t second_b_matches;}gpm2_player_swap_in_t;
+typedef struct{uint32_t lookup_calls;uint32_t cross_byte_writes;uint32_t first_scan_iterations;uint32_t first_replacements;uint32_t second_scan_iterations;uint32_t second_replacements;uint32_t large_copy_operations;uint32_t state_byte_writes;uint32_t block_copy_operations;}gpm2_player_swap_out_t;
+void gpm2_player_swap(const gpm2_player_swap_in_t *in,gpm2_player_swap_out_t *out);
+typedef struct{uint32_t mode;}gpm2_file_dialog_create_in_t;
+typedef struct{uint32_t create_calls;uint32_t callback_id;uint32_t message_id;}gpm2_file_dialog_create_out_t;
+typedef struct{uint32_t message;uint32_t command;uint32_t text_len;uint32_t trailing_slash;}gpm2_file_dialog_proc_in_t;
+typedef struct{uint32_t init_calls;uint32_t text_calls;uint32_t append_calls;uint32_t close_reads;uint32_t result_writes;uint32_t result;}gpm2_file_dialog_proc_out_t;
+void gpm2_file_dialog_create(const gpm2_file_dialog_create_in_t *in,gpm2_file_dialog_create_out_t *out);
+void gpm2_file_dialog_proc(const gpm2_file_dialog_proc_in_t *in,gpm2_file_dialog_proc_out_t *out);
+typedef struct{int32_t parent_width;int32_t parent_height;int32_t child_width;int32_t child_height;}gpm2_center_in_t;
+typedef struct{uint32_t rect_queries;uint32_t metric_calls;int32_t x;int32_t y;uint32_t move_calls;}gpm2_center_out_t;
+void gpm2_center_dialog(const gpm2_center_in_t *in,gpm2_center_out_t *out);
+typedef struct{uint32_t message;uint32_t command;uint32_t mode;uint32_t first_selection;uint32_t second_selection;}gpm2_alt_dialog_in_t;
+typedef struct{uint32_t center_calls;uint32_t title_loads;uint32_t enable_calls;uint32_t radio_checks;uint32_t text_copies;uint32_t scan_loops;uint32_t baud_value;uint32_t end_dialogs;uint32_t result;}gpm2_alt_dialog_out_t;
+void gpm2_alt_dialog_proc(const gpm2_alt_dialog_in_t *in,gpm2_alt_dialog_out_t *out);
+typedef struct{uint32_t log_writes;uint32_t format_calls;}gpm2_diag_write_out_t;
+typedef struct{uint32_t global_writes;uint32_t helper_calls;uint32_t type_value;}gpm2_diag_init_out_t;
+typedef struct{uint32_t first_flag;uint32_t second_flag;}gpm2_diag_dispatch_in_t;
+typedef struct{uint32_t indirect_calls;uint32_t direct_calls;uint32_t local_writes;}gpm2_diag_dispatch_out_t;
+typedef struct{uint32_t forward_calls;uint32_t first_arg;uint32_t third_arg;}gpm2_diag_forward_out_t;
+void gpm2_diag_write(gpm2_diag_write_out_t *out);
+void gpm2_diag_init(uint32_t arg,gpm2_diag_init_out_t *out);
+void gpm2_diag_dispatch(const gpm2_diag_dispatch_in_t *in,gpm2_diag_dispatch_out_t *out);
+void gpm2_diag_forward(gpm2_diag_forward_out_t *out);
+typedef struct{uint32_t index;}gpm2_diag_export_in_t;
+typedef struct{uint32_t format_calls;uint32_t open_calls;uint32_t write_calls;uint32_t helper_calls;uint32_t byte_copies;uint32_t close_calls;uint32_t final_calls;uint32_t table_selections[4];}gpm2_diag_export_out_t;
+void gpm2_diag_export(const gpm2_diag_export_in_t *in,gpm2_diag_export_out_t *out);
+typedef struct{uint32_t local_reads;uint32_t external_writes;uint32_t calls;}gpm2_dead_copy_out_t;
+void gpm2_dead_copy(gpm2_dead_copy_out_t *out);
+typedef struct{uint32_t enabled;uint32_t player_count;uint32_t mode;}gpm2_state_init_in_t;
+typedef struct{uint32_t initial_writes;uint32_t reset_iterations;uint32_t player_iterations;uint32_t search_iterations;uint32_t assignment_writes;uint32_t team_iterations;uint32_t static_byte_writes;uint32_t message_iterations;uint32_t copy_calls;uint32_t dispatch_calls;uint32_t terminal_calls;uint32_t format_calls;uint32_t mode2_calls;uint32_t final_writes;}gpm2_state_init_out_t;
+void gpm2_state_init(const gpm2_state_init_in_t *in,gpm2_state_init_out_t *out);
+typedef struct{uint32_t dead_writes;}gpm2_dead_state_out_t;
+typedef struct{uint32_t enabled;}gpm2_pack4_in_t;
+typedef struct{uint32_t byte_writes;uint32_t packed_bytes;uint32_t message_calls;}gpm2_pack4_out_t;
+void gpm2_dead_state(gpm2_dead_state_out_t *out);
+void gpm2_pack4_message(const gpm2_pack4_in_t *in,gpm2_pack4_out_t *out);
+typedef struct{uint32_t allocation_success;uint32_t object_success;uint32_t final_result;}gpm2_comm_init_in_t;
+typedef struct{uint32_t initial_global_writes;uint32_t allocation_calls;uint32_t object_writes;uint32_t object_calls;uint32_t close_calls;uint32_t communication_writes;uint32_t copy_calls;uint32_t helper_calls;uint32_t reset_iterations;uint32_t final_calls;uint32_t result;}gpm2_comm_init_out_t;
+void gpm2_comm_init(const gpm2_comm_init_in_t *in,gpm2_comm_init_out_t *out);
+typedef struct{uint32_t active;}gpm2_slot_close_in_t;typedef struct{uint32_t close_calls;uint32_t clear_writes;int32_t result;}gpm2_slot_close_out_t;
+typedef struct{uint32_t active_mask;}gpm2_slot_scan_in_t;typedef struct{int32_t result;uint32_t iterations;}gpm2_slot_scan_out_t;
+typedef struct{uint32_t enabled;}gpm2_shutdown_a_in_t;typedef struct{uint32_t helper_calls;uint32_t message_calls;uint32_t clear_writes;int32_t result;}gpm2_shutdown_a_out_t;
+typedef struct{uint32_t mode;uint32_t flag;}gpm2_shutdown_b_in_t;typedef struct{uint32_t helper_calls;uint32_t message_calls;uint32_t clear_writes;int32_t result;}gpm2_shutdown_b_out_t;
+typedef struct{uint32_t helper_calls;uint32_t free_calls;int32_t result;}gpm2_shutdown_final_out_t;
+void gpm2_slot_close(const gpm2_slot_close_in_t *in,gpm2_slot_close_out_t *out);
+void gpm2_slot_scan(const gpm2_slot_scan_in_t *in,gpm2_slot_scan_out_t *out);
+int32_t gpm2_slot_scan_wrapper(const gpm2_slot_scan_in_t *in);
+void gpm2_shutdown_a(const gpm2_shutdown_a_in_t *in,gpm2_shutdown_a_out_t *out);
+void gpm2_shutdown_b(const gpm2_shutdown_b_in_t *in,gpm2_shutdown_b_out_t *out);
+void gpm2_shutdown_final(gpm2_shutdown_final_out_t *out);
+typedef struct{uint32_t argument;uint32_t registration_bits;}gpm2_class_init_in_t;
+typedef struct{uint32_t owner_queries;uint32_t create_calls;uint32_t style_reads;uint32_t global_writes;uint32_t class_registrations;uint32_t resource_calls;uint32_t callback_values[3];uint32_t result;}gpm2_class_init_out_t;
+void gpm2_class_init(const gpm2_class_init_in_t *in,gpm2_class_init_out_t *out);
+typedef struct{uint32_t unregister_calls;}gpm2_comm_unregister_out_t;
+typedef struct{uint32_t existing;}gpm2_comm_child_in_t;
+typedef struct{uint32_t copy_calls;uint32_t message_calls;uint32_t create_calls;uint32_t show_calls;uint32_t update_calls;uint32_t move_calls;}gpm2_comm_child_out_t;
+typedef struct{uint32_t create_calls;uint32_t dc_calls;uint32_t message_calls;uint32_t resource_loads;uint32_t show_calls;uint32_t update_calls;}gpm2_comm_window_out_t;
+void gpm2_comm_unregister(gpm2_comm_unregister_out_t *out);
+void gpm2_comm_child_window(const gpm2_comm_child_in_t *in,gpm2_comm_child_out_t *out);
+void gpm2_comm_window_create(gpm2_comm_window_out_t *out);
+uint32_t gpm2_comm_window_exists(uint32_t state);
+typedef struct{uint32_t message;uint32_t wparam;uint32_t extension_match;uint32_t enum_count;}gpm2_comm_class_proc_in_t;
+typedef struct{uint32_t send_messages;uint32_t helper_calls;uint32_t forward_calls;uint32_t copy_calls;uint32_t compare_calls;uint32_t enum_iterations;uint32_t text_updates;uint32_t close_calls;uint32_t free_calls;uint32_t result;}gpm2_comm_class_proc_out_t;
+void gpm2_comm_class_proc(const gpm2_comm_class_proc_in_t *in,gpm2_comm_class_proc_out_t *out);
+typedef struct{uint32_t message;uint32_t wparam;uint32_t notify_result;}gpm2_comm_main_proc_in_t;
+typedef struct{uint32_t key_calls;uint32_t forward_calls;uint32_t create_calls;uint32_t gdi_setup_calls;uint32_t copy_calls;uint32_t measure_calls;uint32_t layout_calls;uint32_t cleanup_calls;uint32_t window_calls;uint32_t clear_writes;uint32_t move_calls;uint32_t center_calls;uint32_t command_calls;uint32_t result;}gpm2_comm_main_proc_out_t;
+void gpm2_comm_main_proc(const gpm2_comm_main_proc_in_t *in,gpm2_comm_main_proc_out_t *out);
+typedef struct{uint32_t message;}gpm2_comm_subclass_proc_in_t;
+typedef struct{uint32_t subclass_calls;uint32_t forward_calls;}gpm2_comm_subclass_proc_out_t;
+void gpm2_comm_subclass_proc(const gpm2_comm_subclass_proc_in_t *in,gpm2_comm_subclass_proc_out_t *out);
+typedef struct{uint32_t message;uint32_t wparam;uint32_t lparam;uint32_t command_target_match;}gpm2_comm_window_proc_in_t;
+typedef struct{uint32_t create_windows;uint32_t helper_calls;uint32_t resource_loads;uint32_t copy_calls;uint32_t measure_calls;uint32_t dc_calls;uint32_t focus_calls;uint32_t clear_writes;uint32_t move_calls;uint32_t dialog_creates;uint32_t subclass_calls;uint32_t update_calls;uint32_t forward_calls;uint32_t result;}gpm2_comm_window_proc_out_t;
+void gpm2_comm_window_proc(const gpm2_comm_window_proc_in_t *in,gpm2_comm_window_proc_out_t *out);
+typedef struct{uint32_t message;uint32_t command;uint32_t player_count;uint32_t selected_player;uint32_t flag_mask;uint32_t checked_mask;uint32_t radio_index;}gpm2_comm_dialog_in_t;
+typedef struct{uint32_t center_calls;uint32_t radio_writes;uint32_t text_writes;uint32_t feature_writes;uint32_t speed_writes;uint32_t close_reads;uint32_t result_writes;uint32_t scan_iterations;uint32_t state_writes;uint32_t end_dialogs;uint32_t result;}gpm2_comm_dialog_out_t;
+void gpm2_comm_dialog_proc(const gpm2_comm_dialog_in_t *in,gpm2_comm_dialog_out_t *out);
+typedef struct{uint32_t player_count;uint32_t selected_player;uint32_t enable_mask;uint32_t sound_flag;uint32_t screen_flag;}gpm2_comm_process_in_t;
+typedef struct{uint32_t format_calls;uint32_t length_calls;uint32_t append_calls;uint32_t window_messages;uint32_t scan_iterations;uint32_t send_calls;uint32_t sound_calls;uint32_t screen_calls;}gpm2_comm_process_out_t;
+typedef struct{uint32_t byte_value;}gpm2_comm_byte_out_t;
+typedef struct{uint32_t window_exists;}gpm2_comm_update_in_t;
+typedef struct{uint32_t update_calls;uint32_t result;}gpm2_comm_update_out_t;
+void gpm2_comm_process(const gpm2_comm_process_in_t *in,gpm2_comm_process_out_t *out);
+void gpm2_comm_byte_set(gpm2_comm_byte_out_t *out);
+void gpm2_comm_byte_clear(gpm2_comm_byte_out_t *out);
+void gpm2_comm_update_window(const gpm2_comm_update_in_t *in,gpm2_comm_update_out_t *out);
+typedef struct{uint32_t writes;}gpm2_comm_setter_out_t;
+typedef struct{uint32_t count;uint32_t input_index;}gpm2_player_insert_in_t;
+typedef struct{int32_t result;uint32_t copy_bytes;uint32_t selected;}gpm2_player_insert_out_t;
+typedef struct{uint32_t count;uint32_t index;uint32_t selected;}gpm2_player_remove_in_t;
+typedef struct{int32_t result;uint32_t shift_iterations;uint32_t copy_bytes;uint32_t selected_adjustments;uint32_t first_byte_writes;}gpm2_player_remove_out_t;
+void gpm2_comm_set_all(gpm2_comm_setter_out_t *out);
+void gpm2_comm_set_first(gpm2_comm_setter_out_t *out);
+void gpm2_comm_set_second(gpm2_comm_setter_out_t *out);
+void gpm2_comm_set_third(gpm2_comm_setter_out_t *out);
+void gpm2_player_insert(const gpm2_player_insert_in_t *in,gpm2_player_insert_out_t *out);
+void gpm2_player_remove(const gpm2_player_remove_in_t *in,gpm2_player_remove_out_t *out);
+typedef struct{uint32_t forward_calls;}gpm2_packet_forward_out_t;
+typedef struct{uint32_t mode;}gpm2_packet_setup_in_t;
+typedef struct{uint32_t state_writes;uint32_t clear_iterations;uint32_t copy_bytes;uint32_t protocol;uint32_t flags_or2;uint32_t forward_calls;}gpm2_packet_setup_out_t;
+void gpm2_packet_forward(gpm2_packet_forward_out_t *out);
+void gpm2_packet_setup(const gpm2_packet_setup_in_t *in,gpm2_packet_setup_out_t *out);
+
+typedef struct{uint32_t *counter_61b254;uint32_t *threshold_7191ec;uint32_t window_6e932c;uint8_t *icon_cycle_index;uint32_t *icon_control_flag;int32_t window_state_result;}gpm2_race_speech_timer_in_t;
+typedef struct{int32_t killtimer_events;uint32_t killtimer_args[2];int32_t icon_events;int32_t icon_code;uint32_t counter_value;uint32_t threshold_value;int32_t result;}gpm2_race_speech_timer_out_t;
+int32_t gpm2_race_speech_timer_tick(const gpm2_race_speech_timer_in_t *in,gpm2_race_speech_timer_out_t *out);
+int32_t gpm2_race_speech_timer_stop(const gpm2_race_speech_timer_in_t *in,gpm2_race_speech_timer_out_t *out);
+
+typedef struct{uint16_t mode_word_6b4754;int32_t open_result;uint32_t window_6e932c;int32_t speech_play_result;}gpm2_race_sound_file_play_in_t;
+typedef struct{int32_t open_events;int32_t close_events;int32_t append_events;int32_t copy_events;char current_7192c0[128];char prior_7191f8[128];int32_t speech_play_events;uint32_t speech_window;char speech_text[128];int32_t result;}gpm2_race_sound_file_play_out_t;
+int32_t gpm2_race_sound_file_play(int32_t flags,const char *filename,const gpm2_race_sound_file_play_in_t *in,gpm2_race_sound_file_play_out_t *out);
+
+typedef struct{uint16_t mode_word_6b4754;uint32_t *current_5caf60;uint32_t *playback_61b258;const char *resource_text;gpm2_race_sound_file_play_in_t file_play;}gpm2_race_music_sample_in_t;
+typedef struct{int32_t loadstring_events;int32_t loadstring_id;int32_t file_play_events;gpm2_race_sound_file_play_out_t file_play;int32_t sleep_events;char sleep_labels[2][48];uint32_t current_value;uint32_t playback_value;int32_t result;}gpm2_race_music_sample_out_t;
+int32_t gpm2_race_music_sample_play(int32_t sound_index,const gpm2_race_music_sample_in_t *in,gpm2_race_music_sample_out_t *out);
+
+typedef struct{uint32_t waveout_61b238;int32_t sndplay_result;int32_t waveclose_result;}gpm2_race_mm_wrapper_in_t;
+typedef struct{int32_t entered;int32_t sndplay_events;uint32_t sndplay_args[2];int32_t waveclose_events;uint32_t waveclose_arg;int32_t result;}gpm2_race_mm_wrapper_out_t;
+int32_t gpm2_race_mm_empty_3600(gpm2_race_mm_wrapper_out_t *out);
+int32_t gpm2_race_mm_empty_3610(gpm2_race_mm_wrapper_out_t *out);
+int32_t gpm2_race_mm_empty_3640(gpm2_race_mm_wrapper_out_t *out);
+int32_t gpm2_race_mm_empty_3650(gpm2_race_mm_wrapper_out_t *out);
+int32_t gpm2_race_mm_empty_3660(gpm2_race_mm_wrapper_out_t *out);
+int32_t gpm2_race_mm_sound_stop(const gpm2_race_mm_wrapper_in_t *in,gpm2_race_mm_wrapper_out_t *out);
+int32_t gpm2_race_mm_wave_close(const gpm2_race_mm_wrapper_in_t *in,gpm2_race_mm_wrapper_out_t *out);
+
+typedef struct{int32_t open_result;const uint8_t *file_image;uint32_t file_size;const char *install_level;}gpm2_race_sound_init_in_t;
+typedef struct{int32_t open_events;int32_t header_read_events;int32_t payload_read_events;int32_t close_events;int32_t profile_events;char profile_section[32];char profile_key[32];char profile_default[32];char profile_file[32];int32_t compare_events;int8_t mode_7191f0;uint32_t rate;uint8_t payload[16];int32_t result;}gpm2_race_sound_init_out_t;
+int32_t gpm2_race_sound_initialize(const gpm2_race_sound_init_in_t *in,gpm2_race_sound_init_out_t *out);
+
+typedef struct{uint32_t busy_55dc00;uint32_t state_55d5c4;}gpm2_network_state_in_t;
+typedef struct{uint32_t *window_55d5c4;uint32_t callback_55d69c;uint32_t value_55d5c8;uint32_t cleanup_55d5d0;int32_t destroy_result;int32_t helper50a6f0_result;int32_t helper509e50_result;int32_t callback_result;int32_t helper50ab30_result;}gpm2_network_dialog_teardown_in_t;
+typedef struct{int32_t destroy_events;uint32_t destroy_arg;int32_t helper50a6f0_events;int32_t helper509e50_events;uint32_t helper509e50_arg;int32_t callback_events;uint32_t callback_arg;int32_t helper50ab30_events;uint32_t window_value;int32_t result;}gpm2_network_dialog_teardown_out_t;
+int32_t gpm2_network_dialog_teardown(const gpm2_network_dialog_teardown_in_t *in,gpm2_network_dialog_teardown_out_t *out);
+
+typedef struct{uint32_t blocker_71b974;uint32_t owner_57b2c0;uint32_t network_57b2e6;uint8_t byte_66dc37;gpm2_network_dialog_teardown_in_t teardown;int32_t instance_result;uint32_t dialog_result;int32_t helper50ab80_result;uint32_t timer_result;}gpm2_network_dialog_create_in_t;
+typedef struct{int32_t teardown_events;char copied_text[128];int32_t getwindowlong_events;uint32_t getwindowlong_args[2];int32_t create_dialog_events;uint32_t create_dialog_args[5];uint32_t dialog_state;uint32_t stored_55d5cc;uint32_t stored_55d69c;uint32_t stored_55d5c8;uint32_t stored_55d5d0;int32_t helper50ab80_events;int32_t helper50ab10_events;int32_t helper509e50_events;int32_t settimer_events;uint32_t settimer_args[4];uint32_t timer_state;int32_t result;}gpm2_network_dialog_create_out_t;
+int32_t gpm2_network_dialog_create(const char *text,uint32_t value,uint32_t callback,const gpm2_network_dialog_create_in_t *in,gpm2_network_dialog_create_out_t *out);
+
+typedef struct{uint8_t mode_6e8ef0;uint8_t byte_66dc37;uint32_t callback_695f00;uint32_t callback_58abe0;gpm2_network_dialog_create_in_t create;}gpm2_network_dialog_gate_in_t;
+typedef struct{int32_t teardown_events;int32_t create_events;gpm2_network_dialog_create_out_t create;uint32_t forward_args[3];int32_t result;}gpm2_network_dialog_gate_out_t;
+int32_t gpm2_network_dialog_gate(const char *text,uint32_t value,uint32_t callback,const gpm2_network_dialog_gate_in_t *in,gpm2_network_dialog_gate_out_t *out);
+typedef struct{gpm2_network_dialog_gate_in_t gate;const char *resource_text;int32_t helper50a6f0_result;}gpm2_network_dialog_message_in_t;
+typedef struct{uint8_t old_mode;uint8_t final_mode;int32_t loadstring_events;uint32_t loadstring_id;int32_t gate_events;gpm2_network_dialog_gate_out_t gate;int32_t helper50a6f0_events;int32_t result;}gpm2_network_dialog_message_out_t;
+int32_t gpm2_network_dialog_message(const gpm2_network_dialog_message_in_t *in,gpm2_network_dialog_message_out_t *out);
+
+typedef struct{uint32_t network_57b2ee;int32_t helper509e50_first;int32_t helper537790_result;}gpm2_network_display_lock_in_t;
+typedef struct{int32_t helper509e50_events;uint32_t helper509e50_args[2];int32_t helper537790_events;uint32_t helper537790_arg;uint32_t lock_values[2];int32_t result;}gpm2_network_display_lock_out_t;
+int32_t gpm2_network_display_lock_call(uint32_t value,const gpm2_network_display_lock_in_t *in,gpm2_network_display_lock_out_t *out);
+typedef struct{int32_t dispatcher_result;}gpm2_network_forward_in_t;
+typedef struct{uint32_t stored_55dbb0;uint32_t copied[6];uint32_t flags_after_mask;int32_t dispatcher_events;uint32_t dispatcher_args[5];int32_t result;}gpm2_network_forward_out_t;
+int32_t gpm2_network_forward_record(uint32_t arg1,uint32_t flags,const uint32_t *record,uint32_t tail,const gpm2_network_forward_in_t *in,gpm2_network_forward_out_t *out);
+
+typedef struct{uint32_t parent_6e932c;uint32_t dialog_55d5c4;uint32_t value_55d5cc;int32_t open_result;uint32_t dlgitem_result;gpm2_network_dialog_teardown_in_t teardown;const char *dialog_text;const char *resource_title0;const char *resource_title1;const char *resource_title2;const char *resource_button;int32_t rect_left;int32_t rect_top;int32_t rect_right;int32_t rect_bottom;}gpm2_network_dialog_proc_in_t;
+typedef struct{int32_t helper503930_events;int32_t helper509970_events;uint32_t stored_541ea0;int32_t loadstring_events;uint32_t loadstring_ids[4];int32_t setwindowtext_events;uint32_t setwindowtext_targets[4];char setwindowtext[4][64];int32_t open_events;int32_t close_events;int32_t getdlgitem_events;int32_t show_events;uint32_t show_args[4][2];uint32_t busy_55dc00;uint32_t value_55d5c8;int32_t teardown_events;int32_t beginpaint_events;int32_t endpaint_events;int32_t clientrect_events;int32_t drawtext_events;int32_t rect[4];char drawtext[128];int32_t drawtext_len;int32_t result;}gpm2_network_dialog_proc_out_t;
+int32_t gpm2_network_dialog_proc(uint32_t hwnd,uint32_t message,uint32_t wparam,uint32_t lparam,const gpm2_network_dialog_proc_in_t *in,gpm2_network_dialog_proc_out_t *out);
+
+typedef struct{uint32_t network_sender_57b2e6;uint32_t window_57b2d6;uint32_t window_57b2d2;uint32_t parent_6e932c;uint8_t beep_71b958;uint8_t top_71b95c;uint8_t reposition_71b960;uint32_t callback_57b2f2;uint32_t callback_57b2f6;uint32_t callback_57b2fa;uint32_t callback_55dbb0;uint32_t callback_55d5b0;uint32_t queue_head_55d540;uint32_t count_55d54c;uint32_t expected_55d548;uint32_t case8_count;uint8_t case8_flag;uint32_t sendmessage_first_result;int32_t root_result;}gpm2_network_message_dispatch_in_t;
+typedef struct{int32_t case_reached;int32_t sendmessage_events;uint32_t sendmessage_args[2][4];int32_t messagebeep_events;int32_t bringtop_events;int32_t reposition_events;int32_t callback_events;uint32_t callback_kind[3];int32_t forward_events;uint32_t forward_args[3][6];uint8_t case8_byte;uint32_t case8_count;int32_t helper504bb0_events;int32_t helper508460_events;uint32_t record_field10;uint32_t record_field14;uint32_t record_copy[6];uint32_t count_after;int32_t queue_callback_events;int32_t result;}gpm2_network_message_dispatch_out_t;
+int32_t gpm2_network_message_dispatch(const uint8_t *packet,uint32_t *payload,const gpm2_network_message_dispatch_in_t *in,gpm2_network_message_dispatch_out_t *out);
+
+typedef struct{int32_t entered;uint32_t values[7];int32_t result;}gpm2_network_sequence_reset_out_t;
+int32_t gpm2_network_sequence_reset(gpm2_network_sequence_reset_out_t *out);
+
+typedef struct{int32_t entered;int32_t result;}gpm2_network_small_out_t;
+int32_t gpm2_network_empty_509b10(gpm2_network_small_out_t *out);
+typedef struct{uint32_t timer_71b94c;int32_t killtimer_result;uint32_t flag_55dc0c;}gpm2_network_cleanup_in_t;
+typedef struct{int32_t entered;int32_t killtimer_events;uint32_t killtimer_args[2];uint32_t timer_value;uint32_t callback_value;uint32_t flag_value;int32_t result;}gpm2_network_cleanup_out_t;
+int32_t gpm2_network_timer_cleanup(const gpm2_network_cleanup_in_t *in,gpm2_network_cleanup_out_t *out);
+int32_t gpm2_network_flag_set(gpm2_network_cleanup_out_t *out);
+int32_t gpm2_network_flag_clear(gpm2_network_cleanup_out_t *out);
+int32_t gpm2_network_flag_is_clear(const gpm2_network_cleanup_in_t *in,gpm2_network_cleanup_out_t *out);
+int32_t gpm2_network_flag_value(const gpm2_network_cleanup_in_t *in,gpm2_network_cleanup_out_t *out);
+typedef struct{uint32_t version;}gpm2_network_version_in_t;
+typedef struct{int32_t entered;uint32_t written_value;int32_t result;}gpm2_network_misc_out_t;
+int32_t gpm2_network_version_supported(const gpm2_network_version_in_t *in,gpm2_network_misc_out_t *out);
+int32_t gpm2_network_queue_index_reset(gpm2_network_misc_out_t *out);
+int32_t gpm2_network_dead_empty_50a850(gpm2_network_misc_out_t *out);
+int32_t gpm2_network_dead_empty_50a8c0(gpm2_network_misc_out_t *out);
+int32_t gpm2_network_dead_empty_50a960(gpm2_network_misc_out_t *out);
+int32_t gpm2_network_dead_empty_50aac0(gpm2_network_misc_out_t *out);
+int32_t gpm2_network_dead_one_50a9b0(gpm2_network_misc_out_t *out);
+typedef struct{uint32_t hwnd;uint32_t version;int32_t getwindowlong_result;uint32_t createwindow_result;}gpm2_network_window_in_t;
+typedef struct{int32_t version_events;int32_t getwindowlong_events;uint32_t getwindowlong_args[2];int32_t createwindow_events;uint32_t createwindow_args[12];uint32_t result_handle;int32_t result;}gpm2_network_window_out_t;
+int32_t gpm2_network_window_create(const gpm2_network_window_in_t *in,gpm2_network_window_out_t *out);
+typedef struct{uint32_t dialog_gate_71b9ec;}gpm2_network_session_cleanup_in_t;
+typedef struct{int32_t teardown_events;int32_t helper509e50_events;uint32_t helper509e50_args[2];int32_t result;}gpm2_network_session_cleanup_out_t;
+int32_t gpm2_network_session_cleanup(const gpm2_network_session_cleanup_in_t *in,gpm2_network_session_cleanup_out_t *out);
+typedef struct{uint32_t parent_57b2c0;uint32_t object_57b2ca;uint32_t object_handler;uint32_t value_71b9a4;uint32_t dialog_result;uint32_t cleanup_gate_71b9ec;uint32_t terminal_55dc3c;uint32_t terminal_value_55dc38;}gpm2_network_session_dialog_in_t;
+typedef struct{uint8_t byte_71b990;uint8_t byte_71b98c_initial;uint8_t byte_71b98c_final;uint32_t value_71b978_initial;uint32_t value_71b978_final;uint8_t byte_55dbd0;uint32_t stored_55dbe0;uint32_t value_55d5cc;uint32_t value_55d69c;int32_t helper53a4e0_events;uint32_t helper53a4e0_args[2];int32_t createdialog_events;uint32_t createdialog_args[5];uint32_t dialog_handle;int32_t helper53a290_events;uint32_t helper53a290_args[5];int32_t destroy_events;uint32_t destroy_args[2];int32_t cleanup_events;int32_t teardown_events;int32_t helper509e50_events;uint8_t byte_55d414;uint32_t value_71b974;int32_t terminal_callback_events;uint32_t terminal_value;int32_t helper450a70_events;uint32_t value_690a00;uint32_t value_6973c0;int32_t result;}gpm2_network_session_dialog_out_t;
+int32_t gpm2_network_session_dialog(const gpm2_network_session_dialog_in_t *in,gpm2_network_session_dialog_out_t *out);
+typedef struct{uint32_t parent_57b2c0;uint32_t object_57b2ca;uint32_t object_handler;uint32_t value_71b9a4;uint32_t value_71b9a0;uint32_t dialog_result;uint32_t terminal_value_55dc38;}gpm2_network_join_dialog_in_t;
+typedef struct{int32_t sequence_reset_events;uint32_t sequence_values[7];int32_t helper53a4e0_events;int32_t createdialog_events;uint32_t createdialog_args[5];int32_t helper53a4f0_events;uint32_t helper53a4f0_args[4];int32_t destroy_events;uint8_t byte_71b98c_final;uint8_t byte_55d414;uint32_t value_71b978_final;int32_t terminal_callback_events;uint32_t terminal_value;int32_t helper450a70_events;uint32_t value_690a00;uint32_t value_6973c0;int32_t result;}gpm2_network_join_dialog_out_t;
+int32_t gpm2_network_join_dialog(const gpm2_network_join_dialog_in_t *in,gpm2_network_join_dialog_out_t *out);
+int32_t gpm2_network_empty_509d40(gpm2_network_small_out_t *out);
+typedef struct{uint32_t network_57b2ee;uint32_t arg1;uint32_t arg2;uint32_t arg3;const uint8_t *payload;uint32_t payload_len;const char *install_path;int32_t create_result;int32_t write4_result;int32_t writepayload_result;int32_t close_result;uint32_t alloc_result;int32_t root_result;}gpm2_network_packet_forward_in_t;
+typedef struct{int32_t lane;int32_t sprintf_events;char path[160];int32_t create_events;uint32_t create_args[2];int32_t write_events;uint32_t write_lens[2];uint32_t write4_value;uint8_t write_payload[64];int32_t close_events;int32_t helper5068a0_events;uint32_t helper5068a0_args[3];int32_t malloc_events;uint32_t malloc_size;uint32_t alloc_first;uint8_t alloc_payload[64];int32_t root_events;uint32_t root_args[6];int32_t free_events;int32_t result;}gpm2_network_packet_forward_out_t;
+int32_t gpm2_network_packet_forward(const gpm2_network_packet_forward_in_t *in,gpm2_network_packet_forward_out_t *out);
+typedef struct{uint32_t cursor_id;uint32_t main_window_6e932c;uint32_t class_cursor;uint32_t loaded_cursor;uint32_t setcursor_result;uint32_t network_57b2ee;uint32_t desktop_window;uint32_t instance_6f7348;const char *resource_text;uint32_t dialog_result;uint32_t cursor509e50_result;}gpm2_network_ui_cleanup_in_t;
+typedef struct{int32_t showcursor_events;int32_t showcursor_args[2];int32_t getclasslong_events;uint32_t getclasslong_args[2];int32_t destroycursor_events;uint32_t destroycursor_args[2];int32_t loadcursor_events;uint32_t loadcursor_args[2];int32_t setclasslong_events;uint32_t setclasslong_args[3];int32_t setcursor_events;uint32_t setcursor_args[2];uint32_t cursor_result;int32_t mode_gate_events;int32_t helper509f00_events;int32_t desktop_events;int32_t clientrect_events;uint32_t clientrect_args[2];int32_t loadstring_events;uint32_t loadstring_args[4];char resource_text_copy[96];int32_t dialogforward_events;uint32_t dialogforward_args[3];uint32_t stored_71b9ec;int32_t cleanup509e50_events;uint32_t cleanup509e50_args[2];uint32_t stored_55dc10;int32_t result;}gpm2_network_ui_cleanup_out_t;
+int32_t gpm2_network_cursor_cleanup(uint32_t cursor_id,const gpm2_network_ui_cleanup_in_t *in,gpm2_network_ui_cleanup_out_t *out);
+int32_t gpm2_network_disconnect_gate(const gpm2_network_ui_cleanup_in_t *in,gpm2_network_ui_cleanup_out_t *out);
+int32_t gpm2_network_disconnect_prompt(const gpm2_network_ui_cleanup_in_t *in,gpm2_network_ui_cleanup_out_t *out);
+typedef struct{uint32_t arg1;uint32_t flags;const uint32_t *record;uint32_t arg4;}gpm2_network_record_forward_in_t;
+typedef struct{uint32_t stored_55d5b0;uint32_t expected_55d548;uint32_t count_55d54c;uint32_t cleared[4];uint32_t record_copy[6];uint32_t selected_type;uint32_t flags_after;int32_t root_events;uint32_t root_args[6];int32_t wrapper_forward_events;uint32_t wrapper_args[4];int32_t result;}gpm2_network_record_forward_out_t;
+int32_t gpm2_network_record_forward(const gpm2_network_record_forward_in_t *in,gpm2_network_record_forward_out_t *out);
+int32_t gpm2_network_record_forward_wrapper(const gpm2_network_record_forward_in_t *in,gpm2_network_record_forward_out_t *out);
+typedef struct{uint32_t block_71b944;uint32_t network_57b2ee;uint32_t object_57b2ca;uint32_t object_handler;uint32_t queue_57b294;uint32_t players_57b2ea;uint32_t local_57b2e6;uint32_t init_71b9e0;uint32_t type;uint32_t flags;uint32_t recipient;uint32_t flags4;uint32_t var0;uint32_t var1;const char *string_payload;int32_t send_result;}gpm2_network_root_in_t;
+typedef struct{int32_t early;int32_t entered;uint32_t init_after_entry;int32_t sequence_reset_events;int32_t object_callback_events;uint32_t busy_55dc00;uint32_t recipient_first;uint32_t recipient_last;uint32_t payload_len;uint32_t payload_value;uint32_t payload_extra;uint8_t header_type0;uint32_t header_type;uint32_t header_sender;int32_t memset_events;uint32_t recipient_mask;uint32_t local_mask;uint32_t send_mask;uint32_t send_success_mask;uint32_t callback_mask;uint32_t send_lengths[8];int32_t type3_count_events;int32_t type3_copy_events;uint32_t varargs_consumed;int32_t result_unknown;int32_t result;}gpm2_network_root_out_t;
+int32_t gpm2_network_root_dispatch(const gpm2_network_root_in_t *in,gpm2_network_root_out_t *out);
+typedef struct{uint32_t players_57b2ea;uint32_t local_57b2e6;uint32_t index;}gpm2_network_player_remove_in_t;
+typedef struct{uint32_t copy_events;uint32_t copies[8][2];uint32_t local_after;uint8_t first_byte;int32_t result;}gpm2_network_player_remove_out_t;
+int32_t gpm2_network_player_remove(const gpm2_network_player_remove_in_t *in,gpm2_network_player_remove_out_t *out);
+typedef struct{uint32_t arg1;const char *path;uint32_t arg3;const uint8_t *file_bytes;uint32_t file_size;uint32_t chunk_54e7f6;uint32_t throttle_54e7f2;uint32_t alloc_result;int32_t open_result;}gpm2_network_file_transfer_in_t;
+typedef struct{int32_t open_events;uint32_t open_args[2];int32_t seek_events;uint32_t seek_args[4][3];int32_t malloc_events;uint32_t malloc_size;int32_t root_events;uint32_t root_types[8];uint32_t root_lens[8];uint8_t packet_head[8][3];int32_t displaywait_events;uint32_t displaywait_args[2];int32_t sleep_events;int32_t read_events;uint32_t read_lens[8];int32_t free_events;int32_t close_events;int32_t result;}gpm2_network_file_transfer_out_t;
+int32_t gpm2_network_file_transfer(const gpm2_network_file_transfer_in_t *in,gpm2_network_file_transfer_out_t *out);
+typedef struct{uint32_t cursor_55dba8;uint8_t count_57b2fe;const uint8_t *bytes;uint32_t len;int32_t helper508490_result;int32_t arg0;int32_t arg1;}gpm2_network_serialize_helper_in_t;
+typedef struct{uint8_t emitted[96];uint32_t emitted_count;uint32_t cursor_delta;uint8_t count_after;int32_t helper508490_events;int32_t log_events;uint32_t log_args[2];uint8_t clear_54e7fa;uint8_t clear_66d254;uint32_t clear_57b3cc;int32_t value_57b3c8;int32_t value_55dbcc;int32_t result;}gpm2_network_serialize_helper_out_t;
+int32_t gpm2_network_emit_byte(uint8_t value,gpm2_network_serialize_helper_out_t *out);
+int32_t gpm2_network_emit_bytes(uint32_t len,const uint8_t *bytes,gpm2_network_serialize_helper_out_t *out);
+int32_t gpm2_network_status_check(uint8_t value,const gpm2_network_serialize_helper_in_t *in,gpm2_network_serialize_helper_out_t *out);
+int32_t gpm2_network_threshold_set(int32_t arg0,int32_t arg1,gpm2_network_serialize_helper_out_t *out);
+typedef struct{uint32_t network_57b2ee;uint32_t object_57b2ca;uint32_t object_handler;uint8_t type;uint32_t value;uint32_t dword_71b984;uint32_t packet_len_57b2a6;const uint8_t *payload;uint32_t payload_len;uint16_t checksum;int32_t status_result;}gpm2_network_serializer_in_t;
+typedef struct{int32_t entered;int32_t object_callback_events;int32_t log_events;int32_t disconnect_gate_events;uint8_t byte_71b990;uint32_t selected_len;uint32_t selected_source;uint32_t stored_55d410;uint8_t packet[192];uint32_t packet_len;uint16_t checksum_value;int32_t status_events;int32_t status_result;int32_t result;}gpm2_network_serializer_out_t;
+int32_t gpm2_network_serializer(const gpm2_network_serializer_in_t *in,gpm2_network_serializer_out_t *out);
+typedef struct{uint32_t counter_71b998;uint32_t counter_71b99c;uint32_t local_57b2e6;uint8_t active_54e7fa;uint32_t base_55dbcc;uint32_t hostbase_57b3c8;uint32_t elapsed_57b3cc;}gpm2_network_watchdog_in_t;
+typedef struct{uint32_t counter_71b998_after;uint32_t counter_71b99c_after;uint32_t elapsed_after;int32_t reset_events;uint32_t reset_args[2];int32_t serializer_events;uint32_t serializer_args[2];int32_t result;}gpm2_network_watchdog_out_t;
+int32_t gpm2_network_watchdog(const gpm2_network_watchdog_in_t *in,gpm2_network_watchdog_out_t *out);
+typedef struct{uint32_t window_57b2d6;uint32_t text;uint32_t send_results[2];}gpm2_network_log_in_t;
+typedef struct{int32_t sendmessage_events;uint32_t sendmessage_args[2][4];int32_t result;}gpm2_network_log_out_t;
+int32_t gpm2_network_constant_one_509940(gpm2_network_small_out_t *out);
+int32_t gpm2_network_empty_509960(gpm2_network_small_out_t *out);
+int32_t gpm2_network_log_send(uint32_t text,const gpm2_network_log_in_t *in,gpm2_network_log_out_t *out);
+int32_t gpm2_network_log_send_alt(uint32_t text,const gpm2_network_log_in_t *in,gpm2_network_log_out_t *out);
+typedef struct{uint32_t object_57b2ca;uint32_t object_handler;uint32_t handler_len;uint8_t byte_71b988;uint8_t byte_71b9e8;uint8_t byte_71b990;uint32_t queue_57b294;uint32_t value_71b974;uint32_t network_57b2ee;uint8_t byte_71b98c;uint8_t first_542310;int32_t receive_result;}gpm2_network_receive_pump_in_t;
+typedef struct{int32_t entered;uint8_t busy_after_set;int32_t receive_events;uint32_t receive_args[2];int32_t zero_events;uint32_t zero_index;int32_t helper508950_events;int32_t watchdog_events;uint8_t busy_final;int32_t result;}gpm2_network_receive_pump_out_t;
+int32_t gpm2_network_receive_pump(const gpm2_network_receive_pump_in_t *in,gpm2_network_receive_pump_out_t *out);
+typedef struct{uint8_t packet[160];uint8_t packet_len;uint32_t queue_count;uint8_t slots[2][127];uint8_t ui_flag_66dc37;}gpm2_network_queue_insert_in_t;
+typedef struct{int32_t entered;int32_t early_exit;int32_t duplicate_events;int32_t duplicate_index;int32_t replace_events;int32_t replace_kind;uint8_t replaced[127];int32_t insert_events;uint32_t insert_index;uint8_t inserted[127];uint8_t source_terminator_zeroed;uint32_t queue_after;int32_t log_events;uint32_t log_args[5];int32_t helper50a3d0_events;int32_t cap_events;int32_t ui_events;uint8_t ui_byte;uint32_t ui_args[2];int32_t reset_events;int32_t result;}gpm2_network_queue_insert_out_t;
+int32_t gpm2_network_queue_insert(const gpm2_network_queue_insert_in_t *in,gpm2_network_queue_insert_out_t *out);
+typedef struct{uint8_t slots[3][127];uint32_t queue_count;uint8_t dispatch_results[3];uint8_t retransmit_flag_54e7fa;}gpm2_network_queue_process_in_t;
+typedef struct{int32_t entered;int32_t early_exit;int32_t copy_events;uint8_t copied[127];int32_t dispatch_events;uint32_t dispatch_types[4];int32_t blocked_events;uint32_t blocked_index;uint8_t shifted[3][127];uint32_t queue_after;int32_t serializer_events;uint32_t serializer_args[2][2];int32_t log_events;uint32_t log_args[5];int32_t empty_log_events;int32_t result;}gpm2_network_queue_process_out_t;
+int32_t gpm2_network_queue_process(const gpm2_network_queue_process_in_t *in,gpm2_network_queue_process_out_t *out);
+typedef struct{uint32_t value_55d5c4;}gpm2_network_host_predicate_in_t;
+typedef struct{int32_t entered;int32_t result;}gpm2_network_host_predicate_out_t;
+typedef struct{uint8_t packet_type;uint8_t retry_count;}gpm2_network_retry_timeout_in_t;
+typedef struct{int32_t entered;uint8_t retry_after_increment;int32_t display_lock_events;uint32_t display_lock_args[2];uint32_t value_71b974;uint8_t retry_final;uint32_t queue_count_final;int32_t session_dialog_events;int32_t result;}gpm2_network_retry_timeout_out_t;
+int32_t gpm2_network_host_predicate(const gpm2_network_host_predicate_in_t *in,gpm2_network_host_predicate_out_t *out);
+int32_t gpm2_network_retry_timeout(const gpm2_network_retry_timeout_in_t *in,gpm2_network_retry_timeout_out_t *out);
+typedef struct{uint8_t packet[160];uint8_t packet_type_arg;uint8_t reentry;uint32_t host_value;uint32_t handler_len;uint8_t handshake_response[8];uint8_t handshake_echo[8];uint8_t post_response[8];uint8_t post_echo[8];uint8_t retry_count;uint8_t callback_present;uint32_t callback_mode;}gpm2_network_reliable_in_t;
+typedef struct{int32_t entered;int32_t reentry_exit;int32_t fast_path;uint8_t busy_set;int32_t ack_send_events;int32_t ack_receive_events;int32_t packet_send_events;int32_t post_receive_events;uint8_t handshake_seen[8];uint8_t post_seen[8];uint8_t post_echo_seen[8];int32_t retry_events;int32_t retry_timeout_events;int32_t queue_insert_events;uint8_t busy_final;int32_t display_lock_events;int32_t session_dialog_events;int32_t callback_events;uint8_t callback_record[18];uint8_t callback_original[18];int32_t log_events;int32_t result;}gpm2_network_reliable_out_t;
+int32_t gpm2_network_reliable_handler(const gpm2_network_reliable_in_t *in,gpm2_network_reliable_out_t *out);
+typedef struct{uint8_t type;uint8_t busy_initial;uint8_t type4_queued;uint8_t retransmit_flag;uint32_t queue_count;uint8_t reliable_result;}gpm2_network_status_dispatch_in_t;
+typedef struct{int32_t entered;int32_t log_events;int32_t queue_insert_events;uint8_t type4_queued_final;int32_t reliable_events;uint32_t reliable_args[2];uint8_t busy_final;int32_t result;}gpm2_network_status_dispatch_out_t;
+int32_t gpm2_network_status_dispatch(const gpm2_network_status_dispatch_in_t *in,gpm2_network_status_dispatch_out_t *out);
+typedef struct{uint32_t dialog_56c6a0;}gpm2_network_end_dialog_in_t;
+typedef struct{int32_t entered;int32_t enddialog_events;uint32_t enddialog_args[2][2];int32_t result;}gpm2_network_end_dialog_out_t;
+int32_t gpm2_network_end_dialog(const gpm2_network_end_dialog_in_t *in,gpm2_network_end_dialog_out_t *out);
+typedef struct{uint8_t type;uint8_t payload[32];uint32_t payload_len;uint32_t alternate;uint32_t network_mode;}gpm2_network_submit_in_t;
+typedef struct{int32_t entered;uint8_t buffered_type;uint8_t buffered_payload[32];int32_t serializer_events;uint32_t serializer_args[2][2];int32_t root_events;uint32_t root_args[6];int32_t result;}gpm2_network_submit_out_t;
+int32_t gpm2_network_submit(const gpm2_network_submit_in_t *in,gpm2_network_submit_out_t *out);
+typedef struct{uint8_t header[8];uint8_t payload[160];uint32_t handler_len;uint16_t checksum_value;uint32_t network_mode;uint32_t callback_present;}gpm2_network_transfer_in_t;
+typedef struct{int32_t entered;int32_t ack_events;int32_t receive_events;int32_t payload_receive_events;uint32_t payload_len;uint8_t packet_type;uint8_t packet_sender;uint8_t response_events;uint8_t response[2];int32_t checksum_fail;int32_t root_dispatch_events;int32_t join_dialog_events;int32_t session_copy_events;int32_t object_callback_events;int32_t serializer_events;uint32_t serializer_args[2][2];int32_t queue_process_events;int32_t state_71b99c;int32_t lane;int32_t result;}gpm2_network_transfer_out_t;
+int32_t gpm2_network_transfer_receive(const gpm2_network_transfer_in_t *in,gpm2_network_transfer_out_t *out);
+typedef struct{uint32_t network_mode;uint32_t a1;uint32_t a2;uint32_t a3;uint32_t a4;}gpm2_network_mode_forward_in_t;
+typedef struct{int32_t entered;int32_t root_events;uint32_t root_args[6];uint32_t root_payload[3];int32_t legacy_events;int32_t purge_events;int32_t result;}gpm2_network_mode_forward_out_t;
+typedef struct{uint8_t reason;}gpm2_network_reset_display_in_t;
+typedef struct{int32_t entered;int32_t helper5066c0_events;uint32_t queue_count_final;int32_t helper504cf0_events;int32_t dialog_teardown_events;uint32_t resource_id;int32_t loadstring_events;int32_t text_events;int32_t helper43b8a0_events;int32_t result;}gpm2_network_reset_display_out_t;
+int32_t gpm2_network_type96_forward(const gpm2_network_mode_forward_in_t *in,gpm2_network_mode_forward_out_t *out);
+int32_t gpm2_network_mode_purge_dispatch(const gpm2_network_mode_forward_in_t *in,gpm2_network_mode_forward_out_t *out);
+int32_t gpm2_network_reset_display(const gpm2_network_reset_display_in_t *in,gpm2_network_reset_display_out_t *out);
+typedef struct{uint32_t network_mode;uint8_t slots[3][127];uint32_t queue_count;uint8_t validator_results[4];}gpm2_network_queue_purge_in_t;
+typedef struct{int32_t entered;int32_t early_exit;int32_t legacy_events;int32_t initial_log_events;int32_t final_log_events;int32_t delete_events;uint32_t queue_after;uint8_t slots_after[3][127];int32_t result;}gpm2_network_queue_purge_out_t;
+int32_t gpm2_network_queue_purge(const gpm2_network_queue_purge_in_t *in,gpm2_network_queue_purge_out_t *out);
+typedef struct{uint8_t first[32];uint8_t second[32];uint32_t active_56c744;uint32_t parent_57b2c4;uint32_t instance_6e932c;}gpm2_network_confirm_dialog_in_t;
+typedef struct{int32_t entered;int32_t early_exit;uint8_t copied_first[32];uint8_t copied_second[32];uint32_t proc_value;int32_t dialog_events;uint32_t dialog_args[5];uint32_t active_final;int32_t result;}gpm2_network_confirm_dialog_out_t;
+int32_t gpm2_network_confirm_dialog(const gpm2_network_confirm_dialog_in_t *in,gpm2_network_confirm_dialog_out_t *out);
+typedef struct{int32_t source_open_result;int32_t dest_open_result;int32_t open_errno;int32_t dest_exists;int32_t dest_open_fallback;uint32_t file_size;uint8_t allocation_fail;int32_t read_results[4];int32_t write_results[4];uint8_t eof_after[4];int32_t errno_value;}gpm2_network_file_copy_in_t;
+typedef struct{int32_t entered;int32_t source_open_events;int32_t dest_open_events;uint32_t dest_open_flags[2];int32_t filelength_events;uint32_t allocation_sizes[2];int32_t allocation_events;int32_t read_events;int32_t write_events;uint32_t copy_sizes[4];int32_t close_events;int32_t free_events;int32_t result;}gpm2_network_file_copy_out_t;
+int32_t gpm2_network_file_copy(const gpm2_network_file_copy_in_t *in,gpm2_network_file_copy_out_t *out);
+typedef struct{uint32_t window;uint32_t message;uint32_t wparam;uint32_t instance;uint8_t first[32];uint8_t second[32];int32_t rect[4];}gpm2_network_confirm_proc_in_t;
+typedef struct{int32_t entered;int32_t center_events;int32_t set_text_events;int32_t show_events;int32_t enddialog_events;uint32_t enddialog_result;int32_t pump_events;int32_t beginpaint_events;int32_t endpaint_events;int32_t clientrect_events;int32_t rect_after[4];int32_t drawtext_events;uint32_t drawtext_flags;int32_t result;}gpm2_network_confirm_proc_out_t;
+int32_t gpm2_network_confirm_proc(const gpm2_network_confirm_proc_in_t *in,gpm2_network_confirm_proc_out_t *out);
+typedef struct{uint32_t network_mode;uint8_t flag_66dc37;}gpm2_network_shutdown_notify_in_t;
+typedef struct{int32_t entered;int32_t record_events;uint32_t record_args[4];uint32_t record_value;int32_t dialog_teardown_events;int32_t helper5025b0_events;int32_t result;}gpm2_network_shutdown_notify_out_t;
+int32_t gpm2_network_shutdown_notify(const gpm2_network_shutdown_notify_in_t *in,gpm2_network_shutdown_notify_out_t *out);
+typedef struct{uint32_t window_57b2d2;uint32_t timer_55d424;}gpm2_network_misc_helpers_in_t;
+typedef struct{int32_t entered;int32_t destroy_events;uint32_t destroy_arg;int32_t destroy_result;int32_t killtimer_events;uint32_t killtimer_args[2];int32_t dialog_teardown_events;uint32_t stored[3];int32_t result;}gpm2_network_misc_helpers_out_t;
+int32_t gpm2_network_destroy_window(const gpm2_network_misc_helpers_in_t *in,gpm2_network_misc_helpers_out_t *out);
+int32_t gpm2_network_callback_set3(uint32_t a1,uint32_t a2,uint32_t a3,gpm2_network_misc_helpers_out_t *out);
+int32_t gpm2_network_callback_set_owner(uint32_t a1,gpm2_network_misc_helpers_out_t *out);
+int32_t gpm2_network_callback_set_object(uint32_t a1,gpm2_network_misc_helpers_out_t *out);
+int32_t gpm2_network_callback_set_extra(uint32_t a1,gpm2_network_misc_helpers_out_t *out);
+int32_t gpm2_network_timer_teardown(const gpm2_network_misc_helpers_in_t *in,gpm2_network_misc_helpers_out_t *out);
+typedef struct{uint32_t player_count;uint8_t record[34];uint8_t table_before[4][34];}gpm2_network_player_add_in_t;
+typedef struct{int32_t entered;uint32_t selected_index;uint8_t table_after[4][34];int32_t result;}gpm2_network_player_add_out_t;
+int32_t gpm2_network_player_add(const gpm2_network_player_add_in_t *in,gpm2_network_player_add_out_t *out);
+typedef struct{uint32_t timer_55d424;uint32_t timer_proc_55d420;uint32_t record_field10;uint32_t window;uint32_t message;uint32_t instance_6e932c;uint32_t parent_57b2c4;uint32_t title_57b2ce;uint32_t dialog_timer_56c6a4;uint32_t arg_56c6a8;}gpm2_network_timer_dialog_in_t;
+typedef struct{int32_t entered;int32_t killtimer_events;uint32_t killtimer_args[2];int32_t forward_events;uint32_t forward_args[4];int32_t settimer_events;uint32_t settimer_args[4];uint32_t timer_after;int32_t teardown_events;int32_t dialog_events;uint32_t dialog_args[5];int32_t center_events;int32_t settext_events;int32_t show_events;int32_t root_events;uint32_t root_args[5];int32_t paint_events;int32_t enddialog_events;uint32_t dialog_handle_final;int32_t result;}gpm2_network_timer_dialog_out_t;
+int32_t gpm2_network_timer_proc(const gpm2_network_timer_dialog_in_t *in,gpm2_network_timer_dialog_out_t *out);
+int32_t gpm2_network_timer_record_callback(const gpm2_network_timer_dialog_in_t *in,gpm2_network_timer_dialog_out_t *out);
+int32_t gpm2_network_timer_dialog_launch(const gpm2_network_timer_dialog_in_t *in,gpm2_network_timer_dialog_out_t *out);
+int32_t gpm2_network_timer_dialog_proc(const gpm2_network_timer_dialog_in_t *in,gpm2_network_timer_dialog_out_t *out);
+int32_t gpm2_network_flag_set_506680(gpm2_network_misc_helpers_out_t *out);
+int32_t gpm2_network_flag_clear_5066a0(gpm2_network_misc_helpers_out_t *out);
+typedef struct{uint32_t player_count;uint32_t local_index;uint8_t mask_71b970;uint8_t player_names[4][32];const char *edit_text;uint32_t flag_71b968;uint32_t flag_71b964;}gpm2_network_player_broadcast_in_t;
+typedef struct{int32_t entered;char text[160];int32_t sendmessage_events;int32_t root_events;uint32_t root_args[4][5];uint32_t recipients[4];int32_t sleep_events;int32_t helper4f50e0_events;int32_t result;}gpm2_network_player_broadcast_out_t;
+int32_t gpm2_network_player_broadcast(const gpm2_network_player_broadcast_in_t *in,gpm2_network_player_broadcast_out_t *out);
+typedef struct{int32_t compare_result;uint8_t count_55dbd0;}gpm2_network_retry_watch_in_t;
+typedef struct{int32_t entered;int32_t compare_events;uint8_t count_after;int32_t serializer_events;uint32_t serializer_args[2];int32_t result;}gpm2_network_retry_watch_out_t;
+int32_t gpm2_network_retry_watch(const gpm2_network_retry_watch_in_t *in,gpm2_network_retry_watch_out_t *out);
+typedef struct{uint32_t arg0;uint8_t local_player_flag;uint32_t object_present;int32_t metric_18;int32_t sign_0c;uint32_t callback_argc;}gpm2_network_setup_helpers_in_t;
+typedef struct{int32_t entered;int32_t teardown_events;int32_t helper504ca0_events;int32_t helper43b8a0_events;uint32_t value_57b3c8;uint32_t value_55dbcc;uint32_t value_57b3cc;uint32_t value_57b294;uint8_t byte_55dbd0;uint8_t byte_71b940;uint8_t byte_54e7fa;int32_t runtime538940_events;int32_t runtime538730_events;int32_t object_callback_events;uint32_t object_callback_args[2];int32_t helper44c2b0_events;int32_t result;}gpm2_network_setup_helpers_out_t;
+int32_t gpm2_network_teardown_if_null(uint32_t arg0,const gpm2_network_setup_helpers_in_t *in,gpm2_network_setup_helpers_out_t *out);
+int32_t gpm2_network_timing_reset(const gpm2_network_setup_helpers_in_t *in,gpm2_network_setup_helpers_out_t *out);
+int32_t gpm2_network_runtime_pair(gpm2_network_setup_helpers_out_t *out);
+int32_t gpm2_network_object_metric(const gpm2_network_setup_helpers_in_t *in,gpm2_network_setup_helpers_out_t *out);
+int32_t gpm2_network_dead_timer_start(gpm2_network_setup_helpers_out_t *out);
+typedef struct{uint32_t timer_55d424;uint32_t timer_proc_55d420;uint32_t record_field10;}gpm2_network_timer_chain_in_t;
+typedef struct{int32_t killtimer_events;uint32_t killtimer_args[4][2];uint32_t local_one;int32_t prep507f10_events;uint32_t prep507f10_args[4];int32_t settimer_events;uint32_t settimer_args[4];uint32_t timer_after;int32_t helper508290_events;int32_t result;}gpm2_network_timer_chain_out_t;
+int32_t gpm2_network_timer_callback_508210(const gpm2_network_timer_chain_in_t *in,gpm2_network_timer_chain_out_t *out);
+int32_t gpm2_network_timer_record_508270(const gpm2_network_timer_chain_in_t *in,gpm2_network_timer_chain_out_t *out);
+typedef struct{uint32_t window_71b9a8;int32_t client_left;int32_t client_right;int32_t viewport_x;uint32_t hdc;int32_t progress;int32_t total;int32_t old_55dbec;uint32_t brush4;uint32_t brush2;const char *format_text;int32_t field30;int32_t field40;int32_t field38;int32_t field4c;int8_t field5a;}gpm2_network_progress_paint_in_t;
+typedef struct{int32_t entered;int32_t getdc_events;int32_t clientrect_events;int32_t viewport_events;int32_t x_margin;int32_t bar_width;int32_t y_base;int32_t y_mid;int32_t fillrect_events;uint32_t fillrect_brushes[2];int32_t progress_fill_width;int32_t loadstring_events;char text[160];int32_t textout_events;int32_t textout_args[5];int32_t releasedc_events;uint32_t copied[7];int32_t result;}gpm2_network_progress_paint_out_t;
+int32_t gpm2_network_progress_paint(const gpm2_network_progress_paint_in_t *in,gpm2_network_progress_paint_out_t *out);
+typedef struct{uint32_t network_57b2ee;uint32_t local_57b2e6;uint32_t callback_695f00;uint32_t timer_callback_71b9f0;uint32_t timer_71b9f4;uint32_t state_71b9f8;int32_t killtimer_result;uint32_t dialog_state_55d5c4;uint32_t timer_create_result;}gpm2_network_timeout_in_t;
+typedef struct{int32_t cleanup_events;int32_t start_events;int32_t killtimer_events;uint32_t killtimer_args[2];int32_t settimer_events;uint32_t settimer_args[4];int32_t helper533c90_events;int32_t helper509e50_events;int32_t stateflag_events;int32_t flagclear_events;uint32_t timer_callback_value;uint32_t timer_value;uint32_t state_value;int32_t result;}gpm2_network_timeout_out_t;
+int32_t gpm2_network_timeout_cleanup(const gpm2_network_timeout_in_t *in,gpm2_network_timeout_out_t *out);
+int32_t gpm2_network_timeout_shutdown(const gpm2_network_timeout_in_t *in,gpm2_network_timeout_out_t *out);
+int32_t gpm2_network_timeout_start(const gpm2_network_timeout_in_t *in,gpm2_network_timeout_out_t *out);
+int32_t gpm2_network_timeout_dispatch(const gpm2_network_timeout_in_t *in,gpm2_network_timeout_out_t *out);
+int32_t gpm2_network_empty_5072c0(gpm2_network_small_out_t *out);
+int32_t gpm2_network_constant_one(gpm2_network_small_out_t *out);
+int32_t gpm2_network_message_type_filter(int32_t type,gpm2_network_small_out_t *out);
+int32_t gpm2_network_busy_check(uint32_t value,const gpm2_network_state_in_t *in,gpm2_network_small_out_t *out);
+int32_t gpm2_network_state_flag(const gpm2_network_state_in_t *in,gpm2_network_small_out_t *out);
+
+typedef struct{uint32_t network_57b2ee;uint32_t callback_58abe0;uint32_t gate_71be78;uint8_t *command_6510d0;int32_t processor_result;}gpm2_race_command_processor_wrapper_in_t;
+typedef struct{int32_t processor_events;int32_t processor_result;int32_t command_writes;int32_t cleanup_events;}gpm2_race_command_processor_wrapper_out_t;
+int32_t gpm2_race_command_processor_wrapper(const gpm2_race_command_processor_wrapper_in_t *in,gpm2_race_command_processor_wrapper_out_t *out);
+
+typedef struct{uint32_t *command_index_647488;uint8_t *command_6510d0;uint8_t *color_6dd4f8;const uint8_t *command_entries;int32_t command_entry_count;int32_t command_entry_capacity;const uint8_t *car_records;const uint8_t *team_records;const uint8_t *driver_records;const uint8_t *normal_driver_names;const uint8_t *special_driver_names;int32_t strcmp_result;int32_t fli_result;uint32_t hinstance_6f7348;uint32_t wing_source_6f7380;uint32_t wing_dest_6dacd0;}gpm2_race_command_processor_in_t;
+typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t command;int32_t command_args[2];int32_t first_team;int32_t second_team;int32_t filename_events;char filename[64];int32_t strcmp_events;int32_t fli_events;uint32_t fli_args[7];int32_t strcpy_events;int32_t loadstring_events;uint32_t resource_id;int32_t driver_name_events;int32_t driver_name_order[2];int32_t message_format_events;int32_t color_writes;int32_t palette_fill_events;int32_t palette_fill_args[5];int32_t centered_text_events;int32_t centered_text_args[3];int32_t bitblt_events;uint32_t bitblt_args[8];int32_t commentary_events;int32_t commentary_args[7];}gpm2_race_command_processor_out_t;
+int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,gpm2_race_command_processor_out_t *out);
+
+typedef struct{uint8_t command_6510d0;int8_t target_weather_66d3b6;int8_t current_weather_645fca;uint8_t *color_6dd4f8;uint32_t hinstance_6f7348;const gpm2_ui_line_draw_in_t *line_draw;}gpm2_race_command_weather_redraw_in_t;
+typedef struct{int32_t close_events;uint32_t close_arg;int32_t weather_command;int32_t color_writes;int32_t sprintf_events;char filename[32];int32_t window_region_update_events;int32_t window_region_update_args[2];int32_t strip_result;gpm2_ui_line_strip_out_t strip;int32_t border_result;gpm2_ui_border_draw_out_t border;int32_t loadstring_events;uint32_t loadstring_args[4];int32_t resource_id;int32_t text_render_events;int32_t text_render_args[4];}gpm2_race_command_weather_redraw_out_t;
+int32_t gpm2_race_command_weather_redraw(const gpm2_race_command_weather_redraw_in_t *in,gpm2_race_command_weather_redraw_out_t *out);
+
 typedef struct{int32_t placeholder;}gpm2_race_mode1_forward_in_t;
 typedef struct{int32_t helper52c510_calls;int32_t helper52c510_args[2];}gpm2_race_mode1_forward_out_t;
 int32_t gpm2_race_mode1_forward(int32_t value,const gpm2_race_mode1_forward_in_t *in,gpm2_race_mode1_forward_out_t *out);
 
 typedef struct{const uint8_t *enabled_71b320;uint32_t value_71b324;const uint8_t *ui_records;int32_t ui_record_count;int8_t mode_6e8ef0;uint32_t field_695f00;}gpm2_race_mode_refresh_in_t;
-typedef struct{int32_t loop_calls;int32_t loop_args[6];int32_t show_results[6];uint32_t show_handles[6];int32_t final_calls;uint32_t final_arg;}gpm2_race_mode_refresh_out_t;
+typedef struct{int32_t loop_calls;int32_t loop_args[6];int32_t show_window_calls;int32_t show_window_results[6];uint32_t show_window_handles[6];int32_t final_calls;uint32_t final_arg;}gpm2_race_mode_refresh_out_t;
 int32_t gpm2_race_mode_refresh(const gpm2_race_mode_refresh_in_t *in,gpm2_race_mode_refresh_out_t *out);
 
-
-/* FUN_005080d0 network player-slot reset. The oracle writes fixed slots
-   0x0055dbe4 through 0x0055dbfc to -1; the controlled reconstruction writes
-   the supplied seven-slot mirror instead. The oracle is void; this wrapper
-   returns 1 for valid controlled input and -1 for invalid controlled input. */
 typedef struct{uint32_t *slots_55dbe4;int32_t slot_count;}gpm2_network_player_slots_reset_in_t;
+
 typedef struct{int32_t writes;}gpm2_network_player_slots_reset_out_t;
-int32_t gpm2_network_player_slots_reset(const gpm2_network_player_slots_reset_in_t *in,gpm2_network_player_slots_reset_out_t *out);
 
-
-/* Wave-132 network callback/diagnostic helpers. FUN_00506700 installs the
-   three callback-related dwords in oracle order: callback slot 0x0057b2f6,
-   first slot 0x0057b2f2, then third slot 0x0057b2fa. FUN_00506730,
-   FUN_00506750 and FUN_00506770 update those slots individually.
-   FUN_00509b10 is the oracle's compiled-out diagnostic logging boundary: its
-   body intentionally performs no work. Oracle bodies are void; controlled
-   wrappers return 1 for valid backing and -1 for invalid backing. */
-typedef struct{uint32_t *first_57b2f2;uint32_t *callback_57b2f6;uint32_t *third_57b2fa;}gpm2_network_callback_state_in_t;
-typedef struct{int32_t write_order[3];}gpm2_network_callback_table_install_out_t;
-typedef struct{int32_t write_lane;}gpm2_network_callback_set_out_t;
 typedef struct{const char *message;}gpm2_network_diagnostic_log_in_t;
+
 typedef struct{int32_t calls;}gpm2_network_diagnostic_log_out_t;
-int32_t gpm2_network_callback_table_install(uint32_t first,uint32_t callback,uint32_t third,const gpm2_network_callback_state_in_t *in,gpm2_network_callback_table_install_out_t *out);
-int32_t gpm2_network_callback_first_set(uint32_t value,const gpm2_network_callback_state_in_t *in,gpm2_network_callback_set_out_t *out);
-int32_t gpm2_network_callback_set(uint32_t value,const gpm2_network_callback_state_in_t *in,gpm2_network_callback_set_out_t *out);
-int32_t gpm2_network_callback_third_set(uint32_t value,const gpm2_network_callback_state_in_t *in,gpm2_network_callback_set_out_t *out);
-int32_t gpm2_network_diagnostic_log(const gpm2_network_diagnostic_log_in_t *in,gpm2_network_diagnostic_log_out_t *out);
 
-
-/* FUN_00538510 controlled DirectPlay send retry boundary. The oracle starts
-   with HRESULT 0x80004005, increments it once when payload byte zero is 3,
-   and attempts the interface vtable +0x68 call at most ten times while the
-   result is negative. Each failed attempt invokes compiled-out diagnostic
-   FUN_00509b10 and then Sleep(200). Controlled backing supplies the object
-   token and scripted HRESULTs instead of entering DirectPlay or sleeping. */
 typedef struct{uint32_t dplay_71eaa4;int32_t send_results[10];int32_t send_result_count;}gpm2_network_directplay_send_in_t;
+
 typedef struct{int32_t status_initial;int32_t send_calls;uint32_t send_args[10][6];int32_t sleep_calls;int32_t sleep_milliseconds[10];int32_t diagnostic_calls;int32_t attempts_remaining;}gpm2_network_directplay_send_out_t;
-int32_t gpm2_network_directplay_send(uint32_t arg1,uint32_t arg2,uint32_t arg3,const uint8_t *payload,uint32_t arg5,const gpm2_network_directplay_send_in_t *in,gpm2_network_directplay_send_out_t *out);
 
-
-/* FUN_00508460 network dialog-end boundary. If dword 0x0056c6a0 is nonzero
-   the oracle invokes EndDialog(dialog,0); otherwise it does nothing. */
 typedef struct{uint32_t *dialog_56c6a0;}gpm2_network_dialog_end_in_t;
+
 typedef struct{int32_t enddialog_calls;uint32_t dialog;int32_t result_arg;}gpm2_network_dialog_end_out_t;
-int32_t gpm2_network_dialog_end(const gpm2_network_dialog_end_in_t *in,gpm2_network_dialog_end_out_t *out);
 
-
-/* FUN_00504bb0 network slot global-memory release. Slot records use the
-   oracle stride of 50 bytes from 0x0055d430. When the active dword is
-   nonzero, the oracle calls GlobalFree on the handle at slot offset +0x1c,
-   clears the active dword and returns one; inactive slots return zero. */
 typedef struct{uint8_t *table_55d430;int32_t table_capacity;}gpm2_network_slot_global_free_in_t;
+
 typedef struct{int32_t globalfree_calls;uint32_t globalfree_handle;}gpm2_network_slot_global_free_out_t;
-int32_t gpm2_network_slot_global_free(int32_t slot,const gpm2_network_slot_global_free_in_t *in,gpm2_network_slot_global_free_out_t *out);
 
-
-/* FUN_00503930 network window-position helper. The oracle obtains client
-   rectangles for both windows, adjusts the child right/bottom values with
-   system metrics 8, 4 and 7, replaces the first rectangle with the desktop
-   client rectangle, then invokes SetWindowPos(window,0,width_delta/2,
-   height_delta/3,0,0,1). The first window rectangle result is overwritten
-   and therefore dead apart from the oracle ordering of the calls. */
 typedef struct{int32_t left;int32_t top;int32_t right;int32_t bottom;}gpm2_rect32_t;
+
 typedef struct{gpm2_rect32_t parent_rect;gpm2_rect32_t child_rect;int32_t metric8;int32_t metric4;int32_t metric7;gpm2_rect32_t desktop_rect;}gpm2_network_window_position_in_t;
+
 typedef struct{int32_t getclientrect_calls;uint32_t getclientrect_windows[2];int32_t metric_calls[3];int32_t desktop_calls;int32_t setwindowpos_calls;uint32_t setwindowpos_window;int32_t x;int32_t y;int32_t cx;int32_t cy;int32_t flags;}gpm2_network_window_position_out_t;
-int32_t gpm2_network_window_position(uint32_t window,uint32_t parent,const gpm2_network_window_position_in_t *in,gpm2_network_window_position_out_t *out);
 
-
-/* FUN_005072d0 controlled network self-message path. The type is the
-   unaligned dword at header +2 and the sender is the unaligned dword at
-   header +0xa. Controlled backing records window, callback and recursive
-   network-send boundaries instead of performing operating-system or network
-   side effects. */
 typedef struct{
  uint32_t window_57b2d6;uint32_t dialog_window_57b2d2;uint32_t own_player_57b2e6;
  uint32_t beep_enabled_71b958;uint32_t top_enabled_71b95c;uint32_t position_enabled_71b960;uint32_t main_window_6e932c;
@@ -3037,6 +4775,7 @@ typedef struct{
  uint32_t *value_55d540;uint32_t *limit_55d548;uint32_t *count_55d54c;uint32_t queue_callback_55d5b0;uint8_t *queue_55d530;int32_t queue_capacity;
  gpm2_network_window_position_in_t position;
 }gpm2_network_self_message_in_t;
+
 typedef struct{
  int32_t case_type;int32_t sendmessage_calls;uint32_t sendmessage_messages[2];uint32_t sendmessage_wparams[2];
  int32_t messagebeep_calls;int32_t bringwindowtop_calls;int32_t position_calls;gpm2_network_window_position_out_t position;
@@ -3044,16 +4783,7 @@ typedef struct{
  int32_t slot_free_calls;gpm2_network_slot_global_free_out_t slot_free;int32_t dialog_end_calls;gpm2_network_dialog_end_out_t dialog_end;
  int32_t queue_copy_calls;int32_t queue_callback_calls;
 }gpm2_network_self_message_out_t;
-int32_t gpm2_network_self_message(const uint8_t *header,uint8_t *payload,const gpm2_network_self_message_in_t *in,gpm2_network_self_message_out_t *out);
 
-
-/* FUN_00506c40 controlled variadic network send. The oracle header contains
-   one intentionally unspecified byte and four intentionally unspecified tail
-   bytes; controlled backing supplies those bytes explicitly. Type 9 also
-   leaves payload pointer/size unspecified in the oracle, so controlled backing
-   supplies a bounded type-nine payload lane. Recursive self delivery invokes
-   reconstructed FUN_005072d0 and remote delivery invokes reconstructed
-   FUN_00538510. */
 typedef struct{
  uint32_t suppress_71b944;uint32_t mode_57b2ee;uint32_t interface_57b2ca;uint32_t interface_child_present;uint32_t flood_count_57b294;
  uint32_t player_count_57b2ea;uint32_t own_player_57b2e6;uint32_t *reentry_71b9e0;uint32_t *send_state_55dc00;
@@ -3062,640 +4792,119 @@ typedef struct{
  uint32_t player_ids[16];int32_t player_id_count;gpm2_network_directplay_send_in_t directplay;const gpm2_network_self_message_in_t *self;
  uint32_t callback_57b2f6;uint32_t unlock_handle;
 }gpm2_network_send_in_t;
+
 typedef struct{
  gpm2_network_player_slots_reset_out_t slot_reset;int32_t interface_flush_calls;int32_t recipient_start;int32_t recipient_end;
  uint8_t header[18];int32_t payload_size;int32_t self_calls;gpm2_network_self_message_out_t self;
  int32_t remote_send_calls;int32_t remote_recipients[16];int32_t remote_packet_sizes[16];int32_t direct_statuses[16];gpm2_network_directplay_send_out_t directplay;
  int32_t success_callback_events;int32_t failure_diagnostic_calls;int32_t unlock_calls;uint32_t unlock_handle;
 }gpm2_network_send_out_t;
-int32_t gpm2_network_send(uint32_t type,uint32_t priority,int32_t target,uint32_t flags,const gpm2_network_send_in_t *in,gpm2_network_send_out_t *out);
 
-
-/* FUN_00508130 network interface status read. The oracle performs the
-   custom child-interface vtable +0x5c boundary with argument two in EDX and
-   argument three pushed, ignores that call's EAX result, reads child dword
-   +0x18, and negates it when child dword +0x0c is negative. */
-typedef struct{uint32_t interface_57b2ca;int32_t child_method_result;int32_t child_status;}gpm2_network_interface_status_read_in_t;
-typedef struct{int32_t method_calls;uint32_t method_arg2;uint32_t method_arg3;int32_t method_vtable_offset;}gpm2_network_interface_status_read_out_t;
-int32_t gpm2_network_interface_status_read(uint32_t arg2,uint32_t arg3,const gpm2_network_interface_status_read_in_t *in,gpm2_network_interface_status_read_out_t *out);
-
-
-/* FUN_00507f10 network status forward. The oracle stores callback argument
-   four at 0x0055dbb0, copies six dwords from argument three after it,
-   moves flag bit zero into the network-send priority lane, force-sets flag
-   bit two, and invokes FUN_00506c40 type 5 with the 28-byte storage block. */
-typedef struct{uint8_t *storage_55dbb0;int32_t storage_capacity;const gpm2_network_send_in_t *network_send;}gpm2_network_status_forward_in_t;
-typedef struct{int32_t network_send_calls;int32_t network_reconstructed;int32_t priority;uint32_t target;uint32_t flags;gpm2_network_send_out_t network;}gpm2_network_status_forward_out_t;
-int32_t gpm2_network_status_forward(uint32_t target,uint32_t flags,const uint8_t *source,uint32_t callback,const gpm2_network_status_forward_in_t *in,gpm2_network_status_forward_out_t *out);
-
-
-/* FUN_00508030 network session reset. The player-table probe uses the
-   oracle's stride-34 lane at player index times 34 from 0x00589f00. */
-typedef struct{uint32_t own_player_57b2e6;const uint8_t *players_589f00;int32_t players_capacity;}gpm2_network_session_reset_in_t;
-typedef struct{uint32_t value_57b3c8;uint32_t value_55dbcc;uint32_t value_57b3cc;uint32_t value_57b294;uint8_t byte_55dbd0;uint8_t byte_71b940;uint8_t byte_54e7fa;}gpm2_network_session_reset_out_t;
-int32_t gpm2_network_session_reset(const gpm2_network_session_reset_in_t *in,gpm2_network_session_reset_out_t *out);
-
-
-/* FUN_00507e90 network session close. Unknown neighboring helpers are
-   exposed as controlled ordered boundary events while the oracle's exact
-   gating, callback argument conversion, and window-close ordering are
-   reconstructed. */
-typedef struct{uint32_t dialog_55d5c4;uint32_t close_state_55d5c8;uint32_t callback_55d69c;uint32_t extra_state_55d5d0;}gpm2_network_session_close_in_t;
-typedef struct{int32_t destroy_window_calls;uint32_t destroyed_dialog;uint32_t dialog_after;int32_t helper_50a6f0_calls;int32_t helper_509e50_calls;uint32_t helper_509e50_arg;int32_t callback_calls;uint32_t callback_arg;int32_t helper_50ab30_calls;}gpm2_network_session_close_out_t;
-int32_t gpm2_network_session_close(const gpm2_network_session_close_in_t *in,gpm2_network_session_close_out_t *out);
-
-
-/* FUN_0050a6f0 network worker close. The leading comparison is a compiled
-   no-op; the worker function pointer is then cleared unconditionally. */
-typedef struct{uint32_t worker_fn_71b948;uint32_t thread_71b94c;int32_t close_result;}gpm2_network_worker_close_in_t;
-typedef struct{uint32_t worker_after;int32_t close_calls;uint32_t close_first_arg;uint32_t close_second_arg;uint32_t thread_after;}gpm2_network_worker_close_out_t;
-int32_t gpm2_network_worker_close(const gpm2_network_worker_close_in_t *in,gpm2_network_worker_close_out_t *out);
-
-
-/* FUN_00509e50 cursor override helper. All operating-system boundaries are
-   controlled; the oracle truncates the loaded cursor result to its low 16
-   bits for the class and cursor lanes. */
-typedef struct{uint32_t window_6e932c;uint32_t window_long_result;uint32_t load_cursor_result;uint32_t set_cursor_result;}gpm2_ui_cursor_override_in_t;
-typedef struct{int32_t initial_calls;uint32_t initial_arg;int32_t window_long_calls;uint32_t window_long_window;int32_t window_long_index;int32_t pre_cursor_calls;uint32_t pre_cursor_value;int32_t load_cursor_calls;uint32_t load_cursor_instance;uint32_t load_cursor_id;int32_t set_class_calls;uint32_t set_class_window;int32_t set_class_index;uint32_t set_class_value;int32_t set_cursor_calls;uint32_t set_cursor_value;int32_t final_calls;uint32_t final_arg;}gpm2_ui_cursor_override_out_t;
-uint32_t gpm2_ui_cursor_override(uint32_t cursor_id,const gpm2_ui_cursor_override_in_t *in,gpm2_ui_cursor_override_out_t *out);
-
-
-/* FUN_0050a740 Windows version support probe. */
-typedef struct{uint32_t version_result;}gpm2_windows_version_supported_in_t;
-typedef struct{int32_t get_version_calls;}gpm2_windows_version_supported_out_t;
-int32_t gpm2_windows_version_supported(const gpm2_windows_version_supported_in_t *in,gpm2_windows_version_supported_out_t *out);
-
-
-/* FUN_0050a790 hidden network window creation. The version-dependent
-   geometry/style/string constants are exposed exactly as oracle constants;
-   the actual window creation is a controlled boundary. */
-typedef struct{uint32_t parent;uint32_t instance_result;uint32_t version_result;}gpm2_network_hidden_window_create_in_t;
-typedef struct{int32_t version_calls;int32_t window_long_calls;uint32_t window_long_window;int32_t window_long_index;int32_t create_calls;uint32_t ex_style;uint32_t class_value;uint32_t name_value;uint32_t style;uint32_t x;uint32_t y;uint32_t width;uint32_t height;uint32_t parent;uint32_t menu;uint32_t instance;uint32_t param;}gpm2_network_hidden_window_create_out_t;
-int32_t gpm2_network_hidden_window_create(uint32_t parent,const gpm2_network_hidden_window_create_in_t *in,gpm2_network_hidden_window_create_out_t *out);
-
-
-/* Wave 148 compiled-out network table helpers. FUN_0050a850,
-   FUN_0050a8c0, FUN_0050a960 and FUN_0050aac0 jump directly to their
-   epilogues; FUN_0050a9b0 performs only the fixed result-one lane. The
-   substantial table-machine instructions after those jumps are unreachable
-   compiled-out remnants and are intentionally not reconstructed as live
-   behavior. */
 typedef struct{int32_t calls;int32_t memory_writes;}gpm2_compiled_out_noop_out_t;
-int32_t gpm2_network_table_reset_compiled_out(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_network_table_add_compiled_out(uint32_t value,uint32_t player,gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_network_table_check_compiled_out(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_network_table_test_compiled_out(int32_t player,gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_network_table_pop_compiled_out(gpm2_compiled_out_noop_out_t *out);
 
-
-/* Wave 149 small network state flag helpers. */
-typedef struct{uint32_t flag_55dc0c;}gpm2_network_state_flag_in_t;
 typedef struct{uint32_t value_54e6b8;uint32_t value_55dc0c;}gpm2_network_state_flag_out_t;
-int32_t gpm2_network_table_counter_clear(gpm2_network_state_flag_out_t *out);
-int32_t gpm2_network_state_flag_set(gpm2_network_state_flag_out_t *out);
-int32_t gpm2_network_state_flag_clear(gpm2_network_state_flag_out_t *out);
-int32_t gpm2_network_state_flag_is_clear(const gpm2_network_state_flag_in_t *in,gpm2_network_state_flag_out_t *out);
-uint32_t gpm2_network_state_flag_get(const gpm2_network_state_flag_in_t *in,gpm2_network_state_flag_out_t *out);
 
-
-/* FUN_0050ac70 network message worker close. Unknown neighboring helpers
-   are controlled events; the cursor restore lane uses the oracle cursor id
-   0x7f00 and the state-flag helper is invoked only when FUN_00507c30
-   returns zero. */
 typedef struct{uint32_t worker_fn_71b9f0;uint32_t thread_71b9f4;int32_t close_result;uint32_t network_mode_57b2ee;uint32_t pending_71b9f8;int32_t helper_507c30_result;}gpm2_network_message_worker_close_in_t;
+
 typedef struct{uint32_t worker_after;uint32_t thread_after;int32_t close_calls;int32_t helper_533c90_calls;int32_t cursor_restore_calls;uint32_t cursor_restore_arg;int32_t helper_507c30_calls;int32_t flag_clear_calls;uint32_t pending_after;}gpm2_network_message_worker_close_out_t;
-int32_t gpm2_network_message_worker_close(const gpm2_network_message_worker_close_in_t *in,gpm2_network_message_worker_close_out_t *out);
 
-
-/* FUN_0050ad70/FUN_0050ada0 network system message sends. */
 typedef struct{const uint8_t *message_6dc7e0;const gpm2_network_send_in_t *network_send;}gpm2_network_system_message_in_t;
+
 typedef struct{int32_t network_send_calls;uint32_t type;uint32_t priority;uint32_t target;uint32_t flags;uint32_t payload_size;int32_t network_reconstructed;gpm2_network_send_out_t network;}gpm2_network_system_message_out_t;
-int32_t gpm2_network_system_message_fa(const gpm2_network_system_message_in_t *in,gpm2_network_system_message_out_t *out);
-int32_t gpm2_network_system_message_fb(const gpm2_network_system_message_in_t *in,gpm2_network_system_message_out_t *out);
 
-
-/* FUN_0050aba0 network message worker shutdown. It invokes reconstructed
-   FUN_0050ac70 and then repeats the oracle's explicit pending-state clear. */
-typedef struct{gpm2_network_message_worker_close_in_t close;}gpm2_network_message_worker_shutdown_in_t;
-typedef struct{int32_t close_calls;int32_t close_reconstructed;uint32_t pending_after;gpm2_network_message_worker_close_out_t close;}gpm2_network_message_worker_shutdown_out_t;
-int32_t gpm2_network_message_worker_shutdown(const gpm2_network_message_worker_shutdown_in_t *in,gpm2_network_message_worker_shutdown_out_t *out);
-
-
-/* FUN_0050ac20 network message worker start. */
-typedef struct{uint32_t network_mode_57b2ee;uint32_t thread_create_result;gpm2_network_message_worker_close_in_t close;}gpm2_network_message_worker_start_in_t;
-typedef struct{int32_t close_calls;uint32_t worker_after;int32_t thread_create_calls;uint32_t thread_args[4];uint32_t thread_after;uint32_t pending_after;gpm2_network_message_worker_close_out_t close;}gpm2_network_message_worker_start_out_t;
-int32_t gpm2_network_message_worker_start(const gpm2_network_message_worker_start_in_t *in,gpm2_network_message_worker_start_out_t *out);
-
-int32_t gpm2_network_constant_one(void);
-
-typedef struct{uint8_t byte_57b2c8;int32_t close_calls;uint32_t closed_window;}gpm2_network_modal_out_t;
-int32_t gpm2_network_modal_enable(gpm2_network_modal_out_t *out);
-int32_t gpm2_network_modal_disable(gpm2_network_modal_out_t *out);
-int32_t gpm2_network_modal_window_close(uint32_t window,gpm2_network_modal_out_t *out);
-
-typedef struct{uint8_t *players_589f00;int32_t players_capacity;int32_t player_count_57b2ea;int32_t own_player_57b2e6;}gpm2_network_player_table_in_t;
-typedef struct{int32_t own_after;uint8_t first_byte_after;}gpm2_network_player_table_out_t;
-int32_t gpm2_network_player_add(const uint8_t *record,const gpm2_network_player_table_in_t *in,gpm2_network_player_table_out_t *out);
-int32_t gpm2_network_player_remove(int32_t index,const gpm2_network_player_table_in_t *in,gpm2_network_player_table_out_t *out);
-
-typedef struct{uint8_t *block_55d530;int32_t block_capacity;const gpm2_network_send_in_t *network_send;}gpm2_network_queue_message_in_t;
-typedef struct{int32_t network_send_calls;uint32_t type;uint32_t priority;uint32_t target;uint32_t flags;uint32_t payload_size;uint32_t callback_after;int32_t network_reconstructed;gpm2_network_send_out_t network;}gpm2_network_queue_message_out_t;
-int32_t gpm2_network_queue_message_send(uint32_t target,uint32_t flags,const uint8_t *source,uint32_t callback,const gpm2_network_queue_message_in_t *in,gpm2_network_queue_message_out_t *out);
-int32_t gpm2_network_queue_message_send0(uint32_t target,uint32_t flags,const uint8_t *source,const gpm2_network_queue_message_in_t *in,gpm2_network_queue_message_out_t *out);
-
-typedef struct{int8_t mode_byte_6e8ef0;uint32_t window_6f7348;gpm2_network_message_worker_close_in_t close;}gpm2_network_session_ui_close_in_t;
-typedef struct{int8_t mode_during;int8_t mode_after;int32_t string_load_calls;uint32_t string_load_window;int32_t dialog_helper_calls;uint32_t dialog_helper_args[3];int32_t worker_close_calls;gpm2_network_message_worker_close_out_t worker_close;}gpm2_network_session_ui_close_out_t;
-int32_t gpm2_network_session_dialog_active(uint32_t dialog);
-int32_t gpm2_network_session_ui_close(const gpm2_network_session_ui_close_in_t *in,gpm2_network_session_ui_close_out_t *out);
-
-typedef struct{uint32_t busy_71b974;uint32_t parent_57b2c0;uint32_t instance_result;uint32_t dialog_create_result;uint8_t *session_block_55d5c0;int32_t session_block_capacity;uint32_t thread_create_result;uint32_t flag_55dc0c;uint32_t own_player_57b2e6;uint8_t graphics_mode_66dc37;gpm2_network_session_close_in_t close;}gpm2_network_session_create_in_t;
-typedef struct{int32_t close_calls;int32_t dialog_create_calls;uint32_t dialog_args[5];uint32_t value_55d5cc;uint32_t value_55d69c;uint32_t value_55d5c8;uint32_t value_55d5d0;int32_t flag_get_calls;int32_t flag_set_calls;int32_t cursor_calls;uint32_t cursor_arg;uint32_t worker_after;int32_t thread_create_calls;uint32_t thread_args[4];uint32_t thread_after;}gpm2_network_session_create_out_t;
-int32_t gpm2_network_session_create(const char *name,uint32_t arg2,uint32_t arg3,const gpm2_network_session_create_in_t *in,gpm2_network_session_create_out_t *out);
-
-typedef struct{int8_t mode_byte_6e8ef0;uint8_t graphics_mode_66dc37;uint32_t resolution_695f00;uint32_t resolution_58abe0;int32_t create_result;gpm2_network_session_close_in_t close;const gpm2_network_session_create_in_t *create;}gpm2_network_session_open_gate_in_t;
-typedef struct{int32_t close_calls;int32_t close_reconstructed;gpm2_network_session_close_out_t close;int32_t create_calls;uint32_t create_args[3];int32_t create_reconstructed;gpm2_network_session_create_out_t create;}gpm2_network_session_open_gate_out_t;
-int32_t gpm2_network_session_open_gate(const char *name,uint32_t arg2,uint32_t arg3,const gpm2_network_session_open_gate_in_t *in,gpm2_network_session_open_gate_out_t *out);
-
-
-typedef struct{uint32_t network_mode_57b2ee;uint32_t first_cursor_result;}gpm2_network_mode99_wait_window_in_t;
-typedef struct{int32_t first_cursor_calls;uint32_t first_cursor_arg;uint32_t busy_during;int32_t helper_537790_calls;uint32_t helper_arg;uint32_t busy_after;int32_t second_cursor_calls;uint32_t second_cursor_arg;}gpm2_network_mode99_wait_window_out_t;
-int32_t gpm2_network_mode99_wait_window(uint32_t arg,const gpm2_network_mode99_wait_window_in_t *in,gpm2_network_mode99_wait_window_out_t *out);
-
-typedef struct{uint32_t timer_55d424;uint32_t timer_create_result;gpm2_network_status_forward_in_t status;gpm2_network_session_close_in_t session_close;}gpm2_network_timer_chain_in_t;
-typedef struct{int32_t kill_timer_calls;uint32_t kill_args[2];int32_t status_forward_calls;uint32_t status_target;uint32_t status_flags;uint32_t status_callback;int32_t timer_create_calls;uint32_t timer_args[4];uint32_t timer_after;int32_t close_callback_calls;int32_t session_close_calls;gpm2_network_status_forward_out_t status;gpm2_network_session_close_out_t session_close;}gpm2_network_timer_chain_out_t;
-int32_t gpm2_network_timer_callback(const gpm2_network_timer_chain_in_t *in,gpm2_network_timer_chain_out_t *out);
-int32_t gpm2_network_timer_event_callback(const uint8_t *event,const gpm2_network_timer_chain_in_t *in,gpm2_network_timer_chain_out_t *out);
-int32_t gpm2_network_timer_close_callback(const gpm2_network_timer_chain_in_t *in,gpm2_network_timer_chain_out_t *out);
-
-typedef struct{uint32_t instance_57b2c4;uint32_t parent_57b2c0;}gpm2_network_dialog_open_in_t;
-typedef struct{uint32_t value_56c6a8;int32_t dialog_calls;uint32_t dialog_args[5];}gpm2_network_dialog_open_out_t;
-int32_t gpm2_network_dialog_open(uint32_t arg,const gpm2_network_dialog_open_in_t *in,gpm2_network_dialog_open_out_t *out);
-
-typedef struct{uint32_t main_window_6e932c;uint32_t window_long_57b2ce;uint32_t timer_create_result;uint32_t timer_56c6a4;uint32_t value_56c6a8;gpm2_network_window_position_in_t position;const gpm2_network_send_in_t *network_send;}gpm2_network_dialog_proc_in_t;
-typedef struct{uint32_t dialog_after;int32_t position_calls;gpm2_network_window_position_out_t position;int32_t window_long_calls;int32_t show_calls;uint32_t show_mode;int32_t timer_create_calls;uint32_t timer_args[4];uint32_t timer_after;int32_t network_send_calls;uint32_t network_type;uint32_t network_var1;int32_t network_reconstructed;gpm2_network_send_out_t network;int32_t paint_begin_calls;int32_t paint_end_calls;int32_t end_dialog_calls;uint32_t end_dialog_args[2];int32_t kill_timer_calls;uint32_t kill_args[2];}gpm2_network_dialog_proc_out_t;
-int32_t gpm2_network_dialog_proc(uint32_t window,uint32_t message,uint32_t wparam,uint32_t lparam,const gpm2_network_dialog_proc_in_t *in,gpm2_network_dialog_proc_out_t *out);
-
-typedef struct{uint8_t state_byte_541eac;uint8_t counter_71b940;gpm2_network_mode99_wait_window_in_t wait;}gpm2_network_timeout_tick_in_t;
-typedef struct{uint8_t counter_after;int32_t wait_calls;uint32_t wait_arg;gpm2_network_mode99_wait_window_out_t wait;uint32_t busy_after;uint32_t flood_after;int32_t helper_509b20_calls;}gpm2_network_timeout_tick_out_t;
-int32_t gpm2_network_timeout_tick(const gpm2_network_timeout_tick_in_t *in,gpm2_network_timeout_tick_out_t *out);
-
-typedef struct{uint32_t value_71b9ec;gpm2_network_session_close_in_t close;}gpm2_network_reset_cleanup_in_t;
-typedef struct{int32_t session_close_calls;int32_t session_close_reconstructed;gpm2_network_session_close_out_t session_close;int32_t cursor_restore_calls;uint32_t cursor_restore_arg;}gpm2_network_reset_cleanup_out_t;
-int32_t gpm2_network_reset_cleanup(const gpm2_network_reset_cleanup_in_t *in,gpm2_network_reset_cleanup_out_t *out);
-
-typedef struct{uint32_t parent_57b2c0;uint32_t interface_57b2ca;uint32_t interface_child;uint32_t value_71b9a4;uint32_t dialog_create_result;uint32_t enumerate_result;uint32_t value_55dc3c;uint32_t value_55dc38;uint32_t callback_57b2f6;const gpm2_network_reset_cleanup_in_t *cleanup;}gpm2_network_reset_in_t;
-typedef struct{uint8_t byte_71b990;uint8_t byte_71b98c_after;uint32_t value_71b978_after;uint8_t byte_55dbd0;uint32_t value_55dbe0;uint32_t value_55d5cc;uint32_t value_55d69c;int32_t helper_53a4e0_calls;uint32_t helper_53a4e0_arg;int32_t dialog_create_calls;uint32_t dialog_args[5];int32_t enumerate_calls;uint32_t enumerate_args[5];uint32_t enumerate_result;int32_t dialog_destroy_calls;uint32_t destroyed_dialog;int32_t helper_509f70_calls;uint8_t byte_55d414;uint32_t busy_after;int32_t callback_calls;int32_t helper_450a70_calls;uint32_t value_690a00;uint32_t value_6973c0;int32_t cleanup_reconstructed;gpm2_network_reset_cleanup_out_t cleanup;}gpm2_network_reset_out_t;
-int32_t gpm2_network_reset(const gpm2_network_reset_in_t *in,gpm2_network_reset_out_t *out);
-
-
-typedef struct{uint32_t network_mode_57b2ee;uint32_t own_player_57b2e6;uint32_t screenptr_695f00;gpm2_network_message_worker_start_in_t start;gpm2_network_message_worker_close_in_t close;}gpm2_network_message_worker_refresh_in_t;
-typedef struct{int32_t start_calls;int32_t close_calls;int32_t start_reconstructed;int32_t close_reconstructed;gpm2_network_message_worker_start_out_t start;gpm2_network_message_worker_close_out_t close;}gpm2_network_message_worker_refresh_out_t;
-int32_t gpm2_network_message_worker_refresh(const gpm2_network_message_worker_refresh_in_t *in,gpm2_network_message_worker_refresh_out_t *out);
 typedef struct{int8_t mode_byte_6e8ef0;uint32_t value_6be6f0;gpm2_network_message_worker_close_in_t close;}gpm2_network_message_worker_callback_in_t;
+
 typedef struct{int32_t close_reconstructed;gpm2_network_message_worker_close_out_t close;uint32_t pending_after;int32_t helper_533c90_calls;uint32_t helper_533c90_arg;int32_t cursor_override_calls;uint32_t cursor_override_arg;int32_t state_flag_set_calls;}gpm2_network_message_worker_callback_out_t;
-int32_t gpm2_network_message_worker_callback(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4,const gpm2_network_message_worker_callback_in_t *in,gpm2_network_message_worker_callback_out_t *out);
-
-int32_t gpm2_network_compiled_out_noop_a(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_network_constant_byte_one(void);
-int32_t gpm2_network_compiled_out_noop_b(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_network_compiled_out_noop_c(gpm2_compiled_out_noop_out_t *out);
-typedef struct{uint8_t value;uint32_t write_ptr_55dba8;uint8_t *write_byte;uint8_t count_57b2fe;}gpm2_network_queue_byte_append_in_t;
-typedef struct{uint32_t write_ptr_after;uint8_t count_after;}gpm2_network_queue_byte_append_out_t;
-int32_t gpm2_network_queue_byte_append(uint8_t value,const gpm2_network_queue_byte_append_in_t *in,gpm2_network_queue_byte_append_out_t *out);
-typedef struct{int unused;}gpm2_network_tenths_state_in_t;
-typedef struct{int32_t first_after;int32_t second_after;}gpm2_network_tenths_state_out_t;
-int32_t gpm2_network_tenths_state(int32_t first,int32_t second,const gpm2_network_tenths_state_in_t *in,gpm2_network_tenths_state_out_t *out);
-int32_t gpm2_network_busy_gate_zero(uint32_t value_55dc00);
-
-typedef struct{uint32_t network_mode_57b2ee;const gpm2_network_send_in_t *network_send;}gpm2_network_triple_dword_send_in_t;
-typedef struct{int32_t network_send_calls;uint32_t type;uint32_t priority;uint32_t target;uint32_t flags;uint32_t payload_size;uint32_t values[3];int32_t network_reconstructed;gpm2_network_send_out_t network;}gpm2_network_triple_dword_send_out_t;
-int32_t gpm2_network_triple_dword_send(uint32_t target,uint32_t first,uint32_t second,uint32_t third,const gpm2_network_triple_dword_send_in_t *in,gpm2_network_triple_dword_send_out_t *out);
-
-typedef struct{uint32_t network_mode_57b2ee;uint8_t graphics_mode_66dc37;uint8_t source_prefix[16];uint8_t source_tail[4];gpm2_network_queue_message_in_t queue;gpm2_network_session_close_in_t close;}gpm2_network_session_worker_callback_in_t;
-typedef struct{int32_t queue_send_calls;uint32_t target;uint32_t flags;uint32_t callback;int32_t queue_reconstructed;gpm2_network_queue_message_out_t queue;int32_t session_close_calls;int32_t session_close_reconstructed;gpm2_network_session_close_out_t session_close;int32_t helper_5025b0_calls;}gpm2_network_session_worker_callback_out_t;
-int32_t gpm2_network_session_worker_callback(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4,const gpm2_network_session_worker_callback_in_t *in,gpm2_network_session_worker_callback_out_t *out);
-
-typedef struct{uint32_t desktop_window_result;uint32_t instance_6f7348;char *string_buffer;int32_t string_buffer_capacity;uint32_t cursor_result;gpm2_network_session_open_gate_in_t open;}gpm2_network_session_connect_start_in_t;
-typedef struct{int32_t get_desktop_calls;uint32_t get_client_window;int32_t get_client_calls;int32_t load_string_calls;uint32_t load_instance;uint32_t load_id;uint32_t load_capacity;int32_t open_reconstructed;gpm2_network_session_open_gate_out_t open;int32_t value_71b9ec;int32_t cursor_calls;uint32_t cursor_arg;uint32_t value_55dc10;}gpm2_network_session_connect_start_out_t;
-int32_t gpm2_network_session_connect_start(const gpm2_network_session_connect_start_in_t *in,gpm2_network_session_connect_start_out_t *out);
-typedef struct{uint32_t network_mode_57b2ee;uint32_t desktop_window_result;uint32_t instance_6f7348;char *string_buffer;int32_t string_buffer_capacity;uint32_t cursor_result;gpm2_network_session_open_gate_in_t open;}gpm2_network_session_connect_start_gate_in_t;
-typedef struct{int32_t connect_calls;gpm2_network_session_connect_start_out_t connect;int32_t get_desktop_calls;uint32_t get_client_window;int32_t load_string_calls;uint32_t load_instance;uint32_t load_id;uint32_t load_capacity;int32_t open_reconstructed;gpm2_network_session_open_gate_out_t open;int32_t value_71b9ec;int32_t cursor_calls;uint32_t cursor_arg;uint32_t value_55dc10;}gpm2_network_session_connect_start_gate_out_t;
-int32_t gpm2_network_session_connect_start_gate(const gpm2_network_session_connect_start_gate_in_t *in,gpm2_network_session_connect_start_gate_out_t *out);
-
-typedef struct{uint32_t modal_window_57b2d2;uint32_t instance_6f7348;uint32_t main_window_6e932c;gpm2_network_session_close_in_t close;}gpm2_network_shutdown_message_in_t;
-typedef struct{int32_t modal_close_calls;uint32_t closed_window;uint32_t flood_after;int32_t helper_504cf0_calls;int32_t session_close_reconstructed;gpm2_network_session_close_out_t session_close;int32_t load_string_calls;uint32_t load_instance;uint32_t string_id;uint32_t load_capacity;int32_t helper_44d760_calls;uint32_t helper_window;uint32_t helper_args[4];int32_t helper_43b8a0_calls;}gpm2_network_shutdown_message_out_t;
-int32_t gpm2_network_shutdown_message(int8_t reason,const gpm2_network_shutdown_message_in_t *in,gpm2_network_shutdown_message_out_t *out);
-
-typedef struct{uint32_t network_mode_57b2ee;int32_t flood_count_57b294;uint8_t *queue_53ecd0;int32_t queue_capacity;uint32_t helper_535870_result;}gpm2_network_flood_queue_prune_in_t;
-typedef struct{int32_t helper_535a00_calls;int32_t format_before_calls;int32_t before_count;int32_t diagnostic_before_calls;int32_t loop_iterations;int32_t memmove_calls;int32_t remove_calls;int32_t helper_535870_calls;int32_t flood_after;int32_t format_after_calls;int32_t after_count;int32_t diagnostic_after_calls;}gpm2_network_flood_queue_prune_out_t;
-int32_t gpm2_network_flood_queue_prune(const gpm2_network_flood_queue_prune_in_t *in,gpm2_network_flood_queue_prune_out_t *out);
-
-typedef struct{uint32_t network_mode_57b2ee;gpm2_network_flood_queue_prune_in_t prune;}gpm2_network_flood_queue_refresh_in_t;
-typedef struct{int32_t helper_535a00_calls;int32_t prune_calls;int32_t prune_reconstructed;gpm2_network_flood_queue_prune_out_t prune;}gpm2_network_flood_queue_refresh_out_t;
-int32_t gpm2_network_flood_queue_refresh(const gpm2_network_flood_queue_refresh_in_t *in,gpm2_network_flood_queue_refresh_out_t *out);
-
-typedef struct{uint32_t window_57b2d6;uint32_t first_send_result;}gpm2_network_diagnostic_message_in_t;
-typedef struct{int32_t send_calls;uint32_t window;uint32_t first_message;uint32_t first_wparam;uint32_t first_lparam;uint32_t second_message;uint32_t second_wparam;uint32_t second_lparam;}gpm2_network_diagnostic_message_out_t;
-int32_t gpm2_network_diagnostic_message(uint32_t text,const gpm2_network_diagnostic_message_in_t *in,gpm2_network_diagnostic_message_out_t *out);
-int32_t gpm2_network_diagnostic_message_mirror(uint32_t text,const gpm2_network_diagnostic_message_in_t *in,gpm2_network_diagnostic_message_out_t *out);
-
-typedef struct{gpm2_network_queue_byte_append_in_t append;}gpm2_network_queue_bytes_append_in_t;
-typedef struct{uint32_t append_calls;uint32_t write_ptr_after;uint8_t count_after;}gpm2_network_queue_bytes_append_out_t;
-int32_t gpm2_network_queue_bytes_append(uint32_t count,const uint8_t *data,const gpm2_network_queue_bytes_append_in_t *in,gpm2_network_queue_bytes_append_out_t *out);
-
-typedef struct{uint8_t helper_508490_result;gpm2_network_diagnostic_message_in_t diagnostic;}gpm2_network_baton_result_in_t;
-typedef struct{int32_t helper_calls;uint8_t helper_arg;int32_t diagnostic_calls;uint32_t diagnostic_text;gpm2_network_diagnostic_message_out_t diagnostic;uint8_t byte_54e7fa_after;uint8_t byte_66d254_after;uint32_t value_57b3cc_after;}gpm2_network_baton_result_out_t;
-int32_t gpm2_network_baton_result(int8_t type,const gpm2_network_baton_result_in_t *in,gpm2_network_baton_result_out_t *out);
-
-typedef struct{int32_t value_55dbcc;int32_t value_71b998;int32_t value_71b99c;uint32_t own_player_57b2e6;int8_t mode_byte_54e7fa;int32_t value_57b3c8;int32_t value_57b3cc;gpm2_network_shutdown_message_in_t shutdown;}gpm2_network_timeout_monitor_in_t;
-typedef struct{int32_t primary_after;int32_t secondary_after;int32_t shutdown_calls;int8_t shutdown_reason;int32_t shutdown_reconstructed;gpm2_network_shutdown_message_out_t shutdown;int32_t counter_57b3cc_after;int32_t keepalive_calls;uint32_t keepalive_args[2];}gpm2_network_timeout_monitor_out_t;
-int32_t gpm2_network_timeout_monitor(const gpm2_network_timeout_monitor_in_t *in,gpm2_network_timeout_monitor_out_t *out);
-
-typedef struct{gpm2_network_session_close_in_t close;}gpm2_network_zero_shutdown_in_t;
-typedef struct{int32_t session_close_calls;int32_t session_close_reconstructed;gpm2_network_session_close_out_t session_close;int32_t helper_504ca0_calls;int32_t helper_43b8a0_calls;}gpm2_network_zero_shutdown_out_t;
-int32_t gpm2_network_zero_shutdown(uint32_t value,const gpm2_network_zero_shutdown_in_t *in,gpm2_network_zero_shutdown_out_t *out);
-typedef struct{int32_t helper_538940_calls;int32_t helper_538730_calls;uint32_t order[2];}gpm2_network_cleanup_pair_out_t;
-int32_t gpm2_network_cleanup_pair(gpm2_network_cleanup_pair_out_t *out);
-
-typedef struct{uint32_t network_mode_57b2ee;uint8_t *buffer_57b4a0;int32_t buffer_capacity;const gpm2_network_send_in_t *network_send;}gpm2_network_message_route_in_t;
-typedef struct{int32_t forward_calls;uint32_t forward_args[2];int32_t network_send_calls;uint32_t type;uint32_t priority;uint32_t target;uint32_t flags;uint32_t payload_size;int32_t network_reconstructed;gpm2_network_send_out_t network;}gpm2_network_message_route_out_t;
-int32_t gpm2_network_message_route(uint32_t type,const uint8_t *payload,uint32_t size,uint32_t alternate,const gpm2_network_message_route_in_t *in,gpm2_network_message_route_out_t *out);
-
-int32_t gpm2_network_type_range_check(int32_t type);
-
-typedef struct{uint32_t parent_57b2c0;uint32_t interface_child;uint32_t value_71b9a4;uint32_t value_71b9a0;uint32_t dialog_create_result;uint32_t enumerate_result;uint32_t value_55dc38;uint32_t callback_57b2f6;gpm2_network_player_slots_reset_in_t slot_reset;}gpm2_network_join_reset_in_t;
-typedef struct{uint8_t byte_71b98c_during;uint32_t value_71b978_during;int32_t slot_reset_reconstructed;gpm2_network_player_slots_reset_out_t slot_reset;uint32_t value_55d5cc;uint32_t value_55d69c;int32_t helper_53a4e0_calls;uint32_t helper_53a4e0_arg;int32_t dialog_create_calls;uint32_t dialog_args[5];int32_t enumerate_calls;uint32_t enumerate_args[4];uint32_t enumerate_result;int32_t dialog_destroy_calls;uint32_t destroyed_dialog;uint8_t byte_71b98c_after;uint8_t byte_55d414_after;uint32_t value_71b978_after;int32_t callback_calls;uint32_t callback_payload;int32_t helper_450a70_calls;uint32_t value_690a00;uint32_t value_6973c0;}gpm2_network_join_reset_out_t;
-int32_t gpm2_network_join_reset(const gpm2_network_join_reset_in_t *in,gpm2_network_join_reset_out_t *out);
-
-typedef struct{uint32_t network_mode_57b2ee;uint8_t *alloc_block;int32_t alloc_capacity;const gpm2_network_send_in_t *network_send;}gpm2_network_packet_forward_in_t;
-typedef struct{int32_t format_calls;int32_t file_create_calls;int32_t file_write_calls;uint32_t first_write_size;uint32_t second_write_size;int32_t file_close_calls;int32_t helper_5068a0_calls;int32_t alloc_calls;uint32_t alloc_size;uint32_t header_after;int32_t network_send_calls;uint32_t type;uint32_t target;uint32_t payload_size;int32_t network_reconstructed;gpm2_network_send_out_t network;int32_t free_calls;}gpm2_network_packet_forward_out_t;
-int32_t gpm2_network_packet_forward(uint32_t target,uint32_t type,uint32_t header,const uint8_t *payload,uint32_t size,const gpm2_network_packet_forward_in_t *in,gpm2_network_packet_forward_out_t *out);
-
-typedef struct{int32_t stricmp_result;uint32_t count_55dbd0;}gpm2_network_timeout_text_callback_in_t;
-typedef struct{int32_t compare_calls;uint32_t count_after;int32_t forward_calls;uint32_t forward_args[2];}gpm2_network_timeout_text_callback_out_t;
-int32_t gpm2_network_timeout_text_callback(const char *text,const gpm2_network_timeout_text_callback_in_t *in,gpm2_network_timeout_text_callback_out_t *out);
-
-typedef struct{uint8_t reentry_71b988;uint8_t flag_55d414;int8_t mode_byte_54e7fa;uint32_t flood_count_57b294;uint8_t accept_result;gpm2_network_diagnostic_message_in_t diagnostic;}gpm2_network_inbound_gate_in_t;
-typedef struct{int32_t diagnostic_calls;gpm2_network_diagnostic_message_out_t diagnostic;int32_t reject_calls;uint8_t reentry_after;uint8_t flag_55d414_after;int32_t accept_calls;uint8_t accept_arg;}gpm2_network_inbound_gate_out_t;
-int32_t gpm2_network_inbound_gate(int8_t type,const gpm2_network_inbound_gate_in_t *in,gpm2_network_inbound_gate_out_t *out);
-
-typedef struct{char *first_54e8d0;int32_t first_capacity;char *second_57b300;int32_t second_capacity;uint32_t value_56c744;uint32_t instance_57b2c4;uint32_t main_window_6e932c;}gpm2_network_dialog_open_once_in_t;
-typedef struct{uint32_t callback_after;int32_t dialog_calls;uint32_t dialog_args[5];uint32_t value_56c744_after;}gpm2_network_dialog_open_once_out_t;
-int32_t gpm2_network_dialog_open_once(const char *first,const char *second,const gpm2_network_dialog_open_once_in_t *in,gpm2_network_dialog_open_once_out_t *out);
-
-typedef struct{int32_t helper_44c2b0_calls;}gpm2_network_helper44c2b0_forward_out_t;
-int32_t gpm2_network_helper44c2b0_forward(gpm2_network_helper44c2b0_forward_out_t *out);
-
-typedef struct{uint32_t network_mode_57b2ee;uint32_t interface_child;uint8_t *queue_541ea8;int32_t queue_capacity;uint8_t *payload_71b984;int32_t payload_capacity;uint8_t *state_57b2a0;int32_t state_capacity;uint32_t state_length_57b2a6;uint8_t *state_payload_54e8c8;int32_t state_payload_capacity;uint8_t *table_54e9b0;int32_t table_capacity;uint8_t *block_55dc20;int32_t block_capacity;uint8_t *buffer_57b4a0;int32_t buffer_capacity;uint32_t checksum_result;gpm2_network_baton_result_in_t baton;}gpm2_network_queue_command_send_in_t;
-typedef struct{int32_t flush_calls;int32_t diagnostic_calls;int32_t connect_start_calls;uint8_t payload_length;uint32_t append_calls;uint32_t array_append_calls;uint8_t queue_count;int32_t checksum_calls;uint16_t checksum;int32_t baton_calls;uint8_t baton_arg;gpm2_network_baton_result_out_t baton;}gpm2_network_queue_command_send_out_t;
-int32_t gpm2_network_queue_command_send(int8_t type,uint32_t param,const gpm2_network_queue_command_send_in_t *in,gpm2_network_queue_command_send_out_t *out);
-
-typedef struct{const uint8_t *record;int32_t record_capacity;uint32_t window_71b9a8;uint32_t dc_result;int32_t client_left;int32_t client_right;int32_t text_height;uint32_t instance_6f7348;const char *format_string;int32_t previous_55dbec;}gpm2_network_progress_bar_update_in_t;
-typedef struct{int32_t get_dc_calls;int32_t client_rect_calls;int32_t text_metrics_calls;int32_t rect_left;int32_t rect_width;int32_t rect_top;int32_t rect_bottom;int32_t fill_calls;int32_t stock_ids[2];int32_t progress_right;int32_t load_string_calls;uint32_t string_id;int32_t textout_calls;int32_t textout_x;int32_t textout_y;int32_t text_len;char text[200];int32_t release_dc_calls;int32_t state[7];}gpm2_network_progress_bar_update_out_t;
-int32_t gpm2_network_progress_bar_update(const gpm2_network_progress_bar_update_in_t *in,gpm2_network_progress_bar_update_out_t *out);
-
-typedef struct{const uint8_t *player_base_589f00;int32_t player_capacity;uint32_t own_player_57b2e6;const char *format_71ba68;uint32_t edit_window_57b2da;int32_t edit_line_result;const char *edit_line_text;uint32_t player_count_57b2ea;uint8_t active_mask_71b970;uint32_t cursor_flag_71b968;uint32_t restore_flag_71b964;}gpm2_network_player_status_broadcast_in_t;
-typedef struct{int32_t sprintf_calls;int32_t send_message_calls;uint32_t send_message_args[4];char text[256];int32_t text_len;int32_t send_calls;int32_t send_targets[16];uint32_t send_types[16];uint32_t send_priorities[16];uint32_t send_flags[16];int32_t show_cursor_calls;int32_t cursor_restore_calls;}gpm2_network_player_status_broadcast_out_t;
-int32_t gpm2_network_player_status_broadcast(const gpm2_network_player_status_broadcast_in_t *in,gpm2_network_player_status_broadcast_out_t *out);
-
-typedef struct{const uint8_t *interface_child;int32_t child_capacity;uint8_t *packet_542310;int32_t packet_capacity;int8_t reentrancy_71b988;uint8_t poll_71b9e8;uint32_t mode_57b2ee;int8_t control_byte_71b98c;uint32_t receive_result;gpm2_network_timeout_monitor_in_t timeout;}gpm2_network_receive_poll_in_t;
-typedef struct{int32_t method_calls;uint32_t method_result;uint32_t method_arg;uint32_t packet_length;int32_t helper_508950_calls;int32_t timeout_reconstructed;gpm2_network_timeout_monitor_out_t timeout;uint8_t poll_byte_after;}gpm2_network_receive_poll_out_t;
-int32_t gpm2_network_receive_poll(const gpm2_network_receive_poll_in_t *in,gpm2_network_receive_poll_out_t *out);
-
-typedef struct{const uint8_t *source;uint32_t source_len;uint8_t *allocation;int32_t allocation_capacity;uint8_t *destination;int32_t destination_capacity;int32_t source_open_result;int32_t dest_open_results[2];int32_t errno_value;int32_t errno_after_dest_open;int32_t fail_first_malloc;int32_t fail_fallback_malloc;int32_t read_error;int32_t write_error;}gpm2_network_file_copy_in_t;
-typedef struct{int32_t open_calls;int32_t open_flags[4];int32_t filelength_calls;uint32_t chunk_size;int32_t malloc_calls;uint32_t malloc_sizes[2];int32_t eof_calls;int32_t read_calls;int32_t write_calls;uint32_t write_sizes[16];int32_t close_calls;int32_t free_calls;}gpm2_network_file_copy_out_t;
-int32_t gpm2_network_file_copy(const char *source_path,const char *dest_path,const gpm2_network_file_copy_in_t *in,gpm2_network_file_copy_out_t *out);
-
-typedef struct{uint32_t main_window_6e932c;int32_t *rect_541e70;int32_t client_right;int32_t client_bottom;const char *text_54e8d0;uint32_t begin_paint_result;gpm2_network_receive_poll_in_t poll;}gpm2_network_text_dialog_proc_in_t;
-typedef struct{int32_t position_calls;int32_t set_window_text_calls;int32_t show_window_calls;int32_t show_command;int32_t end_dialog_calls;int32_t begin_paint_calls;int32_t client_rect_calls;int32_t draw_focus_calls;int32_t draw_text_calls;int32_t draw_text_len;uint32_t draw_text_flags;int32_t end_paint_calls;int32_t receive_poll_reconstructed;gpm2_network_receive_poll_out_t poll;}gpm2_network_text_dialog_proc_out_t;
-int32_t gpm2_network_text_dialog_proc(uint32_t window,uint32_t message,uint32_t wparam,uint32_t lparam,const gpm2_network_text_dialog_proc_in_t *in,gpm2_network_text_dialog_proc_out_t *out);
-
-typedef struct{const uint8_t *records_53ecd0;int32_t record_capacity;uint8_t *queue_541ea8;int32_t queue_capacity;int32_t flood_count_57b294;uint8_t transmit_results[16];int8_t mode_byte_54e7fa;}gpm2_network_flood_queue_resend_in_t;
-typedef struct{int32_t diagnostic_calls;int32_t transmit_calls;uint8_t transmit_types[16];int32_t memmove_calls;int32_t flood_count_after;int32_t keepalive_calls;}gpm2_network_flood_queue_resend_out_t;
-int32_t gpm2_network_flood_queue_resend(const gpm2_network_flood_queue_resend_in_t *in,gpm2_network_flood_queue_resend_out_t *out);
-
-typedef struct{uint8_t *queue_541ea8;int32_t queue_capacity;uint8_t *records_53ecd0;int32_t record_capacity;uint8_t queue_count_57b2fe;int32_t flood_count_57b294;uint8_t game_state_66dc37;}gpm2_network_flood_queue_store_in_t;
-typedef struct{int32_t diagnostic_calls;int32_t scan_records;int32_t copy_to_record;int32_t memcmp_calls;int32_t flood_count_after;int32_t overflow_helper_calls;int32_t ui_helper_calls;}gpm2_network_flood_queue_store_out_t;
-int32_t gpm2_network_flood_queue_store(const gpm2_network_flood_queue_store_in_t *in,gpm2_network_flood_queue_store_out_t *out);
-
-typedef struct{const uint8_t *interface_child;int32_t child_capacity;uint8_t *incoming_542310;int32_t incoming_capacity;uint8_t *queue_541eac;int32_t queue_capacity;uint8_t queue_count_57b2fe;uint8_t initial_reply;uint8_t ack_reply;uint8_t ack_type;uint8_t reentrancy_71b9e4;uint32_t callback_57b2f6;int32_t prompt_result;}gpm2_network_link_transmit_retry_in_t;
-typedef struct{int32_t send_calls;int32_t ack_calls;uint8_t ack_size;int32_t sleep_calls;uint8_t sleep_pairs[8];int32_t retry_count;int32_t incorrect_reply_diagnostics;int32_t callback_calls;int32_t flood_store_calls;int32_t prompt_calls;uint8_t reentrancy_after;}gpm2_network_link_transmit_retry_out_t;
-int32_t gpm2_network_link_transmit_retry(int8_t type,const gpm2_network_link_transmit_retry_in_t *in,gpm2_network_link_transmit_retry_out_t *out);
-
-typedef struct{uint32_t main_window_6e932c;uint32_t instance_6f7348;uint32_t wait_window_55d5c4;int32_t file_open_result;uint32_t flag_55d5cc;gpm2_network_receive_poll_in_t poll;}gpm2_network_wait_dialog_proc_in_t;
-typedef struct{int32_t position_calls;int32_t lparam_stored;uint32_t load_string_ids[4];int32_t load_string_calls;int32_t window_text_calls;int32_t get_dlg_item_calls;int32_t hide_item_calls;int32_t file_open_calls;int32_t file_close_calls;int32_t show_window_calls;int32_t close_reconstructed;uint32_t state_55dc00;uint32_t state_55d5c8;int32_t begin_paint_calls;int32_t draw_text_calls;uint32_t draw_text_flags;int32_t end_paint_calls;int32_t receive_poll_reconstructed;gpm2_network_receive_poll_out_t poll;}gpm2_network_wait_dialog_proc_out_t;
-int32_t gpm2_network_wait_dialog_proc(uint32_t window,uint32_t message,uint32_t wparam,int32_t lparam,const gpm2_network_wait_dialog_proc_in_t *in,gpm2_network_wait_dialog_proc_out_t *out);
 
 typedef struct{uint8_t state_66dc37;uint32_t state_copy_66d188;uint8_t *records_638ba8;int32_t record_capacity;int16_t record_count_66d26a;uint8_t flags_6b4756;uint8_t flag_67d9c6;uint32_t network_mode_57b2ee;}gpm2_network_game_state_reset_in_t;
+
 typedef struct{int32_t worker_close_calls;int32_t helper_50b040_calls;uint16_t mode_value;int32_t ui_flag_661137;int32_t network_helper_calls;int32_t helper_51f7a0_calls;int32_t helper_487f10_calls;int32_t record_clear_calls;int32_t state1_reset;int32_t final_helper_calls;int32_t special_transition;uint8_t state_after;uint8_t flag_67d9c6;int32_t helper_5191d0_calls;}gpm2_network_game_state_reset_out_t;
-int32_t gpm2_network_game_state_reset(int32_t arg,const gpm2_network_game_state_reset_in_t *in,gpm2_network_game_state_reset_out_t *out);
 
 typedef struct{int32_t helper_calls;uint8_t flag_after;}gpm2_small_state_forwarders_out_t;
-int32_t gpm2_ui_helper40b0a0_forward_a(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_ui_helper40b0a0_forward_b(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_state_flag_715084_clear(gpm2_small_state_forwarders_out_t *out);
-
-int32_t gpm2_noop_407550(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_409c40(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_410f40(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4127a0(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4148b0(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_430ce0(gpm2_compiled_out_noop_out_t *out);
-
-int32_t gpm2_noop_431870(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_43bc70(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4a1430(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4a1440(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4a1840(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4b3600(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4b3610(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4b3640(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4b3650(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4b3660(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4b3ba0(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4ccce0(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4ee6c0(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4f8620(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_4fbcb0(gpm2_compiled_out_noop_out_t *out);
-
-int32_t gpm2_noop_536cd0(gpm2_compiled_out_noop_out_t *out);
-int32_t gpm2_noop_537950(gpm2_compiled_out_noop_out_t *out);
-
-int32_t gpm2_forward_4757b0(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_forward_4d71a0(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_forward_4e8400(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_forward_4eea60(gpm2_small_state_forwarders_out_t *out);
-
-int32_t gpm2_forward_4ef280(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_forward_4ef350(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_forward_50c5f0(gpm2_small_state_forwarders_out_t *out);
-int32_t gpm2_forward_514a40(gpm2_small_state_forwarders_out_t *out);
 
 typedef struct{int32_t itoa_calls;int32_t itoa_value;int32_t itoa_radix;uint32_t itoa_buffer;int32_t show_calls;uint32_t show_args[2];int32_t helper407700_calls;uint32_t helper407700_args[3];int32_t helper4077d0_calls;uint32_t helper4077d0_args[3];}gpm2_ui_small_wrappers_out_t;
-int32_t gpm2_ui_itoa_decimal(int32_t value,gpm2_ui_small_wrappers_out_t *out);
-int32_t gpm2_ui_main_window_show3(uint32_t window,gpm2_ui_small_wrappers_out_t *out);
-int32_t gpm2_ui_helper407700_one(uint32_t a,uint32_t b,gpm2_ui_small_wrappers_out_t *out);
-int32_t gpm2_ui_helper407700_zero(uint32_t a,uint32_t b,gpm2_ui_small_wrappers_out_t *out);
-int32_t gpm2_ui_helper4077d0_zero(uint32_t a,uint32_t b,gpm2_ui_small_wrappers_out_t *out);
-int32_t gpm2_ui_helper4077d0_one(uint32_t a,uint32_t b,gpm2_ui_small_wrappers_out_t *out);
 
 typedef struct{const uint8_t *table;int32_t table_capacity;uint32_t counter_715ca4;}gpm2_lookup_wrapper_in_t;
+
 typedef struct{int32_t helper40fae0_calls;uint32_t helper40fae0_args[2];int32_t lookup_index;int32_t helper42a090_calls;uint32_t counter_after;int32_t helper443f50_calls;uint32_t helper443f50_arg;}gpm2_lookup_wrapper_out_t;
-int32_t gpm2_ui_helper40fae0_table(uint32_t arg,gpm2_lookup_wrapper_out_t *out);
-int32_t gpm2_lookup_word_71615a(uint32_t index,const gpm2_lookup_wrapper_in_t *in,gpm2_lookup_wrapper_out_t *out);
-int32_t gpm2_lookup_word_7161fa(uint32_t index,const gpm2_lookup_wrapper_in_t *in,gpm2_lookup_wrapper_out_t *out);
-int32_t gpm2_helper42a090_counter_increment(const gpm2_lookup_wrapper_in_t *in,gpm2_lookup_wrapper_out_t *out);
-int32_t gpm2_helper443f50_one(gpm2_lookup_wrapper_out_t *out);
-int32_t gpm2_helper443f50_zero(gpm2_lookup_wrapper_out_t *out);
 
 typedef struct{int32_t calls;uint32_t show_args[2];int32_t local_value;uint32_t helper44eaf0_arg;uint32_t helper4508f0_args[2];uint32_t flags_after;uint32_t helper406e20_arg;}gpm2_more_small_wrappers_out_t;
-int32_t gpm2_ui_main_window_show6(uint32_t window,gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_local_constant5(gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_large_stack_noop(gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_helper44eaf0_forward(uint32_t arg,gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_helper4508f0_type21_enable(gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_helper4508f0_type21_disable(gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_helper4508f0_zero_or_flag(gpm2_more_small_wrappers_out_t *out);
-int32_t gpm2_helper406e20_zero(gpm2_more_small_wrappers_out_t *out);
 
 typedef struct{uint32_t flag_638cf4;}gpm2_stateful_small_wrappers_in_t;
+
 typedef struct{uint16_t word645d02;int32_t helper40b0a0_calls;uint8_t byte6909da;int32_t helper462e80_calls;int32_t helper475730_calls;int32_t helper476b50_calls;uint32_t helper481270_arg;int32_t helper4875c0_calls;uint32_t state69c994;int32_t helper4a3e80_calls;int32_t network_close_calls;int32_t helper4a3e30_calls;}gpm2_stateful_small_wrappers_out_t;
-int32_t gpm2_word645d02_clear_helper40b0a0(gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_byte6909da_set_helper462e80(uint8_t value,gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_helper40b0a0_forward_475710(gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_cleanup475730_476b50(gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_helper481270_one(gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_helper4875c0_if_flag(const gpm2_stateful_small_wrappers_in_t *in,gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_state69c994_one_helper4a3e80(gpm2_stateful_small_wrappers_out_t *out);
-int32_t gpm2_network_close_helper4a3e30(gpm2_stateful_small_wrappers_out_t *out);
 
 typedef struct{uint32_t wave_handle_61b238;}gpm2_media_wrapper_in_t;
+
 typedef struct{int32_t chdir_calls;uint32_t chdir_path;uint32_t sound_args[2];int32_t wave_close_calls;uint32_t wave_handle;int32_t helper40b0a0_calls;}gpm2_media_wrapper_out_t;
-int32_t gpm2_chdir_game_data(gpm2_media_wrapper_out_t *out);
-int32_t gpm2_sound_play_flags3(uint32_t sound,gpm2_media_wrapper_out_t *out);
-int32_t gpm2_sound_stop_flags3(gpm2_media_wrapper_out_t *out);
-int32_t gpm2_waveout_close(const gpm2_media_wrapper_in_t *in,gpm2_media_wrapper_out_t *out);
-int32_t gpm2_dword4_difference(const uint8_t *a,const uint8_t *b,gpm2_media_wrapper_out_t *out);
-int32_t gpm2_helper40b0a0_forward_4d7160(gpm2_media_wrapper_out_t *out);
-
-typedef struct{const uint8_t *interface_child;int32_t child_capacity;uint8_t *packet_542310;int32_t packet_capacity;uint8_t *validation_53e890;int32_t validation_capacity;uint16_t checksum_result;int32_t serial_read_result;uint32_t own_player_57b2e6;uint32_t callback_57b2f6;}gpm2_network_packet_receive_in_t;
-typedef struct{int32_t hello_calls;int32_t header_read_calls;int32_t payload_read_calls;int32_t payload_length;int32_t ack_calls;uint8_t ack_bytes[2];int32_t checksum_mismatch;int32_t short_packet;int32_t dispatch_type;int32_t callback_calls;int32_t callback_len;int32_t self_message_calls;int32_t block_copy_calls;int32_t table_copy_calls;int32_t host_keepalive_calls;int32_t secondary_timeout_flag;int32_t join_reset_calls;}gpm2_network_packet_receive_out_t;
-int32_t gpm2_network_packet_receive(const gpm2_network_packet_receive_in_t *in,gpm2_network_packet_receive_out_t *out);
-
-typedef struct{uint32_t mode_57b2ee;uint8_t channel;const uint8_t *payload;uint32_t size;int32_t reliable;uint8_t *copy_buffer_57b4a0;int32_t copy_buffer_capacity;}gpm2_network_data_send_in_t;
-typedef struct{int32_t copy_size;int32_t queue_calls;int32_t queue_type;int32_t queue_size;int32_t network_send_calls;int32_t network_type;int32_t network_message_type;int32_t network_size;}gpm2_network_data_send_out_t;
-int32_t gpm2_network_data_send(const gpm2_network_data_send_in_t *in,gpm2_network_data_send_out_t *out);
-
-typedef struct{int32_t first;int32_t second;}gpm2_network_divide10_in_t;
-typedef struct{int32_t value_57b3c8;int32_t value_55dbcc;}gpm2_network_divide10_out_t;
-int32_t gpm2_network_divide10(const gpm2_network_divide10_in_t *in,gpm2_network_divide10_out_t *out);
-typedef struct{uint32_t parent_57b2c0;uint32_t interface_ptr_57b2ca;uint32_t serial_context_71b9a4;uint32_t join_arg_71b9a0;}gpm2_network_join_complete_in_t;
-typedef struct{int32_t slots_reset_calls;int32_t dialog_create_calls;int32_t dialog_template;uint32_t dialog_parent;int32_t dialog_proc;int32_t join_calls;uint32_t join_args[4];int32_t window_destroy_calls;int32_t callback_calls;int32_t helper450a70_calls;uint32_t state_690a00;uint32_t state_6973c0;uint8_t busy_byte_initial;uint8_t busy_byte_final;uint32_t stage_dword_initial;uint32_t stage_dword_final;}gpm2_network_join_complete_out_t;
-int32_t gpm2_network_join_complete(const gpm2_network_join_complete_in_t *in,gpm2_network_join_complete_out_t *out);
-
-typedef struct{uint32_t target;const char *path;const uint8_t *file_bytes;int32_t file_capacity;uint32_t file_size_54e7f6;uint32_t mode_54e7f2;uint32_t read_chunk_limit;int32_t allocation_failure;uint8_t *packet_542310;int32_t packet_capacity;}gpm2_network_file_send_in_t;
-typedef struct{int32_t create_calls;int32_t handshake_type;int32_t wait_2000_calls;int32_t packet_send_calls;int32_t packet_type;int32_t packet_sizes[8];uint8_t final_marker;int32_t sleep20_calls;int32_t close_calls;int32_t free_calls;}gpm2_network_file_send_out_t;
-int32_t gpm2_network_file_send(const gpm2_network_file_send_in_t *in,gpm2_network_file_send_out_t *out);
-
-typedef struct{uint32_t first;uint32_t second;const uint8_t *table;uint32_t mode;uint8_t *copy_55d530;int32_t copy_capacity;uint8_t *zero_slots_55d564;int32_t zero_slots_capacity;}gpm2_network_table_send_in_t;
-typedef struct{int32_t send_calls;int32_t send_type;uint32_t send_first;uint32_t send_second;uint32_t send_flags;int32_t send_size;uint32_t mode_55d5b0;}gpm2_network_table_send_out_t;
-int32_t gpm2_network_table_send(const gpm2_network_table_send_in_t *in,gpm2_network_table_send_out_t *out);
-int32_t gpm2_network_table_send_wrapper(const gpm2_network_table_send_in_t *in,gpm2_network_table_send_out_t *out);
-
-typedef struct{uint32_t mode_57b2ee;uint32_t delay;uint32_t cursor_result;}gpm2_network_wait_cursor_in_t;
-typedef struct{int32_t cursor_calls;uint32_t cursor_values[2];int32_t delay_calls;uint32_t delay;int32_t flag_set;int32_t flag_clear;}gpm2_network_wait_cursor_out_t;
-int32_t gpm2_network_wait_cursor(const gpm2_network_wait_cursor_in_t *in,gpm2_network_wait_cursor_out_t *out);
-typedef struct{uint32_t argument;}gpm2_network_shutdown_if_zero_in_t;
-typedef struct{int32_t network_close_calls;int32_t helper504ca0_calls;int32_t helper43b8a0_calls;}gpm2_network_shutdown_if_zero_out_t;
-int32_t gpm2_network_shutdown_if_zero(const gpm2_network_shutdown_if_zero_in_t *in,gpm2_network_shutdown_if_zero_out_t *out);
-
-typedef struct{uint32_t mode_57b2ee;uint32_t own_player_57b2e6;uint16_t word_6dc7e0;const uint8_t *scan_slots;int32_t scan_capacity;uint32_t window_57b2c0;uint32_t window_6e932c;uint32_t interface_57b2ca;uint32_t value_57b2c4;uint32_t dword_57b2d2;uint32_t argument;uint8_t status_bytes[4];}gpm2_network_small_in_t;
-typedef struct{uint32_t state_589fd0;uint32_t arg_589fc0;int32_t table_send_calls;uint32_t table_type;uint32_t table_flags;int32_t callback_calls;int32_t call504130;int32_t big504160_calls;int32_t big_args[3];uint32_t flag_6b3d28;int32_t network_send_calls;uint32_t network_type;int32_t network_size;int32_t helper5066c0;uint32_t state_71b944;uint32_t window_messages[3];uint32_t mode_final;int32_t helper503f90;int32_t session_leave_calls;int32_t helper505000;uint32_t free_value;uint32_t close_args[2];}gpm2_network_small_out_t;
-int32_t gpm2_network_host_start(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_host_tick(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_host_command(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_status_send(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_slot_scan(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_slot_scan_wrapper(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_session_leave(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_session_shutdown(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_session_close_full(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_worker_close_call(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_dword57b2d2_nonzero(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-int32_t gpm2_network_own_player_local(const gpm2_network_small_in_t *in,gpm2_network_small_out_t *out);
-
-typedef struct{const uint8_t *record_a;const uint8_t *record_b;const char *text;uint32_t existing_57b3d0;uint32_t parent_57b2c4;uint32_t class_57b2ce;uint32_t instance_57b2da;}gpm2_network_window_in_t;
-typedef struct{uint32_t local_a10;uint32_t local_a6;uint32_t local_b0;uint32_t local_b16;int32_t copy_calls;uint32_t created_handle;int32_t create_window_calls;int32_t create_x;int32_t create_y;int32_t create_width;int32_t create_height;int32_t reposition_calls;int32_t set_text_calls;int32_t show_calls;int32_t show_command;int32_t update_calls;int32_t setpos_calls;uint32_t setpos_insert_after;int32_t getdc_calls;int32_t control_create_calls;int32_t load_string_calls;uint32_t helper539b7c_args[2];}gpm2_network_window_out_t;
-int32_t gpm2_network_position_locals(const gpm2_network_window_in_t *in,gpm2_network_window_out_t *out);
-int32_t gpm2_network_status_window_open(const gpm2_network_window_in_t *in,gpm2_network_window_out_t *out);
-int32_t gpm2_network_main_window_create(const gpm2_network_window_in_t *in,gpm2_network_window_out_t *out);
 
 typedef struct{uint32_t args[4];uint32_t mode_57b2ee;uint32_t own_player_57b2e6;int8_t current_67db2b;uint16_t word_66e508;uint32_t argument;uint32_t helper50bb50_result;uint32_t helper4a1f20_result;uint8_t byte_66dc37;}gpm2_network_mode_misc_in_t;
+
 typedef struct{int32_t pre_text_calls;int32_t forward_calls;uint32_t forward_args[4];int32_t network_send_calls;uint32_t network_type;int32_t network_size;uint8_t stored_67db2b;uint16_t word_645d02;uint32_t state_69c994;uint16_t word_66d40a;uint16_t word_61b262;int32_t helper5191d0;int32_t helper480420;int32_t helper4875a0;uint32_t helper50bb50_args[2];uint32_t result_69c998;uint16_t word_67db2c;uint16_t word_638cf0;uint32_t helper4a1f20_args[2];uint16_t word_645d00;int32_t helper4f4b30;uint8_t byte_66dc37;int32_t reset50add0;int32_t register50bf00;uint32_t register_args[2];}gpm2_network_mode_misc_out_t;
-int32_t gpm2_network_dialog_misc_proc(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
-int32_t gpm2_network_mode_byte_update(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
-int32_t gpm2_network_mode12_enter(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
-int32_t gpm2_network_mode_two_calls(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
-int32_t gpm2_network_mode_state_calculate(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
-int32_t gpm2_network_mode_counter_step(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
-int32_t gpm2_network_mode_register_callback(const gpm2_network_mode_misc_in_t *in,gpm2_network_mode_misc_out_t *out);
 
 typedef struct{uint32_t argument;int32_t start;int32_t helper4a1f20_results[3];uint8_t table_byte;uint16_t initial_word_645d00;int32_t scan_results[3];}gpm2_network_mode_rotation_in_t;
+
 typedef struct{int32_t helper4a1f20_calls;uint32_t candidate_args[2];uint16_t word_645d00;int32_t scan_calls;uint32_t scan_args[2];}gpm2_network_mode_rotation_out_t;
-int32_t gpm2_network_mode_candidate_scan(const gpm2_network_mode_rotation_in_t *in,gpm2_network_mode_rotation_out_t *out);
-int32_t gpm2_network_mode_rotation_scan(const gpm2_network_mode_rotation_in_t *in,gpm2_network_mode_rotation_out_t *out);
 
 typedef struct{uint32_t dword_717610;uint8_t byte_66dc37;uint32_t mode_57b2ee;uint32_t own_player_57b2e6;uint32_t count_57b2ea;uint8_t calculate_results[8];uint8_t *result_bytes_646057;int32_t result_bytes_capacity;uint16_t word_6dc7e0;uint16_t word_66e508;}gpm2_network_mode_orchestrator_in_t;
+
 typedef struct{int32_t helper4b3530;int32_t helper450010_calls;int32_t helper407920;uint32_t register_callback;int32_t helper50bca0;int32_t wait1500;int32_t helper523150;int32_t calculate_calls;int32_t last_calculate_arg;uint16_t word_638cf0;int32_t region411d80;int32_t helper42bf40;int32_t helper50bfa0;int32_t helper50cd80;uint8_t byte_715080;int32_t helper4a77e0;int32_t getdc_calls;int32_t helper51fc00;}gpm2_network_mode_orchestrator_out_t;
-int32_t gpm2_network_mode_periodic_tick(const gpm2_network_mode_orchestrator_in_t *in,gpm2_network_mode_orchestrator_out_t *out);
-int32_t gpm2_network_mode_recalculate_all(const gpm2_network_mode_orchestrator_in_t *in,gpm2_network_mode_orchestrator_out_t *out);
-int32_t gpm2_network_mode_screen_enter(const gpm2_network_mode_orchestrator_in_t *in,gpm2_network_mode_orchestrator_out_t *out);
 
 typedef struct{uint32_t counter_6610fc;int32_t helper450060_result;uint32_t mode_57b2ee;uint32_t own_player_57b2e6;int32_t random_raw;uint16_t word_6dc7e0;int32_t lookup441650_result;int32_t lookup441710_result;int32_t lookup4416b0_result;int32_t lookup4417d0_results[3];int16_t values441650[8];int16_t values441710[8];int16_t values4416b0[8];int8_t byte_table[8];}gpm2_network_mode_anim_in_t;
+
 typedef struct{uint32_t counter;int32_t blit_calls;int32_t blit_x;int32_t rect_calls;int32_t helper450060;int32_t helper407920;uint32_t register_mode12;int32_t increment441650;int32_t increment441710;int32_t increment4416b0;int32_t byte_increments[3];}gpm2_network_mode_anim_out_t;
-int32_t gpm2_network_mode_animation_tick(const gpm2_network_mode_anim_in_t *in,gpm2_network_mode_anim_out_t *out);
-int32_t gpm2_network_mode_random_development_tick(const gpm2_network_mode_anim_in_t *in,gpm2_network_mode_anim_out_t *out);
 
 typedef struct{uint32_t args[4];int32_t forward_result;const uint32_t *left;const uint32_t *right;uint16_t word_66e508;uint32_t count_71760c;const uint8_t *records_692f9c;int32_t records_capacity;uint32_t argument;uint32_t dword_715078;int32_t helper450060_result;uint8_t selector_byte;int32_t random_raw;}gpm2_race_small_helpers_in_t;
+
 typedef struct{int32_t forward4ce400;int32_t ui406e20;int32_t helper5270a0;int32_t helper4875a0;int32_t helper523390;int32_t helper50abc0;int32_t odd_value;int32_t helper511b00_arg;int32_t forward513600;uint32_t forward_args[4];int32_t helper513690;uint32_t state_717610;int32_t helper514fd0;uint32_t dword_715078;uint32_t table_offset;uint8_t value1;uint8_t value2;}gpm2_race_small_helpers_out_t;
-int32_t gpm2_race_command_filter_forward(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_dword_compare(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_cleanup_chain_extra(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_cleanup_chain_a(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_cleanup_chain_b(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_odd_lane_call(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_record64_find(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_forward_then_helper(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_timeout_state_check(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
-int32_t gpm2_race_random_table_write(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
 
 typedef struct{uint32_t dword_695f00;int8_t byte_6e8ef0;uint8_t byte_66dc37;uint32_t argument;uint8_t *records_646080;int32_t records_capacity;const char *text;int16_t word_645d00;uint8_t byte_a;uint8_t byte_b;uint8_t table_byte;}gpm2_race_screen_helpers_in_t;
+
 typedef struct{int32_t row_calls;int32_t row_y[10];int32_t row_stride;int32_t fill_calls;int32_t helper482840;int32_t text_render_calls;uint32_t text_arg;int32_t rect_calls;int32_t copy_calls;uint16_t word_67dbd4;int32_t helper512530_args[2];int32_t helper512530_calls;}gpm2_race_screen_helpers_out_t;
-int32_t gpm2_race_grid_rows_draw(const gpm2_race_screen_helpers_in_t *in,gpm2_race_screen_helpers_out_t *out);
-int32_t gpm2_race_special_status_draw(const gpm2_race_screen_helpers_in_t *in,gpm2_race_screen_helpers_out_t *out);
-int32_t gpm2_race_string_records_shift(const gpm2_race_screen_helpers_in_t *in,gpm2_race_screen_helpers_out_t *out);
-int32_t gpm2_race_indexed_status_update(const gpm2_race_screen_helpers_in_t *in,gpm2_race_screen_helpers_out_t *out);
 
 typedef struct{uint8_t slot_values[13];uint32_t arg0;uint32_t arg1;uint32_t arg2;uint32_t result50bbd0;uint32_t result4a1f20;uint8_t *records_638ba8;uint32_t dword_69c99c;uint32_t helper514530_result;}gpm2_race_control_helpers_in_t;
+
 typedef struct{int32_t helper511670;int32_t writes;uint32_t write_offsets[13];uint8_t write_values[13];uint32_t dword_69c994;uint32_t result50bbd0;uint32_t call50bbd0_args[2];uint32_t result4a1f20;uint32_t call4a1f20_args[2];int32_t helper489940;uint32_t dword_54dfcc;uint32_t dword_54dfc4;uint32_t dword_54dfc0;uint32_t dword_54dfa4;int32_t fill_calls;int32_t rect_calls;uint32_t helper514530_arg;int32_t text_render_calls;char formatted[40];}gpm2_race_control_helpers_out_t;
-int32_t gpm2_race_slot_values_assign(const gpm2_race_control_helpers_in_t *in,gpm2_race_control_helpers_out_t *out);
-int32_t gpm2_race_control_state_set(const gpm2_race_control_helpers_in_t *in,gpm2_race_control_helpers_out_t *out);
-int32_t gpm2_race_numeric_status_draw(const gpm2_race_control_helpers_in_t *in,gpm2_race_control_helpers_out_t *out);
-int32_t gpm2_race_control_id_lookup(const gpm2_race_control_helpers_in_t *in,gpm2_race_control_helpers_out_t *out);
 
 typedef struct{uint32_t dword_6e932c;uint32_t arg0;uint32_t arg1;uint32_t arg2;uint8_t byte_66dc37;int16_t word_66d40a;int16_t word_67d9d6;uint16_t table_word;uint32_t result4112e0;uint32_t dword_57b2ee;uint32_t dword_57b2e6;uint32_t dword_57b2ea;}gpm2_race_screen_orchestration_in_t;
+
 typedef struct{int32_t prep_calls;uint32_t resource_ids[4];int32_t registrations;uint32_t register_args[6];int32_t helper405c90;int32_t helper406770;uint32_t final_args[2];uint8_t mode_byte;int32_t helper482840;int32_t text_variant;int32_t rect_calls;int32_t resets;int32_t control_calls;uint32_t control_args[3];int32_t helper516460;int32_t helper513690_direct;int32_t callback513690;int32_t lock_sets;int32_t item_calls;uint32_t item_ids[16];int32_t item_helper_calls;uint32_t item_helper_args[16];int32_t transition_calls;uint32_t transition_args[3];}gpm2_race_screen_orchestration_out_t;
-int32_t gpm2_race_screen_open_a(const gpm2_race_screen_orchestration_in_t *in,gpm2_race_screen_orchestration_out_t *out);
-int32_t gpm2_race_screen_open_b(const gpm2_race_screen_orchestration_in_t *in,gpm2_race_screen_orchestration_out_t *out);
-int32_t gpm2_race_object_status_draw(const gpm2_race_screen_orchestration_in_t *in,gpm2_race_screen_orchestration_out_t *out);
-int32_t gpm2_race_control_transition(const gpm2_race_screen_orchestration_in_t *in,gpm2_race_screen_orchestration_out_t *out);
-int32_t gpm2_race_control_dispatch(const gpm2_race_screen_orchestration_in_t *in,gpm2_race_screen_orchestration_out_t *out);
 
 typedef struct{uint32_t dword_6e932c;uint8_t byte_a;uint8_t byte_b;uint32_t current;int16_t word_67dbd4;uint8_t table_byte;}gpm2_race_table_helpers_in_t;
+
 typedef struct{int32_t clears;uint16_t word_67dbd4;uint32_t helper512530_args[2];uint32_t helper512530_args2[2];uint32_t current;int32_t close_calls;int32_t prep_calls;uint32_t resource_ids[2];uint32_t register_args[6];uint32_t or_flag;int32_t placement_calls;uint32_t final_args[2];}gpm2_race_table_helpers_out_t;
-int32_t gpm2_race_tables_reset(const gpm2_race_table_helpers_in_t *in,gpm2_race_table_helpers_out_t *out);
-int32_t gpm2_race_table_value_previous(const gpm2_race_table_helpers_in_t *in,gpm2_race_table_helpers_out_t *out);
-int32_t gpm2_race_table_value_next(const gpm2_race_table_helpers_in_t *in,gpm2_race_table_helpers_out_t *out);
-int32_t gpm2_race_screen_open_c(const gpm2_race_table_helpers_in_t *in,gpm2_race_table_helpers_out_t *out);
 
 typedef struct{uint32_t dword_66d1a8;uint32_t dword_713cf0;uint32_t dword_57b2ee;uint8_t byte_66dc37;int8_t byte_67db2b;uint8_t *records_638ba8;uint32_t arg0;uint32_t dword_6e8ed0;}gpm2_race_small_state_in_t;
+
 typedef struct{int32_t helper4823f0;int32_t clears;int32_t calls;int32_t loads;uint32_t load_sizes[4];uint32_t load_addrs[4];uint32_t ui_args[6];uint32_t helper40bd30_args[1];uint8_t byte_715080;int32_t helper480420;int32_t helper4875a0;uint32_t dword_6dc704;uint8_t byte_67db2a;int32_t helper525ac0;}gpm2_race_small_state_out_t;
-int32_t gpm2_race_auxiliary_reset(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_shutdown_chain(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_data_tables_load(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_data_block_load(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_ui_element_create(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_helper40bd30_55(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_tick_gate(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_low_control_slot_scan(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_state_initialize51df(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
-int32_t gpm2_race_control_bytes_reset(const gpm2_race_small_state_in_t *in,gpm2_race_small_state_out_t *out);
 
 typedef struct{uint32_t dword_717610;uint32_t arg0;uint32_t result539c30;uint8_t *record;uint32_t dword_6e932c;uint8_t byte_66dc37;uint32_t dword_57b2ee;int16_t word_645d02;uint32_t dword_57b2e6;}gpm2_race_utility_in_t;
+
 typedef struct{int32_t cleanup_calls;int32_t clears;int32_t helper4e8650;uint32_t window_args[2];uint32_t helper_args[1];uint32_t helper4f86d0_args[1];uint32_t helper5250f0_args[1];int32_t helper4f8830;uint32_t dword_69c994;int32_t helper532820;int32_t fixed_calls;uint32_t helper533ba0_args[1];int32_t helper533b50;}gpm2_race_utility_out_t;
-int32_t gpm2_race_mode_cleanup_gate(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_text_position_after_space(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_dword66e50c_clear(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_mode_helper_gate(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_record_word30c_reset(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_window_show_one(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_zero_helper524cf0(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_one_helper524f00(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_wrapped_helper5250f0(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_state10_enter(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_session_close_gate(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
-int32_t gpm2_race_session_open_gate(const gpm2_race_utility_in_t *in,gpm2_race_utility_out_t *out);
 
 typedef struct{int8_t byte_66d3b6;uint32_t dword_717610;int16_t word_67d9d6;int32_t arg0;uint32_t arg1;uint32_t args[4];uint32_t timer_result;uint32_t dword_57b2e6;uint32_t dword_54e128;uint32_t dword_57b2ee;}gpm2_race_forwarding_in_t;
+
 typedef struct{int32_t clears;int32_t helper533b50;int32_t helper519760;int32_t helper52bcb0;uint32_t resource_ids[2];uint32_t session_args[2];int32_t tail_calls;uint32_t record_index;uint32_t send_args[6];uint32_t forward_type;uint32_t draw_args[4];uint32_t forward6_args[6];uint32_t dword_54dfa8;int32_t kill_timer;uint32_t timer_args[4];uint32_t dword_54e128;uint32_t kill_args[2];uint32_t dword_589fa4;uint32_t dword_717610;int32_t helper519670;uint32_t payload[2];}gpm2_race_forwarding_out_t;
-int32_t gpm2_race_dword66d3a8_clear(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_doubled_byte_plus51(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_mode_tick_forward(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_signed_div300_plus150(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_network_setup_chain(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_record_type30_send(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_draw_and_forward(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_forward6_zero(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_timer_start(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_timer_stop(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_timer_callback(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
-int32_t gpm2_race_network_type29_send(const gpm2_race_forwarding_in_t *in,gpm2_race_forwarding_out_t *out);
 
 typedef struct{uint32_t dword_57b2ee;uint32_t arg0;uint32_t arg1;uint32_t arg2;uint32_t dword_5424ec;uint32_t dword_54b97c;uint8_t byte_54cc30;uint32_t result539c00;uint32_t *out_cell;uint32_t dword_54cca4;uint32_t dword_71c8e4;uint32_t dword_54cb58;uint32_t dword_71c808;uint32_t kill_result;}gpm2_media_utility_in_t;
+
 typedef struct{uint32_t payload[2];uint32_t send_args[6];uint32_t helper5352d0_args[4];int32_t close_calls;uint32_t dword_54cc2c;uint32_t install_args[5];int32_t count_delta;uint32_t free_arg;uint32_t write_args[8];uint32_t dword_71c7f8;uint32_t format_arg;uint8_t byte_71c800;uint32_t dword_71c804;uint32_t kill_args[2];uint32_t dword_71c808;}gpm2_media_utility_out_t;
-int32_t gpm2_network_type29_arg_send(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_network_type29_nine_send(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_stream_close(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_stream_callback_install(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_allocate_cell(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_free_cell(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_stream_write_gate(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_stream_event_callback(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
-int32_t gpm2_media_timer_cleanup(const gpm2_media_utility_in_t *in,gpm2_media_utility_out_t *out);
 
 typedef struct{uint32_t args[4];uint8_t byte_71c800;uint32_t dword_71c8dc;uint32_t dword_5498e4;uint32_t dword_54cca4;int8_t statuses[4];uint32_t values[4];uint32_t compare_results[4];uint32_t arg0;}gpm2_stream_scan_in_t;
+
 typedef struct{uint32_t forward_args[3];uint32_t tail_args[3];uint32_t dword_5498b8;}gpm2_stream_scan_out_t;
-int32_t gpm2_stream_write_forward(const gpm2_stream_scan_in_t *in,gpm2_stream_scan_out_t *out);
-int32_t gpm2_stream_free_slot_scan(const gpm2_stream_scan_in_t *in,gpm2_stream_scan_out_t *out);
-int32_t gpm2_stream_value_slot_scan(const gpm2_stream_scan_in_t *in,gpm2_stream_scan_out_t *out);
-int32_t gpm2_stream_name_slot_scan(const gpm2_stream_scan_in_t *in,gpm2_stream_scan_out_t *out);
-int32_t gpm2_stream_value_slot_forward(const gpm2_stream_scan_in_t *in,gpm2_stream_scan_out_t *out);
-int32_t gpm2_stream_flag_callback(const gpm2_stream_scan_in_t *in,gpm2_stream_scan_out_t *out);
 
 typedef struct{uint32_t object;int32_t method_result;uint32_t args[5];uint32_t caps_field8;uint32_t arg0;uint32_t dword_57b2c0;}gpm2_directplay_wrapper_in_t;
+
 typedef struct{int32_t method_calls;uint32_t method_offsets[2];uint32_t method_args[5];int32_t helper538a00;uint32_t timer_args[4];int32_t diagnostic_calls;}gpm2_directplay_wrapper_out_t;
-int32_t gpm2_dplay_method10(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_method24(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_method30(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_method50(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_caps_field8(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_available(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_method64(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_method74(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_close_and_probe(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
-int32_t gpm2_dplay_timer_reset(const gpm2_directplay_wrapper_in_t *in,gpm2_directplay_wrapper_out_t *out);
 
 typedef struct{uint32_t dword_57b2c0;uint32_t dword_71eaa8;uint32_t dword_6be6fc;uint32_t timer_result;uint8_t byte_57b2ea;}gpm2_network_small2_in_t;
+
 typedef struct{int32_t idle_calls;int32_t infinite_loop;uint32_t kill_args[2];int32_t object_close;int32_t diagnostics;uint32_t install_args[5];}gpm2_network_small2_out_t;
-int32_t gpm2_network_idle_loop(const gpm2_network_small2_in_t *in,gpm2_network_small2_out_t *out);
-int32_t gpm2_network_timer_object_close(const gpm2_network_small2_in_t *in,gpm2_network_small2_out_t *out);
-int32_t gpm2_network_callback_install(const gpm2_network_small2_in_t *in,gpm2_network_small2_out_t *out);
-int32_t gpm2_network_player_count_read(const gpm2_network_small2_in_t *in,gpm2_network_small2_out_t *out);
 
-uint32_t gpm2_import_thunk_target(uint32_t va);
-int32_t gpm2_import_thunk_count(void);
+typedef struct{uint32_t ecx;int32_t result;}gpm2_runtime_small_in_t;
 
-typedef struct{uint32_t ecx;int32_t result;}gpm2_runtime_small_in_t;typedef struct{uint32_t dword_71ed88;uint32_t call_args[2];}gpm2_runtime_small_out_t;
-int32_t gpm2_runtime_heap_constants(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_naked_ret(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_ecx_store(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_jump53daf0(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_method68_mask(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_alloc_forward(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_free_forward(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);int32_t gpm2_runtime_method50_normalize(const gpm2_runtime_small_in_t*,gpm2_runtime_small_out_t*);
-
-uint32_t gpm2_runtime_crc32c_step(uint32_t ecx,uint32_t edx,const uint32_t *table);
-uint32_t gpm2_runtime_forward53da50(uint32_t edx,uint32_t arg,uint32_t *out0,uint32_t *out1);
-int32_t gpm2_empty_jump40f750(void);
-int32_t gpm2_empty_jump428040(void);
-int32_t gpm2_empty_helper_wave245(void);
-int32_t gpm2_zero_return447e90(void);int32_t gpm2_helper40bd30_arg(int32_t);int32_t gpm2_zero_helper406e20(void);int32_t gpm2_word5b7960_read(int16_t);
-uint32_t gpm2_kill_timer1f(uint32_t);int32_t gpm2_call_chain4ef290(void);int32_t gpm2_call4eec70_entry(void);
-int32_t gpm2_forward4f51e0(int32_t);int32_t gpm2_flag717608_set(void);int32_t gpm2_zero537ac0(void);
+typedef struct{uint32_t dword_71ed88;uint32_t call_args[2];}gpm2_runtime_small_out_t;
 
 typedef struct {
  int32_t dword_6dc714;
@@ -3708,6 +4917,7 @@ typedef struct {
  uint32_t args[8];
  const char *text;
 } gpm2_ui_small_in_t;
+
 typedef struct {
  int32_t clear_count;
  int32_t helper4ac150_args[2];
@@ -3734,30 +4944,637 @@ typedef struct {
  int32_t stored_value;
  int32_t store_slot;
 } gpm2_ui_small_out_t;
-int32_t gpm2_ui_data_dir_commit(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_constant_one4015f0(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_message_box_format(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_path_load_join(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_render_signed_number(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_render_unsigned_number(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_render_vertical_text(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_fill_47b80(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_mode11_scoped_call(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-int32_t gpm2_ui_forward_and_store(const gpm2_ui_small_in_t *,gpm2_ui_small_out_t *);
-
 
 typedef struct {int32_t dword_6be744;int32_t dword_6e8eec;int32_t dword_6e9330;int32_t dword_6f734c;int32_t dword_715078;int32_t dword_715090;int32_t dword_715088;int32_t dword_6e932c;int32_t byte_6e8ef0;int32_t word_6adb1c;int32_t imported_key;uint32_t args[8];} gpm2_ui_control_in_t;
-typedef struct {int32_t copy_slot;int32_t copy_source;int32_t update_args[2];int32_t update_count;int32_t stored_byte;int32_t render_args[4];int32_t indirect_calls;int32_t final_715090;int32_t final_715078;int32_t forward_args[5];int32_t table_value;int32_t table_slot;int32_t flags_or;int32_t frame_args[4];int32_t key_import_calls;int32_t final_word;int32_t reset_count;int32_t message_args[4];int32_t stored_value;int32_t store_index;int32_t kill_timer_args[2];int32_t helper980_calls;int32_t helpera840_calls;int32_t helper920_calls;int32_t indirect_e4_calls;int32_t indirect_e0_calls;} gpm2_ui_control_out_t;
-int32_t gpm2_ui_copy_slot_and_update(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_render_offset_text(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_update_finish(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_forward_type9(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_forward_type10(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_draw_frame407470(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_key_match(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_counter50_tick(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_message_and_store(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);int32_t gpm2_ui_timer_close_mode(const gpm2_ui_control_in_t *,gpm2_ui_control_out_t *);
 
+typedef struct {int32_t copy_slot;int32_t copy_source;int32_t update_args[2];int32_t update_count;int32_t stored_byte;int32_t render_args[4];int32_t indirect_calls;int32_t final_715090;int32_t final_715078;int32_t forward_args[5];int32_t table_value;int32_t table_slot;int32_t flags_or;int32_t frame_args[4];int32_t key_import_calls;int32_t final_word;int32_t reset_count;int32_t message_args[4];int32_t stored_value;int32_t store_index;int32_t kill_timer_args[2];int32_t helper980_calls;int32_t helpera840_calls;int32_t helper920_calls;int32_t indirect_e4_calls;int32_t indirect_e0_calls;} gpm2_ui_control_out_t;
 
 typedef struct {int32_t dword_6e932c;int32_t dword_71506c;int32_t dword_71b1cc;int32_t import_result;int32_t table715068[4];uint32_t args[8];uint32_t handles[14];} gpm2_ui_timer_in_t;
-typedef struct {int32_t stored_a;int32_t stored_b;int32_t quotient;int32_t index;int32_t update_args[4];int32_t update_count;int32_t global_a;int32_t global_b;int32_t message_args[4];int32_t final_status;int32_t cleared_index;int32_t kill_timer_args[2];int32_t helper_calls;int32_t helper_arg;int32_t table_index;int32_t table_value;int32_t helper5_args[5];int32_t close_count;int32_t closed[14];int32_t forward5_args[5];} gpm2_ui_timer_out_t;
-int32_t gpm2_ui_timer_install(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_timer_install_fixed(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_timer_update(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *,int32_t);int32_t gpm2_ui_timer_stop80(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_timer_refresh(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_timer_close0(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_timer_close1(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_table_helper407c70(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_close_handles14(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);int32_t gpm2_ui_region_forward408280(const gpm2_ui_timer_in_t *,gpm2_ui_timer_out_t *);
 
+typedef struct {int32_t stored_a;int32_t stored_b;int32_t quotient;int32_t index;int32_t update_args[4];int32_t update_count;int32_t global_a;int32_t global_b;int32_t message_args[4];int32_t final_status;int32_t cleared_index;int32_t kill_timer_args[2];int32_t helper_calls;int32_t helper_arg;int32_t table_index;int32_t table_value;int32_t helper5_args[5];int32_t close_count;int32_t closed[14];int32_t forward5_args[5];} gpm2_ui_timer_out_t;
 
 typedef struct {int32_t dword_6e932c;int32_t byte_6dd4f8;int32_t byte_7153fc;int32_t word_6dc7e0;int32_t dword_715078;uint32_t args[8];int16_t rect[4];} gpm2_ui_misc_in_t;
+
 typedef struct {int32_t globals[4];int32_t helper_args[8];int32_t helper_calls;int32_t message_args[4];int32_t region_args[5];int16_t rect[4];int32_t redraw_count;int32_t clear_count;int32_t loop_calls;int32_t first_loop_arg;int32_t last_loop_arg;int32_t mode_start;int32_t mode_end;int32_t fixed_args[4];int32_t table_index;} gpm2_ui_misc_out_t;
-int32_t gpm2_ui_store3_and_mode_helper(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_system_parameters40a750(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_region_store40ada0(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_region_redraw40adf0(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_helper1_40b2f0(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_pending_clear40bd00(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_display_refresh40d630(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_current_text40d760(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_reset_records40d7b0(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);int32_t gpm2_ui_mode11_loop40ee70(const gpm2_ui_misc_in_t *,gpm2_ui_misc_out_t *);
+
+int32_t gpm2_network_player_slots_reset(const gpm2_network_player_slots_reset_in_t *in,
+                                        gpm2_network_player_slots_reset_out_t *out);
+
+int32_t gpm2_network_diagnostic_log(const gpm2_network_diagnostic_log_in_t *in,
+                                    gpm2_network_diagnostic_log_out_t *out);
+
+int32_t gpm2_network_directplay_send(uint32_t arg1, uint32_t arg2, uint32_t arg3,
+                                     const uint8_t *payload, uint32_t arg5,
+                                     const gpm2_network_directplay_send_in_t *in,
+                                     gpm2_network_directplay_send_out_t *out);
+
+int32_t gpm2_network_dialog_end(const gpm2_network_dialog_end_in_t *in,
+                                gpm2_network_dialog_end_out_t *out);
+
+int32_t gpm2_network_slot_global_free(int32_t slot,
+                                      const gpm2_network_slot_global_free_in_t *in,
+                                      gpm2_network_slot_global_free_out_t *out);
+
+int32_t gpm2_network_window_position(uint32_t window, uint32_t parent,
+                                     const gpm2_network_window_position_in_t *in,
+                                     gpm2_network_window_position_out_t *out);
+
+int32_t gpm2_network_self_message(const uint8_t *header, uint8_t *payload,
+                                  const gpm2_network_self_message_in_t *in,
+                                  gpm2_network_self_message_out_t *out);
+
+int32_t gpm2_network_send(uint32_t type, uint32_t priority, int32_t target, uint32_t flags,
+                          const gpm2_network_send_in_t *in, gpm2_network_send_out_t *out);
+
+int32_t gpm2_network_state_flag_set(gpm2_network_state_flag_out_t *out);
+
+int32_t gpm2_network_state_flag_clear(gpm2_network_state_flag_out_t *out);
+
+int32_t gpm2_network_message_worker_close(const gpm2_network_message_worker_close_in_t *in,
+                                          gpm2_network_message_worker_close_out_t *out);
+
+int32_t gpm2_network_system_message_fa(const gpm2_network_system_message_in_t *in,
+                                       gpm2_network_system_message_out_t *out);
+
+int32_t gpm2_network_system_message_fb(const gpm2_network_system_message_in_t *in,
+                                       gpm2_network_system_message_out_t *out);
+
+int32_t gpm2_network_message_worker_callback(uint32_t arg1, uint32_t arg2,
+                                             uint32_t arg3, uint32_t arg4,
+                                             const gpm2_network_message_worker_callback_in_t *in,
+                                             gpm2_network_message_worker_callback_out_t *out);
+
+int32_t gpm2_network_game_state_reset(int32_t arg, const gpm2_network_game_state_reset_in_t *in,
+                                      gpm2_network_game_state_reset_out_t *out);
+
+int32_t gpm2_ui_helper40b0a0_forward_a(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_ui_helper40b0a0_forward_b(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_state_flag_715084_clear(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_noop_407550(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_409c40(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_410f40(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4127a0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4148b0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_430ce0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_431870(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_43bc70(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4a1430(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4a1440(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4a1840(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4b3600(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4b3610(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4b3640(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4b3650(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4b3660(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4b3ba0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4ccce0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4ee6c0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4f8620(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_4fbcb0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_536cd0(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_noop_537950(gpm2_compiled_out_noop_out_t *out);
+
+int32_t gpm2_forward_4757b0(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_4d71a0(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_4e8400(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_4eea60(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_4ef280(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_4ef350(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_50c5f0(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_forward_514a40(gpm2_small_state_forwarders_out_t *out);
+
+int32_t gpm2_ui_itoa_decimal(int32_t value, gpm2_ui_small_wrappers_out_t *out);
+
+int32_t gpm2_ui_main_window_show3(uint32_t window, gpm2_ui_small_wrappers_out_t *out);
+
+int32_t gpm2_ui_helper407700_one(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out);
+
+int32_t gpm2_ui_helper407700_zero(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out);
+
+int32_t gpm2_ui_helper4077d0_zero(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out);
+
+int32_t gpm2_ui_helper4077d0_one(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out);
+
+int32_t gpm2_ui_helper40fae0_table(uint32_t arg, gpm2_lookup_wrapper_out_t *out);
+
+int32_t gpm2_lookup_word_71615a(uint32_t index, const gpm2_lookup_wrapper_in_t *in, gpm2_lookup_wrapper_out_t *out);
+
+int32_t gpm2_lookup_word_7161fa(uint32_t index, const gpm2_lookup_wrapper_in_t *in, gpm2_lookup_wrapper_out_t *out);
+
+int32_t gpm2_helper42a090_counter_increment(const gpm2_lookup_wrapper_in_t *in, gpm2_lookup_wrapper_out_t *out);
+
+int32_t gpm2_helper443f50_one(gpm2_lookup_wrapper_out_t *out);
+
+int32_t gpm2_helper443f50_zero(gpm2_lookup_wrapper_out_t *out);
+
+int32_t gpm2_ui_main_window_show6(uint32_t window, gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_local_constant5(gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_large_stack_noop(gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_helper44eaf0_forward(uint32_t arg, gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_helper4508f0_type21_enable(gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_helper4508f0_type21_disable(gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_helper4508f0_zero_or_flag(gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_helper406e20_zero(gpm2_more_small_wrappers_out_t *out);
+
+int32_t gpm2_word645d02_clear_helper40b0a0(gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_byte6909da_set_helper462e80(uint8_t value, gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_helper40b0a0_forward_475710(gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_cleanup475730_476b50(gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_helper481270_one(gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_helper4875c0_if_flag(const gpm2_stateful_small_wrappers_in_t *in,
+                                  gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_state69c994_one_helper4a3e80(gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_network_close_helper4a3e30(gpm2_stateful_small_wrappers_out_t *out);
+
+int32_t gpm2_chdir_game_data(gpm2_media_wrapper_out_t *out);
+
+int32_t gpm2_sound_play_flags3(uint32_t sound, gpm2_media_wrapper_out_t *out);
+
+int32_t gpm2_sound_stop_flags3(gpm2_media_wrapper_out_t *out);
+
+int32_t gpm2_waveout_close(const gpm2_media_wrapper_in_t *in, gpm2_media_wrapper_out_t *out);
+
+int32_t gpm2_dword4_difference(const uint8_t *a, const uint8_t *b, gpm2_media_wrapper_out_t *out);
+
+int32_t gpm2_helper40b0a0_forward_4d7160(gpm2_media_wrapper_out_t *out);
+
+int32_t gpm2_network_dialog_misc_proc(const gpm2_network_mode_misc_in_t *in,
+                                      gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode_byte_update(const gpm2_network_mode_misc_in_t *in,
+                                      gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode12_enter(const gpm2_network_mode_misc_in_t *in,
+                                  gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode_two_calls(const gpm2_network_mode_misc_in_t *in,
+                                    gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode_state_calculate(const gpm2_network_mode_misc_in_t *in,
+                                          gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode_counter_step(const gpm2_network_mode_misc_in_t *in,
+                                       gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode_register_callback(const gpm2_network_mode_misc_in_t *in,
+                                            gpm2_network_mode_misc_out_t *out);
+
+int32_t gpm2_network_mode_candidate_scan(const gpm2_network_mode_rotation_in_t *in,
+                                         gpm2_network_mode_rotation_out_t *out);
+
+int32_t gpm2_network_mode_rotation_scan(const gpm2_network_mode_rotation_in_t *in,
+                                        gpm2_network_mode_rotation_out_t *out);
+
+int32_t gpm2_network_mode_periodic_tick(const gpm2_network_mode_orchestrator_in_t *in,
+                                        gpm2_network_mode_orchestrator_out_t *out);
+
+int32_t gpm2_network_mode_recalculate_all(const gpm2_network_mode_orchestrator_in_t *in,
+                                          gpm2_network_mode_orchestrator_out_t *out);
+
+int32_t gpm2_network_mode_screen_enter(const gpm2_network_mode_orchestrator_in_t *in,
+                                       gpm2_network_mode_orchestrator_out_t *out);
+
+int32_t gpm2_network_mode_animation_tick(const gpm2_network_mode_anim_in_t *in,
+                                         gpm2_network_mode_anim_out_t *out);
+
+int32_t gpm2_network_mode_random_development_tick(const gpm2_network_mode_anim_in_t *in,
+                                                  gpm2_network_mode_anim_out_t *out);
+
+int32_t gpm2_race_command_filter_forward(const gpm2_race_small_helpers_in_t *in,
+                                         gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_dword_compare(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_cleanup_chain_extra(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_cleanup_chain_a(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_cleanup_chain_b(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_odd_lane_call(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_record64_find(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_forward_then_helper(const gpm2_race_small_helpers_in_t *in,
+                                      gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_timeout_state_check(const gpm2_race_small_helpers_in_t *in,
+                                      gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_random_table_write(const gpm2_race_small_helpers_in_t *in,
+                                     gpm2_race_small_helpers_out_t *out);
+
+int32_t gpm2_race_grid_rows_draw(const gpm2_race_screen_helpers_in_t *in,
+                                 gpm2_race_screen_helpers_out_t *out);
+
+int32_t gpm2_race_special_status_draw(const gpm2_race_screen_helpers_in_t *in,
+                                      gpm2_race_screen_helpers_out_t *out);
+
+int32_t gpm2_race_string_records_shift(const gpm2_race_screen_helpers_in_t *in,
+                                       gpm2_race_screen_helpers_out_t *out);
+
+int32_t gpm2_race_indexed_status_update(const gpm2_race_screen_helpers_in_t *in,
+                                        gpm2_race_screen_helpers_out_t *out);
+
+int32_t gpm2_race_slot_values_assign(const gpm2_race_control_helpers_in_t *in,
+                                     gpm2_race_control_helpers_out_t *out);
+
+int32_t gpm2_race_control_state_set(const gpm2_race_control_helpers_in_t *in,
+                                    gpm2_race_control_helpers_out_t *out);
+
+int32_t gpm2_race_numeric_status_draw(const gpm2_race_control_helpers_in_t *in,
+                                      gpm2_race_control_helpers_out_t *out);
+
+int32_t gpm2_race_control_id_lookup(const gpm2_race_control_helpers_in_t *in,
+                                    gpm2_race_control_helpers_out_t *out);
+
+int32_t gpm2_race_screen_open_a(const gpm2_race_screen_orchestration_in_t *in,
+                                gpm2_race_screen_orchestration_out_t *out);
+
+int32_t gpm2_race_screen_open_b(const gpm2_race_screen_orchestration_in_t *in,
+                                gpm2_race_screen_orchestration_out_t *out);
+
+int32_t gpm2_race_object_status_draw(const gpm2_race_screen_orchestration_in_t *in,
+                                     gpm2_race_screen_orchestration_out_t *out);
+
+int32_t gpm2_race_control_transition(const gpm2_race_screen_orchestration_in_t *in,
+                                     gpm2_race_screen_orchestration_out_t *out);
+
+int32_t gpm2_race_control_dispatch(const gpm2_race_screen_orchestration_in_t *in,
+                                   gpm2_race_screen_orchestration_out_t *out);
+
+int32_t gpm2_race_tables_reset(const gpm2_race_table_helpers_in_t *in,
+                               gpm2_race_table_helpers_out_t *out);
+
+int32_t gpm2_race_table_value_previous(const gpm2_race_table_helpers_in_t *in,
+                                       gpm2_race_table_helpers_out_t *out);
+
+int32_t gpm2_race_table_value_next(const gpm2_race_table_helpers_in_t *in,
+                                   gpm2_race_table_helpers_out_t *out);
+
+int32_t gpm2_race_screen_open_c(const gpm2_race_table_helpers_in_t *in,
+                                gpm2_race_table_helpers_out_t *out);
+
+int32_t gpm2_race_auxiliary_reset(const gpm2_race_small_state_in_t *in,
+                                  gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_shutdown_chain(const gpm2_race_small_state_in_t *in,
+                                 gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_data_tables_load(const gpm2_race_small_state_in_t *in,
+                                   gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_data_block_load(const gpm2_race_small_state_in_t *in,
+                                  gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_ui_element_create(const gpm2_race_small_state_in_t *in,
+                                    gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_helper40bd30_55(const gpm2_race_small_state_in_t *in,
+                                  gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_tick_gate(const gpm2_race_small_state_in_t *in,
+                            gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_low_control_slot_scan(const gpm2_race_small_state_in_t *in,
+                                        gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_state_initialize51df(const gpm2_race_small_state_in_t *in,
+                                   gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_control_bytes_reset(const gpm2_race_small_state_in_t *in,
+                                      gpm2_race_small_state_out_t *out);
+
+int32_t gpm2_race_mode_cleanup_gate(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_text_position_after_space(const gpm2_race_utility_in_t *in,
+                                            gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_dword66e50c_clear(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_mode_helper_gate(const gpm2_race_utility_in_t *in,
+                                   gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_record_word30c_reset(const gpm2_race_utility_in_t *in,
+                                       gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_window_show_one(const gpm2_race_utility_in_t *in,
+                                  gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_zero_helper524cf0(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_one_helper524f00(const gpm2_race_utility_in_t *in,
+                                   gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_wrapped_helper5250f0(const gpm2_race_utility_in_t *in,
+                                       gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_state10_enter(const gpm2_race_utility_in_t *in,
+                                gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_session_close_gate(const gpm2_race_utility_in_t *in,
+                                     gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_session_open_gate(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out);
+
+int32_t gpm2_race_dword66d3a8_clear(const gpm2_race_forwarding_in_t *in,
+                                    gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_doubled_byte_plus51(const gpm2_race_forwarding_in_t *in,
+                                      gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_mode_tick_forward(const gpm2_race_forwarding_in_t *in,
+                                    gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_signed_div300_plus150(const gpm2_race_forwarding_in_t *in,
+                                        gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_network_setup_chain(const gpm2_race_forwarding_in_t *in,
+                                      gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_record_type30_send(const gpm2_race_forwarding_in_t *in,
+                                     gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_draw_and_forward(const gpm2_race_forwarding_in_t *in,
+                                   gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_forward6_zero(const gpm2_race_forwarding_in_t *in,
+                                gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_timer_start(const gpm2_race_forwarding_in_t *in,
+                              gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_timer_stop(const gpm2_race_forwarding_in_t *in,
+                             gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_timer_callback(const gpm2_race_forwarding_in_t *in,
+                                 gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_race_network_type29_send(const gpm2_race_forwarding_in_t *in,
+                                      gpm2_race_forwarding_out_t *out);
+
+int32_t gpm2_network_type29_arg_send(const gpm2_media_utility_in_t *in,
+                                     gpm2_media_utility_out_t *out);
+
+int32_t gpm2_network_type29_nine_send(const gpm2_media_utility_in_t *in,
+                                      gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_stream_close(const gpm2_media_utility_in_t *in,
+                                gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_stream_callback_install(const gpm2_media_utility_in_t *in,
+                                           gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_allocate_cell(const gpm2_media_utility_in_t *in,
+                                 gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_free_cell(const gpm2_media_utility_in_t *in,
+                             gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_stream_write_gate(const gpm2_media_utility_in_t *in,
+                                     gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_stream_event_callback(const gpm2_media_utility_in_t *in,
+                                         gpm2_media_utility_out_t *out);
+
+int32_t gpm2_media_timer_cleanup(const gpm2_media_utility_in_t *in,
+                                 gpm2_media_utility_out_t *out);
+
+int32_t gpm2_stream_write_forward(const gpm2_stream_scan_in_t *in,
+                                  gpm2_stream_scan_out_t *out);
+
+int32_t gpm2_stream_free_slot_scan(const gpm2_stream_scan_in_t *in,
+                                   gpm2_stream_scan_out_t *out);
+
+int32_t gpm2_stream_value_slot_scan(const gpm2_stream_scan_in_t *in,
+                                    gpm2_stream_scan_out_t *out);
+
+int32_t gpm2_stream_name_slot_scan(const gpm2_stream_scan_in_t *in,
+                                   gpm2_stream_scan_out_t *out);
+
+int32_t gpm2_stream_value_slot_forward(const gpm2_stream_scan_in_t *in,
+                                       gpm2_stream_scan_out_t *out);
+
+int32_t gpm2_stream_flag_callback(const gpm2_stream_scan_in_t *in,
+                                  gpm2_stream_scan_out_t *out);
+
+int32_t gpm2_dplay_method10(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_method24(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_method30(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_method50(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_caps_field8(const gpm2_directplay_wrapper_in_t *in,
+                               gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_available(const gpm2_directplay_wrapper_in_t *in,
+                             gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_method64(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_method74(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_close_and_probe(const gpm2_directplay_wrapper_in_t *in,
+                                   gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_dplay_timer_reset(const gpm2_directplay_wrapper_in_t *in,
+                               gpm2_directplay_wrapper_out_t *out);
+
+int32_t gpm2_network_idle_loop(const gpm2_network_small2_in_t *in,
+                               gpm2_network_small2_out_t *out);
+
+int32_t gpm2_network_timer_object_close(const gpm2_network_small2_in_t *in,
+                                        gpm2_network_small2_out_t *out);
+
+int32_t gpm2_network_callback_install(const gpm2_network_small2_in_t *in,
+                                      gpm2_network_small2_out_t *out);
+
+int32_t gpm2_network_player_count_read(const gpm2_network_small2_in_t *in,
+                                       gpm2_network_small2_out_t *out);
+
+uint32_t gpm2_import_thunk_target(uint32_t va);
+
+int32_t gpm2_import_thunk_count(void);
+
+int32_t gpm2_runtime_heap_constants(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_naked_ret(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_ecx_store(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_jump53daf0(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_method68_mask(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_alloc_forward(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_free_forward(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+int32_t gpm2_runtime_method50_normalize(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out);
+
+uint32_t gpm2_runtime_crc32c_step(uint32_t ecx,uint32_t edx,const uint32_t *table);
+
+uint32_t gpm2_runtime_forward53da50(uint32_t edx,uint32_t arg,uint32_t *out0,uint32_t *out1);
+
+int32_t gpm2_empty_jump40f750(void);
+
+int32_t gpm2_empty_jump428040(void);
+
+int32_t gpm2_empty_helper_wave245(void);
+
+int32_t gpm2_zero_return447e90(void);
+
+int32_t gpm2_helper40bd30_arg(int32_t x);
+
+int32_t gpm2_zero_helper406e20(void);
+
+int32_t gpm2_word5b7960_read(int16_t x);
+
+int32_t gpm2_forward4f51e0(int32_t x);
+
+int32_t gpm2_flag717608_set(void);
+
+int32_t gpm2_zero537ac0(void);
+
+int32_t gpm2_ui_data_dir_commit(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_constant_one4015f0(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_message_box_format(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_path_load_join(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_render_signed_number(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_render_unsigned_number(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_render_vertical_text(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_fill_47b80(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_mode11_scoped_call(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_forward_and_store(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out);
+
+int32_t gpm2_ui_copy_slot_and_update(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_render_offset_text(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_update_finish(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_forward_type9(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_forward_type10(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_draw_frame407470(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_key_match(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_counter50_tick(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_message_and_store(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_timer_close_mode(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out);
+
+int32_t gpm2_ui_timer_install(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_timer_install_fixed(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_timer_update(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out,int32_t index);
+
+int32_t gpm2_ui_timer_stop80(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_timer_refresh(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_timer_close0(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_timer_close1(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_table_helper407c70(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_close_handles14(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_region_forward408280(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out);
+
+int32_t gpm2_ui_store3_and_mode_helper(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_system_parameters40a750(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_region_store40ada0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_region_redraw40adf0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_helper1_40b2f0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_pending_clear40bd00(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_display_refresh40d630(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_current_text40d760(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_reset_records40d7b0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
+
+int32_t gpm2_ui_mode11_loop40ee70(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
 
 #endif

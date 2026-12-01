@@ -53,3 +53,14 @@ int main(void) {
     assert set(atlas.native_tests(native)) == {"test_live"}
     compact = native.replace("static void test_live(void) {", "static void test_live(void){", 1)
     assert set(atlas.native_tests(compact)) == {"test_live"}
+
+
+def test_implementation_definition_pattern_accepts_pointer_return_types():
+    pattern = atlas.implementation_definition_pattern("gpm2_race_driver_surname")
+    assert re.search(
+        pattern,
+        "const char *gpm2_race_driver_surname(const char *name) {\n"
+        "    return name;\n"
+        "}\n",
+        re.M,
+    )
