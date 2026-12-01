@@ -26,6 +26,10 @@ The hydrated reverse-engineering set is about 45 MB, dominated by the 35 MB Ghid
 
 A default worktree is suitable for static recovery, documentation, tests and shim verification. It is not a complete runtime copy of the game. If a task requires launching the game from a worktree, first establish how the full asset tree should be materialised inside that worktree.
 
+## Ghidra path limitation
+
+Ghidra rejects absolute project paths containing a dot-leading directory, including `.worktrees`. To export additional functions without leaving the worktree, map an unused drive letter to the same worktree (for example `subst R: F:/path/to/worktree`), point headless Ghidra at the `R:` alias, then remove only that alias afterward. In MSYS bash the removal needs `subst R: //d` because a single `/d` is rewritten as a path.
+
 ## Operating rules in a worktree
 
 1. Treat the worktree as the complete writable workspace.

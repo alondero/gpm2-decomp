@@ -40,14 +40,14 @@
     ]
   },
   "0044ead0": {
-    "title": "UI screen refresh forwarding entry",
-    "area": "Menus & save data",
-    "doc": "CONTROL-SYSTEM.md",
-    "pin": "test_wave37_screen_refresh_entry_bytes",
+    "title": "helper44eaf0 forward",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
     "source": [
-      "m5_ui.c",
-      "gpm2_ui_screen_refresh_entry",
-      "test_wave37_screen_refresh_entry"
+      "m5_race.c",
+      "gpm2_helper44eaf0_forward",
+      "test_wave211_more_small_wrappers"
     ]
   },
   "0044eaf0": {
@@ -305,10 +305,15 @@
     "pin": "test_save_compression_container_and_signature_evidence"
   },
   "004ed300": {
-    "title": "FLI animation playback",
-    "area": "Asset loaders",
-    "doc": "FLI-PLAYER.md",
-    "pin": "test_fli_player_header_frame_and_timer_evidence"
+    "title": "Media play open",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave110_media_play_open_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_play_open",
+      "test_wave110_media_play_open"
+    ]
   },
   "004f50e0": {
     "title": "UI record-window focus and activation",
@@ -1133,6 +1138,5715 @@
       "m5_ui.c",
       "gpm2_ui_mode_activate",
       "test_wave104_mode_activate"
+    ]
+  },
+  "00407de0": {
+    "title": "UI border draw",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave105_border_draw_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_border_draw",
+      "test_wave105_border_draw"
+    ]
+  },
+  "004087b0": {
+    "title": "Driver-name lookup",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave106_driver_name_lookup_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_driver_name_lookup",
+      "test_wave106_driver_name_lookup"
+    ]
+  },
+  "004f5610": {
+    "title": "UI record-window show",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave107_record_show_window_bytes",
+    "source": [
+      "m5_ui.c",
+      "gpm2_ui_record_show_window",
+      "test_wave107_record_show_window"
+    ]
+  },
+  "005181a0": {
+    "title": "Command media-completion callback",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave108_command_media_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_command_media_callback",
+      "test_wave108_command_media_callback"
+    ]
+  },
+  "00517fd0": {
+    "title": "Weather-status panel draw",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave109_weather_status_draw_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_weather_status_draw",
+      "test_wave109_weather_status_draw"
+    ]
+  },
+  "00517340": {
+    "title": "Race command processor",
+    "area": "Race command processing",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave111_command_processor_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_command_processor",
+      "test_wave111_command_processor"
+    ]
+  },
+  "004b6450": {
+    "title": "Speech fragment driver-number",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave113_speech_fragment_d_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_d",
+      "test_wave113_speech_number_fragments"
+    ]
+  },
+  "004b64e0": {
+    "title": "Speech fragment and-number",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave113_speech_fragment_and_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_and",
+      "test_wave113_speech_number_fragments"
+    ]
+  },
+  "004b6570": {
+    "title": "Speech fragment team-number",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave113_speech_fragment_t_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_t",
+      "test_wave113_speech_number_fragments"
+    ]
+  },
+  "004b6600": {
+    "title": "Speech fragment plain-number",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave113_speech_fragment_plain_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_plain",
+      "test_wave113_speech_number_fragments"
+    ]
+  },
+  "004b6d40": {
+    "title": "ftwoc literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_ftwoc_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_ftwoc",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b6dd0": {
+    "title": "ftens literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_ftens_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_ftens",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b6e60": {
+    "title": "fcheq literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_fcheq_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_fcheq",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b6ef0": {
+    "title": "false literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_false_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_false",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b6f80": {
+    "title": "stall literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_stall_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_stall",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b7130": {
+    "title": "pass literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_pass_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_pass",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b7520": {
+    "title": "weat literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_weat_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_weat",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b75b0": {
+    "title": "form literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_form_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_form",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b7720": {
+    "title": "intro literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_intro_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_intro",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b7d20": {
+    "title": "ord literal speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave114_speech_fragment_ord_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_ord",
+      "test_wave114_literal_speech_fragments"
+    ]
+  },
+  "004b7db0": {
+    "title": "th adjusted speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave115_speech_fragment_th_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_th",
+      "test_wave115_adjusted_speech_fragments"
+    ]
+  },
+  "004b7e50": {
+    "title": "pos adjusted speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave115_speech_fragment_pos_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_pos",
+      "test_wave115_adjusted_speech_fragments"
+    ]
+  },
+  "004b8150": {
+    "title": "g decremented speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave115_speech_fragment_g_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_g",
+      "test_wave115_adjusted_speech_fragments"
+    ]
+  },
+  "004b7ef0": {
+    "title": "ceuro speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave116_speech_fragment_ceuro_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_ceuro",
+      "test_wave116_ceuro_speech_fragment"
+    ]
+  },
+  "004b6680": {
+    "title": "lap parted speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave117_speech_fragment_lap_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_lap",
+      "test_wave117_parted_speech_fragments"
+    ]
+  },
+  "004b67a0": {
+    "title": "fpits parted speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave117_speech_fragment_fpits_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_fpits",
+      "test_wave117_parted_speech_fragments"
+    ]
+  },
+  "004b81e0": {
+    "title": "Speech pause",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave118_speech_pause_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_pause",
+      "test_wave118_speech_pause"
+    ]
+  },
+  "004b68c0": {
+    "title": "pit selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_pit_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_pit",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b6c20": {
+    "title": "ftyre selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_ftyre_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_ftyre",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b7010": {
+    "title": "reti selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_reti_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_reti",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b71c0": {
+    "title": "early selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_early_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_early",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b72e0": {
+    "title": "midd selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_midd_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_midd",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b7400": {
+    "title": "endd selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_endd_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_endd",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b7890": {
+    "title": "send selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_send",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b7ae0": {
+    "title": "rend selector speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave119_speech_fragment_rend_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_rend",
+      "test_wave119_selector_speech_fragments"
+    ]
+  },
+  "004b7640": {
+    "title": "qual two-part speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave120_speech_fragment_qual_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_qual",
+      "test_wave120_two_part_speech_fragments"
+    ]
+  },
+  "004b77b0": {
+    "title": "seas two-part speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave120_speech_fragment_seas_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_seas",
+      "test_wave120_two_part_speech_fragments"
+    ]
+  },
+  "004b79b0": {
+    "title": "race speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave121_speech_fragment_race_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_race",
+      "test_wave121_race_speech_fragment"
+    ]
+  },
+  "004b8200": {
+    "title": "Speech status window text",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave122_speech_status_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_status_window_text",
+      "test_wave122_speech_status_window_text"
+    ]
+  },
+  "004b69e0": {
+    "title": "fover speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave123_speech_fragment_fover_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_fover",
+      "test_wave123_remaining_speech_fragments"
+    ]
+  },
+  "004b7c00": {
+    "title": "time speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave123_speech_fragment_time_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_time",
+      "test_wave123_remaining_speech_fragments"
+    ]
+  },
+  "004b6b00": {
+    "title": "fspin speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave123_speech_fragment_fspin_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_fspin",
+      "test_wave123_remaining_speech_fragments"
+    ]
+  },
+  "004b6b90": {
+    "title": "fblow speech fragment",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave123_speech_fragment_fblow_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_fragment_fblow",
+      "test_wave123_remaining_speech_fragments"
+    ]
+  },
+  "004b4010": {
+    "title": "race commentary dispatcher",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave124_commentary_dispatcher_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_commentary_dispatch",
+      "test_wave124_commentary_dispatch"
+    ]
+  },
+  "004b3f80": {
+    "title": "speech fragment path builder",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave126_speech_path_build_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_path_build",
+      "test_wave126_speech_path_build"
+    ]
+  },
+  "004b3280": {
+    "title": "speech wave fragment append",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave127_speech_wave_append_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_wave_append",
+      "test_wave127_speech_wave_append"
+    ]
+  },
+  "004b2f80": {
+    "title": "speech wave builder",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave128_speech_wave_build_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_speech_wave_build",
+      "test_wave128_speech_wave_build"
+    ]
+  },
+  "004b2e70": {
+    "title": "restart speech sound",
+    "area": "Race commentary",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave129_restart_speech_sound_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_restart_speech_sound",
+      "test_wave129_restart_speech_sound"
+    ]
+  },
+  "005080d0": {
+    "title": "network player-slot reset",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave131_network_player_slots_reset_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_player_slots_reset",
+      "test_wave131_network_player_slots_reset"
+    ]
+  },
+  "00509b10": {
+    "title": "network diagnostic boundary",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave132_network_callbacks_and_diagnostic_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_diagnostic_log",
+      "test_wave132_network_callbacks_and_diagnostic"
+    ]
+  },
+  "00506700": {
+    "title": "network callback-table installer",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave132_network_callbacks_and_diagnostic_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_callback_table_install",
+      "test_wave132_network_callbacks_and_diagnostic"
+    ]
+  },
+  "00506730": {
+    "title": "network first-callback slot writer",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave132_network_callbacks_and_diagnostic_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_callback_first_set",
+      "test_wave132_network_callbacks_and_diagnostic"
+    ]
+  },
+  "00506750": {
+    "title": "network callback slot writer",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave132_network_callbacks_and_diagnostic_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_callback_set",
+      "test_wave132_network_callbacks_and_diagnostic"
+    ]
+  },
+  "00506770": {
+    "title": "network third-callback slot writer",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave132_network_callbacks_and_diagnostic_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_callback_third_set",
+      "test_wave132_network_callbacks_and_diagnostic"
+    ]
+  },
+  "00538510": {
+    "title": "DirectPlay send retry",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave133_directplay_send_retry_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_directplay_send",
+      "test_wave133_directplay_send_retry"
+    ]
+  },
+  "00508460": {
+    "title": "network dialog end",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave134_network_dialog_end_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_dialog_end",
+      "test_wave134_network_dialog_end"
+    ]
+  },
+  "00504bb0": {
+    "title": "network slot global-memory release",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave135_network_slot_global_free_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_slot_global_free",
+      "test_wave135_network_slot_global_free"
+    ]
+  },
+  "00503930": {
+    "title": "network window positioning",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave136_network_window_position_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_window_position",
+      "test_wave136_network_window_position"
+    ]
+  },
+  "005072d0": {
+    "title": "network self-message path",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave137_network_self_message_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_self_message",
+      "test_wave137_network_self_message"
+    ]
+  },
+  "00506c40": {
+    "title": "network send",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave138_network_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_send",
+      "test_wave138_network_send"
+    ]
+  },
+  "00508130": {
+    "title": "network interface status read",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave140_network_interface_status_read_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_interface_status_read",
+      "test_wave140_network_interface_status_read"
+    ]
+  },
+  "00507f10": {
+    "title": "network status forward",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave141_network_status_forward_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_status_forward",
+      "test_wave141_network_status_forward"
+    ]
+  },
+  "00508030": {
+    "title": "network session reset",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave142_network_session_reset_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_reset",
+      "test_wave142_network_session_reset"
+    ]
+  },
+  "00507e90": {
+    "title": "network session close",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave143_network_session_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_close",
+      "test_wave143_network_session_close"
+    ]
+  },
+  "0050a6f0": {
+    "title": "network worker close",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave144_network_worker_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_worker_close",
+      "test_wave144_network_worker_close"
+    ]
+  },
+  "00509e50": {
+    "title": "cursor override",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave145_ui_cursor_override_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_cursor_override",
+      "test_wave145_ui_cursor_override"
+    ]
+  },
+  "0050a740": {
+    "title": "Windows version support probe",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave146_windows_version_supported_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_windows_version_supported",
+      "test_wave146_windows_version_supported"
+    ]
+  },
+  "0050a790": {
+    "title": "hidden network window creation",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave147_network_hidden_window_create_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_hidden_window_create",
+      "test_wave147_network_hidden_window_create"
+    ]
+  },
+  "0050a850": {
+    "title": "network table reset compiled out",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave148_network_table_reset_compiled_out_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_reset_compiled_out",
+      "test_wave148_compiled_out_network_table_helpers"
+    ]
+  },
+  "0050a8c0": {
+    "title": "network table add compiled out",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave148_network_table_add_compiled_out_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_add_compiled_out",
+      "test_wave148_compiled_out_network_table_helpers"
+    ]
+  },
+  "0050a960": {
+    "title": "network table check compiled out",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave148_network_table_check_compiled_out_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_check_compiled_out",
+      "test_wave148_compiled_out_network_table_helpers"
+    ]
+  },
+  "0050a9b0": {
+    "title": "network table test compiled out",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave148_network_table_test_compiled_out_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_test_compiled_out",
+      "test_wave148_compiled_out_network_table_helpers"
+    ]
+  },
+  "0050aac0": {
+    "title": "network table pop compiled out",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave148_network_table_pop_compiled_out_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_pop_compiled_out",
+      "test_wave148_compiled_out_network_table_helpers"
+    ]
+  },
+  "0050a830": {
+    "title": "network table counter clear",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave149_network_table_counter_clear_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_counter_clear",
+      "test_wave149_network_state_flag_helpers"
+    ]
+  },
+  "0050ab10": {
+    "title": "network state flag set",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave149_network_state_flag_set_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_state_flag_set",
+      "test_wave149_network_state_flag_helpers"
+    ]
+  },
+  "0050ab30": {
+    "title": "network state flag clear",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave149_network_state_flag_clear_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_state_flag_clear",
+      "test_wave149_network_state_flag_helpers"
+    ]
+  },
+  "0050ab50": {
+    "title": "network state flag is-clear",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave149_network_state_flag_is_clear_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_state_flag_is_clear",
+      "test_wave149_network_state_flag_helpers"
+    ]
+  },
+  "0050ab80": {
+    "title": "network state flag get",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave149_network_state_flag_get_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_state_flag_get",
+      "test_wave149_network_state_flag_helpers"
+    ]
+  },
+  "0050ac70": {
+    "title": "network message worker close",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave150_network_message_worker_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_message_worker_close",
+      "test_wave150_network_message_worker_close"
+    ]
+  },
+  "0050ad70": {
+    "title": "network system message fa",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave151_network_system_message_fa_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_system_message_fa",
+      "test_wave151_network_system_message_send"
+    ]
+  },
+  "0050ada0": {
+    "title": "network system message fb",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave151_network_system_message_fb_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_system_message_fb",
+      "test_wave151_network_system_message_send"
+    ]
+  },
+  "0050aba0": {
+    "title": "network message worker shutdown",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave152_network_message_worker_shutdown_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_message_worker_shutdown",
+      "test_wave152_network_message_worker_shutdown"
+    ]
+  },
+  "0050ac20": {
+    "title": "network message worker start",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave153_network_message_worker_start_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_message_worker_start",
+      "test_wave153_network_message_worker_start"
+    ]
+  },
+  "00507f70": {
+    "title": "network constant-one helper",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave154_network_constant_one_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_constant_one",
+      "test_wave154_network_constant_one"
+    ]
+  },
+  "00506680": {
+    "title": "network modal enable",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave155_network_modal_enable_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_modal_enable",
+      "test_wave155_network_modal_helpers"
+    ]
+  },
+  "005066a0": {
+    "title": "network modal disable",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave155_network_modal_disable_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_modal_disable",
+      "test_wave155_network_modal_helpers"
+    ]
+  },
+  "005066c0": {
+    "title": "network modal window close",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave155_network_modal_window_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_modal_window_close",
+      "test_wave155_network_modal_helpers"
+    ]
+  },
+  "00506790": {
+    "title": "network player add",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave156_network_player_add_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_player_add",
+      "test_wave156_network_player_table_ops"
+    ]
+  },
+  "00506800": {
+    "title": "network player remove",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave156_network_player_remove_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_player_remove",
+      "test_wave156_network_player_table_ops"
+    ]
+  },
+  "00506b60": {
+    "title": "network table send wrapper",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave218_network_table_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_send_wrapper",
+      "test_wave218_network_table_send"
+    ]
+  },
+  "00506b90": {
+    "title": "network table send",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave218_network_table_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_table_send",
+      "test_wave218_network_table_send"
+    ]
+  },
+  "00507c30": {
+    "title": "network session dialog active",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave158_network_session_dialog_active_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_dialog_active",
+      "test_wave158_network_session_probe_and_ui_close"
+    ]
+  },
+  "00507c60": {
+    "title": "network session ui close",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave158_network_session_ui_close_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_ui_close",
+      "test_wave158_network_session_probe_and_ui_close"
+    ]
+  },
+  "00507cc0": {
+    "title": "network session open gate",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave159_network_session_open_gate_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_open_gate",
+      "test_wave159_network_session_open_gate"
+    ]
+  },
+  "00507d60": {
+    "title": "network session creation",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave160_network_session_create_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_create",
+      "test_wave160_network_session_create"
+    ]
+  },
+  "00507f90": {
+    "title": "network wait cursor",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave219_network_wait_and_shutdown_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_wait_cursor",
+      "test_wave219_network_wait_and_shutdown"
+    ]
+  },
+  "00508210": {
+    "title": "network timer callback",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave163_network_timer_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timer_callback",
+      "test_wave163_network_timer_callback_chain"
+    ]
+  },
+  "00508270": {
+    "title": "network timer event callback",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave163_network_timer_event_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timer_event_callback",
+      "test_wave163_network_timer_callback_chain"
+    ]
+  },
+  "00508290": {
+    "title": "network timer close callback",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave163_network_timer_close_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timer_close_callback",
+      "test_wave163_network_timer_callback_chain"
+    ]
+  },
+  "005082b0": {
+    "title": "network dialog open",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave164_network_dialog_open_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_dialog_open",
+      "test_wave164_network_dialog_open"
+    ]
+  },
+  "005082f0": {
+    "title": "network dialog procedure",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave165_network_dialog_proc_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_dialog_proc",
+      "test_wave165_network_dialog_proc"
+    ]
+  },
+  "005088d0": {
+    "title": "network timeout tick",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave166_network_timeout_tick_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timeout_tick",
+      "test_wave166_network_timeout_tick"
+    ]
+  },
+  "00509b20": {
+    "title": "network reset",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave167_network_reset_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_reset",
+      "test_wave167_network_reset"
+    ]
+  },
+  "00509f70": {
+    "title": "network reset cleanup",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave168_network_reset_cleanup_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_reset_cleanup",
+      "test_wave168_network_reset_cleanup"
+    ]
+  },
+  "0050abc0": {
+    "title": "network message worker refresh",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave170_network_message_worker_refresh_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_message_worker_refresh",
+      "test_wave170_network_message_worker_refresh"
+    ]
+  },
+  "0050ad10": {
+    "title": "network message worker callback",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave171_network_message_worker_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_message_worker_callback",
+      "test_wave171_network_message_worker_callback"
+    ]
+  },
+  "005072c0": {
+    "title": "network compiled-out noop a",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave172_network_noop_a_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_compiled_out_noop_a",
+      "test_wave172_network_small_helpers"
+    ]
+  },
+  "00509940": {
+    "title": "network constant byte one",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave172_network_constant_byte_one_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_constant_byte_one",
+      "test_wave172_network_small_helpers"
+    ]
+  },
+  "00509960": {
+    "title": "network compiled-out noop b",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave172_network_noop_b_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_compiled_out_noop_b",
+      "test_wave172_network_small_helpers"
+    ]
+  },
+  "00509d40": {
+    "title": "network compiled-out noop c",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave172_network_noop_c_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_compiled_out_noop_c",
+      "test_wave172_network_small_helpers"
+    ]
+  },
+  "00509370": {
+    "title": "network queue byte append",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave172_network_queue_byte_append_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_queue_byte_append",
+      "test_wave172_network_small_helpers"
+    ]
+  },
+  "005094c0": {
+    "title": "network divide ten",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave216_network_join_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_divide10",
+      "test_wave216_network_join_helpers"
+    ]
+  },
+  "00507bf0": {
+    "title": "network busy gate zero",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave172_network_busy_gate_zero_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_busy_gate_zero",
+      "test_wave172_network_small_helpers"
+    ]
+  },
+  "0050a340": {
+    "title": "network triple-dword send",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave173_network_triple_dword_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_triple_dword_send",
+      "test_wave173_network_triple_dword_send"
+    ]
+  },
+  "0050a690": {
+    "title": "network session worker callback",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave174_network_session_worker_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_worker_callback",
+      "test_wave174_network_session_worker_callback"
+    ]
+  },
+  "00509ed0": {
+    "title": "network session connect start gate",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave175_network_session_connect_gate_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_connect_start_gate",
+      "test_wave175_network_session_connect_start"
+    ]
+  },
+  "00509f00": {
+    "title": "network session connect start",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave175_network_session_connect_start_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_connect_start",
+      "test_wave175_network_session_connect_start"
+    ]
+  },
+  "0050a530": {
+    "title": "network shutdown message",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave176_network_shutdown_message_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_shutdown_message",
+      "test_wave176_network_shutdown_message"
+    ]
+  },
+  "0050a3d0": {
+    "title": "network flood queue prune",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave177_network_flood_queue_prune_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_flood_queue_prune",
+      "test_wave177_network_flood_queue_prune"
+    ]
+  },
+  "0050a390": {
+    "title": "network flood queue refresh",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave178_network_flood_queue_refresh_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_flood_queue_refresh",
+      "test_wave178_network_flood_queue_refresh"
+    ]
+  },
+  "00509a90": {
+    "title": "network diagnostic message",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave179_network_diagnostic_message_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_diagnostic_message",
+      "test_wave179_network_diagnostic_message"
+    ]
+  },
+  "00509ad0": {
+    "title": "network diagnostic message mirror",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave179_network_diagnostic_message_mirror_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_diagnostic_message_mirror",
+      "test_wave179_network_diagnostic_message"
+    ]
+  },
+  "005093a0": {
+    "title": "network queue bytes append",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave180_network_queue_bytes_append_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_queue_bytes_append",
+      "test_wave180_network_queue_bytes_append"
+    ]
+  },
+  "005092d0": {
+    "title": "network baton result",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave181_network_baton_result_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_baton_result",
+      "test_wave181_network_baton_result"
+    ]
+  },
+  "005093e0": {
+    "title": "network timeout monitor",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave182_network_timeout_monitor_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timeout_monitor",
+      "test_wave182_network_timeout_monitor"
+    ]
+  },
+  "00508000": {
+    "title": "network shutdown if zero",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave219_network_wait_and_shutdown_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_shutdown_if_zero",
+      "test_wave219_network_wait_and_shutdown"
+    ]
+  },
+  "005080b0": {
+    "title": "network cleanup pair",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave183_network_cleanup_pair_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_cleanup_pair",
+      "test_wave183_network_shutdown_and_cleanup_helpers"
+    ]
+  },
+  "00508fc0": {
+    "title": "network data send wrapper",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave215_network_data_send_wrapper_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_data_send",
+      "test_wave215_network_data_send_wrapper"
+    ]
+  },
+  "00507600": {
+    "title": "network type range check",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave185_network_type_range_check_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_type_range_check",
+      "test_wave185_network_type_range_check"
+    ]
+  },
+  "00509c50": {
+    "title": "network join complete",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave216_network_join_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_join_complete",
+      "test_wave216_network_join_helpers"
+    ]
+  },
+  "00509d50": {
+    "title": "network packet forward",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave187_network_packet_forward_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_packet_forward",
+      "test_wave187_network_packet_forward"
+    ]
+  },
+  "00507950": {
+    "title": "network timeout text callback",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave188_network_timeout_text_callback_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timeout_text_callback",
+      "test_wave188_network_timeout_text_callback"
+    ]
+  },
+  "00508490": {
+    "title": "network inbound gate",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave189_network_inbound_gate_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_inbound_gate",
+      "test_wave189_network_inbound_gate"
+    ]
+  },
+  "0050a140": {
+    "title": "network dialog open once",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave190_network_dialog_open_once_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_dialog_open_once",
+      "test_wave190_network_dialog_open_once"
+    ]
+  },
+  "005081b0": {
+    "title": "network helper44c2b0 forward",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave191_network_helper44c2b0_forward_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_helper44c2b0_forward",
+      "test_wave191_network_helper_44c2b0_forward"
+    ]
+  },
+  "00509060": {
+    "title": "network queue command send",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave192_network_queue_command_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_queue_command_send",
+      "test_wave192_network_queue_command_send"
+    ]
+  },
+  "005079b0": {
+    "title": "network progress bar update",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave193_network_progress_bar_update_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_progress_bar_update",
+      "test_wave193_network_progress_bar_update"
+    ]
+  },
+  "00506540": {
+    "title": "network player status broadcast",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave194_network_player_status_broadcast_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_player_status_broadcast",
+      "test_wave194_network_player_status_broadcast"
+    ]
+  },
+  "00509970": {
+    "title": "network receive poll",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave195_network_receive_poll_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_receive_poll",
+      "test_wave195_network_receive_poll"
+    ]
+  },
+  "00509fa0": {
+    "title": "network file copy",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave196_network_file_copy_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_file_copy",
+      "test_wave196_network_file_copy"
+    ]
+  },
+  "0050a1d0": {
+    "title": "network text dialog procedure",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave197_network_text_dialog_proc_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_text_dialog_proc",
+      "test_wave197_network_text_dialog_proc"
+    ]
+  },
+  "00509780": {
+    "title": "network flood queue resend",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave198_network_flood_queue_resend_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_flood_queue_resend",
+      "test_wave198_network_flood_queue_resend"
+    ]
+  },
+  "005094f0": {
+    "title": "network flood queue store",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave199_network_flood_queue_store_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_flood_queue_store",
+      "test_wave199_network_flood_queue_store"
+    ]
+  },
+  "00508590": {
+    "title": "network link transmit retry",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave200_network_link_transmit_retry_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_link_transmit_retry",
+      "test_wave200_network_link_transmit_retry"
+    ]
+  },
+  "00507650": {
+    "title": "network wait dialog procedure",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave201_network_wait_dialog_proc_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_wait_dialog_proc",
+      "test_wave201_network_wait_dialog_proc"
+    ]
+  },
+  "0050add0": {
+    "title": "network game state reset",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave202_network_game_state_reset_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_game_state_reset",
+      "test_wave202_network_game_state_reset"
+    ]
+  },
+  "00412a40": {
+    "title": "ui helper40b0a0 forward a",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave203_small_state_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper40b0a0_forward_a",
+      "test_wave203_small_state_forwarders"
+    ]
+  },
+  "004707d0": {
+    "title": "ui helper40b0a0 forward b",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave203_small_state_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper40b0a0_forward_b",
+      "test_wave203_small_state_forwarders"
+    ]
+  },
+  "00402aa0": {
+    "title": "state flag 715084 clear",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave203_small_state_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_state_flag_715084_clear",
+      "test_wave203_small_state_forwarders"
+    ]
+  },
+  "00407550": {
+    "title": "noop 407550",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave204_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_407550",
+      "test_wave204_compiled_out_noop_helpers"
+    ]
+  },
+  "00409c40": {
+    "title": "noop 409c40",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave204_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_409c40",
+      "test_wave204_compiled_out_noop_helpers"
+    ]
+  },
+  "00410f40": {
+    "title": "noop 410f40",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave204_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_410f40",
+      "test_wave204_compiled_out_noop_helpers"
+    ]
+  },
+  "004127a0": {
+    "title": "noop 4127a0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave204_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4127a0",
+      "test_wave204_compiled_out_noop_helpers"
+    ]
+  },
+  "004148b0": {
+    "title": "noop 4148b0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave204_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4148b0",
+      "test_wave204_compiled_out_noop_helpers"
+    ]
+  },
+  "00430ce0": {
+    "title": "noop 430ce0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave204_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_430ce0",
+      "test_wave204_compiled_out_noop_helpers"
+    ]
+  },
+  "00431870": {
+    "title": "noop 431870",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_431870",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "0043bc70": {
+    "title": "noop 43bc70",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_43bc70",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004a1430": {
+    "title": "noop 4a1430",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4a1430",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004a1440": {
+    "title": "noop 4a1440",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4a1440",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004a1840": {
+    "title": "noop 4a1840",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4a1840",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004b3600": {
+    "title": "noop 4b3600",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4b3600",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004b3610": {
+    "title": "noop 4b3610",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4b3610",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004b3640": {
+    "title": "noop 4b3640",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4b3640",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004b3650": {
+    "title": "noop 4b3650",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4b3650",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004b3660": {
+    "title": "noop 4b3660",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4b3660",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004b3ba0": {
+    "title": "noop 4b3ba0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4b3ba0",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004ccce0": {
+    "title": "noop 4ccce0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4ccce0",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004ee6c0": {
+    "title": "noop 4ee6c0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4ee6c0",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004f8620": {
+    "title": "noop 4f8620",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4f8620",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "004fbcb0": {
+    "title": "noop 4fbcb0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave205_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_4fbcb0",
+      "test_wave205_compiled_out_noop_helpers"
+    ]
+  },
+  "00536cd0": {
+    "title": "noop 536cd0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave206_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_536cd0",
+      "test_wave206_compiled_out_noop_helpers"
+    ]
+  },
+  "00537950": {
+    "title": "noop 537950",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave206_compiled_out_noop_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_noop_537950",
+      "test_wave206_compiled_out_noop_helpers"
+    ]
+  },
+  "004757b0": {
+    "title": "forward 4757b0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave207_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_4757b0",
+      "test_wave207_small_forwarders"
+    ]
+  },
+  "004d71a0": {
+    "title": "forward 4d71a0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave207_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_4d71a0",
+      "test_wave207_small_forwarders"
+    ]
+  },
+  "004e8400": {
+    "title": "forward 4e8400",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave207_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_4e8400",
+      "test_wave207_small_forwarders"
+    ]
+  },
+  "004eea60": {
+    "title": "forward 4eea60",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave207_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_4eea60",
+      "test_wave207_small_forwarders"
+    ]
+  },
+  "004ef280": {
+    "title": "forward 4ef280",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave208_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_4ef280",
+      "test_wave208_small_forwarders"
+    ]
+  },
+  "004ef350": {
+    "title": "forward 4ef350",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave208_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_4ef350",
+      "test_wave208_small_forwarders"
+    ]
+  },
+  "0050c5f0": {
+    "title": "forward 50c5f0",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave208_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_50c5f0",
+      "test_wave208_small_forwarders"
+    ]
+  },
+  "00514a40": {
+    "title": "forward 514a40",
+    "area": "State helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave208_small_forwarders_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward_514a40",
+      "test_wave208_small_forwarders"
+    ]
+  },
+  "004030f0": {
+    "title": "ui itoa decimal",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave209_ui_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_itoa_decimal",
+      "test_wave209_ui_small_wrappers"
+    ]
+  },
+  "004076a0": {
+    "title": "ui main window show3",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave209_ui_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_main_window_show3",
+      "test_wave209_ui_small_wrappers"
+    ]
+  },
+  "004076c0": {
+    "title": "ui helper407700 one",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave209_ui_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper407700_one",
+      "test_wave209_ui_small_wrappers"
+    ]
+  },
+  "004076e0": {
+    "title": "ui helper407700 zero",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave209_ui_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper407700_zero",
+      "test_wave209_ui_small_wrappers"
+    ]
+  },
+  "00407790": {
+    "title": "ui helper4077d0 zero",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave209_ui_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper4077d0_zero",
+      "test_wave209_ui_small_wrappers"
+    ]
+  },
+  "004077b0": {
+    "title": "ui helper4077d0 one",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave209_ui_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper4077d0_one",
+      "test_wave209_ui_small_wrappers"
+    ]
+  },
+  "0040fac0": {
+    "title": "ui helper40fae0 table",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave210_lookup_and_helper_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper40fae0_table",
+      "test_wave210_lookup_and_helper_wrappers"
+    ]
+  },
+  "00411240": {
+    "title": "lookup word 71615a",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave210_lookup_and_helper_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_lookup_word_71615a",
+      "test_wave210_lookup_and_helper_wrappers"
+    ]
+  },
+  "00411290": {
+    "title": "lookup word 7161fa",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave210_lookup_and_helper_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_lookup_word_7161fa",
+      "test_wave210_lookup_and_helper_wrappers"
+    ]
+  },
+  "0042a200": {
+    "title": "helper42a090 counter increment",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave210_lookup_and_helper_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper42a090_counter_increment",
+      "test_wave210_lookup_and_helper_wrappers"
+    ]
+  },
+  "0043cc80": {
+    "title": "helper443f50 one",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave210_lookup_and_helper_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper443f50_one",
+      "test_wave210_lookup_and_helper_wrappers"
+    ]
+  },
+  "00443f30": {
+    "title": "helper443f50 zero",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave210_lookup_and_helper_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper443f50_zero",
+      "test_wave210_lookup_and_helper_wrappers"
+    ]
+  },
+  "004488d0": {
+    "title": "ui main window show6",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_main_window_show6",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "0044b5d0": {
+    "title": "local constant5",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_local_constant5",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "0044d650": {
+    "title": "large stack noop",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_large_stack_noop",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "00450890": {
+    "title": "helper4508f0 type21 enable",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper4508f0_type21_enable",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "004508b0": {
+    "title": "helper4508f0 type21 disable",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper4508f0_type21_disable",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "004508d0": {
+    "title": "helper4508f0 zero or flag",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper4508f0_zero_or_flag",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "00453480": {
+    "title": "helper406e20 zero",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave211_more_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper406e20_zero",
+      "test_wave211_more_small_wrappers"
+    ]
+  },
+  "00453950": {
+    "title": "word645d02 clear helper40b0a0",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_word645d02_clear_helper40b0a0",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "00462e60": {
+    "title": "byte6909da set helper462e80",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_byte6909da_set_helper462e80",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "00475710": {
+    "title": "helper40b0a0 forward 475710",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40b0a0_forward_475710",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "00477e50": {
+    "title": "cleanup475730 476b50",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_cleanup475730_476b50",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "00481250": {
+    "title": "helper481270 one",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper481270_one",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "004875a0": {
+    "title": "helper4875c0 if flag",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper4875c0_if_flag",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "004a3d60": {
+    "title": "state69c994 one helper4a3e80",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_state69c994_one_helper4a3e80",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "004a3e10": {
+    "title": "network close helper4a3e30",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave212_stateful_small_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_close_helper4a3e30",
+      "test_wave212_stateful_small_wrappers"
+    ]
+  },
+  "004ac130": {
+    "title": "chdir game data",
+    "area": "Media helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave213_media_and_compare_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_chdir_game_data",
+      "test_wave213_media_and_compare_wrappers"
+    ]
+  },
+  "004b2dc0": {
+    "title": "sound play flags3",
+    "area": "Media helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave213_media_and_compare_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_sound_play_flags3",
+      "test_wave213_media_and_compare_wrappers"
+    ]
+  },
+  "004b3620": {
+    "title": "sound stop flags3",
+    "area": "Media helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave213_media_and_compare_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_sound_stop_flags3",
+      "test_wave213_media_and_compare_wrappers"
+    ]
+  },
+  "004b3670": {
+    "title": "waveout close",
+    "area": "Media helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave213_media_and_compare_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_waveout_close",
+      "test_wave213_media_and_compare_wrappers"
+    ]
+  },
+  "004c9de0": {
+    "title": "dword4 difference",
+    "area": "Media helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave213_media_and_compare_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dword4_difference",
+      "test_wave213_media_and_compare_wrappers"
+    ]
+  },
+  "004d7160": {
+    "title": "helper40b0a0 forward 4d7160",
+    "area": "Media helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave213_media_and_compare_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40b0a0_forward_4d7160",
+      "test_wave213_media_and_compare_wrappers"
+    ]
+  },
+  "00508950": {
+    "title": "network packet receive",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave214_network_packet_receive_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_packet_receive",
+      "test_wave214_network_packet_receive"
+    ]
+  },
+  "005068a0": {
+    "title": "network file send",
+    "area": "Network serial",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave217_network_file_send_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_file_send",
+      "test_wave217_network_file_send"
+    ]
+  },
+  "005040a0": {
+    "title": "network host start",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_host_start",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "005040e0": {
+    "title": "network host tick",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_host_tick",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504130": {
+    "title": "network host command",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_host_command",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504870": {
+    "title": "network own player local",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_own_player_local",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504890": {
+    "title": "network status send",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_status_send",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504c20": {
+    "title": "network slot scan",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_slot_scan",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504c80": {
+    "title": "network slot scan wrapper",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_slot_scan_wrapper",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504ca0": {
+    "title": "network session leave",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_leave",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504cf0": {
+    "title": "network session shutdown",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_shutdown",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504d70": {
+    "title": "network session close full",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_session_close_full",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00505000": {
+    "title": "network worker close call",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_worker_close_call",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "005051e0": {
+    "title": "network dword57b2d2 nonzero",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave220_network_session_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_dword57b2d2_nonzero",
+      "test_wave220_network_session_small_helpers"
+    ]
+  },
+  "00504420": {
+    "title": "network position locals",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave221_network_window_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_position_locals",
+      "test_wave221_network_window_helpers"
+    ]
+  },
+  "00505030": {
+    "title": "network status window open",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave221_network_window_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_status_window_open",
+      "test_wave221_network_window_helpers"
+    ]
+  },
+  "005050f0": {
+    "title": "network main window create",
+    "area": "Network session",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave221_network_window_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_main_window_create",
+      "test_wave221_network_window_helpers"
+    ]
+  },
+  "00505a40": {
+    "title": "network dialog misc proc",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_dialog_misc_proc",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050b040": {
+    "title": "network mode byte update",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_byte_update",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050b0c0": {
+    "title": "network mode12 enter",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode12_enter",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050bca0": {
+    "title": "network mode two calls",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_two_calls",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050be40": {
+    "title": "network mode state calculate",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_state_calculate",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050beb0": {
+    "title": "network mode counter step",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_counter_step",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050bf00": {
+    "title": "network mode register callback",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave222_network_mode_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_register_callback",
+      "test_wave222_network_mode_small_helpers"
+    ]
+  },
+  "0050bb50": {
+    "title": "network mode rotation scan",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave223_network_mode_rotation_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_rotation_scan",
+      "test_wave223_network_mode_rotation"
+    ]
+  },
+  "0050bbd0": {
+    "title": "network mode candidate scan",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave223_network_mode_rotation_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_candidate_scan",
+      "test_wave223_network_mode_rotation"
+    ]
+  },
+  "0050bab0": {
+    "title": "network mode periodic tick",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave224_network_mode_orchestrators_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_periodic_tick",
+      "test_wave224_network_mode_orchestrators"
+    ]
+  },
+  "0050bd90": {
+    "title": "network mode recalculate all",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave224_network_mode_orchestrators_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_recalculate_all",
+      "test_wave224_network_mode_orchestrators"
+    ]
+  },
+  "0050bf20": {
+    "title": "network mode screen enter",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave224_network_mode_orchestrators_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_screen_enter",
+      "test_wave224_network_mode_orchestrators"
+    ]
+  },
+  "0050b920": {
+    "title": "network mode animation tick",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave225_network_mode_animation_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_animation_tick",
+      "test_wave225_network_mode_animation_and_random_update"
+    ]
+  },
+  "0050bfa0": {
+    "title": "network mode random development tick",
+    "area": "Network modes",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave225_network_mode_animation_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_mode_random_development_tick",
+      "test_wave225_network_mode_animation_and_random_update"
+    ]
+  },
+  "0050cbb0": {
+    "title": "race random table write",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_random_table_write",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "005115b0": {
+    "title": "race command filter forward",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_command_filter_forward",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "00511610": {
+    "title": "race dword compare",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_dword_compare",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "005120e0": {
+    "title": "race cleanup chain extra",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_cleanup_chain_extra",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "00512230": {
+    "title": "race cleanup chain a",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_cleanup_chain_a",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "00512500": {
+    "title": "race cleanup chain b",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_cleanup_chain_b",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "00513120": {
+    "title": "race odd lane call",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_odd_lane_call",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "00513170": {
+    "title": "race record64 find",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_record64_find",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "005135d0": {
+    "title": "race forward then helper",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_forward_then_helper",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "00514450": {
+    "title": "race timeout state check",
+    "area": "Race helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave226_race_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_timeout_state_check",
+      "test_wave226_race_small_helpers"
+    ]
+  },
+  "005121a0": {
+    "title": "race grid rows draw",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave227_race_screen_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_grid_rows_draw",
+      "test_wave227_race_screen_helpers"
+    ]
+  },
+  "00512650": {
+    "title": "race special status draw",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave227_race_screen_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_special_status_draw",
+      "test_wave227_race_screen_helpers"
+    ]
+  },
+  "00512f50": {
+    "title": "race string records shift",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave227_race_screen_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_string_records_shift",
+      "test_wave227_race_screen_helpers"
+    ]
+  },
+  "005130a0": {
+    "title": "race indexed status update",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave227_race_screen_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_indexed_status_update",
+      "test_wave227_race_screen_helpers"
+    ]
+  },
+  "005117d0": {
+    "title": "race slot values assign",
+    "area": "Race controls",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave228_race_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_slot_values_assign",
+      "test_wave228_race_control_helpers"
+    ]
+  },
+  "00513600": {
+    "title": "race control state set",
+    "area": "Race controls",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave228_race_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_state_set",
+      "test_wave228_race_control_helpers"
+    ]
+  },
+  "005144a0": {
+    "title": "race numeric status draw",
+    "area": "Race controls",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave228_race_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_numeric_status_draw",
+      "test_wave228_race_control_helpers"
+    ]
+  },
+  "00514f50": {
+    "title": "race control identifier lookup",
+    "area": "Race controls",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave228_race_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_id_lookup",
+      "test_wave228_race_control_helpers"
+    ]
+  },
+  "00512110": {
+    "title": "race screen open A",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave229_race_screen_orchestration_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_screen_open_a",
+      "test_wave229_race_screen_orchestration"
+    ]
+  },
+  "00512260": {
+    "title": "race screen open B",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave229_race_screen_orchestration_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_screen_open_b",
+      "test_wave229_race_screen_orchestration"
+    ]
+  },
+  "00512ff0": {
+    "title": "race object status draw",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave229_race_screen_orchestration_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_object_status_draw",
+      "test_wave229_race_screen_orchestration"
+    ]
+  },
+  "005131c0": {
+    "title": "race control transition",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave229_race_screen_orchestration_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_transition",
+      "test_wave229_race_screen_orchestration"
+    ]
+  },
+  "00513270": {
+    "title": "race control dispatch",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave229_race_screen_orchestration_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_dispatch",
+      "test_wave229_race_screen_orchestration"
+    ]
+  },
+  "00511a30": {
+    "title": "race tables reset",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave230_race_table_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_tables_reset",
+      "test_wave230_race_table_helpers"
+    ]
+  },
+  "00511c50": {
+    "title": "race table value increment",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave230_race_table_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_table_value_previous",
+      "test_wave230_race_table_helpers"
+    ]
+  },
+  "00511d40": {
+    "title": "race table value decrement",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave230_race_table_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_table_value_next",
+      "test_wave230_race_table_helpers"
+    ]
+  },
+  "00511e20": {
+    "title": "race screen open C",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave230_race_table_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_screen_open_c",
+      "test_wave230_race_table_helpers"
+    ]
+  },
+  "005185a0": {
+    "title": "race auxiliary reset",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_auxiliary_reset",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "00518af0": {
+    "title": "race shutdown chain",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_shutdown_chain",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "00518b30": {
+    "title": "race data tables load",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_data_tables_load",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "00518c50": {
+    "title": "race data block load",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_data_block_load",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "00519640": {
+    "title": "race user interface element create",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_ui_element_create",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "00519760": {
+    "title": "race tick gate",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_tick_gate",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "0051bbc0": {
+    "title": "race helper40bd30 0x55",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_helper40bd30_55",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "0051bd00": {
+    "title": "race low control slot scan",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_low_control_slot_scan",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "0051dfa0": {
+    "title": "race state initialize",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_state_initialize51df",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "0051f7a0": {
+    "title": "race control bytes reset",
+    "area": "Race state",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave231_race_small_state_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_control_bytes_reset",
+      "test_wave231_race_small_state_helpers"
+    ]
+  },
+  "00520420": {
+    "title": "race mode cleanup gate",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_mode_cleanup_gate",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00520450": {
+    "title": "race text position after space",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_text_position_after_space",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00520e30": {
+    "title": "race dword66e50c clear",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_dword66e50c_clear",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00521710": {
+    "title": "race mode helper gate",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_mode_helper_gate",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00522c70": {
+    "title": "race record word30c reset",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_record_word30c_reset",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00523130": {
+    "title": "race window show one",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_window_show_one",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00524a80": {
+    "title": "race zero helper524cf0",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_zero_helper524cf0",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00524f90": {
+    "title": "race one helper524f00",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_one_helper524f00",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "005250c0": {
+    "title": "race wrapped helper5250f0",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_wrapped_helper5250f0",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00525ac0": {
+    "title": "race state ten enter",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_state10_enter",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00527040": {
+    "title": "race session close gate",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_session_close_gate",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "005270a0": {
+    "title": "race session open gate",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave232_race_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_session_open_gate",
+      "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00528030": {
+    "title": "race dword66d3a8 clear",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_dword66d3a8_clear",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "0052c4f0": {
+    "title": "race doubled byte plus51",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_doubled_byte_plus51",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00530520": {
+    "title": "race mode tick forward",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_mode_tick_forward",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00530560": {
+    "title": "race signed div300 plus150",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_signed_div300_plus150",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00530970": {
+    "title": "race network setup chain",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_network_setup_chain",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00531840": {
+    "title": "race record type30 send",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_record_type30_send",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00531b00": {
+    "title": "race draw and forward",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_draw_and_forward",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00531b40": {
+    "title": "race forward six zero",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_forward6_zero",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "005328d0": {
+    "title": "race timer start",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_timer_start",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00532910": {
+    "title": "race timer stop",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_timer_stop",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00532930": {
+    "title": "race timer callback",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_timer_callback",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00533b50": {
+    "title": "race network type29 send",
+    "area": "Race utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave233_race_forwarding_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_race_network_type29_send",
+      "test_wave233_race_forwarding_helpers"
+    ]
+  },
+  "00533ba0": {
+    "title": "network type29 argument send",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_type29_arg_send",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00533c40": {
+    "title": "network type29 nine send",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_type29_nine_send",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00533fb0": {
+    "title": "media stream close",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_stream_close",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00533ff0": {
+    "title": "media stream callback install",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_stream_callback_install",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00534c60": {
+    "title": "media allocate cell",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_allocate_cell",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00534e40": {
+    "title": "media free cell",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_free_cell",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00535380": {
+    "title": "media stream write gate",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_stream_write_gate",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "005353e0": {
+    "title": "media stream event callback",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_stream_event_callback",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "00535420": {
+    "title": "media timer cleanup",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave234_media_utility_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_media_timer_cleanup",
+      "test_wave234_media_utility_helpers"
+    ]
+  },
+  "005354c0": {
+    "title": "stream write forward",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave235_stream_scan_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_stream_write_forward",
+      "test_wave235_stream_scan_helpers"
+    ]
+  },
+  "00535bb0": {
+    "title": "stream free slot scan",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave235_stream_scan_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_stream_free_slot_scan",
+      "test_wave235_stream_scan_helpers"
+    ]
+  },
+  "00535ee0": {
+    "title": "stream value slot scan",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave235_stream_scan_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_stream_value_slot_scan",
+      "test_wave235_stream_scan_helpers"
+    ]
+  },
+  "00535f40": {
+    "title": "stream name slot scan",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave235_stream_scan_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_stream_name_slot_scan",
+      "test_wave235_stream_scan_helpers"
+    ]
+  },
+  "00537770": {
+    "title": "stream value slot forward",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave235_stream_scan_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_stream_value_slot_forward",
+      "test_wave235_stream_scan_helpers"
+    ]
+  },
+  "00537870": {
+    "title": "stream flag callback",
+    "area": "Media utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave235_stream_scan_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_stream_flag_callback",
+      "test_wave235_stream_scan_helpers"
+    ]
+  },
+  "00537f10": {
+    "title": "directplay method10",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_method10",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "005380d0": {
+    "title": "directplay method24",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_method24",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538120": {
+    "title": "directplay method30",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_method30",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538210": {
+    "title": "directplay method50",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_method50",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538320": {
+    "title": "directplay capabilities field8",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_caps_field8",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538360": {
+    "title": "directplay available",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_available",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538440": {
+    "title": "directplay method64",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_method64",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "005385d0": {
+    "title": "directplay method74",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_method74",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538940": {
+    "title": "directplay close and probe",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_close_and_probe",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "00538980": {
+    "title": "directplay timer reset",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave236_directplay_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_timer_reset",
+      "test_wave236_directplay_wrappers"
+    ]
+  },
+  "005389e0": {
+    "title": "network idle loop",
+    "area": "Network utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave237_network_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_idle_loop",
+      "test_wave237_network_small_helpers"
+    ]
+  },
+  "00538a00": {
+    "title": "network timer object close",
+    "area": "Network utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave237_network_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_timer_object_close",
+      "test_wave237_network_small_helpers"
+    ]
+  },
+  "00538a50": {
+    "title": "network callback install",
+    "area": "Network utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave237_network_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_callback_install",
+      "test_wave237_network_small_helpers"
+    ]
+  },
+  "00539830": {
+    "title": "network player count read",
+    "area": "Network utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave237_network_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_network_player_count_read",
+      "test_wave237_network_small_helpers"
+    ]
+  },
+  "00539888": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053988e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539894": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "005398e8": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a14": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a1a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a20": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a26": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a2c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a32": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a38": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a3e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a44": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a4a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a50": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a5c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a62": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a80": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a86": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a8c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a92": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539a98": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b3a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b40": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b46": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b4c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b52": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b58": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b5e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b64": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b6a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b70": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b76": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b7c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b82": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b88": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b8e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b94": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539b9a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539ba0": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539ba6": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bac": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bb2": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bb8": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bbe": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bc4": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bca": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bd0": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bd6": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bdc": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539be2": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539be8": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bee": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bf4": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539bfa": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave238_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c00": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c06": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c0c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c12": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c18": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c1e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c24": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c2a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c30": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c36": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c3c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c42": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c48": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c4e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c54": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c5a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c60": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c66": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c6c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c72": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c78": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c7e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539c90": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cc6": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539ccc": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cd2": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cd8": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cde": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539ce4": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cea": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cf0": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cf6": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539cfc": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539d02": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539e6e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539e74": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539e92": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539f70": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053a048": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053a04e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053daf0": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053daf6": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053dafc": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db02": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db08": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db0e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db14": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db1a": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db20": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db26": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db2c": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db32": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db38": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db3e": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "0053db44": {
+    "title": "import jump thunk",
+    "area": "Runtime imports",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave239_import_thunks_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_import_thunk_target",
+      "test_wave238_import_thunks"
+    ]
+  },
+  "00539e9e": {
+    "title": "runtime heap constants",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_heap_constants",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "00539eb1": {
+    "title": "runtime naked ret",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_naked_ret",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053a4e0": {
+    "title": "runtime ecx store",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_ecx_store",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053a690": {
+    "title": "runtime jump53daf0",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_jump53daf0",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053b700": {
+    "title": "runtime method68 mask",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_method68_mask",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053d280": {
+    "title": "runtime alloc forward",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_alloc_forward",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053d290": {
+    "title": "runtime free forward",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_free_forward",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053d320": {
+    "title": "runtime alloc forward duplicate",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_alloc_forward",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053d330": {
+    "title": "runtime free forward duplicate",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_free_forward",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053d600": {
+    "title": "runtime method50 normalize",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave240_runtime_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_method50_normalize",
+      "test_wave240_runtime_small_helpers"
+    ]
+  },
+  "0053dac0": {
+    "title": "runtime CRC step",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave241_runtime_crc_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_crc32c_step",
+      "test_wave241_runtime_crc"
+    ]
+  },
+  "0053da50": {
+    "title": "runtime forwarder",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave242_runtime_forward_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_runtime_forward53da50",
+      "test_wave242_runtime_forward"
+    ]
+  },
+  "0040f750": {
+    "title": "empty shared epilogue entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave243_empty_jump_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_jump40f750",
+      "test_wave243_empty_jump"
+    ]
+  },
+  "00428040": {
+    "title": "empty shared epilogue entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave244_empty_jump_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_jump428040",
+      "test_wave244_empty_jump"
+    ]
+  },
+  "00448530": {
+    "title": "empty helper entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave245_empty_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_helper_wave245",
+      "test_wave245_empty_helpers"
+    ]
+  },
+  "0049d630": {
+    "title": "empty helper entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave245_empty_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_helper_wave245",
+      "test_wave245_empty_helpers"
+    ]
+  },
+  "004d5ef0": {
+    "title": "empty helper entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave245_empty_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_helper_wave245",
+      "test_wave245_empty_helpers"
+    ]
+  },
+  "004d6340": {
+    "title": "empty shared continuation entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave246_empty_jump_entries_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_helper_wave245",
+      "test_wave246_empty_jump_entries"
+    ]
+  },
+  "00537b30": {
+    "title": "empty shared continuation entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave246_empty_jump_entries_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_helper_wave245",
+      "test_wave246_empty_jump_entries"
+    ]
+  },
+  "00537b70": {
+    "title": "empty shared continuation entry",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave246_empty_jump_entries_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_empty_helper_wave245",
+      "test_wave246_empty_jump_entries"
+    ]
+  },
+  "00447e90": {
+    "title": "zero return447e90",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave247_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_zero_return447e90",
+      "test_wave247_tiny_wrappers"
+    ]
+  },
+  "004d71b0": {
+    "title": "helper40bd30 0x1e",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave247_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40bd30_arg",
+      "test_wave247_tiny_wrappers"
+    ]
+  },
+  "004e0f80": {
+    "title": "zero helper406e20",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave247_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_zero_helper406e20",
+      "test_wave247_tiny_wrappers"
+    ]
+  },
+  "004e5ae0": {
+    "title": "word5b7960 read",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave247_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_word5b7960_read",
+      "test_wave247_tiny_wrappers"
+    ]
+  },
+  "004eafb0": {
+    "title": "helper40bd30 0x50",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave247_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40bd30_arg",
+      "test_wave247_tiny_wrappers"
+    ]
+  },
+  "004ec3d0": {
+    "title": "helper40bd30 0x47",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave248_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40bd30_arg",
+      "test_wave248_tiny_wrappers"
+    ]
+  },
+  "004ec9f0": {
+    "title": "helper40bd30 0x4e",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave248_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40bd30_arg",
+      "test_wave248_tiny_wrappers"
+    ]
+  },
+  "004ed030": {
+    "title": "helper40bd30 0x4f",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave248_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_helper40bd30_arg",
+      "test_wave248_tiny_wrappers"
+    ]
+  },
+  "004ed4c0": {
+    "title": "kill timer 0x1f",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave248_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_kill_timer1f",
+      "test_wave248_tiny_wrappers"
+    ]
+  },
+  "004ef0b0": {
+    "title": "call4eec70 entry",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave248_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_call4eec70_entry",
+      "test_wave248_tiny_wrappers"
+    ]
+  },
+  "004ef290": {
+    "title": "two call chain",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave248_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_call_chain4ef290",
+      "test_wave248_tiny_wrappers"
+    ]
+  },
+  "004f4b10": {
+    "title": "forward4f51e0",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave249_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_forward4f51e0",
+      "test_wave249_tiny_wrappers"
+    ]
+  },
+  "004f8c90": {
+    "title": "flag717608 set A",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave249_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_flag717608_set",
+      "test_wave249_tiny_wrappers"
+    ]
+  },
+  "004f8cb0": {
+    "title": "flag717608 set B",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave249_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_flag717608_set",
+      "test_wave249_tiny_wrappers"
+    ]
+  },
+  "00537ac0": {
+    "title": "zero537ac0",
+    "area": "Utilities",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave249_tiny_wrappers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_zero537ac0",
+      "test_wave249_tiny_wrappers"
+    ]
+  },
+  "00401350": {
+    "title": "data directory change commit",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_data_dir_commit",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "004015f0": {
+    "title": "constant one helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_constant_one4015f0",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "00402cb0": {
+    "title": "formatted message box",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_message_box_format",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "004032e0": {
+    "title": "joined path load forwarder",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_path_load_join",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "004037b0": {
+    "title": "signed number render wrapper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_render_signed_number",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "004037f0": {
+    "title": "unsigned number render wrapper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_render_unsigned_number",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "00403950": {
+    "title": "vertical one-character text render",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_render_vertical_text",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "004057e0": {
+    "title": "47b80-byte fill",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_fill_47b80",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "00405af0": {
+    "title": "mode eleven scoped helper call",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_mode11_scoped_call",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "004066b0": {
+    "title": "five argument forward and table store",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave250_ui_small_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_forward_and_store",
+      "test_wave250_ui_small_helpers"
+    ]
+  },
+  "00406da0": {
+    "title": "copy slot and update",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_copy_slot_and_update",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "00406de0": {
+    "title": "offset text render wrapper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_render_offset_text",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "004072a0": {
+    "title": "pending update finish",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_update_finish",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "004073e0": {
+    "title": "forward and type nine store",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_forward_type9",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "00407420": {
+    "title": "forward and type ten store",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_forward_type10",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "00407470": {
+    "title": "global frame draw wrapper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_draw_frame407470",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "00407560": {
+    "title": "keyboard value comparison",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_key_match",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "004075d0": {
+    "title": "counter modulo fifty",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_counter50_tick",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "00407700": {
+    "title": "window message and value store",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_message_and_store",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "00407730": {
+    "title": "timer close and mode dispatch",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave251_ui_control_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_close_mode",
+      "test_wave251_ui_control_helpers"
+    ]
+  },
+  "004077d0": {
+    "title": "timer value install",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_install",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00407810": {
+    "title": "fixed timer install",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_install_fixed",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00407840": {
+    "title": "timer update message",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_update",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "004078a0": {
+    "title": "timer stop status 128",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_stop80",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "004078d0": {
+    "title": "timer refresh selection",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_refresh",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00407920": {
+    "title": "timer lane zero close",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_close0",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00407980": {
+    "title": "timer lane one close",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_timer_close1",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00407c70": {
+    "title": "table helper call",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_table_helper407c70",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "004081c0": {
+    "title": "fourteen handle close scan",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_close_handles14",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00408280": {
+    "title": "fixed region forwarder",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave252_ui_timer_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_region_forward408280",
+      "test_wave252_ui_timer_helpers"
+    ]
+  },
+  "00408b00": {
+    "title": "three-global store and mode helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_store3_and_mode_helper",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040a750": {
+    "title": "system parameter query",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_system_parameters40a750",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040ada0": {
+    "title": "region forward and rectangle store",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_region_store40ada0",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040adf0": {
+    "title": "stored rectangle redraw",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_region_redraw40adf0",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040b2f0": {
+    "title": "constant one helper forward",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_helper1_40b2f0",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040bd00": {
+    "title": "pending helper and clear",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_pending_clear40bd00",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040d630": {
+    "title": "display refresh selection",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_display_refresh40d630",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040d760": {
+    "title": "current table text helper",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_current_text40d760",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040d7b0": {
+    "title": "record reset scan",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_reset_records40d7b0",
+      "test_wave253_ui_misc_helpers"
+    ]
+  },
+  "0040ee70": {
+    "title": "mode eleven loop reset",
+    "area": "User interface",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave253_ui_misc_helpers_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ui_mode11_loop40ee70",
+      "test_wave253_ui_misc_helpers"
     ]
   }
 }

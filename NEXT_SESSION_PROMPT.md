@@ -34,6 +34,8 @@ Also check `git status --short --branch` before editing. If the session starts i
 
 ## Current verified state
 
+Current recovery-atlas count: **625 of 2,460 exported inventory entries** (about 25.4%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The tree is uncommitted by design and the most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
+
 The car-component arc is documented through:
 
 - component names, selection screens, packed part records, procedural costs, performance values, development-row maintenance, development progress and the fixed 100-point development allocation budget;
@@ -228,18 +230,72 @@ Wave 103 reconstructed `FUN_004f55b0` mode refresh. Continue small command-proce
 
 Wave 104 reconstructed `FUN_00406e20` user-interface mode activation. Continue command-processor prerequisites `FUN_00407de0`, `FUN_004087b0`, and `FUN_004f5610`.
 
-## Handoff checkpoint after wave 104
+Wave 105 reconstructed `FUN_00407de0` as `gpm2_ui_border_draw`, preserving the four ordered edge calls, bit-0 color inversion and right-edge `bottom+1` argument.
 
-The working tree is intentionally uncommitted and was verification-green at this checkpoint. Waves 98-104 completed the type-3 downstream drawing chain, both framebuffer fill/copy helpers, post-command cleanup, and several small command-processor prerequisites. The immediate next wave should reconstruct one of the remaining small command-processor prerequisites in this order:
+Wave 106 reconstructed `FUN_004087b0` as `gpm2_race_driver_name_lookup`, preserving the 174-byte driver-record scaling, signed-byte selector narrowing and exact normal/special name-table address lanes.
 
-1. `FUN_00407de0` — 252 bytes, line/border drawing helper used by command processor `FUN_00517340`.
-2. `FUN_004087b0` — 151 bytes, unreconstructed command-processor callee.
-3. `FUN_004f5610` — mode-specific helper called by reconstructed `FUN_004f55b0`.
-4. Only after these prerequisites, attack the 3,066-byte command processor `FUN_00517340`.
+Wave 107 reconstructed `FUN_004f5610` as `gpm2_ui_record_show_window` and integrated it into wave-103 mode refresh.
+
+Wave 108 reconstructed `FUN_005181a0` as `gpm2_race_command_media_callback`, preserving its network-screen gate and cleanup-on-zero command-processor result.
+
+Wave 109 reconstructed `FUN_00517fd0` as `gpm2_race_weather_status_draw`, preserving its leading focus call, exact weather transition table, PCX filename, border/strip drawing and resource-label selection.
+
+Wave 110 reconstructed `FUN_004ed300` as `gpm2_media_play_open`, preserving the media-state initialization, dimension/flag lane, special `flisb.fli` frame-count override, signed tick division and helper failure ordering.
+
+Wave 111 reconstructed the 3,206-byte `FUN_00517340` as `gpm2_race_command_processor`, including duplicate command skipping, FLI/media duplicate suppression, reconstructed media-open integration, driver-name message formatting, UI output and commentary tuples.
+
+Wave 112 integrated that processor into the zero-event handler and media-completion callback while preserving controlled fallbacks.
+
+Wave 113 reconstructed the four numeric speech fragment helpers `FUN_004b6450`, `FUN_004b64e0`, `FUN_004b6570` and `FUN_004b6600`.
+
+Wave 114 reconstructed ten literal speech fragment helpers (`ftwoc`, `ftens`, `fcheq`, `false`, `stall`, `pass`, `weat`, `form`, `intro`, `ord`).
+
+Wave 115 reconstructed the adjusted speech fragments `FUN_004b7db0`/`th`, `FUN_004b7e50`/`pos` and `FUN_004b8150`/`g`, including wrapping adjustment and the over-sixteen flag.
+
+Wave 116 reconstructed ordinal/classification speech mapper `FUN_004b7ef0` as `gpm2_race_speech_fragment_ceuro`.
+
+Wave 117 reconstructed parted speech fragments `FUN_004b6680`/`lap` and `FUN_004b67a0`/`fpits`, including their different full-dword versus low-byte part selector lanes.
+
+Wave 118 reconstructed the speech pause boundary `FUN_004b81e0` as a controlled three-millisecond `Sleep` event.
+
+Wave 119 reconstructed eight selector speech fragments (`pit`, `ftyre`, `reti`, `early`, `midd`, `endd`, `send`, `rend`).
+
+Wave 120 reconstructed two-part selector fragments `FUN_004b7640`/`qual` and `FUN_004b77b0`/`seas`. Wave 121 reconstructed `FUN_004b79b0`/`race`, including omission of nonpositive numbers. Wave 122 reconstructed speech status window-text helper `FUN_004b8200`. Wave 123 reconstructed final fragment helpers `fover`, `time`, `fspin`, and `fblow`.
+
+Wave 124 reconstructed the 3,066-byte commentary dispatcher `FUN_004b4010` as `gpm2_race_commentary_dispatch`, including cyclic selector state, random subtype mutation, fragment ordering, negative-argument exits, original-argument network forwarding and the restart/pause tail.
+
+Waves 125-253 continued the bottom-up oracle recovery through commentary integration, speech playback, network send/session/dialog helpers, race screen/control/table/state helpers, stream scan and media utilities, DirectPlay wrappers, import/runtime thunks, compiler-arranged empty fragments, tiny forwarders, and the first block of small user-interface helpers. Network send `FUN_00506c40` is already reconstructed; do not treat it as a remaining target.
+
+## Handoff checkpoint after wave 253
+
+The working tree is intentionally uncommitted and was verification-green at this checkpoint. Waves 249-253 added fifty small helpers:
+
+- wave 249: `FUN_004f4b10`, byte-identical `FUN_004f8c90`/`FUN_004f8cb0`, and zero-returning shared-continuation entry `FUN_00537ac0`;
+- wave 250: small user-interface helpers `FUN_00401350` through `FUN_004066b0`, including path joining, formatted message display, signed/unsigned decimal rendering, vertical one-character text rendering, the `0x47b80` fill, scoped mode-eleven calls and table stores;
+- wave 251: control wrappers `FUN_00406da0` through `FUN_00407730`, including offset rendering, pending-update completion, type nine/ten table stores, keyboard comparison, modulo-fifty counter behavior, window message/store behavior and timer-close mode dispatch;
+- wave 252: timer helpers `FUN_004077d0` through `FUN_00408280`, including signed `1000/divisor` lane installation, controlled timer messages, status `0x80`, refresh/close selection, stride-926 table indexing, fourteen-handle close scanning and fixed region forwarding;
+- wave 253: miscellaneous UI helpers `FUN_00408b00` through `FUN_0040ee70`, including rectangle storage/redraw, pending clears, display refresh selection, current-record text help, fourteen-record reset scanning and mode-eleven loop reset behavior.
+
+The concrete next frontier is the next sorted block of missing functions at or below 100 bytes:
+
+1. `FUN_0040fa50` (71 bytes)
+2. `FUN_0040fba0` (32 bytes)
+3. `FUN_0040fbc0` (79 bytes)
+4. `FUN_00410830` (55 bytes)
+5. `FUN_00410870` (64 bytes)
+6. `FUN_00410f50` (31 bytes)
+7. `FUN_004111c0` (56 bytes)
+8. `FUN_00411200` (62 bytes)
+9. `FUN_00411260` (33 bytes)
+10. `FUN_004112b0` (33 bytes)
+
+Use the existing disassembly inventory before implementing: some apparent small functions are compiler-arranged entries into shared epilogues or continuations. For those, pin only the active entry bytes and document the shared-tail ownership explicitly rather than treating the full exported extent as a standalone body.
 
 Useful facts:
 
-- `FUN_00517340` starts at line 346047 of `build/gpm2-disasm.txt`.
-- Its direct unreconstructed callee list was reduced during waves 101-104. Re-run the call-target inventory before choosing work because evidence may have advanced.
+- Regenerate or inspect the recovery atlas with `python tools/gpm2_progress.py --output build/progress`; the generated output is ignored and must not be committed.
+- `tools/progress/evidence.json` is keyed by lowercase hexadecimal virtual addresses without the `0x` prefix.
+- Oracle byte extraction in the existing tests uses virtual-address-to-file-offset conversion already implemented by `assert_bytes_at_va`; copy the established wave pattern rather than manually recalculating offsets.
 - Continue the established wave protocol: first write the failing native test, implement the controlled reconstruction, add the complete oracle byte pin, integrate only after isolated coverage passes, update `docs/RACE-CAR-STATE.md`, `tools/progress/evidence.json`, regenerate `build/progress/index.html`, then require `python tools/verify.py` to print exactly `verification green: python compile, shim build, native shim test, Python tests` and require `git diff --check` clean.
+- Ghidra refuses absolute project paths containing a dot-leading directory such as `.worktrees`. If Ghidra export is needed, stay inside the worktree and use a temporary unused `subst` drive alias to the worktree, then remove only that alias.
 - Do not commit unless explicitly instructed.

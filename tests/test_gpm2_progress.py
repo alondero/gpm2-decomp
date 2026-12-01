@@ -51,3 +51,5 @@ int main(void) {
 """
     assert atlas.byte_tests(pins) == {"test_first"}
     assert set(atlas.native_tests(native)) == {"test_live"}
+    compact = native.replace("static void test_live(void) {", "static void test_live(void){", 1)
+    assert set(atlas.native_tests(compact)) == {"test_live"}

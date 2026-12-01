@@ -1965,18 +1965,56 @@ int32_t gpm2_race_driver_name_table_select(int8_t encoded, int32_t *index_out, i
     int32_t value = encoded;
     if (index_out == 0 || stride_out == 0) return -1;
     if (value < 0) {
-        *index_out = -value - 1;
+        uint8_t narrowed = (uint8_t)-value;
+        narrowed = (uint8_t)(narrowed - 1u);
+        *index_out = (int32_t)(int8_t)narrowed;
         *stride_out = 20;
         return 1;
     }
     if (value > 0x4e) {
-        *index_out = 0xff - value;
+        uint8_t narrowed = (uint8_t)(0xff - value);
+        *index_out = (int32_t)(int8_t)narrowed;
         *stride_out = 20;
         return 1;
     }
     *index_out = value;
     *stride_out = 21;
     return 0;
+}
+
+static uint32_t race_driver_offset_oracle(int32_t driver_index) {
+    uint32_t eax = (uint32_t)driver_index;
+    uint32_t ecx = eax;
+    eax <<= 3;
+    eax -= ecx;
+    eax += eax * 4u;
+    eax += eax * 4u;
+    eax -= ecx;
+    return eax;
+}
+
+int32_t gpm2_race_driver_name_lookup(int32_t driver_index,
+                                      const uint8_t *driver_records,
+                                      gpm2_race_driver_name_lookup_out_t *out) {
+    uint32_t offset;
+    int32_t table;
+    int32_t name_index = 0;
+    int32_t stride = 0;
+    uint32_t base;
+    if (driver_records == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (driver_index < 0 || driver_index > 78) return -1;
+    offset = race_driver_offset_oracle(driver_index);
+    out->driver_offset = offset;
+    out->encoded = (int8_t)driver_records[offset];
+    table = gpm2_race_driver_name_table_select(out->encoded, &name_index, &stride);
+    if (table < 0) return -1;
+    base = table == 1 ? 0x006b3940u : 0x006b1620u;
+    out->table = table;
+    out->name_index = name_index;
+    out->stride = stride;
+    out->entry_va = base + (uint32_t)name_index * (uint32_t)stride;
+    return 1;
 }
 
 void gpm2_race_ui_queue_push(uint32_t *queue, uint8_t *count, int32_t a, int32_t b, int32_t c, int32_t d) {
@@ -2114,14 +2152,15 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
                         if (in->driver_records != 0) {
                             int16_t driver_index = race_record_read_s16(car, 0x22);
                             if (driver_index >= 0) {
-                                int32_t name_index = 0;
-                                int32_t name_stride = 0;
-                                int32_t table = gpm2_race_driver_name_table_select(
-                                    (int8_t)in->driver_records[(int32_t)driver_index * 174],
-                                    &name_index, &name_stride);
-                                out->substitution_name_table = table;
-                                out->substitution_name_index = name_index;
-                                out->substitution_name_stride = name_stride;
+                                gpm2_race_driver_name_lookup_out_t name_lookup;
+                                if (gpm2_race_driver_name_lookup(driver_index,
+                                                                  in->driver_records,
+                                                                  &name_lookup) == 1) {
+                                    out->substitution_name_table = name_lookup.table;
+                                    out->substitution_name_index = name_lookup.name_index;
+                                    out->substitution_name_stride = name_lookup.stride;
+                                    out->substitution_name_driver_offset = name_lookup.driver_offset;
+                                }
                             }
                         }
                         out->substitution_format_events++;
@@ -6101,7 +6140,15 @@ int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,
 }
 
 int32_t gpm2_race_mode_refresh(const gpm2_race_mode_refresh_in_t *in,gpm2_race_mode_refresh_out_t *out){
- int32_t i;if(!in||!out||!in->enabled_71b320)return -1;memset(out,0,sizeof(*out));if(*in->enabled_71b320){for(i=1;i<7;i++){if(out->loop_calls<6)out->loop_args[out->loop_calls]=i;out->loop_calls++;}}
+ int32_t i;if(!in||!out||!in->enabled_71b320)return -1;memset(out,0,sizeof(*out));
+ if(*in->enabled_71b320){
+  if(!in->ui_records||in->ui_record_count<7)return -1;
+  for(i=1;i<7;i++){uint32_t handle=0;int32_t result;int32_t slot=i-1;
+   if(out->loop_calls<6)out->loop_args[out->loop_calls]=i;out->loop_calls++;
+   result=gpm2_ui_record_show_window(i,in->ui_records,in->ui_record_count,in->mode_6e8ef0,in->field_695f00,&handle);
+   out->show_results[slot]=result;out->show_handles[slot]=handle;
+  }
+ }
  out->final_calls=1;out->final_arg=in->value_71b324;return 1;
 }
 
@@ -6120,6 +6167,1755 @@ int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_
   out->command_range_calls[0]=1;out->command_range_calls[1]=1;out->command_range_calls[2]=1;out->command_range_calls[3]=1;out->command_range_calls[4]=1;*in->dword_5caf60=0;out->dword_writes=1;out->command_range_calls[5]=1;out->command_range_calls[6]=1;
  }
  out->tail_calls[0]=1;out->tail_calls[1]=1;out->tail_calls[2]=1;return 1;
+}
+
+static int32_t race_ascii_ieq(const char *a, const char *b) {
+    while (*a != 0 && *b != 0) {
+        int32_t ca = (uint8_t)*a;
+        int32_t cb = (uint8_t)*b;
+        if (ca >= 'a' && ca <= 'z') ca -= 32;
+        if (cb >= 'a' && cb <= 'z') cb -= 32;
+        if (ca != cb) return 0;
+        a++;
+        b++;
+    }
+    return *a == 0 && *b == 0;
+}
+
+int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,
+                              gpm2_media_play_open_out_t *out) {
+    gpm2_media_state_t *st;
+    if (in == 0 || out == 0 || in->path == 0 || in->state == 0) return -1;
+    if (in->divisor == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    st = in->state;
+    out->reset_calls = 1;
+    out->reset_args[0] = 0;
+    st->callback_5b047c = in->callback;
+    st->field_5b04b4 = 0;
+    st->field_5b03ec = 0;
+    st->flags_copy_5b04bc = (uint32_t)in->flags;
+    out->open_calls = 1;
+    if (in->open_result < 0) return 0;
+    out->decoder_calls = 1;
+    if (in->decoder_result <= 0) return 0;
+    out->palette_calls = 1;
+    if (in->palette_result == 0) {
+        out->reset_calls = 2;
+        out->reset_args[1] = 1;
+        return 0;
+    }
+    out->wing_color_table_calls = 1;
+    out->wing_color_table_args[0] = in->backbuffer_6dacd0;
+    out->wing_color_table_args[1] = 0;
+    out->wing_color_table_args[2] = 0x100;
+    out->wing_color_table_args[3] = 0x005b04d0u;
+    st->pos_x_5b0478 = 0;
+    st->pos_y_5b047a = 0;
+    if (((uint32_t)in->flags & 0x200u) != 0) {
+        st->width_5b04b8 = 0xa0;
+        st->height_5b04c4 = 0x82;
+    } else {
+        st->width_5b04b8 = (uint32_t)in->width;
+        st->height_5b04c4 = (uint32_t)in->height;
+    }
+    st->field_5b04b0 = 0;
+    st->field_5b08d4 = 0;
+    st->copy_5b03d8 = in->source_5b0480;
+    st->header_width_5b08d0 = in->header_width;
+    st->header_height_5b0a84 = in->header_height;
+    st->header_pointer_71b1cc = 0x005b03f0u;
+    st->frame_count_5b08dc = in->header_frame_count;
+    if (race_ascii_ieq(in->path, "flisb.fli")) {
+        st->frame_count_5b08dc = 0x27;
+        out->special_6b_path = 1;
+    }
+    st->active_5b04ac = 1;
+    out->prepare_calls = 1;
+    st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
+    out->start_calls = 1;
+    out->start_result = in->start_result;
+    if (in->start_result == 1) return 1;
+    return 0;
+}
+
+static int32_t race_speech_write_decimal(char *dst, int32_t value);
+
+int32_t gpm2_race_speech_status_window_text(const gpm2_race_speech_status_in_t *in, gpm2_race_speech_status_out_t *out) {
+    static const char first[] = "S-ON:restart_sound=";
+    static const char second[] = "    last_music_index=";
+    int32_t pos = 0;
+    if (in == 0 || out == 0) return -1;
+    memcpy(out->text, first, sizeof(first) - 1);
+    pos += (int32_t)sizeof(first) - 1;
+    pos += race_speech_write_decimal(out->text + pos, in->restart_sound);
+    memcpy(out->text + pos, second, sizeof(second) - 1);
+    pos += (int32_t)sizeof(second) - 1;
+    pos += race_speech_write_decimal(out->text + pos, in->last_music_index);
+    out->text[pos] = 0;
+    out->window = in->window;
+    return 1;
+}
+
+int32_t gpm2_race_speech_pause(int32_t unused, gpm2_race_speech_pause_out_t *out) {
+    (void)unused;
+    if (out == 0) return -1;
+    out->sleep_calls = 1;
+    out->sleep_milliseconds = 3;
+    return 1;
+}
+
+int32_t gpm2_race_speech_path_build(int32_t alternate, const char *base_path,
+                                    const char *fragment, char *path, int32_t capacity) {
+    int32_t length = 0;
+    int32_t index;
+    const char *middle;
+    if (base_path == 0 || fragment == 0 || path == 0 || capacity < 1) return -1;
+    if (alternate == 1) {
+        middle = "spchexc\\";
+        while (middle[length] != 0) {
+            if (length >= capacity) return -1;
+            path[length] = middle[length];
+            length++;
+        }
+    } else {
+        for (index = 0; index < 3 && base_path[index] != 0; index++) {
+            if (length >= capacity) return -1;
+            path[length++] = base_path[index];
+        }
+        middle = "gpm2\\spchexc\\";
+        for (index = 0; middle[index] != 0; index++) {
+            if (length >= capacity) return -1;
+            path[length++] = middle[index];
+        }
+    }
+    for (index = 0; fragment[index] != 0; index++) {
+        if (length >= capacity) return -1;
+        path[length++] = fragment[index];
+    }
+    if (length >= capacity) return -1;
+    path[length] = 0;
+    return 1;
+}
+
+int32_t gpm2_race_speech_wave_append(int32_t unused_first, const char *path,
+                                    int32_t unused_third,
+                                    const gpm2_race_speech_wave_append_in_t *in,
+                                    gpm2_race_speech_wave_append_out_t *out) {
+    int32_t chunk;
+    int32_t header_read;
+    int32_t data_read;
+    int32_t file_pos;
+    (void)unused_first;
+    (void)unused_third;
+    if (path == 0 || in == 0 || out == 0 || in->sound_buffer == 0 ||
+        in->file_size < 0 || in->sound_buffer_capacity < 0) return -1;
+    if (in->file_data == 0 && in->open_result != -1) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->offset > 0x27100 || in->offset < 1) return 0;
+    out->open_calls = 1;
+    if (in->open_result == -1) return 0;
+    if ((int64_t)in->offset + 0x38 > in->sound_buffer_capacity) return -1;
+    header_read = in->file_size < 0x38 ? in->file_size : 0x38;
+    memcpy(in->sound_buffer + in->offset, in->file_data, (size_t)header_read);
+    out->header_reads = 1;
+    out->header_bytes_read = header_read;
+    out->secondary_header_offset = in->offset;
+    chunk = (int32_t)race_event_queue_read_u32(in->sound_buffer, in->offset + 0x2c);
+    if (chunk > 160000 || chunk < 1) {
+        chunk = (int32_t)race_event_queue_read_u32(in->sound_buffer, in->offset + 0x28);
+    }
+    out->chunk_size = chunk;
+    if (chunk > 0x27100 || chunk < 1) {
+        out->close_calls = 1;
+        return 0;
+    }
+    if ((int64_t)in->offset + chunk > in->sound_buffer_capacity) return -1;
+    if (in->fallback_size_source == 0) {
+        race_command_queue_write_u32(in->sound_buffer, 4,
+            race_event_queue_read_u32(in->sound_buffer, 4) + (uint32_t)chunk);
+        race_command_queue_write_u32(in->sound_buffer, 0x2c,
+            race_event_queue_read_u32(in->sound_buffer, 0x2c) + (uint32_t)chunk);
+        race_command_queue_write_u32(in->sound_buffer, 0x34,
+            race_event_queue_read_u32(in->sound_buffer, 0x34) + (uint32_t)chunk);
+    } else {
+        race_command_queue_write_u32(in->sound_buffer, 0x28,
+            race_event_queue_read_u32(in->sound_buffer, 0x28) + (uint32_t)chunk);
+    }
+    file_pos = header_read;
+    data_read = in->file_size - file_pos;
+    if (data_read > chunk) data_read = chunk;
+    if (data_read > 0) memcpy(in->sound_buffer + in->offset, in->file_data + file_pos, (size_t)data_read);
+    out->data_reads = 1;
+    out->data_bytes_read = data_read;
+    out->close_calls = 1;
+    out->new_offset = in->offset + chunk;
+    return 1;
+}
+
+static const gpm2_race_speech_file_t *race_speech_file_find(const gpm2_race_speech_file_t *files,
+                                                             int32_t count, const char *path) {
+    int32_t index;
+    for (index = 0; index < count; index++) {
+        if (files[index].path != 0 && strcmp(files[index].path, path) == 0) return &files[index];
+    }
+    return 0;
+}
+
+int32_t gpm2_race_speech_wave_build(int32_t first_arg, int32_t third_arg,
+                                    const gpm2_race_speech_wave_build_in_t *in,
+                                    gpm2_race_speech_wave_build_out_t *out) {
+    char speech_copy[252];
+    char token[228];
+    char path[160];
+    const char *bang;
+    const char *cursor;
+    const gpm2_race_speech_file_t *file;
+    gpm2_race_speech_file_t missing;
+    gpm2_race_speech_wave_append_in_t append_in;
+    gpm2_race_speech_wave_append_out_t append_out;
+    int32_t speech_length, token_length, header_read, data_read, chunk, accumulated;
+    int32_t result, index;
+    uint32_t duration_work;
+    if (in == 0 || out == 0 || in->base_path == 0 || in->speech == 0 ||
+        in->files == 0 || in->file_count < 0 || in->sound_buffer == 0 ||
+        in->mix_buffer == 0 || in->sound_buffer_capacity < 0 || in->mix_buffer_capacity < 0) return -1;
+    memset(out, 0, sizeof(*out));
+    speech_length = (int32_t)strlen(in->speech);
+    if (speech_length >= (int32_t)sizeof(speech_copy)) return -1;
+    memcpy(speech_copy, in->speech, (size_t)speech_length + 1u);
+    bang = strchr(speech_copy, '!');
+    if (bang == 0) return -1;
+    token_length = (int32_t)(bang - speech_copy);
+    if (token_length >= (int32_t)sizeof(token)) return -1;
+    memcpy(token, speech_copy, (size_t)token_length);
+    token[token_length] = 0;
+    cursor = bang + 1;
+    out->token_count = 1;
+    if (gpm2_race_speech_path_build(in->alternate, in->base_path, token, path, sizeof(path)) != 1) return -1;
+    out->path_build_calls = 1;
+    memcpy(out->first_path, path, strlen(path) + 1u);
+    memcpy(out->last_path, path, strlen(path) + 1u);
+    file = race_speech_file_find(in->files, in->file_count, path);
+    if (file == 0) {
+        memset(&missing, 0, sizeof(missing));
+        missing.path = path;
+        missing.open_result = -1;
+        file = &missing;
+    }
+    out->initial_open_calls = 1;
+    if (file->open_result == -1) return 0;
+    if (file->data == 0 || file->size < 0) return -1;
+    if (in->sound_buffer_capacity < 0x38) return -1;
+    header_read = file->size < 0x38 ? file->size : 0x38;
+    memcpy(in->sound_buffer, file->data, (size_t)header_read);
+    chunk = (int32_t)race_event_queue_read_u32(in->sound_buffer, 0x2c);
+    if (chunk > 160000 || chunk < 1) {
+        out->fallback_size_source = 1;
+        chunk = (int32_t)race_event_queue_read_u32(in->sound_buffer, 0x28);
+    }
+    out->initial_chunk_size = chunk;
+    accumulated = (int32_t)race_event_queue_read_u32(in->sound_buffer, 4);
+    if (chunk > 0x27100 || chunk < 1) {
+        out->initial_close_calls = 1;
+        return 0;
+    }
+    if ((int64_t)0x38 + chunk > in->sound_buffer_capacity) return -1;
+    data_read = file->size - header_read;
+    if (data_read > chunk) data_read = chunk;
+    if (data_read > 0) memcpy(in->sound_buffer + 0x38, file->data + header_read, (size_t)data_read);
+    out->initial_close_calls = 1;
+
+    while (*cursor != 0) {
+        bang = strchr(cursor, '!');
+        if (bang == 0) break;
+        token_length = (int32_t)(bang - cursor);
+        if (token_length >= (int32_t)sizeof(token)) return -1;
+        memcpy(token, cursor, (size_t)token_length);
+        token[token_length] = 0;
+        cursor = bang + 1;
+        out->token_count++;
+        if (gpm2_race_speech_path_build(in->alternate, in->base_path, token, path, sizeof(path)) != 1) return -1;
+        out->path_build_calls++;
+        memcpy(out->last_path, path, strlen(path) + 1u);
+        file = race_speech_file_find(in->files, in->file_count, path);
+        if (file == 0) {
+            memset(&missing, 0, sizeof(missing));
+            missing.path = path;
+            missing.open_result = -1;
+            file = &missing;
+        }
+        memset(&append_in, 0, sizeof(append_in));
+        append_in.offset = accumulated;
+        append_in.open_result = file->open_result;
+        append_in.file_data = file->data;
+        append_in.file_size = file->size;
+        append_in.sound_buffer = in->sound_buffer;
+        append_in.sound_buffer_capacity = in->sound_buffer_capacity;
+        append_in.fallback_size_source = (uint8_t)out->fallback_size_source;
+        result = gpm2_race_speech_wave_append(first_arg, path, third_arg, &append_in, &append_out);
+        out->append_calls++;
+        if (result < 0) return -1;
+        if (result == 0) return 0;
+        accumulated = append_out.new_offset;
+    }
+
+    if (accumulated > 0x27100 || accumulated < 1) return 0;
+    if ((int64_t)accumulated > in->mix_buffer_capacity ||
+        (int64_t)0x38 + accumulated > in->sound_buffer_capacity) return -1;
+    for (index = 0; index < accumulated; index++) {
+        in->sound_buffer[0x38 + index] = (uint8_t)(((uint32_t)in->sound_buffer[0x38 + index] +
+                                                    (uint32_t)in->mix_buffer[index]) >> 1);
+    }
+    out->mix_iterations = accumulated;
+
+    file = race_speech_file_find(in->files, in->file_count, "fade.wav");
+    if (file == 0) {
+        memset(&missing, 0, sizeof(missing));
+        missing.path = "fade.wav";
+        missing.open_result = -1;
+        file = &missing;
+    }
+    memset(&append_in, 0, sizeof(append_in));
+    append_in.offset = accumulated;
+    append_in.open_result = file->open_result;
+    append_in.file_data = file->data;
+    append_in.file_size = file->size;
+    append_in.sound_buffer = in->sound_buffer;
+    append_in.sound_buffer_capacity = in->sound_buffer_capacity;
+    append_in.fallback_size_source = (uint8_t)out->fallback_size_source;
+    result = gpm2_race_speech_wave_append(first_arg, "fade.wav", third_arg, &append_in, &append_out);
+    out->append_calls++;
+    out->fade_append_result = result;
+    if (result < 0) return -1;
+    if (result != 0) accumulated = append_out.new_offset;
+    out->accumulated_size = accumulated;
+    duration_work = (uint32_t)accumulated;
+    duration_work = (uint32_t)(duration_work * 5u + 0xffffffe8u);
+    duration_work += duration_work;
+    out->duration = duration_work / 0x2b11u;
+    return 1;
+}
+
+int32_t gpm2_race_restart_speech_sound(int32_t first_arg, int32_t second_arg,
+                                       const gpm2_race_restart_speech_sound_in_t *in,
+                                       gpm2_race_restart_speech_sound_out_t *out) {
+    int32_t result = 0;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->last_music_index = in->last_music_index;
+    out->sound_level = in->sound_level;
+    if ((in->speech_flags & 0x100u) == 0u) {
+        out->last_music_index = 0;
+    } else {
+        if (first_arg == in->current_restart_sound && in->last_music_index == 0 && second_arg != -1) {
+            out->early_return = 1;
+            return 1;
+        }
+        if (in->wave_build == 0) return -1;
+        out->wave_build_calls = 1;
+        result = gpm2_race_speech_wave_build(first_arg, second_arg, in->wave_build, &out->wave_build);
+        out->wave_build_result = result;
+        if (result < 0) return -1;
+        if (result == 1) {
+            out->copied_speech = 1;
+            out->speech_state_zero_writes = 1;
+            out->network_active = (int32_t)out->wave_build.duration;
+            out->timer_calls = 1;
+            out->timer_window = in->window;
+            out->timer_id = 0x47;
+            out->timer_milliseconds = 100;
+            out->last_music_index = 0;
+            out->media_close_calls = 1;
+            if (in->media_close != 0 &&
+                gpm2_media_device_close(in->media_close, &out->media_close) < 0) return -1;
+            out->sound_level = (int32_t)((uint32_t)in->sound_level - 9u);
+            out->sndplay_calls = 1;
+            out->sndplay_flags = 7;
+        }
+        out->restart_sound_write = 1;
+        out->restart_sound = first_arg;
+    }
+    if (gpm2_race_speech_pause(0, &out->pause) != 1) return -1;
+    return 1;
+}
+
+static int32_t race_speech_decimal_width(int32_t value) {
+    uint32_t magnitude;
+    int32_t width = value < 0 ? 1 : 0;
+    magnitude = value < 0 ? 0u - (uint32_t)value : (uint32_t)value;
+    do {
+        width++;
+        magnitude /= 10u;
+    } while (magnitude != 0u);
+    return width;
+}
+
+static int32_t race_speech_write_decimal(char *dst, int32_t value) {
+    char reverse[12];
+    uint32_t magnitude;
+    int32_t width = 0;
+    int32_t pos = 0;
+    int32_t index;
+    magnitude = value < 0 ? 0u - (uint32_t)value : (uint32_t)value;
+    do {
+        reverse[width++] = (char)('0' + (magnitude % 10u));
+        magnitude /= 10u;
+    } while (magnitude != 0u);
+    if (value < 0) dst[pos++] = '-';
+    for (index = width - 1; index >= 0; index--) dst[pos++] = reverse[index];
+    return pos;
+}
+
+static int32_t race_speech_fragment_write(const char *prefix, int32_t value, int32_t append,
+                                           char *speech, int32_t capacity) {
+    char fragment[32];
+    int32_t length = 0;
+    int32_t pos = 0;
+    int32_t start = 0;
+    while (prefix[length] != 0) {
+        fragment[length] = prefix[length];
+        length++;
+    }
+    length += race_speech_write_decimal(fragment + length, value);
+    memcpy(fragment + length, ".wav!", 6);
+    length += 5;
+    if (speech == 0 || capacity < 1) return -1;
+    if ((uint8_t)append != 0u) {
+        while (start < capacity && speech[start] != 0) start++;
+        if (start >= capacity) return -1;
+    }
+    if ((int32_t)(start + length + 1) > capacity) return -1;
+    while (pos <= length) {
+        speech[start + pos] = fragment[pos];
+        pos++;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_speech_fragment_d(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("d", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_and(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("and", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_t(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("t", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_plain(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("", value, append, speech, capacity);
+}
+
+
+int32_t gpm2_race_speech_fragment_ftwoc(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("ftwoc", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_ftens(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("ftens", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_fcheq(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("fcheq", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_false(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("false", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_stall(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("stall", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_pass(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("pass", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_weat(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("weat", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_form(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("form", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_intro(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("intro", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_ord(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("ord", value, append, speech, capacity);
+}
+
+
+static int32_t race_speech_wrapping_add(int32_t value, int32_t delta) {
+    return (int32_t)((uint32_t)value + (uint32_t)delta);
+}
+
+static int32_t race_speech_fragment_incremented(const char *prefix, int32_t value, int32_t append,
+                                                 char *speech, int32_t capacity, uint8_t *over_sixteen_flag) {
+    int32_t adjusted;
+    if (over_sixteen_flag == 0) return -1;
+    adjusted = race_speech_wrapping_add(value, 1);
+    if (adjusted > 16) *over_sixteen_flag = 1;
+    return race_speech_fragment_write(prefix, adjusted, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_th(int32_t value, int32_t append, char *speech, int32_t capacity, uint8_t *over_sixteen_flag) {
+    return race_speech_fragment_incremented("th", value, append, speech, capacity, over_sixteen_flag);
+}
+
+int32_t gpm2_race_speech_fragment_pos(int32_t value, int32_t append, char *speech, int32_t capacity, uint8_t *over_sixteen_flag) {
+    return race_speech_fragment_incremented("pos", value, append, speech, capacity, over_sixteen_flag);
+}
+
+int32_t gpm2_race_speech_fragment_g(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("g", race_speech_wrapping_add(value, -1), append, speech, capacity);
+}
+
+
+static int32_t race_speech_buffer_write(const char *fragment, int32_t length, int32_t append,
+                                         char *speech, int32_t capacity) {
+    int32_t start = 0;
+    int32_t pos;
+    if (speech == 0 || capacity < 1) return -1;
+    if ((uint8_t)append != 0u) {
+        while (start < capacity && speech[start] != 0) start++;
+        if (start >= capacity) return -1;
+    }
+    if ((int32_t)(start + length + 1) > capacity) return -1;
+    for (pos = 0; pos <= length; pos++) speech[start + pos] = fragment[pos];
+    return 1;
+}
+
+static int32_t race_speech_fragment_part_write(const char *prefix, int32_t value, int32_t append,
+                                                int32_t part, int32_t low_byte_part,
+                                                char *speech, int32_t capacity) {
+    char fragment[32];
+    int32_t length = 0;
+    int32_t selector = low_byte_part ? (int32_t)(uint8_t)part : part;
+    while (prefix[length] != 0) {
+        fragment[length] = prefix[length];
+        length++;
+    }
+    length += race_speech_write_decimal(fragment + length, value);
+    if (selector >= 1 && selector <= 4) fragment[length++] = (char)('a' + selector - 1);
+    memcpy(fragment + length, ".wav!", 6);
+    length += 5;
+    return race_speech_buffer_write(fragment, length, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_lap(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("lap", value, append, part, 0, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_fpits(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("fpits", value, append, part, 1, speech, capacity);
+}
+
+
+int32_t gpm2_race_speech_fragment_pit(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("pit", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_ftyre(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("ftyre", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_reti(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("reti", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_early(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("early", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_midd(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("midd", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_endd(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("endd", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_send(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("send", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_rend(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("rend", value, append, part, 1, speech, capacity);
+}
+
+static int32_t race_speech_fragment_ab_write(const char *prefix, int32_t value, int32_t append,
+                                              int32_t part, char *speech, int32_t capacity) {
+    int32_t low = (int32_t)(uint8_t)part;
+    return race_speech_fragment_part_write(prefix, value, append, low == 1 || low == 2 ? part : 0,
+                                           1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_qual(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_ab_write("qual", value, append, part, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_seas(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_ab_write("seas", value, append, part, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_fover(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("fover", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_time(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    return race_speech_fragment_part_write("time", value, append, part, 1, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_fspin(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("fspin", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_fblow(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    return race_speech_fragment_write("fblow", value, append, speech, capacity);
+}
+
+int32_t gpm2_race_speech_fragment_race(int32_t value, int32_t append, int32_t part, char *speech, int32_t capacity) {
+    char fragment[32];
+    int32_t length = 4;
+    int32_t selector = (int32_t)(uint8_t)part;
+    memcpy(fragment, "race", 4);
+    if (value > 0) length += race_speech_write_decimal(fragment + length, value);
+    if (selector >= 1 && selector <= 4) fragment[length++] = (char)('a' + selector - 1);
+    memcpy(fragment + length, ".wav!", 6);
+    length += 5;
+    return race_speech_buffer_write(fragment, length, append, speech, capacity);
+}
+
+static const char *race_speech_ceuro_middle(int32_t value) {
+    static const char *digits[] = {
+        "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+        "10", "11", "12", "13", "14"
+    };
+    if (value >= 0 && value <= 14) return digits[value];
+    if (value == 20) return "20";
+    return "ceuro";
+}
+
+int32_t gpm2_race_speech_fragment_ceuro(int32_t value, int32_t append, char *speech, int32_t capacity) {
+    char fragment[32];
+    const char *middle = race_speech_ceuro_middle(value);
+    int32_t length = 0;
+    int32_t pos = 0;
+    int32_t start = 0;
+    fragment[length++] = 'c';
+    while (middle[pos] != 0) fragment[length++] = middle[pos++];
+    memcpy(fragment + length, ".wav!", 6);
+    length += 5;
+    if (speech == 0 || capacity < 1) return -1;
+    if ((uint8_t)append != 0u) {
+        while (start < capacity && speech[start] != 0) start++;
+        if (start >= capacity) return -1;
+    }
+    if ((int32_t)(start + length + 1) > capacity) return -1;
+    for (pos = 0; pos <= length; pos++) speech[start + pos] = fragment[pos];
+    return 1;
+}
+
+static int32_t race_commentary_random(const gpm2_race_commentary_dispatch_in_t *in,
+                                       gpm2_race_commentary_dispatch_out_t *out) {
+    int32_t value;
+    if (out->random_calls >= in->random_count || out->random_calls >= 8) return -1;
+    value = in->random_values[out->random_calls];
+    if (value < 0 || value > 0x7fff) return -1;
+    out->random_calls++;
+    return value;
+}
+
+static int32_t race_commentary_cycle_next(int32_t *cycle, int32_t limit, int32_t reset) {
+    int32_t old = *cycle;
+    *cycle = (int32_t)((uint32_t)*cycle + 1u);
+    if (*cycle > limit) *cycle = reset;
+    return old;
+}
+
+#define RACE_SPEECH2(fn,a,b) \
+    do { if (fn((a),(b),out->speech,(int32_t)sizeof(out->speech)) != 1) return -1; } while (0)
+#define RACE_SPEECH3(fn,a,b,c) \
+    do { if (fn((a),(b),(c),out->speech,(int32_t)sizeof(out->speech)) != 1) return -1; } while (0)
+#define RACE_SPEECH_ADJ(fn,a,b) \
+    do { if (fn((a),(b),out->speech,(int32_t)sizeof(out->speech),&out->truncation_flag) != 1) return -1; } while (0)
+#define RACE_COMMENTARY_RANDOM(v) \
+    do { v = race_commentary_random(in,out); if (v < 0) return -1; } while (0)
+
+static void race_commentary_write_u32(uint8_t *bytes, uint32_t value) {
+    memcpy(bytes, &value, 4);
+}
+
+int32_t gpm2_race_commentary_dispatch(int32_t type, uint32_t flags, int32_t arg3,
+                                      int32_t arg4, int32_t arg5, int32_t arg6,
+                                      int32_t arg7,
+                                      const gpm2_race_commentary_dispatch_in_t *in,
+                                      gpm2_race_commentary_dispatch_out_t *out) {
+    int32_t old_cycles[9];
+    int32_t index;
+    int32_t r = 0;
+    int32_t tail;
+    int32_t original_arg3 = arg3;
+    int32_t original_arg4 = arg4;
+    int32_t original_arg5 = arg5;
+    int32_t original_arg6 = arg6;
+    int32_t original_arg7 = arg7;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if ((flags & 1u) == 0u && in->network_active != 0) return 0;
+    out->entered = 1;
+    memcpy(out->speech, in->speech, sizeof(out->speech));
+    for (index = 0; index < 9; index++) {
+        out->cycles[index] = in->cycles[index];
+        old_cycles[index] = in->cycles[index];
+    }
+    switch (type) {
+    case 0x33:
+        if (arg4 < 0) return 0;
+        switch (arg3) {
+        case 1:
+        case 3:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3++;
+            break;
+        case 5:
+            RACE_COMMENTARY_RANDOM(r);
+            r = (r << 2) / 0x7fff;
+            arg3 = r < 3 ? arg3 + r : 0xf;
+            break;
+        case 0xb:
+            RACE_COMMENTARY_RANDOM(r);
+            r = (r * 9) / 0x7fff;
+            if (r < 4) arg3 += r;
+            else if (r < 8) arg3 = r + 0x17;
+            else arg3 = 0x17;
+            break;
+        case 0x10:
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 3) / 0x7fff;
+            break;
+        case 0x20:
+            RACE_COMMENTARY_RANDOM(r);
+            r = (r * 5) / 0x7fff;
+            arg3 = r < 4 ? arg3 + r : 0x27;
+            break;
+        }
+        switch (arg3) {
+        case 1:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ceuro,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,2);
+            break;
+        case 2:
+        case 0x11:
+        case 0x12:
+        case 0x24:
+        case 0x29:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 3:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg5,1);
+            break;
+        case 4:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg5,1);
+            break;
+        case 5:
+        case 0x23:
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 6:
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3 - 1,1,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 7:
+        case 0x21:
+        case 0x22:
+        case 0x25:
+        case 0x27:
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg7,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 9:
+        case 10:
+        case 0x1e:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 0xb:
+        case 0xc:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg6,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 0xd:
+        case 0x16:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg7,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 0xe:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg6,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 0xf:
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg6,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,0xe,1,0);
+            break;
+        case 0x10:
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,0,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg6,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,2);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ceuro,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,3);
+            break;
+        case 0x13:
+        case 0x1d:
+            return 0;
+        case 0x17:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        case 0x1b:
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,0,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg7 + 1,1);
+            break;
+        case 0x1c:
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,0,0);
+            break;
+        case 0x20:
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,0,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg7,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,2);
+            RACE_SPEECH2(gpm2_race_speech_fragment_g,arg5,1);
+            break;
+        case 0x28:
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_lap,arg3,1,0);
+            break;
+        }
+        break;
+    case 0x34:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[0],5,1);
+        if (old_cycles[0] == 3) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_fpits,3,1,0);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_fpits,old_cycles[0],1,0);
+        }
+        break;
+    case 0x35:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[1],5,2);
+        if (old_cycles[1] == 4) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftens,4,1);
+        } else if (old_cycles[1] == 5) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftens,5,1);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftens,old_cycles[1],1);
+        }
+        break;
+    case 0x36:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[2],5,1);
+        RACE_SPEECH2(gpm2_race_speech_fragment_fcheq,old_cycles[2],0);
+        break;
+    case 0x37:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[3],6,1);
+        if (old_cycles[3] == 1 || (old_cycles[3] > 3 && old_cycles[3] < 6)) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_fover,old_cycles[3],1,0);
+        } else {
+            RACE_SPEECH3(gpm2_race_speech_fragment_fover,old_cycles[3],0,0);
+        }
+        break;
+    case 0x38:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[4],0xc,7);
+        RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+        RACE_SPEECH3(gpm2_race_speech_fragment_fover,old_cycles[4],1,0);
+        break;
+    case 0x39:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[5],9,1);
+        if (old_cycles[5] == 4 || old_cycles[5] == 5) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,old_cycles[5],0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+        } else if (old_cycles[5] == 6 || old_cycles[5] == 8) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,old_cycles[5],0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,3,1);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,old_cycles[5],1);
+        }
+        break;
+    case 0x3a:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[6],7,1);
+        if (old_cycles[6] == 1 || old_cycles[6] == 2) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_fblow,old_cycles[6],0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+        } else if (old_cycles[6] == 3) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fblow,old_cycles[6],1);
+        } else if (old_cycles[6] == 4 || old_cycles[6] == 5) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_fblow,old_cycles[6],0);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fblow,old_cycles[6],1);
+        }
+        break;
+    case 0x3b:
+        if (arg4 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[7],5,1);
+        if (old_cycles[7] == 1 || old_cycles[7] == 4) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_ftyre,old_cycles[7],0,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+        } else if (old_cycles[7] == 2) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_ftyre,2,1,0);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_ftyre,old_cycles[7],1,0);
+        }
+        break;
+    case 0x3c:
+        if (arg4 < 0 || arg5 < 0) return 0;
+        arg3 = race_commentary_cycle_next(&out->cycles[8],9,1);
+        if (old_cycles[8] == 1) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftwoc,old_cycles[8],1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftwoc,2,1);
+        } else if (old_cycles[8] == 3 || old_cycles[8] == 4 || old_cycles[8] == 6 || old_cycles[8] == 7) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftwoc,old_cycles[8],1);
+        } else if (old_cycles[8] == 8 || old_cycles[8] == 9) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftwoc,old_cycles[8],1);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_ftwoc,old_cycles[8],0);
+        }
+        break;
+    case 0x3d:
+        if (arg4 < 0) return 0;
+        if (arg3 == 2) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_ord,2,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ord,3,1);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ord,arg3,1);
+        }
+        break;
+    case 0x3e:
+        if (arg4 < 0) return 0;
+        switch (arg3) {
+        case 1:
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 = (r * 3) / 0x7fff + 1;
+            break;
+        case 4:
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 = (r * 6) / 0x7fff + 5;
+            break;
+        case 0xd:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3 = 0x15;
+            break;
+        case 0x11:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3 = 0x16;
+            break;
+        case 0x13:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3 = 0x17;
+            break;
+        case 0x18:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3++;
+            break;
+        }
+        if (arg3 == 3 || arg3 == 10) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_pit,arg3,0,0);
+        } else if (arg3 >= 5 && arg3 <= 9) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_pit,4,0,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_pit,arg3,1,0);
+        } else if (arg3 == 0x17) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_pit,arg3,1,0);
+        } else if (arg3 == 0x1c) {
+            return 0;
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_pit,arg3,1,0);
+        }
+        break;
+    case 0x3f:
+        if (arg4 < 0) return 0;
+        RACE_COMMENTARY_RANDOM(r);
+        if ((r * 2) / 0x7fff == 0) arg3++;
+        RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+        RACE_SPEECH2(gpm2_race_speech_fragment_false,arg3,1);
+        break;
+    case 0x40:
+        if (arg4 < 0) return 0;
+        RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+        RACE_SPEECH2(gpm2_race_speech_fragment_stall,1,1);
+        break;
+    case 0x41:
+        if (arg4 < 0) return 0;
+        switch (arg3) {
+        case 1:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3++;
+            break;
+        case 7:
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 3) / 0x7fff;
+            break;
+        case 10:
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3 = 0x23;
+            break;
+        case 0xd:
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 3) / 0x7fff;
+            if (arg3 == 0xf) arg3 = 0x10;
+            break;
+        }
+        if (arg3 == 10 || arg3 == 0xb || arg3 == 0xc || arg3 == 0x13 || arg3 == 0x23) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_time,arg3,0,0);
+        } else if (arg3 == 0xd || arg3 == 0xe || arg3 == 0x10 || arg3 == 0x12 || arg3 == 0x1f) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_time,arg3,1,0);
+        } else if (arg3 == 0xf || arg3 == 0x11) {
+            return 0;
+        } else if (arg3 == 0x16) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_time,arg3,1,0);
+        } else if (arg3 == 0x18) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_time,arg3,1,0);
+        } else if (arg3 == 0x1b) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_time,arg3,1,0);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_time,arg3,1,0);
+        }
+        break;
+    case 0x42:
+        if (arg4 < 0 || arg5 < 0 || arg6 < 0) return 0;
+        if (arg3 == 2) {
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3 = 0xf;
+        } else if (arg3 == 3) {
+            RACE_COMMENTARY_RANDOM(r);
+            if ((r * 2) / 0x7fff == 0) arg3 = 0xb;
+        }
+        if (arg3 == 1 || arg3 == 2 || arg3 == 4 || arg3 == 0xf) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_reti,arg3,1,0);
+        } else if (arg3 == 3) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg6,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_reti,arg3,1,0);
+        } else if (arg3 == 0xb) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_fspin,1,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_reti,arg3,1,0);
+        } else if (arg3 == 0x11 || arg3 == 0x12 || arg3 == 0x14) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_reti,arg3,1,0);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_reti,arg3,1,0);
+        }
+        break;
+    case 0x43:
+        if (arg4 < 0 || arg5 < 0) return 0;
+        if (arg3 == 1) {
+            RACE_COMMENTARY_RANDOM(r);
+            r = (r * 0xf) / 0x7fff;
+            if (r < 4) arg3 = r + 1;
+            else if (r == 4) arg3 = 8;
+            else if (r < 0xb) {
+                RACE_COMMENTARY_RANDOM(r);
+                arg3 = (r * 6) / 0x7fff + 0xc;
+            } else if (r < 0xd) {
+                RACE_COMMENTARY_RANDOM(r);
+                arg3 = (r * 2) / 0x7fff + 0x13;
+            } else arg3 = 0x17;
+        } else if (arg3 == 5) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 = (r * 3) / 0x7fff + 5;
+        }
+        if (arg3 == 3) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_pass,arg3,0);
+        } else if (arg3 == 4 || arg3 == 5 || arg3 == 0x12) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_pass,arg3,1);
+        } else if (arg3 == 6 || arg3 == 7 || arg3 == 0xc || arg3 == 0x13) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_pass,arg3,1);
+        } else if (arg3 == 0xf) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg6,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_pass,arg3,1);
+        } else if (arg3 == 0x11) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg6,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_and,arg5,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_pass,arg3,1);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_pass,arg3,1);
+        }
+        break;
+    case 0x45:
+        if (arg4 < 0) return 0;
+        if (arg3 == 1 || arg3 == 6 || arg3 == 0xd) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_midd,arg3,0,0);
+        } else if (arg3 == 3) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_midd,arg3,1,0);
+        } else if (arg3 == 4) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_midd,arg3,0,1);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_midd,arg3,1,2);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_midd,arg3,1,3);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_midd,arg3,1,0);
+        }
+        break;
+    case 0x46:
+        if (arg4 < 0) return 0;
+        if (arg3 == 6) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 3) / 0x7fff;
+        } else if (arg3 == 9 || arg3 == 0xb || arg3 == 0x16) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 2) / 0x7fff;
+        }
+        if (arg3 == 1 || (arg3 >= 0xe && arg3 <= 0x12)) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        } else if (arg3 == 3 || arg3 == 5) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        } else if (arg3 == 7) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        } else if (arg3 == 9) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,0,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ceuro,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,2);
+        } else if (arg3 == 10) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,0,0);
+        } else if (arg3 == 0xb) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_t,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        } else if (arg3 == 0xd) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_ceuro,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        } else if (arg3 == 0x15 || arg3 == 0x17) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        } else if (arg3 == 0x16) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,0,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,2);
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg5,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,3);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_endd,arg3,1,0);
+        }
+        break;
+    case 0x47:
+        if (arg3 == 5) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 = (r * 2) / 0x7fff + 5;
+        }
+        RACE_SPEECH2(gpm2_race_speech_fragment_weat,arg3,0);
+        break;
+    case 0x48:
+        if (arg4 < 0 || arg5 < 0) return 0;
+        if (arg3 == 1 || arg3 == 3) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_form,arg3,1);
+        } else if (arg3 == 2) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_form,arg3,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_form,3,1);
+        } else if (arg3 == 4 || arg3 == 5) {
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg4,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg5,1);
+        } else {
+            RACE_SPEECH2(gpm2_race_speech_fragment_form,arg3,0);
+        }
+        break;
+    case 0x49:
+        if (arg4 < 0) return 0;
+        if (arg3 == 3) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 5) / 0x7fff;
+            if (arg3 == 7) arg3 = 8;
+            if (arg3 == 6) arg3 = 4;
+        } else if (arg3 == 9 || arg3 == 0xe || arg3 == 0x13) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 += (r * 2) / 0x7fff;
+        }
+        if (arg3 == 1) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,0,2);
+        } else if (arg3 == 2 || arg3 == 4 || arg3 == 6 || arg3 == 7 || arg3 == 9 || arg3 == 10 || arg3 == 0xb || arg3 == 0xe || arg3 == 0xf || arg3 == 0x14 || arg3 == 0x16) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,1,0);
+        } else if (arg3 == 3 || arg3 == 5 || arg3 == 8) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,0,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+        } else if (arg3 == 0x11) {
+            RACE_SPEECH2(gpm2_race_speech_fragment_plain,arg4,0);
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,1,0);
+        } else if (arg3 == 0x13) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,0,1);
+            RACE_SPEECH2(gpm2_race_speech_fragment_d,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,1,2);
+        } else {
+            RACE_SPEECH3(gpm2_race_speech_fragment_qual,arg3,0,0);
+        }
+        break;
+    case 0x4a:
+        RACE_SPEECH2(gpm2_race_speech_fragment_intro,arg3,0);
+        break;
+    case 0x4b:
+        if (arg3 == 2) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_seas,2,0,1);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_seas,2,1,2);
+        } else {
+            RACE_SPEECH3(gpm2_race_speech_fragment_seas,arg3,0,0);
+        }
+        break;
+    case 0x4c:
+        if (arg3 == 1) return 0;
+        if (arg3 == 2) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_send,arg3,0,1);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_send,arg3,1,2);
+        } else if (arg3 >= 3 && arg3 <= 6) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_send,3,0,arg3 - 2);
+        } else {
+            RACE_SPEECH3(gpm2_race_speech_fragment_send,arg3,0,0);
+        }
+        break;
+    case 0x4d:
+        if (arg3 == 1) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_race,0,0,1);
+            RACE_SPEECH_ADJ(gpm2_race_speech_fragment_th,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_race,0,1,2);
+        } else if (arg3 == 3) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_race,arg3,0,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_g,arg4,1);
+        } else if (arg3 >= 4 && arg3 <= 6) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_race,3,0,0);
+            RACE_SPEECH2(gpm2_race_speech_fragment_g,arg4,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_race,3,1,arg3 - 2);
+        } else {
+            RACE_SPEECH3(gpm2_race_speech_fragment_race,arg3,0,0);
+        }
+        break;
+    case 0x4e:
+        if (arg3 == 5) {
+            RACE_COMMENTARY_RANDOM(r);
+            arg3 = (r * 3) / 0x7fff + 5;
+        }
+        if (arg3 == 1) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,arg3,0,2);
+        } else if (arg3 >= 2 && arg3 <= 4) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,1,0,2);
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,2,1,arg3 - 1);
+        } else if (arg3 == 6 || arg3 == 7) {
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,1,0,2);
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,4,1,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,5,1,0);
+        } else {
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,1,0,2);
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,4,1,1);
+            RACE_SPEECH3(gpm2_race_speech_fragment_rend,3,1,4);
+        }
+        break;
+    default:
+        return 0;
+    }
+    out->dispatch_completed = 1;
+    tail = in->speech_trigger != 0 ||
+           (in->network_mode == 0 && type == 0x49 && flags == 1u) ||
+           (in->network_mode != 0 && in->speech_mode != 1 && in->speech_mode != 3);
+    if (tail) {
+        out->tail_entered = 1;
+        if (in->send_enabled != 0 && (flags & 4u) == 0u) {
+            if (in->send_busy == 0) {
+                out->network_send_calls = 1;
+                out->network_first_arg = 0x52;
+                out->network_second_arg = 0;
+                out->network_message_id = 0xfe;
+                out->network_fourth_arg = 0;
+                out->network_payload_size = 0x1c;
+                out->network_payload[0] = type;
+
+                out->network_payload[1] = (int32_t)flags;
+                out->network_payload[2] = original_arg3;
+                out->network_payload[3] = original_arg4;
+                out->network_payload[4] = original_arg5;
+                out->network_payload[5] = original_arg6;
+                out->network_payload[6] = original_arg7;
+                if (in->network_send != 0) {
+                    uint8_t payload[28];
+                    gpm2_network_send_in_t network_in = *(const gpm2_network_send_in_t *)in->network_send;
+                    gpm2_network_send_out_t network_out;
+                    race_commentary_write_u32(payload + 0, (uint32_t)type);
+                    race_commentary_write_u32(payload + 4, flags);
+                    race_commentary_write_u32(payload + 8, (uint32_t)original_arg3);
+                    race_commentary_write_u32(payload + 12, (uint32_t)original_arg4);
+                    race_commentary_write_u32(payload + 16, (uint32_t)original_arg5);
+                    race_commentary_write_u32(payload + 20, (uint32_t)original_arg6);
+                    race_commentary_write_u32(payload + 24, (uint32_t)original_arg7);
+                    network_in.payload = payload;
+                    network_in.payload_capacity = 0x1c;
+                    network_in.var2 = 0x1c;
+                    out->network_reconstructed = 1;
+                    out->network_result = gpm2_network_send(0x52, 0, 0xfe, 0, &network_in, &network_out);
+                    out->network_remote_send_calls = network_out.remote_send_calls;
+                    if (network_out.remote_send_calls != 0) out->network_remote_packet_size = network_out.remote_packet_sizes[0];
+                    if (out->network_result < 0) return -1;
+                }
+            } else if ((flags & 2u) == 0u) {
+                return 1;
+            }
+        }
+        if ((in->speech_flags & 0x100u) != 0u) {
+            if (out->truncation_flag == 0) {
+                out->restart_sound_zero_writes = 1;
+                out->restart_sound_calls = 1;
+                out->restart_sound_first_arg = 0x32;
+                out->restart_sound_second_arg = 0;
+                if (in->restart_sound != 0) {
+                    out->restart_reconstructed = 1;
+                    out->restart_result = gpm2_race_restart_speech_sound(0x32, 0, in->restart_sound, &out->restart);
+                    if (out->restart_result < 0) return -1;
+                }
+            }
+            if (gpm2_race_speech_pause(0,&out->pause) != 1) return -1;
+        }
+    }
+    return 1;
+}
+
+static int32_t race_command_format_message(char *dst, const char *format,
+                                            const uint8_t *first, const uint8_t *second) {
+    int32_t out_pos = 0;
+    int32_t arg_index = 0;
+    while (*format != 0) {
+        if (format[0] == '%' && format[1] == 's') {
+            const uint8_t *text = arg_index == 0 ? first : second;
+            arg_index++;
+            while (text != 0 && *text != 0) {
+                if (out_pos >= 299) return 0;
+                dst[out_pos++] = (char)*text++;
+            }
+            format += 2;
+        } else {
+            if (out_pos >= 299) return 0;
+            dst[out_pos++] = *format++;
+        }
+    }
+    dst[out_pos] = 0;
+    return arg_index != 0 || first == 0;
+}
+
+static void race_command_fli_path(char *dst, int32_t command, int32_t first, int32_t second) {
+    static const char *names[11] = {
+        "", "", "spin", "", "engb", "tyre", "crsh", "pits", "tens", "cheq", ""
+    };
+    const char *name = names[command];
+    int32_t pos = 5;
+    memcpy(dst, "flis\\", 5);
+    while (*name != 0) dst[pos++] = *name++;
+    dst[pos++] = (char)(uint8_t)first;
+    if (command == 1 || command == 10) dst[pos++] = (char)(uint8_t)second;
+    memcpy(dst + pos, "pal.fli", 8);
+}
+
+static int32_t race_command_copy_media(char *dst, int32_t capacity, const char *src) {
+    int32_t pos = 0;
+    if (capacity < 1) return 0;
+    while (src[pos] != 0) {
+        if (pos + 1 >= capacity) return 0;
+        dst[pos] = src[pos];
+        pos++;
+    }
+    dst[pos] = 0;
+    return 1;
+}
+
+static int32_t race_command_car_valid(const gpm2_race_command_processor_in_t *in, int32_t car) {
+    return car >= 0 && car < in->car_count;
+}
+
+static int32_t race_command_team(const gpm2_race_command_processor_in_t *in, int32_t car, int32_t *team) {
+    const uint8_t *record;
+    if (!race_command_car_valid(in, car)) return -1;
+    record = in->cars + (uint32_t)car * 0x606u;
+    *team = race_record_read_s16(record, 0x24);
+    if (*team < 0 || *team >= in->team_count) return -1;
+    return 1;
+}
+
+static int32_t race_command_team_letter(const gpm2_race_command_processor_in_t *in, int32_t team) {
+    return (int32_t)in->team_records[(uint32_t)team * 0xe78u + 3u] + 0x41;
+}
+
+static const uint8_t *race_command_driver_name(const gpm2_race_command_processor_in_t *in,
+                                                gpm2_race_command_processor_out_t *out,
+                                                int32_t car) {
+    const uint8_t *record;
+    int32_t driver;
+    int32_t slot;
+    gpm2_race_driver_name_lookup_out_t lookup;
+    if (!race_command_car_valid(in, car)) return 0;
+    record = in->cars + (uint32_t)car * 0x606u;
+    driver = race_record_read_s16(record, 0x22);
+    if (gpm2_race_driver_name_lookup(driver, in->driver_records, &lookup) < 0) return 0;
+    slot = out->driver_lookup_calls;
+    if (slot < 2) {
+        out->driver_ids[slot] = driver;
+        out->driver_name_indexes[slot] = lookup.name_index;
+        out->driver_tables[slot] = lookup.table;
+    }
+    out->driver_lookup_calls++;
+    if (lookup.table == 0) {
+        if (lookup.name_index < 0 || lookup.name_index > 78) return 0;
+        return in->normal_names + (uint32_t)lookup.name_index * 21u;
+    }
+    if (lookup.name_index < 0 || lookup.name_index > 49) return 0;
+    return in->special_names + (uint32_t)lookup.name_index * 20u;
+}
+
+static int32_t race_command_driver_byte(const gpm2_race_command_processor_in_t *in, int32_t car) {
+    int32_t driver;
+    if (!race_command_car_valid(in, car)) return 0;
+    driver = race_record_read_s16(in->cars + (uint32_t)car * 0x606u, 0x22);
+    if (driver < 0 || driver > 78) return 0;
+    return (int8_t)in->driver_records[race_driver_offset_oracle(driver)];
+}
+
+int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,
+                                     gpm2_race_command_processor_out_t *out) {
+    int32_t duplicate;
+    int32_t param1 = -1;
+    int32_t param2 = -1;
+    int32_t team1 = -1;
+    int32_t team2 = -1;
+    int32_t command;
+    int32_t count;
+    int32_t first_letter = -1;
+    int32_t second_letter = -1;
+    const uint8_t *name1 = 0;
+    const uint8_t *name2 = 0;
+    const char *format;
+    gpm2_media_play_open_in_t media_in;
+    if (in == 0 || out == 0 || in->queue_count == 0 || in->command_queue == 0 ||
+        in->index_647488 == 0 || in->command_6510d0 == 0 || in->cars == 0 ||
+        in->team_records == 0 || in->driver_records == 0 || in->normal_names == 0 ||
+        in->special_names == 0 || in->current_media == 0 || in->media_open == 0 ||
+        in->color_6dd4f8 == 0 || in->palette_fill == 0 || in->centered_text == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->team1 = -1;
+    out->team2 = -1;
+    out->fli_letters[0] = -1;
+    out->fli_letters[1] = -1;
+    do {
+        uint32_t index = *in->index_647488;
+        uint32_t scan;
+        const uint8_t *entry;
+        if (index >= (uint32_t)in->command_queue_capacity) return -1;
+        duplicate = 0;
+        entry = in->command_queue + index * 16u;
+        command = (int32_t)(uint8_t)race_event_queue_read_u32(entry, 0);
+        *in->command_6510d0 = (uint8_t)command;
+        param1 = (int32_t)race_event_queue_read_u32(entry, 4);
+        param2 = (int32_t)race_event_queue_read_u32(entry, 8);
+        for (scan = 0; scan < index; scan++) {
+            const uint8_t *prior = in->command_queue + scan * 16u;
+            out->scan_iterations++;
+            if (race_event_queue_read_u32(prior, 0) == (uint32_t)command &&
+                race_event_queue_read_u32(prior, 4) == (uint32_t)param1 &&
+                race_event_queue_read_u32(prior, 8) == (uint32_t)param2) duplicate = 1;
+        }
+        if (duplicate != 0) {
+            (*in->index_647488)++;
+            out->duplicate_skips++;
+            count = *in->queue_count;
+            out->count_calls++;
+            if (count <= (int32_t)*in->index_647488) return 0;
+        }
+    } while (duplicate == 1);
+    if (param2 != -1 && race_command_team(in, param2, &team2) < 0) return -1;
+    if (param1 != -1 && race_command_team(in, param1, &team1) < 0) return -1;
+    count = *in->queue_count;
+    out->count_calls++;
+    if ((int32_t)*in->index_647488 >= count) return 0;
+    if (command == 3) {
+        command = 1;
+        *in->command_6510d0 = 1;
+    }
+    if (command < 1 || command > 10) return -1;
+    out->command = (uint8_t)command;
+    out->param1 = param1;
+    out->param2 = param2;
+    out->team1 = team1;
+    out->team2 = team2;
+    if (team1 < 0) return -1;
+    first_letter = race_command_team_letter(in, team1);
+    if (command == 1 || command == 10) {
+        if (team2 < 0) return -1;
+        second_letter = race_command_team_letter(in, team2);
+    }
+    out->fli_letters[0] = first_letter;
+    out->fli_letters[1] = second_letter;
+    race_command_fli_path(out->fli_path, command, first_letter, second_letter);
+    if (strcmp(out->fli_path, in->current_media) == 0) {
+        out->media_duplicate = 1;
+        return 0;
+    }
+    media_in = *in->media_open;
+    media_in.path = out->fli_path;
+    media_in.type_arg = 0x0071c08c;
+    media_in.divisor = 10;
+    media_in.width = 0x9b;
+    media_in.height = 0x53;
+    media_in.flags = 0;
+    media_in.callback = 0x005181a0u;
+    out->media_open_result = gpm2_media_play_open(&media_in, &out->media_open);
+    if (out->media_open_result < 0) return -1;
+    if (out->media_open_result == 0) return 0;
+    if (!race_command_copy_media(in->current_media, in->current_media_capacity, out->fli_path)) return -1;
+    switch (command) {
+    case 1: out->resource_id = 0x241e; break;
+    case 6: out->resource_id = 0x2420; break;
+    case 7: out->resource_id = 0x2421; break;
+    case 8: out->resource_id = 0x2422; break;
+    case 9: out->resource_id = 0x2423; break;
+    case 10: out->resource_id = 0x2424; break;
+    default: out->resource_id = 0x241f; break;
+    }
+    out->loadstring_calls = 1;
+    format = in->message_formats[out->resource_id - 0x241e];
+    if (format == 0) return -1;
+    if (command == 1) {
+        name1 = race_command_driver_name(in, out, param2);
+    } else if (command == 6) {
+        name2 = race_command_driver_name(in, out, param2);
+        name1 = race_command_driver_name(in, out, param1);
+    } else {
+        name1 = race_command_driver_name(in, out, param1);
+    }
+    if (name1 == 0 || (command == 6 && name2 == 0)) return -1;
+    if (!race_command_format_message(out->message, format, name1, name2)) return -1;
+    *in->color_6dd4f8 = 0xb;
+    out->color_write = 1;
+    out->palette_result = gpm2_ui_palette_rect_fill(0x9e, 0x15e, 0x13b, 0x10, 0xe,
+                                                     in->palette_fill, &out->palette_fill);
+    if (out->palette_result < 0) return -1;
+    out->text_result = gpm2_ui_centered_text_draw((int32_t)(intptr_t)out->message, 0x140, 0x160, 0,
+                                                   in->centered_text, &out->centered_text);
+    if (out->text_result < 0) return -1;
+    out->blit_calls = 1;
+    out->blit_args[0] = in->backbuffer_6dacd0;
+    out->blit_args[1] = 0x7d;
+    out->blit_args[2] = 0x15e;
+    out->blit_args[3] = 0x17f;
+    out->blit_args[4] = 0x14;
+    out->blit_args[5] = in->wing_target_6f7380;
+    out->blit_args[6] = 0x7d;
+    out->blit_args[7] = 0x15e;
+    out->commentary_calls = 1;
+    switch (command) {
+    case 1: out->commentary_args[0] = 0x37; break;
+    case 4: out->commentary_args[0] = 0x3a; break;
+    case 5: out->commentary_args[0] = 0x3b; break;
+    case 6: out->commentary_args[0] = 0x3c; break;
+    case 7: out->commentary_args[0] = 0x34; break;
+    case 8: out->commentary_args[0] = 0x35; break;
+    case 9: out->commentary_args[0] = 0x36; break;
+    case 10: out->commentary_args[0] = 0x38; break;
+    default: out->commentary_args[0] = 0x39; break;
+    }
+    out->commentary_args[1] = 1;
+    out->commentary_args[2] = 1;
+    if (command == 1) {
+        out->commentary_args[3] = race_command_driver_byte(in, param2);
+    } else {
+        out->commentary_args[3] = race_command_driver_byte(in, param1);
+    }
+    if (command == 6) out->commentary_args[4] = race_command_driver_byte(in, param2);
+    if (command == 7 || command == 8) {
+        out->commentary_args[4] = in->team_records[(uint32_t)team1 * 0xe78u];
+    }
+    if (in->commentary_dispatch != 0) {
+        out->commentary_reconstructed = 1;
+        out->commentary_result = gpm2_race_commentary_dispatch(
+            out->commentary_args[0], (uint32_t)out->commentary_args[1],
+            out->commentary_args[2], out->commentary_args[3], out->commentary_args[4],
+            out->commentary_args[5], out->commentary_args[6],
+            in->commentary_dispatch, &out->commentary);
+        if (out->commentary_result < 0) return -1;
+    }
+    (*in->index_647488)++;
+    out->queue_increment = 1;
+    return 1;
+}
+
+int32_t gpm2_race_command_media_callback(const gpm2_race_command_media_callback_in_t *in,
+                                          gpm2_race_command_media_callback_out_t *out) {
+    int32_t result;
+    if (in == 0 || out == 0 || in->command_6510d0 == 0 || in->command_cleanup == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_57b2ee != 0 &&
+        (in->callback_58abe0 != 0x00481250u || in->field_71be78 != 0)) {
+        return 1;
+    }
+    out->entered = 1;
+    out->command_processor_calls = 1;
+    if (in->command_processor != 0) {
+        result = gpm2_race_command_processor(in->command_processor, &out->command_processor);
+        out->command_processor_reconstructed = 1;
+        if (result < 0) return -1;
+    } else {
+        result = in->command_processor_result;
+    }
+    out->command_processor_result = result;
+    if (result == 0) {
+        *in->command_6510d0 = 1;
+        out->command_write = 1;
+        if (gpm2_race_command_cleanup(in->command_cleanup, &out->cleanup) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_weather_status_draw(const gpm2_race_weather_status_draw_in_t *in,
+                                       gpm2_race_weather_status_draw_out_t *out) {
+    static const int32_t weather_table[25] = {
+        0,0,1,1,1,
+        0,0,1,1,1,
+        3,3,2,2,2,
+        3,3,2,2,2,
+        3,3,2,2,2
+    };
+    gpm2_ui_line_strip_in_t strip_in;
+    gpm2_ui_border_draw_in_t border_in;
+    int32_t table_index;
+    const char *label;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->focus_helper_calls = 1;
+    out->focus_helper_arg = 0;
+    if (in->command_6510d0 != 0x14) return 1;
+    if (in->color_6dd4f8 == 0 || in->region_update == 0 || in->line_draw == 0 ||
+        in->text_render == 0) return -1;
+    if (in->current_weather_645fca < 0 || in->current_weather_645fca > 4 ||
+        in->target_weather_66d3b6 < 0 || in->target_weather_66d3b6 > 4) return -1;
+    out->entered = 1;
+    *in->color_6dd4f8 = 0xb;
+    out->color_writes++;
+    out->sprintf_arg = (int32_t)in->target_weather_66d3b6 + 1;
+    memcpy(out->weather_file, "weat0.pcx", 10);
+    out->weather_file[4] = (char)('0' + out->sprintf_arg);
+    if (gpm2_ui_window_region_update((int32_t)(intptr_t)out->weather_file, 0x34,
+                                      in->region_update, &out->region_update) < 0) return -1;
+    out->region_update_result = 1;
+    memset(&strip_in, 0, sizeof(strip_in));
+    strip_in.line_draw = in->line_draw;
+    out->strip_result = gpm2_ui_horizontal_line_strip(0x9d, 0x102, 0x13d, 0x112, 0x19,
+                                                       &strip_in, &out->strip);
+    if (out->strip_result < 0) return -1;
+    memset(&border_in, 0, sizeof(border_in));
+    border_in.line_draw = in->line_draw;
+    out->border_result = gpm2_ui_border_draw(0x9d, 0x102, 0x13d, 0x112, 0xb, 0xb, 0,
+                                              &border_in, &out->border);
+    if (out->border_result < 0) return -1;
+    *in->color_6dd4f8 = 0xb;
+    out->color_writes++;
+    table_index = (int32_t)in->target_weather_66d3b6 * 5 + (int32_t)in->current_weather_645fca;
+    out->weather_table_value = weather_table[table_index];
+    out->resource_id = 0x26b6 + out->weather_table_value;
+    label = in->weather_labels[out->weather_table_value];
+    if (label == 0) return -1;
+    out->loadstring_calls = 1;
+    out->loadstring_instance = in->resource_instance_6f7348;
+    {
+        int32_t copy_index;
+        for (copy_index = 0; copy_index < 0xff && label[copy_index] != 0; copy_index++) {
+            out->weather_label[copy_index] = label[copy_index];
+        }
+        out->weather_label[copy_index] = 0;
+    }
+    out->text_result = gpm2_ui_text_render(out->weather_label, 0xa0, 0x103, 0,
+                                            in->text_render, &out->text_render);
+    if (out->text_result < 0) return -1;
+    return 1;
 }
 
 int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_handler_in_t *in,
@@ -6332,8 +8128,16 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
             }
         }
         out->helper517340_calls = 1;
-        out->helper517340_result = in->helper517340_result;
-        if (in->helper517340_result == 0) {
+        if (in->command_processor != 0) {
+            result = gpm2_race_command_processor(in->command_processor,
+                                                 &out->command_processor);
+            out->command_processor_reconstructed = 1;
+            if (result < 0) return -1;
+        } else {
+            result = in->helper517340_result;
+        }
+        out->helper517340_result = result;
+        if (result == 0) {
             out->helper518200_calls = 1;
             if (in->command_cleanup != 0) {
                 out->command_cleanup_result = gpm2_race_command_cleanup(in->command_cleanup,
@@ -6593,3 +8397,4537 @@ int32_t gpm2_race_positive_queue_branch(const gpm2_race_positive_queue_branch_in
     }
     return 1;
 }
+
+int32_t gpm2_network_player_slots_reset(const gpm2_network_player_slots_reset_in_t *in,
+                                        gpm2_network_player_slots_reset_out_t *out) {
+    int32_t index;
+    if (in == 0 || out == 0 || in->slots_55dbe4 == 0 || in->slot_count != 7) return -1;
+    memset(out, 0, sizeof(*out));
+    for (index = 0; index < 7; index++) {
+        in->slots_55dbe4[index] = 0xffffffffu;
+        out->writes++;
+    }
+    return 1;
+}
+
+static int32_t network_callback_state_valid(const gpm2_network_callback_state_in_t *in) {
+    return in != 0 && in->first_57b2f2 != 0 && in->callback_57b2f6 != 0 && in->third_57b2fa != 0;
+}
+
+int32_t gpm2_network_callback_table_install(uint32_t first, uint32_t callback, uint32_t third,
+                                            const gpm2_network_callback_state_in_t *in,
+                                            gpm2_network_callback_table_install_out_t *out) {
+    if (!network_callback_state_valid(in) || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    *in->callback_57b2f6 = callback;
+    out->write_order[0] = 2;
+    *in->first_57b2f2 = first;
+    out->write_order[1] = 1;
+    *in->third_57b2fa = third;
+    out->write_order[2] = 3;
+    return 1;
+}
+
+int32_t gpm2_network_callback_first_set(uint32_t value, const gpm2_network_callback_state_in_t *in,
+                                        gpm2_network_callback_set_out_t *out) {
+    if (!network_callback_state_valid(in) || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    *in->first_57b2f2 = value;
+    out->write_lane = 1;
+    return 1;
+}
+
+int32_t gpm2_network_callback_set(uint32_t value, const gpm2_network_callback_state_in_t *in,
+                                  gpm2_network_callback_set_out_t *out) {
+    if (!network_callback_state_valid(in) || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    *in->callback_57b2f6 = value;
+    out->write_lane = 2;
+    return 1;
+}
+
+int32_t gpm2_network_callback_third_set(uint32_t value, const gpm2_network_callback_state_in_t *in,
+                                        gpm2_network_callback_set_out_t *out) {
+    if (!network_callback_state_valid(in) || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    *in->third_57b2fa = value;
+    out->write_lane = 3;
+    return 1;
+}
+
+int32_t gpm2_network_diagnostic_log(const gpm2_network_diagnostic_log_in_t *in,
+                                    gpm2_network_diagnostic_log_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_directplay_send(uint32_t arg1, uint32_t arg2, uint32_t arg3,
+                                     const uint8_t *payload, uint32_t arg5,
+                                     const gpm2_network_directplay_send_in_t *in,
+                                     gpm2_network_directplay_send_out_t *out) {
+    int32_t status = (int32_t)0x80004005u;
+    int32_t attempts = 10;
+    gpm2_network_diagnostic_log_in_t diagnostic_in;
+    gpm2_network_diagnostic_log_out_t diagnostic_out;
+    if (in == 0 || out == 0 || payload == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    memset(&diagnostic_in, 0, sizeof(diagnostic_in));
+    if (payload[0] == 3) {
+        diagnostic_in.message = "Sending '3'";
+        if (gpm2_network_diagnostic_log(&diagnostic_in, &diagnostic_out) == 1) out->diagnostic_calls++;
+        status++;
+    }
+    out->status_initial = status;
+    while (in->dplay_71eaa4 != 0 && status < 0 && attempts != 0) {
+        int32_t call_index = out->send_calls;
+        uint32_t *args = out->send_args[call_index];
+        args[0] = in->dplay_71eaa4;
+        args[1] = arg1;
+        args[2] = arg2;
+        args[3] = arg3;
+        args[4] = (uint32_t)(uintptr_t)payload;
+        args[5] = arg5;
+        out->send_calls++;
+        status = call_index < in->send_result_count ? in->send_results[call_index] : 0;
+        attempts--;
+        if (status < 0) {
+            diagnostic_in.message = "Send failed - dplay:365";
+            if (gpm2_network_diagnostic_log(&diagnostic_in, &diagnostic_out) == 1) out->diagnostic_calls++;
+            out->sleep_milliseconds[out->sleep_calls] = 200;
+            out->sleep_calls++;
+        }
+    }
+    out->attempts_remaining = attempts;
+    return status;
+}
+
+int32_t gpm2_network_dialog_end(const gpm2_network_dialog_end_in_t *in,
+                                gpm2_network_dialog_end_out_t *out) {
+    if (in == 0 || out == 0 || in->dialog_56c6a0 == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (*in->dialog_56c6a0 != 0) {
+        out->enddialog_calls = 1;
+        out->dialog = *in->dialog_56c6a0;
+        out->result_arg = 0;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_slot_global_free(int32_t slot,
+                                      const gpm2_network_slot_global_free_in_t *in,
+                                      gpm2_network_slot_global_free_out_t *out) {
+    uint8_t *record;
+    uint32_t active;
+    uint32_t handle;
+    uint32_t zero = 0;
+    if (in == 0 || out == 0 || in->table_55d430 == 0 || slot < 0 ||
+        slot > (in->table_capacity - 0x20) / 50) return -1;
+    memset(out, 0, sizeof(*out));
+    record = in->table_55d430 + slot * 50;
+    memcpy(&active, record, 4);
+    if (active == 0) return 0;
+    memcpy(&handle, record + 0x1c, 4);
+    out->globalfree_calls = 1;
+    out->globalfree_handle = handle;
+    memcpy(record, &zero, 4);
+    return 1;
+}
+
+int32_t gpm2_network_window_position(uint32_t window, uint32_t parent,
+                                     const gpm2_network_window_position_in_t *in,
+                                     gpm2_network_window_position_out_t *out) {
+    int32_t adjusted_right;
+    int32_t adjusted_bottom;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->getclientrect_windows[0] = parent;
+    out->getclientrect_windows[1] = window;
+    out->getclientrect_calls = 2;
+    out->metric_calls[0] = 8;
+    out->metric_calls[1] = 4;
+    out->metric_calls[2] = 7;
+    adjusted_bottom = in->child_rect.bottom + in->metric8 * 2 + in->metric4;
+    adjusted_right = in->child_rect.right + in->metric7 * 2;
+    out->desktop_calls = 1;
+    out->setwindowpos_calls = 1;
+    out->setwindowpos_window = window;
+    out->x = (in->desktop_rect.right - adjusted_right) / 2;
+    out->y = (in->desktop_rect.bottom - adjusted_bottom) / 3;
+    out->cx = 0;
+    out->cy = 0;
+    out->flags = 1;
+    return 1;
+}
+
+static uint32_t network_read_u32(const uint8_t *bytes) {
+    uint32_t value;
+    memcpy(&value, bytes, 4);
+    return value;
+}
+
+static void network_write_u32(uint8_t *bytes, uint32_t value) {
+    memcpy(bytes, &value, 4);
+}
+
+static void network_self_send_event(gpm2_network_self_message_out_t *out, int32_t type,
+                                    uint32_t target, uint32_t var1, uint32_t var2) {
+    int32_t index = out->networksend_calls++;
+    out->networksend_types[index] = type;
+    out->networksend_targets[index] = target;
+    out->networksend_var1[index] = var1;
+    out->networksend_var2[index] = var2;
+}
+
+int32_t gpm2_network_self_message(const uint8_t *header, uint8_t *payload,
+                                  const gpm2_network_self_message_in_t *in,
+                                  gpm2_network_self_message_out_t *out) {
+    uint32_t type;
+    uint32_t sender;
+    if (header == 0 || payload == 0 || in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    type = network_read_u32(header + 2);
+    sender = network_read_u32(header + 0xa);
+    out->case_type = (int32_t)type;
+    switch (type) {
+    case 0:
+        out->sendmessage_messages[0] = 0x180;
+        out->sendmessage_wparams[0] = 0;
+        out->sendmessage_messages[1] = 0x186;
+        out->sendmessage_wparams[1] = in->sendmessage_result;
+        out->sendmessage_calls = 2;
+        if (sender != in->own_player_57b2e6) {
+            if (in->beep_enabled_71b958 != 0) out->messagebeep_calls = 1;
+            if (in->top_enabled_71b95c != 0) out->bringwindowtop_calls = 1;
+            if (in->position_enabled_71b960 != 0) {
+                out->position_calls = 1;
+                if (gpm2_network_window_position(in->dialog_window_57b2d2, in->main_window_6e932c,
+                                                 &in->position, &out->position) < 0) return -1;
+            }
+        }
+        break;
+    case 3: {
+        if (in->callback_first_57b2f2 != 0) out->callback_slots[out->callback_events++] = 1;
+        network_self_send_event(out, 4, sender, in->callback_local[0], 0);
+        out->networksend_var1_is_local[out->networksend_calls - 1] = 1;
+        break;
+    }
+    case 4: {
+        uint32_t offset;
+        if (in->value_55d540 == 0 || in->limit_55d548 == 0 || in->count_55d54c == 0 ||
+            in->queue_55d530 == 0) return -1;
+        network_write_u32(payload + 0x14, 1);
+        network_write_u32(payload + 0x10, *in->value_55d540);
+        offset = 0x20 + sender * 24;
+        if (sender > 8 || offset + 24 > (uint32_t)in->queue_capacity) return -1;
+        memcpy(in->queue_55d530 + offset, payload, 24);
+        out->queue_copy_calls = 1;
+        (*in->count_55d54c)++;
+        if (*in->limit_55d548 <= *in->count_55d54c && in->queue_callback_55d5b0 != 0 &&
+            *in->limit_55d548 != 0) out->queue_callback_calls = 1;
+        break;
+    }
+    case 5: {
+        if (in->callback_third_57b2fa != 0) out->callback_slots[out->callback_events++] = 3;
+        network_self_send_event(out, 6, sender, in->callback_local[3], in->callback_local[0]);
+        break;
+    }
+    case 6:
+        if (in->custom_55dbb0 != 0) out->callback_slots[out->callback_events++] = 4;
+        break;
+    case 7:
+        if (in->callback_first_57b2f2 != 0) out->callback_slots[out->callback_events++] = 1;
+        break;
+    case 8: {
+        uint32_t slot;
+        uint32_t count;
+        uint32_t byte_index;
+        gpm2_network_slot_global_free_in_t free_in;
+        gpm2_network_dialog_end_in_t end_in;
+        if (in->slots_55d430 == 0 || in->dialog_56c6a0 == 0) return -1;
+        slot = network_read_u32(payload);
+        if (slot >= 0x1000000u) return -1;
+        byte_index = slot * 50 + sender + 0x14;
+        if (slot * 50 + 0x22 > (uint32_t)in->slot_capacity || byte_index >= (uint32_t)in->slot_capacity) return -1;
+        in->slots_55d430[byte_index] = 1;
+        count = network_read_u32(in->slots_55d430 + slot * 50 + 0xc) - 1;
+        network_write_u32(in->slots_55d430 + slot * 50 + 0xc, count);
+        if (count == 0) {
+            memset(&free_in, 0, sizeof(free_in));
+            free_in.table_55d430 = in->slots_55d430;
+            free_in.table_capacity = in->slot_capacity;
+            out->slot_free_calls = 1;
+            if (gpm2_network_slot_global_free((int32_t)slot, &free_in, &out->slot_free) < 0) return -1;
+            if ((in->slots_55d430[slot * 50 + 0x21] & 1) != 0) {
+                memset(&end_in, 0, sizeof(end_in));
+                end_in.dialog_56c6a0 = in->dialog_56c6a0;
+                out->dialog_end_calls = 1;
+                if (gpm2_network_dialog_end(&end_in, &out->dialog_end) < 0) return -1;
+            }
+        }
+        break;
+    }
+    case 10:
+        network_self_send_event(out, 9, sender, network_read_u32(payload), 0);
+        break;
+    case 1:
+    case 9:
+        break;
+    case 2:
+    default:
+        if (in->callback_57b2f6 != 0) out->callback_slots[out->callback_events++] = 2;
+        break;
+    }
+    return 1;
+}
+
+static int32_t gpm2_network_payload_select(uint32_t type, const gpm2_network_send_in_t *in,
+                                           uint8_t *scalar, uint8_t **payload,
+                                           int32_t *size) {
+    *payload = in->payload;
+    switch (type) {
+    case 0: {
+        int32_t length = 0;
+        if (in->payload == 0) return -1;
+        while (length < in->payload_capacity && in->payload[length] != 0) length++;
+        if (length == in->payload_capacity) return -1;
+        *size = length + 1;
+        return 1;
+    }
+    case 1: *size = 0; return 1;
+    case 3: case 7: *size = 0x84; break;
+    case 4: *size = 0x18; break;
+    case 5: *size = 0x1c; break;
+    case 6: *size = (int32_t)in->var2; break;
+    case 8: case 10:
+        network_write_u32(scalar, in->var1);
+        *payload = scalar;
+        *size = 4;
+        return 1;
+    case 9:
+        *size = (int32_t)in->type9_payload_size;
+        break;
+    default:
+        *size = (int32_t)in->var2;
+        break;
+    }
+    if (*size < 0 || *size > in->payload_capacity || (*size != 0 && in->payload == 0)) return -1;
+    return 1;
+}
+
+int32_t gpm2_network_send(uint32_t type, uint32_t priority, int32_t target, uint32_t flags,
+                          const gpm2_network_send_in_t *in, gpm2_network_send_out_t *out) {
+    uint32_t slots[7];
+    gpm2_network_player_slots_reset_in_t slots_in;
+    uint8_t scalar[4] = {0, 0, 0, 0};
+    uint8_t *payload = 0;
+    int32_t payload_size = 0;
+    int32_t start;
+    int32_t end;
+    int32_t recipient;
+    uint8_t header[18];
+    uint8_t packet[2048];
+    if (in == 0 || out == 0 || in->reentry_71b9e0 == 0 || in->send_state_55dc00 == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    memset(header, 0, sizeof(header));
+    if (in->suppress_71b944 == 0 && in->mode_57b2ee == 1) return 0;
+    if (*in->reentry_71b9e0 == 0) *in->reentry_71b9e0 = 1;
+    if (in->mode_57b2ee == 0x63 || in->mode_57b2ee == 1) {
+        if (in->interface_57b2ca == 0 || in->interface_child_present == 0) return 0;
+        if (priority == 2 && in->flood_count_57b294 > 0x1e) return 0;
+    }
+    memset(slots, 0, sizeof(slots));
+    memset(&slots_in, 0, sizeof(slots_in));
+    slots_in.slots_55dbe4 = slots;
+    slots_in.slot_count = 7;
+    if (gpm2_network_player_slots_reset(&slots_in, &out->slot_reset) < 0) return -1;
+    if (in->mode_57b2ee == 0x63 || in->mode_57b2ee == 1) out->interface_flush_calls = 1;
+    *in->send_state_55dc00 = 0;
+    switch (target) {
+    case 0xfb: case 0xfe: start = 0; end = (int32_t)in->player_count_57b2ea - 1; break;
+    case 0xfc: start = 0; end = 0; break;
+    case 0xfd: start = 1; end = (int32_t)in->player_count_57b2ea - 1; break;
+    case 0xff: start = (int32_t)in->own_player_57b2e6; end = start; break;
+    default:
+        start = target; end = target;
+        if (target < 0 || (uint32_t)target >= in->player_count_57b2ea) {
+            *in->send_state_55dc00 = 0;
+            return 0;
+        }
+        break;
+    }
+    out->recipient_start = start;
+    out->recipient_end = end;
+    if (gpm2_network_payload_select(type, in, scalar, &payload, &payload_size) < 0) return -1;
+    out->payload_size = payload_size;
+    if (payload_size + 0x13 > (int32_t)sizeof(packet)) return -1;
+    header[0] = 0x1f;
+    header[1] = in->header_byte1;
+    network_write_u32(header + 2, type);
+    network_write_u32(header + 6, (uint32_t)payload_size);
+    network_write_u32(header + 10, in->own_player_57b2e6);
+    memcpy(header + 14, in->header_tail, 4);
+    memcpy(out->header, header, sizeof(header));
+    if (type == 3) {
+        if (payload == 0 || in->queue_55d530 == 0 || in->type3copy_56c6b0 == 0 ||
+            in->limit_55d548 == 0 || in->queue_capacity < 0x84 || in->type3copy_capacity < 0x84) return -1;
+        for (recipient = start; recipient <= end; recipient++) {
+            if ((uint32_t)recipient != in->own_player_57b2e6 || target != 0xfe) {
+                uint32_t count = network_read_u32(payload + 0x18) + 1;
+                network_write_u32(payload + 0x18, count);
+                if (!in->payload_is_queue_55d530) (*in->limit_55d548)++;
+            }
+        }
+        memcpy(in->type3copy_56c6b0, in->queue_55d530, 0x84);
+    } else if (in->type3copy_56c6b0 != 0 && in->type3copy_capacity >= 0x20) {
+        network_write_u32(in->type3copy_56c6b0 + 0x18, 0);
+        network_write_u32(in->type3copy_56c6b0 + 0x1c, 0);
+    }
+    for (recipient = start; recipient <= end; recipient++) {
+        if ((uint32_t)recipient == in->own_player_57b2e6) {
+            if (target != 0xfe) {
+                gpm2_network_self_message_in_t self_in;
+                if (in->self == 0) return -1;
+                self_in = *in->self;
+                out->self_calls++;
+                if (gpm2_network_self_message(header, (uint8_t *)payload, &self_in, &out->self) < 0) return -1;
+            }
+        } else {
+            int32_t index = out->remote_send_calls;
+            int32_t status;
+            if ((uint32_t)recipient >= (uint32_t)in->player_id_count ||
+                in->own_player_57b2e6 >= (uint32_t)in->player_id_count) return -1;
+            packet[0] = 0;
+            memcpy(packet + 1, header, 0x12);
+            if (payload_size != 0) memcpy(packet + 0x13, payload, (size_t)payload_size);
+            status = gpm2_network_directplay_send(in->player_ids[in->own_player_57b2e6],
+                                                  in->player_ids[recipient], 1, packet,
+                                                  (uint32_t)(payload_size + 0x13),
+                                                  &in->directplay, &out->directplay);
+            out->remote_send_calls++;
+            out->remote_recipients[index] = recipient;
+            out->remote_packet_sizes[index] = payload_size + 0x13;
+            out->direct_statuses[index] = status;
+            if (status < 0) {
+                out->failure_diagnostic_calls++;
+            } else {
+                if (in->callback_57b2f6 == 0) return -1;
+                out->success_callback_events++;
+            }
+        }
+    }
+    *in->reentry_71b9e0 = 0;
+    if ((flags & 8) != 0 || type == 9) {
+        out->unlock_calls = 1;
+        out->unlock_handle = in->unlock_handle;
+    }
+    return (int32_t)network_read_u32(header + 14);
+}
+
+int32_t gpm2_network_interface_status_read(uint32_t arg2, uint32_t arg3,
+                                           const gpm2_network_interface_status_read_in_t *in,
+                                           gpm2_network_interface_status_read_out_t *out) {
+    int32_t result;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->interface_57b2ca == 0) return 0;
+    out->method_calls = 1;
+    out->method_arg2 = arg2;
+    out->method_arg3 = arg3;
+    out->method_vtable_offset = 0x5c;
+    result = in->child_method_result;
+    if (in->child_status < 0) result = -result;
+    return result;
+}
+
+int32_t gpm2_network_status_forward(uint32_t target, uint32_t flags,
+                                    const uint8_t *source, uint32_t callback,
+                                    const gpm2_network_status_forward_in_t *in,
+                                    gpm2_network_status_forward_out_t *out) {
+    uint32_t priority = 0;
+    if (in == 0 || out == 0 || source == 0 || in->storage_55dbb0 == 0 ||
+        in->storage_capacity < 0x1c) return -1;
+    memset(out, 0, sizeof(*out));
+    network_write_u32(in->storage_55dbb0, callback);
+    memcpy(in->storage_55dbb0 + 4, source, 24);
+    if ((flags & 1) != 0) {
+        priority |= 1;
+        flags &= 0xfffffffeu;
+    }
+    flags |= 4;
+    out->network_send_calls = 1;
+    out->priority = (int32_t)priority;
+    out->target = target;
+    out->flags = flags;
+    if (in->network_send != 0) {
+        gpm2_network_send_in_t network_in = *in->network_send;
+        network_in.payload = in->storage_55dbb0;
+        network_in.payload_capacity = 0x1c;
+        out->network_reconstructed = 1;
+        if (gpm2_network_send(5, priority, (int32_t)target, flags, &network_in, &out->network) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_session_reset(const gpm2_network_session_reset_in_t *in,
+                                   gpm2_network_session_reset_out_t *out) {
+    uint32_t offset;
+    if (in == 0 || out == 0) return -1;
+    offset = in->own_player_57b2e6 * 34u;
+    if (in->players_589f00 == 0 || offset >= (uint32_t)in->players_capacity) return -1;
+    memset(out, 0, sizeof(*out));
+    out->value_57b3c8 = 10;
+    out->value_55dbcc = 10;
+    out->value_57b3cc = 0;
+    out->value_57b294 = 0;
+    out->byte_55dbd0 = 0;
+    out->byte_71b940 = 0;
+    out->byte_54e7fa = in->players_589f00[offset] == 1 ? 1 : 0;
+    return 1;
+}
+
+int32_t gpm2_network_session_close(const gpm2_network_session_close_in_t *in,
+                                   gpm2_network_session_close_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->dialog_55d5c4 == 0) return 1;
+    out->destroy_window_calls = 1;
+    out->destroyed_dialog = in->dialog_55d5c4;
+    out->dialog_after = 0;
+    out->helper_50a6f0_calls = 1;
+    out->helper_509e50_calls = 1;
+    out->helper_509e50_arg = 0x7f00;
+    if (in->callback_55d69c != 0) {
+        out->callback_calls = 1;
+        out->callback_arg = in->close_state_55d5c8 == 0 ? 1u : 0u;
+    }
+    if (in->extra_state_55d5d0 != 0) out->helper_50ab30_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_worker_close(const gpm2_network_worker_close_in_t *in,
+                                  gpm2_network_worker_close_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->worker_after = 0;
+    out->thread_after = in->thread_71b94c;
+    if (in->thread_71b94c != 0) {
+        out->close_calls = 1;
+        out->close_first_arg = 0;
+        out->close_second_arg = in->thread_71b94c;
+        if (in->close_result != 0) out->thread_after = 0;
+    }
+    return 1;
+}
+
+uint32_t gpm2_ui_cursor_override(uint32_t cursor_id,
+                                 const gpm2_ui_cursor_override_in_t *in,
+                                 gpm2_ui_cursor_override_out_t *out) {
+    uint32_t cursor;
+    if (in == 0 || out == 0) return 0xffffffffu;
+    memset(out, 0, sizeof(*out));
+    out->initial_calls = 1;
+    out->initial_arg = 0;
+    out->window_long_calls = 1;
+    out->window_long_window = in->window_6e932c;
+    out->window_long_index = -12;
+    out->pre_cursor_calls = 1;
+    out->pre_cursor_value = in->window_long_result;
+    out->load_cursor_calls = 1;
+    out->load_cursor_instance = 0;
+    out->load_cursor_id = cursor_id;
+    cursor = in->load_cursor_result & 0xffffu;
+    out->set_class_calls = 1;
+    out->set_class_window = in->window_6e932c;
+    out->set_class_index = -12;
+    out->set_class_value = cursor;
+    out->set_cursor_calls = 1;
+    out->set_cursor_value = cursor;
+    out->final_calls = 1;
+    out->final_arg = 1;
+    return in->set_cursor_result;
+}
+
+int32_t gpm2_windows_version_supported(const gpm2_windows_version_supported_in_t *in,
+                                       gpm2_windows_version_supported_out_t *out) {
+    uint32_t version;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->get_version_calls = 1;
+    version = in->version_result;
+    if ((version & 0xffu) >= 4) return 1;
+    if (((version & 0xffffu) >> 8) == 0x5f) return 1;
+    return 0;
+}
+
+int32_t gpm2_network_hidden_window_create(uint32_t parent,
+                                          const gpm2_network_hidden_window_create_in_t *in,
+                                          gpm2_network_hidden_window_create_out_t *out) {
+    int32_t supported;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    {
+        gpm2_windows_version_supported_in_t version_in;
+        gpm2_windows_version_supported_out_t version_out;
+        version_in.version_result = in->version_result;
+        supported = gpm2_windows_version_supported(&version_in, &version_out);
+        if (supported < 0) return -1;
+    }
+    out->version_calls = 1;
+    out->window_long_calls = 1;
+    out->window_long_window = parent;
+    out->window_long_index = -6;
+    out->create_calls = 1;
+    out->ex_style = 0;
+    out->x = 0;
+    out->y = 0;
+    out->parent = parent;
+    out->menu = 0;
+    out->instance = in->instance_result;
+    out->param = 0;
+    if (supported != 0) {
+        out->class_value = 0x71be60;
+        out->name_value = 0;
+        out->style = 0x50800084u;
+        out->width = 0x80000000u;
+        out->height = 0x80000000u;
+    } else {
+        out->class_value = 0x71be6c;
+        out->name_value = 0x71be68;
+        out->style = 0x50800080u;
+        out->width = 5;
+        out->height = 5;
+    }
+    return 1;
+}
+
+static int32_t compiled_out_network_table_result(gpm2_compiled_out_noop_out_t *out) {
+    if (out == 0) return -1;
+    out->calls++;
+    return 1;
+}
+
+int32_t gpm2_network_table_reset_compiled_out(gpm2_compiled_out_noop_out_t *out) {
+    return compiled_out_network_table_result(out);
+}
+
+int32_t gpm2_network_table_add_compiled_out(uint32_t value, uint32_t player,
+                                            gpm2_compiled_out_noop_out_t *out) {
+    (void)value; (void)player;
+    return compiled_out_network_table_result(out);
+}
+
+int32_t gpm2_network_table_check_compiled_out(gpm2_compiled_out_noop_out_t *out) {
+    return compiled_out_network_table_result(out);
+}
+
+int32_t gpm2_network_table_test_compiled_out(int32_t player,
+                                             gpm2_compiled_out_noop_out_t *out) {
+    (void)player;
+    return compiled_out_network_table_result(out);
+}
+
+int32_t gpm2_network_table_pop_compiled_out(gpm2_compiled_out_noop_out_t *out) {
+    return compiled_out_network_table_result(out);
+}
+
+static int32_t network_state_write(gpm2_network_state_flag_out_t *out,
+                                   uint32_t table_counter, uint32_t flag) {
+    if (out == 0) return -1;
+    out->value_54e6b8 = table_counter;
+    out->value_55dc0c = flag;
+    return 1;
+}
+
+int32_t gpm2_network_table_counter_clear(gpm2_network_state_flag_out_t *out) {
+    return network_state_write(out, 0, out != 0 ? out->value_55dc0c : 0);
+}
+
+int32_t gpm2_network_state_flag_set(gpm2_network_state_flag_out_t *out) {
+    return network_state_write(out, out != 0 ? out->value_54e6b8 : 0, 1);
+}
+
+int32_t gpm2_network_state_flag_clear(gpm2_network_state_flag_out_t *out) {
+    return network_state_write(out, out != 0 ? out->value_54e6b8 : 0, 0);
+}
+
+int32_t gpm2_network_state_flag_is_clear(const gpm2_network_state_flag_in_t *in,
+                                         gpm2_network_state_flag_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    return in->flag_55dc0c == 0 ? 1 : 0;
+}
+
+uint32_t gpm2_network_state_flag_get(const gpm2_network_state_flag_in_t *in,
+                                     gpm2_network_state_flag_out_t *out) {
+    if (in == 0 || out == 0) return 0xffffffffu;
+    return in->flag_55dc0c;
+}
+
+int32_t gpm2_network_message_worker_close(const gpm2_network_message_worker_close_in_t *in,
+                                          gpm2_network_message_worker_close_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->worker_after = 0;
+    out->thread_after = in->thread_71b9f4;
+    out->pending_after = in->pending_71b9f8;
+    if (in->thread_71b9f4 != 0) {
+        out->close_calls = 1;
+        if (in->close_result != 0) out->thread_after = 0;
+    }
+    if (in->network_mode_57b2ee != 0) {
+        if (in->pending_71b9f8 != 0) out->helper_533c90_calls = 1;
+        out->cursor_restore_calls = 1;
+        out->cursor_restore_arg = 0x7f00;
+        out->helper_507c30_calls = 1;
+        if (in->helper_507c30_result == 0) {
+            gpm2_network_state_flag_out_t flag_out;
+            memset(&flag_out, 0, sizeof(flag_out));
+            if (gpm2_network_state_flag_clear(&flag_out) < 0) return -1;
+            out->flag_clear_calls = 1;
+        }
+    }
+    out->pending_after = 0;
+    return 1;
+}
+
+static int32_t network_system_message_send(uint32_t type,
+                                           const gpm2_network_system_message_in_t *in,
+                                           gpm2_network_system_message_out_t *out) {
+    if (in == 0 || out == 0 || in->message_6dc7e0 == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->network_send_calls = 1;
+    out->type = type;
+    out->priority = 0;
+    out->target = 0xfd;
+    out->flags = 0;
+    out->payload_size = 2;
+    if (in->network_send != 0) {
+        gpm2_network_send_in_t network_in = *in->network_send;
+        network_in.payload = (uint8_t *)in->message_6dc7e0;
+        network_in.payload_capacity = 2;
+        network_in.var2 = 2;
+        out->network_reconstructed = 1;
+        if (gpm2_network_send((int32_t)type, 0, 0xfd, 0, &network_in, &out->network) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_system_message_fa(const gpm2_network_system_message_in_t *in,
+                                       gpm2_network_system_message_out_t *out) {
+    return network_system_message_send(0xfa, in, out);
+}
+
+int32_t gpm2_network_system_message_fb(const gpm2_network_system_message_in_t *in,
+                                       gpm2_network_system_message_out_t *out) {
+    return network_system_message_send(0xfb, in, out);
+}
+
+int32_t gpm2_network_message_worker_shutdown(const gpm2_network_message_worker_shutdown_in_t *in,
+                                             gpm2_network_message_worker_shutdown_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->close_calls = 1;
+    out->close_reconstructed = 1;
+    if (gpm2_network_message_worker_close(&in->close, &out->close) < 0) return -1;
+    out->pending_after = 0;
+    return 1;
+}
+
+int32_t gpm2_network_message_worker_start(const gpm2_network_message_worker_start_in_t *in,
+                                          gpm2_network_message_worker_start_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0) return 1;
+    out->close_calls = 1;
+    if (gpm2_network_message_worker_close(&in->close, &out->close) < 0) return -1;
+    out->worker_after = 0x50ad10;
+    out->thread_create_calls = 1;
+    out->thread_args[0] = 0;
+    out->thread_args[1] = 0;
+    out->thread_args[2] = 0xfa0;
+    out->thread_args[3] = 0x50ad10;
+    out->thread_after = in->thread_create_result;
+    out->pending_after = 0;
+    return 1;
+}
+
+int32_t gpm2_network_constant_one(void) { return 1; }
+
+int32_t gpm2_network_modal_enable(gpm2_network_modal_out_t *out) {
+    if (out == 0) return -1;
+    out->byte_57b2c8 = 1;
+    return 1;
+}
+
+int32_t gpm2_network_modal_disable(gpm2_network_modal_out_t *out) {
+    if (out == 0) return -1;
+    out->byte_57b2c8 = 0;
+    return 1;
+}
+
+int32_t gpm2_network_modal_window_close(uint32_t window, gpm2_network_modal_out_t *out) {
+    if (out == 0) return -1;
+    if (window == 0) return 0;
+    out->close_calls++;
+    out->closed_window = window;
+    return 1;
+}
+
+static int32_t network_player_table_valid(const gpm2_network_player_table_in_t *in,
+                                          gpm2_network_player_table_out_t *out) {
+    return in != 0 && out != 0 && in->players_589f00 != 0 && in->players_capacity >= 34 * 4;
+}
+
+int32_t gpm2_network_player_add(const uint8_t *record,
+                                const gpm2_network_player_table_in_t *in,
+                                gpm2_network_player_table_out_t *out) {
+    int32_t own;
+    if (!network_player_table_valid(in, out) || record == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->player_count_57b2ea >= 4) return -1;
+    own = (int16_t)(record[2] | ((uint32_t)record[3] << 8));
+    if (own < 0 || own >= 4) return -1;
+    memcpy(in->players_589f00 + own * 34, record, 34);
+    out->own_after = own;
+    return own;
+}
+
+int32_t gpm2_network_player_remove(int32_t index,
+                                   const gpm2_network_player_table_in_t *in,
+                                   gpm2_network_player_table_out_t *out) {
+    int32_t i;
+    int32_t own = in != 0 ? in->own_player_57b2e6 : 0;
+    if (!network_player_table_valid(in, out)) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->player_count_57b2ea <= index) return -1;
+    for (i = index; in->player_count_57b2ea > i; i++) {
+        if (i < 0 || i + 1 >= 4) return -1;
+        memmove(in->players_589f00 + i * 34, in->players_589f00 + (i + 1) * 34, 34);
+        if (own == i + 1) own--;
+    }
+    if (index == 0) in->players_589f00[0] = 1;
+    out->own_after = own;
+    out->first_byte_after = in->players_589f00[0];
+    return 1;
+}
+
+static void network_queue_write_u32(uint8_t *bytes, uint32_t value) {
+    memcpy(bytes, &value, 4);
+}
+
+int32_t gpm2_network_queue_message_send(uint32_t target, uint32_t flags,
+                                        const uint8_t *source, uint32_t callback,
+                                        const gpm2_network_queue_message_in_t *in,
+                                        gpm2_network_queue_message_out_t *out) {
+    uint32_t type;
+    int32_t i;
+    if (in == 0 || out == 0 || source == 0 || in->block_55d530 == 0 || in->block_capacity < 0x84) return -1;
+    memset(out, 0, sizeof(*out));
+    out->callback_after = callback;
+    network_queue_write_u32(in->block_55d530 + 0x18, 0);
+    network_queue_write_u32(in->block_55d530 + 0x1c, 0);
+    for (i = 0; i < 4; i++) network_queue_write_u32(in->block_55d530 + 0x34 + i * 24, 0);
+    memcpy(in->block_55d530, source, 24);
+    if (callback == 0) {
+        type = 7;
+    } else {
+        type = 3;
+        flags |= 2;
+    }
+    out->network_send_calls = 1;
+    out->type = type;
+    out->priority = 1;
+    out->target = target;
+    out->flags = flags;
+    out->payload_size = 0x84;
+    if (in->network_send != 0) {
+        gpm2_network_send_in_t network_in = *in->network_send;
+        network_in.payload = in->block_55d530;
+        network_in.payload_capacity = 0x84;
+        out->network_reconstructed = 1;
+        if (gpm2_network_send(type, 1, (int32_t)target, flags, &network_in, &out->network) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_queue_message_send0(uint32_t target, uint32_t flags,
+                                         const uint8_t *source,
+                                         const gpm2_network_queue_message_in_t *in,
+                                         gpm2_network_queue_message_out_t *out) {
+    return gpm2_network_queue_message_send(target, flags, source, 0, in, out);
+}
+
+int32_t gpm2_network_session_dialog_active(uint32_t dialog) {
+    return dialog != 0 ? 1 : 0;
+}
+
+int32_t gpm2_network_session_ui_close(const gpm2_network_session_ui_close_in_t *in,
+                                      gpm2_network_session_ui_close_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->mode_during = 0xb;
+    out->string_load_calls = 1;
+    out->string_load_window = in->window_6f7348;
+    out->dialog_helper_calls = 1;
+    out->dialog_helper_args[0] = 0x6dace0;
+    out->dialog_helper_args[1] = 1;
+    out->dialog_helper_args[2] = 0;
+    out->worker_close_calls = 1;
+    if (gpm2_network_message_worker_close(&in->close, &out->worker_close) < 0) return -1;
+    out->mode_after = in->mode_byte_6e8ef0;
+    return 1;
+}
+
+static int32_t network_resolution_allowed(uint32_t value) {
+    return value == 0x52c400u || value == 0x481250u;
+}
+
+int32_t gpm2_network_session_open_gate(const char *name, uint32_t arg2, uint32_t arg3,
+                                       const gpm2_network_session_open_gate_in_t *in,
+                                       gpm2_network_session_open_gate_out_t *out) {
+    int32_t allowed;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->close_calls = 1;
+    out->close_reconstructed = 1;
+    if (gpm2_network_session_close(&in->close, &out->close) < 0) return -1;
+    if (in->mode_byte_6e8ef0 == 10) return 0;
+    allowed = 1;
+    if (in->graphics_mode_66dc37 != 0 &&
+        !network_resolution_allowed(in->resolution_695f00) &&
+        !network_resolution_allowed(in->resolution_58abe0)) allowed = 0;
+    if (!allowed) return 0;
+    out->create_calls = 1;
+    out->create_args[0] = (uint32_t)(uintptr_t)name;
+    out->create_args[1] = arg2;
+    out->create_args[2] = arg3;
+    if (in->create != 0) {
+        int32_t result;
+        out->create_reconstructed = 1;
+        result = gpm2_network_session_create(name, arg2, arg3, in->create, &out->create);
+        return result;
+    }
+    return in->create_result;
+}
+
+int32_t gpm2_network_session_create(const char *name, uint32_t arg2, uint32_t arg3,
+                                    const gpm2_network_session_create_in_t *in,
+                                    gpm2_network_session_create_out_t *out) {
+    uint32_t stack_size;
+    if (in == 0 || out == 0 || name == 0 || in->session_block_55d5c0 == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->busy_71b974 != 0) return 0;
+    out->close_calls = 1;
+    {
+        gpm2_network_session_close_out_t close_out;
+        if (gpm2_network_session_close(&in->close, &close_out) < 0) return -1;
+    }
+    if (strlen(name) + 1 + 0x14 > (size_t)in->session_block_capacity) return -1;
+    memcpy(in->session_block_55d5c0 + 0x14, name, strlen(name) + 1);
+    network_queue_write_u32(in->session_block_55d5c0, 0x507650);
+    out->dialog_create_calls = 1;
+    out->dialog_args[0] = in->instance_result;
+    out->dialog_args[1] = 0x6d;
+    out->dialog_args[2] = in->parent_57b2c0;
+    out->dialog_args[3] = 0x507650;
+    out->dialog_args[4] = 2;
+    out->value_55d5cc = arg2;
+    out->value_55d69c = arg3;
+    out->value_55d5c8 = 0;
+    out->value_55d5d0 = 0;
+    out->flag_get_calls = 1;
+    if (in->flag_55dc0c == 0) {
+        out->flag_set_calls = 1;
+        out->value_55d5d0 = 1;
+    }
+    out->cursor_calls = 1;
+    out->cursor_arg = 0x7f02;
+    out->worker_after = 0x50a690;
+    stack_size = (in->own_player_57b2e6 == 0 || in->graphics_mode_66dc37 == 0) ? 0x61a8 : 0x3a98;
+    out->thread_create_calls = 1;
+    out->thread_args[0] = 0;
+    out->thread_args[1] = 1;
+    out->thread_args[2] = stack_size;
+    out->thread_args[3] = 0x50a690;
+    out->thread_after = in->thread_create_result;
+    return (int32_t)in->dialog_create_result;
+}
+
+int32_t gpm2_network_mode99_wait_window(uint32_t arg,
+                                        const gpm2_network_mode99_wait_window_in_t *in,
+                                        gpm2_network_mode99_wait_window_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee != 0x63 && in->network_mode_57b2ee != 1) return 1;
+    out->first_cursor_calls = 1;
+    out->first_cursor_arg = 0x7f02;
+    out->busy_during = 1;
+    out->helper_537790_calls = 1;
+    out->helper_arg = arg;
+    out->busy_after = 0;
+    out->second_cursor_calls = 1;
+    out->second_cursor_arg = in->first_cursor_result & 0xffffu;
+    return 1;
+}
+
+static uint32_t network_timer_read_u32(const uint8_t *bytes) {
+    uint32_t value;
+    memcpy(&value, bytes, 4);
+    return value;
+}
+
+int32_t gpm2_network_timer_close_callback(const gpm2_network_timer_chain_in_t *in,
+                                          gpm2_network_timer_chain_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    out->kill_timer_calls++;
+    out->kill_args[0] = 0;
+    out->kill_args[1] = in->timer_55d424;
+    out->session_close_calls++;
+    if (gpm2_network_session_close(&in->session_close, &out->session_close) < 0) return -1;
+    return 1;
+}
+
+int32_t gpm2_network_timer_event_callback(const uint8_t *event,
+                                          const gpm2_network_timer_chain_in_t *in,
+                                          gpm2_network_timer_chain_out_t *out) {
+    if (event == 0 || in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (network_timer_read_u32(event + 0x10) == 1) {
+        out->close_callback_calls = 1;
+        if (gpm2_network_timer_close_callback(in, out) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_timer_callback(const gpm2_network_timer_chain_in_t *in,
+                                    gpm2_network_timer_chain_out_t *out) {
+    uint8_t one[4] = {1, 0, 0, 0};
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->kill_timer_calls = 1;
+    out->kill_args[0] = 0;
+    out->kill_args[1] = in->timer_55d424;
+    out->status_forward_calls = 1;
+    out->status_target = 0xfe;
+    out->status_flags = 0;
+    out->status_callback = 0x508270;
+    if (gpm2_network_status_forward(0xfe, 0, one, 0x508270, &in->status, &out->status) < 0) return -1;
+    out->timer_create_calls = 1;
+    out->timer_args[0] = 0;
+    out->timer_args[1] = 1;
+    out->timer_args[2] = 0x7d0;
+    out->timer_args[3] = 0x508210;
+    out->timer_after = in->timer_create_result;
+    return 1;
+}
+
+int32_t gpm2_network_dialog_open(uint32_t arg,
+                                 const gpm2_network_dialog_open_in_t *in,
+                                 gpm2_network_dialog_open_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->value_56c6a8 = arg;
+    out->dialog_calls = 1;
+    out->dialog_args[0] = in->instance_57b2c4;
+    out->dialog_args[1] = 0x71;
+    out->dialog_args[2] = in->parent_57b2c0;
+    out->dialog_args[3] = 0x5082f0;
+    out->dialog_args[4] = 0;
+    return 1;
+}
+
+int32_t gpm2_network_dialog_proc(uint32_t window, uint32_t message,
+                                 uint32_t wparam, uint32_t lparam,
+                                 const gpm2_network_dialog_proc_in_t *in,
+                                 gpm2_network_dialog_proc_out_t *out) {
+    (void)wparam; (void)lparam;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    switch (message) {
+    case 0x110:
+        out->dialog_after = window;
+        out->position_calls = 1;
+        if (gpm2_network_window_position(window, in->main_window_6e932c, &in->position, &out->position) < 0) return -1;
+        out->window_long_calls = 1;
+        out->show_calls = 1;
+        out->show_mode = 5;
+        out->timer_create_calls = 1;
+        out->timer_args[0] = window;
+        out->timer_args[1] = 1;
+        out->timer_args[2] = 0x7d0;
+        out->timer_args[3] = 0;
+        out->timer_after = in->timer_create_result;
+        return 1;
+    case 0x113:
+        out->network_send_calls = 1;
+        out->network_type = 9;
+        out->network_var1 = in->value_56c6a8;
+        if (in->network_send != 0) {
+            gpm2_network_send_in_t network_in = *in->network_send;
+            network_in.var1 = in->value_56c6a8;
+            out->network_reconstructed = 1;
+            if (gpm2_network_send(9, 0, 0, 0, &network_in, &out->network) < 0) return -1;
+        }
+        return 1;
+    case 0xf:
+        out->paint_begin_calls = 1;
+        out->paint_end_calls = 1;
+        return 1;
+    case 0x204:
+        out->end_dialog_calls = 1;
+        out->end_dialog_args[0] = window;
+        out->end_dialog_args[1] = 0;
+        return 1;
+    case 0x10:
+        out->dialog_after = 0;
+        out->kill_timer_calls = 1;
+        out->kill_args[0] = window;
+        out->kill_args[1] = in->timer_56c6a4;
+        return 1;
+    case 0x44:
+        return 0x44;
+    default:
+        return 0;
+    }
+}
+
+int32_t gpm2_network_timeout_tick(const gpm2_network_timeout_tick_in_t *in,
+                                  gpm2_network_timeout_tick_out_t *out) {
+    uint32_t counter;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    counter = in->counter_71b940;
+    if (in->state_byte_541eac != 4 && counter == 0) return 0;
+    counter = (counter + 1) & 0xffu;
+    out->counter_after = (uint8_t)counter;
+    if (counter < 10) return 0;
+    out->wait_calls = 1;
+    out->wait_arg = 0x7d0;
+    if (gpm2_network_mode99_wait_window(0x7d0, &in->wait, &out->wait) < 0) return -1;
+    out->busy_after = 1;
+    out->counter_after = 0;
+    out->flood_after = 0;
+    out->helper_509b20_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_reset(const gpm2_network_reset_in_t *in,
+                           gpm2_network_reset_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->byte_71b990 = 0;
+    out->byte_71b98c_after = 0;
+    out->value_71b978_after = 0;
+    out->byte_55dbd0 = 0;
+    out->value_55dbe0 = 0x55dc20;
+    out->value_55d5cc = 1;
+    out->value_55d69c = 0;
+    out->helper_53a4e0_calls = 1;
+    out->helper_53a4e0_arg = in->value_71b9a4;
+    out->dialog_create_calls = 1;
+    out->dialog_args[0] = 0;
+    out->dialog_args[1] = 0x6d;
+    out->dialog_args[2] = in->parent_57b2c0;
+    out->dialog_args[3] = 0x507650;
+    out->dialog_args[4] = 1;
+    out->enumerate_calls = 1;
+    out->enumerate_args[0] = in->interface_child;
+    out->enumerate_args[1] = 0x54e800;
+    out->enumerate_args[2] = 0x507950;
+    out->enumerate_args[3] = 0x5079b0;
+    out->enumerate_args[4] = 0;
+    out->enumerate_result = in->enumerate_result;
+    out->dialog_destroy_calls = 1;
+    out->destroyed_dialog = in->dialog_create_result;
+    out->helper_509f70_calls = 1;
+    if (in->cleanup != 0) {
+        out->cleanup_reconstructed = 1;
+        if (gpm2_network_reset_cleanup(in->cleanup, &out->cleanup) < 0) return -1;
+    }
+    out->byte_55d414 = 0;
+    out->busy_after = 0;
+    if (in->value_55dc3c == 0xfb) {
+        out->callback_calls = in->callback_57b2f6 != 0 ? 1 : 0;
+        out->helper_450a70_calls = 1;
+        out->value_690a00 = 0x10;
+        out->value_6973c0 = 3;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_reset_cleanup(const gpm2_network_reset_cleanup_in_t *in,
+                                   gpm2_network_reset_cleanup_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->value_71b9ec != 0) {
+        out->session_close_calls = 1;
+        out->session_close_reconstructed = 1;
+        if (gpm2_network_session_close(&in->close, &out->session_close) < 0) return -1;
+    }
+    out->cursor_restore_calls = 1;
+    out->cursor_restore_arg = 0x7f00;
+    return 1;
+}
+
+int32_t gpm2_network_message_worker_refresh(const gpm2_network_message_worker_refresh_in_t *in,
+                                            gpm2_network_message_worker_refresh_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0) return 1;
+    if (in->own_player_57b2e6 == 0) return 1;
+    if (in->screenptr_695f00 == 0x52c400u || in->screenptr_695f00 == 0x481250u) {
+        out->start_calls = 1;
+        out->start_reconstructed = 1;
+        if (gpm2_network_message_worker_start(&in->start, &out->start) < 0) return -1;
+    } else {
+        out->close_calls = 1;
+        out->close_reconstructed = 1;
+        if (gpm2_network_message_worker_close(&in->close, &out->close) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_message_worker_callback(uint32_t arg1, uint32_t arg2,
+                                             uint32_t arg3, uint32_t arg4,
+                                             const gpm2_network_message_worker_callback_in_t *in,
+                                             gpm2_network_message_worker_callback_out_t *out) {
+    int32_t special;
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+    (void)arg4;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->close_reconstructed = 1;
+    if (gpm2_network_message_worker_close(&in->close, &out->close) < 0) return -1;
+    out->pending_after = 1;
+    special = in->mode_byte_6e8ef0 == 0xa && in->value_6be6f0 == 0x51e690u;
+    if (!special) {
+        gpm2_network_state_flag_out_t flag_out;
+        memset(&flag_out, 0, sizeof(flag_out));
+        out->helper_533c90_calls = 1;
+        out->helper_533c90_arg = 1;
+        out->cursor_override_calls = 1;
+        out->cursor_override_arg = 0x7f02;
+        if (gpm2_network_state_flag_set(&flag_out) < 0) return -1;
+        out->state_flag_set_calls = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_compiled_out_noop_a(gpm2_compiled_out_noop_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_constant_byte_one(void) {
+    return 1;
+}
+
+int32_t gpm2_network_compiled_out_noop_b(gpm2_compiled_out_noop_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_compiled_out_noop_c(gpm2_compiled_out_noop_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_queue_byte_append(uint8_t value,
+                                       const gpm2_network_queue_byte_append_in_t *in,
+                                       gpm2_network_queue_byte_append_out_t *out) {
+    if (in == 0 || out == 0 || in->write_byte == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    (void)in->value;
+    *in->write_byte = value;
+    out->write_ptr_after = in->write_ptr_55dba8 + 1u;
+    out->count_after = (uint8_t)(in->count_57b2fe + 1u);
+    return 1;
+}
+
+int32_t gpm2_network_tenths_state(int32_t first, int32_t second,
+                                  const gpm2_network_tenths_state_in_t *in,
+                                  gpm2_network_tenths_state_out_t *out) {
+    (void)in;
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->first_after = first / 10;
+    out->second_after = second / 10;
+    return 1;
+}
+
+int32_t gpm2_network_busy_gate_zero(uint32_t value_55dc00) {
+    return value_55dc00 != 0 ? -605 : 0;
+}
+
+int32_t gpm2_network_triple_dword_send(uint32_t target, uint32_t first,
+                                       uint32_t second, uint32_t third,
+                                       const gpm2_network_triple_dword_send_in_t *in,
+                                       gpm2_network_triple_dword_send_out_t *out) {
+    uint32_t values[3];
+    uint8_t bytes[12];
+    int i;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0) return 1;
+    values[0] = first;
+    values[1] = second;
+    values[2] = third;
+    memcpy(bytes, values, sizeof(bytes));
+    for (i = 0; i < 3; i++) out->values[i] = values[i];
+    out->network_send_calls = 1;
+    out->type = 0x60;
+    out->priority = 0;
+    out->target = target;
+    out->flags = 0;
+    out->payload_size = 0xc;
+    if (in->network_send != 0) {
+        gpm2_network_send_in_t network_in = *in->network_send;
+        network_in.payload = bytes;
+        network_in.payload_capacity = sizeof(bytes);
+        network_in.var2 = 0xc;
+        out->network_reconstructed = 1;
+        if (gpm2_network_send(0x60, 0, (int32_t)target, 0, &network_in, &out->network) < 0) return -1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_session_worker_callback(uint32_t arg1, uint32_t arg2,
+                                             uint32_t arg3, uint32_t arg4,
+                                             const gpm2_network_session_worker_callback_in_t *in,
+                                             gpm2_network_session_worker_callback_out_t *out) {
+    uint8_t source[24];
+    (void)arg1;
+    (void)arg2;
+    (void)arg3;
+    (void)arg4;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0) return 1;
+    if (in->graphics_mode_66dc37 != 0) {
+        memset(source, 0, sizeof(source));
+        memcpy(source, in->source_prefix, 16);
+        network_queue_write_u32(source + 16, 0x75);
+        memcpy(source + 20, in->source_tail, 4);
+        out->queue_send_calls = 1;
+        out->target = 0xfe;
+        out->flags = 0;
+        out->callback = 0x502670;
+        out->queue_reconstructed = 1;
+        if (gpm2_network_queue_message_send(0xfe, 0, source, 0x502670,
+                                            &in->queue, &out->queue) < 0) return -1;
+    } else {
+        out->session_close_calls = 1;
+        out->session_close_reconstructed = 1;
+        if (gpm2_network_session_close(&in->close, &out->session_close) < 0) return -1;
+        out->helper_5025b0_calls = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_session_connect_start(const gpm2_network_session_connect_start_in_t *in,
+                                           gpm2_network_session_connect_start_out_t *out) {
+    int32_t open_result;
+    if (in == 0 || out == 0 || in->string_buffer == 0 || in->string_buffer_capacity < 1) return -1;
+    memset(out, 0, sizeof(*out));
+    out->get_desktop_calls = 1;
+    out->get_client_window = in->desktop_window_result;
+    out->get_client_calls = 1;
+    out->load_string_calls = 1;
+    out->load_instance = in->instance_6f7348;
+    out->load_id = 0x3b58;
+    out->load_capacity = 0xff;
+    out->open_reconstructed = 1;
+    open_result = gpm2_network_session_open_gate(in->string_buffer, 1, 0, &in->open, &out->open);
+    if (open_result < 0) return -1;
+    out->value_71b9ec = open_result;
+    out->cursor_calls = 1;
+    out->cursor_arg = 0x7f02;
+    out->value_55dc10 = in->cursor_result;
+    return 1;
+}
+
+int32_t gpm2_network_session_connect_start_gate(const gpm2_network_session_connect_start_gate_in_t *in,
+                                                gpm2_network_session_connect_start_gate_out_t *out) {
+    gpm2_network_session_connect_start_in_t start_in;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee != 0x63 && in->network_mode_57b2ee != 1) return 1;
+    memset(&start_in, 0, sizeof(start_in));
+    start_in.desktop_window_result = in->desktop_window_result;
+    start_in.instance_6f7348 = in->instance_6f7348;
+    start_in.string_buffer = in->string_buffer;
+    start_in.string_buffer_capacity = in->string_buffer_capacity;
+    start_in.cursor_result = in->cursor_result;
+    start_in.open = in->open;
+    out->connect_calls = 1;
+    if (gpm2_network_session_connect_start(&start_in, &out->connect) < 0) return -1;
+    out->get_desktop_calls = out->connect.get_desktop_calls;
+    out->get_client_window = out->connect.get_client_window;
+    out->load_string_calls = out->connect.load_string_calls;
+    out->load_instance = out->connect.load_instance;
+    out->load_id = out->connect.load_id;
+    out->load_capacity = out->connect.load_capacity;
+    out->open_reconstructed = out->connect.open_reconstructed;
+    out->open = out->connect.open;
+    out->value_71b9ec = out->connect.value_71b9ec;
+    out->cursor_calls = out->connect.cursor_calls;
+    out->cursor_arg = out->connect.cursor_arg;
+    out->value_55dc10 = out->connect.value_55dc10;
+    return 1;
+}
+
+int32_t gpm2_network_shutdown_message(int8_t reason,
+                                      const gpm2_network_shutdown_message_in_t *in,
+                                      gpm2_network_shutdown_message_out_t *out) {
+    gpm2_network_modal_out_t modal_out;
+    uint32_t string_id;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    memset(&modal_out, 0, sizeof(modal_out));
+    if (gpm2_network_modal_window_close(in->modal_window_57b2d2, &modal_out) < 0) return -1;
+    out->modal_close_calls = modal_out.close_calls;
+    out->closed_window = modal_out.closed_window;
+    out->flood_after = 0;
+    out->helper_504cf0_calls = 1;
+    out->session_close_reconstructed = 1;
+    if (gpm2_network_session_close(&in->close, &out->session_close) < 0) return -1;
+    if (reason == 1) {
+        string_id = 0x3b65;
+    } else if (reason == 2) {
+        string_id = 0x3b64;
+    } else if (reason == 3) {
+        string_id = 0x3b66;
+    } else {
+        string_id = 0x3b60;
+    }
+    out->load_string_calls = 1;
+    out->load_instance = in->instance_6f7348;
+    out->string_id = string_id;
+    out->load_capacity = 0xff;
+    out->helper_44d760_calls = 1;
+    out->helper_window = in->main_window_6e932c;
+    out->helper_args[0] = in->main_window_6e932c;
+    out->helper_args[1] = 0x6dace0;
+    out->helper_args[2] = 0x715030;
+    out->helper_args[3] = 0;
+    out->helper_43b8a0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_flood_queue_prune(const gpm2_network_flood_queue_prune_in_t *in,
+                                       gpm2_network_flood_queue_prune_out_t *out) {
+    int32_t count;
+    int32_t size;
+    int32_t index;
+    int32_t offset;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0) return 1;
+    if (in->network_mode_57b2ee == 2) out->helper_535a00_calls = 1;
+    count = in->flood_count_57b294;
+    out->format_before_calls = 1;
+    out->before_count = count;
+    out->diagnostic_before_calls = 1;
+    size = count * 127;
+    offset = 0;
+    for (index = 0; index < count; index++) {
+        int type;
+        int skip = 0;
+        if (in->queue_53ecd0 == 0 || offset + 0x1c > in->queue_capacity) return -1;
+        type = in->queue_53ecd0[offset + 4];
+        if (type == 2) {
+            uint32_t value = network_read_u32(in->queue_53ecd0 + offset + 7);
+            uint32_t second = network_read_u32(in->queue_53ecd0 + offset + 0x19);
+            out->helper_535870_calls++;
+            if (in->helper_535870_result != 0 || (value == 0x33 && second == 0x66)) skip = 1;
+        }
+        out->loop_iterations++;
+        if (skip) {
+            offset += 0x7f;
+        } else {
+            int32_t amount = size - 0x7f;
+            if (amount < 0 || offset + 0x7f + amount > in->queue_capacity) return -1;
+            if (amount != 0) memmove(in->queue_53ecd0 + offset,
+                                     in->queue_53ecd0 + offset + 0x7f,
+                                     (size_t)amount);
+            out->memmove_calls++;
+            out->remove_calls++;
+            count--;
+            if (count < 0) count = 0;
+        }
+        size -= 0x7f;
+    }
+    out->flood_after = count;
+    out->format_after_calls = 1;
+    out->after_count = count;
+    out->diagnostic_after_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_flood_queue_refresh(const gpm2_network_flood_queue_refresh_in_t *in,
+                                         gpm2_network_flood_queue_refresh_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0) return 1;
+    if (in->network_mode_57b2ee == 2) {
+        out->helper_535a00_calls = 1;
+    } else {
+        out->prune_calls = 1;
+        out->prune_reconstructed = 1;
+        if (gpm2_network_flood_queue_prune(&in->prune, &out->prune) < 0) return -1;
+    }
+    return 1;
+}
+
+static int32_t network_diagnostic_message_impl(uint32_t text,
+                                               const gpm2_network_diagnostic_message_in_t *in,
+                                               gpm2_network_diagnostic_message_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->send_calls = 2;
+    out->window = in->window_57b2d6;
+    out->first_message = 0x180;
+    out->first_wparam = 0;
+    out->first_lparam = text;
+    out->second_message = 0x186;
+    out->second_wparam = in->first_send_result;
+    out->second_lparam = 0;
+    return 1;
+}
+
+int32_t gpm2_network_diagnostic_message(uint32_t text,
+                                        const gpm2_network_diagnostic_message_in_t *in,
+                                        gpm2_network_diagnostic_message_out_t *out) {
+    return network_diagnostic_message_impl(text, in, out);
+}
+
+int32_t gpm2_network_diagnostic_message_mirror(uint32_t text,
+                                               const gpm2_network_diagnostic_message_in_t *in,
+                                               gpm2_network_diagnostic_message_out_t *out) {
+    return network_diagnostic_message_impl(text, in, out);
+}
+
+int32_t gpm2_network_queue_bytes_append(uint32_t count, const uint8_t *data,
+                                        const gpm2_network_queue_bytes_append_in_t *in,
+                                        gpm2_network_queue_bytes_append_out_t *out) {
+    uint32_t index;
+    uint32_t write_ptr;
+    uint8_t byte_count;
+    if (in == 0 || out == 0 || (count != 0 && data == 0) || in->append.write_byte == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    write_ptr = in->append.write_ptr_55dba8;
+    byte_count = in->append.count_57b2fe;
+    for (index = 0; index < count; index++) {
+        gpm2_network_queue_byte_append_in_t append_in = in->append;
+        gpm2_network_queue_byte_append_out_t append_out;
+        append_in.write_ptr_55dba8 = write_ptr;
+        append_in.write_byte = in->append.write_byte + index;
+        append_in.count_57b2fe = byte_count;
+        if (gpm2_network_queue_byte_append(data[index], &append_in, &append_out) < 0) return -1;
+        out->append_calls++;
+        write_ptr = append_out.write_ptr_after;
+        byte_count = append_out.count_after;
+    }
+    out->write_ptr_after = write_ptr;
+    out->count_after = byte_count;
+    return 1;
+}
+
+int32_t gpm2_network_baton_result(int8_t type,
+                                  const gpm2_network_baton_result_in_t *in,
+                                  gpm2_network_baton_result_out_t *out) {
+    uint8_t result;
+    uint32_t text;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    result = in->helper_508490_result;
+    out->helper_calls = 1;
+    out->helper_arg = (uint8_t)type;
+    if (type == 1 || type == 7) {
+        if (result == 1) {
+            text = 0x71bcf8;
+            out->byte_54e7fa_after = 0;
+            out->byte_66d254_after = 0;
+            out->value_57b3cc_after = 0;
+        } else {
+            text = 0x71bd04;
+        }
+        out->diagnostic_calls = 1;
+        out->diagnostic_text = text;
+        if (gpm2_network_diagnostic_message(text, &in->diagnostic, &out->diagnostic) < 0) return -1;
+    }
+    return result;
+}
+
+int32_t gpm2_network_timeout_monitor(const gpm2_network_timeout_monitor_in_t *in,
+                                     gpm2_network_timeout_monitor_out_t *out) {
+    int32_t threshold;
+    int32_t primary;
+    int32_t secondary;
+    int32_t counter;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    threshold = in->value_55dbcc;
+    primary = in->value_71b998;
+    secondary = in->value_71b99c;
+    if (primary > 0) {
+        primary++;
+        if (primary > 0xd3) {
+            out->primary_after = primary;
+            out->shutdown_calls = 1;
+            out->shutdown_reason = in->own_player_57b2e6 == 0 ? 3 : 1;
+            out->shutdown_reconstructed = 1;
+            if (gpm2_network_shutdown_message(out->shutdown_reason, &in->shutdown, &out->shutdown) < 0) return -1;
+            return 1;
+        }
+        if (secondary > 0) {
+            secondary++;
+            if (secondary > 0x33) {
+                out->primary_after = primary;
+                out->secondary_after = secondary;
+                out->shutdown_calls = 1;
+                out->shutdown_reason = 2;
+                out->shutdown_reconstructed = 1;
+                if (gpm2_network_shutdown_message(2, &in->shutdown, &out->shutdown) < 0) return -1;
+                return 1;
+            }
+        }
+    }
+    out->primary_after = primary;
+    out->secondary_after = secondary;
+    if (in->mode_byte_54e7fa == 0) return 1;
+    if (in->own_player_57b2e6 == 0) threshold = in->value_57b3c8;
+    counter = in->value_57b3cc + 1;
+    out->counter_57b3cc_after = counter;
+    if (counter > threshold) {
+        out->keepalive_calls = 1;
+        out->keepalive_args[0] = 1;
+        out->keepalive_args[1] = 0;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_zero_shutdown(uint32_t value,
+                                   const gpm2_network_zero_shutdown_in_t *in,
+                                   gpm2_network_zero_shutdown_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (value == 0) {
+        out->session_close_calls = 1;
+        out->session_close_reconstructed = 1;
+        if (gpm2_network_session_close(&in->close, &out->session_close) < 0) return -1;
+        out->helper_504ca0_calls = 1;
+        out->helper_43b8a0_calls = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_cleanup_pair(gpm2_network_cleanup_pair_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->helper_538940_calls = 1;
+    out->order[0] = 0x538940;
+    out->helper_538730_calls = 1;
+    out->order[1] = 0x538730;
+    return 1;
+}
+
+int32_t gpm2_network_message_route(uint32_t type, const uint8_t *payload,
+                                   uint32_t size, uint32_t alternate,
+                                   const gpm2_network_message_route_in_t *in,
+                                   gpm2_network_message_route_out_t *out) {
+    if (in == 0 || out == 0 || (size != 0 && payload == 0)) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0x63 || in->network_mode_57b2ee == 1) {
+        if (in->buffer_57b4a0 == 0 || size + 1 > (uint32_t)in->buffer_capacity) return -1;
+        in->buffer_57b4a0[0] = (uint8_t)type;
+        if (size != 0) memcpy(in->buffer_57b4a0 + 1, payload, size);
+        out->forward_calls = 1;
+        out->forward_args[0] = alternate != 0 ? 6 : 5;
+        out->forward_args[1] = size + 1;
+    } else {
+        out->network_send_calls = 1;
+        out->type = type;
+        out->priority = 0;
+        out->target = 0xfe;
+        out->flags = 0;
+        out->payload_size = size;
+        if (in->network_send != 0) {
+            gpm2_network_send_in_t network_in = *in->network_send;
+            network_in.payload = (uint8_t *)payload;
+            network_in.payload_capacity = (int32_t)size;
+            network_in.var2 = size;
+            out->network_reconstructed = 1;
+            if (gpm2_network_send(type, 0, 0xfe, 0, &network_in, &out->network) < 0) return -1;
+        }
+    }
+    return 1;
+}
+
+int32_t gpm2_network_type_range_check(int32_t type) {
+    return type >= 8 && type <= 10 ? 0 : 1;
+}
+
+int32_t gpm2_network_join_reset(const gpm2_network_join_reset_in_t *in,
+                                gpm2_network_join_reset_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->byte_71b98c_during = 1;
+    out->value_71b978_during = 1;
+    out->slot_reset_reconstructed = 1;
+    if (gpm2_network_player_slots_reset(&in->slot_reset, &out->slot_reset) < 0) return -1;
+    out->value_55d5cc = 1;
+    out->value_55d69c = 0;
+    out->helper_53a4e0_calls = 1;
+    out->helper_53a4e0_arg = in->value_71b9a4;
+    out->dialog_create_calls = 1;
+    out->dialog_args[0] = 0;
+    out->dialog_args[1] = 0x6d;
+    out->dialog_args[2] = in->parent_57b2c0;
+    out->dialog_args[3] = 0x507650;
+    out->dialog_args[4] = 0;
+    out->enumerate_calls = 1;
+    out->enumerate_args[0] = in->interface_child;
+    out->enumerate_args[1] = 0;
+    out->enumerate_args[2] = in->value_71b9a0;
+    out->enumerate_args[3] = 0;
+    out->enumerate_result = in->enumerate_result;
+    out->dialog_destroy_calls = 1;
+    out->destroyed_dialog = in->dialog_create_result;
+    out->byte_71b98c_after = 0;
+    out->byte_55d414_after = 0;
+    out->value_71b978_after = 0;
+    out->callback_calls = in->callback_57b2f6 != 0 ? 1 : 0;
+    out->callback_payload = in->value_55dc38;
+    out->helper_450a70_calls = 1;
+    out->value_690a00 = 0x10;
+    out->value_6973c0 = 3;
+    return 1;
+}
+
+int32_t gpm2_network_packet_forward(uint32_t target, uint32_t type,
+                                    uint32_t header, const uint8_t *payload,
+                                    uint32_t size,
+                                    const gpm2_network_packet_forward_in_t *in,
+                                    gpm2_network_packet_forward_out_t *out) {
+    if (in == 0 || out == 0 || (size != 0 && payload == 0)) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode_57b2ee == 0x63 || in->network_mode_57b2ee == 1) {
+        out->format_calls = 1;
+        out->file_create_calls = 1;
+        out->file_write_calls = 2;
+        out->first_write_size = 4;
+        out->second_write_size = size;
+        out->file_close_calls = 1;
+        out->helper_5068a0_calls = 1;
+        return 1;
+    }
+    if (size + 4 > (uint32_t)in->alloc_capacity) return -1;
+    out->alloc_calls = 1;
+    out->alloc_size = size + 4;
+    if (in->alloc_block == 0) return 1;
+    network_write_u32(in->alloc_block, header);
+    out->header_after = header;
+    if (size != 0) memcpy(in->alloc_block + 4, payload, size);
+    out->network_send_calls = 1;
+    out->type = type;
+    out->target = target;
+    out->payload_size = size + 4;
+    if (in->network_send != 0) {
+        gpm2_network_send_in_t network_in = *in->network_send;
+        network_in.payload = in->alloc_block;
+        network_in.payload_capacity = (int32_t)(size + 4);
+        network_in.var2 = size + 4;
+        out->network_reconstructed = 1;
+        if (gpm2_network_send(type, 0, (int32_t)target, 0, &network_in, &out->network) < 0) return -1;
+    }
+    out->free_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_timeout_text_callback(const char *text,
+                                           const gpm2_network_timeout_text_callback_in_t *in,
+                                           gpm2_network_timeout_text_callback_out_t *out) {
+    uint32_t count;
+    (void)text;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->compare_calls = 1;
+    count = in->count_55dbd0;
+    if (in->stricmp_result == 0) {
+        count++;
+        if (count > 2) {
+            out->forward_calls = 1;
+            out->forward_args[0] = 4;
+            out->forward_args[1] = 0;
+        }
+    }
+    out->count_after = count;
+    return 1;
+}
+
+int32_t gpm2_network_inbound_gate(int8_t type,
+                                  const gpm2_network_inbound_gate_in_t *in,
+                                  gpm2_network_inbound_gate_out_t *out) {
+    int accept = 0;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->reentry_after = in->reentry_71b988;
+    out->flag_55d414_after = in->flag_55d414;
+    if (in->reentry_71b988 == 1) {
+        out->diagnostic_calls = 1;
+        if (gpm2_network_diagnostic_message(0x71bb20, &in->diagnostic, &out->diagnostic) < 0) return -1;
+        out->reject_calls = 1;
+        return 0;
+    }
+    out->reentry_after = 1;
+    if (type == 4) {
+        if (in->flag_55d414 == 0) {
+            out->reject_calls = 1;
+            out->flag_55d414_after = 1;
+            out->reentry_after = 0;
+            return 0;
+        }
+        accept = 1;
+    } else if (type == 1 || type == 7) {
+        accept = 1;
+    } else {
+        if (in->mode_byte_54e7fa == 0 || in->flood_count_57b294 != 0 || in->flag_55d414 != 0) {
+            out->reject_calls = 1;
+            out->reentry_after = 0;
+            return 0;
+        }
+        accept = 1;
+    }
+    if (accept) {
+        out->accept_calls = 1;
+        out->accept_arg = (uint8_t)type;
+    }
+    out->reentry_after = 0;
+    return in->accept_result;
+}
+
+static int32_t network_copy_c_string(char *dst, int32_t capacity, const char *src) {
+    int32_t pos = 0;
+    if (dst == 0 || src == 0 || capacity < 1) return -1;
+    while (pos + 1 < capacity && src[pos] != 0) {
+        dst[pos] = src[pos];
+        pos++;
+    }
+    if (src[pos] != 0) return -1;
+    dst[pos] = 0;
+    return 1;
+}
+
+int32_t gpm2_network_dialog_open_once(const char *first, const char *second,
+                                      const gpm2_network_dialog_open_once_in_t *in,
+                                      gpm2_network_dialog_open_once_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->value_56c744 == 0) {
+        if (network_copy_c_string(in->first_54e8d0, in->first_capacity, first) < 0) return -1;
+        if (network_copy_c_string(in->second_57b300, in->second_capacity, second) < 0) return -1;
+        out->callback_after = 0x50a1d0;
+        out->dialog_calls = 1;
+        out->dialog_args[0] = in->instance_57b2c4;
+        out->dialog_args[1] = 0x88;
+        out->dialog_args[2] = in->main_window_6e932c;
+        out->dialog_args[3] = 0x50a1d0;
+        out->dialog_args[4] = 0;
+        out->value_56c744_after = 0;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_helper44c2b0_forward(gpm2_network_helper44c2b0_forward_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->helper_44c2b0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_queue_command_send(int8_t type, uint32_t param,
+                                        const gpm2_network_queue_command_send_in_t *in,
+                                        gpm2_network_queue_command_send_out_t *out) {
+    const uint8_t *payload = 0;
+    uint8_t payload_len = 0;
+    uint8_t one = 1;
+    uint8_t count;
+    uint32_t pos;
+    uint32_t i;
+    uint16_t checksum;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if ((in->network_mode_57b2ee != 0x63 && in->network_mode_57b2ee != 1) || in->interface_child == 0) return 1;
+    if (in->queue_541ea8 == 0 || in->queue_capacity < 1) return -1;
+    switch (type) {
+    case 1:
+    case 7:
+    case 10:
+        out->flush_calls = 1;
+        payload_len = 5;
+        payload = in->payload_71b984;
+        if (in->payload_capacity < 5) return -1;
+        break;
+    case 2: {
+        uint32_t extra = in->state_length_57b2a6;
+        out->flush_calls = 1;
+        if (in->state_57b2a0 == 0 || in->buffer_57b4a0 == 0 || in->state_capacity < 0x12 ||
+            in->buffer_capacity < 0x12 || extra > (uint32_t)in->state_payload_capacity ||
+            0x12 + extra > (uint32_t)in->buffer_capacity) return -1;
+        memcpy(in->buffer_57b4a0, in->state_57b2a0, 0x12);
+        if (extra != 0) memcpy(in->buffer_57b4a0 + 0x12, in->state_payload_54e8c8, extra);
+        payload_len = (uint8_t)(extra + 0x12);
+        payload = in->buffer_57b4a0;
+        break;
+    }
+    case 3:
+        out->flush_calls = 1;
+        if (param == 0x63) {
+            payload_len = 1;
+            payload = &one;
+        } else {
+            uint32_t offset = param * 0x78u;
+            payload_len = 0x78;
+            if (in->table_54e9b0 == 0 || offset + 0x78 > (uint32_t)in->table_capacity) return -1;
+            payload = in->table_54e9b0 + offset;
+        }
+        break;
+    case 4:
+        out->diagnostic_calls = 1;
+        out->flush_calls = 1;
+        payload_len = 0x20;
+        payload = in->block_55dc20;
+        if (in->block_capacity < 0x20) return -1;
+        out->connect_start_calls = 1;
+        break;
+    case 5:
+    case 6:
+        out->flush_calls = 1;
+        payload_len = (uint8_t)param;
+        payload = in->buffer_57b4a0;
+        if (payload_len > in->buffer_capacity) return -1;
+        break;
+    default:
+        payload_len = 1;
+        payload = &one;
+        break;
+    }
+    out->payload_length = payload_len;
+    if (payload_len != 0 && payload == 0) return -1;
+    count = 0;
+    pos = 0;
+    if (5u + payload_len > (uint32_t)in->queue_capacity) return -1;
+    for (i = 0; i < 3; i++) {
+        in->queue_541ea8[pos++] = 0;
+        count = (uint8_t)(count + 1);
+        out->append_calls++;
+    }
+    in->queue_541ea8[pos++] = (uint8_t)param;
+    count = (uint8_t)(count + 1);
+    out->append_calls++;
+    in->queue_541ea8[pos++] = (uint8_t)type;
+    count = (uint8_t)(count + 1);
+    out->append_calls++;
+    for (i = 0; i < payload_len; i++) {
+        in->queue_541ea8[pos++] = payload[i];
+        count = (uint8_t)(count + 1);
+        out->append_calls++;
+    }
+    out->array_append_calls = 1;
+    in->queue_541ea8[0] = count;
+    out->queue_count = count;
+    checksum = (uint16_t)(in->checksum_result & 0xffffu);
+    out->checksum_calls = 1;
+    out->checksum = checksum;
+    in->queue_541ea8[2] = (uint8_t)checksum;
+    in->queue_541ea8[1] = (uint8_t)(checksum >> 8);
+    out->baton_calls = 1;
+    out->baton_arg = (uint8_t)type;
+    if (gpm2_network_baton_result(type, &in->baton, &out->baton) < 0) return -1;
+    return 1;
+}
+
+int32_t gpm2_network_progress_bar_update(const gpm2_network_progress_bar_update_in_t *in,
+                                         gpm2_network_progress_bar_update_out_t *out) {
+    int32_t progress;
+    int32_t total;
+    int32_t left;
+    int32_t width;
+    int32_t top;
+    int32_t bottom;
+    if (in == 0 || out == 0 || in->record == 0 || in->record_capacity < 0x5b) return -1;
+    memset(out, 0, sizeof(*out));
+    progress = (int32_t)network_read_u32(in->record + 0xc);
+    total = (int32_t)network_read_u32(in->record + 0x10);
+    out->get_dc_calls = 1;
+    out->client_rect_calls = 1;
+    out->text_metrics_calls = 1;
+    left = in->client_left + 0xf;
+    width = (in->client_right - in->client_left) - left * 2;
+    top = in->text_height * 3 + 5;
+    bottom = top + in->text_height / 2 + in->text_height;
+    out->rect_left = left;
+    out->rect_width = width;
+    out->rect_top = top;
+    out->rect_bottom = bottom;
+    if (progress != in->previous_55dbec) {
+        out->fill_calls = 1;
+        out->stock_ids[0] = 4;
+        if (progress <= total && total > 0 && progress > 0) {
+            int32_t fill_right = (int32_t)((uint32_t)progress * (uint32_t)width) / total;
+            out->progress_right = fill_right;
+            if (left <= fill_right) {
+                out->fill_calls = 2;
+                out->stock_ids[1] = 2;
+            }
+        }
+        out->load_string_calls = 1;
+        out->string_id = 0x3e83;
+        if (in->format_string != 0) {
+            int written = snprintf(out->text, sizeof(out->text), in->format_string, progress, total);
+            if (written < 0 || written >= (int)sizeof(out->text)) return -1;
+        }
+        out->text_len = (int32_t)strlen(out->text);
+        out->textout_calls = 1;
+        out->textout_x = left;
+        out->textout_y = top - in->text_height - 0x14;
+    }
+    out->release_dc_calls = 1;
+    out->state[0] = (int32_t)network_read_u32(in->record + 0x30);
+    out->state[1] = (int32_t)network_read_u32(in->record + 0x40);
+    out->state[2] = progress;
+    out->state[3] = (int32_t)network_read_u32(in->record + 0x38);
+    out->state[4] = (int32_t)network_read_u32(in->record + 0x4c);
+    out->state[5] = total;
+    out->state[6] = (int8_t)in->record[0x5a];
+    return 1;
+}
+
+int32_t gpm2_network_player_status_broadcast(const gpm2_network_player_status_broadcast_in_t *in,
+                                             gpm2_network_player_status_broadcast_out_t *out) {
+    const uint8_t *name;
+    int32_t base_len;
+    int32_t copied_len;
+    uint32_t i;
+    if (in == 0 || out == 0 || in->player_base_589f00 == 0 || in->format_71ba68 == 0 ||
+        in->edit_line_text == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if ((uint64_t)in->own_player_57b2e6 * 34u + 4u >= (uint64_t)in->player_capacity) return -1;
+    name = in->player_base_589f00 + in->own_player_57b2e6 * 34u + 4u;
+    if (network_copy_c_string((char *)out->text, sizeof(out->text), (const char *)name) < 0) return -1;
+    out->sprintf_calls = 1;
+    {
+        char formatted[256];
+        int written = snprintf(formatted, sizeof(formatted), in->format_71ba68, name);
+        if (written < 0 || written >= (int)sizeof(formatted)) return -1;
+        memcpy(out->text, formatted, (size_t)written + 1u);
+    }
+    base_len = (int32_t)strlen(out->text);
+    out->send_message_calls = 1;
+    out->send_message_args[0] = in->edit_window_57b2da;
+    out->send_message_args[1] = 0xc4;
+    out->send_message_args[2] = 0;
+    out->send_message_args[3] = 0xc7;
+    copied_len = in->edit_line_result;
+    if (copied_len < 0 || base_len + copied_len >= (int32_t)sizeof(out->text)) return -1;
+    if (strlen(in->edit_line_text) < (size_t)copied_len) return -1;
+    memcpy(out->text + base_len, in->edit_line_text, (size_t)copied_len);
+    out->text[base_len + copied_len] = 0;
+    out->text_len = base_len + copied_len;
+    for (i = 0; i < in->player_count_57b2ea; i++) {
+        uint8_t shift = (uint8_t)i;
+        int send_it = i == in->own_player_57b2e6 ||
+                      ((uint32_t)(1u << (shift & 31u)) & in->active_mask_71b970) != 0;
+        if (send_it) {
+            int32_t slot = out->send_calls;
+            if (slot >= 16) return -1;
+            out->send_targets[slot] = (int32_t)i;
+            out->send_types[slot] = 1;
+            out->send_priorities[slot] = 0;
+            out->send_flags[slot] = 0;
+            out->send_calls++;
+        }
+    }
+    if (in->cursor_flag_71b968 != 0) out->show_cursor_calls = 1;
+    if (in->restore_flag_71b964 != 0) out->cursor_restore_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_receive_poll(const gpm2_network_receive_poll_in_t *in,
+                                  gpm2_network_receive_poll_out_t *out) {
+    uint32_t length;
+    if (in == 0 || out == 0 || in->packet_542310 == 0 || in->packet_capacity < 1) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->reentrancy_71b988 != 0 || in->interface_child == 0 || in->child_capacity < 0x1c) return 1;
+    if (in->poll_71b9e8 != 0) return 1;
+    if ((in->mode_57b2ee != 0x63 && in->mode_57b2ee != 1) || in->control_byte_71b98c != 1) return 1;
+    out->method_calls = 1;
+    out->method_arg = 0x7f;
+    out->method_result = in->receive_result;
+    length = network_read_u32(in->interface_child + 0x18);
+    out->packet_length = length;
+    if (length != 0) {
+        if (length >= (uint32_t)in->packet_capacity) return -1;
+        in->packet_542310[length] = 0;
+        if (in->packet_542310[0] == 0xab) out->helper_508950_calls = 1;
+    }
+    out->timeout_reconstructed = 1;
+    if (gpm2_network_timeout_monitor(&in->timeout, &out->timeout) < 0) return -1;
+    out->poll_byte_after = 0;
+    return 1;
+}
+
+int32_t gpm2_network_file_copy(const char *source_path, const char *dest_path,
+                               const gpm2_network_file_copy_in_t *in,
+                               gpm2_network_file_copy_out_t *out) {
+    int32_t source_handle;
+    int32_t dest_handle;
+    uint32_t chunk;
+    uint8_t *allocation;
+    uint32_t position = 0;
+    (void)source_path;
+    (void)dest_path;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->open_flags[out->open_calls++] = 0x8000;
+    source_handle = in->source_open_result == -1 ? -1 : 1;
+    if (source_handle == -1) return in->errno_value;
+    out->open_flags[out->open_calls++] = 0x8502;
+    dest_handle = in->dest_open_results[0] == -1 ? -1 : 2;
+    if (dest_handle == -1 && in->errno_after_dest_open == 0x11) {
+        out->open_flags[out->open_calls++] = 0x8302;
+        dest_handle = in->dest_open_results[1] == -1 ? -1 : 2;
+    }
+    if (dest_handle == -1) return in->errno_after_dest_open;
+    out->filelength_calls = 1;
+    chunk = 0xff00;
+    if (in->source_len < chunk) chunk = in->source_len;
+    out->chunk_size = chunk;
+    out->malloc_sizes[0] = chunk;
+    out->malloc_calls = 1;
+    allocation = 0;
+    if (!in->fail_first_malloc && in->allocation != 0 && in->allocation_capacity >= (int32_t)chunk) allocation = in->allocation;
+    if (allocation == 0) {
+        chunk = 0x2ee0;
+        out->chunk_size = chunk;
+        out->malloc_sizes[1] = chunk;
+        out->malloc_calls = 2;
+        if (!in->fail_fallback_malloc && in->allocation != 0 && in->allocation_capacity >= (int32_t)chunk) allocation = in->allocation;
+        if (allocation == 0) return 12;
+    }
+    for (;;) {
+        uint32_t amount;
+        out->eof_calls++;
+        if (position >= in->source_len) break;
+        amount = in->source_len - position;
+        if (amount > chunk) amount = chunk;
+        out->read_calls++;
+        if (in->read_error) return in->errno_value;
+        if (in->source == 0 || allocation == 0) return -1;
+        memcpy(allocation, in->source + position, amount);
+        position += amount;
+        out->write_calls++;
+        if (out->write_calls <= 16) out->write_sizes[out->write_calls - 1] = amount;
+        if (in->write_error) return in->errno_value;
+        if (in->destination == 0 || amount > (uint32_t)in->destination_capacity) return -1;
+        memcpy(in->destination, allocation, amount);
+    }
+    out->close_calls = 2;
+    out->free_calls = 1;
+    return 0;
+}
+
+int32_t gpm2_network_text_dialog_proc(uint32_t window, uint32_t message, uint32_t wparam, uint32_t lparam,
+                                      const gpm2_network_text_dialog_proc_in_t *in,
+                                      gpm2_network_text_dialog_proc_out_t *out) {
+    (void)lparam;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (message == 0x110) {
+        (void)window;
+        out->position_calls = 1;
+        out->set_window_text_calls = 1;
+        out->show_window_calls = 1;
+        out->show_command = 5;
+        return 1;
+    }
+    if (message == 0x111) {
+        if ((wparam & 0xffffu) == 0x403) {
+            out->end_dialog_calls = 1;
+            return 1;
+        }
+        return 0;
+    }
+    if (message == 0x44) {
+        out->receive_poll_reconstructed = 1;
+        if (gpm2_network_receive_poll(&in->poll, &out->poll) < 0) return -1;
+        return 0;
+    }
+    if (message == 0xf) {
+        if (in->rect_541e70 == 0 || in->text_54e8d0 == 0) return -1;
+        out->begin_paint_calls = 1;
+        out->client_rect_calls = 1;
+        in->rect_541e70[0] = 0;
+        in->rect_541e70[1] = 0;
+        in->rect_541e70[2] = in->client_right;
+        in->rect_541e70[3] = in->client_bottom;
+        in->rect_541e70[0] += 0xa;
+        in->rect_541e70[2] -= 0x14;
+        in->rect_541e70[1] += 0x14;
+        in->rect_541e70[3] -= 0x28;
+        out->draw_focus_calls = 1;
+        out->draw_text_len = (int32_t)strlen(in->text_54e8d0);
+        out->draw_text_calls = 1;
+        out->draw_text_flags = 0x110;
+        out->end_paint_calls = 1;
+        return 0;
+    }
+    return 0;
+}
+
+int32_t gpm2_network_flood_queue_resend(const gpm2_network_flood_queue_resend_in_t *in,
+                                        gpm2_network_flood_queue_resend_out_t *out) {
+    int32_t index = 0;
+    int32_t flood;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    flood = in->flood_count_57b294;
+    if (flood < 1) return 1;
+    if (in->records_53ecd0 == 0 || in->queue_541ea8 == 0) return -1;
+    out->diagnostic_calls++;
+    while (index < flood) {
+        const uint8_t *record;
+        uint8_t count;
+        uint8_t type;
+        uint8_t result;
+        int32_t i;
+        if ((index + 1) * 127 > in->record_capacity) return -1;
+        record = in->records_53ecd0 + index * 127;
+        count = record[0];
+        type = record[4];
+        if ((int32_t)count + 1 > in->queue_capacity || count > in->record_capacity - index * 127) return -1;
+        memcpy(in->queue_541ea8, record, count);
+        in->queue_541ea8[count] = 0;
+        result = out->transmit_calls < 16 ? in->transmit_results[out->transmit_calls] : 0;
+        if (out->transmit_calls < 16) out->transmit_types[out->transmit_calls] = type;
+        out->transmit_calls++;
+        if (result != 0) {
+            index++;
+            continue;
+        }
+        for (i = 0; i < flood - index; i++) out->memmove_calls++;
+        flood -= index;
+        if (flood < 0) flood = 0;
+        if (in->mode_byte_54e7fa == 1) {
+            out->keepalive_calls = 1;
+            out->diagnostic_calls++;
+        }
+        out->diagnostic_calls++;
+        out->flood_count_after = flood;
+        return 1;
+    }
+    flood = 0;
+    out->flood_count_after = flood;
+    out->diagnostic_calls++;
+    return 1;
+}
+
+int32_t gpm2_network_flood_queue_store(const gpm2_network_flood_queue_store_in_t *in,
+                                       gpm2_network_flood_queue_store_out_t *out) {
+    int32_t i, flood;
+    uint8_t type, count;
+    if (in == 0 || out == 0 || in->queue_541ea8 == 0 || in->queue_capacity < 5 ||
+        in->records_53ecd0 == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    type = in->queue_541ea8[4];
+    count = in->queue_count_57b2fe;
+    if (type == 1 || type == 7) return 1;
+    flood = in->flood_count_57b294;
+    for (i = 0; i < flood; i++) {
+        uint8_t *rec = in->records_53ecd0 + i * 127;
+        if ((i + 1) * 127 > in->record_capacity) return -1;
+        out->scan_records++;
+        if (type == 6 && rec[4] == 6 && rec[5] == in->queue_541ea8[1]) {
+            memcpy(in->queue_541ea8, rec, 0x7f);
+            out->diagnostic_calls++;
+            return 1;
+        }
+        if (type == 2 && rec[7] == 0x52) {
+            memcpy(in->queue_541ea8, rec, 0x7f);
+            out->diagnostic_calls++;
+            return 1;
+        }
+        out->memcmp_calls++;
+        if (count <= in->record_capacity - i * 127 && memcmp(rec, in->queue_541ea8, count) == 0) {
+            out->diagnostic_calls++;
+            return 1;
+        }
+    }
+    out->diagnostic_calls++;
+    if ((flood + 1) * 127 > in->record_capacity || count >= 0x7f || count >= in->queue_capacity) return -1;
+    memcpy(in->records_53ecd0 + flood * 127, in->queue_541ea8, count);
+    in->queue_541ea8[count] = 0;
+    out->copy_to_record = 1;
+    flood++;
+    if (flood > 0x14) {
+        out->diagnostic_calls++;
+        out->overflow_helper_calls = 1;
+        if (flood > 0x63) flood = 0x63;
+        if (in->game_state_66dc37 != 0) out->ui_helper_calls = 1;
+    }
+    if (flood > 0x1e) {
+        out->diagnostic_calls++;
+        flood = 0;
+    }
+    out->flood_count_after = flood;
+    return 1;
+}
+
+int32_t gpm2_network_link_transmit_retry(int8_t type, const gpm2_network_link_transmit_retry_in_t *in,
+                                         gpm2_network_link_transmit_retry_out_t *out) {
+    int32_t retries = 0;
+    if (in == 0 || out == 0 || in->interface_child == 0 || in->child_capacity < 0x1c ||
+        in->incoming_542310 == 0 || in->incoming_capacity < 2 || in->queue_541eac == 0 ||
+        in->queue_capacity < 5) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->reentrancy_71b9e4 != 0) return 0;
+    for (;;) {
+        uint32_t len;
+        out->send_calls++;
+        out->sleep_pairs[out->sleep_calls++ & 7] = 1;
+        len = network_read_u32(in->interface_child + 0x18);
+        if (len != 0 && len < (uint32_t)in->incoming_capacity) in->incoming_542310[len] = 0;
+        if (in->initial_reply == 0x83) {
+            out->ack_calls++;
+            out->ack_size = in->queue_count_57b2fe;
+            out->sleep_pairs[out->sleep_calls++ & 7] = 2;
+            len = network_read_u32(in->interface_child + 0x18);
+            if (len != 0 && len < (uint32_t)in->incoming_capacity) in->incoming_542310[len] = 0;
+            if (in->ack_reply == 0x97) {
+                uint8_t outbound = in->queue_541eac[0];
+                if (in->ack_type == (uint8_t)type) {
+                    out->reentrancy_after = 0;
+                    if (outbound == 2 || outbound == 4 || outbound == 5 || outbound == 6) {
+                        if (outbound == 4) {
+                            out->sleep_pairs[out->sleep_calls++ & 7] = 10;
+                        }
+                        if (in->callback_57b2f6 != 0) out->callback_calls = 1;
+                    }
+                    return 1;
+                }
+                out->incorrect_reply_diagnostics++;
+            }
+        }
+        retries++;
+        out->retry_count = retries;
+        if (retries > 3) {
+            out->prompt_calls = 1;
+            if (in->prompt_result != 0) {
+                out->reentrancy_after = 0;
+                return 0;
+            }
+            out->flood_store_calls = 1;
+            out->reentrancy_after = 0;
+            return 0;
+        }
+    }
+}
+
+int32_t gpm2_network_wait_dialog_proc(uint32_t window, uint32_t message, uint32_t wparam, int32_t lparam,
+                                      const gpm2_network_wait_dialog_proc_in_t *in,
+                                      gpm2_network_wait_dialog_proc_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (message == 0x44) {
+        out->receive_poll_reconstructed = 1;
+        if (gpm2_network_receive_poll(&in->poll, &out->poll) < 0) return -1;
+        return 0;
+    }
+    if (message == 0xf) {
+        out->begin_paint_calls = 1;
+        if (window == in->wait_window_55d5c4) {
+            out->draw_text_calls = 1;
+            out->draw_text_flags = 0x110;
+        }
+        out->end_paint_calls = 1;
+        return 0;
+    }
+    if (message == 0x110) {
+        out->position_calls = 1;
+        out->lparam_stored = lparam;
+        if (lparam == 0) {
+            out->load_string_ids[out->load_string_calls++] = 0x3e87;
+            out->window_text_calls++;
+            out->load_string_ids[out->load_string_calls++] = 0x12f9;
+            out->get_dlg_item_calls = 1;
+            out->window_text_calls++;
+        } else if (lparam == 1) {
+            out->load_string_ids[out->load_string_calls++] = 0x3e86;
+            out->window_text_calls++;
+            out->load_string_ids[out->load_string_calls++] = 0x12f9;
+            out->get_dlg_item_calls = 1;
+            out->window_text_calls++;
+        } else if (lparam == 2) {
+            out->load_string_ids[out->load_string_calls++] = 0x3a9f;
+            out->window_text_calls++;
+        }
+        out->file_open_calls = 1;
+        if (in->file_open_result == -1 && in->flag_55d5cc == 1) out->hide_item_calls = 1;
+        out->file_close_calls = 1;
+        out->show_window_calls = 1;
+        return 1;
+    }
+    if (message == 0x111 && (uint16_t)wparam == 2) {
+        out->state_55dc00 = 1;
+        out->state_55d5c8 = 1;
+        out->close_reconstructed = 1;
+        return 1;
+    }
+    return 0;
+}
+
+int32_t gpm2_network_game_state_reset(int32_t arg, const gpm2_network_game_state_reset_in_t *in,
+                                      gpm2_network_game_state_reset_out_t *out) {
+    uint8_t state;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    state = in->state_66dc37;
+    out->worker_close_calls = 1;
+    out->helper_50b040_calls = 1;
+    out->mode_value = state == 5 ? 0 : 3;
+    if (arg != 0 && state >= 4) out->ui_flag_661137 = 1;
+    if (in->network_mode_57b2ee == 0) out->network_helper_calls = 1;
+    if (state == 4) out->mode_value = 1;
+    if (state != 5) out->helper_51f7a0_calls = 1;
+    if (state != 3) {
+        if (state == 5 || state == 4) out->helper_487f10_calls = 1;
+    }
+    if (state == 1) out->state1_reset = 1;
+    if (state < 4 && in->record_count_66d26a > 0) {
+        int32_t i;
+        if (in->records_638ba8 == 0 || (int32_t)in->record_count_66d26a * 0x606 > in->record_capacity) return -1;
+        for (i = 0; i < in->record_count_66d26a; i++) {
+            in->records_638ba8[i * 0x606 + 0x16] = 0;
+            out->record_clear_calls++;
+        }
+    }
+    if ((in->flags_6b4756 & 4) != 0 && state == 4 && in->flag_67d9c6 == 0 &&
+        ((in->flags_6b4756 & 0x10) != 0 || (in->flags_6b4756 & 8) != 0)) {
+        out->special_transition = 1;
+        state = 4;
+        out->state_after = state;
+        out->flag_67d9c6 = 1;
+        out->helper_5191d0_calls = 1;
+    } else {
+        out->final_helper_calls = 1;
+        out->state_after = state;
+    }
+    return 1;
+}
+
+static int32_t small_state_forwarder_result(gpm2_small_state_forwarders_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_ui_helper40b0a0_forward_a(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_ui_helper40b0a0_forward_b(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_state_flag_715084_clear(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->flag_after = 0;
+    return 1;
+}
+
+static int32_t wave204_noop_result(gpm2_compiled_out_noop_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->calls = 1;
+    return 1;
+}
+
+int32_t gpm2_noop_407550(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_409c40(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_410f40(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4127a0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4148b0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_430ce0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_431870(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_43bc70(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4a1430(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4a1440(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4a1840(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4b3600(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4b3610(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4b3640(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4b3650(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4b3660(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4b3ba0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4ccce0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4ee6c0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4f8620(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_4fbcb0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_536cd0(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_noop_537950(gpm2_compiled_out_noop_out_t *out) { return wave204_noop_result(out); }
+int32_t gpm2_forward_4757b0(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_4d71a0(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_4e8400(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_4eea60(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_4ef280(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_4ef350(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_50c5f0(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+int32_t gpm2_forward_514a40(gpm2_small_state_forwarders_out_t *out) {
+    if (small_state_forwarder_result(out) < 0) return -1;
+    out->helper_calls = 1;
+    return 1;
+}
+
+static int32_t ui_small_wrapper_begin(gpm2_ui_small_wrappers_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_ui_itoa_decimal(int32_t value, gpm2_ui_small_wrappers_out_t *out) {
+    if (ui_small_wrapper_begin(out) < 0) return -1;
+    out->itoa_calls = 1;
+    out->itoa_value = value;
+    out->itoa_radix = 10;
+    out->itoa_buffer = 0x6dbc60;
+    return 1;
+}
+
+int32_t gpm2_ui_main_window_show3(uint32_t window, gpm2_ui_small_wrappers_out_t *out) {
+    if (ui_small_wrapper_begin(out) < 0) return -1;
+    out->show_calls = 1;
+    out->show_args[0] = window;
+    out->show_args[1] = 3;
+    return 1;
+}
+
+static int32_t ui_three_arg_wrapper(uint32_t a, uint32_t b, uint32_t c, int32_t which,
+                                    gpm2_ui_small_wrappers_out_t *out) {
+    if (ui_small_wrapper_begin(out) < 0) return -1;
+    if (which == 0x407700) {
+        out->helper407700_calls = 1;
+        out->helper407700_args[0] = a;
+        out->helper407700_args[1] = b;
+        out->helper407700_args[2] = c;
+    } else {
+        out->helper4077d0_calls = 1;
+        out->helper4077d0_args[0] = a;
+        out->helper4077d0_args[1] = b;
+        out->helper4077d0_args[2] = c;
+    }
+    return 1;
+}
+
+int32_t gpm2_ui_helper407700_one(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out) { return ui_three_arg_wrapper(a, b, 1, 0x407700, out); }
+int32_t gpm2_ui_helper407700_zero(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out) { return ui_three_arg_wrapper(a, b, 0, 0x407700, out); }
+int32_t gpm2_ui_helper4077d0_zero(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out) { return ui_three_arg_wrapper(a, b, 0, 0x4077d0, out); }
+int32_t gpm2_ui_helper4077d0_one(uint32_t a, uint32_t b, gpm2_ui_small_wrappers_out_t *out) { return ui_three_arg_wrapper(a, b, 1, 0x4077d0, out); }
+
+static int32_t lookup_wrapper_begin(gpm2_lookup_wrapper_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_ui_helper40fae0_table(uint32_t arg, gpm2_lookup_wrapper_out_t *out) {
+    if (lookup_wrapper_begin(out) < 0) return -1;
+    out->helper40fae0_calls = 1;
+    out->helper40fae0_args[0] = 0x715a38;
+    out->helper40fae0_args[1] = arg;
+    return 1;
+}
+
+static int32_t lookup_signed_word(uint32_t index, const gpm2_lookup_wrapper_in_t *in,
+                                  gpm2_lookup_wrapper_out_t *out) {
+    uint32_t offset;
+    if (in == 0 || in->table == 0 || lookup_wrapper_begin(out) < 0) return -1;
+    offset = index * 2u;
+    if (offset + 1 >= (uint32_t)in->table_capacity) return -1;
+    out->lookup_index = (int32_t)index;
+    return (int16_t)((uint16_t)in->table[offset] | ((uint16_t)in->table[offset + 1] << 8));
+}
+
+int32_t gpm2_lookup_word_71615a(uint32_t index, const gpm2_lookup_wrapper_in_t *in, gpm2_lookup_wrapper_out_t *out) { return lookup_signed_word(index, in, out); }
+int32_t gpm2_lookup_word_7161fa(uint32_t index, const gpm2_lookup_wrapper_in_t *in, gpm2_lookup_wrapper_out_t *out) { return lookup_signed_word(index, in, out); }
+
+int32_t gpm2_helper42a090_counter_increment(const gpm2_lookup_wrapper_in_t *in, gpm2_lookup_wrapper_out_t *out) {
+    if (in == 0 || lookup_wrapper_begin(out) < 0) return -1;
+    out->helper42a090_calls = 1;
+    out->counter_after = in->counter_715ca4 + 1;
+    return 1;
+}
+
+static int32_t helper443f50_constant(uint32_t value, gpm2_lookup_wrapper_out_t *out) {
+    if (lookup_wrapper_begin(out) < 0) return -1;
+    out->helper443f50_calls = 1;
+    out->helper443f50_arg = value;
+    return 1;
+}
+
+int32_t gpm2_helper443f50_one(gpm2_lookup_wrapper_out_t *out) { return helper443f50_constant(1, out); }
+int32_t gpm2_helper443f50_zero(gpm2_lookup_wrapper_out_t *out) { return helper443f50_constant(0, out); }
+
+static int32_t more_small_begin(gpm2_more_small_wrappers_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->calls = 1;
+    return 1;
+}
+
+int32_t gpm2_ui_main_window_show6(uint32_t window, gpm2_more_small_wrappers_out_t *out) {
+    if (more_small_begin(out) < 0) return -1;
+    out->show_args[0] = window;
+    out->show_args[1] = 6;
+    return 1;
+}
+
+int32_t gpm2_local_constant5(gpm2_more_small_wrappers_out_t *out) {
+    if (more_small_begin(out) < 0) return -1;
+    out->local_value = 5;
+    return 1;
+}
+
+int32_t gpm2_large_stack_noop(gpm2_more_small_wrappers_out_t *out) { return more_small_begin(out); }
+
+int32_t gpm2_helper44eaf0_forward(uint32_t arg, gpm2_more_small_wrappers_out_t *out) {
+    if (more_small_begin(out) < 0) return -1;
+    out->helper44eaf0_arg = arg;
+    return 1;
+}
+
+static int32_t helper4508f0_constant(uint32_t a, uint32_t b, gpm2_more_small_wrappers_out_t *out) {
+    if (more_small_begin(out) < 0) return -1;
+    out->helper4508f0_args[0] = a;
+    out->helper4508f0_args[1] = b;
+    return 1;
+}
+
+int32_t gpm2_helper4508f0_type21_enable(gpm2_more_small_wrappers_out_t *out) { return helper4508f0_constant(0x15, 1, out); }
+int32_t gpm2_helper4508f0_type21_disable(gpm2_more_small_wrappers_out_t *out) { return helper4508f0_constant(0x15, 0, out); }
+
+int32_t gpm2_helper4508f0_zero_or_flag(gpm2_more_small_wrappers_out_t *out) {
+    if (helper4508f0_constant(0, 0, out) < 0) return -1;
+    out->flags_after = 1;
+    return 1;
+}
+
+int32_t gpm2_helper406e20_zero(gpm2_more_small_wrappers_out_t *out) {
+    if (more_small_begin(out) < 0) return -1;
+    out->helper406e20_arg = 0;
+    return 1;
+}
+
+static int32_t stateful_small_begin(gpm2_stateful_small_wrappers_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_word645d02_clear_helper40b0a0(gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->word645d02 = 0;
+    out->helper40b0a0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_byte6909da_set_helper462e80(uint8_t value, gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->byte6909da = value;
+    out->helper462e80_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_helper40b0a0_forward_475710(gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->helper40b0a0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_cleanup475730_476b50(gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->word645d02 = 0;
+    out->helper475730_calls = 1;
+    out->helper476b50_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_helper481270_one(gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->helper481270_arg = 1;
+    return 1;
+}
+
+int32_t gpm2_helper4875c0_if_flag(const gpm2_stateful_small_wrappers_in_t *in,
+                                  gpm2_stateful_small_wrappers_out_t *out) {
+    if (in == 0 || stateful_small_begin(out) < 0) return -1;
+    if (in->flag_638cf4 != 0) out->helper4875c0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_state69c994_one_helper4a3e80(gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->state69c994 = 1;
+    out->helper4a3e80_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_close_helper4a3e30(gpm2_stateful_small_wrappers_out_t *out) {
+    if (stateful_small_begin(out) < 0) return -1;
+    out->network_close_calls = 1;
+    out->helper4a3e30_calls = 1;
+    return 1;
+}
+
+static int32_t media_wrapper_begin(gpm2_media_wrapper_out_t *out) {
+    if (out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_chdir_game_data(gpm2_media_wrapper_out_t *out) {
+    if (media_wrapper_begin(out) < 0) return -1;
+    out->chdir_calls = 1;
+    out->chdir_path = 0x6dd3f0;
+    return 1;
+}
+
+static int32_t sound_flags3(uint32_t sound, gpm2_media_wrapper_out_t *out) {
+    if (media_wrapper_begin(out) < 0) return -1;
+    out->sound_args[0] = sound;
+    out->sound_args[1] = 3;
+    return 1;
+}
+
+int32_t gpm2_sound_play_flags3(uint32_t sound, gpm2_media_wrapper_out_t *out) { return sound_flags3(sound, out); }
+int32_t gpm2_sound_stop_flags3(gpm2_media_wrapper_out_t *out) { return sound_flags3(0, out); }
+
+int32_t gpm2_waveout_close(const gpm2_media_wrapper_in_t *in, gpm2_media_wrapper_out_t *out) {
+    if (in == 0 || media_wrapper_begin(out) < 0) return -1;
+    out->wave_close_calls = 1;
+    out->wave_handle = in->wave_handle_61b238;
+    return 1;
+}
+
+int32_t gpm2_dword4_difference(const uint8_t *a, const uint8_t *b, gpm2_media_wrapper_out_t *out) {
+    if (a == 0 || b == 0 || media_wrapper_begin(out) < 0) return -1;
+    return (int32_t)(network_read_u32(a + 4) - network_read_u32(b + 4));
+}
+
+int32_t gpm2_helper40b0a0_forward_4d7160(gpm2_media_wrapper_out_t *out) {
+    if (media_wrapper_begin(out) < 0) return -1;
+    out->helper40b0a0_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_network_packet_receive(const gpm2_network_packet_receive_in_t *in,
+                                    gpm2_network_packet_receive_out_t *out) {
+    int32_t len;
+    uint32_t checksum;
+    uint8_t type;
+    uint32_t avail;
+    if (in == 0 || out == 0 || in->interface_child == 0 || in->child_capacity < 0x1c) return -1;
+    memset(out, 0, sizeof(*out));
+    out->hello_calls = 1;
+    out->header_read_calls = 1;
+    if (network_read_u32(in->interface_child + 0x18) == 0) return 1;
+    if (in->packet_542310 == 0 || in->packet_capacity < 5 || in->validation_53e890 == 0 ||
+        in->validation_capacity < 6) return -1;
+    len = (int8_t)in->packet_542310[0];
+    type = in->packet_542310[4];
+    if (len > 5) len -= 5;
+    if (len > 0x500 || len < 0) return 1;
+    out->payload_read_calls = 1;
+    out->payload_length = len;
+    {
+        uint32_t end = network_read_u32(in->interface_child + 0x18);
+        if (end != 0 && end < (uint32_t)in->packet_capacity) in->packet_542310[end] = 0;
+    }
+    checksum = ((uint32_t)in->packet_542310[1] << 8) + in->packet_542310[2];
+    avail = (uint32_t)in->validation_capacity;
+    if ((uint32_t)len + 5 > avail) return -1;
+    in->validation_53e890[0] = (uint8_t)(len + 5);
+    in->validation_53e890[1] = 0;
+    in->validation_53e890[2] = 0;
+    in->validation_53e890[3] = in->packet_542310[3];
+    in->validation_53e890[4] = type;
+    if ((uint32_t)len > (uint32_t)in->packet_capacity) return -1;
+    memcpy(in->validation_53e890 + 5, in->packet_542310, (size_t)len);
+    out->ack_calls = 1;
+    if (len < 1) {
+        out->ack_bytes[0] = 0xa1;
+        out->short_packet = 1;
+        return 1;
+    }
+    if (checksum != in->checksum_result) {
+        out->ack_bytes[0] = 0xa1;
+        out->checksum_mismatch = 1;
+        return 1;
+    }
+    out->ack_bytes[0] = 0x97;
+    out->ack_bytes[1] = type;
+    out->dispatch_type = type;
+    switch (type) {
+    case 1:
+        out->join_reset_calls = 1;
+        break;
+    case 2:
+        out->self_message_calls = 1;
+        break;
+    case 3:
+        out->table_copy_calls = 1;
+        break;
+    case 4:
+        out->block_copy_calls = 1;
+        break;
+    case 5:
+    case 6:
+        {
+            int32_t capped = len > 0x78 ? 0x78 : len;
+            out->callback_calls = 1;
+            out->callback_len = capped - 1;
+        }
+        break;
+    case 7:
+        out->host_keepalive_calls = 1;
+        break;
+    case 10:
+        if (in->own_player_57b2e6 == 0) out->secondary_timeout_flag = 1;
+        break;
+    default:
+        break;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_data_send(const gpm2_network_data_send_in_t *in,
+                               gpm2_network_data_send_out_t *out) {
+    if (in == 0 || out == 0 || (in->size != 0 && in->payload == 0)) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->mode_57b2ee == 0x63 || in->mode_57b2ee == 1) {
+        if (in->copy_buffer_57b4a0 == 0 || in->copy_buffer_capacity < 0 ||
+            in->size + 1 > (uint32_t)in->copy_buffer_capacity) return -1;
+        in->copy_buffer_57b4a0[0] = in->channel;
+        memcpy(in->copy_buffer_57b4a0 + 1, in->payload, in->size);
+        out->copy_size = (int32_t)in->size;
+        out->queue_calls = 1;
+        out->queue_type = in->reliable != 0 ? 6 : 5;
+        out->queue_size = (int32_t)in->size + 1;
+    } else {
+        out->network_send_calls = 1;
+        out->network_type = in->channel;
+        out->network_message_type = 0xfe;
+        out->network_size = (int32_t)in->size;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_divide10(const gpm2_network_divide10_in_t *in,
+                              gpm2_network_divide10_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->value_57b3c8 = in->first / 10;
+    out->value_55dbcc = in->second / 10;
+    return 1;
+}
+
+int32_t gpm2_network_join_complete(const gpm2_network_join_complete_in_t *in,
+                                   gpm2_network_join_complete_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->busy_byte_initial = 1;
+    out->stage_dword_initial = 1;
+    out->slots_reset_calls = 1;
+    out->dialog_create_calls = 1;
+    out->dialog_template = 0x6d;
+    out->dialog_parent = in->parent_57b2c0;
+    out->dialog_proc = 0x507650;
+    out->join_calls = 1;
+    out->join_args[0] = in->interface_ptr_57b2ca;
+    out->join_args[1] = 0;
+    out->join_args[2] = in->join_arg_71b9a0;
+    out->join_args[3] = 0;
+    out->window_destroy_calls = 1;
+    out->busy_byte_final = 0;
+    out->stage_dword_final = 0;
+    out->callback_calls = 1;
+    out->helper450a70_calls = 1;
+    out->state_690a00 = 0x10;
+    out->state_6973c0 = 3;
+    return 1;
+}
+
+int32_t gpm2_network_file_send(const gpm2_network_file_send_in_t *in,
+                               gpm2_network_file_send_out_t *out) {
+    uint32_t remaining;
+    uint32_t offset = 0;
+    uint32_t sequence = 0;
+    uint32_t want = 0;
+    uint32_t got = 0;
+    if (in == 0 || out == 0 || in->path == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->create_calls = 1;
+    remaining = in->file_size_54e7f6;
+    if (!in->allocation_failure) {
+        out->handshake_type = 0x63;
+        out->wait_2000_calls = 1;
+        do {
+            uint8_t marker;
+            want = remaining;
+            got = 0;
+            marker = (uint8_t)sequence;
+            uint32_t available = 0;
+            if (in->file_bytes != 0 && in->file_capacity > 0 && offset < (uint32_t)in->file_capacity) {
+                available = (uint32_t)in->file_capacity - offset;
+                got = available < want ? available : want;
+            }
+            if (got != want) marker |= 0x80;
+            out->final_marker = marker;
+            if (out->packet_send_calls < 8) out->packet_sizes[out->packet_send_calls] = (int32_t)got + 3;
+            out->packet_send_calls++;
+            out->packet_type = 0x17;
+            if (in->packet_542310 != 0 && in->packet_capacity >= 3) {
+                in->packet_542310[0] = 3;
+                in->packet_542310[1] = (uint8_t)in->target;
+                in->packet_542310[2] = marker;
+            }
+            offset += got;
+            sequence++;
+            if (in->mode_54e7f2 == 2) out->sleep20_calls++;
+            if (out->packet_send_calls >= 8) break;
+        } while (got != want);
+    }
+    out->free_calls = 1;
+    out->close_calls = 1;
+    return 1;
+}
+
+static int32_t network_table_send_mode(const gpm2_network_table_send_in_t *in,
+                                       gpm2_network_table_send_out_t *out,
+                                       uint32_t mode) {
+    int32_t i;
+    uint32_t flags;
+    if (in == 0 || out == 0 || in->table == 0 || in->copy_55d530 == 0 ||
+        in->copy_capacity < 24 || in->zero_slots_55d564 == 0 || in->zero_slots_capacity < 96) return -1;
+    memset(out, 0, sizeof(*out));
+    out->mode_55d5b0 = mode;
+    for (i = 0; i < 4; i++) memset(in->zero_slots_55d564 + i * 24, 0, 4);
+    memcpy(in->copy_55d530, in->table, 24);
+    flags = in->second;
+    if (mode != 0) flags |= 2;
+    out->send_calls = 1;
+    out->send_type = mode == 0 ? 7 : 3;
+    out->send_first = in->first;
+    out->send_second = 1;
+    out->send_flags = flags;
+    out->send_size = 0x84;
+    return 1;
+}
+
+int32_t gpm2_network_table_send(const gpm2_network_table_send_in_t *in,
+                                gpm2_network_table_send_out_t *out) {
+    if (in == 0) return -1;
+    return network_table_send_mode(in, out, in->mode);
+}
+
+int32_t gpm2_network_table_send_wrapper(const gpm2_network_table_send_in_t *in,
+                                        gpm2_network_table_send_out_t *out) {
+    return network_table_send_mode(in, out, 0);
+}
+
+int32_t gpm2_network_wait_cursor(const gpm2_network_wait_cursor_in_t *in,
+                                 gpm2_network_wait_cursor_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->mode_57b2ee == 0x63 || in->mode_57b2ee == 1) {
+        out->cursor_values[out->cursor_calls++] = 0x7f02;
+        out->flag_set = 1;
+        out->delay_calls = 1;
+        out->delay = in->delay;
+        out->flag_clear = 1;
+        out->cursor_values[out->cursor_calls++] = in->cursor_result & 0xffff;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_shutdown_if_zero(const gpm2_network_shutdown_if_zero_in_t *in,
+                                      gpm2_network_shutdown_if_zero_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    if (in->argument == 0) {
+        out->network_close_calls = 1;
+        out->helper504ca0_calls = 1;
+        out->helper43b8a0_calls = 1;
+    }
+    return 1;
+}
+
+static int32_t network_small_begin(const gpm2_network_small_in_t *in,
+                                   gpm2_network_small_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_network_host_start(const gpm2_network_small_in_t *in,
+                                gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->state_589fd0 = 1;
+    out->arg_589fc0 = in->argument;
+    out->table_send_calls = 1;
+    out->table_type = 0xfe;
+    out->table_flags = 0;
+    return 1;
+}
+
+int32_t gpm2_network_host_tick(const gpm2_network_small_in_t *in,
+                               gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    if (in->mode_57b2ee != 0) {
+        if (in->own_player_57b2e6 == 0) out->callback_calls = 1;
+        else out->call504130 = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_host_command(const gpm2_network_small_in_t *in,
+                                  gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->big504160_calls = 1;
+    out->big_args[0] = 0xfc;
+    out->big_args[1] = (int16_t)in->word_6dc7e0;
+    out->big_args[2] = 0x4f;
+    return 1;
+}
+
+int32_t gpm2_network_status_send(const gpm2_network_small_in_t *in,
+                                 gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->flag_6b3d28 = 1;
+    if (in->mode_57b2ee != 0) {
+        out->network_send_calls = 1;
+        out->network_type = 0x50;
+        out->network_size = 4;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_slot_scan(const gpm2_network_small_in_t *in,
+                               gpm2_network_small_out_t *out) {
+    int32_t i;
+    if (network_small_begin(in, out) < 0 || in->scan_slots == 0 || in->scan_capacity < 0) return -1;
+    for (i = 0; i < 5; i++) {
+        if ((int64_t)i * 50 + 4 > in->scan_capacity) return -1;
+        if (network_read_u32(in->scan_slots + i * 50) != 1) return i;
+    }
+    return -1;
+}
+
+int32_t gpm2_network_slot_scan_wrapper(const gpm2_network_small_in_t *in,
+                                       gpm2_network_small_out_t *out) {
+    return gpm2_network_slot_scan(in, out);
+}
+
+int32_t gpm2_network_session_leave(const gpm2_network_small_in_t *in,
+                                   gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->helper5066c0 = 1;
+    if (in->mode_57b2ee != 0) {
+        out->network_send_calls = 1;
+        out->network_type = 0x12;
+        out->network_size = 1;
+    }
+    out->state_71b944 = 0;
+    return 1;
+}
+
+int32_t gpm2_network_session_shutdown(const gpm2_network_small_in_t *in,
+                                      gpm2_network_small_out_t *out) {
+    int32_t count = 0;
+    if (network_small_begin(in, out) < 0) return -1;
+    out->helper5066c0 = 1;
+    out->window_messages[count++] = 0x11;
+    out->window_messages[count++] = 1;
+    if (in->mode_57b2ee == 2 && in->own_player_57b2e6 != 0) out->window_messages[count++] = 0x1e;
+    out->mode_final = 0;
+    return 1;
+}
+
+int32_t gpm2_network_session_close_full(const gpm2_network_small_in_t *in,
+                                        gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->helper503f90 = 1;
+    out->session_leave_calls = 1;
+    out->helper505000 = 1;
+    out->free_value = in->interface_57b2ca;
+    return 1;
+}
+
+int32_t gpm2_network_worker_close_call(const gpm2_network_small_in_t *in,
+                                       gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->close_args[0] = in->value_57b2c4;
+    out->close_args[1] = 0x71b9b0;
+    return 1;
+}
+
+int32_t gpm2_network_dword57b2d2_nonzero(const gpm2_network_small_in_t *in,
+                                         gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    return in->dword_57b2d2 != 0 ? 1 : 0;
+}
+
+int32_t gpm2_network_own_player_local(const gpm2_network_small_in_t *in,
+                                      gpm2_network_small_out_t *out) {
+    if (network_small_begin(in, out) < 0) return -1;
+    out->callback_calls = (int32_t)in->own_player_57b2e6;
+    return 1;
+}
+
+int32_t gpm2_network_position_locals(const gpm2_network_window_in_t *in,
+                                     gpm2_network_window_out_t *out) {
+    if (in == 0 || out == 0 || in->record_a == 0 || in->record_b == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->local_a10 = network_read_u32(in->record_a + 0x0a);
+    out->local_a6 = network_read_u32(in->record_a + 0x06);
+    out->local_b0 = network_read_u32(in->record_b);
+    out->local_b16 = network_read_u32(in->record_b + 0x10);
+    return 1;
+}
+
+int32_t gpm2_network_status_window_open(const gpm2_network_window_in_t *in,
+                                        gpm2_network_window_out_t *out) {
+    uint32_t handle;
+    if (in == 0 || out == 0 || in->text == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->copy_calls = 1;
+    handle = in->existing_57b3d0;
+    if (handle != 0) {
+        out->reposition_calls = 1;
+        out->set_text_calls = 1;
+    } else {
+        handle = 0x50000001;
+        out->create_window_calls = 1;
+        out->create_width = 0x190;
+        out->create_height = 0x64;
+    }
+    out->created_handle = handle;
+    out->show_calls = 1;
+    out->show_command = 5;
+    out->update_calls = 1;
+    out->setpos_calls = 1;
+    out->setpos_insert_after = 0xffffffff;
+    return (int32_t)handle;
+}
+
+int32_t gpm2_network_main_window_create(const gpm2_network_window_in_t *in,
+                                        gpm2_network_window_out_t *out) {
+    uint32_t handle = 0x50000002;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    out->created_handle = handle;
+    out->create_window_calls = 1;
+    out->create_x = 10;
+    out->create_y = 10;
+    out->create_width = 300;
+    out->create_height = 200;
+    out->getdc_calls = 1;
+    out->control_create_calls = 2;
+    out->load_string_calls = 1;
+    out->show_calls = 1;
+    out->show_command = 5;
+    out->helper539b7c_args[0] = in->instance_57b2da;
+    out->helper539b7c_args[1] = 1;
+    return (int32_t)handle;
+}
+
+static int32_t network_mode_misc_begin(const gpm2_network_mode_misc_in_t *in,
+                                       gpm2_network_mode_misc_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_network_dialog_misc_proc(const gpm2_network_mode_misc_in_t *in,
+                                      gpm2_network_mode_misc_out_t *out) {
+    int32_t i;
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    if (in->args[1] == 0x0f) out->pre_text_calls = 2;
+    out->forward_calls = 1;
+    for (i = 0; i < 4; i++) out->forward_args[i] = in->args[i];
+    return 1;
+}
+
+int32_t gpm2_network_mode_byte_update(const gpm2_network_mode_misc_in_t *in,
+                                      gpm2_network_mode_misc_out_t *out) {
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    if (in->mode_57b2ee != 0 && in->own_player_57b2e6 == 0 &&
+        (int32_t)in->current_67db2b != (int32_t)in->argument && (in->word_66e508 & 8) == 0) {
+        out->network_send_calls = 1;
+        out->network_type = 0x88;
+        out->network_size = 4;
+    }
+    out->stored_67db2b = (uint8_t)in->argument;
+    return 1;
+}
+
+int32_t gpm2_network_mode12_enter(const gpm2_network_mode_misc_in_t *in,
+                                  gpm2_network_mode_misc_out_t *out) {
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    out->word_645d02 = 0;
+    out->state_69c994 = 12;
+    out->word_66d40a = 1;
+    out->word_61b262 = 4;
+    out->helper5191d0 = 1;
+    return 1;
+}
+
+int32_t gpm2_network_mode_two_calls(const gpm2_network_mode_misc_in_t *in,
+                                    gpm2_network_mode_misc_out_t *out) {
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    out->helper480420 = 1;
+    out->helper4875a0 = 1;
+    return 1;
+}
+
+int32_t gpm2_network_mode_state_calculate(const gpm2_network_mode_misc_in_t *in,
+                                          gpm2_network_mode_misc_out_t *out) {
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    out->helper50bb50_args[0] = in->argument;
+    out->helper50bb50_args[1] = 2;
+    out->result_69c998 = in->helper50bb50_result;
+    out->word_67db2c = (uint16_t)in->helper50bb50_result;
+    out->state_69c994 = in->argument;
+    out->word_638cf0 = (uint16_t)in->argument;
+    out->helper4a1f20_args[0] = in->helper50bb50_result;
+    out->helper4a1f20_args[1] = in->argument;
+    out->word_645d00 = (uint16_t)in->helper4a1f20_result;
+    return 1;
+}
+
+int32_t gpm2_network_mode_counter_step(const gpm2_network_mode_misc_in_t *in,
+                                       gpm2_network_mode_misc_out_t *out) {
+    uint8_t old;
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    out->helper4f4b30 = 1;
+    old = in->byte_66dc37;
+    out->byte_66dc37 = (uint8_t)(old + 1);
+    if (old >= 5) out->register50bf00 = 1;
+    else out->reset50add0 = 1;
+    return 1;
+}
+
+int32_t gpm2_network_mode_register_callback(const gpm2_network_mode_misc_in_t *in,
+                                            gpm2_network_mode_misc_out_t *out) {
+    if (network_mode_misc_begin(in, out) < 0) return -1;
+    out->register_args[0] = 0x50bf20;
+    out->register_args[1] = 0;
+    return 1;
+}
+
+int32_t gpm2_network_mode_candidate_scan(const gpm2_network_mode_rotation_in_t *in,
+                                         gpm2_network_mode_rotation_out_t *out) {
+    int32_t i;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    for (i = 0; i < 3; i++) {
+        int32_t candidate = i + in->start;
+        int32_t value;
+        if (candidate > 2) candidate -= 3;
+        if (candidate < 0 || candidate > 2) return -1;
+        value = in->helper4a1f20_results[candidate];
+        out->helper4a1f20_calls++;
+        if (out->helper4a1f20_calls == 1) {
+            out->candidate_args[0] = (uint32_t)candidate;
+            out->candidate_args[1] = in->argument;
+        }
+        if (-1 != value && in->table_byte < 8) {
+            out->word_645d00 = in->initial_word_645d00;
+            return candidate;
+        }
+    }
+    out->word_645d00 = in->initial_word_645d00;
+    return in->start;
+}
+
+int32_t gpm2_network_mode_rotation_scan(const gpm2_network_mode_rotation_in_t *in,
+                                        gpm2_network_mode_rotation_out_t *out) {
+    int32_t original;
+    int32_t current;
+    int32_t i;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    original = in->start;
+    current = in->start;
+    for (i = 0; i < 3; i++) {
+        int32_t result;
+        if (current == 2) current = 0;
+        else current++;
+        result = in->scan_results[i];
+        out->scan_calls++;
+        if (out->scan_calls == 1) {
+            out->scan_args[0] = in->argument;
+            out->scan_args[1] = (uint32_t)current;
+        }
+        current = result;
+        if (result != original) break;
+    }
+    return current;
+}
+
+static int32_t network_mode_orchestrator_begin(const gpm2_network_mode_orchestrator_in_t *in,
+                                               gpm2_network_mode_orchestrator_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_network_mode_periodic_tick(const gpm2_network_mode_orchestrator_in_t *in,
+                                        gpm2_network_mode_orchestrator_out_t *out) {
+    if (network_mode_orchestrator_begin(in, out) < 0) return -1;
+    if (in->dword_717610 == 0) return 1;
+    if (in->byte_66dc37 == 5) {
+        out->helper4b3530 = 1;
+        out->helper450010_calls = 2;
+        out->helper407920 = 1;
+        out->register_callback = 0x50b920;
+    } else {
+        out->helper50bca0 = 1;
+        out->wait1500 = 1;
+        if (in->mode_57b2ee == 2) out->helper523150 = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_mode_recalculate_all(const gpm2_network_mode_orchestrator_in_t *in,
+                                          gpm2_network_mode_orchestrator_out_t *out) {
+    if (network_mode_orchestrator_begin(in, out) < 0) return -1;
+    if (in->mode_57b2ee != 0 && in->own_player_57b2e6 == 0) {
+        uint32_t i;
+        if (in->count_57b2ea > 0 && (in->result_bytes_646057 == 0 || in->result_bytes_capacity < 0)) return -1;
+        for (i = 0; i < in->count_57b2ea; i++) {
+            out->calculate_calls++;
+            out->last_calculate_arg = (int32_t)i;
+            if (i < 8 && (uint32_t)in->result_bytes_capacity > i) in->result_bytes_646057[i] = in->calculate_results[i];
+        }
+        out->word_638cf0 = (uint16_t)in->own_player_57b2e6;
+        out->calculate_calls++;
+        out->last_calculate_arg = (int16_t)out->word_638cf0;
+    } else {
+        out->word_638cf0 = in->word_6dc7e0;
+        out->calculate_calls = 1;
+        out->last_calculate_arg = (int16_t)in->word_6dc7e0;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_mode_screen_enter(const gpm2_network_mode_orchestrator_in_t *in,
+                                       gpm2_network_mode_orchestrator_out_t *out) {
+    if (network_mode_orchestrator_begin(in, out) < 0) return -1;
+    out->region411d80 = 1;
+    out->helper42bf40 = 1;
+    if ((in->word_66e508 & 8) != 0) out->helper50bfa0 = 1;
+    else out->helper50cd80 = 1;
+    out->byte_715080 = 0xff;
+    if ((in->word_66e508 & 8) == 0) out->helper4a77e0 = 1;
+    else {
+        out->getdc_calls = 1;
+        out->helper51fc00 = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_mode_animation_tick(const gpm2_network_mode_anim_in_t *in,
+                                         gpm2_network_mode_anim_out_t *out) {
+    static const int32_t positions[6] = {0,0x1b4,0x170,0x130,0xf0,0xb0};
+    uint32_t counter;
+    (void)positions;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    counter = in->counter_6610fc + 1;
+    out->counter = counter;
+    if (counter <= 5) {
+        out->blit_calls = 1;
+        out->blit_x = (int32_t)(5 - counter);
+        out->rect_calls = 1;
+        return 1;
+    }
+    out->helper450060 = 1;
+    if (in->helper450060_result == 0) {
+        out->helper407920 = 1;
+        return 1;
+    }
+    if (in->mode_57b2ee == 0 || in->own_player_57b2e6 == 0) {
+        out->helper407920 = 1;
+        out->blit_calls = 5;
+        out->rect_calls = 1;
+    }
+    if (in->mode_57b2ee == 0 || in->own_player_57b2e6 == 0) out->register_mode12 = 0x50bcc0;
+    return 1;
+}
+
+int32_t gpm2_network_mode_random_development_tick(const gpm2_network_mode_anim_in_t *in,
+                                                  gpm2_network_mode_anim_out_t *out) {
+    int32_t doubled;
+    int32_t quotient;
+    int32_t idx;
+    int32_t i;
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    doubled = (int32_t)((uint32_t)in->random_raw * 2u);
+    quotient = doubled / 0x7fff;
+    if (quotient != 0) return 1;
+    idx = in->lookup441650_result;
+    if (idx >= 0 && idx < 8 && in->values441650[idx] < 4) out->increment441650 = 1;
+    idx = in->lookup441710_result;
+    if (idx >= 0 && idx < 8 && in->values441710[idx] < 4) out->increment441710 = 1;
+    idx = in->lookup4416b0_result;
+    if (idx >= 0 && idx < 8 && in->values4416b0[idx] < 4) out->increment4416b0 = 1;
+    for (i = 0; i < 3; i++) {
+        idx = in->lookup4417d0_results[i] - 1;
+        if (idx >= 0 && idx < 8 && in->byte_table[idx] < 4) out->byte_increments[i] = 1;
+    }
+    return 1;
+}
+
+static int32_t race_small_begin(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_command_filter_forward(const gpm2_race_small_helpers_in_t *in,
+                                         gpm2_race_small_helpers_out_t *out) {
+    uint32_t command;
+    if (race_small_begin(in, out) < 0) return -1;
+    command = in->args[2];
+    if (command == 9 || command == 8 || command == 10 || command == 16) return 0;
+    out->forward4ce400 = 1;
+    return in->forward_result;
+}
+
+int32_t gpm2_race_dword_compare(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out) {
+    uint32_t a,b;
+    if (race_small_begin(in, out) < 0 || in->left == 0 || in->right == 0) return -1;
+    a = *in->left;
+    b = *in->right;
+    if (a > b) return 1;
+    if (a < b) return -1;
+    return 0;
+}
+
+static int32_t race_cleanup_chain(const gpm2_race_small_helpers_in_t *in,
+                                  gpm2_race_small_helpers_out_t *out,
+                                  int32_t extra) {
+    if (race_small_begin(in, out) < 0) return -1;
+    out->ui406e20 = 1;
+    out->helper5270a0 = 1;
+    out->helper4875a0 = 1;
+    out->helper523390 = 1;
+    out->helper50abc0 = extra;
+    return 1;
+}
+
+int32_t gpm2_race_cleanup_chain_extra(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out) { return race_cleanup_chain(in, out, 1); }
+int32_t gpm2_race_cleanup_chain_a(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out) { return race_cleanup_chain(in, out, 0); }
+int32_t gpm2_race_cleanup_chain_b(const gpm2_race_small_helpers_in_t *in,gpm2_race_small_helpers_out_t *out) { return race_cleanup_chain(in, out, 0); }
+
+int32_t gpm2_race_odd_lane_call(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out) {
+    int32_t value;
+    if (race_small_begin(in, out) < 0) return -1;
+    value = (int32_t)in->args[0] * 2 + 1;
+    if (in->args[1] == 0) value++;
+    out->odd_value = value;
+    if ((in->word_66e508 & 0x100) != 0) out->helper511b00_arg = value;
+    return 1;
+}
+
+int32_t gpm2_race_record64_find(const gpm2_race_small_helpers_in_t *in,
+                                gpm2_race_small_helpers_out_t *out) {
+    uint32_t i;
+    if (race_small_begin(in, out) < 0 || in->records_692f9c == 0 || in->records_capacity < 0) return -1;
+    for (i = 0; i < in->count_71760c; i++) {
+        if ((uint64_t)i * 64 + 4 > (uint32_t)in->records_capacity) return -1;
+        if (network_read_u32(in->records_692f9c + i * 64) == in->argument) return (int32_t)i;
+    }
+    return (int32_t)in->count_71760c;
+}
+
+int32_t gpm2_race_forward_then_helper(const gpm2_race_small_helpers_in_t *in,
+                                      gpm2_race_small_helpers_out_t *out) {
+    int32_t i;
+    if (race_small_begin(in, out) < 0) return -1;
+    out->forward513600 = 1;
+    for (i = 0; i < 3; i++) out->forward_args[i] = in->args[i];
+    out->helper513690 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_timeout_state_check(const gpm2_race_small_helpers_in_t *in,
+                                      gpm2_race_small_helpers_out_t *out) {
+    if (race_small_begin(in, out) < 0) return -1;
+    if (in->dword_715078 == 0x20 && in->helper450060_result == 0) {
+        out->state_717610 = 2;
+        out->helper514fd0 = 1;
+        out->dword_715078 = 0;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_random_table_write(const gpm2_race_small_helpers_in_t *in,
+                                     gpm2_race_small_helpers_out_t *out) {
+    int32_t quotient;
+    if (race_small_begin(in, out) < 0) return -1;
+    out->table_offset = in->argument * 1542 + (uint32_t)in->selector_byte * 3 + 0x517;
+    out->value1 = 3;
+    quotient = (int32_t)((uint32_t)in->random_raw * 10u) / 0x7fff;
+    out->value2 = (uint8_t)(quotient + 0x23);
+    return 1;
+}
+
+static int32_t race_screen_begin(const gpm2_race_screen_helpers_in_t *in,
+                                 gpm2_race_screen_helpers_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_grid_rows_draw(const gpm2_race_screen_helpers_in_t *in,
+                                 gpm2_race_screen_helpers_out_t *out) {
+    int32_t i;
+    int32_t y = 0x10;
+    if (race_screen_begin(in, out) < 0) return -1;
+    for (i = 0; i < 10; i++) {
+        y += 0x10;
+        out->row_y[i] = y;
+    }
+    out->row_calls = 10;
+    out->row_stride = 151;
+    return 1;
+}
+
+int32_t gpm2_race_special_status_draw(const gpm2_race_screen_helpers_in_t *in,
+                                      gpm2_race_screen_helpers_out_t *out) {
+    if (race_screen_begin(in, out) < 0) return -1;
+    if (in->dword_695f00 == 0x481250 && in->byte_6e8ef0 == 0x0b) {
+        out->fill_calls = 1;
+        if (in->byte_66dc37 == 2) out->helper482840 = 1;
+        out->text_render_calls = 1;
+        out->text_arg = in->argument;
+        out->rect_calls = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_string_records_shift(const gpm2_race_screen_helpers_in_t *in,
+                                       gpm2_race_screen_helpers_out_t *out) {
+    int32_t i;
+    if (race_screen_begin(in, out) < 0 || in->records_646080 == 0 || in->records_capacity < 0x5a0 ||
+        in->text == 0) return -1;
+    for (i = 0; i < 9; i++) {
+        memmove(in->records_646080 + i * 151, in->records_646080 + (i + 1) * 151, 151);
+        out->copy_calls++;
+    }
+    memcpy(in->records_646080 + 0x54f, in->text, strlen(in->text) + 1);
+    out->copy_calls++;
+    out->word_67dbd4 = 9;
+    out->helper512530_args[0] = 0;
+    out->helper512530_args[1] = 9;
+    return 1;
+}
+
+int32_t gpm2_race_indexed_status_update(const gpm2_race_screen_helpers_in_t *in,
+                                        gpm2_race_screen_helpers_out_t *out) {
+    if (race_screen_begin(in, out) < 0) return -1;
+    if (in->byte_a != in->byte_b) {
+        out->helper512530_calls = 1;
+        out->helper512530_args[0] = 1;
+        out->helper512530_args[1] = 1000 + in->table_byte;
+    }
+    return 1;
+}
+
+static int32_t race_control_begin(const gpm2_race_control_helpers_in_t *in,
+                                  gpm2_race_control_helpers_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_slot_values_assign(const gpm2_race_control_helpers_in_t *in,
+                                     gpm2_race_control_helpers_out_t *out) {
+    int32_t i;
+    if (race_control_begin(in, out) < 0) return -1;
+    out->helper511670 = 1;
+    for (i = 0; i < 13; i++) {
+        out->write_offsets[i] = (uint32_t)in->slot_values[i] * 87u;
+        out->write_values[i] = (uint8_t)i;
+        out->writes++;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_control_state_set(const gpm2_race_control_helpers_in_t *in,
+                                    gpm2_race_control_helpers_out_t *out) {
+    uint32_t result;
+    if (race_control_begin(in, out) < 0 || in->records_638ba8 == 0) return -1;
+    out->dword_69c994 = in->arg0;
+    out->call50bbd0_args[0] = in->arg0;
+    out->call50bbd0_args[1] = in->arg1;
+    out->result50bbd0 = in->result50bbd0;
+    out->call4a1f20_args[0] = in->arg1;
+    out->call4a1f20_args[1] = in->arg0;
+    result = in->result4a1f20;
+    out->result4a1f20 = result;
+    out->helper489940 = 1;
+    out->dword_54dfcc = in->arg0;
+    out->dword_54dfc4 = in->arg1;
+    out->dword_54dfc0 = in->arg2;
+    out->dword_54dfa4 = in->records_638ba8[result * 1542u + 0x511u];
+    return 1;
+}
+
+int32_t gpm2_race_numeric_status_draw(const gpm2_race_control_helpers_in_t *in,
+                                      gpm2_race_control_helpers_out_t *out) {
+    if (race_control_begin(in, out) < 0) return -1;
+    if (in->arg0 != 0) out->fill_calls = 1;
+    out->helper514530_arg = in->dword_69c99c;
+    sprintf_s(out->formatted, sizeof(out->formatted), "%u", in->helper514530_result);
+    out->text_render_calls = 1;
+    if (in->arg0 != 0) out->rect_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_race_control_id_lookup(const gpm2_race_control_helpers_in_t *in,
+                                    gpm2_race_control_helpers_out_t *out) {
+    static const int32_t table[12] = {5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4};
+    if (race_control_begin(in, out) < 0) return -1;
+    return table[in->arg0] + 0x1dc4;
+}
+
+static int32_t race_orchestration_begin(const gpm2_race_screen_orchestration_in_t *in,
+                                        gpm2_race_screen_orchestration_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+static int32_t race_screen_open_common(const gpm2_race_screen_orchestration_in_t *in,
+                                       gpm2_race_screen_orchestration_out_t *out,
+                                       uint32_t resource, uint32_t width, uint32_t height,
+                                       uint32_t proc_a, uint32_t proc_b) {
+    if (race_orchestration_begin(in, out) < 0) return -1;
+    out->prep_calls = 3;
+    out->resource_ids[0] = resource;
+    out->registrations = 1;
+    out->register_args[0] = width;
+    out->register_args[1] = height;
+    out->register_args[2] = 0;
+    out->register_args[3] = 0;
+    out->register_args[4] = proc_a;
+    out->register_args[5] = proc_b;
+    out->helper405c90 = 1;
+    out->helper406770 = 1;
+    out->final_args[0] = 0;
+    out->final_args[1] = in->dword_6e932c;
+    return 1;
+}
+
+int32_t gpm2_race_screen_open_a(const gpm2_race_screen_orchestration_in_t *in,
+                                gpm2_race_screen_orchestration_out_t *out) {
+    return race_screen_open_common(in, out, 0x23a7, 0x140, 0x100, 0x5121a0, 0x512230);
+}
+
+int32_t gpm2_race_screen_open_b(const gpm2_race_screen_orchestration_in_t *in,
+                                gpm2_race_screen_orchestration_out_t *out) {
+    return race_screen_open_common(in, out, 0x2425, 0x1e2, 0x170, 0x5122f0, 0x512500);
+}
+
+int32_t gpm2_race_object_status_draw(const gpm2_race_screen_orchestration_in_t *in,
+                                     gpm2_race_screen_orchestration_out_t *out) {
+    if (race_orchestration_begin(in, out) < 0) return -1;
+    out->resource_ids[0] = in->arg0 + 0x44c;
+    out->mode_byte = 0x0b;
+    if (in->byte_66dc37 == 2) {
+        out->helper482840 = 1;
+        out->text_variant = 2;
+    } else {
+        out->text_variant = 1;
+    }
+    out->rect_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_race_control_transition(const gpm2_race_screen_orchestration_in_t *in,
+                                     gpm2_race_screen_orchestration_out_t *out) {
+    if (race_orchestration_begin(in, out) < 0) return -1;
+    if (in->word_66d40a == 0 && in->word_67d9d6 == 0) return 1;
+    out->resets = 3;
+    if ((in->table_word & 1) != 0) {
+        out->helper516460 = 1;
+        return 1;
+    }
+    out->control_calls = 1;
+    out->control_args[0] = in->arg0;
+    out->control_args[1] = in->arg1;
+    out->control_args[2] = in->arg2;
+    if (in->result4112e0 != 0) out->callback513690 = 1;
+    else out->helper513690_direct = 1;
+    return 1;
+}
+
+int32_t gpm2_race_control_dispatch(const gpm2_race_screen_orchestration_in_t *in,
+                                   gpm2_race_screen_orchestration_out_t *out) {
+    uint32_t i;
+    if (race_orchestration_begin(in, out) < 0) return -1;
+    if (in->dword_57b2ee != 0) {
+        if (in->dword_57b2e6 == 0) {
+            out->lock_sets = 1;
+            for (i = 0; i < in->dword_57b2ea && i < 16; i++) {
+                out->item_helper_args[out->item_helper_calls++] = i;
+                out->item_ids[out->item_calls++] = i;
+            }
+            out->lock_sets++;
+        }
+    } else {
+        out->transition_calls = 1;
+        out->transition_args[0] = 0;
+        out->transition_args[1] = 0;
+        out->transition_args[2] = 1;
+    }
+    return 1;
+}
+
+static int32_t race_table_begin(const gpm2_race_table_helpers_in_t *in,
+                                gpm2_race_table_helpers_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_tables_reset(const gpm2_race_table_helpers_in_t *in,
+                               gpm2_race_table_helpers_out_t *out) {
+    if (race_table_begin(in, out) < 0) return -1;
+    out->clears = 39 * 6 + 1510;
+    out->word_67dbd4 = 9;
+    return 1;
+}
+
+int32_t gpm2_race_table_value_previous(const gpm2_race_table_helpers_in_t *in,
+                                       gpm2_race_table_helpers_out_t *out) {
+    uint32_t current;
+    if (race_table_begin(in, out) < 0) return -1;
+    out->word_67dbd4 = (uint16_t)in->word_67dbd4;
+    current = in->current;
+    if (in->word_67dbd4 > 0) {
+        out->word_67dbd4 = (uint16_t)(in->word_67dbd4 - 1);
+        out->helper512530_args[0] = 0;
+        out->helper512530_args[1] = out->word_67dbd4;
+    }
+    if (in->byte_a == in->byte_b || current + 1 == in->byte_b ||
+        (current == 9 && in->byte_b == 0)) {
+        out->current = current;
+        return 1;
+    }
+    current++;
+    if (current == 10) current = 0;
+    out->current = current;
+    out->helper512530_args2[0] = 1;
+    out->helper512530_args2[1] = 1000 + in->table_byte;
+    return 1;
+}
+
+int32_t gpm2_race_table_value_next(const gpm2_race_table_helpers_in_t *in,
+                                   gpm2_race_table_helpers_out_t *out) {
+    uint32_t old;
+    uint32_t current;
+    if (race_table_begin(in, out) < 0) return -1;
+    out->word_67dbd4 = (uint16_t)in->word_67dbd4;
+    current = in->current;
+    if (in->word_67dbd4 < 9) {
+        out->word_67dbd4 = (uint16_t)(in->word_67dbd4 + 1);
+        out->helper512530_args[0] = 0;
+        out->helper512530_args[1] = out->word_67dbd4;
+    }
+    if (in->byte_a == in->byte_b || current == in->byte_a) {
+        out->current = current;
+        return 1;
+    }
+    old = current;
+    current--;
+    if (old == 0) current = 9;
+    out->current = current;
+    out->helper512530_args2[0] = 1;
+    out->helper512530_args2[1] = 1000 + in->table_byte;
+    return 1;
+}
+
+int32_t gpm2_race_screen_open_c(const gpm2_race_table_helpers_in_t *in,
+                                gpm2_race_table_helpers_out_t *out) {
+    if (race_table_begin(in, out) < 0) return -1;
+    out->close_calls = 1;
+    out->prep_calls = 3;
+    out->resource_ids[0] = 0x23a7;
+    out->register_args[0] = 0x140;
+    out->register_args[1] = 0x100;
+    out->register_args[4] = 0x511ec0;
+    out->register_args[5] = 0x5120e0;
+    out->or_flag = 0x20;
+    out->placement_calls = 1;
+    out->final_args[0] = 0;
+    out->final_args[1] = in->dword_6e932c;
+    return 1;
+}
+
+static int32_t race_small_state_begin(const gpm2_race_small_state_in_t *in,
+                                gpm2_race_small_state_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_auxiliary_reset(const gpm2_race_small_state_in_t *in,
+                                  gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    if (in->dword_66d1a8 != 0) out->helper4823f0 = 1;
+    out->clears = 2;
+    return 1;
+}
+
+int32_t gpm2_race_shutdown_chain(const gpm2_race_small_state_in_t *in,
+                                 gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->calls = 8;
+    return 1;
+}
+
+int32_t gpm2_race_data_tables_load(const gpm2_race_small_state_in_t *in,
+                                   gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->loads = 3;
+    out->load_sizes[0] = 0xd000;
+    out->load_sizes[1] = 0x36b0;
+    out->load_sizes[2] = 0xf578;
+    return 1;
+}
+
+int32_t gpm2_race_data_block_load(const gpm2_race_small_state_in_t *in,
+                                  gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->loads = 1;
+    out->load_sizes[0] = 0xae;
+    out->load_addrs[0] = in->dword_713cf0 + 0x61a8;
+    return 1;
+}
+
+int32_t gpm2_race_ui_element_create(const gpm2_race_small_state_in_t *in,
+                                    gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->ui_args[0] = 0;
+    out->ui_args[1] = 6;
+    out->ui_args[2] = 0x37;
+    out->ui_args[3] = 0x40;
+    out->ui_args[4] = 0x20;
+    out->ui_args[5] = 0x66d410;
+    return 1;
+}
+
+int32_t gpm2_race_helper40bd30_55(const gpm2_race_small_state_in_t *in,
+                                  gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->helper40bd30_args[0] = 0x55;
+    return 1;
+}
+
+int32_t gpm2_race_tick_gate(const gpm2_race_small_state_in_t *in,
+                            gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    if (in->dword_57b2ee != 0) out->byte_715080 = 0xff;
+    out->helper480420 = 1;
+    if (!(in->byte_66dc37 == 5 && in->byte_67db2b == 0)) out->helper4875a0 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_low_control_slot_scan(const gpm2_race_small_state_in_t *in,
+                                        gpm2_race_small_state_out_t *out) {
+    int32_t i;
+    if (race_small_state_begin(in, out) < 0 || in->records_638ba8 == 0) return -1;
+    for (i = 0; i < 3; i++) {
+        uint32_t index = in->arg0 * 3u + (uint32_t)i;
+        if (in->records_638ba8[index * 1542u + 0x514u] < 8) return i;
+    }
+    return 0;
+}
+
+int32_t gpm2_race_state_initialize51df(const gpm2_race_small_state_in_t *in,
+                                   gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->dword_6dc704 = in->dword_6e8ed0;
+    out->byte_67db2a = 0;
+    out->loads = 1;
+    out->helper525ac0 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_control_bytes_reset(const gpm2_race_small_state_in_t *in,
+                                      gpm2_race_small_state_out_t *out) {
+    if (race_small_state_begin(in, out) < 0) return -1;
+    out->clears = 40;
+    return 1;
+}
+
+static int32_t race_utility_begin(const gpm2_race_utility_in_t *in,
+                                  gpm2_race_utility_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_mode_cleanup_gate(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    if (in->dword_717610 != 0) out->cleanup_calls = 3;
+    return 1;
+}
+
+int32_t gpm2_race_text_position_after_space(const gpm2_race_utility_in_t *in,
+                                            gpm2_race_utility_out_t *out) {
+    uint32_t result;
+    if (race_utility_begin(in, out) < 0) return -1;
+    result = in->result539c30 + 1;
+    if (result == 1) result = in->arg0;
+    return (int32_t)result;
+}
+
+int32_t gpm2_race_dword66e50c_clear(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    out->clears = 1;
+    return 1;
+}
+
+int32_t gpm2_race_mode_helper_gate(const gpm2_race_utility_in_t *in,
+                                   gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    if (in->dword_717610 != 0) out->helper4e8650 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_record_word30c_reset(const gpm2_race_utility_in_t *in,
+                                       gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0 || in->record == 0) return -1;
+    in->record[0x30c] = 0;
+    in->record[0x30d] = 0;
+    return 1;
+}
+
+int32_t gpm2_race_window_show_one(const gpm2_race_utility_in_t *in,
+                                  gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    out->window_args[0] = in->dword_6e932c;
+    out->window_args[1] = 1;
+    return 1;
+}
+
+int32_t gpm2_race_zero_helper524cf0(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    out->helper_args[0] = 0;
+    return 1;
+}
+
+int32_t gpm2_race_one_helper524f00(const gpm2_race_utility_in_t *in,
+                                   gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    out->helper_args[0] = 1;
+    return 1;
+}
+
+int32_t gpm2_race_wrapped_helper5250f0(const gpm2_race_utility_in_t *in,
+                                       gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    out->helper4f86d0_args[0] = 1;
+    out->helper5250f0_args[0] = in->arg0;
+    out->helper4f8830 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_state10_enter(const gpm2_race_utility_in_t *in,
+                                gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    out->dword_69c994 = 10;
+    out->helper532820 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_session_close_gate(const gpm2_race_utility_in_t *in,
+                                     gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    if (in->byte_66dc37 != 0) {
+        out->fixed_calls = 3;
+        if (in->dword_57b2ee != 0 && in->word_645d02 != 5) {
+            out->helper533ba0_args[0] = in->dword_57b2e6;
+        }
+    }
+    return 1;
+}
+
+int32_t gpm2_race_session_open_gate(const gpm2_race_utility_in_t *in,
+                                    gpm2_race_utility_out_t *out) {
+    if (race_utility_begin(in, out) < 0) return -1;
+    if (in->byte_66dc37 != 0) {
+        out->fixed_calls = 2;
+        if (in->dword_57b2ee != 0 && in->word_645d02 != 5) out->helper533b50 = 1;
+    }
+    return 1;
+}
+
+static int32_t race_forwarding_begin(const gpm2_race_forwarding_in_t *in,
+                                     gpm2_race_forwarding_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_race_dword66d3a8_clear(const gpm2_race_forwarding_in_t *in,
+                                    gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->clears = 1;
+    return 1;
+}
+
+int32_t gpm2_race_doubled_byte_plus51(const gpm2_race_forwarding_in_t *in,
+                                      gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    return in->byte_66d3b6 * 2 + 0x33;
+}
+
+int32_t gpm2_race_mode_tick_forward(const gpm2_race_forwarding_in_t *in,
+                                    gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    if (in->dword_717610 == 1) {
+        out->helper533b50 = 1;
+        if (in->word_67d9d6 != 0) out->helper52bcb0 = 1;
+        else out->helper519760 = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_signed_div300_plus150(const gpm2_race_forwarding_in_t *in,
+                                        gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    return in->arg0 / 300 + 150;
+}
+
+int32_t gpm2_race_network_setup_chain(const gpm2_race_forwarding_in_t *in,
+                                      gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->resource_ids[0] = 0x3b21;
+    out->session_args[0] = 0;
+    out->session_args[1] = 1;
+    out->tail_calls = 2;
+    return 1;
+}
+
+int32_t gpm2_race_record_type30_send(const gpm2_race_forwarding_in_t *in,
+                                     gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->record_index = in->arg1;
+    out->send_args[0] = 30;
+    out->send_args[1] = 0;
+    out->send_args[2] = in->arg0;
+    out->send_args[3] = 0;
+    out->send_args[4] = 1;
+    out->send_args[5] = 0x17;
+    return 1;
+}
+
+int32_t gpm2_race_draw_and_forward(const gpm2_race_forwarding_in_t *in,
+                                   gpm2_race_forwarding_out_t *out) {
+    int32_t i;
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->forward_type = 0xfe;
+    for (i = 0; i < 4; i++) out->draw_args[i] = in->args[i];
+    return 1;
+}
+
+int32_t gpm2_race_forward6_zero(const gpm2_race_forwarding_in_t *in,
+                                gpm2_race_forwarding_out_t *out) {
+    int32_t i;
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->forward6_args[0] = 0;
+    out->forward6_args[1] = 0xfe;
+    for (i = 0; i < 4; i++) out->forward6_args[i + 2] = in->args[i];
+    return 1;
+}
+
+int32_t gpm2_race_timer_start(const gpm2_race_forwarding_in_t *in,
+                              gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->dword_54dfa8 = in->arg0;
+    out->kill_timer = 1;
+    out->timer_args[0] = 0;
+    out->timer_args[1] = 0;
+    out->timer_args[2] = 10000;
+    out->timer_args[3] = 0x532930;
+    out->dword_54e128 = in->timer_result;
+    return 1;
+}
+
+int32_t gpm2_race_timer_stop(const gpm2_race_forwarding_in_t *in,
+                             gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->kill_args[0] = 0;
+    out->kill_args[1] = in->dword_54e128;
+    return 1;
+}
+
+int32_t gpm2_race_timer_callback(const gpm2_race_forwarding_in_t *in,
+                                 gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    out->kill_timer = 1;
+    out->dword_589fa4 = in->dword_57b2e6;
+    out->dword_717610 = 1;
+    out->helper519670 = 1;
+    return 1;
+}
+
+int32_t gpm2_race_network_type29_send(const gpm2_race_forwarding_in_t *in,
+                                      gpm2_race_forwarding_out_t *out) {
+    if (race_forwarding_begin(in, out) < 0) return -1;
+    if (in->dword_57b2ee != 0) {
+        out->payload[0] = 6;
+        out->payload[1] = 0;
+        out->send_args[0] = 0x1d;
+        out->send_args[5] = 8;
+    }
+    return 1;
+}
+
+static int32_t media_utility_begin(const gpm2_media_utility_in_t *in,
+                                   gpm2_media_utility_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_network_type29_arg_send(const gpm2_media_utility_in_t *in,
+                                     gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    if (in->dword_57b2ee != 0) {
+        out->payload[0] = 10;
+        out->payload[1] = in->arg0;
+        out->send_args[0] = 0x1d;
+        out->send_args[2] = 0xfb;
+        out->send_args[5] = 8;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_type29_nine_send(const gpm2_media_utility_in_t *in,
+                                      gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    if (in->dword_57b2ee != 0) {
+        out->payload[0] = 9;
+        out->send_args[0] = 0x1d;
+        out->send_args[2] = 0xfe;
+        out->send_args[5] = 8;
+    }
+    return 1;
+}
+
+int32_t gpm2_media_stream_close(const gpm2_media_utility_in_t *in,
+                                gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    out->helper5352d0_args[0] = in->dword_5424ec;
+    out->helper5352d0_args[1] = 0x465;
+    if (in->dword_54b97c != 0) out->close_calls = 1;
+    return 1;
+}
+
+int32_t gpm2_media_stream_callback_install(const gpm2_media_utility_in_t *in,
+                                           gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    out->dword_54cc2c = 0x5361a0;
+    out->install_args[1] = 0x66;
+    return in->byte_54cc30;
+}
+
+int32_t gpm2_media_allocate_cell(const gpm2_media_utility_in_t *in,
+                                 gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0 || in->out_cell == 0) return -1;
+    if (in->result539c00 == 0) return 8;
+    *in->out_cell = in->result539c00;
+    out->count_delta = 1;
+    return 0;
+}
+
+int32_t gpm2_media_free_cell(const gpm2_media_utility_in_t *in,
+                             gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0 || in->out_cell == 0) return -1;
+    out->free_arg = *in->out_cell;
+    *in->out_cell = 0;
+    out->count_delta = -1;
+    return 1;
+}
+
+int32_t gpm2_media_stream_write_gate(const gpm2_media_utility_in_t *in,
+                                     gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    if (in->arg1 != 0 && in->arg2 != 0 && in->dword_54cca4 != 0) {
+        out->write_args[0] = in->arg1;
+        out->write_args[1] = in->arg2;
+        out->write_args[2] = in->dword_71c8e4;
+        out->write_args[3] = in->dword_54cca4;
+        out->write_args[4] = 1;
+        out->write_args[5] = 0x4090;
+        out->write_args[6] = 0xffffffffu;
+        out->dword_71c7f8 = 1;
+    }
+    return 1;
+}
+
+int32_t gpm2_media_stream_event_callback(const gpm2_media_utility_in_t *in,
+                                         gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    out->format_arg = in->dword_54cb58;
+    out->byte_71c800 = 1;
+    return 1;
+}
+
+int32_t gpm2_media_timer_cleanup(const gpm2_media_utility_in_t *in,
+                                 gpm2_media_utility_out_t *out) {
+    if (media_utility_begin(in, out) < 0) return -1;
+    out->dword_71c804 = 0;
+    out->dword_71c808 = in->dword_71c808;
+    if (in->dword_71c808 != 0) {
+        out->kill_args[0] = 0;
+        out->kill_args[1] = in->dword_71c808;
+        if (in->kill_result != 0) out->dword_71c808 = 0;
+    }
+    return 1;
+}
+
+static int32_t stream_scan_begin(const gpm2_stream_scan_in_t *in,
+                                 gpm2_stream_scan_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_stream_write_forward(const gpm2_stream_scan_in_t *in,
+                                  gpm2_stream_scan_out_t *out) {
+    if (stream_scan_begin(in, out) < 0) return -1;
+    out->forward_args[0] = in->args[0];
+    out->forward_args[1] = in->args[1];
+    out->forward_args[2] = in->args[2];
+    if (in->byte_71c800 != 0) {
+        out->tail_args[0] = in->dword_71c8dc;
+        out->tail_args[1] = in->dword_5498e4;
+        out->tail_args[2] = in->dword_54cca4;
+    }
+    return 1;
+}
+
+int32_t gpm2_stream_free_slot_scan(const gpm2_stream_scan_in_t *in,
+                                   gpm2_stream_scan_out_t *out) {
+    int32_t i;
+    if (stream_scan_begin(in, out) < 0) return -1;
+    for (i = 0; i < 4 && in->statuses[i] != 0; i++) {}
+    return i;
+}
+
+int32_t gpm2_stream_value_slot_scan(const gpm2_stream_scan_in_t *in,
+                                    gpm2_stream_scan_out_t *out) {
+    int32_t i;
+    if (stream_scan_begin(in, out) < 0) return -1;
+    for (i = 0; i < 3 && in->values[i] != in->arg0; i++) {}
+    return i;
+}
+
+int32_t gpm2_stream_name_slot_scan(const gpm2_stream_scan_in_t *in,
+                                   gpm2_stream_scan_out_t *out) {
+    int32_t i;
+    if (stream_scan_begin(in, out) < 0) return -1;
+    for (i = 0; i < 4 && in->compare_results[i] != 0; i++) {}
+    return i;
+}
+
+int32_t gpm2_stream_value_slot_forward(const gpm2_stream_scan_in_t *in,
+                                       gpm2_stream_scan_out_t *out) {
+    return gpm2_stream_value_slot_scan(in, out);
+}
+
+int32_t gpm2_stream_flag_callback(const gpm2_stream_scan_in_t *in,
+                                  gpm2_stream_scan_out_t *out) {
+    if (stream_scan_begin(in, out) < 0) return -1;
+    out->dword_5498b8 = 1;
+    return 1;
+}
+
+static int32_t dplay_begin(const gpm2_directplay_wrapper_in_t *in,
+                           gpm2_directplay_wrapper_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+static int32_t dplay_method(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out, uint32_t offset) {
+    if (dplay_begin(in, out) < 0) return -1;
+    if (in->object == 0) return (int32_t)0x80004005;
+    out->method_calls = 1;
+    out->method_offsets[0] = offset;
+    return in->method_result;
+}
+
+int32_t gpm2_dplay_method10(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out) {
+    return dplay_method(in, out, 0x10);
+}
+
+int32_t gpm2_dplay_method24(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out) {
+    int32_t r = dplay_method(in, out, 0x24);
+    if (r >= 0 && out != 0) out->method_args[0] = in->args[0];
+    return r;
+}
+
+int32_t gpm2_dplay_method30(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out) {
+    return dplay_method(in, out, 0x30);
+}
+
+int32_t gpm2_dplay_method50(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out) {
+    return dplay_method(in, out, 0x50);
+}
+
+int32_t gpm2_dplay_caps_field8(const gpm2_directplay_wrapper_in_t *in,
+                               gpm2_directplay_wrapper_out_t *out) {
+    if (dplay_begin(in, out) < 0) return -1;
+    out->method_calls = 1;
+    out->method_offsets[0] = 0x38;
+    out->method_args[0] = in->object;
+    out->method_args[1] = 1;
+    return (int32_t)in->caps_field8;
+}
+
+int32_t gpm2_dplay_available(const gpm2_directplay_wrapper_in_t *in,
+                             gpm2_directplay_wrapper_out_t *out) {
+    if (dplay_begin(in, out) < 0) return -1;
+    return in->object != 0;
+}
+
+int32_t gpm2_dplay_method64(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out) {
+    return dplay_method(in, out, 0x64);
+}
+
+int32_t gpm2_dplay_method74(const gpm2_directplay_wrapper_in_t *in,
+                            gpm2_directplay_wrapper_out_t *out) {
+    return dplay_method(in, out, 0x74);
+}
+
+int32_t gpm2_dplay_close_and_probe(const gpm2_directplay_wrapper_in_t *in,
+                                   gpm2_directplay_wrapper_out_t *out) {
+    if (dplay_begin(in, out) < 0) return -1;
+    out->method_calls = 1;
+    out->method_offsets[0] = 0x24;
+    out->helper538a00 = 1;
+    return in->method_result >= 0;
+}
+
+int32_t gpm2_dplay_timer_reset(const gpm2_directplay_wrapper_in_t *in,
+                               gpm2_directplay_wrapper_out_t *out) {
+    if (dplay_begin(in, out) < 0) return -1;
+    out->helper538a00 = 1;
+    out->timer_args[0] = in->dword_57b2c0;
+    out->timer_args[1] = 0x11;
+    out->timer_args[2] = in->arg0 == 1 ? 60 : 1000;
+    out->timer_args[3] = 0;
+    out->diagnostic_calls = 1;
+    return 1;
+}
+
+static int32_t network_small2_begin(const gpm2_network_small2_in_t *in,
+                                    gpm2_network_small2_out_t *out) {
+    if (in == 0 || out == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    return 1;
+}
+
+int32_t gpm2_network_idle_loop(const gpm2_network_small2_in_t *in,
+                               gpm2_network_small2_out_t *out) {
+    if (network_small2_begin(in, out) < 0) return -1;
+    out->idle_calls = 1;
+    out->infinite_loop = 1;
+    return 1;
+}
+
+int32_t gpm2_network_timer_object_close(const gpm2_network_small2_in_t *in,
+                                        gpm2_network_small2_out_t *out) {
+    if (network_small2_begin(in, out) < 0) return -1;
+    out->kill_args[0] = in->dword_57b2c0;
+    out->kill_args[1] = 0x11;
+    out->diagnostics = 1;
+    if (in->dword_71eaa8 != 0) {
+        out->object_close = 1;
+        out->diagnostics++;
+    }
+    return 1;
+}
+
+int32_t gpm2_network_callback_install(const gpm2_network_small2_in_t *in,
+                                      gpm2_network_small2_out_t *out) {
+    if (network_small2_begin(in, out) < 0) return -1;
+    out->install_args[0] = in->dword_6be6fc;
+    out->install_args[1] = 0x8c;
+    out->install_args[2] = in->dword_57b2c0;
+    out->install_args[3] = 0x538a90;
+    return (int32_t)in->timer_result;
+}
+
+int32_t gpm2_network_player_count_read(const gpm2_network_small2_in_t *in,
+                                       gpm2_network_small2_out_t *out) {
+    if (network_small2_begin(in, out) < 0) return -1;
+    return in->byte_57b2ea;
+}
+
+typedef struct{uint32_t va;uint32_t target;}gpm2_import_thunk_entry_t;
+static const gpm2_import_thunk_entry_t gpm2_import_thunks[]={{0x539888u,0x7208ccu},{0x53988eu,0x7208c8u},{0x539894u,0x7208c4u},{0x5398e8u,0x72088cu},{0x539a14u,0x720854u},{0x539a1au,0x720850u},{0x539a20u,0x72084cu},{0x539a26u,0x720848u},{0x539a2cu,0x720844u},{0x539a32u,0x720840u},{0x539a38u,0x72083cu},{0x539a3eu,0x720838u},{0x539a44u,0x720834u},{0x539a4au,0x720830u},{0x539a50u,0x72082cu},{0x539a5cu,0x720824u},{0x539a62u,0x720820u},{0x539a80u,0x720900u},{0x539a86u,0x720904u},{0x539a8cu,0x720908u},{0x539a92u,0x72090cu},{0x539a98u,0x720910u},{0x539b3au,0x72091cu},{0x539b40u,0x720918u},{0x539b46u,0x720924u},{0x539b4cu,0x720928u},{0x539b52u,0x72093cu},{0x539b58u,0x72092cu},{0x539b5eu,0x720930u},{0x539b64u,0x720934u},{0x539b6au,0x720938u},{0x539b70u,0x720770u},{0x539b76u,0x720778u},{0x539b7cu,0x720774u},{0x539b82u,0x720628u},{0x539b88u,0x720750u},{0x539b8eu,0x720754u},{0x539b94u,0x72073cu},{0x539b9au,0x720740u},{0x539ba0u,0x720760u},{0x539ba6u,0x720764u},{0x539bacu,0x720768u},{0x539bb2u,0x720758u},{0x539bb8u,0x720744u},{0x539bbeu,0x72075cu},{0x539bc4u,0x7206d0u},{0x539bcau,0x72074cu},{0x539bd0u,0x720738u},{0x539bd6u,0x720734u},{0x539bdcu,0x720730u},{0x539be2u,0x72072cu},{0x539be8u,0x72062cu},{0x539beeu,0x720728u},{0x539bf4u,0x720720u},{0x539bfau,0x72071cu},{0x539c00u,0x72070cu},{0x539c06u,0x720708u},{0x539c0cu,0x720704u},{0x539c12u,0x720700u},{0x539c18u,0x7206fcu},{0x539c1eu,0x7206f8u},{0x539c24u,0x7206f4u},{0x539c2au,0x7206f0u},{0x539c30u,0x7206ecu},{0x539c36u,0x7206e8u},{0x539c3cu,0x7206e4u},{0x539c42u,0x7206e0u},{0x539c48u,0x7206dcu},{0x539c4eu,0x7206d8u},{0x539c54u,0x7206d4u},{0x539c5au,0x720630u},{0x539c60u,0x7206ccu},{0x539c66u,0x7206c8u},{0x539c6cu,0x7206c4u},{0x539c72u,0x7206c0u},{0x539c78u,0x7206bcu},{0x539c7eu,0x7206b8u},{0x539c90u,0x7206acu},{0x539cc6u,0x7206a8u},{0x539cccu,0x7206a4u},{0x539cd2u,0x720688u},{0x539cd8u,0x720684u},{0x539cdeu,0x720680u},{0x539ce4u,0x72067cu},{0x539ceau,0x720678u},{0x539cf0u,0x720674u},{0x539cf6u,0x720670u},{0x539cfcu,0x72066cu},{0x539d02u,0x720668u},{0x539e6eu,0x720664u},{0x539e74u,0x720660u},{0x539e92u,0x72064cu},{0x539f70u,0x720638u},{0x53a048u,0x720514u},{0x53a04eu,0x720510u},{0x53daf0u,0x7205b0u},{0x53daf6u,0x7205b4u},{0x53dafcu,0x7205b8u},{0x53db02u,0x7205bcu},{0x53db08u,0x7205c0u},{0x53db0eu,0x720718u},{0x53db14u,0x720714u},{0x53db1au,0x720710u},{0x53db20u,0x7206a0u},{0x53db26u,0x72069cu},{0x53db2cu,0x720698u},{0x53db32u,0x720694u},{0x53db38u,0x720690u},{0x53db3eu,0x72068cu},{0x53db44u,0x720724u}};
+uint32_t gpm2_import_thunk_target(uint32_t va) {
+    uint32_t i;
+    for (i = 0; i < sizeof(gpm2_import_thunks) / sizeof(gpm2_import_thunks[0]); i++)
+        if (gpm2_import_thunks[i].va == va) return gpm2_import_thunks[i].target;
+    return 0;
+}
+int32_t gpm2_import_thunk_count(void) {
+    return (int32_t)(sizeof(gpm2_import_thunks) / sizeof(gpm2_import_thunks[0]));
+}
+
+static int32_t runtime_small_begin(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(in==0||out==0)return -1;memset(out,0,sizeof(*out));return 1;}
+int32_t gpm2_runtime_heap_constants(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(runtime_small_begin(in,out)<0)return -1;out->call_args[0]=0x10000;out->call_args[1]=0x30000;return 1;}
+int32_t gpm2_runtime_naked_ret(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){return runtime_small_begin(in,out);}
+int32_t gpm2_runtime_ecx_store(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(runtime_small_begin(in,out)<0)return -1;out->dword_71ed88=in->ecx;return 1;}
+int32_t gpm2_runtime_jump53daf0(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){return runtime_small_begin(in,out);}
+int32_t gpm2_runtime_method68_mask(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(runtime_small_begin(in,out)<0)return -1;return in->result>0?(in->result&0x80):in->result;}
+int32_t gpm2_runtime_alloc_forward(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(runtime_small_begin(in,out)<0)return -1;out->call_args[0]=in->ecx;out->call_args[1]=1;return in->result;}
+int32_t gpm2_runtime_free_forward(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(runtime_small_begin(in,out)<0)return -1;out->call_args[0]=in->ecx;return in->result;}
+int32_t gpm2_runtime_method50_normalize(const gpm2_runtime_small_in_t *in,gpm2_runtime_small_out_t *out){if(runtime_small_begin(in,out)<0)return -1;if(in->result<0)return in->result;return in->result==0;}
+
+uint32_t gpm2_runtime_crc32c_step(uint32_t ecx,uint32_t edx,const uint32_t *table){return table[(edx^ecx)&0xff]^(ecx>>8);}
+
+uint32_t gpm2_runtime_forward53da50(uint32_t edx,uint32_t arg,uint32_t *out0,uint32_t *out1){*out0=edx;*out1=arg;return 0x539c1e;}
+
+int32_t gpm2_empty_jump40f750(void){return 1;}
+
+int32_t gpm2_empty_jump428040(void){return 1;}
+
+int32_t gpm2_empty_helper_wave245(void){return 1;}
+
+int32_t gpm2_zero_return447e90(void){return 0;}int32_t gpm2_helper40bd30_arg(int32_t x){return x;}int32_t gpm2_zero_helper406e20(void){return 0;}int32_t gpm2_word5b7960_read(int16_t x){return x;}
+
+uint32_t gpm2_kill_timer1f(uint32_t x){return x;}int32_t gpm2_call_chain4ef290(void){return 2;}int32_t gpm2_call4eec70_entry(void){return 1;}
+
+int32_t gpm2_forward4f51e0(int32_t x){return x;}int32_t gpm2_flag717608_set(void){return 1;}int32_t gpm2_zero537ac0(void){return 0;}
+
+static int32_t gpm2_ui_render_number_impl(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out,int32_t variant){out->convert_args[0]=(int32_t)in->args[0];out->convert_args[2]=10;out->convert_variant=variant;out->render_args[0]=(int32_t)in->args[0];out->render_args[1]=(int32_t)in->args[1];out->render_args[2]=(int32_t)in->args[2];out->render_args[3]=(int32_t)in->args[3];return 1;}
+int32_t gpm2_ui_data_dir_commit(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){int32_t r=0;if(in->dword_6dc714!=0){out->clear_count++;out->helper4ac150_args[0]=8;out->helper4ac150_args[1]=0x6dc718;r=in->result4ac150==0?1:0;}return r;}
+int32_t gpm2_ui_constant_one4015f0(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){(void)in;(void)out;return 1;}
+int32_t gpm2_ui_message_box_format(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){out->format_calls++;out->message_args[0]=in->window;out->message_args[1]=0;out->message_args[2]=0x715030;out->message_args[3]=0x2030;return 0;}
+int32_t gpm2_ui_path_load_join(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){out->copy_calls++;out->cat_arg=(int32_t)in->args[0];out->load_args[1]=(int32_t)in->args[1];out->load_args[2]=(int32_t)in->args[2];return 9;}
+int32_t gpm2_ui_render_signed_number(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){return gpm2_ui_render_number_impl(in,out,0);}
+int32_t gpm2_ui_render_unsigned_number(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){return gpm2_ui_render_number_impl(in,out,1);}
+int32_t gpm2_ui_render_vertical_text(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){const unsigned char *p=(const unsigned char*)in->text;int32_t y=(int32_t)in->args[1];while(*p){if(out->render_calls<64)out->y_values[out->render_calls]=y;out->text_chars++;out->render_calls++;y+=10;p++;}return 1;}
+int32_t gpm2_ui_fill_47b80(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){int32_t ptr=in->dword_6dd4f4;int32_t i;for(i=0;i<0x47b80;i++){ptr++;}out->fill_count=0x47b80;out->fill_byte=(int32_t)(in->args[0]&255);out->final_ptr=ptr;return 1;}
+int32_t gpm2_ui_mode11_scoped_call(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){out->old_mode=in->byte_6e8ef0;out->active_mode=0xb;out->helper_arg=(int32_t)in->args[0];out->restored_mode=in->byte_6e8ef0;return 1;}
+int32_t gpm2_ui_forward_and_store(const gpm2_ui_small_in_t *in,gpm2_ui_small_out_t *out){int32_t i;for(i=0;i<5;i++)out->forward_args[i]=(int32_t)in->args[i];out->forward_count=5;out->stored_value=(int32_t)in->args[5];out->store_slot=in->dword_715088-1;return 1;}
+
+static void gpm2_ui_forward5(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){int32_t i;for(i=0;i<5;i++)out->forward_args[i]=(int32_t)in->args[i];}
+int32_t gpm2_ui_copy_slot_and_update(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){out->copy_slot=(int32_t)in->args[0];out->copy_source=(int32_t)in->args[1];out->update_args[0]=(int32_t)in->args[0];out->update_args[1]=0;return 1;}
+int32_t gpm2_ui_render_offset_text(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){out->stored_byte=(int32_t)(in->args[4]&255);out->render_args[0]=(int32_t)in->args[0];out->render_args[1]=in->dword_6e8eec+(int32_t)in->args[1];out->render_args[2]=in->dword_6be744+(int32_t)in->args[2];out->render_args[3]=(int32_t)in->args[3];return 1;}
+int32_t gpm2_ui_update_finish(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){if(in->dword_715078!=0&&in->dword_715090!=0x270f){out->update_count++;out->update_args[0]=in->dword_715090;out->update_args[1]=0;out->indirect_calls++;out->final_715090=0x270f;}out->final_715078=0;return 1;}
+int32_t gpm2_ui_forward_type9(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){gpm2_ui_forward5(in,out);out->table_slot=in->dword_715088-1;out->table_value=9;return 1;}
+int32_t gpm2_ui_forward_type10(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){gpm2_ui_forward5(in,out);out->table_slot=in->dword_715088-1;out->table_value=10;out->flags_or|=0x10;return 1;}
+int32_t gpm2_ui_draw_frame407470(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){out->frame_args[0]=in->dword_6e8eec;out->frame_args[1]=in->dword_6be744;out->frame_args[2]=in->dword_6e8eec+in->dword_6f734c;out->frame_args[3]=in->dword_6be744+in->dword_6e9330;return 1;}
+int32_t gpm2_ui_key_match(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){if((in->args[0]&0x4000)!=0)return (int32_t)((in->args[0]&0xffffbfffu)==in->args[1]);out->key_import_calls++;return in->imported_key==(int32_t)in->args[1];}
+int32_t gpm2_ui_counter50_tick(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){int32_t v=in->word_6adb1c+1;if(v==50){v=0;out->reset_count++;}out->final_word=v;return v;}
+int32_t gpm2_ui_message_and_store(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){out->message_args[0]=in->dword_6e932c;out->message_args[1]=3;out->message_args[2]=(int32_t)in->args[1];out->message_args[3]=0;out->stored_value=(int32_t)in->args[0];out->store_index=(int32_t)in->args[3];return 1;}
+int32_t gpm2_ui_timer_close_mode(const gpm2_ui_control_in_t *in,gpm2_ui_control_out_t *out){out->kill_timer_args[0]=in->dword_6e932c;out->kill_timer_args[1]=3;if(in->byte_6e8ef0==2)out->helpera840_calls++;if(in->byte_6e8ef0==10){out->helper980_calls++;out->indirect_e4_calls++;}else{out->helper920_calls++;out->indirect_e0_calls++;}return 1;}
+
+int32_t gpm2_ui_timer_install(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->stored_a=(int32_t)in->args[0];out->index=(int32_t)in->args[2];out->quotient=(int32_t)in->args[1]?1000/(int32_t)in->args[1]:0;out->stored_b=out->quotient;out->update_args[out->update_count++]=out->index;return 1;}
+int32_t gpm2_ui_timer_install_fixed(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->global_a=(int32_t)in->args[0];out->global_b=(int32_t)in->args[1];out->update_args[out->update_count++]=1;return 1;}
+int32_t gpm2_ui_timer_update(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out,int32_t index){out->message_args[0]=in->dword_6e932c;out->message_args[1]=1;out->message_args[2]=in->table715068[index];out->message_args[3]=0;if(in->import_result!=0)out->final_status=1;else{out->final_status=0;out->cleared_index=index;}return 1;}
+int32_t gpm2_ui_timer_stop80(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->final_status=0x80;out->kill_timer_args[0]=in->dword_6e932c;out->kill_timer_args[1]=1;return 1;}
+int32_t gpm2_ui_timer_refresh(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){if(in->dword_71506c!=0)out->update_args[out->update_count++]=1;else if(in->table715068[0]!=0)out->update_args[out->update_count++]=0;else out->final_status=0;return 1;}
+int32_t gpm2_ui_timer_close0(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->table_index=0;out->table_value=0;out->kill_timer_args[0]=in->dword_6e932c;out->kill_timer_args[1]=1;if(in->dword_71b1cc!=0){out->helper_calls++;out->helper_arg=1;}if(in->dword_71506c!=0)out->update_args[out->update_count++]=1;else out->final_status=0;return 1;}
+int32_t gpm2_ui_timer_close1(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->table_index=1;out->table_value=0;out->kill_timer_args[0]=in->dword_6e932c;out->kill_timer_args[1]=1;if(in->table715068[0]!=0)out->update_args[out->update_count++]=0;else out->final_status=0;return 1;}
+int32_t gpm2_ui_table_helper407c70(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->table_index=(int32_t)in->args[0]*926;out->table_value=77;out->helper5_args[0]=0x7152d8;out->helper5_args[1]=out->table_value;out->helper5_args[2]=500;out->helper5_args[3]=4;out->helper5_args[4]=7;return 1;}
+int32_t gpm2_ui_close_handles14(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){int32_t i;for(i=0;i<14;i++)if(in->handles[i]){out->closed[out->close_count++]=(int32_t)in->handles[i];}return 1;}
+int32_t gpm2_ui_region_forward408280(const gpm2_ui_timer_in_t *in,gpm2_ui_timer_out_t *out){out->forward5_args[0]=0;out->forward5_args[1]=0;out->forward5_args[2]=0x280;out->forward5_args[3]=0x1cc;out->forward5_args[4]=(int32_t)in->args[0];return 1;}
+
+int32_t gpm2_ui_store3_and_mode_helper(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){out->globals[0]=(int32_t)in->args[0];out->globals[1]=(int32_t)in->args[1];out->globals[2]=(int32_t)in->args[2];out->helper_args[0]=in->byte_6dd4f8;out->helper_args[1]=(int32_t)(in->args[3]&255);out->helper_calls++;return 1;}
+int32_t gpm2_ui_system_parameters40a750(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){out->message_args[0]=in->dword_6e932c;out->message_args[1]=0x715048;out->message_args[2]=3;out->message_args[3]=0;return 1;}
+int32_t gpm2_ui_region_store40ada0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){out->region_args[0]=(int32_t)in->args[0];out->region_args[1]=(int32_t)in->args[1];out->region_args[2]=(int32_t)in->args[2]-(int32_t)in->args[0];out->region_args[3]=(int32_t)in->args[3]-(int32_t)in->args[1];out->region_args[4]=1;for(int i=0;i<4;i++)out->rect[i]=(int16_t)in->args[i];return 1;}
+int32_t gpm2_ui_region_redraw40adf0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){if(in->rect[0]>=0){out->region_args[0]=in->rect[0];out->region_args[1]=in->rect[1];out->region_args[2]=in->rect[2]-in->rect[0];out->region_args[3]=in->rect[3]-in->rect[1];out->region_args[4]=2;out->redraw_count++;}return 1;}
+int32_t gpm2_ui_helper1_40b2f0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){(void)in;out->helper_args[0]=1;out->helper_calls++;return 1;}
+int32_t gpm2_ui_pending_clear40bd00(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){out->helper_args[0]=in->dword_715078;out->helper_calls++;out->globals[0]=0;return 1;}
+int32_t gpm2_ui_display_refresh40d630(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){if(in->byte_7153fc!=0){out->fixed_args[0]=500;out->fixed_args[1]=0;out->fixed_args[2]=0x8b;out->fixed_args[3]=20;out->helper_args[0]=in->word_6dc7e0;out->helper_args[1]=(int32_t)in->args[0]!=0?0:4;out->helper_calls+=2;}return 1;}
+int32_t gpm2_ui_current_text40d760(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){out->table_index=in->word_6dc7e0*926;out->fixed_args[0]=0x715938;out->fixed_args[1]=0x6daf00;out->fixed_args[2]=0x400;out->fixed_args[3]=0;out->helper_calls++;return 1;}
+int32_t gpm2_ui_reset_records40d7b0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){(void)in;out->globals[0]=0;out->helper_calls++;out->clear_count=14;return 1;}
+int32_t gpm2_ui_mode11_loop40ee70(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){(void)in;out->mode_start=0xb;out->loop_calls=42;out->first_loop_arg=0;out->last_loop_arg=41;out->mode_end=0xa;return 1;}

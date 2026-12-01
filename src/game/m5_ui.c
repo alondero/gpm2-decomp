@@ -160,6 +160,33 @@ int32_t gpm2_ui_record_hide_window(int32_t index,
     return 1;
 }
 
+int32_t gpm2_ui_record_show_window(int32_t index,
+                                   const uint8_t *records,
+                                   int32_t record_count,
+                                   int8_t mode_6e8ef0,
+                                   uint32_t field_695f00,
+                                   uint32_t *show_window_handle) {
+    const uint8_t *record;
+    uint32_t handle;
+    if (records == 0 || show_window_handle == 0 || index >= record_count) {
+        return -1;
+    }
+    if (index < 0) {
+        return 0;
+    }
+    record = records + (uint32_t)index * GPM2_UI_RECORD_STRIDE;
+    handle = ui_record_read_u32(record, 0x000c);
+    if (handle == 0 || ui_record_read_u32(record, 0x0008) == 0) {
+        return 0;
+    }
+    if (ui_record_read_u32(record, 0x0000) == 1 &&
+        (mode_6e8ef0 != 0x0b || field_695f00 != 0x00481250u)) {
+        return 0;
+    }
+    *show_window_handle = handle;
+    return 1;
+}
+
 int32_t gpm2_ui_window_activate(int32_t index,
                                 const uint8_t *records,
                                 int32_t record_count,
@@ -2142,6 +2169,19 @@ int32_t gpm2_ui_mode_activate(int32_t flags,const gpm2_ui_mode_activate_in_t *in
 int32_t gpm2_ui_horizontal_line_strip(int32_t x,int32_t y,int32_t x2,int32_t y_end,int32_t color,const gpm2_ui_line_strip_in_t *in,gpm2_ui_line_strip_out_t *out){
  gpm2_ui_line_draw_in_t li;gpm2_ui_line_draw_out_t lo;if(!in||!out)return -1;memset(out,0,sizeof(*out));memset(&li,0,sizeof(li));if(in->line_draw)li=*in->line_draw;
  while(y<=y_end){int32_t n=out->line_calls;if(n<8){out->line_args[n][0]=x;out->line_args[n][1]=y;out->line_args[n][2]=x2;out->line_args[n][3]=y;out->line_args[n][4]=color;out->line_results[n]=gpm2_ui_line_draw(x,y,x2,y,color,&li,&lo);}out->line_calls++;y++;}
+ return 1;
+}
+
+int32_t gpm2_ui_border_draw(int32_t x0,int32_t y0,int32_t x1,int32_t y1,int32_t color_a,int32_t color_b,int32_t flags,const gpm2_ui_border_draw_in_t *in,gpm2_ui_border_draw_out_t *out){
+ gpm2_ui_line_draw_in_t li;gpm2_ui_line_draw_out_t lo;int32_t inset;int32_t i;int32_t args[4][5];int32_t colors[4];
+ if(!in||!out)return -1;memset(out,0,sizeof(*out));memset(&li,0,sizeof(li));if(in->line_draw)li=*in->line_draw;
+ inset=(flags&1)!=0;
+ colors[0]=inset?color_a:color_b;colors[1]=inset?color_b:color_a;colors[2]=colors[1];colors[3]=inset?color_a:color_b;
+ args[0][0]=x0;args[0][1]=y0;args[0][2]=x1;args[0][3]=y0;
+ args[1][0]=x1;args[1][1]=y0;args[1][2]=x1;args[1][3]=ui_i32_add(y1,1);
+ args[2][0]=x1;args[2][1]=y1;args[2][2]=x0;args[2][3]=y1;
+ args[3][0]=x0;args[3][1]=y1;args[3][2]=x0;args[3][3]=y0;
+ for(i=0;i<4;i++){int32_t a;for(a=0;a<5;a++)out->line_args[i][a]=a==4?colors[i]:args[i][a];out->line_results[i]=gpm2_ui_line_draw(args[i][0],args[i][1],args[i][2],args[i][3],colors[i],&li,&lo);out->line_calls++;}
  return 1;
 }
 

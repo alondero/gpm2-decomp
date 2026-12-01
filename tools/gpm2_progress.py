@@ -24,7 +24,7 @@ INVENTORY = Path("analysis/ghidra/baseline-initial/exports")
 ROADMAP = Path("docs/ROADMAP.md")
 PINS = Path("tests/test_community_claims.py")
 NATIVE = Path("tests/native/m5_sim_test.c")
-NATIVE_TEST = re.compile(r"^static void (test_\w+)\(void\) \{(.*?)^\}", re.M | re.S)
+NATIVE_TEST = re.compile(r"^static void (test_\w+)\(void\)\s*\{(.*?)^\}", re.M | re.S)
 
 
 def oracle_inventory(root):
@@ -66,7 +66,19 @@ def byte_tests(text):
 def native_tests(text):
     main = re.search(r"^int main\(void\) \{(.*?)^\}", text, re.M | re.S)
     invoked = set(re.findall(r"^    (test_\w+)\(\);", main[1], re.M)) if main else set()
-    return {name: body for name, body in NATIVE_TEST.findall(text) if name in invoked}
+    tests = {}
+    for match in re.finditer(r"^static void (test_\w+)\(void\)\s*\{", text, re.M):
+        depth = 1
+        pos = match.end()
+        while pos < len(text) and depth:
+            if text[pos] == "{":
+                depth += 1
+            elif text[pos] == "}":
+                depth -= 1
+            pos += 1
+        if depth == 0:
+            tests[match[1]] = text[match.end():pos - 1]
+    return {name: body for name, body in tests.items() if name in invoked}
 
 
 def read_evidence(root, inventory, pins, native):
@@ -78,7 +90,7 @@ def read_evidence(root, inventory, pins, native):
         if "source" in record:
             filename, symbol, test_name = record["source"]
             implementation = (root / "src/game" / filename).read_text(encoding="utf-8")
-            definition = rf"^\w+ +{re.escape(symbol)}\([^{{;]*\)\s*\{{"
+            definition = rf"\w+ +{re.escape(symbol)}\([^{{;]*\)\s*\{{"
             call = rf"\b{re.escape(symbol)}\("
             if not re.search(definition, implementation, re.M) or not re.search(call, native.get(test_name, "")):
                 raise ValueError(f"Missing C implementation or native test call for {symbol} (VA 0x{va})")
