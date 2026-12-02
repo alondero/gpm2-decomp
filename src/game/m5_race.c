@@ -15192,6 +15192,376 @@ int32_t gpm2_style_remove537890(const gpm2_wave355_in_t *in,gpm2_wave343_out_t *
 int32_t gpm2_speed_labels524fb0(const gpm2_wave355_in_t *in,gpm2_wave343_out_t *out){if(!wave355_ok(in,out))return -1;wave345_event(out,0x40fba0,10,0,0,0,0,0);out->final_values[0]=0xb;wave345_event(out,0x4039a0,0x71c448,3,0x14,0,0,0);wave345_event(out,0x4039a0,0x71c454,3,0x2d,0,0,0);wave345_event(out,0x4039a0,0x71c460,3,0x73,0,0,0);wave345_event(out,0x4039a0,0x71c464,3,0x91,0,0,0);wave345_event(out,0x4126e0,0,0,0,0,0,0);wave345_event(out,0x5250f0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_sixteen_button_redraw452e80(const gpm2_wave355_in_t *in,gpm2_wave343_out_t *out){int32_t i;if(!wave355_ok(in,out))return -1;wave345_event(out,0x7208a0,0x3afc,0x6dace0,0xff,0,0,0);wave345_event(out,0x406de0,0x6dace0,0x14,0x1e,0,0xdc,0);wave345_event(out,0x44ad40,2,(uint32_t)(in->value_715088-1),0,0,0,0);for(i=0;i<16;i++)wave345_event(out,0x452f10,(uint32_t)i,0,0,0,0,0);return 1;}
 int32_t gpm2_global_handle_release408210(const gpm2_wave355_in_t *in,gpm2_wave343_out_t *out){int32_t i;if(!wave355_ok(in,out)||in->table==0)return -1;for(i=0;i<14;i++){if((uint64_t)i>=in->table_capacity)return -1;if(in->table[i]!=0){wave345_event(out,0x6f000027u,in->table[i],0,0,0,0,0);wave345_event(out,0x6f000028u,in->table[i],0,0,0,0,0);in->table[i]=0;}}return 1;}
+static int32_t wave356_ok(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    return in != 0 && wave345_begin(out) == 1;
+}
+
+static int32_t wave356_can_read(const gpm2_wave356_in_t *in, uint32_t offset, uint32_t length) {
+    return in->table != 0 && (uint64_t)offset + length <= in->table_capacity;
+}
+
+static int32_t wave356_can_write(const gpm2_wave356_in_t *in, uint32_t offset, uint32_t length) {
+    return wave356_can_read(in, offset, length);
+}
+
+int32_t gpm2_resource_heading43bc80(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    if (!wave356_ok(in, out)) return -1;
+    wave345_event(out, 0x40bd30, 0x63, 0, 0, 0, 0, 0);
+    wave345_event(out, 0x411410, 0x16, 0xd8, 0, 0, 0, 0);
+    out->final_values[0] = 0xb;
+    wave345_event(out, 0x7208a0, in->instance_6f7348, 0x113a, 0x6dace0, 0xff, 0, 0);
+    wave345_event(out, 0x4039a0, 0x6dace0, 0x22, 0x22, 4, 0, 0);
+    return 1;
+}
+
+int32_t gpm2_dplay_data_send44cfd0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint8_t packet[16];
+    uint32_t offset;
+    uint32_t target;
+    if (!wave356_ok(in, out) || in->bytes_69c930 == 0) return -1;
+    offset = in->dword_57b2e6 * 0x22u;
+    if (!wave356_can_read(in, offset, 4)) return -1;
+    target = race_record_read_u32(in->table, (int32_t)offset);
+    memset(packet, 0, sizeof(packet));
+    packet[0] = 2;
+    packet[1] = in->byte_57b2ea;
+    memcpy(packet + 2, in->bytes_69c930, 14);
+    wave345_event(out, 0x509b10, 0x717528, 0, 0, 0, 0, 0);
+    wave345_event(out, 0x539be2, (uint32_t)(uintptr_t)packet, 0x69c930, 0xe, 0, 0, 0);
+    wave345_event(out, 0x538510, target, 0, 1, (uint32_t)(uintptr_t)packet, 0x10, 0);
+    if (in->table2 != 0 && in->table2_capacity >= sizeof(packet)) memcpy(in->table2, packet, sizeof(packet));
+    out->final_values[0] = offset;
+    return 1;
+}
+
+int32_t gpm2_device_context_cleanup44e090(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    if (!wave356_ok(in, out)) return -1;
+    if (in->arg[0] != 0 && in->object_717604 != 0) {
+        wave345_event(out, 0x720590, (uint32_t)in->arg[0], in->object_717604, 0, 0, 0, 0);
+        wave345_event(out, 0x720584, (uint32_t)in->helper_result[0], 0, 0, 0, 0, 0);
+        wave345_event(out, 0x720578, (uint32_t)in->arg[0], 0, 0, 0, 0, 0);
+    }
+    return 1;
+}
+
+int32_t gpm2_matching_record_scan44fee0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    int32_t index;
+    int32_t result;
+    if (!wave356_ok(in, out)) return -1;
+    result = (int32_t)in->uninitialized_seed;
+    if (in->count_71760c > 0) {
+        if (in->table == 0 || (uint64_t)(uint32_t)in->count_71760c * 0x40u > in->table_capacity) return -1;
+        for (index = 0; index < in->count_71760c; index++) {
+            if ((int32_t)race_record_read_u32(in->table, index * 0x40) == in->arg[0]) {
+                wave345_event(out, 0x450160, (uint32_t)index, (uint32_t)in->arg[1], 0, 0, 0, 0);
+                result = index;
+            }
+        }
+    }
+    out->result = (uint32_t)result;
+    return result;
+}
+
+int32_t gpm2_network_word_state46f100(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t payload[3];
+    uint32_t offset;
+    int16_t value;
+    if (!wave356_ok(in, out)) return -1;
+    if (in->dword_57b2ee == 0) return 1;
+    offset = (uint32_t)in->arg[1] * 0x90u + (uint32_t)in->arg[0] * 0x1b0u;
+    if (!wave356_can_read(in, offset, 2)) return -1;
+    value = race_record_read_s16(in->table, (int32_t)offset);
+    payload[0] = (uint32_t)in->arg[0];
+    payload[1] = (uint32_t)in->arg[1];
+    payload[2] = (uint32_t)(int32_t)value;
+    out->final_values[0] = payload[0];
+    out->final_values[1] = payload[1];
+    out->final_values[2] = payload[2];
+    wave345_event(out, 0x506c40, 0x6c, 0, 0xfe, 0, (uint32_t)(uintptr_t)payload, 0xc);
+    return 1;
+}
+
+int32_t gpm2_april_first_loader47e2f0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    if (!wave356_ok(in, out)) return -1;
+    wave345_event(out, 0x539b88, 0, 0, 0, 0, 0, 0);
+    wave345_event(out, 0x539c5a, 0, 0, 0, 0, 0, 0);
+    out->final_values[0] = (uint32_t)in->tm_mon;
+    out->final_values[1] = (uint32_t)in->tm_mday;
+    if (in->tm_mon == 3 && in->tm_mday == 1) {
+        wave345_event(out, 0x403340, 0x7186b0, in->buffer_713cf0, 0x6900, 0, 0, 0);
+    }
+    return 1;
+}
+
+int32_t gpm2_sponsor_assets47e770(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    if (!wave356_ok(in, out)) return -1;
+    wave345_event(out, 0x47e7f0, 0, 0, 0, 0, 0, 0);
+    out->final_values[0] = 0;
+    out->final_values[1] = in->buffer_6e8ed0;
+    wave345_event(out, 0x403340, 0x7186c0, in->buffer_6e8ed0, 0xa500, 0, 0, 0);
+    wave345_event(out, 0x403340, 0x7186d0, in->buffer_6e8ed0 + 0xa500u, 0x300, 0, 0, 0);
+    return 1;
+}
+
+int32_t gpm2_sponsor_screen_dispatch47f430(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t helper = 0;
+    if (!wave356_ok(in, out)) return -1;
+    wave345_event(out, 0x47e770, 0, 0, 0, 0, 0, 0);
+    switch ((uint32_t)in->arg[0]) {
+    case 0: helper = 0x47e7d0; break;
+    case 1: helper = 0x47f7e0; break;
+    case 2: helper = 0x4793d0; break;
+    case 3: helper = 0x47c680; break;
+    default: break;
+    }
+    if (helper != 0) wave345_event(out, helper, 0, 0, 0, 0, 0, 0);
+    return 1;
+}
+
+int32_t gpm2_two_part_text4a4260(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    int32_t next_x;
+    if (!wave356_ok(in, out)) return -1;
+    out->final_values[0] = (uint32_t)in->arg[2] & 0xffu;
+    next_x = in->helper_result[0] + 3;
+    wave345_event(out, 0x4039a0, (uint32_t)in->arg[0], (uint32_t)in->arg[4], (uint32_t)in->arg[5], (uint32_t)in->arg[6], 0, 0);
+    out->final_values[1] = (uint32_t)in->arg[3] & 0xffu;
+    out->final_values[2] = (uint32_t)next_x;
+    wave345_event(out, 0x4039a0, (uint32_t)in->arg[1], (uint32_t)next_x, (uint32_t)in->arg[5], (uint32_t)in->arg[6], 0, 0);
+    return 1;
+}
+
+int32_t gpm2_right_aligned_formatted_text4a6230(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint8_t formatted[120];
+    int32_t x;
+    if (!wave356_ok(in, out)) return -1;
+    memset(formatted, 0, sizeof(formatted));
+    wave345_event(out, 0x4a6450, in->mode_69c874, (uint32_t)(uintptr_t)formatted, (uint32_t)in->arg[0], (uint32_t)in->arg[1], 0, 0);
+    wave345_event(out, 0x407d40, (uint32_t)(uintptr_t)formatted, (uint32_t)in->arg[4], (uint32_t)in->arg[3], (uint32_t)in->arg[4], 0, 0);
+    x = in->arg[2] - in->helper_result[0];
+    out->final_values[0] = (uint32_t)in->helper_result[0];
+    out->final_values[1] = (uint32_t)x;
+    wave345_event(out, 0x4039a0, (uint32_t)(uintptr_t)formatted, (uint32_t)x, (uint32_t)in->arg[3], (uint32_t)in->arg[4], 0, 0);
+    return 1;
+}
+
+int32_t gpm2_font_general_assets4d7f00(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    if (!wave356_ok(in, out)) return -1;
+    out->final_values[1] = in->buffer_6e8ed0;
+    wave345_event(out, 0x403340, 0x71a85c, 0x705cf0, 0xe000, 0, 0, 0);
+    wave345_event(out, 0x403340, 0x71a86c, in->buffer_6e8ed0, 0xb9a0, 0, 0, 0);
+    out->final_values[0] = 0;
+    wave345_event(out, 0x4d7f60, 0, 0, 0, 0, 0, 0);
+    return 1;
+}
+
+int32_t gpm2_commentary_network_forward4e5950(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t payload[3];
+    if (!wave356_ok(in, out)) return -1;
+    wave345_event(out, 0x4e59b0, (uint32_t)in->arg[0], (uint32_t)in->arg[1], (uint32_t)in->arg[2], 0, 0, 0);
+    if (in->dword_57b2ee != 0) {
+        payload[0] = (uint32_t)in->arg[0];
+        payload[1] = (uint32_t)in->arg[1];
+        payload[2] = (uint32_t)in->arg[2];
+        out->final_values[0] = payload[0];
+        out->final_values[1] = payload[1];
+        out->final_values[2] = payload[2];
+        wave345_event(out, 0x506c40, 0x51, 0, 0xfe, 0, (uint32_t)(uintptr_t)payload, 0xc);
+    }
+    return 1;
+}
+
+int32_t gpm2_stack_probe539c98(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t size;
+    uint32_t base;
+    uint32_t count;
+    if (!wave356_ok(in, out)) return -1;
+    size = (uint32_t)in->arg[0];
+    base = (uint32_t)in->arg[1];
+    count = size / 0x1000u + 1u;
+    out->final_values[0] = count;
+    out->final_values[1] = base - size;
+    out->final_values[2] = size % 0x1000u == 0;
+    out->result = count;
+    return (int32_t)count;
+}
+
+int32_t gpm2_runtime_record_initialize53b8b0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t object_pointer;
+    uint32_t method;
+    if (!wave356_ok(in, out) || !wave356_can_write(in, 0, 0x90) || in->table2 == 0 || in->table2_capacity < 4) return -1;
+    race_record_write_u32(in->table, 0x88, in->table[0x73]);
+    race_record_write_u32(in->table, 0x8c, in->table[0x72]);
+    wave345_event(out, 0x53b050, race_record_read_u32(in->table, 4), 0, 0, 0, 0, 0);
+    object_pointer = (uint32_t)in->helper_result[0];
+    race_record_write_u32(in->table, 0, object_pointer);
+    method = race_record_read_u32(in->table2, 0);
+    wave345_event(out, method, object_pointer, 0, 0, 0, 0, 0);
+    return in->helper_result[1] == 0 ? 0 : 1;
+}
+
+int32_t gpm2_runtime_dword_report53b8f0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint8_t bytes[4];
+    uint32_t value;
+    if (!wave356_ok(in, out) || !wave356_can_read(in, 0, 0x10)) return -1;
+    wave345_event(out, 0x53bf40, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+    if (in->helper_result[0] == 0) {
+        value = race_record_read_u32(in->table, 0xc);
+        bytes[0] = (uint8_t)value;
+        bytes[1] = (uint8_t)(value >> 8);
+        bytes[2] = (uint8_t)(value >> 16);
+        bytes[3] = (uint8_t)(value >> 24);
+        out->final_values[0] = bytes[0];
+        out->final_values[1] = bytes[1];
+        out->final_values[2] = bytes[2];
+        out->final_values[3] = bytes[3];
+        wave345_event(out, 0x53cd50, (uint32_t)in->arg[1], (uint32_t)(uintptr_t)bytes, bytes[0], bytes[1], bytes[2], bytes[3]);
+    }
+    return 1;
+}
+
+int32_t gpm2_runtime_header_type53c880(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    int32_t result = 0;
+    int32_t sequence = 0;
+    int32_t iterations;
+    if (!wave356_ok(in, out) || !wave356_can_write(in, 0, 0x60)) return -1;
+    for (iterations = 0; iterations < 8; iterations++) {
+        result = in->helper_result[sequence++];
+        wave345_event(out, 0x53ca30, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+        if (result != 0x2a) break;
+    }
+    if (iterations >= 8) return -1;
+    if (result == 0x18) {
+        result = in->helper_result[sequence++];
+        wave345_event(out, 0x53ca30, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+        if (result < 0) wave345_event(out, 0x53c080, (uint32_t)(uintptr_t)in->table, 0x71f428, (uint32_t)result, 0, 0, 0);
+        return result;
+    }
+    if (result < 0) {
+        wave345_event(out, 0x53c080, (uint32_t)(uintptr_t)in->table, 0x71f408, (uint32_t)result, 0, 0, 0);
+        return result;
+    }
+    race_record_write_u32(in->table, 0x5c, race_record_read_u32(in->table, 0x5c) + 1u);
+    return 0;
+}
+
+int32_t gpm2_runtime_next_char53ca30(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t channel;
+    int32_t sequence = 0;
+    int32_t iterations;
+    int32_t result;
+    if (!wave356_ok(in, out) || !wave356_can_read(in, 0, 0x38)) return -1;
+    channel = race_record_read_u32(in->table, 0x28);
+    for (iterations = 0; iterations < 8; iterations++) {
+        result = in->helper_result[sequence++];
+        wave345_event(out, 0x53d600, channel, 0, 0, 0, 0, 0);
+        if (result != 0) {
+            result = in->helper_result[sequence++];
+            wave345_event(out, 0x53bf40, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+            if (result != 0) return (int32_t)race_record_read_u32(in->table, 0x34);
+        }
+        result = in->helper_result[sequence++];
+        wave345_event(out, 0x53d5b0, channel, 0x9c4, 0, 0, 0, 0);
+        if (result < 0) return result;
+        result &= 0x7f;
+        if (result != 0x13 && result != 0x11) return result;
+    }
+    return -1;
+}
+
+int32_t gpm2_runtime_escape_byte53ccf0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint8_t value;
+    int32_t escaped;
+    if (!wave356_ok(in, out) || !wave356_can_write(in, 0, 2)) return -1;
+    value = (uint8_t)in->arg[0];
+    escaped = value == 0x18 || value == 0x0d || value == 0x10 || value == 0x11 || value == 0x13 ||
+        value == 0x8d || value == 0x90 || value == 0x91 || value == 0x93;
+    if (!escaped) {
+        in->table[0] = value;
+        return 1;
+    }
+    in->table[0] = 0x18;
+    in->table[1] = (uint8_t)(value ^ 0x40u);
+    return 2;
+}
+
+int32_t gpm2_runtime_wait_receive53d5b0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t tick0;
+    uint32_t deadline;
+    uint32_t method;
+    int32_t sequence = 0;
+    int32_t tick_index = 0;
+    int32_t iterations;
+    int32_t result;
+    if (!wave356_ok(in, out) || !wave356_can_write(in, 0, 0x54)) return -1;
+    tick0 = in->tick_values[tick_index++];
+    deadline = (uint32_t)in->arg[0] + tick0;
+    out->final_values[0] = tick0;
+    out->final_values[1] = deadline;
+    wave345_event(out, 0x53a690, 0, 0, 0, 0, 0, 0);
+    for (iterations = 0; iterations < 8; iterations++) {
+        method = race_record_read_u32(in->table, 0x50);
+        result = in->helper_result[sequence++];
+        wave345_event(out, method, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+        if (result != 0) {
+            method = race_record_read_u32(in->table, 0x1c);
+            result = in->helper_result[sequence++];
+            wave345_event(out, method, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+            return result;
+        }
+        result = in->helper_result[sequence++];
+        wave345_event(out, in->pump_71ed8c, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+        if (result < 0) {
+            race_record_write_u32(in->table, 0xc, (uint32_t)result);
+            return result;
+        }
+        if (in->arg[0] != -1) {
+            uint32_t now = in->tick_values[tick_index < 8 ? tick_index++ : 7];
+            wave345_event(out, 0x53a690, 0, 0, 0, 0, 0, 0);
+            if ((int32_t)now >= (int32_t)deadline) return -8;
+        }
+    }
+    return -1;
+}
+
+int32_t gpm2_runtime_wait_pump53d9f0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t deadline;
+    int32_t sequence = 0;
+    int32_t tick_index = 0;
+    int32_t iterations;
+    int32_t result;
+    if (!wave356_ok(in, out)) return -1;
+    deadline = (uint32_t)in->arg[0] + in->tick_values[tick_index++];
+    wave345_event(out, 0x53a690, 0, 0, 0, 0, 0, 0);
+    for (iterations = 0; iterations < 8; iterations++) {
+        uint32_t now = in->tick_values[tick_index < 8 ? tick_index++ : 7];
+        wave345_event(out, 0x53a690, 0, 0, 0, 0, 0, 0);
+        if ((int32_t)now >= (int32_t)deadline) return 0;
+        result = in->helper_result[sequence++];
+        wave345_event(out, in->pump_71ed8c, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0, 0);
+        if (result < 0) return result;
+    }
+    return -1;
+}
+
+int32_t gpm2_runtime_read_retry53da20(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out) {
+    uint32_t method;
+    int32_t sequence = 0;
+    int32_t iterations;
+    int32_t result;
+    if (!wave356_ok(in, out) || !wave356_can_read(in, 0, 0x60)) return -1;
+    method = race_record_read_u32(in->table, 0x5c);
+    for (iterations = 0; iterations < 8; iterations++) {
+        result = in->helper_result[sequence++];
+        wave345_event(out, method, 0x40, (uint32_t)(uintptr_t)in->table, 0, 0, 0, 0);
+        if (result >= 0 || result == -8) {
+            if (race_record_read_u32(in->table, 0x18) == 0) return 0;
+        } else {
+            return result;
+        }
+    }
+    return -1;
+}
+
 static int32_t wave354_ok(const gpm2_wave354_in_t *in,gpm2_wave343_out_t *out){return in!=0&&wave345_begin(out)==1;}
 int32_t gpm2_dde_post_advise535470(const gpm2_wave354_in_t *in,gpm2_wave343_out_t *out){if(!wave354_ok(in,out))return -1;wave345_event(out,0x6f000010u,(uint32_t)in->arg[0],(uint32_t)in->arg[1],(uint32_t)in->arg[2],0,0,0);return 1;}
 int32_t gpm2_load_string_copy47e090(const gpm2_wave354_in_t *in,gpm2_wave343_out_t *out){size_t n;if(!wave354_ok(in,out))return -1;wave345_event(out,0x7208a0,(uint32_t)(in->arg[0]+0x901),0x6dace0,0xff,0,0,0);if(in->string!=0&&in->string_out!=0){n=strlen(in->string)+1;memcpy(in->string_out,in->string,n);}return 1;}

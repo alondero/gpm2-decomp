@@ -5197,6 +5197,97 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "55 8b ec 53 56 57 c7 05 08 11 65 00 01 00 00 00"
             "c7 05 a8 d1 66 00 00 00 00 00 5f 5e 5b c9 c3"))
 
+    def test_wave356_resource_heading43bc80_bytes(self):
+        self.assert_bytes_at_va(0x0043BC80, bytes.fromhex("558bec83ec045356576a63e8a000fdff83c4046a0068d80000006a16e86f57fdff83c40cc605f8d46d000b68ff00000068e0ac6d00683a110000a148736f0050ff15a0087200c745fce0ac6d006a046a226a228b45fc50e8c47cfcff83c4105f5e5bc9c3"))
+
+
+    def test_wave356_dplay_data_send44cfd0_bytes(self):
+        self.assert_bytes_at_va(0x0044CFD0, bytes.fromhex("558bec83ec105356576828757100e82dcb0b0083c404c645f002a0eab257008845f16a0e6830c969008d45f250e8e0cb0e0083c40c6a108d45f0506a016a00a1e6b257008bc8c1e00503c18b84081c9f580050e8e8b40e0083c4145f5e5bc9c3"))
+
+
+    def test_wave356_device_context_cleanup44e090_bytes(self):
+        self.assert_bytes_at_va(0x0044E090, bytes.fromhex("558bec83ec04535657837d08000f8434000000833d04767100000f8427000000a104767100508b450850ff15900572008945fc8b45fc50ff15840572008b450850ff15780572005f5e5bc9c3"))
+
+
+    def test_wave356_matching_record_scan44fee0_bytes(self):
+        self.assert_bytes_at_va(0x0044FEE0, bytes.fromhex("558bec83ec08535657c745f800000000e903000000ff45f88b45f839050c7671000f8e300000008b45f8c1e0068b4d0839889c2f69000f85160000008b450c508b45f850e83702000083c4088b45f88945fce9beffffff8b45fce9000000005f5e5bc9c3"))
+
+
+    def test_wave356_network_word_state46f100_bytes(self):
+        self.assert_bytes_at_va(0x0046F100, bytes.fromhex("558bec83ec0c535657833deeb25700000f84450000008b45088945f48b450c8945f88b45088d04408d04c0c1e0048b4d0c8d0cc9c1e1040fbf84089a476b008945fc6a0c8d45f4506a0068fe0000006a006a6ce8e87a090083c4185f5e5bc9c3"))
+
+
+    def test_wave356_april_first_loader47e2f0_bytes(self):
+        self.assert_bytes_at_va(0x0047E2F0, bytes.fromhex("558bec83ec085356578d45fc50e886b80b0083c4048d45fc50e84cb90b0083c4048945f88b45f8837810030f85250000008b45f883780c010f85180000006800690000a1f03c71005068b0867100e8fd4ff8ff83c40c5f5e5bc9c3"))
+
+
+    def test_wave356_sponsor_assets47e770_bytes(self):
+        self.assert_bytes_at_va(0x0047E770, bytes.fromhex("558bec535657e875000000c70594c9690000000000a1d08e6e00a304c76d006800a50000a104c76d005068c0867100e89c4bf8ff83c40c6800030000a104c76d000500a500005068d0867100e87f4bf8ff83c40c5f5e5bc9c3"))
+
+
+    def test_wave356_sponsor_screen_dispatch47f430_bytes(self):
+        self.assert_bytes_at_va(0x0047F430, bytes.fromhex("558bec83ec04535657e832f3ffff8b45088945fce92d000000e882f3ffffe947000000e888030000e93d000000e86e9fffffe933000000e814d2ffffe929000000e924000000837dfc030f871a0000008b45fcff24858af44700"))
+
+
+        # The initial instruction run ends at the embedded jump table. Pin the
+        # table and the separate shared-style epilogue explicitly rather than
+        # treating the intervening data as instructions.
+        self.assert_bytes_at_va(0x0047F48A, bytes.fromhex("49f4470053f447005df4470067f44700"))
+        self.assert_bytes_at_va(0x0047F49A, bytes.fromhex("5f5e5bc9c3"))
+
+
+    def test_wave356_two_part_text4a4260_bytes(self):
+        self.assert_bytes_at_va(0x004A4260, bytes.fromhex("558bec5356578a4510a2f8d46d008b4520508b451c508b4518508b450850e81df7f5ff83c41083c0038945188a4514a2f8d46d008b4520508b451c508b4518508b450c50e8f7f6f5ff83c410e9000000005f5e5bc9c3"))
+
+
+    def test_wave356_right_aligned_formatted_text4a6230_bytes(self):
+        self.assert_bytes_at_va(0x004A6230, bytes.fromhex("558bec83ec785356578b450c508b4508508d458850a074c8690050e80002000083c4108b4518508b4514508b5d108b4518508d458850e8d51af6ff83c4082bd8538d458850e826d7f5ff83c410e9000000005f5e5bc9c3"))
+
+
+    def test_wave356_font_general_assets4d7f00_bytes(self):
+        self.assert_bytes_at_va(0x004D7F00, bytes.fromhex("558bec535657a1d08e6e00a304c76d006800e0000068f05c7000685ca87100e81cb4f2ff83c40c68a0b90000a104c76d0050686ca87100e804b4f2ff83c40cc7059cc9690000000000e8120000005f5e5bc9c3"))
+
+
+    def test_wave356_commentary_network_forward4e5950_bytes(self):
+        self.assert_bytes_at_va(0x004E5950, bytes.fromhex("558bec83ec0c5356578b4510508b450c508b450850e84600000083c40c833deeb25700000f842b0000008b45088945f48b450c8945f88b45108945fc6a0c8d45f4506a0068fe0000006a006a51e89e12020083c4185f5e5bc9c3"))
+
+
+    def test_wave356_stack_probe539c98_bytes(self):
+        self.assert_bytes_at_va(0x00539C98, bytes.fromhex("518bcc83c1083d00100000721081e9001000008309002d00100000ebe92bc88309008bc48be18b088b4004ffe0"))
+
+
+    def test_wave356_runtime_record_initialize53b8b0_bytes(self):
+        self.assert_bytes_at_va(0x0053B8B0, bytes.fromhex("568b74240833c08a46732bd289868800000033c08a46728b4e0489868c000000e87bf7ffff8bc88906ff110bc075042bc05ec3b8010000005ec3"))
+
+
+    def test_wave356_runtime_dword_report53b8f0_bytes(self):
+        self.assert_bytes_at_va(0x0053B8F0, bytes.fromhex("83ec04568b74240c8bcee8410600000bc075328b460cc1f818884424078b460cc1f810884424068a460d884424058a460c8bce884424048d4424048b54241050e81b1400005e83c404c3"))
+
+
+    def test_wave356_runtime_header_type53c880_bytes(self):
+        self.assert_bytes_at_va(0x0053C880, bytes.fromhex("56578bf98bcfe8a50100008bf083fe2a74f283fe1875218bcfe8920100008bf00bf67d0f566828f4710057e8d0f7ffff83c40c8bc65f5ec30bf67d14566808f4710057e8b8f7ffff83c40c8bc65f5ec3ff475c2bc05f5ec3"))
+
+
+    def test_wave356_runtime_next_char53ca30_bytes(self):
+        self.assert_bytes_at_va(0x0053CA30, bytes.fromhex("568bf18b4e28e8c50b00000bc0740b8bcee8faf4ffff0bc0751fbac40900008b4e28e8590b00000bc07c1183e07f3c1374d183f81174cc5ec38b46345ec3"))
+
+
+    def test_wave356_runtime_escape_byte53ccf0_bytes(self):
+        self.assert_bytes_at_va(0x0053CCF0, bytes.fromhex("33c08ac283f8187f18743a83f80d743583f8107c2883f8117e2b83f8137426eb1c3d8d000000741d3d900000007c0e3d910000007e0f3d9300000074088811b801000000c3c6011880f240885101b802000000c3"))
+
+
+    def test_wave356_runtime_wait_receive53d5b0_bytes(self):
+        self.assert_bytes_at_va(0x0053D5B0, bytes.fromhex("5356578bfa8bf1e8d4d0ffff8d5c07008bceff56500bc08bce7528ff158ced71000bc07c1783ffff74e6e8b1d0ffff3bc37cddb8f8ffffff5f5e5bc389460c5f5e5bc3ff561c5f5e5bc3"))
+
+
+    def test_wave356_runtime_wait_pump53d9f0_bytes(self):
+        self.assert_bytes_at_va(0x0053D9F0, bytes.fromhex("56578bf28bf9e895ccffff03f08d4900e88bccffff3bc6a18ced71007d0b8bcfffd00bc07dea5f5ec32bc05f5ec3"))
+
+
+    def test_wave356_runtime_read_retry53da20_bytes(self):
+        self.assert_bytes_at_va(0x0053DA20, bytes.fromhex("83ec4056578bf12bff8d5424086a408bceff565c3bc77d0583f8f87507397e1875e72bc05f5e83c440c3"))
+
+
     def test_wave355_table_forward_screen46f210_bytes(self):
         self.assert_bytes_at_va(0x0046F210, bytes.fromhex("558bec5356578b4508c1e0068b8040576e000b4514508b4510508b450c508b4508c1e0068b8044576e00508b4508c1e0068b8030576e00508b4508c1e0068b802c576e00508b4508c1e0068b8028576e00508b4508c1e0068b8024576e0050e83c06000083c4208b4508a3c00368005f5e5bc9c3"))
 

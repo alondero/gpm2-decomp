@@ -9554,6 +9554,123 @@ static void test_wave150_speech_timer_helpers(void){
  threshold=9;memset(&out,0,sizeof(out));CHECK(gpm2_race_speech_timer_stop(&in,&out)==1&&out.killtimer_events==1&&out.threshold_value==0&&out.icon_events==0);
 }
 
+static void test_wave356_small_runtime_frontier(void){
+ static uint8_t memory[0x1000],object[0x100],packet[0x40],source[0x20];
+ gpm2_wave356_in_t in;gpm2_wave343_out_t out;int32_t i;uint32_t offset;
+ memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.table2=packet;in.table2_capacity=sizeof(packet);
+ memset(memory,0,sizeof(memory));memset(object,0,sizeof(object));memset(packet,0,sizeof(packet));memset(source,0,sizeof(source));
+
+ in.instance_6f7348=0x1234;
+ CHECK(gpm2_resource_heading43bc80(&in,&out)==1);
+ CHECK(out.event_count==4&&out.events[0].helper==0x40bd30&&out.events[0].args[0]==0x63&&out.events[1].helper==0x411410&&out.events[1].args[0]==0x16&&out.events[1].args[1]==0xd8&&out.events[2].helper==0x7208a0&&out.events[2].args[0]==0x1234&&out.events[2].args[1]==0x113a&&out.events[2].args[2]==0x6dace0&&out.events[2].args[3]==0xff&&out.events[3].helper==0x4039a0&&out.events[3].args[1]==0x22&&out.events[3].args[2]==0x22&&out.events[3].args[3]==4&&out.final_values[0]==0xb);
+
+ for(i=0;i<14;i++)source[i]=(uint8_t)('a'+i);
+ memset(memory,0,sizeof(memory));memset(packet,0,sizeof(packet));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.table2=packet;in.table2_capacity=sizeof(packet);in.bytes_69c930=source;in.byte_57b2ea=0x42;in.dword_57b2e6=2;
+ test_put_u32(memory,2*0x22,0xabcdef01u);
+ CHECK(gpm2_dplay_data_send44cfd0(&in,&out)==1);
+ CHECK(out.event_count==3&&out.events[0].helper==0x509b10&&out.events[0].args[0]==0x717528&&out.events[1].helper==0x539be2&&out.events[1].args[1]==0x69c930&&out.events[1].args[2]==0xe&&out.events[2].helper==0x538510&&out.events[2].args[0]==0xabcdef01u&&out.events[2].args[1]==0&&out.events[2].args[2]==1&&out.events[2].args[3]!=0&&out.events[2].args[4]==0x10);
+ CHECK(packet[0]==2&&packet[1]==0x42&&memcmp(packet+2,source,14)==0&&out.final_values[0]==2*0x22);
+
+ memset(&in,0,sizeof(in));in.arg[0]=0xabc;in.object_717604=0xdef;in.helper_result[0]=0x456;
+ CHECK(gpm2_device_context_cleanup44e090(&in,&out)==1);
+ CHECK(out.event_count==3&&out.events[0].helper==0x720590&&out.events[0].args[0]==0xabc&&out.events[0].args[1]==0xdef&&out.events[1].helper==0x720584&&out.events[1].args[0]==0x456&&out.events[2].helper==0x720578&&out.events[2].args[0]==0xabc);
+ in.object_717604=0;CHECK(gpm2_device_context_cleanup44e090(&in,&out)==1&&out.event_count==0);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.count_71760c=3;in.arg[0]=7;in.arg[1]=9;
+ test_put_u32(memory,0,7);test_put_u32(memory,0x40,5);test_put_u32(memory,0x80,7);
+ CHECK(gpm2_matching_record_scan44fee0(&in,&out)==2);
+ CHECK(out.event_count==2&&out.events[0].helper==0x450160&&out.events[0].args[0]==0&&out.events[0].args[1]==9&&out.events[1].args[0]==2&&out.result==2);
+ in.arg[0]=4;in.uninitialized_seed=0x1357;CHECK(gpm2_matching_record_scan44fee0(&in,&out)==0x1357&&out.event_count==0&&out.result==0x1357);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.dword_57b2ee=1;in.arg[0]=1;in.arg[1]=2;
+ offset=2*0x90+1*0x1b0;test_put_s16(memory,(int32_t)offset,(int16_t)-3);
+ CHECK(gpm2_network_word_state46f100(&in,&out)==1);
+ CHECK(out.event_count==1&&out.events[0].helper==0x506c40&&out.events[0].args[0]==0x6c&&out.events[0].args[1]==0&&out.events[0].args[2]==0xfe&&out.events[0].args[3]==0&&out.events[0].args[4]!=0&&out.events[0].args[5]==0xc);
+ CHECK(out.final_values[0]==1&&out.final_values[1]==2&&out.final_values[2]==(uint32_t)-3);
+ in.dword_57b2ee=0;CHECK(gpm2_network_word_state46f100(&in,&out)==1&&out.event_count==0);
+
+ memset(&in,0,sizeof(in));in.tm_mon=3;in.tm_mday=1;in.buffer_713cf0=0x713cf0;
+ CHECK(gpm2_april_first_loader47e2f0(&in,&out)==1);
+ CHECK(out.event_count==3&&out.events[0].helper==0x539b88&&out.events[1].helper==0x539c5a&&out.events[2].helper==0x403340&&out.events[2].args[0]==0x7186b0&&out.events[2].args[1]==0x713cf0&&out.events[2].args[2]==0x6900);
+ in.tm_mon=2;CHECK(gpm2_april_first_loader47e2f0(&in,&out)==1&&out.event_count==2);
+
+ memset(&in,0,sizeof(in));in.buffer_6e8ed0=0x1000;
+ CHECK(gpm2_sponsor_assets47e770(&in,&out)==1);
+ CHECK(out.event_count==3&&out.events[0].helper==0x47e7f0&&out.events[1].helper==0x403340&&out.events[1].args[0]==0x7186c0&&out.events[1].args[1]==0x1000&&out.events[1].args[2]==0xa500&&out.events[2].args[0]==0x7186d0&&out.events[2].args[1]==0x1000+0xa500&&out.events[2].args[2]==0x300&&out.final_values[0]==0&&out.final_values[1]==0x1000);
+
+ memset(&in,0,sizeof(in));in.arg[0]=2;CHECK(gpm2_sponsor_screen_dispatch47f430(&in,&out)==1);CHECK(out.event_count==2&&out.events[0].helper==0x47e770&&out.events[1].helper==0x4793d0);
+ in.arg[0]=5;CHECK(gpm2_sponsor_screen_dispatch47f430(&in,&out)==1&&out.event_count==1);
+
+ memset(&in,0,sizeof(in));for(i=0;i<7;i++)in.arg[i]=10+i;in.helper_result[0]=0x40;
+ CHECK(gpm2_two_part_text4a4260(&in,&out)==1);
+ CHECK(out.event_count==2&&out.events[0].helper==0x4039a0&&out.events[0].args[0]==10&&out.events[0].args[1]==14&&out.events[0].args[2]==15&&out.events[0].args[3]==16&&out.events[1].args[0]==11&&out.events[1].args[1]==0x43&&out.events[1].args[2]==15&&out.events[1].args[3]==16&&out.final_values[0]==12&&out.final_values[1]==13&&out.final_values[2]==0x43);
+
+ memset(&in,0,sizeof(in));in.arg[0]=1;in.arg[1]=2;in.arg[2]=100;in.arg[3]=7;in.arg[4]=8;in.mode_69c874=0x24;in.helper_result[0]=0x20;
+ CHECK(gpm2_right_aligned_formatted_text4a6230(&in,&out)==1);
+ CHECK(out.event_count==3&&out.events[0].helper==0x4a6450&&out.events[0].args[0]==0x24&&out.events[0].args[2]==1&&out.events[0].args[3]==2&&out.events[1].helper==0x407d40&&out.events[1].args[1]==8&&out.events[1].args[2]==7&&out.events[1].args[3]==8&&out.events[2].helper==0x4039a0&&out.events[2].args[1]==68&&out.events[2].args[2]==7&&out.events[2].args[3]==8&&out.final_values[0]==0x20&&out.final_values[1]==68);
+
+ memset(&in,0,sizeof(in));in.buffer_6e8ed0=0x3000;
+ CHECK(gpm2_font_general_assets4d7f00(&in,&out)==1);
+ CHECK(out.event_count==3&&out.events[0].helper==0x403340&&out.events[0].args[0]==0x71a85c&&out.events[0].args[1]==0x705cf0&&out.events[0].args[2]==0xe000&&out.events[1].helper==0x403340&&out.events[1].args[0]==0x71a86c&&out.events[1].args[1]==0x3000&&out.events[1].args[2]==0xb9a0&&out.events[2].helper==0x4d7f60&&out.final_values[0]==0&&out.final_values[1]==0x3000);
+
+ memset(&in,0,sizeof(in));in.arg[0]=1;in.arg[1]=2;in.arg[2]=3;in.dword_57b2ee=1;
+ CHECK(gpm2_commentary_network_forward4e5950(&in,&out)==1);
+ CHECK(out.event_count==2&&out.events[0].helper==0x4e59b0&&out.events[0].args[0]==1&&out.events[0].args[1]==2&&out.events[0].args[2]==3&&out.events[1].helper==0x506c40&&out.events[1].args[0]==0x51&&out.events[1].args[5]==0xc&&out.final_values[0]==1&&out.final_values[1]==2&&out.final_values[2]==3);
+ in.dword_57b2ee=0;CHECK(gpm2_commentary_network_forward4e5950(&in,&out)==1&&out.event_count==1);
+
+ memset(&in,0,sizeof(in));in.arg[0]=0x1000;in.arg[1]=0x8000;
+ CHECK(gpm2_stack_probe539c98(&in,&out)==2&&out.final_values[0]==2&&out.final_values[1]==0x8000-0x1000&&out.final_values[2]==1);
+ in.arg[0]=0x2001;CHECK(gpm2_stack_probe539c98(&in,&out)==3&&out.final_values[1]==0x8000-0x2001&&out.final_values[2]==0);
+ in.arg[0]=1;CHECK(gpm2_stack_probe539c98(&in,&out)==1&&out.final_values[1]==0x8000-1);
+
+ memset(memory,0,sizeof(memory));memset(object,0,sizeof(object));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.table2=object;in.table2_capacity=sizeof(object);
+ memory[0x73]=5;memory[0x72]=6;test_put_u32(memory,4,0x1234);test_put_u32(object,0,0x5150);in.helper_result[0]=0xaaaa;in.helper_result[1]=1;
+ CHECK(gpm2_runtime_record_initialize53b8b0(&in,&out)==1);
+ CHECK(test_u32_at(memory,0x88)==5&&test_u32_at(memory,0x8c)==6&&test_u32_at(memory,0)==0xaaaa&&out.event_count==2&&out.events[0].helper==0x53b050&&out.events[0].args[0]==0x1234&&out.events[1].helper==0x5150&&out.events[1].args[0]==0xaaaa);
+ in.helper_result[1]=0;CHECK(gpm2_runtime_record_initialize53b8b0(&in,&out)==0);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0xc,0x12345678);in.arg[1]=0x99;
+ CHECK(gpm2_runtime_dword_report53b8f0(&in,&out)==1);
+ CHECK(out.event_count==2&&out.events[0].helper==0x53bf40&&out.events[1].helper==0x53cd50&&out.events[1].args[0]==0x99&&out.events[1].args[1]!=0&&out.final_values[0]==0x78&&out.final_values[1]==0x56&&out.final_values[2]==0x34&&out.final_values[3]==0x12);
+ in.helper_result[0]=1;CHECK(gpm2_runtime_dword_report53b8f0(&in,&out)==1&&out.event_count==1);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0x28,0x2222);test_put_u32(memory,0x34,0x77);in.helper_result[0]=1;in.helper_result[1]=2;
+ CHECK(gpm2_runtime_next_char53ca30(&in,&out)==0x77);
+ CHECK(out.event_count==2&&out.events[0].helper==0x53d600&&out.events[0].args[0]==0x2222&&out.events[1].helper==0x53bf40);
+ memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.helper_result[0]=0;in.helper_result[1]=0x13;in.helper_result[2]=0;in.helper_result[3]=0x20;
+ CHECK(gpm2_runtime_next_char53ca30(&in,&out)==0x20);
+ CHECK(out.event_count==4&&out.events[1].helper==0x53d5b0&&out.events[1].args[1]==0x9c4&&out.events[3].helper==0x53d5b0);
+
+ memset(packet,0,sizeof(packet));memset(&in,0,sizeof(in));in.table=packet;in.table_capacity=sizeof(packet);in.arg[0]=0x41;
+ CHECK(gpm2_runtime_escape_byte53ccf0(&in,&out)==1&&packet[0]==0x41);
+ in.arg[0]=0x11;CHECK(gpm2_runtime_escape_byte53ccf0(&in,&out)==2&&packet[0]==0x18&&packet[1]==0x51);
+ in.arg[0]=0x90;CHECK(gpm2_runtime_escape_byte53ccf0(&in,&out)==2&&packet[0]==0x18&&packet[1]==0xd0);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0x5c,7);in.helper_result[0]=0x20;
+ CHECK(gpm2_runtime_header_type53c880(&in,&out)==0);
+ CHECK(test_u32_at(memory,0x5c)==8&&out.event_count==1&&out.events[0].helper==0x53ca30);
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.helper_result[0]=0x2a;in.helper_result[1]=0x18;in.helper_result[2]=-5;
+ CHECK(gpm2_runtime_header_type53c880(&in,&out)==-5);
+ CHECK(out.event_count==4&&out.events[3].helper==0x53c080&&out.events[3].args[1]==0x71f428&&out.events[3].args[2]==(uint32_t)-5&&test_u32_at(memory,0x5c)==0);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0x50,0x6000);test_put_u32(memory,0x1c,0x6004);in.pump_71ed8c=0x6100;in.arg[0]=10;in.tick_values[0]=100;in.tick_values[1]=101;in.helper_result[0]=0;in.helper_result[1]=0;in.helper_result[2]=1;in.helper_result[3]=0x41;
+ CHECK(gpm2_runtime_wait_receive53d5b0(&in,&out)==0x41);
+ CHECK(out.event_count==6&&out.events[0].helper==0x53a690&&out.events[1].helper==0x6000&&out.events[2].helper==0x6100&&out.events[3].helper==0x53a690&&out.events[4].helper==0x6000&&out.events[5].helper==0x6004&&out.final_values[0]==100&&out.final_values[1]==110);
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0x50,0x6000);in.pump_71ed8c=0x6100;in.arg[0]=10;in.tick_values[0]=100;in.tick_values[1]=110;in.helper_result[0]=0;in.helper_result[1]=0;
+ CHECK(gpm2_runtime_wait_receive53d5b0(&in,&out)==-8);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.pump_71ed8c=0x6100;in.arg[0]=10;in.tick_values[0]=100;in.tick_values[1]=101;in.helper_result[0]=-7;
+ CHECK(gpm2_runtime_wait_pump53d9f0(&in,&out)==-7);
+ memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.pump_71ed8c=0x6100;in.arg[0]=10;in.tick_values[0]=100;in.tick_values[1]=110;
+ CHECK(gpm2_runtime_wait_pump53d9f0(&in,&out)==0);
+
+ memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0x5c,0x6200);test_put_u32(memory,0x18,1);in.helper_result[0]=-8;in.helper_result[1]=-5;
+ CHECK(gpm2_runtime_read_retry53da20(&in,&out)==-5);
+ CHECK(out.event_count==2&&out.events[0].helper==0x6200&&out.events[0].args[0]==0x40&&out.events[1].helper==0x6200);
+ memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);test_put_u32(memory,0x5c,0x6200);test_put_u32(memory,0x18,0);in.helper_result[0]=0;
+ CHECK(gpm2_runtime_read_retry53da20(&in,&out)==0&&out.event_count==1);
+}
+
 static void test_wave355_table_state_wrappers(void){
  static uint8_t t[0x50000],t2[0x1000],so[256];gpm2_wave355_in_t in;gpm2_wave343_out_t out;uint32_t o;memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table2=t2;in.table_capacity=sizeof(t);in.table2_capacity=sizeof(t2);in.string_out=so;
  memset(t,0,sizeof(t));in.arg[0]=1;in.arg[1]=6;in.arg[2]=7;in.arg[3]=2;o=0x10;*(uint32_t *)(t+o)=1;*(uint32_t *)(t+o+4)=2;*(uint32_t *)(t+o+8)=3;*(uint32_t *)(t+0x4c)=4;*(uint32_t *)(t+0x60)=5;*(uint32_t *)(t+0x5c)=8;CHECK(gpm2_table_forward_screen46f210(&in,&out)==1&&out.events[0].helper==0x46f8b0&&out.final_values[0]==1&&out.final_values[3]==4&&out.final_values[4]==5&&out.final_values[7]==10&&out.final_values[8]==1);
@@ -14881,6 +14998,7 @@ int main(void) {
     test_wave152_music_sample_play();
     test_wave151_sound_file_play();
     test_wave150_speech_timer_helpers();
+    test_wave356_small_runtime_frontier();
     test_wave355_table_state_wrappers();
     test_wave354_small_wrappers();
     test_wave353_scan_branch_helpers();
