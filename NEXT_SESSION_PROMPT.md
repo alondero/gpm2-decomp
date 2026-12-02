@@ -34,7 +34,7 @@ Also check `git status --short --branch` before editing. If the session starts i
 
 ## Current verified state
 
-Current recovery-atlas count: **1,230 of 2,460 exported inventory entries** (50.0%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
+Current recovery-atlas count: **1,251 of 2,460 exported inventory entries** (50.9%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
 
 The car-component arc is documented through:
 
@@ -273,22 +273,22 @@ The merge combines two parallel recovery lines:
 - the main line through wave 334, including the deeper command, commentary, packet, communication and network machinery;
 - the worktree line through wave 253, including additional tiny wrappers, import/runtime thunks, compiler-arranged fragments, DirectPlay helpers, stream helpers and user-interface helpers.
 
-The recovery atlas evidence union now covers **1,230 of 2,460 exported inventory entries** (50.0%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
+The recovery atlas evidence union now covers **1,251 of 2,460 exported inventory entries** (50.9%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
 
-Waves 335 through 355 continued controlled test-first reconstruction. Wave 355 completed the 50% evidence target: 30 table, dialog, drawing, state and Windows-boundary helpers ending at `FUN_00408210` are implemented, byte-pinned and represented in the evidence atlas.
+Waves 335 through 356 continued controlled test-first reconstruction. Wave 355 completed the 50% evidence target. Wave 356 reconstructed the final 21 missing inventory entries of at most 100 bytes, spanning user-interface/resource helpers, DirectPlay packet construction, sponsor/font asset loading, network forwarding and compiler runtime support. All inventory entries of at most 100 bytes now have evidence records.
 
-The concrete next frontier is the next sorted block of missing functions at or below 100 bytes:
+The concrete next frontier is the smallest sorted block of remaining missing functions; all entries at or below 100 bytes are now covered:
 
-1. `FUN_00411780` (41 bytes)
-2. `FUN_00411980` (35 bytes)
-3. `FUN_004119b0` (54 bytes)
-4. `FUN_004119f0` (79 bytes)
-5. `FUN_00411b50` (41 bytes)
-6. `FUN_00411cd0` (34 bytes)
-7. `FUN_00411d00` (47 bytes)
-8. `FUN_00411d30` (77 bytes)
-9. `FUN_004126e0` (51 bytes)
-10. `FUN_00412720` (51 bytes)
+1. `FUN_0053d050` (101 bytes)
+2. `FUN_0044fe20` (103 bytes)
+3. `FUN_00411b80` (104 bytes)
+4. `FUN_00474e00` (105 bytes)
+5. `FUN_004d0090` (106 bytes)
+6. `FUN_00526b00` (106 bytes)
+7. `FUN_005351e0` (106 bytes)
+8. `FUN_005384a0` (108 bytes)
+9. `FUN_00534dd0` (109 bytes)
+10. `FUN_00520980` (110 bytes)
 
 Use the existing disassembly inventory before implementing: some apparent small functions are compiler-arranged entries into shared epilogues or continuations. For those, pin only the active entry bytes and document the shared-tail ownership explicitly rather than treating the full exported extent as a standalone body.
 

@@ -5055,6 +5055,53 @@ int32_t gpm2_speed_labels524fb0(const gpm2_wave355_in_t *in, gpm2_wave343_out_t 
 int32_t gpm2_sixteen_button_redraw452e80(const gpm2_wave355_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_global_handle_release408210(const gpm2_wave355_in_t *in, gpm2_wave343_out_t *out);
 
+
+typedef struct {
+    int32_t arg[8];
+    int32_t helper_result[16];
+    uint8_t *table;
+    uint8_t *table2;
+    uint32_t table_capacity;
+    uint32_t table2_capacity;
+    const uint8_t *bytes_69c930;
+    uint32_t dword_57b2e6;
+    uint32_t dword_57b2ee;
+    uint8_t byte_57b2ea;
+    uint32_t object_717604;
+    uint32_t instance_6f7348;
+    uint32_t buffer_6e8ed0;
+    uint32_t buffer_713cf0;
+    int32_t count_71760c;
+    uint32_t uninitialized_seed;
+    uint32_t mode_69c874;
+    int32_t tm_mon;
+    int32_t tm_mday;
+    uint32_t pump_71ed8c;
+    uint32_t tick_values[8];
+} gpm2_wave356_in_t;
+
+int32_t gpm2_resource_heading43bc80(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_dplay_data_send44cfd0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_device_context_cleanup44e090(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_matching_record_scan44fee0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_network_word_state46f100(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_april_first_loader47e2f0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_sponsor_assets47e770(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_sponsor_screen_dispatch47f430(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_two_part_text4a4260(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_right_aligned_formatted_text4a6230(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_font_general_assets4d7f00(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_commentary_network_forward4e5950(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_stack_probe539c98(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_record_initialize53b8b0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_dword_report53b8f0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_header_type53c880(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_next_char53ca30(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_escape_byte53ccf0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_wait_receive53d5b0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_wait_pump53d9f0(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_runtime_read_retry53da20(const gpm2_wave356_in_t *in, gpm2_wave343_out_t *out);
+
 typedef struct gpm2_wave354_in_t {int32_t arg[8];int32_t helper_result[8];uint8_t *table;uint8_t *table2;uint32_t table_capacity;uint32_t table2_capacity;const char *string;uint8_t *string_out;int32_t value_69c874;int32_t value_715090;int32_t value_717610;int32_t value_6be738;int32_t value_66dc37;int32_t value_6dc7e0;int32_t value_6e8eec;int32_t value_6be744;int32_t value_6dd4f8;} gpm2_wave354_in_t;
 int32_t gpm2_dde_post_advise535470(const gpm2_wave354_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_load_string_copy47e090(const gpm2_wave354_in_t *in, gpm2_wave343_out_t *out);
