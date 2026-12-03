@@ -34,7 +34,7 @@ Also check `git status --short --branch` before editing. If the session starts i
 
 ## Current verified state
 
-Current recovery-atlas count: **1,251 of 2,460 exported inventory entries** (50.9%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
+Current recovery-atlas count: **1,261 of 2,460 exported inventory entries** (51.3%). This count includes compiler thunks, shared-continuation entries and tiny wrappers when their oracle bytes are pinned; it is an inventory coverage measure, not a claim that all entries are equally meaningful semantic functions. The most recent verification was exactly `verification green: python compile, shim build, native shim test, Python tests` with clean `git diff --check`.
 
 The car-component arc is documented through:
 
@@ -273,22 +273,24 @@ The merge combines two parallel recovery lines:
 - the main line through wave 334, including the deeper command, commentary, packet, communication and network machinery;
 - the worktree line through wave 253, including additional tiny wrappers, import/runtime thunks, compiler-arranged fragments, DirectPlay helpers, stream helpers and user-interface helpers.
 
-The recovery atlas evidence union now covers **1,251 of 2,460 exported inventory entries** (50.9%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
+The recovery atlas evidence union now covers **1,261 of 2,460 exported inventory entries** (51.3%). For virtual addresses reconstructed independently in both lines, the main-line implementation is the canonical evidence record because it was already integrated with the deeper machinery. Parallel-worktree documentation is retained in `docs/RACE-CAR-STATE.md` under `Parallel worktree wave` headings.
 
-Waves 335 through 356 continued controlled test-first reconstruction. Wave 355 completed the 50% evidence target. Wave 356 reconstructed the final 21 missing inventory entries of at most 100 bytes, spanning user-interface/resource helpers, DirectPlay packet construction, sponsor/font asset loading, network forwarding and compiler runtime support. All inventory entries of at most 100 bytes now have evidence records.
+Waves 335 through 357 continued controlled test-first reconstruction. Wave 355 completed the 50% evidence target. Wave 356 reconstructed the final 21 missing inventory entries of at most 100 bytes, spanning user-interface/resource helpers, DirectPlay packet construction, sponsor/font asset loading, network forwarding and compiler runtime support. All inventory entries of at most 100 bytes now have evidence records.
 
-The concrete next frontier is the smallest sorted block of remaining missing functions; all entries at or below 100 bytes are now covered:
+Wave 357 reconstructed the first ten-function batch above 100 bytes: custom checksum verification `FUN_0053d050`, button-state update `FUN_0044fe20`, savegame network notice `FUN_00411b80`, currency formatting `FUN_00474e00`, indexed finance differences `FUN_004d0090`, grid-row drawing `FUN_00526b00`, NetDDE startup `FUN_005351e0`, DirectPlay object release `FUN_005384a0`, tracked `realloc` `FUN_00534dd0`, and AI car fuel update `FUN_00520980`. The controlled implementations, complete byte pins, documentation, evidence records, regenerated atlas, exact verification line and clean `git diff --check` are in the current worktree.
 
-1. `FUN_0053d050` (101 bytes)
-2. `FUN_0044fe20` (103 bytes)
-3. `FUN_00411b80` (104 bytes)
-4. `FUN_00474e00` (105 bytes)
-5. `FUN_004d0090` (106 bytes)
-6. `FUN_00526b00` (106 bytes)
-7. `FUN_005351e0` (106 bytes)
-8. `FUN_005384a0` (108 bytes)
-9. `FUN_00534dd0` (109 bytes)
-10. `FUN_00520980` (110 bytes)
+The concrete next frontier is the smallest sorted block of remaining missing functions, ordered by byte size and virtual address:
+
+1. `FUN_00537f50` (110 bytes)
+2. `FUN_0053b050` (110 bytes)
+3. `FUN_00460130` (111 bytes)
+4. `FUN_004a1eb0` (111 bytes)
+5. `FUN_00450820` (112 bytes)
+6. `FUN_00537fc0` (112 bytes)
+7. `FUN_0053cfe0` (112 bytes)
+8. `FUN_00530060` (113 bytes)
+9. `FUN_004ec220` (114 bytes)
+10. `FUN_00538620` (114 bytes)
 
 Use the existing disassembly inventory before implementing: some apparent small functions are compiler-arranged entries into shared epilogues or continuations. For those, pin only the active entry bytes and document the shared-tail ownership explicitly rather than treating the full exported extent as a standalone body.
 

@@ -17643,3 +17643,173 @@ int32_t gpm2_ui_current_text40d760(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_
 int32_t gpm2_ui_reset_records40d7b0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){(void)in;out->globals[0]=0;out->helper_calls++;out->clear_count=14;return 1;}
 
 int32_t gpm2_ui_mode11_loop40ee70(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out){(void)in;out->mode_start=0xb;out->loop_calls=42;out->first_loop_arg=0;out->last_loop_arg=41;out->mode_end=0xa;return 1;}
+
+
+static int32_t wave357_begin(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){if(in==0)return -1;return wave345_begin(out);}
+static int32_t wave357_range(uint32_t capacity,uint32_t offset,uint32_t size){return offset<=capacity&&size<=capacity-offset?1:-1;}
+
+int32_t gpm2_checksum_verify53d050(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ int32_t first,second,hash_input,hash;
+ uint32_t data,length;
+ if(wave357_begin(in,out)<0)return -1;
+ if(in->table==0||wave357_range(in->table_capacity,0x38,4)<0)return -1;
+ wave345_event(out,0x53cae0,(uint32_t)in->arg[0],0,0,0,0,0);
+ first=in->helper_result[0];
+ out->final_values[0]=(uint32_t)first;
+ if(first<0)return first;
+ wave345_event(out,0x53cae0,(uint32_t)in->arg[0],0,0,0,0,0);
+ second=in->helper_result[1];
+ data=race_record_read_u32(in->table,0x20);
+ length=race_record_read_u32(in->table,0x38);
+ wave345_event(out,0x53a1d0,data,length,0,0,0,0);
+ hash_input=in->helper_result[2];
+ wave345_event(out,0x53a220,(uint32_t)in->arg[1],(uint32_t)hash_input,0,0,0,0);
+ hash=in->helper_result[3];
+ out->final_values[1]=(uint32_t)second;
+ out->final_values[2]=(uint32_t)hash_input;
+ out->final_values[3]=(uint32_t)hash;
+ return (((uint32_t)hash>>8)&0xff)==(uint32_t)first&&((uint32_t)hash&0xff)==(uint32_t)second?0:-1;
+}
+
+int32_t gpm2_button_state44fe20(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ uint32_t index,offset,value;
+ if(wave357_begin(in,out)<0)return -1;
+ index=(uint32_t)in->arg[0];
+ if(in->arg[0]>=0&&index<in->count_71760c){
+  offset=index*0x40u;
+  if(in->table==0||wave357_range(in->table_capacity,offset,4)<0)return -1;
+  wave345_event(out,0x450010,index,0,0,0,0,0);
+  value=race_record_read_u32(in->table,(int32_t)offset);
+  race_record_write_u32(in->table,(int32_t)offset,value|2u);
+  out->final_values[0]=value|2u;
+  wave345_event(out,0x44eb90,index,in->arg[1]==0?4u:0u,0,0,0,0);
+ }
+ return 1;
+}
+
+int32_t gpm2_savegame_notice411b80(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ uint32_t path;
+ if(wave357_begin(in,out)<0)return -1;
+ if(in->string_out==0||in->string==0||in->string_out_capacity==0)return -1;
+ snprintf(in->string_out,in->string_out_capacity,"%s\\SaveGame.GPS",in->string);
+ path=(uint32_t)in->arg[2];
+ out->final_values[0]=(uint32_t)in->arg[0]&0xffu;
+ wave345_event(out,0x539bc4,path,0x715c24,(uint32_t)in->arg[3],0,0,0);
+ wave345_event(out,0x4ac150,1,path,0,0,0,0);
+ wave345_event(out,0x507f90,2000,0,0,0,0,0);
+ wave345_event(out,0x5068a0,0xfe,path,(uint32_t)in->arg[0],0,0,0);
+ return 1;
+}
+
+int32_t gpm2_currency_format474e00(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ int32_t symbol='$';
+ if(wave357_begin(in,out)<0)return -1;
+ if(in->string_out==0||in->string_out_capacity==0)return -1;
+ if(in->word_716250==1)symbol=0xa3;
+ if(in->word_716250==2)symbol='Y';
+ snprintf(in->string_out,in->string_out_capacity,"%c %ld",symbol,(long)in->arg[0]);
+ out->final_values[0]=(uint32_t)symbol&0xffu;
+ wave345_event(out,0x539bc4,(uint32_t)in->arg[1],0x717dc8,(uint32_t)symbol,(uint32_t)in->arg[0],0,0);
+ wave345_event(out,0x539b8e,(uint32_t)in->arg[1],0,0,0,0,0);
+ return 1;
+}
+
+int32_t gpm2_finance_difference4d0090(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ int32_t i;
+ uint32_t sum=0;
+ if(wave357_begin(in,out)<0)return -1;
+ for(i=0;i<in->arg[1];i++){
+  int32_t variable,fixed,slot=(i*2)&15;
+  wave345_event(out,0x4cff40,(uint32_t)(int32_t)in->word_6dc7e0,(uint32_t)i,0,0,0,0);
+  variable=in->helper_result[slot];
+  wave345_event(out,0x4cff40,(uint32_t)(int32_t)in->word_6dc7e0,10,0,0,0,0);
+  fixed=in->helper_result[slot+1];
+  sum+=(uint32_t)variable-(uint32_t)fixed;
+ }
+ return (int32_t)sum;
+}
+
+int32_t gpm2_grid_rows526b00(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ int32_t i;
+ if(wave357_begin(in,out)<0)return -1;
+ wave345_event(out,0x44af20,(uint32_t)(in->value_6e8eec+0x12),(uint32_t)(in->value_6be744+0x22),(uint32_t)(in->value_6f734c-0x24),0xeb,1,0);
+ for(i=0;i<in->count_646046;i++)wave345_event(out,0x526b70,(uint32_t)i,0,0,0,0,0);
+ return 1;
+}
+
+int32_t gpm2_netdde_start5351e0(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ uint32_t window,exec_result;
+ if(wave357_begin(in,out)<0)return -1;
+ wave345_event(out,0x720828,0x71caa0,0,0,0,0,0);
+ window=(uint32_t)in->helper_result[0];
+ if(window==0){
+  wave345_event(out,0x7205a0,0x71cab0,8,0,0,0,0);
+  exec_result=(uint32_t)in->helper_result[1];
+  out->final_values[1]=exec_result;
+  if(exec_result<=0x1f)return 0;
+  wave345_event(out,0x720828,0x71cabc,0,0,0,0,0);
+  window=(uint32_t)in->helper_result[2];
+ }
+ out->final_values[0]=window;
+ return 1;
+}
+
+int32_t gpm2_dplay_release5384a0(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ uint32_t result=0x80004005u;
+ if(wave357_begin(in,out)<0)return -1;
+ if(in->object_71eaa4!=0){
+  if(in->allocation_5487d8!=0){
+   wave345_event(out,0x539b94,in->allocation_5487d8,0,0,0,0,0);
+   out->final_values[1]=0;
+  }else out->final_values[1]=0;
+  wave345_event(out,(uint32_t)in->arg[2],in->object_71eaa4,0,0,0,0,0);
+  result=(uint32_t)in->helper_result[0];
+  out->final_values[0]=0;
+  return (int32_t)result;
+ }
+ out->final_values[0]=in->object_71eaa4;
+ out->final_values[1]=in->allocation_5487d8;
+ return (int32_t)result;
+}
+
+int32_t gpm2_realloc_tracked534dd0(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ uint32_t old_ptr,new_ptr,size,counter;
+ if(wave357_begin(in,out)<0)return -1;
+ if(in->table==0||wave357_range(in->table_capacity,0,4)<0)return -1;
+ old_ptr=race_record_read_u32(in->table,0);
+ size=(uint32_t)in->arg[1];
+ wave345_event(out,0x539d02,old_ptr,size,0,0,0,0);
+ new_ptr=(uint32_t)in->helper_result[0];
+ if(new_ptr==0)return 8;
+ counter=in->counter_71c7fc;
+ if(size==0)counter--;
+ else if(old_ptr==0)counter++;
+ race_record_write_u32(in->table,0,new_ptr);
+ out->final_values[0]=counter;
+ out->final_values[1]=new_ptr;
+ return 0;
+}
+
+int32_t gpm2_ai_fuel_update520980(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out){
+ uint32_t car_offset,team_offset;
+ int32_t team;
+ if(wave357_begin(in,out)<0)return -1;
+ if(in->arg[0]<0)return -1;
+ car_offset=(uint32_t)in->arg[0]*0x606u;
+ if(in->table==0||in->table2==0)return -1;
+ if(wave357_range(in->table_capacity,car_offset+0x24,2)<0)return -1;
+ team=(int32_t)race_record_read_s16(in->table,(int32_t)(car_offset+0x24));
+ if(team<0)return -1;
+ team_offset=(uint32_t)team*0xe78u;
+ if(wave357_range(in->table2_capacity,team_offset+0xb,1)<0)return -1;
+ out->final_values[0]=car_offset;
+ out->final_values[1]=(uint32_t)team;
+ out->final_values[2]=in->table2[team_offset+0xb];
+ if(in->table2[team_offset+0xb]==0){
+  if(wave357_range(in->table_capacity,car_offset+0x7e,1)<0)return -1;
+  wave345_event(out,0x514530,(uint32_t)in->arg[0],0,0,0,0,0);
+  in->table[car_offset+0x7e]=(uint8_t)in->helper_result[0];
+  out->final_values[3]=(uint32_t)in->helper_result[0]&0xffu;
+ }
+ return 1;
+}

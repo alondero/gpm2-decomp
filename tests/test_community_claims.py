@@ -5197,6 +5197,35 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "55 8b ec 53 56 57 c7 05 08 11 65 00 01 00 00 00"
             "c7 05 a8 d1 66 00 00 00 00 00 5f 5e 5b c9 c3"))
 
+    def test_wave357_checksum_verify53d050_bytes(self):
+        self.assert_bytes_at_va(0x0053D050, bytes.fromhex("53 56 57 55 8b ea 8b d9 e8 83 fa ff ff 8b f0 0b f6 7d 0d 8b c6 5d 5f 5e 5b c3 8d 9b 00 00 00 00 8b cb e8 69 fa ff ff 8b f8 8b 43 20 50 2b d2 8b 4b 38 e8 49 d1 ff ff 8b d5 8b c8 e8 90 d1 ff ff 66 8b c8 66 c1 e9 08 81 e1 ff ff 00 00 3b ce 75 10 25 ff 00 00 00 3b c7 75 07 2b c0 5d 5f 5e 5b c3 b8 ff ff ff"))
+
+    def test_wave357_button_state44fe20_bytes(self):
+        self.assert_bytes_at_va(0x0044FE20, bytes.fromhex("55 8b ec 53 56 57 83 7d 08 00 0f 8c 52 00 00 00 a1 0c 76 71 00 39 45 08 0f 8d 44 00 00 00 8b 45 08 50 e8 c9 01 00 00 83 c4 04 8b 45 08 c1 e0 06 83 88 ac 2f 69 00 02 83 7d 0c 00 0f 84 13 00 00 00 6a 00 8b 45 08 50 e8 24 ed ff ff 83 c4 08 e9 0e 00 00 00 6a 04 8b 45 08 50 e8 11 ed ff ff 83 c4 08 5f 5e 5b c9 c3"))
+
+    def test_wave357_savegame_notice411b80_bytes(self):
+        self.assert_bytes_at_va(0x00411B80, bytes.fromhex("55 8b ec 81 ec c8 00 00 00 53 56 57 8a 45 08 a2 c8 9f 58 00 68 f0 d3 6d 00 68 24 5c 71 00 8d 85 38 ff ff ff 50 e8 1a 80 12 00 83 c4 0c 8d 85 38 ff ff ff 50 6a 01 e8 95 a5 09 00 83 c4 08 68 d0 07 00 00 e8 c8 63 0f 00 83 c4 04 8b 45 08 50 8d 85 38 ff ff ff 50 68 fe 00 00 00 e8 c0 4c 0f 00 83 c4 0c 5f 5e 5b c9 c3"))
+
+    def test_wave357_currency_format474e00_bytes(self):
+        self.assert_bytes_at_va(0x00474E00, bytes.fromhex("55 8b ec 83 ec 38 53 56 57 c6 45 c8 24 0f bf 05 50 62 71 00 83 f8 01 0f 85 09 00 00 00 c6 45 c8 a3 e9 14 00 00 00 0f bf 05 50 62 71 00 83 f8 02 0f 85 04 00 00 00 c6 45 c8 59 8b 45 08 50 0f be 45 c8 50 68 c8 7d 71 00 8d 45 cc 50 e8 73 4d 0c 00 83 c4 10 8d 45 cc 50 8b 45 0c 50 e8 2d 4d 0c 00 83 c4 08 5f 5e 5b c9 c3"))
+
+    def test_wave357_finance_difference4d0090_bytes(self):
+        self.assert_bytes_at_va(0x004D0090, bytes.fromhex("55 8b ec 83 ec 08 53 56 57 c7 45 fc 00 00 00 00 c7 45 f8 00 00 00 00 e9 03 00 00 00 ff 45 f8 8b 45 0c 39 45 f8 0f 8d 32 00 00 00 8b 45 f8 50 0f bf 05 e0 c7 6d 00 50 e8 74 fe ff ff 83 c4 08 8b d8 6a 0a 0f bf 05 e0 c7 6d 00 50 e8 60 fe ff ff 83 c4 08 2b d8 01 5d fc e9 bf ff ff ff 8b 45 fc e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave357_grid_rows526b00_bytes(self):
+        self.assert_bytes_at_va(0x00526B00, bytes.fromhex("55 8b ec 83 ec 04 53 56 57 6a 01 68 eb 00 00 00 a1 4c 73 6f 00 83 e8 24 50 a1 44 e7 6b 00 83 c0 22 50 a1 ec 8e 6e 00 83 c0 12 50 e8 f0 43 f2 ff 83 c4 14 c7 45 fc 00 00 00 00 e9 03 00 00 00 ff 45 fc 0f bf 05 46 60 64 00 3b 45 fc 0f 8e 13 00 00 00 6a 00 8b 45 fc 50 e8 13 00 00 00 83 c4 08 e9 da ff ff ff 5f 5e 5b c9 c3"))
+
+    def test_wave357_netdde_start5351e0_bytes(self):
+        self.assert_bytes_at_va(0x005351E0, bytes.fromhex("55 8b ec 83 ec 04 53 56 57 6a 00 68 a0 ca 71 00 ff 15 28 08 72 00 a3 04 cb 54 00 83 3d 04 cb 54 00 00 0f 85 33 00 00 00 6a 08 68 b0 ca 71 00 ff 15 a0 05 72 00 89 45 fc 83 7d fc 1f 0f 87 07 00 00 00 33 c0 e9 1c 00 00 00 6a 00 68 bc ca 71 00 ff 15 28 08 72 00 a3 04 cb 54 00 b8 01 00 00 00 e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave357_dplay_release5384a0_bytes(self):
+        self.assert_bytes_at_va(0x005384A0, bytes.fromhex("55 8b ec 83 ec 04 53 56 57 c7 45 fc 05 40 00 80 83 3d a4 ea 71 00 00 0f 84 42 00 00 00 83 3d d8 87 54 00 00 0f 84 18 00 00 00 a1 d8 87 54 00 50 e8 bf 16 00 00 83 c4 04 c7 05 d8 87 54 00 00 00 00 00 a1 a4 ea 71 00 50 a1 a4 ea 71 00 8b 00 ff 50 08 89 45 fc c7 05 a4 ea 71 00 00 00 00 00 8b 45 fc e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave357_realloc_tracked534dd0_bytes(self):
+        self.assert_bytes_at_va(0x00534DD0, bytes.fromhex("55 8b ec 83 ec 04 53 56 57 8b 45 0c 50 8b 45 08 8b 00 50 e8 1a 4f 00 00 83 c4 08 89 45 fc 83 7d fc 00 0f 85 0a 00 00 00 b8 08 00 00 00 e9 36 00 00 00 83 7d 0c 00 0f 85 0b 00 00 00 ff 0d fc c7 71 00 e9 12 00 00 00 8b 45 08 83 38 00 0f 85 06 00 00 00 ff 05 fc c7 71 00 8b 45 fc 8b 4d 08 89 01 33 c0 e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_wave357_ai_fuel_update520980_bytes(self):
+        self.assert_bytes_at_va(0x00520980, bytes.fromhex("55 8b ec 53 56 57 8b 45 08 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d a8 8b 63 00 0f bf 44 08 24 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 8a 04 85 3b eb 69 00 25 ff 00 00 00 85 c0 0f 85 25 00 00 00 8b 45 08 50 e8 63 3b ff ff 83 c4 04 8b 4d 08 8b d1 c1 e1 09 03 ca 03 ca 8d 0c 49 8b 15 a8 8b 63 00 88 44 11 7e 5f 5e 5b c9 c3"))
     def test_wave356_resource_heading43bc80_bytes(self):
         self.assert_bytes_at_va(0x0043BC80, bytes.fromhex("558bec83ec045356576a63e8a000fdff83c4046a0068d80000006a16e86f57fdff83c40cc605f8d46d000b68ff00000068e0ac6d00683a110000a148736f0050ff15a0087200c745fce0ac6d006a046a226a228b45fc50e8c47cfcff83c4105f5e5bc9c3"))
 

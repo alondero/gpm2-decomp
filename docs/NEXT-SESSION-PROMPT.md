@@ -1,4 +1,4 @@
-Wave 355 reconstructed thirty table/state wrappers through `FUN_00408210`; native tests and byte pins are green. The atlas now has 1,230 of 2,460 entries (50.0%). The 50% evidence target is reached. Continue harvesting `build/simple-missing-frontier.txt` in large test-first batches; use the canonical root `NEXT_SESSION_PROMPT.md` for the active handoff.
+Wave 357 reconstructed the first ten-function batch above 100 bytes; native tests, byte pins, documentation, evidence metadata and the regenerated atlas are green. The atlas now has 1,261 of 2,460 entries (51.3%). Use the canonical root `NEXT_SESSION_PROMPT.md` for the active handoff and next ten-function frontier; do not rely on stale generated frontier files.
 
 Wave 334 reconstructed packet forward/setup helpers `FUN_00506b60` and `FUN_00506b90`; verification is green. Next: core packet dispatcher `FUN_00506c40` or unresolved multi-entry helper `FUN_005068a0`.
 
