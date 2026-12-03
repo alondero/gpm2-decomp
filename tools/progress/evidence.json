@@ -1381,6 +1381,17 @@
       "test_wave336_ui_small_frontier"
     ]
   },
+  "00411b80": {
+    "title": "savegame network notice",
+    "area": "Save/load",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_savegame_notice411b80_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_savegame_notice411b80",
+      "test_wave357_small_frontier"
+    ]
+  },
   "00411cd0": {
     "title": "mtcstrip loader",
     "area": "User interface",
@@ -2663,6 +2674,17 @@
       "test_wave353_scan_branch_helpers"
     ]
   },
+  "0044fe20": {
+    "title": "button state bit setter",
+    "area": "UI helpers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_button_state44fe20_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_button_state44fe20",
+      "test_wave357_small_frontier"
+    ]
+  },
   "0044fe90": {
     "title": "button enable flag update",
     "area": "User interface",
@@ -3420,6 +3442,17 @@
       "m5_race.c",
       "gpm2_two_part_heading4733b0",
       "test_wave355_table_state_wrappers"
+    ]
+  },
+  "00474e00": {
+    "title": "currency amount formatter",
+    "area": "Finance",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_currency_format474e00_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_currency_format474e00",
+      "test_wave357_small_frontier"
     ]
   },
   "00474e70": {
@@ -5824,6 +5857,17 @@
       "m5_race.c",
       "gpm2_sum_fixed_cost4d0030",
       "test_wave350_mixed_state_chains"
+    ]
+  },
+  "004d0090": {
+    "title": "indexed finance difference sum",
+    "area": "Finance",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_finance_difference4d0090_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_finance_difference4d0090",
+      "test_wave357_small_frontier"
     ]
   },
   "004d0100": {
@@ -11167,6 +11211,17 @@
     ],
     "title": "Driver surname suffix selection"
   },
+  "00520980": {
+    "title": "AI car fuel byte update",
+    "area": "Race control",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_ai_fuel_update520980_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_ai_fuel_update520980",
+      "test_wave357_small_frontier"
+    ]
+  },
   "00520e30": {
     "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
@@ -11374,6 +11429,17 @@
       "m5_race.c",
       "gpm2_race_state10_enter",
       "test_wave232_race_utility_helpers"
+    ]
+  },
+  "00526b00": {
+    "title": "grid row draw loop",
+    "area": "Race screens",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_grid_rows526b00_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_grid_rows526b00",
+      "test_wave357_small_frontier"
     ]
   },
   "00527040": {
@@ -11761,6 +11827,17 @@
       "test_wave234_media_utility_helpers"
     ]
   },
+  "00534dd0": {
+    "title": "tracked realloc wrapper",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_realloc_tracked534dd0_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_realloc_tracked534dd0",
+      "test_wave357_small_frontier"
+    ]
+  },
   "00534e40": {
     "title": "media free cell",
     "area": "Media utilities",
@@ -11770,6 +11847,17 @@
       "m5_race.c",
       "gpm2_media_free_cell",
       "test_wave234_media_utility_helpers"
+    ]
+  },
+  "005351e0": {
+    "title": "NetDDE startup helper",
+    "area": "Network play",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_netdde_start5351e0_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_netdde_start5351e0",
+      "test_wave357_small_frontier"
     ]
   },
   "00535250": {
@@ -12078,6 +12166,17 @@
       "m5_race.c",
       "gpm2_dplay_method64",
       "test_wave236_directplay_wrappers"
+    ]
+  },
+  "005384a0": {
+    "title": "DirectPlay object release",
+    "area": "DirectPlay wrappers",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_dplay_release5384a0_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_dplay_release5384a0",
+      "test_wave357_small_frontier"
     ]
   },
   "00538510": {
@@ -13420,6 +13519,17 @@
       "m5_race.c",
       "gpm2_runtime_escape_byte53ccf0",
       "test_wave356_small_runtime_frontier"
+    ]
+  },
+  "0053d050": {
+    "title": "custom checksum verification",
+    "area": "Runtime",
+    "doc": "RACE-CAR-STATE.md",
+    "pin": "test_wave357_checksum_verify53d050_bytes",
+    "source": [
+      "m5_race.c",
+      "gpm2_checksum_verify53d050",
+      "test_wave357_small_frontier"
     ]
   },
   "0053d280": {

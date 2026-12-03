@@ -6271,4 +6271,39 @@ int32_t gpm2_ui_reset_records40d7b0(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out
 
 int32_t gpm2_ui_mode11_loop40ee70(const gpm2_ui_misc_in_t *in,gpm2_ui_misc_out_t *out);
 
+
+typedef struct {
+    int32_t arg[8];
+    int32_t helper_result[16];
+    uint8_t *table;
+    uint8_t *table2;
+    char *string_out;
+    const char *string;
+    uint32_t table_capacity;
+    uint32_t table2_capacity;
+    uint32_t string_out_capacity;
+    uint32_t count_71760c;
+    int32_t count_646046;
+    int32_t value_6e8eec;
+    int32_t value_6be744;
+    int32_t value_6f734c;
+    int16_t word_716250;
+    int16_t word_6dc7e0;
+    uint32_t object_71eaa4;
+    uint32_t allocation_5487d8;
+    uint32_t counter_71c7fc;
+    uint32_t window_54cb04;
+} gpm2_wave357_in_t;
+
+int32_t gpm2_checksum_verify53d050(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_button_state44fe20(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_savegame_notice411b80(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_currency_format474e00(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_finance_difference4d0090(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_grid_rows526b00(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_netdde_start5351e0(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_dplay_release5384a0(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_realloc_tracked534dd0(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+int32_t gpm2_ai_fuel_update520980(const gpm2_wave357_in_t *in,gpm2_wave343_out_t *out);
+
 #endif
