@@ -1330,21 +1330,40 @@ def test_car_externals_entry_prelude(boottrace_process):
     wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=1 highlight=1", process)
     post_mouse(hwnd, WM_LBUTTONDOWN, 500, 220)
     post_mouse(hwnd, WM_LBUTTONUP, 500, 220)
-    lines = wait_for_trace(TRACE, "car_externals_populate FUN_004572b0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_externals_ready mode=11", process)
     assert_ordered(
         lines,
         [
             "car_menu_case case=1 target=FUN_00457140",
             "car_externals_prelude FUN_00457140",
-            "car_externals_copy index=0 size=5280 source_base=6f7378 source_offset=15840 controlled=1",
-            "car_externals_copy index=1 size=5280 source_base=6e8ed0 source_offset=52800 controlled=1",
-            "car_externals_copy index=2 size=2560 source_base=6e8ed0 source_offset=58080 controlled=1",
-            "car_externals_copy index=3 size=768 source_base=6f7378 source_offset=36960 controlled=1",
-            "car_externals_state copy6dc704=",
-            "car_externals_copy index=4 size=10560 source_base=6f7378 source_offset=21120 controlled=1",
-            "car_externals_copy index=5 size=5280 source_base=6f7378 source_offset=31680 controlled=1",
             "car_externals_table FUN_00453a20 controlled=1",
-            "car_externals_populate FUN_004572b0 controlled=1",
+            "car_externals_entry FUN_004572b0 word645d02=0",
+            "car_externals_init FUN_0044e0e0 draw=FUN_00457870 action=FUN_004585a0 fallback=FUN_0040bd00",
+            "car_externals_create index=1 key=108 x=570 y=359 image=-11",
+            "car_externals_loadstring resource=6631 controlled=1",
+            "car_externals_create index=2 key=112 x=480 y=425 image=0",
+            "car_externals_control_flag FUN_00450010 index=2",
+            "car_externals_create index=3 key=16397 x=570 y=409 image=-9",
+            "car_externals_create index=4 key=32 x=146 y=425 image=0 flags=2",
+            "car_externals_create index=5 key=51 x=182 y=65 image=1",
+            "car_externals_create index=6 key=50 x=262 y=65 image=3",
+            "car_externals_create index=7 key=49 x=182 y=245 image=5",
+            "car_externals_create index=8 key=52 x=422 y=65 image=7",
+            "car_externals_create index=9 key=53 x=342 y=65 image=9",
+            "car_externals_create index=10 key=54 x=0 y=0 image=11",
+            "car_externals_control_flag FUN_00450010 index=10",
+            "car_externals_create index=11 key=55 x=182 y=155 image=13",
+            "car_externals_create index=12 key=56 x=182 y=335 image=15",
+            "car_externals_create index=13 key=97 x=570 y=209 image=-7",
+            "car_externals_control_flag FUN_00450010 index=13",
+            "car_externals_create index=14 key=119 x=570 y=309 image=21",
+            "car_externals_create index=15 key=0 x=67 y=58 image=87 flags=32768",
+            "car_externals_create index=16 key=110 x=570 y=259 image=-13",
+            "car_externals_conditional FUN_0044fe20 skipped controlled=1",
+            "car_externals_finish FUN_004508b0 controlled=1",
+            "car_externals_activate FUN_0044ea90 arg=0 controlled=1",
+            "car_externals_finalize FUN_004e06a0 arg=23 controlled=1",
+            "car_externals_ready mode=11",
         ],
     )
 

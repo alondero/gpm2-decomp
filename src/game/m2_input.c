@@ -195,6 +195,7 @@ static void gpm2_panel_action_invoke(void);
 static void gpm2_boot_main_interface_dropdown_action(void);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_externals_entry(void);
+static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
 static void gpm2_boot_car_internals_action(void);
@@ -4062,7 +4063,74 @@ static void gpm2_boot_car_externals_entry(void) {
         gpm2_input_tracef("car_externals_copy index=5 size=5280 source_base=6f7378 source_offset=31680 controlled=1");
     }
     gpm2_input_tracef("car_externals_table FUN_00453a20 controlled=1");
-    gpm2_input_tracef("car_externals_populate FUN_004572b0 controlled=1");
+    gpm2_boot_car_externals_populate(mode);
+}
+
+/* FUN_004572b0 Car Externals control population, mode-zero slice. Oracle
+ * order: career pointer copy into dword 0x6dc704, callback registration
+ * (modes 5/7 use fallback FUN_00407550, others FUN_0040bd00), the non-mode-6
+ * navigation control and LoadString-0x19e7 dynamic text control with its
+ * immediate hide, the back control (image -9 here, unlike Car Internals),
+ * the type-2 control, eight part rows with odd sprite images 1-15 -- the
+ * zero-position key-0x36 row hidden immediately after creation -- the
+ * key-0x61 control hidden in mode zero when the three career-state bytes
+ * are all zero, the key-0x77 control, the flags-0x8000 picture control and
+ * the key-0x6e navigation control. The FUN_0044fe20 conditional requires a
+ * nonzero career byte absent in flat state. Modes 5/6/7 variants and the
+ * mode-6 control loop are traced controlled. */
+static void gpm2_boot_car_externals_populate(int32_t mode) {
+    static const int32_t row_keys[8] = {0x33, 0x32, 0x31, 0x34, 0x35, 0x36, 0x37, 0x38};
+    static const int32_t row_x[8] = {182, 262, 182, 422, 342, 0, 182, 182};
+    static const int32_t row_y[8] = {65, 65, 245, 65, 65, 0, 155, 335};
+    int32_t index;
+    int32_t row;
+    gpm2_input_tracef("car_externals_entry FUN_004572b0 word645d02=%d", mode);
+    gpm2_input_tracef("car_externals_state copy6dc704=%u", gpm2_input.dword6e8ed0);
+    if (mode != 0) {
+        gpm2_input_tracef("car_externals_populate mode=%d controlled=1", mode);
+        return;
+    }
+    gpm2_input_tracef("car_externals_init FUN_0044e0e0 draw=FUN_00457870 action=FUN_004585a0 fallback=FUN_0040bd00");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00457870",
+                            gpm2_input_noop, "FUN_004585a0",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    index = gpm2_input_control_create_core(0, "", 570, 359, 0, 0x6c, 0, -11, 0);
+    gpm2_input_tracef("car_externals_create index=%d key=108 x=570 y=359 image=-11", index);
+    gpm2_input_tracef("car_externals_loadstring resource=6631 controlled=1");
+    index = gpm2_input_control_create_core(0, "", 480, 425, 2, 0x70, 1, 0, 0);
+    gpm2_input_tracef("car_externals_create index=%d key=112 x=480 y=425 image=0", index);
+    gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_externals_control_flag");
+    index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, -9, 0);
+    gpm2_input_tracef("car_externals_create index=%d key=16397 x=570 y=409 image=-9", index);
+    index = gpm2_input_control_create_core(0, "", 146, 425, 0, 0x20, 0, 0, 2);
+    gpm2_input_tracef("car_externals_create index=%d key=32 x=146 y=425 image=0 flags=2", index);
+    for (row = 0; row < 8; ++row) {
+        index = gpm2_input_control_create_core(0, "", row_x[row], row_y[row], 0,
+                                               row_keys[row], 0, row * 2 + 1, 0);
+        gpm2_input_tracef("car_externals_create index=%d key=%d x=%d y=%d image=%d",
+                          index, row_keys[row], row_x[row], row_y[row], row * 2 + 1);
+        if (row_keys[row] == 0x36) {
+            gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_externals_control_flag");
+        }
+    }
+    index = gpm2_input_control_create_core(0, "", 570, 209, 0, 0x61, 0, -7, 0);
+    gpm2_input_tracef("car_externals_create index=%d key=97 x=570 y=209 image=-7", index);
+    /* Mode-zero conditional hide: the oracle ANDs three career-state bytes --
+     * the team-strided byte at 0x69ec0e, word 0x69eb24 and byte 0x6adb1e --
+     * and hides the key-0x61 control when all are zero. Flat career state
+     * satisfies the condition. */
+    gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_externals_control_flag");
+    index = gpm2_input_control_create_core(0, "", 570, 309, 0, 0x77, 0, 21, 0);
+    gpm2_input_tracef("car_externals_create index=%d key=119 x=570 y=309 image=21", index);
+    index = gpm2_input_control_create_core(0, "", 67, 58, 1, 0, 0, 87, 0x8000);
+    gpm2_input_tracef("car_externals_create index=%d key=0 x=67 y=58 image=87 flags=32768", index);
+    index = gpm2_input_control_create_core(0, "", 570, 259, 4, 0x6e, 0, -13, 0);
+    gpm2_input_tracef("car_externals_create index=%d key=110 x=570 y=259 image=-13", index);
+    gpm2_input_tracef("car_externals_conditional FUN_0044fe20 skipped controlled=1");
+    gpm2_input_tracef("car_externals_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_externals_activate FUN_0044ea90 arg=0 controlled=1");
+    gpm2_input_tracef("car_externals_finalize FUN_004e06a0 arg=23 controlled=1");
+    gpm2_input_tracef("car_externals_ready mode=11");
 }
 
 /* FUN_00453970 second-level car-menu dispatch. The oracle copies the
