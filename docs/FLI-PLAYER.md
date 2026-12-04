@@ -55,7 +55,7 @@ Each frame begins with a 16-byte frame header. The player requires frame magic `
 | 15 | `FUN_004ed780` | byte-run-length compressed frame |
 | 16 | `FUN_004edb80` | uncompressed copy frame |
 
-Chunk types 5, 6, 8, 9, 10 and 14 are explicitly ignored. The shell now implements the type 4/11 palette rearrangement and the type 12/13/15/16 image decoders byte-pinned against the oracle; the SS2 type-7 decoder and the WinG logical-palette recreation remain controlled boundaries.
+Chunk types 5, 6, 8, 9, 10 and 14 are explicitly ignored. The shell now implements the type 4/11 palette rearrangement and the type 7/12/13/15/16 image decoders byte-pinned against the oracle; only the WinG logical-palette recreation remains a controlled boundary. The type-7 SS2 decoder is verified against an independent reference decode of a synthetic stream exercising literal runs, word replicates and the line-skip arithmetic, because no supplied animation uses type 7 (every file in `FLIS/` decodes with types 11, 12 and 15 only). The synthetic stream is injected through a minimal asset root under `build/` because the boot executable changes its working directory to the asset root at startup, and the root path must stay short because the oracle-faithful fixed 100-byte fallback path buffer overflows otherwise. The shell clips framebuffer writes to the 320x200 image where the oracle does not; conforming streams never trigger the difference, and the end-of-line marker defect is traced rather than allowed to corrupt unrelated memory.
 
 ## Chunk decoder details
 

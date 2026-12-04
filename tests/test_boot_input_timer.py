@@ -1422,6 +1422,103 @@ def test_intro_fli_frame_decoder(boottrace_process):
     assert any("fli_chunk frame=10 type=12 size=5110" in line for line in lines)
 
 
+def build_synthetic_ss2_fli():
+    """One-frame FLI whose single chunk is a type-7 SS2 stream exercising a
+    literal run, a replicate run and a line-skip word."""
+    stream = bytes([
+        0x02, 0x00,              # lines = 2
+        0x02, 0x00,              # line A packets = 2
+        0x03, 0x02, 20, 21, 22, 23,  # skip 3, literal count +2 (4 pixels)
+        0x01, 0xFF, 0x2B, 0x2A,  # skip 1, count -1 replicate word 0x2A2B
+        0xFF, 0xFF,              # line B: skip-one-line word (-1 with bit 0x4000)
+        0x01, 0x00,              # packets = 1
+        0x00, 0x01, 30, 31,      # skip 0, literal count +1 (2 pixels)
+    ])
+    chunk = len(stream + bytes(6)).to_bytes(4, "little") + (7).to_bytes(2, "little") + stream
+    frame_size = 16 + len(chunk)
+    frame = frame_size.to_bytes(4, "little") + (0xF1FA).to_bytes(2, "little") + (1).to_bytes(2, "little") + bytes(8) + chunk
+    header = bytearray(128)
+    header[4:6] = (0xAF11).to_bytes(2, "little")
+    header[6:8] = (1).to_bytes(2, "little")
+    header[8:10] = (320).to_bytes(2, "little")
+    header[10:12] = (200).to_bytes(2, "little")
+    return bytes(header) + frame
+
+
+def reference_ss2_decode():
+    """Independent SS2 reference decode of the synthetic stream above into a
+    320x200 buffer, used to checksum-verify the shell decoder."""
+    image = bytearray(320 * 200)
+    image[0 * 320 + 3] = 20
+    image[0 * 320 + 4] = 21
+    image[0 * 320 + 5] = 22
+    image[0 * 320 + 6] = 23
+    image[0 * 320 + 8] = 0x2B
+    image[0 * 320 + 9] = 0x2A
+    image[2 * 320 + 0] = 30
+    image[2 * 320 + 1] = 31
+    nonzero = sum(1 for b in image if b)
+    total = sum(image)
+    possum = sum(b * (i & 0xFFFF) for i, b in enumerate(image)) & 0xFFFFFFFF
+    return nonzero, total, possum
+
+
+def test_intro_fli_ss2_type7_decoder():
+    # The boot executable changes its working directory to the asset root at
+    # startup, so a synthetic intro.fli can only be injected by building a
+    # minimal asset root: the four files the boot reads before the intro
+    # stage plus the synthetic animation. The root must be short because the
+    # oracle-faithful fixed 100-byte fallback path buffer would overflow with
+    # pytest's long temporary paths, so the root lives under build/.
+    tmp_path = ROOT / "build" / "ss2assets"
+    if tmp_path.exists():
+        for stale in sorted(tmp_path.rglob("*"), reverse=True):
+            if stale.is_file():
+                stale.unlink()
+            else:
+                stale.rmdir()
+    tmp_path.mkdir(exist_ok=True)
+    for name in ("scr_cfg.scg", "persname.dat", "mplogo.pcx", "edcom.pcx"):
+        source = ASSET_ROOT / name
+        if not source.is_file():
+            source = ASSET_ROOT / name.upper()
+        (tmp_path / name).write_bytes(source.read_bytes())
+    (tmp_path / "flis").mkdir()
+    (tmp_path / "flis" / "intro.fli").write_bytes(build_synthetic_ss2_fli())
+    process = None
+    try:
+        TRACE.unlink(missing_ok=True)
+        process = subprocess.Popen(
+            [str(BOOT_EXE), "--boottrace", str(tmp_path), str(TRACE)],
+            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        hwnd = None
+        deadline = time.time() + 10
+        while time.time() < deadline and not hwnd:
+            hwnd = find_window_by_pid(process.pid)
+            time.sleep(0.1)
+        assert hwnd, "boot window not found"
+        nonzero, total, possum = reference_ss2_decode()
+        click_and_wait(hwnd, TRACE, process, "stage intro_fli")
+        lines = wait_for_trace(
+            TRACE,
+            f"fli_frame index=0 chunks=1 nonzero={nonzero} sum={total} possum={possum}",
+            process,
+        )
+        assert_ordered(
+            lines,
+            [
+                "fli_frame index=0 offset=128 size=44 magic=f1fa chunks=1",
+                "fli_chunk frame=0 type=7 size=28",
+                f"fli_frame index=0 chunks=1 nonzero={nonzero} sum={total} possum={possum}",
+            ],
+        )
+    finally:
+        if process is not None and process.poll() is None:
+            process.kill()
+            process.wait()
+
+
 def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)

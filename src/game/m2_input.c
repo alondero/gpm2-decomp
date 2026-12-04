@@ -1999,6 +1999,99 @@ static void gpm2_boot_fli_ldelta(const uint8_t *at) {
     }
 }
 
+/* FUN_004ed9a0 SS2 word-oriented decode. The first word counts encoded
+ * lines. Each line starts with a signed packet-count word; negative words
+ * form a prefix chain where bit 0x4000 skips lines through the oracle
+ * row -= packets arithmetic, and other negative words perform the documented
+ * end-of-line marker defect: helper FUN_004ee560 expects (x,y,pixel) but the
+ * oracle passes the sign-extended marker as x, the right edge as y and the
+ * row number as the pixel, so the write lands far outside the intended
+ * position. The shell clips every framebuffer write to the 320x200 image to
+ * avoid corrupting unrelated memory; conforming streams never use the
+ * marker, matching the supplied animations which avoid type 7 entirely.
+ * Packet sizes are signed bytes in word units: the count doubles before the
+ * sign test, positive copying literal bytes through FUN_004ee590 and
+ * negative replicating the following word count/2 times through
+ * FUN_004ee650. */
+static void gpm2_boot_fli_ss2(const uint8_t *at) {
+    int32_t lines = (int16_t)gpm2_fli_word(at);
+    int32_t row = 0;
+    at += 2;
+    for (;;) {
+        int32_t packets;
+        int32_t x;
+        for (;;) {
+            packets = (int16_t)gpm2_fli_word(at);
+            at += 2;
+            if (packets >= 0) {
+                break;
+            }
+            if (((uint16_t)packets & 0x4000) != 0) {
+                row -= packets;
+                continue;
+            }
+            {
+                long defect = (long)319 * 320 + packets;
+                gpm2_input_tracef("fli_ss2_marker_defect x=%d y=319 pixel=%d clipped=%d",
+                                  packets, row & 0xff,
+                                  defect < 0 || defect >= (long)sizeof(gpm2_fli_image) ? 1 : 0);
+                if (defect >= 0 && defect < (long)sizeof(gpm2_fli_image)) {
+                    gpm2_fli_image[defect] = (uint8_t)row;
+                }
+            }
+            packets = (int16_t)gpm2_fli_word(at);
+            at += 2;
+            if (packets == 0) {
+                goto end_of_line;
+            }
+            break;
+        }
+        x = 0;
+        for (;;) {
+            int32_t count;
+            x += *at++;
+            count = (int8_t)*at++;
+            count += count;
+            if (count >= 0) {
+                int32_t i;
+                for (i = 0; i < count; ++i) {
+                    long pos = (long)row * 320 + x + i;
+                    if (pos >= 0 && pos < (long)sizeof(gpm2_fli_image)) {
+                        gpm2_fli_image[pos] = at[i];
+                    }
+                }
+                x += count;
+                at += count;
+            } else {
+                uint32_t word = (uint32_t)at[0] | ((uint32_t)at[1] << 8);
+                int32_t pairs;
+                int32_t i;
+                count = -count;
+                at += 2;
+                pairs = count >> 1;
+                for (i = 0; i < pairs; ++i) {
+                    long pos = (long)row * 320 + x + i * 2;
+                    if (pos >= 0 && pos + 1 < (long)sizeof(gpm2_fli_image)) {
+                        gpm2_fli_image[pos] = (uint8_t)word;
+                        gpm2_fli_image[pos + 1] = (uint8_t)(word >> 8);
+                    }
+                }
+                x += count;
+            }
+            --packets;
+            if (packets == 0) {
+                break;
+            }
+        }
+end_of_line:
+        ++row;
+        --lines;
+        if (lines <= 0) {
+            break;
+        }
+    }
+}
+
 /* FUN_004edd70 frame decode dispatch. The frame header magic must be 0xf1fa;
  * each chunk dispatches on its type with types 5, 6, 8, 9, 10 and 14 ignored.
  * Neither this decoder nor the chunk decoders validate compressed input
@@ -2032,6 +2125,8 @@ static void gpm2_boot_fli_decode_frame(void) {
             gpm2_boot_fli_palette(chunk + 6, (int32_t)chunk_type);
         } else if (chunk_type == 15) {
             gpm2_boot_fli_brun(chunk + 6, chunk + chunk_size);
+        } else if (chunk_type == 7) {
+            gpm2_boot_fli_ss2(chunk + 6);
         } else if (chunk_type == 12) {
             gpm2_boot_fli_ldelta(chunk + 6);
         } else if (chunk_type == 13) {
