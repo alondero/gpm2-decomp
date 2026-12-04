@@ -1119,9 +1119,9 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
             "car_internals_teamswitch_loadstring resource=6850 controlled=1",
             "car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0",
             "panel_open FUN_00405b30 width=320 height=384 flags=0 left=160 top=50 mode=10 selector=9999",
-            "car_internals_teamswitch_row team=0 row=0 key=49 y=50 controlled=1",
+            "car_internals_teamswitch_row team=0 row=0 key=49 type=4 left=178 top=100 right=462 bottom=118",
             "car_internals_teamswitch_remap team=0 row=0 copy69c994=0",
-            "car_internals_teamswitch_row team=13 row=13 key=121 y=284 controlled=1",
+            "car_internals_teamswitch_row team=13 row=13 key=121 type=4 left=178 top=334 right=462 bottom=352",
             "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
         ],
     )
@@ -1146,9 +1146,22 @@ def test_car_internals_team_switch_selects_team(boottrace_process):
     lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
     assert any("car_internals_teamswitch_ready mode=10" in line for line in lines)
 
-    post_mouse(hwnd, WM_MOUSEMOVE, 150, 75)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 150, 75)
-    post_mouse(hwnd, WM_LBUTTONUP, 150, 75)
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 125)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 125)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 125)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_highlight row=1 copy69c994=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_teamswitch_highlight_redraw row=0 arg=1",
+            "car_internals_teamswitch_highlight_redraw row=1 arg=1",
+            "car_internals_teamswitch_highlight row=1 copy69c994=1",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 430, 400)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 430, 400)
+    post_mouse(hwnd, WM_LBUTTONUP, 430, 400)
     lines = wait_for_trace(TRACE, "car_internals_teamswitch_close FUN_00406e20 mode=11", process)
     assert_ordered(
         lines,
@@ -1159,6 +1172,44 @@ def test_car_internals_team_switch_selects_team(boottrace_process):
             "car_internals_teamswitch_refresh FUN_00453b20",
         ],
     )
+
+
+def test_car_internals_team_switch_cancel_restores_team(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    wait_for_trace(TRACE, "car_internals_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
+    wait_for_trace(TRACE, "car_internals_teamswitch_ready mode=10", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 125)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 125)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 125)
+    wait_for_trace(TRACE, "car_internals_teamswitch_highlight row=1 copy69c994=1", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 350, 400)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 350, 400)
+    post_mouse(hwnd, WM_LBUTTONUP, 350, 400)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_close FUN_00406e20 mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_teamswitch_action FUN_0045efe0 selector=1 cancel_button=1",
+            "car_internals_teamswitch_cancel restore69c994=0",
+            "car_internals_teamswitch_close FUN_00406e20 mode=11",
+        ],
+    )
+    assert not any("car_internals_teamswitch_refresh" in line for line in lines[-8:])
 
 
 def test_car_internals_part_row_dispatch(boottrace_process):

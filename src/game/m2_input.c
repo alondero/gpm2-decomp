@@ -147,6 +147,10 @@ typedef struct {
     int32_t control_effective_bottom;
     int32_t control_x_base;
     int32_t control_y_base;
+    int32_t panel_origin_x;
+    int32_t panel_origin_y;
+    int32_t panel_width_6f734c;
+    int32_t panel_height_6e9330;
     int32_t row_left;
     int32_t row_top;
     int32_t row_right;
@@ -3230,11 +3234,192 @@ static void gpm2_boot_panel_open(int32_t width_arg, int32_t height_arg, uint32_t
         width = 0x260;
         height = 0x1a0;
     }
+    gpm2_input.panel_origin_x = left;
+    gpm2_input.panel_origin_y = top;
+    gpm2_input.panel_width_6f734c = width;
+    gpm2_input.panel_height_6e9330 = height;
     gpm2_input_tracef("panel_open FUN_00405b30 width=%d height=%d flags=%u left=%d top=%d mode=10 selector=9999",
                       width, height, flags, left, top);
     if ((flags & 8) == 0) {
         gpm2_input_tracef("panel_open FUN_00408280 arg=1 controlled=1");
     }
+}
+
+/* FUN_00405f00 panel control creation. Reproduces the oracle record
+ * geometry: width-units conversion, x-position flag semantics, control-type
+ * derivation, width/height overrides, type colours, key normalization and
+ * accelerator text measurement, all in oracle order. Final coordinates add
+ * the panel origin dwords 0x6e8eec/0x6be744, represented here by
+ * panel_origin_x/panel_origin_y. */
+static int32_t gpm2_panel_create_405f00(int32_t id, const char *text, int32_t x, int32_t y,
+                                        int32_t width_units, int32_t key, int32_t key_index,
+                                        int32_t image, uint32_t flags) {
+    int32_t height = 0x1a;
+    int32_t panel_width = 0;
+    int32_t width_px = (width_units - 2) << 5;
+    int32_t full_width = width_units << 5;
+    int32_t width_final = width_units << 5;
+    int32_t type;
+    int32_t index;
+    int32_t text_width = 0;
+    gpm2_input_control_t *control;
+    if (gpm2_input.panel_count >= GPM2_CONTROL_MAX) {
+        return GPM2_CONTROL_SENTINEL;
+    }
+    /* Panel width dword 0x6f734c: the rounded width written by the panel
+     * owner. The shell panel owner does not retain it separately, so the
+     * width argument units reconstruct it from the current panel geometry. */
+    panel_width = gpm2_input.panel_width_6f734c;
+    if ((flags & 0x80) != 0) {
+        x = 0x10;
+    } else if ((flags & 0x100) != 0) {
+        x = panel_width - 0x50 - width_px;
+    } else if ((flags & 0x200) != 0) {
+        x = (int32_t)((uint32_t)(panel_width - 0x40 - width_px) >> 1);
+    } else if ((flags & 0x1000) != 0) {
+        x = panel_width - 0x50 - width_px - 0x4a;
+    } else if ((flags & 0x2000) != 0) {
+        x = panel_width - 0x50 - width_px - 0x94;
+    } else if ((flags & 0x400) != 0) {
+        x = (panel_width - 2 * full_width) / 3;
+    } else if ((flags & 0x800) != 0) {
+        x = (panel_width - 2 * full_width) / 3 * 2 + full_width;
+    }
+    if ((flags & 0x4000) != 0) {
+        y = gpm2_input.panel_height_6e9330 - 0x2d;
+    }
+    if ((flags & 4) != 0) {
+        type = 4;
+    } else if ((flags & 2) != 0) {
+        type = 2;
+        width_final = 0x20;
+    } else if ((flags & 8) != 0) {
+        type = 8;
+        width_final = 0x14;
+        height = 0x14;
+    } else if ((flags & 0x10) != 0) {
+        type = 0x10;
+        width_final = 0x14;
+        height = 0x14;
+    } else if ((flags & 0x20) != 0) {
+        type = 0x20;
+        width_final = 0x14;
+        height = 0x14;
+    } else if ((flags & 0xffff8000) != 0) {
+        type = (int32_t)0xffff8000;
+        width_final = 0x14;
+        height = 0x14;
+    } else {
+        type = 1;
+    }
+    if (image != 0 && type != (int32_t)0xffff8000) {
+        width_final = 0x3c;
+        height = 0x2c;
+    }
+    if ((flags & 2) == 0) {
+        /* Non-type-2 controls recompute the preliminary right edge as the
+         * final left plus the final width value. */
+    }
+    index = gpm2_input.panel_count;
+    control = &gpm2_input.panel_controls[index];
+    memset(control, 0, sizeof(*control));
+    control->type = type;
+    control->left = x + gpm2_input.panel_origin_x;
+    control->top = y + gpm2_input.panel_origin_y;
+    control->right = control->left + width_final;
+    control->bottom = control->top + height;
+    control->id = id;
+    control->image = image;
+    control->flags = (int32_t)flags;
+    if (key != 0 && key_index != 0 && (key & 0x4000) == 0 && text != 0) {
+        int32_t c = (int32_t)(int8_t)text[key_index - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c += 0x20;
+        }
+        key = c;
+    }
+    control->key = key;
+    /* Type colours from the oracle jump table on type - 1: type 1 -> 12/9,
+     * type 2 -> 18/15, type 7 -> 3/2, type 15 -> 5/4, type 32 -> 1/0;
+     * other types write neither. */
+    if (type == 1) {
+        control->draw_mode = 0xc;
+        control->draw_state = 9;
+    } else if (type == 2) {
+        control->draw_mode = 0x12;
+        control->draw_state = 0xf;
+    } else if (type == 7) {
+        control->draw_mode = 3;
+        control->draw_state = 2;
+    } else if (type == 15) {
+        control->draw_mode = 5;
+        control->draw_state = 4;
+    } else if (type == 0x20) {
+        control->draw_mode = 1;
+        control->draw_state = 0;
+    }
+    if (image != 0 && type != (int32_t)0xffff8000) {
+        control->right = control->left + 0x3c;
+        control->bottom = control->top + 0x2c;
+        control->right2 = control->left + 0x3c;
+        control->draw_mode = image - 1;
+        control->draw_state = image;
+        control->image = 1;
+    } else if (image != 0) {
+        control->right = control->left + 0x14;
+        control->bottom = control->top + 0x14;
+    }
+    if (text != 0) {
+        int32_t i;
+        int32_t ki = key_index;
+        strncpy(control->text, text, sizeof(control->text) - 1);
+        for (i = 0; text[i] != 0; ++i) {
+            int32_t w = gpm2_ui_font_width_404210((uint8_t)text[i]);
+            --ki;
+            if (ki == 0) {
+                control->accelerator_width = w - 1;
+                control->accelerator_offset = text_width;
+            }
+            text_width += w;
+        }
+    }
+    control->text_x = control->left + (width_final - text_width) / 2;
+    control->text_units = width_units - 2;
+    gpm2_input.panel_count++;
+    gpm2_input_tracef("panel_create FUN_00405f00 id=%d type=%d left=%d top=%d right=%d bottom=%d key=%d image=%d",
+                      id, type, control->left, control->top, control->right, control->bottom, key, image);
+    return index;
+}
+
+/* FUN_00405c90 standard panel buttons, flags bit 2 form used by the
+ * team-switch panel: an OK-type button with resource text 0x12f0, key 'o',
+ * flags 0x4100 (bottom y, right-aligned x) and a cancel button with resource
+ * text 0x12f1, key 'c', flags 0x5000 (bottom y, right-aligned x minus an
+ * additional 0x4a), both width units 2. Resource text loading stays
+ * controlled; the shell passes empty text because the accelerator key is
+ * written directly by the creation arguments. */
+static void gpm2_panel_standard_buttons_405c90(void) {
+    int32_t ok = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    int32_t cancel = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x63, 1, 0, 0x5000);
+    gpm2_input_tracef("panel_standard_buttons FUN_00405c90 ok_index=%d cancel_index=%d controlled_text=1",
+                      ok, cancel);
+}
+
+/* FUN_00406630 row hotspot wrapper. Creates a flags-4 (type-4) control with
+ * zero width units through FUN_00405f00 using the scratch string 0x7152c8,
+ * then overrides the rectangle right/bottom with the exact pixel width and
+ * height arguments. */
+static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
+                                            int32_t width, int32_t height) {
+    int32_t index = gpm2_panel_create_405f00(id, "", x, y, 0, 0, 0, 0, 4);
+    gpm2_input_control_t *control;
+    if (index < 0 || index >= gpm2_input.panel_count) {
+        return index;
+    }
+    control = &gpm2_input.panel_controls[index];
+    control->right = control->left + width;
+    control->bottom = control->top + height;
+    return index;
 }
 
 /* FUN_0045ebd0 team-switch panel entry. The oracle loads string resource
@@ -3271,16 +3456,24 @@ static void gpm2_boot_car_internals_teamswitch(void) {
     }
     gpm2_input_tracef("car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0");
     gpm2_boot_panel_open(0x140, 0x180, 0);
+    gpm2_panel_standard_buttons_405c90();
     for (team = 0; team < 14; ++team) {
-        /* Row geometry uses the oracle row pitch of 18 starting at y 50; the
-         * panel-relative x and width come from the runtime panel owner and
-         * stay controlled. The row control identifier carries the team
-         * index, mirroring the oracle record field at +0x4c. */
-        (void)gpm2_panel_control_create(10, 100, 50 + row * 18, 200, 18,
-                                        row_keys[row], team);
+        /* Rows are created through the oracle FUN_00406630 wrapper:
+         * x 0x12, y 50 + row * 18, width panel width minus 0x24, height
+         * 0x12, identifier the team index. Keys are written into the row
+         * record after creation exactly as the oracle does. */
+        {
+            int32_t row_index = gpm2_panel_create_row_406630(team, 0x12, 50 + row * 18,
+                                                             gpm2_input.panel_width_6f734c - 0x24, 0x12);
+            if (row_index >= 0 && row_index < gpm2_input.panel_count) {
+                gpm2_input_control_t *control = &gpm2_input.panel_controls[row_index];
+                control->key = row_keys[row];
+                gpm2_input_tracef("car_internals_teamswitch_row team=%d row=%d key=%d type=%d left=%d top=%d right=%d bottom=%d",
+                                  team, row, row_keys[row], control->type, control->left,
+                                  control->top, control->right, control->bottom);
+            }
+        }
         gpm2_input.panel_flags71508c |= 0x10;
-        gpm2_input_tracef("car_internals_teamswitch_row team=%d row=%d key=%d y=%d controlled=1",
-                          team, row, row_keys[row], 50 + row * 18);
         if (team == viewed) {
             gpm2_input.dword69c994 = (uint32_t)row;
             gpm2_input_tracef("car_internals_teamswitch_remap team=%d row=%d copy69c994=%u",
@@ -3288,7 +3481,6 @@ static void gpm2_boot_car_internals_teamswitch(void) {
         }
         ++row;
     }
-    (void)gpm2_panel_control_create(10, 0, 0, 0x280, 0x1cc, 0, -1);
     gpm2_input_tracef("car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1");
     gpm2_input_tracef("car_internals_teamswitch_ready mode=10");
 }
@@ -3301,46 +3493,53 @@ static void gpm2_boot_car_internals_teamswitch(void) {
  * on whether the viewed team is the player's own. Pressing outside the rows
  * restores the original team and closes. */
 static void gpm2_boot_car_internals_teamswitch_action(void) {
-    int32_t state = gpm2_input.panel_input_state;
-    if (state == 5) {
-        int32_t hit = gpm2_panel_hit_test();
-        gpm2_input_tracef("car_internals_teamswitch_action FUN_0045efe0 selector=5 hit=%d", hit);
-        if (hit < 0 || hit >= gpm2_input.panel_count ||
-            gpm2_input.panel_controls[hit].id == -1) {
-            gpm2_input.dword69c994 = gpm2_input.teamswitch_original68040c;
-            gpm2_input_tracef("car_internals_teamswitch_cancel restore69c994=%u",
-                              gpm2_input.dword69c994);
-            gpm2_input_tracef("car_internals_teamswitch_close FUN_00406e20 mode=11");
-            gpm2_panel_close(0);
-        }
-        return;
-    }
-    if (state != 4) {
-        return;
-    }
-    {
-        int32_t hit = gpm2_panel_hit_test();
+    /* Oracle selector semantics: dword 0x715090 is the clicked control
+     * index, represented by panel_active at invoke time. Index 0 is the
+     * standard accept button, index 1 the cancel button, indices 2 and
+     * above the team rows. Clicking a row only moves the highlight:
+     * dword 0x69c994 becomes selector - 2 and the old/new rows redraw
+     * through FUN_0045ee00. The accept button reads the team identifier
+     * from the highlighted row record at index highlight + 2, warns for
+     * teams whose table byte is 2, otherwise commits the team, closes and
+     * refreshes. The cancel button restores the original team and closes. */
+    int32_t selector = gpm2_input.panel_active;
+    if (selector == 0) {
+        int32_t highlight = (int32_t)gpm2_input.dword69c994;
+        int32_t record = highlight + 2;
         int32_t team;
-        if (hit < 0 || hit >= gpm2_input.panel_count) {
+        gpm2_input_tracef("car_internals_teamswitch_action FUN_0045efe0 selector=0 accept_button=1");
+        if (record < 0 || record >= gpm2_input.panel_count) {
             return;
         }
-        team = gpm2_input.panel_controls[hit].id;
-        if (team == -1) {
-            return;
-        }
-        gpm2_input_tracef("car_internals_teamswitch_action FUN_0045efe0 selector=0");
-        gpm2_input_tracef("car_internals_teamswitch_accept row=%d team=%d", hit, team);
+        team = gpm2_input.panel_controls[record].id;
+        gpm2_input_tracef("car_internals_teamswitch_accept row=%d team=%d", highlight, team);
         gpm2_input.dword69c994 = (uint32_t)team;
         gpm2_input_tracef("car_internals_teamswitch_close FUN_00406e20 mode=11");
         gpm2_panel_close(0);
         if ((uint32_t)team != gpm2_input.teamswitch_original68040c) {
             gpm2_input_tracef("car_internals_teamswitch_refresh FUN_00453b20");
-            if ((int32_t)gpm2_input.word6dc7e0 == team) {
-                gpm2_input_tracef("car_internals_teamswitch_controls FUN_00450270 enable controlled=1");
-            } else {
-                gpm2_input_tracef("car_internals_teamswitch_controls FUN_00450160 disable controlled=1");
-            }
-            gpm2_input_tracef("car_internals_teamswitch_activate FUN_0044ea90 arg=0 controlled=1");
+        }
+        return;
+    }
+    if (selector == 1) {
+        gpm2_input_tracef("car_internals_teamswitch_action FUN_0045efe0 selector=1 cancel_button=1");
+        gpm2_input.dword69c994 = gpm2_input.teamswitch_original68040c;
+        gpm2_input_tracef("car_internals_teamswitch_cancel restore69c994=%u",
+                          gpm2_input.dword69c994);
+        gpm2_input_tracef("car_internals_teamswitch_close FUN_00406e20 mode=11");
+        gpm2_panel_close(0);
+        return;
+    }
+    if (selector >= 2 && selector < gpm2_input.panel_count) {
+        int32_t row = selector - 2;
+        if ((uint32_t)row != gpm2_input.dword69c994) {
+            int32_t old_row = (int32_t)gpm2_input.dword69c994;
+            gpm2_input.dword69c994 = 0xffffffff;
+            gpm2_input_tracef("car_internals_teamswitch_highlight_redraw row=%d arg=1", old_row);
+            gpm2_input.dword69c994 = (uint32_t)row;
+            gpm2_input_tracef("car_internals_teamswitch_highlight_redraw row=%d arg=1", row);
+            gpm2_input_tracef("car_internals_teamswitch_highlight row=%d copy69c994=%u",
+                              row, gpm2_input.dword69c994);
         }
     }
 }
