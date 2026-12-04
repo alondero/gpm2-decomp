@@ -610,8 +610,10 @@ def test_quick_team_mouse_down_selects_row_immediately(boottrace_process):
             "panel_action active=3 input_state=0",
             "quick_team_selection_action active=3 target=FUN_004467f0",
             "quick_team_selection_select previous=0 selected=1",
-            "quick_team_selection_row_redraw team=0 selected=0 controlled=1",
-            "quick_team_selection_row_redraw team=1 selected=1 controlled=1",
+            "quick_team_selection_row_redraw team=0 selected=0 repaint=1",
+            "quick_team_selection_row_text team=0 x=20 y=32 color=11 team='Benetton' principal='Flavio Briatore    '",
+            "quick_team_selection_row_redraw team=1 selected=1 repaint=1",
+            "quick_team_selection_row_text team=1 x=20 y=48 color=220 team='Williams' principal='Frank Williams     '",
         ],
     )
 
@@ -879,6 +881,7 @@ def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_proc
             "type3_edit_finish index=3 restore_mode=11 commit=1",
             "type3_edit_render flags=26 clear=1 border=1 text_x=33 text_y=106 color=11 text='12' cursor_position=2 cursor_visible=0 present=1",
             "quick_start_action active=3 target=FUN_004463c0",
+            "quick_start_action_case active=3 target=none",
             "quick_start_action active=-1 target=FUN_004463c0",
             "quick_start_edit_advance lower=3 upper=4 index=4 x=168 y=106",
             "type3_edit_start index=4 base_active=4 mode_before=11 mode=12 flags=26 text_len=19",

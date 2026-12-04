@@ -2250,15 +2250,19 @@ static void gpm2_boot_link_play_entry(void){gpm2_input_tracef("link_play_entry F
  * principal indices; in the current initial-career slice those records are in
  * their identity order. Text coordinates are the panel-relative arguments to
  * FUN_00406de0; colour 0xdc marks the selected row and 0xb the others. */
+static void gpm2_boot_quick_team_selection_row_text(int32_t row) {
+    int32_t color = row == gpm2_input.panel_selected ? 0xdc : 0xb;
+    gpm2_input_tracef("quick_team_selection_row_text team=%d x=20 y=%d color=%d team='%s' principal='%s'",
+                      row, 0x20 + row * 0x10, color,
+                      gpm2_input.team_names[row],
+                      gpm2_quick_principal_name(row));
+}
+
 static void gpm2_boot_quick_team_selection_draw(void) {
     int32_t row;
     gpm2_input_tracef("quick_team_selection_draw FUN_00446620 controlled=1");
     for (row = 0; row < 13; row++) {
-        int32_t color = row == gpm2_input.panel_selected ? 0xdc : 0xb;
-        gpm2_input_tracef("quick_team_selection_row_text team=%d x=20 y=%d color=%d team='%s' principal='%s'",
-                          row, 0x20 + row * 0x10, color,
-                          gpm2_input.team_names[row],
-                          gpm2_quick_principal_name(row));
+        gpm2_boot_quick_team_selection_row_text(row);
     }
 }
 
@@ -2275,10 +2279,12 @@ static void gpm2_boot_quick_team_selection_action(void) {
             gpm2_input.panel_selected = selected;
             gpm2_input_tracef("quick_team_selection_select previous=%d selected=%d",
                               previous, selected);
-            gpm2_input_tracef("quick_team_selection_row_redraw team=%d selected=0 controlled=1",
+            gpm2_input_tracef("quick_team_selection_row_redraw team=%d selected=0 repaint=1",
                               previous);
-            gpm2_input_tracef("quick_team_selection_row_redraw team=%d selected=1 controlled=1",
+            gpm2_boot_quick_team_selection_row_text(previous);
+            gpm2_input_tracef("quick_team_selection_row_redraw team=%d selected=1 repaint=1",
                               selected);
+            gpm2_boot_quick_team_selection_row_text(selected);
         }
     } else if (active == 1) {
         gpm2_input_tracef("quick_team_selection_cancel target=FUN_00446130");
@@ -2380,6 +2386,10 @@ static void gpm2_boot_quick_start_action(void){
         gpm2_boot_main_menu();
     } else if (gpm2_input.active_control == -1) {
         gpm2_input_type3_focus_next(3, 4);
+    } else if (gpm2_input.active_control == 0 ||
+               gpm2_input.active_control == 3 ||
+               gpm2_input.active_control == 4) {
+        gpm2_input_tracef("quick_start_action_case active=%d target=none",gpm2_input.active_control);
     } else {
         gpm2_input_tracef("quick_start_action_case active=%d controlled=1",gpm2_input.active_control);
     }
