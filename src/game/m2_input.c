@@ -203,6 +203,7 @@ static void gpm2_boot_car_menu_row6_entry(void);
 static void gpm2_boot_car_menu_row4_entry(void);
 static void gpm2_boot_car_menu_row5_action(void);
 static void gpm2_boot_car_menu_row4_action(void);
+static void gpm2_boot_car_externals_action(void);
 static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
@@ -4100,7 +4101,7 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     }
     gpm2_input_tracef("car_externals_init FUN_0044e0e0 draw=FUN_00457870 action=FUN_004585a0 fallback=FUN_0040bd00");
     gpm2_input_control_init(gpm2_input_noop, "FUN_00457870",
-                            gpm2_input_noop, "FUN_004585a0",
+                            gpm2_boot_car_externals_action, "FUN_004585a0",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(0, "", 570, 359, 0, 0x6c, 0, -11, 0);
     gpm2_input_tracef("car_externals_create index=%d key=108 x=570 y=359 image=-11", index);
@@ -4250,6 +4251,52 @@ static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_input_tracef("car_menu_row6_copy index=0 size=31680 source_base=6e8ed0 source_offset=0 controlled=1");
     gpm2_input_tracef("car_menu_row6_copy index=1 size=2560 source_base=6f7344 source_offset=0 controlled=1");
     gpm2_input_tracef("car_menu_row6_populate FUN_00461900 controlled=1");
+}
+
+/* FUN_004585a0 Car Externals action dispatch. The oracle jump table has
+ * five cases: control zero delegates to FUN_00409dc0(0) unless the mode
+ * word is five or seven; controls one and two are the navigation and
+ * team-switch cases with mode-six variants; control three is the exit
+ * case, which always calls the FUN_0042cbf0 teardown first and then
+ * branches on the mode word — mode zero returns to the main interface
+ * through FUN_00453950, mode five invokes FUN_005135d0, mode seven
+ * FUN_00467da0, mode six FUN_00477b50 and the remaining modes
+ * FUN_00480000; control four resolves FUN_00459df0(dword 0x69c998) and
+ * copies a part-string word. Only the mode-zero exit path is
+ * reconstructed; the other cases and modes remain controlled
+ * boundaries. */
+static void gpm2_boot_car_externals_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_externals_action FUN_004585a0 active=%d", control);
+    if (control == 3) {
+        /* FUN_0042cbf0 teardown: a single FUN_00403340 copy restoring 15,840
+         * bytes from the static source at dword [0x6f7378] to 0x716328. */
+        gpm2_input_tracef("car_externals_back_teardown FUN_0042cbf0 copy size=15840 source_base=6f7378 dest=716328 controlled=1");
+        if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("car_externals_back FUN_00453950 write645d02=0 target=FUN_0040b0a0");
+            gpm2_input.word645d02 = 0;
+            gpm2_boot_main_interface_entry();
+        } else if (gpm2_input.word645d02 == 5) {
+            gpm2_input_tracef("car_externals_back_mode5 target=FUN_005135d0 controlled=1");
+        } else if (gpm2_input.word645d02 == 7) {
+            gpm2_input_tracef("car_externals_back_mode7 target=FUN_00467da0 controlled=1");
+        } else if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_externals_back_mode6 target=FUN_00477b50 controlled=1");
+        } else {
+            gpm2_input_tracef("car_externals_back_mode%d target=FUN_00480000 controlled=1",
+                              gpm2_input.word645d02);
+        }
+    } else if (control == 0) {
+        gpm2_input_tracef("car_externals_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 1) {
+        gpm2_input_tracef("car_externals_action_case case=1 controlled=1");
+    } else if (control == 2) {
+        gpm2_input_tracef("car_externals_action_case case=2 controlled=1");
+    } else if (control == 4) {
+        gpm2_input_tracef("car_externals_action_case case=4 target=FUN_00459df0 controlled=1");
+    } else {
+        gpm2_input_tracef("car_externals_action_case case=%d controlled=1", control);
+    }
 }
 
 /* FUN_00460720 car-menu row-5 action dispatch. The oracle jump table maps
