@@ -109,6 +109,12 @@ typedef struct {
     int32_t personnel_team_count;
     uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
     uint16_t table5c80e0[14];
+    uint32_t dword6e8ed0;
+    uint32_t dword6dc704;
+    uint16_t word645d02;
+    int16_t word6dc7e0;
+    int32_t dword693210;
+    int32_t dword693214;
     uint8_t table6b4780[13][3][144];
     uint8_t sponsor_table6b2e30[26][26];
     uint32_t word71625c;
@@ -2716,7 +2722,45 @@ static void gpm2_boot_logo_screen_entry(void) {
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
 
 static void gpm2_boot_main_interface_draw(void){gpm2_input_tracef("main_interface_draw FUN_0040bc70 controlled=1");}
-static void gpm2_boot_main_interface_action(void){gpm2_input_tracef("main_interface_action active=%d target=FUN_0040b310 controlled=1",gpm2_input.active_control);}
+
+/* FUN_0040b310 first-level action dispatch. The oracle copies dword 0x6e8ed0
+ * to 0x6dc704, then switches on the active control index. The dropdown cases
+ * call FUN_0044a170(control, control - 1, FUN_0040b450); their menu items and
+ * all destination screens remain controlled boundaries. */
+static void gpm2_boot_main_interface_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+    gpm2_input_tracef("main_interface_action active=%d copy6e8ed0=%u",
+                      control, gpm2_input.dword6e8ed0);
+    if (control == 0) {
+        gpm2_input_tracef("main_interface_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if ((control >= 1 && control <= 5) || control == 8 || control == 10 || control == 11) {
+        gpm2_input_tracef("main_interface_action_case case=%d target=FUN_0044a170 first=%d second=%d callback=FUN_0040b450 controlled=1",
+                          control, control, control - 1);
+    } else if (control == 6) {
+        gpm2_input.word645d02 = 0;
+        gpm2_input_tracef("main_interface_action_case case=6 write645d02=0 target=FUN_004e78e0 arg=0 controlled=1");
+    } else if (control == 7) {
+        gpm2_input_tracef("main_interface_action_case case=7 target=FUN_00451200 arg=28 controlled=1");
+    } else if (control == 9) {
+        gpm2_input_tracef("main_interface_action_case case=9 target=FUN_00451200 arg=32 controlled=1");
+    } else if (control == 12) {
+        int32_t index = gpm2_input.word6dc7e0;
+        uint16_t team_word = index >= 0 && index < 14 ? gpm2_input.table5c80e0[index] : 0;
+        if (team_word != 0) {
+            gpm2_input.dword693210 = -3;
+            gpm2_input.dword693214 = -4;
+        } else {
+            gpm2_input.dword693210 = -1;
+            gpm2_input.dword693214 = -2;
+        }
+        gpm2_input_tracef("main_interface_action_case case=12 helpers=FUN_0040bbf0,FUN_00448530 controlled=1");
+        gpm2_input_tracef("main_interface_action_case12 team_word=%u out693210=%d out693214=%d finish=FUN_0044ead0 controlled=1",
+                          team_word, gpm2_input.dword693210, gpm2_input.dword693214);
+    } else if ((uint32_t)control > 12u) {
+        gpm2_input_tracef("main_interface_action_case case=default target=FUN_00450ad0 controlled=1");
+    }
+}
 
 static int16_t gpm2_menu_config_word(int32_t offset) {
     return (int16_t)(gpm2_input.menu_config[offset] |

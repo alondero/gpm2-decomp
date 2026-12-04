@@ -762,14 +762,42 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
 
     post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
     post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
-    lines = wait_for_trace(TRACE, "main_interface_action active=1 target=FUN_0040b310 controlled=1", process)
+    lines = wait_for_trace(TRACE, "main_interface_action_case case=1 target=FUN_0044a170 first=1 second=0 callback=FUN_0040b450 controlled=1", process)
     assert_ordered(
         lines,
         [
             "main_interface_ready mode=11 active=9999 controls=13",
             "input kind=lbutton_down x=500 y=160",
             "control_hit index=1",
-            "main_interface_action active=1 target=FUN_0040b310 controlled=1",
+            "main_interface_action active=1 copy6e8ed0=0",
+            "main_interface_action_case case=1 target=FUN_0044a170 first=1 second=0 callback=FUN_0040b450 controlled=1",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 350)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 350)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 350)
+    lines = wait_for_trace(TRACE, "main_interface_action_case case=6 write645d02=0 target=FUN_004e78e0 arg=0 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "control_hit index=6",
+            "main_interface_action active=6 copy6e8ed0=0",
+            "main_interface_action_case case=6 write645d02=0 target=FUN_004e78e0 arg=0 controlled=1",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 20, 350)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 20, 350)
+    post_mouse(hwnd, WM_LBUTTONUP, 20, 350)
+    lines = wait_for_trace(TRACE, "main_interface_action_case12 team_word=0 out693210=-1 out693214=-2 finish=FUN_0044ead0 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "control_hit index=12",
+            "main_interface_action active=12 copy6e8ed0=0",
+            "main_interface_action_case case=12 helpers=FUN_0040bbf0,FUN_00448530 controlled=1",
+            "main_interface_action_case12 team_word=0 out693210=-1 out693214=-2 finish=FUN_0044ead0 controlled=1",
         ],
     )
 
