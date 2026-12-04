@@ -198,6 +198,7 @@ static void gpm2_boot_car_externals_entry(void);
 static void gpm2_boot_car_menu_row2_entry(void);
 static void gpm2_boot_car_menu_row3_entry(void);
 static void gpm2_boot_car_menu_row5_entry(void);
+static void gpm2_boot_car_menu_row6_entry(void);
 static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
@@ -4231,6 +4232,22 @@ static void gpm2_boot_car_menu_row5_entry(void) {
     gpm2_input_tracef("car_menu_row5_ready mode=11");
 }
 
+/* FUN_004618a0 car-menu row-6 entry prelude. Unusually the oracle resets
+ * the viewed-team dword 0x69c994 to zero and writes the fixed value 9
+ * into dword 0x69c998 rather than resolving it from the mode word, then
+ * copies two data slices before the FUN_00461900 population. The
+ * population — a nine-pair digit/letter key table screen — stays
+ * controlled in this increment. */
+static void gpm2_boot_car_menu_row6_entry(void) {
+    gpm2_input_tracef("car_menu_row6_prelude FUN_004618a0");
+    gpm2_input.dword69c994 = 0;
+    gpm2_input_tracef("car_menu_row6_mode write69c994=0 write69c998=9");
+    gpm2_input_tracef("car_menu_row6_state copy6dc704=%u", gpm2_input.dword6e8ed0);
+    gpm2_input_tracef("car_menu_row6_copy index=0 size=31680 source_base=6e8ed0 source_offset=0 controlled=1");
+    gpm2_input_tracef("car_menu_row6_copy index=1 size=2560 source_base=6f7344 source_offset=0 controlled=1");
+    gpm2_input_tracef("car_menu_row6_populate FUN_00461900 controlled=1");
+}
+
 /* FUN_00453970 second-level car-menu dispatch. The oracle copies the
  * sign-extended selected-team word 0x6dc7e0 into dword 0x69c994, then jumps
  * on the row through the table at 0x4539f9; case 3 also zeroes dword
@@ -4260,6 +4277,9 @@ static void gpm2_boot_car_menu_dispatch(int32_t row) {
         } else if (row == 5) {
             gpm2_input_tracef("car_menu_case case=5 target=%s", targets[row]);
             gpm2_boot_car_menu_row5_entry();
+        } else if (row == 6) {
+            gpm2_input_tracef("car_menu_case case=6 target=%s", targets[row]);
+            gpm2_boot_car_menu_row6_entry();
         } else {
             gpm2_input_tracef("car_menu_case case=%d target=%s controlled=1",
                               row, targets[row]);
