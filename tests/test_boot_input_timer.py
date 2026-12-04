@@ -681,6 +681,109 @@ def test_quick_start_type3_outside_click_finishes_edit_and_reprocesses_mouse(boo
     )
 
 
+def enter_quick_type3_edit(process, hwnd):
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 110)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 110)
+    return wait_for_trace(TRACE, "type3_edit_context index=3", process)
+
+
+def test_quick_start_type3_digit_key_enters_edit_text(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    lines = wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_context index=3",
+            "input kind=keydown key=49",
+            "type3_edit_key key=49 char=1 cursor=1 text=1",
+            "type3_edit_render helper=FUN_00470430 controlled=1",
+        ],
+    )
+
+
+def test_quick_start_type3_left_and_backspace_edit_text(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    post_key(hwnd, WM_KEYDOWN, ord("2"))
+    wait_for_trace(TRACE, "type3_edit_key key=50 char=2 cursor=2 text=12", process)
+    post_key(hwnd, WM_KEYDOWN, 0x25)
+    wait_for_trace(TRACE, "type3_edit_cursor key=37 cursor=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0x08)
+    lines = wait_for_trace(TRACE, "type3_edit_backspace cursor=0 text=2", process)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_key key=50 char=2 cursor=2 text=12",
+            "input kind=keydown key=37",
+            "type3_edit_cursor key=37 cursor=1",
+            "input kind=keydown key=8",
+            "type3_edit_backspace cursor=0 text=2",
+            "type3_edit_render helper=FUN_00470430 controlled=1",
+        ],
+    )
+
+
+def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    post_key(hwnd, WM_KEYDOWN, ord("2"))
+    wait_for_trace(TRACE, "type3_edit_key key=50 char=2 cursor=2 text=12", process)
+
+    post_key(hwnd, WM_KEYDOWN, 0x09)
+    lines = wait_for_trace(TRACE, "type3_edit_context index=4", process)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_key key=50 char=2 cursor=2 text=12",
+            "input kind=keydown key=9",
+            "type3_edit_finish index=3 restore_mode=11 commit=1",
+            "type3_edit_render helper=FUN_00470430 controlled=1",
+            "quick_start_action active=3 target=FUN_004463c0",
+            "quick_start_action active=-1 target=FUN_004463c0",
+            "quick_start_edit_advance lower=3 upper=4 index=4 x=168 y=106",
+            "type3_edit_start index=4 base_active=4 mode_before=11 mode=12 flags=26 text_len=0",
+            "type3_edit_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 state=17 text_x=17 cursor=0 editing=1 visible=1",
+        ],
+    )
+
+
+def test_quick_start_type3_enter_commits_and_reclick_measures_cursor(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    post_key(hwnd, WM_KEYDOWN, ord("2"))
+    wait_for_trace(TRACE, "type3_edit_key key=50 char=2 cursor=2 text=12", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "type3_edit_finish index=3 restore_mode=11 commit=1", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 110)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 110)
+    lines = wait_for_trace(TRACE, "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 cursor=2 editing=1 visible=1", process)
+    assert_ordered(
+        lines,
+        [
+            "input kind=keydown key=13",
+            "type3_edit_finish index=3 restore_mode=11 commit=1",
+            "quick_start_action active=3 target=FUN_004463c0",
+            "input kind=lbutton_down x=100 y=110",
+            "type3_edit_start index=3 base_active=3 mode_before=11 mode=12 flags=26 text_len=2",
+            "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 cursor=2 editing=1 visible=1",
+        ],
+    )
+
+
 def test_mode10_escape_closes_panel_and_returns_to_career_options(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel(process, hwnd)

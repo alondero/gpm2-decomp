@@ -709,16 +709,24 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     text_len = strlen(gpm2_input.row_edit_text);
     gpm2_input.row_cursor = 0;
     if (gpm2_input.state != 0) {
+        int32_t measured_x = control->left + 5;
+        size_t measure_index;
+        for (measure_index = 0; measure_index <= text_len; measure_index++) {
+            if (measured_x > gpm2_input.state->mouse_x) {
+                break;
+            }
+            gpm2_input.row_cursor = (int32_t)measure_index;
+            measured_x += gpm2_ui_font_width_404210(
+                (uint8_t)gpm2_input.row_edit_text[measure_index]);
+        }
         gpm2_input.state->mode_byte = 12;
     }
     gpm2_input.row_editing = 1;
     gpm2_input_tracef("type3_edit_start index=%d base_active=%d mode_before=%d mode=12 flags=%d text_len=%u",
                       index, gpm2_input.row_base_active, mode_before,
                       gpm2_input.row_input_flags, (unsigned int)text_len);
-    /* FUN_00470100 positions the cursor at the click by summing FUN_00404210
-     * glyph widths. The quick-start rows are empty in the current dynamic-data
-     * boundary, so the cursor is zero; measurement of nonempty dynamic text is
-     * still part of the controlled row-data boundary. */
+    /* FUN_00470100 positions the cursor at the click by summing glyph widths
+     * from the left text edge, including the terminating zero-width position. */
     gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
     gpm2_input.row_edit_visible = 1;
     gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d cursor=%d editing=%d visible=%d",
@@ -731,25 +739,17 @@ static void gpm2_input_type3_edit_start(int32_t index) {
 
 static void gpm2_input_mouse_down(void);
 
-/* FUN_00470100 outside-click completion for the boot-shell mode-12 slice.
- * Nonempty edited text commits back to the row storage; an empty buffer does
- * not. Completion invokes the screen action once with the edited row index,
- * resets the active sentinel and then reprocesses the same mouse-down through
- * the restored mode-11 input path. */
-static void gpm2_input_type3_edit_mouse_down(void) {
-    int32_t x = gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0;
-    int32_t y = gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0;
+/* FUN_00470270 completion slice. Completion mode 1 commits nonempty text;
+ * mode 2 abandons it. If the active-control sentinel was primed to -1 by Tab,
+ * the oracle invokes the screen action once for the edited row and once for
+ * the traversal pseudo-control before resetting both sentinels. */
+static void gpm2_input_type3_edit_finish(int32_t completion) {
     int32_t commit = 0;
-    if (x >= gpm2_input.row_left && x <= gpm2_input.row_right &&
-        y >= gpm2_input.row_top && y <= gpm2_input.row_bottom) {
-        gpm2_input_tracef("type3_edit_reposition index=%d controlled=1", gpm2_input.row_edit_index);
-        return;
-    }
     if (gpm2_input.state != 0) {
         gpm2_input.state->mode_byte = 11;
     }
-    if (gpm2_input.row_edit_text[0] != 0 && gpm2_input.row_edit_index >= 0 &&
-        gpm2_input.row_edit_index < gpm2_input.control_count) {
+    if (completion == 1 && gpm2_input.row_edit_text[0] != 0 &&
+        gpm2_input.row_edit_index >= 0 && gpm2_input.row_edit_index < gpm2_input.control_count) {
         strncpy(gpm2_input.controls[gpm2_input.row_edit_index].text,
                 gpm2_input.row_edit_text,
                 sizeof(gpm2_input.controls[gpm2_input.row_edit_index].text) - 1);
@@ -760,13 +760,241 @@ static void gpm2_input_type3_edit_mouse_down(void) {
     gpm2_input_tracef("type3_edit_finish index=%d restore_mode=11 commit=%d",
                       gpm2_input.row_edit_index, commit);
     gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
-    gpm2_input.active_control = gpm2_input.row_edit_index;
-    if (gpm2_input.action_callback != 0) {
-        gpm2_input.action_callback();
+    if (gpm2_input.active_control == -1) {
+        gpm2_input.active_control = gpm2_input.row_edit_index;
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+        gpm2_input.active_control = -1;
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+    } else {
+        gpm2_input.active_control = gpm2_input.row_edit_index;
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
     }
     gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
-    gpm2_input.row_editing = 0;
+    gpm2_input.pending_key = 0;
+}
+
+/* FUN_0046f7d0. Focus traversal starts at the stored traversal base, wraps at
+ * upper+1, skips disabled controls, positions the mouse just inside the next
+ * row while activation measurements run, then restores both mouse and active
+ * sentinel state. */
+static void gpm2_input_type3_focus_next(int32_t lower, int32_t upper) {
+    int32_t index = gpm2_input.row_base_active;
+    int32_t old_x = gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0;
+    int32_t old_y = gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0;
+    int32_t x;
+    int32_t y;
+    if (upper + 1 == index) {
+        index = lower;
+    }
+    while (index >= 0 && index < gpm2_input.control_count &&
+           (gpm2_input.controls[index].disabled & 1) != 0) {
+        index++;
+        if (upper + 1 == index) {
+            index = lower;
+        }
+    }
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    gpm2_input.active_control = index;
+    x = gpm2_input.controls[index].left + 2;
+    y = gpm2_input.controls[index].top + 2;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mouse_x = x;
+        gpm2_input.state->mouse_y = y;
+    }
+    gpm2_input_tracef("quick_start_edit_advance lower=%d upper=%d index=%d x=%d y=%d",
+                      lower, upper, index, x, y);
+    gpm2_input_type3_edit_start(index);
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mouse_x = old_x;
+        gpm2_input.state->mouse_y = old_y;
+    }
+    gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+    gpm2_input.pending_key = 0;
+}
+
+static int32_t gpm2_input_type3_text_width(const char *text) {
+    int32_t width = 0;
+    while (*text != 0) {
+        width += gpm2_ui_font_width_404210((uint8_t)*text);
+        text++;
+    }
+    return width;
+}
+
+/* FUN_0046f960 printable-input slice. The oracle treats virtual keys directly:
+ * digits and comma are accepted without the alphanumeric flag, letters/space
+ * require flag bit 8, numpad digits are translated to ASCII digits, and the
+ * all-selected byte clears the buffer before the first input character. */
+static void gpm2_input_type3_edit_key(uint32_t key) {
+    uint32_t logical_key = key;
+    int32_t character = 0;
+    int32_t upper = (GetKeyState(VK_CAPITAL) & 1) != 0;
+    size_t length;
+    int32_t width;
+    int32_t replaced_width = 0;
+    if ((GetKeyState(VK_SHIFT) & 0x8000) != 0) {
+        upper = !upper;
+    }
+    if (logical_key >= 0x60 && logical_key <= 0x69) {
+        logical_key -= 0x30;
+    }
+    length = strlen(gpm2_input.row_edit_text);
+    if (logical_key == VK_TAB || logical_key == VK_RETURN || logical_key == VK_ESCAPE) {
+        int32_t completion = logical_key == VK_ESCAPE ? 2 : 1;
+        if (logical_key == VK_TAB) {
+            gpm2_input.row_base_active++;
+            gpm2_input.active_control = -1;
+            gpm2_input.panel_active = -1;
+        } else {
+            gpm2_input.row_base_active = 0;
+        }
+        gpm2_input_type3_edit_finish(completion);
+        return;
+    }
+    if (logical_key == VK_LEFT || logical_key == VK_RIGHT ||
+        logical_key == VK_HOME || logical_key == VK_END) {
+        if (logical_key == VK_LEFT) {
+            if ((GetKeyState(VK_CONTROL) & 0x8000) != 0) {
+                gpm2_input.row_cursor = 0;
+            } else if (gpm2_input.row_cursor > 0) {
+                gpm2_input.row_cursor--;
+            }
+        } else if (logical_key == VK_RIGHT) {
+            if ((GetKeyState(VK_CONTROL) & 0x8000) != 0) {
+                gpm2_input.row_cursor = (int32_t)length;
+            } else if ((size_t)gpm2_input.row_cursor < length) {
+                gpm2_input.row_cursor++;
+            }
+        } else if (logical_key == VK_HOME) {
+            gpm2_input.row_cursor = 0;
+        } else {
+            gpm2_input.row_cursor = (int32_t)length;
+        }
+        gpm2_input.row_edit_visible = 0;
+        gpm2_input_tracef("type3_edit_cursor key=%u cursor=%d", key, gpm2_input.row_cursor);
+        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        return;
+    }
+    if (logical_key == VK_INSERT) {
+        gpm2_input.row_editing = (uint8_t)(1 - gpm2_input.row_editing);
+        gpm2_input_tracef("type3_edit_insert_mode editing=%d", gpm2_input.row_editing);
+        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        return;
+    }
+    if (logical_key == VK_BACK) {
+        if ((GetKeyState(VK_CONTROL) & 0x8000) != 0) {
+            memmove(gpm2_input.row_edit_text,
+                    gpm2_input.row_edit_text + gpm2_input.row_cursor,
+                    length - (size_t)gpm2_input.row_cursor + 1);
+            gpm2_input.row_cursor = 0;
+        } else if (gpm2_input.row_cursor > 0) {
+            memmove(gpm2_input.row_edit_text + gpm2_input.row_cursor - 1,
+                    gpm2_input.row_edit_text + gpm2_input.row_cursor,
+                    length - (size_t)gpm2_input.row_cursor + 1);
+            gpm2_input.row_cursor--;
+        }
+        gpm2_input.row_edit_visible = 0;
+        gpm2_input_tracef("type3_edit_backspace cursor=%d text=%s",
+                          gpm2_input.row_cursor, gpm2_input.row_edit_text);
+        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        return;
+    }
+    if (logical_key == VK_DELETE) {
+        if ((GetKeyState(VK_CONTROL) & 0x8000) != 0) {
+            gpm2_input.row_edit_text[gpm2_input.row_cursor] = 0;
+        } else if ((size_t)gpm2_input.row_cursor < length) {
+            memmove(gpm2_input.row_edit_text + gpm2_input.row_cursor,
+                    gpm2_input.row_edit_text + gpm2_input.row_cursor + 1,
+                    length - (size_t)gpm2_input.row_cursor);
+        }
+        gpm2_input.row_edit_visible = 0;
+        gpm2_input_tracef("type3_edit_delete cursor=%d text=%s",
+                          gpm2_input.row_cursor, gpm2_input.row_edit_text);
+        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        return;
+    }
+    if (logical_key >= 'A' && logical_key <= 'Z' &&
+        (gpm2_input.row_input_flags & 8) != 0) {
+        character = upper ? (int32_t)logical_key : (int32_t)logical_key + 0x20;
+    } else if ((logical_key >= '0' && logical_key <= '9') || logical_key == 0xbc) {
+        character = logical_key == 0xbc ? ',' : (int32_t)logical_key;
+    } else if (logical_key == VK_SPACE && (gpm2_input.row_input_flags & 8) != 0) {
+        character = ' ';
+    }
+    if (character == 0) {
+        gpm2_input_tracef("type3_edit_key key=%u ignored controlled=1", key);
+        return;
+    }
+    length = strlen(gpm2_input.row_edit_text);
+    if (gpm2_input.row_edit_visible == 0 && length >= (size_t)gpm2_input.row_text_x) {
+        gpm2_input_tracef("type3_edit_key key=%u rejected=max_length", key);
+        return;
+    }
+    if (gpm2_input.row_edit_visible == 1) {
+        gpm2_input.row_edit_text[0] = 0;
+        gpm2_input.row_cursor = 0;
+        length = 0;
+    }
     gpm2_input.row_edit_visible = 0;
+    if (gpm2_input.row_editing == 0) {
+        width = gpm2_ui_font_width_404210((uint8_t)character) +
+                gpm2_input_type3_text_width(gpm2_input.row_edit_text) + 0xa;
+    } else {
+        if ((size_t)gpm2_input.row_cursor < length &&
+            gpm2_input.row_edit_text[gpm2_input.row_cursor] != 0) {
+            replaced_width = gpm2_ui_font_width_404210(
+                (uint8_t)gpm2_input.row_edit_text[gpm2_input.row_cursor]);
+        }
+        width = gpm2_ui_font_width_404210((uint8_t)character) +
+                gpm2_input_type3_text_width(gpm2_input.row_edit_text) + 0xa -
+                replaced_width;
+    }
+    if (width >= gpm2_input.row_right - gpm2_input.row_left) {
+        gpm2_input_tracef("type3_edit_key key=%u rejected=width width=%d", key, width);
+        return;
+    }
+    if (gpm2_input.row_editing == 0 ||
+        gpm2_input.row_edit_text[gpm2_input.row_cursor] == 0) {
+        if (length + 1 >= sizeof(gpm2_input.row_edit_text)) {
+            gpm2_input_tracef("type3_edit_key key=%u rejected=capacity", key);
+            return;
+        }
+        memmove(gpm2_input.row_edit_text + gpm2_input.row_cursor + 1,
+                gpm2_input.row_edit_text + gpm2_input.row_cursor,
+                length - (size_t)gpm2_input.row_cursor + 1);
+        gpm2_input.row_edit_text[gpm2_input.row_cursor] = (char)character;
+    } else {
+        gpm2_input.row_edit_text[gpm2_input.row_cursor] = (char)character;
+    }
+    gpm2_input.row_cursor++;
+    gpm2_input_tracef("type3_edit_key key=%u char=%c cursor=%d text=%s",
+                      key, character, gpm2_input.row_cursor,
+                      gpm2_input.row_edit_text);
+    gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+}
+
+/* FUN_00470100 outside-click completion for the boot-shell mode-12 slice.
+ * Nonempty edited text commits back to the row storage; an empty buffer does
+ * not. Completion invokes the screen action once with the edited row index,
+ * resets the active sentinel and then reprocesses the same mouse-down through
+ * the restored mode-11 input path. */
+static void gpm2_input_type3_edit_mouse_down(void) {
+    int32_t x = gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0;
+    int32_t y = gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0;
+    if (x >= gpm2_input.row_left && x <= gpm2_input.row_right &&
+        y >= gpm2_input.row_top && y <= gpm2_input.row_bottom) {
+        gpm2_input_tracef("type3_edit_reposition index=%d controlled=1", gpm2_input.row_edit_index);
+        return;
+    }
+    gpm2_input_type3_edit_finish(1);
     gpm2_input_tracef("type3_edit_reprocess_mouse x=%d y=%d", x, y);
     gpm2_input_mouse_down();
 }
@@ -1418,6 +1646,10 @@ void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event) {
             gpm2_input_update_mouse(event);
             gpm2_input_tracef("input kind=lbutton_down x=%d y=%d", state->mouse_x, state->mouse_y);
             gpm2_input_type3_edit_mouse_down();
+        } else if (event->kind == GPM2_EVENT_KEY_DOWN) {
+            gpm2_input_tracef("input kind=keydown key=%u", event->key);
+            gpm2_input.pending_key = event->key;
+            gpm2_input_type3_edit_key(event->key);
         }
         return;
     }
@@ -2062,6 +2294,8 @@ static void gpm2_boot_quick_start_action(void){
     if (gpm2_input.active_control == 6) {
         gpm2_input_tracef("quick_start_select_team target=FUN_00446550");
         gpm2_boot_quick_team_selection_entry();
+    } else if (gpm2_input.active_control == -1) {
+        gpm2_input_type3_focus_next(3, 4);
     } else {
         gpm2_input_tracef("quick_start_action_case active=%d controlled=1",gpm2_input.active_control);
     }
