@@ -168,6 +168,7 @@ typedef struct {
     char row_edit_text[50];
     int32_t dropdown_control697444;
     uint32_t dword69c994;
+    uint32_t dword69c998;
     int32_t dword69c99c;
     int32_t dword6909e0;
     int32_t dword68040c_partdetail;
@@ -201,6 +202,7 @@ static void gpm2_boot_car_menu_row5_entry(void);
 static void gpm2_boot_car_menu_row6_entry(void);
 static void gpm2_boot_car_menu_row4_entry(void);
 static void gpm2_boot_car_menu_row5_action(void);
+static void gpm2_boot_car_menu_row4_action(void);
 static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
@@ -4273,6 +4275,41 @@ static void gpm2_boot_car_menu_row5_action(void) {
     }
 }
 
+/* FUN_00469d60 car-menu row-4 action dispatch. The oracle jump table has
+ * nine cases: control zero delegates to FUN_00409dc0(0); control one
+ * re-enters the main interface through FUN_0040b0a0 directly — unlike the
+ * sibling screens there is no FUN_00453950 mode-word write; control two
+ * invokes FUN_004d0100; controls three through five (the digit rows) write
+ * control-minus-three into both dword 0x69c998 and dword 0x69c99c before
+ * FUN_004158a0; controls six through eight (the letter rows) write
+ * control-minus-six into the same pair before FUN_00469e30; anything above
+ * eight falls through to FUN_00450ad0. The row helper calls remain
+ * controlled boundaries. */
+static void gpm2_boot_car_menu_row4_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_menu_row4_action FUN_00469d60 active=%d", control);
+    if (control == 1) {
+        gpm2_input_tracef("car_menu_row4_back FUN_0040b0a0");
+        gpm2_boot_main_interface_entry();
+    } else if (control == 0) {
+        gpm2_input_tracef("car_menu_row4_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 2) {
+        gpm2_input_tracef("car_menu_row4_action_case case=2 target=FUN_004d0100 controlled=1");
+    } else if (control >= 3 && control <= 5) {
+        gpm2_input.dword69c998 = (uint32_t)(control - 3);
+        gpm2_input.dword69c99c = gpm2_input.dword69c998;
+        gpm2_input_tracef("car_menu_row4_row row=%d write69c998=%d write69c99c=%d target=FUN_004158a0 controlled=1",
+                          control - 3, control - 3, control - 3);
+    } else if (control >= 6 && control <= 8) {
+        gpm2_input.dword69c998 = (uint32_t)(control - 6);
+        gpm2_input.dword69c99c = gpm2_input.dword69c998;
+        gpm2_input_tracef("car_menu_row4_row row=%d write69c998=%d write69c99c=%d target=FUN_00469e30 controlled=1",
+                          control - 6, control - 6, control - 6);
+    } else {
+        gpm2_input_tracef("car_menu_row4_action_case case=%d target=FUN_00450ad0 controlled=1", control);
+    }
+}
+
 /* FUN_004695a0 car-menu row-4 entry. A complete screen in one function:
  * career pointer copy plus the player-team word written back into dword
  * 0x69c994, three data copies, callback registration, two key-0x400d
@@ -4300,7 +4337,7 @@ static void gpm2_boot_car_menu_row4_entry(void) {
     gpm2_input_tracef("car_menu_row4_copy index=2 size=7040 source_base=6f7344 source_offset=15000 controlled=1");
     gpm2_input_tracef("car_menu_row4_init FUN_0044e0e0 draw=FUN_00469930 action=FUN_00469d60 fallback=FUN_0040bd00");
     gpm2_input_control_init(gpm2_input_noop, "FUN_00469930",
-                            gpm2_input_noop, "FUN_00469d60",
+                            gpm2_boot_car_menu_row4_action, "FUN_00469d60",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(2, "", 570, 409, 2, 0x400d, 1, 1, 0);
     gpm2_input_tracef("car_menu_row4_create index=%d key=16397 x=570 y=409 image=1", index);
