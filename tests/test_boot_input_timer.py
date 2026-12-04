@@ -1118,6 +1118,7 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
             "car_internals_teamswitch FUN_0045ebd0",
             "car_internals_teamswitch_loadstring resource=6850 controlled=1",
             "car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0",
+            "panel_open FUN_00405b30 width=320 height=384 flags=0 left=160 top=50 mode=10 selector=9999",
             "car_internals_teamswitch_row team=0 row=0 key=49 y=50 controlled=1",
             "car_internals_teamswitch_remap team=0 row=0 copy69c994=0",
             "car_internals_teamswitch_row team=13 row=13 key=121 y=284 controlled=1",

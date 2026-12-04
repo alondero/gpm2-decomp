@@ -2995,6 +2995,40 @@ static void gpm2_input_control_flag_or1(int32_t index, const char *trace_prefix)
     gpm2_input_tracef("%s FUN_00450010 index=%d", trace_prefix, index);
 }
 
+/* FUN_00405b30 panel owner entry. The oracle saves the current mode byte
+ * from 0x7153fc into 0x6e8b00, zeroes the panel count, flags and auxiliary
+ * state, writes the selector sentinel 9999, stores the draw/action callbacks,
+ * copies the title, rounds the width and height arguments down to 32-pixel
+ * units, then positions the panel: flags bit 1 forces x 40, flags bit 2
+ * right-aligns at 600 - width, otherwise the panel is centred at
+ * (640 - width) / 2 with y base 50; flags bit 0 overrides everything with
+ * the full-screen rectangle x 16, y 32, width 608, height 416. The mode
+ * byte becomes 10 and, unless flags bit 3 is set, FUN_00408280(1) runs. */
+static void gpm2_boot_panel_open(int32_t width_arg, int32_t height_arg, uint32_t flags) {
+    int32_t width = width_arg & (int32_t)0xffffffe0;
+    int32_t height = height_arg & (int32_t)0xffffffe0;
+    int32_t left;
+    int32_t top = 0x32;
+    if ((flags & 2) != 0) {
+        left = 0x28;
+    } else if ((flags & 4) != 0) {
+        left = 0x258 - width;
+    } else {
+        left = (0x280 - width) / 2;
+    }
+    if ((flags & 1) != 0) {
+        left = 0x10;
+        top = 0x20;
+        width = 0x260;
+        height = 0x1a0;
+    }
+    gpm2_input_tracef("panel_open FUN_00405b30 width=%d height=%d flags=%u left=%d top=%d mode=10 selector=9999",
+                      width, height, flags, left, top);
+    if ((flags & 8) == 0) {
+        gpm2_input_tracef("panel_open FUN_00408280 arg=1 controlled=1");
+    }
+}
+
 /* FUN_0045ebd0 team-switch panel entry. The oracle loads string resource
  * 0x1ac2, opens a FUN_00405b30 panel at (320,384) with draw FUN_0045ed60 and
  * action FUN_0045efe0, then creates one row per team whose byte at the team
@@ -3028,6 +3062,7 @@ static void gpm2_boot_car_internals_teamswitch(void) {
         gpm2_input.state->mode_byte = 10;
     }
     gpm2_input_tracef("car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0");
+    gpm2_boot_panel_open(0x140, 0x180, 0);
     for (team = 0; team < 14; ++team) {
         /* Row geometry uses the oracle row pitch of 18 starting at y 50; the
          * panel-relative x and width come from the runtime panel owner and
