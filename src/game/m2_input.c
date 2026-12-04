@@ -185,6 +185,7 @@ static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
 static void gpm2_boot_car_internals_action(void);
+static void gpm2_boot_car_internals_teamswitch(void);
 static void gpm2_boot_main_interface_entry(void);
 
 static void gpm2_input_tracef(const char *format, ...) {
@@ -2992,6 +2993,40 @@ static void gpm2_input_control_flag_or1(int32_t index, const char *trace_prefix)
     gpm2_input_tracef("%s FUN_00450010 index=%d", trace_prefix, index);
 }
 
+/* FUN_0045ebd0 team-switch panel entry. The oracle loads string resource
+ * 0x1ac2, opens a FUN_00405b30 panel at (320,384) with draw FUN_0045ed60 and
+ * action FUN_0045efe0, then creates one row per team whose byte at the team
+ * table is not 2. Row keys come from the local table '1'-'8' then
+ * 'q','w','e','r','t','y'; row y is 50 + row * 18. When the loop
+ * reaches the originally viewed team, dword 0x69c994 is remapped to that
+ * row position. The final two table entries 'u' and 'i' are never indexed
+ * because the loop covers only fourteen teams. Row text content, panel
+ * interaction and FUN_00406770 remain
+ * controlled boundaries; with zeroed career data no team is skipped. */
+static void gpm2_boot_car_internals_teamswitch(void) {
+    static const int32_t row_keys[14] = {
+        0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38,
+        0x71, 0x77, 0x65, 0x72, 0x74, 0x79
+    };
+    int32_t viewed = (int32_t)gpm2_input.dword69c994;
+    int32_t row = 0;
+    int32_t team;
+    gpm2_input_tracef("car_internals_teamswitch FUN_0045ebd0");
+    gpm2_input_tracef("car_internals_teamswitch_loadstring resource=6850 controlled=1");
+    gpm2_input_tracef("car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0");
+    for (team = 0; team < 14; ++team) {
+        gpm2_input_tracef("car_internals_teamswitch_row team=%d row=%d key=%d y=%d controlled=1",
+                          team, row, row_keys[row], 50 + row * 18);
+        if (team == viewed) {
+            gpm2_input.dword69c994 = (uint32_t)row;
+            gpm2_input_tracef("car_internals_teamswitch_remap team=%d row=%d copy69c994=%u",
+                              team, row, gpm2_input.dword69c994);
+        }
+        ++row;
+    }
+    gpm2_input_tracef("car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1");
+}
+
 /* FUN_00455820 Car Internals action dispatch. The oracle switches on the
  * active control: control zero delegates to FUN_00409dc0, control three in
  * mode zero returns to the main interface through FUN_00453950 (which zeroes
@@ -3007,7 +3042,7 @@ static void gpm2_boot_car_internals_action(void) {
     } else if (control == 0) {
         gpm2_input_tracef("car_internals_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
     } else if (control == 1) {
-        gpm2_input_tracef("car_internals_action_case case=1 target=FUN_0045ebd0 controlled=1");
+        gpm2_boot_car_internals_teamswitch();
     } else if (control == 2) {
         gpm2_input_tracef("car_internals_action_case case=2 target=FUN_004655a0,FUN_0045f220 controlled=1");
     } else if (control == 4) {

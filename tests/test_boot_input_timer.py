@@ -1094,6 +1094,38 @@ def test_car_internals_back_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_car_internals_team_switch_panel_entry(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    wait_for_trace(TRACE, "car_internals_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_action FUN_00455820 active=1",
+            "car_internals_teamswitch FUN_0045ebd0",
+            "car_internals_teamswitch_loadstring resource=6850 controlled=1",
+            "car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0",
+            "car_internals_teamswitch_row team=0 row=0 key=49 y=50 controlled=1",
+            "car_internals_teamswitch_remap team=0 row=0 copy69c994=0",
+            "car_internals_teamswitch_row team=13 row=13 key=121 y=284 controlled=1",
+            "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
+        ],
+    )
+
+
 def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
