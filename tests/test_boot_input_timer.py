@@ -755,7 +755,7 @@ def test_quick_start_type3_mouse_down_enters_edit_mode12(boottrace_process):
             "input kind=lbutton_down x=100 y=110",
             "control_hit index=3",
             "type3_edit_start index=3 base_active=3 mode_before=11 mode=12 flags=26 text_len=8",
-            "type3_edit_render helper=FUN_00470430 controlled=1",
+            "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='Benetton' cursor_position=8 cursor_visible=1 present=1",
             "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 text_y=106 max_length=9 cursor=8 editing=1 visible=1",
         ],
     )
@@ -780,7 +780,7 @@ def test_quick_start_type3_outside_click_finishes_edit_and_reprocesses_mouse(boo
             "type3_edit_context index=3",
             "input kind=lbutton_down x=320 y=230",
             "type3_edit_finish index=3 restore_mode=11 commit=1",
-            "type3_edit_render helper=FUN_00470430 controlled=1",
+            "type3_edit_render flags=26 clear=1 border=1 text_x=33 text_y=106 color=11 text='Benetton' cursor_position=8 cursor_visible=0 present=1",
             "quick_start_action active=3 target=FUN_004463c0",
             "type3_edit_reprocess_mouse x=320 y=230",
             "control_hit index=9999",
@@ -809,7 +809,7 @@ def test_quick_start_type3_digit_key_enters_edit_text(boottrace_process):
             "type3_edit_context index=3",
             "input kind=keydown key=49",
             "type3_edit_key key=49 char=1 cursor=1 text=1",
-            "type3_edit_render helper=FUN_00470430 controlled=1",
+            "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='1' cursor_position=1 cursor_visible=1 present=1",
         ],
     )
 
@@ -834,7 +834,7 @@ def test_quick_start_type3_left_and_backspace_edit_text(boottrace_process):
             "type3_edit_cursor key=37 cursor=1",
             "input kind=keydown key=8",
             "type3_edit_backspace cursor=0 text=2",
-            "type3_edit_render helper=FUN_00470430 controlled=1",
+            "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='2' cursor_position=0 cursor_visible=1 present=1",
         ],
     )
 
@@ -855,7 +855,7 @@ def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_proc
             "type3_edit_key key=50 char=2 cursor=2 text=12",
             "input kind=keydown key=9",
             "type3_edit_finish index=3 restore_mode=11 commit=1",
-            "type3_edit_render helper=FUN_00470430 controlled=1",
+            "type3_edit_render flags=26 clear=1 border=1 text_x=33 text_y=106 color=11 text='12' cursor_position=2 cursor_visible=0 present=1",
             "quick_start_action active=3 target=FUN_004463c0",
             "quick_start_action active=-1 target=FUN_004463c0",
             "quick_start_edit_advance lower=3 upper=4 index=4 x=168 y=106",

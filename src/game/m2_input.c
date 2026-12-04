@@ -685,6 +685,28 @@ static void gpm2_input_timer11(void) {
     }
 }
 
+/* FUN_00470430 editing-render semantic slice. Editing passes the row input
+ * flags OR 7, so the cursor block is drawn and the changed rectangle is
+ * presented immediately. Completion passes the input flags OR 2, which keeps
+ * immediate presentation but leaves the cursor block disabled. */
+static void gpm2_input_type3_edit_render_trace(int32_t completion) {
+    int32_t flags = gpm2_input.row_input_flags | (completion ? 2 : 7);
+    const char *text = gpm2_input.row_edit_text;
+    if (completion && gpm2_input.row_edit_index >= 0 &&
+        gpm2_input.row_edit_index < gpm2_input.control_count) {
+        text = gpm2_input.controls[gpm2_input.row_edit_index].text;
+    }
+    gpm2_input_tracef("type3_edit_render flags=%d clear=%d border=%d text_x=%d text_y=%d color=11 text='%s' cursor_position=%d cursor_visible=%d present=%d",
+                      flags,
+                      (flags & 0x20) == 0 ? 1 : 0,
+                      (flags & 0x80) == 0 ? 1 : 0,
+                      gpm2_input.row_text_left, gpm2_input.row_text_y, text,
+                      gpm2_input.row_cursor,
+                      (flags & 4) != 0 ? 1 : 0,
+                      (flags & 2) != 0 ? 1 : 0);
+}
+
+
 /* FUN_0046f490/FUN_0046f290/FUN_0046f8b0 initialisation slice. Entering a
  * type-3 control switches the input mode to 12, copies the row text into the
  * edit buffer, derives the click cursor from measured glyphs and renders once.
@@ -731,9 +753,9 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     gpm2_input_tracef("type3_edit_start index=%d base_active=%d mode_before=%d mode=12 flags=%d text_len=%u",
                       index, gpm2_input.row_base_active, mode_before,
                       gpm2_input.row_input_flags, (unsigned int)text_len);
-    /* FUN_00470100 positions the cursor at the click by summing glyph widths
+/* FUN_00470100 positions the cursor at the click by summing glyph widths
      * from the left text edge, including the terminating zero-width position. */
-    gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+    gpm2_input_type3_edit_render_trace(0);
     gpm2_input.row_edit_visible = 1;
     gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d cursor=%d editing=%d visible=%d",
                       index, gpm2_input.row_left, gpm2_input.row_top,
@@ -765,7 +787,7 @@ static void gpm2_input_type3_edit_finish(int32_t completion) {
     }
     gpm2_input_tracef("type3_edit_finish index=%d restore_mode=11 commit=%d",
                       gpm2_input.row_edit_index, commit);
-    gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+    gpm2_input_type3_edit_render_trace(1);
     if (gpm2_input.active_control == -1) {
         gpm2_input.active_control = gpm2_input.row_edit_index;
         if (gpm2_input.action_callback != 0) {
@@ -886,13 +908,13 @@ static void gpm2_input_type3_edit_key(uint32_t key) {
         }
         gpm2_input.row_edit_visible = 0;
         gpm2_input_tracef("type3_edit_cursor key=%u cursor=%d", key, gpm2_input.row_cursor);
-        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        gpm2_input_type3_edit_render_trace(0);
         return;
     }
     if (logical_key == VK_INSERT) {
         gpm2_input.row_editing = (uint8_t)(1 - gpm2_input.row_editing);
         gpm2_input_tracef("type3_edit_insert_mode editing=%d", gpm2_input.row_editing);
-        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        gpm2_input_type3_edit_render_trace(0);
         return;
     }
     if (logical_key == VK_BACK) {
@@ -910,7 +932,7 @@ static void gpm2_input_type3_edit_key(uint32_t key) {
         gpm2_input.row_edit_visible = 0;
         gpm2_input_tracef("type3_edit_backspace cursor=%d text=%s",
                           gpm2_input.row_cursor, gpm2_input.row_edit_text);
-        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        gpm2_input_type3_edit_render_trace(0);
         return;
     }
     if (logical_key == VK_DELETE) {
@@ -924,7 +946,7 @@ static void gpm2_input_type3_edit_key(uint32_t key) {
         gpm2_input.row_edit_visible = 0;
         gpm2_input_tracef("type3_edit_delete cursor=%d text=%s",
                           gpm2_input.row_cursor, gpm2_input.row_edit_text);
-        gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+        gpm2_input_type3_edit_render_trace(0);
         return;
     }
     if (logical_key >= 'A' && logical_key <= 'Z' &&
@@ -984,7 +1006,7 @@ static void gpm2_input_type3_edit_key(uint32_t key) {
     gpm2_input_tracef("type3_edit_key key=%u char=%c cursor=%d text=%s",
                       key, character, gpm2_input.row_cursor,
                       gpm2_input.row_edit_text);
-    gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+    gpm2_input_type3_edit_render_trace(0);
 }
 
 /* FUN_00470100 outside-click completion for the boot-shell mode-12 slice.
