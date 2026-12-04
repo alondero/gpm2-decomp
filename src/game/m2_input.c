@@ -200,6 +200,7 @@ static void gpm2_boot_car_menu_row3_entry(void);
 static void gpm2_boot_car_menu_row5_entry(void);
 static void gpm2_boot_car_menu_row6_entry(void);
 static void gpm2_boot_car_menu_row4_entry(void);
+static void gpm2_boot_car_menu_row5_action(void);
 static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
@@ -4206,7 +4207,7 @@ static void gpm2_boot_car_menu_row5_entry(void) {
     gpm2_input_tracef("car_menu_row5_copy index=2 size=400 source_base=6f7344 source_offset=50700 controlled=1");
     gpm2_input_tracef("car_menu_row5_init FUN_0044e0e0 draw=FUN_00460350 action=FUN_00460720 fallback=FUN_0040bd00");
     gpm2_input_control_init(gpm2_input_noop, "FUN_00460350",
-                            gpm2_input_noop, "FUN_00460720",
+                            gpm2_boot_car_menu_row5_action, "FUN_00460720",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(0, "", 570, 409, 5, 0x400d, 0, 1, 0);
     gpm2_input_tracef("car_menu_row5_create index=%d key=16397 x=570 y=409 image=1", index);
@@ -4247,6 +4248,29 @@ static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_input_tracef("car_menu_row6_copy index=0 size=31680 source_base=6e8ed0 source_offset=0 controlled=1");
     gpm2_input_tracef("car_menu_row6_copy index=1 size=2560 source_base=6f7344 source_offset=0 controlled=1");
     gpm2_input_tracef("car_menu_row6_populate FUN_00461900 controlled=1");
+}
+
+/* FUN_00460720 car-menu row-5 action dispatch. The oracle jump table maps
+ * control zero to FUN_00409dc0(0), control one to FUN_00453950 — the shared
+ * back-to-main-interface path — and controls two and three to the screen
+ * helpers FUN_00460c70 and FUN_00461290, which remain controlled boundaries
+ * along with the deep row logic. */
+static void gpm2_boot_car_menu_row5_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_menu_row5_action FUN_00460720 active=%d", control);
+    if (control == 1) {
+        gpm2_input_tracef("car_menu_row5_back FUN_00453950 write645d02=0 target=FUN_0040b0a0");
+        gpm2_input.word645d02 = 0;
+        gpm2_boot_main_interface_entry();
+    } else if (control == 0) {
+        gpm2_input_tracef("car_menu_row5_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 2) {
+        gpm2_input_tracef("car_menu_row5_action_case case=2 target=FUN_00460c70 controlled=1");
+    } else if (control == 3) {
+        gpm2_input_tracef("car_menu_row5_action_case case=3 target=FUN_00461290 controlled=1");
+    } else {
+        gpm2_input_tracef("car_menu_row5_action_case case=%d controlled=1", control);
+    }
 }
 
 /* FUN_004695a0 car-menu row-4 entry. A complete screen in one function:
