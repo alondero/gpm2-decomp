@@ -2324,6 +2324,20 @@ static void gpm2_boot_quick_start_action(void){
     if (gpm2_input.active_control == 6) {
         gpm2_input_tracef("quick_start_select_team target=FUN_00446550");
         gpm2_boot_quick_team_selection_entry();
+    } else if (gpm2_input.active_control == 1) {
+        gpm2_input_tracef("screen_close FUN_00406e20 flags=4 mode=11");
+        gpm2_input_tracef("quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1");
+    } else if (gpm2_input.active_control == 5) {
+        int32_t test_mode = strcmp(gpm2_input.team_names[0], "flitest") == 0;
+        if (!test_mode) {
+            gpm2_input_tracef("quick_start_change_logo_state first_team='%s' test_mode=0 logo_mode=0 logo_type=2",
+                              gpm2_input.team_names[0]);
+            gpm2_input_tracef("screen_close FUN_00406e20 flags=4 mode=11");
+            gpm2_input_tracef("quick_start_change_logo target=FUN_0043d810 controlled=1");
+        } else {
+            gpm2_input_tracef("quick_start_change_logo_state first_team='%s' test_mode=1 target=FUN_00449e00 controlled=1",
+                              gpm2_input.team_names[0]);
+        }
     } else if (gpm2_input.active_control == 2) {
         gpm2_input_tracef("quick_start_cancel target=FUN_0043b8a0");
         gpm2_input_tracef("screen_close FUN_00406e20 flags=4 mode=11");

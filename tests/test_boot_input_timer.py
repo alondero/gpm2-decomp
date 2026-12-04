@@ -668,6 +668,53 @@ def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_proc
     )
 
 
+def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
+    wait_for_trace(TRACE, "input kind=lbutton_down x=600 y=430", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
+    lines = wait_for_trace(TRACE, "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_start_ready mode=11 active=9999",
+            "control_hit index=1",
+            "quick_start_action active=1 target=FUN_004463c0",
+            "screen_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1",
+        ],
+    )
+
+
+def test_quick_start_change_logo_enters_logo_screen_destination(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    wait_for_trace(TRACE, "input kind=lbutton_down x=200 y=150", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    lines = wait_for_trace(TRACE, "quick_start_change_logo target=FUN_0043d810 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_start_ready mode=11 active=9999",
+            "control_hit index=5",
+            "quick_start_action active=5 target=FUN_004463c0",
+            "quick_start_change_logo_state first_team='Benetton' test_mode=0 logo_mode=0 logo_type=2",
+            "screen_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_change_logo target=FUN_0043d810 controlled=1",
+        ],
+    )
+
+
 def test_quick_start_escape_cancels_back_to_career_options(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
