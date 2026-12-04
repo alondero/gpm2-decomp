@@ -103,6 +103,9 @@ typedef struct {
     uint8_t menu_byte_69f98a;
     uint8_t menu_byte_6b3d28;
     int32_t menu_dword_69c94c;
+    int32_t logo_record_index;
+    int32_t logo_type;
+    int32_t logo_selected;
     int32_t personnel_team_count;
     uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
     char team_names[14][20];
@@ -2444,6 +2447,169 @@ static void gpm2_boot_quick_team_selection_entry(void) {
                       gpm2_input.panel_active, gpm2_input.panel_selected);
 }
 
+/* FUN_0043da90 draw slice. The grid is five rows of eight 32x32 logo cells
+ * on a 38-pixel pitch; the selected cell receives the colour-11 outline two
+ * pixels outside the cell. Exact sprite pixel operations remain controlled. */
+static void gpm2_boot_logo_screen_draw(void) {
+    int32_t logo;
+    int32_t selected = gpm2_input.logo_selected;
+    gpm2_input_tracef("logo_screen_draw FUN_0043da90 rows=5 columns=8 selected=%d controlled=1",
+                      selected);
+    for (logo = 0; logo < 40; logo++) {
+        gpm2_input_tracef("logo_screen_cell logo=%d x=%d y=%d",
+                          logo, 40 + (logo % 8) * 38, 89 + (logo / 8) * 38);
+    }
+    gpm2_input_tracef("logo_screen_selection selected=%d x=%d y=%d color=11",
+                      selected,
+                      40 + (selected % 8) * 38 - 2,
+                      89 + (selected / 8) * 38 - 2);
+}
+
+static void gpm2_boot_logo_screen_redraw(int32_t previous) {
+    int32_t selected = gpm2_input.logo_selected;
+    gpm2_input_tracef("logo_screen_redraw previous=%d selected=%d old_x=%d old_y=%d new_x=%d new_y=%d present=1",
+                      previous, selected,
+                      40 + (previous % 8) * 38 - 2,
+                      89 + (previous / 8) * 38 - 2,
+                      40 + (selected % 8) * 38 - 2,
+                      89 + (selected / 8) * 38 - 2);
+}
+
+static void gpm2_boot_logo_screen_close(int32_t write_selection) {
+    if (write_selection) {
+        gpm2_input.team_records[gpm2_input.logo_record_index][2] =
+            (uint8_t)gpm2_input.logo_selected;
+        gpm2_input_tracef("logo_screen_accept record=%d logo=%d",
+                          gpm2_input.logo_record_index, gpm2_input.logo_selected);
+    } else {
+        gpm2_input_tracef("logo_screen_cancel record=%d logo=%d",
+                          gpm2_input.logo_record_index, gpm2_input.logo_selected);
+    }
+    gpm2_panel_close(4);
+    if (gpm2_input.logo_type == 2) {
+        gpm2_boot_quick_start_entry();
+    } else if (gpm2_input.logo_type == 1) {
+        gpm2_input_tracef("logo_screen_return target=FUN_00443f30 controlled=1");
+    } else {
+        gpm2_input_tracef("logo_screen_return target=FUN_0043cc80 controlled=1");
+    }
+}
+
+/* FUN_0043dcb0. Horizontal row hotspots derive the clicked column from the
+ * mouse x position; controls 7-10 are the oracle arrow-key duplicates for
+ * left/right/up/down. Boundary arrows leave the selection unchanged and skip
+ * the redraw by clearing the active control in the oracle. */
+static void gpm2_boot_logo_screen_action(void) {
+    int32_t active = gpm2_input.panel_active;
+    int32_t previous = gpm2_input.logo_selected;
+    int32_t redraw = 0;
+    gpm2_input_tracef("logo_screen_action active=%d target=FUN_0043dcb0", active);
+    if (active == 0) {
+        gpm2_boot_logo_screen_close(1);
+        return;
+    }
+    if (active == 1) {
+        gpm2_boot_logo_screen_close(0);
+        return;
+    }
+    if (active >= 2 && active <= 6) {
+        int32_t mouse_x = gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0;
+        int32_t column = (mouse_x - gpm2_input.panel_controls[active].left) / 38;
+        gpm2_input.logo_selected = column + (active - 2) * 8;
+        gpm2_input_tracef("logo_screen_grid_select row=%d column=%d previous=%d selected=%d",
+                          active - 2, column, previous, gpm2_input.logo_selected);
+        redraw = 1;
+    } else if (active == 7) {
+        if ((gpm2_input.logo_selected % 8) != 0) {
+            gpm2_input.logo_selected--;
+            redraw = 1;
+        }
+    } else if (active == 8) {
+        if ((gpm2_input.logo_selected % 8) != 7) {
+            gpm2_input.logo_selected++;
+            redraw = 1;
+        }
+    } else if (active == 9) {
+        if (gpm2_input.logo_selected > 7) {
+            gpm2_input.logo_selected -= 8;
+            redraw = 1;
+        }
+    } else if (active == 10) {
+        if (gpm2_input.logo_selected < 32) {
+            gpm2_input.logo_selected += 8;
+            redraw = 1;
+        }
+    }
+    if (redraw) {
+        gpm2_input_tracef("logo_screen_move previous=%d selected=%d",
+                          previous, gpm2_input.logo_selected);
+        gpm2_boot_logo_screen_redraw(previous);
+    } else {
+        gpm2_input_tracef("logo_screen_boundary active=%d selected=%d redraw=0",
+                          active, gpm2_input.logo_selected);
+    }
+}
+
+/* FUN_0043d810 entry slice. The oracle creates two standard controls through
+ * FUN_00449fb0, five horizontal type-1 logo-row hotspots, then four overlapping
+ * arrow-key controls. Panel x/y are overwritten to 15/34 before those rows. */
+static void gpm2_boot_logo_screen_entry(void) {
+    int32_t row;
+    int32_t first_left;
+    int32_t second_left;
+    int32_t buttons_top;
+    static const int32_t arrow_keys[4] = {0x4025, 0x4027, 0x4026, 0x4028};
+    gpm2_input.logo_selected = gpm2_input.team_records[gpm2_input.logo_record_index][2];
+    gpm2_input_tracef("logo_screen_entry FUN_0043d810 record=%d type=%d selected=%d",
+                      gpm2_input.logo_record_index, gpm2_input.logo_type,
+                      gpm2_input.logo_selected);
+    gpm2_input_tracef("logo_screen_media_load flags=20 controlled=1");
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_logo_screen_draw;
+    gpm2_input.panel_action_callback = gpm2_boot_logo_screen_action;
+    gpm2_input.panel_draw_name = "FUN_0043da90";
+    gpm2_input.panel_action_name = "FUN_0043dcb0";
+    gpm2_input.panel_width = 0x160;
+    gpm2_input.panel_height = 0x140;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 10;
+    }
+    gpm2_input_tracef("panel_mode_write mode=10");
+    gpm2_input_tracef("panel_create FUN_00405b30 width=352 height=320 flags=8 draw=FUN_0043da90 action=FUN_0043dcb0");
+    gpm2_input.panel_flags = 0x20;
+    gpm2_input.panel_x = 15;
+    gpm2_input.panel_y = 34;
+    gpm2_input_tracef("logo_screen_panel_position x=15 y=34 flags=32");
+    first_left = gpm2_input.panel_x + gpm2_input.panel_width - 0x50;
+    second_left = gpm2_input.panel_x + gpm2_input.panel_width - 0xa0;
+    buttons_top = gpm2_input.panel_y + gpm2_input.panel_height - 0x30;
+    (void)gpm2_panel_control_create(1, first_left, buttons_top, 0x3c, 0x2c, 0x400d, 5);
+    (void)gpm2_panel_control_create(1, second_left, buttons_top, 0x3c, 0x2c, 0x401b, 9);
+    gpm2_input_tracef("logo_screen_standard_control index=0 left=%d top=%d", first_left, buttons_top);
+    gpm2_input_tracef("logo_screen_standard_control index=1 left=%d top=%d", second_left, buttons_top);
+    for (row = 0; row < 5; row++) {
+        int32_t left = 40;
+        int32_t top = 89 + row * 38;
+        (void)gpm2_panel_control_create(1, left, top, 304, 38, 0, 0);
+        gpm2_input_tracef("logo_screen_grid_control index=%d row=%d left=%d top=%d right=%d bottom=%d key=0",
+                          row + 2, row, left, top, left + 304, top + 38);
+    }
+    for (row = 0; row < 4; row++) {
+        int32_t left = 40;
+        int32_t top = 89 + row * 38;
+        (void)gpm2_panel_control_create(1, left, top, 304, 38, arrow_keys[row], 0);
+        gpm2_input_tracef("logo_screen_arrow_control index=%d row=%d key=%d",
+                          row + 7, row, arrow_keys[row]);
+    }
+    gpm2_boot_logo_screen_draw();
+    gpm2_input_tracef("logo_screen_ready mode=10 active=%d selected=%d",
+                      gpm2_input.panel_active, gpm2_input.logo_selected);
+}
+
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
 
 /* FUN_004463c0 copies the two type-3 row-control strings back into the
@@ -2478,10 +2644,13 @@ static void gpm2_boot_quick_start_action(void){
     } else if (gpm2_input.active_control == 5) {
         int32_t test_mode = strcmp(gpm2_input.team_names[0], "flitest") == 0;
         if (!test_mode) {
+            gpm2_input.logo_record_index = 0;
+            gpm2_input.logo_type = 2;
             gpm2_input_tracef("quick_start_change_logo_state first_team='%s' test_mode=0 logo_mode=0 logo_type=2",
                               gpm2_input.team_names[0]);
             gpm2_input_tracef("screen_close FUN_00406e20 flags=4 mode=11");
-            gpm2_input_tracef("quick_start_change_logo target=FUN_0043d810 controlled=1");
+            gpm2_input_tracef("quick_start_change_logo target=FUN_0043d810");
+            gpm2_boot_logo_screen_entry();
         } else {
             gpm2_input_tracef("quick_start_change_logo_state first_team='%s' test_mode=1 target=FUN_00449e00 controlled=1",
                               gpm2_input.team_names[0]);

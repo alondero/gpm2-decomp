@@ -677,7 +677,7 @@ def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_proc
     post_key(hwnd, WM_KEYDOWN, ord("S"))
     wait_for_trace(TRACE, "input kind=keydown key=83", process)
     post_key(hwnd, WM_KEYUP, ord("S"))
-    reopened = wait_for_trace(TRACE, "quick_team_selection_entry FUN_00446550 selected=0", process)
+    reopened = wait_for_trace_count(TRACE, "quick_team_selection_ready mode=10 active=9999 selected=0", 2, process)
     assert_ordered(
         reopened,
         [
@@ -705,7 +705,7 @@ def test_quick_team_reorder_does_not_change_static_first_team_logo_check(boottra
     post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
     wait_for_trace(TRACE, "input kind=lbutton_down x=200 y=150", process)
     post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
-    lines = wait_for_trace(TRACE, "quick_start_change_logo target=FUN_0043d810 controlled=1", process)
+    lines = wait_for_trace(TRACE, "quick_start_change_logo target=FUN_0043d810", process)
     assert_ordered(
         lines,
         [
@@ -713,7 +713,7 @@ def test_quick_team_reorder_does_not_change_static_first_team_logo_check(boottra
             "control_hit index=5",
             "quick_start_action active=5 target=FUN_004463c0",
             "quick_start_change_logo_state first_team='Benetton' test_mode=0 logo_mode=0 logo_type=2",
-            "quick_start_change_logo target=FUN_0043d810 controlled=1",
+            "quick_start_change_logo target=FUN_0043d810",
         ],
     )
 
@@ -751,7 +751,7 @@ def test_quick_start_change_logo_enters_logo_screen_destination(boottrace_proces
     post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
     wait_for_trace(TRACE, "input kind=lbutton_down x=200 y=150", process)
     post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
-    lines = wait_for_trace(TRACE, "quick_start_change_logo target=FUN_0043d810 controlled=1", process)
+    lines = wait_for_trace(TRACE, "quick_start_change_logo target=FUN_0043d810", process)
     assert_ordered(
         lines,
         [
@@ -760,7 +760,96 @@ def test_quick_start_change_logo_enters_logo_screen_destination(boottrace_proces
             "quick_start_action active=5 target=FUN_004463c0",
             "quick_start_change_logo_state first_team='Benetton' test_mode=0 logo_mode=0 logo_type=2",
             "screen_close FUN_00406e20 flags=4 mode=11",
-            "quick_start_change_logo target=FUN_0043d810 controlled=1",
+            "quick_start_change_logo target=FUN_0043d810",
+        ],
+    )
+
+
+def test_change_logo_enters_oracle_logo_grid_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    wait_for_trace(TRACE, "input kind=lbutton_down x=200 y=150", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    lines = wait_for_trace(TRACE, "logo_screen_ready mode=10 active=9999 selected=0", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_start_change_logo target=FUN_0043d810",
+            "logo_screen_entry FUN_0043d810 record=0 type=2 selected=0",
+            "panel_create FUN_00405b30 width=352 height=320 flags=8 draw=FUN_0043da90 action=FUN_0043dcb0",
+            "logo_screen_panel_position x=15 y=34 flags=32",
+            "logo_screen_standard_control index=0 left=287 top=306",
+            "logo_screen_standard_control index=1 left=207 top=306",
+            "logo_screen_grid_control index=2 row=0 left=40 top=89 right=344 bottom=127 key=0",
+            "logo_screen_grid_control index=6 row=4 left=40 top=241 right=344 bottom=279 key=0",
+            "logo_screen_arrow_control index=7 row=0 key=16421",
+            "logo_screen_arrow_control index=8 row=1 key=16423",
+            "logo_screen_arrow_control index=9 row=2 key=16422",
+            "logo_screen_arrow_control index=10 row=3 key=16424",
+            "logo_screen_cell logo=0 x=40 y=89",
+            "logo_screen_cell logo=39 x=306 y=241",
+            "logo_screen_selection selected=0 x=38 y=87 color=11",
+            "logo_screen_ready mode=10 active=9999 selected=0",
+        ],
+    )
+
+
+def test_logo_grid_mouse_selection_accept_persists_record_logo(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    wait_for_trace(TRACE, "logo_screen_ready mode=10 active=9999 selected=0", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 164, 137)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 164, 137)
+    wait_for_trace(TRACE, "panel_hit index=3 type=1", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 164, 137)
+    lines = wait_for_trace(TRACE, "logo_screen_redraw previous=0 selected=11", process)
+    assert_ordered(
+        lines,
+        [
+            "panel_input kind=lbutton_up x=164 y=137",
+            "logo_screen_action active=3 target=FUN_0043dcb0",
+            "logo_screen_grid_select row=1 column=3 previous=0 selected=11",
+            "logo_screen_move previous=0 selected=11",
+            "logo_screen_redraw previous=0 selected=11 old_x=38 old_y=87 new_x=152 new_y=125 present=1",
+        ],
+    )
+
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "logo_screen_action active=0 target=FUN_0043dcb0",
+            "logo_screen_accept record=0 logo=11",
+            "panel_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_entry FUN_00446130",
+            "quick_start_ready mode=11 active=9999",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    lines = wait_for_trace(TRACE, "logo_screen_ready mode=10 active=9999 selected=11", process)
+    assert_ordered(
+        lines,
+        [
+            "logo_screen_entry FUN_0043d810 record=0 type=2 selected=11",
+            "logo_screen_selection selected=11 x=152 y=125 color=11",
+            "logo_screen_ready mode=10 active=9999 selected=11",
         ],
     )
 
