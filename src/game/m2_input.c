@@ -3122,6 +3122,20 @@ static void gpm2_boot_car_internals_action(void) {
         gpm2_input_tracef("car_internals_action_case case=2 target=FUN_004655a0,FUN_0045f220 controlled=1");
     } else if (control == 4) {
         gpm2_input_tracef("car_internals_action_case case=4 target=FUN_00459df0 controlled=1");
+    } else if (control >= 5 && control <= 13) {
+        /* Controls 5-13 are the nine part rows. The oracle byte table at
+         * 0x455b9c maps them all to the selection case, which writes part
+         * control - 5 into dword 0x69c99c except for control 13, which the
+         * oracle special-cases to stat 10 before calling FUN_0045a3c0. */
+        int32_t stat = control == 13 ? 10 : control - 5;
+        gpm2_input_tracef("car_internals_part_select write69c99c=%d", stat);
+        gpm2_input_tracef("car_internals_part_select FUN_0045a3c0 stat=%d controlled=1", stat);
+    } else if (control == 14) {
+        gpm2_input_tracef("car_internals_action_case case=14 target=FUN_00465780 arg=3 controlled=1");
+    } else if (control == 15) {
+        gpm2_input_tracef("car_internals_action_case case=15 target=FUN_00464f30 arg=2 controlled=1");
+    } else if (control == 16) {
+        gpm2_input_tracef("car_internals_action_case case=16 target=FUN_0046d620 controlled=1");
     } else {
         gpm2_input_tracef("car_internals_action_case case=%d target=part_rows controlled=1", control);
     }
