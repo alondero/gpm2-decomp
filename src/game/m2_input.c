@@ -124,7 +124,7 @@ typedef struct {
     int32_t row_right;
     int32_t row_bottom;
     int32_t row_text_left;
-    int32_t row_state;
+    int32_t row_text_y;
     int32_t row_max_length;
     int32_t row_edit_index;
     int32_t row_base_active;
@@ -564,7 +564,7 @@ static void gpm2_input_type3_row_context(int32_t index, int32_t max_length,
     gpm2_input.row_right = control->right;
     gpm2_input.row_bottom = control->bottom;
     gpm2_input.row_text_left = control->left + 5;
-    gpm2_input.row_state = control->draw_state;
+    gpm2_input.row_text_y = control->draw_state;
     gpm2_input.row_max_length = max_length;
     gpm2_input.row_editing = 0;
     (void)mode;
@@ -706,7 +706,7 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     gpm2_input.row_right = control->right;
     gpm2_input.row_bottom = control->bottom;
     gpm2_input.row_text_left = control->left + 5;
-    gpm2_input.row_state = control->draw_state;
+    gpm2_input.row_text_y = control->draw_state;
     gpm2_input.row_max_length = control->text_x;
     gpm2_input.row_input_flags = (control->draw_mode | 2) | 0x10;
     strncpy(gpm2_input.row_edit_text, control->text, sizeof(gpm2_input.row_edit_text) - 1);
@@ -734,10 +734,10 @@ static void gpm2_input_type3_edit_start(int32_t index) {
      * from the left text edge, including the terminating zero-width position. */
     gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
     gpm2_input.row_edit_visible = 1;
-    gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d max_length=%d cursor=%d editing=%d visible=%d",
+    gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d cursor=%d editing=%d visible=%d",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
-                      gpm2_input.row_text_left, gpm2_input.row_state,
+                      gpm2_input.row_text_left, gpm2_input.row_text_y,
                       gpm2_input.row_max_length, gpm2_input.row_cursor,
                       gpm2_input.row_editing, gpm2_input.row_edit_visible);
 }
@@ -2361,7 +2361,7 @@ static void gpm2_boot_quick_start_trace_driver_row(int32_t index) {
         return;
     }
     control = &gpm2_input.controls[index];
-    gpm2_input_tracef("quick_start_driver_row index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d draw_mode=%d draw_state=%d max_length=%d right2=%d",
+    gpm2_input_tracef("quick_start_driver_row index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d input_flags=%d text_y=%d max_length=%d right2=%d",
                       index, control->type, control->id,
                       control->left, control->top, control->right, control->bottom,
                       control->key, control->draw_mode, control->draw_state,
@@ -2411,10 +2411,10 @@ static void gpm2_boot_quick_start_entry(void) {
         0x1c, 0x68, 0x9c, 0x7b, 0, 9,
         gpm2_input.team_names[gpm2_input.quick_team_index], 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d max_length=%d mode=8",
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d mode=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
-                      gpm2_input.row_text_left, gpm2_input.row_state,
+                      gpm2_input.row_text_left, gpm2_input.row_text_y,
                       gpm2_input.row_max_length);
     gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
                       index, (unsigned int)strlen(gpm2_input.controls[index].text),
@@ -2424,10 +2424,10 @@ static void gpm2_boot_quick_start_entry(void) {
         0xa6, 0x68, 299, 0x7b, 0x11, 0x11,
         gpm2_quick_principal_name(gpm2_input.quick_principal_index), 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d max_length=%d mode=8",
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d mode=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
-                      gpm2_input.row_text_left, gpm2_input.row_state,
+                      gpm2_input.row_text_left, gpm2_input.row_text_y,
                       gpm2_input.row_max_length);
     gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
                       index, (unsigned int)strlen(gpm2_input.controls[index].text),
