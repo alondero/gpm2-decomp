@@ -184,6 +184,8 @@ static void gpm2_boot_main_interface_dropdown_action(void);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
+static void gpm2_boot_car_internals_action(void);
+static void gpm2_boot_main_interface_entry(void);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -2990,6 +2992,31 @@ static void gpm2_input_control_flag_or1(int32_t index, const char *trace_prefix)
     gpm2_input_tracef("%s FUN_00450010 index=%d", trace_prefix, index);
 }
 
+/* FUN_00455820 Car Internals action dispatch. The oracle switches on the
+ * active control: control zero delegates to FUN_00409dc0, control three in
+ * mode zero returns to the main interface through FUN_00453950 (which zeroes
+ * the mode word and re-enters FUN_0040b0a0); the part rows and navigation
+ * controls remain controlled boundaries. */
+static void gpm2_boot_car_internals_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_internals_action FUN_00455820 active=%d", control);
+    if (control == 3) {
+        gpm2_input_tracef("car_internals_back FUN_00453950 write645d02=0 target=FUN_0040b0a0");
+        gpm2_input.word645d02 = 0;
+        gpm2_boot_main_interface_entry();
+    } else if (control == 0) {
+        gpm2_input_tracef("car_internals_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 1) {
+        gpm2_input_tracef("car_internals_action_case case=1 target=FUN_0045ebd0 controlled=1");
+    } else if (control == 2) {
+        gpm2_input_tracef("car_internals_action_case case=2 target=FUN_004655a0,FUN_0045f220 controlled=1");
+    } else if (control == 4) {
+        gpm2_input_tracef("car_internals_action_case case=4 target=FUN_00459df0 controlled=1");
+    } else {
+        gpm2_input_tracef("car_internals_action_case case=%d target=part_rows controlled=1", control);
+    }
+}
+
 /* FUN_00453db0 Car Internals control population, mode-zero path. The oracle
  * shows the wait cursor, copies the career pointer, registers the screen
  * callbacks through FUN_0044e0e0 (FUN_004544d0 draw, FUN_00455820 action,
@@ -3011,7 +3038,7 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
     }
     gpm2_input_tracef("car_internals_init FUN_0044e0e0 draw=FUN_004544d0 action=FUN_00455820 fallback=FUN_0040bd00");
     gpm2_input_control_init(gpm2_input_noop, "FUN_004544d0",
-                            gpm2_input_noop, "FUN_00455820",
+                            gpm2_boot_car_internals_action, "FUN_00455820",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(0, "", 570, 359, 4, 0x6c, 0, -9, 0);
     gpm2_input_tracef("car_internals_create index=%d key=108 x=570 y=359 image=-9", index);
