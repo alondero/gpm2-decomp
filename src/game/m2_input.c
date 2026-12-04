@@ -158,6 +158,12 @@ typedef struct {
     uint8_t row_editing;
     uint8_t row_edit_visible;
     char row_edit_text[50];
+    int32_t dropdown_control697444;
+    int32_t dropdown_highlight69c93e;
+    int32_t dropdown_menu69c990;
+    int32_t dropdown_flag69c948;
+    uint32_t dropdown_dword69c8f8;
+    uint32_t panel_flags71508c;
 } gpm2_input_context_t;
 
 static gpm2_input_context_t gpm2_input;
@@ -173,6 +179,7 @@ static int32_t gpm2_career_record_byte(int32_t slot, int32_t offset);
 static int32_t gpm2_panel_hit_test(void);
 static void gpm2_difficulty_row_render(int32_t selection);
 static void gpm2_panel_action_invoke(void);
+static void gpm2_boot_main_interface_dropdown_action(void);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -1362,10 +1369,39 @@ static void gpm2_panel_mouse_up(void) {
 }
 
 /* FUN_004070e0 for the control classes present in the difficulty panel. */
+/* FUN_004070e0. Type-10 controls are hover-tracked when the panel flags
+ * include 0x10: entering one acquires it with input state 1 (or 2 when a
+ * previous state lingers), while moving off the active type-10 control fires
+ * state 3 and releases it back to the sentinel before the pressed-button
+ * logic runs. */
 static void gpm2_panel_mouse_move(void) {
     int32_t hit;
     int32_t active;
     hit = gpm2_panel_hit_test();
+    active = gpm2_input.panel_active;
+    if (active >= 0 && active < gpm2_input.panel_count &&
+        gpm2_input.panel_controls[active].type == 10 && hit != active) {
+        gpm2_input.panel_input_state = 3;
+        gpm2_input_tracef("panel_hit index=%d type=%d", active,
+                          gpm2_input.panel_controls[active].type);
+        gpm2_panel_action_invoke();
+        gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+        return;
+    }
+    if ((active < 0 || active >= gpm2_input.panel_count) &&
+        hit >= 0 && hit < gpm2_input.panel_count &&
+        (gpm2_input.panel_flags71508c & 0x10) != 0 &&
+        gpm2_input.panel_controls[hit].type == 10) {
+        if (gpm2_input.panel_input_state == 3 || gpm2_input.panel_input_state == 0) {
+            gpm2_input.panel_input_state = 1;
+        } else {
+            gpm2_input.panel_input_state = 2;
+        }
+        gpm2_input.panel_active = hit;
+        gpm2_input_tracef("panel_hit index=%d type=10", hit);
+        gpm2_panel_action_invoke();
+        return;
+    }
     active = gpm2_input.panel_active;
     if (gpm2_input.pending_key != 0 || active == GPM2_CONTROL_SENTINEL || active == -1 ||
         active >= gpm2_input.panel_count) {
@@ -2851,18 +2887,197 @@ static void gpm2_boot_main_interface_dropdown(int32_t control_index, int32_t men
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
     gpm2_input.panel_input_state = 0;
     gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_action_callback = gpm2_boot_main_interface_dropdown_action;
+    gpm2_input.panel_action_name = "FUN_0044a6e0";
+    gpm2_input.dropdown_control697444 = control_index;
+    gpm2_input.dropdown_highlight69c93e = -1;
+    gpm2_input.dropdown_menu69c990 = menu_index;
+    gpm2_input.dropdown_flag69c948 = 0;
+    gpm2_input.dropdown_dword69c8f8 = 0;
+    gpm2_input.panel_flags71508c = 0x24;
     if (gpm2_input.state != 0) {
         gpm2_input.state->mode_byte = (uint8_t)mode;
     }
     gpm2_input_tracef("main_interface_dropdown_panel FUN_00405b30 flags=1 draw=FUN_0044a4c0 action=FUN_0044a6e0 mode=%d",
                       mode);
     for (row = 0; row < count; row++) {
+        (void)gpm2_panel_control_create(10, x, y + row * 16, width, 16, 0, row);
+        gpm2_input.panel_flags71508c |= 0x10;
         gpm2_input_tracef("main_interface_dropdown_row menu=%d index=%d x=%d y=%d width=%d height=16",
                           menu_index, row, x, y + row * 16, width);
+    }
+    (void)gpm2_panel_control_create(10, 0, 0, 0x280, 0x1cc, 0, -1);
+    {
+        static const int32_t key_types[5] = {0x15, 0x16, 0x17, 0x17, 0x18};
+        static const int32_t key_values[5] = {0x4026, 0x4028, 0x400d, 0x4020, 0x401b};
+        for (row = 0; row < 5; row++) {
+            (void)gpm2_panel_control_create(key_types[row], 0, 0, 1, 1,
+                                            key_values[row], key_types[row]);
+        }
     }
     gpm2_input_tracef("main_interface_dropdown_keys count=5 keys=16422,16424,16397,16416,16411");
     gpm2_input_tracef("main_interface_dropdown_ready menu=%d items=%d width=%d height=%d x=%d y=%d mode=%d",
                       menu_index, count, width, height, x, y, mode);
+}
+
+/* FUN_0044ac00 close helper: when the mode-10 panel draw callback is the
+ * dropdown painter the oracle closes the panel through FUN_00406e20(0) and
+ * re-enables the originating toolbar control through FUN_0044ac50(control,2).
+ * The control repaint itself remains a controlled rendering boundary. */
+static void gpm2_boot_main_interface_dropdown_close(void) {
+    gpm2_input_tracef("main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=%d arg=2 controlled=1",
+                      gpm2_input.dropdown_control697444);
+    gpm2_panel_close(0);
+}
+
+/* FUN_0040b450 menu-selection callback. A row byte of -1 returns immediately.
+ * Otherwise the menu byte selects the destination through the byte-pinned jump
+ * table at 0x40b55e; destination screens remain controlled boundaries. */
+static void gpm2_boot_main_interface_menu_select(int32_t row, int32_t menu) {
+    const char *target;
+    if (row == -1) {
+        gpm2_input_tracef("main_interface_menu_select FUN_0040b450 row=-1 menu=%d cancel=1", menu);
+        return;
+    }
+    gpm2_input_tracef("main_interface_menu_select FUN_0040b450 row=%d menu=%d", row, menu);
+    target = "none";
+    if (menu == 0) {
+        target = "FUN_00453970";
+    } else if (menu == 1) {
+        target = "FUN_00412a50";
+    } else if (menu == 2) {
+        gpm2_input.word645d02 = 0;
+        target = "FUN_004e8470";
+    } else if (menu == 3) {
+        target = "FUN_00475820";
+    } else if (menu == 4) {
+        target = "FUN_0047f430";
+    } else if (menu == 7) {
+        gpm2_input.word645d02 = 0;
+        target = "FUN_004707e0";
+    } else if (menu == 9) {
+        gpm2_input.word645d02 = 0;
+        target = "FUN_004d71d0";
+    } else if (menu == 10) {
+        gpm2_input.word645d02 = 0;
+        target = "FUN_004ef360";
+    }
+    if (menu == 4) {
+        gpm2_input_tracef("main_interface_menu_case case=4 write67dc3c=0 target=%s row=%d controlled=1",
+                          target, row);
+    } else if (menu == 5 || menu == 6 || menu == 8) {
+        gpm2_input_tracef("main_interface_menu_case case=%d noop=1", menu);
+    } else if (menu >= 0 && menu <= 10) {
+        gpm2_input_tracef("main_interface_menu_case case=%d target=%s row=%d controlled=1",
+                          menu, target, row);
+    }
+}
+
+/* FUN_0044a6e0 dropdown action. Key-control selectors 0x15-0x18 walk or
+ * consume the highlight exactly as the byte-pinned jump table at 0x44a85e;
+ * mouse states 1/3/4/5 follow the oracle hover, press, release and cancel
+ * ordering. Row redraws through FUN_0044a590 are controlled pixel boundaries. */
+static void gpm2_boot_main_interface_dropdown_action(void) {
+    int32_t active = gpm2_input.panel_active;
+    int32_t selector = -1;
+    int32_t state = gpm2_input.panel_input_state;
+    int32_t count = gpm2_main_interface_control_kinds[gpm2_input.dropdown_menu69c990];
+    int32_t previous = gpm2_input.dropdown_highlight69c93e;
+    int32_t highlight = previous;
+    if (active >= 0 && active < gpm2_input.panel_count) {
+        selector = gpm2_input.panel_controls[active].id;
+    }
+    gpm2_input_tracef("main_interface_dropdown_action FUN_0044a6e0 active=%d selector=%d state=%d",
+                      active, selector, state);
+    if (selector > 0x14) {
+        if (selector == 0x15) {
+            if (highlight == -1) {
+                highlight = count - 1;
+            } else if (highlight > 0) {
+                highlight--;
+            }
+        } else if (selector == 0x16) {
+            if (highlight == -1) {
+                highlight = 0;
+            } else if (count - 1 > highlight) {
+                highlight++;
+            }
+        } else if (selector == 0x17 || selector == 0x18) {
+            if (selector == 0x18) {
+                highlight = -1;
+            }
+            gpm2_input.dropdown_highlight69c93e = highlight;
+            gpm2_input_tracef("main_interface_dropdown_key type=%d highlight=%d", selector, highlight);
+            if (highlight != -1) {
+                gpm2_input_tracef("main_interface_dropdown_accept row=%d menu=%d",
+                                  highlight, gpm2_input.dropdown_menu69c990);
+            }
+            gpm2_boot_main_interface_dropdown_close();
+            gpm2_boot_main_interface_menu_select(highlight, gpm2_input.dropdown_menu69c990);
+            return;
+        }
+        gpm2_input.dropdown_dword69c8f8 = 1;
+        if (highlight > count - 1) {
+            highlight = count - 1;
+        }
+        if (highlight < -1) {
+            highlight = -1;
+        }
+        gpm2_input.dropdown_highlight69c93e = highlight;
+        gpm2_input_tracef("main_interface_dropdown_key type=%d highlight=%d", selector, highlight);
+        if (previous != highlight) {
+            if (previous != -1) {
+                gpm2_input_tracef("main_interface_dropdown_row_redraw row=%d arg=1 controlled=1", previous);
+            }
+            if (highlight != -1) {
+                gpm2_input_tracef("main_interface_dropdown_row_redraw row=%d arg=1 controlled=1", highlight);
+            }
+        }
+        return;
+    }
+    if (state == 1) {
+        int32_t hit = gpm2_panel_hit_test();
+        if (count > hit && hit >= 0) {
+            highlight = gpm2_input.panel_controls[hit].id;
+        } else {
+            highlight = -1;
+        }
+        gpm2_input.dropdown_highlight69c93e = highlight;
+        gpm2_input.dropdown_flag69c948 = 1;
+        if ((gpm2_input.panel_flags71508c & 4) != 0) {
+            gpm2_input.dropdown_dword69c8f8 = 1;
+        }
+        gpm2_input_tracef("main_interface_dropdown_hover state=1 hit=%d highlight=%d", hit, highlight);
+    } else if (state == 3) {
+        highlight = -1;
+        gpm2_input.dropdown_highlight69c93e = -1;
+        gpm2_input_tracef("main_interface_dropdown_hover state=3 hit=%d highlight=-1",
+                          gpm2_panel_hit_test());
+    } else if (state == 5) {
+        gpm2_input.dropdown_dword69c8f8 = 1;
+        gpm2_input_tracef("main_interface_dropdown_press state=5 highlight=%d", highlight);
+        if (highlight == -1) {
+            gpm2_boot_main_interface_dropdown_close();
+            gpm2_boot_main_interface_menu_select(-1, gpm2_input.dropdown_menu69c990);
+            return;
+        }
+    }
+    if (state == 1 || state == 3 || state == 5) {
+        if (previous != highlight) {
+            if (previous != -1) {
+                gpm2_input_tracef("main_interface_dropdown_row_redraw row=%d arg=1 controlled=1", previous);
+            }
+            if (highlight != -1) {
+                gpm2_input_tracef("main_interface_dropdown_row_redraw row=%d arg=1 controlled=1", highlight);
+            }
+        }
+    }
+    if (state == 4 && gpm2_input.dropdown_flag69c948 == 1 && gpm2_input.dropdown_dword69c8f8 != 0) {
+        gpm2_input_tracef("main_interface_dropdown_accept row=%d menu=%d",
+                          highlight, gpm2_input.dropdown_menu69c990);
+        gpm2_boot_main_interface_dropdown_close();
+        gpm2_boot_main_interface_menu_select(highlight, gpm2_input.dropdown_menu69c990);
+    }
 }
 
 /* FUN_0040b310 first-level action dispatch. The oracle copies dword 0x6e8ed0
