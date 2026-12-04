@@ -3422,6 +3422,55 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
     return index;
 }
 
+/* FUN_0045a3c0 part-detail panel entry. The oracle opens the panel with a
+ * stat-indexed title from the table at 0x71d330, then subtracts 8 from the
+ * panel origin y dword 0x6be744 before creating three width-units-2 buttons
+ * at explicit y 0x156: OK key 'o' flags 0x100, cancel key 'c' flags 0x1000
+ * and a third key 'l' flags 0x2000, so their final positions use the
+ * adjusted origin. The current-value resolution through FUN_00456dc0, the
+ * 16-option scan of the runtime byte table, option row creation through
+ * FUN_00407420 and the draw/action callbacks remain controlled boundaries:
+ * the byte table is runtime career state not yet modeled in the shell. */
+static void gpm2_boot_car_internals_part_detail(int32_t stat) {
+    int32_t ok;
+    int32_t cancel;
+    int32_t third;
+    gpm2_input_tracef("car_internals_part_detail FUN_0045a3c0 stat=%d", stat);
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_action_callback = 0;
+    gpm2_input.panel_action_name = "FUN_0045ad50";
+    gpm2_boot_panel_open(0x140, 0x180, 0);
+    gpm2_input_tracef("car_internals_part_detail_panel FUN_00405b30 width=%d height=%d left=%d top=%d",
+                      gpm2_input.panel_width_6f734c, gpm2_input.panel_height_6e9330,
+                      gpm2_input.panel_origin_x, gpm2_input.panel_origin_y);
+    gpm2_input.panel_origin_y -= 8;
+    gpm2_input_tracef("car_internals_part_detail_adjust6be744 top=%d", gpm2_input.panel_origin_y);
+    ok = gpm2_panel_create_405f00(0, "", 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    cancel = gpm2_panel_create_405f00(0, "", 0, 0x156, 2, 0x63, 1, 0, 0x1000);
+    third = gpm2_panel_create_405f00(0, "", 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
+    {
+        const int32_t indices[3] = {ok, cancel, third};
+        const int32_t keys[3] = {0x6f, 0x63, 0x6c};
+        const int32_t flagnos[3] = {0x100, 0x1000, 0x2000};
+        int32_t i;
+        for (i = 0; i < 3; ++i) {
+            if (indices[i] >= 0 && indices[i] < gpm2_input.panel_count) {
+                gpm2_input_control_t *control = &gpm2_input.panel_controls[indices[i]];
+                gpm2_input_tracef("car_internals_part_detail_button key=%d flags=%d left=%d top=%d right=%d bottom=%d",
+                                  keys[i], flagnos[i], control->left, control->top,
+                                  control->right, control->bottom);
+            }
+        }
+    }
+    gpm2_input_tracef("car_internals_part_detail_scan controlled=1");
+    gpm2_input_tracef("car_internals_part_detail_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_input_tracef("car_internals_part_detail_ready mode=10");
+}
+
 /* FUN_0045ebd0 team-switch panel entry. The oracle loads string resource
  * 0x1ac2, opens a FUN_00405b30 panel at (320,384) with draw FUN_0045ed60 and
  * action FUN_0045efe0, then creates one row per team whose byte at the team
@@ -3571,7 +3620,7 @@ static void gpm2_boot_car_internals_action(void) {
          * oracle special-cases to stat 10 before calling FUN_0045a3c0. */
         int32_t stat = control == 13 ? 10 : control - 5;
         gpm2_input_tracef("car_internals_part_select write69c99c=%d", stat);
-        gpm2_input_tracef("car_internals_part_select FUN_0045a3c0 stat=%d controlled=1", stat);
+        gpm2_boot_car_internals_part_detail(stat);
     } else if (control == 14) {
         gpm2_input_tracef("car_internals_action_case case=14 target=FUN_00465780 arg=3 controlled=1");
     } else if (control == 15) {
