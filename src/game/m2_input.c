@@ -109,6 +109,10 @@ typedef struct {
     int32_t personnel_team_count;
     uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
     uint16_t table5c80e0[14];
+    uint8_t table6b4780[13][3][144];
+    uint8_t sponsor_table6b2e30[26][26];
+    uint32_t word71625c;
+    uint32_t dword69cec0;
     char team_names[14][20];
     int32_t panel_x;
     int32_t panel_y;
@@ -2356,9 +2360,56 @@ static void gpm2_career_record_write_dword(int32_t slot, int32_t offset, uint32_
     }
 }
 
+static uint16_t gpm2_le16_read(const uint8_t *bytes, int32_t offset) {
+    return (uint16_t)(bytes[offset] | ((uint16_t)bytes[offset + 1] << 8));
+}
+
+static void gpm2_le16_write(uint8_t *bytes, int32_t offset, uint16_t value) {
+    bytes[offset] = (uint8_t)value;
+    bytes[offset + 1] = (uint8_t)(value >> 8);
+}
+
+static void gpm2_le32_write(uint8_t *bytes, int32_t offset, uint32_t value) {
+    int32_t index;
+    for (index = 0; index < 4; index++) {
+        bytes[offset + index] = (uint8_t)(value >> (index * 8));
+    }
+}
+
+/* FUN_00430f10. Twenty-six 26-byte sponsor slots reset status word +4 to
+ * fourteen and clear pending dword +6. The category word at +0x10 selects one
+ * of five oracle cash values, written to +0x16 and copied to +0x12. The global
+ * at 0x69cec0 is dword 0x71625c divided by 100 and multiplied by 85 using the
+ * original unsigned arithmetic. */
+static void gpm2_boot_sponsor_reset(void) {
+    static const uint32_t sponsor_values[5] = {
+        13500000u, 9000000u, 6000000u, 2500000u, 750000u
+    };
+    uint32_t input = gpm2_input.word71625c;
+    uint32_t scaled = (input / 100u) * 85u;
+    int32_t index;
+    gpm2_input.dword69cec0 = scaled;
+    gpm2_input_tracef("quick_start_sponsor_reset FUN_00430f10 input=%u scaled=%u rows=26",
+                      input, scaled);
+    for (index = 0; index < 26; index++) {
+        uint8_t *sponsor = gpm2_input.sponsor_table6b2e30[index];
+        uint16_t category;
+        uint32_t value;
+        gpm2_le16_write(sponsor, 4, 14);
+        gpm2_le32_write(sponsor, 6, 0);
+        category = gpm2_le16_read(sponsor, 0x10);
+        value = category < 5 ? sponsor_values[category] : 0;
+        gpm2_le32_write(sponsor, 0x16, value);
+        gpm2_le32_write(sponsor, 0x12, value);
+        gpm2_input_tracef("quick_start_sponsor index=%d x4_status=%u x6_pending=%u category_x10=%u x12=%u x16=%u",
+                          index, gpm2_le16_read(sponsor, 4), 0u, category,
+                          value, value);
+    }
+}
+
 /* FUN_0043c3a0 team finance loop. A zero difficulty byte uses the fixed
  * 20,000,000 budget. Otherwise record byte +0x773 selects the oracle's paired
- * 10/7/4/2/1 coefficients, each scaled by 3,200,000, reduced by ten percent
+ * 10/7/4/2/1 coefficients, each scaled by 1,000,000, reduced by ten percent
  * per difficulty level and truncated back to whole units by the original
  * division ordering. */
 static void gpm2_boot_quick_start_accept_finance(void) {
@@ -2377,7 +2428,7 @@ static void gpm2_boot_quick_start_accept_finance(void) {
         } else {
             uint32_t coefficient_index = gpm2_input.team_records[team][0x773];
             uint32_t coefficient = coefficient_index < 10 ? coefficients[coefficient_index] : 0;
-            budget = coefficient * 3200000u;
+            budget = coefficient * 1000000u;
             budget = budget * (uint32_t)(100 - difficulty * 10) / 100u;
         }
         quarter = budget >> 2;
@@ -2664,6 +2715,114 @@ static void gpm2_boot_logo_screen_entry(void) {
 
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
 
+static void gpm2_boot_main_interface_draw(void){gpm2_input_tracef("main_interface_draw FUN_0040bc70 controlled=1");}
+static void gpm2_boot_main_interface_action(void){gpm2_input_tracef("main_interface_action active=%d target=FUN_0040b310 controlled=1",gpm2_input.active_control);}
+
+static int16_t gpm2_menu_config_word(int32_t offset) {
+    return (int16_t)(gpm2_input.menu_config[offset] |
+                     ((uint16_t)gpm2_input.menu_config[offset + 1] << 8));
+}
+
+/* FUN_0044e780/FUN_0044e7c0 image-control slice. The underlying creation is
+ * the type-4 pixel rectangle path, then the newest control is mutated to type
+ * 11 and the sixth oracle argument replaces its key metadata. */
+static int32_t gpm2_input_control_create_image11(int32_t id, int32_t x, int32_t y,
+                                                 int32_t width, int32_t height,
+                                                 int32_t key) {
+    int32_t index = gpm2_input_control_create_button(id, x, y, width, height, 0);
+    gpm2_input_control_t *control;
+    if (index == GPM2_CONTROL_SENTINEL) {
+        return index;
+    }
+    control = &gpm2_input.controls[index];
+    control->type = 11;
+    control->key = key;
+    return index;
+}
+
+/* FUN_0040b0a0 control-creation slice. Coordinates come from the same
+ * scr_cfg.scg state block at words +0x10/+0x2c; the control-kind table is the
+ * initialized oracle data at 0x00716fc0. Media, drawing, action dispatch and
+ * the post-creation helper chain remain controlled boundaries. */
+static void gpm2_boot_main_interface_entry(void) {
+    static const uint8_t control_kinds[11] = {
+        7, 6, 6, 3, 4, 1, 1, 3, 1, 4, 5
+    };
+    int32_t control;
+    int32_t index;
+    gpm2_input_tracef("main_interface_entry FUN_0040b0a0");
+    gpm2_input_tracef("main_interface_helpers FUN_004082b0,FUN_004b3bb0 controlled=1");
+    gpm2_input_control_init(gpm2_boot_main_interface_draw, "FUN_0040bc70",
+                            gpm2_boot_main_interface_action, "FUN_0040b310",
+                            gpm2_input_noop, "FUN_0040b2f0", 1);
+    for (control = 0; control < 9; control++) {
+        int32_t x = gpm2_menu_config_word(0x10 + control * 2);
+        int32_t y = gpm2_menu_config_word(0x2c + control * 2);
+        if (control_kinds[control] > 1) {
+            index = gpm2_input_control_create_image11(control, x, y, 0x3c, 0x2c, control + 0x31);
+        } else {
+            index = gpm2_input_control_create_core(0, "", x, y, 0, control + 0x31,
+                                                   0, control * 2 + 1, 0);
+        }
+        if (index != GPM2_CONTROL_SENTINEL && control_kinds[control] > 1) {
+            gpm2_input_tracef("main_interface_control index=%d control=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d config=%d",
+                              index, control, gpm2_input.controls[index].type,
+                              gpm2_input.controls[index].id,
+                              gpm2_input.controls[index].left, gpm2_input.controls[index].top,
+                              gpm2_input.controls[index].right, gpm2_input.controls[index].bottom,
+                              gpm2_input.controls[index].key, control_kinds[control]);
+        } else if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input_tracef("main_interface_control index=%d control=%d type=%d id=0 left=%d top=%d right=%d bottom=%d key=%d image=%d config=%d",
+                              index, control, gpm2_input.controls[index].type,
+                              gpm2_input.controls[index].left, gpm2_input.controls[index].top,
+                              gpm2_input.controls[index].right, gpm2_input.controls[index].bottom,
+                              gpm2_input.controls[index].key, control * 2 + 1,
+                              control_kinds[control]);
+        }
+    }
+    if (control_kinds[9] > 1) {
+        int32_t x = gpm2_menu_config_word(0x10 + 9 * 2);
+        int32_t y = gpm2_menu_config_word(0x2c + 9 * 2);
+        index = gpm2_input_control_create_image11(-2, x, y, 0x3c, 0x2c, 0x3d);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input_tracef("main_interface_control index=%d control=9 type=%d id=-2 left=%d top=%d right=%d bottom=%d key=%d config=%d",
+                              index, gpm2_input.controls[index].type,
+                              gpm2_input.controls[index].left, gpm2_input.controls[index].top,
+                              gpm2_input.controls[index].right, gpm2_input.controls[index].bottom,
+                              gpm2_input.controls[index].key, control_kinds[9]);
+        }
+    }
+    control = 10;
+    if (control_kinds[control] > 1) {
+        int32_t x = gpm2_menu_config_word(0x10 + control * 2);
+        int32_t y = gpm2_menu_config_word(0x2c + control * 2);
+        index = gpm2_input_control_create_image11(-3, x, y, 0x3c, 0x2c, 0x2d);
+    } else {
+        index = gpm2_input_control_create_core(0, "", gpm2_menu_config_word(0x24),
+                                               gpm2_menu_config_word(0x40), 0, 0x2d,
+                                               0, -5, 0);
+    }
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input_tracef("main_interface_control index=%d control=10 type=%d id=-3 left=%d top=%d right=%d bottom=%d key=%d config=%d",
+                          index, gpm2_input.controls[index].type,
+                          gpm2_input.controls[index].left, gpm2_input.controls[index].top,
+                          gpm2_input.controls[index].right, gpm2_input.controls[index].bottom,
+                          gpm2_input.controls[index].key, control_kinds[control]);
+    }
+    index = gpm2_input_control_create_core(0, "", 10, 0x154, 0, 0x20, 0, -1, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input_tracef("main_interface_control index=%d control=11 type=%d id=0 left=%d top=%d right=%d bottom=%d key=%d image=-1",
+                          index, gpm2_input.controls[index].type,
+                          gpm2_input.controls[index].left, gpm2_input.controls[index].top,
+                          gpm2_input.controls[index].right, gpm2_input.controls[index].bottom,
+                          gpm2_input.controls[index].key);
+    }
+    gpm2_input_tracef("main_interface_finish FUN_004508b0,FUN_0044ead0 controlled=1");
+    gpm2_input_tracef("main_interface_ready mode=11 active=%d controls=%d",
+                      gpm2_input.active_control, gpm2_input.control_count);
+}
+
+
 /* FUN_004463c0 copies the two type-3 row-control strings back into the
  * personnel team/principal slots selected by record zero before dispatching
  * the active control. This ordering makes edited names visible to the Change
@@ -2682,6 +2841,38 @@ static void gpm2_boot_quick_start_sync_names(void) {
                       team_index >= 0 && team_index < 14 ? gpm2_input.team_names[team_index] : "",
                       principal_index,
                       principal_index >= 0 && principal_index < 14 ? gpm2_quick_principal_name(principal_index) : "");
+}
+
+static uint16_t gpm2_driver_entry_read_word(uint8_t *entry, int32_t offset) {
+    return (uint16_t)(entry[offset] | ((uint16_t)entry[offset + 1] << 8));
+}
+
+/* FUN_00430b50/FUN_00430bb0. Thirteen team slots contain three 144-byte
+ * driver entries. Each entry reads word +0x7a and uses the incremented value
+ * only as a format argument; the oracle does not store that increment back. It
+ * formats the oracle `%c%c%.2d%.3d` identifier at +0x6a from the first two
+ * letters of the personnel team selected by that record slot, a constant zero
+ * two-digit field and the incremented serial. */
+static void gpm2_boot_driver_identifiers(void) {
+    int32_t team;
+    int32_t entry_index;
+    gpm2_input_tracef("quick_start_driver_ids FUN_00430b50 rows=13 entries=3");
+    for (team = 0; team < 13; team++) {
+        for (entry_index = 0; entry_index < 3; entry_index++) {
+            uint8_t *entry = gpm2_input.table6b4780[team][entry_index];
+            uint16_t previous = gpm2_driver_entry_read_word(entry, 0x7a);
+            uint16_t serial = (uint16_t)(previous + 1);
+            int32_t team_index = gpm2_input.team_records[team][GPM2_TEAM_RECORD_TEAM];
+            const char *team_name = team_index >= 0 && team_index < 14 ? gpm2_input.team_names[team_index] : "";
+            char identifier[16];
+            sprintf(identifier, "%c%c%.2d%.3d",
+                    team_name[0], team_name[1], 0, (int32_t)serial);
+            strcpy((char *)entry + 0x6a, identifier);
+            gpm2_input_tracef("quick_start_driver_id team=%d entry=%d team_index=%d previous=%u serial=%u stored=%u text='%s'",
+                              team, entry_index, team_index, previous, serial,
+                              gpm2_driver_entry_read_word(entry, 0x7a), identifier);
+        }
+    }
 }
 
 /* FUN_0043c3a0 prelude. Scenario byte +0x774 selects which record receives
@@ -2720,7 +2911,7 @@ static void gpm2_boot_quick_start_accept_destination(void) {
         gpm2_input_tracef("quick_start_accept_scenario scenario=%d controlled_slot=unchanged", scenario);
     }
     gpm2_career_record_reorder();
-    gpm2_input_tracef("quick_start_accept_sponsor_reset FUN_00430f10 controlled=1");
+    gpm2_boot_sponsor_reset();
     scenario_after = gpm2_input.team_records[0][GPM2_TEAM_RECORD_PRESERVED];
     if (scenario_after != 0) {
         gpm2_input.team_records[0][GPM2_TEAM_RECORD_DIFFICULTY] =
@@ -2731,7 +2922,8 @@ static void gpm2_boot_quick_start_accept_destination(void) {
         gpm2_input_tracef("quick_start_accept_difficulty_copy skipped=1 scenario=0");
     }
     gpm2_boot_quick_start_accept_finance();
-    gpm2_input_tracef("quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1");
+    gpm2_boot_driver_identifiers();
+    gpm2_boot_main_interface_entry();
 }
 
 static void gpm2_boot_quick_start_action(void){

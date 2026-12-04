@@ -728,7 +728,7 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
     wait_for_trace(TRACE, "input kind=lbutton_down x=600 y=430", process)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
-    lines = wait_for_trace(TRACE, "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=13", process)
     assert_ordered(
         lines,
         [
@@ -739,12 +739,37 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "quick_start_accept_entry FUN_0043c3a0 scenario=0",
             "career_record_reorder FUN_00444910",
             "career_record_scan start=1 result=0",
-            "quick_start_accept_sponsor_reset FUN_00430f10 controlled=1",
+            "quick_start_sponsor_reset FUN_00430f10 input=0 scaled=0 rows=26",
+            "quick_start_sponsor index=0 x4_status=14 x6_pending=0 category_x10=0 x12=13500000 x16=13500000",
+            "quick_start_sponsor index=25 x4_status=14 x6_pending=0 category_x10=0 x12=13500000 x16=13500000",
             "quick_start_accept_difficulty_copy skipped=1 scenario=0",
             "quick_start_accept_finance_row team=0 difficulty=0 budget=20000000 quarter=5000000 controlled=1 x14=4 x15=10 x20=5",
             "quick_start_accept_finance_row team=13 difficulty=0 budget=20000000 quarter=5000000 controlled=0 x14=0 x15=0 x20=0",
             "quick_start_accept_finance rows=14",
-            "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1",
+            "quick_start_driver_ids FUN_00430b50 rows=13 entries=3",
+            "quick_start_driver_id team=0 entry=0 team_index=0 previous=0 serial=1 stored=0 text='Be00001'",
+            "quick_start_driver_id team=0 entry=2 team_index=0 previous=0 serial=1 stored=0 text='Be00001'",
+            "quick_start_driver_id team=12 entry=2 team_index=12 previous=0 serial=1 stored=0 text='Ts00001'",
+            "main_interface_entry FUN_0040b0a0",
+            "main_interface_control index=1 control=0 type=11 id=0 left=490 top=152 right=550 bottom=196 key=49 config=7",
+            "main_interface_control index=6 control=5 type=1 id=0 left=490 top=335 right=550 bottom=379 key=54 image=11 config=1",
+            "main_interface_control index=10 control=9 type=11 id=-2 left=565 top=396 right=625 bottom=440 key=61 config=4",
+            "main_interface_control index=11 control=10 type=11 id=-3 left=490 top=396 right=550 bottom=440 key=45 config=5",
+            "main_interface_control index=12 control=11 type=1 id=0 left=10 top=340 right=70 bottom=384 key=32 image=-1",
+            "main_interface_ready mode=11 active=9999 controls=13",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    lines = wait_for_trace(TRACE, "main_interface_action active=1 target=FUN_0040b310 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_ready mode=11 active=9999 controls=13",
+            "input kind=lbutton_down x=500 y=160",
+            "control_hit index=1",
+            "main_interface_action active=1 target=FUN_0040b310 controlled=1",
         ],
     )
 
@@ -770,12 +795,12 @@ def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_proc
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
-    lines = wait_for_trace(TRACE, "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=13", process)
     assert_ordered(
         lines,
         [
             "quick_team_selection_mutation controlled_previous=0 selected=0 difficulty=3 record_offset=3674",
-            "quick_start_accept_finance_row team=0 difficulty=3 budget=22400000 quarter=5600000 controlled=1 x14=4 x15=10 x20=5",
+            "quick_start_accept_finance_row team=0 difficulty=3 budget=7000000 quarter=1750000 controlled=1 x14=4 x15=10 x20=5",
             "quick_start_accept_finance_row team=1 difficulty=0 budget=20000000 quarter=5000000 controlled=0 x14=0 x15=0 x20=0",
             "quick_start_accept_finance rows=14",
         ],

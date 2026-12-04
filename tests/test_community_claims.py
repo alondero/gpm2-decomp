@@ -594,6 +594,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0044E3C0, bytes.fromhex("f6 45 28 04"))
         self.assert_bytes_at_va(0x0044E3D2, bytes.fromhex("c7 80 70 2f 69 00 04 00 00 00"))
 
+    def test_main_interface_control_kind_table_evidence(self):
+        offset = data_file_offset(0x00716FC0)
+        self.assertEqual(self.data[offset:offset + 11], bytes([7, 6, 6, 3, 4, 1, 1, 3, 1, 4, 5]))
+        self.assert_bytes_at_va(0x0040B134, bytes.fromhex("8a 80 c0 6f 71 00"))
+        self.assert_bytes_at_va(0x0040B156, bytes.fromhex("0f bf 04 45 2c 47 6b 00"))
+        self.assert_bytes_at_va(0x0040B162, bytes.fromhex("0f bf 04 45 10 47 6b 00"))
+
     def test_animation_skip_input_dispatch_evidence(self):
         self.assert_bytes_at_va(0x0040171C, bytes.fromhex("83 3d cc b1 71 00 00"))
         self.assert_bytes_at_va(0x00401729, bytes.fromhex("83 3d ec 03 5b 00 00"))
