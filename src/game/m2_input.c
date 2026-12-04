@@ -108,6 +108,7 @@ typedef struct {
     int32_t logo_selected;
     int32_t personnel_team_count;
     uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
+    uint16_t table5c80e0[14];
     char team_names[14][20];
     int32_t panel_x;
     int32_t panel_y;
@@ -2348,6 +2349,57 @@ static int32_t gpm2_career_record_byte(int32_t slot, int32_t offset) {
     return gpm2_input.team_records[slot][offset];
 }
 
+static void gpm2_career_record_write_dword(int32_t slot, int32_t offset, uint32_t value) {
+    int32_t byte;
+    for (byte = 0; byte < 4; byte++) {
+        gpm2_input.team_records[slot][offset + byte] = (uint8_t)(value >> (byte * 8));
+    }
+}
+
+/* FUN_0043c3a0 team finance loop. A zero difficulty byte uses the fixed
+ * 20,000,000 budget. Otherwise record byte +0x773 selects the oracle's paired
+ * 10/7/4/2/1 coefficients, each scaled by 3,200,000, reduced by ten percent
+ * per difficulty level and truncated back to whole units by the original
+ * division ordering. */
+static void gpm2_boot_quick_start_accept_finance(void) {
+    static const uint32_t coefficients[10] = {
+        10, 10, 7, 7, 4, 4, 2, 2, 1, 1
+    };
+    int32_t team;
+    for (team = 0; team < 14; team++) {
+        int32_t difficulty = gpm2_input.team_records[team][GPM2_TEAM_RECORD_DIFFICULTY];
+        uint32_t budget;
+        uint32_t quarter;
+        int32_t controlled = gpm2_input.team_records[team][GPM2_TEAM_RECORD_CONTROLLED] == 1;
+        gpm2_input.table5c80e0[team] = 0;
+        if (difficulty == 0) {
+            budget = 20000000;
+        } else {
+            uint32_t coefficient_index = gpm2_input.team_records[team][0x773];
+            uint32_t coefficient = coefficient_index < 10 ? coefficients[coefficient_index] : 0;
+            budget = coefficient * 3200000u;
+            budget = budget * (uint32_t)(100 - difficulty * 10) / 100u;
+        }
+        quarter = budget >> 2;
+        gpm2_career_record_write_dword(team, 0x9bc, budget);
+        gpm2_career_record_write_dword(team, 0x9dc, quarter);
+        gpm2_career_record_write_dword(team, 0x9d4, budget);
+        gpm2_career_record_write_dword(team, 0x9d8, budget);
+        gpm2_input.team_records[team][0x9e0] = 10;
+        if (controlled) {
+            gpm2_input.team_records[team][0x20] = 5;
+            gpm2_input.team_records[team][0x15] = 10;
+            gpm2_input.team_records[team][0x14] = 4;
+        }
+        gpm2_input_tracef("quick_start_accept_finance_row team=%d difficulty=%d budget=%u quarter=%u controlled=%d x14=%d x15=%d x20=%d",
+                          team, difficulty, budget, quarter, controlled,
+                          gpm2_input.team_records[team][0x14],
+                          gpm2_input.team_records[team][0x15],
+                          gpm2_input.team_records[team][0x20]);
+    }
+    gpm2_input_tracef("quick_start_accept_finance rows=14");
+}
+
 /* FUN_004467f0 row branch. Rows are type 4 and therefore act on mouse down;
  * only a changed row redraws the old and new team rows. Acceptance mutates
  * the controlled marker and difficulty bytes, then reorders whole records. */
@@ -2678,7 +2730,7 @@ static void gpm2_boot_quick_start_accept_destination(void) {
     } else {
         gpm2_input_tracef("quick_start_accept_difficulty_copy skipped=1 scenario=0");
     }
-    gpm2_input_tracef("quick_start_accept_finance rows=14 controlled=1");
+    gpm2_boot_quick_start_accept_finance();
     gpm2_input_tracef("quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1");
 }
 

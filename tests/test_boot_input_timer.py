@@ -741,8 +741,43 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "career_record_scan start=1 result=0",
             "quick_start_accept_sponsor_reset FUN_00430f10 controlled=1",
             "quick_start_accept_difficulty_copy skipped=1 scenario=0",
-            "quick_start_accept_finance rows=14 controlled=1",
+            "quick_start_accept_finance_row team=0 difficulty=0 budget=20000000 quarter=5000000 controlled=1 x14=4 x15=10 x20=5",
+            "quick_start_accept_finance_row team=13 difficulty=0 budget=20000000 quarter=5000000 controlled=0 x14=0 x15=0 x20=0",
+            "quick_start_accept_finance rows=14",
             "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1",
+        ],
+    )
+
+
+def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 215)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 215)
+    wait_for_trace(TRACE, "difficulty_selection previous=0 selected=3", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 215)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord("S"))
+    post_key(hwnd, WM_KEYUP, ord("S"))
+    wait_for_trace(TRACE, "quick_team_selection_ready mode=10 active=9999 selected=0", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
+    lines = wait_for_trace(TRACE, "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_team_selection_mutation controlled_previous=0 selected=0 difficulty=3 record_offset=3674",
+            "quick_start_accept_finance_row team=0 difficulty=3 budget=22400000 quarter=5600000 controlled=1 x14=4 x15=10 x20=5",
+            "quick_start_accept_finance_row team=1 difficulty=0 budget=20000000 quarter=5000000 controlled=0 x14=0 x15=0 x20=0",
+            "quick_start_accept_finance rows=14",
         ],
     )
 
