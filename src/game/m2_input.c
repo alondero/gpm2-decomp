@@ -499,6 +499,37 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
     return index;
 }
 
+/* FUN_0046f600 row-control creation. The oracle first creates a type-4
+ * pixel rectangle through FUN_0044e800, copies the row text into the newest
+ * control's parallel text slot, then mutates the record into a type-3 row and
+ * stores its row-specific metadata. FUN_0046f3a0 row data remains controlled
+ * in the boot shell. */
+static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
+                                                   int32_t right, int32_t bottom,
+                                                   int32_t state_arg,
+                                                   int32_t text_x,
+                                                   const char *text,
+                                                   int32_t draw_mode) {
+    int32_t index;
+    gpm2_input_control_t *control;
+    index = gpm2_input_control_create_button(0, left, top,
+                                             right - left, bottom - top, 0);
+    if (index == GPM2_CONTROL_SENTINEL) {
+        return index;
+    }
+    control = &gpm2_input.controls[index];
+    if (text != 0) {
+        strncpy(control->text, text, sizeof(control->text) - 1);
+        control->text[sizeof(control->text) - 1] = 0;
+    }
+    control->type = 3;
+    control->text_x = text_x;
+    control->draw_mode = draw_mode;
+    control->right2 = right;
+    control->draw_state = state_arg == 0 ? top + 2 : state_arg;
+    return index;
+}
+
 static int32_t gpm2_input_control_create_menu(int32_t id, const char *text,
                                               int32_t x, int32_t y,
                                               int32_t width_units,
@@ -1791,6 +1822,19 @@ static void gpm2_boot_quick_start_trace_control(int32_t index) {
     }
 }
 
+static void gpm2_boot_quick_start_trace_driver_row(int32_t index) {
+    gpm2_input_control_t *control;
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    control = &gpm2_input.controls[index];
+    gpm2_input_tracef("quick_start_driver_row index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d draw_mode=%d draw_state=%d text_x=%d right2=%d",
+                      index, control->type, control->id,
+                      control->left, control->top, control->right, control->bottom,
+                      control->key, control->draw_mode, control->draw_state,
+                      control->text_x, control->right2);
+}
+
 /* FUN_00446130 creation slice. The first creation argument is the caller
  * identifier 3, not the control type; these four oracle controls all have
  * type 1 because their final flag argument is zero. */
@@ -1805,7 +1849,12 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_core(3, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
     gpm2_boot_quick_start_trace_control(index);
-    gpm2_input_tracef("quick_start_driver_rows helper=FUN_0046f600 controlled=1");
+    index = gpm2_input_control_create_type3_row(0x1c, 0x68, 0x9c, 0x7b, 0, 9, "", 8);
+    gpm2_boot_quick_start_trace_driver_row(index);
+    gpm2_input_tracef("quick_start_driver_row_data helper=FUN_0046f3a0 controlled=1");
+    index = gpm2_input_control_create_type3_row(0xa6, 0x68, 299, 0x7b, 0x11, 0x11, "", 8);
+    gpm2_boot_quick_start_trace_driver_row(index);
+    gpm2_input_tracef("quick_start_driver_row_data helper=FUN_0046f3a0 controlled=1");
     index = gpm2_input_control_create_core(3, "Change Logo", 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_core(3, "Select Team", 0x1c, 0x8c, 4, 0x73, 1, 0, 0);

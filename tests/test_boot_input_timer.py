@@ -536,8 +536,10 @@ def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
             "control_init count=1 active=9999 mode=11",
             "quick_start_control index=1 type=1 id=3 left=570 top=409 right=630 bottom=453 key=16397 image=1 draw_mode=4 draw_state=5 text_x=602",
             "quick_start_control index=2 type=1 id=3 left=500 top=409 right=560 bottom=453 key=16411 image=1 draw_mode=8 draw_state=9 text_x=532",
-            "quick_start_control index=3 type=1 id=3 text=Change Logo left=166 top=140 right=262 bottom=166 key=108 image=0 draw_mode=12 draw_state=9 text_x=181 accelerator_width=5 accelerator_offset=41",
-            "quick_start_control index=4 type=1 id=3 text=Select Team left=28 top=140 right=156 bottom=166 key=115 image=0 draw_mode=12 draw_state=9 text_x=61 accelerator_width=6 accelerator_offset=0",
+            "quick_start_driver_row index=3 type=3 id=0 left=28 top=104 right=156 bottom=123 key=0 draw_mode=8 draw_state=106 text_x=9 right2=156",
+            "quick_start_driver_row index=4 type=3 id=0 left=166 top=104 right=299 bottom=123 key=0 draw_mode=8 draw_state=17 text_x=17 right2=299",
+            "quick_start_control index=5 type=1 id=3 text=Change Logo left=166 top=140 right=262 bottom=166 key=108 image=0 draw_mode=12 draw_state=9 text_x=181 accelerator_width=5 accelerator_offset=41",
+            "quick_start_control index=6 type=1 id=3 text=Select Team left=28 top=140 right=156 bottom=166 key=115 image=0 draw_mode=12 draw_state=9 text_x=61 accelerator_width=6 accelerator_offset=0",
             "quick_start_ready mode=11 active=9999",
         ],
     )
