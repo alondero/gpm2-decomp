@@ -115,6 +115,14 @@ typedef struct {
     int32_t control_effective_bottom;
     int32_t control_x_base;
     int32_t control_y_base;
+    int32_t row_left;
+    int32_t row_top;
+    int32_t row_right;
+    int32_t row_bottom;
+    int32_t row_text_left;
+    int32_t row_state;
+    int32_t row_text_x;
+    uint8_t row_editing;
 } gpm2_input_context_t;
 
 static gpm2_input_context_t gpm2_input;
@@ -528,8 +536,29 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
 /* FUN_0046f600 row-control creation. The oracle first creates a type-4
  * pixel rectangle through FUN_0044e800, copies the row text into the newest
  * control's parallel text slot, then mutates the record into a type-3 row and
- * stores its row-specific metadata. FUN_0046f3a0 row data remains controlled
- * in the boot shell. */
+ * stores its row-specific metadata, then establishes the FUN_0046f3a0 row
+ * context. FUN_00470430 row text rendering remains controlled. */
+/* FUN_0046f3a0. This establishes the shared type-3 row context before the
+ * rendering helper; FUN_00470430 text rendering remains a controlled boundary. */
+static void gpm2_input_type3_row_context(int32_t index, int32_t text_x,
+                                         const char *text, int32_t mode) {
+    gpm2_input_control_t *control;
+    (void)text;
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    control = &gpm2_input.controls[index];
+    gpm2_input.row_left = control->left;
+    gpm2_input.row_top = control->top;
+    gpm2_input.row_right = control->right;
+    gpm2_input.row_bottom = control->bottom;
+    gpm2_input.row_text_left = control->left + 5;
+    gpm2_input.row_state = control->draw_state;
+    gpm2_input.row_text_x = text_x;
+    gpm2_input.row_editing = 0;
+    (void)mode;
+}
+
 static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
                                                    int32_t right, int32_t bottom,
                                                    int32_t state_arg,
@@ -553,6 +582,7 @@ static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
     control->draw_mode = draw_mode;
     control->right2 = right;
     control->draw_state = state_arg == 0 ? top + 2 : state_arg;
+    gpm2_input_type3_row_context(index, text_x, control->text, draw_mode);
     return index;
 }
 
@@ -1877,10 +1907,20 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_type3_row(0x1c, 0x68, 0x9c, 0x7b, 0, 9, "", 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_data helper=FUN_0046f3a0 controlled=1");
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d mode=8",
+                      index, gpm2_input.row_left, gpm2_input.row_top,
+                      gpm2_input.row_right, gpm2_input.row_bottom,
+                      gpm2_input.row_text_left, gpm2_input.row_state,
+                      gpm2_input.row_text_x);
+    gpm2_input_tracef("quick_start_driver_row_render helper=FUN_00470430 controlled=1");
     index = gpm2_input_control_create_type3_row(0xa6, 0x68, 299, 0x7b, 0x11, 0x11, "", 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_data helper=FUN_0046f3a0 controlled=1");
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d mode=8",
+                      index, gpm2_input.row_left, gpm2_input.row_top,
+                      gpm2_input.row_right, gpm2_input.row_bottom,
+                      gpm2_input.row_text_left, gpm2_input.row_state,
+                      gpm2_input.row_text_x);
+    gpm2_input_tracef("quick_start_driver_row_render helper=FUN_00470430 controlled=1");
     index = gpm2_input_control_create_core(3, "Change Logo", 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_core(3, "Select Team", 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
