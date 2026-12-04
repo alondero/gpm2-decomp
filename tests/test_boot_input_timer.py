@@ -1200,6 +1200,32 @@ def test_car_internals_part_row_dispatch(boottrace_process):
     )
 
 
+def test_intro_fli_frame_decoder(boottrace_process):
+    process, hwnd = boottrace_process
+    click_and_wait(hwnd, TRACE, process, "stage intro_fli")
+    lines = wait_for_trace(TRACE, "fli_frame index=0 chunks=2 nonzero=0 sum=0 possum=0", process)
+    assert_ordered(
+        lines,
+        [
+            "fli_frame index=0 offset=128 size=2200 magic=f1fa chunks=2",
+            "fli_chunk frame=0 type=11 size=778",
+            "fli_palette type=11 shift=2 packets=1",
+            "fli_chunk frame=0 type=15 size=1406",
+            "fli_frame index=0 chunks=2 nonzero=0 sum=0 possum=0",
+        ],
+    )
+    lines = wait_for_trace(TRACE, "fli_frame index=6 chunks=1 nonzero=388 sum=16149 possum=54958679", process)
+    assert_ordered(
+        lines,
+        [
+            "fli_frame index=1 offset=2328 size=16 magic=f1fa chunks=0",
+            "fli_frame index=6 chunks=1 nonzero=388 sum=16149 possum=54958679",
+        ],
+    )
+    lines = wait_for_trace(TRACE, "fli_frame index=10 chunks=1 nonzero=3598 sum=152609 possum=3876972696", process)
+    assert any("fli_chunk frame=10 type=12 size=5110" in line for line in lines)
+
+
 def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)

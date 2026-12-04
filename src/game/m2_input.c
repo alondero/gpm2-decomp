@@ -87,6 +87,10 @@ typedef struct {
 
     int32_t fli_active;
     int32_t fli_frames_remaining;
+    uint8_t *fli_data;
+    long fli_data_size;
+    uint32_t fli_offset;
+    int32_t fli_frame_index;
     gpm2_input_named_callback_t fli_completion;
 
     int32_t boot_stage;
@@ -252,6 +256,7 @@ static void gpm2_input_timer3_kill(void) {
 }
 
 static void gpm2_input_fli_close(int32_t invoke_completion);
+static void gpm2_boot_fli_decode_frame(void);
 
 /* FUN_00407920: close timer-1 slot zero, terminate active FLI playback with
  * its completion callback, then restart slot one when configured. */
@@ -1647,6 +1652,7 @@ void gpm2_m2_input_timer(gpm2_m2_state_t *state, uint32_t timer_id) {
          * count and completion timing are not: the first frame is consumed at
          * open time and each timer-31 tick consumes one subsequent frame. */
         if (gpm2_input.fli_active && gpm2_input.fli_frames_remaining > 0) {
+            gpm2_boot_fli_decode_frame();
             gpm2_input.fli_frames_remaining--;
             if (gpm2_input.fli_frames_remaining == 0) {
                 gpm2_input_fli_close(1);
@@ -1868,6 +1874,189 @@ static void gpm2_boot_stage_edcom(void) {
     gpm2_input_timer3_set(gpm2_boot_stage_intro, "FUN_004eeb90", 5000, 0);
 }
 
+/* FLI frame image buffer, 320x200 bytes at stride 320 exactly as the oracle
+ * off-screen image. */
+static uint8_t gpm2_fli_image[64000];
+static uint8_t gpm2_fli_palette[256 * 4];
+
+static uint16_t gpm2_fli_word(const uint8_t *at) {
+    return (uint16_t)((uint32_t)at[0] | ((uint32_t)at[1] << 8));
+}
+
+static uint32_t gpm2_fli_dword(const uint8_t *at) {
+    return (uint32_t)at[0] | ((uint32_t)at[1] << 8) | ((uint32_t)at[2] << 16) | ((uint32_t)at[3] << 24);
+}
+
+/* FUN_004ed5e0 palette chunk. Packet count zero means 256 entries; incoming
+ * red/green/blue triplets are rearranged into Windows order blue, green, red,
+ * zero. Type 4 preserves 8-bit channels (shift 0); type 11 expands 6-bit VGA
+ * channels (shift 2). */
+static void gpm2_boot_fli_palette(const uint8_t *at, int32_t type) {
+    uint32_t shift = type == 11 ? 2 : 0;
+    uint32_t packets = gpm2_fli_word(at);
+    uint32_t pos = 2;
+    uint32_t index = 0;
+    uint32_t packet;
+    for (packet = 0; packet < packets; ++packet) {
+        uint32_t count;
+        index += at[pos];
+        count = at[pos + 1];
+        pos += 2;
+        if (count == 0) {
+            count = 256;
+        }
+        for (; count > 0; --count) {
+            uint32_t r = (uint32_t)at[pos] << shift;
+            uint32_t g = (uint32_t)at[pos + 1] << shift;
+            uint32_t b = (uint32_t)at[pos + 2] << shift;
+            pos += 3;
+            if (index < 256) {
+                gpm2_fli_palette[index * 4 + 0] = (uint8_t)b;
+                gpm2_fli_palette[index * 4 + 1] = (uint8_t)g;
+                gpm2_fli_palette[index * 4 + 2] = (uint8_t)r;
+                gpm2_fli_palette[index * 4 + 3] = 0;
+            }
+            ++index;
+        }
+    }
+    gpm2_input_tracef("fli_palette type=%d shift=%u packets=%u", type, shift, packets);
+}
+
+/* FUN_004ed780 byte-run-length decode. The row packet-count byte is read but
+ * unused; positive packet sizes repeat the following byte, negative sizes
+ * copy literal bytes, clipped by the 320-pixel row width. */
+static void gpm2_boot_fli_brun(const uint8_t *at, const uint8_t *end) {
+    int32_t row;
+    for (row = 0; row < 200; ++row) {
+        int32_t x = 0;
+        ++at;
+        while (x < 320 && at < end) {
+            int8_t n = (int8_t)*at++;
+            if (n >= 0) {
+                uint8_t value = *at++;
+                while (n-- > 0) {
+                    if (x < 320) {
+                        gpm2_fli_image[row * 320 + x] = value;
+                    }
+                    ++x;
+                }
+            } else {
+                while (n++ < 0) {
+                    if (x < 320) {
+                        gpm2_fli_image[row * 320 + x] = *at;
+                    }
+                    ++at;
+                    ++x;
+                }
+            }
+        }
+    }
+}
+
+/* FUN_004ed860 line-compressed delta decode. The first word skips initial
+ * lines, the second counts encoded lines; each row starts with a packet
+ * count, packets are x skip then signed size with positive copying literal
+ * bytes and negative repeating the following byte. */
+static void gpm2_boot_fli_ldelta(const uint8_t *at) {
+    uint32_t skip = gpm2_fli_word(at);
+    uint32_t lines = gpm2_fli_word(at + 2);
+    uint32_t row = skip;
+    uint32_t line;
+    at += 4;
+    for (line = 0; line < lines; ++line) {
+        uint32_t packets = *at++;
+        uint32_t x = 0;
+        uint32_t packet;
+        for (packet = 0; packet < packets; ++packet) {
+            int8_t n;
+            x += *at++;
+            n = (int8_t)*at++;
+            if (n >= 0) {
+                while (n-- > 0) {
+                    if (row < 200 && x < 320) {
+                        gpm2_fli_image[row * 320 + x] = *at;
+                    }
+                    ++at;
+                    ++x;
+                }
+            } else {
+                uint8_t value = *at++;
+                while (n++ < 0) {
+                    if (row < 200 && x < 320) {
+                        gpm2_fli_image[row * 320 + x] = value;
+                    }
+                    ++x;
+                }
+            }
+        }
+        ++row;
+    }
+}
+
+/* FUN_004edd70 frame decode dispatch. The frame header magic must be 0xf1fa;
+ * each chunk dispatches on its type with types 5, 6, 8, 9, 10 and 14 ignored.
+ * Neither this decoder nor the chunk decoders validate compressed input
+ * length, preserving the oracle overrun exposure. */
+static void gpm2_boot_fli_decode_frame(void) {
+    const uint8_t *frame;
+    const uint8_t *chunk;
+    uint32_t frame_size;
+    uint32_t chunks;
+    uint32_t index;
+    uint32_t nonzero = 0;
+    uint32_t sum = 0;
+    uint32_t possum = 0;
+    uint32_t i;
+    if (gpm2_input.fli_data == 0 || (long)(gpm2_input.fli_offset + 16) > gpm2_input.fli_data_size) {
+        return;
+    }
+    frame = gpm2_input.fli_data + gpm2_input.fli_offset;
+    frame_size = gpm2_fli_dword(frame);
+    chunks = gpm2_fli_word(frame + 6);
+    gpm2_input_tracef("fli_frame index=%d offset=%u size=%u magic=%04x chunks=%u",
+                      gpm2_input.fli_frame_index, gpm2_input.fli_offset, frame_size,
+                      gpm2_fli_word(frame + 4), chunks);
+    chunk = frame + 16;
+    for (index = 0; index < chunks; ++index) {
+        uint32_t chunk_size = gpm2_fli_dword(chunk);
+        uint32_t chunk_type = gpm2_fli_word(chunk + 4);
+        gpm2_input_tracef("fli_chunk frame=%d type=%u size=%u",
+                          gpm2_input.fli_frame_index, chunk_type, chunk_size);
+        if (chunk_type == 4 || chunk_type == 11) {
+            gpm2_boot_fli_palette(chunk + 6, (int32_t)chunk_type);
+        } else if (chunk_type == 15) {
+            gpm2_boot_fli_brun(chunk + 6, chunk + chunk_size);
+        } else if (chunk_type == 12) {
+            gpm2_boot_fli_ldelta(chunk + 6);
+        } else if (chunk_type == 13) {
+            memset(gpm2_fli_image, 10, sizeof(gpm2_fli_image));
+        } else if (chunk_type == 16) {
+            memcpy(gpm2_fli_image, chunk + 6, sizeof(gpm2_fli_image));
+        }
+        chunk += chunk_size;
+    }
+    for (i = 0; i < sizeof(gpm2_fli_image); ++i) {
+        if (gpm2_fli_image[i] != 0) {
+            ++nonzero;
+        }
+        sum += gpm2_fli_image[i];
+        possum += (uint32_t)gpm2_fli_image[i] * (i & 0xffff);
+    }
+    gpm2_input_tracef("fli_frame index=%d chunks=%u nonzero=%u sum=%u possum=%u",
+                      gpm2_input.fli_frame_index, chunks, nonzero, sum, possum);
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+        if (screen != 0) {
+            int32_t row;
+            for (row = 0; row < 200; ++row) {
+                memcpy(screen + (126 + row) * 640 + 155, gpm2_fli_image + row * 320, 320);
+            }
+        }
+    }
+    gpm2_input.fli_offset += frame_size;
+    gpm2_input.fli_frame_index++;
+}
+
 static int32_t gpm2_boot_open_fli(const char *filename, int32_t *out_frames) {
     FILE *handle;
     char fallback[300];
@@ -1885,6 +2074,21 @@ static int32_t gpm2_boot_open_fli(const char *filename, int32_t *out_frames) {
     }
     memset(header, 0, sizeof(header));
     bytes_read = fread(header, 1, sizeof(header), handle);
+    if (bytes_read == sizeof(header) && gpm2_input.fli_data == 0) {
+        long total;
+        fseek(handle, 0, SEEK_END);
+        total = ftell(handle);
+        fseek(handle, 0, SEEK_SET);
+        gpm2_input.fli_data = (uint8_t *)malloc((size_t)total);
+        if (gpm2_input.fli_data != 0) {
+            if (fread(gpm2_input.fli_data, 1, (size_t)total, handle) == (size_t)total) {
+                gpm2_input.fli_data_size = total;
+            } else {
+                free(gpm2_input.fli_data);
+                gpm2_input.fli_data = 0;
+            }
+        }
+    }
     fclose(handle);
     if (bytes_read != sizeof(header)) {
         return 0;
@@ -1914,6 +2118,10 @@ static void gpm2_boot_stage_intro(void) {
         return;
     }
     gpm2_input.fli_active = 1;
+    gpm2_input.fli_offset = 0x80;
+    gpm2_input.fli_frame_index = 0;
+    memset(gpm2_fli_image, 0, sizeof(gpm2_fli_image));
+    gpm2_boot_fli_decode_frame();
     gpm2_input.fli_frames_remaining = frames > 1 ? frames - 1 : 1;
     gpm2_input.fli_completion.callback = gpm2_boot_completion_attract;
     gpm2_input.fli_completion.name = "FUN_004eebf0";

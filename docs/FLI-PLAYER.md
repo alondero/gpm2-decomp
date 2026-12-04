@@ -55,7 +55,7 @@ Each frame begins with a 16-byte frame header. The player requires frame magic `
 | 15 | `FUN_004ed780` | byte-run-length compressed frame |
 | 16 | `FUN_004edb80` | uncompressed copy frame |
 
-Chunk types 5, 6, 8, 9, 10 and 14 are explicitly ignored. Palette chunks set distinct palette-state values before sharing `FUN_004ed5e0`; exact palette application details remain the next decoder target.
+Chunk types 5, 6, 8, 9, 10 and 14 are explicitly ignored. The shell now implements the type 4/11 palette rearrangement and the type 12/13/15/16 image decoders byte-pinned against the oracle; the SS2 type-7 decoder and the WinG logical-palette recreation remain controlled boundaries.
 
 ## Chunk decoder details
 

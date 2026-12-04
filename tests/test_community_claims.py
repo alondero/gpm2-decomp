@@ -12576,6 +12576,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assertEqual(entries[0x007207A8], ("USER32.dll", "SetCapture"))
         self.assertEqual(entries[0x007207AC], ("USER32.dll", "ReleaseCapture"))
 
+    def test_fli_palette_chunk_decoder_oracle_bytes(self):
+        self.assert_bytes_at_va(0x004ED5E0, bytes.fromhex("55 8b ec 83 ec 1c 53 56 57 c7 45 f8 00 00 00 00 8b 45 08 89 45 f0 8b 45 f0 89 45 e4 c7 45 f4 00 00 00 00 8b 45 e4 66 8b 00 66 89 45 ec 83 45 f0 02 66 ff 4d ec 0f bf 45 ec 85 c0 0f 8c c1 00 00 00 8b 45 f0 8a 00 25 ff 00 00 00 01 45 f8 ff 45 f0 8b 45 f0 8a 00 25 ff 00 00 00 89 45 fc ff 45 f0 83 7d fc 00 0f 85 07 00 00 00 c7 45 fc 00 01 00 00 c7 45 e8 00 00 00 00 e9 03 00 00 00 ff 45 e8 8b 45 fc 39 45 e8 0f 8d 70 00 00 00 8b 45 f0 8a 00 25 ff 00 00 00 8a 0d a8 04 5b 00 d3 e0 8b 4d f8 88 04 8d d2 04 5b 00 ff 45 f0 8b 45 f0 8a 00 25 ff 00 00 00 8a 0d a8 04 5b 00 d3 e0 8b 4d f8 88 04 8d d1 04 5b 00 ff 45 f0 8b 45 f0 8a 00 25 ff 00 00 00 8a 0d a8 04 5b 00 d3 e0 8b 4d f8 88 04 8d d0 04 5b 00 ff 45 f0 8b 45 f8 c6 04 85 d3 04 5b 00 00 ff 45 f8 e9 81 ff ff ff e9 2f ff ff ff 83 3d f4 3c 71 00 00 0f 84 0c 00 00 00 a1 f4 3c 71 00 50 ff 15 84 05 72 00 68 00 01 00 00 68 d0 04 5b 00 e8 d6 03 f6 ff 83 c4 08 a3 f4 3c 71 00 6a 00 a1 f4 3c 71 00 50 a1 e0 03 5b 00 50 e8 1b b0 f1 ff 83 c4 0c 6a 00 a1 f4 3c 71 00 50 a1 d0 ac 6d 00 50 e8 05 b0 f1 ff 83 c4 0c 68 d0 04 5b 00 68 00 01 00 00 6a 00 a1 e0 03 5b 00 50 e8 f7 c3 04 00 68 d0 04 5b 00 68 00 01 00 00 6a 00 a1 80 73 6f 00 50 e8 e0 c3 04 00 5f 5e 5b c9 c3"))
+
+    def test_fli_byte_rle_decoder_oracle_bytes(self):
+        self.assert_bytes_at_va(0x004ED780, bytes.fromhex("55 8b ec 83 ec 1c 53 56 57 a1 84 0a 5b 00 89 45 ec 8b 45 08 89 45 f8 a1 d4 08 5b 00 89 45 f0 a1 d0 08 5b 00 03 05 b0 04 5b 00 89 45 fc ff 4d ec 0f 88 9a 00 00 00 a1 b0 04 5b 00 89 45 f4 ff 45 f8 c6 45 e8 00 0f be 45 e8 01 45 f4 8b 45 fc 39 45 f4 0f 8d 70 00 00 00 8b 45 f8 8a 00 88 45 e8 ff 45 f8 0f be 45 e8 85 c0 0f 8c 2a 00 00 00 8b 45 f8 89 45 e4 ff 45 f8 66 0f be 45 e8 50 8b 45 e4 8a 00 50 8b 45 f0 50 8b 45 f4 50 e8 df 0d 00 00 83 c4 10 e9 2a 00 00 00 0f be 45 e8 f7 d8 88 45 e8 66 0f be 45 e8 50 8b 45 f8 50 8b 45 f0 50 8b 45 f4 50 e8 57 0d 00 00 83 c4 10 0f be 45 e8 01 45 f8 e9 7d ff ff ff ff 45 f0 e9 5d ff ff ff e9 00 00 00 00 5f 5e 5b c9 c3"))
+
+    def test_fli_line_delta_decoder_oracle_bytes(self):
+        self.assert_bytes_at_va(0x004ED860, bytes.fromhex("55 8b ec 83 ec 20 53 56 57 8b 45 08 89 45 ec 8b 45 ec 83 c0 04 89 45 f4 c7 45 f0 00 00 00 00 c7 45 e8 00 00 00 00 8b 45 ec 0f bf 00 03 05 d4 08 5b 00 89 45 e8 83 45 ec 02 8b 45 ec 66 8b 00 66 89 45 f8 66 ff 4d f8 0f bf 45 f8 85 c0 0f 8c dc 00 00 00 81 7d f0 80 02 00 00 0f 8d cf 00 00 00 a1 b0 04 5b 00 89 45 f0 8b 45 f4 8a 00 88 45 fc ff 45 f4 33 c0 8a 45 fc 85 c0 0f 8e a7 00 00 00 81 7d f0 80 02 00 00 0f 8d 9a 00 00 00 8b 45 f4 8a 00 25 ff 00 00 00 01 45 f0 ff 45 f4 8b 45 f4 8a 00 88 45 e4 ff 45 f4 0f be 45 e4 85 c0 0f 8d 43 00 00 00 0f be 45 e4 f7 d8 88 45 e4 8b 45 f4 89 45 e0 ff 45 f4 66 0f be 45 e4 50 8b 45 e0 8a 00 50 8b 45 e8 50 8b 45 f0 50 e8 b1 0c 00 00 83 c4 10 0f be 45 e4 01 45 f0 33 c0 8a 45 fc 48 88 45 fc e9 2b 00 00 00 66 0f be 45 e4 50 8b 45 f4 50 8b 45 e8 50 8b 45 f0 50 e8 22 0c 00 00 83 c4 10 0f be 45 e4 01 45 f4 0f be 45 e4 01 45 f0 fe 4d fc e9 4c ff ff ff ff 45 e8 e9 14 ff ff ff 5f 5e 5b c9 c3"))
+
+    def test_fli_frame_dispatch_prologue_oracle_bytes(self):
+        self.assert_bytes_at_va(0x004EDD70, bytes.fromhex("55 8b ec 83 ec 0c 53 56 57 c7 45 f8 00 00 00 00 e9 03 00 00 00 ff 45 f8"))
+
 
 if __name__ == "__main__":
     unittest.main()
