@@ -160,6 +160,7 @@ typedef struct {
     char row_edit_text[50];
     int32_t dropdown_control697444;
     uint32_t dword69c994;
+    uint32_t teamswitch_original68040c;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
     int32_t dropdown_flag69c948;
@@ -186,6 +187,7 @@ static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
 static void gpm2_boot_car_internals_action(void);
 static void gpm2_boot_car_internals_teamswitch(void);
+static void gpm2_boot_car_internals_teamswitch_action(void);
 static void gpm2_boot_main_interface_entry(void);
 
 static void gpm2_input_tracef(const char *format, ...) {
@@ -3013,8 +3015,27 @@ static void gpm2_boot_car_internals_teamswitch(void) {
     int32_t team;
     gpm2_input_tracef("car_internals_teamswitch FUN_0045ebd0");
     gpm2_input_tracef("car_internals_teamswitch_loadstring resource=6850 controlled=1");
+    gpm2_input.teamswitch_original68040c = gpm2_input.dword69c994;
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_action_callback = gpm2_boot_car_internals_teamswitch_action;
+    gpm2_input.panel_action_name = "FUN_0045efe0";
+    gpm2_input.panel_flags71508c = 0x24;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 10;
+    }
     gpm2_input_tracef("car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0");
     for (team = 0; team < 14; ++team) {
+        /* Row geometry uses the oracle row pitch of 18 starting at y 50; the
+         * panel-relative x and width come from the runtime panel owner and
+         * stay controlled. The row control identifier carries the team
+         * index, mirroring the oracle record field at +0x4c. */
+        (void)gpm2_panel_control_create(10, 100, 50 + row * 18, 200, 18,
+                                        row_keys[row], team);
+        gpm2_input.panel_flags71508c |= 0x10;
         gpm2_input_tracef("car_internals_teamswitch_row team=%d row=%d key=%d y=%d controlled=1",
                           team, row, row_keys[row], 50 + row * 18);
         if (team == viewed) {
@@ -3024,7 +3045,61 @@ static void gpm2_boot_car_internals_teamswitch(void) {
         }
         ++row;
     }
+    (void)gpm2_panel_control_create(10, 0, 0, 0x280, 0x1cc, 0, -1);
     gpm2_input_tracef("car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_input_tracef("car_internals_teamswitch_ready mode=10");
+}
+
+/* FUN_0045efe0 team-switch panel action. Selector zero accepts the pressed
+ * row: the row record carries the team index, a team whose table byte is 2
+ * raises the warning dialog, otherwise dword 0x69c994 becomes that team, the
+ * panel closes through FUN_00406e20(0) and, when the team changed, the part
+ * table is refreshed and the edit controls are enabled or disabled depending
+ * on whether the viewed team is the player's own. Pressing outside the rows
+ * restores the original team and closes. */
+static void gpm2_boot_car_internals_teamswitch_action(void) {
+    int32_t state = gpm2_input.panel_input_state;
+    if (state == 5) {
+        int32_t hit = gpm2_panel_hit_test();
+        gpm2_input_tracef("car_internals_teamswitch_action FUN_0045efe0 selector=5 hit=%d", hit);
+        if (hit < 0 || hit >= gpm2_input.panel_count ||
+            gpm2_input.panel_controls[hit].id == -1) {
+            gpm2_input.dword69c994 = gpm2_input.teamswitch_original68040c;
+            gpm2_input_tracef("car_internals_teamswitch_cancel restore69c994=%u",
+                              gpm2_input.dword69c994);
+            gpm2_input_tracef("car_internals_teamswitch_close FUN_00406e20 mode=11");
+            gpm2_panel_close(0);
+        }
+        return;
+    }
+    if (state != 4) {
+        return;
+    }
+    {
+        int32_t hit = gpm2_panel_hit_test();
+        int32_t team;
+        if (hit < 0 || hit >= gpm2_input.panel_count) {
+            return;
+        }
+        team = gpm2_input.panel_controls[hit].id;
+        if (team == -1) {
+            return;
+        }
+        gpm2_input_tracef("car_internals_teamswitch_action FUN_0045efe0 selector=0");
+        gpm2_input_tracef("car_internals_teamswitch_accept row=%d team=%d", hit, team);
+        gpm2_input.dword69c994 = (uint32_t)team;
+        gpm2_input_tracef("car_internals_teamswitch_close FUN_00406e20 mode=11");
+        gpm2_panel_close(0);
+        if ((uint32_t)team != gpm2_input.teamswitch_original68040c) {
+            gpm2_input_tracef("car_internals_teamswitch_refresh FUN_00453b20");
+            if ((int32_t)gpm2_input.word6dc7e0 == team) {
+                gpm2_input_tracef("car_internals_teamswitch_controls FUN_00450270 enable controlled=1");
+            } else {
+                gpm2_input_tracef("car_internals_teamswitch_controls FUN_00450160 disable controlled=1");
+            }
+            gpm2_input_tracef("car_internals_teamswitch_activate FUN_0044ea90 arg=0 controlled=1");
+        }
+    }
 }
 
 /* FUN_00455820 Car Internals action dispatch. The oracle switches on the

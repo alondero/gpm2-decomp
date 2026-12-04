@@ -1126,6 +1126,40 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
     )
 
 
+def test_car_internals_team_switch_selects_team(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    wait_for_trace(TRACE, "car_internals_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
+    assert any("car_internals_teamswitch_ready mode=10" in line for line in lines)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 150, 75)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 150, 75)
+    post_mouse(hwnd, WM_LBUTTONUP, 150, 75)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_close FUN_00406e20 mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_teamswitch_action FUN_0045efe0 selector=0",
+            "car_internals_teamswitch_accept row=1 team=1",
+            "car_internals_teamswitch_close FUN_00406e20 mode=11",
+            "car_internals_teamswitch_refresh FUN_00453b20",
+        ],
+    )
+
+
 def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
