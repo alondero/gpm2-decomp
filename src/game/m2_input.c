@@ -98,6 +98,7 @@ typedef struct {
     int32_t personnel_team_count;
     uint8_t quick_team_index;
     uint8_t quick_principal_index;
+    uint8_t quick_team_controlled[14];
     char team_names[14][20];
     int32_t panel_x;
     int32_t panel_y;
@@ -2266,6 +2267,19 @@ static void gpm2_boot_quick_team_selection_draw(void) {
     }
 }
 
+/* FUN_004449a0 scan. The oracle pre-increments the supplied index and scans
+ * through record 13 for controlled marker byte 1, falling back to zero. */
+static int32_t gpm2_quick_team_scan_controlled(int32_t start) {
+    int32_t index = start;
+    do {
+        index++;
+        if (index < 14 && gpm2_input.quick_team_controlled[index] == 1) {
+            return index;
+        }
+    } while (index < 13);
+    return 0;
+}
+
 /* FUN_004467f0 row branch. Rows are type 4 and therefore act on mouse down;
  * only a changed row redraws the old and new team rows. Acceptance still has
  * career-data side effects that remain controlled in the boot shell. */
@@ -2292,14 +2306,18 @@ static void gpm2_boot_quick_team_selection_action(void) {
         gpm2_boot_quick_start_entry();
     } else if (active == 0) {
         int32_t previous = gpm2_input.quick_team_index;
+        int32_t controlled = gpm2_quick_team_scan_controlled(0);
         gpm2_input_tracef("quick_team_selection_accept previous=%d selected=%d difficulty=%d",
                           previous, gpm2_input.panel_selected,
                           (int32_t)gpm2_input.menu_word_716256);
+        gpm2_input.quick_team_controlled[controlled] = 0;
+        gpm2_input.quick_team_controlled[gpm2_input.panel_selected] = 1;
         gpm2_input.quick_team_index = (uint8_t)gpm2_input.panel_selected;
         gpm2_input.quick_principal_index = (uint8_t)gpm2_input.panel_selected;
-        gpm2_input_tracef("quick_team_selection_data team_index=%d principal_index=%d availability=1",
+        gpm2_input_tracef("quick_team_selection_data team_index=%d principal_index=%d controlled_previous=%d availability=1",
                           gpm2_input.quick_team_index,
-                          gpm2_input.quick_principal_index);
+                          gpm2_input.quick_principal_index,
+                          controlled);
         gpm2_panel_close(4);
         gpm2_boot_quick_start_entry();
     } else {
@@ -2315,7 +2333,7 @@ static void gpm2_boot_quick_team_selection_entry(void) {
     int32_t first_left;
     int32_t second_left;
     int32_t buttons_top;
-    gpm2_input.panel_selected = 0;
+    gpm2_input.panel_selected = gpm2_quick_team_scan_controlled(0);
     gpm2_input_tracef("quick_team_selection_entry FUN_00446550 selected=%d",
                       gpm2_input.panel_selected);
     gpm2_input.panel_width = 0x120 & 0xffe0;

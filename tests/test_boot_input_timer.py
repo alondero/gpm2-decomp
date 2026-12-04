@@ -669,6 +669,19 @@ def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_proc
         ],
     )
 
+    post_key(hwnd, WM_KEYDOWN, ord("S"))
+    wait_for_trace(TRACE, "input kind=keydown key=83", process)
+    post_key(hwnd, WM_KEYUP, ord("S"))
+    reopened = wait_for_trace(TRACE, "quick_team_selection_entry FUN_00446550 selected=1", process)
+    assert_ordered(
+        reopened,
+        [
+            "quick_start_ready mode=11 active=9999",
+            "quick_team_selection_entry FUN_00446550 selected=1",
+            "quick_team_selection_row_text team=1 x=20 y=48 color=220 team='Williams' principal='Frank Williams     '",
+        ],
+    )
+
 
 def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrace_process):
     process, hwnd = boottrace_process
