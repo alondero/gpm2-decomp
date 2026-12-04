@@ -2755,6 +2755,116 @@ static void gpm2_boot_main_interface_fallback(void) {
     gpm2_input.pending_key = 0;
 }
 
+static const uint8_t gpm2_main_interface_control_kinds[11] = {
+    7, 6, 6, 3, 4, 1, 1, 3, 1, 4, 5
+};
+
+static const uint16_t gpm2_main_interface_resource_bases[11] = {
+    9560, 9515, 9521, 9535, 9570, 0, 0, 9528, 0, 9550, 9542
+};
+
+static const char *const gpm2_main_interface_menu_text[11][7] = {
+    {"Car Internals", "Car Externals", "Driver Aids", "Car Set-up", "Driver Set-up", "Facilities", "Manufacturing"},
+    {"Chief Designer", "Chief Engineer", "Chief Mechanic", "Commercial Manager", "Drivers", "Injured Drivers", 0},
+    {"Drivers' Championship", "Constructors' Championship", "Drivers' Yearly Table", "Career History", "Last Race", "Past Winners", 0},
+    {"R&D", "New Car Chassis", "Acquire Technology", 0, 0, 0, 0},
+    {"Sponsors Time", "Sponsor Contracts", "Sponsor Deals", "Merchandise", 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0},
+    {"Visit the Bank", "Profit and Loss", "Insurance", 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0},
+    {"Personnel", "Rules", "Diary", "E-Mail", 0, 0, 0},
+    {"Engine Contract", "Tyres Contract", "Spare Parts Contract", "Fuel Contract", "Security Contract", 0, 0}
+};
+
+static int32_t gpm2_main_interface_text_width(const char *text) {
+    int32_t width = 0;
+    const uint8_t *scan = (const uint8_t *)text;
+    while (*scan != 0) {
+        width += gpm2_ui_font_width_404210(*scan);
+        scan++;
+    }
+    return width;
+}
+
+/* FUN_0044a170 measures the resource rows in font zero, tracks the widest row
+ * after the oracle 0x20 padding, clamps the popup to the 640x460 work area,
+ * then enters the mode-10 panel owner before installing row rectangles and
+ * keyboard mappings. */
+static void gpm2_boot_main_interface_dropdown(int32_t control_index, int32_t menu_index) {
+    gpm2_input_control_t *control;
+    int32_t count;
+    int32_t base;
+    int32_t width = 0x50;
+    int32_t separators = 0;
+    int32_t height;
+    int32_t x;
+    int32_t y;
+    int32_t row;
+    int32_t mode = 10;
+    if (control_index < 0 || control_index >= GPM2_CONTROL_MAX ||
+        menu_index < 0 || menu_index >= 11) {
+        return;
+    }
+    control = &gpm2_input.controls[control_index];
+    count = gpm2_main_interface_control_kinds[menu_index];
+    base = gpm2_main_interface_resource_bases[menu_index];
+    gpm2_input_tracef("main_interface_dropdown FUN_0044a170 control=%d menu=%d items=%d base=%d",
+                      control_index, menu_index, count, base);
+    gpm2_input_tracef("main_interface_dropdown_helper FUN_0044ac50 control=%d arg=66 controlled=1",
+                      control_index);
+    for (row = 0; row < count; row++) {
+        const char *text = gpm2_main_interface_menu_text[menu_index][row];
+        int32_t measured;
+        if (text == 0) {
+            text = "";
+        }
+        measured = gpm2_main_interface_text_width(text) + 0x20;
+        gpm2_input_tracef("main_interface_dropdown_item menu=%d index=%d id=%d text='%s' width=%d",
+                          menu_index, row, base + row, text, measured);
+        if (measured > width) {
+            width = measured;
+        }
+    }
+    for (row = 0; row < menu_index; row++) {
+        separators += gpm2_main_interface_control_kinds[row] * 2;
+    }
+    x = control->left;
+    if (width + x > 0x27e) {
+        x = control->right - width;
+    }
+    if (x < 0) {
+        x = 0;
+    }
+    height = count * 0x10;
+    y = control->bottom;
+    if (control->bottom + height > 0x1cb) {
+        y = control->top - height;
+    }
+    if (y < 0x15) {
+        y = 0x15;
+    }
+    gpm2_input_tracef("main_interface_dropdown_measure menu=%d width=%d separators=%d height=%d x=%d y=%d",
+                      menu_index, width, separators, height, x, y);
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = (uint8_t)mode;
+    }
+    gpm2_input_tracef("main_interface_dropdown_panel FUN_00405b30 flags=1 draw=FUN_0044a4c0 action=FUN_0044a6e0 mode=%d",
+                      mode);
+    for (row = 0; row < count; row++) {
+        gpm2_input_tracef("main_interface_dropdown_row menu=%d index=%d x=%d y=%d width=%d height=16",
+                          menu_index, row, x, y + row * 16, width);
+    }
+    gpm2_input_tracef("main_interface_dropdown_keys count=5 keys=16422,16424,16397,16416,16411");
+    gpm2_input_tracef("main_interface_dropdown_ready menu=%d items=%d width=%d height=%d x=%d y=%d mode=%d",
+                      menu_index, count, width, height, x, y, mode);
+}
+
 /* FUN_0040b310 first-level action dispatch. The oracle copies dword 0x6e8ed0
  * to 0x6dc704, then switches on the active control index. The dropdown cases
  * call FUN_0044a170(control, control - 1, FUN_0040b450); their menu items and
@@ -2767,8 +2877,9 @@ static void gpm2_boot_main_interface_action(void) {
     if (control == 0) {
         gpm2_input_tracef("main_interface_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
     } else if ((control >= 1 && control <= 5) || control == 8 || control == 10 || control == 11) {
-        gpm2_input_tracef("main_interface_action_case case=%d target=FUN_0044a170 first=%d second=%d callback=FUN_0040b450 controlled=1",
+        gpm2_input_tracef("main_interface_action_case case=%d target=FUN_0044a170 first=%d second=%d callback=FUN_0040b450",
                           control, control, control - 1);
+        gpm2_boot_main_interface_dropdown(control, control - 1);
     } else if (control == 6) {
         gpm2_input.word645d02 = 0;
         gpm2_input_tracef("main_interface_action_case case=6 write645d02=0 target=FUN_004e78e0 arg=0 controlled=1");
@@ -2821,9 +2932,7 @@ static int32_t gpm2_input_control_create_image11(int32_t id, int32_t x, int32_t 
  * initialized oracle data at 0x00716fc0. Media, drawing, action dispatch and
  * the post-creation helper chain remain controlled boundaries. */
 static void gpm2_boot_main_interface_entry(void) {
-    static const uint8_t control_kinds[11] = {
-        7, 6, 6, 3, 4, 1, 1, 3, 1, 4, 5
-    };
+    static const uint8_t *control_kinds = gpm2_main_interface_control_kinds;
     int32_t control;
     int32_t index;
     gpm2_input_tracef("main_interface_entry FUN_0040b0a0");

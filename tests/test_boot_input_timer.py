@@ -523,6 +523,16 @@ def test_link_play_accepts_into_link_panel(boottrace_process):
     )
 
 
+def reach_main_interface_after_quick_start(process, hwnd):
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
+    return wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=13", process)
+
+
 def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
@@ -761,20 +771,6 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
         ],
     )
 
-    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
-    lines = wait_for_trace(TRACE, "main_interface_action_case case=1 target=FUN_0044a170 first=1 second=0 callback=FUN_0040b450 controlled=1", process)
-    assert_ordered(
-        lines,
-        [
-            "main_interface_ready mode=11 active=9999 controls=13",
-            "input kind=lbutton_down x=500 y=160",
-            "control_hit index=1",
-            "main_interface_action active=1 copy6e8ed0=0",
-            "main_interface_action_case case=1 target=FUN_0044a170 first=1 second=0 callback=FUN_0040b450 controlled=1",
-        ],
-    )
-
     post_mouse(hwnd, WM_MOUSEMOVE, 500, 350)
     post_mouse(hwnd, WM_LBUTTONDOWN, 500, 350)
     post_mouse(hwnd, WM_LBUTTONUP, 500, 350)
@@ -814,6 +810,30 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "main_interface_cheat key=105 index=1 matched=1 complete=0 helper=FUN_0040bd00",
             "main_interface_cheat key=116 index=0 matched=1 complete=1 helper=FUN_0040bd00",
             "main_interface_cheat_complete target=FUN_0040fc10 controlled=1",
+        ],
+    )
+
+
+def test_main_interface_dropdown_creation_geometry(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_action_case case=1 target=FUN_0044a170 first=1 second=0 callback=FUN_0040b450",
+            "main_interface_dropdown FUN_0044a170 control=1 menu=0 items=7 base=9560",
+            "main_interface_dropdown_item menu=0 index=0 id=9560 text='Car Internals' width=95",
+            "main_interface_dropdown_item menu=0 index=6 id=9566 text='Manufacturing' width=102",
+            "main_interface_dropdown_measure menu=0 width=102 separators=0 height=112 x=490 y=196",
+            "main_interface_dropdown_panel FUN_00405b30 flags=1 draw=FUN_0044a4c0 action=FUN_0044a6e0 mode=10",
+            "main_interface_dropdown_row menu=0 index=0 x=490 y=196 width=102 height=16",
+            "main_interface_dropdown_row menu=0 index=6 x=490 y=292 width=102 height=16",
+            "main_interface_dropdown_keys count=5 keys=16422,16424,16397,16416,16411",
+            "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10",
         ],
     )
 
@@ -1168,7 +1188,7 @@ def test_quick_start_type3_left_and_backspace_edit_text(boottrace_process):
     post_key(hwnd, WM_KEYDOWN, 0x25)
     wait_for_trace(TRACE, "type3_edit_cursor key=37 cursor=1", process)
     post_key(hwnd, WM_KEYDOWN, 0x08)
-    lines = wait_for_trace(TRACE, "type3_edit_backspace cursor=0 text=2", process)
+    lines = wait_for_trace(TRACE, "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='2' cursor_position=0 cursor_visible=1 present=1", process)
     assert_ordered(
         lines,
         [

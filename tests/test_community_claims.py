@@ -597,6 +597,33 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_main_interface_control_kind_table_evidence(self):
         offset = data_file_offset(0x00716FC0)
         self.assertEqual(self.data[offset:offset + 11], bytes([7, 6, 6, 3, 4, 1, 1, 3, 1, 4, 5]))
+        resource_offset = data_file_offset(0x00716FD0)
+        self.assertEqual(
+            self.data[resource_offset:resource_offset + 44],
+            bytes.fromhex("582500002b250000312500003f25000062250000000000000000000038250000000000004e25000046250000"),
+        )
+        rows = {}
+        for line in (ROOT / "analysis" / "ghidra" / "baseline-initial" / "exports" / "resource-strings.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+            parts = line.split("	")
+            if len(parts) == 5:
+                rows[int(parts[0])] = parts[4].strip('"')
+        expected_strings = {
+            9560: "Car Internals", 9561: "Car Externals", 9562: "Driver Aids",
+            9563: "Car Set-up", 9564: "Driver Set-up", 9565: "Facilities",
+            9566: "Manufacturing", 9515: "Chief Designer", 9516: "Chief Engineer",
+            9517: "Chief Mechanic", 9518: "Commercial Manager", 9519: "Drivers",
+            9520: "Injured Drivers", 9521: "Drivers' Championship",
+            9522: "Constructors' Championship", 9523: "Drivers' Yearly Table",
+            9524: "Career History", 9525: "Last Race", 9526: "Past Winners",
+            9535: "R&D", 9536: "New Car Chassis", 9537: "Acquire Technology",
+            9570: "Sponsors Time", 9571: "Sponsor Contracts", 9572: "Sponsor Deals",
+            9573: "Merchandise", 9528: "Visit the Bank", 9529: "Profit and Loss",
+            9530: "Insurance", 9550: "Personnel", 9551: "Rules", 9552: "Diary",
+            9553: "E-Mail", 9542: "Engine Contract", 9543: "Tyres Contract",
+            9544: "Spare Parts Contract", 9545: "Fuel Contract", 9546: "Security Contract",
+        }
+        for resource_id, text in expected_strings.items():
+            self.assertEqual(rows[resource_id], text)
         self.assert_bytes_at_va(0x0040B134, bytes.fromhex("8a 80 c0 6f 71 00"))
         self.assert_bytes_at_va(0x0040B156, bytes.fromhex("0f bf 04 45 2c 47 6b 00"))
         self.assert_bytes_at_va(0x0040B162, bytes.fromhex("0f bf 04 45 10 47 6b 00"))
