@@ -183,6 +183,7 @@ static void gpm2_panel_action_invoke(void);
 static void gpm2_boot_main_interface_dropdown_action(void);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_internals_entry(void);
+static void gpm2_boot_car_internals_populate(int32_t mode);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -2974,7 +2975,72 @@ static void gpm2_boot_car_internals_entry(void) {
         }
     }
     gpm2_input_tracef("car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 controlled=1");
-    gpm2_input_tracef("car_internals_entry FUN_00453db0 word645d02=%d controlled=1", mode);
+    gpm2_boot_car_internals_populate(mode);
+}
+
+/* FUN_00450010 ORs bit zero of the stride-64 control record at the supplied
+ * index, choosing the mode-11 table or the general table by byte 0x6e8ef0.
+ * Index -1 returns immediately. The shell keeps one unified control array;
+ * the rendering effect of the flag remains a controlled boundary. */
+static void gpm2_input_control_flag_or1(int32_t index, const char *trace_prefix) {
+    if (index == -1 || index < 0 || index >= GPM2_CONTROL_MAX) {
+        return;
+    }
+    gpm2_input.controls[index].flags |= 1;
+    gpm2_input_tracef("%s FUN_00450010 index=%d", trace_prefix, index);
+}
+
+/* FUN_00453db0 Car Internals control population, mode-zero path. The oracle
+ * shows the wait cursor, copies the career pointer, registers the screen
+ * callbacks through FUN_0044e0e0 (FUN_004544d0 draw, FUN_00455820 action,
+ * FUN_0040bd00 fallback outside network modes), then creates the navigation,
+ * part-grid and picture controls in a fixed order. The dynamic resource text
+ * (LoadString 0x19e7), FUN_0044fe20, FUN_004508b0, FUN_0044ea90 and
+ * FUN_004e06a0 remain controlled boundaries. */
+static void gpm2_boot_car_internals_populate(int32_t mode) {
+    static const int32_t row_keys[9] = {0x39, 0x34, 0x36, 0x31, 0x32, 0x37, 0x38, 0x33, 0x35};
+    static const int32_t row_x[9] = {468, 439, 216, 187, 271, 300, 384, 355, 523};
+    static const int32_t row_y[9] = {334, 88, 334, 88, 88, 334, 334, 88, 88};
+    int32_t index;
+    int32_t row;
+    gpm2_input_tracef("car_internals_entry FUN_00453db0 word645d02=%d", mode);
+    gpm2_input_tracef("car_internals_cursor wait=1 controlled=1");
+    if (mode != 0) {
+        gpm2_input_tracef("car_internals_populate mode=%d controlled=1", mode);
+        return;
+    }
+    gpm2_input_tracef("car_internals_init FUN_0044e0e0 draw=FUN_004544d0 action=FUN_00455820 fallback=FUN_0040bd00");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_004544d0",
+                            gpm2_input_noop, "FUN_00455820",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    index = gpm2_input_control_create_core(0, "", 570, 359, 4, 0x6c, 0, -9, 0);
+    gpm2_input_tracef("car_internals_create index=%d key=108 x=570 y=359 image=-9", index);
+    gpm2_input_tracef("car_internals_loadstring resource=6631 controlled=1");
+    index = gpm2_input_control_create_core(0, "", 480, 425, 2, 0x70, 1, 0, 0);
+    gpm2_input_tracef("car_internals_create index=%d key=112 x=480 y=425 image=0", index);
+    gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_internals_control_flag");
+    index = gpm2_input_control_create_core(0, "", 570, 409, 4, 0x400d, 0, -7, 0);
+    gpm2_input_tracef("car_internals_create index=%d key=16397 x=570 y=409 image=-7", index);
+    index = gpm2_input_control_create_core(0, "", 146, 425, 0, 0x20, 0, 0, 2);
+    gpm2_input_tracef("car_internals_create index=%d key=32 x=146 y=425 image=0 flags=2", index);
+    for (row = 0; row < 9; ++row) {
+        index = gpm2_input_control_create_core(0, "", row_x[row], row_y[row], 4,
+                                               row_keys[row], 0, row * 2 + 1, 0);
+        gpm2_input_tracef("car_internals_create index=%d key=%d x=%d y=%d image=%d",
+                          index, row_keys[row], row_x[row], row_y[row], row * 2 + 1);
+    }
+    gpm2_input_tracef("car_internals_conditional FUN_0044fe20 skipped controlled=1");
+    index = gpm2_input_control_create_core(0, "", 570, 259, 4, 0x30, 0, 19, 0);
+    gpm2_input_tracef("car_internals_create index=%d key=48 x=570 y=259 image=19", index);
+    gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_internals_control_flag");
+    index = gpm2_input_control_create_core(0, "", 67, 58, 1, 0, 0, 87, 0x8000);
+    gpm2_input_tracef("car_internals_create index=%d key=0 x=67 y=58 image=87 flags=32768", index);
+    index = gpm2_input_control_create_core(0, "", 570, 309, 4, 0x6c, 0, -11, 0);
+    gpm2_input_tracef("car_internals_create index=%d key=108 x=570 y=309 image=-11", index);
+    gpm2_input_tracef("car_internals_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_internals_activate FUN_0044ea90 arg=0 controlled=1");
+    gpm2_input_tracef("car_internals_finalize FUN_004e06a0 arg=22 controlled=1");
+    gpm2_input_tracef("car_internals_ready mode=11");
 }
 
 /* FUN_00453970 second-level car-menu dispatch. The oracle copies the

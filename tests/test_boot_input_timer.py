@@ -933,7 +933,7 @@ def test_main_interface_dropdown_keyboard_down_enter_selects_row(boottrace_proce
     post_key(hwnd, WM_KEYDOWN, 0x0D)
     wait_for_trace(TRACE, "panel_key_match index=10 type=23 key=16397", process)
     post_key(hwnd, WM_KEYUP, 0x0D)
-    lines = wait_for_trace(TRACE, "car_internals_entry FUN_00453db0 word645d02=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_ready mode=11", process)
     assert_ordered(
         lines,
         [
@@ -958,7 +958,7 @@ def test_main_interface_car_menu_row_dispatches_second_level(boottrace_process):
     wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
     post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
     post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
-    lines = wait_for_trace(TRACE, "car_internals_entry FUN_00453db0 word645d02=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_ready mode=11", process)
     assert_ordered(
         lines,
         [
@@ -1004,7 +1004,7 @@ def test_car_internals_entry_prelude(boottrace_process):
     wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
     post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
     post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
-    lines = wait_for_trace(TRACE, "car_internals_entry FUN_00453db0 word645d02=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_ready mode=11", process)
     assert_ordered(
         lines,
         [
@@ -1021,7 +1021,47 @@ def test_car_internals_entry_prelude(boottrace_process):
             "car_internals_part index=0 record_offset=0 lookup=FUN_00456dc0 controlled=1",
             "car_internals_part index=7 record_offset=36960 lookup=FUN_00456dc0 controlled=1",
             "car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 controlled=1",
-            "car_internals_entry FUN_00453db0 word645d02=0 controlled=1",
+            "car_internals_entry FUN_00453db0 word645d02=0",
+        ],
+    )
+
+
+def test_car_internals_control_population(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    lines = wait_for_trace(TRACE, "car_internals_ready mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_entry FUN_00453db0 word645d02=0",
+            "car_internals_cursor wait=1 controlled=1",
+            "car_internals_init FUN_0044e0e0 draw=FUN_004544d0 action=FUN_00455820 fallback=FUN_0040bd00",
+            "control_init count=1 active=9999 mode=11",
+            "car_internals_create index=1 key=108 x=570 y=359 image=-9",
+            "car_internals_loadstring resource=6631 controlled=1",
+            "car_internals_create index=2 key=112 x=480 y=425 image=0",
+            "car_internals_control_flag FUN_00450010 index=2",
+            "car_internals_create index=3 key=16397 x=570 y=409 image=-7",
+            "car_internals_create index=4 key=32 x=146 y=425 image=0 flags=2",
+            "car_internals_create index=5 key=57 x=468 y=334 image=1",
+            "car_internals_create index=13 key=53 x=523 y=88 image=17",
+            "car_internals_create index=14 key=48 x=570 y=259 image=19",
+            "car_internals_control_flag FUN_00450010 index=14",
+            "car_internals_create index=15 key=0 x=67 y=58 image=87 flags=32768",
+            "car_internals_create index=16 key=108 x=570 y=309 image=-11",
+            "car_internals_finish FUN_004508b0 controlled=1",
+            "car_internals_activate FUN_0044ea90 arg=0 controlled=1",
+            "car_internals_finalize FUN_004e06a0 arg=22 controlled=1",
+            "car_internals_ready mode=11",
         ],
     )
 
