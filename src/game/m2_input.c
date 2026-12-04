@@ -2632,6 +2632,56 @@ static void gpm2_boot_quick_start_sync_names(void) {
                       principal_index >= 0 && principal_index < 14 ? gpm2_quick_principal_name(principal_index) : "");
 }
 
+/* FUN_0043c3a0 prelude. Scenario byte +0x774 selects which record receives
+ * the controlled marker before the shared record reorder. Scenario-specific
+ * random damage effects and the downstream finance/team-data passes are not
+ * yet part of the boot-shell data model. */
+static void gpm2_boot_quick_start_accept_destination(void) {
+    int32_t scenario = gpm2_input.team_records[0][GPM2_TEAM_RECORD_PRESERVED];
+    int32_t scenario_after;
+    gpm2_input_tracef("quick_start_accept_entry FUN_0043c3a0 scenario=%d", scenario);
+    if (scenario == 1) {
+        gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 0;
+        gpm2_input.team_records[3][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+        gpm2_input_tracef("quick_start_accept_scenario scenario=1 controlled_slot=3");
+    } else if (scenario == 3) {
+        gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 0;
+        gpm2_input.team_records[8][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+        gpm2_input_tracef("quick_start_accept_scenario scenario=3 controlled_slot=8 random_damage=controlled");
+    } else if (scenario == 4) {
+        gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 0;
+        gpm2_input.team_records[5][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+        gpm2_input.team_records[5][5] = 0;
+        gpm2_input.team_records[5][8] = gpm2_input.team_records[1][0xe7d];
+        gpm2_input.team_records[5][6] = 0x10;
+        gpm2_input.team_records[5][7] = 3;
+        gpm2_input_tracef("quick_start_accept_scenario scenario=4 controlled_slot=5");
+    } else if (scenario == 5) {
+        gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 0;
+        gpm2_input.team_records[10][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+        gpm2_input.team_records[10][5] = 0;
+        gpm2_input.team_records[10][8] = gpm2_input.team_records[10][5];
+        gpm2_input.team_records[10][6] = 0x10;
+        gpm2_input.team_records[10][7] = 3;
+        gpm2_input_tracef("quick_start_accept_scenario scenario=5 controlled_slot=10");
+    } else {
+        gpm2_input_tracef("quick_start_accept_scenario scenario=%d controlled_slot=unchanged", scenario);
+    }
+    gpm2_career_record_reorder();
+    gpm2_input_tracef("quick_start_accept_sponsor_reset FUN_00430f10 controlled=1");
+    scenario_after = gpm2_input.team_records[0][GPM2_TEAM_RECORD_PRESERVED];
+    if (scenario_after != 0) {
+        gpm2_input.team_records[0][GPM2_TEAM_RECORD_DIFFICULTY] =
+            (uint8_t)gpm2_input.menu_word_716256;
+        gpm2_input_tracef("quick_start_accept_difficulty_copy skipped=0 scenario=%d difficulty=%d",
+                          scenario_after, (int32_t)gpm2_input.menu_word_716256);
+    } else {
+        gpm2_input_tracef("quick_start_accept_difficulty_copy skipped=1 scenario=0");
+    }
+    gpm2_input_tracef("quick_start_accept_finance rows=14 controlled=1");
+    gpm2_input_tracef("quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1");
+}
+
 static void gpm2_boot_quick_start_action(void){
     gpm2_boot_quick_start_sync_names();
     gpm2_input_tracef("quick_start_action active=%d target=FUN_004463c0",gpm2_input.active_control);
@@ -2640,7 +2690,7 @@ static void gpm2_boot_quick_start_action(void){
         gpm2_boot_quick_team_selection_entry();
     } else if (gpm2_input.active_control == 1) {
         gpm2_input_tracef("screen_close FUN_00406e20 flags=4 mode=11");
-        gpm2_input_tracef("quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1");
+        gpm2_boot_quick_start_accept_destination();
     } else if (gpm2_input.active_control == 5) {
         int32_t test_mode = strcmp(gpm2_input.team_names[0], "flitest") == 0;
         if (!test_mode) {

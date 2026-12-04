@@ -736,6 +736,12 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "control_hit index=1",
             "quick_start_action active=1 target=FUN_004463c0",
             "screen_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_accept_entry FUN_0043c3a0 scenario=0",
+            "career_record_reorder FUN_00444910",
+            "career_record_scan start=1 result=0",
+            "quick_start_accept_sponsor_reset FUN_00430f10 controlled=1",
+            "quick_start_accept_difficulty_copy skipped=1 scenario=0",
+            "quick_start_accept_finance rows=14 controlled=1",
             "quick_start_accept targets=FUN_0043c3a0,FUN_00430b50,FUN_0040b0a0 controlled=1",
         ],
     )
