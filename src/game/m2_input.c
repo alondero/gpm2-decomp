@@ -199,6 +199,7 @@ static void gpm2_boot_car_menu_row2_entry(void);
 static void gpm2_boot_car_menu_row3_entry(void);
 static void gpm2_boot_car_menu_row5_entry(void);
 static void gpm2_boot_car_menu_row6_entry(void);
+static void gpm2_boot_car_menu_row4_entry(void);
 static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
@@ -4248,6 +4249,59 @@ static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_input_tracef("car_menu_row6_populate FUN_00461900 controlled=1");
 }
 
+/* FUN_004695a0 car-menu row-4 entry. A complete screen in one function:
+ * career pointer copy plus the player-team word written back into dword
+ * 0x69c994, three data copies, callback registration, two key-0x400d
+ * header controls, then three digit-keyed rows (resource 0x1bfb) and
+ * three letter-keyed rows (resource 0x3ae0). A three-iteration loop reads
+ * the team-strided byte at 0x69f61e and resolves the row driver through
+ * FUN_004417d0: a nonzero result stores the decremented index and copies
+ * the driver name through FUN_00414580 into 4,096-byte slots, while a
+ * zero result hides the row's digit and letter controls. Flat career
+ * state resolves zero, so all three row pairs are hidden. The finish
+ * chain ends at FUN_0044ea90 — unlike the sibling screens there is no
+ * FUN_004e06a0 finalize. */
+static void gpm2_boot_car_menu_row4_entry(void) {
+    static const int32_t digit_keys[3] = {0x31, 0x32, 0x33};
+    static const int32_t letter_keys[3] = {0x71, 0x77, 0x65};
+    static const int32_t row_x[3] = {6, 200, 420};
+    int32_t index;
+    int32_t row;
+    gpm2_input_tracef("car_menu_row4_prelude FUN_004695a0");
+    gpm2_input_tracef("car_menu_row4_state copy6dc704=%u copy69c994=%d",
+                      gpm2_input.dword6e8ed0, gpm2_input.word6dc7e0);
+    gpm2_input.dword69c994 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
+    gpm2_input_tracef("car_menu_row4_copy index=0 size=5280 source_base=6e8ed0 source_offset=0 controlled=1");
+    gpm2_input_tracef("car_menu_row4_copy index=1 size=10560 source_base=6e8ed0 source_offset=5280 controlled=1");
+    gpm2_input_tracef("car_menu_row4_copy index=2 size=7040 source_base=6f7344 source_offset=15000 controlled=1");
+    gpm2_input_tracef("car_menu_row4_init FUN_0044e0e0 draw=FUN_00469930 action=FUN_00469d60 fallback=FUN_0040bd00");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00469930",
+                            gpm2_input_noop, "FUN_00469d60",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    index = gpm2_input_control_create_core(2, "", 570, 409, 2, 0x400d, 1, 1, 0);
+    gpm2_input_tracef("car_menu_row4_create index=%d key=16397 x=570 y=409 image=1", index);
+    index = gpm2_input_control_create_core(2, "", 570, 359, 2, 0x400d, 1, 5, 0);
+    gpm2_input_tracef("car_menu_row4_create index=%d key=16397 x=570 y=359 image=5", index);
+    for (row = 0; row < 3; ++row) {
+        gpm2_input_tracef("car_menu_row4_loadstring resource=7163 controlled=1");
+        index = gpm2_input_control_create_core(2, "", row_x[row], 419, 2, digit_keys[row], 0, 0, 0);
+        gpm2_input_tracef("car_menu_row4_row key=%d x=%d y=419", digit_keys[row], row_x[row]);
+    }
+    for (row = 0; row < 3; ++row) {
+        gpm2_input_tracef("car_menu_row4_loadstring resource=15072 controlled=1");
+        index = gpm2_input_control_create_core(2, "", row_x[row], 386, 2, letter_keys[row], 0, 0, 0);
+        gpm2_input_tracef("car_menu_row4_row key=%d x=%d y=386", letter_keys[row], row_x[row]);
+    }
+    for (row = 0; row < 3; ++row) {
+        gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 controlled=1 result=0", row);
+        gpm2_input_control_flag_or1(row + 3, "car_menu_row4_control_flag");
+        gpm2_input_control_flag_or1(row + 6, "car_menu_row4_control_flag");
+    }
+    gpm2_input_tracef("car_menu_row4_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row4_ready mode=11");
+}
+
 /* FUN_00453970 second-level car-menu dispatch. The oracle copies the
  * sign-extended selected-team word 0x6dc7e0 into dword 0x69c994, then jumps
  * on the row through the table at 0x4539f9; case 3 also zeroes dword
@@ -4277,6 +4331,9 @@ static void gpm2_boot_car_menu_dispatch(int32_t row) {
         } else if (row == 5) {
             gpm2_input_tracef("car_menu_case case=5 target=%s", targets[row]);
             gpm2_boot_car_menu_row5_entry();
+        } else if (row == 4) {
+            gpm2_input_tracef("car_menu_case case=4 target=%s", targets[row]);
+            gpm2_boot_car_menu_row4_entry();
         } else if (row == 6) {
             gpm2_input_tracef("car_menu_case case=6 target=%s", targets[row]);
             gpm2_boot_car_menu_row6_entry();
