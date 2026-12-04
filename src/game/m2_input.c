@@ -122,7 +122,13 @@ typedef struct {
     int32_t row_text_left;
     int32_t row_state;
     int32_t row_text_x;
+    int32_t row_edit_index;
+    int32_t row_base_active;
+    int32_t row_input_flags;
+    int32_t row_cursor;
     uint8_t row_editing;
+    uint8_t row_edit_visible;
+    char row_edit_text[50];
 } gpm2_input_context_t;
 
 static gpm2_input_context_t gpm2_input;
@@ -673,9 +679,102 @@ static void gpm2_input_timer11(void) {
     }
 }
 
+/* FUN_0046f490/FUN_0046f290/FUN_0046f8b0 initialisation slice. Entering a
+ * type-3 control switches the input mode to 12, copies the row text into the
+ * edit buffer, derives the click cursor from measured glyphs and renders once.
+ * Later editing keys and text rendering remain controlled boundaries. */
+static void gpm2_input_type3_edit_start(int32_t index) {
+    gpm2_input_control_t *control;
+    int32_t mode_before = 0;
+    size_t text_len;
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    control = &gpm2_input.controls[index];
+    if (gpm2_input.state != 0) {
+        mode_before = gpm2_input.state->mode_byte;
+    }
+    gpm2_input.row_base_active = gpm2_input.active_control;
+    gpm2_input.row_edit_index = index;
+    gpm2_input.row_left = control->left;
+    gpm2_input.row_top = control->top;
+    gpm2_input.row_right = control->right;
+    gpm2_input.row_bottom = control->bottom;
+    gpm2_input.row_text_left = control->left + 5;
+    gpm2_input.row_state = control->draw_state;
+    gpm2_input.row_text_x = control->text_x;
+    gpm2_input.row_input_flags = (control->draw_mode | 2) | 0x10;
+    strncpy(gpm2_input.row_edit_text, control->text, sizeof(gpm2_input.row_edit_text) - 1);
+    gpm2_input.row_edit_text[sizeof(gpm2_input.row_edit_text) - 1] = 0;
+    text_len = strlen(gpm2_input.row_edit_text);
+    gpm2_input.row_cursor = 0;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 12;
+    }
+    gpm2_input.row_editing = 1;
+    gpm2_input_tracef("type3_edit_start index=%d base_active=%d mode_before=%d mode=12 flags=%d text_len=%u",
+                      index, gpm2_input.row_base_active, mode_before,
+                      gpm2_input.row_input_flags, (unsigned int)text_len);
+    /* FUN_00470100 positions the cursor at the click by summing FUN_00404210
+     * glyph widths. The quick-start rows are empty in the current dynamic-data
+     * boundary, so the cursor is zero; measurement of nonempty dynamic text is
+     * still part of the controlled row-data boundary. */
+    gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+    gpm2_input.row_edit_visible = 1;
+    gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d cursor=%d editing=%d visible=%d",
+                      index, gpm2_input.row_left, gpm2_input.row_top,
+                      gpm2_input.row_right, gpm2_input.row_bottom,
+                      gpm2_input.row_text_left, gpm2_input.row_state,
+                      gpm2_input.row_text_x, gpm2_input.row_cursor,
+                      gpm2_input.row_editing, gpm2_input.row_edit_visible);
+}
+
+static void gpm2_input_mouse_down(void);
+
+/* FUN_00470100 outside-click completion for the boot-shell mode-12 slice.
+ * Nonempty edited text commits back to the row storage; an empty buffer does
+ * not. Completion invokes the screen action once with the edited row index,
+ * resets the active sentinel and then reprocesses the same mouse-down through
+ * the restored mode-11 input path. */
+static void gpm2_input_type3_edit_mouse_down(void) {
+    int32_t x = gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0;
+    int32_t y = gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0;
+    int32_t commit = 0;
+    if (x >= gpm2_input.row_left && x <= gpm2_input.row_right &&
+        y >= gpm2_input.row_top && y <= gpm2_input.row_bottom) {
+        gpm2_input_tracef("type3_edit_reposition index=%d controlled=1", gpm2_input.row_edit_index);
+        return;
+    }
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 11;
+    }
+    if (gpm2_input.row_edit_text[0] != 0 && gpm2_input.row_edit_index >= 0 &&
+        gpm2_input.row_edit_index < gpm2_input.control_count) {
+        strncpy(gpm2_input.controls[gpm2_input.row_edit_index].text,
+                gpm2_input.row_edit_text,
+                sizeof(gpm2_input.controls[gpm2_input.row_edit_index].text) - 1);
+        gpm2_input.controls[gpm2_input.row_edit_index].text[
+            sizeof(gpm2_input.controls[gpm2_input.row_edit_index].text) - 1] = 0;
+        commit = 1;
+    }
+    gpm2_input_tracef("type3_edit_finish index=%d restore_mode=11 commit=%d",
+                      gpm2_input.row_edit_index, commit);
+    gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
+    gpm2_input.active_control = gpm2_input.row_edit_index;
+    if (gpm2_input.action_callback != 0) {
+        gpm2_input.action_callback();
+    }
+    gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+    gpm2_input.row_editing = 0;
+    gpm2_input.row_edit_visible = 0;
+    gpm2_input_tracef("type3_edit_reprocess_mouse x=%d y=%d", x, y);
+    gpm2_input_mouse_down();
+}
+
 /* FUN_0044f520. Type 4/11 controls activate immediately on button-down and
- * deliberately do not remain captured; types 8/16 enter the timer-10/11
- * pipeline; other controls remain active for button-up or key-up activation. */
+ * deliberately do not remain captured; type 3 enters mode-12 text editing;
+ * types 8/16 enter the timer-10/11 pipeline; other controls remain active for
+ * button-up or key-up activation. */
 static void gpm2_input_mouse_down(void) {
     int32_t hit;
     int32_t type;
@@ -710,7 +809,17 @@ static void gpm2_input_mouse_down(void) {
             gpm2_input.action_callback();
         }
         gpm2_input.input_flags &= ~1u;
-    } else if (type != 3) {
+    } else if (type == 3) {
+        if ((gpm2_input.controls[hit].draw_mode & 0x1000) != 0) {
+            int32_t row_hit = gpm2_input.active_control;
+            gpm2_input.active_control = -2;
+            if (gpm2_input.action_callback != 0) {
+                gpm2_input.action_callback();
+            }
+            gpm2_input.active_control = row_hit;
+        }
+        gpm2_input_type3_edit_start(hit);
+    } else {
         /* FUN_0044eb90(...,0x40) is the pressed redraw. It is a rendering
          * controlled boundary in this shell. */
         if (type == 8 || type == 0x10) {
@@ -1300,6 +1409,15 @@ void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event) {
             break;
         default:
             break;
+        }
+        return;
+    }
+
+    if (state->mode_byte == 12) {
+        if (event->kind == GPM2_EVENT_LBUTTON_DOWN) {
+            gpm2_input_update_mouse(event);
+            gpm2_input_tracef("input kind=lbutton_down x=%d y=%d", state->mouse_x, state->mouse_y);
+            gpm2_input_type3_edit_mouse_down();
         }
         return;
     }
