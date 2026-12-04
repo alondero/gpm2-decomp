@@ -159,6 +159,7 @@ typedef struct {
     uint8_t row_edit_visible;
     char row_edit_text[50];
     int32_t dropdown_control697444;
+    uint32_t dword69c994;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
     int32_t dropdown_flag69c948;
@@ -180,6 +181,7 @@ static int32_t gpm2_panel_hit_test(void);
 static void gpm2_difficulty_row_render(int32_t selection);
 static void gpm2_panel_action_invoke(void);
 static void gpm2_boot_main_interface_dropdown_action(void);
+static void gpm2_boot_car_menu_dispatch(int32_t row);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -2930,6 +2932,30 @@ static void gpm2_boot_main_interface_dropdown_close(void) {
     gpm2_panel_close(0);
 }
 
+/* FUN_00453970 second-level car-menu dispatch. The oracle copies the
+ * sign-extended selected-team word 0x6dc7e0 into dword 0x69c994, then jumps
+ * on the row through the table at 0x4539f9; case 3 also zeroes dword
+ * 0x589fdc before its destination call. Destination screens are controlled
+ * boundaries. */
+static void gpm2_boot_car_menu_dispatch(int32_t row) {
+    static const char *const targets[7] = {
+        "FUN_00453c40", "FUN_00457140", "FUN_00458c60", "FUN_0046a170",
+        "FUN_004695a0", "FUN_004601a0", "FUN_004618a0"
+    };
+    gpm2_input.dword69c994 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
+    gpm2_input_tracef("car_menu_dispatch FUN_00453970 row=%d word6dc7e0=%d copy69c994=%u",
+                      row, gpm2_input.word6dc7e0, gpm2_input.dword69c994);
+    if (row >= 0 && row <= 6) {
+        if (row == 3) {
+            gpm2_input_tracef("car_menu_case case=3 write589fdc=0 target=%s controlled=1",
+                              targets[row]);
+        } else {
+            gpm2_input_tracef("car_menu_case case=%d target=%s controlled=1",
+                              row, targets[row]);
+        }
+    }
+}
+
 /* FUN_0040b450 menu-selection callback. A row byte of -1 returns immediately.
  * Otherwise the menu byte selects the destination through the byte-pinned jump
  * table at 0x40b55e; destination screens remain controlled boundaries. */
@@ -2943,6 +2969,9 @@ static void gpm2_boot_main_interface_menu_select(int32_t row, int32_t menu) {
     target = "none";
     if (menu == 0) {
         target = "FUN_00453970";
+        gpm2_input_tracef("main_interface_menu_case case=0 target=FUN_00453970 row=%d", row);
+        gpm2_boot_car_menu_dispatch(row);
+        return;
     } else if (menu == 1) {
         target = "FUN_00412a50";
     } else if (menu == 2) {
