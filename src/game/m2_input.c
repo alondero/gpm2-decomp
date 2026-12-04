@@ -3613,20 +3613,41 @@ static void gpm2_boot_car_internals_action(void) {
         gpm2_input_tracef("car_internals_action_case case=2 target=FUN_004655a0,FUN_0045f220 controlled=1");
     } else if (control == 4) {
         gpm2_input_tracef("car_internals_action_case case=4 target=FUN_00459df0 controlled=1");
-    } else if (control >= 5 && control <= 13) {
-        /* Controls 5-13 are the nine part rows. The oracle byte table at
-         * 0x455b9c maps them all to the selection case, which writes part
-         * control - 5 into dword 0x69c99c except for control 13, which the
-         * oracle special-cases to stat 10 before calling FUN_0045a3c0. */
-        int32_t stat = control == 13 ? 10 : control - 5;
-        gpm2_input_tracef("car_internals_part_select write69c99c=%d", stat);
-        gpm2_boot_car_internals_part_detail(stat);
-    } else if (control == 14) {
-        gpm2_input_tracef("car_internals_action_case case=14 target=FUN_00465780 arg=3 controlled=1");
-    } else if (control == 15) {
-        gpm2_input_tracef("car_internals_action_case case=15 target=FUN_00464f30 arg=2 controlled=1");
-    } else if (control == 16) {
-        gpm2_input_tracef("car_internals_action_case case=16 target=FUN_0046d620 controlled=1");
+    } else if (control >= 5 && control <= 16) {
+        /* Cross-team viewing gate. The oracle sub-dispatch proceeds only
+         * when the viewed team is the player team (or for the exempt
+         * control indices below 5 and the 20/21 identifiers, which never
+         * reach this range). Viewing another team's car and clicking a
+         * part-row or edit control shows the warning dialog with string
+         * resources 0x1a07/0x1a06 through FUN_0044d760 and resets the
+         * active-control dword 0x717610 to the 9999 sentinel instead of
+         * dispatching. The own-team FUN_004655a0 car-availability gate is
+         * a controlled boundary; normal careers return nonzero. */
+        int32_t player = (int32_t)gpm2_input.word6dc7e0;
+        int32_t viewed = (int32_t)gpm2_input.dword69c994;
+        if ((uint32_t)player != gpm2_input.dword69c994) {
+            (void)viewed;
+            gpm2_input_tracef("car_internals_partgate player=%d viewed=%u warning=1",
+                              player, gpm2_input.dword69c994);
+            gpm2_input_tracef("car_internals_partgate_loadstring resource=6663");
+            gpm2_input_tracef("car_internals_partgate_loadstring resource=6662");
+            gpm2_input_tracef("car_internals_partgate_dialog FUN_0044d760 controlled=1");
+            gpm2_input_tracef("car_internals_partgate write717610=9999");
+        } else if (control >= 5 && control <= 13) {
+            /* Controls 5-13 are the nine part rows. The oracle byte table at
+             * 0x455b9c maps them all to the selection case, which writes part
+             * control - 5 into dword 0x69c99c except for control 13, which the
+             * oracle special-cases to stat 10 before calling FUN_0045a3c0. */
+            int32_t stat = control == 13 ? 10 : control - 5;
+            gpm2_input_tracef("car_internals_part_select write69c99c=%d", stat);
+            gpm2_boot_car_internals_part_detail(stat);
+        } else if (control == 14) {
+            gpm2_input_tracef("car_internals_action_case case=14 target=FUN_00465780 arg=3 controlled=1");
+        } else if (control == 15) {
+            gpm2_input_tracef("car_internals_action_case case=15 target=FUN_00464f30 arg=2 controlled=1");
+        } else {
+            gpm2_input_tracef("car_internals_action_case case=16 target=FUN_0046d620 controlled=1");
+        }
     } else {
         gpm2_input_tracef("car_internals_action_case case=%d target=part_rows controlled=1", control);
     }
