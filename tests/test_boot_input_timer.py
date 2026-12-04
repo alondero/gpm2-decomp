@@ -1,0 +1,380 @@
+"""Executable boot-integration tests for the recovered mode-11 input,
+timer ownership, modal FLI filtering and primary control path."""
+import ctypes
+from ctypes import wintypes
+import subprocess
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOT_EXE = ROOT / "build" / "gpm2-boot.exe"
+ASSET_ROOT = ROOT / "GPM2"
+TRACE = ROOT / "build" / "boot-input-trace.txt"
+CONTROL_TRACE = ROOT / "build" / "boot-control-trace.txt"
+
+user32 = ctypes.windll.user32
+user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+user32.GetWindowThreadProcessId.restype = wintypes.DWORD
+user32.IsWindowVisible.argtypes = [wintypes.HWND]
+user32.IsWindowVisible.restype = wintypes.BOOL
+
+WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+WM_CLOSE = 0x0010
+WM_KEYDOWN = 0x0100
+WM_KEYUP = 0x0101
+WM_MOUSEMOVE = 0x0200
+WM_LBUTTONDOWN = 0x0201
+WM_LBUTTONUP = 0x0202
+
+
+def find_window_by_pid(pid):
+    found = []
+
+    @WNDENUMPROC
+    def callback(hwnd, lparam):
+        window_pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(window_pid))
+        if window_pid.value == pid and user32.IsWindowVisible(hwnd):
+            found.append(hwnd)
+        return True
+
+    user32.EnumWindows(callback, 0)
+    return found[0] if found else 0
+
+
+def trace_lines(path):
+    if not path.is_file():
+        return []
+    return path.read_text(encoding="utf-8", errors="ignore").splitlines()
+
+
+def wait_for_trace(path, needle, process, timeout=8):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        lines = trace_lines(path)
+        if any(needle in line for line in lines):
+            return lines
+        if process.poll() is not None:
+            pytest.fail(
+                f"boot process exited before trace {needle!r}; "
+                f"exit={process.returncode}, trace={lines!r}"
+            )
+        time.sleep(0.05)
+    pytest.fail(f"timed out waiting for trace {needle!r}; trace={trace_lines(path)!r}")
+
+
+def wait_for_window(process):
+    deadline = time.time() + 8
+    while time.time() < deadline:
+        hwnd = find_window_by_pid(process.pid)
+        if hwnd:
+            return hwnd
+        if process.poll() is not None:
+            pytest.fail("boot process exited before creating a window")
+        time.sleep(0.05)
+    pytest.fail("boot process did not create a visible window")
+
+
+def post_mouse(hwnd, message, x=320, y=230):
+    user32.PostMessageW(hwnd, message, 0, (y << 16) | x)
+
+
+def post_key(hwnd, message, key):
+    user32.PostMessageW(hwnd, message, key, 0)
+
+
+def click_and_wait(hwnd, path, process, stage):
+    post_mouse(hwnd, WM_LBUTTONDOWN)
+    return wait_for_trace(path, stage, process)
+
+
+def assert_ordered(lines, needles):
+    position = -1
+    for needle in needles:
+        for candidate in range(position + 1, len(lines)):
+            if needle in lines[candidate]:
+                position = candidate
+                break
+        else:
+            raise AssertionError(f"{needle!r} missing after line {position}; trace={lines!r}")
+
+
+def reach_first_interactive_screen(process, hwnd):
+    wait_for_trace(TRACE, "stage mplogo", process)
+    click_and_wait(hwnd, TRACE, process, "stage edcom")
+    click_and_wait(hwnd, TRACE, process, "stage intro_fli")
+    post_key(hwnd, WM_KEYDOWN, ord("A"))
+    wait_for_trace(TRACE, "stage attract", process)
+    post_key(hwnd, WM_KEYUP, ord("A"))
+    post_key(hwnd, WM_KEYDOWN, ord("X"))
+    wait_for_trace(TRACE, "stage title", process)
+    post_key(hwnd, WM_KEYUP, ord("X"))
+    post_mouse(hwnd, WM_LBUTTONDOWN)
+    wait_for_trace(TRACE, "menu_entry FUN_0043b8a0", process)
+    return wait_for_trace(TRACE, "menu_ready timers=none mode=11", process)
+
+
+@pytest.fixture()
+def boot_exe():
+    if not BOOT_EXE.is_file():
+        build = subprocess.run(
+            ["python", "tools/build_boot.py"], cwd=ROOT, capture_output=True, text=True
+        )
+        assert build.returncode == 0, build.stdout + build.stderr
+    return BOOT_EXE
+
+
+@pytest.fixture()
+def boottrace_process(boot_exe):
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        yield process, hwnd
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+
+
+def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
+    process, hwnd = boottrace_process
+    lines = wait_for_trace(TRACE, "timer_set id=3 interval=3000 owner=slot0 callback=FUN_004eeb00", process)
+    assert_ordered(
+        lines,
+        [
+            "control_init count=1 active=9999 mode=11",
+            "control_create index=1 type=4 id=2 left=0 top=0 right=640 bottom=460 key=32",
+            "stage mplogo",
+            "timer_set id=3 interval=3000 owner=slot0 callback=FUN_004eeb00",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE)
+    post_mouse(hwnd, WM_LBUTTONDOWN)
+    lines = wait_for_trace(
+        TRACE, "timer_set id=3 interval=5000 owner=slot0 callback=FUN_004eeb90", process
+    )
+    assert_ordered(
+        lines,
+        [
+            "input kind=lbutton_down x=320 y=230",
+            "control_hit index=1",
+            "control_activate index=1 type=4 callback=FUN_00407730",
+            "timer3_dispatch mode=11",
+            "timer1_close",
+            "timer3_callback FUN_004eeb00",
+            "stage edcom",
+            "timer_set id=3 interval=5000 owner=slot0 callback=FUN_004eeb90",
+        ],
+    )
+
+
+def test_natural_timer3_message_drives_first_boot_transition(boottrace_process):
+    process, _hwnd = boottrace_process
+    wait_for_trace(TRACE, "stage mplogo", process)
+    lines = wait_for_trace(TRACE, "stage edcom", process, timeout=8)
+    edcom_index = next(index for index, line in enumerate(lines) if "stage edcom" in line)
+    assert not any("input kind=lbutton_down" in line for line in lines[:edcom_index])
+    assert_ordered(
+        lines,
+        [
+            "timer_set id=3 interval=3000 owner=slot0 callback=FUN_004eeb00",
+            "timer3_dispatch mode=11",
+            "timer3_callback FUN_004eeb00",
+            "stage edcom",
+        ],
+    )
+
+
+def test_modal_fli_filter_completion_attract_and_title_chain(boottrace_process):
+    process, hwnd = boottrace_process
+    wait_for_trace(TRACE, "stage mplogo", process)
+    click_and_wait(hwnd, TRACE, process, "stage edcom")
+    click_and_wait(hwnd, TRACE, process, "stage intro_fli")
+
+    post_mouse(hwnd, WM_MOUSEMOVE)
+    wait_for_trace(TRACE, "modal_ignore kind=mouse_move", process)
+    assert not any("stage attract" in line for line in trace_lines(TRACE))
+    post_mouse(hwnd, WM_LBUTTONUP)
+    wait_for_trace(TRACE, "modal_ignore kind=lbutton_up", process)
+    assert not any("stage attract" in line for line in trace_lines(TRACE))
+
+    post_key(hwnd, WM_KEYDOWN, ord("A"))
+    lines = wait_for_trace(
+        TRACE, "timer_set id=1 interval=1000 owner=slot0 callback=FUN_004eeec0", process
+    )
+    assert_ordered(
+        lines,
+        [
+            "modal_ignore kind=mouse_move",
+            "modal_ignore kind=lbutton_up",
+            "modal_skip kind=keydown key=65",
+            "fli_close completion=1",
+            "completion_callback FUN_004eebf0",
+            "stage attract",
+            "timer_set id=1 interval=1000 owner=slot0 callback=FUN_004eeec0",
+        ],
+    )
+
+    post_key(hwnd, WM_KEYDOWN, ord("X"))
+    lines = wait_for_trace(
+        TRACE, "timer_set id=3 interval=7000 owner=slot0 callback=FUN_004ef140", process
+    )
+    assert_ordered(
+        lines,
+        [
+            "input kind=keydown key=88",
+            "keyboard_fallback FUN_004eec70",
+            "timer1_close",
+            "stage title",
+            "timer_set id=3 interval=7000 owner=slot0 callback=FUN_004ef140",
+        ],
+    )
+    post_key(hwnd, WM_KEYUP, ord("X"))
+
+    post_mouse(hwnd, WM_LBUTTONDOWN)
+    lines = wait_for_trace(TRACE, "menu_ready timers=none mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "stage title",
+            "input kind=lbutton_down x=320 y=230",
+            "control_activate index=1 type=4 callback=FUN_00407730",
+            "timer3_callback FUN_004ef140",
+            "menu_entry FUN_0043b8a0",
+            "menu_ready timers=none mode=11",
+        ],
+    )
+
+
+def test_first_interactive_screen_layout_and_click_activation(boottrace_process):
+    process, hwnd = boottrace_process
+    lines = reach_first_interactive_screen(process, hwnd)
+    assert_ordered(
+        lines,
+        [
+            "menu_entry FUN_0043b8a0",
+            "pcx dumgame.pcx flags=260",
+            "pcx main3.pcx flags=4",
+            "control_init count=1 active=9999 mode=11",
+            "menu_control index=1 type=1 id=1 text=Quick Start left=34 top=113 right=226 bottom=139 key=113",
+            "menu_control index=2 type=1 id=2 text=Long Term Contract left=34 top=162 right=226 bottom=188 key=108",
+            "menu_control index=3 type=1 id=3 text=Short Term Contract left=34 top=197 right=226 bottom=223 key=115",
+            "menu_control index=4 type=1 id=5 text=Link Play left=34 top=232 right=226 bottom=258 key=107",
+            "menu_control index=5 type=1 id=2 text=Load Game left=34 top=281 right=226 bottom=307 key=111",
+            "menu_draw FUN_0043bc80 screen=custom.pcx heading=CAREER OPTIONS",
+            "menu_ready timers=none mode=11",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 120)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 120)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 120)
+    lines = wait_for_trace(
+        TRACE, "menu_action index=1 target=FUN_004499a0 arg=0 state716254=10", process
+    )
+    assert_ordered(
+        lines,
+        [
+            "menu_ready timers=none mode=11",
+            "input kind=lbutton_down x=100 y=120",
+            "control_hit index=1",
+            "input kind=lbutton_up x=100 y=120",
+            "menu_action index=1 target=FUN_004499a0 arg=0 state716254=10",
+        ],
+    )
+    assert any("menu_action index=1" in line and "state716254=10" in line for line in lines)
+
+
+def test_quick_start_activation_advances_to_difficulty_selection(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_first_interactive_screen(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 120)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 120)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 120)
+    lines = wait_for_trace(
+        TRACE, "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive", process
+    )
+    assert_ordered(
+        lines,
+        [
+            "menu_action index=1 target=FUN_004499a0 arg=0 state716254=10",
+            "difficulty_entry FUN_004499a0 arg=0 initial=0",
+            "timer1_close_slot1",
+            "panel_mode_write mode=10",
+            "panel_create FUN_00405b30 title=SELECT DIFFICULTY width=280 height=320 flags=0 draw=FUN_00449a90 action=FUN_00449c40",
+            "difficulty_panel_position x=34 y=83 flags=32",
+            "difficulty_row index=2 selection=0 left=34 top=113 right=226 bottom=141 id=49",
+            "difficulty_row index=3 selection=1 left=34 top=145 right=226 bottom=173 id=50",
+            "difficulty_row index=4 selection=2 left=34 top=177 right=226 bottom=205 id=51",
+            "difficulty_row index=5 selection=3 left=34 top=209 right=226 bottom=237 id=52",
+            "difficulty_row index=6 selection=4 left=34 top=241 right=226 bottom=269 id=53",
+            "difficulty_key_control index=7 key=16393",
+            "difficulty_draw FUN_00449a90 title=SELECT DIFFICULTY rows=5 selected=0 labels=Rookie|Amateur|Semi Pro|Pro|Ace",
+            "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+        ],
+    )
+
+
+def test_first_interactive_screen_keyboard_accelerator_activation(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_first_interactive_screen(process, hwnd)
+    post_key(hwnd, WM_KEYDOWN, ord("Q"))
+    post_key(hwnd, WM_KEYUP, ord("Q"))
+    lines = wait_for_trace(
+        TRACE, "menu_action index=1 target=FUN_004499a0 arg=0 state716254=10", process
+    )
+    assert_ordered(
+        lines,
+        [
+            "menu_ready timers=none mode=11",
+            "input kind=keydown key=81",
+            "input kind=keyup key=81",
+            "menu_action index=1 target=FUN_004499a0 arg=0 state716254=10",
+        ],
+    )
+
+
+def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
+    CONTROL_TRACE.unlink(missing_ok=True)
+    result = subprocess.run(
+        [str(boot_exe), "--controltest", str(CONTROL_TRACE)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=8,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    lines = trace_lines(CONTROL_TRACE)
+    assert_ordered(
+        lines,
+        [
+            "control_create index=1 type=4",
+            "control_create index=2 type=8",
+            "hit_inside index=2",
+            "hit_outside index=9999",
+            "hit_disabled index=9999",
+            "mouse_down type=8 active=2 timer=10 interval=500",
+            "timer10 kill=10 timer=11 interval=25",
+            "timer11 hit=2 callback=screen",
+            "mouse_up active=9999 killed=10,11",
+            "type4_activate immediate=1 capture=0 active=9999",
+        ],
+    )

@@ -1,0 +1,1292 @@
+#define _CRT_SECURE_NO_WARNINGS
+
+#include "m2_input.h"
+
+#include <ctype.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+#include <windows.h>
+
+#include "m2_render.h"
+
+#define GPM2_CONTROL_SENTINEL 9999
+#define GPM2_CONTROL_MAX 64
+
+#define GPM2_BOOT_STAGE_NONE 0
+#define GPM2_BOOT_STAGE_MPLOGO 1
+#define GPM2_BOOT_STAGE_EDCOM 2
+#define GPM2_BOOT_STAGE_INTRO 3
+#define GPM2_BOOT_STAGE_ATTRACT 4
+#define GPM2_BOOT_STAGE_TITLE 5
+#define GPM2_BOOT_STAGE_MENU_BOUNDARY 6
+
+typedef void (*gpm2_input_callback_t)(void);
+
+typedef struct {
+    int32_t type;
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+    int32_t key;
+    int32_t id;
+    int32_t text_units;
+    int32_t disabled;
+    int32_t draw_mode;
+    int32_t draw_state;
+    int32_t right2;
+    int32_t flags;
+    char text[64];
+} gpm2_input_control_t;
+
+typedef struct {
+    gpm2_input_callback_t callback;
+    const char *name;
+} gpm2_input_named_callback_t;
+
+typedef struct {
+    gpm2_m2_state_t *state;
+    gpm2_m3_loader_t *loader;
+    FILE *trace;
+
+    gpm2_input_control_t controls[GPM2_CONTROL_MAX];
+    int32_t control_count;
+    int32_t active_control;
+    int32_t focused_control;
+    int32_t input_state;
+    uint32_t input_flags;
+    uint32_t pending_key;
+    int32_t capture;
+
+    gpm2_input_callback_t draw_callback;
+    gpm2_input_callback_t action_callback;
+    gpm2_input_callback_t fallback_callback;
+    gpm2_input_callback_t right_callback;
+    const char *draw_name;
+    const char *action_name;
+    const char *fallback_name;
+
+    gpm2_input_named_callback_t timer3_callbacks[2];
+    gpm2_input_named_callback_t timer1_callbacks[2];
+    int32_t timer1_intervals[2];
+    int32_t timer1_active;
+
+    int32_t fli_active;
+    int32_t fli_frames_remaining;
+    gpm2_input_named_callback_t fli_completion;
+
+    int32_t boot_stage;
+    int32_t attract_tick;
+    int32_t attract_screen;
+    int32_t attract_draws;
+    uint8_t menu_config[0x76];
+    int32_t menu_config_read;
+    uint16_t menu_word_716250;
+    uint16_t menu_word_716252;
+    uint16_t menu_word_716254;
+    uint16_t menu_word_716256;
+    uint8_t menu_byte_697439;
+    uint8_t menu_byte_6b3d28;
+    int32_t panel_x;
+    int32_t panel_y;
+    int32_t panel_width;
+    int32_t panel_height;
+    int32_t panel_flags;
+    int32_t panel_count;
+    int32_t panel_active;
+    int32_t panel_selected;
+    int32_t panel_entry_argument;
+} gpm2_input_context_t;
+
+static gpm2_input_context_t gpm2_input;
+
+static void gpm2_input_tracef(const char *format, ...) {
+    va_list arguments;
+    if (gpm2_input.trace == 0) {
+        return;
+    }
+    va_start(arguments, format);
+    vfprintf(gpm2_input.trace, format, arguments);
+    va_end(arguments);
+    fputc('\n', gpm2_input.trace);
+    fflush(gpm2_input.trace);
+}
+
+void gpm2_m2_input_set_trace(const char *path) {
+    if (gpm2_input.trace != 0) {
+        fclose(gpm2_input.trace);
+        gpm2_input.trace = 0;
+    }
+    if (path != 0) {
+        gpm2_input.trace = fopen(path, "w");
+    }
+}
+
+void gpm2_m2_input_close_trace(void) {
+    if (gpm2_input.trace != 0) {
+        fclose(gpm2_input.trace);
+        gpm2_input.trace = 0;
+    }
+}
+
+static void gpm2_input_noop(void) {
+}
+
+static void gpm2_input_kill_timer(uint32_t timer_id) {
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_kill_timer(gpm2_input.state->platform, timer_id);
+    }
+}
+
+static void gpm2_input_set_os_timer(uint32_t timer_id, uint32_t interval) {
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_set_timer(gpm2_input.state->platform, timer_id, interval);
+    }
+}
+
+/* FUN_00407700: SetTimer is issued before the callback is stored. */
+static void gpm2_input_timer3_set(gpm2_input_callback_t callback, const char *name,
+                                  uint32_t interval, int32_t slot) {
+    gpm2_input_set_os_timer(3, interval);
+    if (slot >= 0 && slot < 2) {
+        gpm2_input.timer3_callbacks[slot].callback = callback;
+        gpm2_input.timer3_callbacks[slot].name = name;
+    }
+    gpm2_input_tracef("timer_set id=3 interval=%u owner=slot%d callback=%s",
+                      interval, slot, name != 0 ? name : "null");
+}
+
+/* FUN_004076a0. */
+static void gpm2_input_timer3_kill(void) {
+    gpm2_input_kill_timer(3);
+}
+
+static void gpm2_input_fli_close(int32_t invoke_completion);
+
+/* FUN_00407920: close timer-1 slot zero, terminate active FLI playback with
+ * its completion callback, then restart slot one when configured. */
+static void gpm2_input_timer1_close_slot0(void) {
+    gpm2_input.timer1_intervals[0] = 0;
+    gpm2_input_kill_timer(1);
+    gpm2_input_tracef("timer1_close");
+    if (gpm2_input.fli_active) {
+        gpm2_input_fli_close(1);
+    }
+    if (gpm2_input.timer1_intervals[1] != 0) {
+        gpm2_input_set_os_timer(1, (uint32_t)gpm2_input.timer1_intervals[1]);
+        gpm2_input.timer1_active = 1;
+    } else {
+        gpm2_input.timer1_active = 0;
+    }
+}
+
+/* FUN_00407980: close slot one and restart slot zero when configured. */
+static void gpm2_input_timer1_close_slot1(void) {
+    gpm2_input.timer1_intervals[1] = 0;
+    gpm2_input_kill_timer(1);
+    gpm2_input_tracef("timer1_close_slot1");
+    if (gpm2_input.timer1_intervals[0] != 0) {
+        gpm2_input_set_os_timer(1, (uint32_t)gpm2_input.timer1_intervals[0]);
+        gpm2_input.timer1_active = 1;
+    } else {
+        gpm2_input.timer1_active = 0;
+    }
+}
+
+/* FUN_00407840. */
+static void gpm2_input_timer1_start_slot(int32_t slot) {
+    if (slot < 0 || slot >= 2 || gpm2_input.timer1_intervals[slot] == 0) {
+        gpm2_input.timer1_active = 0;
+        return;
+    }
+    gpm2_input_set_os_timer(1, (uint32_t)gpm2_input.timer1_intervals[slot]);
+    gpm2_input.timer1_active = 1;
+}
+
+/* FUN_004077d0: signed 1000 / divisor, then start the selected slot. */
+static void gpm2_input_timer1_set(gpm2_input_callback_t callback, const char *name,
+                                  int32_t divisor, int32_t slot) {
+    int32_t interval;
+    if (divisor == 0 || slot < 0 || slot >= 2) {
+        return;
+    }
+    interval = 1000 / divisor;
+    gpm2_input.timer1_callbacks[slot].callback = callback;
+    gpm2_input.timer1_callbacks[slot].name = name;
+    gpm2_input.timer1_intervals[slot] = interval;
+    gpm2_input_timer1_start_slot(slot);
+    gpm2_input_tracef("timer_set id=1 interval=%d owner=slot%d callback=%s",
+                      interval, slot, name != 0 ? name : "null");
+}
+
+/* FUN_0044fce0: ascending inclusive-rectangle scan, skipping controls with
+ * disabled bit one. The zero-extended window mouse coordinates are deliberate. */
+static int32_t gpm2_input_hit_test(void) {
+    int32_t index;
+    int32_t x;
+    int32_t y;
+    gpm2_input_control_t *control;
+    if (gpm2_input.state == 0) {
+        return GPM2_CONTROL_SENTINEL;
+    }
+    x = gpm2_input.state->mouse_x;
+    y = gpm2_input.state->mouse_y;
+    for (index = 0; index < gpm2_input.control_count; index++) {
+        control = &gpm2_input.controls[index];
+        if ((control->disabled & 1) != 0) {
+            continue;
+        }
+        if (x >= control->left && x <= control->right &&
+            y >= control->top && y <= control->bottom) {
+            return index;
+        }
+    }
+    return GPM2_CONTROL_SENTINEL;
+}
+
+/* FUN_0044e120, as reached through FUN_0044e0e0. */
+static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw_name,
+                                    gpm2_input_callback_t action, const char *action_name,
+                                    gpm2_input_callback_t fallback, const char *fallback_name,
+                                    int32_t close_timer1) {
+    memset(gpm2_input.controls, 0, sizeof(gpm2_input.controls));
+    gpm2_input.control_count = 1;
+    gpm2_input.input_flags = 0;
+    gpm2_input.input_state = 0;
+    gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+    gpm2_input.focused_control = 0;
+    /* FUN_0044e120 deliberately does not clear pending key global 0x00715078;
+     * a key held across a screen transition still suppresses mouse capture until
+     * its key-up arrives. */
+    gpm2_input.capture = 0;
+    gpm2_input.draw_callback = draw;
+    gpm2_input.action_callback = action;
+    gpm2_input.fallback_callback = fallback;
+    gpm2_input.right_callback = gpm2_input_noop;
+    gpm2_input.draw_name = draw_name;
+    gpm2_input.action_name = action_name;
+    gpm2_input.fallback_name = fallback_name;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 11;
+    }
+
+    /* Oracle record zero installed by FUN_0044e120: type 4,
+     * rectangle [10,0]-[229,19], flags zero. */
+    gpm2_input.controls[0].type = 4;
+    gpm2_input.controls[0].left = 10;
+    gpm2_input.controls[0].top = 0;
+    gpm2_input.controls[0].right = 0xe5;
+    gpm2_input.controls[0].bottom = 0x13;
+    gpm2_input.controls[0].disabled = 0;
+
+    if (close_timer1) {
+        gpm2_input_timer1_close_slot0();
+    }
+    gpm2_input_tracef("control_init count=1 active=9999 mode=11");
+}
+
+/* Core creator FUN_0044e240 for the flag forms needed by the boot path. The
+ * oracle multiplies the width-unit argument by 32 before type-specific
+ * replacement; type 8/16/32 controls become fixed 20x20 controls. */
+static int32_t gpm2_input_control_create_core(int32_t id, int32_t x, int32_t y,
+                                              int32_t width_units, uint32_t flags) {
+    int32_t index;
+    int32_t width;
+    int32_t height;
+    int32_t type;
+    gpm2_input_control_t *control;
+    if (gpm2_input.control_count >= GPM2_CONTROL_MAX) {
+        return GPM2_CONTROL_SENTINEL;
+    }
+    width = width_units * 32;
+    height = 0x1a;
+    if ((flags & 4) != 0) {
+        type = 4;
+    } else if ((flags & 8) != 0) {
+        type = 8;
+        width = 0x14;
+        height = 0x14;
+    } else if ((flags & 0x10) != 0) {
+        type = 0x10;
+        width = 0x14;
+        height = 0x14;
+    } else if ((flags & 0x20) != 0) {
+        type = 0x20;
+        width = 0x14;
+        height = 0x14;
+    } else if ((flags & 2) != 0) {
+        type = 2;
+        width = 0x20;
+    } else {
+        type = 1;
+    }
+
+    index = gpm2_input.control_count;
+    control = &gpm2_input.controls[index];
+    memset(control, 0, sizeof(*control));
+    control->type = type;
+    control->left = x;
+    control->top = y;
+    control->right = x + width;
+    control->bottom = y + height;
+    control->right2 = control->right;
+    control->id = id;
+    control->text_units = width_units - 2;
+    control->flags = (int32_t)flags;
+    switch (type) {
+    case 1:
+        control->draw_mode = 0xc;
+        control->draw_state = 9;
+        break;
+    case 2:
+        control->draw_mode = 0x12;
+        control->draw_state = 0xf;
+        break;
+    case 8:
+        control->draw_mode = 3;
+        control->draw_state = 2;
+        break;
+    case 0x10:
+        control->draw_mode = 5;
+        control->draw_state = 4;
+        break;
+    case 0x20:
+        control->draw_mode = 1;
+        control->draw_state = 0;
+        break;
+    default:
+        break;
+    }
+    gpm2_input.control_count++;
+    gpm2_input_tracef("control_create index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d",
+                      index, control->type, control->id, control->left, control->top,
+                      control->right, control->bottom, control->key);
+    return index;
+}
+
+/* FUN_0044e800/FUN_0044e7c0: the core receives zero width units and flag 4,
+ * then the newest rectangle is overwritten with the supplied pixel width and
+ * height and the accelerator is written to offset +0x18. */
+static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y,
+                                                int32_t width, int32_t height, int32_t key) {
+    int32_t index;
+    gpm2_input_control_t *control;
+    index = gpm2_input_control_create_core(id, x, y, 0, 4);
+    if (index == GPM2_CONTROL_SENTINEL) {
+        return index;
+    }
+    control = &gpm2_input.controls[index];
+    control->right = control->left + width;
+    control->bottom = control->top + height;
+    control->key = key;
+    /* Replace the core trace with the externally observable finished record. */
+    gpm2_input_tracef("control_create index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d",
+                      index, control->type, control->id, control->left, control->top,
+                      control->right, control->bottom, control->key);
+    return index;
+}
+
+static int32_t gpm2_input_control_create_menu(int32_t id, const char *text,
+                                              int32_t x, int32_t y,
+                                              int32_t width_units,
+                                              int32_t key, int32_t key_index) {
+    int32_t index;
+    int32_t final_key;
+    gpm2_input_control_t *control;
+    if (gpm2_input.control_count >= GPM2_CONTROL_MAX || text == 0) {
+        return GPM2_CONTROL_SENTINEL;
+    }
+    index = gpm2_input.control_count;
+    control = &gpm2_input.controls[index];
+    memset(control, 0, sizeof(*control));
+    control->type = 1;
+    control->left = x;
+    control->top = y;
+    control->right = x + width_units * 32;
+    control->bottom = y + 0x1a;
+    control->right2 = control->right;
+    control->id = id;
+    control->text_units = width_units - 2;
+    control->draw_mode = 0xc;
+    control->draw_state = 9;
+    final_key = key;
+    if (key != 0 && key_index != 0 && (key & 0x4000) == 0) {
+        final_key = tolower((unsigned char)text[key_index - 1]);
+    }
+    control->key = final_key;
+    strncpy(control->text, text, sizeof(control->text) - 1);
+    gpm2_input.control_count++;
+    gpm2_input_tracef("menu_control index=%d type=%d id=%d text=%s left=%d top=%d right=%d bottom=%d key=%d",
+                      index, control->type, control->id, control->text,
+                      control->left, control->top, control->right, control->bottom,
+                      control->key);
+    return index;
+}
+
+/* FUN_0044eaf0 boundary: the screen draw callback is invoked before control
+ * redraws. Control rendering itself remains a controlled boundary here. */
+static void gpm2_input_screen_refresh(void) {
+    if (gpm2_input.draw_callback != 0) {
+        gpm2_input.draw_callback();
+    }
+}
+
+/* FUN_004505d0 for mode 11. */
+static void gpm2_input_hover_start(void) {
+    gpm2_input_set_os_timer(10, 500);
+    if (gpm2_input.action_callback != 0) {
+        gpm2_input.action_callback();
+    }
+}
+
+/* FUN_00450620. */
+static void gpm2_input_hover_kill(void) {
+    gpm2_input_kill_timer(10);
+    gpm2_input_kill_timer(11);
+}
+
+/* FUN_00450650. */
+static void gpm2_input_timer10(void) {
+    gpm2_input_kill_timer(10);
+    if (gpm2_input.state != 0 &&
+        (gpm2_input.state->mode_byte == 10 || gpm2_input.state->mode_byte == 11)) {
+        gpm2_input_set_os_timer(11, 0x19);
+        gpm2_input_tracef("timer10 kill=10 timer=11 interval=25");
+    }
+}
+
+/* FUN_004506e0, mode-11 branch. */
+static void gpm2_input_timer11(void) {
+    int32_t hit;
+    if (gpm2_input.state == 0 || gpm2_input.state->mode_byte != 11) {
+        return;
+    }
+    hit = gpm2_input_hit_test();
+    if (hit == gpm2_input.active_control) {
+        gpm2_input_tracef("timer11 hit=%d callback=%s", hit,
+                          gpm2_input.action_name != 0 ? gpm2_input.action_name : "screen");
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+    } else {
+        gpm2_input_tracef("timer11 hit=%d callback=none", hit);
+    }
+}
+
+/* FUN_0044f520. Type 4/11 controls activate immediately on button-down and
+ * deliberately do not remain captured; types 8/16 enter the timer-10/11
+ * pipeline; other controls remain active for button-up or key-up activation. */
+static void gpm2_input_mouse_down(void) {
+    int32_t hit;
+    int32_t type;
+    gpm2_input.input_flags |= 4;
+    if (gpm2_input.pending_key != 0 && gpm2_input.active_control == GPM2_CONTROL_SENTINEL) {
+        return;
+    }
+    if (gpm2_input.active_control != GPM2_CONTROL_SENTINEL &&
+        gpm2_input.active_control < gpm2_input.control_count &&
+        gpm2_input.controls[gpm2_input.active_control].type != 10) {
+        return;
+    }
+
+    hit = gpm2_input_hit_test();
+    gpm2_input.active_control = hit;
+    gpm2_input_tracef("control_hit index=%d", hit);
+    if (hit == GPM2_CONTROL_SENTINEL || hit >= gpm2_input.control_count) {
+        return;
+    }
+    type = gpm2_input.controls[hit].type;
+    if (type == 4 || type == 11) {
+        gpm2_input_tracef("control_activate index=%d type=%d callback=%s",
+                          hit, type, gpm2_input.action_name != 0 ? gpm2_input.action_name : "screen");
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+    } else if (type == 9 || type == 10) {
+        gpm2_input.input_state = 5;
+        gpm2_input.input_flags |= 1;
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+        gpm2_input.input_flags &= ~1u;
+    } else if (type != 3) {
+        /* FUN_0044eb90(...,0x40) is the pressed redraw. It is a rendering
+         * controlled boundary in this shell. */
+        if (type == 8 || type == 0x10) {
+            gpm2_input_hover_start();
+        }
+    }
+    if (gpm2_input.active_control != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.capture = 1;
+        if (gpm2_input.state != 0) {
+            gpm2_platform_set_capture(gpm2_input.state->platform);
+        }
+    }
+}
+
+/* FUN_0044f6e0. */
+static void gpm2_input_mouse_up(void) {
+    int32_t active;
+    int32_t hit;
+    int32_t type;
+    gpm2_input.input_flags &= ~4u;
+    gpm2_input.capture = 0;
+    gpm2_platform_release_capture();
+    if (gpm2_input.pending_key == 0 && gpm2_input.active_control != GPM2_CONTROL_SENTINEL) {
+        active = gpm2_input.active_control;
+        if (active >= 0 && active < gpm2_input.control_count) {
+            type = gpm2_input.controls[active].type;
+            hit = gpm2_input_hit_test();
+            if (hit == active && type != 8 && type != 0x10) {
+                gpm2_input.input_state = 4;
+                if (gpm2_input.action_callback != 0) {
+                    gpm2_input.action_callback();
+                }
+            }
+        }
+        gpm2_input_hover_kill();
+        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+        gpm2_input.input_flags &= ~2u;
+    }
+}
+
+/* The mode-11 mouse-move handler is needed here chiefly for hover capture
+ * abandonment. The type-10 list/drag reconstruction remains outside this boot
+ * slice and is represented by the hit-transition observable. */
+static void gpm2_input_mouse_move(void) {
+    int32_t hit;
+    int32_t active;
+    int32_t type;
+    hit = gpm2_input_hit_test();
+    active = gpm2_input.active_control;
+
+    /* Captured type-10 drag controls are abandoned when the hit control
+     * changes: input state 3 is reported through the screen callback and the
+     * active index resets to the sentinel. */
+    if (active != GPM2_CONTROL_SENTINEL && active < gpm2_input.control_count &&
+        gpm2_input.controls[active].type == 10 && hit != active) {
+        gpm2_input.input_state = 3;
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+        return;
+    }
+
+    /* While drag mode bit 0x10 is set, moving over another type-10 control
+     * transfers active hover and reports input state 1 or 2. */
+    if (hit != GPM2_CONTROL_SENTINEL && hit < gpm2_input.control_count &&
+        (gpm2_input.input_flags & 0x10) != 0 &&
+        gpm2_input.controls[hit].type == 10) {
+        if (gpm2_input.input_state == 3 || gpm2_input.input_state == 0) {
+            gpm2_input.input_state = 1;
+        } else {
+            gpm2_input.input_state = 2;
+        }
+        gpm2_input.active_control = hit;
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+        return;
+    }
+
+    /* Ordinary captured controls redraw pressed inside and normal outside.
+     * Type 9 additionally reports through the screen callback while hovered. */
+    if (gpm2_input.pending_key == 0 &&
+        active != GPM2_CONTROL_SENTINEL && active < gpm2_input.control_count &&
+        hit == active) {
+        type = gpm2_input.controls[active].type;
+        if (type == 9) {
+            gpm2_input.input_flags |= 2;
+            gpm2_input.input_flags &= ~1u;
+            if (gpm2_input.action_callback != 0) {
+                gpm2_input.action_callback();
+            }
+        }
+    }
+}
+
+static int32_t gpm2_input_key_matches(int32_t encoded, uint32_t key) {
+    SHORT scanned;
+    if ((encoded & 0x4000) != 0) {
+        return (uint32_t)(encoded & ~0x4000) == key;
+    }
+    /* Import identity pinned from the oracle import table: [0x720888] is
+     * USER32.dll VkKeyScanA. The oracle sign-extends the low 16-bit result. */
+    scanned = VkKeyScanA((CHAR)encoded);
+    return (int32_t)(int16_t)scanned == (int32_t)key;
+}
+
+/* FUN_0044fa80. */
+static void gpm2_input_key_down(uint32_t key) {
+    int32_t index;
+    int32_t type;
+    int32_t matched;
+    gpm2_input.pending_key = key;
+
+    if ((key == 0x20 || key == 0x0d) && gpm2_input.focused_control != 0) {
+        gpm2_input.active_control = gpm2_input.focused_control;
+        /* Pressed redraw boundary. */
+        return;
+    }
+    if (key == 0x70) {
+        /* F1 help remains a controlled boundary in the boot shell. */
+        gpm2_input_tracef("help_boundary FUN_0040a750 controlled=1");
+        return;
+    }
+    if (key == 0x09) {
+        /* Tab cycles enabled width-60 controls with wraparound; the oracle
+         * scans at most control_count candidates. */
+        int32_t scanned;
+        index = gpm2_input.focused_control + 1;
+        for (scanned = 0; scanned < gpm2_input.control_count; scanned++) {
+            if (index >= gpm2_input.control_count) {
+                index = 1;
+            }
+            if (index > 0 && index < gpm2_input.control_count &&
+                gpm2_input.controls[index].right - gpm2_input.controls[index].left == 0x3c &&
+                (gpm2_input.controls[index].disabled & 1) == 0) {
+                if (gpm2_input.focused_control == index) {
+                    gpm2_input.focused_control = 0;
+                } else {
+                    gpm2_input.focused_control = index;
+                }
+                break;
+            }
+            index++;
+        }
+    }
+
+    if (gpm2_input.active_control != GPM2_CONTROL_SENTINEL &&
+        gpm2_input.active_control < gpm2_input.control_count &&
+        gpm2_input.controls[gpm2_input.active_control].type != 10) {
+        return;
+    }
+
+    matched = 0;
+    for (index = 0; index < gpm2_input.control_count; index++) {
+        if (!gpm2_input_key_matches(gpm2_input.controls[index].key, key)) {
+            continue;
+        }
+        if ((gpm2_input.controls[index].disabled & 1) != 0) {
+            continue;
+        }
+        type = gpm2_input.controls[index].type;
+        if (type == 4) {
+            gpm2_input.active_control = index;
+            gpm2_input_tracef("control_activate index=%d type=4 callback=%s",
+                              index, gpm2_input.action_name != 0 ? gpm2_input.action_name : "screen");
+            if (gpm2_input.action_callback != 0) {
+                gpm2_input.action_callback();
+            }
+            gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+        } else {
+            gpm2_input.active_control = index;
+            /* Pressed redraw boundary. */
+        }
+        matched = 1;
+        break;
+    }
+    if (!matched) {
+        /* The original passes the key through MSVCRT tolower before invoking
+         * the screen fallback callback. */
+        gpm2_input.pending_key = (uint32_t)tolower((int)key);
+        if (gpm2_input.fallback_callback != 0) {
+            gpm2_input_tracef("keyboard_fallback %s",
+                              gpm2_input.fallback_name != 0 ? gpm2_input.fallback_name : "fallback");
+            gpm2_input.fallback_callback();
+        }
+    }
+}
+
+/* FUN_0044fa20. */
+static void gpm2_input_key_up(void) {
+    if (gpm2_input.pending_key != 0 && gpm2_input.active_control != GPM2_CONTROL_SENTINEL) {
+        if (gpm2_input.action_callback != 0) {
+            gpm2_input.action_callback();
+        }
+        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+    }
+    gpm2_input.pending_key = 0;
+}
+
+/* FUN_00407730. Mode 11 uses slot zero; mode 10 uses slot one after the
+ * symmetric timer-1 ownership transition. */
+static void gpm2_input_timer3_dispatch(void) {
+    int32_t slot;
+    gpm2_input_named_callback_t *entry;
+    uint8_t mode;
+    mode = gpm2_input.state != 0 ? gpm2_input.state->mode_byte : 11;
+    gpm2_input_tracef("timer3_dispatch mode=%u", (unsigned int)mode);
+    gpm2_input_timer3_kill();
+    if (mode == 10) {
+        gpm2_input_timer1_close_slot1();
+        slot = 1;
+    } else {
+        gpm2_input_timer1_close_slot0();
+        slot = 0;
+    }
+    entry = &gpm2_input.timer3_callbacks[slot];
+    if (entry->callback != 0) {
+        gpm2_input_tracef("timer3_callback %s", entry->name != 0 ? entry->name : "callback");
+        entry->callback();
+    }
+}
+
+/* FUN_004079d0 for the mode-11 timer-1 jump-table path. Mode 11 passes flags
+ * 2, so bit one selects callback argument 2 and the masked slot is slot zero. */
+static void gpm2_input_timer1_dispatch(uint32_t flags) {
+    int32_t argument;
+    uint32_t slot;
+    argument = (flags & 2) != 0 ? 2 : 4;
+    slot = flags & ~2u;
+    (void)argument;
+    if (slot < 2 && gpm2_input.timer1_intervals[slot] != 0 &&
+        gpm2_input.timer1_callbacks[slot].callback != 0) {
+        gpm2_input.timer1_callbacks[slot].callback();
+    }
+}
+
+void gpm2_m2_input_timer(gpm2_m2_state_t *state, uint32_t timer_id) {
+    (void)state;
+    switch (timer_id) {
+    case 0x0b:
+        gpm2_input_timer11();
+        break;
+    case 0x0a:
+        gpm2_input_timer10();
+        break;
+    case 3:
+        gpm2_input_timer3_dispatch();
+        break;
+    case 1:
+        if (gpm2_input.state != 0) {
+            if (gpm2_input.state->mode_byte == 10) {
+                gpm2_input_timer1_dispatch(3);
+            } else if (gpm2_input.state->mode_byte == 11) {
+                gpm2_input_timer1_dispatch(2);
+            } else if (gpm2_input.state->mode_byte == 12) {
+                gpm2_input_timer1_dispatch(2);
+            }
+        }
+        break;
+    case 0x1f:
+        /* FLI pixel decoding is a controlled boundary, but the oracle's frame
+         * count and completion timing are not: the first frame is consumed at
+         * open time and each timer-31 tick consumes one subsequent frame. */
+        if (gpm2_input.fli_active && gpm2_input.fli_frames_remaining > 0) {
+            gpm2_input.fli_frames_remaining--;
+            if (gpm2_input.fli_frames_remaining == 0) {
+                gpm2_input_fli_close(1);
+            }
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+static const char *gpm2_input_event_name(const gpm2_event_t *event) {
+    switch (event->kind) {
+    case GPM2_EVENT_KEY_DOWN: return "keydown";
+    case GPM2_EVENT_KEY_UP: return "keyup";
+    case GPM2_EVENT_MOUSE_MOVE: return "mouse_move";
+    case GPM2_EVENT_LBUTTON_DOWN: return "lbutton_down";
+    case GPM2_EVENT_LBUTTON_UP: return "lbutton_up";
+    case GPM2_EVENT_RBUTTON_DOWN: return "rbutton_down";
+    default: return "other";
+    }
+}
+
+static void gpm2_input_update_mouse(const gpm2_event_t *event) {
+    if (gpm2_input.state == 0) {
+        return;
+    }
+    /* FUN_00401710 zero-extends both WORDs from lParam. Negative captured
+     * coordinates therefore become large positive values before hit testing. */
+    gpm2_input.state->mouse_x = event->x & 0xffff;
+    gpm2_input.state->mouse_y = event->y & 0xffff;
+}
+
+static void gpm2_input_fli_close(int32_t invoke_completion) {
+    gpm2_input_named_callback_t completion;
+    if (!gpm2_input.fli_active) {
+        return;
+    }
+    gpm2_input_kill_timer(0x1f);
+    gpm2_input.fli_active = 0;
+    completion = gpm2_input.fli_completion;
+    gpm2_input.fli_completion.callback = 0;
+    gpm2_input.fli_completion.name = 0;
+    gpm2_input_tracef("fli_close completion=%d", invoke_completion);
+    if (invoke_completion && completion.callback != 0) {
+        gpm2_input_tracef("completion_callback %s", completion.name != 0 ? completion.name : "callback");
+        completion.callback();
+    }
+}
+
+void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event) {
+    const char *name;
+    if (state == 0 || event == 0) {
+        return;
+    }
+    gpm2_input.state = state;
+
+    /* FUN_00402730 modal FLI filter. Exact terminating messages are key-down,
+     * left-button down, right-button down and middle-button down. Timer
+     * messages continue through the central dispatcher; mouse-move and button-up
+     * are consumed without terminating playback. */
+    if (gpm2_input.fli_active && event->kind != GPM2_EVENT_TIMER) {
+        name = gpm2_input_event_name(event);
+        if (event->kind == GPM2_EVENT_KEY_DOWN ||
+            event->kind == GPM2_EVENT_LBUTTON_DOWN ||
+            event->kind == GPM2_EVENT_RBUTTON_DOWN) {
+            if (event->kind == GPM2_EVENT_KEY_DOWN) {
+                gpm2_input_tracef("modal_skip kind=%s key=%u", name, event->key);
+            } else {
+                gpm2_input_update_mouse(event);
+                gpm2_input_tracef("modal_skip kind=%s x=%d y=%d", name, event->x, event->y);
+            }
+            gpm2_input_fli_close(1);
+        } else if (event->kind == GPM2_EVENT_MOUSE_MOVE ||
+                   event->kind == GPM2_EVENT_LBUTTON_UP ||
+                   event->kind == GPM2_EVENT_KEY_UP) {
+            if (event->kind == GPM2_EVENT_KEY_UP) {
+                gpm2_input_tracef("modal_ignore kind=%s key=%u", name, event->key);
+            } else {
+                gpm2_input_update_mouse(event);
+                gpm2_input_tracef("modal_ignore kind=%s", name);
+            }
+        }
+        return;
+    }
+
+    if (state->mode_byte != 11) {
+        return;
+    }
+
+    switch (event->kind) {
+    case GPM2_EVENT_MOUSE_MOVE:
+        gpm2_input_update_mouse(event);
+        gpm2_input_tracef("input kind=mouse_move x=%d y=%d", state->mouse_x, state->mouse_y);
+        gpm2_input_mouse_move();
+        break;
+    case GPM2_EVENT_LBUTTON_DOWN:
+        gpm2_input_update_mouse(event);
+        gpm2_input_tracef("input kind=lbutton_down x=%d y=%d", state->mouse_x, state->mouse_y);
+        gpm2_input_mouse_down();
+        break;
+    case GPM2_EVENT_LBUTTON_UP:
+        gpm2_input_update_mouse(event);
+        gpm2_input_tracef("input kind=lbutton_up x=%d y=%d", state->mouse_x, state->mouse_y);
+        gpm2_input_mouse_up();
+        break;
+    case GPM2_EVENT_RBUTTON_DOWN:
+        gpm2_input_update_mouse(event);
+        gpm2_input_tracef("input kind=rbutton_down x=%d y=%d", state->mouse_x, state->mouse_y);
+        if (gpm2_input.right_callback != 0) {
+            gpm2_input.right_callback();
+        }
+        break;
+    case GPM2_EVENT_KEY_DOWN:
+        gpm2_input_tracef("input kind=keydown key=%u", event->key);
+        gpm2_input_key_down(event->key);
+        break;
+    case GPM2_EVENT_KEY_UP:
+        gpm2_input_tracef("input kind=keyup key=%u", event->key);
+        gpm2_input_key_up();
+        break;
+    default:
+        break;
+    }
+}
+
+static void gpm2_boot_fade(void) {
+    /* FUN_004a2100 palette fade/controlled callback sequencing is outside the
+     * input slice. It is synchronous in the evidenced boot chain. */
+}
+
+static void gpm2_boot_stop_sound(void) {
+    /* FUN_004b3f60 sound shutdown boundary. */
+}
+
+static void gpm2_boot_draw_pcx(const char *filename, uint32_t flags) {
+    gpm2_m2_render_state_t render;
+    if (gpm2_input.state == 0) {
+        return;
+    }
+    memset(&render, 0, sizeof(render));
+    gpm2_input_tracef("pcx %s flags=%u", filename, flags);
+    if ((flags & 0x100u) == 0) {
+        if (gpm2_m2_render_screen_pcx(gpm2_input.state, gpm2_input.loader, &render, filename)) {
+            gpm2_m2_render_present_full(gpm2_input.state, &render);
+        } else {
+            gpm2_m2_render_present_full(gpm2_input.state, &render);
+        }
+    }
+}
+
+static void gpm2_boot_stage_edcom(void);
+static void gpm2_boot_stage_intro(void);
+static void gpm2_boot_completion_attract(void);
+static void gpm2_boot_title_exit(void);
+
+/* FUN_004eead0. */
+static void gpm2_boot_draw_mplogo(void) {
+    gpm2_input.boot_stage = GPM2_BOOT_STAGE_MPLOGO;
+    gpm2_input_tracef("stage mplogo");
+    gpm2_boot_draw_pcx("mplogo.pcx", 0);
+    gpm2_input_timer3_set(gpm2_boot_stage_edcom, "FUN_004eeb00", 3000, 0);
+}
+
+/* FUN_004eeb30, reached through FUN_004eeb00/FUN_004ef280/FUN_004ef290. */
+static void gpm2_boot_stage_edcom(void) {
+    static uint8_t pgmfont[0x2e40];
+    gpm2_boot_fade();
+    gpm2_boot_stop_sound();
+    gpm2_input.boot_stage = GPM2_BOOT_STAGE_EDCOM;
+    gpm2_input_tracef("stage edcom");
+    (void)gpm2_m3_read_file(gpm2_input.loader, "pgmfont.edy", pgmfont, sizeof(pgmfont));
+    gpm2_boot_draw_pcx("edcom.pcx", 0);
+    gpm2_input_timer3_set(gpm2_boot_stage_intro, "FUN_004eeb90", 5000, 0);
+}
+
+static int32_t gpm2_boot_open_fli(const char *filename, int32_t *out_frames) {
+    FILE *handle;
+    char fallback[300];
+    uint8_t header[128];
+    uint32_t magic;
+    size_t bytes_read;
+    handle = fopen(filename, "rb");
+    if (handle == 0 && gpm2_input.loader != 0 && gpm2_input.loader->fallback_prefix[0] != '\0') {
+        strcpy(fallback, gpm2_input.loader->fallback_prefix);
+        strcat(fallback, filename);
+        handle = fopen(fallback, "rb");
+    }
+    if (handle == 0) {
+        return 0;
+    }
+    memset(header, 0, sizeof(header));
+    bytes_read = fread(header, 1, sizeof(header), handle);
+    fclose(handle);
+    if (bytes_read != sizeof(header)) {
+        return 0;
+    }
+    magic = (uint32_t)header[4] | ((uint32_t)header[5] << 8);
+    if (magic != 0xaf11 && magic != 0xaf12) {
+        return 0;
+    }
+    if (out_frames != 0) {
+        *out_frames = (int32_t)((uint32_t)header[6] | ((uint32_t)header[7] << 8));
+    }
+    return 1;
+}
+
+/* FUN_004eeb90 plus the FUN_004ed300 ownership boundary. The FLI frame decoder
+ * is intentionally not reimplemented in this input slice; opening the file,
+ * installing timer 31, modal filtering and completion ownership are faithful. */
+static void gpm2_boot_stage_intro(void) {
+    int32_t frames;
+    gpm2_boot_fade();
+    gpm2_input.boot_stage = GPM2_BOOT_STAGE_INTRO;
+    gpm2_input_tracef("stage intro_fli");
+    frames = 0;
+    if (!gpm2_boot_open_fli("flis\\intro.fli", &frames)) {
+        gpm2_input_tracef("fli_open result=0");
+        gpm2_boot_completion_attract();
+        return;
+    }
+    gpm2_input.fli_active = 1;
+    gpm2_input.fli_frames_remaining = frames > 1 ? frames - 1 : 1;
+    gpm2_input.fli_completion.callback = gpm2_boot_completion_attract;
+    gpm2_input.fli_completion.name = "FUN_004eebf0";
+    gpm2_input_set_os_timer(0x1f, 100);
+    gpm2_input_tracef("fli_open result=1 timer=31 interval=100 completion=FUN_004eebf0 decoder_boundary=1");
+}
+
+static void gpm2_boot_go_title(void);
+
+/* FUN_004eeec0 draw/recurring callback. Text-list progression is a controlled
+ * boundary; screen cycling and eventual transition ownership are represented. */
+static void gpm2_boot_draw_attract(void) {
+    char filename[32];
+    gpm2_input.attract_tick++;
+    if (gpm2_input.attract_tick >= 3) {
+        gpm2_input.attract_tick = 0;
+        sprintf(filename, "main%d.pcx", gpm2_input.attract_screen);
+        gpm2_boot_draw_pcx(filename, gpm2_input.attract_screen == 1 ? 4u : 0x14u);
+        gpm2_input.attract_screen++;
+        if (gpm2_input.attract_screen > 20) {
+            gpm2_input.attract_screen = 1;
+        }
+        gpm2_input.attract_draws++;
+    }
+    if (gpm2_input.boot_stage == GPM2_BOOT_STAGE_ATTRACT && gpm2_input.attract_draws > 20) {
+        /* The exact text-group count depends on string-table state not yet in
+         * the shell. A full image cycle is the controlled automatic boundary. */
+        gpm2_boot_go_title();
+    }
+}
+
+static void gpm2_boot_draw_title(void);
+static void gpm2_boot_timer3_action(void);
+
+static void gpm2_boot_timer3_action(void) {
+    gpm2_input_timer3_dispatch();
+}
+
+/* Reimplementation of FUN_004eec70 with exact callback targets. */
+static void gpm2_boot_install_title_screen(void) {
+    gpm2_input_timer1_close_slot0();
+    gpm2_input_control_init(gpm2_boot_draw_title, "FUN_004ef0e0",
+                            gpm2_boot_timer3_action, "FUN_00407730",
+                            gpm2_input_noop, "FUN_00407550", 1);
+    (void)gpm2_input_control_create_button(2, 0, 0, 0x280, 0x1cc, 0x20);
+    gpm2_input_screen_refresh();
+}
+
+/* The public advance target corresponding to FUN_004eec70. */
+static void gpm2_boot_go_title(void) {
+    if (gpm2_input.boot_stage >= GPM2_BOOT_STAGE_TITLE) {
+        return;
+    }
+    gpm2_boot_install_title_screen();
+}
+
+/* FUN_004eebf0. */
+static void gpm2_boot_completion_attract(void) {
+    gpm2_input.boot_stage = GPM2_BOOT_STAGE_ATTRACT;
+    gpm2_input.attract_tick = 3;
+    gpm2_input.attract_screen = 1;
+    gpm2_input.attract_draws = 0;
+    gpm2_input_tracef("stage attract");
+    gpm2_boot_fade();
+    gpm2_input_control_init(gpm2_boot_draw_attract, "FUN_004eeec0",
+                            gpm2_boot_go_title, "FUN_004eec70",
+                            gpm2_boot_go_title, "FUN_004eec70", 1);
+    (void)gpm2_input_control_create_button(2, 0, 0, 0x280, 0x1cc, 0x20);
+    gpm2_input_screen_refresh();
+    gpm2_input_timer1_set(gpm2_boot_draw_attract, "FUN_004eeec0", 1, 0);
+}
+
+/* FUN_004ef0e0. Version/credit text drawing is a controlled rendering boundary. */
+static void gpm2_boot_draw_title(void) {
+    gpm2_input.boot_stage = GPM2_BOOT_STAGE_TITLE;
+    gpm2_input_tracef("stage title");
+    gpm2_boot_fade();
+    gpm2_boot_draw_pcx("gpmtitle.pcx", 4);
+    gpm2_input_timer3_set(gpm2_boot_title_exit, "FUN_004ef140", 7000, 0);
+}
+
+static void gpm2_boot_menu_draw(void) {
+    gpm2_input_tracef("menu_draw FUN_0043bc80 screen=custom.pcx heading=CAREER OPTIONS");
+    gpm2_boot_draw_pcx("custom.pcx", 0x14);
+}
+
+static void gpm2_boot_difficulty_select(int32_t argument);
+
+static void gpm2_boot_menu_action(void) {
+    int32_t index;
+    int32_t argument;
+    index = gpm2_input.active_control;
+    argument = -1;
+    if (index == 1) {
+        argument = 0;
+    } else if (index == 2) {
+        argument = 1;
+    } else if (index == 3) {
+        argument = 2;
+    } else if (index == 4) {
+        argument = 3;
+    }
+    gpm2_input.menu_word_716254 = 10;
+    if (index == 1) {
+        gpm2_input.menu_word_716250 = 0;
+        gpm2_input.menu_word_716252 = 0x1a;
+    } else if (index == 3) {
+        gpm2_input.menu_word_716254 = 3;
+    }
+    if (argument >= 0) {
+        gpm2_input.boot_stage = GPM2_BOOT_STAGE_MENU_BOUNDARY;
+        gpm2_input_tracef("menu_action index=%d target=FUN_004499a0 arg=%d state716254=%u",
+                          index, argument, (unsigned int)gpm2_input.menu_word_716254);
+        gpm2_boot_difficulty_select(argument);
+    } else if (index == 5) {
+        gpm2_input.menu_byte_697439 = 0;
+        gpm2_input.boot_stage = GPM2_BOOT_STAGE_MENU_BOUNDARY;
+        gpm2_input_tracef("menu_action index=5 target=FUN_004ac150 mode=8 controlled=1");
+    } else {
+        gpm2_input_tracef("menu_action index=%d target=none", index);
+    }
+}
+
+static void gpm2_boot_difficulty_draw(void) {
+    gpm2_input_tracef("difficulty_draw FUN_00449a90 title=SELECT DIFFICULTY rows=5 selected=%d labels=Rookie|Amateur|Semi Pro|Pro|Ace",
+                      gpm2_input.panel_selected);
+}
+
+static void gpm2_boot_difficulty_select(int32_t argument) {
+    int32_t row;
+    int32_t index;
+    int32_t top;
+    gpm2_input.panel_entry_argument = argument;
+    gpm2_input.panel_selected = (int16_t)gpm2_input.menu_word_716256;
+    gpm2_input_tracef("difficulty_entry FUN_004499a0 arg=%d initial=%d",
+                      argument, gpm2_input.panel_selected);
+
+    gpm2_input.panel_x = 0xa0;
+    gpm2_input.panel_y = 0x32;
+    gpm2_input.panel_width = 0x118;
+    gpm2_input.panel_height = 0x140;
+    gpm2_input.panel_flags = 0;
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input_timer1_close_slot1();
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 10;
+    }
+    gpm2_input_tracef("panel_mode_write mode=10");
+    gpm2_input_tracef("panel_create FUN_00405b30 title=SELECT DIFFICULTY width=280 height=320 flags=0 draw=FUN_00449a90 action=FUN_00449c40");
+
+    gpm2_input.panel_flags |= 0x20;
+    gpm2_input.panel_x = 0x22;
+    gpm2_input.panel_y = 0x53;
+    gpm2_input_tracef("difficulty_panel_position x=%d y=%d flags=%d",
+                      gpm2_input.panel_x, gpm2_input.panel_y, gpm2_input.panel_flags);
+    gpm2_input.panel_count = 2;
+    gpm2_input_tracef("difficulty_standard_controls count=2 helper=FUN_00449fb0 controlled=1");
+    for (row = 0; row < 5; row++) {
+        index = row + 2;
+        top = gpm2_input.panel_y + 0x1e + row * 0x20;
+        gpm2_input_tracef("difficulty_row index=%d selection=%d left=%d top=%d right=%d bottom=%d id=%d",
+                          index, row, gpm2_input.panel_x, top,
+                          gpm2_input.panel_x + 0xc0, top + 0x1c, 0x31 + row);
+        gpm2_input.panel_count++;
+    }
+    gpm2_input_tracef("difficulty_key_control index=%d key=%d", gpm2_input.panel_count, 0x4009);
+    gpm2_input.panel_count++;
+    gpm2_boot_difficulty_draw();
+    gpm2_input_tracef("difficulty_control_redraws count=%d controlled=1", gpm2_input.panel_count);
+    gpm2_input_tracef("difficulty_ready mode=%u selected=%d active=%d timer1=%s",
+                      gpm2_input.state != 0 ? (unsigned int)gpm2_input.state->mode_byte : 0u,
+                      gpm2_input.panel_selected, gpm2_input.panel_active,
+                      gpm2_input.timer1_active ? "active" : "inactive");
+}
+
+static void gpm2_boot_main_menu(void) {
+    char background[32];
+    char dead_talk[200];
+    memset(background, 0, sizeof(background));
+    strncpy(background, (const char *)gpm2_input.menu_config, sizeof(background) - 1);
+    if (background[0] == 0) {
+        strcpy(background, "main3.pcx");
+    }
+    gpm2_input.menu_byte_697439 = 1;
+    gpm2_input.menu_word_716256 = 0;
+    gpm2_input.menu_byte_6b3d28 = 0;
+    gpm2_input_tracef("menu_entry FUN_0043b8a0");
+    gpm2_input_tracef("menu_cleanup FUN_00504ca0,FUN_00507e90,FUN_00533c90,FUN_004488d0,FUN_004f4b30,FUN_0050aba0,FUN_0050ab30,FUN_0040d7b0,FUN_0042cc20,FUN_0043d790,FUN_0042bf40,FUN_004a3d20,FUN_004a3cf0 controlled=1");
+    gpm2_boot_draw_pcx("dumgame.pcx", 0x104);
+    gpm2_boot_draw_pcx(background, 4);
+    gpm2_input_control_init(gpm2_boot_menu_draw, "FUN_0043bc80",
+                            gpm2_boot_menu_action, "FUN_0043bcf0",
+                            gpm2_input_noop, "FUN_0043bc70", 1);
+    (void)gpm2_input_control_create_menu(1, "Quick Start", 0x22, 0x71, 6, 0x71, 1);
+    (void)gpm2_input_control_create_menu(2, "Long Term Contract", 0x22, 0xa2, 6, 0x6c, 1);
+    (void)gpm2_input_control_create_menu(3, "Short Term Contract", 0x22, 0xc5, 6, 0x73, 1);
+    (void)gpm2_input_control_create_menu(5, "Link Play", 0x22, 0xe8, 6, 0x6b, 4);
+    (void)gpm2_input_control_create_menu(2, "Load Game", 0x22, 0x119, 6, 0x6c, 2);
+    gpm2_input_tracef("menu_window_helper FUN_004f7d80 controlled=1");
+    gpm2_input_screen_refresh();
+    gpm2_input_tracef("menu_sound_helper FUN_004b3bb0 controlled=1");
+    strcpy(dead_talk, "talk\\1.wav");
+    strcat(dead_talk, "!talk\\2.wav");
+    strcat(dead_talk, "!talk\\3.wav");
+    strcat(dead_talk, "!talk\\4.wav!");
+    (void)dead_talk;
+    gpm2_input_tracef("menu_ready timers=none mode=%u",
+                      gpm2_input.state != 0 ? (unsigned int)gpm2_input.state->mode_byte : 0u);
+}
+
+static void gpm2_boot_title_exit(void) {
+    gpm2_boot_stop_sound();
+    gpm2_boot_fade();
+    gpm2_input_timer3_kill();
+    gpm2_boot_main_menu();
+}
+
+/* FUN_004eea70. */
+void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) {
+    FILE *trace;
+    trace = gpm2_input.trace;
+    memset(&gpm2_input, 0, sizeof(gpm2_input));
+    gpm2_input.trace = trace;
+    gpm2_input.state = state;
+    gpm2_input.loader = loader;
+    gpm2_input.boot_stage = GPM2_BOOT_STAGE_NONE;
+    memset(gpm2_input.menu_config, 0, sizeof(gpm2_input.menu_config));
+    strcpy((char *)gpm2_input.menu_config, "main3.pcx");
+    gpm2_input.menu_config_read = gpm2_m3_read_file(
+        loader, "scr_cfg.scg", gpm2_input.menu_config, sizeof(gpm2_input.menu_config));
+    gpm2_input_tracef("menu_config scr_cfg.scg read=%d", gpm2_input.menu_config_read);
+    if (state != 0) {
+        state->mode_byte = 11;
+    }
+    gpm2_boot_fade();
+    gpm2_input_control_init(gpm2_boot_draw_mplogo, "FUN_004eead0",
+                            gpm2_boot_timer3_action, "FUN_00407730",
+                            gpm2_input_noop, "FUN_00407550", 1);
+    (void)gpm2_input_control_create_button(2, 0, 0, 0x280, 0x1cc, 0x20);
+    gpm2_input_screen_refresh();
+    /* The original explicitly invokes the draw callback once more after the
+     * screen refresh, producing a second PCX load and timer-3 re-registration. */
+    gpm2_boot_draw_mplogo();
+}
+
+static void gpm2_controltest_action(void) {
+}
+
+int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *report_path) {
+    int32_t index_type8;
+    memset(&gpm2_input, 0, sizeof(gpm2_input));
+    gpm2_input.state = state;
+    gpm2_m2_input_set_trace(report_path);
+    if (state != 0) {
+        state->mode_byte = 11;
+    }
+
+    gpm2_input_control_init(gpm2_input_noop, "draw",
+                            gpm2_controltest_action, "screen",
+                            gpm2_input_noop, "fallback", 0);
+    (void)gpm2_input_control_create_button(2, 0, 20, 100, 100, 0x20);
+    index_type8 = gpm2_input_control_create_core(7, 300, 300, 0, 8);
+
+    state->mouse_x = 305;
+    state->mouse_y = 305;
+    gpm2_input_tracef("hit_inside index=%d", gpm2_input_hit_test());
+    state->mouse_x = 500;
+    state->mouse_y = 400;
+    gpm2_input_tracef("hit_outside index=%d", gpm2_input_hit_test());
+    gpm2_input.controls[index_type8].disabled = 1;
+    state->mouse_x = 305;
+    state->mouse_y = 305;
+    gpm2_input_tracef("hit_disabled index=%d", gpm2_input_hit_test());
+    gpm2_input.controls[index_type8].disabled = 0;
+
+    gpm2_input_mouse_down();
+    gpm2_input_tracef("mouse_down type=8 active=%d timer=10 interval=500", gpm2_input.active_control);
+    gpm2_m2_input_timer(state, 10);
+    gpm2_m2_input_timer(state, 11);
+    gpm2_input_mouse_up();
+    gpm2_input_tracef("mouse_up active=%d killed=10,11", gpm2_input.active_control);
+
+    state->mouse_x = 10;
+    state->mouse_y = 50;
+    gpm2_input_mouse_down();
+    gpm2_input_tracef("type4_activate immediate=1 capture=%d active=%d",
+                      gpm2_input.capture, gpm2_input.active_control);
+    gpm2_m2_input_close_trace();
+    return 0;
+}

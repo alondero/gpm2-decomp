@@ -20,6 +20,7 @@ def main():
     for script in (ROOT / "tools").glob("*.py"):
         py_compile.compile(str(script), doraise=True)
     run([sys.executable, "tools/build_wing32_shim.py"])
+    run([sys.executable, "tools/build_boot.py"])
     test = run([str(ROOT / "build" / "wing32-shim-test.exe")], cwd=ROOT / "runtime" / "shim")
     if test.stdout.strip() != "ok":
         raise SystemExit(f"unexpected native test output: {test.stdout!r}")
