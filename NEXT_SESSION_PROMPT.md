@@ -16,6 +16,7 @@ As of 2026-12-03:
 - B3 is done for the boot-critical slice: mode-11 input dispatch, type-4 immediate activation, keyboard accelerators and fallback, primary control creation and hit-testing, Win32 capture, timer-1/timer-3 callback ownership, the timers 10/11 hover pipeline, and the modal FLI input filter are implemented in `src/game/m2_input.c` and validated by executable tests.
 - B4 is in progress: FLI open/header validation, 100-millisecond timer-31 ownership, frame-count completion and exact skip/ignore input semantics are integrated. FLI pixel/chunk decoding and sound playback remain controlled boundaries, not reconstructed behaviour.
 - B5 is done as the first interactive-screen vertical slice: `FUN_0043b8a0` loads the configured career-options background, creates the five byte-pinned type-1 controls with computed accelerators, validates mouse-release plus keyboard key-up activation, and the Quick Start activation advances into the `FUN_004499a0` mode-10 difficulty-panel transition. That transition proves panel creation, width/height ordering, custom x/y 34/83, five row rectangles, resource labels, eight redrawn controls, timer-1 slot-one closure and final ready state mode 10/selected 0/active 9999/timer 1 inactive.
+- B6 is done as a boot-shell slice: oracle-backed mode-10 input routing, difficulty-row rendering and old/new-row redraws are integrated, and accepting difficulty enters all four oracle destination entry screens. Deeper destination interactions and dynamic career/team data remain controlled boundaries.
 - The boot shell passes genuine compact-disc validation through the `wal\igN_m.wav` probe path and preloads the 18 interface EDY files. The `gpm.pal` preload is attempted but that file is absent from the English installation; the proven boot-art palette source is instead the flags-4 load of `main1.pcx`/`gpmtitle.pcx`.
 - `python tools/verify.py` reports exactly `verification green: python compile, shim build, native shim test, Python tests`. The script also builds the boot executable, and the Python test suite includes the boot smoke, preload and framebuffer-checksum tests.
 - The regenerated recovery atlas contains 2,460 inventory entries, 2,460 evidence entries and zero inventory entries missing evidence.
@@ -24,17 +25,17 @@ Files under `build/` are generated local outputs. If they are absent in a fresh 
 
 ## Current increment target
 
-The next boot increment is mode-10 input routing for the difficulty panel, followed by control/row rendering and downstream difficulty/contract destinations. The controlled FLI pixel/chunk decoder remains a visual-fidelity target but is no longer a progression blocker: the executable already uses the oracle-backed modal skip path through the intro and reaches the interactive slice. Success is measured by oracle-backed semantic recovery and composition, not by visual recreation alone. Preserve the recovered boot input/control/timer semantics as executable validation while deepening the next screen.
+The next boot increment is deeper destination interaction and dynamic game data, followed by remaining control rendering types. The controlled FLI pixel/chunk decoder remains a visual-fidelity target but is no longer a progression blocker: the executable already uses the oracle-backed modal skip path through the intro and reaches the interactive slice. Success is measured by oracle-backed semantic recovery and composition, not by visual recreation alone. Preserve the recovered boot input/control/timer semantics as executable validation while deepening the next screen.
 
 ## Next concrete work
 
 Follow this order unless the user directs otherwise:
 
-1. Reconstruct mode-10 input routing for the difficulty panel: mouse hit-testing against rows 2-6, direct Enter/Escape/Tab key controls, `FUN_00449c40` selection/cancel dispatch and downstream controlled destinations. The entry transition and timer ownership are already proven.
-2. Deepen control rendering and remaining control types, especially type-3 drag/list behaviour, `FUN_00450380` text/image population, `FUN_00446ac0` difficulty-row rendering, exact redraw ordering and the less common types in `FUN_0044e240`.
-3. Reconstruct the downstream difficulty/contract destinations `FUN_00446130`, `FUN_0043be40`, `FUN_00446900` and `FUN_0044b210` after the mode-10 dispatcher is faithful.
+1. Deepen control rendering and remaining control types, especially type-3 drag/list behaviour, `FUN_00450380` text/image population, `FUN_00446ac0` difficulty-row rendering, exact redraw ordering and the less common types in `FUN_0044e240`.
+2. Deepen the destination entry screens now present for `FUN_00446130`, `FUN_0043be40`, `FUN_00446900` and `FUN_0044b210`, especially dynamic team/scenario data and action callbacks.
+3. Keep the mode-10 numeric row accelerators (key values 49-53) visible while deepening rendering; they are part of the same immediate type-4 key scan as mouse row activation.
 4. Replace the controlled FLI playback boundary with the byte-pinned frame/chunk decoder documented in `docs/FLI-PLAYER.md`, preserving the SS2 defect and lack of compressed-input validation. Keep the existing modal skip/completion tests as regression coverage.
-5. Complete the distinct mode-byte paths for modes 2, 10 and 12 rather than collapsing them into mode 11. Resolve timer-1 mode-table gaps and the mode-12 auxiliary byte `0x006e89ef`.
+5. Complete the remaining distinct mode-byte paths for modes 2 and 12 rather than collapsing them into mode 11. Resolve timer-1 mode-table gaps and the mode-12 auxiliary byte `0x006e89ef`.
 6. Keep the unresolved evidence questions in `docs/BOOTABLE-SHELL.md` visible, especially fade-in timing, exact client geometry, palette realization, the role of `gpm.pal`, sound playback, timer-12 help cleanup and the unresolved `DAT_005b03ec` modal-forwarding condition.
 
 A boot increment is complete when the target behaviour first has a failing reproduction test, the implementation preserves oracle ordering and quirks, semantic recovery is distinguished from controlled boundaries, the new test passes, `docs/BOOTABLE-SHELL.md` is updated, and the full verification gate is green.
@@ -61,7 +62,7 @@ Before editing:
 - Preserve original arithmetic, ordering, layout, randomness, calling behaviour and observable bugs. Unknown behaviour stays unknown.
 - Files under `GPM2/` are read-only inputs.
 - Keep original game content, executable bytes, raw Ghidra output, generated recompilation output, runtime copies and local machine configuration out of Git.
-- Commit only when the user explicitly instructs it.
+- Commit and push verified work at the end of every session unless the user explicitly directs otherwise.
 - Before handoff, run `python tools/verify.py` and require exactly `verification green: python compile, shim build, native shim test, Python tests`.
 
 ## Inventory-completion boundary

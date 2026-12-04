@@ -65,6 +65,18 @@ def wait_for_trace(path, needle, process, timeout=8):
     pytest.fail(f"timed out waiting for trace {needle!r}; trace={trace_lines(path)!r}")
 
 
+def wait_for_trace_count(path, needle, count, process, timeout=8):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        lines = trace_lines(path)
+        if sum(needle in line for line in lines) >= count:
+            return lines
+        if process.poll() is not None:
+            pytest.fail(f"boot process exited before {count} trace copies of {needle!r}; trace={lines!r}")
+        time.sleep(0.05)
+    pytest.fail(f"timed out waiting for {count} trace copies of {needle!r}; trace={trace_lines(path)!r}")
+
+
 def wait_for_window(process):
     deadline = time.time() + 8
     while time.time() < deadline:
@@ -321,6 +333,8 @@ def test_quick_start_activation_advances_to_difficulty_selection(boottrace_proce
             "panel_mode_write mode=10",
             "panel_create FUN_00405b30 title=SELECT DIFFICULTY width=280 height=320 flags=0 draw=FUN_00449a90 action=FUN_00449c40",
             "difficulty_panel_position x=34 y=83 flags=32",
+            "difficulty_standard_control index=0 left=210 top=355",
+            "difficulty_standard_control index=1 left=130 top=355",
             "difficulty_row index=2 selection=0 left=34 top=113 right=226 bottom=141 id=49",
             "difficulty_row index=3 selection=1 left=34 top=145 right=226 bottom=173 id=50",
             "difficulty_row index=4 selection=2 left=34 top=177 right=226 bottom=205 id=51",
@@ -329,6 +343,226 @@ def test_quick_start_activation_advances_to_difficulty_selection(boottrace_proce
             "difficulty_key_control index=7 key=16393",
             "difficulty_draw FUN_00449a90 title=SELECT DIFFICULTY rows=5 selected=0 labels=Rookie|Amateur|Semi Pro|Pro|Ace",
             "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+        ],
+    )
+
+
+def reach_difficulty_panel_for_menu_row(process, hwnd, y):
+    reach_first_interactive_screen(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, y)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, y)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, y)
+    return wait_for_trace(
+        TRACE, "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive", process
+    )
+
+
+def reach_difficulty_panel(process, hwnd):
+    return reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+
+
+def test_mode10_difficulty_rows_render_panel_cells_and_text(boottrace_process):
+    process, hwnd = boottrace_process
+    lines = reach_difficulty_panel(process, hwnd)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_draw FUN_00449a90 title=SELECT DIFFICULTY rows=5 selected=0",
+            "difficulty_row_render selection=0 selected=1 first_cell=12 cells=6 x=34 y=113",
+            "difficulty_row_render selection=1 selected=0 first_cell=9 cells=6 x=34 y=145",
+            "difficulty_row_render selection=4 selected=0 first_cell=9 cells=6 x=34 y=241",
+            "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+        ],
+    )
+    assert any("difficulty_row_text selection=0 text=Rookie x=115 y=120" in line for line in lines)
+    assert any("difficulty_row_text selection=1 text=Amateur x=109 y=151" in line for line in lines)
+
+
+def test_mode10_mouse_down_selects_difficulty_row_immediately(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 215)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 215)
+    lines = wait_for_trace(TRACE, "difficulty_selection previous=0 selected=3", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+            "panel_input kind=lbutton_down x=100 y=215",
+            "panel_hit index=5 type=4",
+            "panel_action active=5 input_state=0",
+            "difficulty_selection previous=0 selected=3",
+            "difficulty_row_render selection=0 selected=0 first_cell=9 cells=6 x=34 y=113",
+            "difficulty_row_render selection=3 selected=1 first_cell=12 cells=6 x=34 y=209",
+        ],
+    )
+    assert not any("panel_input kind=lbutton_up" in line for line in lines)
+
+
+def test_mode10_tab_cycles_difficulty_and_wraps(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel(process, hwnd)
+
+    post_key(hwnd, WM_KEYDOWN, 0x09)
+    lines = wait_for_trace(TRACE, "difficulty_selection previous=0 selected=1", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+            "panel_input kind=keydown key=9",
+            "panel_key_match index=7 type=4 key=16393",
+            "panel_action active=7 input_state=0",
+            "difficulty_selection previous=0 selected=1",
+        ],
+    )
+    post_key(hwnd, WM_KEYUP, 0x09)
+
+    for previous, selected in ((1, 2), (2, 3), (3, 4), (4, 0)):
+        post_key(hwnd, WM_KEYDOWN, 0x09)
+        wait_for_trace(
+            TRACE, f"difficulty_selection previous={previous} selected={selected}", process
+        )
+        post_key(hwnd, WM_KEYUP, 0x09)
+
+
+def test_mode10_enter_accepts_selection_to_controlled_quick_start_destination(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel(process, hwnd)
+
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace(TRACE, "difficulty_accept selected=0 target=FUN_00446130 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+            "panel_input kind=keydown key=13",
+            "panel_key_match index=0 type=1 key=16397",
+            "panel_input kind=keyup key=13",
+            "panel_action active=0 input_state=0",
+            "difficulty_accept selected=0 target=FUN_00446130 controlled=1",
+        ],
+    )
+
+
+def test_short_term_contract_accepts_into_scenario_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 210)
+
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace(TRACE, "scenario_ready mode=10 selected=0 active=9999", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_accept selected=0 target=FUN_00446900",
+            "scenario_entry FUN_00446900 selected=0",
+            "panel_create FUN_00405b30 title=SHORT TERM CONTRACTS width=480 height=288 flags=0 draw=FUN_004469f0 action=FUN_00446e70",
+            "scenario_panel_position x=15 y=34 flags=32",
+            "scenario_standard_control index=0 left=415 top=274",
+            "scenario_standard_control index=1 left=335 top=274",
+            "scenario_row index=2 selection=0 left=35 top=89 right=195 bottom=121 id=49",
+            "scenario_row index=6 selection=4 left=35 top=229 right=195 bottom=261 id=53",
+            "scenario_key_control index=7 key=16393",
+            "scenario_draw FUN_004469f0 title=SHORT TERM CONTRACTS rows=5 selected=0 labels=PUT IT RIGHT|DEVICES & DESIRES|THE DRIVER|EXTRA POWER|TOMORROW THE WORLD",
+            "scenario_ready mode=10 selected=0 active=9999",
+        ],
+    )
+
+
+def press_difficulty_enter(process, hwnd):
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+
+
+def test_long_term_contract_accepts_into_team_selection_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 175)
+    press_difficulty_enter(process, hwnd)
+    lines = wait_for_trace(TRACE, "team_selection_ready mode=10 active=9999", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_accept selected=0 target=FUN_0043be40",
+            "team_selection_entry FUN_0043be40 difficulty=0 selected=2",
+            "panel_create FUN_00405b30 title=TEAM SELECTION width=344 height=390 flags=0 draw=FUN_0043bff0 action=FUN_0043c260",
+            "team_selection_panel_position x=15 y=34 flags=32",
+            "team_selection_row index=2 team=0 left=33 top=64 right=317 bottom=80 id=49",
+            "team_selection_row index=14 team=12 left=33 top=268 right=317 bottom=284 id=61",
+            "team_selection_ready mode=10 active=9999",
+        ],
+    )
+
+
+def test_link_play_accepts_into_link_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 245)
+    press_difficulty_enter(process, hwnd)
+    lines = wait_for_trace(TRACE, "link_play_ready mode=10 active=9999", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_accept selected=0 target=FUN_0044b210",
+            "link_play_entry FUN_0044b210",
+            "link_play_cleanup FUN_00504ca0 controlled=1",
+            "loader file=callcanc.edy bytes=21120",
+            "panel_create FUN_00405b30 title=LINK PLAY width=288 height=224 flags=0 draw=FUN_0044b5f0 action=FUN_0044bad0",
+            "link_play_control index=0 left=570 top=409 key=16411",
+            "link_play_control index=1 left=500 top=409 key=50",
+            "link_play_control index=2 left=430 top=409 key=49",
+            "link_play_key_control index=3 key=16393",
+            "link_play_key_control index=4 key=16393",
+            "directplay_enumerate callback=FUN_0044b3c0 controlled=1",
+            "link_play_ready mode=10 active=9999",
+        ],
+    )
+
+
+def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    lines = wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_accept selected=0 target=FUN_00446130",
+            "quick_start_entry FUN_00446130",
+            "loader file=compicon.edy bytes=40960",
+            "control_init count=1 active=9999 mode=11",
+            "quick_start_control index=0 type=3 key=16397",
+            "quick_start_control index=1 type=3 key=16411",
+            "quick_start_control text=Change Logo key=108",
+            "quick_start_control text=Select Team key=115",
+            "quick_start_ready mode=11 active=9999",
+        ],
+    )
+
+
+def test_mode10_escape_closes_panel_and_returns_to_career_options(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel(process, hwnd)
+
+    post_key(hwnd, WM_KEYDOWN, 0x1B)
+    wait_for_trace(TRACE, "panel_key_match index=1 type=1 key=16411", process)
+    post_key(hwnd, WM_KEYUP, 0x1B)
+    lines = wait_for_trace_count(TRACE, "menu_ready timers=none mode=11", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "difficulty_ready mode=10 selected=0 active=9999 timer1=inactive",
+            "panel_input kind=keydown key=27",
+            "panel_key_match index=1 type=1 key=16411",
+            "panel_input kind=keyup key=27",
+            "panel_action active=1 input_state=0",
+            "difficulty_cancel target=FUN_0043b8a0",
+            "panel_close FUN_00406e20 flags=4 mode=11",
+            "menu_entry FUN_0043b8a0",
+            "menu_ready timers=none mode=11",
         ],
     )
 

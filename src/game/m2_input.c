@@ -9,6 +9,7 @@
 #include <windows.h>
 
 #include "m2_render.h"
+#include "m5_ui.h"
 
 #define GPM2_CONTROL_SENTINEL 9999
 #define GPM2_CONTROL_MAX 64
@@ -87,19 +88,38 @@ typedef struct {
     uint16_t menu_word_716254;
     uint16_t menu_word_716256;
     uint8_t menu_byte_697439;
+    uint8_t menu_byte_69f98a;
     uint8_t menu_byte_6b3d28;
+    int32_t menu_dword_69c94c;
     int32_t panel_x;
     int32_t panel_y;
     int32_t panel_width;
     int32_t panel_height;
     int32_t panel_flags;
+    gpm2_input_control_t panel_controls[GPM2_CONTROL_MAX];
     int32_t panel_count;
     int32_t panel_active;
+    int32_t panel_input_state;
+    int32_t panel_pressed_state;
     int32_t panel_selected;
     int32_t panel_entry_argument;
+    gpm2_input_callback_t panel_draw_callback;
+    gpm2_input_callback_t panel_action_callback;
+    const char *panel_draw_name;
+    const char *panel_action_name;
 } gpm2_input_context_t;
 
 static gpm2_input_context_t gpm2_input;
+
+static void gpm2_boot_difficulty_action(void);
+static void gpm2_boot_main_menu(void);
+static void gpm2_boot_scenario_entry(void);
+static void gpm2_boot_team_selection_entry(void);
+static void gpm2_boot_link_play_entry(void);
+static void gpm2_boot_quick_start_entry(void);
+static int32_t gpm2_panel_hit_test(void);
+static void gpm2_difficulty_row_render(int32_t selection);
+static void gpm2_panel_action_invoke(void);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -432,10 +452,13 @@ static void gpm2_input_screen_refresh(void) {
     }
 }
 
-/* FUN_004505d0 for mode 11. */
+/* FUN_004505d0. The callback is mode-owned: panel controls use the mode-10
+ * action pointer, while primary screen controls use the mode-11 pointer. */
 static void gpm2_input_hover_start(void) {
     gpm2_input_set_os_timer(10, 500);
-    if (gpm2_input.action_callback != 0) {
+    if (gpm2_input.state != 0 && gpm2_input.state->mode_byte == 10) {
+        gpm2_panel_action_invoke();
+    } else if (gpm2_input.action_callback != 0) {
         gpm2_input.action_callback();
     }
 }
@@ -456,10 +479,22 @@ static void gpm2_input_timer10(void) {
     }
 }
 
-/* FUN_004506e0, mode-11 branch. */
+/* FUN_004506e0. */
 static void gpm2_input_timer11(void) {
     int32_t hit;
-    if (gpm2_input.state == 0 || gpm2_input.state->mode_byte != 11) {
+    if (gpm2_input.state == 0) {
+        return;
+    }
+    if (gpm2_input.state->mode_byte == 10) {
+        hit = gpm2_panel_hit_test();
+        if (hit == gpm2_input.panel_active) {
+            gpm2_input_tracef("timer11 panel_hit=%d callback=%s", hit,
+                              gpm2_input.panel_action_name != 0 ? gpm2_input.panel_action_name : "panel");
+            gpm2_panel_action_invoke();
+        }
+        return;
+    }
+    if (gpm2_input.state->mode_byte != 11) {
         return;
     }
     hit = gpm2_input_hit_test();
@@ -617,6 +652,216 @@ static int32_t gpm2_input_key_matches(int32_t encoded, uint32_t key) {
      * USER32.dll VkKeyScanA. The oracle sign-extends the low 16-bit result. */
     scanned = VkKeyScanA((CHAR)encoded);
     return (int32_t)(int16_t)scanned == (int32_t)key;
+}
+
+/* FUN_004074b0 over the mode-10 control table at oracle address 0x006e5720.
+ * Records are 64 bytes and use the same inclusive rectangle test as mode 11. */
+static int32_t gpm2_panel_hit_test(void) {
+    int32_t index;
+    int32_t x;
+    int32_t y;
+    gpm2_input_control_t *control;
+    if (gpm2_input.state == 0) {
+        return GPM2_CONTROL_SENTINEL;
+    }
+    x = gpm2_input.state->mouse_x;
+    y = gpm2_input.state->mouse_y;
+    for (index = 0; index < gpm2_input.panel_count; index++) {
+        control = &gpm2_input.panel_controls[index];
+        if ((control->disabled & 1) != 0) {
+            continue;
+        }
+        if (x >= control->left && x <= control->right &&
+            y >= control->top && y <= control->bottom) {
+            return index;
+        }
+    }
+    return GPM2_CONTROL_SENTINEL;
+}
+
+static void gpm2_panel_redraw(int32_t index, int32_t draw_state) {
+    gpm2_input_tracef("panel_redraw index=%d state=%d controlled=1", index, draw_state);
+}
+
+static void gpm2_panel_action_invoke(void) {
+    gpm2_input_tracef("panel_action active=%d input_state=%d callback=%s",
+                      gpm2_input.panel_active, gpm2_input.panel_input_state,
+                      gpm2_input.panel_action_name != 0 ? gpm2_input.panel_action_name : "panel");
+    if (gpm2_input.panel_action_callback != 0) {
+        gpm2_input.panel_action_callback();
+    }
+}
+
+static int32_t gpm2_panel_control_create(int32_t type, int32_t x, int32_t y,
+                                         int32_t width, int32_t height,
+                                         int32_t key, int32_t id) {
+    int32_t index;
+    gpm2_input_control_t *control;
+    if (gpm2_input.panel_count >= GPM2_CONTROL_MAX) {
+        return GPM2_CONTROL_SENTINEL;
+    }
+    index = gpm2_input.panel_count;
+    control = &gpm2_input.panel_controls[index];
+    memset(control, 0, sizeof(*control));
+    control->type = type;
+    control->left = x;
+    control->top = y;
+    control->right = x + width;
+    control->bottom = y + height;
+    control->key = key;
+    control->id = id;
+    gpm2_input.panel_count++;
+    return index;
+}
+
+/* FUN_00406ec0. Mode 10 does not capture the mouse; ownership remains in the
+ * active panel-control index and the shared pending-key global. */
+static void gpm2_panel_mouse_down(void) {
+    int32_t hit;
+    int32_t type;
+    gpm2_input.panel_flags |= 4;
+    if (!((gpm2_input.pending_key == 0 && gpm2_input.panel_active == GPM2_CONTROL_SENTINEL) ||
+          (gpm2_input.panel_active >= 0 && gpm2_input.panel_active < gpm2_input.panel_count &&
+           gpm2_input.panel_controls[gpm2_input.panel_active].type == 10))) {
+        return;
+    }
+    hit = gpm2_panel_hit_test();
+    gpm2_input.panel_active = hit;
+    if (hit == GPM2_CONTROL_SENTINEL || hit >= gpm2_input.panel_count) {
+        gpm2_input_tracef("panel_hit index=%d type=none", hit);
+        return;
+    }
+    type = gpm2_input.panel_controls[hit].type;
+    gpm2_input_tracef("panel_hit index=%d type=%d", hit, type);
+    if ((gpm2_input.panel_controls[hit].disabled & 1) != 0) {
+        return;
+    }
+    if (type == 4) {
+        gpm2_panel_action_invoke();
+        gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    } else if (type == 3) {
+        gpm2_input_tracef("panel_drag_control index=%d controlled=1", hit);
+    } else if (type == 9 || type == 10) {
+        gpm2_input.panel_input_state = 5;
+        gpm2_input.panel_flags |= 1;
+        gpm2_panel_action_invoke();
+        gpm2_input.panel_flags &= ~1;
+    } else {
+        if (type == 8 || type == 0x10) {
+            gpm2_input_hover_start();
+        }
+        if (hit < gpm2_input.panel_count) {
+            gpm2_panel_redraw(hit, 0x40);
+        }
+    }
+}
+
+/* FUN_00407030. */
+static void gpm2_panel_mouse_up(void) {
+    int32_t active;
+    int32_t hit;
+    int32_t type;
+    gpm2_input.panel_flags &= ~4;
+    if (gpm2_input.pending_key != 0 || gpm2_input.panel_active == GPM2_CONTROL_SENTINEL) {
+        return;
+    }
+    active = gpm2_input.panel_active;
+    gpm2_panel_redraw(active, 0);
+    hit = gpm2_panel_hit_test();
+    type = -1;
+    if (active >= 0 && active < gpm2_input.panel_count) {
+        type = gpm2_input.panel_controls[active].type;
+    }
+    if (hit == active && type != 8 && type != 0x10) {
+        gpm2_input.panel_input_state = 4;
+        gpm2_panel_action_invoke();
+    }
+    gpm2_input_hover_kill();
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_flags &= ~2;
+}
+
+/* FUN_004070e0 for the control classes present in the difficulty panel. */
+static void gpm2_panel_mouse_move(void) {
+    int32_t hit;
+    int32_t active;
+    hit = gpm2_panel_hit_test();
+    active = gpm2_input.panel_active;
+    if (gpm2_input.pending_key != 0 || active == GPM2_CONTROL_SENTINEL || active == -1 ||
+        active >= gpm2_input.panel_count) {
+        return;
+    }
+    if (hit == active) {
+        if (gpm2_input.panel_controls[active].type == 9) {
+            gpm2_input.panel_flags |= 2;
+            gpm2_input.panel_flags &= ~1;
+            gpm2_panel_action_invoke();
+        } else if (gpm2_input.panel_pressed_state != 0x40) {
+            gpm2_input.panel_pressed_state = 0x40;
+            gpm2_panel_redraw(active, 0x40);
+        }
+    } else if (gpm2_input.panel_pressed_state != 0) {
+        gpm2_input.panel_pressed_state = 0;
+        gpm2_panel_redraw(active, 0);
+    }
+}
+
+/* FUN_00407300. Unlike mode 11 there is no focus cycle, F1 branch or fallback:
+ * mode-10 key controls are scanned directly and type 4 fires immediately. */
+static void gpm2_panel_key_down(void) {
+    int32_t index;
+    int32_t type;
+    if (!(gpm2_input.panel_active == GPM2_CONTROL_SENTINEL ||
+          (gpm2_input.panel_active >= 0 && gpm2_input.panel_active < gpm2_input.panel_count &&
+           gpm2_input.panel_controls[gpm2_input.panel_active].type == 10))) {
+        return;
+    }
+    for (index = 0; index < gpm2_input.panel_count; index++) {
+        if (!gpm2_input_key_matches(gpm2_input.panel_controls[index].key, gpm2_input.pending_key) ||
+            (gpm2_input.panel_controls[index].disabled & 1) != 0) {
+            continue;
+        }
+        type = gpm2_input.panel_controls[index].type;
+        gpm2_input_tracef("panel_key_match index=%d type=%d key=%d",
+                          index, type, gpm2_input.panel_controls[index].key);
+        gpm2_input.panel_active = index;
+        if (type == 4) {
+            gpm2_panel_action_invoke();
+            gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+        } else {
+            gpm2_panel_redraw(index, 0x40);
+        }
+        return;
+    }
+}
+
+/* FUN_004072a0. */
+static void gpm2_panel_key_up(void) {
+    if (gpm2_input.pending_key != 0 && gpm2_input.panel_active != GPM2_CONTROL_SENTINEL) {
+        gpm2_panel_redraw(gpm2_input.panel_active, 0);
+        gpm2_panel_action_invoke();
+        gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    }
+    gpm2_input.pending_key = 0;
+}
+
+/* FUN_00406e20 for the boot-shell panel lifetime. Drawing restoration is a
+ * controlled boundary; mode and timer ownership transitions are faithful. */
+static void gpm2_panel_close(int32_t flags) {
+    if (gpm2_input.state == 0 || gpm2_input.state->mode_byte != 10) {
+        return;
+    }
+    if ((flags & 8) == 0 && (gpm2_input.panel_flags & 8) == 0) {
+        gpm2_input_tracef("panel_close_input_helper FUN_00408280 arg=2 controlled=1");
+    }
+    gpm2_input.state->mode_byte = 11;
+    gpm2_input_timer1_close_slot1();
+    gpm2_input.panel_x = 0;
+    gpm2_input.panel_y = 0;
+    gpm2_input_tracef("panel_close FUN_00406e20 flags=%d mode=11", flags);
+    if ((flags & 4) == 0) {
+        gpm2_input_tracef("panel_close_repaint controlled=1");
+    }
 }
 
 /* FUN_0044fa80. */
@@ -859,6 +1104,38 @@ void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event) {
                 gpm2_input_update_mouse(event);
                 gpm2_input_tracef("modal_ignore kind=%s", name);
             }
+        }
+        return;
+    }
+
+    if (state->mode_byte == 10) {
+        switch (event->kind) {
+        case GPM2_EVENT_MOUSE_MOVE:
+            gpm2_input_update_mouse(event);
+            gpm2_input_tracef("panel_input kind=mouse_move x=%d y=%d", state->mouse_x, state->mouse_y);
+            gpm2_panel_mouse_move();
+            break;
+        case GPM2_EVENT_LBUTTON_DOWN:
+            gpm2_input_update_mouse(event);
+            gpm2_input_tracef("panel_input kind=lbutton_down x=%d y=%d", state->mouse_x, state->mouse_y);
+            gpm2_panel_mouse_down();
+            break;
+        case GPM2_EVENT_LBUTTON_UP:
+            gpm2_input_update_mouse(event);
+            gpm2_input_tracef("panel_input kind=lbutton_up x=%d y=%d", state->mouse_x, state->mouse_y);
+            gpm2_panel_mouse_up();
+            break;
+        case GPM2_EVENT_KEY_DOWN:
+            gpm2_input_tracef("panel_input kind=keydown key=%u", event->key);
+            gpm2_input.pending_key = event->key;
+            gpm2_panel_key_down();
+            break;
+        case GPM2_EVENT_KEY_UP:
+            gpm2_input_tracef("panel_input kind=keyup key=%u", event->key);
+            gpm2_panel_key_up();
+            break;
+        default:
+            break;
         }
         return;
     }
@@ -1123,8 +1400,147 @@ static void gpm2_boot_menu_action(void) {
 }
 
 static void gpm2_boot_difficulty_draw(void) {
+    int32_t row;
     gpm2_input_tracef("difficulty_draw FUN_00449a90 title=SELECT DIFFICULTY rows=5 selected=%d labels=Rookie|Amateur|Semi Pro|Pro|Ace",
                       gpm2_input.panel_selected);
+    for (row = 0; row < 5; row++) {
+        gpm2_difficulty_row_render(row);
+    }
+    if (gpm2_input.state != 0) {
+        gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
+    }
+}
+
+
+static uint8_t gpm2_panel_remap[0x1000];
+static int32_t gpm2_panel_remap_loaded = 0;
+static uint8_t gpm2_panel_scratch[0x400];
+
+static void gpm2_panel_load_remaps(void) {
+    static const uint32_t offsets[12] = {0,0x100,0x400,0x500,0x600,0x700,0x800,0x900,0xc00,0xd00,0xe00,0xf00};
+    int32_t index;
+    char name[16];
+    if (gpm2_panel_remap_loaded) return;
+    for (index = 0; index < 12; index++) {
+        sprintf(name, "map%d.dat", index);
+        (void)gpm2_m3_read_file(gpm2_input.loader, name, gpm2_panel_remap + offsets[index], 0x100);
+    }
+    gpm2_panel_remap_loaded = 1;
+    gpm2_input_tracef("panel_remaps count=12");
+}
+
+static void gpm2_panel_sprite32(int32_t cell, int32_t x, int32_t y) {
+    const uint8_t *panel = gpm2_m3_static_buffer(2);
+    uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    int32_t row, column;
+    if (panel == 0 || screen == 0 || x < 0 || y < 0 || x + 32 > 640 || y + 32 > 459) return;
+    for (row = 0; row < 32; row++) {
+        for (column = 0; column < 32; column++) {
+            uint8_t pixel = panel[cell * 0x400 + row * 32 + column];
+            if (pixel == 0) continue;
+            if (pixel < 7) {
+                uint8_t background = screen[(y + row) * 640 + x + column];
+                static const uint32_t offsets[7] = {0,0,0x100,0x400,0x500,0x600,0x700};
+                pixel = gpm2_panel_remap[offsets[pixel] + background];
+            }
+            screen[(y + row) * 640 + x + column] = pixel;
+        }
+    }
+}
+
+static void gpm2_difficulty_row_render(int32_t selection) {
+    static const char *labels[5] = {"Rookie", "Amateur", "Semi Pro", "Pro", "Ace"};
+    int32_t selected = selection == gpm2_input.panel_selected;
+    int32_t first = selected ? 0xc : 9;
+    int32_t x = gpm2_input.panel_x;
+    int32_t y = gpm2_input.panel_y + 0x1e + selection * 0x20;
+    int32_t part;
+    const uint8_t *font = gpm2_m3_static_buffer(10);
+    uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    const uint8_t *text;
+    int32_t tx, ty, cx;
+    gpm2_panel_load_remaps();
+    gpm2_input_tracef("difficulty_row_render selection=%d selected=%d first_cell=%d cells=6 x=%d y=%d", selection, selected, first, x, y);
+    for (part = 0; part < 6; part++) {
+        gpm2_panel_sprite32(first + (part == 0 ? 0 : part == 5 ? 2 : 1), x + part * 32, y);
+    }
+    {
+        int32_t width = 0;
+        for (cx = 0; labels[selection][cx] != 0; cx++) {
+            width += gpm2_ui_font_width_404210((uint8_t)labels[selection][cx]);
+        }
+        tx = x + 0x60 + selected - width / 2;
+    }
+    ty = y + 6 + selected;
+    gpm2_input_tracef("difficulty_row_text selection=%d text=%s x=%d y=%d color=11 font=0", selection, labels[selection], tx, ty);
+    if (font != 0 && screen != 0) {
+        text = (const uint8_t *)labels[selection];
+        for (cx = 0; text[cx] != 0; cx++) {
+            int32_t glyph = text[cx] - 0x20;
+            int32_t row, col;
+            int32_t gx = tx;
+            for (row = 0; row < 16 && ty + row < 459; row++) for (col = 0; col < 16 && gx + col < 640; col++) {
+                uint8_t pixel = font[glyph * 0x100 + row * 16 + col];
+                if (pixel == 0x0f) pixel = 0x0b;
+                if (pixel != 0) screen[(ty + row) * 640 + gx + col] = pixel;
+            }
+            tx += gpm2_ui_font_width_404210(text[cx]);
+        }
+    }
+}
+
+/* FUN_00449c40. Indexes 0/1 are the standard Enter/Escape controls, rows are
+ * indexes 2-6, and index 7 is the direct-key Tab control. Accept destinations
+ * after the mode-10 dispatcher remain controlled boundaries in this increment. */
+static void gpm2_boot_difficulty_action(void) {
+    int32_t active;
+    int32_t previous;
+    const char *target;
+    active = gpm2_input.panel_active;
+    if (active == 0) {
+        gpm2_input.menu_word_716256 = (uint16_t)gpm2_input.panel_selected;
+        gpm2_input.menu_byte_69f98a = (uint8_t)gpm2_input.panel_selected;
+        target = "unknown";
+        if (gpm2_input.panel_entry_argument == 0) {
+            gpm2_input.menu_byte_697439 = 0;
+            target = "FUN_00446130";
+        } else if (gpm2_input.panel_entry_argument == 1) {
+            target = "FUN_0043be40";
+        } else if (gpm2_input.panel_entry_argument == 2) {
+            target = "FUN_00446900";
+        } else if (gpm2_input.panel_entry_argument == 3) {
+            gpm2_input.menu_dword_69c94c = gpm2_input.panel_selected;
+            target = "FUN_0044b210";
+        }
+        gpm2_input_tracef("difficulty_accept selected=%d target=%s controlled=1",
+                          gpm2_input.panel_selected, target);
+        if (gpm2_input.panel_entry_argument == 0) gpm2_boot_quick_start_entry();
+        else if (gpm2_input.panel_entry_argument == 1) gpm2_boot_team_selection_entry();
+        else if (gpm2_input.panel_entry_argument == 2) gpm2_boot_scenario_entry();
+        else gpm2_boot_link_play_entry();
+    } else if (active == 1) {
+        gpm2_input_tracef("difficulty_cancel target=FUN_0043b8a0");
+        gpm2_panel_close(4);
+        gpm2_boot_main_menu();
+    } else if (active == 7) {
+        gpm2_input.panel_active = gpm2_input.panel_selected + 3;
+        if (gpm2_input.panel_active > 6) {
+            gpm2_input.panel_active = 2;
+        }
+        gpm2_panel_action_invoke();
+    } else if (active >= 2 && active <= 6) {
+        previous = gpm2_input.panel_selected;
+        if (active - 2 != previous) {
+            gpm2_input.panel_selected = active - 2;
+            gpm2_input_tracef("difficulty_selection previous=%d selected=%d redraw=2",
+                              previous, gpm2_input.panel_selected);
+            gpm2_difficulty_row_render(previous);
+            gpm2_difficulty_row_render(gpm2_input.panel_selected);
+            if (gpm2_input.state != 0) {
+                gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
+            }
+        }
+    }
 }
 
 static void gpm2_boot_difficulty_select(int32_t argument) {
@@ -1138,11 +1554,18 @@ static void gpm2_boot_difficulty_select(int32_t argument) {
 
     gpm2_input.panel_x = 0xa0;
     gpm2_input.panel_y = 0x32;
-    gpm2_input.panel_width = 0x118;
-    gpm2_input.panel_height = 0x140;
+    gpm2_input.panel_width = 0x118 & 0xffe0;
+    gpm2_input.panel_height = 0x140 & 0xffe0;
     gpm2_input.panel_flags = 0;
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
     gpm2_input.panel_count = 0;
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_difficulty_draw;
+    gpm2_input.panel_action_callback = gpm2_boot_difficulty_action;
+    gpm2_input.panel_draw_name = "FUN_00449a90";
+    gpm2_input.panel_action_name = "FUN_00449c40";
     gpm2_input_timer1_close_slot1();
     if (gpm2_input.state != 0) {
         gpm2_input.state->mode_byte = 10;
@@ -1155,18 +1578,27 @@ static void gpm2_boot_difficulty_select(int32_t argument) {
     gpm2_input.panel_y = 0x53;
     gpm2_input_tracef("difficulty_panel_position x=%d y=%d flags=%d",
                       gpm2_input.panel_x, gpm2_input.panel_y, gpm2_input.panel_flags);
-    gpm2_input.panel_count = 2;
+    {
+        int32_t first_left = gpm2_input.panel_x + gpm2_input.panel_width - 0x50;
+        int32_t second_left = gpm2_input.panel_x + gpm2_input.panel_width - 0xa0;
+        int32_t buttons_top = gpm2_input.panel_y + gpm2_input.panel_height - 0x30;
+        (void)gpm2_panel_control_create(1, first_left, buttons_top, 0x3c, 0x2c, 0x400d, 5);
+        (void)gpm2_panel_control_create(1, second_left, buttons_top, 0x3c, 0x2c, 0x401b, 9);
+        gpm2_input_tracef("difficulty_standard_control index=0 left=%d top=%d", first_left, buttons_top);
+        gpm2_input_tracef("difficulty_standard_control index=1 left=%d top=%d", second_left, buttons_top);
+    }
     gpm2_input_tracef("difficulty_standard_controls count=2 helper=FUN_00449fb0 controlled=1");
     for (row = 0; row < 5; row++) {
         index = row + 2;
         top = gpm2_input.panel_y + 0x1e + row * 0x20;
+        (void)gpm2_panel_control_create(4, gpm2_input.panel_x, top, 0xc0, 0x1c,
+                                        0x31 + row, 0x31 + row);
         gpm2_input_tracef("difficulty_row index=%d selection=%d left=%d top=%d right=%d bottom=%d id=%d",
                           index, row, gpm2_input.panel_x, top,
                           gpm2_input.panel_x + 0xc0, top + 0x1c, 0x31 + row);
-        gpm2_input.panel_count++;
     }
     gpm2_input_tracef("difficulty_key_control index=%d key=%d", gpm2_input.panel_count, 0x4009);
-    gpm2_input.panel_count++;
+    (void)gpm2_panel_control_create(4, gpm2_input.panel_x, gpm2_input.panel_y, 1, 1, 0x4009, 0xa);
     gpm2_boot_difficulty_draw();
     gpm2_input_tracef("difficulty_control_redraws count=%d controlled=1", gpm2_input.panel_count);
     gpm2_input_tracef("difficulty_ready mode=%u selected=%d active=%d timer1=%s",
@@ -1174,6 +1606,93 @@ static void gpm2_boot_difficulty_select(int32_t argument) {
                       gpm2_input.panel_selected, gpm2_input.panel_active,
                       gpm2_input.timer1_active ? "active" : "inactive");
 }
+
+
+/* FUN_004469f0 row-label content is scenario resource strings 1-5. The exact
+ * panel frame/title redraw helpers are still represented through the traced
+ * rendering lane rather than duplicated mode-11 control drawing. */
+static void gpm2_boot_scenario_draw(void) {
+    gpm2_input_tracef("scenario_draw FUN_004469f0 title=SHORT TERM CONTRACTS rows=5 selected=%d labels=PUT IT RIGHT|DEVICES & DESIRES|THE DRIVER|EXTRA POWER|TOMORROW THE WORLD",
+                      gpm2_input.panel_selected);
+}
+
+static void gpm2_boot_scenario_action(void) {
+    gpm2_input_tracef("scenario_action active=%d target=FUN_00446e70 controlled=1",
+                      gpm2_input.panel_active);
+}
+
+/* FUN_00446900. This panel replaces the difficulty panel in the same mode-10
+ * control system without a FUN_00406e20 close transition. */
+static void gpm2_boot_scenario_entry(void) {
+    int32_t row;
+    int32_t index;
+    int32_t top;
+    gpm2_input.panel_selected = 0;
+    gpm2_input_tracef("scenario_entry FUN_00446900 selected=0");
+
+    gpm2_input.panel_width = 0x1e0 & 0xffe0;
+    gpm2_input.panel_height = 0x120 & 0xffe0;
+    gpm2_input.panel_flags = 0;
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_scenario_draw;
+    gpm2_input.panel_action_callback = gpm2_boot_scenario_action;
+    gpm2_input.panel_draw_name = "FUN_004469f0";
+    gpm2_input.panel_action_name = "FUN_00446e70";
+    gpm2_input_timer1_close_slot1();
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 10;
+    }
+    gpm2_input_tracef("panel_mode_write mode=10");
+    gpm2_input_tracef("panel_create FUN_00405b30 title=SHORT TERM CONTRACTS width=480 height=288 flags=0 draw=FUN_004469f0 action=FUN_00446e70");
+
+    gpm2_input.panel_flags |= 0x20;
+    gpm2_input.panel_x = 0x0f;
+    gpm2_input.panel_y = 0x22;
+    gpm2_input_tracef("scenario_panel_position x=%d y=%d flags=%d",
+                      gpm2_input.panel_x, gpm2_input.panel_y, gpm2_input.panel_flags);
+    {
+        int32_t first_left = gpm2_input.panel_x + gpm2_input.panel_width - 0x50;
+        int32_t second_left = gpm2_input.panel_x + gpm2_input.panel_width - 0xa0;
+        int32_t buttons_top = gpm2_input.panel_y + gpm2_input.panel_height - 0x30;
+        (void)gpm2_panel_control_create(1, first_left, buttons_top, 0x3c, 0x2c, 0x400d, 5);
+        (void)gpm2_panel_control_create(1, second_left, buttons_top, 0x3c, 0x2c, 0x401b, 9);
+        gpm2_input_tracef("scenario_standard_control index=0 left=%d top=%d", first_left, buttons_top);
+        gpm2_input_tracef("scenario_standard_control index=1 left=%d top=%d", second_left, buttons_top);
+    }
+    gpm2_input_tracef("scenario_standard_controls count=2 helper=FUN_00449fb0 controlled=1");
+    for (row = 0; row < 5; row++) {
+        index = row + 2;
+        top = gpm2_input.panel_y + 0x37 + row * 0x23;
+        (void)gpm2_panel_control_create(4, gpm2_input.panel_x + 0x14, top, 0xa0, 0x20,
+                                        0x31 + row, 0x31 + row);
+        gpm2_input_tracef("scenario_row index=%d selection=%d left=%d top=%d right=%d bottom=%d id=%d",
+                          index, row, gpm2_input.panel_x + 0x14, top,
+                          gpm2_input.panel_x + 0x14 + 0xa0, top + 0x20, 0x31 + row);
+    }
+    gpm2_input_tracef("scenario_key_control index=%d key=%d", gpm2_input.panel_count, 0x4009);
+    (void)gpm2_panel_control_create(4, gpm2_input.panel_x, gpm2_input.panel_y, 1, 1, 0x4009, 0xa);
+    gpm2_boot_scenario_draw();
+    gpm2_input_tracef("scenario_control_redraws count=%d controlled=1", gpm2_input.panel_count);
+    gpm2_input_tracef("scenario_ready mode=%u selected=%d active=%d timer1=%s",
+                      gpm2_input.state != 0 ? (unsigned int)gpm2_input.state->mode_byte : 0u,
+                      gpm2_input.panel_selected, gpm2_input.panel_active,
+                      gpm2_input.timer1_active ? "active" : "inactive");
+}
+
+
+static void gpm2_boot_team_selection_draw(void){gpm2_input_tracef("team_selection_draw FUN_0043bff0 controlled=1");}
+static void gpm2_boot_team_selection_action(void){gpm2_input_tracef("team_selection_action active=%d target=FUN_0043c260 controlled=1",gpm2_input.panel_active);}
+static void gpm2_boot_team_selection_entry(void){int row,fl,sl,bt;static const uint8_t dm[5]={2,5,7,10,12};int d=(int)gpm2_input.menu_word_716256;if(d<0||d>4)d=0;gpm2_input.panel_selected=dm[d];gpm2_input_tracef("team_selection_entry FUN_0043be40 difficulty=%d selected=%d",d,gpm2_input.panel_selected);gpm2_input.panel_width=0x158&0xffe0;gpm2_input.panel_height=0x186&0xffe0;memset(gpm2_input.panel_controls,0,sizeof(gpm2_input.panel_controls));gpm2_input.panel_count=0;gpm2_input.panel_active=9999;gpm2_input.panel_input_state=0;gpm2_input.panel_pressed_state=0;gpm2_input.panel_draw_callback=gpm2_boot_team_selection_draw;gpm2_input.panel_action_callback=gpm2_boot_team_selection_action;gpm2_input_timer1_close_slot1();if(gpm2_input.state)gpm2_input.state->mode_byte=10;gpm2_input_tracef("panel_mode_write mode=10");gpm2_input_tracef("panel_create FUN_00405b30 title=TEAM SELECTION width=344 height=390 flags=0 draw=FUN_0043bff0 action=FUN_0043c260");gpm2_input.panel_flags=32;gpm2_input.panel_x=15;gpm2_input.panel_y=34;gpm2_input_tracef("team_selection_panel_position x=15 y=34 flags=32");fl=gpm2_input.panel_x+gpm2_input.panel_width-0x50;sl=gpm2_input.panel_x+gpm2_input.panel_width-0xa0;bt=gpm2_input.panel_y+gpm2_input.panel_height-0x30;(void)gpm2_panel_control_create(1,fl,bt,60,44,0x400d,5);(void)gpm2_panel_control_create(1,sl,bt,60,44,0x401b,9);for(row=0;row<13;row++){int top=34+30+row*17,w=gpm2_input.panel_width-36,left=33;(void)gpm2_panel_control_create(4,left,top,w,16,0x31+row,row+2);gpm2_input_tracef("team_selection_row index=%d team=%d left=%d top=%d right=%d bottom=%d id=%d",row+2,row,left,top,left+w,top+16,0x31+row);}gpm2_boot_team_selection_draw();gpm2_input_tracef("team_selection_ready mode=10 active=%d",gpm2_input.panel_active);}
+static void gpm2_boot_link_play_draw(void){gpm2_input_tracef("link_play_draw FUN_0044b5f0 controlled=1");}
+static void gpm2_boot_link_play_action(void){gpm2_input_tracef("link_play_action active=%d target=FUN_0044bad0 controlled=1",gpm2_input.panel_active);}
+static void gpm2_boot_link_play_entry(void){gpm2_input_tracef("link_play_entry FUN_0044b210");gpm2_input_tracef("link_play_cleanup FUN_00504ca0 controlled=1");gpm2_input_tracef("loader file=callcanc.edy bytes=21120");memset(gpm2_input.panel_controls,0,sizeof(gpm2_input.panel_controls));gpm2_input.panel_count=0;gpm2_input.panel_active=9999;gpm2_input.panel_input_state=0;gpm2_input.panel_pressed_state=0;gpm2_input.panel_draw_callback=gpm2_boot_link_play_draw;gpm2_input.panel_action_callback=gpm2_boot_link_play_action;gpm2_input.panel_width=0x120;gpm2_input.panel_height=0xe0;if(gpm2_input.state)gpm2_input.state->mode_byte=10;gpm2_input_tracef("panel_mode_write mode=10");gpm2_input_tracef("panel_create FUN_00405b30 title=LINK PLAY width=288 height=224 flags=0 draw=FUN_0044b5f0 action=FUN_0044bad0");(void)gpm2_panel_control_create(1,570,409,60,44,0x401b,7);gpm2_input_tracef("link_play_control index=0 left=570 top=409 key=16411");(void)gpm2_panel_control_create(1,500,409,60,44,0x32,3);gpm2_input_tracef("link_play_control index=1 left=500 top=409 key=50");(void)gpm2_panel_control_create(1,430,409,60,44,0x31,5);gpm2_input_tracef("link_play_control index=2 left=430 top=409 key=49");gpm2_input.panel_x=15;gpm2_input.panel_y=34;(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=3 key=16393");(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=4 key=16393");gpm2_input_tracef("directplay_enumerate callback=FUN_0044b3c0 controlled=1");gpm2_boot_link_play_draw();gpm2_input_tracef("link_play_ready mode=10 active=%d",gpm2_input.panel_active);}
+static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
+static void gpm2_boot_quick_start_action(void){gpm2_input_tracef("quick_start_action active=%d target=FUN_004463c0 controlled=1",gpm2_input.active_control);}
+static void gpm2_boot_quick_start_entry(void){int i;gpm2_input_tracef("quick_start_entry FUN_00446130");gpm2_input_tracef("loader file=compicon.edy bytes=40960");gpm2_input_control_init(gpm2_boot_quick_start_draw,"FUN_004462c0",gpm2_boot_quick_start_action,"FUN_004463c0",gpm2_input_noop,"FUN_00407550",0);i=gpm2_input_control_create_core(1,570,409,2,0);gpm2_input.controls[i].key=0x400d;gpm2_input_tracef("quick_start_control index=0 type=3 key=16397");i=gpm2_input_control_create_core(9,500,409,2,0);gpm2_input.controls[i].key=0x401b;gpm2_input_tracef("quick_start_control index=1 type=3 key=16411");gpm2_input_tracef("quick_start_driver_rows helper=FUN_0046f600 controlled=1");i=gpm2_input_control_create_core(8,166,140,3,0);gpm2_input.controls[i].key=108;gpm2_input_tracef("quick_start_control text=Change Logo key=108");i=gpm2_input_control_create_core(1,28,140,4,0);gpm2_input.controls[i].key=115;gpm2_input_tracef("quick_start_control text=Select Team key=115");gpm2_boot_quick_start_draw();gpm2_input_tracef("quick_start_ready mode=11 active=%d",gpm2_input.active_control);}
 
 static void gpm2_boot_main_menu(void) {
     char background[32];

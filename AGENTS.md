@@ -11,6 +11,7 @@ Goal: a byte-matching reconstruction of Grand Prix Manager 2 version 1.02b, then
 - Supplied game content, generated Ghidra data, extracted artwork, runtime copies, generated binaries and local machine configuration stay out of Git.
 - Files under `GPM2/` are read-only inputs.
 - Before handoff, run `python tools/verify.py`; the required result is `verification green: python compile, shim build, native shim test, Python tests`.
+- Commit and push verified work at the end of every session unless the user explicitly directs otherwise.
 
 ## Worktrees
 
