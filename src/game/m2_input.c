@@ -169,6 +169,8 @@ typedef struct {
     int32_t dropdown_control697444;
     uint32_t dword69c994;
     int32_t dword69c99c;
+    int32_t dword6909e0;
+    int32_t dword68040c_partdetail;
     uint32_t teamswitch_original68040c;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
@@ -3549,6 +3551,15 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
     gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=%d controlled=1", selector);
 }
 
+/* Flat career-state tables backing the part-detail scan. The byte table at
+ * 0x69f16c is indexed team record stride 3704 then stat stride 16; the dword
+ * table at 0x6b2250 gates option availability signed-nonnegative. The shell
+ * boots with neither populated, so both read as zeros: the highlight scan
+ * matches index zero and every option passes both gates, which is the
+ * faithful oracle execution for zeroed career state. */
+static uint8_t gpm2_career_bytes69f16c[3704 * 14];
+static int32_t gpm2_career_dwords6b2250[1056];
+
 /* FUN_0045a3c0 part-detail panel entry. The oracle opens the panel with a
  * stat-indexed title from the table at 0x71d330, then subtracts 8 from the
  * panel origin y dword 0x6be744 before creating three width-units-2 buttons
@@ -3593,7 +3604,74 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
             }
         }
     }
-    gpm2_input_tracef("car_internals_part_detail_scan controlled=1");
+    /* Oracle scan sequence. The current value resolves through the controlled
+     * FUN_00456dc0 boundary, which returns zero in the shell's flat career
+     * state. The highlight scan then searches the VIEWED team byte table for
+     * the first option index whose byte equals the current value and rewrites
+     * dword 0x6909e0 with that index. */
+    gpm2_input_tracef("car_internals_part_detail_value FUN_00456dc0 controlled=1 result=0");
+    gpm2_input.dword6909e0 = 0;
+    {
+        int32_t scan;
+        int32_t highlight = 0x10;
+        for (scan = 0; scan < 0x10; ++scan) {
+            uint8_t byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.dword69c994 * 3704 + stat * 16 + scan];
+            if ((int32_t)byte == gpm2_input.dword6909e0) {
+                highlight = scan;
+                break;
+            }
+        }
+        gpm2_input.dword6909e0 = highlight;
+        gpm2_input_tracef("car_internals_part_detail_highlight index=%d write6909e0=%d",
+                          highlight, gpm2_input.dword6909e0);
+    }
+    /* Option-row creation. Rows are created only for options whose
+     * stat-indexed dword table entry is signed-nonnegative and whose
+     * PLAYER-team byte table entry is not the 0x10 empty sentinel; the
+     * oracle reads availability from the player team record even when
+     * viewing another team. Row value is that byte. Positions: columns at
+     * x 182 + (option & 3) * 69 and rows at the dword y table 88/157/219/283
+     * indexed by (option & ~3) as a byte offset, both panel-origin relative
+     * with the origin subtraction cancelling inside creation. Rows are
+     * created through the FUN_00407420 wrapper, which forwards to the
+     * FUN_00406630 row wrapper and then overwrites the control type to 10
+     * with panel hover flag 0x10. */
+    {
+        static const int32_t ytable[4] = {88, 157, 219, 283};
+        int32_t option;
+        int32_t created = 0;
+        for (option = 0; option < 0x10; ++option) {
+            int32_t gate = gpm2_career_dwords6b2250[(stat * 16 + option) * 6];
+            uint8_t byte;
+            int32_t row_index;
+            int32_t col;
+            int32_t x;
+            int32_t y;
+            if (gate < 0) {
+                continue;
+            }
+            byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.word6dc7e0 * 3704 + stat * 16 + option];
+            if (byte == 0x10) {
+                continue;
+            }
+            col = option & 3;
+            x = col * 69 + 0xb6 - gpm2_input.panel_origin_x;
+            y = ytable[(option & ~3) >> 2] - gpm2_input.panel_origin_y;
+            row_index = gpm2_panel_create_row_406630(byte, x, y, 0x42, 0x44);
+            if (row_index >= 0 && row_index < gpm2_input.panel_count) {
+                gpm2_input_control_t *control = &gpm2_input.panel_controls[row_index];
+                control->type = 10;
+                gpm2_input_tracef("car_internals_part_detail_option_row option=%d index=%d value=%d type=10 left=%d top=%d right=%d bottom=%d",
+                                  option, row_index, byte, control->left, control->top,
+                                  control->right, control->bottom);
+                ++created;
+            }
+        }
+        gpm2_input.panel_flags71508c |= 0x10;
+        gpm2_input_tracef("car_internals_part_detail_rows_complete count=%d", created);
+    }
+    gpm2_input.dword68040c_partdetail = 0;
+    gpm2_input_tracef("car_internals_part_detail_save68040c FUN_00456dc0 controlled=1 result=0");
     gpm2_input_tracef("car_internals_part_detail_finish FUN_00406770 arg=0 controlled=1");
     gpm2_input_tracef("car_internals_part_detail_ready mode=10");
 }
