@@ -126,6 +126,7 @@ typedef struct {
     int32_t row_text_left;
     int32_t row_text_y;
     int32_t row_max_length;
+    int32_t row_render_flags;
     int32_t row_edit_index;
     int32_t row_base_active;
     int32_t row_input_flags;
@@ -552,7 +553,7 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
 /* FUN_0046f3a0. This establishes the shared type-3 row context before the
  * rendering helper; FUN_00470430 text rendering remains a controlled boundary. */
 static void gpm2_input_type3_row_context(int32_t index, int32_t max_length,
-                                         const char *text, int32_t mode) {
+                                         const char *text, int32_t render_flags) {
     gpm2_input_control_t *control;
     (void)text;
     if (index < 0 || index >= gpm2_input.control_count) {
@@ -567,7 +568,7 @@ static void gpm2_input_type3_row_context(int32_t index, int32_t max_length,
     gpm2_input.row_text_y = control->draw_state;
     gpm2_input.row_max_length = max_length;
     gpm2_input.row_editing = 0;
-    (void)mode;
+    gpm2_input.row_render_flags = render_flags;
 }
 
 static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
@@ -2334,6 +2335,26 @@ static void gpm2_boot_quick_start_action(void){
     }
 }
 
+/* FUN_00470430 semantic trace slice. The low render flags select whether the
+ * interior is cleared, the border form, cursor/selection drawing and immediate
+ * presentation. Colour 11 is used for the row text in the quick-start path. */
+static void gpm2_input_type3_render_trace(int32_t index) {
+    int32_t flags;
+    const char *text;
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    flags = gpm2_input.row_render_flags;
+    text = gpm2_input.controls[index].text;
+    gpm2_input_tracef("quick_start_driver_row_render index=%d flags=%d clear=%d border=%d text_x=%d text_y=%d color=11 text='%s' cursor=%d present=%d",
+                      index, flags,
+                      (flags & 0x20) == 0 ? 1 : 0,
+                      (flags & 0x80) == 0 ? 1 : 0,
+                      gpm2_input.row_text_left, gpm2_input.row_text_y, text,
+                      (flags & 4) != 0 ? 1 : 0,
+                      (flags & 2) != 0 ? 1 : 0);
+}
+
 static void gpm2_boot_quick_start_trace_control(int32_t index) {
     gpm2_input_control_t *control;
     if (index < 0 || index >= gpm2_input.control_count) {
@@ -2411,7 +2432,7 @@ static void gpm2_boot_quick_start_entry(void) {
         0x1c, 0x68, 0x9c, 0x7b, 0, 9,
         gpm2_input.team_names[gpm2_input.quick_team_index], 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d mode=8",
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d render_flags=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
                       gpm2_input.row_text_left, gpm2_input.row_text_y,
@@ -2419,12 +2440,12 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
                       index, (unsigned int)strlen(gpm2_input.controls[index].text),
                       gpm2_input.controls[index].text);
-    gpm2_input_tracef("quick_start_driver_row_render helper=FUN_00470430 controlled=1");
+    gpm2_input_type3_render_trace(index);
     index = gpm2_input_control_create_type3_row(
         0xa6, 0x68, 299, 0x7b, 0x11, 0x11,
         gpm2_quick_principal_name(gpm2_input.quick_principal_index), 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d mode=8",
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d render_flags=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
                       gpm2_input.row_text_left, gpm2_input.row_text_y,
@@ -2432,7 +2453,7 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
                       index, (unsigned int)strlen(gpm2_input.controls[index].text),
                       gpm2_input.controls[index].text);
-    gpm2_input_tracef("quick_start_driver_row_render helper=FUN_00470430 controlled=1");
+    gpm2_input_type3_render_trace(index);
     index = gpm2_input_control_create_core(3, "Change Logo", 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_core(3, "Select Team", 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
