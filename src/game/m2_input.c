@@ -38,6 +38,10 @@ typedef struct {
     int32_t draw_state;
     int32_t right2;
     int32_t flags;
+    int32_t text_x;
+    int32_t accelerator_width;
+    int32_t accelerator_offset;
+    int32_t image;
     char text[64];
 } gpm2_input_control_t;
 
@@ -306,23 +310,103 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
     gpm2_input_tracef("control_init count=1 active=9999 mode=11");
 }
 
-/* Core creator FUN_0044e240 for the flag forms needed by the boot path. The
- * oracle multiplies the width-unit argument by 32 before type-specific
- * replacement; type 8/16/32 controls become fixed 20x20 controls. */
-static int32_t gpm2_input_control_create_core(int32_t id, int32_t x, int32_t y,
-                                              int32_t width_units, uint32_t flags) {
+/* FUN_00450380. The width used to centre text is captured before the large
+ * image-button resize. Text measurement uses the oracle FUN_00404210 font-width
+ * table; only the low byte of each character participates in that lookup. */
+static void gpm2_input_control_populate(int32_t index, const char *text,
+                                        int32_t key, int32_t key_index,
+                                        int32_t image, uint32_t flags) {
+    gpm2_input_control_t *control;
+    const uint8_t *scan;
+    int32_t original_width;
+    int32_t text_width;
+    int32_t remaining;
+    if (index < 0 || index >= GPM2_CONTROL_MAX) {
+        return;
+    }
+    control = &gpm2_input.controls[index];
+    original_width = control->right - control->left;
+    control->flags = (int32_t)flags;
+    control->disabled = (int32_t)flags;
+    if (key != 0 && key_index != 0 && (key & 0x4000) == 0 && text != 0) {
+        key = tolower((int32_t)(int8_t)text[key_index - 1]);
+    }
+    control->key = key;
+    control->accelerator_width = 0;
+    control->accelerator_offset = 0;
+    text_width = 0;
+    remaining = key_index;
+    if (text != 0) {
+        scan = (const uint8_t *)text;
+        while (*scan != 0) {
+            remaining--;
+            if (remaining == 0) {
+                control->accelerator_width = gpm2_ui_font_width_404210(*scan) - 1;
+                control->accelerator_offset = text_width;
+            }
+            text_width += gpm2_ui_font_width_404210(*scan);
+            scan++;
+        }
+    }
+    control->text_x = control->left + ((original_width - text_width) >> 1);
+    control->image = image;
+    if (image != 0) {
+        if (control->type != (int32_t)0xffff8000 && control->type != 0x11) {
+            control->right = control->left + 0x3c;
+            control->bottom = control->top + 0x2c;
+            control->right2 = control->left + 0x3c;
+        }
+        if (image < 0) {
+            control->draw_mode = image;
+            control->draw_state = image - 1;
+        } else {
+            control->draw_mode = image - 1;
+            control->draw_state = image;
+        }
+        control->image = 1;
+    }
+    if (text != 0) {
+        strncpy(control->text, text, sizeof(control->text) - 1);
+        control->text[sizeof(control->text) - 1] = 0;
+    }
+}
+
+/* Core creator FUN_0044e240 for the boot-path flag forms. Type replacement,
+ * the type-dependent default sprite pairs and the FUN_00450380 metadata pass
+ * are oracle-backed; high-bit automatic x/y placement is outside this slice. */
+static int32_t gpm2_input_control_create_core(int32_t id, const char *text,
+                                              int32_t x, int32_t y,
+                                              int32_t width_units,
+                                              int32_t key, int32_t key_index,
+                                              int32_t image, uint32_t flags) {
     int32_t index;
     int32_t width;
     int32_t height;
     int32_t type;
+    int32_t type2_right_adjust;
+    int32_t special_81;
     gpm2_input_control_t *control;
     if (gpm2_input.control_count >= GPM2_CONTROL_MAX) {
         return GPM2_CONTROL_SENTINEL;
     }
     width = width_units * 32;
     height = 0x1a;
+    type2_right_adjust = 0;
+    special_81 = flags == 0x81;
+    if (special_81) {
+        flags = 0;
+    }
     if ((flags & 4) != 0) {
         type = 4;
+    } else if (flags == 0x11) {
+        type = 0x11;
+        width = 0x1e;
+        height = 0x1c;
+        flags = 0;
+    } else if ((flags & 2) != 0) {
+        type = 2;
+        width = 0x20;
+        type2_right_adjust = -0x20;
     } else if ((flags & 8) != 0) {
         type = 8;
         width = 0x14;
@@ -335,9 +419,10 @@ static int32_t gpm2_input_control_create_core(int32_t id, int32_t x, int32_t y,
         type = 0x20;
         width = 0x14;
         height = 0x14;
-    } else if ((flags & 2) != 0) {
-        type = 2;
-        width = 0x20;
+    } else if ((flags & 0xffff8000u) != 0) {
+        type = (int32_t)0xffff8000;
+        width = ((width_units - 2) * 4 + 8) * 5;
+        height = 0x14;
     } else {
         type = 1;
     }
@@ -350,10 +435,13 @@ static int32_t gpm2_input_control_create_core(int32_t id, int32_t x, int32_t y,
     control->top = y;
     control->right = x + width;
     control->bottom = y + height;
-    control->right2 = control->right;
+    if ((flags & 2) != 0) {
+        control->right2 = x + type2_right_adjust + 0x40;
+    } else {
+        control->right2 = control->right;
+    }
     control->id = id;
     control->text_units = width_units - 2;
-    control->flags = (int32_t)flags;
     switch (type) {
     case 1:
         control->draw_mode = 0xc;
@@ -378,6 +466,10 @@ static int32_t gpm2_input_control_create_core(int32_t id, int32_t x, int32_t y,
     default:
         break;
     }
+    gpm2_input_control_populate(index, text, key, key_index, image, flags);
+    if (special_81) {
+        control->id = 0x81;
+    }
     gpm2_input.control_count++;
     gpm2_input_tracef("control_create index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d",
                       index, control->type, control->id, control->left, control->top,
@@ -392,7 +484,7 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
                                                 int32_t width, int32_t height, int32_t key) {
     int32_t index;
     gpm2_input_control_t *control;
-    index = gpm2_input_control_create_core(id, x, y, 0, 4);
+    index = gpm2_input_control_create_core(id, "", x, y, 0, 0, 0, 0, 4);
     if (index == GPM2_CONTROL_SENTINEL) {
         return index;
     }
@@ -412,31 +504,16 @@ static int32_t gpm2_input_control_create_menu(int32_t id, const char *text,
                                               int32_t width_units,
                                               int32_t key, int32_t key_index) {
     int32_t index;
-    int32_t final_key;
     gpm2_input_control_t *control;
-    if (gpm2_input.control_count >= GPM2_CONTROL_MAX || text == 0) {
+    if (text == 0) {
         return GPM2_CONTROL_SENTINEL;
     }
-    index = gpm2_input.control_count;
-    control = &gpm2_input.controls[index];
-    memset(control, 0, sizeof(*control));
-    control->type = 1;
-    control->left = x;
-    control->top = y;
-    control->right = x + width_units * 32;
-    control->bottom = y + 0x1a;
-    control->right2 = control->right;
-    control->id = id;
-    control->text_units = width_units - 2;
-    control->draw_mode = 0xc;
-    control->draw_state = 9;
-    final_key = key;
-    if (key != 0 && key_index != 0 && (key & 0x4000) == 0) {
-        final_key = tolower((unsigned char)text[key_index - 1]);
+    index = gpm2_input_control_create_core(id, text, x, y, width_units,
+                                           key, key_index, 0, 0);
+    if (index == GPM2_CONTROL_SENTINEL) {
+        return index;
     }
-    control->key = final_key;
-    strncpy(control->text, text, sizeof(control->text) - 1);
-    gpm2_input.control_count++;
+    control = &gpm2_input.controls[index];
     gpm2_input_tracef("menu_control index=%d type=%d id=%d text=%s left=%d top=%d right=%d bottom=%d key=%d",
                       index, control->type, control->id, control->text,
                       control->left, control->top, control->right, control->bottom,
@@ -1692,7 +1769,50 @@ static void gpm2_boot_link_play_action(void){gpm2_input_tracef("link_play_action
 static void gpm2_boot_link_play_entry(void){gpm2_input_tracef("link_play_entry FUN_0044b210");gpm2_input_tracef("link_play_cleanup FUN_00504ca0 controlled=1");gpm2_input_tracef("loader file=callcanc.edy bytes=21120");memset(gpm2_input.panel_controls,0,sizeof(gpm2_input.panel_controls));gpm2_input.panel_count=0;gpm2_input.panel_active=9999;gpm2_input.panel_input_state=0;gpm2_input.panel_pressed_state=0;gpm2_input.panel_draw_callback=gpm2_boot_link_play_draw;gpm2_input.panel_action_callback=gpm2_boot_link_play_action;gpm2_input.panel_width=0x120;gpm2_input.panel_height=0xe0;if(gpm2_input.state)gpm2_input.state->mode_byte=10;gpm2_input_tracef("panel_mode_write mode=10");gpm2_input_tracef("panel_create FUN_00405b30 title=LINK PLAY width=288 height=224 flags=0 draw=FUN_0044b5f0 action=FUN_0044bad0");(void)gpm2_panel_control_create(1,570,409,60,44,0x401b,7);gpm2_input_tracef("link_play_control index=0 left=570 top=409 key=16411");(void)gpm2_panel_control_create(1,500,409,60,44,0x32,3);gpm2_input_tracef("link_play_control index=1 left=500 top=409 key=50");(void)gpm2_panel_control_create(1,430,409,60,44,0x31,5);gpm2_input_tracef("link_play_control index=2 left=430 top=409 key=49");gpm2_input.panel_x=15;gpm2_input.panel_y=34;(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=3 key=16393");(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=4 key=16393");gpm2_input_tracef("directplay_enumerate callback=FUN_0044b3c0 controlled=1");gpm2_boot_link_play_draw();gpm2_input_tracef("link_play_ready mode=10 active=%d",gpm2_input.panel_active);}
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
 static void gpm2_boot_quick_start_action(void){gpm2_input_tracef("quick_start_action active=%d target=FUN_004463c0 controlled=1",gpm2_input.active_control);}
-static void gpm2_boot_quick_start_entry(void){int i;gpm2_input_tracef("quick_start_entry FUN_00446130");gpm2_input_tracef("loader file=compicon.edy bytes=40960");gpm2_input_control_init(gpm2_boot_quick_start_draw,"FUN_004462c0",gpm2_boot_quick_start_action,"FUN_004463c0",gpm2_input_noop,"FUN_00407550",0);i=gpm2_input_control_create_core(1,570,409,2,0);gpm2_input.controls[i].key=0x400d;gpm2_input_tracef("quick_start_control index=0 type=3 key=16397");i=gpm2_input_control_create_core(9,500,409,2,0);gpm2_input.controls[i].key=0x401b;gpm2_input_tracef("quick_start_control index=1 type=3 key=16411");gpm2_input_tracef("quick_start_driver_rows helper=FUN_0046f600 controlled=1");i=gpm2_input_control_create_core(8,166,140,3,0);gpm2_input.controls[i].key=108;gpm2_input_tracef("quick_start_control text=Change Logo key=108");i=gpm2_input_control_create_core(1,28,140,4,0);gpm2_input.controls[i].key=115;gpm2_input_tracef("quick_start_control text=Select Team key=115");gpm2_boot_quick_start_draw();gpm2_input_tracef("quick_start_ready mode=11 active=%d",gpm2_input.active_control);}
+
+static void gpm2_boot_quick_start_trace_control(int32_t index) {
+    gpm2_input_control_t *control;
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    control = &gpm2_input.controls[index];
+    if (control->text[0] != 0) {
+        gpm2_input_tracef("quick_start_control index=%d type=%d id=%d text=%s left=%d top=%d right=%d bottom=%d key=%d image=%d draw_mode=%d draw_state=%d text_x=%d accelerator_width=%d accelerator_offset=%d",
+                          index, control->type, control->id, control->text,
+                          control->left, control->top, control->right, control->bottom,
+                          control->key, control->image, control->draw_mode, control->draw_state,
+                          control->text_x, control->accelerator_width, control->accelerator_offset);
+    } else {
+        gpm2_input_tracef("quick_start_control index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d image=%d draw_mode=%d draw_state=%d text_x=%d",
+                          index, control->type, control->id,
+                          control->left, control->top, control->right, control->bottom,
+                          control->key, control->image, control->draw_mode, control->draw_state,
+                          control->text_x);
+    }
+}
+
+/* FUN_00446130 creation slice. The first creation argument is the caller
+ * identifier 3, not the control type; these four oracle controls all have
+ * type 1 because their final flag argument is zero. */
+static void gpm2_boot_quick_start_entry(void) {
+    int32_t index;
+    gpm2_input_tracef("quick_start_entry FUN_00446130");
+    gpm2_input_tracef("loader file=compicon.edy bytes=40960");
+    gpm2_input_control_init(gpm2_boot_quick_start_draw, "FUN_004462c0",
+                            gpm2_boot_quick_start_action, "FUN_004463c0",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    index = gpm2_input_control_create_core(3, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
+    gpm2_boot_quick_start_trace_control(index);
+    index = gpm2_input_control_create_core(3, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
+    gpm2_boot_quick_start_trace_control(index);
+    gpm2_input_tracef("quick_start_driver_rows helper=FUN_0046f600 controlled=1");
+    index = gpm2_input_control_create_core(3, "Change Logo", 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
+    gpm2_boot_quick_start_trace_control(index);
+    index = gpm2_input_control_create_core(3, "Select Team", 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
+    gpm2_boot_quick_start_trace_control(index);
+    gpm2_boot_quick_start_draw();
+    gpm2_input_tracef("quick_start_ready mode=11 active=%d", gpm2_input.active_control);
+}
 
 static void gpm2_boot_main_menu(void) {
     char background[32];
@@ -1780,7 +1900,7 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                             gpm2_controltest_action, "screen",
                             gpm2_input_noop, "fallback", 0);
     (void)gpm2_input_control_create_button(2, 0, 20, 100, 100, 0x20);
-    index_type8 = gpm2_input_control_create_core(7, 300, 300, 0, 8);
+    index_type8 = gpm2_input_control_create_core(7, "", 300, 300, 0, 0, 0, 0, 8);
 
     state->mouse_x = 305;
     state->mouse_y = 305;

@@ -8,7 +8,7 @@ Read `docs/BOOTABLE-SHELL.md` first. It is the active source of truth for milest
 
 ## Current verified state
 
-As of 2026-12-03:
+As of 2026-12-04:
 
 - B0 is done: the boot executable skeleton creates a real window, palettized framebuffer and message loop.
 - B1 is done: the startup chain performs the 13 allocations, path setup, compact-disc validation and interface preload.
@@ -16,7 +16,7 @@ As of 2026-12-03:
 - B3 is done for the boot-critical slice: mode-11 input dispatch, type-4 immediate activation, keyboard accelerators and fallback, primary control creation and hit-testing, Win32 capture, timer-1/timer-3 callback ownership, the timers 10/11 hover pipeline, and the modal FLI input filter are implemented in `src/game/m2_input.c` and validated by executable tests.
 - B4 is in progress: FLI open/header validation, 100-millisecond timer-31 ownership, frame-count completion and exact skip/ignore input semantics are integrated. FLI pixel/chunk decoding and sound playback remain controlled boundaries, not reconstructed behaviour.
 - B5 is done as the first interactive-screen vertical slice: `FUN_0043b8a0` loads the configured career-options background, creates the five byte-pinned type-1 controls with computed accelerators, validates mouse-release plus keyboard key-up activation, and the Quick Start activation advances into the `FUN_004499a0` mode-10 difficulty-panel transition. That transition proves panel creation, width/height ordering, custom x/y 34/83, five row rectangles, resource labels, eight redrawn controls, timer-1 slot-one closure and final ready state mode 10/selected 0/active 9999/timer 1 inactive.
-- B6 is done as a boot-shell slice: oracle-backed mode-10 input routing, difficulty-row rendering and old/new-row redraws are integrated, and accepting difficulty enters all four oracle destination entry screens. Deeper destination interactions and dynamic career/team data remain controlled boundaries.
+- B6 is done as a boot-shell slice: oracle-backed mode-10 input routing, difficulty-row rendering and old/new-row redraws are integrated, and accepting difficulty enters all four oracle destination entry screens. The Quick Start mode-11 entry now also applies byte-pinned `FUN_0044e240`/`FUN_00450380` control population: all four creation records are type 1, empty-text image controls resize to 60x44 with positive sprite pairs, text controls calculate centred x positions and accelerator measurements. Deeper destination interactions, control pixel rendering and dynamic career/team data remain controlled boundaries.
 - The boot shell passes genuine compact-disc validation through the `wal\igN_m.wav` probe path and preloads the 18 interface EDY files. The `gpm.pal` preload is attempted but that file is absent from the English installation; the proven boot-art palette source is instead the flags-4 load of `main1.pcx`/`gpmtitle.pcx`.
 - `python tools/verify.py` reports exactly `verification green: python compile, shim build, native shim test, Python tests`. The script also builds the boot executable, and the Python test suite includes the boot smoke, preload and framebuffer-checksum tests.
 - The regenerated recovery atlas contains 2,460 inventory entries, 2,460 evidence entries and zero inventory entries missing evidence.
@@ -31,7 +31,7 @@ The next boot increment is deeper destination interaction and dynamic game data,
 
 Follow this order unless the user directs otherwise:
 
-1. Deepen control rendering and remaining control types, especially type-3 drag/list behaviour, `FUN_00450380` text/image population, `FUN_00446ac0` difficulty-row rendering, exact redraw ordering and the less common types in `FUN_0044e240`.
+1. Deepen control pixel rendering and remaining control types, especially type-3 drag/list behaviour, exact redraw ordering, high-bit automatic placement and the less common types in `FUN_0044e240`.
 2. Deepen the destination entry screens now present for `FUN_00446130`, `FUN_0043be40`, `FUN_00446900` and `FUN_0044b210`, especially dynamic team/scenario data and action callbacks.
 3. Keep the mode-10 numeric row accelerators (key values 49-53) visible while deepening rendering; they are part of the same immediate type-4 key scan as mouse row activation.
 4. Replace the controlled FLI playback boundary with the byte-pinned frame/chunk decoder documented in `docs/FLI-PLAYER.md`, preserving the SS2 defect and lack of compressed-input validation. Keep the existing modal skip/completion tests as regression coverage.
