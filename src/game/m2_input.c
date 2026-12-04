@@ -779,6 +779,18 @@ static void gpm2_input_type3_edit_finish(int32_t completion) {
     }
     if (completion == 1 && gpm2_input.row_edit_text[0] != 0 &&
         gpm2_input.row_edit_index >= 0 && gpm2_input.row_edit_index < gpm2_input.control_count) {
+        if ((gpm2_input.row_input_flags & 8) == 0) {
+            size_t scan = 0;
+            while (gpm2_input.row_edit_text[scan] != 0) {
+                if (gpm2_input.row_edit_text[scan] == ',') {
+                    memmove(gpm2_input.row_edit_text + scan,
+                            gpm2_input.row_edit_text + scan + 1,
+                            strlen(gpm2_input.row_edit_text + scan + 1) + 1);
+                } else {
+                    scan++;
+                }
+            }
+        }
         strncpy(gpm2_input.controls[gpm2_input.row_edit_index].text,
                 gpm2_input.row_edit_text,
                 sizeof(gpm2_input.controls[gpm2_input.row_edit_index].text) - 1);
@@ -2712,6 +2724,20 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
     gpm2_input_mouse_down();
     gpm2_input_tracef("type4_activate immediate=1 capture=%d active=%d",
                       gpm2_input.capture, gpm2_input.active_control);
+
+    {
+        int32_t numeric_row = gpm2_input_control_create_type3_row(
+            20, 200, 100, 219, 0, 9, "", 0);
+        state->mouse_x = 21;
+        state->mouse_y = 201;
+        gpm2_input_type3_edit_start(numeric_row);
+        gpm2_input_tracef("type3_numeric_start index=%d flags=%d",
+                          numeric_row, gpm2_input.row_input_flags);
+        gpm2_input_type3_edit_key('1');
+        gpm2_input_type3_edit_key(0xbc);
+        gpm2_input_type3_edit_key('2');
+        gpm2_input_type3_edit_key(VK_RETURN);
+    }
     gpm2_m2_input_close_trace();
     return 0;
 }

@@ -876,6 +876,29 @@ def test_quick_start_type3_inside_click_repositions_cursor(boottrace_process):
     )
 
 
+def test_quick_start_type3_completion_preserves_commas_with_alphanumeric_flag(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0xBC)
+    wait_for_trace(TRACE, "type3_edit_key key=188 char=, cursor=2 text=1,", process)
+    post_key(hwnd, WM_KEYDOWN, ord("2"))
+    wait_for_trace(TRACE, "type3_edit_key key=50 char=2 cursor=3 text=1,2", process)
+
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    lines = wait_for_trace(TRACE, "type3_edit_render flags=26 clear=1 border=1 text_x=33 text_y=106 color=11 text='1,2' cursor_position=3 cursor_visible=0 present=1", process)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_key key=50 char=2 cursor=3 text=1,2",
+            "input kind=keydown key=13",
+            "type3_edit_finish index=3 restore_mode=11 commit=1",
+            "type3_edit_render flags=26 clear=1 border=1 text_x=33 text_y=106 color=11 text='1,2' cursor_position=3 cursor_visible=0 present=1",
+        ],
+    )
+
+
 def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_process):
     process, hwnd = boottrace_process
     enter_quick_type3_edit(process, hwnd)
@@ -1004,5 +1027,11 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "timer11 hit=2 callback=screen",
             "mouse_up active=9999 killed=10,11",
             "type4_activate immediate=1 capture=0 active=9999",
+            "type3_numeric_start index=11 flags=18",
+            "type3_edit_key key=49 char=1 cursor=1 text=1",
+            "type3_edit_key key=188 char=, cursor=2 text=1,",
+            "type3_edit_key key=50 char=2 cursor=3 text=1,2",
+            "type3_edit_finish index=11 restore_mode=11 commit=1",
+            "type3_edit_render flags=18 clear=1 border=1 text_x=25 text_y=202 color=11 text='12' cursor_position=3 cursor_visible=0 present=1",
         ],
     )
