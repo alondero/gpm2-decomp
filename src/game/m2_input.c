@@ -3701,9 +3701,14 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
                       gpm2_input.panel_origin_x, gpm2_input.panel_origin_y);
     gpm2_input.panel_origin_y -= 8;
     gpm2_input_tracef("car_internals_part_detail_adjust6be744 top=%d", gpm2_input.panel_origin_y);
-    ok = gpm2_panel_create_405f00(0, "", 0, 0x156, 2, 0x6f, 1, 0, 0x100);
-    cancel = gpm2_panel_create_405f00(0, "", 0, 0x156, 2, 0x63, 1, 0, 0x1000);
-    third = gpm2_panel_create_405f00(0, "", 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
+    /* The oracle loads string resources 0x12f0/0x12f1/0x1ef3 into the
+     * scratch buffer before each creation and passes that text, so the key
+     * normalization derives the lowercased first character of "OK"/"Cancel"/
+     * "List" — matching the o/c/l key arguments. Passing empty text here
+     * instead would zero the keys, an observable difference. */
+    ok = gpm2_panel_create_405f00(0, "OK", 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    cancel = gpm2_panel_create_405f00(0, "Cancel", 0, 0x156, 2, 0x63, 1, 0, 0x1000);
+    third = gpm2_panel_create_405f00(0, "List", 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
     {
         const int32_t indices[3] = {ok, cancel, third};
         const int32_t keys[3] = {0x6f, 0x63, 0x6c};
