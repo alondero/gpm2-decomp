@@ -663,6 +663,30 @@ def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_proc
     )
 
 
+def test_quick_start_escape_cancels_back_to_career_options(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_key(hwnd, WM_KEYDOWN, 0x1B)
+    wait_for_trace(TRACE, "input kind=keydown key=27", process)
+    post_key(hwnd, WM_KEYUP, 0x1B)
+    lines = wait_for_trace_count(TRACE, "menu_ready timers=none mode=11", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "quick_start_ready mode=11 active=9999",
+            "input kind=keydown key=27",
+            "input kind=keyup key=27",
+            "quick_start_action active=2 target=FUN_004463c0",
+            "quick_start_cancel target=FUN_0043b8a0",
+            "menu_entry FUN_0043b8a0",
+            "menu_ready timers=none mode=11",
+        ],
+    )
+
+
 def test_quick_start_type3_mouse_down_enters_edit_mode12(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)

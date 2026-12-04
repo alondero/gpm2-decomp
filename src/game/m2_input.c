@@ -2310,6 +2310,10 @@ static void gpm2_boot_quick_start_action(void){
     if (gpm2_input.active_control == 6) {
         gpm2_input_tracef("quick_start_select_team target=FUN_00446550");
         gpm2_boot_quick_team_selection_entry();
+    } else if (gpm2_input.active_control == 2) {
+        gpm2_input_tracef("quick_start_cancel target=FUN_0043b8a0");
+        gpm2_input_tracef("screen_close FUN_00406e20 flags=4 mode=11");
+        gpm2_boot_main_menu();
     } else if (gpm2_input.active_control == -1) {
         gpm2_input_type3_focus_next(3, 4);
     } else {
