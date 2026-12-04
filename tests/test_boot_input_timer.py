@@ -869,7 +869,7 @@ def test_main_interface_dropdown_mouse_row_accept(boottrace_process):
     )
 
     post_mouse(hwnd, WM_LBUTTONUP, 500, 236)
-    lines = wait_for_trace(TRACE, "car_menu_case case=2 target=FUN_00458c60 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_menu_row2_populate FUN_00458d90 controlled=1", process)
     assert_ordered(
         lines,
         [
@@ -880,7 +880,7 @@ def test_main_interface_dropdown_mouse_row_accept(boottrace_process):
             "main_interface_menu_select FUN_0040b450 row=2 menu=0",
             "main_interface_menu_case case=0 target=FUN_00453970 row=2",
             "car_menu_dispatch FUN_00453970 row=2 word6dc7e0=0 copy69c994=0",
-            "car_menu_case case=2 target=FUN_00458c60 controlled=1",
+            "car_menu_case case=2 target=FUN_00458c60",
         ],
     )
 
@@ -1315,6 +1315,100 @@ def test_car_internals_part_detail_accept_closes_and_refreshes(boottrace_process
             "car_internals_part_detail_accept_value highlight=0 byte=0",
             "car_internals_part_detail_fit FUN_0045bae0 team=0 car=0 stat=0 value=0 controlled=1 result=0",
             "car_internals_part_detail_accept_done FUN_0040d630 arg=1 controlled=1",
+        ],
+    )
+
+
+def test_car_menu_row2_entry_prelude(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 236)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=2 highlight=2", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 236)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 236)
+    lines = wait_for_trace(TRACE, "car_menu_row2_populate FUN_00458d90 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_case case=2 target=FUN_00458c60",
+            "car_menu_row2_prelude FUN_00458c60",
+            "car_menu_row2_state copy6dc704=",
+            "car_menu_row2_copy index=0 size=52800 source_base=6e8ed0 source_offset=0 controlled=1",
+            "car_menu_row2_copy index=1 size=7040 source_base=6f7344 source_offset=15000 controlled=1",
+            "car_menu_row2_copy index=2 size=768 source_base=6f7378 source_offset=36960 controlled=1",
+            "car_menu_row2_copy index=3 size=10560 source_base=6f7378 source_offset=15840 controlled=1",
+            "car_menu_row2_mode write69c998=0",
+            "car_menu_row2_populate FUN_00458d90 controlled=1",
+        ],
+    )
+
+
+def test_car_menu_row3_entry_prelude(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    lines = wait_for_trace(TRACE, "car_menu_row3_populate FUN_0046a260 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_case case=3 write589fdc=0 target=FUN_0046a170",
+            "car_menu_row3_prelude FUN_0046a170",
+            "car_menu_row3_mode write69c998=0",
+            "car_menu_row3_copy index=0 size=36960 source_base=6e8ed0 source_offset=0 controlled=1",
+            "car_menu_row3_copy index=1 size=5280 source_base=6e8ed0 source_offset=31680 controlled=1",
+            "car_menu_row3_copy index=2 size=300 source_base=6f7378 source_offset=31680 controlled=1",
+            "car_menu_row3_copy index=3 size=768 source_base=6f7378 source_offset=36960 controlled=1",
+            "car_menu_row3_copy index=4 size=1440 source_base=6e8ed0 source_offset=36960 controlled=1",
+            "car_menu_row3_populate FUN_0046a260 controlled=1",
+        ],
+    )
+
+
+def test_car_menu_row5_entry_population(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 284)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=5 highlight=5", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 284)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 284)
+    lines = wait_for_trace(TRACE, "car_menu_row5_ready mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_case case=5 target=FUN_004601a0",
+            "car_menu_row5_prelude FUN_004601a0",
+            "car_menu_row5_copy index=0 size=21120 source_base=6dc704 controlled=1",
+            "car_menu_row5_copy index=1 size=50700 source_base=6f7344 source_offset=0 controlled=1",
+            "car_menu_row5_copy index=2 size=400 source_base=6f7344 source_offset=50700 controlled=1",
+            "car_menu_row5_init FUN_0044e0e0 draw=FUN_00460350 action=FUN_00460720 fallback=FUN_0040bd00",
+            "car_menu_row5_create index=1 key=16397 x=570 y=409 image=1",
+            "car_menu_row5_create index=2 key=99 x=360 y=409 image=5",
+            "car_menu_row5_create index=3 key=115 x=290 y=409 image=7",
+            "car_menu_row5_row index=4 id=0 x=210 y=92 image=89 byte=0",
+            "car_menu_row5_row index=5 id=1 x=210 y=112 image=89 byte=0",
+            "car_menu_row5_row index=6 id=2 x=210 y=132 image=89 byte=0",
+            "car_menu_row5_row index=7 id=3 x=210 y=152 image=89 byte=0",
+            "car_menu_row5_row index=8 id=4 x=210 y=172 image=89 byte=0",
+            "car_menu_row5_row index=9 id=5 x=210 y=192 image=89 byte=0",
+            "car_menu_row5_finish FUN_004508b0 controlled=1",
+            "car_menu_row5_activate FUN_0044ead0 arg=0 controlled=1",
+            "car_menu_row5_finalize FUN_004e06a0 arg=29 controlled=1",
+            "car_menu_row5_ready mode=11",
         ],
     )
 

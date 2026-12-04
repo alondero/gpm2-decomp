@@ -195,6 +195,9 @@ static void gpm2_panel_action_invoke(void);
 static void gpm2_boot_main_interface_dropdown_action(void);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_externals_entry(void);
+static void gpm2_boot_car_menu_row2_entry(void);
+static void gpm2_boot_car_menu_row3_entry(void);
+static void gpm2_boot_car_menu_row5_entry(void);
 static void gpm2_boot_car_externals_populate(int32_t mode);
 static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
@@ -4133,6 +4136,101 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     gpm2_input_tracef("car_externals_ready mode=11");
 }
 
+/* FUN_00458c60 car-menu row-2 entry prelude. Unlike Car Externals the
+ * oracle writes the career pointer into dword 0x6dc704 first, copies four
+ * data slices — including a whole 52,800-byte career-data copy — then
+ * resolves dword 0x69c998 from the mode word afterwards (mode 5 recomputes
+ * through FUN_0050bbd0, mode 7 preserves, other modes zero), with the
+ * mode-6 copy variant and FUN_00403460 inside the mode-6 branch. The
+ * FUN_00458d90 population stays controlled in this increment. */
+static void gpm2_boot_car_menu_row2_entry(void) {
+    int32_t mode = (int32_t)gpm2_input.word645d02;
+    gpm2_input_tracef("car_menu_row2_prelude FUN_00458c60");
+    gpm2_input_tracef("car_menu_row2_state copy6dc704=%u", gpm2_input.dword6e8ed0);
+    gpm2_input_tracef("car_menu_row2_copy index=0 size=52800 source_base=6e8ed0 source_offset=0 controlled=1");
+    gpm2_input_tracef("car_menu_row2_copy index=1 size=7040 source_base=6f7344 source_offset=15000 controlled=1");
+    gpm2_input_tracef("car_menu_row2_copy index=2 size=768 source_base=6f7378 source_offset=36960 controlled=1");
+    gpm2_input_tracef("car_menu_row2_copy index=3 size=10560 source_base=6f7378 source_offset=15840 controlled=1");
+    if (mode == 6) {
+        gpm2_input_tracef("car_menu_row2_copy index=4 size=10560 source_base=6f7378 source_offset=21120 controlled=1");
+        gpm2_input_tracef("car_menu_row2_memcpy4 FUN_00403460 controlled=1");
+    }
+    if (mode == 5) {
+        gpm2_input_tracef("car_menu_row2_resolve FUN_0050bbd0 controlled=1 result=0");
+    } else if (mode != 7) {
+        gpm2_input_tracef("car_menu_row2_mode write69c998=0");
+    }
+    gpm2_input_tracef("car_menu_row2_populate FUN_00458d90 controlled=1");
+}
+
+/* FUN_0046a170 car-menu row-3 entry prelude. The oracle resolves dword
+ * 0x69c998 from the mode word first (mode 5 recomputes through
+ * FUN_0050bbd0, mode 7 preserves, other modes zero), then copies five data
+ * slices — unlike the sibling entries there is no dword 0x6dc704 career
+ * pointer write and no mode-6 copy variant. The dispatch zeroes dword
+ * 0x589fdc before entry. The FUN_0046a260 population stays controlled. */
+static void gpm2_boot_car_menu_row3_entry(void) {
+    int32_t mode = (int32_t)gpm2_input.word645d02;
+    gpm2_input_tracef("car_menu_row3_prelude FUN_0046a170");
+    if (mode == 5) {
+        gpm2_input_tracef("car_menu_row3_resolve FUN_0050bbd0 controlled=1 result=0");
+    } else if (mode != 7) {
+        gpm2_input_tracef("car_menu_row3_mode write69c998=0");
+    }
+    gpm2_input_tracef("car_menu_row3_copy index=0 size=36960 source_base=6e8ed0 source_offset=0 controlled=1");
+    gpm2_input_tracef("car_menu_row3_copy index=1 size=5280 source_base=6e8ed0 source_offset=31680 controlled=1");
+    gpm2_input_tracef("car_menu_row3_copy index=2 size=300 source_base=6f7378 source_offset=31680 controlled=1");
+    gpm2_input_tracef("car_menu_row3_copy index=3 size=768 source_base=6f7378 source_offset=36960 controlled=1");
+    gpm2_input_tracef("car_menu_row3_copy index=4 size=1440 source_base=6e8ed0 source_offset=36960 controlled=1");
+    gpm2_input_tracef("car_menu_row3_populate FUN_0046a260 controlled=1");
+}
+
+/* FUN_004601a0 car-menu row-5 entry. Unlike the sibling entries this is a
+ * complete small screen in one function: the career pointer copy into
+ * dword 0x6dc704, three data copies, callback registration, three width-5
+ * header controls, then a six-iteration loop reading the team-strided byte
+ * at 0x69eb5a — image 91 when the byte is 2, otherwise 89, with rows whose
+ * byte is 1 hidden immediately after creation. The finish chain uses
+ * FUN_0044ead0 rather than the sibling screens' FUN_0044ea90, and
+ * FUN_004e06a0 receives 0x1d. In flat career state every byte is zero, so
+ * all rows use image 89 and none are hidden. */
+static void gpm2_boot_car_menu_row5_entry(void) {
+    int32_t index;
+    int32_t row;
+    gpm2_input_tracef("car_menu_row5_prelude FUN_004601a0");
+    gpm2_input_tracef("car_menu_row5_state copy6dc704=%u", gpm2_input.dword6e8ed0);
+    gpm2_input_tracef("car_menu_row5_copy index=0 size=21120 source_base=6dc704 controlled=1");
+    gpm2_input_tracef("car_menu_row5_copy index=1 size=50700 source_base=6f7344 source_offset=0 controlled=1");
+    gpm2_input_tracef("car_menu_row5_copy index=2 size=400 source_base=6f7344 source_offset=50700 controlled=1");
+    gpm2_input_tracef("car_menu_row5_init FUN_0044e0e0 draw=FUN_00460350 action=FUN_00460720 fallback=FUN_0040bd00");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00460350",
+                            gpm2_input_noop, "FUN_00460720",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 5, 0x400d, 0, 1, 0);
+    gpm2_input_tracef("car_menu_row5_create index=%d key=16397 x=570 y=409 image=1", index);
+    index = gpm2_input_control_create_core(0, "", 360, 409, 5, 0x63, 0, 5, 0);
+    gpm2_input_tracef("car_menu_row5_create index=%d key=99 x=360 y=409 image=5", index);
+    index = gpm2_input_control_create_core(0, "", 290, 409, 5, 0x73, 0, 7, 0);
+    gpm2_input_tracef("car_menu_row5_create index=%d key=115 x=290 y=409 image=7", index);
+    for (row = 0; row < 6; ++row) {
+        /* Oracle byte at team stride 0x69eb5a: image 91 when 2, otherwise
+         * 89 through the carry-flag arithmetic; byte 1 hides the row. Flat
+         * career state is zero, so image 89 and no hides. */
+        int32_t byte = 0;
+        int32_t image = byte == 2 ? 91 : 89;
+        index = gpm2_input_control_create_core(row, "", 210, row * 20 + 0x5c, 1, 0, 1, image, 0x8000);
+        gpm2_input_tracef("car_menu_row5_row index=%d id=%d x=210 y=%d image=%d byte=%d",
+                          index, row, row * 20 + 0x5c, image, byte);
+        if (byte == 1) {
+            gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row5_control_flag");
+        }
+    }
+    gpm2_input_tracef("car_menu_row5_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_menu_row5_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row5_finalize FUN_004e06a0 arg=29 controlled=1");
+    gpm2_input_tracef("car_menu_row5_ready mode=11");
+}
+
 /* FUN_00453970 second-level car-menu dispatch. The oracle copies the
  * sign-extended selected-team word 0x6dc7e0 into dword 0x69c994, then jumps
  * on the row through the table at 0x4539f9; case 3 also zeroes dword
@@ -4153,9 +4251,15 @@ static void gpm2_boot_car_menu_dispatch(int32_t row) {
         } else if (row == 1) {
             gpm2_input_tracef("car_menu_case case=1 target=%s", targets[row]);
             gpm2_boot_car_externals_entry();
+        } else if (row == 2) {
+            gpm2_input_tracef("car_menu_case case=2 target=%s", targets[row]);
+            gpm2_boot_car_menu_row2_entry();
         } else if (row == 3) {
-            gpm2_input_tracef("car_menu_case case=3 write589fdc=0 target=%s controlled=1",
-                              targets[row]);
+            gpm2_input_tracef("car_menu_case case=3 write589fdc=0 target=%s", targets[row]);
+            gpm2_boot_car_menu_row3_entry();
+        } else if (row == 5) {
+            gpm2_input_tracef("car_menu_case case=5 target=%s", targets[row]);
+            gpm2_boot_car_menu_row5_entry();
         } else {
             gpm2_input_tracef("car_menu_case case=%d target=%s controlled=1",
                               row, targets[row]);
