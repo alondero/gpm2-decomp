@@ -1503,9 +1503,37 @@ def test_car_internals_part_row_dispatch(boottrace_process):
     )
 
 
+def reference_intro_frame0_palette():
+    """Independent reference decode of the supplied intro animation frame-0
+    type-11 palette chunk into the rearranged Windows-order 1024-byte table."""
+    data = (ROOT / "GPM2" / "FLIS" / "intro.fli").read_bytes()
+    frame = data[128:]
+    chunk = frame[16:]
+    assert int.from_bytes(chunk[4:6], "little") == 11
+    at = chunk[6:]
+    packets = int.from_bytes(at[0:2], "little")
+    pos = 2
+    index = 0
+    table = bytearray(256 * 4)
+    for _ in range(packets):
+        index += at[pos]
+        count = at[pos + 1] or 256
+        pos += 2
+        for _ in range(count):
+            r, g, b = at[pos] << 2, at[pos + 1] << 2, at[pos + 2] << 2
+            pos += 3
+            if index < 256:
+                table[index * 4:index * 4 + 4] = bytes((b, g, r, 0))
+            index += 1
+    total = sum(table)
+    possum = sum(b * (i & 0xFFFF) for i, b in enumerate(table)) & 0xFFFFFFFF
+    return total, possum
+
+
 def test_intro_fli_frame_decoder(boottrace_process):
     process, hwnd = boottrace_process
     click_and_wait(hwnd, TRACE, process, "stage intro_fli")
+    pal_sum, pal_possum = reference_intro_frame0_palette()
     lines = wait_for_trace(TRACE, "fli_frame index=0 chunks=2 nonzero=0 sum=0 possum=0", process)
     assert_ordered(
         lines,
@@ -1513,6 +1541,7 @@ def test_intro_fli_frame_decoder(boottrace_process):
             "fli_frame index=0 offset=128 size=2200 magic=f1fa chunks=2",
             "fli_chunk frame=0 type=11 size=778",
             "fli_palette type=11 shift=2 packets=1",
+            "fli_palette_applied entries=256 sum=%d possum=%d" % (pal_sum, pal_possum),
             "fli_chunk frame=0 type=15 size=1406",
             "fli_frame index=0 chunks=2 nonzero=0 sum=0 possum=0",
         ],

@@ -1930,6 +1930,25 @@ static void gpm2_boot_fli_palette(const uint8_t *at, int32_t type) {
         }
     }
     gpm2_input_tracef("fli_palette type=%d shift=%u packets=%u", type, shift, packets);
+    /* Application tail of FUN_004ed5e0: the oracle deletes the previous
+     * logical palette handle at dword 0x713cf4, recreates it from the
+     * rearranged table at 0x5b04d0, selects it into both the animation
+     * context and the main framebuffer context, then copies all 256 entries
+     * into both WinG DIB colour tables. Unlike the PCX path there is no
+     * system-slot preservation: every entry applies raw. The shell models
+     * the single observable effect, applying the rearranged table to the
+     * palettized framebuffer presentation immediately. */
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        uint32_t sum = 0;
+        uint32_t possum = 0;
+        uint32_t i;
+        for (i = 0; i < sizeof(gpm2_fli_palette); ++i) {
+            sum += gpm2_fli_palette[i];
+            possum += (uint32_t)gpm2_fli_palette[i] * (i & 0xffff);
+        }
+        gpm2_platform_set_palette(gpm2_input.state->platform, gpm2_fli_palette);
+        gpm2_input_tracef("fli_palette_applied entries=256 sum=%u possum=%u", sum, possum);
+    }
 }
 
 /* FUN_004ed780 byte-run-length decode. The row packet-count byte is read but

@@ -716,6 +716,9 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004EDA1B, bytes.fromhex("8b 45 e8 50 8b 45 f8 50 0f bf 45 fc 50 e8 33 0b 00 00"))
         self.assert_bytes_at_va(0x004EDB6B, bytes.fromhex("6a 0a a1 d8 03 5b 00"))
 
+    def test_fli_palette_application_tail_bytes(self):
+        self.assert_bytes_at_va(0x004ED6E2, bytes.fromhex("833df43c7100000f840c000000a1f43c710050ff1584057200680001000068d0045b00e8d603f6ff83c408a3f43c71006a00a1f43c710050a1e0035b0050e81bb0f1ff83c40c6a00a1f43c710050a1d0ac6d0050e805b0f1ff83c40c68d0045b0068000100006a00a1e0035b0050e8f7c3040068d0045b0068000100006a00a180736f0050e8e0c304005f5e5bc9c3"))
+
     def test_track_loader_sizes_and_derived_position_bytes(self):
         self.assert_bytes_at_va(0x00489852, bytes.fromhex("68 20 4e 00 00"))
         self.assert_bytes_at_va(0x00489899, bytes.fromhex("68 40 01 00 00"))
