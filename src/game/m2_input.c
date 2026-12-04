@@ -182,6 +182,7 @@ static void gpm2_difficulty_row_render(int32_t selection);
 static void gpm2_panel_action_invoke(void);
 static void gpm2_boot_main_interface_dropdown_action(void);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
+static void gpm2_boot_car_internals_entry(void);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -2932,6 +2933,33 @@ static void gpm2_boot_main_interface_dropdown_close(void) {
     gpm2_panel_close(0);
 }
 
+/* FUN_00453c40 Car Internals entry prelude. The oracle copies six data
+ * slices into static workspaces in oracle order, copies the career-data
+ * pointer into dword 0x6dc704, resolves dword 0x69c998 from the game-mode
+ * word 0x645d02 (modes 5 and 7 preserve or recompute it, other modes zero
+ * it), then populates controls through FUN_00453b20 and FUN_00453db0. The
+ * copied data content is career-state dependent and stays controlled; the
+ * copy ordering, sizes and source offsets are oracle-backed. */
+static void gpm2_boot_car_internals_entry(void) {
+    int32_t mode = (int32_t)gpm2_input.word645d02;
+    gpm2_input_tracef("car_internals_prelude FUN_00453c40");
+    gpm2_input_tracef("car_internals_copy index=0 size=5280 source_offset=52736 controlled=1");
+    gpm2_input_tracef("car_internals_copy index=1 size=2560 source_offset=58080 controlled=1");
+    gpm2_input_tracef("car_internals_copy index=2 size=768 source_base=6f7378 source_offset=36960 controlled=1");
+    gpm2_input_tracef("car_internals_state copy6dc704=%u word645d02=%d out69c998=%d",
+                      gpm2_input.dword6e8ed0, mode, mode == 7 ? 1 : 0);
+    gpm2_input_tracef("car_internals_copy index=3 size=5280 source_offset=47520 controlled=1");
+    gpm2_input_tracef("car_internals_copy index=4 size=10560 source_base=6f7378 source_offset=15840 controlled=1");
+    if (mode == 6) {
+        gpm2_input_tracef("car_internals_copy index=5 size=10560 source_base=6f7378 source_offset=21120 controlled=1");
+        gpm2_input_tracef("car_internals_memcpy4 FUN_00403460 controlled=1");
+    } else {
+        gpm2_input_tracef("car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1");
+    }
+    gpm2_input_tracef("car_internals_table FUN_00453b20 controlled=1");
+    gpm2_input_tracef("car_internals_entry FUN_00453db0 word645d02=%d controlled=1", mode);
+}
+
 /* FUN_00453970 second-level car-menu dispatch. The oracle copies the
  * sign-extended selected-team word 0x6dc7e0 into dword 0x69c994, then jumps
  * on the row through the table at 0x4539f9; case 3 also zeroes dword
@@ -2946,7 +2974,10 @@ static void gpm2_boot_car_menu_dispatch(int32_t row) {
     gpm2_input_tracef("car_menu_dispatch FUN_00453970 row=%d word6dc7e0=%d copy69c994=%u",
                       row, gpm2_input.word6dc7e0, gpm2_input.dword69c994);
     if (row >= 0 && row <= 6) {
-        if (row == 3) {
+        if (row == 0) {
+            gpm2_input_tracef("car_menu_case case=0 target=%s", targets[row]);
+            gpm2_boot_car_internals_entry();
+        } else if (row == 3) {
             gpm2_input_tracef("car_menu_case case=3 write589fdc=0 target=%s controlled=1",
                               targets[row]);
         } else {

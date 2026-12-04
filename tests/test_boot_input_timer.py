@@ -933,7 +933,7 @@ def test_main_interface_dropdown_keyboard_down_enter_selects_row(boottrace_proce
     post_key(hwnd, WM_KEYDOWN, 0x0D)
     wait_for_trace(TRACE, "panel_key_match index=10 type=23 key=16397", process)
     post_key(hwnd, WM_KEYUP, 0x0D)
-    lines = wait_for_trace(TRACE, "car_menu_case case=0 target=FUN_00453c40 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_entry FUN_00453db0 word645d02=0 controlled=1", process)
     assert_ordered(
         lines,
         [
@@ -941,7 +941,7 @@ def test_main_interface_dropdown_keyboard_down_enter_selects_row(boottrace_proce
             "main_interface_dropdown_accept row=0 menu=0",
             "main_interface_menu_select FUN_0040b450 row=0 menu=0",
             "main_interface_menu_case case=0 target=FUN_00453970 row=0",
-            "car_menu_case case=0 target=FUN_00453c40 controlled=1",
+            "car_menu_case case=0 target=FUN_00453c40",
         ],
     )
 
@@ -958,14 +958,46 @@ def test_main_interface_car_menu_row_dispatches_second_level(boottrace_process):
     wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
     post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
     post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
-    lines = wait_for_trace(TRACE, "car_menu_case case=0 target=FUN_00453c40 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_entry FUN_00453db0 word645d02=0 controlled=1", process)
     assert_ordered(
         lines,
         [
             "main_interface_menu_select FUN_0040b450 row=0 menu=0",
             "main_interface_menu_case case=0 target=FUN_00453970 row=0",
             "car_menu_dispatch FUN_00453970 row=0 word6dc7e0=0 copy69c994=0",
-            "car_menu_case case=0 target=FUN_00453c40 controlled=1",
+            "car_menu_case case=0 target=FUN_00453c40",
+            "car_internals_prelude FUN_00453c40",
+        ],
+    )
+
+
+def test_car_internals_entry_prelude(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    lines = wait_for_trace(TRACE, "car_internals_entry FUN_00453db0 word645d02=0 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_case case=0 target=FUN_00453c40",
+            "car_internals_prelude FUN_00453c40",
+            "car_internals_copy index=0 size=5280 source_offset=52736 controlled=1",
+            "car_internals_copy index=1 size=2560 source_offset=58080 controlled=1",
+            "car_internals_copy index=2 size=768 source_base=6f7378 source_offset=36960 controlled=1",
+            "car_internals_state copy6dc704=0 word645d02=0 out69c998=0",
+            "car_internals_copy index=3 size=5280 source_offset=47520 controlled=1",
+            "car_internals_copy index=4 size=10560 source_base=6f7378 source_offset=15840 controlled=1",
+            "car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1",
+            "car_internals_table FUN_00453b20 controlled=1",
+            "car_internals_entry FUN_00453db0 word645d02=0 controlled=1",
         ],
     )
 
