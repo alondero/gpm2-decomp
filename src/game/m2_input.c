@@ -1854,8 +1854,100 @@ static void gpm2_boot_team_selection_entry(void){int row,fl,sl,bt;static const u
 static void gpm2_boot_link_play_draw(void){gpm2_input_tracef("link_play_draw FUN_0044b5f0 controlled=1");}
 static void gpm2_boot_link_play_action(void){gpm2_input_tracef("link_play_action active=%d target=FUN_0044bad0 controlled=1",gpm2_input.panel_active);}
 static void gpm2_boot_link_play_entry(void){gpm2_input_tracef("link_play_entry FUN_0044b210");gpm2_input_tracef("link_play_cleanup FUN_00504ca0 controlled=1");gpm2_input_tracef("loader file=callcanc.edy bytes=21120");memset(gpm2_input.panel_controls,0,sizeof(gpm2_input.panel_controls));gpm2_input.panel_count=0;gpm2_input.panel_active=9999;gpm2_input.panel_input_state=0;gpm2_input.panel_pressed_state=0;gpm2_input.panel_draw_callback=gpm2_boot_link_play_draw;gpm2_input.panel_action_callback=gpm2_boot_link_play_action;gpm2_input.panel_width=0x120;gpm2_input.panel_height=0xe0;if(gpm2_input.state)gpm2_input.state->mode_byte=10;gpm2_input_tracef("panel_mode_write mode=10");gpm2_input_tracef("panel_create FUN_00405b30 title=LINK PLAY width=288 height=224 flags=0 draw=FUN_0044b5f0 action=FUN_0044bad0");(void)gpm2_panel_control_create(1,570,409,60,44,0x401b,7);gpm2_input_tracef("link_play_control index=0 left=570 top=409 key=16411");(void)gpm2_panel_control_create(1,500,409,60,44,0x32,3);gpm2_input_tracef("link_play_control index=1 left=500 top=409 key=50");(void)gpm2_panel_control_create(1,430,409,60,44,0x31,5);gpm2_input_tracef("link_play_control index=2 left=430 top=409 key=49");gpm2_input.panel_x=15;gpm2_input.panel_y=34;(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=3 key=16393");(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=4 key=16393");gpm2_input_tracef("directplay_enumerate callback=FUN_0044b3c0 controlled=1");gpm2_boot_link_play_draw();gpm2_input_tracef("link_play_ready mode=10 active=%d",gpm2_input.panel_active);}
+static void gpm2_boot_quick_team_selection_draw(void) {
+    gpm2_input_tracef("quick_team_selection_draw FUN_00446620 controlled=1");
+}
+
+/* FUN_004467f0 row branch. Rows are type 4 and therefore act on mouse down;
+ * only a changed row redraws the old and new team rows. Acceptance still has
+ * career-data side effects that remain controlled in the boot shell. */
+static void gpm2_boot_quick_team_selection_action(void) {
+    int32_t active = gpm2_input.panel_active;
+    gpm2_input_tracef("quick_team_selection_action active=%d target=FUN_004467f0", active);
+    if (active >= 2) {
+        int32_t previous = gpm2_input.panel_selected;
+        int32_t selected = active - 2;
+        if (previous != selected) {
+            gpm2_input.panel_selected = selected;
+            gpm2_input_tracef("quick_team_selection_select previous=%d selected=%d",
+                              previous, selected);
+            gpm2_input_tracef("quick_team_selection_row_redraw team=%d selected=0 controlled=1",
+                              previous);
+            gpm2_input_tracef("quick_team_selection_row_redraw team=%d selected=1 controlled=1",
+                              selected);
+        }
+    } else if (active == 1) {
+        gpm2_input_tracef("quick_team_selection_cancel target=FUN_00446130");
+        gpm2_panel_close(4);
+        gpm2_boot_quick_start_entry();
+    } else {
+        gpm2_input_tracef("quick_team_selection_completion active=%d controlled=1", active);
+    }
+}
+
+/* FUN_00446550. The oracle scans the quick-career team availability table for
+ * the current team; in the boot shell no team has been made available yet, so
+ * the same scan falls through to zero. */
+static void gpm2_boot_quick_team_selection_entry(void) {
+    int32_t row;
+    int32_t first_left;
+    int32_t second_left;
+    int32_t buttons_top;
+    gpm2_input.panel_selected = 0;
+    gpm2_input_tracef("quick_team_selection_entry FUN_00446550 selected=%d",
+                      gpm2_input.panel_selected);
+    gpm2_input.panel_width = 0x120 & 0xffe0;
+    gpm2_input.panel_height = 0x140 & 0xffe0;
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = 9999;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_quick_team_selection_draw;
+    gpm2_input.panel_action_callback = gpm2_boot_quick_team_selection_action;
+    gpm2_input.panel_draw_name = "FUN_00446620";
+    gpm2_input.panel_action_name = "FUN_004467f0";
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 10;
+    }
+    gpm2_input_tracef("panel_mode_write mode=10");
+    gpm2_input_tracef("panel_create FUN_00405b30 title=SELECT TEAM width=288 height=320 flags=0 draw=FUN_00446620 action=FUN_004467f0");
+    gpm2_input.panel_flags = 0;
+    gpm2_input.panel_x = 0xf;
+    gpm2_input.panel_y = 0x22;
+    gpm2_input_tracef("quick_team_selection_panel_position x=15 y=34");
+    first_left = gpm2_input.panel_x + gpm2_input.panel_width - 0x50;
+    second_left = gpm2_input.panel_x + gpm2_input.panel_width - 0xa0;
+    buttons_top = gpm2_input.panel_y + gpm2_input.panel_height - 0x30;
+    (void)gpm2_panel_control_create(1, first_left, buttons_top, 0x3c, 0x2c, 0x400d, 5);
+    (void)gpm2_panel_control_create(1, second_left, buttons_top, 0x3c, 0x2c, 0x401b, 9);
+    gpm2_input_tracef("quick_team_selection_control index=0 left=%d top=%d key=16397",
+                      first_left, buttons_top);
+    gpm2_input_tracef("quick_team_selection_control index=1 left=%d top=%d key=16411",
+                      second_left, buttons_top);
+    for (row = 0; row < 13; row++) {
+        int32_t left = gpm2_input.panel_x + 0x11;
+        int32_t top = gpm2_input.panel_y + 0x20 + row * 0x10;
+        int32_t width = gpm2_input.panel_width - 0x22;
+        (void)gpm2_panel_control_create(4, left, top, width, 0x10, 0, 0);
+        gpm2_input_tracef("quick_team_selection_row index=%d team=%d left=%d top=%d right=%d bottom=%d",
+                          row + 2, row, left, top, left + width, top + 0x10);
+    }
+    gpm2_boot_quick_team_selection_draw();
+    gpm2_input_tracef("quick_team_selection_ready mode=10 active=%d selected=%d",
+                      gpm2_input.panel_active, gpm2_input.panel_selected);
+}
+
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
-static void gpm2_boot_quick_start_action(void){gpm2_input_tracef("quick_start_action active=%d target=FUN_004463c0 controlled=1",gpm2_input.active_control);}
+static void gpm2_boot_quick_start_action(void){
+    gpm2_input_tracef("quick_start_action active=%d target=FUN_004463c0",gpm2_input.active_control);
+    if (gpm2_input.active_control == 6) {
+        gpm2_input_tracef("quick_start_select_team target=FUN_00446550");
+        gpm2_boot_quick_team_selection_entry();
+    } else {
+        gpm2_input_tracef("quick_start_action_case active=%d controlled=1",gpm2_input.active_control);
+    }
+}
 
 static void gpm2_boot_quick_start_trace_control(int32_t index) {
     gpm2_input_control_t *control;

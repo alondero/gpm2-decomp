@@ -547,6 +547,91 @@ def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
     )
 
 
+def test_quick_start_select_team_enters_quick_team_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord("S"))
+    wait_for_trace(TRACE, "input kind=keydown key=83", process)
+    post_key(hwnd, WM_KEYUP, ord("S"))
+    lines = wait_for_trace(TRACE, "quick_team_selection_ready mode=10 active=9999 selected=0", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_start_ready mode=11 active=9999",
+            "input kind=keydown key=83",
+            "input kind=keyup key=83",
+            "quick_start_action active=6 target=FUN_004463c0",
+            "quick_team_selection_entry FUN_00446550 selected=0",
+            "panel_mode_write mode=10",
+            "panel_create FUN_00405b30 title=SELECT TEAM width=288 height=320 flags=0 draw=FUN_00446620 action=FUN_004467f0",
+            "quick_team_selection_panel_position x=15 y=34",
+            "quick_team_selection_control index=0 left=223 top=306 key=16397",
+            "quick_team_selection_control index=1 left=143 top=306 key=16411",
+            "quick_team_selection_row index=2 team=0 left=32 top=66 right=286 bottom=82",
+            "quick_team_selection_row index=14 team=12 left=32 top=258 right=286 bottom=274",
+            "quick_team_selection_ready mode=10 active=9999 selected=0",
+        ],
+    )
+
+
+def reach_quick_team_panel(process, hwnd):
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+    post_key(hwnd, WM_KEYDOWN, ord("S"))
+    post_key(hwnd, WM_KEYUP, ord("S"))
+    return wait_for_trace(TRACE, "quick_team_selection_ready mode=10 active=9999 selected=0", process)
+
+
+def test_quick_team_mouse_down_selects_row_immediately(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_quick_team_panel(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 90)
+    lines = wait_for_trace(TRACE, "quick_team_selection_select previous=0 selected=1", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_team_selection_ready mode=10 active=9999 selected=0",
+            "panel_input kind=lbutton_down x=100 y=90",
+            "panel_hit index=3 type=4",
+            "panel_action active=3 input_state=0",
+            "quick_team_selection_action active=3 target=FUN_004467f0",
+            "quick_team_selection_select previous=0 selected=1",
+            "quick_team_selection_row_redraw team=0 selected=0 controlled=1",
+            "quick_team_selection_row_redraw team=1 selected=1 controlled=1",
+        ],
+    )
+
+
+def test_quick_team_escape_closes_panel_and_returns_to_quick_start(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_quick_team_panel(process, hwnd)
+
+    post_key(hwnd, WM_KEYDOWN, 0x1B)
+    wait_for_trace(TRACE, "panel_key_match index=1 type=1 key=16411", process)
+    post_key(hwnd, WM_KEYUP, 0x1B)
+    lines = wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "quick_team_selection_ready mode=10 active=9999 selected=0",
+            "panel_input kind=keydown key=27",
+            "panel_key_match index=1 type=1 key=16411",
+            "panel_input kind=keyup key=27",
+            "quick_team_selection_action active=1 target=FUN_004467f0",
+            "quick_team_selection_cancel target=FUN_00446130",
+            "panel_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_entry FUN_00446130",
+            "quick_start_ready mode=11 active=9999",
+        ],
+    )
+
+
 def test_mode10_escape_closes_panel_and_returns_to_career_options(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel(process, hwnd)
