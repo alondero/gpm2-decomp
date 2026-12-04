@@ -1353,8 +1353,10 @@ static void gpm2_panel_mouse_down(void) {
     } else if (type == 9 || type == 10) {
         gpm2_input.panel_input_state = 5;
         gpm2_input.panel_flags |= 1;
+        gpm2_input.panel_flags71508c |= 1;
         gpm2_panel_action_invoke();
         gpm2_input.panel_flags &= ~1;
+        gpm2_input.panel_flags71508c &= ~1;
     } else {
         if (type == 8 || type == 0x10) {
             gpm2_input_hover_start();
@@ -3524,6 +3526,15 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
     return index;
 }
 
+/* Flat career-state tables backing the part-detail scan. The byte table at
+ * 0x69f16c is indexed team record stride 3704 then stat stride 16; the dword
+ * table at 0x6b2250 gates option availability signed-nonnegative. The shell
+ * boots with neither populated, so both read as zeros: the highlight scan
+ * matches index zero and every option passes both gates, which is the
+ * faithful oracle execution for zeroed career state. */
+static uint8_t gpm2_career_bytes69f16c[3704 * 14];
+static int32_t gpm2_career_dwords6b2250[1056];
+
 /* FUN_0045ad50 part-detail action. The oracle switches on the selector
  * control index: 0 is the accept button (closes then validates and fits
  * the highlighted part through FUN_0045bae0/FUN_00456dc0), 1 is the cancel
@@ -3548,17 +3559,64 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
                           gpm2_input.dword69c99c);
         return;
     }
+    /* Default: option rows at indices 3 and above. The oracle reads the
+     * clicked control record identifier (the option byte value), ignores the
+     * row when its stat-indexed gate dword is signed-negative, then branches
+     * on the input state: hover exit (3) and hover enter (1) redraw through
+     * the controlled FUN_0045b1e0 boundary, while a press with panel flags
+     * bit 0 set additionally moves the highlight — the viewed-team byte
+     * table is scanned for the first option index whose byte equals the row
+     * value, and when it differs from dword 0x6909e0 the old row redraws
+     * unhighlighted and the new row highlighted through the controlled
+     * FUN_0045aa80 boundary with the -1 sentinel write between them. */
+    if (selector >= 3 && selector < gpm2_input.panel_count) {
+        int32_t value = gpm2_input.panel_controls[selector].id;
+        int32_t stat = gpm2_input.dword69c99c;
+        int32_t state = gpm2_input.panel_input_state;
+        gpm2_input_tracef("car_internals_part_detail_row_input selector=%d state=%d", selector, state);
+        if (gpm2_career_dwords6b2250[(stat * 16 + value) * 6] < 0) {
+            gpm2_input_tracef("car_internals_part_detail_row_gated value=%d", value);
+            return;
+        }
+        if (state == 3) {
+            gpm2_input_tracef("car_internals_part_detail_row_redraw FUN_0045b1e0 index=0 arg=1 controlled=1");
+            return;
+        }
+        if (state == 1) {
+            gpm2_input_tracef("car_internals_part_detail_row_redraw FUN_0045b1e0 index=%d arg=1 controlled=1",
+                              selector - 1);
+            return;
+        }
+        if ((gpm2_input.panel_flags71508c & 1) != 0) {
+            int32_t scan;
+            int32_t match = 0x10;
+            gpm2_input_tracef("car_internals_part_detail_row_redraw FUN_0045b1e0 index=%d arg=1 controlled=1",
+                              selector - 1);
+            for (scan = 0; scan < 0x10; ++scan) {
+                uint8_t byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.dword69c994 * 3704 + stat * 16 + scan];
+                if ((int32_t)byte == value) {
+                    match = scan;
+                    break;
+                }
+            }
+            if (match == gpm2_input.dword6909e0) {
+                gpm2_input_tracef("car_internals_part_detail_row_scan match=%d current=%d unchanged=1",
+                                  match, gpm2_input.dword6909e0);
+                return;
+            }
+            {
+                int32_t old = gpm2_input.dword6909e0;
+                gpm2_input.dword6909e0 = -1;
+                gpm2_input_tracef("car_internals_part_detail_row_unhighlight FUN_0045aa80 index=%d controlled=1", old);
+                gpm2_input.dword6909e0 = match;
+                gpm2_input_tracef("car_internals_part_detail_row_highlight FUN_0045aa80 index=%d controlled=1", match);
+            }
+            return;
+        }
+        return;
+    }
     gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=%d controlled=1", selector);
 }
-
-/* Flat career-state tables backing the part-detail scan. The byte table at
- * 0x69f16c is indexed team record stride 3704 then stat stride 16; the dword
- * table at 0x6b2250 gates option availability signed-nonnegative. The shell
- * boots with neither populated, so both read as zeros: the highlight scan
- * matches index zero and every option passes both gates, which is the
- * faithful oracle execution for zeroed career state. */
-static uint8_t gpm2_career_bytes69f16c[3704 * 14];
-static int32_t gpm2_career_dwords6b2250[1056];
 
 /* FUN_0045a3c0 part-detail panel entry. The oracle opens the panel with a
  * stat-indexed title from the table at 0x71d330, then subtracts 8 from the

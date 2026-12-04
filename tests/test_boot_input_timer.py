@@ -1243,6 +1243,48 @@ def test_car_internals_part_detail_option_rows(boottrace_process):
     )
 
 
+def test_car_internals_part_detail_option_row_click(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    wait_for_trace(TRACE, "car_internals_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 345)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 345)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 345)
+    wait_for_trace(TRACE, "car_internals_part_detail_ready mode=10", process)
+
+    # Option 5 sits at column 1 row 1: x 251..317, y 157..225. It is the
+    # sixth row control, index 8 behind the three buttons and rows 0-4.
+    post_mouse(hwnd, WM_MOUSEMOVE, 260, 170)
+    lines = wait_for_trace(TRACE, "car_internals_part_detail_row_input selector=8 state=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_part_detail_row_input selector=8 state=1",
+            "car_internals_part_detail_row_redraw FUN_0045b1e0 index=7 arg=1 controlled=1",
+        ],
+    )
+
+    post_mouse(hwnd, WM_LBUTTONDOWN, 260, 170)
+    lines = wait_for_trace(TRACE, "car_internals_part_detail_row_scan match=0 current=0 unchanged=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_part_detail_row_input selector=8 state=5",
+            "car_internals_part_detail_row_redraw FUN_0045b1e0 index=7 arg=1 controlled=1",
+            "car_internals_part_detail_row_scan match=0 current=0 unchanged=1",
+        ],
+    )
+
+
 def test_car_internals_part_detail_cancel_closes(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
