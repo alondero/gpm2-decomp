@@ -13,6 +13,14 @@
 
 #define GPM2_CONTROL_SENTINEL 9999
 #define GPM2_CONTROL_MAX 64
+#define GPM2_TEAM_RECORD_SLOTS 14
+#define GPM2_TEAM_RECORD_TEAMS 13
+#define GPM2_TEAM_RECORD_BYTES 0xe78
+#define GPM2_TEAM_RECORD_TEAM 0
+#define GPM2_TEAM_RECORD_PRINCIPAL 1
+#define GPM2_TEAM_RECORD_CONTROLLED 0xb
+#define GPM2_TEAM_RECORD_PRESERVED 0x774
+#define GPM2_TEAM_RECORD_DIFFICULTY 0xe5a
 
 #define GPM2_BOOT_STAGE_NONE 0
 #define GPM2_BOOT_STAGE_MPLOGO 1
@@ -96,9 +104,7 @@ typedef struct {
     uint8_t menu_byte_6b3d28;
     int32_t menu_dword_69c94c;
     int32_t personnel_team_count;
-    uint8_t quick_team_index;
-    uint8_t quick_principal_index;
-    uint8_t quick_team_controlled[14];
+    uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
     char team_names[14][20];
     int32_t panel_x;
     int32_t panel_y;
@@ -146,6 +152,7 @@ static void gpm2_boot_team_selection_entry(void);
 static void gpm2_boot_link_play_entry(void);
 static void gpm2_boot_quick_start_entry(void);
 static const char *gpm2_quick_principal_name(int32_t index);
+static int32_t gpm2_career_record_byte(int32_t slot, int32_t offset);
 static int32_t gpm2_panel_hit_test(void);
 static void gpm2_difficulty_row_render(int32_t selection);
 static void gpm2_panel_action_invoke(void);
@@ -2259,16 +2266,16 @@ static void gpm2_boot_team_selection_entry(void){int row,fl,sl,bt;static const u
 static void gpm2_boot_link_play_draw(void){gpm2_input_tracef("link_play_draw FUN_0044b5f0 controlled=1");}
 static void gpm2_boot_link_play_action(void){gpm2_input_tracef("link_play_action active=%d target=FUN_0044bad0 controlled=1",gpm2_input.panel_active);}
 static void gpm2_boot_link_play_entry(void){gpm2_input_tracef("link_play_entry FUN_0044b210");gpm2_input_tracef("link_play_cleanup FUN_00504ca0 controlled=1");gpm2_input_tracef("loader file=callcanc.edy bytes=21120");memset(gpm2_input.panel_controls,0,sizeof(gpm2_input.panel_controls));gpm2_input.panel_count=0;gpm2_input.panel_active=9999;gpm2_input.panel_input_state=0;gpm2_input.panel_pressed_state=0;gpm2_input.panel_draw_callback=gpm2_boot_link_play_draw;gpm2_input.panel_action_callback=gpm2_boot_link_play_action;gpm2_input.panel_width=0x120;gpm2_input.panel_height=0xe0;if(gpm2_input.state)gpm2_input.state->mode_byte=10;gpm2_input_tracef("panel_mode_write mode=10");gpm2_input_tracef("panel_create FUN_00405b30 title=LINK PLAY width=288 height=224 flags=0 draw=FUN_0044b5f0 action=FUN_0044bad0");(void)gpm2_panel_control_create(1,570,409,60,44,0x401b,7);gpm2_input_tracef("link_play_control index=0 left=570 top=409 key=16411");(void)gpm2_panel_control_create(1,500,409,60,44,0x32,3);gpm2_input_tracef("link_play_control index=1 left=500 top=409 key=50");(void)gpm2_panel_control_create(1,430,409,60,44,0x31,5);gpm2_input_tracef("link_play_control index=2 left=430 top=409 key=49");gpm2_input.panel_x=15;gpm2_input.panel_y=34;(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=3 key=16393");(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=4 key=16393");gpm2_input_tracef("directplay_enumerate callback=FUN_0044b3c0 controlled=1");gpm2_boot_link_play_draw();gpm2_input_tracef("link_play_ready mode=10 active=%d",gpm2_input.panel_active);}
-/* FUN_00446620/FUN_00446680 text slice. Rows use the team-record name and
- * principal indices; in the current initial-career slice those records are in
- * their identity order. Text coordinates are the panel-relative arguments to
- * FUN_00406de0; colour 0xdc marks the selected row and 0xb the others. */
+/* FUN_00446620/FUN_00446680 text slice. Rows use the name and principal
+ * indices stored in each current team-record slot. Text coordinates are the
+ * panel-relative arguments to FUN_00406de0; colour 0xdc marks the selected
+ * row and 0xb the others. */
 static void gpm2_boot_quick_team_selection_row_text(int32_t row) {
     int32_t color = row == gpm2_input.panel_selected ? 0xdc : 0xb;
     gpm2_input_tracef("quick_team_selection_row_text team=%d x=20 y=%d color=%d team='%s' principal='%s'",
                       row, 0x20 + row * 0x10, color,
-                      gpm2_input.team_names[row],
-                      gpm2_quick_principal_name(row));
+                      gpm2_input.team_names[gpm2_career_record_byte(row, GPM2_TEAM_RECORD_TEAM)],
+                      gpm2_quick_principal_name(gpm2_career_record_byte(row, GPM2_TEAM_RECORD_PRINCIPAL)));
 }
 
 static void gpm2_boot_quick_team_selection_draw(void) {
@@ -2285,16 +2292,62 @@ static int32_t gpm2_quick_team_scan_controlled(int32_t start) {
     int32_t index = start;
     do {
         index++;
-        if (index < 14 && gpm2_input.quick_team_controlled[index] == 1) {
+        if (index < GPM2_TEAM_RECORD_SLOTS &&
+            gpm2_input.team_records[index][GPM2_TEAM_RECORD_CONTROLLED] == 1) {
             return index;
         }
     } while (index < 13);
     return 0;
 }
 
+/* FUN_005032e0 record-swap slice. The oracle exchanges complete 3,704-byte
+ * records with three copies. Byte +0x774 is read before the copies and then
+ * restored into each original slot, so that byte does not move with the
+ * swapped record. Secondary reference-table remapping is already inventory
+ * recovered but is outside the boot-shell data model. */
+static void gpm2_career_record_swap(int32_t first, int32_t second) {
+    uint8_t copy[GPM2_TEAM_RECORD_BYTES];
+    uint8_t first_preserved = gpm2_input.team_records[first][GPM2_TEAM_RECORD_PRESERVED];
+    uint8_t second_preserved = gpm2_input.team_records[second][GPM2_TEAM_RECORD_PRESERVED];
+    memcpy(copy, gpm2_input.team_records[first], GPM2_TEAM_RECORD_BYTES);
+    memcpy(gpm2_input.team_records[first], gpm2_input.team_records[second], GPM2_TEAM_RECORD_BYTES);
+    memcpy(gpm2_input.team_records[second], copy, GPM2_TEAM_RECORD_BYTES);
+    gpm2_input.team_records[second][GPM2_TEAM_RECORD_PRESERVED] = second_preserved;
+    gpm2_input.team_records[first][GPM2_TEAM_RECORD_PRESERVED] = first_preserved;
+    gpm2_input_tracef("career_record_swap first=%d second=%d record_bytes=%d copies=3 preserve_offset=%d",
+                      first, second, GPM2_TEAM_RECORD_BYTES, GPM2_TEAM_RECORD_PRESERVED);
+}
+
+/* FUN_00444910. Each inactive slot scans forward for the controlled marker;
+ * finding one swaps the whole records, while scan result zero terminates the
+ * reorder pass. */
+static void gpm2_career_record_reorder(void) {
+    int32_t slot;
+    gpm2_input_tracef("career_record_reorder FUN_00444910");
+    for (slot = 0; slot < GPM2_TEAM_RECORD_TEAMS; slot++) {
+        int32_t controlled;
+        if (gpm2_input.team_records[slot][GPM2_TEAM_RECORD_CONTROLLED] == 1) {
+            continue;
+        }
+        controlled = gpm2_quick_team_scan_controlled(slot);
+        gpm2_input_tracef("career_record_scan start=%d result=%d", slot, controlled);
+        if (controlled == 0) {
+            break;
+        }
+        gpm2_career_record_swap(slot, controlled);
+    }
+}
+
+static int32_t gpm2_career_record_byte(int32_t slot, int32_t offset) {
+    if (slot < 0 || slot >= GPM2_TEAM_RECORD_SLOTS) {
+        return 0;
+    }
+    return gpm2_input.team_records[slot][offset];
+}
+
 /* FUN_004467f0 row branch. Rows are type 4 and therefore act on mouse down;
- * only a changed row redraws the old and new team rows. Acceptance still has
- * career-data side effects that remain controlled in the boot shell. */
+ * only a changed row redraws the old and new team rows. Acceptance mutates
+ * the controlled marker and difficulty bytes, then reorders whole records. */
 static void gpm2_boot_quick_team_selection_action(void) {
     int32_t active = gpm2_input.panel_active;
     gpm2_input_tracef("quick_team_selection_action active=%d target=FUN_004467f0", active);
@@ -2317,19 +2370,20 @@ static void gpm2_boot_quick_team_selection_action(void) {
         gpm2_panel_close(4);
         gpm2_boot_quick_start_entry();
     } else if (active == 0) {
-        int32_t previous = gpm2_input.quick_team_index;
+        int32_t previous = gpm2_career_record_byte(0, GPM2_TEAM_RECORD_TEAM);
         int32_t controlled = gpm2_quick_team_scan_controlled(0);
         gpm2_input_tracef("quick_team_selection_accept previous=%d selected=%d difficulty=%d",
                           previous, gpm2_input.panel_selected,
                           (int32_t)gpm2_input.menu_word_716256);
-        gpm2_input.quick_team_controlled[controlled] = 0;
-        gpm2_input.quick_team_controlled[gpm2_input.panel_selected] = 1;
-        gpm2_input.quick_team_index = (uint8_t)gpm2_input.panel_selected;
-        gpm2_input.quick_principal_index = (uint8_t)gpm2_input.panel_selected;
-        gpm2_input_tracef("quick_team_selection_data team_index=%d principal_index=%d controlled_previous=%d availability=1",
-                          gpm2_input.quick_team_index,
-                          gpm2_input.quick_principal_index,
-                          controlled);
+        gpm2_input.team_records[controlled][GPM2_TEAM_RECORD_CONTROLLED] = 0;
+        gpm2_input.team_records[gpm2_input.panel_selected][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+        gpm2_input.team_records[gpm2_input.panel_selected][GPM2_TEAM_RECORD_DIFFICULTY] =
+            (uint8_t)gpm2_input.menu_word_716256;
+        gpm2_input_tracef("quick_team_selection_mutation controlled_previous=%d selected=%d difficulty=%d record_offset=%d",
+                          controlled, gpm2_input.panel_selected,
+                          (int32_t)gpm2_input.menu_word_716256,
+                          GPM2_TEAM_RECORD_DIFFICULTY);
+        gpm2_career_record_reorder();
         gpm2_panel_close(4);
         gpm2_boot_quick_start_entry();
     } else {
@@ -2337,9 +2391,9 @@ static void gpm2_boot_quick_team_selection_action(void) {
     }
 }
 
-/* FUN_00446550. The oracle scans the quick-career team availability table for
- * the current team; in the boot shell no team has been made available yet, so
- * the same scan falls through to zero. */
+/* FUN_00446550. The oracle scans forward from record zero for controlled
+ * marker byte 1. Because the acceptance reorder normally moves that record
+ * into slot zero, the pre-incrementing scan falls through to zero. */
 static void gpm2_boot_quick_team_selection_entry(void) {
     int32_t row;
     int32_t first_left;
@@ -2520,7 +2574,7 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_type3_row(
         0x1c, 0x68, 0x9c, 0x7b, 0, 9,
-        gpm2_input.team_names[gpm2_input.quick_team_index], 8);
+        gpm2_input.team_names[gpm2_career_record_byte(0, GPM2_TEAM_RECORD_TEAM)], 8);
     gpm2_boot_quick_start_trace_driver_row(index);
     gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d render_flags=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
@@ -2533,7 +2587,7 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_input_type3_render_trace(index);
     index = gpm2_input_control_create_type3_row(
         0xa6, 0x68, 299, 0x7b, 0x11, 0x11,
-        gpm2_quick_principal_name(gpm2_input.quick_principal_index), 8);
+        gpm2_quick_principal_name(gpm2_career_record_byte(0, GPM2_TEAM_RECORD_PRINCIPAL)), 8);
     gpm2_boot_quick_start_trace_driver_row(index);
     gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d render_flags=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
@@ -2639,6 +2693,20 @@ static void gpm2_boot_load_personnel_names(void) {
                       count, count != 0 ? gpm2_input.team_names[0] : "");
 }
 
+/* Default quick-career slice needed by the boot shell. The oracle team-table
+ * initialization writes identity personnel indices for thirteen teams and
+ * marks record zero controlled. The remaining record contents are still part
+ * of the controlled full-career initialization boundary. */
+static void gpm2_boot_team_records_init(void) {
+    int32_t index;
+    memset(gpm2_input.team_records, 0, sizeof(gpm2_input.team_records));
+    for (index = 0; index < GPM2_TEAM_RECORD_TEAMS; index++) {
+        gpm2_input.team_records[index][GPM2_TEAM_RECORD_TEAM] = (uint8_t)index;
+        gpm2_input.team_records[index][GPM2_TEAM_RECORD_PRINCIPAL] = (uint8_t)index;
+    }
+    gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+}
+
 /* FUN_004eea70. */
 void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) {
     FILE *trace;
@@ -2654,6 +2722,7 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
         loader, "scr_cfg.scg", gpm2_input.menu_config, sizeof(gpm2_input.menu_config));
     gpm2_input_tracef("menu_config scr_cfg.scg read=%d", gpm2_input.menu_config_read);
     gpm2_boot_load_personnel_names();
+    gpm2_boot_team_records_init();
     if (state != 0) {
         state->mode_byte = 11;
     }

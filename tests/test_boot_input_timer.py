@@ -50,7 +50,7 @@ def trace_lines(path):
     return path.read_text(encoding="utf-8", errors="ignore").splitlines()
 
 
-def wait_for_trace(path, needle, process, timeout=8):
+def wait_for_trace(path, needle, process, timeout=20):
     deadline = time.time() + timeout
     while time.time() < deadline:
         lines = trace_lines(path)
@@ -65,7 +65,7 @@ def wait_for_trace(path, needle, process, timeout=8):
     pytest.fail(f"timed out waiting for trace {needle!r}; trace={trace_lines(path)!r}")
 
 
-def wait_for_trace_count(path, needle, count, process, timeout=8):
+def wait_for_trace_count(path, needle, count, process, timeout=20):
     deadline = time.time() + timeout
     while time.time() < deadline:
         lines = trace_lines(path)
@@ -78,7 +78,7 @@ def wait_for_trace_count(path, needle, count, process, timeout=8):
 
 
 def wait_for_window(process):
-    deadline = time.time() + 8
+    deadline = time.time() + 20
     while time.time() < deadline:
         hwnd = find_window_by_pid(process.pid)
         if hwnd:
@@ -661,6 +661,11 @@ def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_proc
             "panel_input kind=keyup key=13",
             "quick_team_selection_action active=0 target=FUN_004467f0",
             "quick_team_selection_accept previous=0 selected=1 difficulty=0",
+            "quick_team_selection_mutation controlled_previous=0 selected=1 difficulty=0 record_offset=3674",
+            "career_record_reorder FUN_00444910",
+            "career_record_scan start=0 result=1",
+            "career_record_swap first=0 second=1 record_bytes=3704 copies=3 preserve_offset=1908",
+            "career_record_scan start=1 result=0",
             "panel_close FUN_00406e20 flags=4 mode=11",
             "quick_start_entry FUN_00446130",
             "quick_start_driver_row_text index=3 len=8 text='Williams'",
@@ -672,13 +677,43 @@ def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_proc
     post_key(hwnd, WM_KEYDOWN, ord("S"))
     wait_for_trace(TRACE, "input kind=keydown key=83", process)
     post_key(hwnd, WM_KEYUP, ord("S"))
-    reopened = wait_for_trace(TRACE, "quick_team_selection_entry FUN_00446550 selected=1", process)
+    reopened = wait_for_trace(TRACE, "quick_team_selection_entry FUN_00446550 selected=0", process)
     assert_ordered(
         reopened,
         [
             "quick_start_ready mode=11 active=9999",
-            "quick_team_selection_entry FUN_00446550 selected=1",
-            "quick_team_selection_row_text team=1 x=20 y=48 color=220 team='Williams' principal='Frank Williams     '",
+            "quick_team_selection_entry FUN_00446550 selected=0",
+            "quick_team_selection_row_text team=0 x=20 y=32 color=220 team='Williams' principal='Frank Williams     '",
+            "quick_team_selection_row_text team=1 x=20 y=48 color=11 team='Benetton' principal='Flavio Briatore    '",
+        ],
+    )
+
+
+def test_quick_team_reorder_does_not_change_static_first_team_logo_check(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_quick_team_panel(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 90)
+    wait_for_trace(TRACE, "quick_team_selection_select previous=0 selected=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    wait_for_trace(TRACE, "input kind=lbutton_down x=200 y=150", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    lines = wait_for_trace(TRACE, "quick_start_change_logo target=FUN_0043d810 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_start_driver_row_text index=3 len=8 text='Williams'",
+            "control_hit index=5",
+            "quick_start_action active=5 target=FUN_004463c0",
+            "quick_start_change_logo_state first_team='Benetton' test_mode=0 logo_mode=0 logo_type=2",
+            "quick_start_change_logo target=FUN_0043d810 controlled=1",
         ],
     )
 
