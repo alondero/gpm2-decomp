@@ -195,6 +195,7 @@ static void gpm2_boot_car_internals_entry(void);
 static void gpm2_boot_car_internals_populate(int32_t mode);
 static void gpm2_boot_car_internals_action(void);
 static void gpm2_boot_car_internals_teamswitch(void);
+static void gpm2_boot_car_internals_part_detail_action(void);
 static void gpm2_boot_car_internals_teamswitch_action(void);
 static void gpm2_boot_main_interface_entry(void);
 
@@ -3238,6 +3239,9 @@ static void gpm2_boot_panel_open(int32_t width_arg, int32_t height_arg, uint32_t
     gpm2_input.panel_origin_y = top;
     gpm2_input.panel_width_6f734c = width;
     gpm2_input.panel_height_6e9330 = height;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 10;
+    }
     gpm2_input_tracef("panel_open FUN_00405b30 width=%d height=%d flags=%u left=%d top=%d mode=10 selector=9999",
                       width, height, flags, left, top);
     if ((flags & 8) == 0) {
@@ -3422,6 +3426,25 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
     return index;
 }
 
+/* FUN_0045ad50 part-detail action. The oracle switches on the selector
+ * control index: 0 is the accept button (closes then validates and fits
+ * the highlighted part through FUN_0045bae0/FUN_00456dc0), 1 is the cancel
+ * button (plain FUN_00406e20(0) close), 2 is the third button (closes with
+ * FUN_00406e20(4) then calls the stat-indexed FUN_00456290) and indices
+ * above 2 are the option rows with their auxiliary-state highlight logic.
+ * Only the cancel close is reconstructed; the other paths stay controlled
+ * boundaries. */
+static void gpm2_boot_car_internals_part_detail_action(void) {
+    int32_t selector = gpm2_input.panel_active;
+    if (selector == 1) {
+        gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=1 cancel_button=1");
+        gpm2_input_tracef("car_internals_part_detail_close FUN_00406e20 arg=0 mode=11");
+        gpm2_panel_close(0);
+        return;
+    }
+    gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=%d controlled=1", selector);
+}
+
 /* FUN_0045a3c0 part-detail panel entry. The oracle opens the panel with a
  * stat-indexed title from the table at 0x71d330, then subtracts 8 from the
  * panel origin y dword 0x6be744 before creating three width-units-2 buttons
@@ -3441,7 +3464,7 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
     gpm2_input.panel_input_state = 0;
     gpm2_input.panel_pressed_state = 0;
-    gpm2_input.panel_action_callback = 0;
+    gpm2_input.panel_action_callback = gpm2_boot_car_internals_part_detail_action;
     gpm2_input.panel_action_name = "FUN_0045ad50";
     gpm2_boot_panel_open(0x140, 0x180, 0);
     gpm2_input_tracef("car_internals_part_detail_panel FUN_00405b30 width=%d height=%d left=%d top=%d",

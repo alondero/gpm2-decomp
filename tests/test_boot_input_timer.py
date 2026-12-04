@@ -1212,6 +1212,37 @@ def test_car_internals_team_switch_cancel_restores_team(boottrace_process):
     assert not any("car_internals_teamswitch_refresh" in line for line in lines[-8:])
 
 
+def test_car_internals_part_detail_cancel_closes(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 204)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=0 highlight=0", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 204)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 204)
+    wait_for_trace(TRACE, "car_internals_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 345)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 345)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 345)
+    wait_for_trace(TRACE, "car_internals_part_detail_ready mode=10", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 350, 397)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 350, 397)
+    post_mouse(hwnd, WM_LBUTTONUP, 350, 397)
+    lines = wait_for_trace(TRACE, "car_internals_part_detail_close FUN_00406e20 arg=0 mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_part_detail_action FUN_0045ad50 selector=1 cancel_button=1",
+            "car_internals_part_detail_close FUN_00406e20 arg=0 mode=11",
+        ],
+    )
+
+
 def test_car_internals_part_row_cross_team_warning(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
@@ -1314,6 +1345,11 @@ def test_car_internals_part_row_dispatch(boottrace_process):
             "car_internals_part_detail FUN_0045a3c0 stat=0",
         ],
     )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 350, 397)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 350, 397)
+    post_mouse(hwnd, WM_LBUTTONUP, 350, 397)
+    wait_for_trace(TRACE, "car_internals_part_detail_close FUN_00406e20 arg=0 mode=11", process)
 
     post_mouse(hwnd, WM_MOUSEMOVE, 550, 100)
     post_mouse(hwnd, WM_LBUTTONDOWN, 550, 100)
