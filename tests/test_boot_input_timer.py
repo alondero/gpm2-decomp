@@ -971,6 +971,27 @@ def test_main_interface_car_menu_row_dispatches_second_level(boottrace_process):
     )
 
 
+def test_main_interface_dropdown_outside_click_cancels(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 400)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 400)
+    lines = wait_for_trace(TRACE, "main_interface_menu_select FUN_0040b450 row=-1 menu=0 cancel=1", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_dropdown_press state=5 highlight=-1",
+            "main_interface_dropdown_close FUN_0044ac00",
+            "main_interface_menu_select FUN_0040b450 row=-1 menu=0 cancel=1",
+        ],
+    )
+
+
 def test_car_internals_entry_prelude(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
