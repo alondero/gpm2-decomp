@@ -151,7 +151,7 @@ static void gpm2_boot_scenario_entry(void);
 static void gpm2_boot_team_selection_entry(void);
 static void gpm2_boot_link_play_entry(void);
 static void gpm2_boot_quick_start_entry(void);
-static const char *gpm2_quick_principal_name(int32_t index);
+static char *gpm2_quick_principal_name(int32_t index);
 static int32_t gpm2_career_record_byte(int32_t slot, int32_t offset);
 static int32_t gpm2_panel_hit_test(void);
 static void gpm2_difficulty_row_render(int32_t selection);
@@ -2445,7 +2445,29 @@ static void gpm2_boot_quick_team_selection_entry(void) {
 }
 
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
+
+/* FUN_004463c0 copies the two type-3 row-control strings back into the
+ * personnel team/principal slots selected by record zero before dispatching
+ * the active control. This ordering makes edited names visible to the Change
+ * Logo check and to later team/principal text uses. */
+static void gpm2_boot_quick_start_sync_names(void) {
+    int32_t team_index = gpm2_career_record_byte(0, GPM2_TEAM_RECORD_TEAM);
+    int32_t principal_index = gpm2_career_record_byte(0, GPM2_TEAM_RECORD_PRINCIPAL);
+    if (team_index >= 0 && team_index < 14) {
+        strcpy(gpm2_input.team_names[team_index], gpm2_input.controls[3].text);
+    }
+    if (principal_index >= 0 && principal_index < 14) {
+        strcpy(gpm2_quick_principal_name(principal_index), gpm2_input.controls[4].text);
+    }
+    gpm2_input_tracef("quick_start_name_sync team_index=%d team='%s' principal_index=%d principal='%s'",
+                      team_index,
+                      team_index >= 0 && team_index < 14 ? gpm2_input.team_names[team_index] : "",
+                      principal_index,
+                      principal_index >= 0 && principal_index < 14 ? gpm2_quick_principal_name(principal_index) : "");
+}
+
 static void gpm2_boot_quick_start_action(void){
+    gpm2_boot_quick_start_sync_names();
     gpm2_input_tracef("quick_start_action active=%d target=FUN_004463c0",gpm2_input.active_control);
     if (gpm2_input.active_control == 6) {
         gpm2_input_tracef("quick_start_select_team target=FUN_00446550");
@@ -2535,8 +2557,8 @@ static void gpm2_boot_quick_start_trace_driver_row(int32_t index) {
 
 /* Pointer table at virtual addresses 0x0071d168-0x0071d19c. The pointed
  * strings are fixed twenty-byte slots and intentionally retain trailing spaces. */
-static const char *gpm2_quick_principal_name(int32_t index) {
-    static const char names[14][20] = {
+static char *gpm2_quick_principal_name(int32_t index) {
+    static char names[14][20] = {
         "Flavio Briatore    ",
         "Frank Williams     ",
         "Jean Todt          ",

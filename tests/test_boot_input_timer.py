@@ -765,6 +765,35 @@ def test_quick_start_change_logo_enters_logo_screen_destination(boottrace_proces
     )
 
 
+def test_quick_start_type3_action_copies_names_before_logo_check(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+
+    for key in "FLITEST":
+        post_key(hwnd, WM_KEYDOWN, ord(key))
+    wait_for_trace(TRACE, "type3_edit_key key=84 char=t cursor=7 text=flitest", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "quick_start_action active=3 target=FUN_004463c0", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    wait_for_trace(TRACE, "input kind=lbutton_down x=200 y=150", process)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    lines = wait_for_trace(TRACE, "quick_start_change_logo_state first_team='flitest' test_mode=1 target=FUN_00449e00 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_finish index=3 restore_mode=11 commit=1",
+            "quick_start_name_sync team_index=0 team='flitest' principal_index=0",
+            "quick_start_action active=3 target=FUN_004463c0",
+            "control_hit index=5",
+            "quick_start_name_sync team_index=0 team='flitest' principal_index=0",
+            "quick_start_action active=5 target=FUN_004463c0",
+            "quick_start_change_logo_state first_team='flitest' test_mode=1 target=FUN_00449e00 controlled=1",
+        ],
+    )
+
+
 def test_quick_start_escape_cancels_back_to_career_options(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
