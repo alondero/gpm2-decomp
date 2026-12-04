@@ -1019,7 +1019,21 @@ static void gpm2_input_type3_edit_mouse_down(void) {
     int32_t y = gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0;
     if (x >= gpm2_input.row_left && x <= gpm2_input.row_right &&
         y >= gpm2_input.row_top && y <= gpm2_input.row_bottom) {
-        gpm2_input_tracef("type3_edit_reposition index=%d controlled=1", gpm2_input.row_edit_index);
+        int32_t measured_x = gpm2_input.row_text_left;
+        size_t measure_index;
+        size_t text_len = strlen(gpm2_input.row_edit_text);
+        gpm2_input.row_cursor = 0;
+        for (measure_index = 0; measure_index <= text_len; measure_index++) {
+            if (measured_x > x) {
+                break;
+            }
+            gpm2_input.row_cursor = (int32_t)measure_index;
+            measured_x += gpm2_ui_font_width_404210(
+                (uint8_t)gpm2_input.row_edit_text[measure_index]);
+        }
+        gpm2_input_tracef("type3_edit_reposition index=%d x=%d cursor=%d",
+                          gpm2_input.row_edit_index, x, gpm2_input.row_cursor);
+        gpm2_input_type3_edit_render_trace(0);
         return;
     }
     gpm2_input_type3_edit_finish(1);

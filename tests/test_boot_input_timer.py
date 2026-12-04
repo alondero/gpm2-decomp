@@ -839,6 +839,28 @@ def test_quick_start_type3_left_and_backspace_edit_text(boottrace_process):
     )
 
 
+def test_quick_start_type3_inside_click_repositions_cursor(boottrace_process):
+    process, hwnd = boottrace_process
+    enter_quick_type3_edit(process, hwnd)
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    post_key(hwnd, WM_KEYDOWN, ord("2"))
+    wait_for_trace(TRACE, "type3_edit_key key=50 char=2 cursor=2 text=12", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 40, 110)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 40, 110)
+    lines = wait_for_trace(TRACE, "type3_edit_reposition index=3 x=40 cursor=1", process)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_key key=50 char=2 cursor=2 text=12",
+            "input kind=lbutton_down x=40 y=110",
+            "type3_edit_reposition index=3 x=40 cursor=1",
+            "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='12' cursor_position=1 cursor_visible=1 present=1",
+        ],
+    )
+
+
 def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_process):
     process, hwnd = boottrace_process
     enter_quick_type3_edit(process, hwnd)
