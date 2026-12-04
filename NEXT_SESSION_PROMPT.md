@@ -31,7 +31,7 @@ The next boot increment is deeper destination interaction and dynamic game data,
 
 Follow this order unless the user directs otherwise:
 
-1. Deepen control pixel rendering and remaining control types, especially type-3 drag/list behaviour, exact redraw ordering, high-bit automatic placement and the less common types in `FUN_0044e240`.
+1. Deepen control pixel rendering and remaining control types, especially type-3 drag/list behaviour, exact redraw ordering and the less common types in `FUN_0044e240`.
 2. Deepen the destination entry screens now present for `FUN_00446130`, `FUN_0043be40`, `FUN_00446900` and `FUN_0044b210`, especially dynamic team/scenario data and action callbacks.
 3. Keep the mode-10 numeric row accelerators (key values 49-53) visible while deepening rendering; they are part of the same immediate type-4 key scan as mouse row activation.
 4. Replace the controlled FLI playback boundary with the byte-pinned frame/chunk decoder documented in `docs/FLI-PLAYER.md`, preserving the SS2 defect and lack of compressed-input validation. Keep the existing modal skip/completion tests as regression coverage.

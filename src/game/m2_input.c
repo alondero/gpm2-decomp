@@ -111,6 +111,10 @@ typedef struct {
     gpm2_input_callback_t panel_action_callback;
     const char *panel_draw_name;
     const char *panel_action_name;
+    int32_t control_screen_width;
+    int32_t control_effective_bottom;
+    int32_t control_x_base;
+    int32_t control_y_base;
 } gpm2_input_context_t;
 
 static gpm2_input_context_t gpm2_input;
@@ -280,6 +284,10 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
     gpm2_input.input_state = 0;
     gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
     gpm2_input.focused_control = 0;
+    gpm2_input.control_screen_width = 0x280;
+    gpm2_input.control_effective_bottom = 0x1cb;
+    gpm2_input.control_x_base = 0;
+    gpm2_input.control_y_base = 0;
     /* FUN_0044e120 deliberately does not clear pending key global 0x00715078;
      * a key held across a screen transition still suppresses mouse capture until
      * its key-up arrives. */
@@ -391,8 +399,26 @@ static int32_t gpm2_input_control_create_core(int32_t id, const char *text,
     }
     width = width_units * 32;
     height = 0x1a;
-    type2_right_adjust = 0;
+    type2_right_adjust = (width_units - 2) * 32;
     special_81 = flags == 0x81;
+    if ((flags & 0x80) != 0) {
+        x = 0x10;
+    } else if ((flags & 0x100) != 0) {
+        x = gpm2_input.control_screen_width - 0x50 - type2_right_adjust;
+    } else if ((flags & 0x200) != 0) {
+        x = (int32_t)(((uint32_t)(gpm2_input.control_screen_width - 0x40 - type2_right_adjust)) >> 1);
+    } else if ((flags & 0x1000) != 0) {
+        x = gpm2_input.control_screen_width - 0x50 - type2_right_adjust - 0x4a;
+    } else if ((flags & 0x2000) != 0) {
+        x = gpm2_input.control_screen_width - 0x50 - type2_right_adjust - 0x94;
+    } else if ((flags & 0x400) != 0) {
+        x = (int32_t)((uint32_t)(gpm2_input.control_screen_width - width * 2) / 3u);
+    } else if ((flags & 0x800) != 0) {
+        x = (int32_t)(((uint32_t)(gpm2_input.control_screen_width - width * 2) / 3u) * 2u + (uint32_t)width);
+    }
+    if ((flags & 0x4000) != 0) {
+        y = gpm2_input.control_effective_bottom - 0x2d;
+    }
     if (special_81) {
         flags = 0;
     }
@@ -431,12 +457,12 @@ static int32_t gpm2_input_control_create_core(int32_t id, const char *text,
     control = &gpm2_input.controls[index];
     memset(control, 0, sizeof(*control));
     control->type = type;
-    control->left = x;
-    control->top = y;
-    control->right = x + width;
-    control->bottom = y + height;
+    control->left = x + gpm2_input.control_x_base;
+    control->top = y + gpm2_input.control_y_base;
+    control->right = control->left + width;
+    control->bottom = control->top + height;
     if ((flags & 2) != 0) {
-        control->right2 = x + type2_right_adjust + 0x40;
+        control->right2 = control->left + type2_right_adjust + 0x40;
     } else {
         control->right2 = control->right;
     }
@@ -812,10 +838,10 @@ static int32_t gpm2_panel_control_create(int32_t type, int32_t x, int32_t y,
     control = &gpm2_input.panel_controls[index];
     memset(control, 0, sizeof(*control));
     control->type = type;
-    control->left = x;
-    control->top = y;
-    control->right = x + width;
-    control->bottom = y + height;
+    control->left = x + gpm2_input.control_x_base;
+    control->top = y + gpm2_input.control_y_base;
+    control->right = control->left + width;
+    control->bottom = control->top + height;
     control->key = key;
     control->id = id;
     gpm2_input.panel_count++;
@@ -1950,6 +1976,20 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                             gpm2_input_noop, "fallback", 0);
     (void)gpm2_input_control_create_button(2, 0, 20, 100, 100, 0x20);
     index_type8 = gpm2_input_control_create_core(7, "", 300, 300, 0, 0, 0, 0, 8);
+    {
+        static const uint32_t placement_flags[8] = {
+            0x80, 0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000
+        };
+        int32_t placement;
+        for (placement = 0; placement < 8; placement++) {
+            int32_t placement_index = gpm2_input_control_create_core(
+                8, "", 300, 50, 4, 0, 0, 0, placement_flags[placement]);
+            gpm2_input_control_t *control = &gpm2_input.controls[placement_index];
+            gpm2_input_tracef("placement index=%d flag=%u left=%d top=%d right=%d bottom=%d",
+                              placement_index, placement_flags[placement],
+                              control->left, control->top, control->right, control->bottom);
+        }
+    }
 
     state->mouse_x = 305;
     state->mouse_y = 305;
