@@ -996,7 +996,10 @@ def test_car_internals_entry_prelude(boottrace_process):
             "car_internals_copy index=3 size=5280 source_offset=47520 controlled=1",
             "car_internals_copy index=4 size=10560 source_base=6f7378 source_offset=15840 controlled=1",
             "car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1",
-            "car_internals_table FUN_00453b20 controlled=1",
+            "car_internals_table FUN_00453b20",
+            "car_internals_part index=0 record_offset=0 lookup=FUN_00456dc0 controlled=1",
+            "car_internals_part index=7 record_offset=36960 lookup=FUN_00456dc0 controlled=1",
+            "car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 controlled=1",
             "car_internals_entry FUN_00453db0 word645d02=0 controlled=1",
         ],
     )

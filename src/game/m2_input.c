@@ -2956,7 +2956,24 @@ static void gpm2_boot_car_internals_entry(void) {
     } else {
         gpm2_input_tracef("car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1");
     }
-    gpm2_input_tracef("car_internals_table FUN_00453b20 controlled=1");
+    /* FUN_00453b20 per-part table: eight records at stride 5280, each
+     * formatting the part string through FUN_00539bc4, resolving the part
+     * value through FUN_00456dc0(team, dword0x69c998, index, 0, 2) in
+     * non-network modes or the byte table at 0x69f16c in mode 6, then
+     * copying through FUN_00403460. A final write uses stat index 10 into
+     * record 8 at offset 0xa500. Stat values are career-data dependent. */
+    int32_t part;
+    gpm2_input_tracef("car_internals_table FUN_00453b20");
+    for (part = 0; part < 8; ++part) {
+        if (mode == 6) {
+            gpm2_input_tracef("car_internals_part index=%d record_offset=%d lookup=byte_table controlled=1",
+                              part, part * 5280);
+        } else {
+            gpm2_input_tracef("car_internals_part index=%d record_offset=%d lookup=FUN_00456dc0 controlled=1",
+                              part, part * 5280);
+        }
+    }
+    gpm2_input_tracef("car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 controlled=1");
     gpm2_input_tracef("car_internals_entry FUN_00453db0 word645d02=%d controlled=1", mode);
 }
 
