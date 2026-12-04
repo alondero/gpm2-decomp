@@ -95,6 +95,10 @@ typedef struct {
     uint8_t menu_byte_69f98a;
     uint8_t menu_byte_6b3d28;
     int32_t menu_dword_69c94c;
+    int32_t personnel_team_count;
+    uint8_t quick_team_index;
+    uint8_t quick_principal_index;
+    char team_names[14][20];
     int32_t panel_x;
     int32_t panel_y;
     int32_t panel_width;
@@ -121,7 +125,7 @@ typedef struct {
     int32_t row_bottom;
     int32_t row_text_left;
     int32_t row_state;
-    int32_t row_text_x;
+    int32_t row_max_length;
     int32_t row_edit_index;
     int32_t row_base_active;
     int32_t row_input_flags;
@@ -546,7 +550,7 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
  * context. FUN_00470430 row text rendering remains controlled. */
 /* FUN_0046f3a0. This establishes the shared type-3 row context before the
  * rendering helper; FUN_00470430 text rendering remains a controlled boundary. */
-static void gpm2_input_type3_row_context(int32_t index, int32_t text_x,
+static void gpm2_input_type3_row_context(int32_t index, int32_t max_length,
                                          const char *text, int32_t mode) {
     gpm2_input_control_t *control;
     (void)text;
@@ -560,7 +564,7 @@ static void gpm2_input_type3_row_context(int32_t index, int32_t text_x,
     gpm2_input.row_bottom = control->bottom;
     gpm2_input.row_text_left = control->left + 5;
     gpm2_input.row_state = control->draw_state;
-    gpm2_input.row_text_x = text_x;
+    gpm2_input.row_max_length = max_length;
     gpm2_input.row_editing = 0;
     (void)mode;
 }
@@ -568,7 +572,7 @@ static void gpm2_input_type3_row_context(int32_t index, int32_t text_x,
 static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
                                                    int32_t right, int32_t bottom,
                                                    int32_t state_arg,
-                                                   int32_t text_x,
+                                                   int32_t max_length,
                                                    const char *text,
                                                    int32_t draw_mode) {
     int32_t index;
@@ -584,11 +588,11 @@ static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
         control->text[sizeof(control->text) - 1] = 0;
     }
     control->type = 3;
-    control->text_x = text_x;
+    control->text_x = max_length;
     control->draw_mode = draw_mode;
     control->right2 = right;
     control->draw_state = state_arg == 0 ? top + 2 : state_arg;
-    gpm2_input_type3_row_context(index, text_x, control->text, draw_mode);
+    gpm2_input_type3_row_context(index, max_length, control->text, draw_mode);
     return index;
 }
 
@@ -702,7 +706,7 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     gpm2_input.row_bottom = control->bottom;
     gpm2_input.row_text_left = control->left + 5;
     gpm2_input.row_state = control->draw_state;
-    gpm2_input.row_text_x = control->text_x;
+    gpm2_input.row_max_length = control->text_x;
     gpm2_input.row_input_flags = (control->draw_mode | 2) | 0x10;
     strncpy(gpm2_input.row_edit_text, control->text, sizeof(gpm2_input.row_edit_text) - 1);
     gpm2_input.row_edit_text[sizeof(gpm2_input.row_edit_text) - 1] = 0;
@@ -729,11 +733,11 @@ static void gpm2_input_type3_edit_start(int32_t index) {
      * from the left text edge, including the terminating zero-width position. */
     gpm2_input_tracef("type3_edit_render helper=FUN_00470430 controlled=1");
     gpm2_input.row_edit_visible = 1;
-    gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d cursor=%d editing=%d visible=%d",
+    gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d max_length=%d cursor=%d editing=%d visible=%d",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
                       gpm2_input.row_text_left, gpm2_input.row_state,
-                      gpm2_input.row_text_x, gpm2_input.row_cursor,
+                      gpm2_input.row_max_length, gpm2_input.row_cursor,
                       gpm2_input.row_editing, gpm2_input.row_edit_visible);
 }
 
@@ -934,7 +938,7 @@ static void gpm2_input_type3_edit_key(uint32_t key) {
         return;
     }
     length = strlen(gpm2_input.row_edit_text);
-    if (gpm2_input.row_edit_visible == 0 && length >= (size_t)gpm2_input.row_text_x) {
+    if (gpm2_input.row_edit_visible == 0 && length >= (size_t)gpm2_input.row_max_length) {
         gpm2_input_tracef("type3_edit_key key=%u rejected=max_length", key);
         return;
     }
@@ -2230,6 +2234,18 @@ static void gpm2_boot_quick_team_selection_action(void) {
         gpm2_input_tracef("quick_team_selection_cancel target=FUN_00446130");
         gpm2_panel_close(4);
         gpm2_boot_quick_start_entry();
+    } else if (active == 0) {
+        int32_t previous = gpm2_input.quick_team_index;
+        gpm2_input_tracef("quick_team_selection_accept previous=%d selected=%d difficulty=%d",
+                          previous, gpm2_input.panel_selected,
+                          (int32_t)gpm2_input.menu_word_716256);
+        gpm2_input.quick_team_index = (uint8_t)gpm2_input.panel_selected;
+        gpm2_input.quick_principal_index = (uint8_t)gpm2_input.panel_selected;
+        gpm2_input_tracef("quick_team_selection_data team_index=%d principal_index=%d availability=1",
+                          gpm2_input.quick_team_index,
+                          gpm2_input.quick_principal_index);
+        gpm2_panel_close(4);
+        gpm2_boot_quick_start_entry();
     } else {
         gpm2_input_tracef("quick_team_selection_completion active=%d controlled=1", active);
     }
@@ -2328,11 +2344,36 @@ static void gpm2_boot_quick_start_trace_driver_row(int32_t index) {
         return;
     }
     control = &gpm2_input.controls[index];
-    gpm2_input_tracef("quick_start_driver_row index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d draw_mode=%d draw_state=%d text_x=%d right2=%d",
+    gpm2_input_tracef("quick_start_driver_row index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d draw_mode=%d draw_state=%d max_length=%d right2=%d",
                       index, control->type, control->id,
                       control->left, control->top, control->right, control->bottom,
                       control->key, control->draw_mode, control->draw_state,
                       control->text_x, control->right2);
+}
+
+/* Pointer table at virtual addresses 0x0071d168-0x0071d19c. The pointed
+ * strings are fixed twenty-byte slots and intentionally retain trailing spaces. */
+static const char *gpm2_quick_principal_name(int32_t index) {
+    static const char names[14][20] = {
+        "Flavio Briatore    ",
+        "Frank Williams     ",
+        "Jean Todt          ",
+        "Ron Dennis         ",
+        "Bruno Michel       ",
+        "Eddie Jordan       ",
+        "Peter Sauber       ",
+        "Ken Tyrrell        ",
+        "Jackie Oliver      ",
+        "Gian Carlo Minardi ",
+        "Guido Forti        ",
+        "Simon Hall         ",
+        "Tyrone Falconer    ",
+        "Robert Brent       "
+    };
+    if (index < 0 || index >= 14) {
+        index = 0;
+    }
+    return names[index];
 }
 
 /* FUN_00446130 creation slice. The first creation argument is the caller
@@ -2349,21 +2390,31 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_core(3, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
     gpm2_boot_quick_start_trace_control(index);
-    index = gpm2_input_control_create_type3_row(0x1c, 0x68, 0x9c, 0x7b, 0, 9, "", 8);
+    index = gpm2_input_control_create_type3_row(
+        0x1c, 0x68, 0x9c, 0x7b, 0, 9,
+        gpm2_input.team_names[gpm2_input.quick_team_index], 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d mode=8",
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d max_length=%d mode=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
                       gpm2_input.row_text_left, gpm2_input.row_state,
-                      gpm2_input.row_text_x);
+                      gpm2_input.row_max_length);
+    gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
+                      index, (unsigned int)strlen(gpm2_input.controls[index].text),
+                      gpm2_input.controls[index].text);
     gpm2_input_tracef("quick_start_driver_row_render helper=FUN_00470430 controlled=1");
-    index = gpm2_input_control_create_type3_row(0xa6, 0x68, 299, 0x7b, 0x11, 0x11, "", 8);
+    index = gpm2_input_control_create_type3_row(
+        0xa6, 0x68, 299, 0x7b, 0x11, 0x11,
+        gpm2_quick_principal_name(gpm2_input.quick_principal_index), 8);
     gpm2_boot_quick_start_trace_driver_row(index);
-    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d text_x=%d mode=8",
+    gpm2_input_tracef("quick_start_driver_row_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d state=%d max_length=%d mode=8",
                       index, gpm2_input.row_left, gpm2_input.row_top,
                       gpm2_input.row_right, gpm2_input.row_bottom,
                       gpm2_input.row_text_left, gpm2_input.row_state,
-                      gpm2_input.row_text_x);
+                      gpm2_input.row_max_length);
+    gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
+                      index, (unsigned int)strlen(gpm2_input.controls[index].text),
+                      gpm2_input.controls[index].text);
     gpm2_input_tracef("quick_start_driver_row_render helper=FUN_00470430 controlled=1");
     index = gpm2_input_control_create_core(3, "Change Logo", 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
     gpm2_boot_quick_start_trace_control(index);
@@ -2415,6 +2466,51 @@ static void gpm2_boot_title_exit(void) {
     gpm2_boot_main_menu();
 }
 
+/* FUN_00477ad0: copy a string, then trim trailing spaces only. */
+static void gpm2_copy_trim_spaces(char *destination, const char *source) {
+    size_t length;
+    strcpy(destination, source);
+    length = strlen(destination);
+    while (length != 0 && destination[length - 1] == ' ') {
+        destination[length - 1] = 0;
+        length--;
+    }
+}
+
+/* FUN_0043b340 team-name slice. persname.dat is a text-mode line file; lines
+ * starting with slash are comments, newline is removed, and trailing spaces
+ * are trimmed before copying into the twenty-byte team-name slots. */
+static void gpm2_boot_load_personnel_names(void) {
+    FILE *handle;
+    char fallback[300];
+    char line[0x50];
+    int32_t count = 0;
+    handle = fopen("persname.dat", "r");
+    if (handle == 0 && gpm2_input.loader != 0 && gpm2_input.loader->fallback_prefix[0] != '\0') {
+        strcpy(fallback, gpm2_input.loader->fallback_prefix);
+        strcat(fallback, "persname.dat");
+        handle = fopen(fallback, "r");
+    }
+    if (handle != 0) {
+        while (count < 14 && fgets(line, sizeof(line), handle) != 0) {
+            char *newline;
+            if (line[0] == '/') {
+                continue;
+            }
+            newline = strchr(line, '\n');
+            if (newline != 0) {
+                *newline = 0;
+            }
+            gpm2_copy_trim_spaces(gpm2_input.team_names[count], line);
+            count++;
+        }
+        fclose(handle);
+    }
+    gpm2_input.personnel_team_count = count;
+    gpm2_input_tracef("personnel_names file=persname.dat teams=%d first_team='%s'",
+                      count, count != 0 ? gpm2_input.team_names[0] : "");
+}
+
 /* FUN_004eea70. */
 void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) {
     FILE *trace;
@@ -2429,6 +2525,7 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
     gpm2_input.menu_config_read = gpm2_m3_read_file(
         loader, "scr_cfg.scg", gpm2_input.menu_config, sizeof(gpm2_input.menu_config));
     gpm2_input_tracef("menu_config scr_cfg.scg read=%d", gpm2_input.menu_config_read);
+    gpm2_boot_load_personnel_names();
     if (state != 0) {
         state->mode_byte = 11;
     }

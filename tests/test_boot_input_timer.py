@@ -171,6 +171,7 @@ def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
     assert_ordered(
         lines,
         [
+            "personnel_names file=persname.dat teams=14 first_team='Benetton'",
             "control_init count=1 active=9999 mode=11",
             "control_create index=1 type=4 id=2 left=0 top=0 right=640 bottom=460 key=32",
             "stage mplogo",
@@ -536,10 +537,12 @@ def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
             "control_init count=1 active=9999 mode=11",
             "quick_start_control index=1 type=1 id=3 left=570 top=409 right=630 bottom=453 key=16397 image=1 draw_mode=4 draw_state=5 text_x=602",
             "quick_start_control index=2 type=1 id=3 left=500 top=409 right=560 bottom=453 key=16411 image=1 draw_mode=8 draw_state=9 text_x=532",
-            "quick_start_driver_row index=3 type=3 id=0 left=28 top=104 right=156 bottom=123 key=0 draw_mode=8 draw_state=106 text_x=9 right2=156",
-            "quick_start_driver_row_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 mode=8",
-            "quick_start_driver_row index=4 type=3 id=0 left=166 top=104 right=299 bottom=123 key=0 draw_mode=8 draw_state=17 text_x=17 right2=299",
-            "quick_start_driver_row_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 state=17 text_x=17 mode=8",
+            "quick_start_driver_row index=3 type=3 id=0 left=28 top=104 right=156 bottom=123 key=0 draw_mode=8 draw_state=106 max_length=9 right2=156",
+            "quick_start_driver_row_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 max_length=9 mode=8",
+            "quick_start_driver_row_text index=3 len=8 text='Benetton'",
+            "quick_start_driver_row index=4 type=3 id=0 left=166 top=104 right=299 bottom=123 key=0 draw_mode=8 draw_state=17 max_length=17 right2=299",
+            "quick_start_driver_row_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 state=17 max_length=17 mode=8",
+            "quick_start_driver_row_text index=4 len=19 text='Flavio Briatore    '",
             "quick_start_control index=5 type=1 id=3 text=Change Logo left=166 top=140 right=262 bottom=166 key=108 image=0 draw_mode=12 draw_state=9 text_x=181 accelerator_width=5 accelerator_offset=41",
             "quick_start_control index=6 type=1 id=3 text=Select Team left=28 top=140 right=156 bottom=166 key=115 image=0 draw_mode=12 draw_state=9 text_x=61 accelerator_width=6 accelerator_offset=0",
             "quick_start_ready mode=11 active=9999",
@@ -632,6 +635,34 @@ def test_quick_team_escape_closes_panel_and_returns_to_quick_start(boottrace_pro
     )
 
 
+def test_quick_team_accept_updates_quick_start_team_and_principal(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_quick_team_panel(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 90)
+    wait_for_trace(TRACE, "quick_team_selection_select previous=0 selected=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    wait_for_trace(TRACE, "panel_key_match index=0 type=1 key=16397", process)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "quick_team_selection_select previous=0 selected=1",
+            "panel_input kind=keydown key=13",
+            "panel_input kind=keyup key=13",
+            "quick_team_selection_action active=0 target=FUN_004467f0",
+            "quick_team_selection_accept previous=0 selected=1 difficulty=0",
+            "panel_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_entry FUN_00446130",
+            "quick_start_driver_row_text index=3 len=8 text='Williams'",
+            "quick_start_driver_row_text index=4 len=19 text='Frank Williams     '",
+            "quick_start_ready mode=11 active=9999",
+        ],
+    )
+
+
 def test_quick_start_type3_mouse_down_enters_edit_mode12(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
@@ -640,16 +671,16 @@ def test_quick_start_type3_mouse_down_enters_edit_mode12(boottrace_process):
 
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 110)
     post_mouse(hwnd, WM_LBUTTONDOWN, 100, 110)
-    lines = wait_for_trace(TRACE, "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 cursor=0 editing=1 visible=1", process)
+    lines = wait_for_trace(TRACE, "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 max_length=9 cursor=8 editing=1 visible=1", process)
     assert_ordered(
         lines,
         [
             "quick_start_ready mode=11 active=9999",
             "input kind=lbutton_down x=100 y=110",
             "control_hit index=3",
-            "type3_edit_start index=3 base_active=3 mode_before=11 mode=12 flags=26 text_len=0",
+            "type3_edit_start index=3 base_active=3 mode_before=11 mode=12 flags=26 text_len=8",
             "type3_edit_render helper=FUN_00470430 controlled=1",
-            "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 cursor=0 editing=1 visible=1",
+            "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 max_length=9 cursor=8 editing=1 visible=1",
         ],
     )
 
@@ -672,7 +703,7 @@ def test_quick_start_type3_outside_click_finishes_edit_and_reprocesses_mouse(boo
         [
             "type3_edit_context index=3",
             "input kind=lbutton_down x=320 y=230",
-            "type3_edit_finish index=3 restore_mode=11 commit=0",
+            "type3_edit_finish index=3 restore_mode=11 commit=1",
             "type3_edit_render helper=FUN_00470430 controlled=1",
             "quick_start_action active=3 target=FUN_004463c0",
             "type3_edit_reprocess_mouse x=320 y=230",
@@ -752,8 +783,8 @@ def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_proc
             "quick_start_action active=3 target=FUN_004463c0",
             "quick_start_action active=-1 target=FUN_004463c0",
             "quick_start_edit_advance lower=3 upper=4 index=4 x=168 y=106",
-            "type3_edit_start index=4 base_active=4 mode_before=11 mode=12 flags=26 text_len=0",
-            "type3_edit_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 state=17 text_x=17 cursor=0 editing=1 visible=1",
+            "type3_edit_start index=4 base_active=4 mode_before=11 mode=12 flags=26 text_len=19",
+            "type3_edit_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 state=17 max_length=17 cursor=0 editing=1 visible=1",
         ],
     )
 
@@ -770,7 +801,7 @@ def test_quick_start_type3_enter_commits_and_reclick_measures_cursor(boottrace_p
 
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 110)
     post_mouse(hwnd, WM_LBUTTONDOWN, 100, 110)
-    lines = wait_for_trace(TRACE, "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 cursor=2 editing=1 visible=1", process)
+    lines = wait_for_trace(TRACE, "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 max_length=9 cursor=2 editing=1 visible=1", process)
     assert_ordered(
         lines,
         [
@@ -779,7 +810,7 @@ def test_quick_start_type3_enter_commits_and_reclick_measures_cursor(boottrace_p
             "quick_start_action active=3 target=FUN_004463c0",
             "input kind=lbutton_down x=100 y=110",
             "type3_edit_start index=3 base_active=3 mode_before=11 mode=12 flags=26 text_len=2",
-            "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 text_x=9 cursor=2 editing=1 visible=1",
+            "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 state=106 max_length=9 cursor=2 editing=1 visible=1",
         ],
     )
 
