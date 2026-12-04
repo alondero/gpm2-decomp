@@ -3545,6 +3545,43 @@ static int32_t gpm2_career_dwords6b2250[1056];
  * boundaries. */
 static void gpm2_boot_car_internals_part_detail_action(void) {
     int32_t selector = gpm2_input.panel_active;
+    if (selector == 0) {
+        /* Accept. The oracle closes the panel first, converts the highlight
+         * option index through the viewed-team byte table into the fitted
+         * value, skips fitting for the 0x10 empty sentinel or a
+         * signed-negative gate dword, then calls the career-state fit
+         * function FUN_0045bae0 — a controlled boundary returning zero in
+         * flat career state, so the dirty byte and stat refresh never fire.
+         * Regardless, the refresh tail runs: stat indices below 0xb refresh
+         * the part table FUN_00453b20 then FUN_00454760, higher ones use
+         * FUN_00453a20/FUN_004548b0, both ending in FUN_0045a1d0 and
+         * FUN_0040d630(1). */
+        int32_t stat = gpm2_input.dword69c99c;
+        int32_t highlight = gpm2_input.dword6909e0;
+        int32_t byte;
+        gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=0 accept_button=1");
+        gpm2_input_tracef("car_internals_part_detail_close FUN_00406e20 arg=0 mode=11");
+        gpm2_panel_close(0);
+        byte = 0x10;
+        if (highlight >= 0 && highlight < 0x10) {
+            byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.dword69c994 * 3704 + stat * 16 + highlight];
+        }
+        gpm2_input_tracef("car_internals_part_detail_accept_value highlight=%d byte=%d", highlight, byte);
+        if (byte != 0x10 && gpm2_career_dwords6b2250[(stat * 16 + byte) * 6] >= 0) {
+            gpm2_input_tracef("car_internals_part_detail_fit FUN_0045bae0 team=%d car=0 stat=%d value=%d controlled=1 result=0",
+                              (int32_t)gpm2_input.dword69c994, stat, byte);
+        }
+        if (stat < 0xb) {
+            gpm2_input_tracef("car_internals_part_detail_accept_table FUN_00453b20 controlled=1");
+            gpm2_input_tracef("car_internals_part_detail_accept_redraw FUN_00454760 stat=%d arg=1 controlled=1", stat);
+        } else {
+            gpm2_input_tracef("car_internals_part_detail_accept_table FUN_00453a20 controlled=1");
+            gpm2_input_tracef("car_internals_part_detail_accept_redraw FUN_004548b0 stat=%d arg=1 controlled=1", stat - 0xb);
+        }
+        gpm2_input_tracef("car_internals_part_detail_accept_invalidate FUN_0045a1d0 controlled=1");
+        gpm2_input_tracef("car_internals_part_detail_accept_done FUN_0040d630 arg=1 controlled=1");
+        return;
+    }
     if (selector == 1) {
         gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=1 cancel_button=1");
         gpm2_input_tracef("car_internals_part_detail_close FUN_00406e20 arg=0 mode=11");
