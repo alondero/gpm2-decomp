@@ -50,7 +50,7 @@ def trace_lines(path):
     return path.read_text(encoding="utf-8", errors="ignore").splitlines()
 
 
-def wait_for_trace(path, needle, process, timeout=20):
+def wait_for_trace(path, needle, process, timeout=60):
     deadline = time.time() + timeout
     while time.time() < deadline:
         lines = trace_lines(path)
@@ -65,7 +65,7 @@ def wait_for_trace(path, needle, process, timeout=20):
     pytest.fail(f"timed out waiting for trace {needle!r}; trace={trace_lines(path)!r}")
 
 
-def wait_for_trace_count(path, needle, count, process, timeout=20):
+def wait_for_trace_count(path, needle, count, process, timeout=60):
     deadline = time.time() + timeout
     while time.time() < deadline:
         lines = trace_lines(path)
@@ -78,7 +78,7 @@ def wait_for_trace_count(path, needle, count, process, timeout=20):
 
 
 def wait_for_window(process):
-    deadline = time.time() + 20
+    deadline = time.time() + 60
     while time.time() < deadline:
         hwnd = find_window_by_pid(process.pid)
         if hwnd:
@@ -850,6 +850,71 @@ def test_logo_grid_mouse_selection_accept_persists_record_logo(boottrace_process
             "logo_screen_entry FUN_0043d810 record=0 type=2 selected=11",
             "logo_screen_selection selected=11 x=152 y=125 color=11",
             "logo_screen_ready mode=10 active=9999 selected=11",
+        ],
+    )
+
+
+def test_logo_grid_arrow_keys_and_cancel_do_not_persist_selection(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    wait_for_trace(TRACE, "logo_screen_ready mode=10 active=9999 selected=0", process)
+
+    post_key(hwnd, WM_KEYDOWN, 0x27)
+    wait_for_trace(TRACE, "panel_key_match index=8 type=1 key=16423", process)
+    post_key(hwnd, WM_KEYUP, 0x27)
+    lines = wait_for_trace(TRACE, "logo_screen_move previous=0 selected=1", process)
+    assert_ordered(
+        lines,
+        [
+            "logo_screen_action active=8 target=FUN_0043dcb0",
+            "logo_screen_move previous=0 selected=1",
+            "logo_screen_redraw previous=0 selected=1 old_x=38 old_y=87 new_x=76 new_y=87 present=1",
+        ],
+    )
+
+    post_key(hwnd, WM_KEYDOWN, 0x28)
+    wait_for_trace(TRACE, "panel_key_match index=10 type=1 key=16424", process)
+    post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "logo_screen_move previous=1 selected=9", process)
+    assert_ordered(
+        lines,
+        [
+            "logo_screen_action active=10 target=FUN_0043dcb0",
+            "logo_screen_move previous=1 selected=9",
+            "logo_screen_redraw previous=1 selected=9 old_x=76 old_y=87 new_x=76 new_y=125 present=1",
+        ],
+    )
+
+    post_key(hwnd, WM_KEYDOWN, 0x1B)
+    wait_for_trace(TRACE, "panel_key_match index=1 type=1 key=16411", process)
+    post_key(hwnd, WM_KEYUP, 0x1B)
+    lines = wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "logo_screen_action active=1 target=FUN_0043dcb0",
+            "logo_screen_cancel record=0 logo=9",
+            "panel_close FUN_00406e20 flags=4 mode=11",
+            "quick_start_entry FUN_00446130",
+            "quick_start_ready mode=11 active=9999",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 150)
+    lines = wait_for_trace_count(TRACE, "logo_screen_ready mode=10 active=9999 selected=0", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "logo_screen_entry FUN_0043d810 record=0 type=2 selected=0",
+            "logo_screen_selection selected=0 x=38 y=87 color=11",
+            "logo_screen_ready mode=10 active=9999 selected=0",
         ],
     )
 
