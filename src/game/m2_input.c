@@ -143,6 +143,7 @@ static void gpm2_boot_scenario_entry(void);
 static void gpm2_boot_team_selection_entry(void);
 static void gpm2_boot_link_play_entry(void);
 static void gpm2_boot_quick_start_entry(void);
+static const char *gpm2_quick_principal_name(int32_t index);
 static int32_t gpm2_panel_hit_test(void);
 static void gpm2_difficulty_row_render(int32_t selection);
 static void gpm2_panel_action_invoke(void);
@@ -2208,8 +2209,20 @@ static void gpm2_boot_team_selection_entry(void){int row,fl,sl,bt;static const u
 static void gpm2_boot_link_play_draw(void){gpm2_input_tracef("link_play_draw FUN_0044b5f0 controlled=1");}
 static void gpm2_boot_link_play_action(void){gpm2_input_tracef("link_play_action active=%d target=FUN_0044bad0 controlled=1",gpm2_input.panel_active);}
 static void gpm2_boot_link_play_entry(void){gpm2_input_tracef("link_play_entry FUN_0044b210");gpm2_input_tracef("link_play_cleanup FUN_00504ca0 controlled=1");gpm2_input_tracef("loader file=callcanc.edy bytes=21120");memset(gpm2_input.panel_controls,0,sizeof(gpm2_input.panel_controls));gpm2_input.panel_count=0;gpm2_input.panel_active=9999;gpm2_input.panel_input_state=0;gpm2_input.panel_pressed_state=0;gpm2_input.panel_draw_callback=gpm2_boot_link_play_draw;gpm2_input.panel_action_callback=gpm2_boot_link_play_action;gpm2_input.panel_width=0x120;gpm2_input.panel_height=0xe0;if(gpm2_input.state)gpm2_input.state->mode_byte=10;gpm2_input_tracef("panel_mode_write mode=10");gpm2_input_tracef("panel_create FUN_00405b30 title=LINK PLAY width=288 height=224 flags=0 draw=FUN_0044b5f0 action=FUN_0044bad0");(void)gpm2_panel_control_create(1,570,409,60,44,0x401b,7);gpm2_input_tracef("link_play_control index=0 left=570 top=409 key=16411");(void)gpm2_panel_control_create(1,500,409,60,44,0x32,3);gpm2_input_tracef("link_play_control index=1 left=500 top=409 key=50");(void)gpm2_panel_control_create(1,430,409,60,44,0x31,5);gpm2_input_tracef("link_play_control index=2 left=430 top=409 key=49");gpm2_input.panel_x=15;gpm2_input.panel_y=34;(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=3 key=16393");(void)gpm2_panel_control_create(4,0,0,1,1,0x4009,10);gpm2_input_tracef("link_play_key_control index=4 key=16393");gpm2_input_tracef("directplay_enumerate callback=FUN_0044b3c0 controlled=1");gpm2_boot_link_play_draw();gpm2_input_tracef("link_play_ready mode=10 active=%d",gpm2_input.panel_active);}
+/* FUN_00446620/FUN_00446680 text slice. Rows use the team-record name and
+ * principal indices; in the current initial-career slice those records are in
+ * their identity order. Text coordinates are the panel-relative arguments to
+ * FUN_00406de0; colour 0xdc marks the selected row and 0xb the others. */
 static void gpm2_boot_quick_team_selection_draw(void) {
+    int32_t row;
     gpm2_input_tracef("quick_team_selection_draw FUN_00446620 controlled=1");
+    for (row = 0; row < 13; row++) {
+        int32_t color = row == gpm2_input.panel_selected ? 0xdc : 0xb;
+        gpm2_input_tracef("quick_team_selection_row_text team=%d x=20 y=%d color=%d team='%s' principal='%s'",
+                          row, 0x20 + row * 0x10, color,
+                          gpm2_input.team_names[row],
+                          gpm2_quick_principal_name(row));
+    }
 }
 
 /* FUN_004467f0 row branch. Rows are type 4 and therefore act on mouse down;

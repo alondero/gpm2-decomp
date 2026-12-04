@@ -575,6 +575,9 @@ def test_quick_start_select_team_enters_quick_team_panel(boottrace_process):
             "quick_team_selection_control index=1 left=143 top=306 key=16411",
             "quick_team_selection_row index=2 team=0 left=32 top=66 right=286 bottom=82",
             "quick_team_selection_row index=14 team=12 left=32 top=258 right=286 bottom=274",
+            "quick_team_selection_row_text team=0 x=20 y=32 color=220 team='Benetton' principal='Flavio Briatore    '",
+            "quick_team_selection_row_text team=1 x=20 y=48 color=11 team='Williams' principal='Frank Williams     '",
+            "quick_team_selection_row_text team=12 x=20 y=224 color=11 team='Tsunami' principal='Tyrone Falconer    '",
             "quick_team_selection_ready mode=10 active=9999 selected=0",
         ],
     )
