@@ -751,6 +751,7 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "quick_start_driver_id team=0 entry=2 team_index=0 previous=0 serial=1 stored=0 text='Be00001'",
             "quick_start_driver_id team=12 entry=2 team_index=12 previous=0 serial=1 stored=0 text='Ts00001'",
             "main_interface_entry FUN_0040b0a0",
+            "main_interface_entry_state copy6be73c=0 cheat_index=0 byte6ba645=0 word645d02=0",
             "main_interface_control index=1 control=0 type=11 id=0 left=490 top=152 right=550 bottom=196 key=49 config=7",
             "main_interface_control index=6 control=5 type=1 id=0 left=490 top=335 right=550 bottom=379 key=54 image=11 config=1",
             "main_interface_control index=10 control=9 type=11 id=-2 left=565 top=396 right=625 bottom=440 key=61 config=4",
@@ -798,6 +799,21 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "main_interface_action active=12 copy6e8ed0=0",
             "main_interface_action_case case=12 helpers=FUN_0040bbf0,FUN_00448530 controlled=1",
             "main_interface_action_case12 team_word=0 out693210=-1 out693214=-2 finish=FUN_0044ead0 controlled=1",
+        ],
+    )
+
+
+    for key in (ord("I"), ord("A"), ord("M"), ord("A"), ord("C"), ord("H"), ord("E"), ord("A"), ord("T")):
+        post_key(hwnd, WM_KEYDOWN, key)
+        post_key(hwnd, WM_KEYUP, key)
+    lines = wait_for_trace(TRACE, "main_interface_cheat_complete target=FUN_0040fc10 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "keyboard_fallback FUN_0040bc70",
+            "main_interface_cheat key=105 index=1 matched=1 complete=0 helper=FUN_0040bd00",
+            "main_interface_cheat key=116 index=0 matched=1 complete=1 helper=FUN_0040bd00",
+            "main_interface_cheat_complete target=FUN_0040fc10 controlled=1",
         ],
     )
 

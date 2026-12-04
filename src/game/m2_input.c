@@ -110,7 +110,10 @@ typedef struct {
     uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
     uint16_t table5c80e0[14];
     uint32_t dword6e8ed0;
+    uint32_t dword6be73c;
     uint32_t dword6dc704;
+    uint8_t cheat_index6ba6e3;
+    uint8_t byte6ba645;
     uint16_t word645d02;
     int16_t word6dc7e0;
     int32_t dword693210;
@@ -2721,7 +2724,36 @@ static void gpm2_boot_logo_screen_entry(void) {
 
 static void gpm2_boot_quick_start_draw(void){gpm2_input_tracef("quick_start_draw FUN_004462c0 controlled=1");}
 
-static void gpm2_boot_main_interface_draw(void){gpm2_input_tracef("main_interface_draw FUN_0040bc70 controlled=1");}
+static void gpm2_boot_main_interface_draw(void){gpm2_input_tracef("main_interface_draw FUN_0040b2f0 target=FUN_0040bd30 arg=1 controlled=1");}
+
+/* FUN_0040bc70 keyboard fallback. The oracle compares lowercased keys with the
+ * static string "iamacheat", resets on mismatch, invokes FUN_0040fc10 when the
+ * final byte is consumed, then always reaches the FUN_0040bd00/409c40 helper
+ * and clears pending key global 0x715078. */
+static void gpm2_boot_main_interface_fallback(void) {
+    static const char sequence[] = "iamacheat";
+    uint32_t key = (uint32_t)tolower((int)gpm2_input.pending_key);
+    uint8_t index = gpm2_input.cheat_index6ba6e3;
+    int32_t matched = key == (uint8_t)sequence[index];
+    int32_t complete = 0;
+    if (matched) {
+        index++;
+        if (sequence[index] == '\0') {
+            index = 0;
+            complete = 1;
+        }
+    } else {
+        index = 0;
+    }
+    gpm2_input.cheat_index6ba6e3 = index;
+    gpm2_input_tracef("main_interface_cheat key=%u index=%u matched=%d complete=%d helper=FUN_0040bd00",
+                      key, index, matched, complete);
+    if (complete) {
+        gpm2_input_tracef("main_interface_cheat_complete target=FUN_0040fc10 controlled=1");
+    }
+    gpm2_input_tracef("main_interface_redraw_helper FUN_0040bd00 target=FUN_00409c40 key=%u controlled=1", key);
+    gpm2_input.pending_key = 0;
+}
 
 /* FUN_0040b310 first-level action dispatch. The oracle copies dword 0x6e8ed0
  * to 0x6dc704, then switches on the active control index. The dropdown cases
@@ -2795,10 +2827,16 @@ static void gpm2_boot_main_interface_entry(void) {
     int32_t control;
     int32_t index;
     gpm2_input_tracef("main_interface_entry FUN_0040b0a0");
+    gpm2_input.dword6dc704 = gpm2_input.dword6be73c;
+    gpm2_input.cheat_index6ba6e3 = 0;
+    gpm2_input.byte6ba645 = 0;
+    gpm2_input.word645d02 = 0;
+    gpm2_input_tracef("main_interface_entry_state copy6be73c=%u cheat_index=0 byte6ba645=0 word645d02=0",
+                      gpm2_input.dword6be73c);
     gpm2_input_tracef("main_interface_helpers FUN_004082b0,FUN_004b3bb0 controlled=1");
-    gpm2_input_control_init(gpm2_boot_main_interface_draw, "FUN_0040bc70",
+    gpm2_input_control_init(gpm2_boot_main_interface_draw, "FUN_0040b2f0",
                             gpm2_boot_main_interface_action, "FUN_0040b310",
-                            gpm2_input_noop, "FUN_0040b2f0", 1);
+                            gpm2_boot_main_interface_fallback, "FUN_0040bc70", 1);
     for (control = 0; control < 9; control++) {
         int32_t x = gpm2_menu_config_word(0x10 + control * 2);
         int32_t y = gpm2_menu_config_word(0x2c + control * 2);
