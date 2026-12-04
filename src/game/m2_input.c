@@ -168,6 +168,7 @@ typedef struct {
     char row_edit_text[50];
     int32_t dropdown_control697444;
     uint32_t dword69c994;
+    int32_t dword69c99c;
     uint32_t teamswitch_original68040c;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
@@ -3442,6 +3443,14 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
         gpm2_panel_close(0);
         return;
     }
+    if (selector == 2) {
+        gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=2 third_button=1");
+        gpm2_input_tracef("car_internals_part_detail_close FUN_00406e20 arg=4 mode=11");
+        gpm2_panel_close(4);
+        gpm2_input_tracef("car_internals_part_detail_stat_helper FUN_00456290 stat=%d controlled=1",
+                          gpm2_input.dword69c99c);
+        return;
+    }
     gpm2_input_tracef("car_internals_part_detail_action FUN_0045ad50 selector=%d controlled=1", selector);
 }
 
@@ -3662,6 +3671,7 @@ static void gpm2_boot_car_internals_action(void) {
              * control - 5 into dword 0x69c99c except for control 13, which the
              * oracle special-cases to stat 10 before calling FUN_0045a3c0. */
             int32_t stat = control == 13 ? 10 : control - 5;
+            gpm2_input.dword69c99c = stat;
             gpm2_input_tracef("car_internals_part_select write69c99c=%d", stat);
             gpm2_boot_car_internals_part_detail(stat);
         } else if (control == 14) {
