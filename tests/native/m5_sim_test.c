@@ -30,6 +30,37 @@ static int failures = 0;
     } \
 } while (0)
 
+static void test_personnel_class4_init(void) {
+    uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
+    uint8_t class1[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t teams[14 * GPM2_TEAM_RECORD_BYTES];
+    gpm2_rng_t rng;
+    memset(records, 0xaa, sizeof(records));
+    memset(class1, 0, sizeof(class1));
+    memset(teams, 0, sizeof(teams));
+    class1[0x01] = 5;
+    teams[5 * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773] = 6;
+    gpm2_msvc_srand(&rng, 1u);
+    gpm2_init_personnel_class4(records, class1, teams, &rng);
+    CHECK(records[0x00] == 0);
+    CHECK(records[0x01] == 0 && records[0x02] == 0);
+    /* Wage uses own team byte: team 0 byte is zero, so 150000. */
+    CHECK(records[0x04] == (uint8_t)(150000u & 0xffu) && records[0x05] == (uint8_t)((150000u >> 8) & 0xffu) && records[0x06] == (uint8_t)((150000u >> 16) & 0xffu));
+    CHECK(records[0x0e] == 27 && records[0x0f] == 0);
+    /* Byte 0x10 uses class-one's byte: team 5 has byte 6. */
+    CHECK(records[0x10] == 3);
+    CHECK(records[0x12] == 4);
+    CHECK(records[0x14] == 2);
+    CHECK(records[0x16] == 0xf4 && records[0x17] == 1);
+    CHECK(records[0x1a] == 0x88 && records[0x1b] == 0x13);
+    CHECK(records[0x1e] == 1 && records[0x1f] == 0);
+    CHECK(records[0x28] == (uint8_t)(32000u & 0xffu) && records[0x29] == (uint8_t)((32000u >> 8) & 0xffu));
+    CHECK(records[0x28 + 4] == (uint8_t)(36000u & 0xffu) && records[0x29 + 4] == (uint8_t)((36000u >> 8) & 0xffu));
+    /* Stride check: record 1 starts at byte 78. */
+    CHECK(records[GPM2_PERSONNEL_CLASS4_RECORD_BYTES + 0x00] == 1);
+}
+
+
 static void test_personnel_class3_init(void) {
     uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
     uint8_t class1[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
@@ -17463,6 +17494,7 @@ int main(void) {
     test_personnel_class1_init();
     test_personnel_class2_init();
     test_personnel_class3_init();
+    test_personnel_class4_init();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;

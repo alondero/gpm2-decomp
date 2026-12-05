@@ -917,3 +917,61 @@ void gpm2_init_personnel_class3(uint8_t *personnel_records, const uint8_t *class
         rec[0x1d] = 0;
     }
 }
+
+void gpm2_init_personnel_class4(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng) {
+    int32_t i;
+    for (i = 0; i < GPM2_PERSONNEL_RECORD_COUNT; i++) {
+        uint8_t *rec = personnel_records + i * GPM2_PERSONNEL_CLASS4_RECORD_BYTES;
+        int32_t team = i < 13 ? i : 13;
+        int32_t j;
+        int32_t r;
+        rec[0x00] = (uint8_t)i;
+        rec[0x01] = (uint8_t)team;
+        rec[0x02] = (uint8_t)team;
+        /* Wage team byte comes from this record's own byte 0x01. */
+        {
+            int32_t own_team = (int8_t)rec[0x01];
+            uint32_t teambyte = team_records[own_team * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773];
+            uint32_t wage = 150000u - teambyte * 10000u;
+            rec[0x04] = (uint8_t)wage;
+            rec[0x05] = (uint8_t)(wage >> 8);
+            rec[0x06] = (uint8_t)(wage >> 16);
+            rec[0x07] = (uint8_t)(wage >> 24);
+        }
+        rec[0x08] = 1;
+        rec[0x09] = 0;
+        rec[0x0a] = 0;
+        rec[0x0b] = 0;
+        rec[0x0c] = 1;
+        r = gpm2_msvc_rand(rng) * 10;
+        {
+            int16_t w = (int16_t)(r / 32767 + 27);
+            rec[0x0e] = (uint8_t)w;
+            rec[0x0f] = (uint8_t)((uint16_t)w >> 8);
+        }
+        /* Byte 0x10 team byte comes through the class-one record. */
+        {
+            int32_t class1_team = (int8_t)class1_records[i * GPM2_PERSONNEL_RECORD_BYTES + 0x01];
+            uint32_t teambyte = team_records[class1_team * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773];
+            rec[0x10] = (uint8_t)(9 - (int32_t)teambyte);
+        }
+        rec[0x11] = 0;
+        rec[0x12] = 4;
+        rec[0x13] = 0;
+        rec[0x14] = 2;
+        rec[0x15] = 0;
+        rec[0x16] = 0xf4; rec[0x17] = 0x01; rec[0x18] = 0; rec[0x19] = 0;
+        rec[0x1a] = 0x88; rec[0x1b] = 0x13; rec[0x1c] = 0; rec[0x1d] = 0;
+        for (j = 0; j < 5; j++) {
+            uint32_t v = 0x7d00u + (uint32_t)j * 4000u;
+            rec[0x1e + j * 2] = 0;
+            rec[0x1e + j * 2 + 1] = 0;
+            rec[0x28 + j * 4] = (uint8_t)v;
+            rec[0x28 + j * 4 + 1] = (uint8_t)(v >> 8);
+            rec[0x28 + j * 4 + 2] = (uint8_t)(v >> 16);
+            rec[0x28 + j * 4 + 3] = (uint8_t)(v >> 24);
+        }
+        rec[0x1e] = 1;
+        rec[0x1f] = 0;
+    }
+}

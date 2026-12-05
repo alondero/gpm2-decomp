@@ -257,6 +257,10 @@ void gpm2_init_driver_baseline(uint8_t *driver_records, char driver_names[GPM2_D
  * record offset 0x773, and one word uses the MSVC rand stream — the
  * caller supplies the RNG so stream ordering composes faithfully. */
 #define GPM2_PERSONNEL_RECORD_BYTES 76
+/* Fourth personnel class uses a distinct 78-byte stride at table
+ * 0x69d240. */
+#define GPM2_PERSONNEL_CLASS4_RECORD_BYTES 78
+
 #define GPM2_PERSONNEL_RECORD_COUNT 32
 #define GPM2_TEAM_RECORD_BYTES 3704
 #define GPM2_TEAM_BYTE_773 0x773
@@ -281,5 +285,15 @@ void gpm2_init_personnel_class2(uint8_t *personnel_records, const uint8_t *class
  * teambyte*2000, rand word adds 27, inner dword array starts at 15000
  * stepping 5000, final word overwrite 3. */
 void gpm2_init_personnel_class3(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng);
+
+
+/* Personnel-class-four initialization, the fourth 32-record loop at
+ * 0x42e143 targeting table 0x69d240 with the distinct 78-byte stride.
+ * Record offsets shift by two after byte 0x12 compared to the other
+ * classes: extra byte 0x14 = 2, dwords 500/5000 at 0x16/0x1a, word
+ * array at 0x1e, dword array at 0x28. Wage 150000 - teambyte*10000,
+ * rand word adds 27, inner array 32000 stepping 4000, final overwrite
+ * 1. */
+void gpm2_init_personnel_class4(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng);
 
 #endif
