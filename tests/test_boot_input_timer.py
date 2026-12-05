@@ -1413,20 +1413,20 @@ def test_car_menu_row3_entry_population(boottrace_process):
             "car_menu_row3_create index=9 key=16422 x=74 y=140 flags=8",
             "car_menu_row3_create index=10 key=16424 x=54 y=140 flags=16",
             "car_menu_row3_statrow index=11 left=19 top=140 right=53 bottom=160 text=7",
-            "car_menu_row3_controlmeta index=11 value=4 controlled=1",
+            "car_menu_row3_controlmeta index=11 value=4",
             "car_menu_row3_stat sprintf table=6b4796 value=55",
             "car_menu_row3_create index=12 key=16422 x=168 y=199 flags=8",
             "car_menu_row3_create index=13 key=16424 x=148 y=199 flags=16",
             "car_menu_row3_statrow index=14 left=148 top=220 right=188 bottom=238 text=55",
-            "car_menu_row3_controlmeta index=14 value=13 controlled=1",
+            "car_menu_row3_controlmeta index=14 value=13",
             "car_menu_row3_stat sprintf table=6b4798 value=62",
             "car_menu_row3_create index=15 key=16422 x=347 y=199 flags=8",
             "car_menu_row3_create index=16 key=16424 x=327 y=199 flags=16",
             "car_menu_row3_statrow index=17 left=327 top=220 right=365 bottom=238 text=62",
-            "car_menu_row3_controlmeta index=17 value=23 controlled=1",
+            "car_menu_row3_controlmeta index=17 value=23",
             "car_menu_row3_stat sprintf table=6b47f6 value=0",
             "car_menu_row3_statrow index=26 left=184 top=327 right=231 bottom=347 text=0",
-            "car_menu_row3_controlmeta index=26 value=42 controlled=1",
+            "car_menu_row3_controlmeta index=26 value=42",
             "car_menu_row3_image index=27 x=67 y=57 image=87 flags=32768",
             "car_menu_row3_strip index=28 x=505 y=63 flags=32",
             "car_menu_row3_strip index=29 x=505 y=134 flags=32",
@@ -2297,6 +2297,85 @@ def test_car_menu_row3_navigation_cycles_stat_index(boottrace_process):
     post_key(hwnd, WM_KEYDOWN, ord(" "))
     post_key(hwnd, WM_KEYUP, ord(" "))
     wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=0 result=1", process)
+
+
+def test_car_menu_row3_statrow_value_entry(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # Metadata four is direct value entry on the column-one stat row at
+    # [19,140]-[53,160]: the oracle atoi-parses the row text, clamps to
+    # [4,7], and when different from the current stat charges the flat
+    # cost 25 regardless of direction before writing +0x2a and recomputing
+    # the curve. Editing the row to 5 and committing should mutate the
+    # genuine stat 7 to 5 with the team budget dropping 102 to 77.
+    post_mouse(hwnd, WM_MOUSEMOVE, 36, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 36, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 36, 150)
+    wait_for_trace(TRACE, "type3_edit_start", process)
+    post_key(hwnd, WM_KEYDOWN, ord("5"))
+    post_key(hwnd, WM_KEYUP, ord("5"))
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner_curve target=FUN_00455c60", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_finish index=11 restore_mode=11 commit=1",
+            "car_menu_row3_action FUN_0046b130 active=11",
+            "car_menu_row3_valueentry meta=4 parsed=5 clamped=5 cost=25 budget=102 stat=7",
+            "car_menu_row3_spinner_curve target=FUN_00455c60",
+        ],
+    )
+
+
+def test_car_menu_row3_statrow_value_entry_column2(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # Metadata 13 is direct value entry on the column-two stat row at
+    # [148,220]-[188,238] with genuinely different arithmetic from column
+    # one: the cost 1 is charged UPFRONT before parsing, then the text is
+    # atoi-parsed, clamped to [0,90] and written unconditionally with no
+    # equality skip and no curve recompute. Editing the row to 30 mutates
+    # the genuine stat +0x16 from 55 with the budget dropping 102 to 101.
+    post_mouse(hwnd, WM_MOUSEMOVE, 168, 229)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 168, 229)
+    post_mouse(hwnd, WM_LBUTTONUP, 168, 229)
+    wait_for_trace(TRACE, "type3_edit_start", process)
+    post_key(hwnd, WM_KEYDOWN, ord("3"))
+    post_key(hwnd, WM_KEYUP, ord("3"))
+    post_key(hwnd, WM_KEYDOWN, ord("0"))
+    post_key(hwnd, WM_KEYUP, ord("0"))
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace(TRACE, "car_menu_row3_valueentry meta=13", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_finish index=14 restore_mode=11 commit=1",
+            "car_menu_row3_action FUN_0046b130 active=14",
+            "car_menu_row3_valueentry meta=13 parsed=30 clamped=30 cost=1 budget=102 upfront=1",
+        ],
+    )
 
 
 def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):

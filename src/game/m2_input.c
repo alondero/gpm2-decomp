@@ -4418,7 +4418,91 @@ static void gpm2_boot_car_menu_row3_action(void) {
             else if (metadata == 0x16) { statoff = 0x18; direction = -1; bound = 0; cost = 1; }
             else if (metadata == 0x28) { statoff = 0x76; direction = 1; bound = 999; cost = 5; }
             else if (metadata == 0x29) { statoff = 0x76; direction = -1; bound = 0; cost = 5; }
-            if (statoff >= 0) {
+            if (metadata == 4) {
+                /* Metadata four is direct value entry on the column-one
+                 * stat row: the oracle atoi-parses the committed row text
+                 * through 0x539c0c, clamps to [4,7], and when the clamped
+                 * value differs from the current stat charges the flat
+                 * cost 25 regardless of direction before writing +0x2a and
+                 * recomputing the FUN_00455c60 curve. Equality skips the
+                 * charge entirely; cost-check failure exits quietly. */
+                int32_t team = (int32_t)gpm2_input.dword69c994;
+                int32_t car = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                const char *text = control >= 0 && control < gpm2_input.control_count
+                    ? gpm2_input.controls[control].text : "";
+                int32_t parsed = atoi(text);
+                int32_t clamped = parsed < 7 ? parsed : 7;
+                int16_t stat;
+                if (clamped <= 4) {
+                    clamped = 4;
+                }
+                stat = (int16_t)(comp[0x2a] | (comp[0x2b] << 8));
+                if (clamped != stat) {
+                    uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                    int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                        ((uint32_t)teamrec[0x607] << 8) |
+                        ((uint32_t)teamrec[0x608] << 16) |
+                        ((uint32_t)teamrec[0x609] << 24));
+                    if (budget >= 0x19) {
+                        uint32_t remaining = (uint32_t)(budget - 0x19);
+                        teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                        teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                        teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                        teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                        comp[0x2a] = (uint8_t)(clamped & 0xff);
+                        comp[0x2b] = (uint8_t)((clamped >> 8) & 0xff);
+                        gpm2_input_tracef("car_menu_row3_valueentry meta=4 parsed=%d clamped=%d cost=25 budget=%d stat=%d",
+                                          parsed, clamped, budget, stat);
+                        gpm2_component_curve_slot(comp);
+                        gpm2_input_tracef("car_menu_row3_spinner_curve target=FUN_00455c60");
+                    } else {
+                        gpm2_input_tracef("car_menu_row3_valueentry meta=4 costfail budget=%d controlled=1", budget);
+                    }
+                } else {
+                    gpm2_input_tracef("car_menu_row3_valueentry meta=4 parsed=%d clamped=%d unchanged=1",
+                                      parsed, clamped);
+                }
+            } else if (metadata == 13 || metadata == 23) {
+                /* Metadata 13/23 are direct value entry on the column
+                 * two/three stat rows with genuinely different arithmetic
+                 * from column one: the cost 1 is charged UPFRONT before
+                 * parsing - the deduction happens even when the committed
+                 * text parses to the unchanged value - then the text is
+                 * atoi-parsed, clamped to [0,90] and written unconditionally
+                 * with no equality skip and no curve recompute. Cost-check
+                 * failure exits quietly before the parse. */
+                int32_t team = (int32_t)gpm2_input.dword69c994;
+                int32_t car = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                uint32_t voff = metadata == 13 ? 0x16 : 0x18;
+                uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                    ((uint32_t)teamrec[0x607] << 8) |
+                    ((uint32_t)teamrec[0x608] << 16) |
+                    ((uint32_t)teamrec[0x609] << 24));
+                if (budget >= 1) {
+                    const char *text = control >= 0 && control < gpm2_input.control_count
+                        ? gpm2_input.controls[control].text : "";
+                    int32_t parsed = atoi(text);
+                    int32_t clamped = parsed < 90 ? parsed : 90;
+                    uint32_t remaining = (uint32_t)(budget - 1);
+                    if (clamped <= 0) {
+                        clamped = 0;
+                    }
+                    teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                    teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                    teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                    teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                    comp[voff] = (uint8_t)(clamped & 0xff);
+                    comp[voff + 1] = (uint8_t)((clamped >> 8) & 0xff);
+                    gpm2_input_tracef("car_menu_row3_valueentry meta=%d parsed=%d clamped=%d cost=1 budget=%d upfront=1",
+                                      metadata, parsed, clamped, budget);
+                } else {
+                    gpm2_input_tracef("car_menu_row3_valueentry meta=%d costfail budget=%d controlled=1",
+                                      metadata, budget);
+                }
+            } else if (statoff >= 0) {
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
                 uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
@@ -4553,7 +4637,8 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=54 y=140 flags=16", index);
     index = gpm2_input_control_create_type3_row(19, 140, 53, 160, 0, 3, buf, 0);
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=19 top=140 right=53 bottom=160 text=%s", index, buf);
-    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=4 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input.controls[gpm2_input.control_count - 1].id = 4;
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=4", gpm2_input.control_count - 1);
     gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=3 x=105 y=102 width=101 height=60 controlled=1");
     {
         int32_t stat16 = gpm2_boot_row3_stat(0x16);
@@ -4566,7 +4651,8 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=148 y=199 flags=16", index);
     index = gpm2_input_control_create_type3_row(148, 220, 188, 238, 0, 3, buf, 0);
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=148 top=220 right=188 bottom=238 text=%s", index, buf);
-    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=13 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input.controls[gpm2_input.control_count - 1].id = 13;
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=13", gpm2_input.control_count - 1);
     gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=14 x=197 y=185 width=65 height=65 controlled=1");
     {
         int32_t stat18 = gpm2_boot_row3_stat(0x18);
@@ -4579,7 +4665,8 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=327 y=199 flags=16", index);
     index = gpm2_input_control_create_type3_row(327, 220, 365, 238, 0, 3, buf, 0);
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=327 top=220 right=365 bottom=238 text=%s", index, buf);
-    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=23 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input.controls[gpm2_input.control_count - 1].id = 23;
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=23", gpm2_input.control_count - 1);
     gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=24 x=377 y=185 width=60 height=60 controlled=1");
     gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=32 x=449 y=262 width=90 height=90 controlled=1");
     index = gpm2_input_control_create_core(0x1e, "", 415, 327, 4, 0x4026, 0, 0, 8);
@@ -4607,7 +4694,8 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     }
     index = gpm2_input_control_create_type3_row(184, 327, 231, 347, 0, 3, buf, 0);
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=184 top=327 right=231 bottom=347 text=%s", index, buf);
-    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=42 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input.controls[gpm2_input.control_count - 1].id = 42;
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=42", gpm2_input.control_count - 1);
     index = gpm2_input_control_create_core(0x3c, "", 67, 57, 1, 0, 0, 87, 0x8000);
     gpm2_input_tracef("car_menu_row3_image index=%d x=67 y=57 image=87 flags=32768", index);
     if (mode == 5 || mode == 6 || mode == 7) {

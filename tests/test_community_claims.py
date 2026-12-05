@@ -142,6 +142,33 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046C88F, bytes.fromhex("66 ff 84 08 f6 47 6b 00"))
         self.assert_bytes_at_va(0x0046C925, bytes.fromhex("66 ff 8c 08 f6 47 6b 00"))
 
+        # Metadata four is direct value entry: atoi through 0x539c0c, clamp
+        # compares at 7 and 4, the equality skip, the flat cost 25 pushed
+        # regardless of direction, the strided write at +0x2a and the curve
+        # recompute.
+        self.assert_bytes_at_va(0x0046B825, bytes.fromhex("83 f8 07"))
+        self.assert_bytes_at_va(0x0046B833, bytes.fromhex("83 f8 04"))
+        self.assert_bytes_at_va(0x0046B85E, bytes.fromhex("0f bf 84 08 aa 47 6b 00"))
+        self.assert_bytes_at_va(0x0046B869, bytes.fromhex("0f 84 45 00 00 00"))
+        self.assert_bytes_at_va(0x0046B86F, bytes.fromhex("6a 19"))
+        self.assert_bytes_at_va(0x0046B879, bytes.fromhex("e8 32 5f 05 00"))
+        self.assert_bytes_at_va(0x0046B8A7, bytes.fromhex("66 89 84 11 aa 47 6b 00"))
+        self.assert_bytes_at_va(0x0046B8AF, bytes.fromhex("e8 ac a3 fe ff"))
+
+        # Metadata 13/23 are the column two/three value entries with the
+        # cost charged upfront before parsing: the case entry compare, the
+        # push-one cost call ahead of the atoi, the clamp at 90 and the
+        # unconditional strided writes at +0x16/+0x18 with no equality skip.
+        self.assert_bytes_at_va(0x0046BAD7, bytes.fromhex("83 7d f4 0d"))
+        self.assert_bytes_at_va(0x0046BAE1, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x0046BAEB, bytes.fromhex("e8 c0 5c 05 00"))
+        self.assert_bytes_at_va(0x0046BB0E, bytes.fromhex("e8 f9 e0 0c 00"))
+        self.assert_bytes_at_va(0x0046BB1C, bytes.fromhex("83 f8 5a"))
+        self.assert_bytes_at_va(0x0046BB55, bytes.fromhex("66 89 84 11 96 47 6b 00"))
+        self.assert_bytes_at_va(0x0046C00C, bytes.fromhex("83 7d f4 17"))
+        self.assert_bytes_at_va(0x0046C043, bytes.fromhex("e8 c4 db 0c 00"))
+        self.assert_bytes_at_va(0x0046C08A, bytes.fromhex("66 89 84 11 98 47 6b 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
