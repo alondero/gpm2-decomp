@@ -89,6 +89,15 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0042C906, bytes.fromhex("a0 8f 5f 71 00"))
         self.assert_bytes_at_va(0x0042C912, bytes.fromhex("c7 04 45 50 22 6b 00 00 00 00 00"))
 
+    def test_driver_pair_scan_indexing(self):
+        # FUN_004417d0 scans 78 driver records stride 174: the i*174
+        # computation (shl3/sub/lea5/lea5/sub) then unsigned byte reads at
+        # scan base 0x6adb21/0x6adb22 - driver record bytes +1/+2, the team
+        # index and seat slot pair - returning index plus one on match.
+        self.assert_bytes_at_va(0x00441804, bytes.fromhex("8a 80 21 db 6a 00"))
+        self.assert_bytes_at_va(0x0044182A, bytes.fromhex("8a 80 22 db 6a 00"))
+        self.assert_bytes_at_va(0x004417E8, bytes.fromhex("83 7d fc 4e"))
+
     def test_season_end_points_and_race_count_evidence(self):
         self.assert_bytes_at_va(0x004BE3FE, bytes.fromhex("83 f8 0d"))
         self.assert_bytes_at_va(0x004C5ECD, bytes.fromhex("fe 80 52 db 6a 00"))

@@ -5103,9 +5103,27 @@ static void gpm2_boot_car_menu_row4_entry(void) {
         gpm2_input_tracef("car_menu_row4_row key=%d x=%d y=386", letter_keys[row], row_x[row]);
     }
     for (row = 0; row < 3; ++row) {
-        gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 controlled=1 result=0", row);
-        gpm2_input_control_flag_or1(row + 3, "car_menu_row4_control_flag");
-        gpm2_input_control_flag_or1(row + 6, "car_menu_row4_control_flag");
+        /* FUN_004417d0 genuinely: scan the 78 driver records stride 174 for
+         * the byte pair +1/+2 matching (team, row), returning index plus one
+         * on the first match and zero when absent. Genuine career state
+         * resolves real drivers for teams with assigned seats. */
+        int32_t scan = 0;
+        int32_t d;
+        for (d = 0; d < GPM2_DRIVER_RECORD_COUNT; ++d) {
+            if ((int32_t)gpm2_input.driver_records[d][1] == (int32_t)gpm2_input.word6dc7e0 &&
+                (int32_t)gpm2_input.driver_records[d][2] == row) {
+                scan = d + 1;
+                break;
+            }
+        }
+        if (scan != 0) {
+            gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 result=%d driver=%d", row, scan, scan - 1);
+            gpm2_input_tracef("car_menu_row4_driver_name row=%d driver=%d target=FUN_00414580 controlled=1", row, scan - 1);
+        } else {
+            gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 result=0", row);
+            gpm2_input_control_flag_or1(row + 3, "car_menu_row4_control_flag");
+            gpm2_input_control_flag_or1(row + 6, "car_menu_row4_control_flag");
+        }
     }
     gpm2_input_tracef("car_menu_row4_finish FUN_004508b0 controlled=1");
     gpm2_input_tracef("car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1");
