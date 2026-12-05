@@ -1150,10 +1150,8 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         rec[0x1d0] = 0; rec[0x1d1] = 0; rec[0x1d2] = 0; rec[0x1d3] = 0;
         /* Ordered fill sequence from the oracle body; the 0xff fill at
          * +0x2e0 overlaps the zero fill at +0x2f4, so ordering matters.
-         * The variable-fill call 0x539be2 at +0x20e and the 30-iteration
-         * transformation loop over the +0x20e dword region are documented
-         * controlled boundaries, as is the word write to the separate
-         * table at 0x5c80e0. */
+         * The word write to the separate table at 0x5c80e0 is a
+         * documented controlled boundary. */
         memset(rec + 0x1f0, 0xff, 0x1e);
         memset(rec + 0x20e, 0, 0x78);
         memset(rec + 0x286, 0x10, 0x1e);
@@ -1165,6 +1163,21 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         memset(rec + 0x898, 0, 0x118);
         memset(rec + 0x876, 0, 0x22);
         memset(rec + 0x1d4, 0, 0x1a);
+        /* Hardcoded 30-byte template memcpyed into +0x20e over the zeroed
+         * 120-byte region, then every dword scaled by 200000 (the
+         * shl/sub/lea chain computes x*3125*64). Template dwords are
+         * 10,5,5,5,10,10,5,5 with the eighth completed by the zero fill;
+         * remaining dwords stay zero. */
+        {
+            static const uint32_t tmpl[8] = { 10, 5, 5, 5, 10, 10, 5, 5 };
+            for (j = 0; j < 30; j++) {
+                uint32_t v = j < 8 ? tmpl[j] * 200000u : 0u;
+                rec[0x20e + j * 4] = (uint8_t)v;
+                rec[0x20e + j * 4 + 1] = (uint8_t)(v >> 8);
+                rec[0x20e + j * 4 + 2] = (uint8_t)(v >> 16);
+                rec[0x20e + j * 4 + 3] = (uint8_t)(v >> 24);
+            }
+        }
         /* Byte +0x35 copy chain, then +0x36/+0x37 overwrite the word
          * written earlier, preserving oracle final state. */
         rec[0x35] = gpm2_team_byte35[i];
@@ -1198,7 +1211,7 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
     }
 }
 
-void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records) {
+void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records, int16_t season_word) {
     int32_t i;
     for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
         uint8_t *rec = team_records + i * GPM2_TEAM_RECORD_BYTES;
@@ -1231,8 +1244,20 @@ void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_record
             comp[0x76] = 0; comp[0x77] = 0;
             comp[0x14] = 0; comp[0x15] = 0;
             comp[0x88] = 1;
-            /* Helper-derived words at +0x2c/+0x72 and the 0x46ee00 chain
-             * remain a documented controlled boundary. */
+            /* Helper-derived words, faithful to 0x4e26c0/0x46d020 over
+             * the zero-initialized word at +0x74. */
+            {
+                int16_t base = (int16_t)(comp[0x74] | (comp[0x75] << 8));
+                int16_t w1 = (int16_t)((base - season_word) / 10 + 0x37);
+                int16_t half = (int16_t)((base - 500) / 2);
+                int16_t w2 = (int16_t)(0x84 - half);
+                comp[0x2c] = (uint8_t)w1;
+                comp[0x2d] = (uint8_t)((uint16_t)w1 >> 8);
+                comp[0x72] = (uint8_t)w2;
+                comp[0x73] = (uint8_t)((uint16_t)w2 >> 8);
+            }
+            /* The 0x46ee00 chain remains a documented controlled
+             * boundary. */
         }
     }
 }

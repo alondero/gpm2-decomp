@@ -321,13 +321,15 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
  * inside the team loop writing the component records at 0x6b4780 with
  * a 432-byte per-team stride and a 144-byte per-slot sub-stride, plus
  * the 3x(10+2) word matrix in the team record at +0x36c/+0x36e/+0x370.
- * The helper-derived words at component +0x2c/+0x72 are a documented
- * controlled boundary: they compute from the word global 0x69cefa and
- * the zero-initialized component state through 0x4e26c0/0x46d020, and
- * 0x46ee00 chains into further helpers. */
+ * The helper-derived words at +0x2c/+0x72 are computed genuinely:
+ * helper 0x4e26c0 gives (word +0x74 - season)/10 + 55 and 0x46d020
+ * gives 132 - half(word +0x74 - 500), both over the zero-initialized
+ * component state; the season global 0x69cefa is initialized to 600
+ * in the pre-personnel region. 0x46ee00 chains into further helpers
+ * and remains controlled. */
 #define GPM2_COMPONENT_TEAM_STRIDE 432
 #define GPM2_COMPONENT_SLOT_STRIDE 144
 #define GPM2_COMPONENT_SLOTS 3
-void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records);
+void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records, int16_t season_word);
 
 #endif

@@ -35,11 +35,20 @@ static void test_component_baseline_init(void) {
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
     memset(comp, 0xaa, sizeof(comp));
     memset(records, 0, sizeof(records));
-    gpm2_init_component_baseline(comp, records);
+    /* Oracle .bss is zero at +0x74 - nothing in the initializer writes
+     * it before the helpers read it. */
+    comp[0x74] = 0;
+    comp[0x75] = 0;
+    gpm2_init_component_baseline(comp, records, 600);
     CHECK(comp[0x16] == 55 && comp[0x18] == 62 && comp[0x1a] == 90);
     CHECK(comp[0x2a] == 7 && comp[0x1c] == 36 && comp[0x1e] == 72 && comp[0x26] == 103);
     CHECK(comp[0x88] == 1);
     CHECK(comp[0x3e] == 0 && comp[0x56] == 0 && comp[0x56 + 0x13] == 0);
+    /* Helper words over zero base state with season 600:
+     * (0-600)/10+55 = -5 and 132-((0-500)/2) = 382. */
+    CHECK(comp[0x2c] == 0xfb && comp[0x2d] == 0xff);
+    CHECK(comp[0x72] == (uint8_t)(382u & 0xffu) && comp[0x73] == (uint8_t)((382u >> 8) & 0xffu));
+
     /* Second slot starts 144 bytes in. */
     CHECK(comp[GPM2_COMPONENT_SLOT_STRIDE + 0x16] == 55);
     /* Second team starts 432 bytes in. */
@@ -90,6 +99,16 @@ static void test_team_baseline_init(void) {
         CHECK(r10[0x14] == 3);
         CHECK(r10[0x18] == 3 && r10[0x20] == 3);
     }
+    /* Transformation output: template 10/5 scaled by 200000. */
+    CHECK(records[0x20e] == (uint8_t)(2000000u & 0xffu));
+    CHECK(records[0x20e + 3] == (uint8_t)((2000000u >> 24) & 0xffu));
+    {
+        uint32_t v0 = (uint32_t)records[0x20e] | ((uint32_t)records[0x20e + 1] << 8) | ((uint32_t)records[0x20e + 2] << 16) | ((uint32_t)records[0x20e + 3] << 24);
+        uint32_t v1 = (uint32_t)records[0x212] | ((uint32_t)records[0x213] << 8) | ((uint32_t)records[0x214] << 16) | ((uint32_t)records[0x215] << 24);
+        CHECK(v0 == 2000000u);
+        CHECK(v1 == 1000000u);
+    }
+
     /* Helper effects: 0xff byte and the ??? driver placeholders. */
     CHECK(records[0xe47] == 0xff);
     CHECK(records[0xafe] == '?' && records[0xafe + 2] == '?' && records[0xafe + 3] == 0);
