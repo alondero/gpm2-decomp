@@ -4418,7 +4418,51 @@ static void gpm2_boot_car_menu_row3_action(void) {
             else if (metadata == 0x16) { statoff = 0x18; direction = -1; bound = 0; cost = 1; }
             else if (metadata == 0x28) { statoff = 0x76; direction = 1; bound = 999; cost = 5; }
             else if (metadata == 0x29) { statoff = 0x76; direction = -1; bound = 0; cost = 5; }
-            if (metadata == 4) {
+            if (metadata == 3) {
+                /* Metadata three is the column-one curve display click:
+                 * double-gated on input flag bit one - set only during the
+                 * type-nine mouse-down action bracket - the oracle verifies
+                 * affordability of 1 through the CHECK-ONLY FUN_004c1760
+                 * with no deduction, then FUN_00455f10 scans the curve
+                 * table at +0x1c for the entry nearest to mouse_x - 0x66
+                 * and writes the winning index into dword 0x69c99c with the
+                 * index/value copies into 0x53e17c/0x53e180. */
+                if ((gpm2_input.input_flags & 1) != 0) {
+                    uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                    int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                        ((uint32_t)teamrec[0x607] << 8) |
+                        ((uint32_t)teamrec[0x608] << 16) |
+                        ((uint32_t)teamrec[0x609] << 24));
+                    if (budget >= 1) {
+                        int32_t team = (int32_t)gpm2_input.dword69c994;
+                        int32_t car = (int32_t)gpm2_input.dword69c998;
+                        uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                        int16_t stat = (int16_t)(comp[0x2a] | (comp[0x2b] << 8));
+                        int32_t base = (gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0) - 0x66;
+                        int32_t best = 999;
+                        int32_t i;
+                        for (i = 0; i < stat - 1; i++) {
+                            int16_t point = (int16_t)(comp[0x1c + i * 2] | (comp[0x1d + i * 2] << 8));
+                            int32_t dist = base - point;
+                            if (dist < 0) {
+                                dist = -dist;
+                            }
+                            if (dist < best) {
+                                best = dist;
+                                gpm2_input.dword69c99c = i;
+                            }
+                        }
+                        gpm2_input_tracef("car_menu_row3_curveselect meta=3 offset=%d index=%d budget=%d",
+                                          base, gpm2_input.dword69c99c, budget);
+                    } else {
+                        gpm2_input_tracef("car_menu_row3_curveselect meta=3 costfail budget=%d target=FUN_00450770 controlled=1",
+                                          budget);
+                    }
+                } else {
+                    gpm2_input_tracef("car_menu_row3_curveselect meta=3 flags=%d gated=1",
+                                      (int32_t)(gpm2_input.input_flags & 1));
+                }
+            } else if (metadata == 4) {
                 /* Metadata four is direct value entry on the column-one
                  * stat row: the oracle atoi-parses the committed row text
                  * through 0x539c0c, clamps to [4,7], and when the clamped

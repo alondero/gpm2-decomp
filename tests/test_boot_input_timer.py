@@ -2424,6 +2424,40 @@ def test_car_menu_row3_statrow_value_entry_column4(boottrace_process):
     )
 
 
+def test_car_menu_row3_curve_click_selects_index(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # Metadata three is the column-one curve display at [105,102]-[206,162].
+    # Mouse-down on the type-nine control enters drag state five with input
+    # flag bit one set, firing the action: FUN_00455f10 scans the curve
+    # table at +0x1c for the entry nearest to mouse_x - 0x66 and writes the
+    # index into dword 0x69c99c. The genuine first-init stat is 7, so the
+    # curve step is 16 with values 16/32/48/64/80/96; clicking at x=150
+    # gives offset 48 exactly matching curve index 2. The cost check
+    # verifies affordability of 1 through the check-only FUN_004c1760 -
+    # there is no deduction for curve selection.
+    post_mouse(hwnd, WM_MOUSEMOVE, 150, 130)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 150, 130)
+    lines = wait_for_trace(TRACE, "car_menu_row3_curveselect", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_action FUN_0046b130 active=12",
+            "car_menu_row3_curveselect meta=3 offset=48 index=2 budget=102",
+        ],
+    )
+
+
 def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

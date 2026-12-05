@@ -193,6 +193,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046A5B4, bytes.fromhex("6a 03"))
         self.assert_bytes_at_va(0x0046A5B6, bytes.fromhex("e8 c5 43 fe ff"))
 
+        # The type-nine mouse-down bracket: drag state five, input flag bit
+        # one set around the action-callback invocation, cleared after.
+        self.assert_bytes_at_va(0x0044F652, bytes.fromhex("c7 05 c0 73 69 00 05 00 00 00"))
+        self.assert_bytes_at_va(0x0044F65C, bytes.fromhex("83 0d 00 0a 69 00 01"))
+        self.assert_bytes_at_va(0x0044F663, bytes.fromhex("ff 15 04 5f 69 00"))
+        self.assert_bytes_at_va(0x0044F669, bytes.fromhex("83 25 00 0a 69 00 fe"))
+        # Metadata three is the column-one curve click: after the
+        # affordability check it pushes one and calls FUN_00455f10, whose
+        # scan subtracts 0x66 from the mouse x and walks the curve table at
+        # +0x1c tracking the minimum-distance index into dword 0x69c99c.
+        self.assert_bytes_at_va(0x0046B7AA, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x0046B7AC, bytes.fromhex("e8 5f a7 fe ff"))
+        self.assert_bytes_at_va(0x00455F25, bytes.fromhex("83 e8 66"))
+        self.assert_bytes_at_va(0x00455FC6, bytes.fromhex("0f bf 8c 11 9c 47 6b 00"))
+        self.assert_bytes_at_va(0x00455FF1, bytes.fromhex("a3 9c c9 69 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
