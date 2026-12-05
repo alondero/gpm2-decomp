@@ -1665,6 +1665,39 @@ def test_car_externals_back_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_car_menu_row6_spinner_increment_decrement(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 300)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=6 highlight=6", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 300)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 300)
+    wait_for_trace(TRACE, "car_menu_row6_ready mode=11", process)
+
+    # Case four (key 0x2d control at x=223) increments the flat-state stat.
+    post_mouse(hwnd, WM_MOUSEMOVE, 225, 82)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 225, 82)
+    post_mouse(hwnd, WM_LBUTTONUP, 225, 82)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=4 stat=1 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 225, 82)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 225, 82)
+    post_mouse(hwnd, WM_LBUTTONUP, 225, 82)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=4 stat=2 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    # Case three (key 0x3d control at x=243) decrements when positive.
+    post_mouse(hwnd, WM_MOUSEMOVE, 245, 82)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 245, 82)
+    post_mouse(hwnd, WM_LBUTTONUP, 245, 82)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=3 stat=1 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 245, 82)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 245, 82)
+    post_mouse(hwnd, WM_LBUTTONUP, 245, 82)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=3 stat=0 redraw=FUN_00461de0 arg=1 controlled=1", process)
+
+
 def test_car_menu_row6_teamview_toggle_repopulates(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

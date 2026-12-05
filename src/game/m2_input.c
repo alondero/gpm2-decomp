@@ -3565,6 +3565,9 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
  * matches index zero and every option passes both gates, which is the
  * faithful oracle execution for zeroed career state. */
 static uint8_t gpm2_career_bytes69f16c[3704 * 14];
+/* Flat model of the team-strided career stat table at oracle 0x69eb30:
+ * stride 3704 per team, matching the byte-table precedent. */
+static uint8_t gpm2_career_bytes69eb30[3704 * 14];
 static int32_t gpm2_career_dwords6b2250[1056];
 
 /* FUN_0045ad50 part-detail action. The oracle switches on the selector
@@ -4586,6 +4589,30 @@ static void gpm2_boot_car_menu_row6_action(void) {
             gpm2_input_tracef("car_menu_row6_teamview write69c994=0 write69c998=9");
         }
         gpm2_boot_car_menu_row6_populate();
+    } else if (control == 3 || control == 4) {
+        /* Oracle spinner cases: the signed stat word at 0x69eb30 +
+         * word6dc7e0*3704 + 0x384 is decremented when positive (case
+         * three) or incremented when below one hundred (case four); the
+         * memory write happens only in the mutation case, and redraw
+         * FUN_00461de0(1) fires either way. */
+        int32_t offset = (int32_t)gpm2_input.word6dc7e0 * 3704 + 0x384;
+        int16_t value = (int16_t)(gpm2_career_bytes69eb30[offset] |
+                                  (gpm2_career_bytes69eb30[offset + 1] << 8));
+        if (control == 3) {
+            if (value > 0) {
+                value--;
+                gpm2_career_bytes69eb30[offset] = (uint8_t)(value & 0xff);
+                gpm2_career_bytes69eb30[offset + 1] = (uint8_t)((value >> 8) & 0xff);
+            }
+        } else {
+            if (value < 100) {
+                value++;
+                gpm2_career_bytes69eb30[offset] = (uint8_t)(value & 0xff);
+                gpm2_career_bytes69eb30[offset + 1] = (uint8_t)((value >> 8) & 0xff);
+            }
+        }
+        gpm2_input_tracef("car_menu_row6_spinner case=%d stat=%d redraw=FUN_00461de0 arg=1 controlled=1",
+                          control, value);
     } else {
         gpm2_input_tracef("car_menu_row6_action_case case=%d controlled=1", control);
     }
