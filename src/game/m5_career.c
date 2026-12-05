@@ -1469,6 +1469,116 @@ static const uint32_t gpm2_driver_stats_64[48] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };  /* byte at +0x64 */
 
+/* Season calendar extracted from oracle helper 0x438bd0: twenty stride-148
+ * race records for the opening season. Strings occupy five twenty-byte slots;
+ * the remaining constant words and bytes fill the record exactly as the oracle
+ * stages them before each rep-movsl copy. */
+typedef struct {
+    char track[20];
+    char name1[20];  /* record +0x1e */
+    char name2[20];  /* record +0x32 */
+    char team[20];   /* record +0x46 */
+    char name3[20];  /* record +0x64 */
+    uint16_t words[13];   /* ebp disps 128,124,122,120,58,54,52,50,20,14,12,10,6 in that order */
+    uint8_t bytes[16];    /* ebp disps 28,27,26,25,24,23,22,18,17,16,8,7,4,3,2,1 in that order */
+} gpm2_season_race_info;
+
+static const gpm2_season_race_info gpm2_season_races[20] = {
+    { "Interlagos", "Michael Schumacher", "Michael Schumacher", "Benetton", "Damon Hill",
+      { 0, 1, 20, 921, 65535, 1, 20, 81, 81, 154, 500, 4729, 455 },
+      { 71, 27, 51, 255, 255, 1, 20, 1, 38, 34, 1, 18, 249, 27, 1, 1 } },
+    { "Buenos Aires", "Michael Schumacher", "Damon Hill", "Williams", "David Coulthard",
+      { 7, 1, 30, 522, 0, 1, 53, 241, 552, 532, 500, 6526, 522 },
+      { 72, 24, 48, 0, 0, 1, 30, 1, 53, 14, 1, 30, 7, 57, 0, 2 } },
+    { "Imola", "Gerhard Berger", "Damon Hill", "Williams", "Michael Schumacher",
+      { 8, 1, 29, 568, 0, 1, 27, 274, 548, 552, 500, 5512, 335 },
+      { 63, 19, 47, 0, 0, 1, 21, 1, 40, 42, 1, 24, 7, 53, 0, 2 } },
+    { "Catalunya", "Damon Hill", "Michael Schumacher", "Benetton", "Michael Schumacher",
+      { 1, 1, 24, 531, 65535, 1, 21, 452, 809, 0, 500, 5190, 989 },
+      { 65, 23, 47, 0, 0, 1, 17, 1, 35, 0, 1, 21, 8, 51, 0, 2 } },
+    { "Monte Carlo", "Jean Alesi", "Michael Schumacher", "Benetton", "Damon Hill",
+      { 12, 1, 24, 621, 65535, 1, 21, 952, 560, 372, 500, 3626, 62 },
+      { 78, 27, 54, 0, 0, 1, 18, 1, 49, 55, 1, 21, 6, 68, 0, 1 } },
+    { "Montreal", "Michael Schumacher", "Jean Alesi", "Ferrari", "Michael Schumacher",
+      { 5, 1, 29, 174, 0, 1, 27, 661, 178, 887, 500, 4866, 927 },
+      { 69, 21, 47, 0, 0, 1, 26, 1, 44, 31, 1, 28, 249, 43, 0, 3 } },
+    { "Magny-Cours", "Michael Schumacher", "Michael Schumacher", "Benetton", "Damon Hill",
+      { 9, 1, 20, 218, 0, 1, 17, 225, 282, 704, 500, 4664, 678 },
+      { 72, 23, 47, 0, 0, 1, 16, 1, 38, 35, 1, 19, 249, 59, 0, 3 } },
+    { "Silverstone", "Damon Hill", "Johnny Herbert", "Benetton", "Damon Hill",
+      { 13, 1, 29, 752, 0, 1, 28, 124, 282, 640, 500, 5649, 100 },
+      { 61, 19, 40, 0, 0, 1, 25, 1, 34, 3, 1, 27, 7, 43, 1, 3 } },
+    { "Hockenheim", "Michael Schumacher", "Michael Schumacher", "Benetton", "Damon Hill",
+      { 2, 1, 48, 824, 0, 1, 44, 385, 582, 272, 500, 7427, 211 },
+      { 45, 15, 31, 0, 0, 1, 43, 1, 22, 37, 1, 46, 7, 3, 1, 2 } },
+    { "Spa", "David Coulthard", "Michael Schumacher", "Benetton", "Gerhard Berger",
+      { 3, 1, 53, 412, 0, 1, 54, 392, 117, 170, 500, 7656, 412 },
+      { 44, 15, 31, 0, 0, 1, 57, 1, 35, 47, 1, 53, 250, 37, 1, 3 } },
+    { "Monza", "Gerhard Berger", "Johnny Herbert", "Benetton", "David Coulthard",
+      { 6, 1, 26, 419, 1, 1, 24, 462, 844, 754, 500, 6343, 930 },
+      { 53, 17, 35, 0, 0, 1, 23, 1, 18, 2, 1, 25, 7, 13, 0, 4 } },
+    { "Estoril", "David Coulthard", "David Coulthard", "Williams", "David Coulthard",
+      { 11, 1, 23, 220, 0, 1, 20, 537, 608, 165, 500, 4767, 446 },
+      { 71, 24, 49, 0, 0, 1, 20, 1, 41, 10, 1, 22, 7, 35, 0, 2 } },
+    { "Nurburgring", "Michael Schumacher", "Michael Schumacher", "Benetton", "David Coulthard",
+      { 2, 1, 21, 180, 1, 1, 18, 738, 871, 44, 500, 4966, 180 },
+      { 67, 23, 47, 0, 0, 1, 20, 1, 39, 59, 1, 21, 5, 64, 1, 4 } },
+    { "Aida", "Michael Schumacher", "Michael Schumacher", "Benetton", "David Coulthard",
+      { 4, 1, 14, 23, 0, 1, 14, 11, 218, 693, 500, 4072, 23 },
+      { 83, 29, 59, 0, 0, 1, 10, 1, 46, 1, 1, 14, 5, 61, 1, 2 } },
+    { "Suzuka", "Michael Schumacher", "Michael Schumacher", "Benetton", "Michael Schumacher",
+      { 4, 1, 42, 976, 1, 1, 38, 19, 209, 532, 500, 6411, 976 },
+      { 53, 17, 34, 0, 0, 1, 37, 1, 55, 53, 1, 42, 5, 33, 1, 3 } },
+    { "Melbourne", "", "", "", "",
+      { 10, 9999, 9999, 9999, 0, 9999, 9999, 9999, 159, 491, 500, 5761, 421 },
+      { 58, 20, 41, 0, 0, 1, 32, 1, 32, 50, 1, 33, 8, 55, 0, 2 } },
+    { "Hungaroring", "Damon Hill", "Damon Hill", "Williams", "Damon Hill",
+      { 14, 1, 20, 247, 0, 1, 16, 982, 258, 185, 500, 3750, 247 },
+      { 77, 26, 50, 0, 0, 1, 18, 1, 48, 0, 1, 20, 5, 64, 1, 2 } },
+    { "Adelaide", "Michael Schumacher", "Damon Hill", "Williams", "Damon Hill",
+      { 10, 1, 17, 140, 0, 1, 15, 505, 179, 480, 500, 5220, 140 },
+      { 81, 27, 57, 0, 0, 1, 16, 1, 47, 51, 1, 17, 251, 61, 0, 2 } },
+    { "Jerez", "", "", "", "",
+      { 1, 9999, 9999, 9999, 0, 0, 0, 0, 762, 689, 500, 5984, 40 },
+      { 69, 23, 46, 0, 0, 1, 22, 1, 40, 26, 1, 25, 251, 42, 0, 3 } },
+    { "Kyalami", "", "", "", "",
+      { 20, 9999, 9999, 9999, 0, 0, 0, 0, 486, 320, 500, 5452, 578 },
+      { 72, 23, 47, 0, 0, 1, 15, 1, 36, 45, 1, 17, 251, 51, 0, 3 } },
+};
+
+void gpm2_init_season_calendar(uint8_t *season_table) {
+    static const uint8_t word_recoffs[13] = {
+        0x14, 0x18, 0x1a, 0x1c, 0x5a, 0x5e, 0x60, 0x62, 0x80, 0x86, 0x88, 0x8a, 0x8e
+    };
+    static const uint8_t byte_recoffs[16] = {
+        0x78, 0x79, 0x7a, 0x7b, 0x7c, 0x7d, 0x7e, 0x82, 0x83, 0x84, 0x8c, 0x8d, 0x90, 0x91, 0x92, 0x93
+    };
+    int32_t race;
+    for (race = 0; race < 20; race++) {
+        const gpm2_season_race_info *info = &gpm2_season_races[race];
+        uint8_t *rec = season_table + race * 148;
+        int32_t i;
+        memset(rec, 0, 148);
+        memcpy(rec, info->track, strlen(info->track) + 1);
+        memcpy(rec + 0x1e, info->name1, strlen(info->name1) + 1);
+        memcpy(rec + 0x32, info->name2, strlen(info->name2) + 1);
+        memcpy(rec + 0x46, info->team, strlen(info->team) + 1);
+        memcpy(rec + 0x64, info->name3, strlen(info->name3) + 1);
+        for (i = 0; i < 13; i++) {
+            rec[word_recoffs[i]] = (uint8_t)(info->words[i] & 0xffu);
+            rec[word_recoffs[i] + 1] = (uint8_t)(info->words[i] >> 8);
+        }
+        for (i = 0; i < 16; i++) {
+            rec[byte_recoffs[i]] = info->bytes[i];
+        }
+        /* The oracle stages 0xff bytes at displacements 0x18/0x19 once before
+         * the first copy and never rewrites them, so the staged values persist
+         * into every race record at +0x7b/+0x7c. */
+        rec[0x7b] = 0xff;
+        rec[0x7c] = 0xff;
+    }
+}
+
 void gpm2_init_tail_driver_stats(uint8_t *driver_records) {
     int32_t i;
     for (i = 0; i < 48; i++) {

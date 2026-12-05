@@ -459,6 +459,13 @@ void gpm2_init_tail_finance_settle(uint8_t *team_records, const uint8_t *driver_
  * Drivers twelve and forty carry an extra 3000000 dword at +0x2c and a
  * byte one at +0x30. */
 void gpm2_init_tail_driver_stats(uint8_t *driver_records);
+
+/* Season helper 0x438bd0: twenty stride-148 race records staged per race
+ * from constant data and copied into the season table by rep-movsl. The
+ * five twenty-byte strings are the track, two driver names, the winning
+ * team and a further driver name. Bytes at +0x7b/+0x7c inherit staged
+ * 0xff values in every record. */
+void gpm2_init_season_calendar(uint8_t *season_table);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,

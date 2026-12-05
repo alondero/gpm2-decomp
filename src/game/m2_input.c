@@ -121,6 +121,8 @@ typedef struct {
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
+    uint8_t season_table[20 * 148];
+    uint8_t current_race_record[148];
     uint32_t career_budget_ref;
     gpm2_name_tables_t career_names;
     int32_t career_init_genuine;
@@ -5805,12 +5807,16 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_str26_costs(&gpm2_input.str26_table[0], &gpm2_input.career_budget_ref);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
         gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
+        gpm2_init_season_calendar(&gpm2_input.season_table[0]);
+        /* The rep-movsl copy at 0x4304xx duplicates the season-indexed race
+         * record into the current-race area. The index word 0x69cf0e has no
+         * observed producer inside the initializer, so the first-init value
+         * is the zeroed .bss state - race zero. */
+        memcpy(&gpm2_input.current_race_record[0], &gpm2_input.season_table[0], 148);
         {
             int32_t tail_team;
             for (tail_team = 0; tail_team < GPM2_TEAM_INIT_COUNT; tail_team++) {
                 int32_t tail_seat;
-                /* The season-copy byte feeding the nibble adjust stays a
-                 * controlled boundary until helper 0x438bd0 is decoded. */
                 for (tail_seat = 0; tail_seat < 3; tail_seat++) {
                     gpm2_init_tail_nibble_pass(&gpm2_input.component_table[0][0],
                                                &gpm2_input.driver_records[0][0],

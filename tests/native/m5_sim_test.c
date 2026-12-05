@@ -118,6 +118,26 @@ static void test_tail_driver_stats(void) {
     CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x04] == 0xaa);
 }
 
+static void test_season_calendar(void) {
+    uint8_t table[20 * 148];
+    memset(table, 0xaa, sizeof(table));
+    gpm2_init_season_calendar(table);
+    CHECK(memcmp(table, "Interlagos", 11) == 0);
+    CHECK(memcmp(table + 0x1e, "Michael Schumacher", 19) == 0);
+    CHECK(memcmp(table + 0x46, "Benetton", 9) == 0);
+    CHECK(table[0x7b] == 0xff && table[0x7c] == 0xff);
+    CHECK(table[0x8e] == 0xc7 && table[0x8f] == 0x01);  /* 0x1c7 */
+    /* Race one: Buenos Aires with Williams in the team slot. */
+    CHECK(memcmp(table + 148, "Buenos Aires", 13) == 0);
+    CHECK(memcmp(table + 148 + 0x46, "Williams", 9) == 0);
+    CHECK(table[148 + 0x7b] == 0xff && table[148 + 0x7c] == 0xff);
+    /* Melbourne carries only a track name - no history strings. */
+    CHECK(memcmp(table + 15 * 148, "Melbourne", 10) == 0);
+    CHECK(table[15 * 148 + 0x1e] == 0);
+    /* Race nineteen is the final record. */
+    CHECK(table[19 * 148] != 0xaa);
+}
+
 static void test_tail_finance_settle(void) {
     uint8_t records[14 * 3704];
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
@@ -17305,6 +17325,7 @@ int main(void) {
     test_tail_driver_ordering();
     test_tail_finance_settle();
     test_tail_driver_stats();
+    test_season_calendar();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();
