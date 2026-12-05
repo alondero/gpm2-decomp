@@ -122,6 +122,7 @@ typedef struct {
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
     uint8_t season_table[20 * 148];
+    uint8_t track_table[16 * 32];
     uint8_t current_race_record[148];
     uint32_t career_budget_ref;
     gpm2_name_tables_t career_names;
@@ -5807,6 +5808,7 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_str26_costs(&gpm2_input.str26_table[0], &gpm2_input.career_budget_ref);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
         gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
+        gpm2_init_track_table(&gpm2_input.track_table[0]);
         gpm2_init_season_calendar(&gpm2_input.season_table[0]);
         /* The rep-movsl copy at 0x4304xx duplicates the season-indexed race
          * record into the current-race area. The index word 0x69cf0e has no

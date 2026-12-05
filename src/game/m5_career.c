@@ -1546,6 +1546,117 @@ static const gpm2_season_race_info gpm2_season_races[20] = {
       { 72, 23, 47, 0, 0, 1, 15, 1, 36, 45, 1, 17, 251, 51, 0, 3 } },
 };
 
+
+/* Track-table generation: the sixteen-iteration loop inside the initializer
+ * at 0x42e6d2 writes baseline values into the stride-32 track table, then
+ * helper 0x431410 overwrites several fields with hardcoded per-track data.
+ * Entries whose class word at +0x14 is below two receive the prize-money
+ * dword at +0x6; the rest keep zero. Where the baseline writes are dead
+ * (overwritten before any read) the implementation notes the ordering but
+ * writes final values directly. */
+static const uint8_t gpm2_track_field_e[16] = {
+    9, 4, 15, 4, 13, 6, 6, 13, 9, 4, 2, 2, 13, 13, 4, 13
+};
+static const uint8_t gpm2_track_field_14[16] = {
+    2, 2, 2, 1, 0, 1, 2, 0, 2, 1, 1, 2, 1, 1, 0, 0
+};
+static const uint8_t gpm2_track_field_11[16] = {
+    9, 6, 7, 5, 6, 4, 8, 3, 7, 7, 6, 7, 5, 4, 5, 6
+};
+static const uint8_t gpm2_track_field_d[16] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 2, 2, 14, 15
+};
+static const uint32_t gpm2_track_prize[16] = {
+    0, 3000000, 0, 1500000, 2000000, 1000000, 4000000, 750000,
+    0, 2250000, 1750000, 10000, 3500000, 2500000, 900000, 500000
+};
+static const uint16_t gpm2_track_word2[16] = {
+    710, 670, 680, 675, 660, 730, 700, 640, 690, 720, 710, 695, 685, 640, 650, 700
+};
+static const uint16_t gpm2_track_word4[16] = {
+    135, 125, 130, 153, 127, 157, 142, 126, 133, 153, 141, 123, 130, 130, 110, 175
+};
+
+void gpm2_init_track_table(uint8_t *track_table) {
+    int32_t i;
+    int32_t b;
+    for (i = 0; i < 16; i++) {
+        uint8_t *ent = track_table + i * 32;
+        /* Baseline loop writes (0x42e6d2): byte+0 index, word+2 0x352+i*5,
+         * word+4 i+0xa, dword+6 4000, word+0xa 0x28, word+0xe i%0x18,
+         * word+0x14 2, byte+0x10 zero, byte+0x11 i%0xa. The word+2, word+0xe,
+         * word+0x14, byte+0x11 and dword+6 values are dead - overwritten in
+         * the helper below before any read - so only the survivors are
+         * written here. */
+        ent[0x00] = (uint8_t)i;
+        ent[0x04] = (uint8_t)((i + 0xa) & 0xff);
+        ent[0x05] = (uint8_t)((i + 0xa) >> 8);
+        ent[0x0a] = 0x28;
+        ent[0x0b] = 0;
+        ent[0x10] = 0;
+        /* Helper 0x431410 writes. */
+        ent[0x0e] = gpm2_track_field_e[i];
+        ent[0x0f] = 0;
+        ent[0x14] = gpm2_track_field_14[i];
+        ent[0x15] = 0;
+        ent[0x11] = gpm2_track_field_11[i];
+        ent[0x0d] = gpm2_track_field_d[i];
+        ent[0x02] = (uint8_t)(gpm2_track_word2[i] & 0xffu);
+        ent[0x03] = (uint8_t)(gpm2_track_word2[i] >> 8);
+        /* word+4 hardcoded overwrite comes after the helper loop in the
+         * oracle; it replaces the baseline i+0xa written above. */
+        ent[0x04] = (uint8_t)(gpm2_track_word4[i] & 0xffu);
+        ent[0x05] = (uint8_t)(gpm2_track_word4[i] >> 8);
+        /* Helper 0x430c60 writes word 1000 at +0x16 for every entry, then
+         * overwrites six entries with per-track values. */
+        ent[0x16] = 0xe8;
+        ent[0x17] = 0x03;
+        {
+            static const uint16_t lapwords[16] = {
+                0x5dc, 0x3e8, 0x514, 0x3e8, 0x3e8, 0x3e8, 0x578, 0x3e8,
+                0x44c, 0x3e8, 0x3e8, 0x514, 0x514, 0x514, 0x3e8, 0x3e8
+            };
+            ent[0x16] = (uint8_t)(lapwords[i] & 0xffu);
+            ent[0x17] = (uint8_t)(lapwords[i] >> 8);
+        }
+        {
+            uint32_t prize = 0;
+            if ((int16_t)gpm2_track_field_14[i] < 2) {
+                prize = gpm2_track_prize[i];
+            }
+            for (b = 0; b < 4; b++) {
+                ent[0x06 + b] = (uint8_t)(prize >> (b * 8));
+            }
+        }
+    }
+}
+
+/* Helper 0x431780: scans the track table for the minimum and range of the
+ * word+2 and word+4 characteristics, seeded with 10000/0 exactly like the
+ * oracle. Outputs mirror globals 0x6909e8-0x6909f4. */
+void gpm2_track_characteristic_bounds(const uint8_t *track_table,
+                                      int32_t *out_min2, int32_t *out_range2,
+                                      int32_t *out_min4, int32_t *out_range4) {
+    int32_t max2 = 0;
+    int32_t min2 = 10000;
+    int32_t max4 = 0;
+    int32_t min4 = 10000;
+    int32_t i;
+    for (i = 0; i < 16; i++) {
+        const uint8_t *ent = track_table + i * 32;
+        int32_t w2 = (int16_t)(ent[0x02] | (ent[0x03] << 8));
+        int32_t w4 = (int16_t)(ent[0x04] | (ent[0x05] << 8));
+        if (w2 > max2) max2 = w2;
+        if (w2 < min2) min2 = w2;
+        if (w4 > max4) max4 = w4;
+        if (w4 < min4) min4 = w4;
+    }
+    *out_min2 = min2;
+    *out_range2 = max2 - min2;
+    *out_min4 = min4;
+    *out_range4 = max4 - min4;
+}
+
 void gpm2_init_season_calendar(uint8_t *season_table) {
     static const uint8_t word_recoffs[13] = {
         0x14, 0x18, 0x1a, 0x1c, 0x5a, 0x5e, 0x60, 0x62, 0x80, 0x86, 0x88, 0x8a, 0x8e

@@ -466,6 +466,17 @@ void gpm2_init_tail_driver_stats(uint8_t *driver_records);
  * team and a further driver name. Bytes at +0x7b/+0x7c inherit staged
  * 0xff values in every record. */
 void gpm2_init_season_calendar(uint8_t *season_table);
+
+/* Track table at 0x69def0: sixteen stride-32 entries written by the
+ * initializer baseline loop at 0x42e6d2 and helper 0x431410, including
+ * hardcoded per-track characteristic words, class bytes and conditional
+ * prize-money dwords. */
+void gpm2_init_track_table(uint8_t *track_table);
+
+/* Helper 0x431780 min/range scan over the track characteristic words. */
+void gpm2_track_characteristic_bounds(const uint8_t *track_table,
+                                      int32_t *out_min2, int32_t *out_range2,
+                                      int32_t *out_min4, int32_t *out_range4);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,

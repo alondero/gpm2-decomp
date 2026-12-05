@@ -118,6 +118,43 @@ static void test_tail_driver_stats(void) {
     CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x04] == 0xaa);
 }
 
+static void test_track_table(void) {
+    uint8_t table[16 * 32];
+    memset(table, 0xaa, sizeof(table));
+    gpm2_init_track_table(table);
+    /* Entry zero: index byte, word+2 710, word+4 135, class 2 - no prize. */
+    CHECK(table[0x00] == 0);
+    CHECK(table[0x02] == 0xc6 && table[0x03] == 0x02);
+    CHECK(table[0x04] == 135);
+    CHECK(table[0x06] == 0 && table[0x07] == 0);
+    CHECK(table[0x0e] == 9 && table[0x11] == 9 && table[0x0d] == 0);
+    /* Entry four: class zero - prize 2000000. */
+    {
+        uint8_t *e4 = table + 4 * 32;
+        CHECK(e4[0x14] == 0);
+        CHECK(e4[0x06] == 0x80 && e4[0x07] == 0x84 && e4[0x08] == 0x1e);
+        CHECK(e4[0x04] == 127);
+    }
+    /* Entry twelve: byte+0xd maps back to 2. */
+    CHECK(table[12 * 32 + 0x0d] == 2);
+    /* Entry fifteen: word+4 175, prize 500000. */
+    {
+        uint8_t *e15 = table + 15 * 32;
+        CHECK(e15[0x04] == 175);
+        CHECK(e15[0x06] == 0x20 && e15[0x07] == 0xa1 && e15[0x08] == 0x07);
+    }
+    /* Lap words: entry zero 0x5dc, entry one the 0x3e8 baseline. */
+    CHECK(table[0x16] == 0xdc && table[0x17] == 0x05);
+    CHECK(table[32 + 0x16] == 0xe8 && table[32 + 0x17] == 0x03);
+    /* Bounds scan: word+2 min 640 range 90, word+4 min 110 range 65. */
+    {
+        int32_t min2 = 0, range2 = 0, min4 = 0, range4 = 0;
+        gpm2_track_characteristic_bounds(table, &min2, &range2, &min4, &range4);
+        CHECK(min2 == 640 && range2 == 90);
+        CHECK(min4 == 110 && range4 == 65);
+    }
+}
+
 static void test_season_calendar(void) {
     uint8_t table[20 * 148];
     memset(table, 0xaa, sizeof(table));
@@ -17326,6 +17363,7 @@ int main(void) {
     test_tail_finance_settle();
     test_tail_driver_stats();
     test_season_calendar();
+    test_track_table();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();
