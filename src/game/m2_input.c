@@ -4547,6 +4547,30 @@ static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_boot_car_menu_row6_populate();
 }
 
+/* FUN_00462210 car-menu row-6 action dispatch. The oracle indexes the
+ * five-entry jump table at 0x46295f directly with the active control.
+ * Case zero delegates to FUN_00409dc0(0); case one is the exit case,
+ * unconditionally running the shared FUN_00453950 back path with no mode
+ * branching; case two is the team-view toggle flipping dword 0x69c994
+ * between zero and eleven with dword 0x69c998 between nine and seven and
+ * re-invoking the FUN_00461900 population; cases three and four are the
+ * digit/letter row interactions. Only the exit path is reconstructed. */
+static void gpm2_boot_car_menu_row6_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_menu_row6_action FUN_00462210 active=%d", control);
+    if (control == 1) {
+        gpm2_input_tracef("car_menu_row6_back FUN_00453950 write645d02=0 target=FUN_0040b0a0");
+        gpm2_input.word645d02 = 0;
+        gpm2_boot_main_interface_entry();
+    } else if (control == 0) {
+        gpm2_input_tracef("car_menu_row6_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 2) {
+        gpm2_input_tracef("car_menu_row6_action_case case=2 teamview_toggle controlled=1");
+    } else {
+        gpm2_input_tracef("car_menu_row6_action_case case=%d controlled=1", control);
+    }
+}
+
 /* FUN_00461900 car-menu row-6 population. The local key table is nine
  * digit/letter pairs (1q 2w 3e 4r 5t 6y 7u 8i 9o). Registration uses
  * draw FUN_00461b80 and action FUN_00462210 with fallback FUN_0040bd00.
@@ -4575,7 +4599,7 @@ static void gpm2_boot_car_menu_row6_populate(void) {
     gpm2_input_tracef("car_menu_row6_populate_entry FUN_00461900");
     gpm2_input_tracef("car_menu_row6_init FUN_0044e0e0 draw=FUN_00461b80 action=FUN_00462210 fallback=FUN_0040bd00");
     gpm2_input_control_init(gpm2_input_noop, "FUN_00461b80",
-                            gpm2_input_noop, "FUN_00462210",
+                            gpm2_boot_car_menu_row6_action, "FUN_00462210",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 1, 1, 0);
     gpm2_input_tracef("car_menu_row6_create index=%d key=16397 x=570 y=409 image=1", index);
