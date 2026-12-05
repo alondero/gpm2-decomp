@@ -236,6 +236,7 @@ static void gpm2_boot_car_internals_teamswitch_action(void);
 static void gpm2_boot_main_interface_entry(void);
 static void gpm2_boot_team_menu_dispatch(int32_t row);
 static void gpm2_boot_team_menu_entry(int32_t mode);
+static int32_t gpm2_input_lookup_metadata(int32_t metadata);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -4875,7 +4876,11 @@ static void gpm2_boot_car_menu_row3_action(void) {
                         comp[0x77] = (uint8_t)((parsed >> 8) & 0xff);
                         gpm2_input_tracef("car_menu_row3_valueentry meta=42 parsed=%d cost=%d budget=%d stat=%d",
                                           parsed, entry_cost, budget, stat);
-                        gpm2_input_tracef("car_menu_row3_valueentry_epilogue lookup=FUN_0044ff50 refresh=FUN_0045a1d0 controlled=1");
+                        {
+                            int32_t refreshrow = gpm2_input_lookup_metadata(42);
+                            gpm2_input_tracef("car_menu_row3_valueentry_epilogue lookup=FUN_0044ff50 row=%d refresh=FUN_0045a1d0 controlled=1",
+                                              refreshrow);
+                        }
                     } else {
                         if (control >= 0 && control < gpm2_input.control_count) {
                             sprintf(gpm2_input.controls[control].text, "%d", stat);
@@ -5239,6 +5244,20 @@ static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_input_tracef("car_menu_row6_copy index=1 size=2560 source_base=6f7344 source_offset=0 controlled=1");
     gpm2_input.dword69c998 = 9;
     gpm2_boot_car_menu_row6_populate();
+}
+
+/* FUN_0044ff50 metadata-to-control-index lookup, byte-pinned: scans the
+ * control table (count at dword 0x71760c, the shell control_count) for the
+ * first record whose metadata dword at control record +0x1c - the creation
+ * id in this shell - equals the argument, returning the index or -1. */
+static int32_t gpm2_input_lookup_metadata(int32_t metadata) {
+    int32_t index;
+    for (index = 0; index < gpm2_input.control_count; index++) {
+        if (gpm2_input.controls[index].id == metadata) {
+            return index;
+        }
+    }
+    return -1;
 }
 
 /* FUN_00462210 car-menu row-6 action dispatch. The oracle indexes the

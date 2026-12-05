@@ -322,6 +322,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004503EA, bytes.fromhex("e8 ed 97 0e 00"))
         self.assert_bytes_at_va(0x004503FE, bytes.fromhex("89 81 88 2f 69 00"))
 
+        # FUN_0044ff50 scans the control table comparing the metadata dword
+        # at record +0x1c against the argument, returning -1 when absent.
+        self.assert_bytes_at_va(0x0044FF7F, bytes.fromhex("39 88 9c 2f 69 00"))
+        self.assert_bytes_at_va(0x0044FF98, bytes.fromhex("b8 ff ff ff ff"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
