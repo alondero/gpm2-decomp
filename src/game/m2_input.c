@@ -197,9 +197,11 @@ static void gpm2_boot_main_interface_dropdown_action(void);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_externals_entry(void);
 static void gpm2_boot_car_menu_row2_entry(void);
+static void gpm2_boot_car_menu_row2_populate(int32_t mode);
 static void gpm2_boot_car_menu_row3_entry(void);
 static void gpm2_boot_car_menu_row5_entry(void);
 static void gpm2_boot_car_menu_row6_entry(void);
+static void gpm2_boot_car_menu_row6_populate(void);
 static void gpm2_boot_car_menu_row4_entry(void);
 static void gpm2_boot_car_menu_row5_action(void);
 static void gpm2_boot_car_menu_row4_action(void);
@@ -4166,7 +4168,81 @@ static void gpm2_boot_car_menu_row2_entry(void) {
     } else if (mode != 7) {
         gpm2_input_tracef("car_menu_row2_mode write69c998=0");
     }
-    gpm2_input_tracef("car_menu_row2_populate FUN_00458d90 controlled=1");
+    gpm2_boot_car_menu_row2_populate(mode);
+}
+
+/* FUN_00458d90 car-menu row-2 population. A three-by-three digit-keyed
+ * parts grid: local x table 135/300/465 repeating and y table
+ * 119/119/119/215/215/215/310/310/310. Registration uses draw
+ * FUN_00459890 and action FUN_00459110 with the mode-5/7 fallback
+ * FUN_00407550 versus FUN_0040bd00 otherwise. Mode six creates two
+ * letter-keyed controls instead of the normal pair; the normal path
+ * creates the key-0x6c image control, then the resource-0x19e7 key-0x70
+ * text control and immediately hides it through FUN_00450010 — an oracle
+ * ordering quirk — with a second hide in modes 5/7. The key-0x400d back
+ * control and the flags-2 space control follow, then the nine grid rows
+ * keyed 0x31-0x39 with images row*2+1; each row is hidden unless its
+ * team-strided byte at 0x69f050 is nonzero and the viewed team is the
+ * player team, so all nine hide in flat boot state. The finish chain is
+ * FUN_004508b0 in mode zero, a conditional FUN_00450010(1) when the
+ * team-strided byte at 0x69f98a is nonzero, FUN_0044ead0(0) and
+ * FUN_004e06a0(0x18) in mode zero. */
+static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
+    static const int32_t grid_x[9] = {135, 300, 465, 135, 300, 465, 135, 300, 465};
+    static const int32_t grid_y[9] = {119, 119, 119, 215, 215, 215, 310, 310, 310};
+    int32_t index;
+    int32_t row;
+    (void)mode;
+    gpm2_input_tracef("car_menu_row2_populate_entry FUN_00458d90");
+    if (mode == 5 || mode == 7) {
+        gpm2_input_tracef("car_menu_row2_init FUN_0044e0e0 draw=FUN_00459890 action=FUN_00459110 fallback=FUN_00407550");
+    } else {
+        gpm2_input_tracef("car_menu_row2_init FUN_0044e0e0 draw=FUN_00459890 action=FUN_00459110 fallback=FUN_0040bd00");
+    }
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00459890",
+                            gpm2_input_noop, "FUN_00459110",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    if (mode == 6) {
+        index = gpm2_input_control_create_core(0, "", 570, 359, 4, 0x71, 0, -9, 0);
+        gpm2_input_tracef("car_menu_row2_create index=%d key=113 x=570 y=359 image=-9", index);
+        index = gpm2_input_control_create_core(0, "", 570, 309, 4, 0x66, 0, -11, 0);
+        gpm2_input_tracef("car_menu_row2_create index=%d key=102 x=570 y=309 image=-11", index);
+    } else {
+        index = gpm2_input_control_create_core(0, "", 570, 359, 4, 0x6c, 0, -9, 0);
+        gpm2_input_tracef("car_menu_row2_create index=%d key=108 x=570 y=359 image=-9", index);
+        gpm2_input_tracef("car_menu_row2_loadstring resource=6631 controlled=1");
+        index = gpm2_input_control_create_core(0, "", 480, 425, 2, 0x70, 1, 0, 0);
+        gpm2_input_tracef("car_menu_row2_create index=%d key=112 x=480 y=425 image=0", index);
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_control_flag");
+    }
+    if (mode == 5 || mode == 7) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_control_flag");
+    }
+    index = gpm2_input_control_create_core(0, "", 570, 409, 4, 0x400d, 0, -7, 0);
+    gpm2_input_tracef("car_menu_row2_create index=%d key=16397 x=570 y=409 image=-7", index);
+    index = gpm2_input_control_create_core(0, "", 146, 425, 0, 0x20, 0, 0, 2);
+    gpm2_input_tracef("car_menu_row2_create index=%d key=32 x=146 y=425 image=0 flags=2", index);
+    if (mode == 5 || mode == 6) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_control_flag");
+    }
+    for (row = 0; row < 9; ++row) {
+        index = gpm2_input_control_create_core(row, "", grid_x[row], grid_y[row], 0,
+                                               0x31 + row, 0, row * 2 + 1, 0);
+        gpm2_input_tracef("car_menu_row2_grid row=%d key=%d x=%d y=%d image=%d",
+                          row, 0x31 + row, grid_x[row], grid_y[row], row * 2 + 1);
+        /* Oracle visibility gate: keep the row only when the team-strided
+         * byte at 0x69f050 is nonzero and the viewed team is the player
+         * team. Flat boot state zeroes the byte, so every row hides. */
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_grid_flag");
+    }
+    if (mode == 0) {
+        gpm2_input_tracef("car_menu_row2_finish FUN_004508b0 controlled=1");
+    }
+    gpm2_input_tracef("car_menu_row2_activate FUN_0044ead0 arg=0 controlled=1");
+    if (mode == 0) {
+        gpm2_input_tracef("car_menu_row2_finalize FUN_004e06a0 arg=24 controlled=1");
+    }
+    gpm2_input_tracef("car_menu_row2_ready mode=11");
 }
 
 /* FUN_0046a170 car-menu row-3 entry prelude. The oracle resolves dword
@@ -4250,7 +4326,75 @@ static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_input_tracef("car_menu_row6_state copy6dc704=%u", gpm2_input.dword6e8ed0);
     gpm2_input_tracef("car_menu_row6_copy index=0 size=31680 source_base=6e8ed0 source_offset=0 controlled=1");
     gpm2_input_tracef("car_menu_row6_copy index=1 size=2560 source_base=6f7344 source_offset=0 controlled=1");
-    gpm2_input_tracef("car_menu_row6_populate FUN_00461900 controlled=1");
+    gpm2_input.dword69c998 = 9;
+    gpm2_boot_car_menu_row6_populate();
+}
+
+/* FUN_00461900 car-menu row-6 population. The local key table is nine
+ * digit/letter pairs (1q 2w 3e 4r 5t 6y 7u 8i 9o). Registration uses
+ * draw FUN_00462210 and action FUN_00461b80 with fallback FUN_0040bd00.
+ * The key-0x400d back control is followed by a team-dependent control —
+ * key 0x4027 image 9 when the viewed team is zero, key 0x4025 image 7
+ * otherwise — then the flags-8 key-0x3d and flags-0x10 key-0x2d strip
+ * controls. The loop runs row zero to dword 0x69c998 minus one with a
+ * second index starting at dword 0x69c994; indices 8, 9, 10 and 16 are
+ * skipped without creating controls. Each surviving row creates a
+ * digit-keyed flags-8 control at x 270 and a letter-keyed flags-0x10
+ * control at x 250, both at y created*20+142, then invokes the
+ * FUN_0044e980 row helper at x 120 y created*20+143 size 130x16. The
+ * key table is indexed by the created count, not the row. In flat boot
+ * the entry wrote 9/0, so rows zero through seven create eight pairs
+ * before index eight is skipped. The finish chain is FUN_004508b0,
+ * FUN_0044ead0(0) and FUN_004e06a0(0x29). */
+static void gpm2_boot_car_menu_row6_populate(void) {
+    static const int32_t pair_keys[9][2] = {
+        {0x31, 0x71}, {0x32, 0x77}, {0x33, 0x65}, {0x34, 0x72}, {0x35, 0x74},
+        {0x36, 0x79}, {0x37, 0x75}, {0x38, 0x69}, {0x39, 0x6f}
+    };
+    int32_t index;
+    int32_t created = 0;
+    int32_t row;
+    int32_t team_index = (int32_t)gpm2_input.dword69c994;
+    gpm2_input_tracef("car_menu_row6_populate_entry FUN_00461900");
+    gpm2_input_tracef("car_menu_row6_init FUN_0044e0e0 draw=FUN_00462210 action=FUN_00461b80 fallback=FUN_0040bd00");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00462210",
+                            gpm2_input_noop, "FUN_00461b80",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 1, 1, 0);
+    gpm2_input_tracef("car_menu_row6_create index=%d key=16397 x=570 y=409 image=1", index);
+    if (gpm2_input.dword69c994 == 0) {
+        index = gpm2_input_control_create_core(0, "", 500, 409, 2, 0x4027, 1, 9, 0);
+        gpm2_input_tracef("car_menu_row6_create index=%d key=16423 x=500 y=409 image=9", index);
+    } else {
+        index = gpm2_input_control_create_core(0, "", 500, 409, 2, 0x4025, 1, 7, 0);
+        gpm2_input_tracef("car_menu_row6_create index=%d key=16421 x=500 y=409 image=7", index);
+    }
+    index = gpm2_input_control_create_core(0, "", 243, 80, 0, 0x3d, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row6_create index=%d key=61 x=243 y=80 flags=8", index);
+    index = gpm2_input_control_create_core(0, "", 223, 80, 0, 0x2d, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row6_create index=%d key=45 x=223 y=80 flags=16", index);
+    for (row = 0; row < (int32_t)gpm2_input.dword69c998; ++row) {
+        int32_t y;
+        if (team_index == 8 || team_index == 9 || team_index == 10 || team_index == 16) {
+            ++team_index;
+            continue;
+        }
+        y = created * 20 + 142;
+        index = gpm2_input_control_create_core(row, "", 270, y, 0, pair_keys[created][0], 0, 0, 8);
+        gpm2_input_tracef("car_menu_row6_pair row=%d key=%d x=270 y=%d flags=8",
+                          row, pair_keys[created][0], y);
+        index = gpm2_input_control_create_core(row, "", 250, y, 0, pair_keys[created][1], 0, 0, 0x10);
+        gpm2_input_tracef("car_menu_row6_pair row=%d key=%d x=250 y=%d flags=16",
+                          row, pair_keys[created][1], y);
+        gpm2_input_tracef("car_menu_row6_rowhelper row=%d x=120 y=%d width=130 height=16 controlled=1",
+                          row, created * 20 + 143);
+        ++created;
+        ++team_index;
+    }
+    gpm2_input_tracef("car_menu_row6_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_menu_row6_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row6_finalize FUN_004e06a0 arg=41 controlled=1");
+    gpm2_input_tracef("car_menu_row6_ready mode=11");
 }
 
 /* FUN_004585a0 Car Externals action dispatch. The oracle jump table has
