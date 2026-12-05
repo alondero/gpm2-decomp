@@ -20,6 +20,7 @@ static void test_put_u32(uint8_t *bytes, int32_t offset, uint32_t value);
 
 
 
+
 static int failures = 0;
 
 #define CHECK(cond) do { \
@@ -28,6 +29,62 @@ static int failures = 0;
         printf("fail %d: %s\n", __LINE__, #cond); \
     } \
 } while (0)
+
+static void test_personnel_class1_init(void) {
+    uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t teams[14 * GPM2_TEAM_RECORD_BYTES];
+    gpm2_rng_t rng;
+    memset(records, 0xaa, sizeof(records));
+    memset(teams, 0, sizeof(teams));
+    teams[0 * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773] = 5;
+    teams[13 * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773] = 2;
+    gpm2_msvc_srand(&rng, 1u);
+    gpm2_init_personnel_class1(records, teams, &rng);
+    CHECK(records[0x00] == 0);
+    CHECK(records[0x01] == 0 && records[0x02] == 0);
+    CHECK(records[0x04] == 0xe0 && records[0x05] == 0x93 && records[0x06] == 0x04 && records[0x07] == 0);
+    CHECK(records[0x08] == 1);
+    CHECK(records[0x0c] == 1);
+    CHECK(records[0x0e] == 31 && records[0x0f] == 0);
+    CHECK(records[0x10] == 4);
+    CHECK(records[0x12] == 4);
+    CHECK(records[0x14] == 0xf4 && records[0x15] == 1);
+    CHECK(records[0x18] == 0x88 && records[0x19] == 0x13);
+    CHECK(records[0x1c] == 1 && records[0x1d] == 0);
+    CHECK(records[0x26] == 0x38 && records[0x27] == 0xc7);
+    CHECK(records[0x26 + 4] == 0xd8 && records[0x27 + 4] == 0xd6);
+    CHECK(records[14 * GPM2_PERSONNEL_RECORD_BYTES + 0x00] == 14);
+    CHECK(records[14 * GPM2_PERSONNEL_RECORD_BYTES + 0x01] == 13);
+    CHECK(records[14 * GPM2_PERSONNEL_RECORD_BYTES + 0x10] == 7);
+}
+
+
+
+static void test_personnel_class2_init(void) {
+    uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t class1[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t teams[14 * GPM2_TEAM_RECORD_BYTES];
+    gpm2_rng_t rng;
+    memset(records, 0xaa, sizeof(records));
+    memset(class1, 0, sizeof(class1));
+    memset(teams, 0, sizeof(teams));
+    class1[0x01] = 3;
+    teams[3 * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773] = 4;
+    gpm2_msvc_srand(&rng, 1u);
+    gpm2_init_personnel_class2(records, class1, teams, &rng);
+    CHECK(records[0x00] == 0);
+    CHECK(records[0x04] == (uint8_t)((65000u - 8000u) & 0xffu));
+    {
+        uint32_t wage = 65000u - 4u * 2000u;
+        CHECK(records[0x04] == (uint8_t)wage && records[0x05] == (uint8_t)(wage >> 8));
+    }
+    CHECK(records[0x0e] == 35 && records[0x0f] == 0);
+    CHECK(records[0x10] == 5);
+    CHECK(records[0x1c] == 2 && records[0x1d] == 0);
+    CHECK(records[0x26] == 0x20 && records[0x27] == 0x4e);
+    CHECK(records[0x26 + 4] == (uint8_t)(25000u & 0xffu) && records[0x27 + 4] == (uint8_t)((25000u >> 8) & 0xffu));
+}
+
 
 static void test_driver_baseline_init(void) {
     uint8_t records[GPM2_DRIVER_RECORD_COUNT * GPM2_DRIVER_RECORD_BYTES];
@@ -17378,6 +17435,8 @@ int main(void) {
     test_wave253_ui_misc_helpers();
     test_persname_loader();
     test_driver_baseline_init();
+    test_personnel_class1_init();
+    test_personnel_class2_init();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;

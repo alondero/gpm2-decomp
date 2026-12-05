@@ -250,4 +250,26 @@ void gpm2_load_personnel_names(gpm2_name_tables_t *tables);
 
 void gpm2_init_driver_baseline(uint8_t *driver_records, char driver_names[GPM2_DRIVER_NAME_SLOTS][21]);
 
+
+/* Personnel-class-one initialization, the 32-record loop of original
+ * FUN_0042cc20 at 0x42d9cf. Records are 76 bytes at the original table
+ * 0x6b3d30. Several fields derive from the owning team's byte at team
+ * record offset 0x773, and one word uses the MSVC rand stream — the
+ * caller supplies the RNG so stream ordering composes faithfully. */
+#define GPM2_PERSONNEL_RECORD_BYTES 76
+#define GPM2_PERSONNEL_RECORD_COUNT 32
+#define GPM2_TEAM_RECORD_BYTES 3704
+#define GPM2_TEAM_BYTE_773 0x773
+
+void gpm2_init_personnel_class1(uint8_t *personnel_records, const uint8_t *team_records, gpm2_rng_t *rng);
+
+
+/* Personnel-class-two initialization, the second 32-record loop at
+ * 0x42dc4d targeting table 0x6ac4e0. Same record geometry as class one;
+ * the owning team is inherited through the class-one record byte 0x01 at
+ * the same index, the wage is 65000 - teambyte*2000, the rand word adds
+ * 35, the inner dword array starts at 20000 stepping 5000 and the final
+ * word overwrite is 2. */
+void gpm2_init_personnel_class2(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng);
+
 #endif
