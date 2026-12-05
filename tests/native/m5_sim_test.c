@@ -92,6 +92,28 @@ static void test_postloop_component_words(void) {
     CHECK(comp[0x54] == 0xaa);
 }
 
+static void test_tail_driver_assignments(void) {
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    memset(drivers, 0xaa, sizeof(drivers));
+    gpm2_init_tail_driver_assignments(drivers);
+    /* Driver zero: team 1, slot 0, byte0x69 13. */
+    CHECK(drivers[0x01] == 1 && drivers[0x02] == 0 && drivers[0x69] == 13);
+    /* Driver five: team 0 slot 2 - first team-zero seat two. */
+    {
+        uint8_t *r5 = drivers + 5 * GPM2_DRIVER_RECORD_BYTES;
+        CHECK(r5[0x01] == 0 && r5[0x02] == 2 && r5[0x69] == 6);
+    }
+    /* Driver 47 closes the table: team 1 slot 2. */
+    {
+        uint8_t *r47 = drivers + 47 * GPM2_DRIVER_RECORD_BYTES;
+        CHECK(r47[0x01] == 1 && r47[0x02] == 2 && r47[0x69] == 9);
+    }
+    /* Record 48 stays untouched - free agents keep zero bytes. */
+    CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 1] == 0xaa);
+    /* Neighbour bytes within written records stay untouched. */
+    CHECK(drivers[0x00] == 0xaa && drivers[0x03] == 0xaa && drivers[0x68] == 0xaa);
+}
+
 static void test_postloop_component_names(void) {
     uint8_t comp[13 * 432];
     uint8_t records[13 * 3704];
@@ -17063,6 +17085,7 @@ int main(void) {
     test_rng();
     test_postloop_component_words();
     test_postloop_component_names();
+    test_tail_driver_assignments();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();

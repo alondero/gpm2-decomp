@@ -362,6 +362,14 @@ void gpm2_init_postloop_team_zero_words(uint8_t *team_records);
 void gpm2_init_postloop_component_names(uint8_t *component_table,
                                         const uint8_t *team_records,
                                         const char *team_names);
+
+/* Tail helper 0x431880: forty-eight hardcoded driver assignments. Writes
+ * driver byte +0x01 = team index (0x0e marks the free-agent pool), byte
+ * +0x02 = seat slot and byte +0x69 = a third per-driver constant for the
+ * first 48 driver records; records 48-77 keep their zeroed bytes. The
+ * arrays are self-consistent: every team 0-12 holds exactly one driver
+ * per seat 0/1/2 except teams 8/9/10, whose third seat is vacant. */
+void gpm2_init_tail_driver_assignments(uint8_t *driver_records);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,

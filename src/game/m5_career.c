@@ -1261,6 +1261,32 @@ static void gpm2_postloop_linking_one(uint8_t *rec, uint32_t stride, gpm2_rng_t 
     rec[0x01] = 0xd;
 }
 
+static const uint8_t gpm2_driver_assign_team[48] = {
+    1, 12, 7, 7, 2, 0, 1, 3, 6, 4, 11, 6, 5, 2, 12, 14,
+    14, 10, 14, 14, 5, 14, 0, 0, 14, 14, 9, 2, 9, 8, 3, 4,
+    6, 7, 8, 14, 14, 14, 10, 14, 4, 14, 11, 11, 3, 12, 5, 1
+};
+static const uint8_t gpm2_driver_assign_slot[48] = {
+    0, 0, 0, 2, 0, 2, 1, 0, 2, 2, 2, 0, 0, 1, 2, 2,
+    2, 1, 2, 2, 1, 0, 0, 1, 0, 2, 0, 2, 1, 1, 1, 0,
+    1, 1, 0, 2, 2, 0, 0, 1, 1, 1, 0, 1, 2, 1, 2, 2
+};
+static const uint8_t gpm2_driver_assign_b69[48] = {
+    13, 6, 4, 9, 2, 6, 5, 19, 7, 13, 6, 13, 0, 13, 9, 9,
+    6, 6, 0, 6, 13, 13, 9, 17, 17, 19, 11, 6, 6, 0, 13, 9,
+    2, 19, 18, 4, 6, 9, 6, 4, 0, 6, 9, 9, 22, 6, 6, 9
+};
+
+void gpm2_init_tail_driver_assignments(uint8_t *driver_records) {
+    int32_t i;
+    for (i = 0; i < 48; i++) {
+        uint8_t *rec = driver_records + i * GPM2_DRIVER_RECORD_BYTES;
+        rec[0x01] = gpm2_driver_assign_team[i];
+        rec[0x02] = gpm2_driver_assign_slot[i];
+        rec[0x69] = gpm2_driver_assign_b69[i];
+    }
+}
+
 void gpm2_init_postloop_component_names(uint8_t *component_table,
                                         const uint8_t *team_records,
                                         const char *team_names) {
