@@ -186,6 +186,36 @@ static void test_staff_seed_table(void) {
     }
 }
 
+static void test_staff_cost_table(void) {
+    static uint8_t table[4 + 304 * 6 + 8];
+    memset(table, 0, sizeof(table));
+    gpm2_init_staff_cost_table(table);
+    /* Bucket zero: entry zero 500, then rows add 200 per step plus 1000
+     * on rows divisible by four; entry fifteen is row fourteen doubled. */
+    CHECK((int32_t)(table[0] | (table[1] << 8) | (table[2] << 16) | ((int32_t)table[3] << 24)) == 500);
+    CHECK((int32_t)(table[1 * 6] | (table[1 * 6 + 1] << 8) | (table[1 * 6 + 2] << 16) | ((int32_t)table[1 * 6 + 3] << 24)) == 700);
+    CHECK((int32_t)(table[4 * 6] | (table[4 * 6 + 1] << 8) | (table[4 * 6 + 2] << 16) | ((int32_t)table[4 * 6 + 3] << 24)) == 2300);
+    CHECK((int32_t)(table[14 * 6] | (table[14 * 6 + 1] << 8) | (table[14 * 6 + 2] << 16) | ((int32_t)table[14 * 6 + 3] << 24)) == 6300);
+    CHECK((int32_t)(table[15 * 6] | (table[15 * 6 + 1] << 8) | (table[15 * 6 + 2] << 16) | ((int32_t)table[15 * 6 + 3] << 24)) == 12600);
+    /* Bucket ten counts DOWN from 3000 by one hundred per row. */
+    {
+        int32_t e = (10 * 16) * 6;
+        CHECK((int32_t)(table[e] | (table[e + 1] << 8) | (table[e + 2] << 16) | ((int32_t)table[e + 3] << 24)) == 3000);
+        CHECK((int32_t)(table[e + 14 * 6] | (table[e + 14 * 6 + 1] << 8) | (table[e + 14 * 6 + 2] << 16) | ((int32_t)table[e + 14 * 6 + 3] << 24)) == 1600);
+        CHECK((int32_t)(table[e + 15 * 6] | (table[e + 15 * 6 + 1] << 8) | (table[e + 15 * 6 + 2] << 16) | ((int32_t)table[e + 15 * 6 + 3] << 24)) == 3200);
+    }
+    /* Bucket sixteen rows climb twenty thousand per step, no doubling. */
+    {
+        int32_t e = (16 * 16) * 6;
+        CHECK((int32_t)(table[e + 1 * 6] | (table[e + 1 * 6 + 1] << 8) | (table[e + 1 * 6 + 2] << 16) | ((int32_t)table[e + 1 * 6 + 3] << 24)) == 20000);
+        CHECK((int32_t)(table[e + 14 * 6] | (table[e + 14 * 6 + 1] << 8) | (table[e + 14 * 6 + 2] << 16) | ((int32_t)table[e + 14 * 6 + 3] << 24)) == 280000);
+        CHECK((int32_t)(table[e + 15 * 6] | (table[e + 15 * 6 + 1] << 8) | (table[e + 15 * 6 + 2] << 16) | ((int32_t)table[e + 15 * 6 + 3] << 24)) == 280000);
+    }
+    /* The pre-seed zeroing write: entry 245 (byte 1470) ends zero even
+     * though the cost loop wrote it - oracle quirk through cap byte six. */
+    CHECK((int32_t)(table[245 * 6] | (table[245 * 6 + 1] << 8) | (table[245 * 6 + 2] << 16) | ((int32_t)table[245 * 6 + 3] << 24)) == 0);
+}
+
 static void test_component_value(void) {
     static uint8_t comps[GPM2_COMPONENT_TEAM_STRIDE * 2];
     static uint8_t staff[4 + 304 * 6 + 8];
@@ -17558,6 +17588,7 @@ int main(void) {
     test_season_calendar();
     test_track_table();
     test_staff_seed_table();
+    test_staff_cost_table();
     test_component_value();
     test_postloop_linking();
     test_postloop_class4_transform();

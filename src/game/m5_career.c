@@ -1602,6 +1602,83 @@ static const int32_t gpm2_staff_seed_flat[304] = {
     20, 19, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 };
 
+/* Staff cost table generation from the new-game driver 0x42bf70, running
+ * before the seed-table write: nineteen buckets of sixteen stride-6 entries,
+ * the gate/cost dword at entry bytes 0-3. Per bucket the switch stages an
+ * initial row-zero cost, a per-row increment, a periodic addition, a final
+ * multiplier and the divisor; rows 1-14 copy forward cost[row-1]+increment,
+ * plus the periodic addition when row is divisible, then row fifteen is row
+ * fourteen times the multiplier. The trailing dword-zero write at byte 1470
+ * (entry 245, through cap byte six of the static 0x715f80 table) is the
+ * genuine pre-seed quirk, preserved here. */
+static const struct {
+    int32_t initial;
+    int32_t increment;
+    int32_t periodic;
+    int32_t multiplier;
+    int32_t divisor;
+} gpm2_staff_cost_params[19] = {
+    { 500, 200, 1000, 2, 4 },
+    { 250, 50, 50, 2, 2 },
+    { 5000, 1000, 1000, 2, 3 },
+    { 1000, 500, 250, 2, 3 },
+    { 500, 150, 100, 2, 3 },
+    { 1000, 2500, 2000, 2, 4 },
+    { 750, 100, 100, 2, 4 },
+    { 500, 100, 1000, 2, 3 },
+    { 250, 100, 250, 2, 4 },
+    { 500, 250, 200, 2, 3 },
+    { 3000, -100, 0, 2, 3 },
+    { 500, 160, 0, 2, 3 },
+    { 250, 50, 100, 2, 3 },
+    { 5500, 2000, 0, 1, 3 },
+    { 5500, 2000, 0, 1, 3 },
+    { 250, 250, 0, 1, 3 },
+    { 0, 20000, 0, 1, 3 },
+    { 0, 1500, 0, 1, 3 },
+    { 5000, 500, 0, 1, 3 },
+};
+
+static int32_t gpm2_staff_cost_read(const uint8_t *table, int32_t entry) {
+    int32_t off = entry * 6;
+    return (int32_t)((uint32_t)table[off] | ((uint32_t)table[off + 1] << 8) |
+                     ((uint32_t)table[off + 2] << 16) | ((uint32_t)table[off + 3] << 24));
+}
+
+static void gpm2_staff_cost_write(uint8_t *table, int32_t entry, int32_t value) {
+    int32_t off = entry * 6;
+    uint32_t v = (uint32_t)value;
+    table[off] = (uint8_t)(v & 0xffu);
+    table[off + 1] = (uint8_t)((v >> 8) & 0xffu);
+    table[off + 2] = (uint8_t)((v >> 16) & 0xffu);
+    table[off + 3] = (uint8_t)((v >> 24) & 0xffu);
+}
+
+void gpm2_init_staff_cost_table(uint8_t *staff_table) {
+    int32_t bucket;
+    for (bucket = 0; bucket < 19; bucket++) {
+        int32_t row;
+        gpm2_staff_cost_write(staff_table, bucket * 16, gpm2_staff_cost_params[bucket].initial);
+        for (row = 1; row < 15; row++) {
+            int32_t cost = gpm2_staff_cost_read(staff_table, bucket * 16 + row - 1) +
+                           gpm2_staff_cost_params[bucket].increment;
+            gpm2_staff_cost_write(staff_table, bucket * 16 + row, cost);
+            if (row % gpm2_staff_cost_params[bucket].divisor == 0) {
+                gpm2_staff_cost_write(staff_table, bucket * 16 + row,
+                                      gpm2_staff_cost_read(staff_table, bucket * 16 + row) +
+                                      gpm2_staff_cost_params[bucket].periodic);
+            }
+        }
+        gpm2_staff_cost_write(staff_table, bucket * 16 + 15,
+                              gpm2_staff_cost_read(staff_table, bucket * 16 + 14) *
+                              gpm2_staff_cost_params[bucket].multiplier);
+    }
+    /* Pre-seed zeroing write at byte 1470: the oracle computes it as 1434
+     * plus six times byte fifteen of the static 0x715f80 cap table, whose
+     * value is six - entry 245, bucket fifteen row five. */
+    gpm2_staff_cost_write(staff_table, 239 + 6, 0);
+}
+
 void gpm2_init_staff_seed_table(uint8_t *staff_table) {
     int32_t flat = 0;
     int32_t bucket;

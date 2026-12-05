@@ -522,6 +522,7 @@ int32_t gpm2_component_value(const uint8_t *component_table, const uint8_t *staf
  * as words across nineteen buckets of sixteen rows, then the driver 0x42bf70
  * sentinel passes overwrite entries whose static staff names begin with a
  * dash. Runs before the career initializer in the new-game chain. */
+void gpm2_init_staff_cost_table(uint8_t *staff_table);
 void gpm2_init_staff_seed_table(uint8_t *staff_table);
 void gpm2_init_staff_seed_sentinels(uint8_t *staff_table);
 

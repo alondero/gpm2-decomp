@@ -68,6 +68,27 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0045A575, bytes.fromhex("8d 04 40"))
         self.assert_bytes_at_va(0x0045A578, bytes.fromhex("83 3c 45 50 22 6b 00 00"))
 
+    def test_staff_cost_loop_indexing(self):
+        # Row-zero write: bucket scaled by 32 then base-plus-times-two gives
+        # byte offset bucket*96, sixteen entries of six bytes per bucket.
+        self.assert_bytes_at_va(0x0042C835, bytes.fromhex("c1 e1 05"))
+        self.assert_bytes_at_va(0x0042C838, bytes.fromhex("89 84 49 50 22 6b 00"))
+        # Forward-copy read at (index-1)*6 through lea -0x3(eax,eax,2).
+        self.assert_bytes_at_va(0x0042C870, bytes.fromhex("8d 44 40 fd"))
+        self.assert_bytes_at_va(0x0042C874, bytes.fromhex("8b 04 45 50 22 6b 00"))
+        # Row-fifteen write is row fourteen times the multiplier.
+        self.assert_bytes_at_va(0x0042C8E4, bytes.fromhex("0f af 85 5c ff ff ff"))
+
+    def test_staff_cost_bucket_ten_negative_increment(self):
+        # Bucket ten counts down: increment constant 0xffffff9c (-100).
+        self.assert_bytes_at_va(0x0042C67E, bytes.fromhex("c7 85 64 ff ff ff 9c ff ff ff"))
+
+    def test_staff_cost_preseed_zero_write(self):
+        # The pre-seed zeroing write derives its entry from byte fifteen of
+        # the static cap table at 0x715f8f, landing at byte 1470 (entry 245).
+        self.assert_bytes_at_va(0x0042C906, bytes.fromhex("a0 8f 5f 71 00"))
+        self.assert_bytes_at_va(0x0042C912, bytes.fromhex("c7 04 45 50 22 6b 00 00 00 00 00"))
+
     def test_season_end_points_and_race_count_evidence(self):
         self.assert_bytes_at_va(0x004BE3FE, bytes.fromhex("83 f8 0d"))
         self.assert_bytes_at_va(0x004C5ECD, bytes.fromhex("fe 80 52 db 6a 00"))

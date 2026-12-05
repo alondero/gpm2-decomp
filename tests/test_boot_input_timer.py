@@ -1843,7 +1843,9 @@ def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
 
     # Click the row-zero digit control (x=270 y=142, 20x20 box). With the
     # genuine seeded matrix every validation gate passes and the path derives purchase
-    # flag two, ending at the controlled confirmation-dialog boundary.
+    # flag two, ending at the controlled confirmation-dialog boundary. The cost is
+    # genuine: entry fifteen of bucket zero carries 12600 from the procedural cost
+    # loop (row fourteen 6300 doubled), doubled again by the purchase path.
     post_mouse(hwnd, WM_MOUSEMOVE, 275, 150)
     post_mouse(hwnd, WM_LBUTTONDOWN, 275, 150)
     post_mouse(hwnd, WM_LBUTTONUP, 275, 150)
@@ -1856,7 +1858,7 @@ def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
             "car_menu_row6_rowclick_tablebyte labelbyte=16 entry=16 pass=1",
             "car_menu_row6_rowclick_countbyte value=0 pass=1",
             "car_menu_row6_rowclick_flag flag=2",
-            "car_menu_row6_purchase cost=1000",
+            "car_menu_row6_purchase cost=25200",
             "car_menu_row6_purchase_deselect write717610=9999",
             "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1",
         ],

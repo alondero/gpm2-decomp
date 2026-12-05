@@ -5960,6 +5960,7 @@ static void gpm2_boot_team_records_init(void) {
          * before the matrix randomize consumes it, so its seeding is hoisted
          * here from the tail group. Byte +0x778 identity ordering comes from
          * the initializer prologue loop at 0x42d7c7. */
+        gpm2_init_staff_cost_table(&gpm2_input.staff_seed_table[0]);
         gpm2_init_staff_seed_table(&gpm2_input.staff_seed_table[0]);
         gpm2_init_staff_seed_sentinels(&gpm2_input.staff_seed_table[0]);
         gpm2_init_team_order778(&gpm2_input.team_records[0][0]);
