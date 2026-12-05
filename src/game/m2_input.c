@@ -4312,10 +4312,18 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
                                                0x31 + row, 0, row * 2 + 1, 0);
         gpm2_input_tracef("car_menu_row2_grid row=%d key=%d x=%d y=%d image=%d",
                           row, 0x31 + row, grid_x[row], grid_y[row], row * 2 + 1);
-        /* Oracle visibility gate: keep the row only when the team-strided
-         * byte at 0x69f050 is nonzero and the viewed team is the player
-         * team. Flat boot state zeroes the byte, so every row hides. */
-        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_grid_flag");
+        /* Oracle visibility gate at 0x459056-0x459094: keep the row only
+         * when the viewed-team byte at team record +0xd20 + row is nonzero
+         * and the viewed team dword 0x69c994 equals the player team word
+         * 0x6dc7e0. First initialization zeroes every availability byte at
+         * +0xd20 inside the team loop (oracle 0x42ee62), so all nine rows
+         * hide - but the gate is genuine now that career state exists. */
+        {
+            uint8_t avail = gpm2_input.team_records[gpm2_input.dword69c994][0xd20 + row];
+            if (!(avail != 0 && (int32_t)gpm2_input.word6dc7e0 == (int32_t)gpm2_input.dword69c994)) {
+                gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_grid_flag");
+            }
+        }
     }
     if (mode == 0) {
         gpm2_input_tracef("car_menu_row2_finish FUN_004508b0 controlled=1");
