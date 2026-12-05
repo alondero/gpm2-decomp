@@ -2204,6 +2204,109 @@ void gpm2_init_setup_stat_seeding(uint8_t *team_records,
     }
 }
 
+/* Oracle 0x4c1130: per-team staff finance distribution. Three blocks cover
+ * the class3, class1 and class2 personnel; each computes a weighted stat
+ * sum and splits it by the team percentage words into record dwords.
+ * Block A uses the class3 rating helper 0x4c1580 - the sign-extended byte
+ * at class3 record +0xf doubled plus the weighted stat words - against the
+ * team word at +0x39c. Blocks B and C compute the weighted sums inline,
+ * halve them when the class byte (+0x2a for class1, +0x2b for class2) is
+ * two, and split against the team words at +0x36c and +0x384. Block C
+ * additionally reduces the sum to 73 percent when the team has an eligible
+ * driver pair through helper 0x4d14f0. Three trailing zero bytes land at
+ * +0x626 through +0x628. */
+static int32_t gpm2_finance_weighted_stats(const uint8_t *rec) {
+    int32_t sum = 0;
+    int32_t j;
+    for (j = 0; j < 5; j++) {
+        int16_t w = (int16_t)(rec[0x1b + j * 2] | (rec[0x1c + j * 2] << 8));
+        sum += w * (j + 1);
+    }
+    return sum;
+}
+
+static int32_t gpm2_class3_rating(const uint8_t *class3_records, int32_t idx) {
+    const uint8_t *rec;
+    if (idx < 0 || idx >= 0x20) {
+        idx = 0;
+    }
+    rec = class3_records + idx * GPM2_PERSONNEL_RECORD_BYTES;
+    return (int8_t)rec[0x0f] * 2 + gpm2_finance_weighted_stats(rec);
+}
+
+static void gpm2_finance_split(uint8_t *trec, int32_t wordoff, int32_t sum,
+                               int32_t out1, int32_t out2, int32_t out3) {
+    int16_t w = (int16_t)(trec[wordoff] | (trec[wordoff + 1] << 8));
+    int32_t first = w * sum / 100;
+    int32_t second = (100 - w) * sum / 100;
+    gpm2_put32le(trec + out1, (uint32_t)first);
+    gpm2_put32le(trec + out2, (uint32_t)second);
+    gpm2_put32le(trec + out3, (uint32_t)second);
+}
+
+void gpm2_init_finance_distribution(uint8_t *team_records,
+                                    const uint8_t *linking_records,
+                                    const uint8_t *class2_records,
+                                    const uint8_t *class3_records,
+                                    const uint8_t *driver_records,
+                                    const uint8_t *component_table,
+                                    int32_t team) {
+    uint8_t *trec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    int32_t idx;
+    int32_t sum;
+    /* Block A: class3 rating split by the linker-input word at +0x39c. */
+    idx = gpm2_personnel_lookup((const uint8_t *)class3_records, GPM2_PERSONNEL_RECORD_BYTES, team);
+    gpm2_finance_split(trec, 0x39c, gpm2_class3_rating(class3_records, idx), 0x602, 0x606, 0x60a);
+    /* Block B: class1 weighted stats, halved when byte +0x2a is two. */
+    idx = gpm2_personnel_lookup((const uint8_t *)linking_records, GPM2_LINKING_RECORD_BYTES, team);
+    if (idx < 0 || idx >= 0x20) {
+        idx = 0;
+    }
+    sum = gpm2_finance_weighted_stats(linking_records + idx * GPM2_LINKING_RECORD_BYTES);
+    if (trec[0x2a] == 2) {
+        sum >>= 1;
+    }
+    gpm2_finance_split(trec, 0x36c, sum, 0x60e, 0x612, 0x616);
+    /* Block C: class2 weighted stats, halved when byte +0x2b is two and
+     * reduced to 73 percent with an eligible driver pair. */
+    idx = gpm2_personnel_lookup(class2_records, GPM2_PERSONNEL_RECORD_BYTES, team);
+    if (idx < 0 || idx >= 0x20) {
+        idx = 0;
+    }
+    sum = gpm2_finance_weighted_stats(class2_records + idx * GPM2_PERSONNEL_RECORD_BYTES);
+    if (trec[0x2b] == 2) {
+        sum >>= 1;
+    }
+    if (gpm2_tail_team_eligible(driver_records, component_table, team) != 0) {
+        sum = sum * 73 / 100;
+    }
+    gpm2_finance_split(trec, 0x384, sum, 0x61a, 0x61e, 0x622);
+    trec[0x626] = 0;
+    trec[0x627] = 0;
+    trec[0x628] = 0;
+}
+
+/* Oracle 0x42be60: the final initializer helper, called immediately after
+ * the free-agent generator. Thirty drivers at indices 48-77 whose career
+ * race-count word at +0x20 is zero receive twelve randomized bytes across
+ * +0xb through +0x16, each rand times four over 32767 (values zero through
+ * four). Byte +0x14 lies inside the fill range and is preserved through a
+ * sign-extended save and restore. */
+void gpm2_init_tail_freeagent_randomize(uint8_t *driver_records, gpm2_rng_t *rng) {
+    int32_t i;
+    for (i = 0; i < 0x1e; i++) {
+        uint8_t *d = driver_records + (i + 0x30) * GPM2_DRIVER_RECORD_BYTES;
+        if ((d[0x20] | (d[0x21] << 8)) == 0) {
+            int8_t save = (int8_t)d[0x14];
+            int32_t j;
+            for (j = 0; j < 0xc; j++) {
+                d[0xb + j] = (uint8_t)(gpm2_msvc_rand(rng) * 4 / 32767);
+            }
+            d[0x14] = (uint8_t)save;
+        }
+    }
+}
+
 /* Oracle 0x407a50: saturating team-budget adjustment over the dword at
  * team record +0x9bc. Positive amounts that wrap saturate to 0xffffffff
  * (return 2); negative amounts that underflow clamp to zero (return 3);

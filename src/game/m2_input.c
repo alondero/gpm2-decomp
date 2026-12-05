@@ -5807,6 +5807,20 @@ static void gpm2_boot_team_records_init(void) {
                                      &gpm2_input.personnel_records2[0][0],
                                      &gpm2_input.personnel_records3[0][0],
                                      &gpm2_input.personnel_records4[0][0], &rng);
+        /* Oracle loop at 0x430061: finance distribution runs for indices
+         * zero through thirteen inclusive - fourteen iterations, one past
+         * the thirteen initialized teams, faithful to the oracle bound. */
+        {
+            int32_t fin;
+            for (fin = 0; fin < 0xe; fin++) {
+                gpm2_init_finance_distribution(&gpm2_input.team_records[0][0],
+                                               &gpm2_input.linking_records[0][0],
+                                               &gpm2_input.personnel_records2[0][0],
+                                               &gpm2_input.personnel_records3[0][0],
+                                               &gpm2_input.driver_records[0][0],
+                                               &gpm2_input.component_table[0][0], fin);
+            }
+        }
         gpm2_init_postloop_class4_transform(&gpm2_input.personnel_records4[0][0]);
         gpm2_init_postloop_linking(&gpm2_input.linking_records[0][0],
                                    &gpm2_input.personnel_records2[0][0],
@@ -5868,6 +5882,7 @@ static void gpm2_boot_team_records_init(void) {
                                     &gpm2_input.component_table[0][0],
                                     &gpm2_input.track_table[0], &rng);
         gpm2_init_freeagent_drivers(&gpm2_input.driver_records[0][0], &rng);
+        gpm2_init_tail_freeagent_randomize(&gpm2_input.driver_records[0][0], &rng);
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {
