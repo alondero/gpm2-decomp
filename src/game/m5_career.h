@@ -309,6 +309,11 @@ void gpm2_init_personnel_class4(uint8_t *personnel_records, const uint8_t *class
  * yet implemented; the skill matrix receives its faithful 0x10
  * baseline fill only. */
 #define GPM2_TEAM_INIT_COUNT 13
-void gpm2_init_team_baseline(uint8_t *team_records, char *team_names);
+
+void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t *rng);
+
+/* Static per-row gate table at 0x715f80: caps for the skill-matrix
+ * index fill, indexed by matrix row. */
+#define GPM2_TEAM_SKILL_ROWS 19
 
 #endif

@@ -998,7 +998,12 @@ static void gpm2_trim_trailing_spaces(char *s, int32_t len) {
     }
 }
 
-void gpm2_init_team_baseline(uint8_t *team_records, char *team_names) {
+/* Static per-row gate table extracted from oracle data at 0x715f80. */
+static const uint8_t gpm2_team_skill_gate[GPM2_TEAM_SKILL_ROWS] = {
+    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 7, 6, 16, 7, 7, 6, 2, 6, 2
+};
+
+void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t *rng) {
     int32_t i;
     for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
         uint8_t *rec = team_records + i * GPM2_TEAM_RECORD_BYTES;
@@ -1056,6 +1061,7 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names) {
         rec[0x3c] = 0;
         rec[0xe0] = 0;
         rec[0x771] = 0;
+        tier = rec[0x773];
         for (j = 0; j < 9; j++) {
             int32_t d;
             rec[0x520 + j] = 0;
@@ -1068,16 +1074,50 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names) {
                 rec[0x59e + j * 4 + d] = 0;
             }
         }
-        /* 19x16 skill matrix baseline fill of 0x10; the rand-derived
-         * boosted writes are a documented controlled boundary. */
+        /* 19x16 skill matrix: per row a 0x10 baseline fill, then a
+         * rand-derived level - (9-tier)/3 for rows below 11, (9-tier)/5
+         * otherwise, plus rand*3 signed-div 32767, clamped to minimum 2 -
+         * then sequential stat indices written into the row up to the
+         * smaller of level and the static per-row cap, and the filled
+         * count scanned back out and stored at +0x629+row, matching the
+         * oracle helper 0x4c9950 round-trip. */
         for (j = 0; j < 19; j++) {
+            int32_t level;
+            int32_t count;
+            int32_t divisor = j < 11 ? 3 : 5;
             for (k = 0; k < 16; k++) {
                 rec[0x63c + j * 16 + k] = 0x10;
             }
+            level = (9 - tier) / divisor + gpm2_msvc_rand(rng) * 3 / 32767;
+            if (level < 2) {
+                level = 2;
+            }
+            count = 0;
+            for (k = 0; k < 16; k++) {
+                rec[0x63c + j * 16 + k] = (uint8_t)k;
+                count = k + 1;
+                if (k + 1 >= level) {
+                    break;
+                }
+                if (gpm2_team_skill_gate[j] > k + 1) {
+                    continue;
+                }
+                break;
+            }
+            /* The oracle rescans the row for the first surviving 0x10
+             * baseline entry; the result equals the filled count. */
+            for (k = 0; k < 16; k++) {
+                if (rec[0x63c + j * 16 + k] == 0x10) {
+                    break;
+                }
+            }
+            rec[0x629 + j] = (uint8_t)k;
+            (void)count;
         }
-        /* The 7-iteration loop writing bytes at +0x20c involves the
-         * 0x4c9950 helper - controlled boundary; entries stay zero. */
-        tier = rec[0x773];
+        /* 7-iteration index fill at +0x6dc. */
+        for (j = 0; j < 7; j++) {
+            rec[0x6dc + j] = (uint8_t)j;
+        }
         rec[0x14] = (uint8_t)(tier >> 1);
         rec[0x15] = 5;
         rec[0x20] = (uint8_t)(tier >> 1);
@@ -1103,7 +1143,22 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names) {
         rec[0xaea] = 0;
         rec[0xaeb] = 0;
         rec[0x1d0] = 0; rec[0x1d1] = 0; rec[0x1d2] = 0; rec[0x1d3] = 0;
-        memset(rec + 0x876, 0, 0x1a);
+        /* Ordered fill sequence from the oracle body; the 0xff fill at
+         * +0x2e0 overlaps the zero fill at +0x2f4, so ordering matters.
+         * The variable-fill call 0x539be2 at +0x20e and the 30-iteration
+         * transformation loop over the +0x20e dword region are documented
+         * controlled boundaries, as is the word write to the separate
+         * table at 0x5c80e0. */
+        memset(rec + 0x1f0, 0xff, 0x1e);
+        memset(rec + 0x20e, 0, 0x78);
+        memset(rec + 0x286, 0x10, 0x1e);
+        memset(rec + 0x2e0, 0xff, 0x1e);
+        memset(rec + 0x2f4, 0, 0x50);
+        memset(rec + 0x344, 0x10, 0x14);
+        memset(rec + 0x9ea, 0, 0x80);
+        memset(rec + 0xa6a, 0, 0x80);
+        memset(rec + 0x898, 0, 0x118);
+        memset(rec + 0x876, 0, 0x22);
         memset(rec + 0x1d4, 0, 0x1a);
         /* Byte +0x35 copy chain, then +0x36/+0x37 overwrite the word
          * written earlier, preserving oracle final state. */

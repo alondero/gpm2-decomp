@@ -37,8 +37,8 @@ static void test_team_baseline_init(void) {
     memset(records, 0xaa, sizeof(records));
     memset(names, 0, sizeof(names));
     memcpy(names, "Williams           ", 19);
-    (void)rng;
-    gpm2_init_team_baseline(records, names);
+    gpm2_msvc_srand(&rng, 1u);
+    gpm2_init_team_baseline(records, names, &rng);
     CHECK(records[0x00] == 0);
     CHECK(records[0x01] == 0 && records[0x04] == 0);
     /* Team zero tier is zero. */
@@ -53,7 +53,6 @@ static void test_team_baseline_init(void) {
     CHECK(records[0x76] == 0xdc && records[0x77] == 0x05);
     CHECK(records[0x9e6] == 0xa8 && records[0x9e7] == 0x61);
     CHECK(records[0x9bc] == 0x00 && records[0x9bd] == 0x2d && records[0x9be] == 0x31 && records[0x9bf] == 0x01);
-    CHECK(records[0x63c] == 0x10 && records[0x63c + 18 * 16 + 15] == 0x10);
     /* Team 2 (index 2): tier 1, drivers 1/2/32, byte35 ordering 6. */
     {
         uint8_t *r2 = records + 2 * GPM2_TEAM_RECORD_BYTES;
@@ -70,6 +69,22 @@ static void test_team_baseline_init(void) {
         CHECK(r10[0x14] == 3);
         CHECK(r10[0x18] == 3 && r10[0x20] == 3);
     }
+    /* Ordered fills: 0xff at +0x1f0 surviving, overlap at +0x2e0/+0x2f4
+     * leaves 0xff only below +0x2f4, and the 0x10 fills. */
+    CHECK(records[0x1f0] == 0xff && records[0x1f0 + 0x1d] == 0xff);
+    CHECK(records[0x2e0] == 0xff && records[0x2f3] == 0xff);
+    CHECK(records[0x2f4] == 0 && records[0x2fd] == 0);
+    CHECK(records[0x286] == 0x10 && records[0x344] == 0x10);
+    /* Seven-loop index fill. */
+    CHECK(records[0x6dc] == 0 && records[0x6dc + 6] == 6);
+
+    /* Skill matrix row zero: level for tier 0 rows<11 is (9-0)/3 = 3
+     * plus rand*3/32767; first seeded rand gives zero extra, so count
+     * is min(3, gate 16) = 3 and entries 0,1,2 then 0x10 baseline. */
+    CHECK(records[0x63c] == 0 && records[0x63c + 1] == 1 && records[0x63c + 2] == 2);
+    CHECK(records[0x63c + 3] == 0x10);
+    CHECK(records[0x629] == 3);
+
     /* Name trim: trailing spaces stripped in place. */
     CHECK(names[8] == 0 && names[7] == 's');
 }
