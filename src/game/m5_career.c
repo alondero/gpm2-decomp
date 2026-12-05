@@ -1231,6 +1231,15 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
     }
 }
 
+void gpm2_init_postloop_class4_transform(uint8_t *class4_records) {
+    int32_t i;
+    for (i = 0; i < 16; i++) {
+        uint8_t *rec = class4_records + i * GPM2_PERSONNEL_CLASS4_RECORD_BYTES;
+        int8_t source = (int8_t)rec[0x10];
+        rec[0x14] = (uint8_t)((source >> 1) + 1);
+    }
+}
+
 void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records, int16_t season_word) {
     int32_t i;
     for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {

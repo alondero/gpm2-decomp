@@ -331,5 +331,10 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
 #define GPM2_COMPONENT_SLOT_STRIDE 144
 #define GPM2_COMPONENT_SLOTS 3
 void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records, int16_t season_word);
+/* Post-team-loop chain start (0x43004b-0x4300f1): the 16-iteration
+ * class-four transformation byte[+0x14] = (sbyte[+0x10] >> 1) + 1 using
+ * arithmetic-shift signed halving. The linker loop, setup helpers and
+ * misc global writes remain controlled boundaries. */
+void gpm2_init_postloop_class4_transform(uint8_t *class4_records);
 
 #endif

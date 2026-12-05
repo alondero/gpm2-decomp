@@ -30,6 +30,26 @@ static int failures = 0;
     } \
 } while (0)
 
+static void test_postloop_class4_transform(void) {
+    uint8_t records[32 * 78];
+    memset(records, 0, sizeof(records));
+    /* Crafted inputs verify the arithmetic-shift halving exactly:
+     * positive even/odd and negative values. */
+    records[0x10] = 10;
+    records[78 + 0x10] = 7;
+    records[2 * 78 + 0x10] = (uint8_t)-4;
+    records[3 * 78 + 0x10] = (uint8_t)-7;
+    gpm2_init_postloop_class4_transform(records);
+    CHECK(records[0x14] == 6);
+    CHECK(records[78 + 0x14] == 4);
+    CHECK(records[2 * 78 + 0x14] == (uint8_t)(-1));
+    CHECK(records[3 * 78 + 0x14] == (uint8_t)(-3));
+    /* Indices at and above 16 are untouched. */
+    records[16 * 78 + 0x10] = 20;
+    gpm2_init_postloop_class4_transform(records);
+    CHECK(records[16 * 78 + 0x14] == 0);
+}
+
 static void test_component_baseline_init(void) {
     uint8_t comp[GPM2_TEAM_INIT_COUNT * GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
@@ -16973,6 +16993,7 @@ static void test_wave253_ui_misc_helpers(void) {
 
 int main(void) {
     test_rng();
+    test_postloop_class4_transform();
     test_balance_adjust();
     test_ledger_and_transaction();
     test_post_race_overheads();
