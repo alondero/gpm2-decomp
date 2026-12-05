@@ -121,6 +121,7 @@ typedef struct {
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
+    uint32_t career_budget_ref;
     gpm2_name_tables_t career_names;
     int32_t career_init_genuine;
     uint16_t table5c80e0[14];
@@ -5796,14 +5797,24 @@ static void gpm2_boot_team_records_init(void) {
                                            &gpm2_input.team_records[0][0],
                                            (const char *)gpm2_input.career_names.team_names);
         gpm2_init_tail_str26_generation(&gpm2_input.str26_table[0], &rng);
+        gpm2_init_tail_team_zero_pass(&gpm2_input.team_records[0][0],
+                                       &gpm2_input.driver_records[0][0]);
+        /* Oracle order note: 0x430f10 runs inside 0x430cf0 between the
+         * team loop and the driver fill; both writes are zeros-or-constants
+         * over disjoint state so the sequencing is unobservable here. */
+        gpm2_init_tail_str26_costs(&gpm2_input.str26_table[0], &gpm2_input.career_budget_ref);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
-        /* Tail per-team chain in oracle order: ledger mode-one zeroing,
-         * then the eligibility-driven word writes. The three 0x4d1c00
-         * nibble passes and the 0x459eb0 word generation that precede
-         * them in the oracle remain controlled boundaries. */
         {
             int32_t tail_team;
             for (tail_team = 0; tail_team < GPM2_TEAM_INIT_COUNT; tail_team++) {
+                int32_t tail_seat;
+                /* The season-copy byte feeding the nibble adjust stays a
+                 * controlled boundary until helper 0x438bd0 is decoded. */
+                for (tail_seat = 0; tail_seat < 3; tail_seat++) {
+                    gpm2_init_tail_nibble_pass(&gpm2_input.component_table[0][0],
+                                               &gpm2_input.driver_records[0][0],
+                                               tail_team, tail_seat, 0, 0);
+                }
                 gpm2_team_ledger_update(&gpm2_input.team_records[0][0], tail_team, 1, 0);
                 gpm2_init_tail_team_words(&gpm2_input.team_records[0][0],
                                           &gpm2_input.driver_records[0][0],

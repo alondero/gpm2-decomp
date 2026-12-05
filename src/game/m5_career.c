@@ -1277,6 +1277,99 @@ static const uint8_t gpm2_driver_assign_b69[48] = {
     2, 19, 18, 4, 6, 9, 6, 4, 0, 6, 9, 9, 22, 6, 6, 9
 };
 
+int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t difficulty) {
+    int32_t fc = a & 7;
+    if ((position == 2 || position == 0) && b > 2 && fc < 4) {
+        fc++;
+    }
+    if (position == 3 || position == 1) {
+        if (fc != 0) {
+            fc--;
+        }
+        if (b > 2 && fc < 4 && a < 4) {
+            fc++;
+        }
+    }
+    if (difficulty >= 2 && fc > 0) {
+        fc--;
+    }
+    return fc;
+}
+
+void gpm2_init_tail_nibble_pass(uint8_t *component_table, const uint8_t *driver_records,
+                                int32_t team, int32_t seat, int32_t season_byte, int32_t difficulty) {
+    int32_t count = gpm2_driver_pair_scan(driver_records, team, seat);
+    if (count != 0) {
+        const uint8_t *driver = driver_records + (count - 1) * GPM2_DRIVER_RECORD_BYTES;
+        int32_t val = (int8_t)driver[0x0c];
+        uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + seat * GPM2_COMPONENT_SLOT_STRIDE;
+        int32_t j;
+        for (j = 0; j < 4; j++) {
+            comp[0x89 + j] = (uint8_t)gpm2_nibble_adjust(season_byte, val, j, difficulty);
+        }
+    }
+}
+
+void gpm2_init_tail_str26_costs(uint8_t *table, uint32_t *budget_out) {
+    static const uint32_t costs[5] = {13500000u, 9000000u, 6000000u, 2500000u, 750000u};
+    int32_t i;
+    *budget_out = (160000000u / 100u) * 85u;
+    for (i = 0; i < 26; i++) {
+        uint8_t *entry = table + i * 26;
+        int32_t type = (int16_t)(entry[0xc] | (entry[0xd] << 8));
+        uint32_t cost = costs[type];
+        int32_t d;
+        entry[0] = 0xe;
+        entry[1] = 0;
+        for (d = 0; d < 4; d++) {
+            entry[2 + d] = 0;
+            entry[0x12 + d] = (uint8_t)(cost >> (d * 8));
+            entry[0xe + d] = (uint8_t)(cost >> (d * 8));
+        }
+    }
+}
+
+int32_t gpm2_team_skill_scan(const uint8_t *rec, int32_t row) {
+    int32_t k;
+    for (k = 0; k < 16; k++) {
+        if (rec[0x63c + row * 16 + k] == 0x10) {
+            break;
+        }
+    }
+    return k;
+}
+
+void gpm2_init_tail_team_zero_pass(uint8_t *team_records, uint8_t *driver_records) {
+    int32_t team;
+    int32_t j;
+    int32_t i;
+    for (team = 0; team < 14; team++) {
+        uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+        rec[0xaf6] = 0;
+        rec[0xaf7] = 0;
+        rec[0xaf4] = 0;
+        rec[0xaf5] = 0;
+        rec[0x1ee] = 0;
+        for (j = 0; j < 19; j++) {
+            rec[0x9c + j] = 0;
+            rec[0xc2 + j] = 0;
+            if (rec[0x3d + j] == rec[0xaf + j]) {
+                if (gpm2_team_skill_gate[j] - 1 != gpm2_team_skill_scan(rec, j)) {
+                    rec[0x3d + j] = 0;
+                }
+            }
+        }
+        /* Oracle calls 0x474f00(team) here - controlled boundary. */
+        rec[0x782] = 0;
+        rec[0x783] = 0;
+        rec[0x784] = 0;
+    }
+    /* Oracle calls 0x430f10 here - controlled boundary. */
+    for (i = 0; i < GPM2_DRIVER_RECORD_COUNT; i++) {
+        memset(driver_records + i * GPM2_DRIVER_RECORD_BYTES + 0x3c, 0xff, 0x11);
+    }
+}
+
 void gpm2_init_tail_str26_generation(uint8_t *table, gpm2_rng_t *rng) {
     int32_t quota[6];
     int32_t i;
@@ -1324,12 +1417,12 @@ void gpm2_init_tail_str26_generation(uint8_t *table, gpm2_rng_t *rng) {
             type = 4;
             break;
         }
-        entry[0] = (uint8_t)word0;
-        entry[1] = (uint8_t)((uint16_t)word0 >> 8);
-        entry[2] = (uint8_t)word1;
-        entry[3] = (uint8_t)((uint16_t)word1 >> 8);
-        entry[6] = (uint8_t)type;
-        entry[7] = (uint8_t)((uint16_t)type >> 8);
+        entry[6] = (uint8_t)word0;
+        entry[7] = (uint8_t)((uint16_t)word0 >> 8);
+        entry[8] = (uint8_t)word1;
+        entry[9] = (uint8_t)((uint16_t)word1 >> 8);
+        entry[0xc] = (uint8_t)type;
+        entry[0xd] = (uint8_t)((uint16_t)type >> 8);
     }
 }
 

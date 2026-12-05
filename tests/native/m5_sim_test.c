@@ -92,6 +92,74 @@ static void test_postloop_component_words(void) {
     CHECK(comp[0x54] == 0xaa);
 }
 
+static void test_tail_nibble_pass(void) {
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    uint8_t comp[13 * 432];
+    memset(drivers, 0, sizeof(drivers));
+    memset(comp, 0xaa, sizeof(comp));
+    gpm2_init_tail_driver_assignments(drivers);
+    /* Team zero seat two matches driver five; byte +0x0c stays zero. */
+    gpm2_init_tail_nibble_pass(comp, drivers, 0, 2, 5, 0);
+    /* Nibble adjust of a=5, b=0: positions zero/two keep 5, positions
+     * one/three decrement to 4 with no re-increment. */
+    CHECK(comp[0x89 + 2 * 144] == 5);
+    CHECK(comp[0x8a + 2 * 144] == 4);
+    CHECK(comp[0x8b + 2 * 144] == 5);
+    CHECK(comp[0x8c + 2 * 144] == 4);
+    /* Difficulty two decrements each positive result once. */
+    memset(comp, 0xaa, sizeof(comp));
+    gpm2_init_tail_nibble_pass(comp, drivers, 0, 2, 5, 2);
+    CHECK(comp[0x89 + 2 * 144] == 4 && comp[0x8a + 2 * 144] == 3);
+    /* Team eight seat two has no driver - no writes at all. */
+    memset(comp, 0xaa, sizeof(comp));
+    gpm2_init_tail_nibble_pass(comp, drivers, 8, 2, 5, 0);
+    CHECK(comp[8 * 432 + 2 * 144 + 0x89] == 0xaa);
+}
+
+static void test_tail_str26_costs(void) {
+    uint8_t table[26 * 26];
+    uint32_t budget = 0;
+    gpm2_rng_t rng;
+    memset(table, 0xaa, sizeof(table));
+    rng.seed = 1;
+    gpm2_init_tail_str26_generation(table, &rng);
+    gpm2_init_tail_str26_costs(table, &budget);
+    CHECK(budget == 136000000u);
+    /* Entry zero has type zero - cost 13500000 in both dwords. */
+    CHECK(table[0] == 0xe && table[1] == 0);
+    CHECK(table[2] == 0 && table[5] == 0);
+    CHECK(table[0x12] == 0x60 && table[0x13] == 0xfe && table[0x14] == 0xcd);
+    CHECK(table[0xe] == 0x60 && table[0xf] == 0xfe && table[0x10] == 0xcd);
+    /* Entry one has type four - cost 750000. */
+    CHECK(table[26 + 0x12] == 0xb0 && table[26 + 0x13] == 0x71 && table[26 + 0x14] == 0x0b);
+}
+
+static void test_tail_team_zero_pass(void) {
+    uint8_t records[14 * 3704];
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    memset(records, 0xaa, sizeof(records));
+    memset(drivers, 0, sizeof(drivers));
+    gpm2_init_tail_team_zero_pass(records, drivers);
+    /* Team zero: words and bytes zeroed. */
+    CHECK(records[0xaf6] == 0 && records[0xaf7] == 0);
+    CHECK(records[0xaf4] == 0 && records[0x1ee] == 0);
+    CHECK(records[0x9c] == 0 && records[0x9c + 18] == 0);
+    CHECK(records[0xc2] == 0 && records[0xc2 + 18] == 0);
+    CHECK(records[0x782] == 0 && records[0x784] == 0);
+    /* Sentinel state makes bytes +0x3d/+0xaf equal, so the repair
+     * branch runs: the scan finds no 0x10 byte (count sixteen), never
+     * matching gate-minus-one, and zeroes the byte. At genuine first
+     * init the zeros-versus-tens comparison keeps the branch dead. */
+    CHECK(records[0x3d] == 0);
+    CHECK(records[0xaf] == 0xaa);
+    /* Team thirteen is covered - fourteen iterations. */
+    CHECK(records[13 * 3704 + 0xaf6] == 0 && records[13 * 3704 + 0x1ee] == 0);
+    /* Driver fill: seventeen 0xff bytes at +0x3c for all 78. */
+    CHECK(drivers[0x3c] == 0xff && drivers[0x3c + 0x10] == 0xff);
+    CHECK(drivers[0x3c + 0x11] == 0);
+    CHECK(drivers[77 * GPM2_DRIVER_RECORD_BYTES + 0x3c] == 0xff);
+}
+
 static void test_tail_str26_generation(void) {
     uint8_t table[26 * 26];
     gpm2_rng_t rng;
@@ -100,18 +168,18 @@ static void test_tail_str26_generation(void) {
     gpm2_init_tail_str26_generation(table, &rng);
     /* MSVC seed-1 stream: entry 0 type 0 words 5/12, entry 1 type 4
      * words 13/2, entry 3 type 3 words 9/6. */
-    CHECK(table[0] == 5 && table[1] == 0 && table[2] == 12 && table[3] == 0);
-    CHECK(table[6] == 0 && table[7] == 0);
-    CHECK(table[26 + 0] == 13 && table[26 + 2] == 2 && table[26 + 6] == 4);
-    CHECK(table[3 * 26 + 0] == 9 && table[3 * 26 + 2] == 6 && table[3 * 26 + 6] == 3);
-    /* Byte 4/5 of each entry stay untouched. */
+    CHECK(table[6] == 5 && table[7] == 0 && table[8] == 12 && table[9] == 0);
+    CHECK(table[0xc] == 0 && table[0xd] == 0);
+    CHECK(table[26 + 6] == 13 && table[26 + 8] == 2 && table[26 + 0xc] == 4);
+    CHECK(table[3 * 26 + 6] == 9 && table[3 * 26 + 8] == 6 && table[3 * 26 + 0xc] == 3);
+    /* Bytes before the written fields stay untouched. */
     CHECK(table[4] == 0xaa && table[5] == 0xaa);
     /* Type distribution matches the quotas exactly: 6/5/4/5/6. */
     {
         int32_t counts[5] = {0, 0, 0, 0, 0};
         int32_t i;
         for (i = 0; i < 26; i++) {
-            counts[table[i * 26 + 6]]++;
+            counts[table[i * 26 + 0xc]]++;
         }
         CHECK(counts[0] == 6 && counts[1] == 5 && counts[2] == 4);
         CHECK(counts[3] == 5 && counts[4] == 6);
@@ -17163,6 +17231,9 @@ int main(void) {
     test_tail_driver_assignments();
     test_tail_eligibility_chain();
     test_tail_str26_generation();
+    test_tail_team_zero_pass();
+    test_tail_str26_costs();
+    test_tail_nibble_pass();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();
