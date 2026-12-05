@@ -10,12 +10,13 @@
 
 #include "m2_render.h"
 #include "m5_ui.h"
+#include "m5_career.h"
+#include "m5_sim.h"
 
 #define GPM2_CONTROL_SENTINEL 9999
 #define GPM2_CONTROL_MAX 64
 #define GPM2_TEAM_RECORD_SLOTS 14
 #define GPM2_TEAM_RECORD_TEAMS 13
-#define GPM2_TEAM_RECORD_BYTES 0xe78
 #define GPM2_TEAM_RECORD_TEAM 0
 #define GPM2_TEAM_RECORD_PRINCIPAL 1
 #define GPM2_TEAM_RECORD_CONTROLLED 0xb
@@ -112,6 +113,14 @@ typedef struct {
     int32_t logo_selected;
     int32_t personnel_team_count;
     uint8_t team_records[GPM2_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
+    uint8_t driver_records[GPM2_DRIVER_RECORD_COUNT][GPM2_DRIVER_RECORD_BYTES];
+    uint8_t personnel_records1[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t personnel_records2[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t personnel_records3[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t personnel_records4[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
+    uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
+    gpm2_name_tables_t career_names;
+    int32_t career_init_genuine;
     uint16_t table5c80e0[14];
     uint32_t dword6e8ed0;
     uint32_t dword6be73c;
@@ -5728,16 +5737,59 @@ static void gpm2_boot_load_personnel_names(void) {
                       count, count != 0 ? gpm2_input.team_names[0] : "");
 }
 
-/* Default quick-career slice needed by the boot shell. The oracle team-table
- * initialization writes identity personnel indices for thirteen teams and
- * marks record zero controlled. The remaining record contents are still part
- * of the controlled full-career initialization boundary. */
+/* Career-database initialization. When persname.dat is openable the
+ * genuine reconstructed FUN_0042cc20 slices run in oracle order - driver
+ * baseline, the four personnel-class loops, the team-record baseline and
+ * the component-table baseline - over the shell's oracle-layout flat
+ * memory. The rand stream is seeded with 1 as a documented controlled
+ * boundary: the genuine stream position depends on pre-personnel
+ * consumers not yet implemented, and the post-loop helper chain
+ * (0x4c95b0/0x4d1630/0x4c99d0 plus linker 0x4c1130) remains controlled.
+ * When the file is absent the minimal identity model is kept as a
+ * harness fallback. */
 static void gpm2_boot_team_records_init(void) {
     int32_t index;
+    FILE *probe;
     memset(gpm2_input.team_records, 0, sizeof(gpm2_input.team_records));
-    for (index = 0; index < GPM2_TEAM_RECORD_TEAMS; index++) {
-        gpm2_input.team_records[index][GPM2_TEAM_RECORD_TEAM] = (uint8_t)index;
-        gpm2_input.team_records[index][GPM2_TEAM_RECORD_PRINCIPAL] = (uint8_t)index;
+    probe = fopen("persname.dat", "r");
+    if (probe != 0) {
+        gpm2_rng_t rng;
+        fclose(probe);
+        memset(gpm2_input.driver_records, 0, sizeof(gpm2_input.driver_records));
+        memset(gpm2_input.personnel_records1, 0, sizeof(gpm2_input.personnel_records1));
+        memset(gpm2_input.personnel_records2, 0, sizeof(gpm2_input.personnel_records2));
+        memset(gpm2_input.personnel_records3, 0, sizeof(gpm2_input.personnel_records3));
+        memset(gpm2_input.personnel_records4, 0, sizeof(gpm2_input.personnel_records4));
+        memset(gpm2_input.component_table, 0, sizeof(gpm2_input.component_table));
+        memset(&gpm2_input.career_names, 0, sizeof(gpm2_input.career_names));
+        rng.seed = 1;
+        gpm2_load_personnel_names(&gpm2_input.career_names);
+        gpm2_init_driver_baseline(&gpm2_input.driver_records[0][0],
+                                  gpm2_input.career_names.driver_names);
+        gpm2_init_personnel_class1(&gpm2_input.personnel_records1[0][0],
+                                   &gpm2_input.team_records[0][0], &rng);
+        gpm2_init_personnel_class2(&gpm2_input.personnel_records2[0][0],
+                                   &gpm2_input.personnel_records1[0][0],
+                                   &gpm2_input.team_records[0][0], &rng);
+        gpm2_init_personnel_class3(&gpm2_input.personnel_records3[0][0],
+                                   &gpm2_input.personnel_records1[0][0],
+                                   &gpm2_input.team_records[0][0], &rng);
+        gpm2_init_personnel_class4(&gpm2_input.personnel_records4[0][0],
+                                   &gpm2_input.personnel_records1[0][0],
+                                   &gpm2_input.team_records[0][0], &rng);
+        gpm2_init_team_baseline(&gpm2_input.team_records[0][0],
+                                (char *)gpm2_input.career_names.team_names, &rng);
+        gpm2_init_component_baseline(&gpm2_input.component_table[0][0],
+                                     &gpm2_input.team_records[0][0], 600);
+        gpm2_input.career_init_genuine = 1;
+        gpm2_input_tracef("career_init genuine seed=1");
+    } else {
+        for (index = 0; index < GPM2_TEAM_RECORD_TEAMS; index++) {
+            gpm2_input.team_records[index][GPM2_TEAM_RECORD_TEAM] = (uint8_t)index;
+            gpm2_input.team_records[index][GPM2_TEAM_RECORD_PRINCIPAL] = (uint8_t)index;
+        }
+        gpm2_input.career_init_genuine = 0;
+        gpm2_input_tracef("career_init identity-fallback");
     }
     gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 1;
 }

@@ -2518,7 +2518,7 @@ def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_proc
         [
             "quick_team_selection_mutation controlled_previous=0 selected=0 difficulty=3 record_offset=3674",
             "quick_start_accept_finance_row team=0 difficulty=3 budget=7000000 quarter=1750000 controlled=1 x14=4 x15=10 x20=5",
-            "quick_start_accept_finance_row team=1 difficulty=0 budget=20000000 quarter=5000000 controlled=0 x14=0 x15=0 x20=0",
+            "quick_start_accept_finance_row team=1 difficulty=0 budget=20000000 quarter=5000000 controlled=0 x14=0 x15=5 x20=0",
             "quick_start_accept_finance rows=14",
         ],
     )
