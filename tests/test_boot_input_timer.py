@@ -1714,6 +1714,53 @@ def test_team_menu_row0_entry_prelude(boottrace_process):
     )
 
 
+def test_team_menu_row5_entry_prelude(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    # Row five is the sixth dropdown row: 16-pixel rows under y=74.
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 170)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 170)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 170)
+    lines = wait_for_trace(TRACE, "team_menu_row5_entry_tail controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_entry_row5 target=FUN_0041a990",
+            "team_menu_row5_entry FUN_0041a990",
+            "team_menu_row5_copy FUN_00403340 dest=0x715d6c size=0x7bc0 controlled=1",
+            "team_menu_row5_scan target=FUN_0041a8f0 controlled=1",
+        ],
+    )
+
+
+def test_team_menu_row4_entry_prelude(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    # Row four is the fifth dropdown row: 16-pixel rows under y=74.
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 154)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 154)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 154)
+    lines = wait_for_trace(TRACE, "team_menu_row4_tail target=FUN_00413280 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_entry_row4 write6e8b04=0 write6e9328=8 target=FUN_00413200",
+            "team_menu_row4_entry FUN_00413200",
+            "team_menu_row4_zero write6b7570=0",
+            "team_menu_row4_copy FUN_00403340 dest=0x715cd0 size=0x5280 controlled=1",
+            "team_menu_row4_copy2 FUN_00403340 dest=0x715ce0 size=0xc004 controlled=1",
+        ],
+    )
+
+
 def test_car_menu_row6_spinner_increment_decrement(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
@@ -1808,6 +1855,7 @@ def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
             "car_menu_row6_rowclick_tablebyte labelbyte=16 entry=0 pass=1",
             "car_menu_row6_rowclick_countbyte value=0 pass=1",
             "car_menu_row6_rowclick_flag flag=2",
+            "car_menu_row6_purchase cost=1000",
             "car_menu_row6_purchase_deselect write717610=9999",
             "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1",
         ],

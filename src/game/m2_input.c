@@ -4674,15 +4674,20 @@ static void gpm2_boot_car_menu_row6_action(void) {
         }
         gpm2_input_tracef("car_menu_row6_rowclick_flag flag=%d", flag);
         if (flag == 2) {
-            /* Purchase path: the oracle computes a cost through a
-             * six-byte-strided table at 0x6b2250 overlapping string
-             * data (decode murk documented in BOOTABLE-SHELL.md),
-             * formats it into resource 0x1d27, saves the active
-             * control, calls FUN_00450770, writes the deselect
-             * sentinel, then asks confirmation with dialog type four.
-             * All of those stay controlled boundaries; the genuine
-             * deselect write is modelled. */
-            gpm2_input_tracef("car_menu_row6_purchase cost_controlled=1");
+            /* Purchase path: the oracle reads the cost dword from the
+             * six-dword-strided gate table at 0x6b2250 indexed by
+             * controlslot*16 + labelbyte-1, doubles it and clamps to a
+             * minimum of one thousand, then formats it into resource
+             * 0x1d27, saves the active control, calls FUN_00450770,
+             * writes the deselect sentinel and asks confirmation with
+             * dialog type four. Formatting and dialog stay controlled
+             * boundaries; the cost arithmetic and deselect write are
+             * genuine. */
+            int32_t cost = gpm2_career_dwords6b2250[(controlslot * 16 + labelbyte - 1) * 6] * 2;
+            if (cost < 1000) {
+                cost = 1000;
+            }
+            gpm2_input_tracef("car_menu_row6_purchase cost=%d", cost);
             gpm2_input_tracef("car_menu_row6_purchase FUN_00450770 controlled=1");
             gpm2_input.active_control = 9999;
             gpm2_input_tracef("car_menu_row6_purchase_deselect write717610=9999");
@@ -5035,10 +5040,29 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
         gpm2_input_tracef("team_menu_entry_row3 write6e9328=7 target=FUN_0041b090");
         gpm2_boot_team_menu_entry(7);
     } else if (row == 4) {
-        gpm2_input_tracef("team_menu_entry_row4 write6e8b04=%d write6e9328=8 target=FUN_00413200 controlled=1",
+        /* FUN_00413200 row-four entry: dword 0x57b2ee nonzero sources the
+         * personnel index from dword 0x57b2e6, otherwise the player-team
+         * word sign-extended; then zero dword 0x6b7570, the career-pointer
+         * copy, the 0x5280-byte copy to 0x715cd0 and the 0xc004-byte copy
+         * from dword 0x6f7344 to 0x715ce0 before the FUN_00413280 tail. */
+        gpm2_input_tracef("team_menu_entry_row4 write6e8b04=%d write6e9328=8 target=FUN_00413200",
                           (int32_t)gpm2_input.word6dc7e0);
+        gpm2_input_tracef("team_menu_row4_entry FUN_00413200 source=%d controlled=1",
+                          (int32_t)gpm2_input.word6dc7e0);
+        gpm2_input.dword6e8b04 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("team_menu_row4_zero write6b7570=0");
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input_tracef("team_menu_row4_copy FUN_00403340 dest=0x715cd0 size=0x5280 controlled=1");
+        gpm2_input_tracef("team_menu_row4_copy2 FUN_00403340 dest=0x715ce0 size=0xc004 controlled=1");
+        gpm2_input_tracef("team_menu_row4_tail target=FUN_00413280 controlled=1");
     } else if (row == 5) {
-        gpm2_input_tracef("team_menu_entry_row5 target=FUN_0041a990 controlled=1");
+        gpm2_input_tracef("team_menu_entry_row5 target=FUN_0041a990");
+        gpm2_input_tracef("team_menu_row5_entry FUN_0041a990");
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input_tracef("team_menu_row5_copy FUN_00403340 dest=0x715d6c size=0x7bc0 controlled=1");
+        gpm2_input.dword69c994 = 0;
+        gpm2_input_tracef("team_menu_row5_scan target=FUN_0041a8f0 controlled=1");
+        gpm2_input_tracef("team_menu_row5_entry_tail controlled=1");
     } else {
         gpm2_input_tracef("team_menu_entry_row%d noop=1", row);
     }
