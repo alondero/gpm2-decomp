@@ -123,6 +123,7 @@ typedef struct {
     uint8_t str26_table[26 * 26];
     uint8_t season_table[20 * 148];
     uint8_t track_table[16 * 32];
+    uint8_t staff_seed_table[4 + 304 * 6 + 8];
     uint8_t current_race_record[148];
     uint32_t career_budget_ref;
     gpm2_name_tables_t career_names;
@@ -5808,6 +5809,8 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_str26_costs(&gpm2_input.str26_table[0], &gpm2_input.career_budget_ref);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
         gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
+        gpm2_init_staff_seed_table(&gpm2_input.staff_seed_table[0]);
+        gpm2_init_staff_seed_sentinels(&gpm2_input.staff_seed_table[0]);
         gpm2_init_track_table(&gpm2_input.track_table[0]);
         gpm2_init_season_calendar(&gpm2_input.season_table[0]);
         /* The rep-movsl copy at 0x4304xx duplicates the season-indexed race
@@ -5823,6 +5826,21 @@ static void gpm2_boot_team_records_init(void) {
                     gpm2_init_tail_nibble_pass(&gpm2_input.component_table[0][0],
                                                &gpm2_input.driver_records[0][0],
                                                tail_team, tail_seat, 0, 0);
+                }
+                {
+                    /* Tail loop at 0x430602: the three per-slot component values
+                     * land at component word +0x74. */
+                    int32_t cv_slot;
+                    for (cv_slot = 0; cv_slot < 3; cv_slot++) {
+                        int32_t cv = gpm2_component_value(&gpm2_input.component_table[0][0],
+                                                          &gpm2_input.staff_seed_table[0],
+                                                          &gpm2_input.team_records[0][0],
+                                                          &gpm2_input.track_table[0],
+                                                          tail_team, cv_slot);
+                        uint8_t *comp = &gpm2_input.component_table[tail_team][cv_slot * GPM2_COMPONENT_SLOT_STRIDE];
+                        comp[0x74] = (uint8_t)(cv & 0xff);
+                        comp[0x75] = (uint8_t)((cv >> 8) & 0xff);
+                    }
                 }
                 gpm2_team_ledger_update(&gpm2_input.team_records[0][0], tail_team, 1, 0);
                 gpm2_init_tail_team_words(&gpm2_input.team_records[0][0],

@@ -155,6 +155,69 @@ static void test_track_table(void) {
     }
 }
 
+static void test_staff_seed_table(void) {
+    static uint8_t table[4 + 304 * 6 + 8];
+    memset(table, 0xaa, sizeof(table));
+    gpm2_init_staff_seed_table(table);
+    /* Entry zero word fifteen at base+4. */
+    CHECK(table[4] == 15 && table[5] == 0);
+    /* Bucket one entry zero (flat index sixteen) is seventeen. */
+    CHECK(table[4 + 16 * 6] == 17 && table[4 + 16 * 6 + 1] == 0);
+    /* Flat entries 288/289 are twenty and nineteen. */
+    CHECK(table[4 + 288 * 6] == 20 && table[4 + 289 * 6] == 19);
+    gpm2_init_staff_seed_sentinels(table);
+    /* Sentinel entry 182 (pass zero, index six): all six bytes 0xff. */
+    {
+        int32_t x = (6 * 3 + 0x210) * 2;
+        int32_t b;
+        for (b = 0; b < 6; b++) {
+            CHECK(table[x + b] == 0xff);
+        }
+    }
+    /* Non-firing entry 176 keeps its seed word. */
+    {
+        int32_t x = (0 * 3 + 0x210) * 2;
+        CHECK(!(table[4 + x] == 0xff && table[4 + x + 1] == 0xff));
+    }
+    /* Pass five base-256 index two fires at entry 258. */
+    {
+        int32_t x = (2 * 3 + 0x300) * 2;
+        CHECK(table[4 + x] == 0xff && table[4 + x + 1] == 0xff);
+    }
+}
+
+static void test_component_value(void) {
+    static uint8_t comps[GPM2_COMPONENT_TEAM_STRIDE * 2];
+    static uint8_t staff[4 + 304 * 6 + 8];
+    static uint8_t teamrecs[GPM2_TEAM_RECORD_BYTES];
+    static uint8_t tracks[16 * 32];
+    memset(comps, 0, sizeof(comps));
+    memset(staff, 0, sizeof(staff));
+    memset(teamrecs, 0, sizeof(teamrecs));
+    memset(tracks, 0, sizeof(tracks));
+    /* All component bytes zero: nineteen reads of staff entry bucket*16+0,
+     * all zero words, plus zero track word plus 0xe8. */
+    CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8);
+    /* Flag word bit zero adds eight; bit eight lives in the high byte. */
+    comps[0x14] = 1;
+    CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 8);
+    comps[0x14] = 0;
+    comps[0x15] = 1;
+    CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 8);
+    comps[0x15] = 0;
+    /* Staff word contribution: entry sixteen (bucket one row zero) feeding
+     * component byte position one when that byte is zero... byte+1 value one
+     * selects bucket one row one instead. */
+    comps[0x01] = 1;
+    staff[4 + (16 + 1) * 6] = 7;
+    CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 7);
+    comps[0x01] = 0;
+    staff[4 + (16 + 1) * 6] = 0;
+    /* Team-record byte +0x15 selects the track; word+4 of track zero adds. */
+    tracks[0x04] = 30;
+    CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 30);
+}
+
 static void test_season_calendar(void) {
     uint8_t table[20 * 148];
     memset(table, 0xaa, sizeof(table));
@@ -17364,6 +17427,8 @@ int main(void) {
     test_tail_driver_stats();
     test_season_calendar();
     test_track_table();
+    test_staff_seed_table();
+    test_component_value();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();

@@ -473,6 +473,18 @@ void gpm2_init_season_calendar(uint8_t *season_table);
  * prize-money dwords. */
 void gpm2_init_track_table(uint8_t *track_table);
 
+/* Component-value helper 0x459eb0. */
+int32_t gpm2_component_value(const uint8_t *component_table, const uint8_t *staff_table,
+                             const uint8_t *team_records, const uint8_t *track_table,
+                             int32_t team, int32_t slot);
+
+/* Staff seed table at 0x6b2250: helper 0x43a250 writes 304 flat constants
+ * as words across nineteen buckets of sixteen rows, then the driver 0x42bf70
+ * sentinel passes overwrite entries whose static staff names begin with a
+ * dash. Runs before the career initializer in the new-game chain. */
+void gpm2_init_staff_seed_table(uint8_t *staff_table);
+void gpm2_init_staff_seed_sentinels(uint8_t *staff_table);
+
 /* Helper 0x431780 min/range scan over the track characteristic words. */
 void gpm2_track_characteristic_bounds(const uint8_t *track_table,
                                       int32_t *out_min2, int32_t *out_range2,

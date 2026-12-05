@@ -1577,6 +1577,132 @@ static const uint16_t gpm2_track_word4[16] = {
     135, 125, 130, 153, 127, 157, 142, 126, 133, 153, 141, 123, 130, 130, 110, 175
 };
 
+/* Staff/seeded table helper 0x43a250: a flat array of 304 dwords consumed
+ * sequentially across nineteen buckets of sixteen rows, written as words into
+ * the stride-6 table at 0x6b2254. Negative entries become 0xffff words. */
+static const int32_t gpm2_staff_seed_flat[304] = {
+    15, 15, 15, 16, 16, 17, 16, 16, 15, 15, 14, 14, 13, 12, 10, 8,
+    17, 18, 18, 19, 20, 21, 20, 19, 18, 18, 17, 17, 15, 13, 12, 11,
+    35, 38, 41, 43, 42, 40, 42, 40, 39, 37, 35, 31, 27, 26, 23, 21,
+    23, 25, 25, 27, 28, 28, 28, 27, 25, 24, 23, 21, 20, 19, 17, 15,
+    11, 10, 10, 9, 9, 10, 11, 12, 13, 15, 13, 12, 11, 10, 9, 8,
+    12, 13, 15, 15, 16, 14, 13, 13, 12, 12, 12, 11, 11, 11, 10, 9,
+    5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3,
+    5, 6, 7, 7, 8, 7, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2,
+    10, 10, 11, 12, 13, 13, 12, 12, 11, 10, 9, 8, 7, 6, 6, 5,
+    10, 10, 10, 12, 13, 14, 12, 12, 11, 9, 8, 7, 6, 4, 3, 3,
+    10, 9, 8, 7, 6, 5, 4, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    40, 41, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29,
+    12, 13, 13, 14, 14, 13, 14, 13, 12, 12, 13, 12, 11, 11, 11, 11,
+    10, 12, 13, 13, 15, 17, 18, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    23, 25, 27, 28, 29, 31, 31, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    8, 7, 6, 5, 4, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    0, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    0, 11, 13, 14, 15, 17, 17, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    20, 19, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+};
+
+void gpm2_init_staff_seed_table(uint8_t *staff_table) {
+    int32_t flat = 0;
+    int32_t bucket;
+    for (bucket = 0; bucket < 19; bucket++) {
+        int32_t row;
+        for (row = 0; row < 16; row++) {
+            uint8_t *ent = staff_table + 4 + (bucket * 16 + row) * 6;
+            uint16_t word = (uint16_t)(gpm2_staff_seed_flat[flat] & 0xffff);
+            ent[0] = (uint8_t)(word & 0xffu);
+            ent[1] = (uint8_t)(word >> 8);
+            flat++;
+        }
+    }
+}
+
+/* Sentinel passes from the pre-initializer driver 0x42bf70: eight staff-name
+ * tables are scanned for placeholder entries beginning with a dash; each hit
+ * writes a 0xffff word at the pass-specific entry and an 0xffffffff dword over
+ * the entry upper bytes. The firing patterns are constant in the oracle because
+ * the name tables are static data; they are reproduced here as extracted.
+ * Before the seed write, one dword at byte offset 1470 is zeroed using cap
+ * byte six of the static table at 0x715f80. */
+static const uint8_t gpm2_staff_sentinel_fires[8][16] = {
+    { 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+    { 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+};
+static const uint16_t gpm2_staff_sentinel_lea[8] = {
+    0x210, 0x270, 0x2a0, 0x330, 0x300, 0x2d0, 0x360, 0x1e0,
+};
+
+void gpm2_init_staff_seed_sentinels(uint8_t *staff_table) {
+    int32_t pass;
+    /* Byte offsets here use the 0x6b2250 table base; seed words live four
+     * bytes in. The pre-seed dword zero at offset 1470 is already covered
+     * because the seed write overwrites it. */
+    for (pass = 0; pass < 8; pass++) {
+        int32_t i;
+        for (i = 0; i < 16; i++) {
+            if (gpm2_staff_sentinel_fires[pass][i]) {
+                int32_t x = (i * 3 + gpm2_staff_sentinel_lea[pass]) * 2;
+                int32_t b;
+                staff_table[4 + x] = 0xff;
+                staff_table[4 + x + 1] = 0xff;
+                for (b = 0; b < 4; b++) {
+                    staff_table[x + b] = 0xff;
+                }
+            }
+        }
+    }
+}
+
+
+/* Component-value helper 0x459eb0: sums staff-table words selected by the
+ * component bytes at +0 through +0x12, each position indexing bucket-matched
+ * rows of the stride-6 seed table (buckets zero through eighteen with the
+ * seven/eight and eleven/twelve read pairs swapped, which is unobservable in
+ * the sum). Adds the sign-extended component word at +0x76, the word+4
+ * characteristic of the track indexed by the team-record byte at +0x15,
+ * flag bonuses from component word +0x14 - bits zero through eight adding
+ * 8,3,5,2,2,5,7,3,8 - and the final constant 0xe8. */
+int32_t gpm2_component_value(const uint8_t *component_table, const uint8_t *staff_table,
+                             const uint8_t *team_records, const uint8_t *track_table,
+                             int32_t team, int32_t slot) {
+    static const uint8_t positions[19] = {
+        0, 1, 2, 3, 4, 5, 6, 0xa, 7, 8, 9, 0xc, 0xb, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12
+    };
+    static const uint8_t buckets[19] = {
+        0, 1, 2, 3, 4, 5, 6, 10, 8, 7, 9, 12, 11, 13, 14, 15, 16, 17, 18
+    };
+    static const int32_t bonuses[9] = { 8, 3, 5, 2, 2, 5, 7, 3, 8 };
+    const uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+    const uint8_t *teamrec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    int32_t value = 0;
+    int32_t k;
+    int32_t flags;
+    for (k = 0; k < 19; k++) {
+        int32_t entry = buckets[k] * 16 + comp[positions[k]];
+        const uint8_t *ent = staff_table + 4 + entry * 6;
+        value += (int16_t)(ent[0] | (ent[1] << 8));
+    }
+    value += (int16_t)(comp[0x76] | (comp[0x77] << 8));
+    {
+        int32_t track = teamrec[0x15];
+        const uint8_t *tent = track_table + track * 32;
+        value += (int16_t)(tent[0x04] | (tent[0x05] << 8));
+    }
+    flags = comp[0x14] | (comp[0x15] << 8);
+    for (k = 0; k < 9; k++) {
+        if (flags & (1 << k)) {
+            value += bonuses[k];
+        }
+    }
+    return value + 0xe8;
+}
+
 void gpm2_init_track_table(uint8_t *track_table) {
     int32_t i;
     int32_t b;
