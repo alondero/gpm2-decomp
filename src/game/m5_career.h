@@ -390,6 +390,17 @@ void gpm2_init_tail_team_words(uint8_t *team_records, const uint8_t *driver_reco
  * one additionally zeroing the second array); higher modes accumulate
  * amount into the dword ledger slots at +0x9ea/+0xa6a plus mode*4. */
 void gpm2_team_ledger_update(uint8_t *team_records, int32_t team, int32_t mode, int32_t amount);
+
+/* Tail helper 0x431200: twenty-six iterations generating the stride-26
+ * table entries. Per iteration a type 0-4 is drawn with quotas 6/5/4/5/6
+ * (re-rolling exhausted types), then two rand draws produce offsets in
+ * -1..1. Words at +0/+2 receive type-dependent complementary bases plus
+ * the offsets (type0 5/13, type1 3/11, type2 7/7, type3 10/5, default
+ * 13/2) and the word at +6 receives the type. Oracle quirk reproduced
+ * faithfully: a maximum rand draw yields type 5, whose quota slot aliases
+ * the second offset variable in oracle locals - replicated here through
+ * a shared array element. */
+void gpm2_init_tail_str26_generation(uint8_t *table, gpm2_rng_t *rng);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,

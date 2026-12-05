@@ -120,6 +120,7 @@ typedef struct {
     uint8_t personnel_records4[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
+    uint8_t str26_table[26 * 26];
     gpm2_name_tables_t career_names;
     int32_t career_init_genuine;
     uint16_t table5c80e0[14];
@@ -5757,6 +5758,7 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_rng_t rng;
         fclose(probe);
         memset(gpm2_input.driver_records, 0, sizeof(gpm2_input.driver_records));
+        memset(gpm2_input.str26_table, 0, sizeof(gpm2_input.str26_table));
         memset(gpm2_input.personnel_records1, 0, sizeof(gpm2_input.personnel_records1));
         memset(gpm2_input.personnel_records2, 0, sizeof(gpm2_input.personnel_records2));
         memset(gpm2_input.personnel_records3, 0, sizeof(gpm2_input.personnel_records3));
@@ -5793,6 +5795,7 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_postloop_component_names(&gpm2_input.component_table[0][0],
                                            &gpm2_input.team_records[0][0],
                                            (const char *)gpm2_input.career_names.team_names);
+        gpm2_init_tail_str26_generation(&gpm2_input.str26_table[0], &rng);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
         /* Tail per-team chain in oracle order: ledger mode-one zeroing,
          * then the eligibility-driven word writes. The three 0x4d1c00

@@ -1277,6 +1277,62 @@ static const uint8_t gpm2_driver_assign_b69[48] = {
     2, 19, 18, 4, 6, 9, 6, 4, 0, 6, 9, 9, 22, 6, 6, 9
 };
 
+void gpm2_init_tail_str26_generation(uint8_t *table, gpm2_rng_t *rng) {
+    int32_t quota[6];
+    int32_t i;
+    quota[0] = 6;
+    quota[1] = 5;
+    quota[2] = 4;
+    quota[3] = 5;
+    quota[4] = 6;
+    quota[5] = 0;
+    for (i = 0; i < 26; i++) {
+        uint8_t *entry = table + i * 26;
+        int32_t type;
+        int32_t off1;
+        int32_t word0 = 0;
+        int32_t word1 = 0;
+        /* quota[5] aliases the second offset local in the oracle stack
+         * frame: a type-5 draw tests and decrements that alias before the
+         * fresh draw overwrites it. */
+        do {
+            type = (int32_t)(gpm2_msvc_rand(rng) * 5) / 32767;
+        } while (quota[type] == 0);
+        quota[type]--;
+        off1 = (int32_t)(gpm2_msvc_rand(rng) * 3) / 32767 - 1;
+        quota[5] = (int32_t)(gpm2_msvc_rand(rng) * 3) / 32767 - 1;
+        switch (type) {
+        case 0:
+            word0 = off1 + 5;
+            word1 = quota[5] + 0xd;
+            break;
+        case 1:
+            word0 = off1 + 3;
+            word1 = quota[5] + 0xb;
+            break;
+        case 2:
+            word0 = off1 + 7;
+            word1 = quota[5] + 7;
+            break;
+        case 3:
+            word0 = off1 + 0xa;
+            word1 = quota[5] + 5;
+            break;
+        default:
+            word0 = off1 + 0xd;
+            word1 = quota[5] + 2;
+            type = 4;
+            break;
+        }
+        entry[0] = (uint8_t)word0;
+        entry[1] = (uint8_t)((uint16_t)word0 >> 8);
+        entry[2] = (uint8_t)word1;
+        entry[3] = (uint8_t)((uint16_t)word1 >> 8);
+        entry[6] = (uint8_t)type;
+        entry[7] = (uint8_t)((uint16_t)type >> 8);
+    }
+}
+
 int32_t gpm2_driver_pair_scan(const uint8_t *driver_records, int32_t team, int32_t seat) {
     int32_t i;
     for (i = 0; i < GPM2_DRIVER_RECORD_COUNT; i++) {

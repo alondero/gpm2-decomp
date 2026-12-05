@@ -92,6 +92,32 @@ static void test_postloop_component_words(void) {
     CHECK(comp[0x54] == 0xaa);
 }
 
+static void test_tail_str26_generation(void) {
+    uint8_t table[26 * 26];
+    gpm2_rng_t rng;
+    memset(table, 0xaa, sizeof(table));
+    rng.seed = 1;
+    gpm2_init_tail_str26_generation(table, &rng);
+    /* MSVC seed-1 stream: entry 0 type 0 words 5/12, entry 1 type 4
+     * words 13/2, entry 3 type 3 words 9/6. */
+    CHECK(table[0] == 5 && table[1] == 0 && table[2] == 12 && table[3] == 0);
+    CHECK(table[6] == 0 && table[7] == 0);
+    CHECK(table[26 + 0] == 13 && table[26 + 2] == 2 && table[26 + 6] == 4);
+    CHECK(table[3 * 26 + 0] == 9 && table[3 * 26 + 2] == 6 && table[3 * 26 + 6] == 3);
+    /* Byte 4/5 of each entry stay untouched. */
+    CHECK(table[4] == 0xaa && table[5] == 0xaa);
+    /* Type distribution matches the quotas exactly: 6/5/4/5/6. */
+    {
+        int32_t counts[5] = {0, 0, 0, 0, 0};
+        int32_t i;
+        for (i = 0; i < 26; i++) {
+            counts[table[i * 26 + 6]]++;
+        }
+        CHECK(counts[0] == 6 && counts[1] == 5 && counts[2] == 4);
+        CHECK(counts[3] == 5 && counts[4] == 6);
+    }
+}
+
 static void test_tail_eligibility_chain(void) {
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
     uint8_t comp[13 * 432];
@@ -17136,6 +17162,7 @@ int main(void) {
     test_postloop_component_names();
     test_tail_driver_assignments();
     test_tail_eligibility_chain();
+    test_tail_str26_generation();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();
