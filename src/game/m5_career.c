@@ -1261,6 +1261,23 @@ static void gpm2_postloop_linking_one(uint8_t *rec, uint32_t stride, gpm2_rng_t 
     rec[0x01] = 0xd;
 }
 
+void gpm2_init_postloop_component_names(uint8_t *component_table,
+                                        const uint8_t *team_records,
+                                        const char *team_names) {
+    int32_t i;
+    int32_t k;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        const uint8_t *rec = team_records + i * GPM2_TEAM_RECORD_BYTES;
+        int32_t name_index = rec[0];
+        const char *name = team_names + name_index * 20;
+        for (k = 0; k < GPM2_COMPONENT_SLOTS; k++) {
+            uint8_t *comp = component_table + i * GPM2_COMPONENT_TEAM_STRIDE + k * GPM2_COMPONENT_SLOT_STRIDE;
+            int16_t word = (int16_t)(comp[0x7a] | (comp[0x7b] << 8));
+            sprintf((char *)comp + 0x6a, "%c%c%.2d", name[0], name[1], word + 1);
+        }
+    }
+}
+
 void gpm2_init_postloop_team_zero_words(uint8_t *team_records) {
     int32_t i;
     int32_t j;

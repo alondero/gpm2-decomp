@@ -92,6 +92,32 @@ static void test_postloop_component_words(void) {
     CHECK(comp[0x54] == 0xaa);
 }
 
+static void test_postloop_component_names(void) {
+    uint8_t comp[13 * 432];
+    uint8_t records[13 * 3704];
+    char names[14 * 20];
+    memset(comp, 0xaa, sizeof(comp));
+    memset(records, 0, sizeof(records));
+    memset(names, 0, sizeof(names));
+    memcpy(names, "Williams", 8);
+    memcpy(names + 20, "Benetton", 8);
+    /* Team one's byte 0 indexes the first name slot; word +0x7a = 2. */
+    records[0] = 0;
+    records[3704] = 1;
+    comp[0x7a] = 2;
+    comp[0x7b] = 0;
+    comp[432 + 144 + 0x7a] = 0;
+    comp[432 + 144 + 0x7b] = 0;
+    gpm2_init_postloop_component_names(comp, records, names);
+    /* "%c%c%.2d" of 'W','i',3 gives "Wi03"; the oracle's trailing %.3d
+     * reads an unmatched stack argument - controlled boundary. */
+    CHECK(memcmp(comp + 0x6a, "Wi03", 5) == 0);
+    /* Team two slot two uses the second name's initials, word 0 + 1. */
+    CHECK(memcmp(comp + 432 + 144 + 0x6a, "Be01", 5) == 0);
+    /* Bytes past the five written string bytes stay untouched. */
+    CHECK(comp[0x6f] == 0xaa);
+}
+
 static void test_component_baseline_init(void) {
     uint8_t comp[GPM2_TEAM_INIT_COUNT * GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
@@ -17036,6 +17062,7 @@ static void test_wave253_ui_misc_helpers(void) {
 int main(void) {
     test_rng();
     test_postloop_component_words();
+    test_postloop_component_names();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();

@@ -353,6 +353,15 @@ void gpm2_init_postloop_component_words(uint8_t *component_table);
 /* Post-loop team word array (0x430573-0x4305c2): per team, twenty-six
  * zero words at team-record +0x19c striding 2. */
 void gpm2_init_postloop_team_zero_words(uint8_t *team_records);
+/* Post-loop component naming (helpers 0x430b50/0x430bb0): per team and
+ * slot, sprintf into component +0x6a with format "%c%c%.2d%.3d" fed by
+ * the first two team-name bytes and the incremented word at +0x7a. The
+ * oracle passes only three varargs for four conversions - the trailing
+ * %.3d reads an unmatched stack argument, a documented oracle quirk
+ * reproduced here as a controlled boundary emitting no trailing digits. */
+void gpm2_init_postloop_component_names(uint8_t *component_table,
+                                        const uint8_t *team_records,
+                                        const char *team_names);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,

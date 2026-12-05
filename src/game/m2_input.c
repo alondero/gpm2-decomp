@@ -5790,6 +5790,9 @@ static void gpm2_boot_team_records_init(void) {
                                    &gpm2_input.personnel_records4[0][0], &rng);
         gpm2_init_postloop_component_words(&gpm2_input.component_table[0][0]);
         gpm2_init_postloop_team_zero_words(&gpm2_input.team_records[0][0]);
+        gpm2_init_postloop_component_names(&gpm2_input.component_table[0][0],
+                                           &gpm2_input.team_records[0][0],
+                                           (const char *)gpm2_input.career_names.team_names);
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {
