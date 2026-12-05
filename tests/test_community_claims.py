@@ -230,6 +230,27 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00539C36, bytes.fromhex("ff 25 e8 06 72 00"))
         self.assert_bytes_at_va(0x00539C0C, bytes.fromhex("ff 25 04 07 72 00"))
 
+        # The slider position dword 0x680f60 initialises in the population
+        # to 0x152 minus the component word at +0x72; cases 0x32/0x33
+        # decrement/increment it and the shared tail clamps [0xce, 0x152].
+        self.assert_bytes_at_va(0x0046AB16, bytes.fromhex("b8 52 01 00 00"))
+        self.assert_bytes_at_va(0x0046AB36, bytes.fromhex("0f bf 8c 11 f2 47 6b 00"))
+        self.assert_bytes_at_va(0x0046AB3E, bytes.fromhex("2b c1"))
+        self.assert_bytes_at_va(0x0046AB40, bytes.fromhex("a3 60 0f 68 00"))
+        self.assert_bytes_at_va(0x0046CD47, bytes.fromhex("ff 0d 60 0f 68 00"))
+        self.assert_bytes_at_va(0x0046CD5C, bytes.fromhex("ff 05 60 0f 68 00"))
+        self.assert_bytes_at_va(0x0046CD81, bytes.fromhex("3d 52 01 00 00"))
+        self.assert_bytes_at_va(0x0046CD91, bytes.fromhex("3d ce 00 00 00"))
+
+        # Case 0x34 is the vertical strip click: position set from
+        # mouse_y - 6, and the shared tail writes 0x152 minus the clamped
+        # position back into the component word at +0x72.
+        self.assert_bytes_at_va(0x0046CC95, bytes.fromhex("83 7d f4 34"))
+        self.assert_bytes_at_va(0x0046CD16, bytes.fromhex("83 e8 06"))
+        self.assert_bytes_at_va(0x0046CD19, bytes.fromhex("a3 60 0f 68 00"))
+        self.assert_bytes_at_va(0x0046CDAB, bytes.fromhex("2b 05 60 0f 68 00"))
+        self.assert_bytes_at_va(0x0046CDCC, bytes.fromhex("66 89 84 11 f2 47 6b 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

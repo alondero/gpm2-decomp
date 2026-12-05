@@ -2505,6 +2505,50 @@ def test_car_menu_row3_gauge_click_writes_angle(boottrace_process):
     )
 
 
+def test_car_menu_row3_slider_arrows_clamp_position(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    lines = wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+    assert_ordered(lines, ["car_menu_row3_sliderinit write680f60=-44 stat72=382"])
+
+    # Metadata 50 is the up slider arrow at (47,327): type-zero controls
+    # fire on mouse-up. The genuine init position is -44 (stat 382
+    # inverted), far below the clamp floor, so the decrement snaps the
+    # shared-tail clamp to the floor 0xce = 206.
+    post_mouse(hwnd, WM_MOUSEMOVE, 47, 330)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 47, 330)
+    post_mouse(hwnd, WM_LBUTTONUP, 47, 330)
+    lines = wait_for_trace(TRACE, "car_menu_row3_slider meta=50", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_slider meta=50 position=206 stat72=132",
+        ],
+    )
+
+    # Metadata 52 is the vertical strip at [6,180]-[26,344]: clicking at
+    # (15, 250) sets the position directly from mouse_y - 6 = 244, inside
+    # the clamp range, and the tail writes the inverse stat 338 - 244 = 94
+    # back into +0x72.
+    post_mouse(hwnd, WM_MOUSEMOVE, 15, 250)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 15, 250)
+    lines = wait_for_trace(TRACE, "car_menu_row3_strip meta=52 position", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_strip meta=52 position=244 stat72=94",
+        ],
+    )
+
+
 def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

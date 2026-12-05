@@ -187,6 +187,7 @@ typedef struct {
     uint32_t dword69c994;
     uint32_t dword69c998;
     int32_t dword69c99c;
+    int32_t dword680f60;
     int32_t dword6909e0;
     int32_t dword68040c_partdetail;
     uint32_t teamswitch_original68040c;
@@ -4419,7 +4420,78 @@ static void gpm2_boot_car_menu_row3_action(void) {
             else if (metadata == 0x16) { statoff = 0x18; direction = -1; bound = 0; cost = 1; }
             else if (metadata == 0x28) { statoff = 0x76; direction = 1; bound = 999; cost = 5; }
             else if (metadata == 0x29) { statoff = 0x76; direction = -1; bound = 0; cost = 5; }
-            if (metadata == 3) {
+            if (metadata == 0x34) {
+                /* Metadata 52 is the vertical strip click: input flag bit
+                 * one gates a cost-5 deduction through FUN_004c17b0, and
+                 * when the deduction succeeds - or the check-only zero-cost
+                 * gate passes - the position dword is set directly from
+                 * mouse_y - 6 before the shared tail. */
+                int32_t proceed = 0;
+                if ((gpm2_input.input_flags & 1) != 0) {
+                    uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                    int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                        ((uint32_t)teamrec[0x607] << 8) |
+                        ((uint32_t)teamrec[0x608] << 16) |
+                        ((uint32_t)teamrec[0x609] << 24));
+                    if (budget >= 5) {
+                        uint32_t remaining = (uint32_t)(budget - 5);
+                        teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                        teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                        teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                        teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                        proceed = 1;
+                        gpm2_input_tracef("car_menu_row3_strip meta=52 cost=5 budget=%d deduct=1", budget);
+                    }
+                }
+                if (!proceed) {
+                    proceed = 1;
+                }
+                if (proceed) {
+                    int32_t team2 = (int32_t)gpm2_input.dword69c994;
+                    int32_t car2 = (int32_t)gpm2_input.dword69c998;
+                    uint8_t *comp2 = &gpm2_input.component_table[team2][0] + car2 * 144;
+                    int32_t inverse;
+                    gpm2_input.dword680f60 = (gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0) - 6;
+                    if (gpm2_input.dword680f60 >= 0x152) {
+                        gpm2_input.dword680f60 = 0x152;
+                    }
+                    if (gpm2_input.dword680f60 <= 0xce) {
+                        gpm2_input.dword680f60 = 0xce;
+                    }
+                    inverse = 0x152 - gpm2_input.dword680f60;
+                    comp2[0x72] = (uint8_t)(inverse & 0xff);
+                    comp2[0x73] = (uint8_t)((inverse >> 8) & 0xff);
+                    gpm2_input_tracef("car_menu_row3_strip meta=52 position=%d stat72=%d",
+                                      gpm2_input.dword680f60, inverse);
+                }
+            } else if (metadata == 0x32 || metadata == 0x33) {
+                /* Metadata 50/51 are the vertical slider arrows: the oracle
+                 * decrements/increments the pixel-position dword 0x680f60
+                 * unconditionally, then clamps the shared tail into
+                 * [0xce, 0x152]. The strip conversion back into the +0x72
+                 * stat is case 0x34. */
+                if (metadata == 0x32) {
+                    gpm2_input.dword680f60--;
+                } else {
+                    gpm2_input.dword680f60++;
+                }
+                if (gpm2_input.dword680f60 >= 0x152) {
+                    gpm2_input.dword680f60 = 0x152;
+                }
+                if (gpm2_input.dword680f60 <= 0xce) {
+                    gpm2_input.dword680f60 = 0xce;
+                }
+                {
+                    int32_t team3 = (int32_t)gpm2_input.dword69c994;
+                    int32_t car3 = (int32_t)gpm2_input.dword69c998;
+                    uint8_t *comp3 = &gpm2_input.component_table[team3][0] + car3 * 144;
+                    int32_t inverse = 0x152 - gpm2_input.dword680f60;
+                    comp3[0x72] = (uint8_t)(inverse & 0xff);
+                    comp3[0x73] = (uint8_t)((inverse >> 8) & 0xff);
+                    gpm2_input_tracef("car_menu_row3_slider meta=%d position=%d stat72=%d",
+                                      metadata, gpm2_input.dword680f60, inverse);
+                }
+            } else if (metadata == 3) {
                 /* Metadata three is the column-one curve display click:
                  * double-gated on input flag bit one - set only during the
                  * type-nine mouse-down action bracket - the oracle verifies
@@ -4877,6 +4949,18 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_strip index=%d x=376 y=63 flags=32", index);
     index = gpm2_input_control_create_core(0x49, "", 376, 134, 1, 0, 0, 0, 0x20);
     gpm2_input_tracef("car_menu_row3_strip index=%d x=376 y=134 flags=32", index);
+    {
+        /* The slider position dword 0x680f60 initialises to 0x152 minus the
+         * component word at +0x72 - the inversion cases 0x32/0x33 clamp
+         * against before case 0x34 writes the inverse back. */
+        int32_t team = (int32_t)gpm2_input.dword69c994;
+        int32_t car = (int32_t)gpm2_input.dword69c998;
+        uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+        int16_t stat72 = (int16_t)(comp[0x72] | (comp[0x73] << 8));
+        gpm2_input.dword680f60 = 0x152 - stat72;
+        gpm2_input_tracef("car_menu_row3_sliderinit write680f60=%d stat72=%d",
+                          gpm2_input.dword680f60, stat72);
+    }
     gpm2_input_tracef("car_menu_row3_helper FUN_0046aad0 controlled=1");
     if (mode == 6) {
         /* Mode six scans controls from index five, hiding those whose oracle
