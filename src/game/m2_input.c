@@ -4690,7 +4690,11 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=19 top=140 right=53 bottom=160 text=%s", index, buf);
     gpm2_input.controls[gpm2_input.control_count - 1].id = 4;
     gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=4", gpm2_input.control_count - 1);
-    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=3 x=105 y=102 width=101 height=60 controlled=1");
+    index = gpm2_input_control_create_button(3, 105, 102, 101, 60, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=3 x=105 y=102 width=101 height=60 index=%d type=9", index);
     {
         int32_t stat16 = gpm2_boot_row3_stat(0x16);
         sprintf(buf, "%d", stat16);
@@ -4704,7 +4708,11 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=148 top=220 right=188 bottom=238 text=%s", index, buf);
     gpm2_input.controls[gpm2_input.control_count - 1].id = 13;
     gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=13", gpm2_input.control_count - 1);
-    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=14 x=197 y=185 width=65 height=65 controlled=1");
+    index = gpm2_input_control_create_button(14, 197, 185, 65, 65, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=14 x=197 y=185 width=65 height=65 index=%d type=9", index);
     {
         int32_t stat18 = gpm2_boot_row3_stat(0x18);
         sprintf(buf, "%d", stat18);
@@ -4718,18 +4726,34 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=327 top=220 right=365 bottom=238 text=%s", index, buf);
     gpm2_input.controls[gpm2_input.control_count - 1].id = 23;
     gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=23", gpm2_input.control_count - 1);
-    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=24 x=377 y=185 width=60 height=60 controlled=1");
-    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=32 x=449 y=262 width=90 height=90 controlled=1");
+    index = gpm2_input_control_create_button(24, 377, 185, 60, 60, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=24 x=377 y=185 width=60 height=60 index=%d type=9", index);
+    index = gpm2_input_control_create_button(32, 449, 262, 90, 90, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=32 x=449 y=262 width=90 height=90 index=%d type=9", index);
     index = gpm2_input_control_create_core(0x1e, "", 415, 327, 4, 0x4026, 0, 0, 8);
     gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=415 y=327 flags=8", index);
     index = gpm2_input_control_create_core(0x1f, "", 395, 327, 4, 0x4028, 0, 0, 0x10);
     gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=395 y=327 flags=16", index);
-    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=35 x=32 y=357 width=509 height=21 controlled=1");
+    index = gpm2_input_control_create_button(35, 32, 357, 509, 21, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=35 x=32 y=357 width=509 height=21 index=%d type=9", index);
     index = gpm2_input_control_create_core(0x24, "", 415, 378, 0, 0, 0, 0, 8);
     gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=415 y=378 flags=8", index);
     index = gpm2_input_control_create_core(0x25, "", 395, 378, 0, 0, 0, 0, 0x10);
     gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=395 y=378 flags=16", index);
-    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=52 x=6 y=180 width=20 height=164 controlled=1");
+    index = gpm2_input_control_create_button(52, 6, 180, 20, 164, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=52 x=6 y=180 width=20 height=164 index=%d type=9", index);
     index = gpm2_input_control_create_core(0x32, "", 47, 327, 0, 0, 0, 0, 8);
     gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=47 y=327 flags=8", index);
     index = gpm2_input_control_create_core(0x33, "", 27, 327, 0, 0, 0, 0, 0x10);

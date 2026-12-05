@@ -180,6 +180,19 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046CA05, bytes.fromhex("e8 a6 4d 05 00"))
         self.assert_bytes_at_va(0x0046CA3A, bytes.fromhex("66 89 84 11 f6 47 6b 00"))
 
+        # FUN_0044e980 is the type-nine rowhelper wrapper: it forwards all
+        # five arguments to the FUN_0044e800 rectangle creation, then writes
+        # type nine over the newest control record type field at 0x692f70.
+        self.assert_bytes_at_va(0x0044E99A, bytes.fromhex("e8 61 fe ff ff"))
+        self.assert_bytes_at_va(0x0044E99F, bytes.fromhex("83 c4 14"))
+        self.assert_bytes_at_va(0x0044E9AB, bytes.fromhex("c7 80 70 2f 69 00 09 00 00 00"))
+        # The population interleaving evidence: the metadata-four overwrite
+        # of the column-one stat row immediately precedes the rowhelper id-3
+        # creation arguments (id 3 pushed first, then x 105, y 102).
+        self.assert_bytes_at_va(0x0046A5A2, bytes.fromhex("c7 80 9c 2f 69 00 04 00 00 00"))
+        self.assert_bytes_at_va(0x0046A5B4, bytes.fromhex("6a 03"))
+        self.assert_bytes_at_va(0x0046A5B6, bytes.fromhex("e8 c5 43 fe ff"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
