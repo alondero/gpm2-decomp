@@ -5794,6 +5794,19 @@ static void gpm2_boot_team_records_init(void) {
                                            &gpm2_input.team_records[0][0],
                                            (const char *)gpm2_input.career_names.team_names);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
+        /* Tail per-team chain in oracle order: ledger mode-one zeroing,
+         * then the eligibility-driven word writes. The three 0x4d1c00
+         * nibble passes and the 0x459eb0 word generation that precede
+         * them in the oracle remain controlled boundaries. */
+        {
+            int32_t tail_team;
+            for (tail_team = 0; tail_team < GPM2_TEAM_INIT_COUNT; tail_team++) {
+                gpm2_team_ledger_update(&gpm2_input.team_records[0][0], tail_team, 1, 0);
+                gpm2_init_tail_team_words(&gpm2_input.team_records[0][0],
+                                          &gpm2_input.driver_records[0][0],
+                                          &gpm2_input.component_table[0][0], tail_team);
+            }
+        }
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {

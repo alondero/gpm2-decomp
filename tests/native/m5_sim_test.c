@@ -92,6 +92,55 @@ static void test_postloop_component_words(void) {
     CHECK(comp[0x54] == 0xaa);
 }
 
+static void test_tail_eligibility_chain(void) {
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    uint8_t comp[13 * 432];
+    uint8_t records[13 * 3704];
+    int32_t team;
+    memset(drivers, 0, sizeof(drivers));
+    memset(comp, 0, sizeof(comp));
+    memset(records, 0xaa, sizeof(records));
+    gpm2_init_tail_driver_assignments(drivers);
+    /* Pair scan: team zero seat two is driver five, one-based six. */
+    CHECK(gpm2_driver_pair_scan(drivers, 0, 2) == 6);
+    /* Team eight has no seat-two driver - vacant third seat. */
+    CHECK(gpm2_driver_pair_scan(drivers, 8, 2) == 0);
+    /* Team zero seat zero is driver twenty-two - first match wins. */
+    CHECK(gpm2_driver_pair_scan(drivers, 0, 0) == 23);
+    /* Eligibility: byte +0x1a8 set per baseline, word +0x19a zero. */
+    for (team = 0; team < 13; team++) {
+        comp[team * 432 + 0x1a8] = 1;
+    }
+    CHECK(gpm2_tail_team_eligible(drivers, comp, 0) == 1);
+    CHECK(gpm2_tail_team_eligible(drivers, comp, 8) == 0);
+    /* Negative word at +0x19a blocks eligibility. */
+    comp[0x19b] = 0xff;
+    CHECK(gpm2_tail_team_eligible(drivers, comp, 0) == 0);
+    comp[0x19b] = 0;
+    /* Missing byte +0x1a8 blocks eligibility. */
+    comp[0x1a8] = 0;
+    CHECK(gpm2_tail_team_eligible(drivers, comp, 0) == 0);
+    comp[0x1a8] = 1;
+    /* Word writes: eligible team zero receives 0x15e/0xc8. */
+    gpm2_init_tail_team_words(records, drivers, comp, 0);
+    CHECK(records[0xafa] == 0x5e && records[0xafb] == 1);
+    CHECK(records[0xafc] == 0xc8 && records[0xafd] == 0);
+    /* Ineligible team eight receives zeros. */
+    gpm2_init_tail_team_words(records, drivers, comp, 8);
+    CHECK(records[8 * 3704 + 0xafa] == 0 && records[8 * 3704 + 0xafc] == 0);
+    /* Ledger mode one zeroes both arrays. */
+    memset(records, 0xaa, sizeof(records));
+    gpm2_team_ledger_update(records, 0, 1, 0);
+    CHECK(records[0x9ea] == 0 && records[0x9ea + 0x7f] == 0);
+    CHECK(records[0xa6a] == 0 && records[0xa6a + 0x7f] == 0);
+    CHECK(records[0x9e9] == 0xaa && records[0xa6a + 0x80] == 0xaa);
+    /* Ledger mode three accumulates into both dword slots. */
+    memset(records, 0, sizeof(records));
+    gpm2_team_ledger_update(records, 0, 3, 700);
+    CHECK(records[0x9ea + 12] == 0xbc && records[0x9ea + 13] == 2);
+    CHECK(records[0xa6a + 12] == 0xbc && records[0xa6a + 13] == 2);
+}
+
 static void test_tail_driver_assignments(void) {
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
     memset(drivers, 0xaa, sizeof(drivers));
@@ -17086,6 +17135,7 @@ int main(void) {
     test_postloop_component_words();
     test_postloop_component_names();
     test_tail_driver_assignments();
+    test_tail_eligibility_chain();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();

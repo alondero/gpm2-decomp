@@ -370,6 +370,26 @@ void gpm2_init_postloop_component_names(uint8_t *component_table,
  * arrays are self-consistent: every team 0-12 holds exactly one driver
  * per seat 0/1/2 except teams 8/9/10, whose third seat is vacant. */
 void gpm2_init_tail_driver_assignments(uint8_t *driver_records);
+
+/* Tail scan helper 0x4417d0: scan the seventy-eight driver records for
+ * the first entry whose byte +0x01 equals team and byte +0x02 equals
+ * seat, returning the one-based index or zero when absent. */
+int32_t gpm2_driver_pair_scan(const uint8_t *driver_records, int32_t team, int32_t seat);
+
+/* Tail eligibility gate 0x4d14f0: one when a seat-two driver exists for
+ * the team, the sign-extended component-team word at +0x19a is
+ * non-negative and the component byte at +0x1a8 is nonzero. */
+int32_t gpm2_tail_team_eligible(const uint8_t *driver_records, const uint8_t *component_table, int32_t team);
+
+/* Tail word writes 0x4d15d0/0x4d1570: team record words +0xafa/+0xafc
+ * receive 0x15e/0xc8 when eligible, zero otherwise. */
+void gpm2_init_tail_team_words(uint8_t *team_records, const uint8_t *driver_records,
+                               const uint8_t *component_table, int32_t team);
+
+/* Ledger helper 0x4752c0: modes up to two zero the ledger arrays (mode
+ * one additionally zeroing the second array); higher modes accumulate
+ * amount into the dword ledger slots at +0x9ea/+0xa6a plus mode*4. */
+void gpm2_team_ledger_update(uint8_t *team_records, int32_t team, int32_t mode, int32_t amount);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,

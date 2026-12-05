@@ -1277,6 +1277,62 @@ static const uint8_t gpm2_driver_assign_b69[48] = {
     2, 19, 18, 4, 6, 9, 6, 4, 0, 6, 9, 9, 22, 6, 6, 9
 };
 
+int32_t gpm2_driver_pair_scan(const uint8_t *driver_records, int32_t team, int32_t seat) {
+    int32_t i;
+    for (i = 0; i < GPM2_DRIVER_RECORD_COUNT; i++) {
+        const uint8_t *rec = driver_records + i * GPM2_DRIVER_RECORD_BYTES;
+        if (rec[0x01] == (uint8_t)team && rec[0x02] == (uint8_t)seat) {
+            return i + 1;
+        }
+    }
+    return 0;
+}
+
+int32_t gpm2_tail_team_eligible(const uint8_t *driver_records, const uint8_t *component_table, int32_t team) {
+    const uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE;
+    int16_t word;
+    if (gpm2_driver_pair_scan(driver_records, team, 2) == 0) {
+        return 0;
+    }
+    word = (int16_t)(comp[0x19a] | (comp[0x19b] << 8));
+    if (word < 0) {
+        return 0;
+    }
+    if (comp[0x1a8] == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+void gpm2_init_tail_team_words(uint8_t *team_records, const uint8_t *driver_records,
+                               const uint8_t *component_table, int32_t team) {
+    uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    int32_t eligible = gpm2_tail_team_eligible(driver_records, component_table, team);
+    uint16_t first = eligible ? 0x15e : 0;
+    uint16_t second = eligible ? 0xc8 : 0;
+    rec[0xafa] = (uint8_t)first;
+    rec[0xafb] = (uint8_t)(first >> 8);
+    rec[0xafc] = (uint8_t)second;
+    rec[0xafd] = (uint8_t)(second >> 8);
+}
+
+void gpm2_team_ledger_update(uint8_t *team_records, int32_t team, int32_t mode, int32_t amount) {
+    uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    if (mode <= 2) {
+        if (mode == 1) {
+            memset(rec + 0xa6a, 0, 0x80);
+        }
+        memset(rec + 0x9ea, 0, 0x80);
+        return;
+    }
+    {
+        int32_t *slot1 = (int32_t *)(void *)(rec + 0x9ea + mode * 4);
+        int32_t *slot2 = (int32_t *)(void *)(rec + 0xa6a + mode * 4);
+        *slot1 += amount;
+        *slot2 += amount;
+    }
+}
+
 void gpm2_init_tail_driver_assignments(uint8_t *driver_records) {
     int32_t i;
     for (i = 0; i < 48; i++) {
