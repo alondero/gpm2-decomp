@@ -144,8 +144,16 @@ int32_t gpm2_platform_create(gpm2_platform_t **out_platform) {
 
     SetWindowLongPtrA(platform->window, GWLP_USERDATA, (LONG_PTR)platform);
 
-    ShowWindow(platform->window, SW_SHOW);
-    UpdateWindow(platform->window);
+    /* GPM2_HEADLESS keeps the window hidden so batch test runs never
+     * activate it or steal focus; posted messages reach hidden windows
+     * identically, so the boot integration tests are unaffected. */
+    {
+        char headless[8];
+        if (GetEnvironmentVariableA("GPM2_HEADLESS", headless, sizeof(headless)) == 0) {
+            ShowWindow(platform->window, SW_SHOW);
+            UpdateWindow(platform->window);
+        }
+    }
 
     *out_platform = platform;
     return 1;

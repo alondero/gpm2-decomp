@@ -1,6 +1,7 @@
 """Boot smoke test: the reconstructed shell must create its window, run the
 non-blocking message loop, and exit through the WM_CLOSE path."""
 import ctypes
+import os
 from ctypes import wintypes
 import subprocess
 import time
@@ -29,7 +30,11 @@ def find_window_by_pid(pid):
     def callback(hwnd, lparam):
         window_pid = wintypes.DWORD()
         user32.GetWindowThreadProcessId(hwnd, ctypes.byref(window_pid))
-        if window_pid.value == pid and user32.IsWindowVisible(hwnd):
+        if window_pid.value != pid:
+            return True
+        class_bytes = ctypes.create_string_buffer(64)
+        user32.GetClassNameA(hwnd, class_bytes, 64)
+        if class_bytes.value == b"Grand Prix Manager 2":
             found.append(hwnd)
         return True
 

@@ -4245,6 +4245,190 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row2_ready mode=11");
 }
 
+/* FUN_0046b130 car-menu row-3 action dispatch. The oracle reads the active
+ * control from dword 0x717610, increments it and jumps through the ten-entry
+ * table at 0x46b436, so control zero maps to table entry one and control one
+ * to entry two. Entry two is the exit case: mode zero re-enters the main
+ * interface through FUN_0040b0a0 directly with no mode-word write and no
+ * teardown copy; mode five runs FUN_005135d0, mode seven branches between
+ * FUN_004f9f00 and FUN_00467da0 on dword 0x589fdc and mode six invokes
+ * FUN_00477b50. Entry one delegates to FUN_00409dc0(0) in modes other than
+ * five and seven. The remaining entries are the stat-column spinner and row
+ * interactions; they stay controlled. Only the mode-zero exit path is
+ * reconstructed. */
+static void gpm2_boot_car_menu_row3_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_menu_row3_action FUN_0046b130 active=%d", control);
+    if (control == 1) {
+        if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("car_menu_row3_back target=FUN_0040b0a0");
+            gpm2_boot_main_interface_entry();
+        } else if (gpm2_input.word645d02 == 5) {
+            gpm2_input_tracef("car_menu_row3_back_mode5 target=FUN_005135d0 controlled=1");
+        } else if (gpm2_input.word645d02 == 7) {
+            gpm2_input_tracef("car_menu_row3_back_mode7 controlled=1");
+        } else if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_menu_row3_back_mode6 target=FUN_00477b50 controlled=1");
+        }
+    } else if (control == 0) {
+        gpm2_input_tracef("car_menu_row3_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else {
+        gpm2_input_tracef("car_menu_row3_action_case case=%d controlled=1", control);
+    }
+}
+
+/* FUN_0046a260 car-menu row-3 population. The largest car-menu population:
+ * the career pointer write into dword 0x6dc704, registration with draw
+ * FUN_0046ac90 and action FUN_0046b130 (fallback FUN_00407550 in modes 5/7,
+ * FUN_0040bd00 otherwise), eight keyed controls, four sprintf-formatted
+ * career-stat columns each pairing two arrow controls with a type-3 stat
+ * row, then the image control and four flags-0x20 strip controls, the
+ * FUN_0046aad0 helper and the finish chain. The stat sprintf reads a
+ * team-strided signed word from the career table at 0x6b47xx through the
+ * format string "%d"; flat boot state reads zero. The dword write into
+ * the control record at offset 0x2c after each stat row uses the oracle
+ * constants 4, 13, 23 and 42; the field's meaning is not yet decoded, so
+ * the writes are traced as controlled mutations. Mode-conditional hides:
+ * mode 6 replaces the key-0x6c control with a key-0x61 variant and hides
+ * three trailing controls plus running a type-filtering scan; modes 5/7
+ * hide the two key-0x74 controls; modes 7/0 hide the key-0x61 control at
+ * (500,409); mode 5 hides the flags-2 space control; modes 5/6/7 hide the
+ * image control. Unlike the sibling screens there is no FUN_004e06a0
+ * finalize call. */
+static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
+    char buf[200];
+    int32_t index;
+    gpm2_input_tracef("car_menu_row3_populate_entry FUN_0046a260");
+    gpm2_input_tracef("car_menu_row3_state copy6dc704=%u", gpm2_input.dword6e8ed0);
+    if (mode == 5 || mode == 7) {
+        gpm2_input_tracef("car_menu_row3_init FUN_0044e0e0 draw=FUN_0046ac90 action=FUN_0046b130 fallback=FUN_00407550");
+    } else {
+        gpm2_input_tracef("car_menu_row3_init FUN_0044e0e0 draw=FUN_0046ac90 action=FUN_0046b130 fallback=FUN_0040bd00");
+    }
+    gpm2_input_control_init(gpm2_input_noop, "FUN_0046ac90",
+                            gpm2_boot_car_menu_row3_action, "FUN_0046b130",
+                            gpm2_input_noop, "FUN_0040bd00", 0);
+    index = gpm2_input_control_create_core(2, "", 570, 409, 2, 0x400d, 1, 1, 0);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16397 x=570 y=409 image=1", index);
+    index = gpm2_input_control_create_core(2, "", 570, 359, 2, 0x73, 1, 5, 0);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=115 x=570 y=359 image=5", index);
+    if (mode == 6) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row3_control_flag");
+        index = gpm2_input_control_create_core(2, "", 570, 359, 2, 0x61, 1, 7, 0);
+        gpm2_input_tracef("car_menu_row3_create index=%d key=97 x=570 y=359 image=7", index);
+    } else {
+        index = gpm2_input_control_create_core(2, "", 570, 309, 2, 0x6c, 1, 3, 0);
+        gpm2_input_tracef("car_menu_row3_create index=%d key=108 x=570 y=309 image=3", index);
+    }
+    index = gpm2_input_control_create_core(0, "", 146, 425, 0, 0x20, 0, 0, 2);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=32 x=146 y=425 flags=2", index);
+    if (mode == 5) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row3_control_flag");
+    }
+    index = gpm2_input_control_create_core(2, "", 570, 259, 2, 0x63, 1, 7, 0);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=99 x=570 y=259 image=7", index);
+    index = gpm2_input_control_create_core(2, "", 570, 159, 2, 0x74, 1, 9, 0);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=116 x=570 y=159 image=9", index);
+    index = gpm2_input_control_create_core(2, "", 570, 209, 2, 0x74, 1, 13, 0);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=116 x=570 y=209 image=13", index);
+    if (mode == 5 || mode == 7) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row3_control_flag");
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 2, "car_menu_row3_control_flag");
+    }
+    index = gpm2_input_control_create_core(2, "", 500, 409, 2, 0x61, 0, 11, 0);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=97 x=500 y=409 image=11", index);
+    if (mode == 7 || mode == 0) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row3_control_flag");
+    }
+    if (mode == 6) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 3, "car_menu_row3_control_flag");
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 2, "car_menu_row3_control_flag");
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row3_control_flag");
+    }
+    /* First stat column: the oracle reads the signed word at 0x6b47aa
+     * strided by dword 0x69c994 * 432 + dword 0x69c998 * 144 and formats it
+     * through "%d". Flat boot state reads zero. */
+    sprintf(buf, "%d", 0);
+    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b47aa value=0 controlled=1");
+    index = gpm2_input_control_create_core(1, "", 74, 140, 4, 0x4026, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=74 y=140 flags=8", index);
+    index = gpm2_input_control_create_core(2, "", 54, 140, 4, 0x4028, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=54 y=140 flags=16", index);
+    index = gpm2_input_control_create_type3_row(19, 140, 53, 160, 0, 3, buf, 0);
+    gpm2_input_tracef("car_menu_row3_statrow index=%d left=19 top=140 right=53 bottom=160 text=%s", index, buf);
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=4 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=3 x=105 y=102 width=101 height=60 controlled=1");
+    sprintf(buf, "%d", 0);
+    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b4796 value=0 controlled=1");
+    index = gpm2_input_control_create_core(0xb, "", 168, 199, 4, 0x4026, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=168 y=199 flags=8", index);
+    index = gpm2_input_control_create_core(0xc, "", 148, 199, 4, 0x4028, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=148 y=199 flags=16", index);
+    index = gpm2_input_control_create_type3_row(148, 220, 188, 238, 0, 3, buf, 0);
+    gpm2_input_tracef("car_menu_row3_statrow index=%d left=148 top=220 right=188 bottom=238 text=%s", index, buf);
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=13 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=14 x=197 y=185 width=65 height=65 controlled=1");
+    sprintf(buf, "%d", 0);
+    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b4798 value=0 controlled=1");
+    index = gpm2_input_control_create_core(0x15, "", 347, 199, 4, 0x4026, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=347 y=199 flags=8", index);
+    index = gpm2_input_control_create_core(0x16, "", 327, 199, 4, 0x4028, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=327 y=199 flags=16", index);
+    index = gpm2_input_control_create_type3_row(327, 220, 365, 238, 0, 3, buf, 0);
+    gpm2_input_tracef("car_menu_row3_statrow index=%d left=327 top=220 right=365 bottom=238 text=%s", index, buf);
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=23 controlled=1", gpm2_input.control_count - 1);
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=24 x=377 y=185 width=60 height=60 controlled=1");
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=32 x=449 y=262 width=90 height=90 controlled=1");
+    index = gpm2_input_control_create_core(0x1e, "", 415, 327, 4, 0x4026, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=415 y=327 flags=8", index);
+    index = gpm2_input_control_create_core(0x1f, "", 395, 327, 4, 0x4028, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=16424 x=395 y=327 flags=16", index);
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=35 x=32 y=357 width=509 height=21 controlled=1");
+    index = gpm2_input_control_create_core(0x24, "", 415, 378, 0, 0, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=415 y=378 flags=8", index);
+    index = gpm2_input_control_create_core(0x25, "", 395, 378, 0, 0, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=395 y=378 flags=16", index);
+    gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=52 x=6 y=180 width=20 height=164 controlled=1");
+    index = gpm2_input_control_create_core(0x32, "", 47, 327, 0, 0, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=47 y=327 flags=8", index);
+    index = gpm2_input_control_create_core(0x33, "", 27, 327, 0, 0, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=27 y=327 flags=16", index);
+    index = gpm2_input_control_create_core(0x28, "", 252, 327, 0, 0, 0, 0, 8);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=252 y=327 flags=8", index);
+    index = gpm2_input_control_create_core(0x29, "", 232, 327, 0, 0, 0, 0, 0x10);
+    gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=232 y=327 flags=16", index);
+    sprintf(buf, "%d", 0);
+    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b47f6 value=0 controlled=1");
+    index = gpm2_input_control_create_type3_row(184, 327, 231, 347, 0, 3, buf, 0);
+    gpm2_input_tracef("car_menu_row3_statrow index=%d left=184 top=327 right=231 bottom=347 text=%s", index, buf);
+    gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=42 controlled=1", gpm2_input.control_count - 1);
+    index = gpm2_input_control_create_core(0x3c, "", 67, 57, 1, 0, 0, 87, 0x8000);
+    gpm2_input_tracef("car_menu_row3_image index=%d x=67 y=57 image=87 flags=32768", index);
+    if (mode == 5 || mode == 6 || mode == 7) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row3_control_flag");
+    }
+    index = gpm2_input_control_create_core(0x46, "", 505, 63, 1, 0, 0, 0, 0x20);
+    gpm2_input_tracef("car_menu_row3_strip index=%d x=505 y=63 flags=32", index);
+    index = gpm2_input_control_create_core(0x47, "", 505, 134, 1, 0, 0, 0, 0x20);
+    gpm2_input_tracef("car_menu_row3_strip index=%d x=505 y=134 flags=32", index);
+    index = gpm2_input_control_create_core(0x48, "", 376, 63, 1, 0, 0, 0, 0x20);
+    gpm2_input_tracef("car_menu_row3_strip index=%d x=376 y=63 flags=32", index);
+    index = gpm2_input_control_create_core(0x49, "", 376, 134, 1, 0, 0, 0, 0x20);
+    gpm2_input_tracef("car_menu_row3_strip index=%d x=376 y=134 flags=32", index);
+    gpm2_input_tracef("car_menu_row3_helper FUN_0046aad0 controlled=1");
+    if (mode == 6) {
+        /* Mode six scans controls from index five, hiding those whose oracle
+         * type field is 9 or 3, then hides index five. */
+        gpm2_input_tracef("car_menu_row3_mode6scan controlled=1");
+        gpm2_input_control_flag_or1(5, "car_menu_row3_control_flag");
+    }
+    if (mode == 0) {
+        gpm2_input_tracef("car_menu_row3_finish FUN_004508b0 controlled=1");
+    }
+    gpm2_input_tracef("car_menu_row3_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row3_ready mode=11");
+}
+
 /* FUN_0046a170 car-menu row-3 entry prelude. The oracle resolves dword
  * 0x69c998 from the mode word first (mode 5 recomputes through
  * FUN_0050bbd0, mode 7 preserves, other modes zero), then copies five data
@@ -4264,7 +4448,7 @@ static void gpm2_boot_car_menu_row3_entry(void) {
     gpm2_input_tracef("car_menu_row3_copy index=2 size=300 source_base=6f7378 source_offset=31680 controlled=1");
     gpm2_input_tracef("car_menu_row3_copy index=3 size=768 source_base=6f7378 source_offset=36960 controlled=1");
     gpm2_input_tracef("car_menu_row3_copy index=4 size=1440 source_base=6e8ed0 source_offset=36960 controlled=1");
-    gpm2_input_tracef("car_menu_row3_populate FUN_0046a260 controlled=1");
+    gpm2_boot_car_menu_row3_populate(mode);
 }
 
 /* FUN_004601a0 car-menu row-5 entry. Unlike the sibling entries this is a
