@@ -113,6 +113,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004158D2, bytes.fromhex("68 20 5b 41 00"))
         self.assert_bytes_at_va(0x004158D7, bytes.fromhex("68 b0 59 41 00"))
 
+    def test_row3_stat_read_addressing(self):
+        # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
+        # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
+        # word read against the component-table base at each column offset.
+        self.assert_bytes_at_va(0x0046A4F9, bytes.fromhex("a1 94 c9 69 00"))
+        self.assert_bytes_at_va(0x0046A4FE, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x0046A501, bytes.fromhex("8d 04 c0"))
+        self.assert_bytes_at_va(0x0046A504, bytes.fromhex("c1 e0 04"))
+        self.assert_bytes_at_va(0x0046A50D, bytes.fromhex("8d 0c c9"))
+        self.assert_bytes_at_va(0x0046A510, bytes.fromhex("c1 e1 04"))
+        self.assert_bytes_at_va(0x0046A513, bytes.fromhex("0f bf 84 08 aa 47 6b 00"))
+
     def test_mbex_teardown_file_read_evidence(self):
         # FUN_0042cbf0 pushes the 15,840 read size, the buffer pointer at
         # dword 0x6f7378 and the "mbex.edy" name string at 0x716328 into the

@@ -4403,6 +4403,16 @@ static void gpm2_boot_car_menu_row3_action(void) {
  * (500,409); mode 5 hides the flags-2 space control; modes 5/6/7 hide the
  * image control. Unlike the sibling screens there is no FUN_004e06a0
  * finalize call. */
+/* Row-3 stat read: the oracle reads the signed word at 0x6b4780 + offset
+ * strided by dword 0x69c994 (viewed team) times 432 plus dword 0x69c998
+ * (car index) times 144 - the genuine initialized component table. */
+static int32_t gpm2_boot_row3_stat(uint32_t offset) {
+    int32_t team = (int32_t)gpm2_input.dword69c994;
+    int32_t car = (int32_t)gpm2_input.dword69c998;
+    const uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144 + offset;
+    return (int32_t)(int16_t)(comp[0] | (comp[1] << 8));
+}
+
 static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     char buf[200];
     int32_t index;
@@ -4456,8 +4466,11 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     /* First stat column: the oracle reads the signed word at 0x6b47aa
      * strided by dword 0x69c994 * 432 + dword 0x69c998 * 144 and formats it
      * through "%d". Flat boot state reads zero. */
-    sprintf(buf, "%d", 0);
-    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b47aa value=0 controlled=1");
+    {
+        int32_t stat2a = gpm2_boot_row3_stat(0x2a);
+        sprintf(buf, "%d", stat2a);
+        gpm2_input_tracef("car_menu_row3_stat sprintf table=6b47aa value=%d", stat2a);
+    }
     index = gpm2_input_control_create_core(1, "", 74, 140, 4, 0x4026, 0, 0, 8);
     gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=74 y=140 flags=8", index);
     index = gpm2_input_control_create_core(2, "", 54, 140, 4, 0x4028, 0, 0, 0x10);
@@ -4466,8 +4479,11 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=19 top=140 right=53 bottom=160 text=%s", index, buf);
     gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=4 controlled=1", gpm2_input.control_count - 1);
     gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=3 x=105 y=102 width=101 height=60 controlled=1");
-    sprintf(buf, "%d", 0);
-    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b4796 value=0 controlled=1");
+    {
+        int32_t stat16 = gpm2_boot_row3_stat(0x16);
+        sprintf(buf, "%d", stat16);
+        gpm2_input_tracef("car_menu_row3_stat sprintf table=6b4796 value=%d", stat16);
+    }
     index = gpm2_input_control_create_core(0xb, "", 168, 199, 4, 0x4026, 0, 0, 8);
     gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=168 y=199 flags=8", index);
     index = gpm2_input_control_create_core(0xc, "", 148, 199, 4, 0x4028, 0, 0, 0x10);
@@ -4476,8 +4492,11 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=148 top=220 right=188 bottom=238 text=%s", index, buf);
     gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=13 controlled=1", gpm2_input.control_count - 1);
     gpm2_input_tracef("car_menu_row3_rowhelper FUN_0044e980 id=14 x=197 y=185 width=65 height=65 controlled=1");
-    sprintf(buf, "%d", 0);
-    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b4798 value=0 controlled=1");
+    {
+        int32_t stat18 = gpm2_boot_row3_stat(0x18);
+        sprintf(buf, "%d", stat18);
+        gpm2_input_tracef("car_menu_row3_stat sprintf table=6b4798 value=%d", stat18);
+    }
     index = gpm2_input_control_create_core(0x15, "", 347, 199, 4, 0x4026, 0, 0, 8);
     gpm2_input_tracef("car_menu_row3_create index=%d key=16422 x=347 y=199 flags=8", index);
     index = gpm2_input_control_create_core(0x16, "", 327, 199, 4, 0x4028, 0, 0, 0x10);
@@ -4505,8 +4524,11 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=252 y=327 flags=8", index);
     index = gpm2_input_control_create_core(0x29, "", 232, 327, 0, 0, 0, 0, 0x10);
     gpm2_input_tracef("car_menu_row3_create index=%d key=0 x=232 y=327 flags=16", index);
-    sprintf(buf, "%d", 0);
-    gpm2_input_tracef("car_menu_row3_stat sprintf table=6b47f6 value=0 controlled=1");
+    {
+        int32_t stat76 = gpm2_boot_row3_stat(0x76);
+        sprintf(buf, "%d", stat76);
+        gpm2_input_tracef("car_menu_row3_stat sprintf table=6b47f6 value=%d", stat76);
+    }
     index = gpm2_input_control_create_type3_row(184, 327, 231, 347, 0, 3, buf, 0);
     gpm2_input_tracef("car_menu_row3_statrow index=%d left=184 top=327 right=231 bottom=347 text=%s", index, buf);
     gpm2_input_tracef("car_menu_row3_controlmeta index=%d value=42 controlled=1", gpm2_input.control_count - 1);
