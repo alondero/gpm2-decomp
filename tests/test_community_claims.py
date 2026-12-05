@@ -56,6 +56,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004BE5F6, bytes.fromhex("c6 80 21 db 6a 00 0e"))
         self.assert_bytes_at_va(0x004BE714, bytes.fromhex("c6 80 8e db 6a 00 01"))
 
+    def test_staff_seed_write_stride6_indexing(self):
+        # mov %ax, 0x6b2254(,%ecx,2) with ecx = (bucket*16+row)*3 - seed words
+        # land at byte offset entry*6+4, so entries stride six bytes.
+        self.assert_bytes_at_va(0x0043AE3D, bytes.fromhex("66 89 04 4d 54 22 6b 00"))
+
+    def test_part_detail_gate_scan_stride6_indexing(self):
+        # lea (%eax,%eax,2) triples the entry index, then
+        # cmpl $0x0, 0x6b2250(,%eax,2) reads a signed dword at byte offset
+        # entry*6 - the availability gate, negative for sentinel entries.
+        self.assert_bytes_at_va(0x0045A575, bytes.fromhex("8d 04 40"))
+        self.assert_bytes_at_va(0x0045A578, bytes.fromhex("83 3c 45 50 22 6b 00 00"))
+
     def test_season_end_points_and_race_count_evidence(self):
         self.assert_bytes_at_va(0x004BE3FE, bytes.fromhex("83 f8 0d"))
         self.assert_bytes_at_va(0x004C5ECD, bytes.fromhex("fe 80 52 db 6a 00"))

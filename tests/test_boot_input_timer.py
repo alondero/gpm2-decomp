@@ -2059,6 +2059,37 @@ def test_car_externals_rowclick_enters_part_detail(boottrace_process):
     )
 
 
+def test_car_externals_part_detail_stat11_sentinel_gate(boottrace_process):
+    """Stat-11 scan skips rows six through fifteen: the oracle sentinel pass
+    writes 0xffffffff over the gate dwords of bucket-eleven entries whose
+    staff names are dash placeholders, and the stride-6-byte gate scan
+    (pinned in test_part_detail_gate_scan_stride6_indexing) skips them."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 220)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=1 highlight=1", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 220)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 220)
+    wait_for_trace(TRACE, "car_externals_ready mode=11", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord("3"))
+    post_key(hwnd, WM_KEYUP, ord("3"))
+    lines = wait_for_trace(TRACE, "car_internals_part_detail_rows_complete", process)
+    assert_ordered(
+        lines,
+        [
+            "car_internals_part_detail FUN_0045a3c0 stat=11",
+            "car_internals_part_detail_option_row option=0 index=3 value=0 type=10 left=182 top=88 right=248 bottom=156",
+            "car_internals_part_detail_option_row option=1 index=4 value=1 type=10 left=251 top=88 right=317 bottom=156",
+            "car_internals_part_detail_rows_complete count=2",
+        ],
+    )
+
+
 def test_car_externals_navigation_cycles_part_index(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

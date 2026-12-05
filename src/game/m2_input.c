@@ -3581,8 +3581,8 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
  * initialized team records: oracle 0x69f16c is team record +0x63c (the
  * skill-matrix rows) and 0x69eb30 is the record base, both inside the
  * 3704-byte stride populated by the career initializer chain. The dword
- * table at 0x6b2250 still gates option availability signed-nonnegative
- * against flat state. */
+ * table at 0x6b2250 gates option availability signed-nonnegative through
+ * gpm2_boot_staff_seed_gate on the genuine initialized staff-seed table. */
 /* Oracle static per-slot label bytes at 0x715f80, extracted from the
  * pinned executable data section. */
 
@@ -3594,7 +3594,17 @@ static const uint8_t gpm2_oracle_bytes715f80[64] = {
     0x78,0x00,0x00,0x00,0x78,0x78,0x78,0x78,0x78,0x00,0x00,0x00,
     0x00,0x00,0x00,0x00,
 };
-static int32_t gpm2_career_dwords6b2250[1056];
+
+/* Staff-seed gate accessor: the oracle reads a signed dword at byte offset
+ * (index * 6) from the table base 0x6b2250 - entries are six bytes, the seed
+ * word living at bytes 4-5. Sentinel passes write 0xffffffff over bytes 0-3
+ * of unavailable entries, which is what the signed-nonnegative gate tests. */
+static int32_t gpm2_boot_staff_seed_gate(int32_t index) {
+    int32_t off = index * 6;
+    const uint8_t *t = gpm2_input.staff_seed_table;
+    return (int32_t)((uint32_t)t[off] | ((uint32_t)t[off + 1] << 8) |
+                     ((uint32_t)t[off + 2] << 16) | ((uint32_t)t[off + 3] << 24));
+}
 
 /* FUN_0045ad50 part-detail action. The oracle switches on the selector
  * control index: 0 is the accept button (closes then validates and fits
@@ -3628,7 +3638,7 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
             byte = gpm2_input.team_records[(int32_t)gpm2_input.dword69c994][0x63c + stat * 16 + highlight];
         }
         gpm2_input_tracef("car_internals_part_detail_accept_value highlight=%d byte=%d", highlight, byte);
-        if (byte != 0x10 && gpm2_career_dwords6b2250[(stat * 16 + byte) * 6] >= 0) {
+        if (byte != 0x10 && gpm2_boot_staff_seed_gate(stat * 16 + byte) >= 0) {
             gpm2_input_tracef("car_internals_part_detail_fit FUN_0045bae0 team=%d car=0 stat=%d value=%d controlled=1 result=0",
                               (int32_t)gpm2_input.dword69c994, stat, byte);
         }
@@ -3672,7 +3682,7 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
         int32_t stat = gpm2_input.dword69c99c;
         int32_t state = gpm2_input.panel_input_state;
         gpm2_input_tracef("car_internals_part_detail_row_input selector=%d state=%d", selector, state);
-        if (gpm2_career_dwords6b2250[(stat * 16 + value) * 6] < 0) {
+        if (gpm2_boot_staff_seed_gate(stat * 16 + value) < 0) {
             gpm2_input_tracef("car_internals_part_detail_row_gated value=%d", value);
             return;
         }
@@ -3802,7 +3812,7 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
         int32_t option;
         int32_t created = 0;
         for (option = 0; option < 0x10; ++option) {
-            int32_t gate = gpm2_career_dwords6b2250[(stat * 16 + option) * 6];
+            int32_t gate = gpm2_boot_staff_seed_gate(stat * 16 + option);
             uint8_t byte;
             int32_t row_index;
             int32_t col;
@@ -4697,7 +4707,7 @@ static void gpm2_boot_car_menu_row6_action(void) {
              * dialog type four. Formatting and dialog stay controlled
              * boundaries; the cost arithmetic and deselect write are
              * genuine. */
-            int32_t cost = gpm2_career_dwords6b2250[(controlslot * 16 + labelbyte - 1) * 6] * 2;
+            int32_t cost = gpm2_boot_staff_seed_gate(controlslot * 16 + labelbyte - 1) * 2;
             if (cost < 1000) {
                 cost = 1000;
             }
