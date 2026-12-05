@@ -3568,6 +3568,16 @@ static uint8_t gpm2_career_bytes69f16c[3704 * 14];
 /* Flat model of the team-strided career stat table at oracle 0x69eb30:
  * stride 3704 per team, matching the byte-table precedent. */
 static uint8_t gpm2_career_bytes69eb30[3704 * 14];
+/* Oracle static per-slot label bytes at 0x715f80, extracted from the
+ * pinned executable data section. */
+static const uint8_t gpm2_oracle_bytes715f80[64] = {
+    0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x07,0x06,
+    0x10,0x07,0x07,0x06,0x02,0x06,0x02,0x00,0x78,0x78,0x78,0x78,
+    0x78,0x00,0x00,0x00,0x78,0x78,0x78,0x78,0x78,0x00,0x00,0x00,
+    0x78,0x78,0x78,0x78,0x78,0x00,0x00,0x00,0x78,0x78,0x78,0x78,
+    0x78,0x00,0x00,0x00,0x78,0x78,0x78,0x78,0x78,0x00,0x00,0x00,
+    0x00,0x00,0x00,0x00,
+};
 static int32_t gpm2_career_dwords6b2250[1056];
 
 /* FUN_0045ad50 part-detail action. The oracle switches on the selector
@@ -4613,6 +4623,62 @@ static void gpm2_boot_car_menu_row6_action(void) {
         }
         gpm2_input_tracef("car_menu_row6_spinner case=%d stat=%d redraw=FUN_00461de0 arg=1 controlled=1",
                           control, value);
+    } else if (control >= 5) {
+        /* Oracle row-click path (controls five and up), byte-pinned at
+         * 0x4623c5-0x462972. The creation id stands in for the control
+         * metadata dword (decode hypothesis: the row population passes
+         * the row index as id and never writes metadata explicitly). */
+        int32_t metadata = gpm2_input.controls[control].id;
+        int32_t controlslot = metadata + gpm2_input.dword69c994;
+        int32_t teamoff = (int32_t)gpm2_input.word6dc7e0 * 3704;
+        int32_t labelbyte;
+        int32_t entry;
+        int32_t countbyte;
+        int32_t flag;
+        gpm2_input_tracef("car_menu_row6_rowclick control=%d controlslot=%d", control, controlslot);
+        if (metadata >= 100) {
+            gpm2_input_tracef("car_menu_row6_rowclick_metadata100 target=FUN_00450ad0 controlled=1");
+            return;
+        }
+        labelbyte = gpm2_oracle_bytes715f80[controlslot & 0x3f];
+        entry = gpm2_career_bytes69f16c[teamoff + controlslot * 16 + labelbyte - 1];
+        if (entry == labelbyte - 1) {
+            gpm2_input_tracef("car_menu_row6_rowclick_tablebyte labelbyte=%d entry=%d dialog=0x1f2c controlled=1",
+                              labelbyte, entry);
+            return;
+        }
+        gpm2_input_tracef("car_menu_row6_rowclick_tablebyte labelbyte=%d entry=%d pass=1", labelbyte, entry);
+        countbyte = gpm2_career_bytes69eb30[teamoff + 0x3d + controlslot];
+        if (countbyte >= 10) {
+            gpm2_input_tracef("car_menu_row6_rowclick_countbyte value=%d dialog=0x23a6 controlled=1", countbyte);
+            return;
+        }
+        gpm2_input_tracef("car_menu_row6_rowclick_countbyte value=%d pass=1", countbyte);
+        if (gpm2_career_bytes69eb30[teamoff + 0xc2 + controlslot] == 1) {
+            flag = 1;
+        } else if (controlslot <= 7) {
+            flag = gpm2_career_bytes69eb30[teamoff + 0x2e] == 2 ? 1 : 2;
+        } else {
+            flag = gpm2_career_bytes69eb30[teamoff + 0x2c] == 2 ? 1 : 2;
+        }
+        gpm2_input_tracef("car_menu_row6_rowclick_flag flag=%d", flag);
+        if (flag == 2) {
+            /* Purchase path: the oracle computes a cost through a
+             * six-byte-strided table at 0x6b2250 overlapping string
+             * data (decode murk documented in BOOTABLE-SHELL.md),
+             * formats it into resource 0x1d27, saves the active
+             * control, calls FUN_00450770, writes the deselect
+             * sentinel, then asks confirmation with dialog type four.
+             * All of those stay controlled boundaries; the genuine
+             * deselect write is modelled. */
+            gpm2_input_tracef("car_menu_row6_purchase cost_controlled=1");
+            gpm2_input_tracef("car_menu_row6_purchase FUN_00450770 controlled=1");
+            gpm2_input.active_control = 9999;
+            gpm2_input_tracef("car_menu_row6_purchase_deselect write717610=9999");
+            gpm2_input_tracef("car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1");
+        } else if (flag != 0) {
+            gpm2_input_tracef("car_menu_row6_rowclick_apply controlled=1");
+        }
     } else {
         gpm2_input_tracef("car_menu_row6_action_case case=%d controlled=1", control);
     }

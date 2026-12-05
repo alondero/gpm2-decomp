@@ -1731,6 +1731,40 @@ def test_car_menu_row6_teamview_toggle_repopulates(boottrace_process):
     )
 
 
+def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 300)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=6 highlight=6", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 300)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 300)
+    wait_for_trace(TRACE, "car_menu_row6_ready mode=11", process)
+
+    # Click the row-zero digit control (x=270 y=142, 20x20 box). In flat
+    # state every validation gate passes and the path derives purchase
+    # flag two, ending at the controlled confirmation-dialog boundary.
+    post_mouse(hwnd, WM_MOUSEMOVE, 275, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 275, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 275, 150)
+    lines = wait_for_trace(TRACE, "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row6_action FUN_00462210 active=5",
+            "car_menu_row6_rowclick control=5 controlslot=0",
+            "car_menu_row6_rowclick_tablebyte labelbyte=16 entry=0 pass=1",
+            "car_menu_row6_rowclick_countbyte value=0 pass=1",
+            "car_menu_row6_rowclick_flag flag=2",
+            "car_menu_row6_purchase_deselect write717610=9999",
+            "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1",
+        ],
+    )
+
+
 def test_car_menu_row6_back_returns_to_main_interface(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
