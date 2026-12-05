@@ -750,6 +750,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_car_menu_row2_action_case1_evidence(self):
         self.assert_bytes_at_va(0x004598E3, bytes.fromhex("0fbf05025d640083f8060f850f0000006a02e86695000083c404e905000000e8c9520000e9d5040000"))
 
+    def test_trim_trailing_spaces_evidence(self):
+        # FUN_00477ad0 full body: copy-then-trim trailing 0x20 bytes,
+        # implemented as gpm2_copy_trim_spaces in src/game/m5_career.c
+        self.assert_bytes_at_va(0x00477AD0, bytes.fromhex("558bec83ec045356578b450850e8be200c0083c404488945fc8b4508508b450c50e898200c0083c408837dfc000f8c310000008b45fc8b4d0c0fbe040883f8200f85120000008b45fc8b4d0cc6040800ff4dfce907000000c745fcffffffffe9c5ffffff8b450ce9000000005f5e5bc9c3"))
+
     def test_persname_loader_evidence(self):
         # FUN_0043b340 full body: the personnel-name database loader.
         # Opens persname.dat once and runs nine fgets loops copying

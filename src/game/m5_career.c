@@ -1,5 +1,7 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include "m5_career.h"
 
+#include <stdio.h>
 #include <string.h>
 
 static const uint32_t gpm2_sponsor_exposure_table[5] = { 750u, 500u, 350u, 175u, 0u };
@@ -644,4 +646,60 @@ void gpm2_post_race_team_economy_step(gpm2_team_economy_t *econ, int32_t team_in
     if (econ->is_final_race != 0) {
         econ->eos_balance = econ->fin.bank_balance;
     }
+}
+
+/* Copy then trim trailing spaces, original FUN_00477ad0: the copy happens
+ * first, then trailing 0x20 bytes in the destination are NUL-terminated
+ * from index strlen(source)-1 downwards. Returns the destination. */
+static char *gpm2_copy_trim_spaces(char *dst, const char *src) {
+    int32_t index = (int32_t)strlen(src) - 1;
+    strcpy(dst, src);
+    while (index >= 0) {
+        if (dst[index] == 0x20) {
+            dst[index] = 0;
+            index--;
+        } else {
+            break;
+        }
+    }
+    return dst;
+}
+
+static int32_t gpm2_load_name_class(FILE *handle, char *slots, uint32_t stride, int32_t cap) {
+    char line[0x50];
+    int32_t count = 0;
+    for (;;) {
+        char *newline;
+        if (fgets(line, 0x50, handle) == 0) {
+            break;
+        }
+        if (count >= cap) {
+            break;
+        }
+        if (line[0] == '/') {
+            continue;
+        }
+        newline = strchr(line, 10);
+        if (newline != 0) {
+            *newline = 0;
+        }
+        gpm2_copy_trim_spaces(line, line);
+        strcpy(slots + (uint32_t)count * stride, line);
+        count++;
+    }
+    return count;
+}
+
+void gpm2_load_personnel_names(gpm2_name_tables_t *tables) {
+    FILE *handle = fopen("persname.dat", "r");
+    gpm2_load_name_class(handle, (char *)tables->team_names, 20, GPM2_TEAM_NAME_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->driver_names, 21, GPM2_DRIVER_NAME_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->personnel_names1, 20, GPM2_PERSONNEL_CLASS_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->personnel_names2, 20, GPM2_PERSONNEL_CLASS_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->personnel_names3, 20, GPM2_PERSONNEL_CLASS_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->personnel_names4, 20, GPM2_PERSONNEL_CLASS_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->group_names1, 20, GPM2_NAME_GROUP_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->group_names2, 20, GPM2_NAME_GROUP_SLOTS);
+    gpm2_load_name_class(handle, (char *)tables->name_pool, 20, GPM2_NAME_POOL_SLOTS);
+    fclose(handle);
 }

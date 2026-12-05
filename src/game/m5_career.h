@@ -200,4 +200,40 @@ void gpm2_calendar_finalize(gpm2_calendar_queue_t *q);
 
 void gpm2_post_race_team_economy_step(gpm2_team_economy_t *econ, int32_t team_index);
 
+
+/* Personnel-name database tables, populated by the original loader
+ * FUN_0043b340 from persname.dat. Geometry is byte-pinned in
+ * tests/test_community_claims.py (test_persname_loader_evidence):
+ * nine sequential classes, every slot stride 20 except the 21-byte
+ * driver slots. Class order in the original file: teams, drivers,
+ * then four cap-32 personnel classes (designers/engineers/commercial
+ * and one further class), two cap-16 classes and the cap-50 name pool. */
+#define GPM2_TEAM_NAME_SLOTS 14
+#define GPM2_DRIVER_NAME_SLOTS 78
+#define GPM2_PERSONNEL_CLASS_SLOTS 32
+#define GPM2_NAME_GROUP_SLOTS 16
+#define GPM2_NAME_POOL_SLOTS 50
+
+typedef struct {
+    char team_names[GPM2_TEAM_NAME_SLOTS][20];
+    char driver_names[GPM2_DRIVER_NAME_SLOTS][21];
+    char personnel_names1[GPM2_PERSONNEL_CLASS_SLOTS][20];
+    char personnel_names2[GPM2_PERSONNEL_CLASS_SLOTS][20];
+    char personnel_names3[GPM2_PERSONNEL_CLASS_SLOTS][20];
+    char personnel_names4[GPM2_PERSONNEL_CLASS_SLOTS][20];
+    char group_names1[GPM2_NAME_GROUP_SLOTS][20];
+    char group_names2[GPM2_NAME_GROUP_SLOTS][20];
+    char name_pool[GPM2_NAME_POOL_SLOTS][20];
+} gpm2_name_tables_t;
+
+/* Original FUN_0043b340 semantics: opens persname.dat in text mode with a
+ * plain fopen (no fallback prefix, no null-check on the handle — the
+ * original crashes when the file is missing) and runs nine sequential
+ * fgets loops. Each loop reads lines of at most 0x50 bytes, skips lines
+ * whose first byte is '/', strips the first newline, trims trailing
+ * spaces in place (original FUN_00477ad0: copy then strip trailing 0x20
+ * bytes) and stores into the class slot until the class cap is reached,
+ * at which point reading for that class stops even mid-file. */
+void gpm2_load_personnel_names(gpm2_name_tables_t *tables);
+
 #endif

@@ -1,5 +1,9 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <string.h>
+#ifdef _WIN32
+#include <direct.h>
+#endif
 
 #include "m5_sim.h"
 #include "m5_career.h"
@@ -14,6 +18,7 @@ static uint32_t test_u32_at(const uint8_t *bytes, int32_t offset);
 static void test_put_u32(uint8_t *bytes, int32_t offset, uint32_t value);
 
 
+
 static int failures = 0;
 
 #define CHECK(cond) do { \
@@ -22,6 +27,40 @@ static int failures = 0;
         printf("fail %d: %s\n", __LINE__, #cond); \
     } \
 } while (0)
+
+static void test_persname_loader(void) {
+    gpm2_name_tables_t tables;
+    memset(&tables, 0, sizeof(tables));
+#ifdef _WIN32
+    _chdir("GPM2");
+#endif
+    gpm2_load_personnel_names(&tables);
+    CHECK(strcmp(tables.team_names[0], "Benetton") == 0);
+    CHECK(strcmp(tables.team_names[3], "McLaren") == 0);
+    CHECK(strcmp(tables.team_names[12], "Tsunami") == 0);
+    CHECK(strcmp(tables.team_names[13], "F3000") == 0);
+    CHECK(strcmp(tables.driver_names[0], "Michael Schumacher") == 0);
+    CHECK(strcmp(tables.driver_names[1], "Damon Hill") == 0);
+    CHECK(strcmp(tables.driver_names[76], "Gina Lavaggi") == 0);
+    CHECK(strcmp(tables.driver_names[77], "Sophia Lavaggi") == 0);
+    CHECK(strcmp(tables.personnel_names1[0], "Rory Byrne") == 0);
+    CHECK(strcmp(tables.personnel_names1[1], "Adrian Newey") == 0);
+    CHECK(strcmp(tables.personnel_names1[31], "Martyn Dicken") == 0);
+    CHECK(strcmp(tables.personnel_names2[0], "Pat Symonds") == 0);
+    CHECK(strcmp(tables.personnel_names2[31], "Gyles Gordon") == 0);
+    CHECK(strcmp(tables.personnel_names3[0], "M Ain.-Cowlishaw") == 0);
+    CHECK(strcmp(tables.personnel_names4[0], "J Postlethwaite") == 0);
+    CHECK(strcmp(tables.group_names1[0], "Renault") == 0);
+    CHECK(strcmp(tables.group_names1[15], "RR V10") == 0);
+    CHECK(strcmp(tables.group_names2[0], "Renault") == 0);
+    CHECK(strcmp(tables.group_names2[15], "Rolls-Royce") == 0);
+    CHECK(strcmp(tables.name_pool[0], "Nigel Paulwell") == 0);
+    CHECK(strcmp(tables.name_pool[49], "Jacques Clunes") == 0);
+#ifdef _WIN32
+    _chdir("..");
+#endif
+}
+
 
 static gpm2_team_finance_t make_finance(uint32_t balance) {
     gpm2_team_finance_t fin;
@@ -17311,6 +17350,7 @@ int main(void) {
     test_wave251_ui_control_helpers();
     test_wave252_ui_timer_helpers();
     test_wave253_ui_misc_helpers();
+    test_persname_loader();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;
