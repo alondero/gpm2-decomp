@@ -44,6 +44,12 @@ static void test_component_baseline_init(void) {
     CHECK(comp[0x2a] == 7 && comp[0x1c] == 36 && comp[0x1e] == 72 && comp[0x26] == 103);
     CHECK(comp[0x88] == 1);
     CHECK(comp[0x3e] == 0 && comp[0x56] == 0 && comp[0x56 + 0x13] == 0);
+    /* 0x46ee00 zeroing pattern: bytes at team +0xe48+3j+k zeroed. */
+    memset(records, 0xaa, sizeof(records));
+    gpm2_init_component_baseline(comp, records, 600);
+    CHECK(records[0xe48] == 0 && records[0xe48 + 15 + 2] == 0);
+    CHECK(records[0xe48 + 1] == 0);
+
     /* Helper words over zero base state with season 600:
      * (0-600)/10+55 = -5 and 132-((0-500)/2) = 382. */
     CHECK(comp[0x2c] == 0xfb && comp[0x2d] == 0xff);

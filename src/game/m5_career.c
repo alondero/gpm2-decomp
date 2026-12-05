@@ -1256,8 +1256,17 @@ void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_record
                 comp[0x72] = (uint8_t)w2;
                 comp[0x73] = (uint8_t)((uint16_t)w2 >> 8);
             }
-            /* The 0x46ee00 chain remains a documented controlled
-             * boundary. */
+            /* Helper 0x46ee00 zeroes bytes at team +0xe48 + 3j + k for
+             * j in 0..5; its chained call 0x46efc0 is gated on globals
+             * 0x57b2ee/0x57b2e6 and team byte +0x3b, all zero during
+             * first initialization, so the chain is a faithful no-op. */
+            {
+                int32_t z;
+                uint8_t *trec = team_records + i * GPM2_TEAM_RECORD_BYTES;
+                for (z = 0; z < 6; z++) {
+                    trec[0xe48 + z * 3 + k] = 0;
+                }
+            }
         }
     }
 }
