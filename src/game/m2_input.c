@@ -4381,7 +4381,83 @@ static void gpm2_boot_car_menu_row3_action(void) {
                               gpm2_input.word645d02);
         }
     } else {
-        gpm2_input_tracef("car_menu_row3_action_case case=%d controlled=1", control);
+        /* Oracle default case at 0x46b407: controls above eight call
+         * FUN_00450ad0 (a no-op for metadata below 100) and fall into the
+         * shared mutation tail. The tail writes byte 0x6b3d28 = 1 and runs
+         * the FUN_0046ec70 placeholder copy before dispatching on the control
+         * metadata - the creation id, confirmed by the oracle create-core
+         * write of argument one into control record +0x2c. Metadata one and
+         * two are the column-one spinner arrows over the signed stat word at
+         * component-table +0x2a: the up arrow caps at 7, the down arrow
+         * floors at 4, and each successful FUN_004c17b0(team, 25) cost
+         * deduction mutates the word before the FUN_00455c60 curve
+         * recompute; failure and boundary hits signal through FUN_00450770. */
+        int32_t metadata;
+        gpm2_input_tracef("car_menu_row3_action_default control=%d target=FUN_00450ad0 controlled=1", control);
+        gpm2_input_tracef("car_menu_row3_tail write6b3d28=1 copy=FUN_0046ec70 controlled=1");
+        metadata = control >= 0 && control < gpm2_input.control_count
+            ? gpm2_input.controls[control].id : 0;
+        {
+            /* Uniform spinner pairs decoded from the cascade: column one
+             * (metadata 1/2) mutates +0x2a between 4 and 7 at cost 25 with
+             * the FUN_00455c60 curve recompute; columns two and three
+             * (0xb/0xc and 0x15/0x16) mutate +0x16/+0x18 between 0 and 90
+             * at cost 1; column four (0x28/0x29) mutates +0x76 between 0
+             * and 999 at cost 5. Failure redraws the control and signals
+             * through FUN_00450770; column one also signals boundary hits. */
+            int32_t statoff = -1;
+            int32_t direction = 0;
+            int32_t bound = 0;
+            int32_t cost = 0;
+            int32_t curved = 0;
+            if (metadata == 1) { statoff = 0x2a; direction = 1; bound = 7; cost = 0x19; curved = 1; }
+            else if (metadata == 2) { statoff = 0x2a; direction = -1; bound = 4; cost = 0x19; curved = 1; }
+            else if (metadata == 0xb) { statoff = 0x16; direction = 1; bound = 90; cost = 1; }
+            else if (metadata == 0xc) { statoff = 0x16; direction = -1; bound = 0; cost = 1; }
+            else if (metadata == 0x15) { statoff = 0x18; direction = 1; bound = 90; cost = 1; }
+            else if (metadata == 0x16) { statoff = 0x18; direction = -1; bound = 0; cost = 1; }
+            else if (metadata == 0x28) { statoff = 0x76; direction = 1; bound = 999; cost = 5; }
+            else if (metadata == 0x29) { statoff = 0x76; direction = -1; bound = 0; cost = 5; }
+            if (statoff >= 0) {
+                int32_t team = (int32_t)gpm2_input.dword69c994;
+                int32_t car = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                int16_t stat = (int16_t)(comp[statoff] | (comp[statoff + 1] << 8));
+                if ((direction == 1 && stat < bound) || (direction == -1 && stat > bound)) {
+                    uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                    int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                        ((uint32_t)teamrec[0x607] << 8) |
+                        ((uint32_t)teamrec[0x608] << 16) |
+                        ((uint32_t)teamrec[0x609] << 24));
+                    if (budget >= cost) {
+                        uint32_t remaining = (uint32_t)(budget - cost);
+                        int16_t mutated = (int16_t)(stat + direction);
+                        teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                        teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                        teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                        teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                        comp[statoff] = (uint8_t)(mutated & 0xff);
+                        comp[statoff + 1] = (uint8_t)(((uint16_t)mutated >> 8) & 0xff);
+                        gpm2_input_tracef("car_menu_row3_spinner meta=%d stat=%d mutate=%d cost=%d budget=%d",
+                                          metadata, stat, mutated, cost, budget);
+                        if (curved) {
+                            if (mutated == bound) {
+                                gpm2_input_tracef("car_menu_row3_spinner_boundary target=FUN_00450770 controlled=1");
+                            }
+                            gpm2_component_curve_slot(comp);
+                            gpm2_input_tracef("car_menu_row3_spinner_curve target=FUN_00455c60");
+                        }
+                    } else {
+                        gpm2_input_tracef("car_menu_row3_spinner_costfail meta=%d budget=%d dialog=0x1aff target=FUN_00450770 controlled=1",
+                                          metadata, budget);
+                    }
+                } else {
+                    gpm2_input_tracef("car_menu_row3_spinner meta=%d stat=%d at_boundary=1", metadata, stat);
+                }
+            } else {
+                gpm2_input_tracef("car_menu_row3_action_case case=%d controlled=1", control);
+            }
+        }
     }
 }
 

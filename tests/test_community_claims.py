@@ -113,6 +113,35 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004158D2, bytes.fromhex("68 20 5b 41 00"))
         self.assert_bytes_at_va(0x004158D7, bytes.fromhex("68 b0 59 41 00"))
 
+    def test_row3_spinner_mutation_evidence(self):
+        # The control creation id is the metadata: FUN_0044e240 loads argument
+        # one and writes it into the control record at +0x2c.
+        self.assert_bytes_at_va(0x0044E279, bytes.fromhex("8b 45 08"))
+        self.assert_bytes_at_va(0x0044E285, bytes.fromhex("89 81 9c 2f 69 00"))
+        # The metadata-two case compares the stat word floor, pushes the cost
+        # 25 and the team word into FUN_004c17b0, decrements the component
+        # word and recomputes the curve through FUN_00455c60.
+        self.assert_bytes_at_va(0x0046B655, bytes.fromhex("83 f8 04"))
+        self.assert_bytes_at_va(0x0046B65E, bytes.fromhex("6a 19"))
+        self.assert_bytes_at_va(0x0046B668, bytes.fromhex("e8 43 61 05 00"))
+        self.assert_bytes_at_va(0x0046B692, bytes.fromhex("66 ff 8c 08 aa 47 6b 00"))
+        self.assert_bytes_at_va(0x0046B6CA, bytes.fromhex("e8 91 a5 fe ff"))
+        # FUN_004c1760 compares the team-strided budget dword at +0x606
+        # against the cost; FUN_004c17b0 deducts and returns one on success.
+        self.assert_bytes_at_va(0x004C177C, bytes.fromhex("39 0c 85 36 f1 69 00"))
+        self.assert_bytes_at_va(0x004C18D9, bytes.fromhex("29 04 8d 36 f1 69 00"))
+
+        # Column two: metadata 0xb/0xc mutate the +0x16 word capped at 90 and
+        # floored at zero with cost one; column four: metadata 0x28/0x29
+        # mutate +0x76 capped at 999 with cost five.
+        self.assert_bytes_at_va(0x0046B9D6, bytes.fromhex("83 f8 5a"))
+        self.assert_bytes_at_va(0x0046B9DF, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x0046BA13, bytes.fromhex("66 ff 84 08 96 47 6b 00"))
+        self.assert_bytes_at_va(0x0046BAA9, bytes.fromhex("66 ff 8c 08 96 47 6b 00"))
+        self.assert_bytes_at_va(0x0046C850, bytes.fromhex("3d e7 03 00 00"))
+        self.assert_bytes_at_va(0x0046C88F, bytes.fromhex("66 ff 84 08 f6 47 6b 00"))
+        self.assert_bytes_at_va(0x0046C925, bytes.fromhex("66 ff 8c 08 f6 47 6b 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

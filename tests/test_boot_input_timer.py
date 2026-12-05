@@ -2299,6 +2299,77 @@ def test_car_menu_row3_navigation_cycles_stat_index(boottrace_process):
     wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=0 result=1", process)
 
 
+def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # The column-one down arrow is control index 10 with metadata id 2;
+    # VK_DOWN (0x28) matches its 0x4028 key. First-init stat +0x2a is 7,
+    # above the floor of 4, so the cost check runs against team record
+    # +0x606 and the mutation decrements the genuine component word.
+    post_key(hwnd, WM_KEYDOWN, 0x28)
+    post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=2 stat=7 mutate=6", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_action FUN_0046b130 active=10",
+            "car_menu_row3_spinner meta=2 stat=7 mutate=6",
+        ],
+    )
+
+    # A second press reads the mutated state: stat 6 decrements to 5 with the
+    # budget reduced by the first deduction (102 - 25 = 77).
+    post_key(hwnd, WM_KEYDOWN, 0x28)
+    post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=77", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_spinner meta=2 stat=7 mutate=6",
+            "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=77",
+        ],
+    )
+
+    # The up arrow (control 9, metadata 1, key 0x4026 matching VK_UP)
+    # increments back while below the cap of 7.
+    post_key(hwnd, WM_KEYDOWN, 0x26)
+    post_key(hwnd, WM_KEYUP, 0x26)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=52", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=77",
+            "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=52",
+        ],
+    )
+
+    # A mouse click on the column-two down arrow (control 12, metadata 0xc,
+    # rectangle 148-162 x 199-213) fires the action immediately through the
+    # timer-10/11 hover pipeline on button-down: stat +0x16 starts at the
+    # genuine 55 and decrements at cost 1 against the remaining budget of 27.
+    post_mouse(hwnd, WM_MOUSEMOVE, 155, 206)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 155, 206)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=12 stat=55 mutate=54 cost=1 budget=27", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=52",
+            "car_menu_row3_spinner meta=12 stat=55 mutate=54 cost=1 budget=27",
+        ],
+    )
+    post_mouse(hwnd, WM_LBUTTONUP, 155, 206)
+
+
 def test_car_menu_row4_entry_population(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
@@ -2916,7 +2987,7 @@ def test_logo_grid_arrow_keys_and_cancel_do_not_persist_selection(boottrace_proc
     post_key(hwnd, WM_KEYDOWN, 0x27)
     wait_for_trace(TRACE, "panel_key_match index=8 type=1 key=16423", process)
     post_key(hwnd, WM_KEYUP, 0x27)
-    lines = wait_for_trace(TRACE, "logo_screen_move previous=0 selected=1", process)
+    lines = wait_for_trace(TRACE, "logo_screen_redraw previous=0 selected=1 old_x=38 old_y=87 new_x=76 new_y=87 present=1", process)
     assert_ordered(
         lines,
         [
@@ -2929,7 +3000,7 @@ def test_logo_grid_arrow_keys_and_cancel_do_not_persist_selection(boottrace_proc
     post_key(hwnd, WM_KEYDOWN, 0x28)
     wait_for_trace(TRACE, "panel_key_match index=10 type=1 key=16424", process)
     post_key(hwnd, WM_KEYUP, 0x28)
-    lines = wait_for_trace(TRACE, "logo_screen_move previous=1 selected=9", process)
+    lines = wait_for_trace(TRACE, "logo_screen_redraw previous=1 selected=9 old_x=76 old_y=87 new_x=76 new_y=125 present=1", process)
     assert_ordered(
         lines,
         [
