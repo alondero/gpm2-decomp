@@ -703,3 +703,58 @@ void gpm2_load_personnel_names(gpm2_name_tables_t *tables) {
     gpm2_load_name_class(handle, (char *)tables->name_pool, 20, GPM2_NAME_POOL_SLOTS);
     fclose(handle);
 }
+
+/* Per-driver byte-0 constants as read by the oracle loop from its staged
+ * locals image. Indices 0-47 are the explicit staged dword array; indices
+ * 48-77 read overlapping adjacent locals (including the money-constant
+ * array low bytes at 73-77), reproduced here exactly as memory-read
+ * results. Index 72 is unresolved in the oracle prologue (no staging
+ * write reaches it); zero is used and the uncertainty is documented in
+ * docs/BOOTABLE-SHELL.md. */
+static const uint8_t gpm2_driver_init_byte0[GPM2_DRIVER_RECORD_COUNT] = {
+    1, 30, 22, 31, 0, 32, 33, 6, 34, 16, 35, 3, 10, 11, 36, 37,
+    38, 17, 39, 25, 12, 9, 4, 5, 29, 40, 24, 41, 18, 42, 2, 7,
+    8, 14, 43, 44, 23, 20, 26, 21, 19, 27, 45, 46, 47, 28, 13, 15,
+    4, 0, 30, 12, 35, 20, 37, 41, 25, 44, 16, 47, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 4, 8, 12, 0, 16, 200, 104, 216, 72
+};
+
+void gpm2_init_driver_baseline(uint8_t *driver_records, char driver_names[GPM2_DRIVER_NAME_SLOTS][21]) {
+    int32_t i;
+    for (i = 0; i < GPM2_DRIVER_RECORD_COUNT; i++) {
+        uint8_t *rec = driver_records + i * GPM2_DRIVER_RECORD_BYTES;
+        int32_t j;
+        rec[0x00] = gpm2_driver_init_byte0[i];
+        rec[0x08] = 0x10;
+        rec[0x09] = 0x10;
+        rec[0x38] = 0;
+        rec[0x3a] = 0;
+        rec[0x3b] = 0;
+        rec[0x67] = (uint8_t)(i % 20);
+        rec[0x6e] = 0;
+        rec[0x37] = 0;
+        rec[0x31] = 0;
+        rec[0x32] = 0;
+        rec[0x33] = 0;
+        rec[0x34] = 0;
+        rec[0x35] = 0;
+        rec[0x36] = 0;
+        rec[0x5e] = 0;
+        rec[0x5f] = 7;
+        rec[0x60] = 7;
+        rec[0x62] = 0;
+        rec[0x63] = 0;
+        rec[0x6a] = 0;
+        rec[0x6b] = 0;
+        /* In-loop trailing-space trim of the 21-byte name slot: scan index
+         * 19 downwards, NUL each trailing 0x20, stop at the first
+         * non-space. */
+        for (j = 19; j > 0; j--) {
+            if (driver_names[i][j] == 0x20) {
+                driver_names[i][j] = 0;
+            } else {
+                break;
+            }
+        }
+    }
+}

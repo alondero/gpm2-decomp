@@ -236,4 +236,18 @@ typedef struct {
  * at which point reading for that class stops even mid-file. */
 void gpm2_load_personnel_names(gpm2_name_tables_t *tables);
 
+
+/* Driver-record baseline initialization, the 78-record loop of original
+ * FUN_0042cc20 byte-pinned in test_driver_init_loop_evidence. Records are
+ * 174 (0xae) bytes at the original table 0x6adb20. Byte 0x00 receives a
+ * per-driver staged constant extracted from the oracle prologue memory
+ * image (including the genuine overlap reads into adjacent local arrays
+ * for indices 73-77); byte 0x67 is the driver index modulo 20. The loop
+ * also trims trailing spaces in each 21-byte driver-name slot, matching
+ * the documented initializer behaviour. */
+#define GPM2_DRIVER_RECORD_BYTES 174
+#define GPM2_DRIVER_RECORD_COUNT 78
+
+void gpm2_init_driver_baseline(uint8_t *driver_records, char driver_names[GPM2_DRIVER_NAME_SLOTS][21]);
+
 #endif

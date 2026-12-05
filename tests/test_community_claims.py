@@ -750,6 +750,15 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_car_menu_row2_action_case1_evidence(self):
         self.assert_bytes_at_va(0x004598E3, bytes.fromhex("0fbf05025d640083f8060f850f0000006a02e86695000083c404e905000000e8c9520000e9d5040000"))
 
+    def test_driver_init_loop_evidence(self):
+        # FUN_0042cc20 driver-record initialization loop (78 records,
+        # stride 174 at 0x6adb20): byte 0x00 per-driver staged value,
+        # bytes 0x08/0x09 = 0x10, zeros at 0x31-0x38/0x3a/0x5e/0x62/0x6a/
+        # 0x6b/0x6e, byte 0x67 = index % 20, bytes 0x5f/0x60 = 7, then
+        # the in-loop trailing-space trim of the 21-byte driver-name
+        # slots at 0x6b1620.
+        self.assert_bytes_at_va(0x0042E3F0, bytes.fromhex("00e906000000ff8588fdffff83bd88fdffff4e0f8dc90200008b8588fdffff8a8485e4fdffff8b8d88fdffff8bd1c1e1032bca8d0c898d0c892bca888120db6a008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68028db6a00108b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68029db6a00108b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68058db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc166c7805adb6a000000b9140000008b8588fdffff99f7f98b8588fdffff8bc8c1e0032bc18d04808d04802bc1889087db6a008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c6808edb6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68057db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68051db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68052db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68053db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68054db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68055db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68056db6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c6807edb6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c6807fdb6a00078b8588fdffff8bc8c1e0032bc18d04808d04802bc1c68080db6a00078b8588fdffff8bc8c1e0032bc18d04808d04802bc166c78082db6a0000008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c6808adb6a00008b8588fdffff8bc8c1e0032bc18d04808d04802bc1c6808bdb6a0000c78584fdffff13000000e906000000ff8d84fdffff83bd84fdffff000f8e550000008b8588fdffff8bc88d04808d04818b8d84fdffff0fbe840820166b0083f8200f85210000008b8588fdffff8bc88d04808d04818b8d84fdffffc6840820166b0000e90a000000c78584fdffff00000000e998ffffffe924fdffffc78588fdffff"))
+
     def test_trim_trailing_spaces_evidence(self):
         # FUN_00477ad0 full body: copy-then-trim trailing 0x20 bytes,
         # implemented as gpm2_copy_trim_spaces in src/game/m5_career.c

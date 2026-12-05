@@ -19,6 +19,7 @@ static void test_put_u32(uint8_t *bytes, int32_t offset, uint32_t value);
 
 
 
+
 static int failures = 0;
 
 #define CHECK(cond) do { \
@@ -27,6 +28,31 @@ static int failures = 0;
         printf("fail %d: %s\n", __LINE__, #cond); \
     } \
 } while (0)
+
+static void test_driver_baseline_init(void) {
+    uint8_t records[GPM2_DRIVER_RECORD_COUNT * GPM2_DRIVER_RECORD_BYTES];
+    char names[GPM2_DRIVER_NAME_SLOTS][21];
+    memset(records, 0xaa, sizeof(records));
+    memset(names, 0, sizeof(names));
+    strcpy(names[0], "Michael Schumacher   ");
+    names[0][20] = 0;
+    strcpy(names[5], "Gerhard Berger");
+    gpm2_init_driver_baseline(records, names);
+    CHECK(records[0x00] == 1);
+    CHECK(records[0x08] == 0x10 && records[0x09] == 0x10);
+    CHECK(records[0x67] == 0);
+    CHECK(records[0x5f] == 7 && records[0x60] == 7);
+    CHECK(records[0x31] == 0 && records[0x38] == 0);
+    CHECK(records[1 * GPM2_DRIVER_RECORD_BYTES + 0x00] == 30);
+    CHECK(records[19 * GPM2_DRIVER_RECORD_BYTES + 0x67] == 19);
+    CHECK(records[20 * GPM2_DRIVER_RECORD_BYTES + 0x67] == 0);
+    CHECK(records[47 * GPM2_DRIVER_RECORD_BYTES + 0x00] == 15);
+    CHECK(records[73 * GPM2_DRIVER_RECORD_BYTES + 0x00] == 16);
+    CHECK(records[77 * GPM2_DRIVER_RECORD_BYTES + 0x00] == 72);
+    CHECK(strcmp(names[0], "Michael Schumacher") == 0);
+    CHECK(strcmp(names[5], "Gerhard Berger") == 0);
+}
+
 
 static void test_persname_loader(void) {
     gpm2_name_tables_t tables;
@@ -17351,6 +17377,7 @@ int main(void) {
     test_wave252_ui_timer_helpers();
     test_wave253_ui_misc_helpers();
     test_persname_loader();
+    test_driver_baseline_init();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;
