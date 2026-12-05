@@ -1277,6 +1277,264 @@ static const uint8_t gpm2_driver_assign_b69[48] = {
     2, 19, 18, 4, 6, 9, 6, 4, 0, 6, 9, 9, 22, 6, 6, 9
 };
 
+void gpm2_init_tail_finance_settle(uint8_t *team_records, const uint8_t *driver_records, int32_t team) {
+    uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    int32_t i;
+    int32_t seat;
+    int32_t total;
+    for (seat = 0; seat < 3; seat++) {
+        rec[0xe4 + seat * 4] = 0;
+        rec[0xe5 + seat * 4] = 0;
+        rec[0xe6 + seat * 4] = 0;
+        rec[0xe7 + seat * 4] = 0;
+    }
+    for (i = 0; i < GPM2_DRIVER_RECORD_COUNT; i++) {
+        const uint8_t *driver = driver_records + i * GPM2_DRIVER_RECORD_BYTES;
+        uint32_t wage;
+        int32_t flags;
+        if (driver[0x01] != (uint8_t)team) {
+            continue;
+        }
+        seat = driver[0x02];
+        rec[0xe4 + seat * 4] = 0;
+        rec[0xe5 + seat * 4] = 0;
+        rec[0xe6 + seat * 4] = 0;
+        rec[0xe7 + seat * 4] = 0;
+        wage = (uint32_t)driver[0x04] | ((uint32_t)driver[0x05] << 8) |
+               ((uint32_t)driver[0x06] << 16) | ((uint32_t)driver[0x07] << 24);
+        flags = rec[0xf0 + seat * 4];
+        if (flags & 4) {
+            int32_t share = 27 - 2 * (int8_t)driver[0x14];
+            int32_t amt = (int32_t)((int32_t)(wage * share) / 100);
+            amt = amt / 16;
+            if (amt < 10000) {
+                amt = 10000;
+            }
+            {
+                uint32_t cur = (uint32_t)rec[0xe4 + seat * 4] | ((uint32_t)rec[0xe5 + seat * 4] << 8) |
+                               ((uint32_t)rec[0xe6 + seat * 4] << 16) | ((uint32_t)rec[0xe7 + seat * 4] << 24);
+                cur += (uint32_t)amt;
+                rec[0xe4 + seat * 4] = (uint8_t)cur;
+                rec[0xe5 + seat * 4] = (uint8_t)(cur >> 8);
+                rec[0xe6 + seat * 4] = (uint8_t)(cur >> 16);
+                rec[0xe7 + seat * 4] = (uint8_t)(cur >> 24);
+            }
+        }
+        if (flags & 2) {
+            int32_t share = 7 - (int8_t)driver[0x14];
+            int32_t amt = (int32_t)((int32_t)(wage * share) / 100);
+            amt = amt / 16;
+            if (amt < 5000) {
+                amt = 5000;
+            }
+            {
+                uint32_t cur = (uint32_t)rec[0xe4 + seat * 4] | ((uint32_t)rec[0xe5 + seat * 4] << 8) |
+                               ((uint32_t)rec[0xe6 + seat * 4] << 16) | ((uint32_t)rec[0xe7 + seat * 4] << 24);
+                cur += (uint32_t)amt;
+                rec[0xe4 + seat * 4] = (uint8_t)cur;
+                rec[0xe5 + seat * 4] = (uint8_t)(cur >> 8);
+                rec[0xe6 + seat * 4] = (uint8_t)(cur >> 16);
+                rec[0xe7 + seat * 4] = (uint8_t)(cur >> 24);
+            }
+        }
+    }
+    total = 0x3d09;
+    for (seat = 0; seat < 3; seat++) {
+        uint32_t cur = (uint32_t)rec[0xe4 + seat * 4] | ((uint32_t)rec[0xe5 + seat * 4] << 8) |
+                       ((uint32_t)rec[0xe6 + seat * 4] << 16) | ((uint32_t)rec[0xe7 + seat * 4] << 24);
+        total += (int32_t)cur;
+    }
+    rec[0xfc] = (uint8_t)total;
+    rec[0xfd] = (uint8_t)((uint32_t)total >> 8);
+    rec[0xfe] = (uint8_t)((uint32_t)total >> 16);
+    rec[0xff] = (uint8_t)((uint32_t)total >> 24);
+}
+
+/* Extracted from oracle helper 0x431ca0: hardcoded per-driver constants
+ * for the forty-eight contracted drivers. Layout per field; drivers
+ * forty-eight through seventy-seven keep zeroed bytes. */
+static const uint32_t gpm2_driver_stats_4[48] = {
+    6000000, 10000, 50000, 250000, 12000000, 25000, 500000, 2000000, 100000, 50000, 40000, 1000000, 3000000, 750000, 50000, 100000,
+    500000, 25000, 200000, 150000, 750000, 750000, 5000000, 10000000, 400000, 500000, 200000, 250000, 50000, 25000, 400000, 200000,
+    850000, 400000, 200000, 50000, 100000, 200000, 10000, 10000, 3000000, 10000, 50000, 50000, 100000, 10000, 500000, 200000,
+};  /* dword at +0x4 */
+static const uint32_t gpm2_driver_stats_a[48] = {
+    35, 24, 32, 24, 27, 29, 28, 27, 23, 28, 31, 31, 23, 30, 21, 26,
+    29, 25, 23, 25, 36, 30, 31, 36, 27, 20, 23, 32, 23, 27, 24, 29,
+    28, 28, 24, 27, 22, 33, 31, 32, 25, 27, 24, 24, 22, 20, 28, 26,
+};  /* byte at +0xa */
+static const uint32_t gpm2_driver_stats_b[48] = {
+    3, 3, 3, 3, 4, 0, 4, 3, 2, 2, 3, 0, 3, 3, 3, 1,
+    1, 2, 3, 2, 3, 2, 3, 4, 1, 3, 3, 2, 1, 2, 3, 2,
+    2, 3, 2, 3, 0, 3, 1, 3, 3, 1, 0, 1, 2, 3, 2, 2,
+};  /* byte at +0xb */
+static const uint32_t gpm2_driver_stats_c[48] = {
+    3, 1, 1, 1, 4, 0, 2, 4, 2, 3, 1, 3, 3, 3, 1, 1,
+    2, 1, 2, 1, 3, 2, 4, 3, 2, 2, 2, 2, 2, 2, 4, 2,
+    3, 3, 2, 1, 1, 2, 1, 0, 1, 1, 2, 1, 2, 0, 2, 2,
+};  /* byte at +0xc */
+static const uint32_t gpm2_driver_stats_d[48] = {
+    3, 0, 1, 2, 4, 1, 3, 3, 1, 3, 1, 2, 3, 2, 1, 2,
+    4, 2, 4, 2, 3, 3, 4, 4, 3, 1, 3, 3, 2, 1, 2, 4,
+    3, 1, 2, 1, 1, 3, 1, 1, 1, 2, 2, 2, 2, 1, 3, 2,
+};  /* byte at +0xd */
+static const uint32_t gpm2_driver_stats_e[48] = {
+    4, 0, 0, 1, 4, 0, 0, 2, 0, 2, 0, 1, 0, 1, 0, 0,
+    0, 0, 0, 0, 2, 2, 4, 2, 0, 0, 0, 0, 0, 0, 2, 0,
+    2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0,
+};  /* byte at +0xe */
+static const uint32_t gpm2_driver_stats_f[48] = {
+    3, 0, 2, 2, 4, 0, 2, 3, 2, 2, 1, 3, 2, 2, 3, 1,
+    1, 3, 2, 2, 3, 3, 2, 4, 2, 2, 1, 2, 2, 2, 4, 3,
+    3, 3, 3, 3, 2, 3, 3, 1, 2, 1, 1, 1, 2, 1, 2, 2,
+};  /* byte at +0xf */
+static const uint32_t gpm2_driver_stats_10[48] = {
+    3, 1, 1, 2, 4, 0, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 4, 2,
+    2, 2, 2, 3, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2,
+};  /* byte at +0x10 */
+static const uint32_t gpm2_driver_stats_11[48] = {
+    3, 0, 3, 2, 4, 4, 3, 4, 2, 2, 2, 4, 3, 2, 2, 1,
+    2, 4, 1, 2, 2, 2, 4, 3, 3, 2, 3, 1, 3, 2, 4, 3,
+    3, 4, 3, 3, 2, 1, 4, 4, 4, 1, 1, 2, 2, 3, 3, 2,
+};  /* byte at +0x11 */
+static const uint32_t gpm2_driver_stats_12[48] = {
+    2, 1, 1, 2, 3, 4, 1, 2, 2, 2, 3, 1, 2, 2, 2, 0,
+    3, 2, 1, 3, 1, 1, 2, 2, 1, 1, 3, 1, 1, 1, 2, 2,
+    2, 1, 0, 2, 1, 0, 2, 2, 1, 0, 2, 1, 1, 1, 3, 1,
+};  /* byte at +0x12 */
+static const uint32_t gpm2_driver_stats_13[48] = {
+    3, 0, 1, 2, 4, 0, 3, 2, 1, 1, 1, 2, 3, 1, 1, 2,
+    3, 1, 2, 2, 3, 1, 3, 4, 1, 1, 2, 2, 1, 0, 2, 1,
+    1, 1, 1, 0, 2, 2, 1, 0, 0, 2, 0, 1, 1, 0, 1, 1,
+};  /* byte at +0x13 */
+static const uint32_t gpm2_driver_stats_14[48] = {
+    4, 0, 3, 0, 3, 0, 2, 3, 0, 1, 2, 3, 1, 2, 3, 3,
+    4, 1, 0, 3, 4, 2, 4, 4, 2, 3, 1, 1, 0, 0, 1, 1,
+    2, 0, 2, 0, 0, 2, 0, 1, 1, 2, 0, 0, 1, 1, 4, 0,
+};  /* byte at +0x14 */
+static const uint32_t gpm2_driver_stats_15[48] = {
+    2, 1, 3, 1, 4, 1, 2, 4, 2, 2, 2, 2, 2, 3, 2, 2,
+    2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 1, 2, 2, 2, 2, 3,
+    3, 3, 3, 2, 2, 2, 3, 1, 2, 2, 3, 2, 2, 1, 3, 3,
+};  /* byte at +0x15 */
+static const uint32_t gpm2_driver_stats_16[48] = {
+    4, 2, 2, 2, 4, 2, 3, 3, 2, 2, 2, 4, 3, 3, 1, 2,
+    2, 3, 2, 2, 2, 3, 4, 4, 2, 2, 4, 2, 2, 3, 4, 3,
+    3, 3, 2, 3, 2, 2, 3, 3, 3, 2, 4, 3, 2, 2, 2, 3,
+};  /* byte at +0x16 */
+static const uint32_t gpm2_driver_stats_18[48] = {
+    25000, 10000, 50000, 50000, 100000, 25000, 25000, 100000, 25000, 50000, 20000, 200000, 250000, 200000, 25000, 25000,
+    100000, 100000, 25000, 250000, 25000, 25000, 100000, 100000, 50000, 25000, 1000, 15000, 100000, 25000, 100000, 25000,
+    25000, 200000, 50000, 50000, 25000, 50000, 10000, 25000, 0, 10000, 25000, 50000, 25000, 40000, 35000, 50000,
+};  /* dword at +0x18 */
+static const uint32_t gpm2_driver_stats_1c[48] = {
+    100000, 100000, 250000, 50000, 500000, 50000, 250000, 500000, 25000, 100000, 25000, 500000, 250000, 500000, 250000, 25000,
+    100000, 100000, 100000, 250000, 100000, 150000, 100000, 250000, 50000, 50000, 1000, 50000, 250000, 100000, 100000, 50000,
+    25000, 150000, 50000, 100000, 25000, 100000, 50000, 25000, 0, 50000, 25000, 50000, 25000, 50000, 35000, 250000,
+};  /* dword at +0x1c */
+static const uint32_t gpm2_driver_stats_20[48] = {
+    51, 0, 62, 0, 69, 0, 0, 63, 0, 0, 0, 80, 48, 32, 0, 0,
+    0, 29, 0, 0, 142, 0, 102, 180, 0, 0, 16, 44, 0, 0, 25, 33,
+    32, 19, 15, 0, 0, 0, 17, 18, 17, 0, 0, 0, 1, 0, 60, 11,
+};  /* word at +0x20 */
+static const uint32_t gpm2_driver_stats_22[48] = {
+    13, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 1, 9, 0, 0, 0, 0, 0, 0, 1, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};  /* word at +0x22 */
+static const uint32_t gpm2_driver_stats_24[48] = {
+    229, 0, 5, 0, 303, 0, 0, 60, 0, 0, 0, 63, 32, 17, 0, 0,
+    0, 0, 0, 0, 90, 0, 142, 337, 0, 0, 1, 6, 0, 0, 63, 25,
+    22, 5, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 3,
+};  /* word at +0x24 */
+static const uint32_t gpm2_driver_stats_26[48] = {
+    11, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 1, 11, 0, 0, 0, 0, 0, 0, 5, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};  /* word at +0x26 */
+static const uint32_t gpm2_driver_stats_28[48] = {
+    14, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 2, 18, 0, 0, 0, 0, 0, 0, 4, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};  /* word at +0x28 */
+static const uint32_t gpm2_driver_stats_2a[48] = {
+    33, 0, 3, 0, 45, 0, 0, 18, 0, 0, 0, 18, 11, 8, 0, 0,
+    0, 0, 0, 0, 34, 0, 39, 81, 0, 0, 1, 1, 0, 0, 14, 9,
+    12, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 2,
+};  /* word at +0x2a */
+static const uint32_t gpm2_driver_stats_64[48] = {
+    0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};  /* byte at +0x64 */
+
+void gpm2_init_tail_driver_stats(uint8_t *driver_records) {
+    int32_t i;
+    for (i = 0; i < 48; i++) {
+        uint8_t *rec = driver_records + i * GPM2_DRIVER_RECORD_BYTES;
+        uint32_t wage = gpm2_driver_stats_4[i];
+        uint32_t d18 = gpm2_driver_stats_18[i];
+        uint32_t d1c = gpm2_driver_stats_1c[i];
+        int32_t b;
+        for (b = 0; b < 4; b++) {
+            rec[0x04 + b] = (uint8_t)(wage >> (b * 8));
+            rec[0x18 + b] = (uint8_t)(d18 >> (b * 8));
+            rec[0x1c + b] = (uint8_t)(d1c >> (b * 8));
+        }
+        rec[0x0a] = (uint8_t)gpm2_driver_stats_a[i];
+        rec[0x0b] = (uint8_t)gpm2_driver_stats_b[i];
+        rec[0x0c] = (uint8_t)gpm2_driver_stats_c[i];
+        rec[0x0d] = (uint8_t)gpm2_driver_stats_d[i];
+        rec[0x0e] = (uint8_t)(gpm2_driver_stats_e[i] & 0xffu);
+        rec[0x0f] = (uint8_t)gpm2_driver_stats_f[i];
+        rec[0x10] = (uint8_t)gpm2_driver_stats_10[i];
+        rec[0x11] = (uint8_t)gpm2_driver_stats_11[i];
+        rec[0x12] = (uint8_t)gpm2_driver_stats_12[i];
+        rec[0x13] = (uint8_t)gpm2_driver_stats_13[i];
+        rec[0x14] = (uint8_t)gpm2_driver_stats_14[i];
+        rec[0x15] = (uint8_t)gpm2_driver_stats_15[i];
+        rec[0x16] = (uint8_t)gpm2_driver_stats_16[i];
+        rec[0x20] = (uint8_t)gpm2_driver_stats_20[i];
+        rec[0x21] = (uint8_t)(gpm2_driver_stats_20[i] >> 8);
+        rec[0x22] = (uint8_t)gpm2_driver_stats_22[i];
+        rec[0x23] = (uint8_t)(gpm2_driver_stats_22[i] >> 8);
+        rec[0x24] = (uint8_t)gpm2_driver_stats_24[i];
+        rec[0x25] = (uint8_t)(gpm2_driver_stats_24[i] >> 8);
+        rec[0x26] = (uint8_t)gpm2_driver_stats_26[i];
+        rec[0x27] = (uint8_t)(gpm2_driver_stats_26[i] >> 8);
+        rec[0x28] = (uint8_t)gpm2_driver_stats_28[i];
+        rec[0x29] = (uint8_t)(gpm2_driver_stats_28[i] >> 8);
+        rec[0x2a] = (uint8_t)gpm2_driver_stats_2a[i];
+        rec[0x2b] = (uint8_t)(gpm2_driver_stats_2a[i] >> 8);
+        rec[0x64] = (uint8_t)gpm2_driver_stats_64[i];
+        /* Drivers twelve and forty carry two extra fields: a 3000000
+         * dword at +0x2c and byte one at +0x30. */
+        if (i == 12 || i == 40) {
+            rec[0x2c] = (uint8_t)(3000000u & 0xffu);
+            rec[0x2d] = (uint8_t)((3000000u >> 8) & 0xffu);
+            rec[0x2e] = (uint8_t)((3000000u >> 16) & 0xffu);
+            rec[0x2f] = 0;
+            rec[0x30] = 1;
+        }
+    }
+}
+
+
+static const uint8_t gpm2_driver_ordering[48] = {
+    4, 26, 2, 27, 0, 28, 29, 7, 30, 31, 32, 1, 12, 13, 33, 34,
+    35, 19, 36, 18, 20, 6, 22, 23, 37, 38, 39, 40, 41, 42, 5, 21,
+    25, 3, 11, 43, 44, 14, 15, 9, 16, 17, 45, 46, 47, 10, 8, 24
+};
+
+void gpm2_init_tail_driver_ordering(uint8_t *driver_records) {
+    int32_t i;
+    for (i = 0; i < GPM2_DRIVER_RECORD_COUNT; i++) {
+        uint8_t val = i < 48 ? gpm2_driver_ordering[i] : 0;
+        driver_records[i * GPM2_DRIVER_RECORD_BYTES + 0x68] = val;
+    }
+}
+
 int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t difficulty) {
     int32_t fc = a & 7;
     if ((position == 2 || position == 0) && b > 2 && fc < 4) {
@@ -1359,7 +1617,7 @@ void gpm2_init_tail_team_zero_pass(uint8_t *team_records, uint8_t *driver_record
                 }
             }
         }
-        /* Oracle calls 0x474f00(team) here - controlled boundary. */
+        gpm2_init_tail_finance_settle(team_records, driver_records, team);
         rec[0x782] = 0;
         rec[0x783] = 0;
         rec[0x784] = 0;

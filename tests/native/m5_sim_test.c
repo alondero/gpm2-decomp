@@ -92,6 +92,74 @@ static void test_postloop_component_words(void) {
     CHECK(comp[0x54] == 0xaa);
 }
 
+static void test_tail_driver_stats(void) {
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    memset(drivers, 0xaa, sizeof(drivers));
+    gpm2_init_tail_driver_stats(drivers);
+    /* Driver zero: wage 6000000, byte+0xa 35, career words 51/13/229. */
+    CHECK(drivers[0x04] == 0x80 && drivers[0x05] == 0x8d && drivers[0x06] == 0x5b);
+    CHECK(drivers[0x0a] == 35 && drivers[0x0b] == 3 && drivers[0x16] == 4);
+    CHECK(drivers[0x20] == 51 && drivers[0x22] == 13);
+    CHECK(drivers[0x24] == 229 && drivers[0x25] == 0);
+    /* Driver four carries the 12000000 top wage. */
+    {
+        uint8_t *d4 = drivers + 4 * GPM2_DRIVER_RECORD_BYTES;
+        CHECK(d4[0x04] == 0x00 && d4[0x05] == 0x1b && d4[0x06] == 0xb7);
+    }
+    /* Driver twelve: extra 3000000 dword and byte one. */
+    {
+        uint8_t *d12 = drivers + 12 * GPM2_DRIVER_RECORD_BYTES;
+        CHECK(d12[0x2c] == 0xc0 && d12[0x2d] == 0xc6 && d12[0x2e] == 0x2d);
+        CHECK(d12[0x30] == 1);
+    }
+    /* Driver thirteen lacks the extras. */
+    CHECK(drivers[13 * GPM2_DRIVER_RECORD_BYTES + 0x30] == 0xaa);
+    /* Driver forty-eight stays untouched. */
+    CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x04] == 0xaa);
+}
+
+static void test_tail_finance_settle(void) {
+    uint8_t records[14 * 3704];
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    memset(records, 0, sizeof(records));
+    memset(drivers, 0xaa, sizeof(drivers));
+    gpm2_init_tail_driver_assignments(drivers);
+    memset(drivers + 48 * GPM2_DRIVER_RECORD_BYTES, 0, 30 * GPM2_DRIVER_RECORD_BYTES);
+    gpm2_init_tail_finance_settle(records, drivers, 0);
+    /* Seat accumulators zeroed, flag bytes zero: sum is 15625 alone. */
+    CHECK(records[0xe4] == 0 && records[0xec] == 0);
+    CHECK(records[0xfc] == 0x09 && records[0xfd] == 0x3d);
+    CHECK(records[0xfe] == 0 && records[0xff] == 0);
+    /* With a seat flag bit four set and a wage, the share accumulates. */
+    memset(records, 0, sizeof(records));
+    {
+        uint8_t *d5 = drivers + 5 * GPM2_DRIVER_RECORD_BYTES;
+        d5[0x04] = 0x40; d5[0x05] = 0x42; d5[0x06] = 0x0f; /* wage 1000000 */
+        d5[0x07] = 0;
+        d5[0x14] = 0;
+        records[0xf0 + 2 * 4] = 4;
+        gpm2_init_tail_finance_settle(records, drivers, 0);
+        /* share 27, amt = 1000000*27/100/16 = 16875 - above the floor. */
+        CHECK(records[0xe4 + 2 * 4] == (16875 & 0xff));
+        CHECK(records[0xe4 + 2 * 4 + 1] == ((16875 >> 8) & 0xff));
+        /* total: 16875 + 15625 = 32500 */
+        CHECK(records[0xfc] == (32500 & 0xff) && records[0xfd] == ((32500 >> 8) & 0xff));
+    }
+}
+
+static void test_tail_driver_ordering(void) {
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    memset(drivers, 0xaa, sizeof(drivers));
+    gpm2_init_tail_driver_ordering(drivers);
+    CHECK(drivers[0x68] == 4 && drivers[1 * GPM2_DRIVER_RECORD_BYTES + 0x68] == 26);
+    CHECK(drivers[47 * GPM2_DRIVER_RECORD_BYTES + 0x68] == 24);
+    /* Free-agent records beyond the permutation receive the boundary zero. */
+    CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x68] == 0);
+    CHECK(drivers[77 * GPM2_DRIVER_RECORD_BYTES + 0x68] == 0);
+    /* Neighbour bytes stay untouched. */
+    CHECK(drivers[0x67] == 0xaa && drivers[0x69] == 0xaa);
+}
+
 static void test_tail_nibble_pass(void) {
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
     uint8_t comp[13 * 432];
@@ -17234,6 +17302,9 @@ int main(void) {
     test_tail_team_zero_pass();
     test_tail_str26_costs();
     test_tail_nibble_pass();
+    test_tail_driver_ordering();
+    test_tail_finance_settle();
+    test_tail_driver_stats();
     test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();

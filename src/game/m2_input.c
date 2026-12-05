@@ -5804,6 +5804,7 @@ static void gpm2_boot_team_records_init(void) {
          * over disjoint state so the sequencing is unobservable here. */
         gpm2_init_tail_str26_costs(&gpm2_input.str26_table[0], &gpm2_input.career_budget_ref);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
+        gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
         {
             int32_t tail_team;
             for (tail_team = 0; tail_team < GPM2_TEAM_INIT_COUNT; tail_team++) {
@@ -5821,6 +5822,7 @@ static void gpm2_boot_team_records_init(void) {
                                           &gpm2_input.component_table[0][0], tail_team);
             }
         }
+        gpm2_init_tail_driver_ordering(&gpm2_input.driver_records[0][0]);
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {

@@ -436,6 +436,29 @@ int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t diffi
  * at +0x89..+0x8c, fed by the season-copy byte (oracle 0x6ac4d3). */
 void gpm2_init_tail_nibble_pass(uint8_t *component_table, const uint8_t *driver_records,
                                 int32_t team, int32_t seat, int32_t season_byte, int32_t difficulty);
+
+/* Initializer-tail 78-loop: writes the hardcoded driver-ordering
+ * permutation into byte +0x68 of each driver record. Entries 0-47 hold
+ * a genuine permutation of driver indices 0-47; the oracle leaves
+ * entries 48-77 unwritten in its locals so those bytes read adjacent
+ * stack memory - reproduced as zeros, a documented controlled boundary. */
+void gpm2_init_tail_driver_ordering(uint8_t *driver_records);
+
+/* Finance helper 0x474f00: per team, zeroes the three seat wage
+ * accumulators at +0xe4/+0xe8/+0xec, then per driver matching the team
+ * byte applies wage shares when the seat flag bytes at +0xf0+seat*4
+ * carry bits 4 (share 27-2x percent, minimum 10000) or 2 (share 7-x
+ * percent, minimum 5000), and finally stores the seat sum plus 15625
+ * into dword +0xfc. At first init every flag byte is zero so the shares
+ * never accumulate and the observable write is 15625 per team. */
+void gpm2_init_tail_finance_settle(uint8_t *team_records, const uint8_t *driver_records, int32_t team);
+
+/* Tail helper 0x431ca0: hardcoded per-driver statistics for the forty-
+ * eight contracted drivers - wages, career records and ability bytes -
+ * extracted mechanically from the oracle's unrolled constant writes.
+ * Drivers twelve and forty carry an extra 3000000 dword at +0x2c and a
+ * byte one at +0x30. */
+void gpm2_init_tail_driver_stats(uint8_t *driver_records);
 void gpm2_init_postloop_linking(uint8_t *linking_records,
                                 uint8_t *class2_records,
                                 uint8_t *class3_records,
