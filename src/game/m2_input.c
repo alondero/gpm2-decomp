@@ -4838,7 +4838,24 @@ static void gpm2_boot_car_externals_action(void) {
     } else if (control == 2) {
         gpm2_input_tracef("car_externals_action_case case=2 controlled=1");
     } else if (control == 4) {
-        gpm2_input_tracef("car_externals_action_case case=4 target=FUN_00459df0 controlled=1");
+        /* FUN_00459df0 navigation: mode zero increments dword 0x69c998 and
+         * wraps three back to zero, returning one; modes five and seven
+         * resolve through FUN_0050bbd0/FUN_004f9db0 instead. The result
+         * feeds the shared tail epilogue: a one runs the FUN_00453a20 stat
+         * table refresh and FUN_0044ea90(0) redraw, both controlled. */
+        if (gpm2_input.word645d02 == 0) {
+            gpm2_input.dword69c998 = (gpm2_input.dword69c998 + 1) & 0xffffffffu;
+            if (gpm2_input.dword69c998 == 3) {
+                gpm2_input.dword69c998 = 0;
+            }
+            gpm2_input_tracef("car_externals_navigate FUN_00459df0 write69c998=%u result=1",
+                              gpm2_input.dword69c998);
+        } else {
+            gpm2_input_tracef("car_externals_navigate FUN_00459df0 mode=%d controlled=1",
+                              gpm2_input.word645d02);
+        }
+        gpm2_input_tracef("car_externals_navigate_refresh FUN_00453a20 controlled=1");
+        gpm2_input_tracef("car_externals_navigate_redraw FUN_0044ea90 arg=0 controlled=1");
     } else {
         /* Oracle default case at 0x4587bf: controls above four dispatch
          * through the metadata dword at control record offset 0x1c (the

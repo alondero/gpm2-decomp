@@ -2058,6 +2058,46 @@ def test_car_externals_rowclick_enters_part_detail(boottrace_process):
     )
 
 
+def test_car_externals_navigation_cycles_part_index(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 220)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=1 highlight=1", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 220)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 220)
+    wait_for_trace(TRACE, "car_externals_ready mode=11", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord(" "))
+    post_key(hwnd, WM_KEYUP, ord(" "))
+    lines = wait_for_trace(TRACE, "car_externals_navigate FUN_00459df0 write69c998=1 result=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_externals_action FUN_004585a0 active=4",
+            "car_externals_navigate FUN_00459df0 write69c998=1 result=1",
+        ],
+    )
+
+    post_key(hwnd, WM_KEYDOWN, ord(" "))
+    post_key(hwnd, WM_KEYUP, ord(" "))
+    wait_for_trace(TRACE, "car_externals_navigate FUN_00459df0 write69c998=2 result=1", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord(" "))
+    post_key(hwnd, WM_KEYUP, ord(" "))
+    lines = wait_for_trace_count(TRACE, "car_externals_navigate FUN_00459df0 write69c998=0 result=1", 1, process)
+    assert_ordered(
+        lines,
+        [
+            "car_externals_navigate FUN_00459df0 write69c998=2 result=1",
+            "car_externals_navigate FUN_00459df0 write69c998=0 result=1",
+        ],
+    )
+
+
 def test_car_menu_row5_case2_helper_panel(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
