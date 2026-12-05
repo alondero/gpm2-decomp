@@ -414,6 +414,16 @@ void gpm2_init_tail_team_zero_pass(uint8_t *team_records, uint8_t *driver_record
 /* Skill-row scan shared with oracle helper 0x4c9950: index of the first
  * 0x10 baseline byte in the row, zero through sixteen. */
 int32_t gpm2_team_skill_scan(const uint8_t *rec, int32_t row);
+uint8_t gpm2_team_skill_gate_row(int32_t row);
+
+/* Gate helpers 0x49d1f0 and 0x49d290 plus the controlled-team enhancement
+ * block at 0x430751. */
+int32_t gpm2_component_affords(const uint8_t *component_table, int32_t team, int32_t slot,
+                               int32_t amount);
+int32_t gpm2_component_weight_gate(const uint8_t *component_table, const uint8_t *team_records,
+                                   const uint8_t *track_table, int32_t team, int32_t slot);
+void gpm2_init_tail_enhancements(uint8_t *team_records, uint8_t *component_table,
+                                 const uint8_t *track_table, gpm2_rng_t *rng);
 
 /* Tail helper 0x430f10: per stride-26 entry, word +0 receives fourteen,
  * dword +2 zero, and the type word at +0xc selects one of five static

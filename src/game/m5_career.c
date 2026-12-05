@@ -1668,6 +1668,88 @@ void gpm2_init_staff_seed_sentinels(uint8_t *staff_table) {
  * characteristic of the track indexed by the team-record byte at +0x15,
  * flag bonuses from component word +0x14 - bits zero through eight adding
  * 8,3,5,2,2,5,7,3,8 - and the final constant 0xe8. */
+
+/* Gate helper 0x49d1f0: threshold from component byte+2 scaled by twenty-five
+ * plus 0x294, with ten added when the component word at +0x2a is six or twenty
+ * when it is five. Returns one when the threshold is at least the supplied
+ * amount. */
+int32_t gpm2_component_affords(const uint8_t *component_table, int32_t team, int32_t slot,
+                               int32_t amount) {
+    const uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+    int32_t threshold = comp[0x02] * 25 + 0x294;
+    int32_t w = (int16_t)(comp[0x2a] | (comp[0x2b] << 8));
+    if (w == 6) {
+        threshold += 10;
+    } else if (w == 5) {
+        threshold += 20;
+    }
+    return threshold >= amount ? 1 : 0;
+}
+
+/* Gate helper 0x49d290: weighted sum of component bytes - byte+1 by fourteen,
+ * byte+0x11 by ten, byte+0xc by twenty-five, byte+0xb by eighteen - compared
+ * against the team track word+2 characteristic minus 600. Returns one when
+ * the weight is at least that reduced threshold. */
+int32_t gpm2_component_weight_gate(const uint8_t *component_table, const uint8_t *team_records,
+                                   const uint8_t *track_table, int32_t team, int32_t slot) {
+    const uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+    const uint8_t *teamrec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    const uint8_t *tent = track_table + teamrec[0x15] * 32;
+    int32_t weight = comp[0x01] * 14 + comp[0x11] * 10 + comp[0x0c] * 25 + comp[0x0b] * 18;
+    int32_t trackw2 = (int16_t)(tent[0x02] | (tent[0x03] << 8));
+    return weight >= trackw2 - 0x258 ? 1 : 0;
+}
+
+/* Controlled-team enhancement block at 0x430751-0x430908: for every team
+ * except the controlled one (team-record byte +0x1b equal one) and each seat,
+ * weak components are enhanced. When the first gate fails, row two and row
+ * six of the skill matrix gain their next sequential stat index bounded by
+ * the gate caps, incrementing component bytes +2 and +6. When the second
+ * gate fails, a rand-driven row choice - zero to row eleven, one to row
+ * twelve, two to row seventeen, otherwise row one - gains the same, with the
+ * component byte matching the chosen row incremented. */
+void gpm2_init_tail_enhancements(uint8_t *team_records, uint8_t *component_table,
+                                 const uint8_t *track_table, gpm2_rng_t *rng) {
+    static const uint8_t rowmap[4] = { 0xb, 0xc, 0x11, 1 };
+    int32_t team;
+    for (team = 0; team < 14; team++) {
+        uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+        int32_t seat;
+        if (rec[0x1b] == 1) {
+            continue;
+        }
+        for (seat = 0; seat < 3; seat++) {
+            const uint8_t *tent = track_table + rec[0x15] * 32;
+            int32_t trackw2 = (int16_t)(tent[0x02] | (tent[0x03] << 8));
+            uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + seat * GPM2_COMPONENT_SLOT_STRIDE;
+            if (!gpm2_component_affords(component_table, team, seat, trackw2)) {
+                int32_t scan = gpm2_team_skill_scan(rec, 2);
+                if ((int32_t)gpm2_team_skill_gate_row(2) - 1 > scan) {
+                    scan++;
+                    rec[0x63c + 2 * 16 + scan] = (uint8_t)scan;
+                    comp[0x02]++;
+                }
+                scan = gpm2_team_skill_scan(rec, 6);
+                if ((int32_t)gpm2_team_skill_gate_row(6) - 1 > scan) {
+                    scan++;
+                    rec[0x63c + 6 * 16 + scan] = (uint8_t)scan;
+                    comp[0x06]++;
+                }
+            }
+            if (!gpm2_component_weight_gate(component_table, team_records, track_table, team, seat)) {
+                int32_t roll = gpm2_rand_below(rng, 4);
+                int32_t row = roll < 3 ? rowmap[roll] : 1;
+                int32_t scan = gpm2_team_skill_scan(rec, row);
+                if ((int32_t)gpm2_team_skill_gate_row(row) - 1 > scan) {
+                    scan++;
+                    rec[0x63c + row * 16 + scan] = (uint8_t)scan;
+                    comp[row]++;
+                }
+            }
+        }
+    }
+}
+
 int32_t gpm2_component_value(const uint8_t *component_table, const uint8_t *staff_table,
                              const uint8_t *team_records, const uint8_t *track_table,
                              int32_t team, int32_t slot) {
@@ -1935,13 +2017,25 @@ void gpm2_init_tail_str26_costs(uint8_t *table, uint32_t *budget_out) {
 }
 
 int32_t gpm2_team_skill_scan(const uint8_t *rec, int32_t row) {
+    /* Oracle helper 0x4c9950: matrix rows live at teamrec+0x63c because the
+     * record base is 0x69eb30 - the oracle scan sums 0x69eb30 and 0x63c. It
+     * scans for the first surviving 0x10 baseline
+     * entry and returns one less than its index - the last filled position,
+     * or minus one for an empty row. When no 0x10 survives the oracle falls
+     * out of the loop with an unspecified register; sixteen is returned here
+     * as the controlled boundary, which no first-init row can reach because
+     * the gate caps are below sixteen. */
     int32_t k;
     for (k = 0; k < 16; k++) {
         if (rec[0x63c + row * 16 + k] == 0x10) {
-            break;
+            return k - 1;
         }
     }
-    return k;
+    return 16;
+}
+
+uint8_t gpm2_team_skill_gate_row(int32_t row) {
+    return gpm2_team_skill_gate[row];
 }
 
 void gpm2_init_tail_team_zero_pass(uint8_t *team_records, uint8_t *driver_records) {
