@@ -113,6 +113,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004158D2, bytes.fromhex("68 20 5b 41 00"))
         self.assert_bytes_at_va(0x004158D7, bytes.fromhex("68 b0 59 41 00"))
 
+    def test_row3_navigation_entry(self):
+        # Table entry five at 0x46b301: push dword 0x69c998, call the shared
+        # navigation helper FUN_00459df0, and a nonzero result runs the
+        # redraw epilogue FUN_0046aad0 plus FUN_0044ea90(0).
+        self.assert_bytes_at_va(0x0046B301, bytes.fromhex("a1 98 c9 69 00"))
+        self.assert_bytes_at_va(0x0046B307, bytes.fromhex("e8 e4 ea fe ff"))
+        self.assert_bytes_at_va(0x0046B317, bytes.fromhex("e8 b4 f7 ff ff"))
+
     def test_season_end_points_and_race_count_evidence(self):
         self.assert_bytes_at_va(0x004BE3FE, bytes.fromhex("83 f8 0d"))
         self.assert_bytes_at_va(0x004C5ECD, bytes.fromhex("fe 80 52 db 6a 00"))

@@ -4361,6 +4361,25 @@ static void gpm2_boot_car_menu_row3_action(void) {
         }
     } else if (control == 0) {
         gpm2_input_tracef("car_menu_row3_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 4) {
+        /* Table entry five at 0x46b301: FUN_00459df0(dword 0x69c998) - the
+         * same navigation helper the externals screen uses. Mode zero
+         * increments the index wrapping three back to zero and returns one;
+         * a nonzero result runs the redraw epilogue FUN_0046aad0 plus
+         * FUN_0044ea90(0), both controlled. */
+        if (gpm2_input.word645d02 == 0) {
+            gpm2_input.dword69c998 = (gpm2_input.dword69c998 + 1) & 0xffffffffu;
+            if (gpm2_input.dword69c998 == 3) {
+                gpm2_input.dword69c998 = 0;
+            }
+            gpm2_input_tracef("car_menu_row3_navigate FUN_00459df0 write69c998=%u result=1",
+                              gpm2_input.dword69c998);
+            gpm2_input_tracef("car_menu_row3_navigate_refresh FUN_0046aad0 controlled=1");
+            gpm2_input_tracef("car_menu_row3_navigate_redraw FUN_0044ea90 arg=0 controlled=1");
+        } else {
+            gpm2_input_tracef("car_menu_row3_navigate FUN_00459df0 mode=%d controlled=1",
+                              gpm2_input.word645d02);
+        }
     } else {
         gpm2_input_tracef("car_menu_row3_action_case case=%d controlled=1", control);
     }
