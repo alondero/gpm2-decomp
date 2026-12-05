@@ -2505,6 +2505,68 @@ def test_car_menu_row3_gauge_click_writes_angle(boottrace_process):
     )
 
 
+def test_car_menu_row3_hstrip_position_conversion(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    lines = wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+    # The horizontal strip position initialises from the component word at
+    # +0x2c through (stat * 127 * 4) floor-divided by 128 plus 0x18: the
+    # genuine first-init signed stat -5 produces position 4.
+    assert_ordered(lines, ["car_menu_row3_hstripinit write68118c=4 stat2c=-5"])
+
+    # Metadata 35 is the wide horizontal rowhelper strip at
+    # [32,357]-[541,378]: clicking its unobstructed segment at (210, 365)
+    # sets the position from mouse_x - 8 = 202, converting back through
+    # (202 - 24) * 128 / 508 = 44 with the [0,128] clamp.
+    post_mouse(hwnd, WM_MOUSEMOVE, 210, 365)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 210, 365)
+    lines = wait_for_trace(TRACE, "car_menu_row3_hstrip meta=35", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_hstrip meta=35 position=202 stat2c=44",
+        ],
+    )
+
+
+def test_car_menu_row3_wrapangle_gauge(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # Metadata 32 is the rowhelper rotary gauge at x=449 y=262 width=90
+    # height=90: clicking (530, 280) computes atan2(-21, 37) scaled by the
+    # -57.0 constant at 0x7140a0, truncated through _ftol to exactly 29.
+    # The bit-one bracket is active on the type-9 mouse-down, so cost 1 is
+    # deducted from the genuine first-init budget 102.
+    post_mouse(hwnd, WM_MOUSEMOVE, 530, 280)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 530, 280)
+    lines = wait_for_trace(TRACE, "car_menu_row3_wrapangle meta=32", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_wrapgauge meta=32 cost=1 budget=102 deduct=1",
+            "car_menu_row3_wrapangle meta=32 written=29 old=90",
+        ],
+    )
+
+
 def test_car_menu_row3_slider_arrows_clamp_position(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

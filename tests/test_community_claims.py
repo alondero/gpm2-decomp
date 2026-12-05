@@ -251,6 +251,39 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046CDAB, bytes.fromhex("2b 05 60 0f 68 00"))
         self.assert_bytes_at_va(0x0046CDCC, bytes.fromhex("66 89 84 11 f2 47 6b 00"))
 
+        # The horizontal-strip cluster initialises dword 0x68118c from the
+        # signed component word at +0x2c through the x*127*4 scaling and the
+        # cdq/and-0x7f/add/sar rounding sequence plus 0x18; case 0x23 sets
+        # the position from mouse_x - 8, cases 0x24/0x25 add/subtract 3,
+        # and the tail converts back through (position - 0x18) << 7 idiv
+        # 0x1fc before writing the word.
+        self.assert_bytes_at_va(0x0046AAF3, bytes.fromhex("0f bf 84 08 ac 47 6b 00"))
+        self.assert_bytes_at_va(0x0046AB06, bytes.fromhex("83 e2 7f"))
+        self.assert_bytes_at_va(0x0046AB0B, bytes.fromhex("c1 f8 07"))
+        self.assert_bytes_at_va(0x0046AB11, bytes.fromhex("a3 8c 11 68 00"))
+        self.assert_bytes_at_va(0x0046C718, bytes.fromhex("83 e8 08"))
+        self.assert_bytes_at_va(0x0046C73B, bytes.fromhex("83 2d 8c 11 68 00 03"))
+        self.assert_bytes_at_va(0x0046C760, bytes.fromhex("83 05 8c 11 68 00 03"))
+        self.assert_bytes_at_va(0x0046C79A, bytes.fromhex("b9 fc 01 00 00"))
+        self.assert_bytes_at_va(0x0046C7A0, bytes.fromhex("f7 f9"))
+        self.assert_bytes_at_va(0x0046C7CF, bytes.fromhex("66 89 01"))
+
+        # The wrapping-angle cluster addresses the component word at +0x1a:
+        # cases 0x1e/0x1f decrement/increment with wraparound (adding 0x168
+        # below -180, subtracting above 0xb4), and case 0x20 is the
+        # rowhelper-32 rotary computing atan2 of the mouse offsets from
+        # (0x1ed, 0x12d) scaled by the -57.0 double constant at 0x7140a0.
+        self.assert_bytes_at_va(0x0046C457, bytes.fromhex("83 c0 1a"))
+        self.assert_bytes_at_va(0x0046C474, bytes.fromhex("66 ff 08"))
+        self.assert_bytes_at_va(0x0046C47D, bytes.fromhex("3d 4c ff ff ff"))
+        self.assert_bytes_at_va(0x0046C48E, bytes.fromhex("05 68 01 00 00"))
+        self.assert_bytes_at_va(0x0046C4B4, bytes.fromhex("3d b4 00 00 00"))
+        self.assert_bytes_at_va(0x0046C555, bytes.fromhex("2d ed 01 00 00"))
+        self.assert_bytes_at_va(0x0046C571, bytes.fromhex("2d 2d 01 00 00"))
+        self.assert_bytes_at_va(0x0046C588, bytes.fromhex("e8 c1 d6 0c 00"))
+        self.assert_bytes_at_va(0x0046C590, bytes.fromhex("dc 0d a0 40 71 00"))
+        self.assert_bytes_at_va(0x0046C596, bytes.fromhex("e8 a1 d6 0c 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

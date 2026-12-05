@@ -188,6 +188,7 @@ typedef struct {
     uint32_t dword69c998;
     int32_t dword69c99c;
     int32_t dword680f60;
+    int32_t dword68118c;
     int32_t dword6909e0;
     int32_t dword68040c_partdetail;
     uint32_t teamswitch_original68040c;
@@ -4420,7 +4421,126 @@ static void gpm2_boot_car_menu_row3_action(void) {
             else if (metadata == 0x16) { statoff = 0x18; direction = -1; bound = 0; cost = 1; }
             else if (metadata == 0x28) { statoff = 0x76; direction = 1; bound = 999; cost = 5; }
             else if (metadata == 0x29) { statoff = 0x76; direction = -1; bound = 0; cost = 5; }
-            if (metadata == 0x34) {
+            if (metadata == 0x1e || metadata == 0x1f || metadata == 0x20) {
+                /* The wrapping-angle cluster on the component word at
+                 * +0x1a: cases 0x1e/0x1f are the type-4 arrows
+                 * decrementing/incrementing with wraparound past +/-180
+                 * (adding 0x168 below -180, subtracting 0x169 above 180),
+                 * case 0x20 is the rowhelper-32 rotary gauge computing
+                 * atan2(mouse_y - 0x12d, mouse_x - 0x1ed) scaled by the
+                 * -57.0 double constant at 0x7140a0 through the atan2/_ftol
+                 * CRT thunks. The shared tail snaps values landing inside
+                 * the (-105, -70) deadzone to the nearer boundary based on
+                 * the previous value. */
+                int32_t team5 = (int32_t)gpm2_input.dword69c994;
+                int32_t car5 = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp5 = &gpm2_input.component_table[team5][0] + car5 * 144;
+                int16_t oldstat = (int16_t)(comp5[0x1a] | (comp5[0x1b] << 8));
+                int16_t stat = oldstat;
+                int32_t mutated = 0;
+                if (metadata == 0x1e) {
+                    stat = (int16_t)(stat - 1);
+                    if (stat < -180) {
+                        stat = (int16_t)(stat + 0x168);
+                    }
+                    mutated = 1;
+                } else if (metadata == 0x1f) {
+                    stat = (int16_t)(stat + 1);
+                    if (stat > 180) {
+                        stat = (int16_t)(stat - 0x169);
+                    }
+                    mutated = 1;
+                } else {
+                    int32_t proceed = 0;
+                    if ((gpm2_input.input_flags & 1) != 0) {
+                        uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                        int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                            ((uint32_t)teamrec[0x607] << 8) |
+                            ((uint32_t)teamrec[0x608] << 16) |
+                            ((uint32_t)teamrec[0x609] << 24));
+                        if (budget >= 1) {
+                            uint32_t remaining = (uint32_t)(budget - 1);
+                            teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                            teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                            teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                            teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                            proceed = 1;
+                            gpm2_input_tracef("car_menu_row3_wrapgauge meta=32 cost=1 budget=%d deduct=1", budget);
+                        }
+                    }
+                    if (!proceed) {
+                        proceed = 1;
+                    }
+                    if (proceed) {
+                        double dx = (double)((gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0) - 0x1ed);
+                        double dy = (double)((gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0) - 0x12d);
+                        double angled = atan2(dy, dx) * -57.0;
+                        stat = (int16_t)angled;
+                        mutated = 1;
+                    }
+                }
+                if (mutated) {
+                    if (stat > -105 && stat < -70) {
+                        if (oldstat < -105) {
+                            stat = -105;
+                        } else if (oldstat > -70) {
+                            stat = -70;
+                        } else {
+                            stat = oldstat;
+                        }
+                    }
+                    comp5[0x1a] = (uint8_t)(stat & 0xff);
+                    comp5[0x1b] = (uint8_t)((stat >> 8) & 0xff);
+                    gpm2_input_tracef("car_menu_row3_wrapangle meta=%d written=%d old=%d",
+                                      metadata, stat, oldstat);
+                }
+            } else if (metadata == 0x23 || metadata == 0x24 || metadata == 0x25) {
+                /* The horizontal-strip cluster: case 0x23 (the wide
+                 * rowhelper) sets the position dword 0x68118c directly from
+                 * mouse_x - 8, cases 0x24/0x25 are the type-zero arrow
+                 * buttons incrementing/decrementing by 3 behind word gates
+                 * (0x24 requires stat < 0x80, 0x25 requires stat > 0). The
+                 * shared tail clamps the position into [0x1b, 0x214] and
+                 * converts back through (position - 0x18) * 128 / 0x1fc
+                 * clamped [0, 0x80] before writing the component word
+                 * at +0x2c. */
+                int32_t team4 = (int32_t)gpm2_input.dword69c994;
+                int32_t car4 = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp4 = &gpm2_input.component_table[team4][0] + car4 * 144;
+                int16_t stat = (int16_t)(comp4[0x2c] | (comp4[0x2d] << 8));
+                if (metadata == 0x23) {
+                    gpm2_input.dword68118c = (gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0) - 8;
+                } else if (metadata == 0x25 && stat > 0) {
+                    gpm2_input.dword68118c -= 3;
+                } else if (metadata == 0x24 && stat < 0x80) {
+                    gpm2_input.dword68118c += 3;
+                }
+                if (gpm2_input.dword68118c >= 0x214) {
+                    gpm2_input.dword68118c = 0x214;
+                }
+                if (gpm2_input.dword68118c <= 0x1b) {
+                    gpm2_input.dword68118c = 0x1b;
+                }
+                {
+                    int32_t converted = (gpm2_input.dword68118c - 0x18) * 128;
+                    int32_t stat_new;
+                    if (converted >= 0) {
+                        stat_new = converted / 0x1fc;
+                    } else {
+                        stat_new = -((-converted + 0x1fb) / 0x1fc);
+                    }
+                    if (stat_new >= 0x80) {
+                        stat_new = 0x80;
+                    }
+                    if (stat_new < 0) {
+                        stat_new = 0;
+                    }
+                    comp4[0x2c] = (uint8_t)(stat_new & 0xff);
+                    comp4[0x2d] = (uint8_t)((stat_new >> 8) & 0xff);
+                    gpm2_input_tracef("car_menu_row3_hstrip meta=%d position=%d stat2c=%d",
+                                      metadata, gpm2_input.dword68118c, stat_new);
+                }
+            } else if (metadata == 0x34) {
                 /* Metadata 52 is the vertical strip click: input flag bit
                  * one gates a cost-5 deduction through FUN_004c17b0, and
                  * when the deduction succeeds - or the check-only zero-cost
@@ -4957,6 +5077,19 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
         int32_t car = (int32_t)gpm2_input.dword69c998;
         uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
         int16_t stat72 = (int16_t)(comp[0x72] | (comp[0x73] << 8));
+        {
+            int16_t stat2c = (int16_t)(comp[0x2c] | (comp[0x2d] << 8));
+            int32_t scaled = stat2c * 127 * 4;
+            int32_t divided;
+            if (scaled >= 0) {
+                divided = scaled / 128;
+            } else {
+                divided = -((-scaled + 127) / 128);
+            }
+            gpm2_input.dword68118c = divided + 0x18;
+            gpm2_input_tracef("car_menu_row3_hstripinit write68118c=%d stat2c=%d",
+                              gpm2_input.dword68118c, stat2c);
+        }
         gpm2_input.dword680f60 = 0x152 - stat72;
         gpm2_input_tracef("car_menu_row3_sliderinit write680f60=%d stat72=%d",
                           gpm2_input.dword680f60, stat72);
