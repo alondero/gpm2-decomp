@@ -4171,10 +4171,43 @@ static void gpm2_boot_car_menu_row2_entry(void) {
     gpm2_boot_car_menu_row2_populate(mode);
 }
 
+/* FUN_00459890 car-menu row-2 action dispatch. The oracle reads the active
+ * control from dword 0x717610 and jumps directly through the five-entry
+ * table at 0x459db9. Case zero delegates to FUN_00409dc0(0) in modes other
+ * than five and seven; case one branches to FUN_00462e60(2) in mode six and
+ * FUN_0045ebd0 otherwise; case three is the exit case: mode zero runs the
+ * shared FUN_00453950 back path (zeroing the mode word and re-entering the
+ * main interface), mode five routes through FUN_005135d0, mode six
+ * FUN_00477b50, mode seven FUN_00467da0 and the remaining modes
+ * FUN_00480000(mode); case four resolves FUN_00459df0(dword 0x69c998).
+ * Only the mode-zero exit path is reconstructed. */
+static void gpm2_boot_car_menu_row2_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("car_menu_row2_action FUN_00459890 active=%d", control);
+    if (control == 3) {
+        if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("car_menu_row2_back FUN_00453950 write645d02=0 target=FUN_0040b0a0");
+            gpm2_input.word645d02 = 0;
+            gpm2_boot_main_interface_entry();
+        } else if (gpm2_input.word645d02 == 5) {
+            gpm2_input_tracef("car_menu_row2_back_mode5 target=FUN_005135d0 controlled=1");
+        } else if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_menu_row2_back_mode6 target=FUN_00477b50 controlled=1");
+        } else if (gpm2_input.word645d02 == 7) {
+            gpm2_input_tracef("car_menu_row2_back_mode7 target=FUN_00467da0 controlled=1");
+        } else {
+            gpm2_input_tracef("car_menu_row2_back_mode%d target=FUN_00480000 controlled=1",
+                              gpm2_input.word645d02);
+        }
+    } else {
+        gpm2_input_tracef("car_menu_row2_action_case case=%d controlled=1", control);
+    }
+}
+
 /* FUN_00458d90 car-menu row-2 population. A three-by-three digit-keyed
  * parts grid: local x table 135/300/465 repeating and y table
  * 119/119/119/215/215/215/310/310/310. Registration uses draw
- * FUN_00459890 and action FUN_00459110 with the mode-5/7 fallback
+ * FUN_00459110 and action FUN_00459890 with the mode-5/7 fallback
  * FUN_00407550 versus FUN_0040bd00 otherwise. Mode six creates two
  * letter-keyed controls instead of the normal pair; the normal path
  * creates the key-0x6c image control, then the resource-0x19e7 key-0x70
@@ -4195,12 +4228,12 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
     (void)mode;
     gpm2_input_tracef("car_menu_row2_populate_entry FUN_00458d90");
     if (mode == 5 || mode == 7) {
-        gpm2_input_tracef("car_menu_row2_init FUN_0044e0e0 draw=FUN_00459890 action=FUN_00459110 fallback=FUN_00407550");
+        gpm2_input_tracef("car_menu_row2_init FUN_0044e0e0 draw=FUN_00459110 action=FUN_00459890 fallback=FUN_00407550");
     } else {
-        gpm2_input_tracef("car_menu_row2_init FUN_0044e0e0 draw=FUN_00459890 action=FUN_00459110 fallback=FUN_0040bd00");
+        gpm2_input_tracef("car_menu_row2_init FUN_0044e0e0 draw=FUN_00459110 action=FUN_00459890 fallback=FUN_0040bd00");
     }
-    gpm2_input_control_init(gpm2_input_noop, "FUN_00459890",
-                            gpm2_input_noop, "FUN_00459110",
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00459110",
+                            gpm2_boot_car_menu_row2_action, "FUN_00459890",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     if (mode == 6) {
         index = gpm2_input_control_create_core(0, "", 570, 359, 4, 0x71, 0, -9, 0);
@@ -4516,7 +4549,7 @@ static void gpm2_boot_car_menu_row6_entry(void) {
 
 /* FUN_00461900 car-menu row-6 population. The local key table is nine
  * digit/letter pairs (1q 2w 3e 4r 5t 6y 7u 8i 9o). Registration uses
- * draw FUN_00462210 and action FUN_00461b80 with fallback FUN_0040bd00.
+ * draw FUN_00461b80 and action FUN_00462210 with fallback FUN_0040bd00.
  * The key-0x400d back control is followed by a team-dependent control —
  * key 0x4027 image 9 when the viewed team is zero, key 0x4025 image 7
  * otherwise — then the flags-8 key-0x3d and flags-0x10 key-0x2d strip
@@ -4540,9 +4573,9 @@ static void gpm2_boot_car_menu_row6_populate(void) {
     int32_t row;
     int32_t team_index = (int32_t)gpm2_input.dword69c994;
     gpm2_input_tracef("car_menu_row6_populate_entry FUN_00461900");
-    gpm2_input_tracef("car_menu_row6_init FUN_0044e0e0 draw=FUN_00462210 action=FUN_00461b80 fallback=FUN_0040bd00");
-    gpm2_input_control_init(gpm2_input_noop, "FUN_00462210",
-                            gpm2_input_noop, "FUN_00461b80",
+    gpm2_input_tracef("car_menu_row6_init FUN_0044e0e0 draw=FUN_00461b80 action=FUN_00462210 fallback=FUN_0040bd00");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_00461b80",
+                            gpm2_input_noop, "FUN_00462210",
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 1, 1, 0);
     gpm2_input_tracef("car_menu_row6_create index=%d key=16397 x=570 y=409 image=1", index);
