@@ -30,6 +30,31 @@ static int failures = 0;
     } \
 } while (0)
 
+static void test_personnel_class3_init(void) {
+    uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t class1[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
+    uint8_t teams[14 * GPM2_TEAM_RECORD_BYTES];
+    gpm2_rng_t rng;
+    memset(records, 0xaa, sizeof(records));
+    memset(class1, 0, sizeof(class1));
+    memset(teams, 0, sizeof(teams));
+    class1[0x01] = 2;
+    teams[2 * GPM2_TEAM_RECORD_BYTES + GPM2_TEAM_BYTE_773] = 3;
+    gpm2_msvc_srand(&rng, 1u);
+    gpm2_init_personnel_class3(records, class1, teams, &rng);
+    CHECK(records[0x00] == 0);
+    CHECK(records[0x01] == 0 && records[0x02] == 0);
+    /* Wage uses the record's own team byte: team 0 byte is zero, so 55000. */
+    CHECK(records[0x04] == (uint8_t)(55000u & 0xffu) && records[0x05] == (uint8_t)((55000u >> 8) & 0xffu));
+    CHECK(records[0x0e] == 27 && records[0x0f] == 0);
+    /* Byte 0x10 uses class-one's byte: team 2 has byte 3. */
+    CHECK(records[0x10] == 6);
+    CHECK(records[0x1c] == 3 && records[0x1d] == 0);
+    CHECK(records[0x26] == (uint8_t)(15000u & 0xffu) && records[0x27] == (uint8_t)((15000u >> 8) & 0xffu));
+    CHECK(records[0x26 + 4] == (uint8_t)(20000u & 0xffu) && records[0x27 + 4] == (uint8_t)((20000u >> 8) & 0xffu));
+}
+
+
 static void test_personnel_class1_init(void) {
     uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
     uint8_t teams[14 * GPM2_TEAM_RECORD_BYTES];
@@ -17437,6 +17462,7 @@ int main(void) {
     test_driver_baseline_init();
     test_personnel_class1_init();
     test_personnel_class2_init();
+    test_personnel_class3_init();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;

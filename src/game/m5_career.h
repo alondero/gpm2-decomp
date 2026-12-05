@@ -272,4 +272,14 @@ void gpm2_init_personnel_class1(uint8_t *personnel_records, const uint8_t *team_
  * word overwrite is 2. */
 void gpm2_init_personnel_class2(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng);
 
+
+/* Personnel-class-three initialization, the third 32-record loop at
+ * 0x42deb9 targeting table 0x6ad150. Same record geometry as class one;
+ * the wage lookup reads the record's own just-written team byte while
+ * the byte-0x10 lookup reads through the class-one record (both values
+ * are the same assignment in oracle order); wage 55000 -
+ * teambyte*2000, rand word adds 27, inner dword array starts at 15000
+ * stepping 5000, final word overwrite 3. */
+void gpm2_init_personnel_class3(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng);
+
 #endif
