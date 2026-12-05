@@ -3585,13 +3585,6 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
  * against flat state. */
 /* Oracle static per-slot label bytes at 0x715f80, extracted from the
  * pinned executable data section. */
-/* Flat models of the personnel record tables scanned by the team-menu
- * entry lookups: three 32-record tables with stride 76 at oracle
- * 0x6b3d31/0x6ac4e1/0x6ad151 and one stride-78 table at 0x69d241. */
-static uint8_t gpm2_career_bytes6b3d31[76 * 32];
-static uint8_t gpm2_career_bytes6ac4e1[76 * 32];
-static uint8_t gpm2_career_bytes6ad151[76 * 32];
-static uint8_t gpm2_career_bytes69d241[78 * 32];
 
 static const uint8_t gpm2_oracle_bytes715f80[64] = {
     0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x07,0x06,
@@ -5173,19 +5166,19 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
     gpm2_input_tracef("team_menu_entry FUN_0041b090 mode=%d", mode);
     gpm2_input_tracef("team_menu_entry_init target=FUN_0041e2a0 controlled=1");
     if (mode == 4) {
-        result = gpm2_boot_personnel_scan(gpm2_career_bytes6b3d31, 76, (int32_t)gpm2_input.word6dc7e0);
+        result = gpm2_boot_personnel_scan(&gpm2_input.personnel_records1[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
         gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441650",
                           (int32_t)gpm2_input.word6dc7e0, result);
     } else if (mode == 5) {
-        result = gpm2_boot_personnel_scan(gpm2_career_bytes6ac4e1, 76, (int32_t)gpm2_input.word6dc7e0);
+        result = gpm2_boot_personnel_scan(&gpm2_input.personnel_records2[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
         gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_004416b0",
                           (int32_t)gpm2_input.word6dc7e0, result);
     } else if (mode == 6) {
-        result = gpm2_boot_personnel_scan(gpm2_career_bytes6ad151, 76, (int32_t)gpm2_input.word6dc7e0);
+        result = gpm2_boot_personnel_scan(&gpm2_input.personnel_records3[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
         gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441710",
                           (int32_t)gpm2_input.word6dc7e0, result);
     } else {
-        result = gpm2_boot_personnel_scan(gpm2_career_bytes69d241, 78, (int32_t)gpm2_input.word6dc7e0);
+        result = gpm2_boot_personnel_scan(&gpm2_input.personnel_records4[0][1], GPM2_PERSONNEL_CLASS4_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
         gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441770",
                           (int32_t)gpm2_input.word6dc7e0, result);
     }
