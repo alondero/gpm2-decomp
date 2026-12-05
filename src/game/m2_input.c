@@ -4565,7 +4565,18 @@ static void gpm2_boot_car_menu_row6_action(void) {
     } else if (control == 0) {
         gpm2_input_tracef("car_menu_row6_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
     } else if (control == 2) {
-        gpm2_input_tracef("car_menu_row6_action_case case=2 teamview_toggle controlled=1");
+        /* Oracle team-view toggle: zero becomes eleven/seven, nonzero
+         * becomes zero/nine, then the population is re-invoked. */
+        if (gpm2_input.dword69c994 == 0) {
+            gpm2_input.dword69c994 = 0xb;
+            gpm2_input.dword69c998 = 7;
+            gpm2_input_tracef("car_menu_row6_teamview write69c994=11 write69c998=7");
+        } else {
+            gpm2_input.dword69c994 = 0;
+            gpm2_input.dword69c998 = 9;
+            gpm2_input_tracef("car_menu_row6_teamview write69c994=0 write69c998=9");
+        }
+        gpm2_boot_car_menu_row6_populate();
     } else {
         gpm2_input_tracef("car_menu_row6_action_case case=%d controlled=1", control);
     }
