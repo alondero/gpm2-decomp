@@ -1240,10 +1240,9 @@ def test_car_internals_part_detail_option_rows(boottrace_process):
             "car_internals_part_detail_value FUN_00456dc0 controlled=1 result=0",
             "car_internals_part_detail_highlight index=0 write6909e0=0",
             "car_internals_part_detail_option_row option=0 index=3 value=0 type=10 left=182 top=88 right=248 bottom=156",
-            "car_internals_part_detail_option_row option=1 index=4 value=0 type=10 left=251 top=88 right=317 bottom=156",
-            "car_internals_part_detail_option_row option=4 index=7 value=0 type=10 left=182 top=157 right=248 bottom=225",
-            "car_internals_part_detail_option_row option=15 index=18 value=0 type=10 left=389 top=283 right=455 bottom=351",
-            "car_internals_part_detail_rows_complete count=16",
+            "car_internals_part_detail_option_row option=1 index=4 value=1 type=10 left=251 top=88 right=317 bottom=156",
+            "car_internals_part_detail_option_row option=2 index=5 value=2 type=10 left=320 top=88 right=386 bottom=156",
+            "car_internals_part_detail_rows_complete count=3",
         ],
     )
 
@@ -1266,25 +1265,27 @@ def test_car_internals_part_detail_option_row_click(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 500, 345)
     wait_for_trace(TRACE, "car_internals_part_detail_ready mode=10", process)
 
-    # Option 5 sits at column 1 row 1: x 251..317, y 157..225. It is the
-    # sixth row control, index 8 behind the three buttons and rows 0-4.
-    post_mouse(hwnd, WM_MOUSEMOVE, 260, 170)
-    lines = wait_for_trace(TRACE, "car_internals_part_detail_row_input selector=8 state=1", process)
+    # With genuine career state only options 0/1/2 carry non-sentinel matrix
+    # bytes, so three rows exist at control indices 3/4/5. Option 0 sits at
+    # x 182..248, y 88..156; clicking it scans value zero back to option zero,
+    # matching the entry highlight and producing the unchanged path.
+    post_mouse(hwnd, WM_MOUSEMOVE, 190, 100)
+    lines = wait_for_trace(TRACE, "car_internals_part_detail_row_input selector=3 state=1", process)
     assert_ordered(
         lines,
         [
-            "car_internals_part_detail_row_input selector=8 state=1",
-            "car_internals_part_detail_row_redraw FUN_0045b1e0 index=7 arg=1 controlled=1",
+            "car_internals_part_detail_row_input selector=3 state=1",
+            "car_internals_part_detail_row_redraw FUN_0045b1e0 index=2 arg=1 controlled=1",
         ],
     )
 
-    post_mouse(hwnd, WM_LBUTTONDOWN, 260, 170)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 190, 100)
     lines = wait_for_trace(TRACE, "car_internals_part_detail_row_scan match=0 current=0 unchanged=1", process)
     assert_ordered(
         lines,
         [
-            "car_internals_part_detail_row_input selector=8 state=5",
-            "car_internals_part_detail_row_redraw FUN_0045b1e0 index=7 arg=1 controlled=1",
+            "car_internals_part_detail_row_input selector=3 state=5",
+            "car_internals_part_detail_row_redraw FUN_0045b1e0 index=2 arg=1 controlled=1",
             "car_internals_part_detail_row_scan match=0 current=0 unchanged=1",
         ],
     )
@@ -1774,24 +1775,24 @@ def test_car_menu_row6_spinner_increment_decrement(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 500, 300)
     wait_for_trace(TRACE, "car_menu_row6_ready mode=11", process)
 
-    # Case four (key 0x2d control at x=223) increments the flat-state stat.
+    # Case four (key 0x2d control at x=223) increments the genuine seeded stat (20 at init).
     post_mouse(hwnd, WM_MOUSEMOVE, 225, 82)
     post_mouse(hwnd, WM_LBUTTONDOWN, 225, 82)
     post_mouse(hwnd, WM_LBUTTONUP, 225, 82)
-    wait_for_trace(TRACE, "car_menu_row6_spinner case=4 stat=1 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=4 stat=21 redraw=FUN_00461de0 arg=1 controlled=1", process)
     post_mouse(hwnd, WM_MOUSEMOVE, 225, 82)
     post_mouse(hwnd, WM_LBUTTONDOWN, 225, 82)
     post_mouse(hwnd, WM_LBUTTONUP, 225, 82)
-    wait_for_trace(TRACE, "car_menu_row6_spinner case=4 stat=2 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=4 stat=22 redraw=FUN_00461de0 arg=1 controlled=1", process)
     # Case three (key 0x3d control at x=243) decrements when positive.
     post_mouse(hwnd, WM_MOUSEMOVE, 245, 82)
     post_mouse(hwnd, WM_LBUTTONDOWN, 245, 82)
     post_mouse(hwnd, WM_LBUTTONUP, 245, 82)
-    wait_for_trace(TRACE, "car_menu_row6_spinner case=3 stat=1 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=3 stat=21 redraw=FUN_00461de0 arg=1 controlled=1", process)
     post_mouse(hwnd, WM_MOUSEMOVE, 245, 82)
     post_mouse(hwnd, WM_LBUTTONDOWN, 245, 82)
     post_mouse(hwnd, WM_LBUTTONUP, 245, 82)
-    wait_for_trace(TRACE, "car_menu_row6_spinner case=3 stat=0 redraw=FUN_00461de0 arg=1 controlled=1", process)
+    wait_for_trace(TRACE, "car_menu_row6_spinner case=3 stat=20 redraw=FUN_00461de0 arg=1 controlled=1", process)
 
 
 def test_car_menu_row6_teamview_toggle_repopulates(boottrace_process):
@@ -1840,8 +1841,8 @@ def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 500, 300)
     wait_for_trace(TRACE, "car_menu_row6_ready mode=11", process)
 
-    # Click the row-zero digit control (x=270 y=142, 20x20 box). In flat
-    # state every validation gate passes and the path derives purchase
+    # Click the row-zero digit control (x=270 y=142, 20x20 box). With the
+    # genuine seeded matrix every validation gate passes and the path derives purchase
     # flag two, ending at the controlled confirmation-dialog boundary.
     post_mouse(hwnd, WM_MOUSEMOVE, 275, 150)
     post_mouse(hwnd, WM_LBUTTONDOWN, 275, 150)
@@ -1852,7 +1853,7 @@ def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
         [
             "car_menu_row6_action FUN_00462210 active=5",
             "car_menu_row6_rowclick control=5 controlslot=0",
-            "car_menu_row6_rowclick_tablebyte labelbyte=16 entry=0 pass=1",
+            "car_menu_row6_rowclick_tablebyte labelbyte=16 entry=16 pass=1",
             "car_menu_row6_rowclick_countbyte value=0 pass=1",
             "car_menu_row6_rowclick_flag flag=2",
             "car_menu_row6_purchase cost=1000",
@@ -2424,7 +2425,7 @@ def test_car_internals_part_detail_entry(boottrace_process):
             "car_internals_part_detail_button key=111 flags=256 left=400 top=384 right=464 bottom=410",
             "car_internals_part_detail_button key=99 flags=4096 left=326 top=384 right=390 bottom=410",
             "car_internals_part_detail_button key=108 flags=8192 left=252 top=384 right=316 bottom=410",
-            "car_internals_part_detail_rows_complete count=16",
+            "car_internals_part_detail_rows_complete count=3",
             "car_internals_part_detail_ready mode=10",
         ],
     )

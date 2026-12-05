@@ -3577,16 +3577,12 @@ static int32_t gpm2_panel_create_row_406630(int32_t id, int32_t x, int32_t y,
     return index;
 }
 
-/* Flat career-state tables backing the part-detail scan. The byte table at
- * 0x69f16c is indexed team record stride 3704 then stat stride 16; the dword
- * table at 0x6b2250 gates option availability signed-nonnegative. The shell
- * boots with neither populated, so both read as zeros: the highlight scan
- * matches index zero and every option passes both gates, which is the
- * faithful oracle execution for zeroed career state. */
-static uint8_t gpm2_career_bytes69f16c[3704 * 14];
-/* Flat model of the team-strided career stat table at oracle 0x69eb30:
- * stride 3704 per team, matching the byte-table precedent. */
-static uint8_t gpm2_career_bytes69eb30[3704 * 14];
+/* The part-detail scan and the team-stat reads now use the genuine
+ * initialized team records: oracle 0x69f16c is team record +0x63c (the
+ * skill-matrix rows) and 0x69eb30 is the record base, both inside the
+ * 3704-byte stride populated by the career initializer chain. The dword
+ * table at 0x6b2250 still gates option availability signed-nonnegative
+ * against flat state. */
 /* Oracle static per-slot label bytes at 0x715f80, extracted from the
  * pinned executable data section. */
 /* Flat models of the personnel record tables scanned by the team-menu
@@ -3636,7 +3632,7 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
         gpm2_panel_close(0);
         byte = 0x10;
         if (highlight >= 0 && highlight < 0x10) {
-            byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.dword69c994 * 3704 + stat * 16 + highlight];
+            byte = gpm2_input.team_records[(int32_t)gpm2_input.dword69c994][0x63c + stat * 16 + highlight];
         }
         gpm2_input_tracef("car_internals_part_detail_accept_value highlight=%d byte=%d", highlight, byte);
         if (byte != 0x10 && gpm2_career_dwords6b2250[(stat * 16 + byte) * 6] >= 0) {
@@ -3702,7 +3698,7 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
             gpm2_input_tracef("car_internals_part_detail_row_redraw FUN_0045b1e0 index=%d arg=1 controlled=1",
                               selector - 1);
             for (scan = 0; scan < 0x10; ++scan) {
-                uint8_t byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.dword69c994 * 3704 + stat * 16 + scan];
+                uint8_t byte = gpm2_input.team_records[(int32_t)gpm2_input.dword69c994][0x63c + stat * 16 + scan];
                 if ((int32_t)byte == value) {
                     match = scan;
                     break;
@@ -3787,7 +3783,7 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
         int32_t scan;
         int32_t highlight = 0x10;
         for (scan = 0; scan < 0x10; ++scan) {
-            uint8_t byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.dword69c994 * 3704 + stat * 16 + scan];
+            uint8_t byte = gpm2_input.team_records[(int32_t)gpm2_input.dword69c994][0x63c + stat * 16 + scan];
             if ((int32_t)byte == gpm2_input.dword6909e0) {
                 highlight = scan;
                 break;
@@ -3822,7 +3818,7 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
             if (gate < 0) {
                 continue;
             }
-            byte = gpm2_career_bytes69f16c[(int32_t)gpm2_input.word6dc7e0 * 3704 + stat * 16 + option];
+            byte = gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0x63c + stat * 16 + option];
             if (byte == 0x10) {
                 continue;
             }
@@ -4640,20 +4636,21 @@ static void gpm2_boot_car_menu_row6_action(void) {
          * three) or incremented when below one hundred (case four); the
          * memory write happens only in the mutation case, and redraw
          * FUN_00461de0(1) fires either way. */
-        int32_t offset = (int32_t)gpm2_input.word6dc7e0 * 3704 + 0x384;
-        int16_t value = (int16_t)(gpm2_career_bytes69eb30[offset] |
-                                  (gpm2_career_bytes69eb30[offset + 1] << 8));
+        int32_t offset = 0x384;
+        uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+        int16_t value = (int16_t)(teamrec[offset] |
+                                  (teamrec[offset + 1] << 8));
         if (control == 3) {
             if (value > 0) {
                 value--;
-                gpm2_career_bytes69eb30[offset] = (uint8_t)(value & 0xff);
-                gpm2_career_bytes69eb30[offset + 1] = (uint8_t)((value >> 8) & 0xff);
+                teamrec[offset] = (uint8_t)(value & 0xff);
+                teamrec[offset + 1] = (uint8_t)((value >> 8) & 0xff);
             }
         } else {
             if (value < 100) {
                 value++;
-                gpm2_career_bytes69eb30[offset] = (uint8_t)(value & 0xff);
-                gpm2_career_bytes69eb30[offset + 1] = (uint8_t)((value >> 8) & 0xff);
+                teamrec[offset] = (uint8_t)(value & 0xff);
+                teamrec[offset + 1] = (uint8_t)((value >> 8) & 0xff);
             }
         }
         gpm2_input_tracef("car_menu_row6_spinner case=%d stat=%d redraw=FUN_00461de0 arg=1 controlled=1",
@@ -4665,7 +4662,7 @@ static void gpm2_boot_car_menu_row6_action(void) {
          * the row index as id and never writes metadata explicitly). */
         int32_t metadata = gpm2_input.controls[control].id;
         int32_t controlslot = metadata + gpm2_input.dword69c994;
-        int32_t teamoff = (int32_t)gpm2_input.word6dc7e0 * 3704;
+        uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
         int32_t labelbyte;
         int32_t entry;
         int32_t countbyte;
@@ -4676,25 +4673,25 @@ static void gpm2_boot_car_menu_row6_action(void) {
             return;
         }
         labelbyte = gpm2_oracle_bytes715f80[controlslot & 0x3f];
-        entry = gpm2_career_bytes69f16c[teamoff + controlslot * 16 + labelbyte - 1];
+        entry = teamrec[0x63c + controlslot * 16 + labelbyte - 1];
         if (entry == labelbyte - 1) {
             gpm2_input_tracef("car_menu_row6_rowclick_tablebyte labelbyte=%d entry=%d dialog=0x1f2c controlled=1",
                               labelbyte, entry);
             return;
         }
         gpm2_input_tracef("car_menu_row6_rowclick_tablebyte labelbyte=%d entry=%d pass=1", labelbyte, entry);
-        countbyte = gpm2_career_bytes69eb30[teamoff + 0x3d + controlslot];
+        countbyte = teamrec[0x3d + controlslot];
         if (countbyte >= 10) {
             gpm2_input_tracef("car_menu_row6_rowclick_countbyte value=%d dialog=0x23a6 controlled=1", countbyte);
             return;
         }
         gpm2_input_tracef("car_menu_row6_rowclick_countbyte value=%d pass=1", countbyte);
-        if (gpm2_career_bytes69eb30[teamoff + 0xc2 + controlslot] == 1) {
+        if (teamrec[0xc2 + controlslot] == 1) {
             flag = 1;
         } else if (controlslot <= 7) {
-            flag = gpm2_career_bytes69eb30[teamoff + 0x2e] == 2 ? 1 : 2;
+            flag = teamrec[0x2e] == 2 ? 1 : 2;
         } else {
-            flag = gpm2_career_bytes69eb30[teamoff + 0x2c] == 2 ? 1 : 2;
+            flag = teamrec[0x2c] == 2 ? 1 : 2;
         }
         gpm2_input_tracef("car_menu_row6_rowclick_flag flag=%d", flag);
         if (flag == 2) {
@@ -4943,7 +4940,7 @@ static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_na
     int32_t ypos;
     gpm2_input_tracef("car_menu_row5_helper %s filter=%d", helper_name, filter);
     for (row = 0; row < 6; ++row) {
-        if ((int32_t)gpm2_career_bytes69eb30[team * 3704 + 0x2a + row] == filter) {
+        if ((int32_t)gpm2_input.team_records[team][0x2a + row] == filter) {
             ++count;
         }
     }
@@ -4973,7 +4970,7 @@ static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_na
     }
     ypos = 0x32;
     for (row = 0; row < 6; ++row) {
-        if ((int32_t)gpm2_career_bytes69eb30[team * 3704 + 0x2a + row] != filter) {
+        if ((int32_t)gpm2_input.team_records[team][0x2a + row] != filter) {
             continue;
         }
         (void)gpm2_panel_create_row_406630(row, 0x12, ypos,
