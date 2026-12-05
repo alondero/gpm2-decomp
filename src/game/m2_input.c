@@ -4840,7 +4840,53 @@ static void gpm2_boot_car_externals_action(void) {
     } else if (control == 4) {
         gpm2_input_tracef("car_externals_action_case case=4 target=FUN_00459df0 controlled=1");
     } else {
-        gpm2_input_tracef("car_externals_action_case case=%d controlled=1", control);
+        /* Oracle default case at 0x4587bf: controls above four dispatch
+         * through the metadata dword at control record offset 0x1c (the
+         * shell id field, matching the row-6 precedent). Metadata at or
+         * above 100 runs the FUN_0042cbf0 teardown then FUN_00450ad0.
+         * Otherwise the shared tail at 0x45883c resolves the row state
+         * through FUN_004655a0 when the viewed team matches dword 0x69c994;
+         * flat career state takes the direct return-one path. The
+         * per-control sub-switch at 0x458a06 maps controls 5-12 to the
+         * part-detail entry with control+6 written into dword 0x69c99c,
+         * control 13 to FUN_00465780(2), control 14 to the mode-5/7
+         * warning dialogs or the FUN_004c1760 fit check, control 15 to
+         * FUN_00464f30(2) and control 16 to FUN_0046d620. */
+        int32_t metadata = control < gpm2_input.control_count ? gpm2_input.controls[control].id : 0;
+        gpm2_input_tracef("car_externals_rowclick control=%d metadata=%d", control, metadata);
+        if (metadata >= 100) {
+            gpm2_input_tracef("car_externals_rowclick_teardown FUN_0042cbf0 controlled=1");
+            gpm2_input_tracef("car_externals_rowclick_metadata100 target=FUN_00450ad0 controlled=1");
+        } else {
+            int32_t rowstate = 0;
+            if (control != 0x14 && (int32_t)gpm2_input.word6dc7e0 == (int32_t)gpm2_input.dword69c994) {
+                rowstate = 1;
+                gpm2_input_tracef("car_externals_rowclick_state FUN_004655a0 result=1 controlled=1");
+            } else {
+                rowstate = 1;
+            }
+            if (rowstate != 0 && ((int32_t)gpm2_input.word6dc7e0 == (int32_t)gpm2_input.dword69c994 || control < 5)) {
+                if (control >= 5 && control <= 12) {
+                    int32_t stat = control + 6;
+                    gpm2_input.dword69c99c = (uint32_t)stat;
+                    gpm2_input_tracef("car_externals_rowclick_partdetail control=%d write69c99c=%d target=FUN_0045a3c0",
+                                      control, stat);
+                    gpm2_boot_car_internals_part_detail(stat);
+                } else if (control == 13) {
+                    gpm2_input_tracef("car_externals_rowclick_case13 target=FUN_00465780 arg=2 controlled=1");
+                } else if (control == 14) {
+                    gpm2_input_tracef("car_externals_rowclick_case14 target=FUN_004c1760 controlled=1");
+                } else if (control == 15) {
+                    gpm2_input_tracef("car_externals_rowclick_case15 target=FUN_00464f30 arg=2 controlled=1");
+                } else if (control == 16) {
+                    gpm2_input_tracef("car_externals_rowclick_case16 target=FUN_0046d620 controlled=1");
+                } else {
+                    gpm2_input_tracef("car_externals_rowclick_case case=%d controlled=1", control);
+                }
+            } else {
+                gpm2_input_tracef("car_externals_rowclick_skip rowstate=%d", rowstate);
+            }
+        }
     }
 }
 
