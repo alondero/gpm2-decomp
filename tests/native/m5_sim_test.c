@@ -30,6 +30,27 @@ static int failures = 0;
     } \
 } while (0)
 
+static void test_component_baseline_init(void) {
+    uint8_t comp[GPM2_TEAM_INIT_COUNT * GPM2_COMPONENT_TEAM_STRIDE];
+    uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
+    memset(comp, 0xaa, sizeof(comp));
+    memset(records, 0, sizeof(records));
+    gpm2_init_component_baseline(comp, records);
+    CHECK(comp[0x16] == 55 && comp[0x18] == 62 && comp[0x1a] == 90);
+    CHECK(comp[0x2a] == 7 && comp[0x1c] == 36 && comp[0x1e] == 72 && comp[0x26] == 103);
+    CHECK(comp[0x88] == 1);
+    CHECK(comp[0x3e] == 0 && comp[0x56] == 0 && comp[0x56 + 0x13] == 0);
+    /* Second slot starts 144 bytes in. */
+    CHECK(comp[GPM2_COMPONENT_SLOT_STRIDE + 0x16] == 55);
+    /* Second team starts 432 bytes in. */
+    CHECK(comp[GPM2_COMPONENT_TEAM_STRIDE + 0x88] == 1);
+    /* Team-record word matrix. */
+    CHECK(records[0x36e] == 9 && records[0x36c] == 0x14);
+    CHECK(records[0x36e + 24] == 9 && records[0x36e + 48] == 9);
+    CHECK(records[0x370] == 0 && records[0x370 + 18] == 0);
+}
+
+
 static void test_team_baseline_init(void) {
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
     char names[14 * 20];
@@ -69,6 +90,11 @@ static void test_team_baseline_init(void) {
         CHECK(r10[0x14] == 3);
         CHECK(r10[0x18] == 3 && r10[0x20] == 3);
     }
+    /* Helper effects: 0xff byte and the ??? driver placeholders. */
+    CHECK(records[0xe47] == 0xff);
+    CHECK(records[0xafe] == '?' && records[0xafe + 2] == '?' && records[0xafe + 3] == 0);
+    CHECK(records[0xafe + 66] == '?' && records[0xafe + 132] == '?');
+
     /* Ordered fills: 0xff at +0x1f0 surviving, overlap at +0x2e0/+0x2f4
      * leaves 0xff only below +0x2f4, and the 0x10 fills. */
     CHECK(records[0x1f0] == 0xff && records[0x1f0 + 0x1d] == 0xff);
@@ -17556,6 +17582,7 @@ int main(void) {
     test_personnel_class3_init();
     test_personnel_class4_init();
     test_team_baseline_init();
+    test_component_baseline_init();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;

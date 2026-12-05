@@ -316,4 +316,18 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
  * index fill, indexed by matrix row. */
 #define GPM2_TEAM_SKILL_ROWS 19
 
+
+/* Car-component table initialization, the three-iteration inner loop
+ * inside the team loop writing the component records at 0x6b4780 with
+ * a 432-byte per-team stride and a 144-byte per-slot sub-stride, plus
+ * the 3x(10+2) word matrix in the team record at +0x36c/+0x36e/+0x370.
+ * The helper-derived words at component +0x2c/+0x72 are a documented
+ * controlled boundary: they compute from the word global 0x69cefa and
+ * the zero-initialized component state through 0x4e26c0/0x46d020, and
+ * 0x46ee00 chains into further helpers. */
+#define GPM2_COMPONENT_TEAM_STRIDE 432
+#define GPM2_COMPONENT_SLOT_STRIDE 144
+#define GPM2_COMPONENT_SLOTS 3
+void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records);
+
 #endif

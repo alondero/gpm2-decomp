@@ -1031,8 +1031,13 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         rec[0xe1] = 0;
         rec[0xaf8] = 0; rec[0xaf9] = 0;
         rec[0xe36] = 0; rec[0xe37] = 0;
-        /* Helper calls 0x46ef20(-1, i) and 0x46ec70(0..2, i) are a
-         * controlled boundary pending decode. */
+        /* Helper 0x46ef20 writes 0xff at +0xe47; helper 0x46ec70 copies
+         * the static "???" placeholder into the three 66-byte driver
+         * name slots at +0xafe. */
+        rec[0xe47] = 0xff;
+        for (j = 0; j < 3; j++) {
+            memcpy(rec + 0xafe + j * 66, "???", 4);
+        }
         rec[0x58] = gpm2_team_byte58[i];
         rec[0x59] = gpm2_team_byte59[i];
         rec[0x3b4] = 0x21;
@@ -1190,5 +1195,44 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         /* The three-iteration car-component loop writes the 0x6b4780
          * component table rather than the team record; implemented
          * separately. Its helper calls are the same controlled boundary. */
+    }
+}
+
+void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records) {
+    int32_t i;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        uint8_t *rec = team_records + i * GPM2_TEAM_RECORD_BYTES;
+        int32_t k;
+        int32_t m;
+        for (k = 0; k < GPM2_COMPONENT_SLOTS; k++) {
+            uint8_t *comp = component_table + i * GPM2_COMPONENT_TEAM_STRIDE + k * GPM2_COMPONENT_SLOT_STRIDE;
+            /* Team-record word matrix: 9 at +0x36e, ten zero words at
+             * +0x370, 0x14 at +0x36c, all striding 24 per slot. */
+            rec[0x36e + k * 24] = 9;
+            rec[0x36e + k * 24 + 1] = 0;
+            for (m = 0; m < 10; m++) {
+                rec[0x370 + k * 24 + m * 2] = 0;
+                rec[0x370 + k * 24 + m * 2 + 1] = 0;
+            }
+            rec[0x36c + k * 24] = 0x14;
+            rec[0x36c + k * 24 + 1] = 0;
+            /* Component record constants. */
+            memset(comp + 0x56, 0, 0x14);
+            comp[0x3e] = 0; comp[0x3f] = 0;
+            comp[0x40] = 0; comp[0x41] = 0;
+            comp[0x16] = 55; comp[0x17] = 0;
+            comp[0x18] = 62; comp[0x19] = 0;
+            comp[0x1a] = 90; comp[0x1b] = 0;
+            comp[0x2a] = 7; comp[0x2b] = 0;
+            comp[0x1c] = 36; comp[0x1d] = 0;
+            comp[0x1e] = 72; comp[0x1f] = 0;
+            comp[0x26] = 103; comp[0x27] = 0;
+            comp[0x7a] = 0; comp[0x7b] = 0;
+            comp[0x76] = 0; comp[0x77] = 0;
+            comp[0x14] = 0; comp[0x15] = 0;
+            comp[0x88] = 1;
+            /* Helper-derived words at +0x2c/+0x72 and the 0x46ee00 chain
+             * remain a documented controlled boundary. */
+        }
     }
 }
