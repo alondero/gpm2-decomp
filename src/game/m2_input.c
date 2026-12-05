@@ -4352,20 +4352,55 @@ static void gpm2_boot_car_menu_row3_action(void) {
     int32_t control = gpm2_input.active_control;
     gpm2_input_tracef("car_menu_row3_action FUN_0046b130 active=%d", control);
     if (control == 1) {
+        /* Table entry two at 0x46b196 - the key-0x73 control. Modes 5/7
+         * skip entirely; every other mode (including zero and six) invokes
+         * FUN_00409dc0(0), the byte-argument game-flow dispatcher, which
+         * stays controlled - in mode zero the observable outcome is the
+         * return to the main interface, so the shell preserves that
+         * shortcut pending the dispatcher reconstruction. */
+        if (gpm2_input.word645d02 == 5 || gpm2_input.word645d02 == 7) {
+            gpm2_input_tracef("car_menu_row3_back_mode%d skip=1 controlled=1",
+                              gpm2_input.word645d02);
+        } else if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("car_menu_row3_back target=FUN_00409dc0 arg=0 mode0=maininterface");
+            gpm2_boot_main_interface_entry();
+        } else {
+            gpm2_input_tracef("car_menu_row3_back target=FUN_00409dc0 arg=0 controlled=1");
+        }
+    } else if (control == 2) {
+        /* Table entry three at 0x46b1c5 - the accept control. Mode zero
+         * re-enters the main interface through FUN_0040b0a0 directly;
+         * mode 5 resets dword 0x57b294 when both race dwords are nonzero
+         * and invokes FUN_005135d0, mode 7 picks FUN_004f9f00 when dword
+         * 0x589fdc is set else FUN_00467da0 - all race-weekend territory,
+         * controlled. */
         if (gpm2_input.word645d02 == 0) {
-            gpm2_input_tracef("car_menu_row3_back target=FUN_0040b0a0");
+            gpm2_input_tracef("car_menu_row3_accept target=FUN_0040b0a0");
             gpm2_boot_main_interface_entry();
         } else if (gpm2_input.word645d02 == 5) {
-            gpm2_input_tracef("car_menu_row3_back_mode5 target=FUN_005135d0 controlled=1");
+            gpm2_input_tracef("car_menu_row3_accept_mode5 target=FUN_005135d0 controlled=1");
         } else if (gpm2_input.word645d02 == 7) {
-            gpm2_input_tracef("car_menu_row3_back_mode7 controlled=1");
-        } else if (gpm2_input.word645d02 == 6) {
-            gpm2_input_tracef("car_menu_row3_back_mode6 target=FUN_00477b50 controlled=1");
+            gpm2_input_tracef("car_menu_row3_accept_mode7 controlled=1");
         }
-    } else if (control == 0) {
-        gpm2_input_tracef("car_menu_row3_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+    } else if (control == 3) {
+        /* Table entry four at 0x46b27a: the key-0x73 save control -
+         * FUN_004ac150(0x100, 0x717c78) is the save/load picker in save
+         * mode, controlled until the picker is reconstructed. */
+        gpm2_input_tracef("car_menu_row3_savepicker target=FUN_004ac150 arg=0x100 controlled=1");
     } else if (control == 4) {
-        /* Table entry five at 0x46b301: FUN_00459df0(dword 0x69c998) - the
+        /* Table entry five at 0x46b291: the key-0x6c load control - mode 6
+         * invokes FUN_0045f220 instead, other modes run the picker in load
+         * mode FUN_004ac150(0x200, 0x717c7c); a zero picker result then
+         * refreshes through FUN_0046aad0/FUN_0044ea90(0) and the
+         * dword-0x57b2ee conditional FUN_0046d070 path. Controlled until
+         * the picker is reconstructed. */
+        if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_menu_row3_loadpicker_mode6 target=FUN_0045f220 controlled=1");
+        } else {
+            gpm2_input_tracef("car_menu_row3_loadpicker target=FUN_004ac150 arg=0x200 controlled=1");
+        }
+    } else if (control == 5) {
+        /* Table entry six at 0x46b301: FUN_00459df0(dword 0x69c998) - the
          * same navigation helper the externals screen uses. Mode zero
          * increments the index wrapping three back to zero and returns one;
          * a nonzero result runs the redraw epilogue FUN_0046aad0 plus
@@ -4383,6 +4418,19 @@ static void gpm2_boot_car_menu_row3_action(void) {
             gpm2_input_tracef("car_menu_row3_navigate FUN_00459df0 mode=%d controlled=1",
                               gpm2_input.word645d02);
         }
+    } else if (control == 6) {
+        /* Table entry seven at 0x46b32b: the key-0x63 control invokes
+         * FUN_0045f220 - controlled. */
+        gpm2_input_tracef("car_menu_row3_case7 target=FUN_0045f220 controlled=1");
+    } else if (control == 7) {
+        /* Table entry eight at 0x46b335: the first key-0x74 control writes
+         * dword 0x66d1a4 = 1, tests FUN_0040b590(team, 3) and invokes
+         * FUN_00518c80 when nonzero - race-screen territory, controlled. */
+        gpm2_input_tracef("car_menu_row3_case8 write66d1a4=1 target=FUN_0040b590,FUN_00518c80 controlled=1");
+    } else if (control == 8) {
+        /* Table entry nine at 0x46b368: the second key-0x74 control writes
+         * byte 0x6909d8 = 1 and invokes FUN_0045d3f0 - controlled. */
+        gpm2_input_tracef("car_menu_row3_case9 write6909d8=1 target=FUN_0045d3f0 controlled=1");
     } else {
         /* Oracle default case at 0x46b407: controls above eight call
          * FUN_00450ad0 (a no-op for metadata below 100) and fall into the

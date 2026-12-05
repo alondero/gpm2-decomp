@@ -1976,7 +1976,7 @@ def test_car_menu_row3_back_returns_to_main_interface(boottrace_process):
         lines,
         [
             "car_menu_row3_action FUN_0046b130 active=1",
-            "car_menu_row3_back target=FUN_0040b0a0",
+            "car_menu_row3_back target=FUN_00409dc0 arg=0 mode0=maininterface",
             "main_interface_entry FUN_0040b0a0",
             "main_interface_ready mode=11",
         ],
@@ -2283,25 +2283,49 @@ def test_car_menu_row3_navigation_cycles_stat_index(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
     wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
 
+    # Navigation is control 5 in oracle creation order, dispatched through
+    # jump-table entry six at 0x46b301. An earlier revision of this test
+    # encoded the wrong control because the shell dispatched navigation on
+    # control 4. Keyboard activation of the keyed controls is a documented
+    # unresolved seam (the oracle derives accelerator keys from label text
+    # in FUN_00450380 and the creation-time labels are empty), so this test
+    # activates control 5 through its mouse rectangle at x 570-602
+    # y 259-285 - executable-verified as the control the click resolves.
+    # Space activates the focused control through the focus shortcut, which
+    # is control 4 - the load-picker entry.
     post_key(hwnd, WM_KEYDOWN, ord(" "))
     post_key(hwnd, WM_KEYUP, ord(" "))
-    lines = wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=1 result=1", process)
+    lines = wait_for_trace(TRACE, "car_menu_row3_loadpicker", process)
     assert_ordered(
         lines,
         [
             "car_menu_row3_action FUN_0046b130 active=4",
+            "car_menu_row3_loadpicker target=FUN_004ac150 arg=0x200 controlled=1",
+        ],
+    )
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 575, 265)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 575, 265)
+    post_mouse(hwnd, WM_LBUTTONUP, 575, 265)
+    lines = wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=1 result=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_action FUN_0046b130 active=5",
             "car_menu_row3_navigate FUN_00459df0 write69c998=1 result=1",
             "car_menu_row3_navigate_refresh FUN_0046aad0 controlled=1",
             "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0 controlled=1",
         ],
     )
 
-    post_key(hwnd, WM_KEYDOWN, ord(" "))
-    post_key(hwnd, WM_KEYUP, ord(" "))
+    post_mouse(hwnd, WM_MOUSEMOVE, 575, 265)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 575, 265)
+    post_mouse(hwnd, WM_LBUTTONUP, 575, 265)
     wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=2 result=1", process)
 
-    post_key(hwnd, WM_KEYDOWN, ord(" "))
-    post_key(hwnd, WM_KEYUP, ord(" "))
+    post_mouse(hwnd, WM_MOUSEMOVE, 575, 265)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 575, 265)
+    post_mouse(hwnd, WM_LBUTTONUP, 575, 265)
     wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=0 result=1", process)
 
 

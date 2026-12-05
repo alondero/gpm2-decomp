@@ -301,6 +301,27 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046560F, bytes.fromhex("3d fe 00 00 00"))
         self.assert_bytes_at_va(0x00465614, bytes.fromhex("0f 8c 42 01 00 00"))
 
+        # The row-3 action dispatch increments the active control index and
+        # jumps through the ten-entry table at 0x46b436 for indices at or
+        # below nine; entry three re-enters through FUN_0040b0a0 in mode
+        # zero, entries four/five are the FUN_004ac150 picker in modes
+        # 0x100/0x200, and entry six is the FUN_00459df0 navigation.
+        self.assert_bytes_at_va(0x0046B416, bytes.fromhex("ff 85 4c ff ff ff"))
+        self.assert_bytes_at_va(0x0046B41C, bytes.fromhex("83 bd 4c ff ff ff 09"))
+        self.assert_bytes_at_va(0x0046B42F, bytes.fromhex("ff 24 85 36 b4 46 00"))
+        self.assert_bytes_at_va(0x0046B27A, bytes.fromhex("68 78 7c 71 00"))
+        self.assert_bytes_at_va(0x0046B27F, bytes.fromhex("68 00 01 00 00"))
+        self.assert_bytes_at_va(0x0046B284, bytes.fromhex("e8 c7 0e 04 00"))
+
+        # FUN_00450380 derives accelerator keys from the control label text:
+        # when the key and key index are nonzero and the key lacks the
+        # 0x4000 flag, the key is replaced by tolower(text[key_index - 1])
+        # before the write into the control record key field at 0x692f88.
+        self.assert_bytes_at_va(0x004503D4, bytes.fromhex("f6 45 11 40"))
+        self.assert_bytes_at_va(0x004503E4, bytes.fromhex("0f be 44 08 ff"))
+        self.assert_bytes_at_va(0x004503EA, bytes.fromhex("e8 ed 97 0e 00"))
+        self.assert_bytes_at_va(0x004503FE, bytes.fromhex("89 81 88 2f 69 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
