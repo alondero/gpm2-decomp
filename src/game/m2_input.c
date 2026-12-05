@@ -4251,8 +4251,36 @@ static void gpm2_boot_car_menu_row2_action(void) {
             gpm2_input_tracef("car_menu_row2_teamswitch target=FUN_0045ebd0");
             gpm2_boot_car_internals_teamswitch();
         }
+    } else if (control == 4) {
+        /* Oracle table entry four at 0x459a9e: control four - the space
+         * control in the mode-zero layout - takes the trivial
+         * FUN_00459df0 path with the car index dword 0x69c998, NOT the
+         * shared grid logic. The grid rows are controls five and up
+         * because control zero is the base screen control. */
+        gpm2_input_tracef("car_menu_row2_gridrow_trivial control=4 target=FUN_00459df0 arg=%d controlled=1",
+                          gpm2_input.dword69c998);
     } else {
-        gpm2_input_tracef("car_menu_row2_action_case case=%d controlled=1", control);
+        /* Controls five and up share the grid logic at 0x459ab4 (the
+         * dispatch tail jumps there for controls above four). The metadata
+         * dword routes values >= 100 to FUN_00450ad0; otherwise the
+         * cross-team check gates a LoadString dialog and the equal-team
+         * path runs the FUN_004655a0 resolver before the buy/manufacture
+         * cascade. In flat mode-zero state the viewed team equals the
+         * player team and the metadata is the small row index. */
+        int32_t metadata = -1;
+        if (control >= 0 && control < gpm2_input.control_count) {
+            metadata = gpm2_input.controls[control].id;
+        }
+        gpm2_input_tracef("car_menu_row2_gridrow control=%d metadata=%d", control, metadata);
+        if (metadata >= 100) {
+            gpm2_input_tracef("car_menu_row2_gridrow_metadata100 target=FUN_00450ad0 controlled=1");
+        } else if ((int32_t)gpm2_input.word6dc7e0 != (int32_t)gpm2_input.dword69c994) {
+            gpm2_input_tracef("car_menu_row2_gridrow_crossteam dialog=FUN_0044d760 controlled=1");
+        } else {
+            gpm2_input_tracef("car_menu_row2_gridrow resolver=FUN_004655a0 team=%d car=%d result=1",
+                              gpm2_input.dword69c994, gpm2_input.dword69c998);
+            gpm2_input_tracef("car_menu_row2_gridrow_mechanic write6b3d28=1 cascade=FUN_0049d370 controlled=1");
+        }
     }
 }
 

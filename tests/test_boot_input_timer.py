@@ -1955,6 +1955,38 @@ def test_car_menu_row2_back_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_car_menu_row2_grid_rows(boottrace_process):
+    """FUN_00459890 grid-row dispatch. In mode zero the grid rows are
+    controls five through thirteen (control zero is the base screen
+    control, one through four the keyed controls); they share the grid
+    logic, which in flat first-init state resolves through the equal-team
+    path into the buy/manufacture cascade boundary."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 236)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=2 highlight=2", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 236)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 236)
+    wait_for_trace(TRACE, "car_menu_row2_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 125)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 300, 125)
+    post_mouse(hwnd, WM_LBUTTONUP, 300, 125)
+    lines = wait_for_trace(TRACE, "car_menu_row2_gridrow_mechanic", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row2_action FUN_00459890 active=6",
+            "car_menu_row2_gridrow control=6 metadata=1",
+            "car_menu_row2_gridrow resolver=FUN_004655a0 team=0 car=0 result=1",
+            "car_menu_row2_gridrow_mechanic write6b3d28=1",
+        ],
+    )
+
+
 def test_car_menu_row3_back_returns_to_main_interface(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

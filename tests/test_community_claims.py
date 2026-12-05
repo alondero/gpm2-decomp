@@ -327,6 +327,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0044FF7F, bytes.fromhex("39 88 9c 2f 69 00"))
         self.assert_bytes_at_va(0x0044FF98, bytes.fromhex("b8 ff ff ff ff"))
 
+        # FUN_00459890 row-2 dispatch: controls above four jump to the
+        # shared grid logic at 0x459ab4; the grid logic routes metadata
+        # values of 0x64 and above to FUN_00450ad0.
+        self.assert_bytes_at_va(0x00459DA5, bytes.fromhex("83 7d d0 04"))
+        self.assert_bytes_at_va(0x00459DA9, bytes.fromhex("0f 87 05 fd ff ff"))
+        self.assert_bytes_at_va(0x00459AEB, bytes.fromhex("83 7d e8 64"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
