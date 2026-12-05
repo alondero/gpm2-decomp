@@ -385,7 +385,7 @@ def test_mode10_mouse_down_selects_difficulty_row_immediately(boottrace_process)
 
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 215)
     post_mouse(hwnd, WM_LBUTTONDOWN, 100, 215)
-    lines = wait_for_trace(TRACE, "difficulty_selection previous=0 selected=3", process)
+    lines = wait_for_trace(TRACE, "difficulty_row_render selection=3 selected=1 first_cell=12 cells=6 x=34 y=209", process)
     assert_ordered(
         lines,
         [
@@ -610,7 +610,7 @@ def test_quick_team_mouse_down_selects_row_immediately(boottrace_process):
 
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 90)
     post_mouse(hwnd, WM_LBUTTONDOWN, 100, 90)
-    lines = wait_for_trace(TRACE, "quick_team_selection_select previous=0 selected=1", process)
+    lines = wait_for_trace(TRACE, "quick_team_selection_row_text team=1 x=20 y=48 color=220 team='Williams' principal='Frank Williams     '", process)
     assert_ordered(
         lines,
         [
@@ -2283,6 +2283,7 @@ def test_quick_start_type3_outside_click_finishes_edit_and_reprocesses_mouse(boo
     post_mouse(hwnd, WM_MOUSEMOVE, 320, 230)
     post_mouse(hwnd, WM_LBUTTONDOWN, 320, 230)
     lines = wait_for_trace(TRACE, "type3_edit_reprocess_mouse x=320 y=230", process)
+    lines = wait_for_trace(TRACE, "control_hit index=9999", process)
     assert_ordered(
         lines,
         [
@@ -2311,7 +2312,7 @@ def test_quick_start_type3_digit_key_enters_edit_text(boottrace_process):
     enter_quick_type3_edit(process, hwnd)
 
     post_key(hwnd, WM_KEYDOWN, ord("1"))
-    lines = wait_for_trace(TRACE, "type3_edit_key key=49 char=1 cursor=1 text=1", process)
+    lines = wait_for_trace(TRACE, "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='1' cursor_position=1 cursor_visible=1 present=1", process)
     assert_ordered(
         lines,
         [
@@ -2358,7 +2359,7 @@ def test_quick_start_type3_inside_click_repositions_cursor(boottrace_process):
 
     post_mouse(hwnd, WM_MOUSEMOVE, 40, 110)
     post_mouse(hwnd, WM_LBUTTONDOWN, 40, 110)
-    lines = wait_for_trace(TRACE, "type3_edit_reposition index=3 x=40 cursor=1", process)
+    lines = wait_for_trace(TRACE, "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='12' cursor_position=1 cursor_visible=1 present=1", process)
     assert_ordered(
         lines,
         [
