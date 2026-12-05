@@ -757,6 +757,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00462210, bytes.fromhex("558bec81ec78010000535657a11076710083e8058985b8feffffb9030000008b85b8feffff99f7f98995c4feffff0fbe05f08e6e0083f80a0f8519000000a190507100c1e0068b804c576e008985b0feffffe914000000a110767100c1e0068b809c2f69008985b0feffff8b85b0feffff030594c969008985ccfeffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c1c1e0020385ccfeffff0530eb6900059c0000008985bcfeffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c18d048530eb690005840300008985c8feffffc785c0feffff00000000c785b4feffff00000000a1107671008985d0feffffa110767100898588feffffe930060000"))
         self.assert_bytes_at_va(0x00462324, bytes.fromhex("e82716ffffe945060000"))
         self.assert_bytes_at_va(0x0046232E, bytes.fromhex("833d94c96900000f8519000000c70594c969000b000000c70598c9690007000000e914000000c70594c9690000000000c70598c9690009000000e893f5ffffe901060000"))
+        # Prologue: control-minus-five modulo-three row arithmetic and the
+        # team-strided stat-table pointers (cases three and four decode targets)
+        self.assert_bytes_at_va(0x00462210, bytes.fromhex("558bec81ec78010000535657a11076710083e8058985b8feffffb9030000008b85b8feffff99f7f98995c4feffff0fbe05f08e6e0083f80a0f8519000000a190507100c1e0068b804c576e008985b0feffffe914000000a110767100c1e0068b809c2f69008985b0feffff8b85b0feffff030594c969008985ccfeffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c1c1e0020385ccfeffff0530eb6900059c0000008985bcfeffff0fbf05e0c76d008bc88d04c08d04818d04808d048003c18d048530eb690005840300008985c8feffffc785c0feffff00000000c785b4feffff00000000a1107671008985d0feffffa110767100898588feffffe930060000"))
+        # Case three: signed-word stat decrement clamped at zero, redraw call
+        self.assert_bytes_at_va(0x00462372, bytes.fromhex("8b85c8feffff0fbf0085c00f8e090000008b85c8feffff66ff086a01e84dfaffff83c404e9d8050000"))
+        # Case four: signed-word stat increment clamped at one hundred
+        self.assert_bytes_at_va(0x0046239B, bytes.fromhex("8b85c8feffff0fbf0083f8640f8d090000008b85c8feffff66ff006a01e823faffff83c404e9ae050000"))
         self.assert_bytes_at_va(0x00462945, bytes.fromhex("83bd88feffff040f8773faffff8b8588feffffff24855f29460015234600242346002e234600722346009b2346005f5e5bc9"))
 
     def test_car_menu_row2_action_dispatch_evidence(self):
