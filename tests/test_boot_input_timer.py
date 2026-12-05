@@ -2536,6 +2536,20 @@ def test_car_menu_row3_hstrip_position_conversion(boottrace_process):
         ],
     )
 
+    # Dragging while the button is held re-fires the action on every move
+    # over the type-9 strip with input-flag bit value 1 cleared - the
+    # position tracks the drag: mouse_x 300 gives position 292 and
+    # (292 - 24) * 128 / 508 = 67.
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 365)
+    lines = wait_for_trace(TRACE, "car_menu_row3_hstrip meta=35 position=292", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_hstrip meta=35 position=292 stat2c=67",
+        ],
+    )
+    post_mouse(hwnd, WM_LBUTTONUP, 300, 365)
+
 
 def test_car_menu_row3_wrapangle_gauge(boottrace_process):
     process, hwnd = boottrace_process

@@ -284,6 +284,15 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046C590, bytes.fromhex("dc 0d a0 40 71 00"))
         self.assert_bytes_at_va(0x0046C596, bytes.fromhex("e8 a1 d6 0c 00"))
 
+        # The drag re-fire: mouse-move with the hit control equal to the
+        # active control and type 9 sets input-flag bit value 2, clears bit
+        # value 1, and re-invokes the action callback - the free-drag cost
+        # mechanic, since the cascade cost gates test bit value 1.
+        self.assert_bytes_at_va(0x0044F98F, bytes.fromhex("83 b8 70 2f 69 00 09"))
+        self.assert_bytes_at_va(0x0044F99C, bytes.fromhex("83 0d 00 0a 69 00 02"))
+        self.assert_bytes_at_va(0x0044F9A3, bytes.fromhex("81 25 00 0a 69 00 fe"))
+        self.assert_bytes_at_va(0x0044F9AD, bytes.fromhex("ff 15 04 5f 69 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
