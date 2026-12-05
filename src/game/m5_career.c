@@ -2034,6 +2034,116 @@ int32_t gpm2_team_skill_scan(const uint8_t *rec, int32_t row) {
     return 16;
 }
 
+/* Oracle 0x42b670 - the end-of-initializer free-agent driver generator,
+ * called at 0x430b40 as the final act of the career initializer. Four
+ * passes: free-agent baseline for drivers 48-77, seven star signings,
+ * randomized stat passes over fourteen contracted drivers, and final
+ * tweaks for twelve more. */
+
+static void gpm2_put32le(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)v;
+    p[1] = (uint8_t)(v >> 8);
+    p[2] = (uint8_t)(v >> 16);
+    p[3] = (uint8_t)(v >> 24);
+}
+
+static void gpm2_put16le(uint8_t *p, uint16_t v) {
+    p[0] = (uint8_t)v;
+    p[1] = (uint8_t)(v >> 8);
+}
+
+static const uint8_t gpm2_freeagent_tier[30] = {
+    0, 1, 2, 2, 3, 4, 5, 6, 6, 7,
+    0xc, 9, 9, 0xa, 0xb, 0xc, 0xd, 0xd, 0xe, 0xf,
+    0xf, 0x10, 0x11, 0x12, 0x12, 4, 0x14, 9, 9, 9
+};
+static const uint8_t gpm2_randomized_contracted[14] = {
+    0x19, 0x18, 0x15, 0x2d, 0x25, 0x29, 0x13, 0xa,
+    0xe, 0xf, 0x10, 0x12, 0x23, 0x24
+};
+static const uint8_t gpm2_tweak_drivers[12] = {
+    0x2b, 0x4b, 0x3b, 0x43, 0x3d, 0x49, 0x32, 0x36,
+    0x33, 0x37, 0x3c, 0x44
+};
+static const uint8_t gpm2_tweak_ages[12] = {
+    0x1e, 0x1a, 0x19, 0x21, 0x1d, 0x20,
+    0x1c, 0x1e, 0x1e, 0x19, 0x1b, 0x19
+};
+
+void gpm2_init_freeagent_drivers(uint8_t *driver_records, gpm2_rng_t *rng) {
+    int32_t i;
+    int32_t j;
+    uint8_t *d;
+    uint8_t *slot;
+    int32_t idx;
+    int32_t n;
+    /* Pass one: drivers 48-77 become free agents. */
+    for (i = 48; i < 78; i++) {
+        d = driver_records + i * 174;
+        d[0x00] = (uint8_t)i;
+        d[0x01] = 0xe;
+        d[0x68] = (uint8_t)i;
+        d[0x0a] = (uint8_t)((int32_t)(gpm2_msvc_rand(rng) * 6 / 32767) + 0x12);
+        gpm2_put32le(d + 0x04, 10000);
+        gpm2_put32le(d + 0x18, 500);
+        gpm2_put32le(d + 0x1c, 5000);
+        d[0x02] = 2;
+        d[0x29] = 0;
+        d[0x28] = 0;
+        d[0x69] = gpm2_freeagent_tier[i - 48];
+        d[0x5f] = 0xff;
+        memset(d + 0x3c, 0xff, 0x11);
+    }
+    /* Pass two: seven star signings picked from drivers 30-60. The oracle
+     * rerolls while byte+0x30 is set, so each star is unique. */
+    for (i = 0; i < 7; i++) {
+        for (;;) {
+            idx = gpm2_msvc_rand(rng) * 30 / 32767 + 0x1e;
+            slot = driver_records + idx * 174;
+            if (slot[0x30] == 0) {
+                break;
+            }
+        }
+        n = gpm2_msvc_rand(rng) * 6 / 32767;
+        if (n >= 7) {
+            n = 7;
+        }
+        if (n <= 1) {
+            n = 1;
+        }
+        slot[0x30] = 1;
+        gpm2_put32le(slot + 0x2c, 500000 * n);
+        gpm2_put32le(slot + 0x18, 0);
+        gpm2_put32le(slot + 0x1c, 0);
+        gpm2_put32le(slot + 0x04, 500000 * n);
+    }
+    /* Pass three: fourteen contracted drivers get randomized stats. */
+    for (i = 0; i < 14; i++) {
+        idx = gpm2_randomized_contracted[i];
+        d = driver_records + idx * 174;
+        d[0x68] = 0x63;
+        d[0x0a] = (uint8_t)((int32_t)(gpm2_msvc_rand(rng) * 5 / 32767) + 0x12);
+        for (j = 0; j < 12; j++) {
+            d[0x0b + j] = (uint8_t)(gpm2_msvc_rand(rng) * 2 / 32767);
+        }
+        d[0x14] = 0;
+        gpm2_put16le(d + 0x20, 0);
+        d[0x29] = 0;
+        d[0x28] = 0;
+    }
+    /* Pass four: twelve drivers get preset ages and random bytes+0x14. */
+    for (i = 0; i < 12; i++) {
+        idx = gpm2_tweak_drivers[i];
+        d = driver_records + idx * 174;
+        d[0x0a] = gpm2_tweak_ages[i];
+        d[0x14] = (uint8_t)((int32_t)(gpm2_msvc_rand(rng) * 3 / 32767) + 1);
+    }
+    /* Final zero bytes at oracle 0x6adbd7 (driver0+0xb7) and 0x6af7b5
+     * (driver42+9) - written absolute at the very end. */
+    driver_records[0xb7] = 0;
+    driver_records[0x1c95] = 0;
+}
+
 uint8_t gpm2_team_skill_gate_row(int32_t row) {
     return gpm2_team_skill_gate[row];
 }

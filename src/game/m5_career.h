@@ -424,6 +424,7 @@ int32_t gpm2_component_weight_gate(const uint8_t *component_table, const uint8_t
                                    const uint8_t *track_table, int32_t team, int32_t slot);
 void gpm2_init_tail_enhancements(uint8_t *team_records, uint8_t *component_table,
                                  const uint8_t *track_table, gpm2_rng_t *rng);
+void gpm2_init_freeagent_drivers(uint8_t *driver_records, gpm2_rng_t *rng);
 
 /* Tail helper 0x430f10: per stride-26 entry, word +0 receives fourteen,
  * dword +2 zero, and the type word at +0xc selects one of five static

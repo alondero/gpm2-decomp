@@ -280,6 +280,58 @@ static void test_tail_driver_ordering(void) {
     CHECK(drivers[0x67] == 0xaa && drivers[0x69] == 0xaa);
 }
 
+static void test_tail_freeagent_drivers(void) {
+    uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES + 64];
+    gpm2_rng_t rng;
+    int32_t i;
+    int32_t stars = 0;
+    memset(drivers, 0, sizeof(drivers));
+    gpm2_msvc_srand(&rng, 1u);
+    gpm2_init_freeagent_drivers(drivers, &rng);
+    /* Pass one invariants surviving the later passes: the star signing pass
+     * rewrites wage dwords for its picks, and pass four rewrites ages of
+     * twelve tweak drivers - the identity, team, ordering, zero-cost and
+     * 0xff fields are untouched by every later pass. */
+    for (i = 48; i < 78; i++) {
+        uint8_t *d = drivers + i * GPM2_DRIVER_RECORD_BYTES;
+        CHECK(d[0x00] == (uint8_t)i && d[0x01] == 0xe && d[0x68] == (uint8_t)i);
+        CHECK(d[0x02] == 2 && d[0x5f] == 0xff && d[0x3c] == 0xff && d[0x4c] == 0xff);
+    }
+    /* Driver 48 is in neither the star-only ranges nor the tweak list - its
+     * pass-one wage and age survive. */
+    if (!(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x30] == 1)) {
+        CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x04] == 0x10);
+        CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x05] == 0x27);
+        CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x0a] >= 0x12);
+        CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x0a] <= 0x17);
+    }
+    /* Star picks overwrite dword+0x18/0x1c with zero - every free agent has
+     * either the 500/5000 pair or zeros. */
+    for (i = 48; i < 78; i++) {
+        uint8_t *d = drivers + i * GPM2_DRIVER_RECORD_BYTES;
+        CHECK((d[0x18] == 0xf4 && d[0x1c] == 0x88) || (d[0x18] == 0 && d[0x1c] == 0));
+    }
+    /* Tier array endpoints: driver 48 tier 0, driver 77 tier 9. */
+    CHECK(drivers[48 * GPM2_DRIVER_RECORD_BYTES + 0x69] == 0);
+    CHECK(drivers[77 * GPM2_DRIVER_RECORD_BYTES + 0x69] == 9);
+    /* Pass two: exactly seven unique star drivers carry byte+0x30 set. */
+    for (i = 0; i < 78; i++) {
+        if (drivers[i * GPM2_DRIVER_RECORD_BYTES + 0x30] == 1) {
+            stars++;
+        }
+    }
+    CHECK(stars == 7);
+    /* Pass three spot checks: driver 25 ordering byte and zeroed fields. */
+    CHECK(drivers[25 * GPM2_DRIVER_RECORD_BYTES + 0x68] == 0x63);
+    CHECK(drivers[25 * GPM2_DRIVER_RECORD_BYTES + 0x14] == 0);
+    CHECK(drivers[25 * GPM2_DRIVER_RECORD_BYTES + 0x20] == 0);
+    /* Pass four: driver 43 age is the preset 30 and byte+0x14 in range. */
+    CHECK(drivers[43 * GPM2_DRIVER_RECORD_BYTES + 0x0a] == 0x1e);
+    CHECK(drivers[43 * GPM2_DRIVER_RECORD_BYTES + 0x14] >= 1 && drivers[43 * GPM2_DRIVER_RECORD_BYTES + 0x14] <= 4);
+    /* Final absolute zero writes. */
+    CHECK(drivers[0xb7] == 0 && drivers[0x1c95] == 0);
+}
+
 static void test_tail_nibble_pass(void) {
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
     uint8_t comp[13 * 432];
@@ -17423,6 +17475,7 @@ int main(void) {
     test_tail_str26_costs();
     test_tail_nibble_pass();
     test_tail_driver_ordering();
+    test_tail_freeagent_drivers();
     test_tail_finance_settle();
     test_tail_driver_stats();
     test_season_calendar();

@@ -5852,6 +5852,7 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_enhancements(&gpm2_input.team_records[0][0],
                                     &gpm2_input.component_table[0][0],
                                     &gpm2_input.track_table[0], &rng);
+        gpm2_init_freeagent_drivers(&gpm2_input.driver_records[0][0], &rng);
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {
