@@ -750,6 +750,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_car_menu_row2_action_case1_evidence(self):
         self.assert_bytes_at_va(0x004598E3, bytes.fromhex("0fbf05025d640083f8060f850f0000006a02e86695000083c404e905000000e8c9520000e9d5040000"))
 
+    def test_team_menu_personnel_lookup_evidence(self):
+        # FUN_00441650/FUN_004416b0/FUN_00441710/FUN_00441770: 32-record
+        # signed-byte scans returning the index or fourteen
+        self.assert_bytes_at_va(0x00441650, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d290000008b45fc8bc88d04c08d04410fbe0485313d6b003b45080f85080000008b45fce90f000000e9caffffffb80e000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x004416B0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d290000008b45fc8bc88d04c08d04410fbe0485e1c46a003b45080f85080000008b45fce90f000000e9caffffffb80e000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00441710, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d290000008b45fc8bc88d04c08d04410fbe048551d16a003b45080f85080000008b45fce90f000000e9caffffffb80e000000e9000000005f5e5bc9c3"))
+        self.assert_bytes_at_va(0x00441770, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc200f8d2b0000008b45fc8bc88d04808d048003c10fbe844041d269003b45080f85080000008b45fce90f000000e9c8ffffffb80e000000e9000000005f5e5bc9c3"))
+
     def test_team_menu_dispatch_evidence(self):
         # FUN_00412a50 full body: prelude byte/career-pointer writes, the
         # 0x6720 career-data copy and the six-row jump table

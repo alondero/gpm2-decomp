@@ -173,6 +173,7 @@ typedef struct {
     int32_t dword6909e0;
     int32_t dword68040c_partdetail;
     uint32_t teamswitch_original68040c;
+    uint32_t dword6e8b04;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
     int32_t dropdown_flag69c948;
@@ -215,6 +216,7 @@ static void gpm2_boot_car_internals_part_detail_action(void);
 static void gpm2_boot_car_internals_teamswitch_action(void);
 static void gpm2_boot_main_interface_entry(void);
 static void gpm2_boot_team_menu_dispatch(int32_t row);
+static void gpm2_boot_team_menu_entry(int32_t mode);
 
 static void gpm2_input_tracef(const char *format, ...) {
     va_list arguments;
@@ -3571,6 +3573,14 @@ static uint8_t gpm2_career_bytes69f16c[3704 * 14];
 static uint8_t gpm2_career_bytes69eb30[3704 * 14];
 /* Oracle static per-slot label bytes at 0x715f80, extracted from the
  * pinned executable data section. */
+/* Flat models of the personnel record tables scanned by the team-menu
+ * entry lookups: three 32-record tables with stride 76 at oracle
+ * 0x6b3d31/0x6ac4e1/0x6ad151 and one stride-78 table at 0x69d241. */
+static uint8_t gpm2_career_bytes6b3d31[76 * 32];
+static uint8_t gpm2_career_bytes6ac4e1[76 * 32];
+static uint8_t gpm2_career_bytes6ad151[76 * 32];
+static uint8_t gpm2_career_bytes69d241[78 * 32];
+
 static const uint8_t gpm2_oracle_bytes715f80[64] = {
     0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x10,0x07,0x06,
     0x10,0x07,0x07,0x06,0x02,0x06,0x02,0x00,0x78,0x78,0x78,0x78,
@@ -4958,6 +4968,48 @@ static void gpm2_boot_car_menu_dispatch(int32_t row) {
     }
 }
 
+/* FUN_00441650/FUN_004416b0/FUN_00441710/FUN_00441770 personnel lookups.
+ * Each scans 32 records for the first signed byte matching the team
+ * argument, returning the record index or fourteen when none matches. */
+static int32_t gpm2_boot_personnel_scan(const uint8_t *table, int32_t stride, int32_t team) {
+    int32_t index;
+    for (index = 0; index < 32; index++) {
+        if ((int32_t)(int8_t)table[index * stride] == team) {
+            return index;
+        }
+    }
+    return 14;
+}
+
+/* FUN_0041b090 team-menu entry shared by rows zero through three. The
+ * oracle calls FUN_0041e2a0 first, then resolves the personnel index
+ * through the mode-specific lookup into dword 0x6e8b04. The screen
+ * population tail stays a controlled boundary. */
+static void gpm2_boot_team_menu_entry(int32_t mode) {
+    int32_t result;
+    gpm2_input_tracef("team_menu_entry FUN_0041b090 mode=%d", mode);
+    gpm2_input_tracef("team_menu_entry_init target=FUN_0041e2a0 controlled=1");
+    if (mode == 4) {
+        result = gpm2_boot_personnel_scan(gpm2_career_bytes6b3d31, 76, (int32_t)gpm2_input.word6dc7e0);
+        gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441650",
+                          (int32_t)gpm2_input.word6dc7e0, result);
+    } else if (mode == 5) {
+        result = gpm2_boot_personnel_scan(gpm2_career_bytes6ac4e1, 76, (int32_t)gpm2_input.word6dc7e0);
+        gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_004416b0",
+                          (int32_t)gpm2_input.word6dc7e0, result);
+    } else if (mode == 6) {
+        result = gpm2_boot_personnel_scan(gpm2_career_bytes6ad151, 76, (int32_t)gpm2_input.word6dc7e0);
+        gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441710",
+                          (int32_t)gpm2_input.word6dc7e0, result);
+    } else {
+        result = gpm2_boot_personnel_scan(gpm2_career_bytes69d241, 78, (int32_t)gpm2_input.word6dc7e0);
+        gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441770",
+                          (int32_t)gpm2_input.word6dc7e0, result);
+    }
+    gpm2_input.dword6e8b04 = (uint32_t)result;
+    gpm2_input_tracef("team_menu_entry_population controlled=1");
+}
+
 /* FUN_00412a50 team-menu second-level dispatch. Byte-pinned prelude: write
  * byte eleven at 0x6dd4f8, copy the career pointer, then the 0x6720-byte
  * career-data copy through FUN_00403340 before the six-row jump table. Rows
@@ -4971,13 +5023,17 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
     gpm2_input_tracef("team_menu_prelude write6dd4f8=11 copy6dc704=%u", gpm2_input.dword6dc704);
     gpm2_input_tracef("team_menu_copy FUN_00403340 dest=0x715ca8 size=0x6720 controlled=1");
     if (row == 0) {
-        gpm2_input_tracef("team_menu_entry_row0 write6e9328=4 target=FUN_0041b090 controlled=1");
+        gpm2_input_tracef("team_menu_entry_row0 write6e9328=4 target=FUN_0041b090");
+        gpm2_boot_team_menu_entry(4);
     } else if (row == 1) {
-        gpm2_input_tracef("team_menu_entry_row1 write6e9328=5 target=FUN_0041b090 controlled=1");
+        gpm2_input_tracef("team_menu_entry_row1 write6e9328=5 target=FUN_0041b090");
+        gpm2_boot_team_menu_entry(5);
     } else if (row == 2) {
-        gpm2_input_tracef("team_menu_entry_row2 write6e9328=6 target=FUN_0041b090 controlled=1");
+        gpm2_input_tracef("team_menu_entry_row2 write6e9328=6 target=FUN_0041b090");
+        gpm2_boot_team_menu_entry(6);
     } else if (row == 3) {
-        gpm2_input_tracef("team_menu_entry_row3 write6e9328=7 target=FUN_0041b090 controlled=1");
+        gpm2_input_tracef("team_menu_entry_row3 write6e9328=7 target=FUN_0041b090");
+        gpm2_boot_team_menu_entry(7);
     } else if (row == 4) {
         gpm2_input_tracef("team_menu_entry_row4 write6e8b04=%d write6e9328=8 target=FUN_00413200 controlled=1",
                           (int32_t)gpm2_input.word6dc7e0);
