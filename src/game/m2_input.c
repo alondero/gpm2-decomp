@@ -4844,6 +4844,100 @@ static void gpm2_boot_car_externals_action(void) {
     }
 }
 
+/* FUN_00460c70/FUN_00461290 car-menu row-5 screen helpers. Both open a
+ * row-filter panel over the six team-strided state bytes at team record
+ * +0x2a+row for the viewed team word 0x6dc7e0: FUN_00460c70 filters bytes
+ * equal to zero, FUN_00461290 bytes equal to two. The gate helpers
+ * FUN_00461830/FUN_004617c0 count the matching bytes; when the count is
+ * zero the oracle shows a message dialog through FUN_0044d6a0/FUN_0044d760
+ * instead, which stays controlled because the dialog system is not yet
+ * reconstructed. Otherwise dword 0x69c994 becomes -1 and dword 0x69c998
+ * zero, the panel opens at width 320 height 224 (draw then action in the
+ * oracle argument order), the standard buttons and the flags-0x5000 key-0x63
+ * control are created, and matching rows are created through FUN_00406630
+ * at x 0x12 starting y 0x32 stepping 0x12; the first created row index is
+ * written into dword 0x69c994. The draw/action panel callbacks remain
+ * controlled boundaries. */
+static void gpm2_boot_car_menu_row5_helper_action(const char *name) {
+    gpm2_input_tracef("car_menu_row5_helper_action %s controlled=1", name);
+}
+
+static void gpm2_boot_car_menu_row5_helper_action_case2(void) {
+    gpm2_boot_car_menu_row5_helper_action("FUN_00460f80");
+}
+
+static void gpm2_boot_car_menu_row5_helper_action_case3(void) {
+    gpm2_boot_car_menu_row5_helper_action("FUN_004615a0");
+}
+
+static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_name,
+                                           const char *gate_name, int32_t resource,
+                                           const char *draw_name, const char *action_name,
+                                           void (*action)(void)) {
+    int32_t team = (int32_t)gpm2_input.word6dc7e0;
+    int32_t count = 0;
+    int32_t row;
+    int32_t ypos;
+    gpm2_input_tracef("car_menu_row5_helper %s filter=%d", helper_name, filter);
+    for (row = 0; row < 6; ++row) {
+        if ((int32_t)gpm2_career_bytes69eb30[team * 3704 + 0x2a + row] == filter) {
+            ++count;
+        }
+    }
+    gpm2_input_tracef("car_menu_row5_helper_gate %s count=%d", gate_name, count);
+    if (count == 0) {
+        gpm2_input_tracef("car_menu_row5_helper_dialog FUN_0044d760 resource=%d controlled=1", resource);
+        return;
+    }
+    gpm2_input.dword69c994 = 0xffffffffu;
+    gpm2_input.dword69c998 = 0;
+    gpm2_input_tracef("car_menu_row5_helper_write69c994=-1 write69c998=0");
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_action_callback = action;
+    gpm2_input.panel_action_name = action_name;
+    gpm2_boot_panel_open(0x140, 0xe0, 0);
+    gpm2_input_tracef("car_menu_row5_helper_panel FUN_00405b30 width=320 height=224 draw=%s action=%s",
+                      draw_name, action_name);
+    gpm2_panel_standard_buttons_405c90();
+    {
+        int32_t index = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x63, 1, 0, 0x5000);
+        gpm2_input_tracef("car_menu_row5_helper_keycontrol key=99 flags=20480");
+        (void)index;
+    }
+    ypos = 0x32;
+    for (row = 0; row < 6; ++row) {
+        if ((int32_t)gpm2_career_bytes69eb30[team * 3704 + 0x2a + row] != filter) {
+            continue;
+        }
+        (void)gpm2_panel_create_row_406630(row, 0x12, ypos,
+                                           gpm2_input.panel_width_6f734c - 0x24, 0x12);
+        gpm2_input_tracef("car_menu_row5_helper_row row=%d id=%d x=18 y=%d", row, row, ypos);
+        ypos += 0x12;
+        if ((int32_t)gpm2_input.dword69c994 == -1) {
+            gpm2_input.dword69c994 = (uint32_t)row;
+            gpm2_input_tracef("car_menu_row5_helper_first69c994 row=%d", row);
+        }
+    }
+    gpm2_input_tracef("car_menu_row5_helper_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row5_helper_ready helper=%s", helper_name);
+}
+
+static void gpm2_boot_car_menu_row5_helper_case2(void) {
+    gpm2_boot_car_menu_row5_helper(0, "FUN_00460c70", "FUN_00461830", 0x1f12,
+                                   "FUN_00460e50", "FUN_00460f80",
+                                   gpm2_boot_car_menu_row5_helper_action_case2);
+}
+
+static void gpm2_boot_car_menu_row5_helper_case3(void) {
+    gpm2_boot_car_menu_row5_helper(2, "FUN_00461290", "FUN_004617c0", 0x1f13,
+                                   "FUN_00461470", "FUN_004615a0",
+                                   gpm2_boot_car_menu_row5_helper_action_case3);
+}
+
 /* FUN_00460720 car-menu row-5 action dispatch. The oracle jump table maps
  * control zero to FUN_00409dc0(0), control one to FUN_00453950 — the shared
  * back-to-main-interface path — and controls two and three to the screen
@@ -4859,9 +4953,9 @@ static void gpm2_boot_car_menu_row5_action(void) {
     } else if (control == 0) {
         gpm2_input_tracef("car_menu_row5_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
     } else if (control == 2) {
-        gpm2_input_tracef("car_menu_row5_action_case case=2 target=FUN_00460c70 controlled=1");
+        gpm2_boot_car_menu_row5_helper_case2();
     } else if (control == 3) {
-        gpm2_input_tracef("car_menu_row5_action_case case=3 target=FUN_00461290 controlled=1");
+        gpm2_boot_car_menu_row5_helper_case3();
     } else {
         gpm2_input_tracef("car_menu_row5_action_case case=%d controlled=1", control);
     }

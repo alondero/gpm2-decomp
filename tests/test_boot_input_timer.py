@@ -2030,6 +2030,73 @@ def test_car_menu_row5_back_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_car_menu_row5_case2_helper_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 284)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=5 highlight=5", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 284)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 284)
+    wait_for_trace(TRACE, "car_menu_row5_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 390, 419)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 390, 419)
+    post_mouse(hwnd, WM_LBUTTONUP, 390, 419)
+    lines = wait_for_trace(TRACE, "car_menu_row5_helper_ready helper=FUN_00460c70", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row5_action FUN_00460720 active=2",
+            "car_menu_row5_helper FUN_00460c70 filter=0",
+            "car_menu_row5_helper_gate FUN_00461830 count=6",
+            "car_menu_row5_helper_write69c994=-1 write69c998=0",
+            "car_menu_row5_helper_panel FUN_00405b30 width=320 height=224 draw=FUN_00460e50 action=FUN_00460f80",
+            "car_menu_row5_helper_keycontrol key=99 flags=20480",
+            "car_menu_row5_helper_row row=0 id=0 x=18 y=50",
+            "car_menu_row5_helper_first69c994 row=0",
+            "car_menu_row5_helper_row row=1 id=1 x=18 y=68",
+            "car_menu_row5_helper_row row=2 id=2 x=18 y=86",
+            "car_menu_row5_helper_row row=3 id=3 x=18 y=104",
+            "car_menu_row5_helper_row row=4 id=4 x=18 y=122",
+            "car_menu_row5_helper_row row=5 id=5 x=18 y=140",
+            "car_menu_row5_helper_finish FUN_00406770 arg=0 controlled=1",
+            "car_menu_row5_helper_ready helper=FUN_00460c70",
+        ],
+    )
+
+
+def test_car_menu_row5_case3_helper_dialog_path(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 284)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=5 highlight=5", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 284)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 284)
+    wait_for_trace(TRACE, "car_menu_row5_ready mode=11", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 320, 419)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 320, 419)
+    post_mouse(hwnd, WM_LBUTTONUP, 320, 419)
+    lines = wait_for_trace(TRACE, "car_menu_row5_helper_dialog FUN_0044d760 resource=7955 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row5_action FUN_00460720 active=3",
+            "car_menu_row5_helper FUN_00461290 filter=2",
+            "car_menu_row5_helper_gate FUN_004617c0 count=0",
+            "car_menu_row5_helper_dialog FUN_0044d760 resource=7955 controlled=1",
+        ],
+    )
+
+
 def test_car_menu_row4_entry_population(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
