@@ -1240,6 +1240,73 @@ void gpm2_init_postloop_class4_transform(uint8_t *class4_records) {
     }
 }
 
+static void gpm2_postloop_linking_one(uint8_t *rec, uint32_t stride, gpm2_rng_t *rng) {
+    int32_t q;
+    (void)stride;
+    rec[0x0c] = 0;
+    rec[0x08] = 0; rec[0x09] = 0; rec[0x0a] = 0; rec[0x0b] = 0;
+    q = gpm2_msvc_rand(rng) * 10 / 32767;
+    {
+        uint32_t wage = (uint32_t)(q * 1000 + 20000);
+        rec[0x04] = (uint8_t)wage;
+        rec[0x05] = (uint8_t)(wage >> 8);
+        rec[0x06] = (uint8_t)(wage >> 16);
+        rec[0x07] = (uint8_t)(wage >> 24);
+    }
+    q = gpm2_msvc_rand(rng) * 3 / 32767;
+    rec[0x10] = (uint8_t)q;
+    q = gpm2_msvc_rand(rng) * 3 / 32767;
+    rec[0x12] = (uint8_t)q;
+    rec[0x13] = 0;
+    rec[0x01] = 0xd;
+}
+
+void gpm2_init_postloop_team_zero_words(uint8_t *team_records) {
+    int32_t i;
+    int32_t j;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        uint8_t *rec = team_records + i * GPM2_TEAM_RECORD_BYTES;
+        for (j = 0; j < 26; j++) {
+            rec[0x19c + j * 2] = 0;
+            rec[0x19d + j * 2] = 0;
+        }
+    }
+}
+
+void gpm2_init_postloop_component_words(uint8_t *component_table) {
+    int32_t i;
+    int32_t j;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        uint8_t *block = component_table + i * GPM2_COMPONENT_TEAM_STRIDE;
+        for (j = 0; j < 19; j++) {
+            block[0x2e + j * 2] = 0x64;
+            block[0x2f + j * 2] = 0;
+            block[0xbe + j * 2] = 0x64;
+            block[0xbf + j * 2] = 0;
+            block[0x14e + j * 2] = 0x64;
+            block[0x14f + j * 2] = 0;
+        }
+    }
+}
+
+void gpm2_init_postloop_linking(uint8_t *linking_records,
+                                uint8_t *class2_records,
+                                uint8_t *class3_records,
+                                uint8_t *class4_records,
+                                gpm2_rng_t *rng) {
+    int32_t i;
+    for (i = 13; i < 32; i++) {
+        gpm2_postloop_linking_one(linking_records + i * GPM2_LINKING_RECORD_BYTES,
+                                  GPM2_LINKING_RECORD_BYTES, rng);
+        gpm2_postloop_linking_one(class3_records + i * GPM2_PERSONNEL_RECORD_BYTES,
+                                  GPM2_PERSONNEL_RECORD_BYTES, rng);
+        gpm2_postloop_linking_one(class2_records + i * GPM2_PERSONNEL_RECORD_BYTES,
+                                  GPM2_PERSONNEL_RECORD_BYTES, rng);
+        gpm2_postloop_linking_one(class4_records + i * GPM2_PERSONNEL_CLASS4_RECORD_BYTES,
+                                  GPM2_PERSONNEL_CLASS4_RECORD_BYTES, rng);
+    }
+}
+
 void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_records, int16_t season_word) {
     int32_t i;
     for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {

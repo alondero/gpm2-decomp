@@ -119,6 +119,7 @@ typedef struct {
     uint8_t personnel_records3[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
     uint8_t personnel_records4[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
+    uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     gpm2_name_tables_t career_names;
     int32_t career_init_genuine;
     uint16_t table5c80e0[14];
@@ -5761,6 +5762,7 @@ static void gpm2_boot_team_records_init(void) {
         memset(gpm2_input.personnel_records3, 0, sizeof(gpm2_input.personnel_records3));
         memset(gpm2_input.personnel_records4, 0, sizeof(gpm2_input.personnel_records4));
         memset(gpm2_input.component_table, 0, sizeof(gpm2_input.component_table));
+        memset(gpm2_input.linking_records, 0, sizeof(gpm2_input.linking_records));
         memset(&gpm2_input.career_names, 0, sizeof(gpm2_input.career_names));
         rng.seed = 1;
         gpm2_load_personnel_names(&gpm2_input.career_names);
@@ -5782,6 +5784,12 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_component_baseline(&gpm2_input.component_table[0][0],
                                      &gpm2_input.team_records[0][0], 600);
         gpm2_init_postloop_class4_transform(&gpm2_input.personnel_records4[0][0]);
+        gpm2_init_postloop_linking(&gpm2_input.linking_records[0][0],
+                                   &gpm2_input.personnel_records2[0][0],
+                                   &gpm2_input.personnel_records3[0][0],
+                                   &gpm2_input.personnel_records4[0][0], &rng);
+        gpm2_init_postloop_component_words(&gpm2_input.component_table[0][0]);
+        gpm2_init_postloop_team_zero_words(&gpm2_input.team_records[0][0]);
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {

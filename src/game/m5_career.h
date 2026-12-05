@@ -336,5 +336,27 @@ void gpm2_init_component_baseline(uint8_t *component_table, uint8_t *team_record
  * arithmetic-shift signed halving. The linker loop, setup helpers and
  * misc global writes remain controlled boundaries. */
 void gpm2_init_postloop_class4_transform(uint8_t *class4_records);
+#define GPM2_LINKING_RECORD_BYTES 76
+#define GPM2_LINKING_RECORD_COUNT 32
+
+/* Post-loop 13-31 linking generation (0x43011b-0x4304c3): entries 13-31
+ * of the linking table and personnel classes two/three/four receive
+ * byte+0xc zero copied into dword+0x8, a rand-derived dword at +0x4 of
+ * (rand*10/32767)*1000 + 20000, byte+0x10 and word+0x12 from independent
+ * rand*3/32767 quotients, and byte+0x1 = 0xd marking teamless entries.
+ * Oracle order per iteration: linking table, class three, class two,
+ * class four. */
+
+/* Post-loop component word arrays (0x4304cd-0x430572): per team, nineteen
+ * words of 100 at team-block offsets +0x2e/+0xbe/+0x14e striding 2. */
+void gpm2_init_postloop_component_words(uint8_t *component_table);
+/* Post-loop team word array (0x430573-0x4305c2): per team, twenty-six
+ * zero words at team-record +0x19c striding 2. */
+void gpm2_init_postloop_team_zero_words(uint8_t *team_records);
+void gpm2_init_postloop_linking(uint8_t *linking_records,
+                                uint8_t *class2_records,
+                                uint8_t *class3_records,
+                                uint8_t *class4_records,
+                                gpm2_rng_t *rng);
 
 #endif

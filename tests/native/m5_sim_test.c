@@ -50,6 +50,48 @@ static void test_postloop_class4_transform(void) {
     CHECK(records[16 * 78 + 0x14] == 0);
 }
 
+static void test_postloop_linking(void) {
+    uint8_t linking[32 * 76];
+    uint8_t class2[32 * 76];
+    uint8_t class3[32 * 76];
+    uint8_t class4[32 * 78];
+    gpm2_rng_t rng;
+    memset(linking, 0xaa, sizeof(linking));
+    memset(class2, 0xaa, sizeof(class2));
+    memset(class3, 0xaa, sizeof(class3));
+    memset(class4, 0xaa, sizeof(class4));
+    rng.seed = 1;
+    gpm2_init_postloop_linking(linking, class2, class3, class4, &rng);
+    /* MSVC seed-1 stream: entry 13 linking wage 20000, byte+0x10 1,
+     * word+0x12 0; class-three entry wage 28000, byte+0x10 1, word 1. */
+    {
+        uint8_t *l13 = linking + 13 * 76;
+        uint8_t *c13 = class3 + 13 * 76;
+        uint8_t *c2_13 = class2 + 13 * 76;
+        uint8_t *c4_13 = class4 + 13 * 78;
+        CHECK(l13[4] == 0x20 && l13[5] == 0x4e && l13[6] == 0 && l13[7] == 0);
+        CHECK(l13[0x10] == 1 && l13[0x12] == 0 && l13[0x13] == 0);
+        CHECK(l13[1] == 0xd && l13[0x0c] == 0 && l13[8] == 0);
+        CHECK(c13[4] == 0x60 && c13[5] == 0x6d && c13[6] == 0);
+        CHECK(c13[0x10] == 1 && c13[0x12] == 1);
+        CHECK(c2_13[1] == 0xd && c4_13[1] == 0xd);
+        /* Entries below 13 are untouched. */
+        CHECK(linking[4] == 0xaa && class3[0x10] == 0xaa);
+    }
+}
+
+static void test_postloop_component_words(void) {
+    uint8_t comp[13 * 432];
+    memset(comp, 0xaa, sizeof(comp));
+    gpm2_init_postloop_component_words(comp);
+    CHECK(comp[0x2e] == 0x64 && comp[0x2f] == 0);
+    CHECK(comp[0x2e + 36] == 0x64 && comp[0xbe] == 0x64 && comp[0x14e + 36] == 0x64);
+    /* Team two starts 432 bytes in. */
+    CHECK(comp[432 + 0x2e] == 0x64 && comp[432 + 0xbe + 36] == 0x64);
+    /* Bytes between the word arrays stay untouched. */
+    CHECK(comp[0x54] == 0xaa);
+}
+
 static void test_component_baseline_init(void) {
     uint8_t comp[GPM2_TEAM_INIT_COUNT * GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
@@ -16993,6 +17035,8 @@ static void test_wave253_ui_misc_helpers(void) {
 
 int main(void) {
     test_rng();
+    test_postloop_component_words();
+    test_postloop_linking();
     test_postloop_class4_transform();
     test_balance_adjust();
     test_ledger_and_transaction();
