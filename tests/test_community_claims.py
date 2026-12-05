@@ -293,6 +293,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0044F9A3, bytes.fromhex("81 25 00 0a 69 00 fe"))
         self.assert_bytes_at_va(0x0044F9AD, bytes.fromhex("ff 15 04 5f 69 00"))
 
+        # FUN_004655a0 resolves the externals row-click state from the
+        # component word at +0x7a: -1 or >= 0xfe routes to the car-reset
+        # confirmation dialog, normal values jump to the return-one tail.
+        self.assert_bytes_at_va(0x004655E1, bytes.fromhex("0f bf 84 08 fa 47 6b 00"))
+        self.assert_bytes_at_va(0x004655E9, bytes.fromhex("83 f8 ff"))
+        self.assert_bytes_at_va(0x0046560F, bytes.fromhex("3d fe 00 00 00"))
+        self.assert_bytes_at_va(0x00465614, bytes.fromhex("0f 8c 42 01 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

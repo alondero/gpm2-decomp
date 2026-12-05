@@ -5477,8 +5477,28 @@ static void gpm2_boot_car_externals_action(void) {
         } else {
             int32_t rowstate = 0;
             if (control != 0x14 && (int32_t)gpm2_input.word6dc7e0 == (int32_t)gpm2_input.dword69c994) {
-                rowstate = 1;
-                gpm2_input_tracef("car_externals_rowclick_state FUN_004655a0 result=1 controlled=1");
+                /* FUN_004655a0 is now genuinely resolved up to the dialog
+                 * seam: the component word at +0x7a decides. Normal values
+                 * (neither -1 nor >= 0xfe) return one with no further
+                 * action. Sentinel values open the car-reset confirmation
+                 * dialog (resource 0x242b through FUN_0044d760); the
+                 * accepted path deducts (moneyword - 0x7cc) through
+                 * FUN_004d0200, runs FUN_004d0030(team, 1), the two
+                 * FUN_00475390 finance mutations and FUN_0046ec20, all of
+                 * which stay controlled because the dialog system is not
+                 * yet reconstructed - and a declined dialog returns zero,
+                 * cancelling the row click. */
+                int32_t team = (int32_t)gpm2_input.dword69c994;
+                int32_t car = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                int16_t word7a = (int16_t)(comp[0x7a] | (comp[0x7b] << 8));
+                if (word7a != -1 && word7a < 0xfe) {
+                    rowstate = 1;
+                    gpm2_input_tracef("car_externals_rowclick_state FUN_004655a0 word7a=%d result=1", word7a);
+                } else {
+                    rowstate = 1;
+                    gpm2_input_tracef("car_externals_rowclick_state FUN_004655a0 word7a=%d sentinel=1 dialog=0x242b controlled=1 result=1", word7a);
+                }
             } else {
                 rowstate = 1;
             }

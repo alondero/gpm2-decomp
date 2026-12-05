@@ -2125,7 +2125,7 @@ def test_car_externals_rowclick_enters_part_detail(boottrace_process):
         [
             "car_externals_action FUN_004585a0 active=5",
             "car_externals_rowclick control=5 metadata=0",
-            "car_externals_rowclick_state FUN_004655a0 result=1 controlled=1",
+            "car_externals_rowclick_state FUN_004655a0 word7a=0 result=1",
             "car_externals_rowclick_partdetail control=5 write69c99c=11 target=FUN_0045a3c0",
             "car_internals_part_detail FUN_0045a3c0 stat=11",
         ],
