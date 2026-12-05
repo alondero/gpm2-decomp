@@ -1152,7 +1152,19 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         rec[0x3b] = 0;
         rec[0x772] = 0;
         rec[0x1ef] = 0;
+        /* Nine consecutive dwords at +0x9b0: zero except the 20000000
+         * starting budget at +0x9bc; zero bytes at +0xaea/+0xaeb and
+         * zero word at +0xaec follow in oracle order. */
+        for (j = 0; j < 9; j++) {
+            rec[0x9b0 + j * 4] = 0;
+            rec[0x9b1 + j * 4] = 0;
+            rec[0x9b2 + j * 4] = 0;
+            rec[0x9b3 + j * 4] = 0;
+        }
         rec[0x9bc] = 0x00; rec[0x9bd] = 0x2d; rec[0x9be] = 0x31; rec[0x9bf] = 0x01;
+        rec[0xaea] = 0;
+        rec[0xaeb] = 0;
+        rec[0xaec] = 0; rec[0xaed] = 0;
         rec[0xaea] = 0;
         rec[0xaeb] = 0;
         rec[0x1d0] = 0; rec[0x1d1] = 0; rec[0x1d2] = 0; rec[0x1d3] = 0;
