@@ -4199,6 +4199,15 @@ static void gpm2_boot_car_menu_row2_action(void) {
             gpm2_input_tracef("car_menu_row2_back_mode%d target=FUN_00480000 controlled=1",
                               gpm2_input.word645d02);
         }
+    } else if (control == 1) {
+        /* Oracle case one: mode six routes to FUN_00462e60(2); all other
+         * modes enter the shared FUN_0045ebd0 team-switch panel. */
+        if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_menu_row2_action_case case=1 target=FUN_00462e60 arg=2 controlled=1");
+        } else {
+            gpm2_input_tracef("car_menu_row2_teamswitch target=FUN_0045ebd0");
+            gpm2_boot_car_internals_teamswitch();
+        }
     } else {
         gpm2_input_tracef("car_menu_row2_action_case case=%d controlled=1", control);
     }
