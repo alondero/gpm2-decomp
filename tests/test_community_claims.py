@@ -750,6 +750,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_car_menu_row2_action_case1_evidence(self):
         self.assert_bytes_at_va(0x004598E3, bytes.fromhex("0fbf05025d640083f8060f850f0000006a02e86695000083c404e905000000e8c9520000e9d5040000"))
 
+    def test_team_menu_dispatch_evidence(self):
+        # FUN_00412a50 full body: prelude byte/career-pointer writes, the
+        # 0x6720 career-data copy and the six-row jump table
+        self.assert_bytes_at_va(0x00412A50, bytes.fromhex("558bec83ec04535657c605f8d46d000ba1d08e6e00a304c76d006820670000a104c76d005068a85c7100e8c108ffff83c40c8b45088945fce970000000c60528936e0004e8f7850000e98b000000c60528936e0005e8e6850000e97a000000c60528936e0006e8d5850000e969000000c60528936e0007e8c4850000e9580000000fbf05e0c76d00a3048b6e00c60528936e0008e817070000e93b000000e89d7e0000e931000000e92c000000837dfc050f87220000008b45fcff2485112b41008d2a41009e2a4100af2a4100c02a4100d12a4100ee2a41005f5e5bc9c3"))
+
     def test_car_externals_action_case1_evidence(self):
         self.assert_bytes_at_va(0x004585F3, bytes.fromhex("0fbf05025d640083f8060f850f0000006a02e856a8000083c404e905000000e8b9650000e9d7040000"))
 

@@ -1665,6 +1665,33 @@ def test_car_externals_back_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_team_menu_row0_dispatch(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    # Open the team-menu dropdown (toolbar control at x=565 y=30).
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dropdown = [l for l in lines if "dropdown_ready" in l][-1]
+    with open('build/team_dropdown_pos.txt', 'w') as f:
+        f.write(dropdown)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    lines = wait_for_trace(TRACE, "team_menu_entry_row0 write6e9328=4 target=FUN_0041b090 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_menu_select FUN_0040b450 row=0 menu=1",
+            "team_menu_dispatch FUN_00412a50 row=0",
+            "team_menu_prelude write6dd4f8=11 copy6dc704=0",
+            "team_menu_copy FUN_00403340 dest=0x715ca8 size=0x6720 controlled=1",
+            "team_menu_entry_row0 write6e9328=4 target=FUN_0041b090 controlled=1",
+        ],
+    )
+
+
 def test_car_menu_row6_spinner_increment_decrement(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
