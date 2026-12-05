@@ -169,6 +169,17 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046C043, bytes.fromhex("e8 c4 db 0c 00"))
         self.assert_bytes_at_va(0x0046C08A, bytes.fromhex("66 89 84 11 98 47 6b 00"))
 
+        # Metadata 42 is the column-four value entry: equality skip, the
+        # parsed-minus-current subtraction through the abs helper, the
+        # times-five cost scaling, and the unclamped write at +0x76.
+        self.assert_bytes_at_va(0x0046C953, bytes.fromhex("83 7d f4 2a"))
+        self.assert_bytes_at_va(0x0046C99C, bytes.fromhex("0f 84 f8 00 00 00"))
+        self.assert_bytes_at_va(0x0046C9E6, bytes.fromhex("2b c1"))
+        self.assert_bytes_at_va(0x0046C9E9, bytes.fromhex("e8 48 d2 0c 00"))
+        self.assert_bytes_at_va(0x0046C9F9, bytes.fromhex("8d 04 80"))
+        self.assert_bytes_at_va(0x0046CA05, bytes.fromhex("e8 a6 4d 05 00"))
+        self.assert_bytes_at_va(0x0046CA3A, bytes.fromhex("66 89 84 11 f6 47 6b 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

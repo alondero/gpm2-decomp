@@ -2378,6 +2378,46 @@ def test_car_menu_row3_statrow_value_entry_column2(boottrace_process):
     )
 
 
+def test_car_menu_row3_statrow_value_entry_column4(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # Metadata 42 is direct value entry on the column-four stat row at
+    # [184,327]-[231,347] with genuinely different arithmetic: no clamp,
+    # an equality skip, and the cost is abs(parsed - current) times five.
+    # The genuine first-init stat +0x76 is zero, so editing the row to 10
+    # costs 50 and writes the unclamped value with budget 102 dropping
+    # to 52.
+    post_mouse(hwnd, WM_MOUSEMOVE, 207, 337)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 207, 337)
+    post_mouse(hwnd, WM_LBUTTONUP, 207, 337)
+    wait_for_trace(TRACE, "type3_edit_start", process)
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    post_key(hwnd, WM_KEYUP, ord("1"))
+    post_key(hwnd, WM_KEYDOWN, ord("0"))
+    post_key(hwnd, WM_KEYUP, ord("0"))
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    lines = wait_for_trace(TRACE, "car_menu_row3_valueentry meta=42", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "type3_edit_finish index=26 restore_mode=11 commit=1",
+            "car_menu_row3_action FUN_0046b130 active=26",
+            "car_menu_row3_valueentry meta=42 parsed=10 cost=50 budget=102 stat=0",
+        ],
+    )
+
+
 def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

@@ -4502,6 +4502,57 @@ static void gpm2_boot_car_menu_row3_action(void) {
                     gpm2_input_tracef("car_menu_row3_valueentry meta=%d costfail budget=%d controlled=1",
                                       metadata, budget);
                 }
+            } else if (metadata == 42) {
+                /* Metadata 42 is direct value entry on the column-four stat
+                 * row with genuinely different arithmetic again: the parsed
+                 * value is written UNCLAMPED, equality skips the charge, and
+                 * the cost is abs(parsed - current) times five. On cost-check
+                 * failure the oracle sprintfs the current stat back into the
+                 * row text, reverting the display, before the redraw. The
+                 * shared epilogue (0x44ff50 lookup, stat reformat, the
+                 * 0x45a1d0/0x4555a0 refresh helpers) stays controlled. */
+                int32_t team = (int32_t)gpm2_input.dword69c994;
+                int32_t car = (int32_t)gpm2_input.dword69c998;
+                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                const char *text = control >= 0 && control < gpm2_input.control_count
+                    ? gpm2_input.controls[control].text : "";
+                int32_t parsed = atoi(text);
+                int16_t stat = (int16_t)(comp[0x76] | (comp[0x77] << 8));
+                if (parsed != stat) {
+                    int32_t diff = parsed - stat;
+                    int32_t entry_cost;
+                    uint8_t *teamrec;
+                    int32_t budget;
+                    if (diff < 0) {
+                        diff = -diff;
+                    }
+                    entry_cost = diff * 5;
+                    teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                    budget = (int32_t)((uint32_t)teamrec[0x606] |
+                        ((uint32_t)teamrec[0x607] << 8) |
+                        ((uint32_t)teamrec[0x608] << 16) |
+                        ((uint32_t)teamrec[0x609] << 24));
+                    if (budget >= entry_cost) {
+                        uint32_t remaining = (uint32_t)(budget - entry_cost);
+                        teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                        teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                        teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                        teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                        comp[0x76] = (uint8_t)(parsed & 0xff);
+                        comp[0x77] = (uint8_t)((parsed >> 8) & 0xff);
+                        gpm2_input_tracef("car_menu_row3_valueentry meta=42 parsed=%d cost=%d budget=%d stat=%d",
+                                          parsed, entry_cost, budget, stat);
+                        gpm2_input_tracef("car_menu_row3_valueentry_epilogue lookup=FUN_0044ff50 refresh=FUN_0045a1d0 controlled=1");
+                    } else {
+                        if (control >= 0 && control < gpm2_input.control_count) {
+                            sprintf(gpm2_input.controls[control].text, "%d", stat);
+                        }
+                        gpm2_input_tracef("car_menu_row3_valueentry meta=42 costfail budget=%d cost=%d textrevert=1 controlled=1",
+                                          budget, entry_cost);
+                    }
+                } else {
+                    gpm2_input_tracef("car_menu_row3_valueentry meta=42 parsed=%d unchanged=1", parsed);
+                }
             } else if (statoff >= 0) {
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
