@@ -98,6 +98,21 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0044182A, bytes.fromhex("8a 80 22 db 6a 00"))
         self.assert_bytes_at_va(0x004417E8, bytes.fromhex("83 7d fc 4e"))
 
+    def test_row4_digit_panel_conditional_third_row(self):
+        # FUN_004158a0 gates its third row on the seat-two driver scan:
+        # push 2, push sign-extended player team, call FUN_004417d0, je skip.
+        self.assert_bytes_at_va(0x0041595F, bytes.fromhex("6a 02"))
+        self.assert_bytes_at_va(0x00415969, bytes.fromhex("e8 62 be 02 00"))
+        self.assert_bytes_at_va(0x00415973, bytes.fromhex("0f 84 19 00 00 00"))
+
+    def test_row4_click_panel_geometry(self):
+        # Both click panels open at width 0x100 height 0xd8 through the
+        # panel owner with draw then action in oracle argument order.
+        self.assert_bytes_at_va(0x004158DE, bytes.fromhex("68 d8 00 00 00"))
+        self.assert_bytes_at_va(0x004158E3, bytes.fromhex("68 00 01 00 00"))
+        self.assert_bytes_at_va(0x004158D2, bytes.fromhex("68 20 5b 41 00"))
+        self.assert_bytes_at_va(0x004158D7, bytes.fromhex("68 b0 59 41 00"))
+
     def test_season_end_points_and_race_count_evidence(self):
         self.assert_bytes_at_va(0x004BE3FE, bytes.fromhex("83 f8 0d"))
         self.assert_bytes_at_va(0x004C5ECD, bytes.fromhex("fe 80 52 db 6a 00"))

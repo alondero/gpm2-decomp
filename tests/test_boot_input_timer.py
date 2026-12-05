@@ -2005,6 +2005,71 @@ def test_car_menu_row4_back_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_car_menu_row4_digit_row_opens_click_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 268)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=4 highlight=4", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 268)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 268)
+    wait_for_trace(TRACE, "car_menu_row4_ready mode=11", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord("1"))
+    post_key(hwnd, WM_KEYUP, ord("1"))
+    lines = wait_for_trace(TRACE, "car_menu_row4_clickpanel_ready digit=1", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row4_action FUN_00469d60 active=3",
+            "car_menu_row4_row row=0 write69c998=0 write69c99c=0 target=FUN_004158a0",
+            "car_menu_row4_clickpanel FUN_004158a0",
+            "car_menu_row4_clickpanel_write6b7588 byte=0",
+            "car_menu_row4_clickpanel_panel FUN_00405b30 width=256 height=216 draw=FUN_004159b0 action=FUN_00415b20",
+            "car_menu_row4_clickpanel_row x=17 y=40 width=215",
+            "car_menu_row4_clickpanel_row x=17 y=60 width=215",
+            "car_menu_row4_clickpanel_row x=17 y=80 widthpanel=1 scan=6",
+            "car_menu_row4_clickpanel_ready digit=1",
+        ],
+    )
+
+
+def test_car_menu_row4_letter_row_opens_click_panel(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 268)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=4 highlight=4", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 268)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 268)
+    wait_for_trace(TRACE, "car_menu_row4_ready mode=11", process)
+
+    # Virtual-key codes: the oracle key scan compares VkKeyScanA output, so
+    # the letter row activates on VK 0x51 rather than the ASCII lowercase.
+    post_key(hwnd, WM_KEYDOWN, ord("Q"))
+    post_key(hwnd, WM_KEYUP, ord("Q"))
+    lines = wait_for_trace(TRACE, "car_menu_row4_clickpanel_ready digit=0", process)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row4_action FUN_00469d60 active=6",
+            "car_menu_row4_row row=0 write69c998=0 write69c99c=0 target=FUN_00469e30",
+            "car_menu_row4_clickpanel FUN_00469e30",
+            "car_menu_row4_clickpanel_panel FUN_00405b30 width=256 height=216 draw=FUN_00469f20 action=FUN_0046a030",
+            "car_menu_row4_clickpanel_row x=17 y=40 widthpanel=1",
+            "car_menu_row4_clickpanel_row x=17 y=60 widthpanel=1",
+            "car_menu_row4_clickpanel_row x=17 y=80 widthpanel=1 scan=1",
+            "car_menu_row4_clickpanel_ready digit=0",
+        ],
+    )
+
+
 def test_car_menu_row5_back_returns_to_main_interface(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
