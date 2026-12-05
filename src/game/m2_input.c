@@ -4822,13 +4822,22 @@ static void gpm2_boot_car_menu_row6_populate(void) {
  * copies a part-string word. Only the mode-zero exit path is
  * reconstructed; the other cases and modes remain controlled
  * boundaries. */
+/* FUN_0042cbf0 teardown: a single FUN_00403340 file read. The oracle opens
+ * "mbex.edy" (the name string at 0x716328) through _lopen with the c:\gpm * retry prefix on failure, reads 15,840 bytes - the exact MBEX.EDY file
+ * size - into the buffer pointed to by dword 0x6f7378 through _lread, and
+ * closes through _lclose, returning one on success. The buffer holds the
+ * car-menu interface data the externals screen destructively reuses. */
+static uint8_t gpm2_mbex_workspace[15840];
+static int32_t gpm2_boot_mbex_teardown(void) {
+    return gpm2_m3_read_file(gpm2_input.loader, "mbex.edy", gpm2_mbex_workspace, sizeof(gpm2_mbex_workspace));
+}
+
 static void gpm2_boot_car_externals_action(void) {
     int32_t control = gpm2_input.active_control;
     gpm2_input_tracef("car_externals_action FUN_004585a0 active=%d", control);
     if (control == 3) {
-        /* FUN_0042cbf0 teardown: a single FUN_00403340 copy restoring 15,840
-         * bytes from the static source at dword [0x6f7378] to 0x716328. */
-        gpm2_input_tracef("car_externals_back_teardown FUN_0042cbf0 copy size=15840 source_base=6f7378 dest=716328 controlled=1");
+        int32_t teardown = gpm2_boot_mbex_teardown();
+        gpm2_input_tracef("car_externals_back_teardown FUN_0042cbf0 file=mbex.edy bytes=15840 result=%d", teardown);
         if (gpm2_input.word645d02 == 0) {
             gpm2_input_tracef("car_externals_back FUN_00453950 write645d02=0 target=FUN_0040b0a0");
             gpm2_input.word645d02 = 0;
@@ -4891,7 +4900,8 @@ static void gpm2_boot_car_externals_action(void) {
         int32_t metadata = control < gpm2_input.control_count ? gpm2_input.controls[control].id : 0;
         gpm2_input_tracef("car_externals_rowclick control=%d metadata=%d", control, metadata);
         if (metadata >= 100) {
-            gpm2_input_tracef("car_externals_rowclick_teardown FUN_0042cbf0 controlled=1");
+            int32_t rowteardown = gpm2_boot_mbex_teardown();
+            gpm2_input_tracef("car_externals_rowclick_teardown FUN_0042cbf0 file=mbex.edy bytes=15840 result=%d", rowteardown);
             gpm2_input_tracef("car_externals_rowclick_metadata100 target=FUN_00450ad0 controlled=1");
         } else {
             int32_t rowstate = 0;

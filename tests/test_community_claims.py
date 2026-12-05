@@ -113,6 +113,20 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004158D2, bytes.fromhex("68 20 5b 41 00"))
         self.assert_bytes_at_va(0x004158D7, bytes.fromhex("68 b0 59 41 00"))
 
+    def test_mbex_teardown_file_read_evidence(self):
+        # FUN_0042cbf0 pushes the 15,840 read size, the buffer pointer at
+        # dword 0x6f7378 and the "mbex.edy" name string at 0x716328 into the
+        # FUN_00403340 loader, which opens through _lopen (KERNEL32 import
+        # 0x72061c) mode zero, reads through _lread (0x720620) and closes
+        # through _lclose (0x7205e0).
+        self.assert_bytes_at_va(0x0042CBF6, bytes.fromhex("68 e0 3d 00 00"))
+        self.assert_bytes_at_va(0x0042CBFB, bytes.fromhex("a1 78 73 6f 00"))
+        self.assert_bytes_at_va(0x0042CC01, bytes.fromhex("68 28 63 71 00"))
+        self.assert_bytes_at_va(0x0042CC06, bytes.fromhex("e8 35 67 fd ff"))
+        self.assert_bytes_at_va(0x0040334F, bytes.fromhex("ff 15 1c 06 72 00"))
+        self.assert_bytes_at_va(0x004033AF, bytes.fromhex("ff 15 20 06 72 00"))
+        self.assert_bytes_at_va(0x004033B9, bytes.fromhex("ff 15 e0 05 72 00"))
+
     def test_row3_navigation_entry(self):
         # Table entry five at 0x46b301: push dword 0x69c998, call the shared
         # navigation helper FUN_00459df0, and a nonzero result runs the

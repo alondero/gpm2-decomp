@@ -1658,7 +1658,7 @@ def test_car_externals_back_returns_to_main_interface(boottrace_process):
         lines,
         [
             "car_externals_action FUN_004585a0 active=3",
-            "car_externals_back_teardown FUN_0042cbf0 copy size=15840 source_base=6f7378 dest=716328 controlled=1",
+            "car_externals_back_teardown FUN_0042cbf0 file=mbex.edy bytes=15840 result=1",
             "car_externals_back FUN_00453950 write645d02=0 target=FUN_0040b0a0",
             "main_interface_entry FUN_0040b0a0",
             "main_interface_ready mode=11",
