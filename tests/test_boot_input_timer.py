@@ -2458,6 +2458,53 @@ def test_car_menu_row3_curve_click_selects_index(boottrace_process):
     )
 
 
+def test_car_menu_row3_gauge_click_writes_angle(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 252)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=3 highlight=3", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 252)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 252)
+    wait_for_trace(TRACE, "car_menu_row3_ready mode=11", process)
+
+    # Metadata 24 (0x18) is the column-three rotary gauge at [377,185]-
+    # [437,245]: the angle of the mouse relative to the gauge center
+    # (376, 239) feeds atan2(dy, dx) scaled by -59.0, clamped to [0, 90]
+    # and truncated through _ftol before writing +0x18, with cost 1
+    # deducted when affordable. Clicking at (415, 200) gives dx=39,
+    # dy=-39, atan2 = -pi/4, scaled to 46.32... truncating to 46.
+    post_mouse(hwnd, WM_MOUSEMOVE, 415, 200)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 415, 200)
+    lines = wait_for_trace(TRACE, "car_menu_row3_gauge meta=24", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_action FUN_0046b130 active=20",
+            "car_menu_row3_gauge meta=24 written=46 cost=1 budget=102",
+        ],
+    )
+
+    # The column-two gauge (metadata 14) uses gauge center x 195 writing
+    # +0x16: clicking at (234, 200) inside [197,185]-[262,250] gives the
+    # same dx=39 dy=-39 angle, truncating to 46 with another cost 1.
+    post_mouse(hwnd, WM_MOUSEMOVE, 234, 200)
+    post_mouse(hwnd, WM_LBUTTONUP, 234, 200)
+    post_mouse(hwnd, WM_MOUSEMOVE, 234, 200)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 234, 200)
+    lines = wait_for_trace(TRACE, "car_menu_row3_gauge meta=14", process, timeout=5)
+    assert_ordered(
+        lines,
+        [
+            "car_menu_row3_action FUN_0046b130 active=16",
+            "car_menu_row3_gauge meta=14 written=46 cost=1 budget=101",
+        ],
+    )
+
+
 def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)

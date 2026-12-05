@@ -3,6 +3,7 @@
 #include "m2_input.h"
 
 #include <ctype.h>
+#include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -4506,6 +4507,54 @@ static void gpm2_boot_car_menu_row3_action(void) {
                 } else {
                     gpm2_input_tracef("car_menu_row3_valueentry meta=4 parsed=%d clamped=%d unchanged=1",
                                       parsed, clamped);
+                }
+            } else if (metadata == 0xe || metadata == 0x18) {
+                /* Metadata 24 is the column-three rotary gauge: the mouse
+                 * position relative to the gauge center (376, 239) feeds
+                 * atan2(dy, dx) scaled by the double constant -59.0, clamps
+                 * against 90.0 and 0.0 (values at-or-below zero collapse to
+                 * zero) and converts through the CRT _ftol truncation before
+                 * the unclamped-write position at +0x18. The convoluted cost
+                 * path deducts 1 through FUN_004c17b0 when input flag bit one
+                 * is set and affordable; otherwise the mutation still
+                 * proceeds whenever the team budget dword is nonzero - the
+                 * free-mutation path on bit-one-clear activations. */
+                uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
+                int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
+                    ((uint32_t)teamrec[0x607] << 8) |
+                    ((uint32_t)teamrec[0x608] << 16) |
+                    ((uint32_t)teamrec[0x609] << 24));
+                int32_t deducted = 0;
+                if ((gpm2_input.input_flags & 1) != 0 && budget >= 1) {
+                    uint32_t remaining = (uint32_t)(budget - 1);
+                    teamrec[0x606] = (uint8_t)(remaining & 0xff);
+                    teamrec[0x607] = (uint8_t)((remaining >> 8) & 0xff);
+                    teamrec[0x608] = (uint8_t)((remaining >> 16) & 0xff);
+                    teamrec[0x609] = (uint8_t)((remaining >> 24) & 0xff);
+                    deducted = 1;
+                }
+                if (deducted || budget != 0) {
+                    int32_t center_x = metadata == 0xe ? 0xc3 : 0x178;
+                    uint32_t goff = metadata == 0xe ? 0x16 : 0x18;
+                    int32_t dx = (gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0) - center_x;
+                    int32_t dy = (gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0) - 0xef;
+                    double angle = atan2((double)dy, (double)dx) * -59.0;
+                    double v = angle < 90.0 ? angle : 90.0;
+                    int32_t written;
+                    int32_t team = (int32_t)gpm2_input.dword69c994;
+                    int32_t car = (int32_t)gpm2_input.dword69c998;
+                    uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                    if (v <= 0.0) {
+                        v = 0.0;
+                    }
+                    written = (int32_t)v;
+                    comp[goff] = (uint8_t)(written & 0xff);
+                    comp[goff + 1] = (uint8_t)((written >> 8) & 0xff);
+                    gpm2_input_tracef("car_menu_row3_gauge meta=%d written=%d cost=%d budget=%d",
+                                      metadata, written, deducted, budget);
+                } else {
+                    gpm2_input_tracef("car_menu_row3_gauge meta=%d costfail budget=%d target=FUN_00450770 controlled=1",
+                                      metadata, budget);
                 }
             } else if (metadata == 13 || metadata == 23) {
                 /* Metadata 13/23 are direct value entry on the column

@@ -209,6 +209,27 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00455FC6, bytes.fromhex("0f bf 8c 11 9c 47 6b 00"))
         self.assert_bytes_at_va(0x00455FF1, bytes.fromhex("a3 9c c9 69 00"))
 
+        # Metadata 0xe/0x18 are the column two/three rotary gauges: mouse
+        # offsets from the gauge centers (0xc3/0x178 horizontal, 0xef
+        # vertical) feed the atan2 CRT thunk, scale by the -59.0 double at
+        # 0x7140b0, clamp against the 90.0 double at 0x7140a8, convert
+        # through the _ftol CRT thunk and write at +0x16/+0x18.
+        self.assert_bytes_at_va(0x0046BB69, bytes.fromhex("83 7d f4 0e"))
+        self.assert_bytes_at_va(0x0046C099, bytes.fromhex("83 7d f4 18"))
+        self.assert_bytes_at_va(0x0046C11A, bytes.fromhex("2d 78 01 00 00"))
+        self.assert_bytes_at_va(0x0046C136, bytes.fromhex("2d ef 00 00 00"))
+        self.assert_bytes_at_va(0x0046C14D, bytes.fromhex("e8 fc da 0c 00"))
+        self.assert_bytes_at_va(0x0046C155, bytes.fromhex("dc 0d b0 40 71 00"))
+        self.assert_bytes_at_va(0x0046C15B, bytes.fromhex("dc 1d a8 40 71 00"))
+        self.assert_bytes_at_va(0x0046C2C9, bytes.fromhex("e8 6e d9 0c 00"))
+        self.assert_bytes_at_va(0x0046C2E9, bytes.fromhex("66 89 84 11 98 47 6b 00"))
+        # The CRT import thunks themselves: 0x539c4e jumps to the atan2
+        # import, 0x539c3c to _ftol, 0x539c36 to abs and 0x539c0c to atoi.
+        self.assert_bytes_at_va(0x00539C4E, bytes.fromhex("ff 25 d8 06 72 00"))
+        self.assert_bytes_at_va(0x00539C3C, bytes.fromhex("ff 25 e4 06 72 00"))
+        self.assert_bytes_at_va(0x00539C36, bytes.fromhex("ff 25 e8 06 72 00"))
+        self.assert_bytes_at_va(0x00539C0C, bytes.fromhex("ff 25 04 07 72 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
