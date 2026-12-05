@@ -82,7 +82,10 @@ static void test_team_baseline_init(void) {
     CHECK(records[0x14] == 0 && records[0x18] == 0 && records[0x20] == 0);
     CHECK(records[0x15] == 5);
     CHECK(records[0x1a] == 0x10 && records[0x1b] == 0x10);
-    CHECK(records[0x58] == 7 && records[0x59] == 13);
+    /* Bytes +0x58/+0x59 are written from the per-team arrays and then
+     * zeroed again by the 19-iteration word fill in the same iteration -
+     * an oracle dead-write quirk; the faithful final state is zero. */
+    CHECK(records[0x58] == 0 && records[0x59] == 0);
     CHECK(records[0x35] == 0 && records[0x39] == 0 && records[0x3a] == 0);
     CHECK(records[0x36] == 0 && records[0x37] == 1);
     CHECK(records[0x61e] == 3 && records[0x61f] == 4 && records[0x620] == 30);
@@ -105,6 +108,12 @@ static void test_team_baseline_init(void) {
         CHECK(r10[0x14] == 3);
         CHECK(r10[0x18] == 3 && r10[0x20] == 3);
     }
+    /* 19-iteration loop fields: per-slot writes across the ranges. */
+    CHECK(records[0x9c] == 0 && records[0x9c + 18] == 0);
+    CHECK(records[0x50 + 36] == 0 && records[0x51 + 36] == 0);
+    CHECK(records[0x76 + 36] == 0xdc && records[0x77 + 36] == 0x05);
+    CHECK(records[0xc2 + 18] == 0 && records[0xaf + 18] == 0xa);
+
     /* Transformation output: template 10/5 scaled by 200000. */
     CHECK(records[0x20e] == (uint8_t)(2000000u & 0xffu));
     CHECK(records[0x20e + 3] == (uint8_t)((2000000u >> 24) & 0xffu));

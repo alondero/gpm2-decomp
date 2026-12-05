@@ -1038,6 +1038,9 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         for (j = 0; j < 3; j++) {
             memcpy(rec + 0xafe + j * 66, "???", 4);
         }
+        /* Dead writes: the 19-iteration word fill below zeroes bytes
+         * +0x50..+0x75 after these are written, so the per-team arrays
+         * never survive the iteration. Oracle ordering preserved. */
         rec[0x58] = gpm2_team_byte58[i];
         rec[0x59] = gpm2_team_byte59[i];
         rec[0x3b4] = 0x21;
@@ -1052,12 +1055,14 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         }
         for (j = 0; j < 19; j++) {
             rec[0x3d + j] = 0;
-            rec[0x6d + j] = 0;
+            rec[0x9c + j] = 0;
+            rec[0x50 + j * 2] = 0;
+            rec[0x51 + j * 2] = 0;
+            rec[0x76 + j * 2] = 0xdc;
+            rec[0x77 + j * 2] = 0x05;
+            rec[0xc2 + j] = 0;
+            rec[0xaf + j] = 0xa;
         }
-        rec[0x50] = 0; rec[0x51] = 0;
-        rec[0x76] = 0xdc; rec[0x77] = 0x05;
-        rec[0xc2] = 0;
-        rec[0xaf] = 0xa;
         rec[0x94] = 0x64; rec[0x95] = 0;
         rec[0xbe] = 4;
         rec[0x38] = 0; rec[0x39] = 0;
