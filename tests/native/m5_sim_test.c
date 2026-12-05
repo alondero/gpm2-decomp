@@ -523,6 +523,55 @@ static void test_postloop_component_names(void) {
     CHECK(comp[0x6f] == 0xaa);
 }
 
+/* Oracle 0x407a50 saturating budget arithmetic and 0x4c95b0 matrix
+ * randomize invariants. */
+static void test_setup_chain_invariants(void) {
+    static uint8_t teams[16 * GPM2_TEAM_RECORD_BYTES];
+    static uint8_t comp[16 * GPM2_COMPONENT_TEAM_STRIDE];
+    static uint8_t staff[2048];
+    static uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
+    gpm2_rng_t rng;
+    int32_t team;
+    int32_t row;
+    memset(teams, 0, sizeof(teams));
+    teams[0x9bc] = 100;
+    CHECK(gpm2_team_budget_add(teams, 0, 50) == 0);
+    CHECK(teams[0x9bc] == 150);
+    CHECK(gpm2_team_budget_add(teams, 0, 0) == 3);
+    CHECK(gpm2_team_budget_add(teams, 0, -150) == 3);
+    CHECK(teams[0x9bc] == 0);
+    teams[0x9bc] = 0xff; teams[0x9bd] = 0xff; teams[0x9be] = 0xff; teams[0x9bf] = 0xff;
+    CHECK(gpm2_team_budget_add(teams, 0, 1) == 2);
+    CHECK(teams[0x9bc] == 0xff && teams[0x9bd] == 0xff);
+    teams[0x9bc] = 10; teams[0x9bd] = 0; teams[0x9be] = 0; teams[0x9bf] = 0;
+    CHECK(gpm2_team_budget_add(teams, 0, -20) == 3);
+    CHECK(teams[0x9bc] == 0);
+    memset(teams, 0, sizeof(teams));
+    memset(comp, 0, sizeof(comp));
+    memset(staff, 0, sizeof(staff));
+    memset(drivers, 0, sizeof(drivers));
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        teams[team * GPM2_TEAM_RECORD_BYTES + 0x778] = (uint8_t)team;
+    }
+    rng.seed = 1;
+    gpm2_init_matrix_randomize(comp, teams, drivers, staff, &rng);
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        const uint8_t *base = comp + team * GPM2_COMPONENT_TEAM_STRIDE;
+        CHECK(memcmp(base, base + GPM2_COMPONENT_SLOT_STRIDE, GPM2_COMPONENT_SLOT_STRIDE) == 0);
+        CHECK(memcmp(base, base + GPM2_COMPONENT_SLOT_STRIDE * 2, GPM2_COMPONENT_SLOT_STRIDE) == 0);
+        for (row = 0; row < 19; row++) {
+            CHECK(base[row] <= 15);
+        }
+    }
+    gpm2_init_team_order778(teams);
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        CHECK(teams[team * GPM2_TEAM_RECORD_BYTES + 0x778] == (uint8_t)team);
+    }
+    memset(comp, 0, sizeof(comp));
+    memset(staff, 0, sizeof(staff));
+    CHECK(gpm2_component_staff_sum(comp, staff, 0, 0) == 0);
+}
+
 static void test_component_baseline_init(void) {
     uint8_t comp[GPM2_TEAM_INIT_COUNT * GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
@@ -17464,6 +17513,7 @@ static void test_wave253_ui_misc_helpers(void) {
  memset(&in,0,sizeof(in));memset(&out,0,sizeof(out));in.word_6dc7e0=2;CHECK(gpm2_ui_current_text40d760(&in,&out)==1&&out.table_index==1852&&out.fixed_args[2]==0x400);memset(&out,0,sizeof(out));CHECK(gpm2_ui_reset_records40d7b0(&in,&out)==1&&out.clear_count==14);memset(&out,0,sizeof(out));CHECK(gpm2_ui_mode11_loop40ee70(&in,&out)==1&&out.loop_calls==42&&out.last_loop_arg==41&&out.mode_end==10);
 }
 
+
 int main(void) {
     test_rng();
     test_postloop_component_words();
@@ -18135,6 +18185,7 @@ int main(void) {
     test_personnel_class4_init();
     test_team_baseline_init();
     test_component_baseline_init();
+    test_setup_chain_invariants();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;

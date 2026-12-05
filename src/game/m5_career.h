@@ -424,6 +424,26 @@ int32_t gpm2_component_weight_gate(const uint8_t *component_table, const uint8_t
                                    const uint8_t *track_table, int32_t team, int32_t slot);
 void gpm2_init_tail_enhancements(uint8_t *team_records, uint8_t *component_table,
                                  const uint8_t *track_table, gpm2_rng_t *rng);
+int32_t gpm2_team_budget_add(uint8_t *team_records, int32_t team, int32_t amount);
+int32_t gpm2_component_byte_access(uint8_t *component_table, int32_t team,
+                                   int32_t slot, int32_t row,
+                                   int32_t value, int32_t mode);
+void gpm2_init_component_flags_word(uint8_t *component_table, uint8_t *team_records,
+                                    int32_t team, int32_t slot, uint16_t mask);
+int32_t gpm2_component_staff_sum(const uint8_t *component_table, const uint8_t *staff_table,
+                                 int32_t team, int32_t slot);
+void gpm2_staff_cost_route(uint8_t *team_records, int32_t team, int32_t x15, int32_t value);
+void gpm2_init_matrix_randomize(uint8_t *component_table, uint8_t *team_records,
+                                const uint8_t *driver_records, uint8_t *staff_table,
+                                gpm2_rng_t *rng);
+void gpm2_init_team_order778(uint8_t *team_records);
+void gpm2_init_setup_team_words(uint8_t *team_records, gpm2_rng_t *rng);
+void gpm2_init_setup_stat_seeding(uint8_t *team_records,
+                                  uint8_t *linking_records,
+                                  uint8_t *class2_records,
+                                  uint8_t *class3_records,
+                                  uint8_t *class4_records,
+                                  gpm2_rng_t *rng);
 void gpm2_init_freeagent_drivers(uint8_t *driver_records, gpm2_rng_t *rng);
 
 /* Tail helper 0x430f10: per stride-26 entry, word +0 receives fourteen,

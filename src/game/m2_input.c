@@ -5790,6 +5790,23 @@ static void gpm2_boot_team_records_init(void) {
                                 (char *)gpm2_input.career_names.team_names, &rng);
         gpm2_init_component_baseline(&gpm2_input.component_table[0][0],
                                      &gpm2_input.team_records[0][0], 600);
+        /* Setup chain at oracle 0x43004b onward: the staff table must exist
+         * before the matrix randomize consumes it, so its seeding is hoisted
+         * here from the tail group. Byte +0x778 identity ordering comes from
+         * the initializer prologue loop at 0x42d7c7. */
+        gpm2_init_staff_seed_table(&gpm2_input.staff_seed_table[0]);
+        gpm2_init_staff_seed_sentinels(&gpm2_input.staff_seed_table[0]);
+        gpm2_init_team_order778(&gpm2_input.team_records[0][0]);
+        gpm2_init_matrix_randomize(&gpm2_input.component_table[0][0],
+                                   &gpm2_input.team_records[0][0],
+                                   &gpm2_input.driver_records[0][0],
+                                   &gpm2_input.staff_seed_table[0], &rng);
+        gpm2_init_setup_team_words(&gpm2_input.team_records[0][0], &rng);
+        gpm2_init_setup_stat_seeding(&gpm2_input.team_records[0][0],
+                                     &gpm2_input.linking_records[0][0],
+                                     &gpm2_input.personnel_records2[0][0],
+                                     &gpm2_input.personnel_records3[0][0],
+                                     &gpm2_input.personnel_records4[0][0], &rng);
         gpm2_init_postloop_class4_transform(&gpm2_input.personnel_records4[0][0]);
         gpm2_init_postloop_linking(&gpm2_input.linking_records[0][0],
                                    &gpm2_input.personnel_records2[0][0],
@@ -5809,8 +5826,6 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_str26_costs(&gpm2_input.str26_table[0], &gpm2_input.career_budget_ref);
         gpm2_init_tail_driver_assignments(&gpm2_input.driver_records[0][0]);
         gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
-        gpm2_init_staff_seed_table(&gpm2_input.staff_seed_table[0]);
-        gpm2_init_staff_seed_sentinels(&gpm2_input.staff_seed_table[0]);
         gpm2_init_track_table(&gpm2_input.track_table[0]);
         gpm2_init_season_calendar(&gpm2_input.season_table[0]);
         /* The rep-movsl copy at 0x4304xx duplicates the season-indexed race

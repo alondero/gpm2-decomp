@@ -2070,6 +2070,307 @@ static const uint8_t gpm2_tweak_ages[12] = {
     0x1c, 0x1e, 0x1e, 0x19, 0x1b, 0x19
 };
 
+/* Oracle setup chain, called inside the initializer at 0x430052-0x43005c
+ * after the team loop: 0x4c95b0 then 0x4d1630 then 0x4c99d0. */
+
+/* Oracle 0x4d1630: for teams 0-12 whose byte+0xb is not two, four words at
+ * +0x838/+0x83a/+0x83c/+0x83e receive rand*10/32767 - 5 each. */
+void gpm2_init_setup_team_words(uint8_t *team_records, gpm2_rng_t *rng) {
+    int32_t team;
+    for (team = 0; team < 13; team++) {
+        uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+        int32_t w;
+        if (rec[0x0b] == 2) {
+            continue;
+        }
+        for (w = 0; w < 4; w++) {
+            int16_t v = (int16_t)(gpm2_msvc_rand(rng) * 10 / 32767 - 5);
+            rec[0x838 + w * 2] = (uint8_t)v;
+            rec[0x839 + w * 2] = (uint8_t)((uint16_t)v >> 8);
+        }
+    }
+}
+
+/* Oracle helpers 0x441650/0x4416b0/0x441710/0x441770: scan the first 32
+ * records for byte+0 matching the team byte, returning the index or
+ * fourteen when absent. */
+static int32_t gpm2_personnel_lookup(const uint8_t *table, int32_t stride, int32_t teambyte) {
+    int32_t i;
+    for (i = 0; i < 32; i++) {
+        if ((int8_t)table[i * stride] == teambyte) {
+            return i;
+        }
+    }
+    return 14;
+}
+
+/* Oracle helper 0x4c9d00: collects teams 0-12 with byte+0xb equal zero into
+ * (index, byte+0x778) pairs, sorts ascending by the zero-extended byte with the CRT
+ * qsort, writes the sorted indices and returns the count minus one. The
+ * reconstruction uses a stable insertion sort; first-init byte+0x778
+ * values are constant per team so tie order follows team index, matching
+ * the oracle for any tie-free input and documented otherwise. */
+static int32_t gpm2_setup_sort_teams(const uint8_t *team_records, uint8_t *out) {
+    int32_t idx[13];
+    int32_t key[13];
+    int32_t count = 0;
+    int32_t team;
+    int32_t i;
+    int32_t j;
+    for (team = 0; team < 13; team++) {
+        const uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+        if (rec[0x0b] == 0) {
+            idx[count] = team;
+            key[count] = rec[0x778];
+            count++;
+        }
+    }
+    for (i = 1; i < count; i++) {
+        int32_t ti = idx[i];
+        int32_t tk = key[i];
+        for (j = i - 1; j >= 0 && key[j] > tk; j--) {
+            idx[j + 1] = idx[j];
+            key[j + 1] = key[j];
+        }
+        idx[j + 1] = ti;
+        key[j + 1] = tk;
+    }
+    for (i = 0; i < count; i++) {
+        out[i] = (uint8_t)idx[i];
+    }
+    return count - 1;
+}
+
+/* Oracle 0x4c99d0: personnel stat seeding. Teams sorted by byte+0x778 pick
+ * tiered parameters by position - below three base 30/4/spread 20, below
+ * six 10/3/20, below eleven 5/1/5, else 5/2/2. Four stats are rolled as
+ * rand*spread/32767 + rand*2/32767 + base - rand*2/32767, the fourth with
+ * the second base, then each is distributed across five consecutive word
+ * slots capped at ten per slot in the four personnel tables. The oracle
+ * prefill bytes three/four/0xff at a disjoint local are dead writes. */
+void gpm2_init_setup_stat_seeding(uint8_t *team_records,
+                                  uint8_t *linking_records,
+                                  uint8_t *class2_records,
+                                  uint8_t *class3_records,
+                                  uint8_t *class4_records,
+                                  gpm2_rng_t *rng) {
+    uint8_t order[13];
+    int32_t last = gpm2_setup_sort_teams(team_records, order);
+    int32_t pos;
+    for (pos = 0; pos <= last; pos++) {
+        int32_t teambyte = (int8_t)order[pos];
+        int32_t base;
+        int32_t base2;
+        int32_t spread;
+        int32_t stats[4];
+        int32_t s;
+        int32_t j;
+        if (pos < 3) {
+            base = 30; base2 = 4; spread = 20;
+        } else if (pos < 6) {
+            base = 10; base2 = 3; spread = 20;
+        } else if (pos < 11) {
+            base = 5; base2 = 1; spread = 5;
+        } else {
+            base = 5; base2 = 2; spread = 2;
+        }
+        for (s = 0; s < 4; s++) {
+            int32_t b = (s == 3) ? base2 : base;
+            int32_t v = gpm2_msvc_rand(rng) * spread / 32767;
+            v += gpm2_msvc_rand(rng) * 2 / 32767;
+            v += b;
+            v -= gpm2_msvc_rand(rng) * 2 / 32767;
+            stats[s] = v;
+        }
+        {
+            int32_t li = gpm2_personnel_lookup(linking_records, GPM2_LINKING_RECORD_BYTES, teambyte);
+            int32_t c2 = gpm2_personnel_lookup(class2_records, GPM2_PERSONNEL_RECORD_BYTES, teambyte);
+            int32_t c3 = gpm2_personnel_lookup(class3_records, GPM2_PERSONNEL_RECORD_BYTES, teambyte);
+            int32_t c4 = gpm2_personnel_lookup(class4_records, GPM2_PERSONNEL_CLASS4_RECORD_BYTES, teambyte);
+            for (j = 4; j >= 0; j--) {
+                int32_t clamped[4];
+                for (s = 0; s < 4; s++) {
+                    clamped[s] = stats[s] < 10 ? stats[s] : 10;
+                }
+                gpm2_put16le(linking_records + li * GPM2_LINKING_RECORD_BYTES + 0x1b + j * 2, (uint16_t)clamped[0]);
+                gpm2_put16le(class2_records + c2 * GPM2_PERSONNEL_RECORD_BYTES + 0x1b + j * 2, (uint16_t)clamped[1]);
+                gpm2_put16le(class3_records + c3 * GPM2_PERSONNEL_RECORD_BYTES + 0x1b + j * 2, (uint16_t)clamped[2]);
+                gpm2_put16le(class4_records + c4 * GPM2_PERSONNEL_CLASS4_RECORD_BYTES + 0x1d + j * 2, (uint16_t)clamped[3]);
+                for (s = 0; s < 4; s++) {
+                    stats[s] -= clamped[s];
+                }
+            }
+        }
+    }
+}
+
+/* Oracle 0x407a50: saturating team-budget adjustment over the dword at
+ * team record +0x9bc. Positive amounts that wrap saturate to 0xffffffff
+ * (return 2); negative amounts that underflow clamp to zero (return 3);
+ * a zero amount returns 3 without writing; otherwise the sum is written
+ * and a zero result also returns 3. */
+int32_t gpm2_team_budget_add(uint8_t *team_records, int32_t team, int32_t amount) {
+    uint8_t *trec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    uint32_t budget = (uint32_t)trec[0x9bc] | ((uint32_t)trec[0x9bd] << 8) |
+                      ((uint32_t)trec[0x9be] << 16) | ((uint32_t)trec[0x9bf] << 24);
+    uint32_t sum;
+    if (amount > 0 && budget + (uint32_t)amount < budget) {
+        trec[0x9bc] = 0xff; trec[0x9bd] = 0xff; trec[0x9be] = 0xff; trec[0x9bf] = 0xff;
+        return 2;
+    }
+    if (amount < 0 && budget < (uint32_t)(-amount)) {
+        trec[0x9bc] = 0; trec[0x9bd] = 0; trec[0x9be] = 0; trec[0x9bf] = 0;
+        return 3;
+    }
+    if (amount == 0) {
+        return 3;
+    }
+    sum = budget + (uint32_t)amount;
+    trec[0x9bc] = (uint8_t)sum;
+    trec[0x9bd] = (uint8_t)(sum >> 8);
+    trec[0x9be] = (uint8_t)(sum >> 16);
+    trec[0x9bf] = (uint8_t)(sum >> 24);
+    if (sum != 0) {
+        return 0;
+    }
+    return 3;
+}
+
+/* Oracle 0x456dc0: switch-based component byte accessor. Rows zero through
+ * eighteen map identically onto component bytes zero through eighteen (the
+ * oracle switch is a compiler artifact of a source-level dispatch). Mode one
+ * writes the value byte; every mode returns the byte at the target. */
+int32_t gpm2_component_byte_access(uint8_t *component_table, int32_t team,
+                                   int32_t slot, int32_t row,
+                                   int32_t value, int32_t mode) {
+    uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+    if (row < 0 || row > 0x12) {
+        return 0;
+    }
+    if (mode == 1) {
+        comp[row] = (uint8_t)value;
+    }
+    return comp[row];
+}
+
+/* Oracle 0x4c9870: rebuilds the component flags word +0x14 for one slot.
+ * Bit positions zero through eight are set when the corresponding mask bit
+ * of the global season word is clear and the team byte at +0xd20 + bit is
+ * positive. First initialization has the mask word at 0x1df (bits 0-8 all
+ * set), which makes every bit of the flags word zero. */
+void gpm2_init_component_flags_word(uint8_t *component_table, uint8_t *team_records,
+                                    int32_t team, int32_t slot, uint16_t mask) {
+    uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+    uint8_t *trec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+    uint16_t flags = 0;
+    int32_t bit;
+    for (bit = 0; bit < 9; bit++) {
+        if ((mask & (uint16_t)(1u << bit)) == 0 && (int8_t)trec[0xd20 + bit] > 0) {
+            flags |= (uint16_t)(1u << bit);
+        }
+    }
+    comp[0x14] = (uint8_t)flags;
+    comp[0x15] = (uint8_t)(flags >> 8);
+}
+
+/* Oracle 0x460130: sums staff-table words indexed by row times sixteen plus
+ * the component byte of each row. Reads use the pure mode so no writes. */
+int32_t gpm2_component_staff_sum(const uint8_t *component_table, const uint8_t *staff_table,
+                                 int32_t team, int32_t slot) {
+    const uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+    int32_t sum = 0;
+    int32_t row;
+    for (row = 0; row < 19; row++) {
+        int32_t idx = comp[row] + row * 16;
+        const uint8_t *ent = staff_table + idx * 6;
+        sum += (int32_t)(uint16_t)(ent[0] | (ent[1] << 8));
+    }
+    return sum;
+}
+
+/* Oracle 0x475390: routes the staff cost into the team budget through the
+ * signed scan and the budget adjustment. Costs for x15 values above nine
+ * other than 0x1c and 0x1e are subtracted. */
+void gpm2_staff_cost_route(uint8_t *team_records, int32_t team, int32_t x15, int32_t value) {
+    if (x15 > 9 && x15 != 0x1c && x15 != 0x1e) {
+        gpm2_team_budget_add(team_records, team, -value);
+    } else {
+        gpm2_team_budget_add(team_records, team, value);
+    }
+}
+
+/* Oracle 0x4c95b0: the team component-byte randomization. Teams are sorted
+ * by byte +0x778 exactly as in the stat seeding; rows zero through eighteen
+ * receive random-fill counts tiered by sorted position against the static
+ * gate table, clamped to the per-row cap (gate minus one, the prologue array
+ * at oracle 0x69ced4) and to zero. The fill value written is the scan length
+ * when it is below the cap, otherwise the cap itself - the oracle scans the
+ * same pure function twice and keeps the second result, which is identical.
+ * Slot zero is filled per row, then copied over slots one and two; the
+ * per-slot nibble pass and the staff-cost routing follow in oracle order. */
+void gpm2_init_matrix_randomize(uint8_t *component_table, uint8_t *team_records,
+                                const uint8_t *driver_records, uint8_t *staff_table,
+                                gpm2_rng_t *rng) {
+    uint8_t order[13];
+    int32_t last = gpm2_setup_sort_teams(team_records, order);
+    int32_t pos;
+    for (pos = 0; pos <= last; pos++) {
+        int32_t teambyte = (int8_t)order[pos];
+        int32_t row;
+        for (row = 0; row < 19; row++) {
+            int32_t cap;
+            if (pos < 6) {
+                cap = gpm2_team_skill_gate[row];
+                if (gpm2_msvc_rand(rng) * 10 / 32767 == 1) {
+                    cap -= gpm2_msvc_rand(rng) * 3 / 32767;
+                }
+            } else if (pos < 11) {
+                cap = (int32_t)gpm2_team_skill_gate[row] - gpm2_msvc_rand(rng) * 7 / 32767;
+            } else {
+                cap = (int32_t)gpm2_team_skill_gate[row] - gpm2_msvc_rand(rng) * 6 / 32767;
+            }
+            {
+                int32_t rowcap = (int8_t)(gpm2_team_skill_gate[row] - 1);
+                if (cap > rowcap) {
+                    cap = rowcap;
+                }
+            }
+            if (cap < 0) {
+                cap = 0;
+            }
+            {
+                int32_t scan = gpm2_team_skill_scan(team_records + teambyte * GPM2_TEAM_RECORD_BYTES, row);
+                int32_t val = scan < cap ? scan : cap;
+                gpm2_component_byte_access(component_table, teambyte, 0, row, val, 1);
+            }
+        }
+        gpm2_init_component_flags_word(component_table, team_records, teambyte, 0, 0x1df);
+        {
+            uint8_t *base = component_table + teambyte * GPM2_COMPONENT_TEAM_STRIDE;
+            memcpy(base + GPM2_COMPONENT_SLOT_STRIDE, base, GPM2_COMPONENT_SLOT_STRIDE);
+            memcpy(base + GPM2_COMPONENT_SLOT_STRIDE * 2, base, GPM2_COMPONENT_SLOT_STRIDE);
+        }
+        gpm2_init_tail_nibble_pass(component_table, driver_records, teambyte, 0, 0, 0);
+        gpm2_init_tail_nibble_pass(component_table, driver_records, teambyte, 1, 0, 0);
+        gpm2_init_tail_nibble_pass(component_table, driver_records, teambyte, 2, 0, 0);
+        {
+            int32_t sum = gpm2_component_staff_sum(component_table, staff_table, teambyte, 0);
+            gpm2_staff_cost_route(team_records, teambyte, 0xf, sum);
+        }
+    }
+}
+
+/* Oracle initializer prologue loop at 0x42d7c7: team byte +0x778 receives
+ * the team index from a hardcoded identity byte array. The ordering array
+ * is identity at first initialization; the sort keys change only during
+ * season rollovers. */
+void gpm2_init_team_order778(uint8_t *team_records) {
+    int32_t i;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        team_records[i * GPM2_TEAM_RECORD_BYTES + 0x778] = (uint8_t)i;
+    }
+}
+
 void gpm2_init_freeagent_drivers(uint8_t *driver_records, gpm2_rng_t *rng) {
     int32_t i;
     int32_t j;
