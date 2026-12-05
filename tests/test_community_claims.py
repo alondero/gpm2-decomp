@@ -750,6 +750,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_car_menu_row2_action_case1_evidence(self):
         self.assert_bytes_at_va(0x004598E3, bytes.fromhex("0fbf05025d640083f8060f850f0000006a02e86695000083c404e905000000e8c9520000e9d5040000"))
 
+    def test_team_menu_row4_entry_evidence(self):
+        # FUN_00413200 full body: personnel-index resolution, dword
+        # 0x6b7570 zeroing, both career copies and the FUN_00413280 tail
+        self.assert_bytes_at_va(0x00413200, bytes.fromhex("558bec535657833deeb25700000f840f000000a1e6b25700a3048b6e00e90c0000000fbf05e0c76d00a3048b6e00c70570756b0000000000a1d08e6e00a304c76d006880520000a104c76d005068d05c7100e8e900ffff83c40c6804c00000a144736f005068e05c7100e8d100ffff83c40ce8090000005f5e5bc9c3"))
+
     def test_team_menu_row5_entry_evidence(self):
         # FUN_0041a990 prelude: career-pointer copy, 0x7bc0-byte career
         # copy, dword 0x69c994 zeroing and the FUN_0041a8f0 scan call
