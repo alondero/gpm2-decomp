@@ -334,6 +334,15 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00459DA9, bytes.fromhex("0f 87 05 fd ff ff"))
         self.assert_bytes_at_va(0x00459AEB, bytes.fromhex("83 7d e8 64"))
 
+        # The row-2 grid mechanic: byte 0x6b3d28 set, bit toggle through
+        # shl-by-metadata then xor, written to the parts word at the
+        # component record base; the metadata-two case clears +0x48.
+        self.assert_bytes_at_va(0x00459B94, bytes.fromhex("c6 05 28 3d 6b 00 01"))
+        self.assert_bytes_at_va(0x00459C6E, bytes.fromhex("d3 e2"))
+        self.assert_bytes_at_va(0x00459C70, bytes.fromhex("33 c2"))
+        self.assert_bytes_at_va(0x00459C8D, bytes.fromhex("66 89 84 11 94 47 6b"))
+        self.assert_bytes_at_va(0x00459C00, bytes.fromhex("c6 84 08 dc 47 6b 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

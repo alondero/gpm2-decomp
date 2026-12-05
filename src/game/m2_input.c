@@ -4277,9 +4277,32 @@ static void gpm2_boot_car_menu_row2_action(void) {
         } else if ((int32_t)gpm2_input.word6dc7e0 != (int32_t)gpm2_input.dword69c994) {
             gpm2_input_tracef("car_menu_row2_gridrow_crossteam dialog=FUN_0044d760 controlled=1");
         } else {
+            /* Oracle mechanic at 0x459b94-0x459d28, byte-pinned: byte
+             * 0x6b3d28 set to one; when the row metadata equals two the
+             * byte at component +0x48 clears; then bit <metadata> of the
+             * unsigned parts word at component +0 toggles through the
+             * xor/shl sequence at 0x459c59-0x459c8d. FUN_00459eb0 then
+             * recomputes the aggregate word written at component +0x60;
+             * the aggregation table and bit-gated constants are decoded
+             * but stay a controlled boundary this slice. */
+            uint8_t *comp = &gpm2_input.component_table[gpm2_input.dword69c994][0] +
+                            gpm2_input.dword69c998 * 144;
+            int32_t word_before = comp[0] | (comp[1] << 8);
+            int32_t toggled = word_before ^ (1 << (metadata & 0x1f));
             gpm2_input_tracef("car_menu_row2_gridrow resolver=FUN_004655a0 team=%d car=%d result=1",
                               gpm2_input.dword69c994, gpm2_input.dword69c998);
-            gpm2_input_tracef("car_menu_row2_gridrow_mechanic write6b3d28=1 cascade=FUN_0049d370 controlled=1");
+            gpm2_input_tracef("car_menu_row2_gridrow_mechanic write6b3d28=1");
+            if (metadata == 2) {
+                comp[0x48] = 0;
+                gpm2_input_tracef("car_menu_row2_gridrow_meta2 write48=0");
+            }
+            comp[0] = (uint8_t)(toggled & 0xff);
+            comp[1] = (uint8_t)((toggled >> 8) & 0xff);
+            gpm2_input_tracef("car_menu_row2_gridrow_toggle bit=%d word_before=%d word_after=%d",
+                              metadata, word_before, toggled);
+            gpm2_input_tracef("car_menu_row2_gridrow_recompute target=FUN_00459eb0 write60 controlled=1");
+            gpm2_input_tracef("car_menu_row2_gridrow_redraw target=FUN_00459650 arg=%d refresh=FUN_0045a1d0 controlled=1",
+                              metadata);
         }
     }
 }

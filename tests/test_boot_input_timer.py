@@ -1975,7 +1975,7 @@ def test_car_menu_row2_grid_rows(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 300, 125)
     post_mouse(hwnd, WM_LBUTTONDOWN, 300, 125)
     post_mouse(hwnd, WM_LBUTTONUP, 300, 125)
-    lines = wait_for_trace(TRACE, "car_menu_row2_gridrow_mechanic", process)
+    lines = wait_for_trace(TRACE, "car_menu_row2_gridrow_redraw", process)
     assert_ordered(
         lines,
         [
@@ -1983,8 +1983,25 @@ def test_car_menu_row2_grid_rows(boottrace_process):
             "car_menu_row2_gridrow control=6 metadata=1",
             "car_menu_row2_gridrow resolver=FUN_004655a0 team=0 car=0 result=1",
             "car_menu_row2_gridrow_mechanic write6b3d28=1",
+            "car_menu_row2_gridrow_toggle bit=1",
+            "car_menu_row2_gridrow_recompute target=FUN_00459eb0 write60 controlled=1",
         ],
     )
+    toggles = [l for l in lines if "car_menu_row2_gridrow_toggle" in l]
+    before = int(toggles[0].split("word_before=")[1].split()[0])
+    after = int(toggles[0].split("word_after=")[1].split()[0])
+    assert after == (before ^ 2), (before, after)
+
+    # a second click on the same row toggles the bit back off
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 125)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 300, 125)
+    post_mouse(hwnd, WM_LBUTTONUP, 300, 125)
+    lines = wait_for_trace_count(TRACE, "car_menu_row2_gridrow_toggle", 2, process)
+    toggles = [l for l in lines if "car_menu_row2_gridrow_toggle" in l]
+    before2 = int(toggles[-1].split("word_before=")[1].split()[0])
+    after2 = int(toggles[-1].split("word_after=")[1].split()[0])
+    assert before2 == after, (before2, after)
+    assert after2 == before, (after2, before)
 
 
 def test_car_menu_row3_back_returns_to_main_interface(boottrace_process):
