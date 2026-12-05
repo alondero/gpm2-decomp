@@ -108,6 +108,9 @@ static void test_team_baseline_init(void) {
         CHECK(r10[0x14] == 3);
         CHECK(r10[0x18] == 3 && r10[0x20] == 3);
     }
+    /* 9-loop dword coverage: contiguous zeros through +0x600. */
+    CHECK(records[0x52a + 8 * 12] == 0 && records[0x59e + 8 * 12 + 3] == 0);
+
     /* 19-iteration loop fields: per-slot writes across the ranges. */
     CHECK(records[0x9c] == 0 && records[0x9c + 18] == 0);
     CHECK(records[0x50 + 36] == 0 && records[0x51 + 36] == 0);

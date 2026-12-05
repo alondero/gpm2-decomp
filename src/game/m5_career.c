@@ -1075,13 +1075,16 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         for (j = 0; j < 9; j++) {
             int32_t d;
             rec[0x520 + j] = 0;
+            /* Oracle writes zero dwords at three consecutive positions
+             * per group, striding 12 per slot - contiguous coverage
+             * +0x52a..+0x601 across the loop. */
             for (d = 0; d < 4; d++) {
-                rec[0x52a + j * 4 + d] = 0;
-                rec[0x52e + j * 4 + d] = 0;
-                rec[0x532 + j * 4 + d] = 0;
-                rec[0x596 + j * 4 + d] = 0;
-                rec[0x59a + j * 4 + d] = 0;
-                rec[0x59e + j * 4 + d] = 0;
+                rec[0x52a + j * 12 + d] = 0;
+                rec[0x52e + j * 12 + d] = 0;
+                rec[0x532 + j * 12 + d] = 0;
+                rec[0x596 + j * 12 + d] = 0;
+                rec[0x59a + j * 12 + d] = 0;
+                rec[0x59e + j * 12 + d] = 0;
             }
         }
         /* 19x16 skill matrix: per row a 0x10 baseline fill, then a
