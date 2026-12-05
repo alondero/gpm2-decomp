@@ -5790,6 +5790,7 @@ static void gpm2_boot_team_records_init(void) {
                                 (char *)gpm2_input.career_names.team_names, &rng);
         gpm2_init_component_baseline(&gpm2_input.component_table[0][0],
                                      &gpm2_input.team_records[0][0], 600);
+        gpm2_init_component_curve(&gpm2_input.component_table[0][0]);
         /* Setup chain at oracle 0x43004b onward: the staff table must exist
          * before the matrix randomize consumes it, so its seeding is hoisted
          * here from the tail group. Byte +0x778 identity ordering comes from

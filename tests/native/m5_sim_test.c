@@ -572,6 +572,33 @@ static void test_setup_chain_invariants(void) {
     CHECK(gpm2_component_staff_sum(comp, staff, 0, 0) == 0);
 }
 
+/* Oracle 0x455c60 component curve: count seven gives 16/32/48/67/83/97/112
+ * across words +0x1c..+0x28, overwriting the baseline constants. */
+static void test_component_curve(void) {
+    static uint8_t comp[16 * GPM2_COMPONENT_TEAM_STRIDE];
+    static const uint8_t expect[7] = { 16, 32, 48, 67, 83, 97, 112 };
+    int32_t team;
+    int32_t slot;
+    int32_t k;
+    memset(comp, 0, sizeof(comp));
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        for (slot = 0; slot < GPM2_COMPONENT_SLOTS; slot++) {
+            uint8_t *c = comp + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+            c[0x2a] = 7;
+        }
+    }
+    gpm2_init_component_curve(comp);
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        for (slot = 0; slot < GPM2_COMPONENT_SLOTS; slot++) {
+            const uint8_t *c = comp + team * GPM2_COMPONENT_TEAM_STRIDE + slot * GPM2_COMPONENT_SLOT_STRIDE;
+            for (k = 0; k < 7; k++) {
+                CHECK(c[0x1c + k * 2] == expect[k]);
+                CHECK(c[0x1c + k * 2 + 1] == 0);
+            }
+        }
+    }
+}
+
 static void test_component_baseline_init(void) {
     uint8_t comp[GPM2_TEAM_INIT_COUNT * GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
@@ -18185,6 +18212,7 @@ int main(void) {
     test_personnel_class4_init();
     test_team_baseline_init();
     test_component_baseline_init();
+    test_component_curve();
     test_setup_chain_invariants();
     if (failures != 0) {
         printf("%d_failures\n", failures);

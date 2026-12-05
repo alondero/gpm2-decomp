@@ -2286,6 +2286,42 @@ void gpm2_init_finance_distribution(uint8_t *team_records,
     trec[0x628] = 0;
 }
 
+/* Oracle 0x455c60: the component curve helper, invoked once per team and
+ * slot at the very end of the component loop iteration - after the constant
+ * word writes, so its values overwrite the 36/72/103 constants wherever they
+ * overlap. The count comes from the sign-extended word at +0x2a; the step is
+ * 100 signed-divided by count minus one. Words at +0x1c + 2k receive
+ * (k + 1) times the step for k below count; when the count is seven the
+ * words at +0x22/+0x24/+0x26 are overwritten with 0x43/0x53/0x61. First
+ * initialization has count seven everywhere, giving the final sequence
+ * 16, 32, 48, 67, 83, 97, 112. */
+void gpm2_init_component_curve(uint8_t *component_table) {
+    int32_t i;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        int32_t k;
+        for (k = 0; k < GPM2_COMPONENT_SLOTS; k++) {
+            uint8_t *comp = component_table + i * GPM2_COMPONENT_TEAM_STRIDE + k * GPM2_COMPONENT_SLOT_STRIDE;
+            int16_t count = (int16_t)(comp[0x2a] | (comp[0x2b] << 8));
+            int32_t step;
+            int32_t j;
+            if (count - 1 == 0) {
+                continue;
+            }
+            step = 100 / (count - 1);
+            for (j = 0; j < count; j++) {
+                int16_t val = (int16_t)((j + 1) * step);
+                comp[0x1c + j * 2] = (uint8_t)val;
+                comp[0x1c + j * 2 + 1] = (uint8_t)((uint16_t)val >> 8);
+            }
+            if (count == 7) {
+                comp[0x22] = 0x43; comp[0x23] = 0;
+                comp[0x24] = 0x53; comp[0x25] = 0;
+                comp[0x26] = 0x61; comp[0x27] = 0;
+            }
+        }
+    }
+}
+
 /* Oracle 0x42be60: the final initializer helper, called immediately after
  * the free-agent generator. Thirty drivers at indices 48-77 whose career
  * race-count word at +0x20 is zero receive twelve randomized bytes across

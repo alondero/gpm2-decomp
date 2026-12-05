@@ -437,6 +437,7 @@ void gpm2_init_matrix_randomize(uint8_t *component_table, uint8_t *team_records,
                                 const uint8_t *driver_records, uint8_t *staff_table,
                                 gpm2_rng_t *rng);
 void gpm2_init_team_order778(uint8_t *team_records);
+void gpm2_init_component_curve(uint8_t *component_table);
 void gpm2_init_tail_freeagent_randomize(uint8_t *driver_records, gpm2_rng_t *rng);
 void gpm2_init_finance_distribution(uint8_t *team_records,
                                     const uint8_t *linking_records,
