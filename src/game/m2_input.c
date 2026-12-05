@@ -4685,7 +4685,14 @@ static void gpm2_boot_car_externals_action(void) {
     } else if (control == 0) {
         gpm2_input_tracef("car_externals_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
     } else if (control == 1) {
-        gpm2_input_tracef("car_externals_action_case case=1 controlled=1");
+        /* Oracle case one: mode six routes to FUN_00462e60(2); all other
+         * modes enter the shared FUN_0045ebd0 team-switch panel. */
+        if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_externals_action_case case=1 target=FUN_00462e60 arg=2 controlled=1");
+        } else {
+            gpm2_input_tracef("car_externals_teamswitch target=FUN_0045ebd0");
+            gpm2_boot_car_internals_teamswitch();
+        }
     } else if (control == 2) {
         gpm2_input_tracef("car_externals_action_case case=2 controlled=1");
     } else if (control == 4) {
