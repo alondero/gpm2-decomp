@@ -975,3 +975,165 @@ void gpm2_init_personnel_class4(uint8_t *personnel_records, const uint8_t *class
         rec[0x1f] = 0;
     }
 }
+
+/* Hardcoded per-team arrays staged into FUN_0042cc20 locals. */
+static const uint8_t gpm2_team_byte773[14] = { 0, 0, 1, 1, 3, 3, 3, 4, 4, 5, 7, 3, 1, 5 };
+static const uint8_t gpm2_team_byte58[14] = { 7, 7, 10, 7, 6, 7, 10, 7, 7, 10, 10, 7, 7, 0 };
+static const uint8_t gpm2_team_byte59[14] = { 13, 13, 6, 13, 9, 13, 6, 13, 13, 6, 6, 13, 13, 0 };
+static const uint8_t gpm2_team_byte35[14] = { 0, 0, 6, 11, 3, 8, 2, 1, 4, 13, 13, 15, 7, 0 };
+static const uint8_t gpm2_team_drivers[14][3] = {
+    { 3, 4, 30 }, { 5, 6, 31 }, { 1, 2, 32 }, { 7, 8, 33 }, { 9, 10, 34 },
+    { 11, 12, 35 }, { 14, 15, 36 }, { 18, 19, 38 }, { 16, 17, 37 }, { 20, 21, 39 },
+    { 22, 23, 40 }, { 24, 25, 41 }, { 26, 27, 42 }, { 0, 0, 0 }
+};
+
+static void gpm2_trim_trailing_spaces(char *s, int32_t len) {
+    int32_t i = len - 1;
+    while (i >= 0) {
+        if (s[i] != ' ') {
+            break;
+        }
+        s[i] = 0;
+        i--;
+    }
+}
+
+void gpm2_init_team_baseline(uint8_t *team_records, char *team_names) {
+    int32_t i;
+    for (i = 0; i < GPM2_TEAM_INIT_COUNT; i++) {
+        uint8_t *rec = team_records + i * GPM2_TEAM_RECORD_BYTES;
+        int32_t tier;
+        int32_t j;
+        int32_t k;
+        rec[0x00] = (uint8_t)i;
+        /* Copy-plus-trim of the stride-20 team name; the oracle passes
+         * the same pointer as source and destination. */
+        gpm2_trim_trailing_spaces(team_names + i * 20, 19);
+        rec[0x773] = gpm2_team_byte773[i];
+        rec[0x774] = 0;
+        /* Early constants at +0x0c/+0x18/+0x08; +0x18 is overwritten
+         * with tier>>1 later in oracle order. */
+        rec[0x0c] = 5;
+        rec[0x08] = 0x10;
+        rec[0x01] = (uint8_t)i;
+        rec[0x02] = (uint8_t)i;
+        rec[0x03] = (uint8_t)i;
+        rec[0x04] = (uint8_t)i;
+        rec[0xde] = 0;
+        rec[0xdf] = 0;
+        rec[0xe2] = 0;
+        rec[0xe0] = 0;
+        rec[0xe1] = 0;
+        rec[0xaf8] = 0; rec[0xaf9] = 0;
+        rec[0xe36] = 0; rec[0xe37] = 0;
+        /* Helper calls 0x46ef20(-1, i) and 0x46ec70(0..2, i) are a
+         * controlled boundary pending decode. */
+        rec[0x58] = gpm2_team_byte58[i];
+        rec[0x59] = gpm2_team_byte59[i];
+        rec[0x3b4] = 0x21;
+        rec[0x3e8] = 0x21;
+        rec[0x41c] = 0x21;
+        rec[0x450] = 0x21;
+        rec[0x4b4] = 0;
+        rec[0x4e8] = 0;
+        rec[0x51c] = 0;
+        for (j = 0; j < 6; j++) {
+            rec[0x2a + j] = 0;
+        }
+        for (j = 0; j < 19; j++) {
+            rec[0x3d + j] = 0;
+            rec[0x6d + j] = 0;
+        }
+        rec[0x50] = 0; rec[0x51] = 0;
+        rec[0x76] = 0xdc; rec[0x77] = 0x05;
+        rec[0xc2] = 0;
+        rec[0xaf] = 0xa;
+        rec[0x94] = 0x64; rec[0x95] = 0;
+        rec[0xbe] = 4;
+        rec[0x38] = 0; rec[0x39] = 0;
+        rec[0x3a] = 0x19; rec[0x3b] = 0;
+        rec[0x36] = 0xcc; rec[0x37] = 0x07;
+        rec[0x3c] = 0;
+        rec[0xe0] = 0;
+        rec[0x771] = 0;
+        for (j = 0; j < 9; j++) {
+            int32_t d;
+            rec[0x520 + j] = 0;
+            for (d = 0; d < 4; d++) {
+                rec[0x52a + j * 4 + d] = 0;
+                rec[0x52e + j * 4 + d] = 0;
+                rec[0x532 + j * 4 + d] = 0;
+                rec[0x596 + j * 4 + d] = 0;
+                rec[0x59a + j * 4 + d] = 0;
+                rec[0x59e + j * 4 + d] = 0;
+            }
+        }
+        /* 19x16 skill matrix baseline fill of 0x10; the rand-derived
+         * boosted writes are a documented controlled boundary. */
+        for (j = 0; j < 19; j++) {
+            for (k = 0; k < 16; k++) {
+                rec[0x63c + j * 16 + k] = 0x10;
+            }
+        }
+        /* The 7-iteration loop writing bytes at +0x20c involves the
+         * 0x4c9950 helper - controlled boundary; entries stay zero. */
+        tier = rec[0x773];
+        rec[0x14] = (uint8_t)(tier >> 1);
+        rec[0x15] = 5;
+        rec[0x20] = (uint8_t)(tier >> 1);
+        rec[0x18] = (uint8_t)(tier >> 1);
+        rec[0x1a] = 0x10;
+        rec[0x1b] = 0x10;
+        rec[0x61c] = 0; rec[0x61d] = 0;
+        rec[0x776] = 0;
+        rec[0x779] = 0;
+        rec[0x77a] = 0; rec[0x77b] = 0;
+        rec[0x77c] = 0; rec[0x77d] = 0;
+        rec[0x77e] = 0; rec[0x77f] = 0;
+        rec[0x780] = 0; rec[0x781] = 0;
+        rec[0x782] = 0;
+        rec[0x783] = 0;
+        rec[0x784] = 0;
+        rec[0x777] = 0;
+        rec[0x9e6] = 0xa8; rec[0x9e7] = 0x61; rec[0x9e8] = 0; rec[0x9e9] = 0;
+        rec[0x3b] = 0;
+        rec[0x772] = 0;
+        rec[0x1ef] = 0;
+        rec[0x9bc] = 0x00; rec[0x9bd] = 0x2d; rec[0x9be] = 0x31; rec[0x9bf] = 0x01;
+        rec[0xaea] = 0;
+        rec[0xaeb] = 0;
+        rec[0x1d0] = 0; rec[0x1d1] = 0; rec[0x1d2] = 0; rec[0x1d3] = 0;
+        memset(rec + 0x876, 0, 0x1a);
+        memset(rec + 0x1d4, 0, 0x1a);
+        /* Byte +0x35 copy chain, then +0x36/+0x37 overwrite the word
+         * written earlier, preserving oracle final state. */
+        rec[0x35] = gpm2_team_byte35[i];
+        rec[0x39] = rec[0x35];
+        rec[0x3a] = rec[0x35];
+        rec[0x36] = 0;
+        rec[0x37] = 1;
+        rec[0xe4] = 0; rec[0xe5] = 0; rec[0xe6] = 0; rec[0xe7] = 0;
+        rec[0xec] = 0; rec[0xed] = 0; rec[0xee] = 0; rec[0xef] = 0;
+        rec[0xf4] = 0; rec[0xf5] = 0; rec[0xf6] = 0; rec[0xf7] = 0;
+        rec[0x61e] = gpm2_team_drivers[i][0];
+        rec[0x61f] = gpm2_team_drivers[i][1];
+        rec[0x620] = gpm2_team_drivers[i][2];
+        for (j = 0; j < 26; j++) {
+            for (k = 0; k < 6; k++) {
+                rec[0x100 + j * 6 + k] = 0;
+            }
+        }
+        for (j = 0; j < 108; j++) {
+            rec[0x809 + j] = 0;
+        }
+        for (j = 0; j < 32; j++) {
+            rec[0x785 + j] = 0;
+            rec[0x7c7 + j] = 0;
+            rec[0x7a6 + j] = 0;
+            rec[0x7e8 + j] = 0;
+        }
+        /* The three-iteration car-component loop writes the 0x6b4780
+         * component table rather than the team record; implemented
+         * separately. Its helper calls are the same controlled boundary. */
+    }
+}

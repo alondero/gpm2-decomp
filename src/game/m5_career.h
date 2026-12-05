@@ -296,4 +296,19 @@ void gpm2_init_personnel_class3(uint8_t *personnel_records, const uint8_t *class
  * 1. */
 void gpm2_init_personnel_class4(uint8_t *personnel_records, const uint8_t *class1_records, const uint8_t *team_records, gpm2_rng_t *rng);
 
+
+/* Team-record initialization, the 13-iteration loop 0x42e7db-0x430046
+ * of FUN_0042cc20 writing the 3704-byte team records at 0x69eb30.
+ * Hardcoded per-team arrays extracted from the oracle prologue:
+ * byte 0x773 tier values 0,0,1,1,3,3,3,4,4,5,7,3,1,5 (index 13 is not
+ * covered by the loop), byte 0x58/0x59 pairs, byte 0x35 ordering, and
+ * the stride-3 driver-assignment triples copied into bytes
+ * 0x61e/0x61f/0x620. The rand-derived driver-skill matrix section and
+ * the helper calls (0x46ef20/0x46ec70/0x459eb0/0x4e26c0/0x46d020/
+ * 0x46ee00/0x455c60/0x4c9950) are documented controlled boundaries not
+ * yet implemented; the skill matrix receives its faithful 0x10
+ * baseline fill only. */
+#define GPM2_TEAM_INIT_COUNT 13
+void gpm2_init_team_baseline(uint8_t *team_records, char *team_names);
+
 #endif

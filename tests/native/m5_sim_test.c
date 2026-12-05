@@ -30,6 +30,51 @@ static int failures = 0;
     } \
 } while (0)
 
+static void test_team_baseline_init(void) {
+    uint8_t records[GPM2_TEAM_INIT_COUNT * GPM2_TEAM_RECORD_BYTES];
+    char names[14 * 20];
+    gpm2_rng_t rng;
+    memset(records, 0xaa, sizeof(records));
+    memset(names, 0, sizeof(names));
+    memcpy(names, "Williams           ", 19);
+    (void)rng;
+    gpm2_init_team_baseline(records, names);
+    CHECK(records[0x00] == 0);
+    CHECK(records[0x01] == 0 && records[0x04] == 0);
+    /* Team zero tier is zero. */
+    CHECK(records[0x773] == 0);
+    CHECK(records[0x14] == 0 && records[0x18] == 0 && records[0x20] == 0);
+    CHECK(records[0x15] == 5);
+    CHECK(records[0x1a] == 0x10 && records[0x1b] == 0x10);
+    CHECK(records[0x58] == 7 && records[0x59] == 13);
+    CHECK(records[0x35] == 0 && records[0x39] == 0 && records[0x3a] == 0);
+    CHECK(records[0x36] == 0 && records[0x37] == 1);
+    CHECK(records[0x61e] == 3 && records[0x61f] == 4 && records[0x620] == 30);
+    CHECK(records[0x76] == 0xdc && records[0x77] == 0x05);
+    CHECK(records[0x9e6] == 0xa8 && records[0x9e7] == 0x61);
+    CHECK(records[0x9bc] == 0x00 && records[0x9bd] == 0x2d && records[0x9be] == 0x31 && records[0x9bf] == 0x01);
+    CHECK(records[0x63c] == 0x10 && records[0x63c + 18 * 16 + 15] == 0x10);
+    /* Team 2 (index 2): tier 1, drivers 1/2/32, byte35 ordering 6. */
+    {
+        uint8_t *r2 = records + 2 * GPM2_TEAM_RECORD_BYTES;
+        CHECK(r2[0x00] == 2);
+        CHECK(r2[0x773] == 1);
+        CHECK(r2[0x14] == 0);
+        CHECK(r2[0x61e] == 1 && r2[0x61f] == 2 && r2[0x620] == 32);
+        CHECK(r2[0x35] == 6);
+    }
+    /* Team 10: tier 7 - the weakest tier in the loop range. */
+    {
+        uint8_t *r10 = records + 10 * GPM2_TEAM_RECORD_BYTES;
+        CHECK(r10[0x773] == 7);
+        CHECK(r10[0x14] == 3);
+        CHECK(r10[0x18] == 3 && r10[0x20] == 3);
+    }
+    /* Name trim: trailing spaces stripped in place. */
+    CHECK(names[8] == 0 && names[7] == 's');
+}
+
+
 static void test_personnel_class4_init(void) {
     uint8_t records[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
     uint8_t class1[GPM2_PERSONNEL_RECORD_COUNT * GPM2_PERSONNEL_RECORD_BYTES];
@@ -17495,6 +17540,7 @@ int main(void) {
     test_personnel_class2_init();
     test_personnel_class3_init();
     test_personnel_class4_init();
+    test_team_baseline_init();
     if (failures != 0) {
         printf("%d_failures\n", failures);
         return 1;
