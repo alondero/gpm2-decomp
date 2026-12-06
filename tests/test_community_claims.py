@@ -351,6 +351,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0045A1A9, bytes.fromhex("f6 45 f5 01"))
         self.assert_bytes_at_va(0x0045A1B7, bytes.fromhex("81 45 fc e8 00 00 00"))
 
+        # FUN_00459890 control-two case: the player-team word at 0x6dc7e0
+        # compares against the viewed-team dword 0x69c994, the equal path
+        # calls FUN_004655a0 and a nonzero result gates FUN_0045f220.
+        self.assert_bytes_at_va(0x00459932, bytes.fromhex("3b 05 94 c9 69 00"))
+        self.assert_bytes_at_va(0x0045994A, bytes.fromhex("e8 51 bc 00 00"))
+        self.assert_bytes_at_va(0x0045995A, bytes.fromhex("e8 c1 58 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

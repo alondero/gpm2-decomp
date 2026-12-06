@@ -4253,6 +4253,21 @@ static void gpm2_boot_car_menu_row2_action(void) {
             gpm2_input_tracef("car_menu_row2_teamswitch target=FUN_0045ebd0");
             gpm2_boot_car_internals_teamswitch();
         }
+    } else if (control == 2) {
+        /* Oracle case two at 0x45990c: mode six routes to FUN_00462e60(1).
+         * Otherwise the viewed-team compare gates two paths - viewing
+         * another team shows the LoadString 0x1a1e/0x1a1d dialog through
+         * FUN_0044d760; viewing the player team runs the FUN_004655a0
+         * resolver with the viewed team and car indices, and a nonzero
+         * result fires the FUN_0045f220 refresh. */
+        if (gpm2_input.word645d02 == 6) {
+            gpm2_input_tracef("car_menu_row2_action_case case=2 target=FUN_00462e60 arg=1 controlled=1");
+        } else if ((int32_t)gpm2_input.word6dc7e0 != (int32_t)gpm2_input.dword69c994) {
+            gpm2_input_tracef("car_menu_row2_accept_crossteam dialog=FUN_0044d760 resource1=0x1a1e resource2=0x1a1d controlled=1");
+        } else {
+            gpm2_input_tracef("car_menu_row2_accept resolver=FUN_004655a0 team=%d car=%d result=1 refresh=FUN_0045f220 controlled=1",
+                              gpm2_input.dword69c994, gpm2_input.dword69c998);
+        }
     } else if (control == 4) {
         /* Oracle table entry four at 0x459a9e: control four - the space
          * control in the mode-zero layout - takes the trivial
