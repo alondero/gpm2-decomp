@@ -123,6 +123,8 @@ typedef struct {
     uint8_t part_stat_table[15 * 0x60];
     uint8_t byte6e9328;
     uint8_t staff_stat_tables[4][24 * 76];
+    uint8_t staff_snapshot_words[10];
+    uint8_t staff_snapshot_dwords[20];
     uint8_t driver_stat_table[0x2000];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
@@ -6076,18 +6078,26 @@ static int32_t gpm2_boot_personnel_scan(const uint8_t *table, int32_t stride, in
 static void gpm2_boot_team_menu_action(void) {
     int32_t control = gpm2_input.active_control;
     gpm2_input_tracef("team_menu_action FUN_0041c8d0 active=%d", control);
+    /* Oracle tail at 0x41d466-0x41d48a: the active control increments
+     * before indexing the compressed byte table
+     * [0,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,6,7], pinned at those bytes.
+     * With the genuine control inventory - base zero, stat rows 1-5,
+     * label rows 6-10, value rows 11-15, keyed controls 16-18 - each
+     * group maps exactly onto one entry: the base control routes to
+     * entry one, the stat rows to entry two, the label rows to the
+     * staff-stat increment, the value rows to the negotiation cascade,
+     * enter to the FUN_00412a40 accept thunk, escape to the FUN_0041e790
+     * snapshot restore and the keyindex control to the dialog entry. */
     if (control == 0) {
-        gpm2_input_tracef("team_menu_action_case case=0 target=FUN_0041b640 controlled=1");
-    } else if (control == 1) {
         if ((int32_t)gpm2_input.word645d02 == 0xa) {
             gpm2_input_tracef("team_menu_action_case case=1 mode10=1 controlled=1");
         } else {
             gpm2_input_tracef("team_menu_action_case case=1 target=FUN_00409dc0 arg=0 controlled=1");
         }
-    } else if (control >= 2 && control <= 6) {
+    } else if (control >= 1 && control <= 5) {
         gpm2_input_tracef("team_menu_action_case case=2 row=%d target=staffvalue cascade controlled=1",
                           6 - control);
-    } else if (control >= 7 && control <= 11) {
+    } else if (control >= 6 && control <= 10) {
         /* Oracle entry three at 0x41cc52: the mode byte selects one of
          * four staff-stat tables (0x6b3d4c/0x6ac4fc/0x6ad16c/0x69d25e for
          * modes 4/5/6/7). The word at personnel index times 76 plus row
@@ -6095,10 +6105,6 @@ static void gpm2_boot_team_menu_action(void) {
          * when below 0x32, setting byte 0x6b3d28; the refresh chain
          * FUN_0041e2a0/FUN_0041db30/FUN_0041dcd0 stays controlled. */
         int32_t row = 10 - control;
-        /* The tables carry a two-record slack bias so the oracle's
-         * negative row arithmetic (control eleven computes row -1)
-         * reads deterministic flat memory instead of running before the
-         * array - the same flat-zero model as every runtime table. */
         uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
         uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
         int32_t value = (int16_t)(statcell[0] | (statcell[1] << 8));
@@ -6113,9 +6119,39 @@ static void gpm2_boot_team_menu_action(void) {
         } else {
             gpm2_input_tracef("team_menu_staffstat row=%d value=%d cap=1", row, value);
         }
-    } else {
+    } else if (control >= 11 && control <= 15) {
         gpm2_input_tracef("team_menu_action_case case=4 control=%d mode=%d target=negotiation controlled=1",
                           control, (int32_t)gpm2_input.byte6e9328);
+    } else if (control == 16) {
+        /* Oracle entry five at 0x41d35e: the enter control routes through
+         * the FUN_00412a40 thunk straight into the FUN_0040b0a0 accept
+         * flow - the same re-entry the car-menu screens use. */
+        gpm2_input_tracef("team_menu_action_case case=5 target=FUN_00412a40 accept=FUN_0040b0a0");
+    } else if (control == 17) {
+        /* Oracle entry six at 0x41d346: escape invokes
+         * FUN_0041e790(mode, personnel index, 2) - the five-row copy
+         * loop whose third argument two writes the snapshot words and
+         * dwords at 0x53e018/0x53e030 back into the staff record,
+         * discarding the screen's edits. Argument one snapshots in the
+         * other direction. */
+        int32_t row;
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
+        for (row = 0; row < 5; row++) {
+            uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
+            uint8_t *valuecell = table + gpm2_input.dword6e8b04 * 76 + 10 + row * 4;
+            statcell[0] = gpm2_input.staff_snapshot_words[row * 2];
+            statcell[1] = gpm2_input.staff_snapshot_words[row * 2 + 1];
+            valuecell[0] = gpm2_input.staff_snapshot_dwords[row * 4];
+            valuecell[1] = gpm2_input.staff_snapshot_dwords[row * 4 + 1];
+            valuecell[2] = gpm2_input.staff_snapshot_dwords[row * 4 + 2];
+            valuecell[3] = gpm2_input.staff_snapshot_dwords[row * 4 + 3];
+        }
+        gpm2_input_tracef("team_menu_action_case case=6 target=FUN_0041e790 mode=%d restore=snapshot",
+                          (int32_t)gpm2_input.byte6e9328);
+    } else if (control == 18) {
+        gpm2_input_tracef("team_menu_action_case case=7 target=dialog 0x2008 controlled=1");
+    } else {
+        gpm2_input_tracef("team_menu_action_case case=unknown control=%d controlled=1", control);
     }
 }
 
@@ -6160,10 +6196,27 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
         gpm2_input_control_init(gpm2_input_noop, "FUN_0041b680",
                                 gpm2_boot_team_menu_action, "FUN_0041c8d0",
                                 gpm2_input_noop, "FUN_0040bd00", 0);
-        for (row = 0; row < 4; row++) {
-            gpm2_input_tracef("team_menu_stat sprintf row=%d target=FUN_0046f600 controlled=1", row);
+        /* Oracle loop at 0x41b18f-0x41b447: five iterations sprintf the
+         * staff value - the dword at the mode table plus personnel index
+         * times 76 plus (four minus row) times four - then create a
+         * type-three text control through FUN_0046f600/FUN_0044e800 at x
+         * 225 with the y positions stepping twenty pixels, ending with
+         * the FUN_00450010 mutation of the just-created control. These
+         * creations shift every subsequent control index - the label
+         * rows are genuinely controls 6-10, the value rows 11-15 and the
+         * keyed controls 16-18. */
+        for (row = 0; row < 5; row++) {
+            uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
+            int32_t value = (int32_t)(uint32_t)(
+                table[gpm2_input.dword6e8b04 * 76 + (4 - row) * 4 + 10] |
+                (table[gpm2_input.dword6e8b04 * 76 + (4 - row) * 4 + 11] << 8));
+            char textbuf[16];
+            sprintf(textbuf, "%d", value);
+            index = gpm2_input_control_create_type3_row(225, 272 + row * 20, 283, 286 + row * 20,
+                                                        0, 3, textbuf, 0);
+            gpm2_input_tracef("team_menu_statrow row=%d index=%d value=%d text=%s mutate=FUN_00450010 controlled=1",
+                              row, index, value, textbuf);
         }
-        gpm2_input_tracef("team_menu_controlmutate target=FUN_00450010 controlled=1");
         for (row = 0; row < 5; row++) {
             index = gpm2_input_control_create_core(0, "", 179, row_y[row], 1, 0, 0, 0, 8);
             gpm2_input_tracef("team_menu_labelrow row=%d index=%d x=179 y=%d flags=8", row, index, row_y[row]);

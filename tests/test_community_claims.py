@@ -378,6 +378,21 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041CC91, bytes.fromhex("c6 05 28 3d 6b 00 01"))
         self.assert_bytes_at_va(0x0041CCB4, bytes.fromhex("66 ff 84 41 4c 3d 6b"))
 
+        # FUN_0041c8d0 keyed-control entries: entry five routes the enter
+        # control through the FUN_00412a40 thunk, entry six routes escape
+        # to the FUN_0041e790 snapshot restore, and entry four computes
+        # its row as 0xf minus the control.
+        self.assert_bytes_at_va(0x0041D35E, bytes.fromhex("e8 dd 56 ff ff"))
+        self.assert_bytes_at_va(0x0041D356, bytes.fromhex("e8 35 14 00 00"))
+        self.assert_bytes_at_va(0x0041CE8D, bytes.fromhex("b8 0f 00 00 00"))
+
+        # FUN_0046f600 text-control creation: the FUN_0044e800 creation
+        # primitive call and the type-three record write, proving the
+        # population sprintf loop creates five genuine controls before
+        # the row creations - the resolution of the dispatch indexing.
+        self.assert_bytes_at_va(0x0046F61E, bytes.fromhex("e8 dd f1 fd ff"))
+        self.assert_bytes_at_va(0x0046F64F, bytes.fromhex("c7 80 70 2f 69 00 03 00 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

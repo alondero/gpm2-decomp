@@ -1696,10 +1696,10 @@ def test_team_menu_row0_dispatch(boottrace_process):
             "team_menu_copy FUN_00403340 dest=0x715ca8 size=0x6720 controlled=1",
             "team_menu_entry_row0 write6e9328=4 target=FUN_0041b090",
             "team_menu_init FUN_0044e0e0 draw=FUN_0041b680 action=FUN_0041c8d0 fallback=FUN_0040bd00",
-            "team_menu_labelrow row=0 index=1 x=179 y=270 flags=8",
-            "team_menu_valuerow row=0 index=6 x=107 y=270 flags=16",
-            "team_menu_create index=11 key=16397 x=570 y=409 image=0",
-            "team_menu_create index=12 key=16411 x=570 y=359 image=9",
+            "team_menu_labelrow row=0 index=6 x=179 y=270 flags=8",
+            "team_menu_valuerow row=0 index=11 x=107 y=270 flags=16",
+            "team_menu_create index=16 key=16397 x=570 y=409 image=0",
+            "team_menu_create index=17 key=16411 x=570 y=359 image=9",
         ],
     )
 
@@ -1717,31 +1717,33 @@ def test_team_menu_staffstat_increment(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
     post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
     wait_for_trace(TRACE, "team_menu_ready mode=11", process)
-    post_mouse(hwnd, WM_MOUSEMOVE, 570, 410)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 410)
-    post_mouse(hwnd, WM_LBUTTONUP, 570, 410)
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
     lines = wait_for_trace(TRACE, "team_menu_staffstat", process)
     assert_ordered(
         lines,
         [
-            "team_menu_action FUN_0041c8d0 active=11",
-            "team_menu_action_case case=3 row=-1 mode=4",
-            "team_menu_staffstat row=-1 write6b3d28=1 value=1",
+            "team_menu_action FUN_0041c8d0 active=6",
+            "team_menu_action_case case=3 row=4 mode=4",
+            "team_menu_staffstat row=4 write6b3d28=1 value=1",
         ],
     )
-    post_mouse(hwnd, WM_MOUSEMOVE, 570, 410)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 410)
-    post_mouse(hwnd, WM_LBUTTONUP, 570, 410)
-    lines = wait_for_trace_count(TRACE, "team_menu_staffstat row=-1 write6b3d28=1 value=2", 1, process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
+    lines = wait_for_trace_count(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=2", 1, process)
 
 
 def test_team_menu_action_routing(boottrace_process):
     """FUN_0041c8d0 compressed-table routing. The oracle increments the
-    active control and routes through the byte sub-table: controls 2-6
-    are the staff-value rows indexed six-minus-control, controls 7-11
-    the staff-stat rows indexed ten-minus-control, higher controls the
-    negotiation cascade. Executable-verified clicking the first value
-    row area routing control six to case two row zero."""
+    active control and indexes the byte sub-table, pinned at
+    0x41d466-0x41d48a: with the genuine control inventory the stat rows
+    1-5 route to entry two, the label rows 6-10 to the staff-stat
+    increment, the value rows 11-15 to the negotiation cascade, enter
+    16 to the accept thunk, escape 17 to the snapshot restore and the
+    keyindex control 18 to the dialog entry. Executable-verified
+    clicking the first value row routing control eleven to case four."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
@@ -1751,15 +1753,15 @@ def test_team_menu_action_routing(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
     post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
     wait_for_trace(TRACE, "team_menu_ready mode=11", process)
-    post_mouse(hwnd, WM_MOUSEMOVE, 230, 101)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 230, 101)
-    post_mouse(hwnd, WM_LBUTTONUP, 230, 101)
+    post_mouse(hwnd, WM_MOUSEMOVE, 110, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 110, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 110, 272)
     lines = wait_for_trace(TRACE, "team_menu_action_case case=4", process)
     assert_ordered(
         lines,
         [
-            "team_menu_action FUN_0041c8d0 active=13",
-            "team_menu_action_case case=4 control=13 mode=4 target=negotiation controlled=1",
+            "team_menu_action FUN_0041c8d0 active=11",
+            "team_menu_action_case case=4 control=11 mode=4 target=negotiation controlled=1",
         ],
     )
 
