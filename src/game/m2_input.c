@@ -175,6 +175,12 @@ typedef struct {
     uint32_t race_track_mask;
     int8_t race_driver_collision_bytes[GPM2_RACE_CAR_COUNT];
     uint8_t race_zero_flags[GPM2_RACE_CAR_COUNT];
+    int16_t race_lap_current_record;
+    int16_t race_lap_total_record;
+    uint8_t race_lap_order_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t race_lap_current_records[GPM2_RACE_CAR_COUNT * 2];
+    uint8_t race_lap_total_records[GPM2_RACE_CAR_COUNT * 2];
+    int32_t race_lap_completions;
     int16_t race_last_collision_index;
     gpm2_race_track_init_scan_t race_scan;
     int16_t word6dc7e0;
@@ -8681,6 +8687,18 @@ static void gpm2_boot_race_tick(void) {
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
+    {
+        static gpm2_race_lap_completion_core_in_t lap_core_in;
+        memset(&lap_core_in, 0, sizeof(lap_core_in));
+        lap_core_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+        lap_core_in.current_record = &gpm2_input.race_lap_current_record;
+        lap_core_in.total_record = &gpm2_input.race_lap_total_record;
+        lap_core_in.lap_order_bytes = gpm2_input.race_lap_order_bytes;
+        lap_core_in.lap_current_records = gpm2_input.race_lap_current_records;
+        lap_core_in.lap_total_records = gpm2_input.race_lap_total_records;
+        lap_core_in.rng = &gpm2_input.race_rng;
+        normal_in.lap_completion_core = &lap_core_in;
+    }
     in.order_words = gpm2_input.race_order_words;
     in.visited_bytes = gpm2_input.race_visited;
     in.track = &gpm2_input.race_track;
@@ -8715,9 +8733,10 @@ static void gpm2_boot_race_tick(void) {
             int16_t car25pos = (int16_t)(gpm2_input.race_cars[25][4] | (gpm2_input.race_cars[25][5] << 8));
             int16_t car0speed = (int16_t)(gpm2_input.race_cars[0][0x530] | (gpm2_input.race_cars[0][0x531] << 8));
             int16_t car25speed = (int16_t)(gpm2_input.race_cars[25][0x530] | (gpm2_input.race_cars[25][0x531] << 8));
-            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d car0speed530=%d car25speed530=%d",
+            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d car0speed530=%d car25speed530=%d car0lap=%d car0laptarget=%d",
                               gpm2_input.race_minute_word, car0pos, car0state, car1pos, car25pos,
-                              car0speed, car25speed);
+                              car0speed, car25speed, (int)gpm2_input.race_cars[0][0x21],
+                              (int16_t)(gpm2_input.race_cars[0][0x1e] | (gpm2_input.race_cars[0][0x1f] << 8)));
         }
     }
 }
