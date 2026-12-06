@@ -7545,7 +7545,22 @@ static int32_t gpm2_boot_game_advance_scan(void) {
             gpm2_input.dword6be730 <= gpm2_input.calendar_slots[index][2] &&
             gpm2_input.calendar_slots[index][1] <= gpm2_input.dword6be734 &&
             gpm2_input.calendar_slots[index][3] >= gpm2_input.dword6be734) {
-            gpm2_input_tracef("game_advance_scan_slot index=%d hit=1 result=%d", index, index);
+            /* Oracle hit path at 0x40acb0: byte 0x6f737c clears on every
+             * hit. When byte 0x6dc708 is one (the quick-start info mode)
+             * and the slot index is below dword 0x6f7340, the scan instead
+             * sets byte 0x6f737c, copies slot+0x10 (the stride-20 fifth
+             * dword at 0x713d60) into dword 0x6e89f0 and returns seven -
+             * the row-info lookup path. Flat state has both gate fields
+             * zero, so the plain row index returns. */
+            gpm2_input.byte6f737c = 0;
+            if (gpm2_input.byte6dc708 == 1 && index < gpm2_input.dword6f7340) {
+                gpm2_input.byte6f737c = 1;
+                gpm2_input.dword6e89f0 = gpm2_input.calendar_slots[index][4];
+                gpm2_input_tracef("game_advance_scan_slot index=%d hit=1 special=1 byte6f737c=1 copy6e89f0=%d result=7",
+                                  index, gpm2_input.dword6e89f0);
+                return 7;
+            }
+            gpm2_input_tracef("game_advance_scan_slot index=%d hit=1 byte6f737c=0 result=%d", index, index);
             return index;
         }
         gpm2_input_tracef("game_advance_scan_slot index=%d range=FUN_00403630 miss=1", index);

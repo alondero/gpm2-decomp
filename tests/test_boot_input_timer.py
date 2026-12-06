@@ -2481,7 +2481,7 @@ def test_calendar_phase2_click_row_activates_menu_item(boottrace_process):
         lines,
         [
             "click_route mode=2 target=FUN_00409dc0 arg=0",
-            "game_advance_scan_slot index=0 hit=1 result=0",
+            "game_advance_scan_slot index=0 hit=1 byte6f737c=0 result=0",
             "game_advance_hover arg=1",
             "game_advance_phase2_entry state=0 target=FUN_0040e1c0",
             "racepanel_rows count=3 x=30,78,126 y=0xb4",

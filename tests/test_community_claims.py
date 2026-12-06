@@ -13793,6 +13793,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # push 0; call 0x409dc0 - lbuttondown mode 2 passes argument zero
         self.assert_bytes_at_va(0x00401C61, bytes.fromhex("6a 00 e8 58 81 00 00"))
 
+    def test_scanhit_flagwrite_40acb0_oracle_bytes(self):
+        # mov byte ds:0x6f737c,0 - scan hit clears the row-info flag
+        self.assert_bytes_at_va(0x0040ACB0, bytes.fromhex("c6 05 7c 73 6f 00 00"))
+
+    def test_scanhit_infomode_40acb7_oracle_bytes(self):
+        # movsx eax,byte ds:0x6dc708; cmp eax,1 - quick-start info mode gate
+        self.assert_bytes_at_va(0x0040ACB7, bytes.fromhex("0f be 05 08 c7 6d 00 83 f8 01"))
+
+    def test_scanhit_copywrite_40ace3_oracle_bytes(self):
+        # mov eax,[index*20+0x713d60]; mov ds:0x6e89f0,eax - slot+0x10 copy in special path
+        self.assert_bytes_at_va(0x0040ACE3, bytes.fromhex("8b 84 80 60 3d 71 00 a3 f0 89 6e 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
