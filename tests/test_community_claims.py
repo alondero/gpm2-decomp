@@ -13506,6 +13506,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov ds:0x715074,al - phase byte write
         self.assert_bytes_at_va(0x00409D45, bytes.fromhex("a2 74 50 71 00"))
 
+    def test_calrender_modebyte_40a9ce_oracle_bytes(self):
+        # mov byte 0x6dd4f8,0xa - renderer mode write
+        self.assert_bytes_at_va(0x0040A9CE, bytes.fromhex("c6 05 f8 d4 6d 00 0a"))
+
+    def test_calrender_zero_slot0_40a9fe_oracle_bytes(self):
+        # mov dword [eax+eax*4+0x713d50],0 - scratch slot zeroing
+        self.assert_bytes_at_va(0x0040A9FE, bytes.fromhex("c7 84 80 50 3d 71 00 00"))
+
+    def test_calscreen_phase1_cmp_40a94e_oracle_bytes(self):
+        # cmp dword [ebp-4],1 - dispatcher phase compare
+        self.assert_bytes_at_va(0x0040A94E, bytes.fromhex("83 7d fc 01"))
+
+    def test_calrender_rect_x_40aac7_oracle_bytes(self):
+        # mov [ecx+ecx*4+0x713d50],eax - rect slot x write
+        self.assert_bytes_at_va(0x0040AAC7, bytes.fromhex("89 84 89 50 3d 71 00 8b"))
+
 
 if __name__ == "__main__":
     unittest.main()

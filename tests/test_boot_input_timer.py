@@ -2167,13 +2167,16 @@ def test_control0_game_advance_gate(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
     post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
     post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
-    lines = wait_for_trace(TRACE, "game_advance_transition_reset", process)
+    lines = wait_for_trace(TRACE, "calendar_render_walk", process)
     assert_ordered(
         lines,
         [
             "game_advance_band x=100 y=10 result=2",
             "game_advance_transition_write byte715074=2",
             "game_advance_transition_reset counters=9999 byte6e8ef0=2",
+            "calendar_screen FUN_0040a8e0 phase=2",
+            "calendar_render FUN_0040a980 x=40 y=20 width=10 rows=13 stream=0x71cc78",
+            "calendar_render_zero slots=15 byte6dd4f8=0xa dword6b9554=0",
         ],
     )
     counter_lines = [line for line in lines if "game_advance_transition_write" in line]

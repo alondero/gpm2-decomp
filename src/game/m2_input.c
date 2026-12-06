@@ -212,6 +212,7 @@ typedef struct {
     int32_t dword6f7340;
     uint8_t byte6f737c;
     int32_t dword6e89f0;
+    int32_t dword6b9554;
     int32_t dword6be730;
     int32_t dword6be734;
     uint8_t byte715074;
@@ -7093,6 +7094,46 @@ static int32_t gpm2_boot_game_advance_band(void) {
  * resets both calendar counters to 9999, copies byte 0x6e8ef0 into
  * 0x6e89ef unless it is already 2, sets byte 0x6e8ef0 to 2, then the
  * calendar-screen dispatcher and rectangle close stay controlled. */
+/* FUN_0040a980 - the calendar-screen renderer. Genuine structure: byte
+ * 0x6dd4f8 set to 0xa, dword 0x6b9554 zeroed, the fifteen stride-20
+ * scratch rect slots zeroed in their first four dwords, then the byte
+ * stream walked row by row building clickable rectangles - slot dwords
+ * hold x-start-minus-10, y, x-end and y-plus-15. Rows terminate on a
+ * 0x40 byte, 0x7e is a separator row drawn through FUN_00405150, other
+ * bytes are text characters measured through FUN_00404210. The stream
+ * content itself is runtime season data - controlled. */
+static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t width, int32_t rows, int32_t stream) {
+    int32_t index;
+    gpm2_input_tracef("calendar_render FUN_0040a980 x=%d y=%d width=%d rows=%d stream=0x%x",
+                      x, y, width, rows, stream);
+    gpm2_input.byte6dd4f8 = 0xa;
+    gpm2_input.dword6b9554 = 0;
+    for (index = 0; index < 15; index++) {
+        gpm2_input.calendar_slots[index][0] = 0;
+        gpm2_input.calendar_slots[index][1] = 0;
+        gpm2_input.calendar_slots[index][2] = 0;
+        gpm2_input.calendar_slots[index][3] = 0;
+    }
+    gpm2_input_tracef("calendar_render_zero slots=15 byte6dd4f8=0xa dword6b9554=0");
+    gpm2_input_tracef("calendar_render_walk stream=controlled rects=controlled");
+}
+
+/* FUN_0040a8e0 - the calendar-screen dispatcher: phase-keyed arguments
+ * into the renderer. Phase one renders at x 7 width 7 rows 0xc with the
+ * stream at dword 0x71cc00; phase two x 0x28 width 0xa rows 0xd stream
+ * 0x71cc78; phase three x 0x6e width 5 rows 7 stream 0x71ccc0. */
+static void gpm2_boot_game_advance_calendar_screen(void) {
+    int32_t phase = (int32_t)gpm2_input.byte715074;
+    gpm2_input_tracef("calendar_screen FUN_0040a8e0 phase=%d", phase);
+    if (phase == 1) {
+        gpm2_boot_game_advance_calendar_render(7, 0x14, 7, 0xc, 0x71cc00);
+    } else if (phase == 2) {
+        gpm2_boot_game_advance_calendar_render(0x28, 0x14, 0xa, 0xd, 0x71cc78);
+    } else if (phase == 3) {
+        gpm2_boot_game_advance_calendar_render(0x6e, 0x14, 5, 7, 0x71ccc0);
+    }
+}
+
 static void gpm2_boot_game_advance_transition(int32_t arg) {
     int32_t phase;
     gpm2_input_tracef("game_advance_transition FUN_00409cf0 arg=%d byte6e8ef0=%u", arg, gpm2_input.byte6e8ef0);
@@ -7113,7 +7154,8 @@ static void gpm2_boot_game_advance_transition(int32_t arg) {
         gpm2_input.byte6e89ef = gpm2_input.byte6e8ef0;
     }
     gpm2_input.byte6e8ef0 = 2;
-    gpm2_input_tracef("game_advance_transition_reset counters=9999 byte6e8ef0=2 screen=FUN_0040a8e0 controlled=1");
+    gpm2_input_tracef("game_advance_transition_reset counters=9999 byte6e8ef0=2");
+    gpm2_boot_game_advance_calendar_screen();
 }
 
 static int32_t gpm2_boot_game_advance_scan(void) {
@@ -7200,9 +7242,19 @@ static void gpm2_boot_game_advance(int32_t arg) {
             gpm2_input_tracef("game_advance_phase1_mapping arg=%d table=0x40a0dd controlled=1", arg);
         }
     } else if (gpm2_input.byte715074 == 2) {
-        gpm2_input_tracef("game_advance_phase2 target=0x40a21b table=0x40a2ec controlled=1");
+        if (arg == 0) {
+            gpm2_input.dword715408 = gpm2_boot_game_advance_scan();
+            gpm2_input_tracef("game_advance_counter dword715408=%d", gpm2_input.dword715408);
+        } else {
+            gpm2_input_tracef("game_advance_phase2_mapping arg=%d table=0x40a2ec controlled=1", arg);
+        }
     } else if (gpm2_input.byte715074 == 3) {
-        gpm2_input_tracef("game_advance_phase3 target=0x40a57a table=0x40a61b controlled=1");
+        if (arg == 0) {
+            gpm2_input.dword715408 = gpm2_boot_game_advance_scan();
+            gpm2_input_tracef("game_advance_counter dword715408=%d", gpm2_input.dword715408);
+        } else {
+            gpm2_input_tracef("game_advance_phase3_mapping arg=%d table=0x40a61b controlled=1", arg);
+        }
     } else {
         gpm2_input_tracef("game_advance_phase_default refresh=1");
         gpm2_boot_game_advance_refresh();
