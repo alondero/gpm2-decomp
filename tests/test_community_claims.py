@@ -13821,6 +13821,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # call 0x411ac0 - direct exit when no career in progress
         self.assert_bytes_at_va(0x00411AA7, bytes.fromhex("e8 14 00 00 00"))
 
+    def test_menustream1_ptrtable_71cc00_oracle_bytes(self):
+        # static .data pointer table for game-menu stream: entries point to each row string
+        self.assert_bytes_at_va(0x0071CC00, bytes.fromhex("c0 cb 71 00 cc cb 71 00 d4 cb 71 00 e0 cb 71 00"))
+
+    def test_menustream2_ptrtable_71cc78_oracle_bytes(self):
+        # static .data pointer table for options-menu stream
+        self.assert_bytes_at_va(0x0071CC78, bytes.fromhex("1c cc 71 00 24 cc 71 00 28 cc 71 00 34 cc 71 00"))
+
+    def test_menustream3_ptrtable_71ccc0_oracle_bytes(self):
+        # static .data pointer table for help-menu stream
+        self.assert_bytes_at_va(0x0071CCC0, bytes.fromhex("9c cc 71 00 a4 cc 71 00 b0 cc 71 00 b8 cc 71 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
