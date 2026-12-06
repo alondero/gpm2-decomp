@@ -13590,6 +13590,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # movsx eax,byte 0x6e8ef0 - transition mode gate read
         self.assert_bytes_at_va(0x00409CF6, bytes.fromhex("0f be 05 f0 8e 6e 00"))
 
+    def test_enginecontract_copy69998_45173d_oracle_bytes(self):
+        # movsx eax,word 0x6dc7e0; mov 0x69c998,eax - team word copy
+        self.assert_bytes_at_va(0x0045173D, bytes.fromhex("0f bf 05 e0 c7 6d 00 a3 98 c9 69"))
+
+    def test_enginecontract_modecmp_45174f_oracle_bytes(self):
+        # cmp eax,0xa after movsx word 0x645d02 - mode-0xa registration gate
+        self.assert_bytes_at_va(0x00451750, bytes.fromhex("83 f8 0a"))
+
+    def test_enginecontract_streamlen_451720_oracle_bytes(self):
+        # push 0x2940 - stream copy length
+        self.assert_bytes_at_va(0x00451720, bytes.fromhex("68 40 29 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

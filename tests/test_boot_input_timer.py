@@ -2317,6 +2317,12 @@ def test_menu10_row0_engine_byte_read(boottrace_process):
             "menu10_dispatch FUN_004ef360 row=0",
             "menu10_entry write6dd4f8=0xb copy69994=",
             "menu10_row0 enginebyte=",
+            "menu10_row0_write copy6dc704=",
+            "menu10_row0_init FUN_0044e0e0 draw=0x452030 action=0x451830 fallback=",
+            "menu10_row0_create key=3 x=500 y=409 image=0x6c",
+            "menu10_row0_create key=5 x=570 y=359 image=0x6f",
+            "menu10_row0_create key=1 x=570 y=409 image=0x400d",
+            "menu10_row0_finalize target=FUN_0044ead0 controlled=1",
         ],
     )
 

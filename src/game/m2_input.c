@@ -6982,7 +6982,28 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
     if (row == 0) {
         uint32_t engine = gpm2_input.team_records[team][5];
         gpm2_input.dword6e8b04 = engine;
-        gpm2_input_tracef("menu10_row0 enginebyte=%u target=FUN_00451710 controlled=1", engine);
+        gpm2_input_tracef("menu10_row0 enginebyte=%u target=FUN_00451710", engine);
+        /* FUN_00451710 engine-contract screen entry: copies dword 0x6e8ed0
+         * into 0x6dc704, copies 0x2940 bytes from dword6e8ed0+0x14a0 into
+         * the 0x717634 stream through FUN_00403340, copies the player-team
+         * word 0x6dc7e0 into dword 0x69c998, registers draw 0x452030
+         * action 0x451830 with fallback 0x407550 in mode 0xa or
+         * FUN_0040bd00 otherwise, creates three keyed image controls -
+         * key 3 image 0x6c at (500,409), key 5 image 0x6f at (570,359),
+         * key 1 image 0x400d at (570,409) - then the FUN_004508b0 variant
+         * outside mode 0xa and the finalize with FUN_004e06a0(0x1e).
+         * Screen depth controlled. */
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input.dword69c998 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("menu10_row0_write copy6dc704=%u dword69c998=%d stream=0x717634 len=0x2940",
+                          gpm2_input.dword6e8ed0, gpm2_input.dword69c998);
+        gpm2_input_tracef("menu10_row0_init FUN_0044e0e0 draw=0x452030 action=0x451830 fallback=%s word645d02=%d",
+                          gpm2_input.word645d02 == 0xa ? "0x407550" : "FUN_0040bd00",
+                          (int32_t)gpm2_input.word645d02);
+        gpm2_input_tracef("menu10_row0_create key=3 x=500 y=409 image=0x6c");
+        gpm2_input_tracef("menu10_row0_create key=5 x=570 y=359 image=0x6f");
+        gpm2_input_tracef("menu10_row0_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu10_row0_finalize target=FUN_0044ead0 controlled=1");
     } else if (row == 1) {
         gpm2_input_tracef("menu10_row1 target=FUN_004eff60 controlled=1");
     } else if (row == 2) {
