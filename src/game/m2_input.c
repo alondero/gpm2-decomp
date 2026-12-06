@@ -8694,8 +8694,9 @@ static void gpm2_boot_race_tick(void) {
     gpm2_input.race_tick_count++;
     gpm2_input.byte718760 = 1;
     if (gpm2_input.race_tick_count == 1) {
-        gpm2_input_tracef("race_tick first=1 result=%d scanned=%d selected_skipped=%d lapclock=%d",
-                          result, out.scanned_slots, out.skipped_cars, out.lap_clock_steps);
+        gpm2_input_tracef("race_tick first=1 result=%d scanned=%d selected_skipped=%d lapclock=%d speedsteps=%d helpercalls=%d",
+                          result, out.scanned_slots, out.skipped_cars, out.lap_clock_steps,
+                          out.driver_speed_steps, out.driver_helper_calls);
     }
     if (result < 0) {
         gpm2_input_tracef("race_tick error result=%d tick=%d", result,
@@ -8709,8 +8710,11 @@ static void gpm2_boot_race_tick(void) {
         {
             int16_t car1pos = (int16_t)(gpm2_input.race_cars[1][4] | (gpm2_input.race_cars[1][5] << 8));
             int16_t car25pos = (int16_t)(gpm2_input.race_cars[25][4] | (gpm2_input.race_cars[25][5] << 8));
-            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d",
-                              gpm2_input.race_minute_word, car0pos, car0state, car1pos, car25pos);
+            int16_t car0speed = (int16_t)(gpm2_input.race_cars[0][0x530] | (gpm2_input.race_cars[0][0x531] << 8));
+            int16_t car25speed = (int16_t)(gpm2_input.race_cars[25][0x530] | (gpm2_input.race_cars[25][0x531] << 8));
+            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d car0speed530=%d car25speed530=%d",
+                              gpm2_input.race_minute_word, car0pos, car0state, car1pos, car25pos,
+                              car0speed, car25speed);
         }
     }
 }
