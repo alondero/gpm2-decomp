@@ -121,6 +121,7 @@ typedef struct {
     uint8_t personnel_records4[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t part_stat_table[15 * 0x60];
+    uint8_t byte6e9328;
     uint8_t driver_stat_table[0x2000];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
@@ -6061,15 +6062,42 @@ static int32_t gpm2_boot_personnel_scan(const uint8_t *table, int32_t stride, in
  * oracle calls FUN_0041e2a0 first, then resolves the personnel index
  * through the mode-specific lookup into dword 0x6e8b04. The screen
  * population tail stays a controlled boundary. */
-/* FUN_0041c8d0 team-menu action dispatch - skeleton boundary until the
- * dispatch decode lands. */
+/* FUN_0041c8d0 team-menu action dispatch. The oracle increments the
+ * active control index and routes through the compressed byte table at
+ * 0x41d4b5 into the jump table at 0x41d491: entry zero (control 0) is
+ * the redraw case, entry one (control 1) delegates to FUN_00409dc0(0)
+ * in modes other than ten, entry two (controls 2-6) and entry three
+ * (controls 7-11) are the staff-value row interactions indexed by
+ * six-minus-control and ten-minus-control respectively, and entry four
+ * (controls 12+) is the per-mode staff negotiation cascade switching on
+ * mode byte 0x6e9328. The row interactions and negotiation cascade are
+ * deep career systems that stay controlled this slice. */
 static void gpm2_boot_team_menu_action(void) {
     int32_t control = gpm2_input.active_control;
-    gpm2_input_tracef("team_menu_action FUN_0041c8d0 active=%d controlled=1", control);
+    gpm2_input_tracef("team_menu_action FUN_0041c8d0 active=%d", control);
+    if (control == 0) {
+        gpm2_input_tracef("team_menu_action_case case=0 target=FUN_0041b640 controlled=1");
+    } else if (control == 1) {
+        if ((int32_t)gpm2_input.word645d02 == 0xa) {
+            gpm2_input_tracef("team_menu_action_case case=1 mode10=1 controlled=1");
+        } else {
+            gpm2_input_tracef("team_menu_action_case case=1 target=FUN_00409dc0 arg=0 controlled=1");
+        }
+    } else if (control >= 2 && control <= 6) {
+        gpm2_input_tracef("team_menu_action_case case=2 row=%d target=staffvalue cascade controlled=1",
+                          6 - control);
+    } else if (control >= 7 && control <= 11) {
+        gpm2_input_tracef("team_menu_action_case case=3 row=%d target=staffstat cascade controlled=1",
+                          10 - control);
+    } else {
+        gpm2_input_tracef("team_menu_action_case case=4 control=%d mode=%d target=negotiation controlled=1",
+                          control, (int32_t)gpm2_input.byte6e9328);
+    }
 }
 
 static void gpm2_boot_team_menu_entry(int32_t mode) {
     int32_t result;
+    gpm2_input.byte6e9328 = (uint8_t)mode;
     gpm2_input_tracef("team_menu_entry FUN_0041b090 mode=%d", mode);
     gpm2_input_tracef("team_menu_entry_init target=FUN_0041e2a0 controlled=1");
     if (mode == 4) {

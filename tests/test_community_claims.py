@@ -365,6 +365,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041B456, bytes.fromhex("68 0e 01 00 00"))
         self.assert_bytes_at_va(0x0041B45B, bytes.fromhex("68 b3 00 00 00"))
 
+        # FUN_0041c8d0 team-menu dispatch: the active index increments,
+        # bounds against 0x13, compresses through the byte table at
+        # 0x41d4b5 and jumps through the entry table at 0x41d491.
+        self.assert_bytes_at_va(0x0041D466, bytes.fromhex("ff 85 08 ff ff ff"))
+        self.assert_bytes_at_va(0x0041D47F, bytes.fromhex("8a 80 b5 d4 41 00"))
+        self.assert_bytes_at_va(0x0041D48A, bytes.fromhex("ff 24 85 91 d4 41 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

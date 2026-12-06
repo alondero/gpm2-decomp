@@ -1704,6 +1704,35 @@ def test_team_menu_row0_dispatch(boottrace_process):
     )
 
 
+def test_team_menu_action_routing(boottrace_process):
+    """FUN_0041c8d0 compressed-table routing. The oracle increments the
+    active control and routes through the byte sub-table: controls 2-6
+    are the staff-value rows indexed six-minus-control, controls 7-11
+    the staff-stat rows indexed ten-minus-control, higher controls the
+    negotiation cascade. Executable-verified clicking the first value
+    row area routing control six to case two row zero."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 230, 101)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 230, 101)
+    post_mouse(hwnd, WM_LBUTTONUP, 230, 101)
+    lines = wait_for_trace(TRACE, "team_menu_action_case case=4", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=13",
+            "team_menu_action_case case=4 control=13 mode=4 target=negotiation controlled=1",
+        ],
+    )
+
+
 def test_team_menu_row0_entry_prelude(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
