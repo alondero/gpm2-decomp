@@ -203,6 +203,7 @@ typedef struct {
     int32_t dword68040c_partdetail;
     uint32_t teamswitch_original68040c;
     uint32_t dword6e8b04;
+    uint8_t byte6dd4f8;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
     int32_t dropdown_flag69c948;
@@ -252,6 +253,9 @@ static void gpm2_team_menu_row4_slot_panel(void);
 static void gpm2_boot_menu2_dispatch(int32_t row);
 static void gpm2_boot_menu7_dispatch(int32_t row);
 static void gpm2_boot_menu3_dispatch(int32_t row);
+static void gpm2_boot_menu4_dispatch(int32_t row);
+static void gpm2_boot_menu9_dispatch(int32_t row);
+static void gpm2_boot_menu10_dispatch(int32_t row);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
 
 static void gpm2_input_tracef(const char *format, ...) {
@@ -6809,6 +6813,77 @@ static void gpm2_boot_menu3_dispatch(int32_t row) {
     }
 }
 
+/* FUN_0047f430 - the menu-four row dispatcher. The prelude invokes
+ * FUN_0047e770; four rows enter FUN_0047e7d0/FUN_0047f7e0/
+ * FUN_004793d0/FUN_0047c680 through the byte-pinned jump table at
+ * 0x47f48a - all controlled screen depth this slice. */
+static void gpm2_boot_menu4_dispatch(int32_t row) {
+    gpm2_input_tracef("menu4_dispatch FUN_0047f430 row=%d", row);
+    gpm2_input_tracef("menu4_prelude target=FUN_0047e770 controlled=1");
+    if (row == 0) {
+        gpm2_input_tracef("menu4_row0 target=FUN_0047e7d0 controlled=1");
+    } else if (row == 1) {
+        gpm2_input_tracef("menu4_row1 target=FUN_0047f7e0 controlled=1");
+    } else if (row == 2) {
+        gpm2_input_tracef("menu4_row2 target=FUN_004793d0 controlled=1");
+    } else if (row == 3) {
+        gpm2_input_tracef("menu4_row3 target=FUN_0047c680 controlled=1");
+    } else {
+        gpm2_input_tracef("menu4_row%d noop=1", row);
+    }
+}
+
+/* FUN_004d71d0 - the menu-nine personnel dispatcher. The prelude copies dword
+ * 0x6e8ed0 to 0x6dc704 and formats three resource strings through FUN_00403340;
+ * four rows enter FUN_004e3460/FUN_004df7b0/FUN_004de950/FUN_004d7290 through
+ * the byte-pinned jump table at 0x4d7276 - all controlled screen depth. */
+static void gpm2_boot_menu9_dispatch(int32_t row) {
+    gpm2_input_tracef("menu9_dispatch FUN_004d71d0 row=%d", row);
+    gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+    gpm2_input_tracef("menu9_prelude copy6e8ed0=%u formats=3 target=FUN_00403340 controlled=1",
+                      gpm2_input.dword6e8ed0);
+    if (row == 0) {
+        gpm2_input_tracef("menu9_row0 target=FUN_004e3460 controlled=1");
+    } else if (row == 1) {
+        gpm2_input_tracef("menu9_row1 target=FUN_004df7b0 controlled=1");
+    } else if (row == 2) {
+        gpm2_input_tracef("menu9_row2 target=FUN_004de950 controlled=1");
+    } else if (row == 3) {
+        gpm2_input_tracef("menu9_row3 target=FUN_004d7290 controlled=1");
+    } else {
+        gpm2_input_tracef("menu9_row%d noop=1", row);
+    }
+}
+
+/* FUN_004ef360 - the menu-ten contracts dispatcher. The entry writes the mode
+ * byte 0x6dd4f8=0xb and copies the team word into dword 0x69c994; five rows
+ * enter FUN_00451710/FUN_004eff60/FUN_004ef440/FUN_004f0f90/FUN_004f2070
+ * through the byte-pinned jump table at 0x4ef41c. Row zero first reads the
+ * team-record byte at +5 (0x69eb35 - another confirmation of the 0x69eb30
+ * record base) into dword 0x6e8b04. Rows remain controlled screen depth. */
+static void gpm2_boot_menu10_dispatch(int32_t row) {
+    int32_t team = (int16_t)gpm2_input.word6dc7e0;
+    gpm2_input_tracef("menu10_dispatch FUN_004ef360 row=%d", row);
+    gpm2_input.byte6dd4f8 = 0xb;
+    gpm2_input.dword69c994 = (uint32_t)team;
+    gpm2_input_tracef("menu10_entry write6dd4f8=0xb copy69994=%d", team);
+    if (row == 0) {
+        uint32_t engine = gpm2_input.team_records[team][5];
+        gpm2_input.dword6e8b04 = engine;
+        gpm2_input_tracef("menu10_row0 enginebyte=%u target=FUN_00451710 controlled=1", engine);
+    } else if (row == 1) {
+        gpm2_input_tracef("menu10_row1 target=FUN_004eff60 controlled=1");
+    } else if (row == 2) {
+        gpm2_input_tracef("menu10_row2 target=FUN_004ef440 controlled=1");
+    } else if (row == 3) {
+        gpm2_input_tracef("menu10_row3 target=FUN_004f0f90 controlled=1");
+    } else if (row == 4) {
+        gpm2_input_tracef("menu10_row4 target=FUN_004f2070 controlled=1");
+    } else {
+        gpm2_input_tracef("menu10_row%d noop=1", row);
+    }
+}
+
 /* FUN_0040b450 menu-selection callback. A row byte of -1 returns immediately.
  * Otherwise the menu byte selects the destination through the byte-pinned jump
  * table at 0x40b55e; destination screens remain controlled boundaries. */
@@ -6841,6 +6916,8 @@ static void gpm2_boot_main_interface_menu_select(int32_t row, int32_t menu) {
         return;
     } else if (menu == 4) {
         target = "FUN_0047f430";
+        gpm2_boot_menu4_dispatch(row);
+        return;
     } else if (menu == 7) {
         gpm2_input.word645d02 = 0;
         target = "FUN_004707e0";
@@ -6849,9 +6926,13 @@ static void gpm2_boot_main_interface_menu_select(int32_t row, int32_t menu) {
     } else if (menu == 9) {
         gpm2_input.word645d02 = 0;
         target = "FUN_004d71d0";
+        gpm2_boot_menu9_dispatch(row);
+        return;
     } else if (menu == 10) {
         gpm2_input.word645d02 = 0;
         target = "FUN_004ef360";
+        gpm2_boot_menu10_dispatch(row);
+        return;
     }
     if (menu == 4) {
         gpm2_input_tracef("main_interface_menu_case case=4 write67dc3c=0 target=%s row=%d controlled=1",

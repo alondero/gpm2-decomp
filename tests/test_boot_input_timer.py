@@ -1894,6 +1894,120 @@ def test_probe_menu2_dropdown(boottrace_process):
     print('DD:', [l[:90] for l in lines if 'dropdown_ready' in l])
 
 
+
+
+def test_menu3_row2_gate_flat_routes_to_screen(boottrace_process):
+    """FUN_00475820 row two: the team-record byte at +0xe0 gates the
+    screen - zero in genuine first-init state, routing to FUN_00476b50
+    instead of the notification dialog."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 170)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 170)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 520, 240)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 520, 240)
+    post_mouse(hwnd, WM_LBUTTONUP, 520, 240)
+    lines = wait_for_trace(TRACE, "menu3_row2", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_menu_select FUN_0040b450 row=2 menu=3",
+            "menu3_dispatch FUN_00475820 row=2",
+            "menu3_row2 gate=0 target=FUN_00476b50 controlled=1",
+        ],
+    )
+
+
+def test_menu4_row0_dispatch(boottrace_process):
+    """FUN_0047f430: the menu-four row dispatcher enters through the
+    prelude and routes row zero toward FUN_0047e7d0 through the
+    byte-pinned compressed jump table at 0x47f48a. Control four sits
+    at x 490-550 y 91-135; the dropdown opens at its bottom edge."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 520, 110)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 520, 110)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=4' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu4_row0", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_menu_select FUN_0040b450 row=0 menu=4",
+            "menu4_dispatch FUN_0047f430 row=0",
+            "menu4_prelude target=FUN_0047e770 controlled=1",
+            "menu4_row0 target=FUN_0047e7d0 controlled=1",
+        ],
+    )
+
+
+def test_menu9_row0_dispatch(boottrace_process):
+    """FUN_004d71d0: the personnel dispatcher copies dword 0x6e8ed0 and
+    routes row zero toward FUN_004e3460 through the byte-pinned jump
+    table at 0x4d7276. Control nine sits at x 565-625 y 396-440."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 415)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 415)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=9' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu9_row0", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_menu_select FUN_0040b450 row=0 menu=9",
+            "menu9_dispatch FUN_004d71d0 row=0",
+            "menu9_row0 target=FUN_004e3460 controlled=1",
+        ],
+    )
+
+
+def test_menu10_row0_engine_byte_read(boottrace_process):
+    """FUN_004ef360: the contracts dispatcher writes the mode byte and
+    team dword, then row zero genuinely reads the team-record engine
+    byte at +5 (oracle absolute 0x69eb35 under the 0x69eb30 record
+    base) before routing toward FUN_00451710. Control ten sits at
+    x 490-550 y 396-440."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 520, 415)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 520, 415)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=10' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu10_row0", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_menu_select FUN_0040b450 row=0 menu=10",
+            "menu10_dispatch FUN_004ef360 row=0",
+            "menu10_entry write6dd4f8=0xb copy69994=",
+            "menu10_row0 enginebyte=",
+        ],
+    )
+
+
 def test_menu7_row1_screen_skeleton(boottrace_process):
     """FUN_004707e0 row one: the small screen population - dword 0x69c994
     set, the registration and the enter/escape keyed controls."""

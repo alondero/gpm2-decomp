@@ -95,6 +95,26 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # scan base 0x6adb21/0x6adb22 - driver record bytes +1/+2, the team
         # index and seat slot pair - returning index plus one on match.
         self.assert_bytes_at_va(0x00441804, bytes.fromhex("8a 80 21 db 6a 00"))
+
+        # Menu-two dispatcher FUN_004e8470: the career-init season-year
+        # write 1996, the row-three year compare, the row-count bound
+        # and the jump-table dispatch.
+        self.assert_bytes_at_va(0x0042D8A2, bytes.fromhex("66 c7 05 20 61 71 00"))
+        self.assert_bytes_at_va(0x004E84D7, bytes.fromhex("3d cc 07 00 00"))
+        self.assert_bytes_at_va(0x004E856F, bytes.fromhex("83 7d f4 05"))
+        self.assert_bytes_at_va(0x004E857C, bytes.fromhex("ff 24 85 83 85 4e 00"))
+
+        # Menu-seven dispatcher FUN_004707e0: the row-one compare, the
+        # mode-word clear and the enter-key control push.
+        self.assert_bytes_at_va(0x00470834, bytes.fromhex("83 7d fc 01"))
+        self.assert_bytes_at_va(0x004707FE, bytes.fromhex("66 c7 05 02 5d 64 00"))
+        self.assert_bytes_at_va(0x004708AF, bytes.fromhex("68 0d 40 00 00"))
+
+        # Menu-three dispatcher FUN_00475820: the mode-byte write, the
+        # team-record gate byte read and the row-two compare.
+        self.assert_bytes_at_va(0x00475829, bytes.fromhex("c6 05 f8 d4 6d 00 0b"))
+        self.assert_bytes_at_va(0x0047586B, bytes.fromhex("8a 04 85 10 ec 69 00"))
+        self.assert_bytes_at_va(0x00475903, bytes.fromhex("83 7d f4 02"))
         self.assert_bytes_at_va(0x0044182A, bytes.fromhex("8a 80 22 db 6a 00"))
         self.assert_bytes_at_va(0x004417E8, bytes.fromhex("83 7d fc 4e"))
 
@@ -473,6 +493,16 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041E6A4, bytes.fromhex("83 6d d4 04"))
         self.assert_bytes_at_va(0x0041E6B5, bytes.fromhex("ff 24 85 bc e6 41 00"))
         self.assert_bytes_at_va(0x0041E71F, bytes.fromhex("89 04 8d 30 74 6b 00"))
+
+        # Row-four candidate panel FUN_00414a10: the height initializer,
+        # slot-two compare and extension, the resource base, the
+        # FUN_0042ae40 gate byte read and the FUN_004417d0 scan read.
+        self.assert_bytes_at_va(0x00414A35, bytes.fromhex("c7 45 f4 dc 00 00 00"))
+        self.assert_bytes_at_va(0x00414A3C, bytes.fromhex("83 3d 98 c9 69 00 02"))
+        self.assert_bytes_at_va(0x00414A49, bytes.fromhex("83 45 f4 20"))
+        self.assert_bytes_at_va(0x00414A27, bytes.fromhex("c7 45 fc d7 1f 00 00"))
+        self.assert_bytes_at_va(0x0042AE6A, bytes.fromhex("8a 84 81 14 ef 69 00"))
+        self.assert_bytes_at_va(0x00441804, bytes.fromhex("8a 80 21 db 6a 00"))
 
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
@@ -13287,6 +13317,58 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
 
     def test_part_detail_entry_45a3c0_oracle_bytes(self):
         self.assert_bytes_at_va(0x0045A3C0, bytes.fromhex("55 8b ec 83 ec 14 53 56 57 c7 45 fc 00 00 00 00 68 50 ad 45 00 68 80 a6 45 00 6a 00 68 80 01 00 00 68 40 01 00 00 a1 9c c9 69 00 8b 04 85 30 d3 71 00 50 e8 38 b7 fa ff 83 c4 18 83 2d 44 e7 6b 00 08 68 ff 00 00 00 68 e0 ac 6d 00 68 f0 12 00 00 a1 48 73 6f 00 50 ff 15 a0 08 72 00 c7 45 f4 e0 ac 6d 00 68 00 01 00 00 6a 00 6a 01 6a 6f 6a 02 68 56 01 00 00 6a 00 8b 45 f4 50 6a 00 e8 bd ba fa ff 83 c4 24 68 ff 00 00 00 68 e0 ac 6d 00 68 f1 12 00 00 a1 48 73 6f 00 50 ff 15 a0 08 72 00 c7 45 f0 e0 ac 6d 00 68 00 10 00 00 6a 00 6a 01 6a 63 6a 02 68 56 01 00 00 6a 00 8b 45 f0 50 6a 00 e8 79 ba fa ff 83 c4 24 68 ff 00 00 00 68 e0 ac 6d 00 68 f3 1e 00 00 a1 48 73 6f 00 50 ff 15 a0 08 72 00 c7 45 ec e0 ac 6d 00 68 00 20 00 00 6a 00 6a 01 6a 6c 6a 02 68 56 01 00 00 6a 00 8b 45 ec 50 6a 00 e8 35 ba fa ff 83 c4 24 6a 02 6a 00 a1 9c c9 69 00 50 a1 98 c9 69 00 50 a1 94 c9 69 00 50 e8 d7 c8 ff ff 83 c4 14 a3 e0 09 69 00 c7 45 f8 00 00 00 00 e9 03 00 00 00 ff 45 f8 83 7d f8 10 0f 8d 46 00 00 00 a1 94 c9 69 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 c1 e0 02 03 45 f8 8b 0d 9c c9 69 00 c1 e1 04 8a 84 08 6c f1 69 00 25 ff 00 00 00 3b 05 e0 09 69 00 0f 85 05 00 00 00 e9 05 00 00 00 e9 ad ff ff ff 8b 45 f8 a3 e0 09 69 00 e9 03 00 00 00 ff 45 fc 83 7d fc 10 0f 8d d8 00 00 00 a1 9c c9 69 00 c1 e0 04 03 45 fc 8d 04 40 83 3c 45 50 22 6b 00 00 0f 8c b7 00 00 00 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 c1 e0 02 03 45 fc 8b 0d 9c c9 69 00 c1 e1 04 8a 84 08 6c f1 69 00 25 ff 00 00 00 83 f8 10 0f 84 7c 00 00 00 6a 44 6a 42 8b 45 fc 83 e0 fc c1 f8 00 8b c8 03 c0 2b c1 8b 80 c8 76 71 00 2b 05 44 e7 6b 00 50 8b 45 fc 83 e0 03 8b c8 c1 e0 04 03 c1 8d 04 81 05 b6 00 00 00 2b 05 ec 8e 6e 00 50 0f bf 05 e0 c7 6d 00 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 c1 e0 02 03 45 fc 8b 0d 9c c9 69 00 c1 e1 04 8a 84 08 6c f1 69 00 25 ff 00 00 00 50 e8 eb cd fa ff 83 c4 14 e9 00 00 00 00 e9 1b ff ff ff 6a 02 6a 00 a1 9c c9 69 00 50 a1 98 c9 69 00 50 a1 94 c9 69 00 50 e8 63 c7 ff ff 83 c4 14 a3 0c 04 68 00 6a 00 e8 04 c1 fa ff 83 c4 04 5f 5e 5b c9 c3"))
+
+    def test_menu2_year_write_42d8a2_oracle_bytes(self):
+        # mov word ptr ds:0x716120,0x7cc - the year-1996 write gating menu-two row three
+        self.assert_bytes_at_va(0x0042D8A2, bytes.fromhex("66 c7 05 20 61 71 00 cc 07 c7"))
+
+    def test_menu3_modebyte_write_475829_oracle_bytes(self):
+        # mov byte ptr ds:0x6dd4f8,0xb - menu-three entry mode byte
+        self.assert_bytes_at_va(0x00475829, bytes.fromhex("c6 05 f8 d4 6d 00 0b"))
+
+    def test_menu3_teamrec_read_47586b_oracle_bytes(self):
+        # mov al,[eax*4+0x69ec10] - record base 0x69eb30 plus 0xe0 row-two gate byte
+        self.assert_bytes_at_va(0x0047586B, bytes.fromhex("8a 04 85 10 ec 69 00"))
+
+    def test_menu3_row_cmp_475903_oracle_bytes(self):
+        # cmp dword ptr [ebp-0xc],2 - the row-two compare
+        self.assert_bytes_at_va(0x00475903, bytes.fromhex("83 7d f4 02 0f"))
+
+    def test_menu4_row_cmp_47f476_oracle_bytes(self):
+        # cmp dword ptr [ebp-4],3 - menu-four four-row bound
+        self.assert_bytes_at_va(0x0047F476, bytes.fromhex("83 7d fc 03 0f"))
+
+    def test_menu4_jmptab_47f483_oracle_bytes(self):
+        # jmp dword ptr [eax*4+0x47f48a] - menu-four compressed jump table
+        self.assert_bytes_at_va(0x0047F483, bytes.fromhex("ff 24 85 8a f4 47 00"))
+
+    def test_menu7_row1_wordwrite_4707fe_oracle_bytes(self):
+        # mov word ptr ds:0x645d02,0 - menu-seven row-one write
+        self.assert_bytes_at_va(0x004707FE, bytes.fromhex("66 c7 05 02 5d 64 00 00 00"))
+
+    def test_menu7_row_cmp_470834_oracle_bytes(self):
+        # cmp dword ptr [ebp-4],1 - menu-seven compare chain
+        self.assert_bytes_at_va(0x00470834, bytes.fromhex("83 7d fc 01 0f"))
+
+    def test_menu9_row_cmp_4d7262_oracle_bytes(self):
+        # cmp dword ptr [ebp-4],3 - menu-nine four-row bound
+        self.assert_bytes_at_va(0x004D7262, bytes.fromhex("83 7d fc 03 0f"))
+
+    def test_menu9_jmptab_4d726f_oracle_bytes(self):
+        # jmp dword ptr [eax*4+0x4d7276] - menu-nine compressed jump table
+        self.assert_bytes_at_va(0x004D726F, bytes.fromhex("ff 24 85 76 72 4d 00"))
+
+    def test_menu10_modebyte_4ef373_oracle_bytes(self):
+        # mov byte ptr ds:0x6dd4f8,0xb - menu-ten entry mode byte
+        self.assert_bytes_at_va(0x004EF373, bytes.fromhex("c6 05 f8 d4 6d 00 0b"))
+
+    def test_menu10_enginebyte_read_4ef3c0_oracle_bytes(self):
+        # mov al,[eax*4+0x69eb35] - team-record engine byte at base+5
+        self.assert_bytes_at_va(0x004EF3C0, bytes.fromhex("8a 04 85 35 eb 69 00"))
+
+    def test_menu10_jmptab_4ef415_oracle_bytes(self):
+        # jmp dword ptr [eax*4+0x4ef41c] - menu-ten compressed jump table
+        self.assert_bytes_at_va(0x004EF415, bytes.fromhex("ff 24 85 1c f4 4e 00"))
 
 
 if __name__ == "__main__":
