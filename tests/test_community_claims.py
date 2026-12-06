@@ -14209,6 +14209,30 @@ class PerformanceInitEvidenceTests(unittest.TestCase):
         # session-select draw loop iterates seven rows, not five.
         self.assert_bytes_at_va(0x4a5b89, bytes.fromhex('837d9c07'))
 
+    def test_session_type_inc_post_session(self):
+        # inc byte ptr [0x66dc37] at 0x4aa06d - the post-session
+        # processing increments the session type: the weekend
+        # progression is an increment chain, not an assignment.
+        self.assert_bytes_at_va(0x4aa06d, bytes.fromhex('fe0537dc6600'))
+
+    def test_session_type_inc_session_body(self):
+        # inc byte ptr [0x66dc37] at 0x50bec6 - a session-body
+        # completion path increments the type as well.
+        self.assert_bytes_at_va(0x50bec6, bytes.fromhex('fe0537dc6600'))
+
+    def test_session_type_weekend_init(self):
+        # mov byte ptr [0x66dc37], 1 at 0x480291 - the race-weekend
+        # entry FUN_00480000 initialises the weekend at session type
+        # one (free practice).
+        self.assert_bytes_at_va(0x480291, bytes.fromhex('c60537dc660001'))
+
+    def test_weekend_entry_continuation_branch(self):
+        # cmp dword ptr [ebp - 4], 8 ; jne at 0x480287 - arguments four
+        # AND eight fall through to the session-type reset while
+        # argument two (the weekend continuation re-entry) skips it, so
+        # the increment chain survives across sessions.
+        self.assert_bytes_at_va(0x480287, bytes.fromhex('837dfc08'))
+
     def test_perfinit_launch_gear_start_write(self):
         # mov dword ptr [eax + ecx + 0x53c], 0 at 0x523910 - pair zero start
         self.assert_bytes_at_va(0x523910, bytes.fromhex('c784083c05000000000000'))
