@@ -138,6 +138,7 @@ typedef struct {
     int32_t career_init_genuine;
     uint16_t table5c80e0[14];
     uint32_t dword6e8ed0;
+    uint16_t word716120;
     uint32_t dword6be73c;
     uint32_t dword6dc704;
     uint8_t cheat_index6ba6e3;
@@ -193,7 +194,6 @@ typedef struct {
     int32_t dropdown_control697444;
     uint32_t dword69c994;
     uint32_t dword69c998;
-    uint8_t row5_scan_records[78 * 174];
     uint8_t row4_slottype_records[14 * 3704];
     uint32_t row5_scan_matches[24];
     int32_t dword69c99c;
@@ -248,6 +248,10 @@ static void gpm2_boot_team_menu_dispatch(int32_t row);
 static void gpm2_boot_team_menu_entry(int32_t mode);
 static void gpm2_boot_team_menu_action(void);
 static void gpm2_boot_team_menu_row4_action(void);
+static void gpm2_team_menu_row4_slot_panel(void);
+static void gpm2_boot_menu2_dispatch(int32_t row);
+static void gpm2_boot_menu7_dispatch(int32_t row);
+static void gpm2_boot_menu3_dispatch(int32_t row);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
 
 static void gpm2_input_tracef(const char *format, ...) {
@@ -6235,30 +6239,30 @@ static void gpm2_boot_team_menu_action(void) {
                  * the career-initializer slice. */
                 int32_t costbase = (row + 1) * 20;
                 int32_t teamidx = (int32_t)gpm2_input.word6dc7e0;
-                int32_t pcword = (int16_t)(gpm2_input.team_records[teamidx][0x379] |
-                                           (gpm2_input.team_records[teamidx][0x37a] << 8));
+                int32_t pcword = (int16_t)(gpm2_input.team_records[teamidx][0x384] |
+                                           (gpm2_input.team_records[teamidx][0x385] << 8));
                 int32_t cost1 = pcword * costbase / 100;
                 int32_t cost2 = (100 - pcword) * costbase / 100;
-                int32_t money1 = (int32_t)((uint32_t)gpm2_input.team_records[teamidx][0x60f] |
-                                           ((uint32_t)gpm2_input.team_records[teamidx][0x610] << 8) |
-                                           ((uint32_t)gpm2_input.team_records[teamidx][0x611] << 16) |
-                                           ((uint32_t)gpm2_input.team_records[teamidx][0x612] << 24));
-                int32_t money2 = (int32_t)((uint32_t)gpm2_input.team_records[teamidx][0x613] |
-                                           ((uint32_t)gpm2_input.team_records[teamidx][0x614] << 8) |
-                                           ((uint32_t)gpm2_input.team_records[teamidx][0x615] << 16) |
-                                           ((uint32_t)gpm2_input.team_records[teamidx][0x616] << 24));
+                int32_t money1 = (int32_t)((uint32_t)gpm2_input.team_records[teamidx][0x61a] |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x61b] << 8) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x61c] << 16) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x61d] << 24));
+                int32_t money2 = (int32_t)((uint32_t)gpm2_input.team_records[teamidx][0x61e] |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x61f] << 8) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x620] << 16) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x621] << 24));
                 money1 -= cost1;
                 money2 -= cost2;
                 if (money1 < 0) money1 = 0;
                 if (money2 < 0) money2 = 0;
-                gpm2_input.team_records[teamidx][0x60f] = (uint8_t)(money1 & 0xff);
-                gpm2_input.team_records[teamidx][0x610] = (uint8_t)((money1 >> 8) & 0xff);
-                gpm2_input.team_records[teamidx][0x611] = (uint8_t)((money1 >> 16) & 0xff);
-                gpm2_input.team_records[teamidx][0x612] = (uint8_t)((money1 >> 24) & 0xff);
-                gpm2_input.team_records[teamidx][0x613] = (uint8_t)(money2 & 0xff);
-                gpm2_input.team_records[teamidx][0x614] = (uint8_t)((money2 >> 8) & 0xff);
-                gpm2_input.team_records[teamidx][0x615] = (uint8_t)((money2 >> 16) & 0xff);
-                gpm2_input.team_records[teamidx][0x616] = (uint8_t)((money2 >> 24) & 0xff);
+                gpm2_input.team_records[teamidx][0x61a] = (uint8_t)(money1 & 0xff);
+                gpm2_input.team_records[teamidx][0x61b] = (uint8_t)((money1 >> 8) & 0xff);
+                gpm2_input.team_records[teamidx][0x61c] = (uint8_t)((money1 >> 16) & 0xff);
+                gpm2_input.team_records[teamidx][0x61d] = (uint8_t)((money1 >> 24) & 0xff);
+                gpm2_input.team_records[teamidx][0x61e] = (uint8_t)(money2 & 0xff);
+                gpm2_input.team_records[teamidx][0x61f] = (uint8_t)((money2 >> 8) & 0xff);
+                gpm2_input.team_records[teamidx][0x620] = (uint8_t)((money2 >> 16) & 0xff);
+                gpm2_input.team_records[teamidx][0x621] = (uint8_t)((money2 >> 24) & 0xff);
                 gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d total=%d target=FUN_004c1b80 costbase=%d cost1=%d cost2=%d money=%d/%d",
                                   row, word, total, costbase, cost1, cost2, money1, money2);
                 word--;
@@ -6307,7 +6311,7 @@ static void gpm2_boot_team_menu_action(void) {
          * dialog; any other value builds the LoadString pair 0x2008 /
          * 0x2201 and shows it through FUN_0044d760, which in flat state
          * is the non-blocking FUN_00505030 notification returning one. */
-        int32_t slot_off = 0x30 + 52 * ((int32_t)gpm2_input.byte6e9328 - 4);
+        int32_t slot_off = 0x3b4 + 52 * ((int32_t)gpm2_input.byte6e9328 - 4);
         uint8_t slot = gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][slot_off];
         if (slot == 0x21) {
             gpm2_input_tracef("team_menu_action_case case=7 slot=0x21 suppressed=1");
@@ -6547,14 +6551,66 @@ static void gpm2_boot_team_menu_row4_action(void) {
     } else if (control >= 4 && control <= 6) {
         /* Oracle cases four through six at 0x41499a: the digit slots
          * share one handler storing control minus four into dword
-         * 0x69c998 - the selected slot index - before the FUN_00414a10
-         * refresh. */
+         * 0x69c998 - the selected slot index - then open the candidate
+         * action panel FUN_00414a10. */
         gpm2_input.dword69c998 = (uint32_t)(control - 4);
-        gpm2_input_tracef("team_menu_row4_case case=slot control=%d write69c998=%d target=FUN_00414a10 controlled=1",
+        gpm2_input_tracef("team_menu_row4_case case=slot control=%d write69c998=%d",
                           control, control - 4);
+        gpm2_team_menu_row4_slot_panel();
     } else {
         gpm2_input_tracef("team_menu_row4_case case=unknown control=%d controlled=1", control);
     }
+}
+
+/* FUN_00414a10 - the row-four candidate action panel. The panel height
+ * starts at 0xdc and extends by 0x20 when the selected slot is two and
+ * again when the team-record personnel byte at 0x60 + (slot+4)*52 (the
+ * FUN_0042ae40 lookup, personnel slots striding 52 inside the 3704-byte
+ * team record) is nonzero. The FUN_004417d0 driver scan gates a further
+ * button for slot two: seventy-eight records stride 174 looking for
+ * byte zero equal to the navigation index and byte one equal to the
+ * slot, returning index plus one. Buttons: resource 0x12f0 key 'o',
+ * then resources 0x1fd7/0x1fd8/0x1fd9 keys 'e'/'n'/'s' stepping y by
+ * 0x22, plus the conditional 0x1fdc key 'n' and 0x1fdd key 's'
+ * variants. Creation details stay at the trace seam. */
+static void gpm2_team_menu_row4_slot_panel(void) {
+    int32_t slot = (int32_t)gpm2_input.dword69c998;
+    int32_t idx = (int32_t)gpm2_input.dword6e8b04;
+    int32_t height = 0xdc;
+    int32_t y = 0x25;
+    uint8_t slotbyte = gpm2_input.team_records[idx % GPM2_TEAM_RECORD_SLOTS][0x3e4 + (slot + 4) * 52];
+    int32_t scan;
+    int32_t scanhit = 0;
+    if (slot == 2) {
+        height += 0x20;
+    }
+    if (slotbyte != 0) {
+        height += 0x20;
+    }
+    for (scan = 0; scan < 78; scan++) {
+        if (gpm2_input.driver_records[scan][0] == (uint8_t)idx &&
+            gpm2_input.driver_records[scan][1] == (uint8_t)slot) {
+            scanhit = scan + 1;
+            break;
+        }
+    }
+    gpm2_input_tracef("team_menu_row4_panel FUN_00414a10 slot=%d height=0x%x slotbyte=%d scanhit=%d res=0x79 draw=0x414cd0",
+                      slot, height, slotbyte, scanhit);
+    gpm2_input_tracef("team_menu_row4_panel_button res=0x12f0 key=0x6f x=2 y=0");
+    gpm2_input_tracef("team_menu_row4_panel_button res=0x1fd7 key=0x65 x=5 y=%d", y);
+    y += 0x22;
+    gpm2_input_tracef("team_menu_row4_panel_button res=0x1fd8 key=0x6e x=5 y=%d", y);
+    y += 0x22;
+    gpm2_input_tracef("team_menu_row4_panel_button res=0x1fd9 key=0x73 x=5 y=%d", y);
+    if (slotbyte != 0) {
+        y += 0x22;
+        gpm2_input_tracef("team_menu_row4_panel_button res=0x1fdc key=0x6e x=5 y=%d", y);
+    }
+    if (slot == 2 && scanhit > 0) {
+        y += 0x22;
+        gpm2_input_tracef("team_menu_row4_panel_button res=0x1fdd key=0x73 x=5 y=%d", y);
+    }
+    gpm2_input_tracef("team_menu_row4_panel_finalize target=FUN_00406770 arg=0 controlled=1");
 }
 
 static void gpm2_boot_team_menu_dispatch(int32_t row) {
@@ -6640,8 +6696,8 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
             int32_t scanindex;
             int32_t scanmatch = 0;
             for (scanindex = 0; scanindex < 78; scanindex++) {
-                if (gpm2_input.row5_scan_records[scanindex * 174 + 0x6a] != 0 &&
-                    gpm2_input.row5_scan_records[scanindex * 174] < 0xd) {
+                if (gpm2_input.driver_records[scanindex][0x6a] != 0 &&
+                    gpm2_input.driver_records[scanindex][0] < 0xd) {
                     gpm2_input.row5_scan_matches[scanmatch] = (uint32_t)scanindex;
                     scanmatch++;
                 }
@@ -6656,6 +6712,100 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
         }
     } else {
         gpm2_input_tracef("team_menu_entry_row%d noop=1", row);
+    }
+}
+
+/* FUN_004e8470 - the menu-two row dispatcher. The prelude copies the
+ * career pointer into dword 0x6dc704 and runs the 0x7bc0-byte copy to
+ * 0x71aff8, then sources the team index into dword 0x69c994 exactly as
+ * the team menu does. Rows zero/one/two/four/five enter their
+ * sub-screens FUN_004e9040/FUN_004e9750/FUN_004e9f30/FUN_004e85a0/
+ * FUN_004ea7b0 (controlled screen depth); row three is gated on the
+ * season-year word: year 1996 shows the LoadString pair 0x9c5/0x1b92
+ * through FUN_0044d760 with flags 0x30 - the non-blocking notification
+ * in flat state - while any other year writes word 0x645d02 to -1 and
+ * enters FUN_004dee50. */
+static void gpm2_boot_menu2_dispatch(int32_t row) {
+    gpm2_input_tracef("menu2_dispatch FUN_004e8470 row=%d", row);
+    gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+    gpm2_input_tracef("menu2_prelude copy6dc704=%u copy71aff8 size=0x7bc0 controlled=1", gpm2_input.dword6dc704);
+    gpm2_input.dword69c994 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
+    if (row == 0) {
+        gpm2_input_tracef("menu2_row0 target=FUN_004e9040 controlled=1");
+    } else if (row == 1) {
+        gpm2_input_tracef("menu2_row1 target=FUN_004e9750 controlled=1");
+    } else if (row == 2) {
+        gpm2_input_tracef("menu2_row2 target=FUN_004e9f30 controlled=1");
+    } else if (row == 3) {
+        if ((int32_t)gpm2_input.word716120 == 0x7cc) {
+            gpm2_input_tracef("menu2_row3 year=1996 dialog=0x9c5/0x1b92 flags=0x30 notify=FUN_00505030 result=1");
+        } else {
+            gpm2_input_tracef("menu2_row3 year=%d write645d02=-1 target=FUN_004dee50 controlled=1",
+                              (int32_t)gpm2_input.word716120);
+        }
+    } else if (row == 4) {
+        gpm2_input_tracef("menu2_row4 target=FUN_004e85a0 controlled=1");
+    } else if (row == 5) {
+        gpm2_input_tracef("menu2_row5 target=FUN_004ea7b0 controlled=1");
+    } else {
+        gpm2_input_tracef("menu2_row%d noop=1", row);
+    }
+}
+
+/* FUN_004707e0 - the menu-seven row dispatcher. Row zero enters
+ * FUN_00473290, row two writes dword 0x69c998 and enters FUN_00472180
+ * (both controlled screen depth). Row one clears the mode word and
+ * enters FUN_00470860: dword 0x69c994 set to one, the career-pointer
+ * copy, the 0x3de0-byte copy to 0x717cd4, registration draw 0x470920
+ * action 0x472080 fallback FUN_0040bd00, the enter key-0x400d control
+ * at (570,409) and the escape key-0x401b control at (500,409), the
+ * mode-ten FUN_004508b0 variant and the finalize. */
+static void gpm2_boot_menu7_dispatch(int32_t row) {
+    gpm2_input_tracef("menu7_dispatch FUN_004707e0 row=%d", row);
+    if (row == 0) {
+        gpm2_input_tracef("menu7_row0 target=FUN_00473290 controlled=1");
+    } else if (row == 1) {
+        gpm2_input.word645d02 = 0;
+        gpm2_input_tracef("menu7_row1 write645d02=0 target=FUN_00470860");
+        gpm2_input.dword69c994 = 1;
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input_tracef("menu7_row1_prelude write69c994=1 copy6dc704=%u copy717cd4 size=0x3de0 controlled=1",
+                          gpm2_input.dword6dc704);
+        gpm2_input_tracef("menu7_row1_init FUN_0044e0e0 draw=0x470920 action=0x472080 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu7_row1_create key=0x400d x=570 y=409");
+        gpm2_input_tracef("menu7_row1_create key=0x401b x=500 y=409");
+        gpm2_input_tracef("menu7_row1_finalize target=FUN_0044ead0 controlled=1");
+    } else if (row == 2) {
+        gpm2_input.dword69c998 = 1;
+        gpm2_input_tracef("menu7_row2 write69c998=1 target=FUN_00472180 controlled=1");
+    } else {
+        gpm2_input_tracef("menu7_row%d noop=1", row);
+    }
+}
+
+/* FUN_00475820 - the menu-three row dispatcher. The prelude writes
+ * mode byte 0x6dd4f8 to eleven and invokes the FUN_00475730 resetter.
+ * Row zero enters FUN_00477e70, row one FUN_00462980, and row two
+ * tests the team-record byte at +0xe0 (oracle absolute 0x69ec10 under
+ * the 0x69eb30 record base) for the player team: positive shows the
+ * LoadString pair 0x1ede/0x1edd through the notification, otherwise
+ * the FUN_00476b50 screen enters. */
+static void gpm2_boot_menu3_dispatch(int32_t row) {
+    gpm2_input_tracef("menu3_dispatch FUN_00475820 row=%d", row);
+    gpm2_input_tracef("menu3_prelude write6dd4f8=11 target=FUN_00475730 controlled=1");
+    if (row == 0) {
+        gpm2_input_tracef("menu3_row0 target=FUN_00477e70 controlled=1");
+    } else if (row == 1) {
+        gpm2_input_tracef("menu3_row1 target=FUN_00462980 controlled=1");
+    } else if (row == 2) {
+        uint8_t gate = gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0xe0];
+        if ((int8_t)gate > 0) {
+            gpm2_input_tracef("menu3_row2 gate=%d dialog=0x1ede/0x1edd notify=FUN_00505030 result=1", gate);
+        } else {
+            gpm2_input_tracef("menu3_row2 gate=%d target=FUN_00476b50 controlled=1", gate);
+        }
+    } else {
+        gpm2_input_tracef("menu3_row%d noop=1", row);
     }
 }
 
@@ -6683,13 +6833,19 @@ static void gpm2_boot_main_interface_menu_select(int32_t row, int32_t menu) {
     } else if (menu == 2) {
         gpm2_input.word645d02 = 0;
         target = "FUN_004e8470";
+        gpm2_boot_menu2_dispatch(row);
+        return;
     } else if (menu == 3) {
         target = "FUN_00475820";
+        gpm2_boot_menu3_dispatch(row);
+        return;
     } else if (menu == 4) {
         target = "FUN_0047f430";
     } else if (menu == 7) {
         gpm2_input.word645d02 = 0;
         target = "FUN_004707e0";
+        gpm2_boot_menu7_dispatch(row);
+        return;
     } else if (menu == 9) {
         gpm2_input.word645d02 = 0;
         target = "FUN_004d71d0";
@@ -7361,6 +7517,9 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_personnel_class4(&gpm2_input.personnel_records4[0][0],
                                    &gpm2_input.personnel_records1[0][0],
                                    &gpm2_input.team_records[0][0], &rng);
+        /* Oracle write at 0x42d8a2: the season-year word becomes 1996
+         * in the pre-personnel initialization region. */
+        gpm2_input.word716120 = 0x7cc;
         gpm2_init_team_baseline(&gpm2_input.team_records[0][0],
                                 (char *)gpm2_input.career_names.team_names, &rng);
         gpm2_init_component_baseline(&gpm2_input.component_table[0][0],

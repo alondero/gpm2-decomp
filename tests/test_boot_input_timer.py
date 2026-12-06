@@ -1811,7 +1811,7 @@ def test_team_menu_negotiation_decrements_stat(boottrace_process):
         lines,
         [
             "team_menu_action FUN_0041c8d0 active=11",
-            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 costbase=100 cost1=0 cost2=100 money=1979711488/1979711388",
+            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 costbase=100 cost1=20 cost2=80 money=9/36",
             "team_menu_negotiate row=4 write6b3d28=1 word=0 refresh=chain controlled=1",
         ],
     )
@@ -1885,10 +1885,69 @@ def test_team_menu_aggregate_tracks_incremented_stat(boottrace_process):
     )
 
 
+def test_probe_menu2_dropdown(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    print('DD:', [l[:90] for l in lines if 'dropdown_ready' in l])
+
+
+def test_menu7_row1_screen_skeleton(boottrace_process):
+    """FUN_004707e0 row one: the small screen population - dword 0x69c994
+    set, the registration and the enter/escape keyed controls."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 115)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 115)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    print('DD7:', dd[-1][:90] if dd else 'none')
+    post_mouse(hwnd, WM_MOUSEMOVE, 560, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 560, 160)
+    post_mouse(hwnd, WM_LBUTTONUP, 560, 160)
+    lines = wait_for_trace(TRACE, "menu7_row1_create key=0x401b", process, timeout=2.0)
+    assert_ordered(
+        lines,
+        [
+            "menu7_dispatch FUN_004707e0 row=1",
+            "menu7_row1 write645d02=0 target=FUN_00470860",
+            "menu7_row1_create key=0x400d x=570 y=409",
+            "menu7_row1_create key=0x401b x=500 y=409",
+        ],
+    )
+
+
+def test_menu2_row3_year_gate_notification(boottrace_process):
+    """FUN_004e8470 row three: the season-year word gates the screen -
+    genuine first-init year 1996 routes to the LoadString pair through
+    the non-blocking notification instead of the FUN_004dee50 screen."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 303)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 303)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 303)
+    lines = wait_for_trace(TRACE, "menu2_row3", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_menu_select FUN_0040b450 row=3 menu=2",
+            "menu2_dispatch FUN_004e8470 row=3",
+            "menu2_row3 year=1996 dialog=0x9c5/0x1b92 flags=0x30 notify=FUN_00505030 result=1",
+        ],
+    )
+
+
 def test_team_menu_keyindex_dialog_gate(boottrace_process):
     """FUN_0041c8d0 entry eight: the keyindex control reads the team
-    record personnel-slot byte at 0x30 + 52 * (mode - 4) - byte 0x21
-    suppresses the notification dialog, anything else shows it."""
+    record personnel-slot byte at 0x3b4 + 52 * (mode - 4) - byte 0x21
+    suppresses the notification dialog, anything else shows it. The
+    genuine first-init byte is 0x21, so the dialog is genuinely
+    suppressed."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
@@ -1906,7 +1965,7 @@ def test_team_menu_keyindex_dialog_gate(boottrace_process):
         lines,
         [
             "team_menu_action FUN_0041c8d0 active=18",
-            "team_menu_action_case case=7 slot=0 dialog=0x2008/0x2201 notify=FUN_00505030 result=1",
+            "team_menu_action_case case=7 slot=0x21 suppressed=1",
         ],
     )
 
@@ -2129,7 +2188,9 @@ def test_team_menu_row4_slot_select(boottrace_process):
         lines,
         [
             "team_menu_row4_action FUN_004148c0 active=5",
-            "team_menu_row4_case case=slot control=5 write69c998=1 target=FUN_00414a10 controlled=1",
+            "team_menu_row4_case case=slot control=5 write69c998=1",
+            "team_menu_row4_panel FUN_00414a10 slot=1 height=0xdc slotbyte=0 scanhit=0 res=0x79 draw=0x414cd0",
+            "team_menu_row4_panel_button res=0x1fd9 key=0x73 x=5 y=105",
         ],
     )
 
