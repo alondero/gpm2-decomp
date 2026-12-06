@@ -13462,6 +13462,38 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # cmp eax,0x20 - the key-0x20 refresh gate
         self.assert_bytes_at_va(0x00409FEF, bytes.fromhex("83 f8 20"))
 
+    def test_personnel_teamword_copy_4e3466_oracle_bytes(self):
+        # movsx eax,word ptr ds:0x6dc7e0 - personnel screen copies the player-team word
+        self.assert_bytes_at_va(0x004E3466, bytes.fromhex("0f bf 05 e0 c7 6d 00"))
+
+    def test_personnel_reg_fallback_4e3472_oracle_bytes(self):
+        # push 0x40bd00 - the shared fallback registration
+        self.assert_bytes_at_va(0x004E3472, bytes.fromhex("68 00 bd 40 00"))
+
+    def test_personnel_create1_y_4e3496_oracle_bytes(self):
+        # push 0x199 - key-1 control y position
+        self.assert_bytes_at_va(0x004E3496, bytes.fromhex("68 99 01 00 00"))
+
+    def test_personnel_create1_x_4e349b_oracle_bytes(self):
+        # push 0x23a - key-1 control x position
+        self.assert_bytes_at_va(0x004E349B, bytes.fromhex("68 3a 02 00 00"))
+
+    def test_gameadv_entry_table_409f8f_oracle_bytes(self):
+        # compressed entry-dispatch table: argument 0xd phase-transition, 0x25-0x28 counter navigation, rest main-advance
+        self.assert_bytes_at_va(0x00409F8F, bytes.fromhex("00 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 05 01 02 03 04"))
+
+    def test_gameadv_phase1_table_40a0dd_oracle_bytes(self):
+        # compressed phase-one calendar table: positions map to target states 0-0xe, mostly 0xf no-op
+        self.assert_bytes_at_va(0x0040A0DD, bytes.fromhex("00 01 02 03 04 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 05 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 06 0f 0f 07 08 0f 0f 0f 0f 09 0f 0f 0f 0f 0f 0f 0f 0f 0a 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0b 0f 0f 0c 0d 0f 0f 0f 0f 0e"))
+
+    def test_gameadv_phase2_table_40a2ec_oracle_bytes(self):
+        # compressed phase-two calendar table
+        self.assert_bytes_at_va(0x0040A2EC, bytes.fromhex("00 01 02 03 04 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 05 0f 0f 0f 0f 06 0f 0f 0f 0f 07 08 0f 0f 0f 0f 09 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0a 0f 0f 0f 0f 0b 0f 0f 0f 0f 0c 0d 0f 0f 0f 0f 0e 8b 45 fc 89 45"))
+
+    def test_gameadv_phase3_table_40a61b_oracle_bytes(self):
+        # compressed phase-three calendar table
+        self.assert_bytes_at_va(0x0040A61B, bytes.fromhex("00 01 02 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 03 09 04 09 09 09 09 05 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 06 09 07 09 09 09 09 08 8b 45 fc 89 45 bc e9 37 00 00 00 e8 ad 01 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

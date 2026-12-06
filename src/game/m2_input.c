@@ -6912,7 +6912,21 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
     gpm2_input_tracef("menu9_prelude copy6e8ed0=%u formats=3 target=FUN_00403340 controlled=1",
                       gpm2_input.dword6e8ed0);
     if (row == 0) {
-        gpm2_input_tracef("menu9_row0 target=FUN_004e3460 controlled=1");
+        /* FUN_004e3460 personnel screen entry: copies the player-team word
+         * 0x6dc7e0 into dword 0x69c994, registers draw FUN_004e3510 action
+         * FUN_004e46f0 fallback FUN_0040bd00, creates three keyed image
+         * controls - key 1 at (570,409) image 0x400d, key 5 at (500,409)
+         * image 0x4027, key 3 at (430,409) image 0x4025 - then the
+         * FUN_004508b0 population variant and the finalize. Screen depth
+         * controlled. */
+        gpm2_input_tracef("menu9_row0 target=FUN_004e3460");
+        gpm2_input.dword69c994 = (int32_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("menu9_row0_write dword69c994=%d", gpm2_input.dword69c994);
+        gpm2_input_tracef("menu9_row0_init FUN_0044e0e0 draw=0x4e3510 action=0x4e46f0 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu9_row0_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu9_row0_create key=5 x=500 y=409 image=0x4027");
+        gpm2_input_tracef("menu9_row0_create key=3 x=430 y=409 image=0x4025");
+        gpm2_input_tracef("menu9_row0_finalize target=FUN_0044ead0 controlled=1");
     } else if (row == 1) {
         gpm2_input_tracef("menu9_row1 target=FUN_004df7b0 controlled=1");
     } else if (row == 2) {

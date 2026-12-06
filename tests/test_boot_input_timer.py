@@ -1966,13 +1966,17 @@ def test_menu9_row0_dispatch(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
-    lines = wait_for_trace(TRACE, "menu9_row0", process)
+    lines = wait_for_trace(TRACE, "menu9_row0_finalize", process)
     assert_ordered(
         lines,
         [
             "main_interface_menu_select FUN_0040b450 row=0 menu=9",
             "menu9_dispatch FUN_004d71d0 row=0",
-            "menu9_row0 target=FUN_004e3460 controlled=1",
+            "menu9_row0 target=FUN_004e3460",
+            "menu9_row0_write dword69c994=0",
+            "menu9_row0_init FUN_0044e0e0 draw=0x4e3510 action=0x4e46f0 fallback=FUN_0040bd00",
+            "menu9_row0_create key=1 x=570 y=409 image=0x400d",
+            "menu9_row0_create key=3 x=430 y=409 image=0x4025",
         ],
     )
 
