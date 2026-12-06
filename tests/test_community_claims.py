@@ -458,6 +458,12 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004C1C28, bytes.fromhex("29 0c 85 4e f1 69 00"))
         self.assert_bytes_at_va(0x004C1C63, bytes.fromhex("c7 04 85 4a f1 69 00"))
 
+        # Team-menu entry eight keyindex gate: the team-record slot byte
+        # read, the 0x21 suppression compare and the LoadString id push.
+        self.assert_bytes_at_va(0x0041D39B, bytes.fromhex("8a 84 81 e4 ee 69 00"))
+        self.assert_bytes_at_va(0x0041D3A7, bytes.fromhex("83 f8 21"))
+        self.assert_bytes_at_va(0x0041D40F, bytes.fromhex("68 01 22 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

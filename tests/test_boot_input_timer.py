@@ -1821,6 +1821,32 @@ def test_team_menu_negotiation_decrements_stat(boottrace_process):
     lines = wait_for_trace_count(TRACE, "team_menu_action_case case=4 row=4 word=0 noop=1", 1, process)
 
 
+def test_team_menu_keyindex_dialog_gate(boottrace_process):
+    """FUN_0041c8d0 entry eight: the keyindex control reads the team
+    record personnel-slot byte at 0x30 + 52 * (mode - 4) - byte 0x21
+    suppresses the notification dialog, anything else shows it."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 240, 110)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 240, 110)
+    post_mouse(hwnd, WM_LBUTTONUP, 240, 110)
+    lines = wait_for_trace(TRACE, "team_menu_action_case case=7", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=18",
+            "team_menu_action_case case=7 slot=0 dialog=0x2008/0x2201 notify=FUN_00505030 result=1",
+        ],
+    )
+
+
 def test_team_menu_enter_exits_to_main_interface(boottrace_process):
     """FUN_0041c8d0 entry five: the enter control routes through the
     FUN_00412a40 thunk into FUN_0040b0a0, which in mode zero genuinely

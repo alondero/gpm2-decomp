@@ -6299,7 +6299,20 @@ static void gpm2_boot_team_menu_action(void) {
         gpm2_input_tracef("team_menu_action_case case=6 target=FUN_0041e790 mode=%d restore=snapshot",
                           (int32_t)gpm2_input.byte6e9328);
     } else if (control == 18) {
-        gpm2_input_tracef("team_menu_action_case case=7 target=dialog 0x2008 controlled=1");
+        /* Table entry eight at 0x41d368: the keyindex control reads the
+         * team-record byte at 0x30 + 52 * (mode - 4) for the team indexed
+         * by word 0x6dc7e0 - one of the four personnel-slot bytes spaced
+         * by the 52-byte personnel stride. Byte 0x21 suppresses the
+         * dialog; any other value builds the LoadString pair 0x2008 /
+         * 0x2201 and shows it through FUN_0044d760, which in flat state
+         * is the non-blocking FUN_00505030 notification returning one. */
+        int32_t slot_off = 0x30 + 52 * ((int32_t)gpm2_input.byte6e9328 - 4);
+        uint8_t slot = gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][slot_off];
+        if (slot == 0x21) {
+            gpm2_input_tracef("team_menu_action_case case=7 slot=0x21 suppressed=1");
+        } else {
+            gpm2_input_tracef("team_menu_action_case case=7 slot=%u dialog=0x2008/0x2201 notify=FUN_00505030 result=1", slot);
+        }
     } else {
         gpm2_input_tracef("team_menu_action_case case=unknown control=%d controlled=1", control);
     }
