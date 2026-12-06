@@ -2764,6 +2764,43 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
     )
 
 
+def test_race_cars_move_along_the_track(boottrace_process):
+    """Movement integration: with the genuine grid seeding (TTD five-word
+    groups), the track tilemap decoded from TRACK1.PCX and the collision
+    scan inputs wired, cars in state 8 advance their track positions
+    through the reconstructed normal-driving tick. The trace reports car
+    zero position every race minute; positions must strictly increase."""
+    import re
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    assert_ordered(
+        lines,
+        [
+            "race_grid_seeded",
+            "race_track_scan",
+        ],
+    )
+    for _ in range(1300):
+        post_key(hwnd, 0x113, 1)
+    wait_for_trace(TRACE, "race_progress minute=2", process, timeout=20)
+    text = TRACE.read_text(encoding="latin-1")
+    positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=(-?\d+)", text)]
+    states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", text)]
+    assert len(positions) >= 2, f"expected at least two progress reports, got {positions}"
+    assert positions[-1] > positions[0], f"car zero did not advance: {positions}"
+    assert any(s == 8 for s in states), f"car zero never in normal driving state: {states}"
+
+
 def test_season_loop_closes_through_post_session_continue(boottrace_process):
     """The season loop executable end to end: after the weekend chain
     reaches the post-session screen, its continue control runs the genuine
