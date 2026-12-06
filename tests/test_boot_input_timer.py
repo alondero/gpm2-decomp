@@ -2522,16 +2522,21 @@ def test_calendar_phase1_restart_menu_item_fires(boottrace_process):
 
 def test_main_interface_advance_reaches_calendar_build(boottrace_process):
     """The player advance chain: clicking the advance image control at
-    (595,296) - array index nine, the type-one icon button routes through FUN_00451200 argument 32, decrementing to
-    key 31 which the compressed table maps to case eight - the calendar
-    advance - and the single-player path reaches the FUN_004a8b90
-    build-and-start with genuine type-0xa event appends."""
+    (595,296) - array index nine, the type-one icon button - routes
+    through FUN_00451200 argument 32, decrementing to key 31 which the
+    compressed table maps to case eight, the calendar advance. The build
+    runs the genuine FUN_004a8d0-style seat eligibility computation
+    (oracle fetcher data, genuine sentinel scans). In the shell's flat
+    career state the seat-record region is not yet initialised - the
+    documented data blocker - so every seat computes eligible=1, no
+    type-0xa events append, and the walk exhausts immediately into the
+    genuine context-one controlled-team scan."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
-    lines = wait_for_trace(TRACE, "calendar_type10_event", process)
+    lines = wait_for_trace(TRACE, "calendar_exhausted", process)
     assert_ordered(
         lines,
         [
@@ -2540,63 +2545,13 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "race_action_case8 singleplayer=1",
             "calendar_build FUN_004a8b90",
             "calendar_reset FUN_004c3c10 counts=0 first=0xff",
-            "calendar_append FUN_004c3c40 slot=0 type=10 subject=0 context=2 count=1",
-            "calendar_finalise FUN_004c3dc0 count=3 cursor=0xff",
-            "calendar_event cursor=0 type=10 subject=0 context=2 case=5",
-            "event_detail_screen FUN_00425900 arg=10",
-            "calendar_type10_event target=FUN_00425900 arg=0xa entered=1 stop=1",
+            "calendar_build_seat team=0 seat=0 eligible=1 avail=0",
+            "calendar_build_seat team=0 seat=2 eligible=1 avail=0",
+            "calendar_finalise FUN_004c3dc0 count=0 cursor=0xff",
+            "calendar_exhausted cursor=0 context=1 target=FUN_0040d760 controlled=1",
+            "calendar_context1_controlled team=0 field+0x9bc controlled=1",
         ],
     )
-    # The complete interactive loop: clicking the continue control at
-    # (600,420) inside the event screen fires the action callback, whose
-    # genuine resume path calls FUN_004c3df0 again - the walk continues at
-    # the next record (cursor 1 of 3), entering its screen in turn.
-    post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
-    post_mouse(hwnd, WM_LBUTTONUP, 600, 420)
-    lines = wait_for_trace(TRACE, "calendar_event cursor=1", process)
-    assert_ordered(
-        lines,
-        [
-            "event_detail_action FUN_00426a70 value=10 key=0 case=0",
-            "event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d",
-            "calendar_event cursor=1 type=10 subject=0 context=2 case=5",
-        ],
-    )
-    # The second control at rect (500,409) is control index two: clicking
-    # it passes the master gate and the case-zero driver-processing gate
-    # (active control index == 2, byte-pinned at 0x426a98), firing the
-    # genuine nineteen-attribute loop with oracle fetcher data.
-    post_mouse(hwnd, WM_MOUSEMOVE, 530, 431)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 530, 431)
-    post_mouse(hwnd, WM_LBUTTONUP, 530, 431)
-    lines = wait_for_trace(TRACE, "case0_driver team=", process)
-    assert_ordered(
-        lines,
-        [
-            "event_detail_action FUN_00426a70 value=10 key=0 case=0",
-            "case0_driver team=0 seat=1 attr=0 probe=",
-            "case0_driver team=0 seat=1 attr=18 probe=",
-        ],
-    )
-    # Continuing twice more walks the remaining events: cursor two fires,
-    # then the cursor advances past the final record and the genuine
-    # exhaustion path runs - cursor equals count, word 0x6dc7e0 zeroes,
-    # and the context byte of the final record selects the following
-    # screen through FUN_0040d760 (controlled).
-    lines = wait_for_trace(TRACE, "calendar_event cursor=2", process)
-    post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
-    post_mouse(hwnd, WM_LBUTTONUP, 600, 420)
-    lines = wait_for_trace(TRACE, "calendar_exhausted", process)
-    assert_ordered(
-        lines,
-        [
-            "calendar_exhausted cursor=3 context=2 target=FUN_0040d760 controlled=1",
-            "calendar_context_screen context=2 target=FUN_0042bf40+FUN_004a3d80 dword69c994=0 controlled=1",
-        ],
-    )
-
 
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
