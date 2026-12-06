@@ -2686,12 +2686,10 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     """The session-select accept enters the race-weekend entry FUN_00480000
     (arg four, controlled seam pending the FUN_004a5ce0 activation decode),
     whose genuine mode logic clears mode word 0x66e508 for arg four and
-    whose launcher body tests bit three - clear here, so the genuine
-    no-bit path enters the modal session body, which the shell models as
-    the race-session screen: the session occupies real time until the
-    end-session control (stand-in for the oracle End Session dialog)
-    tears down the tick registration and enters the post-session screen
-    FUN_004a77e0."""
+    then reaches the FUN_0050add0 session orchestrator. Each enabled type
+    presents the genuine FUN_0050b100 hub; start and End Session activations
+    progress the compressed session body until the type-five completion
+    enters the post-session screen FUN_004a77e0."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
@@ -2706,11 +2704,11 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     wait_for_trace(TRACE, "session_select_ready", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
-    wait_for_trace(TRACE, "race_session_ready", process)
-    # The genuine weekend progression chains sessions one through five:
-    # each end-session click increments byte66dc37 and re-enters the next
-    # session, so the post-session screen arrives after the fifth end.
-    for _ in range(5):
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    # Each session needs the genuine hub start activation followed by the
+    # shell-compressed end-session activation. The fifth completion closes
+    # the weekend into the post-session screen.
+    for _ in range(10):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
@@ -2722,21 +2720,214 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
             "session_select_action FUN_004a68a0 control=1",
             "session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled",
             "race_weekend FUN_00480000 arg=4 modeword66e508=0x0",
-            "race_weekend_launcher FUN_0050bf00",
-            "race_weekend_session bit3=0",
-            "race_session_screen body=FUN_0050cd80",
+            "race_weekend_orchestrate target=FUN_0050add0 arg=0 genuine=1",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=1",
+            "weekend_hub_screen FUN_0050b100 type=1",
+            "weekend_hub_action FUN_0050bab0 type=1 start=1",
             "race_session_end",
             "write_session_type inc byte66dc37=6",
+            "race_weekend_launcher FUN_0050bf00",
+            "race_weekend_tail target=FUN_004a77e0 post_session genuine=1",
             "post_session_screen FUN_004a77e0",
         ],
     )
 
 
+def test_weekend_hub_waits_for_start_before_sim(boottrace_process):
+    """The track-view weekend hub is a genuine oracle screen, not a direct
+    jump into the running session: FUN_00480000 reaches the FUN_0050add0
+    orchestrator and FUN_0050b100 registers the hub whose continue control
+    is FUN_0050bab0. No sim timer exists before that start control fires;
+    the first activation starts the session and only then does the shell
+    register the per-tick race loop."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    assert_ordered(
+        lines,
+        [
+            "race_weekend FUN_00480000 arg=4 modeword66e508=0x0",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=1",
+            "weekend_hub_screen FUN_0050b100 type=1",
+            "weekend_hub_ready type=1",
+        ],
+    )
+    text = TRACE.read_text(encoding="latin-1")
+    assert "race_tick_register" not in text, (
+        "the sim timer started before the genuine hub start control"
+    )
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    assert_ordered(
+        lines,
+        [
+            "weekend_hub_action FUN_0050bab0 type=1 start=1",
+            "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
+            "race_session_ready",
+        ],
+    )
+
+
+def test_weekend_hub_skips_disabled_practice(boottrace_process):
+    """Customise bits feed the genuine FUN_0050b100 bit test: clearing the
+    Free Practice checkbox clears bit zero of byte 0x6b4756, so the hub
+    skips type one, increments the session byte and enters qualifying
+    (type two) without ever presenting a type-one hub."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    # First customise checkbox: inclusive rectangle (136,220)-(196,264).
+    post_mouse(hwnd, WM_MOUSEMOVE, 150, 230)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 150, 230)
+    post_mouse(hwnd, WM_LBUTTONUP, 150, 230)
+    lines = wait_for_trace(TRACE, "race_announcement_checkbox control=3 state=0", process)
+    assert_ordered(lines, ["race_announcement_checkbox control=3 state=0"])
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=2", process)
+    assert_ordered(
+        lines,
+        [
+            "weekend_orchestrator FUN_0050add0 arg=0 type=1",
+            "weekend_hub_skip type=1 bit=0 next=2",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=2",
+            "weekend_hub_ready type=2",
+        ],
+    )
+    assert "weekend_hub_ready type=1" not in TRACE.read_text(encoding="latin-1")
+
+
+def test_weekend_hub_disabled_qualifying_uses_results_autosession(boottrace_process):
+    """A disabled qualifying session is not a dead end in the oracle.
+    FUN_0050b100 deliberately exits after FUN_0050c410 because the type-two
+    preprocessing chain FUN_0050c5f0/FUN_0050c600 owns the path: it opens
+    the FUN_004a8f30 results screen and starts the sim through FUN_004875c0.
+    That screen's genuine FUN_004aa050 continue increments byte 0x66dc37 and
+    returns to FUN_0050b100 for the next session."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    # Second customise checkbox (Qualifying): inclusive rectangle
+    # (136,268)-(196,312).
+    post_mouse(hwnd, WM_MOUSEMOVE, 150, 278)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 150, 278)
+    post_mouse(hwnd, WM_LBUTTONUP, 150, 278)
+    wait_for_trace(TRACE, "race_announcement_checkbox control=4 state=0", process)
+    import time as _time
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    # Start and end practice; completion makes the orchestrator enter the
+    # disabled type-two hub branch.
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    _time.sleep(0.3)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "qualifying_skip_results_ready type=2", process)
+    assert_ordered(
+        lines,
+        [
+            "write_session_type inc byte66dc37=2",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=2",
+            "weekend_hub_skip type=2 bit=0 target=FUN_0050c5f0",
+            "qualifying_skip_results_entry FUN_004a8f30 type=2",
+            "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
+            "qualifying_skip_results_ready type=2",
+        ],
+    )
+    # One continue activation performs the genuine FUN_004aa050 increment
+    # and returns to the hub logic, where enabled warm-up type three is
+    # presented normally.
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=3", process)
+    assert_ordered(
+        lines,
+        [
+            "qualifying_skip_results_action FUN_004aa050 type=2",
+            "write_session_type inc byte66dc37=3",
+            "qualifying_skip_results_continue FUN_004aa140 target=FUN_0050b100",
+            "weekend_hub_ready type=3",
+        ],
+    )
+
+
+def test_weekend_hub_formation_direct_and_skip_tail(boottrace_process):
+    """The formation edge inside FUN_0050b100 is conditional, not automatic:
+    when warm-up, formation and race are all disabled, the skip from type
+    three to type four takes the direct FUN_0050add0 path; the later disabled
+    type five enters FUN_0050bf20 directly rather than the FUN_0050bf00
+    launcher used by normal race completion."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    # Disable warm-up (control 5), formation lap (control 6) and race
+    # (control 7), leaving practice and qualifying enabled.
+    for x, y in ((150, 326), (330, 230), (330, 278)):
+        post_mouse(hwnd, WM_MOUSEMOVE, x, y)
+        post_mouse(hwnd, WM_LBUTTONDOWN, x, y)
+        post_mouse(hwnd, WM_LBUTTONUP, x, y)
+    import time as _time
+    _time.sleep(0.3)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    for _ in range(2):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.4)
+    lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
+    assert_ordered(
+        lines,
+        [
+            "write_session_type inc byte66dc37=3",
+            "weekend_hub_skip type=3 bit=0 next=4",
+            "weekend_hub_formation_direct target=FUN_0050add0",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=4",
+            "weekend_hub_skip type=4 bit=0 next=5",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=5",
+            "weekend_hub_skip type=5 bit=0 target=FUN_0050bf20",
+            "race_weekend_tail target=FUN_004a77e0 post_session genuine=1",
+            "post_session_screen FUN_004a77e0",
+        ],
+    )
+    assert "race_weekend_launcher FUN_0050bf00" not in TRACE.read_text(encoding="latin-1")
+
+
 def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
-    """The per-tick race loop integration: the race-weekend entry registers
-    the tick callback through the genuine FUN_00407790-divisor path
-    (timer1 slot 0) exactly as the oracle session setup does at
-    0x48770e/0x487722/0x48773b, and each tick runs the reconstructed
+    """The per-tick race loop integration: the genuine hub start action
+    registers the tick callback through the FUN_00407790-divisor path
+    (timer1 slot 0), and each tick runs the reconstructed
     frame tick over the 39-car array - lap clock cascade, session timer
     jitter and minute rollovers are genuine reconstructed arithmetic.
     WM_TIMER posts pump sim time faster than real time."""
@@ -2751,11 +2942,15 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
         _time.sleep(0.3)
-    lines = wait_for_trace(TRACE, "race_weekend_session bit3=0", process)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "race_session_ready", process)
     assert_ordered(
         lines,
         [
             "race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80",
+            "weekend_hub_action FUN_0050bab0 type=1 start=1",
             "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
         ],
     )
@@ -2789,12 +2984,15 @@ def test_race_cars_move_along_the_track(boottrace_process):
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
         _time.sleep(0.3)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
     lines = wait_for_trace(TRACE, "race_session_ready", process)
     assert_ordered(
         lines,
         [
             "race_grid_seeded",
             "race_track_scan",
+            "weekend_hub_action FUN_0050bab0 type=1 start=1",
         ],
     )
     for _ in range(2600):
@@ -2818,9 +3016,8 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
     """Weekend progression: the oracle increments byte66dc37 as each
     session completes (pinned at 0x4aa06d/0x50bec6). Ending the first
     free-practice session must advance the type to two and re-enter the
-    next session of the same weekend rather than closing the weekend -
-    the genuine continuation shape, compressed in the shell to direct
-    session chaining (the hub itself remains a frontier)."""
+    type-two weekend hub rather than closing the weekend or starting the
+    next sim automatically - the genuine FUN_0050beb0 continuation shape."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
@@ -2832,6 +3029,8 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
         _time.sleep(0.3)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
     wait_for_trace(TRACE, "race_session_ready", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
@@ -2843,15 +3042,14 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
             "write_session_type inc byte66dc37=2",
         ],
     )
-    import time as _time
-    deadline = _time.time() + 10
-    while _time.time() < deadline:
-        text = TRACE.read_text(encoding="latin-1")
-        if text.count("race_session_ready") >= 2:
-            break
-        _time.sleep(0.3)
-    assert text.count("race_session_ready") >= 2, (
-        "the weekend did not re-enter a second session after practice ended"
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=2", process)
+    assert_ordered(
+        lines,
+        [
+            "write_session_type inc byte66dc37=2",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=2",
+            "weekend_hub_ready type=2",
+        ],
     )
 
 
@@ -2873,8 +3071,13 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
     wait_for_trace(TRACE, "race_session_ready", process)
     for _ in range(4):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.4)
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.4)
@@ -2896,6 +3099,68 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
     assert progress, "the fifth session produced no sim progress"
     mode5 = [ln for ln in progress if "mode=5" in ln]
     assert mode5, f"no progress lines ran in mode five: {progress[-1] if progress else 'none'}"
+
+
+def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
+    """FUN_0050add0 has a special formation-lap edge: with the default
+    customise bits all set, type four does not enter the ordinary
+    FUN_0050b100 hub. It toggles the session byte down to three and back,
+    writes the 0xc dialog state and enters the FUN_005191d0 formation
+    dialog path. The ordinary type-four hub must therefore never appear."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    import time as _time
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    # Start/end types one, two and three. Completion of type three makes
+    # the orchestrator enter type four with the default customise bits.
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.4)
+    lines = wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
+    assert_ordered(
+        lines,
+        [
+            "write_session_type inc byte66dc37=4",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=4",
+            "formation_dialog_state byte66dc37=3 restored=4 dword69c994=0xc",
+            "formation_dialog_entry FUN_005191d0 type=4",
+            "formation_dialog_ready type=4",
+        ],
+    )
+    assert "weekend_hub_ready type=4" not in TRACE.read_text(encoding="latin-1")
+    # The formation screen identity must not leak into the following race
+    # hub: after the compressed formation start/end pair, type five uses
+    # the ordinary FUN_0050bab0 hub action again.
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    _time.sleep(0.3)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    assert_ordered(
+        lines,
+        [
+            "formation_dialog_action FUN_0051bbe0 type=4 start=1 compressed=1",
+            "write_session_type inc byte66dc37=5",
+            "weekend_hub_ready type=5",
+        ],
+    )
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    assert_ordered(lines, ["weekend_hub_action FUN_0050bab0 type=5 start=1"])
 
 
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
@@ -2933,6 +3198,8 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
             _time.sleep(0.3)
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
         wait_for_trace(TRACE, "race_session_ready", process)
         # lap one wraps near tick 2200; the mode-five finish requires the
         # lap byte strictly past the target, so the third wrap (~tick 4400)
@@ -2997,6 +3264,8 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
             _time.sleep(0.3)
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
         wait_for_trace(TRACE, "race_session_ready", process)
         for _ in range(3600):
             post_key(hwnd, 0x113, 1)
@@ -3034,12 +3303,20 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    # Three enters walk transport/session-select into the first session;
-    # five more end each session of the weekend progression in turn.
-    for _ in range(8):
+    # Three enters walk transport/session-select into the first hub. Each
+    # session then takes one activation to start and one activation to end.
+    import time as _time
+    for _ in range(3):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
-        import time as _time
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    for _ in range(5):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)

@@ -14122,6 +14122,74 @@ class RaceAnnouncementChainEvidenceTests(unittest.TestCase):
         # mov byte [0x66dc37], 1 after the transport entry call
         self.assert_bytes_at_va(0x004A4D9F, bytes.fromhex("c6 05 37 dc 66 00 01"))
 
+    def test_customise_bits_initialise_all_sessions(self):
+        # mov byte [0x6b4756], 0x3f in the oracle initialization region:
+        # the five session customise bits begin set, matching the ticked
+        # checkboxes observed in the race-announcement screen.
+        self.assert_bytes_at_va(0x0042B569, bytes.fromhex("c6 05 56 47 6b 00 3f"))
+
+    def test_announcement_checkbox_toggles_bitfield(self):
+        # mov al, [0x6b4756] ; ... xor al, dl ; mov [0x6b4756], al in
+        # FUN_004a4c90. The checkboxes are bits in one byte, not separate
+        # boolean controls.
+        self.assert_bytes_at_va(0x004A4DC7, bytes.fromhex("a0 56 47 6b 00"))
+        self.assert_bytes_at_va(0x004A4DD6, bytes.fromhex("32 c2 a2 56 47 6b 00"))
+
+    def test_session_hub_customise_bit_test(self):
+        # mov al, [0x6b4756] ; mov cl, [0x66dc37] ; dec ecx ; sar eax, cl ;
+        # test al, 1 in FUN_0050b100 - the hub tests bit (session type - 1)
+        # to decide whether the session runs or is skipped.
+        self.assert_bytes_at_va(0x0050B1A2, bytes.fromhex("33 c0 a0 56 47 6b 00 33 c9 8a 0d 37 dc 66 00 49 d3 f8 a8 01"))
+
+
+    def test_session_hub_formation_and_skip_tail_branches(self):
+        # In the skip branch of FUN_0050b100: type five calls the body
+        # FUN_0050bf20 directly; a transition into type four tests bits four
+        # and three of byte 0x6b4756 and only the both-clear case takes the
+        # direct push-zero/call-FUN_0050add0 path.
+        self.assert_bytes_at_va(0x0050B3DF, bytes.fromhex("e8 3c 0b 00 00"))
+        self.assert_bytes_at_va(0x0050B3F9, bytes.fromhex("e8 22 bc f7 ff"))
+        self.assert_bytes_at_va(0x0050B405, bytes.fromhex("c1 e8 04 a8 01"))
+        self.assert_bytes_at_va(0x0050B417, bytes.fromhex("c1 e8 03 a8 01"))
+        self.assert_bytes_at_va(0x0050B433, bytes.fromhex("6a 00 e8 96 f9 ff ff"))
+
+
+    def test_session_orchestrator_formation_dialog_writes(self):
+        # The exceptional type-four branch of FUN_0050add0 decrements the
+        # session byte for the preparatory call, restores it with inc, then
+        # writes the 0xc dialog state before calling FUN_005191d0.
+        self.assert_bytes_at_va(0x0050AFE2, bytes.fromhex("c6 05 68 d2 66 00 01"))
+        self.assert_bytes_at_va(0x0050AFE9, bytes.fromhex("fe 0d 37 dc 66 00"))
+        self.assert_bytes_at_va(0x0050AFF4, bytes.fromhex("fe 05 37 dc 66 00"))
+        self.assert_bytes_at_va(0x0050B001, bytes.fromhex("66 c7 05 02 5d 64 00 00 00"))
+        self.assert_bytes_at_va(0x0050B00A, bytes.fromhex("c7 05 94 c9 69 00 0c 00 00 00"))
+        self.assert_bytes_at_va(0x0050B014, bytes.fromhex("c6 05 40 12 65 00 01"))
+        self.assert_bytes_at_va(0x0050B024, bytes.fromhex("e8 a7 e1 00 00"))
+
+    def test_formation_dialog_screen_registration(self):
+        # FUN_005191d0 dispatches dword 0x69c994 case 0xc into FUN_00519340;
+        # that entry registers draw FUN_0051bbc0 and action FUN_0051bbe0.
+        self.assert_bytes_at_va(0x0051922C, bytes.fromhex("50 e8 0e 01 00 00"))
+        self.assert_bytes_at_va(0x0051941B, bytes.fromhex("68 50 75 40 00 68 e0 bb 51 00 68 c0 bb 51 00"))
+
+
+    def test_disabled_qualifying_results_path(self):
+        # FUN_0050c410 delegates type two to FUN_0050c5f0; FUN_0050c600
+        # opens FUN_004a8f30(1) and then starts the sim through FUN_004875c0.
+        self.assert_bytes_at_va(0x0050C430, bytes.fromhex("e8 bb 01 00 00"))
+        self.assert_bytes_at_va(0x0050C8D5, bytes.fromhex("6a 01 e8 54 c6 f9 ff 83 c4 04 e8 dc ac f7 ff"))
+        # FUN_004a8f30 registers draw FUN_004a9420 and action FUN_004aa050
+        # in the single-player branch, then creates the key-0x400d control.
+        self.assert_bytes_at_va(0x004A8FCE, bytes.fromhex("68 50 75 40 00 68 50 a0 4a 00 68 20 94 4a 00"))
+        self.assert_bytes_at_va(0x004A8FE5, bytes.fromhex("6a 00 6a 05 6a 01 68 0d 40 00 00 6a 02 68 99 01 00 00 68 3a 02 00 00 68 44 8c 71 00 6a 02"))
+        # FUN_004aa050 increments the session type, writes word
+        # 0x61b262=6, calls FUN_004aa140, and the normal continuation calls
+        # FUN_0050b100 rather than re-entering FUN_0050add0.
+        self.assert_bytes_at_va(0x004AA06D, bytes.fromhex("fe 05 37 dc 66 00"))
+        self.assert_bytes_at_va(0x004AA123, bytes.fromhex("66 c7 05 62 b2 61 00 06 00 e8 0f 00 00 00"))
+        self.assert_bytes_at_va(0x004AA1AB, bytes.fromhex("e8 50 0f 06 00 e8 ab cc 07 00"))
+
+
     def test_transport_screen_registration_order(self):
         # push FUN_00407550 ; push FUN_004a5140 ; push FUN_004a5000
         self.assert_bytes_at_va(0x004A4F87, bytes.fromhex("68 50 75 40 00 68 40 51 4a 00 68 00 50 4a 00"))
