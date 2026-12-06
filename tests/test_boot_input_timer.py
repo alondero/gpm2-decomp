@@ -2489,6 +2489,36 @@ def test_calendar_phase2_click_row_activates_menu_item(boottrace_process):
     )
 
 
+
+def test_calendar_phase1_restart_menu_item_fires(boottrace_process):
+    """The Game menu: band-one click transitions into phase one, four
+    DOWNs walk the counter to row three - the &Restart row, since the
+    parse counts five entries (Open/Save/Save As/Restart/Exit) and skips
+    the separator - and the hover adopt fires the genuine FUN_00411700
+    restart action entry."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 25, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 25, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 25, 10)
+    lines = wait_for_trace(TRACE, "calendar_render_walk entries=5 dword6b9554=4", process)
+    assert any("byte715074=1" in l for l in lines)
+    for _ in range(4):
+        post_key(hwnd, WM_KEYDOWN, 0x28)
+        post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "game_advance_down counter=3", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 200)
+    lines = wait_for_trace(TRACE, "restart_", process)
+    assert_ordered(
+        lines,
+        [
+            "game_advance_hover arg=4",
+            "game_advance_race_entry state=3 target=FUN_00411700",
+        ],
+    )
+    assert any("restart_confirm" in l or "restart_direct" in l for l in lines)
+
+
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
     transitions the game into phase two, byte 0x6e8ef0 is 2 and the

@@ -13805,6 +13805,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov eax,[index*20+0x713d60]; mov ds:0x6e89f0,eax - slot+0x10 copy in special path
         self.assert_bytes_at_va(0x0040ACE3, bytes.fromhex("8b 84 80 60 3d 71 00 a3 f0 89 6e 00"))
 
+    def test_restart_careergate_41171a_oracle_bytes(self):
+        # cmp dword ds:0x57b2ee,0 - restart career-in-progress gate
+        self.assert_bytes_at_va(0x0041171A, bytes.fromhex("83 3d ee b2 57 00 00"))
+
+    def test_restart_cbwrite_41173e_oracle_bytes(self):
+        # mov dword ds:0x7153f4,0x411780 - restart callback store
+        self.assert_bytes_at_va(0x0041173E, bytes.fromhex("c7 05 f4 53 71 00 80 17 41 00"))
+
+    def test_exit_cbwrite_411a7e_oracle_bytes(self):
+        # mov dword ds:0x7153f4,0x411b50 - exit callback store
+        self.assert_bytes_at_va(0x00411A7E, bytes.fromhex("c7 05 f4 53 71 00 50 1b 41 00"))
+
+    def test_exit_directcall_411aa7_oracle_bytes(self):
+        # call 0x411ac0 - direct exit when no career in progress
+        self.assert_bytes_at_va(0x00411AA7, bytes.fromhex("e8 14 00 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -195,6 +195,9 @@ typedef struct {
     int32_t dropdown_control697444;
     uint32_t dword69c994;
     uint32_t dword57b2ee;
+    uint32_t byte66dc37;
+    uint32_t dword7153f4;
+    uint32_t dword7153f8;
     uint32_t dword6ba640;
     uint16_t word6b4754;
     uint32_t dword69c998;
@@ -7741,10 +7744,40 @@ static void gpm2_boot_game_advance(int32_t arg) {
                 gpm2_input_tracef("game_advance_race_entry state=2 target=FUN_00411600 arg=1 controlled=1");
                 gpm2_input.byte6dc700 = 1;
             } else if (local4 == 3) {
-                gpm2_input_tracef("game_advance_race_entry state=3 target=FUN_00411700 controlled=1");
+                /* FUN_00411700 - the &Restart menu action. Genuine entry
+                 * logic: when byte 0x66dc37 is set a sound-state helper
+                 * runs first (controlled); when a career is in progress
+                 * (dword 0x57b2ee nonzero) the confirmation dialog chain
+                 * loads resource 0x7f02, stores the restart callback
+                 * 0x411780 in dword 0x7153f4 and creates the dialog
+                 * through the window-creation import at 0x720880
+                 * (controlled); otherwise FUN_004117b0 restarts directly
+                 * (controlled). */
+                gpm2_input_tracef("game_advance_race_entry state=3 target=FUN_00411700");
+                if (gpm2_input.byte66dc37 != 0) {
+                    gpm2_input_tracef("restart_sound target=FUN_00487760 controlled=1");
+                }
+                if (gpm2_input.dword57b2ee != 0) {
+                    gpm2_input.dword7153f4 = 0x411780;
+                    gpm2_input_tracef("restart_confirm resource=0x7f02 dword7153f4=0x411780 dialog=controlled");
+                } else {
+                    gpm2_input_tracef("restart_direct target=FUN_004117b0 controlled=1");
+                }
             } else {
+                /* FUN_00411a40 - the E&xit menu action. Same structure as
+                 * restart: sound helper, confirmation dialog storing the
+                 * exit callback 0x411b50, or direct exit FUN_00411ac0. */
                 gpm2_input.byte6dc700 = 0;
-                gpm2_input_tracef("game_advance_race_entry state=4 target=FUN_00411a40 controlled=1");
+                gpm2_input_tracef("game_advance_race_entry state=4 target=FUN_00411a40");
+                if (gpm2_input.byte66dc37 != 0) {
+                    gpm2_input_tracef("exit_sound target=FUN_00487760 controlled=1");
+                }
+                if (gpm2_input.dword57b2ee != 0) {
+                    gpm2_input.dword7153f4 = 0x411b50;
+                    gpm2_input_tracef("exit_confirm resource=0x7f02 dword7153f4=0x411b50 dialog=controlled");
+                } else {
+                    gpm2_input_tracef("exit_direct target=FUN_00411ac0 controlled=1");
+                }
             }
         }
     } else if (gpm2_input.byte715074 == 2) {

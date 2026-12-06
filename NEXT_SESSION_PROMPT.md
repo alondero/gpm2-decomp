@@ -33,11 +33,11 @@ Fully genuine and executable-verified this session:
 - Mouse input in mode 2: mouse-move writes globals 0x6be730/0x6be734 and routes hover argument 0xd; lbuttondown routes argument zero (byte-pinned 0x401c61) bypassing the control system. The scan hit-test is the genuine shared primitive FUN_00403630 (inclusive rectangle containment, byte-pinned) - the last controlled range seam is gone. Activation model is scan-then-adopt: click scans and writes the counter (highlight only, byte-pinned scan write at 0x40a227), the next mouse-move adopts counter+1 and fires the terminal. Executable-verified end to end through the race-panel chain.
 
 Open frontier in dependency order:
-1. The terminal menu-item actions themselves: the save/load picker FUN_004114f0 decode began (it is a picker flow, NOT a race screen), the save flows FUN_00411600, restart FUN_00411700, exit FUN_00411a40 - these are the genuine FILE menu. The options-menu actions (FUN_0040e1c0 race panel and friends - actually options sub-screens) are skeleton-implemented at entry depth.
+1. The terminal menu-item actions themselves: restart FUN_00411700 and exit FUN_00411a40 are now ENTRY-IMPLEMENTED (sound-helper gate byte 0x66dc37, career-in-progress gate dword 0x57b2ee byte-pinned, confirmation callback stores byte-pinned, direct paths FUN_004117b0/FUN_00411ac0 the next decode targets along with the dialog import at 0x720880). Remaining: the save/load picker FUN_004114f0 (decode began - picker flow, NOT a race screen) and the save flows FUN_00411600(4)/(1).
 2. The scan special path: byte 0x6f737c gate, slot+0x10 copy into dword 0x6e89f0, return 7 for separator-adjacent positions (decoded, unimplemented).
 3. Menu row rendering depth: row text draw (FUN_00404210 text measurement in the parse loop), separator line draw FUN_00405150, highlight FUN_0040ae50 rendering.
 4. Dropdown destination screen depth for menus three/four (R&D, sponsors - entry skeletons done).
-5. Hover precise semantics: whether the oracle re-scans on mouse-move before adopting (the adopt-into-fire model is verified but the exact UX timing deserves one more oracle read of the arg-0xd path).
+5. Hover precise semantics NARROWED: FUN_0040ad20 (scan+highlight+menu-slide) is NOT the main-window mouse-move path - its sole caller compares the message HWND against a child-window handle in dword 0x713d40 computed through table lookups at 0x58abcc. The main-window WM_MOUSEMOVE genuinely pushes 0xd for mode 2. Residual: whether plain hover adopt-fires in the oracle or requires intermediate state, and the child-window slide role. Input-UX semantics only; structure is byte-pinned.
 
 ## Next concrete work
 
