@@ -2531,7 +2531,7 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
-    lines = wait_for_trace(TRACE, "calendar_", process)
+    lines = wait_for_trace(TRACE, "calendar_type10_event", process)
     assert_ordered(
         lines,
         [
@@ -2543,7 +2543,24 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "calendar_append FUN_004c3c40 slot=0 type=10 subject=0 context=2 count=1",
             "calendar_finalise FUN_004c3dc0 count=3 cursor=0xff",
             "calendar_event cursor=0 type=10 subject=0 context=2 case=5",
-            "calendar_type10_event target=FUN_00425900 arg=0xa controlled=1 stop=1",
+            "event_detail_screen FUN_00425900 arg=10",
+            "calendar_type10_event target=FUN_00425900 arg=0xa entered=1 stop=1",
+        ],
+    )
+    # The complete interactive loop: clicking the continue control at
+    # (600,420) inside the event screen fires the action callback, whose
+    # genuine resume path calls FUN_004c3df0 again - the walk continues at
+    # the next record (cursor 1 of 3), entering its screen in turn.
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 420)
+    lines = wait_for_trace(TRACE, "calendar_event cursor=1", process)
+    assert_ordered(
+        lines,
+        [
+            "event_detail_action FUN_00426a70",
+            "event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d",
+            "calendar_event cursor=1 type=10 subject=0 context=2 case=5",
         ],
     )
 

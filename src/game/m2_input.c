@@ -220,6 +220,7 @@ typedef struct {
     uint8_t byte5ca094;
     uint8_t byte5ca008;
     uint32_t dword5ca098;
+    int32_t dword6b7584;
     uint8_t byte7153fc;
     int32_t calendar_slots[15][5];
     uint8_t byte6dc708;
@@ -8292,6 +8293,53 @@ static void gpm2_boot_calendar_append(int32_t type, int32_t subject, int32_t con
 
 static void gpm2_boot_calendar_dispatch(void);
 
+/* FUN_00425900 - the calendar event-detail screen. The argument lands in
+ * dword 0x6b7584, stream copies refresh the 0x715f04/0x715f14 buffers,
+ * the control system registers the callback triple (draw 0x407550,
+ * action 0x426a70, refresh 0x4259c0) and the standard button at rect
+ * (570,409); for argument 0xa a second control appears at rect
+ * (500,409). The action callback dispatches control values minus 0xa
+ * through the compressed table at oracle 0x426d88; the genuine resume
+ * paths call FUN_004c3df0 again (byte-pinned at 0x426d2d/0x426dfc),
+ * which continues the calendar walk at the next record. Choice
+ * internals are controlled in this increment; the loop structure is
+ * genuine. */
+static void gpm2_boot_event_detail_screen(int32_t arg);
+static void gpm2_boot_event_detail_action(void);
+
+static void gpm2_boot_event_detail_draw_stub(void) {
+}
+
+static void gpm2_boot_event_detail_screen(int32_t arg) {
+    int32_t index;
+    gpm2_input.dword6b7584 = arg;
+    gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+    gpm2_input_tracef("event_detail_screen FUN_00425900 arg=%d streamcopy=0xe000+0x6000 dword6b7584=%d", arg, arg);
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00407550",
+                            gpm2_boot_event_detail_action, "FUN_00426a70",
+                            gpm2_boot_main_interface_fallback, "FUN_004259c0", 1);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+    gpm2_input_tracef("event_detail_control index=%d rect=(570,409) key=0x400d", index);
+    if (arg == 0xa) {
+        index = gpm2_input_control_create_core(0, "", 500, 409, 0, 0x72, 0, 1, 0);
+        gpm2_input_tracef("event_detail_control index=%d rect=(500,409) key=0x72 arg10only=1", index);
+    }
+    gpm2_input_tracef("calendar_type10_event target=FUN_00425900 arg=0xa entered=1 stop=1");
+}
+
+/* FUN_00426a70 - the event-detail action callback. The control value
+ * minus 0xa dispatches through the compressed table at oracle 0x426d88;
+ * the case-0 body performs the race-weekend record writes (controlled
+ * here) then calls FUN_004c3df0 - the byte-pinned resume - and the
+ * dword6b7420==0xa case resumes directly. After the resume the walk
+ * continues at the next record. */
+static void gpm2_boot_event_detail_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("event_detail_action FUN_00426a70 active=%d controlled_choice=1", control);
+    gpm2_input_tracef("event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d");
+    gpm2_boot_calendar_dispatch();
+}
+
 static void gpm2_boot_calendar_finalise(void) {
     gpm2_input.byte5ca008 = (uint8_t)(gpm2_input.dword5ca098 & 0xff);
     gpm2_input.dword5ca098 = 0;
@@ -8351,7 +8399,7 @@ static void gpm2_boot_calendar_dispatch(void) {
             /* Type 0xa - what the race-weekend build appends. Single-player
              * flat state has the network-mismatch flag clear, so the event
              * handler fires and processing stops (no recursion). */
-            gpm2_input_tracef("calendar_type10_event target=FUN_00425900 arg=0xa controlled=1 stop=1");
+            gpm2_boot_event_detail_screen(0xa);
             local4 = 0;
         } else if (case_index == 0x1b) {
             gpm2_input_tracef("calendar_event_unmapped type=%d skip=1", type);

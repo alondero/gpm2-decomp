@@ -13897,6 +13897,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # call 0x4c3df0 - the recursion when local4==1
         self.assert_bytes_at_va(0x004C4707, bytes.fromhex("e8 e4 f6 ff ff"))
 
+    def test_calscreen_entry_425947_oracle_bytes(self):
+        # push callbacks 0x407550/0x426a70/0x4259c0 - event screen control registration
+        self.assert_bytes_at_va(0x00425947, bytes.fromhex("68 50 75 40 00 68 70 6a 42"))
+
+    def test_calscreen_resume_426d2d_oracle_bytes(self):
+        # call 0x4c3df0 - the calendar walk resume inside the type-0xa action callback
+        self.assert_bytes_at_va(0x00426D2D, bytes.fromhex("e8 be d0 09 00"))
+
+    def test_calscreen_resume2_426dfc_oracle_bytes(self):
+        # call 0x4c3df0 - second resume case when dword6b7420==0xa
+        self.assert_bytes_at_va(0x00426DFC, bytes.fromhex("e8 ef cf 09 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
