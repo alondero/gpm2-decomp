@@ -14184,6 +14184,26 @@ class PerformanceInitEvidenceTests(unittest.TestCase):
         # gearbox loop. Validated against live oracle car records.
         self.assert_bytes_at_va(0x5238f0, bytes.fromhex('c7840840050000581b0000'))
 
+    def test_session_cascade_fraction_inc(self):
+        # inc word ptr [eax + ecx + 0x4f0] at 0x48c999 - the session
+        # fraction increments by one per tick as plain tenths.
+        self.assert_bytes_at_va(0x48c999, bytes.fromhex('66ff8408f0040000'))
+
+    def test_session_timeup_cmp(self):
+        # cmp eax, 2 ; jl - the hour>=2 session time-up gate at 0x48cb02
+        self.assert_bytes_at_va(0x48cb02, bytes.fromhex('83f802'))
+
+    def test_session_force_expiry_write(self):
+        # mov word ptr [eax + ecx + 0x4ea], 2 at 0x510430 - the session
+        # body force-expiry write: hour two with zeroed minute/second.
+        self.assert_bytes_at_va(0x510430, bytes.fromhex('66c78408ea0400000200'))
+
+    def test_lap_fraction_multiply_chain(self):
+        # shl eax, 2 ; lea eax, [eax + eax*4] ; lea eax, [eax + eax*4]
+        # at 0x48c90a - the oracle genuinely multiplies the raw encoded
+        # lap fraction by 100 before adding jitter, with no strip.
+        self.assert_bytes_at_va(0x48c90a, bytes.fromhex('c1e0028d04808d0480'))
+
     def test_perfinit_launch_gear_start_write(self):
         # mov dword ptr [eax + ecx + 0x53c], 0 at 0x523910 - pair zero start
         self.assert_bytes_at_va(0x523910, bytes.fromhex('c784083c05000000000000'))
