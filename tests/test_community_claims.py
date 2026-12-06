@@ -13726,6 +13726,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov eax,[eax*4+0x7181a0] - row3 slot position table read
         self.assert_bytes_at_va(0x0047C6F0, bytes.fromhex("8b 04 85 a0 81 71 00"))
 
+    def test_racepanel_argwrite_40e1c9_oracle_bytes(self):
+        # mov eax,[ebp+8]; mov 0x6ba640,eax - panel argument write
+        self.assert_bytes_at_va(0x0040E1C9, bytes.fromhex("8b 45 08 a3 40 a6 6b 00"))
+
+    def test_racepanel_bit0state_40e235_oracle_bytes(self):
+        # mov ax,0x6b4754; and eax,1; add eax,eax; inc eax - row-zero state arithmetic
+        self.assert_bytes_at_va(0x0040E235, bytes.fromhex("66 a1 54 47 6b 00 83 e0 01 03 c0 40"))
+
+    def test_racepanel_bit8state_40e289_oracle_bytes(self):
+        # mov ax,0x6b4754; and eax,0x100; shr eax,7; inc eax - row-two state arithmetic
+        self.assert_bytes_at_va(0x0040E289, bytes.fromhex("66 a1 54 47 6b 00 25 00 01 00 00 c1 e8 07 40"))
+
 
 if __name__ == "__main__":
     unittest.main()

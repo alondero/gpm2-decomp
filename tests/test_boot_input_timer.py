@@ -2412,14 +2412,17 @@ def test_calendar_phase2_hover_reaches_state0(boottrace_process):
     post_key(hwnd, WM_KEYUP, 0x28)
     lines = wait_for_trace(TRACE, "game_advance_down counter=0", process)
     post_mouse(hwnd, WM_MOUSEMOVE, 300, 200)
-    lines = wait_for_trace(TRACE, "game_advance_phase2_entry state=0", process)
+    lines = wait_for_trace(TRACE, "racepanel_rows", process)
     assert_ordered(
         lines,
         [
             "game_advance_hover arg=1",
             "game_advance_phase2_mapping arg=1 key=0 state=0",
             "game_advance_terminal_state state=0 refresh=1",
-            "game_advance_phase2_entry state=0 target=FUN_0040e1c0 controlled=1",
+            "game_advance_phase2_entry state=0 target=FUN_0040e1c0",
+            "racepanel_write dword6ba640=0 copy6be738=",
+            "racepanel_create FUN_00405b30 width=0x180 height=0xc0 draw=0x40e2d0 action=0x40e390",
+            "racepanel_rows count=3 x=30,78,126 y=0xb4 state0=1 state1=1 state2=1",
         ],
     )
 

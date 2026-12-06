@@ -195,6 +195,8 @@ typedef struct {
     int32_t dropdown_control697444;
     uint32_t dword69c994;
     uint32_t dword57b2ee;
+    uint32_t dword6ba640;
+    uint16_t word6b4754;
     uint32_t dword69c998;
     uint32_t dword69c99c;
     uint8_t row4_slottype_records[14 * 3704];
@@ -7664,7 +7666,28 @@ static void gpm2_boot_game_advance(int32_t arg) {
             gpm2_input_tracef("game_advance_terminal_state state=%d refresh=1", local4);
             gpm2_boot_game_advance_refresh();
             if (local4 == 0) {
-                gpm2_input_tracef("game_advance_phase2_entry state=0 target=FUN_0040e1c0 controlled=1");
+                /* FUN_0040e1c0 race-weekend panel entry: the argument lands
+                 * in dword 0x6ba640, dword 0x6be738 copies into 0x6dc704,
+                 * string resource 0x12b6 titles a FUN_00405b30 panel at
+                 * width 0x180 height 0xc0 with draw 0x40e2d0 action
+                 * 0x40e390, FUN_00405c90(1) adds the standard buttons, then
+                 * three row controls at x 30/78/126 y 0xb4 whose states are
+                 * genuinely computed from word 0x6b4754 - bit zero doubled
+                 * plus one, bit one plus one, bit eight shifted seven plus
+                 * one, each yielding 1 or 3. FUN_00406770(0) finalizes.
+                 * Bit arithmetic genuine; panel depth controlled. */
+                uint32_t bits = (uint32_t)gpm2_input.word6b4754;
+                uint32_t state0 = (bits & 1) * 2 + 1;
+                uint32_t state1 = (bits & 2) + 1;
+                uint32_t state2 = ((bits & 0x100) >> 7) + 1;
+                gpm2_input.dword6ba640 = 0;
+                gpm2_input.dword6dc704 = gpm2_input.dword6be738;
+                gpm2_input_tracef("game_advance_phase2_entry state=0 target=FUN_0040e1c0");
+                gpm2_input_tracef("racepanel_write dword6ba640=0 copy6be738=%u states=%u,%u,%u bits=0x%x",
+                                  gpm2_input.dword6be738, state0, state1, state2, bits);
+                gpm2_input_tracef("racepanel_create FUN_00405b30 width=0x180 height=0xc0 draw=0x40e2d0 action=0x40e390 title_res=0x12b6 controlled=1");
+                gpm2_input_tracef("racepanel_rows count=3 x=30,78,126 y=0xb4 state0=%u state1=%u state2=%u controlled=1",
+                                  state0, state1, state2);
             } else if (local4 == 1) {
                 gpm2_input_tracef("game_advance_phase2_entry state=1 target=race_setup_gate controlled=1");
             } else if (local4 == 2) {
