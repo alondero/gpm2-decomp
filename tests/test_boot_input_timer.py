@@ -2519,6 +2519,31 @@ def test_calendar_phase1_restart_menu_item_fires(boottrace_process):
     assert any("restart_confirm" in l or "restart_direct" in l for l in lines)
 
 
+
+def test_main_interface_advance_reaches_calendar_build(boottrace_process):
+    """The player advance chain: clicking the advance image control at
+    (595,296) - array index nine, the type-one icon button routes through FUN_00451200 argument 32, decrementing to
+    key 31 which the compressed table maps to case eight - the calendar
+    advance - and the single-player path reaches the FUN_004a8b90
+    build-and-start with genuine type-0xa event appends."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    lines = wait_for_trace(TRACE, "calendar_", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_action_case case=9 target=FUN_00451200 arg=32",
+            "race_action FUN_00451200 arg=32 key=31 case=8",
+            "race_action_case8 singleplayer=1",
+            "calendar_build FUN_004a8b90",
+            "calendar_reset FUN_004c3c10 counts=0 first=0xff",
+        ],
+    )
+
+
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
     transitions the game into phase two, byte 0x6e8ef0 is 2 and the

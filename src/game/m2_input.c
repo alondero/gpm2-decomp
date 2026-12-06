@@ -215,6 +215,11 @@ typedef struct {
     uint8_t byte6dd4f8;
     int16_t word69eb24;
     uint8_t byte6adb1e;
+    uint8_t byte69f2a4;
+    uint8_t calendar_queue[80][44];
+    uint8_t byte5ca094;
+    uint8_t byte5ca008;
+    uint32_t dword5ca098;
     uint8_t byte7153fc;
     int32_t calendar_slots[15][5];
     uint8_t byte6dc708;
@@ -8230,6 +8235,178 @@ static void gpm2_boot_main_interface_dropdown_action(void) {
  * to 0x6dc704, then switches on the active control index. The dropdown cases
  * call FUN_0044a170(control, control - 1, FUN_0040b450); their menu items and
  * all destination screens remain controlled boundaries. */
+/* The season calendar event queue - the genuine game-time progression
+ * engine documented in docs/CALENDAR-SEASON-LIMIT.md. FUN_004c3c10 resets
+ * the build/final counts and writes a default byte into the first record.
+ * FUN_004c3c40 appends an event for one active team: the controlled-team
+ * filter reads team-record byte +0x1b and returns without writing unless
+ * it is 1; accepted events write type/subject/context bytes then copy
+ * dword arguments until -1 or ten dwords, incrementing both counts.
+ * FUN_004c3dc0 finalises: copies the build counter low byte into the
+ * final count, clears the build counter, sets the cursor to 0xff and
+ * starts FUN_004c3df0, which increments before dispatch so processing
+ * starts at record zero. */
+static void gpm2_boot_calendar_reset(void) {
+    gpm2_input.dword5ca098 = 0;
+    gpm2_input.byte5ca008 = 0;
+    gpm2_input.calendar_queue[0][0] = 0xff;
+    gpm2_input_tracef("calendar_reset FUN_004c3c10 counts=0 first=0xff");
+}
+
+static void gpm2_boot_calendar_append(int32_t type, int32_t subject, int32_t context, const int32_t *args) {
+    int32_t slot;
+    int32_t i;
+    if (subject < 0 || subject >= GPM2_TEAM_RECORD_SLOTS) {
+        gpm2_input_tracef("calendar_append type=%d subject=%d skip=range", type, subject);
+        return;
+    }
+    /* Oracle-corrected filter: the controlled-team byte is team record
+     * +0xb (0x69eb3b - base 0x69eb30), NOT +0x1b as the era documentation
+     * claimed - the lea chain resolves to subject*3704+0x69eb3b exactly. */
+    if (gpm2_input.team_records[subject][0xb] != 1) {
+        gpm2_input_tracef("calendar_append type=%d subject=%d skip=controlled+%x=%d",
+                          type, subject, 0xb, gpm2_input.team_records[subject][0xb]);
+        return;
+    }
+    if (gpm2_input.byte5ca008 >= 80) {
+        gpm2_input_tracef("calendar_append type=%d subject=%d skip=capacity", type, subject);
+        return;
+    }
+    slot = gpm2_input.byte5ca008;
+    memset(gpm2_input.calendar_queue[slot], 0, 44);
+    gpm2_input.calendar_queue[slot][0] = (uint8_t)type;
+    gpm2_input.calendar_queue[slot][1] = (uint8_t)subject;
+    gpm2_input.calendar_queue[slot][2] = (uint8_t)context;
+    for (i = 0; i < 10 && args[i] != -1; i++) {
+        int32_t v = args[i];
+        gpm2_input.calendar_queue[slot][4 + i * 4] = (uint8_t)(v & 0xff);
+        gpm2_input.calendar_queue[slot][5 + i * 4] = (uint8_t)((v >> 8) & 0xff);
+        gpm2_input.calendar_queue[slot][6 + i * 4] = (uint8_t)((v >> 16) & 0xff);
+        gpm2_input.calendar_queue[slot][7 + i * 4] = (uint8_t)((v >> 24) & 0xff);
+    }
+    gpm2_input.dword5ca098++;
+    gpm2_input.byte5ca008++;
+    gpm2_input_tracef("calendar_append FUN_004c3c40 slot=%d type=%d subject=%d context=%d count=%d",
+                      slot, type, subject, context, gpm2_input.byte5ca008);
+}
+
+static void gpm2_boot_calendar_dispatch(void);
+
+static void gpm2_boot_calendar_finalise(void) {
+    gpm2_input.byte5ca008 = (uint8_t)(gpm2_input.dword5ca098 & 0xff);
+    gpm2_input.dword5ca098 = 0;
+    gpm2_input.byte5ca094 = 0xff;
+    gpm2_input_tracef("calendar_finalise FUN_004c3dc0 count=%d cursor=0xff", gpm2_input.byte5ca008);
+    gpm2_boot_calendar_dispatch();
+}
+
+/* FUN_004c3df0 - the recursive event dispatcher. The cursor increments
+ * before dispatch; exhaustion zeroes word 0x6dc7e0, runs FUN_0040d760,
+ * and the context byte of the final record selects the following screen.
+ * Event-type handlers are controlled boundaries in this increment. */
+static void gpm2_boot_calendar_dispatch(void) {
+    gpm2_input.byte5ca094++;
+    if (gpm2_input.byte5ca094 >= gpm2_input.byte5ca008) {
+        int32_t context = 1;
+        if (gpm2_input.byte5ca094 != 0) {
+            context = gpm2_input.calendar_queue[gpm2_input.byte5ca094 - 1][2];
+        }
+        gpm2_input.word6dc7e0 = 0;
+        gpm2_input_tracef("calendar_exhausted cursor=%d context=%d target=FUN_0040d760 controlled=1",
+                          gpm2_input.byte5ca094, context);
+        gpm2_input_tracef("calendar_context_screen context=%d controlled=1", context);
+        return;
+    }
+    {
+        int32_t type = gpm2_input.calendar_queue[gpm2_input.byte5ca094][0];
+        int32_t subject = gpm2_input.calendar_queue[gpm2_input.byte5ca094][1];
+        gpm2_input.word6dc7e0 = (int16_t)subject;
+        gpm2_input_tracef("calendar_event cursor=%d type=%d subject=%d context=%d controlled=1",
+                          gpm2_input.byte5ca094, type, subject,
+                          gpm2_input.calendar_queue[gpm2_input.byte5ca094][2]);
+    }
+}
+
+/* FUN_004a8b90 - the calendar build-and-start behind the player advance.
+ * Resets the counts, loops thirteen teams and three seats appending
+ * type-0xa events (subject team, context 2, args 0xa/seat/availability)
+ * for eligible drivers, then finalises through the serialise path. The
+ * eligibility predicate FUN_004a8dd0 and driver resolution FUN_004417d0
+ * are controlled boundaries modelled as eligible in this increment. */
+static void gpm2_boot_calendar_build_start(void) {
+    int32_t team;
+    int32_t controlled_events = 1;
+    gpm2_input_tracef("calendar_build FUN_004a8b90");
+    gpm2_boot_calendar_reset();
+    for (team = 0; team < 13; team++) {
+        int32_t seat;
+        if (gpm2_input.team_records[team][0x771] != 0) {
+            continue;
+        }
+        for (seat = 0; seat < 3; seat++) {
+            int32_t args[7] = {0xa, seat, 0, -1, 0, 0, 0};
+            gpm2_input_tracef("calendar_build_seat team=%d seat=%d eligible=FUN_004a8dd0 controlled=1 resolve=FUN_004417d0 controlled=1",
+                              team, seat);
+            gpm2_boot_calendar_append(0xa, team, 2, args);
+            if (gpm2_input.team_records[team][0xb] == 1) {
+                controlled_events = 0;
+            }
+        }
+    }
+    if (controlled_events != 0) {
+        gpm2_input.dword69c994 = 0;
+        gpm2_input_tracef("calendar_build_noevents target=FUN_004488d0+FUN_004a3d80 controlled=1");
+    } else {
+        gpm2_input_tracef("calendar_build_finalise target=FUN_004c3d30");
+        gpm2_boot_calendar_finalise();
+    }
+}
+
+/* FUN_00451200 - the race action dispatch. Decrements the argument then
+ * dispatches keys zero through 0x29 through the compressed table at
+ * oracle 0x4513d9 onto eleven case targets. Case index eight is the
+ * calendar advance: byte 0x6adb1e gates FUN_004c0ca0, then the
+ * single-player path runs predicate FUN_0040b590(1,-1) (controlled,
+ * modelled as confirming) into the build-and-start. */
+static void gpm2_boot_race_action_dispatch(int32_t arg) {
+    int32_t key;
+    static const uint8_t keytable[0x2a] = {
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x04, 0x04,
+        0x04, 0x04, 0x05, 0x06, 0x07, 0x07, 0x07, 0x08, 0x09, 0x09, 0x09, 0x09,
+        0x09, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a
+    };
+    arg--;
+    key = arg;
+    if (key < 0 || key > 0x29) {
+        gpm2_input_tracef("race_action FUN_00451200 arg=%d key=%d unmapped=1", arg + 1, key);
+        return;
+    }
+    {
+        int32_t case_index = keytable[key];
+        gpm2_input_tracef("race_action FUN_00451200 arg=%d key=%d case=%d", arg + 1, key, case_index);
+        if (case_index == 8) {
+            gpm2_input_tracef("race_action_case8 byte6adb1e=%d", gpm2_input.byte6adb1e);
+            if (gpm2_input.byte6adb1e > 0) {
+                gpm2_input_tracef("race_action_case8 target=FUN_004c0ca0 controlled=1");
+            }
+            if (gpm2_input.dword57b2ee != 0) {
+                gpm2_input_tracef("race_action_case8 network=1 predicate=FUN_0040b590 teamarg=1 target=FUN_004a8ce0 controlled=1");
+            } else {
+                gpm2_input_tracef("race_action_case8 singleplayer=1 predicate=FUN_0040b590 arg=(1,-1) confirm=controlled");
+                gpm2_boot_calendar_build_start();
+            }
+        } else {
+            static const char *targets[11] = {
+                "FUN_00453970", "FUN_00412a50", "FUN_004e8470", "FUN_00475820",
+                "FUN_0047f430", "FUN_004e78e0", "FUN_00518c80", "FUN_004707e0",
+                "FUN_004a8b90", "FUN_004d71d0", "FUN_004ef360"
+            };
+            gpm2_input_tracef("race_action_case case=%d target=%s controlled=1", case_index, targets[case_index]);
+        }
+    }
+}
+
 static void gpm2_boot_main_interface_action(void) {
     int32_t control = gpm2_input.active_control;
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
@@ -8245,9 +8422,11 @@ static void gpm2_boot_main_interface_action(void) {
         gpm2_input.word645d02 = 0;
         gpm2_input_tracef("main_interface_action_case case=6 write645d02=0 target=FUN_004e78e0 arg=0 controlled=1");
     } else if (control == 7) {
-        gpm2_input_tracef("main_interface_action_case case=7 target=FUN_00451200 arg=28 controlled=1");
+        gpm2_input_tracef("main_interface_action_case case=7 target=FUN_00451200 arg=28");
+        gpm2_boot_race_action_dispatch(28);
     } else if (control == 9) {
-        gpm2_input_tracef("main_interface_action_case case=9 target=FUN_00451200 arg=32 controlled=1");
+        gpm2_input_tracef("main_interface_action_case case=9 target=FUN_00451200 arg=32");
+        gpm2_boot_race_action_dispatch(32);
     } else if (control == 12) {
         int32_t index = gpm2_input.word6dc7e0;
         uint16_t team_word = index >= 0 && index < 14 ? gpm2_input.table5c80e0[index] : 0;

@@ -92,7 +92,7 @@ Only the following structure is currently proven:
 
 
 
-`FUN_004c3c40` first reads the subject team's status byte at team-record offset `+0x1b`. If that byte is not 1 (controlled), the function returns without writing or incrementing either count. For an accepted controlled-team event it writes type, subject and context bytes, then copies dword arguments until `-1` or ten dwords. `FUN_004cbc60` copies all eleven dwords of a complete 44-byte record and does not perform the controlled-team check.
+`FUN_004c3c40` first reads the subject team's controlled byte at team-record offset `+0xb` (corrected from `+0x1b`: the byte-pinned filter at 0x4c3c6c reads `[subject*3704+0x69eb3b]`, and 0x69eb3b minus team base 0x69eb30 is exactly 0xb). If that byte is not 1 (controlled), the function returns without writing or incrementing either count. For an accepted controlled-team event it writes type, subject and context bytes, then copies dword arguments until `-1` or ten dwords. `FUN_004cbc60` copies all eleven dwords of a complete 44-byte record and does not perform the controlled-team check.
 
 
 
@@ -125,7 +125,7 @@ One complete overflowing record occupies `0x005caf40` through `0x005caf6b`. It t
 
 `FUN_004cbb90` is the controlled-team network replication wrapper. It performs two checks before sending:
 
-1. the subject team status byte at team offset `+0x1b` must be 1 (controlled);
+1. the subject team controlled byte at team offset `+0xb` must be 1 (controlled);
 2. the subject team index must be non-zero.
 
 It then packs a complete `0x2c`-byte calendar record locally: type, subject and mode bytes followed by up to ten dword arguments, stopping after `-1` or ten dwords. If networking is enabled it sends message type `0x53` through `FUN_00506c40` with exactly `0x2c` bytes.

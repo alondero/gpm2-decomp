@@ -13869,6 +13869,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov eax,ds:0x6e932c; push eax; call 0x44d760 - restart yes/no dialog
         self.assert_bytes_at_va(0x00411807, bytes.fromhex("a1 2c 93 6e 00 50 e8 4e bf 03 00"))
 
+    def test_calappend_filter_4c3c6c_oracle_bytes(self):
+        # mov al,[eax*4+0x69eb3b]; and eax,0xff; cmp eax,1 - controlled-team filter reads team+0xb NOT +0x1b
+        self.assert_bytes_at_va(0x004C3C6C, bytes.fromhex("8a 04 85 3b eb 69 00 25 ff 00 00 00"))
+
+    def test_calappend_inc_4c3d19_oracle_bytes(self):
+        # inc dword ds:0x5ca098 - build counter increment
+        self.assert_bytes_at_va(0x004C3D19, bytes.fromhex("ff 05 98 a0 5c 00"))
+
+    def test_caldispatch_cursor_4c3e03_oracle_bytes(self):
+        # inc byte ds:0x5ca094 - dispatcher cursor increment before dispatch
+        self.assert_bytes_at_va(0x004C3E03, bytes.fromhex("fe 05 94 a0 5c 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
