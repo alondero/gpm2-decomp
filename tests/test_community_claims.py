@@ -13941,6 +13941,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # cmp dword ds:0x717610,0 - action callback master gate
         self.assert_bytes_at_va(0x00426A79, bytes.fromhex("83 3d 10 76 71 00 00"))
 
+    def test_calexhaust_cmp_4c403d_oracle_bytes(self):
+        # cmp [ebp-0x108],0/1/2 je chain - exhaustion context dispatch
+        self.assert_bytes_at_va(0x004C403D, bytes.fromhex("83 bd f8 fe ff ff 00 0f 84 a9 ff ff ff 83 bd f8 fe ff ff 01 0f"))
+
+    def test_calcontext2_clear_4c4024_oracle_bytes(self):
+        # mov dword ds:0x69c994,0 - context-two clear
+        self.assert_bytes_at_va(0x004C4024, bytes.fromhex("c7 05 94 c9 69 00 00 00 00"))
+
+    def test_calcontext1_controlled_4c3ecb_oracle_bytes(self):
+        # mov al,[eax*4+0x69eb3b]; cmp 1 - controlled-team scan in context one
+        self.assert_bytes_at_va(0x004C3ECB, bytes.fromhex("8a 04 85 3b eb 69 00 25 ff 00 00 00 83"))
+
 
 if __name__ == "__main__":
     unittest.main()

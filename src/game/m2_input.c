@@ -8471,7 +8471,30 @@ static void gpm2_boot_calendar_dispatch(void) {
         gpm2_input.word6dc7e0 = 0;
         gpm2_input_tracef("calendar_exhausted cursor=%d context=%d target=FUN_0040d760 controlled=1",
                           gpm2_input.byte5ca094, context);
-        gpm2_input_tracef("calendar_context_screen context=%d controlled=1", context);
+        /* Genuine exhaustion context dispatch (oracle 0x4c403d-0x4c4064):
+         * the context byte of the final record selects the following
+         * path. Context zero runs the FUN_00448530 path (multiplayer
+         * word copy then FUN_004d2020 + the main interface re-entry);
+         * context one scans thirteen teams for controlled entries
+         * (byte +0xb==1) examining dword +0x9bc; context two runs
+         * FUN_0042bf40, zeroes dword 0x69c994 and calls FUN_004a3d80.
+         * Leaf targets are controlled in this increment. */
+        if (context == 0) {
+            gpm2_input_tracef("calendar_context_screen context=0 target=FUN_00448530+FUN_004d2020+maininterface controlled=1");
+        } else if (context == 1) {
+            int32_t t;
+            for (t = 0; t < 13; t++) {
+                if (gpm2_input.team_records[t][0xb] == 1) {
+                    gpm2_input_tracef("calendar_context1_controlled team=%d field+0x9bc controlled=1", t);
+                }
+            }
+            gpm2_input_tracef("calendar_context_screen context=1 teamscan=done controlled=1");
+        } else if (context == 2) {
+            gpm2_input.dword69c994 = 0;
+            gpm2_input_tracef("calendar_context_screen context=2 target=FUN_0042bf40+FUN_004a3d80 dword69c994=0 controlled=1");
+        } else {
+            gpm2_input_tracef("calendar_context_screen context=%d unmapped=1", context);
+        }
         return;
     }
     {

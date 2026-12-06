@@ -2563,6 +2563,28 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "calendar_event cursor=1 type=10 subject=0 context=2 case=5",
         ],
     )
+    # Continuing twice more walks the remaining events: cursor two fires,
+    # then the cursor advances past the final record and the genuine
+    # exhaustion path runs - cursor equals count, word 0x6dc7e0 zeroes,
+    # and the context byte of the final record selects the following
+    # screen through FUN_0040d760 (controlled).
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 420)
+    lines = wait_for_trace(TRACE, "calendar_event cursor=2", process)
+    assert "calendar_event cursor=2 type=10 subject=0 context=2 case=5" in lines[-1] or any(
+        "calendar_event cursor=2" in l for l in lines)
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 420)
+    lines = wait_for_trace(TRACE, "calendar_exhausted", process)
+    assert_ordered(
+        lines,
+        [
+            "calendar_exhausted cursor=3 context=2 target=FUN_0040d760 controlled=1",
+            "calendar_context_screen context=2 target=FUN_0042bf40+FUN_004a3d80 dword69c994=0 controlled=1",
+        ],
+    )
 
 
 def test_calendar_arrow_key_navigation(boottrace_process):
