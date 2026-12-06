@@ -192,6 +192,8 @@ typedef struct {
     int32_t dropdown_control697444;
     uint32_t dword69c994;
     uint32_t dword69c998;
+    uint8_t row5_scan_records[78 * 174];
+    uint32_t row5_scan_matches[24];
     int32_t dword69c99c;
     int32_t dword680f60;
     int32_t dword68118c;
@@ -243,6 +245,7 @@ static void gpm2_boot_main_interface_entry(void);
 static void gpm2_boot_team_menu_dispatch(int32_t row);
 static void gpm2_boot_team_menu_entry(int32_t mode);
 static void gpm2_boot_team_menu_action(void);
+static void gpm2_boot_team_menu_row4_action(void);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
 
 static void gpm2_input_tracef(const char *format, ...) {
@@ -6344,6 +6347,10 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
  * share FUN_0041b090; row four copies the player-team word to 0x6e8b04,
  * writes byte eight and enters FUN_00413200; row five enters FUN_0041a990.
  * Destination entries stay controlled boundaries. */
+static void gpm2_boot_team_menu_row4_action(void) {
+    gpm2_input_tracef("team_menu_row4_action FUN_004148c0 active=%d controlled=1", gpm2_input.active_control);
+}
+
 static void gpm2_boot_team_menu_dispatch(int32_t row) {
     gpm2_input_tracef("team_menu_dispatch FUN_00412a50 row=%d", row);
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
@@ -6376,15 +6383,71 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
         gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
         gpm2_input_tracef("team_menu_row4_copy FUN_00403340 dest=0x715cd0 size=0x5280 controlled=1");
         gpm2_input_tracef("team_menu_row4_copy2 FUN_00403340 dest=0x715ce0 size=0xc004 controlled=1");
-        gpm2_input_tracef("team_menu_row4_tail target=FUN_00413280 controlled=1");
+        {
+            /* FUN_00413280 row-four population skeleton: registration
+             * draw FUN_004134c0 action FUN_004148c0 with the mode-ten
+             * fallback FUN_00407550 versus FUN_0040bd00; three keyed
+             * navigation controls - key 0x6e at (340,425), key 0x6c at
+             * (450,425), key 0x6f at (560,425), all key_index one -
+             * then three digit-keyed slot controls 0x31/0x32/0x33 at
+             * y 387 x positions 5/221/432 key_index zero, three
+             * FUN_00450010 mutations, the FUN_0044ead0 finalize, three
+             * FUN_004417d0 slot-data lookups and the LoadString text
+             * draw series. The action cascade and the text draws stay
+             * controlled boundaries this slice. */
+            int32_t index;
+            const char *fallback = (int32_t)gpm2_input.word645d02 == 0xa ? "FUN_00407550" : "FUN_0040bd00";
+            gpm2_input_tracef("team_menu_row4_init FUN_0044e0e0 draw=FUN_004134c0 action=FUN_004148c0 fallback=%s", fallback);
+            gpm2_input_control_init(gpm2_input_noop, "FUN_004134c0",
+                                    gpm2_boot_team_menu_row4_action, "FUN_004148c0",
+                                    gpm2_input_noop, fallback, 0);
+            index = gpm2_input_control_create_core(0, "", 340, 425, 3, 0x6e, 1, 0, 0);
+            gpm2_input_tracef("team_menu_row4_create index=%d key=110 x=340 y=425 keyindex=1", index);
+            index = gpm2_input_control_create_core(0, "", 450, 425, 3, 0x6c, 1, 0, 0);
+            gpm2_input_tracef("team_menu_row4_create index=%d key=108 x=450 y=425 keyindex=1", index);
+            index = gpm2_input_control_create_core(0, "", 560, 425, 3, 0x6f, 1, 0, 0);
+            gpm2_input_tracef("team_menu_row4_create index=%d key=111 x=560 y=425 keyindex=1", index);
+            index = gpm2_input_control_create_core(0, "", 5, 387, 3, 0x31, 0, 0, 0);
+            gpm2_input_tracef("team_menu_row4_create index=%d key=49 x=5 y=387 keyindex=0", index);
+            index = gpm2_input_control_create_core(0, "", 221, 387, 3, 0x32, 0, 0, 0);
+            gpm2_input_tracef("team_menu_row4_create index=%d key=50 x=221 y=387 keyindex=0", index);
+            index = gpm2_input_control_create_core(0, "", 432, 387, 3, 0x33, 0, 0, 0);
+            gpm2_input_tracef("team_menu_row4_create index=%d key=51 x=432 y=387 keyindex=0", index);
+            gpm2_input_tracef("team_menu_row4_tail mutations=3 finalize=FUN_0044ead0 slots=FUN_004417d0 textdraws controlled=1");
+        }
     } else if (row == 5) {
         gpm2_input_tracef("team_menu_entry_row5 target=FUN_0041a990");
         gpm2_input_tracef("team_menu_row5_entry FUN_0041a990");
         gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
         gpm2_input_tracef("team_menu_row5_copy FUN_00403340 dest=0x715d6c size=0x7bc0 controlled=1");
         gpm2_input.dword69c994 = 0;
-        gpm2_input_tracef("team_menu_row5_scan target=FUN_0041a8f0 controlled=1");
-        gpm2_input_tracef("team_menu_row5_entry_tail controlled=1");
+        {
+            /* FUN_0041a8f0 scan: seventy-eight iterations stride 174
+             * over the runtime byte table at 0x6adb21 - records whose
+             * byte at +0x6a is nonzero with the byte at +0 below 0xd
+             * collect their index into the match array at 0x6b7430 and
+             * the count returns. Flat model zeros yield count zero, so
+             * the genuine first-init path is the LoadString dialog
+             * pair at 0x1922/0xce through FUN_0044d760; the nonzero
+             * population with draw FUN_0041ab00 action FUN_0041aef0
+             * stays controlled until data populates the table. */
+            int32_t scanindex;
+            int32_t scanmatch = 0;
+            for (scanindex = 0; scanindex < 78; scanindex++) {
+                if (gpm2_input.row5_scan_records[scanindex * 174 + 0x6a] != 0 &&
+                    gpm2_input.row5_scan_records[scanindex * 174] < 0xd) {
+                    gpm2_input.row5_scan_matches[scanmatch] = (uint32_t)scanindex;
+                    scanmatch++;
+                }
+            }
+            gpm2_input.dword69c998 = (uint32_t)scanmatch;
+            gpm2_input_tracef("team_menu_row5_scan FUN_0041a8f0 count=%d", scanmatch);
+            if (scanmatch == 0) {
+                gpm2_input_tracef("team_menu_row5_entry_tail target=FUN_0044d760 dialog 0x1922 controlled=1");
+            } else {
+                gpm2_input_tracef("team_menu_row5_entry_tail target=FUN_0041ab00/FUN_0041aef0 controlled=1");
+            }
+        }
     } else {
         gpm2_input_tracef("team_menu_entry_row%d noop=1", row);
     }

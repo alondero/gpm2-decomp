@@ -1920,14 +1920,15 @@ def test_team_menu_row5_entry_prelude(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 570, 170)
     post_mouse(hwnd, WM_LBUTTONDOWN, 570, 170)
     post_mouse(hwnd, WM_LBUTTONUP, 570, 170)
-    lines = wait_for_trace(TRACE, "team_menu_row5_entry_tail controlled=1", process)
+    lines = wait_for_trace(TRACE, "team_menu_row5_entry_tail", process)
     assert_ordered(
         lines,
         [
             "team_menu_entry_row5 target=FUN_0041a990",
             "team_menu_row5_entry FUN_0041a990",
             "team_menu_row5_copy FUN_00403340 dest=0x715d6c size=0x7bc0 controlled=1",
-            "team_menu_row5_scan target=FUN_0041a8f0 controlled=1",
+            "team_menu_row5_scan FUN_0041a8f0 count=0",
+            "team_menu_row5_entry_tail target=FUN_0044d760 dialog 0x1922 controlled=1",
         ],
     )
 
@@ -1943,7 +1944,7 @@ def test_team_menu_row4_entry_prelude(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 570, 154)
     post_mouse(hwnd, WM_LBUTTONDOWN, 570, 154)
     post_mouse(hwnd, WM_LBUTTONUP, 570, 154)
-    lines = wait_for_trace(TRACE, "team_menu_row4_tail target=FUN_00413280 controlled=1", process)
+    lines = wait_for_trace(TRACE, "team_menu_row4_tail", process)
     assert_ordered(
         lines,
         [
@@ -1952,6 +1953,11 @@ def test_team_menu_row4_entry_prelude(boottrace_process):
             "team_menu_row4_zero write6b7570=0",
             "team_menu_row4_copy FUN_00403340 dest=0x715cd0 size=0x5280 controlled=1",
             "team_menu_row4_copy2 FUN_00403340 dest=0x715ce0 size=0xc004 controlled=1",
+            "team_menu_row4_init FUN_0044e0e0 draw=FUN_004134c0 action=FUN_004148c0 fallback=FUN_0040bd00",
+            "team_menu_row4_create index=1 key=110 x=340 y=425 keyindex=1",
+            "team_menu_row4_create index=4 key=49 x=5 y=387 keyindex=0",
+            "team_menu_row4_create index=6 key=51 x=432 y=387 keyindex=0",
+            "team_menu_row4_tail mutations=3 finalize=FUN_0044ead0 slots=FUN_004417d0 textdraws controlled=1",
         ],
     )
 

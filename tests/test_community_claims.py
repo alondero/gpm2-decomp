@@ -413,6 +413,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041D090, bytes.fromhex("c6 05 28 3d 6b 00 01"))
         self.assert_bytes_at_va(0x0041D0B3, bytes.fromhex("66 ff 8c 41 fc c4 6a"))
 
+        # FUN_0041a8f0 row-five scan: the seventy-eight iteration bound,
+        # the record byte tests and the match-array store.
+        self.assert_bytes_at_va(0x0041A90F, bytes.fromhex("83 7d f8 4e"))
+        self.assert_bytes_at_va(0x0041A92B, bytes.fromhex("0f be 80 8b db 6a 00"))
+        self.assert_bytes_at_va(0x0041A957, bytes.fromhex("83 f8 0d"))
+        self.assert_bytes_at_va(0x0041A966, bytes.fromhex("89 04 8d 30 74 6b 00"))
+
+        # FUN_00413280 row-four population: the mode-ten fallback and draw
+        # registration pushes plus the keyed creation immediates.
+        self.assert_bytes_at_va(0x00413299, bytes.fromhex("68 50 75 40 00"))
+        self.assert_bytes_at_va(0x004132A3, bytes.fromhex("68 c0 34 41 00"))
+        self.assert_bytes_at_va(0x004132F4, bytes.fromhex("6a 6e"))
+        self.assert_bytes_at_va(0x00413338, bytes.fromhex("6a 6c"))
+        self.assert_bytes_at_va(0x004133C0, bytes.fromhex("6a 31"))
+        self.assert_bytes_at_va(0x004133C4, bytes.fromhex("68 83 01 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
