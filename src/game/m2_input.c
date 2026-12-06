@@ -145,6 +145,8 @@ typedef struct {
     uint8_t cheat_index6ba6e3;
     uint8_t byte6ba645;
     uint16_t word645d02;
+    uint16_t word66e508;
+    uint8_t byte715080;
     int16_t word6dc7e0;
     int32_t dword693210;
     int32_t dword693214;
@@ -8551,6 +8553,7 @@ static void gpm2_boot_calendar_finalise(void) {
  * continue control key 0x400d at rect (570,409), and when the session
  * word 0x645d02 is 0xa a second control key 0x72 at rect (500,409);
  * otherwise FUN_004508b0 runs (controlled). */
+static void gpm2_boot_race_weekend_entry(int32_t arg);
 static void gpm2_boot_race_screen_action(void);
 
 static void gpm2_boot_race_screen_entry(void) {
@@ -8568,6 +8571,101 @@ static void gpm2_boot_race_screen_entry(void) {
     } else {
         gpm2_input_tracef("race_screen_alt FUN_004508b0 controlled=1");
     }
+}
+
+/* FUN_0050bf00/FUN_0050bf20 - the race-weekend launcher and body. The
+ * launcher wraps the body through the FUN_004a2050 driver. The body is
+ * genuine oracle structure: buffer setup FUN_00411d80(0x71bed0,0x104),
+ * the stream sync FUN_0042bf40, then the mode word 0x66e508 bit-3 test
+ * selects FUN_0050bfa0 (bit set - the arg-2 practice path: randomised
+ * weather and the stride-0x4c table increments) versus FUN_0050cd80
+ * (bit clear - the race path); byte 0x715080 set to 0xff; then bit 3
+ * CLEAR calls the post-session screen FUN_004a77e0 - the screen whose
+ * continue action runs the calendar generator - while bit set runs the
+ * indirect 0x720898 path plus FUN_0051fc00. Session bodies are
+ * controlled seams; the branching is genuine. */
+static void gpm2_boot_race_weekend_launcher(void);
+static void gpm2_boot_post_session_screen(void);
+static void gpm2_boot_generator_segment(void);
+
+/* FUN_004a8080 - the post-session action callback. Gated on the active
+ * control dword 0x717610 being nonzero: cleanup helpers, the buffer
+ * setup, byte 0x66dc37 cleared, then FUN_004a80f0 (the 0x27-iteration
+ * driver loop scanning byte +0x514 of stride-0x66c records against
+ * values 5/0x19) and THE GENERATOR FUN_004b82a0 - the genuine segment
+ * regeneration - then FUN_004a3cf0. This is the loop-closing path:
+ * race weekend -> post-session continue -> next calendar segment. */
+static void gpm2_boot_post_session_action(void) {
+    if (gpm2_input.active_control == 0) {
+        return;
+    }
+    gpm2_input_tracef("post_session_action FUN_004a8080 active=%d cleanup=FUN_004b3430+FUN_004076a0+FUN_00407920 controlled=1",
+                      gpm2_input.active_control);
+    gpm2_input_tracef("post_session_driverloop FUN_004a80f0 count=0x27 controlled=1");
+    gpm2_boot_generator_segment();
+    gpm2_input_tracef("post_session_tail target=FUN_004a3cf0 controlled=1");
+}
+
+/* FUN_004a77e0 - the post-session screen. dword 0x69c994 zeroed, byte
+ * 0x6610f8 zeroed, the control triple (draw 0x407550, action FUN_004a8080,
+ * refresh FUN_004a7c00) and the continue control key 0x400d at rect
+ * (570,409) - same geometry as the race screen family. */
+static void gpm2_boot_post_session_screen(void) {
+    int32_t index;
+    gpm2_input.dword69c994 = 0;
+    gpm2_input_tracef("post_session_screen FUN_004a77e0 dword69c994=0 byte6610f8=0");
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00407550",
+                            gpm2_boot_post_session_action, "FUN_004a8080",
+                            gpm2_input_noop, "FUN_004a7c00", 1);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+    gpm2_input_tracef("post_session_control index=%d rect=(570,409) key=0x400d", index);
+}
+
+static void gpm2_boot_race_weekend_body(void) {
+    int32_t bitset = ((uint16_t)gpm2_input.word66e508 & 0x8) ? 1 : 0;
+    gpm2_input_tracef("race_weekend_body FUN_0050bf20 buffersetup=FUN_00411d80 sync=FUN_0042bf40 genuine=1");
+    gpm2_input_tracef("race_weekend_session bit3=%d target=%s controlled=1",
+                      bitset, bitset ? "FUN_0050bfa0" : "FUN_0050cd80");
+    gpm2_input.byte715080 = (uint8_t)0xff;
+    if (!bitset) {
+        gpm2_boot_post_session_screen();
+    } else {
+        gpm2_input_tracef("race_weekend_bit3set indirect=0x720898+FUN_0051fc00 controlled=1");
+    }
+}
+
+static void gpm2_boot_race_weekend_launcher(void) {
+    gpm2_input_tracef("race_weekend_launcher FUN_0050bf00 driver=FUN_004a2050 body=FUN_0050bf20");
+    gpm2_boot_race_weekend_body();
+}
+
+/* FUN_00480000 - the race-weekend entry. Genuine oracle logic: arguments
+ * 4 or 8 clear the mode word 0x66e508, argument 2 sets bit 3 (the bit the
+ * launcher body FUN_0050bf20 tests to select between the post-session
+ * screen path and the direct path); then FUN_004a8720 and FUN_00518b90
+ * run, the stream pointer copies, the argument lands in dword 0x69c994,
+ * and the session setup runs - weather byte 0x66d3b6 derived through the
+ * random helper 0x539bb8 keyed on the race index, session state bytes
+ * zeroed, and either the practice/qualifying setup FUN_00488930 or the
+ * race setup FUN_00489800 depending on the argument. The setup internals
+ * are controlled seams in this increment; entry structure is genuine. */
+static void gpm2_boot_race_weekend_entry(int32_t arg) {
+    if (arg == 4 || arg == 8) {
+        gpm2_input.word66e508 = 0;
+    } else if (arg == 2) {
+        gpm2_input.word66e508 = (int16_t)(gpm2_input.word66e508 | 0x8);
+    }
+    gpm2_input_tracef("race_weekend FUN_00480000 arg=%d modeword66e508=0x%x helpers=FUN_004a8720+FUN_00518b90 controlled=1",
+                      arg, (uint16_t)gpm2_input.word66e508);
+    gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+    gpm2_input.dword69c994 = arg;
+    gpm2_input_tracef("race_weekend_session_setup FUN_00480090 dword69c994=%d weather_setup controlled=1", arg);
+    if (arg == 4 || arg == 8) {
+        gpm2_input_tracef("race_weekend_racesetup target=FUN_00489800 controlled=1");
+    } else {
+        gpm2_input_tracef("race_weekend_practicesetup target=FUN_00488930 controlled=1");
+    }
+    gpm2_boot_race_weekend_launcher();
 }
 
 /* FUN_004e8d00 - the race screen action callback. Dispatches on the
@@ -8592,7 +8690,7 @@ static void gpm2_boot_race_screen_action(void) {
             gpm2_input_tracef("race_screen_resume FUN_004c3df0");
             gpm2_boot_calendar_dispatch();
         } else {
-            gpm2_input_tracef("race_screen_raceweekend target=FUN_00480000 arg=1 session=%d controlled=1", session);
+            gpm2_boot_race_weekend_entry(1);
         }
     } else if (control == 2) {
         gpm2_input_tracef("race_screen_case2 recordcompare=0x64 targets=FUN_00450ad0/FUN_00521050 controlled=1");

@@ -677,6 +677,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004A8EA9, bytes.fromhex("d3 e0 09 45 fc e9 7f ff ff ff 8b 45"))
         self.assert_bytes_at_va(0x004A8ED2, bytes.fromhex("81 4d fc 00 00 00 10 c7 45 f4"))
 
+    def test_loop_closing_chain_bytes(self):
+        self.assert_bytes_at_va(0x0050BF06, bytes.fromhex("6a 00 68 20 bf 50 00 e8"))
+        self.assert_bytes_at_va(0x0050BF45, bytes.fromhex("a8 08 0f 84 0a 00 00 00"))
+        self.assert_bytes_at_va(0x0050BF6B, bytes.fromhex("a8 08 0f 85 0a 00 00 00"))
+        self.assert_bytes_at_va(0x004A80BB, bytes.fromhex("e8 30 00 00 00 e8 db 01 01 00"))
+        self.assert_bytes_at_va(0x004A8086, bytes.fromhex("83 3d 10 76 71 00 00 0f"))
+
+    def test_race_weekend_entry_mode_logic_bytes(self):
+        self.assert_bytes_at_va(0x00480039, bytes.fromhex("66 c7 05 08 e5 66 00 00 00"))
+        self.assert_bytes_at_va(0x00480053, bytes.fromhex("66 a1 08 e5 66 00 83 c8 08 66 a3"))
+        self.assert_bytes_at_va(0x00480076, bytes.fromhex("8b 45 08 a3 94 c9 69 00 e8"))
+
     def test_race_screen_entry_and_action_bytes(self):
         self.assert_bytes_at_va(0x004E8656, bytes.fromhex("c7 05 9c c9 69 00 00 00 00 00 68"))
         self.assert_bytes_at_va(0x004E869D, bytes.fromhex("0f bf 05 02 5d 64 00 83 f8"))
