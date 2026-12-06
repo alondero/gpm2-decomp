@@ -2855,6 +2855,49 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
     )
 
 
+def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
+    """Full progression evidence: ending sessions one through four in turn
+    advances byte66dc37 to five, and the fifth session then simulates with
+    genuine mode-five arithmetic - the session-mode byte feeding the tick
+    wiring comes from the progression itself, with no test seam."""
+    import os
+    import re
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    import time as _time
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "race_session_ready", process)
+    for _ in range(4):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.4)
+    lines = wait_for_trace(TRACE, "write_session_type inc byte66dc37=5", process)
+    assert_ordered(
+        lines,
+        [
+            "write_session_type inc byte66dc37=2",
+            "write_session_type inc byte66dc37=3",
+            "write_session_type inc byte66dc37=4",
+            "write_session_type inc byte66dc37=5",
+        ],
+    )
+    for _ in range(700):
+        post_key(hwnd, 0x113, 1)
+    wait_for_trace(TRACE, "race_progress minute=1", process, timeout=20)
+    text = TRACE.read_text(encoding="latin-1")
+    progress = [ln for ln in text.splitlines() if "race_progress minute=" in ln]
+    assert progress, "the fifth session produced no sim progress"
+    mode5 = [ln for ln in progress if "mode=5" in ln]
+    assert mode5, f"no progress lines ran in mode five: {progress[-1] if progress else 'none'}"
+
+
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
     """Mode-5 finish cascade: with the session-mode test seam forcing
     byte66dc37=5 (the genuine weekend progression to the race session
