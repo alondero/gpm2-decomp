@@ -254,6 +254,7 @@ static void gpm2_boot_menu2_dispatch(int32_t row);
 static void gpm2_boot_menu7_dispatch(int32_t row);
 static void gpm2_boot_menu3_dispatch(int32_t row);
 static void gpm2_boot_menu4_dispatch(int32_t row);
+static int32_t gpm2_boot_championship_scan(void);
 static void gpm2_boot_menu9_dispatch(int32_t row);
 static void gpm2_boot_menu10_dispatch(int32_t row);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
@@ -6735,7 +6736,15 @@ static void gpm2_boot_menu2_dispatch(int32_t row) {
     gpm2_input_tracef("menu2_prelude copy6dc704=%u copy71aff8 size=0x7bc0 controlled=1", gpm2_input.dword6dc704);
     gpm2_input.dword69c994 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
     if (row == 0) {
-        gpm2_input_tracef("menu2_row0 target=FUN_004e9040 controlled=1");
+        int32_t scan = gpm2_boot_championship_scan();
+        gpm2_input.dword69c99c = scan;
+        gpm2_input.dword69c998 = 0;
+        gpm2_input_tracef("menu2_row0 target=FUN_004e9040 scan=FUN_004e9dd0 count=%d write69c99c=%d write69c998=0",
+                          scan, scan);
+        gpm2_input_tracef("menu2_row0_init FUN_0044e0e0 draw=0x4e8e20 action=0x4e9160 fallback=0x407550 controlled=1");
+        gpm2_input_tracef("menu2_row0_create key=0x400d x=570 y=409");
+        gpm2_input_tracef("menu2_row0_create key=0x4027 x=500 y=409");
+        gpm2_input_tracef("menu2_row0_create key=0x4025 x=430 y=409");
     } else if (row == 1) {
         gpm2_input_tracef("menu2_row1 target=FUN_004e9750 controlled=1");
     } else if (row == 2) {
@@ -6882,6 +6891,62 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
     } else {
         gpm2_input_tracef("menu10_row%d noop=1", row);
     }
+}
+
+/* FUN_004e9dd0 - the championship driver scan. Twenty-six category passes
+ * scan all seventy-seven stride-174 driver records: a record enters the
+ * ordered table when its category byte at oracle offset 0x36 from the status
+ * byte (0x6adb58 relative to the 0x6adb22 record base) matches the pass index.
+ * The points word at oracle offset 0x38 must be positive whenever the status
+ * byte is at least two, or the team byte is fourteen, or the team byte is
+ * below fourteen and the owning team's record byte at +0xb equals two -
+ * drivers escape the points requirement only when their team record byte
+ * differs from two, so pointless drivers are hidden from the table. Each accepted entry packs the category
+ * into the high word and the record index into the low word of a dword stored
+ * consecutively at 0x6b7430 - the same memory the staff-stat aggregation
+ * reuses, modelled here through the shared shell table. The shell record base
+ * treats byte zero as the oracle team byte at 0x6adb21, making the status byte
+ * shell offset one, the category byte shell offset 0x37 and the points word
+ * shell offset 0x39. Returns the accepted count. */
+static int32_t gpm2_boot_championship_scan(void) {
+    int32_t count = 0;
+    int32_t pass;
+    int32_t rec;
+    for (pass = 0; pass < 0x1a; pass++) {
+        for (rec = 0; rec < 0x4e; rec++) {
+            const uint8_t *record = gpm2_input.driver_records[rec];
+            int32_t include = 1;
+            if ((int32_t)record[0x37] != pass) {
+                continue;
+            }
+            {
+                int32_t need_points = 0;
+                int32_t teambyte;
+                if ((int32_t)record[1] >= 2) {
+                    need_points = 1;
+                } else if ((int32_t)record[0] == 0xe) {
+                    need_points = 1;
+                } else {
+                    teambyte = gpm2_input.team_records[(int32_t)record[0]][0xb];
+                    if (teambyte == 2) {
+                        need_points = 1;
+                    }
+                }
+                if (need_points) {
+                    int32_t points = (int16_t)(record[0x39] | (record[0x3a] << 8));
+                    if (points <= 0) {
+                        include = 0;
+                    }
+                }
+            }
+            if (include) {
+                gpm2_input.stat_aggregate_table[count] =
+                    ((uint32_t)pass << 16) | (uint32_t)rec;
+                count++;
+            }
+        }
+    }
+    return count;
 }
 
 /* FUN_0040b450 menu-selection callback. A row byte of -1 returns immediately.

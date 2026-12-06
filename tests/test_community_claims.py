@@ -13370,6 +13370,26 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # jmp dword ptr [eax*4+0x4ef41c] - menu-ten compressed jump table
         self.assert_bytes_at_va(0x004EF415, bytes.fromhex("ff 24 85 1c f4 4e 00"))
 
+    def test_champscan_category_read_4e9e24_oracle_bytes(self):
+        # mov al,[eax+0x6adb58] - championship scan category byte at stride-174 record
+        self.assert_bytes_at_va(0x004E9E24, bytes.fromhex("8a 80 58 db 6a 00"))
+
+    def test_champscan_status_cmp_4e9e55_oracle_bytes(self):
+        # cmp eax,2 - status-byte points-check gate
+        self.assert_bytes_at_va(0x004E9E55, bytes.fromhex("83 f8 02"))
+
+    def test_champscan_teamcmp_4e9e7b_oracle_bytes(self):
+        # cmp eax,0xe - team-fourteen points-check gate
+        self.assert_bytes_at_va(0x004E9E7B, bytes.fromhex("83 f8 0e"))
+
+    def test_champscan_teamrec_read_4e9eb1_oracle_bytes(self):
+        # mov al,[eax*4+0x69eb3b] - team-record byte +0xb, confirming base 0x69eb30 stride 3704
+        self.assert_bytes_at_va(0x004E9EB1, bytes.fromhex("8a 04 85 3b eb 69 00"))
+
+    def test_champscan_pack_4e9ef4_oracle_bytes(self):
+        # shl eax,0x10 - the category high-word packing
+        self.assert_bytes_at_va(0x004E9EF4, bytes.fromhex("c1 e0 10 8b 4d fc"))
+
 
 if __name__ == "__main__":
     unittest.main()

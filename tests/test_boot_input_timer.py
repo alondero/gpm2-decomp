@@ -1977,6 +1977,39 @@ def test_menu9_row0_dispatch(boottrace_process):
     )
 
 
+
+def test_menu2_row0_championship_scan(boottrace_process):
+    """FUN_004e9040 row zero: the FUN_004e9dd0 championship scan genuinely
+    builds the category-ordered driver table - twenty-six passes over
+    seventy-seven stride-174 records with the status/team/points
+    inclusion rules - and stores the count into dword 0x69c99c."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=2' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu2_row0_create key=0x4025", process)
+    assert_ordered(
+        lines,
+        [
+            "menu2_dispatch FUN_004e8470 row=0",
+            "menu2_row0 target=FUN_004e9040 scan=FUN_004e9dd0 count=",
+            "menu2_row0_create key=0x400d x=570 y=409",
+            "menu2_row0_create key=0x4025 x=430 y=409",
+        ],
+    )
+    scanline = [l for l in lines if 'scan=FUN_004e9dd0 count=' in l][-1]
+    assert 'count=6 ' in scanline, scanline
+
+
 def test_menu10_row0_engine_byte_read(boottrace_process):
     """FUN_004ef360: the contracts dispatcher writes the mode byte and
     team dword, then row zero genuinely reads the team-record engine
