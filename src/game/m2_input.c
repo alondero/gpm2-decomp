@@ -9038,6 +9038,259 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80 init controlled=1");
 }
 
+static void gpm2_boot_load_hotbutts(void) {
+    uint8_t *destination = 0;
+    int32_t result;
+    if (gpm2_input.state != 0) {
+        destination = (uint8_t *)gpm2_input.state->allocations[7].pointer;
+    }
+    result = gpm2_m3_read_file(gpm2_input.loader, "hotbutts.edy", destination, 0xd480);
+    gpm2_input_tracef("loader file=hotbutts.edy bytes=54400 result=%d genuine=FUN_0042bf40", result);
+}
+
+static int32_t gpm2_boot_load_screen_pcx_no_present(const char *filename, uint32_t flags) {
+    gpm2_m2_render_state_t render;
+    int32_t decoded;
+    memset(&render, 0, sizeof(render));
+    decoded = 0;
+    if ((flags & 0x100u) == 0) {
+        decoded = gpm2_m2_render_screen_pcx(gpm2_input.state, gpm2_input.loader, &render, filename);
+        if (render.palette_valid && gpm2_input.state != 0) {
+            gpm2_platform_set_palette(gpm2_input.state->platform, render.palette);
+        }
+    }
+    return decoded;
+}
+
+static void gpm2_boot_blit_transparent_4091c0(int32_t sprite, int32_t x, int32_t y,
+                                               int32_t width, int32_t height,
+                                               const uint8_t *source) {
+    const uint8_t *at;
+    uint8_t *screen;
+    int32_t row;
+    int32_t column;
+    if (source == 0 || gpm2_input.state == 0 || sprite < 0) {
+        return;
+    }
+    if (x < 0 || x + width >= GPM2_SCREEN_WIDTH || y < 0 || y + height >= GPM2_PAINT_ROWS) {
+        return;
+    }
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (screen == 0) {
+        return;
+    }
+    at = source + height * width * sprite;
+    for (row = 0; row < height; row++) {
+        for (column = 0; column < width; column++) {
+            if (*at != 0) {
+                screen[(y + row) * GPM2_SCREEN_WIDTH + x + column] = *at;
+            }
+            at++;
+        }
+    }
+}
+
+static void gpm2_boot_hub_uppercase_411bf0(char *text) {
+    while (*text != 0) {
+        uint8_t c = (uint8_t)*text;
+        if (c > 0x7f) {
+            if (c == 0xe4) {
+                *text = (char)-60;
+            } else if (c == 0xe9) {
+                *text = (char)-23;
+            } else if (c == 0xf6) {
+                *text = (char)-10;
+            } else if (c == 0xfc) {
+                *text = (char)-4;
+            }
+        } else {
+            *text = (char)toupper(c);
+        }
+        text++;
+    }
+}
+
+static int32_t gpm2_boot_hub_text_width_50b630(uint8_t c) {
+    switch (c) {
+    case 0x20: return 0x0a;
+    case 0x2d: return 0x06;
+    case 0x31: return 0x08;
+    case 0x34: return 0x11;
+    case 0x41: return 0x11;
+    case 0x45: return 0x0b;
+    case 0x46: return 0x0b;
+    case 0x49: return 0x06;
+    case 0x4a: return 0x10;
+    case 0x4b: return 0x10;
+    case 0x4c: return 0x0b;
+    case 0x4d: return 0x13;
+    case 0x4e: return 0x10;
+    case 0x4f: return 0x0e;
+    case 0x51: return 0x0e;
+    case 0x52: return 0x0f;
+    case 0x54: return 0x0e;
+    case 0x56: return 0x0f;
+    case 0x57: return 0x14;
+    case 0x58: return 0x13;
+    case 0x59: return 0x12;
+    case 0x5a: return 0x0f;
+    case 0xe9: return 0x0b;
+    case 0xf3: return 0x0e;
+    default: return 0x0d;
+    }
+}
+
+static int32_t gpm2_boot_hub_text_glyph_50b630(uint8_t *character) {
+    int8_t signed_character;
+    if (*character == 0xe9) {
+        *character = (uint8_t)'E';
+    } else if (*character == 0xf3) {
+        *character = (uint8_t)'O';
+    }
+    signed_character = (int8_t)*character;
+    if (signed_character >= 0x41) {
+        return signed_character - 0x41;
+    }
+    if (signed_character >= 0x30 && signed_character <= 0x39) {
+        return signed_character - 0x16;
+    }
+    return 0x24;
+}
+
+static void gpm2_boot_hub_text_draw_50b630(const char *text, int32_t x, int32_t y, const char *role) {
+    char work[49];
+    const uint8_t *font = 0;
+    int32_t pen = x;
+    size_t index;
+    if (gpm2_input.state != 0) {
+        font = (const uint8_t *)gpm2_input.state->allocations[5].pointer;
+    }
+    strncpy(work, text != 0 ? text : "", sizeof(work) - 1);
+    work[sizeof(work) - 1] = 0;
+    gpm2_boot_hub_uppercase_411bf0(work);
+    if (role != 0) {
+        gpm2_input_tracef("weekend_hub_text role=%s x=%d y=%d text=%s", role, x, y, work);
+    } else {
+        gpm2_input_tracef("weekend_hub_text text=%s x=%d y=%d", work, x, y);
+    }
+    for (index = 0; work[index] != 0; index++) {
+        uint8_t character = (uint8_t)work[index];
+        int32_t width = gpm2_boot_hub_text_width_50b630(character);
+        int32_t glyph = gpm2_boot_hub_text_glyph_50b630(&character);
+        if (glyph >= 0 && glyph < 37) {
+            gpm2_boot_blit_transparent_4091c0(glyph, pen, y, 0x14, 0x10, font);
+        }
+        pen += width;
+    }
+}
+
+static void gpm2_boot_fill_rect_427b70(int32_t x, int32_t y, int32_t width, int32_t height, uint8_t colour) {
+    uint8_t *screen;
+    int32_t row;
+    int32_t column;
+    if (gpm2_input.state == 0) {
+        return;
+    }
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (screen == 0) {
+        return;
+    }
+    for (row = 0; row < height; row++) {
+        if (y + row < 0 || y + row >= GPM2_PAINT_ROWS) {
+            continue;
+        }
+        for (column = 0; column < width; column++) {
+            if (x + column >= 0 && x + column < GPM2_SCREEN_WIDTH) {
+                screen[(y + row) * GPM2_SCREEN_WIDTH + x + column] = colour;
+            }
+        }
+    }
+}
+
+static int32_t gpm2_boot_region_differs_from_background(int32_t x, int32_t y, int32_t width, int32_t height) {
+    uint8_t *screen;
+    const uint8_t *background;
+    int32_t row;
+    int32_t column;
+    if (gpm2_input.state == 0 || gpm2_input.state->background_buffer == 0) {
+        return 0;
+    }
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    background = gpm2_input.state->background_buffer;
+    if (screen == 0) {
+        return 0;
+    }
+    for (row = y; row < y + height; row++) {
+        for (column = x; column < x + width; column++) {
+            if (row >= 0 && row < GPM2_COMPOSITE_ROWS && column >= 0 && column < GPM2_SCREEN_WIDTH &&
+                screen[row * GPM2_SCREEN_WIDTH + column] != background[row * GPM2_SCREEN_WIDTH + column]) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static void gpm2_boot_session_hub_draw(void) {
+    static const int32_t light_x[6] = {0, 0x1b4, 0x170, 0x130, 0xf0, 0xb0};
+    static const char *session_text[5][2] = {
+        {"Free", "Practice"},
+        {"Qualifying", "Session"},
+        {"Pre-Race", "Warm Up"},
+        {"Formation", "Lap"},
+        {" ", "Race"}
+    };
+    uint32_t type = gpm2_input.byte66dc37 & 0xff;
+    uint8_t *dynamic_sprites = 0;
+    const uint8_t *hotbutts = 0;
+    uint8_t *framebuffer = 0;
+    char venue[21];
+    int32_t index;
+    int32_t y;
+    if (gpm2_input.state != 0) {
+        dynamic_sprites = (uint8_t *)gpm2_input.state->allocations[5].pointer;
+        hotbutts = (const uint8_t *)gpm2_input.state->allocations[7].pointer;
+        framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    }
+    gpm2_input_tracef("weekend_hub_draw FUN_0050b460 type=%d", (int)type);
+    gpm2_input_tracef("weekend_hub_background file=pit_boy.pcx flags=4 decoded=%d",
+                      gpm2_boot_load_screen_pcx_no_present("pit_boy.pcx", 4));
+    if (type == 5 && dynamic_sprites != 0) {
+        for (index = 0; index < 5; index++) {
+            gpm2_boot_blit_transparent_4091c0(index + 5, light_x[5 - index], 0x7c,
+                                               0x18, 0x1c, dynamic_sprites + 20000);
+        }
+        gpm2_input_tracef("weekend_hub_startlights count=5 source=stlites.edy");
+    }
+    if (framebuffer != 0 && gpm2_input.state != 0 && gpm2_input.state->background_buffer != 0) {
+        memcpy(gpm2_input.state->background_buffer, framebuffer, GPM2_BACKGROUND_BYTES);
+    }
+    gpm2_input_tracef("weekend_hub_framebuffer_copy FUN_004126e0 bytes=0x47b80");
+    gpm2_input.byte715080 = 0xff;
+    gpm2_input.byte6dd4f8 = 0xb;
+    memcpy(venue, gpm2_input.current_race_record, 20);
+    venue[20] = 0;
+    gpm2_boot_hub_text_draw_50b630(venue, 0x80, 0x15b, "venue");
+    y = 0x15a;
+    if (type >= 1 && type <= 5) {
+        for (index = 0; index < 2; index++) {
+            y += 0x1a;
+            gpm2_boot_hub_text_draw_50b630(session_text[type - 1][index], 0x80, y, 0);
+        }
+    }
+    y += 0x16;
+    gpm2_boot_fill_rect_427b70(0x80, y, 0x14, 0x14, 0x0b);
+    gpm2_boot_blit_transparent_4091c0((int32_t)gpm2_input.race_weather_target + 0x4e,
+                                       0x80, y, 0x14, 0x14, hotbutts);
+    gpm2_input_tracef("weekend_hub_weather sprite=0x%x x=128 y=%d",
+                      (int)gpm2_input.race_weather_target + 0x4e, y);
+    gpm2_input_tracef("weekend_hub_render_probe venue=%d session0=%d session1=%d weather=%d",
+                      gpm2_boot_region_differs_from_background(0x80, 0x15b, 0xc8, 0x10),
+                      gpm2_boot_region_differs_from_background(0x80, 0x174, 0x78, 0x10),
+                      gpm2_boot_region_differs_from_background(0x80, 0x18e, 0x78, 0x10),
+                      gpm2_boot_region_differs_from_background(0x80, y, 0x14, 0x14));
+}
+
 /* Start the active session after the genuine track-view hub control.
  * FUN_0050bab0 enters the session body; this shell keeps the modal body
  * compressed, but the timer ownership boundary is genuine: the sim tick
@@ -9226,12 +9479,30 @@ static void gpm2_boot_session_hub_screen(void) {
         gpm2_boot_race_weekend_body();
         return;
     }
+    {
+        uint8_t *dynamic_sprites = 0;
+        int32_t font_result;
+        int32_t lights_result;
+        if (gpm2_input.state != 0) {
+            dynamic_sprites = (uint8_t *)gpm2_input.state->allocations[5].pointer;
+        }
+        font_result = gpm2_m3_read_file(gpm2_input.loader, "pgmfont.edy", dynamic_sprites, 0x2e40);
+        gpm2_input_tracef("weekend_hub_assets file=pgmfont.edy bytes=0x2e40 result=%d", font_result);
+        lights_result = gpm2_m3_read_file(gpm2_input.loader, "stlites.edy",
+                                          dynamic_sprites != 0 ? dynamic_sprites + 20000 : 0, 0x1a40);
+        gpm2_input_tracef("weekend_hub_assets file=stlites.edy bytes=0x1a40 result=%d", lights_result);
+    }
     gpm2_input_tracef("weekend_hub_screen FUN_0050b100 type=%d draw=FUN_0050b460 action=FUN_0050bab0", (int)type);
-    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_0050b460",
+    gpm2_input_control_init(gpm2_boot_session_hub_draw, "FUN_0050b460",
                             gpm2_boot_session_hub_action, "FUN_0050bab0",
                             gpm2_input_noop, "FUN_00407550", 0);
     index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 7, 0);
     gpm2_input_tracef("weekend_hub_control index=%d rect=(570,409) key=0x400d image=7 genuine=1", index);
+    gpm2_input_screen_refresh();
+    if (gpm2_input.state != 0) {
+        gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
+    }
+    gpm2_input_tracef("weekend_hub_present type=%d", (int)type);
     gpm2_input.race_session_started = 0;
     gpm2_input.race_session_dialog_kind = 0;
     gpm2_input_tracef("weekend_hub_ready type=%d", (int)type);
@@ -9353,6 +9624,7 @@ static void gpm2_boot_post_session_screen(void) {
 static void gpm2_boot_race_weekend_body(void) {
     int32_t bitset = ((uint16_t)gpm2_input.word66e508 & 0x8) ? 1 : 0;
     gpm2_input_tracef("race_weekend_body FUN_0050bf20 buffersetup=FUN_00411d80 sync=FUN_0042bf40 genuine=1");
+    gpm2_boot_load_hotbutts();
     gpm2_input_tracef("race_weekend_session bit3=%d target=%s controlled=1",
                       bitset, bitset ? "FUN_0050bfa0" : "FUN_0050cd80");
     gpm2_input.byte715080 = (uint8_t)0xff;
@@ -10370,7 +10642,8 @@ static void gpm2_boot_main_menu(void) {
     gpm2_input.menu_word_716256 = 0;
     gpm2_input.menu_byte_6b3d28 = 0;
     gpm2_input_tracef("menu_entry FUN_0043b8a0");
-    gpm2_input_tracef("menu_cleanup FUN_00504ca0,FUN_00507e90,FUN_00533c90,FUN_004488d0,FUN_004f4b30,FUN_0050aba0,FUN_0050ab30,FUN_0040d7b0,FUN_0042cc20,FUN_0043d790,FUN_0042bf40,FUN_004a3d20,FUN_004a3cf0 controlled=1");
+    gpm2_input_tracef("menu_cleanup FUN_00504ca0,FUN_00507e90,FUN_00533c90,FUN_004488d0,FUN_004f4b30,FUN_0050aba0,FUN_0050ab30,FUN_0040d7b0,FUN_0042cc20,FUN_0043d790,FUN_004a3d20,FUN_004a3cf0 controlled=1");
+    gpm2_boot_load_hotbutts();
     gpm2_boot_draw_pcx("dumgame.pcx", 0x104);
     gpm2_boot_draw_pcx(background, 4);
     gpm2_input_control_init(gpm2_boot_menu_draw, "FUN_0043bc80",

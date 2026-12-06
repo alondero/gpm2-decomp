@@ -2733,6 +2733,42 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     )
 
 
+def test_weekend_hub_draws_visible_track_view_shell(boottrace_process):
+    """The first hub paint is genuine FUN_0050b460 structure, not the old
+    empty draw stub: load pgmfont/stlites, paint pit_boy.pcx, copy the
+    framebuffer into the composition buffer, draw the venue plus the two
+    session resource strings in the 20x16 pgmfont glyph format, then draw
+    the weather sprite and present. This test initially reproduces the
+    missing-visible-shell defect through the trace contract."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    assert_ordered(
+        lines,
+        [
+            "weekend_hub_assets file=pgmfont.edy bytes=0x2e40 result=1",
+            "weekend_hub_assets file=stlites.edy bytes=0x1a40 result=1",
+            "weekend_hub_draw FUN_0050b460 type=1",
+            "weekend_hub_background file=pit_boy.pcx flags=4 decoded=1",
+            "weekend_hub_framebuffer_copy FUN_004126e0 bytes=0x47b80",
+            "weekend_hub_text role=venue x=128 y=347",
+            "weekend_hub_text text=FREE x=128 y=372",
+            "weekend_hub_text text=PRACTICE x=128 y=398",
+            "weekend_hub_weather sprite=0x4e x=128 y=420",
+            "weekend_hub_render_probe venue=1 session0=1 session1=1 weather=1",
+            "weekend_hub_present type=1",
+        ],
+    )
+
+
 def test_weekend_hub_waits_for_start_before_sim(boottrace_process):
     """The track-view weekend hub is a genuine oracle screen, not a direct
     jump into the running session: FUN_00480000 reaches the FUN_0050add0
@@ -3154,6 +3190,7 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
         [
             "formation_dialog_action FUN_0051bbe0 type=4 start=1 compressed=1",
             "write_session_type inc byte66dc37=5",
+            "weekend_hub_startlights count=5 source=stlites.edy",
             "weekend_hub_ready type=5",
         ],
     )
