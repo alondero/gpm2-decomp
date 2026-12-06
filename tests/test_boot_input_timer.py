@@ -2217,6 +2217,37 @@ def test_calendar_hover_reaches_race_entry(boottrace_process):
     )
 
 
+def test_calendar_phase2_hover_reaches_state0(boottrace_process):
+    """Phase-two terminal dispatch: the band-two click transitions into
+    phase two, the DOWN arrow adopts counter zero, and the hover then
+    maps key zero to state zero through the genuine compressed table -
+    refreshing and reaching the FUN_0040e1c0 entry. States one through
+    four remain behind the row-count data dependency: the counter can
+    only adopt zero because dword 0x6b9554 is zero without schedule
+    rows."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    lines = wait_for_trace(TRACE, "calendar_render_walk", process)
+    assert any("byte715074=2" in l for l in lines)
+    post_key(hwnd, WM_KEYDOWN, 0x28)
+    post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "game_advance_down counter=0", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 200)
+    lines = wait_for_trace(TRACE, "game_advance_phase2_entry state=0", process)
+    assert_ordered(
+        lines,
+        [
+            "game_advance_hover arg=1",
+            "game_advance_phase2_mapping arg=1 key=0 state=0",
+            "game_advance_terminal_state state=0 refresh=1",
+            "game_advance_phase2_entry state=0 target=FUN_0040e1c0 controlled=1",
+        ],
+    )
+
+
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
     transitions the game into phase two, byte 0x6e8ef0 is 2 and the

@@ -13562,6 +13562,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # push 0xd - mouse-routing hover argument
         self.assert_bytes_at_va(0x00401BC3, bytes.fromhex("6a 0d"))
 
+    def test_gameadv_phase2_ceiling_40a28d_oracle_bytes(self):
+        # cmp dword [ebp-0x38],0x72 - phase-two mapping ceiling
+        self.assert_bytes_at_va(0x0040A28D, bytes.fromhex("83 7d c8 72"))
+
+    def test_gameadv_phase2_state1_gate_40a383_oracle_bytes(self):
+        # cmp dword 0x57b2ee,0 - the race-entry dialog gate
+        self.assert_bytes_at_va(0x0040A383, bytes.fromhex("83 3d ee b2 57 00 00"))
+
+    def test_gameadv_phase2_state4_call_40a539_oracle_bytes(self):
+        # call 0x40dea0 - state-four terminal entry
+        self.assert_bytes_at_va(0x0040A539, bytes.fromhex("e8 62 39 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

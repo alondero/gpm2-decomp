@@ -7399,7 +7399,46 @@ static void gpm2_boot_game_advance(int32_t arg) {
             gpm2_input.dword715408 = gpm2_boot_game_advance_scan();
             gpm2_input_tracef("game_advance_counter dword715408=%d", gpm2_input.dword715408);
         } else {
-            gpm2_input_tracef("game_advance_phase2_mapping arg=%d table=0x40a2ec controlled=1", arg);
+            /* Compressed table 0x40a2ec keyed by argument minus one,
+             * ceiling 0x72: same season shape as phase one - rows zero
+             * through four map to terminal states zero through four. */
+            static const uint8_t phase2table[0x73] = {
+                0x00, 0x01, 0x02, 0x03, 0x04, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x05, 0x0f, 0x0f, 0x0f, 0x0f, 0x06, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x07, 0x08, 0x0f, 0x0f, 0x0f, 0x0f, 0x09, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0a, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0b, 0x0f, 0x0f, 0x0f, 0x0f, 0x0c, 0x0d, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0e
+            };
+            int32_t key = arg - 1;
+            if (key >= 0 && key <= 0x72) {
+                local4 = phase2table[key];
+            }
+            gpm2_input_tracef("game_advance_phase2_mapping arg=%d key=%d state=%d", arg, key, local4);
+        }
+        if (local4 >= 0 && local4 <= 4) {
+            /* Phase-two terminal dispatch: every state refreshes first.
+             * State zero enters FUN_0040e1c0(0), state one is the
+             * dialog-gated race-entry branch toward the FUN_004126e0/
+             * FUN_0043cf50 race setup, states two through four reach
+             * FUN_0040e920/FUN_004449f0/FUN_0040dea0 - controlled. */
+            gpm2_input_tracef("game_advance_terminal_state state=%d refresh=1", local4);
+            gpm2_boot_game_advance_refresh();
+            if (local4 == 0) {
+                gpm2_input_tracef("game_advance_phase2_entry state=0 target=FUN_0040e1c0 controlled=1");
+            } else if (local4 == 1) {
+                gpm2_input_tracef("game_advance_phase2_entry state=1 target=race_setup_gate controlled=1");
+            } else if (local4 == 2) {
+                gpm2_input_tracef("game_advance_phase2_entry state=2 target=FUN_0040e920 controlled=1");
+            } else if (local4 == 3) {
+                gpm2_input_tracef("game_advance_phase2_entry state=3 target=FUN_004449f0 controlled=1");
+            } else {
+                gpm2_input_tracef("game_advance_phase2_entry state=4 target=FUN_0040dea0 controlled=1");
+            }
         }
     } else if (gpm2_input.byte715074 == 3) {
         if (arg == 0) {
