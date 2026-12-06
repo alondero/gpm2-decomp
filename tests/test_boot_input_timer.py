@@ -2556,6 +2556,43 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
     # FUN_004488d0 timer kill, dword 0x69c994 clear, FUN_004a3d80)
     # instead of finalising and walking an empty calendar.
 
+def test_generator_segment_spine_appends_fixture_events(boot_exe):
+    """The genuine generator spine: fresh-career state (race index zero,
+    season counter zero, fixture count modelled 16) appends the oracle
+    per-race sequence types 0xc/0x17/0x18/8/6/7 in order for subject zero
+    context one, the last-race-only types correctly absent, then the
+    finalise converts the count and the dispatcher fires the first event
+    (type 0xc routes to case six)."""
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    trace = ROOT / "build" / "gentest-trace.txt"
+    trace.unlink(missing_ok=True)
+    result = subprocess.run(
+        [str(boot_exe), "--gentest", str(trace)],
+        cwd=ASSET_ROOT,
+        capture_output=True,
+        timeout=60,
+    )
+    assert result.returncode == 0
+    lines = trace.read_text(encoding="latin-1").splitlines()
+    assert_ordered(
+        lines,
+        [
+            "career_init genuine seed=1",
+            "generator_segment FUN_004b82a0 raceindex=0 fixtures=16",
+            "calendar_reset FUN_004c3c10 counts=0 first=0xff",
+            "calendar_append FUN_004c3c40 slot=0 type=12 subject=0 context=1 count=1",
+            "calendar_append FUN_004c3c40 slot=1 type=23 subject=0 context=1 count=2",
+            "calendar_append FUN_004c3c40 slot=2 type=24 subject=0 context=1 count=3",
+            "calendar_append FUN_004c3c40 slot=3 type=8 subject=0 context=1 count=4",
+            "calendar_append FUN_004c3c40 slot=4 type=6 subject=0 context=1 count=5",
+            "calendar_append FUN_004c3c40 slot=5 type=7 subject=0 context=1 count=6",
+            "calendar_finalise FUN_004c3dc0 count=6 cursor=0xff",
+            "calendar_event cursor=0 type=12 subject=0 context=1 case=6",
+        ],
+    )
+
+
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
     transitions the game into phase two, byte 0x6e8ef0 is 2 and the

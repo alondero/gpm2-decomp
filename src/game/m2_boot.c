@@ -135,6 +135,20 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         return 1;
     }
 
+    mode = strstr(arguments, "--gentest");
+    if (mode != 0) {
+        /* Harness mode: --gentest <report-file> */
+        int32_t exit_code;
+        report_path = gpm2_boot_skip_spaces(mode + strlen("--gentest"));
+        if (*report_path == '\0') {
+            gpm2_m2_shutdown(&state);
+            return 1;
+        }
+        exit_code = gpm2_m2_input_generator_selftest(&state, report_path);
+        gpm2_m2_shutdown(&state);
+        return exit_code;
+    }
+
     mode = strstr(arguments, "--controltest");
     if (mode != 0) {
         /* Harness mode: --controltest <report-file> */

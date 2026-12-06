@@ -215,6 +215,12 @@ typedef struct {
     uint8_t byte6dd4f8;
     int16_t word69eb24;
     uint8_t byte6adb1e;
+    uint8_t byte69cf0c;
+    uint8_t byte638ba7;
+    uint8_t calendar_postblock_raceindex;
+    uint8_t calendar_state_record[148];
+    uint8_t calendar_race_typebyte;
+    int32_t generator_middle_done;
     uint8_t byte69f2a4;
     uint8_t calendar_queue[80][44];
     uint8_t byte5ca094;
@@ -8629,6 +8635,65 @@ static void gpm2_boot_calendar_dispatch(void) {
     }
 }
 
+/* FUN_004b82a0 spine slice - the calendar segment generator head and
+ * per-race event sequence. Genuine oracle behavior for the head:
+ * the current-race index byte copies into the byte after the calendar
+ * block (0x5caf40), the 148-byte current-race fixture record copies into
+ * the calendar state area (rep movs 0x25 dwords), the per-race type byte
+ * reads from [raceindex*2+0x69cf0e], the thirteen-team FUN_004752c0 loop
+ * and the FUN_004e59b0 news setup are controlled seams, then the calendar
+ * resets and the per-race append sequence fires: types 0xc, 0x17, 0x18, 8
+ * unconditional, types 0x1b/0x19 only when raceindex == fixturecount-1,
+ * types 6/7 unconditional, type 0x1d last-race-only - all appended as
+ * (type, 0, 1, -1). The type-100 season-end event prepends when the
+ * season counter is 9 and the race index passes the fixture count. The
+ * large per-player middle section (0x4b85d4-0x4bac6f: contracts, news,
+ * financial events) remains the controlled boundary of this slice.
+ * fixturecount is modelled as 16 from the genuine season-table cardinality
+ * (the lapwords table has exactly 16 entries); the oracle writer of byte
+ * 0x69cf0c is undecoded. */
+static void gpm2_boot_generator_segment(void) {
+    int32_t raceindex = (int32_t)gpm2_input.word69eb24;
+    int32_t fixtures = (int32_t)gpm2_input.byte69cf0c;
+    int32_t last = (fixtures - 1 == raceindex) ? 1 : 0;
+    static const uint8_t seq_first[4] = {0xc, 0x17, 0x18, 8};
+    static const uint8_t seq_second[2] = {6, 7};
+    int32_t i;
+    int32_t args[10];
+    gpm2_input_tracef("generator_segment FUN_004b82a0 raceindex=%d fixtures=%d",
+                      raceindex, fixtures);
+    gpm2_input.calendar_postblock_raceindex = (uint8_t)raceindex;
+    memcpy(gpm2_input.calendar_state_record, gpm2_input.current_race_record, 148);
+    gpm2_input_tracef("generator_statecopy raceindex_byte=0x5caf40 fixture_rec=148b typebyte_src=[raceindex*2+0x69cf0e] controlled=1");
+    gpm2_input_tracef("generator_teamloop FUN_004752c0 x13 newssetup FUN_004e59b0 controlled=1");
+    gpm2_boot_calendar_reset();
+    if ((int32_t)gpm2_input.byte6adb1e == 9 && raceindex + 1 >= fixtures) {
+        args[0] = -1;
+        gpm2_boot_calendar_append(0x64, 1, 0, args);
+        gpm2_input_tracef("generator_append type=100 seasonend=1");
+    }
+    for (i = 0; i < 4; i++) {
+        args[0] = -1;
+        gpm2_boot_calendar_append(seq_first[i], 0, 1, args);
+    }
+    if (last) {
+        static const uint8_t seq_last1[2] = {0x1b, 0x19};
+        for (i = 0; i < 2; i++) {
+            args[0] = -1;
+            gpm2_boot_calendar_append(seq_last1[i], 0, 1, args);
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        args[0] = -1;
+        gpm2_boot_calendar_append(seq_second[i], 0, 1, args);
+    }
+    if (last) {
+        args[0] = -1;
+        gpm2_boot_calendar_append(0x1d, 0, 1, args);
+    }
+    gpm2_input_tracef("generator_middle perplayer_loop target=0x4bac6f controlled=1");
+}
+
 /* FUN_004a8b90 - the calendar build-and-start behind the player advance.
  * Resets the counts, loops thirteen teams and three seats appending
  * type-0xa events (subject team, context 2, args 0xa/seat/availability)
@@ -9437,6 +9502,26 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
 }
 
 static void gpm2_controltest_action(void) {
+}
+
+/* Harness entry: --gentest exercises the genuine calendar segment
+ * generator spine against the genuine career-database initialization.
+ * The fixture count byte 0x69cf0c is modelled as 16 here (the oracle
+ * writer is undecoded; the genuine lapwords table has exactly 16
+ * entries). Race index zero, season counter zero - the fresh-career
+ * state. */
+int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *report_path) {
+    memset(&gpm2_input, 0, sizeof(gpm2_input));
+    gpm2_input.state = state;
+    gpm2_m2_input_set_trace(report_path);
+    gpm2_boot_load_personnel_names();
+    gpm2_boot_team_records_init();
+    gpm2_input.byte69cf0c = 16;
+    gpm2_input_tracef("gentest begin fixtures_modelled=16");
+    gpm2_boot_generator_segment();
+    gpm2_boot_calendar_finalise();
+    gpm2_input_tracef("gentest end");
+    return 0;
 }
 
 int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *report_path) {
