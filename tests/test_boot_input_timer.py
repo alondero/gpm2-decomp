@@ -1821,6 +1821,32 @@ def test_team_menu_negotiation_decrements_stat(boottrace_process):
     lines = wait_for_trace_count(TRACE, "team_menu_action_case case=4 row=4 word=0 noop=1", 1, process)
 
 
+def test_team_menu_enter_exits_to_main_interface(boottrace_process):
+    """FUN_0041c8d0 entry five: the enter control routes through the
+    FUN_00412a40 thunk into FUN_0040b0a0, which in mode zero genuinely
+    re-enters the main interface - the team menu is not a dead end."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 410)
+    lines = wait_for_trace_count(TRACE, "main_interface_entry FUN_0040b0a0", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=16",
+            "team_menu_action_case case=5 target=FUN_00412a40 accept=FUN_0040b0a0 mode0=maininterface",
+        ],
+    )
+
+
 def test_team_menu_escape_restores_snapshot(boottrace_process):
     """FUN_0041c8d0 entry six cancel semantics: incrementing a label-row
     stat then clicking escape restores the snapshot zeros, so a further

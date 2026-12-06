@@ -6095,6 +6095,12 @@ static void gpm2_boot_team_menu_action(void) {
     if (control == 0) {
         if ((int32_t)gpm2_input.word645d02 == 0xa) {
             gpm2_input_tracef("team_menu_action_case case=1 mode10=1 controlled=1");
+        } else if (gpm2_input.word645d02 == 0) {
+            /* Oracle entry one routes through FUN_00409dc0(0) - the same
+             * game-flow case the car-menu back control uses, which in
+             * mode zero re-enters the main interface. */
+            gpm2_input_tracef("team_menu_action_case case=1 target=FUN_00409dc0 arg=0 mode0=maininterface");
+            gpm2_boot_main_interface_entry();
         } else {
             gpm2_input_tracef("team_menu_action_case case=1 target=FUN_00409dc0 arg=0 controlled=1");
         }
@@ -6265,7 +6271,12 @@ static void gpm2_boot_team_menu_action(void) {
         /* Oracle entry five at 0x41d35e: the enter control routes through
          * the FUN_00412a40 thunk straight into the FUN_0040b0a0 accept
          * flow - the same re-entry the car-menu screens use. */
-        gpm2_input_tracef("team_menu_action_case case=5 target=FUN_00412a40 accept=FUN_0040b0a0");
+        if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("team_menu_action_case case=5 target=FUN_00412a40 accept=FUN_0040b0a0 mode0=maininterface");
+            gpm2_boot_main_interface_entry();
+        } else {
+            gpm2_input_tracef("team_menu_action_case case=5 target=FUN_00412a40 accept=FUN_0040b0a0");
+        }
     } else if (control == 17) {
         /* Oracle entry six at 0x41d346: escape invokes
          * FUN_0041e790(mode, personnel index, 2) - the five-row copy
@@ -6417,6 +6428,9 @@ static void gpm2_boot_team_menu_row4_action(void) {
     if (control == 0) {
         if ((int32_t)gpm2_input.word645d02 == 0xa) {
             gpm2_input_tracef("team_menu_row4_case case=0 mode10=1 controlled=1");
+        } else if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("team_menu_row4_case case=0 target=FUN_00409dc0 arg=0 mode0=maininterface");
+            gpm2_boot_main_interface_entry();
         } else {
             gpm2_input_tracef("team_menu_row4_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
         }
@@ -6439,6 +6453,9 @@ static void gpm2_boot_team_menu_row4_action(void) {
          * thunk into FUN_0040b0a0 the row-zero enter control uses. */
         if ((int32_t)gpm2_input.word645d02 == 0xa) {
             gpm2_input_tracef("team_menu_row4_case case=3 mode10=1 target=FUN_004cf3d0 controlled=1");
+        } else if (gpm2_input.word645d02 == 0) {
+            gpm2_input_tracef("team_menu_row4_case case=3 target=FUN_00412a40 accept=FUN_0040b0a0 mode0=maininterface");
+            gpm2_boot_main_interface_entry();
         } else {
             gpm2_input_tracef("team_menu_row4_case case=3 target=FUN_00412a40 accept=FUN_0040b0a0 controlled=1");
         }
