@@ -406,6 +406,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041D5C4, bytes.fromhex("89 84 8a 56 3d 6b 00"))
         self.assert_bytes_at_va(0x0041D60F, bytes.fromhex("68 e8 5d 71 00"))
 
+        # FUN_0041c8d0 entry four negotiation: the stat word test with the
+        # jle noop path, the byte-0x6b3d28 write and the word decrement.
+        self.assert_bytes_at_va(0x0041CEB1, bytes.fromhex("85 c0"))
+        self.assert_bytes_at_va(0x0041CEB3, bytes.fromhex("0f 8e f5 00 00 00"))
+        self.assert_bytes_at_va(0x0041D090, bytes.fromhex("c6 05 28 3d 6b 00 01"))
+        self.assert_bytes_at_va(0x0041D0B3, bytes.fromhex("66 ff 8c 41 fc c4 6a"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

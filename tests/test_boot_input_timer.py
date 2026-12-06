@@ -1785,6 +1785,42 @@ def test_team_menu_staffvalue_edit_apply(boottrace_process):
     )
 
 
+def test_team_menu_negotiation_decrements_stat(boottrace_process):
+    """FUN_0041c8d0 entry four: after the label-row increment raises the
+    row-four stat word to one, clicking the value row runs the FUN_0041de80
+    aggregation - total one differs from two, so the negotiation path
+    decrements the word back to zero and a second click is a noop."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
+    wait_for_trace(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=1", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 110, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 110, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 110, 272)
+    lines = wait_for_trace(TRACE, "team_menu_negotiate", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=11",
+            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 negotiation controlled=1",
+            "team_menu_negotiate row=4 write6b3d28=1 word=0 refresh=chain controlled=1",
+        ],
+    )
+    post_mouse(hwnd, WM_MOUSEMOVE, 110, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 110, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 110, 272)
+    lines = wait_for_trace_count(TRACE, "team_menu_action_case case=4 row=4 word=0 noop=1", 1, process)
+
+
 def test_team_menu_escape_restores_snapshot(boottrace_process):
     """FUN_0041c8d0 entry six cancel semantics: incrementing a label-row
     stat then clicking escape restores the snapshot zeros, so a further
@@ -1846,7 +1882,7 @@ def test_team_menu_action_routing(boottrace_process):
         lines,
         [
             "team_menu_action FUN_0041c8d0 active=11",
-            "team_menu_action_case case=4 control=11 mode=4 target=negotiation controlled=1",
+            "team_menu_action_case case=4 row=4 word=0 noop=1",
         ],
     )
 

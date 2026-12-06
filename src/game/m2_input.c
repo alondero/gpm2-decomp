@@ -6178,8 +6178,51 @@ static void gpm2_boot_team_menu_action(void) {
             gpm2_input_tracef("team_menu_staffstat row=%d value=%d cap=1", row, value);
         }
     } else if (control >= 11 && control <= 15) {
-        gpm2_input_tracef("team_menu_action_case case=4 control=%d mode=%d target=negotiation controlled=1",
-                          control, (int32_t)gpm2_input.byte6e9328);
+        /* Oracle entry four at 0x41ce7b: row fifteen-minus-control
+         * indexes the same staff-stat word entry three increments. A
+         * nonpositive word ends the case with no action. A positive
+         * word consults FUN_0041de80 - the genuine re-scan and the sum
+         * of the record's five stat words; a total of exactly two
+         * builds the LoadString dialog pair through FUN_0044d760,
+         * otherwise FUN_004c1b80 negotiates (controlled career
+         * boundary), byte 0x6b3d28 is written and the word decrements
+         * before the refresh chain. */
+        int32_t row = 15 - control;
+        int32_t scan;
+        int32_t total = 0;
+        int32_t aggrow;
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
+        int32_t word = (int16_t)(statcell[0] | (statcell[1] << 8));
+        if (word <= 0) {
+            gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d noop=1", row, word);
+        } else {
+            if ((int32_t)gpm2_input.byte6e9328 == 4) {
+                scan = gpm2_boot_personnel_scan(&gpm2_input.personnel_records1[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
+            } else if ((int32_t)gpm2_input.byte6e9328 == 5) {
+                scan = gpm2_boot_personnel_scan(&gpm2_input.personnel_records2[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
+            } else if ((int32_t)gpm2_input.byte6e9328 == 6) {
+                scan = gpm2_boot_personnel_scan(&gpm2_input.personnel_records3[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
+            } else {
+                scan = gpm2_boot_personnel_scan(&gpm2_input.personnel_records4[0][1], GPM2_PERSONNEL_CLASS4_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
+            }
+            for (aggrow = 0; aggrow < 5; aggrow++) {
+                uint8_t *aggcell = table + scan * 76 + aggrow * 2;
+                total += (int16_t)(aggcell[0] | (aggcell[1] << 8));
+            }
+            if (total == 2) {
+                gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d total=2 target=FUN_0044d760 dialog controlled=1",
+                                  row, word);
+            } else {
+                gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d total=%d target=FUN_004c1b80 negotiation controlled=1",
+                                  row, word, total);
+                word--;
+                statcell[0] = (uint8_t)(word & 0xff);
+                statcell[1] = (uint8_t)((word >> 8) & 0xff);
+                gpm2_input_tracef("team_menu_negotiate row=%d write6b3d28=1 word=%d refresh=chain controlled=1",
+                                  row, word);
+            }
+        }
     } else if (control == 16) {
         /* Oracle entry five at 0x41d35e: the enter control routes through
          * the FUN_00412a40 thunk straight into the FUN_0040b0a0 accept
