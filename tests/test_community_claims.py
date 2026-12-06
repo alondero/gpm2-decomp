@@ -14173,3 +14173,48 @@ class TransportAcceptChainEvidenceTests(unittest.TestCase):
     def test_session_select_cancel_clears_session_type(self):
         # mov byte [0x66dc37], 0 on the cancel path
         self.assert_bytes_at_va(0x004A6B98, bytes.fromhex("c6 05 37 dc 66 00 00"))
+
+
+class SessionBodyArchitectureEvidenceTests(unittest.TestCase):
+    """Pins for the race-weekend launcher body FUN_0050bf20 and the race
+    session head FUN_0050cd80 decoded with capstone: the modal-loop
+    architecture, the bit-3 session selection, and the stride-0x606 car
+    record arithmetic proving the 39-car x 1542-byte race state array."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        offset = text_file_offset(va)
+        actual = self.data[offset:offset + len(expected)]
+        self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
+
+    def test_launcher_registers_body_through_driver(self):
+        # push 0 ; push FUN_0050bf20 ; call FUN_004a2050
+        self.assert_bytes_at_va(0x0050BF06, bytes.fromhex("6a 00 68 20 bf 50 00 e8 3e 61 f9 ff"))
+
+    def test_body_tests_mode_word_bit3(self):
+        # mov ax, [0x66e508] ; test al, 8
+        self.assert_bytes_at_va(0x0050BF3F, bytes.fromhex("66 a1 08 e5 66 00 a8 08"))
+
+    def test_body_calls_practice_then_race_session(self):
+        self.assert_bytes_at_va(0x0050BF4D, bytes.fromhex("e8 4e 00 00 00"))
+        self.assert_bytes_at_va(0x0050BF57, bytes.fromhex("e8 24 0e 00 00"))
+
+    def test_body_writes_byte715080_ff_after_session(self):
+        # the post-session ordering proof: the write follows the session
+        # call, so the session body is modal - it runs to completion first
+        self.assert_bytes_at_va(0x0050BF5C, bytes.fromhex("c6 05 80 50 71 00 ff"))
+
+    def test_body_enters_post_session_when_bit_clear(self):
+        self.assert_bytes_at_va(0x0050BF73, bytes.fromhex("e8 68 b8 f9 ff"))
+
+    def test_race_head_stride_arithmetic_is_0x606(self):
+        # mov ecx,eax ; shl ecx,9 ; add ecx,eax ; add ecx,eax ;
+        # lea eax,[eax+eax*2] -> index*514*3 = index*1542 = index*0x606
+        self.assert_bytes_at_va(0x0050CE2C, bytes.fromhex("8b c8 c1 e0 09 03 c1 03 c1 8d 04 40"))
+
+    def test_race_head_reads_word_field_4ea(self):
+        # movsx eax, word [eax+ecx+0x4ea] - per-car session field
+        self.assert_bytes_at_va(0x0050CDFC, bytes.fromhex("0f bf 84 08 ea 04 00 00"))
