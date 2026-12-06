@@ -13550,6 +13550,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov eax,[ebp+8]; mov ds:0x715404,eax - highlight write
         self.assert_bytes_at_va(0x0040AF20, bytes.fromhex("8b 45 08 a3 04 54 71 00"))
 
+    def test_gameterminal_state_cmp_40a1ee_oracle_bytes(self):
+        # cmp dword [ebp-0x34],4 - terminal state dispatch guard
+        self.assert_bytes_at_va(0x0040A1EE, bytes.fromhex("83 7d cc 04"))
+
+    def test_gameterminal_state0_call_40a16c_oracle_bytes(self):
+        # push 0 - state-zero FUN_004114f0 argument
+        self.assert_bytes_at_va(0x0040A16C, bytes.fromhex("6a 00"))
+
+    def test_gamehover_call_401bc3_oracle_bytes(self):
+        # push 0xd - mouse-routing hover argument
+        self.assert_bytes_at_va(0x00401BC3, bytes.fromhex("6a 0d"))
+
 
 if __name__ == "__main__":
     unittest.main()

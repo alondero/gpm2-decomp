@@ -1296,6 +1296,14 @@ static void gpm2_input_mouse_move(void) {
     int32_t hit;
     int32_t active;
     int32_t type;
+    /* Oracle WndProc mouse-move routing: calendar mode 2 generates the
+     * hover argument 0xd into FUN_00409dc0, which adopts counter+1 as
+     * the argument and reaches the row-action mapping. */
+    if (gpm2_input.byte6e8ef0 == 2) {
+        gpm2_input_tracef("mouse_route mode=2 hover target=FUN_00409dc0 arg=0xd");
+        gpm2_boot_game_advance(0xd);
+        return;
+    }
     hit = gpm2_input_hit_test();
     active = gpm2_input.active_control;
 
@@ -7342,7 +7350,49 @@ static void gpm2_boot_game_advance(int32_t arg) {
             gpm2_input.dword715408 = gpm2_boot_game_advance_scan();
             gpm2_input_tracef("game_advance_counter dword715408=%d", gpm2_input.dword715408);
         } else {
-            gpm2_input_tracef("game_advance_phase1_mapping arg=%d table=0x40a0dd controlled=1", arg);
+            /* Compressed table 0x40a0dd keyed by argument minus one,
+             * ceiling 0x77: rows zero through four map to terminal
+             * states zero through four, the sparse later positions to
+             * states five and beyond which the phase-one dispatch
+             * genuinely ignores, everything else is the 0xf no-op. */
+            static const uint8_t phase1table[0x78] = {
+                0x00, 0x01, 0x02, 0x03, 0x04, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x05, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x06, 0x0f, 0x0f, 0x07, 0x08, 0x0f, 0x0f, 0x0f, 0x0f, 0x09,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0a, 0x0f, 0x0f, 0x0f,
+                0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0b, 0x0f, 0x0f,
+                0x0c, 0x0d, 0x0f, 0x0f, 0x0f, 0x0f, 0x0e
+            };
+            int32_t key = arg - 1;
+            if (key >= 0 && key <= 0x77) {
+                local4 = phase1table[key];
+            }
+            gpm2_input_tracef("game_advance_phase1_mapping arg=%d key=%d state=%d", arg, key, local4);
+        }
+        if (local4 >= 0 && local4 <= 4) {
+            gpm2_input_tracef("game_advance_terminal_state state=%d refresh=1", local4);
+            gpm2_boot_game_advance_refresh();
+            if (local4 == 0) {
+                gpm2_input.byte6dc700 = 0;
+                gpm2_input_tracef("game_advance_race_entry state=0 target=FUN_004114f0 controlled=1");
+                gpm2_input.byte6dc700 = 1;
+            } else if (local4 == 1) {
+                gpm2_input_tracef("game_advance_race_entry state=1 target=FUN_00411600 arg=4 controlled=1");
+                gpm2_input.byte6dc700 = 1;
+            } else if (local4 == 2) {
+                gpm2_input.byte6dc700 = 0;
+                gpm2_input_tracef("game_advance_race_entry state=2 target=FUN_00411600 arg=1 controlled=1");
+                gpm2_input.byte6dc700 = 1;
+            } else if (local4 == 3) {
+                gpm2_input_tracef("game_advance_race_entry state=3 target=FUN_00411700 controlled=1");
+            } else {
+                gpm2_input.byte6dc700 = 0;
+                gpm2_input_tracef("game_advance_race_entry state=4 target=FUN_00411a40 controlled=1");
+            }
         }
     } else if (gpm2_input.byte715074 == 2) {
         if (arg == 0) {
