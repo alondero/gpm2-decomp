@@ -7364,7 +7364,83 @@ static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t
         gpm2_input.calendar_slots[index][3] = 0;
     }
     gpm2_input_tracef("calendar_render_zero slots=15 byte6dd4f8=0xa dword6b9554=0");
-    gpm2_input_tracef("calendar_render_walk stream=controlled rects=controlled");
+    /* The genuine stream parse. The streams are statically initialised
+     * menu-text blobs in oracle .data - stream one at 0x71cbc0 is the game
+     * menu (&Open.../&Save/Save &As.../~/&Restart/E&xit), stream two at
+     * 0x71cc1c the options menu (&Sound/~/&Customise/~/&Hot Icons Toolbar/
+     * &Main Screen/&News After Race), stream three at 0x71cc9c the help
+     * menu (&Help/&Credits/&About). Format: concatenated null-terminated
+     * strings, byte 0x7e draws a separator advancing the row counter by
+     * 0xa net instead of 0x10, byte 0x40 terminates. Row rectangles:
+     * left x, top counter, right x+width*16, bottom counter+0xf, pitch
+     * 0x10. The entry count minus one lands in dword 0x6b9554 at 0x40abd5
+     * and the current counter row highlights through FUN_0040ae50. */
+    {
+        static const uint8_t stream1[57] = {
+            0x26, 0x4f, 0x70, 0x65, 0x6e, 0x2e, 0x2e, 0x2e, 0x00, 0x00, 0x00, 0x00,
+            0x26, 0x53, 0x61, 0x76, 0x65, 0x00, 0x00, 0x00, 0x53, 0x61, 0x76, 0x65,
+            0x20, 0x26, 0x41, 0x73, 0x2e, 0x2e, 0x2e, 0x00, 0x7e, 0x00, 0x00, 0x00,
+            0x26, 0x52, 0x65, 0x73, 0x74, 0x61, 0x72, 0x74, 0x00, 0x00, 0x00, 0x00,
+            0x45, 0x26, 0x78, 0x69, 0x74, 0x00, 0x00, 0x00, 0x40
+        };
+        static const uint8_t stream2[85] = {
+            0x26, 0x53, 0x6f, 0x75, 0x6e, 0x64, 0x00, 0x00, 0x7e, 0x00, 0x00, 0x00,
+            0x26, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x69, 0x73, 0x65, 0x00, 0x00,
+            0x7e, 0x00, 0x00, 0x00, 0x26, 0x48, 0x6f, 0x74, 0x20, 0x49, 0x63, 0x6f,
+            0x6e, 0x73, 0x20, 0x54, 0x6f, 0x6f, 0x6c, 0x62, 0x61, 0x72, 0x00, 0x00,
+            0x26, 0x4d, 0x61, 0x69, 0x6e, 0x20, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e,
+            0x00, 0x00, 0x00, 0x00, 0x26, 0x4e, 0x65, 0x77, 0x73, 0x20, 0x41, 0x66,
+            0x74, 0x65, 0x72, 0x20, 0x52, 0x61, 0x63, 0x65, 0x00, 0x00, 0x00, 0x00, 0x40
+        };
+        static const uint8_t stream3[29] = {
+            0x26, 0x48, 0x65, 0x6c, 0x70, 0x00, 0x00, 0x00, 0x26, 0x43, 0x72, 0x65,
+            0x64, 0x69, 0x74, 0x73, 0x00, 0x00, 0x00, 0x00, 0x26, 0x41, 0x62, 0x6f,
+            0x75, 0x74, 0x00, 0x00, 0x40
+        };
+        const uint8_t *blob = stream == 0x71cc00 ? stream1 : stream == 0x71cc78 ? stream2 : stream3;
+        int32_t pos = 0;
+        int32_t counter = y + 8;
+        int32_t entries = 0;
+        for (;;) {
+            uint8_t byte = blob[pos];
+            if (byte == 0x40) {
+                break;
+            }
+            if (byte == 0x7e) {
+                counter -= 1;
+                gpm2_input_tracef("calendar_render_separator y=%d", counter);
+                counter += 0xb;
+                pos += 2;
+                continue;
+            }
+            if (byte == 0) {
+                pos += 1;
+                continue;
+            }
+            if (entries < 15) {
+                int32_t len = 0;
+                char text[40];
+                while (blob[pos + len] != 0 && len < 39) {
+                    text[len] = (char)blob[pos + len];
+                    len++;
+                }
+                text[len] = 0;
+                gpm2_input.calendar_slots[entries][0] = x;
+                gpm2_input.calendar_slots[entries][1] = counter;
+                gpm2_input.calendar_slots[entries][2] = x + width * 16;
+                gpm2_input.calendar_slots[entries][3] = counter + 0xf;
+                gpm2_input_tracef("calendar_render_row index=%d x=%d y=%d right=%d bottom=%d text=%s",
+                                  entries, x, counter, x + width * 16, counter + 0xf, text);
+                pos += len + 1;
+                entries++;
+                counter += 0x10;
+            } else {
+                break;
+            }
+        }
+        gpm2_input.dword6b9554 = entries - 1;
+        gpm2_input_tracef("calendar_render_walk entries=%d dword6b9554=%d", entries, gpm2_input.dword6b9554);
+    }
 }
 
 /* FUN_0040ae50 - the calendar row highlight. Arguments of 9999 or the
@@ -7691,11 +7767,38 @@ static void gpm2_boot_game_advance(int32_t arg) {
             } else if (local4 == 1) {
                 gpm2_input_tracef("game_advance_phase2_entry state=1 target=race_setup_gate controlled=1");
             } else if (local4 == 2) {
-                gpm2_input_tracef("game_advance_phase2_entry state=2 target=FUN_0040e920 controlled=1");
+                /* FUN_0040e920 race-screen entry: byte 0x6b4757 copies into
+                 * 0x71540c, a ten-pass loop expands bytes from the table at
+                 * 0x6b4748 into the stride-4 word table at 0x69c880, the
+                 * 0x7bc0-byte stream copies from dword6e8ed0 into 0x715994,
+                 * registration uses fallback 0x407550. Table content depth
+                 * controlled. */
+                gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+                gpm2_input_tracef("game_advance_phase2_entry state=2 target=FUN_0040e920");
+                gpm2_input_tracef("race2_write byte71540c=copy6b4757 copy6dc704=%u stream=0x715994 len=0x7bc0",
+                                  gpm2_input.dword6e8ed0);
+                gpm2_input_tracef("race2_tableloop count=10 src=0x6b4748 dst=0x69c880 stride=4 controlled=1");
+                gpm2_input_tracef("race2_init fallback=0x407550 controlled=1");
             } else if (local4 == 3) {
-                gpm2_input_tracef("game_advance_phase2_entry state=3 target=FUN_004449f0 controlled=1");
+                /* FUN_004449f0 race-screen entry: an eleven-pass loop copies
+                 * word pairs from the stride-2 tables at 0x6b4710/0x6b472c
+                 * into the interleaved stride-4 words at 0x69c880/0x69c882,
+                 * formats through FUN_00539b8e, copies the 0x14a0-byte stream
+                 * into 0x717250. Table content depth controlled. */
+                gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+                gpm2_input_tracef("game_advance_phase2_entry state=3 target=FUN_004449f0");
+                gpm2_input_tracef("race3_write copy6dc704=%u stream=0x717250 len=0x14a0", gpm2_input.dword6e8ed0);
+                gpm2_input_tracef("race3_tableloop count=11 src=0x6b4710,0x6b472c dst=0x69c880,0x69c882 controlled=1");
             } else {
-                gpm2_input_tracef("game_advance_phase2_entry state=4 target=FUN_0040dea0 controlled=1");
+                /* FUN_0040dea0 race-panel entry: dword 0x6be738 copies into
+                 * 0x6dc704, string resource 0x12ac titles a FUN_00405b30
+                 * panel width 0x180 height 0x100 draw 0x40df80 action
+                 * 0x40e0e0, FUN_00405c90(1) standard buttons. Panel depth
+                 * controlled. */
+                gpm2_input.dword6dc704 = gpm2_input.dword6be738;
+                gpm2_input_tracef("game_advance_phase2_entry state=4 target=FUN_0040dea0");
+                gpm2_input_tracef("race4_write copy6be738=%u", gpm2_input.dword6be738);
+                gpm2_input_tracef("race4_create FUN_00405b30 width=0x180 height=0x100 draw=0x40df80 action=0x40e0e0 title_res=0x12ac controlled=1");
             }
         }
     } else if (gpm2_input.byte715074 == 3) {

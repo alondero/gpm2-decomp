@@ -30,7 +30,10 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         cls.data = EXE.read_bytes()
 
     def assert_bytes_at_va(self, va, expected):
-        offset = text_file_offset(va)
+        if 0x715000 <= va < 0x71FA60:
+            offset = data_file_offset(va)
+        else:
+            offset = text_file_offset(va)
         actual = self.data[offset:offset + len(expected)]
         self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
 
@@ -13737,6 +13740,46 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_racepanel_bit8state_40e289_oracle_bytes(self):
         # mov ax,0x6b4754; and eax,0x100; shr eax,7; inc eax - row-two state arithmetic
         self.assert_bytes_at_va(0x0040E289, bytes.fromhex("66 a1 54 47 6b 00 25 00 01 00 00 c1 e8 07 40"))
+
+    def test_race2_bytecopy_40e936_oracle_bytes(self):
+        # mov al,0x6b4757; mov 0x71540c,al - state-two byte copy
+        self.assert_bytes_at_va(0x0040E936, bytes.fromhex("a0 57 47 6b 00 a2 0c 54 71 00"))
+
+    def test_race2_tableloop_40e95e_oracle_bytes(self):
+        # mov al,[eax+0x6b4748] - state-two byte-table read
+        self.assert_bytes_at_va(0x0040E95E, bytes.fromhex("8a 80 48 47 6b 00"))
+
+    def test_race3_wordloop_444a15_oracle_bytes(self):
+        # mov ax,[eax*2+0x6b4710] - state-three word-pair read
+        self.assert_bytes_at_va(0x00444A15, bytes.fromhex("66 8b 04 45 10 47 6b 00"))
+
+    def test_race4_copy6be738_40deba_oracle_bytes(self):
+        # mov eax,0x6be738; mov 0x6dc704,eax - state-four stream copy
+        self.assert_bytes_at_va(0x0040DEBA, bytes.fromhex("a1 38 e7 6b 00 a3 04 c7 6d 00"))
+
+    def test_menustream1_data_71cbc0_oracle_bytes(self):
+        # static menu stream one start: "&Open..." - game menu text in .data
+        self.assert_bytes_at_va(0x0071CBC0, bytes.fromhex("26 4f 70 65 6e 2e 2e 2e 00 00 00 00"))
+
+    def test_menustream2_data_71cc1c_oracle_bytes(self):
+        # static menu stream two start: "&Sound" - options menu text in .data
+        self.assert_bytes_at_va(0x0071CC1C, bytes.fromhex("26 53 6f 75 6e 64 00 00 7e 00 00 00"))
+
+    def test_menustream3_data_71cc9c_oracle_bytes(self):
+        # static menu stream three start: "&Help" - help menu text in .data
+        self.assert_bytes_at_va(0x0071CC9C, bytes.fromhex("26 48 65 6c 70 00 00 00 26 43 72 65"))
+
+    def test_menurender_terminator_40aa69_oracle_bytes(self):
+        # movsx eax,byte[eax]; cmp eax,0x40 - stream terminator parse
+        self.assert_bytes_at_va(0x0040AA69, bytes.fromhex("0f be 00 83 f8 40"))
+
+    def test_menurender_rowpitch_40abc4_oracle_bytes(self):
+        # add dword[ebp+0xc],0x10 - row pitch increment
+        self.assert_bytes_at_va(0x0040ABC4, bytes.fromhex("83 45 0c 10"))
+
+    def test_menurender_countwrite_40abd5_oracle_bytes(self):
+        # mov eax,[ebp-0x14]; dec eax; mov 0x6b9554,eax - row count write
+        self.assert_bytes_at_va(0x0040ABD5, bytes.fromhex("8b 45 ec 48 a3 54 95 6b 00"))
 
 
 if __name__ == "__main__":

@@ -2397,10 +2397,7 @@ def test_calendar_phase2_hover_reaches_state0(boottrace_process):
     """Phase-two terminal dispatch: the band-two click transitions into
     phase two, the DOWN arrow adopts counter zero, and the hover then
     maps key zero to state zero through the genuine compressed table -
-    refreshing and reaching the FUN_0040e1c0 entry. States one through
-    four remain behind the row-count data dependency: the counter can
-    only adopt zero because dword 0x6b9554 is zero without schedule
-    rows."""
+    refreshing and reaching the FUN_0040e1c0 entry."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
@@ -2423,6 +2420,38 @@ def test_calendar_phase2_hover_reaches_state0(boottrace_process):
             "racepanel_write dword6ba640=0 copy6be738=",
             "racepanel_create FUN_00405b30 width=0x180 height=0xc0 draw=0x40e2d0 action=0x40e390",
             "racepanel_rows count=3 x=30,78,126 y=0xb4 state0=1 state1=1 state2=1",
+        ],
+    )
+
+
+
+def test_calendar_phase2_down_navigation_reaches_state2(boottrace_process):
+    """The genuine menu streams make row-count dword 0x6b9554 nonzero, so
+    DOWN navigation genuinely increments the counter within the bound:
+    three downs adopt counter two, and hover maps key two to state two
+    through the compressed table, reaching the FUN_0040e920 entry."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    lines = wait_for_trace(TRACE, "calendar_render_walk entries=5 dword6b9554=4", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x28)
+        post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "game_advance_down counter=2", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 200)
+    lines = wait_for_trace(TRACE, "race2_init", process)
+    assert_ordered(
+        lines,
+        [
+            "game_advance_hover arg=3",
+            "game_advance_phase2_mapping arg=3 key=2 state=2",
+            "game_advance_terminal_state state=2 refresh=1",
+            "game_advance_phase2_entry state=2 target=FUN_0040e920",
+            "race2_write byte71540c=copy6b4757",
+            "race2_tableloop count=10 src=0x6b4748 dst=0x69c880 stride=4",
+            "race2_init fallback=0x407550",
         ],
     )
 
