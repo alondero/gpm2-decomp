@@ -1811,7 +1811,7 @@ def test_team_menu_negotiation_decrements_stat(boottrace_process):
         lines,
         [
             "team_menu_action FUN_0041c8d0 active=11",
-            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 negotiation controlled=1",
+            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 costbase=100 cost1=0 cost2=100 money=1979711488/1979711388",
             "team_menu_negotiate row=4 write6b3d28=1 word=0 refresh=chain controlled=1",
         ],
     )

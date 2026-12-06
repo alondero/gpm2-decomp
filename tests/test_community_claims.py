@@ -449,6 +449,15 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041B15B, bytes.fromhex("6a 01"))
         self.assert_bytes_at_va(0x0041B16B, bytes.fromhex("e8 20 36 00 00"))
 
+        # FUN_004c1b80 negotiation cost: the cost-base increment and
+        # multiply, the signed divide, the two money-dword subtractions
+        # and the zero clamp.
+        self.assert_bytes_at_va(0x004C1B8C, bytes.fromhex("40"))
+        self.assert_bytes_at_va(0x004C1BC1, bytes.fromhex("f7 fb"))
+        self.assert_bytes_at_va(0x004C1BDA, bytes.fromhex("29 0c 85 4a f1 69 00"))
+        self.assert_bytes_at_va(0x004C1C28, bytes.fromhex("29 0c 85 4e f1 69 00"))
+        self.assert_bytes_at_va(0x004C1C63, bytes.fromhex("c7 04 85 4a f1 69 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

@@ -6218,8 +6218,42 @@ static void gpm2_boot_team_menu_action(void) {
                 gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d total=2 target=FUN_0044d760 dialog controlled=1",
                                   row, word);
             } else {
-                gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d total=%d target=FUN_004c1b80 negotiation controlled=1",
-                                  row, word, total);
+                /* FUN_004c1b80 negotiation cost: cost base (row+1)
+                 * times twenty, split by the percentage word in the
+                 * team record - cost one word times base over a
+                 * hundred off the first money dword, cost two the
+                 * remainder off the second, both clamped at zero. The
+                 * team-record table is the canonical 3704-stride model
+                 * with the byte-table base alignment documented for
+                 * the career-initializer slice. */
+                int32_t costbase = (row + 1) * 20;
+                int32_t teamidx = (int32_t)gpm2_input.word6dc7e0;
+                int32_t pcword = (int16_t)(gpm2_input.team_records[teamidx][0x379] |
+                                           (gpm2_input.team_records[teamidx][0x37a] << 8));
+                int32_t cost1 = pcword * costbase / 100;
+                int32_t cost2 = (100 - pcword) * costbase / 100;
+                int32_t money1 = (int32_t)((uint32_t)gpm2_input.team_records[teamidx][0x60f] |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x610] << 8) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x611] << 16) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x612] << 24));
+                int32_t money2 = (int32_t)((uint32_t)gpm2_input.team_records[teamidx][0x613] |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x614] << 8) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x615] << 16) |
+                                           ((uint32_t)gpm2_input.team_records[teamidx][0x616] << 24));
+                money1 -= cost1;
+                money2 -= cost2;
+                if (money1 < 0) money1 = 0;
+                if (money2 < 0) money2 = 0;
+                gpm2_input.team_records[teamidx][0x60f] = (uint8_t)(money1 & 0xff);
+                gpm2_input.team_records[teamidx][0x610] = (uint8_t)((money1 >> 8) & 0xff);
+                gpm2_input.team_records[teamidx][0x611] = (uint8_t)((money1 >> 16) & 0xff);
+                gpm2_input.team_records[teamidx][0x612] = (uint8_t)((money1 >> 24) & 0xff);
+                gpm2_input.team_records[teamidx][0x613] = (uint8_t)(money2 & 0xff);
+                gpm2_input.team_records[teamidx][0x614] = (uint8_t)((money2 >> 8) & 0xff);
+                gpm2_input.team_records[teamidx][0x615] = (uint8_t)((money2 >> 16) & 0xff);
+                gpm2_input.team_records[teamidx][0x616] = (uint8_t)((money2 >> 24) & 0xff);
+                gpm2_input_tracef("team_menu_action_case case=4 row=%d word=%d total=%d target=FUN_004c1b80 costbase=%d cost1=%d cost2=%d money=%d/%d",
+                                  row, word, total, costbase, cost1, cost2, money1, money2);
                 word--;
                 statcell[0] = (uint8_t)(word & 0xff);
                 statcell[1] = (uint8_t)((word >> 8) & 0xff);
