@@ -13430,6 +13430,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # cmp dword ptr ds:0x715408,0x270f - the terminal 9999 counter rule
         self.assert_bytes_at_va(0x0040A71A, bytes.fromhex("81 3d 08 54 71 00 0f"))
 
+    def test_control0_type_write_44e1cc_oracle_bytes(self):
+        # mov dword ptr ds:0x692f70,4 - control zero type-4 immediate activation
+        self.assert_bytes_at_va(0x0044E1CC, bytes.fromhex("c7 05 70 2f 69 00 04"))
+
+    def test_control0_left_write_44e1d6_oracle_bytes(self):
+        # mov dword ptr ds:0x692f74,0xa - control zero rect left
+        self.assert_bytes_at_va(0x0044E1D6, bytes.fromhex("c7 05 74 2f 69 00 0a"))
+
+    def test_control0_right_write_44e1ea_oracle_bytes(self):
+        # mov dword ptr ds:0x692f7c,0xe5 - control zero rect right
+        self.assert_bytes_at_va(0x0044E1EA, bytes.fromhex("c7 05 7c 2f 69 00 e5"))
+
+    def test_control0_bottom_write_44e1f4_oracle_bytes(self):
+        # mov dword ptr ds:0x692f80,0x13 - control zero rect bottom
+        self.assert_bytes_at_va(0x0044E1F4, bytes.fromhex("c7 05 80 2f 69 00 13"))
+
 
 if __name__ == "__main__":
     unittest.main()

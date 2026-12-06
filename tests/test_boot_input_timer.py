@@ -2134,21 +2134,28 @@ def test_menu2_row5_pastwinners_navgate(boottrace_process):
 
 
 def test_control0_game_advance_gate(boottrace_process):
-    """FUN_00409dc0 control zero regression guard: the central race-panel
-    control is not yet created in the shell's main-interface population
-    (it lives in creation depth behind the controlled helpers), so
-    clicking the uncovered screen area at (320,240) genuinely hits the
-    9999 miss sentinel and must NOT fire the state machine. When the
-    central control creation is reconstructed this test should be
-    replaced by the genuine activation test."""
+    """FUN_00409dc0 control zero: the oracle registration initializes
+    control zero as a type-4 immediate-activation strip at left 10,
+    top 0, right 0xe5, bottom 0x13 - clicking inside it activates the
+    main interface case zero instantly. The byte 0x7153fc gate is
+    genuinely read - zero in the shell's first-init state because the
+    career initializer does not write it yet, so the state machine
+    returns immediately. Documents the open initialization question."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
-    post_mouse(hwnd, WM_MOUSEMOVE, 320, 240)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 320, 240)
-    post_mouse(hwnd, WM_LBUTTONUP, 320, 240)
-    lines = wait_for_trace(TRACE, "control_hit index=9999", process)
-    advances = [l for l in lines if 'game_advance FUN_00409dc0' in l]
-    assert advances == [], advances
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    lines = wait_for_trace(TRACE, "game_advance_return", process)
+    assert_ordered(
+        lines,
+        [
+            "control_hit index=0",
+            "main_interface_action active=0",
+            "game_advance FUN_00409dc0 arg=0 byte7153fc=0",
+            "game_advance_return gate=0",
+        ],
+    )
 
 
 

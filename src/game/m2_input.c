@@ -429,6 +429,16 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
                                     int32_t close_timer1) {
     memset(gpm2_input.controls, 0, sizeof(gpm2_input.controls));
     gpm2_input.control_count = 1;
+    /* The oracle registration FUN_0044e120 initializes control zero as a
+     * type-4 immediate-activation strip: left 10, top 0, right 0xe5,
+     * bottom 0x13 (byte-pinned record writes), reaching each screen's
+     * action case zero - the main interface game-advance among them. */
+    gpm2_input.controls[0].type = 4;
+    gpm2_input.controls[0].left = 0xa;
+    gpm2_input.controls[0].top = 0;
+    gpm2_input.controls[0].right = 0xe5;
+    gpm2_input.controls[0].bottom = 0x13;
+    gpm2_input_tracef("control0_init type=4 left=10 top=0 right=0xe5 bottom=0x13");
     gpm2_input.input_flags = 0;
     gpm2_input.input_state = 0;
     gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
