@@ -14178,6 +14178,16 @@ class PerformanceInitEvidenceTests(unittest.TestCase):
         # call FUN_005235a0 from FUN_00486160 at 0x486166
         self.assert_bytes_at_va(0x486166, bytes.fromhex('e835d40900'))
 
+    def test_perfinit_launch_gear_end_write(self):
+        # mov dword ptr [eax + ecx + 0x540], 0x1b58 at 0x5238f0 - curve
+        # pair zero end is the fixed launch-gear top, written after the
+        # gearbox loop. Validated against live oracle car records.
+        self.assert_bytes_at_va(0x5238f0, bytes.fromhex('c7840840050000581b0000'))
+
+    def test_perfinit_launch_gear_start_write(self):
+        # mov dword ptr [eax + ecx + 0x53c], 0 at 0x523910 - pair zero start
+        self.assert_bytes_at_va(0x523910, bytes.fromhex('c784083c05000000000000'))
+
 
 class TransportAcceptChainEvidenceTests(unittest.TestCase):
     """Pins for the transport accept chain FUN_004a5360 decoded in the

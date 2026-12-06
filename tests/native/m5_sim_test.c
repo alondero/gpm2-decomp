@@ -17604,6 +17604,9 @@ static void test_race_performance_init(void) {
     CHECK(test_s16_at(car, 0x530) == 0 && test_u32_at(car, 0x536) == 0);
     CHECK((int32_t)test_u32_at(car, 0x548) == 7333 && (int32_t)test_u32_at(car, 0x544) == 5333);
     CHECK((int32_t)test_u32_at(car, 0x570) == 9000 && (int32_t)test_u32_at(car, 0x56c) == 7000);
+    /* Oracle tail writes: curve pair zero is the fixed launch gear
+     * (end 0x1b58, start zero) at 0x5238f0/0x523910. */
+    CHECK((int32_t)test_u32_at(car, 0x540) == 0x1b58 && (int32_t)test_u32_at(car, 0x53c) == 0);
 
     /* Low-speed pair branch: top 7100 range 100, anchor one 60 of 600
      * gives 60*100/600+7000 = 7010 below 0x7d0? no - use smaller range. */

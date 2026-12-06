@@ -5976,6 +5976,11 @@ int32_t gpm2_race_performance_init(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_C
         }
         race_record_write_u32(car, 0x540 + count * 8,
                               race_u32_bits(race_record_read_s16(setup, 0x82)));
+        /* Oracle tail at 0x5238f0/0x523910: curve pair zero is the fixed
+         * launch gear, end 0x1b58 start zero, written explicitly after
+         * the gearbox loop. */
+        race_record_write_u32(car, 0x540, 0x1b58);
+        race_record_write_u32(car, 0x53c, 0);
         out->cars_processed++;
     }
     return 1;
