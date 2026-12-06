@@ -393,6 +393,19 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0046F61E, bytes.fromhex("e8 dd f1 fd ff"))
         self.assert_bytes_at_va(0x0046F64F, bytes.fromhex("c7 80 70 2f 69 00 03 00 00 00"))
 
+        # FUN_0041c8d0 entry two staff-value validation: the signed record
+        # dword compare against the mode-four table, the jl into the
+        # FUN_00428040 dialog path and the two outcome calls.
+        self.assert_bytes_at_va(0x0041C992, bytes.fromhex("39 84 9e 56 3d 6b 00"))
+        self.assert_bytes_at_va(0x0041C999, bytes.fromhex("0f 8c 51 00 00 00"))
+        self.assert_bytes_at_va(0x0041C9F0, bytes.fromhex("e8 4b b6 00 00"))
+        self.assert_bytes_at_va(0x0041C9FC, bytes.fromhex("e8 4f 0b 00 00"))
+
+        # FUN_0041d550 apply loop: the record write against the mode-four
+        # table and the static %ld format push for the text refresh.
+        self.assert_bytes_at_va(0x0041D5C4, bytes.fromhex("89 84 8a 56 3d 6b 00"))
+        self.assert_bytes_at_va(0x0041D60F, bytes.fromhex("68 e8 5d 71 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

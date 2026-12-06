@@ -6095,8 +6095,66 @@ static void gpm2_boot_team_menu_action(void) {
             gpm2_input_tracef("team_menu_action_case case=1 target=FUN_00409dc0 arg=0 controlled=1");
         }
     } else if (control >= 1 && control <= 5) {
-        gpm2_input_tracef("team_menu_action_case case=2 row=%d target=staffvalue cascade controlled=1",
-                          6 - control);
+        /* Oracle entry two at 0x41c949: atoi the active stat row's text
+         * and validate against the record value dwords. Stored row
+         * six-minus-control below the parsed value routes to the
+         * FUN_00428040 dialog; otherwise control five applies directly
+         * and controls one through four apply when stored row
+         * five-minus-control is at most the parsed value. The apply -
+         * FUN_0041d550 with argument one - writes each stat row's parsed
+         * text into record row five-minus-row, then refreshes every row
+         * text through the static %ld format at 0x715de8 before the
+         * FUN_0041e2a0/FUN_0041b640/FUN_0041dcd0 refresh chain. */
+        int32_t row;
+        int32_t row_a = 6 - control;
+        int32_t apply = 0;
+        int32_t parsed = atoi(gpm2_input.controls[control].text);
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *record = table + gpm2_input.dword6e8b04 * 76 + 10;
+        int32_t stored_a = (int32_t)((uint32_t)record[row_a * 4] |
+                                     ((uint32_t)record[row_a * 4 + 1] << 8) |
+                                     ((uint32_t)record[row_a * 4 + 2] << 16) |
+                                     ((uint32_t)record[row_a * 4 + 3] << 24));
+        if (stored_a < parsed) {
+            gpm2_input_tracef("team_menu_action_case case=2 row=%d parsed=%d stored=%d target=FUN_00428040 dialog controlled=1",
+                              row_a, parsed, stored_a);
+        } else if (control >= 5) {
+            apply = 1;
+        } else {
+            int32_t row_b = 5 - control;
+            int32_t stored_b = (int32_t)((uint32_t)record[row_b * 4] |
+                                         ((uint32_t)record[row_b * 4 + 1] << 8) |
+                                         ((uint32_t)record[row_b * 4 + 2] << 16) |
+                                         ((uint32_t)record[row_b * 4 + 3] << 24));
+            if (stored_b <= parsed) {
+                apply = 1;
+            } else {
+                gpm2_input_tracef("team_menu_action_case case=2 row=%d parsed=%d stored=%d target=FUN_00428040 dialog controlled=1",
+                                  row_b, parsed, stored_b);
+            }
+        }
+        if (apply != 0) {
+            for (row = 1; row <= 5; row++) {
+                int32_t value = atoi(gpm2_input.controls[row].text);
+                uint8_t *cell = record + (5 - row) * 4;
+                cell[0] = (uint8_t)(value & 0xff);
+                cell[1] = (uint8_t)((value >> 8) & 0xff);
+                cell[2] = (uint8_t)((value >> 16) & 0xff);
+                cell[3] = (uint8_t)((value >> 24) & 0xff);
+            }
+            gpm2_input_tracef("team_menu_action_case case=2 row=%d apply=FUN_0041d550 target=FUN_00412b30 controlled=1",
+                              row_a);
+            for (row = 1; row <= 5; row++) {
+                uint8_t *cell = record + (5 - row) * 4;
+                int32_t value = (int32_t)((uint32_t)cell[0] |
+                                          ((uint32_t)cell[1] << 8) |
+                                          ((uint32_t)cell[2] << 16) |
+                                          ((uint32_t)cell[3] << 24));
+                sprintf(gpm2_input.controls[row].text, "%ld", (long)value);
+                gpm2_input_tracef("team_menu_staffvalue row=%d value=%d text=%s refresh=chain controlled=1",
+                                  5 - row, value, gpm2_input.controls[row].text);
+            }
+        }
     } else if (control >= 6 && control <= 10) {
         /* Oracle entry three at 0x41cc52: the mode byte selects one of
          * four staff-stat tables (0x6b3d4c/0x6ac4fc/0x6ad16c/0x69d25e for
@@ -6105,7 +6163,7 @@ static void gpm2_boot_team_menu_action(void) {
          * when below 0x32, setting byte 0x6b3d28; the refresh chain
          * FUN_0041e2a0/FUN_0041db30/FUN_0041dcd0 stays controlled. */
         int32_t row = 10 - control;
-        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
         uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
         int32_t value = (int16_t)(statcell[0] | (statcell[1] << 8));
         gpm2_input_tracef("team_menu_action_case case=3 row=%d mode=%d",
@@ -6135,7 +6193,7 @@ static void gpm2_boot_team_menu_action(void) {
          * discarding the screen's edits. Argument one snapshots in the
          * other direction. */
         int32_t row;
-        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
         for (row = 0; row < 5; row++) {
             uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
             uint8_t *valuecell = table + gpm2_input.dword6e8b04 * 76 + 10 + row * 4;
@@ -6206,7 +6264,7 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
          * rows are genuinely controls 6-10, the value rows 11-15 and the
          * keyed controls 16-18. */
         for (row = 0; row < 5; row++) {
-            uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
+            uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
             int32_t value = (int32_t)(uint32_t)(
                 table[gpm2_input.dword6e8b04 * 76 + (4 - row) * 4 + 10] |
                 (table[gpm2_input.dword6e8b04 * 76 + (4 - row) * 4 + 11] << 8));

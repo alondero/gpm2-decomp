@@ -1735,6 +1735,56 @@ def test_team_menu_staffstat_increment(boottrace_process):
     lines = wait_for_trace_count(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=2", 1, process)
 
 
+def test_team_menu_staffvalue_edit_apply(boottrace_process):
+    """FUN_0041c8d0 entry two: editing a stat row and clicking away commits
+    the text, validates against the record value dwords and applies every
+    row back into the record through the FUN_0041d550 loop, refreshing the
+    row texts through the static %ld format."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 230, 315)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 230, 315)
+    post_mouse(hwnd, WM_LBUTTONUP, 230, 315)
+    wait_for_trace(TRACE, "type3_edit_context", process)
+    post_key(hwnd, WM_KEYDOWN, ord("0"))
+    wait_for_trace(TRACE, "type3_edit_key key=48", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 420, 200)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 420, 200)
+    post_mouse(hwnd, WM_LBUTTONUP, 420, 200)
+    lines = wait_for_trace(TRACE, "team_menu_staffvalue", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=3",
+            "team_menu_action_case case=2 row=3 apply=FUN_0041d550 target=FUN_00412b30 controlled=1",
+            "team_menu_staffvalue row=4 value=0 text=0 refresh=chain controlled=1",
+        ],
+    )
+    post_mouse(hwnd, WM_MOUSEMOVE, 230, 315)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 230, 315)
+    post_mouse(hwnd, WM_LBUTTONUP, 230, 315)
+    wait_for_trace_count(TRACE, "type3_edit_context", 2, process)
+    post_key(hwnd, WM_KEYDOWN, ord("9"))
+    wait_for_trace(TRACE, "type3_edit_key key=57", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 420, 200)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 420, 200)
+    post_mouse(hwnd, WM_LBUTTONUP, 420, 200)
+    lines = wait_for_trace(TRACE, "target=FUN_00428040 dialog", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action_case case=2 row=3 parsed=9 stored=0 target=FUN_00428040 dialog controlled=1",
+        ],
+    )
+
+
 def test_team_menu_escape_restores_snapshot(boottrace_process):
     """FUN_0041c8d0 entry six cancel semantics: incrementing a label-row
     stat then clicking escape restores the snapshot zeros, so a further
