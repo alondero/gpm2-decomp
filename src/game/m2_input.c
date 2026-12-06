@@ -7425,6 +7425,27 @@ static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t
         gpm2_input.calendar_slots[index][3] = 0;
     }
     gpm2_input_tracef("calendar_render_zero slots=15 byte6dd4f8=0xa dword6b9554=0");
+    /* FUN_00404f90 - the menu frame: a nine-patch tiled blitter panel in
+     * pens 0-8 (corner/edge/fill tiles from pattern state 0x6dc7f0, tile
+     * detail controlled). The observable interior is colour 0x3f - proven
+     * by the highlight inversion swapping 0x3f<->0xe, which requires the
+     * row bodies to be 0x3f for the highlight to read as an inversion. */
+    {
+        uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+        int32_t fw = width * 16;
+        int32_t fh = rows * 8 + 0x10;
+        int32_t px, py;
+        if (screen != 0) {
+            for (py = 0; py < fh && y + py < 459; py++) {
+                for (px = 0; px < fw && x + px < 640; px++) {
+                    int32_t border = px < 2 || py < 2 || px >= fw - 2 || py >= fh - 2;
+                    screen[(y + py) * 640 + x + px] = border ? (uint8_t)9 : (uint8_t)0x3f;
+                }
+            }
+        }
+        gpm2_input_tracef("calendar_render_frame x=%d y=%d width=%d height=%d fill=0x3f tiles=controlled",
+                          x, y, fw, fh);
+    }
     /* The genuine stream parse. The streams are statically initialised
      * menu-text blobs in oracle .data - stream one at 0x71cbc0 is the game
      * menu (&Open.../&Save/Save &As.../~/&Restart/E&xit), stream two at
@@ -7545,17 +7566,55 @@ static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t
  * is redrawn un-highlighted through the rect pair (controlled), then
  * rows below fifteen adopt the highlight dword 0x715404 and redraw
  * highlighted. Genuine state logic, controlled rendering. */
+/* FUN_0040afc0 - the oracle highlight inversion primitive. Walks the rect
+ * x in [left, right) and y in [top, bottom) through the genuine stride-640
+ * framebuffer math (y*5<<7) and swaps the palette pairs 0x3f<->0xe and
+ * 0xa<->0xb in place. The highlight and un-highlight paths both call it
+ * with the row interior rect (left+1, top, right-1, bottom), so applying
+ * it twice restores the original pixels exactly. */
+static void gpm2_menu_invert_rect(int32_t left, int32_t top, int32_t right, int32_t bottom) {
+    uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    int32_t x, y;
+    if (screen == 0) {
+        return;
+    }
+    for (y = top; y < bottom && y < 459; y++) {
+        for (x = left; x < right && x < 640; x++) {
+            uint8_t *pixel;
+            if (x < 0 || y < 0) {
+                continue;
+            }
+            pixel = screen + y * 640 + x;
+            if (*pixel == 0x3f) {
+                *pixel = 0xe;
+            } else if (*pixel == 0xe) {
+                *pixel = 0x3f;
+            } else if (*pixel == 0xa) {
+                *pixel = 0xb;
+            } else if (*pixel == 0xb) {
+                *pixel = 0xa;
+            }
+        }
+    }
+}
+
 static void gpm2_boot_game_advance_highlight(int32_t row) {
     if (row == 0x270f || row == gpm2_input.dword715404) {
         gpm2_input_tracef("game_advance_highlight row=%d skip=1 current=%d", row, gpm2_input.dword715404);
         return;
     }
-    if (gpm2_input.dword715404 != 0x270f) {
-        gpm2_input_tracef("game_advance_unhighlight row=%d rects=controlled", gpm2_input.dword715404);
+    if (gpm2_input.dword715404 != 0x270f && gpm2_input.dword715404 < 15) {
+        int32_t *slot = gpm2_input.calendar_slots[gpm2_input.dword715404];
+        gpm2_menu_invert_rect(slot[0] + 1, slot[1], slot[2] - 1, slot[3]);
+        gpm2_input_tracef("game_advance_unhighlight row=%d invert=1 rect=%d,%d,%d,%d",
+                          gpm2_input.dword715404, slot[0] + 1, slot[1], slot[2] - 1, slot[3]);
     }
     if (row < 15) {
+        int32_t *slot = gpm2_input.calendar_slots[row];
         gpm2_input.dword715404 = row;
-        gpm2_input_tracef("game_advance_highlight_write dword715404=%d rects=controlled", row);
+        gpm2_menu_invert_rect(slot[0] + 1, slot[1], slot[2] - 1, slot[3]);
+        gpm2_input_tracef("game_advance_highlight_write dword715404=%d invert=1 rect=%d,%d,%d,%d",
+                          row, slot[0] + 1, slot[1], slot[2] - 1, slot[3]);
     }
 }
 

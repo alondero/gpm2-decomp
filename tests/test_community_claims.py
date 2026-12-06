@@ -13845,6 +13845,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov dword ds:0x6dfb08,9 - separator line three-tone pen start
         self.assert_bytes_at_va(0x0040515D, bytes.fromhex("c7 05 08 fb 6d 00 09 00 00 00"))
 
+    def test_invert_stride_40b008_oracle_bytes(self):
+        # lea eax,[eax+eax*4]; shl eax,7 - genuine y*640 framebuffer stride math
+        self.assert_bytes_at_va(0x0040B008, bytes.fromhex("8d 04 80 c1 e0 07"))
+
+    def test_invert_swap3f_40b021_oracle_bytes(self):
+        # cmp eax,0x3f; jne - palette pair swap test in inversion loop
+        self.assert_bytes_at_va(0x0040B021, bytes.fromhex("83 f8 3f"))
+
+    def test_highlight_rect_40ae82_oracle_bytes(self):
+        # mov eax,ds:0x715404; shl eax,2 - un-highlight rect lookup through old row
+        self.assert_bytes_at_va(0x0040AE82, bytes.fromhex("a1 04 54 71 00 c1 e0 02"))
+
 
 if __name__ == "__main__":
     unittest.main()
