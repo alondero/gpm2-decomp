@@ -7368,6 +7368,50 @@ static int32_t gpm2_boot_game_advance_band(void) {
  * 0x40 byte, 0x7e is a separator row drawn through FUN_00405150, other
  * bytes are text characters measured through FUN_00404210. The stream
  * content itself is runtime season data - controlled. */
+/* Menu text drawing for the FUN_0040a980 parse. The oracle draws each row
+ * string through FUN_004039a0 at (x+0xa, counter) in colour 7, stripping
+ * the ampersand accelerator and underlining the following letter through
+ * FUN_00405530 at row y+0xc in colour 0xa. Glyph rendering follows the
+ * shell pgmfont pattern; per-character advance is glyph width plus one. */
+static void gpm2_menu_parse_text_draw(const char *text, int32_t x, int32_t y) {
+    const uint8_t *font = gpm2_m3_static_buffer(10);
+    uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    int32_t pen = x;
+    int32_t cx;
+    if (font == 0 || screen == 0) {
+        return;
+    }
+    for (cx = 0; text[cx] != 0; cx++) {
+        int32_t glyph = ((const uint8_t *)text)[cx] - 0x20;
+        int32_t row, col;
+        for (row = 0; row < 16 && y + row < 459; row++) {
+            for (col = 0; col < 16 && pen + col < 640; col++) {
+                uint8_t pixel = font[glyph * 0x100 + row * 16 + col];
+                if (pixel == 0x0f) {
+                    pixel = 0x0b;
+                }
+                if (pixel != 0) {
+                    screen[(y + row) * 640 + pen + col] = pixel;
+                }
+            }
+        }
+        pen += gpm2_ui_font_width_404210(((const uint8_t *)text)[cx]) + 1;
+    }
+}
+
+static void gpm2_menu_hline(int32_t x, int32_t y, int32_t width, uint8_t color) {
+    uint8_t *screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    int32_t col;
+    if (screen == 0 || y < 0 || y >= 459) {
+        return;
+    }
+    for (col = 0; col < width && x + col < 640; col++) {
+        if (x + col >= 0) {
+            screen[y * 640 + x + col] = color;
+        }
+    }
+}
+
 static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t width, int32_t rows, int32_t stream) {
     int32_t index;
     gpm2_input_tracef("calendar_render FUN_0040a980 x=%d y=%d width=%d rows=%d stream=0x%x",
@@ -7426,6 +7470,12 @@ static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t
             if (byte == 0x7e) {
                 counter -= 1;
                 gpm2_input_tracef("calendar_render_separator y=%d", counter);
+                /* FUN_00405150 - the separator line: three-tone blitter
+                 * runs in pens 9/0xa/0xb across width-2 sixteen-pixel
+                 * segments (blitter detail controlled; observable line
+                 * rendered). */
+                gpm2_menu_hline(x + 0xa, counter + 8, width * 16 - 4, 9);
+                gpm2_menu_hline(x + 0xa, counter + 9, width * 16 - 4, 0xa);
                 counter += 0xb;
                 pos += 2;
                 continue;
@@ -7448,6 +7498,36 @@ static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t
                 gpm2_input.calendar_slots[entries][3] = counter + 0xf;
                 gpm2_input_tracef("calendar_render_row index=%d x=%d y=%d right=%d bottom=%d text=%s",
                                   entries, x, counter, x + width * 16, counter + 0xf, text);
+                /* Genuine oracle text rendering from the parse loop: the
+                 * ampersand accelerator is stripped from the display
+                 * string, the following letter carries an underline at row
+                 * y+0xc in colour 0xa, and the string draws at (x+0xa,
+                 * counter) in colour 7 through FUN_004039a0. */
+                {
+                    char display[40];
+                    int32_t underline_x[8];
+                    int32_t underline_count = 0;
+                    int32_t di = 0;
+                    int32_t si;
+                    int32_t pen = x + 0xa;
+                    for (si = 0; si < len && di < 39; si++) {
+                        if (text[si] == '&' && si + 1 < len) {
+                            si++;
+                            if (underline_count < 8) {
+                                underline_x[underline_count++] = pen;
+                            }
+                        }
+                        display[di++] = text[si];
+                        pen += gpm2_ui_font_width_404210((uint8_t)text[si]) + 1;
+                    }
+                    display[di] = 0;
+                    gpm2_menu_parse_text_draw(display, x + 0xa, counter);
+                    for (si = 0; si < underline_count; si++) {
+                        gpm2_menu_hline(underline_x[si], counter + 0xc, 6, 0xa);
+                    }
+                    gpm2_input_tracef("calendar_render_text index=%d display=%s x=%d y=%d color=7",
+                                      entries, display, x + 0xa, counter);
+                }
                 pos += len + 1;
                 entries++;
                 counter += 0x10;

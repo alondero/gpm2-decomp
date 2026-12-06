@@ -13833,6 +13833,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # static .data pointer table for help-menu stream
         self.assert_bytes_at_va(0x0071CCC0, bytes.fromhex("9c cc 71 00 a4 cc 71 00 b0 cc 71 00 b8 cc 71 00"))
 
+    def test_menurender_accel_40ab37_oracle_bytes(self):
+        # cmp eax,0x26 - ampersand accelerator check in row text loop
+        self.assert_bytes_at_va(0x0040AB37, bytes.fromhex("83 f8 26"))
+
+    def test_menurender_textdraw_40abae_oracle_bytes(self):
+        # push 7; push counter; push x-base; lea buffer; call 0x4039a0 - row text draw in colour 7
+        self.assert_bytes_at_va(0x0040ABAE, bytes.fromhex("6a 07 8b 45 0c 50 8b 45 b0 50 8d 45 b8 50"))
+
+    def test_menusep_pens_40515d_oracle_bytes(self):
+        # mov dword ds:0x6dfb08,9 - separator line three-tone pen start
+        self.assert_bytes_at_va(0x0040515D, bytes.fromhex("c7 05 08 fb 6d 00 09 00 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
