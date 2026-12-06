@@ -2548,13 +2548,105 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "calendar_build_seat team=0 seat=0 eligible=1 avail=0",
             "calendar_build_seat team=0 seat=2 eligible=1 avail=0",
             "calendar_build_seat team=12 seat=2 eligible=1 avail=0",
-            "calendar_build_noevents target=FUN_004488d0+FUN_004a3d80 controlled=1",
+            "calendar_build_noevents target=FUN_004488d0+FUN_004a3d80",
         ],
     )
     # The oracle-truthful flat-state endpoint: with no controlled-team
     # events appended the no-events path runs (0x4a8cbb-0x4a8ccf -
     # FUN_004488d0 timer kill, dword 0x69c994 clear, FUN_004a3d80)
     # instead of finalising and walking an empty calendar.
+
+def test_main_interface_race_click_enters_race_announcement(boottrace_process):
+    """The race-announcement chain, empirically validated against the live
+    oracle: with no controlled-team events the no-events path of the build
+    runs FUN_004a3d80, which for a single-player game (dword 0x57b2ee == 0,
+    jump taken at oracle 0x4a3d90) falls straight into FUN_004a3e80 - the
+    race announcement entry. The entry writes byte 0x645dd7 zero, clears
+    the 0x27-byte customise flags at 0x647460, writes word 0x66d26a zero,
+    copies dword 0x6be738 into 0x6dc704, writes byte 0x589fa2 one, then
+    registers the screen with action callback FUN_004a4c90. The live oracle
+    control table shows five type-one customise checkboxes at
+    (136,220)-(196,264), (136,268)-(196,312), (136,316)-(196,360),
+    (320,220)-(380,264), (320,268)-(380,312), the OK control at
+    (570,409)-(630,453) key 0x400d and the cancel control at
+    (500,409)-(560,453) key 0x401b."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    lines = wait_for_trace(TRACE, "race_announcement_ready", process)
+    assert_ordered(
+        lines,
+        [
+            "race_action_case8 singleplayer=1",
+            "calendar_build_noevents",
+            "noevents_wrapper FUN_004a3d80 singleplayer=1 target=FUN_004a3e80",
+            "race_announcement_entry FUN_004a3e80 write645dd7=0 clear647460=0x27 write66d26a=0",
+            "race_announcement_control index=1 kind=ok key=16397 left=570 top=409 right=630 bottom=453",
+            "race_announcement_control index=2 kind=cancel key=16411 left=500 top=409 right=560 bottom=453",
+            "race_announcement_control index=3 kind=checkbox left=136 top=220 right=196 bottom=264",
+            "race_announcement_control index=5 kind=checkbox left=136 top=316 right=196 bottom=360",
+            "race_announcement_control index=6 kind=checkbox left=320 top=220 right=380 bottom=264",
+            "race_announcement_ready",
+        ],
+    )
+
+
+def test_race_announcement_accept_writes_session_type_and_enters_transport(boottrace_process):
+    """Accepting the race announcement: case zero of FUN_004a4c90 keys on
+    dword 0x69c994 (zero in the flat fresh-career state), running the
+    default path - FUN_004a4ed0 transport entry plus the session-type byte
+    0x66dc37 write of one, both empirically confirmed against the live
+    oracle (the byte read 01 on the transport screen). The transport entry
+    counts the thirteen stride-148 team records and creates the seven
+    spinner rows plus OK/cancel captured live: type-9 row labels at
+    (110,y)-(230,y+16), type-8 arrows at (250,y)-(270,y+20), type-16 value
+    displays at (230,y)-(250,y+20) for y 98/118/138/158/208/228/278."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "write_session_type byte66dc37=1", process)
+    assert_ordered(
+        lines,
+        [
+            "race_announcement_action FUN_004a4c90 control=1",
+            "race_announcement_accept dword69c994=0 target=FUN_004a4ed0",
+            "transport_options_entry FUN_004a4ed0 teams=",
+            "transport_options_control index=22 kind=ok key=16397",
+            "transport_options_ready",
+            "write_session_type byte66dc37=1",
+        ],
+    )
+
+
+def test_race_announcement_cancel_returns_to_main_interface(boottrace_process):
+    """Case one of FUN_004a4c90 - the cancel control - runs FUN_00448530
+    then re-enters the main interface FUN_0040b0a0, the exact ordering at
+    oracle 0x4a4dab-0x4a4db5."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x1b)
+    post_key(hwnd, WM_KEYUP, 0x1b)
+    lines = wait_for_trace(TRACE, "main_interface_ready", process)
+    assert_ordered(
+        lines,
+        [
+            "race_announcement_action FUN_004a4c90 control=2",
+            "race_announcement_cancel target=FUN_00448530+FUN_0040b0a0",
+            "main_interface_entry FUN_0040b0a0",
+        ],
+    )
+
 
 def test_generator_segment_spine_appends_fixture_events(boot_exe):
     """The genuine generator spine: fresh-career state (race index zero,

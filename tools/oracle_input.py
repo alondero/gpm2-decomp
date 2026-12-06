@@ -24,8 +24,14 @@ def find_window(pid, title="Grand Prix Manager 2"):
     user32.EnumWindows(callback, 0)
     return result[0] if result else 0
 
+def mouse_move(hwnd, x, y, settle=0.15):
+    lparam = (y << 16) | x
+    user32.PostMessageW(hwnd, 0x0200, 0, lparam)   # WM_MOUSEMOVE
+    time.sleep(settle)
+
 def client_click(hwnd, x, y, settle=0.4):
     lparam = (y << 16) | x
+    mouse_move(hwnd, x, y)
     user32.PostMessageW(hwnd, 0x0201, 1, lparam)   # WM_LBUTTONDOWN
     time.sleep(0.05)
     user32.PostMessageW(hwnd, 0x0202, 0, lparam)   # WM_LBUTTONUP

@@ -14086,3 +14086,46 @@ class WeekendEntryChainEvidenceTests(unittest.TestCase):
     def test_transport_default_enters_weekend_chain(self):
         # push 0 ; push 0 ; call FUN_00518d50 when not cancelling
         self.assert_bytes_at_va(0x00443749, bytes.fromhex("6a 00 6a 00 e8 fe 55 0d 00"))
+
+
+class RaceAnnouncementChainEvidenceTests(unittest.TestCase):
+    """Pins for the race announcement chain, live-oracle validated: the
+    no-events path of the calendar build reaches FUN_004a3d80, which for
+    single-player games falls straight into the race announcement entry
+    FUN_004a3e80; the accept case of FUN_004a4c90 enters the transport
+    screen FUN_004a4ed0 then writes session-type byte 0x66dc37 to one."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        offset = text_file_offset(va)
+        actual = self.data[offset:offset + len(expected)]
+        self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
+
+    def test_noevents_wrapper_calls_announcement_entry(self):
+        # call FUN_004a3e80 at the end of FUN_004a3d80
+        self.assert_bytes_at_va(0x004A3DFD, bytes.fromhex("e8 7e 00 00 00"))
+
+    def test_announcement_entry_state_writes(self):
+        # mov byte [0x645dd7], 0
+        self.assert_bytes_at_va(0x004A3ED8, bytes.fromhex("c6 05 d7 5d 64 00 00"))
+        # mov byte [0x589fa2], 1
+        self.assert_bytes_at_va(0x004A3F3C, bytes.fromhex("c6 05 a2 9f 58 00 01"))
+
+    def test_announcement_screen_registration_order(self):
+        # push FUN_004a41b0 (fallback) ; push FUN_004a4c90 (action)
+        self.assert_bytes_at_va(0x004A3F52, bytes.fromhex("68 b0 41 4a 00 68 90 4c 4a 00"))
+
+    def test_announcement_accept_writes_session_type_one(self):
+        # mov byte [0x66dc37], 1 after the transport entry call
+        self.assert_bytes_at_va(0x004A4D9F, bytes.fromhex("c6 05 37 dc 66 00 01"))
+
+    def test_transport_screen_registration_order(self):
+        # push FUN_00407550 ; push FUN_004a5140 ; push FUN_004a5000
+        self.assert_bytes_at_va(0x004A4F87, bytes.fromhex("68 50 75 40 00 68 40 51 4a 00 68 00 50 4a 00"))
+
+    def test_transport_ok_control_key(self):
+        # push 0x400d in the transport OK creation
+        self.assert_bytes_at_va(0x004A4FC3, bytes.fromhex("68 0d 40 00 00"))

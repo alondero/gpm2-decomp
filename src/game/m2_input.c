@@ -198,6 +198,12 @@ typedef struct {
     uint32_t dword69c994;
     uint32_t dword57b2ee;
     uint32_t byte66dc37;
+    uint8_t byte645dd7;
+    uint8_t byte589fa2;
+    uint16_t word66d26a;
+    uint8_t byte6b3d28;
+    uint8_t customize_flags647460[0x27];
+    uint8_t checkbox_state6b4756[8];
     uint32_t dword71b944;
     uint32_t dword6e932c;
     uint32_t dword7153f4;
@@ -8858,6 +8864,178 @@ static void gpm2_boot_generator_segment(void) {
  * for eligible drivers, then finalises through the serialise path. The
  * eligibility predicate FUN_004a8dd0 and driver resolution FUN_004417d0
  * are controlled boundaries modelled as eligible in this increment. */
+/* ------------------------------------------------------------------ */
+/* Race announcement chain - empirically validated against the live
+ * oracle (control tables read from the running process): the no-events
+ * path of the calendar build runs FUN_004a3d80, which for a single-player
+ * game falls straight into FUN_004a3e80 (jump taken at oracle 0x4a3d90),
+ * the race announcement entry. */
+
+static void gpm2_boot_transport_options_entry(void);
+
+static void gpm2_boot_race_announcement_draw(void) {
+    gpm2_input_tracef("race_announcement_draw FUN_004a42c0 controlled=1");
+}
+
+static void gpm2_boot_race_announcement_fallback(void) {
+    gpm2_input_tracef("race_announcement_fallback FUN_004a41b0 controlled=1");
+}
+
+/* FUN_004a4c90 - the race announcement action callback. Control zero (the
+ * type-4 strip) falls through the case chain with no effect (oracle
+ * 0x4a4ea4-0x4a4ea8 jumps straight to the end). Case one - the OK control
+ * - keys on dword 0x69c994: one clears the session-type byte and returns
+ * to the main interface, two runs the fixture-record copy path before the
+ * default, and the default (zero in the flat fresh-career state) runs
+ * FUN_004a4ed0 the transport entry THEN writes session-type byte 0x66dc37
+ * to one - the exact ordering at oracle 0x4a4d9a-0x4a4d9f. Case two - the
+ * cancel control - runs FUN_00448530 then re-enters the main interface.
+ * Cases three and above toggle the customise checkboxes. */
+static void gpm2_boot_race_announcement_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("race_announcement_action FUN_004a4c90 control=%d", control);
+    if (control == 0) {
+        return;
+    }
+    if (control == 1) {
+        if (gpm2_input.dword69c994 == 1) {
+            gpm2_input.byte66dc37 = 0;
+            gpm2_input_tracef("race_announcement_accept dword69c994=1 write66dc37=0 target=FUN_00448530+FUN_0040b0a0");
+            gpm2_boot_main_interface_entry();
+            return;
+        }
+        if (gpm2_input.dword69c994 == 2) {
+            gpm2_input_tracef("race_announcement_accept dword69c994=2 fixture_copy controlled=1");
+        }
+        gpm2_input_tracef("race_announcement_accept dword69c994=%u target=FUN_004a4ed0",
+                          gpm2_input.dword69c994);
+        gpm2_boot_transport_options_entry();
+        gpm2_input.byte66dc37 = 1;
+        gpm2_input_tracef("write_session_type byte66dc37=1");
+        return;
+    }
+    if (control == 2) {
+        gpm2_input_tracef("race_announcement_cancel target=FUN_00448530+FUN_0040b0a0");
+        gpm2_boot_main_interface_entry();
+        return;
+    }
+    if (control >= 3 && control <= 7) {
+        gpm2_input.checkbox_state6b4756[control] ^= 1;
+        gpm2_input_tracef("race_announcement_checkbox control=%d state=%d redraw=FUN_00472f60,FUN_0044eb90 controlled=1",
+                          control, gpm2_input.checkbox_state6b4756[control]);
+        return;
+    }
+    gpm2_input_tracef("race_announcement_action_case control=%d unmapped=1", control);
+}
+
+/* FUN_004a3e80 - the race announcement entry. The network head (mode word
+ * clear, state copies, post-session preamble) is gated on dword 0x57b2ee
+ * and skipped for single-player games. The genuine state writes: byte
+ * 0x645dd7 zero, the 0x27-byte customise flag region at 0x647460 cleared,
+ * word 0x66d26a zero, dword 0x6be738 copied into 0x6dc704, byte 0x589fa2
+ * one. With dword 0x69c994 zero the music selection FUN_004b3530 keys on
+ * bit one of word 0x69eb24 (controlled boundary). The control geometry is
+ * live-oracle validated: OK (570,409)-(630,453) key 0x400d, cancel
+ * (500,409)-(560,453) key 0x401b, five type-one customise checkboxes at
+ * (136,220/268/316)-(196,+44) and (320,220/268)-(380,+44). */
+static void gpm2_boot_race_announcement_entry(void) {
+    static const int32_t checkbox_x[5] = {136, 136, 136, 320, 320};
+    static const int32_t checkbox_y[5] = {220, 268, 316, 220, 268};
+    int32_t index;
+    int32_t box;
+    gpm2_input_tracef("race_announcement_entry FUN_004a3e80 write645dd7=0 clear647460=0x27 write66d26a=0");
+    gpm2_input.byte645dd7 = 0;
+    memset(gpm2_input.customize_flags647460, 0, sizeof(gpm2_input.customize_flags647460));
+    gpm2_input.word66d26a = 0;
+    gpm2_input.dword6dc704 = gpm2_input.dword6be738;
+    gpm2_input.byte589fa2 = 1;
+    if (gpm2_input.dword69c994 == 0) {
+        gpm2_input_tracef("race_announcement_music word69eb24=%d target=FUN_004b3530 arg=%d controlled=1",
+                          gpm2_input.word69eb24, (gpm2_input.word69eb24 & 1) ? 5 : 6);
+    }
+    gpm2_input_tracef("race_announcement_init FUN_0044e0e0 draw=FUN_004a42c0 action=FUN_004a4c90 fallback=FUN_004a41b0");
+    gpm2_input_control_init(gpm2_boot_race_announcement_draw, "FUN_004a42c0",
+                            gpm2_boot_race_announcement_action, "FUN_004a4c90",
+                            gpm2_boot_race_announcement_fallback, "FUN_004a41b0", 0);
+    index = gpm2_input_control_create_button(0, 570, 409, 60, 44, 0x400d);
+    gpm2_input_tracef("race_announcement_control index=%d kind=ok key=16397 left=570 top=409 right=630 bottom=453", index);
+    index = gpm2_input_control_create_button(0, 500, 409, 60, 44, 0x401b);
+    gpm2_input_tracef("race_announcement_control index=%d kind=cancel key=16411 left=500 top=409 right=560 bottom=453", index);
+    for (box = 0; box < 5; box++) {
+        index = gpm2_input_control_create_button(0, checkbox_x[box], checkbox_y[box], 60, 44, 0);
+        gpm2_input_tracef("race_announcement_control index=%d kind=checkbox left=%d top=%d right=%d bottom=%d",
+                          index, checkbox_x[box], checkbox_y[box],
+                          checkbox_x[box] + 60, checkbox_y[box] + 44);
+    }
+    gpm2_input_tracef("race_announcement_ready mode=11 active=%d", gpm2_input.active_control);
+}
+
+/* FUN_004a3d80 - the no-events endpoint. For a single-player game (dword
+ * 0x57b2ee zero) the first compare jumps straight to the FUN_004a3e80
+ * call at oracle 0x4a3dfd; the network path runs timer plumbing through
+ * the dialog import before the same entry. */
+static void gpm2_boot_noevents_wrapper(void) {
+    if (gpm2_input.dword57b2ee == 0) {
+        gpm2_input_tracef("noevents_wrapper FUN_004a3d80 singleplayer=1 target=FUN_004a3e80");
+        gpm2_boot_race_announcement_entry();
+        return;
+    }
+    gpm2_input_tracef("noevents_wrapper FUN_004a3d80 network=1 plumbing controlled=1");
+    gpm2_boot_race_announcement_entry();
+}
+
+/* FUN_004a4ed0 - the transport options entry. Counts the thirteen
+ * stride-148 team records (modelled as thirteen in the shell
+ * career-initialized state), registers the screen with draw FUN_004a5000,
+ * action FUN_004a5140 and fallback FUN_00407550, then creates the seven
+ * spinner rows and the standard buttons. Row geometry is live-oracle
+ * validated: per row a type-8 arrow control at (250,y)-(270,y+20), a
+ * type-16 value display at (230,y)-(250,y+20) and a type-9 row label at
+ * (110,y)-(230,y+16), for y 98/118/138/158 (personnel), 208/228
+ * (equipment) and 278 (hospitality). */
+static void gpm2_boot_transport_options_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("transport_options_action FUN_004a5140 control=%d target=FUN_004a5360 controlled=1", control);
+}
+
+static void gpm2_boot_transport_options_entry(void) {
+    static const int32_t row_y[7] = {98, 118, 138, 158, 208, 228, 278};
+    static const int32_t value_ids[7] = {113, 119, 101, 114, 116, 121, 117};
+    int32_t teams = 13;
+    int32_t row;
+    int32_t index;
+    gpm2_input_tracef("transport_options_entry FUN_004a4ed0 teams=%d", teams);
+    gpm2_input_tracef("transport_options_init FUN_0044e0e0 draw=FUN_004a5000 action=FUN_004a5140 fallback=FUN_00407550");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_004a5000",
+                            gpm2_boot_transport_options_action, "FUN_004a5140",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    for (row = 0; row < 7; row++) {
+        index = gpm2_input_control_create_button(49 + row, 250, row_y[row], 20, 20, 0);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input.controls[index].type = 8;
+        }
+        gpm2_input_tracef("transport_options_control index=%d kind=arrow type=8 id=%d left=250 top=%d right=270 bottom=%d",
+                          index, 49 + row, row_y[row], row_y[row] + 20);
+        index = gpm2_input_control_create_button(value_ids[row], 230, row_y[row], 20, 20, 0);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input.controls[index].type = 16;
+        }
+        gpm2_input_tracef("transport_options_control index=%d kind=value type=16 id=%d left=230 top=%d right=250 bottom=%d",
+                          index, value_ids[row], row_y[row], row_y[row] + 20);
+        index = gpm2_input_control_create_button(0, 110, row_y[row] + 2, 120, 16, 0);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input.controls[index].type = 9;
+        }
+        gpm2_input_tracef("transport_options_control index=%d kind=label type=9 left=110 top=%d right=230 bottom=%d",
+                          index, row_y[row] + 2, row_y[row] + 18);
+    }
+    index = gpm2_input_control_create_button(0, 570, 409, 60, 44, 0x400d);
+    gpm2_input_tracef("transport_options_control index=%d kind=ok key=16397 left=570 top=409 right=630 bottom=453", index);
+    index = gpm2_input_control_create_button(0, 500, 409, 60, 44, 0x401b);
+    gpm2_input_tracef("transport_options_control index=%d kind=cancel key=16411 left=500 top=409 right=560 bottom=453", index);
+    gpm2_input_tracef("transport_options_ready mode=11 active=%d", gpm2_input.active_control);
+}
+
 static void gpm2_boot_calendar_build_start(void) {
     int32_t team;
     int32_t controlled_events = 1;
@@ -8898,7 +9076,8 @@ static void gpm2_boot_calendar_build_start(void) {
     }
     if (controlled_events != 0) {
         gpm2_input.dword69c994 = 0;
-        gpm2_input_tracef("calendar_build_noevents target=FUN_004488d0+FUN_004a3d80 controlled=1");
+        gpm2_input_tracef("calendar_build_noevents target=FUN_004488d0+FUN_004a3d80");
+        gpm2_boot_noevents_wrapper();
     } else {
         gpm2_input_tracef("calendar_build_finalise target=FUN_004c3d30");
         gpm2_boot_calendar_finalise();
