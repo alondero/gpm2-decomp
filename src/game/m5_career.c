@@ -2782,6 +2782,64 @@ int32_t gpm2_tail_team_eligible(const uint8_t *driver_records, const uint8_t *co
     return 1;
 }
 
+/* Seat-record baseline slice of the master data initialiser FUN_0042cc20.
+ * Oracle 0x42fc00-0x430046 runs inside the thirteen-team loop with a
+ * three-seat inner loop: each 144-byte seat record at team*432+seat*144
+ * from base 0x6b4780 receives a twenty-byte name-field clear at +0x56,
+ * zeroed words at +0x3e/+0x40/+0x7a/+0x76 and the eligibility mask word
+ * +0x14, and the constant words 0x37/0x3e/0x5a at +0x16/+0x18/+0x1a, 7 at
+ * +0x2a, 0x24/0x48/0x67 at +0x1c/+0x1e/+0x26. The derived words use the
+ * genuine helper arithmetic: FUN_004e26c0 writes +0x2c as
+ * (word+0x74 - threshold) / 10 + 0x37 with truncating signed division and
+ * FUN_0046d020 writes +0x72 as 0x84 - trunc2(word+0x74 - 0x1f4); at this
+ * point in oracle order word +0x74 is still zero, the score store into
+ * +0x74 happens in the later loop at 0x4305d6. The oracle loop at
+ * 0x4304dc then writes the nineteen-word array 0x64 at +0x2e stride two
+ * per team. The scoring calls FUN_00459eb0 and the helper chain
+ * FUN_0046ee00/FUN_00455c60 remain controlled seams (the weight tables
+ * are career-string derived). */
+static void gpm2_career_wr16(uint8_t *rec, int32_t off, int32_t value) {
+    rec[off] = (uint8_t)(value & 0xff);
+    rec[off + 1] = (uint8_t)((value >> 8) & 0xff);
+}
+
+void gpm2_init_seat_record_baseline(uint8_t *seat_records, int16_t threshold) {
+    int32_t team;
+    int32_t seat;
+    int32_t i;
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        for (seat = 0; seat < 3; seat++) {
+            uint8_t *rec = seat_records + (team * 3 + seat) * 144;
+            int32_t half;
+            memset(rec + 0x56, 0, 0x14);
+            gpm2_career_wr16(rec, 0x3e, 0);
+            gpm2_career_wr16(rec, 0x40, 0);
+            gpm2_career_wr16(rec, 0x16, 0x37);
+            gpm2_career_wr16(rec, 0x18, 0x3e);
+            gpm2_career_wr16(rec, 0x1a, 0x5a);
+            gpm2_career_wr16(rec, 0x2a, 7);
+            gpm2_career_wr16(rec, 0x1c, 0x24);
+            gpm2_career_wr16(rec, 0x1e, 0x48);
+            gpm2_career_wr16(rec, 0x26, 0x67);
+            gpm2_career_wr16(rec, 0x7a, 0);
+            gpm2_career_wr16(rec, 0x76, 0);
+            gpm2_career_wr16(rec, 0x14, 0);
+            /* FUN_004e26c0/FUN_0046d020 with word+0x74 still zero. */
+            gpm2_career_wr16(rec, 0x2c, (0 - (int32_t)threshold) / 10 + 0x37);
+            half = (0 - 0x1f4) / 2;
+            gpm2_career_wr16(rec, 0x72, 0x84 - half);
+        }
+    }
+    for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
+        for (seat = 0; seat < 3; seat++) {
+            uint8_t *rec = seat_records + (team * 3 + seat) * 144;
+            for (i = 0; i < 19; i++) {
+                gpm2_career_wr16(rec, 0x2e + i * 2, 0x64);
+            }
+        }
+    }
+}
+
 void gpm2_init_tail_team_words(uint8_t *team_records, const uint8_t *driver_records,
                                const uint8_t *component_table, int32_t team) {
     uint8_t *rec = team_records + team * GPM2_TEAM_RECORD_BYTES;

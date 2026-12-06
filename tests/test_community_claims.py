@@ -677,6 +677,15 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004A8EA9, bytes.fromhex("d3 e0 09 45 fc e9 7f ff ff ff 8b 45"))
         self.assert_bytes_at_va(0x004A8ED2, bytes.fromhex("81 4d fc 00 00 00 10 c7 45 f4"))
 
+    def test_seat_record_baseline_init_bytes(self):
+        self.assert_bytes_at_va(0x0042FE0E, bytes.fromhex("66 c7 84 08 96 47 6b 00 37 00"))
+        self.assert_bytes_at_va(0x0042FF5B, bytes.fromhex("66 c7 84 08 94 47 6b 00 00 00"))
+        self.assert_bytes_at_va(0x0042FF96, bytes.fromhex("e8 15 9f 02 00"))
+        self.assert_bytes_at_va(0x00430526, bytes.fromhex("66 c7 84 48 ae 47 6b 00 64 00"))
+        self.assert_bytes_at_va(0x00430644, bytes.fromhex("66 89 81 f4 47 6b 00"))
+        self.assert_bytes_at_va(0x004E26EF, bytes.fromhex("b9 0a 00 00 00 99 f7 f9"))
+        self.assert_bytes_at_va(0x0046D046, bytes.fromhex("2d f4 01 00 00 99 2b c2 c1"))
+
     def test_type8_race_screen_action_dispatch_bytes(self):
         self.assert_bytes_at_va(0x004C4279, bytes.fromhex("e8 d2 43 02 00 e9 74 04"))
         self.assert_bytes_at_va(0x004E8D09, bytes.fromhex("a1 10 76 71 00 89 45 f8 e9"))

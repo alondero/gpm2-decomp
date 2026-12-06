@@ -9378,6 +9378,15 @@ static void gpm2_boot_team_records_init(void) {
                                           &gpm2_input.component_table[0][0], tail_team);
             }
         }
+        /* Seat-record baseline slice of FUN_0042cc20 (oracle 0x42fc00-
+         * 0x430046 inside the team loop plus the 0x4304dc word-array loop):
+         * the genuine constant writes, zeroed words, name-field clear and
+         * the FUN_004e26c0/FUN_0046d020 derived-word arithmetic. The
+         * FUN_00459eb0 scoring stores into word +0x74 and the
+         * FUN_0046ee00/FUN_00455c60 chain remain controlled seams. */
+        gpm2_init_seat_record_baseline(&gpm2_input.seat_records[0][0][0],
+                                       gpm2_input.word69cefa);
+        gpm2_input_tracef("career_init seat_records baseline genuine");
         gpm2_init_tail_driver_ordering(&gpm2_input.driver_records[0][0]);
         gpm2_init_tail_enhancements(&gpm2_input.team_records[0][0],
                                     &gpm2_input.component_table[0][0],

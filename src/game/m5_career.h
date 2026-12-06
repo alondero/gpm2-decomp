@@ -383,6 +383,7 @@ int32_t gpm2_tail_team_eligible(const uint8_t *driver_records, const uint8_t *co
 
 /* Tail word writes 0x4d15d0/0x4d1570: team record words +0xafa/+0xafc
  * receive 0x15e/0xc8 when eligible, zero otherwise. */
+void gpm2_init_seat_record_baseline(uint8_t *seat_records, int16_t threshold);
 void gpm2_init_tail_team_words(uint8_t *team_records, const uint8_t *driver_records,
                                const uint8_t *component_table, int32_t team);
 
