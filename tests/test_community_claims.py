@@ -358,6 +358,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0045994A, bytes.fromhex("e8 51 bc 00 00"))
         self.assert_bytes_at_va(0x0045995A, bytes.fromhex("e8 c1 58 00 00"))
 
+        # FUN_0041b090 team-menu population: registration push triple and
+        # the first label-row creation argument sequence.
+        self.assert_bytes_at_va(0x0041B173, bytes.fromhex("68 00 bd 40 00"))
+        self.assert_bytes_at_va(0x0041B178, bytes.fromhex("68 d0 c8 41 00"))
+        self.assert_bytes_at_va(0x0041B456, bytes.fromhex("68 0e 01 00 00"))
+        self.assert_bytes_at_va(0x0041B45B, bytes.fromhex("68 b3 00 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

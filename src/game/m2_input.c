@@ -238,6 +238,7 @@ static void gpm2_boot_car_internals_teamswitch_action(void);
 static void gpm2_boot_main_interface_entry(void);
 static void gpm2_boot_team_menu_dispatch(int32_t row);
 static void gpm2_boot_team_menu_entry(int32_t mode);
+static void gpm2_boot_team_menu_action(void);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
 
 static void gpm2_input_tracef(const char *format, ...) {
@@ -6060,6 +6061,13 @@ static int32_t gpm2_boot_personnel_scan(const uint8_t *table, int32_t stride, in
  * oracle calls FUN_0041e2a0 first, then resolves the personnel index
  * through the mode-specific lookup into dword 0x6e8b04. The screen
  * population tail stays a controlled boundary. */
+/* FUN_0041c8d0 team-menu action dispatch - skeleton boundary until the
+ * dispatch decode lands. */
+static void gpm2_boot_team_menu_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("team_menu_action FUN_0041c8d0 active=%d controlled=1", control);
+}
+
 static void gpm2_boot_team_menu_entry(int32_t mode) {
     int32_t result;
     gpm2_input_tracef("team_menu_entry FUN_0041b090 mode=%d", mode);
@@ -6082,7 +6090,45 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
                           (int32_t)gpm2_input.word6dc7e0, result);
     }
     gpm2_input.dword6e8b04 = (uint32_t)result;
-    gpm2_input_tracef("team_menu_entry_population controlled=1");
+    {
+        /* Oracle population skeleton at 0x41b116-0x41b670: registration
+         * draw FUN_0041b680 action FUN_0041c8d0 fallback FUN_0040bd00;
+         * four sprintf-formatted stat strings at 0x715d84-0x715d90 with
+         * FUN_0046f600 text draws (renderer boundary); five label rows
+         * at x 179 and five value rows at x 107 sharing y positions
+         * 270/290/310/330/350 with width one; key-0x400d at (570,409)
+         * image 0, key-0x401b at (570,359) image 9 and a key_index-one
+         * control at (230,100) image 7. The FUN_00450010 mutation, the
+         * mode-ten FUN_004508b0 creation and the six-iteration
+         * FUN_0041d970 loop stay controlled boundaries this slice. */
+        int32_t index;
+        int32_t row;
+        static const int32_t row_y[5] = {270, 290, 310, 330, 350};
+        gpm2_input_tracef("team_menu_init FUN_0044e0e0 draw=FUN_0041b680 action=FUN_0041c8d0 fallback=FUN_0040bd00");
+        gpm2_input_control_init(gpm2_input_noop, "FUN_0041b680",
+                                gpm2_boot_team_menu_action, "FUN_0041c8d0",
+                                gpm2_input_noop, "FUN_0040bd00", 0);
+        for (row = 0; row < 4; row++) {
+            gpm2_input_tracef("team_menu_stat sprintf row=%d target=FUN_0046f600 controlled=1", row);
+        }
+        gpm2_input_tracef("team_menu_controlmutate target=FUN_00450010 controlled=1");
+        for (row = 0; row < 5; row++) {
+            index = gpm2_input_control_create_core(0, "", 179, row_y[row], 1, 0, 0, 0, 8);
+            gpm2_input_tracef("team_menu_labelrow row=%d index=%d x=179 y=%d flags=8", row, index, row_y[row]);
+        }
+        for (row = 0; row < 5; row++) {
+            index = gpm2_input_control_create_core(0, "", 107, row_y[row], 1, 0, 0, 0, 0x10);
+            gpm2_input_tracef("team_menu_valuerow row=%d index=%d x=107 y=%d flags=16", row, index, row_y[row]);
+        }
+        index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 0, 0, 0);
+        gpm2_input_tracef("team_menu_create index=%d key=16397 x=570 y=409 image=0", index);
+        index = gpm2_input_control_create_core(0, "", 570, 359, 2, 0x401b, 0, 9, 0);
+        gpm2_input_tracef("team_menu_create index=%d key=16411 x=570 y=359 image=9", index);
+        index = gpm2_input_control_create_core(0, "", 230, 100, 2, 0, 1, 7, 0);
+        gpm2_input_tracef("team_menu_create index=%d key=0 x=230 y=100 image=7 keyindex=1", index);
+        gpm2_input_tracef("team_menu_finish target=FUN_0044ead0 mode10create=FUN_004508b0 statloop=FUN_0041d970 controlled=1");
+    }
+    gpm2_input_tracef("team_menu_ready mode=11");
 }
 
 /* FUN_00412a50 team-menu second-level dispatch. Byte-pinned prelude: write

@@ -1686,7 +1686,7 @@ def test_team_menu_row0_dispatch(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
     post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
     post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
-    lines = wait_for_trace(TRACE, "team_menu_entry_population controlled=1", process)
+    lines = wait_for_trace(TRACE, "team_menu_ready mode=11", process)
     assert_ordered(
         lines,
         [
@@ -1695,6 +1695,11 @@ def test_team_menu_row0_dispatch(boottrace_process):
             "team_menu_prelude write6dd4f8=11 copy6dc704=0",
             "team_menu_copy FUN_00403340 dest=0x715ca8 size=0x6720 controlled=1",
             "team_menu_entry_row0 write6e9328=4 target=FUN_0041b090",
+            "team_menu_init FUN_0044e0e0 draw=FUN_0041b680 action=FUN_0041c8d0 fallback=FUN_0040bd00",
+            "team_menu_labelrow row=0 index=1 x=179 y=270 flags=8",
+            "team_menu_valuerow row=0 index=6 x=107 y=270 flags=16",
+            "team_menu_create index=11 key=16397 x=570 y=409 image=0",
+            "team_menu_create index=12 key=16411 x=570 y=359 image=9",
         ],
     )
 
@@ -1709,7 +1714,7 @@ def test_team_menu_row0_entry_prelude(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
     post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
     post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
-    lines = wait_for_trace(TRACE, "team_menu_entry_population controlled=1", process)
+    lines = wait_for_trace(TRACE, "team_menu_ready mode=11", process)
     assert_ordered(
         lines,
         [
