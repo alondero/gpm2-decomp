@@ -8334,10 +8334,50 @@ static void gpm2_boot_event_detail_screen(int32_t arg) {
  * dword6b7420==0xa case resumes directly. After the resume the walk
  * continues at the next record. */
 static void gpm2_boot_event_detail_action(void) {
-    int32_t control = gpm2_input.active_control;
-    gpm2_input_tracef("event_detail_action FUN_00426a70 active=%d controlled_choice=1", control);
-    gpm2_input_tracef("event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d");
-    gpm2_boot_calendar_dispatch();
+    /* The dispatch value is dword 0x6b7584 (the screen argument), not the
+     * control index - the compressed table at oracle 0x426d88 maps
+     * value-minus-0xa keys zero through 0x42: key zero is case zero (the
+     * race-weekend driver processing gated on dword 0x717610==2, ending in
+     * the byte-pinned resume), keys 0x3e/0x3f case one (FUN_00413200), key
+     * 0x42 case two (FUN_00413200+FUN_00415ee0), all others case three
+     * (dword 0x6b7420 dispatch: 8 -> FUN_00413200, 0xa -> direct resume
+     * byte-pinned at 0x426dfc, else FUN_0041b090). Case bodies beyond the
+     * resume structure are controlled in this increment. */
+    static const uint8_t ctltable[0x43] = {
+        0x00, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+        0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+        0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+        0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+        0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+        0x01, 0x01, 0x03, 0x02
+    };
+    int32_t value = gpm2_input.dword6b7584;
+    int32_t key = value - 0xa;
+    int32_t case_index = 3;
+    if (key >= 0 && key <= 0x42) {
+        case_index = ctltable[key];
+    }
+    gpm2_input_tracef("event_detail_action FUN_00426a70 value=%d key=%d case=%d",
+                      value, key, case_index);
+    if (case_index == 0) {
+        /* Case zero: the race-weekend driver processing - gated on dword
+         * 0x717610==2; the word at [seat*144+team*432+0x6b4794] is masked
+         * by NOT word 0x69cefc and written back, then the twenty-iteration
+         * driver loop runs FUN_0045b630/FUN_004c9950/FUN_0045bae0 with
+         * morale adjustments at team record +0x606, then the byte-pinned
+         * resume. Loop internals controlled in this increment. */
+        gpm2_input_tracef("event_detail_case0 driverprocessing=controlled gate717610=0 resume=1");
+        gpm2_input_tracef("event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d");
+        gpm2_boot_calendar_dispatch();
+    } else if (case_index == 1) {
+        gpm2_input_tracef("event_detail_case1 target=FUN_00413200 controlled=1");
+    } else if (case_index == 2) {
+        gpm2_input_tracef("event_detail_case2 target=FUN_00413200+FUN_00415ee0 controlled=1");
+    } else {
+        gpm2_input_tracef("event_detail_case3 dword6b7420=0 resume=bytepinned-0x426dfc controlled=1");
+        gpm2_input_tracef("event_detail_resume target=FUN_004c3df0 bytepinned=0x426dfc");
+        gpm2_boot_calendar_dispatch();
+    }
 }
 
 static void gpm2_boot_calendar_finalise(void) {

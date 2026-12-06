@@ -2558,7 +2558,8 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
     assert_ordered(
         lines,
         [
-            "event_detail_action FUN_00426a70",
+            "event_detail_action FUN_00426a70 value=10 key=0 case=0",
+            "event_detail_case0 driverprocessing=controlled gate717610=0 resume=1",
             "event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d",
             "calendar_event cursor=1 type=10 subject=0 context=2 case=5",
         ],

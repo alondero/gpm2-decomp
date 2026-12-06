@@ -13909,6 +13909,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # call 0x4c3df0 - second resume case when dword6b7420==0xa
         self.assert_bytes_at_va(0x00426DFC, bytes.fromhex("e8 ef cf 09 00"))
 
+    def test_ctlcase_dispatch_426d55_oracle_bytes(self):
+        # sub [ebp-0x10],0xa; cmp 0x42; ja - control value minus 0xa ceiling
+        self.assert_bytes_at_va(0x00426D55, bytes.fromhex("83 6d f0 0a 83 7d f0 42 0f 87 68 00 00 00 8b"))
+
+    def test_ctlcase0_gate_426a98_oracle_bytes(self):
+        # cmp dword ds:0x717610,2; jne - case zero driver-processing gate
+        self.assert_bytes_at_va(0x00426A98, bytes.fromhex("83 3d 10 76 71 00 02 0f 85 88"))
+
+    def test_ctlcase0_recordwrite_426b1a_oracle_bytes(self):
+        # mov [ecx+edx+0x6b4794],ax - driver record word write
+        self.assert_bytes_at_va(0x00426B1A, bytes.fromhex("66 89 84 11 94 47 6b 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
