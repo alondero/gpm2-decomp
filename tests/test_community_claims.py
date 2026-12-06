@@ -13650,6 +13650,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov al,byte 0x69cf0c - row2 row-count read
         self.assert_bytes_at_va(0x004DEA2F, bytes.fromhex("a0 0c cf 69 00"))
 
+    def test_staffscreen3_streamlen_4d72a0_oracle_bytes(self):
+        # push 0xe000 - row3 stream copy length
+        self.assert_bytes_at_va(0x004D72A0, bytes.fromhex("68 00 e0 00 00"))
+
+    def test_staffscreen3_rowloop_4d733b_oracle_bytes(self):
+        # shl eax,4 - row3 row-pitch multiply
+        self.assert_bytes_at_va(0x004D733B, bytes.fromhex("c1 e0 04"))
+
+    def test_staffscreen3_teamword_4d7353_oracle_bytes(self):
+        # movsx eax,word 0x6dc7e0; movsx eax,word [eax*2+0x5c80e0] - row3 team-indexed word read
+        self.assert_bytes_at_va(0x004D7353, bytes.fromhex("0f bf 05 e0 c7 6d 00 0f bf 04 45 e0 80 5c 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

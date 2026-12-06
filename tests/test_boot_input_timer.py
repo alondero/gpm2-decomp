@@ -2019,6 +2019,37 @@ def test_menu9_rows12_staff_screens(boottrace_process):
     )
 
 
+
+def test_menu9_row3_staff_screen(boottrace_process):
+    """FUN_004d7290 row three executes its genuine entry: the 0xe000-byte
+    stream copy, registration, two keyed controls and the fourteen-row
+    rectangle loop."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 415)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 415)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l and 'menu=9' in l]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8 + 3 * 16
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu9_row3_rows", process)
+    assert_ordered(
+        lines,
+        [
+            "menu9_row3 target=FUN_004d7290",
+            "menu9_row3_stream src=0x705cf0 dst=0x71a830 len=0xe000",
+            "menu9_row3_init FUN_0044e0e0 draw=0x4d7390 action=0x4d75a0 fallback=FUN_0040bd00",
+            "menu9_row3_create key=7 x=570 y=359 image=0x402e",
+            "menu9_row3_create key=1 x=570 y=409 image=0x400d",
+            "menu9_row3_rows count=14 pitch=16",
+        ],
+    )
+
+
 def test_menu2_row0_championship_scan(boottrace_process):
     """FUN_004e9040 row zero: the FUN_004e9dd0 championship scan genuinely
     builds the category-ordered driver table - twenty-six passes over

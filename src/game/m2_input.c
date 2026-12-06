@@ -6992,7 +6992,20 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
         gpm2_input_tracef("menu9_row2_create key=1 x=570 y=409 image=0x400d");
         gpm2_input_tracef("menu9_row2_rows bound=byte69cf0c tablekeys=17 controlled=1");
     } else if (row == 3) {
-        gpm2_input_tracef("menu9_row3 target=FUN_004d7290 controlled=1");
+        /* FUN_004d7290 staff screen entry: copies 0xe000 bytes from
+         * 0x705cf0 into the 0x71a830 stream, calls population helper
+         * FUN_004d77a0, registers draw 0x4d7390 action 0x4d75a0, creates
+         * key 7 image 0x402e at (570,359) and key 1 image 0x400d at
+         * (570,409), then a fourteen-pass loop of FUN_0044e800 row
+         * rectangles at sixteen-pixel pitch from y 0x50, and a genuine
+         * team-indexed word read at [team*2+0x5c80e0] gating a push-one
+         * branch. Stream content and population controlled. */
+        gpm2_input_tracef("menu9_row3 target=FUN_004d7290");
+        gpm2_input_tracef("menu9_row3_stream src=0x705cf0 dst=0x71a830 len=0xe000 helper=FUN_004d77a0 controlled=1");
+        gpm2_input_tracef("menu9_row3_init FUN_0044e0e0 draw=0x4d7390 action=0x4d75a0 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu9_row3_create key=7 x=570 y=359 image=0x402e");
+        gpm2_input_tracef("menu9_row3_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu9_row3_rows count=14 pitch=16 ybase=0x50 height=0x10 controlled=1");
     } else {
         gpm2_input_tracef("menu9_row%d noop=1", row);
     }
