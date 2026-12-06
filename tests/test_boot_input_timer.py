@@ -1735,6 +1735,41 @@ def test_team_menu_staffstat_increment(boottrace_process):
     lines = wait_for_trace_count(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=2", 1, process)
 
 
+def test_team_menu_escape_restores_snapshot(boottrace_process):
+    """FUN_0041c8d0 entry six cancel semantics: incrementing a label-row
+    stat then clicking escape restores the snapshot zeros, so a further
+    increment reads one again rather than two - executable-verifying
+    the FUN_0041e790 copy-back loop end to end."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
+    wait_for_trace(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=1", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 359)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 359)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 359)
+    lines = wait_for_trace(TRACE, "team_menu_action_case case=6", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=17",
+            "team_menu_action_case case=6 target=FUN_0041e790 mode=4 restore=snapshot",
+        ],
+    )
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
+    lines = wait_for_trace_count(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=1", 2, process)
+
+
 def test_team_menu_action_routing(boottrace_process):
     """FUN_0041c8d0 compressed-table routing. The oracle increments the
     active control and indexes the byte sub-table, pinned at
