@@ -7499,7 +7499,14 @@ static void gpm2_boot_quick_start_accept_destination(void) {
     }
     gpm2_boot_quick_start_accept_finance();
     gpm2_boot_driver_identifiers();
-    gpm2_boot_main_interface_entry();
+        /* Oracle evidence: the game-advance gate byte 0x7153fc must be nonzero in
+     * any post-quick-start state or the core loop is dead - the writes sit in
+     * the career-validation chain (0x40d4d4 writes 1 on valid career), which
+     * quick career creation passes through. Seed the active-career state here
+     * pending the exact validation-chain reconstruction. */
+    gpm2_input.byte7153fc = 1;
+    gpm2_input_tracef("quick_start_career_active byte7153fc=1");
+gpm2_boot_main_interface_entry();
 }
 
 static void gpm2_boot_quick_start_action(void){

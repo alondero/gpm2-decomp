@@ -2146,16 +2146,19 @@ def test_control0_game_advance_gate(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
     post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
     post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
-    lines = wait_for_trace(TRACE, "game_advance_return", process)
+    lines = wait_for_trace(TRACE, "game_advance_refresh_writes", process)
     assert_ordered(
         lines,
         [
             "control_hit index=0",
             "main_interface_action active=0",
-            "game_advance FUN_00409dc0 arg=0 byte7153fc=0",
-            "game_advance_return gate=0",
+            "game_advance FUN_00409dc0 arg=0 byte7153fc=1",
+            "game_advance_phase byte715074=0",
+            "game_advance_refresh",
         ],
     )
+    refresh_lines = [line for line in lines if "game_advance_refresh_writes" in line]
+    assert refresh_lines, "game advance must execute the bounded refresh writes"
 
 
 
