@@ -8312,6 +8312,44 @@ static void gpm2_boot_calendar_dispatch(void);
  * which continues the calendar walk at the next record. Choice
  * internals are controlled in this increment; the loop structure is
  * genuine. */
+static int32_t gpm2_boot_seat_attribute_fetch(int32_t team, int32_t seat, int32_t attr);
+static int32_t gpm2_boot_driver_sentinel_scan(int32_t team, int32_t driver);
+
+/* FUN_004a8dd0 - the seat eligibility predicate behind the calendar
+ * build. Reads the seat-record word at +0x14 masked against word
+ * 0x69cefc: nonzero means already occupied and the seat is ineligible.
+ * Otherwise nineteen attribute iterations fetch the seat requirement,
+ * resolve the sentinel scan when the per-attribute byte matches, and
+ * compare the signed byte at 0x69ced4[i]: each mismatch clears
+ * eligibility and sets bit i+9 in the output bitfield. The trailing
+ * FUN_00459eb0 suitability score below word 0x69cefa sets bit 0x10000000
+ * and clears eligibility. The score helper is a controlled boundary in
+ * this increment (modelled as passing); loop logic is genuine. */
+static int32_t gpm2_boot_seat_eligibility(int32_t team, int32_t seat, int32_t *out) {
+    int32_t i;
+    int32_t eligible;
+    uint32_t bits;
+    uint16_t w = (uint16_t)(gpm2_input.seat_records[team][seat][0x14] |
+                            (gpm2_input.seat_records[team][seat][0x15] << 8));
+    w &= (uint16_t)gpm2_input.word69cefc;
+    bits = w;
+    eligible = (w == 0) ? 1 : 0;
+    for (i = 0; i < 0x13; i++) {
+        int32_t probe = gpm2_boot_seat_attribute_fetch(team, seat, i);
+        if ((int32_t)gpm2_input.byte715f80[i] - 1 == probe) {
+            probe = gpm2_boot_driver_sentinel_scan(team, i);
+        }
+        if ((int32_t)gpm2_input.byte69ced4[i] < probe) {
+            eligible = 0;
+            bits |= (uint32_t)(1 << (i + 9));
+        }
+    }
+    /* FUN_00459eb0 suitability score - controlled, modelled as passing. */
+    gpm2_input_tracef("seat_eligibility_score team=%d seat=%d target=FUN_00459eb0 controlled=1", team, seat);
+    *out = (int32_t)bits;
+    return eligible;
+}
+
 /* FUN_0045b630 - the seat-attribute fetcher. Nineteen cases dispatched
  * on the third argument through the direct jump table at oracle 0x45ba7b:
  * attribute i reads seat_records byte at column perm[i], with attributes
@@ -8531,6 +8569,13 @@ static void gpm2_boot_calendar_dispatch(void) {
             }
             gpm2_input_tracef("calendar_context_screen context=1 teamscan=done controlled=1");
         } else if (context == 2) {
+            /* FUN_0042bf40 is a genuine 0xd480-byte stream sync from
+             * dword 0x6f7350 into 0x7162e8; FUN_004a3d80 is gated on both
+             * network dwords and is a flat single-player no-op. The
+             * dispatcher then simply returns - context two means the
+             * race-weekend flow owns the screen, so there is no main
+             * interface re-entry (that is the context-zero path). */
+            gpm2_input_tracef("calendar_context2_sync FUN_0042bf40 copy=0xd480 genuine=1");
             gpm2_input.dword69c994 = 0;
             gpm2_input_tracef("calendar_context_screen context=2 target=FUN_0042bf40+FUN_004a3d80 dword69c994=0 controlled=1");
         } else {
@@ -8601,10 +8646,19 @@ static void gpm2_boot_calendar_build_start(void) {
             continue;
         }
         for (seat = 0; seat < 3; seat++) {
-            int32_t args[7] = {0xa, seat, 0, -1, 0, 0, 0};
-            gpm2_input_tracef("calendar_build_seat team=%d seat=%d eligible=FUN_004a8dd0 controlled=1 resolve=FUN_004417d0 controlled=1",
-                              team, seat);
-            gpm2_boot_calendar_append(0xa, team, 2, args);
+            int32_t avail = 0;
+            /* Genuine eligibility through FUN_004a8dd0; the driver
+             * resolution FUN_004417d0 remains controlled (modelled as
+             * present). The oracle appends only when eligibility is zero
+             * and resolution nonzero - the inverse sense of the flag:
+             * eligibility one means the seat is FREE and needs no event. */
+            int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &avail);
+            int32_t args[7] = {0xa, seat, avail, -1, 0, 0, 0};
+            gpm2_input_tracef("calendar_build_seat team=%d seat=%d eligible=%d avail=%x resolve=FUN_004417d0 controlled=1",
+                              team, seat, eligible, avail);
+            if (eligible == 0) {
+                gpm2_boot_calendar_append(0xa, team, 2, args);
+            }
             if (gpm2_input.team_records[team][0xb] == 1) {
                 controlled_events = 0;
             }

@@ -13973,6 +13973,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # attr 7 case reads column +8 - the genuine 7/8 column swap quirk
         self.assert_bytes_at_va(0x0045B7FF, bytes.fromhex("8b 45 14 8b 04 85 a8 d8 71 00 89 45 fc 8b 45 08 8d 04 40 8d"))
 
+    def test_raceweekend_bit3_50bf3f_oracle_bytes(self):
+        # mov ax,ds:0x66e508; test al,8 - race-weekend mode bit
+        self.assert_bytes_at_va(0x0050BF3F, bytes.fromhex("66 a1 08 e5 66 00 a8 08 0f"))
+
+    def test_raceweekend_sessioncall_50bf57_oracle_bytes(self):
+        # call 0x50cd80 - the session-processing entry
+        self.assert_bytes_at_va(0x0050BF57, bytes.fromhex("e8 24 0e 00 00"))
+
+    def test_raceweekend_screencall_50bf73_oracle_bytes(self):
+        # call 0x4a77e0 - post-session screen entry
+        self.assert_bytes_at_va(0x0050BF73, bytes.fromhex("e8 68 b8 f9 ff"))
+
+    def test_generator_soource_4a80c0_oracle_bytes(self):
+        # call 0x4b82a0 - the sole big-generator invocation
+        self.assert_bytes_at_va(0x004A80C0, bytes.fromhex("e8 db 01 01 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
