@@ -196,6 +196,8 @@ typedef struct {
     uint32_t dword69c994;
     uint32_t dword57b2ee;
     uint32_t byte66dc37;
+    uint32_t dword71b944;
+    uint32_t dword6e932c;
     uint32_t dword7153f4;
     uint32_t dword7153f8;
     uint32_t dword6ba640;
@@ -7900,7 +7902,20 @@ static void gpm2_boot_game_advance(int32_t arg) {
                     gpm2_input.dword7153f4 = 0x411780;
                     gpm2_input_tracef("restart_confirm resource=0x7f02 dword7153f4=0x411780 dialog=controlled");
                 } else {
-                    gpm2_input_tracef("restart_direct target=FUN_004117b0 controlled=1");
+                    /* FUN_004117b0 - the direct restart: LoadString 0x12ed/
+                     * 0x12ec through import 0x7208a0 into the dialog text
+                     * buffers, then FUN_0044d760(hwnd, text, title, 0x31)
+                     * is the yes/no confirmation. Confirmed restarts
+                     * branch on the career flag: FUN_004118c0(0) in-career,
+                     * the FUN_004f4b30/import-0x720898/FUN_004112e0 chain
+                     * otherwise. Dialog and effects controlled. */
+                    gpm2_input_tracef("restart_direct target=FUN_004117b0");
+                    gpm2_input_tracef("restart_direct_dialog text=0x12ec title=0x12ed style=0x31 confirm=controlled");
+                    if (gpm2_input.dword57b2ee != 0) {
+                        gpm2_input_tracef("restart_direct_incareer target=FUN_004118c0 arg=0 controlled=1");
+                    } else {
+                        gpm2_input_tracef("restart_direct_fresh chain=FUN_004f4b30+FUN_004112e0 controlled=1");
+                    }
                 }
             } else {
                 /* FUN_00411a40 - the E&xit menu action. Same structure as
@@ -7915,7 +7930,20 @@ static void gpm2_boot_game_advance(int32_t arg) {
                     gpm2_input.dword7153f4 = 0x411b50;
                     gpm2_input_tracef("exit_confirm resource=0x7f02 dword7153f4=0x411b50 dialog=controlled");
                 } else {
-                    gpm2_input_tracef("exit_direct target=FUN_00411ac0 controlled=1");
+                    /* FUN_00411ac0 - the direct exit: the FUN_004103e0
+                     * predicate gates the whole action (controlled, modelled
+                     * as confirming); confirmed exits close the main window
+                     * through import 0x72087c when dword 0x71b944 is zero,
+                     * or chain FUN_0050a830/FUN_004118c0(1) in-career.
+                     * Cancellation restores byte 0x6dc700 to one. */
+                    gpm2_input_tracef("exit_direct target=FUN_00411ac0");
+                    if (gpm2_input.dword71b944 == 0) {
+                        gpm2_input_tracef("exit_direct_close import=0x72087c hwnd=controlled");
+                    } else if (gpm2_input.dword57b2ee != 0) {
+                        gpm2_input_tracef("exit_direct_incareer chain=FUN_0050a830+FUN_004118c0 arg=1 controlled=1");
+                    } else {
+                        gpm2_input_tracef("exit_direct_close import=0x72087c hwnd=controlled");
+                    }
                 }
             }
         }

@@ -13857,6 +13857,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov eax,ds:0x715404; shl eax,2 - un-highlight rect lookup through old row
         self.assert_bytes_at_va(0x0040AE82, bytes.fromhex("a1 04 54 71 00 c1 e0 02"))
 
+    def test_exitd_predicate_411ac6_oracle_bytes(self):
+        # call 0x4103e0; cmp eax,1 - exit confirmation predicate gate
+        self.assert_bytes_at_va(0x00411AC6, bytes.fromhex("e8 15 e9 ff ff 83 f8 01"))
+
+    def test_restartd_loadstring_4117c3_oracle_bytes(self):
+        # push 0x12ed; mov eax,ds:0x6f7348; push eax - restart dialog title LoadString
+        self.assert_bytes_at_va(0x004117C3, bytes.fromhex("68 ed 12 00 00 a1 48 73 6f 00 50"))
+
+    def test_restartd_dialog_411807_oracle_bytes(self):
+        # mov eax,ds:0x6e932c; push eax; call 0x44d760 - restart yes/no dialog
+        self.assert_bytes_at_va(0x00411807, bytes.fromhex("a1 2c 93 6e 00 50 e8 4e bf 03 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
