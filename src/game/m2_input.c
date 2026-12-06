@@ -193,6 +193,7 @@ typedef struct {
     uint32_t dword69c994;
     uint32_t dword69c998;
     uint8_t row5_scan_records[78 * 174];
+    uint8_t row4_slottype_records[14 * 3704];
     uint32_t row5_scan_matches[24];
     int32_t dword69c99c;
     int32_t dword680f60;
@@ -6348,7 +6349,55 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
  * writes byte eight and enters FUN_00413200; row five enters FUN_0041a990.
  * Destination entries stay controlled boundaries. */
 static void gpm2_boot_team_menu_row4_action(void) {
-    gpm2_input_tracef("team_menu_row4_action FUN_004148c0 active=%d controlled=1", gpm2_input.active_control);
+    /* Oracle FUN_004148c0 jump table at 0x4149d1 covering controls zero
+     * through six: the base control exits through FUN_00409dc0 outside
+     * mode ten; control one - the key-0x6e navigation - increments the
+     * personnel index wrapping thirteen to zero and skipping records
+     * whose type byte at stride 3704 equals two, then refreshes through
+     * FUN_004148b0/FUN_00416e20; control two opens the FUN_00416830
+     * dialog; control three branches on mode ten; the digit slots four
+     * through six share one handler. */
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("team_menu_row4_action FUN_004148c0 active=%d", control);
+    if (control == 0) {
+        if ((int32_t)gpm2_input.word645d02 == 0xa) {
+            gpm2_input_tracef("team_menu_row4_case case=0 mode10=1 controlled=1");
+        } else {
+            gpm2_input_tracef("team_menu_row4_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+        }
+    } else if (control == 1) {
+        int32_t guard = 0;
+        do {
+            gpm2_input.dword6e8b04++;
+            if (gpm2_input.dword6e8b04 == 0xd) {
+                gpm2_input.dword6e8b04 = 0;
+            }
+            guard++;
+        } while (gpm2_input.row4_slottype_records[gpm2_input.dword6e8b04 * 3704] == 2 && guard < 14);
+        gpm2_input_tracef("team_menu_row4_case case=1 next index=%d refresh=FUN_004148b0/FUN_00416e20 controlled=1",
+                          (int32_t)gpm2_input.dword6e8b04);
+    } else if (control == 2) {
+        gpm2_input_tracef("team_menu_row4_case case=2 target=FUN_00416830 dialog controlled=1");
+    } else if (control == 3) {
+        /* Oracle case three at 0x41496f: outside mode ten the key-0x6f
+         * control is the accept, routing through the same FUN_00412a40
+         * thunk into FUN_0040b0a0 the row-zero enter control uses. */
+        if ((int32_t)gpm2_input.word645d02 == 0xa) {
+            gpm2_input_tracef("team_menu_row4_case case=3 mode10=1 target=FUN_004cf3d0 controlled=1");
+        } else {
+            gpm2_input_tracef("team_menu_row4_case case=3 target=FUN_00412a40 accept=FUN_0040b0a0 controlled=1");
+        }
+    } else if (control >= 4 && control <= 6) {
+        /* Oracle cases four through six at 0x41499a: the digit slots
+         * share one handler storing control minus four into dword
+         * 0x69c998 - the selected slot index - before the FUN_00414a10
+         * refresh. */
+        gpm2_input.dword69c998 = (uint32_t)(control - 4);
+        gpm2_input_tracef("team_menu_row4_case case=slot control=%d write69c998=%d target=FUN_00414a10 controlled=1",
+                          control, control - 4);
+    } else {
+        gpm2_input_tracef("team_menu_row4_case case=unknown control=%d controlled=1", control);
+    }
 }
 
 static void gpm2_boot_team_menu_dispatch(int32_t row) {

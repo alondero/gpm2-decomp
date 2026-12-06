@@ -429,6 +429,21 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004133C0, bytes.fromhex("6a 31"))
         self.assert_bytes_at_va(0x004133C4, bytes.fromhex("68 83 01 00 00"))
 
+        # FUN_004148c0 row-four action: the personnel-index increment, the
+        # thirteen wrap compare, the type-two skip compare and the jump
+        # table bounds.
+        self.assert_bytes_at_va(0x00414908, bytes.fromhex("ff 05 04 8b 6e 00"))
+        self.assert_bytes_at_va(0x0041490E, bytes.fromhex("83 3d 04 8b 6e 00 0d"))
+        self.assert_bytes_at_va(0x00414946, bytes.fromhex("83 f8 02"))
+        self.assert_bytes_at_va(0x004149BD, bytes.fromhex("83 7d f8 06"))
+
+        # FUN_004148c0 slot handler: control minus four stored into dword
+        # 0x69c998, and the case-three accept through the FUN_00412a40 thunk.
+        self.assert_bytes_at_va(0x0041499A, bytes.fromhex("a1 10 76 71 00"))
+        self.assert_bytes_at_va(0x0041499F, bytes.fromhex("83 e8 04"))
+        self.assert_bytes_at_va(0x004149A2, bytes.fromhex("a3 98 c9 69 00"))
+        self.assert_bytes_at_va(0x00414989, bytes.fromhex("e8 b2 e0 ff ff"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

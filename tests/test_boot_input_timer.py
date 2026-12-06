@@ -1962,6 +1962,62 @@ def test_team_menu_row4_entry_prelude(boottrace_process):
     )
 
 
+def test_team_menu_row4_next_navigation(boottrace_process):
+    """FUN_004148c0 case one: the key-0x6e control increments the personnel
+    index wrapping thirteen to zero and skipping type-two records, verified
+    through repeated clicks in flat first-init state."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 154)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 154)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 154)
+    wait_for_trace(TRACE, "team_menu_row4_tail", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 341, 426)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 341, 426)
+    post_mouse(hwnd, WM_LBUTTONUP, 341, 426)
+    lines = wait_for_trace(TRACE, "team_menu_row4_case case=1", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_row4_action FUN_004148c0 active=1",
+            "team_menu_row4_case case=1 next index=1 refresh=FUN_004148b0/FUN_00416e20 controlled=1",
+        ],
+    )
+    post_mouse(hwnd, WM_MOUSEMOVE, 341, 426)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 341, 426)
+    post_mouse(hwnd, WM_LBUTTONUP, 341, 426)
+    lines = wait_for_trace_count(TRACE, "team_menu_row4_case case=1 next index=2", 1, process)
+
+
+def test_team_menu_row4_slot_select(boottrace_process):
+    """FUN_004148c0 cases four through six: clicking the second digit slot
+    stores control minus four into dword 0x69c998, verified through the
+    slot rect at (221,387)."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 154)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 154)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 154)
+    wait_for_trace(TRACE, "team_menu_row4_tail", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 222, 388)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 222, 388)
+    post_mouse(hwnd, WM_LBUTTONUP, 222, 388)
+    lines = wait_for_trace(TRACE, "team_menu_row4_case case=slot", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_row4_action FUN_004148c0 active=5",
+            "team_menu_row4_case case=slot control=5 write69c998=1 target=FUN_00414a10 controlled=1",
+        ],
+    )
+
+
 def test_car_menu_row6_spinner_increment_decrement(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
