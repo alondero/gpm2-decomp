@@ -444,6 +444,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004149A2, bytes.fromhex("a3 98 c9 69 00"))
         self.assert_bytes_at_va(0x00414989, bytes.fromhex("e8 b2 e0 ff ff"))
 
+        # FUN_0041b090 population snapshot: the push-one direction argument
+        # and the FUN_0041e790 call before registration.
+        self.assert_bytes_at_va(0x0041B15B, bytes.fromhex("6a 01"))
+        self.assert_bytes_at_va(0x0041B16B, bytes.fromhex("e8 20 36 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

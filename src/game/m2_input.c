@@ -6284,6 +6284,27 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
     }
     gpm2_input.dword6e8b04 = (uint32_t)result;
     {
+        /* Oracle population at 0x41b15d-0x41b170: before the registration
+         * the entry invokes FUN_0041e790(mode, personnel index, 1) - the
+         * argument-one direction of the copy loop snapshots the record's
+         * five stat words into 0x53e018 and the five value dwords into
+         * 0x53e030, the original values escape later restores. */
+        int32_t snaprow;
+        uint8_t *snaptable = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        for (snaprow = 0; snaprow < 5; snaprow++) {
+            uint8_t *statcell = snaptable + gpm2_input.dword6e8b04 * 76 + snaprow * 2;
+            uint8_t *valuecell = snaptable + gpm2_input.dword6e8b04 * 76 + 10 + snaprow * 4;
+            gpm2_input.staff_snapshot_words[snaprow * 2] = statcell[0];
+            gpm2_input.staff_snapshot_words[snaprow * 2 + 1] = statcell[1];
+            gpm2_input.staff_snapshot_dwords[snaprow * 4] = valuecell[0];
+            gpm2_input.staff_snapshot_dwords[snaprow * 4 + 1] = valuecell[1];
+            gpm2_input.staff_snapshot_dwords[snaprow * 4 + 2] = valuecell[2];
+            gpm2_input.staff_snapshot_dwords[snaprow * 4 + 3] = valuecell[3];
+        }
+        gpm2_input_tracef("team_menu_snapshot FUN_0041e790 mode=%d index=%d direction=1",
+                          (int32_t)gpm2_input.byte6e9328, result);
+    }
+    {
         /* Oracle population skeleton at 0x41b116-0x41b670: registration
          * draw FUN_0041b680 action FUN_0041c8d0 fallback FUN_0040bd00;
          * four sprintf-formatted stat strings at 0x715d84-0x715d90 with
