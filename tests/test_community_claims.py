@@ -13602,6 +13602,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # push 0x2940 - stream copy length
         self.assert_bytes_at_va(0x00451720, bytes.fromhex("68 40 29 00 00"))
 
+    def test_drivercontract1_copy69994_4effc8_oracle_bytes(self):
+        # movsx eax,word 0x6dc7e0; mov 0x69c994,eax - row1 team word copy
+        self.assert_bytes_at_va(0x004EFFC8, bytes.fromhex("0f bf 05 e0 c7 6d 00 a3 94 c9 69"))
+
+    def test_drivercontract1_imagebase_4f003d_oracle_bytes(self):
+        # mov dword ebp-4,0x56 - row1 driver-row image base
+        self.assert_bytes_at_va(0x004F003D, bytes.fromhex("c7 45 fc 56 00 00 00"))
+
+    def test_drivercontract2_copy69994_4ef449_oracle_bytes(self):
+        # movsx eax,word 0x6dc7e0; mov 0x69c994,eax - row2 team word copy
+        self.assert_bytes_at_va(0x004EF449, bytes.fromhex("0f bf 05 e0 c7 6d 00 a3 94 c9 69"))
+
+    def test_drivercontract2_bitgate_4ef544_oracle_bytes(self):
+        # mov ax,word 0x6b4754; test al,8 - row2 bit-3 gate
+        self.assert_bytes_at_va(0x004EF544, bytes.fromhex("66 a1 54 47 6b 00 a8 08"))
+
 
 if __name__ == "__main__":
     unittest.main()

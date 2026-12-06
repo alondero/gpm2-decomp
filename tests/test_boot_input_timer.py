@@ -2327,6 +2327,46 @@ def test_menu10_row0_engine_byte_read(boottrace_process):
     )
 
 
+
+def test_menu10_rows12_driver_contract_screens(boottrace_process):
+    """FUN_004eff60 and FUN_004ef440 rows one and two execute their genuine
+    entries: team-word copy into dword 0x69c994, the mode-0xa fallback
+    registration selection, the key-1 control creation and the driver-row
+    control loops. Dropdown rows step sixteen pixels."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    xpos = ypos = 0
+    for row, needle in ((1, "menu10_row1_finalize"), (2, "menu10_row2_finalize")):
+        post_mouse(hwnd, WM_MOUSEMOVE, 520, 415)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 520, 415)
+        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=10' in l]
+        parts = dd[-1].rsplit('x=', 1)[1]
+        xpos = int(parts.split()[0]) + 10
+        ypos = int(parts.split('y=')[1].split()[0]) + 8
+        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
+        lines = wait_for_trace(TRACE, needle, process)
+    assert_ordered(
+        lines,
+        [
+            "menu10_row1 target=FUN_004eff60",
+            "menu10_row1_write dword69c994=",
+            "menu10_row1_init FUN_0044e0e0 draw=0x4f00f0 action=0x4f0ae0 fallback=",
+            "menu10_row1_create key=1 x=570 y=409 image=0x400d",
+            "menu10_row1_rows count=5 imagebase=0x56",
+            "menu10_row1_finalize",
+            "menu10_row2 target=FUN_004ef440",
+            "menu10_row2_write dword69c994=",
+            "menu10_row2_init FUN_0044e0e0 draw=0x4ef570 action=0x4efa60 fallback=",
+            "menu10_row2_create key=1 x=570 y=409 image=0x400d",
+            "menu10_row2_rows count=5 imagebase=0x1c variant=",
+            "menu10_row2_finalize",
+        ],
+    )
+
+
 def test_menu7_row1_screen_skeleton(boottrace_process):
     """FUN_004707e0 row one: the small screen population - dword 0x69c994
     set, the registration and the enter/escape keyed controls."""

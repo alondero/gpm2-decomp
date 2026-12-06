@@ -7005,9 +7005,41 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
         gpm2_input_tracef("menu10_row0_create key=1 x=570 y=409 image=0x400d");
         gpm2_input_tracef("menu10_row0_finalize target=FUN_0044ead0 controlled=1");
     } else if (row == 1) {
-        gpm2_input_tracef("menu10_row1 target=FUN_004eff60 controlled=1");
+        /* FUN_004eff60 driver-contract screen entry: a five-pass loop builds
+         * byte/word local tables reading the stride-18 record words at
+         * [i+i*8+0x6bec2e], copies the player-team word into dword 0x69c994,
+         * registers draw 0x4f00f0 action 0x4f0ae0 with the mode-0xa fallback
+         * selection, creates the key-1 image-0x400d control at (570,409)
+         * plus a five-control driver-row loop with image base 0x56, then the
+         * mode-0xa variant and finalize. Screen depth controlled. */
+        gpm2_input_tracef("menu10_row1 target=FUN_004eff60");
+        gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("menu10_row1_write dword69c994=%d recordwords=0x6bec2e stride=18 count=5", gpm2_input.dword69c994);
+        gpm2_input_tracef("menu10_row1_init FUN_0044e0e0 draw=0x4f00f0 action=0x4f0ae0 fallback=%s word645d02=%d",
+                          gpm2_input.word645d02 == 0xa ? "0x407550" : "FUN_0040bd00",
+                          (int32_t)gpm2_input.word645d02);
+        gpm2_input_tracef("menu10_row1_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu10_row1_rows count=5 imagebase=0x56 controlled=1");
+        gpm2_input_tracef("menu10_row1_finalize target=FUN_0044ead0 controlled=1");
     } else if (row == 2) {
-        gpm2_input_tracef("menu10_row2 target=FUN_004ef440 controlled=1");
+        /* FUN_004ef440 driver-contract screen entry: copies the player-team
+         * word into dword 0x69c994, registers draw 0x4ef570 action 0x4efa60
+         * with the mode-0xa fallback selection, creates the key-1
+         * image-0x400d control at (570,409) plus a five-control driver-row
+         * loop with image base 0x1c, then mode 0xa takes FUN_00450010(0)
+         * while other modes take FUN_004508b0, finalizes through
+         * FUN_0044ead0(0), and the word 0x6b4754 bit-3 gate selects
+         * FUN_004e06a0(0x1a). Screen depth controlled. */
+        gpm2_input_tracef("menu10_row2 target=FUN_004ef440");
+        gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("menu10_row2_write dword69c994=%d", gpm2_input.dword69c994);
+        gpm2_input_tracef("menu10_row2_init FUN_0044e0e0 draw=0x4ef570 action=0x4efa60 fallback=%s word645d02=%d",
+                          gpm2_input.word645d02 == 0xa ? "0x407550" : "FUN_0040bd00",
+                          (int32_t)gpm2_input.word645d02);
+        gpm2_input_tracef("menu10_row2_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu10_row2_rows count=5 imagebase=0x1c variant=%s",
+                          gpm2_input.word645d02 == 0xa ? "FUN_00450010" : "FUN_004508b0");
+        gpm2_input_tracef("menu10_row2_finalize target=FUN_0044ead0 gate=word6b4754bit3 controlled=1");
     } else if (row == 3) {
         gpm2_input_tracef("menu10_row3 target=FUN_004f0f90 controlled=1");
     } else if (row == 4) {
