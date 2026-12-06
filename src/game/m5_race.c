@@ -7447,6 +7447,35 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
     return out->finish_result;
 }
 
+/* Per-invocation preparation for lap completion: the oracle design keeps
+ * each car's running race-time total in persistent per-car storage (the
+ * timing-table records) and the completion core accumulates the exact
+ * finished lap time into it before writing the refreshed total back into
+ * car+0x4ea..+0x4f0. The per-tick session cascade keeps advancing those
+ * same car fields with the partial current lap between completions, so
+ * the record must NOT be pre-loaded from the car (that would count the
+ * current partial lap twice). The scratch array here mirrors the
+ * persistent per-car record slots; the input struct copy also injects
+ * the invocations car index so the lap-order and per-lap record writes
+ * land in the correct per-car slots. */
+static int16_t race_lap_total_scratch[GPM2_RACE_CAR_COUNT][8];
+static int16_t race_lap_current_scratch[GPM2_RACE_CAR_COUNT][8];
+
+static void race_lap_completion_prepare(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                        int32_t self_index,
+                                        gpm2_race_lap_completion_compose_in_t *compose_copy,
+                                        gpm2_race_lap_completion_core_in_t *core_copy) {
+    core_copy->car_index = self_index;
+    (void)cars;
+    if (self_index >= 0 && self_index < GPM2_RACE_CAR_COUNT) {
+        core_copy->total_record = race_lap_total_scratch[self_index];
+        core_copy->current_record = race_lap_current_scratch[self_index];
+    }
+    if (compose_copy != 0) {
+        compose_copy->core = core_copy;
+    }
+}
+
 int32_t gpm2_race_surface_tile_tail(uint8_t *car,
                                     const gpm2_track_t *track,
                                     const uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES],
@@ -7723,14 +7752,22 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
                 in->collision_scan->session_mode != 4u) {
                 out->lap_completion_calls = 1;
                 if (in->lap_completion_compose != 0) {
+                    gpm2_race_lap_completion_compose_in_t compose_copy = *in->lap_completion_compose;
+                    gpm2_race_lap_completion_core_in_t core_copy;
+                    if (compose_copy.core != 0) {
+                        core_copy = *compose_copy.core;
+                        race_lap_completion_prepare(cars, self_index, &compose_copy, &core_copy);
+                    }
                     out->lap_completion_result =
                         gpm2_race_lap_completion_compose(cars, self_index,
-                                                         in->lap_completion_compose,
+                                                         &compose_copy,
                                                          &out->lap_compose);
                 }
                 else if (in->lap_completion_core != 0) {
+                    gpm2_race_lap_completion_core_in_t core_copy = *in->lap_completion_core;
+                    race_lap_completion_prepare(cars, self_index, 0, &core_copy);
                     out->lap_completion_result =
-                        gpm2_race_lap_completion_core(car, in->lap_completion_core,
+                        gpm2_race_lap_completion_core(car, &core_copy,
                                                       &out->lap_core);
                 }
                 else if (in->lap_completion_hook != 0) {
@@ -7805,14 +7842,22 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
         else {
             out->lap_completion_calls = 1;
             if (in->lap_completion_compose != 0) {
+                gpm2_race_lap_completion_compose_in_t compose_copy = *in->lap_completion_compose;
+                gpm2_race_lap_completion_core_in_t core_copy;
+                if (compose_copy.core != 0) {
+                    core_copy = *compose_copy.core;
+                    race_lap_completion_prepare(cars, self_index, &compose_copy, &core_copy);
+                }
                 out->lap_completion_result =
                     gpm2_race_lap_completion_compose(cars, self_index,
-                                                     in->lap_completion_compose,
+                                                     &compose_copy,
                                                      &out->lap_compose);
             }
             else if (in->lap_completion_core != 0) {
+                gpm2_race_lap_completion_core_in_t core_copy = *in->lap_completion_core;
+                race_lap_completion_prepare(cars, self_index, 0, &core_copy);
                 out->lap_completion_result =
-                    gpm2_race_lap_completion_core(car, in->lap_completion_core,
+                    gpm2_race_lap_completion_core(car, &core_copy,
                                                   &out->lap_core);
             }
             else if (in->lap_completion_hook != 0) {

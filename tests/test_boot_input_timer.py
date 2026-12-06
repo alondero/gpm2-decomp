@@ -2807,17 +2807,17 @@ def test_race_cars_move_along_the_track(boottrace_process):
     assert wrapped, f"car zero never wrapped past the track end: {positions}"
 
 
-def test_race_session_time_up_freezes_cars(boot_exe):
-    """Session-time-up freeze: the genuine session timer cascade fires
-    when practice session time expires - every racing car not already in
-    a terminal state has its state saved to the word at +0x08 and
-    transitions to 0x87, freezing positions in place. The lap target is
-    overridden to two laps through the shell test seam only to keep the
-    pumped window short; the freeze arithmetic is untouched genuine
-    reconstruction. Evidence boundary: the shell weekend currently runs
-    session mode 1 (free practice, matching the oracle byte after the
-    announcement accept) - the mode-5 race finish cascade needs the
-    weekend session-type progression, a documented frontier."""
+def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
+    """Session-clock coherence: the car+0x4ea..+0x4f0 fields are the
+    running race-time total, advanced per tick by the genuine jitter
+    cascade and re-synced at each lap completion from the per-car
+    persistent total records. Before the per-car record fix the records
+    were a shared single word, so the lap-completion write-back copied
+    out-of-bounds memory into the clock - a garbage jump from 0:03 to
+    3:56 that tripped the genuine hour-two time-up freeze at minute
+    five. With per-car records the clock accumulates smoothly and no
+    premature freeze fires: cars must still be racing in state 8 past
+    minute six with positions advancing."""
     import os
     import re
     if not ASSET_ROOT.is_dir():
@@ -2851,11 +2851,12 @@ def test_race_session_time_up_freezes_cars(boot_exe):
         text = TRACE.read_text(encoding="latin-1")
         states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", text)]
         positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=(-?\d+)", text)]
+        jumps = re.findall(r"race_clock_jump", text)
+        assert not jumps, "session clock still jumps through garbage record memory"
+        assert 0x87 not in states, f"premature time-up freeze still fires: {states}"
         assert any(s == 8 for s in states), f"car zero never drove normally: {states}"
-        assert 0x87 in states, f"car zero never froze into state 0x87: {states}"
-        freeze_index = states.index(0x87)
-        assert positions[freeze_index] == positions[freeze_index + 1], (
-            f"positions did not freeze after the time-up transition: {positions}"
+        assert positions[-1] != positions[-2] or positions[-2] != positions[-3], (
+            f"car zero stopped advancing without any freeze: {positions}"
         )
     finally:
         if process.poll() is None:

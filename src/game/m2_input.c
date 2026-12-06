@@ -181,6 +181,7 @@ typedef struct {
     uint8_t race_lap_current_records[GPM2_RACE_CAR_COUNT * 2];
     uint8_t race_lap_total_records[GPM2_RACE_CAR_COUNT * 2];
     int32_t race_lap_completions;
+    int32_t race_prev_clock_total;
     int32_t race_finish_count;
     int16_t race_first_finisher;
     uint32_t race_result_queue[16];
@@ -8731,6 +8732,24 @@ static void gpm2_boot_race_tick(void) {
                                   (uint8_t)gpm2_input.byte66dc37, &in,
                                   &gpm2_input.race_rng, &out);
     gpm2_input.race_tick_count++;
+    {
+        int16_t now_min = (int16_t)(gpm2_input.race_cars[0][0x4ec] | (gpm2_input.race_cars[0][0x4ed] << 8));
+        int16_t now_hour = (int16_t)(gpm2_input.race_cars[0][0x4ea] | (gpm2_input.race_cars[0][0x4eb] << 8));
+        int32_t now_total = now_hour * 60 + now_min;
+        if (gpm2_input.race_prev_clock_total >= 0 &&
+            now_total - gpm2_input.race_prev_clock_total > 2) {
+            gpm2_input_tracef("race_clock_jump tick=%d from=%d to=%d car0state=%d car0lap=%d car0pos=%d f4e2=%d f4e4=%d f4e6=%d f4e8=%d",
+                              gpm2_input.race_tick_count, gpm2_input.race_prev_clock_total, now_total,
+                              (int16_t)(gpm2_input.race_cars[0][6] | (gpm2_input.race_cars[0][7] << 8)),
+                              (int)gpm2_input.race_cars[0][0x21],
+                              (int16_t)(gpm2_input.race_cars[0][4] | (gpm2_input.race_cars[0][5] << 8)),
+                              (int16_t)(gpm2_input.race_cars[0][0x4e2] | (gpm2_input.race_cars[0][0x4e3] << 8)),
+                              (int16_t)(gpm2_input.race_cars[0][0x4e4] | (gpm2_input.race_cars[0][0x4e5] << 8)),
+                              (int16_t)(gpm2_input.race_cars[0][0x4e6] | (gpm2_input.race_cars[0][0x4e7] << 8)),
+                              (int16_t)(gpm2_input.race_cars[0][0x4e8] | (gpm2_input.race_cars[0][0x4e9] << 8)));
+        }
+        gpm2_input.race_prev_clock_total = now_total;
+    }
     gpm2_input.byte718760 = 1;
     if (gpm2_input.race_tick_count == 1) {
         gpm2_input_tracef("race_tick first=1 result=%d scanned=%d selected_skipped=%d lapclock=%d speedsteps=%d helpercalls=%d",
@@ -8955,6 +8974,7 @@ static void gpm2_boot_race_session_setup(void) {
     {
         uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
         memset(team_controls, 0, sizeof(team_controls));
+        gpm2_input.race_prev_clock_total = -1;
         gpm2_race_seed_grid_and_initialize_cars(gpm2_input.race_cars,
                                                 gpm2_input.race_track.ttd_words,
                                                 58, team_controls, 0, 0, 1, 1,
