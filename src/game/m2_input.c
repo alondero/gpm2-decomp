@@ -6182,8 +6182,8 @@ static void gpm2_boot_team_menu_action(void) {
             value++;
             statcell[0] = (uint8_t)(value & 0xff);
             statcell[1] = (uint8_t)((value >> 8) & 0xff);
-            gpm2_input_tracef("team_menu_staffstat row=%d write6b3d28=1 value=%d refresh=chain controlled=1",
-                              row, value);
+            gpm2_input_tracef("team_menu_staffstat row=%d write6b3d28=1 value=%d table=%d refresh=chain controlled=1",
+                              row, value, gpm2_input.byte6e9328 & 3);
         } else {
             gpm2_input_tracef("team_menu_staffstat row=%d value=%d cap=1", row, value);
         }

@@ -1821,6 +1821,32 @@ def test_team_menu_negotiation_decrements_stat(boottrace_process):
     lines = wait_for_trace_count(TRACE, "team_menu_action_case case=4 row=4 word=0 noop=1", 1, process)
 
 
+def test_team_menu_row1_mode5_staffstat_table(boottrace_process):
+    """Rows one through three share the row-zero screen with mode bytes
+    five through seven: entry three's increment genuinely selects the
+    mode-indexed staff-stat table, verified for mode five (table one)."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 106)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 106)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 106)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
+    lines = wait_for_trace(TRACE, "team_menu_staffstat", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_entry_row1 write6e9328=5 target=FUN_0041b090",
+            "team_menu_staffstat row=4 write6b3d28=1 value=1 table=1",
+        ],
+    )
+
+
 def test_team_menu_keyindex_dialog_gate(boottrace_process):
     """FUN_0041c8d0 entry eight: the keyindex control reads the team
     record personnel-slot byte at 0x30 + 52 * (mode - 4) - byte 0x21
