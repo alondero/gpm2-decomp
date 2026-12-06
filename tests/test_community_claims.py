@@ -13662,6 +13662,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # movsx eax,word 0x6dc7e0; movsx eax,word [eax*2+0x5c80e0] - row3 team-indexed word read
         self.assert_bytes_at_va(0x004D7353, bytes.fromhex("0f bf 05 e0 c7 6d 00 0f bf 04 45 e0 80 5c 00"))
 
+    def test_menu4_jumptable_47f48a_oracle_bytes(self):
+        # menu-four four-row jump table: row0 FUN_0047e7d0 row1 FUN_0047f7e0 row2 FUN_004793d0 row3 FUN_0047c680 sponsor screens
+        self.assert_bytes_at_va(0x0047F48A, bytes.fromhex("49 f4 47 00 53 f4 47 00 5d f4 47 00 67 f4 47 00"))
+
+    def test_menu4_indirectjmp_47f483_oracle_bytes(self):
+        # jmp dword [eax*4+0x47f48a] - menu-four dispatch
+        self.assert_bytes_at_va(0x0047F483, bytes.fromhex("ff 24 85 8a f4 47 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
