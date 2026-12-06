@@ -2184,6 +2184,49 @@ def test_control0_game_advance_gate(boottrace_process):
 
 
 
+
+def test_calendar_arrow_key_navigation(boottrace_process):
+    """Calendar-mode keyboard routing: after the band-two click
+    transitions the game into phase two, byte 0x6e8ef0 is 2 and the
+    oracle WndProc key-down routing passes key codes directly to
+    FUN_00409dc0 through the compressed mode table at 0x401e0d. The
+    DOWN arrow 0x28 adopts counter zero from the 9999 sentinel; the
+    UP arrow 0x26 then cannot decrement below zero; the RIGHT arrow
+    0x27 adjusts the transition byte toward phase three through the
+    redraw path."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    lines = wait_for_trace(TRACE, "calendar_render_walk", process)
+    assert "game_advance_transition_write byte715074=2" in [l.strip()[-45:] for l in lines][-1] or any(
+        "byte715074=2" in l for l in lines)
+    post_key(hwnd, WM_KEYDOWN, 0x28)
+    post_key(hwnd, WM_KEYUP, 0x28)
+    lines = wait_for_trace(TRACE, "game_advance_down counter=0", process)
+    assert_ordered(
+        lines,
+        [
+            "key_route mode=2 key=0x28 target=FUN_00409dc0",
+            "game_advance FUN_00409dc0 arg=40 byte7153fc=1",
+            "game_advance_down counter=0 from=9999",
+            "game_advance_highlight_write dword715404=0",
+        ],
+    )
+    post_key(hwnd, WM_KEYDOWN, 0x27)
+    post_key(hwnd, WM_KEYUP, 0x27)
+    lines = wait_for_trace(TRACE, "game_advance_transition_write byte715074=3", process)
+    assert_ordered(
+        lines,
+        [
+            "key_route mode=2 key=0x27 target=FUN_00409dc0",
+            "game_advance_right localc=3",
+            "game_advance_transition_write byte715074=3",
+        ],
+    )
+
+
 def test_menu10_row0_engine_byte_read(boottrace_process):
     """FUN_004ef360: the contracts dispatcher writes the mode byte and
     team dword, then row zero genuinely reads the team-record engine

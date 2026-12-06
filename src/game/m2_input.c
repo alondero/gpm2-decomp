@@ -223,9 +223,9 @@ typedef struct {
     int16_t word6ba6ea;
     int16_t word6ba6ec;
     int16_t word6ba6ee;
-    uint32_t dword715408;
+    int32_t dword715408;
     uint32_t dword715400;
-    uint32_t dword715404;
+    int32_t dword715404;
     uint32_t dword715078;
     uint32_t calendar_slots713d50[15][5];
     int32_t dropdown_highlight69c93e;
@@ -1603,6 +1603,22 @@ static void gpm2_input_key_down(uint32_t key) {
     int32_t type;
     int32_t matched;
     gpm2_input.pending_key = key;
+
+    /* Oracle WndProc key-down routing: mode byte 0x6e8ef0 selects through
+     * the compressed table at 0x401e0d - calendar mode 2 passes the key
+     * code directly to FUN_00409dc0 and bypasses the control system
+     * entirely (arrow keys 0x25-0x28 navigate the calendar counter).
+     * Modes 3-9 are genuine no-ops; the other modes stay in the normal
+     * input pipeline. */
+    if (gpm2_input.byte6e8ef0 == 2) {
+        gpm2_input_tracef("key_route mode=2 key=0x%x target=FUN_00409dc0", key);
+        gpm2_boot_game_advance((int32_t)key);
+        return;
+    }
+    if (gpm2_input.byte6e8ef0 >= 3 && gpm2_input.byte6e8ef0 <= 9) {
+        gpm2_input_tracef("key_route mode=%u key=0x%x noop=1", gpm2_input.byte6e8ef0, key);
+        return;
+    }
 
     if ((key == 0x20 || key == 0x0d) && gpm2_input.focused_control != 0) {
         gpm2_input.active_control = gpm2_input.focused_control;
@@ -7118,6 +7134,25 @@ static void gpm2_boot_game_advance_calendar_render(int32_t x, int32_t y, int32_t
     gpm2_input_tracef("calendar_render_walk stream=controlled rects=controlled");
 }
 
+/* FUN_0040ae50 - the calendar row highlight. Arguments of 9999 or the
+ * already-highlighted row return early. The previously highlighted row
+ * is redrawn un-highlighted through the rect pair (controlled), then
+ * rows below fifteen adopt the highlight dword 0x715404 and redraw
+ * highlighted. Genuine state logic, controlled rendering. */
+static void gpm2_boot_game_advance_highlight(int32_t row) {
+    if (row == 0x270f || row == gpm2_input.dword715404) {
+        gpm2_input_tracef("game_advance_highlight row=%d skip=1 current=%d", row, gpm2_input.dword715404);
+        return;
+    }
+    if (gpm2_input.dword715404 != 0x270f) {
+        gpm2_input_tracef("game_advance_unhighlight row=%d rects=controlled", gpm2_input.dword715404);
+    }
+    if (row < 15) {
+        gpm2_input.dword715404 = row;
+        gpm2_input_tracef("game_advance_highlight_write dword715404=%d rects=controlled", row);
+    }
+}
+
 /* FUN_0040a8e0 - the calendar-screen dispatcher: phase-keyed arguments
  * into the renderer. Phase one renders at x 7 width 7 rows 0xc with the
  * stream at dword 0x71cc00; phase two x 0x28 width 0xa rows 0xd stream
@@ -7212,6 +7247,7 @@ static void gpm2_boot_game_advance(int32_t arg) {
      * again. */
     int32_t local4 = 0x270f;
     int32_t local8 = 0;
+    int32_t localc = 0;
     gpm2_input_tracef("game_advance FUN_00409dc0 arg=%d byte7153fc=%u", arg, gpm2_input.byte7153fc);
     if (gpm2_input.byte7153fc == 0) {
         gpm2_input_tracef("game_advance_return gate=0");
@@ -7220,12 +7256,79 @@ static void gpm2_boot_game_advance(int32_t arg) {
     if (arg == 0 && gpm2_boot_game_advance_band() != 0) {
         local8 = 1;
     }
-    if (arg >= 0xd && arg <= 0x27) {
-        gpm2_input_tracef("game_advance_argdispatch arg=%d table=0x409f8f controlled=1", arg);
+    /* Entry dispatch, compressed table 0x409f8f keyed by argument minus
+     * 0xd: argument 0xd is the mouse-hover reselect adopting counter+1
+     * as the new argument; the arrow keys navigate - LEFT 0x25 and
+     * RIGHT 0x27 adjust the phase transition byte (local_c) toward the
+     * neighbouring phase and set the redraw flag, UP 0x26 decrements the
+     * counter, DOWN 0x28 increments it bounded by dword 0x6b9554 or
+     * adopts zero from the 9999 sentinel. Counter moves invoke the
+     * row-highlight FUN_0040ae50 (controlled) and end without the main
+     * advance. */
+    {
+        int32_t entrycase = 5;
+        if (arg >= 0xd && arg <= 0x28) {
+            static const uint8_t entrytable[0x1c] = {
+                0x00, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05,
+                0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05,
+                0x05, 0x05, 0x05, 0x05, 0x01, 0x02, 0x03, 0x04
+            };
+            entrycase = entrytable[arg - 0xd];
+        }
+        if (entrycase == 0) {
+            if (gpm2_input.dword715408 == 0x270f) {
+                gpm2_input_tracef("game_advance_hover counter=9999 return=1");
+                return;
+            }
+            arg = (gpm2_input.dword715408 + 1) & 0xff;
+            gpm2_input_tracef("game_advance_hover arg=%d", arg);
+        } else if (entrycase == 1) {
+            if (gpm2_input.byte715074 == 2) {
+                localc = 1;
+                local8 = 1;
+            } else if (gpm2_input.byte715074 == 3) {
+                localc = 2;
+                local8 = 1;
+            } else {
+                gpm2_input_tracef("game_advance_left phase=%u edge=1 return=1", gpm2_input.byte715074);
+                return;
+            }
+            gpm2_input_tracef("game_advance_left localc=%d", localc);
+        } else if (entrycase == 3) {
+            if (gpm2_input.byte715074 == 1) {
+                localc = 2;
+                local8 = 1;
+            } else if (gpm2_input.byte715074 == 2) {
+                localc = 3;
+                local8 = 1;
+            } else {
+                gpm2_input_tracef("game_advance_right phase=%u edge=1 return=1", gpm2_input.byte715074);
+                return;
+            }
+            gpm2_input_tracef("game_advance_right localc=%d", localc);
+        } else if (entrycase == 2) {
+            if (gpm2_input.dword715408 > 0) {
+                gpm2_input.dword715408--;
+                gpm2_input_tracef("game_advance_up counter=%d", gpm2_input.dword715408);
+                gpm2_boot_game_advance_highlight(gpm2_input.dword715408);
+            }
+            return;
+        } else if (entrycase == 4) {
+            if (gpm2_input.dword715408 == 0x270f) {
+                gpm2_input.dword715408 = 0;
+                gpm2_input_tracef("game_advance_down counter=0 from=9999");
+                gpm2_boot_game_advance_highlight(0);
+            } else if (gpm2_input.dword715408 < gpm2_input.dword6b9554) {
+                gpm2_input.dword715408++;
+                gpm2_input_tracef("game_advance_down counter=%d", gpm2_input.dword715408);
+                gpm2_boot_game_advance_highlight(gpm2_input.dword715408);
+            }
+            return;
+        }
     }
     if (local8 == 1) {
         gpm2_input_tracef("game_advance_redraw target=FUN_0040adf0 controlled=1");
-        gpm2_boot_game_advance_transition(0);
+        gpm2_boot_game_advance_transition(localc);
         gpm2_input.dword715400 = 0;
         return;
     }

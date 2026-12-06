@@ -13522,6 +13522,34 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov [ecx+ecx*4+0x713d50],eax - rect slot x write
         self.assert_bytes_at_va(0x0040AAC7, bytes.fromhex("89 84 89 50 3d 71 00 8b"))
 
+    def test_keyroute_mode_table_401e0d_oracle_bytes(self):
+        # compressed key-routing mode table: calendar mode 2 routes keys to FUN_00409dc0
+        self.assert_bytes_at_va(0x00401E0D, bytes.fromhex("00 04 04 04 04 04 04 04 01 02 03"))
+
+    def test_gameadv_up_counter_cmp_409eaf_oracle_bytes(self):
+        # cmp dword 0x715408,0 - UP arrow decrement guard
+        self.assert_bytes_at_va(0x00409EAF, bytes.fromhex("83 3d 08 54 71 00 00"))
+
+    def test_gameadv_down_sentinel_cmp_409ed5_oracle_bytes(self):
+        # cmp dword 0x715408,0x270f - DOWN arrow sentinel adoption
+        self.assert_bytes_at_va(0x00409ED5, bytes.fromhex("81 3d 08 54 71 00 0f"))
+
+    def test_gameadv_hover_cmp_409f2c_oracle_bytes(self):
+        # cmp dword 0x715408,0x270f - hover reselect sentinel check
+        self.assert_bytes_at_va(0x00409F2C, bytes.fromhex("81 3d 08 54 71 00 0f"))
+
+    def test_gamehighlight_arg_cmp_40ae56_oracle_bytes(self):
+        # cmp dword [ebp+8],0x270f - highlight sentinel early return
+        self.assert_bytes_at_va(0x0040AE56, bytes.fromhex("81 7d 08 0f 27 00 00"))
+
+    def test_gamehighlight_row_cmp_40af16_oracle_bytes(self):
+        # cmp dword [ebp+8],0xf - row-below-fifteen guard
+        self.assert_bytes_at_va(0x0040AF16, bytes.fromhex("83 7d 08 0f"))
+
+    def test_gamehighlight_write_40af20_oracle_bytes(self):
+        # mov eax,[ebp+8]; mov ds:0x715404,eax - highlight write
+        self.assert_bytes_at_va(0x0040AF20, bytes.fromhex("8b 45 08 a3 04 54 71 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
