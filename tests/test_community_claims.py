@@ -13670,6 +13670,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # jmp dword [eax*4+0x47f48a] - menu-four dispatch
         self.assert_bytes_at_va(0x0047F483, bytes.fromhex("ff 24 85 8a f4 47 00"))
 
+    def test_menu3_row0_call_475840_oracle_bytes(self):
+        # call FUN_00477e70 - menu-three row zero R&D screen
+        self.assert_bytes_at_va(0x00475840, bytes.fromhex("e8 2b 26 00 00"))
+
+    def test_menu3_row1_call_47584a_oracle_bytes(self):
+        # call FUN_00462980 - menu-three row one target
+        self.assert_bytes_at_va(0x0047584A, bytes.fromhex("e8 31 d1 fe ff"))
+
+    def test_menu3_row2_call_4758e0_oracle_bytes(self):
+        # call FUN_00476b50 - menu-three row two screen behind the byte-0xe0 gate
+        self.assert_bytes_at_va(0x004758E0, bytes.fromhex("e8 6b 12 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
