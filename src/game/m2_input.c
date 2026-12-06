@@ -120,6 +120,8 @@ typedef struct {
     uint8_t personnel_records3[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
     uint8_t personnel_records4[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
+    uint8_t part_stat_table[15 * 0x60];
+    uint8_t driver_stat_table[0x2000];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
     uint8_t season_table[20 * 148];
@@ -4300,7 +4302,46 @@ static void gpm2_boot_car_menu_row2_action(void) {
             comp[1] = (uint8_t)((toggled >> 8) & 0xff);
             gpm2_input_tracef("car_menu_row2_gridrow_toggle bit=%d word_before=%d word_after=%d",
                               metadata, word_before, toggled);
-            gpm2_input_tracef("car_menu_row2_gridrow_recompute target=FUN_00459eb0 write60 controlled=1");
+            {
+                /* FUN_00459eb0 aggregate recompute, byte-pinned structure:
+                 * the oracle record base is 0x6b4780 - fourteen bytes
+                 * before the shell component base - so rec[-] indexing
+                 * mirrors the oracle addressing exactly. Fifteen part-type
+                 * bytes at rec[0..14] index the runtime part-stat table
+                 * (type times three plus slot times 0x30 words, flat zeros
+                 * in this shell model), plus the signed word at rec+0x76,
+                 * plus the team-byte-indexed driver word (team record +5
+                 * times 32 into the flat table), plus nine constants gated
+                 * by bits zero through eight of the parts word at rec+0x14
+                 * and a final 0xe8 base. The result writes the component
+                 * word at +0x60. */
+                static const int32_t bitcost[9] = {8, 3, 5, 2, 2, 5, 7, 3, 8};
+                uint8_t *rec = comp - 0x14;
+                uint8_t *teamrec2 = &gpm2_input.team_records[gpm2_input.dword69c994][0];
+                int32_t sum = 0;
+                int32_t slot;
+                int32_t bit;
+                int32_t partsword = rec[0x14] | (rec[0x15] << 8);
+                int16_t driverword = (int16_t)(gpm2_input.driver_stat_table[(teamrec2[5] << 5) & 0x1fff] |
+                                               (gpm2_input.driver_stat_table[((teamrec2[5] << 5) & 0x1fff) + 1] << 8));
+                for (slot = 0; slot < 15; slot++) {
+                    int32_t parttype = rec[slot];
+                    sum += (int16_t)(gpm2_input.part_stat_table[(parttype * 3 + slot * 0x30) * 2] |
+                                     (gpm2_input.part_stat_table[(parttype * 3 + slot * 0x30) * 2 + 1] << 8));
+                }
+                sum += (int16_t)(rec[0x76] | (rec[0x77] << 8));
+                sum += driverword;
+                for (bit = 0; bit < 9; bit++) {
+                    if (partsword & (1 << bit)) {
+                        sum += bitcost[bit];
+                    }
+                }
+                sum += 0xe8;
+                comp[0x60] = (uint8_t)(sum & 0xff);
+                comp[0x61] = (uint8_t)((sum >> 8) & 0xff);
+                gpm2_input_tracef("car_menu_row2_gridrow_recompute FUN_00459eb0 sum=%d write60=%d partsword=%d",
+                                  sum, sum & 0xffff, partsword);
+            }
             gpm2_input_tracef("car_menu_row2_gridrow_redraw target=FUN_00459650 arg=%d refresh=FUN_0045a1d0 controlled=1",
                               metadata);
         }

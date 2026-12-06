@@ -343,6 +343,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00459C8D, bytes.fromhex("66 89 84 11 94 47 6b"))
         self.assert_bytes_at_va(0x00459C00, bytes.fromhex("c6 84 08 dc 47 6b 00"))
 
+        # FUN_00459eb0 recompute tail: bits zero through seven of the parts
+        # word low byte gate constants, bit eight is tested through the
+        # high byte, and the aggregation always adds the 0xe8 base.
+        self.assert_bytes_at_va(0x0045A139, bytes.fromhex("f6 45 f4 01"))
+        self.assert_bytes_at_va(0x0045A143, bytes.fromhex("83 45 fc 08"))
+        self.assert_bytes_at_va(0x0045A1A9, bytes.fromhex("f6 45 f5 01"))
+        self.assert_bytes_at_va(0x0045A1B7, bytes.fromhex("81 45 fc e8 00 00 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

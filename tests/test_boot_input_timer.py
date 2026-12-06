@@ -1984,7 +1984,7 @@ def test_car_menu_row2_grid_rows(boottrace_process):
             "car_menu_row2_gridrow resolver=FUN_004655a0 team=0 car=0 result=1",
             "car_menu_row2_gridrow_mechanic write6b3d28=1",
             "car_menu_row2_gridrow_toggle bit=1",
-            "car_menu_row2_gridrow_recompute target=FUN_00459eb0 write60 controlled=1",
+            "car_menu_row2_gridrow_recompute FUN_00459eb0",
         ],
     )
     toggles = [l for l in lines if "car_menu_row2_gridrow_toggle" in l]
