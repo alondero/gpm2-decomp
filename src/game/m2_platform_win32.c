@@ -321,6 +321,13 @@ int32_t gpm2_platform_has_palette_support(void) {
     return 1;
 }
 
+int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
+                                  const char *title, uint32_t style) {
+    (void)platform;
+    MessageBeep(style & 0xffffu);
+    return MessageBoxA(0, text, title, (style & 0xffffu) | 0x2000u);
+}
+
 uint32_t gpm2_platform_time_ms(void) {
     return (uint32_t)GetTickCount();
 }

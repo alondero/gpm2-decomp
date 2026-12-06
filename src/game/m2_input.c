@@ -170,6 +170,7 @@ typedef struct {
     uint8_t byte718760;
     int32_t race_tick_count;
     int32_t race_session_active;
+    uint32_t dword6610fc;
     gpm2_rng_t race_rng;
     gpm2_track_t race_track;
     uint32_t race_track_mask;
@@ -9443,50 +9444,168 @@ static void gpm2_boot_session_start_screen_chain(void) {
     gpm2_input_tracef("session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1");
 }
 
+static void gpm2_boot_race_start_go(void);
+
+static void gpm2_boot_race_startlight_tick(void) {
+    static const int32_t light_x[6] = {0, 0x1b4, 0x170, 0x130, 0xf0, 0xb0};
+    uint8_t *dynamic_sprites = 0;
+    uint32_t count;
+    int32_t index;
+    if (gpm2_input.state != 0) {
+        dynamic_sprites = (uint8_t *)gpm2_input.state->allocations[5].pointer;
+    }
+    gpm2_input.dword6610fc++;
+    count = gpm2_input.dword6610fc;
+    if (count < 6) {
+        index = (int32_t)(5 - count);
+        if (dynamic_sprites != 0) {
+            gpm2_boot_blit_transparent_4091c0(index, light_x[count], 0x7c,
+                                               0x18, 0x1c, dynamic_sprites + 20000);
+            if (gpm2_input.state != 0) {
+                gpm2_platform_present(gpm2_input.state->platform,
+                                      light_x[count], 0x7c, 0x18, 0x1c);
+            }
+        }
+        gpm2_input_tracef("race_startlight count=%u sprite=%d x=%d",
+                          count, index, light_x[count]);
+        return;
+    }
+    if (count == 6) {
+        gpm2_input_timer1_close_slot0();
+        if (dynamic_sprites != 0) {
+            for (index = 0; index < 5; index++) {
+                gpm2_boot_blit_transparent_4091c0(index + 5, light_x[5 - index], 0x7c,
+                                                   0x18, 0x1c, dynamic_sprites + 20000);
+            }
+            if (gpm2_input.state != 0) {
+                gpm2_platform_present(gpm2_input.state->platform,
+                                      light_x[5], 0x7c, light_x[1] - light_x[5] + 0x18, 0x1c);
+            }
+        }
+        gpm2_input_tracef("race_startlights_complete green=5 timer3=700");
+        gpm2_input_timer3_set(gpm2_boot_race_start_go, "FUN_0050bcc0", 700, 0);
+    }
+}
+
+static void gpm2_boot_race_start_go(void) {
+    gpm2_input_tracef("race_start_go FUN_0050bcc0");
+    gpm2_input_tracef("race_start_prepare FUN_0050bd90 controlled=1");
+    gpm2_input_tracef("race_start_grid FUN_0050be40 controlled=1");
+    gpm2_input_tracef("race_start_state byte66d3bc=0 word66de62=0 byte66d260=0 byte67d82e=0 controlled=1");
+    gpm2_input_tracef("race_start_entry FUN_00480420");
+    gpm2_input.byte66d40a = 1;
+    gpm2_boot_race_session_screen();
+}
+
+static void gpm2_boot_race_session_pause(void) {
+    gpm2_input_tracef("race_session_pause FUN_00487760 clear_modebit=0x100 close_timer genuine=1");
+    gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 & ~0x100u);
+    gpm2_input.race_session_active = 0;
+    gpm2_input_timer1_close_slot0();
+    if (gpm2_input.race_session_started == 2) {
+        gpm2_input.race_session_started = 3;
+    }
+}
+
+static void gpm2_boot_race_session_resume(void) {
+    gpm2_input_tracef("race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1");
+    gpm2_input.race_session_started = 2;
+    gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
+    gpm2_input_tracef("session_sim_start FUN_004875c0");
+    gpm2_boot_race_session_start();
+}
+
+static void gpm2_boot_end_session_dialog(void) {
+    static const char text[] = "This will move you out of this phase. Are you sure?";
+    static const char title[] = "End Session";
+    uint32_t type = gpm2_input.byte66dc37 & 0xff;
+    int32_t result;
+    gpm2_boot_race_session_pause();
+    gpm2_input_tracef("end_session_dialog FUN_0044d760 title=End Session style=0x2001");
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        result = gpm2_platform_message_box(gpm2_input.state->platform, text, title, 1);
+    } else {
+        result = 2;
+    }
+    if (result == 1) {
+        gpm2_input_tracef("end_session_confirm result=1 cleanup=FUN_004f4b30 controlled=1");
+        gpm2_boot_session_complete();
+        return;
+    }
+    gpm2_input_tracef("end_session_cancel result=%d", result);
+    if (((uint16_t)gpm2_input.word66e508 & 0x200u) != 0 || type == 5) {
+        gpm2_boot_race_session_resume();
+    }
+}
+
 static void gpm2_boot_session_hub_action(void) {
     int32_t control = gpm2_input.active_control;
+    int32_t session_case = -1;
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
     if (control == 0) {
         return;
     }
-    if (!gpm2_input.race_session_started) {
-        gpm2_input.race_session_started = 1;
-        if (gpm2_input.race_session_dialog_kind == 1) {
-            gpm2_input_tracef("formation_dialog_action FUN_0051bbe0 type=%d start=1 compressed=1", (int)type);
-        } else {
-            gpm2_input_tracef("weekend_hub_action FUN_0050bab0 type=%d start=1", (int)type);
+    if (control > 0 && control < gpm2_input.control_count) {
+        session_case = gpm2_input.controls[control].id;
+    }
+    if (gpm2_input.race_session_dialog_kind == 1) {
+        if (!gpm2_input.race_session_started) {
+            uint8_t *allocation4 = 0;
+            int32_t result;
+            if (gpm2_input.state != 0) {
+                allocation4 = (uint8_t *)gpm2_input.state->allocations[4].pointer;
+            }
+            gpm2_input.race_session_started = 2;
+            gpm2_input_tracef("formation_dialog_action FUN_0051bbe0 type=%d start=1", (int)type);
+            gpm2_input_tracef("formation_timer_close FUN_00407920");
+            gpm2_input_timer1_close_slot0();
+            result = gpm2_m3_read_file(gpm2_input.loader, "tinycars.edy", allocation4, 0x5a68);
+            gpm2_input_tracef("formation_assets file=tinycars.edy bytes=0x5a68 result=%d", result);
+            gpm2_input_tracef("formation_prepare FUN_005117d0 controlled=1");
+            gpm2_input_tracef("formation_gridseed FUN_00487f10 controlled=1");
+            gpm2_input_tracef("formation_start FUN_0051bd00 arg=(0,1) controlled=1");
+            gpm2_input_tracef("formation_begin FUN_005131c0 controlled=1");
+            gpm2_boot_race_session_start();
+            gpm2_input_tracef("race_session_ready ticks=active");
+            return;
         }
-        if (type == 5) {
-            gpm2_input_tracef("session_start_race lights=music30+FUN_0050b920 controlled=1");
-        } else {
-            gpm2_input_tracef("session_start body=FUN_0050bca0");
-        }
-        gpm2_boot_session_start_screen_chain();
-        /* The genuine oracle leaves the sim stopped until the session screen's
-         * id-0x1d start control fires. This shell increment still compresses
-         * that second activation so the established executable weekend loop
-         * remains green; the two-stage input contract is a documented next
-         * slice. */
-        gpm2_input.race_session_started = 2;
-        gpm2_input_tracef("session_sim_start FUN_004875c0 compressed_after_population=1 controlled=1");
-        gpm2_boot_race_session_start();
-        gpm2_input_tracef("race_session_ready ticks=active");
+        gpm2_input_tracef("formation_dialog_action FUN_0051bbe0 type=%d start=0 end_dialog compressed=1", (int)type);
+        gpm2_boot_session_complete();
         return;
     }
-    if (gpm2_input.race_session_started == 1) {
+    if (!gpm2_input.race_session_started) {
+        gpm2_input.race_session_started = 1;
+        gpm2_input_tracef("weekend_hub_action FUN_0050bab0 type=%d start=1", (int)type);
+        if (type == 5) {
+            gpm2_input_tracef("session_start_race music30+controls+timerclose controlled=1");
+            gpm2_input_tracef("race_startlights_register FUN_0050b920 divisor=8");
+            gpm2_input_timer1_set(gpm2_boot_race_startlight_tick, "FUN_0050b920", 8, 0);
+        } else {
+            gpm2_input_tracef("session_start body=FUN_0050bca0");
+            gpm2_boot_session_start_screen_chain();
+        }
+        return;
+    }
+    if (session_case == 0x1d) {
+        if (gpm2_input.race_session_started == 2) {
+            gpm2_input_tracef("race_session_action FUN_00483730 case=0x1d pause_sim genuine=1");
+            gpm2_boot_race_session_pause();
+            return;
+        }
         gpm2_input.race_session_started = 2;
+        gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
         gpm2_input_tracef("race_session_action FUN_00483730 case=0x1d start_sim genuine=1");
         gpm2_input_tracef("session_sim_start FUN_004875c0");
         gpm2_boot_race_session_start();
         gpm2_input_tracef("race_session_ready ticks=active");
         return;
     }
-    if (gpm2_input.race_session_dialog_kind == 1) {
-        gpm2_input_tracef("formation_dialog_action FUN_0051bbe0 type=%d start=0 end_dialog compressed=1", (int)type);
-    } else {
-        gpm2_input_tracef("weekend_hub_action FUN_0050bab0 type=%d start=0 end_dialog compressed=1", (int)type);
+    if (session_case == 0x16) {
+        gpm2_input_tracef("race_session_action FUN_00483730 case=0x16 end_session_dialog genuine=1");
+        gpm2_boot_end_session_dialog();
+        return;
     }
-    gpm2_boot_session_complete();
+    gpm2_input_tracef("race_session_action FUN_00483730 case=%d controlled=1", session_case);
 }
 
 /* FUN_004aa050 continue action for the results screen opened when
@@ -9617,25 +9736,68 @@ static void gpm2_boot_session_hub_screen(void) {
     gpm2_input_tracef("weekend_hub_present type=%d", (int)type);
     gpm2_input.race_session_started = 0;
     gpm2_input.race_session_dialog_kind = 0;
+    gpm2_input.dword6610fc = 0;
     gpm2_input_tracef("weekend_hub_ready type=%d", (int)type);
 }
 
-/* FUN_005191d0/FUN_00519340 formation-lap dialog, structurally compressed
- * in the shell. The oracle registers draw FUN_0051bbc0, action
- * FUN_0051bbe0 and a divisor-0xf timer through FUN_0051c0e0; the deep
- * action chain (FUN_005117d0, renewed grid seeding and the
- * FUN_0051bd00/FUN_005131c0 start path) remains controlled. The shell
- * reuses the compressed start/end activation so weekend progression stays
- * executable while the screen identity and entry state are genuine. */
+static void gpm2_boot_formation_timer_tick(void) {
+    /* FUN_0051c0e0 is the formation-screen redraw/countdown owner. Its detailed
+     * timing table remains controlled; registration and ownership are genuine. */
+}
+
+/* FUN_0051bbc0 is a one-line oracle draw callback: FUN_0040bd30(0x55).
+ * Case 0x55 of the shared renderer paints im0012_2.pcx and overlays the
+ * current flag cell at (0x222,0x14). The flag-cell selection remains a
+ * controlled data seam, but the visible background and framebuffer copy are
+ * genuine rather than the old empty stub. */
+static void gpm2_boot_formation_dialog_draw(void) {
+    uint8_t *framebuffer = 0;
+    int32_t decoded = 0;
+    if (gpm2_input.state != 0) {
+        framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    }
+    gpm2_input_tracef("formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx");
+    decoded = gpm2_boot_load_screen_pcx_no_present("im0012_2.pcx", 0x14);
+    if (framebuffer != 0 && gpm2_input.state != 0 && gpm2_input.state->background_buffer != 0) {
+        memcpy(gpm2_input.state->background_buffer, framebuffer, GPM2_BACKGROUND_BYTES);
+    }
+    gpm2_input_tracef("formation_framebuffer_copy FUN_004126e0 bytes=0x47b80 decoded=%d", decoded);
+    gpm2_input_tracef("formation_flag_overlay x=0x222 y=0x14 size=0x40x0x20 controlled=1");
+    gpm2_input.byte715080 = 0x55;
+}
+
+/* FUN_005191d0/FUN_00519340 formation-lap screen. The oracle loads
+ * resulcar/redbloks, performs the flags-0x104 dumgame screen load, registers
+ * draw FUN_0051bbc0/action FUN_0051bbe0, creates the key-0x400d continue
+ * control and starts the divisor-0xf FUN_0051c0e0 timer in the single-player
+ * path. */
 static void gpm2_boot_formation_dialog_screen(void) {
     int32_t index;
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
+    uint8_t *allocation4 = 0;
+    uint8_t *allocation5 = 0;
+    int32_t result;
+    if (gpm2_input.state != 0) {
+        allocation4 = (uint8_t *)gpm2_input.state->allocations[4].pointer;
+        allocation5 = (uint8_t *)gpm2_input.state->allocations[5].pointer;
+    }
     gpm2_input_tracef("formation_dialog_entry FUN_005191d0 type=%d", (int)type);
-    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_0051bbc0",
+    result = gpm2_m3_read_file(gpm2_input.loader, "resulcar.edy", allocation5, 62000);
+    gpm2_input_tracef("formation_assets file=resulcar.edy bytes=62000 result=%d", result);
+    result = gpm2_m3_read_file(gpm2_input.loader, "redbloks.edy", allocation4, 0x6e9a);
+    gpm2_input_tracef("formation_assets file=redbloks.edy bytes=0x6e9a result=%d", result);
+    gpm2_input_tracef("formation_background file=dumgame.pcx flags=0x104 controlled=1");
+    gpm2_input_control_init(gpm2_boot_formation_dialog_draw, "FUN_0051bbc0",
                             gpm2_boot_session_hub_action, "FUN_0051bbe0",
                             gpm2_input_noop, "FUN_00407550", 0);
     index = gpm2_input_control_create_core(2, "", 570, 409, 2, 0x400d, 1, 1, 0);
-    gpm2_input_tracef("formation_dialog_control index=%d rect=(570,409) key=0x400d compressed=1", index);
+    gpm2_input_tracef("formation_dialog_control index=%d rect=(570,409) key=0x400d", index);
+    gpm2_input_screen_refresh();
+    if (gpm2_input.state != 0) {
+        gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
+    }
+    gpm2_input_tracef("formation_timer_register FUN_0051c0e0 divisor=15");
+    gpm2_input_timer1_set(gpm2_boot_formation_timer_tick, "FUN_0051c0e0", 15, 0);
     gpm2_input.race_session_started = 0;
     gpm2_input.race_session_dialog_kind = 1;
     gpm2_input_tracef("formation_dialog_ready type=%d", (int)type);

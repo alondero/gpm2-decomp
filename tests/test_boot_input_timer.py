@@ -28,6 +28,9 @@ WM_KEYUP = 0x0101
 WM_MOUSEMOVE = 0x0200
 WM_LBUTTONDOWN = 0x0201
 WM_LBUTTONUP = 0x0202
+BM_CLICK = 0x00F5
+IDOK = 1
+IDCANCEL = 2
 
 
 def find_window_by_pid(pid):
@@ -47,6 +50,77 @@ def find_window_by_pid(pid):
 
     user32.EnumWindows(callback, 0)
     return found[0] if found else 0
+
+
+def find_dialog_by_pid(pid, title):
+    found = []
+
+    @WNDENUMPROC
+    def callback(hwnd, lparam):
+        window_pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(window_pid))
+        if window_pid.value != pid:
+            return True
+        class_bytes = ctypes.create_string_buffer(64)
+        user32.GetClassNameA(hwnd, class_bytes, 64)
+        text_bytes = ctypes.create_string_buffer(256)
+        user32.GetWindowTextA(hwnd, text_bytes, 256)
+        if class_bytes.value == b"#32770" and text_bytes.value == title.encode("ascii"):
+            found.append(hwnd)
+        return True
+
+    user32.EnumWindows(callback, 0)
+    return found[0] if found else 0
+
+
+def wait_for_dialog(process, title, timeout=10):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        hwnd = find_dialog_by_pid(process.pid, title)
+        if hwnd:
+            return hwnd
+        if process.poll() is not None:
+            pytest.fail(f"boot process exited before dialog {title!r}")
+        time.sleep(0.05)
+    pytest.fail(f"timed out waiting for dialog {title!r}")
+
+
+def click_dialog_button(hwnd, control_id):
+    button = user32.GetDlgItem(hwnd, control_id)
+    user32.PostMessageW(button if button else hwnd, BM_CLICK, control_id, 0)
+
+
+def press_enter(hwnd, delay=0.0):
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    if delay:
+        time.sleep(delay)
+
+
+def start_running_session(process, hwnd):
+    """Hub activation enters the session screen; its id-0x1d control then starts the sim.
+    Race type five first runs the genuine start-light/timer chain."""
+    press_enter(hwnd, 0.2)
+    if any("race_startlights_register FUN_0050b920" in line for line in trace_lines(TRACE)):
+        for _ in range(6):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=10)
+        post_key(hwnd, 0x113, 3)
+        wait_for_trace(TRACE, "race_session_population controls=27", process, timeout=10)
+    press_enter(hwnd)
+    return wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+
+
+def end_running_session_ok(process, hwnd):
+    press_key_escape(hwnd)
+    dialog = wait_for_dialog(process, "End Session")
+    click_dialog_button(dialog, IDOK)
+    wait_for_trace(TRACE, "race_session_end", process, timeout=10)
+
+
+def press_key_escape(hwnd):
+    post_key(hwnd, WM_KEYDOWN, 0x1b)
+    post_key(hwnd, WM_KEYUP, 0x1b)
 
 
 def trace_lines(path):
@@ -2705,14 +2779,19 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
-    # Each session needs the genuine hub start activation followed by the
-    # shell-compressed end-session activation. The fifth completion closes
-    # the weekend into the post-session screen.
-    for _ in range(10):
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        import time as _time
-        _time.sleep(0.3)
+    # Types one through three use the two-stage session screen and native
+    # End Session dialog. Type four is the formation dialog pair, and type
+    # five additionally passes through the genuine start-light chain.
+    import time as _time
+    for _ in range(3):
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
+    press_enter(hwnd, 0.2)
+    press_enter(hwnd, 0.2)
+    wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
     assert_ordered(
         lines,
@@ -2804,6 +2883,181 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
             "race_session_population controls=27",
         ],
     )
+    population_position = next(
+        index for index, line in enumerate(lines) if "race_session_population controls=27" in line
+    )
+    assert not any("race_tick_register" in line for line in lines[population_position:]), (
+        "the genuine session screen must wait for its own id-0x1d start control"
+    )
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_population controls=27",
+            "race_session_action FUN_00483730 case=0x1d start_sim genuine=1",
+            "session_sim_start FUN_004875c0",
+            "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
+            "race_session_ready ticks=active",
+        ],
+    )
+
+
+def test_end_session_native_dialog_confirm(boottrace_process):
+    """Escape in the running session is the genuine FUN_00483730 case 0x16:
+    it opens the native End Session MessageBox and OK completes the session."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    for _ in range(2):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        time.sleep(0.2)
+    wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+    post_key(hwnd, WM_KEYDOWN, 0x1b)
+    post_key(hwnd, WM_KEYUP, 0x1b)
+    dialog = wait_for_dialog(process, "End Session")
+    click_dialog_button(dialog, IDOK)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=2", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_action FUN_00483730 case=0x16 end_session_dialog genuine=1",
+            "end_session_dialog FUN_0044d760 title=End Session style=0x2001",
+            "end_session_confirm result=1 cleanup=FUN_004f4b30 controlled=1",
+            "write_session_type inc byte66dc37=2",
+            "weekend_hub_ready type=2",
+        ],
+    )
+
+
+def test_session_start_control_pauses_and_end_dialog_cancel_resumes(boottrace_process):
+    """The id-0x1d control is pause/resume while running, not End Session.
+    Escape opens the native dialog; Cancel resumes through FUN_004875a0."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        press_enter(hwnd, 0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    start_running_session(process, hwnd)
+    press_enter(hwnd)
+    lines = wait_for_trace(TRACE, "race_session_action FUN_00483730 case=0x1d pause_sim genuine=1", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_action FUN_00483730 case=0x1d start_sim genuine=1",
+            "race_session_action FUN_00483730 case=0x1d pause_sim genuine=1",
+            "race_session_pause FUN_00487760 clear_modebit=0x100 close_timer genuine=1",
+        ],
+    )
+    press_enter(hwnd)
+    lines = wait_for_trace_count(
+        TRACE, "race_session_action FUN_00483730 case=0x1d start_sim genuine=1", 2, process
+    )
+    assert_ordered(
+        lines,
+        [
+            "race_session_pause FUN_00487760 clear_modebit=0x100 close_timer genuine=1",
+            "race_session_action FUN_00483730 case=0x1d start_sim genuine=1",
+            "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
+        ],
+    )
+    press_key_escape(hwnd)
+    dialog = wait_for_dialog(process, "End Session")
+    click_dialog_button(dialog, IDCANCEL)
+    lines = wait_for_trace(TRACE, "end_session_cancel result=2", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_action FUN_00483730 case=0x16 end_session_dialog genuine=1",
+            "end_session_dialog FUN_0044d760 title=End Session style=0x2001",
+            "end_session_cancel result=2",
+            "race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1",
+        ],
+    )
+    cancel_index = next(index for index, line in enumerate(lines) if "end_session_cancel result=2" in line)
+    tail = '\n'.join(lines[cancel_index:])
+    assert "write_session_type inc byte66dc37=2" not in tail
+
+
+def test_race_type5_start_lights_gate_session_screen(boot_exe):
+    """The race hub does not enter FUN_00480420 directly. FUN_0050bab0
+    registers the FUN_0050b920 light animation; only the completed light
+    sequence schedules FUN_0050bcc0, which then enters the session screen."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            press_enter(hwnd, 0.3)
+        wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+        press_enter(hwnd)
+        lines = wait_for_trace(TRACE, "race_startlights_register FUN_0050b920 divisor=8", process)
+        assert "race_session_population controls=27" not in '\n'.join(lines), (
+            "the race session screen appeared before the start-light sequence"
+        )
+        for _ in range(6):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process)
+        assert_ordered(
+            lines,
+            [
+                "race_startlight count=1 sprite=4 x=436",
+                "race_startlight count=5 sprite=0 x=176",
+                "race_startlights_complete green=5 timer3=700",
+            ],
+        )
+        post_key(hwnd, 0x113, 3)
+        lines = wait_for_trace(TRACE, "race_session_population controls=27", process)
+        assert_ordered(
+            lines,
+            [
+                "race_start_go FUN_0050bcc0",
+                "race_start_prepare FUN_0050bd90 controlled=1",
+                "race_start_grid FUN_0050be40 controlled=1",
+                "race_start_entry FUN_00480420",
+                "race_session_population controls=27",
+            ],
+        )
+        press_enter(hwnd)
+        wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
 
 
 def test_weekend_hub_waits_for_start_before_sim(boottrace_process):
@@ -2838,9 +3092,7 @@ def test_weekend_hub_waits_for_start_before_sim(boottrace_process):
     assert "race_tick_register" not in text, (
         "the sim timer started before the genuine hub start control"
     )
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    lines = start_running_session(process, hwnd)
     assert_ordered(
         lines,
         [
@@ -2913,11 +3165,8 @@ def test_weekend_hub_disabled_qualifying_uses_results_autosession(boottrace_proc
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
     # Start and end practice; completion makes the orchestrator enter the
     # disabled type-two hub branch.
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    _time.sleep(0.3)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "qualifying_skip_results_ready type=2", process)
     assert_ordered(
         lines,
@@ -2973,12 +3222,9 @@ def test_weekend_hub_formation_direct_and_skip_tail(boottrace_process):
         _time.sleep(0.3)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
     for _ in range(2):
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.3)
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.4)
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
     assert_ordered(
         lines,
@@ -3016,9 +3262,7 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
         import time as _time
         _time.sleep(0.3)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    lines = start_running_session(process, hwnd)
     assert_ordered(
         lines,
         [
@@ -3057,9 +3301,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
         _time.sleep(0.3)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    lines = start_running_session(process, hwnd)
     assert_ordered(
         lines,
         [
@@ -3102,11 +3344,8 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
         _time.sleep(0.3)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    wait_for_trace(TRACE, "race_session_ready", process)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "write_session_type inc byte66dc37=2", process)
     assert_ordered(
         lines,
@@ -3144,17 +3383,15 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    wait_for_trace(TRACE, "race_session_ready", process)
-    for _ in range(4):
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.4)
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.4)
-    lines = wait_for_trace(TRACE, "write_session_type inc byte66dc37=5", process)
+    for _ in range(3):
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
+    press_enter(hwnd, 0.2)
+    press_enter(hwnd, 0.2)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    start_running_session(process, hwnd)
+    lines = wait_for_trace(TRACE, "race_session_ready ticks=active", process)
     assert_ordered(
         lines,
         [
@@ -3172,6 +3409,48 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
     assert progress, "the fifth session produced no sim progress"
     mode5 = [ln for ln in progress if "mode=5" in ln]
     assert mode5, f"no progress lines ran in mode five: {progress[-1] if progress else 'none'}"
+
+
+def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
+    """FUN_00519340 is a real asset-backed formation screen, not the generic
+    stub: it loads resulcar/redbloks/dumgame, registers the divisor-0xf
+    FUN_0051c0e0 timer, paints the FUN_0040bd30 case-U background, and the
+    continue action runs the decoded grid/start chain."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    import time as _time
+    for _ in range(3):
+        press_enter(hwnd, 0.3)
+    for _ in range(3):
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
+    lines = wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
+    joined = '\n'.join(lines)
+    assert "formation_assets file=resulcar.edy bytes=62000" in joined
+    assert "formation_assets file=redbloks.edy bytes=0x6e9a" in joined
+    assert "formation_background file=dumgame.pcx flags=0x104" in joined
+    assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
+    assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
+    press_enter(hwnd)
+    lines = wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+    assert_ordered(
+        lines,
+        [
+            "formation_dialog_action FUN_0051bbe0 type=4 start=1",
+            "formation_timer_close FUN_00407920",
+            "formation_assets file=tinycars.edy bytes=0x5a68",
+            "formation_prepare FUN_005117d0 controlled=1",
+            "formation_gridseed FUN_00487f10 controlled=1",
+            "formation_start FUN_0051bd00 arg=(0,1) controlled=1",
+            "formation_begin FUN_005131c0 controlled=1",
+            "race_session_ready ticks=active",
+        ],
+    )
 
 
 def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
@@ -3195,12 +3474,9 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     # Start/end types one, two and three. Completion of type three makes
     # the orchestrator enter type four with the default customise bits.
     for _ in range(3):
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.3)
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.4)
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
     lines = wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
     assert_ordered(
         lines,
@@ -3225,15 +3501,13 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     assert_ordered(
         lines,
         [
-            "formation_dialog_action FUN_0051bbe0 type=4 start=1 compressed=1",
+            "formation_dialog_action FUN_0051bbe0 type=4 start=1",
             "write_session_type inc byte66dc37=5",
             "weekend_hub_startlights count=5 source=stlites.edy",
             "weekend_hub_ready type=5",
         ],
     )
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    lines = wait_for_trace(TRACE, "race_session_ready", process)
+    lines = start_running_session(process, hwnd)
     assert_ordered(lines, ["weekend_hub_action FUN_0050bab0 type=5 start=1"])
 
 
@@ -3272,9 +3546,7 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
             _time.sleep(0.3)
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        wait_for_trace(TRACE, "race_session_ready", process)
+        start_running_session(process, hwnd)
         # lap one wraps near tick 2200; the mode-five finish requires the
         # lap byte strictly past the target, so the third wrap (~tick 4400)
         # is the first finish opportunity.
@@ -3338,9 +3610,7 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
             _time.sleep(0.3)
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        wait_for_trace(TRACE, "race_session_ready", process)
+        start_running_session(process, hwnd)
         for _ in range(3600):
             post_key(hwnd, 0x113, 1)
         wait_for_trace(TRACE, "race_progress minute=6", process, timeout=25)
@@ -3385,13 +3655,15 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
-    for _ in range(5):
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.3)
-        post_key(hwnd, WM_KEYDOWN, 0x0d)
-        post_key(hwnd, WM_KEYUP, 0x0d)
-        _time.sleep(0.3)
+    for _ in range(3):
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
+    press_enter(hwnd, 0.2)
+    press_enter(hwnd, 0.2)
+    wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)

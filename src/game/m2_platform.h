@@ -84,6 +84,12 @@ void gpm2_platform_release_capture(void);
  * check in the original startup chain. Returns nonzero when usable. */
 int32_t gpm2_platform_has_palette_support(void);
 
+/* Native modal message box boundary mirroring FUN_0044d8a0: MessageBeep
+ * with the low sixteen style bits, then MessageBoxA with MB_TASKMODAL
+ * forced on. The parent window is null, matching the oracle call. */
+int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
+                                  const char *title, uint32_t style);
+
 /* Millisecond wall clock for timer-driven reconstruction logic. */
 uint32_t gpm2_platform_time_ms(void);
 
