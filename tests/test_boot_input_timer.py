@@ -2807,6 +2807,66 @@ def test_race_cars_move_along_the_track(boottrace_process):
     assert wrapped, f"car zero never wrapped past the track end: {positions}"
 
 
+def test_race_session_time_up_freezes_cars(boot_exe):
+    """Session-time-up freeze: the genuine session timer cascade fires
+    when practice session time expires - every racing car not already in
+    a terminal state has its state saved to the word at +0x08 and
+    transitions to 0x87, freezing positions in place. The lap target is
+    overridden to two laps through the shell test seam only to keep the
+    pumped window short; the freeze arithmetic is untouched genuine
+    reconstruction. Evidence boundary: the shell weekend currently runs
+    session mode 1 (free practice, matching the oracle byte after the
+    announcement accept) - the mode-5 race finish cascade needs the
+    weekend session-type progression, a documented frontier."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_LAPS"] = "2"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            post_key(hwnd, WM_KEYDOWN, 0x0d)
+            post_key(hwnd, WM_KEYUP, 0x0d)
+            import time as _time
+            _time.sleep(0.3)
+        wait_for_trace(TRACE, "race_session_ready", process)
+        for _ in range(3600):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "race_progress minute=6", process, timeout=25)
+        text = TRACE.read_text(encoding="latin-1")
+        states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", text)]
+        positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=(-?\d+)", text)]
+        assert any(s == 8 for s in states), f"car zero never drove normally: {states}"
+        assert 0x87 in states, f"car zero never froze into state 0x87: {states}"
+        freeze_index = states.index(0x87)
+        assert positions[freeze_index] == positions[freeze_index + 1], (
+            f"positions did not freeze after the time-up transition: {positions}"
+        )
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_season_loop_closes_through_post_session_continue(boottrace_process):
     """The season loop executable end to end: after the weekend chain
     reaches the post-session screen, its continue control runs the genuine

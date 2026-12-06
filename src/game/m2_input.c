@@ -181,6 +181,10 @@ typedef struct {
     uint8_t race_lap_current_records[GPM2_RACE_CAR_COUNT * 2];
     uint8_t race_lap_total_records[GPM2_RACE_CAR_COUNT * 2];
     int32_t race_lap_completions;
+    int32_t race_finish_count;
+    int16_t race_first_finisher;
+    uint32_t race_result_queue[16];
+    int32_t race_result_queue_count;
     int16_t race_last_collision_index;
     gpm2_race_track_init_scan_t race_scan;
     int16_t word6dc7e0;
@@ -8689,6 +8693,8 @@ static void gpm2_boot_race_tick(void) {
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
     {
         static gpm2_race_lap_completion_core_in_t lap_core_in;
+        static gpm2_race_lap_finish_in_t lap_finish_in;
+        static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         memset(&lap_core_in, 0, sizeof(lap_core_in));
         lap_core_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_core_in.current_record = &gpm2_input.race_lap_current_record;
@@ -8697,7 +8703,19 @@ static void gpm2_boot_race_tick(void) {
         lap_core_in.lap_current_records = gpm2_input.race_lap_current_records;
         lap_core_in.lap_total_records = gpm2_input.race_lap_total_records;
         lap_core_in.rng = &gpm2_input.race_rng;
-        normal_in.lap_completion_core = &lap_core_in;
+        memset(&lap_finish_in, 0, sizeof(lap_finish_in));
+        lap_finish_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+        lap_finish_in.focus_car = -1;
+        lap_finish_in.finish_count = &gpm2_input.race_finish_count;
+        lap_finish_in.first_finisher = &gpm2_input.race_first_finisher;
+        lap_finish_in.zero_flags = gpm2_input.race_zero_flags;
+        lap_finish_in.result_queue = gpm2_input.race_result_queue;
+        lap_finish_in.result_queue_count = &gpm2_input.race_result_queue_count;
+        memset(&lap_compose_in, 0, sizeof(lap_compose_in));
+        lap_compose_in.core = &lap_core_in;
+        lap_compose_in.finish = &lap_finish_in;
+        lap_compose_in.rng = &gpm2_input.race_rng;
+        normal_in.lap_completion_compose = &lap_compose_in;
     }
     in.order_words = gpm2_input.race_order_words;
     in.visited_bytes = gpm2_input.race_visited;
@@ -8733,10 +8751,17 @@ static void gpm2_boot_race_tick(void) {
             int16_t car25pos = (int16_t)(gpm2_input.race_cars[25][4] | (gpm2_input.race_cars[25][5] << 8));
             int16_t car0speed = (int16_t)(gpm2_input.race_cars[0][0x530] | (gpm2_input.race_cars[0][0x531] << 8));
             int16_t car25speed = (int16_t)(gpm2_input.race_cars[25][0x530] | (gpm2_input.race_cars[25][0x531] << 8));
-            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d car0speed530=%d car25speed530=%d car0lap=%d car0laptarget=%d",
+            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d car0speed530=%d car25speed530=%d car0lap=%d car0laptarget=%d mode=%d fincount=%d firstfin=%d",
                               gpm2_input.race_minute_word, car0pos, car0state, car1pos, car25pos,
                               car0speed, car25speed, (int)gpm2_input.race_cars[0][0x21],
-                              (int16_t)(gpm2_input.race_cars[0][0x1e] | (gpm2_input.race_cars[0][0x1f] << 8)));
+                              (int16_t)(gpm2_input.race_cars[0][0x1e] | (gpm2_input.race_cars[0][0x1f] << 8)),
+                              (int)(gpm2_input.byte66dc37 & 0xff), gpm2_input.race_finish_count,
+                              (int)gpm2_input.race_first_finisher);
+            if (gpm2_input.race_finish_count != 0) {
+                gpm2_input_tracef("race_finish count=%d first=%d car0state=%d",
+                                  gpm2_input.race_finish_count, (int)gpm2_input.race_first_finisher,
+                                  (int16_t)(gpm2_input.race_cars[0][6] | (gpm2_input.race_cars[0][7] << 8)));
+            }
         }
     }
 }
@@ -8928,6 +8953,22 @@ static void gpm2_boot_race_session_setup(void) {
                                                 gpm2_input.race_track.ttd_words,
                                                 58, team_controls, 0, 0, 1, 1,
                                                 &gpm2_input.race_rng, &seed);
+    /* Test-harness seam (shell only, not faithful logic): when
+     * GPM2_BOOT_TEST_LAPS is set the lap target word is overridden in
+     * every car record after grid seeding so the finish cascade can be
+     * exercised within a short pumped window. The finish arithmetic
+     * itself is untouched genuine reconstruction. */
+    {
+        const char *laps_env = getenv("GPM2_BOOT_TEST_LAPS");
+        if (laps_env != 0 && laps_env[0] != 0) {
+            int32_t laps_override = atoi(laps_env);
+            int32_t lindex;
+            for (lindex = 0; lindex < GPM2_RACE_CAR_COUNT; lindex++) {
+                gpm2_input.race_cars[lindex][0x1e] = (uint8_t)laps_override;
+                gpm2_input.race_cars[lindex][0x1f] = (uint8_t)((laps_override >> 8) & 0xff);
+            }
+        }
+    }
     }
     gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d genuine=FUN_00487f10",
                       seed.matched_cars, seed.consumed_groups);
