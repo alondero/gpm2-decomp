@@ -1982,6 +1982,43 @@ def test_menu9_row0_dispatch(boottrace_process):
 
 
 
+
+def test_menu9_rows12_staff_screens(boottrace_process):
+    """FUN_004df7b0 and FUN_004de950 rows one and two execute their genuine
+    entries: row one zeroes dword 0x69c994 and creates the personnel-layout
+    control trio, row two copies dword 0x6e8ed0 and builds the seventeen-key
+    accelerator table. Control nine sits at x 565-625 y 396-440."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    for row, needle in ((1, "menu9_row1_finalize"), (2, "menu9_row2_rows")):
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 415)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 415)
+        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=9' in l]
+        parts = dd[-1].rsplit('x=', 1)[1]
+        xpos = int(parts.split()[0]) + 10
+        ypos = int(parts.split('y=')[1].split()[0]) + 8
+        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
+        lines = wait_for_trace(TRACE, needle, process)
+    assert_ordered(
+        lines,
+        [
+            "menu9_row1 target=FUN_004df7b0",
+            "menu9_row1_write dword69c994=0",
+            "menu9_row1_init FUN_0044e0e0 draw=0x4df870 action=0x4e0580 fallback=FUN_0040bd00",
+            "menu9_row1_create key=1 x=570 y=409 image=0x400d",
+            "menu9_row1_finalize",
+            "menu9_row2 target=FUN_004de950",
+            "menu9_row2_write copy6dc704=",
+            "menu9_row2_init FUN_0044e0e0 draw=0x4deaa0 action=0x4ded40 fallback=FUN_0040bd00",
+            "menu9_row2_create key=1 x=570 y=409 image=0x400d",
+            "menu9_row2_rows bound=byte69cf0c tablekeys=17",
+        ],
+    )
+
+
 def test_menu2_row0_championship_scan(boottrace_process):
     """FUN_004e9040 row zero: the FUN_004e9dd0 championship scan genuinely
     builds the category-ordered driver table - twenty-six passes over

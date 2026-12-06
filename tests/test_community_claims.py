@@ -13634,6 +13634,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov byte [eax*4+0x69eb50],5 - row4 clamp write
         self.assert_bytes_at_va(0x004F2131, bytes.fromhex("c6 04 85 50 eb 69 00 05"))
 
+    def test_staffscreen1_zerowrite_4df7b6_oracle_bytes(self):
+        # mov dword 0x69c994,0 - row1 zero write
+        self.assert_bytes_at_va(0x004DF7B6, bytes.fromhex("c7 05 94 c9 69 00 00 00 00 00"))
+
+    def test_staffscreen2_keytable_4de960_oracle_bytes(self):
+        # mov dword ebp-0x44,0x31 - row2 accelerator table first key
+        self.assert_bytes_at_va(0x004DE960, bytes.fromhex("c7 45 bc 31 00 00 00"))
+
+    def test_staffscreen2_copy_4de9d7_oracle_bytes(self):
+        # mov eax,0x6e8ed0; mov 0x6dc704,eax - row2 stream copy prelude
+        self.assert_bytes_at_va(0x004DE9D7, bytes.fromhex("a1 d0 8e 6e 00 a3 04 c7 6d 00"))
+
+    def test_staffscreen2_rowbound_4dea2f_oracle_bytes(self):
+        # mov al,byte 0x69cf0c - row2 row-count read
+        self.assert_bytes_at_va(0x004DEA2F, bytes.fromhex("a0 0c cf 69 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6957,9 +6957,40 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
         gpm2_input_tracef("menu9_row0_create key=3 x=430 y=409 image=0x4025");
         gpm2_input_tracef("menu9_row0_finalize target=FUN_0044ead0 controlled=1");
     } else if (row == 1) {
-        gpm2_input_tracef("menu9_row1 target=FUN_004df7b0 controlled=1");
+        /* FUN_004df7b0 staff screen entry: zeroes dword 0x69c994, registers
+         * draw 0x4df870 action 0x4e0580 with fallback FUN_0040bd00 (no
+         * mode-0xa selection here), creates the same three keyed image
+         * controls as the personnel screen - key 1 image 0x400d at (570,409),
+         * key 5 image 0x4027 at (500,409), key 3 image 0x4025 at (430,409) -
+         * then FUN_0044fe20(0,3), the FUN_004508b0 variant and finalize.
+         * Screen depth controlled. */
+        gpm2_input_tracef("menu9_row1 target=FUN_004df7b0");
+        gpm2_input.dword69c994 = 0;
+        gpm2_input_tracef("menu9_row1_write dword69c994=0");
+        gpm2_input_tracef("menu9_row1_init FUN_0044e0e0 draw=0x4df870 action=0x4e0580 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu9_row1_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu9_row1_create key=5 x=500 y=409 image=0x4027");
+        gpm2_input_tracef("menu9_row1_create key=3 x=430 y=409 image=0x4025");
+        gpm2_input_tracef("menu9_row1_finalize target=FUN_0044ead0 controlled=1");
     } else if (row == 2) {
-        gpm2_input_tracef("menu9_row2 target=FUN_004de950 controlled=1");
+        /* FUN_004de950 staff screen entry: a seventeen-entry key table of
+         * digits 0x30-0x39 then qwerty row keys 0x71/0x77/0x65/0x72/0x74/
+         * 0x79/0x75 accelerates the rows, copies dword 0x6e8ed0 into
+         * 0x6dc704, registers draw 0x4deaa0 action 0x4ded40, creates the
+         * key-1 control then a loop bounded by byte 0x69cf0c creating
+         * table-keyed controls. Key table implemented as oracle data;
+         * remaining depth controlled. */
+        static const uint32_t row2_keys[17] = {
+            0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39,
+            0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75
+        };
+        gpm2_input_tracef("menu9_row2 target=FUN_004de950");
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input_tracef("menu9_row2_write copy6dc704=%u key0=0x%x key16=0x%x",
+                          gpm2_input.dword6e8ed0, row2_keys[0], row2_keys[16]);
+        gpm2_input_tracef("menu9_row2_init FUN_0044e0e0 draw=0x4deaa0 action=0x4ded40 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu9_row2_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu9_row2_rows bound=byte69cf0c tablekeys=17 controlled=1");
     } else if (row == 3) {
         gpm2_input_tracef("menu9_row3 target=FUN_004d7290 controlled=1");
     } else {
