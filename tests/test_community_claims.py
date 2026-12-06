@@ -13618,6 +13618,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov ax,word 0x6b4754; test al,8 - row2 bit-3 gate
         self.assert_bytes_at_va(0x004EF544, bytes.fromhex("66 a1 54 47 6b 00 a8 08"))
 
+    def test_contract3_copy69994_4f0f96_oracle_bytes(self):
+        # movsx eax,word 0x6dc7e0; mov 0x69c994,eax - row3 team word copy
+        self.assert_bytes_at_va(0x004F0F96, bytes.fromhex("0f bf 05 e0 c7 6d 00 a3 94 c9 69"))
+
+    def test_contract4_byte20read_4f2107_oracle_bytes(self):
+        # mov al,[eax*4+0x69eb50] - row4 team-record +0x20 byte read (team*926*4 = stride 3704)
+        self.assert_bytes_at_va(0x004F2107, bytes.fromhex("8a 04 85 50 eb 69 00"))
+
+    def test_contract4_clampcmp_4f2113_oracle_bytes(self):
+        # cmp eax,5 - row4 clamp compare
+        self.assert_bytes_at_va(0x004F2113, bytes.fromhex("83 f8 05"))
+
+    def test_contract4_clampwrite_4f2131_oracle_bytes(self):
+        # mov byte [eax*4+0x69eb50],5 - row4 clamp write
+        self.assert_bytes_at_va(0x004F2131, bytes.fromhex("c6 04 85 50 eb 69 00 05"))
+
 
 if __name__ == "__main__":
     unittest.main()

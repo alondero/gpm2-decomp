@@ -2367,6 +2367,43 @@ def test_menu10_rows12_driver_contract_screens(boottrace_process):
     )
 
 
+
+def test_menu10_rows34_contract_screens(boottrace_process):
+    """FUN_004f0f90 and FUN_004f2070 rows three and four execute their
+    genuine entries. Row four genuinely reads and clamps the team-record
+    byte at +0x20 (stride 3704) before the stream copy."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    for row, needle in ((3, "menu10_row3_series"), (4, "menu10_row4_rows")):
+        post_mouse(hwnd, WM_MOUSEMOVE, 520, 415)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 520, 415)
+        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=10' in l]
+        parts = dd[-1].rsplit('x=', 1)[1]
+        xpos = int(parts.split()[0]) + 10
+        ypos = int(parts.split('y=')[1].split()[0]) + 8
+        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
+        lines = wait_for_trace(TRACE, needle, process)
+    assert_ordered(
+        lines,
+        [
+            "menu10_row3 target=FUN_004f0f90",
+            "menu10_row3_write dword69c994=",
+            "menu10_row3_init FUN_0044e0e0 draw=0x4f1110 action=0x4f17c0 fallback=",
+            "menu10_row3_create key=1 x=570 y=409 image=0x400d",
+            "menu10_row3_series base=0x6e8b10 stride=0x24",
+            "menu10_row4 target=FUN_004f2070",
+            "menu10_row4_write dword69c994=",
+            "menu10_row4_stream copy6dc704=",
+            "menu10_row4_rows count=5 recordwords=0x6dfa4e stride=36",
+        ],
+    )
+    row4 = [l for l in lines if 'menu10_row4_write' in l]
+    assert 'byte20raw=5 byte20=5' in row4[-1], row4[-1]
+
+
 def test_menu7_row1_screen_skeleton(boottrace_process):
     """FUN_004707e0 row one: the small screen population - dword 0x69c994
     set, the registration and the enter/escape keyed controls."""

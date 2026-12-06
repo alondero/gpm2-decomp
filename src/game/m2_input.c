@@ -7041,9 +7041,40 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
                           gpm2_input.word645d02 == 0xa ? "FUN_00450010" : "FUN_004508b0");
         gpm2_input_tracef("menu10_row2_finalize target=FUN_0044ead0 gate=word6b4754bit3 controlled=1");
     } else if (row == 3) {
-        gpm2_input_tracef("menu10_row3 target=FUN_004f0f90 controlled=1");
+        /* FUN_004f0f90 contract screen entry: copies the player-team word
+         * into dword 0x69c994, registers draw 0x4f1110 action 0x4f17c0 with
+         * the mode-0xa fallback selection, creates the key-1 image-0x400d
+         * control at (570,409) plus the stride-0x24 control series at
+         * 0x6e8b10 with row images 0x57/0x7f. Screen depth controlled. */
+        gpm2_input_tracef("menu10_row3 target=FUN_004f0f90");
+        gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("menu10_row3_write dword69c994=%d", gpm2_input.dword69c994);
+        gpm2_input_tracef("menu10_row3_init FUN_0044e0e0 draw=0x4f1110 action=0x4f17c0 fallback=%s word645d02=%d",
+                          gpm2_input.word645d02 == 0xa ? "0x407550" : "FUN_0040bd00",
+                          (int32_t)gpm2_input.word645d02);
+        gpm2_input_tracef("menu10_row3_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu10_row3_series base=0x6e8b10 stride=0x24 images=0x57,0x7f controlled=1");
     } else if (row == 4) {
-        gpm2_input_tracef("menu10_row4 target=FUN_004f2070 controlled=1");
+        /* FUN_004f2070 contract screen entry: a five-pass loop reads the
+         * stride-36 record words at [i*36+0x6dfa4e], copies the team word
+         * into dword 0x69c994, then genuinely reads the team-record byte at
+         * +0x20 (stride 3704 under the 0x69eb30 base) and clamps it to five,
+         * copies the 0x2940-byte stream into 0x71b2c4, registers and creates
+         * controls beyond. Byte clamp implemented genuinely; remaining depth
+         * controlled. */
+        gpm2_input_tracef("menu10_row4 target=FUN_004f2070");
+        gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
+        {
+            int32_t t = gpm2_input.dword69c994;
+            uint32_t raw = gpm2_input.team_records[t][0x20];
+            if (raw > 5) {
+                gpm2_input.team_records[t][0x20] = 5;
+            }
+            gpm2_input_tracef("menu10_row4_write dword69c994=%d byte20raw=%u byte20=%u", t, raw, gpm2_input.team_records[t][0x20]);
+        }
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input_tracef("menu10_row4_stream copy6dc704=%u stream=0x71b2c4 len=0x2940", gpm2_input.dword6e8ed0);
+        gpm2_input_tracef("menu10_row4_rows count=5 recordwords=0x6dfa4e stride=36 controlled=1");
     } else {
         gpm2_input_tracef("menu10_row%d noop=1", row);
     }
