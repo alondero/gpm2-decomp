@@ -254,6 +254,14 @@ typedef struct {
     uint16_t word66d252;
     uint8_t byte66d268;
     uint8_t byte66d40a;
+    uint16_t word67d9d6;
+    uint32_t dword67d828;
+    uint32_t dword54e12c;
+    uint8_t byte67db2a;
+    /* Thirteen stride-0x62 session/team control records beginning at the
+     * oracle table base represented by 0x6515b0. Word +0x24 is the
+     * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
+    uint8_t session_team_records[13 * 0x62];
     uint16_t word61b262;
     uint8_t byte67d9c6;
     uint16_t word64745c;
@@ -9542,6 +9550,77 @@ static void gpm2_boot_end_session_dialog(void) {
     }
 }
 
+/* FUN_005117d0. The order-producing helper FUN_00511670 remains controlled,
+ * but its output consumption is genuine: thirteen slot values select stride-98
+ * records and receive loop_index * 5 at byte +0x5e (oracle 0x65160e). The
+ * native reconstruction of this helper is byte-corrected for both the 98-byte
+ * stride and the five-point value stride. */
+static void gpm2_boot_formation_prepare_5117d0(void) {
+    gpm2_race_control_helpers_in_t in;
+    gpm2_race_control_helpers_out_t out;
+    int32_t index;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    for (index = 0; index < 13; index++) {
+        in.slot_values[index] = (uint8_t)index;
+    }
+    if (gpm2_race_slot_values_assign(&in, &out) == 1) {
+        for (index = 0; index < out.writes && index < 13; index++) {
+            uint32_t offset = out.write_offsets[index] + 0x5e;
+            if (offset < sizeof(gpm2_input.session_team_records)) {
+                gpm2_input.session_team_records[offset] = out.write_values[index];
+            }
+        }
+    }
+    gpm2_input_tracef("formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=%d value_stride=5 controlled_order=1",
+                      out.writes);
+}
+
+static int32_t gpm2_boot_formation_first_available_seat_51bd00(int32_t team) {
+    gpm2_race_small_state_in_t in;
+    gpm2_race_small_state_out_t out;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.records_638ba8 = (uint8_t *)gpm2_input.race_cars;
+    in.arg0 = (uint32_t)team;
+    return gpm2_race_low_control_slot_scan(&in, &out);
+}
+
+/* FUN_005131c0's visible gate and branch structure. The detailed target
+ * screens remain controlled, but the three state resets and the branch on the
+ * stride-0x62 table word bit are genuine. */
+static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat) {
+    gpm2_race_screen_orchestration_in_t in;
+    gpm2_race_screen_orchestration_out_t out;
+    const char *branch = "inactive";
+    uint32_t word_offset = (uint32_t)team * 0x62u + 0x24u;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.word_66d40a = gpm2_input.byte66d40a;
+    in.word_67d9d6 = (int16_t)gpm2_input.word67d9d6;
+    in.arg0 = (uint32_t)team;
+    in.arg1 = (uint32_t)seat;
+    in.arg2 = 1;
+    if (word_offset + 1 < sizeof(gpm2_input.session_team_records)) {
+        in.table_word = (uint16_t)(gpm2_input.session_team_records[word_offset] |
+                                   ((uint16_t)gpm2_input.session_team_records[word_offset + 1] << 8));
+    }
+    if (gpm2_race_control_transition(&in, &out) == 1 && out.resets == 3) {
+        gpm2_input.dword67d828 = 0;
+        gpm2_input.dword54e12c = 0;
+        gpm2_input.byte67db2a = 0;
+    }
+    if (out.helper516460 != 0) {
+        branch = "FUN_00516460";
+    } else if (out.helper513690_direct != 0) {
+        branch = "FUN_00513690_direct";
+    } else if (out.callback513690 != 0) {
+        branch = "FUN_004a20c0(FUN_00513690)";
+    }
+    gpm2_input_tracef("formation_begin FUN_005131c0 team=%d seat=%d resets=%d branch=%s controlled=1",
+                      team, seat, out.resets, branch);
+}
+
 static void gpm2_boot_session_hub_action(void) {
     int32_t control = gpm2_input.active_control;
     int32_t session_case = -1;
@@ -9565,10 +9644,18 @@ static void gpm2_boot_session_hub_action(void) {
             gpm2_input_timer1_close_slot0();
             result = gpm2_m3_read_file(gpm2_input.loader, "tinycars.edy", allocation4, 0x5a68);
             gpm2_input_tracef("formation_assets file=tinycars.edy bytes=0x5a68 result=%d", result);
-            gpm2_input_tracef("formation_prepare FUN_005117d0 controlled=1");
+            int32_t formation_team = 0;
+            int32_t formation_seat;
+            gpm2_boot_formation_prepare_5117d0();
             gpm2_input_tracef("formation_gridseed FUN_00487f10 controlled=1");
-            gpm2_input_tracef("formation_start FUN_0051bd00 arg=(0,1) controlled=1");
-            gpm2_input_tracef("formation_begin FUN_005131c0 controlled=1");
+            formation_seat = gpm2_boot_formation_first_available_seat_51bd00(formation_team);
+            if (formation_seat < 0) {
+                formation_seat = 0;
+            }
+            gpm2_input_tracef("formation_start FUN_0051bd00 team=%d seat=%d participation=%u",
+                              formation_team, formation_seat,
+                              gpm2_input.race_cars[formation_team * 3 + formation_seat][0x514]);
+            gpm2_boot_formation_begin_5131c0(formation_team, formation_seat);
             gpm2_boot_race_session_start();
             gpm2_input_tracef("race_session_ready ticks=active");
             return;

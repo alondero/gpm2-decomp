@@ -19509,8 +19509,8 @@ int32_t gpm2_race_slot_values_assign(const gpm2_race_control_helpers_in_t *in,
     if (race_control_begin(in, out) < 0) return -1;
     out->helper511670 = 1;
     for (i = 0; i < 13; i++) {
-        out->write_offsets[i] = (uint32_t)in->slot_values[i] * 87u;
-        out->write_values[i] = (uint8_t)i;
+        out->write_offsets[i] = (uint32_t)in->slot_values[i] * 98u;
+        out->write_values[i] = (uint8_t)(i * 5);
         out->writes++;
     }
     return 1;

@@ -85,9 +85,15 @@ def wait_for_dialog(process, title, timeout=10):
     pytest.fail(f"timed out waiting for dialog {title!r}")
 
 
-def click_dialog_button(hwnd, control_id):
-    button = user32.GetDlgItem(hwnd, control_id)
-    user32.PostMessageW(button if button else hwnd, BM_CLICK, control_id, 0)
+def click_dialog_button(hwnd, control_id, timeout=10):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        button = user32.GetDlgItem(hwnd, control_id)
+        if button:
+            user32.PostMessageW(button, BM_CLICK, control_id, 0)
+            return
+        time.sleep(0.05)
+    pytest.fail(f"timed out waiting for dialog button {control_id}")
 
 
 def press_enter(hwnd, delay=0.0):
@@ -3456,10 +3462,10 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_dialog_action FUN_0051bbe0 type=4 start=1",
             "formation_timer_close FUN_00407920",
             "formation_assets file=tinycars.edy bytes=0x5a68",
-            "formation_prepare FUN_005117d0 controlled=1",
+            "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=1",
             "formation_gridseed FUN_00487f10 controlled=1",
-            "formation_start FUN_0051bd00 arg=(0,1) controlled=1",
-            "formation_begin FUN_005131c0 controlled=1",
+            "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
+            "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct controlled=1",
             "race_session_ready ticks=active",
         ],
     )
@@ -4798,7 +4804,7 @@ def test_car_menu_row3_navigation_cycles_stat_index(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 575, 265)
     post_mouse(hwnd, WM_LBUTTONDOWN, 575, 265)
     post_mouse(hwnd, WM_LBUTTONUP, 575, 265)
-    lines = wait_for_trace(TRACE, "car_menu_row3_navigate FUN_00459df0 write69c998=1 result=1", process)
+    lines = wait_for_trace(TRACE, "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0 controlled=1", process)
     assert_ordered(
         lines,
         [
