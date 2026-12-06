@@ -2711,7 +2711,8 @@ def test_race_announcement_cancel_returns_to_main_interface(boottrace_process):
     wait_for_trace(TRACE, "race_announcement_ready", process)
     post_key(hwnd, WM_KEYDOWN, 0x1b)
     post_key(hwnd, WM_KEYUP, 0x1b)
-    lines = wait_for_trace(TRACE, "main_interface_ready", process)
+    wait_for_trace(TRACE, "race_announcement_action FUN_004a4c90 control=2", process)
+    lines = wait_for_trace_count(TRACE, "main_interface_ready", 2, process)
     assert_ordered(
         lines,
         [
@@ -3436,8 +3437,19 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
+    post_key(hwnd, 0x113, 1)
+    lines = wait_for_trace(TRACE, "formation_timer_tick FUN_0051c0e0 row=0 y=350", process)
+    assert_ordered(
+        lines,
+        [
+            "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350",
+            "formation_timer_tick FUN_0051c0e0 row=0 y=350",
+        ],
+    )
     press_enter(hwnd)
-    lines = wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+    wait_for_trace(TRACE, "formation_dialog_action FUN_0051bbe0 type=4 start=1", process)
+    lines = wait_for_trace_count(TRACE, "race_session_ready ticks=active", 4, process)
     assert_ordered(
         lines,
         [

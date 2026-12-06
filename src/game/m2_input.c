@@ -171,6 +171,10 @@ typedef struct {
     int32_t race_tick_count;
     int32_t race_session_active;
     uint32_t dword6610fc;
+    uint8_t byte5b0ae0;
+    uint8_t byte645dda;
+    uint8_t byte6b1fac;
+    int32_t dword5b0b04;
     gpm2_rng_t race_rng;
     gpm2_track_t race_track;
     uint32_t race_track_mask;
@@ -9740,9 +9744,107 @@ static void gpm2_boot_session_hub_screen(void) {
     gpm2_input_tracef("weekend_hub_ready type=%d", (int)type);
 }
 
+static void gpm2_boot_copy_background_rect_49d850(int32_t x, int32_t y,
+                                                   int32_t width, int32_t height) {
+    uint8_t *framebuffer;
+    int32_t row;
+    int32_t col;
+    if (gpm2_input.state == 0 || gpm2_input.state->background_buffer == 0) {
+        return;
+    }
+    framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (framebuffer == 0) {
+        return;
+    }
+    gpm2_input_tracef("formation_timer_restore FUN_0049d850 x=%d y=%d width=%d height=%d",
+                      x, y, width, height);
+    for (row = 0; row <= height; row++) {
+        int32_t sy = y + row;
+        if (sy < 0 || sy >= GPM2_PAINT_ROWS) {
+            continue;
+        }
+        for (col = 0; col <= width; col++) {
+            int32_t sx = x + col;
+            int32_t offset;
+            if (sx < 0 || sx >= GPM2_SCREEN_WIDTH) {
+                continue;
+            }
+            offset = sy * GPM2_SCREEN_WIDTH + sx;
+            framebuffer[offset] = gpm2_input.state->background_buffer[offset];
+        }
+    }
+}
+
+/* FUN_0051c0e0. The formation screen is an animated scrolling grid: each
+ * divisor-0xf tick restores the row area from the composition copy, draws the
+ * visible red-block/car cells and result-row cells, writes the two text
+ * columns, then steps the y origin down by four with the oracle wrap rules.
+ * The grid order table at 0x6b1ca2 is still identity-modelled; the drawing
+ * geometry, sprite cell sizes and scroll state machine are genuine. */
 static void gpm2_boot_formation_timer_tick(void) {
-    /* FUN_0051c0e0 is the formation-screen redraw/countdown owner. Its detailed
-     * timing table remains controlled; registration and ownership are genuine. */
+    uint8_t *redbloks = 0;
+    uint8_t *resulcar = 0;
+    int32_t y;
+    int32_t row;
+    int32_t count;
+    int32_t last_text_y;
+    int32_t original_y;
+    if (gpm2_input.state != 0) {
+        redbloks = (uint8_t *)gpm2_input.state->allocations[4].pointer;
+        resulcar = (uint8_t *)gpm2_input.state->allocations[5].pointer;
+    }
+    count = gpm2_input.byte645dda;
+    if (count > (int32_t)gpm2_input.byte6b1fac) {
+        count = gpm2_input.byte6b1fac;
+    }
+    if (count > 0x1a) {
+        count = 0x1a;
+    }
+    gpm2_input.byte645dda = (uint8_t)count;
+    y = gpm2_input.dword5b0b04;
+    original_y = y;
+    row = gpm2_input.byte5b0ae0;
+    last_text_y = y;
+    gpm2_boot_copy_background_rect_49d850(0x32, 0x23, 0x244, 0x23);
+    gpm2_boot_copy_background_rect_49d850(0x32, 0x168, 0x244, 0x1a);
+    while (y < 0x168 && row < count) {
+        int32_t team_index = row < 14 ? row : 0;
+        int32_t result_cell = gpm2_input.team_records[team_index][3];
+        int32_t result_x = 0x1c2 - y;
+        const char *team_name = gpm2_input.team_names[team_index];
+        const char *driver_name = gpm2_input.career_names.driver_names[(row * 2) % GPM2_DRIVER_NAME_SLOTS];
+        if (redbloks != 0) {
+            gpm2_boot_blit_transparent_4091c0(row, 0x32, y - 3, 0x21, 0x21, redbloks);
+        }
+        if (resulcar != 0) {
+            gpm2_boot_blit_transparent_4091c0(result_cell, result_x, y, 0x80, 0x1e, resulcar);
+        }
+        if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+            gpm2_menu_parse_text_draw(driver_name, 0x82, y + 3);
+            gpm2_menu_parse_text_draw(team_name, 0x186, y + 3);
+        }
+        gpm2_input_tracef("formation_row_draw row=%d car_cell=%d x=50 y=%d result_cell=%d x=%d y=%d",
+                          row, row, y - 3, result_cell, result_x, y);
+        last_text_y = y + 3;
+        y += 0x23;
+        row++;
+    }
+    gpm2_input.dword5b0b04 -= 4;
+    if (gpm2_input.dword5b0b04 < 0x28) {
+        gpm2_input.dword5b0b04 = last_text_y + 0x1f;
+        gpm2_input.byte5b0ae0++;
+        if (gpm2_input.byte5b0ae0 == count) {
+            gpm2_input.dword5b0b04 = 0x168;
+            gpm2_input.byte5b0ae0 = 0;
+        }
+    }
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_menu_parse_text_draw("Cancel Orders", 0x15, 0x1b);
+        gpm2_platform_present(gpm2_input.state->platform, 0x13, 0x19, 0x24e, 0x1e);
+        gpm2_platform_present(gpm2_input.state->platform, 0x32, 0x3c, 0x24e, 300);
+    }
+    gpm2_input_tracef("formation_timer_tick FUN_0051c0e0 row=%u y=%d",
+                      gpm2_input.byte5b0ae0, original_y);
 }
 
 /* FUN_0051bbc0 is a one-line oracle draw callback: FUN_0040bd30(0x55).
@@ -9796,6 +9898,10 @@ static void gpm2_boot_formation_dialog_screen(void) {
     if (gpm2_input.state != 0) {
         gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
     }
+    gpm2_input.byte5b0ae0 = 0;
+    gpm2_input.dword5b0b04 = 0x15e;
+    gpm2_input.byte645dda = 13;
+    gpm2_input.byte6b1fac = 0x1a;
     gpm2_input_tracef("formation_timer_register FUN_0051c0e0 divisor=15");
     gpm2_input_timer1_set(gpm2_boot_formation_timer_tick, "FUN_0051c0e0", 15, 0);
     gpm2_input.race_session_started = 0;
