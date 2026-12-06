@@ -13574,6 +13574,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # call 0x40dea0 - state-four terminal entry
         self.assert_bytes_at_va(0x0040A539, bytes.fromhex("e8 62 39 00 00"))
 
+    def test_inputinit_modebyte_42cba0_oracle_bytes(self):
+        # mov byte 0x6e89ef,0xb - menu-entry saved-mode initialization
+        self.assert_bytes_at_va(0x0042CBA0, bytes.fromhex("c6 05 ef 89 6e 00 0b"))
+
+    def test_registration_modebyte_44e22b_oracle_bytes(self):
+        # mov byte 0x6e8ef0,0xb - registration mode write
+        self.assert_bytes_at_va(0x0044E22B, bytes.fromhex("c6 05 f0 8e 6e 00 0b"))
+
+    def test_refresh_modecopy_40a8a9_oracle_bytes(self):
+        # mov al,0x6e89ef; mov 0x6e8ef0,al - refresh mode restore
+        self.assert_bytes_at_va(0x0040A8A9, bytes.fromhex("a0 ef 89 6e 00 a2 f0 8e 6e 00"))
+
+    def test_transition_modegate_409cf6_oracle_bytes(self):
+        # movsx eax,byte 0x6e8ef0 - transition mode gate read
+        self.assert_bytes_at_va(0x00409CF6, bytes.fromhex("0f be 05 f0 8e 6e 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

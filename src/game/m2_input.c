@@ -447,6 +447,10 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
     gpm2_input.controls[0].right = 0xe5;
     gpm2_input.controls[0].bottom = 0x13;
     gpm2_input_tracef("control0_init type=4 left=10 top=0 right=0xe5 bottom=0x13");
+    /* The oracle registration tail writes byte 0x6e8ef0 to 0xb - the
+     * standard-input mode every screen starts in. */
+    gpm2_input.byte6e8ef0 = 0xb;
+    gpm2_input_tracef("control0_modebyte byte6e8ef0=0xb");
     gpm2_input.input_flags = 0;
     gpm2_input.input_state = 0;
     gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
@@ -7180,6 +7184,18 @@ static void gpm2_boot_game_advance_calendar_screen(void) {
 static void gpm2_boot_game_advance_transition(int32_t arg) {
     int32_t phase;
     gpm2_input_tracef("game_advance_transition FUN_00409cf0 arg=%d byte6e8ef0=%u", arg, gpm2_input.byte6e8ef0);
+    /* Oracle gate: the transition only proceeds when byte 0x6e8ef0 is
+     * 0xb or 2, and control zero's flags bit zero must be clear - the
+     * bit is set through FUN_00450010 on screens suppressing phase
+     * changes. */
+    if (gpm2_input.byte6e8ef0 != 0xb && gpm2_input.byte6e8ef0 != 2) {
+        gpm2_input_tracef("game_advance_transition_suppressed byte6e8ef0=%u", gpm2_input.byte6e8ef0);
+        return;
+    }
+    if ((gpm2_input.controls[0].flags & 1) != 0) {
+        gpm2_input_tracef("game_advance_transition_suppressed control0_flags=1");
+        return;
+    }
     gpm2_input.byte6dc700 = 0;
     if (arg == 0) {
         phase = gpm2_boot_game_advance_band();
@@ -7696,6 +7712,10 @@ static void gpm2_boot_main_interface_entry(void) {
     int32_t control;
     int32_t index;
     gpm2_input_tracef("main_interface_entry FUN_0040b0a0");
+    /* The oracle menu-entry chain writes byte 0x6e89ef to 0xb at
+     * 0x42cba0 - the saved mode byte the refresh restores into
+     * 0x6e8ef0, keeping the roundtrip at the standard-input mode. */
+    gpm2_input.byte6e89ef = 0xb;
     gpm2_input.dword6dc704 = gpm2_input.dword6be73c;
     gpm2_input.cheat_index6ba6e3 = 0;
     gpm2_input.byte6ba645 = 0;
