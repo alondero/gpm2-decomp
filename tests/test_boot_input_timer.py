@@ -2010,6 +2010,128 @@ def test_menu2_row0_championship_scan(boottrace_process):
     assert 'count=6 ' in scanline, scanline
 
 
+
+def test_menu2_row1_constructors_scan(boottrace_process):
+    """FUN_004e9750 row one: the constructors' table scan genuinely walks
+    sixteen position passes over the thirteen stride-3704 team records,
+    applying the byte-plus-eleven/points inclusion rule and tracing the
+    display order with positions, name indices and points."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=2' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8 + 16
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu2_row1_scan_done", process)
+    assert_ordered(
+        lines,
+        [
+            "menu2_dispatch FUN_004e8470 row=1",
+            "menu2_row1 target=FUN_004e9750",
+            "menu2_row1_scan row=0",
+            "menu2_row1_scan_done count=",
+        ],
+    )
+    done = [l for l in lines if 'menu2_row1_scan_done' in l][-1]
+    print('CONSTR:', done.strip()[-100:])
+
+
+
+def test_menu2_row2_yearly_scan_reuse(boottrace_process):
+    """FUN_004e9f30 row two: the yearly-table entry genuinely reuses the
+    FUN_004e9dd0 championship scan (byte-pinned call site), zeroing
+    dwords 0x69c994/0x69c998 and storing the count in 0x69c99c."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=2' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8 + 32
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu2_row2_create key=0x4027", process)
+    assert_ordered(
+        lines,
+        [
+            "menu2_dispatch FUN_004e8470 row=2",
+            "menu2_row2 target=FUN_004e9f30 scan=FUN_004e9dd0 count=6 ",
+            "menu2_row2_create key=0x400d x=570 y=409",
+            "menu2_row2_create key=0x70 x=360 y=409",
+        ],
+    )
+
+
+
+def test_menu2_row4_lastrace_gate_flat(boottrace_process):
+    """FUN_004e85a0 row four: the season word at 0x69eb24 and the race-run
+    byte at 0x6adb1e are both zero in genuine first-init state, routing
+    to the notification dialog instead of the last-race screen."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=2' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8 + 64
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu2_row4", process)
+    assert_ordered(
+        lines,
+        [
+            "menu2_dispatch FUN_004e8470 row=4",
+            "menu2_row4 gate=0 dialog=0x1b96/0x1b95 flags=0x30 notify=FUN_00505030 result=1",
+        ],
+    )
+
+
+
+def test_menu2_row5_pastwinners_navgate(boottrace_process):
+    """FUN_004ea7b0 row five: the navigation control pair is genuinely
+    gated on the race-run byte at 0x6adb1e - zero in first-init state,
+    below the 0x10 threshold, so the keyed pair is skipped."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 355)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 355)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l]
+    assert 'menu=2' in dd[-1], dd[-1]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8 + 80
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+    lines = wait_for_trace(TRACE, "menu2_row5_navskip", process)
+    assert_ordered(
+        lines,
+        [
+            "menu2_dispatch FUN_004e8470 row=5",
+            "menu2_row5 target=FUN_004ea7b0 write69c994=0",
+            "menu2_row5_create key=0x400d x=570 y=409",
+            "menu2_row5_create key=0x72 x=570 y=359",
+            "menu2_row5_navskip gate=0 below=0x10",
+        ],
+    )
+
+
 def test_menu10_row0_engine_byte_read(boottrace_process):
     """FUN_004ef360: the contracts dispatcher writes the mode byte and
     team dword, then row zero genuinely reads the team-record engine

@@ -204,6 +204,8 @@ typedef struct {
     uint32_t teamswitch_original68040c;
     uint32_t dword6e8b04;
     uint8_t byte6dd4f8;
+    int16_t word69eb24;
+    uint8_t byte6adb1e;
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
     int32_t dropdown_flag69c948;
@@ -255,6 +257,7 @@ static void gpm2_boot_menu7_dispatch(int32_t row);
 static void gpm2_boot_menu3_dispatch(int32_t row);
 static void gpm2_boot_menu4_dispatch(int32_t row);
 static int32_t gpm2_boot_championship_scan(void);
+static void gpm2_boot_constructors_scan(void);
 static void gpm2_boot_menu9_dispatch(int32_t row);
 static void gpm2_boot_menu10_dispatch(int32_t row);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
@@ -6746,9 +6749,20 @@ static void gpm2_boot_menu2_dispatch(int32_t row) {
         gpm2_input_tracef("menu2_row0_create key=0x4027 x=500 y=409");
         gpm2_input_tracef("menu2_row0_create key=0x4025 x=430 y=409");
     } else if (row == 1) {
-        gpm2_input_tracef("menu2_row1 target=FUN_004e9750 controlled=1");
+        gpm2_input_tracef("menu2_row1 target=FUN_004e9750");
+        gpm2_input_tracef("menu2_row1_init FUN_0044e0e0 controlled=1");
+        gpm2_boot_constructors_scan();
     } else if (row == 2) {
-        gpm2_input_tracef("menu2_row2 target=FUN_004e9f30 controlled=1");
+        int32_t scan2 = gpm2_boot_championship_scan();
+        gpm2_input.dword69c99c = scan2;
+        gpm2_input.dword69c994 = 0;
+        gpm2_input.dword69c998 = 0;
+        gpm2_input_tracef("menu2_row2 target=FUN_004e9f30 scan=FUN_004e9dd0 count=%d write69c99c=%d write69c994=0 write69c998=0",
+                          scan2, scan2);
+        gpm2_input_tracef("menu2_row2_init FUN_0044e0e0 draw=0x4ea670 action=0x4ea070 fallback=0x407550 controlled=1");
+        gpm2_input_tracef("menu2_row2_create key=0x400d x=570 y=409");
+        gpm2_input_tracef("menu2_row2_create key=0x70 x=360 y=409");
+        gpm2_input_tracef("menu2_row2_create key=0x4027 x=500 y=409");
     } else if (row == 3) {
         if ((int32_t)gpm2_input.word716120 == 0x7cc) {
             gpm2_input_tracef("menu2_row3 year=1996 dialog=0x9c5/0x1b92 flags=0x30 notify=FUN_00505030 result=1");
@@ -6757,9 +6771,23 @@ static void gpm2_boot_menu2_dispatch(int32_t row) {
                               (int32_t)gpm2_input.word716120);
         }
     } else if (row == 4) {
-        gpm2_input_tracef("menu2_row4 target=FUN_004e85a0 controlled=1");
+        if ((int32_t)gpm2_input.word69eb24 == 0 && (int32_t)gpm2_input.byte6adb1e == 0) {
+            gpm2_input_tracef("menu2_row4 gate=0 dialog=0x1b96/0x1b95 flags=0x30 notify=FUN_00505030 result=1");
+        } else {
+            gpm2_input_tracef("menu2_row4 gate=1 target=FUN_00406e20 arg=4 then FUN_004e8650 controlled=1");
+        }
     } else if (row == 5) {
-        gpm2_input_tracef("menu2_row5 target=FUN_004ea7b0 controlled=1");
+        gpm2_input.dword69c994 = 0;
+        gpm2_input_tracef("menu2_row5 target=FUN_004ea7b0 write69c994=0");
+        gpm2_input_tracef("menu2_row5_init FUN_0044e0e0 draw=0x4ead70 action=0x4ea8e0 fallback=0x407550 controlled=1");
+        gpm2_input_tracef("menu2_row5_create key=0x400d x=570 y=409");
+        gpm2_input_tracef("menu2_row5_create key=0x72 x=570 y=359");
+        if ((int32_t)gpm2_input.byte6adb1e >= 0x10) {
+            gpm2_input_tracef("menu2_row5_create key=0x4027 x=500 y=409 gate=%d", (int32_t)gpm2_input.byte6adb1e);
+            gpm2_input_tracef("menu2_row5_create key=0x4025 x=430 y=409 gate=%d", (int32_t)gpm2_input.byte6adb1e);
+        } else {
+            gpm2_input_tracef("menu2_row5_navskip gate=%d below=0x10", (int32_t)gpm2_input.byte6adb1e);
+        }
     } else {
         gpm2_input_tracef("menu2_row%d noop=1", row);
     }
@@ -6947,6 +6975,38 @@ static int32_t gpm2_boot_championship_scan(void) {
         }
     }
     return count;
+}
+
+/* The constructors' table scan inside the FUN_004e9750 screen draw. Sixteen
+ * position passes scan the thirteen stride-3704 team records: a team enters
+ * the display order when its category byte at record +0x776 (oracle absolute
+ * 0x69f2a6 under the 0x69eb30 base) matches the pass. Teams whose record byte
+ * at +0xb equals two must carry a nonzero points word at +0xaec (oracle
+ * absolute 0x69f61c) or they are hidden - the same inclusion shape as the
+ * drivers' scan. The oracle interleaves this scan with text rendering; the
+ * rendering stays controlled here while the genuine scan traces each row in
+ * display order with its position, team index, name-index byte at record +0
+ * and points. */
+static void gpm2_boot_constructors_scan(void) {
+    int32_t pass;
+    int32_t team;
+    int32_t count = 0;
+    for (pass = 0; pass < 0x10; pass++) {
+        for (team = 0; team < 0xd; team++) {
+            const uint8_t *record = gpm2_input.team_records[team];
+            int32_t points = (int16_t)(record[0xaec] | (record[0xaed] << 8));
+            if ((int32_t)record[0x776] != pass) {
+                continue;
+            }
+            if ((int32_t)record[0xb] == 2 && points == 0) {
+                continue;
+            }
+            gpm2_input_tracef("menu2_row1_scan row=%d pass=%d team=%d position=%d nameindex=%d points=%d",
+                              count, pass, team, pass + 1, (int32_t)record[0], points);
+            count++;
+        }
+    }
+    gpm2_input_tracef("menu2_row1_scan_done count=%d", count);
 }
 
 /* FUN_0040b450 menu-selection callback. A row byte of -1 returns immediately.

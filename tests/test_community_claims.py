@@ -13390,6 +13390,34 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # shl eax,0x10 - the category high-word packing
         self.assert_bytes_at_va(0x004E9EF4, bytes.fromhex("c1 e0 10 8b 4d fc"))
 
+    def test_constrscan_category_read_4e996e_oracle_bytes(self):
+        # mov al,[eax*4+0x69f2a6] - constructors scan team category byte at record +0x776
+        self.assert_bytes_at_va(0x004E996E, bytes.fromhex("8a 04 85 a6 f2 69 00"))
+
+    def test_constrscan_teambyte_cmp_4e99a2_oracle_bytes(self):
+        # cmp eax,2 - constructors scan byte-plus-eleven points gate
+        self.assert_bytes_at_va(0x004E99A2, bytes.fromhex("83 f8 02"))
+
+    def test_constrscan_points_test_4e99cb_oracle_bytes(self):
+        # test eax,eax je - constructors scan zero-points skip
+        self.assert_bytes_at_va(0x004E99CB, bytes.fromhex("85 c0 0f 84 3e"))
+
+    def test_menu2_row2_scan_call_4e9f36_oracle_bytes(self):
+        # call FUN_004e9dd0 - the yearly-table screen reuses the championship scan
+        self.assert_bytes_at_va(0x004E9F36, bytes.fromhex("e8 95 fe ff ff"))
+
+    def test_menu2_row4_gate_word_4e85a9_oracle_bytes(self):
+        # movsx eax,word ptr ds:0x69eb24 - last-race gate season word
+        self.assert_bytes_at_va(0x004E85A9, bytes.fromhex("0f bf 05 24 eb 69 00"))
+
+    def test_menu2_row4_gate_byte_4e85ba_oracle_bytes(self):
+        # mov al,ds:0x6adb1e - last-race gate race-run byte
+        self.assert_bytes_at_va(0x004E85BA, bytes.fromhex("a0 1e db 6a 00"))
+
+    def test_menu2_row5_navgate_cmp_4ea84e_oracle_bytes(self):
+        # cmp eax,0x10 - past-winners navigation gate on the race-run byte
+        self.assert_bytes_at_va(0x004EA84E, bytes.fromhex("83 f8 10"))
+
 
 if __name__ == "__main__":
     unittest.main()
