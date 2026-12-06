@@ -206,6 +206,20 @@ typedef struct {
     uint8_t byte6dd4f8;
     int16_t word69eb24;
     uint8_t byte6adb1e;
+    uint8_t byte7153fc;
+    uint8_t byte715074;
+    uint8_t byte6dc700;
+    uint8_t byte6e89ef;
+    uint8_t byte6e8ef0;
+    int16_t word6ba6e8;
+    int16_t word6ba6ea;
+    int16_t word6ba6ec;
+    int16_t word6ba6ee;
+    uint32_t dword715408;
+    uint32_t dword715400;
+    uint32_t dword715404;
+    uint32_t dword715078;
+    uint32_t calendar_slots713d50[15][5];
     int32_t dropdown_highlight69c93e;
     int32_t dropdown_menu69c990;
     int32_t dropdown_flag69c948;
@@ -258,6 +272,7 @@ static void gpm2_boot_menu3_dispatch(int32_t row);
 static void gpm2_boot_menu4_dispatch(int32_t row);
 static int32_t gpm2_boot_championship_scan(void);
 static void gpm2_boot_constructors_scan(void);
+static void gpm2_boot_game_advance(int32_t arg);
 static void gpm2_boot_menu9_dispatch(int32_t row);
 static void gpm2_boot_menu10_dispatch(int32_t row);
 static int32_t gpm2_input_lookup_metadata(int32_t metadata);
@@ -7009,6 +7024,54 @@ static void gpm2_boot_constructors_scan(void) {
     gpm2_input_tracef("menu2_row1_scan_done count=%d", count);
 }
 
+/* FUN_0040a840 - the game-advance refresh. Closes the tracked rectangle
+ * through FUN_0044d670 (controlled), writes the four corner words to -1,
+ * copies byte 0x6e89ef into the key-state byte 0x6e8ef0, then byte
+ * 0x6dc700=1, dword 0x715400=1, dword 0x715404=9999, dword 0x715078=0. */
+static void gpm2_boot_game_advance_refresh(void) {
+    gpm2_input_tracef("game_advance_refresh FUN_0040a840 close=FUN_0044d670 controlled=1");
+    gpm2_input.word6ba6e8 = -1;
+    gpm2_input.word6ba6ec = -1;
+    gpm2_input.word6ba6ea = -1;
+    gpm2_input.word6ba6ee = -1;
+    gpm2_input.byte6e8ef0 = gpm2_input.byte6e89ef;
+    gpm2_input.byte6dc700 = 1;
+    gpm2_input.dword715400 = 1;
+    gpm2_input.dword715404 = 0x270f;
+    gpm2_input.dword715078 = 0;
+    gpm2_input_tracef("game_advance_refresh_writes words=-1 byte6dc700=1 dword715400=1 dword715404=9999 dword715078=0 copy6e8ef0=%u",
+                      gpm2_input.byte6e8ef0);
+}
+
+/* FUN_00409dc0 - the central game-advance state machine, first slice. The
+ * byte 0x7153fc gate returns immediately when clear - its flat first-init
+ * value, since the career initializer does not write it (an open
+ * initialization question documented in the shell notes). An argument of
+ * zero enters the FUN_00409c50 season-period predicate; the argument-byte
+ * compressed-table dispatch, the FUN_0040ac00 counter scan inside the
+ * nonzero phase branches and the terminal 9999 rule remain controlled depth.
+ * The phase byte 0x715074 outside one through three - zero in flat state -
+ * runs the FUN_0040a840 refresh exactly once. */
+static void gpm2_boot_game_advance(int32_t arg) {
+    gpm2_input_tracef("game_advance FUN_00409dc0 arg=%d byte7153fc=%u", arg, gpm2_input.byte7153fc);
+    if (gpm2_input.byte7153fc == 0) {
+        gpm2_input_tracef("game_advance_return gate=0");
+        return;
+    }
+    if (arg == 0) {
+        gpm2_input_tracef("game_advance_predicate target=FUN_00409c50 controlled=1");
+    }
+    gpm2_input_tracef("game_advance_phase byte715074=%u", gpm2_input.byte715074);
+    if (gpm2_input.byte715074 >= 1 && gpm2_input.byte715074 <= 3) {
+        gpm2_input_tracef("game_advance_phase_branch phase=%u scan=FUN_0040ac00 controlled=1", gpm2_input.byte715074);
+    } else {
+        gpm2_boot_game_advance_refresh();
+        if (gpm2_input.dword715408 == 0x270f) {
+            gpm2_input_tracef("game_advance_terminal counter=9999 controlled=1");
+        }
+    }
+}
+
 /* FUN_0040b450 menu-selection callback. A row byte of -1 returns immediately.
  * Otherwise the menu byte selects the destination through the byte-pinned jump
  * table at 0x40b55e; destination screens remain controlled boundaries. */
@@ -7187,7 +7250,7 @@ static void gpm2_boot_main_interface_action(void) {
     gpm2_input_tracef("main_interface_action active=%d copy6e8ed0=%u",
                       control, gpm2_input.dword6e8ed0);
     if (control == 0) {
-        gpm2_input_tracef("main_interface_action_case case=0 target=FUN_00409dc0 arg=0 controlled=1");
+        gpm2_boot_game_advance(0);
     } else if ((control >= 1 && control <= 5) || control == 8 || control == 10 || control == 11) {
         gpm2_input_tracef("main_interface_action_case case=%d target=FUN_0044a170 first=%d second=%d callback=FUN_0040b450",
                           control, control, control - 1);

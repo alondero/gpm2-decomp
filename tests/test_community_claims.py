@@ -13418,6 +13418,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # cmp eax,0x10 - past-winners navigation gate on the race-run byte
         self.assert_bytes_at_va(0x004EA84E, bytes.fromhex("83 f8 10"))
 
+    def test_gameadvance_gate_read_409ddd_oracle_bytes(self):
+        # mov al,ds:0x7153fc - the game-advance career-active gate byte
+        self.assert_bytes_at_va(0x00409DDD, bytes.fromhex("a0 fc 53 71 00"))
+
+    def test_gameadvance_phase_read_409ffd_oracle_bytes(self):
+        # movsx eax,byte ptr ds:0x715074 - the phase byte read
+        self.assert_bytes_at_va(0x00409FFD, bytes.fromhex("0f be 05 74 50 71 00"))
+
+    def test_gameadvance_terminal_cmp_40a71a_oracle_bytes(self):
+        # cmp dword ptr ds:0x715408,0x270f - the terminal 9999 counter rule
+        self.assert_bytes_at_va(0x0040A71A, bytes.fromhex("81 3d 08 54 71 00 0f"))
+
 
 if __name__ == "__main__":
     unittest.main()

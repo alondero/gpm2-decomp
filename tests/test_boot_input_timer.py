@@ -2132,6 +2132,26 @@ def test_menu2_row5_pastwinners_navgate(boottrace_process):
     )
 
 
+
+def test_control0_game_advance_gate(boottrace_process):
+    """FUN_00409dc0 control zero regression guard: the central race-panel
+    control is not yet created in the shell's main-interface population
+    (it lives in creation depth behind the controlled helpers), so
+    clicking the uncovered screen area at (320,240) genuinely hits the
+    9999 miss sentinel and must NOT fire the state machine. When the
+    central control creation is reconstructed this test should be
+    replaced by the genuine activation test."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 320, 240)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 320, 240)
+    post_mouse(hwnd, WM_LBUTTONUP, 320, 240)
+    lines = wait_for_trace(TRACE, "control_hit index=9999", process)
+    advances = [l for l in lines if 'game_advance FUN_00409dc0' in l]
+    assert advances == [], advances
+
+
+
 def test_menu10_row0_engine_byte_read(boottrace_process):
     """FUN_004ef360: the contracts dispatcher writes the mode byte and
     team dword, then row zero genuinely reads the team-record engine
