@@ -8651,16 +8651,25 @@ static void gpm2_boot_calendar_build_start(void) {
              * resolution FUN_004417d0 remains controlled (modelled as
              * present). The oracle appends only when eligibility is zero
              * and resolution nonzero - the inverse sense of the flag:
-             * eligibility one means the seat is FREE and needs no event. */
+             * eligibility one means the seat is FREE and needs no event.
+             * Append argument order byte-matched to 0x4a8c47-0x4a8c5b:
+             * (0xa, team, 2, 0xa, seat, mask, -1). */
             int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &avail);
-            int32_t args[7] = {0xa, seat, avail, -1, 0, 0, 0};
+            int32_t args[7] = {0xa, 0xa, seat, avail, -1, 0, 0};
             gpm2_input_tracef("calendar_build_seat team=%d seat=%d eligible=%d avail=%x resolve=FUN_004417d0 controlled=1",
                               team, seat, eligible, avail);
             if (eligible == 0) {
                 gpm2_boot_calendar_append(0xa, team, 2, args);
-            }
-            if (gpm2_input.team_records[team][0xb] == 1) {
-                controlled_events = 0;
+                /* The controlled/uncontrolled split only runs for seats
+                 * whose append was attempted (0x4a8c63-0x4a8ca4):
+                 * controlled teams zero the no-events flag; uncontrolled
+                 * teams auto-resolve through FUN_004c9870. */
+                if (gpm2_input.team_records[team][0xb] == 1) {
+                    controlled_events = 0;
+                } else {
+                    gpm2_input_tracef("calendar_build_autoresolve team=%d seat=%d target=FUN_004c9870 controlled=1",
+                                      team, seat);
+                }
             }
         }
     }

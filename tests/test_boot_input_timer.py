@@ -2536,7 +2536,7 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
-    lines = wait_for_trace(TRACE, "calendar_exhausted", process)
+    lines = wait_for_trace(TRACE, "calendar_build_noevents", process)
     assert_ordered(
         lines,
         [
@@ -2547,11 +2547,14 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "calendar_reset FUN_004c3c10 counts=0 first=0xff",
             "calendar_build_seat team=0 seat=0 eligible=1 avail=0",
             "calendar_build_seat team=0 seat=2 eligible=1 avail=0",
-            "calendar_finalise FUN_004c3dc0 count=0 cursor=0xff",
-            "calendar_exhausted cursor=0 context=1 target=FUN_0040d760 controlled=1",
-            "calendar_context1_controlled team=0 field+0x9bc controlled=1",
+            "calendar_build_seat team=12 seat=2 eligible=1 avail=0",
+            "calendar_build_noevents target=FUN_004488d0+FUN_004a3d80 controlled=1",
         ],
     )
+    # The oracle-truthful flat-state endpoint: with no controlled-team
+    # events appended the no-events path runs (0x4a8cbb-0x4a8ccf -
+    # FUN_004488d0 timer kill, dword 0x69c994 clear, FUN_004a3d80)
+    # instead of finalising and walking an empty calendar.
 
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
