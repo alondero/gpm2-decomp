@@ -5917,6 +5917,70 @@ static int32_t race_speed_rescale(const uint8_t *car, int32_t index, int32_t val
     return product / span;
 }
 
+int32_t gpm2_race_performance_init(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                   const uint8_t *setup_records,
+                                   uint32_t session_mode_a,
+                                   uint32_t session_mode_b,
+                                   uint16_t mode_word,
+                                   gpm2_race_performance_init_out_t *out) {
+    int32_t car_index;
+    memset(out, 0, sizeof(*out));
+    if (cars == 0 || setup_records == 0) {
+        return -1;
+    }
+    /* Oracle gate at 0x5235b0..0x5235df: when both session dwords are
+     * nonzero and mode word bit 3 is set the function exits without
+     * touching any record. */
+    if (session_mode_a != 0u && session_mode_b != 0u && (mode_word & 8u) != 0u) {
+        out->skipped = 1;
+        return 1;
+    }
+    for (car_index = 0; car_index < GPM2_RACE_CAR_COUNT; car_index++) {
+        uint8_t *car = cars[car_index];
+        int32_t seat = car[0x26];
+        int32_t team = race_record_read_s16(car, 0x24);
+        const uint8_t *setup = setup_records + seat * 144 + team * 432;
+        int16_t anchors[8];
+        int32_t count;
+        int32_t range;
+        int32_t i;
+        memset(anchors, 0, sizeof(anchors));
+        race_record_write_s16(car, 0x5a2, race_record_read_s16(setup, 0x7c));
+        race_record_write_s16(car, 0x5a4, race_record_read_s16(setup, 0x7c));
+        race_record_write_s16(car, 0x53a, race_record_read_s16(setup, 0x80));
+        car[0x535] = (uint8_t)(setup[0x2a] - 1u);
+        race_record_write_s16(car, 0x530, 0);
+        car[0x534] = 0;
+        race_record_write_u32(car, 0x536, 0);
+        count = car[0x535];
+        if (count > 6) {
+            count = 4;
+            out->count_caps++;
+        }
+        for (i = 1; i <= count; i++) {
+            anchors[i] = race_record_read_s16(setup, 0x1c + i * 2);
+        }
+        range = race_sub32(race_record_read_s16(setup, 0x82), 0x1b58);
+        for (i = 1; i <= count; i++) {
+            int32_t product = race_mul32(anchors[i], range);
+            int32_t speed = race_add32(product / anchors[count], 0x1b58);
+            int32_t pair;
+            race_record_write_u32(car, 0x540 + i * 8, race_u32_bits(speed));
+            if (speed < 0x7d0) {
+                pair = 0x64;
+            } else {
+                pair = race_sub32(speed, 0x7d0);
+            }
+            race_record_write_u32(car, 0x53c + i * 8, race_u32_bits(pair));
+            out->gears_written++;
+        }
+        race_record_write_u32(car, 0x540 + count * 8,
+                              race_u32_bits(race_record_read_s16(setup, 0x82)));
+        out->cars_processed++;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_driver_speed_step(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                     int32_t car_index,
                                     const gpm2_race_driver_speed_in_t *in,
@@ -7571,11 +7635,15 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
         return -1;
     }
     car = cars[self_index];
+    int32_t tick_pace = in->movement_pace;
+    if (in->movement_pace_hook != 0) {
+        tick_pace = in->movement_pace_hook(car, self_index, in->movement_pace_user);
+    }
     if (in->movement_pace_valid) {
         int16_t before = race_record_read_s16(car, 0x0e);
-        int16_t after = gpm2_race_movement_accumulate(in->movement_pace, before);
+        int16_t after = gpm2_race_movement_accumulate(tick_pace, before);
         out->movement_pace_applied = 1;
-        out->movement_dead_scale = gpm2_race_movement_dead_scale(in->movement_pace);
+        out->movement_dead_scale = gpm2_race_movement_dead_scale(tick_pace);
         out->movement_accum_before = before;
         out->movement_accum_after = after;
         race_record_write_s16(car, 0x0e, after);

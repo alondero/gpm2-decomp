@@ -14131,6 +14131,54 @@ class RaceAnnouncementChainEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004A4FC3, bytes.fromhex("68 0d 40 00 00"))
 
 
+class PerformanceInitEvidenceTests(unittest.TestCase):
+    """Pins for FUN_005235a0 - the per-car performance initialisation
+    reconstructed this session as gpm2_race_performance_init: the session
+    gate, the seat*144+team*432 setup addressing, the pace/stability/
+    curve-count writes and the gearbox curve build with its count cap."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        off = (va - 0x400000) - 0x1000 + 0x400
+        actual = self.data[off:off + len(expected)]
+        self.assertEqual(actual, expected, hex(va))
+
+    def test_perfinit_gate_cmp(self):
+        # cmp dword ptr [0x57b2ee], 0 at 0x5235b0
+        self.assert_bytes_at_va(0x5235b0, bytes.fromhex('833deeb2570000'))
+
+    def test_perfinit_gate_bit_test(self):
+        # test al, 8 at 0x5235d2
+        self.assert_bytes_at_va(0x5235d2, bytes.fromhex('a808'))
+
+    def test_perfinit_seat_stride_chain(self):
+        # lea eax, [eax + eax*8]; shl eax, 4 - the seat*144 chain at 0x52360f
+        self.assert_bytes_at_va(0x52360f, bytes.fromhex('8d04c0c1e004'))
+
+    def test_perfinit_count_cap(self):
+        # cmp dword ptr [ebp - 0x30], 6 ; jle - count cap compare at 0x5236fd
+        self.assert_bytes_at_va(0x5236fd, bytes.fromhex('837dd006'))
+
+    def test_perfinit_tablebase_mov(self):
+        # mov edx, dword ptr [0x638ba8] before the curve write at 0x5237fd
+        self.assert_bytes_at_va(0x5237fd, bytes.fromhex('8b15a88b6300'))
+
+    def test_perfinit_speed_write(self):
+        # mov dword ptr [ecx + edx + 0x540], eax - the gear speed write at 0x523803
+        self.assert_bytes_at_va(0x523803, bytes.fromhex('89841140050000'))
+
+    def test_perfinit_pair_write(self):
+        # mov dword ptr [ecx + edx + 0x53c], eax - the pair write at 0x5238a3
+        self.assert_bytes_at_va(0x5238a3, bytes.fromhex('8984113c050000'))
+
+    def test_perfinit_caller_session_setup(self):
+        # call FUN_005235a0 from FUN_00486160 at 0x486166
+        self.assert_bytes_at_va(0x486166, bytes.fromhex('e835d40900'))
+
+
 class TransportAcceptChainEvidenceTests(unittest.TestCase):
     """Pins for the transport accept chain FUN_004a5360 decoded in the
     race-announcement session: the genuine dword 0x69c994 writes, the

@@ -3319,7 +3319,7 @@ def test_team_menu_row4_slot_select(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 222, 388)
     post_mouse(hwnd, WM_LBUTTONDOWN, 222, 388)
     post_mouse(hwnd, WM_LBUTTONUP, 222, 388)
-    lines = wait_for_trace(TRACE, "team_menu_row4_panel_button", process)
+    lines = wait_for_trace(TRACE, "team_menu_row4_panel_finalize", process)
     assert_ordered(
         lines,
         [

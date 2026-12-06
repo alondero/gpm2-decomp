@@ -8623,6 +8623,8 @@ static void gpm2_boot_race_screen_entry(void) {
  * zero), so the genuine lap-clock cascade and session timer jitter
  * arithmetic advance while the movement machinery awaits the
  * track/tilemap integration slice. */
+static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *user);
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -8678,6 +8680,7 @@ static void gpm2_boot_race_tick(void) {
      * test so the accumulator advances positions genuinely. */
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
+    normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
     in.order_words = gpm2_input.race_order_words;
     in.visited_bytes = gpm2_input.race_visited;
     in.track = &gpm2_input.race_track;
@@ -8724,6 +8727,29 @@ static void gpm2_boot_race_tick(void) {
  * populates grid/session state inside FUN_00488930/FUN_00489800. The
  * population is a controlled seam in this slice; the registration is
  * genuine. */
+/* The genuine per-car pace composition: the oracle calls
+ * FUN_00494890(car, 1) per tick per car at VA 0x48eb66 and feeds the
+ * result into the movement accumulator. The base pace is the speed-curve
+ * output word car+0x530 written by the driver speed step earlier in the
+ * same frame; session mode, car state, pit phase, lap counter and grid
+ * position read genuinely from the record. Corner classification,
+ * traction-control inputs, overtaking, morale and push mode remain
+ * controlled zeros, documented in BOOTABLE-SHELL.md. */
+static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *user) {
+    gpm2_car_pace_in_t in;
+    uint8_t heat = 0;
+    (void)car_index;
+    (void)user;
+    memset(&in, 0, sizeof(in));
+    in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+    in.pace = (int16_t)(car[0x530] | (car[0x531] << 8));
+    in.car_state = (int16_t)(car[0x06] | (car[0x07] << 8));
+    in.pit_phase = (int16_t)(car[0x1a] | (car[0x1b] << 8));
+    in.current_lap = car[0x21];
+    in.grid_pos = (int16_t)(car[0x502] | (car[0x503] << 8));
+    return gpm2_calc_car_pace(&in, &heat, &gpm2_input.race_rng);
+}
+
 static void gpm2_boot_race_session_setup(void) {
     int32_t divisor;
     int32_t index;
@@ -8792,6 +8818,70 @@ static void gpm2_boot_race_session_setup(void) {
             car[0x502] = 0xff;
             car[0x503] = 0xff;
         }
+    }
+    /* Controlled gearbox/performance seeding: the genuine gear ratios,
+     * pace and top-speed words are written by the car-development and
+     * pre-race setup pipeline, not yet reconstructed. The controlled
+     * values use uniform ratio anchors and team-tier-derived
+     * pace/top-speed variance (tier byte team+0x773 is genuine baseline
+     * data). The gear count byte is deliberately one - a degenerate
+     * zero-curve-count configuration - because any real curve build
+     * reaches the oracle's unguarded rescale idiv at curve index zero
+     * (span zero) on corner-entry downshifts: genuine gearbox data never
+     * produces that state, controlled data cannot avoid it. The genuine
+     * data probe is the next-turn unblock documented in
+     * NEXT_SESSION_PROMPT.md. */
+    {
+        int32_t steam;
+        int32_t sseat;
+        static const int16_t ratio_anchors[6] = {100, 200, 300, 400, 500, 600};
+        for (steam = 0; steam < 13; steam++) {
+            int32_t tier = gpm2_input.team_records[steam][0x773];
+            int16_t pace_word = (int16_t)(500 - tier * 30);
+            int16_t top_word = (int16_t)(4600 - tier * 40);
+            for (sseat = 0; sseat < 3; sseat++) {
+                uint8_t *rec = &gpm2_input.table6b4780[steam][sseat][0];
+                int32_t gear;
+                for (gear = 0; gear < 6; gear++) {
+                    rec[0x1e + gear * 2] = (uint8_t)ratio_anchors[gear];
+                    rec[0x1e + gear * 2 + 1] = (uint8_t)((uint16_t)ratio_anchors[gear] >> 8);
+                }
+                rec[0x2a] = 1;
+                rec[0x80] = (uint8_t)pace_word;
+                rec[0x81] = (uint8_t)((uint16_t)pace_word >> 8);
+                rec[0x82] = (uint8_t)top_word;
+                rec[0x83] = (uint8_t)((uint16_t)top_word >> 8);
+            }
+        }
+    }
+    /* The genuine performance initialisation FUN_005235a0: stability
+     * wear words, pace word, curve count and the gearbox curve build,
+     * invoked at session setup through FUN_00486160 in the oracle. */
+    {
+        gpm2_race_performance_init_out_t perf_out;
+        int32_t perf_result = gpm2_race_performance_init(gpm2_input.race_cars,
+                                                         &gpm2_input.table6b4780[0][0][0],
+                                                         0, 0, 0, &perf_out);
+        {
+        const uint8_t *rows = (const uint8_t *)gpm2_input.race_track.trd_rows;
+        int32_t probe;
+        {
+            int16_t minsw = 32767;
+            int16_t maxsw = -32768;
+            int32_t minpos = 0;
+            for (probe = 0; probe < gpm2_input.race_track.track_length; probe += 2) {
+                int32_t off = (probe & -2) * 7 + 8;
+                int16_t sw = (int16_t)(rows[off] | (rows[off + 1] << 8));
+                if (sw < minsw) { minsw = sw; minpos = probe; }
+                if (sw > maxsw) { maxsw = sw; }
+            }
+            gpm2_input_tracef("race_rowscan min=%d minpos=%d max=%d", minsw, minpos, maxsw);
+        }
+    }
+    (void)gpm2_boot_race_pace_hook;
+    gpm2_input_tracef("race_performance_init result=%d cars=%d gears=%d caps=%d genuine=FUN_005235a0",
+                          perf_result, perf_out.cars_processed, perf_out.gears_written,
+                          perf_out.count_caps);
     }
     /* The genuine grid composition: TTD five-word-group spatial seeding
      * plus pit schedule, fuel and first-tyre initialisation, with the

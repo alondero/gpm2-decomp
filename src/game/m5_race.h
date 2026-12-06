@@ -1826,6 +1826,32 @@ void gpm2_race_seed_grid_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_C
                                    const int16_t ttd_words[GPM2_TRACK_TTD_WORDS],
                                    int16_t session_laps,
                                    gpm2_race_grid_seed_result_t *result);
+/* Reconstructs FUN_005235a0 (VA 0x005235a0): the per-car performance
+ * initialisation run at session setup through FUN_00486160. When the
+ * gate permits (session dwords zero or mode word bit 3 clear), each of
+ * the 39 car records receives its stability wear score and input
+ * (setup+0x7c into car+0x5a2 and car+0x5a4), its pace word (setup+0x80
+ * into car+0x53a), its curve count (setup byte +0x2a minus one into
+ * car+0x535), zeroed speed word/index/accumulator (car+0x530/+0x534/
+ * +0x536) and the gearbox curve build: count capped to four only when
+ * above six (oracle quirk - five and six pass through), per-gear speeds
+ * anchors[i]*range/anchors[count]+0x1b58 written to car+i*8+0x540 with
+ * pair starts curve-0x7d0 (or 0x64 below 0x7d0) at car+i*8+0x53c, and
+ * the redundant final top-speed write car+count*8+0x540 = setup+0x82.
+ * The setup record addressing is the genuine seat*144 + team*432 chain.
+ * The signed division mirrors the oracle idiv with no zero guard. */
+typedef struct {
+    int32_t cars_processed;
+    int32_t gears_written;
+    int32_t count_caps;
+    int32_t skipped;
+} gpm2_race_performance_init_out_t;
+int32_t gpm2_race_performance_init(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                   const uint8_t *setup_records,
+                                   uint32_t session_mode_a,
+                                   uint32_t session_mode_b,
+                                   uint16_t mode_word,
+                                   gpm2_race_performance_init_out_t *out);
 int32_t gpm2_race_movement_position_step_on_track(uint8_t *car,
                                                   const gpm2_track_t *track,
                                                   int16_t threshold,
@@ -1896,6 +1922,12 @@ typedef struct {
     const gpm2_race_state8c_in_t *state8c;
     int32_t movement_pace_valid;
     int32_t movement_pace;
+    /* Optional per-car pace hook reproducing the genuine composition at
+     * VA 0x48eb66: the oracle calls FUN_00494890(car, 1) per tick per car
+     * and feeds the result to the movement accumulator. When the hook is
+     * set its result replaces the constant movement_pace input. */
+    int32_t (*movement_pace_hook)(uint8_t *car, int32_t car_index, void *user);
+    void *movement_pace_user;
     int32_t interaction_flag;
     int32_t interaction_car_count;
     int32_t lap_clock_enabled;

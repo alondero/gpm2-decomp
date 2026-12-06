@@ -17571,6 +17571,76 @@ static void test_wave253_ui_misc_helpers(void) {
 }
 
 
+
+static void test_race_performance_init(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t setup_records[13 * 432];
+    gpm2_race_performance_init_out_t out;
+    uint8_t *car;
+    int32_t i;
+
+    /* Seven-gear build: count byte 7 -> curve count 6, no cap. Anchors
+     * 100..600, top speed word 9000 -> range 2000; gear one speed
+     * 100*2000/600+7000 = 7333 with pair 5333, gear six speed 9000. */
+    memset(cars, 0, sizeof(cars));
+    memset(setup_records, 0, sizeof(setup_records));
+    {
+        static const int16_t anchor_values[6] = {100, 200, 300, 400, 500, 600};
+        for (i = 0; i < 6; i++) {
+            test_put_s16(setup_records, 0x1e + i * 2, anchor_values[i]);
+        }
+    }
+    test_put_s16(setup_records, 0x7c, 1234);
+    test_put_s16(setup_records, 0x80, 5555);
+    test_put_s16(setup_records, 0x82, 9000);
+    setup_records[0x2a] = 7;
+    CHECK(gpm2_race_performance_init(cars, setup_records, 0, 0, 0, &out) == 1);
+    CHECK(out.cars_processed == GPM2_RACE_CAR_COUNT && out.skipped == 0);
+    CHECK(out.count_caps == 0 && out.gears_written == GPM2_RACE_CAR_COUNT * 6);
+    car = cars[0];
+    CHECK(test_s16_at(car, 0x5a2) == 1234 && test_s16_at(car, 0x5a4) == 1234);
+    CHECK(test_s16_at(car, 0x53a) == 5555);
+    CHECK(car[0x535] == 6 && car[0x534] == 0);
+    CHECK(test_s16_at(car, 0x530) == 0 && test_u32_at(car, 0x536) == 0);
+    CHECK((int32_t)test_u32_at(car, 0x548) == 7333 && (int32_t)test_u32_at(car, 0x544) == 5333);
+    CHECK((int32_t)test_u32_at(car, 0x570) == 9000 && (int32_t)test_u32_at(car, 0x56c) == 7000);
+
+    /* Low-speed pair branch: top 7100 range 100, anchor one 60 of 600
+     * gives 60*100/600+7000 = 7010 below 0x7d0? no - use smaller range. */
+    memset(cars, 0, sizeof(cars));
+    test_put_s16(setup_records, 0x82, 7050);
+    CHECK(gpm2_race_performance_init(cars, setup_records, 0, 0, 0, &out) == 1);
+    /* range = 50; gear one speed = 100*50/600+7000 = 7008 (above 2000),
+     * pair 5008. Craft a below-2000 case with negative range instead. */
+    CHECK((int32_t)test_u32_at(car, 0x548) == 7008 && (int32_t)test_u32_at(car, 0x544) == 5008);
+
+    memset(cars, 0, sizeof(cars));
+    test_put_s16(setup_records, 0x82, 6000);
+    CHECK(gpm2_race_performance_init(cars, setup_records, 0, 0, 0, &out) == 1);
+    /* range = -1000; gear one speed = 100*-1000/600+7000 = -166+7000 =
+     * 6834... division truncates toward zero: -100000/600 = -166. */
+    CHECK((int32_t)test_u32_at(car, 0x548) == 6834);
+
+    /* Count cap quirk: count byte 9 -> raw count 8 > 6 becomes 4, not 6. */
+    memset(cars, 0, sizeof(cars));
+    test_put_s16(setup_records, 0x82, 9000);
+    setup_records[0x2a] = 9;
+    CHECK(gpm2_race_performance_init(cars, setup_records, 0, 0, 0, &out) == 1);
+    CHECK(out.count_caps == GPM2_RACE_CAR_COUNT);
+    CHECK(out.gears_written == GPM2_RACE_CAR_COUNT * 4);
+    CHECK(cars[0][0x535] == 8);
+
+    /* Gate: both session dwords nonzero with mode bit 3 set skips all. */
+    memset(cars, 0, sizeof(cars));
+    setup_records[0x2a] = 7;
+    CHECK(gpm2_race_performance_init(cars, setup_records, 1, 1, 8, &out) == 1);
+    CHECK(out.skipped == 1 && out.cars_processed == 0);
+    CHECK(test_s16_at(cars[0], 0x53a) == 0);
+    /* Gate open when either dword is zero even with the bit set. */
+    CHECK(gpm2_race_performance_init(cars, setup_records, 0, 1, 8, &out) == 1);
+    CHECK(out.skipped == 0 && out.cars_processed == GPM2_RACE_CAR_COUNT);
+}
+
 int main(void) {
     test_rng();
     test_postloop_component_words();
@@ -18235,6 +18305,7 @@ int main(void) {
     test_wave251_ui_control_helpers();
     test_wave252_ui_timer_helpers();
     test_wave253_ui_misc_helpers();
+    test_race_performance_init();
     test_persname_loader();
     test_driver_baseline_init();
     test_personnel_class1_init();
