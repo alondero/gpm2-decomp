@@ -8545,6 +8545,62 @@ static void gpm2_boot_calendar_finalise(void) {
  * blocking screens leave it zero so processing stops until the player
  * continues. Type 0xa routes to case five: network-mismatch skips with
  * local four set, otherwise FUN_00425900(0xa) fires (controlled). */
+/* FUN_004e8650 - the type-8 race screen entry. Same family as the
+ * type-0xa event detail: dword 0x69c99c zeroed, the control triple
+ * (draw 0x407550, action FUN_004e8d00, refresh FUN_004e8710), the
+ * continue control key 0x400d at rect (570,409), and when the session
+ * word 0x645d02 is 0xa a second control key 0x72 at rect (500,409);
+ * otherwise FUN_004508b0 runs (controlled). */
+static void gpm2_boot_race_screen_action(void);
+
+static void gpm2_boot_race_screen_entry(void) {
+    int32_t index;
+    gpm2_input.dword69c99c = 0;
+    gpm2_input_tracef("race_screen FUN_004e8650 dword69c99c=0");
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00407550",
+                            gpm2_boot_race_screen_action, "FUN_004e8d00",
+                            gpm2_input_noop, "FUN_004e8710", 1);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+    gpm2_input_tracef("race_screen_control index=%d rect=(570,409) key=0x400d", index);
+    if ((int32_t)gpm2_input.word645d02 == 0xa) {
+        index = gpm2_input_control_create_core(0, "", 500, 409, 0, 0x72, 0, 1, 0);
+        gpm2_input_tracef("race_screen_control index=%d rect=(500,409) key=0x72 sessiontype10=1", index);
+    } else {
+        gpm2_input_tracef("race_screen_alt FUN_004508b0 controlled=1");
+    }
+}
+
+/* FUN_004e8d00 - the race screen action callback. Dispatches on the
+ * active control index: control zero runs FUN_00409dc0(0) when dword
+ * 0x7153fc is set; control one (continue) runs FUN_004a3d20 then
+ * switches on the session word 0x645d02 - zero calls FUN_004e8400,
+ * 0xa resumes the calendar walk through FUN_004c3df0, anything else
+ * enters the race weekend FUN_00480000(1) (controlled boundary); control
+ * two compares a record value against 0x64 for FUN_00450ad0/FUN_00521050;
+ * the default case runs FUN_00450ad0. Byte-pinned dispatch. */
+static void gpm2_boot_race_screen_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("race_screen_action FUN_004e8d00 active=%d", control);
+    if (control == 0) {
+        gpm2_input_tracef("race_screen_case0 gate=dword7153fc target=FUN_00409dc0 controlled=1");
+    } else if (control == 1) {
+        int32_t session = (int32_t)gpm2_input.word645d02;
+        gpm2_input_tracef("race_screen_case1 FUN_004a3d20 session=%d", session);
+        if (session == 0) {
+            gpm2_input_tracef("race_screen_session0 target=FUN_004e8400 controlled=1");
+        } else if (session == 0xa) {
+            gpm2_input_tracef("race_screen_resume FUN_004c3df0");
+            gpm2_boot_calendar_dispatch();
+        } else {
+            gpm2_input_tracef("race_screen_raceweekend target=FUN_00480000 arg=1 session=%d controlled=1", session);
+        }
+    } else if (control == 2) {
+        gpm2_input_tracef("race_screen_case2 recordcompare=0x64 targets=FUN_00450ad0/FUN_00521050 controlled=1");
+    } else {
+        gpm2_input_tracef("race_screen_default target=FUN_00450ad0 controlled=1");
+    }
+}
+
 static void gpm2_boot_calendar_dispatch(void) {
     int32_t local4 = 0;
     gpm2_input.byte5ca094++;
@@ -8612,7 +8668,11 @@ static void gpm2_boot_calendar_dispatch(void) {
         gpm2_input_tracef("calendar_event cursor=%d type=%d subject=%d context=%d case=%d",
                           gpm2_input.byte5ca094, type, subject,
                           gpm2_input.calendar_queue[gpm2_input.byte5ca094][2], case_index);
-        if (case_index == 5) {
+        if (case_index == 3) {
+            /* Type 8 - the race screen, unconditional in the oracle. */
+            gpm2_boot_race_screen_entry();
+            local4 = 0;
+        } else if (case_index == 5) {
             /* Type 0xa - what the race-weekend build appends. Single-player
              * flat state has the network-mismatch flag clear, so the event
              * handler fires and processing stops (no recursion). */
