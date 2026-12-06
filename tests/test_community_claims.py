@@ -14204,6 +14204,11 @@ class PerformanceInitEvidenceTests(unittest.TestCase):
         # lap fraction by 100 before adding jitter, with no strip.
         self.assert_bytes_at_va(0x48c90a, bytes.fromhex('c1e0028d04808d0480'))
 
+    def test_session_select_row_loop_count(self):
+        # cmp dword ptr [ebp - 0x64], 7 ; jge at 0x4a5b89 - the
+        # session-select draw loop iterates seven rows, not five.
+        self.assert_bytes_at_va(0x4a5b89, bytes.fromhex('837d9c07'))
+
     def test_perfinit_launch_gear_start_write(self):
         # mov dword ptr [eax + ecx + 0x53c], 0 at 0x523910 - pair zero start
         self.assert_bytes_at_va(0x523910, bytes.fromhex('c784083c05000000000000'))

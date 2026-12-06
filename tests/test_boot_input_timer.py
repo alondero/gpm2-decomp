@@ -2807,6 +2807,68 @@ def test_race_cars_move_along_the_track(boottrace_process):
     assert wrapped, f"car zero never wrapped past the track end: {positions}"
 
 
+def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
+    """Mode-5 finish cascade: with the session-mode test seam forcing
+    byte66dc37=5 (the genuine weekend progression to the race session
+    is still a controlled frontier) and the lap target overridden to
+    two, the first car completing lap two must fire the genuine finish
+    transition: the check qualifies the finisher, increments the
+    finish count and stamps the positions-frozen ordering. The finish
+    arithmetic is untouched genuine reconstruction - only the session
+    mode and lap target inputs are test seams."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_LAPS"] = "2"
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            post_key(hwnd, WM_KEYDOWN, 0x0d)
+            post_key(hwnd, WM_KEYUP, 0x0d)
+            import time as _time
+            _time.sleep(0.3)
+        wait_for_trace(TRACE, "race_session_ready", process)
+        # lap one wraps near tick 2200; the mode-five finish requires the
+        # lap byte strictly past the target, so the third wrap (~tick 4400)
+        # is the first finish opportunity.
+        for _ in range(4900):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "race_finish count=", process, timeout=25)
+        text = TRACE.read_text(encoding="latin-1")
+        lines = [ln for ln in text.splitlines() if "race_finish count=" in ln]
+        assert lines, "finish transition never fired"
+        first = lines[0]
+        import re
+        fincount = re.search(r"count=(\d+)", first)
+        assert fincount and int(fincount.group(1)) >= 1, f"no finisher counted: {first}"
+        assert "car0state=135" in first or "car0state=135" in text, (
+            f"finisher did not freeze into state 0x87: {first}"
+        )
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
     """Session-clock coherence: the car+0x4ea..+0x4f0 fields are the
     running race-time total, advanced per tick by the genuine jitter

@@ -8994,6 +8994,19 @@ static void gpm2_boot_race_session_setup(void) {
                 gpm2_input.race_cars[lindex][0x1f] = (uint8_t)((laps_override >> 8) & 0xff);
             }
         }
+        /* Same test-harness seam for the session-mode byte: the genuine
+         * weekend progression that advances byte66dc37 through practice,
+         * qualifying and the race is still a controlled frontier, so
+         * tests exercise the mode-5 finish arithmetic through this
+         * override. The finish cascade itself is genuine reconstruction. */
+        {
+            const char *mode_env = getenv("GPM2_BOOT_TEST_SESSION_MODE");
+            if (mode_env != 0 && mode_env[0] != 0) {
+                gpm2_input.byte66dc37 = (uint32_t)atoi(mode_env);
+                gpm2_input_tracef("write_session_type test_override byte66dc37=%d",
+                                  (int)gpm2_input.byte66dc37);
+            }
+        }
     }
     }
     gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d genuine=FUN_00487f10",
