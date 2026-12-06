@@ -13,6 +13,8 @@
 #include "m5_ui.h"
 #include "m5_career.h"
 #include "m5_sim.h"
+#include "m5_race.h"
+#include "m5_track.h"
 
 #define GPM2_CONTROL_SENTINEL 9999
 #define GPM2_CONTROL_MAX 64
@@ -147,6 +149,30 @@ typedef struct {
     uint16_t word645d02;
     uint16_t word66e508;
     uint8_t byte715080;
+    /* Race session sim state. The car array mirrors the oracle allocation
+     * at dword 0x638ba8: 0x27 cars of stride 0x606 bytes, allocated by
+     * FUN_004a7780 alongside the 0x47b80-byte tilemap scratch. The shell
+     * keeps both static. */
+    uint8_t race_cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t race_tilemap[GPM2_RACE_TILEMAP_BYTES];
+    int16_t race_order_words[GPM2_RACE_GRID_SLOTS];
+    uint8_t race_visited[GPM2_RACE_CAR_COUNT];
+    uint8_t race_incident_bytes[GPM2_RACE_CAR_COUNT];
+    int16_t race_tick_word;
+    int16_t race_minute_word;
+    int16_t race_minute_reset_word;
+    uint8_t race_weather_counter;
+    uint8_t race_weather_target;
+    uint8_t race_weather_display;
+    uint8_t race_control_byte;
+    int32_t race_weather_mirror;
+    int16_t race_session_timeup_hour;
+    uint8_t byte718760;
+    int32_t race_tick_count;
+    int32_t race_session_active;
+    gpm2_rng_t race_rng;
+    gpm2_track_t race_track;
+    uint32_t race_track_mask;
     int16_t word6dc7e0;
     int32_t dword693210;
     int32_t dword693214;
@@ -8579,6 +8605,124 @@ static void gpm2_boot_race_screen_entry(void) {
     }
 }
 
+/* The race-session sim driver. The oracle session setup (FUN_00488930
+ * practice / FUN_00489800 race) registers the tick callback 0x48b2a0
+ * through FUN_00407790 -> FUN_004077d0 with divisor 4 (session modes
+ * 0x63/1), 5 (other modes) or 0xa, and the callback invokes the per-tick
+ * race loop FUN_0048b350 once per invocation when guard byte 0x718760 is
+ * nonzero, then zeroes the byte - something external re-arms it per frame
+ * (writer undecoded; the shell re-arms inside the tick as a documented
+ * controlled seam). The shell mirrors this through the genuine
+ * 1000/divisor timer1 slot-0 path: each tick runs the reconstructed
+ * frame tick over the 39-car array. Car initialization is a controlled
+ * seam in this slice - cars start zeroed (state zero, participation
+ * zero), so the genuine lap-clock cascade and session timer jitter
+ * arithmetic advance while the movement machinery awaits the
+ * track/tilemap integration slice. */
+static void gpm2_boot_race_tick(void) {
+    gpm2_race_frame_tick_in_t in;
+    gpm2_race_frame_tick_out_t out;
+    gpm2_race_frame_clock_in_t clock_in;
+    gpm2_race_normal_tick_in_t normal_in;
+    int16_t minute_before;
+    int32_t result;
+    if (!gpm2_input.race_session_active) {
+        return;
+    }
+    if (gpm2_input.byte718760 == 0) {
+        gpm2_input_tracef("race_tick gated byte718760=0");
+        return;
+    }
+    memset(&in, 0, sizeof(in));
+    memset(&clock_in, 0, sizeof(clock_in));
+    memset(&normal_in, 0, sizeof(normal_in));
+    clock_in.tick_word = &gpm2_input.race_tick_word;
+    clock_in.minute_word = &gpm2_input.race_minute_word;
+    clock_in.minute_reset_word = &gpm2_input.race_minute_reset_word;
+    clock_in.weather_counter_byte = &gpm2_input.race_weather_counter;
+    clock_in.weather_target_byte = &gpm2_input.race_weather_target;
+    clock_in.weather_display_byte = &gpm2_input.race_weather_display;
+    clock_in.race_control_byte = &gpm2_input.race_control_byte;
+    clock_in.weather_mirror_dword = &gpm2_input.race_weather_mirror;
+    normal_in.lap_clock_enabled = 1;
+    normal_in.lap_clock_session_mode = (uint8_t)gpm2_input.byte66dc37;
+    normal_in.lap_clock_incident_bytes = gpm2_input.race_incident_bytes;
+    normal_in.session_time_up_hour_word = &gpm2_input.race_session_timeup_hour;
+    in.order_words = gpm2_input.race_order_words;
+    in.visited_bytes = gpm2_input.race_visited;
+    in.normal_in = &normal_in;
+    in.frame_clock = &clock_in;
+    in.driver_records = &gpm2_input.driver_records[0][0];
+    minute_before = gpm2_input.race_minute_word;
+    result = gpm2_race_frame_tick(gpm2_input.race_cars, GPM2_RACE_GRID_SLOTS,
+                                  (uint8_t)gpm2_input.byte66dc37, &in,
+                                  &gpm2_input.race_rng, &out);
+    gpm2_input.race_tick_count++;
+    gpm2_input.byte718760 = 1;
+    if (gpm2_input.race_tick_count == 1) {
+        gpm2_input_tracef("race_tick first=1 result=%d scanned=%d selected_skipped=%d lapclock=%d",
+                          result, out.scanned_slots, out.skipped_cars, out.lap_clock_steps);
+    }
+    if (result < 0) {
+        gpm2_input_tracef("race_tick error result=%d tick=%d", result,
+                          gpm2_input.race_tick_count);
+    }
+    if (gpm2_input.race_minute_word != minute_before) {
+        gpm2_input_tracef("race_minute minute=%d tickcount=%d",
+                          gpm2_input.race_minute_word, gpm2_input.race_tick_count);
+    }
+}
+
+/* Session setup: the oracle allocates the car array and tilemap scratch
+ * in FUN_004a7780 (already genuine in the transport accept chain) and
+ * populates grid/session state inside FUN_00488930/FUN_00489800. The
+ * population is a controlled seam in this slice; the registration is
+ * genuine. */
+static void gpm2_boot_race_session_setup(void) {
+    int32_t divisor;
+    memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
+    memset(gpm2_input.race_tilemap, 0, sizeof(gpm2_input.race_tilemap));
+    memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
+    /* The grid order: 0x1a slots - the genuine 26-car field of thirteen
+     * teams. Population order is a controlled seam pending the grid
+     * formation decode; identity order keeps every car selectable. */
+    {
+        int32_t slot;
+        for (slot = 0; slot < GPM2_RACE_GRID_SLOTS; slot++) {
+            gpm2_input.race_order_words[slot] = (int16_t)slot;
+        }
+    }
+    memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
+    memset(gpm2_input.race_incident_bytes, 0, sizeof(gpm2_input.race_incident_bytes));
+    gpm2_input.race_tick_word = 0;
+    gpm2_input.race_minute_word = 0;
+    gpm2_input.race_minute_reset_word = 0;
+    gpm2_input.race_weather_counter = 0;
+    gpm2_input.race_weather_target = 0;
+    gpm2_input.race_weather_display = 0;
+    gpm2_input.race_control_byte = 0;
+    gpm2_input.race_weather_mirror = 0;
+    gpm2_input.race_session_timeup_hour = 0;
+    gpm2_input.race_tick_count = 0;
+    gpm2_input.race_rng.seed = 1;
+    gpm2_input.race_session_active = 1;
+    gpm2_input.byte718760 = 1;
+    /* The genuine track load inside FUN_00489800: reads TRACK<n>.TRK
+     * (0x4e20 bytes), TRACK<n>.TTD (0x140) and FILE<n>.TRD (0xf63e) and
+     * derives the length word as twice the first TRK word - byte-pinned.
+     * The track number is a controlled input pending the fixture-record
+     * track field decode; Melbourne is race index zero. */
+    gpm2_input.race_track_mask = gpm2_track_load("tracks", 1, &gpm2_input.race_track);
+    gpm2_input_tracef("race_track_load mask=0x%x length=%d trk_bytes=%u trd_bytes=%u trd_rows=%d controlled_trackno=1",
+                      gpm2_input.race_track_mask, gpm2_input.race_track.track_length,
+                      gpm2_input.race_track.trk_bytes_read, gpm2_input.race_track.trd_bytes_read,
+                      gpm2_input.race_track.trd_row_count);
+    gpm2_input_tracef("race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80 init controlled=1");
+    divisor = (gpm2_input.dword57b2ee == 0x63 || gpm2_input.dword57b2ee == 1) ? 4 : 5;
+    gpm2_input_tracef("race_tick_register divisor=%d slot=0 genuine=FUN_00407790", divisor);
+    gpm2_input_timer1_set(gpm2_boot_race_tick, "FUN_0048b2a0", divisor, 0);
+}
+
 /* FUN_0050bf00/FUN_0050bf20 - the race-weekend launcher and body. The
  * launcher wraps the body through the FUN_004a2050 driver. The body is
  * genuine oracle structure: buffer setup FUN_00411d80(0x71bed0,0x104),
@@ -8590,6 +8734,43 @@ static void gpm2_boot_race_screen_entry(void) {
  * continue action runs the calendar generator - while bit set runs the
  * indirect 0x720898 path plus FUN_0051fc00. Session bodies are
  * controlled seams; the branching is genuine. */
+/* The race-session screen - the shell stand-in for the modal session
+ * body FUN_0050cd80. In the oracle the body runs the session modally
+ * while the registered tick callback advances the sim; the player ends
+ * the session through the End Session dialog and only then does the
+ * post-session screen FUN_004a77e0 enter. The shell is event-driven, so
+ * the session occupies real time here: ticks fire against this screen
+ * until the continue control (the documented controlled stand-in for
+ * the End Session dialog) ends the session, tears down the tick
+ * registration and enters the post-session screen. */
+static void gpm2_boot_post_session_screen(void);
+static void gpm2_boot_race_session_action(void) {
+    int32_t control = gpm2_input.active_control;
+    if (control == 0) {
+        return;
+    }
+    gpm2_input_tracef("race_session_action control=%d end_session=dialog controlled=1", control);
+    gpm2_input.race_session_active = 0;
+    gpm2_input_tracef("race_session_end tickcount=%d minute=%d timer1_close genuine=teardown",
+                      gpm2_input.race_tick_count, gpm2_input.race_minute_word);
+    gpm2_input_timer1_close_slot0();
+    gpm2_boot_post_session_screen();
+}
+
+static void gpm2_boot_race_session_screen(void) {
+    int32_t index;
+    gpm2_input_tracef("race_session_screen body=FUN_0050cd80 modal controlled=1");
+    /* The session screen does not close timer1 slot zero: the session
+     * itself owns the tick registration - screen boilerplate closing it
+     * would end the sim the moment the session starts. */
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00407550",
+                            gpm2_boot_race_session_action, "FUN_0050cd80",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+    gpm2_input_tracef("race_session_control index=%d kind=end_session rect=(570,409) key=0x400d", index);
+    gpm2_input_tracef("race_session_ready ticks=active");
+}
+
 static void gpm2_boot_race_weekend_launcher(void);
 static void gpm2_boot_post_session_screen(void);
 static void gpm2_boot_generator_segment(void);
@@ -8634,7 +8815,7 @@ static void gpm2_boot_race_weekend_body(void) {
                       bitset, bitset ? "FUN_0050bfa0" : "FUN_0050cd80");
     gpm2_input.byte715080 = (uint8_t)0xff;
     if (!bitset) {
-        gpm2_boot_post_session_screen();
+        gpm2_boot_race_session_screen();
     } else {
         gpm2_input_tracef("race_weekend_bit3set indirect=0x720898+FUN_0051fc00 controlled=1");
     }
@@ -8671,6 +8852,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     } else {
         gpm2_input_tracef("race_weekend_practicesetup target=FUN_00488930 controlled=1");
     }
+    gpm2_boot_race_session_setup();
     gpm2_boot_race_weekend_launcher();
 }
 

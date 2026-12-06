@@ -14218,3 +14218,38 @@ class SessionBodyArchitectureEvidenceTests(unittest.TestCase):
     def test_race_head_reads_word_field_4ea(self):
         # movsx eax, word [eax+ecx+0x4ea] - per-car session field
         self.assert_bytes_at_va(0x0050CDFC, bytes.fromhex("0f bf 84 08 ea 04 00 00"))
+
+
+class RaceSetupTrackLoaderEvidenceTests(unittest.TestCase):
+    """Pins for FUN_00489800 (the race setup, 0x132 bytes) - the genuine
+    track loader: reads the 0x4e20-byte TRK into 0x678a00, the 0x140-byte
+    TTD into 0x638bb0, the 0xf63e-byte TRD into 0x6811a0 (matching the
+    reconstruction constants GPM2_TRACK_MAX_TRK_BYTES, GPM2_TRACK_TTD_BYTES
+    and GPM2_TRACK_TRD_BYTES exactly) and derives the track length word
+    0x66d3b4 as twice the first TRK word."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        offset = text_file_offset(va)
+        actual = self.data[offset:offset + len(expected)]
+        self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
+
+    def test_trk_read_size_and_buffer(self):
+        self.assert_bytes_at_va(0x00489852, bytes.fromhex("68 20 4e 00 00 68 00 8a 67 00"))
+
+    def test_ttd_read_size_and_buffer(self):
+        self.assert_bytes_at_va(0x00489899, bytes.fromhex("68 40 01 00 00 68 b0 8b 63 00"))
+
+    def test_trd_read_size_and_buffer(self):
+        self.assert_bytes_at_va(0x004898E0, bytes.fromhex("68 3e f6 00 00 68 a0 11 68 00"))
+
+    def test_track_length_derived_from_first_trk_word(self):
+        # movsx eax, word [0x678a00] ; add eax, eax
+        self.assert_bytes_at_va(0x004898AF, bytes.fromhex("0f bf 05 00 8a 67 00 03 c0"))
+
+    def test_track_length_stored_to_66d3b4(self):
+        # mov [0x66d3b4], ax
+        self.assert_bytes_at_va(0x004898B8, bytes.fromhex("66 a3 b4 d3 66 00"))

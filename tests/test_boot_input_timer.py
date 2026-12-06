@@ -2687,7 +2687,11 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     (arg four, controlled seam pending the FUN_004a5ce0 activation decode),
     whose genuine mode logic clears mode word 0x66e508 for arg four and
     whose launcher body tests bit three - clear here, so the genuine
-    no-bit path reaches the post-session screen FUN_004a77e0."""
+    no-bit path enters the modal session body, which the shell models as
+    the race-session screen: the session occupies real time until the
+    end-session control (stand-in for the oracle End Session dialog)
+    tears down the tick registration and enters the post-session screen
+    FUN_004a77e0."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
@@ -2702,6 +2706,9 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     wait_for_trace(TRACE, "session_select_ready", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
+    wait_for_trace(TRACE, "race_session_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
     assert_ordered(
         lines,
@@ -2711,7 +2718,48 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
             "race_weekend FUN_00480000 arg=4 modeword66e508=0x0",
             "race_weekend_launcher FUN_0050bf00",
             "race_weekend_session bit3=0",
+            "race_session_screen body=FUN_0050cd80",
+            "race_session_end",
             "post_session_screen FUN_004a77e0",
+        ],
+    )
+
+
+def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
+    """The per-tick race loop integration: the race-weekend entry registers
+    the tick callback through the genuine FUN_00407790-divisor path
+    (timer1 slot 0) exactly as the oracle session setup does at
+    0x48770e/0x487722/0x48773b, and each tick runs the reconstructed
+    frame tick over the 39-car array - lap clock cascade, session timer
+    jitter and minute rollovers are genuine reconstructed arithmetic.
+    WM_TIMER posts pump sim time faster than real time."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "race_weekend_session bit3=0", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80",
+            "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
+        ],
+    )
+    for _ in range(1300):
+        post_key(hwnd, 0x113, 1)  # WM_TIMER wParam=1 pumps the tick
+    lines = wait_for_trace(TRACE, "race_minute", process, timeout=20)
+    assert_ordered(
+        lines,
+        [
+            "race_tick first=1",
+            "race_minute",
         ],
     )
 
@@ -2729,7 +2777,7 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(4):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
