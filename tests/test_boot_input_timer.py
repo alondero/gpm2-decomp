@@ -2456,6 +2456,39 @@ def test_calendar_phase2_down_navigation_reaches_state2(boottrace_process):
     )
 
 
+
+def test_calendar_phase2_click_row_activates_menu_item(boottrace_process):
+    """Mode-two mouse clicks pass argument zero into the game advance: the
+    strip hit-test fails inside the menu area and the scan writes the
+    row under the cursor into the counter - highlight only, no activation.
+    The genuine oracle activation model is scan-then-adopt: the next
+    mouse-move routes argument 0xd, adopts counter+1 and fires the mapped
+    terminal state. Clicking the &Sound row at (100,35) then nudging the
+    mouse reaches state zero's race panel chain."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    lines = wait_for_trace(TRACE, "calendar_render_walk entries=5 dword6b9554=4", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 35)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 35)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 35)
+    lines = wait_for_trace(TRACE, "game_advance_scan_slot index=0 hit=1", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 101, 35)
+    lines = wait_for_trace(TRACE, "racepanel_rows", process)
+    assert_ordered(
+        lines,
+        [
+            "click_route mode=2 target=FUN_00409dc0 arg=0",
+            "game_advance_scan_slot index=0 hit=1 result=0",
+            "game_advance_hover arg=1",
+            "game_advance_phase2_entry state=0 target=FUN_0040e1c0",
+            "racepanel_rows count=3 x=30,78,126 y=0xb4",
+        ],
+    )
+
+
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click
     transitions the game into phase two, byte 0x6e8ef0 is 2 and the

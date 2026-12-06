@@ -1216,6 +1216,15 @@ static void gpm2_input_mouse_down(void) {
     int32_t hit;
     int32_t type;
     gpm2_input.input_flags |= 4;
+    /* Oracle WndProc lbuttondown routing: calendar mode 2 passes argument
+     * zero directly to FUN_00409dc0 and bypasses the control system - the
+     * strip hit-test and menu-row scan both live inside the game advance
+     * itself. */
+    if (gpm2_input.byte6e8ef0 == 2) {
+        gpm2_input_tracef("click_route mode=2 target=FUN_00409dc0 arg=0");
+        gpm2_boot_game_advance(0);
+        return;
+    }
     if (gpm2_input.pending_key != 0 && gpm2_input.active_control == GPM2_CONTROL_SENTINEL) {
         return;
     }
@@ -1819,6 +1828,11 @@ static void gpm2_input_update_mouse(const gpm2_event_t *event) {
      * coordinates therefore become large positive values before hit testing. */
     gpm2_input.state->mouse_x = event->x & 0xffff;
     gpm2_input.state->mouse_y = event->y & 0xffff;
+    /* The oracle WndProc writes mouse globals 0x6be730/0x6be734 from the
+     * mouse-move and lbuttondown lParams before the mode dispatch; the
+     * shared primitives FUN_00403630 range tests read them. */
+    gpm2_input.dword6be730 = event->x & 0xffff;
+    gpm2_input.dword6be734 = event->y & 0xffff;
 }
 
 static void gpm2_input_fli_close(int32_t invoke_completion) {
@@ -7523,7 +7537,18 @@ static int32_t gpm2_boot_game_advance_scan(void) {
             gpm2_input_tracef("game_advance_scan_done index=%d empty=1 result=9999", index);
             return 0x270f;
         }
-        gpm2_input_tracef("game_advance_scan_slot index=%d range=FUN_00403630 controlled=1", index);
+        /* FUN_00403630 - the oracle shared point-in-rect primitive reading
+         * mouse globals 0x6be730/0x6be734: inclusive containment
+         * left <= x <= right and top <= y <= bottom. The scan passes the
+         * slot rectangle in memory order and adopts the first hit. */
+        if (gpm2_input.dword6be730 >= gpm2_input.calendar_slots[index][0] &&
+            gpm2_input.dword6be730 <= gpm2_input.calendar_slots[index][2] &&
+            gpm2_input.calendar_slots[index][1] <= gpm2_input.dword6be734 &&
+            gpm2_input.calendar_slots[index][3] >= gpm2_input.dword6be734) {
+            gpm2_input_tracef("game_advance_scan_slot index=%d hit=1 result=%d", index, index);
+            return index;
+        }
+        gpm2_input_tracef("game_advance_scan_slot index=%d range=FUN_00403630 miss=1", index);
     }
     gpm2_input_tracef("game_advance_scan_done exhausted=1 result=9999");
     return 0x270f;

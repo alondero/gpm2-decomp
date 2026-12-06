@@ -13781,6 +13781,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov eax,[ebp-0x14]; dec eax; mov 0x6b9554,eax - row count write
         self.assert_bytes_at_va(0x0040ABD5, bytes.fromhex("8b 45 ec 48 a3 54 95 6b 00"))
 
+    def test_hitpoint_left_403636_oracle_bytes(self):
+        # FUN_00403630 hit-test: mov eax,[ebp+8]; cmp mouse x dword 0x6be730,eax; jge - inclusive left bound
+        self.assert_bytes_at_va(0x00403636, bytes.fromhex("8b 45 08 39 05 30 e7 6b 00"))
+
+    def test_hitpoint_scanwrite_40a227_oracle_bytes(self):
+        # call 0x40ac00; mov ds:0x715408,eax - phase-one scan writes counter, highlight only
+        self.assert_bytes_at_va(0x0040A227, bytes.fromhex("e8 d4 09 00 00 a3 08 54 71 00"))
+
+    def test_click_route0_401c61_oracle_bytes(self):
+        # push 0; call 0x409dc0 - lbuttondown mode 2 passes argument zero
+        self.assert_bytes_at_va(0x00401C61, bytes.fromhex("6a 00 e8 58 81 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
