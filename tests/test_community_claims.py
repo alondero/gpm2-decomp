@@ -13921,6 +13921,26 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov [ecx+edx+0x6b4794],ax - driver record word write
         self.assert_bytes_at_va(0x00426B1A, bytes.fromhex("66 89 84 11 94 47 6b 00"))
 
+    def test_ctlcase0_loopcmp_426b31_oracle_bytes(self):
+        # cmp [ebp-0xc],0x13; jge - driver loop exits at 19 = nineteen iterations
+        self.assert_bytes_at_va(0x00426B31, bytes.fromhex("83 7d f4 13 0f 8d 01 01 00 00"))
+
+    def test_ctlcase0_probe_426b65_oracle_bytes(self):
+        # call 0x45b630 - seat availability probe
+        self.assert_bytes_at_va(0x00426B65, bytes.fromhex("e8 c6 4a 03 00"))
+
+    def test_ctlcase0_morale_426bfd_oracle_bytes(self):
+        # add [eax*4+0x69f136],0xa - team record +0x606 morale increment
+        self.assert_bytes_at_va(0x00426BFD, bytes.fromhex("83 04 85 36 f1 69 00 0a"))
+
+    def test_ctlcase0_apply_426c2f_oracle_bytes(self):
+        # call 0x45bae0 - driver value application
+        self.assert_bytes_at_va(0x00426C2F, bytes.fromhex("e8 ac 4e 03 00"))
+
+    def test_ctlaction_gate_426a79_oracle_bytes(self):
+        # cmp dword ds:0x717610,0 - action callback master gate
+        self.assert_bytes_at_va(0x00426A79, bytes.fromhex("83 3d 10 76 71 00 00"))
+
 
 if __name__ == "__main__":
     unittest.main()

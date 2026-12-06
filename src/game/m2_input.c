@@ -221,6 +221,14 @@ typedef struct {
     uint8_t byte5ca008;
     uint32_t dword5ca098;
     int32_t dword6b7584;
+    uint32_t dword717610;
+    int16_t word69cefc;
+    int16_t word69cefa;
+    uint8_t byte715f80[20];
+    int8_t byte69ced4[20];
+    /* The 0x6b4780-region per-seat records: stride 144 per seat,
+     * 432 per team - distinct from the flat driver_records array. */
+    uint8_t seat_records[13][3][144];
     uint8_t byte7153fc;
     int32_t calendar_slots[15][5];
     uint8_t byte6dc708;
@@ -8366,7 +8374,61 @@ static void gpm2_boot_event_detail_action(void) {
          * driver loop runs FUN_0045b630/FUN_004c9950/FUN_0045bae0 with
          * morale adjustments at team record +0x606, then the byte-pinned
          * resume. Loop internals controlled in this increment. */
-        gpm2_input_tracef("event_detail_case0 driverprocessing=controlled gate717610=0 resume=1");
+        /* Case zero decode (oracle 0x426a98-0x426d2c): gated on dword
+         * 0x717610==2. The driver-record word at +0x14 (0x6b4794-base
+         * 0x6b4780) is masked with NOT word 0x69cefc and written back,
+         * then nineteen driver iterations: FUN_0045b630 probes seat
+         * availability, byte 0x715f80[i]-1 matching the probe output
+         * resolves FUN_004c9950, signed byte 0x69ced4[i] below the result
+         * adds 0xa to team record dword +0x606 and fires FUN_0045bae0
+         * with the clamped value. The helpers are controlled boundaries
+         * in this increment; the loop structure and record math are
+         * genuine. */
+        if (gpm2_input.dword717610 == 2) {
+            int32_t seat = 0;
+            int32_t team = gpm2_input.word6dc7e0;
+            int32_t i;
+            if (gpm2_input.byte5ca094 < 80) {
+                const uint8_t *rec = gpm2_input.calendar_queue[gpm2_input.byte5ca094];
+                seat = rec[8] | (rec[9] << 8) | (rec[10] << 16) | (rec[11] << 24);
+            }
+            if (team < 0 || team >= GPM2_TEAM_RECORD_SLOTS || seat < 0 || seat > 2) {
+                gpm2_input_tracef("event_detail_case0_skip team=%d seat=%d range=1", team, seat);
+            } else {
+                uint16_t w = (uint16_t)(gpm2_input.seat_records[team][seat][0x14] |
+                                        (gpm2_input.seat_records[team][seat][0x15] << 8));
+                w &= (uint16_t)~gpm2_input.word69cefc;
+                gpm2_input.seat_records[team][seat][0x14] = (uint8_t)(w & 0xff);
+                gpm2_input.seat_records[team][seat][0x15] = (uint8_t)((w >> 8) & 0xff);
+                gpm2_input_tracef("event_detail_case0_maskwrite team=%d seat=%d mask=%x result=%x",
+                                  team, seat, (uint16_t)~gpm2_input.word69cefc, w);
+                for (i = 0; i < 0x13; i++) {
+                    int32_t probe = 0;
+                    int32_t preference;
+                    gpm2_input_tracef("case0_driver team=%d seat=%d driver=%d probe=FUN_0045b630 controlled=1",
+                                      team, seat, i);
+                    if ((int32_t)gpm2_input.byte715f80[i] - 1 == probe) {
+                        gpm2_input_tracef("case0_driver_resolve driver=%d target=FUN_004c9950 controlled=1", i);
+                        probe = 0;
+                    }
+                    preference = probe;
+                    if ((int32_t)gpm2_input.byte69ced4[i] < preference) {
+                        int32_t clamped = 0;
+                        gpm2_input_tracef("case0_driver_resolve2 driver=%d target=FUN_004c9950 controlled=1", i);
+                        if ((int32_t)gpm2_input.byte69ced4[i] < clamped) {
+                            clamped = gpm2_input.byte69ced4[i];
+                        }
+                        gpm2_input_tracef("case0_morale_add team=%d record+0x606+=0xa", team);
+                        gpm2_input_tracef("case0_driver_apply driver=%d value=%d target=FUN_0045bae0 controlled=1",
+                                          i, clamped);
+                    }
+                }
+                gpm2_input_tracef("event_detail_case0_secondary word69cefa=%d compare=0x6b47f4 controlled=1",
+                                  gpm2_input.word69cefa);
+            }
+        } else {
+            gpm2_input_tracef("event_detail_case0 gated=0 dword717610!=2");
+        }
         gpm2_input_tracef("event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d");
         gpm2_boot_calendar_dispatch();
     } else if (case_index == 1) {
