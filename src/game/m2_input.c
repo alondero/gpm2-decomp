@@ -8757,6 +8757,12 @@ static void gpm2_boot_race_tick(void) {
                               (int16_t)(gpm2_input.race_cars[0][0x1e] | (gpm2_input.race_cars[0][0x1f] << 8)),
                               (int)(gpm2_input.byte66dc37 & 0xff), gpm2_input.race_finish_count,
                               (int)gpm2_input.race_first_finisher);
+            gpm2_input_tracef("race_clock minute=%d car0hour=%d car0min=%d car0sec=%d timeup_hour=%d",
+                              gpm2_input.race_minute_word,
+                              (int16_t)(gpm2_input.race_cars[0][0x4ea] | (gpm2_input.race_cars[0][0x4eb] << 8)),
+                              (int16_t)(gpm2_input.race_cars[0][0x4ec] | (gpm2_input.race_cars[0][0x4ed] << 8)),
+                              (int16_t)(gpm2_input.race_cars[0][0x4ee] | (gpm2_input.race_cars[0][0x4ef] << 8)),
+                              (int)gpm2_input.race_session_timeup_hour);
             if (gpm2_input.race_finish_count != 0) {
                 gpm2_input_tracef("race_finish count=%d first=%d car0state=%d",
                                   gpm2_input.race_finish_count, (int)gpm2_input.race_first_finisher,
