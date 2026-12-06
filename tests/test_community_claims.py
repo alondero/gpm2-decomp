@@ -13953,6 +13953,26 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov al,[eax*4+0x69eb3b]; cmp 1 - controlled-team scan in context one
         self.assert_bytes_at_va(0x004C3ECB, bytes.fromhex("8a 04 85 3b eb 69 00 25 ff 00 00 00 83"))
 
+    def test_drvscan_sentinel_4c99ae_oracle_bytes(self):
+        # cmp eax,0x10; jne; mov eax,[ebp-8]; dec - sentinel scan match returns index-1
+        self.assert_bytes_at_va(0x004C99AE, bytes.fromhex("83 f8 10 0f 85 09 00 00 00 8b 45 f8 48 e9"))
+
+    def test_drvscan_rowaddr_4c9973_oracle_bytes(self):
+        # ecx=arg2 shl 4; eax=ecx+eax*4+0x69eb30+0x63c - per-driver row addressing
+        self.assert_bytes_at_va(0x004C9973, bytes.fromhex("8b 4d 0c c1 e1 04 8d 04 81 05 30 eb 69 00"))
+
+    def test_seatattr_jumptable_45ba74_oracle_bytes(self):
+        # jmp [eax*4+0x45ba7b] - direct nineteen-case attribute fetch dispatch
+        self.assert_bytes_at_va(0x0045BA74, bytes.fromhex("ff 24 85 7b ba 45 00"))
+
+    def test_seatattr_ceiling_45ba67_oracle_bytes(self):
+        # cmp [ebp-0x8],0x12; ja - attribute ceiling 18
+        self.assert_bytes_at_va(0x0045BA67, bytes.fromhex("83 7d f8 12 0f 87 56 00 00 00"))
+
+    def test_seatattr_colswap_45b7ff_oracle_bytes(self):
+        # attr 7 case reads column +8 - the genuine 7/8 column swap quirk
+        self.assert_bytes_at_va(0x0045B7FF, bytes.fromhex("8b 45 14 8b 04 85 a8 d8 71 00 89 45 fc 8b 45 08 8d 04 40 8d"))
+
 
 if __name__ == "__main__":
     unittest.main()

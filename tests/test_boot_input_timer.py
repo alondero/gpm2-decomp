@@ -2563,17 +2563,28 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "calendar_event cursor=1 type=10 subject=0 context=2 case=5",
         ],
     )
+    # The second control at rect (500,409) is control index two: clicking
+    # it passes the master gate and the case-zero driver-processing gate
+    # (active control index == 2, byte-pinned at 0x426a98), firing the
+    # genuine nineteen-attribute loop with oracle fetcher data.
+    post_mouse(hwnd, WM_MOUSEMOVE, 530, 431)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 530, 431)
+    post_mouse(hwnd, WM_LBUTTONUP, 530, 431)
+    lines = wait_for_trace(TRACE, "case0_driver team=", process)
+    assert_ordered(
+        lines,
+        [
+            "event_detail_action FUN_00426a70 value=10 key=0 case=0",
+            "case0_driver team=0 seat=1 attr=0 probe=",
+            "case0_driver team=0 seat=1 attr=18 probe=",
+        ],
+    )
     # Continuing twice more walks the remaining events: cursor two fires,
     # then the cursor advances past the final record and the genuine
     # exhaustion path runs - cursor equals count, word 0x6dc7e0 zeroes,
     # and the context byte of the final record selects the following
     # screen through FUN_0040d760 (controlled).
-    post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
-    post_mouse(hwnd, WM_LBUTTONUP, 600, 420)
     lines = wait_for_trace(TRACE, "calendar_event cursor=2", process)
-    assert "calendar_event cursor=2 type=10 subject=0 context=2 case=5" in lines[-1] or any(
-        "calendar_event cursor=2" in l for l in lines)
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 420)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 420)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 420)

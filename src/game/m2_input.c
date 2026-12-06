@@ -8312,6 +8312,40 @@ static void gpm2_boot_calendar_dispatch(void);
  * which continues the calendar walk at the next record. Choice
  * internals are controlled in this increment; the loop structure is
  * genuine. */
+/* FUN_0045b630 - the seat-attribute fetcher. Nineteen cases dispatched
+ * on the third argument through the direct jump table at oracle 0x45ba7b:
+ * attribute i reads seat_records byte at column perm[i], with attributes
+ * seven and eight swapping columns 7/8 - a genuine oracle quirk. The
+ * pointer-table lookups most cases perform write only to a dead local
+ * and are behaviorally inert; they are traced but not modelled. */
+static int32_t gpm2_boot_seat_attribute_fetch(int32_t team, int32_t seat, int32_t attr) {
+    static const uint8_t perm[19] = {0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
+    if (attr < 0 || attr > 18 || team < 0 || team >= 13 || seat < 0 || seat > 2) {
+        return 0;
+    }
+    return gpm2_input.seat_records[team][seat][perm[attr]];
+}
+
+/* FUN_004c9950 - the driver-table sentinel scan. Reads sixteen bytes
+ * from the per-driver row at team record +0x63c + driverindex*16 (team
+ * stride 3704 byte-pinned through the lea chain), stopping at the first
+ * 0x10-valued byte and returning its index minus one - the last valid
+ * entry index, or -1 when the row starts with the sentinel. Loop
+ * exhaustion falls out with the final byte value in the return register,
+ * matching the oracle's sloppy codegen exactly. */
+static int32_t gpm2_boot_driver_sentinel_scan(int32_t team, int32_t driver) {
+    int32_t i;
+    int32_t last = 0;
+    for (i = 0; i < 0x10; i++) {
+        int32_t b = gpm2_input.team_records[team][0x63c + driver * 16 + i];
+        last = b;
+        if (b == 0x10) {
+            return i - 1;
+        }
+    }
+    return last;
+}
+
 static void gpm2_boot_event_detail_screen(int32_t arg);
 static void gpm2_boot_event_detail_action(void);
 
@@ -8365,6 +8399,13 @@ static void gpm2_boot_event_detail_action(void) {
     if (key >= 0 && key <= 0x42) {
         case_index = ctltable[key];
     }
+    /* Master gate at oracle 0x426a79: the action exits unless the
+     * active-control global (0x717610, the captured control INDEX per
+     * CONTROL-SYSTEM.md) is nonzero. */
+    if (gpm2_input.active_control == 0 || gpm2_input.active_control == GPM2_CONTROL_SENTINEL) {
+        gpm2_input_tracef("event_detail_action gated_out active=%d", gpm2_input.active_control);
+        return;
+    }
     gpm2_input_tracef("event_detail_action FUN_00426a70 value=%d key=%d case=%d",
                       value, key, case_index);
     if (case_index == 0) {
@@ -8384,7 +8425,7 @@ static void gpm2_boot_event_detail_action(void) {
          * with the clamped value. The helpers are controlled boundaries
          * in this increment; the loop structure and record math are
          * genuine. */
-        if (gpm2_input.dword717610 == 2) {
+        if (gpm2_input.active_control == 2) {
             int32_t seat = 0;
             int32_t team = gpm2_input.word6dc7e0;
             int32_t i;
@@ -8403,18 +8444,18 @@ static void gpm2_boot_event_detail_action(void) {
                 gpm2_input_tracef("event_detail_case0_maskwrite team=%d seat=%d mask=%x result=%x",
                                   team, seat, (uint16_t)~gpm2_input.word69cefc, w);
                 for (i = 0; i < 0x13; i++) {
-                    int32_t probe = 0;
+                    int32_t probe = gpm2_boot_seat_attribute_fetch(team, seat, i);
                     int32_t preference;
-                    gpm2_input_tracef("case0_driver team=%d seat=%d driver=%d probe=FUN_0045b630 controlled=1",
-                                      team, seat, i);
+                    gpm2_input_tracef("case0_driver team=%d seat=%d attr=%d probe=%d genuine=1",
+                                      team, seat, i, probe);
                     if ((int32_t)gpm2_input.byte715f80[i] - 1 == probe) {
-                        gpm2_input_tracef("case0_driver_resolve driver=%d target=FUN_004c9950 controlled=1", i);
-                        probe = 0;
+                        probe = gpm2_boot_driver_sentinel_scan(team, i);
+                        gpm2_input_tracef("case0_driver_resolve driver=%d scan=%d genuine=1", i, probe);
                     }
                     preference = probe;
                     if ((int32_t)gpm2_input.byte69ced4[i] < preference) {
-                        int32_t clamped = 0;
-                        gpm2_input_tracef("case0_driver_resolve2 driver=%d target=FUN_004c9950 controlled=1", i);
+                        int32_t clamped = gpm2_boot_driver_sentinel_scan(team, i);
+                        gpm2_input_tracef("case0_driver_resolve2 driver=%d scan=%d genuine=1", i, clamped);
                         if ((int32_t)gpm2_input.byte69ced4[i] < clamped) {
                             clamped = gpm2_input.byte69ced4[i];
                         }
@@ -8427,7 +8468,7 @@ static void gpm2_boot_event_detail_action(void) {
                                   gpm2_input.word69cefa);
             }
         } else {
-            gpm2_input_tracef("event_detail_case0 gated=0 dword717610!=2");
+            gpm2_input_tracef("event_detail_case0 gated=0 active_control=%d !=2", gpm2_input.active_control);
         }
         gpm2_input_tracef("event_detail_resume target=FUN_004c3df0 bytepinned=0x426d2d");
         gpm2_boot_calendar_dispatch();
