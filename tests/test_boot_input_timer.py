@@ -2540,6 +2540,10 @@ def test_main_interface_advance_reaches_calendar_build(boottrace_process):
             "race_action_case8 singleplayer=1",
             "calendar_build FUN_004a8b90",
             "calendar_reset FUN_004c3c10 counts=0 first=0xff",
+            "calendar_append FUN_004c3c40 slot=0 type=10 subject=0 context=2 count=1",
+            "calendar_finalise FUN_004c3dc0 count=3 cursor=0xff",
+            "calendar_event cursor=0 type=10 subject=0 context=2 case=5",
+            "calendar_type10_event target=FUN_00425900 arg=0xa controlled=1 stop=1",
         ],
     )
 

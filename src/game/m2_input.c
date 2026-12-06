@@ -8303,8 +8303,15 @@ static void gpm2_boot_calendar_finalise(void) {
 /* FUN_004c3df0 - the recursive event dispatcher. The cursor increments
  * before dispatch; exhaustion zeroes word 0x6dc7e0, runs FUN_0040d760,
  * and the context byte of the final record selects the following screen.
- * Event-type handlers are controlled boundaries in this increment. */
+ * Event types dispatch through the compressed table at oracle 0x4c4693
+ * (type minus one, ceiling 0x63) onto case handlers. The genuine
+ * recursion rule at 0x4c46fd: when the handler leaves local four at one
+ * the dispatcher re-invokes itself for the next record - events that fire
+ * blocking screens leave it zero so processing stops until the player
+ * continues. Type 0xa routes to case five: network-mismatch skips with
+ * local four set, otherwise FUN_00425900(0xa) fires (controlled). */
 static void gpm2_boot_calendar_dispatch(void) {
+    int32_t local4 = 0;
     gpm2_input.byte5ca094++;
     if (gpm2_input.byte5ca094 >= gpm2_input.byte5ca008) {
         int32_t context = 1;
@@ -8320,10 +8327,46 @@ static void gpm2_boot_calendar_dispatch(void) {
     {
         int32_t type = gpm2_input.calendar_queue[gpm2_input.byte5ca094][0];
         int32_t subject = gpm2_input.calendar_queue[gpm2_input.byte5ca094][1];
+        static const uint8_t typetable[0x64] = {
+            0x00, 0x00, 0x00, 0x00, 0x1b, 0x01, 0x02, 0x03, 0x04, 0x05, 0x1b, 0x06,
+            0x07, 0x07, 0x07, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
+            0x10, 0x1b, 0x11, 0x1b, 0x12, 0x13, 0x14, 0x1b, 0x15, 0x16, 0x17, 0x18,
+            0x1b, 0x19, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b,
+            0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b,
+            0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b,
+            0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b,
+            0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b, 0x1b,
+            0x1b, 0x1b, 0x1b, 0x1a
+        };
+        int32_t key = type - 1;
+        int32_t case_index = 0x1b;
         gpm2_input.word6dc7e0 = (int16_t)subject;
-        gpm2_input_tracef("calendar_event cursor=%d type=%d subject=%d context=%d controlled=1",
+        if (key >= 0 && key < 0x64) {
+            case_index = typetable[key];
+        }
+        gpm2_input_tracef("calendar_event cursor=%d type=%d subject=%d context=%d case=%d",
                           gpm2_input.byte5ca094, type, subject,
-                          gpm2_input.calendar_queue[gpm2_input.byte5ca094][2]);
+                          gpm2_input.calendar_queue[gpm2_input.byte5ca094][2], case_index);
+        if (case_index == 5) {
+            /* Type 0xa - what the race-weekend build appends. Single-player
+             * flat state has the network-mismatch flag clear, so the event
+             * handler fires and processing stops (no recursion). */
+            gpm2_input_tracef("calendar_type10_event target=FUN_00425900 arg=0xa controlled=1 stop=1");
+            local4 = 0;
+        } else if (case_index == 0x1b) {
+            gpm2_input_tracef("calendar_event_unmapped type=%d skip=1", type);
+            local4 = 1;
+        } else if (case_index == 0x1a) {
+            gpm2_input_tracef("calendar_event_seasonend type=100 target=FUN_004bc0b0 controlled=1");
+            local4 = 0;
+        } else {
+            gpm2_input_tracef("calendar_event_case case=%d controlled=1", case_index);
+            local4 = 0;
+        }
+        if (local4 == 1) {
+            gpm2_input_tracef("calendar_recurse cursor=%d", gpm2_input.byte5ca094);
+            gpm2_boot_calendar_dispatch();
+        }
     }
 }
 

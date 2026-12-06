@@ -13881,6 +13881,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # inc byte ds:0x5ca094 - dispatcher cursor increment before dispatch
         self.assert_bytes_at_va(0x004C3E03, bytes.fromhex("fe 05 94 a0 5c 00"))
 
+    def test_caltype_dec_4c45f8_oracle_bytes(self):
+        # dec [ebp-0x10c]; cmp 0x63; ja - type minus one ceiling 99
+        self.assert_bytes_at_va(0x004C45F8, bytes.fromhex("ff 8d f4 fe ff ff 83 bd f4 fe ff ff 63 0f 87"))
+
+    def test_caltype_indirect_4c461c_oracle_bytes(self):
+        # jmp [eax*4+0x4c4623] - compressed event-type dispatch
+        self.assert_bytes_at_va(0x004C461C, bytes.fromhex("ff 24 85 23 46 4c"))
+
+    def test_caltype10_call_4c421e_oracle_bytes(self):
+        # push 0xa; call 0x425900 - type-0xa handler invocation
+        self.assert_bytes_at_va(0x004C421E, bytes.fromhex("6a 0a e8 db 16 f6 ff"))
+
+    def test_calrecurse_4c4707_oracle_bytes(self):
+        # call 0x4c3df0 - the recursion when local4==1
+        self.assert_bytes_at_va(0x004C4707, bytes.fromhex("e8 e4 f6 ff ff"))
+
 
 if __name__ == "__main__":
     unittest.main()
