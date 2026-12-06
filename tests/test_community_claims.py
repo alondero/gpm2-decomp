@@ -372,6 +372,12 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041D47F, bytes.fromhex("8a 80 b5 d4 41 00"))
         self.assert_bytes_at_va(0x0041D48A, bytes.fromhex("ff 24 85 91 d4 41 00"))
 
+        # FUN_0041c8d0 entry three staff-stat increment: the 0x32 cap
+        # compare, the byte-0x6b3d28 write and the word increment.
+        self.assert_bytes_at_va(0x0041CC88, bytes.fromhex("83 f8 32"))
+        self.assert_bytes_at_va(0x0041CC91, bytes.fromhex("c6 05 28 3d 6b 00 01"))
+        self.assert_bytes_at_va(0x0041CCB4, bytes.fromhex("66 ff 84 41 4c 3d 6b"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed

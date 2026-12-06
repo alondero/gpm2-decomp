@@ -122,6 +122,7 @@ typedef struct {
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t part_stat_table[15 * 0x60];
     uint8_t byte6e9328;
+    uint8_t staff_stat_tables[4][24 * 76];
     uint8_t driver_stat_table[0x2000];
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
@@ -6087,8 +6088,31 @@ static void gpm2_boot_team_menu_action(void) {
         gpm2_input_tracef("team_menu_action_case case=2 row=%d target=staffvalue cascade controlled=1",
                           6 - control);
     } else if (control >= 7 && control <= 11) {
-        gpm2_input_tracef("team_menu_action_case case=3 row=%d target=staffstat cascade controlled=1",
-                          10 - control);
+        /* Oracle entry three at 0x41cc52: the mode byte selects one of
+         * four staff-stat tables (0x6b3d4c/0x6ac4fc/0x6ad16c/0x69d25e for
+         * modes 4/5/6/7). The word at personnel index times 76 plus row
+         * times two - row computed as ten minus the control - increments
+         * when below 0x32, setting byte 0x6b3d28; the refresh chain
+         * FUN_0041e2a0/FUN_0041db30/FUN_0041dcd0 stays controlled. */
+        int32_t row = 10 - control;
+        /* The tables carry a two-record slack bias so the oracle's
+         * negative row arithmetic (control eleven computes row -1)
+         * reads deterministic flat memory instead of running before the
+         * array - the same flat-zero model as every runtime table. */
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 152;
+        uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
+        int32_t value = (int16_t)(statcell[0] | (statcell[1] << 8));
+        gpm2_input_tracef("team_menu_action_case case=3 row=%d mode=%d",
+                          row, (int32_t)gpm2_input.byte6e9328);
+        if (value < 0x32) {
+            value++;
+            statcell[0] = (uint8_t)(value & 0xff);
+            statcell[1] = (uint8_t)((value >> 8) & 0xff);
+            gpm2_input_tracef("team_menu_staffstat row=%d write6b3d28=1 value=%d refresh=chain controlled=1",
+                              row, value);
+        } else {
+            gpm2_input_tracef("team_menu_staffstat row=%d value=%d cap=1", row, value);
+        }
     } else {
         gpm2_input_tracef("team_menu_action_case case=4 control=%d mode=%d target=negotiation controlled=1",
                           control, (int32_t)gpm2_input.byte6e9328);

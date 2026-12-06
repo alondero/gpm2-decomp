@@ -1704,6 +1704,37 @@ def test_team_menu_row0_dispatch(boottrace_process):
     )
 
 
+def test_team_menu_staffstat_increment(boottrace_process):
+    """FUN_0041c8d0 entry three: the staff-stat word at the personnel index
+    times 76 plus row times two increments when below 0x32 with byte
+    0x6b3d28 written, verified through repeated activation."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 410)
+    lines = wait_for_trace(TRACE, "team_menu_staffstat", process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_action FUN_0041c8d0 active=11",
+            "team_menu_action_case case=3 row=-1 mode=4",
+            "team_menu_staffstat row=-1 write6b3d28=1 value=1",
+        ],
+    )
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 410)
+    lines = wait_for_trace_count(TRACE, "team_menu_staffstat row=-1 write6b3d28=1 value=2", 1, process)
+
+
 def test_team_menu_action_routing(boottrace_process):
     """FUN_0041c8d0 compressed-table routing. The oracle increments the
     active control and routes through the byte sub-table: controls 2-6
