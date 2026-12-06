@@ -2790,15 +2790,21 @@ def test_race_cars_move_along_the_track(boottrace_process):
             "race_track_scan",
         ],
     )
-    for _ in range(1300):
+    for _ in range(2600):
         post_key(hwnd, 0x113, 1)
-    wait_for_trace(TRACE, "race_progress minute=2", process, timeout=20)
+    wait_for_trace(TRACE, "race_progress minute=4", process, timeout=20)
     text = TRACE.read_text(encoding="latin-1")
     positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=(-?\d+)", text)]
     states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", text)]
-    assert len(positions) >= 2, f"expected at least two progress reports, got {positions}"
-    assert positions[-1] > positions[0], f"car zero did not advance: {positions}"
+    assert len(positions) >= 4, f"expected at least four progress reports, got {positions}"
+    assert positions[1] > positions[0], f"car zero did not advance: {positions}"
+    assert positions[2] > positions[1], f"car zero stopped advancing: {positions}"
     assert any(s == 8 for s in states), f"car zero never in normal driving state: {states}"
+    # Lap progression: at 1140 positions per race minute car zero crosses
+    # the 4344-length track during minute four; the wrap arithmetic in the
+    # movement integration must return the position to the track start.
+    wrapped = any(positions[i + 1] < positions[i] for i in range(len(positions) - 1))
+    assert wrapped, f"car zero never wrapped past the track end: {positions}"
 
 
 def test_season_loop_closes_through_post_session_continue(boottrace_process):

@@ -8706,8 +8706,12 @@ static void gpm2_boot_race_tick(void) {
         int16_t car0state = (int16_t)(gpm2_input.race_cars[0][6] | (gpm2_input.race_cars[0][7] << 8));
         gpm2_input_tracef("race_minute minute=%d tickcount=%d",
                           gpm2_input.race_minute_word, gpm2_input.race_tick_count);
-        gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d",
-                          gpm2_input.race_minute_word, car0pos, car0state);
+        {
+            int16_t car1pos = (int16_t)(gpm2_input.race_cars[1][4] | (gpm2_input.race_cars[1][5] << 8));
+            int16_t car25pos = (int16_t)(gpm2_input.race_cars[25][4] | (gpm2_input.race_cars[25][5] << 8));
+            gpm2_input_tracef("race_progress minute=%d car0pos=%d car0state=%d car1pos=%d car25pos=%d",
+                              gpm2_input.race_minute_word, car0pos, car0state, car1pos, car25pos);
+        }
     }
 }
 
