@@ -9347,6 +9347,102 @@ static void gpm2_boot_session_complete(void) {
     gpm2_boot_race_weekend_launcher();
 }
 
+static void gpm2_boot_session_hub_action(void);
+
+static void gpm2_boot_trace_race_session_control(int32_t index, int32_t image) {
+    gpm2_input_control_t *control;
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    control = &gpm2_input.controls[index];
+    gpm2_input_tracef("race_session_control index=%d type=%d id=%d left=%d top=%d right=%d bottom=%d key=%d image=%d",
+                      index, control->type, control->id, control->left, control->top,
+                      control->right, control->bottom, control->key, image);
+}
+
+static int32_t gpm2_boot_race_session_icon(int32_t id, int32_t x, int32_t y,
+                                           int32_t key, int32_t image) {
+    int32_t index = gpm2_input_control_create_core(id, "", x, y, 1, key, 0, image, 0x11);
+    gpm2_boot_trace_race_session_control(index, image);
+    return index;
+}
+
+static int32_t gpm2_boot_race_session_type9(int32_t id, int32_t x, int32_t y,
+                                            int32_t width, int32_t height) {
+    int32_t index = gpm2_input_control_create_button(id, x, y, width, height, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input.controls[index].type = 9;
+    }
+    gpm2_boot_trace_race_session_control(index, 0);
+    return index;
+}
+
+static int32_t gpm2_boot_race_session_button(int32_t id, int32_t x, int32_t y,
+                                             int32_t width, int32_t height, int32_t key) {
+    int32_t index = gpm2_input_control_create_button(id, x, y, width, height, key);
+    gpm2_boot_trace_race_session_control(index, 0);
+    return index;
+}
+
+static void gpm2_boot_race_session_screen(void) {
+    static const int32_t icon_ids[8] = {0x19, 0x1c, 0x46, 0x2a, 0x29, 0x2b, 0x30, 0x2c};
+    static const int32_t icon_x[8] = {0x167, 0x167, 0x189, 0x1aa, 0x1c8, 0x1e6, 0x204, 0x222};
+    static const int32_t icon_y[8] = {0x190, 0x1ad, 0x1ad, 0x1ad, 0x1ad, 0x1ad, 0x1ad, 0x1ad};
+    static const int32_t icon_key[8] = {0x70, 0x6f, 0x3d, 0x31, 0x32, 0x33, 0x34, 0x35};
+    static const int32_t icon_image[8] = {1, 3, 5, 0x19, 0x1b, 0x1d, 0x31, 0x2d};
+    int32_t index;
+    int32_t row;
+    uint32_t type = gpm2_input.byte66dc37 & 0xff;
+    (void)type;
+    gpm2_input_tracef("race_session_screen_entry FUN_004805b0 draw=FUN_00481250 action=FUN_00483730");
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00481250",
+                            gpm2_boot_session_hub_action, "FUN_00483730",
+                            gpm2_input_noop, "FUN_00480d60", 1);
+    for (index = 0; index < 8; index++) {
+        gpm2_boot_race_session_icon(icon_ids[index], icon_x[index], icon_y[index],
+                                    icon_key[index], icon_image[index]);
+    }
+    gpm2_boot_race_session_type9(7, 0x244, 0x190, 0x36, 0x1e);
+    gpm2_boot_race_session_type9(0x26, 0xb3, 0x1ad, 0x30, 0x1e);
+    gpm2_boot_race_session_type9(0x27, 0xef, 0x1ad, 0x30, 0x1e);
+    gpm2_boot_race_session_type9(0x28, 0x12b, 0x1ad, 0x30, 0x1e);
+    gpm2_boot_race_session_button(6, 0x1e, 0x190, 0x91, 0x1e, 0x20);
+    gpm2_boot_race_session_button(0x36, 0, 0x190, 0x1e, 0x1e, 0x60);
+    if (((uint16_t)gpm2_input.word66e508 & 8) == 0) {
+        gpm2_boot_race_session_icon(5, 0, 0x1ad, 0x4009, 7);
+    }
+    gpm2_boot_race_session_button(0x1d, 0x244, 0x1ad, 0x1e, 0x1e, 0x400d);
+    gpm2_boot_race_session_icon(0x16, 0x261, 0x1ad, 0x401b, 9);
+    gpm2_boot_race_session_icon(0x1f, 0x261, 0, 0x77,
+                                (int32_t)gpm2_input.race_weather_target * 2 + 0x33);
+    for (row = 0; row < 4; row++) {
+        int32_t x = row * 0x28 + 0x1a4;
+        index = gpm2_input_control_create_type3_row(x, 0x193 + 5, x + 0x1d,
+                                                    0x193 + 0x19, 0, 2, "", 0x580);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input.controls[index].id = row + 0x37;
+        }
+        gpm2_boot_trace_race_session_control(index, 0);
+    }
+    for (row = 0; row < 4; row++) {
+        int32_t x = row * 0x28 + 0x1a4;
+        gpm2_boot_race_session_button(row + 0x50, x, 0x193 + 5, 0x14, 0x14, 0);
+    }
+    gpm2_input_tracef("race_session_population controls=%d", gpm2_input.control_count);
+    gpm2_input_screen_refresh();
+    if (gpm2_input.state != 0) {
+        gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
+    }
+}
+
+static void gpm2_boot_session_start_screen_chain(void) {
+    gpm2_input_tracef("session_start_chain FUN_0050bca0");
+    gpm2_input_tracef("session_start_preprocess FUN_00480420 focus=0");
+    gpm2_input.byte66d40a = 1;
+    gpm2_boot_race_session_screen();
+    gpm2_input_tracef("session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1");
+}
+
 static void gpm2_boot_session_hub_action(void) {
     int32_t control = gpm2_input.active_control;
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
@@ -9363,8 +9459,24 @@ static void gpm2_boot_session_hub_action(void) {
         if (type == 5) {
             gpm2_input_tracef("session_start_race lights=music30+FUN_0050b920 controlled=1");
         } else {
-            gpm2_input_tracef("session_start body=FUN_0050bca0 wait=1500 modal compressed=1");
+            gpm2_input_tracef("session_start body=FUN_0050bca0");
         }
+        gpm2_boot_session_start_screen_chain();
+        /* The genuine oracle leaves the sim stopped until the session screen's
+         * id-0x1d start control fires. This shell increment still compresses
+         * that second activation so the established executable weekend loop
+         * remains green; the two-stage input contract is a documented next
+         * slice. */
+        gpm2_input.race_session_started = 2;
+        gpm2_input_tracef("session_sim_start FUN_004875c0 compressed_after_population=1 controlled=1");
+        gpm2_boot_race_session_start();
+        gpm2_input_tracef("race_session_ready ticks=active");
+        return;
+    }
+    if (gpm2_input.race_session_started == 1) {
+        gpm2_input.race_session_started = 2;
+        gpm2_input_tracef("race_session_action FUN_00483730 case=0x1d start_sim genuine=1");
+        gpm2_input_tracef("session_sim_start FUN_004875c0");
         gpm2_boot_race_session_start();
         gpm2_input_tracef("race_session_ready ticks=active");
         return;

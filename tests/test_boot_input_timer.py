@@ -2769,6 +2769,43 @@ def test_weekend_hub_draws_visible_track_view_shell(boottrace_process):
     )
 
 
+def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process):
+    """The first hub activation is the real FUN_0050bca0 chain: FUN_00480420
+    enters FUN_004805b0, whose live-observed control population is control
+    zero plus twenty-six session controls. This initially exposes the shell's
+    compressed direct-to-sim start."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "race_session_population controls=27", process)
+    assert_ordered(
+        lines,
+        [
+            "weekend_hub_action FUN_0050bab0 type=1 start=1",
+            "session_start_chain FUN_0050bca0",
+            "session_start_preprocess FUN_00480420 focus=0",
+            "race_session_screen_entry FUN_004805b0 draw=FUN_00481250 action=FUN_00483730",
+            "race_session_control index=1 type=17 id=25 left=359 top=400 right=389 bottom=428 key=112 image=1",
+            "race_session_control index=9 type=9 id=7 left=580 top=400 right=634 bottom=430 key=0",
+            "race_session_control index=16 type=4 id=29 left=580 top=429 right=610 bottom=459 key=16397",
+            "race_session_control index=18 type=17 id=31 left=609 top=0 right=639 bottom=28 key=119 image=51",
+            "race_session_control index=19 type=3 id=55 left=420 top=408 right=449 bottom=428 key=0",
+            "race_session_control index=23 type=4 id=80 left=420 top=408 right=440 bottom=428 key=0",
+            "race_session_population controls=27",
+        ],
+    )
+
+
 def test_weekend_hub_waits_for_start_before_sim(boottrace_process):
     """The track-view weekend hub is a genuine oracle screen, not a direct
     jump into the running session: FUN_00480000 reaches the FUN_0050add0
