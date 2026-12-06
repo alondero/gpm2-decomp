@@ -122,7 +122,8 @@ typedef struct {
     uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t part_stat_table[15 * 0x60];
     uint8_t byte6e9328;
-    uint8_t staff_stat_tables[4][24 * 76];
+    uint8_t staff_stat_tables[4][0x20 + 32 * 76];
+    uint32_t stat_aggregate_table[42];
     uint8_t staff_snapshot_words[10];
     uint8_t staff_snapshot_dwords[20];
     uint8_t driver_stat_table[0x2000];
@@ -6119,7 +6120,7 @@ static void gpm2_boot_team_menu_action(void) {
         int32_t row_a = 6 - control;
         int32_t apply = 0;
         int32_t parsed = atoi(gpm2_input.controls[control].text);
-        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
         uint8_t *record = table + gpm2_input.dword6e8b04 * 76 + 10;
         int32_t stored_a = (int32_t)((uint32_t)record[row_a * 4] |
                                      ((uint32_t)record[row_a * 4 + 1] << 8) |
@@ -6173,7 +6174,7 @@ static void gpm2_boot_team_menu_action(void) {
          * when below 0x32, setting byte 0x6b3d28; the refresh chain
          * FUN_0041e2a0/FUN_0041db30/FUN_0041dcd0 stays controlled. */
         int32_t row = 10 - control;
-        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
         uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
         int32_t value = (int16_t)(statcell[0] | (statcell[1] << 8));
         gpm2_input_tracef("team_menu_action_case case=3 row=%d mode=%d",
@@ -6201,7 +6202,7 @@ static void gpm2_boot_team_menu_action(void) {
         int32_t scan;
         int32_t total = 0;
         int32_t aggrow;
-        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
         uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
         int32_t word = (int16_t)(statcell[0] | (statcell[1] << 8));
         if (word <= 0) {
@@ -6285,7 +6286,7 @@ static void gpm2_boot_team_menu_action(void) {
          * discarding the screen's edits. Argument one snapshots in the
          * other direction. */
         int32_t row;
-        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
         for (row = 0; row < 5; row++) {
             uint8_t *statcell = table + gpm2_input.dword6e8b04 * 76 + row * 2;
             uint8_t *valuecell = table + gpm2_input.dword6e8b04 * 76 + 10 + row * 4;
@@ -6318,11 +6319,82 @@ static void gpm2_boot_team_menu_action(void) {
     }
 }
 
+/* FUN_0041e2a0 - the staff-stat aggregation invoked on every team-menu
+ * entry. Seven rows scan all 32 personnel records of the mode-indexed
+ * table: rows zero through four read the row's dword maximum at record
+ * plus row times four plus ten and the signed current word at record
+ * plus row times two; rows five and six read dword pairs at the fixed
+ * earlier record offsets minus twenty-four/minus eight and minus
+ * twenty/minus four relative to the word base. The scan tracks the
+ * minimum and maximum of both quantities and writes six dwords per row
+ * into the table at 0x6b7430: min-max, max-max, max range, min-current,
+ * max-current, current range. Modes outside four through seven skip the
+ * table read entirely in the oracle (aggregating uninitialized stack,
+ * unreachable here because the entry only runs modes four through
+ * seven). */
+static void gpm2_staff_stat_aggregate(void) {
+    uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
+    int32_t row;
+    int32_t out = 0;
+    for (row = 0; row < 7; row++) {
+        int32_t minmax = 0xf423f;
+        int32_t maxmax = 0;
+        int32_t mincur = 0x7f;
+        int32_t maxcur = 0;
+        int32_t p;
+        for (p = 0; p < 32; p++) {
+            int32_t maxd;
+            int32_t cur;
+            const uint8_t *record = table + p * 76;
+            if (row < 5) {
+                maxd = (int32_t)((uint32_t)record[row * 4 + 10] |
+                                 ((uint32_t)record[row * 4 + 11] << 8) |
+                                 ((uint32_t)record[row * 4 + 12] << 16) |
+                                 ((uint32_t)record[row * 4 + 13] << 24));
+                cur = (int16_t)(record[row * 2] | (record[row * 2 + 1] << 8));
+            } else if (row == 5) {
+                maxd = (int32_t)((uint32_t)record[-0x18] |
+                                 ((uint32_t)record[-0x17] << 8) |
+                                 ((uint32_t)record[-0x16] << 16) |
+                                 ((uint32_t)record[-0x15] << 24));
+                cur = (int32_t)((uint32_t)record[-8] |
+                                ((uint32_t)record[-7] << 8) |
+                                ((uint32_t)record[-6] << 16) |
+                                ((uint32_t)record[-5] << 24));
+            } else {
+                maxd = (int32_t)((uint32_t)record[-0x14] |
+                                 ((uint32_t)record[-0x13] << 8) |
+                                 ((uint32_t)record[-0x12] << 16) |
+                                 ((uint32_t)record[-0x11] << 24));
+                cur = (int32_t)((uint32_t)record[-4] |
+                                ((uint32_t)record[-3] << 8) |
+                                ((uint32_t)record[-2] << 16) |
+                                ((uint32_t)record[-1] << 24));
+            }
+            if (maxd < minmax) minmax = maxd;
+            if (maxd > maxmax) maxmax = maxd;
+            if (cur < mincur) mincur = cur;
+            if (cur > maxcur) maxcur = cur;
+        }
+        gpm2_input.stat_aggregate_table[out++] = (uint32_t)minmax;
+        gpm2_input.stat_aggregate_table[out++] = (uint32_t)maxmax;
+        gpm2_input.stat_aggregate_table[out++] = (uint32_t)(maxmax - minmax);
+        gpm2_input.stat_aggregate_table[out++] = (uint32_t)mincur;
+        gpm2_input.stat_aggregate_table[out++] = (uint32_t)maxcur;
+        gpm2_input.stat_aggregate_table[out++] = (uint32_t)(maxcur - mincur);
+        if (maxcur != 0 || mincur != 0 || maxmax != 0) {
+            gpm2_input_tracef("team_menu_aggregate row=%d minmax=%d maxmax=%d mincur=%d maxcur=%d",
+                              row, minmax, maxmax, mincur, maxcur);
+        }
+    }
+    gpm2_input_tracef("team_menu_aggregate FUN_0041e2a0 rows=7 written=42");
+}
+
 static void gpm2_boot_team_menu_entry(int32_t mode) {
     int32_t result;
     gpm2_input.byte6e9328 = (uint8_t)mode;
     gpm2_input_tracef("team_menu_entry FUN_0041b090 mode=%d", mode);
-    gpm2_input_tracef("team_menu_entry_init target=FUN_0041e2a0 controlled=1");
+    gpm2_staff_stat_aggregate();
     if (mode == 4) {
         result = gpm2_boot_personnel_scan(&gpm2_input.personnel_records1[0][1], GPM2_PERSONNEL_RECORD_BYTES, (int32_t)gpm2_input.word6dc7e0);
         gpm2_input_tracef("team_menu_lookup team=%d result=%d target=FUN_00441650",
@@ -6348,7 +6420,7 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
          * five stat words into 0x53e018 and the five value dwords into
          * 0x53e030, the original values escape later restores. */
         int32_t snaprow;
-        uint8_t *snaptable = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+        uint8_t *snaptable = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
         for (snaprow = 0; snaprow < 5; snaprow++) {
             uint8_t *statcell = snaptable + gpm2_input.dword6e8b04 * 76 + snaprow * 2;
             uint8_t *valuecell = snaptable + gpm2_input.dword6e8b04 * 76 + 10 + snaprow * 4;
@@ -6390,7 +6462,7 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
          * rows are genuinely controls 6-10, the value rows 11-15 and the
          * keyed controls 16-18. */
         for (row = 0; row < 5; row++) {
-            uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3];
+            uint8_t *table = gpm2_input.staff_stat_tables[gpm2_input.byte6e9328 & 3] + 0x20;
             int32_t value = (int32_t)(uint32_t)(
                 table[gpm2_input.dword6e8b04 * 76 + (4 - row) * 4 + 10] |
                 (table[gpm2_input.dword6e8b04 * 76 + (4 - row) * 4 + 11] << 8));

@@ -1847,6 +1847,44 @@ def test_team_menu_row1_mode5_staffstat_table(boottrace_process):
     )
 
 
+def test_team_menu_aggregate_tracks_incremented_stat(boottrace_process):
+    """FUN_0041e2a0: the entry aggregation scans all 32 personnel records
+    per stat row and tracks min/max of the current words - after the
+    row-zero increment raises one record's row-four word to one, the
+    re-entered aggregation reports maxcur one for row four."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    wait_for_trace(TRACE, "team_menu_ready mode=11", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 185, 272)
+    post_mouse(hwnd, WM_LBUTTONUP, 185, 272)
+    wait_for_trace(TRACE, "team_menu_staffstat row=4 write6b3d28=1 value=1", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 410)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 410)
+    wait_for_trace_count(TRACE, "main_interface_entry FUN_0040b0a0", 2, process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 50)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 50)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 570, 90)
+    post_mouse(hwnd, WM_LBUTTONUP, 570, 90)
+    lines = wait_for_trace_count(TRACE, "team_menu_aggregate row=4", 1, process)
+    assert_ordered(
+        lines,
+        [
+            "team_menu_aggregate FUN_0041e2a0 rows=7 written=42",
+            "team_menu_aggregate row=4 minmax=0 maxmax=0 mincur=0 maxcur=1",
+        ],
+    )
+
+
 def test_team_menu_keyindex_dialog_gate(boottrace_process):
     """FUN_0041c8d0 entry eight: the keyindex control reads the team
     record personnel-slot byte at 0x30 + 52 * (mode - 4) - byte 0x21
@@ -1981,7 +2019,7 @@ def test_team_menu_row0_entry_prelude(boottrace_process):
         [
             "team_menu_entry_row0 write6e9328=4 target=FUN_0041b090",
             "team_menu_entry FUN_0041b090 mode=4",
-            "team_menu_entry_init target=FUN_0041e2a0 controlled=1",
+            "team_menu_aggregate FUN_0041e2a0 rows=7 written=42",
             "team_menu_lookup team=0 result=0 target=FUN_00441650",
         ],
     )

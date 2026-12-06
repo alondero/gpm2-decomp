@@ -464,6 +464,16 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0041D3A7, bytes.fromhex("83 f8 21"))
         self.assert_bytes_at_va(0x0041D40F, bytes.fromhex("68 01 22 00 00"))
 
+        # FUN_0041e2a0 staff-stat aggregation: the loop bounds seven and
+        # thirty-two, the min/max initializer 0xf423f, the mode dispatch
+        # and the aggregate-table write.
+        self.assert_bytes_at_va(0x0041E2BF, bytes.fromhex("83 7d ec 07"))
+        self.assert_bytes_at_va(0x0041E2C9, bytes.fromhex("c7 45 f4 3f 42 0f 00"))
+        self.assert_bytes_at_va(0x0041E2F4, bytes.fromhex("83 7d dc 20"))
+        self.assert_bytes_at_va(0x0041E6A4, bytes.fromhex("83 6d d4 04"))
+        self.assert_bytes_at_va(0x0041E6B5, bytes.fromhex("ff 24 85 bc e6 41 00"))
+        self.assert_bytes_at_va(0x0041E71F, bytes.fromhex("89 04 8d 30 74 6b 00"))
+
     def test_row3_stat_read_addressing(self):
         # FUN_0046a260 stat sprintf: team times 432 through lea x3, lea x9,
         # shl 4 plus car times 144 through lea x9, shl 4, then a movsx signed
