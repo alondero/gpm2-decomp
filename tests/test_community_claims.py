@@ -677,6 +677,13 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004A8EA9, bytes.fromhex("d3 e0 09 45 fc e9 7f ff ff ff 8b 45"))
         self.assert_bytes_at_va(0x004A8ED2, bytes.fromhex("81 4d fc 00 00 00 10 c7 45 f4"))
 
+    def test_type8_race_screen_action_dispatch_bytes(self):
+        self.assert_bytes_at_va(0x004C4279, bytes.fromhex("e8 d2 43 02 00 e9 74 04"))
+        self.assert_bytes_at_va(0x004E8D09, bytes.fromhex("a1 10 76 71 00 89 45 f8 e9"))
+        self.assert_bytes_at_va(0x004E8D6E, bytes.fromhex("83 7d f4 00 0f 84 ce ff ff ff 83 7d"))
+        self.assert_bytes_at_va(0x004E8D5A, bytes.fromhex("6a 01 e8 9f 72 f9 ff 83 c4 04"))
+        self.assert_bytes_at_va(0x00483E1D, bytes.fromhex("a8 08 0f 84 0a"))
+
     def test_calendar_generation_static_call_inventory(self):
         target = 0x004C3C40
         hits = []
