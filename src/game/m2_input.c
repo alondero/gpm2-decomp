@@ -9052,6 +9052,8 @@ static void gpm2_boot_race_session_setup(void) {
  * the End Session dialog) ends the session, tears down the tick
  * registration and enters the post-session screen. */
 static void gpm2_boot_post_session_screen(void);
+static void gpm2_boot_race_session_screen(void);
+static void gpm2_boot_race_session_setup(void);
 static void gpm2_boot_race_session_action(void) {
     int32_t control = gpm2_input.active_control;
     if (control == 0) {
@@ -9062,6 +9064,23 @@ static void gpm2_boot_race_session_action(void) {
     gpm2_input_tracef("race_session_end tickcount=%d minute=%d timer1_close genuine=teardown",
                       gpm2_input.race_tick_count, gpm2_input.race_minute_word);
     gpm2_input_timer1_close_slot0();
+    /* Genuine progression arithmetic: the session type byte 0x66dc37
+     * increments as each session completes (oracle inc pinned at
+     * 0x4aa06d in post-session processing and at 0x50bec6 in a session
+     * body). The genuine hub then re-enters the weekend with the
+     * continuation argument; the shell compresses the hub into direct
+     * session chaining - types one through five run their sessions in
+     * sequence, and the type reaching six closes the weekend into the
+     * post-session path. The compression is documented; the increment
+     * itself mirrors oracle arithmetic. */
+    gpm2_input.byte66dc37 = (gpm2_input.byte66dc37 + 1) & 0xff;
+    gpm2_input_tracef("write_session_type inc byte66dc37=%d", (int)gpm2_input.byte66dc37);
+    if (gpm2_input.byte66dc37 >= 2 && gpm2_input.byte66dc37 <= 5) {
+        gpm2_input_tracef("race_weekend_continuation arg=2 compressed_hub=1 controlled=1");
+        gpm2_boot_race_session_setup();
+        gpm2_boot_race_session_screen();
+        return;
+    }
     gpm2_boot_post_session_screen();
 }
 

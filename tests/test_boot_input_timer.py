@@ -2707,8 +2707,14 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
     wait_for_trace(TRACE, "race_session_ready", process)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
+    # The genuine weekend progression chains sessions one through five:
+    # each end-session click increments byte66dc37 and re-enters the next
+    # session, so the post-session screen arrives after the fifth end.
+    for _ in range(5):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
     assert_ordered(
         lines,
@@ -2720,6 +2726,7 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
             "race_weekend_session bit3=0",
             "race_session_screen body=FUN_0050cd80",
             "race_session_end",
+            "write_session_type inc byte66dc37=6",
             "post_session_screen FUN_004a77e0",
         ],
     )
@@ -2805,6 +2812,47 @@ def test_race_cars_move_along_the_track(boottrace_process):
     # movement integration must return the position to the track start.
     wrapped = any(positions[i + 1] < positions[i] for i in range(len(positions) - 1))
     assert wrapped, f"car zero never wrapped past the track end: {positions}"
+
+
+def test_weekend_session_type_progresses_across_sessions(boottrace_process):
+    """Weekend progression: the oracle increments byte66dc37 as each
+    session completes (pinned at 0x4aa06d/0x50bec6). Ending the first
+    free-practice session must advance the type to two and re-enter the
+    next session of the same weekend rather than closing the weekend -
+    the genuine continuation shape, compressed in the shell to direct
+    session chaining (the hub itself remains a frontier)."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "race_session_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "write_session_type inc byte66dc37=2", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_end",
+            "write_session_type inc byte66dc37=2",
+        ],
+    )
+    import time as _time
+    deadline = _time.time() + 10
+    while _time.time() < deadline:
+        text = TRACE.read_text(encoding="latin-1")
+        if text.count("race_session_ready") >= 2:
+            break
+        _time.sleep(0.3)
+    assert text.count("race_session_ready") >= 2, (
+        "the weekend did not re-enter a second session after practice ended"
+    )
 
 
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
@@ -2943,7 +2991,9 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(4):
+    # Three enters walk transport/session-select into the first session;
+    # five more end each session of the weekend progression in turn.
+    for _ in range(8):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
