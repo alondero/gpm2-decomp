@@ -14045,3 +14045,44 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class WeekendEntryChainEvidenceTests(unittest.TestCase):
+    """Pins for the race-weekend entry chain decoded in the live-oracle session:
+
+    FUN_00518d50 (oracle 0x518d50) is the outside-calendar race-weekend chain:
+    it writes byte 0x6b3d28 and word 0x66d250, calls the post-session preamble
+    FUN_004a7780 and FUN_0051fad0, enters the race weekend FUN_00480000(2)
+    (arg 2 sets mode bit 3), then runs FUN_004f9db0(2) and exits to the main
+    interface FUN_0040b0a0 when its result is -1. The transport/confirmation
+    dispatcher near oracle 0x443700 branches on dword 0x69c998 between the two
+    pre-race session starts and on dword 0x66d1a4 for the cancel path.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        offset = text_file_offset(va)
+        actual = self.data[offset:offset + len(expected)]
+        self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
+
+    def test_weekend_chain_entry_calls_race_weekend_arg2(self):
+        # push 2 ; call FUN_00480000 inside FUN_00518d50
+        self.assert_bytes_at_va(0x00518D84, bytes.fromhex("6a 02 e8 75 72 f6 ff"))
+
+    def test_transport_dispatcher_pre_race_branches(self):
+        # dword 0x69c998 == 0 enters session-type-2 start FUN_0043cc80
+        self.assert_bytes_at_va(0x0044370B, bytes.fromhex("e8 70 95 ff ff"))
+        # nonzero enters session-type-1 start FUN_00443f30
+        self.assert_bytes_at_va(0x00443715, bytes.fromhex("e8 16 08 00 00"))
+
+    def test_transport_cancel_clears_session_word(self):
+        # mov word [0x645d02], 0 on the cancel branch (dword 0x66d1a4 == 1)
+        self.assert_bytes_at_va(0x0044372C, bytes.fromhex("66 c7 05 02 5d 64 00 00 00"))
+
+    def test_transport_default_enters_weekend_chain(self):
+        # push 0 ; push 0 ; call FUN_00518d50 when not cancelling
+        self.assert_bytes_at_va(0x00443749, bytes.fromhex("6a 00 6a 00 e8 fe 55 0d 00"))
