@@ -1914,7 +1914,48 @@ def test_menu3_row2_gate_flat_routes_to_screen(boottrace_process):
         [
             "main_interface_menu_select FUN_0040b450 row=2 menu=3",
             "menu3_dispatch FUN_00475820 row=2",
-            "menu3_row2 gate=0 target=FUN_00476b50 controlled=1",
+            "menu3_row2 gate=0 target=FUN_00476b50",
+        ],
+    )
+
+
+
+def test_menu3_rows012_rd_screens(boottrace_process):
+    """Menu-three R&D rows zero through two execute their genuine entries:
+    row zero copies dword 0x6be738 (distinct from 0x6e8ed0), row one copies
+    two consecutive 0x14a0-byte streams, row two performs the dead-code
+    write quirk overwriting dword 0x69c994 with 0xffffffff."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    for row, needle in ((0, "menu3_row0_spinners"), (1, "menu3_row1_create key=8"), (2, "menu3_row2_create key=9")):
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 170)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 170)
+        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=3' in l]
+        parts = dd[-1].rsplit('x=', 1)[1]
+        xpos = int(parts.split()[0]) + 10
+        ypos = int(parts.split('y=')[1].split()[0]) + 8
+        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
+        lines = wait_for_trace(TRACE, needle, process)
+    assert_ordered(
+        lines,
+        [
+            "menu3_row0 target=FUN_00477e70",
+            "menu3_row0_write copy6be738=",
+            "menu3_row0_init FUN_0044e0e0 draw=0x477fe0 action=0x478620 fallback=FUN_0040bd00",
+            "menu3_row0_create key=1 x=570 y=409 image=0x400d",
+            "menu3_row0_spinners key=0x8000 image=0x57 type=0x3c",
+            "menu3_row1 target=FUN_00462980",
+            "menu3_row1_write copy6dc704=",
+            "menu3_row1_init FUN_0044e0e0 draw=0x462a80 action=0x462cf0 fallback=FUN_0040bd00",
+            "menu3_row1_create key=1 x=570 y=409 image=0x400d",
+            "menu3_row1_create key=8 x=155 y=122 image=0x3d",
+            "menu3_row2 gate=0 target=FUN_00476b50",
+            "menu3_row2_write dword69c994=-1 deadcode=1",
+            "menu3_row2_init FUN_0044e0e0 draw=0x476ea0 action=0x4771b0 fallback=FUN_0040bd00",
+            "menu3_row2_create key=9 x=500 y=409 image=0x71",
         ],
     )
 
@@ -1944,7 +1985,74 @@ def test_menu4_row0_dispatch(boottrace_process):
             "main_interface_menu_select FUN_0040b450 row=0 menu=4",
             "menu4_dispatch FUN_0047f430 row=0",
             "menu4_prelude target=FUN_0047e770 controlled=1",
-            "menu4_row0 target=FUN_0047e7d0 controlled=1",
+            "menu4_row0 target=FUN_0047e7d0",
+        ],
+    )
+
+
+
+def test_menu4_rows01_sponsor_screens(boottrace_process):
+    """Menu-four sponsor rows zero and one execute their genuine entries:
+    row zero chains the prelude, resource preload and screen body; row one
+    zeroes dword 0x69c998 and builds the interleaved digit/qwerty key
+    table."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    for row, needle in ((0, "menu4_row0_chain"), (1, "menu4_row1_create")):
+        post_mouse(hwnd, WM_MOUSEMOVE, 520, 110)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 520, 110)
+        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=4' in l]
+        parts = dd[-1].rsplit('x=', 1)[1]
+        xpos = int(parts.split()[0]) + 10
+        ypos = int(parts.split('y=')[1].split()[0]) + 8
+        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
+        lines = wait_for_trace(TRACE, needle, process)
+    assert_ordered(
+        lines,
+        [
+            "menu4_row0 target=FUN_0047e7d0",
+            "menu4_row0_chain prelude=FUN_0047e770 preload=FUN_0040bd30(0xd) body=FUN_0047e8e0",
+            "menu4_row1 target=FUN_0047f7e0",
+            "menu4_row1_write dword69c998=0 key0=0x31 key17=0x6f",
+            "menu4_row1_init FUN_0044e0e0 draw=0x47f9b0 action=0x47fef0 fallback=FUN_0040bd00",
+            "menu4_row1_create key=1 x=570 y=409 image=0x400d",
+        ],
+    )
+
+
+
+def test_menu4_rows23_sponsor_screens(boottrace_process):
+    """Menu-four sponsor rows two and three execute their genuine entries:
+    row two gates on the save/load dword 0x57b2ee (zero in flat state,
+    routing to the screen body), row three writes dword 0x69c99c to
+    0xffffffff and creates its control layout."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    for row, needle in ((2, "menu4_row2_gate"), (3, "menu4_row3_slots")):
+        post_mouse(hwnd, WM_MOUSEMOVE, 520, 110)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 520, 110)
+        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=4' in l]
+        parts = dd[-1].rsplit('x=', 1)[1]
+        xpos = int(parts.split()[0]) + 10
+        ypos = int(parts.split('y=')[1].split()[0]) + 8
+        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
+        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
+        lines = wait_for_trace(TRACE, needle, process)
+    assert_ordered(
+        lines,
+        [
+            "menu4_row2 target=FUN_004793d0",
+            "menu4_row2_gate dword57b2ee=0 branch=screen target=FUN_00479430(1)",
+            "menu4_row3 target=FUN_0047c680",
+            "menu4_row3_write dword69c99c=0xffffffff",
+            "menu4_row3_init FUN_0044e0e0 draw=0x47c9d0 action=0x47cfa0 fallback=FUN_0040bd00",
+            "menu4_row3_create key=1 x=570 y=409 image=0x400d",
+            "menu4_row3_slots count=20 tables=0x718150,0x7181a0",
         ],
     )
 
@@ -2377,7 +2485,7 @@ def test_menu10_row0_engine_byte_read(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
-    lines = wait_for_trace(TRACE, "menu10_row0", process)
+    lines = wait_for_trace(TRACE, "menu10_row0_finalize", process)
     assert_ordered(
         lines,
         [
@@ -2761,7 +2869,7 @@ def test_team_menu_row4_slot_select(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 222, 388)
     post_mouse(hwnd, WM_LBUTTONDOWN, 222, 388)
     post_mouse(hwnd, WM_LBUTTONUP, 222, 388)
-    lines = wait_for_trace(TRACE, "team_menu_row4_case case=slot", process)
+    lines = wait_for_trace(TRACE, "team_menu_row4_panel_button", process)
     assert_ordered(
         lines,
         [

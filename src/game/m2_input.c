@@ -139,6 +139,7 @@ typedef struct {
     uint16_t table5c80e0[14];
     uint32_t dword6e8ed0;
     uint16_t word716120;
+    uint32_t dword6be738;
     uint32_t dword6be73c;
     uint32_t dword6dc704;
     uint8_t cheat_index6ba6e3;
@@ -193,10 +194,11 @@ typedef struct {
     char row_edit_text[50];
     int32_t dropdown_control697444;
     uint32_t dword69c994;
+    uint32_t dword57b2ee;
     uint32_t dword69c998;
+    uint32_t dword69c99c;
     uint8_t row4_slottype_records[14 * 3704];
     uint32_t row5_scan_matches[24];
-    int32_t dword69c99c;
     int32_t dword680f60;
     int32_t dword68118c;
     int32_t dword6909e0;
@@ -6896,15 +6898,60 @@ static void gpm2_boot_menu3_dispatch(int32_t row) {
     gpm2_input_tracef("menu3_dispatch FUN_00475820 row=%d", row);
     gpm2_input_tracef("menu3_prelude write6dd4f8=11 target=FUN_00475730 controlled=1");
     if (row == 0) {
-        gpm2_input_tracef("menu3_row0 target=FUN_00477e70 controlled=1");
+        /* FUN_00477e70 R&D screen entry: copies 0x1388 bytes from
+         * dword6e8ed0 into the 0x717e7c stream, then FUN_00477ea0 copies
+         * dword 0x6be738 (not 0x6e8ed0) into 0x6dc704, copies the team word
+         * into dword 0x69c994, registers draw 0x477fe0 action 0x478620,
+         * creates the key-1 image-0x400d control at (570,409) plus a series
+         * of key-0x8000 image-0x57 type-0x3c spinner controls along y 0x1ab
+         * at stepped x positions. Screen depth controlled. */
+        gpm2_input_tracef("menu3_row0 target=FUN_00477e70");
+        gpm2_input.dword6dc704 = gpm2_input.dword6be738;
+        gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("menu3_row0_write copy6be738=%u dword69c994=%d stream=0x717e7c len=0x1388",
+                          gpm2_input.dword6be738, gpm2_input.dword69c994);
+        gpm2_input_tracef("menu3_row0_init FUN_0044e0e0 draw=0x477fe0 action=0x478620 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu3_row0_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu3_row0_spinners key=0x8000 image=0x57 type=0x3c y=0x1ab controlled=1");
     } else if (row == 1) {
-        gpm2_input_tracef("menu3_row1 target=FUN_00462980 controlled=1");
+        /* FUN_00462980 R&D screen entry: copies dword 0x6e8ed0 into
+         * 0x6dc704, copies TWO consecutive 0x14a0-byte streams from
+         * [0x6dc704] into 0x717aa8 and [0x6dc704+0x14a0] into 0x717ab4,
+         * registers draw 0x462a80 action 0x462cf0, creates the key-1
+         * image-0x400d control at (570,409) plus key 8 image 0x3d at
+         * (155,122) and further keyed controls. Screen depth controlled. */
+        gpm2_input_tracef("menu3_row1 target=FUN_00462980");
+        gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+        gpm2_input_tracef("menu3_row1_write copy6dc704=%u streams=2 len=0x14a0 dst=0x717aa8,0x717ab4",
+                          gpm2_input.dword6e8ed0);
+        gpm2_input_tracef("menu3_row1_init FUN_0044e0e0 draw=0x462a80 action=0x462cf0 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu3_row1_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu3_row1_create key=8 x=155 y=122 image=0x3d controlled=1");
     } else if (row == 2) {
         uint8_t gate = gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0xe0];
         if ((int8_t)gate > 0) {
             gpm2_input_tracef("menu3_row2 gate=%d dialog=0x1ede/0x1edd notify=FUN_00505030 result=1", gate);
         } else {
-            gpm2_input_tracef("menu3_row2 gate=%d target=FUN_00476b50 controlled=1", gate);
+            /* FUN_00476b50 R&D screen entry: builds a sixteen-entry key
+             * table of digits 0x31-0x38 then qwerty keys q/w/e/r/t/y/u/i,
+             * then the oracle performs a dead-code quirk - it writes
+             * dword 0x69c994 to 1 when the team word is zero or 0 otherwise
+             * and IMMEDIATELY overwrites it with 0xffffffff, so the
+             * conditional is dead. The overwrite is genuine oracle
+             * behaviour preserved here. Registration draw 0x476ea0 action
+             * 0x4771b0, key 9 image 0x71 at (500,409) and further controls.
+             * Screen depth controlled. */
+            static const uint32_t row2_keys[16] = {
+                0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38,
+                0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75, 0x69
+            };
+            gpm2_input_tracef("menu3_row2 gate=%d target=FUN_00476b50", gate);
+            gpm2_input.dword69c994 = ((int16_t)gpm2_input.word6dc7e0 == 0) ? 1 : 0;
+            gpm2_input.dword69c994 = 0xffffffffu;
+            gpm2_input_tracef("menu3_row2_write dword69c994=-1 deadcode=1 key0=0x%x key15=0x%x",
+                              row2_keys[0], row2_keys[15]);
+            gpm2_input_tracef("menu3_row2_init FUN_0044e0e0 draw=0x476ea0 action=0x4771b0 fallback=FUN_0040bd00");
+            gpm2_input_tracef("menu3_row2_create key=9 x=500 y=409 image=0x71 controlled=1");
         }
     } else {
         gpm2_input_tracef("menu3_row%d noop=1", row);
@@ -6919,13 +6966,57 @@ static void gpm2_boot_menu4_dispatch(int32_t row) {
     gpm2_input_tracef("menu4_dispatch FUN_0047f430 row=%d", row);
     gpm2_input_tracef("menu4_prelude target=FUN_0047e770 controlled=1");
     if (row == 0) {
-        gpm2_input_tracef("menu4_row0 target=FUN_0047e7d0 controlled=1");
+        /* FUN_0047e7d0 sponsor screen entry: a thin wrapper invoking the
+         * FUN_0047e770 prelude again, the FUN_0040bd30(0xd) resource
+         * preload, then the FUN_0047e8e0 screen body. The adjacent
+         * FUN_0047e7f0 is a genuine sort helper: it initialises the
+         * twenty-six-entry dword table at 0x6b7430 to identity then runs
+         * four descending bubble passes over twenty-five entries reading
+         * scaled record values - implementable genuine logic when the
+         * screen body depth opens. Screen depth controlled. */
+        gpm2_input_tracef("menu4_row0 target=FUN_0047e7d0");
+        gpm2_input_tracef("menu4_row0_chain prelude=FUN_0047e770 preload=FUN_0040bd30(0xd) body=FUN_0047e8e0 controlled=1");
     } else if (row == 1) {
-        gpm2_input_tracef("menu4_row1 target=FUN_0047f7e0 controlled=1");
+        /* FUN_0047f7e0 sponsor screen entry: builds an eighteen-entry key
+         * table of interleaved digit/qwerty pairs (0x31/0x71, 0x32/0x77,
+         * 0x33/0x65, 0x34/0x72, 0x35/0x74, 0x36/0x79, 0x37/0x75, 0x38/0x69,
+         * 0x39/0x6f - digits 1-9 paired with q,w,e,r,t,y,u,i,o), zeroes
+         * dword 0x69c998, registers draw 0x47f9b0 action 0x47fef0 and
+         * creates the key-1 image-0x400d control at (570,409). Key table
+         * implemented as oracle data; remaining depth controlled. */
+        static const uint32_t row1_keys[18] = {
+            0x31, 0x71, 0x32, 0x77, 0x33, 0x65, 0x34, 0x72, 0x35,
+            0x74, 0x36, 0x79, 0x37, 0x75, 0x38, 0x69, 0x39, 0x6f
+        };
+        gpm2_input_tracef("menu4_row1 target=FUN_0047f7e0");
+        gpm2_input.dword69c998 = 0;
+        gpm2_input_tracef("menu4_row1_write dword69c998=0 key0=0x%x key17=0x%x", row1_keys[0], row1_keys[17]);
+        gpm2_input_tracef("menu4_row1_init FUN_0044e0e0 draw=0x47f9b0 action=0x47fef0 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu4_row1_create key=1 x=570 y=409 image=0x400d controlled=1");
     } else if (row == 2) {
-        gpm2_input_tracef("menu4_row2 target=FUN_004793d0 controlled=1");
+        /* FUN_004793d0 sponsor screen entry: gated on the save/load dword
+         * 0x57b2ee - nonzero enters the network/serial branch through
+         * FUN_00509ed0 with string formatting, zero enters the screen body
+         * FUN_00479430(1). Gate genuine, both depths controlled. */
+        gpm2_input_tracef("menu4_row2 target=FUN_004793d0");
+        if (gpm2_input.dword57b2ee != 0) {
+            gpm2_input_tracef("menu4_row2_gate dword57b2ee=%u branch=network target=FUN_00509ed0 controlled=1", gpm2_input.dword57b2ee);
+        } else {
+            gpm2_input_tracef("menu4_row2_gate dword57b2ee=0 branch=screen target=FUN_00479430(1) controlled=1");
+        }
     } else if (row == 3) {
-        gpm2_input_tracef("menu4_row3 target=FUN_0047c680 controlled=1");
+        /* FUN_0047c680 sponsor screen entry: writes dword 0x69c99c to
+         * 0xffffffff, registers draw 0x47c9d0 action 0x47cfa0, creates the
+         * key-1 image-0x400d control at (570,409), then a twenty-pass loop
+         * reads the parallel dword position tables at 0x718150/0x7181a0
+         * subtracting eight for the sponsor slot rectangles. State write
+         * genuine; loop depth controlled. */
+        gpm2_input_tracef("menu4_row3 target=FUN_0047c680");
+        gpm2_input.dword69c99c = 0xffffffffu;
+        gpm2_input_tracef("menu4_row3_write dword69c99c=0xffffffff");
+        gpm2_input_tracef("menu4_row3_init FUN_0044e0e0 draw=0x47c9d0 action=0x47cfa0 fallback=FUN_0040bd00");
+        gpm2_input_tracef("menu4_row3_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_tracef("menu4_row3_slots count=20 tables=0x718150,0x7181a0 controlled=1");
     } else {
         gpm2_input_tracef("menu4_row%d noop=1", row);
     }

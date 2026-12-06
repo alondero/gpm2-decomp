@@ -13682,6 +13682,50 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # call FUN_00476b50 - menu-three row two screen behind the byte-0xe0 gate
         self.assert_bytes_at_va(0x004758E0, bytes.fromhex("e8 6b 12 00 00"))
 
+    def test_rdscreen0_streamlen_477e76_oracle_bytes(self):
+        # push 0x1388 - menu3 row0 stream copy length
+        self.assert_bytes_at_va(0x00477E76, bytes.fromhex("68 88 13 00 00"))
+
+    def test_rdscreen0_copy6be738_477eb0_oracle_bytes(self):
+        # mov eax,0x6be738; mov 0x6dc704,eax - row0 copies distinct 0x6be738 global
+        self.assert_bytes_at_va(0x00477EB0, bytes.fromhex("a1 38 e7 6b 00 a3 04 c7 6d 00"))
+
+    def test_rdscreen1_streamadd_4629ad_oracle_bytes(self):
+        # mov eax,0x6dc704; add eax,0x14a0 - row1 second consecutive stream
+        self.assert_bytes_at_va(0x004629AD, bytes.fromhex("a1 04 c7 6d 00 05 a0 14 00"))
+
+    def test_rdscreen2_deadwrite_476bff_oracle_bytes(self):
+        # mov dword 0x69c994,0xffffffff - row2 dead-code overwrite quirk
+        self.assert_bytes_at_va(0x00476BFF, bytes.fromhex("c7 05 94 c9 69 00 ff ff ff ff"))
+
+    def test_sponsorscreen0_preload_47e7db_oracle_bytes(self):
+        # push 0xd - menu4 row0 resource preload argument
+        self.assert_bytes_at_va(0x0047E7DB, bytes.fromhex("6a 0d"))
+
+    def test_sponsorsort_identity_47e81f_oracle_bytes(self):
+        # mov [ecx*4+0x6b7430],eax - sponsor sort identity-table write
+        self.assert_bytes_at_va(0x0047E81F, bytes.fromhex("89 04 8d 30 74 6b 00"))
+
+    def test_sponsorscreen1_keytable_47f7e9_oracle_bytes(self):
+        # mov dword ebp-0x48,0x31 - row1 interleaved key table first write
+        self.assert_bytes_at_va(0x0047F7E9, bytes.fromhex("c7 45 b8 31 00 00 00"))
+
+    def test_sponsorscreen1_zero_47f86e_oracle_bytes(self):
+        # mov dword 0x69c998,0 - row1 zero write
+        self.assert_bytes_at_va(0x0047F86E, bytes.fromhex("c7 05 98 c9 69 00 00 00 00 00"))
+
+    def test_sponsorscreen2_gate_4793d9_oracle_bytes(self):
+        # cmp dword 0x57b2ee,0 - row2 save-gate read
+        self.assert_bytes_at_va(0x004793D9, bytes.fromhex("83 3d ee b2 57 00 00"))
+
+    def test_sponsorscreen3_write_47c690_oracle_bytes(self):
+        # mov dword 0x69c99c,0xffffffff - row3 sentinel write
+        self.assert_bytes_at_va(0x0047C690, bytes.fromhex("c7 05 9c c9 69 00 ff ff ff ff"))
+
+    def test_sponsorscreen3_slottable_47c6f0_oracle_bytes(self):
+        # mov eax,[eax*4+0x7181a0] - row3 slot position table read
+        self.assert_bytes_at_va(0x0047C6F0, bytes.fromhex("8b 04 85 a0 81 71 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
