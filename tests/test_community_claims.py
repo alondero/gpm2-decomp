@@ -14129,3 +14129,47 @@ class RaceAnnouncementChainEvidenceTests(unittest.TestCase):
     def test_transport_ok_control_key(self):
         # push 0x400d in the transport OK creation
         self.assert_bytes_at_va(0x004A4FC3, bytes.fromhex("68 0d 40 00 00"))
+
+
+class TransportAcceptChainEvidenceTests(unittest.TestCase):
+    """Pins for the transport accept chain FUN_004a5360 decoded in the
+    race-announcement session: the genuine dword 0x69c994 writes, the
+    FUN_004a7780 race-state buffer allocation arguments, the direct
+    FUN_00480000(4) weekend branch and the session-select screen
+    registration."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        offset = text_file_offset(va)
+        actual = self.data[offset:offset + len(expected)]
+        self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
+
+    def test_accept_writes_dword69c994_zero(self):
+        self.assert_bytes_at_va(0x004A541D, bytes.fromhex("c7 05 94 c9 69 00 00 00 00 00"))
+
+    def test_single_player_calls_buffer_allocation(self):
+        # call FUN_004a7780 in the single-player path
+        self.assert_bytes_at_va(0x004A5445, bytes.fromhex("e8 36 23 00 00"))
+
+    def test_allocation_argument_pairs(self):
+        # push 0x606 ; push 0x27 then push 0x47b80 ; push 1 in FUN_004a7780
+        self.assert_bytes_at_va(0x004A7790, bytes.fromhex("68 06 06 00 00 6a 27"))
+        self.assert_bytes_at_va(0x004A77AE, bytes.fromhex("68 80 7b 04 00 6a 01"))
+
+    def test_accept_writes_dword69c994_all_ones(self):
+        self.assert_bytes_at_va(0x004A59FA, bytes.fromhex("c7 05 94 c9 69 00 ff ff ff ff"))
+
+    def test_direct_weekend_entry_arg4(self):
+        # push 4 ; call FUN_00480000 when dword 0x69c994 stays 0xffffffff
+        self.assert_bytes_at_va(0x004A5B33, bytes.fromhex("6a 04 e8 c6 a4 fd ff"))
+
+    def test_session_select_screen_registration(self):
+        # push FUN_00407550 ; push FUN_004a68a0 ; push FUN_004a6590
+        self.assert_bytes_at_va(0x004A5B63, bytes.fromhex("68 50 75 40 00 68 a0 68 4a 00 68 90 65 4a 00"))
+
+    def test_session_select_cancel_clears_session_type(self):
+        # mov byte [0x66dc37], 0 on the cancel path
+        self.assert_bytes_at_va(0x004A6B98, bytes.fromhex("c6 05 37 dc 66 00 00"))

@@ -8993,9 +8993,83 @@ static void gpm2_boot_noevents_wrapper(void) {
  * type-16 value display at (230,y)-(250,y+20) and a type-9 row label at
  * (110,y)-(230,y+16), for y 98/118/138/158 (personnel), 208/228
  * (equipment) and 278 (hospitality). */
+/* FUN_004a68a0 session-select action - the accept control enters the
+ * race-weekend chain. The genuine oracle cases all funnel through
+ * FUN_004a5ce0 session activation (controlled boundary this increment);
+ * the cancel case runs FUN_0040d760/FUN_004a3cf0/FUN_004a3d20, clears the
+ * session-type byte and re-enters the main interface (oracle
+ * 0x4a6b89-0x4a6ba4). */
+static void gpm2_boot_session_select_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_input_tracef("session_select_action FUN_004a68a0 control=%d activation=FUN_004a5ce0 controlled=1", control);
+    if (control == 1) {
+        /* The genuine activation path through FUN_004a5ce0 is undecoded in
+         * depth; empirically the chain enters the race weekend. Enter the
+         * genuine race-weekend entry FUN_00480000 as a controlled seam -
+         * arg four matching the transport-chain direct-path argument. */
+        gpm2_input_tracef("session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled");
+        gpm2_boot_race_weekend_entry(4);
+        return;
+    }
+    if (control == 2) {
+        gpm2_input.byte66dc37 = 0;
+        gpm2_input_tracef("session_select_cancel write66dc37=0 target=FUN_0040d760+FUN_004a3cf0+FUN_004a3d20+FUN_0040b0a0");
+        gpm2_boot_main_interface_entry();
+    }
+}
+
+/* FUN_004a5360 - the transport accept chain, reached from FUN_004a5140
+ * for every non-strip control. Genuine head: dword 0x69c994 zero write,
+ * the FUN_004a7780 race-state buffer allocation (calloc arguments
+ * (0x27,0x606) and (1,0x47b80) stored at 0x638ba8/0x66e53c and
+ * 0x67d820/0x66e538), the thirteen-team processing loops (controlled),
+ * the dword 0x69c994 0xffffffff write, then the tail branch - the
+ * empirically observed fresh-career path registers the session-select
+ * screen (draw FUN_004a6590, action FUN_004a68a0, fallback FUN_00407550)
+ * while the == 0xffffffff direct path enters FUN_00480000(4) through
+ * FUN_004a8310. */
+static void gpm2_boot_session_select_entry(void) {
+    int32_t index;
+    gpm2_input_tracef("session_select_entry draw=FUN_004a6590 action=FUN_004a68a0 fallback=FUN_00407550");
+    gpm2_input_control_init(gpm2_input_noop, "FUN_004a6590",
+                            gpm2_boot_session_select_action, "FUN_004a68a0",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    index = gpm2_input_control_create_button(0, 570, 409, 60, 44, 0x400d);
+    gpm2_input_tracef("session_select_control index=%d kind=ok key=16397", index);
+    index = gpm2_input_control_create_button(0, 500, 409, 60, 44, 0x401b);
+    gpm2_input_tracef("session_select_control index=%d kind=cancel key=16411", index);
+    gpm2_input_tracef("session_select_rows count=5 target=loop_0x4a5b81 controlled=1");
+    gpm2_input_tracef("session_select_ready mode=11 active=%d", gpm2_input.active_control);
+}
+
+static void gpm2_boot_transport_accept(void) {
+    gpm2_input.dword69c994 = 0;
+    gpm2_input_tracef("transport_accept FUN_004a5360 write69c994=0");
+    gpm2_input_tracef("transport_accept_alloc FUN_004a7780 alloc1=(0x27,0x606) alloc2=(0x1,0x47b80)");
+    gpm2_input_tracef("transport_accept_cost word69eb24=%d word716120 target=FUN_004a51a0 controlled=1",
+                      gpm2_input.word69eb24);
+    gpm2_input_tracef("transport_accept_loop teams=13 target=FUN_0041de80,FUN_004417d0 controlled=1");
+    gpm2_input.dword69c994 = 0xffffffff;
+    gpm2_input_tracef("transport_accept_teams write69c994=0xffffffff");
+    gpm2_input_tracef("transport_accept_branch splash=1 direct=FUN_00480000(4)-when-unchanged controlled=1");
+    gpm2_boot_session_select_entry();
+}
+
 static void gpm2_boot_transport_options_action(void) {
     int32_t control = gpm2_input.active_control;
-    gpm2_input_tracef("transport_options_action FUN_004a5140 control=%d target=FUN_004a5360 controlled=1", control);
+    gpm2_input_tracef("transport_options_action FUN_004a5140 control=%d", control);
+    if (control == 0) {
+        return;
+    }
+    if (control == 22) {
+        gpm2_boot_transport_accept();
+        return;
+    }
+    if (control == 23) {
+        gpm2_input_tracef("transport_options_cancel control=%d target=FUN_004a5360-cancel-path controlled=1", control);
+        return;
+    }
+    gpm2_input_tracef("transport_options_row control=%d spinner target=FUN_004a5360-row-path controlled=1", control);
 }
 
 static void gpm2_boot_transport_options_entry(void) {

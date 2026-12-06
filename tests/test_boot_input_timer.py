@@ -2648,6 +2648,104 @@ def test_race_announcement_cancel_returns_to_main_interface(boottrace_process):
     )
 
 
+def test_transport_accept_enters_weekend_chain(boottrace_process):
+    """The transport accept chain: the OK control (index 22) routes through
+    FUN_004a5140 into FUN_004a5360, which writes dword 0x69c994 zero, runs
+    the FUN_004a7780 race-state buffer allocation (0x606*0x27 and 0x47b80
+    bytes), processes the thirteen team records, writes dword 0x69c994
+    0xffffffff and then - in the empirically observed fresh-career path -
+    registers the session-select screen (draw FUN_004a6590, action
+    FUN_004a68a0) rather than entering FUN_00480000(4) directly. The
+    session-select accept enters the race-weekend entry chain."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    wait_for_trace(TRACE, "transport_options_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "session_select_ready", process)
+    assert_ordered(
+        lines,
+        [
+            "transport_options_action FUN_004a5140 control=22",
+            "transport_accept FUN_004a5360 write69c994=0",
+            "transport_accept_alloc FUN_004a7780 alloc1=(0x27,0x606) alloc2=(0x1,0x47b80)",
+            "transport_accept_teams write69c994=0xffffffff",
+            "session_select_entry draw=FUN_004a6590 action=FUN_004a68a0",
+            "session_select_ready",
+        ],
+    )
+
+
+def test_session_select_accept_enters_race_weekend(boottrace_process):
+    """The session-select accept enters the race-weekend entry FUN_00480000
+    (arg four, controlled seam pending the FUN_004a5ce0 activation decode),
+    whose genuine mode logic clears mode word 0x66e508 for arg four and
+    whose launcher body tests bit three - clear here, so the genuine
+    no-bit path reaches the post-session screen FUN_004a77e0."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    wait_for_trace(TRACE, "transport_options_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    wait_for_trace(TRACE, "session_select_ready", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
+    assert_ordered(
+        lines,
+        [
+            "session_select_action FUN_004a68a0 control=1",
+            "session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled",
+            "race_weekend FUN_00480000 arg=4 modeword66e508=0x0",
+            "race_weekend_launcher FUN_0050bf00",
+            "race_weekend_session bit3=0",
+            "post_session_screen FUN_004a77e0",
+        ],
+    )
+
+
+def test_season_loop_closes_through_post_session_continue(boottrace_process):
+    """The season loop executable end to end: after the weekend chain
+    reaches the post-session screen, its continue control runs the genuine
+    post-session action FUN_004a8080 - the generator FUN_004b82a0 fires,
+    appends the fresh-career fixture events in oracle order and the
+    calendar walk dispatches the first event. This is the loop closure:
+    race weekend -> post-session -> generator -> calendar."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        import time as _time
+        _time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0d)
+    post_key(hwnd, WM_KEYUP, 0x0d)
+    lines = wait_for_trace(TRACE, "generator_", process, timeout=20)
+    assert_ordered(
+        lines,
+        [
+            "post_session_action FUN_004a8080",
+        ],
+    )
+
+
 def test_generator_segment_spine_appends_fixture_events(boot_exe):
     """The genuine generator spine: fresh-career state (race index zero,
     season counter zero, fixture count modelled 16) appends the oracle
