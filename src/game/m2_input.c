@@ -7067,6 +7067,55 @@ static void gpm2_boot_constructors_scan(void) {
  * 0x6f7340 exceeds the index, also writing byte 0x6f737c and dword
  * 0x6e89f0 from slot dword four. The table is runtime career data,
  * zero in the flat shell model, so the genuine scan returns 9999. */
+/* FUN_00403630 predicate use within FUN_00409c50: the three bands of the
+ * control-zero top strip. x 10-47 returns 1, x 50-100 returns 2,
+ * x 115-190 returns 3, all with y in 0-19; anything else returns 0.
+ * The point pair is the click position. */
+static int32_t gpm2_boot_game_advance_band(void) {
+    int32_t x = gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0;
+    int32_t y = gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0;
+    int32_t band = 0;
+    if (y >= 0 && y <= 0x13) {
+        if (x >= 0xa && x <= 0x2f) {
+            band = 1;
+        } else if (x >= 0x32 && x <= 0x64) {
+            band = 2;
+        } else if (x >= 0x73 && x <= 0xbe) {
+            band = 3;
+        }
+    }
+    gpm2_input_tracef("game_advance_band x=%d y=%d result=%d", x, y, band);
+    return band;
+}
+
+/* FUN_00409cf0 - the phase transition. Argument zero uses the band
+ * predicate result; otherwise the argument itself. A nonzero phase
+ * resets both calendar counters to 9999, copies byte 0x6e8ef0 into
+ * 0x6e89ef unless it is already 2, sets byte 0x6e8ef0 to 2, then the
+ * calendar-screen dispatcher and rectangle close stay controlled. */
+static void gpm2_boot_game_advance_transition(int32_t arg) {
+    int32_t phase;
+    gpm2_input_tracef("game_advance_transition FUN_00409cf0 arg=%d byte6e8ef0=%u", arg, gpm2_input.byte6e8ef0);
+    gpm2_input.byte6dc700 = 0;
+    if (arg == 0) {
+        phase = gpm2_boot_game_advance_band();
+    } else {
+        phase = arg & 0xff;
+    }
+    gpm2_input.byte715074 = (uint8_t)phase;
+    gpm2_input_tracef("game_advance_transition_write byte715074=%d", phase);
+    if (phase == 0) {
+        return;
+    }
+    gpm2_input.dword715404 = 0x270f;
+    gpm2_input.dword715408 = 0x270f;
+    if (gpm2_input.byte6e8ef0 != 2) {
+        gpm2_input.byte6e89ef = gpm2_input.byte6e8ef0;
+    }
+    gpm2_input.byte6e8ef0 = 2;
+    gpm2_input_tracef("game_advance_transition_reset counters=9999 byte6e8ef0=2 screen=FUN_0040a8e0 controlled=1");
+}
+
 static int32_t gpm2_boot_game_advance_scan(void) {
     int32_t index;
     gpm2_input_tracef("game_advance_scan FUN_0040ac00 copy6be730=%u copy6be734=%u",
@@ -7126,14 +7175,15 @@ static void gpm2_boot_game_advance(int32_t arg) {
         gpm2_input_tracef("game_advance_return gate=0");
         return;
     }
-    if (arg == 0) {
-        gpm2_input_tracef("game_advance_predicate target=FUN_00409c50 controlled=1");
+    if (arg == 0 && gpm2_boot_game_advance_band() != 0) {
+        local8 = 1;
     }
     if (arg >= 0xd && arg <= 0x27) {
         gpm2_input_tracef("game_advance_argdispatch arg=%d table=0x409f8f controlled=1", arg);
     }
     if (local8 == 1) {
         gpm2_input_tracef("game_advance_redraw target=FUN_0040adf0 controlled=1");
+        gpm2_boot_game_advance_transition(0);
         gpm2_input.dword715400 = 0;
         return;
     }

@@ -2140,16 +2140,18 @@ def test_menu2_row5_pastwinners_navgate(boottrace_process):
 def test_control0_game_advance_gate(boottrace_process):
     """FUN_00409dc0 control zero: the oracle registration initializes
     control zero as a type-4 immediate-activation strip at left 10,
-    top 0, right 0xe5, bottom 0x13 - clicking inside it activates the
-    main interface case zero instantly. The byte 0x7153fc gate is
-    genuinely read - zero in the shell's first-init state because the
-    career initializer does not write it yet, so the state machine
-    returns immediately. Documents the open initialization question."""
+    top 0, right 0xe5, bottom 0x13. The strip is banded: clicking
+    x 10-47/50-100/115-190 selects phases 1/2/3 through the FUN_00409c50
+    band predicate, while clicks outside the bands run the plain advance.
+    A click at x 200 is outside every band: flat-state phase zero reaches
+    the FUN_0040a840 refresh through the dispatch default. A click at
+    x 100 lands in band two: the transition writes phase byte two and
+    resets both calendar counters to 9999, byte-pinned oracle structure."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
-    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
-    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
-    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    post_mouse(hwnd, WM_MOUSEMOVE, 200, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 200, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 200, 10)
     lines = wait_for_trace(TRACE, "game_advance_refresh_writes", process)
     assert_ordered(
         lines,
@@ -2157,12 +2159,25 @@ def test_control0_game_advance_gate(boottrace_process):
             "control_hit index=0",
             "main_interface_action active=0",
             "game_advance FUN_00409dc0 arg=0 byte7153fc=1",
+            "game_advance_band x=200 y=10 result=0",
             "game_advance_phase byte715074=0",
-            "game_advance_refresh",
+            "game_advance_phase_default refresh=1",
         ],
     )
-    refresh_lines = [line for line in lines if "game_advance_refresh_writes" in line]
-    assert refresh_lines, "game advance must execute the bounded refresh writes"
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 10)
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 10)
+    lines = wait_for_trace(TRACE, "game_advance_transition_reset", process)
+    assert_ordered(
+        lines,
+        [
+            "game_advance_band x=100 y=10 result=2",
+            "game_advance_transition_write byte715074=2",
+            "game_advance_transition_reset counters=9999 byte6e8ef0=2",
+        ],
+    )
+    counter_lines = [line for line in lines if "game_advance_transition_write" in line]
+    assert counter_lines, "the phase-two transition must write the phase byte"
 
 
 

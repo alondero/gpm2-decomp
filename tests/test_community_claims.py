@@ -13494,6 +13494,18 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # compressed phase-three calendar table
         self.assert_bytes_at_va(0x0040A61B, bytes.fromhex("00 01 02 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 03 09 04 09 09 09 09 05 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 09 06 09 07 09 09 09 09 08 8b 45 fc 89 45 bc e9 37 00 00 00 e8 ad 01 00 00"))
 
+    def test_gameband_cmp_x10_409c59_oracle_bytes(self):
+        # push 0x13 - band y-limit immediate
+        self.assert_bytes_at_va(0x00409C59, bytes.fromhex("6a 13"))
+
+    def test_gametransition_counter_reset_409d6b_oracle_bytes(self):
+        # mov dword 0x715404,0x270f - transition counter reset
+        self.assert_bytes_at_va(0x00409D6B, bytes.fromhex("c7 05 04 54 71 00 0f"))
+
+    def test_gametransition_phase_write_409d45_oracle_bytes(self):
+        # mov ds:0x715074,al - phase byte write
+        self.assert_bytes_at_va(0x00409D45, bytes.fromhex("a2 74 50 71 00"))
+
 
 if __name__ == "__main__":
     unittest.main()
