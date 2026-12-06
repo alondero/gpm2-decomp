@@ -13446,6 +13446,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # mov dword ptr ds:0x692f80,0x13 - control zero rect bottom
         self.assert_bytes_at_va(0x0044E1F4, bytes.fromhex("c7 05 80 2f 69 00 13"))
 
+    def test_gamescan_slot0_cmp_40ac38_oracle_bytes(self):
+        # cmp dword [eax+eax*4+0x713d50],0 - calendar scan empty-slot check
+        self.assert_bytes_at_va(0x0040AC38, bytes.fromhex("83 bc 80 50 3d 71 00 00"))
+
+    def test_gamescan_return9999_40ac5a_oracle_bytes(self):
+        # mov eax,0x270f - scan empty-slot sentinel return
+        self.assert_bytes_at_va(0x0040AC5A, bytes.fromhex("b8 0f 27 00 00"))
+
+    def test_gameadv_phase_dispatch_40a6f7_oracle_bytes(self):
+        # cmp dword [ebp-0x2c],1 - phase-one dispatch compare
+        self.assert_bytes_at_va(0x0040A6F7, bytes.fromhex("83 7d d4 01"))
+
+    def test_gameadv_arg20_cmp_409fef_oracle_bytes(self):
+        # cmp eax,0x20 - the key-0x20 refresh gate
+        self.assert_bytes_at_va(0x00409FEF, bytes.fromhex("83 f8 20"))
+
 
 if __name__ == "__main__":
     unittest.main()

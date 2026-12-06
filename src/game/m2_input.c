@@ -207,6 +207,13 @@ typedef struct {
     int16_t word69eb24;
     uint8_t byte6adb1e;
     uint8_t byte7153fc;
+    int32_t calendar_slots[15][5];
+    uint8_t byte6dc708;
+    int32_t dword6f7340;
+    uint8_t byte6f737c;
+    int32_t dword6e89f0;
+    int32_t dword6be730;
+    int32_t dword6be734;
     uint8_t byte715074;
     uint8_t byte6dc700;
     uint8_t byte6e89ef;
@@ -7038,6 +7045,29 @@ static void gpm2_boot_constructors_scan(void) {
  * through FUN_0044d670 (controlled), writes the four corner words to -1,
  * copies byte 0x6e89ef into the key-state byte 0x6e8ef0, then byte
  * 0x6dc700=1, dword 0x715400=1, dword 0x715404=9999, dword 0x715078=0. */
+/* FUN_0040ac00 - the season-calendar scan. Fifteen stride-20 slots at
+ * oracle 0x713d50, five dwords each. A slot with both leading dwords
+ * zero ends the scan returning 9999; otherwise the slot range is tested
+ * through the shared point-in-range primitive (controlled) - a hit
+ * returns the slot index, or 7 when byte 0x6dc708 is one and dword
+ * 0x6f7340 exceeds the index, also writing byte 0x6f737c and dword
+ * 0x6e89f0 from slot dword four. The table is runtime career data,
+ * zero in the flat shell model, so the genuine scan returns 9999. */
+static int32_t gpm2_boot_game_advance_scan(void) {
+    int32_t index;
+    gpm2_input_tracef("game_advance_scan FUN_0040ac00 copy6be730=%u copy6be734=%u",
+                      gpm2_input.dword6be730, gpm2_input.dword6be734);
+    for (index = 0; index < 15; index++) {
+        if (gpm2_input.calendar_slots[index][0] == 0 && gpm2_input.calendar_slots[index][1] == 0) {
+            gpm2_input_tracef("game_advance_scan_done index=%d empty=1 result=9999", index);
+            return 0x270f;
+        }
+        gpm2_input_tracef("game_advance_scan_slot index=%d range=FUN_00403630 controlled=1", index);
+    }
+    gpm2_input_tracef("game_advance_scan_done exhausted=1 result=9999");
+    return 0x270f;
+}
+
 static void gpm2_boot_game_advance_refresh(void) {
     gpm2_input_tracef("game_advance_refresh FUN_0040a840 close=FUN_0044d670 controlled=1");
     gpm2_input.word6ba6e8 = -1;
@@ -7063,6 +7093,20 @@ static void gpm2_boot_game_advance_refresh(void) {
  * The phase byte 0x715074 outside one through three - zero in flat state -
  * runs the FUN_0040a840 refresh exactly once. */
 static void gpm2_boot_game_advance(int32_t arg) {
+    /* FUN_00409dc0 genuine structure: local dword starts 9999, the redraw
+     * flag and the transition byte start zero. The argument dispatch
+     * (compressed table at oracle 0x409f8f keyed by argument minus 0xd,
+     * ceiling 0x1b) covers the calendar-navigation commands; argument
+     * zero falls to the main advance. The main advance refreshes for
+     * argument 0x20, then dispatches the phase byte: phase one scans the
+     * calendar into counter 0x715408 for argument zero (the compressed
+     * mapping tables otherwise), phases two/three have their own
+     * mappings, and the default - including flat-state phase zero - runs
+     * the FUN_0040a840 refresh. All paths converge on the terminal rule:
+     * when the counter and the local both remain 9999 the refresh runs
+     * again. */
+    int32_t local4 = 0x270f;
+    int32_t local8 = 0;
     gpm2_input_tracef("game_advance FUN_00409dc0 arg=%d byte7153fc=%u", arg, gpm2_input.byte7153fc);
     if (gpm2_input.byte7153fc == 0) {
         gpm2_input_tracef("game_advance_return gate=0");
@@ -7071,14 +7115,37 @@ static void gpm2_boot_game_advance(int32_t arg) {
     if (arg == 0) {
         gpm2_input_tracef("game_advance_predicate target=FUN_00409c50 controlled=1");
     }
-    gpm2_input_tracef("game_advance_phase byte715074=%u", gpm2_input.byte715074);
-    if (gpm2_input.byte715074 >= 1 && gpm2_input.byte715074 <= 3) {
-        gpm2_input_tracef("game_advance_phase_branch phase=%u scan=FUN_0040ac00 controlled=1", gpm2_input.byte715074);
-    } else {
+    if (arg >= 0xd && arg <= 0x27) {
+        gpm2_input_tracef("game_advance_argdispatch arg=%d table=0x409f8f controlled=1", arg);
+    }
+    if (local8 == 1) {
+        gpm2_input_tracef("game_advance_redraw target=FUN_0040adf0 controlled=1");
+        gpm2_input.dword715400 = 0;
+        return;
+    }
+    if (arg == 0x20) {
+        gpm2_input_tracef("game_advance_key20_refresh");
         gpm2_boot_game_advance_refresh();
-        if (gpm2_input.dword715408 == 0x270f) {
-            gpm2_input_tracef("game_advance_terminal counter=9999 controlled=1");
+    }
+    gpm2_input_tracef("game_advance_phase byte715074=%u", gpm2_input.byte715074);
+    if (gpm2_input.byte715074 == 1) {
+        if (arg == 0) {
+            gpm2_input.dword715408 = gpm2_boot_game_advance_scan();
+            gpm2_input_tracef("game_advance_counter dword715408=%d", gpm2_input.dword715408);
+        } else {
+            gpm2_input_tracef("game_advance_phase1_mapping arg=%d table=0x40a0dd controlled=1", arg);
         }
+    } else if (gpm2_input.byte715074 == 2) {
+        gpm2_input_tracef("game_advance_phase2 target=0x40a21b table=0x40a2ec controlled=1");
+    } else if (gpm2_input.byte715074 == 3) {
+        gpm2_input_tracef("game_advance_phase3 target=0x40a57a table=0x40a61b controlled=1");
+    } else {
+        gpm2_input_tracef("game_advance_phase_default refresh=1");
+        gpm2_boot_game_advance_refresh();
+    }
+    if (gpm2_input.dword715408 == 0x270f && local4 == 0x270f) {
+        gpm2_input_tracef("game_advance_terminal counter=9999 local=9999 refresh=1");
+        gpm2_boot_game_advance_refresh();
     }
 }
 
