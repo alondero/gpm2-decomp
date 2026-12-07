@@ -2760,6 +2760,75 @@ typedef struct {
     int32_t activation_arg;
 } gpm2_race_player_message_prepare_out_t;
 
+/* FUN_00514fd0 - the player-message/pit-command action body. Genuine oracle
+ * state machine operating on the flat stride-0x606 car records: the switch
+ * value is the active control index (oracle dword 0x00717610). Case 1
+ * (continue) validates both display cars of the validation team for nonzero
+ * lane commands, computes the FUN_0052fd50 pit timing, commits the fuel
+ * delta and falls into the shared case-0x16 tail; case 0x16 (cancel)
+ * restores the saved car copy first. Rendering helpers, dialogs, network
+ * sends and screen navigation are reported as counted controlled events for
+ * the caller to enact. */
+typedef struct {
+    int32_t active_control;
+    uint8_t *cars;
+    int32_t selected_car;
+    uint32_t team;
+    uint32_t seat;
+    int16_t validate_team;
+    uint8_t session_type;
+    int8_t race_byte67db2b;
+    uint32_t entry_lane;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint32_t dword67d828;
+    uint32_t dword54e12c;
+    const char *fuel_text;
+    const char *compound_text[4];
+    const uint8_t *car_copy;
+    int16_t display_fallback;
+    const uint8_t *driver_table;
+    const uint8_t *team_table;
+} gpm2_player_message_action_in_t;
+
+typedef struct {
+    int32_t case_taken;
+    int32_t validation_failed;
+    int32_t validation_lane_car;
+    int32_t participation_blocked;
+    int32_t warning_dialog_resource;
+    int32_t compound_blocked_resource;
+    int32_t fuel_value;
+    int32_t fuel_delta;
+    int32_t lane_assign;
+    int32_t lane_select;
+    int32_t lane_helper_events;
+    int32_t redraw_lane_strip;
+    int32_t redraw_lane_info;
+    int32_t normalize_calls;
+    int32_t timing_calls;
+    int32_t timing_duration;
+    int32_t timing_flags;
+    int32_t tail_converted;
+    int32_t tail_clamped;
+    int32_t invoke_516460;
+    int32_t cancel_restored;
+    int32_t navigate_next_seat;
+    int32_t navigate_screen;
+    int32_t fuel_text_rewrite;
+    int32_t compound_rewrite_row;
+    int32_t compound_rewrite_value;
+    int32_t redraw_control;
+    int32_t network_events;
+    int32_t timeinfo_dialog;
+    int32_t hide_control_events;
+    int32_t show_control_events;
+    int32_t cased_writes;
+} gpm2_player_message_action_out_t;
+
+int32_t gpm2_race_player_message_action514fd0(const gpm2_player_message_action_in_t *in,
+                                              gpm2_player_message_action_out_t *out);
+
 int32_t gpm2_race_player_message_prepare(int32_t player_index,
                                          int32_t second_arg,
                                          int32_t third_arg,

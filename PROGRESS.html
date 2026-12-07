@@ -32,16 +32,16 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update — milestone 1 complete</h2>
-<p><strong>Milestone 1 (career calendar data) is COMPLETE:</strong> oracle-versus-shell differential validation across the first season transition now passes (<code>tools/diff_season_transition.py</code>, exit 0).</p>
+<h2>Latest update — milestone 2 complete</h2>
+<p><strong>Milestone 2 (formation depth) is COMPLETE:</strong> the <code>FUN_00514fd0</code> player-message/pit-command action body is genuinely implemented and executable-verified, and the compressed formation completion path is gone.</p>
 <ul>
-<li>The tool drives the oracle through one genuine race weekend — free practice, qualifying, the type-three session, the 29-control formation screen and the race — then patches the live race-index word to the final fixture so the post-race generator executes the genuine season transition with the count byte and mutation shape intact.</li>
-<li>Live oracle evidence: race index resets to zero at the transition with count preserved; the mutation fired in two of three drives (positions changed 11&rarr;13 and 15/0&rarr;0/13), leaving duplicate-free permutations; the shell completes two harness seasons with the same gate arithmetic. All structural checks match.</li>
-<li><strong>Major corrected premise:</strong> the opening fixture permutation does NOT come from <code>DEFAULTS.GCF</code> — the oracle boots with identical fixture data when the file is mutated or entirely absent, and the sequence exists nowhere in the executable image. It is generated algorithmically at runtime by a writer not yet identified; the shipped file matches only because the deterministic MSVC rand stream makes the result constant. Documented in <code>docs/FILE-LOADERS.md</code>.</li>
-<li>Season-counter timing clarified: byte <code>0x6adb1e</code> has no increment anywhere in the generator tail — it belongs to later calendar-cursor processing of the type-0x64 season-end event (milestone 8 territory), matching the byte-pinned disassembly.</li>
+<li>The action switch on the active control index is a genuine native reconstruction (<code>gpm2_race_player_message_action514fd0</code> in <code>src/game/m5_race.c</code>): case 1 (continue) parses the type-3 fuel row text through atoi, writes the entered-minus-current delta into car byte +0x510, validates both display cars of the validation team for nonzero lane commands at +0x517+lane*3, rolls the genuine FUN_0052fd50 pit timing (tyre/refuel rolls, team-order bonus, failure-severity branch, minimum 2000), commits the fuel and falls into the shared case-0x16 tail: FUN_00530560 conversion into word +0x64, the FUN_00528bb0 clamp and the final FUN_00516460 invocation.</li>
+<li>Genuine helpers reconstructed: FUN_0052fd50 pit-stop timing with exact rand-consumption order, FUN_00516750 compound normalization (ascending unsigned sort, duplicate-increment, zero-to-0xff, re-sort), case-2 Driver-control fuel commit with next-seat navigation, cases 6&ndash;0xd lane-command assign/select writes, cases 3&ndash;5 fuel plus/minus clamping, and the compound-row toggle/commit arithmetic. The cancel case restores the saved 0x606-byte car copy.</li>
+<li>The formation start no longer starts the session sim: the player-message screen owns the flow, the case-1 tail chains through the genuine FUN_00516460 branch machine — recursing across the type-one teams and finishing in the display-copy branch that re-enters the type-four weekend hub through FUN_0050add0. Weekend progression to type five now requires the genuine pit confirm plus the type-four session start/end.</li>
+<li>Byte pins added for the action body: the atoi thunk load at 0x514ff8, the +0x510 delta write, the validation lane-byte read, the FUN_0052fd50/FUN_00516750/FUN_00516460 call sites, the memcpy backup restore and the case-0xd lane writes. Executable test <code>test_player_message_genuine_pit_strategy_path</code> drives the full chain; the compressed-path tests were adapted to the genuine flow.</li>
 </ul>
-<p><strong>Next:</strong> milestone 2 — formation depth (<code>FUN_00514fd0</code> action body, genuine race-screen/end-session path). Open research thread: identify the runtime opening-permutation generator.</p>
-<p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code> (2,016+ Python checks plus the native suite).</p>
+<p><strong>Next:</strong> milestone 3 — inert car-menu screens (row 2/3/6 populations <code>FUN_00458d90</code>/<code>FUN_0046a260</code>/<code>FUN_00461900</code>). Open research thread: identify the runtime opening-permutation generator.</p>
+<p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
 <h2>Ladder of proof</h2>
@@ -58,8 +58,8 @@ This page is updated at the end of every working session; treat it as the narrat
 <table>
 <tr><th>#</th><th>Milestone</th><th>Status</th><th>Notes</th></tr>
 <tr class="done"><td>1</td><td>Career calendar data: .gcf opening load, FUN_004c8a80 mutation, season-transition differential validation</td><td><span class="badge b-done">complete</span></td><td>Differential validation passes; opening-permutation provenance corrected (runtime-generated, not file-loaded)</td></tr>
-<tr class="active"><td>2</td><td>Formation depth: FUN_00514fd0 action body, genuine race-screen/end-session path</td><td><span class="badge b-active">in progress</span></td><td>Next up</td></tr>
-<tr class="pending"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
+<tr class="done"><td>2</td><td>Formation depth: FUN_00514fd0 action body, genuine race-screen/end-session path</td><td><span class="badge b-done">complete</span></td><td>Genuine action body, pit timing, normalization and FUN_00516460 chain executable-verified</td></tr>
+<tr class="active"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-active">in progress</span></td><td>Next up</td></tr>
 <tr class="pending"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-pending">pending</span></td><td>Completes genuine new-game career data</td></tr>
 <tr class="pending"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-pending">pending</span></td><td>1–2 days</td></tr>
 <tr class="pending"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-pending">pending</span></td><td>~2 days; per-system sim already reconstructed</td></tr>
@@ -85,6 +85,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Milestone 2 complete: genuine FUN_00514fd0 pit-command action body, FUN_0052fd50/FUN_00516750 helpers, FUN_00516460 formation chain</td></tr>
 <tr><td><code>pending</code></td><td>Milestone 1 complete: season-transition differential validation passes live; opening-permutation provenance corrected</td></tr>
 <tr><td><code>09b0b0a</code></td><td>Season-transition generator tail implemented and wired (mutation gate, race-index reset)</td></tr>
 <tr><td><code>9da358b</code></td><td>Season-transition tail decode evidence banked</td></tr>

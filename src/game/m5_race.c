@@ -5011,6 +5011,386 @@ int32_t gpm2_callback_scheduler_step(uint32_t callback,
     return 1;
 }
 
+/* FUN_00516750 - the compound/pit-lap normalization. Both display cars of
+ * the team have their four stop bytes at +0x5e..+0x61 sorted ascending as
+ * unsigned values, duplicate neighbours incremented by one, zero entries
+ * converted to 0xff, then re-sorted and written back. Genuine oracle
+ * structure with the qsort comparator FUN_00511610 ascending-unsigned
+ * semantics. */
+static void race_normalize_pit_laps516750(uint8_t *cars, uint32_t team,
+                                          int16_t display_fallback) {
+    int32_t lane;
+    for (lane = 0; lane < 2; lane++) {
+        int32_t selected = gpm2_race_select_display_car(lane, (int32_t)team, cars,
+                                                        display_fallback);
+        uint32_t values[4];
+        int32_t order[4];
+        int32_t i;
+        int32_t j;
+        uint8_t *car;
+        if (selected < 0 || selected >= GPM2_RACE_CAR_COUNT) {
+            continue;
+        }
+        car = cars + (uint32_t)selected * GPM2_RACE_CAR_RECORD_SIZE;
+        for (i = 0; i < 4; i++) {
+            values[i] = car[0x5e + i];
+            order[i] = i;
+        }
+        for (i = 0; i < 4; i++) {
+            for (j = i + 1; j < 4; j++) {
+                if (values[j] < values[i]) {
+                    uint32_t tv = values[i];
+                    int32_t to = order[i];
+                    values[i] = values[j];
+                    order[i] = order[j];
+                    values[j] = tv;
+                    order[j] = to;
+                }
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (i < 3 && values[i + 1] == values[i] && values[i + 1] != 0xff) {
+                values[i + 1]++;
+            } else if (values[i] == 0) {
+                values[i] = 0xff;
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            for (j = i + 1; j < 4; j++) {
+                if (values[j] < values[i]) {
+                    uint32_t tv = values[i];
+                    values[i] = values[j];
+                    values[j] = tv;
+                }
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            car[0x5e + i] = (uint8_t)values[i];
+        }
+    }
+}
+
+/* FUN_0052fd50 - the pit-stop timing roll. Genuine arithmetic and rand()
+ * consumption order: tyre-change roll 4000-4999 when the lane changed,
+ * refuel roll 2000+litres*400 plus 0-999, floored at the tyre roll, team
+ * order bonus minus 500 above 600, the failure-severity branch on the
+ * driver mechanic byte plus 0x3f, minimum 2000. Returns the packed pair:
+ * low 16 the duration, high 16 the failure class. */
+static uint32_t race_pit_timing52fd50(int32_t driver_index, int32_t lane_changed,
+                                      int32_t fuel_delta,
+                                      const uint8_t *driver_table,
+                                      const uint8_t *team_table,
+                                      int16_t validate_team) {
+    int32_t tyre = 0;
+    int32_t fuel = 0;
+    int32_t failure = 0;
+    int32_t duration;
+    int32_t mechanic;
+    if (lane_changed != 0) {
+        tyre = (rand() * 1000) / 0x7fff + 4000;
+    }
+    if (fuel_delta != 0) {
+        fuel = (rand() * 1000) / 0x7fff + 2000 + fuel_delta * 400;
+    }
+    if (fuel <= tyre) {
+        fuel = tyre;
+    }
+    duration = fuel;
+    if (driver_table != 0 && team_table != 0 && duration > 600) {
+        uint8_t crew = driver_table[(uint8_t)driver_table[driver_index * 0xae + 1] * 0xe78 + 0xb];
+        uint8_t flag = team_table[(uint16_t)validate_team * 0xe78 + 0xd8];
+        if (crew == 1 && flag != 0) {
+            duration = fuel - 500;
+        }
+    }
+    mechanic = driver_table != 0 ? (int8_t)driver_table[driver_index * 0xae + 0x14] : 0;
+    if ((rand() * (mechanic + 0x3f)) / 0x7fff == 0) {
+        failure = (rand() * 3) / 0x7fff + 1;
+        if (failure == 1) {
+            if (lane_changed == 0) {
+                failure = 0;
+            } else {
+                duration += (rand() * 3000) / 0x7fff + 3000;
+            }
+        } else if (failure == 2) {
+            if (fuel_delta == 0) {
+                failure = 0;
+            } else {
+                duration += (rand() * 9000) / 0x7fff + 3000;
+            }
+        } else {
+            duration += (rand() * 2000) / 0x7fff + 2000;
+        }
+    }
+    if (duration < 2000) {
+        duration += (rand() * 500) / 0x7fff + 2000;
+    }
+    return ((uint32_t)(uint16_t)(int16_t)failure << 16) | (uint16_t)(int16_t)duration;
+}
+
+static int32_t race_action_atoi(const char *text) {
+    if (text == 0) {
+        return 0;
+    }
+    return atoi(text);
+}
+
+int32_t gpm2_race_player_message_action514fd0(const gpm2_player_message_action_in_t *in,
+                                              gpm2_player_message_action_out_t *out) {
+    uint8_t *car;
+    int32_t state;
+    int32_t timing = 0;
+    if (in == 0 || out == 0 || in->cars == 0 || in->selected_car < 0 ||
+        in->selected_car >= GPM2_RACE_CAR_COUNT) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    out->lane_assign = -1;
+    out->lane_select = -1;
+    out->navigate_next_seat = -1;
+    out->fuel_text_rewrite = -1;
+    out->compound_rewrite_row = -1;
+    out->redraw_control = -1;
+    state = in->active_control;
+    car = in->cars + (uint32_t)in->selected_car * GPM2_RACE_CAR_RECORD_SIZE;
+    out->case_taken = state;
+
+    if (state == 1 || state == 0x16) {
+        /* Case 1 commits; case 0x16 (cancel) skips the commit but both run
+         * the shared tail. */
+        if (state == 1) {
+            int32_t lane;
+            int32_t display;
+            out->fuel_value = race_action_atoi(in->fuel_text);
+            car[0x510] = (uint8_t)((int8_t)out->fuel_value - (int8_t)car[0x7e]);
+            out->fuel_delta = (int8_t)car[0x510];
+            for (lane = 0; lane < 2; lane++) {
+                display = gpm2_race_select_display_car(lane, in->validate_team,
+                                                       in->cars, in->display_fallback);
+                if (display < 0 || display >= GPM2_RACE_CAR_COUNT) {
+                    display = in->selected_car;
+                }
+                {
+                    const uint8_t *vcar = in->cars + (uint32_t)display * GPM2_RACE_CAR_RECORD_SIZE;
+                    if (vcar[(uint32_t)vcar[0x511] * 3u + 0x517] == 0) {
+                        out->validation_failed = 1;
+                        out->validation_lane_car = display;
+                        return 1;
+                    }
+                }
+            }
+            timing = (int32_t)race_pit_timing52fd50(race_record_read_s16(car, 0x22),
+                                                    car[0x511] != (uint8_t)in->entry_lane,
+                                                    (int8_t)car[0x510],
+                                                    in->driver_table, in->team_table,
+                                                    in->validate_team);
+            out->timing_calls = 1;
+            out->timing_duration = (int16_t)timing;
+            out->timing_flags = (int16_t)(timing >> 16);
+            race_record_write_s16(car, 0x512, (int16_t)timing);
+            if (in->dword67d828 != 0) {
+                race_record_write_s16(car, 0x512,
+                                      (int16_t)(race_record_read_s16(car, 0x512) +
+                                                (int16_t)in->dword54e12c * 100));
+            }
+            car[0x7e] = (uint8_t)((int8_t)car[0x7e] + (int8_t)car[0x510]);
+            car[0x510] = 0;
+            race_normalize_pit_laps516750(in->cars, in->team, in->display_fallback);
+            out->normalize_calls++;
+        } else {
+            if (in->car_copy != 0) {
+                memcpy(car, in->car_copy, GPM2_RACE_CAR_RECORD_SIZE);
+                out->cancel_restored = 1;
+            }
+        }
+        /* Shared case-0x16 tail: the type-five running-race branch shows the
+         * timing dialog and applies the FUN_0052ffd0 helper, otherwise word
+         * +0x512 is zeroed. The conversion FUN_00530560, the +0x64 write and
+         * the FUN_00528bb0 clamp always run in oracle order. */
+        if (state == 1 && in->race_byte67db2b != 0 && in->session_type == 5) {
+            out->timeinfo_dialog = 1;
+        } else {
+            race_record_write_s16(car, 0x512, 0);
+        }
+        out->tail_converted = race_record_read_s16(car, 0x512) / 300 + 0x96;
+        race_record_write_s16(car, 0x64, (int16_t)out->tail_converted);
+        race_record_write_s16(car, 0x512, 0);
+        {
+            int16_t clamped = race_record_read_s16(car, 0x64);
+            if (clamped == 0) clamped = 1;
+            if (clamped < 0) clamped = 0x2f;
+            if (clamped > 200) clamped = 200;
+            race_record_write_s16(car, 0x64, clamped);
+            out->tail_clamped = clamped;
+        }
+        if (in->network_mode != 0 && in->session_type == 5 && in->network_secondary != 0) {
+            out->network_events++;
+        }
+        if (in->network_mode != 0) {
+            out->network_events++;
+        }
+        out->invoke_516460 = 1;
+        return 1;
+    }
+    if (state == 2) {
+        /* Driver control: commit the entered fuel value directly, normalize,
+         * then navigate to the next seat through the wrap cycle. */
+        int32_t next = (int32_t)in->seat;
+        out->fuel_value = race_action_atoi(in->fuel_text);
+        car[0x7e] = (uint8_t)out->fuel_value;
+        car[0x510] = 0;
+        race_normalize_pit_laps516750(in->cars, in->team, in->display_fallback);
+        out->normalize_calls++;
+        if (next == 2) {
+            next = 0;
+        } else {
+            next++;
+        }
+        out->navigate_next_seat = next;
+        return 1;
+    }
+    if (state >= 3 && state <= 5) {
+        if (car[0x514] >= 8) {
+            out->participation_blocked = 1;
+            return 1;
+        }
+        {
+            int32_t value = race_action_atoi(in->fuel_text);
+            int32_t maxfuel = (int8_t)car[0x7f];
+            if (state == 4) {
+                value++;
+            } else if (state == 5) {
+                if (in->session_type == 5 && in->race_byte67db2b != 0 &&
+                    value <= (int8_t)car[0x7e]) {
+                    out->warning_dialog_resource = 0x277d;
+                    out->redraw_control = 5;
+                    return 1;
+                }
+                if (in->session_type == 5 || value != 0) {
+                    value--;
+                }
+            } else if (in->session_type == 5 && in->race_byte67db2b != 0 &&
+                       value < (int8_t)car[0x7e]) {
+                out->warning_dialog_resource = 0x277d;
+                value = (int8_t)car[0x7e];
+                out->fuel_text_rewrite = value;
+                out->redraw_control = state;
+                return 1;
+            }
+            if (value > maxfuel) {
+                value = maxfuel;
+            }
+            out->fuel_text_rewrite = value;
+            out->redraw_control = 3;
+        }
+        return 1;
+    }
+    if (state >= 6 && state <= 0xd) {
+        if (car[0x514] >= 8) {
+            out->participation_blocked = 1;
+            return 1;
+        }
+        if (state == 0xd) {
+            car[0x52c] = 6;
+            car[0x52d] = 0;
+            car[0x52e] = 100;
+            out->cased_writes = 1;
+            out->lane_helper_events++;
+        }
+        if ((car[(uint32_t)state * 3u + 0x505] == 0 ||
+             car[(uint32_t)state * 3u + 0x507] == 100) && state != 0xd) {
+            int32_t lane = state - 6;
+            car[(uint32_t)lane * 3u + 0x519] = 100;
+            car[(uint32_t)lane * 3u + 0x518] = 0;
+            car[(uint32_t)lane * 3u + 0x517] = 9;
+            car[0x511] = (uint8_t)lane;
+            out->lane_assign = lane;
+            out->lane_helper_events++;
+        } else {
+            car[0x511] = (uint8_t)(state - 6);
+            out->lane_select = state - 6;
+            out->lane_helper_events++;
+        }
+        car[0x5a1] = 0x61;
+        out->redraw_lane_strip = 1;
+        out->redraw_lane_info = 1;
+        return 1;
+    }
+    if (state == 0x17) {
+        out->navigate_screen = 0x17;
+        return 1;
+    }
+    if (state >= 0x18 && state <= 0x1c) {
+        if (car[0x514] >= 8) {
+            out->participation_blocked = 1;
+            return 1;
+        }
+        out->fuel_value = race_action_atoi(in->fuel_text);
+        if (state != 0x1c) {
+            car[0x7e] = (uint8_t)out->fuel_value;
+            car[0x510] = 0;
+            race_normalize_pit_laps516750(in->cars, in->team, in->display_fallback);
+            out->normalize_calls++;
+        }
+        out->navigate_screen = state;
+        return 1;
+    }
+    if (state != 0 && state != -1) {
+        /* Default: the compound lap rows. Even controls toggle the stop in
+         * or out; odd controls commit the typed lap number. */
+        if (car[0x514] >= 8) {
+            out->participation_blocked = 1;
+            return 1;
+        }
+        if ((state & 1) == 0) {
+            int32_t row = (state - 0xe) >> 1;
+            if (row >= 0 && row < 4) {
+                if (car[0x5e + row] == 0xff) {
+                    int32_t prev = row - 1;
+                    if (state < 0x10 || (prev >= 0 && (int8_t)car[0x5e + prev] != -1)) {
+                        uint8_t lap = (uint8_t)(((state - 0xe) & 0xfe) * 5 + 10);
+                        if (prev >= 0 && lap < car[0x5e + prev]) {
+                            lap = (uint8_t)(car[0x5e + prev] + 1);
+                        }
+                        car[0x5e + row] = lap;
+                        out->compound_rewrite_row = row;
+                        out->compound_rewrite_value = lap;
+                        out->redraw_control = state;
+                    } else {
+                        out->compound_blocked_resource = 0x25ed;
+                        return 1;
+                    }
+                } else if (state > 0x12 ||
+                           (row + 1 < 4 && (int8_t)car[0x5e + row + 1] == -1)) {
+                    car[0x5e + row] = 0xff;
+                    out->compound_rewrite_row = row;
+                    out->compound_rewrite_value = 0xff;
+                    out->redraw_control = state;
+                }
+            }
+        } else {
+            int32_t row = (state - 0xf) >> 1;
+            if (row >= 0 && row < 4) {
+                car[0x5e + row] = (uint8_t)race_action_atoi(in->compound_text[row]);
+            }
+        }
+        race_normalize_pit_laps516750(in->cars, in->team, in->display_fallback);
+        out->normalize_calls++;
+        {
+            int32_t row;
+            for (row = 0; row < 4; row++) {
+                if ((int8_t)car[0x5e + row] == -1) {
+                    out->hide_control_events++;
+                } else {
+                    out->show_control_events++;
+                }
+            }
+        }
+        return 1;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_player_message_prepare(int32_t player_index,
                                          int32_t second_arg,
                                          int32_t third_arg,

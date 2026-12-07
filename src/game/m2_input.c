@@ -10177,17 +10177,147 @@ static void gpm2_boot_player_message_draw_513da0(void) {
     gpm2_input_tracef("player_message_draw FUN_00513da0 controlled=1");
 }
 
-/* FUN_00514fd0 remains a controlled action boundary. The boot shell preserves
- * its prior compressed formation-completion path for the continue control so
- * race-weekend progression is not hidden behind the unrecovered pit-command
- * action body. */
+static void gpm2_boot_session_orchestrator(int32_t arg);
+static void gpm2_boot_bit_blocked_screen_516460(void);
+static void gpm2_boot_player_message_screen_513690(void);
+static void gpm2_boot_player_message_prepare_513600(int32_t first, int32_t second, int32_t third);
+
+/* FUN_00514fd0 through the genuine native action machine. The switch value
+ * is the active control index exactly as in the oracle; the type-three fuel
+ * and compound row texts feed the atoi reads, and the car-copy backup feeds
+ * the cancel restore. Dialogs, sprite redraws, sub-screen navigation and
+ * network sends remain controlled boundaries reported from the native
+ * event counters. */
 static void gpm2_boot_player_message_action_514fd0(void) {
     int32_t active = gpm2_input.active_control;
-    gpm2_input_tracef("player_message_action FUN_00514fd0 active=%d controlled=1", active);
-    if (active == 1 && gpm2_input.race_session_dialog_kind == 1 &&
-        gpm2_input.race_session_started == 2) {
-        gpm2_input_tracef("player_message_compressed_continue active=%d controlled=1", active);
-        gpm2_boot_session_complete();
+    gpm2_player_message_action_in_t in;
+    gpm2_player_message_action_out_t out;
+    int32_t selected = (int32_t)gpm2_input.dword69c99c;
+    int32_t row;
+    uint8_t *car;
+    if (selected < 0 || selected >= GPM2_RACE_CAR_COUNT) {
+        selected = 0;
+    }
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.active_control = active;
+    in.cars = &gpm2_input.race_cars[0][0];
+    in.selected_car = selected;
+    in.team = gpm2_input.dword69c994;
+    in.seat = gpm2_input.dword69c998;
+    in.validate_team = (int16_t)gpm2_input.word6dc7e0;
+    in.session_type = (uint8_t)gpm2_input.byte66dc37;
+    in.race_byte67db2b = (int8_t)gpm2_input.byte67db2b;
+    in.entry_lane = gpm2_input.dword54dfa4;
+    in.network_mode = gpm2_input.dword57b2ee;
+    in.network_secondary = gpm2_input.dword57b2e6;
+    in.dword67d828 = gpm2_input.dword67d828;
+    in.dword54e12c = gpm2_input.dword54e12c;
+    in.car_copy = gpm2_input.player_message_car_copy;
+    in.display_fallback = (int16_t)gpm2_input.word645d00;
+    if (3 < gpm2_input.control_count) {
+        in.fuel_text = gpm2_input.controls[3].text;
+    }
+    for (row = 0; row < 4; row++) {
+        int32_t text_control = 0xf + row * 2;
+        if (text_control < gpm2_input.control_count) {
+            in.compound_text[row] = gpm2_input.controls[text_control].text;
+        }
+    }
+    if (gpm2_race_player_message_action514fd0(&in, &out) != 1) {
+        gpm2_input_tracef("player_message_action FUN_00514fd0 active=%d error=1", active);
+        return;
+    }
+    gpm2_input_tracef("player_message_action FUN_00514fd0 active=%d case=%d genuine=1",
+                      active, out.case_taken);
+    car = &gpm2_input.race_cars[selected][0];
+    if (out.validation_failed != 0) {
+        gpm2_input_tracef("player_message_validation resource=0x92e controlled=dialog");
+        return;
+    }
+    if (out.participation_blocked != 0) {
+        gpm2_input_tracef("player_message_participation_blocked resource=0x2407 controlled=dialog");
+        return;
+    }
+    if (out.warning_dialog_resource != 0) {
+        gpm2_input_tracef("player_message_warning resource=0x%x controlled=dialog",
+                          out.warning_dialog_resource);
+        return;
+    }
+    if (out.compound_blocked_resource != 0) {
+        gpm2_input_tracef("player_message_compound_blocked resource=0x%x controlled=dialog",
+                          out.compound_blocked_resource);
+        return;
+    }
+    if (out.lane_assign >= 0) {
+        gpm2_input_tracef("player_message_lane_assign lane=%d type=%u helper=FUN_00516bb0 genuine=1",
+                          out.lane_assign,
+                          (uint32_t)car[(uint32_t)out.lane_assign * 3u + 0x517]);
+    }
+    if (out.lane_select >= 0) {
+        gpm2_input_tracef("player_message_lane_select lane=%d helper=FUN_00516ca0 genuine=1",
+                          out.lane_select);
+    }
+    if (out.fuel_text_rewrite >= 0 && 3 < gpm2_input.control_count) {
+        sprintf(gpm2_input.controls[3].text, "%d", out.fuel_text_rewrite);
+        gpm2_input_tracef("player_message_fuel_rewrite value=%d control=3", out.fuel_text_rewrite);
+    }
+    if (out.compound_rewrite_row >= 0) {
+        int32_t text_control = 0xf + out.compound_rewrite_row * 2;
+        gpm2_input_tracef("player_message_compound_write row=%d value=%d control=%d",
+                          out.compound_rewrite_row, out.compound_rewrite_value,
+                          out.redraw_control);
+        if (text_control < gpm2_input.control_count) {
+            sprintf(gpm2_input.controls[text_control].text, "%d",
+                    out.compound_rewrite_value == 0xff ? 0xff : out.compound_rewrite_value);
+        }
+    }
+    if (out.redraw_lane_strip != 0) {
+        gpm2_input_tracef("player_message_lane_redraw targets=FUN_00514b30,FUN_005146b0 controlled=1");
+    }
+    if (out.timing_calls != 0) {
+        gpm2_input_tracef("player_message_pit_timing helper=FUN_0052fd50 duration=%d flags=%d genuine=1",
+                          out.timing_duration, out.timing_flags);
+    }
+    if (out.normalize_calls != 0) {
+        gpm2_input_tracef("player_message_normalize helper=FUN_00516750 calls=%d genuine=1",
+                          out.normalize_calls);
+    }
+    if (active == 1) {
+        gpm2_input_tracef("player_message_case1_commit fuel=%d delta=%d converted=%d clamped=%d genuine=1",
+                          out.fuel_value, out.fuel_delta, out.tail_converted, out.tail_clamped);
+    }
+    if (out.timeinfo_dialog != 0) {
+        gpm2_input_tracef("player_message_timeinfo dialog=type5 helper=FUN_0052ffd0 controlled=1");
+    }
+    if (out.network_events != 0) {
+        gpm2_input_tracef("player_message_network events=%d controlled=1", out.network_events);
+    }
+    if (out.navigate_next_seat >= 0) {
+        gpm2_input_tracef("player_message_case2_commit fuel=%d genuine=1", out.fuel_value);
+        gpm2_input.dword69c998 = (uint32_t)out.navigate_next_seat;
+        gpm2_input_tracef("player_message_case2_navigate nextseat=%d genuine=1",
+                          out.navigate_next_seat);
+        gpm2_boot_player_message_prepare_513600((int32_t)gpm2_input.dword69c994,
+                                                out.navigate_next_seat, 1);
+        gpm2_boot_player_message_screen_513690();
+        return;
+    }
+    if (out.navigate_screen == 0x17) {
+        gpm2_input_tracef("player_message_space_popup helper=FUN_00516d50 controlled=1");
+        return;
+    }
+    if (out.navigate_screen >= 0x18 && out.navigate_screen <= 0x1c) {
+        gpm2_input_tracef("player_message_subscreen target=0x%x controlled=milestone3",
+                          out.navigate_screen);
+        return;
+    }
+    if (out.cancel_restored != 0) {
+        gpm2_input_tracef("player_message_cancel_restore copy606=1 genuine=1");
+    }
+    if (out.invoke_516460 != 0) {
+        gpm2_input_tracef("player_message_case1_tail invoke=FUN_00516460 genuine=1");
+        gpm2_boot_bit_blocked_screen_516460();
     }
 }
 
@@ -10466,6 +10596,11 @@ static void gpm2_boot_bit_blocked_screen_516460(void) {
                       out.presenter_events, out.translate_calls,
                       out.display_copy_events, out.final_message_events,
                       translated);
+    if (out.display_copy_events != 0) {
+        gpm2_input_tracef("bit_blocked_display_copy target=FUN_00518b90+FUN_0050add0 genuine=1");
+        gpm2_boot_session_orchestrator(0);
+        return;
+    }
     if (out.final_message_events != 0) {
         gpm2_input_tracef("bit_blocked_recursion target=FUN_005131c0 team=%d seat=0 arg=1",
                           out.final_message_args[0]);
@@ -10541,7 +10676,6 @@ static void gpm2_boot_session_hub_action(void) {
             if (gpm2_input.state != 0) {
                 allocation4 = (uint8_t *)gpm2_input.state->allocations[4].pointer;
             }
-            gpm2_input.race_session_started = 2;
             gpm2_input_tracef("formation_dialog_action FUN_0051bbe0 type=%d start=1", (int)type);
             gpm2_input_tracef("formation_timer_close FUN_00407920");
             gpm2_input_timer1_close_slot0();
@@ -10559,8 +10693,6 @@ static void gpm2_boot_session_hub_action(void) {
                               formation_team, formation_seat,
                               gpm2_input.race_cars[formation_team * 3 + formation_seat][0x514]);
             gpm2_boot_formation_begin_5131c0(formation_team, formation_seat, 1);
-            gpm2_boot_race_session_start();
-            gpm2_input_tracef("race_session_ready ticks=active");
             return;
         }
         gpm2_input_tracef("formation_dialog_action FUN_0051bbe0 type=%d start=0 end_dialog compressed=1", (int)type);

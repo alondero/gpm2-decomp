@@ -23,6 +23,12 @@ As of 2026-12-07:
 
 Files under `build/` are generated local outputs. If they are absent in a fresh worktree, rebuild them with `python tools/build_boot.py` or the full verification gate rather than treating their absence as source regressions.
 
+## Session 2026-12-08 result: milestone 2 complete
+
+The project-dashboard milestone 2 (formation depth) is complete. `FUN_00514fd0` is now a genuine native reconstruction in `src/game/m5_race.c` (`gpm2_race_player_message_action514fd0`) wired through `src/game/m2_input.c`: the case-1 continue validates both display cars for nonzero lane commands, rolls the genuine FUN_0052fd50 pit timing and commits fuel before the shared case-0x16 tail (FUN_00530560 conversion, FUN_00528bb0 clamp, FUN_00516460 chain). The FUN_00516750 compound normalization, case-2 Driver navigation, lane assign/select writes and compound-row arithmetic are genuine; byte pins live in `test_milestone2_player_message_action_bytes`. The compressed formation completion is deleted: the formation start performs no session sim start, and type-five progression requires the genuine pit confirm plus the type-four session start/end. Executable proof: `test_player_message_genuine_pit_strategy_path`.
+
+Next target: milestone 3 — inert car-menu screens (FUN_00458d90/FUN_0046a260/FUN_00461900 row populations). Cases 0x18-0x1c of the action body already navigate toward those screens as controlled milestones-3 boundaries.
+
 ## Current increment target
 
 MAJOR CORRECTION RESOLVED THIS SESSION: the "season calendar" was never a season calendar. The streams at 0x71cc00/0x71cc78/0x71ccc0 are statically-initialised .data menu-text blobs - stream one at 0x71cbc0 is the GAME menu (&Open.../&Save/Save &As.../~/&Restart/E&xit), stream two at 0x71cc1c the OPTIONS menu (&Sound/~/&Customise/~/&Hot Icons Toolbar/&Main Screen/&News After Race), stream three at 0x71cc9c the HELP menu (&Help/&Credits/&About). The strip bands are the main interface menu-bar buttons, the counter 0x715408 is the menu-row highlight, and the terminal states are menu-item activations - phase-one state zero is FUN_004114f0 the OPEN/save-load flow matching "&Open..." exactly, states one/two are Save As/Save through FUN_00411600(4)/(1), state three FUN_00411700 Restart, state four FUN_00411a40 Exit. The season-fixture generation question is DISSOLVED - it was never the blocker.

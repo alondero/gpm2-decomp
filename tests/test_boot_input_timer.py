@@ -2906,8 +2906,9 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
         start_running_session(process, hwnd)
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
-    press_enter(hwnd, 0.2)
-    press_enter(hwnd, 0.2)
+    complete_formation_pit_confirm(process, hwnd)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
     start_running_session(process, hwnd)
     end_running_session_ok(process, hwnd)
@@ -3540,8 +3541,9 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
         start_running_session(process, hwnd)
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
-    press_enter(hwnd, 0.2)
-    press_enter(hwnd, 0.2)
+    complete_formation_pit_confirm(process, hwnd)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
     start_running_session(process, hwnd)
     lines = wait_for_trace(TRACE, "race_session_ready ticks=active", process)
@@ -3605,7 +3607,9 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     )
     press_enter(hwnd)
     wait_for_trace(TRACE, "formation_dialog_action FUN_0051bbe0 type=4 start=1", process)
-    lines = wait_for_trace_count(TRACE, "race_session_ready ticks=active", 4, process)
+    # The genuine FUN_0051bbe0 start path performs no session sim start:
+    # the player-message screen owns the flow until the pit confirm tail.
+    lines = wait_for_trace(TRACE, "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1", process)
     assert_ordered(
         lines,
         [
@@ -3617,9 +3621,10 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
             "player_message_prepare FUN_00513600 first=0 second=0 third=1 group=0 display=0 helper489940=1 mirror54dfcc=0 mirror54dfc4=0 mirror54dfc0=1 byte511=0 genuine=1",
             "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1",
-            "race_session_ready ticks=active",
         ],
     )
+    joined0 = chr(10).join(lines)
+    assert joined0.count("race_session_ready ticks=active") == 3
     joined = '\n'.join(lines)
     assert "player_message_screen FUN_00513690 entry copy606=1 word61b262=3" in joined
     assert "player_message_component_scan FUN_00513690 components=14,13,18,17" in joined
@@ -3677,6 +3682,101 @@ def test_formation_transition_bit_invokes_detailed_516460(boot_exe):
         process.wait(timeout=5)
 
 
+def drive_to_formation_dialog(process, hwnd):
+    """Shared drive: quick start into the race weekend and complete session
+    types one through three so the type-four formation dialog appears."""
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    import time as _time
+    for _ in range(3):
+        press_enter(hwnd, 0.3)
+    for _ in range(3):
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
+    wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
+
+
+def complete_formation_pit_confirm(process, hwnd):
+    """Genuine formation flow: start the formation dialog, then confirm the
+    pit screen per team through the genuine case-one tail (the FUN_00516460
+    chain recurses across the type-one teams) until the type-four hub."""
+    import time as _time
+    press_enter(hwnd)
+    wait_for_trace(TRACE, "player_message_screen FUN_00513690 entry copy606=1", process)
+    for _ in range(16):
+        if "weekend_hub_ready type=4" in TRACE.read_text(encoding="latin-1"):
+            return
+        press_enter(hwnd, 0.4)
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=4", process)
+
+
+def test_player_message_genuine_pit_strategy_path(boottrace_process):
+    """FUN_00514fd0 genuine action body replaces the compressed continue:
+    the type-four formation start performs no session sim start; the lane
+    rows dispatch the genuine case-six mutation path, the Driver control
+    commits fuel and navigates to the next seat, and the continue control
+    runs the genuine case-one commit whose tail chains through FUN_00516460
+    across the type-one teams back into the type-four session hub."""
+    import time as _time
+    process, hwnd = boottrace_process
+    drive_to_formation_dialog(process, hwnd)
+    press_enter(hwnd)
+    lines = wait_for_trace(TRACE, "player_message_screen FUN_00513690 entry copy606=1", process)
+    joined = chr(10).join(lines)
+    assert "player_message_compressed_continue" not in joined
+    # The oracle performs no session sim start in the initial formation
+    # action: exactly three session starts exist so far, one for each
+    # completed session type.
+    assert joined.count("race_session_ready ticks=active") == 3
+    # Lane row clicks dispatch the genuine case-six state machine; whether
+    # the assign or select branch fires depends on the lane command bytes.
+    post_mouse(hwnd, WM_MOUSEMOVE, 140, 230)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 140, 230)
+    post_mouse(hwnd, WM_LBUTTONUP, 140, 230)
+    lines = wait_for_trace(TRACE, "player_message_lane_redraw", process)
+    joined = chr(10).join(lines)
+    lane_lines = [line for line in lines
+                  if line.startswith("player_message_lane_assign") or
+                  line.startswith("player_message_lane_select")]
+    assert lane_lines, "expected a genuine lane mutation trace"
+    assert "genuine=1" in lane_lines[0]
+    # The Driver control commits the fuel value and navigates to seat one.
+    post_mouse(hwnd, WM_MOUSEMOVE, 300, 120)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 300, 120)
+    post_mouse(hwnd, WM_LBUTTONUP, 300, 120)
+    lines = wait_for_trace_count(TRACE, "player_message_screen FUN_00513690 entry copy606=1", 2, process)
+    joined = chr(10).join(lines)
+    assert "player_message_case2_commit" in joined
+    assert "player_message_case2_navigate nextseat=1 genuine=1" in joined
+    # The continue control runs the genuine case-one commit; its tail
+    # invokes FUN_00516460, recursing across the type-one teams until the
+    # display-copy branch re-enters the type-four weekend hub.
+    for _ in range(16):
+        if "weekend_hub_ready type=4" in TRACE.read_text(encoding="latin-1"):
+            break
+        press_enter(hwnd, 0.4)
+        _time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=4", process)
+    assert_ordered(
+        lines,
+        [
+            "player_message_case1_commit",
+            "player_message_case1_tail invoke=FUN_00516460 genuine=1",
+            "bit_blocked_screen FUN_00516460",
+            "bit_blocked_display_copy target=FUN_00518b90+FUN_0050add0 genuine=1",
+            "weekend_orchestrator FUN_0050add0 arg=0 type=4",
+            "weekend_hub_ready type=4",
+        ],
+    )
+    joined = chr(10).join(lines)
+    assert "player_message_compressed_continue" not in joined
+
+
 def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     """FUN_0050add0 has a special formation-lap edge: with the default
     customise bits all set, type four does not enter the ordinary
@@ -3714,13 +3814,12 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     )
     assert "weekend_hub_ready type=4" not in TRACE.read_text(encoding="latin-1")
     # The formation screen identity must not leak into the following race
-    # hub: after the compressed formation start/end pair, type five uses
-    # the ordinary FUN_0050bab0 hub action again.
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    _time.sleep(0.3)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
+    # hub: after the genuine formation pit-confirm plus the type-four
+    # session start/end pair, type five uses the ordinary FUN_0050bab0 hub
+    # action again.
+    complete_formation_pit_confirm(process, hwnd)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
     assert_ordered(
         lines,
@@ -3940,8 +4039,9 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
         start_running_session(process, hwnd)
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
-    press_enter(hwnd, 0.2)
-    press_enter(hwnd, 0.2)
+    complete_formation_pit_confirm(process, hwnd)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
     wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
     start_running_session(process, hwnd)
     end_running_session_ok(process, hwnd)

@@ -4261,6 +4261,36 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00513675, bytes.fromhex("8a 84 08 11 05 00 00"))
         self.assert_bytes_at_va(0x00513681, bytes.fromhex("a3 a4 df 54 00"))
 
+    def test_milestone2_player_message_action_bytes(self):
+        # FUN_00514fd0 case 1 (the continue control) parses the fuel text at
+        # 0x00690aa6 through the CRT atoi thunk, writes the entered-minus-
+        # current delta into car byte +0x510 of the stride-0x606 record,
+        # validates both display cars through FUN_004a1f20 against a zero
+        # lane-command byte at +0x517+lane*3 of each car's selected lane
+        # +0x511, and only then invokes the pit timing helper FUN_0052fd50
+        # and the compound normalization FUN_00516750 before falling into
+        # the shared case-0x16 tail whose final boundary is FUN_00516460.
+        self.assert_bytes_at_va(0x00514FF8, bytes.fromhex("b8 10 0a 69 00 05 96 00 00 00"))
+        self.assert_bytes_at_va(0x00515003, bytes.fromhex("e8 04 4c 02 00"))
+        self.assert_bytes_at_va(0x00515042, bytes.fromhex("88 84 11 10 05 00 00"))
+        self.assert_bytes_at_va(0x00515049, bytes.fromhex("0f bf 05 e0 c7 6d 00 50 6a 00"))
+        self.assert_bytes_at_va(0x00515053, bytes.fromhex("e8 c8 ce f8 ff"))
+        self.assert_bytes_at_va(0x005150A2, bytes.fromhex("8a 84 08 17 05 00 00"))
+        self.assert_bytes_at_va(0x0051526E, bytes.fromhex("e8 dd aa 01 00"))
+        self.assert_bytes_at_va(0x00515389, bytes.fromhex("e8 c2 13 00 00"))
+        # The case-0x16 cancel path copies the saved 0x606-byte car record
+        # back from 0x00713cf0+0x7bc0 through the CRT memcpy thunk.
+        self.assert_bytes_at_va(0x005153A3, bytes.fromhex("a1 f0 3c 71 00 05 c0 7b 00 00"))
+        self.assert_bytes_at_va(0x005153C6, bytes.fromhex("e8 17 48 02 00"))
+        # The shared tail ends in FUN_00516460.
+        self.assert_bytes_at_va(0x005156E5, bytes.fromhex("e8 76 0d 00 00"))
+        # Cases 6-0xd: control 0xd writes lane seven command 6, zero, 100 at
+        # car +0x52c/+0x52d/+0x52e before the lane selection; unavailable
+        # lanes route through FUN_00516bb0 with pushed arguments 2 and 0xe.
+        self.assert_bytes_at_va(0x00515B8A, bytes.fromhex("c6 84 08 2c 05 00 00 06"))
+        self.assert_bytes_at_va(0x00515C63, bytes.fromhex("6a 0e 6a 02"))
+        self.assert_bytes_at_va(0x00515C67, bytes.fromhex("e8 44 0f 00 00"))
+
     def test_wave52_callback_query_bytes(self):
         # FUN_004112e0 conditionally invokes the imported callback-query
         # boundary as (handle from dword 0x00713cf4, 0x68, 1, &local_byte),
