@@ -2662,6 +2662,7 @@ def test_main_interface_race_click_enters_race_announcement(boottrace_process):
             "race_action_case8 singleplayer=1",
             "calendar_build_noevents",
             "noevents_wrapper FUN_004a3d80 singleplayer=1 target=FUN_004a3e80",
+            "race_announcement_venue text=Melbourne source=0x6ac440",
             "race_announcement_entry FUN_004a3e80 write645dd7=0 clear647460=0x27 write66d26a=0",
             "race_announcement_control index=1 kind=ok key=16397 left=570 top=409 right=630 bottom=453",
             "race_announcement_control index=2 kind=cancel key=16411 left=500 top=409 right=560 bottom=453",
@@ -2669,6 +2670,30 @@ def test_main_interface_race_click_enters_race_announcement(boottrace_process):
             "race_announcement_control index=5 kind=checkbox left=136 top=316 right=196 bottom=360",
             "race_announcement_control index=6 kind=checkbox left=320 top=220 right=380 bottom=264",
             "race_announcement_ready",
+        ],
+    )
+
+
+def test_race_announcement_a_key_cycles_fixture_record(boottrace_process):
+    """FUN_004a41b0 key 0x61 increments the current fixture-permutation word,
+    wraps twenty venue records, copies the selected record into 0x6ac440 and
+    redraws. Fresh-career Melbourne (record 15) therefore becomes Hungaroring
+    (record 16), matching the oracle data flow rather than a fixed venue."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    lines = wait_for_trace(TRACE, "race_announcement_ready", process)
+    assert "race_announcement_venue text=Melbourne source=0x6ac440" in "\n".join(lines)
+    post_key(hwnd, WM_KEYDOWN, 0x41)
+    post_key(hwnd, WM_KEYUP, 0x41)
+    lines = wait_for_trace(TRACE, "race_announcement_cycle key=61", process)
+    assert_ordered(
+        lines,
+        [
+            "keyboard_fallback FUN_004a41b0",
+            "race_announcement_cycle key=61 fixture_slot=0 old_record=15 new_record=16 copy_slot=0 venue=Hungaroring",
         ],
     )
 

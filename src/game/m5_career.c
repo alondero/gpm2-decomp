@@ -1942,6 +1942,19 @@ void gpm2_track_characteristic_bounds(const uint8_t *track_table,
     *out_range4 = max4 - min4;
 }
 
+void gpm2_init_fixture_order(int16_t fixture_order[20]) {
+    /* Live-oracle opening-career memory at 0x0069cf0e: sixteen signed words
+     * ordering the twenty historical venue records into the 1996 calendar.
+     * Record 15 is Melbourne, which makes it the first race. The writer that
+     * derives this table is still undecoded; this is the fixed fresh-career
+     * result observed before any user input. */
+    static const int16_t opening_order[16] = {
+        15, 0, 1, 12, 2, 4, 3, 5, 6, 7, 8, 16, 9, 10, 11, 14
+    };
+    memset(fixture_order, 0, 20 * sizeof(fixture_order[0]));
+    memcpy(fixture_order, opening_order, sizeof(opening_order));
+}
+
 void gpm2_init_season_calendar(uint8_t *season_table) {
     static const uint8_t word_recoffs[13] = {
         0x14, 0x18, 0x1a, 0x1c, 0x5a, 0x5e, 0x60, 0x62, 0x80, 0x86, 0x88, 0x8a, 0x8e

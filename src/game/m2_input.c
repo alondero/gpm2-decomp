@@ -132,6 +132,7 @@ typedef struct {
     uint8_t linking_records[GPM2_LINKING_RECORD_COUNT][GPM2_LINKING_RECORD_BYTES];
     uint8_t str26_table[26 * 26];
     uint8_t season_table[20 * 148];
+    int16_t fixture_order[20];
     uint8_t track_table[16 * 32];
     uint8_t staff_seed_table[4 + 304 * 6 + 8];
     uint8_t current_race_record[148];
@@ -291,6 +292,8 @@ typedef struct {
     uint8_t byte6dd4f8;
     int16_t word69eb24;
     uint8_t byte6adb1e;
+    uint8_t byte6adb8a;
+    uint8_t byte6adb8b;
     uint8_t byte69cf0c;
     uint8_t byte638ba7;
     uint8_t calendar_postblock_raceindex;
@@ -10411,8 +10414,50 @@ static void gpm2_boot_race_announcement_draw(void) {
     gpm2_input_tracef("race_announcement_draw FUN_004a42c0 controlled=1");
 }
 
+static void gpm2_boot_copy_fixture_record(uint32_t copy_slot) {
+    int32_t fixture_record = copy_slot < 20 ? (int32_t)gpm2_input.fixture_order[copy_slot] : 0;
+    if (fixture_record < 0 || fixture_record >= 20) {
+        fixture_record = 0;
+    }
+    memcpy(&gpm2_input.current_race_record[0],
+           &gpm2_input.season_table[fixture_record * 148], 148);
+}
+
+/* FUN_004a41b0. Key 0x61 increments the fixture permutation entry selected by
+ * word 0x69eb24, wraps only when it reaches twenty, copies the record selected
+ * by dword 0x69c998 into current-race memory and refreshes the screen. Key
+ * 0x6a writes the two driver-state bytes to three. Other keys use the ordinary
+ * pending-key redraw/clear helper. */
 static void gpm2_boot_race_announcement_fallback(void) {
-    gpm2_input_tracef("race_announcement_fallback FUN_004a41b0 controlled=1");
+    uint32_t key = (uint32_t)tolower((int)gpm2_input.pending_key);
+    if (key == 0x61) {
+        int32_t fixture_slot = (int32_t)gpm2_input.word69eb24;
+        int32_t old_record = 0;
+        int32_t new_record = 1;
+        char venue[21];
+        if (fixture_slot < 0 || fixture_slot >= 20) {
+            fixture_slot = 0;
+        }
+        old_record = (int32_t)gpm2_input.fixture_order[fixture_slot];
+        new_record = old_record + 1;
+        if (new_record == 20) {
+            new_record = 0;
+        }
+        gpm2_input.fixture_order[fixture_slot] = (int16_t)new_record;
+        gpm2_boot_copy_fixture_record(gpm2_input.dword69c998);
+        memcpy(venue, gpm2_input.current_race_record, 20);
+        venue[20] = 0;
+        gpm2_input_tracef("race_announcement_cycle key=61 fixture_slot=%d old_record=%d new_record=%d copy_slot=%u venue=%s",
+                          fixture_slot, old_record, new_record,
+                          gpm2_input.dword69c998, venue);
+        gpm2_input_tracef("race_announcement_refresh target=FUN_0044ead0 arg=0 controlled=1");
+    } else if (key == 0x6a) {
+        gpm2_input.byte6adb8b = 3;
+        gpm2_input.byte6adb8a = 3;
+        gpm2_input_tracef("race_announcement_driverstate key=6a byte6adb8a=3 byte6adb8b=3 genuine=1");
+    } else {
+        gpm2_input_tracef("race_announcement_redraw_helper FUN_0040bd00 key=%u controlled=1", key);
+    }
 }
 
 /* FUN_004a4c90 - the race announcement action callback. Control zero (the
@@ -10477,6 +10522,12 @@ static void gpm2_boot_race_announcement_entry(void) {
     static const int32_t checkbox_y[5] = {220, 268, 316, 220, 268};
     int32_t index;
     int32_t box;
+    {
+        char venue[21];
+        memcpy(venue, gpm2_input.current_race_record, 20);
+        venue[20] = 0;
+        gpm2_input_tracef("race_announcement_venue text=%s source=0x6ac440", venue);
+    }
     gpm2_input_tracef("race_announcement_entry FUN_004a3e80 write645dd7=0 clear647460=0x27 write66d26a=0");
     gpm2_input.byte645dd7 = 0;
     memset(gpm2_input.customize_flags647460, 0, sizeof(gpm2_input.customize_flags647460));
@@ -11355,11 +11406,21 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
         gpm2_init_track_table(&gpm2_input.track_table[0]);
         gpm2_init_season_calendar(&gpm2_input.season_table[0]);
-        /* The rep-movsl copy at 0x4304xx duplicates the season-indexed race
-         * record into the current-race area. The index word 0x69cf0e has no
-         * observed producer inside the initializer, so the first-init value
-         * is the zeroed .bss state - race zero. */
-        memcpy(&gpm2_input.current_race_record[0], &gpm2_input.season_table[0], 148);
+        gpm2_init_fixture_order(&gpm2_input.fixture_order[0]);
+        /* The rep-movsl copy at 0x4305e0 duplicates the season-table record
+         * selected through the signed-word fixture permutation at 0x69cf0e.
+         * Live-oracle opening-career memory gives entry zero as record 15
+         * (Melbourne), correcting the shell's former direct record-zero copy. */
+        {
+            int32_t fixture_slot = (int32_t)gpm2_input.word69eb24;
+            int32_t fixture_record = fixture_slot >= 0 && fixture_slot < 20
+                ? (int32_t)gpm2_input.fixture_order[fixture_slot] : 0;
+            if (fixture_record < 0 || fixture_record >= 20) {
+                fixture_record = 0;
+            }
+            memcpy(&gpm2_input.current_race_record[0],
+                   &gpm2_input.season_table[fixture_record * 148], 148);
+        }
         {
             int32_t tail_team;
             for (tail_team = 0; tail_team < GPM2_TEAM_INIT_COUNT; tail_team++) {

@@ -508,6 +508,7 @@ void gpm2_init_tail_driver_stats(uint8_t *driver_records);
  * team and a further driver name. Bytes at +0x7b/+0x7c inherit staged
  * 0xff values in every record. */
 void gpm2_init_season_calendar(uint8_t *season_table);
+void gpm2_init_fixture_order(int16_t fixture_order[20]);
 
 /* Track table at 0x69def0: sixteen stride-32 entries written by the
  * initializer baseline loop at 0x42e6d2 and helper 0x431410, including

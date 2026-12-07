@@ -268,6 +268,22 @@ static void test_season_calendar(void) {
     CHECK(table[19 * 148] != 0xaa);
 }
 
+static void test_fixture_order_initialization(void) {
+    static const int16_t expected[16] = {
+        15, 0, 1, 12, 2, 4, 3, 5, 6, 7, 8, 16, 9, 10, 11, 14
+    };
+    int16_t order[20];
+    int32_t i;
+    memset(order, 0xaa, sizeof(order));
+    gpm2_init_fixture_order(order);
+    for (i = 0; i < 16; i++) {
+        CHECK(order[i] == expected[i]);
+    }
+    for (i = 16; i < 20; i++) {
+        CHECK(order[i] == 0);
+    }
+}
+
 static void test_tail_finance_settle(void) {
     uint8_t records[14 * 3704];
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
@@ -17754,6 +17770,7 @@ int main(void) {
     test_tail_nibble_pass();
     test_tail_driver_ordering();
     test_tail_freeagent_drivers();
+    test_fixture_order_initialization();
     test_tail_finance_settle();
     test_tail_driver_stats();
     test_season_calendar();
