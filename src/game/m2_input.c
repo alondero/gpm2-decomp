@@ -208,6 +208,7 @@ typedef struct {
     int32_t race_result_queue_count;
     int16_t race_last_collision_index;
     gpm2_race_track_init_scan_t race_scan;
+    int16_t race_movement_threshold;
     int16_t word6dc7e0;
     int32_t dword693210;
     int32_t dword693214;
@@ -9271,7 +9272,7 @@ static void gpm2_boot_race_tick(void) {
     in.visited_bytes = gpm2_input.race_visited;
     in.track = &gpm2_input.race_track;
     in.tilemap = gpm2_input.race_tilemap;
-    in.threshold = 100;
+    in.threshold = gpm2_input.race_movement_threshold;
     in.normal_in = &normal_in;
     in.frame_clock = &clock_in;
     in.frame_tail = &tail_in;
@@ -9683,6 +9684,15 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_track_scan positions=%d samples=%d interval=%d genuine=FUN_00481270",
                       gpm2_input.race_scan.positions_scanned, gpm2_input.race_scan.samples_written,
                       gpm2_input.race_scan.sample_interval);
+    {
+        uint16_t scalar = (uint16_t)((uint16_t)gpm2_input.current_race_record[0x8a] |
+                                     ((uint16_t)gpm2_input.current_race_record[0x8b] << 8));
+        gpm2_input.race_movement_threshold =
+            (int16_t)gpm2_race_movement_threshold488930(scalar, gpm2_input.race_track.trk_words[0]);
+        gpm2_input_tracef("race_movement_threshold scalar=%u trackword=%d value=%d genuine=FUN_00488930",
+                          scalar, (int)gpm2_input.race_track.trk_words[0],
+                          (int)gpm2_input.race_movement_threshold);
+    }
     gpm2_input_tracef("race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80 init controlled=1");
 }
 

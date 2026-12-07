@@ -925,6 +925,11 @@ typedef struct {
 void gpm2_race_movement_step(const gpm2_race_movement_step_in_t *in,
                              gpm2_race_movement_step_out_t *out);
 
+/* FUN_00488930 session-setup threshold word. The oracle multiplies the
+   zero-extended current-fixture scalar word by decimal 100 and unsigned-divides
+   by the sign-extended first track word (the logical half-length), keeping the
+   low sixteen bits at DAT_00661208. */
+uint16_t gpm2_race_movement_threshold488930(uint16_t scalar_word, int16_t track_length_word);
 /* Blocked-behind-slower-car accumulator cap (VA 0x004903b9..0x00490439):
    when the accumulator exceeds twice the threshold it is reset to
    threshold - 0x1e and clamped at zero. */
@@ -1976,6 +1981,7 @@ typedef struct {
 
 typedef struct {
     int32_t movement_pace_applied;
+    int32_t movement_steps;
     int32_t movement_dead_scale;
     int16_t movement_accum_before;
     int16_t movement_accum_after;
@@ -1996,9 +2002,12 @@ typedef struct {
 
 /* Normal-driving position-tick integration prefix. Returns 0 when the
    accumulator does not reach the movement threshold, 1 after the no-collision
-   x/y integration, 2 after the collision rollback/counter write and any
-   supplied post-collision resolution hook slice, 3 after an interaction-probe
-   rollback/spin exit, and -1 for controlled-input failure. */
+   repeated accumulator substep loop, 2 after the collision rollback/counter
+   write and any supplied post-collision resolution hook slice, 3 after an
+   interaction-probe rollback/spin exit, and -1 for controlled-input failure.
+   The return-1 path can consume more than one position step in a tick; excess
+   accumulator below the threshold carries over, while lap/pit-entry zeroing can
+   end the loop early just as in the oracle. */
 int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                                int32_t self_index,
                                                const gpm2_track_t *track,

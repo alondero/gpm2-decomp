@@ -5945,6 +5945,12 @@ void gpm2_race_movement_step(const gpm2_race_movement_step_in_t *in,
     out->pos = pos;
 }
 
+uint16_t gpm2_race_movement_threshold488930(uint16_t scalar_word, int16_t track_length_word) {
+    uint32_t numerator = (uint32_t)scalar_word * 100u;
+    uint32_t denominator = (uint32_t)(int32_t)track_length_word;
+    return (uint16_t)(numerator / denominator);
+}
+
 int16_t gpm2_race_blocked_speed_clamp(int16_t accum, int16_t threshold) {
     if ((int32_t)threshold * 2 < (int32_t)accum) {
         int16_t v = (int16_t)(threshold - 0x1e);
@@ -8245,8 +8251,8 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
     int32_t projected_y;
     int32_t forward;
     int32_t rear;
-    uint8_t positive_tile = 0;
-    uint8_t negative_tile = 0;
+    uint8_t positive_tile;
+    uint8_t negative_tile;
     int32_t scan_result;
 
     memset(out, 0, sizeof(*out));
@@ -8268,15 +8274,14 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
         out->movement_accum_after = after;
         race_record_write_s16(car, 0x0e, after);
     }
+    for (;;) {
     old_position = race_record_read_s16(car, 0x04);
     if (!gpm2_race_movement_position_step_on_track(car, track, threshold,
                                                    driver_byte_0xc,
                                                    &out->position_step)) {
-        return 0;
+        break;
     }
-    if (out->movement_pace_applied) {
-        out->movement_accum_after = race_record_read_s16(car, 0x0e);
-    }
+    out->movement_steps++;
     new_position = race_record_read_s16(car, 0x04);
     if (!gpm2_track_position_pixel(track, new_position, &target_x, &target_y)) {
         return -1;
@@ -8393,6 +8398,8 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
             *in->stuck_ticks = 0;
         }
     }
+    positive_tile = 0;
+    negative_tile = 0;
     gpm2_race_evade_tile_offsets(projected_x, projected_y, &forward, &rear);
     if (forward >= 0 && forward < GPM2_RACE_TILEMAP_BYTES) {
         positive_tile = tilemap[forward];
@@ -8468,6 +8475,16 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
         if (surface_result < 0) {
             return -1;
         }
+    }
+    if ((int32_t)race_record_read_s16(car, 0x0e) < (int32_t)threshold) {
+        break;
+    }
+    }
+    if (out->movement_steps == 0) {
+        return 0;
+    }
+    if (out->movement_pace_applied) {
+        out->movement_accum_after = race_record_read_s16(car, 0x0e);
     }
     return 1;
 }

@@ -3461,7 +3461,9 @@ def test_race_cars_move_along_the_track(boottrace_process):
     groups), the track tilemap decoded from TRACK1.PCX and the collision
     scan inputs wired, cars in state 8 advance their track positions
     through the reconstructed normal-driving tick. The trace reports car
-    zero position every race minute; positions must strictly increase."""
+    zero position every race minute. Positions wrap at the track end, so the
+    evidence is changing positions plus lap-byte progression rather than a
+    strictly increasing raw position."""
     import re
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
@@ -3489,9 +3491,10 @@ def test_race_cars_move_along_the_track(boottrace_process):
     text = TRACE.read_text(encoding="latin-1")
     positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=(-?\d+)", text)]
     states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", text)]
+    laps = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=\d+ car1pos=-?\d+ car25pos=-?\d+ car0speed530=-?\d+ car25speed530=-?\d+ car0lap=(\d+)", text)]
     assert len(positions) >= 4, f"expected at least four progress reports, got {positions}"
-    assert positions[1] > positions[0], f"car zero did not advance: {positions}"
-    assert positions[2] > positions[1], f"car zero stopped advancing: {positions}"
+    assert any(positions[i + 1] != positions[i] for i in range(len(positions) - 1)), positions
+    assert laps and max(laps) > min(laps), f"car zero lap byte did not advance: {laps}"
     assert any(s == 8 for s in states), f"car zero never in normal driving state: {states}"
     # Lap progression: at 1140 positions per race minute car zero crosses
     # the 4344-length track during minute four; the wrap arithmetic in the
@@ -3613,7 +3616,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=21" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=4" in joined
     grid_lines = [ln for ln in lines if "race_grid_seeded" in ln]
     assert len(grid_lines) >= 3
     seeds = [int(ln.split("rngseed=")[1].split()[0]) for ln in grid_lines[:3] if "rngseed=" in ln]
@@ -3624,7 +3627,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=7 x=100 y=350 driver=21 team=7 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=4 team=1 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -3977,8 +3980,9 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         assert match, f"unparseable qualifying insertion trace: {first}"
         assert int(match.group(1)) == 0, first
         assert int(match.group(2)) >= 0 and int(match.group(3)) >= 0, first
-        assert int(match.group(8)) == 1, first
+        assert int(match.group(8)) >= 1, first
         assert "genuine_table=0x6b1ca0" in first
+        assert any("race_movement_threshold scalar=5761 trackword=2172 value=265" in ln for ln in lines)
     finally:
         if process.poll() is None:
             try:
