@@ -6560,5 +6560,7 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "control_redraw index=18 type=1 flags=64 sprite=-2 image=1",
             "control_large_sprite index=18 sprite=-2 cell=1 x=350 y=100 source=workspace pressed=1",
             "control_focus index=18 cell=0 x=350 y=100 state=pressed",
+            "control_remap_probe name=ordinary_negative x=370 y=120 background=10 value=83",
+            "control_remap_probe name=special81 x=440 y=120 background=10 fixed=14 value=77",
         ],
     )

@@ -2820,10 +2820,11 @@ static void gpm2_panel_sprite32(int32_t cell, int32_t x, int32_t y) {
     }
 }
 
-static void gpm2_control_sprite_blit(int32_t sprite, int32_t x, int32_t y,
-                                     int32_t width, int32_t height,
-                                     const uint8_t *source, int32_t remapped) {
-    static const uint32_t roff[7] = {0,0x100,0x400,0x500,0x600,0x700,0x800};
+static void gpm2_control_sprite_blit_mode(int32_t sprite, int32_t x, int32_t y,
+                                          int32_t width, int32_t height,
+                                          const uint8_t *source, int32_t remapped,
+                                          int32_t fixed_background) {
+    static const uint32_t roff[7] = {0,0,0x100,0x400,0x500,0x600,0x700};
     const uint8_t *at;
     uint8_t *screen;
     int32_t row, column;
@@ -2838,10 +2839,29 @@ static void gpm2_control_sprite_blit(int32_t sprite, int32_t x, int32_t y,
             uint8_t pixel = at[row * width + column];
             int32_t offset = (y + row) * GPM2_SCREEN_WIDTH + x + column;
             if (pixel == 0) continue;
-            if (remapped && pixel < 7) pixel = gpm2_panel_remap[roff[pixel] + screen[offset]];
+            if (remapped && pixel < 7) {
+                uint8_t background = fixed_background >= 0 ?
+                    (uint8_t)fixed_background : screen[offset];
+                pixel = gpm2_panel_remap[roff[pixel] + background];
+            }
             screen[offset] = pixel;
         }
     }
+}
+
+static void gpm2_control_sprite_blit(int32_t sprite, int32_t x, int32_t y,
+                                     int32_t width, int32_t height,
+                                     const uint8_t *source, int32_t remapped) {
+    gpm2_control_sprite_blit_mode(sprite, x, y, width, height, source, remapped, -1);
+}
+
+/* FUN_00409980: the special id-0x81 large-image compositor remaps low
+ * colours against the supplied fixed colour rather than the destination
+ * background byte used by FUN_004097f0. */
+static void gpm2_control_sprite_blit_fixed(int32_t sprite, int32_t x, int32_t y,
+                                           int32_t width, int32_t height,
+                                           const uint8_t *source, int32_t background) {
+    gpm2_control_sprite_blit_mode(sprite, x, y, width, height, source, 1, background);
 }
 
 static void gpm2_control_text_draw(const char *text, int32_t x, int32_t y, uint8_t colour) {
@@ -3002,14 +3022,24 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
         } else if (sprite >= 0) {
             const uint8_t *genlarge = gpm2_input.state != 0 ?
                 (const uint8_t *)gpm2_input.state->allocations[1].pointer : 0;
-            gpm2_control_sprite_blit(sprite, control->left, control->top, 0x3c, 0x2c, genlarge, 1);
+            if (control->id == 0x81) {
+                gpm2_control_sprite_blit_fixed(sprite, control->left, control->top,
+                                               0x3c, 0x2c, genlarge, 0x0e);
+            } else {
+                gpm2_control_sprite_blit(sprite, control->left, control->top, 0x3c, 0x2c, genlarge, 1);
+            }
         } else {
             const uint8_t *workspace = gpm2_input.state != 0 ?
                 (const uint8_t *)gpm2_input.state->allocations[2].pointer : 0;
             int32_t cell = -sprite - 1;
             gpm2_input_tracef("control_large_sprite index=%d sprite=%d cell=%d x=%d y=%d source=workspace pressed=%d",
                               index, sprite, cell, control->left, control->top, pressed);
-            gpm2_control_sprite_blit(cell, control->left, control->top, 0x3c, 0x2c, workspace, 1);
+            if (control->id == 0x81) {
+                gpm2_control_sprite_blit_fixed(cell, control->left, control->top,
+                                               0x3c, 0x2c, workspace, 0x0e);
+            } else {
+                gpm2_control_sprite_blit(cell, control->left, control->top, 0x3c, 0x2c, workspace, 1);
+            }
         }
         if (gpm2_input.active_control == index && index != 0) {
             int32_t overlay_cell = pressed ? 0 : 1;
@@ -12282,8 +12312,12 @@ int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *rep
 
 int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *report_path) {
     int32_t index_type8;
+    gpm2_m3_loader_t control_loader;
     memset(&gpm2_input, 0, sizeof(gpm2_input));
     gpm2_input.state = state;
+    memset(&control_loader, 0, sizeof(control_loader));
+    strcpy(control_loader.fallback_prefix, "GPM2\\");
+    gpm2_input.loader = &control_loader;
     gpm2_m2_input_set_trace(report_path);
     if (state != 0) {
         state->mode_byte = 11;
@@ -12408,6 +12442,25 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                 gpm2_control_redraw(negative_large, 0);
                 gpm2_control_redraw(negative_large, 0x40);
                 gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+                {
+                    uint8_t *workspace = (uint8_t *)state->allocations[2].pointer;
+                    uint8_t *active_sheet = (uint8_t *)state->allocations[1].pointer;
+                    uint8_t *screen = gpm2_platform_framebuffer(state->platform);
+                    if (workspace != 0 && active_sheet != 0 && screen != 0) {
+                        int32_t special81;
+                        workspace[2 * 0x3c * 0x2c + 20 * 0x3c + 20] = 1;
+                        screen[120 * GPM2_SCREEN_WIDTH + 370] = 10;
+                        gpm2_control_redraw(negative_large, 0);
+                        gpm2_input_tracef("control_remap_probe name=ordinary_negative x=370 y=120 background=10 value=%u",
+                                          (unsigned int)screen[120 * GPM2_SCREEN_WIDTH + 370]);
+                        special81 = gpm2_input_control_create_core(0x81, "", 420, 100, 0, 0, 0, 2, 0);
+                        active_sheet[2 * 0x3c * 0x2c + 20 * 0x3c + 20] = 1;
+                        screen[120 * GPM2_SCREEN_WIDTH + 440] = 10;
+                        gpm2_control_redraw(special81, 0);
+                        gpm2_input_tracef("control_remap_probe name=special81 x=440 y=120 background=10 fixed=14 value=%u",
+                                          (unsigned int)screen[120 * GPM2_SCREEN_WIDTH + 440]);
+                    }
+                }
             }
         }
     }
