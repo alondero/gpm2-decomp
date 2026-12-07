@@ -9550,19 +9550,25 @@ static void gpm2_boot_end_session_dialog(void) {
     }
 }
 
-/* FUN_005117d0. The order-producing helper FUN_00511670 remains controlled,
- * but its output consumption is genuine: thirteen slot values select stride-98
- * records and receive loop_index * 5 at byte +0x5e (oracle 0x65160e). The
- * native reconstruction of this helper is byte-corrected for both the 98-byte
- * stride and the five-point value stride. */
+/* FUN_005117d0. FUN_00511670 produces the genuine thirteen-team order from
+ * chief-mechanic records; its output consumption is genuine: thirteen slot
+ * values select stride-98 records and receive loop_index * 5 at byte +0x5e
+ * (oracle 0x65160e). */
 static void gpm2_boot_formation_prepare_5117d0(void) {
     gpm2_race_control_helpers_in_t in;
     gpm2_race_control_helpers_out_t out;
+    gpm2_formation_order_in_t order_in;
+    gpm2_formation_order_out_t order_out;
     int32_t index;
     memset(&in, 0, sizeof(in));
     memset(&out, 0, sizeof(out));
-    for (index = 0; index < 13; index++) {
-        in.slot_values[index] = (uint8_t)index;
+    memset(&order_in, 0, sizeof(order_in));
+    memset(&order_out, 0, sizeof(order_out));
+    order_in.chief_mechanic_records = &gpm2_input.personnel_records3[0][0];
+    if (gpm2_formation_order511670(&order_in, &order_out) == 1) {
+        for (index = 0; index < 13; index++) {
+            in.slot_values[index] = order_out.order[index];
+        }
     }
     if (gpm2_race_slot_values_assign(&in, &out) == 1) {
         for (index = 0; index < out.writes && index < 13; index++) {
@@ -9572,8 +9578,13 @@ static void gpm2_boot_formation_prepare_5117d0(void) {
             }
         }
     }
-    gpm2_input_tracef("formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=%d value_stride=5 controlled_order=1",
-                      out.writes);
+    gpm2_input_tracef("formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=%d value_stride=5 controlled_order=0 order=%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u",
+                      out.writes,
+                      order_out.order[0], order_out.order[1], order_out.order[2],
+                      order_out.order[3], order_out.order[4], order_out.order[5],
+                      order_out.order[6], order_out.order[7], order_out.order[8],
+                      order_out.order[9], order_out.order[10], order_out.order[11],
+                      order_out.order[12]);
 }
 
 static int32_t gpm2_boot_formation_first_available_seat_51bd00(int32_t team) {

@@ -21313,18 +21313,18 @@
       "gpm2_commentary_sort_compare",
       "test_wave235_commentary_sort_build"
     ],
-    "title": "Commentary sort comparator"
+    "title": "unsigned six-byte sort comparator"
   },
   "00511670": {
-    "area": "User interface",
+    "area": "Race controls",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave409_small_frontier_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_editor_value_text511670",
-      "test_wave409_small_frontier"
+      "gpm2_formation_order511670",
+      "test_formation_order511670"
     ],
-    "title": "editor value text"
+    "title": "formation team order"
   },
   "005117d0": {
     "area": "Race controls",

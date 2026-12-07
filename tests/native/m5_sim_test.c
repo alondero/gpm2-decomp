@@ -11614,7 +11614,6 @@ static void test_wave409_small_frontier(void){
  memset(&in,0,sizeof(in));CHECK(gpm2_table_row_draw407a50(&in,&out)==1);
  memset(&in,0,sizeof(in));in.arg[0]=0;CHECK(gpm2_race_action_keys462cf0(&in,&out)==1&&out.events[0].helper==0x409dc0);
  memset(&in,0,sizeof(in));CHECK(gpm2_setup_screen_draw42a090(&in,&out)==1&&out.events[0].helper==0x425900);
- memset(&in,0,sizeof(in));CHECK(gpm2_editor_value_text511670(&in,&out)==1&&out.events[0].helper==0x441710);
  memset(&in,0,sizeof(in));CHECK(gpm2_race_panel_draw43fe60(&in,&out)==1&&out.events[0].helper==0x409ad0);
  memset(&in,0,sizeof(in));CHECK(gpm2_result_pair_draw455db0(&in,&out)==1&&out.events[0].helper==0x49d850);
 }
@@ -13703,7 +13702,7 @@ static void test_wave236_commentary_driver_cluster(void){
 }
 
 static void test_wave235_commentary_sort_build(void){
- CHECK(gpm2_commentary_sort_compare(10,20)==-1&&gpm2_commentary_sort_compare(20,10)==1&&gpm2_commentary_sort_compare(10,10)==0);
+ CHECK(gpm2_commentary_sort_compare(10,20)==-1&&gpm2_commentary_sort_compare(20,10)==1&&gpm2_commentary_sort_compare(10,10)==-1);
  {gpm2_commentary_sort_build_in_t in;gpm2_commentary_sort_build_out_t out;int i;memset(&in,0,sizeof(in));for(i=0;i<78;i++)in.word_5a[i]=(uint16_t)(i+1);in.word_5a[0]=100;in.word_5a[1]=200;in.word_5a[2]=150;in.byte_52[1]=1;gpm2_commentary_sort_build(&in,&out);CHECK(out.active_count==1&&out.order[0]==1&&out.order[1]==2&&out.order[2]==0&&out.pointers[0]==0x6adb20+174&&out.pointers[1]==0x6adb20+2*174&&out.pointers[2]==0x6adb20);}
 }
 
@@ -17444,6 +17443,35 @@ static void test_wave228_race_control_helpers(void) {
  memset(&in,0,sizeof(in));CHECK(gpm2_race_control_id_lookup(&in,&out)==0x1dc9);in.arg0=6;CHECK(gpm2_race_control_id_lookup(&in,&out)==0x1dc9);in.arg0=1;CHECK(gpm2_race_control_id_lookup(&in,&out)==0x1dc4);
 }
 
+static void test_formation_order511670(void) {
+    uint8_t records[32 * 76];
+    gpm2_formation_order_in_t in;
+    gpm2_formation_order_out_t out;
+    static const uint8_t expected[13] = {1,3,4,5,6,7,8,9,10,0,11,12,2};
+    int i;
+    memset(records,0,sizeof(records));
+    for (i=0;i<32;i++) records[i*76+1]=13;
+    for (i=0;i<13;i++) records[i*76+1]=(uint8_t)i;
+    records[0*76+0x10]=2;
+    test_put_s16(records,0*76+0x1e,3);
+    test_put_s16(records,0*76+0x20,4);
+    test_put_s16(records,0*76+0x22,5);
+    test_put_s16(records,0*76+0x24,6);
+    test_put_s16(records,2*76+0x1e,-1);
+    for (i=1;i<13;i++) {
+        if (i==2) continue;
+        test_put_s16(records,i*76+0x1e,(int16_t)(i*10));
+    }
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    in.chief_mechanic_records=records;
+    CHECK(gpm2_formation_order511670(&in,&out)==1);
+    CHECK(out.lookup_calls==13&&out.sort_records==13);
+    CHECK(out.scores[0]==106&&out.scores[2]==-1&&out.scores[12]==120);
+    CHECK(out.staff_indexes[0]==0&&out.staff_indexes[12]==12);
+    CHECK(memcmp(out.order,expected,sizeof(expected))==0);
+}
+
 static void test_wave229_race_screen_orchestration(void) {
  gpm2_race_screen_orchestration_in_t in;gpm2_race_screen_orchestration_out_t out;memset(&in,0,sizeof(in));in.dword_6e932c=0x55;CHECK(gpm2_race_screen_open_a(&in,&out)==1&&out.prep_calls==3&&out.resource_ids[0]==0x23a7&&out.registrations==1&&out.register_args[0]==0x140&&out.register_args[1]==0x100&&out.register_args[4]==0x5121a0&&out.register_args[5]==0x512230&&out.helper405c90==1&&out.helper406770==1&&out.final_args[0]==0&&out.final_args[1]==0x55);CHECK(gpm2_race_screen_open_b(&in,&out)==1&&out.resource_ids[0]==0x2425&&out.register_args[0]==0x1e2&&out.register_args[1]==0x170&&out.register_args[4]==0x5122f0&&out.register_args[5]==0x512500);
  memset(&in,0,sizeof(in));in.arg0=8;in.byte_66dc37=2;CHECK(gpm2_race_object_status_draw(&in,&out)==1&&out.resource_ids[0]==8+0x44c&&out.mode_byte==0xb&&out.helper482840==1&&out.text_variant==2&&out.rect_calls==1);in.byte_66dc37=1;CHECK(gpm2_race_object_status_draw(&in,&out)==1&&out.helper482840==0&&out.text_variant==1);
@@ -18285,6 +18313,7 @@ int main(void) {
     test_wave226_race_small_helpers();
     test_wave227_race_screen_helpers();
     test_wave228_race_control_helpers();
+    test_formation_order511670();
     test_wave229_race_screen_orchestration();
     test_wave230_race_table_helpers();
     test_wave231_race_small_state_helpers();

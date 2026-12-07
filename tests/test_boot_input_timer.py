@@ -3462,7 +3462,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_dialog_action FUN_0051bbe0 type=4 start=1",
             "formation_timer_close FUN_00407920",
             "formation_assets file=tinycars.edy bytes=0x5a68",
-            "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=1",
+            "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=0 order=10,12,11,9,6,7,8,3,5,4,1,0,2",
             "formation_gridseed FUN_00487f10 controlled=1",
             "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
             "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct controlled=1",

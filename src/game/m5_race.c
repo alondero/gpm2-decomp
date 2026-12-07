@@ -9765,7 +9765,10 @@ int32_t gpm2_save_migrate(uint32_t handle,const gpm2_save_migrate_in_t *in,gpm2_
 static int16_t race_save_s16(const uint8_t *p,uint32_t off){return (int16_t)((uint16_t)p[off]|((uint16_t)p[off+1]<<8));}
 
 int32_t gpm2_commentary_sort_compare(uint32_t first_score,uint32_t second_score){
- if(second_score<first_score)return 1;if(second_score>first_score)return -1;return 0;
+ /* FUN_00511610 uses unsigned branches and returns -1 for equality as well
+  * as for first < second; it never returns zero. Preserve that qsort-visible
+  * oracle quirk exactly. */
+ if(second_score<first_score)return 1;return -1;
 }
 
 typedef struct{uint32_t score;uint8_t record;uint8_t padding;}gpm2_commentary_sort_record_t;
@@ -16097,7 +16100,6 @@ int32_t gpm2_dde_connect_message536f80(const gpm2_wave357_in_t *in, gpm2_wave343
 int32_t gpm2_table_row_draw407a50(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;return 1;}
 int32_t gpm2_race_action_keys462cf0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x409dc0,0,0,0,0,0,0);wave345_event(out,0x453950,0,0,0,0,0,0);wave345_event(out,0x462c10,0,0,0,0,0,0);wave345_event(out,0x462c10,1,0,0,0,0,0);wave345_event(out,0x462c10,2,0,0,0,0,0);wave345_event(out,0x450ad0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_setup_screen_draw42a090(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;for(i=0;i<4;i++)wave345_event(out,0x425900,(uint32_t)i,0,0,0,0,0);wave345_event(out,0x40bd30,0,0,0,0,0,0);wave345_event(out,0x426fe0,0,0,0,0,0,0);wave345_event(out,0x44d6a0,0,0,0,0,0,0);wave345_event(out,0x40bd30,1,0,0,0,0,0);wave345_event(out,0x424d80,0,0,0,0,0,0);wave345_event(out,0x44d6a0,1,0,0,0,0,0);wave345_event(out,0x40b0a0,0,0,0,0,0,0);return 1;}
-int32_t gpm2_editor_value_text511670(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x441710,0,0,0,0,0,0);wave345_event(out,0x539c24,0,0,0,0,0,0);return 1;}
 int32_t gpm2_race_panel_draw43fe60(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x409ad0,0,0,0,0,0,0);wave345_event(out,0x4091c0,0,0,0,0,0,0);wave345_event(out,0x407de0,0,0,0,0,0,0);wave345_event(out,0x407de0,1,0,0,0,0,0);wave345_event(out,0x403d00,0,0,0,0,0,0);wave345_event(out,0x44d6a0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_result_pair_draw455db0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x49d850,0,0,0,0,0,0);wave345_event(out,0x4091c0,0,0,0,0,0,0);wave345_event(out,0x4091c0,1,0,0,0,0,0);wave345_event(out,0x7208a0,0,0,0,0,0,0);wave345_event(out,0x4039a0,0,0,0,0,0,0);wave345_event(out,0x7208a0,1,0,0,0,0,0);wave345_event(out,0x4039a0,1,0,0,0,0,0);wave345_event(out,0x44d6a0,0,0,0,0,0,0);return 1;}
 
@@ -19492,6 +19494,74 @@ int32_t gpm2_race_indexed_status_update(const gpm2_race_screen_helpers_in_t *in,
         out->helper512530_calls = 1;
         out->helper512530_args[0] = 1;
         out->helper512530_args[1] = 1000 + in->table_byte;
+    }
+    return 1;
+}
+
+static uint32_t race_formation_read_u32le(const uint8_t *p) {
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+           ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+static void race_formation_write_u32le(uint8_t *p, uint32_t value) {
+    p[0] = (uint8_t)value;
+    p[1] = (uint8_t)(value >> 8);
+    p[2] = (uint8_t)(value >> 16);
+    p[3] = (uint8_t)(value >> 24);
+}
+
+static int race_formation_entry_compare511610(const void *first, const void *second) {
+    uint32_t first_score = race_formation_read_u32le((const uint8_t *)first);
+    uint32_t second_score = race_formation_read_u32le((const uint8_t *)second);
+    return gpm2_commentary_sort_compare(first_score, second_score);
+}
+
+/* FUN_00511670. For each of the thirteen racing teams, resolve the chief
+ * mechanic whose byte +1 current-team field matches through the FUN_00441710
+ * scan (32 stride-76 records, fallback record 14), compute the signed mechanic
+ * score ability*5 + attr0 + attr1*2 + attr2*5 + attr3*10, qsort thirteen
+ * six-byte score/team records with the unsigned FUN_00511610 comparator, then
+ * copy the sorted team bytes. The first oracle argument is unused. */
+int32_t gpm2_formation_order511670(const gpm2_formation_order_in_t *in,
+                                   gpm2_formation_order_out_t *out) {
+    uint8_t entries[13][6];
+    int32_t team;
+    if (in == 0 || out == 0 || in->chief_mechanic_records == 0) return -1;
+    memset(out, 0, sizeof(*out));
+    memset(entries, 0, sizeof(entries));
+    for (team = 0; team < 13; team++) {
+        const uint8_t *record = 0;
+        int32_t index;
+        int32_t staff_index = 14;
+        int32_t ability;
+        int32_t attr0;
+        int32_t attr1;
+        int32_t attr2;
+        int32_t attr3;
+        int32_t score;
+        out->lookup_calls++;
+        for (index = 0; index < 32; index++) {
+            if ((int32_t)(int8_t)in->chief_mechanic_records[index * 76 + 1] == team) {
+                staff_index = index;
+                break;
+            }
+        }
+        record = in->chief_mechanic_records + staff_index * 76;
+        ability = (int8_t)record[0x10];
+        attr0 = race_record_read_s16(record, 0x1e);
+        attr1 = race_record_read_s16(record, 0x20);
+        attr2 = race_record_read_s16(record, 0x22);
+        attr3 = race_record_read_s16(record, 0x24);
+        score = ability * 5 + attr0 + attr1 * 2 + attr2 * 5 + attr3 * 10;
+        out->scores[team] = score;
+        out->staff_indexes[team] = staff_index;
+        race_formation_write_u32le(entries[team], (uint32_t)score);
+        entries[team][4] = record[1];
+    }
+    qsort(entries, 13, 6, race_formation_entry_compare511610);
+    out->sort_records = 13;
+    for (team = 0; team < 13; team++) {
+        out->order[team] = entries[team][4];
     }
     return 1;
 }

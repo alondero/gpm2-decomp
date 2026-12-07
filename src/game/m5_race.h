@@ -4894,6 +4894,16 @@ typedef struct{uint32_t dword_695f00;int8_t byte_6e8ef0;uint8_t byte_66dc37;uint
 
 typedef struct{int32_t row_calls;int32_t row_y[10];int32_t row_stride;int32_t fill_calls;int32_t helper482840;int32_t text_render_calls;uint32_t text_arg;int32_t rect_calls;int32_t copy_calls;uint16_t word_67dbd4;int32_t helper512530_args[2];int32_t helper512530_calls;}gpm2_race_screen_helpers_out_t;
 
+typedef struct{const uint8_t *chief_mechanic_records;}gpm2_formation_order_in_t;
+
+typedef struct{uint8_t order[13];int32_t scores[13];int32_t staff_indexes[13];int32_t lookup_calls;int32_t sort_records;}gpm2_formation_order_out_t;
+
+/* FUN_00511670: produce the thirteen-team formation order from the chief
+ * mechanic table at oracle 0x006ad150. The first oracle argument (always six
+ * at the FUN_005117d0 call site) is unused by the pinned machine code. */
+int32_t gpm2_formation_order511670(const gpm2_formation_order_in_t *in,
+                                   gpm2_formation_order_out_t *out);
+
 typedef struct{uint8_t slot_values[13];uint32_t arg0;uint32_t arg1;uint32_t arg2;uint32_t result50bbd0;uint32_t result4a1f20;uint8_t *records_638ba8;uint32_t dword_69c99c;uint32_t helper514530_result;}gpm2_race_control_helpers_in_t;
 
 typedef struct{int32_t helper511670;int32_t writes;uint32_t write_offsets[13];uint8_t write_values[13];uint32_t dword_69c994;uint32_t result50bbd0;uint32_t call50bbd0_args[2];uint32_t result4a1f20;uint32_t call4a1f20_args[2];int32_t helper489940;uint32_t dword_54dfcc;uint32_t dword_54dfc4;uint32_t dword_54dfc0;uint32_t dword_54dfa4;int32_t fill_calls;int32_t rect_calls;uint32_t helper514530_arg;int32_t text_render_calls;char formatted[40];}gpm2_race_control_helpers_out_t;
@@ -5860,7 +5870,6 @@ int32_t gpm2_dde_connect_message536f80(const gpm2_wave357_in_t *in, gpm2_wave343
 int32_t gpm2_table_row_draw407a50(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_action_keys462cf0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_setup_screen_draw42a090(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
-int32_t gpm2_editor_value_text511670(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_panel_draw43fe60(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_result_pair_draw455db0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_driver_pair_text42ace0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
