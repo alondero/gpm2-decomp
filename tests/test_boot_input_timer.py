@@ -3608,8 +3608,14 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     for session_index in range(3):
         start_running_session(process, hwnd)
         if session_index == 1:
-            for _ in range(17400):
-                post_key(hwnd, 0x113, 1)
+            for _ in range(30):
+                for _ in range(600):
+                    post_key(hwnd, 0x113, 1)
+                _time.sleep(0.15)
+                if TRACE.exists() and "count=26" in TRACE.read_text(encoding="latin-1"):
+                    break
+            else:
+                pytest.fail("timed out pumping qualifying to the complete 26-car table")
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
     lines = wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
@@ -3620,7 +3626,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
     assert sum("race_release tick=" in line for line in lines) >= 26
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=3" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
     grid_lines = [ln for ln in lines if "race_grid_seeded" in ln]
     assert len(grid_lines) >= 3
     seeds = [int(ln.split("rngseed=")[1].split()[0]) for ln in grid_lines[:3] if "rngseed=" in ln]
@@ -3631,7 +3637,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=3 team=1 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=0 team=1 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -4057,6 +4063,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         assert active and int(active.group(1)) == 26, first_order
         assert sorted_active and int(sorted_active.group(1)) == 26, first_order
 
+        assert "race_participation_setup eligible=26 rejected=13 missing_driver=3 car0driver=22 car3driver=0 genuine=FUN_00489540" in text, "genuine participation/driver population did not run"
         assert "race_session_race_init applied=1 active=26 inactive=13" in text, "FUN_00486220 race initialization did not run"
         assert "race_state0f_transition" in text, "formation state 0x0f never reached driving state 8 through the movement tile tail"
         assert "race_safety_deploy" in text, "safety-car stage never deployed"

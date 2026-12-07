@@ -3308,6 +3308,17 @@ typedef struct {
     int32_t car_bound;
 } gpm2_race_session_race_init_out_t;
 
+/* FUN_00489540 participation predicate over the oracle car/career tables.
+   Returns 1 when the car's team, driver, reserve-seat constraints, contract
+   word and availability byte all admit participation, 0 when rejected and
+   -1 for missing controlled table inputs. */
+int32_t gpm2_race_participation_eligibility489540(
+    const uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    int32_t car_index,
+    const uint8_t *team_records,
+    const uint8_t *driver_records,
+    const uint8_t *component_table);
+
 int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                           uint8_t session_kind,
                                           uint16_t network_flags,

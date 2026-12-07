@@ -9020,6 +9020,79 @@ static void test_wave13_normal_driving_tick_prefix(void) {
     CHECK(test_s16_at(cars[0], 0x5a6) == 1);
 }
 
+static void test_race_participation_eligibility489540(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t team_records[13][GPM2_TEAM_RECORD_BYTES];
+    static uint8_t driver_records[GPM2_DRIVER_RECORD_COUNT][GPM2_DRIVER_RECORD_BYTES];
+    static uint8_t component_table[13][GPM2_COMPONENT_TEAM_STRIDE];
+
+    memset(cars, 0, sizeof(cars));
+    memset(team_records, 0, sizeof(team_records));
+    memset(driver_records, 0, sizeof(driver_records));
+    memset(component_table, 0, sizeof(component_table));
+    test_put_s16(cars[0], 0x24, 0);
+    test_put_s16(cars[0], 0x22, 0);
+    cars[0][0x26] = 0;
+    component_table[0][0x88] = 1;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 1);
+
+    team_records[0][0x771] = 1;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    team_records[0][0x771] = 0;
+    team_records[0][0x0b] = 2;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    team_records[0][0x0b] = 0;
+
+    test_put_s16(cars[0], 0x22, -1);
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    test_put_s16(cars[0], 0x22, 0);
+    driver_records[0][0x9b] = 1;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    driver_records[0][0x9b] = 0;
+
+    component_table[0][0x7a] = 0xff;
+    component_table[0][0x7b] = 0xff;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    component_table[0][0x7a] = 0;
+    component_table[0][0x7b] = 0;
+    component_table[0][0x88] = 0;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 0, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    component_table[0][0x88] = 1;
+
+    test_put_s16(cars[2], 0x24, 0);
+    test_put_s16(cars[2], 0x22, 2);
+    cars[2][0x26] = 2;
+    component_table[0][2 * 144 + 0x88] = 1;
+    cars[0][0x514] = 0;
+    cars[1][0x514] = 0;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 2, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 0);
+    cars[0][0x514] = 8;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 2, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 1);
+    cars[0][0x514] = 0;
+    cars[1][0x514] = 8;
+    CHECK(gpm2_race_participation_eligibility489540(
+              cars, 2, &team_records[0][0], &driver_records[0][0],
+              &component_table[0][0]) == 1);
+}
+
 static void test_race_movement_threshold488930(void) {
     CHECK(gpm2_race_movement_threshold488930(5761, 2172) == 265);
     CHECK(gpm2_race_movement_threshold488930(500, 1000) == 50);
@@ -18434,6 +18507,7 @@ int main(void) {
     test_wave12_collision_helpers();
     test_wave13_collision_scan_integration();
     test_wave13_normal_driving_tick_prefix();
+    test_race_participation_eligibility489540();
     test_race_movement_threshold488930();
     test_race_movement_accumulator_repeats_steps_within_tick();
     test_race_state0f_enters_normal_movement();

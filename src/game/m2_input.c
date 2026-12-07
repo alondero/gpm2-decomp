@@ -9592,28 +9592,46 @@ static void gpm2_boot_race_session_setup(void) {
     memcpy(gpm2_input.race_tilemap, graphics.tilemap, sizeof(gpm2_input.race_tilemap));
     gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d controlled_trackno=1",
                       graphics_ok, graphics.loaded_mask, graphics.tile_rows);
-    /* Identity population: records 0-38 are three seats for each of the
-     * thirteen racing teams - team index record/3 at +0x24, seat record%3
-     * at +0x26, driver table index at +0x22, the starting-grid slot at
-     * +0x502 and participation byte +0x514. The grid assignment order is
-     * a controlled seam pending the qualifying/grid-order decode; the
-     * identity arithmetic is genuine. */
+    /* Records 0-38 are three seats for each of the thirteen racing teams.
+     * Driver resolution now uses the genuine FUN_004417d0 scan over the
+     * initialized career database, and participation uses the byte-pinned
+     * FUN_00489540 predicate over team, driver and component availability.
+     * The starting-grid assignment order itself remains a controlled seam
+     * pending the qualifying/grid-order producer. */
     {
         int32_t participant_slot = 0;
+        int32_t eligible_count = 0;
+        int32_t rejected_count = 0;
+        int32_t missing_driver_count = 0;
         for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
             uint8_t *car = gpm2_input.race_cars[index];
+            int32_t team = index / 3;
             int32_t seat = index % 3;
-            car[0x24] = (uint8_t)(index / 3);
+            int32_t driver_scan = gpm2_driver_pair_scan(
+                &gpm2_input.driver_records[0][0], team, seat);
+            int16_t driver = (int16_t)(driver_scan != 0 ? driver_scan - 1 : -1);
+            int32_t eligible;
+            car[0x24] = (uint8_t)team;
             car[0x25] = 0;
             car[0x26] = (uint8_t)seat;
-            car[0x22] = (uint8_t)index;
-            car[0x23] = 0;
-            if (seat < 2) {
+            car[0x22] = (uint8_t)driver;
+            car[0x23] = (uint8_t)((uint16_t)driver >> 8);
+            if (driver == -1) {
+                missing_driver_count++;
+            }
+            eligible = gpm2_race_participation_eligibility489540(
+                gpm2_input.race_cars, index,
+                &gpm2_input.team_records[0][0],
+                &gpm2_input.driver_records[0][0],
+                &gpm2_input.component_table[0][0]);
+            if (eligible == 1) {
+                eligible_count++;
                 car[0x514] = 0;
                 car[0x502] = (uint8_t)participant_slot;
                 car[0x503] = 0;
                 participant_slot++;
             } else {
+                rejected_count++;
                 car[0x514] = 100;
                 car[0x502] = 0;
                 car[0x503] = 0;
@@ -9621,6 +9639,12 @@ static void gpm2_boot_race_session_setup(void) {
                 car[0x07] = 0;
             }
         }
+        gpm2_input_tracef("race_participation_setup eligible=%d rejected=%d missing_driver=%d car0driver=%d car3driver=%d genuine=FUN_00489540",
+                          eligible_count, rejected_count, missing_driver_count,
+                          (int16_t)(gpm2_input.race_cars[0][0x22] |
+                                    (gpm2_input.race_cars[0][0x23] << 8)),
+                          (int16_t)(gpm2_input.race_cars[3][0x22] |
+                                    (gpm2_input.race_cars[3][0x23] << 8)));
     }
     /* Genuine gearbox/performance seeding: captured live from the oracle
      * at the transport-accept step of a rookie quick-start career (race

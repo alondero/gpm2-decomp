@@ -4195,6 +4195,51 @@ int32_t gpm2_race_seed_frame_car_order(uint16_t network_flags,
     return 1;
 }
 
+int32_t gpm2_race_participation_eligibility489540(
+    const uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    int32_t car_index,
+    const uint8_t *team_records,
+    const uint8_t *driver_records,
+    const uint8_t *component_table) {
+    const uint8_t *car;
+    const uint8_t *team_record;
+    const uint8_t *driver_record;
+    const uint8_t *component;
+    int16_t team;
+    int16_t driver;
+    int32_t seat;
+    if (cars == 0 || team_records == 0 || driver_records == 0 || component_table == 0 ||
+        car_index < 0 || car_index >= GPM2_RACE_CAR_COUNT) {
+        return -1;
+    }
+    car = cars[car_index];
+    team = race_record_read_s16(car, 0x24);
+    driver = race_record_read_s16(car, 0x22);
+    seat = car[0x26];
+    team_record = team_records + (int32_t)team * 3704;
+    if (team_record[0x771] != 0 || team_record[0x0b] == 2 || driver == -1) {
+        return 0;
+    }
+    if (seat == 2) {
+        if (car_index < 2) {
+            return 0;
+        }
+        if (cars[car_index - 2][0x514] < 8u && cars[car_index - 1][0x514] < 8u) {
+            return 0;
+        }
+    }
+    driver_record = driver_records + (int32_t)driver * 174;
+    if (driver_record[0x9b] != 0) {
+        return 0;
+    }
+    component = component_table + (int32_t)team * 432 + seat * 144;
+    if ((int16_t)(component[0x7a] | (component[0x7b] << 8)) == -1 ||
+        component[0x88] == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                           uint8_t session_kind,
                                           uint16_t network_flags,
