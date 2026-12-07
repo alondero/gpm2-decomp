@@ -149,7 +149,9 @@ Mode-four pre-dispatch incident randomness is also wired into the frame composit
 
 The random stream is continuous across session setup rather than being reseeded per session; executable coverage now observes distinct pre-grid RNG states across successive sessions. FUN_00486220 evidence confirms the normal session car bound is decimal 39 (`0x27`), so that part of the shell wiring is oracle-backed rather than a controlled inflation.
 
-Remaining race-loop seams are still substantial: upstream production of current-race byte `+0x92`, exact grid-order initialization before the first sort, controlled track selection and movement pace, pre-frame renderer work, post-scan network/presenter/UI tail integration, complete collision/contact ordering, and the differential oracle harness. This slice is milestone-six progress, not milestone-six completion.
+The post-scan tail is now also composed in the live frame. Frame entry performs the `FUN_004816a0` queue-count clear on byte `0x0067dbcc` while leaving stale queue slots intact, and the post-scan zero-count path executes the reconstructed `FUN_00528050` gate and word-`0x66d40a` final-user-interface boundary in oracle order. Positive car-index queue processing, network player-message processing and presenter compaction remain reconstructed native slices but are not yet live because the shell has no queue-producing message/UI side effects.
+
+Remaining race-loop seams are still substantial: upstream production of current-race byte `+0x92`, exact grid-order initialization before the first sort, controlled track selection and movement pace, pre-frame renderer work, positive post-scan queue/network/presenter integration, complete collision/contact ordering, and the differential oracle harness. This slice is milestone-six progress, not milestone-six completion.
 
 ## Open evidence questions and controlled boundaries
 
@@ -161,7 +163,7 @@ Remaining race-loop seams are still substantial: upstream production of current-
 6. The FLI frame/chunk decoder is still absent. The current boundary proves input, timer and completion ownership but not visuals.
 7. Modes 2, 10 and 12 remain distinct oracle paths and must not be collapsed into mode 11. The complete timer-1 mode jump table is not yet reconstructed.
 8. The exact outer modal-forwarding condition involving `DAT_005b03ec` remains unproven.
-9. Race-loop integration is only partial: current-race byte `+0x92` production, exact initial grid ordering, controlled track number and movement pace, post-scan presenter/network tail and the oracle differential harness remain open.
+9. Race-loop integration is only partial: current-race byte `+0x92` production, exact initial grid ordering, controlled track number and movement pace, positive post-scan queue/network/presenter integration and the oracle differential harness remain open.
 
 ## Next concrete steps
 

@@ -108,16 +108,17 @@ def start_running_session(process, hwnd):
     Race type five first runs the genuine start-light/timer chain. After a
     running session is ended, the 0x638cf4 latch makes the next hub activation
     auto-start, so the second Enter is only sent when no start is present."""
+    before = trace_lines(TRACE)
+    population_count = sum("race_session_population controls=27" in line for line in before)
+    ready_count = sum("race_session_ready ticks=active" in line for line in before)
     press_enter(hwnd, 0.2)
     if any("race_startlights_register FUN_0050b920" in line for line in trace_lines(TRACE)):
         for _ in range(6):
             post_key(hwnd, 0x113, 1)
         wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=10)
         post_key(hwnd, 0x113, 3)
-        wait_for_trace(TRACE, "race_session_population controls=27", process, timeout=10)
-    lines = wait_for_trace(TRACE, "race_session_population controls=27", process)
+    lines = wait_for_trace_count(TRACE, "race_session_population controls=27", population_count + 1, process)
     population = max(index for index, line in enumerate(lines) if "race_session_population controls=27" in line)
-    ready_count = sum("race_session_ready ticks=active" in line for line in lines)
     if any("race_session_ready ticks=active" in line for line in lines[population + 1:]):
         return lines
     press_enter(hwnd)
@@ -4046,6 +4047,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
 
         assert "race_safety_deploy" in text, "safety-car stage never deployed"
         assert "race_safety_commentary" in text, "safety-car commentary random chain never fired"
+        assert "race_frame_tail" in text, "post-scan frame tail never ran"
     finally:
         if process.poll() is None:
             try:

@@ -285,6 +285,9 @@ typedef struct {
     uint32_t dword54dfc0;
     uint32_t dword54dfa4;
     uint8_t byte67db2a;
+    uint8_t byte67dbcc;
+    uint8_t race_car_index_queue[GPM2_RACE_CAR_COUNT];
+    uint32_t dword66d3a8;
     /* Thirteen stride-0x62 session/team control records beginning at the
      * oracle table base represented by 0x6515b0. Word +0x24 is the
      * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
@@ -9148,6 +9151,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
     gpm2_race_frame_clock_in_t clock_in;
+    gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_normal_tick_in_t normal_in;
     int16_t minute_before;
     int32_t result;
@@ -9160,7 +9164,12 @@ static void gpm2_boot_race_tick(void) {
     }
     memset(&in, 0, sizeof(in));
     memset(&clock_in, 0, sizeof(clock_in));
+    memset(&tail_in, 0, sizeof(tail_in));
     memset(&normal_in, 0, sizeof(normal_in));
+    /* FUN_0048b350 frame entry invokes FUN_004816a0 before the scan: the
+     * car-index queue count is cleared every frame while stale queue bytes
+     * remain in place. */
+    gpm2_input.byte67dbcc = 0;
     clock_in.tick_word = &gpm2_input.race_tick_word;
     clock_in.minute_word = &gpm2_input.race_minute_word;
     clock_in.minute_reset_word = &gpm2_input.race_minute_reset_word;
@@ -9170,6 +9179,14 @@ static void gpm2_boot_race_tick(void) {
     clock_in.weather_display_byte = &gpm2_input.race_weather_display;
     clock_in.race_control_byte = &gpm2_input.race_control_byte;
     clock_in.weather_mirror_dword = &gpm2_input.race_weather_mirror;
+    tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
+    tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
+    tail_in.word_67d9d6 = (int16_t)gpm2_input.word67d9d6;
+    tail_in.network_a = gpm2_input.dword57b2ee;
+    tail_in.slot_player_bytes = gpm2_input.race_car_index_queue;
+    tail_in.team_records = &gpm2_input.race_cars[0][0];
+    tail_in.word_66e508 = &gpm2_input.word66e508;
+    tail_in.inactive_gate_dword = &gpm2_input.dword66d3a8;
     static gpm2_race_collision_scan_in_t scan;
     static gpm2_race_driver_speed_in_t speed_in;
     static gpm2_race_mode4_predispatch_in_t mode4_in;
@@ -9257,6 +9274,7 @@ static void gpm2_boot_race_tick(void) {
     in.threshold = 100;
     in.normal_in = &normal_in;
     in.frame_clock = &clock_in;
+    in.frame_tail = &tail_in;
     in.driver_records = &gpm2_input.driver_records[0][0];
     in.driver_speed_in = &speed_in;
     minute_before = gpm2_input.race_minute_word;
@@ -9283,6 +9301,17 @@ static void gpm2_boot_race_tick(void) {
                           out.mode4_maneuver_events, out.mode4_maneuver_rolls,
                           out.mode4_commentary8_events,
                           out.mode4_commentary10_events);
+    }
+    if (gpm2_input.race_tick_count == 1 || out.tail_player_message_events != 0 ||
+        out.tail_presenter_events != 0 || out.tail_interactive_shutdown_steps != 0) {
+        gpm2_input_tracef("race_frame_tail tick=%d screens=%d fallback=%d primary=%d finalui=%d presenter=%d interactive=%d genuine=FUN_0048b350_tail",
+                          gpm2_input.race_tick_count,
+                          (int)gpm2_input.byte67dbcc,
+                          out.tail_inactive_fallback_events,
+                          out.tail_inactive_primary_events,
+                          out.tail_final_ui_events,
+                          out.tail_presenter_events,
+                          out.tail_interactive_shutdown_steps);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",
