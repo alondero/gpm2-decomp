@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GPM2 decompilation — progress</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 960px; margin: 2em auto; padding: 0 1em; color: #222; background: #fafaf8; }
+  h1 { border-bottom: 3px solid #2a4d69; padding-bottom: .3em; }
+  h2 { color: #2a4d69; margin-top: 1.6em; }
+  .latest { background: #fff8e1; border: 1px solid #d4b106; border-radius: 6px; padding: 1em; }
+  .latest h2 { margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .45em .6em; text-align: left; vertical-align: top; }
+  th { background: #2a4d69; color: #fff; }
+  tr.done { background: #dff0d8; }
+  tr.active { background: #fff8e1; font-weight: bold; }
+  tr.pending { background: #f5f5f5; color: #555; }
+  .badge { display: inline-block; border-radius: 4px; padding: .1em .5em; font-size: .85em; }
+  .b-done { background: #5cb85c; color: #fff; }
+  .b-active { background: #f0ad4e; color: #fff; }
+  .b-pending { background: #999; color: #fff; }
+  code { background: #eee; padding: 0 .25em; border-radius: 3px; font-size: .9em; }
+  ul { line-height: 1.5; }
+  .meta { color: #777; font-size: .9em; }
+</style>
+</head>
+<body>
+<h1>Grand Prix Manager 2 decompilation — progress dashboard</h1>
+<p class="meta">North star: a byte-matching reconstruction of Grand Prix Manager 2 v1.02b, then a modern port built on that faithful core.
+Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd253546</code>).
+Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>).
+This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
+
+<div class="latest">
+<h2>Latest update — 6efb5f8</h2>
+<p><strong>Working on:</strong> milestone 1 of the approved sequence — genuine career-calendar data.</p>
+<ul>
+<li>The opening fixture permutation is now genuinely file-loaded: the career initialization chain reads the 0x60-byte block from <code>DEFAULTS.GCF</code> through the byte-pinned <code>FUN_004adb60</code> slice, replacing the hardcoded fallback (kept only when the file is absent).</li>
+<li>The season-to-season fixture mutation <code>FUN_004c8a80</code> is fully byte-pinned and reconstructed, including two oracle quirks: the venue-add branch is unreachable dead code, and clash rescans restart at table index one rather than zero.</li>
+<li>Not yet wired: the mutation's only call site sits inside the still-controlled 14,314-byte post-race generator <code>FUN_004b82a0</code>. Reconstructing the season-transition sections of that generator is the next slice.</li>
+</ul>
+<p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code> (2,016+ Python checks plus the native suite).</p>
+</div>
+
+<h2>Ladder of proof</h2>
+<table>
+<tr><th>Rung</th><th>Status</th></tr>
+<tr class="done"><td>1. Byte evidence</td><td>2,460/2,460 inventory functions byte-pinned; claims suite grows continuously</td></tr>
+<tr class="done"><td>2. Function equivalence</td><td>Career, race and control subsystems exercised by the MSVC native suite</td></tr>
+<tr class="active"><td>3. Subsystem equivalence</td><td>In progress — boot shell composes genuine startup, input, controls, career init, qualifying grid order and race-session checkpoints validated against the live oracle</td></tr>
+<tr class="pending"><td>4. Standalone game</td><td>Not reached — full race loop, menus and career-length differential validation open</td></tr>
+<tr class="pending"><td>5. Byte-matching build</td><td>Not started — toolchain identification is open-ended research</td></tr>
+</table>
+
+<h2>Milestone plan (each roughly one day of agentic effort)</h2>
+<table>
+<tr><th>#</th><th>Milestone</th><th>Status</th><th>Notes</th></tr>
+<tr class="active"><td>1</td><td>Career calendar data: .gcf opening load, FUN_004c8a80 mutation, season-transition differential validation</td><td><span class="badge b-active">in progress</span></td><td>Load and mutation done; generator wiring and validation remain</td></tr>
+<tr class="pending"><td>2</td><td>Formation depth: FUN_00514fd0 action body, genuine race-screen/end-session path</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
+<tr class="pending"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
+<tr class="pending"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-pending">pending</span></td><td>Completes genuine new-game career data</td></tr>
+<tr class="pending"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-pending">pending</span></td><td>1–2 days</td></tr>
+<tr class="pending"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-pending">pending</span></td><td>~2 days; per-system sim already reconstructed</td></tr>
+<tr class="pending"><td>7</td><td>Control/media fidelity tail: small font, type-17 sources, FLI sound, attract credits</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
+<tr class="pending"><td>8</td><td>Season-end and calendar processing depth: FUN_004c3df0 dispatch, contract screens</td><td><span class="badge b-pending">pending</span></td><td>1–2 days</td></tr>
+<tr class="pending"><td>9</td><td>Main interface, remaining menus, save/load integration</td><td><span class="badge b-pending">pending</span></td><td>~2 days; broadest remaining UI surface, least certain estimate</td></tr>
+<tr class="pending"><td>10</td><td>Standalone faithful game consolidation (rung 4)</td><td><span class="badge b-pending">pending</span></td><td>Career-length differential validation</td></tr>
+<tr class="pending"><td>11</td><td>Byte-matching build (rung 5)</td><td><span class="badge b-pending">pending</span></td><td>Open-ended research, realistically weeks</td></tr>
+<tr class="pending"><td>12</td><td>Modern port: portable platform modules behind the m2_platform seam</td><td><span class="badge b-pending">pending</span></td><td>2–3 days once reached</td></tr>
+</table>
+
+<h2>What has been done so far</h2>
+<ul>
+<li><strong>Inventory and evidence base:</strong> all 2,460 inventory functions byte-pinned; startup chain, file loaders (PCX/EDY/FLI/track), control system and career simulation substantially reconstructed as faithful C.</li>
+<li><strong>Bootable shell:</strong> genuine boot order (logos, intro FLI, attract cycle, title), career-options screen, Quick Start difficulty/team panels, accept chain with finance/sponsor/driver initialization, main-interface toolbar and car-menu dispatch.</li>
+<li><strong>Career initialization:</strong> personnel/team/component baselines, linking tables, hardcoded driver statistics, free-agent generation, season-table staging, fixture permutation now genuinely file-loaded from DEFAULTS.GCF.</li>
+<li><strong>Race weekend:</strong> hub orchestration, session start/pause/resume including the cross-session resume latch validated live against the oracle, qualifying timing-table ordering, genuine grid ordering, formation team ordering and transition preparation.</li>
+<li><strong>Control system depth:</strong> exact redraw ordering, type-1/2/3/10/11/17 rendering, drag transfer, remapping, focus overlays, edit-mode save/restore — byte-pinned and executable-covered.</li>
+<li><strong>Differential validation:</strong> <code>tools/diff_race_session.py</code> drives oracle and shell through the same inputs and compares live memory checkpoints; all eight current checkpoints match.</li>
+<li><strong>Season mutation:</strong> FUN_004c8a80 reconstructed with oracle quirks preserved (dead add-branch, index-one rescans, deterministic duplicate repair, type-4 calendar event vector).</li>
+</ul>
+
+<h2>Recently completed slices</h2>
+<table>
+<tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>6efb5f8</code></td><td>.gcf career-block load integrated; FUN_004c8a80 fixture mutation reconstructed</td></tr>
+<tr><td><code>bc713e6</code></td><td>Fixture defaults loader evidence documented (permutation is file data, not runtime-generated)</td></tr>
+<tr><td><code>32fdfa3</code></td><td>Type-ten drag transfer ordering corrected to two-dispatch oracle behaviour</td></tr>
+<tr><td><code>e14b7c5</code></td><td>Race control strip redraw integrated (dynamic start/pause icon)</td></tr>
+<tr><td><code>6dfa5b3</code></td><td>Type-three edit mode restoration corrected; no drag selection exists in oracle</td></tr>
+<tr><td><code>6eca80c</code></td><td>Control sprite remapping corrected (remap indexes, id-0x81 fixed background)</td></tr>
+<tr><td><code>9e7cff8</code></td><td>Generic control focus overlay (red_over.edy two-cell highlight)</td></tr>
+<tr><td><code>b852391</code></td><td>Generic control redraw pixels corrected (pressed shift semantics)</td></tr>
+<tr><td><code>132dd4b</code></td><td>Cross-session race resume latch — live-oracle-exposed, differential-validated</td></tr>
+<tr><td><code>aaabe7b</code></td><td>Type-seventeen race icon rendering</td></tr>
+<tr><td><code>d5f57f9</code></td><td>Type-eleven icon-button rendering and initializer resource ordering</td></tr>
+<tr><td><code>be7e637</code></td><td>Type-three row pixel rendering</td></tr>
+</table>
+
+</body>
+</html>

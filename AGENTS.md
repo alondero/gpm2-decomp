@@ -12,6 +12,7 @@ Goal: a byte-matching reconstruction of Grand Prix Manager 2 version 1.02b, then
 - Files under `GPM2/` are read-only inputs.
 - Before handoff, run `python tools/verify.py`; the required result is `verification green: python compile, shim build, native shim test, Python tests`.
 - Commit and push verified work at the end of every session unless the user explicitly directs otherwise.
+- Update the root `PROGRESS.html` dashboard at the end of every session before committing: refresh the "Latest update" box (current slice, what is done, what is next), move completed milestones to done in the milestone table, and prepend new slices to the recently-completed table. The user relies on this page to see where the project stands.
 
 ## Worktrees
 
