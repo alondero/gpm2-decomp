@@ -250,6 +250,7 @@ typedef struct {
     int32_t dropdown_control697444;
     uint32_t dword69c994;
     uint32_t dword57b2ee;
+    uint32_t dword5498b4;
     uint32_t byte66dc37;
     uint8_t byte645dd7;
     uint8_t byte589fa2;
@@ -281,6 +282,12 @@ typedef struct {
      * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
     uint8_t session_team_records[13 * 0x62];
     uint16_t word61b262;
+    uint16_t word61b258;
+    uint16_t word61b26e;
+    uint32_t dword5caf60;
+    uint8_t byte66d264;
+    uint8_t byte66d1cd;
+    uint8_t race_session_snapshot[GPM2_RACE_CAR_COUNT * 4];
     uint8_t byte67d9c6;
     uint16_t word64745c;
     uint8_t byte651240;
@@ -9954,6 +9961,104 @@ static int32_t gpm2_boot_race_session_button(int32_t id, int32_t x, int32_t y,
     return index;
 }
 
+/* FUN_004112e0: probe palette entry 0x68. The shell palette is already in
+ * the original BGR0 memory order, so the red channel is byte two. */
+static int32_t gpm2_boot_palette_probe_4112e0(void) {
+    uint8_t palette[256 * 4];
+    uint8_t red = 0;
+    memset(palette, 0, sizeof(palette));
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_get_palette(gpm2_input.state->platform, palette);
+    }
+    red = palette[0x68 * 4 + 2];
+    gpm2_input_tracef("session_palette_probe FUN_004112e0 result=%d red0x68=%u",
+                      red == 0 ? 1 : 0, (uint32_t)red);
+    return red == 0;
+}
+
+/* FUN_004a2100: copy the active palette into the red/blue-swapped working
+ * order, fade every channel towards black in twenty-two steps of twelve,
+ * clear the screen rectangle, restore mode byte 0xb, then invoke the target.
+ * The platform surface colour table is the WinG DIB colour-table boundary. */
+static void gpm2_boot_palette_fade_callback_4a2100(gpm2_input_callback_t callback,
+                                                   const char *name) {
+    uint8_t palette[256 * 4];
+    int32_t step;
+    int32_t index;
+    int32_t channel;
+    memset(palette, 0, sizeof(palette));
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_get_palette(gpm2_input.state->platform, palette);
+    }
+    gpm2_input_tracef("session_palette_fade FUN_004a2100 target=%s steps=0x16 decrement=0x0c",
+                      name != 0 ? name : "null");
+    for (step = 0; step < 0x16; step++) {
+        for (index = 0; index < 0x100; index++) {
+            for (channel = 0; channel < 3; channel++) {
+                uint8_t *component = &palette[index * 4 + channel];
+                *component = *component < 0xd ? 0 : (uint8_t)(*component - 0x0c);
+            }
+            palette[index * 4 + 3] = 0;
+        }
+        if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+            gpm2_platform_set_palette(gpm2_input.state->platform, palette);
+        }
+    }
+    gpm2_input_tracef("session_palette_clear FUN_0040fba0 delay=10 rect=(0,0,640,460)");
+    gpm2_boot_fill_rect_427b70(0, 0, 0x280, 0x1cc, 0);
+    gpm2_input.byte6e8ef0 = 0xb;
+    if (callback != 0) {
+        callback();
+    }
+}
+
+/* FUN_004a2080: after the record-group update boundary, the palette probe
+ * chooses the direct path only when entry 0x68 is already black; otherwise
+ * the callback runs at the end of the genuine fade. The optional trailing
+ * restore is FUN_004f55b0. */
+static void gpm2_boot_conditional_callback_4a2080(gpm2_input_callback_t callback,
+                                                  const char *name,
+                                                  int32_t restore) {
+    int32_t probe;
+    gpm2_input_tracef("session_transition FUN_004a2080 target=%s restore=%d",
+                      name != 0 ? name : "null", restore);
+    gpm2_input_tracef("session_transition_records FUN_004f5540 controlled=1");
+    probe = gpm2_boot_palette_probe_4112e0();
+    if (probe == 0) {
+        gpm2_boot_palette_fade_callback_4a2100(callback, name);
+    } else {
+        gpm2_input_tracef("session_transition_direct target=%s probe=%d", name, probe);
+        if (callback != 0) {
+            callback();
+        }
+    }
+    if (restore != 0) {
+        gpm2_input_tracef("session_transition_restore FUN_004f55b0");
+    }
+}
+
+/* FUN_00507f90. Single-player has no wait: the oracle body is gated on
+ * network modes 99 and 1. Network modes use the reconstructed display-lock
+ * helper so the save/restore and lock writes keep oracle ordering. */
+static void gpm2_boot_wait1500_507f90(void) {
+    gpm2_network_display_lock_in_t in;
+    gpm2_network_display_lock_out_t out;
+    int32_t result;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.network_57b2ee = gpm2_input.dword57b2ee;
+    result = gpm2_network_display_lock_call(1500, &in, &out);
+    if (result == 0) {
+        gpm2_input_tracef("session_wait1500 FUN_00507f90 mode=%u dormant=1",
+                          gpm2_input.dword57b2ee);
+        return;
+    }
+    gpm2_input.dword5498b4 = out.lock_values[0];
+    gpm2_input.dword5498b4 = out.lock_values[1];
+    gpm2_input_tracef("session_wait1500 FUN_00507f90 mode=%u save=0x7f02 wait=FUN_00537790 ms=1500 restore=0x%x controlled=network",
+                      gpm2_input.dword57b2ee, out.helper509e50_args[1]);
+}
+
 static void gpm2_boot_race_session_screen(void) {
     static const int32_t icon_ids[8] = {0x19, 0x1c, 0x46, 0x2a, 0x29, 0x2b, 0x30, 0x2c};
     static const int32_t icon_x[8] = {0x167, 0x167, 0x189, 0x1aa, 0x1c8, 0x1e6, 0x204, 0x222};
@@ -9965,6 +10070,21 @@ static void gpm2_boot_race_session_screen(void) {
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
     (void)type;
     gpm2_input_tracef("race_session_screen_entry FUN_004805b0 draw=FUN_00481250 action=FUN_00483730");
+    gpm2_input.byte67db2a = 1;
+    gpm2_input.dword71be78 = 0;
+    gpm2_input.word61b262 = 2;
+    if (((uint16_t)gpm2_input.word6b4754 & 0x100u) == 0 || gpm2_input.dword5caf60 != 8) {
+        gpm2_input.word61b258 = 0;
+        gpm2_input.dword5caf60 = 0;
+    }
+    gpm2_input_tracef("race_session_entry_state byte67db2a=1 dword71be78=0 word61b262=2");
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        gpm2_input.race_session_snapshot[index * 4] = gpm2_input.race_cars[index][0];
+        gpm2_input.race_session_snapshot[index * 4 + 1] = gpm2_input.race_cars[index][2];
+        gpm2_input.race_session_snapshot[index * 4 + 2] = gpm2_input.race_cars[index][10];
+    }
+    gpm2_input_tracef("race_session_entry_copy count=39 stride=0x606 fields=0,2,10 target=0x645d10");
+    gpm2_input_tracef("race_session_entry_prepare FUN_00481050 controlled=1");
     gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00481250",
                             gpm2_boot_session_hub_action, "FUN_00483730",
                             gpm2_input_noop, "FUN_00480d60", 1);
@@ -9999,6 +10119,21 @@ static void gpm2_boot_race_session_screen(void) {
         gpm2_boot_race_session_button(row + 0x50, x, 0x193 + 5, 0x14, 0x14, 0);
     }
     gpm2_input_tracef("race_session_population controls=%d", gpm2_input.control_count);
+    gpm2_input_tracef("race_session_entry_tail calls=FUN_00509e50,FUN_0050ac70,FUN_0050abc0,FUN_004f8c70");
+    if (gpm2_input.byte66d264 == 0) {
+        gpm2_input_tracef("race_session_entry_modebranch byte66d264=0 target=FUN_004f4b70");
+    } else {
+        gpm2_input_tracef("race_session_entry_modebranch byte66d264=%u target=FUN_004f6310",
+                          (uint32_t)gpm2_input.byte66d264);
+    }
+    gpm2_input_tracef("race_session_entry_restore FUN_004f55b0");
+    gpm2_input.word61b26e = 1;
+    gpm2_input_tracef("race_session_entry_final FUN_004a1850 word61b26e=1");
+    if ((gpm2_input.byte66dc37 & 0xff) == 5 && gpm2_input.byte66d1cd == 0 &&
+        gpm2_input.byte67db2b == 0) {
+        gpm2_input.byte66d1cd = 1;
+        gpm2_input_tracef("race_session_entry_commentary byte66d1cd=1 random_message controlled=1");
+    }
     gpm2_input_screen_refresh();
     if (gpm2_input.state != 0) {
         gpm2_platform_present(gpm2_input.state->platform, 0, 0, GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
@@ -10009,7 +10144,7 @@ static void gpm2_boot_session_start_screen_chain(void) {
     gpm2_input_tracef("session_start_chain FUN_0050bca0");
     gpm2_input_tracef("session_start_preprocess FUN_00480420 focus=0");
     gpm2_input.byte66d40a = 1;
-    gpm2_boot_race_session_screen();
+    gpm2_boot_conditional_callback_4a2080(gpm2_boot_race_session_screen, "FUN_004805b0", 1);
     gpm2_input.dword66d3b8 = 1;
     gpm2_input_tracef("session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1");
     if (gpm2_input.dword638cf4 != 0) {
@@ -10071,7 +10206,7 @@ static void gpm2_boot_race_start_go(void) {
     gpm2_input_tracef("race_start_state byte66d3bc=0 word66de62=0 byte66d260=0 byte67d82e=0 controlled=1");
     gpm2_input_tracef("race_start_entry FUN_00480420");
     gpm2_input.byte66d40a = 1;
-    gpm2_boot_race_session_screen();
+    gpm2_boot_conditional_callback_4a2080(gpm2_boot_race_session_screen, "FUN_004805b0", 1);
 }
 
 static void gpm2_boot_race_session_pause(void) {
@@ -10711,6 +10846,10 @@ static void gpm2_boot_session_hub_action(void) {
         } else {
             gpm2_input_tracef("session_start body=FUN_0050bca0");
             gpm2_boot_session_start_screen_chain();
+            gpm2_boot_wait1500_507f90();
+            if (gpm2_input.dword57b2ee == 2) {
+                gpm2_input_tracef("session_wait1500_tail FUN_00523150 controlled=network");
+            }
         }
         return;
     }
@@ -10737,14 +10876,81 @@ static void gpm2_boot_session_hub_action(void) {
     gpm2_input_tracef("race_session_action FUN_00483730 case=%d controlled=1", session_case);
 }
 
+/* FUN_004aa140 scans the genuine 0x6b1ca0 timing table for rows whose
+ * word at record offset +0x12 is state two. In the shell representation
+ * that word is reserved[0]. State two opens the detailed qualifying
+ * results screen FUN_004aa1c0; otherwise the scan invokes FUN_00526e60
+ * and FUN_0050b100 to continue the weekend. */
+static int32_t gpm2_boot_qualifying_results_scan(void) {
+    int32_t row;
+    int32_t state2 = 0;
+    int32_t count = gpm2_input.race_qualifying_table.count;
+    for (row = 0; row < count && row < GPM2_TIMING_TABLE_CAPACITY; row++) {
+        if (gpm2_input.race_qualifying_table.records[row].reserved[0] == 2) {
+            state2 = 1;
+            break;
+        }
+    }
+    gpm2_input_tracef("qualifying_results_scan FUN_004aa140 state2=%d detail=%d count=%d",
+                      state2, state2, count);
+    return state2;
+}
+
+static void gpm2_boot_qualifying_detail_screen(void);
+
+/* FUN_004aae50: the nonzero active control gates FUN_004aae80, then the
+ * oracle chains FUN_00526e60 and FUN_0050b100. FUN_004aae80's 107 percent
+ * cutoff is recovered in the native core and applied directly to the
+ * genuine stride-0x606 car table here. */
+static void gpm2_boot_qualifying_detail_action(void) {
+    int32_t control = gpm2_input.active_control;
+    gpm2_qualifying_cutoff_out_t cutoff;
+    int32_t index;
+    if (control == 0) {
+        return;
+    }
+    gpm2_input_tracef("qualifying_detail_action FUN_004aae50 active=%d", control);
+    memset(&cutoff, 0, sizeof(cutoff));
+    gpm2_qualifying_cutoff_process4aae80(&gpm2_input.race_qualifying_table,
+                                         &gpm2_input.race_cars[0][0],
+                                         (uint32_t)sizeof(gpm2_input.race_cars),
+                                         &cutoff);
+    gpm2_input_tracef("qualifying_cutoff FUN_004aae80 initial=%d over107=%d eliminated=%d final=%d",
+                      (int)cutoff.initial_count, cutoff.over_limit_count,
+                      cutoff.elimination_count, (int)cutoff.final_count);
+    for (index = 0; index < cutoff.elimination_count; index++) {
+        gpm2_input_tracef("qualifying_cutoff_row row=%d car=%d active=0 participation+=0x14",
+                          cutoff.eliminated_rows[index], cutoff.eliminated_cars[index]);
+    }
+    gpm2_input.byte6b1fac = (uint8_t)gpm2_input.race_qualifying_table.count;
+    gpm2_input_tracef("qualifying_detail_continue FUN_00526e60 target=FUN_0050b100");
+    gpm2_boot_session_hub_screen();
+}
+
+/* FUN_004aa1c0 is the detailed qualifying-results screen. Byte-pinned
+ * control setup registers draw FUN_004aa220, action FUN_004aae50 and
+ * fallback FUN_00407550, then creates the type-two continue control at
+ * (570,409) with key 0x400d. Rendering remains the shell detail surface. */
+static void gpm2_boot_qualifying_detail_screen(void) {
+    int32_t index;
+    gpm2_input_tracef("qualifying_detail_entry FUN_004aa1c0 count=%d",
+                      (int)gpm2_input.race_qualifying_table.count);
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_004aa220",
+                            gpm2_boot_qualifying_detail_action, "FUN_004aae50",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    index = gpm2_input_control_create_core(2, "", 570, 409, 2, 0x400d, 1, 5, 0);
+    gpm2_input_tracef("qualifying_detail_control index=%d rect=(570,409) key=0x400d genuine=1", index);
+    gpm2_input_tracef("qualifying_detail_ready count=%d",
+                      (int)gpm2_input.race_qualifying_table.count);
+}
+
 /* FUN_004aa050 continue action for the results screen opened when
  * qualifying is disabled. The oracle increments byte 0x66dc37 here rather
  * than in FUN_0050beb0, applies the stride-0x606 +0x514 mutation, writes
- * word 0x61b262=6 and normally returns to FUN_0050b100 through
- * FUN_004aa140. Timer teardown is a shell compression: the genuine timer
- * ownership inside the results screen remains controlled, but the shell
- * must not leave the compressed auto-session sim running behind the next
- * hub. */
+ * word 0x61b262=6 and then scans the timing table through FUN_004aa140.
+ * Timer teardown is a shell compression: the genuine timer ownership
+ * inside the results screen remains controlled, but the shell must not
+ * leave the compressed auto-session sim running behind the next hub. */
 static void gpm2_boot_qualifying_skip_results_action(void) {
     int32_t control = gpm2_input.active_control;
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
@@ -10766,8 +10972,14 @@ static void gpm2_boot_qualifying_skip_results_action(void) {
     gpm2_input.byte66dc37 = (gpm2_input.byte66dc37 + 1) & 0xff;
     gpm2_input_tracef("write_session_type inc byte66dc37=%d", (int)gpm2_input.byte66dc37);
     gpm2_input.word61b262 = 6;
-    gpm2_input_tracef("qualifying_skip_results_continue FUN_004aa140 target=FUN_0050b100 controlled=1");
+    if (gpm2_boot_qualifying_results_scan() != 0) {
+        gpm2_input_tracef("qualifying_skip_results_continue FUN_004aa140 target=FUN_004aa1c0");
+        gpm2_boot_qualifying_detail_screen();
+        return;
+    }
+    gpm2_input_tracef("qualifying_skip_results_continue FUN_004aa140 target=FUN_0050b100");
     gpm2_boot_session_hub_screen();
+    gpm2_input_tracef("qualifying_results_posthub FUN_00526e60");
 }
 
 /* Disabled qualifying uses a different oracle path from the ordinary hub
@@ -11171,6 +11383,23 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
     gpm2_input.dword69c994 = arg;
     gpm2_timing_table_reset(&gpm2_input.race_qualifying_table);
+    if (getenv("GPM2_BOOT_TEST_QUALIFY_DETAIL") != 0) {
+        static const int16_t detail_seconds[4] = {30, 32, 37, 40};
+        int32_t row;
+        gpm2_input.race_qualifying_table.count = 4;
+        for (row = 0; row < 4; row++) {
+            gpm2_timing_record_t *record = &gpm2_input.race_qualifying_table.records[row];
+            record->car_index = (int16_t)row;
+            record->driver_id = (int16_t)row;
+            record->team_index = 0;
+            record->minute = 1;
+            record->second = detail_seconds[row];
+            record->millisecond = 0;
+            record->active_flag = 1;
+            record->reserved[0] = row == 0 ? 2 : 0;
+        }
+        gpm2_input_tracef("qualifying_detail_testseed rows=4 state2=1 controlled=test_input");
+    }
     gpm2_input.byte645dda = 0;
     gpm2_input.byte6b1fac = 0;
     gpm2_input.byte638ba7 = 0;

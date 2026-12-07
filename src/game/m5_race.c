@@ -190,6 +190,103 @@ int32_t gpm2_timing_table_insert(gpm2_timing_table_t *table, const gpm2_timing_r
     return 1;
 }
 
+void gpm2_qualifying_cutoff_process4aae80(gpm2_timing_table_t *table,
+                                          uint8_t *cars,
+                                          uint32_t cars_capacity,
+                                          gpm2_qualifying_cutoff_out_t *out) {
+    int32_t row;
+    int32_t scan;
+    int32_t over_count = 0;
+    int32_t initial_count;
+    int32_t selected[39];
+    uint32_t limit_total;
+    int32_t limit_minute;
+    int32_t limit_second;
+    int32_t limit_millisecond;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        for (row = 0; row < 3; row++) {
+            out->eliminated_rows[row] = -1;
+            out->eliminated_cars[row] = -1;
+        }
+    }
+    if (table == 0 || out == 0 || table->count <= 0) {
+        return;
+    }
+    initial_count = table->count;
+    out->initial_count = (int16_t)initial_count;
+
+    /* FUN_004aad90: pole minute/second/millisecond, scaled by 0x6b/100. */
+    limit_total = (uint32_t)(((int32_t)table->records[0].minute * 60 +
+                              (int32_t)table->records[0].second) * 1000 +
+                             (int32_t)table->records[0].millisecond);
+    limit_total = (limit_total * 0x6bu) / 100u;
+    limit_minute = (int32_t)(limit_total / 60000u);
+    limit_second = (int32_t)(limit_total / 1000u) - limit_minute * 60;
+    limit_millisecond = (int32_t)(limit_total % 1000u);
+
+    /* FUN_004c32f0(0,row minute,row second,row millisecond,
+     *              0,limit minute,limit second,limit millisecond):
+     * nonzero means the row is strictly outside the cutoff. */
+    for (scan = 0; scan < initial_count; scan++) {
+        const gpm2_timing_record_t *record = &table->records[scan];
+        int32_t outside = 0;
+        if (limit_minute < record->minute) {
+            outside = 1;
+        } else if (record->minute == limit_minute) {
+            if (limit_second < record->second) {
+                outside = 1;
+            } else if (record->second == limit_second &&
+                       limit_millisecond < record->millisecond) {
+                outside = 1;
+            }
+        }
+        if (outside != 0) {
+            over_count++;
+        }
+    }
+    out->over_limit_count = over_count;
+    if (over_count <= 0) {
+        out->final_count = (int16_t)initial_count;
+        return;
+    }
+
+    if (over_count > 3) {
+        for (scan = 0; scan < over_count && scan < 39; scan++) {
+            selected[scan + 3] = initial_count - (over_count - scan);
+        }
+        selected[0] = initial_count - 3;
+        selected[1] = initial_count - 2;
+        selected[2] = initial_count - 1;
+    } else {
+        for (scan = 0; scan < over_count; scan++) {
+            selected[scan] = initial_count - (over_count - scan);
+        }
+    }
+
+    for (scan = 0; scan < over_count; scan++) {
+        int32_t selected_row = selected[scan];
+        int32_t car_index;
+        if (selected_row < 0 || selected_row >= initial_count) {
+            continue;
+        }
+        car_index = table->records[selected_row].car_index;
+        if (scan < 3) {
+            table->count = (int16_t)(table->count - 1);
+            table->records[selected_row].active_flag = 0;
+            if (cars != 0 && car_index >= 0 &&
+                (uint64_t)(uint32_t)car_index * 0x606u + 0x514u < cars_capacity) {
+                cars[(uint32_t)car_index * 0x606u + 0x514u] =
+                    (uint8_t)(cars[(uint32_t)car_index * 0x606u + 0x514u] + 0x14u);
+            }
+            out->eliminated_rows[out->elimination_count] = selected_row;
+            out->eliminated_cars[out->elimination_count] = car_index;
+            out->elimination_count++;
+        }
+    }
+    out->final_count = table->count;
+}
+
 int32_t gpm2_performance_component_candidate(int32_t component, int32_t external_component_available) {
     if (component == 8 || component == 9 || component == 10 || component == 16) {
         return 0;
@@ -16782,7 +16879,7 @@ int32_t gpm2_control_width_adjust472f60(const gpm2_wave357_in_t *in, gpm2_wave34
 int32_t gpm2_team_menu_action43bcf0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;switch(in->arg[0]){case 1:wave345_event(out,0x4499a0,0,0,0,0,0,0);break;case 2:wave345_event(out,0x4499a0,1,0,0,0,0,0);wave345_event(out,0x4b4010,0x45,0,4,0xa,3,0);break;case 3:wave345_event(out,0x4499a0,2,0,0,0,0,0);break;case 4:wave345_event(out,0x4ac150,8,0x717040,0,0,0,0);if(in->helper_result[0]==0)wave345_event(out,0x40b0a0,0,0,0,0,0,0);break;case 5:wave345_event(out,0x4499a0,3,0,0,0,0,0);break;default:break;}return 1;}
 int32_t gpm2_part_offer_install4a8ce0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i,ok=1;if(!wave357_ok(in,out))return 0;wave345_event(out,0x4c3c10,0,0,0,0,0,0);for(i=0;i<3;i++){wave345_event(out,0x4a8dd0,(uint32_t)in->arg[0],(uint32_t)i,0,0,0,0);if(in->helper_result[0]==0){wave345_event(out,0x4417d0,(uint32_t)in->arg[0],(uint32_t)i,0,0,0,0);if(in->helper_result[1]!=0){wave345_event(out,0x4c3c40,0xa,(uint32_t)in->arg[0],2,0xa,(uint32_t)i,0xffffffff);ok=0;}}}if(ok){wave345_event(out,0x4488d0,0,0,0,0,0,0);wave345_event(out,0x4a3d80,0,0,0,0,0,0);}else wave345_event(out,0x4c3dc0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_position_gap4a0930(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){uint32_t a,b;int32_t va,vb;if(!wave357_ok(in,out)||in->table==0)return 100;if(in->arg[1]==-1)return 100;a=(uint32_t)in->arg[0]*1536u+4;b=(uint32_t)in->arg[1]*1536u+4;if((uint64_t)a+2>in->table_capacity||(uint64_t)b+2>in->table_capacity)return 0;va=(int16_t)race_record_read_s16(in->table,(int32_t)a);vb=(int16_t)race_record_read_s16(in->table,(int32_t)b);return vb-va+(vb<va?in->arg[2]:0);}
-int32_t gpm2_driver_age_update4aa050(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out)||in->table==0)return 0;if(in->arg[0]==0)return 1;for(i=0;i<0x27;i++){uint32_t base=(uint32_t)i*1536u;if((uint64_t)base+0x515<=in->table_capacity&&(int16_t)race_record_read_s16(in->table,(int32_t)(base+0x4f4))==0x270f&&in->table[base+0x514]<8)in->table[base+0x514]+=0x14;}wave345_event(out,0x4aa140,0,0,0,0,0,0);return 1;}
+int32_t gpm2_driver_age_update4aa050(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out)||in->table==0)return 0;if(in->arg[0]==0)return 1;for(i=0;i<0x27;i++){uint32_t base=(uint32_t)i*0x606u;if((uint64_t)base+0x515<=in->table_capacity&&(int16_t)race_record_read_s16(in->table,(int32_t)(base+0x4f4))==0x270f&&in->table[base+0x514]<8)in->table[base+0x514]+=0x14;}wave345_event(out,0x4aa140,0,0,0,0,0,0);return 1;}
 int32_t gpm2_control_icon_draw44ac50(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){uint32_t base,x,y,icon;if(!wave357_ok(in,out)||in->table==0)return 0;base=(uint32_t)in->arg[0]*64u;if((uint64_t)base+0xa0>in->table_capacity)return 0;x=race_record_read_u32(in->table,(int32_t)(base+0x74));y=race_record_read_u32(in->table,(int32_t)(base+0x78));icon=race_record_read_u32(in->table,(int32_t)(base+0x9c))*2;if((in->arg[1]&0x40)==0)icon++;wave345_event(out,0x4097f0,icon,x,y,0x3c,0x2c,0);if(in->arg[1]&2)wave345_event(out,0x44d6a0,x,y,0x3c,0x2c,0,0);return 1;}
 int32_t gpm2_part_masks_init51deb0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i,j;if(!wave357_ok(in,out)||in->table==0)return 0;for(i=0;i<3;i++){uint32_t mask=0;wave345_event(out,0x44e800,0,0x52,(uint32_t)(0x78+i*21),0x258,0x14,0);for(j=0;j<0xd;j++)if((uint64_t)((uint32_t)j*592u+1)<in->table_capacity&&in->table[(uint32_t)j*592u+1]==1)mask|=1u<<j;if((uint64_t)((uint32_t)i*2+1)<in->table_capacity){in->table[i*2]=(uint8_t)mask;in->table[i*2+1]=(uint8_t)(mask>>8);}}for(i=0;i<0x27;i++)if((uint64_t)i<in->table_capacity)in->table[0x100+(uint32_t)i]=7;return 1;}
 int32_t gpm2_driver_info_draw41dcd0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x41ddc0,0,0,0,0,0,0);wave345_event(out,0x49d850,0x6e,0xe9,0x19,0x11,0,0);wave345_event(out,0x49d850,0xf4,0xe9,0x46,0x11,0,0);wave345_event(out,0x41de80,0,0,0,0,0,0);wave345_event(out,0x4037b0,(uint32_t)in->helper_result[0],0x6e,0xec,0,0,0);wave345_event(out,0x41e0c0,0,0,0,0,0,0);wave345_event(out,0x403830,(uint32_t)(in->helper_result[0]+in->helper_result[1]),0xf4,0xec,0,0,0);if(in->arg[0]&2)wave345_event(out,0x44d670,0x6e,0xef,0x126,0xfa,0,0);return 1;}
@@ -18890,7 +18987,7 @@ int32_t gpm2_network_mode_write52b4d0(const gpm2_wave352_in_t *in,gpm2_wave343_o
 int32_t gpm2_resource_select457e40(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){if(!wave352_ok(in,out))return 0;return in->arg[0]==-3?0x26ae:in->arg[0]==0?0x26ad:in->arg[0]==-1?0x26af:in->arg[0]==1?0x26b1:in->arg[0]==2?0x26b2:0x26b0;}
 int32_t gpm2_mode_switch453970(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){uint32_t h;if(!wave352_ok(in,out))return -1;out->final_values[0]=(uint32_t)in->value_6dc7e0;h=in->arg[0]==0?0x453c40:in->arg[0]==1?0x457140:in->arg[0]==2?0x458c60:in->arg[0]==3?0x46a170:in->arg[0]==4?0x4695a0:in->arg[0]==5?0x4601a0:in->arg[0]==6?0x4618a0:0;if(in->arg[0]==3)out->final_values[1]=0;if(h)wave345_event(out,h,0,0,0,0,0,0);return 1;}
 int32_t gpm2_availability469520(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){int32_t x;if(!wave352_ok(in,out))return 0;if(in->arg[1]==2)return 1;wave345_event(out,0x4417d0,(uint32_t)in->arg[0],(uint32_t)in->arg[1],0,0,0,0);x=in->helper_result[0];if(x==0)return 0;if((uint64_t)(x-1)*0xae>=in->table2_capacity)return 0;return (char)in->table2[(x-1)*0xae]>=3?1:0;}
-int32_t gpm2_mode2_scan4aa140(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){int32_t i,found=0;if(!wave352_ok(in,out))return -1;for(i=0;i<in->arg[0];i++){if((uint64_t)i*13>=in->table_capacity)return -1;if(in->table[i*13]==2)found=1;}if(found)wave345_event(out,0x4aa1c0,0,0,0,0,0,0);else{wave345_event(out,0x50b100,0,0,0,0,0,0);wave345_event(out,0x526e60,0,0,0,0,0,0);}return 1;}
+int32_t gpm2_mode2_scan4aa140(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){int32_t i,found=0;if(!wave352_ok(in,out))return -1;for(i=0;i<in->arg[0];i++){uint32_t state_at=(uint32_t)i*26u+18u;if((uint64_t)state_at+2u>in->table_capacity)return -1;if(((uint32_t)in->table[state_at]|((uint32_t)in->table[state_at+1]<<8))==2)found=1;}if(found)wave345_event(out,0x4aa1c0,0,0,0,0,0,0);else{wave345_event(out,0x50b100,0,0,0,0,0,0);wave345_event(out,0x526e60,0,0,0,0,0,0);}return 1;}
 int32_t gpm2_hit_encode403630(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){uint32_t r;if(!wave352_ok(in,out))return 0;if(in->value_6be730<in->arg[0])r=(uint32_t)in->arg[0]&0xffffff00u;else if(in->arg[2]<in->value_6be730)r=(uint32_t)in->arg[2]&0xffffff00u;else if(in->value_6be734<in->arg[1])r=(uint32_t)in->value_6be734&0xffffff00u;else r=in->arg[3]<in->value_6be734?(uint32_t)(in->value_6be734&0xffffff00):(uint32_t)((in->value_6be734&0xffffff00)|1);return (int32_t)r;}
 int32_t gpm2_hit_encode324036a0(const gpm2_wave352_in_t *in,gpm2_wave343_out_t *out){uint32_t r;if(!wave352_ok(in,out))return 0;if(in->value_6be730<in->arg[0])r=(uint32_t)in->arg[0]&0xffffff00u;else if(in->arg[0]+0x20<in->value_6be730)r=(uint32_t)(in->arg[0]+0x20)&0xffffff00u;else if(in->value_6be734<in->arg[1])r=(uint32_t)in->value_6be734&0xffffff00u;else r=in->arg[1]+0x20<in->value_6be734?(uint32_t)((in->arg[1]+0x20)&0xffffff00):(uint32_t)(((in->arg[1]+0x20)&0xffffff00)|1);return (int32_t)r;}
 static int32_t wave351_ok(const gpm2_wave351_in_t *in, gpm2_wave343_out_t *out) { return in != 0 && wave345_begin(out) == 1; }

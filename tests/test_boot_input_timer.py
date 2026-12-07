@@ -2993,7 +2993,13 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
             "weekend_hub_action FUN_0050bab0 type=1 start=1",
             "session_start_chain FUN_0050bca0",
             "session_start_preprocess FUN_00480420 focus=0",
+            "session_transition FUN_004a2080 target=FUN_004805b0 restore=1",
+            "session_palette_probe FUN_004112e0 result=0",
+            "session_palette_fade FUN_004a2100 target=FUN_004805b0 steps=0x16 decrement=0x0c",
             "race_session_screen_entry FUN_004805b0 draw=FUN_00481250 action=FUN_00483730",
+            "race_session_entry_state byte67db2a=1 dword71be78=0 word61b262=2",
+            "race_session_entry_copy count=39 stride=0x606 fields=0,2,10 target=0x645d10",
+            "race_session_entry_prepare FUN_00481050 controlled=1",
             "race_session_control index=1 type=17 id=25 left=359 top=400 right=389 bottom=428 key=112 image=1",
             "race_session_control index=9 type=9 id=7 left=580 top=400 right=634 bottom=430 key=0",
             "race_session_control index=16 type=4 id=29 left=580 top=429 right=610 bottom=459 key=16397",
@@ -3001,7 +3007,13 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
             "race_session_control index=19 type=3 id=55 left=420 top=408 right=449 bottom=428 key=0",
             "race_session_control index=23 type=4 id=80 left=420 top=408 right=440 bottom=428 key=0",
             "race_session_population controls=27",
+            "race_session_entry_tail calls=FUN_00509e50,FUN_0050ac70,FUN_0050abc0,FUN_004f8c70",
+            "race_session_entry_modebranch byte66d264=0 target=FUN_004f4b70",
+            "race_session_entry_restore FUN_004f55b0",
+            "race_session_entry_final FUN_004a1850 word61b26e=1",
+            "session_transition_restore FUN_004f55b0",
             "session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1",
+            "session_wait1500 FUN_00507f90 mode=0 dormant=1",
         ],
     )
     population_position = next(
@@ -3199,6 +3211,8 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 "race_start_prepare FUN_0050bd90 controlled=1",
                 "race_start_grid FUN_0050be40 controlled=1",
                 "race_start_entry FUN_00480420",
+                "session_transition FUN_004a2080 target=FUN_004805b0 restore=1",
+                "session_palette_fade FUN_004a2100 target=FUN_004805b0 steps=0x16 decrement=0x0c",
                 "race_session_population controls=27",
             ],
         )
@@ -3344,8 +3358,10 @@ def test_weekend_hub_disabled_qualifying_uses_results_autosession(boottrace_proc
         [
             "qualifying_skip_results_action FUN_004aa050 type=2",
             "write_session_type inc byte66dc37=3",
+            "qualifying_results_scan FUN_004aa140 state2=0 detail=0 count=",
             "qualifying_skip_results_continue FUN_004aa140 target=FUN_0050b100",
             "weekend_hub_ready type=3",
+            "qualifying_results_posthub FUN_00526e60",
         ],
     )
 
@@ -3832,6 +3848,81 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     )
     lines = start_running_session(process, hwnd)
     assert_ordered(lines, ["weekend_hub_action FUN_0050bab0 type=5 start=1"])
+
+
+def test_weekend_disabled_qualifying_detail_cutoff_integration(boot_exe):
+    """With a controlled pre-seeded state-two qualifying table, the shell must
+    execute the genuine detail branch: FUN_004aa140 opens FUN_004aa1c0, the
+    continue action runs the FUN_004aae80 107-percent cutoff, then the
+    FUN_00526e60/FUN_0050b100 chain returns to the type-three hub."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_QUALIFY_DETAIL"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = 0
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        post_mouse(hwnd, WM_MOUSEMOVE, 150, 278)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 150, 278)
+        post_mouse(hwnd, WM_LBUTTONUP, 150, 278)
+        wait_for_trace(TRACE, "race_announcement_checkbox control=4 state=0", process)
+        for _ in range(3):
+            post_key(hwnd, WM_KEYDOWN, 0x0d)
+            post_key(hwnd, WM_KEYUP, 0x0d)
+            time.sleep(0.3)
+        wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        wait_for_trace(TRACE, "qualifying_skip_results_ready type=2", process)
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        lines = wait_for_trace(TRACE, "qualifying_detail_ready count=4", process)
+        assert_ordered(
+            lines,
+            [
+                "qualifying_results_scan FUN_004aa140 state2=1 detail=1 count=4",
+                "qualifying_skip_results_continue FUN_004aa140 target=FUN_004aa1c0",
+                "qualifying_detail_entry FUN_004aa1c0 count=4",
+                "qualifying_detail_control index=1 rect=(570,409) key=0x400d genuine=1",
+                "qualifying_detail_ready count=4",
+            ],
+        )
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        lines = wait_for_trace(TRACE, "weekend_hub_ready type=3", process)
+        assert_ordered(
+            lines,
+            [
+                "qualifying_detail_action FUN_004aae50 active=1",
+                "qualifying_cutoff FUN_004aae80 initial=4 over107=2 eliminated=2 final=2",
+                "qualifying_cutoff_row row=2 car=2 active=0 participation+=0x14",
+                "qualifying_cutoff_row row=3 car=3 active=0 participation+=0x14",
+                "qualifying_detail_continue FUN_00526e60 target=FUN_0050b100",
+                "weekend_hub_ready type=3",
+            ],
+        )
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
 
 
 def test_qualifying_lap_completion_inserts_timing_row(boot_exe):

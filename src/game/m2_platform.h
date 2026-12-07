@@ -67,6 +67,7 @@ uint8_t *gpm2_platform_framebuffer(gpm2_platform_t *platform);
  * layout) into the surface colour table. Entries 0-9 and 0xf5-0xff are the
  * system-reserved slots the original restores from the Windows palette. */
 void gpm2_platform_set_palette(gpm2_platform_t *platform, const uint8_t *bgr0_entries_1024);
+void gpm2_platform_get_palette(gpm2_platform_t *platform, uint8_t *bgr0_entries_1024);
 
 /* Presents the rectangle from the framebuffer to the window, standing in for
  * WinGBitBlt with equal source and destination coordinates. */

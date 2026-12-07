@@ -162,6 +162,24 @@ int32_t gpm2_timing_table_append(gpm2_timing_table_t *table, const gpm2_timing_r
 int32_t gpm2_timing_time_less(const gpm2_timing_record_t *first, const gpm2_timing_record_t *second);
 int32_t gpm2_timing_table_insert(gpm2_timing_table_t *table, const gpm2_timing_record_t *record,
                                  int32_t mode);
+
+typedef struct {
+    int16_t initial_count;
+    int16_t final_count;
+    int32_t over_limit_count;
+    int32_t elimination_count;
+    int32_t eliminated_rows[3];
+    int32_t eliminated_cars[3];
+} gpm2_qualifying_cutoff_out_t;
+
+/* FUN_004aae80: apply the 107 percent qualifying cutoff. The oracle keeps
+   the rows in place, clears the active flag on the selected trailing rows,
+   decrements the visible row count once per elimination and adds 0x14 to
+   each eliminated car's participation byte at stride-0x606 offset 0x514. */
+void gpm2_qualifying_cutoff_process4aae80(gpm2_timing_table_t *table,
+                                          uint8_t *cars,
+                                          uint32_t cars_capacity,
+                                          gpm2_qualifying_cutoff_out_t *out);
 int32_t gpm2_calc_car_pace(const gpm2_car_pace_in_t *in, uint8_t *damage_heat_out, gpm2_rng_t *rng);
 void gpm2_lap_wear_and_failure_step(gpm2_race_car_wear_t *car, uint8_t session_mode, uint8_t wet_level, uint8_t is_player_team, int32_t base_tyre_wear, gpm2_rng_t *rng, gpm2_lap_wear_events_t *events);
 typedef struct {

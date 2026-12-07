@@ -264,6 +264,13 @@ void gpm2_platform_set_palette(gpm2_platform_t *platform, const uint8_t *bgr0_en
     }
 }
 
+void gpm2_platform_get_palette(gpm2_platform_t *platform, uint8_t *bgr0_entries_1024) {
+    if (platform == 0 || bgr0_entries_1024 == 0) {
+        return;
+    }
+    memcpy(bgr0_entries_1024, platform->palette, sizeof(platform->palette));
+}
+
 void gpm2_platform_present(gpm2_platform_t *platform, int32_t x, int32_t y, int32_t width, int32_t height) {
     HDC window_dc;
     if (platform == 0 || platform->window == 0) {
