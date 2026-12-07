@@ -2899,7 +2899,8 @@ static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, 
  * as cell -sprite-1. Fixed 20x20 sprites come from hotbutts.edy in allocation
  * seven; strip buttons tile consecutive 32x32 panel.edy cells. Sprite origins
  * are deliberately unshifted when pressed; the pressed one-pixel offset is
- * limited to type-one text and accelerator underline rows. */
+ * limited to type-one text and accelerator underline rows. Active nonzero
+ * controls receive the fixed red_over.edy focus cell before text rendering. */
 static void gpm2_control_redraw(int32_t index, uint32_t flags) {
     gpm2_input_control_t *control;
     int32_t pressed, sprite, xoff = 0, yoff = 0;
@@ -3009,6 +3010,14 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
             gpm2_input_tracef("control_large_sprite index=%d sprite=%d cell=%d x=%d y=%d source=workspace pressed=%d",
                               index, sprite, cell, control->left, control->top, pressed);
             gpm2_control_sprite_blit(cell, control->left, control->top, 0x3c, 0x2c, workspace, 1);
+        }
+        if (gpm2_input.active_control == index && index != 0) {
+            int32_t overlay_cell = pressed ? 0 : 1;
+            gpm2_input_tracef("control_focus index=%d cell=%d x=%d y=%d state=%s",
+                              index, overlay_cell, control->left, control->top,
+                              pressed ? "pressed" : "normal");
+            gpm2_control_sprite_blit(overlay_cell, control->left, control->top,
+                                     0x3c, 0x2c, gpm2_m3_static_buffer(8), 0);
         }
         if ((control->type == 1 || control->type == 2) && control->text[0] != 0) {
             int32_t tx = control->type == 2 ?
@@ -12342,8 +12351,10 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
     {
         int32_t text_type2 = gpm2_input_control_create_core(
             9, "Test", 100, 100, 2, 't', 1, 0, 2);
+        gpm2_input.active_control = text_type2;
         gpm2_control_redraw(text_type2, 0);
         gpm2_control_redraw(text_type2, 0x40);
+        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
     }
     {
         int32_t drag = gpm2_input_control_create_core(
@@ -12393,8 +12404,10 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                 gpm2_control_redraw(icon17, 0);
                 gpm2_control_redraw(icon17, 0x40);
                 negative_large = gpm2_input_control_create_core(71, "", 350, 100, 0, 0, 0, -2, 0);
+                gpm2_input.active_control = negative_large;
                 gpm2_control_redraw(negative_large, 0);
                 gpm2_control_redraw(negative_large, 0x40);
+                gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
             }
         }
     }
