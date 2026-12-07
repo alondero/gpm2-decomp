@@ -1736,12 +1736,26 @@ int32_t gpm2_race_pit_arrival_check(uint8_t *car,
                                     gpm2_race_pit_arrival_out_t *out) {
     memset(out, 0, sizeof(*out));
     int16_t pitbox_position;
-    if (in == 0 || in->team_busy == 0 || in->incident_byte == 0) {
+    int16_t team;
+    uint8_t *team_busy;
+    int32_t player_controlled;
+    if (in == 0 || in->incident_byte == 0) {
         return -1;
+    }
+    team = race_record_read_s16(car, 0x24);
+    team_busy = in->team_busy;
+    if (in->team_busy_bytes != 0 && team >= 0 && team < GPM2_RACE_TEAM_COUNT) {
+        team_busy = &in->team_busy_bytes[team];
+    }
+    if (team_busy == 0) {
+        return -1;
+    }
+    player_controlled = in->player_controlled != 0;
+    if (in->team_control_bytes != 0 && team >= 0 && team < GPM2_RACE_TEAM_COUNT) {
+        player_controlled = in->team_control_bytes[team] == 1u;
     }
     pitbox_position = in->pitbox_position;
     if (in->pitbox_positions != 0) {
-        int16_t team = race_record_read_s16(car, 0x24);
         if (team >= 0 && team < GPM2_RACE_TEAM_COUNT) {
             pitbox_position = in->pitbox_positions[team];
         }
@@ -1752,10 +1766,10 @@ int32_t gpm2_race_pit_arrival_check(uint8_t *car,
     }
     out->lap_events++;
 
-    if (*in->team_busy == 1u) {
+    if (*team_busy == 1u) {
         race_record_write_s16(car, 0x06, 0x85);
         race_record_write_s16(car, 0x506, 0);
-        *in->team_busy = 0;
+        *team_busy = 0;
         race_record_write_s16(car, 0x1a, -1);
         out->occupied_wait = 1;
         return 2;
@@ -1768,7 +1782,7 @@ int32_t gpm2_race_pit_arrival_check(uint8_t *car,
             out->retired = 1;
             return 3;
         }
-        *in->team_busy = 1;
+        *team_busy = 1;
         race_record_write_s16(car, 0x06, 0x85);
         if (race_record_read_s16(car, 0x78) == 3) {
             race_record_write_s16(car, 0x64, 0x23);
@@ -1786,10 +1800,17 @@ int32_t gpm2_race_pit_arrival_check(uint8_t *car,
             gpm2_race_ai_service_out_t ai_out;
             gpm2_race_pit_service_positioning(car, in->lateral_delta, &position_out);
             out->positioned = 1;
-            if (in->player_controlled != 0 && in->player_arrival != 0) {
+            if (player_controlled != 0 && in->player_arrival != 0) {
+                gpm2_race_player_arrival_in_t player_in = *in->player_arrival;
                 gpm2_race_player_arrival_out_t player_out;
-                if (gpm2_race_player_pit_arrival_branch(car, in->player_arrival, &player_out) >= 0) {
+                player_in.car_index = in->car_index;
+                player_in.team_control = team_busy;
+                if (gpm2_race_player_pit_arrival_branch(car, &player_in, &player_out) >= 0) {
                     out->player_branch_applied = 1;
+                    out->player_queue_appends += player_out.queue_append_result > 0;
+                    if (player_out.queue_append_result > 0) {
+                        out->player_queued_car_index = player_out.queued_car_index;
+                    }
                 }
             }
             else if (in->ai_service != 0 &&
@@ -1806,10 +1827,17 @@ int32_t gpm2_race_pit_arrival_check(uint8_t *car,
         gpm2_race_ai_service_out_t ai_out;
         gpm2_race_pit_service_positioning(car, in->lateral_delta, &position_out);
         out->positioned = 1;
-        if (in->player_controlled != 0 && in->player_arrival != 0) {
+        if (player_controlled != 0 && in->player_arrival != 0) {
+            gpm2_race_player_arrival_in_t player_in = *in->player_arrival;
             gpm2_race_player_arrival_out_t player_out;
-            if (gpm2_race_player_pit_arrival_branch(car, in->player_arrival, &player_out) >= 0) {
+            player_in.car_index = in->car_index;
+            player_in.team_control = team_busy;
+            if (gpm2_race_player_pit_arrival_branch(car, &player_in, &player_out) >= 0) {
                 out->player_branch_applied = 1;
+                    out->player_queue_appends += player_out.queue_append_result > 0;
+                    if (player_out.queue_append_result > 0) {
+                        out->player_queued_car_index = player_out.queued_car_index;
+                    }
             }
         }
         else if (in->ai_service != 0 &&
@@ -1827,33 +1855,52 @@ int32_t gpm2_race_player_pit_arrival_branch(uint8_t *car,
     if (in == 0 || in->team_control == 0) {
         return -1;
     }
+    out->queued_car_index = -1;
     if (race_record_read_s16(car, 0x78) == 3) {
         out->damage_skipped = 1;
         return 0;
     }
-    if (in->network_enabled != 0 && in->network_secondary == 0 &&
-        in->interactive_available != 0) {
-        int16_t ticks = (int16_t)(race_record_read_s16(car, 0x57a) - 1);
-        int16_t lane = (int16_t)gpm2_race_pitlane_progress(ticks, in->pitlane_len);
-        int16_t x;
-        int16_t y;
-        if (in->rows == 0 || lane < 0 || lane >= in->row_count) {
+    if (in->network_enabled != 0 && in->network_secondary == 0) {
+        int32_t queue_count;
+        if (in->queue_count_byte == 0) {
             return -1;
         }
-        race_record_write_s16(car, 0x57a, ticks);
-        race_record_write_s16(car, 0x578, lane);
-        x = (int16_t)(in->rows[lane].x - 4);
-        y = (int16_t)(in->rows[lane].y - 4);
-        race_record_write_s16(car, 0x508, x);
-        race_record_write_s16(car, 0x00, x);
-        race_record_write_s16(car, 0x50a, y);
-        race_record_write_s16(car, 0x02, y);
-        *in->team_control = 0;
-        race_record_write_s16(car, 0x06, 0x84);
-        race_record_write_s16(car, 0x64, 0);
-        out->interactive_wait = 1;
-        return 2;
+        queue_count = gpm2_race_car_index_queue_count(in->queue_count_byte);
+        out->queue_count_reads = 1;
+        if (queue_count != 0) {
+            int16_t ticks = (int16_t)(race_record_read_s16(car, 0x57a) - 1);
+            int16_t lane = (int16_t)gpm2_race_pitlane_progress(ticks, in->pitlane_len);
+            int16_t x;
+            int16_t y;
+            if (in->rows == 0 || lane < 0 || lane >= in->row_count) {
+                return -1;
+            }
+            race_record_write_s16(car, 0x57a, ticks);
+            race_record_write_s16(car, 0x578, lane);
+            x = (int16_t)(in->rows[lane].x - 4);
+            y = (int16_t)(in->rows[lane].y - 4);
+            race_record_write_s16(car, 0x508, x);
+            race_record_write_s16(car, 0x00, x);
+            race_record_write_s16(car, 0x50a, y);
+            race_record_write_s16(car, 0x02, y);
+            *in->team_control = 0;
+            race_record_write_s16(car, 0x06, 0x84);
+            race_record_write_s16(car, 0x64, 0);
+            out->interactive_wait = 1;
+            return 2;
+        }
     }
+    if (in->queue_count_byte == 0 || in->queue == 0 ||
+        in->car_index < 0 || in->car_index > 0xff) {
+        return -1;
+    }
+    out->queue_append_calls = 1;
+    out->queue_append_result = gpm2_race_car_index_queue_append(
+        (uint8_t)in->car_index, in->queue, in->queue_capacity, in->queue_count_byte);
+    if (out->queue_append_result < 0) {
+        return -1;
+    }
+    out->queued_car_index = in->car_index;
     race_record_write_s16(car, 0x64, 0x96);
     out->noninteractive_service = 1;
     return 1;
@@ -4183,6 +4230,10 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         if (tick_result < 0) {
             return -1;
         }
+        if (state_out.pit_arrival.player_queue_appends != 0) {
+            out->pit_queue_append_events += state_out.pit_arrival.player_queue_appends;
+            out->pit_queue_last_car_index = state_out.pit_arrival.player_queued_car_index;
+        }
         if (state_out.normal.lap_compose.fastest_detail.qualifying_insert_events != 0) {
             out->qualifying_insert_events +=
                 state_out.normal.lap_compose.fastest_detail.qualifying_insert_events;
@@ -4234,6 +4285,7 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         }
         out->tail_screen_gate_reads = tail_out.screen_gate_reads;
         out->tail_shutdown_flag_steps = tail_out.shutdown_flag_steps;
+        out->tail_shutdown_close_events = tail_out.shutdown_close_events;
         out->tail_network_player_scans = tail_out.network_player_scans;
         out->tail_player_disconnect_events = tail_out.player_disconnect_events;
         out->tail_player_message_events = tail_out.player_message_events;
@@ -4713,9 +4765,14 @@ int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR
             else if (state == 0x84 && normal_in->pit_arrival != 0 &&
                      race_record_read_s16(car, 0x578) >= normal_in->pit_arrival->pitbox_position) {
                 int32_t arrival_result;
+                gpm2_race_pit_arrival_in_t arrival_in = *normal_in->pit_arrival;
                 handled_branch = 1;
+                arrival_in.car_index = self_index;
+                if (normal_in->pit_incident_bytes != 0) {
+                    arrival_in.incident_byte = &normal_in->pit_incident_bytes[self_index];
+                }
                 arrival_result = gpm2_race_pit_arrival_check(
-                    car, normal_in->pit_arrival, rng, &out->pit_arrival);
+                    car, &arrival_in, rng, &out->pit_arrival);
                 if (arrival_result < 0) {
                     return -1;
                 }
@@ -6340,6 +6397,10 @@ int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
                     return -1;
                 }
                 out->presenter_events++;
+                out->player_message_events += presenter_out.player_message_events;
+                out->player_message_args[0] = presenter_out.player_message_args[0];
+                out->player_message_args[1] = presenter_out.player_message_args[1];
+                out->player_message_args[2] = presenter_out.player_message_args[2];
                 return 1;
             }
             if (in->slot_player_bytes == 0 || in->team_records == 0) {
@@ -15388,7 +15449,7 @@ int32_t gpm2_next_type1_4449a0(const gpm2_wave342_in_t *in, gpm2_wave342_out_t *
     index = in->arg1;
     do {
         index++;
-        if (index >= 0 && index <= 13 && in->table[(uint32_t)index * 0xe78] == 1) {
+        if (index >= 0 && index <= 13 && in->table[(uint32_t)index * 0xe78 + 0xb] == 1) {
             out->result = index;
             return 1;
         }

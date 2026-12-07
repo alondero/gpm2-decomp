@@ -323,9 +323,12 @@ typedef struct {
     int16_t pitbox_position;
     const int16_t *pitbox_positions;
     uint8_t *team_busy;
+    uint8_t *team_busy_bytes;
+    const uint8_t *team_control_bytes;
     uint8_t *incident_byte;
     int32_t lateral_delta;
     uint8_t player_controlled;
+    int32_t car_index;
     const struct gpm2_race_ai_service_in_t *ai_service;
     const struct gpm2_race_player_arrival_in_t *player_arrival;
 } gpm2_race_pit_arrival_in_t;
@@ -336,6 +339,8 @@ typedef struct {
     int32_t positioned;
     int32_t ai_service_applied;
     int32_t player_branch_applied;
+    int32_t player_queue_appends;
+    int32_t player_queued_car_index;
     int32_t occupied_wait;
     int32_t retired;
     int32_t rand_calls;
@@ -418,24 +423,32 @@ int32_t gpm2_race_ai_pit_service_setup(uint8_t *car,
 typedef struct gpm2_race_player_arrival_in_t {
     uint8_t network_enabled;
     uint8_t network_secondary;
-    int32_t interactive_available;
     uint8_t *team_control;
     const gpm2_race_pitlane_row_t *rows;
     int32_t row_count;
     int32_t pitlane_len;
+    int32_t car_index;
+    uint8_t *queue_count_byte;
+    uint8_t *queue;
+    int32_t queue_capacity;
 } gpm2_race_player_arrival_in_t;
 
 typedef struct {
     int32_t damage_skipped;
     int32_t interactive_wait;
     int32_t noninteractive_service;
+    int32_t queue_count_reads;
+    int32_t queue_append_calls;
+    int32_t queue_append_result;
+    int32_t queued_car_index;
 } gpm2_race_player_arrival_out_t;
 
-/* Player-team branch after pitbox arrival. If network interaction is
-   available the car backs up one pit-lane tick, copies the current lane row
-   into +0x508/+0x50a and x/y, clears team control, returns to state 0x84
-   and clears +0x64. Otherwise the original service helper side effect is a
-   controlled counted event and +0x64 becomes 150. Damage 3 skips service. */
+/* Player-team branch after pitbox arrival. Damage 3 skips service. When
+   network primary is active, network secondary is inactive and the car-index
+   queue is nonempty, the car backs up one pit-lane tick, copies the current
+   lane row into +0x508/+0x50a and x/y, clears the crew-busy byte, returns to
+   state 0x84 and clears +0x64. Otherwise FUN_004816c0 appends the car index
+   to the queue and +0x64 becomes 150. */
 int32_t gpm2_race_player_pit_arrival_branch(uint8_t *car,
                                             const gpm2_race_player_arrival_in_t *in,
                                             gpm2_race_player_arrival_out_t *out);
@@ -3159,6 +3172,8 @@ typedef struct {
     int32_t mode4_commentary10_events;
     int32_t pit_swerve_checks;
     int32_t pit_swerve_entries;
+    int32_t pit_queue_append_events;
+    int32_t pit_queue_last_car_index;
     int32_t clock_tick_increments;
     int32_t clock_periodic_helper_calls;
     int32_t clock_minute_rollovers;
@@ -3177,6 +3192,7 @@ typedef struct {
     int32_t clock_weather_refresh_events;
     int32_t tail_screen_gate_reads;
     int32_t tail_shutdown_flag_steps;
+    int32_t tail_shutdown_close_events;
     int32_t tail_network_player_scans;
     int32_t tail_player_disconnect_events;
     int32_t tail_player_message_events;

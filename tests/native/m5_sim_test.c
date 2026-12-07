@@ -5979,32 +5979,55 @@ static void test_wave15_player_pit_arrival_branch(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
     gpm2_race_pitlane_row_t rows[41];
     uint8_t team_control;
+    uint8_t queue_count;
+    uint8_t queue[4];
     gpm2_race_player_arrival_in_t in;
     gpm2_race_player_arrival_out_t out;
     memset(rows,0,sizeof(rows)); rows[40].x=50; rows[40].y=60;
     memset(&in,0,sizeof(in)); in.rows=rows; in.row_count=41; in.pitlane_len=40;
-    in.network_enabled=1; in.interactive_available=1; in.team_control=&team_control;
-    team_control=1;
+    in.network_enabled=1; in.team_control=&team_control;
+    in.car_index=7; in.queue_count_byte=&queue_count; in.queue=queue; in.queue_capacity=4;
+    team_control=1; queue_count=1; queue[0]=2; queue[1]=0xff;
 
     memset(car,0,sizeof(car));
     test_put_s16(car,0x06,0x85); test_put_s16(car,0x57a,191);
     CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==2);
     CHECK(out.interactive_wait==1);
+    CHECK(out.queue_count_reads==1 && out.queue_append_calls==0);
     CHECK(test_s16_at(car,0x57a)==190 && test_s16_at(car,0x578)==40);
     CHECK(test_s16_at(car,0x508)==46 && test_s16_at(car,0x50a)==56);
     CHECK(test_s16_at(car,0x00)==46 && test_s16_at(car,0x02)==56);
     CHECK(team_control==0 && test_s16_at(car,0x06)==0x84 && test_s16_at(car,0x64)==0);
+    CHECK(queue_count==1 && queue[0]==2 && queue[1]==0xff);
 
     memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_control=1;
-    in.interactive_available=0; test_put_s16(car,0x06,0x85);
+    queue_count=0; queue[0]=0xff; test_put_s16(car,0x06,0x85);
     CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==1);
     CHECK(out.noninteractive_service==1 && test_s16_at(car,0x64)==0x96);
+    CHECK(out.queue_count_reads==1 && out.queue_append_calls==1 && out.queue_append_result==1);
+    CHECK(out.queued_car_index==7 && queue_count==1 && queue[0]==7);
     CHECK(team_control==1);
 
     memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_control=1;
-    in.interactive_available=1; test_put_s16(car,0x78,3); test_put_s16(car,0x06,0x85);
+    in.network_enabled=0; queue_count=1; queue[0]=3; queue[1]=0xff;
+    test_put_s16(car,0x06,0x85);
+    CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==1);
+    CHECK(out.queue_count_reads==0 && out.queue_append_calls==1);
+    CHECK(queue_count==2 && queue[0]==3 && queue[1]==7);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_control=1;
+    in.network_enabled=1; in.network_secondary=1; queue_count=1; queue[0]=3; queue[1]=0xff;
+    test_put_s16(car,0x06,0x85);
+    CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==1);
+    CHECK(out.queue_count_reads==0 && out.queue_append_calls==1);
+    CHECK(queue_count==2 && queue[0]==3 && queue[1]==7);
+
+    memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_control=1;
+    in.network_secondary=0; queue_count=1; queue[0]=2;
+    test_put_s16(car,0x78,3); test_put_s16(car,0x06,0x85);
     CHECK(gpm2_race_player_pit_arrival_branch(car,&in,&out)==0);
     CHECK(out.damage_skipped==1 && test_s16_at(car,0x64)==0);
+    CHECK(out.queue_count_reads==0 && out.queue_append_calls==0 && queue_count==1 && queue[0]==2);
 }
 
 static void test_wave15_ai_pit_service_setup(void) {
@@ -6111,8 +6134,13 @@ static void test_wave15_pit_arrival_check(void) {
     {
         gpm2_race_player_arrival_in_t player_branch;
         uint8_t team_control;
+        uint8_t queue_count;
+        uint8_t queue[4];
         memset(&player_branch,0,sizeof(player_branch)); team_control=1; player_branch.team_control=&team_control;
-        in.player_controlled=1; in.player_arrival=&player_branch; in.lateral_delta=4;
+        queue_count=0; memset(queue,0xff,sizeof(queue));
+        player_branch.car_index=7; player_branch.queue_count_byte=&queue_count;
+        player_branch.queue=queue; player_branch.queue_capacity=4;
+        in.player_controlled=1; in.player_arrival=&player_branch; in.lateral_delta=4; in.car_index=7;
         memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0;
         test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10);
         gpm2_msvc_srand(&rng,1000);
@@ -6153,8 +6181,13 @@ static void test_wave15_pit_arrival_check(void) {
     {
         gpm2_race_player_arrival_in_t player_branch;
         uint8_t team_control;
+        uint8_t queue_count;
+        uint8_t queue[4];
         memset(&player_branch,0,sizeof(player_branch)); team_control=1; player_branch.team_control=&team_control;
-        in.player_controlled=1; in.player_arrival=&player_branch;
+        queue_count=0; memset(queue,0xff,sizeof(queue));
+        player_branch.car_index=7; player_branch.queue_count_byte=&queue_count;
+        player_branch.queue=queue; player_branch.queue_capacity=4;
+        in.player_controlled=1; in.player_arrival=&player_branch; in.car_index=7;
         memset(car,0,sizeof(car)); memset(&out,0,sizeof(out)); team_busy=0;
         test_put_s16(car,0x06,0x84); test_put_s16(car,0x578,10);
         CHECK(gpm2_race_pit_arrival_check(car,&in,&rng,&out)==4);
@@ -13525,7 +13558,9 @@ static void test_wave343_state_loops(void){
 static void test_wave342_pure_state_helpers(void){
  static uint8_t t[0x40000];gpm2_wave342_in_t in;gpm2_wave342_out_t out;uint32_t base;int32_t i;
  memset(&in,0,sizeof(in));memset(t,0,sizeof(t));in.table=t;in.table_capacity=sizeof(t);
- in.arg1=1;t[2*0xe78]=1;CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==2);memset(t,0,4*0xe78);CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==0);
+ in.arg1=1;t[2*0xe78+0xb]=1;CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==2);
+ memset(t,0,4*0xe78);t[2*0xe78]=1;CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==0);
+ memset(t,0,4*0xe78);CHECK(gpm2_next_type1_4449a0(&in,&out)==1&&out.result==0);
  memset(t,0,0x1000);in.arg1=1;base=0x62;t[base]=3;t[base+1]=4;t[base+2]=1;CHECK(gpm2_stride62_value4a76f0(&in)==20000);t[base+2]=0;CHECK(gpm2_stride62_value4a76f0(&in)==12000);
  memset(t,0,0x40000);t[2*0xe78]=7;in.arg1=7;CHECK(gpm2_dead_type_scan4c3bb0(&in,&out)==1&&out.scan_count==2);in.arg1=8;CHECK(gpm2_dead_type_scan4c3bb0(&in,&out)==1&&out.scan_count==13);
  in.arg1=0;in.byte_645fca=2;CHECK(gpm2_conditional_increment4d1d60(&in)==1);in.arg1=1;CHECK(gpm2_conditional_increment4d1d60(&in)==1);in.byte_645fca=1;in.arg1=0;CHECK(gpm2_conditional_increment4d1d60(&in)==0);

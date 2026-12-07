@@ -3611,12 +3611,23 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     for session_index in range(3):
         start_running_session(process, hwnd)
         if session_index == 1:
+            player_messages_seen = 0
+            if TRACE.exists():
+                player_messages_seen = TRACE.read_text(encoding="latin-1").count(
+                    "player_message_screen FUN_00513690 entry")
             for _ in range(30):
                 for _ in range(600):
                     post_key(hwnd, 0x113, 1)
                 _time.sleep(0.15)
-                if TRACE.exists() and "count=26" in TRACE.read_text(encoding="latin-1"):
-                    break
+                if TRACE.exists():
+                    pump_text = TRACE.read_text(encoding="latin-1")
+                    message_count = pump_text.count("player_message_screen FUN_00513690 entry")
+                    while message_count > player_messages_seen:
+                        press_enter(hwnd, 0.1)
+                        press_enter(hwnd, 0.1)
+                        player_messages_seen += 1
+                    if "count=26" in pump_text:
+                        break
             else:
                 pytest.fail("timed out pumping qualifying to the complete 26-car table")
         end_running_session_ok(process, hwnd)
@@ -3645,11 +3656,15 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
+    formation_begins_before = trace_lines(TRACE).count(
+        "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1")
+    session_ready_before_action = trace_lines(TRACE).count("race_session_ready ticks=active")
     press_enter(hwnd)
     wait_for_trace(TRACE, "formation_dialog_action FUN_0051bbe0 type=4 start=1", process)
     # The genuine FUN_0051bbe0 start path performs no session sim start:
     # the player-message screen owns the flow until the pit confirm tail.
-    lines = wait_for_trace(TRACE, "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1", process)
+    lines = wait_for_trace_count(TRACE, "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1",
+                                 formation_begins_before + 1, process)
     assert_ordered(
         lines,
         [
@@ -3664,7 +3679,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         ],
     )
     joined0 = chr(10).join(lines)
-    assert joined0.count("race_session_ready ticks=active") == 3
+    assert joined0.count("race_session_ready ticks=active") == session_ready_before_action
     joined = '\n'.join(lines)
     assert "player_message_screen FUN_00513690 entry copy606=1 word61b262=3" in joined
     assert "player_message_component_scan FUN_00513690 components=14,13,18,17" in joined
@@ -4087,6 +4102,64 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
             except Exception:
                 process.kill()
 
+
+
+def test_race_player_pitstop_queue_opens_player_message(boot_exe):
+    """A player-team car reaching its pit box appends its car index through
+    FUN_004816c0. The same frame tail must consume that positive queue entry,
+    pause the race tick and open the genuine FUN_005131c0/FUN_00513690 player
+    message screen. GPM2_BOOT_TEST_PLAYER_PIT only places the car at the pit
+    box so the short executable test reaches that already-genuine branch."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_PLAYER_PIT"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(8):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "player_message_screen FUN_00513690 entry", process, timeout=10)
+        lines = wait_for_trace(TRACE, "race_frame_tail tick=1 screens=0", process, timeout=5)
+        assert_ordered(
+            lines,
+            [
+                "race_pit_queue_append car=0",
+                "race_positive_shutdown tick=1 flags=1 close_timer=1 genuine=FUN_00487760",
+                "race_positive_queue_presenter tick=1 team=0 seat=0 arg=1",
+                "player_message_prepare FUN_00513600",
+                "player_message_screen FUN_00513690 entry",
+                "race_frame_tail",
+            ],
+        )
+        tail_lines = [ln for ln in lines if "race_frame_tail" in ln and "presenter=1" in ln]
+        assert tail_lines, "positive queue was not consumed by the post-scan presenter"
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
 
 def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
     """Mode-four global-frame incident randomness: the oracle warm-up frame
