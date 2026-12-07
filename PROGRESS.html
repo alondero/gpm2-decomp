@@ -46,6 +46,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Race-car population now uses genuine driver resolution and the byte-pinned <code>FUN_00489540</code> participation predicate: 26 cars are eligible and 13 rejected in the quick-start career, with reserve-seat fallback semantics preserved.</li>
 <li>Session setup now includes the genuine <code>FUN_00488930</code> per-car baseline field-reset slice, including flag masking, setup-table input copy to <code>car+0x576</code>, timing/lap resets, record clears and initial pit-command bytes.</li>
 <li>Qualifying grid ordering now applies the genuine <code>FUN_004877e0</code> row-copy mutation: all cars receive sentinel <code>+0x502=0x27</code>, ordered timing rows copy minute/second/fraction into the car best-lap words, and row ordinals become grid slots; the oracle's unreachable penalty/resorting tail is pinned but not executed.</li>
+<li>The qualifying-frame network producer <code>FUN_004a9310</code> is now byte-pinned and integrated at its proven call site: active cars are scanned in ascending order into a count-first type-<code>0x61</code> packet when the qualifying release rotation completes, the independent weather action-<code>0x66</code> tail is composed, and lower network object/transport state remains controlled.</li>
 <li>Movement pace inputs are now wired from live car, driver, team and seat-component records through the byte-pinned <code>FUN_00494890</code> arithmetic, including push-mode heat writeback.</li>
 <li>The mode-four formation-lap pace head is reconstructed and live: grid-predecessor scanning, inactive-skip behaviour and close-car pace zeroing now feed warm-up movement.</li>
 <li>Non-race release scheduling is now live: fixed <code>.trd</code> pit-lane layout parsing, team pit-bay positioning, paired release helpers, countdown/team rotation, corrected raw-centreline pit-tile probing and per-team pit-box arrival replace the forced practice/qualifying start-state seam; qualifying now produces all 26 rows.</li>
@@ -53,7 +54,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — oracle qualifying-order payload production/routing, network multiplayer queue processing and additional queue producers, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — lower network object/transport state, network multiplayer queue processing and additional queue producers, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -75,7 +76,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <tr class="done"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-done">complete</span></td><td>Byte-pinned control populations integrated; row-6 type-9 helpers genuine and mouse-active</td></tr>
 <tr class="done"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-done">complete</span></td><td>Exact setup-chain offsets, random branches, staff-cost routing and linker finance arithmetic corrected and executable-covered</td></tr>
 <tr class="done"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-done">complete</span></td><td>Modal transition/body, network-gated wait chain and qualifying detail/cutoff executable-verified</td></tr>
-<tr class="active"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-active">in progress</span></td><td>Weather/order/safety/mode-four incident, frame-tail, participation eligibility, repeated movement accumulation, genuine threshold and non-race release scheduling slices integrated; substantial loop, renderer, messaging and differential work remains</td></tr>
+<tr class="active"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-active">in progress</span></td><td>Weather/order/safety/mode-four incident, frame-tail, participation eligibility, repeated movement accumulation, genuine threshold, non-race release scheduling and network active-car packet slices integrated; substantial loop, renderer, messaging and differential work remains</td></tr>
 <tr class="pending"><td>7</td><td>Control/media fidelity tail: small font, type-17 sources, FLI sound, attract credits</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
 <tr class="pending"><td>8</td><td>Season-end and calendar processing depth: FUN_004c3df0 dispatch, contract screens</td><td><span class="badge b-pending">pending</span></td><td>1â€“2 days</td></tr>
 <tr class="pending"><td>9</td><td>Main interface, remaining menus, save/load integration</td><td><span class="badge b-pending">pending</span></td><td>~2 days; broadest remaining UI surface, least certain estimate</td></tr>
@@ -98,6 +99,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Network active-car packet integrated: byte-pinned FUN_004a9310 scans active qualifying cars into the count-first type-0x61 payload and composes the independent weather action-0x66 tail when the release rotation completes at the proven frame call site</td></tr>
 <tr><td><code>pending</code></td><td>Genuine qualifying-results ordering integrated: FUN_004877e0 copies timing rows into car grid/best-lap fields, replacing the shell-composed case-0x61 payload as the local producer</td></tr>
 <tr><td><code>pending</code></td><td>Player-pit queue production integrated: FUN_004816c0 appends live player-team pit arrivals and the positive frame tail pauses, consumes and presents the player-message screen</td></tr>
 <tr><td><code>159b26f</code></td><td>Mode-four pace head integrated: FUN_00494890 formation-lap ordering and close-car blocking now drive warm-up movement</td></tr>

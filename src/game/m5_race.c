@@ -3990,6 +3990,27 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->release_prepared_cars += release_out.prepared_cars;
         out->release_team_rotations += release_out.team_rotations;
         out->release_finished += release_out.release_finished;
+        if (release_out.release_finished != 0 && session_kind == 2u &&
+            in->network_car_packet != 0 &&
+            in->network_car_packet->network_mode != 0 &&
+            in->network_car_packet->network_secondary == 0) {
+            gpm2_network_car_packet4a9310_out_t packet_out;
+            int32_t packet_result = gpm2_network_car_packet4a9310(in->network_car_packet,
+                                                                   &packet_out);
+            if (packet_result < 0) {
+                return -1;
+            }
+            out->network_car_packet_calls++;
+            if (packet_out.scan_entered != 0) {
+                out->network_car_packet_scan_events++;
+                out->network_car_packet_included_count = packet_out.included_count;
+                out->network_car_packet_length = packet_out.packet_length;
+            }
+            if (packet_out.weather_gate_open != 0) {
+                out->network_weather_action_events++;
+                out->network_weather_action_send_calls = packet_out.weather_message.send_calls;
+            }
+        }
         out->release_seat = release_out.release_seat;
         out->release_team = release_out.release_team;
         out->release_car = release_out.last_positioned_car;
@@ -17619,7 +17640,60 @@ int32_t gpm2_race_row_highlight450160(const gpm2_wave357_in_t *in, gpm2_wave343_
 int32_t gpm2_race_row_control450270(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x406830,0,0,0,0,0,0);wave345_event(out,0x44eb90,0,0,0,0,0,0);if(in->arg[0])wave345_event(out,0x44d6a0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_text_panel_draw467c90(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x427b70,0,0,0,0,0,0);wave345_event(out,0x427b70,1,0,0,0,0,0);wave345_event(out,0x407de0,0,0,0,0,0,0);wave345_event(out,0x405530,0,0,0,0,0,0);return 1;}
 int32_t gpm2_speed_delta_draw47f320(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x49d850,0,0,0,0,0,0);wave345_event(out,0x49d850,1,0,0,0,0,0);wave345_event(out,0x476150,0,0,0,0,0,0);wave345_event(out,0x539bc4,0,0,0,0,0,0);wave345_event(out,0x4039a0,0,0,0,0,0,0);if(in->arg[0])wave345_event(out,0x44d6a0,0,0,0,0,0,0);return 1;}
-int32_t gpm2_network_car_packet4a9310(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x51ef20,0,0,0,0,0,0);wave345_event(out,0x506c40,0,0,0,0,0,0);wave345_event(out,0x5329d0,0,0,0,0,0,0);return 1;}
+static int32_t race_car_state_active51ef20(int16_t state) {
+    return state != 0x87 && state != 0x82 && state != 0x8d && state != 0x8e;
+}
+
+int32_t gpm2_network_car_packet4a9310(const gpm2_network_car_packet4a9310_in_t *in,
+                                      gpm2_network_car_packet4a9310_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0) {
+        return -1;
+    }
+    if (in->network_mode != 0 && in->network_secondary == 0 &&
+        (in->network_mode == 0x63 || in->network_mode == 1) &&
+        in->freeze_word == 0) {
+        int32_t index;
+        if (in->car_records == 0 ||
+            in->car_records_capacity < (uint32_t)(GPM2_RACE_CAR_COUNT * GPM2_RACE_CAR_RECORD_SIZE)) {
+            return -1;
+        }
+        out->scan_entered = 1;
+        out->packet_payload[0] = 0;
+        for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+            const uint8_t *car = in->car_records + index * GPM2_RACE_CAR_RECORD_SIZE;
+            int16_t state = race_record_read_s16(car, 6);
+            out->state_checks++;
+            if (race_car_state_active51ef20(state)) {
+                out->packet_payload[out->packet_payload[0] + 1] = (uint8_t)index;
+                out->packet_payload[0] = (uint8_t)(out->packet_payload[0] + 1);
+                out->included_count++;
+            }
+        }
+        out->packet_length = (uint32_t)out->packet_payload[0] + 1u;
+        out->packet_send_events = 1;
+        out->packet_send_args[0] = 0x61;
+        out->packet_send_args[1] = 0;
+        out->packet_send_args[2] = 0xfd;
+        out->packet_send_args[3] = 0;
+        out->packet_send_args[4] = (uint32_t)(uintptr_t)out->packet_payload;
+        out->packet_send_args[5] = out->packet_length;
+    }
+    if (in->network_mode != 0 && in->network_secondary == 0 &&
+        (in->network_flags & 8u) == 0) {
+        gpm2_race_action_message_in_t action_in;
+        memset(&action_in, 0, sizeof(action_in));
+        action_in.network_value = in->network_secondary;
+        out->weather_gate_open = 1;
+        return gpm2_race_action_message(1, 0, 0x66,
+                                        (int32_t)in->target_weather,
+                                        (int32_t)in->current_weather,
+                                        &action_in, &out->weather_message);
+    }
+    return 1;
+}
 
 int32_t gpm2_position_row_draw4f1e20(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x409ad0,0,0,0,0,0,0);wave345_event(out,0x539c0c,0,0,0,0,0,0);wave345_event(out,0x4f2010,0,0,0,0,0,0);wave345_event(out,0x7208a0,0,0,0,0,0,0);wave345_event(out,0x4a6370,0,0,0,0,0,0);wave345_event(out,0x539bc4,0,0,0,0,0,0);wave345_event(out,0x406de0,0,0,0,0,0,0);if(in->arg[0])wave345_event(out,0x44d6a0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_speed_row_draw4f2c30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x409ad0,0,0,0,0,0,0);wave345_event(out,0x539c0c,0,0,0,0,0,0);wave345_event(out,0x4f2d30,0,0,0,0,0,0);wave345_event(out,0x7208a0,0,0,0,0,0,0);wave345_event(out,0x4a6370,0,0,0,0,0,0);wave345_event(out,0x539bc4,0,0,0,0,0,0);wave345_event(out,0x406de0,0,0,0,0,0,0);if(in->arg[0])wave345_event(out,0x44d6a0,0,0,0,0,0,0);return 1;}
@@ -17805,7 +17879,7 @@ int32_t gpm2_timer_text_draw448800(const gpm2_wave357_in_t *in, gpm2_wave343_out
 int32_t gpm2_visible_rows_draw44a4c0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;for(i=0;i<in->arg[1];i++)wave345_event(out,0x44a590,(uint32_t)i,0,0,0,0,0);wave345_event(out,0x407de0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_mouse_cursor_load44dfc0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x539b64,0,0,0,0,0,0);wave345_event(out,0x539b5e,0,0,0,0,0,0);wave345_event(out,0x539b58,0,0,0,0,0,0);wave345_event(out,0x720590,0,0,0,0,0,0);wave345_event(out,0x720578,0,0,0,0,0,0);return 1;}
 int32_t gpm2_race_mode_start50bcc0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x4076a0,0,0,0,0,0,0);if(in->arg[0]!=0)wave345_event(out,0x5329d0,0,0,0,0,0,0);wave345_event(out,0x50bd90,0,0,0,0,0,0);wave345_event(out,0x50be40,0,0,0,0,0,0);wave345_event(out,0x50c2f0,0,0,0,0,0,0);wave345_event(out,0x52bcb0,0,0,0,0,0,0);wave345_event(out,0x518b90,0,0,0,0,0,0);wave345_event(out,0x480420,0,0,0,0,0,0);if(in->arg[1]==2)wave345_event(out,0x523150,0,0,0,0,0,0);wave345_event(out,0x4875a0,0,0,0,0,0,0);return 1;}
-int32_t gpm2_car_state_active51ef20(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){uint32_t b;int16_t st;if(!wave357_ok(in,out)||in->table==0)return 0;b=(uint32_t)in->arg[0]*1536u;if((uint64_t)b+8>in->table_capacity)return 0;st=(int16_t)race_record_read_s16(in->table,(int32_t)b+6);return st!=0x87&&st!=0x82&&st!=0x8d&&st!=0x8e;}
+int32_t gpm2_car_state_active51ef20(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){uint32_t b;int16_t st;if(!wave357_ok(in,out)||in->table==0)return 0;b=(uint32_t)in->arg[0]*1536u;if((uint64_t)b+8>in->table_capacity)return 0;st=(int16_t)race_record_read_s16(in->table,(int32_t)b+6);return race_car_state_active51ef20(st);}
 int32_t gpm2_header_lines_draw43f4c0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x411340,0,0,0,0,0,0);wave345_event(out,0x7208a0,0,0,0,0,0,0);wave345_event(out,0x406de0,0,0,0,0,0,0);wave345_event(out,0x7208a0,0,0,0,0,0,0);wave345_event(out,0x4039a0,0,0,0,0,0,0);return 1;}
 
 int32_t gpm2_mode_action_dispatch52b340(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;if(in->arg[1]!=0&&in->arg[2]==in->arg[3])wave345_event(out,0x506c40,0x64,0,0xfe,0,0,1);if(in->arg[4]!=0)wave345_event(out,0x52bcb0,0,0,0,0,0,0);else wave345_event(out,0x519760,0,0,0,0,0,0);return 1;}

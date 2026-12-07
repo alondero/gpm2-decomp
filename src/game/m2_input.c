@@ -9176,6 +9176,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_normal_tick_in_t normal_in;
     gpm2_race_release_rotation_in_t release_in;
+    gpm2_network_car_packet4a9310_in_t packet_in;
     gpm2_race_pitlane_movement_in_t pitlane_in;
     gpm2_race_pit_exit_in_t pit_exit_in;
     int16_t minute_before;
@@ -9192,6 +9193,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&normal_in, 0, sizeof(normal_in));
     memset(&release_in, 0, sizeof(release_in));
+    memset(&packet_in, 0, sizeof(packet_in));
     static gpm2_race_pit_arrival_in_t pit_arrival_in;
     static gpm2_race_player_arrival_in_t player_arrival_in;
     static gpm2_race_shutdown_flags_in_t shutdown_in;
@@ -9358,7 +9360,16 @@ static void gpm2_boot_race_tick(void) {
     release_in.helper.multiplayer_active = (int32_t)gpm2_input.dword57b2ee;
     release_in.helper.multiplayer_team = (int32_t)gpm2_input.dword57b2e6;
     release_in.helper.focus_car = (int16_t)gpm2_input.word645d00;
+    packet_in.network_mode = gpm2_input.dword57b2ee;
+    packet_in.network_secondary = gpm2_input.dword57b2e6;
+    packet_in.freeze_word = (int16_t)gpm2_input.byte66d40a;
+    packet_in.network_flags = gpm2_input.word66e508;
+    packet_in.target_weather = (int8_t)gpm2_input.race_weather_target;
+    packet_in.current_weather = (int8_t)gpm2_input.race_weather_display;
+    packet_in.car_records = &gpm2_input.race_cars[0][0];
+    packet_in.car_records_capacity = sizeof(gpm2_input.race_cars);
     in.release_rotation = &release_in;
+    in.network_car_packet = &packet_in;
     in.message_busy = 0;
     in.display_blocker = gpm2_input.race_display_blocker;
     in.safety_counter_dword = &gpm2_input.race_safety_counter;
@@ -9428,6 +9439,17 @@ static void gpm2_boot_race_tick(void) {
                                   state_index, gpm2_input.race_tick_count + 1);
             }
         }
+    }
+    if (out.network_car_packet_calls != 0) {
+        gpm2_input_tracef("network_car_packet FUN_004a9310 tick=%d count=%d length=%u type=0x61 target=0xfd genuine=1",
+                          gpm2_input.race_tick_count + 1,
+                          out.network_car_packet_included_count,
+                          (unsigned)out.network_car_packet_length);
+    }
+    if (out.network_weather_action_events != 0) {
+        gpm2_input_tracef("network_weather_action FUN_004a9310 tick=%d kind=0x66 sends=%d genuine=1",
+                          gpm2_input.race_tick_count + 1,
+                          out.network_weather_action_send_calls);
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",

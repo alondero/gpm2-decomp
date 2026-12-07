@@ -1335,7 +1335,7 @@ def test_car_internals_team_switch_selects_team(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 430, 400)
     post_mouse(hwnd, WM_LBUTTONDOWN, 430, 400)
     post_mouse(hwnd, WM_LBUTTONUP, 430, 400)
-    lines = wait_for_trace(TRACE, "car_internals_teamswitch_close FUN_00406e20 mode=11", process)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_refresh FUN_00453b20", process)
     assert_ordered(
         lines,
         [

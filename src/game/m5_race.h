@@ -3097,6 +3097,42 @@ typedef struct {
 } gpm2_race_release_rotation_out_t;
 
 
+typedef struct {
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    int16_t freeze_word;
+    uint16_t network_flags;
+    int8_t target_weather;
+    int8_t current_weather;
+    const uint8_t *car_records;
+    uint32_t car_records_capacity;
+} gpm2_network_car_packet4a9310_in_t;
+
+typedef struct {
+    int32_t scan_entered;
+    int32_t state_checks;
+    int32_t included_count;
+    uint8_t packet_payload[GPM2_RACE_CAR_COUNT + 1];
+    uint32_t packet_length;
+    int32_t packet_send_events;
+    uint32_t packet_send_args[6];
+    int32_t weather_gate_open;
+    gpm2_race_action_message_out_t weather_message;
+} gpm2_network_car_packet4a9310_out_t;
+
+/* FUN_004a9310 network qualifying-car packet producer. In network modes 1
+   or 0x63, with the secondary network state and freeze word clear, the oracle
+   scans car indexes 0..38 through FUN_0051ef20, appending accepted indexes as
+   bytes after a count byte and sending the resulting count-first packet through
+   FUN_00506c40 as (0x61,0,0xfd,0,payload,length). Independently of the scan
+   type/freeze gates, network mode with secondary state and network bit 3 clear
+   invokes the reconstructed FUN_005329d0 action composer as
+   (1,0,0x66,target_weather,current_weather). The send itself remains an exposed
+   boundary. Returns 1 for a valid controlled invocation and -1 for invalid
+   controlled input. */
+int32_t gpm2_network_car_packet4a9310(const gpm2_network_car_packet4a9310_in_t *in,
+                                      gpm2_network_car_packet4a9310_out_t *out);
+
 /* Minimal state dispatch composition: state 8 delegates to the supplied
    normal-driving tick path, state 0x83 runs spin recovery, and other states
    return 0 as unsupported controlled boundaries. */
@@ -3123,6 +3159,7 @@ typedef struct {
     const gpm2_race_frame_clock_in_t *frame_clock;
     const gpm2_race_frame_tail_in_t *frame_tail;
     const gpm2_race_release_rotation_in_t *release_rotation;
+    const gpm2_network_car_packet4a9310_in_t *network_car_packet;
     uint8_t *lap_clock_incident_bytes;
     int32_t lap_clock_network_active;
     int16_t *session_time_up_hour_word;
@@ -3141,6 +3178,12 @@ typedef struct {
     int32_t release_prepared_cars;
     int32_t release_team_rotations;
     int32_t release_finished;
+    int32_t network_car_packet_calls;
+    int32_t network_car_packet_scan_events;
+    int32_t network_car_packet_included_count;
+    uint32_t network_car_packet_length;
+    int32_t network_weather_action_events;
+    int32_t network_weather_action_send_calls;
     int32_t release_seat;
     int32_t release_team;
     int32_t release_car;
@@ -6396,7 +6439,6 @@ int32_t gpm2_race_row_highlight450160(const gpm2_wave357_in_t *in, gpm2_wave343_
 int32_t gpm2_race_row_control450270(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_text_panel_draw467c90(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_speed_delta_draw47f320(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
-int32_t gpm2_network_car_packet4a9310(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_position_row_draw4f1e20(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_speed_row_draw4f2c30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_network_mode_action516ab0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);

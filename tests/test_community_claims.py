@@ -6935,6 +6935,31 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         ))
 
 
+
+    def test_network_car_packet4a9310_bytes(self):
+        # FUN_004a9310 complete body: network/session gates, 39-car
+        # FUN_0051ef20 scan, count-first type-0x61 packet send through
+        # FUN_00506c40, then the independent weather action-0x66 tail.
+        self.assert_bytes_at_va(0x004A9310, bytes.fromhex(
+            "558bec83ec305356578d45d58945fc833deeb25700000f849a000000833de6b25700000f858d000000833deeb2570063"
+            "0f840d000000833deeb25700010f85730000000fbf050ad4660085c00f8564000000c645d400c745d000000000e90300"
+            "0000ff45d0837dd0270f8d270000008b45d050e8985b070083c40485c00f840e0000008a45d08b4dfc8801ff45fcfe45"
+            "d4e9ccffffff8b45fc8d4dd42bc1508d45d4506a0068fd0000006a006a61e87dd8050083c418833deeb25700000f843b"
+            "000000833de6b25700000f852e00000033c066a108e56600a8080f851e0000000fbe05ca5f6400500fbe05b6d3660050"
+            "6a666a006a01e8c595080083c4145f5e5bc9c3"
+        ))
+        # Direct qualifying-session call site in the live frame release-completion
+        # branch: network primary nonzero, session kind byte 0x66dc37 equal to 2,
+        # secondary network state zero, then call FUN_004a9310.
+        self.assert_bytes_at_va(0x0048B7C7, bytes.fromhex(
+            "0fbf05acd166000fbf0d66d266003bc10f8df400000033c066a108e56600a8080f859d0000000fbf050ad4660085c00f"
+            "848e00000033c0a037dc660083f8020f857e0000006a006a006a006a006a0c6a006a49e8f187020083c41c68ff000000"
+            "68008a6e006804240000a148736f0050ff15a0087200c7851cf8ffff008a6e0068ff00000068e0ac6d006817240000a1"
+            "48736f0050ff15a0087200c78518f8ffffe0ac6d006a008b851cf8ffff508b8518f8ffff50a12c936e0050e879620a00"
+            "83c410c705741465000100000066c705961565000000833deeb25700000f842200000033c0a037dc660083f8020f8512"
+            "000000833de6b25700000f8505000000e844da0100"
+        ))
+
     def test_race_qualifying_results_apply4877e0_bytes(self):
         # FUN_004877e0 complete body. The live row-copy path exits directly
         # at 0x00487964; the large following penalty/sorting block has no

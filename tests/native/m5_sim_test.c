@@ -9163,6 +9163,202 @@ static void test_m6_qualifying_results_apply4877e0(void) {
     CHECK(gpm2_race_qualifying_results_apply4877e0(cars, &table, &out) == -1);
 }
 
+static void test_m6_network_car_packet4a9310(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_network_car_packet4a9310_in_t in;
+    gpm2_network_car_packet4a9310_out_t out;
+    memset(cars, 0, sizeof(cars));
+    test_put_s16(cars[2], 6, 0x87);
+    test_put_s16(cars[5], 6, 0x82);
+    test_put_s16(cars[7], 6, 0x8d);
+    test_put_s16(cars[11], 6, 0x8e);
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.network_mode = 1;
+    in.car_records = &cars[0][0];
+    in.car_records_capacity = sizeof(cars);
+    in.target_weather = 3;
+    in.current_weather = 1;
+
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 1);
+    CHECK(out.state_checks == 39);
+    CHECK(out.included_count == 35);
+    CHECK(out.packet_length == 36);
+    CHECK(out.packet_payload[0] == 35);
+    CHECK(out.packet_payload[1] == 0);
+    CHECK(out.packet_payload[2] == 1);
+    CHECK(out.packet_payload[3] == 3);
+    CHECK(out.packet_payload[4] == 4);
+    CHECK(out.packet_payload[5] == 6);
+    CHECK(out.packet_send_events == 1);
+    CHECK(out.packet_send_args[0] == 0x61);
+    CHECK(out.packet_send_args[1] == 0);
+    CHECK(out.packet_send_args[2] == 0xfd);
+    CHECK(out.packet_send_args[3] == 0);
+    CHECK(out.packet_send_args[4] != 0);
+    CHECK(out.packet_send_args[5] == 36);
+    CHECK(out.weather_gate_open == 1);
+    CHECK(out.weather_message.send_calls == 1);
+    CHECK(out.weather_message.sends[0].first_arg == 0x89);
+    CHECK(out.weather_message.sends[0].message_id == 0xfd);
+    CHECK(out.weather_message.sends[0].payload_size == 0x10);
+    CHECK(out.weather_message.payload[0] == 0);
+    CHECK(out.weather_message.payload[1] == 0x66);
+    CHECK(out.weather_message.payload[2] == 3);
+    CHECK(out.weather_message.payload[3] == 1);
+
+    memset(&out, 0, sizeof(out));
+    in.network_flags = 8;
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 1 && out.packet_send_events == 1);
+    CHECK(out.weather_gate_open == 0 && out.weather_message.send_calls == 0);
+
+    memset(&out, 0, sizeof(out));
+    in.network_flags = 0;
+    in.network_mode = 2;
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 0 && out.packet_send_events == 0);
+    CHECK(out.weather_gate_open == 1 && out.weather_message.send_calls == 1);
+
+    memset(&out, 0, sizeof(out));
+    in.network_mode = 1;
+    in.freeze_word = 1;
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 0 && out.packet_send_events == 0);
+    CHECK(out.weather_gate_open == 1 && out.weather_message.send_calls == 1);
+
+    memset(&out, 0, sizeof(out));
+    in.freeze_word = 0;
+    in.network_secondary = 1;
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 0 && out.weather_gate_open == 0);
+    CHECK(out.packet_send_events == 0 && out.weather_message.send_calls == 0);
+
+    memset(&out, 0, sizeof(out));
+    in.network_secondary = 0;
+    in.network_mode = 0;
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 0 && out.weather_gate_open == 0);
+    CHECK(out.packet_send_events == 0 && out.weather_message.send_calls == 0);
+
+    memset(&out, 0, sizeof(out));
+    in.network_mode = 0x63;
+    CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.scan_entered == 1 && out.packet_send_events == 1);
+    CHECK(out.included_count == 35 && out.packet_length == 36);
+
+    {
+        int32_t index;
+        memset(cars, 0, sizeof(cars));
+        for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+            test_put_s16(cars[index], 6, 0x8e);
+        }
+        memset(&out, 0, sizeof(out));
+        CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+        CHECK(out.scan_entered == 1 && out.included_count == 0);
+        CHECK(out.packet_length == 1 && out.packet_payload[0] == 0);
+        CHECK(out.packet_send_events == 1 && out.packet_send_args[5] == 1);
+    }
+}
+
+static void test_m6_network_packet_release_composition(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_track_t track;
+    uint8_t controls[GPM2_RACE_TEAM_COUNT];
+    uint8_t crew_busy[16];
+    uint8_t team_records[GPM2_RACE_TEAM_COUNT * 0x62];
+    uint8_t team_order[16];
+    int16_t interval;
+    int16_t countdown;
+    int16_t current_team;
+    int16_t seat_phase;
+    int16_t order_index;
+    int16_t all_released;
+    int16_t order_words[GPM2_RACE_GRID_SLOTS];
+    uint8_t visited[GPM2_RACE_CAR_COUNT];
+    gpm2_race_release_rotation_in_t release_in;
+    gpm2_network_car_packet4a9310_in_t packet_in;
+    gpm2_race_frame_tick_in_t frame_in;
+    gpm2_race_frame_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars, 0, sizeof(cars));
+    memset(&track, 0, sizeof(track));
+    memset(controls, 0, sizeof(controls));
+    memset(crew_busy, 0, sizeof(crew_busy));
+    memset(team_records, 0, sizeof(team_records));
+    memset(team_order, 0, sizeof(team_order));
+    memset(order_words, 0, sizeof(order_words));
+    memset(visited, 0, sizeof(visited));
+    memset(&release_in, 0, sizeof(release_in));
+    memset(&packet_in, 0, sizeof(packet_in));
+    memset(&frame_in, 0, sizeof(frame_in));
+    team_order[0] = 0;
+    track.pit_lane_length = 100;
+    track.pit_rows[20].x = 50;
+    track.pit_rows[20].y = 60;
+    track.pit_rows[20].heading = 3;
+    track.team_pitbox_positions[0] = 20;
+    interval = 5;
+    countdown = 0;
+    current_team = 0;
+    seat_phase = 1;
+    order_index = 0;
+    all_released = 0;
+    release_in.interval = &interval;
+    release_in.countdown = &countdown;
+    release_in.current_team = &current_team;
+    release_in.seat_phase = &seat_phase;
+    release_in.order_index = &order_index;
+    release_in.all_released = &all_released;
+    release_in.team_order = team_order;
+    release_in.team_count = 1;
+    release_in.race_started = 1;
+    release_in.network_flags = 0;
+    release_in.track = &track;
+    release_in.focus_car = -1;
+    release_in.helper.team_control_bytes = controls;
+    release_in.helper.crew_busy = crew_busy;
+    release_in.helper.session_team_records = team_records;
+    release_in.helper.focus_car = -1;
+    packet_in.network_mode = 1;
+    packet_in.car_records = &cars[0][0];
+    packet_in.car_records_capacity = sizeof(cars);
+    frame_in.order_words = order_words;
+    frame_in.visited_bytes = visited;
+    frame_in.release_rotation = &release_in;
+    frame_in.network_car_packet = &packet_in;
+    gpm2_msvc_srand(&rng, 1u);
+
+    CHECK(gpm2_race_frame_tick(cars, 0, 2, &frame_in, &rng, &out) == 0);
+    CHECK(out.release_finished == 1);
+    CHECK(out.network_car_packet_calls == 1);
+    CHECK(out.network_car_packet_scan_events == 1);
+    CHECK(out.network_weather_action_events == 1);
+
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_frame_tick(cars, 0, 2, &frame_in, &rng, &out) == 0);
+    CHECK(out.release_finished == 0);
+    CHECK(out.network_car_packet_calls == 0);
+    CHECK(out.network_car_packet_scan_events == 0);
+    CHECK(out.network_weather_action_events == 0);
+
+    interval = 5;
+    countdown = 0;
+    current_team = 0;
+    seat_phase = 1;
+    order_index = 0;
+    all_released = 0;
+    packet_in.network_mode = 0;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_frame_tick(cars, 0, 2, &frame_in, &rng, &out) == 0);
+    CHECK(out.release_finished == 1);
+    CHECK(out.network_car_packet_calls == 0);
+    CHECK(out.network_car_packet_scan_events == 0);
+    CHECK(out.network_weather_action_events == 0);
+}
+
 static void test_m6_grid_order_case61(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t payload[4] = {2, 5, 3, 0};
@@ -11556,7 +11752,6 @@ static void test_wave392_small_frontier(void){
  memset(&in,0,sizeof(in));in.arg[0]=1;CHECK(gpm2_race_row_control450270(&in,&out)==1&&out.events[0].helper==0x406830);
  memset(&in,0,sizeof(in));in.arg[0]=1;CHECK(gpm2_text_panel_draw467c90(&in,&out)==1&&out.events[0].helper==0x427b70);
  memset(&in,0,sizeof(in));in.arg[0]=1;in.helper_result[0]=7;CHECK(gpm2_speed_delta_draw47f320(&in,&out)==1&&out.events[0].helper==0x49d850);
- memset(memory,0,sizeof(memory));memset(&in,0,sizeof(in));in.table=memory;in.table_capacity=sizeof(memory);in.arg[0]=1;in.helper_result[0]=1;CHECK(gpm2_network_car_packet4a9310(&in,&out)==1&&out.events[0].helper==0x51ef20);
 }
 
 static void test_wave447_small_frontier(void){
@@ -18725,6 +18920,8 @@ int main(void) {
     test_wave13_collision_scan_integration();
     test_wave13_normal_driving_tick_prefix();
     test_race_mode4_pace_head();
+    test_m6_network_car_packet4a9310();
+    test_m6_network_packet_release_composition();
     test_m6_qualifying_results_apply4877e0();
     test_m6_grid_order_case61();
     test_race_participation_eligibility489540();
