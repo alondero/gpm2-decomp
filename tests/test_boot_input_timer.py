@@ -1978,7 +1978,7 @@ def test_team_menu_negotiation_decrements_stat(boottrace_process):
         lines,
         [
             "team_menu_action FUN_0041c8d0 active=11",
-            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 costbase=100 cost1=20 cost2=80 money=9/36",
+            "team_menu_action_case case=4 row=4 word=1 total=1 target=FUN_004c1b80 costbase=100 cost1=20 cost2=80 money=572/2288",
             "team_menu_negotiate row=4 write6b3d28=1 word=0 refresh=chain controlled=1",
         ],
     )
@@ -3616,7 +3616,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_dialog_action FUN_0051bbe0 type=4 start=1",
             "formation_timer_close FUN_00407920",
             "formation_assets file=tinycars.edy bytes=0x5a68",
-            "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=0 order=10,12,11,9,6,7,8,3,5,4,1,0,2",
+            "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=0 order=11,6,12,7,8,10,9,5,3,4,1,2,0",
             "formation_gridseed FUN_00487f10 controlled=1",
             "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
             "player_message_prepare FUN_00513600 first=0 second=0 third=1 group=0 display=0 helper489940=1 mirror54dfcc=0 mirror54dfc4=0 mirror54dfc0=1 byte511=0 genuine=1",
@@ -5085,7 +5085,7 @@ def test_car_externals_part_detail_stat11_sentinel_gate(boottrace_process):
             "car_internals_part_detail FUN_0045a3c0 stat=11",
             "car_internals_part_detail_option_row option=0 index=3 value=0 type=10 left=182 top=88 right=248 bottom=156",
             "car_internals_part_detail_option_row option=1 index=4 value=1 type=10 left=251 top=88 right=317 bottom=156",
-            "car_internals_part_detail_rows_complete count=2",
+            "car_internals_part_detail_rows_complete count=3",
         ],
     )
 
@@ -5289,7 +5289,7 @@ def test_car_menu_row3_statrow_value_entry(boottrace_process):
         [
             "type3_edit_finish index=11 restore_mode=11 commit=1",
             "car_menu_row3_action FUN_0046b130 active=11",
-            "car_menu_row3_valueentry meta=4 parsed=5 clamped=5 cost=25 budget=102 stat=7",
+            "car_menu_row3_valueentry meta=4 parsed=5 clamped=5 cost=25 budget=2648 stat=7",
             "car_menu_row3_spinner_curve target=FUN_00455c60",
         ],
     )
@@ -5330,7 +5330,7 @@ def test_car_menu_row3_statrow_value_entry_column2(boottrace_process):
         [
             "type3_edit_finish index=15 restore_mode=11 commit=1",
             "car_menu_row3_action FUN_0046b130 active=15",
-            "car_menu_row3_valueentry meta=13 parsed=30 clamped=30 cost=1 budget=102 upfront=1",
+            "car_menu_row3_valueentry meta=13 parsed=30 clamped=30 cost=1 budget=2648 upfront=1",
         ],
     )
 
@@ -5370,7 +5370,7 @@ def test_car_menu_row3_statrow_value_entry_column4(boottrace_process):
         [
             "type3_edit_finish index=32 restore_mode=11 commit=1",
             "car_menu_row3_action FUN_0046b130 active=32",
-            "car_menu_row3_valueentry meta=42 parsed=10 cost=50 budget=102 stat=0",
+            "car_menu_row3_valueentry meta=42 parsed=10 cost=50 budget=2648 stat=0",
         ],
     )
 
@@ -5404,7 +5404,7 @@ def test_car_menu_row3_curve_click_selects_index(boottrace_process):
         lines,
         [
             "car_menu_row3_action FUN_0046b130 active=12",
-            "car_menu_row3_curveselect meta=3 offset=48 index=2 budget=102",
+            "car_menu_row3_curveselect meta=3 offset=48 index=2 budget=2648",
         ],
     )
 
@@ -5435,7 +5435,7 @@ def test_car_menu_row3_gauge_click_writes_angle(boottrace_process):
         lines,
         [
             "car_menu_row3_action FUN_0046b130 active=20",
-            "car_menu_row3_gauge meta=24 written=46 cost=1 budget=102",
+            "car_menu_row3_gauge meta=24 written=46 cost=1 budget=2648",
         ],
     )
 
@@ -5451,7 +5451,7 @@ def test_car_menu_row3_gauge_click_writes_angle(boottrace_process):
         lines,
         [
             "car_menu_row3_action FUN_0046b130 active=16",
-            "car_menu_row3_gauge meta=14 written=46 cost=1 budget=101",
+            "car_menu_row3_gauge meta=14 written=46 cost=1 budget=2647",
         ],
     )
 
@@ -5526,7 +5526,7 @@ def test_car_menu_row3_wrapangle_gauge(boottrace_process):
     assert_ordered(
         lines,
         [
-            "car_menu_row3_wrapgauge meta=32 cost=1 budget=102 deduct=1",
+            "car_menu_row3_wrapgauge meta=32 cost=1 budget=2648 deduct=1",
             "car_menu_row3_wrapangle meta=32 written=29 old=90",
         ],
     )
@@ -5608,12 +5608,12 @@ def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     # budget reduced by the first deduction (102 - 25 = 77).
     post_key(hwnd, WM_KEYDOWN, 0x28)
     post_key(hwnd, WM_KEYUP, 0x28)
-    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=77", process)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=2623", process)
     assert_ordered(
         lines,
         [
             "car_menu_row3_spinner meta=2 stat=7 mutate=6",
-            "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=77",
+            "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=2623",
         ],
     )
 
@@ -5621,12 +5621,12 @@ def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     # increments back while below the cap of 7.
     post_key(hwnd, WM_KEYDOWN, 0x26)
     post_key(hwnd, WM_KEYUP, 0x26)
-    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=52", process)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=2598", process)
     assert_ordered(
         lines,
         [
-            "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=77",
-            "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=52",
+            "car_menu_row3_spinner meta=2 stat=6 mutate=5 cost=25 budget=2623",
+            "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=2598",
         ],
     )
 
@@ -5636,12 +5636,12 @@ def test_car_menu_row3_spinner_down_mutates_stat(boottrace_process):
     # genuine 55 and decrements at cost 1 against the remaining budget of 27.
     post_mouse(hwnd, WM_MOUSEMOVE, 155, 206)
     post_mouse(hwnd, WM_LBUTTONDOWN, 155, 206)
-    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=12 stat=55 mutate=54 cost=1 budget=27", process)
+    lines = wait_for_trace(TRACE, "car_menu_row3_spinner meta=12 stat=55 mutate=54 cost=1 budget=2573", process)
     assert_ordered(
         lines,
         [
-            "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=52",
-            "car_menu_row3_spinner meta=12 stat=55 mutate=54 cost=1 budget=27",
+            "car_menu_row3_spinner meta=1 stat=5 mutate=6 cost=25 budget=2598",
+            "car_menu_row3_spinner meta=12 stat=55 mutate=54 cost=1 budget=2573",
         ],
     )
     post_mouse(hwnd, WM_LBUTTONUP, 155, 206)

@@ -641,6 +641,12 @@ static void test_setup_chain_invariants(void) {
     for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
         teams[team * GPM2_TEAM_RECORD_BYTES + 0x778] = (uint8_t)team;
     }
+    /* Make every staff-seed cost two so the routing total is independent
+     * of which matrix entries the randomized caps select. */
+    for (team = 0; team < 304; team++) {
+        staff[team * 6] = 2;
+    }
+    teams[0x9bc] = 0xe8; teams[0x9bd] = 0x03; /* 1000 */
     rng.seed = 1;
     gpm2_init_matrix_randomize(comp, teams, drivers, staff, &rng);
     for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
@@ -651,6 +657,21 @@ static void test_setup_chain_invariants(void) {
             CHECK(base[row] <= 15);
         }
     }
+    /* Oracle FUN_004c95b0 branches positions 0-2 and 3-5 separately:
+     * the first uses rand*10/3, the second rand*2/5. These seed-one rows
+     * pin that difference and the complete random-stream position. */
+    {
+        static const uint8_t expect3[19] = { 15, 15, 15, 15, 13, 13, 15, 15, 14, 15, 4, 5, 15, 4, 6, 5, 1, 5, 0 };
+        static const uint8_t expect4[19] = { 13, 15, 15, 14, 15, 14, 15, 15, 13, 15, 6, 5, 13, 6, 3, 5, 1, 4, 1 };
+        static const uint8_t expect5[19] = { 13, 15, 15, 13, 13, 15, 15, 15, 15, 13, 6, 5, 12, 6, 6, 5, 1, 5, 1 };
+        CHECK(memcmp(comp + 3 * GPM2_COMPONENT_TEAM_STRIDE, expect3, 19) == 0);
+        CHECK(memcmp(comp + 4 * GPM2_COMPONENT_TEAM_STRIDE, expect4, 19) == 0);
+        CHECK(memcmp(comp + 5 * GPM2_COMPONENT_TEAM_STRIDE, expect5, 19) == 0);
+        CHECK(rng.seed == 0xd20be72eu);
+    }
+    /* FUN_00460130 sums nineteen two-cost entries (38), and FUN_004c95b0
+     * routes three times that sum through FUN_00475390: 1000 - 114 = 886. */
+    CHECK(teams[0x9bc] == 0x76 && teams[0x9bd] == 0x03);
     gpm2_init_team_order778(teams);
     for (team = 0; team < GPM2_TEAM_INIT_COUNT; team++) {
         CHECK(teams[team * GPM2_TEAM_RECORD_BYTES + 0x778] == (uint8_t)team);
@@ -658,6 +679,83 @@ static void test_setup_chain_invariants(void) {
     memset(comp, 0, sizeof(comp));
     memset(staff, 0, sizeof(staff));
     CHECK(gpm2_component_staff_sum(comp, staff, 0, 0) == 0);
+    /* FUN_00460130 adds the whole cost dword, not only its low word. */
+    staff[2] = 1;
+    CHECK(gpm2_component_staff_sum(comp, staff, 0, 0) == 0x10000);
+
+    /* Personnel lookup helpers scan byte +1 (the team assignment), not
+     * byte zero. Byte zero merely coincides with that value in the
+     * first fourteen first-init records. */
+    memset(teams, 0, sizeof(teams));
+    memset(comp, 0, sizeof(comp));
+    memset(staff, 0, sizeof(staff));
+    {
+        static uint8_t linkrec[GPM2_LINKING_RECORD_COUNT * GPM2_LINKING_RECORD_BYTES];
+        static uint8_t class2[32 * GPM2_PERSONNEL_RECORD_BYTES];
+        static uint8_t class3[32 * GPM2_PERSONNEL_RECORD_BYTES];
+        memset(linkrec, 0, sizeof(linkrec));
+        memset(class2, 0, sizeof(class2));
+        memset(class3, 0, sizeof(class3));
+        class3[0] = 0;
+        class3[1] = 1;
+        class3[0x0f] = 50;
+        teams[0x39c] = 100;
+        gpm2_init_finance_distribution(teams, linkrec, class2, class3, drivers, comp, 0);
+        CHECK(teams[0x602] == 0 && teams[0x603] == 0 && teams[0x604] == 0 && teams[0x605] == 0);
+
+        /* Positive crafted finance case. Stat words start at +0x1c and
+         * use weight*(column+1)*20. A class byte of two scales the
+         * inline sums by 3/2; the class-three rating is byte+0x10*50
+         * plus its weighted stat sum. */
+        memset(teams, 0, sizeof(teams));
+        memset(linkrec, 0, sizeof(linkrec));
+        memset(class2, 0, sizeof(class2));
+        memset(class3, 0, sizeof(class3));
+        linkrec[0] = 99; linkrec[1] = 0; test_put_s16(linkrec, 0x1c, 1);
+        class2[0] = 99; class2[1] = 0; test_put_s16(class2, 0x1c, 1);
+        class3[0] = 99; class3[1] = 0; class3[0x10] = 2; test_put_s16(class3, 0x1c, 1);
+        teams[0x2a] = 2; teams[0x2b] = 2;
+        test_put_s16(teams, 0x36c, 50);
+        test_put_s16(teams, 0x384, 50);
+        test_put_s16(teams, 0x39c, 25);
+        gpm2_init_finance_distribution(teams, linkrec, class2, class3, drivers, comp, 0);
+        CHECK(test_u32_at(teams, 0x602) == 30 && test_u32_at(teams, 0x606) == 90);
+        CHECK(test_u32_at(teams, 0x60e) == 15 && test_u32_at(teams, 0x612) == 15);
+        CHECK(test_u32_at(teams, 0x61a) == 15 && test_u32_at(teams, 0x61e) == 15);
+
+        /* With an eligible seat-two driver the class-two sum is reduced
+         * to 73 percent: the crafted 30 becomes 21 before the 50/50 split. */
+        memset(comp, 0, sizeof(comp));
+        memset(drivers, 0, sizeof(drivers));
+        drivers[1] = 0; drivers[2] = 2;
+        comp[0x19a] = 0; comp[0x19b] = 0; comp[0x1a8] = 1;
+        gpm2_init_finance_distribution(teams, linkrec, class2, class3, drivers, comp, 0);
+        CHECK(test_u32_at(teams, 0x61a) == 10 && test_u32_at(teams, 0x61e) == 10);
+
+        /* FUN_004d1630 writes its four signed setup words at +0xe38,
+         * not anywhere else in the team record. Seed one starts with
+         * -5, 0, -4, 3 for team zero. */
+        memset(teams, 0, sizeof(teams));
+        rng.seed = 1;
+        gpm2_init_setup_team_words(teams, &rng);
+        CHECK(test_s16_at(teams, 0xe38) == -5 && test_s16_at(teams, 0xe3a) == 0);
+        CHECK(test_s16_at(teams, 0xe3c) == -4 && test_s16_at(teams, 0xe3e) == 3);
+        CHECK(test_s16_at(teams, 0x838) == 0 && test_s16_at(teams, 0x83e) == 0);
+
+        /* FUN_004c99d0 writes the five stat words at +0x1c for the
+         * 76-byte personnel classes; byte +0x1b remains untouched. */
+        memset(teams, 0, sizeof(teams));
+        memset(linkrec, 0, sizeof(linkrec));
+        memset(class2, 0, sizeof(class2));
+        memset(class3, 0, sizeof(class3));
+        {
+            static uint8_t class4[32 * GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
+            memset(class4, 0, sizeof(class4));
+            rng.seed = 1;
+            gpm2_init_setup_stat_seeding(teams, linkrec, class2, class3, class4, &rng);
+            CHECK(test_s16_at(linkrec, 0x24) != 0 && linkrec[0x1b] == 0);
+        }
+    }
 }
 
 /* Oracle 0x455c60 component curve: count seven gives 16/32/48/67/83/97/112
@@ -720,6 +818,10 @@ static void test_component_baseline_init(void) {
     CHECK(records[0x36e] == 9 && records[0x36c] == 0x14);
     CHECK(records[0x36e + 24] == 9 && records[0x36e + 48] == 9);
     CHECK(records[0x370] == 0 && records[0x370 + 18] == 0);
+    /* The linker input at team record +0x39c is the third role-overall
+     * word written by this same 24-byte allocation block: oracle write
+     * 0x42fd6d with slot two, value twenty. */
+    CHECK(records[0x39c] == 0x14 && records[0x39d] == 0);
 }
 
 

@@ -2316,7 +2316,7 @@ static const uint8_t gpm2_tweak_ages[12] = {
  * after the team loop: 0x4c95b0 then 0x4d1630 then 0x4c99d0. */
 
 /* Oracle 0x4d1630: for teams 0-12 whose byte+0xb is not two, four words at
- * +0x838/+0x83a/+0x83c/+0x83e receive rand*10/32767 - 5 each. */
+ * +0xe38/+0xe3a/+0xe3c/+0xe3e receive rand*10/32767 - 5 each. */
 void gpm2_init_setup_team_words(uint8_t *team_records, gpm2_rng_t *rng) {
     int32_t team;
     for (team = 0; team < 13; team++) {
@@ -2327,19 +2327,19 @@ void gpm2_init_setup_team_words(uint8_t *team_records, gpm2_rng_t *rng) {
         }
         for (w = 0; w < 4; w++) {
             int16_t v = (int16_t)(gpm2_msvc_rand(rng) * 10 / 32767 - 5);
-            rec[0x838 + w * 2] = (uint8_t)v;
-            rec[0x839 + w * 2] = (uint8_t)((uint16_t)v >> 8);
+            rec[0xe38 + w * 2] = (uint8_t)v;
+            rec[0xe39 + w * 2] = (uint8_t)((uint16_t)v >> 8);
         }
     }
 }
 
 /* Oracle helpers 0x441650/0x4416b0/0x441710/0x441770: scan the first 32
- * records for byte+0 matching the team byte, returning the index or
+ * records for byte+1 matching the team byte, returning the index or
  * fourteen when absent. */
 static int32_t gpm2_personnel_lookup(const uint8_t *table, int32_t stride, int32_t teambyte) {
     int32_t i;
     for (i = 0; i < 32; i++) {
-        if ((int8_t)table[i * stride] == teambyte) {
+        if ((int8_t)table[i * stride + 1] == teambyte) {
             return i;
         }
     }
@@ -2434,10 +2434,10 @@ void gpm2_init_setup_stat_seeding(uint8_t *team_records,
                 for (s = 0; s < 4; s++) {
                     clamped[s] = stats[s] < 10 ? stats[s] : 10;
                 }
-                gpm2_put16le(linking_records + li * GPM2_LINKING_RECORD_BYTES + 0x1b + j * 2, (uint16_t)clamped[0]);
-                gpm2_put16le(class2_records + c2 * GPM2_PERSONNEL_RECORD_BYTES + 0x1b + j * 2, (uint16_t)clamped[1]);
-                gpm2_put16le(class3_records + c3 * GPM2_PERSONNEL_RECORD_BYTES + 0x1b + j * 2, (uint16_t)clamped[2]);
-                gpm2_put16le(class4_records + c4 * GPM2_PERSONNEL_CLASS4_RECORD_BYTES + 0x1d + j * 2, (uint16_t)clamped[3]);
+                gpm2_put16le(linking_records + li * GPM2_LINKING_RECORD_BYTES + 0x1c + j * 2, (uint16_t)clamped[0]);
+                gpm2_put16le(class2_records + c2 * GPM2_PERSONNEL_RECORD_BYTES + 0x1c + j * 2, (uint16_t)clamped[1]);
+                gpm2_put16le(class3_records + c3 * GPM2_PERSONNEL_RECORD_BYTES + 0x1c + j * 2, (uint16_t)clamped[2]);
+                gpm2_put16le(class4_records + c4 * GPM2_PERSONNEL_CLASS4_RECORD_BYTES + 0x1e + j * 2, (uint16_t)clamped[3]);
                 for (s = 0; s < 4; s++) {
                     stats[s] -= clamped[s];
                 }
@@ -2450,10 +2450,12 @@ void gpm2_init_setup_stat_seeding(uint8_t *team_records,
  * the class3, class1 and class2 personnel; each computes a weighted stat
  * sum and splits it by the team percentage words into record dwords.
  * Block A uses the class3 rating helper 0x4c1580 - the sign-extended byte
- * at class3 record +0xf doubled plus the weighted stat words - against the
+ * at class3 record +0x10 scaled by fifty plus the weighted stat words -
+ * against the
  * team word at +0x39c. Blocks B and C compute the weighted sums inline,
- * halve them when the class byte (+0x2a for class1, +0x2b for class2) is
- * two, and split against the team words at +0x36c and +0x384. Block C
+ * scale them by three halves when the class byte (+0x2a for class1,
+ * +0x2b for class2) is two, and split against the team words at +0x36c
+ * and +0x384. Block C
  * additionally reduces the sum to 73 percent when the team has an eligible
  * driver pair through helper 0x4d14f0. Three trailing zero bytes land at
  * +0x626 through +0x628. */
@@ -2461,8 +2463,8 @@ static int32_t gpm2_finance_weighted_stats(const uint8_t *rec) {
     int32_t sum = 0;
     int32_t j;
     for (j = 0; j < 5; j++) {
-        int16_t w = (int16_t)(rec[0x1b + j * 2] | (rec[0x1c + j * 2] << 8));
-        sum += w * (j + 1);
+        int16_t w = (int16_t)(rec[0x1c + j * 2] | (rec[0x1d + j * 2] << 8));
+        sum += w * (j + 1) * 0x14;
     }
     return sum;
 }
@@ -2473,7 +2475,7 @@ static int32_t gpm2_class3_rating(const uint8_t *class3_records, int32_t idx) {
         idx = 0;
     }
     rec = class3_records + idx * GPM2_PERSONNEL_RECORD_BYTES;
-    return (int8_t)rec[0x0f] * 2 + gpm2_finance_weighted_stats(rec);
+    return (int8_t)rec[0x10] * 50 + gpm2_finance_weighted_stats(rec);
 }
 
 static void gpm2_finance_split(uint8_t *trec, int32_t wordoff, int32_t sum,
@@ -2499,17 +2501,17 @@ void gpm2_init_finance_distribution(uint8_t *team_records,
     /* Block A: class3 rating split by the linker-input word at +0x39c. */
     idx = gpm2_personnel_lookup((const uint8_t *)class3_records, GPM2_PERSONNEL_RECORD_BYTES, team);
     gpm2_finance_split(trec, 0x39c, gpm2_class3_rating(class3_records, idx), 0x602, 0x606, 0x60a);
-    /* Block B: class1 weighted stats, halved when byte +0x2a is two. */
+    /* Block B: class1 weighted stats, scaled by three halves when byte +0x2a is two. */
     idx = gpm2_personnel_lookup((const uint8_t *)linking_records, GPM2_LINKING_RECORD_BYTES, team);
     if (idx < 0 || idx >= 0x20) {
         idx = 0;
     }
     sum = gpm2_finance_weighted_stats(linking_records + idx * GPM2_LINKING_RECORD_BYTES);
     if (trec[0x2a] == 2) {
-        sum >>= 1;
+        sum = sum * 3 >> 1;
     }
     gpm2_finance_split(trec, 0x36c, sum, 0x60e, 0x612, 0x616);
-    /* Block C: class2 weighted stats, halved when byte +0x2b is two and
+    /* Block C: class2 weighted stats, scaled by three halves when byte +0x2b is two and
      * reduced to 73 percent with an eligible driver pair. */
     idx = gpm2_personnel_lookup(class2_records, GPM2_PERSONNEL_RECORD_BYTES, team);
     if (idx < 0 || idx >= 0x20) {
@@ -2517,7 +2519,7 @@ void gpm2_init_finance_distribution(uint8_t *team_records,
     }
     sum = gpm2_finance_weighted_stats(class2_records + idx * GPM2_PERSONNEL_RECORD_BYTES);
     if (trec[0x2b] == 2) {
-        sum >>= 1;
+        sum = sum * 3 >> 1;
     }
     if (gpm2_tail_team_eligible(driver_records, component_table, team) != 0) {
         sum = sum * 73 / 100;
@@ -2667,7 +2669,8 @@ int32_t gpm2_component_staff_sum(const uint8_t *component_table, const uint8_t *
     for (row = 0; row < 19; row++) {
         int32_t idx = comp[row] + row * 16;
         const uint8_t *ent = staff_table + idx * 6;
-        sum += (int32_t)(uint16_t)(ent[0] | (ent[1] << 8));
+        sum += (int32_t)((uint32_t)ent[0] | ((uint32_t)ent[1] << 8) |
+                         ((uint32_t)ent[2] << 16) | ((uint32_t)ent[3] << 24));
     }
     return sum;
 }
@@ -2703,10 +2706,15 @@ void gpm2_init_matrix_randomize(uint8_t *component_table, uint8_t *team_records,
         int32_t row;
         for (row = 0; row < 19; row++) {
             int32_t cap;
-            if (pos < 6) {
+            if (pos < 3) {
                 cap = gpm2_team_skill_gate[row];
                 if (gpm2_msvc_rand(rng) * 10 / 32767 == 1) {
                     cap -= gpm2_msvc_rand(rng) * 3 / 32767;
+                }
+            } else if (pos < 6) {
+                cap = gpm2_team_skill_gate[row];
+                if (gpm2_msvc_rand(rng) * 2 / 32767 == 1) {
+                    cap -= gpm2_msvc_rand(rng) * 5 / 32767;
                 }
             } else if (pos < 11) {
                 cap = (int32_t)gpm2_team_skill_gate[row] - gpm2_msvc_rand(rng) * 7 / 32767;
@@ -2739,7 +2747,7 @@ void gpm2_init_matrix_randomize(uint8_t *component_table, uint8_t *team_records,
         gpm2_init_tail_nibble_pass(component_table, driver_records, teambyte, 2, 0, 0);
         {
             int32_t sum = gpm2_component_staff_sum(component_table, staff_table, teambyte, 0);
-            gpm2_staff_cost_route(team_records, teambyte, 0xf, sum);
+            gpm2_staff_cost_route(team_records, teambyte, 0xf, sum * 3);
         }
     }
 }
@@ -2960,9 +2968,10 @@ int32_t gpm2_tail_team_eligible(const uint8_t *driver_records, const uint8_t *co
  * point in oracle order word +0x74 is still zero, the score store into
  * +0x74 happens in the later loop at 0x4305d6. The oracle loop at
  * 0x4304dc then writes the nineteen-word array 0x64 at +0x2e stride two
- * per team. The scoring calls FUN_00459eb0 and the helper chain
- * FUN_0046ee00/FUN_00455c60 remain controlled seams (the weight tables
- * are career-string derived). */
+ * per team. FUN_00459eb0 is pure and its first-inner-loop result is
+ * discarded; FUN_0046ee00 zeroes its six stride-three markers and its
+ * network tail is inactive in first initialization, while FUN_00455c60
+ * supplies the genuine final curve overwrite. */
 static void gpm2_career_wr16(uint8_t *rec, int32_t off, int32_t value) {
     rec[off] = (uint8_t)(value & 0xff);
     rec[off + 1] = (uint8_t)((value >> 8) & 0xff);
