@@ -2869,6 +2869,17 @@ static void gpm2_control_text_draw(const char *text, int32_t x, int32_t y, uint8
     }
 }
 
+/* Fixed race-icon sheet backing oracle BSS 0x00651b80. FUN_00518b30
+ * requests 0xf578 bytes of race_30.edy; the supplied file is 51,240 bytes,
+ * exactly sixty-one contiguous 30x28 cells, and the original short read
+ * leaves the remainder unchanged. */
+static uint8_t gpm2_race30_sheet[0xf578];
+
+static int32_t gpm2_boot_race30_load(void) {
+    return gpm2_m3_read_file(gpm2_input.loader, "race_30.edy",
+                             gpm2_race30_sheet, sizeof(gpm2_race30_sheet));
+}
+
 static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, int32_t bottom) {
     if (gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
     if (left < 0) left = 0;
@@ -2884,7 +2895,7 @@ static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, 
 /* FUN_0044eb90. Positive large-button sprites come from genlarge.edy in
  * allocation one; fixed 20x20 sprites come from hotbutts.edy in allocation
  * seven; strip buttons tile consecutive 32x32 panel.edy cells. The type-3 row renderer,
- * type-11 list body, type-17 source and negative large-button workspace remain controlled. */
+ * negative large-button workspace details and screen-specific active sheets remain controlled. */
 static void gpm2_control_redraw(int32_t index, uint32_t flags) {
     gpm2_input_control_t *control;
     int32_t pressed, sprite, xoff = 0, yoff = 0;
@@ -2910,7 +2921,17 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
                 (const uint8_t *)gpm2_input.state->allocations[7].pointer : 0;
             gpm2_control_sprite_blit(sprite, control->left + xoff, control->top + yoff, 0x14, 0x14, hotbutts, 1);
         } else if (control->type == 0x11) {
-            gpm2_input_tracef("control_redraw_type17 index=%d source=651b80 controlled=1", index);
+            gpm2_input_tracef("type17_icon index=%d sprite=%d x=%d y=%d width=30 height=28",
+                              index, sprite, control->left + xoff, control->top + yoff);
+            gpm2_control_sprite_blit(sprite, control->left + xoff, control->top + yoff,
+                                     0x1e, 0x1c, gpm2_race30_sheet, 1);
+            if ((flags & 4) == 0) {
+                gpm2_input_tracef("type17_present index=%d x=%d y=%d width=30 height=28",
+                                  index, control->left, control->top);
+                gpm2_control_present_rect(control->left, control->top,
+                                          control->left + 0x1d, control->top + 0x1b);
+            }
+            return;
         } else if (control->type == 3) {
             gpm2_input_type3_row_context(index, control->text_x, control->text, control->draw_mode);
             if ((flags & 4) == 0) {
@@ -12167,6 +12188,8 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
     gpm2_input.loader = loader;
     gpm2_input.boot_stage = GPM2_BOOT_STAGE_NONE;
     memset(gpm2_input.menu_config, 0, sizeof(gpm2_input.menu_config));
+    gpm2_input_tracef("startup_asset FUN_00518b30 file=race_30.edy bytes=62840 result=%d",
+                      gpm2_boot_race30_load());
     strcpy((char *)gpm2_input.menu_config, "main3.pcx");
     gpm2_input.menu_config_read = gpm2_m3_read_file(
         loader, "scr_cfg.scg", gpm2_input.menu_config, sizeof(gpm2_input.menu_config));
@@ -12318,16 +12341,21 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                               gpm2_input.active_control, gpm2_input.input_state,
                               drag_target);
         }
-    {
-        int32_t positive = gpm2_input_control_create_image11(3, 140, 200, 0x3c, 0x2c, 0x40);
-        int32_t negative = gpm2_input_control_create_image11(-2, 210, 200, 0x3c, 0x2c, 0x41);
-        (void)gpm2_boot_mbex_teardown();
-        gpm2_input.active_control = positive;
-        gpm2_control_redraw(positive, 0);
-        gpm2_control_redraw(negative, 0x40);
-        gpm2_control_redraw(positive, 0x40);
-        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
-    }
+        {
+            int32_t positive = gpm2_input_control_create_image11(3, 140, 200, 0x3c, 0x2c, 0x40);
+            int32_t negative = gpm2_input_control_create_image11(-2, 210, 200, 0x3c, 0x2c, 0x41);
+            (void)gpm2_boot_mbex_teardown();
+            gpm2_input.active_control = positive;
+            gpm2_control_redraw(positive, 0);
+            gpm2_control_redraw(negative, 0x40);
+            gpm2_control_redraw(positive, 0x40);
+            gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+            {
+                int32_t icon17 = gpm2_input_control_create_core(70, "", 300, 100, 0, 0, 0, 7, 0x11);
+                gpm2_control_redraw(icon17, 0);
+                gpm2_control_redraw(icon17, 0x40);
+            }
+        }
     }
     gpm2_m2_input_close_trace();
     return 0;

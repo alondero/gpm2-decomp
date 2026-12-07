@@ -344,3 +344,10 @@ Following the wave-34 reconstruction, `gpm2_ui_record_window_cycle` no longer tr
 If the active-control global `0x00695f14` equals a nonzero redrawn index, `FUN_0044f3c0` then overlays `red_over.edy` from fixed buffer `0x00695f20` through transparent blitter `FUN_004091c0`: cell zero for pressed flag `0x40`, cell one otherwise. Finally, unless redraw flags contain bit four, the branch presents exactly 60x44 pixels through `FUN_0044d6a0`.
 
 The shell implements this ordering in `gpm2_control_redraw`. Startup master initializer `FUN_0042bf70` loads `mainbutt.edy` into allocation one through `FUN_0042cbc0` and reloads `mbex.edy` into allocation two through `FUN_0042cbf0`; allocation one is a screen-selectable active sheet rather than a permanent copy of `genlarge.edy`. Positive main-interface selectors therefore read `mainbutt.edy`, while selectors -1/-2/-3 read the three adjacent pairs in `mbex.edy`. Executable coverage is in `test_control_selftest_covers_hit_testing_type4_and_hover_timers`.
+
+
+## Type-seventeen race icons
+
+Type `0x11` controls are 30x28 race-icon cells. The redraw branch of `FUN_0044eb90` passes `(sprite, x, y, 30, 28, 0x00651b80)` to compositor `FUN_004097f0`; pressed redraws use the already-selected pressed sprite and the same one-pixel x/y origin shift as the other image controls. Unless redraw flags contain bit four, the control rectangle is then presented through `FUN_0044d6a0`.
+
+The source buffer is now identified: `FUN_00518b30` loads `race_30.edy` into fixed BSS `0x00651b80` with a requested count of `0xf578` bytes. The supplied file is 51,240 bytes, exactly sixty-one contiguous 30x28 cells; the short read leaves the remainder unchanged in the oracle. The boot shell keeps the sheet in fixed static storage, loads it at the startup default-state position before `scr_cfg.scg`, and draws it through the normal remapping compositor model. Executable coverage is in `test_control_selftest_covers_hit_testing_type4_and_hover_timers`; integration of the dynamic race-control strip redraw in `FUN_004823f0` remains a separate slice.

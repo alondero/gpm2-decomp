@@ -702,6 +702,7 @@ def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
     assert_ordered(
         lines,
         [
+            "startup_asset FUN_00518b30 file=race_30.edy bytes=62840 result=1",
             "career_init_mbex file=mbex.edy bytes=15840 result=1",
             "career_init_mainbutt file=mainbutt.edy bytes=52800 result=1",
             "career_init_mbex_reload file=mbex.edy bytes=15840 result=1",
@@ -6502,5 +6503,11 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "type11_icon index=15 metadata=3 sprite=6 x=140 y=200 source=active pressed=1",
             "type11_focus index=15 cell=0 x=140 y=200 state=pressed",
             "type11_present index=15 x=140 y=200 width=60 height=44",
+            "control_redraw index=17 type=17 flags=0 sprite=7 image=1",
+            "type17_icon index=17 sprite=7 x=300 y=100 width=30 height=28",
+            "type17_present index=17 x=300 y=100 width=30 height=28",
+            "control_redraw index=17 type=17 flags=64 sprite=6 image=1",
+            "type17_icon index=17 sprite=6 x=301 y=101 width=30 height=28",
+            "type17_present index=17 x=300 y=100 width=30 height=28",
         ],
     )

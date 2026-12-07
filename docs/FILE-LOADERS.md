@@ -225,6 +225,10 @@ The artwork confirms a two-state pair structure:
 
 `FUN_00448020` uses cells 0 and 1 for enabled/disabled option markers. The car design screen `FUN_004df870` uses cells 2 and 3 for improvement/state arrows. No consumer inspected so far requires cells 4 or 5, so the oversized preload request currently looks like another original short-read quirk rather than proof of missing artwork.
 
+### `race_30.edy`
+
+`FUN_00518b30` loads `race_30.edy` into fixed buffer `0x00651b80` with requested count `0xf578` (62,840 bytes). The supplied file is 51,240 bytes, exactly sixty-one 30x28 cells of 840 bytes each. This is the source used by type-17 controls and by race-control strip redraw `FUN_004823f0`; the oversized request is another original unchecked short-read case.
+
 ### `red_over.edy` and `hexhots.edy`
 
 `FUN_0044f3c0` uses `red_over.edy` through the transparent sprite blitter as 60×44 cells. It selects cell 0 or cell 1 according to control state bit `0x40`. The file is 5,280 bytes, exactly two 2,640-byte cells.
