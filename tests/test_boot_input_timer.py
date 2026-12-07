@@ -4067,6 +4067,11 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         assert "race_participation_setup eligible=26 rejected=13 missing_driver=3 car0driver=22 car3driver=0 genuine=FUN_00489540" in text, "genuine participation/driver population did not run"
         assert "race_session_race_init applied=1 active=26 inactive=13" in text, "FUN_00486220 race initialization did not run"
         assert "race_state0f_transition" in text, "formation state 0x0f never reached driving state 8 through the movement tile tail"
+        pace_lines = [ln for ln in text.splitlines() if "race_pace_inputs" in ln]
+        assert pace_lines, "the movement hook never exposed genuine FUN_00494890 input wiring"
+        pace = re.search(r"car=0 pace=(-?\d+) mod=(-?\d+) quickness=(\d+) overtaking=(\d+) morale=(\d+) push=(\d+) heat=(\d+)", pace_lines[0])
+        assert pace, pace_lines[0]
+        assert int(pace.group(1)) > 0, pace_lines[0]
         assert "race_safety_deploy" in text, "safety-car stage never deployed"
         assert "race_safety_commentary" in text, "safety-car commentary random chain never fired"
         assert "race_frame_tail" in text, "post-scan frame tail never ran"

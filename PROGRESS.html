@@ -44,12 +44,13 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Practice/qualifying initialization now applies the genuine non-race <code>FUN_00486220</code> branch across all 39 cars: state <code>0x8d</code>, sequential participation order, session time limits, movement/pit fields and computer-team first-tyre initialization are integrated.</li>
 <li>Race-car population now uses genuine driver resolution and the byte-pinned <code>FUN_00489540</code> participation predicate: 26 cars are eligible and 13 rejected in the quick-start career, with reserve-seat fallback semantics preserved.</li>
 <li>Qualifying grid ordering now applies the byte-pinned <code>FUN_004fceb0</code> case-<code>0x61</code> mutation from the sorted timing table: ordinal <code>+0x502</code>, best lap 9999, flag clear and participation byte 2.</li>
+<li>Movement pace inputs are now wired from live car, driver, team and seat-component records through the byte-pinned <code>FUN_00494890</code> arithmetic, including push-mode heat writeback.</li>
 <li>Non-race release scheduling is now live: fixed <code>.trd</code> pit-lane layout parsing, team pit-bay positioning, paired release helpers, countdown/team rotation, corrected raw-centreline pit-tile probing and per-team pit-box arrival replace the forced practice/qualifying start-state seam; qualifying now produces all 26 rows.</li>
 <li>Normal driving now consumes repeated accumulator steps in oracle order and computes the genuine <code>FUN_00488930</code> threshold word (Melbourne/Track 1: 5761 * 100 / 2172 = 265), restoring minute-one qualifying insertion and complete formation preparation.</li>
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence; practice/qualifying release scheduling remains controlled.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — oracle qualifying-order payload production/routing, positive post-scan queue/network/presenter integration, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — oracle qualifying-order payload production/routing, the mode-four pace/queue head, positive post-scan queue/network/presenter integration, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -94,6 +95,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Genuine pace inputs integrated: FUN_00494890 now consumes live car/driver/team/seat records in the bootable movement loop</td></tr>
 <tr><td><code>pending</code></td><td>Qualifying grid-order mutation integrated: byte-pinned FUN_004fceb0 case 0x61 now assigns sorted timing-table order into car grid words</td></tr>
 <tr><td><code>pending</code></td><td>Genuine participation population integrated: driver resolution plus the byte-pinned FUN_00489540 eligibility predicate now produce the 26-car quick-start field</td></tr>
 <tr><td><code>pending</code></td><td>Non-race release scheduling integrated: fixed .trd pit layout, release rotation, raw-centreline pit-tile probing and pit-box arrival produce all 26 qualifying rows without the forced state-8 seam</td></tr>

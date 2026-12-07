@@ -9265,9 +9265,10 @@ static void gpm2_boot_race_tick(void) {
     normal_in.pit_arrival = &pit_arrival_in;
     normal_in.pit_exit = &pit_exit_in;
     normal_in.pit_incident_bytes = gpm2_input.race_incident_bytes;
-    /* The movement pace is a controlled input pending the per-car pace
-     * arithmetic integration; 36000 matches the native wave-13 driving
-     * test so the accumulator advances positions genuinely. */
+    /* FUN_00494890 pace inputs are wired from the live car, driver,
+     * team and seat-component records. The remaining pace boundary is the
+     * oracle's mode-four queue/ordering head; the generic arithmetic and
+     * race-mode early-lap rules are genuine. */
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
@@ -9508,18 +9509,58 @@ static void gpm2_boot_race_tick(void) {
  * traction-control inputs, overtaking, morale and push mode remain
  * controlled zeros, documented in BOOTABLE-SHELL.md. */
 static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *user) {
+    static int32_t traced;
     gpm2_car_pace_in_t in;
-    uint8_t heat = 0;
-    (void)car_index;
+    int32_t result;
+    int16_t team = (int16_t)(car[0x24] | (car[0x25] << 8));
+    int16_t driver = (int16_t)(car[0x22] | (car[0x23] << 8));
+    uint8_t seat = car[0x26];
+    const uint8_t *driver_record = 0;
+    const uint8_t *team_record = 0;
+    const uint8_t *setup_record = 0;
+    uint8_t heat = car[0x50d];
     (void)user;
     memset(&in, 0, sizeof(in));
+    if (driver >= 0 && driver < GPM2_DRIVER_RECORD_COUNT) {
+        driver_record = gpm2_input.driver_records[driver];
+    }
+    if (team >= 0 && team < GPM2_TEAM_RECORD_SLOTS) {
+        team_record = gpm2_input.team_records[team];
+        if (seat < 3) {
+            setup_record = gpm2_input.seat_records[team][seat];
+        }
+    }
     in.session_mode = (uint8_t)gpm2_input.byte66dc37;
     in.pace = (int16_t)(car[0x530] | (car[0x531] << 8));
+    in.pace_mod = (int16_t)(car[0x532] | (car[0x533] << 8));
     in.car_state = (int16_t)(car[0x06] | (car[0x07] << 8));
     in.pit_phase = (int16_t)(car[0x1a] | (car[0x1b] << 8));
     in.current_lap = car[0x21];
     in.grid_pos = (int16_t)(car[0x502] | (car[0x503] << 8));
-    return gpm2_calc_car_pace(&in, &heat, &gpm2_input.race_rng);
+    in.tc_disabled = car[0x534];
+    in.corner_flag = (int16_t)(car[0x7a] | (car[0x7b] << 8));
+    in.push_mode = (int8_t)car[0x16];
+    if (setup_record != 0) {
+        in.tc_track_bit = (uint8_t)((setup_record[0x14] | (setup_record[0x15] << 8)) & 2u);
+    }
+    if (team_record != 0) {
+        in.tc_tech = team_record[0x521];
+    }
+    if (driver_record != 0) {
+        in.quickness = (int8_t)driver_record[0x0c];
+        in.overtaking = (int8_t)driver_record[0x15];
+        in.morale = (int8_t)driver_record[0x16];
+    }
+    result = gpm2_calc_car_pace(&in, &heat, &gpm2_input.race_rng);
+    car[0x50d] = heat;
+    if (traced == 0 && car_index == 0) {
+        traced = 1;
+        gpm2_input_tracef("race_pace_inputs car=0 pace=%d mod=%d quickness=%d overtaking=%d morale=%d push=%d heat=%d tcbit=%d tctech=%d result=%d genuine=FUN_00494890",
+                          in.pace, in.pace_mod, in.quickness, in.overtaking,
+                          in.morale, in.push_mode, heat, in.tc_track_bit != 0,
+                          in.tc_tech, result);
+    }
+    return result;
 }
 
 static void gpm2_boot_race_session_setup(void) {
