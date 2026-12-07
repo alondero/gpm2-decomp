@@ -1701,28 +1701,28 @@ def test_car_menu_row6_entry_population(boottrace_process):
             "car_menu_row6_create index=4 key=45 x=223 y=80 flags=16",
             "car_menu_row6_pair row=0 key=49 x=270 y=142 flags=8",
             "car_menu_row6_pair row=0 key=113 x=250 y=142 flags=16",
-            "car_menu_row6_rowhelper row=0 x=120 y=143 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=0 x=120 y=143 width=130 height=16 index=7 type=9",
             "car_menu_row6_pair row=1 key=50 x=270 y=162 flags=8",
             "car_menu_row6_pair row=1 key=119 x=250 y=162 flags=16",
-            "car_menu_row6_rowhelper row=1 x=120 y=163 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=1 x=120 y=163 width=130 height=16 index=10 type=9",
             "car_menu_row6_pair row=2 key=51 x=270 y=182 flags=8",
             "car_menu_row6_pair row=2 key=101 x=250 y=182 flags=16",
-            "car_menu_row6_rowhelper row=2 x=120 y=183 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=2 x=120 y=183 width=130 height=16 index=13 type=9",
             "car_menu_row6_pair row=3 key=52 x=270 y=202 flags=8",
             "car_menu_row6_pair row=3 key=114 x=250 y=202 flags=16",
-            "car_menu_row6_rowhelper row=3 x=120 y=203 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=3 x=120 y=203 width=130 height=16 index=16 type=9",
             "car_menu_row6_pair row=4 key=53 x=270 y=222 flags=8",
             "car_menu_row6_pair row=4 key=116 x=250 y=222 flags=16",
-            "car_menu_row6_rowhelper row=4 x=120 y=223 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=4 x=120 y=223 width=130 height=16 index=19 type=9",
             "car_menu_row6_pair row=5 key=54 x=270 y=242 flags=8",
             "car_menu_row6_pair row=5 key=121 x=250 y=242 flags=16",
-            "car_menu_row6_rowhelper row=5 x=120 y=243 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=5 x=120 y=243 width=130 height=16 index=22 type=9",
             "car_menu_row6_pair row=6 key=55 x=270 y=262 flags=8",
             "car_menu_row6_pair row=6 key=117 x=250 y=262 flags=16",
-            "car_menu_row6_rowhelper row=6 x=120 y=263 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=6 x=120 y=263 width=130 height=16 index=25 type=9",
             "car_menu_row6_pair row=7 key=56 x=270 y=282 flags=8",
             "car_menu_row6_pair row=7 key=105 x=250 y=282 flags=16",
-            "car_menu_row6_rowhelper row=7 x=120 y=283 width=130 height=16 controlled=1",
+            "car_menu_row6_rowhelper FUN_0044e980 id=7 x=120 y=283 width=130 height=16 index=28 type=9",
             "car_menu_row6_finish FUN_004508b0 controlled=1",
             "car_menu_row6_activate FUN_0044ead0 arg=0 controlled=1",
             "car_menu_row6_finalize FUN_004e06a0 arg=41 controlled=1",
@@ -4684,6 +4684,38 @@ def test_car_menu_row6_rowclick_reaches_purchase_dialog(boottrace_process):
             "car_menu_row6_rowclick_flag flag=2",
             "car_menu_row6_purchase cost=25200",
             "car_menu_row6_purchase_deselect write717610=9999",
+            "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1",
+        ],
+    )
+
+
+def test_car_menu_row6_rowhelper_is_mouse_active(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 300)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=6 highlight=6", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 300)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 300)
+    wait_for_trace(TRACE, "car_menu_row6_ready mode=11", process)
+
+    # The type-nine row helper is a real control in the oracle population:
+    # row zero occupies x 120-250, y 143-159. Clicking its interior activates
+    # control seven with the same row-zero metadata as the digit/letter pair.
+    post_mouse(hwnd, WM_MOUSEMOVE, 150, 150)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 150, 150)
+    post_mouse(hwnd, WM_LBUTTONUP, 150, 150)
+    lines = wait_for_trace(TRACE, "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1", process)
+    assert_ordered(
+        lines,
+        [
+            "control_hit index=7",
+            "car_menu_row6_action FUN_00462210 active=7",
+            "car_menu_row6_rowclick control=7 controlslot=0",
+            "car_menu_row6_purchase cost=25200",
             "car_menu_row6_purchase_dialog FUN_0044d760 type=4 controlled=1",
         ],
     )

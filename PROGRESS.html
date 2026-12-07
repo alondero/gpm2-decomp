@@ -32,15 +32,15 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update — milestone 2 complete</h2>
-<p><strong>Milestone 2 (formation depth) is COMPLETE:</strong> the <code>FUN_00514fd0</code> player-message/pit-command action body is genuinely implemented and executable-verified, and the compressed formation completion path is gone.</p>
+<h2>Latest update — milestone 3 complete</h2>
+<p><strong>Milestone 3 (inert car-menu screens) is COMPLETE:</strong> the row 2/3/6 populations <code>FUN_00458d90</code>, <code>FUN_0046a260</code> and <code>FUN_00461900</code> now build genuine byte-pinned control tables instead of stopping at controlled boundaries.</p>
 <ul>
-<li>The action switch on the active control index is a genuine native reconstruction (<code>gpm2_race_player_message_action514fd0</code> in <code>src/game/m5_race.c</code>): case 1 (continue) parses the type-3 fuel row text through atoi, writes the entered-minus-current delta into car byte +0x510, validates both display cars of the validation team for nonzero lane commands at +0x517+lane*3, rolls the genuine FUN_0052fd50 pit timing (tyre/refuel rolls, team-order bonus, failure-severity branch, minimum 2000), commits the fuel and falls into the shared case-0x16 tail: FUN_00530560 conversion into word +0x64, the FUN_00528bb0 clamp and the final FUN_00516460 invocation.</li>
-<li>Genuine helpers reconstructed: FUN_0052fd50 pit-stop timing with exact rand-consumption order, FUN_00516750 compound normalization (ascending unsigned sort, duplicate-increment, zero-to-0xff, re-sort), case-2 Driver-control fuel commit with next-seat navigation, cases 6&ndash;0xd lane-command assign/select writes, cases 3&ndash;5 fuel plus/minus clamping, and the compound-row toggle/commit arithmetic. The cancel case restores the saved 0x606-byte car copy.</li>
-<li>The formation start no longer starts the session sim: the player-message screen owns the flow, the case-1 tail chains through the genuine FUN_00516460 branch machine — recursing across the type-one teams and finishing in the display-copy branch that re-enters the type-four weekend hub through FUN_0050add0. Weekend progression to type five now requires the genuine pit confirm plus the type-four session start/end.</li>
-<li>Byte pins added for the action body: the atoi thunk load at 0x514ff8, the +0x510 delta write, the validation lane-byte read, the FUN_0052fd50/FUN_00516750/FUN_00516460 call sites, the memcpy backup restore and the case-0xd lane writes. Executable test <code>test_player_message_genuine_pit_strategy_path</code> drives the full chain; the compressed-path tests were adapted to the genuine flow.</li>
+<li>Row 2 creates the three-by-three digit-keyed parts grid with oracle positions, images, mode-conditional controls and team-availability visibility gates.</li>
+<li>Row 3 creates the full car-setup screen: keyed navigation controls, four genuine career-stat columns, arrow pairs, editable type-3 value rows and the type-9 gauge/strip row helpers in oracle interleaving order.</li>
+<li>Row 6 creates the digit/letter row pairs and now also its genuine <code>FUN_0044e980</code> type-nine row helpers — the final missing population slice. The helpers use row ids, x 120, y <code>created*20+143</code>, width 130 and height 16, occupying oracle control indices 7/10/13/16/19/22/25/28 in the initial view.</li>
+<li>Executable proof: <code>test_car_menu_row6_entry_population</code> pins the creation sequence and <code>test_car_menu_row6_rowhelper_is_mouse_active</code> activates the row-zero helper as control 7 into the genuine purchase path; the full car-menu test slice passes.</li>
 </ul>
-<p><strong>Next:</strong> milestone 3 — inert car-menu screens (row 2/3/6 populations <code>FUN_00458d90</code>/<code>FUN_0046a260</code>/<code>FUN_00461900</code>). Open research thread: identify the runtime opening-permutation generator.</p>
+<p><strong>Next:</strong> milestone 4 — the career-initializer tail (<code>0x42ffxx</code> loop and setup chain feeding linker field <code>+0x39c</code>).</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -59,8 +59,8 @@ This page is updated at the end of every working session; treat it as the narrat
 <tr><th>#</th><th>Milestone</th><th>Status</th><th>Notes</th></tr>
 <tr class="done"><td>1</td><td>Career calendar data: .gcf opening load, FUN_004c8a80 mutation, season-transition differential validation</td><td><span class="badge b-done">complete</span></td><td>Differential validation passes; opening-permutation provenance corrected (runtime-generated, not file-loaded)</td></tr>
 <tr class="done"><td>2</td><td>Formation depth: FUN_00514fd0 action body, genuine race-screen/end-session path</td><td><span class="badge b-done">complete</span></td><td>Genuine action body, pit timing, normalization and FUN_00516460 chain executable-verified</td></tr>
-<tr class="active"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-active">in progress</span></td><td>Next up</td></tr>
-<tr class="pending"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-pending">pending</span></td><td>Completes genuine new-game career data</td></tr>
+<tr class="done"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-done">complete</span></td><td>Byte-pinned control populations integrated; row-6 type-9 helpers genuine and mouse-active</td></tr>
+<tr class="active"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-active">in progress</span></td><td>Next up; completes genuine new-game career data</td></tr>
 <tr class="pending"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-pending">pending</span></td><td>1–2 days</td></tr>
 <tr class="pending"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-pending">pending</span></td><td>~2 days; per-system sim already reconstructed</td></tr>
 <tr class="pending"><td>7</td><td>Control/media fidelity tail: small font, type-17 sources, FLI sound, attract credits</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
@@ -85,6 +85,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Milestone 3 complete: byte-pinned row 2/3/6 populations, genuine row-6 type-9 helpers and mouse activation proof</td></tr>
 <tr><td><code>pending</code></td><td>Milestone 2 complete: genuine FUN_00514fd0 pit-command action body, FUN_0052fd50/FUN_00516750 helpers, FUN_00516460 formation chain</td></tr>
 <tr><td><code>pending</code></td><td>Milestone 1 complete: season-transition differential validation passes live; opening-permutation provenance corrected</td></tr>
 <tr><td><code>09b0b0a</code></td><td>Season-transition generator tail implemented and wired (mutation gate, race-index reset)</td></tr>

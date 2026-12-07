@@ -4733,7 +4733,7 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
  * copies, uses the mode-6 variant copy plus FUN_00403460 in mode 6, then
  * runs the controlled stat table FUN_00453a20 and the FUN_004572b0 control
  * population. The copied content is career-state dependent and the
- * population stays controlled in this increment; the copy ordering, sizes
+ * population is implemented for mode zero; the copy ordering, sizes
  * and source offsets are oracle-backed. */
 static void gpm2_boot_car_externals_entry(void) {
     int32_t mode = (int32_t)gpm2_input.word645d02;
@@ -4831,7 +4831,7 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
  * resolves dword 0x69c998 from the mode word afterwards (mode 5 recomputes
  * through FUN_0050bbd0, mode 7 preserves, other modes zero), with the
  * mode-6 copy variant and FUN_00403460 inside the mode-6 branch. The
- * FUN_00458d90 population stays controlled in this increment. */
+ * FUN_00458d90 population is implemented below. */
 static void gpm2_boot_car_menu_row2_entry(void) {
     int32_t mode = (int32_t)gpm2_input.word645d02;
     gpm2_input_tracef("car_menu_row2_prelude FUN_00458c60");
@@ -5909,7 +5909,7 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
  * FUN_0050bbd0, mode 7 preserves, other modes zero), then copies five data
  * slices — unlike the sibling entries there is no dword 0x6dc704 career
  * pointer write and no mode-6 copy variant. The dispatch zeroes dword
- * 0x589fdc before entry. The FUN_0046a260 population stays controlled. */
+ * 0x589fdc before entry. The FUN_0046a260 population is implemented below. */
 static void gpm2_boot_car_menu_row3_entry(void) {
     int32_t mode = (int32_t)gpm2_input.word645d02;
     gpm2_input_tracef("car_menu_row3_prelude FUN_0046a170");
@@ -5975,9 +5975,7 @@ static void gpm2_boot_car_menu_row5_entry(void) {
 /* FUN_004618a0 car-menu row-6 entry prelude. Unusually the oracle resets
  * the viewed-team dword 0x69c994 to zero and writes the fixed value 9
  * into dword 0x69c998 rather than resolving it from the mode word, then
- * copies two data slices before the FUN_00461900 population. The
- * population — a nine-pair digit/letter key table screen — stays
- * controlled in this increment. */
+ * copies two data slices before the implemented FUN_00461900 population. */
 static void gpm2_boot_car_menu_row6_entry(void) {
     gpm2_input_tracef("car_menu_row6_prelude FUN_004618a0");
     gpm2_input.dword69c994 = 0;
@@ -6180,8 +6178,12 @@ static void gpm2_boot_car_menu_row6_populate(void) {
         index = gpm2_input_control_create_core(row, "", 250, y, 0, pair_keys[created][1], 0, 0, 0x10);
         gpm2_input_tracef("car_menu_row6_pair row=%d key=%d x=250 y=%d flags=16",
                           row, pair_keys[created][1], y);
-        gpm2_input_tracef("car_menu_row6_rowhelper row=%d x=120 y=%d width=130 height=16 controlled=1",
-                          row, created * 20 + 143);
+        index = gpm2_input_control_create_button(row, 120, created * 20 + 143, 130, 16, 0);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input.controls[index].type = 9;
+        }
+        gpm2_input_tracef("car_menu_row6_rowhelper FUN_0044e980 id=%d x=120 y=%d width=130 height=16 index=%d type=9",
+                          row, created * 20 + 143, index);
         ++created;
         ++team_index;
     }
