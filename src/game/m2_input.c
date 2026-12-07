@@ -1442,9 +1442,9 @@ static void gpm2_input_mouse_up(void) {
     }
 }
 
-/* The mode-11 mouse-move handler is needed here chiefly for hover capture
- * abandonment. The type-10 list/drag reconstruction remains outside this boot
- * slice and is represented by the hit-transition observable. */
+/* FUN_0044f7b0 mode-11 mouse-move handling. Type-10 abandonment falls
+ * through into drag-target acquisition, while ordinary captured controls use
+ * pressed/normal edge redraws in the tail. */
 static void gpm2_input_mouse_move(void) {
     int32_t hit;
     int32_t active;
@@ -1462,7 +1462,9 @@ static void gpm2_input_mouse_move(void) {
 
     /* Captured type-10 drag controls are abandoned when the hit control
      * changes: input state 3 is reported through the screen callback and the
-     * active index resets to the sentinel. */
+     * active index resets to the sentinel. The oracle does not return here;
+     * with drag bit 0x10 set, the fall-through can immediately acquire a
+     * type-10 target under the same mouse position. */
     if (active != GPM2_CONTROL_SENTINEL && active < gpm2_input.control_count &&
         gpm2_input.controls[active].type == 10 && hit != active) {
         gpm2_input.input_state = 3;
@@ -1470,12 +1472,15 @@ static void gpm2_input_mouse_move(void) {
             gpm2_input.action_callback();
         }
         gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
-        return;
     }
 
-    /* While drag mode bit 0x10 is set, moving over another type-10 control
-     * transfers active hover and reports input state 1 or 2. */
-    if (hit != GPM2_CONTROL_SENTINEL && hit < gpm2_input.control_count &&
+    /* While drag mode bit 0x10 is set and there is no valid captured control,
+     * moving over a type-10 control transfers active hover and reports input
+     * state 1 or 2. This invalid-active guard is the observable effect of the
+     * oracle's reversed active/control-count comparison. */
+    active = gpm2_input.active_control;
+    if ((active < 0 || active >= gpm2_input.control_count) &&
+        hit != GPM2_CONTROL_SENTINEL && hit < gpm2_input.control_count &&
         (gpm2_input.input_flags & 0x10) != 0 &&
         gpm2_input.controls[hit].type == 10) {
         if (gpm2_input.input_state == 3 || gpm2_input.input_state == 0) {
@@ -12029,6 +12034,8 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
 }
 
 static void gpm2_controltest_action(void) {
+    gpm2_input_tracef("controltest_action input_state=%d active=%d",
+                      gpm2_input.input_state, gpm2_input.active_control);
 }
 
 /* Harness entry: --gentest exercises the genuine calendar segment
@@ -12122,6 +12129,40 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
         int32_t text_type2 = gpm2_input_control_create_core(
             9, "Test", 100, 100, 2, 't', 1, 0, 2);
         gpm2_control_redraw(text_type2, 0);
+    }
+    {
+        int32_t drag = gpm2_input_control_create_core(
+            60, "", 450, 300, 0, 0, 0, 0, 0);
+        gpm2_input.controls[drag].type = 10;
+        gpm2_input.controls[drag].right = 514;
+        gpm2_input.controls[drag].bottom = 326;
+        state->mouse_x = 455;
+        state->mouse_y = 310;
+        gpm2_input_mouse_down();
+        gpm2_input_tracef("type10_mouse_down index=%d active=%d input_state=%d",
+                          drag, gpm2_input.active_control, gpm2_input.input_state);
+        state->mouse_x = 500;
+        state->mouse_y = 400;
+        gpm2_input_mouse_move();
+        gpm2_input_tracef("type10_drag_outside active=%d input_state=%d",
+                          gpm2_input.active_control, gpm2_input.input_state);
+        {
+            int32_t drag_target = gpm2_input_control_create_core(
+                61, "", 520, 300, 0, 0, 0, 0, 0);
+            gpm2_input.controls[drag_target].type = 10;
+            gpm2_input.controls[drag_target].right = 584;
+            gpm2_input.controls[drag_target].bottom = 326;
+            state->mouse_x = 455;
+            state->mouse_y = 310;
+            gpm2_input_mouse_down();
+            gpm2_input.input_flags |= 0x10;
+            state->mouse_x = 525;
+            state->mouse_y = 310;
+            gpm2_input_mouse_move();
+            gpm2_input_tracef("type10_drag_transfer active=%d input_state=%d target=%d",
+                              gpm2_input.active_control, gpm2_input.input_state,
+                              drag_target);
+        }
     }
     gpm2_m2_input_close_trace();
     return 0;

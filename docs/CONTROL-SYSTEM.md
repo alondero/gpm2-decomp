@@ -28,7 +28,7 @@ On left-button up:
 - types 8 and 16 are excluded from the ordinary release activation branch, matching their special press/timer behaviour;
 - timers 10 and 11 are killed, the active index is reset to 9999, and additional mouse-state bits are cleared.
 
-Mouse-move handling keeps pressed controls visually pressed only while the mouse remains inside. Type 9 has additional state-bit handling, while type 10 participates in a drag/selection path that can update event/state values 1, 2 or 3.
+Mouse-move handling keeps pressed controls visually pressed only while the mouse remains inside. Type 9 has additional state-bit handling. Type 10 participates in a drag/selection path that can update event/state values 1, 2 or 3: when the hit changes away from a captured type-10 control, the oracle reports state 3 and resets the active index but deliberately falls through; if drag bit `0x10` is set and the new hit is also type 10, the invalid-active control-count comparison permits immediate acquisition of the new target, reporting state 1 after state 3 (or state 2 when the prior state was neither 0 nor 3).
 
 ## Keyboard activation
 
