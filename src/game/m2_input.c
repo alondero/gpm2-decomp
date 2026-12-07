@@ -1119,7 +1119,9 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     }
     control = &gpm2_input.controls[index];
     if (gpm2_input.state != 0) {
-        mode_before = gpm2_input.state->mode_byte;
+        mode_before = gpm2_input.byte6e8ef0;
+        gpm2_input.byte6e89ef = gpm2_input.byte6e8ef0;
+        gpm2_input.byte6e8ef0 = 0xc;
     }
     gpm2_input.row_base_active = gpm2_input.active_control;
     gpm2_input.row_edit_index = index;
@@ -1179,7 +1181,8 @@ static void gpm2_input_mouse_down(void);
 static void gpm2_input_type3_edit_finish(int32_t completion) {
     int32_t commit = 0;
     if (gpm2_input.state != 0) {
-        gpm2_input.state->mode_byte = 11;
+        gpm2_input.byte6e8ef0 = gpm2_input.byte6e89ef;
+        gpm2_input.state->mode_byte = gpm2_input.byte6e8ef0;
     }
     if (completion == 1 && gpm2_input.row_edit_text[0] != 0 &&
         gpm2_input.row_edit_index >= 0 && gpm2_input.row_edit_index < gpm2_input.control_count) {
@@ -1202,8 +1205,8 @@ static void gpm2_input_type3_edit_finish(int32_t completion) {
             sizeof(gpm2_input.controls[gpm2_input.row_edit_index].text) - 1] = 0;
         commit = 1;
     }
-    gpm2_input_tracef("type3_edit_finish index=%d restore_mode=11 commit=%d",
-                      gpm2_input.row_edit_index, commit);
+    gpm2_input_tracef("type3_edit_finish index=%d restore_mode=%d commit=%d",
+                      gpm2_input.row_edit_index, gpm2_input.byte6e8ef0, commit);
     gpm2_input_type3_edit_render_trace(1);
     if (gpm2_input.active_control == -1) {
         gpm2_input.active_control = gpm2_input.row_edit_index;
@@ -12381,6 +12384,12 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
         gpm2_input_type3_edit_key('2');
         gpm2_input_type3_edit_key(VK_RETURN);
         gpm2_control_redraw(numeric_row, 0);
+        gpm2_input.byte6e8ef0 = 0xa;
+        state->mode_byte = 0xa;
+        gpm2_input_type3_edit_start(numeric_row);
+        gpm2_input_type3_edit_key(VK_RETURN);
+        gpm2_input.byte6e8ef0 = 0xb;
+        state->mode_byte = 0xb;
     }
     {
         int32_t text_type2 = gpm2_input_control_create_core(

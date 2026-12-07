@@ -14,7 +14,7 @@ On left-button down:
 - a pending key value in `0x00715078` suppresses ordinary mouse activation;
 - the mouse position is hit-tested again before activation;
 - types 4 and 11 invoke the screen callback immediately and do not remain captured;
-- type 3 follows the row-edit entry path through `FUN_0046f490`/`FUN_0046f290`/`FUN_0046f8b0`; entry copies the row right edge into the shared mouse-x lane before `FUN_00470100`, so the initial cursor is at the end of the text regardless of the click x position;
+- type 3 follows the row-edit entry path through `FUN_0046f490`/`FUN_0046f290`/`FUN_0046f8b0`; entry copies the row right edge into the shared mouse-x lane before `FUN_00470100`, so the initial cursor is at the end of the text regardless of the click x position. `FUN_0046f8b0` also saves input-mode byte `0x006e8ef0` into auxiliary byte `0x006e89ef` before writing mode 12, and completion through `FUN_00470270` restores the saved mode rather than hard-coding mode 11;
 - types 9 and 10 write event/state value 5 to `0x006973c0`, invoke the screen callback immediately and use bit 0 of `0x00690a00` as a temporary re-entry or draw-state guard;
 - other types are redrawn in their pressed state through `FUN_0044eb90(control,0x40)`;
 - types 8 and 16 additionally restart the timer-10/timer-11 input pipeline;
@@ -29,6 +29,8 @@ On left-button up:
 - timers 10 and 11 are killed, the active index is reset to 9999, and additional mouse-state bits are cleared.
 
 Mouse-move handling keeps pressed controls visually pressed only while the mouse remains inside. Type 9 has additional state-bit handling. Type 10 participates in a drag/selection path that can update event/state values 1, 2 or 3: when the hit changes away from a captured type-10 control, the oracle reports state 3 and resets the active index but deliberately falls through; if drag bit `0x10` is set and the new hit is also type 10, the invalid-active control-count comparison permits immediate acquisition of the new target, reporting state 1 after state 3 (or state 2 when the prior state was neither 0 nor 3).
+
+Type-3 rows do not have a mouse-drag selection path in the oracle input dispatcher. Direct calls to `FUN_00470100` come from mode-12 left-button down, row-edit entry and the row traversal helper; there is no mouse-move or button-up call site. Inside mode 12, a click within the row remeasures the cursor and redraws, while a click outside commits and reprocesses the same mouse down in the restored input mode. Drag/list transfer is therefore a type-10 feature, not a type-3 feature.
 
 ## Keyboard activation
 

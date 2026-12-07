@@ -6517,6 +6517,8 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "type3_edit_render flags=18 clear=1 border=1 text_x=25 text_y=202 color=11 text='12' cursor_position=3 cursor_visible=0 present=1",
             "control_redraw index=11 type=3 flags=0 sprite=202 image=0",
             "type3_row_render index=11 flags=0 clear=1 border=1 text_x=25 text_y=202 color=11 text='12' cursor=0 present=0",
+            "type3_edit_start index=11 base_active=9999 mode_before=10 mode=12 flags=18 text_len=2",
+            "type3_edit_finish index=11 restore_mode=10 commit=1",
             "control_redraw index=12 type=2 flags=0 sprite=15 image=0",
             "control_focus index=12 cell=1 x=100 y=100 state=normal",
             "control_redraw_text index=12 x=140 y=108 color=11 text=Test",
