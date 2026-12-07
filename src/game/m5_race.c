@@ -4195,6 +4195,32 @@ int32_t gpm2_race_seed_frame_car_order(uint16_t network_flags,
     return 1;
 }
 
+int32_t gpm2_race_grid_order_case61_apply(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const uint8_t *payload,
+    uint32_t payload_capacity) {
+    uint32_t count;
+    uint32_t index;
+    if (cars == 0 || payload == 0 || payload_capacity < 1) {
+        return -1;
+    }
+    count = payload[0];
+    if ((uint64_t)count + 1u > payload_capacity || count > GPM2_RACE_CAR_COUNT) {
+        return -1;
+    }
+    for (index = 0; index < count; index++) {
+        uint8_t car = payload[index + 1u];
+        if (car >= GPM2_RACE_CAR_COUNT) {
+            return -1;
+        }
+        race_record_write_s16(cars[car], 0x4fc, 9999);
+        cars[car][0x504] = 0;
+        race_record_write_s16(cars[car], 0x502, (int16_t)index);
+        cars[car][0x514] = 2;
+    }
+    return (int32_t)count;
+}
+
 int32_t gpm2_race_participation_eligibility489540(
     const uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
     int32_t car_index,

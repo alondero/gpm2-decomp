@@ -3308,6 +3308,16 @@ typedef struct {
     int32_t car_bound;
 } gpm2_race_session_race_init_out_t;
 
+/* FUN_004fceb0 message case 0x61: apply an ordered qualifying car-index
+   payload to grid word +0x502, best lap +0x4fc, flag +0x504 and participation
+   byte +0x514. Returns the number of applied cars, or -1 for invalid
+   controlled input. The surrounding screen/network branches remain outside
+   this deterministic mutation slice. */
+int32_t gpm2_race_grid_order_case61_apply(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const uint8_t *payload,
+    uint32_t payload_capacity);
+
 /* FUN_00489540 participation predicate over the oracle car/career tables.
    Returns 1 when the car's team, driver, reserve-seat constraints, contract
    word and availability byte all admit participation, 0 when rejected and

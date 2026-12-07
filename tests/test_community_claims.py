@@ -6923,6 +6923,17 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "0f850c00000033c0e90f000000e90a000000b801000000e9000000005f5e5bc9c3"
         ))
 
+    def test_race_grid_order_case61_bytes(self):
+        # FUN_004fceb0 message case 0x61: each listed car receives best lap
+        # 9999, best-lap byte zero, its payload ordinal in grid word +0x502,
+        # and qualifying participation byte +0x514=2.
+        self.assert_bytes_at_va(0x004fda04, bytes.fromhex(
+            "8b8508ffffff8a0025ff000000898528ffffffff8508ffffff8b8528ffffff8bc8c1e00903c103c18d04408b0da88b6300"
+            "66c78408fc0400000f278b8528ffffff8bc8c1e00903c103c18d04408b0da88b6300c6840804050000008b850cffffff"
+            "8b8d28ffffff8bd1c1e10903ca03ca8d0c498b15a88b630066898411020500008b8528ffffff8bc8c1e00903c103c1"
+            "8d04408b0da88b6300c684081405000002e942ffffff"
+        ))
+
     def test_wave371_race_setup_state486160_bytes(self):
         self.assert_bytes_at_va(0x00486160, bytes.fromhex("558bec535657e835d40900c6056887710001c6056c87710000c705741465000000000066c7054ed2660000006a276a0068501b6500e8543a0b0083c40ce8be5502008bc80fbf05b4d3660099f7f966a39615650066a19615650066a328db670033c0a037dc660083f8010f85100000000fbf0596156500c1e00266a39615650066c7050c1b650010006a0d6a00e8de55020083c40866a3d210650066a1d210650066a30a12660066c7055a74640000005f5e5bc9c3"))
 

@@ -9020,6 +9020,28 @@ static void test_wave13_normal_driving_tick_prefix(void) {
     CHECK(test_s16_at(cars[0], 0x5a6) == 1);
 }
 
+static void test_m6_grid_order_case61(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t payload[4] = {2, 5, 3, 0};
+    memset(cars, 0, sizeof(cars));
+    cars[5][0x514] = 9;
+    cars[3][0x514] = 7;
+    test_put_s16(cars[5], 0x4fc, 123);
+    test_put_s16(cars[3], 0x4fc, 456);
+    cars[5][0x504] = 1;
+    cars[3][0x504] = 1;
+    CHECK(gpm2_race_grid_order_case61_apply(cars, payload, sizeof(payload)) == 2);
+    CHECK(test_s16_at(cars[5], 0x502) == 0);
+    CHECK(test_s16_at(cars[3], 0x502) == 1);
+    CHECK(test_s16_at(cars[5], 0x4fc) == 9999);
+    CHECK(test_s16_at(cars[3], 0x4fc) == 9999);
+    CHECK(cars[5][0x504] == 0 && cars[3][0x504] == 0);
+    CHECK(cars[5][0x514] == 2 && cars[3][0x514] == 2);
+    CHECK(gpm2_race_grid_order_case61_apply(cars, payload, 2) == -1);
+    payload[1] = 39;
+    CHECK(gpm2_race_grid_order_case61_apply(cars, payload, sizeof(payload)) == -1);
+}
+
 static void test_race_participation_eligibility489540(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t team_records[13][GPM2_TEAM_RECORD_BYTES];
@@ -18507,6 +18529,7 @@ int main(void) {
     test_wave12_collision_helpers();
     test_wave13_collision_scan_integration();
     test_wave13_normal_driving_tick_prefix();
+    test_m6_grid_order_case61();
     test_race_participation_eligibility489540();
     test_race_movement_threshold488930();
     test_race_movement_accumulator_repeats_steps_within_tick();

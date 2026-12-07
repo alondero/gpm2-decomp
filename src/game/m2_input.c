@@ -10184,6 +10184,24 @@ static void gpm2_boot_session_complete(void) {
     gpm2_input_timer1_close_slot0();
     gpm2_input_tracef("session_complete FUN_0050beb0 cleanup=FUN_004f4b30 controlled=1");
     old_type = gpm2_input.byte66dc37 & 0xff;
+    if (old_type == 2 && gpm2_input.race_qualifying_table.count > 0) {
+        uint8_t payload[GPM2_TIMING_TABLE_CAPACITY + 1];
+        int32_t row;
+        int32_t count = gpm2_input.race_qualifying_table.count;
+        int32_t applied;
+        if (count > GPM2_TIMING_TABLE_CAPACITY) {
+            count = GPM2_TIMING_TABLE_CAPACITY;
+        }
+        payload[0] = (uint8_t)count;
+        for (row = 0; row < count; row++) {
+            payload[row + 1] = (uint8_t)gpm2_input.race_qualifying_table.records[row].car_index;
+        }
+        applied = gpm2_race_grid_order_case61_apply(gpm2_input.race_cars,
+                                                    payload, (uint32_t)(count + 1));
+        gpm2_input_tracef("qualifying_grid_order FUN_004fceb0 case=0x61 count=%d applied=%d pole_car=%d genuine_mutation=1",
+                          count, applied,
+                          count > 0 ? (int)gpm2_input.race_qualifying_table.records[0].car_index : -1);
+    }
     gpm2_input.byte66dc37 = (gpm2_input.byte66dc37 + 1) & 0xff;
     gpm2_input_tracef("write_session_type inc byte66dc37=%d", (int)gpm2_input.byte66dc37);
     if (old_type < 5) {
