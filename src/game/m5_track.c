@@ -135,6 +135,37 @@ static void interpret_track_bytes(const uint8_t *trk, uint32_t trk_size,
             out->trd_rows[index].word5 = read_s16le(row + 10);
             out->trd_rows[index].word6 = read_s16le(row + 12);
         }
+        {
+            uint32_t pit_base = 2u + (uint32_t)GPM2_TRACK_MAIN_ROW_CAPACITY * 14u;
+            if (trd_size >= pit_base + 8u) {
+                uint32_t pit_rows_offset = pit_base + 8u;
+                uint32_t available_rows;
+                uint32_t team_offset;
+                out->pit_lane_length = read_u32le(trd + pit_base);
+                out->pit_exit_row = read_u32le(trd + pit_base + 4u);
+                available_rows = (trd_size - pit_rows_offset) / 14u;
+                if (available_rows > GPM2_TRACK_PIT_ROW_COUNT) {
+                    available_rows = GPM2_TRACK_PIT_ROW_COUNT;
+                }
+                for (index = 0; index < (int32_t)available_rows; index++) {
+                    const uint8_t *row = trd + pit_rows_offset + (uint32_t)index * 14u;
+                    out->pit_rows[index].x = read_s16le(row);
+                    out->pit_rows[index].y = read_s16le(row + 2);
+                    out->pit_rows[index].heading = read_s16le(row + 4);
+                    out->pit_rows[index].word3 = read_s16le(row + 6);
+                    out->pit_rows[index].word4 = read_s16le(row + 8);
+                    out->pit_rows[index].word5 = read_s16le(row + 10);
+                    out->pit_rows[index].word6 = read_s16le(row + 12);
+                }
+                team_offset = pit_rows_offset + (uint32_t)GPM2_TRACK_PIT_ROW_COUNT * 14u;
+                for (index = 0; index < GPM2_TRACK_TEAM_PITBOX_COUNT; index++) {
+                    uint32_t offset = team_offset + (uint32_t)index * 2u;
+                    if (offset + 2u <= trd_size) {
+                        out->team_pitbox_positions[index] = read_s16le(trd + offset);
+                    }
+                }
+            }
+        }
         trailing_offset = 2u + (uint32_t)GPM2_TRD_MAX_ROWS * 14u;
         if (trd_size > trailing_offset) {
             uint32_t trailing_size = trd_size - trailing_offset;

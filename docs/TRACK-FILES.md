@@ -51,15 +51,18 @@ The first three copied words are position-like track coordinates, `car+0x04` is 
 
 ## `.trd` racing-line/editor table
 
-Every supplied `.trd` file is exactly 63,038 bytes. The size decomposes exactly as:
+Every supplied `.trd` file is exactly 63,038 bytes. Runtime use proves the fixed layout:
 
 ```text
 u16 record_count
-4502 possible records * 14 bytes
-8 trailing bytes
+4000 main racing-line records * 14 bytes
+u32 pit-lane length scalar        (virtual 0x0068ec62)
+u32 pit-exit main-row index       (virtual 0x0068ec66)
+500 pit-lane records * 14 bytes   (virtual 0x0068ec6a)
+14 team pit-bay words             (virtual 0x006907c2)
 ```
 
-Record zero begins at file offset 2. The first two record words are consistent with signed x/y centre-line coordinates. Later fields are edited by the track-data editor path `FUN_00525320`; exact meanings remain open. That editor can interpolate or fill selected fields across a range and can rewrite the entire fixed-size file through `FUN_00403510`.
+The sizes are exact: `2 + 4000*14 + 8 + 500*14 + 14*2 = 63038`. Main record zero begins at file offset 2; the first two record words are signed x/y centre-line coordinates. Pit-lane record zero starts immediately after the two dwords at file offset `0xdaca`; its first three words are x, y and heading. The thirteen team entries are followed by one end/sentinel word, which is why the table has fourteen words for thirteen teams. For Track 1 the scalar is decimal 396, the pit-exit row is decimal 1953, the first pit row is `(342,46,heading 2)`, and the team pit-bay words run from decimal 130 through 199 with sentinel 203. Later fields are edited by the track-data editor path `FUN_00525320`; exact meanings remain open. That editor can interpolate or fill selected fields across a range and can rewrite the entire fixed-size file through `FUN_00403510`.
 
 The record count is a signed/unsigned 16-bit value read as a word at the start of the destination buffer. It is normally close to the `.trk` stored sample count but is not byte-identical for every supplied track. The game does not appear to validate the relationship when loading. This distinction must be preserved: `.trk` and `.trd` are related, but one is not simply a redundant copy of the other.
 

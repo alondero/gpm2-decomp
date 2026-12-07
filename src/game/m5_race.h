@@ -297,6 +297,7 @@ int32_t gpm2_race_pit_service_countdown(uint8_t *car,
 typedef struct {
     uint8_t session_mode;
     int16_t pitbox_position;
+    const int16_t *pitbox_positions;
     uint8_t *team_busy;
     uint8_t *incident_byte;
     int32_t lateral_delta;
@@ -1946,6 +1947,7 @@ typedef struct {
     const gpm2_race_pit_service_in_t *pit_service;
     const gpm2_race_pit_arrival_in_t *pit_arrival;
     const gpm2_race_pit_exit_in_t *pit_exit;
+    uint8_t *pit_incident_bytes;
     const gpm2_race_post_collision_in_t *post_collision;
     const gpm2_race_pit_swerve_in_t *pit_swerve;
     const gpm2_race_mode4_predispatch_in_t *mode4_predispatch;
@@ -2985,6 +2987,70 @@ int32_t gpm2_race_frame_screen_count(const uint8_t *screen_count_byte);
 int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
                                   gpm2_race_frame_tail_out_t *out);
 
+typedef struct {
+    const uint8_t *team_control_bytes;
+    uint8_t *crew_busy;
+    uint8_t *session_team_records;
+    int32_t multiplayer_active;
+    int32_t multiplayer_team;
+    int16_t focus_car;
+} gpm2_race_release_helper_in_t;
+
+typedef struct {
+    int32_t resolved_car;
+    int32_t fallback_used;
+    int32_t release_count_increment;
+    int32_t positioning_result;
+    int32_t crew_busy_cleared;
+    int32_t team_record_incremented;
+    int32_t focus_ui_events;
+    int32_t network_events;
+} gpm2_race_release_positioning_out_t;
+
+typedef struct {
+    int32_t resolved_car;
+    int32_t fallback_used;
+    int32_t release_count_increment;
+    int32_t setup_helper_calls;
+    int32_t team_record_incremented;
+} gpm2_race_release_prepare_out_t;
+
+typedef struct {
+    int16_t *interval;
+    int16_t *countdown;
+    int16_t *current_team;
+    int16_t *seat_phase;
+    int16_t *order_index;
+    int16_t *all_released;
+    uint8_t *team_order;
+    int16_t team_count;
+    int16_t race_started;
+    int32_t active_car_count;
+    uint16_t network_flags;
+    const gpm2_track_t *track;
+    int16_t focus_car;
+    gpm2_race_release_helper_in_t helper;
+} gpm2_race_release_rotation_in_t;
+
+typedef struct {
+    int32_t countdown_decremented;
+    int32_t release_triggered;
+    int32_t countdown_reset;
+    int32_t positioning_calls;
+    int32_t prepare_calls;
+    int32_t positioned_cars;
+    int32_t prepared_cars;
+    int32_t reposition_calls;
+    int32_t team_rotations;
+    int32_t release_finished;
+    int32_t rotation_ui_events;
+    int32_t release_seat;
+    int32_t release_team;
+    int32_t last_positioned_car;
+    int32_t last_prepared_car;
+} gpm2_race_release_rotation_out_t;
+
+
 /* Minimal state dispatch composition: state 8 delegates to the supplied
    normal-driving tick path, state 0x83 runs spin recovery, and other states
    return 0 as unsupported controlled boundaries. */
@@ -3010,6 +3076,7 @@ typedef struct {
     const gpm2_race_driver_speed_in_t *driver_speed_in;
     const gpm2_race_frame_clock_in_t *frame_clock;
     const gpm2_race_frame_tail_in_t *frame_tail;
+    const gpm2_race_release_rotation_in_t *release_rotation;
     uint8_t *lap_clock_incident_bytes;
     int32_t lap_clock_network_active;
     int16_t *session_time_up_hour_word;
@@ -3020,6 +3087,17 @@ typedef struct {
     int32_t frame_order_active_cars;
     int32_t frame_order_swaps;
     int32_t pre_scan_index_writes;
+    int32_t release_countdowns;
+    int32_t release_triggers;
+    int32_t release_positioning_calls;
+    int32_t release_prepare_calls;
+    int32_t release_positioned_cars;
+    int32_t release_prepared_cars;
+    int32_t release_team_rotations;
+    int32_t release_finished;
+    int32_t release_seat;
+    int32_t release_team;
+    int32_t release_car;
     int32_t safety_random_rolls;
     int32_t safety_stage_writes;
     int32_t safety_helper_calls;
@@ -3163,6 +3241,53 @@ void gpm2_race_count_active_cars(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR
                                  gpm2_race_active_count_out_t *out);
 
 typedef struct {
+    int32_t positioned;
+    int32_t pitbox;
+    int32_t lane_position;
+    int32_t lane_counter;
+} gpm2_race_pitbox_positioning_out_t;
+
+/* FUN_004a1f20. Resolves team/seat to a car index; inactive cars substitute
+   the supplied focus-car word exactly as the oracle helper does. */
+int32_t gpm2_race_team_car_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                      int32_t seat,
+                                      int32_t team,
+                                      int16_t focus_car);
+
+/* FUN_0051f4e0 pit-box positioning. Uses the fixed TRD pit-lane rows,
+   per-team pit-box row table and pit-lane length scalar. Returns 1 for a
+   valid controlled positioning and -1 for controlled-input failure. */
+int32_t gpm2_race_pitbox_positioning(uint8_t *car,
+                                      const gpm2_track_t *track,
+                                      int32_t team_index,
+                                      gpm2_race_pitbox_positioning_out_t *out);
+
+/* FUN_00489aa0/FUN_00489dd0 non-race release pair. Network/user-interface
+   message bodies remain counted controlled boundaries; the car/table writes
+   are genuine. Return 1 when a car was selected, 0 for the oracle no-car exit
+   and -1 for controlled-input failure. */
+int32_t gpm2_race_release_positioning489aa0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                            const gpm2_track_t *track,
+                                            int32_t seat,
+                                            int32_t team,
+                                            uint8_t session_kind,
+                                            const gpm2_race_release_helper_in_t *in,
+                                            gpm2_race_release_positioning_out_t *out);
+int32_t gpm2_race_release_prepare489dd0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                        int32_t seat,
+                                        int32_t team,
+                                        uint8_t session_kind,
+                                        uint16_t network_flags,
+                                        const gpm2_race_release_helper_in_t *in,
+                                        gpm2_race_release_prepare_out_t *out);
+
+/* FUN_0048b350 non-race release-countdown/team-rotation slice. */
+int32_t gpm2_race_release_rotation_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                        uint8_t session_kind,
+                                        const gpm2_race_release_rotation_in_t *in,
+                                        gpm2_race_release_rotation_out_t *out);
+
+typedef struct {
     int32_t cars_scanned;
     int32_t active_initialized;
     int32_t inactive_marked;
@@ -3170,6 +3295,16 @@ typedef struct {
     int32_t nonrace_initialized;
     int32_t setup_helper_calls;
     int32_t tyre_helper_calls;
+    int32_t tail_reset_cars;
+    int32_t release_ai_team_count;
+    int32_t release_base_interval;
+    int32_t release_interval;
+    int32_t release_countdown;
+    int32_t release_current_team;
+    int32_t release_team_count;
+    int32_t release_seat_phase;
+    int32_t release_order_index;
+    uint8_t release_team_order[16];
     int32_t car_bound;
 } gpm2_race_session_race_init_out_t;
 
@@ -3177,6 +3312,7 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
                                           uint8_t session_kind,
                                           uint16_t network_flags,
                                           uint8_t weather_reset_byte,
+                                          int16_t track_length,
                                           const uint8_t team_control_bytes[GPM2_RACE_TEAM_COUNT],
                                           int8_t weather_a,
                                           int8_t weather_b,

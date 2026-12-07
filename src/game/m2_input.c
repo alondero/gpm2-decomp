@@ -207,6 +207,18 @@ typedef struct {
     uint32_t race_result_queue[16];
     int32_t race_result_queue_count;
     int16_t race_last_collision_index;
+    int16_t race_release_interval;
+    int16_t race_release_base_interval;
+    int16_t race_release_countdown;
+    int16_t race_release_current_team;
+    int16_t race_release_team_count;
+    int16_t race_release_seat_phase;
+    int16_t race_release_order_index;
+    int16_t race_release_all_released;
+    uint8_t race_release_team_order[16];
+    uint8_t race_release_crew_busy[16];
+    uint8_t race_team_control_bytes[GPM2_RACE_TEAM_COUNT];
+    gpm2_race_pitlane_row_t race_pitlane_rows[GPM2_TRACK_PIT_ROW_COUNT];
     gpm2_race_track_init_scan_t race_scan;
     int16_t race_movement_threshold;
     int16_t word6dc7e0;
@@ -9154,6 +9166,9 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_clock_in_t clock_in;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_normal_tick_in_t normal_in;
+    gpm2_race_release_rotation_in_t release_in;
+    gpm2_race_pitlane_movement_in_t pitlane_in;
+    gpm2_race_pit_exit_in_t pit_exit_in;
     int16_t minute_before;
     int32_t result;
     if (!gpm2_input.race_session_active) {
@@ -9167,6 +9182,11 @@ static void gpm2_boot_race_tick(void) {
     memset(&clock_in, 0, sizeof(clock_in));
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&normal_in, 0, sizeof(normal_in));
+    memset(&release_in, 0, sizeof(release_in));
+    static gpm2_race_pit_arrival_in_t pit_arrival_in;
+    memset(&pitlane_in, 0, sizeof(pitlane_in));
+    memset(&pit_exit_in, 0, sizeof(pit_exit_in));
+    memset(&pit_arrival_in, 0, sizeof(pit_arrival_in));
     /* FUN_0048b350 frame entry invokes FUN_004816a0 before the scan: the
      * car-index queue count is cleared every frame while stale queue bytes
      * remain in place. */
@@ -9222,6 +9242,29 @@ static void gpm2_boot_race_tick(void) {
     mode4_in.tilemap = gpm2_input.race_tilemap;
     mode4_in.car_prevent_bytes = gpm2_input.race_zero_flags;
     normal_in.mode4_predispatch = &mode4_in;
+    pitlane_in.rows = gpm2_input.race_pitlane_rows;
+    pitlane_in.row_count = GPM2_TRACK_PIT_ROW_COUNT;
+    pitlane_in.pitlane_len = (int32_t)gpm2_input.race_track.pit_lane_length;
+    pitlane_in.multiplayer_enabled = 0;
+    pitlane_in.collision_hit = 0;
+    normal_in.pitlane_movement = &pitlane_in;
+    pit_exit_in.rows = gpm2_input.race_pitlane_rows;
+    pit_exit_in.row_count = GPM2_TRACK_PIT_ROW_COUNT;
+    pit_exit_in.pitlane_len = (int32_t)gpm2_input.race_track.pit_lane_length;
+    pit_exit_in.track = &gpm2_input.race_track;
+    pit_exit_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+    pit_exit_in.driver_byte_d = 0;
+    pit_exit_in.incident_byte = &gpm2_input.race_incident_bytes[0];
+    pit_exit_in.track_scalar = gpm2_input.race_track.trd_row_count;
+    pit_arrival_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+    pit_arrival_in.pitbox_positions = gpm2_input.race_track.team_pitbox_positions;
+    pit_arrival_in.team_busy = &gpm2_input.race_release_crew_busy[0];
+    pit_arrival_in.incident_byte = &gpm2_input.race_incident_bytes[0];
+    pit_arrival_in.lateral_delta = 0;
+    pit_arrival_in.player_controlled = 0;
+    normal_in.pit_arrival = &pit_arrival_in;
+    normal_in.pit_exit = &pit_exit_in;
+    normal_in.pit_incident_bytes = gpm2_input.race_incident_bytes;
     /* The movement pace is a controlled input pending the per-car pace
      * arithmetic integration; 36000 matches the native wave-13 driving
      * test so the accumulator advances positions genuinely. */
@@ -9251,6 +9294,9 @@ static void gpm2_boot_race_tick(void) {
         lap_finish_in.result_queue_count = &gpm2_input.race_result_queue_count;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+        lap_fastest_in.time_acceleration_allowed =
+            gpm2_input.byte66d40a == 0 && gpm2_input.word67d9d6 == 0;
+        lap_fastest_in.network_flags = gpm2_input.word66e508;
         lap_fastest_in.state = &gpm2_input.race_fastest_state;
         lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
         memset(&lap_compose_in, 0, sizeof(lap_compose_in));
@@ -9262,6 +9308,26 @@ static void gpm2_boot_race_tick(void) {
     }
     in.frame_order_sort_enabled = 1;
     in.active_car_count = gpm2_boot_race_active_car_count();
+    release_in.interval = &gpm2_input.race_release_interval;
+    release_in.countdown = &gpm2_input.race_release_countdown;
+    release_in.current_team = &gpm2_input.race_release_current_team;
+    release_in.seat_phase = &gpm2_input.race_release_seat_phase;
+    release_in.order_index = &gpm2_input.race_release_order_index;
+    release_in.all_released = &gpm2_input.race_release_all_released;
+    release_in.team_order = gpm2_input.race_release_team_order;
+    release_in.team_count = gpm2_input.race_release_team_count;
+    release_in.race_started = (int16_t)gpm2_input.byte66d40a;
+    release_in.active_car_count = in.active_car_count;
+    release_in.network_flags = gpm2_input.word66e508;
+    release_in.track = &gpm2_input.race_track;
+    release_in.focus_car = (int16_t)gpm2_input.word645d00;
+    release_in.helper.team_control_bytes = gpm2_input.race_team_control_bytes;
+    release_in.helper.crew_busy = gpm2_input.race_release_crew_busy;
+    release_in.helper.session_team_records = gpm2_input.session_team_records;
+    release_in.helper.multiplayer_active = (int32_t)gpm2_input.dword57b2ee;
+    release_in.helper.multiplayer_team = (int32_t)gpm2_input.dword57b2e6;
+    release_in.helper.focus_car = (int16_t)gpm2_input.word645d00;
+    in.release_rotation = &release_in;
     in.message_busy = 0;
     in.display_blocker = gpm2_input.race_display_blocker;
     in.safety_counter_dword = &gpm2_input.race_safety_counter;
@@ -9297,6 +9363,13 @@ static void gpm2_boot_race_tick(void) {
                                   state_index, gpm2_input.race_tick_count + 1);
             }
         }
+    }
+    if (out.release_triggers != 0) {
+        gpm2_input_tracef("race_release tick=%d seat=%d team=%d car=%d countdown=%d rotations=%d finished=%d genuine=FUN_0048b350",
+                          gpm2_input.race_tick_count + 1,
+                          out.release_seat, out.release_team, out.release_car,
+                          (int)gpm2_input.race_release_countdown,
+                          out.release_team_rotations, out.release_finished);
     }
     gpm2_input.race_tick_count++;
     if (gpm2_input.race_tick_count == 1 && out.frame_order_sorts != 0) {
@@ -9459,6 +9532,7 @@ static void gpm2_boot_race_session_setup(void) {
     int32_t session_init_result;
     uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
     memset(team_controls, 0, sizeof(team_controls));
+    memset(gpm2_input.race_team_control_bytes, 0, sizeof(gpm2_input.race_team_control_bytes));
     memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
     memset(gpm2_input.race_tilemap, 0, sizeof(gpm2_input.race_tilemap));
     memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
@@ -9506,6 +9580,14 @@ static void gpm2_boot_race_session_setup(void) {
                       gpm2_input.race_track_mask, gpm2_input.race_track.track_length,
                       gpm2_input.race_track.trk_bytes_read, gpm2_input.race_track.trd_bytes_read,
                       gpm2_input.race_track.trd_row_count);
+    {
+        int32_t pit_row;
+        for (pit_row = 0; pit_row < GPM2_TRACK_PIT_ROW_COUNT; pit_row++) {
+            gpm2_input.race_pitlane_rows[pit_row].x = gpm2_input.race_track.pit_rows[pit_row].x;
+            gpm2_input.race_pitlane_rows[pit_row].y = gpm2_input.race_track.pit_rows[pit_row].y;
+            gpm2_input.race_pitlane_rows[pit_row].heading = gpm2_input.race_track.pit_rows[pit_row].heading;
+        }
+    }
     graphics_ok = gpm2_race_load_track_graphics("tracks", 1, &graphics);
     memcpy(gpm2_input.race_tilemap, graphics.tilemap, sizeof(gpm2_input.race_tilemap));
     gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d controlled_trackno=1",
@@ -9619,14 +9701,30 @@ static void gpm2_boot_race_session_setup(void) {
     memset(&session_init, 0, sizeof(session_init));
     session_init_result = gpm2_race_session_race_init486220(
         gpm2_input.race_cars, (uint8_t)gpm2_input.byte66dc37,
-        gpm2_input.word66e508, gpm2_input.byte66d268, team_controls, 0, 0,
+        gpm2_input.word66e508, gpm2_input.byte66d268,
+        gpm2_input.race_track.track_length, team_controls, 0, 0,
         &session_init);
     if (session_init_result == 1) {
+        gpm2_input.race_release_interval = (int16_t)session_init.release_interval;
+        gpm2_input.race_release_base_interval = (int16_t)session_init.release_base_interval;
+        gpm2_input.race_release_countdown = (int16_t)session_init.release_countdown;
+        gpm2_input.race_release_current_team = (int16_t)session_init.release_current_team;
+        gpm2_input.race_release_team_count = (int16_t)session_init.release_team_count;
+        gpm2_input.race_release_seat_phase = (int16_t)session_init.release_seat_phase;
+        gpm2_input.race_release_order_index = (int16_t)session_init.release_order_index;
+        memcpy(gpm2_input.race_release_team_order, session_init.release_team_order,
+               sizeof(gpm2_input.race_release_team_order));
+        gpm2_input.race_release_all_released = 0;
+        memset(gpm2_input.race_release_crew_busy, 0, sizeof(gpm2_input.race_release_crew_busy));
         gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d nonrace=%d setup=%d tyres=%d genuine=FUN_00486220",
                           session_init.active_initialized, session_init.inactive_marked,
                           session_init.weather_reset_cars, session_init.car_bound,
                           session_init.nonrace_initialized, session_init.setup_helper_calls,
                           session_init.tyre_helper_calls);
+        gpm2_input_tracef("race_release_setup interval=%d base=%d countdown=%d teams=%d current=%d first=%d genuine=FUN_00486160",
+                          gpm2_input.race_release_interval, gpm2_input.race_release_base_interval,
+                          gpm2_input.race_release_countdown, gpm2_input.race_release_team_count,
+                          gpm2_input.race_release_current_team, gpm2_input.race_release_team_order[0]);
     }
     /* FUN_00486220 ends with the byte-pinned FUN_00487020 copy slice:
      * every car's grid-order word +0x502 is copied into current-order word
@@ -9686,20 +9784,6 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d rngseed=%u genuine=FUN_00487f10",
                       seed.matched_cars, seed.consumed_groups,
                       (int)gpm2_input.word66d26a, rngseed);
-    /* Controlled non-race start seam: practice/qualifying release scheduling
-     * through FUN_0050c600/FUN_0050c940 is not yet integrated, so sessions
-     * whose cars were not placed in oracle formation state 0x0f still enter
-     * driving state 8 here. Race and warm-up state 0x0f is preserved and
-     * reaches state 8 through the genuine tile-tail transition. */
-    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
-        uint8_t *car = gpm2_input.race_cars[index];
-        int16_t grid = (int16_t)(car[0x502] | (car[0x503] << 8));
-        int16_t state = (int16_t)(car[0x06] | (car[0x07] << 8));
-        if (state != 0x0f && car[0x514] < 8u && grid >= 0 && grid < GPM2_RACE_GRID_SLOTS) {
-            car[0x06] = 8;
-            car[0x07] = 0;
-        }
-    }
     /* The post-graphics-load track scan FUN_00481270: tile-probe speed
      * classes and the paired dword table, genuine with the real tilemap. */
     gpm2_race_build_track_init_scan(&gpm2_input.race_track, gpm2_input.race_tilemap,

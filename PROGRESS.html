@@ -42,11 +42,12 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Frame entry now clears the oracle car-index queue count and the post-scan zero-count tail executes the reconstructed event-queue gate and final-user-interface branch in order.</li>
 <li>Race-session initialization now applies the normal <code>FUN_00486220</code> participation/state scan: 26 active grid cars and 13 inactive third cars are observable in the controlled two-seat fixture, with collision and non-race frame scanning bounded by the genuine 39-car session count.</li>
 <li>Practice/qualifying initialization now applies the genuine non-race <code>FUN_00486220</code> branch across all 39 cars: state <code>0x8d</code>, sequential participation order, session time limits, movement/pit fields and computer-team first-tyre initialization are integrated.</li>
+<li>Non-race release scheduling is now live: fixed <code>.trd</code> pit-lane layout parsing, team pit-bay positioning, paired release helpers, countdown/team rotation, corrected raw-centreline pit-tile probing and per-team pit-box arrival replace the forced practice/qualifying start-state seam; qualifying now produces all 26 rows.</li>
 <li>Normal driving now consumes repeated accumulator steps in oracle order and computes the genuine <code>FUN_00488930</code> threshold word (Melbourne/Track 1: 5761 * 100 / 2172 = 265), restoring minute-one qualifying insertion and complete formation preparation.</li>
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence; practice/qualifying release scheduling remains controlled.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — qualifying-derived grid ordering, genuine practice/qualifying release scheduling, positive post-scan queue/network/presenter integration, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — qualifying-derived grid ordering, positive post-scan queue/network/presenter integration, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -68,7 +69,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <tr class="done"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-done">complete</span></td><td>Byte-pinned control populations integrated; row-6 type-9 helpers genuine and mouse-active</td></tr>
 <tr class="done"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-done">complete</span></td><td>Exact setup-chain offsets, random branches, staff-cost routing and linker finance arithmetic corrected and executable-covered</td></tr>
 <tr class="done"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-done">complete</span></td><td>Modal transition/body, network-gated wait chain and qualifying detail/cutoff executable-verified</td></tr>
-<tr class="active"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-active">in progress</span></td><td>Weather/order/safety/mode-four incident, frame-tail, participation initialization, repeated movement accumulation and genuine threshold slices integrated; substantial loop, renderer, messaging and differential work remains</td></tr>
+<tr class="active"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-active">in progress</span></td><td>Weather/order/safety/mode-four incident, frame-tail, participation initialization, repeated movement accumulation, genuine threshold and non-race release scheduling slices integrated; substantial loop, renderer, messaging and differential work remains</td></tr>
 <tr class="pending"><td>7</td><td>Control/media fidelity tail: small font, type-17 sources, FLI sound, attract credits</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
 <tr class="pending"><td>8</td><td>Season-end and calendar processing depth: FUN_004c3df0 dispatch, contract screens</td><td><span class="badge b-pending">pending</span></td><td>1â€“2 days</td></tr>
 <tr class="pending"><td>9</td><td>Main interface, remaining menus, save/load integration</td><td><span class="badge b-pending">pending</span></td><td>~2 days; broadest remaining UI surface, least certain estimate</td></tr>
@@ -91,6 +92,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Non-race release scheduling integrated: fixed .trd pit layout, release rotation, raw-centreline pit-tile probing and pit-box arrival produce all 26 qualifying rows without the forced state-8 seam</td></tr>
 <tr><td><code>pending</code></td><td>Non-race session initialization integrated: practice/qualifying FUN_00486220 branch covers state 0x8d, time limits, ordering, movement/pit fields and computer-team tyres</td></tr>
 <tr><td><code>pending</code></td><td>Formation state transition integrated: race/warm-up state 0x0f enters normal movement and converts to driving state 8 through the genuine tile tail</td></tr>
 <tr><td><code>pending</code></td><td>Movement accumulation depth integrated: repeated threshold steps per tick plus the genuine FUN_00488930 fixture/track threshold restore realistic qualifying lap timing</td></tr>

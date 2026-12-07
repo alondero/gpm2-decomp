@@ -6877,6 +6877,36 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00449A90, bytes.fromhex("558bec83ec08535657c745fc000000006a0068d80000006a16e86279fcff83c40cc605f8d46d000b68ff00000068e0ac6d00680f3b0000a148736f0050ff15a0087200c745f8e0ac6d006a046a226a228b45f850e8b79efbff83c410e903000000ff45fc837dfc050f8d4a0000006a008b45fc5068bb1c0000a194c969002b45fc83f8011bc0f7d8506a048b45fc83c002c1e0068b8028576e00508b45fc83c002c1e0068b8024576e0050e880cfffff83c41ce9a9ffffff5f5e5bc9c3"))
 
 
+    def test_nonrace_release_helper_bytes(self):
+        # FUN_0051f4e0 pit-box inverse lane counter: the oracle multiplies the
+        # pit row plus one by decimal 169 (x5, x21, x8, plus one) and uses
+        # signed division by the pit-lane scalar at 0x68ec62.
+        self.assert_bytes_at_va(0x0051f648, bytes.fromhex(
+            "8b0da88b63000fbf8408780500008bc88d04808d04818d04c003c199f73d62ec6800"
+        ))
+        # FUN_0048b350 release countdown: the comparison uses the pre-decrement
+        # word, expiry reloads 0x651596 and calls FUN_00489aa0/FUN_00489dd0.
+        self.assert_bytes_at_va(0x0048b66c, bytes.fromhex(
+            "66a10c1b650066898520f8ffff66ff0d0c1b65000fbf8520f8ffff85c00f8f6802000066a19615650066a30c1b6500"
+            "0fbf05d2106500500fbf055a74640050e8f0e3ffff83c4080fbf05d2106500500fbf055a74640050e808e7ffff"
+        ))
+        # FUN_00489aa0 tail: clear bit 0x10, write state 0x85 and increment the
+        # team stride-0x62 byte at 0x6515fa.
+        self.assert_bytes_at_va(0x00489c24, bytes.fromhex(
+            "8b45e88bc8c1e00903c103c18d04408b0da88b63000fbf44087483e0ef8b4de88bd1c1e10903ca03ca8d0c49"
+            "8b15a88b630066894411748b45e88bc8c1e00903c103c18d04408b0da88b630066c744080685008b450c8bc8"
+            "8d04808d04418d04c02bc1fe80fa156500"
+        ))
+        # FUN_00489dd0 non-free-practice field tail: bytes +0x5e/+0x5f/+0x60,
+        # word +0x1e=12, the same flag/state write and stride-0x62 increment.
+        self.assert_bytes_at_va(0x00489f4b, bytes.fromhex(
+            "8b45f08bc8c1e00903c103c18d04408b0da88b6300c644085e038b45f08bc8c1e00903c103c18d04408b0da88b6300"
+            "c644085f068b45f08bc8c1e00903c103c18d04408b0da88b6300c6440860098b45f08bc8c1e00903c103c18d0440"
+            "8b0da88b630066c744081e0c008b45f08bc8c1e00903c103c18d04408b0da88b63000fbf44087483e0ef8b4df0"
+            "8bd1c1e10903ca03ca8d0c498b15a88b630066894411748b45f08bc8c1e00903c103c18d04408b0da88b6300"
+            "66c744080685008b450c8bc88d04808d04418d04c02bc1fe80fa156500"
+        ))
+
     def test_wave371_race_setup_state486160_bytes(self):
         self.assert_bytes_at_va(0x00486160, bytes.fromhex("558bec535657e835d40900c6056887710001c6056c87710000c705741465000000000066c7054ed2660000006a276a0068501b6500e8543a0b0083c40ce8be5502008bc80fbf05b4d3660099f7f966a39615650066a19615650066a328db670033c0a037dc660083f8010f85100000000fbf0596156500c1e00266a39615650066c7050c1b650010006a0d6a00e8de55020083c40866a3d210650066a1d210650066a30a12660066c7055a74640000005f5e5bc9c3"))
 

@@ -3453,7 +3453,8 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
         ],
     )
     first_tick = next(line for line in lines if "race_tick first=1" in line)
-    assert "result=26 scanned=39 selected_skipped=13 lapclock=26" in first_tick, first_tick
+    assert "result=0 scanned=39 selected_skipped=39 lapclock=0" in first_tick, first_tick
+    assert any("race_release tick=17 seat=0 team=0 car=0" in line for line in lines), lines[-20:]
 
 
 def test_race_cars_move_along_the_track(boottrace_process):
@@ -3481,6 +3482,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
         lines,
         [
             "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39",
+            "race_release_setup interval=1336 base=334 countdown=16 teams=13 current=0 first=0",
             "race_grid_seeded",
             "race_track_scan",
             "weekend_hub_action FUN_0050bab0 type=1 start=1",
@@ -3606,7 +3608,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     for session_index in range(3):
         start_running_session(process, hwnd)
         if session_index == 1:
-            for _ in range(2400):
+            for _ in range(17400):
                 post_key(hwnd, 0x113, 1)
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
@@ -3617,7 +3619,8 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=4" in joined
+    assert sum("race_release tick=" in line for line in lines) >= 26
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=3" in joined
     grid_lines = [ln for ln in lines if "race_grid_seeded" in ln]
     assert len(grid_lines) >= 3
     seeds = [int(ln.split("rngseed=")[1].split()[0]) for ln in grid_lines[:3] if "rngseed=" in ln]
@@ -3628,7 +3631,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=4 team=1 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=3 team=1 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -3983,6 +3986,7 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         assert int(match.group(2)) >= 0 and int(match.group(3)) >= 0, first
         assert int(match.group(8)) >= 1, first
         assert "genuine_table=0x6b1ca0" in first
+        assert any("race_release tick=17 seat=0 team=0 car=0" in ln for ln in lines), lines[-80:]
         assert any("race_movement_threshold scalar=5761 trackword=2172 value=265" in ln for ln in lines)
     finally:
         if process.poll() is None:

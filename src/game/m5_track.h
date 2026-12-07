@@ -10,6 +10,9 @@
 #define GPM2_TRACK_MAX_TRK_WORDS (GPM2_TRACK_MAX_TRK_BYTES / 2)
 #define GPM2_TRACK_TTD_WORDS (GPM2_TRACK_TTD_BYTES / 2)
 #define GPM2_TRD_MAX_ROWS 4502
+#define GPM2_TRACK_MAIN_ROW_CAPACITY 4000
+#define GPM2_TRACK_PIT_ROW_COUNT 500
+#define GPM2_TRACK_TEAM_PITBOX_COUNT 14
 
 #define GPM2_TRACK_LOAD_TRK 1u
 #define GPM2_TRACK_LOAD_TTD 2u
@@ -40,6 +43,10 @@ typedef struct {
     int16_t ttd_words[GPM2_TRACK_TTD_WORDS];
     int16_t trd_row_count;
     gpm2_track_geometry_row_t trd_rows[GPM2_TRD_MAX_ROWS];
+    uint32_t pit_lane_length;
+    uint32_t pit_exit_row;
+    gpm2_track_geometry_row_t pit_rows[GPM2_TRACK_PIT_ROW_COUNT];
+    int16_t team_pitbox_positions[GPM2_TRACK_TEAM_PITBOX_COUNT];
     uint8_t trd_trailing[8];
     int16_t track_length;
     int32_t sector1_position;
