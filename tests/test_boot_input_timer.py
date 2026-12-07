@@ -3452,6 +3452,8 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
             "race_minute",
         ],
     )
+    first_tick = next(line for line in lines if "race_tick first=1" in line)
+    assert "result=26 scanned=39 selected_skipped=13 lapclock=26" in first_tick, first_tick
 
 
 def test_race_cars_move_along_the_track(boottrace_process):

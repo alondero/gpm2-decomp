@@ -9278,7 +9278,7 @@ static void gpm2_boot_race_tick(void) {
     in.driver_records = &gpm2_input.driver_records[0][0];
     in.driver_speed_in = &speed_in;
     minute_before = gpm2_input.race_minute_word;
-    result = gpm2_race_frame_tick(gpm2_input.race_cars, GPM2_RACE_GRID_SLOTS,
+    result = gpm2_race_frame_tick(gpm2_input.race_cars, (int32_t)gpm2_input.word66d26a,
                                   (uint8_t)gpm2_input.byte66dc37, &in,
                                   &gpm2_input.race_rng, &out);
     gpm2_input.race_tick_count++;
