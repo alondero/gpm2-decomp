@@ -9457,6 +9457,8 @@ static void gpm2_boot_race_session_setup(void) {
     uint32_t rngseed;
     int32_t graphics_ok;
     int32_t session_init_result;
+    uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
+    memset(team_controls, 0, sizeof(team_controls));
     memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
     memset(gpm2_input.race_tilemap, 0, sizeof(gpm2_input.race_tilemap));
     memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
@@ -9617,11 +9619,14 @@ static void gpm2_boot_race_session_setup(void) {
     memset(&session_init, 0, sizeof(session_init));
     session_init_result = gpm2_race_session_race_init486220(
         gpm2_input.race_cars, (uint8_t)gpm2_input.byte66dc37,
-        gpm2_input.word66e508, gpm2_input.byte66d268, &session_init);
+        gpm2_input.word66e508, gpm2_input.byte66d268, team_controls, 0, 0,
+        &session_init);
     if (session_init_result == 1) {
-        gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d genuine=FUN_00486220",
+        gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d nonrace=%d setup=%d tyres=%d genuine=FUN_00486220",
                           session_init.active_initialized, session_init.inactive_marked,
-                          session_init.weather_reset_cars, session_init.car_bound);
+                          session_init.weather_reset_cars, session_init.car_bound,
+                          session_init.nonrace_initialized, session_init.setup_helper_calls,
+                          session_init.tyre_helper_calls);
     }
     /* FUN_00486220 ends with the byte-pinned FUN_00487020 copy slice:
      * every car's grid-order word +0x502 is copied into current-order word
@@ -9655,8 +9660,6 @@ static void gpm2_boot_race_session_setup(void) {
     memset(gpm2_input.race_driver_collision_bytes, 0, sizeof(gpm2_input.race_driver_collision_bytes));
     {
         rngseed = gpm2_input.race_rng.seed;
-        uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
-        memset(team_controls, 0, sizeof(team_controls));
         gpm2_input.race_prev_clock_total = -1;
         gpm2_race_seed_grid_and_initialize_cars(gpm2_input.race_cars,
                                                 gpm2_input.race_track.ttd_words,

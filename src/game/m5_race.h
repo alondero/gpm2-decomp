@@ -3167,6 +3167,9 @@ typedef struct {
     int32_t active_initialized;
     int32_t inactive_marked;
     int32_t weather_reset_cars;
+    int32_t nonrace_initialized;
+    int32_t setup_helper_calls;
+    int32_t tyre_helper_calls;
     int32_t car_bound;
 } gpm2_race_session_race_init_out_t;
 
@@ -3174,6 +3177,9 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
                                           uint8_t session_kind,
                                           uint16_t network_flags,
                                           uint8_t weather_reset_byte,
+                                          const uint8_t team_control_bytes[GPM2_RACE_TEAM_COUNT],
+                                          int8_t weather_a,
+                                          int8_t weather_b,
                                           gpm2_race_session_race_init_out_t *out);
 
 int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],

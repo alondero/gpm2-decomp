@@ -41,6 +41,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>The race random stream is continuous across session setup rather than reseeded per session; successive grid initialisations now observably consume distinct oracle-style stream state.</li>
 <li>Frame entry now clears the oracle car-index queue count and the post-scan zero-count tail executes the reconstructed event-queue gate and final-user-interface branch in order.</li>
 <li>Race-session initialization now applies the normal <code>FUN_00486220</code> participation/state scan: 26 active grid cars and 13 inactive third cars are observable in the controlled two-seat fixture, with collision and non-race frame scanning bounded by the genuine 39-car session count.</li>
+<li>Practice/qualifying initialization now applies the genuine non-race <code>FUN_00486220</code> branch across all 39 cars: state <code>0x8d</code>, sequential participation order, session time limits, movement/pit fields and computer-team first-tyre initialization are integrated.</li>
 <li>Normal driving now consumes repeated accumulator steps in oracle order and computes the genuine <code>FUN_00488930</code> threshold word (Melbourne/Track 1: 5761 * 100 / 2172 = 265), restoring minute-one qualifying insertion and complete formation preparation.</li>
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence; practice/qualifying release scheduling remains controlled.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
@@ -90,6 +91,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Non-race session initialization integrated: practice/qualifying FUN_00486220 branch covers state 0x8d, time limits, ordering, movement/pit fields and computer-team tyres</td></tr>
 <tr><td><code>pending</code></td><td>Formation state transition integrated: race/warm-up state 0x0f enters normal movement and converts to driving state 8 through the genuine tile tail</td></tr>
 <tr><td><code>pending</code></td><td>Movement accumulation depth integrated: repeated threshold steps per tick plus the genuine FUN_00488930 fixture/track threshold restore realistic qualifying lap timing</td></tr>
 <tr><td><code>pending</code></td><td>Non-race frame scan bound corrected: all 39 car slots are scanned and the 13 inactive cars are skipped while 26 active cars tick</td></tr>

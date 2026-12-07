@@ -3480,6 +3480,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
     assert_ordered(
         lines,
         [
+            "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39",
             "race_grid_seeded",
             "race_track_scan",
             "weekend_hub_action FUN_0050bab0 type=1 start=1",
