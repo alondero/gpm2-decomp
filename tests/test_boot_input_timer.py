@@ -3610,14 +3610,18 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=21" in joined
+    grid_lines = [ln for ln in lines if "race_grid_seeded" in ln]
+    assert len(grid_lines) >= 3
+    seeds = [int(ln.split("rngseed=")[1].split()[0]) for ln in grid_lines[:3] if "rngseed=" in ln]
+    assert len(seeds) == 3 and len(set(seeds)) == 3, grid_lines[:3]
     post_key(hwnd, 0x113, 1)
     lines = wait_for_trace(TRACE, "formation_timer_tick FUN_0051c0e0 row=0 y=350", process)
     assert_ordered(
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=0 team=0 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=7 x=100 y=350 driver=21 team=7 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )

@@ -9407,6 +9407,7 @@ static void gpm2_boot_race_session_setup(void) {
     int32_t index;
     static gpm2_race_track_graphics_t graphics;
     gpm2_race_grid_seed_result_t seed;
+    uint32_t rngseed;
     int32_t graphics_ok;
     memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
     memset(gpm2_input.race_tilemap, 0, sizeof(gpm2_input.race_tilemap));
@@ -9435,7 +9436,6 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input.race_weather_mirror = 0;
     gpm2_input.race_session_timeup_hour = 0;
     gpm2_input.race_tick_count = 0;
-    gpm2_input.race_rng.seed = 1;
     gpm2_input.race_session_active = 1;
     gpm2_input.byte718760 = 1;
     /* The genuine track load inside FUN_00489800: reads TRACK<n>.TRK
@@ -9580,8 +9580,8 @@ static void gpm2_boot_race_session_setup(void) {
      * 58 laps - controlled input), all-AI team controls. */
     memset(gpm2_input.race_zero_flags, 0, sizeof(gpm2_input.race_zero_flags));
     memset(gpm2_input.race_driver_collision_bytes, 0, sizeof(gpm2_input.race_driver_collision_bytes));
-    gpm2_input.race_rng.seed = 1;
     {
+        rngseed = gpm2_input.race_rng.seed;
         uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
         memset(team_controls, 0, sizeof(team_controls));
         gpm2_input.race_prev_clock_total = -1;
@@ -9619,9 +9619,9 @@ static void gpm2_boot_race_session_setup(void) {
     }
     }
     gpm2_input.word66d26a = GPM2_RACE_CAR_COUNT;
-    gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d genuine=FUN_00487f10",
+    gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d rngseed=%u genuine=FUN_00487f10",
                       seed.matched_cars, seed.consumed_groups,
-                      (int)gpm2_input.word66d26a);
+                      (int)gpm2_input.word66d26a, rngseed);
     /* Normal driving state: grid cars enter state 8 so the per-tick
      * dispatch reaches the movement integration. */
     for (index = 0; index < GPM2_RACE_GRID_SLOTS; index++) {
