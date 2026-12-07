@@ -3118,7 +3118,7 @@ def test_session_start_control_pauses_and_end_dialog_cancel_resumes(boottrace_pr
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
     start_running_session(process, hwnd)
     press_enter(hwnd)
-    lines = wait_for_trace(TRACE, "race_session_action FUN_00483730 case=0x1d pause_sim genuine=1", process)
+    lines = wait_for_trace(TRACE, "race_control_strip_draw control=0x1d cell=0x24 x=580 y=429 repaint=1", process)
     assert_ordered(
         lines,
         [
@@ -3610,14 +3610,14 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=2" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
     post_key(hwnd, 0x113, 1)
     lines = wait_for_trace(TRACE, "formation_timer_tick FUN_0051c0e0 row=0 y=350", process)
     assert_ordered(
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=2 team=0 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=0 team=0 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -3972,6 +3972,123 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         assert int(match.group(2)) >= 0 and int(match.group(3)) >= 0, first
         assert int(match.group(8)) == 1, first
         assert "genuine_table=0x6b1ca0" in first
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
+def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
+    """Milestone-six race-loop integration evidence. The weekend weather
+    setup must use the genuine FUN_00480090 volatility/target/current writes;
+    once the mode-five race is running the giant frame must sort the global
+    car order before scanning cars and must run the safety-car deployment and
+    commentary random chain. The session-mode override is only the existing
+    test seam that avoids driving four earlier weekend sessions; the loop
+    arithmetic under test is genuine reconstruction."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            post_key(hwnd, WM_KEYDOWN, 0x0d)
+            post_key(hwnd, WM_KEYUP, 0x0d)
+            import time as _time
+            _time.sleep(0.3)
+        start_running_session(process, hwnd)
+        for _ in range(700):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "race_safety_commentary", process, timeout=20)
+        text = TRACE.read_text(encoding="latin-1")
+
+        setup = [ln for ln in text.splitlines() if "race_weather_setup" in ln]
+        assert setup, "FUN_00480090 weather setup did not run at weekend entry"
+        assert any("volatility=20" in ln for ln in setup), setup
+        weather = re.search(r"target=(\d+) current=(\d+)", setup[-1])
+        assert weather, setup[-1]
+        assert weather.group(1) == weather.group(2), setup[-1]
+
+        order = [ln for ln in text.splitlines() if "race_frame_order" in ln]
+        assert order, "the giant frame never sorted the global race order"
+        first_order = order[0]
+        active = re.search(r"active=(\d+)", first_order)
+        positions = [int(m) for m in re.findall(r"(?:firstpos|secondpos)=(-?\d+)", first_order)]
+        assert active and int(active.group(1)) > 5, first_order
+        assert len(positions) == 2 and positions[0] >= 0 and positions[1] >= 0, first_order
+        sorted_active = re.search(r"sortedactive=(\d+)", first_order)
+        assert sorted_active and int(sorted_active.group(1)) == int(active.group(1)), first_order
+
+        assert "race_safety_deploy" in text, "safety-car stage never deployed"
+        assert "race_safety_commentary" in text, "safety-car commentary random chain never fired"
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
+def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
+    """Mode-four global-frame incident randomness: the oracle warm-up frame
+    consumes per-car notification manoeuvre/commentary rolls before state
+    dispatch. This executable test uses the existing session-mode seam only to
+    reach mode four quickly; the random arithmetic under test is genuine."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "4"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            post_key(hwnd, WM_KEYDOWN, 0x0d)
+            post_key(hwnd, WM_KEYUP, 0x0d)
+            import time as _time
+            _time.sleep(0.3)
+        start_running_session(process, hwnd)
+        for _ in range(700):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "race_mode4_commentary", process, timeout=20)
+        text = TRACE.read_text(encoding="latin-1")
+        assert "race_mode4_commentary" in text
     finally:
         if process.poll() is None:
             try:

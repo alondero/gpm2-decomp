@@ -173,6 +173,14 @@ typedef struct {
     uint8_t race_weather_display;
     uint8_t race_control_byte;
     int32_t race_weather_mirror;
+    uint8_t race_weather_volatility;
+    int32_t race_display_blocker;
+    int32_t race_safety_counter;
+    int32_t race_safety_last_car;
+    uint8_t race_safety_stage;
+    uint8_t race_mode4_message_c8;
+    uint8_t race_mode4_message_c6;
+    uint8_t race_mode4_message_c7;
     int16_t race_session_timeup_hour;
     uint8_t byte718760;
     int32_t race_tick_count;
@@ -9122,6 +9130,20 @@ static void gpm2_boot_race_screen_entry(void) {
  * track/tilemap integration slice. */
 static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *user);
 
+/* Oracle FUN_0048b350 active-car count at 0x48b63d-0x48b68b: scan the
+ * session car bound word 0x66d26a and count cars whose participation byte
+ * is below eight and whose state is not one of the five inactive states. */
+static int32_t gpm2_boot_race_active_car_count(void) {
+    uint16_t active_word = 0;
+    uint16_t copied_word = 0;
+    uint8_t marker_byte = 0;
+    gpm2_race_active_count_out_t out;
+    gpm2_race_count_active_cars(gpm2_input.race_cars,
+                                (int32_t)gpm2_input.word66d26a,
+                                &active_word, &copied_word, &marker_byte, &out);
+    return out.active_count;
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -9143,12 +9165,14 @@ static void gpm2_boot_race_tick(void) {
     clock_in.minute_word = &gpm2_input.race_minute_word;
     clock_in.minute_reset_word = &gpm2_input.race_minute_reset_word;
     clock_in.weather_counter_byte = &gpm2_input.race_weather_counter;
+    clock_in.weather_volatility = gpm2_input.race_weather_volatility;
     clock_in.weather_target_byte = &gpm2_input.race_weather_target;
     clock_in.weather_display_byte = &gpm2_input.race_weather_display;
     clock_in.race_control_byte = &gpm2_input.race_control_byte;
     clock_in.weather_mirror_dword = &gpm2_input.race_weather_mirror;
     static gpm2_race_collision_scan_in_t scan;
     static gpm2_race_driver_speed_in_t speed_in;
+    static gpm2_race_mode4_predispatch_in_t mode4_in;
     memset(&scan, 0, sizeof(scan));
     scan.session_mode = (uint8_t)gpm2_input.byte66dc37;
     scan.car_count = GPM2_RACE_GRID_SLOTS;
@@ -9172,6 +9196,14 @@ static void gpm2_boot_race_tick(void) {
     normal_in.session_time_up_hour_word = &gpm2_input.race_session_timeup_hour;
     normal_in.collision_scan = &scan;
     normal_in.interaction_car_count = GPM2_RACE_GRID_SLOTS;
+    memset(&mode4_in, 0, sizeof(mode4_in));
+    mode4_in.message_c8 = &gpm2_input.race_mode4_message_c8;
+    mode4_in.message_c6 = &gpm2_input.race_mode4_message_c6;
+    mode4_in.message_c7 = &gpm2_input.race_mode4_message_c7;
+    mode4_in.message_busy = gpm2_input.race_display_blocker;
+    mode4_in.tilemap = gpm2_input.race_tilemap;
+    mode4_in.car_prevent_bytes = gpm2_input.race_zero_flags;
+    normal_in.mode4_predispatch = &mode4_in;
     /* The movement pace is a controlled input pending the per-car pace
      * arithmetic integration; 36000 matches the native wave-13 driving
      * test so the accumulator advances positions genuinely. */
@@ -9210,6 +9242,14 @@ static void gpm2_boot_race_tick(void) {
         lap_compose_in.rng = &gpm2_input.race_rng;
         normal_in.lap_completion_compose = &lap_compose_in;
     }
+    in.frame_order_sort_enabled = 1;
+    in.active_car_count = gpm2_boot_race_active_car_count();
+    in.message_busy = 0;
+    in.display_blocker = gpm2_input.race_display_blocker;
+    in.safety_counter_dword = &gpm2_input.race_safety_counter;
+    in.safety_last_car_dword = &gpm2_input.race_safety_last_car;
+    in.safety_stage_byte = &gpm2_input.race_safety_stage;
+    in.safety_clear_dword = (uint32_t *)&gpm2_input.race_safety_counter;
     in.order_words = gpm2_input.race_order_words;
     in.visited_bytes = gpm2_input.race_visited;
     in.track = &gpm2_input.race_track;
@@ -9224,6 +9264,47 @@ static void gpm2_boot_race_tick(void) {
                                   (uint8_t)gpm2_input.byte66dc37, &in,
                                   &gpm2_input.race_rng, &out);
     gpm2_input.race_tick_count++;
+    if (gpm2_input.race_tick_count == 1 && out.frame_order_sorts != 0) {
+        int32_t first = gpm2_input.race_order_words[0];
+        int32_t second = gpm2_input.race_order_words[1];
+        int16_t firstpos = first >= 0 && first < GPM2_RACE_CAR_COUNT
+            ? (int16_t)(gpm2_input.race_cars[first][0x04] | (gpm2_input.race_cars[first][0x05] << 8)) : -1;
+        int16_t secondpos = second >= 0 && second < GPM2_RACE_CAR_COUNT
+            ? (int16_t)(gpm2_input.race_cars[second][0x04] | (gpm2_input.race_cars[second][0x05] << 8)) : -1;
+        gpm2_input_tracef("race_frame_order active=%d sortedactive=%d swaps=%d first=%d firstpos=%d second=%d secondpos=%d genuine=FUN_004abed0",
+                          in.active_car_count, out.frame_order_active_cars,
+                          out.frame_order_swaps, first, firstpos, second, secondpos);
+    }
+    if (out.mode4_notification_events != 0 || out.mode4_maneuver_events != 0 ||
+        out.mode4_commentary8_events != 0 || out.mode4_commentary10_events != 0) {
+        gpm2_input_tracef("race_mode4_commentary tick=%d notify=%d/%d maneuvers=%d/%d form8=%d form10=%d genuine=0x48c8cf",
+                          gpm2_input.race_tick_count,
+                          out.mode4_notification_events, out.mode4_notification_rolls,
+                          out.mode4_maneuver_events, out.mode4_maneuver_rolls,
+                          out.mode4_commentary8_events,
+                          out.mode4_commentary10_events);
+    }
+    if (out.safety_stage_writes != 0) {
+        gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",
+                          gpm2_input.race_tick_count, in.active_car_count,
+                          (int)gpm2_input.race_safety_stage,
+                          gpm2_input.race_safety_counter);
+    }
+    if (out.safety_car_commentary_events != 0) {
+        gpm2_input_tracef("race_safety_commentary tick=%d events=%d stage=%d counter=%d lastcar=%d genuine=FUN_004abdd0",
+                          gpm2_input.race_tick_count,
+                          out.safety_car_commentary_events,
+                          (int)gpm2_input.race_safety_stage,
+                          gpm2_input.race_safety_counter,
+                          gpm2_input.race_safety_last_car);
+    }
+    if (out.safety_car_terminal_writes != 0) {
+        gpm2_input_tracef("race_safety_terminal tick=%d stage=%d counter=%d lastcar=%d genuine=FUN_004abdd0",
+                          gpm2_input.race_tick_count,
+                          (int)gpm2_input.race_safety_stage,
+                          gpm2_input.race_safety_counter,
+                          gpm2_input.race_safety_last_car);
+    }
     if (out.qualifying_insert_events != 0) {
         int32_t row = out.qualifying_last_position;
         if (row >= 0 && row < gpm2_input.race_qualifying_table.count) {
@@ -9537,8 +9618,10 @@ static void gpm2_boot_race_session_setup(void) {
         }
     }
     }
-    gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d genuine=FUN_00487f10",
-                      seed.matched_cars, seed.consumed_groups);
+    gpm2_input.word66d26a = GPM2_RACE_CAR_COUNT;
+    gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d genuine=FUN_00487f10",
+                      seed.matched_cars, seed.consumed_groups,
+                      (int)gpm2_input.word66d26a);
     /* Normal driving state: grid cars enter state 8 so the per-tick
      * dispatch reaches the movement integration. */
     for (index = 0; index < GPM2_RACE_GRID_SLOTS; index++) {
@@ -11012,6 +11095,24 @@ static void gpm2_boot_session_hub_screen(void) {
     int32_t index;
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
     int32_t bit = 1;
+    /* FUN_0050b100 preprocessing: after the session-preparation call the
+     * oracle stamps every still-participating car (byte +0x514 below eight)
+     * with the current session type. Retired cars already carry type+0x14
+     * and inactive cars carry larger sentinels, so neither is overwritten. */
+    {
+        int32_t car_index;
+        int32_t participation_writes = 0;
+        gpm2_input.byte66d40a = 1;
+        for (car_index = 0; car_index < GPM2_RACE_CAR_COUNT; car_index++) {
+            uint8_t *car = gpm2_input.race_cars[car_index];
+            if (car[0x514] < 8u) {
+                car[0x514] = (uint8_t)type;
+                participation_writes++;
+            }
+        }
+        gpm2_input_tracef("weekend_hub_participation FUN_0050b100 type=%d writes=%d genuine=1",
+                          (int)type, participation_writes);
+    }
     if (type >= 1 && type <= 5) {
         bit = (gpm2_input.byte6b4756 >> (type - 1)) & 1;
     }
@@ -11404,7 +11505,45 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     gpm2_input.byte6b1fac = 0;
     gpm2_input.byte638ba7 = 0;
     gpm2_input_tracef("qualifying_table_reset FUN_00522c70 table=0x6b1ca0 genuine=1");
-    gpm2_input_tracef("race_weekend_session_setup FUN_00480090 dword69c994=%d weather_setup controlled=1", arg);
+    if (arg == 2 || arg == 4 || arg == 8) {
+        /* FUN_00480090 weather/session-state head, byte-pinned at
+         * 0x4800e8-0x480219. The wet-venue flag is current-race record
+         * byte +0x92 (oracle byte 0x006ac4d2; record base 0x006ac440,
+         * corroborated by lap count byte +0x78 at oracle 0x006ac4b8). */
+        int32_t wet_prone = gpm2_input.current_race_record[0x92] == 1;
+        int32_t raceindex = (int32_t)gpm2_input.word69eb24;
+        int32_t roll;
+        uint8_t target = gpm2_input.race_weather_target;
+        gpm2_input.race_tick_word = 0;
+        gpm2_input.race_minute_reset_word = 0;
+        gpm2_input.race_weather_volatility = 0x14;
+        gpm2_input.race_weather_counter = 0;
+        gpm2_input.race_minute_word = 0;
+        if (gpm2_input.dword57b2ee == 0 || gpm2_input.dword57b2e6 == 0 ||
+            ((uint16_t)gpm2_input.word66e508 & 8u) != 0) {
+            roll = (gpm2_msvc_rand(&gpm2_input.race_rng) * 3) / 0x7fff;
+            if (roll == 0 && wet_prone && (raceindex < 3 || raceindex > 10)) {
+                roll = (gpm2_msvc_rand(&gpm2_input.race_rng) * 3) / 0x7fff;
+                target = roll == 0 ? 2 : 1;
+            } else {
+                roll = (gpm2_msvc_rand(&gpm2_input.race_rng) * 5) / 0x7fff;
+                if (roll == 1) {
+                    roll = (gpm2_msvc_rand(&gpm2_input.race_rng) * 3) / 0x7fff;
+                    target = roll == 1 ? 2 : 1;
+                } else {
+                    target = 0;
+                }
+            }
+            gpm2_input.race_weather_target = target;
+            gpm2_input.race_weather_display = target;
+        }
+        gpm2_input_tracef("race_weather_setup FUN_00480090 target=%d current=%d volatility=%d wetflag=%d raceindex=%d genuine=1",
+                          (int)gpm2_input.race_weather_target,
+                          (int)gpm2_input.race_weather_display,
+                          (int)gpm2_input.race_weather_volatility,
+                          wet_prone, raceindex);
+    }
+    gpm2_input_tracef("race_weekend_session_setup FUN_00480090 dword69c994=%d weather_setup genuine=1", arg);
     if (arg == 4 || arg == 8) {
         gpm2_input_tracef("race_weekend_racesetup target=FUN_00489800 controlled=1");
     } else {
@@ -12743,6 +12882,8 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
     gpm2_input.trace = trace;
     gpm2_input.state = state;
     gpm2_input.loader = loader;
+    gpm2_input.race_safety_last_car = -1;
+    gpm2_input.race_rng.seed = 1;
     gpm2_input.boot_stage = GPM2_BOOT_STAGE_NONE;
     memset(gpm2_input.menu_config, 0, sizeof(gpm2_input.menu_config));
     gpm2_input_tracef("startup_asset FUN_00518b30 file=race_30.edy bytes=62840 result=%d",

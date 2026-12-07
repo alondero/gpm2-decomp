@@ -3742,14 +3742,25 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         }
         if (session_kind == 4u && in->normal_in != 0 &&
             in->normal_in->mode4_predispatch != 0) {
+            gpm2_race_mode4_predispatch_in_t mode4_in = *in->normal_in->mode4_predispatch;
             gpm2_race_mode4_predispatch_out_t mode4_out;
-            int32_t mode4_result = gpm2_race_mode4_predispatch(
-                cars[select_out.car_index], in->normal_in->mode4_predispatch,
+            int32_t mode4_result;
+            if (mode4_in.car_prevent_bytes != 0) {
+                mode4_in.car_prevent_byte = mode4_in.car_prevent_bytes[select_out.car_index];
+            }
+            mode4_result = gpm2_race_mode4_predispatch(
+                cars[select_out.car_index], &mode4_in,
                 rng, &mode4_out);
             if (mode4_result < 0) {
                 return -1;
             }
             out->mode4_predispatch_steps++;
+            out->mode4_notification_rolls += mode4_out.notification_rolls;
+            out->mode4_notification_events += mode4_out.notification_events;
+            out->mode4_maneuver_rolls += mode4_out.maneuver_rolls;
+            out->mode4_maneuver_events += mode4_out.maneuver;
+            out->mode4_commentary8_events += mode4_out.commentary8_events;
+            out->mode4_commentary10_events += mode4_out.commentary10_events;
             if (mode4_result == 2) {
                 out->mode4_state85_exits++;
                 continue;

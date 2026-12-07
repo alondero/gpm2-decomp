@@ -422,6 +422,7 @@ typedef struct {
     uint8_t *message_c7;
     int32_t message_busy;
     const uint8_t *tilemap;
+    const uint8_t *car_prevent_bytes;
 } gpm2_race_mode4_predispatch_in_t;
 
 typedef struct {
@@ -3039,6 +3040,12 @@ typedef struct {
     int32_t timer_retired_cars;
     int32_t mode4_predispatch_steps;
     int32_t mode4_state85_exits;
+    int32_t mode4_notification_rolls;
+    int32_t mode4_notification_events;
+    int32_t mode4_maneuver_rolls;
+    int32_t mode4_maneuver_events;
+    int32_t mode4_commentary8_events;
+    int32_t mode4_commentary10_events;
     int32_t pit_swerve_checks;
     int32_t pit_swerve_entries;
     int32_t clock_tick_increments;
