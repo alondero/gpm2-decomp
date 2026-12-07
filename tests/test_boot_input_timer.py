@@ -3495,10 +3495,53 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_gridseed FUN_00487f10 controlled=1",
             "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
             "player_message_prepare FUN_00513600 first=0 second=0 third=1 group=0 display=0 helper489940=1 mirror54dfcc=0 mirror54dfc4=0 mirror54dfc0=1 byte511=0 genuine=1",
-            "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct controlled=1",
+            "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1",
             "race_session_ready ticks=active",
         ],
     )
+
+
+def test_formation_transition_bit_invokes_detailed_516460(boot_exe):
+    """When the stride-0x62 session-control word has bit zero set,
+    FUN_005131c0 must enter the detailed FUN_00516460 branch machine rather
+    than preparing FUN_00513600 or dispatching FUN_00513690."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_TRANSITION_BIT"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        import time as _time
+        for _ in range(3):
+            press_enter(hwnd, 0.3)
+        for _ in range(3):
+            start_running_session(process, hwnd)
+            end_running_session_ok(process, hwnd)
+            _time.sleep(0.2)
+        wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
+        press_enter(hwnd)
+        lines = wait_for_trace(TRACE, "bit_blocked_screen FUN_00516460", process, timeout=8)
+        joined = "\n".join(lines)
+        assert "bit_blocked_screen FUN_00516460 clear71be78=1" in joined
+        assert "player_message_prepare FUN_00513600" not in joined
+    finally:
+        if process.poll() is None:
+            process.terminate()
+        process.wait(timeout=5)
 
 
 def test_weekend_type4_uses_formation_dialog_path(boottrace_process):

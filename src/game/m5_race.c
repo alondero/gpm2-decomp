@@ -5071,7 +5071,7 @@ int32_t gpm2_race_player_message_step(int32_t player_index,
     *in->control_dword_b = 0;
     *in->control_byte = 0;
     out->control_writes = 3;
-    flags = race_record_read_s16(in->flag_table, player_index * 87);
+    flags = race_record_read_s16(in->flag_table, player_index * 98);
     out->flag_reads = 1;
     if ((flags & 1) != 0) {
         out->bit_blocked_events = 1;

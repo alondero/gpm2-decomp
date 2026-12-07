@@ -4174,7 +4174,7 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
     def test_wave50_player_message_step_bytes(self):
         # FUN_005131c0 is inactive only when both signed control words
         # 0x0066d40a and 0x0067d9d6 are zero. Otherwise it clears three
-        # control fields, reads a bit field through the exact player*87 byte
+        # control fields, reads a bit field through the exact player*98 byte
         # scaling chain, either calls FUN_00516460 when bit zero is set, or
         # forwards the three inputs to FUN_00513600 and dispatches the final
         # callback indirectly through FUN_004a20c0 only when FUN_004112e0 is

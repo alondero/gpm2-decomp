@@ -3887,6 +3887,12 @@ static void test_race_player_message_step(void) {
     test_put_s16(flags,2*87,1);
     memset(&out,0,sizeof(out));
     CHECK(gpm2_race_player_message_step(2,4,6,&in,&out)==1);
+    CHECK(out.bit_blocked_events==0 && out.forward_events==1);
+
+    test_put_s16(flags,2*87,0);
+    test_put_s16(flags,2*98,1);
+    memset(&out,0,sizeof(out));
+    CHECK(gpm2_race_player_message_step(2,4,6,&in,&out)==1);
     CHECK(out.bit_blocked_events==1 && out.forward_events==0);
     CHECK(bit_clear==0);
 
@@ -3897,7 +3903,7 @@ static void test_race_player_message_step(void) {
     CHECK(out.inactive_skips==1 && out.control_writes==0);
 
     memset(&out,0,sizeof(out));
-    test_put_s16(flags,2*87,0);
+    test_put_s16(flags,2*98,0);
     in.mode_word=1;
     callback_query.result_byte=1;
     CHECK(gpm2_race_player_message_step(2,4,6,&in,&out)==1);

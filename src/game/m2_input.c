@@ -259,6 +259,11 @@ typedef struct {
     uint8_t byte66d40a;
     uint16_t word67d9d6;
     uint32_t dword67d828;
+    uint32_t dword71be78;
+    uint32_t dword57b2e6;
+    uint32_t dword71875c;
+    int8_t byte67db2b;
+    uint16_t word645d00;
     uint32_t dword54e12c;
     uint32_t dword54dfcc;
     uint32_t dword54dfc4;
@@ -9657,62 +9662,139 @@ static int32_t gpm2_boot_formation_first_available_seat_51bd00(int32_t team) {
  * into 0x54dfcc/0x54dfc4/0x54dfc0 and byte +0x511 of the selected stride-0x606
  * car record copied into dword 0x54dfa4. */
 static void gpm2_boot_player_message_prepare_513600(int32_t first, int32_t second, int32_t third) {
-    int32_t group = first;
-    int32_t display = first * 3 + second;
-    uint8_t byte511 = 0;
-    if (display < 0 || display >= 39) {
-        display = 0;
-    }
-    gpm2_input.dword69c994 = (uint32_t)first;
-    gpm2_input.dword69c998 = (uint32_t)group;
-    gpm2_input.dword69c99c = (uint32_t)display;
-    gpm2_input.dword54dfcc = (uint32_t)first;
-    gpm2_input.dword54dfc4 = (uint32_t)second;
-    gpm2_input.dword54dfc0 = (uint32_t)third;
-    byte511 = gpm2_input.race_cars[display][0x511];
-    gpm2_input.dword54dfa4 = byte511;
-    gpm2_input_tracef("player_message_prepare FUN_00513600 first=%d second=%d third=%d group=%d display=%d helper489940=1 mirror54dfcc=%u mirror54dfc4=%u mirror54dfc0=%u byte511=%u genuine=1",
-                      first, second, third, group, display,
-                      gpm2_input.dword54dfcc, gpm2_input.dword54dfc4,
-                      gpm2_input.dword54dfc0, byte511);
-}
-
-/* FUN_005131c0's visible gate and branch structure. The target screens remain
- * controlled below FUN_00513600, but the state preparation, three resets and
- * branch on the stride-0x62 table word bit are genuine. */
-static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat) {
-    gpm2_race_screen_orchestration_in_t in;
-    gpm2_race_screen_orchestration_out_t out;
-    const char *branch = "inactive";
-    uint32_t word_offset = (uint32_t)team * 0x62u + 0x24u;
+    gpm2_race_player_message_prepare_in_t in;
+    gpm2_race_player_message_prepare_out_t out;
     memset(&in, 0, sizeof(in));
     memset(&out, 0, sizeof(out));
-    in.word_66d40a = gpm2_input.byte66d40a;
-    in.word_67d9d6 = (int16_t)gpm2_input.word67d9d6;
-    in.arg0 = (uint32_t)team;
-    in.arg1 = (uint32_t)seat;
-    in.arg2 = 1;
-    if (word_offset + 1 < sizeof(gpm2_input.session_team_records)) {
-        in.table_word = (uint16_t)(gpm2_input.session_team_records[word_offset] |
-                                   ((uint16_t)gpm2_input.session_team_records[word_offset + 1] << 8));
+    in.group_result = first;
+    in.cars_flat = &gpm2_input.race_cars[0][0];
+    in.current_car = (int16_t)gpm2_input.dword69c99c;
+    in.team_records = &gpm2_input.race_cars[0][0];
+    in.player_dword = &gpm2_input.dword69c994;
+    in.group_dword = &gpm2_input.dword69c998;
+    in.display_dword = &gpm2_input.dword69c99c;
+    in.mirror_player_dword = &gpm2_input.dword54dfcc;
+    in.mirror_second_dword = &gpm2_input.dword54dfc4;
+    in.mirror_third_dword = &gpm2_input.dword54dfc0;
+    in.team_byte_dword = &gpm2_input.dword54dfa4;
+    if (gpm2_race_player_message_prepare(first, second, third, &in, &out) != 1) {
+        gpm2_input_tracef("player_message_prepare FUN_00513600 first=%d second=%d third=%d error=1",
+                          first, second, third);
+        return;
     }
-    if (gpm2_race_control_transition(&in, &out) == 1 && out.resets == 3) {
-        gpm2_input.dword67d828 = 0;
-        gpm2_input.dword54e12c = 0;
-        gpm2_input.byte67db2a = 0;
+    gpm2_input_tracef("player_message_prepare FUN_00513600 first=%d second=%d third=%d group=%u display=%u helper489940=1 mirror54dfcc=%u mirror54dfc4=%u mirror54dfc0=%u byte511=%u genuine=1",
+                      first, second, third,
+                      gpm2_input.dword69c998, gpm2_input.dword69c99c,
+                      gpm2_input.dword54dfcc, gpm2_input.dword54dfc4,
+                      gpm2_input.dword54dfc0, gpm2_input.dword54dfa4);
+}
+
+/* FUN_004449a0 scans forward from the current team for the next stride-3704
+ * team record whose first byte is one, returning zero when none exists. */
+static int32_t gpm2_boot_next_type1_4449a0(uint32_t current) {
+    int32_t index = (int32_t)current;
+    do {
+        index++;
+        if (index >= 0 && index <= 13 && gpm2_input.team_records[index][0] == 1) {
+            return index;
+        }
+    } while (index < 13);
+    return 0;
+}
+
+static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t third);
+
+/* FUN_00516460 through the genuine native branch machine. The leaf screen
+ * renderers remain controlled boundaries, but the network forwarding,
+ * presenter/display-copy selection, duplicate translation scan and final
+ * recursive player-message transition now follow the pinned oracle ordering. */
+static void gpm2_boot_bit_blocked_screen_516460(void) {
+    gpm2_race_bit_blocked_screen_in_t in;
+    gpm2_race_bit_blocked_screen_out_t out;
+    int32_t translated;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    translated = gpm2_boot_next_type1_4449a0(gpm2_input.dword69c994);
+    in.clear_dword = &gpm2_input.dword71be78;
+    in.network_a = gpm2_input.dword57b2ee;
+    in.network_b = gpm2_input.dword57b2e6;
+    in.network_word = gpm2_input.word6dc7e0;
+    in.refresh_byte = gpm2_input.byte67db2b;
+    in.inactive_gate_dword = gpm2_input.dword71875c;
+    in.network_tail_byte = &gpm2_input.byte67d9c6;
+    in.mode_byte = (uint8_t)gpm2_input.byte66dc37;
+    in.flags_word = gpm2_input.word66e508;
+    in.display_value = gpm2_input.dword69c99c;
+    in.display_word = (int16_t *)&gpm2_input.word645d00;
+    in.final_byte_a = &gpm2_input.byte66d268;
+    in.final_byte_b = &gpm2_input.byte715080;
+    in.selector_dword = &gpm2_input.dword69c994;
+    in.translate_result = translated;
+    if (gpm2_race_bit_blocked_screen_step(&in, &out) != 1) {
+        gpm2_input_tracef("bit_blocked_screen FUN_00516460 error=1");
+        return;
     }
-    if (out.control_calls != 0) {
-        gpm2_boot_player_message_prepare_513600(team, seat, 1);
+    gpm2_input_tracef("bit_blocked_screen FUN_00516460 clear71be78=%d network_forward=%d network_inactive=%d network_alternate=%d presenter=%d translate_calls=%d display_copy=%d final_message=%d translated=%d",
+                      out.initial_clears, out.network_forward_events,
+                      out.network_inactive_events, out.network_alternate_events,
+                      out.presenter_events, out.translate_calls,
+                      out.display_copy_events, out.final_message_events,
+                      translated);
+    if (out.final_message_events != 0) {
+        gpm2_input_tracef("bit_blocked_recursion target=FUN_005131c0 team=%d seat=0 arg=1",
+                          out.final_message_args[0]);
+        gpm2_boot_formation_begin_5131c0(out.final_message_args[0], 0, 1);
     }
-    if (out.helper516460 != 0) {
+}
+
+/* FUN_005131c0 through the genuine native transition model: inactive only
+ * when both signed control words are zero, three control fields cleared,
+ * stride-0x62 flag bit selects FUN_00516460, otherwise FUN_00513600 prepares
+ * the player-message state before the direct/deferred FUN_00513690 dispatch. */
+static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t third) {
+    gpm2_race_player_message_step_in_t in;
+    gpm2_race_player_message_step_out_t out;
+    const char *branch = "inactive";
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    {
+        const char *bit_env = getenv("GPM2_BOOT_TEST_TRANSITION_BIT");
+        if (bit_env != 0 && bit_env[0] != 0 && team >= 0 && team < 13) {
+            uint32_t off = (uint32_t)team * 0x62u + 0x24u;
+            uint16_t value = (uint16_t)(gpm2_input.session_team_records[off] |
+                                        ((uint16_t)gpm2_input.session_team_records[off + 1] << 8));
+            value = (uint16_t)(value | 1u);
+            gpm2_input.session_team_records[off] = (uint8_t)value;
+            gpm2_input.session_team_records[off + 1] = (uint8_t)(value >> 8);
+        }
+    }
+    in.screen_word = (int16_t)gpm2_input.byte66d40a;
+    in.mode_word = (int16_t)gpm2_input.word67d9d6;
+    in.control_dword_a = &gpm2_input.dword67d828;
+    in.control_dword_b = &gpm2_input.dword54e12c;
+    in.control_byte = &gpm2_input.byte67db2a;
+    in.flag_table = &gpm2_input.session_team_records[0x24];
+    in.callback_query = 0;
+    in.bit_blocked_screen = 0;
+    in.prepare = 0;
+    in.callback_query_result = 0;
+    if (gpm2_race_player_message_step(team, seat, third, &in, &out) != 1) {
+        gpm2_input_tracef("formation_begin FUN_005131c0 team=%d seat=%d error=1", team, seat);
+        return;
+    }
+    if (out.bit_blocked_events != 0) {
         branch = "FUN_00516460";
-    } else if (out.helper513690_direct != 0) {
-        branch = "FUN_00513690_direct";
-    } else if (out.callback513690 != 0) {
-        branch = "FUN_004a20c0(FUN_00513690)";
+        gpm2_boot_bit_blocked_screen_516460();
+    } else if (out.forward_events != 0) {
+        gpm2_boot_player_message_prepare_513600(team, seat, third);
+        if (out.indirect_dispatches != 0) {
+            branch = "FUN_004a20c0(FUN_00513690)";
+        } else {
+            branch = "FUN_00513690_direct";
+        }
     }
-    gpm2_input_tracef("formation_begin FUN_005131c0 team=%d seat=%d resets=%d branch=%s controlled=1",
-                      team, seat, out.resets, branch);
+    gpm2_input_tracef("formation_begin FUN_005131c0 team=%d seat=%d resets=%d branch=%s detailed=1",
+                      team, seat, out.control_writes, branch);
 }
 
 static void gpm2_boot_session_hub_action(void) {
@@ -9749,7 +9831,7 @@ static void gpm2_boot_session_hub_action(void) {
             gpm2_input_tracef("formation_start FUN_0051bd00 team=%d seat=%d participation=%u",
                               formation_team, formation_seat,
                               gpm2_input.race_cars[formation_team * 3 + formation_seat][0x514]);
-            gpm2_boot_formation_begin_5131c0(formation_team, formation_seat);
+            gpm2_boot_formation_begin_5131c0(formation_team, formation_seat, 1);
             gpm2_boot_race_session_start();
             gpm2_input_tracef("race_session_ready ticks=active");
             return;
