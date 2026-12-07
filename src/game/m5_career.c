@@ -1945,9 +1945,12 @@ void gpm2_track_characteristic_bounds(const uint8_t *track_table,
 void gpm2_init_fixture_order(int16_t fixture_order[20]) {
     /* Live-oracle opening-career memory at 0x0069cf0e: sixteen signed words
      * ordering the twenty historical venue records into the 1996 calendar.
-     * Record 15 is Melbourne, which makes it the first race. The writer that
-     * derives this table is still undecoded; this is the fixed fresh-career
-     * result observed before any user input. */
+     * Record 15 is Melbourne, which makes it the first race. This is not a
+     * runtime-generated opening permutation: byte-pinned FUN_004adb60 reads
+     * the first 0x60-byte .gcf career block from file offset 0x12 into
+     * 0x0069ced0, and the supplied DEFAULTS.GCF carries this exact word
+     * sequence at file offset 0x50. The fixed values remain the shell's
+     * controlled fallback until that loader is integrated. */
     static const int16_t opening_order[16] = {
         15, 0, 1, 12, 2, 4, 3, 5, 6, 7, 8, 16, 9, 10, 11, 14
     };
