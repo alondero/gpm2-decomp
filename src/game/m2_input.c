@@ -1581,9 +1581,9 @@ static void gpm2_input_mouse_move(void) {
 
     /* Captured type-10 drag controls are abandoned when the hit control
      * changes: input state 3 is reported through the screen callback and the
-     * active index resets to the sentinel. The oracle does not return here;
-     * with drag bit 0x10 set, the fall-through can immediately acquire a
-     * type-10 target under the same mouse position. */
+     * active index resets to the sentinel. The byte-pinned oracle then jumps
+     * directly to the function epilogue, so acquisition of another type-10
+     * target can only occur on a later mouse-move dispatch. */
     if (active != GPM2_CONTROL_SENTINEL && active < gpm2_input.control_count &&
         gpm2_input.controls[active].type == 10 && hit != active) {
         gpm2_input.input_state = 3;
@@ -1591,6 +1591,7 @@ static void gpm2_input_mouse_move(void) {
             gpm2_input.action_callback();
         }
         gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+        return;
     }
 
     /* While drag mode bit 0x10 is set and there is no valid captured control,
@@ -12481,6 +12482,10 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
             gpm2_input.input_flags |= 0x10;
             state->mouse_x = 525;
             state->mouse_y = 310;
+            gpm2_input_mouse_move();
+            gpm2_input_tracef("type10_drag_transfer_abandoned active=%d input_state=%d target=%d",
+                              gpm2_input.active_control, gpm2_input.input_state,
+                              drag_target);
             gpm2_input_mouse_move();
             gpm2_input_tracef("type10_drag_transfer active=%d input_state=%d target=%d",
                               gpm2_input.active_control, gpm2_input.input_state,

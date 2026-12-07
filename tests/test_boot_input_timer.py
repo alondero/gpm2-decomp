@@ -6539,6 +6539,7 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "control_create index=14 type=1 id=61 left=520 top=300",
             "controltest_action input_state=5 active=13",
             "controltest_action input_state=3 active=13",
+            "type10_drag_transfer_abandoned active=9999 input_state=3 target=14",
             "controltest_action input_state=1 active=14",
             "type10_drag_transfer active=14 input_state=1 target=14",
             "control_redraw index=15 type=11 flags=0 sprite=0 image=0",
