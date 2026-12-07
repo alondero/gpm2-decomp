@@ -34,6 +34,9 @@
 #define GPM2_BOOT_STAGE_TITLE 5
 #define GPM2_BOOT_STAGE_MENU_BOUNDARY 6
 
+static uint8_t gpm2_panel_remap[0x1000];
+static int32_t gpm2_type3_source_valid = 0;
+
 typedef void (*gpm2_input_callback_t)(void);
 
 typedef struct {
@@ -557,6 +560,7 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
                                     int32_t close_timer1) {
     memset(gpm2_input.controls, 0, sizeof(gpm2_input.controls));
     gpm2_input.control_count = 1;
+    gpm2_type3_source_valid = 0;
     /* The oracle registration FUN_0044e120 initializes control zero as a
      * type-4 immediate-activation strip: left 10, top 0, right 0xe5,
      * bottom 0x13 (byte-pinned record writes), reaching each screen's
@@ -816,17 +820,118 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
     return index;
 }
 
+static void gpm2_panel_load_remaps(void);
+static void gpm2_control_text_draw(const char *text, int32_t x, int32_t y, uint8_t colour);
+static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, int32_t bottom);
+
+static uint8_t gpm2_type3_source[GPM2_FRAMEBUFFER_BYTES];
+
+static void gpm2_type3_line_draw(int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t color) {
+    uint8_t *screen;
+    int32_t x, y, t;
+    if (gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (screen == 0) return;
+    if (x1 > x2) { t = x1; x1 = x2; x2 = t; }
+    if (y1 > y2) { t = y1; y1 = y2; y2 = t; }
+    for (y = y1; y <= y2; y++) {
+        if (y < 0 || y >= GPM2_PAINT_ROWS) continue;
+        for (x = x1; x <= x2; x++) {
+            if (x >= 0 && x < GPM2_SCREEN_WIDTH) screen[y * GPM2_SCREEN_WIDTH + x] = (uint8_t)color;
+        }
+    }
+}
+
+static void gpm2_type3_fill(int32_t index, int32_t x, int32_t y,
+                            int32_t width, int32_t height, int32_t copy_only) {
+    uint8_t *screen;
+    int32_t row, column;
+    if (copy_only) {
+        gpm2_input_tracef("type3_row_fill index=%d x=%d y=%d width=%d height=%d copy=1",
+                          index, x, y, width, height);
+    } else {
+        gpm2_input_tracef("type3_row_fill index=%d x=%d y=%d width=%d height=%d remap=0x700",
+                          index, x, y, width, height);
+    }
+    if (width <= 0 || height <= 0 || gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (screen == 0) return;
+    if (!gpm2_type3_source_valid) {
+        memcpy(gpm2_type3_source, screen, GPM2_FRAMEBUFFER_BYTES);
+        gpm2_type3_source_valid = 1;
+    }
+    if (!copy_only) gpm2_panel_load_remaps();
+    for (row = 0; row < height; row++) {
+        int32_t py = y + row;
+        if (py < 0 || py >= GPM2_PAINT_ROWS) continue;
+        for (column = 0; column < width; column++) {
+            int32_t px = x + column, offset;
+            uint8_t value;
+            if (px < 0 || px >= GPM2_SCREEN_WIDTH) continue;
+            offset = py * GPM2_SCREEN_WIDTH + px;
+            value = gpm2_type3_source[offset];
+            screen[offset] = copy_only ? value : gpm2_panel_remap[0x700 + value];
+        }
+    }
+}
+
+static void gpm2_type3_border_line(int32_t index, int32_t x1, int32_t y1,
+                                   int32_t x2, int32_t y2, int32_t color) {
+    gpm2_input_tracef("type3_row_border_line index=%d x1=%d y1=%d x2=%d y2=%d color=%d",
+                      index, x1, y1, x2, y2, color);
+    gpm2_type3_line_draw(x1, y1, x2, y2, color);
+}
+
+/* FUN_00470430. The backing-screen snapshot prevents repeated edit redraws
+ * from remapping their own output; bit 2 presents the exact row rectangle. */
+static void gpm2_input_type3_draw_text(int32_t index, const char *text, int32_t flags) {
+    int32_t x0 = gpm2_input.row_left, y0 = gpm2_input.row_top;
+    int32_t x1 = gpm2_input.row_right, y1 = gpm2_input.row_bottom;
+    int32_t tx = gpm2_input.row_text_left, ty = gpm2_input.row_text_y;
+    if (text == 0) return;
+    if ((flags & 0x100) != 0) gpm2_type3_fill(index, x0 + 1, y0, x1 - x0, y1 - y0, 1);
+    else if ((flags & 0x20) == 0) gpm2_type3_fill(index, x0 + 1, y0, x1 - x0, y1 - y0, 0);
+    if ((flags & 0x80) == 0) {
+        int32_t outer = (flags & 1) != 0 ? 0x0b : 0x0a;
+        int32_t inner = (flags & 1) != 0 ? 0x0a : 0x0b;
+        gpm2_type3_border_line(index, x0, y0, x1, y0, outer);
+        gpm2_type3_border_line(index, x1, y0, x1, y1, outer);
+        gpm2_type3_border_line(index, x1, y1, x0, y1, inner);
+        gpm2_type3_border_line(index, x0, y1, x0, y0, inner);
+    }
+    if ((flags & 0x100) != 0) gpm2_type3_fill(index, tx, ty + 0x0c, x1 - x0, 1, 1);
+    else if ((flags & 0x20) == 0) gpm2_type3_fill(index, tx, ty, x1 - tx, 1, 0);
+    if ((flags & 4) != 0) {
+        int32_t caret_x = tx, extra, cursor;
+        size_t length = strlen(text);
+        for (cursor = 0; cursor < gpm2_input.row_cursor; cursor++)
+            caret_x += gpm2_ui_font_width_404210((uint8_t)text[cursor]);
+        extra = (int32_t)length <= gpm2_input.row_cursor ? 5 :
+            gpm2_ui_font_width_404210((uint8_t)text[gpm2_input.row_cursor]);
+        gpm2_input_tracef("type3_row_caret index=%d x1=%d x2=%d y=%d color=11",
+                          index, caret_x, caret_x + extra, ty + 0x0c);
+        gpm2_type3_line_draw(caret_x, ty + 0x0c, caret_x + extra, ty + 0x0c, 0x0b);
+    }
+    gpm2_input_tracef("type3_row_text index=%d x=%d y=%d font=0 color=11 text='%s'",
+                      index, tx, ty, text);
+    gpm2_control_text_draw(text, tx, ty, 0x0b);
+    if ((flags & 2) != 0) {
+        gpm2_input_tracef("type3_row_present index=%d left=%d top=%d right=%d bottom=%d",
+                          index, x0, y0, x1, y1);
+        gpm2_control_present_rect(x0, y0, x1, y1);
+    }
+}
+
 /* FUN_0046f600 row-control creation. The oracle first creates a type-4
  * pixel rectangle through FUN_0044e800, copies the row text into the newest
  * control's parallel text slot, then mutates the record into a type-3 row and
  * stores its row-specific metadata, then establishes the FUN_0046f3a0 row
- * context. FUN_00470430 row text rendering remains controlled. */
-/* FUN_0046f3a0. This establishes the shared type-3 row context before the
- * rendering helper; FUN_00470430 text rendering remains a controlled boundary. */
+ * context. FUN_0046f3a0 invokes FUN_00470430 immediately. */
+/* FUN_0046f3a0. This establishes the shared type-3 row context and renders
+ * the supplied row text through FUN_00470430 before returning. */
 static void gpm2_input_type3_row_context(int32_t index, int32_t max_length,
                                          const char *text, int32_t render_flags) {
     gpm2_input_control_t *control;
-    (void)text;
     if (index < 0 || index >= gpm2_input.control_count) {
         return;
     }
@@ -840,6 +945,12 @@ static void gpm2_input_type3_row_context(int32_t index, int32_t max_length,
     gpm2_input.row_max_length = max_length;
     gpm2_input.row_editing = 0;
     gpm2_input.row_render_flags = render_flags;
+    gpm2_input_type3_draw_text(index, text, render_flags);
+    gpm2_input_tracef("type3_row_render index=%d flags=%d clear=%d border=%d text_x=%d text_y=%d color=11 text='%s' cursor=%d present=%d",
+                      index, render_flags, (render_flags & 0x20) == 0 ? 1 : 0,
+                      (render_flags & 0x80) == 0 ? 1 : 0,
+                      gpm2_input.row_text_left, gpm2_input.row_text_y, text,
+                      (render_flags & 4) != 0 ? 1 : 0, (render_flags & 2) != 0 ? 1 : 0);
 }
 
 static int32_t gpm2_input_control_create_type3_row(int32_t left, int32_t top,
@@ -981,6 +1092,7 @@ static void gpm2_input_type3_edit_render_trace(int32_t completion) {
         gpm2_input.row_edit_index < gpm2_input.control_count) {
         text = gpm2_input.controls[gpm2_input.row_edit_index].text;
     }
+    gpm2_input_type3_draw_text(gpm2_input.row_edit_index, text, flags);
     gpm2_input_tracef("type3_edit_render flags=%d clear=%d border=%d text_x=%d text_y=%d color=11 text='%s' cursor_position=%d cursor_visible=%d present=%d",
                       flags,
                       (flags & 0x20) == 0 ? 1 : 0,
@@ -2671,7 +2783,6 @@ static void gpm2_boot_difficulty_draw(void) {
 }
 
 
-static uint8_t gpm2_panel_remap[0x1000];
 static int32_t gpm2_panel_remap_loaded = 0;
 static uint8_t gpm2_panel_scratch[0x400];
 
@@ -2801,7 +2912,12 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
         } else if (control->type == 0x11) {
             gpm2_input_tracef("control_redraw_type17 index=%d source=651b80 controlled=1", index);
         } else if (control->type == 3) {
-            gpm2_input_tracef("control_redraw_row index=%d renderer=FUN_0046f3a0 controlled=1", index);
+            gpm2_input_type3_row_context(index, control->text_x, control->text, control->draw_mode);
+            if ((flags & 4) == 0) {
+                gpm2_control_present_rect(control->left, control->top,
+                                          control->right2, control->bottom + 1);
+            }
+            return;
         } else if (control->type == 11) {
             gpm2_input_tracef("control_redraw_list index=%d renderer=FUN_0044ac50 controlled=1", index);
         } else if (control->type == (int32_t)0xffff8000) {
@@ -11611,26 +11727,6 @@ static void gpm2_boot_quick_start_action(void){
     }
 }
 
-/* FUN_00470430 semantic trace slice. The low render flags select whether the
- * interior is cleared, the border form, cursor/selection drawing and immediate
- * presentation. Colour 11 is used for the row text in the quick-start path. */
-static void gpm2_input_type3_render_trace(int32_t index) {
-    int32_t flags;
-    const char *text;
-    if (index < 0 || index >= gpm2_input.control_count) {
-        return;
-    }
-    flags = gpm2_input.row_render_flags;
-    text = gpm2_input.controls[index].text;
-    gpm2_input_tracef("quick_start_driver_row_render index=%d flags=%d clear=%d border=%d text_x=%d text_y=%d color=11 text='%s' cursor=%d present=%d",
-                      index, flags,
-                      (flags & 0x20) == 0 ? 1 : 0,
-                      (flags & 0x80) == 0 ? 1 : 0,
-                      gpm2_input.row_text_left, gpm2_input.row_text_y, text,
-                      (flags & 4) != 0 ? 1 : 0,
-                      (flags & 2) != 0 ? 1 : 0);
-}
-
 static void gpm2_boot_quick_start_trace_control(int32_t index) {
     gpm2_input_control_t *control;
     if (index < 0 || index >= gpm2_input.control_count) {
@@ -11716,7 +11812,6 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
                       index, (unsigned int)strlen(gpm2_input.controls[index].text),
                       gpm2_input.controls[index].text);
-    gpm2_input_type3_render_trace(index);
     index = gpm2_input_control_create_type3_row(
         0xa6, 0x68, 299, 0x7b, 0x11, 0x11,
         gpm2_quick_principal_name(gpm2_career_record_byte(0, GPM2_TEAM_RECORD_PRINCIPAL)), 8);
@@ -11729,7 +11824,6 @@ static void gpm2_boot_quick_start_entry(void) {
     gpm2_input_tracef("quick_start_driver_row_text index=%d len=%u text='%s'",
                       index, (unsigned int)strlen(gpm2_input.controls[index].text),
                       gpm2_input.controls[index].text);
-    gpm2_input_type3_render_trace(index);
     index = gpm2_input_control_create_core(3, "Change Logo", 0xa6, 0x8c, 3, 0x6c, 8, 0, 0);
     gpm2_boot_quick_start_trace_control(index);
     index = gpm2_input_control_create_core(3, "Select Team", 0x1c, 0x8c, 4, 0x73, 1, 0, 0);
@@ -12124,6 +12218,7 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
         gpm2_input_type3_edit_key(0xbc);
         gpm2_input_type3_edit_key('2');
         gpm2_input_type3_edit_key(VK_RETURN);
+        gpm2_control_redraw(numeric_row, 0);
     }
     {
         int32_t text_type2 = gpm2_input_control_create_core(
