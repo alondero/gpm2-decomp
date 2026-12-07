@@ -288,6 +288,8 @@ typedef struct {
     uint16_t word651b48;
     uint32_t dword66d3b8;
     uint32_t dword638cf4;
+    uint32_t dword651108;
+    uint32_t dword66d1a8;
     int32_t race_session_started;
     int32_t race_session_dialog_kind;
     uint32_t dword71b944;
@@ -9807,6 +9809,54 @@ static void gpm2_boot_race_session_start(void) {
     gpm2_input_timer1_set(gpm2_boot_race_tick, "FUN_0048b2a0", divisor, 0);
 }
 
+/* FUN_004823f0 integration. The shell projects its control records into the
+ * oracle 64-byte layout needed by the native reconstruction, then performs
+ * the returned race_30.edy cell draws in oracle order. In the ordinary
+ * free-practice population only the id-0x1d start/pause control exists; the
+ * other five lookups genuinely miss. */
+static void gpm2_boot_race_control_strip_redraw(void) {
+    static const int32_t ids[GPM2_RACE_CONTROL_STRIP_COUNT] = {0x0b,0x0a,0x0c,0x1b,0x10,0x1d};
+    uint8_t records[GPM2_CONTROL_MAX * GPM2_RACE_CONTROL_RECORD_STRIDE];
+    gpm2_race_control_strip_redraw_in_t in;
+    gpm2_race_control_strip_redraw_out_t out;
+    int32_t slot, index;
+    memset(&in,0,sizeof(in));
+    memset(records,0,sizeof(records));
+    for(index=0;index<gpm2_input.control_count;index++) {
+        uint8_t *record=records+index*GPM2_RACE_CONTROL_RECORD_STRIDE;
+        memcpy(record,&gpm2_input.controls[index].left,4);
+        memcpy(record+4,&gpm2_input.controls[index].top,4);
+        record[0x38]=(uint8_t)gpm2_input.controls[index].disabled;
+    }
+    for(slot=0;slot<GPM2_RACE_CONTROL_STRIP_COUNT;slot++) {
+        in.lookup_results[slot]=-1;
+        for(index=0;index<gpm2_input.control_count;index++) {
+            if(gpm2_input.controls[index].id==ids[slot]) { in.lookup_results[slot]=index; break; }
+        }
+    }
+    in.freeze_word=(int16_t)gpm2_input.byte66d40a;
+    in.busy_dword=gpm2_input.dword651108;
+    in.network_mode=gpm2_input.dword57b2ee;
+    in.network_secondary=gpm2_input.dword57b2e6;
+    in.network_flags=gpm2_input.word66e508;
+    in.control_records=records;
+    in.control_record_count=gpm2_input.control_count;
+    if(gpm2_race_control_strip_redraw(0,1,&gpm2_input.dword66d1a8,&in,&out)<=0) {
+        if(out.deferred_writes) gpm2_input_tracef("race_control_strip_defer dword66d1a8=1");
+        return;
+    }
+    for(index=0;index<out.draw_calls;index++) {
+        const gpm2_race_control_strip_draw_t *draw=&out.draws[index];
+        gpm2_input_tracef("race_control_strip_draw control=0x%x cell=0x%x x=%d y=%d repaint=%d",
+                          draw->control_id,draw->cell_index,draw->x,draw->y,draw->repaint);
+        gpm2_control_sprite_blit(draw->cell_index,draw->x,draw->y,draw->width,draw->height,
+                                 gpm2_race30_sheet,1);
+        if(draw->repaint) {
+            gpm2_control_present_rect(draw->x,draw->y,draw->x+draw->width-1,draw->y+draw->height-1);
+        }
+    }
+}
+
 /* FUN_004875c0 state prefix. The detailed network/type-specific middle is
  * controlled here, but the oracle's entry writes and trailing mode-bit ORs
  * are required for cross-session resume behaviour. */
@@ -9815,6 +9865,7 @@ static void gpm2_boot_session_sim_start_4875c0(void) {
     gpm2_input.dword638cf4 = 1;
     gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
     gpm2_boot_race_session_start();
+    gpm2_boot_race_control_strip_redraw();
 }
 
 /* FUN_0050bf00/FUN_0050bf20 - the race-weekend launcher and body. The
@@ -10028,6 +10079,9 @@ static void gpm2_boot_race_session_pause(void) {
         gpm2_input.dword638cf4 = was_running ? 1 : 0;
     }
     gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 & ~0x100u);
+    if (gpm2_input.draw_callback == gpm2_boot_event_detail_draw_stub) {
+        gpm2_boot_race_control_strip_redraw();
+    }
     gpm2_input.race_session_active = 0;
     gpm2_input_timer1_close_slot0();
     if (gpm2_input.race_session_started == 2) {

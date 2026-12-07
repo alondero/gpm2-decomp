@@ -3110,8 +3110,10 @@ def test_session_start_control_pauses_and_end_dialog_cancel_resumes(boottrace_pr
         lines,
         [
             "race_session_action FUN_00483730 case=0x1d start_sim genuine=1",
+            "race_control_strip_draw control=0x1d cell=0x25 x=580 y=429 repaint=1",
             "race_session_action FUN_00483730 case=0x1d pause_sim genuine=1",
             "race_session_pause FUN_00487760 clear_modebit=0x100 close_timer genuine=1",
+            "race_control_strip_draw control=0x1d cell=0x24 x=580 y=429 repaint=1",
         ],
     )
     press_enter(hwnd)
