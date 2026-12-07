@@ -9923,7 +9923,7 @@ static void gpm2_boot_race_session_setup(void) {
     session_init_result = gpm2_race_session_race_init486220(
         gpm2_input.race_cars, (uint8_t)gpm2_input.byte66dc37,
         gpm2_input.word66e508, gpm2_input.byte66d268,
-        gpm2_input.race_track.track_length, team_controls, 0, 0,
+        gpm2_input.race_track.track_length, team_controls, 0, 0, 0,
         &session_init);
     if (session_init_result == 1) {
         gpm2_input.race_release_interval = (int16_t)session_init.release_interval;

@@ -3438,6 +3438,33 @@ int32_t gpm2_race_participation_eligibility489540(
     const uint8_t *driver_records,
     const uint8_t *component_table);
 
+typedef struct {
+    const int16_t *ttd_words;
+    const uint8_t *session_flag_bytes;
+    const uint8_t *table680f90;
+    const uint8_t *table6907e0;
+    uint8_t *car_word_rows;
+    const gpm2_track_t *track;
+} gpm2_race_setup_init48a090_in_t;
+
+typedef struct {
+    int32_t position_writes;
+    int32_t pitbox_positioning_calls;
+    int32_t setup_word_pairs;
+    int32_t timing_words_cleared;
+    int32_t sample_blocks_cleared;
+    int16_t ordering_write;
+} gpm2_race_setup_init48a090_out_t;
+
+/* FUN_0048a090 per-car non-race setup initialisation. The two component
+   tables and the four session flag bytes remain controlled inputs. The
+   positioning table is the genuine TTD word table at 0x00638bb0. */
+int32_t gpm2_race_setup_initialize48a090(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                         int32_t car_index,
+                                         uint8_t session_kind,
+                                         const gpm2_race_setup_init48a090_in_t *in,
+                                         gpm2_race_setup_init48a090_out_t *out);
+
 int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                           uint8_t session_kind,
                                           uint16_t network_flags,
@@ -3446,6 +3473,7 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
                                           const uint8_t team_control_bytes[GPM2_RACE_TEAM_COUNT],
                                           int8_t weather_a,
                                           int8_t weather_b,
+                                          const gpm2_race_setup_init48a090_in_t *setup_init,
                                           gpm2_race_session_race_init_out_t *out);
 
 int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],

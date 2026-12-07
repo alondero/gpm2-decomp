@@ -8328,6 +8328,48 @@ static void test_race_team_car_resolution4a1f20(void) {
     CHECK(gpm2_race_team_car_resolution(cars,0,13,-1)==-1);
 }
 
+
+static void test_race_setup_initialize48a090(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t flags[4]={1,0,7,3};
+    uint8_t table_a[504];
+    uint8_t table_b[504];
+    uint8_t rows[GPM2_RACE_CAR_COUNT*14];
+    int16_t ttd[0x87];
+    gpm2_track_t track;
+    gpm2_race_setup_init48a090_in_t in;
+    gpm2_race_setup_init48a090_out_t out;
+    int32_t i;
+    memset(cars,0,sizeof(cars)); memset(table_a,0,sizeof(table_a));
+    memset(table_b,0,sizeof(table_b)); memset(rows,0xff,sizeof(rows));
+    memset(ttd,0,sizeof(ttd)); memset(&track,0,sizeof(track));
+    memset(&in,0,sizeof(in)); memset(&out,0,sizeof(out));
+    for(i=0;i<5;i++) ttd[0x82+i]=(int16_t)(100+i);
+    for(i=0;i<6;i++) {
+        table_a[i*2]=(uint8_t)(0x30+i);
+        table_b[i*2]=(uint8_t)(0x40+i);
+    }
+    table_b[10]=0x05; table_b[11]=0x01;
+    track.pit_lane_length=100;
+    track.pit_rows[20].x=50; track.pit_rows[20].y=60; track.pit_rows[20].heading=3;
+    track.team_pitbox_positions[0]=20;
+    test_put_s16(cars[0],0x24,0); cars[0][0x26]=0;
+    test_put_s16(cars[0],0x4fc,61); test_put_s16(cars[0],0x4fe,2); test_put_s16(cars[0],0x500,3);
+    in.ttd_words=ttd; in.session_flag_bytes=flags; in.table680f90=table_a;
+    in.table6907e0=table_b; in.car_word_rows=rows; in.track=&track;
+    CHECK(gpm2_race_setup_initialize48a090(cars,0,2,&in,&out)==1);
+    CHECK(out.position_writes==5 && out.pitbox_positioning_calls==1 && out.setup_word_pairs==6);
+    CHECK(test_s16_at(cars[0],0x04)==100 && test_s16_at(cars[0],0x62)==104);
+    CHECK(cars[0][0x5e]==1 && cars[0][0x5f]==0xff && cars[0][0x60]==7 && cars[0][0x61]==3);
+    CHECK(test_s16_at(cars[0],0x578)==21 && test_s16_at(cars[0],0x4e2)==0 && test_s16_at(cars[0],0x4ea)==0);
+    CHECK(test_s16_at(cars[0],0x4f4)==61 && test_s16_at(cars[0],0x4f6)==2 && test_s16_at(cars[0],0x4f8)==3);
+    CHECK(test_s16_at(cars[0],0x3a)==0x30 && test_s16_at(cars[0],0x52)==0x30);
+    CHECK(test_s16_at(cars[0],0x2e)==0x40 && test_s16_at(cars[0],0x46)==0x40);
+    CHECK(out.ordering_write==0x100 && test_s16_at(cars[0],0x0c)==0x100 && test_s16_at(cars[0],0x10)==0x100);
+    CHECK(test_s16_at(cars[0],0x12)==-1 && rows[0]==0 && rows[7]==0 && rows[8]==0xff);
+    CHECK(cars[0][0x82]==0 && cars[0][0x15e]==0 && cars[0][0x2b2]==0 && cars[0][0x38e]==0);
+}
+
 static void test_race_session_race_init486220(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     gpm2_race_session_race_init_out_t out;
@@ -8345,7 +8387,7 @@ static void test_race_session_race_init486220(void) {
     {
         uint8_t controls[GPM2_RACE_TEAM_COUNT];
         memset(controls,0,sizeof(controls));
-        CHECK(gpm2_race_session_race_init486220(cars,5,0,0,4344,controls,0,0,&out)==1);
+        CHECK(gpm2_race_session_race_init486220(cars,5,0,0,4344,controls,0,0,0,&out)==1);
     }
     CHECK(out.cars_scanned==GPM2_RACE_CAR_COUNT && out.active_initialized==2 && out.inactive_marked==37);
     CHECK(out.weather_reset_cars==GPM2_RACE_CAR_COUNT && out.car_bound==GPM2_RACE_CAR_COUNT);
@@ -8369,7 +8411,7 @@ static void test_race_session_race_init486220(void) {
         uint8_t controls[GPM2_RACE_TEAM_COUNT];
         memset(controls,0,sizeof(controls));
         controls[0]=1;
-        CHECK(gpm2_race_session_race_init486220(cars,2,0,0,3900,controls,0,0,&out)==1);
+        CHECK(gpm2_race_session_race_init486220(cars,2,0,0,3900,controls,0,0,0,&out)==1);
     }
     CHECK(out.cars_scanned==GPM2_RACE_CAR_COUNT && out.active_initialized==GPM2_RACE_CAR_COUNT);
     CHECK(out.nonrace_initialized==GPM2_RACE_CAR_COUNT && out.setup_helper_calls==GPM2_RACE_CAR_COUNT);
@@ -8392,12 +8434,12 @@ static void test_race_session_race_init486220(void) {
         uint8_t controls[GPM2_RACE_TEAM_COUNT];
         memset(controls,0,sizeof(controls));
         controls[0]=1;
-        CHECK(gpm2_race_session_race_init486220(cars,1,0,0,3900,controls,0,0,&out)==1);
+        CHECK(gpm2_race_session_race_init486220(cars,1,0,0,3900,controls,0,0,0,&out)==1);
     }
     CHECK(test_s16_at(cars[0],0x1c)==0x3c && test_s16_at(cars[0],0x1e)==0x3c && cars[0][0x20]==0x3c);
     CHECK(out.release_base_interval==325 && out.release_interval==1300);
     memset(cars,0,sizeof(cars));
-    CHECK(gpm2_race_session_race_init486220(cars,5,8,0,0,0,0,0,&out)==0);
+    CHECK(gpm2_race_session_race_init486220(cars,5,8,0,0,0,0,0,0,&out)==0);
     CHECK(test_s16_at(cars[0],0x06)==0);
 }
 
@@ -18997,6 +19039,7 @@ int main(void) {
     test_race_release_helpers489aa0_489dd0();
     test_race_release_rotation_tick48b350();
     test_race_team_car_resolution4a1f20();
+    test_race_setup_initialize48a090();
     test_race_session_race_init486220();
     test_wave15_state80_tick();
     test_wave15_spin_recovery_tick();
