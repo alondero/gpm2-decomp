@@ -156,6 +156,8 @@ typedef struct {
     uint8_t race_cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t race_tilemap[GPM2_RACE_TILEMAP_BYTES];
     int16_t race_order_words[GPM2_RACE_GRID_SLOTS];
+    gpm2_timing_table_t race_qualifying_table;
+    gpm2_race_fastest_state_t race_fastest_state;
     uint8_t race_visited[GPM2_RACE_CAR_COUNT];
     uint8_t race_incident_bytes[GPM2_RACE_CAR_COUNT];
     int16_t race_tick_word;
@@ -8720,6 +8722,7 @@ static void gpm2_boot_race_tick(void) {
     {
         static gpm2_race_lap_completion_core_in_t lap_core_in;
         static gpm2_race_lap_finish_in_t lap_finish_in;
+        static gpm2_race_fastest_in_t lap_fastest_in;
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         memset(&lap_core_in, 0, sizeof(lap_core_in));
         lap_core_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -8737,8 +8740,13 @@ static void gpm2_boot_race_tick(void) {
         lap_finish_in.zero_flags = gpm2_input.race_zero_flags;
         lap_finish_in.result_queue = gpm2_input.race_result_queue;
         lap_finish_in.result_queue_count = &gpm2_input.race_result_queue_count;
+        memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
+        lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+        lap_fastest_in.state = &gpm2_input.race_fastest_state;
+        lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
         memset(&lap_compose_in, 0, sizeof(lap_compose_in));
         lap_compose_in.core = &lap_core_in;
+        lap_compose_in.fastest = &lap_fastest_in;
         lap_compose_in.finish = &lap_finish_in;
         lap_compose_in.rng = &gpm2_input.race_rng;
         normal_in.lap_completion_compose = &lap_compose_in;
@@ -8757,6 +8765,17 @@ static void gpm2_boot_race_tick(void) {
                                   (uint8_t)gpm2_input.byte66dc37, &in,
                                   &gpm2_input.race_rng, &out);
     gpm2_input.race_tick_count++;
+    if (out.qualifying_insert_events != 0) {
+        int32_t row = out.qualifying_last_position;
+        if (row >= 0 && row < gpm2_input.race_qualifying_table.count) {
+            const gpm2_timing_record_t *timing = &gpm2_input.race_qualifying_table.records[row];
+            gpm2_input.byte6b1fac = (uint8_t)gpm2_input.race_qualifying_table.count;
+            gpm2_input_tracef("qualifying_insert row=%d car=%d driver=%d team=%d minute=%d second=%d fraction=%d count=%d genuine_table=0x6b1ca0",
+                              row, timing->car_index, timing->driver_id, timing->team_index,
+                              timing->minute, timing->second, timing->millisecond,
+                              gpm2_input.race_qualifying_table.count);
+        }
+    }
     {
         int16_t now_min = (int16_t)(gpm2_input.race_cars[0][0x4ec] | (gpm2_input.race_cars[0][0x4ed] << 8));
         int16_t now_hour = (int16_t)(gpm2_input.race_cars[0][0x4ea] | (gpm2_input.race_cars[0][0x4eb] << 8));
@@ -8863,6 +8882,9 @@ static void gpm2_boot_race_session_setup(void) {
     }
     memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
     memset(gpm2_input.race_incident_bytes, 0, sizeof(gpm2_input.race_incident_bytes));
+    memset(&gpm2_input.race_fastest_state, 0, sizeof(gpm2_input.race_fastest_state));
+    gpm2_input.race_fastest_state.session_fastest.minute = 9999;
+    gpm2_input.race_fastest_state.track_fastest.minute = 9999;
     gpm2_input.race_tick_word = 0;
     gpm2_input.race_minute_word = 0;
     gpm2_input.race_minute_reset_word = 0;
@@ -8987,6 +9009,30 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_performance_init result=%d cars=%d gears=%d caps=%d genuine=FUN_005235a0",
                           perf_result, perf_out.cars_processed, perf_out.gears_written,
                           perf_out.count_caps);
+    }
+    /* FUN_00486220 ends with the byte-pinned FUN_00487020 copy slice:
+     * every car's grid-order word +0x502 is copied into current-order word
+     * +0xc, the qualifying-row count byte at table +0x30c is mirrored into
+     * byte 0x645dda, and the first row's driver-id low byte at 0x6b1ca2 is
+     * mirrored into byte 0x638ba7. */
+    {
+        gpm2_wave343_in_t copy_in;
+        gpm2_wave343_out_t copy_out;
+        memset(&copy_in, 0, sizeof(copy_in));
+        memset(&copy_out, 0, sizeof(copy_out));
+        copy_in.table = (uint8_t *)gpm2_input.race_cars;
+        copy_in.table_capacity = sizeof(gpm2_input.race_cars);
+        copy_in.byte_6b1fac = (uint8_t)gpm2_input.race_qualifying_table.count;
+        copy_in.byte_6b1ca2 = gpm2_input.race_qualifying_table.count > 0
+            ? (uint8_t)gpm2_input.race_qualifying_table.records[0].driver_id : 0;
+        if (gpm2_car_words_copy487020(&copy_in, &copy_out) == 1) {
+            gpm2_input.byte645dda = (uint8_t)copy_out.final_645dda;
+            gpm2_input.byte638ba7 = (uint8_t)copy_out.final_638ba7;
+            gpm2_input.byte6b1fac = (uint8_t)gpm2_input.race_qualifying_table.count;
+        }
+        gpm2_input_tracef("session_prepare_copy FUN_00487020 rows=%d byte645dda=%u pole_driver638ba7=%u source=0x6b1ca2 genuine=1",
+                          gpm2_input.race_qualifying_table.count,
+                          gpm2_input.byte645dda, gpm2_input.byte638ba7);
     }
     /* The genuine grid composition: TTD five-word-group spatial seeding
      * plus pit schedule, fuel and first-tyre initialisation, with the
@@ -9877,8 +9923,9 @@ static void gpm2_boot_copy_background_rect_49d850(int32_t x, int32_t y,
  * divisor-0xf tick restores the row area from the composition copy, draws the
  * visible red-block/car cells and result-row cells, writes the two text
  * columns, then steps the y origin down by four with the oracle wrap rules.
- * The grid order table at 0x6b1ca2 is still identity-modelled; the drawing
- * geometry, sprite cell sizes and scroll state machine are genuine. */
+ * Rows are read in genuine timing-table order from 0x6b1ca0: word +2 is
+ * the driver id used at 0x6b1ca2 and word +4 is the team index at 0x6b1ca4.
+ * The drawing geometry, sprite cell sizes and scroll state machine are genuine. */
 static void gpm2_boot_formation_timer_tick(void) {
     uint8_t *redbloks = 0;
     uint8_t *resulcar = 0;
@@ -9906,11 +9953,14 @@ static void gpm2_boot_formation_timer_tick(void) {
     gpm2_boot_copy_background_rect_49d850(0x32, 0x23, 0x244, 0x23);
     gpm2_boot_copy_background_rect_49d850(0x32, 0x168, 0x244, 0x1a);
     while (y < 0x168 && row < count) {
-        int32_t team_index = row < 14 ? row : 0;
+        const gpm2_timing_record_t *timing = &gpm2_input.race_qualifying_table.records[row];
+        int32_t team_index = timing->team_index >= 0 && timing->team_index < 13 ? timing->team_index : 0;
+        int32_t driver_index = timing->driver_id >= 0 && timing->driver_id < GPM2_DRIVER_NAME_SLOTS
+            ? timing->driver_id : 0;
         int32_t result_cell = gpm2_input.team_records[team_index][3];
         int32_t result_x = 0x1c2 - y;
         const char *team_name = gpm2_input.team_names[team_index];
-        const char *driver_name = gpm2_input.career_names.driver_names[(row * 2) % GPM2_DRIVER_NAME_SLOTS];
+        const char *driver_name = gpm2_input.career_names.driver_names[driver_index];
         if (redbloks != 0) {
             gpm2_boot_blit_transparent_4091c0(row, 0x32, y - 3, 0x21, 0x21, redbloks);
         }
@@ -9921,8 +9971,9 @@ static void gpm2_boot_formation_timer_tick(void) {
             gpm2_menu_parse_text_draw(driver_name, 0x82, y + 3);
             gpm2_menu_parse_text_draw(team_name, 0x186, y + 3);
         }
-        gpm2_input_tracef("formation_row_draw row=%d car_cell=%d x=50 y=%d result_cell=%d x=%d y=%d",
-                          row, row, y - 3, result_cell, result_x, y);
+        gpm2_input_tracef("formation_row_draw row=%d car_cell=%d x=50 y=%d result_cell=%d x=%d y=%d driver=%d team=%d table=0x6b1ca0",
+                          row, row, y - 3, result_cell, result_x, y,
+                          timing->driver_id, timing->team_index);
         last_text_y = y + 3;
         y += 0x23;
         row++;
@@ -9998,9 +10049,8 @@ static void gpm2_boot_formation_dialog_screen(void) {
     }
     gpm2_input.byte5b0ae0 = 0;
     gpm2_input.dword5b0b04 = 0x15e;
-    gpm2_input.byte645dda = 13;
-    gpm2_input.byte6b1fac = 0x1a;
-    gpm2_input_tracef("formation_timer_register FUN_0051c0e0 divisor=15");
+    gpm2_input_tracef("formation_timer_register FUN_0051c0e0 divisor=15 rows=%u",
+                      gpm2_input.byte6b1fac);
     gpm2_input_timer1_set(gpm2_boot_formation_timer_tick, "FUN_0051c0e0", 15, 0);
     gpm2_input.race_session_started = 0;
     gpm2_input.race_session_dialog_kind = 1;
@@ -10139,6 +10189,11 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                       arg, (uint16_t)gpm2_input.word66e508);
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
     gpm2_input.dword69c994 = arg;
+    gpm2_timing_table_reset(&gpm2_input.race_qualifying_table);
+    gpm2_input.byte645dda = 0;
+    gpm2_input.byte6b1fac = 0;
+    gpm2_input.byte638ba7 = 0;
+    gpm2_input_tracef("qualifying_table_reset FUN_00522c70 table=0x6b1ca0 genuine=1");
     gpm2_input_tracef("race_weekend_session_setup FUN_00480090 dword69c994=%d weather_setup controlled=1", arg);
     if (arg == 4 || arg == 8) {
         gpm2_input_tracef("race_weekend_racesetup target=FUN_00489800 controlled=1");

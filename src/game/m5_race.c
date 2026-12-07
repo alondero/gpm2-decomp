@@ -90,6 +90,20 @@ void gpm2_timing_table_reset(gpm2_timing_table_t *table) {
     memset(table, 0, sizeof(*table));
 }
 
+void gpm2_timing_record_build(gpm2_timing_record_t *record, const uint8_t *car,
+                              int32_t car_index, int32_t hour, int32_t minute,
+                              int32_t second, int32_t millisecond, int32_t lap) {
+    memset(record, 0, sizeof(*record));
+    record->car_index = (int16_t)car_index;
+    record->driver_id = race_record_read_s16(car, 0x22);
+    record->team_index = race_record_read_s16(car, 0x24);
+    record->hour = (int16_t)hour;
+    record->minute = (int16_t)minute;
+    record->second = (int16_t)second;
+    record->millisecond = (int16_t)millisecond;
+    record->lap = (int16_t)lap;
+}
+
 int32_t gpm2_timing_table_append(gpm2_timing_table_t *table, const gpm2_timing_record_t *record) {
     if (table->count >= GPM2_TIMING_TABLE_CAPACITY) {
         return 0;
@@ -100,8 +114,8 @@ int32_t gpm2_timing_table_append(gpm2_timing_table_t *table, const gpm2_timing_r
 }
 
 int32_t gpm2_timing_time_less(const gpm2_timing_record_t *first, const gpm2_timing_record_t *second) {
-    if (first->selector != second->selector) {
-        return first->selector < second->selector;
+    if (first->hour != second->hour) {
+        return first->hour < second->hour;
     }
     if (first->minute != second->minute) {
         return first->minute < second->minute;
@@ -123,15 +137,15 @@ int32_t gpm2_timing_table_insert(gpm2_timing_table_t *table, const gpm2_timing_r
     if (table->count >= GPM2_TIMING_TABLE_CAPACITY) {
         return 0;
     }
-    table->sentinel.hour = record->hour;
-    table->sentinel.selector = 9999;
+    table->sentinel.lap = record->lap;
+    table->sentinel.hour = 9999;
     table->sentinel.driver_id = record->driver_id;
     for (scan = 0; scan <= table->count; scan++) {
         gpm2_timing_record_t *existing = scan < table->count ? &table->records[scan] : &table->sentinel;
         int32_t before = 0;
-        if (existing->hour == record->hour && gpm2_timing_time_less(record, existing)) {
+        if (existing->lap == record->lap && gpm2_timing_time_less(record, existing)) {
             before = 1;
-        } else if (existing->hour < record->hour) {
+        } else if (existing->lap < record->lap) {
             before = 1;
         }
         if ((mode & GPM2_TIMING_MODE_SIMPLE_ORDERING) != 0) {
@@ -3674,6 +3688,14 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         }
         if (tick_result < 0) {
             return -1;
+        }
+        if (state_out.normal.lap_compose.fastest_detail.qualifying_insert_events != 0) {
+            out->qualifying_insert_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_insert_events;
+            out->qualifying_last_position =
+                state_out.normal.lap_compose.fastest_detail.qualifying_insert_position;
+            out->qualifying_table_count =
+                state_out.normal.lap_compose.fastest_detail.qualifying_table_count;
         }
         if (state_out.action >= 0 && state_out.action < 8) {
             out->action_counts[state_out.action]++;
@@ -7307,6 +7329,24 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                 out->rand_calls++;
                 (void)roll;
             }
+            if (in->qualifying_table != 0) {
+                gpm2_timing_record_t record;
+                int32_t row;
+                gpm2_timing_record_build(&record, car, in->car_index, 0,
+                                         race_record_read_s16(car, 0x4e4),
+                                         race_record_read_s16(car, 0x4e6),
+                                         race_record_read_s16(car, 0x4e8), 0);
+                if (gpm2_timing_table_insert(in->qualifying_table, &record,
+                                             GPM2_TIMING_MODE_QUALIFYING) == 1) {
+                    for (row = 0; row < in->qualifying_table->count; row++) {
+                        if (in->qualifying_table->records[row].driver_id == record.driver_id) {
+                            out->qualifying_insert_position = row;
+                            break;
+                        }
+                    }
+                }
+                out->qualifying_table_count = in->qualifying_table->count;
+            }
         }
         best = race_car_best_lap_time(car);
     }
@@ -7416,7 +7456,9 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
     }
 
     if (in->fastest != 0) {
-        gpm2_race_fastest_lap_update(car, in->fastest, in->rng,
+        gpm2_race_fastest_in_t fastest_copy = *in->fastest;
+        fastest_copy.car_index = self_index;
+        gpm2_race_fastest_lap_update(car, &fastest_copy, in->rng,
                                      &out->fastest_detail);
     }
 
@@ -15717,7 +15759,7 @@ int32_t gpm2_control_row_forward4108b0(const gpm2_wave357_in_t *in, gpm2_wave343
 int32_t gpm2_menu_rows_output448020(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;for(i=0;i<2;i++){wave345_event(out,0x4091c0,(uint32_t)i,0,0,0,0,0);wave345_event(out,0x406de0,(uint32_t)i,0,0,0,0,0);wave345_event(out,0x7208a0,(uint32_t)i,0,0,0,0,0);wave345_event(out,0x406de0,(uint32_t)(i+2),0,0,0,0,0);}wave345_event(out,0x7208a0,2,0,0,0,0,0);wave345_event(out,0x406de0,4,0,0,0,0,0);wave345_event(out,0x7208a0,3,0,0,0,0,0);wave345_event(out,0x406de0,5,0,0,0,0,0);return 1;}
 int32_t gpm2_network_output_chain538a90(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x503930,0,0,0,0,0,0);wave345_event(out,0x720788,0,0,0,0,0,0);wave345_event(out,0x538170,0,0,0,0,0,0);wave345_event(out,0x720874,0,0,0,0,0,0);wave345_event(out,0x720784,0,0,0,0,0,0);wave345_event(out,0x539bc4,0,0,0,0,0,0);wave345_event(out,0x720784,1,0,0,0,0,0);wave345_event(out,0x720784,2,0,0,0,0,0);wave345_event(out,0x720788,1,0,0,0,0,0);wave345_event(out,0x7208f8,0,0,0,0,0,0);wave345_event(out,0x720788,2,0,0,0,0,0);wave345_event(out,0x72081c,0,0,0,0,0,0);wave345_event(out,0x720788,3,0,0,0,0,0);wave345_event(out,0x7208f8,1,0,0,0,0,0);return 1;}
 int32_t gpm2_driver_rows_chain4494d0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;wave345_event(out,0x411340,0,0,0,0,0,0);for(i=0;i<3;i++)wave345_event(out,0x44ad40,(uint32_t)i,0,0,0,0,0);for(i=0;i<5;i++){wave345_event(out,0x7208a0,(uint32_t)i,0,0,0,0,0);wave345_event(out,0x406de0,(uint32_t)i,0,0,0,0,0);}return 1;}
-int32_t gpm2_network_close_rows522e30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;wave345_event(out,0x522d30,0,0,0,0,0,0);wave345_event(out,0x4c33b0,0,0,0,0,0,0);wave345_event(out,0x4c33b0,1,0,0,0,0,0);for(i=0;i<3;i++)wave345_event(out,0x539be2,(uint32_t)i,0,0,0,0,0);return 1;}
+int32_t gpm2_timing_ordered_insert522e30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;wave345_event(out,0x522d30,0,0,0,0,0,0);wave345_event(out,0x4c33b0,0,0,0,0,0,0);wave345_event(out,0x4c33b0,1,0,0,0,0,0);for(i=0;i<3;i++)wave345_event(out,0x539be2,(uint32_t)i,0,0,0,0,0);return 1;}
 
 int32_t gpm2_file_rows_output4bf350(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;wave345_event(out,0x4f1d00,0,0,0,0,0,0);wave345_event(out,0x4f1d00,1,0,0,0,0,0);for(i=0;i<4;i++)wave345_event(out,0x539bb8,(uint32_t)i,0,0,0,0,0);for(i=0;i<3;i++)wave345_event(out,0x4e59b0,(uint32_t)i,0,0,0,0,0);return 1;}
 int32_t gpm2_file_batch_chain44dae0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x7208f0,0,0,0,0,0,0);wave345_event(out,0x720548,0,0,0,0,0,0);wave345_event(out,0x72058c,0,0,0,0,0,0);wave345_event(out,0x72054c,0,0,0,0,0,0);wave345_event(out,0x7208d4,0,0,0,0,0,0);wave345_event(out,0x720550,0,0,0,0,0,0);return 1;}
@@ -16346,7 +16388,7 @@ int32_t gpm2_staff_action_confirm4cf3d0(const gpm2_wave357_in_t *in, gpm2_wave34
 int32_t gpm2_network_tile_draw4d64d0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x4d6b20,(uint32_t)in->arg[0],0,0,0,0,0);if(in->helper_result[0]!=5||in->arg[0]!=in->arg[2]){wave345_event(out,0x4091c0,(uint32_t)in->arg[0],0,0,0x10,0x10,0x719a20);if(in->arg[1]&1)wave345_event(out,0x44d6a0,0,0,0x10,0x10,0,0);}return 1;}
 
 int32_t gpm2_race_screen_draw46a170(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t i;if(!wave357_ok(in,out))return 0;wave345_event(out,0x50bbd0,(uint32_t)in->arg[0],(uint32_t)in->arg[1],0,0,0,0);for(i=0;i<5;i++)wave345_event(out,0x403340,0,0,0,0,0,0);wave345_event(out,0x46a260,0,0,0,0,0,0);return 1;}
-int32_t gpm2_record_order_compare4c33b0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t k;if(!wave357_ok(in,out)||in->table==0||in->table2==0)return 0;for(k=0;k<4;k++){int32_t a=(int16_t)race_record_read_s16(in->table,6+k*2),b=(int16_t)race_record_read_s16(in->table2,6+k*2);if(b>a)return 1;if(b<a)return 0;}return 0;}
+int32_t gpm2_timing_record_compare4c33b0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){int32_t k;if(!wave357_ok(in,out)||in->table==0||in->table2==0)return 0;for(k=0;k<4;k++){int32_t a=(int16_t)race_record_read_s16(in->table,6+k*2),b=(int16_t)race_record_read_s16(in->table2,6+k*2);if(b>a)return 1;if(b<a)return 0;}return 0;}
 int32_t gpm2_driver_speed_panel52c400(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x40bd30,0x2c,0,0,0,0,0);wave345_event(out,0x527180,0,0,0,0,0,0);wave345_event(out,0x4037b0,0,0,0,0,0,0);wave345_event(out,0x4087b0,(uint32_t)in->arg[0],0,0,0,0,0);wave345_event(out,0x4039a0,0,0,0,0,0,0);wave345_event(out,0x52c5d0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_prize_table_init430f10(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){static const uint32_t seed[5]={0xcdfe60,0x895440,0x5b8d80,0x2625a0,0xb71b0};int32_t i;if(!wave357_ok(in,out)||in->table==0)return 0;for(i=0;i<0x1a;i++){uint32_t base=(uint32_t)i*26u;if((uint64_t)base+0x1a<=in->table_capacity){race_record_write_s16(in->table,(int32_t)(base+4),0xe);race_record_write_u32(in->table,(int32_t)(base+6),0);race_record_write_u32(in->table,(int32_t)(base+0x12),seed[(int16_t)race_record_read_s16(in->table,(int32_t)(base+0x10))%5]);race_record_write_u32(in->table,(int32_t)(base+0x16),seed[(int16_t)race_record_read_s16(in->table,(int32_t)(base+0x10))%5]);}}return 1;}
 int32_t gpm2_staff_menu_open446900(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x7208a0,0,0,0,0,0,0);wave345_event(out,0x405b30,0x6dace0,0,0,0,0,0);wave345_event(out,0x449fb0,0,0,0,0,0,0);wave345_event(out,0x4066b0,0,0,0,0,0,0);wave345_event(out,0x4066b0,0,0,0,0,0,0);wave345_event(out,0x406770,0,0,0,0,0,0);return 1;}
@@ -17316,11 +17358,11 @@ static int32_t wave361_car_packet_pack(const gpm2_wave357_in_t *in, gpm2_wave343
     return 1;
 }
 
-int32_t gpm2_car_packet_pack522ca0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out) {
+int32_t gpm2_timing_row_append522ca0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out) {
     return wave361_car_packet_pack(in, out, 0x522d30);
 }
 
-int32_t gpm2_car_packet_pack_alt522da0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out) {
+int32_t gpm2_timing_row_insert522da0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out) {
     return wave361_car_packet_pack(in, out, 0x522e30);
 }
 

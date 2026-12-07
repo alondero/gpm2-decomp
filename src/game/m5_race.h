@@ -136,11 +136,11 @@ typedef struct {
     int16_t car_index;
     int16_t driver_id;
     int16_t team_index;
-    int16_t selector;
+    int16_t hour;
     int16_t minute;
     int16_t second;
     int16_t millisecond;
-    int16_t hour;
+    int16_t lap;
     int16_t active_flag;
     int16_t reserved[4];
 } gpm2_timing_record_t;
@@ -155,6 +155,9 @@ uint8_t gpm2_select_tyre_compound(int8_t weather_a, int8_t weather_b);
 int32_t gpm2_calc_initial_fuel_load(int16_t laps_remaining, uint8_t current_lap, const uint8_t pit_laps[4], int8_t max_fuel);
 void gpm2_form_qualifying_grid(const gpm2_qual_entry_t *entries, int32_t count, gpm2_qual_grid_t *out);
 void gpm2_timing_table_reset(gpm2_timing_table_t *table);
+void gpm2_timing_record_build(gpm2_timing_record_t *record, const uint8_t *car,
+                              int32_t car_index, int32_t hour, int32_t minute,
+                              int32_t second, int32_t millisecond, int32_t lap);
 int32_t gpm2_timing_table_append(gpm2_timing_table_t *table, const gpm2_timing_record_t *record);
 int32_t gpm2_timing_time_less(const gpm2_timing_record_t *first, const gpm2_timing_record_t *second);
 int32_t gpm2_timing_table_insert(gpm2_timing_table_t *table, const gpm2_timing_record_t *record,
@@ -1642,6 +1645,7 @@ typedef struct {
     gpm2_race_wear_hook wear_hook;
     void *wear_hook_user;
     const gpm2_race_raw_wear_in_t *raw_wear;
+    gpm2_timing_table_t *qualifying_table;
 } gpm2_race_fastest_in_t;
 
 typedef struct {
@@ -1651,6 +1655,8 @@ typedef struct {
     int32_t raw_wear_rand_calls;
     int32_t personal_best_updated;
     int32_t qualifying_insert_events;
+    int32_t qualifying_insert_position;
+    int32_t qualifying_table_count;
     int32_t session_fastest_updated;
     int32_t track_fastest_updated;
     int32_t rand_calls;
@@ -2934,6 +2940,9 @@ typedef struct {
     int32_t driver_speed_steps;
     int32_t driver_helper_calls;
     int32_t lap_clock_steps;
+    int32_t qualifying_insert_events;
+    int32_t qualifying_last_position;
+    int32_t qualifying_table_count;
     int32_t lap_clock_half_seconds;
     int32_t lap_clock_retirements;
     int32_t lap_clock_message_events;
@@ -5522,7 +5531,7 @@ int32_t gpm2_control_row_forward4108b0(const gpm2_wave357_in_t *in, gpm2_wave343
 int32_t gpm2_menu_rows_output448020(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_network_output_chain538a90(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_driver_rows_chain4494d0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
-int32_t gpm2_network_close_rows522e30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_timing_ordered_insert522e30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_file_rows_output4bf350(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_file_batch_chain44dae0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_network_rows_keys480d60(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
@@ -6093,7 +6102,7 @@ int32_t gpm2_position_order_sort47e7f0(const gpm2_wave357_in_t *in, gpm2_wave343
 int32_t gpm2_staff_action_confirm4cf3d0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_network_tile_draw4d64d0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_screen_draw46a170(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
-int32_t gpm2_record_order_compare4c33b0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_timing_record_compare4c33b0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_driver_speed_panel52c400(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_prize_table_init430f10(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_staff_menu_open446900(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
@@ -6346,8 +6355,8 @@ int32_t gpm2_draw_state_forward44d6d0(const gpm2_wave357_in_t *in, gpm2_wave343_
 int32_t gpm2_network_table_flush4c3d30(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_com_session_init5386a0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_window_mode_update450650(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
-int32_t gpm2_car_packet_pack522ca0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
-int32_t gpm2_car_packet_pack_alt522da0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_timing_row_append522ca0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
+int32_t gpm2_timing_row_insert522da0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_number_input_dialog412f40(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_speed_text_refresh525030(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_dde_transaction536ce0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);

@@ -3432,8 +3432,11 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     import time as _time
     for _ in range(3):
         press_enter(hwnd, 0.3)
-    for _ in range(3):
+    for session_index in range(3):
         start_running_session(process, hwnd)
+        if session_index == 1:
+            for _ in range(2400):
+                post_key(hwnd, 0x113, 1)
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
     lines = wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
@@ -3443,13 +3446,14 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=2" in joined
     post_key(hwnd, 0x113, 1)
     lines = wait_for_trace(TRACE, "formation_timer_tick FUN_0051c0e0 row=0 y=350", process)
     assert_ordered(
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=2 team=0 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -3527,6 +3531,63 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     )
     lines = start_running_session(process, hwnd)
     assert_ordered(lines, ["weekend_hub_action FUN_0050bab0 type=5 start=1"])
+
+
+def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
+    """A mode-two lap completion feeds the genuine 0x6b1ca0 timing table:
+    the row is ordered by the simulated lap time and carries the completing
+    car index, driver id and team through FUN_00522da0's record layout."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_LAPS"] = "1"
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            post_key(hwnd, WM_KEYDOWN, 0x0d)
+            post_key(hwnd, WM_KEYUP, 0x0d)
+            import time as _time
+            _time.sleep(0.3)
+        start_running_session(process, hwnd)
+        for _ in range(2400):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "qualifying_insert row=", process, timeout=25)
+        insert_lines = [ln for ln in lines if "qualifying_insert row=" in ln]
+        assert insert_lines, "qualifying lap completion did not insert a timing row"
+        first = insert_lines[0]
+        match = re.search(
+            r"qualifying_insert row=(\d+) car=(\d+) driver=(\d+) team=(\d+) minute=(\d+) second=(\d+) fraction=(\d+) count=(\d+)",
+            first,
+        )
+        assert match, f"unparseable qualifying insertion trace: {first}"
+        assert int(match.group(1)) == 0, first
+        assert int(match.group(2)) >= 0 and int(match.group(3)) >= 0, first
+        assert int(match.group(8)) == 1, first
+        assert "genuine_table=0x6b1ca0" in first
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
 
 
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):

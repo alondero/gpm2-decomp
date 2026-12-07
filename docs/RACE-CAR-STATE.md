@@ -218,19 +218,19 @@ The qualifying table at `0x006b1ca0` has 30 records of 13 signed words (`0x1a` b
 | `+0x00` | car index |
 | `+0x02` | driver id copied from `car+0x22` |
 | `+0x04` | team copied from `car+0x24` |
-| `+0x06` | selector/lap-count parameter |
+| `+0x06` | hour |
 | `+0x08` | minute |
 | `+0x0a` | second |
 | `+0x0c` | fraction/milliseconds |
-| `+0x0e` | hour |
+| `+0x0e` | completed-lap count |
 | `+0x10` | active/qualified flag in the qualifying table |
 | `+0x12`–`+0x19` | remaining bytes in the fixed 13-word record |
 
-In the qualifying insertion path at VA `0x004992be`, the selector parameter is zero, minute/second/fraction are copied from `car+0x4e4/+0x4e6/+0x4e8`, hour is zero, and the table argument is `0x006b1ca0`.
+In the qualifying insertion path at VA `0x004992be`, the hour and completed-lap parameters are both zero, minute/second/fraction are copied from `car+0x4e4/+0x4e6/+0x4e8`, and the table argument is `0x006b1ca0`. In the race-finishing path the first time parameter is the accumulated hour and the final parameter is the completing lap byte.
 
-If the table is empty, the record is appended directly. Otherwise `FUN_00522e30` writes the new hour and selector sentinel 9999 (`0x270f`) into the first unused slot, scans inclusively through that sentinel, and insertion-shifts whole `0x1a`-byte records backwards. Rows inserted into table `0x006b1ca0` have word `+0x10` set to 1. This write is not performed by the empty-table append path, so the constructor does not define that flag for the first record; in the oracle it is leftover local-stack data copied with the record. The controlled reconstruction zero-initializes input records but preserves the behavioural distinction.
+If the table is empty, the record is appended directly. Otherwise `FUN_00522e30` writes the new completed-lap count and hour sentinel 9999 (`0x270f`) into the first unused slot, scans inclusively through that sentinel, and insertion-shifts whole `0x1a`-byte records backwards. Rows inserted into table `0x006b1ca0` have word `+0x10` set to 1. This write is not performed by the empty-table append path, so the constructor does not define that flag for the first record; in the oracle it is leftover local-stack data copied with the record. The controlled reconstruction zero-initializes input records but preserves the behavioural distinction.
 
-Ordering uses `FUN_004c33b0` over the byte fields `+0x06`, `+0x08`, `+0x0a` and `+0x0c` in ascending lexicographic order. In qualifying the hour and selector are normally both zero, so minute/second/fraction decide position. If an existing row for the same driver is encountered before an insertion position, insertion returns zero. If the new time inserts before the old row, a second scan removes the later duplicate for that driver. Thus a slower or equal duplicate does not replace the original, while a faster duplicate does.
+Ordering first groups by the completed-lap count at `+0x0e`: a row with more completed laps inserts ahead of a row with fewer. Within the same lap count, `FUN_004c33b0` compares the byte fields `+0x06`, `+0x08`, `+0x0a` and `+0x0c` as ascending hour/minute/second/fraction time. In qualifying both the hour and lap-count lanes are zero, so minute/second/fraction decide position. If an existing row for the same driver is encountered before an insertion position, insertion returns zero. If the new time inserts before the old row, a second scan removes the later duplicate for that driver. Thus a slower or equal duplicate does not replace the original, while a faster duplicate does.
 
 The generic insertion has an additional hour comparison and a special simple-ordering override for table `0x0069cf30`; `gpm2_timing_table_insert` exposes those behaviours as independent mode bits in `src/game/m5_race.c`. The controlled reconstruction uses a separate sentinel and refuses insertion at 30 rows rather than reproducing the oracle's potential overwrite past the fixed table; normal race weekends have only 26 cars, so that overflow path is not reachable in ordinary play.
 

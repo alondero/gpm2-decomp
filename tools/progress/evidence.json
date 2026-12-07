@@ -14195,15 +14195,15 @@
     "title": "rectangle reverse comparison"
   },
   "004c33b0": {
-    "area": "User interface",
+    "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave386_record_order_compare4c33b0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_record_order_compare4c33b0",
+      "gpm2_timing_record_compare4c33b0",
       "test_wave386_small_frontier"
     ],
-    "title": "record order comparison"
+    "title": "timing record comparison"
   },
   "004c34b0": {
     "area": "User interface",
@@ -22751,10 +22751,10 @@
     "pin": "test_wave361_car_packet_pack522ca0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_car_packet_pack522ca0",
+      "gpm2_timing_row_append522ca0",
       "test_wave361_small_frontier"
     ],
-    "title": "car packet packing"
+    "title": "timing row construction and append"
   },
   "00522d30": {
     "area": "User interface",
@@ -22773,21 +22773,21 @@
     "pin": "test_wave361_car_packet_pack_alt522da0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_car_packet_pack_alt522da0",
+      "gpm2_timing_row_insert522da0",
       "test_wave361_small_frontier"
     ],
-    "title": "alternate car packet packing"
+    "title": "timing row construction and ordered insertion"
   },
   "00522e30": {
-    "area": "Network play",
+    "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave444_small_frontier_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_network_close_rows522e30",
+      "gpm2_timing_ordered_insert522e30",
       "test_wave444_small_frontier"
     ],
-    "title": "network close rows"
+    "title": "ordered timing-table insertion"
   },
   "00523130": {
     "area": "Race utilities",
