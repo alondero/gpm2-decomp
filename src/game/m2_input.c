@@ -260,6 +260,10 @@ typedef struct {
     uint16_t word67d9d6;
     uint32_t dword67d828;
     uint32_t dword54e12c;
+    uint32_t dword54dfcc;
+    uint32_t dword54dfc4;
+    uint32_t dword54dfc0;
+    uint32_t dword54dfa4;
     uint8_t byte67db2a;
     /* Thirteen stride-0x62 session/team control records beginning at the
      * oracle table base represented by 0x6515b0. Word +0x24 is the
@@ -9646,9 +9650,36 @@ static int32_t gpm2_boot_formation_first_available_seat_51bd00(int32_t team) {
     return gpm2_race_low_control_slot_scan(&in, &out);
 }
 
-/* FUN_005131c0's visible gate and branch structure. The detailed target
- * screens remain controlled, but the three state resets and the branch on the
- * stride-0x62 table word bit are genuine. */
+/* FUN_00513600. The group/display-car resolution helpers remain controlled
+ * boundaries, but the oracle state ordering is genuine: first input into
+ * dword 0x69c994, group result into dword 0x69c998, display-car result into
+ * dword 0x69c99c and through FUN_00489940, then the three inputs mirrored
+ * into 0x54dfcc/0x54dfc4/0x54dfc0 and byte +0x511 of the selected stride-0x606
+ * car record copied into dword 0x54dfa4. */
+static void gpm2_boot_player_message_prepare_513600(int32_t first, int32_t second, int32_t third) {
+    int32_t group = first;
+    int32_t display = first * 3 + second;
+    uint8_t byte511 = 0;
+    if (display < 0 || display >= 39) {
+        display = 0;
+    }
+    gpm2_input.dword69c994 = (uint32_t)first;
+    gpm2_input.dword69c998 = (uint32_t)group;
+    gpm2_input.dword69c99c = (uint32_t)display;
+    gpm2_input.dword54dfcc = (uint32_t)first;
+    gpm2_input.dword54dfc4 = (uint32_t)second;
+    gpm2_input.dword54dfc0 = (uint32_t)third;
+    byte511 = gpm2_input.race_cars[display][0x511];
+    gpm2_input.dword54dfa4 = byte511;
+    gpm2_input_tracef("player_message_prepare FUN_00513600 first=%d second=%d third=%d group=%d display=%d helper489940=1 mirror54dfcc=%u mirror54dfc4=%u mirror54dfc0=%u byte511=%u genuine=1",
+                      first, second, third, group, display,
+                      gpm2_input.dword54dfcc, gpm2_input.dword54dfc4,
+                      gpm2_input.dword54dfc0, byte511);
+}
+
+/* FUN_005131c0's visible gate and branch structure. The target screens remain
+ * controlled below FUN_00513600, but the state preparation, three resets and
+ * branch on the stride-0x62 table word bit are genuine. */
 static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat) {
     gpm2_race_screen_orchestration_in_t in;
     gpm2_race_screen_orchestration_out_t out;
@@ -9669,6 +9700,9 @@ static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat) {
         gpm2_input.dword67d828 = 0;
         gpm2_input.dword54e12c = 0;
         gpm2_input.byte67db2a = 0;
+    }
+    if (out.control_calls != 0) {
+        gpm2_boot_player_message_prepare_513600(team, seat, 1);
     }
     if (out.helper516460 != 0) {
         branch = "FUN_00516460";

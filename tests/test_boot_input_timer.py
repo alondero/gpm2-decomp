@@ -3494,6 +3494,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=0 order=10,12,11,9,6,7,8,3,5,4,1,0,2",
             "formation_gridseed FUN_00487f10 controlled=1",
             "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
+            "player_message_prepare FUN_00513600 first=0 second=0 third=1 group=0 display=0 helper489940=1 mirror54dfcc=0 mirror54dfc4=0 mirror54dfc0=1 byte511=0 genuine=1",
             "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct controlled=1",
             "race_session_ready ticks=active",
         ],
