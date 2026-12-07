@@ -69,6 +69,20 @@ def read_memory(pid, address, size):
         raise SystemExit("ReadProcessMemory failed at %#x" % address)
     return buf.raw[:read.value]
 
+
+def write_memory(pid, address, data):
+    PROCESS_VM_WRITE = 0x0020
+    PROCESS_VM_OPERATION = 0x0008
+    handle = kernel32.OpenProcess(PROCESS_VM_WRITE | PROCESS_VM_OPERATION, False, pid)
+    if not handle:
+        raise SystemExit("OpenProcess failed")
+    buf = ctypes.create_string_buffer(bytes(data), len(data))
+    written = ctypes.c_size_t(0)
+    ok = kernel32.WriteProcessMemory(handle, ctypes.c_void_p(address), buf, len(data), ctypes.byref(written))
+    kernel32.CloseHandle(handle)
+    if not ok or written.value != len(data):
+        raise SystemExit("WriteProcessMemory failed at %#x" % address)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("pid", type=int)

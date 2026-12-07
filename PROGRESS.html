@@ -32,16 +32,15 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update — 6efb5f8</h2>
-<p><strong>Working on:</strong> milestone 1 of the approved sequence — genuine career-calendar data.</p>
+<h2>Latest update — milestone 1 complete</h2>
+<p><strong>Milestone 1 (career calendar data) is COMPLETE:</strong> oracle-versus-shell differential validation across the first season transition now passes (<code>tools/diff_season_transition.py</code>, exit 0).</p>
 <ul>
-<li>The opening fixture permutation is now genuinely file-loaded: the career initialization chain reads the 0x60-byte block from <code>DEFAULTS.GCF</code> through the byte-pinned <code>FUN_004adb60</code> slice, replacing the hardcoded fallback (kept only when the file is absent).</li>
-<li>The season-to-season fixture mutation <code>FUN_004c8a80</code> is fully byte-pinned and reconstructed, including two oracle quirks: the venue-add branch is unreachable dead code, and clash rescans restart at table index one rather than zero.</li>
-<li>Not yet wired: the mutation's only call site sits inside the still-controlled 14,314-byte post-race generator <code>FUN_004b82a0</code>. Reconstructing the season-transition sections of that generator is the next slice.</li>
+<li>The tool drives the oracle through one genuine race weekend — free practice, qualifying, the type-three session, the 29-control formation screen and the race — then patches the live race-index word to the final fixture so the post-race generator executes the genuine season transition with the count byte and mutation shape intact.</li>
+<li>Live oracle evidence: race index resets to zero at the transition with count preserved; the mutation fired in two of three drives (positions changed 11&rarr;13 and 15/0&rarr;0/13), leaving duplicate-free permutations; the shell completes two harness seasons with the same gate arithmetic. All structural checks match.</li>
+<li><strong>Major corrected premise:</strong> the opening fixture permutation does NOT come from <code>DEFAULTS.GCF</code> — the oracle boots with identical fixture data when the file is mutated or entirely absent, and the sequence exists nowhere in the executable image. It is generated algorithmically at runtime by a writer not yet identified; the shipped file matches only because the deterministic MSVC rand stream makes the result constant. Documented in <code>docs/FILE-LOADERS.md</code>.</li>
+<li>Season-counter timing clarified: byte <code>0x6adb1e</code> has no increment anywhere in the generator tail — it belongs to later calendar-cursor processing of the type-0x64 season-end event (milestone 8 territory), matching the byte-pinned disassembly.</li>
 </ul>
-<p><strong>Update — season transition wired:</strong> the generator tail is byte-pinned (307 bytes at <code>0x4bb1e3</code>) and implemented in the shell: race index increment, oracle 79-percent mutation gate, genuine <code>FUN_004c8a80</code> invocation, type-4/type-0x64 event appends and race-index reset. Executable coverage drives two harness seasons and observes both the gate-0 skip and the gate-23 mutation. Remaining for milestone 1: oracle-versus-shell differential validation across the first season transition.</p>
-<ul style="display:none">
-</ul>
+<p><strong>Next:</strong> milestone 2 — formation depth (<code>FUN_00514fd0</code> action body, genuine race-screen/end-session path). Open research thread: identify the runtime opening-permutation generator.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code> (2,016+ Python checks plus the native suite).</p>
 </div>
 
@@ -58,8 +57,8 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Milestone plan (each roughly one day of agentic effort)</h2>
 <table>
 <tr><th>#</th><th>Milestone</th><th>Status</th><th>Notes</th></tr>
-<tr class="active"><td>1</td><td>Career calendar data: .gcf opening load, FUN_004c8a80 mutation, season-transition differential validation</td><td><span class="badge b-active">in progress</span></td><td>Load and mutation done; generator wiring and validation remain</td></tr>
-<tr class="pending"><td>2</td><td>Formation depth: FUN_00514fd0 action body, genuine race-screen/end-session path</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
+<tr class="done"><td>1</td><td>Career calendar data: .gcf opening load, FUN_004c8a80 mutation, season-transition differential validation</td><td><span class="badge b-done">complete</span></td><td>Differential validation passes; opening-permutation provenance corrected (runtime-generated, not file-loaded)</td></tr>
+<tr class="active"><td>2</td><td>Formation depth: FUN_00514fd0 action body, genuine race-screen/end-session path</td><td><span class="badge b-active">in progress</span></td><td>Next up</td></tr>
 <tr class="pending"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
 <tr class="pending"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-pending">pending</span></td><td>Completes genuine new-game career data</td></tr>
 <tr class="pending"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-pending">pending</span></td><td>1–2 days</td></tr>
@@ -76,7 +75,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <ul>
 <li><strong>Inventory and evidence base:</strong> all 2,460 inventory functions byte-pinned; startup chain, file loaders (PCX/EDY/FLI/track), control system and career simulation substantially reconstructed as faithful C.</li>
 <li><strong>Bootable shell:</strong> genuine boot order (logos, intro FLI, attract cycle, title), career-options screen, Quick Start difficulty/team panels, accept chain with finance/sponsor/driver initialization, main-interface toolbar and car-menu dispatch.</li>
-<li><strong>Career initialization:</strong> personnel/team/component baselines, linking tables, hardcoded driver statistics, free-agent generation, season-table staging, fixture permutation now genuinely file-loaded from DEFAULTS.GCF.</li>
+<li><strong>Career initialization:</strong> personnel/team/component baselines, linking tables, hardcoded driver statistics, free-agent generation, season-table staging, fixture permutation reproduced exactly (oracle generates it at runtime; the constant order is behaviourally pinned).</li>
 <li><strong>Race weekend:</strong> hub orchestration, session start/pause/resume including the cross-session resume latch validated live against the oracle, qualifying timing-table ordering, genuine grid ordering, formation team ordering and transition preparation.</li>
 <li><strong>Control system depth:</strong> exact redraw ordering, type-1/2/3/10/11/17 rendering, drag transfer, remapping, focus overlays, edit-mode save/restore — byte-pinned and executable-covered.</li>
 <li><strong>Differential validation:</strong> <code>tools/diff_race_session.py</code> drives oracle and shell through the same inputs and compares live memory checkpoints; all eight current checkpoints match.</li>
@@ -86,11 +85,12 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
-<tr><td><code>pending</code></td><td>Season-transition generator tail implemented and wired (mutation gate, race-index reset)</td></tr>
+<tr><td><code>pending</code></td><td>Milestone 1 complete: season-transition differential validation passes live; opening-permutation provenance corrected</td></tr>
+<tr><td><code>09b0b0a</code></td><td>Season-transition generator tail implemented and wired (mutation gate, race-index reset)</td></tr>
 <tr><td><code>9da358b</code></td><td>Season-transition tail decode evidence banked</td></tr>
 <tr><td><code>abd334a</code></td><td>Progress dashboard added</td></tr>
 <tr><td><code>6efb5f8</code></td><td>.gcf career-block load integrated; FUN_004c8a80 fixture mutation reconstructed</td></tr>
-<tr><td><code>bc713e6</code></td><td>Fixture defaults loader evidence documented (permutation is file data, not runtime-generated)</td></tr>
+<tr><td><code>bc713e6</code></td><td>Fixture defaults loader evidence documented (later refuted — see milestone 1 correction above)</td></tr>
 <tr><td><code>32fdfa3</code></td><td>Type-ten drag transfer ordering corrected to two-dispatch oracle behaviour</td></tr>
 <tr><td><code>e14b7c5</code></td><td>Race control strip redraw integrated (dynamic start/pause icon)</td></tr>
 <tr><td><code>6dfa5b3</code></td><td>Type-three edit mode restoration corrected; no drag selection exists in oracle</td></tr>
