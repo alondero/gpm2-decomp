@@ -75,6 +75,7 @@ typedef struct {
     uint32_t input_flags;
     uint32_t pending_key;
     int32_t capture;
+    int32_t redraw_state;
 
     gpm2_input_callback_t draw_callback;
     gpm2_input_callback_t action_callback;
@@ -890,11 +891,25 @@ static int32_t gpm2_input_control_create_menu(int32_t id, const char *text,
     return index;
 }
 
-/* FUN_0044eaf0 boundary: the screen draw callback is invoked before control
- * redraws. Control rendering itself remains a controlled boundary here. */
+static void gpm2_control_redraw(int32_t index, uint32_t flags);
+
+/* FUN_0044eaf0. The ordering is genuine: the screen draw callback runs first,
+ * controls redraw in ascending creation order with flags four, the timer
+ * dispatcher is probed with flags four, and the full paint rectangle is
+ * presented once at the tail. Flags four suppress the per-control rectangle
+ * presentation inside FUN_0044eb90. */
 static void gpm2_input_screen_refresh(void) {
+    int32_t index;
     if (gpm2_input.draw_callback != 0) {
         gpm2_input.draw_callback();
+    }
+    for (index = 0; index < gpm2_input.control_count; index++) {
+        gpm2_control_redraw(index, 4);
+    }
+    gpm2_input_tracef("control_refresh_tail timer_flags=4 present=full");
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_present(gpm2_input.state->platform, 0, 0,
+                              GPM2_SCREEN_WIDTH, GPM2_PAINT_ROWS);
     }
 }
 
@@ -1381,8 +1396,7 @@ static void gpm2_input_mouse_down(void) {
         }
         gpm2_input_type3_edit_start(hit);
     } else {
-        /* FUN_0044eb90(...,0x40) is the pressed redraw. It is a rendering
-         * controlled boundary in this shell. */
+        gpm2_control_redraw(hit, 0x40);
         if (type == 8 || type == 0x10) {
             gpm2_input_hover_start();
         }
@@ -1407,6 +1421,7 @@ static void gpm2_input_mouse_up(void) {
         active = gpm2_input.active_control;
         if (active >= 0 && active < gpm2_input.control_count) {
             type = gpm2_input.controls[active].type;
+            gpm2_control_redraw(active, 0);
             hit = gpm2_input_hit_test();
             if (hit == active && type != 8 && type != 0x10) {
                 gpm2_input.input_state = 4;
@@ -1481,7 +1496,15 @@ static void gpm2_input_mouse_move(void) {
             if (gpm2_input.action_callback != 0) {
                 gpm2_input.action_callback();
             }
+        } else if (gpm2_input.redraw_state != 0x40) {
+            gpm2_input.redraw_state = 0x40;
+            gpm2_control_redraw(active, 0x40);
         }
+    } else if (gpm2_input.pending_key == 0 &&
+               active != GPM2_CONTROL_SENTINEL && active < gpm2_input.control_count &&
+               gpm2_input.redraw_state != 0) {
+        gpm2_input.redraw_state = 0;
+        gpm2_control_redraw(active, 0);
     }
 }
 
@@ -1762,7 +1785,7 @@ static void gpm2_input_key_down(uint32_t key) {
 
     if ((key == 0x20 || key == 0x0d) && gpm2_input.focused_control != 0) {
         gpm2_input.active_control = gpm2_input.focused_control;
-        /* Pressed redraw boundary. */
+        gpm2_control_redraw(gpm2_input.active_control, 0x40);
         return;
     }
     if (key == 0x70) {
@@ -1818,7 +1841,7 @@ static void gpm2_input_key_down(uint32_t key) {
             gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
         } else {
             gpm2_input.active_control = index;
-            /* Pressed redraw boundary. */
+            gpm2_control_redraw(index, 0x40);
         }
         matched = 1;
         break;
@@ -1838,6 +1861,7 @@ static void gpm2_input_key_down(uint32_t key) {
 /* FUN_0044fa20. */
 static void gpm2_input_key_up(void) {
     if (gpm2_input.pending_key != 0 && gpm2_input.active_control != GPM2_CONTROL_SENTINEL) {
+        gpm2_control_redraw(gpm2_input.active_control, 0);
         if (gpm2_input.action_callback != 0) {
             gpm2_input.action_callback();
         }
@@ -2669,6 +2693,166 @@ static void gpm2_panel_sprite32(int32_t cell, int32_t x, int32_t y) {
             }
             screen[(y + row) * 640 + x + column] = pixel;
         }
+    }
+}
+
+static void gpm2_control_sprite_blit(int32_t sprite, int32_t x, int32_t y,
+                                     int32_t width, int32_t height,
+                                     const uint8_t *source, int32_t remapped) {
+    static const uint32_t roff[7] = {0,0x100,0x400,0x500,0x600,0x700,0x800};
+    const uint8_t *at;
+    uint8_t *screen;
+    int32_t row, column;
+    if (source == 0 || sprite < 0 || gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
+    if (x < 0 || y < 0 || x + width > 0x27f || y + height > 0x1cb) return;
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (screen == 0) return;
+    if (remapped) gpm2_panel_load_remaps();
+    at = source + width * height * sprite;
+    for (row = 0; row < height; row++) {
+        for (column = 0; column < width; column++) {
+            uint8_t pixel = at[row * width + column];
+            int32_t offset = (y + row) * GPM2_SCREEN_WIDTH + x + column;
+            if (pixel == 0) continue;
+            if (remapped && pixel < 7) pixel = gpm2_panel_remap[roff[pixel] + screen[offset]];
+            screen[offset] = pixel;
+        }
+    }
+}
+
+static void gpm2_control_text_draw(const char *text, int32_t x, int32_t y, uint8_t colour) {
+    const uint8_t *font = gpm2_m3_static_buffer(10);
+    uint8_t *screen;
+    int32_t pen = x, index;
+    if (text == 0 || font == 0 || gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
+    screen = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (screen == 0) return;
+    for (index = 0; text[index] != 0; index++) {
+        int32_t glyph = (uint8_t)text[index] - 0x20, row, column;
+        if (glyph >= 0 && glyph < 224) {
+            for (row = 0; row < 16; row++) {
+                int32_t py = y + row;
+                if (py < 0 || py >= GPM2_PAINT_ROWS) continue;
+                for (column = 0; column < 16; column++) {
+                    int32_t px = pen + column;
+                    uint8_t pixel;
+                    if (px < 0 || px >= GPM2_SCREEN_WIDTH) continue;
+                    pixel = font[glyph * 0x100 + row * 16 + column];
+                    if (pixel == 0x0f) pixel = colour;
+                    if (pixel != 0) screen[py * GPM2_SCREEN_WIDTH + px] = pixel;
+                }
+            }
+        }
+        pen += gpm2_ui_font_width_404210((uint8_t)text[index]);
+    }
+}
+
+static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, int32_t bottom) {
+    if (gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
+    if (left < 0) left = 0;
+    if (top < 0) top = 0;
+    if (right >= GPM2_SCREEN_WIDTH) right = GPM2_SCREEN_WIDTH - 1;
+    if (bottom >= GPM2_PAINT_ROWS) bottom = GPM2_PAINT_ROWS - 1;
+    if (right >= left && bottom >= top) {
+        gpm2_platform_present(gpm2_input.state->platform, left, top,
+                              right - left + 1, bottom - top + 1);
+    }
+}
+
+/* FUN_0044eb90. Positive large-button sprites come from genlarge.edy in
+ * allocation one; fixed 20x20 sprites come from hotbutts.edy in allocation
+ * seven; strip buttons tile consecutive 32x32 panel.edy cells. The type-3 row renderer,
+ * type-11 list body, type-17 source and negative large-button workspace remain controlled. */
+static void gpm2_control_redraw(int32_t index, uint32_t flags) {
+    gpm2_input_control_t *control;
+    int32_t pressed, sprite, xoff = 0, yoff = 0;
+    if (index < 0 || index == GPM2_CONTROL_SENTINEL || index >= gpm2_input.control_count) return;
+    control = &gpm2_input.controls[index];
+    if ((control->disabled & 1) != 0 && (control->disabled & 2) == 0) return;
+    pressed = (flags & 0x40) != 0;
+    sprite = pressed ? control->draw_mode : control->draw_state;
+    if (pressed) { xoff = 1; yoff = 1; }
+    gpm2_input_tracef("control_redraw index=%d type=%d flags=%u sprite=%d image=%d",
+                      index, control->type, (unsigned int)flags, sprite, control->image);
+    if (control->type != 4 && control->type != 9 && control->type != 10) {
+        if ((control->type == 8 || control->type == 0x10 || control->type == 0x20 ||
+             control->type == (int32_t)0xffff8000 ||
+             (control->type == 2 && control->text_units == -2) ||
+             (control->type != 3 && control->type != 11 && control->type != 0x11 &&
+              (control->image == 0 || sprite >= 0)))) {
+            gpm2_input_tracef("control_sprite_origin index=%d x=%d y=%d",
+                              index, control->left + xoff, control->top + yoff);
+        }
+        if (control->type == 8 || control->type == 0x10 || control->type == 0x20) {
+            const uint8_t *hotbutts = gpm2_input.state != 0 ?
+                (const uint8_t *)gpm2_input.state->allocations[7].pointer : 0;
+            gpm2_control_sprite_blit(sprite, control->left + xoff, control->top + yoff, 0x14, 0x14, hotbutts, 1);
+        } else if (control->type == 0x11) {
+            gpm2_input_tracef("control_redraw_type17 index=%d source=651b80 controlled=1", index);
+        } else if (control->type == 3) {
+            gpm2_input_tracef("control_redraw_row index=%d renderer=FUN_0046f3a0 controlled=1", index);
+        } else if (control->type == 11) {
+            gpm2_input_tracef("control_redraw_list index=%d renderer=FUN_0044ac50 controlled=1", index);
+        } else if (control->type == (int32_t)0xffff8000) {
+            const uint8_t *hotbutts = gpm2_input.state != 0 ?
+                (const uint8_t *)gpm2_input.state->allocations[7].pointer : 0;
+            gpm2_control_sprite_blit(sprite, control->left + xoff, control->top + yoff,
+                                     control->right - control->left, 0x14,
+                                     hotbutts, 1);
+        } else if (control->type == 2 && control->text_units == -2) {
+            gpm2_control_sprite_blit(sprite, control->left + xoff, control->top + yoff, 0x20, 0x20,
+                                     gpm2_m3_static_buffer(2), 1);
+        } else if (control->image == 0) {
+            const uint8_t *panel = gpm2_m3_static_buffer(2);
+            int32_t x = control->left + xoff, middle;
+            gpm2_control_sprite_blit(sprite, x, control->top + yoff, 0x20, 0x20, panel, 1);
+            for (middle = 0; middle < control->text_units; middle++) {
+                x += 0x20;
+                gpm2_control_sprite_blit(sprite + 1, x, control->top + yoff, 0x20, 0x20, panel, 1);
+            }
+            x += 0x20;
+            gpm2_control_sprite_blit(sprite + 2, x, control->top + yoff, 0x20, 0x20, panel, 1);
+        } else if (sprite >= 0) {
+            const uint8_t *genlarge = gpm2_input.state != 0 ?
+                (const uint8_t *)gpm2_input.state->allocations[1].pointer : 0;
+            gpm2_control_sprite_blit(sprite, control->left + xoff, control->top + yoff, 0x3c, 0x2c, genlarge, 1);
+        } else {
+            gpm2_input_tracef("control_redraw_negative_sprite index=%d sprite=%d source=6f7378 controlled=1",
+                              index, sprite);
+        }
+        if ((control->type == 1 || control->type == 2) && control->text[0] != 0) {
+            int32_t tx = control->type == 2 ?
+                control->left + xoff + 0x28 : control->text_x + xoff;
+            int32_t ty = control->top + yoff + 8;
+            gpm2_input_tracef("control_redraw_text index=%d x=%d y=%d color=11 text=%s",
+                              index, tx, ty, control->text);
+            gpm2_control_text_draw(control->text, tx, ty, 0x0b);
+            if (control->accelerator_width != 0) {
+                uint8_t *screen = gpm2_input.state != 0 ?
+                    gpm2_platform_framebuffer(gpm2_input.state->platform) : 0;
+                int32_t line, px;
+                for (line = 0; line < 2; line++) {
+                    int32_t subtract = line == 0 ? 1 : 0;
+                    int32_t x1 = tx + control->accelerator_offset - subtract;
+                    int32_t x2 = tx + control->accelerator_offset +
+                        control->accelerator_width - subtract;
+                    int32_t py = control->top + yoff + 0x13 + line;
+                    int32_t color = line == 0 ? 0x0a : 0x0b;
+                    gpm2_input_tracef("control_accelerator_line index=%d line=%d x1=%d x2=%d y=%d color=%d",
+                                      index, line, x1, x2, py, color);
+                    if (screen != 0) {
+                        for (px = x1; px <= x2; px++) {
+                            if (px >= 0 && px < GPM2_SCREEN_WIDTH && py >= 0 && py < GPM2_PAINT_ROWS)
+                                screen[py * GPM2_SCREEN_WIDTH + px] = (uint8_t)color;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if ((flags & 4) == 0) {
+        gpm2_control_present_rect(control->left, control->top,
+                                  control->right2, control->bottom + 4);
     }
 }
 
@@ -11927,6 +12111,11 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
         gpm2_input_type3_edit_key(0xbc);
         gpm2_input_type3_edit_key('2');
         gpm2_input_type3_edit_key(VK_RETURN);
+    }
+    {
+        int32_t text_type2 = gpm2_input_control_create_core(
+            9, "Test", 100, 100, 2, 't', 1, 0, 2);
+        gpm2_control_redraw(text_type2, 0);
     }
     gpm2_m2_input_close_trace();
     return 0;

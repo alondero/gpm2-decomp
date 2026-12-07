@@ -401,6 +401,82 @@ def test_first_interactive_screen_layout_and_click_activation(boottrace_process)
     assert any("menu_action index=1" in line and "state716254=10" in line for line in lines)
 
 
+def test_mode11_button_press_release_redraw_order(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_first_interactive_screen(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 120)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 120)
+    lines = wait_for_trace(TRACE, "control_redraw index=1 type=1 flags=64 sprite=12", process)
+    assert_ordered(
+        lines,
+        [
+            "input kind=lbutton_down x=100 y=120",
+            "control_hit index=1",
+            "control_redraw index=1 type=1 flags=64 sprite=12",
+        ],
+    )
+    post_mouse(hwnd, WM_LBUTTONUP, 100, 120)
+    lines = wait_for_trace(TRACE, "menu_action index=1 target=FUN_004499a0", process)
+    assert_ordered(
+        lines,
+        [
+            "control_redraw index=1 type=1 flags=64 sprite=12",
+            "input kind=lbutton_up x=100 y=120",
+            "control_redraw index=1 type=1 flags=0 sprite=9",
+            "menu_action index=1 target=FUN_004499a0",
+        ],
+    )
+
+
+def test_mode11_captured_mouse_move_redraws_pressed_edge_transitions(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_first_interactive_screen(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 120)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 120)
+    wait_for_trace(TRACE, "control_redraw index=1 type=1 flags=64 sprite=12", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 120)
+    lines = wait_for_trace_count(TRACE, "control_redraw index=1 type=1 flags=64 sprite=12", 2, process)
+    assert_ordered(
+        lines,
+        [
+            "input kind=lbutton_down x=100 y=120",
+            "control_redraw index=1 type=1 flags=64 sprite=12",
+            "input kind=mouse_move x=100 y=120",
+            "control_redraw index=1 type=1 flags=64 sprite=12",
+        ],
+    )
+    post_mouse(hwnd, WM_MOUSEMOVE, 10, 300)
+    lines = wait_for_trace(TRACE, "control_redraw index=1 type=1 flags=0 sprite=9", process)
+    assert_ordered(
+        lines,
+        [
+            "input kind=mouse_move x=100 y=120",
+            "control_redraw index=1 type=1 flags=64 sprite=12",
+            "input kind=mouse_move x=10 y=300",
+            "control_redraw index=1 type=1 flags=0 sprite=9",
+        ],
+    )
+
+
+def test_mode11_screen_refresh_redraws_controls_in_oracle_order(boottrace_process):
+    process, hwnd = boottrace_process
+    lines = reach_first_interactive_screen(process, hwnd)
+    assert_ordered(
+        lines,
+        [
+            "menu_draw FUN_0043bc80 screen=custom.pcx heading=CAREER OPTIONS",
+            "control_redraw index=0 type=4 flags=4",
+            "control_redraw index=1 type=1 flags=4 sprite=9",
+            "control_redraw index=2 type=1 flags=4 sprite=9",
+            "control_redraw index=3 type=1 flags=4 sprite=9",
+            "control_redraw index=4 type=1 flags=4 sprite=9",
+            "control_redraw index=5 type=1 flags=4 sprite=9",
+            "control_refresh_tail timer_flags=4 present=full",
+            "menu_ready timers=none mode=11",
+        ],
+    )
+
+
 def test_quick_start_activation_advances_to_difficulty_selection(boottrace_process):
     process, hwnd = boottrace_process
     reach_first_interactive_screen(process, hwnd)
@@ -6317,7 +6393,9 @@ def test_first_interactive_screen_keyboard_accelerator_activation(boottrace_proc
         [
             "menu_ready timers=none mode=11",
             "input kind=keydown key=81",
+            "control_redraw index=1 type=1 flags=64 sprite=12",
             "input kind=keyup key=81",
+            "control_redraw index=1 type=1 flags=0 sprite=9",
             "menu_action index=1 target=FUN_004499a0 arg=0 state716254=10",
         ],
     )
@@ -6350,9 +6428,11 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "hit_inside index=2",
             "hit_outside index=9999",
             "hit_disabled index=9999",
+            "control_sprite_origin index=2 x=301 y=301",
             "mouse_down type=8 active=2 timer=10 interval=500",
             "timer10 kill=10 timer=11 interval=25",
             "timer11 hit=2 callback=screen",
+            "control_sprite_origin index=2 x=300 y=300",
             "mouse_up active=9999 killed=10,11",
             "type4_activate immediate=1 capture=0 active=9999",
             "type3_numeric_start index=11 flags=18",
@@ -6361,5 +6441,9 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "type3_edit_key key=50 char=2 cursor=3 text=1,2",
             "type3_edit_finish index=11 restore_mode=11 commit=1",
             "type3_edit_render flags=18 clear=1 border=1 text_x=25 text_y=202 color=11 text='12' cursor_position=3 cursor_visible=0 present=1",
+            "control_redraw index=12 type=2 flags=0 sprite=15 image=0",
+            "control_redraw_text index=12 x=140 y=108 color=11 text=Test",
+            "control_accelerator_line index=12 line=0 x1=139 x2=144 y=119 color=10",
+            "control_accelerator_line index=12 line=1 x1=140 x2=145 y=120 color=11",
         ],
     )
