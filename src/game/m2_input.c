@@ -2919,7 +2919,41 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
             }
             return;
         } else if (control->type == 11) {
-            gpm2_input_tracef("control_redraw_list index=%d renderer=FUN_0044ac50 controlled=1", index);
+            int32_t metadata = control->id;
+            int32_t base_sprite = metadata * 2;
+            int32_t icon = base_sprite;
+            const uint8_t *sheet;
+            const char *source_name;
+            if (icon < 0) {
+                icon += 2;
+                icon = -icon;
+            }
+            if ((flags & 0x40) == 0) {
+                icon++;
+            }
+            sheet = base_sprite < 0 ?
+                (const uint8_t *)gpm2_input.state->allocations[2].pointer :
+                (const uint8_t *)gpm2_input.state->allocations[1].pointer;
+            source_name = base_sprite < 0 ? "workspace" : "active";
+            gpm2_input_tracef("type11_icon index=%d metadata=%d sprite=%d x=%d y=%d source=%s pressed=%d",
+                              index, metadata, icon, control->left, control->top,
+                              source_name, (flags & 0x40) != 0 ? 1 : 0);
+            gpm2_control_sprite_blit(icon, control->left, control->top, 0x3c, 0x2c, sheet, 1);
+            if (gpm2_input.active_control == index && index != 0) {
+                int32_t overlay_cell = (flags & 0x40) != 0 ? 0 : 1;
+                gpm2_input_tracef("type11_focus index=%d cell=%d x=%d y=%d state=%s",
+                                  index, overlay_cell, control->left, control->top,
+                                  (flags & 0x40) != 0 ? "pressed" : "normal");
+                gpm2_control_sprite_blit(overlay_cell, control->left, control->top,
+                                         0x3c, 0x2c, gpm2_m3_static_buffer(8), 0);
+            }
+            if ((flags & 4) == 0) {
+                gpm2_input_tracef("type11_present index=%d x=%d y=%d width=60 height=44",
+                                  index, control->left, control->top);
+                gpm2_control_present_rect(control->left, control->top,
+                                          control->left + 0x3b, control->top + 0x2b);
+            }
+            return;
         } else if (control->type == (int32_t)0xffff8000) {
             const uint8_t *hotbutts = gpm2_input.state != 0 ?
                 (const uint8_t *)gpm2_input.state->allocations[7].pointer : 0;
@@ -6099,9 +6133,25 @@ static void gpm2_boot_car_menu_row6_populate(void) {
  * size - into the buffer pointed to by dword 0x6f7378 through _lread, and
  * closes through _lclose, returning one on success. The buffer holds the
  * car-menu interface data the externals screen destructively reuses. */
-static uint8_t gpm2_mbex_workspace[15840];
 static int32_t gpm2_boot_mbex_teardown(void) {
-    return gpm2_m3_read_file(gpm2_input.loader, "mbex.edy", gpm2_mbex_workspace, sizeof(gpm2_mbex_workspace));
+    uint8_t *workspace = gpm2_input.state != 0 ?
+        (uint8_t *)gpm2_input.state->allocations[2].pointer : 0;
+    if (workspace == 0) {
+        return 0;
+    }
+    return gpm2_m3_read_file(gpm2_input.loader, "mbex.edy", workspace, 15840);
+}
+
+/* FUN_0042cbc0: load mainbutt.edy into the active large-control sheet.
+ * The oracle requests the full 52,800-byte allocation even though the
+ * supplied file contains only eighteen 60x44 cells (47,520 bytes). */
+static int32_t gpm2_boot_mainbutt_load(void) {
+    uint8_t *sheet = gpm2_input.state != 0 ?
+        (uint8_t *)gpm2_input.state->allocations[1].pointer : 0;
+    if (sheet == 0) {
+        return 0;
+    }
+    return gpm2_m3_read_file(gpm2_input.loader, "mainbutt.edy", sheet, 0xce40);
 }
 
 static void gpm2_boot_car_externals_action(void) {
@@ -11949,6 +11999,8 @@ static void gpm2_boot_team_records_init(void) {
         memset(gpm2_input.linking_records, 0, sizeof(gpm2_input.linking_records));
         memset(&gpm2_input.career_names, 0, sizeof(gpm2_input.career_names));
         rng.seed = 1;
+        gpm2_input_tracef("career_init_mbex file=mbex.edy bytes=15840 result=%d",
+                          gpm2_boot_mbex_teardown());
         gpm2_load_personnel_names(&gpm2_input.career_names);
         gpm2_init_driver_baseline(&gpm2_input.driver_records[0][0],
                                   gpm2_input.career_names.driver_names);
@@ -12084,6 +12136,14 @@ static void gpm2_boot_team_records_init(void) {
                                     &gpm2_input.track_table[0], &rng);
         gpm2_init_freeagent_drivers(&gpm2_input.driver_records[0][0], &rng);
         gpm2_init_tail_freeagent_randomize(&gpm2_input.driver_records[0][0], &rng);
+        /* Master-initializer tail at 0x42cba0-0x42cbac: restore mode byte
+         * 0xb, load the main-interface active sheet, then reload the MBEX
+         * workspace after FUN_0042cc20 has completed. */
+        gpm2_input.byte6e89ef = 0xb;
+        gpm2_input_tracef("career_init_mainbutt file=mainbutt.edy bytes=52800 result=%d",
+                          gpm2_boot_mainbutt_load());
+        gpm2_input_tracef("career_init_mbex_reload file=mbex.edy bytes=15840 result=%d",
+                          gpm2_boot_mbex_teardown());
         gpm2_input.career_init_genuine = 1;
         gpm2_input_tracef("career_init genuine seed=1");
     } else {
@@ -12258,6 +12318,16 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                               gpm2_input.active_control, gpm2_input.input_state,
                               drag_target);
         }
+    {
+        int32_t positive = gpm2_input_control_create_image11(3, 140, 200, 0x3c, 0x2c, 0x40);
+        int32_t negative = gpm2_input_control_create_image11(-2, 210, 200, 0x3c, 0x2c, 0x41);
+        (void)gpm2_boot_mbex_teardown();
+        gpm2_input.active_control = positive;
+        gpm2_control_redraw(positive, 0);
+        gpm2_control_redraw(negative, 0x40);
+        gpm2_control_redraw(positive, 0x40);
+        gpm2_input.active_control = GPM2_CONTROL_SENTINEL;
+    }
     }
     gpm2_m2_input_close_trace();
     return 0;

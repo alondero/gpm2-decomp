@@ -229,6 +229,8 @@ The artwork confirms a two-state pair structure:
 
 `FUN_0044f3c0` uses `red_over.edy` through the transparent sprite blitter as 60×44 cells. It selects cell 0 or cell 1 according to control state bit `0x40`. The file is 5,280 bytes, exactly two 2,640-byte cells.
 
+The master data initializer tail orders the main-interface sheets exactly: after `FUN_0042cc20` and the mode-byte write it calls `FUN_0042cbc0`, loading `mainbutt.edy` into allocation one with a requested count of `0xce40` even though the file contains eighteen cells, then calls `FUN_0042cbf0` again to reload all 15,840 bytes of `mbex.edy` into allocation two. Type-11 positive selectors consume allocation one as the active screen sheet; negative selectors consume allocation two.
+
 `FUN_0044a590` uses `hexhots.edy` through the palette-remapping compositor as 16×16 cells. The selected row uses adjacent even/odd cell pairs: the unselected branch draws `pair_base + 1`, while the selected branch draws `pair_base`. The file is 21,504 bytes, exactly eighty-four 256-byte cells, or forty-two pairs. The artwork is therefore indexed dynamically; the complete meaning of each pair requires reconstructing the menu resource tables rather than the file format.
 
 ## Installation path and CD validation

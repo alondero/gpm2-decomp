@@ -702,6 +702,9 @@ def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
     assert_ordered(
         lines,
         [
+            "career_init_mbex file=mbex.edy bytes=15840 result=1",
+            "career_init_mainbutt file=mainbutt.edy bytes=52800 result=1",
+            "career_init_mbex_reload file=mbex.edy bytes=15840 result=1",
             "difficulty_accept selected=0 target=FUN_00446130",
             "quick_start_entry FUN_00446130",
             "loader file=compicon.edy bytes=40960",
@@ -6488,5 +6491,16 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "controltest_action input_state=3 active=13",
             "controltest_action input_state=1 active=14",
             "type10_drag_transfer active=14 input_state=1 target=14",
+            "control_redraw index=15 type=11 flags=0 sprite=0 image=0",
+            "type11_icon index=15 metadata=3 sprite=7 x=140 y=200 source=active pressed=0",
+            "type11_focus index=15 cell=1 x=140 y=200 state=normal",
+            "type11_present index=15 x=140 y=200 width=60 height=44",
+            "control_redraw index=16 type=11 flags=64 sprite=0 image=0",
+            "type11_icon index=16 metadata=-2 sprite=2 x=210 y=200 source=workspace pressed=1",
+            "type11_present index=16 x=210 y=200 width=60 height=44",
+            "control_redraw index=15 type=11 flags=64 sprite=0 image=0",
+            "type11_icon index=15 metadata=3 sprite=6 x=140 y=200 source=active pressed=1",
+            "type11_focus index=15 cell=0 x=140 y=200 state=pressed",
+            "type11_present index=15 x=140 y=200 width=60 height=44",
         ],
     )
