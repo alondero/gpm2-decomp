@@ -9279,9 +9279,25 @@ static void gpm2_boot_race_tick(void) {
     in.driver_records = &gpm2_input.driver_records[0][0];
     in.driver_speed_in = &speed_in;
     minute_before = gpm2_input.race_minute_word;
-    result = gpm2_race_frame_tick(gpm2_input.race_cars, (int32_t)gpm2_input.word66d26a,
-                                  (uint8_t)gpm2_input.byte66dc37, &in,
-                                  &gpm2_input.race_rng, &out);
+    {
+        int16_t states_before[GPM2_RACE_CAR_COUNT];
+        int32_t state_index;
+        for (state_index = 0; state_index < GPM2_RACE_CAR_COUNT; state_index++) {
+            states_before[state_index] = (int16_t)(gpm2_input.race_cars[state_index][0x06] |
+                                                   (gpm2_input.race_cars[state_index][0x07] << 8));
+        }
+        result = gpm2_race_frame_tick(gpm2_input.race_cars, (int32_t)gpm2_input.word66d26a,
+                                      (uint8_t)gpm2_input.byte66dc37, &in,
+                                      &gpm2_input.race_rng, &out);
+        for (state_index = 0; state_index < GPM2_RACE_CAR_COUNT; state_index++) {
+            int16_t state_after = (int16_t)(gpm2_input.race_cars[state_index][0x06] |
+                                            (gpm2_input.race_cars[state_index][0x07] << 8));
+            if (states_before[state_index] == 0x0f && state_after == 8) {
+                gpm2_input_tracef("race_state0f_transition car=%d tick=%d genuine=0x490f91",
+                                  state_index, gpm2_input.race_tick_count + 1);
+            }
+        }
+    }
     gpm2_input.race_tick_count++;
     if (gpm2_input.race_tick_count == 1 && out.frame_order_sorts != 0) {
         int32_t first = gpm2_input.race_order_words[0];
@@ -9667,12 +9683,16 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d rngseed=%u genuine=FUN_00487f10",
                       seed.matched_cars, seed.consumed_groups,
                       (int)gpm2_input.word66d26a, rngseed);
-    /* Normal driving state: grid cars enter state 8 so the per-tick
-     * dispatch reaches the movement integration. */
+    /* Controlled non-race start seam: practice/qualifying release scheduling
+     * through FUN_0050c600/FUN_0050c940 is not yet integrated, so sessions
+     * whose cars were not placed in oracle formation state 0x0f still enter
+     * driving state 8 here. Race and warm-up state 0x0f is preserved and
+     * reaches state 8 through the genuine tile-tail transition. */
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
         uint8_t *car = gpm2_input.race_cars[index];
         int16_t grid = (int16_t)(car[0x502] | (car[0x503] << 8));
-        if (car[0x514] < 8u && grid >= 0 && grid < GPM2_RACE_GRID_SLOTS) {
+        int16_t state = (int16_t)(car[0x06] | (car[0x07] << 8));
+        if (state != 0x0f && car[0x514] < 8u && grid >= 0 && grid < GPM2_RACE_GRID_SLOTS) {
             car[0x06] = 8;
             car[0x07] = 0;
         }

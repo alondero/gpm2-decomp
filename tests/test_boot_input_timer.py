@@ -4053,6 +4053,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         assert sorted_active and int(sorted_active.group(1)) == 26, first_order
 
         assert "race_session_race_init applied=1 active=26 inactive=13" in text, "FUN_00486220 race initialization did not run"
+        assert "race_state0f_transition" in text, "formation state 0x0f never reached driving state 8 through the movement tile tail"
         assert "race_safety_deploy" in text, "safety-car stage never deployed"
         assert "race_safety_commentary" in text, "safety-car commentary random chain never fired"
         assert "race_frame_tail" in text, "post-scan frame tail never ran"

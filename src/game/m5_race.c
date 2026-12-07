@@ -4184,7 +4184,7 @@ int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR
         }
         return 4;
     }
-    if (state != 8) {
+    if (state != 8 && state != 0x0f) {
         return 0;
     }
     out->action = GPM2_RACE_STATE_TICK_NORMAL;

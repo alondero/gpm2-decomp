@@ -8898,6 +8898,38 @@ static void test_race_movement_accumulator_repeats_steps_within_tick(void) {
     CHECK(test_s16_at(cars[0], 0x0e) == 60);
 }
 
+static void test_race_state0f_enters_normal_movement(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    int8_t driver_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    gpm2_track_t track;
+    gpm2_race_collision_scan_in_t scan;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+    int16_t last = 0;
+    int32_t index;
+    memset(cars,0,sizeof(cars)); memset(driver_bytes,0,sizeof(driver_bytes));
+    memset(zero_flags,0,sizeof(zero_flags)); memset(&track,0,sizeof(track));
+    memset(tilemap,0,sizeof(tilemap));
+    track.track_length=100; track.trd_row_count=50; track.trk_word_count=100;
+    for(index=0;index<100;index++) track.trk_words[index]=104;
+    for(index=0;index<50;index++){track.trd_rows[index].x=100;track.trd_rows[index].y=100;track.trd_rows[index].heading=8;track.trd_rows[index].word4=20000;}
+    test_put_s16(cars[0],0x00,100); test_put_s16(cars[0],0x02,100);
+    test_put_s16(cars[0],0x04,10); test_put_s16(cars[0],0x06,0x0f);
+    test_put_s16(cars[0],0x0e,0); test_put_s16(cars[0],0x6c,0x73);
+    memset(&scan,0,sizeof(scan)); scan.session_mode=5; scan.car_count=GPM2_RACE_CAR_COUNT;
+    scan.driver_count=GPM2_RACE_CAR_COUNT; scan.driver_collision_bytes=driver_bytes;
+    scan.zero_flags=zero_flags; scan.track=&track; scan.tilemap=tilemap;
+    scan.track_length=100; scan.wrap_scalar=50; scan.last_collision_index=&last;
+    memset(&in,0,sizeof(in)); in.collision_scan=&scan; in.movement_pace_valid=1; in.movement_pace=36000;
+    gpm2_msvc_srand(&rng,1);
+    CHECK(gpm2_race_car_state_tick(cars,0,&track,tilemap,100,0,&in,&rng,&out)==1);
+    CHECK(out.normal.movement_steps>0);
+    CHECK(test_s16_at(cars[0],0x06)==8);
+}
+
 static void test_wave12_lap_clock_step(void) {
     int16_t hour;
     int16_t minute;
@@ -18211,6 +18243,7 @@ int main(void) {
     test_wave13_normal_driving_tick_prefix();
     test_race_movement_threshold488930();
     test_race_movement_accumulator_repeats_steps_within_tick();
+    test_race_state0f_enters_normal_movement();
     test_post_wear_score_update();
     test_best_lap_sample_update();
     test_wave14_lap_completion_core();
