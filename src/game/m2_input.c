@@ -12230,7 +12230,26 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_tail_driver_stats(&gpm2_input.driver_records[0][0]);
         gpm2_init_track_table(&gpm2_input.track_table[0]);
         gpm2_init_season_calendar(&gpm2_input.season_table[0]);
-        gpm2_init_fixture_order(&gpm2_input.fixture_order[0]);
+        /* FUN_004adb60 opening slice: the oracle sources the career block
+         * holding fixture-count byte 0x69cf0c and the 0x69cf0e permutation
+         * from the .gcf file. The supplied DEFAULTS.GCF carries the fresh-
+         * career sequence; the hardcoded table remains only as the harness
+         * fallback when the file is absent. */
+        {
+            uint8_t career_block[0x60];
+            memset(career_block, 0, sizeof(career_block));
+            if (gpm2_gcf_read_career_block("defaults.gcf", career_block)) {
+                gpm2_input.byte69cf0c = career_block[0x3c];
+                gpm2_fixture_order_from_career_block(career_block, &gpm2_input.fixture_order[0]);
+                gpm2_input_tracef("fixture_order_source file=defaults.gcf count=%d first=%d",
+                                  (int32_t)gpm2_input.byte69cf0c,
+                                  (int32_t)gpm2_input.fixture_order[0]);
+            } else {
+                gpm2_input.byte69cf0c = 16;
+                gpm2_init_fixture_order(&gpm2_input.fixture_order[0]);
+                gpm2_input_tracef("fixture_order_source fallback=hardcoded controlled=1");
+            }
+        }
         /* The rep-movsl copy at 0x4305e0 duplicates the season-table record
          * selected through the signed-word fixture permutation at 0x69cf0e.
          * Live-oracle opening-career memory gives entry zero as record 15
@@ -12350,17 +12369,16 @@ static void gpm2_controltest_action(void) {
 
 /* Harness entry: --gentest exercises the genuine calendar segment
  * generator spine against the genuine career-database initialization.
- * The fixture count byte 0x69cf0c is modelled as 16 here (the oracle
- * writer is undecoded; the genuine lapwords table has exactly 16
- * entries). Race index zero, season counter zero - the fresh-career
- * state. */
+ * The fixture count byte 0x69cf0c and permutation are loaded from
+ * defaults.gcf inside the career init chain (the harness runs with the
+ * asset directory as its working directory). Race index zero, season
+ * counter zero - the fresh-career state. */
 int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *report_path) {
     memset(&gpm2_input, 0, sizeof(gpm2_input));
     gpm2_input.state = state;
     gpm2_m2_input_set_trace(report_path);
     gpm2_boot_load_personnel_names();
     gpm2_boot_team_records_init();
-    gpm2_input.byte69cf0c = 16;
     gpm2_input_tracef("gentest begin fixtures_modelled=16");
     gpm2_boot_generator_segment();
     gpm2_boot_calendar_finalise();

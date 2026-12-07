@@ -6,6 +6,22 @@ This document records byte-checked facts about the runtime event calendar and th
 
 
 
+## Fixture mutation pass `FUN_004c8a80`
+
+The function is byte-pinned in `tests/test_community_claims.py` and reconstructed as `gpm2_calendar_mutate4c8a80` in `src/game/m5_career.c`, with native semantic coverage in `tests/native/m5_sim_test.c`. Its exact behaviour:
+
+1. `slot_a` is drawn as `rand*16/0x7fff`.
+2. If the count byte is 17, the count drops to 16, a random position other than `slot_a` is drawn, its venue is remembered as the removed venue, and entries shift down. Because the venue-add branch (below) is dead code, this removal only matters for calendars that arrived at 17 races by other means, such as savegames or the calendar editor.
+3. The venue-add branch at `0x4c8ac4..0x4c8b8f` is unreachable dead code in the shipped executable: the entry jump goes directly to the removal check at `0x4c8b94`, and no direct jump, short jump or jump-table entry anywhere in the binary targets the branch. The season count therefore can never grow through this pass; venue rotation happens only through the swaps.
+4. `slot_b` is drawn as `rand*count/0x7fff`, redrawn while equal to `slot_a`.
+5. A random venue candidate `rand*20/0x7fff` is scanned against the table, the removed venue and both occupied slots. On any clash the candidate increments (wrapping at 20) and the scan restarts - at table index **one**, not zero, because the reset index passes through the loop increment. Duplicates introduced through this quirk are corrected by the repair pass.
+6. The venue at `slot_a` is replaced by the surviving candidate.
+7. With 30% probability (`rand*100/0x7fff < 0x1e`) a second deduped candidate replaces the venue at `slot_b` through the same scan structure.
+8. A deterministic repair pass counts venue occurrences across the table and replaces each duplicated entry with the numerically first unused venue. The replacement copies onto the venue locals are byte-pinned no-op self-assignments.
+9. Unless the season counter byte `0x6adb1e` is 9 and the race index word `0x69eb24` + 1 has reached the count, the pass appends a calendar event through `FUN_004c3c40(4, 0, 1, 4, venue_b, saved, venue_c, removed2, removed, -1)`, where unsupplied venues carry their initial sentinels (-1 or -2). `FUN_004c3c40` itself remains controlled; the reconstruction reports the exact argument vector instead.
+
+The genuine call site at `0x4bb21f` sits inside the still-controlled post-race generator body of `FUN_004b82a0`, so the shell does not invoke the mutation yet; wiring arrives with that generator section.
+
 ## Function boundaries and roles
 
 
@@ -25,6 +41,8 @@ This document records byte-checked facts about the runtime event calendar and th
 | `FUN_004c3dc0` | 47 bytes | converts the build count into the final count, resets the cursor, and starts calendar processing |
 
 | `FUN_004c3df0` | 513 bytes | advances the calendar cursor and dispatches event types |
+
+| `FUN_004c8a80` | 1,209 bytes | season-to-season fixture-permutation mutation pass over the count byte `0x69cf0c` and signed-word table `0x69cf0e` |
 
 | `FUN_004b82a0` | 14,314 bytes | principal post-race/calendar-segment generation routine |
 

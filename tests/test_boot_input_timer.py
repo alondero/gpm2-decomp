@@ -3979,6 +3979,7 @@ def test_generator_segment_spine_appends_fixture_events(boot_exe):
     assert_ordered(
         lines,
         [
+            "fixture_order_source file=defaults.gcf count=16 first=15",
             "career_init genuine seed=1",
             "generator_segment FUN_004b82a0 raceindex=0 fixtures=16",
             "calendar_reset FUN_004c3c10 counts=0 first=0xff",

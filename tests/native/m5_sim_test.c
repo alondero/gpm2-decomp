@@ -284,6 +284,48 @@ static void test_fixture_order_initialization(void) {
     }
 }
 
+static void test_gcf_career_block_read(void) {
+    /* FUN_004adb60 opening slice: 14 magic bytes compared against "GPM: ",
+     * two two-byte fields, then a 0x60-byte block landing at 0x69ced0.
+     * The fixture count is block byte +0x3c and the signed-word permutation
+     * begins at block +0x3e. This mutated file proves the data flow comes
+     * from disk rather than a hardcoded table. */
+    uint8_t image[0x12 + 0x60];
+    uint8_t block[0x60];
+    int16_t order[20];
+    FILE *out;
+    int32_t i;
+    memset(image, 0, sizeof(image));
+    memcpy(image, "GPM: v2.00-XX", 13);
+    image[0x12 + 0x3c] = 3;
+    image[0x12 + 0x3e] = 14;
+    image[0x12 + 0x40] = 11;
+    image[0x12 + 0x42] = 0xfb;  /* -5 sign-extension probe */
+    image[0x12 + 0x43] = 0xff;
+    out = fopen("build/test-defaults.gcf", "wb");
+    CHECK(out != 0);
+    CHECK(fwrite(image, 1, sizeof(image), out) == sizeof(image));
+    fclose(out);
+    memset(block, 0xaa, sizeof(block));
+    memset(order, 0xaa, sizeof(order));
+    CHECK(gpm2_gcf_read_career_block("build/test-defaults.gcf", block) == 1);
+    CHECK(block[0x3c] == 3);
+    gpm2_fixture_order_from_career_block(block, order);
+    CHECK(order[0] == 14 && order[1] == 11 && order[2] == -5);
+    for (i = 3; i < 20; i++) {
+        CHECK(order[i] == 0);
+    }
+    /* Bad magic is rejected before any block bytes are trusted. */
+    image[0] = 'X';
+    out = fopen("build/test-defaults.gcf", "wb");
+    CHECK(out != 0);
+    CHECK(fwrite(image, 1, sizeof(image), out) == sizeof(image));
+    fclose(out);
+    memset(block, 0xaa, sizeof(block));
+    CHECK(gpm2_gcf_read_career_block("build/test-defaults.gcf", block) == 0);
+    CHECK(gpm2_gcf_read_career_block("build/does-not-exist.gcf", block) == 0);
+}
+
 static void test_tail_finance_settle(void) {
     uint8_t records[14 * 3704];
     uint8_t drivers[78 * GPM2_DRIVER_RECORD_BYTES];
@@ -17764,7 +17806,94 @@ static void test_race_performance_init(void) {
     CHECK(out.skipped == 0 && out.cars_processed == GPM2_RACE_CAR_COUNT);
 }
 
+static void test_calendar_mutate4c8a80(void) {
+    /* FUN_004c8a80 season-to-season fixture mutation: random venue swaps
+     * over the signed-word permutation, duplicate repair, calendar event
+     * append arguments pinned exactly. */
+    int16_t order[20];
+    uint8_t count = 16;
+    gpm2_rng_t rng;
+    gpm2_calendar_mutation_event4c8a80 event;
+    int32_t i, j, dup;
+    static const int16_t fresh[16] = {15, 0, 1, 12, 2, 4, 3, 5, 6, 7, 8, 16, 9, 10, 11, 14};
+
+    memset(order, 0, sizeof(order));
+    for (i = 0; i < 16; i++) {
+        order[i] = fresh[i];
+    }
+    rng.seed = 1;
+    memset(&event, 0, sizeof(event));
+    gpm2_calendar_mutate4c8a80(&count, order, 0, 16, &rng, &event);
+
+    /* The season count is unchanged: the oracle add-branch is dead code,
+     * and removal only runs when the count is already 17. */
+    CHECK(count == 16);
+    /* No duplicate venues survive the repair pass. */
+    for (i = 0; i < 16; i++) {
+        dup = 0;
+        for (j = 0; j < 16; j++) {
+            if (order[j] == order[i]) dup++;
+        }
+        CHECK(dup == 1);
+    }
+    /* Every entry remains a valid venue index. */
+    for (i = 0; i < 16; i++) {
+        CHECK(order[i] >= 0 && order[i] < 20);
+    }
+    /* The mutation is deterministic for a fixed seed. */
+    {
+        int16_t again[20];
+        uint8_t count2 = 16;
+        gpm2_rng_t rng2;
+        gpm2_calendar_mutation_event4c8a80 event2;
+        memset(again, 0, sizeof(again));
+        for (i = 0; i < 16; i++) again[i] = fresh[i];
+        rng2.seed = 1;
+        memset(&event2, 0, sizeof(event2));
+        gpm2_calendar_mutate4c8a80(&count2, again, 0, 16, &rng2, &event2);
+        CHECK(memcmp(order, again, sizeof(int16_t) * 20) == 0);
+        CHECK(event.appended == event2.appended);
+        CHECK(memcmp(event.args, event2.args, sizeof(event.args)) == 0);
+    }
+    /* The calendar event is appended with the type-4 argument vector when
+     * the season counter is not the ninth-season tail. */
+    CHECK(event.appended == 1);
+    CHECK(event.args[0] == 4 && event.args[1] == 0 && event.args[2] == 1 && event.args[3] == 4);
+    CHECK(event.args[9] == -1);
+    /* Ninth-season final-race tail suppresses the append. */
+    {
+        int16_t tail[20];
+        uint8_t count3 = 16;
+        gpm2_rng_t rng3;
+        gpm2_calendar_mutation_event4c8a80 event3;
+        memset(tail, 0, sizeof(tail));
+        for (i = 0; i < 16; i++) tail[i] = fresh[i];
+        rng3.seed = 1;
+        memset(&event3, 0, sizeof(event3));
+        gpm2_calendar_mutate4c8a80(&count3, tail, 9, 15, &rng3, &event3);
+        CHECK(event3.appended == 0);
+    }
+    /* Removal branch: a 17-race calendar drops back to 16. */
+    {
+        int16_t wide[20];
+        uint8_t count4 = 17;
+        gpm2_rng_t rng4;
+        gpm2_calendar_mutation_event4c8a80 event4;
+        memset(wide, 0, sizeof(wide));
+        for (i = 0; i < 16; i++) wide[i] = fresh[i];
+        wide[16] = 13;
+        rng4.seed = 1;
+        memset(&event4, 0, sizeof(event4));
+        gpm2_calendar_mutate4c8a80(&count4, wide, 0, 16, &rng4, &event4);
+        CHECK(count4 == 16);
+        for (i = 0; i < 16; i++) {
+            for (j = i + 1; j < 16; j++) CHECK(wide[i] != wide[j]);
+        }
+    }
+}
+
 int main(void) {
+    test_calendar_mutate4c8a80();
     test_rng();
     test_postloop_component_words();
     test_postloop_component_names();
@@ -17777,6 +17906,7 @@ int main(void) {
     test_tail_driver_ordering();
     test_tail_freeagent_drivers();
     test_fixture_order_initialization();
+    test_gcf_career_block_read();
     test_tail_finance_settle();
     test_tail_driver_stats();
     test_season_calendar();

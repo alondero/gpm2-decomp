@@ -510,6 +510,31 @@ void gpm2_init_tail_driver_stats(uint8_t *driver_records);
 void gpm2_init_season_calendar(uint8_t *season_table);
 void gpm2_init_fixture_order(int16_t fixture_order[20]);
 
+/* FUN_004c8a80 season-to-season fixture mutation pass. Operates on the
+ * fixture-count byte 0x69cf0c and the signed-word permutation 0x69cf0e.
+ * The calendar event append FUN_004c3c40 at the tail is not yet
+ * reconstructed; its exact argument vector is reported through the
+ * event structure instead. */
+typedef struct {
+    int32_t appended;
+    int32_t args[10];
+} gpm2_calendar_mutation_event4c8a80;
+
+void gpm2_calendar_mutate4c8a80(uint8_t *count_byte, int16_t *order, uint8_t season_counter,
+                                int16_t raceindex, gpm2_rng_t *rng,
+                                gpm2_calendar_mutation_event4c8a80 *event);
+
+/* FUN_004adb60 opening slice. The .gcf reader consumes fourteen magic
+ * bytes (the first five must match "GPM: "), two two-byte fields, then
+ * copies 0x60 bytes into the career block at oracle memory 0x69ced0.
+ * Within that block, byte +0x3c is fixture-count byte 0x69cf0c and the
+ * signed-word venue permutation begins at +0x3e (memory 0x69cf0e).
+ * gpm2_gcf_read_career_block returns 1 when the magic validates and the
+ * full block was read, 0 otherwise. */
+int32_t gpm2_gcf_read_career_block(const char *path, uint8_t career_block[0x60]);
+void gpm2_fixture_order_from_career_block(const uint8_t career_block[0x60],
+                                          int16_t fixture_order[20]);
+
 /* Track table at 0x69def0: sixteen stride-32 entries written by the
  * initializer baseline loop at 0x42e6d2 and helper 0x431410, including
  * hardcoded per-track characteristic words, class bytes and conditional

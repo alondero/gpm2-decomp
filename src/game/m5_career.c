@@ -1942,6 +1942,155 @@ void gpm2_track_characteristic_bounds(const uint8_t *track_table,
     *out_range4 = max4 - min4;
 }
 
+void gpm2_calendar_mutate4c8a80(uint8_t *count_byte, int16_t *order, uint8_t season_counter,
+                                int16_t raceindex, gpm2_rng_t *rng,
+                                gpm2_calendar_mutation_event4c8a80 *event) {
+    int32_t venue_c = -2;
+    int32_t slot_a = gpm2_rand_below(rng, 16);
+    int32_t removed2 = -2;
+    int32_t pos;
+    int32_t venue_removed = -1;
+    int32_t slot_b;
+    int32_t venue_b;
+    int32_t saved;
+    int32_t counts[20];
+    int32_t i, v;
+
+    if (*count_byte == 0x11) {
+        *count_byte = 0x10;
+        do {
+            pos = gpm2_rand_below(rng, 16);
+        } while (pos == slot_a);
+        venue_removed = order[pos];
+        for (i = pos; i < 0x11; i++) {
+            order[i] = order[i + 1];
+        }
+    }
+    /* The venue-add branch at 0x4c8ac4-0x4c8b8f is unreachable in the
+     * oracle: the entry jumps directly to the removal check at 0x4c8b94
+     * and no direct, short or indirect jump anywhere in the executable
+     * targets the branch. The season count can therefore never grow
+     * through this pass; rotation happens only through the swaps below. */
+
+    do {
+        slot_b = gpm2_rand_below(rng, *count_byte);
+    } while (slot_b == slot_a);
+
+    venue_b = gpm2_rand_below(rng, 20);
+    for (i = 0; i < *count_byte; i++) {
+        if (order[i] == venue_b || venue_removed == venue_b ||
+            order[slot_a] == venue_b || order[slot_b] == venue_b) {
+            /* Oracle quirk: on a clash the scan index resets to zero and
+             * the loop increment then advances it to one, so rescanning
+             * never re-examines table index zero. Duplicates introduced
+             * this way are corrected by the repair pass at the tail. */
+            i = 0;
+            venue_b++;
+            if (venue_b == 0x14) {
+                venue_b = 0;
+            }
+        }
+    }
+
+    saved = order[slot_a];
+    order[slot_a] = (int16_t)venue_b;
+
+    if (gpm2_rand_below(rng, 100) < 0x1e) {
+        venue_c = gpm2_rand_below(rng, 20);
+        for (i = 0; i < *count_byte; i++) {
+            if (order[i] == venue_c || venue_removed == venue_c || venue_b == venue_c ||
+                saved == venue_c || order[slot_a] == venue_c || order[slot_b] == venue_c) {
+                i = 0;
+                venue_c++;
+                if (venue_c == 0x14) {
+                    venue_c = 0;
+                }
+            }
+        }
+        removed2 = order[slot_b];
+        order[slot_b] = (int16_t)venue_c;
+    }
+
+    memset(counts, 0, sizeof(counts));
+    for (i = 0; i < *count_byte; i++) {
+        counts[order[i]]++;
+    }
+    for (i = 0; i < *count_byte; i++) {
+        if (counts[order[i]] > 1) {
+            for (v = 0; v < 0x14; v++) {
+                if (counts[v] == 0) {
+                    /* Oracle no-op self-assignments: the duplicated value
+                     * is copied back onto the venue locals unchanged. */
+                    if (order[i] == venue_b) {
+                        venue_b = order[i];
+                    } else if (order[i] == venue_c) {
+                        venue_c = order[i];
+                    }
+                    order[i] = (int16_t)v;
+                    counts[v]++;
+                    break;
+                }
+            }
+        }
+    }
+
+    event->appended = 0;
+    if (!(season_counter == 9 && *count_byte <= raceindex + 1)) {
+        event->args[0] = 4;
+        event->args[1] = 0;
+        event->args[2] = 1;
+        event->args[3] = 4;
+        event->args[4] = venue_b;
+        event->args[5] = saved;
+        event->args[6] = venue_c;
+        event->args[7] = removed2;
+        event->args[8] = venue_removed;
+        event->args[9] = -1;
+        event->appended = 1;
+    }
+}
+
+int32_t gpm2_gcf_read_career_block(const char *path, uint8_t career_block[0x60]) {
+    /* Oracle order in FUN_004adb60: _lread 14 magic bytes, strncmp the first
+     * five against "GPM: ", then two two-byte fields, then the 0x60-byte
+     * career block. The oracle shows a dialog and returns zero when the
+     * magic comparison fails; short reads leave the remainder of the oracle
+     * .bss target unchanged, represented here by leaving the caller's
+     * pre-zeroed block partially written. */
+    uint8_t magic[14];
+    uint8_t discard[4];
+    FILE *handle = fopen(path, "rb");
+    if (handle == 0) {
+        return 0;
+    }
+    memset(magic, 0, sizeof(magic));
+    if (fread(magic, 1, sizeof(magic), handle) != sizeof(magic) ||
+        memcmp(magic, "GPM: ", 5) != 0) {
+        fclose(handle);
+        return 0;
+    }
+    if (fread(discard, 1, sizeof(discard), handle) != sizeof(discard)) {
+        fclose(handle);
+        return 0;
+    }
+    if (fread(career_block, 1, 0x60, handle) != 0x60) {
+        fclose(handle);
+        return 0;
+    }
+    fclose(handle);
+    return 1;
+}
+
+void gpm2_fixture_order_from_career_block(const uint8_t career_block[0x60],
+                                          int16_t fixture_order[20]) {
+    int32_t i;
+    memset(fixture_order, 0, 20 * sizeof(fixture_order[0]));
+    for (i = 0; i < 16; i++) {
+        fixture_order[i] = (int16_t)((uint16_t)career_block[0x3e + i * 2] |
+                                     ((uint16_t)career_block[0x3e + i * 2 + 1] << 8));
+    }
+}
+
 void gpm2_init_fixture_order(int16_t fixture_order[20]) {
     /* Live-oracle opening-career memory at 0x0069cf0e: sixteen signed words
      * ordering the twenty historical venue records into the 1996 calendar.
