@@ -3134,6 +3134,9 @@ def test_session_start_control_pauses_and_end_dialog_cancel_resumes(boottrace_pr
     lines = wait_for_trace_count(
         TRACE, "race_session_action FUN_00483730 case=0x1d start_sim genuine=1", 2, process
     )
+    lines = wait_for_trace_count(
+        TRACE, "race_tick_register divisor=5 slot=0 genuine=FUN_00407790", 2, process
+    )
     assert_ordered(
         lines,
         [
@@ -4122,6 +4125,9 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
         wait_for_trace(TRACE, "race_mode4_commentary", process, timeout=20)
         text = TRACE.read_text(encoding="latin-1")
         assert "race_mode4_commentary" in text
+        pace_lines = [ln for ln in text.splitlines() if "race_mode4_pace_head" in ln]
+        assert pace_lines, "mode-four movement never used the genuine FUN_00494890 formation-lap head"
+        assert "car=0" in pace_lines[0] and "genuine=1" in pace_lines[0], pace_lines[0]
     finally:
         if process.poll() is None:
             try:

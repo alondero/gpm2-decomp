@@ -9020,6 +9020,71 @@ static void test_wave13_normal_driving_tick_prefix(void) {
     CHECK(test_s16_at(cars[0], 0x5a6) == 1);
 }
 
+static void test_race_mode4_pace_head(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    int8_t notifications[GPM2_RACE_CAR_COUNT];
+    gpm2_race_mode4_pace_in_t in;
+    gpm2_race_mode4_pace_out_t out;
+    memset(cars, 0, sizeof(cars));
+    memset(notifications, 0, sizeof(notifications));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.notification_bytes = notifications;
+    in.track_length = 4344;
+    test_put_s16(cars[2], 0x0c, 5);
+    test_put_s16(cars[2], 0x502, 5);
+    test_put_s16(cars[2], 0x04, 100);
+    test_put_s16(cars[2], 0x1a, 0);
+    test_put_s16(cars[7], 0x502, 4);
+    test_put_s16(cars[7], 0x04, 120);
+    test_put_s16(cars[7], 0x1a, 0);
+    CHECK(gpm2_race_car_pace_mode4_head494890(cars, 2, &in, &out) == 1);
+    CHECK(out.initial_pace == 8500 && out.final_pace == 0);
+    CHECK(out.lookahead == 1 && out.ahead_index == 7 && out.blocked == 1);
+    CHECK(test_s16_at(cars[2], 0x530) == 0);
+
+    test_put_s16(cars[7], 0x04, 160);
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_car_pace_mode4_head494890(cars, 2, &in, &out) == 1);
+    CHECK(out.final_pace == 8500 && out.blocked == 0);
+    CHECK(test_s16_at(cars[2], 0x530) == 8500);
+
+    test_put_s16(cars[2], 0x1a, 0);
+    test_put_s16(cars[2], 0x04, 4300);
+    test_put_s16(cars[7], 0x1a, 1);
+    test_put_s16(cars[7], 0x04, 0);
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_car_pace_mode4_head494890(cars, 2, &in, &out) == 1);
+    CHECK(out.final_pace == 0 && out.blocked == 1);
+
+    test_put_s16(cars[7], 0x04, 20);
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_car_pace_mode4_head494890(cars, 2, &in, &out) == 1);
+    CHECK(out.final_pace == 8500 && out.blocked == 0);
+
+    test_put_s16(cars[7], 0x1a, 0);
+    test_put_s16(cars[2], 0x1a, 0);
+    cars[7][0x514] = 9;
+    test_put_s16(cars[8], 0x502, 3);
+    test_put_s16(cars[8], 0x04, 4300);
+    test_put_s16(cars[8], 0x1a, 0);
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_car_pace_mode4_head494890(cars, 2, &in, &out) == 1);
+    CHECK(out.lookahead == 2 && out.ahead_index == 8 && out.final_pace == 0);
+
+    cars[7][0x514] = 0;
+    test_put_s16(cars[7], 0x502, 4);
+    test_put_s16(cars[8], 0x502, 3);
+    test_put_s16(cars[8], 0x04, 4300);
+    test_put_s16(cars[8], 0x1a, 0);
+    test_put_s16(cars[2], 0x1a, 0);
+    in.player_gap_active = 1;
+    in.player_grid_pos = 4;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_car_pace_mode4_head494890(cars, 2, &in, &out) == 1);
+    CHECK(out.lookahead == 2 && out.ahead_index == 8);
+}
+
 static void test_m6_grid_order_case61(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t payload[4] = {2, 5, 3, 0};
@@ -18529,6 +18594,7 @@ int main(void) {
     test_wave12_collision_helpers();
     test_wave13_collision_scan_integration();
     test_wave13_normal_driving_tick_prefix();
+    test_race_mode4_pace_head();
     test_m6_grid_order_case61();
     test_race_participation_eligibility489540();
     test_race_movement_threshold488930();

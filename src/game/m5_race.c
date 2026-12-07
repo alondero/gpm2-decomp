@@ -329,6 +329,84 @@ int32_t gpm2_driver_performance_full(const gpm2_driver_performance_input_t *in) 
     return gpm2_driver_performance_cap(score);
 }
 
+int32_t gpm2_race_car_pace_mode4_head494890(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    int32_t car_index,
+    const gpm2_race_mode4_pace_in_t *in,
+    gpm2_race_mode4_pace_out_t *out) {
+    uint8_t *car;
+    int16_t order;
+    int16_t grid;
+    int16_t position;
+    int16_t phase;
+    int16_t pace;
+    int16_t lookahead = 1;
+    int16_t ahead = -1;
+    int32_t blocked = 0;
+    if (cars == 0 || in == 0 || out == 0 || car_index < 0 || car_index >= GPM2_RACE_CAR_COUNT) {
+        return 0;
+    }
+    memset(out, 0, sizeof(*out));
+    car = cars[car_index];
+    order = race_record_read_s16(car, 0x0c);
+    grid = race_record_read_s16(car, 0x502);
+    position = race_record_read_s16(car, 0x04);
+    phase = race_record_read_s16(car, 0x1a);
+    if (phase == 0 || position < 700) {
+        pace = (int16_t)(order * -300 + 10000);
+    } else {
+        pace = 7000;
+    }
+    out->initial_pace = pace;
+    if (grid > 0 && (phase == 0 || position < 1000)) {
+        if (in->player_gap_active != 0 && grid - 1 == in->player_grid_pos) {
+            lookahead = 2;
+        }
+        if (grid != lookahead && grid - lookahead > -1) {
+            int16_t target = (int16_t)(grid - lookahead);
+            ahead = 0;
+            while (ahead < 0x26 && race_record_read_s16(cars[ahead], 0x502) != target) {
+                ahead++;
+            }
+            if (cars[ahead][0x514] > 8) {
+                lookahead++;
+                if (grid == lookahead || grid - lookahead < 0) {
+                    goto write_result;
+                }
+                target = (int16_t)(grid - lookahead);
+                ahead = 0;
+                while (ahead < 0x26 && race_record_read_s16(cars[ahead], 0x502) != target) {
+                    ahead++;
+                }
+            }
+            if (in->notification_bytes != 0 && in->notification_bytes[ahead] == 0 && ahead < 0x26) {
+                int16_t ahead_position = race_record_read_s16(cars[ahead], 0x04);
+                int16_t ahead_phase = race_record_read_s16(cars[ahead], 0x1a);
+                if (ahead_phase == phase) {
+                    if ((int32_t)ahead_position <= (int32_t)position + 0x30) {
+                        pace = 0;
+                        blocked = 1;
+                    }
+                } else if (ahead_phase < phase) {
+                    pace = 0;
+                    blocked = 1;
+                } else if ((int32_t)ahead_position + (int32_t)in->track_length <=
+                           (int32_t)position + 0x30) {
+                    pace = 0;
+                    blocked = 1;
+                }
+            }
+        }
+    }
+write_result:
+    race_record_write_s16(car, 0x530, pace);
+    out->final_pace = pace;
+    out->lookahead = lookahead;
+    out->ahead_index = ahead;
+    out->blocked = blocked;
+    return 1;
+}
+
 int32_t gpm2_calc_car_pace(const gpm2_car_pace_in_t *in, uint8_t *damage_heat_out, gpm2_rng_t *rng) {
     int32_t pace;
     if (in->session_mode == 5u) {

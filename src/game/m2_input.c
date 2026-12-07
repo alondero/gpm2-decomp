@@ -9266,9 +9266,9 @@ static void gpm2_boot_race_tick(void) {
     normal_in.pit_exit = &pit_exit_in;
     normal_in.pit_incident_bytes = gpm2_input.race_incident_bytes;
     /* FUN_00494890 pace inputs are wired from the live car, driver,
-     * team and seat-component records. The remaining pace boundary is the
-     * oracle's mode-four queue/ordering head; the generic arithmetic and
-     * race-mode early-lap rules are genuine. */
+     * team and seat-component records. Mode four uses the reconstructed
+     * formation-lap head; only oracle globals 0x54dfb0/0x54e134 that alter
+     * its player lookahead remain controlled inputs. */
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
@@ -9520,6 +9520,27 @@ static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *u
     const uint8_t *setup_record = 0;
     uint8_t heat = car[0x50d];
     (void)user;
+    if ((uint8_t)gpm2_input.byte66dc37 == 4u) {
+        gpm2_race_mode4_pace_in_t mode4_in;
+        gpm2_race_mode4_pace_out_t mode4_out;
+        memset(&mode4_in, 0, sizeof(mode4_in));
+        memset(&mode4_out, 0, sizeof(mode4_out));
+        mode4_in.notification_bytes = gpm2_input.race_driver_collision_bytes;
+        mode4_in.player_gap_active = 0;
+        mode4_in.player_grid_pos = 0;
+        mode4_in.track_length = gpm2_input.race_track.track_length;
+        if (gpm2_race_car_pace_mode4_head494890(gpm2_input.race_cars, car_index,
+                                                &mode4_in, &mode4_out) == 1) {
+            if (traced == 0 && car_index == 0) {
+                traced = 1;
+                gpm2_input_tracef("race_mode4_pace_head car=0 initial=%d final=%d lookahead=%d ahead=%d blocked=%d player_input=controlled genuine=1",
+                                  mode4_out.initial_pace, mode4_out.final_pace,
+                                  mode4_out.lookahead, mode4_out.ahead_index,
+                                  mode4_out.blocked);
+            }
+            return mode4_out.final_pace;
+        }
+    }
     memset(&in, 0, sizeof(in));
     if (driver >= 0 && driver < GPM2_DRIVER_RECORD_COUNT) {
         driver_record = gpm2_input.driver_records[driver];

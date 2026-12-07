@@ -89,6 +89,30 @@ typedef struct {
 } gpm2_fastest_lap_state_t;
 
 typedef struct {
+    const int8_t *notification_bytes;
+    int32_t player_gap_active;
+    int16_t player_grid_pos;
+    int16_t track_length;
+} gpm2_race_mode4_pace_in_t;
+
+typedef struct {
+    int16_t initial_pace;
+    int16_t final_pace;
+    int16_t lookahead;
+    int16_t ahead_index;
+    int32_t blocked;
+} gpm2_race_mode4_pace_out_t;
+
+/* FUN_00494890 mode-four head: computes the formation-lap pace from grid
+   order, then zeros it when the applicable car ahead is close. The oracle
+   writes the final value to car+0x530 before returning it. */
+int32_t gpm2_race_car_pace_mode4_head494890(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    int32_t car_index,
+    const gpm2_race_mode4_pace_in_t *in,
+    gpm2_race_mode4_pace_out_t *out);
+
+typedef struct {
     uint8_t driver_present;
     int8_t quickness;
     int8_t reliability;
