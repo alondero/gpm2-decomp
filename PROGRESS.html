@@ -45,7 +45,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Practice/qualifying initialization now applies the genuine non-race <code>FUN_00486220</code> branch across all 39 cars: state <code>0x8d</code>, sequential participation order, session time limits, movement/pit fields and computer-team first-tyre initialization are integrated.</li>
 <li>Race-car population now uses genuine driver resolution and the byte-pinned <code>FUN_00489540</code> participation predicate: 26 cars are eligible and 13 rejected in the quick-start career, with reserve-seat fallback semantics preserved.</li>
 <li>Session setup now includes the genuine <code>FUN_00488930</code> per-car baseline field-reset slice, including flag masking, setup-table input copy to <code>car+0x576</code>, timing/lap resets, record clears and initial pit-command bytes.</li>
-<li>Qualifying grid ordering now applies the byte-pinned <code>FUN_004fceb0</code> case-<code>0x61</code> mutation from the sorted timing table: ordinal <code>+0x502</code>, best lap 9999, flag clear and participation byte 2.</li>
+<li>Qualifying grid ordering now applies the genuine <code>FUN_004877e0</code> row-copy mutation: all cars receive sentinel <code>+0x502=0x27</code>, ordered timing rows copy minute/second/fraction into the car best-lap words, and row ordinals become grid slots; the oracle's unreachable penalty/resorting tail is pinned but not executed.</li>
 <li>Movement pace inputs are now wired from live car, driver, team and seat-component records through the byte-pinned <code>FUN_00494890</code> arithmetic, including push-mode heat writeback.</li>
 <li>The mode-four formation-lap pace head is reconstructed and live: grid-predecessor scanning, inactive-skip behaviour and close-car pace zeroing now feed warm-up movement.</li>
 <li>Non-race release scheduling is now live: fixed <code>.trd</code> pit-lane layout parsing, team pit-bay positioning, paired release helpers, countdown/team rotation, corrected raw-centreline pit-tile probing and per-team pit-box arrival replace the forced practice/qualifying start-state seam; qualifying now produces all 26 rows.</li>
@@ -98,10 +98,11 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Genuine qualifying-results ordering integrated: FUN_004877e0 copies timing rows into car grid/best-lap fields, replacing the shell-composed case-0x61 payload as the local producer</td></tr>
 <tr><td><code>pending</code></td><td>Player-pit queue production integrated: FUN_004816c0 appends live player-team pit arrivals and the positive frame tail pauses, consumes and presents the player-message screen</td></tr>
 <tr><td><code>159b26f</code></td><td>Mode-four pace head integrated: FUN_00494890 formation-lap ordering and close-car blocking now drive warm-up movement</td></tr>
 <tr><td><code>7d4a1dd</code></td><td>Genuine pace inputs integrated: FUN_00494890 now consumes live car/driver/team/seat records in the bootable movement loop</td></tr>
-<tr><td><code>319e55a</code></td><td>Qualifying grid-order mutation integrated: byte-pinned FUN_004fceb0 case 0x61 now assigns sorted timing-table order into car grid words</td></tr>
+<tr><td><code>319e55a</code></td><td>Qualifying grid-order mutation reconstructed: byte-pinned FUN_004fceb0 case 0x61 network mutation documented (later superseded as the local qualifying producer by genuine FUN_004877e0)</td></tr>
 <tr><td><code>pending</code></td><td>Genuine participation population integrated: driver resolution plus the byte-pinned FUN_00489540 eligibility predicate now produce the 26-car quick-start field</td></tr>
 <tr><td><code>pending</code></td><td>Non-race release scheduling integrated: fixed .trd pit layout, release rotation, raw-centreline pit-tile probing and pit-box arrival produce all 26 qualifying rows without the forced state-8 seam</td></tr>
 <tr><td><code>pending</code></td><td>Non-race session initialization integrated: practice/qualifying FUN_00486220 branch covers state 0x8d, time limits, ordering, movement/pit fields and computer-team tyres</td></tr>

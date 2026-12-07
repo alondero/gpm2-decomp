@@ -3357,8 +3357,25 @@ typedef struct {
     int32_t car_bound;
 } gpm2_race_session_race_init_out_t;
 
-/* FUN_004fceb0 message case 0x61: apply an ordered qualifying car-index
-   payload to grid word +0x502, best lap +0x4fc, flag +0x504 and participation
+typedef struct {
+    int32_t defaulted_cars;
+    int32_t applied_rows;
+} gpm2_race_qualifying_results_out_t;
+
+/* FUN_004877e0: copy the ordered qualifying timing rows into car best-lap
+   minute/second/fraction words and grid-order word +0x502. The oracle first
+   writes every car's grid word to sentinel 0x27. Its later penalty/sorting
+   block is byte-pinned but unreachable because the row-copy loop exit jumps
+   directly to the function epilogue; preserve that observable behaviour by
+   not performing those dead writes here. Returns 1 on success and -1 for
+   invalid controlled input. */
+int32_t gpm2_race_qualifying_results_apply4877e0(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const gpm2_timing_table_t *table,
+    gpm2_race_qualifying_results_out_t *out);
+
+/* FUN_004fceb0 message case 0x61: apply an ordered car-index payload
+   to grid word +0x502, best lap +0x4fc, flag +0x504 and participation
    byte +0x514. Returns the number of applied cars, or -1 for invalid
    controlled input. The surrounding screen/network branches remain outside
    this deterministic mutation slice. */

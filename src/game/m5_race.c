@@ -4325,6 +4325,39 @@ int32_t gpm2_race_seed_frame_car_order(uint16_t network_flags,
     return 1;
 }
 
+int32_t gpm2_race_qualifying_results_apply4877e0(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const gpm2_timing_table_t *table,
+    gpm2_race_qualifying_results_out_t *out) {
+    int32_t row;
+    if (cars == 0 || table == 0 || table->count < 0 ||
+        table->count > GPM2_TIMING_TABLE_CAPACITY) {
+        return -1;
+    }
+    for (row = 0; row < table->count; row++) {
+        if (table->records[row].car_index < 0 ||
+            table->records[row].car_index >= GPM2_RACE_CAR_COUNT) {
+            return -1;
+        }
+    }
+    for (row = 0; row < GPM2_RACE_CAR_COUNT; row++) {
+        race_record_write_s16(cars[row], 0x502, 0x27);
+    }
+    for (row = 0; row < table->count; row++) {
+        const gpm2_timing_record_t *record = &table->records[row];
+        uint8_t *car = cars[record->car_index];
+        race_record_write_s16(car, 0x4fc, record->minute);
+        race_record_write_s16(car, 0x4fe, record->second);
+        race_record_write_s16(car, 0x500, record->millisecond);
+        race_record_write_s16(car, 0x502, (int16_t)row);
+    }
+    if (out != 0) {
+        out->defaulted_cars = GPM2_RACE_CAR_COUNT;
+        out->applied_rows = table->count;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_grid_order_case61_apply(
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
     const uint8_t *payload,

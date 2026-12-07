@@ -9118,6 +9118,51 @@ static void test_race_mode4_pace_head(void) {
     CHECK(out.lookahead == 2 && out.ahead_index == 8);
 }
 
+static void test_m6_qualifying_results_apply4877e0(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_timing_table_t table;
+    gpm2_race_qualifying_results_out_t out;
+    memset(cars, 0, sizeof(cars));
+    memset(&table, 0, sizeof(table));
+    memset(&out, 0, sizeof(out));
+
+    table.count = 2;
+    table.records[0].car_index = 5;
+    table.records[0].minute = 1;
+    table.records[0].second = 23;
+    table.records[0].millisecond = 456;
+    table.records[1].car_index = 2;
+    table.records[1].minute = 1;
+    table.records[1].second = 24;
+    table.records[1].millisecond = 12;
+
+    CHECK(gpm2_race_qualifying_results_apply4877e0(cars, &table, &out) == 1);
+    CHECK(out.defaulted_cars == GPM2_RACE_CAR_COUNT);
+    CHECK(out.applied_rows == 2);
+    CHECK(test_s16_at(cars[5], 0x4fc) == 1);
+    CHECK(test_s16_at(cars[5], 0x4fe) == 23);
+    CHECK(test_s16_at(cars[5], 0x500) == 456);
+    CHECK(test_s16_at(cars[5], 0x502) == 0);
+    CHECK(test_s16_at(cars[2], 0x4fc) == 1);
+    CHECK(test_s16_at(cars[2], 0x4fe) == 24);
+    CHECK(test_s16_at(cars[2], 0x500) == 12);
+    CHECK(test_s16_at(cars[2], 0x502) == 1);
+    CHECK(test_s16_at(cars[0], 0x502) == 0x27);
+    CHECK(test_s16_at(cars[38], 0x502) == 0x27);
+
+    memset(cars, 0, sizeof(cars));
+    table.count = 0;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_qualifying_results_apply4877e0(cars, &table, &out) == 1);
+    CHECK(out.applied_rows == 0);
+    CHECK(test_s16_at(cars[0], 0x502) == 0x27);
+    CHECK(test_s16_at(cars[38], 0x502) == 0x27);
+
+    table.count = 1;
+    table.records[0].car_index = 39;
+    CHECK(gpm2_race_qualifying_results_apply4877e0(cars, &table, &out) == -1);
+}
+
 static void test_m6_grid_order_case61(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t payload[4] = {2, 5, 3, 0};
@@ -18680,6 +18725,7 @@ int main(void) {
     test_wave13_collision_scan_integration();
     test_wave13_normal_driving_tick_prefix();
     test_race_mode4_pace_head();
+    test_m6_qualifying_results_apply4877e0();
     test_m6_grid_order_case61();
     test_race_participation_eligibility489540();
     test_race_movement_threshold488930();
