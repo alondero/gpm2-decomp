@@ -3499,6 +3499,18 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "race_session_ready ticks=active",
         ],
     )
+    joined = '\n'.join(lines)
+    assert "player_message_screen FUN_00513690 entry copy606=1 word61b262=3" in joined
+    assert "player_message_component_scan FUN_00513690 components=14,13,18,17" in joined
+    assert "player_message_screen_control seq=0 role=continue rect=(570,409)-(630,453) key=0x400d image=1 flags=0" in joined
+    assert "player_message_screen_control seq=1 role=driver rect=(275,107)-(339,133) key=0x64 image=0 flags=0" in joined
+    assert "player_message_screen_rows count=8 x=132 first_y=222 step=22 flags=0x20" in joined
+    assert "player_message_screen_compound_rows count=4 xs=56,130,204,278 y=171" in joined
+    assert "player_message_slot_result FUN_005134f0 result=" in joined
+    assert "player_message_value_text FUN_0046f600 rect=(101,95)-(141,115) maxlen=2" in joined
+    assert "player_message_compound_text row=0 rect=(77,171)-(117,189) maxlen=2" in joined
+    assert "player_message_visibility FUN_00513690 hide=23,22 reason=nonrace" in joined
+    assert "player_message_screen_complete refresh=FUN_0044ead0" in joined
 
 
 def test_formation_transition_bit_invokes_detailed_516460(boot_exe):
