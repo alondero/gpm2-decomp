@@ -39,6 +39,9 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>The season-to-season fixture mutation <code>FUN_004c8a80</code> is fully byte-pinned and reconstructed, including two oracle quirks: the venue-add branch is unreachable dead code, and clash rescans restart at table index one rather than zero.</li>
 <li>Not yet wired: the mutation's only call site sits inside the still-controlled 14,314-byte post-race generator <code>FUN_004b82a0</code>. Reconstructing the season-transition sections of that generator is the next slice.</li>
 </ul>
+<p><strong>Update — season transition wired:</strong> the generator tail is byte-pinned (307 bytes at <code>0x4bb1e3</code>) and implemented in the shell: race index increment, oracle 79-percent mutation gate, genuine <code>FUN_004c8a80</code> invocation, type-4/type-0x64 event appends and race-index reset. Executable coverage drives two harness seasons and observes both the gate-0 skip and the gate-23 mutation. Remaining for milestone 1: oracle-versus-shell differential validation across the first season transition.</p>
+<ul style="display:none">
+</ul>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code> (2,016+ Python checks plus the native suite).</p>
 </div>
 
@@ -83,6 +86,9 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Season-transition generator tail implemented and wired (mutation gate, race-index reset)</td></tr>
+<tr><td><code>9da358b</code></td><td>Season-transition tail decode evidence banked</td></tr>
+<tr><td><code>abd334a</code></td><td>Progress dashboard added</td></tr>
 <tr><td><code>6efb5f8</code></td><td>.gcf career-block load integrated; FUN_004c8a80 fixture mutation reconstructed</td></tr>
 <tr><td><code>bc713e6</code></td><td>Fixture defaults loader evidence documented (permutation is file data, not runtime-generated)</td></tr>
 <tr><td><code>32fdfa3</code></td><td>Type-ten drag transfer ordering corrected to two-dispatch oracle behaviour</td></tr>

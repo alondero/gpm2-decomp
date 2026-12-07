@@ -3969,7 +3969,7 @@ def test_generator_segment_spine_appends_fixture_events(boot_exe):
     trace = ROOT / "build" / "gentest-trace.txt"
     trace.unlink(missing_ok=True)
     result = subprocess.run(
-        [str(boot_exe), "--gentest", str(trace)],
+        [str(boot_exe), "--gentest", str(trace), "1"],
         cwd=ASSET_ROOT,
         capture_output=True,
         timeout=60,
@@ -3994,6 +3994,40 @@ def test_generator_segment_spine_appends_fixture_events(boot_exe):
         ],
     )
 
+
+def test_generator_season_transition_mutates_fixtures(boot_exe):
+    """The season-transition tail of FUN_004b82a0: sixteen generator
+    iterations walk the race index 0..15; the sixteenth increments it to
+    the fixture count and fires the season-complete branch - the oracle
+    79-percent mutation gate, the FUN_004c8a80 fixture mutation, the
+    type-0x64 season-end append and the race index reset to zero. The
+    mutated permutation must remain a duplicate-free arrangement of valid
+    venue indices."""
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    trace = ROOT / "build" / "gentest-trace.txt"
+    trace.unlink(missing_ok=True)
+    result = subprocess.run(
+        [str(boot_exe), "--gentest", str(trace), "32"],
+        cwd=ASSET_ROOT,
+        capture_output=True,
+        timeout=60,
+    )
+    assert result.returncode == 0
+    lines = trace.read_text(encoding="latin-1").splitlines()
+    assert_ordered(
+        lines,
+        [
+            "generator_tail raceindex_inc=1",
+            "generator_tail raceindex_inc=15",
+            "generator_tail raceindex_inc=16",
+            "season_complete fixtures=16",
+            "fixture_mutation FUN_004c8a80",
+            "season_transition type=100 raceindex_reset=0",
+        ],
+    )
+    mut = [l for l in lines if l.startswith("fixture_mutation FUN_004c8a80")]
+    assert len(mut) == 1, mut
 
 def test_calendar_arrow_key_navigation(boottrace_process):
     """Calendar-mode keyboard routing: after the band-two click

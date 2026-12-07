@@ -11237,6 +11237,48 @@ static void gpm2_boot_generator_segment(void) {
         gpm2_boot_calendar_append(0x1d, 0, 1, args);
     }
     gpm2_input_tracef("generator_middle perplayer_loop target=0x4bac6f controlled=1");
+    /* Tail 0x4bb1e3..0x4bb315: the race index increments after per-race
+     * processing. When it reaches the fixture-count byte the season
+     * completes: the oracle draws rand*100/0x7fff and only when above
+     * 0x14 (about 79 percent of seasons) runs the FUN_004c8a80 fixture
+     * mutation and news event 0x2f; the conditional type-0x2e event,
+     * FUN_004c3a60, the type-0x64 season-end append and the race-index
+     * reset follow. */
+    gpm2_input.word69eb24 = (int16_t)(gpm2_input.word69eb24 + 1);
+    gpm2_input_tracef("generator_tail raceindex_inc=%d", (int32_t)gpm2_input.word69eb24);
+    if ((int32_t)gpm2_input.byte69cf0c == (int32_t)gpm2_input.word69eb24) {
+        int32_t gate = (gpm2_msvc_rand(&gpm2_input.race_rng) * 100) / 0x7fff;
+        gpm2_input_tracef("season_complete fixtures=%d gate=%d", fixtures, gate);
+        if (gate > 0x14) {
+            gpm2_calendar_mutation_event4c8a80 event;
+            memset(&event, 0, sizeof(event));
+            gpm2_calendar_mutate4c8a80(&gpm2_input.byte69cf0c,
+                                       gpm2_input.fixture_order,
+                                       gpm2_input.byte6adb1e,
+                                       gpm2_input.word69eb24,
+                                       &gpm2_input.race_rng,
+                                       &event);
+            gpm2_input_tracef("fixture_mutation FUN_004c8a80 venue_b=%d saved=%d venue_c=%d removed2=%d removed=%d count=%d",
+                              event.args[4], event.args[5], event.args[6],
+                              event.args[7], event.args[8],
+                              (int32_t)gpm2_input.byte69cf0c);
+            if (event.appended) {
+                gpm2_boot_calendar_append(4, 0, 1, &event.args[4]);
+            }
+            gpm2_input_tracef("season_event type=0x2f target=FUN_004e59b0 controlled=1");
+        }
+        /* The word pair 0x69cefc/0x69cefe is not yet modelled in the
+         * shell; both remain zero, so the oracle inequality test fails
+         * and the type-0x2e branch is correctly skipped. */
+        gpm2_input_tracef("season_tail FUN_004c3a60 controlled=1");
+        {
+            int32_t args64[10];
+            args64[0] = -1;
+            gpm2_boot_calendar_append(0x64, 0, 1, args64);
+        }
+        gpm2_input.word69eb24 = 0;
+        gpm2_input_tracef("season_transition type=100 raceindex_reset=0");
+    }
 }
 
 /* FUN_004a8b90 - the calendar build-and-start behind the player advance.
@@ -12373,14 +12415,19 @@ static void gpm2_controltest_action(void) {
  * defaults.gcf inside the career init chain (the harness runs with the
  * asset directory as its working directory). Race index zero, season
  * counter zero - the fresh-career state. */
-int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *report_path) {
+int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *report_path, int32_t iterations) {
     memset(&gpm2_input, 0, sizeof(gpm2_input));
     gpm2_input.state = state;
     gpm2_m2_input_set_trace(report_path);
     gpm2_boot_load_personnel_names();
     gpm2_boot_team_records_init();
-    gpm2_input_tracef("gentest begin fixtures_modelled=16");
-    gpm2_boot_generator_segment();
+    gpm2_input_tracef("gentest begin fixtures_modelled=16 iterations=%d", iterations);
+    {
+        int32_t iteration;
+        for (iteration = 0; iteration < iterations; iteration++) {
+            gpm2_boot_generator_segment();
+        }
+    }
     gpm2_boot_calendar_finalise();
     gpm2_input_tracef("gentest end");
     return 0;

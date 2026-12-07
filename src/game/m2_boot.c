@@ -144,7 +144,26 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
             gpm2_m2_shutdown(&state);
             return 1;
         }
-        exit_code = gpm2_m2_input_generator_selftest(&state, report_path);
+        /* Optional trailing token: generator iteration count. */
+        {
+            int32_t iterations = 1;
+            char *tail = strrchr(report_path, ' ');
+            if (tail != 0 && tail[1] >= '0' && tail[1] <= '9') {
+                int32_t ok = 1;
+                const char *c;
+                for (c = tail + 1; *c != '\0'; c++) {
+                    if (*c < '0' || *c > '9') {
+                        ok = 0;
+                        break;
+                    }
+                }
+                if (ok) {
+                    iterations = atoi(tail + 1);
+                    *tail = '\0';
+                }
+            }
+            exit_code = gpm2_m2_input_generator_selftest(&state, report_path, iterations);
+        }
         gpm2_m2_shutdown(&state);
         return exit_code;
     }

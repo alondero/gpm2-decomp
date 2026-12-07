@@ -37,6 +37,21 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         actual = self.data[offset:offset + len(expected)]
         self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
 
+    def test_fun_004b82a0_season_transition_tail_bytes(self):
+        # Season-transition tail of the post-race generator: race index
+        # increment at 0x4bb1e3, the rand*100/0x7fff > 0x14 mutation gate,
+        # the FUN_004c8a80 call at 0x4bb21f, conditional type-0x2e event,
+        # type-0x64 season-end append and race index reset at 0x4bb295.
+        self.assert_bytes_at_va(0x004bb1e3, bytes.fromhex(
+            "66ff0524eb690033c0a00ccf69000fbf0d24eb69003bc10f851a010000e8b3e90700c1e0028d04808d0480b9ff7f0000"
+            "99f7f983f8140f8e13000000e85cd800006a006a006a2fe881a7020083c40c33c066a1fcce690033c9668b0dfece6900"
+            "3bc10f843500000033c0a01edb6a0083f8090f851700000033c0a00ccf69000fbf0d24eb6900413bc10f8e0e0000006a"
+            "006a006a2ee833a7020083c40ce8db8700006aff6a016a006a64e8ae89000083c41066c70524eb6900000033c0a01edb"
+            "6a0083f8090f850f0000000fbf0524eb690085c00f8458000000c745c800000000e903000000ff45c8837dc80d0f8d3f"
+            "0000008b45c88bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8010f85120000006aff6a018b"
+            "45c8506a22e83389000083c410e9b4ffffffe9"
+        ))
+
     def test_fun_004c8a80_fixture_mutation_bytes(self):
         # Season-to-season fixture mutation pass over the signed-word
         # permutation at 0x69cf0e. Byte-pinned quirks: the venue-add
