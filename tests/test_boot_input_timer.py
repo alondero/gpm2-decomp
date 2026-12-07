@@ -105,7 +105,9 @@ def press_enter(hwnd, delay=0.0):
 
 def start_running_session(process, hwnd):
     """Hub activation enters the session screen; its id-0x1d control then starts the sim.
-    Race type five first runs the genuine start-light/timer chain."""
+    Race type five first runs the genuine start-light/timer chain. After a
+    running session is ended, the 0x638cf4 latch makes the next hub activation
+    auto-start, so the second Enter is only sent when no start is present."""
     press_enter(hwnd, 0.2)
     if any("race_startlights_register FUN_0050b920" in line for line in trace_lines(TRACE)):
         for _ in range(6):
@@ -113,8 +115,13 @@ def start_running_session(process, hwnd):
         wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=10)
         post_key(hwnd, 0x113, 3)
         wait_for_trace(TRACE, "race_session_population controls=27", process, timeout=10)
+    lines = wait_for_trace(TRACE, "race_session_population controls=27", process)
+    population = max(index for index, line in enumerate(lines) if "race_session_population controls=27" in line)
+    ready_count = sum("race_session_ready ticks=active" in line for line in lines)
+    if any("race_session_ready ticks=active" in line for line in lines[population + 1:]):
+        return lines
     press_enter(hwnd)
-    return wait_for_trace(TRACE, "race_session_ready ticks=active", process)
+    return wait_for_trace_count(TRACE, "race_session_ready ticks=active", ready_count + 1, process)
 
 
 def end_running_session_ok(process, hwnd):
@@ -2993,6 +3000,7 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
             "race_session_control index=19 type=3 id=55 left=420 top=408 right=449 bottom=428 key=0",
             "race_session_control index=23 type=4 id=80 left=420 top=408 right=440 bottom=428 key=0",
             "race_session_population controls=27",
+            "session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1",
         ],
     )
     population_position = next(
@@ -3048,6 +3056,37 @@ def test_end_session_native_dialog_confirm(boottrace_process):
             "end_session_confirm result=1 cleanup=FUN_004f4b30 controlled=1",
             "write_session_type inc byte66dc37=2",
             "weekend_hub_ready type=2",
+        ],
+    )
+
+
+def test_type2_hub_entry_resumes_after_prior_end_session(boottrace_process):
+    """FUN_0050bca0 ends in FUN_004875a0. Because the End Session pause path
+    leaves the genuine 0x638cf4 resume latch set, one Enter at the type-two
+    hub both enters qualifying and restarts the sim without a second press."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        press_enter(hwnd, 0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
+    wait_for_trace(TRACE, "weekend_hub_ready type=2", process)
+    press_enter(hwnd, 0.2)
+    lines = wait_for_trace_count(TRACE, "race_session_ready ticks=active", 2, process, timeout=5)
+    hub_index = next(index for index, line in enumerate(lines) if "weekend_hub_ready type=2" in line)
+    tail = lines[hub_index:]
+    assert sum("input kind=keydown key=13" in line for line in tail) == 1
+    assert_ordered(
+        tail,
+        [
+            "race_session_population controls=27",
+            "race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1",
+            "race_session_ready ticks=active",
         ],
     )
 

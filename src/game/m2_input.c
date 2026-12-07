@@ -286,6 +286,8 @@ typedef struct {
     uint8_t byte651240;
     uint8_t byte661137;
     uint16_t word651b48;
+    uint32_t dword66d3b8;
+    uint32_t dword638cf4;
     int32_t race_session_started;
     int32_t race_session_dialog_kind;
     uint32_t dword71b944;
@@ -9756,6 +9758,16 @@ static void gpm2_boot_race_session_start(void) {
     gpm2_input_timer1_set(gpm2_boot_race_tick, "FUN_0048b2a0", divisor, 0);
 }
 
+/* FUN_004875c0 state prefix. The detailed network/type-specific middle is
+ * controlled here, but the oracle's entry writes and trailing mode-bit ORs
+ * are required for cross-session resume behaviour. */
+static void gpm2_boot_session_sim_start_4875c0(void) {
+    gpm2_input.dword66d3b8 = 0;
+    gpm2_input.dword638cf4 = 1;
+    gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
+    gpm2_boot_race_session_start();
+}
+
 /* FUN_0050bf00/FUN_0050bf20 - the race-weekend launcher and body. The
  * launcher wraps the body through the FUN_004a2050 driver. The body is
  * genuine oracle structure: buffer setup FUN_00411d80(0x71bed0,0x104),
@@ -9895,7 +9907,15 @@ static void gpm2_boot_session_start_screen_chain(void) {
     gpm2_input_tracef("session_start_preprocess FUN_00480420 focus=0");
     gpm2_input.byte66d40a = 1;
     gpm2_boot_race_session_screen();
+    gpm2_input.dword66d3b8 = 1;
     gpm2_input_tracef("session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1");
+    if (gpm2_input.dword638cf4 != 0) {
+        gpm2_input_tracef("race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1");
+        gpm2_input.race_session_started = 2;
+        gpm2_input_tracef("session_sim_start FUN_004875c0");
+        gpm2_boot_session_sim_start_4875c0();
+        gpm2_input_tracef("race_session_ready ticks=active");
+    }
 }
 
 static void gpm2_boot_race_start_go(void);
@@ -9952,7 +9972,12 @@ static void gpm2_boot_race_start_go(void) {
 }
 
 static void gpm2_boot_race_session_pause(void) {
+    uint32_t was_running = ((uint16_t)gpm2_input.word66e508 & 0x100u) != 0;
     gpm2_input_tracef("race_session_pause FUN_00487760 clear_modebit=0x100 close_timer genuine=1");
+    gpm2_input.dword66d3b8 = 0;
+    if (gpm2_input.dword638cf4 == 0) {
+        gpm2_input.dword638cf4 = was_running ? 1 : 0;
+    }
     gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 & ~0x100u);
     gpm2_input.race_session_active = 0;
     gpm2_input_timer1_close_slot0();
@@ -9962,11 +9987,14 @@ static void gpm2_boot_race_session_pause(void) {
 }
 
 static void gpm2_boot_race_session_resume(void) {
+    if (gpm2_input.dword638cf4 == 0) {
+        gpm2_input_tracef("race_session_resume FUN_004875a0 latch=0 skipped genuine=1");
+        return;
+    }
     gpm2_input_tracef("race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1");
     gpm2_input.race_session_started = 2;
-    gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
     gpm2_input_tracef("session_sim_start FUN_004875c0");
-    gpm2_boot_race_session_start();
+    gpm2_boot_session_sim_start_4875c0();
 }
 
 static void gpm2_boot_end_session_dialog(void) {
@@ -10452,13 +10480,14 @@ static void gpm2_boot_session_hub_action(void) {
         if (gpm2_input.race_session_started == 2) {
             gpm2_input_tracef("race_session_action FUN_00483730 case=0x1d pause_sim genuine=1");
             gpm2_boot_race_session_pause();
+            gpm2_input.dword66d3b8 = 1;
+            gpm2_input.dword638cf4 = 0;
             return;
         }
         gpm2_input.race_session_started = 2;
-        gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
         gpm2_input_tracef("race_session_action FUN_00483730 case=0x1d start_sim genuine=1");
         gpm2_input_tracef("session_sim_start FUN_004875c0");
-        gpm2_boot_race_session_start();
+        gpm2_boot_session_sim_start_4875c0();
         gpm2_input_tracef("race_session_ready ticks=active");
         return;
     }

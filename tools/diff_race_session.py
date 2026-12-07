@@ -51,6 +51,8 @@ def oracle_state(pid):
         "session_type": u8(pid, 0x66DC37),
         "input_blocker": u32(pid, 0x55DC0C),
         "word66e508": u16(pid, 0x66E508),
+        "dword66d3b8": u32(pid, 0x66D3B8),
+        "dword638cf4": u32(pid, 0x638CF4),
     }
 
 
@@ -107,14 +109,41 @@ def drive_oracle_to_session(pid):
     )
 
 
-def drive_oracle_checkpoints(pid):
+def drive_oracle_checkpoints(pid, helpers):
     hwnd = find_window(pid)
     initial = drive_oracle_to_session(pid)
     key_press(hwnd, 0x0D, settle=0.6)
     started = wait_oracle(pid, lambda s: s["word66e508"] == 0x300, "started session")
     client_click(hwnd, 595, 444, settle=0.6)
     paused = wait_oracle(pid, lambda s: s["word66e508"] == 0x200, "paused session")
-    return {"initial": initial, "started": started, "paused": paused}
+    key_press(hwnd, 0x0D, settle=0.6)
+    resumed = wait_oracle(pid, lambda s: s["word66e508"] == 0x300, "resumed session")
+    key_press(hwnd, 0x1B, settle=0.7)
+    dialog = helpers.find_dialog_by_pid(pid, "End Session")
+    if not dialog:
+        raise RuntimeError("oracle End Session dialog did not appear")
+    dialog_active = oracle_state(pid)
+    helpers.click_dialog_button(dialog, helpers.IDOK)
+    practice_end = wait_oracle(
+        pid,
+        lambda s: s["control_count"] == 2 and s["session_type"] == 2 and s["word66e508"] == 0,
+        "type-two hub after End Session",
+    )
+    key_press(hwnd, 0x0D, settle=0.8)
+    qualifying_one_enter = wait_oracle(
+        pid,
+        lambda s: s["control_count"] == 27 and s["session_type"] == 2,
+        "qualifying session after one hub Enter",
+    )
+    return {
+        "initial": initial,
+        "started": started,
+        "paused": paused,
+        "resumed": resumed,
+        "dialog_active": dialog_active,
+        "practice_end": practice_end,
+        "qualifying_one_enter": qualifying_one_enter,
+    }
 
 
 def drive_shell_checkpoints(helpers):
@@ -139,19 +168,42 @@ def drive_shell_checkpoints(helpers):
         lines = helpers.wait_for_trace(TRACE, "race_session_population controls=27", process)
         population = next(i for i, line in enumerate(lines) if "race_session_population controls=27" in line)
         initial_waits = not any("race_tick_register" in line for line in lines[population:])
+        initial_entry_state = "session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1" in chr(10).join(lines)
         helpers.press_enter(hwnd, 0.2)
         helpers.wait_for_trace(TRACE, "race_session_ready ticks=active", process)
         helpers.press_enter(hwnd, 0.2)
         lines = helpers.wait_for_trace(
             TRACE, "race_session_action FUN_00483730 case=0x1d pause_sim genuine=1", process
         )
-        text = "\n".join(lines)
+        pause_count = len(lines)
+        helpers.press_enter(hwnd, 0.2)
+        lines = helpers.wait_for_trace_count(
+            TRACE, "race_session_action FUN_00483730 case=0x1d start_sim genuine=1", 2, process
+        )
+        resumed = "race_tick_register divisor=5" in chr(10).join(lines[pause_count:])
+        helpers.press_key_escape(hwnd)
+        dialog = helpers.wait_for_dialog(process, "End Session")
+        helpers.click_dialog_button(dialog, helpers.IDOK)
+        lines = helpers.wait_for_trace(TRACE, "weekend_hub_ready type=2", process)
+        end_confirmed = "end_session_confirm result=1" in chr(10).join(lines)
+        type2_marker = len(lines)
+        helpers.press_enter(hwnd, 0.2)
+        time.sleep(0.7)
+        lines = helpers.trace_lines(TRACE)
+        type2_tail = chr(10).join(lines[type2_marker:])
+        text = chr(10).join(lines)
         return {
             "initial_control_count": 27 if "race_session_population controls=27" in text else None,
             "initial_waits_for_start_control": initial_waits,
+            "initial_entry_state_observed": initial_entry_state,
             "start_case_observed": "case=0x1d start_sim" in text,
             "pause_case_observed": "case=0x1d pause_sim" in text,
             "pause_clears_0x100": "clear_modebit=0x100" in text,
+            "resume_case_observed": resumed,
+            "end_dialog_confirm_observed": end_confirmed,
+            "type2_hub_observed": "weekend_hub_ready type=2" in text,
+            "type2_one_enter_population": "race_session_population controls=27" in type2_tail,
+            "type2_one_enter_started": "race_session_ready ticks=active" in type2_tail,
         }
     finally:
         if process.poll() is None:
@@ -179,7 +231,7 @@ def main():
         if not args.skip_oracle_drive:
             oracle_pid = args.oracle_pid or launch_oracle(args.drive)
             oracle_launched = args.oracle_pid is None
-            report["oracle"] = drive_oracle_checkpoints(oracle_pid)
+            report["oracle"] = drive_oracle_checkpoints(oracle_pid, helpers)
         report["shell"] = drive_shell_checkpoints(helpers)
     finally:
         if oracle_launched and oracle_pid is not None:
@@ -197,9 +249,47 @@ def main():
         shell = report["shell"]
         report["comparison"] = {
             "initial_control_count_match": oracle["initial"]["control_count"] == shell["initial_control_count"],
-            "initial_waits_match": oracle["initial"]["word66e508"] == 0 and shell["initial_waits_for_start_control"],
-            "start_transition_match": oracle["started"]["word66e508"] == 0x300 and shell["start_case_observed"],
-            "pause_transition_match": oracle["paused"]["word66e508"] == 0x200 and shell["pause_case_observed"] and shell["pause_clears_0x100"],
+            "initial_waits_match": (
+                oracle["initial"]["word66e508"] == 0
+                and oracle["initial"]["dword66d3b8"] == 1
+                and oracle["initial"]["dword638cf4"] == 0
+                and shell["initial_waits_for_start_control"]
+                and shell["initial_entry_state_observed"]
+            ),
+            "start_transition_match": (
+                oracle["started"]["word66e508"] == 0x300
+                and oracle["started"]["dword66d3b8"] == 0
+                and oracle["started"]["dword638cf4"] == 1
+                and shell["start_case_observed"]
+            ),
+            "pause_transition_match": (
+                oracle["paused"]["word66e508"] == 0x200
+                and oracle["paused"]["dword66d3b8"] == 1
+                and oracle["paused"]["dword638cf4"] == 0
+                and shell["pause_case_observed"]
+                and shell["pause_clears_0x100"]
+            ),
+            "resume_transition_match": (
+                oracle["resumed"]["word66e508"] == 0x300
+                and oracle["resumed"]["dword66d3b8"] == 0
+                and oracle["resumed"]["dword638cf4"] == 1
+                and shell["resume_case_observed"]
+            ),
+            "end_session_match": (
+                oracle["practice_end"]["control_count"] == 2
+                and oracle["practice_end"]["session_type"] == 2
+                and oracle["practice_end"]["word66e508"] == 0
+                and oracle["practice_end"]["dword66d3b8"] == 0
+                and oracle["practice_end"]["dword638cf4"] == 1
+                and shell["end_dialog_confirm_observed"]
+                and shell["type2_hub_observed"]
+            ),
+            "qualifying_population_match": oracle["qualifying_one_enter"]["control_count"] == shell["initial_control_count"] and shell["type2_one_enter_population"],
+            "qualifying_one_enter_start_match": (
+                (oracle["qualifying_one_enter"]["word66e508"] == 0x300) == shell["type2_one_enter_started"]
+                and oracle["qualifying_one_enter"]["dword66d3b8"] == 0
+                and oracle["qualifying_one_enter"]["dword638cf4"] == 1
+            ),
         }
         report["match"] = all(report["comparison"].values())
     print(json.dumps(report, indent=2, sort_keys=True))
