@@ -6179,6 +6179,27 @@ def test_quick_start_type3_mouse_down_enters_edit_mode12(boottrace_process):
     )
 
 
+def test_quick_start_type3_initial_click_left_edge_still_places_cursor_at_end(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 35, 110)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 35, 110)
+    lines = wait_for_trace(TRACE, "type3_edit_context index=3", process)
+    assert_ordered(
+        lines,
+        [
+            "input kind=lbutton_down x=35 y=110",
+            "control_hit index=3",
+            "type3_edit_start index=3 base_active=3 mode_before=11 mode=12 flags=26 text_len=8",
+            "type3_edit_render flags=31 clear=1 border=1 text_x=33 text_y=106 color=11 text='Benetton' cursor_position=8 cursor_visible=1 present=1",
+            "type3_edit_context index=3 left=28 top=104 right=156 bottom=123 text_left=33 text_y=106 max_length=9 cursor=8 editing=1 visible=1",
+        ],
+    )
+
+
 def test_quick_start_type3_outside_click_finishes_edit_and_reprocesses_mouse(boottrace_process):
     process, hwnd = boottrace_process
     reach_difficulty_panel_for_menu_row(process, hwnd, 120)
@@ -6325,7 +6346,7 @@ def test_quick_start_type3_tab_commits_and_advances_to_second_row(boottrace_proc
             "quick_start_action active=-1 target=FUN_004463c0",
             "quick_start_edit_advance lower=3 upper=4 index=4 x=168 y=106",
             "type3_edit_start index=4 base_active=4 mode_before=11 mode=12 flags=26 text_len=19",
-            "type3_edit_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 text_y=17 max_length=17 cursor=0 editing=1 visible=1",
+            "type3_edit_context index=4 left=166 top=104 right=299 bottom=123 text_left=171 text_y=17 max_length=17 cursor=19 editing=1 visible=1",
         ],
     )
 

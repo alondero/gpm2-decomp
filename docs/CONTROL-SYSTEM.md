@@ -14,7 +14,7 @@ On left-button down:
 - a pending key value in `0x00715078` suppresses ordinary mouse activation;
 - the mouse position is hit-tested again before activation;
 - types 4 and 11 invoke the screen callback immediately and do not remain captured;
-- type 3 follows a separate drag/list path through `FUN_0046f490`;
+- type 3 follows the row-edit entry path through `FUN_0046f490`/`FUN_0046f290`/`FUN_0046f8b0`; entry copies the row right edge into the shared mouse-x lane before `FUN_00470100`, so the initial cursor is at the end of the text regardless of the click x position;
 - types 9 and 10 write event/state value 5 to `0x006973c0`, invoke the screen callback immediately and use bit 0 of `0x00690a00` as a temporary re-entry or draw-state guard;
 - other types are redrawn in their pressed state through `FUN_0044eb90(control,0x40)`;
 - types 8 and 16 additionally restart the timer-10/timer-11 input pipeline;

@@ -994,7 +994,7 @@ static void gpm2_input_type3_edit_render_trace(int32_t completion) {
 
 /* FUN_0046f490/FUN_0046f290/FUN_0046f8b0 initialisation slice. Entering a
  * type-3 control switches the input mode to 12, copies the row text into the
- * edit buffer, derives the click cursor from measured glyphs and renders once.
+ * edit buffer, positions the initial cursor at the row end and renders once.
  * Later editing keys and text rendering remain controlled boundaries. */
 static void gpm2_input_type3_edit_start(int32_t index) {
     gpm2_input_control_t *control;
@@ -1022,8 +1022,13 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     text_len = strlen(gpm2_input.row_edit_text);
     gpm2_input.row_cursor = 0;
     if (gpm2_input.state != 0) {
+        /* FUN_0046f8b0 overwrites the shared mouse-x lane with the row right
+         * edge before calling FUN_00470100. Initial entry therefore always
+         * measures the cursor at the end of the row text, even when the mouse
+         * was clicked near the left edge. */
         int32_t measured_x = control->left + 5;
         size_t measure_index;
+        gpm2_input.state->mouse_x = control->right;
         for (measure_index = 0; measure_index <= text_len; measure_index++) {
             if (measured_x > gpm2_input.state->mouse_x) {
                 break;
@@ -1038,8 +1043,9 @@ static void gpm2_input_type3_edit_start(int32_t index) {
     gpm2_input_tracef("type3_edit_start index=%d base_active=%d mode_before=%d mode=12 flags=%d text_len=%u",
                       index, gpm2_input.row_base_active, mode_before,
                       gpm2_input.row_input_flags, (unsigned int)text_len);
-/* FUN_00470100 positions the cursor at the click by summing glyph widths
-     * from the left text edge, including the terminating zero-width position. */
+/* FUN_00470100 measures the cursor against the shared mouse-x lane by
+     * summing glyph widths from the left text edge, including the terminating
+     * zero-width position. Entry primed that lane with the row right edge. */
     gpm2_input_type3_edit_render_trace(0);
     gpm2_input.row_edit_visible = 1;
     gpm2_input_tracef("type3_edit_context index=%d left=%d top=%d right=%d bottom=%d text_left=%d text_y=%d max_length=%d cursor=%d editing=%d visible=%d",
