@@ -32,7 +32,7 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update — milestone 6 started</h2>
+<h2>Latest update — milestone 6 in progress</h2>
 <p><strong>Milestone 6 (race simulation global integration) is STARTED, not complete:</strong> the bootable shell now composes the first genuine live-race frame slice across weather setup, global car ordering, safety-car randomness and mode-four incident randomness.</p>
 <ul>
 <li>Weekend entry performs the genuine <code>FUN_00480090</code> weather/session-state head: counters zeroed, volatility 20, MSVC <code>rand()</code> scaling, target weather copied to display weather.</li>
@@ -40,9 +40,10 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Mode-four pre-dispatch incident randomness is wired with per-car prevention bytes, the x147/x11 manoeuvre rolls, lateral movement and x47/x147 commentary gates.</li>
 <li>The race random stream is continuous across session setup rather than reseeded per session; successive grid initialisations now observably consume distinct oracle-style stream state.</li>
 <li>Frame entry now clears the oracle car-index queue count and the post-scan zero-count tail executes the reconstructed event-queue gate and final-user-interface branch in order.</li>
+<li>Race-session initialization now applies the normal <code>FUN_00486220</code> participation/state scan: 26 active grid cars and 13 inactive third cars are observable in the controlled two-seat fixture, with collision scanning bounded by the genuine 39-car session count.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — initial grid ordering, positive post-scan queue/network/presenter integration, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — qualifying-derived grid ordering, the genuine formation/start transition, positive post-scan queue/network/presenter integration, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -64,7 +65,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <tr class="done"><td>3</td><td>Inert car-menu screens: row 2/3/6 populations FUN_00458d90/FUN_0046a260/FUN_00461900</td><td><span class="badge b-done">complete</span></td><td>Byte-pinned control populations integrated; row-6 type-9 helpers genuine and mouse-active</td></tr>
 <tr class="done"><td>4</td><td>Career-initializer tail: 0x42ffxx loop, setup chain feeding linker +0x39c</td><td><span class="badge b-done">complete</span></td><td>Exact setup-chain offsets, random branches, staff-cost routing and linker finance arithmetic corrected and executable-covered</td></tr>
 <tr class="done"><td>5</td><td>Weekend orchestration completion: modal session body, FUN_0050bca0 wait chain, qualifying-results detail</td><td><span class="badge b-done">complete</span></td><td>Modal transition/body, network-gated wait chain and qualifying detail/cutoff executable-verified</td></tr>
-<tr class="active"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-active">in progress</span></td><td>First weather/order/safety/mode-four incident slice integrated; substantial loop, renderer, messaging and differential work remains</td></tr>
+<tr class="active"><td>6</td><td>Race simulation global integration: live race loop, incident/commentary randomness</td><td><span class="badge b-active">in progress</span></td><td>Weather/order/safety/mode-four incident, frame-tail and race-session participation initialization slices integrated; substantial loop, renderer, messaging and differential work remains</td></tr>
 <tr class="pending"><td>7</td><td>Control/media fidelity tail: small font, type-17 sources, FLI sound, attract credits</td><td><span class="badge b-pending">pending</span></td><td></td></tr>
 <tr class="pending"><td>8</td><td>Season-end and calendar processing depth: FUN_004c3df0 dispatch, contract screens</td><td><span class="badge b-pending">pending</span></td><td>1â€“2 days</td></tr>
 <tr class="pending"><td>9</td><td>Main interface, remaining menus, save/load integration</td><td><span class="badge b-pending">pending</span></td><td>~2 days; broadest remaining UI surface, least certain estimate</td></tr>
@@ -87,6 +88,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Race participation/state initialization integrated: normal FUN_00486220 active/inactive scan, 39-car collision bound and two-seat fixture proof</td></tr>
 <tr><td><code>pending</code></td><td>Post-scan zero-count frame tail integrated: queue-count clear, event-queue gate and final-UI branch now execute in the bootable race loop</td></tr>
 <tr><td><code>pending</code></td><td>Race RNG continuity corrected: session setup no longer reseeds the stream, with executable proof across successive grid initialisations</td></tr>
 <tr><td><code>pending</code></td><td>Milestone 6 started: genuine weekend weather setup, active-car scan/order sort, safety-car random chain and mode-four incident randomness integrated in the bootable race loop</td></tr>

@@ -151,7 +151,9 @@ The random stream is continuous across session setup rather than being reseeded 
 
 The post-scan tail is now also composed in the live frame. Frame entry performs the `FUN_004816a0` queue-count clear on byte `0x0067dbcc` while leaving stale queue slots intact, and the post-scan zero-count path executes the reconstructed `FUN_00528050` gate and word-`0x66d40a` final-user-interface boundary in oracle order. Positive car-index queue processing, network player-message processing and presenter compaction remain reconstructed native slices but are not yet live because the shell has no queue-producing message/UI side effects.
 
-Remaining race-loop seams are still substantial: upstream production of current-race byte `+0x92`, exact grid-order initialization before the first sort, controlled track selection and movement pace, pre-frame renderer work, positive post-scan queue/network/presenter integration, complete collision/contact ordering, and the differential oracle harness. This slice is milestone-six progress, not milestone-six completion.
+Race-mode session initialization now includes the normal non-network race/warm-up branch of `FUN_00486220`: active participating grid cars receive the oracle state-`0x0f` initialization fields, nonparticipating or out-of-grid cars become state `0x8e` with order `0x27`, and the weather-dependent reset block writes the three `0x17` words plus byte `+0x16=0` when its gate byte is zero. The shell's career fixture currently exposes two racing seats per team, so executable coverage observes 26 active and 13 inactive cars; upstream team availability (`FUN_004a5360`) and the full `FUN_00488930` participation/grid producer remain controlled. Collision-candidate scanning now uses session car bound decimal 39 rather than the 26 grid slots, allowing active high-index cars in the second seat of later teams to move. The forced transition from oracle state `0x0f` to executable driving state 8 is still a controlled formation/start seam.
+
+Remaining race-loop seams are still substantial: upstream production of current-race byte `+0x92`, exact qualifying-derived grid-order production and the remaining state-`0x0f` formation/start transition, controlled track selection and movement pace, pre-frame renderer work, positive post-scan queue/network/presenter integration, complete collision/contact ordering, and the differential oracle harness. This slice is milestone-six progress, not milestone-six completion.
 
 ## Open evidence questions and controlled boundaries
 
@@ -163,7 +165,7 @@ Remaining race-loop seams are still substantial: upstream production of current-
 6. The FLI frame/chunk decoder is still absent. The current boundary proves input, timer and completion ownership but not visuals.
 7. Modes 2, 10 and 12 remain distinct oracle paths and must not be collapsed into mode 11. The complete timer-1 mode jump table is not yet reconstructed.
 8. The exact outer modal-forwarding condition involving `DAT_005b03ec` remains unproven.
-9. Race-loop integration is only partial: current-race byte `+0x92` production, exact initial grid ordering, controlled track number and movement pace, positive post-scan queue/network/presenter integration and the oracle differential harness remain open.
+9. Race-loop integration is only partial: current-race byte `+0x92` production, exact initial grid ordering, the genuine formation/start state transition, controlled track number and movement pace, positive post-scan queue/network/presenter integration and the oracle differential harness remain open.
 
 ## Next concrete steps
 

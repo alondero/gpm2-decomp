@@ -9192,7 +9192,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_mode4_predispatch_in_t mode4_in;
     memset(&scan, 0, sizeof(scan));
     scan.session_mode = (uint8_t)gpm2_input.byte66dc37;
-    scan.car_count = GPM2_RACE_GRID_SLOTS;
+    scan.car_count = (int32_t)gpm2_input.word66d26a;
     scan.driver_count = GPM2_RACE_CAR_COUNT;
     scan.driver_collision_bytes = gpm2_input.race_driver_collision_bytes;
     scan.zero_flags = gpm2_input.race_zero_flags;
@@ -9212,7 +9212,7 @@ static void gpm2_boot_race_tick(void) {
     normal_in.lap_clock_incident_bytes = gpm2_input.race_incident_bytes;
     normal_in.session_time_up_hour_word = &gpm2_input.race_session_timeup_hour;
     normal_in.collision_scan = &scan;
-    normal_in.interaction_car_count = GPM2_RACE_GRID_SLOTS;
+    normal_in.interaction_car_count = (int32_t)gpm2_input.word66d26a;
     memset(&mode4_in, 0, sizeof(mode4_in));
     mode4_in.message_c8 = &gpm2_input.race_mode4_message_c8;
     mode4_in.message_c6 = &gpm2_input.race_mode4_message_c6;
@@ -9436,8 +9436,10 @@ static void gpm2_boot_race_session_setup(void) {
     int32_t index;
     static gpm2_race_track_graphics_t graphics;
     gpm2_race_grid_seed_result_t seed;
+    gpm2_race_session_race_init_out_t session_init;
     uint32_t rngseed;
     int32_t graphics_ok;
+    int32_t session_init_result;
     memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
     memset(gpm2_input.race_tilemap, 0, sizeof(gpm2_input.race_tilemap));
     memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
@@ -9448,6 +9450,14 @@ static void gpm2_boot_race_session_setup(void) {
         int32_t slot;
         for (slot = 0; slot < GPM2_RACE_GRID_SLOTS; slot++) {
             gpm2_input.race_order_words[slot] = (int16_t)slot;
+        }
+    }
+    {
+        const char *mode_env = getenv("GPM2_BOOT_TEST_SESSION_MODE");
+        if (mode_env != 0 && mode_env[0] != 0) {
+            gpm2_input.byte66dc37 = (uint32_t)atoi(mode_env);
+            gpm2_input_tracef("write_session_type test_override byte66dc37=%d",
+                              (int)gpm2_input.byte66dc37);
         }
     }
     memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
@@ -9487,20 +9497,28 @@ static void gpm2_boot_race_session_setup(void) {
      * +0x502 and participation byte +0x514. The grid assignment order is
      * a controlled seam pending the qualifying/grid-order decode; the
      * identity arithmetic is genuine. */
-    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
-        uint8_t *car = gpm2_input.race_cars[index];
-        car[0x24] = (uint8_t)(index / 3);
-        car[0x25] = 0;
-        car[0x26] = (uint8_t)(index % 3);
-        car[0x22] = (uint8_t)index;
-        car[0x23] = 0;
-        car[0x514] = 0;
-        if (index < GPM2_RACE_GRID_SLOTS) {
-            car[0x502] = (uint8_t)index;
-            car[0x503] = 0;
-        } else {
-            car[0x502] = 0xff;
-            car[0x503] = 0xff;
+    {
+        int32_t participant_slot = 0;
+        for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+            uint8_t *car = gpm2_input.race_cars[index];
+            int32_t seat = index % 3;
+            car[0x24] = (uint8_t)(index / 3);
+            car[0x25] = 0;
+            car[0x26] = (uint8_t)seat;
+            car[0x22] = (uint8_t)index;
+            car[0x23] = 0;
+            if (seat < 2) {
+                car[0x514] = 0;
+                car[0x502] = (uint8_t)participant_slot;
+                car[0x503] = 0;
+                participant_slot++;
+            } else {
+                car[0x514] = 100;
+                car[0x502] = 0;
+                car[0x503] = 0;
+                car[0x06] = 0x8e;
+                car[0x07] = 0;
+            }
         }
     }
     /* Genuine gearbox/performance seeding: captured live from the oracle
@@ -9579,6 +9597,15 @@ static void gpm2_boot_race_session_setup(void) {
                           perf_result, perf_out.cars_processed, perf_out.gears_written,
                           perf_out.count_caps);
     }
+    memset(&session_init, 0, sizeof(session_init));
+    session_init_result = gpm2_race_session_race_init486220(
+        gpm2_input.race_cars, (uint8_t)gpm2_input.byte66dc37,
+        gpm2_input.word66e508, gpm2_input.byte66d268, &session_init);
+    if (session_init_result == 1) {
+        gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d genuine=FUN_00486220",
+                          session_init.active_initialized, session_init.inactive_marked,
+                          session_init.weather_reset_cars, session_init.car_bound);
+    }
     /* FUN_00486220 ends with the byte-pinned FUN_00487020 copy slice:
      * every car's grid-order word +0x502 is copied into current-order word
      * +0xc, the qualifying-row count byte at table +0x30c is mirrored into
@@ -9633,18 +9660,6 @@ static void gpm2_boot_race_session_setup(void) {
                 gpm2_input.race_cars[lindex][0x1f] = (uint8_t)((laps_override >> 8) & 0xff);
             }
         }
-        /* Test-harness seam for targeted mode-five finish arithmetic. The
-         * genuine weekend progression is now implemented; this override
-         * remains so the finish cascade can be tested without driving the
-         * full four-session weekend first. */
-        {
-            const char *mode_env = getenv("GPM2_BOOT_TEST_SESSION_MODE");
-            if (mode_env != 0 && mode_env[0] != 0) {
-                gpm2_input.byte66dc37 = (uint32_t)atoi(mode_env);
-                gpm2_input_tracef("write_session_type test_override byte66dc37=%d",
-                                  (int)gpm2_input.byte66dc37);
-            }
-        }
     }
     }
     gpm2_input.word66d26a = GPM2_RACE_CAR_COUNT;
@@ -9653,10 +9668,13 @@ static void gpm2_boot_race_session_setup(void) {
                       (int)gpm2_input.word66d26a, rngseed);
     /* Normal driving state: grid cars enter state 8 so the per-tick
      * dispatch reaches the movement integration. */
-    for (index = 0; index < GPM2_RACE_GRID_SLOTS; index++) {
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
         uint8_t *car = gpm2_input.race_cars[index];
-        car[0x06] = 8;
-        car[0x07] = 0;
+        int16_t grid = (int16_t)(car[0x502] | (car[0x503] << 8));
+        if (car[0x514] < 8u && grid >= 0 && grid < GPM2_RACE_GRID_SLOTS) {
+            car[0x06] = 8;
+            car[0x07] = 0;
+        }
     }
     /* The post-graphics-load track scan FUN_00481270: tile-probe speed
      * classes and the paired dword table, genuine with the real tilemap. */

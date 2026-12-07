@@ -3153,6 +3153,20 @@ void gpm2_race_count_active_cars(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR
                                  uint8_t *marker_byte,
                                  gpm2_race_active_count_out_t *out);
 
+typedef struct {
+    int32_t cars_scanned;
+    int32_t active_initialized;
+    int32_t inactive_marked;
+    int32_t weather_reset_cars;
+    int32_t car_bound;
+} gpm2_race_session_race_init_out_t;
+
+int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                          uint8_t session_kind,
+                                          uint16_t network_flags,
+                                          uint8_t weather_reset_byte,
+                                          gpm2_race_session_race_init_out_t *out);
+
 int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                  int32_t self_index,
                                  const gpm2_track_t *track,

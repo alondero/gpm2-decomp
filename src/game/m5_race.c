@@ -3887,6 +3887,62 @@ int32_t gpm2_race_seed_frame_car_order(uint16_t network_flags,
     return 1;
 }
 
+int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                          uint8_t session_kind,
+                                          uint16_t network_flags,
+                                          uint8_t weather_reset_byte,
+                                          gpm2_race_session_race_init_out_t *out) {
+    int32_t index;
+    if (cars == 0 || out == 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    if ((session_kind != 4u && session_kind != 5u) || (network_flags & 8u) != 0) {
+        return 0;
+    }
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = cars[index];
+        int16_t grid = race_record_read_s16(car, 0x502);
+        out->cars_scanned++;
+        if (car[0x514] < 8u && grid < 0x1a) {
+            race_record_write_s16(car, 0x0c, grid);
+            car[0x2a] = 0;
+            race_record_write_s16(car, 0x74,
+                                  (int16_t)(race_record_read_s16(car, 0x74) & 0x220));
+            car[0x21] = 0;
+            race_record_write_s16(car, 0x1a, 0);
+            race_record_write_s16(car, 0x0e, 0);
+            race_record_write_s16(car, 0x6c, 0x73);
+            race_record_write_s16(car, 0x7a, 1);
+            race_record_write_s16(car, 0x28, 4);
+            race_record_write_s16(car, 0x06, 0x0f);
+            race_record_write_s16(car, 0x08, 0);
+            race_record_write_s16(car, 0x64, 0);
+            race_record_write_s16(car, 0x78, 0);
+            race_record_write_s16(car, 0x4f4, 9999);
+            race_record_write_s16(car, 0x4f6, 9999);
+            race_record_write_s16(car, 0x4f8, 9999);
+            out->active_initialized++;
+        } else {
+            race_record_write_s16(car, 0x06, 0x8e);
+            race_record_write_s16(car, 0x0c, 0x27);
+            out->inactive_marked++;
+        }
+    }
+    if (weather_reset_byte == 0) {
+        for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+            uint8_t *car = cars[index];
+            race_record_write_s16(car, 0x6e, 0x17);
+            race_record_write_s16(car, 0x70, 0x17);
+            race_record_write_s16(car, 0x72, 0x17);
+            car[0x16] = 0;
+            out->weather_reset_cars++;
+        }
+    }
+    out->car_bound = GPM2_RACE_CAR_COUNT;
+    return 1;
+}
+
 void gpm2_race_count_active_cars(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                  int32_t car_count,
                                  uint16_t *active_word,

@@ -8147,6 +8147,40 @@ static void test_race_count_active_cars(void) {
     CHECK(out.active_count==1 && active_word==1 && copied_word==1 && marker_byte==0);
 }
 
+
+static void test_race_session_race_init486220(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_session_race_init_out_t out;
+    memset(cars,0,sizeof(cars));
+    {
+        int32_t init_index;
+        for (init_index=0;init_index<GPM2_RACE_CAR_COUNT;init_index++) test_put_s16(cars[init_index],0x502,26);
+    }
+    test_put_s16(cars[0],0x502,0);
+    test_put_s16(cars[1],0x502,25);
+    test_put_s16(cars[2],0x502,1);
+    test_put_s16(cars[3],0x502,26);
+    cars[2][0x514]=8;
+    test_put_s16(cars[0],0x74,0xffff);
+    CHECK(gpm2_race_session_race_init486220(cars,5,0,0,&out)==1);
+    CHECK(out.cars_scanned==GPM2_RACE_CAR_COUNT && out.active_initialized==2 && out.inactive_marked==37);
+    CHECK(out.weather_reset_cars==GPM2_RACE_CAR_COUNT && out.car_bound==GPM2_RACE_CAR_COUNT);
+    CHECK(test_s16_at(cars[0],0x0c)==0 && test_s16_at(cars[0],0x06)==0x0f);
+    CHECK((test_s16_at(cars[0],0x74)&0xffff)==0x220);
+    CHECK(test_s16_at(cars[0],0x6c)==0x73 && test_s16_at(cars[0],0x7a)==1 && test_s16_at(cars[0],0x28)==4);
+    CHECK(test_s16_at(cars[0],0x4f4)==9999 && test_s16_at(cars[0],0x4f6)==9999 && test_s16_at(cars[0],0x4f8)==9999);
+    CHECK(test_s16_at(cars[1],0x0c)==25 && test_s16_at(cars[1],0x06)==0x0f);
+    CHECK(test_s16_at(cars[2],0x06)==0x8e && test_s16_at(cars[2],0x0c)==0x27);
+    CHECK(test_s16_at(cars[3],0x06)==0x8e && test_s16_at(cars[3],0x0c)==0x27);
+    CHECK(test_s16_at(cars[4],0x6e)==0x17 && test_s16_at(cars[4],0x70)==0x17 && test_s16_at(cars[4],0x72)==0x17 && cars[4][0x16]==0);
+
+    memset(cars,0,sizeof(cars));
+    CHECK(gpm2_race_session_race_init486220(cars,2,0,0,&out)==0);
+    CHECK(test_s16_at(cars[0],0x06)==0);
+    CHECK(gpm2_race_session_race_init486220(cars,5,8,0,&out)==0);
+    CHECK(test_s16_at(cars[0],0x06)==0);
+}
+
 static void test_wave15_state80_tick(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
@@ -18174,6 +18208,7 @@ int main(void) {
     test_race_state_tick_lap_clock_action_forward();
     test_race_seed_frame_car_order();
     test_race_count_active_cars();
+    test_race_session_race_init486220();
     test_wave15_state80_tick();
     test_wave15_spin_recovery_tick();
     test_wave14_surface_tile_tail();
