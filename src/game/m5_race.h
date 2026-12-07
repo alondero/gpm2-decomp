@@ -1861,6 +1861,15 @@ typedef struct {
     uint8_t team_car_counts[GPM2_RACE_TEAM_COUNT];
 } gpm2_race_grid_seed_result_t;
 
+typedef struct {
+    int32_t cars_processed;
+} gpm2_race_session_baseline_out_t;
+
+int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                                 const uint8_t *setup_entries_flat,
+                                                 int32_t preserve_session_fields,
+                                                 gpm2_race_session_baseline_out_t *out);
+
 int32_t gpm2_race_initialize_grid_car_tail(uint8_t *car,
                                             uint8_t team_control,
                                             uint8_t initialized_flag,

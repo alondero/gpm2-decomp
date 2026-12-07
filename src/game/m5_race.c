@@ -9106,6 +9106,84 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
     return 1;
 }
 
+/* Reconstructs the per-car field-reset slice of FUN_00488930. Driver
+ * resolution, physical grid placement, eligibility and the downstream reset
+ * helper are composed by their own reconstruction boundaries; this helper
+ * owns the constant field writes, timing/lap resets, large record clears,
+ * initial pit-command lane writes and the unconditional FUN_00516ca0 flag
+ * byte in oracle order. */
+int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                                 const uint8_t *setup_entries_flat,
+                                                 int32_t preserve_session_fields,
+                                                 gpm2_race_session_baseline_out_t *out) {
+    int32_t index;
+
+    if (cars == 0 || setup_entries_flat == 0 || out == 0) {
+        return 0;
+    }
+    memset(out, 0, sizeof(*out));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = cars[index];
+        int32_t team = index / 3;
+        int32_t seat = index % 3;
+        const uint8_t *setup = setup_entries_flat + team * 0x1b0 + seat * 0x90;
+        int32_t lane;
+        int16_t flags = race_record_read_s16(car, 0x74);
+
+        race_record_write_s16(car, 0x24, (int16_t)team);
+        car[0x26] = (uint8_t)seat;
+        car[0x2a] = 0;
+        race_record_write_s16(car, 0x74, (int16_t)(flags & 0x220));
+        car[0x21] = 0;
+        car[0x18] = 0;
+        race_record_write_s16(car, 0x0e, 0);
+        race_record_write_s16(car, 0x6c, 0x73);
+        race_record_write_s16(car, 0x7a, 1);
+        race_record_write_s16(car, 0x28, 4);
+        race_record_write_s16(car, 0x576, race_record_read_s16(setup, 0x74));
+        race_record_write_s16(car, 0x50e, 0);
+        car[0x50d] = 0;
+        race_record_write_s16(car, 100, 0);
+        race_record_write_s16(car, 0x78, 0);
+        car[0x7e] = 5;
+        car[0x510] = 0;
+        if (!preserve_session_fields) {
+            race_record_write_s16(car, 0x4fc, 9999);
+            race_record_write_s16(car, 0x4fe, 9999);
+            race_record_write_s16(car, 0x500, 9999);
+            race_record_write_s16(car, 0x502, 0);
+        }
+        race_record_write_s16(car, 0x6e, 0x17);
+        race_record_write_s16(car, 0x70, 0x17);
+        race_record_write_s16(car, 0x72, 0x17);
+        if (!preserve_session_fields) {
+            race_record_write_s16(car, 0x4f8, 9999);
+            race_record_write_s16(car, 0x4f6, race_record_read_s16(car, 0x4f8));
+            race_record_write_s16(car, 0x4f4, race_record_read_s16(car, 0x4f6));
+        }
+        memset(car + 0x3ca, 0, 0xdc);
+        memset(car + 0x19a, 0, 0xdc);
+        if (!preserve_session_fields) {
+            for (lane = 1; lane < 8; lane++) {
+                car[lane * 3 + 0x517] = 0;
+            }
+            car[0x517] = 9;
+            car[0x519] = 100;
+            car[0x518] = 0;
+            car[0x511] = 0;
+            car[0x510] = 0;
+            car[0x5a1] = 0x61;
+        }
+        race_record_write_s16(car, 0x5b0, 9999);
+        race_record_write_s16(car, 0x5b2, 9999);
+        race_record_write_s16(car, 0x5b4, 9999);
+        race_record_write_s16(car, 0x5aa, 9999);
+        memset(car + 0x5b8, 0, 0x4e);
+        out->cars_processed++;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_initialize_grid_car_tail(uint8_t *car,
                                             uint8_t team_control,
                                             uint8_t initialized_flag,

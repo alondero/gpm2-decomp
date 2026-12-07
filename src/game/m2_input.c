@@ -9744,6 +9744,76 @@ static void gpm2_boot_race_session_setup(void) {
     memcpy(gpm2_input.race_tilemap, graphics.tilemap, sizeof(gpm2_input.race_tilemap));
     gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d controlled_trackno=1",
                       graphics_ok, graphics.loaded_mask, graphics.tile_rows);
+    /* Genuine gearbox/performance seeding: captured live from the oracle
+     * at the transport-accept step of a rookie quick-start career (race
+     * one, Melbourne) - the moment the car-development pipeline populates
+     * the 0x6b4780 table. Gear anchors are uniform across all teams and
+     * seats (16/32/48/67/83/97/112 at +0x1c..+0x28, count byte seven at
+     * +0x2a giving six curve pairs); the +0x7c/+0x80/+0x82 words differ
+     * per team with small per-seat variation on some teams. Evidence
+     * dump: analysis/oracle-setup-table-dump.json. The genuine curve
+     * spans are always 0x7d0 (start = end - 0x7d0), which is why the
+     * oracle's unguarded rescale idiv never divides by zero. */
+    {
+        int32_t steam;
+        int32_t sseat;
+        static const uint8_t genuine_anchors[7] = {16, 32, 48, 67, 83, 97, 112};
+        static const uint16_t genuine_baseline_input[13] = {
+            0x299, 0x29a, 0x29e, 0x28b, 0x29d, 0x293, 0x28c,
+            0x286, 0x285, 0x287, 0x286, 0x2b8, 0x28a
+        };
+        static const uint16_t genuine_perf[13][3][3] = {
+            {{0x996, 0x384, 0x4002}, {0x996, 0x384, 0x4002}, {0xb8a, 0x384, 0x4002}},
+            {{0x915, 0x384, 0x448a}, {0x915, 0x384, 0x448a}, {0x915, 0x384, 0x448a}},
+            {{0x92e, 0x35f, 0x438a}, {0x92e, 0x35f, 0x438a}, {0x92e, 0x35f, 0x438a}},
+            {{0x9f3, 0x339, 0x4308}, {0x9f3, 0x339, 0x4308}, {0x9f3, 0x339, 0x4308}},
+            {{0x99f, 0x2e2, 0x4117}, {0x98e, 0x2e2, 0x4117}, {0x99f, 0x2e2, 0x4117}},
+            {{0x973, 0x314, 0x420d}, {0x973, 0x314, 0x420d}, {0x973, 0x314, 0x420d}},
+            {{0xa17, 0x346, 0x41f6}, {0xa17, 0x346, 0x41f6}, {0xa17, 0x346, 0x41f6}},
+            {{0xa15, 0x2e2, 0x40ab}, {0xa15, 0x2e2, 0x40ab}, {0xa15, 0x2e2, 0x40ab}},
+            {{0x9e1, 0x2ee, 0x405f}, {0x9e1, 0x2ee, 0x405f}, {0x9e1, 0x2ee, 0x405f}},
+            {{0xa41, 0x32d, 0x3e5f}, {0xa41, 0x32d, 0x3e5f}, {0xa41, 0x32d, 0x3e5f}},
+            {{0xa58, 0x32d, 0x3e3c}, {0xa58, 0x32d, 0x3e3c}, {0xa58, 0x32d, 0x3e3c}},
+            {{0xa3e, 0x2e2, 0x42ef}, {0xa39, 0x2e2, 0x42ef}, {0xa2e, 0x2e2, 0x42ef}},
+            {{0x9d1, 0x2e2, 0x3eaf}, {0x9d1, 0x2e2, 0x3eaf}, {0x9d1, 0x2e2, 0x3eaf}},
+        };
+        for (steam = 0; steam < 13; steam++) {
+            for (sseat = 0; sseat < 3; sseat++) {
+                uint8_t *rec = &gpm2_input.table6b4780[steam][sseat][0];
+                int32_t gear;
+                for (gear = 0; gear < 7; gear++) {
+                    rec[0x1c + gear * 2] = genuine_anchors[gear];
+                    rec[0x1c + gear * 2 + 1] = 0;
+                }
+                rec[0x2a] = 7;
+                rec[0x70] = 49;
+                rec[0x71] = 0;
+                rec[0x72] = 49;
+                rec[0x73] = 0;
+                rec[0x74] = (uint8_t)genuine_baseline_input[steam];
+                rec[0x75] = (uint8_t)(genuine_baseline_input[steam] >> 8);
+                rec[0x7c] = (uint8_t)genuine_perf[steam][sseat][0];
+                rec[0x7d] = (uint8_t)(genuine_perf[steam][sseat][0] >> 8);
+                rec[0x80] = (uint8_t)genuine_perf[steam][sseat][1];
+                rec[0x81] = (uint8_t)(genuine_perf[steam][sseat][1] >> 8);
+                rec[0x82] = (uint8_t)genuine_perf[steam][sseat][2];
+                rec[0x83] = (uint8_t)(genuine_perf[steam][sseat][2] >> 8);
+            }
+        }
+    }
+    /* FUN_00488930 per-car baseline field initialization. The shell has
+     * already populated the oracle-captured setup-table inputs used at
+     * +0x576; driver resolution, physical placement and eligibility remain
+     * composed by their own genuine boundaries below. */
+    {
+        gpm2_race_session_baseline_out_t baseline_out;
+        int32_t baseline_result = gpm2_race_session_baseline_fields488930(
+            gpm2_input.race_cars, &gpm2_input.table6b4780[0][0][0], 0, &baseline_out);
+        gpm2_input_tracef("race_session_baseline result=%d cars=%d car0input=%d genuine=FUN_00488930",
+                          baseline_result, baseline_out.cars_processed,
+                          (int16_t)(gpm2_input.race_cars[0][0x576] |
+                                    (gpm2_input.race_cars[0][0x577] << 8)));
+    }
     /* Records 0-38 are three seats for each of the thirteen racing teams.
      * Driver resolution now uses the genuine FUN_004417d0 scan over the
      * initialized career database, and participation uses the byte-pinned
@@ -9797,53 +9867,6 @@ static void gpm2_boot_race_session_setup(void) {
                                     (gpm2_input.race_cars[0][0x23] << 8)),
                           (int16_t)(gpm2_input.race_cars[3][0x22] |
                                     (gpm2_input.race_cars[3][0x23] << 8)));
-    }
-    /* Genuine gearbox/performance seeding: captured live from the oracle
-     * at the transport-accept step of a rookie quick-start career (race
-     * one, Melbourne) - the moment the car-development pipeline populates
-     * the 0x6b4780 table. Gear anchors are uniform across all teams and
-     * seats (16/32/48/67/83/97/112 at +0x1c..+0x28, count byte seven at
-     * +0x2a giving six curve pairs); the +0x7c/+0x80/+0x82 words differ
-     * per team with small per-seat variation on some teams. Evidence
-     * dump: analysis/oracle-setup-table-dump.json. The genuine curve
-     * spans are always 0x7d0 (start = end - 0x7d0), which is why the
-     * oracle's unguarded rescale idiv never divides by zero. */
-    {
-        int32_t steam;
-        int32_t sseat;
-        static const uint8_t genuine_anchors[7] = {16, 32, 48, 67, 83, 97, 112};
-        static const uint16_t genuine_perf[13][3][3] = {
-            {{0x996, 0x384, 0x4002}, {0x996, 0x384, 0x4002}, {0xb8a, 0x384, 0x4002}},
-            {{0x915, 0x384, 0x448a}, {0x915, 0x384, 0x448a}, {0x915, 0x384, 0x448a}},
-            {{0x92e, 0x35f, 0x438a}, {0x92e, 0x35f, 0x438a}, {0x92e, 0x35f, 0x438a}},
-            {{0x9f3, 0x339, 0x4308}, {0x9f3, 0x339, 0x4308}, {0x9f3, 0x339, 0x4308}},
-            {{0x99f, 0x2e2, 0x4117}, {0x98e, 0x2e2, 0x4117}, {0x99f, 0x2e2, 0x4117}},
-            {{0x973, 0x314, 0x420d}, {0x973, 0x314, 0x420d}, {0x973, 0x314, 0x420d}},
-            {{0xa17, 0x346, 0x41f6}, {0xa17, 0x346, 0x41f6}, {0xa17, 0x346, 0x41f6}},
-            {{0xa15, 0x2e2, 0x40ab}, {0xa15, 0x2e2, 0x40ab}, {0xa15, 0x2e2, 0x40ab}},
-            {{0x9e1, 0x2ee, 0x405f}, {0x9e1, 0x2ee, 0x405f}, {0x9e1, 0x2ee, 0x405f}},
-            {{0xa41, 0x32d, 0x3e5f}, {0xa41, 0x32d, 0x3e5f}, {0xa41, 0x32d, 0x3e5f}},
-            {{0xa58, 0x32d, 0x3e3c}, {0xa58, 0x32d, 0x3e3c}, {0xa58, 0x32d, 0x3e3c}},
-            {{0xa3e, 0x2e2, 0x42ef}, {0xa39, 0x2e2, 0x42ef}, {0xa2e, 0x2e2, 0x42ef}},
-            {{0x9d1, 0x2e2, 0x3eaf}, {0x9d1, 0x2e2, 0x3eaf}, {0x9d1, 0x2e2, 0x3eaf}},
-        };
-        for (steam = 0; steam < 13; steam++) {
-            for (sseat = 0; sseat < 3; sseat++) {
-                uint8_t *rec = &gpm2_input.table6b4780[steam][sseat][0];
-                int32_t gear;
-                for (gear = 0; gear < 7; gear++) {
-                    rec[0x1c + gear * 2] = genuine_anchors[gear];
-                    rec[0x1c + gear * 2 + 1] = 0;
-                }
-                rec[0x2a] = 7;
-                rec[0x7c] = (uint8_t)genuine_perf[steam][sseat][0];
-                rec[0x7d] = (uint8_t)(genuine_perf[steam][sseat][0] >> 8);
-                rec[0x80] = (uint8_t)genuine_perf[steam][sseat][1];
-                rec[0x81] = (uint8_t)(genuine_perf[steam][sseat][1] >> 8);
-                rec[0x82] = (uint8_t)genuine_perf[steam][sseat][2];
-                rec[0x83] = (uint8_t)(genuine_perf[steam][sseat][2] >> 8);
-            }
-        }
     }
     /* The genuine performance initialisation FUN_005235a0: stability
      * wear words, pace word, curve count and the gearbox curve build,

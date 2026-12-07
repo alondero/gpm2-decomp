@@ -9590,6 +9590,56 @@ static void test_m6_track_graphics_load_real_assets(void) {
     CHECK(graphics.background[458 * 640 + 639] == 0x42);
 }
 
+
+static void test_m6_session_baseline_fields488930(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t setup[13][3][144];
+    gpm2_race_session_baseline_out_t out;
+    int32_t lane;
+
+    memset(cars, 0xaa, sizeof(cars));
+    memset(setup, 0, sizeof(setup));
+    test_put_s16(&setup[0][0][0], 0x74, 0x0299);
+    test_put_s16(&setup[1][2][0], 0x74, 0x028a);
+    CHECK(gpm2_race_session_baseline_fields488930(cars, &setup[0][0][0], 0, &out) == 1);
+    CHECK(out.cars_processed == 39);
+    CHECK(test_s16_at(cars[0], 0x24) == 0 && cars[0][0x26] == 0);
+    CHECK(test_s16_at(cars[5], 0x24) == 1 && cars[5][0x26] == 2);
+    CHECK(cars[0][0x2a] == 0 && cars[0][0x21] == 0 && cars[0][0x18] == 0);
+    CHECK(test_s16_at(cars[0], 0x74) == (int16_t)(0xaaaa & 0x220));
+    CHECK(test_s16_at(cars[0], 0x0e) == 0);
+    CHECK(test_s16_at(cars[0], 0x6c) == 0x73);
+    CHECK(test_s16_at(cars[0], 0x7a) == 1);
+    CHECK(test_s16_at(cars[0], 0x28) == 4);
+    CHECK(test_s16_at(cars[0], 0x576) == 0x0299);
+    CHECK(test_s16_at(cars[5], 0x576) == 0x028a);
+    CHECK(test_s16_at(cars[0], 0x50e) == 0 && cars[0][0x50d] == 0);
+    CHECK(test_s16_at(cars[0], 100) == 0 && test_s16_at(cars[0], 0x78) == 0);
+    CHECK(cars[0][0x7e] == 5 && cars[0][0x510] == 0);
+    CHECK(test_s16_at(cars[0], 0x4fc) == 9999 && test_s16_at(cars[0], 0x4fe) == 9999);
+    CHECK(test_s16_at(cars[0], 0x500) == 9999 && test_s16_at(cars[0], 0x502) == 0);
+    CHECK(test_s16_at(cars[0], 0x6e) == 0x17 && test_s16_at(cars[0], 0x70) == 0x17);
+    CHECK(test_s16_at(cars[0], 0x72) == 0x17);
+    CHECK(test_s16_at(cars[0], 0x4f4) == 9999 && test_s16_at(cars[0], 0x4f6) == 9999);
+    CHECK(test_s16_at(cars[0], 0x4f8) == 9999);
+    CHECK(cars[0][0x517] == 9 && cars[0][0x518] == 0 && cars[0][0x519] == 100);
+    CHECK(cars[0][0x511] == 0 && cars[0][0x5a1] == 0x61);
+    for (lane = 1; lane < 8; lane++) {
+        CHECK(cars[0][lane * 3 + 0x517] == 0);
+    }
+    CHECK(test_s16_at(cars[0], 0x5aa) == 9999 && test_s16_at(cars[0], 0x5b0) == 9999);
+    CHECK(test_s16_at(cars[0], 0x5b2) == 9999 && test_s16_at(cars[0], 0x5b4) == 9999);
+    CHECK(cars[0][0x19a] == 0 && cars[0][0x275] == 0);
+    CHECK(cars[0][0x3ca] == 0 && cars[0][0x4a5] == 0);
+    CHECK(cars[0][0x5b8] == 0 && cars[0][0x605] == 0);
+
+    memset(cars, 0xaa, sizeof(cars));
+    CHECK(gpm2_race_session_baseline_fields488930(cars, &setup[0][0][0], 1, &out) == 1);
+    CHECK(test_s16_at(cars[0], 0x4fc) == -21846);
+    CHECK(test_s16_at(cars[0], 0x502) == -21846);
+    CHECK(cars[0][0x517] == 0xaa && cars[0][0x5a1] == 0xaa);
+}
+
 static void test_m6_initial_tyre_set_write(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
 
@@ -18717,6 +18767,7 @@ int main(void) {
     test_m6_pcx_rle_decoder();
     test_m6_pcx_loads_real_track_image();
     test_m6_track_graphics_load_real_assets();
+    test_m6_session_baseline_fields488930();
     test_m6_initial_tyre_set_write();
     test_m6_grid_level_initialization_order();
     test_m6_grid_car_initialization_tail_order();
