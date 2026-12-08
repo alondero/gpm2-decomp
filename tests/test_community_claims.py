@@ -10003,6 +10003,10 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
 
     def test_wave247_config_close_bytes(self):
         self.assert_bytes_at_va(0x004EE530, bytes.fromhex("558bec535657833de8035b00000f8418000000a1e8035b0050e8c4b6040083c404c705d8085b00000000005f5e5bc9c3"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x00720700), "fclose")
 
 
     def test_wave247_draw_pixel_bytes(self):
@@ -10087,6 +10091,10 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
 
     def test_wave239_timer_cleanup_bytes(self):
         self.assert_bytes_at_va(0x004EDD10, bytes.fromhex("558bec535657833dccb17100000f84240000006a1fa12c936e0050ff1584087200a1e4035b0050ff15e0057200c705ccb1710000000000e8e4070000837d08000f8406000000ff157c045b005f5e5bc9c3"))
+        imported = {entry["va"]: entry.get("name")
+                    for module in PEImage(EXE).imports()
+                    for entry in module["entries"]}
+        self.assertEqual(imported.get(0x007205E0), "_lclose")
 
 
     def test_wave238_timer_control_close_bytes(self):

@@ -16069,6 +16069,13 @@ static uint32_t test_bitmap_get_dib_pointer(uint32_t bitmap, gpm2_wing_bitmap_in
     return fixture->bitmap_bits;
 }
 
+static uint32_t test_bitmap_get_dib_pointer_fail(uint32_t bitmap, gpm2_wing_bitmap_info_t *format, void *user) {
+    (void)bitmap;
+    (void)format;
+    (void)user;
+    return 0;
+}
+
 static uint32_t test_bitmap_set_color_table(uint32_t dc, uint32_t start, uint32_t entries, const void *colors, void *user) {
     gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
     test_bitmap_event(fixture, 7);
@@ -16088,6 +16095,23 @@ static void test_bitmap_fill_create_in(gpm2_bitmap_create_in_t *in, gpm2_media_b
     in->user = fixture;
 }
 
+typedef struct{uint32_t events[8];uint32_t args[8][2];uint32_t count;}gpm2_test_media_close_fixture_t;
+static void test_media_close_event(gpm2_test_media_close_fixture_t *fixture,uint32_t event,uint32_t a,uint32_t b){
+ if(fixture->count<8){fixture->events[fixture->count]=event;fixture->args[fixture->count][0]=a;fixture->args[fixture->count][1]=b;}fixture->count++;
+}
+static void test_media_kill_timer4edd10(uint32_t window,uint32_t timer_id,void *user){
+ test_media_close_event((gpm2_test_media_close_fixture_t *)user,1,window,timer_id);
+}
+static void test_media_close_animation4edd10(uint32_t handle,void *user){
+ test_media_close_event((gpm2_test_media_close_fixture_t *)user,2,handle,0);
+}
+static void test_media_close_sound4ee530(uint32_t handle,void *user){
+ test_media_close_event((gpm2_test_media_close_fixture_t *)user,3,handle,0);
+}
+static void test_media_final_callback4edd10(uint32_t callback,void *user){
+ test_media_close_event((gpm2_test_media_close_fixture_t *)user,4,callback,0);
+}
+
 static void test_media_play_open_sound4ed300(void) {
     uint8_t header[0x88];
     gpm2_media_state_t media_state;
@@ -16104,6 +16128,11 @@ static void test_media_play_open_sound4ed300(void) {
     gpm2_frame_decode_in_t first_frame;
     gpm2_timer_probe_in_t timer_start;
     gpm2_test_timer_fixture_t timer_fixture;
+    uint32_t old_sound_handle;
+    int32_t old_sound_end;
+    gpm2_test_media_close_fixture_t close_fixture;
+    gpm2_media_sound_close_in_t old_sound_close;
+    gpm2_timer_cleanup_in_t initial_cleanup;
     static uint8_t bitmap_palette[4] = {1,2,3,0};
     memset(header, 0, sizeof(header));
     memset(&media_state, 0, sizeof(media_state));
@@ -16173,7 +16202,30 @@ static void test_media_play_open_sound4ed300(void) {
     timer_start.set_timer_hook = test_media_set_timer;
     timer_start.user = &timer_fixture;
     in.timer_start = &timer_start;
+    media_state.header_pointer_71b1cc = 1;
+    old_sound_handle = 7;
+    old_sound_end = 9;
+    memset(&close_fixture, 0, sizeof(close_fixture));
+    memset(&old_sound_close, 0, sizeof(old_sound_close));
+    old_sound_close.handle_5b03e8 = &old_sound_handle;
+    old_sound_close.end_frame_5b08d8 = &old_sound_end;
+    old_sound_close.close_hook = test_media_close_sound4ee530;
+    old_sound_close.user = &close_fixture;
+    memset(&initial_cleanup, 0, sizeof(initial_cleanup));
+    initial_cleanup.header_pointer_71b1cc = &media_state.header_pointer_71b1cc;
+    initial_cleanup.window_6e932c = 0x555;
+    initial_cleanup.value_5b03e4 = 0x777;
+    initial_cleanup.kill_timer_hook = test_media_kill_timer4edd10;
+    initial_cleanup.animation_close_hook = test_media_close_animation4edd10;
+    initial_cleanup.sound_close = &old_sound_close;
+    initial_cleanup.final_callback = 0x1111;
+    initial_cleanup.final_callback_hook = test_media_final_callback4edd10;
+    initial_cleanup.user = &close_fixture;
+    in.initial_cleanup = &initial_cleanup;
     CHECK(gpm2_media_play_open(&in, &out) == 1);
+    CHECK(out.initial_cleanup.helper4ee530_events == 1 && out.initial_cleanup.final_callback_events == 0);
+    CHECK(media_state.header_pointer_71b1cc == 0x005b03f0u && old_sound_end == 0 && old_sound_handle == 7);
+    CHECK(close_fixture.count == 3 && close_fixture.events[0] == 1 && close_fixture.events[1] == 2 && close_fixture.events[2] == 3);
     CHECK(out.decoder_calls == 0 && out.sound_open_calls == 1 && out.sound_open_result == 1);
     CHECK(sound_state.end_frame_5b08d8 == 4 && sound_state.event_count_5b04a4 == 1);
     CHECK(strcmp(sound_state.names_5b08e0, "noise.wav") == 0 && sound_state.first_values_5b0490[0] == 12);
@@ -16188,13 +16240,39 @@ static void test_media_play_open_sound4ed300(void) {
     CHECK(out.timer_start_calls == 1 && out.timer_start.result == 1 && out.start_calls == 0);
     CHECK(timer_fixture.calls == 1 && timer_fixture.args[0] == 0x555 && timer_fixture.args[1] == 0x1f && timer_fixture.args[2] == 100);
 
+    old_sound_handle = 7;
+    old_sound_end = 9;
+    memset(&close_fixture, 0, sizeof(close_fixture));
+    memset(&out, 0, sizeof(out));
+    sound_file.line_index = 0;
+    sound_file.open_calls = 0;
+    sound_file.gets_calls = 0;
+    in.callback = 0x52f3b0;
+    bitmap_finish.get_dib_pointer_hook = test_bitmap_get_dib_pointer_fail;
+    CHECK(gpm2_media_play_open(&in, &out) == 0);
+    CHECK(out.bitmap_finish_calls == 1 && out.bitmap_finish_result == 0);
+    CHECK(out.initial_cleanup.helper4ee530_events == 1 && out.initial_cleanup.final_callback_events == 0);
+    CHECK(out.failure_cleanup.helper4ee530_events == 1 && out.failure_cleanup.final_callback_events == 1);
+    CHECK(close_fixture.count == 5 && close_fixture.events[0] == 1 && close_fixture.events[1] == 2 && close_fixture.events[2] == 3);
+    CHECK(close_fixture.events[3] == 3 && close_fixture.events[4] == 4);
+    CHECK(close_fixture.args[4][0] == 0x52f3b0);
+    bitmap_finish.get_dib_pointer_hook = test_bitmap_get_dib_pointer;
+
     memset(&out, 0, sizeof(out));
     memset(&sound_state, 0, sizeof(sound_state));
-    sound_file.line_index = 0; sound_file.open_calls = 0;
+    sound_file.line_index = 0; sound_file.open_calls = 0; sound_file.gets_calls = 0;
+    media_state.header_pointer_71b1cc = 1;
+    old_sound_handle = 7;
+    old_sound_end = 9;
+    memset(&close_fixture, 0, sizeof(close_fixture));
     timer_fixture.result = 0; timer_fixture.calls = 0;
     CHECK(gpm2_media_play_open(&in, &out) == 0);
     CHECK(out.timer_start_calls == 1 && out.timer_start.result == 0 && out.timer_start.control == 0x2301);
     CHECK(out.timer_start.dialog_events == 1 && out.timer_start.cleanup_events == 1 && timer_fixture.calls == 1);
+    CHECK(out.timer_start.cleanup_detail.close_events == 1 && out.timer_start.cleanup_detail.helper4ee530_events == 1 && out.timer_start.cleanup_detail.final_callback_events == 1);
+    CHECK(close_fixture.count == 7 && close_fixture.events[0] == 1 && close_fixture.events[1] == 2 && close_fixture.events[2] == 3);
+    CHECK(close_fixture.events[3] == 1 && close_fixture.events[4] == 2 && close_fixture.events[5] == 3 && close_fixture.events[6] == 4);
+    CHECK(close_fixture.args[6][0] == 0x52f3b0);
     timer_fixture.result = 0xabc;
 
     memset(&out, 0, sizeof(out));
@@ -16799,7 +16877,7 @@ static void test_wave248_memory_file_helpers(void){
 }
 
 static void test_wave247_draw_primitives(void){
- {gpm2_config_close_in_t in;gpm2_config_close_out_t out;in.handle=9;gpm2_config_close(&in,&out);CHECK(out.close_events==1&&out.end_out==0);in.handle=0;memset(&out,0,sizeof(out));gpm2_config_close(&in,&out);CHECK(out.close_events==0);}
+ {gpm2_media_sound_close_in_t in;gpm2_media_sound_close_out_t out;memset(&in,0,sizeof(in));in.handle=9;gpm2_media_sound_close4ee530(&in,&out);CHECK(out.close_events==1&&out.end_out==0);in.handle=0;memset(&out,0,sizeof(out));gpm2_media_sound_close4ee530(&in,&out);CHECK(out.close_events==0);}
  {gpm2_draw_buffer_t b;static const uint8_t lit[3]={7,8,9};memset(&b,0,sizeof(b));gpm2_draw_pixel(&b,3,2,0xaa);CHECK(b.buffer[643]==0xaa);memset(&b,0,sizeof(b));gpm2_draw_literal(&b,3,2,lit,3);CHECK(b.buffer[643]==7&&b.buffer[644]==8&&b.buffer[645]==9);memset(&b,0,sizeof(b));gpm2_draw_repeat(&b,3,2,0x55,3);CHECK(b.buffer[643]==0x55&&b.buffer[644]==0x55&&b.buffer[645]==0x55);memset(&b,0,sizeof(b));gpm2_draw_words(&b,4,1,0x1234,2);CHECK(b.buffer[324]==0x34&&b.buffer[325]==0x12&&b.buffer[326]==0x34&&b.buffer[327]==0x12);}
  {gpm2_empty_wrapper_out_t out;gpm2_empty_wrapper(3,4,5,&out);CHECK(out.empty_calls==1&&out.forwarded[0]==3&&out.forwarded[1]==4&&out.forwarded[2]==5&&out.discarded_sum==8);}
 }
@@ -16837,6 +16915,8 @@ static void test_wave245_frame_decode_and_timer(void){
  {uint8_t frame_header[16];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_test_media_memory_fixture_t memory;gpm2_media_memory_hooks_t hooks;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x1c);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=1;test_put_u32(file.bytes+16,0,12);file.bytes[20]=15;file.bytes[22]=0;file.bytes[23]=2;file.bytes[24]=3;file.bytes[25]=(uint8_t)-2;file.bytes[26]=7;file.bytes[27]=8;memset(frame_header,0,sizeof(frame_header));memset(pixels,0,sizeof(pixels));memset(&memory,0,sizeof(memory));memset(&hooks,0,sizeof(hooks));hooks.alloc_hook=test_media_memory_alloc;hooks.lock_hook=test_media_memory_lock;hooks.unlock_hook=test_media_memory_unlock;hooks.free_hook=test_media_memory_free;hooks.user=&memory;memset(&in,0,sizeof(in));in.frame_header=frame_header;in.read_hook=test_frame_read_hook;in.user=&file;in.pixel_memory=pixels;in.width_5b08d0=4;in.line_count_5b0a84=1;in.memory_hooks=&hooks;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&out.dispatch.decoder_count==1&&out.dispatch.decoder_events[0]==0x4ed780);CHECK(pixels[0]==3&&pixels[1]==3&&pixels[2]==7&&pixels[3]==8);CHECK(memory.alloc_calls==1&&memory.lock_calls==1&&memory.unlock_calls==1&&memory.free_calls==1&&memory.memory==0);}
  {uint8_t frame_header[16];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_test_media_memory_fixture_t memory;gpm2_media_memory_hooks_t hooks;gpm2_media_state_t state;gpm2_frame_decode_in_t decode;gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x16);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=1;test_put_u32(file.bytes+16,0,6);file.bytes[20]=13;memset(frame_header,0,sizeof(frame_header));memset(pixels,0,sizeof(pixels));memset(&memory,0,sizeof(memory));memset(&hooks,0,sizeof(hooks));hooks.alloc_hook=test_media_memory_alloc;hooks.lock_hook=test_media_memory_lock;hooks.unlock_hook=test_media_memory_unlock;hooks.free_hook=test_media_memory_free;hooks.user=&memory;memset(&state,0,sizeof(state));state.active_5b04ac=2;state.frame_count_5b08dc=3;memset(&decode,0,sizeof(decode));decode.frame_header=frame_header;decode.read_hook=test_frame_read_hook;decode.user=&file;decode.pixel_memory=pixels;decode.memory_hooks=&hooks;memset(&in,0,sizeof(in));in.state=&state;in.frame_decode=&decode;gpm2_timer_frame_callback(&in,&out);CHECK(out.first_decode_events==1&&out.first_decode.result==0&&state.active_5b04ac==3&&out.cleanup_events==0);CHECK(memory.alloc_calls==1&&memory.free_calls==1&&pixels[0]==0xa);}
  {uint8_t frame_header[16];uint8_t animation_header[0x88];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_test_media_memory_fixture_t memory;gpm2_media_memory_hooks_t hooks;gpm2_media_state_t state;gpm2_frame_decode_in_t decode;gpm2_offset_update_in_t offset;gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes+0x10,0,0x16);test_put_u32(file.bytes+0x14,4,0);test_put_u32(file.bytes+0x14,0,0xf1fa);test_put_u32(file.bytes+0x26,0,0x16);test_put_u32(file.bytes+0x2a,0,0xf1fa);file.bytes[0x2c]=1;test_put_u32(file.bytes+0x36,0,6);file.bytes[0x3a]=13;memset(animation_header,0,sizeof(animation_header));test_put_u32(animation_header,0x50,0x10);memset(frame_header,0,sizeof(frame_header));memset(pixels,0,sizeof(pixels));memset(&memory,0,sizeof(memory));memset(&hooks,0,sizeof(hooks));hooks.alloc_hook=test_media_memory_alloc;hooks.lock_hook=test_media_memory_lock;hooks.unlock_hook=test_media_memory_unlock;hooks.free_hook=test_media_memory_free;hooks.user=&memory;memset(&state,0,sizeof(state));state.active_5b04ac=2;state.frame_count_5b08dc=1;state.field_5b03ec=1;memset(&decode,0,sizeof(decode));decode.frame_header=frame_header;decode.read_hook=test_frame_read_hook;decode.user=&file;decode.pixel_memory=pixels;decode.memory_hooks=&hooks;memset(&offset,0,sizeof(offset));offset.header_71b1cc=animation_header;offset.read_hook=test_frame_read_hook;offset.seek_hook=test_frame_seek_hook;offset.user=&file;memset(&in,0,sizeof(in));in.state=&state;in.frame_decode=&decode;in.offset_update=&offset;in.seek_hook=test_frame_seek_hook;in.user=&file;gpm2_timer_frame_callback(&in,&out);CHECK(out.reset_events==1&&out.offset_events==1&&out.second_decode_events==1&&out.offset.field54==0x26);CHECK(file.seek_count==2&&file.seek_positions[0]==0x10&&file.seek_positions[1]==0x26);CHECK(state.active_5b04ac==2&&out.second_decode.result==0&&out.cleanup_events==0);}
+ {uint32_t sound_handle;int32_t sound_end;gpm2_test_media_close_fixture_t fixture;gpm2_media_sound_close_in_t in;gpm2_media_sound_close_out_t out;sound_handle=7;sound_end=9;memset(&fixture,0,sizeof(fixture));memset(&in,0,sizeof(in));in.handle_5b03e8=&sound_handle;in.end_frame_5b08d8=&sound_end;in.close_hook=test_media_close_sound4ee530;in.user=&fixture;gpm2_media_sound_close4ee530(&in,&out);CHECK(out.close_events==1&&sound_end==0&&sound_handle==7&&fixture.count==1&&fixture.events[0]==3&&fixture.args[0][0]==7);}
+ {uint32_t header_active;uint32_t sound_handle;int32_t sound_end;gpm2_test_media_close_fixture_t fixture;gpm2_media_sound_close_in_t sound_in;gpm2_timer_cleanup_in_t cleanup_in;gpm2_media_state_t state;gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;header_active=1;sound_handle=7;sound_end=9;memset(&fixture,0,sizeof(fixture));memset(&sound_in,0,sizeof(sound_in));sound_in.handle_5b03e8=&sound_handle;sound_in.end_frame_5b08d8=&sound_end;sound_in.close_hook=test_media_close_sound4ee530;sound_in.user=&fixture;memset(&cleanup_in,0,sizeof(cleanup_in));cleanup_in.header_pointer_71b1cc=&header_active;cleanup_in.window_6e932c=0x555;cleanup_in.value_5b03e4=0x777;cleanup_in.kill_timer_hook=test_media_kill_timer4edd10;cleanup_in.animation_close_hook=test_media_close_animation4edd10;cleanup_in.sound_close=&sound_in;cleanup_in.final_callback=0x52f3b0;cleanup_in.final_callback_hook=test_media_final_callback4edd10;cleanup_in.user=&fixture;memset(&state,0,sizeof(state));state.active_5b04ac=2;state.frame_count_5b08dc=1;memset(&in,0,sizeof(in));in.state=&state;in.cleanup=&cleanup_in;gpm2_timer_frame_callback(&in,&out);CHECK(out.finish_events==1&&out.cleanup_events==1&&out.cleanup_detail.helper4ee530_events==1&&state.field_5b04b4==1);CHECK(header_active==0&&sound_end==0&&sound_handle==7&&fixture.count==4);CHECK(fixture.events[0]==1&&fixture.args[0][0]==0x555&&fixture.args[0][1]==0x1f&&fixture.events[1]==2&&fixture.args[1][0]==0x777&&fixture.events[2]==3&&fixture.events[3]==4&&fixture.args[3][0]==0x52f3b0);}
  {gpm2_media_state_t state;gpm2_test_media_cleanup_fixture_t cleanup;gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;memset(&state,0,sizeof(state));state.active_5b04ac=2;state.frame_count_5b08dc=1;memset(&cleanup,0,sizeof(cleanup));memset(&in,0,sizeof(in));in.state=&state;in.cleanup_hook=test_media_cleanup_hook;in.cleanup_user=&cleanup;gpm2_timer_frame_callback(&in,&out);CHECK(out.first_decode_events==0&&out.finish_events==1&&out.cleanup_events==1&&state.field_5b04b4==1&&cleanup.calls==1&&cleanup.last_invoke==1);}
  {gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;memset(&in,0,sizeof(in));in.frame_5b04ac=1;in.end_5b08dc=2;in.first_decode_result=0;gpm2_timer_frame_callback(&in,&out);CHECK(out.first_decode_events==1&&out.reset_events==0&&out.second_decode_events==0&&out.cleanup_events==0);in.first_decode_result=-1;in.active_5b03ec=1;memset(&out,0,sizeof(out));gpm2_timer_frame_callback(&in,&out);CHECK(out.reset_events==1&&out.offset_events==1&&out.import_events==1&&out.second_decode_events==1&&out.frame_out==1);in.active_5b03ec=0;in.exit_7191ec=0;memset(&out,0,sizeof(out));gpm2_timer_frame_callback(&in,&out);CHECK(out.finish_events==1&&out.cleanup_events==1);}
 }

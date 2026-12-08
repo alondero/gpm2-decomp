@@ -1345,6 +1345,9 @@ typedef int32_t (*gpm2_media_file_read_hook)(uint8_t *destination, int32_t size,
 typedef int32_t (*gpm2_media_file_seek_hook)(int32_t offset, int32_t origin, void *user);
 typedef void (*gpm2_media_file_close_hook)(void *user);
 typedef void (*gpm2_media_cleanup_hook)(int32_t invoke_final,void *user);
+typedef void (*gpm2_media_kill_timer_hook)(uint32_t window,uint32_t timer_id,void *user);
+typedef void (*gpm2_media_close_handle_hook)(uint32_t handle,void *user);
+typedef void (*gpm2_media_final_callback_hook)(uint32_t callback,void *user);
 typedef struct{
  const char *path;
  const char *prefix_715008;
@@ -1394,6 +1397,12 @@ typedef uint32_t (*gpm2_wing_select_object_hook)(uint32_t dc, uint32_t object, v
 typedef int32_t (*gpm2_wing_delete_dc_hook)(uint32_t dc, void *user);
 typedef uint32_t (*gpm2_wing_get_dib_pointer_hook)(uint32_t bitmap, gpm2_wing_bitmap_info_t *format, void *user);
 typedef uint32_t (*gpm2_wing_set_dib_color_table_hook)(uint32_t dc, uint32_t start, uint32_t entries, const void *colors, void *user);
+typedef struct{uint32_t handle;uint32_t *handle_5b03e8;int32_t *end_frame_5b08d8;gpm2_media_close_handle_hook close_hook;void *user;}gpm2_media_sound_close_in_t;
+typedef struct{int32_t close_events;uint32_t end_out;int32_t end_write_events;}gpm2_media_sound_close_out_t;
+void gpm2_media_sound_close4ee530(const gpm2_media_sound_close_in_t *in,gpm2_media_sound_close_out_t *out);
+typedef struct{uint32_t flag_71b1cc;uint32_t *header_pointer_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;gpm2_media_kill_timer_hook kill_timer_hook;gpm2_media_close_handle_hook animation_close_hook;const gpm2_media_sound_close_in_t *sound_close;uint32_t final_callback;gpm2_media_final_callback_hook final_callback_hook;void *user;}gpm2_timer_cleanup_in_t;
+typedef struct{int32_t close_events;int32_t free_events;uint32_t flag_out;int32_t helper4ee530_events;int32_t final_callback_events;uint32_t killtimer_args[2];uint32_t animation_close_arg;}gpm2_timer_cleanup_out_t;
+void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out);
 typedef struct {
     gpm2_media_bitmap_state_t *state;
     gpm2_wing_recommend_hook recommend_hook;
@@ -1433,8 +1442,8 @@ typedef struct {
 } gpm2_bitmap_finish_out_t;
 int32_t gpm2_bitmap_finish(const void *arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out);
 typedef uint32_t (*gpm2_timer_probe_set_timer_fn)(uint32_t window,uint32_t timer_id,uint32_t interval,void *user);
-typedef struct{uint32_t window_6e932c;uint16_t word_5b03dc;gpm2_timer_probe_set_timer_fn set_timer_hook;void *user;}gpm2_timer_probe_in_t;
-typedef struct{int32_t import720880_events;uint32_t import720880_args[4];int32_t gettext_events;uint32_t control;int32_t dialog_events;int32_t cleanup_events;int32_t result;}gpm2_timer_probe_out_t;
+typedef struct{uint32_t window_6e932c;uint16_t word_5b03dc;gpm2_timer_probe_set_timer_fn set_timer_hook;void *user;const gpm2_timer_cleanup_in_t *cleanup;}gpm2_timer_probe_in_t;
+typedef struct{int32_t import720880_events;uint32_t import720880_args[4];int32_t gettext_events;uint32_t control;int32_t dialog_events;int32_t cleanup_events;int32_t result;gpm2_timer_cleanup_out_t cleanup_detail;}gpm2_timer_probe_out_t;
 void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe_out_t *out);
 typedef struct{uint8_t *memory_5b03d8;uint8_t *palette_5b04d0;uint32_t xstart_5b04b0;uint32_t row_5b08d4;uint32_t width_5b08d0;uint32_t line_count_5b0a84;}gpm2_rle_dispatch_in_t;
 typedef struct{uint32_t count;uint32_t types[16];uint32_t payload_offsets[16];uint16_t shift_writes[4];uint32_t shift_count;uint32_t decoder_events[16];uint32_t decoder_count;uint32_t ignored_count;}gpm2_rle_dispatch_out_t;
@@ -1442,8 +1451,8 @@ void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,const gpm2_rl
 typedef struct{int32_t validate_result;uint32_t header0;uint32_t header1;int32_t memory_result;int32_t decode_result;int32_t dispatch_result;uint32_t flag_5b03e8;uint32_t frame_5b04ac;uint32_t end_5b08d8;uint32_t delay_5b04a4;uint8_t blit_flags;uint8_t *frame_header;uint8_t *chunk_data;uint32_t chunk_capacity;uint8_t *pixel_memory;uint32_t use_state_pixel_memory;uint32_t xstart_5b04b0;uint32_t row_5b08d4;uint32_t width_5b08d0;uint32_t line_count_5b0a84;uint8_t *palette_memory;const gpm2_media_memory_hooks_t *memory_hooks;gpm2_media_file_read_hook read_hook;void *user;}gpm2_frame_decode_in_t;
 typedef struct{int32_t validate_events;int32_t memory_events;int32_t decode_events;int32_t dispatch_events;gpm2_rle_dispatch_out_t dispatch;int32_t free_events;int32_t blit_kind;int32_t end_events;uint32_t frame_out;int32_t result;}gpm2_frame_decode_out_t;
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out);
-typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; uint8_t *palette_5b04d0; const gpm2_bitmap_finish_in_t *bitmap_finish; const gpm2_frame_decode_in_t *first_frame_decode; const gpm2_timer_probe_in_t *timer_start; } gpm2_media_play_open_in_t;
-typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; int32_t bitmap_finish_calls; int32_t bitmap_finish_result; gpm2_bitmap_finish_out_t bitmap_finish; int32_t first_frame_decode_calls; gpm2_frame_decode_out_t first_frame_decode; int32_t timer_start_calls; gpm2_timer_probe_out_t timer_start; } gpm2_media_play_open_out_t;
+typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; uint8_t *palette_5b04d0; const gpm2_bitmap_finish_in_t *bitmap_finish; const gpm2_frame_decode_in_t *first_frame_decode; const gpm2_timer_probe_in_t *timer_start; const gpm2_timer_cleanup_in_t *initial_cleanup; } gpm2_media_play_open_in_t;
+typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; int32_t bitmap_finish_calls; int32_t bitmap_finish_result; gpm2_bitmap_finish_out_t bitmap_finish; int32_t first_frame_decode_calls; gpm2_frame_decode_out_t first_frame_decode; int32_t timer_start_calls; gpm2_timer_probe_out_t timer_start; gpm2_timer_cleanup_out_t initial_cleanup; gpm2_timer_cleanup_out_t failure_cleanup; } gpm2_media_play_open_out_t;
 int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out);
 
 typedef struct {
@@ -5273,9 +5282,6 @@ typedef struct{uint32_t value_5b03d8;uint8_t *memory;const uint8_t *source_memor
 typedef struct{uint32_t memory_args[3];}gpm2_timer_memory_out_t;
 void gpm2_timer_memory_fill(const gpm2_timer_memory_in_t *in,gpm2_timer_memory_out_t *out);
 void gpm2_timer_memory_copy(const gpm2_timer_memory_in_t *in,uint32_t source,gpm2_timer_memory_out_t *out);
-typedef struct{uint32_t flag_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;uint32_t final_callback;}gpm2_timer_cleanup_in_t;
-typedef struct{int32_t close_events;int32_t free_events;uint32_t flag_out;int32_t helper4ee530_events;int32_t final_callback_events;}gpm2_timer_cleanup_out_t;
-void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out);
 typedef struct{const uint8_t *data;uint8_t shift_5b04a8;uint32_t existing_713cf4;uint32_t value_5b03e0;uint32_t value_6dacd0;uint8_t *table_memory;}gpm2_rle_palette_in_t;
 typedef struct{uint8_t table[1024];int32_t free_events;uint32_t create_args[2];uint32_t map1_args[3];uint32_t map2_args[3];uint32_t memory1_args[4];uint32_t memory2_args[4];}gpm2_rle_palette_out_t;
 void gpm2_rle_palette_load(const gpm2_rle_palette_in_t *in,gpm2_rle_palette_out_t *out);
@@ -5291,8 +5297,8 @@ void gpm2_blit_select(const gpm2_blit_select_in_t *in,gpm2_blit_select_out_t *ou
 typedef struct{uint32_t base50;uint32_t read0;int32_t validate_result;uint8_t *header_71b1cc;gpm2_media_file_read_hook read_hook;gpm2_media_file_seek_hook seek_hook;void *user;}gpm2_offset_update_in_t;
 typedef struct{int32_t import_events;int32_t validate_events;uint32_t field54;int32_t result;}gpm2_offset_update_out_t;
 void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out_t *out);
-typedef struct{uint32_t frame_5b04ac;uint32_t end_5b08dc;int32_t first_decode_result;uint32_t active_5b03ec;uint32_t exit_7191ec;int32_t second_decode_result;gpm2_media_state_t *state;const gpm2_frame_decode_in_t *frame_decode;const gpm2_offset_update_in_t *offset_update;gpm2_media_file_seek_hook seek_hook;void *user;gpm2_media_cleanup_hook cleanup_hook;void *cleanup_user;}gpm2_timer_frame_in_t;
-typedef struct{int32_t first_decode_events;int32_t reset_events;int32_t offset_events;int32_t import_events;int32_t second_decode_events;int32_t finish_events;int32_t cleanup_events;uint32_t frame_out;gpm2_frame_decode_out_t first_decode;gpm2_frame_decode_out_t second_decode;gpm2_offset_update_out_t offset;}gpm2_timer_frame_out_t;
+typedef struct{uint32_t frame_5b04ac;uint32_t end_5b08dc;int32_t first_decode_result;uint32_t active_5b03ec;uint32_t exit_7191ec;int32_t second_decode_result;gpm2_media_state_t *state;const gpm2_frame_decode_in_t *frame_decode;const gpm2_offset_update_in_t *offset_update;gpm2_media_file_seek_hook seek_hook;void *user;gpm2_media_cleanup_hook cleanup_hook;void *cleanup_user;const gpm2_timer_cleanup_in_t *cleanup;}gpm2_timer_frame_in_t;
+typedef struct{int32_t first_decode_events;int32_t reset_events;int32_t offset_events;int32_t import_events;int32_t second_decode_events;int32_t finish_events;int32_t cleanup_events;uint32_t frame_out;gpm2_frame_decode_out_t first_decode;gpm2_frame_decode_out_t second_decode;gpm2_offset_update_out_t offset;gpm2_timer_cleanup_out_t cleanup_detail;}gpm2_timer_frame_out_t;
 void gpm2_timer_frame_callback(const gpm2_timer_frame_in_t *in,gpm2_timer_frame_out_t *out);
 typedef struct{int32_t contains_result;int32_t open1_result;int32_t open2_result;int32_t validate_result;}gpm2_config_load_in_t;
 typedef struct{int32_t contains_events;int32_t open_events;int32_t fallback_events;int32_t read_events;int32_t validate_events;int32_t init_events;uint32_t flag_out;int32_t result;}gpm2_config_load_out_t;
@@ -5300,8 +5306,7 @@ void gpm2_config_load(const char *path,const gpm2_config_load_in_t *in,gpm2_conf
 typedef struct{uint32_t end_value;uint32_t delay_value;uint32_t values[3][8];}gpm2_config_table_in_t;
 typedef struct{uint32_t end_out;uint32_t delay_out;uint32_t record_events;uint32_t values[3][8];uint8_t nul_events;}gpm2_config_table_out_t;
 void gpm2_config_table_load(const gpm2_config_table_in_t *in,gpm2_config_table_out_t *out);
-typedef struct{uint32_t handle;}gpm2_config_close_in_t;typedef struct{int32_t close_events;uint32_t end_out;}gpm2_config_close_out_t;
-void gpm2_config_close(const gpm2_config_close_in_t *in,gpm2_config_close_out_t *out);
+
 typedef struct{uint8_t buffer[1024];}gpm2_draw_buffer_t;
 void gpm2_draw_pixel(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint8_t value);
 void gpm2_draw_literal(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,const uint8_t *data,uint16_t count);

@@ -17300,7 +17300,7 @@
       "gpm2_timer_cleanup",
       "test_wave239_timer_wrapper_memory_cleanup"
     ],
-    "title": "Timer cleanup helper"
+    "title": "Media close ownership helper"
   },
   "004edd70": {
     "area": "Race simulation",
@@ -17385,10 +17385,10 @@
     "pin": "test_wave247_config_close_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_config_close",
+      "gpm2_media_sound_close4ee530",
       "test_wave247_draw_primitives"
     ],
-    "title": "Configuration close helper"
+    "title": "Sound-script close helper"
   },
   "004ee560": {
     "area": "Race simulation",

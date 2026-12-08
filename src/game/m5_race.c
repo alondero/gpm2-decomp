@@ -12433,6 +12433,9 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     bitmap_bits = in->source_5b0480;
     open_result = in->open_result;
     out->reset_calls = 1; out->reset_args[0] = 0;
+    if (in->initial_cleanup != 0) {
+        gpm2_timer_cleanup(in->initial_cleanup, 0, &out->initial_cleanup);
+    }
     st->callback_5b047c = in->callback; st->field_5b04b4 = 0; st->field_5b03ec = 0; st->flags_copy_5b04bc = (uint32_t)in->flags;
     out->open_calls = 1;
     if (in->fli_open != 0) {
@@ -12457,7 +12460,15 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
         out->bitmap_finish_calls = 1;
         open_result = gpm2_bitmap_finish(in->palette_5b04d0, in->bitmap_finish, &out->bitmap_finish);
         out->bitmap_finish_result = open_result;
-        if (open_result == 0) { out->reset_calls = 2; out->reset_args[1] = 1; return 0; }
+        if (open_result == 0) {
+            out->reset_calls = 2; out->reset_args[1] = 1;
+            if (in->initial_cleanup != 0) {
+                gpm2_timer_cleanup_in_t failure_cleanup = *in->initial_cleanup;
+                failure_cleanup.final_callback = st->callback_5b047c;
+                gpm2_timer_cleanup(&failure_cleanup, 1, &out->failure_cleanup);
+            }
+            return 0;
+        }
         if (in->bitmap_finish->create.state != 0) {
             bitmap_bits = in->bitmap_finish->create.state->bits_5b0480;
         }
@@ -12510,7 +12521,13 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
     if (in->timer_start != 0) {
         gpm2_timer_probe_in_t timer_in = *in->timer_start;
+        gpm2_timer_cleanup_in_t timer_cleanup;
         timer_in.word_5b03dc = st->tick_5b03dc;
+        if (in->initial_cleanup != 0) {
+            timer_cleanup = *in->initial_cleanup;
+            timer_cleanup.final_callback = st->callback_5b047c;
+            timer_in.cleanup = &timer_cleanup;
+        }
         out->timer_start_calls = 1;
         gpm2_timer_probe_or_dialog(&timer_in, &out->timer_start);
         out->start_result = out->timer_start.result;
@@ -13514,7 +13531,8 @@ void gpm2_timer_frame_callback(const gpm2_timer_frame_in_t *in,gpm2_timer_frame_
  if(!in->exit_7191ec){
   out->finish_events=1;out->cleanup_events=1;
   if(in->state!=0)in->state->field_5b04b4=1;
-  if(in->cleanup_hook!=0)in->cleanup_hook(1,in->cleanup_user);
+  if(in->cleanup!=0)gpm2_timer_cleanup(in->cleanup,1,&out->cleanup_detail);
+  else if(in->cleanup_hook!=0)in->cleanup_hook(1,in->cleanup_user);
  }
 }
 
@@ -13532,8 +13550,16 @@ void gpm2_config_table_load(const gpm2_config_table_in_t *in,gpm2_config_table_o
  for(i=0;i<in->delay_value&&i<8;i++){out->record_events++;out->nul_events++;out->values[0][i]=in->values[0][i];out->values[1][i]=in->values[1][i];out->values[2][i]=in->values[2][i];}
 }
 
-void gpm2_config_close(const gpm2_config_close_in_t *in,gpm2_config_close_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));if(in->handle)out->close_events=1;out->end_out=0;
+void gpm2_media_sound_close4ee530(const gpm2_media_sound_close_in_t *in,gpm2_media_sound_close_out_t *out){
+ uint32_t handle;
+ if(!in||!out)return;memset(out,0,sizeof(*out));
+ handle=in->handle_5b03e8!=0?*in->handle_5b03e8:in->handle;
+ if(handle){
+  out->close_events=1;
+  if(in->close_hook!=0)in->close_hook(handle,in->user);
+  if(in->end_frame_5b08d8!=0){*in->end_frame_5b08d8=0;out->end_write_events=1;}
+ }
+ out->end_out=0;
 }
 
 void gpm2_draw_pixel(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint8_t value){
@@ -14639,9 +14665,24 @@ void gpm2_timer_memory_copy(const gpm2_timer_memory_in_t *in,uint32_t source,gpm
 }
 
 void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out){
+ uint32_t active;
  if(!in||!out)return;memset(out,0,sizeof(*out));
- if(in->flag_71b1cc){out->close_events=1;out->free_events=1;out->flag_out=0;}else out->flag_out=0;
- out->helper4ee530_events=1;if(invoke_final)out->final_callback_events=1;
+ active=in->header_pointer_71b1cc!=0?*in->header_pointer_71b1cc:in->flag_71b1cc;
+ if(active){
+  out->close_events=1;
+  out->killtimer_args[0]=in->window_6e932c;out->killtimer_args[1]=0x1f;
+  if(in->kill_timer_hook!=0)in->kill_timer_hook(in->window_6e932c,0x1f,in->user);
+  out->free_events=1;out->animation_close_arg=in->value_5b03e4;
+  if(in->animation_close_hook!=0)in->animation_close_hook(in->value_5b03e4,in->user);
+  if(in->header_pointer_71b1cc!=0)*in->header_pointer_71b1cc=0;
+ }
+ out->flag_out=0;
+ out->helper4ee530_events=1;
+ if(in->sound_close!=0){gpm2_media_sound_close_out_t sound_out;gpm2_media_sound_close4ee530(in->sound_close,&sound_out);}
+ if(invoke_final){
+  out->final_callback_events=1;
+  if(in->final_callback_hook!=0)in->final_callback_hook(in->final_callback,in->user);
+ }
 }
 
 void gpm2_timer_control_close(const gpm2_timer_control_in_t *in,gpm2_timer_control_out_t *out){
@@ -14652,7 +14693,11 @@ void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe
  uint32_t timer_result=0;
  if(!in||!out)return;memset(out,0,sizeof(*out));out->import720880_events=1;out->import720880_args[0]=in->window_6e932c;out->import720880_args[1]=0x1f;out->import720880_args[2]=in->word_5b03dc;out->import720880_args[3]=0;
  if(in->set_timer_hook!=0)timer_result=in->set_timer_hook(in->window_6e932c,0x1f,in->word_5b03dc,in->user);
- if(timer_result==0){out->gettext_events=1;out->control=0x2301;out->dialog_events=1;out->cleanup_events=1;out->result=0;return;}
+ if(timer_result==0){
+  out->gettext_events=1;out->control=0x2301;out->dialog_events=1;out->cleanup_events=1;
+  if(in->cleanup!=0)gpm2_timer_cleanup(in->cleanup,1,&out->cleanup_detail);
+  out->result=0;return;
+ }
  out->result=1;
 }
 
