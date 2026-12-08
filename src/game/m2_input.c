@@ -10052,7 +10052,6 @@ static void gpm2_boot_race_session_setup(void) {
                 &gpm2_input.component_table[0][0]);
             if (eligible == 1) {
                 eligible_count++;
-                gpm2_input.team_records[team][0xaf1 + seat] = (uint8_t)index;
                 car[0x514] = 0;
                 car[0x502] = (uint8_t)participant_slot;
                 car[0x503] = 0;
@@ -10064,6 +10063,24 @@ static void gpm2_boot_race_session_setup(void) {
                 car[0x503] = 0;
                 car[0x06] = 0x8e;
                 car[0x07] = 0;
+            }
+        }
+        {
+            gpm2_race_seat_mapping526e60_in_t seat_in;
+            gpm2_race_seat_mapping526e60_out_t seat_out;
+            memset(&seat_in, 0, sizeof(seat_in));
+            memset(&seat_out, 0, sizeof(seat_out));
+            seat_in.team_records = &gpm2_input.team_records[0][0];
+            seat_in.focus_car = -1;
+            {
+                int32_t seat_result = gpm2_race_seat_mapping526e60(
+                    gpm2_input.race_cars, &seat_in, &seat_out);
+                gpm2_input_tracef("race_seat_mapping result=%d teams=%d rotations=%d writes=%d team0=%d,%d,%d genuine=FUN_00526e60",
+                                  seat_result, seat_out.team_scans, seat_out.rotation_calls,
+                                  seat_out.seat_writes,
+                                  (int8_t)gpm2_input.team_records[0][0xaf1],
+                                  (int8_t)gpm2_input.team_records[0][0xaf2],
+                                  (int8_t)gpm2_input.team_records[0][0xaf3]);
             }
         }
         gpm2_input_tracef("race_participation_setup eligible=%d rejected=%d missing_driver=%d car0driver=%d car3driver=%d genuine=FUN_00489540",

@@ -9525,6 +9525,87 @@ static void test_m6_qualifying_event_producer528120(void) {
 #undef RESET_528120
 }
 
+static void test_m6_seat_mapping526e60(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t team_records[14 * 3704];
+    gpm2_race_seat_mapping526e60_in_t in;
+    gpm2_race_seat_mapping526e60_out_t out;
+    int32_t team;
+    int32_t seat;
+    int32_t car;
+
+    memset(cars, 0, sizeof(cars));
+    memset(team_records, 0, sizeof(team_records));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    for (car = 0; car < GPM2_RACE_CAR_COUNT; car++) {
+        team = car / 3;
+        seat = car % 3;
+        test_put_s16(cars[car], 0x24, (int16_t)team);
+        cars[car][0x26] = (uint8_t)seat;
+        if (seat == 2) {
+            test_put_s16(cars[car], 0x06, 0x8e);
+            cars[car][0x514] = 100;
+        }
+    }
+    in.team_records = team_records;
+    in.focus_car = 17;
+    CHECK(gpm2_race_seat_mapping526e60(cars, &in, &out) == 1);
+    CHECK(out.team_scans == 13 && out.seat_writes == 39 && out.rotation_calls == 39);
+    CHECK(out.focus_restored == 1);
+    CHECK((int8_t)team_records[0xaf1] == 0 && (int8_t)team_records[0xaf2] == 1 &&
+          (int8_t)team_records[0xaf3] == -1);
+    CHECK((int8_t)team_records[3704 + 0xaf1] == 3 && (int8_t)team_records[3704 + 0xaf2] == 4 &&
+          (int8_t)team_records[3704 + 0xaf3] == -1);
+    CHECK((int8_t)team_records[2 * 3704 + 0xaf1] == 6 && (int8_t)team_records[2 * 3704 + 0xaf2] == 7 &&
+          (int8_t)team_records[2 * 3704 + 0xaf3] == -1);
+
+    /* Rotation result 2 is the oracle's no-reserve-seat sentinel: even an
+       active third car is not placed in the inverse map. */
+    memset(team_records, 0, sizeof(team_records));
+    for (car = 0; car < 3; car++) {
+        test_put_s16(cars[car], 0x06, 8);
+        cars[car][0x514] = 0;
+    }
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_seat_mapping526e60(cars, &in, &out) == 1);
+    CHECK((int8_t)team_records[0xaf1] == 0 && (int8_t)team_records[0xaf2] == 1 &&
+          (int8_t)team_records[0xaf3] == -1);
+
+    /* A single active seat is used only in the first mapping byte; duplicate
+       rotation results in the later bytes become -1. */
+    memset(team_records, 0, sizeof(team_records));
+    test_put_s16(cars[0], 0x06, 8);
+    cars[0][0x514] = 0;
+    test_put_s16(cars[1], 0x06, 0x8e);
+    cars[1][0x514] = 100;
+    test_put_s16(cars[2], 0x06, 0x8e);
+    cars[2][0x514] = 100;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_seat_mapping526e60(cars, &in, &out) == 1);
+    CHECK((int8_t)team_records[0xaf1] == 0 && (int8_t)team_records[0xaf2] == -1 &&
+          (int8_t)team_records[0xaf3] == -1);
+
+    memset(team_records, 0, sizeof(team_records));
+    test_put_s16(cars[0], 0x06, 0x8e);
+    cars[0][0x514] = 100;
+    test_put_s16(cars[1], 0x06, 8);
+    cars[1][0x514] = 0;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_seat_mapping526e60(cars, &in, &out) == 1);
+    CHECK((int8_t)team_records[0xaf1] == 1 && (int8_t)team_records[0xaf2] == -1 &&
+          (int8_t)team_records[0xaf3] == -1);
+
+    /* Network host/peer state bypasses the local mutation lane. */
+    memset(team_records, 0, sizeof(team_records));
+    in.network_mode = 1;
+    in.network_secondary = 1;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_seat_mapping526e60(cars, &in, &out) == 1);
+    CHECK(out.local_scan_entered == 0 && out.rotation_calls == 0);
+    CHECK(team_records[0xaf1] == 0 && team_records[0xaf2] == 0 && team_records[0xaf3] == 0);
+}
+
 static void test_m6_network_car_packet4a9310(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     gpm2_network_car_packet4a9310_in_t in;
@@ -19441,6 +19522,7 @@ int main(void) {
     test_m6_qualifying_results_apply4877e0();
     test_m6_qualifying_frame_classify4a9060();
     test_m6_qualifying_event_producer528120();
+    test_m6_seat_mapping526e60();
     test_m6_grid_order_case61();
     test_race_participation_eligibility489540();
     test_race_movement_threshold488930();

@@ -3484,6 +3484,30 @@ int32_t gpm2_race_team_car_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RAC
                                       int32_t team,
                                       int16_t focus_car);
 
+typedef struct {
+    uint8_t *team_records;
+    int16_t focus_car;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+} gpm2_race_seat_mapping526e60_in_t;
+
+typedef struct {
+    int32_t local_scan_entered;
+    int32_t team_scans;
+    int32_t rotation_calls;
+    int32_t seat_writes;
+    int32_t focus_restored;
+    int32_t network_packet_bytes;
+    int32_t network_send_calls;
+} gpm2_race_seat_mapping526e60_out_t;
+
+/* FUN_00526e60. Produces the signed inverse team/seat-to-car map at team
+   record bytes +0xaf1..+0xaf3. The network peer-transfer bytes are counted;
+   the lower transport remains a controlled boundary. */
+int32_t gpm2_race_seat_mapping526e60(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                     const gpm2_race_seat_mapping526e60_in_t *in,
+                                     gpm2_race_seat_mapping526e60_out_t *out);
+
 /* FUN_0051f4e0 pit-box positioning. Uses the fixed TRD pit-lane rows,
    per-team pit-box row table and pit-lane length scalar. Returns 1 for a
    valid controlled positioning and -1 for controlled-input failure. */

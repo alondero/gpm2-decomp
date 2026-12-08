@@ -3321,6 +3321,85 @@ int32_t gpm2_race_team_car_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RAC
     return index;
 }
 
+/* FUN_0050bbd0. Return the first active seat in the oracle's three-seat
+   rotation, or the requested start when no active seat is found. */
+static int32_t race_seat_scan50bbd0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                    int32_t team,
+                                    int32_t start) {
+    int32_t scan;
+    int32_t seat;
+    for (scan = 0; scan < 3; scan++) {
+        seat = scan + start;
+        if (seat > 2) {
+            seat -= 3;
+        }
+        if (gpm2_race_team_car_resolution(cars, seat, team, -1) != -1) {
+            return seat;
+        }
+    }
+    return start;
+}
+
+/* FUN_0050bb50. Advance the rotating seat selector. Repeating the input
+   means no further distinct active seat was found; the caller suppresses
+   duplicate cars after the first mapping byte. */
+static int32_t race_seat_rotate50bb50(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                      int32_t team,
+                                      int32_t start) {
+    int32_t requested = start;
+    int32_t current = start;
+    int32_t scan;
+    for (scan = 0; scan < 3; scan++) {
+        current = current == 2 ? 0 : current + 1;
+        current = race_seat_scan50bbd0(cars, team, current);
+        if (current != requested) {
+            break;
+        }
+    }
+    return current;
+}
+
+int32_t gpm2_race_seat_mapping526e60(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                     const gpm2_race_seat_mapping526e60_in_t *in,
+                                     gpm2_race_seat_mapping526e60_out_t *out) {
+    int32_t team;
+    int32_t map_seat;
+    if (cars == 0 || in == 0 || out == 0 || in->team_records == 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    if (in->network_mode != 0 && in->network_secondary != 0) {
+        return 1;
+    }
+    out->local_scan_entered = 1;
+    for (team = 0; team < GPM2_RACE_TEAM_COUNT; team++) {
+        int32_t rotation = 2;
+        uint8_t *record = in->team_records + team * 3704u;
+        out->team_scans++;
+        for (map_seat = 0; map_seat < 3; map_seat++) {
+            int32_t car_index;
+            rotation = race_seat_rotate50bb50(cars, team, rotation);
+            out->rotation_calls++;
+            if (rotation == 2) {
+                car_index = -1;
+            } else {
+                car_index = gpm2_race_team_car_resolution(cars, rotation, team, -1);
+            }
+            if (map_seat != 0 && (int8_t)record[0xaf1] == car_index) {
+                car_index = -1;
+            }
+            record[0xaf1 + map_seat] = (uint8_t)car_index;
+            out->seat_writes++;
+        }
+    }
+    out->focus_restored = 1;
+    if (in->network_mode != 0 && in->network_secondary == 0) {
+        out->network_packet_bytes = 42;
+        out->network_send_calls = 1;
+    }
+    return 1;
+}
+
 static int32_t race_release_resolve_car(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                         int32_t seat,
                                         int32_t team,
