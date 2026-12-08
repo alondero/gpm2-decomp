@@ -16802,6 +16802,7 @@ static void test_wave245_frame_decode_and_timer(void){
  {gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&in,0,sizeof(in));in.validate_result=0;in.header0=0x11;in.header1=0xf1fa;in.memory_result=0;in.decode_result=0;in.dispatch_result=2;in.flag_5b03e8=1;in.frame_5b04ac=9;in.end_5b08d8=9;in.delay_5b04a4=6;gpm2_frame_decode(&in,&out);CHECK(out.memory_events==1&&out.decode_events==1&&out.dispatch_events==1&&out.free_events==1&&out.result==6);}
  {static uint8_t frame_header[16];static uint8_t chunk_data[24];gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(frame_header,0,sizeof(frame_header));memset(chunk_data,0,sizeof(chunk_data));test_put_u32(frame_header,0,0x28);test_put_u32(frame_header,4,0xf1fa);frame_header[6]=2;test_put_u32(chunk_data,0,12);chunk_data[4]=12;test_put_u32(chunk_data+12,0,12);chunk_data[12+4]=15;memset(&in,0,sizeof(in));in.validate_result=0;in.memory_result=0;in.decode_result=0;in.dispatch_result=-9;in.frame_header=frame_header;in.chunk_data=chunk_data;gpm2_frame_decode(&in,&out);CHECK(out.memory_events==1&&out.decode_events==1&&out.dispatch_events==1&&out.result==0);CHECK(out.dispatch.count==2&&out.dispatch.decoder_count==2&&out.dispatch.decoder_events[0]==0x4ed860&&out.dispatch.decoder_events[1]==0x4ed780);}
  {uint8_t frame_header[16];uint8_t chunk_data[24];gpm2_test_frame_read_fixture_t file;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x28);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=2;test_put_u32(file.bytes+16,0,12);file.bytes[20]=12;test_put_u32(file.bytes+28,0,12);file.bytes[32]=15;memset(frame_header,0,sizeof(frame_header));memset(chunk_data,0,sizeof(chunk_data));memset(&in,0,sizeof(in));in.validate_result=-9;in.memory_result=-9;in.decode_result=-9;in.frame_header=frame_header;in.chunk_data=chunk_data;in.chunk_capacity=sizeof(chunk_data);in.read_hook=test_frame_read_hook;in.user=&file;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&file.calls==2&&frame_header[6]==2);CHECK(chunk_data[0]==12&&chunk_data[1]==0&&chunk_data[4]==12&&chunk_data[12+4]==15);CHECK(out.dispatch.decoder_count==2&&out.dispatch.decoder_events[0]==0x4ed860&&out.dispatch.decoder_events[1]==0x4ed780);}
+ {uint8_t frame_header[16];uint8_t chunk_data[6];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x16);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=1;test_put_u32(file.bytes+16,0,6);file.bytes[20]=13;memset(frame_header,0,sizeof(frame_header));memset(chunk_data,0,sizeof(chunk_data));memset(pixels,0,sizeof(pixels));memset(&in,0,sizeof(in));in.frame_header=frame_header;in.chunk_data=chunk_data;in.chunk_capacity=sizeof(chunk_data);in.read_hook=test_frame_read_hook;in.user=&file;in.pixel_memory=pixels;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&out.dispatch.decoder_count==1&&out.dispatch.decoder_events[0]==0x4edb60);CHECK(pixels[0]==0xa&&pixels[0xfa00-1]==0xa);}
  {gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;memset(&in,0,sizeof(in));in.frame_5b04ac=1;in.end_5b08dc=2;in.first_decode_result=0;gpm2_timer_frame_callback(&in,&out);CHECK(out.first_decode_events==1&&out.reset_events==0&&out.second_decode_events==0&&out.cleanup_events==0);in.first_decode_result=-1;in.active_5b03ec=1;memset(&out,0,sizeof(out));gpm2_timer_frame_callback(&in,&out);CHECK(out.reset_events==1&&out.offset_events==1&&out.import_events==1&&out.second_decode_events==1&&out.frame_out==1);in.active_5b03ec=0;in.exit_7191ec=0;memset(&out,0,sizeof(out));gpm2_timer_frame_callback(&in,&out);CHECK(out.finish_events==1&&out.cleanup_events==1);}
 }
 
@@ -16815,11 +16816,23 @@ static void test_wave242_rle_dispatch(void){
  static const uint8_t chunks[7*12]={0};
  uint8_t buf[7*12];gpm2_rle_dispatch_out_t out;uint32_t i;memcpy(buf,chunks,sizeof(buf));
  for(i=0;i<7;i++){uint32_t type=4+i;uint32_t pos=i*12;buf[pos]=12;buf[pos+1]=0;buf[pos+2]=0;buf[pos+3]=0;buf[pos+4]=(uint8_t)type;buf[pos+5]=0;}
- memset(&out,0,sizeof(out));gpm2_rle_dispatch(header,buf,&out);CHECK(out.count==7&&out.types[0]==4&&out.types[1]==5&&out.types[2]==6&&out.types[3]==7&&out.types[4]==8&&out.types[5]==9&&out.types[6]==10&&out.payload_offsets[0]==6&&out.payload_offsets[6]==78&&out.shift_writes[0]==0&&out.shift_count==1);
+ memset(&out,0,sizeof(out));gpm2_rle_dispatch(header,buf,0,&out);CHECK(out.count==7&&out.types[0]==4&&out.types[1]==5&&out.types[2]==6&&out.types[3]==7&&out.types[4]==8&&out.types[5]==9&&out.types[6]==10&&out.payload_offsets[0]==6&&out.payload_offsets[6]==78&&out.shift_writes[0]==0&&out.shift_count==1);
  CHECK(out.decoder_count==2&&out.decoder_events[0]==0x4ed5e0&&out.decoder_events[1]==0x4ed9a0&&out.ignored_count==5);
  for(i=0;i<7;i++){uint32_t type=11+i;uint32_t pos=i*12;buf[pos+4]=(uint8_t)type;}
- memset(&out,0,sizeof(out));gpm2_rle_dispatch(header,buf,&out);CHECK(out.count==7&&out.types[0]==11&&out.types[1]==12&&out.types[2]==13&&out.types[3]==14&&out.types[4]==15&&out.types[5]==16&&out.types[6]==17&&out.shift_writes[0]==2&&out.shift_count==1);
+ memset(&out,0,sizeof(out));gpm2_rle_dispatch(header,buf,0,&out);CHECK(out.count==7&&out.types[0]==11&&out.types[1]==12&&out.types[2]==13&&out.types[3]==14&&out.types[4]==15&&out.types[5]==16&&out.types[6]==17&&out.shift_writes[0]==2&&out.shift_count==1);
  CHECK(out.decoder_count==5&&out.decoder_events[0]==0x4ed5e0&&out.decoder_events[1]==0x4ed860&&out.decoder_events[2]==0x4edb60&&out.decoder_events[3]==0x4ed780&&out.decoder_events[4]==0x4edb80&&out.ignored_count==2);
+}
+
+static void test_wave242_rle_dispatch_memory(void){
+ static uint8_t header[8];static uint8_t chunks[6+0xfa06];static uint8_t pixels[0xfa00];
+ gpm2_rle_dispatch_in_t in;gpm2_rle_dispatch_out_t out;
+ memset(header,0,sizeof(header));memset(chunks,0,sizeof(chunks));memset(pixels,0,sizeof(pixels));memset(&in,0,sizeof(in));
+ header[6]=2;test_put_u32(chunks,0,6);chunks[4]=13;test_put_u32(chunks+6,0,0xfa06);chunks[10]=16;memset(chunks+12,0x5c,0xfa00);chunks[6+0xfa05]=0x41;
+ in.memory_5b03d8=pixels;gpm2_rle_dispatch(header,chunks,&in,&out);
+ CHECK(out.decoder_count==2&&out.decoder_events[0]==0x4edb60&&out.decoder_events[1]==0x4edb80);
+ CHECK(pixels[0]==0x5c&&pixels[0xfa00-2]==0x5c&&pixels[0xfa00-1]==0x41);
+ memset(pixels,0,sizeof(pixels));header[6]=1;memset(&out,0,sizeof(out));gpm2_rle_dispatch(header,chunks,&in,&out);
+ CHECK(out.decoder_count==1&&out.decoder_events[0]==0x4edb60&&pixels[0]==0xa&&pixels[0xfa00-1]==0xa);
 }
 
 static void test_wave241_rle_word_parser(void){
@@ -16838,6 +16851,7 @@ static void test_wave240_rle_parsers(void){
 static void test_wave239_timer_wrapper_memory_cleanup(void){
  {gpm2_timer_start_wrapper_in_t in;gpm2_timer_start_wrapper_out_t out;int i;memset(&in,0,sizeof(in));for(i=0;i<7;i++)in.args[i]=(uint32_t)(0x100+i);in.inner_result=1;gpm2_timer_start_wrapper(&in,&out);CHECK(out.forwarded[0]==0x100&&out.forwarded[6]==0x106&&out.timer_events==1&&out.timer_args[0]==0x4ee1b0&&out.timer_args[1]==0x102&&out.dword_5b03ec==1&&out.result==1);in.inner_result=0;memset(&out,0,sizeof(out));gpm2_timer_start_wrapper(&in,&out);CHECK(out.timer_events==0&&out.dword_5b03ec==0&&out.result==0);}
  {gpm2_timer_memory_in_t in;gpm2_timer_memory_out_t out;memset(&in,0,sizeof(in));in.value_5b03d8=0x2000;gpm2_timer_memory_fill(&in,&out);CHECK(out.memory_args[0]==0x2000&&out.memory_args[1]==0xa&&out.memory_args[2]==0xfa00);memset(&out,0,sizeof(out));gpm2_timer_memory_copy(&in,0x3000,&out);CHECK(out.memory_args[0]==0x2000&&out.memory_args[1]==0x3000&&out.memory_args[2]==0xfa00);}
+ {static uint8_t dest[0xfa00];static uint8_t src[0xfa00];gpm2_timer_memory_in_t in;gpm2_timer_memory_out_t out;memset(dest,0,sizeof(dest));memset(src,0x5c,sizeof(src));memset(&in,0,sizeof(in));in.value_5b03d8=(uint32_t)dest;in.memory=dest;in.source_memory=src;gpm2_timer_memory_fill(&in,&out);CHECK(dest[0]==0xa&&dest[0xfa00-1]==0xa);memset(dest,0,sizeof(dest));gpm2_timer_memory_copy(&in,(uint32_t)src,&out);CHECK(dest[0]==0x5c&&dest[0xfa00-1]==0x5c);}
  {gpm2_timer_cleanup_in_t in;gpm2_timer_cleanup_out_t out;memset(&in,0,sizeof(in));in.flag_71b1cc=1;in.window_6e932c=0x555;in.value_5b03e4=0x777;gpm2_timer_cleanup(&in,1,&out);CHECK(out.close_events==1&&out.free_events==1&&out.flag_out==0&&out.helper4ee530_events==1&&out.final_callback_events==1);in.flag_71b1cc=0;memset(&out,0,sizeof(out));gpm2_timer_cleanup(&in,0,&out);CHECK(out.close_events==0&&out.free_events==0&&out.helper4ee530_events==1&&out.final_callback_events==0);}
 }
 
@@ -21485,6 +21499,7 @@ int main(void) {
     test_wave245_frame_decode_and_timer();
     test_wave244_blit_and_offset();
     test_wave242_rle_dispatch();
+    test_wave242_rle_dispatch_memory();
     test_wave241_rle_word_parser();
     test_wave240_rle_parsers();
     test_wave239_timer_wrapper_memory_cleanup();

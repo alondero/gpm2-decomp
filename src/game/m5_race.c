@@ -12490,6 +12490,7 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
         }
         decode_in.frame_5b04ac = st->active_5b04ac;
         decode_in.blit_flags = (uint8_t)in->flags;
+        if (decode_in.use_state_pixel_memory != 0) decode_in.pixel_memory = (uint8_t *)st->copy_5b03d8;
         if (in->sound_open != 0 && in->sound_open->state != 0) {
             decode_in.flag_5b03e8 = in->sound_open->state->handle_5b03e8;
             decode_in.end_5b08d8 = (uint32_t)in->sound_open->state->end_frame_5b08d8;
@@ -13356,7 +13357,7 @@ row_done:
  }
 }
 
-void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,gpm2_rle_dispatch_out_t *out){
+void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,const gpm2_rle_dispatch_in_t *in,gpm2_rle_dispatch_out_t *out){
  int32_t i;int16_t count;const uint8_t *cur;if(!header||!chunks||!out)return;memset(out,0,sizeof(*out));count=(int16_t)(header[6]|((uint16_t)header[7]<<8));cur=chunks;
  for(i=0;i<count;i++){
   const uint8_t *record=cur;uint32_t size;uint16_t type;uint32_t decoder=0;
@@ -13370,7 +13371,15 @@ void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,gpm2_rle_disp
   else if(type==13)decoder=0x4edb60;
   else if(type==15)decoder=0x4ed780;
   else if(type==16)decoder=0x4edb80;
-  if(decoder!=0){if(out->decoder_count<16)out->decoder_events[out->decoder_count]=decoder;out->decoder_count++;}
+  if(decoder!=0){
+   if(decoder==0x4edb60&&in!=0&&in->memory_5b03d8!=0){
+    gpm2_timer_memory_in_t memory_in;gpm2_timer_memory_out_t memory_out;memset(&memory_in,0,sizeof(memory_in));memory_in.value_5b03d8=(uint32_t)in->memory_5b03d8;memory_in.memory=in->memory_5b03d8;gpm2_timer_memory_fill(&memory_in,&memory_out);
+   }
+   if(decoder==0x4edb80&&in!=0&&in->memory_5b03d8!=0){
+    gpm2_timer_memory_in_t memory_in;gpm2_timer_memory_out_t memory_out;memset(&memory_in,0,sizeof(memory_in));memory_in.value_5b03d8=(uint32_t)in->memory_5b03d8;memory_in.memory=in->memory_5b03d8;memory_in.source_memory=record+6;gpm2_timer_memory_copy(&memory_in,(uint32_t)(record+6),&memory_out);
+   }
+   if(out->decoder_count<16)out->decoder_events[out->decoder_count]=decoder;out->decoder_count++;
+  }
   else out->ignored_count++;
  }
 }
@@ -13397,7 +13406,7 @@ void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t 
  if(chunk_size>0){
   out->memory_events=1;
   if(in->chunk_data!=0)result=(in->chunk_capacity==0||(uint32_t)chunk_size<=in->chunk_capacity)?0:-5;else result=in->memory_result;
-  if(result>=0){out->decode_events=1;if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){gpm2_rle_dispatch(in->frame_header,in->chunk_data,&out->dispatch);result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
+  if(result>=0){out->decode_events=1;if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){{gpm2_rle_dispatch_in_t dispatch_in;memset(&dispatch_in,0,sizeof(dispatch_in));dispatch_in.memory_5b03d8=in->pixel_memory;gpm2_rle_dispatch(in->frame_header,in->chunk_data,&dispatch_in,&out->dispatch);}result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
   out->free_events=1;
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
@@ -14502,10 +14511,12 @@ void gpm2_timer_start_wrapper(const gpm2_timer_start_wrapper_in_t *in,gpm2_timer
 
 void gpm2_timer_memory_fill(const gpm2_timer_memory_in_t *in,gpm2_timer_memory_out_t *out){
  if(!in||!out)return;memset(out,0,sizeof(*out));out->memory_args[0]=in->value_5b03d8;out->memory_args[1]=0xa;out->memory_args[2]=0xfa00;
+ if(in->memory!=0)memset(in->memory,0xa,0xfa00);
 }
 
 void gpm2_timer_memory_copy(const gpm2_timer_memory_in_t *in,uint32_t source,gpm2_timer_memory_out_t *out){
  if(!in||!out)return;memset(out,0,sizeof(*out));out->memory_args[0]=in->value_5b03d8;out->memory_args[1]=source;out->memory_args[2]=0xfa00;
+ if(in->memory!=0&&in->source_memory!=0)memcpy(in->memory,in->source_memory,0xfa00);
 }
 
 void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out){

@@ -9711,6 +9711,7 @@ static void gpm2_boot_race_tick(void) {
     message_media_first_frame_in.frame_header = message_media_frame_header;
     message_media_first_frame_in.chunk_data = message_media_chunk_data;
     message_media_first_frame_in.chunk_capacity = sizeof(message_media_chunk_data);
+    message_media_first_frame_in.use_state_pixel_memory = 1;
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;
