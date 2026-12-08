@@ -324,7 +324,6 @@ typedef struct {
     uint32_t dword66d3a8;
     uint32_t race_event_queue[26 * 3];
     uint32_t race_field66d3ac;
-    uint8_t race_event_ui_records[GPM2_UI_RECORD_STRIDE];
     uint8_t ui_window_records[7 * GPM2_UI_RECORD_STRIDE];
     gpm2_ui_state_t race_event_ui_state;
     char race_event_suffix_661140[32];
@@ -9267,8 +9266,8 @@ static void gpm2_boot_race_tick(void) {
     event_sync_in.event_queue_capacity = 26;
     event_sync_in.cars = &gpm2_input.race_cars[0][0];
     event_sync_in.car_count = GPM2_RACE_CAR_COUNT;
-    event_sync_in.ui_records = gpm2_input.race_event_ui_records;
-    event_sync_in.ui_record_count = 1;
+    event_sync_in.ui_records = gpm2_input.ui_window_records;
+    event_sync_in.ui_record_count = 7;
     event_sync_in.ui_state = &gpm2_input.race_event_ui_state;
     event_sync_in.freeze_word = (int16_t)gpm2_input.byte66d40a;
     event_sync_in.redraw_callback_695f00 = gpm2_input.dword695f00;
@@ -10005,7 +10004,6 @@ static void gpm2_boot_race_session_setup(void) {
     memset(gpm2_input.race_lap_total_records, 0, sizeof(gpm2_input.race_lap_total_records));
     memset(gpm2_input.race_lap_best_words638810, 0, sizeof(gpm2_input.race_lap_best_words638810));
     gpm2_input.race_qualifying_leader64604a = -1;
-    memset(gpm2_input.race_event_ui_records, 0, sizeof(gpm2_input.race_event_ui_records));
     memset(&gpm2_input.race_event_ui_state, 0, sizeof(gpm2_input.race_event_ui_state));
     gpm2_input.race_event_suffix_661140[0] = 0;
     gpm2_input.byte718760 = 1;
@@ -11077,6 +11075,19 @@ static void gpm2_boot_wait1500_507f90(void) {
                       gpm2_input.dword57b2ee, out.helper509e50_args[1]);
 }
 
+static void gpm2_boot_window_activate_slot0_4f7d80(gpm2_window_activate_out_t *out) {
+    gpm2_window_activate_in_t activation_in;
+    memset(&activation_in, 0, sizeof(activation_in));
+    activation_in.object = gpm2_input.dword6e932c;
+    activation_in.default_object = gpm2_input.dword6e932c;
+    activation_in.callback695f00 = gpm2_input.control_registration44e120.callback695f00;
+    activation_in.callback695f04 = gpm2_input.control_registration44e120.callback695f04;
+    activation_in.callback695f08 = gpm2_input.control_registration44e120.callback695f08;
+    activation_in.records = gpm2_input.ui_window_records;
+    activation_in.record_count = 7;
+    gpm2_window_activate(0, &activation_in, out);
+}
+
 static void gpm2_boot_race_session_screen(void) {
     static const int32_t icon_ids[8] = {0x19, 0x1c, 0x46, 0x2a, 0x29, 0x2b, 0x30, 0x2c};
     static const int32_t icon_x[8] = {0x167, 0x167, 0x189, 0x1aa, 0x1c8, 0x1e6, 0x204, 0x222};
@@ -11144,23 +11155,15 @@ static void gpm2_boot_race_session_screen(void) {
     }
     gpm2_input_tracef("race_session_population controls=%d", gpm2_input.control_count);
     {
-        gpm2_window_activate_in_t activation_in;
         gpm2_window_activate_out_t activation_out;
-        memset(&activation_in, 0, sizeof(activation_in));
-        activation_in.default_object = gpm2_input.dword6e932c;
-        activation_in.callback695f00 = gpm2_input.control_registration44e120.callback695f00;
-        activation_in.callback695f04 = gpm2_input.control_registration44e120.callback695f04;
-        activation_in.callback695f08 = gpm2_input.control_registration44e120.callback695f08;
-        activation_in.records = gpm2_input.ui_window_records;
-        activation_in.record_count = 7;
-        gpm2_window_activate(0, &activation_in, &activation_out);
+        gpm2_boot_window_activate_slot0_4f7d80(&activation_out);
         gpm2_input_tracef(
             "race_window_activation4f7d80 slot=0 object_set=%d enabled=%u callbacks=0x%x,0x%x,0x%x genuine=1",
             activation_out.object_source != 0,
             activation_out.enabled_value,
-            activation_in.callback695f00,
-            activation_in.callback695f04,
-            activation_in.callback695f08);
+            gpm2_input.control_registration44e120.callback695f00,
+            gpm2_input.control_registration44e120.callback695f04,
+            gpm2_input.control_registration44e120.callback695f08);
     }
     gpm2_input_tracef("race_session_entry_tail calls=FUN_00509e50,FUN_0050ac70,FUN_0050abc0,FUN_004f8c70");
     if (gpm2_input.byte66d264 == 0) {
@@ -11759,8 +11762,18 @@ static void gpm2_boot_player_message_screen_513690(void) {
     }
     gpm2_input_tracef("player_message_screen_complete refresh=FUN_0044ead0");
     gpm2_input_screen_refresh();
-    gpm2_input_tracef("player_message_window_helper target=FUN_004f7d80 controlled=1 first_created=%d",
-                      first_created);
+    {
+        gpm2_window_activate_out_t activation_out;
+        gpm2_boot_window_activate_slot0_4f7d80(&activation_out);
+        gpm2_input_tracef(
+            "player_message_window_activation4f7d80 slot=0 object_set=%d enabled=%u callbacks=0x%x,0x%x,0x%x genuine=1 first_created=%d",
+            activation_out.object_source != 0,
+            activation_out.enabled_value,
+            gpm2_input.control_registration44e120.callback695f00,
+            gpm2_input.control_registration44e120.callback695f04,
+            gpm2_input.control_registration44e120.callback695f08,
+            first_created);
+    }
 }
 
 /* FUN_00513600. The group/display-car resolution helpers remain controlled
@@ -13698,7 +13711,17 @@ static void gpm2_boot_main_menu(void) {
     (void)gpm2_input_control_create_menu(3, "Short Term Contract", 0x22, 0xc5, 6, 0x73, 1);
     (void)gpm2_input_control_create_menu(5, "Link Play", 0x22, 0xe8, 6, 0x6b, 4);
     (void)gpm2_input_control_create_menu(2, "Load Game", 0x22, 0x119, 6, 0x6c, 2);
-    gpm2_input_tracef("menu_window_helper FUN_004f7d80 controlled=1");
+    {
+        gpm2_window_activate_out_t activation_out;
+        gpm2_boot_window_activate_slot0_4f7d80(&activation_out);
+        gpm2_input_tracef(
+            "menu_window_activation4f7d80 slot=0 object_set=%d enabled=%u callbacks=0x%x,0x%x,0x%x genuine=1",
+            activation_out.object_source != 0,
+            activation_out.enabled_value,
+            gpm2_input.control_registration44e120.callback695f00,
+            gpm2_input.control_registration44e120.callback695f04,
+            gpm2_input.control_registration44e120.callback695f08);
+    }
     gpm2_input_screen_refresh();
     gpm2_input_tracef("menu_sound_helper FUN_004b3bb0 controlled=1");
     strcpy(dead_talk, "talk\\1.wav");

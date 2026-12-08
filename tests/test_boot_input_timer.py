@@ -385,6 +385,7 @@ def test_first_interactive_screen_layout_and_click_activation(boottrace_process)
             "menu_control index=3 type=1 id=3 text=Short Term Contract left=34 top=197 right=226 bottom=223 key=115",
             "menu_control index=4 type=1 id=5 text=Link Play left=34 top=232 right=226 bottom=258 key=107",
             "menu_control index=5 type=1 id=2 text=Load Game left=34 top=281 right=226 bottom=307 key=111",
+            "menu_window_activation4f7d80 slot=0 object_set=1 enabled=1 callbacks=0x43bc80,0x43bcf0,0x43bc70 genuine=1",
             "menu_draw FUN_0043bc80 screen=custom.pcx heading=CAREER OPTIONS",
             "menu_ready timers=none mode=11",
         ],
@@ -4221,6 +4222,7 @@ def test_race_player_pitstop_queue_opens_player_message(boot_exe):
                 "race_positive_queue_presenter tick=1 team=0 seat=0 arg=1",
                 "player_message_prepare FUN_00513600",
                 "player_message_screen FUN_00513690 entry",
+                "player_message_window_activation4f7d80 slot=0 object_set=1 enabled=1 callbacks=0x513da0,0x514fd0,0x514450 genuine=1",
                 "race_frame_tail",
             ],
         )
