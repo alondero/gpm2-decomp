@@ -311,6 +311,11 @@ typedef struct {
     uint8_t byte67dbcc;
     uint8_t race_car_index_queue[GPM2_RACE_CAR_COUNT];
     uint32_t dword66d3a8;
+    uint32_t race_event_queue[26 * 3];
+    uint32_t race_field66d3ac;
+    uint8_t race_event_ui_records[GPM2_UI_RECORD_STRIDE];
+    gpm2_ui_state_t race_event_ui_state;
+    char race_event_suffix_661140[32];
     /* Thirteen stride-0x62 session/team control records beginning at the
      * oracle table base represented by 0x6515b0. Word +0x24 is the
      * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
@@ -9181,6 +9186,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_out_t out;
     gpm2_race_frame_clock_in_t clock_in;
     gpm2_race_frame_tail_in_t tail_in;
+    gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
     gpm2_race_release_rotation_in_t release_in;
     gpm2_network_car_packet4a9310_in_t packet_in;
@@ -9198,6 +9204,22 @@ static void gpm2_boot_race_tick(void) {
     memset(&in, 0, sizeof(in));
     memset(&clock_in, 0, sizeof(clock_in));
     memset(&tail_in, 0, sizeof(tail_in));
+    memset(&event_sync_in, 0, sizeof(event_sync_in));
+    event_sync_in.event_queue_count = (const int32_t *)(const void *)&gpm2_input.dword66d3a8;
+    event_sync_in.field_66d3ac = &gpm2_input.race_field66d3ac;
+    event_sync_in.event_queue = gpm2_input.race_event_queue;
+    event_sync_in.event_queue_capacity = 26;
+    event_sync_in.cars = &gpm2_input.race_cars[0][0];
+    event_sync_in.car_count = GPM2_RACE_CAR_COUNT;
+    event_sync_in.ui_records = gpm2_input.race_event_ui_records;
+    event_sync_in.ui_record_count = 1;
+    event_sync_in.ui_state = &gpm2_input.race_event_ui_state;
+    event_sync_in.freeze_word = (int16_t)gpm2_input.byte66d40a;
+    event_sync_in.redraw_callback_695f00 = gpm2_input.dword695f00;
+    event_sync_in.network_mode = gpm2_input.dword57b2ee;
+    event_sync_in.network_secondary = gpm2_input.dword57b2e6;
+    event_sync_in.network_player_count = 0;
+    event_sync_in.suffix_661140 = gpm2_input.race_event_suffix_661140;
     memset(&normal_in, 0, sizeof(normal_in));
     memset(&release_in, 0, sizeof(release_in));
     memset(&packet_in, 0, sizeof(packet_in));
@@ -9271,6 +9293,8 @@ static void gpm2_boot_race_tick(void) {
     tail_in.positive_branch = &positive_in;
     tail_in.word_66e508 = &gpm2_input.word66e508;
     tail_in.inactive_gate_dword = &gpm2_input.dword66d3a8;
+    tail_in.event_queue_count = (const int32_t *)(const void *)&gpm2_input.dword66d3a8;
+    tail_in.event_queue_sync = &event_sync_in;
     static gpm2_race_collision_scan_in_t scan;
     static gpm2_race_driver_speed_in_t speed_in;
     static gpm2_race_mode4_predispatch_in_t mode4_in;
@@ -9810,6 +9834,12 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input.race_session_timeup_hour = 0;
     gpm2_input.race_tick_count = 0;
     gpm2_input.race_session_active = 1;
+    gpm2_input.dword66d3a8 = 0;
+    gpm2_input.race_field66d3ac = 0;
+    memset(gpm2_input.race_event_queue, 0, sizeof(gpm2_input.race_event_queue));
+    memset(gpm2_input.race_event_ui_records, 0, sizeof(gpm2_input.race_event_ui_records));
+    memset(&gpm2_input.race_event_ui_state, 0, sizeof(gpm2_input.race_event_ui_state));
+    gpm2_input.race_event_suffix_661140[0] = 0;
     gpm2_input.byte718760 = 1;
     /* The genuine track load inside FUN_00489800: reads TRACK<n>.TRK
      * (0x4e20 bytes), TRACK<n>.TTD (0x140) and FILE<n>.TRD (0xf63e) and

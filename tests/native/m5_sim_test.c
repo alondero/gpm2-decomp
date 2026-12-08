@@ -5353,6 +5353,8 @@ static void test_wave14_raw_wear_world_components(void) {
     test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
     test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
     wear_in.component_table=component_table;
+    base_in.wear_rate=90;
+    wear_in.base_input=&base_in;
     gpm2_msvc_srand(&rng,1);
     order=0;
     CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
@@ -5367,6 +5369,8 @@ static void test_wave14_raw_wear_world_components(void) {
     CHECK(out.raw_reliability_incident_code==0x11);
     CHECK(out.raw_reliability_incident_events==1);
     wear_in.component_table=0;
+    wear_in.base_input=0;
+    base_in.wear_rate=91;
     wear_in.reliability=0;
 
     memset(car,0,sizeof(car));
@@ -10590,6 +10594,99 @@ static void test_race_frame_tail_positive_queue_composition(void) {
     CHECK(out.player_message_args[0]==2 && out.player_message_args[1]==0x9c);
     CHECK(out.player_message_args[2]==1);
     CHECK(count==0 && queue[0]==1);
+}
+
+static void test_race_frame_tail_event_queue_sync_integration(void) {
+    static uint8_t ui_records[GPM2_UI_RECORD_STRIDE];
+    static gpm2_ui_state_t ui_state;
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t screen_count=0;
+    int32_t event_count=1;
+    uint32_t event_queue[3]={2,0x1c,0};
+    uint32_t field66d3ac=9;
+    gpm2_race_event_queue_sync_in_t sync_in;
+    gpm2_race_frame_tail_in_t tail_in;
+    gpm2_race_frame_tail_out_t out;
+
+    memset(ui_records,0,sizeof(ui_records));
+    memset(&ui_state,0,sizeof(ui_state));
+    memset(cars,0,sizeof(cars));
+    memset(&sync_in,0,sizeof(sync_in));
+    memset(&tail_in,0,sizeof(tail_in));
+    memset(&out,0xff,sizeof(out));
+    sync_in.event_queue_count=&event_count;
+    sync_in.freeze_word=1;
+    sync_in.event_queue=event_queue;
+    sync_in.event_queue_capacity=1;
+    sync_in.cars=&cars[0][0];
+    sync_in.car_count=GPM2_RACE_CAR_COUNT;
+    sync_in.suffix_661140="";
+    sync_in.ui_records=ui_records;
+    sync_in.ui_record_count=1;
+    sync_in.ui_state=&ui_state;
+    sync_in.field_66d3ac=&field66d3ac;
+    tail_in.screen_count_byte=&screen_count;
+    tail_in.word_66d40a=1;
+    tail_in.event_queue_count=&event_count;
+    tail_in.event_queue_sync=&sync_in;
+
+    CHECK(gpm2_race_frame_tail_step(&tail_in,&out)==1);
+    CHECK(out.event_queue_count_calls==1);
+    CHECK(out.event_queue_count==1);
+    CHECK(out.event_queue_sync_calls==1);
+    CHECK(out.event_queue_sync_result==1);
+    CHECK(field66d3ac==0);
+}
+
+static void test_race_pre_service_event_queue_dynamic_team_control(void) {
+    static uint8_t team_records[GPM2_RACE_TEAM_COUNT*0xe78];
+    static uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint32_t event_queue[3]={0,0,0};
+    int32_t event_count=0;
+    gpm2_race_raw_wear_in_t wear_in;
+    gpm2_race_lap_completion_core_in_t in;
+    gpm2_race_lap_completion_core_out_t out;
+    gpm2_rng_t rng;
+    int32_t hook_order=0;
+
+    memset(team_records,0,sizeof(team_records));
+    memset(car,0,sizeof(car));
+    memset(&wear_in,0,sizeof(wear_in));
+    memset(&in,0,sizeof(in));
+    memset(&out,0xff,sizeof(out));
+    team_records[0x3b]=1;
+    car[0x21]=1;
+    car[0x511]=1;
+    car[0x517+3]=9;
+    car[0x519+3]=50;
+    car[0x72]=0x17;
+    car[0x5a1]=90;
+    car[0x70]=0x17;
+    car[0x7e]=10;
+    test_put_s16(car,0x06,8);
+    test_put_s16(car,0x1a,1);
+    test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x24,0);
+    test_put_s16(car,0x4e4,1);
+    test_put_s16(car,0x4e6,10);
+    wear_in.session_mode=5;
+    wear_in.is_player_team=0;
+    wear_in.base_tyre_wear=5;
+    wear_in.event_queue=event_queue;
+    wear_in.event_queue_count=&event_count;
+    wear_in.team_records=team_records;
+    in.session_mode=5;
+    in.car_index=0;
+    in.raw_wear=&wear_in;
+    in.rng=&rng;
+    in.hook=wave14_lap_hook;
+    in.hook_user=&hook_order;
+    gpm2_msvc_srand(&rng,1);
+
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(out.pre_service_queue_events==1);
+    CHECK(event_count==1);
+    CHECK(event_queue[0]==0 && event_queue[1]==0x1c && event_queue[2]==0);
 }
 
 static void test_wave50_player_message(void) {
@@ -19585,6 +19682,8 @@ int main(void) {
     test_wave54_event_queue_count();
     test_wave51_positive_queue_branch();
     test_race_frame_tail_positive_queue_composition();
+    test_race_frame_tail_event_queue_sync_integration();
+    test_race_pre_service_event_queue_dynamic_team_control();
     test_wave45_car_index_queue_mutations();
     test_wave44_screen_update_gate();
     test_wave43_car_index_queue_count();

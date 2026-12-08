@@ -1639,6 +1639,8 @@ typedef struct {
     const gpm2_race_best_lap_sample_in_t *best_lap_sample;
     uint32_t *event_queue;
     int32_t *event_queue_count;
+    const uint8_t *team_records;
+    uint8_t *component_tables;
 } gpm2_race_raw_wear_in_t;
 
 typedef struct {
@@ -3004,6 +3006,8 @@ typedef struct {
     uint16_t *word_66e508;
     int32_t inactive_gate_result;
     const uint32_t *inactive_gate_dword;
+    const int32_t *event_queue_count;
+    const gpm2_race_event_queue_sync_in_t *event_queue_sync;
     const uint8_t *ui_records;
     const gpm2_race_ui_final_in_t *final_ui;
     const void *positive_branch;
@@ -3024,6 +3028,11 @@ typedef struct {
     int32_t inactive_gate_reads;
     int32_t inactive_primary_events;
     int32_t inactive_fallback_events;
+    int32_t event_queue_count_calls;
+    int32_t event_queue_count;
+    int32_t event_queue_sync_calls;
+    int32_t event_queue_sync_result;
+    gpm2_race_event_queue_sync_out_t event_queue_sync;
     int32_t final_ui_events;
     int32_t final_ui_lookup_result;
     int32_t interactive_shutdown_steps;

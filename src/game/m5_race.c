@@ -6641,8 +6641,22 @@ int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
         if (in->inactive_gate_dword != 0) {
             inactive_gate = gpm2_race_inactive_screen_gate(in->inactive_gate_dword);
         }
+        if (in->event_queue_count != 0) {
+            inactive_gate = gpm2_race_event_queue_count(in->event_queue_count);
+            out->event_queue_count_calls = 1;
+            out->event_queue_count = inactive_gate;
+        }
         if (inactive_gate > 0) {
         out->inactive_primary_events++;
+        if (in->event_queue_sync != 0) {
+            int32_t sync_result = gpm2_race_event_queue_sync(in->event_queue_sync,
+                                                             &out->event_queue_sync);
+            out->event_queue_sync_calls = 1;
+            out->event_queue_sync_result = sync_result;
+            if (sync_result < 0) {
+                return -1;
+            }
+        }
         } else {
             out->inactive_fallback_events++;
         }
@@ -8264,6 +8278,68 @@ int32_t gpm2_race_lap_finish_check(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_C
     return 1;
 }
 
+static uint8_t race_raw_wear_player_team(const uint8_t *car,
+                                         const gpm2_race_raw_wear_in_t *in) {
+    int16_t team;
+    if (in->team_records == 0) {
+        return in->is_player_team;
+    }
+    team = race_record_read_s16(car, 0x24);
+    if (team < 0 || team >= 13) {
+        return in->is_player_team;
+    }
+    return in->team_records[(int32_t)team * 0xe78 + 0x3b];
+}
+
+static uint8_t *race_raw_wear_component_table(const uint8_t *car,
+                                              const gpm2_race_raw_wear_in_t *in) {
+    int16_t team;
+    int32_t seat;
+    if (in->component_tables == 0) {
+        return in->component_table;
+    }
+    team = race_record_read_s16(car, 0x24);
+    seat = car[0x26];
+    if (team < 0 || team >= 13 || seat < 0 || seat >= 3) {
+        return in->component_table;
+    }
+    return in->component_tables + (int32_t)team * 432 + seat * 144;
+}
+
+static int32_t race_raw_wear_base_value(uint8_t *car,
+                                        const gpm2_race_car_wear_t *wear_view,
+                                        const gpm2_race_raw_wear_in_t *in,
+                                        uint8_t player_team,
+                                        uint8_t *component_table,
+                                        gpm2_rng_t *rng,
+                                        int32_t *rand_calls) {
+    const gpm2_race_base_wear_in_t *base_input = in->base_input;
+    gpm2_race_base_wear_in_t local_input;
+    gpm2_race_base_wear_out_t base_out;
+    int32_t result;
+    if (base_input == 0) {
+        if (component_table == 0) {
+            return in->base_tyre_wear;
+        }
+        {
+            gpm2_race_component_table_view_t table_view;
+            gpm2_race_component_table_view_load(component_table, &table_view);
+            memset(&local_input, 0, sizeof(local_input));
+            local_input.tyre_type = wear_view->tyre_type;
+            local_input.wet_level = in->wet_level;
+            local_input.session_mode = in->session_mode;
+            local_input.player_controlled = player_team;
+            local_input.correct_weather_tyre =
+                gpm2_select_tyre_compound((int8_t)in->wet_level, (int8_t)in->weather_b);
+            local_input.wear_rate = table_view.word_1a;
+            base_input = &local_input;
+        }
+    }
+    result = gpm2_race_base_tyre_wear(car, base_input, rng, &base_out);
+    *rand_calls += base_out.rand_calls;
+    return result;
+}
+
 int32_t gpm2_race_lap_completion_core(uint8_t *car,
                                       const gpm2_race_lap_completion_core_in_t *in,
                                       gpm2_race_lap_completion_core_out_t *out) {
@@ -8299,6 +8375,8 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
         }
         out->wear_hook_calls++;
         if (in->raw_wear != 0) {
+            uint8_t raw_player_team = race_raw_wear_player_team(car, in->raw_wear);
+            uint8_t *raw_component_table = race_raw_wear_component_table(car, in->raw_wear);
             gpm2_race_car_wear_t wear_view;
             if (in->rng == 0) {
                 return -1;
@@ -8315,40 +8393,36 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
             wear_view.comp_quality = in->raw_wear->supplemental.comp_quality;
             wear_view.puncture_limit = in->raw_wear->supplemental.puncture_limit;
             {
-                int32_t base_wear = in->raw_wear->base_tyre_wear;
-                if (in->raw_wear->base_input != 0) {
-                    gpm2_race_base_wear_out_t base_out;
-                    base_wear = gpm2_race_base_tyre_wear(car, in->raw_wear->base_input,
-                                                         in->rng, &base_out);
-                    out->raw_wear_rand_calls += base_out.rand_calls;
-                }
+                int32_t base_wear = race_raw_wear_base_value(
+                    car, &wear_view, in->raw_wear, raw_player_team,
+                    raw_component_table, in->rng, &out->raw_wear_rand_calls);
                 gpm2_lap_wear_and_failure_step(&wear_view,
                                                in->raw_wear->session_mode,
                                                in->raw_wear->wet_level,
-                                               in->raw_wear->is_player_team,
+                                               raw_player_team,
                                                base_wear,
                                                in->rng,
                                                &out->raw_wear_events);
                 out->raw_wear_rand_calls += out->raw_wear_events.rand_calls;
-                if (in->raw_wear->component_table != 0) {
+                if (raw_component_table != 0) {
                     gpm2_race_component_wear_out_t component_out;
-                    gpm2_race_component_wear_step_on_table(in->raw_wear->component_table,
-                                                           in->raw_wear->is_player_team,
+                    gpm2_race_component_wear_step_on_table(raw_component_table,
+                                                           raw_player_team,
                                                            in->rng, &component_out);
                     out->raw_wear_rand_calls += component_out.rand_calls;
                 }
                 else if (in->raw_wear->components.condition != 0) {
                     gpm2_race_component_wear_in_t components = in->raw_wear->components;
                     gpm2_race_component_wear_out_t component_out;
-                    components.is_player_team = in->raw_wear->is_player_team;
+                    components.is_player_team = raw_player_team;
                     gpm2_race_component_wear_step(&components, in->rng, &component_out);
                     out->raw_wear_rand_calls += component_out.rand_calls;
                 }
                 if (wear_view.state != 0x84) {
                     out->pre_service_display_events++;
-                    if (in->raw_wear->is_player_team != 0u && wear_view.pit_phase >= 1) {
+                    if (raw_player_team != 0u && wear_view.pit_phase >= 1) {
                         out->pre_service_queue_events += gpm2_race_event_queue_push(
-                            in->car_index, 0x1c, 0, in->raw_wear->is_player_team,
+                            in->car_index, 0x1c, 0, raw_player_team,
                             in->raw_wear->event_queue, in->raw_wear->event_queue_count);
                     }
                 }
@@ -8357,7 +8431,7 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                     gpm2_race_wear_service_tail_out_t tail_out;
                     tail_in.weather_a = (int8_t)in->raw_wear->wet_level;
                     tail_in.weather_b = (int8_t)in->raw_wear->weather_b;
-                    tail_in.is_player_team = in->raw_wear->is_player_team;
+                    tail_in.is_player_team = raw_player_team;
                     tail_in.player_spin_check = in->raw_wear->player_spin_check;
                     gpm2_race_wear_service_tail(&wear_view, &tail_in, in->rng, &tail_out);
                     out->raw_wear_rand_calls += tail_out.rand_calls;
@@ -8373,9 +8447,9 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                         if (late_in.incident_context == 0) {
                             late_in.incident_context = in->raw_wear->incident_context;
                         }
-                        if (in->raw_wear->component_table != 0) {
+                        if (raw_component_table != 0) {
                             gpm2_race_component_table_view_t table_view;
-                            gpm2_race_component_table_view_load(in->raw_wear->component_table, &table_view);
+                            gpm2_race_component_table_view_load(raw_component_table, &table_view);
                             gpm2_race_component_table_fill_assessment_inputs(&table_view, &late_in, 0);
                         }
                         gpm2_race_late_failure_rolls(&wear_view, &late_in, in->rng,
@@ -8390,9 +8464,9 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                         if (reliability_in.incident_context == 0) {
                             reliability_in.incident_context = in->raw_wear->incident_context;
                         }
-                        if (in->raw_wear->component_table != 0) {
+                        if (raw_component_table != 0) {
                             gpm2_race_component_table_view_t table_view;
-                            gpm2_race_component_table_view_load(in->raw_wear->component_table, &table_view);
+                            gpm2_race_component_table_view_load(raw_component_table, &table_view);
                             gpm2_race_component_table_fill_assessment_inputs(&table_view, 0, &reliability_in);
                         }
                         gpm2_race_reliability_assessment(&wear_view, &reliability_in,
@@ -8565,6 +8639,8 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
             }
             out->accelerated_wear_calls++;
             if (in->raw_wear != 0) {
+                uint8_t raw_player_team = race_raw_wear_player_team(car, in->raw_wear);
+                uint8_t *raw_component_table = race_raw_wear_component_table(car, in->raw_wear);
                 gpm2_race_car_wear_t wear_view;
                 gpm2_lap_wear_events_t wear_events;
                 gpm2_race_wear_view_load(car, &wear_view);
@@ -8579,40 +8655,36 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                 wear_view.comp_quality = in->raw_wear->supplemental.comp_quality;
                 wear_view.puncture_limit = in->raw_wear->supplemental.puncture_limit;
                 {
-                    int32_t base_wear = in->raw_wear->base_tyre_wear;
-                    if (in->raw_wear->base_input != 0) {
-                        gpm2_race_base_wear_out_t base_out;
-                        base_wear = gpm2_race_base_tyre_wear(car, in->raw_wear->base_input,
-                                                             rng, &base_out);
-                        out->raw_wear_rand_calls += base_out.rand_calls;
-                    }
+                    int32_t base_wear = race_raw_wear_base_value(
+                        car, &wear_view, in->raw_wear, raw_player_team,
+                        raw_component_table, rng, &out->raw_wear_rand_calls);
                     gpm2_lap_wear_and_failure_step(&wear_view,
                                                    in->raw_wear->session_mode,
                                                    in->raw_wear->wet_level,
-                                                   in->raw_wear->is_player_team,
+                                                   raw_player_team,
                                                    base_wear,
                                                    rng,
                                                    &wear_events);
                     out->raw_wear_rand_calls += wear_events.rand_calls;
-                    if (in->raw_wear->component_table != 0) {
+                    if (raw_component_table != 0) {
                         gpm2_race_component_wear_out_t component_out;
-                        gpm2_race_component_wear_step_on_table(in->raw_wear->component_table,
-                                                               in->raw_wear->is_player_team,
+                        gpm2_race_component_wear_step_on_table(raw_component_table,
+                                                               raw_player_team,
                                                                rng, &component_out);
                         out->raw_wear_rand_calls += component_out.rand_calls;
                     }
                     else if (in->raw_wear->components.condition != 0) {
                         gpm2_race_component_wear_in_t components = in->raw_wear->components;
                         gpm2_race_component_wear_out_t component_out;
-                        components.is_player_team = in->raw_wear->is_player_team;
+                        components.is_player_team = raw_player_team;
                         gpm2_race_component_wear_step(&components, rng, &component_out);
                         out->raw_wear_rand_calls += component_out.rand_calls;
                     }
                     if (wear_view.state != 0x84) {
                         out->pre_service_display_events++;
-                        if (in->raw_wear->is_player_team != 0u && wear_view.pit_phase >= 1) {
+                        if (raw_player_team != 0u && wear_view.pit_phase >= 1) {
                             out->pre_service_queue_events += gpm2_race_event_queue_push(
-                                in->car_index, 0x1c, 0, in->raw_wear->is_player_team,
+                                in->car_index, 0x1c, 0, raw_player_team,
                                 in->raw_wear->event_queue, in->raw_wear->event_queue_count);
                         }
                     }
@@ -8621,7 +8693,7 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                         gpm2_race_wear_service_tail_out_t tail_out;
                         tail_in.weather_a = (int8_t)in->raw_wear->wet_level;
                         tail_in.weather_b = (int8_t)in->raw_wear->weather_b;
-                        tail_in.is_player_team = in->raw_wear->is_player_team;
+                        tail_in.is_player_team = raw_player_team;
                         tail_in.player_spin_check = in->raw_wear->player_spin_check;
                         gpm2_race_wear_service_tail(&wear_view, &tail_in, rng, &tail_out);
                         out->raw_wear_rand_calls += tail_out.rand_calls;
@@ -8637,9 +8709,9 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                             if (late_in.incident_context == 0) {
                                 late_in.incident_context = in->raw_wear->incident_context;
                             }
-                            if (in->raw_wear->component_table != 0) {
+                            if (raw_component_table != 0) {
                                 gpm2_race_component_table_view_t table_view;
-                                gpm2_race_component_table_view_load(in->raw_wear->component_table, &table_view);
+                                gpm2_race_component_table_view_load(raw_component_table, &table_view);
                                 gpm2_race_component_table_fill_assessment_inputs(&table_view, &late_in, 0);
                             }
                             gpm2_race_late_failure_rolls(&wear_view, &late_in, rng,
@@ -8654,9 +8726,9 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                             if (reliability_in.incident_context == 0) {
                                 reliability_in.incident_context = in->raw_wear->incident_context;
                             }
-                            if (in->raw_wear->component_table != 0) {
+                            if (raw_component_table != 0) {
                                 gpm2_race_component_table_view_t table_view;
-                                gpm2_race_component_table_view_load(in->raw_wear->component_table, &table_view);
+                                gpm2_race_component_table_view_load(raw_component_table, &table_view);
                                 gpm2_race_component_table_fill_assessment_inputs(&table_view, 0, &reliability_in);
                             }
                             gpm2_race_reliability_assessment(&wear_view, &reliability_in,
