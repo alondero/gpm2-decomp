@@ -3660,6 +3660,55 @@ int32_t gpm2_race_pitbox_positioning(uint8_t *car,
     return 1;
 }
 
+int32_t gpm2_race_stalled_flags_clear51f7a0(uint8_t stall_bytes[GPM2_RACE_CAR_COUNT],
+                                            uint32_t *active_flag) {
+    int32_t index;
+    if (stall_bytes == 0 || active_flag == 0) {
+        return -1;
+    }
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        stall_bytes[index] = 0;
+    }
+    *active_flag = 0;
+    return 1;
+}
+
+int32_t gpm2_race_stalled_car_restore51f690(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                            const gpm2_race_stalled_restore_in_t *in,
+                                            gpm2_race_stalled_restore_out_t *out) {
+    int32_t index;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (cars == 0 || in == 0 || out == 0 || in->stall_bytes == 0 ||
+        in->ttd_words == 0 || in->track == 0) {
+        return -1;
+    }
+    out->active_flag = 0;
+    out->active_car = in->active_car;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car;
+        out->scanned_cars++;
+        if (in->stall_bytes[index] != 1u) {
+            continue;
+        }
+        car = cars[index];
+        out->active_flag = 1;
+        out->active_car = (uint32_t)index;
+        race_record_write_s16(car, 0x06, 0x85);
+        race_record_write_s16(car, 0x64, 0x10e);
+        race_record_write_s16(car, 0x04, in->ttd_words[0x82]);
+        if (gpm2_race_pitbox_positioning(car, in->track, 10, 0) < 0) {
+            return -1;
+        }
+        out->positioning_calls++;
+        race_record_write_s16(car, 0x1a, 1);
+        car[0x21] = 1;
+        out->restored_cars++;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_car_reposition(uint8_t *car,
                                  int16_t base_position,
                                  int32_t subtract_position,

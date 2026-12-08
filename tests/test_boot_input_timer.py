@@ -4270,6 +4270,7 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         assert "car0state=135" in first or "car0state=135" in text, (
             f"finisher did not freeze into state 0x87: {first}"
         )
+        assert "race_stalled_restore result=1 scanned=39 restored=0 active=0 car=0 genuine=FUN_0051f690" in text
         wear_lines = [ln for ln in text.splitlines() if "race_raw_wear " in ln]
         assert wear_lines, "raw lap wear was not applied in the live race frame"
         assert any("applied=1" in ln and "preq=" in ln for ln in wear_lines), (

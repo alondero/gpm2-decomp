@@ -10059,6 +10059,70 @@ static void test_wave12_lap_clock_step(void) {
 #undef W12_CLOCK_RESET
 }
 
+static void test_m6_stalled_flags_clear51f7a0(void) {
+    uint8_t stall_bytes[GPM2_RACE_CAR_COUNT];
+    uint32_t active_flag = 1;
+    int32_t index;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        stall_bytes[index] = 1;
+    }
+    CHECK(gpm2_race_stalled_flags_clear51f7a0(stall_bytes, &active_flag) == 1);
+    CHECK(active_flag == 0);
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        CHECK(stall_bytes[index] == 0);
+    }
+}
+
+static void test_m6_stalled_car_restore51f690(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t stall_bytes[GPM2_RACE_CAR_COUNT];
+    static int16_t ttd[GPM2_TRACK_TTD_WORDS];
+    gpm2_track_t track;
+    gpm2_race_stalled_restore_in_t in;
+    gpm2_race_stalled_restore_out_t out;
+
+    memset(cars, 0, sizeof(cars));
+    memset(stall_bytes, 0, sizeof(stall_bytes));
+    memset(ttd, 0, sizeof(ttd));
+    memset(&track, 0, sizeof(track));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    ttd[0x82] = 444;
+    track.pit_lane_length = 190;
+    track.team_pitbox_positions[10] = 2;
+    track.pit_rows[2].x = 120;
+    track.pit_rows[2].y = 220;
+    track.pit_rows[2].heading = 7;
+    stall_bytes[5] = 1;
+    stall_bytes[8] = 1;
+    in.stall_bytes = stall_bytes;
+    in.ttd_words = ttd;
+    in.track = &track;
+    in.active_flag = 9;
+    in.active_car = 33;
+
+    CHECK(gpm2_race_stalled_car_restore51f690(cars, &in, &out) == 1);
+    CHECK(out.scanned_cars == 39 && out.restored_cars == 2 && out.positioning_calls == 2);
+    CHECK(out.active_flag == 1 && out.active_car == 8);
+    CHECK(test_s16_at(cars[5], 0x06) == 0x85 && test_s16_at(cars[8], 0x06) == 0x85);
+    CHECK(test_s16_at(cars[5], 0x64) == 0x10e && test_s16_at(cars[5], 0x04) == 444);
+    CHECK(test_s16_at(cars[5], 0x00) == 116 && test_s16_at(cars[5], 0x02) == 216);
+    CHECK(test_s16_at(cars[5], 0x508) == 116 && test_s16_at(cars[5], 0x50a) == 216);
+    CHECK(test_s16_at(cars[5], 0x0a) == 7 && test_s16_at(cars[5], 0x2c) == 0);
+    CHECK(test_s16_at(cars[5], 0x578) == 3 && test_s16_at(cars[5], 0x57a) == 2);
+    CHECK(test_s16_at(cars[5], 0x1a) == 1 && cars[5][0x21] == 1);
+    CHECK(stall_bytes[5] == 1 && stall_bytes[8] == 1);
+
+    memset(cars, 0, sizeof(cars));
+    memset(stall_bytes, 0, sizeof(stall_bytes));
+    memset(&out, 0, sizeof(out));
+    in.active_flag = 1;
+    in.active_car = 12;
+    CHECK(gpm2_race_stalled_car_restore51f690(cars, &in, &out) == 1);
+    CHECK(out.restored_cars == 0 && out.positioning_calls == 0);
+    CHECK(out.active_flag == 0 && out.active_car == 12);
+}
+
 static void test_m6_grid_seed_positions(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     int16_t ttd[GPM2_TRACK_TTD_WORDS];
@@ -19606,6 +19670,8 @@ int main(void) {
     test_wave13_post_collision_resolution();
     test_wave12_lap_clock_step();
     test_wave9_sponsor_negotiation();
+    test_m6_stalled_flags_clear51f7a0();
+    test_m6_stalled_car_restore51f690();
     test_m6_grid_seed_positions();
     test_m6_track_movement_position_step();
     test_m6_pcx_rle_decoder();

@@ -197,6 +197,9 @@ typedef struct {
     uint32_t race_track_mask;
     int8_t race_driver_collision_bytes[GPM2_RACE_CAR_COUNT];
     uint8_t race_zero_flags[GPM2_RACE_CAR_COUNT];
+    uint8_t race_stall_bytes645de0[GPM2_RACE_CAR_COUNT];
+    uint32_t race_player_gap_active54dfb0;
+    uint32_t race_player_gap_car54e134;
     uint8_t race_overtake_in_progress;
     int16_t race_lap_current_record;
     int16_t race_lap_total_record;
@@ -9795,15 +9798,20 @@ static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *u
         gpm2_race_mode4_pace_out_t mode4_out;
         memset(&mode4_in, 0, sizeof(mode4_in));
         memset(&mode4_out, 0, sizeof(mode4_out));
-        mode4_in.notification_bytes = gpm2_input.race_driver_collision_bytes;
-        mode4_in.player_gap_active = 0;
+        mode4_in.notification_bytes = (const int8_t *)gpm2_input.race_stall_bytes645de0;
+        mode4_in.player_gap_active = gpm2_input.race_player_gap_active54dfb0;
         mode4_in.player_grid_pos = 0;
+        if (gpm2_input.race_player_gap_active54dfb0 != 0 &&
+            gpm2_input.race_player_gap_car54e134 < GPM2_RACE_CAR_COUNT) {
+            uint8_t *gap_car = gpm2_input.race_cars[gpm2_input.race_player_gap_car54e134];
+            mode4_in.player_grid_pos = (int16_t)(gap_car[0x502] | (gap_car[0x503] << 8));
+        }
         mode4_in.track_length = gpm2_input.race_track.track_length;
         if (gpm2_race_car_pace_mode4_head494890(gpm2_input.race_cars, car_index,
                                                 &mode4_in, &mode4_out) == 1) {
             if (traced == 0 && car_index == 0) {
                 traced = 1;
-                gpm2_input_tracef("race_mode4_pace_head car=0 initial=%d final=%d lookahead=%d ahead=%d blocked=%d player_input=controlled genuine=1",
+                gpm2_input_tracef("race_mode4_pace_head car=0 initial=%d final=%d lookahead=%d ahead=%d blocked=%d player_input=live genuine=1",
                                   mode4_out.initial_pace, mode4_out.final_pace,
                                   mode4_out.lookahead, mode4_out.ahead_index,
                                   mode4_out.blocked);
@@ -10187,6 +10195,13 @@ static void gpm2_boot_race_session_setup(void) {
      * 58 laps - controlled input), all-AI team controls. */
     memset(gpm2_input.race_zero_flags, 0, sizeof(gpm2_input.race_zero_flags));
     memset(gpm2_input.race_driver_collision_bytes, 0, sizeof(gpm2_input.race_driver_collision_bytes));
+    /* FUN_0050add0 invokes FUN_0051f7a0 only outside race mode. In race
+       mode the mode-four producer's stall bytes deliberately survive into
+       grid seeding so FUN_0051f690 can convert them into pit-lane starts. */
+    if ((uint8_t)gpm2_input.byte66dc37 != 5u) {
+        gpm2_race_stalled_flags_clear51f7a0(gpm2_input.race_stall_bytes645de0,
+                                            &gpm2_input.race_player_gap_active54dfb0);
+    }
     {
         rngseed = gpm2_input.race_rng.seed;
         gpm2_input.race_prev_clock_total = -1;
@@ -10210,6 +10225,28 @@ static void gpm2_boot_race_session_setup(void) {
             }
         }
     }
+        if ((uint8_t)gpm2_input.byte66dc37 == 5u) {
+            gpm2_race_stalled_restore_in_t stall_in;
+            gpm2_race_stalled_restore_out_t stall_out;
+            memset(&stall_in, 0, sizeof(stall_in));
+            memset(&stall_out, 0, sizeof(stall_out));
+            stall_in.stall_bytes = gpm2_input.race_stall_bytes645de0;
+            stall_in.ttd_words = gpm2_input.race_track.ttd_words;
+            stall_in.track = &gpm2_input.race_track;
+            stall_in.active_flag = gpm2_input.race_player_gap_active54dfb0;
+            stall_in.active_car = gpm2_input.race_player_gap_car54e134;
+            {
+                int32_t stall_result = gpm2_race_stalled_car_restore51f690(
+                    gpm2_input.race_cars, &stall_in, &stall_out);
+                if (stall_result == 1) {
+                    gpm2_input.race_player_gap_active54dfb0 = stall_out.active_flag;
+                    gpm2_input.race_player_gap_car54e134 = stall_out.active_car;
+                }
+                gpm2_input_tracef("race_stalled_restore result=%d scanned=%d restored=%d active=%u car=%u genuine=FUN_0051f690",
+                                  stall_result, stall_out.scanned_cars, stall_out.restored_cars,
+                                  stall_out.active_flag, stall_out.active_car);
+            }
+        }
     }
     gpm2_input.word66d26a = GPM2_RACE_CAR_COUNT;
     gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d rngseed=%u genuine=FUN_00487f10",

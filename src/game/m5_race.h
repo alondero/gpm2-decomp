@@ -3516,6 +3516,34 @@ int32_t gpm2_race_pitbox_positioning(uint8_t *car,
                                       int32_t team_index,
                                       gpm2_race_pitbox_positioning_out_t *out);
 
+typedef struct {
+    const uint8_t *stall_bytes;
+    const int16_t *ttd_words;
+    const gpm2_track_t *track;
+    uint32_t active_flag;
+    uint32_t active_car;
+} gpm2_race_stalled_restore_in_t;
+
+typedef struct {
+    int32_t scanned_cars;
+    int32_t restored_cars;
+    int32_t positioning_calls;
+    uint32_t active_flag;
+    uint32_t active_car;
+} gpm2_race_stalled_restore_out_t;
+
+/* FUN_0051f7a0. Clears the 39 stall flag bytes and lookahead-active
+   dword; the lookahead car index is deliberately left untouched. */
+int32_t gpm2_race_stalled_flags_clear51f7a0(uint8_t stall_bytes[GPM2_RACE_CAR_COUNT],
+                                            uint32_t *active_flag);
+
+/* FUN_0051f690. Rebuilds stalled-car pit-lane state from the 39 oracle
+   stall flag bytes. The scan deliberately continues after a match, so the
+   last flagged car owns the global lookahead index. */
+int32_t gpm2_race_stalled_car_restore51f690(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                            const gpm2_race_stalled_restore_in_t *in,
+                                            gpm2_race_stalled_restore_out_t *out);
+
 /* FUN_00489aa0/FUN_00489dd0 non-race release pair. Network/user-interface
    message bodies remain counted controlled boundaries; the car/table writes
    are genuine. Return 1 when a car was selected, 0 for the oracle no-car exit

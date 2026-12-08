@@ -6878,6 +6878,24 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00449A90, bytes.fromhex("558bec83ec08535657c745fc000000006a0068d80000006a16e86279fcff83c40cc605f8d46d000b68ff00000068e0ac6d00680f3b0000a148736f0050ff15a0087200c745f8e0ac6d006a046a226a228b45f850e8b79efbff83c410e903000000ff45fc837dfc050f8d4a0000006a008b45fc5068bb1c0000a194c969002b45fc83f8011bc0f7d8506a048b45fc83c002c1e0068b8028576e00508b45fc83c002c1e0068b8024576e0050e880cfffff83c41ce9a9ffffff5f5e5bc9c3"))
 
 
+    def test_stalled_car_restore51f690_bytes(self):
+        # Complete stalled-car restore: clear the lookahead-active dword,
+        # scan all 39 stall bytes without stopping at the first match,
+        # rebuild each flagged car in pit-service state and leave the final
+        # flagged index in the lookahead car dword.
+        self.assert_bytes_at_va(0x0051f690, bytes.fromhex(
+            "558bec83ec08535657c705b0df540000000000c745f800000000e903000000ff45f8837df8270f8dd50000008b45f80fbe80e05d640083f8010f85bd000000c705b0df5400010000008b45f8a334e154008b45f88bc8c1e00903c103c18d04408b0da88b630066c744080685008b45f88bc8c1e00903c103c18d04408b0da88b630066c74408640e01c745fc820000008b45fc668b0445b08b63008b4df88bd1c1e10903ca03ca8d0c498b15a88b63006689441104ff45fc6a0a8b45f850e88dfdffff83c4088b45f88bc8c1e00903c103c18d04408b0da88b630066c744081a01008b45f88bc8c1e00903c103c18d04408b0da88b6300c644082101e91effffff5f5e5bc9c3"
+        ))
+
+
+    def test_stalled_flags_clear51f7a0_bytes(self):
+        # FUN_0051f7a0 clears exactly 39 stall bytes and the active dword,
+        # with no write to the lookahead car-index dword.
+        self.assert_bytes_at_va(0x0051f7a0, bytes.fromhex(
+            "558bec83ec04535657c745fc00000000e903000000ff45fc837dfc270f8d0f0000008b45fcc680e05d640000e9e4ffffffc705b0df5400000000005f5e5bc9c3"
+        ))
+
+
     def test_nonrace_release_helper_bytes(self):
         # FUN_0051f4e0 pit-box inverse lane counter: the oracle multiplies the
         # pit row plus one by decimal 169 (x5, x21, x8, plus one) and uses
