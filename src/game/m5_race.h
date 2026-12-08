@@ -1292,6 +1292,8 @@ typedef int32_t (*gpm2_image_draw_hook52e910)(const char *filename,
                                               uint32_t flags,
                                               void *user);
 
+typedef int32_t (*gpm2_file_block_hook52e910)(const char *filename, uint8_t *destination, uint32_t block_size, uint32_t index, void *user);
+
 typedef struct {
     uint8_t *table;
     uint32_t table_capacity;
@@ -1317,6 +1319,12 @@ typedef struct {
     const uint8_t *driver_fallback6b3940;
     const uint8_t *team_names69e0f0;
     const gpm2_ui_text_render_in_t *text_render;
+    uint8_t *graphics_object713cf0;
+    uint32_t graphics_object_capacity;
+    int16_t player_team6dc7e0;
+    gpm2_file_block_hook52e910 file_block_hook;
+    void *file_block_user;
+    const gpm2_ui_blit_in_t *sprite_blit;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1343,6 +1351,8 @@ typedef struct {
 } gpm2_race_message_history_append52e550_out_t;
 
 /* FUN_0052e910 message-history display consumer state. */
+int32_t gpm2_driver_helmet_index414580(int32_t driver_index, const uint8_t *driver_meta6adb20, const uint8_t *team_records69eb30, int16_t player_team6dc7e0);
+
 const uint8_t *gpm2_driver_name_lookup4087b0(int32_t driver_index,
                                                 const uint8_t *driver_meta6adb20,
                                                 const uint8_t *names6b1620,
@@ -1371,6 +1381,12 @@ typedef struct {
     const uint8_t *driver_fallback6b3940;
     const uint8_t *team_names69e0f0;
     const gpm2_ui_text_render_in_t *text_render;
+    uint8_t *graphics_object713cf0;
+    uint32_t graphics_object_capacity;
+    int16_t player_team6dc7e0;
+    gpm2_file_block_hook52e910 file_block_hook;
+    void *file_block_user;
+    const gpm2_ui_blit_in_t *sprite_blit;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1418,6 +1434,11 @@ typedef struct {
     uint32_t render_team_name_offset;
     uint8_t render_team_image_byte;
     uint32_t render_team_image_arg;
+    int32_t helmet_index;
+    int32_t file_block_calls;
+    int32_t file_block_results[2];
+    int32_t portrait_blit_writes;
+    int32_t team_blit_writes;
     uint32_t render_graphics_value;
 } gpm2_race_message_display52e910_out_t;
 

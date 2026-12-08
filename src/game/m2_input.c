@@ -9343,6 +9343,27 @@ static int32_t gpm2_boot_message_image_draw52e910(const char *filename,
     return decoded;
 }
 
+static int32_t gpm2_boot_message_file_block52e910(const char *filename, uint8_t *destination, uint32_t block_size, uint32_t index, void *user) {
+    gpm2_m3_loader_t *loader = (gpm2_m3_loader_t *)user;
+    char fallback[GPM2_M3_PATH_BYTES + 64];
+    FILE *file = fopen(filename, "rb");
+    size_t got;
+    if (file == 0 && loader != 0) {
+        strcpy_s(fallback, sizeof(fallback), loader->fallback_prefix);
+        strcat_s(fallback, sizeof(fallback), filename);
+        file = fopen(fallback, "rb");
+    }
+    if (file == 0) {
+        gpm2_input_tracef("race_message_asset52e910 file=%s index=%u result=0", filename, (unsigned)index);
+        return 0;
+    }
+    (void)fseek(file, (long)(block_size * index), SEEK_SET);
+    got = fread(destination, 1, block_size, file);
+    fclose(file);
+    gpm2_input_tracef("race_message_asset52e910 file=%s index=%u result=1 bytes=%u", filename, (unsigned)index, (unsigned)got);
+    return 1;
+}
+
 static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text_in,
                                                    gpm2_ui_glyph_blit_in_t *glyph_in,
                                                    gpm2_ui_raster_in_t *raster_in) {
@@ -9393,6 +9414,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_text_render_in_t message_text_in;
     gpm2_ui_glyph_blit_in_t message_glyph_in;
     gpm2_ui_raster_in_t message_raster_in;
+    gpm2_ui_blit_in_t message_blit_in;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9417,6 +9439,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_text_in, 0, sizeof(message_text_in));
     memset(&message_glyph_in, 0, sizeof(message_glyph_in));
     memset(&message_raster_in, 0, sizeof(message_raster_in));
+    memset(&message_blit_in, 0, sizeof(message_blit_in));
     (void)gpm2_boot_message_text_input52e910(&message_text_in, &message_glyph_in, &message_raster_in);
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));
@@ -9496,6 +9519,20 @@ static void gpm2_boot_race_tick(void) {
     display_in.driver_fallback6b3940 = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
     display_in.team_names69e0f0 = (const uint8_t *)&gpm2_input.career_names.team_names[0][0];
     display_in.text_render = &message_text_in;
+    if (gpm2_input.state != 0) {
+        gpm2_input.dword713cf0 = (uint32_t)(uintptr_t)gpm2_input.state->allocations[4].pointer;
+        display_in.value713cf0 = gpm2_input.dword713cf0;
+        display_in.graphics_object713cf0 = (uint8_t *)gpm2_input.state->allocations[4].pointer;
+        display_in.graphics_object_capacity = gpm2_input.state->allocations[4].size;
+        display_in.player_team6dc7e0 = gpm2_input.word6dc7e0;
+        display_in.file_block_hook = gpm2_boot_message_file_block52e910;
+        display_in.file_block_user = gpm2_input.loader;
+        message_blit_in.framebuffer_base_6dd4f4 = gpm2_platform_framebuffer(gpm2_input.state->platform);
+        message_blit_in.framebuffer_size = GPM2_FRAMEBUFFER_BYTES;
+        message_blit_in.source_base = display_in.graphics_object713cf0;
+        message_blit_in.source_size = display_in.graphics_object_capacity;
+        display_in.sprite_blit = &message_blit_in;
+    }
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9728,6 +9765,12 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.driver_fallback6b3940 = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
         lap_message_history_in.team_names69e0f0 = (const uint8_t *)&gpm2_input.career_names.team_names[0][0];
         lap_message_history_in.text_render = &message_text_in;
+        lap_message_history_in.graphics_object713cf0 = display_in.graphics_object713cf0;
+        lap_message_history_in.graphics_object_capacity = display_in.graphics_object_capacity;
+        lap_message_history_in.player_team6dc7e0 = gpm2_input.word6dc7e0;
+        lap_message_history_in.file_block_hook = gpm2_boot_message_file_block52e910;
+        lap_message_history_in.file_block_user = gpm2_input.loader;
+        lap_message_history_in.sprite_blit = display_in.sprite_blit;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;

@@ -4043,6 +4043,23 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
     return 1;
 }
 
+int32_t gpm2_driver_helmet_index414580(int32_t driver_index, const uint8_t *driver_meta6adb20, const uint8_t *team_records69eb30, int16_t player_team6dc7e0) {
+    static const int32_t fallback_indexes[13] = { 6, 10, 14, 17, 18, 32, 33, 34, 35, 36, 37, 43, 44 };
+    uint32_t base;
+    int32_t selector, team;
+    if (driver_meta6adb20 == 0 || driver_index < 0 || driver_index >= 78) return -1;
+    base = (uint32_t)driver_index * 0xaeu;
+    selector = driver_meta6adb20[base + 0x68u];
+    if (selector != 0x63) return selector;
+    if (team_records69eb30 == 0 || player_team6dc7e0 < 0 || player_team6dc7e0 >= 13) return -1;
+    team = driver_meta6adb20[base + 1u];
+    selector = team < 13 && team_records69eb30[(uint32_t)team * 0xe78u + 0xbu] != 2
+        ? team_records69eb30[(uint32_t)team * 0xe78u + 3u]
+        : team_records69eb30[(uint32_t)player_team6dc7e0 * 0xe78u + 3u];
+    if (selector < 0 || selector >= 13) return -1;
+    return fallback_indexes[selector];
+}
+
 const uint8_t *gpm2_driver_name_lookup4087b0(int32_t driver_index,
                                                 const uint8_t *driver_meta6adb20,
                                                 const uint8_t *names6b1620,
@@ -4095,6 +4112,19 @@ static void race_message_display_load_resource52e910(const gpm2_race_message_dis
     loaded[255] = 0;
     strcpy_s(out->resource_text, sizeof(out->resource_text), loaded);
     out->resource_text_length = (int32_t)strlen(out->resource_text);
+}
+
+static int32_t race_message_display_blit52e910(int32_t x, int32_t y, int32_t width, int32_t height, const gpm2_race_message_display52e910_in_t *in, gpm2_race_message_display52e910_out_t *out, int32_t second) {
+    gpm2_ui_blit_in_t blit_in = *in->sprite_blit;
+    gpm2_ui_blit_out_t blit_out;
+    int32_t result;
+    blit_in.source_base = in->graphics_object713cf0;
+    blit_in.source_size = in->graphics_object_capacity;
+    result = gpm2_ui_blit(0, x, y, width, height, in->value713cf0, &blit_in, &blit_out);
+    if (result < 0) return -1;
+    if (second) out->team_blit_writes = blit_out.write_count;
+    else out->portrait_blit_writes = blit_out.write_count;
+    return result;
 }
 
 static int32_t race_message_display_text52e910(const char *text,
@@ -4316,13 +4346,37 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
                 }
             }
             race_message_display_render_event52e910(out, 0x414540);
+            out->helmet_index = gpm2_driver_helmet_index414580(out->render_driver_id,
+                in->driver_meta6adb20, in->team_records, in->player_team6dc7e0);
+            if (in->graphics_object713cf0 != 0) {
+                if (in->graphics_object_capacity < 0x1000u) return -1;
+                if (in->file_block_hook != 0) {
+                    out->file_block_results[0] = in->file_block_hook("helm1.edy",
+                        in->graphics_object713cf0, 0x1000, (uint32_t)out->helmet_index,
+                        in->file_block_user);
+                    out->file_block_calls++;
+                }
+            }
             out->render_graphics_value = in->value713cf0;
             race_message_display_render_event52e910(out, 0x4091c0);
+            if (in->graphics_object713cf0 != 0 && in->sprite_blit != 0 &&
+                race_message_display_blit52e910(0x213, 0xa6, 0x40, 0x40, in, out, 0) < 0) return -1;
             out->render_team_image_byte = in->team_records[(uint32_t)team * 0xe78u + 3u];
             out->render_team_image_arg =
                 (((uint32_t)team * 926u) & 0xffffff00u) | out->render_team_image_byte;
             race_message_display_render_event52e910(out, 0x403460);
+            if (in->graphics_object713cf0 != 0) {
+                if (in->graphics_object_capacity < 0xf00u) return -1;
+                if (in->file_block_hook != 0) {
+                    out->file_block_results[1] = in->file_block_hook("resulcar.edy",
+                        in->graphics_object713cf0, 0xf00, out->render_team_image_arg,
+                        in->file_block_user);
+                    out->file_block_calls++;
+                }
+            }
             race_message_display_render_event52e910(out, 0x4091c0);
+            if (in->graphics_object713cf0 != 0 && in->sprite_blit != 0 &&
+                race_message_display_blit52e910(0x119, 0xab, 0x80, 0x1e, in, out, 1) < 0) return -1;
         }
     }
     out->next_display_tick = (uint32_t)in->tick_word + 0xc8u;
@@ -4406,6 +4460,12 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.driver_fallback6b3940 = in->driver_fallback6b3940;
         display_in.team_names69e0f0 = in->team_names69e0f0;
         display_in.text_render = in->text_render;
+        display_in.graphics_object713cf0 = in->graphics_object713cf0;
+        display_in.graphics_object_capacity = in->graphics_object_capacity;
+        display_in.player_team6dc7e0 = in->player_team6dc7e0;
+        display_in.file_block_hook = in->file_block_hook;
+        display_in.file_block_user = in->file_block_user;
+        display_in.sprite_blit = in->sprite_blit;
         out->consumer_calls++;
         if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
             return -1;
