@@ -1305,6 +1305,7 @@ typedef struct {
     uint8_t mode_byte6e8ef0;
     char *fli_current54df40;
     int32_t media_open_result;
+    const void *timer_stop;
     const uint8_t *car_records;
     const uint8_t *team_records;
     gpm2_rng_t *rng;
@@ -1348,6 +1349,7 @@ typedef struct {
     int32_t consumer_resource_hook_calls;
     int32_t consumer_driver_name_length;
     int32_t consumer_text_glyph_writes;
+    int32_t consumer_kinde_timer_stop_calls;
     const uint8_t *consumer_render_driver_name;
 } gpm2_race_message_history_append52e550_out_t;
 
@@ -1368,6 +1370,7 @@ typedef struct {
     uint16_t tick_word;
     char *fli_current54df40;
     int32_t media_open_result;
+    const void *timer_stop;
     const uint8_t *car_records;
     const uint8_t *team_records;
     gpm2_rng_t *rng;
@@ -1409,6 +1412,8 @@ typedef struct {
     uint32_t rectangle_window_handle;
     int32_t kindb_helper_calls;
     int32_t kinde_redraw_calls;
+    int32_t kinde_timer_stop_calls;
+    int32_t kinde_timer_stop_result;
     int32_t kinde_fac0_calls;
     int32_t media_compare_calls;
     int32_t media_open_calls;

@@ -4237,6 +4237,18 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
                 return -1;
             }
             out->kinde_redraw_calls++;
+            if (in->timer_stop == 0) {
+                return -1;
+            }
+            {
+                gpm2_race_frame_timer_stop_out_t timer_out;
+                out->kinde_timer_stop_calls++;
+                out->kinde_timer_stop_result = gpm2_race_frame_timer_stop(
+                    (const gpm2_race_frame_timer_stop_in_t *)in->timer_stop, &timer_out);
+                if (out->kinde_timer_stop_result < 0) {
+                    return -1;
+                }
+            }
             out->kinde_fac0_calls++;
             sprintf_s(filename, sizeof(filename), "flis\\%d%c.fli", out->car_index,
                     (char)(out->other_index + 0x61));
@@ -4467,6 +4479,7 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.tick_word = (uint16_t)in->tick_word;
         display_in.fli_current54df40 = in->fli_current54df40;
         display_in.media_open_result = in->media_open_result;
+        display_in.timer_stop = in->timer_stop;
         display_in.car_records = in->car_records;
         display_in.team_records = in->team_records;
         display_in.rng = in->rng;
@@ -4504,6 +4517,7 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         out->consumer_driver_name_length = display_out.render_driver_name != 0
             ? (int32_t)strlen((const char *)display_out.render_driver_name) : 0;
         out->consumer_text_glyph_writes = display_out.text_render_glyph_write_total;
+        out->consumer_kinde_timer_stop_calls = display_out.kinde_timer_stop_calls;
         out->consumer_render_driver_name = display_out.render_driver_name;
     }
     return 1;

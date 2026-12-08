@@ -9525,6 +9525,7 @@ static void gpm2_boot_race_tick(void) {
         ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
     display_in.tick_word = (uint16_t)gpm2_input.race_tick_word;
     display_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
+    display_in.timer_stop = &positive_timer_in;
     display_in.car_records = &gpm2_input.race_cars[0][0];
     display_in.team_records = &gpm2_input.team_records[0][0];
     display_in.rng = &gpm2_input.race_rng;
@@ -9780,6 +9781,7 @@ static void gpm2_boot_race_tick(void) {
             ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
         lap_message_history_in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
         lap_message_history_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
+        lap_message_history_in.timer_stop = &positive_timer_in;
         lap_message_history_in.car_records = &gpm2_input.race_cars[0][0];
         lap_message_history_in.team_records = &gpm2_input.team_records[0][0];
         lap_message_history_in.rng = &gpm2_input.race_rng;

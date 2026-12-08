@@ -10386,6 +10386,11 @@ static void test_m6_message_history_append52e550(void) {
     int32_t finish_count;
     int16_t first_finisher;
     int32_t queue_count;
+    char fli_current[0x100];
+    uint16_t kind_flags;
+    uint32_t kind_field66d3b8;
+    uint32_t kind_field638cf4;
+    gpm2_race_frame_timer_stop_in_t kind_timer_in;
 
     memset(table, 0, sizeof(table));
     memset(driver_meta, 0, sizeof(driver_meta));
@@ -10394,6 +10399,15 @@ static void test_m6_message_history_append52e550(void) {
     driver_meta[0] = 7;
     memset(&in, 0, sizeof(in));
     memset(&out, 0, sizeof(out));
+    memset(fli_current, 0, sizeof(fli_current));
+    memset(&kind_timer_in, 0, sizeof(kind_timer_in));
+    kind_flags = 0x100;
+    kind_field66d3b8 = 1;
+    kind_field638cf4 = 0;
+    kind_timer_in.flags_66e508 = &kind_flags;
+    kind_timer_in.field_66d3b8 = &kind_field66d3b8;
+    kind_timer_in.field_638cf4 = &kind_field638cf4;
+    kind_timer_in.redraw_callback_695f00 = 0x52c400;
     in.table = table;
     in.table_capacity = sizeof(table);
     in.tick_word = 123;
@@ -10402,6 +10416,8 @@ static void test_m6_message_history_append52e550(void) {
     in.team_records = message_teams;
     in.rng = &message_rng;
     in.byte6dd4f8 = &message_render_mode;
+    in.fli_current54df40 = fli_current;
+    in.timer_stop = &kind_timer_in;
     in.driver_meta6adb20 = driver_meta;
     in.driver_names6b1620 = driver_names;
     in.driver_fallback6b3940 = driver_fallback;
@@ -10416,6 +10432,17 @@ static void test_m6_message_history_append52e550(void) {
     CHECK(test_s16_at(table, 0x62) == 0 && test_s16_at(table, 0x64) == 123);
     CHECK(out.consumer_count_after == 0 && out.consumer_count_reset_events == 1);
     CHECK(out.consumer_render_driver_name == driver_names + 7 * 0x15);
+    CHECK(out.consumer_rectangle_update_calls == 1 && test_u32_at(table, 0x58) == 323);
+
+    memset(table, 0, sizeof(table));
+    memset(&out, 0, sizeof(out));
+    test_put_s16(table, 0x06, 1);
+    kind_flags = 0x100;
+    kind_field66d3b8 = 1;
+    kind_field638cf4 = 0;
+    CHECK(gpm2_race_message_history_append52e550(0xe, 2, 0, &in, &out) == 1);
+    CHECK(out.consumer_calls == 1 && out.consumer_kinde_timer_stop_calls == 1);
+    CHECK(kind_field66d3b8 == 0 && kind_field638cf4 == 1 && (kind_flags & 0x100) == 0);
     CHECK(out.consumer_rectangle_update_calls == 1 && test_u32_at(table, 0x58) == 323);
 
     memset(table, 0, sizeof(table));
@@ -15775,19 +15802,24 @@ static void test_race_message_display_tail52e910(void){
 static void test_race_message_display_kinde52e910(void){
  uint8_t table[0x126];static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];static uint8_t teams[13*0xe78];
  char current[0x100];char expected[0x100];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
- memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));
- in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;in.fli_current54df40=current;
+ uint16_t flags=0x100;uint32_t field66d3b8=1;uint32_t field638cf4=0;gpm2_race_frame_timer_stop_in_t timer_in;
+ memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));
+ timer_in.flags_66e508=&flags;timer_in.field_66d3b8=&field66d3b8;timer_in.field_638cf4=&field638cf4;timer_in.redraw_callback_695f00=0x52c400;
+ in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;in.fli_current54df40=current;in.timer_stop=&timer_in;
  test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,0xe);test_put_s16(table,0x60,2);test_put_s16(table,0x62,1);
  strcpy(current,expected);
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
- CHECK(out.kinde_redraw_calls==1&&out.kinde_fac0_calls==1&&out.media_compare_calls==1);
+ CHECK(out.kinde_redraw_calls==1&&out.kinde_timer_stop_calls==1&&out.kinde_timer_stop_result==1&&out.kinde_fac0_calls==1&&out.media_compare_calls==1);
+ CHECK(field66d3b8==0&&field638cf4==1&&(flags&0x100)==0);
  CHECK(out.media_open_calls==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0&&test_u32_at(table,0x58)==0);
- current[0]=0;in.media_open_result=1;test_put_s16(table,0x5c,1);
+ current[0]=0;in.media_open_result=1;test_put_s16(table,0x5c,1);flags=0x100;field66d3b8=1;field638cf4=0;
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.kinde_timer_stop_calls==1&&field66d3b8==0&&field638cf4==1&&(flags&0x100)==0);
  CHECK(out.media_open_calls==1&&out.media_copy_writes==1&&out.media_close_calls==0);
  CHECK(strcmp(current,expected)==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0);
- in.media_open_result=0;current[0]=0;test_put_s16(table,0x5c,1);
+ in.media_open_result=0;current[0]=0;test_put_s16(table,0x5c,1);flags=0;field66d3b8=1;field638cf4=0;
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.kinde_timer_stop_calls==1&&field66d3b8==0&&field638cf4==0&&flags==0);
  CHECK(out.media_copy_writes==0&&out.media_close_calls==1&&out.rectangle_update_calls==1);
  CHECK(test_u32_at(table,0x58)==250&&test_s16_at(table,0x5c)==1);
 }
