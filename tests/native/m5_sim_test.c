@@ -15803,17 +15803,27 @@ static void test_race_message_display_render52e910(void){
  CHECK(out.kindb_helper_calls==1&&out.render_event_count==0&&mode_byte==0);
 }
 
+static int32_t test_message_resource_hook52e910(uint32_t resource_id,char *destination,uint32_t capacity,void *user){
+ int written;
+ (void)user;
+ if(destination==0||capacity<16)return -1;
+ written=snprintf(destination,capacity,"res%x",(unsigned int)resource_id);
+ return written<0?-1:written;
+}
+
 static void test_race_message_display_generic52e910(void){
  uint8_t table[0x126];uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];uint8_t teams[13*0xe78];
  uint8_t render_mode=0;gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;gpm2_rng_t rng;
  memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(&in,0,sizeof(in));
  in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;
  in.car_records=&cars[0][0];in.team_records=teams;in.rng=&rng;in.byte6dd4f8=&render_mode;
+ in.resource_string_hook=test_message_resource_hook52e910;
  test_put_s16(cars[0],0x24,1);teams[1*0xe78+3]=2;
  test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,5);
  gpm2_msvc_srand(&rng,1);
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
  CHECK(out.resource_load_calls==1&&out.resource_string_id==0x3ad6);
+ CHECK(out.resource_hook_calls==1&&strcmp(out.resource_text,"res3ad6")==0);
  CHECK(out.generic_rand_rolls==1&&out.generic_rand_quotient==0);
  CHECK(strcmp(out.image_filename,"tvs\\spinC.pcx")==0);
  test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,0x10);

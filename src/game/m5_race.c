@@ -4051,6 +4051,31 @@ static void race_message_display_render_event52e910(gpm2_race_message_display52e
     out->render_event_count++;
 }
 
+static void race_message_display_load_resource52e910(const gpm2_race_message_display52e910_in_t *in,
+                                                     gpm2_race_message_display52e910_out_t *out,
+                                                     uint32_t resource_id) {
+    char loaded[256];
+    int32_t length = 0;
+    memset(loaded, 0, sizeof(loaded));
+    out->resource_string_id = (int32_t)resource_id;
+    out->resource_load_calls++;
+    out->resource_text[0] = 0;
+    out->resource_text_length = 0;
+    if (in->resource_string_hook != 0) {
+        length = in->resource_string_hook(resource_id, loaded, 255, in->resource_string_user);
+        out->resource_hook_calls++;
+    }
+    if (length < 0) {
+        length = 0;
+    }
+    if (length > 255) {
+        length = 255;
+    }
+    loaded[255] = 0;
+    strcpy_s(out->resource_text, sizeof(out->resource_text), loaded);
+    out->resource_text_length = (int32_t)strlen(out->resource_text);
+}
+
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
                                         gpm2_race_message_display52e910_out_t *out) {
     int16_t count;
@@ -4134,27 +4159,23 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
             switch (out->message_kind) {
             case 1:
             case 2:
-                out->resource_string_id = 0x3ad3;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad3);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\end%c.pcx", letter);
                 break;
             case 3:
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\over%c.pcx", letter);
-                out->resource_string_id = 0x3ad4;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad4);
                 break;
             case 4:
-                out->resource_string_id = 0x3ad5;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad5);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\pits%c.pcx", letter);
                 break;
             case 5: {
                 int32_t roll;
-                out->resource_string_id = 0x3ad6;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad6);
                 if (in->rng == 0) {
                     return -1;
                 }
@@ -4167,44 +4188,37 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
                 break;
             }
             case 6:
-                out->resource_string_id = 0x3ad7;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad7);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\end%c.pcx", letter);
                 break;
             case 8:
-                out->resource_string_id = 0x3ad8;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad8);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\record_%c.pcx", letter);
                 break;
             case 0xc:
-                out->resource_string_id = 0x3adb;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3adb);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\stall%c.pcx", letter);
                 break;
             case 0xf:
-                out->resource_string_id = out->other_index == 0 ? 0x3b37 : 0x3b36;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, out->other_index == 0 ? 0x3b37u : 0x3b36u);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\over%c.pcx", letter);
                 break;
             case 0x10:
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\tens%c.pcx", letter);
-                out->resource_string_id = 0x3ad9;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad9);
                 break;
             case 7:
             case 9:
             case 10:
-                out->resource_string_id = 0x3ad9;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3ad9);
                 break;
             case 0x11:
-                out->resource_string_id = 0x3b04;
-                out->resource_load_calls++;
+                race_message_display_load_resource52e910(in, out, 0x3b04);
                 sprintf_s(out->image_filename, sizeof(out->image_filename),
                           "tvs\\record_%c.pcx", letter);
                 break;
@@ -4306,6 +4320,8 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.rng = in->rng;
         display_in.byte6dd4f8 = in->byte6dd4f8;
         display_in.value713cf0 = in->value713cf0;
+        display_in.resource_string_hook = in->resource_string_hook;
+        display_in.resource_string_user = in->resource_string_user;
         out->consumer_calls++;
         if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
             return -1;
@@ -5247,6 +5263,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->clock_message_display_count_after = clock_out.message_display_count_after;
         out->clock_message_display_kind = clock_out.message_display_kind;
         out->clock_message_display_dispatch_events = clock_out.message_display_dispatch_events;
+        out->clock_message_display_resource_id = clock_out.message_display_resource_id;
+        out->clock_message_display_resource_length = clock_out.message_display_resource_length;
+        out->clock_message_display_resource_hook_calls = clock_out.message_display_resource_hook_calls;
     }
     if (in->frame_tail != 0) {
         gpm2_race_frame_tail_out_t tail_out;
@@ -6291,6 +6310,9 @@ int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
             out->message_display_count_after = display_out.count_after;
             out->message_display_kind = display_out.message_kind;
             out->message_display_dispatch_events = display_out.dispatch_entered;
+            out->message_display_resource_id = display_out.resource_string_id;
+            out->message_display_resource_length = display_out.resource_text_length;
+            out->message_display_resource_hook_calls = display_out.resource_hook_calls;
         }
     }
     network_both = in->network_a != 0u && in->network_b != 0u;

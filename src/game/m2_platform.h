@@ -95,6 +95,13 @@ int32_t gpm2_platform_has_palette_support(void);
 int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
                                   const char *title, uint32_t style);
 
+/* Loads a string resource from the supplied original executable image. This
+ * stands at the same Win32 boundary as the oracle's LoadStringA calls; the
+ * reconstruction executable does not embed original string resources. The
+ * destination is always empty when the supplied image or resource is absent. */
+int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resource_id,
+                                      char *destination, uint32_t capacity);
+
 /* Millisecond wall clock for timer-driven reconstruction logic. */
 uint32_t gpm2_platform_time_ms(void);
 

@@ -4348,7 +4348,7 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
         assert "car=0" in pace_lines[0] and "genuine=1" in pace_lines[0], pace_lines[0]
         assert "race_message_history_init result=1 header=3 sentinel=1 genuine=FUN_0052bc30" in text
         assert "race_stall_producer" in text and "mode=4" in text and "history=" in text and "genuine=FUN_0051eff0" in text
-        assert "race_message_display52e910 tick=50 count=0 emptyhelpers=0 kind=0 dispatch=0 genuine=head" in text
+        assert "race_message_display52e910 tick=50 count=0 emptyhelpers=0 kind=0 dispatch=0 handler=0x481250 resource=0x0 reslen=0 reshook=0 genuine=head" in text
     finally:
         if process.poll() is None:
             try:
@@ -4395,6 +4395,18 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
             import time as _time
             _time.sleep(0.3)
         start_running_session(process, hwnd)
+        # The message consumer is genuinely gated on the registered race-screen
+        # callback. Reach that screen through the dynamic session icon bank
+        # before the finish rather than bypassing the screen-state predicate.
+        for bank in (1, 2):
+            post_mouse(hwnd, WM_MOUSEMOVE, 405, 440)
+            post_mouse(hwnd, WM_LBUTTONDOWN, 405, 440)
+            post_mouse(hwnd, WM_LBUTTONUP, 405, 440)
+            wait_for_trace(TRACE, f"race_session_dynamic_bank bank={bank} lane=1", process)
+        post_mouse(hwnd, WM_MOUSEMOVE, 440, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 440, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 440, 440)
+        wait_for_trace(TRACE, "race_screen_transition result=1", process)
         # lap one wraps near tick 2200; the mode-five finish requires the
         # lap byte strictly past the target, so the third wrap (~tick 4400)
         # is the first finish opportunity.
@@ -4414,6 +4426,10 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         assert "race_stalled_restore result=1 scanned=39 restored=0 active=0 car=0 genuine=FUN_0051f690" in text
         assert "race_start_stalled_restore" in text
         assert "race_stall_producer" in text and "mode=5" in text and "history=" in text
+        display_lines = [ln for ln in text.splitlines() if "race_message_display52e910" in ln and "kind=6" in ln]
+        assert any("resource=0x3ad7" in ln and "reslen=17" in ln and "reshook=1" in ln for ln in display_lines), (
+            f"first-finisher display did not load its genuine resource text: {display_lines[-3:]}"
+        )
         wear_lines = [ln for ln in text.splitlines() if "race_raw_wear " in ln]
         assert wear_lines, "raw lap wear was not applied in the live race frame"
         assert any("applied=1" in ln and "preq=" in ln for ln in wear_lines), (

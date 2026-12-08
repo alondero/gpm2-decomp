@@ -6948,6 +6948,38 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "50 68 10 c7 71 00 8d 45 88 50 e8 39 ac 00 00 83 c4 0c"
             "68 ff 00 00 00 68 e0 ac 6d 00 68 d9 3a 00 00"
         ))
+        # Resource text composition is the oracle Win32 sequence: request
+        # capacity 0xff, destination scratch 0x006dace0, resource identifier,
+        # instance dword 0x006f7348, indirect call through import dword
+        # 0x007208a0, then copy the scratch string into the local text buffer.
+        self.assert_bytes_at_va(0x0052EAD7, bytes.fromhex(
+            "68 ff 00 00 00 68 e0 ac 6d 00 68 d3 3a 00 00 a1 48 73 6f 00"
+            "50 ff 15 a0 08 72 00 c7 85 78 ff ff ff e0 ac 6d 00"
+            "8b 85 78 ff ff ff 50 8d 45 9c 50 e8 82 b0 00 00"
+        ))
+        # Kind 3 and kind 0x10 format their replacement image before the
+        # resource load; the other resource cases load before image formatting.
+        self.assert_bytes_at_va(0x0052EBD1, bytes.fromhex(
+            "68 98 c6 71 00 8d 45 88 50 e8 e5 af 00 00 83 c4 0c"
+            "68 ff 00 00 00 68 e0 ac 6d 00 68 d4 3a 00 00 a1 48 73 6f 00"
+            "50 ff 15 a0 08 72 00 c7 85 74 ff ff ff e0 ac 6d 00"
+            "8b 85 74 ff ff ff 50 8d 45 9c 50 e8 77 af 00 00"
+        ))
+        self.assert_bytes_at_va(0x0052EF7C, bytes.fromhex(
+            "50 68 10 c7 71 00 8d 45 88 50 e8 39 ac 00 00 83 c4 0c"
+            "68 ff 00 00 00 68 e0 ac 6d 00 68 d9 3a 00 00 a1 48 73 6f 00"
+            "50 ff 15 a0 08 72 00 c7 85 5c ff ff ff e0 ac 6d 00"
+            "8b 85 5c ff ff ff 50 8d 45 9c 50 e8 cb ab 00 00"
+        ))
+        rows = {}
+        for line in (ROOT / "analysis" / "ghidra" / "baseline-initial" / "exports" / "resource-strings.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+            parts = line.split("	")
+            if len(parts) == 5:
+                rows[int(parts[0])] = parts[4].strip('"')
+        self.assertEqual(rows[0x3AD3], "Lap complete!")
+        self.assertEqual(rows[0x3AD7], "The race is over.")
+        self.assertEqual(rows[0x3ADB], "Stalled on start~line!")
+        self.assertEqual(rows[0x3B04], "New qualifying~lap record!")
         for va, resource_id in (
             (0x0052EAE1, 0x3AD3), (0x0052EBEC, 0x3AD4),
             (0x0052EC29, 0x3AD5), (0x0052ECB4, 0x3AD6),

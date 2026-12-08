@@ -214,7 +214,6 @@ typedef struct {
     int32_t race_stuck_car_71877c;
     int32_t race_stuck_ticks_718780;
     int32_t race_finish_count;
-    int16_t race_first_finisher;
     uint32_t race_result_queue[16];
     int32_t race_result_queue_count;
     int16_t race_last_collision_index;
@@ -343,7 +342,7 @@ typedef struct {
     uint8_t byte66d1cd;
     uint8_t race_session_snapshot[GPM2_RACE_CAR_COUNT * 4];
     uint8_t byte67d9c6;
-    uint16_t word64745c;
+    int16_t word64745c;
     uint32_t dword65123c;
     uint16_t race_stall_commentary_words651250[GPM2_RACE_CAR_COUNT * 7];
     uint8_t byte651240;
@@ -9237,6 +9236,14 @@ static void gpm2_boot_race_lap_controlled_hook(uint8_t *car, int32_t stage, void
     (void)user;
 }
 
+static int32_t gpm2_boot_message_resource_string52e910(uint32_t resource_id,
+                                                       char *destination,
+                                                       uint32_t capacity,
+                                                       void *user) {
+    return gpm2_platform_resource_string((gpm2_platform_t *)user, resource_id,
+                                         destination, capacity);
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -9332,6 +9339,8 @@ static void gpm2_boot_race_tick(void) {
     display_in.rng = &gpm2_input.race_rng;
     display_in.byte6dd4f8 = &gpm2_input.byte6dd4f8;
     display_in.value713cf0 = gpm2_input.dword713cf0;
+    display_in.resource_string_hook = gpm2_boot_message_resource_string52e910;
+    display_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9533,7 +9542,7 @@ static void gpm2_boot_race_tick(void) {
         lap_finish_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_finish_in.focus_car = -1;
         lap_finish_in.finish_count = &gpm2_input.race_finish_count;
-        lap_finish_in.first_finisher = &gpm2_input.race_first_finisher;
+        lap_finish_in.first_finisher = &gpm2_input.word64745c;
         lap_finish_in.zero_flags = gpm2_input.race_zero_flags;
         lap_finish_in.result_queue = gpm2_input.race_result_queue;
         lap_finish_in.result_queue_count = &gpm2_input.race_result_queue_count;
@@ -9555,6 +9564,8 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.rng = &gpm2_input.race_rng;
         lap_message_history_in.byte6dd4f8 = &gpm2_input.byte6dd4f8;
         lap_message_history_in.value713cf0 = gpm2_input.dword713cf0;
+        lap_message_history_in.resource_string_hook = gpm2_boot_message_resource_string52e910;
+        lap_message_history_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -9793,12 +9804,16 @@ static void gpm2_boot_race_tick(void) {
                           out.tail_interactive_shutdown_steps);
     }
     if (out.clock_message_display_calls != 0) {
-        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d genuine=head controlled=display",
+        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d handler=0x%x resource=0x%x reslen=%d reshook=%d genuine=head controlled=display",
                           gpm2_input.race_tick_count,
                           out.clock_message_display_count_after,
                           out.clock_message_display_empty_helper_calls,
                           out.clock_message_display_kind,
-                          out.clock_message_display_dispatch_events);
+                          out.clock_message_display_dispatch_events,
+                          (unsigned int)gpm2_input.dword695f00,
+                          (unsigned int)out.clock_message_display_resource_id,
+                          out.clock_message_display_resource_length,
+                          out.clock_message_display_resource_hook_calls);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",
@@ -9875,7 +9890,7 @@ static void gpm2_boot_race_tick(void) {
                               car0speed, car25speed, (int)gpm2_input.race_cars[0][0x21],
                               (int16_t)(gpm2_input.race_cars[0][0x1e] | (gpm2_input.race_cars[0][0x1f] << 8)),
                               (int)(gpm2_input.byte66dc37 & 0xff), gpm2_input.race_finish_count,
-                              (int)gpm2_input.race_first_finisher);
+                              (int)gpm2_input.word64745c);
             gpm2_input_tracef("race_clock minute=%d car0hour=%d car0min=%d car0sec=%d timeup_hour=%d",
                               gpm2_input.race_minute_word,
                               (int16_t)(gpm2_input.race_cars[0][0x4ea] | (gpm2_input.race_cars[0][0x4eb] << 8)),
@@ -9884,7 +9899,7 @@ static void gpm2_boot_race_tick(void) {
                               (int)gpm2_input.race_session_timeup_hour);
             if (gpm2_input.race_finish_count != 0) {
                 gpm2_input_tracef("race_finish count=%d first=%d car0state=%d",
-                                  gpm2_input.race_finish_count, (int)gpm2_input.race_first_finisher,
+                                  gpm2_input.race_finish_count, (int)gpm2_input.word64745c,
                                   (int16_t)(gpm2_input.race_cars[0][6] | (gpm2_input.race_cars[0][7] << 8)));
             }
         }

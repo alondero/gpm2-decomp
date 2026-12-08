@@ -1275,6 +1275,14 @@ typedef struct {
 } gpm2_race_track_graphics_t;
 
 
+/* Resource-string callback standing at the same boundary as the oracle's
+   Win32 LoadStringA call in FUN_0052e910. The destination capacity is the
+   oracle's 255-byte request; implementations return the copied length. */
+typedef int32_t (*gpm2_resource_string_hook52e910)(uint32_t resource_id,
+                                                   char *destination,
+                                                   uint32_t capacity,
+                                                   void *user);
+
 typedef struct {
     uint8_t *table;
     uint32_t table_capacity;
@@ -1291,6 +1299,8 @@ typedef struct {
     gpm2_rng_t *rng;
     uint8_t *byte6dd4f8;
     uint32_t value713cf0;
+    gpm2_resource_string_hook52e910 resource_string_hook;
+    void *resource_string_user;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1323,6 +1333,8 @@ typedef struct {
     gpm2_rng_t *rng;
     uint8_t *byte6dd4f8;
     uint32_t value713cf0;
+    gpm2_resource_string_hook52e910 resource_string_hook;
+    void *resource_string_user;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1346,7 +1358,10 @@ typedef struct {
     int32_t media_copy_writes;
     int32_t media_close_calls;
     int32_t resource_load_calls;
+    int32_t resource_hook_calls;
     int32_t resource_string_id;
+    int32_t resource_text_length;
+    char resource_text[256];
     int32_t generic_rand_rolls;
     int32_t generic_rand_quotient;
     char image_filename[32];
@@ -1366,8 +1381,9 @@ typedef struct {
    selection and successful-display tail. Kind 0xb, kind-0xe media control,
    generic resource/image selection, kind-five random consumption and the
    kind-0x10 fallthrough and the ordered generic render-middle composition are
-   reconstructed; resource text, helper implementations, file and drawing
-   internals remain counted controlled boundaries. */
+   reconstructed. Resource-text loading/copying is composed through the
+   caller-supplied platform resource hook; helper implementations, file and
+   drawing internals remain counted controlled boundaries. */
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
                                         gpm2_race_message_display52e910_out_t *out);
 
@@ -2508,6 +2524,9 @@ typedef struct {
     int32_t message_display_count_after;
     int32_t message_display_kind;
     int32_t message_display_dispatch_events;
+    int32_t message_display_resource_id;
+    int32_t message_display_resource_length;
+    int32_t message_display_resource_hook_calls;
 } gpm2_race_frame_clock_out_t;
 
 int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
@@ -3500,6 +3519,9 @@ typedef struct {
     int32_t clock_message_display_count_after;
     int32_t clock_message_display_kind;
     int32_t clock_message_display_dispatch_events;
+    int32_t clock_message_display_resource_id;
+    int32_t clock_message_display_resource_length;
+    int32_t clock_message_display_resource_hook_calls;
     int32_t tail_screen_gate_reads;
     int32_t tail_shutdown_flag_steps;
     int32_t tail_shutdown_close_events;

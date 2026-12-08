@@ -16,6 +16,7 @@ struct gpm2_platform {
     HBITMAP old_bitmap;
     uint8_t *framebuffer;
     uint8_t palette[256 * 4];
+    HMODULE resource_module;
     int32_t quit_seen;
 };
 
@@ -174,6 +175,9 @@ void gpm2_platform_destroy(gpm2_platform_t *platform) {
     }
     if (platform->window != 0) {
         DestroyWindow(platform->window);
+    }
+    if (platform->resource_module != 0) {
+        FreeLibrary(platform->resource_module);
     }
     free(platform);
 }
@@ -340,6 +344,30 @@ int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
     (void)platform;
     MessageBeep(style & 0xffffu);
     return MessageBoxA(0, text, title, (style & 0xffffu) | 0x2000u);
+}
+
+int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resource_id,
+                                      char *destination, uint32_t capacity) {
+    if (destination == 0 || capacity == 0) {
+        return 0;
+    }
+    destination[0] = 0;
+    if (platform == 0) {
+        return 0;
+    }
+    if (platform->resource_module == 0) {
+        /* The boot loader changes into the supplied asset directory before
+         * gameplay screens are entered. Loading lazily therefore resolves
+         * the read-only oracle image there without embedding original string
+         * resources in the reconstruction executable. */
+        platform->resource_module = LoadLibraryExA(
+            "GPM2.EXE", 0, LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+    }
+    if (platform->resource_module == 0) {
+        return 0;
+    }
+    return (int32_t)LoadStringA(platform->resource_module, (UINT)resource_id,
+                                destination, (int)capacity);
 }
 
 uint32_t gpm2_platform_time_ms(void) {
