@@ -4320,10 +4320,20 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
                 return 1;
             }
             out->media_open_calls++;
-            if (in->media_open_result != 0) {
-                strcpy_s(in->fli_current54df40, 0x100, filename);
-                out->media_copy_writes++;
-                return 1;
+            {
+                int32_t media_result = in->media_open_result;
+                if (in->media_open != 0) {
+                    gpm2_media_play_open_in_t media_in = *in->media_open;
+                    media_in.path = filename; media_in.type_arg = 0x71c670; media_in.divisor = 10;
+                    media_in.width = 0x114; media_in.height = 0x24; media_in.flags = 0; media_in.callback = 0x52f3b0;
+                    media_result = gpm2_media_play_open(&media_in, &out->media_open);
+                    if (media_result < 0) return -1;
+                }
+                if (media_result != 0) {
+                    strcpy_s(in->fli_current54df40, 0x100, filename);
+                    out->media_copy_writes++;
+                    return 1;
+                }
             }
             if (race_message_media_close52f3b0(in, out) < 0) {
                 return -1;
@@ -4544,6 +4554,7 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.tick_word = (uint16_t)in->tick_word;
         display_in.fli_current54df40 = in->fli_current54df40;
         display_in.media_open_result = in->media_open_result;
+        display_in.media_open = in->media_open;
         display_in.timer_stop = in->timer_stop;
         display_in.media_rect_fill = in->media_rect_fill;
         display_in.media_window_region_update = in->media_window_region_update;
@@ -12269,6 +12280,30 @@ int32_t gpm2_media_playback_stop(const gpm2_media_stop_in_t *in,
     *in->field_61b23c = 0;
     out->field61b23c_writes = 1;
     return 1;
+}
+
+static int32_t race_ascii_ieq(const char *a,const char *b);
+int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out) {
+    gpm2_media_state_t *st;
+    if (in == 0 || out == 0 || in->path == 0 || in->state == 0 || in->divisor == 0) return -1;
+    memset(out, 0, sizeof(*out)); st = in->state;
+    out->reset_calls = 1; out->reset_args[0] = 0;
+    st->callback_5b047c = in->callback; st->field_5b04b4 = 0; st->field_5b03ec = 0; st->flags_copy_5b04bc = (uint32_t)in->flags;
+    out->open_calls = 1; if (in->open_result < 0) return 0;
+    out->decoder_calls = 1; if (in->decoder_result <= 0) return 0;
+    out->palette_calls = 1;
+    if (in->palette_result == 0) { out->reset_calls = 2; out->reset_args[1] = 1; return 0; }
+    out->wing_color_table_calls = 1; out->wing_color_table_args[0] = in->backbuffer_6dacd0; out->wing_color_table_args[2] = 0x100; out->wing_color_table_args[3] = 0x005b04d0u;
+    st->pos_x_5b0478 = 0; st->pos_y_5b047a = 0;
+    if (((uint32_t)in->flags & 0x200u) != 0) { st->width_5b04b8 = 0xa0; st->height_5b04c4 = 0x82; }
+    else { st->width_5b04b8 = (uint32_t)in->width; st->height_5b04c4 = (uint32_t)in->height; }
+    st->field_5b04b0 = 0; st->field_5b08d4 = 0; st->copy_5b03d8 = in->source_5b0480;
+    st->header_width_5b08d0 = in->header_width; st->header_height_5b0a84 = in->header_height;
+    st->header_pointer_71b1cc = 0x005b03f0u; st->frame_count_5b08dc = in->header_frame_count;
+    if (race_ascii_ieq(in->path, "flis\x06" "b.fli")) { st->frame_count_5b08dc = 0x27; out->special_6b_path = 1; }
+    st->active_5b04ac = 1; out->prepare_calls = 1; st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
+    out->start_calls = 1; out->start_result = in->start_result;
+    return in->start_result == 1 ? 1 : 0;
 }
 
 int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,

@@ -9436,6 +9436,8 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_window_blit_in_t message_window_blit_in;
     gpm2_ui_palette_rect_fill_in_t message_rect_fill_in;
     gpm2_ui_window_region_update_in_t message_region_update_in;
+    gpm2_media_play_open_in_t message_media_open_in;
+    static gpm2_media_state_t message_media_state;
     static uint8_t message_palette_entries[256 * 4];
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
@@ -9465,6 +9467,17 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_window_blit_in, 0, sizeof(message_window_blit_in));
     memset(&message_rect_fill_in, 0, sizeof(message_rect_fill_in));
     memset(&message_region_update_in, 0, sizeof(message_region_update_in));
+    memset(&message_media_open_in, 0, sizeof(message_media_open_in));
+    message_media_open_in.state = &message_media_state;
+    message_media_open_in.backbuffer_6dacd0 = 1;
+    message_media_open_in.open_result = 0;
+    message_media_open_in.decoder_result = 1;
+    message_media_open_in.palette_result = 1;
+    message_media_open_in.start_result = 1;
+    message_media_open_in.source_5b0480 = 1;
+    message_media_open_in.header_width = 320;
+    message_media_open_in.header_height = 200;
+    message_media_open_in.header_frame_count = 1;
     memset(message_palette_entries, 0, sizeof(message_palette_entries));
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
         gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);
@@ -9543,6 +9556,7 @@ static void gpm2_boot_race_tick(void) {
     display_in.tick_word = (uint16_t)gpm2_input.race_tick_word;
     display_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
     display_in.timer_stop = &positive_timer_in;
+    display_in.media_open = &message_media_open_in;
     display_in.media_rect_fill = &message_rect_fill_in;
     display_in.media_window_region_update = &message_region_update_in;
     gpm2_input.race_event_ui_state.field_695f00 = gpm2_input.dword695f00;
@@ -9805,6 +9819,7 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
         lap_message_history_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
         lap_message_history_in.timer_stop = &positive_timer_in;
+        lap_message_history_in.media_open = display_in.media_open;
         lap_message_history_in.media_rect_fill = display_in.media_rect_fill;
         lap_message_history_in.media_window_region_update = display_in.media_window_region_update;
         lap_message_history_in.media_ui_state = display_in.media_ui_state;

@@ -1294,6 +1294,11 @@ typedef int32_t (*gpm2_image_draw_hook52e910)(const char *filename,
 
 typedef int32_t (*gpm2_file_block_hook52e910)(const char *filename, uint8_t *destination, uint32_t block_size, uint32_t index, void *user);
 
+typedef struct { uint32_t callback_5b047c; uint32_t field_5b04b4; uint32_t field_5b03ec; uint32_t flags_copy_5b04bc; uint16_t pos_x_5b0478; uint16_t pos_y_5b047a; uint32_t width_5b04b8; uint32_t height_5b04c4; uint32_t field_5b04b0; uint32_t field_5b08d4; uint32_t copy_5b03d8; uint32_t header_width_5b08d0; uint32_t header_height_5b0a84; uint32_t header_pointer_71b1cc; uint32_t frame_count_5b08dc; uint32_t active_5b04ac; uint16_t tick_5b03dc; } gpm2_media_state_t;
+typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; } gpm2_media_play_open_in_t;
+typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; } gpm2_media_play_open_out_t;
+int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out);
+
 typedef struct {
     uint8_t *table;
     uint32_t table_capacity;
@@ -1305,6 +1310,7 @@ typedef struct {
     uint8_t mode_byte6e8ef0;
     char *fli_current54df40;
     int32_t media_open_result;
+    const gpm2_media_play_open_in_t *media_open;
     const void *timer_stop;
     const gpm2_ui_palette_rect_fill_in_t *media_rect_fill;
     const gpm2_ui_window_region_update_in_t *media_window_region_update;
@@ -1374,6 +1380,7 @@ typedef struct {
     uint16_t tick_word;
     char *fli_current54df40;
     int32_t media_open_result;
+    const gpm2_media_play_open_in_t *media_open;
     const void *timer_stop;
     const gpm2_ui_palette_rect_fill_in_t *media_rect_fill;
     const gpm2_ui_window_region_update_in_t *media_window_region_update;
@@ -1425,6 +1432,7 @@ typedef struct {
     int32_t kinde_fac0_calls;
     int32_t media_compare_calls;
     int32_t media_open_calls;
+    gpm2_media_play_open_out_t media_open;
     int32_t media_copy_writes;
     int32_t media_close_calls;
     int32_t media_close_fill_calls;
