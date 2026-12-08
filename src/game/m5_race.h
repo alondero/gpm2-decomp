@@ -1315,6 +1315,8 @@ typedef struct {
     const uint8_t *driver_meta6adb20;
     const uint8_t *driver_names6b1620;
     const uint8_t *driver_fallback6b3940;
+    const uint8_t *team_names69e0f0;
+    const gpm2_ui_text_render_in_t *text_render;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1336,6 +1338,7 @@ typedef struct {
     int32_t consumer_resource_length;
     int32_t consumer_resource_hook_calls;
     int32_t consumer_driver_name_length;
+    int32_t consumer_text_glyph_writes;
     const uint8_t *consumer_render_driver_name;
 } gpm2_race_message_history_append52e550_out_t;
 
@@ -1366,6 +1369,8 @@ typedef struct {
     const uint8_t *driver_meta6adb20;
     const uint8_t *driver_names6b1620;
     const uint8_t *driver_fallback6b3940;
+    const uint8_t *team_names69e0f0;
+    const gpm2_ui_text_render_in_t *text_render;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1403,6 +1408,12 @@ typedef struct {
     int32_t render_mode_write_count;
     int16_t render_driver_id;
     const uint8_t *render_driver_name;
+    const uint8_t *render_team_name;
+    int32_t text_render_calls;
+    int32_t text_render_results[3];
+    int32_t text_render_newlines[3];
+    int32_t text_render_glyph_writes[3];
+    int32_t text_render_glyph_write_total;
     int32_t render_team_name_index;
     uint32_t render_team_name_offset;
     uint8_t render_team_image_byte;
@@ -2564,6 +2575,7 @@ typedef struct {
     int32_t message_display_image_draw_calls;
     int32_t message_display_rectangle_update_calls;
     int32_t message_display_driver_name_length;
+    int32_t message_display_text_glyph_writes;
 } gpm2_race_frame_clock_out_t;
 
 int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
@@ -3519,6 +3531,7 @@ typedef struct {
     int32_t lap_message_resource_length;
     int32_t lap_message_resource_hook_calls;
     int32_t lap_message_driver_name_length;
+    int32_t lap_message_text_glyph_writes;
     int32_t lap_raw_wear_applied;
     int32_t lap_raw_wear_rand_calls;
     int32_t lap_pre_service_queue_events;
@@ -3570,6 +3583,7 @@ typedef struct {
     int32_t clock_message_display_image_draw_calls;
     int32_t clock_message_display_rectangle_update_calls;
     int32_t clock_message_display_driver_name_length;
+    int32_t clock_message_display_text_glyph_writes;
     int32_t tail_screen_gate_reads;
     int32_t tail_shutdown_flag_steps;
     int32_t tail_shutdown_close_events;

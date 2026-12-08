@@ -9343,11 +9343,56 @@ static int32_t gpm2_boot_message_image_draw52e910(const char *filename,
     return decoded;
 }
 
+static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text_in,
+                                                   gpm2_ui_glyph_blit_in_t *glyph_in,
+                                                   gpm2_ui_raster_in_t *raster_in) {
+    uint8_t *framebuffer;
+    if (gpm2_input.state == 0 || text_in == 0 || glyph_in == 0 || raster_in == 0) {
+        return 0;
+    }
+    framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (framebuffer == 0) {
+        return 0;
+    }
+    text_in->color_6dd4f8 = 0xb;
+    text_in->effect_result = 0;
+    text_in->framebuffer_6dd4f4 = (uint32_t)(uintptr_t)framebuffer;
+    text_in->glyph_blit = glyph_in;
+    text_in->line_raster = raster_in;
+    glyph_in->framebuffer = framebuffer;
+    glyph_in->framebuffer_size = GPM2_FRAMEBUFFER_BYTES;
+    glyph_in->font_sources[0] = gpm2_m3_static_buffer(10);
+    glyph_in->font_source_sizes[0] = 0xe000;
+    glyph_in->font_sources[2] = gpm2_m3_static_buffer(17);
+    glyph_in->font_source_sizes[2] = 0xe000;
+    glyph_in->font_sources[4] = (const uint8_t *)gpm2_input.state->allocations[6].pointer;
+    glyph_in->font_source_sizes[4] = gpm2_input.state->allocations[6].size;
+    glyph_in->font_sources[5] = gpm2_m3_static_buffer(16);
+    glyph_in->font_source_sizes[5] = 0xe000;
+    glyph_in->font_sources[7] = gpm2_m3_static_buffer(18);
+    glyph_in->font_source_sizes[7] = 0xe000;
+    glyph_in->font_sources[9] = (const uint8_t *)gpm2_input.state->allocations[11].pointer;
+    glyph_in->font_source_sizes[9] = gpm2_input.state->allocations[11].size;
+    glyph_in->font9_extended = (const uint8_t *)gpm2_input.state->allocations[8].pointer;
+    glyph_in->font9_extended_size = gpm2_input.state->allocations[8].size;
+    glyph_in->font_sources[10] = (const uint8_t *)gpm2_input.state->allocations[12].pointer;
+    glyph_in->font_source_sizes[10] = gpm2_input.state->allocations[12].size;
+    glyph_in->font10_extended = (const uint8_t *)gpm2_input.state->allocations[9].pointer;
+    glyph_in->font10_extended_size = gpm2_input.state->allocations[9].size;
+    raster_in->framebuffer = framebuffer;
+    raster_in->framebuffer_size = GPM2_FRAMEBUFFER_BYTES;
+    raster_in->color_6dfb08 = 0;
+    return 1;
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
     gpm2_race_frame_clock_in_t clock_in;
     gpm2_race_message_display52e910_in_t display_in;
+    gpm2_ui_text_render_in_t message_text_in;
+    gpm2_ui_glyph_blit_in_t message_glyph_in;
+    gpm2_ui_raster_in_t message_raster_in;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9369,6 +9414,10 @@ static void gpm2_boot_race_tick(void) {
     memset(&in, 0, sizeof(in));
     memset(&clock_in, 0, sizeof(clock_in));
     memset(&display_in, 0, sizeof(display_in));
+    memset(&message_text_in, 0, sizeof(message_text_in));
+    memset(&message_glyph_in, 0, sizeof(message_glyph_in));
+    memset(&message_raster_in, 0, sizeof(message_raster_in));
+    (void)gpm2_boot_message_text_input52e910(&message_text_in, &message_glyph_in, &message_raster_in);
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));
     event_sync_in.event_queue_count = (const int32_t *)(const void *)&gpm2_input.dword66d3a8;
@@ -9445,6 +9494,8 @@ static void gpm2_boot_race_tick(void) {
     display_in.driver_meta6adb20 = &gpm2_input.driver_records[0][0];
     display_in.driver_names6b1620 = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
     display_in.driver_fallback6b3940 = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+    display_in.team_names69e0f0 = (const uint8_t *)&gpm2_input.career_names.team_names[0][0];
+    display_in.text_render = &message_text_in;
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9675,6 +9726,8 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.driver_meta6adb20 = &gpm2_input.driver_records[0][0];
         lap_message_history_in.driver_names6b1620 = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
         lap_message_history_in.driver_fallback6b3940 = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+        lap_message_history_in.team_names69e0f0 = (const uint8_t *)&gpm2_input.career_names.team_names[0][0];
+        lap_message_history_in.text_render = &message_text_in;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -9913,7 +9966,7 @@ static void gpm2_boot_race_tick(void) {
                           out.tail_interactive_shutdown_steps);
     }
     if (out.clock_message_display_calls != 0) {
-        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d handler=0x%x resource=0x%x reslen=%d reshook=%d genuine=head controlled=display driverlen=%d",
+        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d handler=0x%x resource=0x%x reslen=%d reshook=%d genuine=head controlled=display driverlen=%d textglyphs=%d",
                           gpm2_input.race_tick_count,
                           out.clock_message_display_count_after,
                           out.clock_message_display_empty_helper_calls,
@@ -9923,16 +9976,18 @@ static void gpm2_boot_race_tick(void) {
                           (unsigned int)out.clock_message_display_resource_id,
                           out.clock_message_display_resource_length,
                           out.clock_message_display_resource_hook_calls,
-                          out.clock_message_display_driver_name_length);
+                          out.clock_message_display_driver_name_length,
+                          out.clock_message_display_text_glyph_writes);
     }
     if (out.lap_message_consumer_calls != 0) {
-        gpm2_input_tracef("race_message_display52e910 lane=immediate tick=%d kind=%d resource=0x%x reslen=%d reshook=%d driverlen=%d",
+        gpm2_input_tracef("race_message_display52e910 lane=immediate tick=%d kind=%d resource=0x%x reslen=%d reshook=%d driverlen=%d textglyphs=%d",
                           gpm2_input.race_tick_count,
                           out.lap_message_kind,
                           (unsigned int)out.lap_message_resource_id,
                           out.lap_message_resource_length,
                           out.lap_message_resource_hook_calls,
-                          out.lap_message_driver_name_length);
+                          out.lap_message_driver_name_length,
+                          out.lap_message_text_glyph_writes);
     }
     if (out.clock_message_display_image_draw_calls != 0 || out.lap_message_image_draw_calls != 0) {
         gpm2_input_tracef("race_message_image52e910 tick=%d draws=%d rectangle=%d file=genuine",
