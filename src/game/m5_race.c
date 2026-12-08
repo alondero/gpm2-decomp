@@ -3660,6 +3660,99 @@ int32_t gpm2_race_pitbox_positioning(uint8_t *car,
     return 1;
 }
 
+static int32_t race_team_controlled52e690(const uint8_t *team_records, int16_t team) {
+    if (team_records == 0 || team < 0 || team >= GPM2_RACE_TEAM_COUNT) {
+        return -1;
+    }
+    return team_records[(uint32_t)team * 3704u + 0x3b] == 1u;
+}
+
+int32_t gpm2_race_message_history52e690(int32_t message_kind,
+                                        int32_t car_index,
+                                        int32_t other_index,
+                                        const gpm2_race_message_history52e690_in_t *in,
+                                        gpm2_race_message_history52e690_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->cars == 0 || in->table == 0) {
+        return -1;
+    }
+    if (in->session_kind != 5u) {
+        return 1;
+    }
+    if (in->network_mode != 0 && in->network_secondary == 0 &&
+        in->network_active_byte != 0) {
+        int32_t close_chain = 1;
+        out->network_send_calls++;
+        out->network_send_args[0] = 0;
+        out->network_send_args[1] = message_kind;
+        out->network_send_args[2] = 0x6f;
+        out->network_send_args[3] = car_index;
+        out->network_send_args[4] = other_index;
+        if (car_index >= 0) {
+            uint8_t *car;
+            int16_t team;
+            int32_t controlled;
+            if (car_index >= GPM2_RACE_CAR_COUNT) {
+                return -1;
+            }
+            car = in->cars[car_index];
+            if (race_record_read_s16(car, 0x0c) == 0) {
+                close_chain = 1;
+            } else if (in->network_mode == 0x63 || in->network_mode == 1) {
+                team = race_record_read_s16(car, 0x24);
+                controlled = race_team_controlled52e690(in->team_records, team);
+                if (controlled < 0) {
+                    return -1;
+                }
+                if (controlled == 1) {
+                    close_chain = 1;
+                } else if (other_index == -1) {
+                    close_chain = 0;
+                } else {
+                    int16_t other_team;
+                    if (other_index < 0 || other_index >= GPM2_RACE_CAR_COUNT) {
+                        return -1;
+                    }
+                    other_team = race_record_read_s16(in->cars[other_index], 0x24);
+                    controlled = race_team_controlled52e690(in->team_records, other_team);
+                    if (controlled < 0) {
+                        return -1;
+                    }
+                    close_chain = controlled == 1;
+                }
+            }
+        }
+        if (close_chain != 0) {
+            out->close_chain_calls++;
+        }
+    }
+    if (in->gate_word != 0) {
+        int16_t count = race_record_read_s16(in->table, 0x5c);
+        int32_t index;
+        if (count >= 0x13) {
+            count = (int16_t)(count - 1);
+            race_record_write_s16(in->table, 0x5c, count);
+        }
+        for (index = count; index >= 0; index--) {
+            memcpy(in->table + 0x5e + (uint32_t)(index + 1) * 10u,
+                   in->table + 0x5e + (uint32_t)index * 10u, 10u);
+            out->history_copies++;
+        }
+        race_record_write_s16(in->table, 0x5e, (int16_t)message_kind);
+        race_record_write_s16(in->table, 0x60, (int16_t)car_index);
+        race_record_write_s16(in->table, 0x62, (int16_t)other_index);
+        race_record_write_s16(in->table, 0x64, in->tick_word);
+        race_record_write_s16(in->table, 0x5c, (int16_t)(count + 1));
+        out->history_writes++;
+        out->final_helper_calls++;
+        out->final_helper_args[0] = 0xffff;
+        out->final_helper_args[1] = 1;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                        const gpm2_race_stall_producer_in_t *in,
                                        gpm2_rng_t *rng,
@@ -3671,7 +3764,8 @@ int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RA
     }
     if (cars == 0 || in == 0 || out == 0 || rng == 0 ||
         in->driver_records == 0 || in->ttd_words == 0 || in->track == 0 ||
-        in->stall_bytes == 0 || in->lookahead_active == 0 || in->lookahead_car == 0) {
+        in->stall_bytes == 0 || in->lookahead_active == 0 || in->lookahead_car == 0 ||
+        in->message_history == 0) {
         return -1;
     }
     out->event_args[2] = -1;
@@ -3741,7 +3835,18 @@ int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RA
             out->driver_name_lookups++;
             out->sprintf_calls++;
         }
-        out->event_helper_calls++;
+        {
+            gpm2_race_message_history52e690_out_t history_out;
+            int32_t history_result;
+            history_result = gpm2_race_message_history52e690(0xc, index, -1,
+                                                             in->message_history,
+                                                             &history_out);
+            out->event_helper_calls++;
+            out->message_history = history_out;
+            if (history_result < 0) {
+                return -1;
+            }
+        }
         out->event_args[0] = 0xc;
         out->event_args[1] = index;
         out->event_args[2] = -1;

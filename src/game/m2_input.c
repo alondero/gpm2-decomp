@@ -289,6 +289,7 @@ typedef struct {
     uint32_t dword5498b4;
     uint32_t byte66dc37;
     uint8_t byte645dd7;
+    uint8_t byte64604f;
     uint8_t byte589fa2;
     uint16_t word66d26a;
     uint8_t byte6b3d28;
@@ -299,6 +300,7 @@ typedef struct {
     uint8_t byte66d268;
     uint8_t byte66d40a;
     uint16_t word67d9d6;
+    uint8_t race_message_history67d9d0[0x126];
     uint32_t dword67d828;
     uint32_t dword71be78;
     uint32_t dword71be90;
@@ -10585,11 +10587,23 @@ static void gpm2_boot_race_control_strip_redraw(void) {
 }
 
 static void gpm2_boot_race_stall_producer_invoke(void) {
+    gpm2_race_message_history52e690_in_t history_in;
     gpm2_race_stall_producer_in_t stall_in;
     gpm2_race_stall_producer_out_t stall_out;
     int32_t stall_result;
+    memset(&history_in, 0, sizeof(history_in));
     memset(&stall_in, 0, sizeof(stall_in));
     memset(&stall_out, 0, sizeof(stall_out));
+    history_in.cars = gpm2_input.race_cars;
+    history_in.team_records = &gpm2_input.team_records[0][0];
+    history_in.table = gpm2_input.race_message_history67d9d0;
+    history_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+    history_in.network_mode = gpm2_input.dword57b2ee;
+    history_in.network_secondary = gpm2_input.dword57b2e6;
+    history_in.network_active_byte = gpm2_input.byte64604f;
+    history_in.gate_word = (int16_t)gpm2_input.word67d9d6;
+    history_in.tick_word = gpm2_input.race_tick_word;
+    stall_in.message_history = &history_in;
     stall_in.driver_records = &gpm2_input.driver_records[0][0];
     stall_in.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
     stall_in.ttd_words = gpm2_input.race_track.ttd_words;
@@ -10605,10 +10619,11 @@ static void gpm2_boot_race_stall_producer_invoke(void) {
                                                   &stall_in,
                                                   &gpm2_input.race_rng,
                                                   &stall_out);
-    gpm2_input_tracef("race_stall_producer result=%d scanned=%d rolls=%d triggered=%d car=%d mode=%d event=%d local=%d network=%d genuine=FUN_0051eff0",
+    gpm2_input_tracef("race_stall_producer result=%d scanned=%d rolls=%d triggered=%d car=%d mode=%d event=%d history=%d local=%d network=%d genuine=FUN_0051eff0",
                       stall_result, stall_out.scanned_cars, stall_out.random_rolls,
                       stall_out.triggered, stall_out.stall_car,
                       (int)stall_in.session_kind, stall_out.event_helper_calls,
+                      stall_out.message_history.history_writes,
                       stall_out.local_message_calls, stall_out.network_message_calls);
 }
 

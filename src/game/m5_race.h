@@ -3533,6 +3533,37 @@ typedef struct {
 } gpm2_race_stalled_restore_out_t;
 
 typedef struct {
+    uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
+    const uint8_t *team_records;
+    uint8_t *table;
+    uint8_t session_kind;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint8_t network_active_byte;
+    int16_t gate_word;
+    int16_t tick_word;
+} gpm2_race_message_history52e690_in_t;
+
+typedef struct {
+    int32_t network_send_calls;
+    int32_t network_send_args[5];
+    int32_t close_chain_calls;
+    int32_t history_copies;
+    int32_t history_writes;
+    int32_t final_helper_calls;
+    int32_t final_helper_args[2];
+} gpm2_race_message_history52e690_out_t;
+
+/* FUN_0052e690. Race-mode message-history insertion. Network forwarding
+   and the close/render helpers are counted boundaries; the table shift,
+   record words, count cap and final helper ordering are genuine. */
+int32_t gpm2_race_message_history52e690(int32_t message_kind,
+                                        int32_t car_index,
+                                        int32_t other_index,
+                                        const gpm2_race_message_history52e690_in_t *in,
+                                        gpm2_race_message_history52e690_out_t *out);
+
+typedef struct {
     const uint8_t *driver_records;
     int32_t driver_record_count;
     const int16_t *ttd_words;
@@ -3544,6 +3575,7 @@ typedef struct {
     uint8_t session_kind;
     uint32_t network_mode;
     int16_t local_message_gate;
+    const gpm2_race_message_history52e690_in_t *message_history;
 } gpm2_race_stall_producer_in_t;
 
 typedef struct {
@@ -3564,14 +3596,15 @@ typedef struct {
     int32_t event_args[3];
     int32_t network_message_calls;
     int32_t local_message_calls;
+    gpm2_race_message_history52e690_out_t message_history;
 } gpm2_race_stall_producer_out_t;
 
 /* FUN_0051eff0. Scans the active cars once per session-start lane and
    produces at most one driver-error/stall event. Random rolls still occur
    for every eligible car after the first successful event; only the event
    side effects are suppressed. Resource loading, driver-name formatting,
-   incident presentation, message-history storage and network/local display
-   are counted boundaries. */
+   incident presentation and network/local display are counted boundaries;
+   message-history storage is genuine through FUN_0052e690. */
 int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                        const gpm2_race_stall_producer_in_t *in,
                                        gpm2_rng_t *rng,
