@@ -15833,6 +15833,16 @@ static int32_t test_message_image_hook52e910(const char *filename,int32_t x,int3
  return 1;
 }
 
+static void test_driver_name_lookup4087b0(void){
+ uint8_t meta[4*0xae];uint8_t names[80*0x15];uint8_t fallback[300*0x14];
+ memset(meta,0,sizeof(meta));memset(names,0x41,sizeof(names));memset(fallback,0x42,sizeof(fallback));
+ meta[0]=3;meta[0xae]=0xff;meta[2*0xae]=0x4e;meta[3*0xae]=0x4f;
+ CHECK(gpm2_driver_name_lookup4087b0(0,meta,names,fallback)==names+3*0x15);
+ CHECK(gpm2_driver_name_lookup4087b0(1,meta,names,fallback)==fallback);
+ CHECK(gpm2_driver_name_lookup4087b0(2,meta,names,fallback)==names+0x4e*0x15);
+ CHECK(gpm2_driver_name_lookup4087b0(3,meta,names,fallback)==fallback+(0xff-0x4f)*0x14);
+}
+
 static void test_race_message_display_generic52e910(void){
  uint8_t table[0x126];uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];uint8_t teams[13*0xe78];
  uint8_t render_mode=0;gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;gpm2_rng_t rng;test_message_image_hook_state52e910_t image;
@@ -20750,6 +20760,7 @@ int main(void) {
     test_wave273_slot_visibility();
     test_wave272_slot_loops();
     test_race_message_display_render52e910();
+    test_driver_name_lookup4087b0();
     test_race_message_display_generic52e910();
     test_race_message_display_kinde52e910();
     test_race_message_display_tail52e910();

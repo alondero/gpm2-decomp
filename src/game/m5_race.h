@@ -1331,6 +1331,11 @@ typedef struct {
 } gpm2_race_message_history_append52e550_out_t;
 
 /* FUN_0052e910 message-history display consumer state. */
+const uint8_t *gpm2_driver_name_lookup4087b0(int32_t driver_index,
+                                                const uint8_t *driver_meta6adb20,
+                                                const uint8_t *names6b1620,
+                                                const uint8_t *fallback6b3940);
+
 typedef struct {
     uint8_t *table;
     uint32_t table_capacity;
@@ -1349,6 +1354,9 @@ typedef struct {
     void *resource_string_user;
     gpm2_image_draw_hook52e910 image_draw_hook;
     void *image_draw_user;
+    const uint8_t *driver_meta6adb20;
+    const uint8_t *driver_names6b1620;
+    const uint8_t *driver_fallback6b3940;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1385,6 +1393,7 @@ typedef struct {
     uint32_t render_events[9];
     int32_t render_mode_write_count;
     int16_t render_driver_id;
+    const uint8_t *render_driver_name;
     int32_t render_team_name_index;
     uint32_t render_team_name_offset;
     uint8_t render_team_image_byte;

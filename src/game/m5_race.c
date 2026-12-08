@@ -4043,6 +4043,27 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
     return 1;
 }
 
+const uint8_t *gpm2_driver_name_lookup4087b0(int32_t driver_index,
+                                                const uint8_t *driver_meta6adb20,
+                                                const uint8_t *names6b1620,
+                                                const uint8_t *fallback6b3940) {
+    uint8_t selector;
+    if (driver_meta6adb20 == 0 || names6b1620 == 0 || fallback6b3940 == 0) {
+        return 0;
+    }
+    selector = driver_meta6adb20[(uint32_t)driver_index * 0xaeu];
+    if ((int8_t)selector < 0) {
+        selector = (uint8_t)(0u - selector);
+        selector = (uint8_t)(selector - 1u);
+        return fallback6b3940 + (uint32_t)selector * 0x14u;
+    }
+    if ((int8_t)selector > 0x4e) {
+        selector = (uint8_t)(0xffu - selector);
+        return fallback6b3940 + (uint32_t)selector * 0x14u;
+    }
+    return names6b1620 + (uint32_t)selector * 0x15u;
+}
+
 static void race_message_display_render_event52e910(gpm2_race_message_display52e910_out_t *out,
                                                     uint32_t helper) {
     if (out->render_event_count < 9) {
@@ -4243,6 +4264,8 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
             race_message_display_render_event52e910(out, 0x4039a0);
             out->render_driver_id = race_record_read_s16(car, 0x22);
             race_message_display_render_event52e910(out, 0x4087b0);
+            out->render_driver_name = gpm2_driver_name_lookup4087b0(out->render_driver_id,
+                in->driver_meta6adb20, in->driver_names6b1620, in->driver_fallback6b3940);
             race_message_display_render_event52e910(out, 0x4039a0);
             race_message_display_render_event52e910(out, 0x414540);
             out->render_graphics_value = in->value713cf0;

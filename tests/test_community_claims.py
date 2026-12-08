@@ -7008,6 +7008,17 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         ):
             self.assert_bytes_at_va(va, b"tvs" + bytes([0x5C]) + leaf + bytes([0]))
 
+    def test_driver_name_lookup4087b0_bytes(self):
+        # Complete driver-name selector: signed metadata byte at stride 0xae,
+        # negative fallback -1-selector, positive >0x4e fallback 0xff-selector,
+        # otherwise stride-0x15 normal names.
+        self.assert_bytes_at_va(0x004087B0, bytes.fromhex(
+            "558bec83ec045356578b45088bc8c1e0032bc18d04808d04802bc18a8020db6a008845fc0fbe45fc85c00f8d24000000"
+            "0fbe45fcf7d88845fcfe4dfc0fbe45fcc1e0028d848040396b00e94d000000e9480000000fbe45fc83f84e0f8e26000000"
+            "b8ff0000000fbe4dfc2bc18845fc0fbe45fcc1e0028d848040396b00e91a000000e9150000000fbe45fc8bc88d0480"
+            "8d848120166b00e9000000005f5e5bc9c3"
+        ))
+
     def test_message_display52e910_render_middle_bytes(self):
         # Complete 393-byte generic render middle at virtual addresses
         # 0x0052f191..0x0052f319. It proves the ordered helper sequence:
