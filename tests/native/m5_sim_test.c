@@ -15811,13 +15811,36 @@ static int32_t test_message_resource_hook52e910(uint32_t resource_id,char *desti
  return written<0?-1:written;
 }
 
+typedef struct {
+ int32_t calls;
+ const char *filename;
+ int32_t x;
+ int32_t y;
+ int32_t width;
+ int32_t height;
+ uint32_t flags;
+} test_message_image_hook_state52e910_t;
+
+static int32_t test_message_image_hook52e910(const char *filename,int32_t x,int32_t y,int32_t width,int32_t height,uint32_t flags,void *user){
+ test_message_image_hook_state52e910_t *state=(test_message_image_hook_state52e910_t *)user;
+ state->calls++;
+ state->filename=filename;
+ state->x=x;
+ state->y=y;
+ state->width=width;
+ state->height=height;
+ state->flags=flags;
+ return 1;
+}
+
 static void test_race_message_display_generic52e910(void){
  uint8_t table[0x126];uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];uint8_t teams[13*0xe78];
- uint8_t render_mode=0;gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;gpm2_rng_t rng;
+ uint8_t render_mode=0;gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;gpm2_rng_t rng;test_message_image_hook_state52e910_t image;
  memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(&in,0,sizeof(in));
  in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;
  in.car_records=&cars[0][0];in.team_records=teams;in.rng=&rng;in.byte6dd4f8=&render_mode;
  in.resource_string_hook=test_message_resource_hook52e910;
+ memset(&image,0,sizeof(image));in.image_draw_hook=test_message_image_hook52e910;in.image_draw_user=&image;
  test_put_s16(cars[0],0x24,1);teams[1*0xe78+3]=2;
  test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,5);
  gpm2_msvc_srand(&rng,1);

@@ -1283,6 +1283,15 @@ typedef int32_t (*gpm2_resource_string_hook52e910)(uint32_t resource_id,
                                                    uint32_t capacity,
                                                    void *user);
 
+/* Positioned PCX image-draw callback standing at the FUN_00411de0 boundary. */
+typedef int32_t (*gpm2_image_draw_hook52e910)(const char *filename,
+                                              int32_t x,
+                                              int32_t y,
+                                              int32_t width,
+                                              int32_t height,
+                                              uint32_t flags,
+                                              void *user);
+
 typedef struct {
     uint8_t *table;
     uint32_t table_capacity;
@@ -1301,6 +1310,8 @@ typedef struct {
     uint32_t value713cf0;
     gpm2_resource_string_hook52e910 resource_string_hook;
     void *resource_string_user;
+    gpm2_image_draw_hook52e910 image_draw_hook;
+    void *image_draw_user;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1315,6 +1326,7 @@ typedef struct {
     int32_t consumer_count_after;
     int32_t consumer_count_reset_events;
     int32_t consumer_rectangle_update_calls;
+    int32_t consumer_image_draw_calls;
     int32_t consumer_dispatch_entered;
 } gpm2_race_message_history_append52e550_out_t;
 
@@ -1335,6 +1347,8 @@ typedef struct {
     uint32_t value713cf0;
     gpm2_resource_string_hook52e910 resource_string_hook;
     void *resource_string_user;
+    gpm2_image_draw_hook52e910 image_draw_hook;
+    void *image_draw_user;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1359,6 +1373,8 @@ typedef struct {
     int32_t media_close_calls;
     int32_t resource_load_calls;
     int32_t resource_hook_calls;
+    int32_t image_draw_calls;
+    int32_t image_draw_result;
     int32_t resource_string_id;
     int32_t resource_text_length;
     char resource_text[256];
@@ -2527,6 +2543,8 @@ typedef struct {
     int32_t message_display_resource_id;
     int32_t message_display_resource_length;
     int32_t message_display_resource_hook_calls;
+    int32_t message_display_image_draw_calls;
+    int32_t message_display_rectangle_update_calls;
 } gpm2_race_frame_clock_out_t;
 
 int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
@@ -3474,6 +3492,8 @@ typedef struct {
     int32_t qualifying_insert_events;
     int32_t qualifying_last_position;
     int32_t qualifying_table_count;
+    int32_t lap_message_image_draw_calls;
+    int32_t lap_message_rectangle_update_calls;
     int32_t lap_raw_wear_applied;
     int32_t lap_raw_wear_rand_calls;
     int32_t lap_pre_service_queue_events;
@@ -3522,6 +3542,8 @@ typedef struct {
     int32_t clock_message_display_resource_id;
     int32_t clock_message_display_resource_length;
     int32_t clock_message_display_resource_hook_calls;
+    int32_t clock_message_display_image_draw_calls;
+    int32_t clock_message_display_rectangle_update_calls;
     int32_t tail_screen_gate_reads;
     int32_t tail_shutdown_flag_steps;
     int32_t tail_shutdown_close_events;

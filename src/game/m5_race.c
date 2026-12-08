@@ -4229,6 +4229,12 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
                 return -1;
             }
             race_message_display_render_event52e910(out, 0x411de0);
+            out->image_draw_calls++;
+            if (in->image_draw_hook != 0) {
+                out->image_draw_result = in->image_draw_hook(out->image_filename,
+                                                            0x115, 0x25, 0x140, 0xc8, 0x14,
+                                                            in->image_draw_user);
+            }
             *in->byte6dd4f8 = 0xb;
             out->render_mode_write_count++;
             race_message_display_render_event52e910(out, 0x4039a0);
@@ -4322,6 +4328,8 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.value713cf0 = in->value713cf0;
         display_in.resource_string_hook = in->resource_string_hook;
         display_in.resource_string_user = in->resource_string_user;
+        display_in.image_draw_hook = in->image_draw_hook;
+        display_in.image_draw_user = in->image_draw_user;
         out->consumer_calls++;
         if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
             return -1;
@@ -4329,6 +4337,7 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         out->consumer_count_after = display_out.count_after;
         out->consumer_count_reset_events = display_out.count_reset_events;
         out->consumer_rectangle_update_calls = display_out.rectangle_update_calls;
+        out->consumer_image_draw_calls = display_out.image_draw_calls;
         out->consumer_dispatch_entered = display_out.dispatch_entered;
     }
     return 1;
@@ -5177,6 +5186,10 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->qualifying_table_count =
                 state_out.normal.lap_compose.fastest_detail.qualifying_table_count;
         }
+        out->lap_message_image_draw_calls +=
+            state_out.normal.lap_compose.finish.message_history.consumer_image_draw_calls;
+        out->lap_message_rectangle_update_calls +=
+            state_out.normal.lap_compose.finish.message_history.consumer_rectangle_update_calls;
         if (state_out.normal.lap_compose.core.raw_wear_applied != 0) {
             out->lap_raw_wear_applied += state_out.normal.lap_compose.core.raw_wear_applied;
             out->lap_raw_wear_rand_calls += state_out.normal.lap_compose.core.raw_wear_rand_calls;
@@ -5266,6 +5279,8 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->clock_message_display_resource_id = clock_out.message_display_resource_id;
         out->clock_message_display_resource_length = clock_out.message_display_resource_length;
         out->clock_message_display_resource_hook_calls = clock_out.message_display_resource_hook_calls;
+        out->clock_message_display_image_draw_calls = clock_out.message_display_image_draw_calls;
+        out->clock_message_display_rectangle_update_calls = clock_out.message_display_rectangle_update_calls;
     }
     if (in->frame_tail != 0) {
         gpm2_race_frame_tail_out_t tail_out;
@@ -6313,6 +6328,8 @@ int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
             out->message_display_resource_id = display_out.resource_string_id;
             out->message_display_resource_length = display_out.resource_text_length;
             out->message_display_resource_hook_calls = display_out.resource_hook_calls;
+            out->message_display_image_draw_calls = display_out.image_draw_calls;
+            out->message_display_rectangle_update_calls = display_out.rectangle_update_calls;
         }
     }
     network_both = in->network_a != 0u && in->network_b != 0u;

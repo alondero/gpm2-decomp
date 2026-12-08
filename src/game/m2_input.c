@@ -16,6 +16,7 @@
 #include "m5_sim.h"
 #include "m5_race.h"
 #include "m5_track.h"
+#include "m5_pcx.h"
 
 #define GPM2_CONTROL_SENTINEL 9999
 #define GPM2_CONTROL_MAX 64
@@ -9244,6 +9245,104 @@ static int32_t gpm2_boot_message_resource_string52e910(uint32_t resource_id,
                                          destination, capacity);
 }
 
+static FILE *gpm2_boot_asset_open_fallback(const char *filename) {
+    FILE *handle = fopen(filename, "rb");
+    char fallback[100];
+    if (handle == 0 && gpm2_input.loader != 0 && gpm2_input.loader->fallback_prefix[0] != 0) {
+        strcpy(fallback, gpm2_input.loader->fallback_prefix);
+        strcat(fallback, filename);
+        handle = fopen(fallback, "rb");
+    }
+    return handle;
+}
+
+static int32_t gpm2_boot_message_image_draw52e910(const char *filename,
+                                                  int32_t x,
+                                                  int32_t y,
+                                                  int32_t width,
+                                                  int32_t height,
+                                                  uint32_t flags,
+                                                  void *user) {
+    FILE *handle;
+    long file_size;
+    uint8_t *data;
+    size_t bytes_read;
+    uint8_t *framebuffer;
+    int32_t rows;
+    int32_t image_width;
+    int32_t xstart;
+    int32_t xend;
+    int32_t decoded;
+    (void)user;
+    if (filename == 0 || gpm2_input.state == 0) {
+        return 0;
+    }
+    framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    if (framebuffer == 0) {
+        return 0;
+    }
+    handle = gpm2_boot_asset_open_fallback(filename);
+    if (handle == 0) {
+        if ((flags & 0x20u) == 0) {
+            memset(framebuffer, 0x11, GPM2_BACKGROUND_BYTES);
+        }
+        return 0;
+    }
+    if (fseek(handle, 0, SEEK_END) != 0 || (file_size = ftell(handle)) < 0x80 ||
+        fseek(handle, 0, SEEK_SET) != 0) {
+        fclose(handle);
+        return 0;
+    }
+    data = (uint8_t *)malloc((size_t)file_size);
+    if (data == 0) {
+        fclose(handle);
+        return 0;
+    }
+    bytes_read = fread(data, 1, (size_t)file_size, handle);
+    fclose(handle);
+    if (bytes_read != (size_t)file_size || data[1] != 5) {
+        free(data);
+        return 0;
+    }
+    if (height == 0) {
+        height = 0x1cc;
+    }
+    if (width == 0) {
+        width = 0x280;
+    }
+    rows = gpm2_le16_read(data, 10);
+    if (rows > height) {
+        rows = height;
+    }
+    image_width = gpm2_le16_read(data, 66);
+    if (image_width <= 0 || image_width > 0x280 || rows <= 0) {
+        free(data);
+        return 0;
+    }
+    if ((flags & 2u) != 0) {
+        framebuffer += (((height - 1) - rows) / 2) * 0x280;
+    }
+    framebuffer += y * 0x280;
+    if ((flags & 1u) != 0) {
+        xstart = (width - image_width) / 2;
+        xend = xstart + image_width;
+    } else if ((flags & 0x40u) != 0) {
+        xstart = 0x280 - image_width;
+        xend = 0x280;
+    } else {
+        xstart = 0;
+        xend = image_width;
+    }
+    xstart += x;
+    xend += x;
+    decoded = gpm2_pcx_decode_rle(framebuffer, data + 0x80, (uint32_t)file_size - 0x80,
+                                  xstart, xend, rows, flags, 0, 0);
+    free(data);
+    gpm2_input_tracef("race_message_image_decode52e910 file=%s result=%d rows=%d width=%d x=%d y=%d",
+                      filename, decoded, rows, image_width, xstart, y);
+    return decoded;
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -9341,6 +9440,8 @@ static void gpm2_boot_race_tick(void) {
     display_in.value713cf0 = gpm2_input.dword713cf0;
     display_in.resource_string_hook = gpm2_boot_message_resource_string52e910;
     display_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
+    display_in.image_draw_hook = gpm2_boot_message_image_draw52e910;
+    display_in.image_draw_user = display_in.resource_string_user;
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9566,6 +9667,8 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.value713cf0 = gpm2_input.dword713cf0;
         lap_message_history_in.resource_string_hook = gpm2_boot_message_resource_string52e910;
         lap_message_history_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
+        lap_message_history_in.image_draw_hook = gpm2_boot_message_image_draw52e910;
+        lap_message_history_in.image_draw_user = lap_message_history_in.resource_string_user;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -9814,6 +9917,16 @@ static void gpm2_boot_race_tick(void) {
                           (unsigned int)out.clock_message_display_resource_id,
                           out.clock_message_display_resource_length,
                           out.clock_message_display_resource_hook_calls);
+    }
+    if (out.clock_message_display_image_draw_calls != 0 || out.lap_message_image_draw_calls != 0) {
+        gpm2_input_tracef("race_message_image52e910 tick=%d draws=%d rectangle=%d file=genuine",
+                          gpm2_input.race_tick_count,
+                          out.clock_message_display_image_draw_calls + out.lap_message_image_draw_calls,
+                          out.clock_message_display_rectangle_update_calls + out.lap_message_rectangle_update_calls);
+    }
+    if ((out.clock_message_display_rectangle_update_calls != 0 ||
+         out.lap_message_rectangle_update_calls != 0) && gpm2_input.state != 0) {
+        gpm2_platform_present(gpm2_input.state->platform, 0x115, 0x25, 0x140, 0xc8);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",
