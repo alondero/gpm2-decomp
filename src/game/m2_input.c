@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <windows.h>
 
@@ -404,6 +405,7 @@ typedef struct {
     uint8_t byte6dc700;
     uint8_t byte6e89ef;
     uint8_t byte6e8ef0;
+    gpm2_control_registration44e120_state_t control_registration44e120;
     int16_t word6ba6e8;
     int16_t word6ba6ea;
     int16_t word6ba6ec;
@@ -620,11 +622,37 @@ static int32_t gpm2_input_hit_test(void) {
     return GPM2_CONTROL_SENTINEL;
 }
 
+static uint32_t gpm2_input_oracle_function_address(const char *name) {
+    if (name == 0 || strncmp(name, "FUN_", 4) != 0) {
+        return 0;
+    }
+    return (uint32_t)strtoul(name + 4, 0, 16);
+}
+
 /* FUN_0044e120, as reached through FUN_0044e0e0. */
 static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw_name,
                                     gpm2_input_callback_t action, const char *action_name,
                                     gpm2_input_callback_t fallback, const char *fallback_name,
                                     int32_t close_timer1) {
+    gpm2_control_registration44e120_state_t registration;
+    gpm2_control_registration44e120_out_t registration_out;
+    uint32_t oracle_draw = gpm2_input_oracle_function_address(draw_name);
+    uint32_t oracle_action = gpm2_input_oracle_function_address(action_name);
+    uint32_t oracle_fallback = gpm2_input_oracle_function_address(fallback_name);
+    memset(&registration, 0, sizeof(registration));
+    registration.dword6dc704 = gpm2_input.dword6dc704;
+    if ((close_timer1 != 0 &&
+         gpm2_control_registration_setup44e0e0(oracle_draw, oracle_action,
+                                               oracle_fallback,
+                                               &registration, &registration_out) == 1) ||
+        (close_timer1 == 0 &&
+         gpm2_control_registration44e120(oracle_draw, oracle_action,
+                                         oracle_fallback, 0,
+                                         &registration, &registration_out) == 1)) {
+        gpm2_input.control_registration44e120 = registration;
+        gpm2_input.dword695f00 = registration.callback695f00;
+        gpm2_input.dword717610 = registration.dword717610;
+    }
     memset(gpm2_input.controls, 0, sizeof(gpm2_input.controls));
     gpm2_input.control_count = 1;
     gpm2_type3_source_valid = 0;
@@ -9255,6 +9283,8 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_player_message_notice_in_t positive_notice_in;
     static gpm2_race_player_message_in_t positive_message_in;
     static gpm2_race_positive_queue_branch_in_t positive_in;
+    static gpm2_race_control_strip_redraw_in_t positive_strip_in;
+    static uint8_t positive_strip_records[GPM2_CONTROL_MAX * GPM2_RACE_CONTROL_RECORD_STRIDE];
     static uint8_t positive_network_slots[4];
     memset(&shutdown_in, 0, sizeof(shutdown_in));
     memset(&positive_timer_in, 0, sizeof(positive_timer_in));
@@ -9293,6 +9323,39 @@ static void gpm2_boot_race_tick(void) {
     positive_timer_in.field_66d3b8 = &gpm2_input.dword66d3b8;
     positive_timer_in.field_638cf4 = &gpm2_input.dword638cf4;
     positive_timer_in.redraw_callback_695f00 = gpm2_input.dword695f00;
+    {
+        static const int32_t strip_ids[GPM2_RACE_CONTROL_STRIP_COUNT] = {
+            0x0b, 0x0a, 0x0c, 0x1b, 0x10, 0x1d
+        };
+        int32_t slot;
+        int32_t index;
+        memset(&positive_strip_in, 0, sizeof(positive_strip_in));
+        memset(positive_strip_records, 0, sizeof(positive_strip_records));
+        for (index = 0; index < gpm2_input.control_count; index++) {
+            uint8_t *record = positive_strip_records + index * GPM2_RACE_CONTROL_RECORD_STRIDE;
+            memcpy(record, &gpm2_input.controls[index].left, 4);
+            memcpy(record + 4, &gpm2_input.controls[index].top, 4);
+            record[0x38] = (uint8_t)gpm2_input.controls[index].disabled;
+        }
+        for (slot = 0; slot < GPM2_RACE_CONTROL_STRIP_COUNT; slot++) {
+            positive_strip_in.lookup_results[slot] = -1;
+            for (index = 0; index < gpm2_input.control_count; index++) {
+                if (gpm2_input.controls[index].id == strip_ids[slot]) {
+                    positive_strip_in.lookup_results[slot] = index;
+                    break;
+                }
+            }
+        }
+        positive_strip_in.freeze_word = (int16_t)gpm2_input.byte66d40a;
+        positive_strip_in.busy_dword = gpm2_input.dword651108;
+        positive_strip_in.network_mode = gpm2_input.dword57b2ee;
+        positive_strip_in.network_secondary = gpm2_input.dword57b2e6;
+        positive_strip_in.network_flags = gpm2_input.word66e508;
+        positive_strip_in.control_records = positive_strip_records;
+        positive_strip_in.control_record_count = gpm2_input.control_count;
+        positive_timer_in.strip_in = &positive_strip_in;
+        positive_timer_in.strip_deferred_flag = &gpm2_input.dword66d1a8;
+    }
     positive_notice_in.network_mode = gpm2_input.dword57b2ee;
     positive_message_in.network_mode = gpm2_input.dword57b2ee;
     positive_message_in.network_secondary = gpm2_input.dword57b2e6;
@@ -10916,6 +10979,11 @@ static void gpm2_boot_race_session_screen(void) {
     gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00481250",
                             gpm2_boot_session_hub_action, "FUN_00483730",
                             gpm2_input_noop, "FUN_00480d60", 1);
+    gpm2_input_tracef("control_registration44e120 draw=0x%x action=0x%x fallback=0x%x modebyte=0x%x genuine=FUN_0044e0e0",
+                      gpm2_input.control_registration44e120.callback695f00,
+                      gpm2_input.control_registration44e120.callback695f04,
+                      gpm2_input.control_registration44e120.callback695f08,
+                      gpm2_input.control_registration44e120.byte6e8ef0);
     for (index = 0; index < 8; index++) {
         gpm2_boot_race_session_icon(icon_ids[index], icon_x[index], icon_y[index],
                                     icon_key[index], icon_image[index]);

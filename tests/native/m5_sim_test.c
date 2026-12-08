@@ -10144,6 +10144,41 @@ static void test_m6_message_history52e690(void) {
     CHECK(out.network_send_calls == 1 && out.close_chain_calls == 0);
 }
 
+static void test_m6_control_registration44e120(void) {
+    gpm2_control_registration44e120_state_t state;
+    gpm2_control_registration44e120_out_t out;
+    memset(&state, 0x5a, sizeof(state));
+    memset(&out, 0, sizeof(out));
+    state.dword6dc704 = 0x12345678;
+    CHECK(gpm2_control_registration_setup44e0e0(0x52c400, 0x52d820, 0x407550,
+                                                &state, &out) == 1);
+    CHECK(out.screen_close_calls == 1 && out.registration_calls == 1);
+    CHECK(out.tooltip_calls == 1 && out.close_helper_calls == 1);
+    CHECK(state.dword717608 == 1 && state.byte690a04 == 0);
+    CHECK(state.dword71760c == 1 && state.dword690a00 == 0);
+    CHECK(state.dword6973c0 == 0 && state.dword717610 == 9999);
+    CHECK(state.callback695f00 == 0x52c400);
+    CHECK(state.callback695f04 == 0x52d820);
+    CHECK(state.callback695f08 == 0x407550);
+    CHECK(state.dword6909fc == 0x407550);
+    CHECK(state.dword6e8eec == 0 && state.dword6be744 == 0);
+    CHECK(state.dword695f14 == 0 && state.dword695f10 == 0 && state.dword695f18 == 0);
+    CHECK(state.dword690a08 == 0x280 && state.dword695ef0 == 0x1cb);
+    CHECK(state.control0_type == 4 && state.control0_left == 0xa);
+    CHECK(state.control0_top == 0 && state.control0_right == 0xe5);
+    CHECK(state.control0_bottom == 0x13 && state.dword692fac == 0);
+    CHECK(state.dword692f6c == 0x12345678);
+    CHECK(state.dword6b741c == 0 && state.byte6e8ef0 == 0xb);
+
+    memset(&state, 0x5a, sizeof(state));
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_control_registration44e120(1, 2, 3, 0, &state, &out) == 1);
+    CHECK(out.close_helper_calls == 0 && out.tooltip_calls == 1);
+    CHECK(state.dword717608 == 1);
+    CHECK(state.callback695f00 == 1 && state.callback695f04 == 2);
+    CHECK(state.callback695f08 == 3 && state.byte6e8ef0 == 0xb);
+}
+
 static void test_m6_message_history_append52e550(void) {
     static uint8_t table[0x126];
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
@@ -19966,6 +20001,7 @@ int main(void) {
     test_wave9_sponsor_negotiation();
     test_m6_message_history_init52bc30();
     test_m6_message_history52e690();
+    test_m6_control_registration44e120();
     test_m6_message_history_append52e550();
     test_m6_stall_producer51eff0();
     test_m6_stalled_flags_clear51f7a0();

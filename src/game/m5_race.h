@@ -6740,6 +6740,58 @@ int32_t gpm2_error_text_show4cccf0(const gpm2_wave357_in_t *in, gpm2_wave343_out
 int32_t gpm2_network_car_state5111e0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_setup_dialog451710(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_info_dialog4e4e90(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
+typedef struct {
+    uint32_t dword717608;
+    uint8_t byte690a04;
+    uint32_t dword71760c;
+    uint32_t dword690a00;
+    uint32_t dword6973c0;
+    uint32_t dword717610;
+    uint32_t callback695f00;
+    uint32_t callback695f04;
+    uint32_t callback695f08;
+    uint32_t dword6909fc;
+    uint32_t dword6e8eec;
+    uint32_t dword6be744;
+    uint32_t dword695f14;
+    uint32_t dword695f10;
+    uint32_t dword695f18;
+    uint32_t dword690a08;
+    uint32_t dword695ef0;
+    uint32_t control0_type;
+    uint32_t control0_left;
+    uint32_t control0_top;
+    uint32_t control0_right;
+    uint32_t control0_bottom;
+    uint32_t dword692fac;
+    uint32_t dword692f6c;
+    uint32_t dword6dc704;
+    uint32_t dword6b741c;
+    uint8_t byte6e8ef0;
+} gpm2_control_registration44e120_state_t;
+
+typedef struct {
+    int32_t screen_close_calls;
+    int32_t registration_calls;
+    int32_t tooltip_calls;
+    int32_t close_helper_calls;
+} gpm2_control_registration44e120_out_t;
+
+/* FUN_0044e120 and the byte-pinned FUN_0044e0e0 composition. The helper
+   performs the genuine control-system registration state reset; tooltip and
+   timer-close subsystems are counted boundaries. */
+int32_t gpm2_control_registration44e120(uint32_t draw_callback,
+                                        uint32_t action_callback,
+                                        uint32_t fallback_callback,
+                                        int32_t close_timer,
+                                        gpm2_control_registration44e120_state_t *state,
+                                        gpm2_control_registration44e120_out_t *out);
+int32_t gpm2_control_registration_setup44e0e0(uint32_t draw_callback,
+                                              uint32_t action_callback,
+                                              uint32_t fallback_callback,
+                                              gpm2_control_registration44e120_state_t *state,
+                                              gpm2_control_registration44e120_out_t *out);
+
 int32_t gpm2_control_state_reset44e120(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_finish_menu4df680(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_network_text_packet44c1a0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);

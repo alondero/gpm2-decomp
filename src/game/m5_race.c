@@ -18611,6 +18611,72 @@ int32_t gpm2_error_text_show4cccf0(const gpm2_wave357_in_t *in, gpm2_wave343_out
 int32_t gpm2_network_car_state5111e0(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;if(in->arg[0])wave345_event(out,0x51f8a0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_race_setup_dialog451710(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x403340,0,0,0,0,0,0);wave345_event(out,0x44e0e0,0,0,0,0,0,0);wave345_event(out,0x44e0e0,1,0,0,0,0,0);wave345_event(out,0x44e240,0,0,0,0,0,0);wave345_event(out,0x44e240,1,0,0,0,0,0);wave345_event(out,0x44e240,2,0,0,0,0,0);wave345_event(out,0x4508b0,0,0,0,0,0,0);wave345_event(out,0x44ead0,0,0,0,0,0,0);wave345_event(out,0x4e06a0,0,0,0,0,0,0);return 1;}
 int32_t gpm2_race_info_dialog4e4e90(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x4b3d40,0,0,0,0,0,0);wave345_event(out,0x403340,0,0,0,0,0,0);wave345_event(out,0x403460,0,0,0,0,0,0);wave345_event(out,0x4e5490,0,0,0,0,0,0);wave345_event(out,0x44e0e0,0,0,0,0,0,0);wave345_event(out,0x44e240,0,0,0,0,0,0);wave345_event(out,0x44e240,1,0,0,0,0,0);wave345_event(out,0x450010,0,0,0,0,0,0);wave345_event(out,0x4508b0,0,0,0,0,0,0);wave345_event(out,0x44ead0,0,0,0,0,0,0);return 1;}
+int32_t gpm2_control_registration44e120(uint32_t draw_callback,
+                                        uint32_t action_callback,
+                                        uint32_t fallback_callback,
+                                        int32_t close_timer,
+                                        gpm2_control_registration44e120_state_t *state,
+                                        gpm2_control_registration44e120_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (state == 0 || out == 0) {
+        return -1;
+    }
+    state->dword717608 = 1;
+    out->tooltip_calls++;
+    state->byte690a04 = 0;
+    state->dword71760c = 1;
+    state->dword690a00 = 0;
+    state->dword6973c0 = 0;
+    state->dword717610 = 0x270f;
+    state->callback695f00 = draw_callback;
+    state->callback695f04 = action_callback;
+    state->callback695f08 = fallback_callback;
+    state->dword6909fc = 0x407550;
+    state->dword6e8eec = 0;
+    state->dword6be744 = 0;
+    state->dword695f14 = 0;
+    state->dword695f10 = 0;
+    state->dword695f18 = 0;
+    state->dword690a08 = 0x280;
+    state->dword695ef0 = 0x1cb;
+    state->control0_type = 4;
+    state->control0_left = 0xa;
+    state->control0_top = 0;
+    state->control0_right = 0xe5;
+    state->control0_bottom = 0x13;
+    state->dword692fac = 0;
+    state->dword692f6c = state->dword6dc704;
+    if (close_timer != 0) {
+        out->close_helper_calls++;
+    }
+    state->dword6b741c = 0;
+    state->byte6e8ef0 = 0xb;
+    return 1;
+}
+
+int32_t gpm2_control_registration_setup44e0e0(uint32_t draw_callback,
+                                              uint32_t action_callback,
+                                              uint32_t fallback_callback,
+                                              gpm2_control_registration44e120_state_t *state,
+                                              gpm2_control_registration44e120_out_t *out) {
+    int32_t result;
+    if (state == 0 || out == 0) {
+        return -1;
+    }
+    state->dword717608 = 1;
+    result = gpm2_control_registration44e120(draw_callback, action_callback,
+                                             fallback_callback, 1,
+                                             state, out);
+    if (result != 1) {
+        return result;
+    }
+    out->screen_close_calls = 1;
+    out->registration_calls = 1;
+    return 1;
+}
+
 int32_t gpm2_control_state_reset44e120(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;wave345_event(out,0x451550,0,0,0,0,0,0);wave345_event(out,0x407920,0,0,0,0,0,0);return 1;}
 int32_t gpm2_race_finish_menu4df680(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out){if(!wave357_ok(in,out))return 0;switch(in->arg[0]){case 0:wave345_event(out,0x4c3df0,0,0,0,0,0,0);break;case 1:wave345_event(out,0x4d71a0,0,0,0,0,0,0);break;case 2:wave345_event(out,0x4e8400,0,0,0,0,0,0);break;case 3:wave345_event(out,0x4e2cc0,0,0,0,0,0,0);wave345_event(out,0x44fe90,3,0,0,0,0,0);wave345_event(out,0x44ead0,0,0,0,0,0,0);break;default:wave345_event(out,0x44fe90,2,0,0,0,0,0);wave345_event(out,0x44ead0,0,0,0,0,0,0);break;}return 1;}
 

@@ -13786,6 +13786,20 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # cmp dword ptr ds:0x715408,0x270f - the terminal 9999 counter rule
         self.assert_bytes_at_va(0x0040A71A, bytes.fromhex("81 3d 08 54 71 00 0f"))
 
+    def test_control_registration44e120_bytes(self):
+        # Complete 279-byte FUN_0044e120 control-system registration/reset.
+        self.assert_bytes_at_va(0x0044e120, bytes.fromhex(
+            "558bec535657c7050876710001000000e81b340000c605040a690000c7050c76"
+            "710001000000c705000a690000000000c705c073690000000000c70510767100"
+            "0f2700008b4508a3005f69008b450ca3045f69008b4510a3085f6900c705fc09"
+            "690050754000c705ec8e6e0000000000c70544e76b0000000000c705145f6900"
+            "00000000c705105f690000000000c705185f690000000000c705080a69008002"
+            "0000c705f05e6900cb010000c705702f690004000000c705742f69000a000000"
+            "c705782f690000000000c7057c2f6900e5000000c705802f690013000000c705"
+            "ac2f690000000000a104c76d00a36c2f6900837d14000f8405000000e8ff96fb"
+            "ffc7051c746b0000000000c605f08e6e000b5f5e5bc9c3"
+        ))
+
     def test_control0_type_write_44e1cc_oracle_bytes(self):
         # mov dword ptr ds:0x692f70,4 - control zero type-4 immediate activation
         self.assert_bytes_at_va(0x0044E1CC, bytes.fromhex("c7 05 70 2f 69 00 04"))

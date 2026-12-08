@@ -3001,6 +3001,7 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
             "race_session_entry_state byte67db2a=1 dword71be78=0 word61b262=2",
             "race_session_entry_copy count=39 stride=0x606 fields=0,2,10 target=0x645d10",
             "race_session_entry_prepare FUN_00481050 controlled=1",
+            "control_registration44e120 draw=0x481250 action=0x483730 fallback=0x480d60 modebyte=0xb genuine=FUN_0044e0e0",
             "race_session_control index=1 type=17 id=25 left=359 top=400 right=389 bottom=428 key=112 image=1",
             "race_session_control index=9 type=9 id=7 left=580 top=400 right=634 bottom=430 key=0",
             "race_session_control index=16 type=4 id=29 left=580 top=429 right=610 bottom=459 key=16397",
