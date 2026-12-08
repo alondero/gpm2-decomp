@@ -4353,6 +4353,9 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.resource_string_user = in->resource_string_user;
         display_in.image_draw_hook = in->image_draw_hook;
         display_in.image_draw_user = in->image_draw_user;
+        display_in.driver_meta6adb20 = in->driver_meta6adb20;
+        display_in.driver_names6b1620 = in->driver_names6b1620;
+        display_in.driver_fallback6b3940 = in->driver_fallback6b3940;
         out->consumer_calls++;
         if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
             return -1;
@@ -4362,6 +4365,13 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         out->consumer_rectangle_update_calls = display_out.rectangle_update_calls;
         out->consumer_image_draw_calls = display_out.image_draw_calls;
         out->consumer_dispatch_entered = display_out.dispatch_entered;
+        out->consumer_message_kind = display_out.message_kind;
+        out->consumer_resource_id = display_out.resource_string_id;
+        out->consumer_resource_length = display_out.resource_text_length;
+        out->consumer_resource_hook_calls = display_out.resource_hook_calls;
+        out->consumer_driver_name_length = display_out.render_driver_name != 0
+            ? (int32_t)strlen((const char *)display_out.render_driver_name) : 0;
+        out->consumer_render_driver_name = display_out.render_driver_name;
     }
     return 1;
 }
@@ -5213,6 +5223,16 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             state_out.normal.lap_compose.finish.message_history.consumer_image_draw_calls;
         out->lap_message_rectangle_update_calls +=
             state_out.normal.lap_compose.finish.message_history.consumer_rectangle_update_calls;
+        out->lap_message_consumer_calls +=
+            state_out.normal.lap_compose.finish.message_history.consumer_calls;
+        if (state_out.normal.lap_compose.finish.message_history.consumer_calls != 0) {
+            out->lap_message_kind = state_out.normal.lap_compose.finish.message_history.consumer_message_kind;
+            out->lap_message_resource_id = state_out.normal.lap_compose.finish.message_history.consumer_resource_id;
+            out->lap_message_resource_length = state_out.normal.lap_compose.finish.message_history.consumer_resource_length;
+            out->lap_message_driver_name_length = state_out.normal.lap_compose.finish.message_history.consumer_driver_name_length;
+        }
+        out->lap_message_resource_hook_calls +=
+            state_out.normal.lap_compose.finish.message_history.consumer_resource_hook_calls;
         if (state_out.normal.lap_compose.core.raw_wear_applied != 0) {
             out->lap_raw_wear_applied += state_out.normal.lap_compose.core.raw_wear_applied;
             out->lap_raw_wear_rand_calls += state_out.normal.lap_compose.core.raw_wear_rand_calls;
@@ -5304,6 +5324,7 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->clock_message_display_resource_hook_calls = clock_out.message_display_resource_hook_calls;
         out->clock_message_display_image_draw_calls = clock_out.message_display_image_draw_calls;
         out->clock_message_display_rectangle_update_calls = clock_out.message_display_rectangle_update_calls;
+        out->clock_message_display_driver_name_length = clock_out.message_display_driver_name_length;
     }
     if (in->frame_tail != 0) {
         gpm2_race_frame_tail_out_t tail_out;
@@ -6353,6 +6374,8 @@ int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
             out->message_display_resource_hook_calls = display_out.resource_hook_calls;
             out->message_display_image_draw_calls = display_out.image_draw_calls;
             out->message_display_rectangle_update_calls = display_out.rectangle_update_calls;
+            out->message_display_driver_name_length = display_out.render_driver_name != 0
+                ? (int32_t)strlen((const char *)display_out.render_driver_name) : 0;
         }
     }
     network_both = in->network_a != 0u && in->network_b != 0u;

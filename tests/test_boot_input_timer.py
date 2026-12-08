@@ -4430,6 +4430,9 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         assert any("resource=0x3ad7" in ln and "reslen=17" in ln and "reshook=1" in ln for ln in display_lines), (
             f"first-finisher display did not load its genuine resource text: {display_lines[-3:]}"
         )
+        assert any(re.search(r"driverlen=([1-9][0-9]*)", ln) for ln in display_lines), (
+            f"first-finisher display did not resolve a nonempty career driver name: {display_lines[-3:]}"
+        )
         assert "race_message_image52e910" in text and "draws=1" in text and "rectangle=1" in text
         image_decode_lines = [ln for ln in text.splitlines() if "race_message_image_decode52e910" in ln]
         assert any(r"file=tvs\end" in ln and " result=1 " in ln for ln in image_decode_lines), image_decode_lines[-3:]

@@ -1312,6 +1312,9 @@ typedef struct {
     void *resource_string_user;
     gpm2_image_draw_hook52e910 image_draw_hook;
     void *image_draw_user;
+    const uint8_t *driver_meta6adb20;
+    const uint8_t *driver_names6b1620;
+    const uint8_t *driver_fallback6b3940;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1328,6 +1331,12 @@ typedef struct {
     int32_t consumer_rectangle_update_calls;
     int32_t consumer_image_draw_calls;
     int32_t consumer_dispatch_entered;
+    int32_t consumer_message_kind;
+    int32_t consumer_resource_id;
+    int32_t consumer_resource_length;
+    int32_t consumer_resource_hook_calls;
+    int32_t consumer_driver_name_length;
+    const uint8_t *consumer_render_driver_name;
 } gpm2_race_message_history_append52e550_out_t;
 
 /* FUN_0052e910 message-history display consumer state. */
@@ -2554,6 +2563,7 @@ typedef struct {
     int32_t message_display_resource_hook_calls;
     int32_t message_display_image_draw_calls;
     int32_t message_display_rectangle_update_calls;
+    int32_t message_display_driver_name_length;
 } gpm2_race_frame_clock_out_t;
 
 int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
@@ -3503,6 +3513,12 @@ typedef struct {
     int32_t qualifying_table_count;
     int32_t lap_message_image_draw_calls;
     int32_t lap_message_rectangle_update_calls;
+    int32_t lap_message_consumer_calls;
+    int32_t lap_message_kind;
+    int32_t lap_message_resource_id;
+    int32_t lap_message_resource_length;
+    int32_t lap_message_resource_hook_calls;
+    int32_t lap_message_driver_name_length;
     int32_t lap_raw_wear_applied;
     int32_t lap_raw_wear_rand_calls;
     int32_t lap_pre_service_queue_events;
@@ -3553,6 +3569,7 @@ typedef struct {
     int32_t clock_message_display_resource_hook_calls;
     int32_t clock_message_display_image_draw_calls;
     int32_t clock_message_display_rectangle_update_calls;
+    int32_t clock_message_display_driver_name_length;
     int32_t tail_screen_gate_reads;
     int32_t tail_shutdown_flag_steps;
     int32_t tail_shutdown_close_events;

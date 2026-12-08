@@ -9442,6 +9442,9 @@ static void gpm2_boot_race_tick(void) {
     display_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
     display_in.image_draw_hook = gpm2_boot_message_image_draw52e910;
     display_in.image_draw_user = display_in.resource_string_user;
+    display_in.driver_meta6adb20 = &gpm2_input.driver_records[0][0];
+    display_in.driver_names6b1620 = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+    display_in.driver_fallback6b3940 = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9669,6 +9672,9 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
         lap_message_history_in.image_draw_hook = gpm2_boot_message_image_draw52e910;
         lap_message_history_in.image_draw_user = lap_message_history_in.resource_string_user;
+        lap_message_history_in.driver_meta6adb20 = &gpm2_input.driver_records[0][0];
+        lap_message_history_in.driver_names6b1620 = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+        lap_message_history_in.driver_fallback6b3940 = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -9907,7 +9913,7 @@ static void gpm2_boot_race_tick(void) {
                           out.tail_interactive_shutdown_steps);
     }
     if (out.clock_message_display_calls != 0) {
-        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d handler=0x%x resource=0x%x reslen=%d reshook=%d genuine=head controlled=display",
+        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d handler=0x%x resource=0x%x reslen=%d reshook=%d genuine=head controlled=display driverlen=%d",
                           gpm2_input.race_tick_count,
                           out.clock_message_display_count_after,
                           out.clock_message_display_empty_helper_calls,
@@ -9916,7 +9922,17 @@ static void gpm2_boot_race_tick(void) {
                           (unsigned int)gpm2_input.dword695f00,
                           (unsigned int)out.clock_message_display_resource_id,
                           out.clock_message_display_resource_length,
-                          out.clock_message_display_resource_hook_calls);
+                          out.clock_message_display_resource_hook_calls,
+                          out.clock_message_display_driver_name_length);
+    }
+    if (out.lap_message_consumer_calls != 0) {
+        gpm2_input_tracef("race_message_display52e910 lane=immediate tick=%d kind=%d resource=0x%x reslen=%d reshook=%d driverlen=%d",
+                          gpm2_input.race_tick_count,
+                          out.lap_message_kind,
+                          (unsigned int)out.lap_message_resource_id,
+                          out.lap_message_resource_length,
+                          out.lap_message_resource_hook_calls,
+                          out.lap_message_driver_name_length);
     }
     if (out.clock_message_display_image_draw_calls != 0 || out.lap_message_image_draw_calls != 0) {
         gpm2_input_tracef("race_message_image52e910 tick=%d draws=%d rectangle=%d file=genuine",
