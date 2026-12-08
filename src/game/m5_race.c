@@ -12481,7 +12481,23 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     }
     st->header_pointer_71b1cc = 0x005b03f0u;
     if (race_ascii_ieq(in->path, "flis\x06" "b.fli")) { st->frame_count_5b08dc = 0x27; out->special_6b_path = 1; }
-    st->active_5b04ac = 1; out->prepare_calls = 1; st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
+    st->active_5b04ac = 1;
+    if (in->first_frame_decode != 0) {
+        gpm2_frame_decode_in_t decode_in = *in->first_frame_decode;
+        decode_in.frame_5b04ac = st->active_5b04ac;
+        decode_in.blit_flags = (uint8_t)in->flags;
+        if (in->sound_open != 0 && in->sound_open->state != 0) {
+            decode_in.flag_5b03e8 = in->sound_open->state->handle_5b03e8;
+            decode_in.end_5b08d8 = (uint32_t)in->sound_open->state->end_frame_5b08d8;
+            decode_in.delay_5b04a4 = (uint32_t)in->sound_open->state->event_count_5b04a4;
+        }
+        out->first_frame_decode_calls = 1;
+        gpm2_frame_decode(&decode_in, &out->first_frame_decode);
+        st->active_5b04ac = out->first_frame_decode.frame_out;
+    } else {
+        out->prepare_calls = 1;
+    }
+    st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
     out->start_calls = 1; out->start_result = in->start_result;
     return in->start_result == 1 ? 1 : 0;
 }

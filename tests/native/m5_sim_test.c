@@ -16086,6 +16086,7 @@ static void test_media_play_open_sound4ed300(void) {
     gpm2_media_bitmap_state_t bitmap_state;
     gpm2_test_bitmap_fixture_t bitmap_file;
     gpm2_bitmap_finish_in_t bitmap_finish;
+    gpm2_frame_decode_in_t first_frame;
     static const uint8_t bitmap_palette[4] = {1,2,3,0};
     memset(header, 0, sizeof(header));
     memset(&media_state, 0, sizeof(media_state));
@@ -16145,6 +16146,9 @@ static void test_media_play_open_sound4ed300(void) {
     in.sound_open = &sound_in;
     in.bitmap_finish = &bitmap_finish;
     in.palette_5b04d0 = bitmap_palette;
+    memset(&first_frame, 0, sizeof(first_frame));
+    first_frame.validate_result = 0; first_frame.header0 = 0x10; first_frame.header1 = 0xf1fa;
+    in.first_frame_decode = &first_frame;
     CHECK(gpm2_media_play_open(&in, &out) == 1);
     CHECK(out.decoder_calls == 0 && out.sound_open_calls == 1 && out.sound_open_result == 1);
     CHECK(sound_state.end_frame_5b08d8 == 4 && sound_state.event_count_5b04a4 == 1);
@@ -16155,6 +16159,8 @@ static void test_media_play_open_sound4ed300(void) {
     CHECK(bitmap_state.dc_5b03e0 == 0x100 && bitmap_state.bitmap_5b04c0 == 0x200 && bitmap_state.bits_5b0480 == 0x300);
     CHECK(media_state.copy_5b03d8 == 0x300);
     CHECK(bitmap_file.set_color_args[0] == 0x100 && bitmap_file.set_color_args[2] == 0x100 && bitmap_file.set_color_args[3] == (uint32_t)bitmap_palette);
+    CHECK(out.first_frame_decode_calls == 1 && out.first_frame_decode.result == 0 && out.first_frame_decode.blit_kind == 0x52);
+    CHECK(media_state.active_5b04ac == 2 && out.prepare_calls == 0);
 
     memset(&out, 0, sizeof(out));
     memset(&sound_state, 0, sizeof(sound_state));
