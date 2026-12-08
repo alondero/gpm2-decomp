@@ -9656,6 +9656,7 @@ static gpm2_bitmap_finish_in_t message_bitmap_finish_in;
 static uint8_t message_media_header[0x88];
 static gpm2_boot_media_file4edbb0_t message_media_file;
 static uint8_t message_palette_entries[256 * 4];
+static uint8_t message_system_palette_entries[256 * 4];
 static uint8_t message_media_frame_header[16];
 static uint8_t message_media_chunk_data[0x10000];
 
@@ -9680,13 +9681,48 @@ static void gpm2_boot_message_media_close_sound4ee530(uint32_t handle, void *use
     gpm2_input_tracef("race_media_sound4ee530 close handle=%u", (unsigned)handle);
 }
 
-static void gpm2_boot_message_media_final_callback4edd10(uint32_t callback, void *user) {
-    (void)user;
-    gpm2_input_tracef("race_media_cleanup4edd10 final_callback=%x controlled=FUN_0052f3b0", (unsigned)callback);
+typedef struct {
+    gpm2_media_close52f3b0_in_t close;
+    gpm2_ui_palette_rect_fill_in_t rect_fill;
+    gpm2_ui_window_blit_in_t window_blit;
+    gpm2_ui_window_region_update_in_t region_update;
+} gpm2_boot_message_close52f3b0_context_t;
+
+static void gpm2_boot_message_close52f3b0_input(gpm2_boot_message_close52f3b0_context_t *context) {
+    memset(context, 0, sizeof(*context));
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_get_palette(gpm2_input.state->platform, message_system_palette_entries);
+    }
+    context->rect_fill.system_palette_entries = message_system_palette_entries;
+    context->rect_fill.field_713cf4 = 1;
+    context->rect_fill.wing_target_6f7380 = 1;
+    context->rect_fill.create_brush_result = 1;
+    context->rect_fill.delete_object_result = 1;
+    context->window_blit.selected_window_index = (int32_t)gpm2_input.dword71b33c;
+    context->window_blit.ui_records = gpm2_input.ui_window_records;
+    context->window_blit.ui_record_count = 7;
+    context->window_blit.field_713cf4 = 1;
+    context->window_blit.wing_source_6f7380 = 1;
+    context->window_blit.getdc_result = 1;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        context->window_blit.bitblt_hook = gpm2_boot_message_present52e910;
+        context->window_blit.bitblt_user = gpm2_input.state->platform;
+    }
+    context->region_update.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
+    context->region_update.strncmp_result = 0;
+    context->region_update.field_7153fc = &gpm2_input.byte7153fc;
+    gpm2_input.race_event_ui_state.field_695f00 = gpm2_input.dword695f00;
+    gpm2_input.race_event_ui_state.control_count = (uint32_t)gpm2_input.control_count;
+    context->close.rect_fill = &context->rect_fill;
+    context->close.rectangle_blit = &context->window_blit;
+    context->close.window_region_update = &context->region_update;
+    context->close.ui_state = &gpm2_input.race_event_ui_state;
+    context->close.resume_flag638cf4 = &gpm2_input.dword638cf4;
 }
 
 static void gpm2_boot_message_media_fill_cleanup4edd10(gpm2_media_sound_close_in_t *sound_close_in,
-                                                          gpm2_timer_cleanup_in_t *cleanup_in) {
+                                                          gpm2_timer_cleanup_in_t *cleanup_in,
+                                                          const gpm2_media_close52f3b0_in_t *close52f3b0_in) {
     memset(sound_close_in, 0, sizeof(*sound_close_in));
     memset(cleanup_in, 0, sizeof(*cleanup_in));
     sound_close_in->handle_5b03e8 = &message_media_sound_state.handle_5b03e8;
@@ -9695,12 +9731,12 @@ static void gpm2_boot_message_media_fill_cleanup4edd10(gpm2_media_sound_close_in
     sound_close_in->user = &message_media_sound_file;
     cleanup_in->header_pointer_71b1cc = &message_media_state.header_pointer_71b1cc;
     cleanup_in->window_6e932c = gpm2_input.dword6e932c;
-    cleanup_in->value_5b03e4 = message_media_file.handle != 0 ? 1u : 0u;
+    cleanup_in->value_5b03e4 = (uint32_t)(uintptr_t)message_media_file.handle;
     cleanup_in->kill_timer_hook = gpm2_boot_message_media_kill_timer4edd10;
     cleanup_in->animation_close_hook = gpm2_boot_message_media_close_animation4edd10;
     cleanup_in->sound_close = sound_close_in;
     cleanup_in->final_callback = message_media_state.callback_5b047c;
-    cleanup_in->final_callback_hook = gpm2_boot_message_media_final_callback4edd10;
+    cleanup_in->close52f3b0 = close52f3b0_in;
     cleanup_in->user = &message_media_file;
 }
 
@@ -9711,13 +9747,15 @@ static void gpm2_boot_message_media_timer31(void) {
     gpm2_timer_frame_out_t timer_out;
     gpm2_media_sound_close_in_t sound_close_in;
     gpm2_timer_cleanup_in_t cleanup_in;
+    gpm2_boot_message_close52f3b0_context_t close_context;
     if (message_media_state.callback_5b047c == 0 || message_media_state.field_5b04b4 != 0) {
         return;
     }
     memset(&decode_in, 0, sizeof(decode_in));
     memset(&offset_in, 0, sizeof(offset_in));
     memset(&timer_in, 0, sizeof(timer_in));
-    gpm2_boot_message_media_fill_cleanup4edd10(&sound_close_in, &cleanup_in);
+    gpm2_boot_message_close52f3b0_input(&close_context);
+    gpm2_boot_message_media_fill_cleanup4edd10(&sound_close_in, &cleanup_in, &close_context.close);
     decode_in.frame_header = message_media_frame_header;
     decode_in.read_hook = gpm2_boot_media_file_read4edbb0;
     decode_in.user = &message_media_file;
@@ -9748,6 +9786,13 @@ static void gpm2_boot_message_media_timer31(void) {
                       (unsigned)timer_out.frame_out, timer_out.first_decode_events,
                       timer_out.second_decode_events, timer_out.cleanup_events,
                       timer_out.first_decode.result);
+    if (timer_out.cleanup_detail.close52f3b0.fill_calls != 0) {
+        gpm2_input_tracef("race_media_close52f3b0 rectblit=%d region=%d refresh=%d resume=%d genuine=FUN_0052f3b0",
+                          timer_out.cleanup_detail.close52f3b0.rectangle_window_blit_calls,
+                          timer_out.cleanup_detail.close52f3b0.region_update_calls,
+                          timer_out.cleanup_detail.close52f3b0.screen_refresh_calls,
+                          timer_out.cleanup_detail.close52f3b0.resume_calls);
+    }
 }
 
 static void gpm2_boot_race_tick(void) {
@@ -9769,6 +9814,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_frame_decode_in_t message_media_first_frame_in;
     gpm2_media_sound_close_in_t message_media_sound_close_in;
     gpm2_timer_cleanup_in_t message_media_cleanup_in;
+    gpm2_boot_message_close52f3b0_context_t message_media_close_context;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9860,7 +9906,9 @@ static void gpm2_boot_race_tick(void) {
     message_media_open_in.bitmap_finish = &message_bitmap_finish_in;
     message_media_open_in.timer_start = &message_media_timer_start_in;
     message_media_open_in.first_frame_decode = &message_media_first_frame_in;
-    gpm2_boot_message_media_fill_cleanup4edd10(&message_media_sound_close_in, &message_media_cleanup_in);
+    gpm2_boot_message_close52f3b0_input(&message_media_close_context);
+    gpm2_boot_message_media_fill_cleanup4edd10(&message_media_sound_close_in, &message_media_cleanup_in,
+                                               &message_media_close_context.close);
     message_media_open_in.initial_cleanup = &message_media_cleanup_in;
     memset(message_palette_entries, 0, sizeof(message_palette_entries));
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {

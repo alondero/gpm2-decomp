@@ -16112,6 +16112,107 @@ static void test_media_final_callback4edd10(uint32_t callback,void *user){
  test_media_close_event((gpm2_test_media_close_fixture_t *)user,4,callback,0);
 }
 
+static void test_media_close_callback52f3b0(void) {
+    uint8_t palette[0x400];
+    uint8_t records[GPM2_UI_RECORD_STRIDE];
+    gpm2_ui_palette_rect_fill_in_t rect_fill;
+    gpm2_ui_window_blit_in_t window_blit;
+    gpm2_ui_window_region_update_in_t region_update;
+    gpm2_ui_state_t ui_state;
+    uint32_t resume_flag;
+    gpm2_media_close52f3b0_in_t close_in;
+    gpm2_media_close52f3b0_out_t close_out;
+    uint32_t header_active;
+    uint32_t sound_handle;
+    int32_t sound_end;
+    gpm2_test_media_close_fixture_t fixture;
+    gpm2_media_sound_close_in_t sound_close;
+    gpm2_timer_cleanup_in_t cleanup_in;
+    gpm2_media_state_t media_state;
+    gpm2_timer_frame_in_t timer_in;
+    gpm2_timer_frame_out_t timer_out;
+    memset(palette, 0, sizeof(palette));
+    memset(records, 0, sizeof(records));
+    memset(&rect_fill, 0, sizeof(rect_fill));
+    memset(&window_blit, 0, sizeof(window_blit));
+    memset(&region_update, 0, sizeof(region_update));
+    memset(&ui_state, 0, sizeof(ui_state));
+    memset(&close_in, 0, sizeof(close_in));
+    palette[10 * 4] = 0x11;
+    palette[10 * 4 + 1] = 0x22;
+    palette[10 * 4 + 2] = 0x33;
+    rect_fill.system_palette_entries = palette;
+    rect_fill.field_713cf4 = 1;
+    rect_fill.wing_target_6f7380 = 2;
+    rect_fill.create_brush_result = 3;
+    rect_fill.delete_object_result = 1;
+    window_blit.selected_window_index = 0;
+    window_blit.ui_records = records;
+    window_blit.ui_record_count = 1;
+    window_blit.field_713cf4 = 1;
+    window_blit.wing_source_6f7380 = 2;
+    window_blit.getdc_result = 1;
+    ui_state.field_695f00 = 0x52c400;
+    ui_state.control_count = 2;
+    ui_state.field_717608 = 9;
+    resume_flag = 1;
+    close_in.rect_fill = &rect_fill;
+    close_in.rectangle_blit = &window_blit;
+    close_in.window_region_update = &region_update;
+    close_in.ui_state = &ui_state;
+    close_in.resume_flag638cf4 = &resume_flag;
+    CHECK(gpm2_media_close_callback52f3b0(&close_in, &close_out) == 1);
+    CHECK(close_out.order[0] == 0x427b70 && close_out.order[1] == 0x44d6a0 &&
+          close_out.order[2] == 0x411d80 && close_out.order[3] == 0x44ead0 &&
+          close_out.order[4] == 0x4875a0);
+    CHECK(close_out.fill_args[0] == 0x115 && close_out.fill_args[1] == 0x25 &&
+          close_out.fill_args[2] == 0x140 && close_out.fill_args[3] == 0xc8 &&
+          close_out.fill_args[4] == 10);
+    CHECK(close_out.rect_args[0] == 0x115 && close_out.rect_args[1] == 0x25 &&
+          close_out.rect_args[2] == 0x140 && close_out.rect_args[3] == 0xc8);
+    CHECK(close_out.region_args[0] == 0x71c760 && close_out.region_args[1] == 0x104);
+    CHECK(close_out.fill_calls == 1 && close_out.rectangle_update_calls == 1 &&
+          close_out.rectangle_window_blit_calls == 1 && close_out.region_update_calls == 1 &&
+          close_out.screen_refresh_calls == 1 && close_out.resume_entry_calls == 1 &&
+          close_out.resume_calls == 1);
+    CHECK(ui_state.field_717608 == 0);
+
+    header_active = 1;
+    sound_handle = 7;
+    sound_end = 9;
+    memset(&fixture, 0, sizeof(fixture));
+    memset(&sound_close, 0, sizeof(sound_close));
+    sound_close.handle_5b03e8 = &sound_handle;
+    sound_close.end_frame_5b08d8 = &sound_end;
+    sound_close.close_hook = test_media_close_sound4ee530;
+    sound_close.user = &fixture;
+    memset(&cleanup_in, 0, sizeof(cleanup_in));
+    cleanup_in.header_pointer_71b1cc = &header_active;
+    cleanup_in.window_6e932c = 0x555;
+    cleanup_in.value_5b03e4 = 0x777;
+    cleanup_in.kill_timer_hook = test_media_kill_timer4edd10;
+    cleanup_in.animation_close_hook = test_media_close_animation4edd10;
+    cleanup_in.sound_close = &sound_close;
+    cleanup_in.final_callback = 0x52f3b0;
+    cleanup_in.close52f3b0 = &close_in;
+    cleanup_in.user = &fixture;
+    memset(&media_state, 0, sizeof(media_state));
+    media_state.active_5b04ac = 2;
+    media_state.frame_count_5b08dc = 1;
+    memset(&timer_in, 0, sizeof(timer_in));
+    timer_in.state = &media_state;
+    timer_in.cleanup = &cleanup_in;
+    gpm2_timer_frame_callback(&timer_in, &timer_out);
+    CHECK(timer_out.finish_events == 1 && timer_out.cleanup_detail.final_callback_events == 1 &&
+          timer_out.cleanup_detail.close52f3b0.fill_calls == 1 &&
+          timer_out.cleanup_detail.close52f3b0.rectangle_window_blit_calls == 1 &&
+          timer_out.cleanup_detail.close52f3b0.region_update_calls == 1 &&
+          timer_out.cleanup_detail.close52f3b0.screen_refresh_calls == 1 &&
+          timer_out.cleanup_detail.close52f3b0.resume_calls == 1);
+    CHECK(media_state.field_5b04b4 == 1 && header_active == 0 && sound_end == 0 && sound_handle == 7 && fixture.count == 3);
+    CHECK(fixture.events[0] == 1 && fixture.events[1] == 2 && fixture.events[2] == 3);
+}
+
 static void test_media_play_open_sound4ed300(void) {
     uint8_t header[0x88];
     gpm2_media_state_t media_state;
@@ -21601,6 +21702,7 @@ int main(void) {
     test_race_message_display_text52e910();
     test_race_message_display_generic52e910();
     test_media_sound_open4ee2b0();
+    test_media_close_callback52f3b0();
     test_media_play_open_sound4ed300();
     test_media_fli_open4edbb0();
     test_race_message_display_kinde52e910();

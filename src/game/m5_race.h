@@ -1400,8 +1400,31 @@ typedef uint32_t (*gpm2_wing_set_dib_color_table_hook)(uint32_t dc, uint32_t sta
 typedef struct{uint32_t handle;uint32_t *handle_5b03e8;int32_t *end_frame_5b08d8;gpm2_media_close_handle_hook close_hook;void *user;}gpm2_media_sound_close_in_t;
 typedef struct{int32_t close_events;uint32_t end_out;int32_t end_write_events;}gpm2_media_sound_close_out_t;
 void gpm2_media_sound_close4ee530(const gpm2_media_sound_close_in_t *in,gpm2_media_sound_close_out_t *out);
-typedef struct{uint32_t flag_71b1cc;uint32_t *header_pointer_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;gpm2_media_kill_timer_hook kill_timer_hook;gpm2_media_close_handle_hook animation_close_hook;const gpm2_media_sound_close_in_t *sound_close;uint32_t final_callback;gpm2_media_final_callback_hook final_callback_hook;void *user;}gpm2_timer_cleanup_in_t;
-typedef struct{int32_t close_events;int32_t free_events;uint32_t flag_out;int32_t helper4ee530_events;int32_t final_callback_events;uint32_t killtimer_args[2];uint32_t animation_close_arg;}gpm2_timer_cleanup_out_t;
+typedef struct {
+    const gpm2_ui_palette_rect_fill_in_t *rect_fill;
+    const gpm2_ui_window_blit_in_t *rectangle_blit;
+    const gpm2_ui_window_region_update_in_t *window_region_update;
+    gpm2_ui_state_t *ui_state;
+    const uint32_t *resume_flag638cf4;
+} gpm2_media_close52f3b0_in_t;
+typedef struct {
+    int32_t fill_calls;
+    int32_t rectangle_update_calls;
+    int32_t rectangle_forward_calls;
+    int32_t rectangle_window_blit_calls;
+    uint32_t rectangle_window_handle;
+    int32_t region_update_calls;
+    int32_t screen_refresh_calls;
+    int32_t resume_entry_calls;
+    int32_t resume_calls;
+    uint32_t order[5];
+    uint32_t fill_args[5];
+    uint32_t rect_args[4];
+    uint32_t region_args[2];
+} gpm2_media_close52f3b0_out_t;
+int32_t gpm2_media_close_callback52f3b0(const gpm2_media_close52f3b0_in_t *in,gpm2_media_close52f3b0_out_t *out);
+typedef struct{uint32_t flag_71b1cc;uint32_t *header_pointer_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;gpm2_media_kill_timer_hook kill_timer_hook;gpm2_media_close_handle_hook animation_close_hook;const gpm2_media_sound_close_in_t *sound_close;uint32_t final_callback;gpm2_media_final_callback_hook final_callback_hook;const gpm2_media_close52f3b0_in_t *close52f3b0;void *user;}gpm2_timer_cleanup_in_t;
+typedef struct{int32_t close_events;int32_t free_events;uint32_t flag_out;int32_t helper4ee530_events;int32_t final_callback_events;uint32_t killtimer_args[2];uint32_t animation_close_arg;int32_t close52f3b0_result;gpm2_media_close52f3b0_out_t close52f3b0;}gpm2_timer_cleanup_out_t;
 void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out);
 typedef struct {
     gpm2_media_bitmap_state_t *state;

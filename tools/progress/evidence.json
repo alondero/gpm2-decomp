@@ -23582,15 +23582,15 @@
     "title": "network menu keys"
   },
   "0052f3b0": {
-    "area": "User interface",
+    "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave354_practice_screen52f3b0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_practice_screen52f3b0",
-      "test_wave354_small_wrappers"
+      "gpm2_media_close_callback52f3b0",
+      "test_media_close_callback52f3b0"
     ],
-    "title": "practice screen setup"
+    "title": "Message-media close callback"
   },
   "0052f410": {
     "area": "Network play",

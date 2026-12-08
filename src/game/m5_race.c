@@ -4173,67 +4173,117 @@ static int32_t race_message_display_rectangle52e910(const gpm2_race_message_disp
     return 1;
 }
 
-static int32_t race_message_media_close52f3b0(const gpm2_race_message_display52e910_in_t *in,
-                                                gpm2_race_message_display52e910_out_t *out) {
+int32_t gpm2_media_close_callback52f3b0(const gpm2_media_close52f3b0_in_t *in,
+                                        gpm2_media_close52f3b0_out_t *out) {
     gpm2_ui_palette_rect_fill_out_t fill_out;
+    gpm2_ui_rectangle_blit_forward_out_t forward_out;
+    gpm2_ui_window_blit_out_t window_out;
     gpm2_ui_window_region_update_out_t region_out;
     gpm2_ui_screen_refresh_events_t refresh_out;
     gpm2_stateful_small_wrappers_in_t resume_in;
     gpm2_stateful_small_wrappers_out_t resume_out;
     int32_t result;
-    if (in->media_rect_fill == 0 || in->media_window_region_update == 0 ||
-        in->media_ui_state == 0 || in->media_resume_flag638cf4 == 0) {
+    if (in == 0 || out == 0 || in->rect_fill == 0 ||
+        in->window_region_update == 0 || in->ui_state == 0 ||
+        in->resume_flag638cf4 == 0) {
         return -1;
     }
-    out->media_close_calls++;
-    out->media_close_order[0] = 0x427b70;
-    out->media_close_fill_args[0] = 0x115;
-    out->media_close_fill_args[1] = 0x25;
-    out->media_close_fill_args[2] = 0x140;
-    out->media_close_fill_args[3] = 0xc8;
-    out->media_close_fill_args[4] = 10;
+    memset(out, 0, sizeof(*out));
+    out->order[0] = 0x427b70;
+    out->fill_args[0] = 0x115;
+    out->fill_args[1] = 0x25;
+    out->fill_args[2] = 0x140;
+    out->fill_args[3] = 0xc8;
+    out->fill_args[4] = 10;
     result = gpm2_ui_palette_rect_fill(0x115, 0x25, 0x140, 0xc8, 10,
-                                       in->media_rect_fill, &fill_out);
-    out->media_close_fill_calls++;
+                                       in->rect_fill, &fill_out);
+    out->fill_calls++;
     if (result < 0) {
         return -1;
     }
-    out->media_close_order[1] = 0x44d6a0;
-    out->media_close_rect_args[0] = 0x115;
-    out->media_close_rect_args[1] = 0x25;
-    out->media_close_rect_args[2] = 0x140;
-    out->media_close_rect_args[3] = 0xc8;
-    out->media_close_rectangle_update_calls++;
-    result = race_message_display_rectangle52e910(in, out);
+    out->order[1] = 0x44d6a0;
+    out->rect_args[0] = 0x115;
+    out->rect_args[1] = 0x25;
+    out->rect_args[2] = 0x140;
+    out->rect_args[3] = 0xc8;
+    result = gpm2_ui_rectangle_blit_forward(0x115, 0x25, 0x140, 0xc8,
+                                            &forward_out);
+    out->rectangle_update_calls++;
+    out->rectangle_forward_calls++;
     if (result < 0) {
         return -1;
     }
-    out->media_close_order[2] = 0x411d80;
-    out->media_close_region_args[0] = 0x71c760;
-    out->media_close_region_args[1] = 0x104;
+    if (in->rectangle_blit != 0) {
+        result = gpm2_ui_window_blit(0x115, 0x25, 0x140, 0xc8,
+                                     in->rectangle_blit, &window_out);
+        if (result < 0) {
+            return -1;
+        }
+        out->rectangle_window_blit_calls = window_out.bitblt_calls;
+        out->rectangle_window_handle = window_out.record_handle;
+    }
+    out->order[2] = 0x411d80;
+    out->region_args[0] = 0x71c760;
+    out->region_args[1] = 0x104;
     result = gpm2_ui_window_region_update(0x71c760, 0x104,
-                                          in->media_window_region_update, &region_out);
-    out->media_close_region_update_calls++;
+                                          in->window_region_update, &region_out);
+    out->region_update_calls++;
     if (result < 0) {
         return -1;
     }
-    out->media_close_order[3] = 0x44ead0;
-    result = gpm2_ui_screen_refresh_entry(0, in->media_ui_state, &refresh_out);
-    out->media_close_screen_refresh_calls++;
+    out->order[3] = 0x44ead0;
+    result = gpm2_ui_screen_refresh_entry(0, in->ui_state, &refresh_out);
+    out->screen_refresh_calls++;
     if (result < 0) {
         return -1;
     }
-    out->media_close_order[4] = 0x4875a0;
-    resume_in.flag_638cf4 = *in->media_resume_flag638cf4;
+    out->order[4] = 0x4875a0;
+    resume_in.flag_638cf4 = *in->resume_flag638cf4;
     result = gpm2_helper4875c0_if_flag(&resume_in, &resume_out);
     if (result < 0) {
         return -1;
     }
-    out->media_close_resume_entry_calls++;
+    out->resume_entry_calls++;
     if (resume_out.helper4875c0_calls != 0) {
-        out->media_close_resume_calls++;
+        out->resume_calls++;
     }
     return 1;
+}
+
+static int32_t race_message_media_close52f3b0(const gpm2_race_message_display52e910_in_t *in,
+                                                gpm2_race_message_display52e910_out_t *out) {
+    gpm2_media_close52f3b0_in_t close_in;
+    gpm2_media_close52f3b0_out_t close_out;
+    int32_t result;
+    int32_t i;
+    memset(&close_in, 0, sizeof(close_in));
+    close_in.rect_fill = in->media_rect_fill;
+    close_in.rectangle_blit = in->rectangle_blit;
+    close_in.window_region_update = in->media_window_region_update;
+    close_in.ui_state = in->media_ui_state;
+    close_in.resume_flag638cf4 = in->media_resume_flag638cf4;
+    out->media_close_calls++;
+    result = gpm2_media_close_callback52f3b0(&close_in, &close_out);
+    for (i = 0; i < 5; i++) {
+        out->media_close_order[i] = close_out.order[i];
+        out->media_close_fill_args[i] = close_out.fill_args[i];
+    }
+    for (i = 0; i < 4; i++) {
+        out->media_close_rect_args[i] = close_out.rect_args[i];
+    }
+    out->media_close_region_args[0] = close_out.region_args[0];
+    out->media_close_region_args[1] = close_out.region_args[1];
+    out->media_close_fill_calls += close_out.fill_calls;
+    out->media_close_rectangle_update_calls += close_out.rectangle_update_calls;
+    out->media_close_region_update_calls += close_out.region_update_calls;
+    out->media_close_screen_refresh_calls += close_out.screen_refresh_calls;
+    out->media_close_resume_entry_calls += close_out.resume_entry_calls;
+    out->media_close_resume_calls += close_out.resume_calls;
+    out->rectangle_update_calls += close_out.rectangle_update_calls;
+    out->rectangle_forward_calls += close_out.rectangle_forward_calls;
+    out->rectangle_window_blit_calls += close_out.rectangle_window_blit_calls;
+    out->rectangle_window_handle = close_out.rectangle_window_handle;
+    return result;
 }
 
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
@@ -14681,7 +14731,9 @@ void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,
  if(in->sound_close!=0){gpm2_media_sound_close_out_t sound_out;gpm2_media_sound_close4ee530(in->sound_close,&sound_out);}
  if(invoke_final){
   out->final_callback_events=1;
-  if(in->final_callback_hook!=0)in->final_callback_hook(in->final_callback,in->user);
+  if(in->final_callback==0x52f3b0u&&in->close52f3b0!=0){
+   out->close52f3b0_result=gpm2_media_close_callback52f3b0(in->close52f3b0,&out->close52f3b0);
+  }else if(in->final_callback_hook!=0)in->final_callback_hook(in->final_callback,in->user);
  }
 }
 
