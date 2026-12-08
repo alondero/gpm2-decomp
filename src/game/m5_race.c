@@ -4082,28 +4082,128 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
     out->other_index = race_record_read_s16(in->table, (int32_t)record + 4);
     out->tick = race_record_read_s16(in->table, (int32_t)record + 6);
     out->dispatch_entered = 1;
-    if (out->message_kind == 0xb) {
-        out->kindb_helper_calls++;
-    } else if (out->message_kind == 0xe) {
-        char filename[100];
-        if (in->fli_current54df40 == 0) {
-            return -1;
+    {
+        const uint8_t *car;
+        int16_t team;
+        uint8_t letter = 0;
+        if (out->message_kind != 0xb && out->message_kind != 0xe) {
+            if (in->car_records == 0 || in->team_records == 0 ||
+                out->car_index < 0 || out->car_index >= GPM2_RACE_CAR_COUNT) {
+                return -1;
+            }
+            car = in->car_records + (uint32_t)out->car_index * GPM2_RACE_CAR_RECORD_SIZE;
+            team = race_record_read_s16(car, 0x24);
+            if (team < 0 || team >= 13) {
+                return -1;
+            }
+            letter = (uint8_t)(in->team_records[(uint32_t)team * 0xe78u + 3u] + 0x41u);
+            sprintf_s(out->image_filename, sizeof(out->image_filename),
+                      "tvs\\tyre%c.pcx", letter);
         }
-        out->kinde_redraw_calls++;
-        out->kinde_fac0_calls++;
-        sprintf_s(filename, sizeof(filename), "flis\\%d%c.fli", out->car_index,
-                (char)(out->other_index + 0x61));
-        out->media_compare_calls++;
-        if (strcmp(filename, in->fli_current54df40) == 0) {
-            return 1;
+        if (out->message_kind == 0xb) {
+            out->kindb_helper_calls++;
+        } else if (out->message_kind == 0xe) {
+            char filename[100];
+            if (in->fli_current54df40 == 0) {
+                return -1;
+            }
+            out->kinde_redraw_calls++;
+            out->kinde_fac0_calls++;
+            sprintf_s(filename, sizeof(filename), "flis\\%d%c.fli", out->car_index,
+                    (char)(out->other_index + 0x61));
+            out->media_compare_calls++;
+            if (strcmp(filename, in->fli_current54df40) == 0) {
+                return 1;
+            }
+            out->media_open_calls++;
+            if (in->media_open_result != 0) {
+                strcpy_s(in->fli_current54df40, 0x100, filename);
+                out->media_copy_writes++;
+                return 1;
+            }
+            out->media_close_calls++;
+        } else {
+            switch (out->message_kind) {
+            case 1:
+            case 2:
+                out->resource_string_id = 0x3ad3;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\end%c.pcx", letter);
+                break;
+            case 3:
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\over%c.pcx", letter);
+                out->resource_string_id = 0x3ad4;
+                out->resource_load_calls++;
+                break;
+            case 4:
+                out->resource_string_id = 0x3ad5;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\pits%c.pcx", letter);
+                break;
+            case 5: {
+                int32_t roll;
+                out->resource_string_id = 0x3ad6;
+                out->resource_load_calls++;
+                if (in->rng == 0) {
+                    return -1;
+                }
+                roll = gpm2_msvc_rand(in->rng);
+                out->generic_rand_rolls++;
+                out->generic_rand_quotient = (roll * 2) / 0x7fff;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          out->generic_rand_quotient == 0 ? "tvs\\spin%c.pcx" : "tvs\\engb%c.pcx",
+                          letter);
+                break;
+            }
+            case 6:
+                out->resource_string_id = 0x3ad7;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\end%c.pcx", letter);
+                break;
+            case 8:
+                out->resource_string_id = 0x3ad8;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\record_%c.pcx", letter);
+                break;
+            case 0xc:
+                out->resource_string_id = 0x3adb;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\stall%c.pcx", letter);
+                break;
+            case 0xf:
+                out->resource_string_id = out->other_index == 0 ? 0x3b37 : 0x3b36;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\over%c.pcx", letter);
+                break;
+            case 0x10:
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\tens%c.pcx", letter);
+                out->resource_string_id = 0x3ad9;
+                out->resource_load_calls++;
+                break;
+            case 7:
+            case 9:
+            case 10:
+                out->resource_string_id = 0x3ad9;
+                out->resource_load_calls++;
+                break;
+            case 0x11:
+                out->resource_string_id = 0x3b04;
+                out->resource_load_calls++;
+                sprintf_s(out->image_filename, sizeof(out->image_filename),
+                          "tvs\\record_%c.pcx", letter);
+                break;
+            default:
+                break;
+            }
         }
-        out->media_open_calls++;
-        if (in->media_open_result != 0) {
-            strcpy_s(in->fli_current54df40, 0x100, filename);
-            out->media_copy_writes++;
-            return 1;
-        }
-        out->media_close_calls++;
     }
     out->next_display_tick = (uint32_t)in->tick_word + 0xc8u;
     race_record_write_u32(in->table, 0x58, out->next_display_tick);
@@ -4172,6 +4272,9 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.tick_word = (uint16_t)in->tick_word;
         display_in.fli_current54df40 = in->fli_current54df40;
         display_in.media_open_result = in->media_open_result;
+        display_in.car_records = in->car_records;
+        display_in.team_records = in->team_records;
+        display_in.rng = in->rng;
         out->consumer_calls++;
         if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
             return -1;
@@ -6148,6 +6251,7 @@ int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
             gpm2_race_message_display52e910_in_t display_in = *in->message_display;
             gpm2_race_message_display52e910_out_t display_out;
             display_in.tick_word = (uint16_t)*in->tick_word;
+            display_in.rng = rng;
             if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
                 return -1;
             }

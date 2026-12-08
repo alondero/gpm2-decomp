@@ -6911,6 +6911,71 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "33c066a1bcd3660005c8000000a328da67000fbf052cda670085c00f850900000066c7052cda67000100e920000000"
         ))
 
+    def test_message_display52e910_generic_selection_bytes(self):
+        # Generic display-dispatch selection. The entry fragment proves the
+        # car stride 0x606, car+0x24 team lookup, team stride 0xe78, byte
+        # team+3 plus 0x41 filename letter, and the default tyre image that
+        # is unconditional after the kind-0xb/0xe pre-intercepts.
+        self.assert_bytes_at_va(0x0052EA77, bytes.fromhex(
+            "c6 45 9c 00 8b 85 7c ff ff ff 8b c8 c1 e0 09 03 c1 03 c1 8d 04 40 8b 0d a8 8b 63 00"
+            "0f bf 44 08 24 8b c8 8d 04 c0 8d 04 81 8d 04 80 8d 04 80 03 c1 8a 04 85 33 eb 69 00"
+            "25 ff 00 00 00 83 c0 41 50 68 78 c6 71 00 8d 45 88 50 e8 fe b0 00 00 83 c4 0c"
+            "8b 45 84 89 85 48 ff ff ff e9 56 06 00 00"
+        ))
+        # The generic dispatcher decrements the kind once, accepts indexes
+        # through 0x10 (original kinds 1..0x11), and uses this in-text jump
+        # table. Entries prove shared kind 1/2 and 7/9/10 lanes, render-only
+        # entries for pre-intercepted kinds 0xb/0xe and generic kind 0xd, the
+        # conditional kind-0xf lane and distinct kind-0x10/0x11 targets.
+        self.assert_bytes_at_va(0x0052F12D, bytes.fromhex(
+            "ff 8d 48 ff ff ff 83 bd 48 ff ff ff 10 0f 87 51 00 00 00"
+            "8b 85 48 ff ff ff ff 24 85 4d f1 52 00"
+        ))
+        self.assert_bytes_at_va(0x0052F14D, bytes.fromhex(
+            "d7 ea 52 00 d7 ea 52 00 94 eb 52 00 1f ec 52 00 aa ec 52 00"
+            "9f ed 52 00 8e ef 52 00 2a ee 52 00 8e ef 52 00 8e ef 52 00"
+            "91 f1 52 00 cb ef 52 00 91 f1 52 00 91 f1 52 00 56 f0 52 00"
+            "40 ef 52 00 b5 ee 52 00"
+        ))
+        # Kind 5 consumes exactly one rand() result, doubles it, signed-divides
+        # by 0x7fff and branches on zero/nonzero.
+        self.assert_bytes_at_va(0x0052ECE2, bytes.fromhex(
+            "e8 d1 ae 00 00 03 c0 b9 ff 7f 00 00 99 f7 f9 85 c0 0f 85 53 00 00 00"
+        ))
+        # Kind 0x10 formats the tens image and then falls through into the
+        # shared kind 7/9/10 resource load for 0x3ad9.
+        self.assert_bytes_at_va(0x0052EF7C, bytes.fromhex(
+            "50 68 10 c7 71 00 8d 45 88 50 e8 39 ac 00 00 83 c4 0c"
+            "68 ff 00 00 00 68 e0 ac 6d 00 68 d9 3a 00 00"
+        ))
+        for va, resource_id in (
+            (0x0052EAE1, 0x3AD3), (0x0052EBEC, 0x3AD4),
+            (0x0052EC29, 0x3AD5), (0x0052ECB4, 0x3AD6),
+            (0x0052EDA9, 0x3AD7), (0x0052EE34, 0x3AD8),
+            (0x0052EEBF, 0x3B04), (0x0052EF98, 0x3AD9),
+            (0x0052EFD5, 0x3ADB), (0x0052F06A, 0x3B36),
+            (0x0052F0A7, 0x3B37),
+        ):
+            self.assert_bytes_at_va(va, bytes([0x68]) + resource_id.to_bytes(4, "little"))
+        for va, constant in (
+            (0x0052EAB8, 0x71C678), (0x0052EB7E, 0x71C688),
+            (0x0052EBD1, 0x71C698), (0x0052EC94, 0x71C6A8),
+            (0x0052ED36, 0x71C6B8), (0x0052ED89, 0x71C6C8),
+            (0x0052EE14, 0x71C6D8), (0x0052EE9F, 0x71C6E8),
+            (0x0052EF2A, 0x71C6FC), (0x0052EF7D, 0x71C710),
+            (0x0052F040, 0x71C720), (0x0052F112, 0x71C730),
+        ):
+            self.assert_bytes_at_va(va, bytes([0x68]) + constant.to_bytes(4, "little"))
+        for va, leaf in (
+            (0x0071C678, b"tyre%c.pcx"), (0x0071C688, b"end%c.pcx"),
+            (0x0071C698, b"over%c.pcx"), (0x0071C6A8, b"pits%c.pcx"),
+            (0x0071C6B8, b"spin%c.pcx"), (0x0071C6C8, b"engb%c.pcx"),
+            (0x0071C6D8, b"end%c.pcx"), (0x0071C6E8, b"record_%c.pcx"),
+            (0x0071C6FC, b"record_%c.pcx"), (0x0071C710, b"tens%c.pcx"),
+            (0x0071C720, b"stall%c.pcx"), (0x0071C730, b"over%c.pcx"),
+        ):
+            self.assert_bytes_at_va(va, b"tvs" + bytes([0x5C]) + leaf + bytes([0]))
+
     def test_message_history_append52e550_bytes(self):
         # Complete 307-byte FUN_0052e550 append-at-count message producer.
         self.assert_bytes_at_va(0x0052e550, bytes.fromhex(

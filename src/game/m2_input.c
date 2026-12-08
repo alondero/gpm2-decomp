@@ -9326,6 +9326,9 @@ static void gpm2_boot_race_tick(void) {
         ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
     display_in.tick_word = (uint16_t)gpm2_input.race_tick_word;
     display_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
+    display_in.car_records = &gpm2_input.race_cars[0][0];
+    display_in.team_records = &gpm2_input.team_records[0][0];
+    display_in.rng = &gpm2_input.race_rng;
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9544,6 +9547,9 @@ static void gpm2_boot_race_tick(void) {
             ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
         lap_message_history_in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
         lap_message_history_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
+        lap_message_history_in.car_records = &gpm2_input.race_cars[0][0];
+        lap_message_history_in.team_records = &gpm2_input.team_records[0][0];
+        lap_message_history_in.rng = &gpm2_input.race_rng;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;

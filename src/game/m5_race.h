@@ -1286,6 +1286,9 @@ typedef struct {
     uint8_t mode_byte6e8ef0;
     char *fli_current54df40;
     int32_t media_open_result;
+    const uint8_t *car_records;
+    const uint8_t *team_records;
+    gpm2_rng_t *rng;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1313,6 +1316,9 @@ typedef struct {
     uint16_t tick_word;
     char *fli_current54df40;
     int32_t media_open_result;
+    const uint8_t *car_records;
+    const uint8_t *team_records;
+    gpm2_rng_t *rng;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1335,20 +1341,26 @@ typedef struct {
     int32_t media_open_calls;
     int32_t media_copy_writes;
     int32_t media_close_calls;
+    int32_t resource_load_calls;
+    int32_t resource_string_id;
+    int32_t generic_rand_rolls;
+    int32_t generic_rand_quotient;
+    char image_filename[32];
 } gpm2_race_message_display52e910_out_t;
 
 /* FUN_0052e910 message-history display consumer. The genuine head owns the
    gate word, countdown decrement, screen/callback gates, ten-byte record
-   selection and successful-display tail. Kind 0xb and kind-0xe media control
-   flow are reconstructed; generic rendering/resource bodies remain counted
-   controlled boundaries. */
+   selection and successful-display tail. Kind 0xb, kind-0xe media control,
+   generic resource/image selection, kind-five random consumption and the
+   kind-0x10 fallthrough are reconstructed; resource text, rendering, file and
+   display internals remain counted controlled boundaries. */
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
                                         gpm2_race_message_display52e910_out_t *out);
 
 /* FUN_0052e550. Append-at-count message-history production used by the
    first-finisher path. Unlike FUN_0052e690 it performs no shift/cap and it
-   immediately reaches the consumer boundary after insertion. Network
-   forwarding and both display helpers are counted boundaries. */
+   immediately invokes the reconstructed consumer after insertion. Network
+   forwarding and display helper internals are counted boundaries. */
 int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
                                                int32_t car_index,
                                                int32_t other_index,
