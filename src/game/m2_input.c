@@ -202,6 +202,8 @@ typedef struct {
     uint8_t race_lap_total_records[GPM2_RACE_CAR_COUNT * 2];
     int32_t race_lap_completions;
     int32_t race_prev_clock_total;
+    int32_t race_stuck_car_71877c;
+    int32_t race_stuck_ticks_718780;
     int32_t race_finish_count;
     int16_t race_first_finisher;
     uint32_t race_result_queue[16];
@@ -9282,6 +9284,7 @@ static void gpm2_boot_race_tick(void) {
     scan.track_length = gpm2_input.race_track.track_length;
     scan.wrap_scalar = (int16_t)(gpm2_input.race_track.track_length / 2);
     scan.last_collision_index = &gpm2_input.race_last_collision_index;
+    scan.interaction_flag = gpm2_input.byte66d40a != 0;
     memset(&speed_in, 0, sizeof(speed_in));
     speed_in.setup_records = &gpm2_input.seat_records[0][0][0];
     speed_in.team_records = &gpm2_input.team_records[0][0];
@@ -9294,6 +9297,9 @@ static void gpm2_boot_race_tick(void) {
     normal_in.session_time_up_hour_word = &gpm2_input.race_session_timeup_hour;
     normal_in.collision_scan = &scan;
     normal_in.interaction_car_count = (int32_t)gpm2_input.word66d26a;
+    normal_in.interaction_flag = gpm2_input.byte66d40a != 0;
+    normal_in.stuck_car = &gpm2_input.race_stuck_car_71877c;
+    normal_in.stuck_ticks = &gpm2_input.race_stuck_ticks_718780;
     memset(&mode4_in, 0, sizeof(mode4_in));
     mode4_in.message_c8 = &gpm2_input.race_mode4_message_c8;
     mode4_in.message_c6 = &gpm2_input.race_mode4_message_c6;
@@ -9479,6 +9485,10 @@ static void gpm2_boot_race_tick(void) {
                                   state_index, gpm2_input.race_tick_count + 1);
             }
         }
+    }
+    if (gpm2_input.race_tick_count == 0) {
+        gpm2_input_tracef("race_collision_interaction flag=%d genuine=DAT_0066d40a",
+                          scan.interaction_flag);
     }
     if (out.network_car_packet_calls != 0) {
         gpm2_input_tracef("network_car_packet FUN_004a9310 tick=%d count=%d length=%u type=0x61 target=0xfd genuine=1",
