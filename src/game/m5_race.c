@@ -12419,6 +12419,17 @@ int32_t gpm2_media_sound_open4ee2b0(const gpm2_media_sound_open_in_t *in,gpm2_me
  return out->table_result==0?1:0;
 }
 
+static void race_media_fli_failure_close4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_fli_open_out_t *out){
+ gpm2_timer_cleanup_out_t cleanup_out;
+ out->close_calls++;
+ if(in->cleanup!=0){
+  out->cleanup_calls++;
+  gpm2_timer_cleanup(in->cleanup,1,&cleanup_out);
+  out->cleanup_close_events=cleanup_out.close_events;
+  out->cleanup_final_callback_events=cleanup_out.final_callback_events;
+ }else if(in->close_hook!=0)in->close_hook(in->user);
+}
+
 int32_t gpm2_media_fli_open4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_fli_open_out_t *out){
  char fallback_path[200];
  const char *path;
@@ -12446,8 +12457,7 @@ int32_t gpm2_media_fli_open4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_
  if(result<0)return result;
  result=in->read_hook(in->header,0x80,in->user);
  if(result<0){
-  out->close_calls++;
-  if(in->close_hook!=0)in->close_hook(in->user);
+  race_media_fli_failure_close4edbb0(in,out);
   return result;
  }
  race_record_write_u32(in->header,0x84,out->fallback_used?in->fallback_path_token:in->primary_path_token);
@@ -12471,8 +12481,7 @@ int32_t gpm2_media_fli_open4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_
   out->first_frame_offset=0x80;
   return 0;
  }
- out->close_calls++;
- if(in->close_hook!=0)in->close_hook(in->user);
+ race_media_fli_failure_close4edbb0(in,out);
  return -2;
 }
 
@@ -12493,7 +12502,13 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     out->open_calls = 1;
     if (in->fli_open != 0) {
         gpm2_media_fli_open_in_t fli_in = *in->fli_open;
+        gpm2_timer_cleanup_in_t nested_cleanup;
         fli_in.path = in->path;
+        if (in->initial_cleanup != 0) {
+            nested_cleanup = *in->initial_cleanup;
+            nested_cleanup.final_callback = st->callback_5b047c;
+            fli_in.cleanup = &nested_cleanup;
+        }
         out->fli_open_calls = 1;
         open_result = gpm2_media_fli_open4edbb0(&fli_in, &out->fli_open);
         out->fli_open_result = open_result;

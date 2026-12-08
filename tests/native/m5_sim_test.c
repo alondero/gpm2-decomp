@@ -16499,6 +16499,44 @@ static void test_media_fli_open4edbb0(void) {
     fixture.read_result = -6;
     CHECK(gpm2_media_fli_open4edbb0(&in, &out) == -6 && out.close_calls == 1 && fixture.close_calls == 1);
 
+    {
+        uint32_t cleanup_header_active = 1;
+        uint32_t cleanup_sound_handle = 7;
+        int32_t cleanup_sound_end = 9;
+        gpm2_test_media_close_fixture_t cleanup_fixture;
+        gpm2_media_sound_close_in_t cleanup_sound;
+        gpm2_timer_cleanup_in_t cleanup;
+        memset(&cleanup_fixture, 0, sizeof(cleanup_fixture));
+        memset(&cleanup_sound, 0, sizeof(cleanup_sound));
+        memset(&cleanup, 0, sizeof(cleanup));
+        cleanup_sound.handle_5b03e8 = &cleanup_sound_handle;
+        cleanup_sound.end_frame_5b08d8 = &cleanup_sound_end;
+        cleanup_sound.close_hook = test_media_close_sound4ee530;
+        cleanup_sound.user = &cleanup_fixture;
+        cleanup.header_pointer_71b1cc = &cleanup_header_active;
+        cleanup.window_6e932c = 0x555;
+        cleanup.value_5b03e4 = 0x777;
+        cleanup.kill_timer_hook = test_media_kill_timer4edd10;
+        cleanup.animation_close_hook = test_media_close_animation4edd10;
+        cleanup.sound_close = &cleanup_sound;
+        cleanup.final_callback = 0x1234;
+        cleanup.final_callback_hook = test_media_final_callback4edd10;
+        cleanup.user = &cleanup_fixture;
+        in.cleanup = &cleanup;
+        memset(&fixture, 0, sizeof(fixture));
+        fixture.open_results[0] = 0;
+        fixture.read_result = -6;
+        CHECK(gpm2_media_fli_open4edbb0(&in, &out) == -6);
+        CHECK(out.cleanup_calls == 1 && out.cleanup_close_events == 1 && out.cleanup_final_callback_events == 1);
+        CHECK(fixture.close_calls == 0 && cleanup_header_active == 0 && cleanup_sound_end == 0 && cleanup_sound_handle == 7);
+        CHECK(cleanup_fixture.count == 4 && cleanup_fixture.events[0] == 1 && cleanup_fixture.events[1] == 2 &&
+              cleanup_fixture.events[2] == 3 && cleanup_fixture.events[3] == 4);
+        CHECK(cleanup_fixture.args[0][0] == 0x555 && cleanup_fixture.args[0][1] == 0x1f &&
+              cleanup_fixture.args[1][0] == 0x777 && cleanup_fixture.args[2][0] == 7 &&
+              cleanup_fixture.args[3][0] == 0x1234);
+        in.cleanup = 0;
+    }
+
     memset(&fixture, 0, sizeof(fixture));
     fixture.open_results[0] = 0;
     fixture.magic = 0x1234;

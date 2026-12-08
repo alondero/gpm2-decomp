@@ -1343,6 +1343,7 @@ typedef struct{gpm2_media_memory_alloc_hook alloc_hook;gpm2_media_memory_lock_ho
 typedef int32_t (*gpm2_media_file_open_hook)(const char *path, void *user);
 typedef int32_t (*gpm2_media_file_read_hook)(uint8_t *destination, int32_t size, void *user);
 typedef int32_t (*gpm2_media_file_seek_hook)(int32_t offset, int32_t origin, void *user);
+struct gpm2_timer_cleanup_in_t;
 typedef void (*gpm2_media_file_close_hook)(void *user);
 typedef void (*gpm2_media_cleanup_hook)(int32_t invoke_final,void *user);
 typedef void (*gpm2_media_kill_timer_hook)(uint32_t window,uint32_t timer_id,void *user);
@@ -1359,11 +1360,15 @@ typedef struct{
  gpm2_media_file_read_hook read_hook;
  gpm2_media_file_seek_hook seek_hook;
  gpm2_media_file_close_hook close_hook;
+ const struct gpm2_timer_cleanup_in_t *cleanup;
  void *user;
 }gpm2_media_fli_open_in_t;
 typedef struct{
  int32_t fallback_used;
  int32_t close_calls;
+ int32_t cleanup_calls;
+ int32_t cleanup_close_events;
+ int32_t cleanup_final_callback_events;
  int32_t seek_calls;
  uint32_t magic;
  uint32_t scaled_rate;
@@ -1423,7 +1428,7 @@ typedef struct {
     uint32_t region_args[2];
 } gpm2_media_close52f3b0_out_t;
 int32_t gpm2_media_close_callback52f3b0(const gpm2_media_close52f3b0_in_t *in,gpm2_media_close52f3b0_out_t *out);
-typedef struct{uint32_t flag_71b1cc;uint32_t *header_pointer_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;gpm2_media_kill_timer_hook kill_timer_hook;gpm2_media_close_handle_hook animation_close_hook;const gpm2_media_sound_close_in_t *sound_close;uint32_t final_callback;gpm2_media_final_callback_hook final_callback_hook;const gpm2_media_close52f3b0_in_t *close52f3b0;void *user;}gpm2_timer_cleanup_in_t;
+typedef struct gpm2_timer_cleanup_in_t{uint32_t flag_71b1cc;uint32_t *header_pointer_71b1cc;uint32_t window_6e932c;uint32_t value_5b03e4;gpm2_media_kill_timer_hook kill_timer_hook;gpm2_media_close_handle_hook animation_close_hook;const gpm2_media_sound_close_in_t *sound_close;uint32_t final_callback;gpm2_media_final_callback_hook final_callback_hook;const gpm2_media_close52f3b0_in_t *close52f3b0;void *user;}gpm2_timer_cleanup_in_t;
 typedef struct{int32_t close_events;int32_t free_events;uint32_t flag_out;int32_t helper4ee530_events;int32_t final_callback_events;uint32_t killtimer_args[2];uint32_t animation_close_arg;int32_t close52f3b0_result;gpm2_media_close52f3b0_out_t close52f3b0;}gpm2_timer_cleanup_out_t;
 void gpm2_timer_cleanup(const gpm2_timer_cleanup_in_t *in,uint32_t invoke_final,gpm2_timer_cleanup_out_t *out);
 typedef struct {
