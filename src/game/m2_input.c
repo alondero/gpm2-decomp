@@ -162,6 +162,8 @@ typedef struct {
     uint8_t race_tilemap[GPM2_RACE_TILEMAP_BYTES];
     int16_t race_order_words[GPM2_RACE_GRID_SLOTS];
     gpm2_timing_table_t race_qualifying_table;
+    uint32_t race_qualifying_seen67db30[GPM2_RACE_CAR_COUNT];
+    int32_t race_qualifying_classification_last_count;
     gpm2_race_fastest_state_t race_fastest_state;
     uint8_t race_visited[GPM2_RACE_CAR_COUNT];
     uint8_t race_incident_bytes[GPM2_RACE_CAR_COUNT];
@@ -9196,6 +9198,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_normal_tick_in_t normal_in;
     gpm2_race_release_rotation_in_t release_in;
     gpm2_network_car_packet4a9310_in_t packet_in;
+    gpm2_race_qualifying_frame_in_t qualifying_frame_in;
     gpm2_race_pitlane_movement_in_t pitlane_in;
     gpm2_race_pit_exit_in_t pit_exit_in;
     int16_t minute_before;
@@ -9229,6 +9232,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&normal_in, 0, sizeof(normal_in));
     memset(&release_in, 0, sizeof(release_in));
     memset(&packet_in, 0, sizeof(packet_in));
+    memset(&qualifying_frame_in, 0, sizeof(qualifying_frame_in));
     static gpm2_race_pit_arrival_in_t pit_arrival_in;
     static gpm2_race_player_arrival_in_t player_arrival_in;
     static gpm2_race_shutdown_flags_in_t shutdown_in;
@@ -9472,8 +9476,11 @@ static void gpm2_boot_race_tick(void) {
     packet_in.current_weather = (int8_t)gpm2_input.race_weather_display;
     packet_in.car_records = &gpm2_input.race_cars[0][0];
     packet_in.car_records_capacity = sizeof(gpm2_input.race_cars);
+    qualifying_frame_in.table = &gpm2_input.race_qualifying_table;
+    qualifying_frame_in.seen_words67db30 = gpm2_input.race_qualifying_seen67db30;
     in.release_rotation = &release_in;
     in.network_car_packet = &packet_in;
+    in.qualifying_frame = &qualifying_frame_in;
     in.message_busy = 0;
     in.display_blocker = gpm2_input.race_display_blocker;
     in.safety_counter_dword = &gpm2_input.race_safety_counter;
@@ -9566,6 +9573,17 @@ static void gpm2_boot_race_tick(void) {
         gpm2_input_tracef("network_weather_action FUN_004a9310 tick=%d kind=0x66 sends=%d genuine=1",
                           gpm2_input.race_tick_count + 1,
                           out.network_weather_action_send_calls);
+    }
+    if (out.qualifying_classification_calls != 0 &&
+        gpm2_input.race_qualifying_classification_last_count != gpm2_input.race_qualifying_table.count) {
+        gpm2_input.race_qualifying_classification_last_count = gpm2_input.race_qualifying_table.count;
+        gpm2_input_tracef("qualifying_frame_classify rows=%d exact=%d fallback=%d status0=%d status1=%d status2=%d genuine=FUN_004a9060",
+                          gpm2_input.race_qualifying_table.count,
+                          out.qualifying_exact_matches,
+                          out.qualifying_fallback_matches,
+                          out.qualifying_status_counts[0],
+                          out.qualifying_status_counts[1],
+                          out.qualifying_status_counts[2]);
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",

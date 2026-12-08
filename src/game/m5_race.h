@@ -3152,6 +3152,49 @@ typedef struct {
 int32_t gpm2_network_car_packet4a9310(const gpm2_network_car_packet4a9310_in_t *in,
                                       gpm2_network_car_packet4a9310_out_t *out);
 
+typedef struct {
+    int16_t minute;
+    int16_t second;
+    int16_t millisecond;
+} gpm2_race_qualifying_cutoff_t;
+
+typedef struct {
+    int32_t positions_scanned;
+    int32_t exact_matches;
+    int32_t fallback_matches;
+    int32_t cars_classified;
+    int32_t status_counts[3];
+    gpm2_race_qualifying_cutoff_t cutoff;
+} gpm2_race_qualifying_classification_out_t;
+
+typedef struct {
+    gpm2_timing_table_t *table;
+    uint32_t *seen_words67db30;
+} gpm2_race_qualifying_frame_in_t;
+
+/* FUN_004aad90: derive the 107 percent qualifying cutoff from the pole
+   minute/second/millisecond triple using the oracle's exact integer scaling,
+   truncating division and minute/second/millisecond decomposition. */
+int32_t gpm2_race_qualifying_cutoff_time4aad90(
+    const gpm2_timing_record_t *pole,
+    gpm2_race_qualifying_cutoff_t *out);
+
+/* FUN_004a9060 qualifying-frame classification. Positions 0..25 first claim
+   an unclaimed car whose grid word +0x502 equals the position and whose
+   participation byte +0x514 is below eight; absent an exact match they claim
+   the first unclaimed active-state car under the same participation gate.
+   A claimed car with best minute +0x4fc equal to 9999 writes timing-row
+   status word +0x12 as zero; otherwise the row time is lexicographically
+   compared with the pole-derived 107 percent cutoff and receives status one
+   inside the cutoff or two outside it. The oracle performs this row write for
+   every claimed position without checking the visible row count. Returns 1
+   on success and -1 for invalid controlled input. */
+int32_t gpm2_race_qualifying_frame_classify4a9060(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    gpm2_timing_table_t *table,
+    uint32_t seen_words67db30[GPM2_RACE_CAR_COUNT],
+    gpm2_race_qualifying_classification_out_t *out);
+
 /* Minimal state dispatch composition: state 8 delegates to the supplied
    normal-driving tick path, state 0x83 runs spin recovery, and other states
    return 0 as unsupported controlled boundaries. */
@@ -3179,6 +3222,7 @@ typedef struct {
     const gpm2_race_frame_tail_in_t *frame_tail;
     const gpm2_race_release_rotation_in_t *release_rotation;
     const gpm2_network_car_packet4a9310_in_t *network_car_packet;
+    const gpm2_race_qualifying_frame_in_t *qualifying_frame;
     uint8_t *lap_clock_incident_bytes;
     int32_t lap_clock_network_active;
     int16_t *session_time_up_hour_word;
@@ -3203,6 +3247,11 @@ typedef struct {
     uint32_t network_car_packet_length;
     int32_t network_weather_action_events;
     int32_t network_weather_action_send_calls;
+    int32_t qualifying_results_calls;
+    int32_t qualifying_classification_calls;
+    int32_t qualifying_exact_matches;
+    int32_t qualifying_fallback_matches;
+    int32_t qualifying_status_counts[3];
     int32_t release_seat;
     int32_t release_team;
     int32_t release_car;
