@@ -4348,6 +4348,7 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
         assert "car=0" in pace_lines[0] and "genuine=1" in pace_lines[0], pace_lines[0]
         assert "race_message_history_init result=1 header=3 sentinel=1 genuine=FUN_0052bc30" in text
         assert "race_stall_producer" in text and "mode=4" in text and "history=" in text and "genuine=FUN_0051eff0" in text
+        assert "race_message_display52e910 tick=50 count=0 emptyhelpers=0 kind=0 dispatch=0 genuine=head" in text
     finally:
         if process.poll() is None:
             try:

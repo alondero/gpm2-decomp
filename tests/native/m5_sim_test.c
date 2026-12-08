@@ -3055,6 +3055,8 @@ static void test_race_frame_clock_weather_tail(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
     gpm2_race_frame_clock_in_t clock_in;
+    gpm2_race_message_display52e910_in_t display_in;
+    uint8_t display_table[0x126];
     int16_t tick=599, minute=4, minute_reset=9;
     uint8_t weather_counter=0, volatility=1;
     uint8_t target=3, display=1, control=2;
@@ -3066,6 +3068,12 @@ static void test_race_frame_clock_weather_tail(void) {
     memset(visited,0,sizeof(visited));
     memset(&in,0,sizeof(in));
     memset(&clock_in,0,sizeof(clock_in));
+    memset(&display_in,0,sizeof(display_in));
+    memset(display_table,0,sizeof(display_table));
+    display_in.table=display_table;display_in.table_capacity=sizeof(display_table);
+    display_in.mode_byte6e8ef0=0xb;display_in.handler_695f00=0x52c400;
+    test_put_s16(display_table,0x06,1);test_put_s16(display_table,0x5c,1);test_put_s16(display_table,0x5e,6);
+    clock_in.message_display=&display_in;
     clock_in.tick_word=&tick;
     clock_in.minute_word=&minute;
     clock_in.minute_reset_word=&minute_reset;
@@ -3085,6 +3093,9 @@ static void test_race_frame_clock_weather_tail(void) {
     CHECK(gpm2_race_frame_tick(cars,0,1,&in,&rng,&out)==0);
     CHECK(tick==0 && minute==5 && minute_reset==0);
     CHECK(out.clock_periodic_helper_calls==1 && out.clock_backup_events==1);
+    CHECK(out.clock_message_display_calls==1 && out.clock_message_display_count_after==0);
+    CHECK(out.clock_message_display_kind==6 && out.clock_message_display_dispatch_events==1);
+    CHECK(test_s16_at(display_table,0x5c)==0);
     CHECK(display==2 && target==4 && weather_counter==0 && mirror==4);
     CHECK(out.clock_weather_refresh_events==2);
     CHECK(out.clock_weather_network_messages==2);
@@ -15713,6 +15724,26 @@ static void test_wave272_slot_loops(void){
  in.byte_flag=1;gpm2_slot_show(-1,&in,&out);CHECK(out.show_calls==0);gpm2_slot_show(2,&in,&out);CHECK(out.show_calls==1);in.type=1;in.mode_byte=0xb;in.special_active=1;gpm2_slot_show(2,&in,&out);CHECK(out.show_calls==1);in.special_active=0;gpm2_slot_show(2,&in,&out);CHECK(out.show_calls==0);
 }
 
+static void test_race_message_display_head52e910(void){
+ uint8_t table[0x126];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
+ memset(table,0,sizeof(table));memset(&in,0,sizeof(in));
+ in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;
+ test_put_s16(table,0x06,1);test_put_s16(table,0x5c,2);
+ test_put_s16(table,0x5e+10,6);test_put_s16(table,0x5e+12,3);test_put_s16(table,0x5e+14,4);test_put_s16(table,0x5e+16,50);
+ CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.count_before==2&&out.count_after==1&&test_s16_at(table,0x5c)==1);
+ CHECK(out.record_index==1&&out.message_kind==6&&out.car_index==3&&out.other_index==4&&out.tick==50);
+ CHECK(out.dispatch_entered==1&&out.empty_display_calls==0);
+ test_put_s16(table,0x5c,0);gpm2_race_message_display52e910(&in,&out);
+ CHECK(out.count_before==0&&out.count_after==0&&out.empty_display_calls==2&&out.dispatch_entered==0);
+ test_put_s16(table,0x5c,2);test_put_s16(table,0x06,0);gpm2_race_message_display52e910(&in,&out);
+ CHECK(out.count_after==0&&out.empty_display_calls==0&&out.dispatch_entered==0);
+ test_put_s16(table,0x06,1);in.mode_byte6e8ef0=2;gpm2_race_message_display52e910(&in,&out);
+ CHECK(out.count_after==1&&out.dispatch_entered==0);
+ in.mode_byte6e8ef0=0xb;in.handler_695f00=0;in.handler_58abe0=0x52c400;gpm2_race_message_display52e910(&in,&out);
+ CHECK(out.dispatch_entered==1);
+}
+
 static void test_wave271_window_release(void){
  gpm2_window_release_in_t in;gpm2_window_release_out_t out;memset(&in,0,sizeof(in));in.type=1;in.special_active=1;
  gpm2_window_release(0,&in,&out);CHECK(out.early_exit==1&&out.release_calls==0);
@@ -20553,6 +20584,7 @@ int main(void) {
     test_wave274_slot_query();
     test_wave273_slot_visibility();
     test_wave272_slot_loops();
+    test_race_message_display_head52e910();
     test_wave271_window_release();
     test_wave270_window_destroy();
     test_wave269_window_small();

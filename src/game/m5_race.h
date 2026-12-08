@@ -1296,6 +1296,34 @@ typedef struct {
     int32_t consumer_calls;
 } gpm2_race_message_history_append52e550_out_t;
 
+/* FUN_0052e910 message-history display consumer state. */
+typedef struct {
+    uint8_t *table;
+    uint32_t table_capacity;
+    uint8_t mode_byte6e8ef0;
+    uint32_t handler_695f00;
+    uint32_t handler_58abe0;
+} gpm2_race_message_display52e910_in_t;
+
+typedef struct {
+    int32_t count_before;
+    int32_t count_after;
+    int32_t empty_display_calls;
+    int32_t record_index;
+    int32_t message_kind;
+    int32_t car_index;
+    int32_t other_index;
+    int32_t tick;
+    int32_t dispatch_entered;
+} gpm2_race_message_display52e910_out_t;
+
+/* FUN_0052e910 message-history display consumer head. The genuine head owns
+   the gate word, countdown decrement, screen/callback gates and ten-byte
+   record selection. Its large display dispatch remains a counted controlled
+   boundary in this reconstruction. */
+int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
+                                        gpm2_race_message_display52e910_out_t *out);
+
 /* FUN_0052e550. Append-at-count message-history production used by the
    first-finisher path. Unlike FUN_0052e690 it performs no shift/cap and it
    immediately reaches the consumer boundary after insertion. Network
@@ -2408,6 +2436,7 @@ typedef struct {
     uint32_t network_b;
     uint16_t network_mode_word;
     int32_t *weather_mirror_dword;
+    const gpm2_race_message_display52e910_in_t *message_display;
 } gpm2_race_frame_clock_in_t;
 
 typedef struct {
@@ -2427,6 +2456,11 @@ typedef struct {
     int32_t weather_commentary_events;
     int32_t weather_commentary_forms[4];
     int32_t weather_refresh_events;
+    int32_t message_display_calls;
+    int32_t message_display_empty_helper_calls;
+    int32_t message_display_count_after;
+    int32_t message_display_kind;
+    int32_t message_display_dispatch_events;
 } gpm2_race_frame_clock_out_t;
 
 int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
@@ -3414,6 +3448,11 @@ typedef struct {
     int32_t clock_weather_commentary_events;
     int32_t clock_weather_commentary_forms[4];
     int32_t clock_weather_refresh_events;
+    int32_t clock_message_display_calls;
+    int32_t clock_message_display_empty_helper_calls;
+    int32_t clock_message_display_count_after;
+    int32_t clock_message_display_kind;
+    int32_t clock_message_display_dispatch_events;
     int32_t tail_screen_gate_reads;
     int32_t tail_shutdown_flag_steps;
     int32_t tail_shutdown_close_events;

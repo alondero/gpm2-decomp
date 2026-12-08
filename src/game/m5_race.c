@@ -4043,6 +4043,47 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
     return 1;
 }
 
+int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
+                                        gpm2_race_message_display52e910_out_t *out) {
+    int16_t count;
+    uint32_t record;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->table == 0 || in->table_capacity < 0x126u) {
+        return -1;
+    }
+    if (race_record_read_s16(in->table, 0x06) == 0) {
+        return 1;
+    }
+    count = race_record_read_s16(in->table, 0x5c);
+    out->count_before = count;
+    if (count == 0) {
+        out->empty_display_calls = 2;
+        return 1;
+    }
+    if (count < 0 || count > 19) {
+        return -1;
+    }
+    count = (int16_t)(count - 1);
+    race_record_write_s16(in->table, 0x5c, count);
+    out->count_after = count;
+    if (in->mode_byte6e8ef0 != 0x0bu) {
+        return 1;
+    }
+    if (in->handler_695f00 != 0x52c400u && in->handler_58abe0 != 0x52c400u) {
+        return 1;
+    }
+    record = 0x5e + (uint32_t)count * 10u;
+    out->record_index = count;
+    out->message_kind = race_record_read_s16(in->table, (int32_t)record);
+    out->car_index = race_record_read_s16(in->table, (int32_t)record + 2);
+    out->other_index = race_record_read_s16(in->table, (int32_t)record + 4);
+    out->tick = race_record_read_s16(in->table, (int32_t)record + 6);
+    out->dispatch_entered = 1;
+    return 1;
+}
+
 int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
                                                int32_t car_index,
                                                int32_t other_index,
@@ -5016,6 +5057,11 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
                 clock_out.weather_commentary_forms[copy_index];
         }
         out->clock_weather_refresh_events = clock_out.weather_refresh_events;
+        out->clock_message_display_calls = clock_out.message_display_calls;
+        out->clock_message_display_empty_helper_calls = clock_out.message_display_empty_helper_calls;
+        out->clock_message_display_count_after = clock_out.message_display_count_after;
+        out->clock_message_display_kind = clock_out.message_display_kind;
+        out->clock_message_display_dispatch_events = clock_out.message_display_dispatch_events;
     }
     if (in->frame_tail != 0) {
         gpm2_race_frame_tail_out_t tail_out;
@@ -6047,6 +6093,17 @@ int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
     tick = (uint16_t)*in->tick_word;
     if ((int32_t)(tick % 50u) == 0) {
         out->periodic_helper_calls++;
+        if (in->message_display != 0) {
+            gpm2_race_message_display52e910_out_t display_out;
+            if (gpm2_race_message_display52e910(in->message_display, &display_out) < 0) {
+                return -1;
+            }
+            out->message_display_calls++;
+            out->message_display_empty_helper_calls = display_out.empty_display_calls;
+            out->message_display_count_after = display_out.count_after;
+            out->message_display_kind = display_out.message_kind;
+            out->message_display_dispatch_events = display_out.dispatch_entered;
+        }
     }
     network_both = in->network_a != 0u && in->network_b != 0u;
     network_send = in->network_a != 0u && in->network_b == 0u &&

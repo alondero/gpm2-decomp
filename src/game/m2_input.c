@@ -9239,6 +9239,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
     gpm2_race_frame_clock_in_t clock_in;
+    gpm2_race_message_display52e910_in_t display_in;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9259,6 +9260,7 @@ static void gpm2_boot_race_tick(void) {
     }
     memset(&in, 0, sizeof(in));
     memset(&clock_in, 0, sizeof(clock_in));
+    memset(&display_in, 0, sizeof(display_in));
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));
     event_sync_in.event_queue_count = (const int32_t *)(const void *)&gpm2_input.dword66d3a8;
@@ -9313,6 +9315,15 @@ static void gpm2_boot_race_tick(void) {
     clock_in.weather_display_byte = &gpm2_input.race_weather_display;
     clock_in.race_control_byte = &gpm2_input.race_control_byte;
     clock_in.weather_mirror_dword = &gpm2_input.race_weather_mirror;
+    display_in.table = gpm2_input.race_message_history67d9d0;
+    display_in.table_capacity = sizeof(gpm2_input.race_message_history67d9d0);
+    display_in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
+    display_in.handler_695f00 = gpm2_input.dword695f00;
+    display_in.handler_58abe0 = (uint32_t)gpm2_input.ui_window_records[0x20] |
+        ((uint32_t)gpm2_input.ui_window_records[0x21] << 8) |
+        ((uint32_t)gpm2_input.ui_window_records[0x22] << 16) |
+        ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
+    clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
     tail_in.word_67d9d6 = (int16_t)gpm2_boot_message_mode_word();
@@ -9761,6 +9772,14 @@ static void gpm2_boot_race_tick(void) {
                           out.tail_final_ui_events,
                           out.tail_presenter_events,
                           out.tail_interactive_shutdown_steps);
+    }
+    if (out.clock_message_display_calls != 0) {
+        gpm2_input_tracef("race_message_display52e910 tick=%d count=%d emptyhelpers=%d kind=%d dispatch=%d genuine=head controlled=display",
+                          gpm2_input.race_tick_count,
+                          out.clock_message_display_count_after,
+                          out.clock_message_display_empty_helper_calls,
+                          out.clock_message_display_kind,
+                          out.clock_message_display_dispatch_events);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",

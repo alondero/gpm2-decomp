@@ -6868,6 +6868,30 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x00449A90, bytes.fromhex("558bec83ec08535657c745fc000000006a0068d80000006a16e86279fcff83c40cc605f8d46d000b68ff00000068e0ac6d00680f3b0000a148736f0050ff15a0087200c745f8e0ac6d006a046a226a228b45f850e8b79efbff83c410e903000000ff45fc837dfc050f8d4a0000006a008b45fc5068bb1c0000a194c969002b45fc83f8011bc0f7d8506a048b45fc83c002c1e0068b8028576e00508b45fc83c002c1e0068b8024576e0050e880cfffff83c41ce9a9ffffff5f5e5bc9c3"))
 
 
+    def test_message_display52e910_head_bytes(self):
+        # 192-byte FUN_0052e910 head through the record reads and dispatcher jump.
+        # This prefix proves the exact gate order: message gate, empty-count
+        # branch, countdown decrement, mode-byte 0x0b, either 0x52c400 callback,
+        # then count*10 record indexing at table 0x0067da2e. It ends before the
+        # first interleaved display case body at VA 0x0052e9d0.
+        self.assert_bytes_at_va(0x0052e910, bytes.fromhex(
+            "558bec81ecb80000005356570fbf05d6d9670085c00f8505000000e9760a00000fbf052cda670085c00f842e0a000066ff0d2cda"
+            "67000fbe05f08e6e0083f80b0f8405000000e94b0a0000813d005f690000c452000f8415000000813de0ab580000c452000f84"
+            "05000000e9260a00000fbf052cda67008d04800fbf04452eda67008945840fbf052cda67008d04800fbf044530da670089857cff"
+            "ffff0fbf052cda67008d04800fbf044532da67008945808b458489854cffffffe94f090000"
+        ))
+        # Empty-count branch and shared tail: two controlled rectangle/display
+        # helper calls at VAs 0x00411de0 and 0x0044d6a0, then the epilogue.
+        self.assert_bytes_at_va(0x0052f36d, bytes.fromhex(
+            "6a1468c800000068400100006a2568150100006850c77100e8562aeeff83c41868c800000068400100006a256815010000"
+            "e8fde2f1ff83c4105f5e5bc9c3"
+        ))
+        # Race-frame periodic invocation: signed division by decimal 50 and a
+        # call only when the remainder is zero.
+        self.assert_bytes_at_va(0x00493a52, bytes.fromhex(
+            "b93200000033c066a1bcd3660099f7f985d20f8505000000e8a1ae0900"
+        ))
+
     def test_message_history_append52e550_bytes(self):
         # Complete 307-byte FUN_0052e550 append-at-count message producer.
         self.assert_bytes_at_va(0x0052e550, bytes.fromhex(
