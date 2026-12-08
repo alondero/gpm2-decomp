@@ -3532,6 +3532,51 @@ typedef struct {
     uint32_t active_car;
 } gpm2_race_stalled_restore_out_t;
 
+typedef struct {
+    const uint8_t *driver_records;
+    int32_t driver_record_count;
+    const int16_t *ttd_words;
+    const gpm2_track_t *track;
+    uint8_t *stall_bytes;
+    uint16_t *commentary_words651250;
+    uint32_t *lookahead_active;
+    uint32_t *lookahead_car;
+    uint8_t session_kind;
+    uint32_t network_mode;
+    int16_t local_message_gate;
+} gpm2_race_stall_producer_in_t;
+
+typedef struct {
+    int32_t scanned_cars;
+    int32_t random_rolls;
+    int32_t triggered;
+    int32_t stall_car;
+    int32_t mode5_branch;
+    int32_t mode4_branch;
+    int32_t resource_loads;
+    uint16_t resource_ids[3];
+    int32_t driver_name_lookups;
+    int32_t sprintf_calls;
+    int32_t incident_helper_calls;
+    int32_t draw_calls;
+    int32_t pit_positioning_calls;
+    int32_t event_helper_calls;
+    int32_t event_args[3];
+    int32_t network_message_calls;
+    int32_t local_message_calls;
+} gpm2_race_stall_producer_out_t;
+
+/* FUN_0051eff0. Scans the active cars once per session-start lane and
+   produces at most one driver-error/stall event. Random rolls still occur
+   for every eligible car after the first successful event; only the event
+   side effects are suppressed. Resource loading, driver-name formatting,
+   incident presentation, message-history storage and network/local display
+   are counted boundaries. */
+int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                       const gpm2_race_stall_producer_in_t *in,
+                                       gpm2_rng_t *rng,
+                                       gpm2_race_stall_producer_out_t *out);
+
 /* FUN_0051f7a0. Clears the 39 stall flag bytes and lookahead-active
    dword; the lookahead car index is deliberately left untouched. */
 int32_t gpm2_race_stalled_flags_clear51f7a0(uint8_t stall_bytes[GPM2_RACE_CAR_COUNT],

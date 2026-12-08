@@ -3660,6 +3660,105 @@ int32_t gpm2_race_pitbox_positioning(uint8_t *car,
     return 1;
 }
 
+int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                       const gpm2_race_stall_producer_in_t *in,
+                                       gpm2_rng_t *rng,
+                                       gpm2_race_stall_producer_out_t *out) {
+    int32_t index;
+    int32_t produced = 0;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (cars == 0 || in == 0 || out == 0 || rng == 0 ||
+        in->driver_records == 0 || in->ttd_words == 0 || in->track == 0 ||
+        in->stall_bytes == 0 || in->lookahead_active == 0 || in->lookahead_car == 0) {
+        return -1;
+    }
+    out->event_args[2] = -1;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = cars[index];
+        int16_t state;
+        int16_t driver;
+        const uint8_t *driver_record;
+        int32_t scale;
+        int32_t roll;
+        int32_t quotient;
+        out->scanned_cars++;
+        if (car[0x514] >= 8u) {
+            continue;
+        }
+        state = race_record_read_s16(car, 0x06);
+        if (state == 0x87 || state == 0x82 || state == 0x8d ||
+            state == 0x85 || state == 0x13 || state == 0x8e) {
+            continue;
+        }
+        driver = race_record_read_s16(car, 0x22);
+        if (driver < 0 || driver >= in->driver_record_count) {
+            return -1;
+        }
+        driver_record = in->driver_records + (uint32_t)driver * 174u;
+        scale = (int32_t)(int8_t)driver_record[0x34] * 35 + 0x1a;
+        roll = gpm2_msvc_rand(rng);
+        quotient = (scale * roll) / 0x7fff;
+        out->random_rolls++;
+        if (quotient != 0 || produced != 0) {
+            continue;
+        }
+        out->triggered = 1;
+        out->stall_car = index;
+        if (in->session_kind == 5u) {
+            race_record_write_s16(car, 0x06, 0x8f);
+            out->mode5_branch = 1;
+            if (out->resource_loads < 3) {
+                out->resource_ids[out->resource_loads] = 0x2345;
+            }
+            out->resource_loads++;
+            out->driver_name_lookups++;
+            out->sprintf_calls++;
+            if (in->commentary_words651250 != 0) {
+                uint16_t *row = in->commentary_words651250 + (uint32_t)index * 7u;
+                row[0] = (uint16_t)driver;
+                row[1] = (uint16_t)race_record_read_s16(car, 0x24);
+                row[2] = (uint16_t)(((uint32_t)index * 0x606u) & 0xff00u);
+            }
+            out->incident_helper_calls++;
+        } else if (in->session_kind == 4u) {
+            *in->lookahead_active = 1;
+            *in->lookahead_car = (uint32_t)index;
+            in->stall_bytes[index] = 1;
+            race_record_write_s16(car, 0x06, 0x13);
+            race_record_write_s16(car, 0x04, in->ttd_words[0x82]);
+            out->mode4_branch = 1;
+            out->draw_calls++;
+            if (gpm2_race_pitbox_positioning(car, in->track, 10, 0) < 0) {
+                return -1;
+            }
+            out->pit_positioning_calls++;
+            if (out->resource_loads < 3) {
+                out->resource_ids[out->resource_loads] = 0x2346;
+            }
+            out->resource_loads++;
+            out->driver_name_lookups++;
+            out->sprintf_calls++;
+        }
+        out->event_helper_calls++;
+        out->event_args[0] = 0xc;
+        out->event_args[1] = index;
+        out->event_args[2] = -1;
+        if (out->resource_loads < 3) {
+            out->resource_ids[out->resource_loads] = 0x2347;
+        }
+        out->resource_loads++;
+        if (in->network_mode != 0) {
+            out->network_message_calls++;
+        } else if (in->local_message_gate != 0) {
+            out->local_message_calls++;
+        }
+        produced = 1;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_stalled_flags_clear51f7a0(uint8_t stall_bytes[GPM2_RACE_CAR_COUNT],
                                             uint32_t *active_flag) {
     int32_t index;

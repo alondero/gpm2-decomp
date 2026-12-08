@@ -336,6 +336,8 @@ typedef struct {
     uint8_t race_session_snapshot[GPM2_RACE_CAR_COUNT * 4];
     uint8_t byte67d9c6;
     uint16_t word64745c;
+    uint32_t dword65123c;
+    uint16_t race_stall_commentary_words651250[GPM2_RACE_CAR_COUNT * 7];
     uint8_t byte651240;
     uint8_t byte661137;
     uint16_t word651b48;
@@ -9389,8 +9391,7 @@ static void gpm2_boot_race_tick(void) {
     normal_in.pit_incident_bytes = gpm2_input.race_incident_bytes;
     /* FUN_00494890 pace inputs are wired from the live car, driver,
      * team and seat-component records. Mode four uses the reconstructed
-     * formation-lap head; only oracle globals 0x54dfb0/0x54e134 that alter
-     * its player lookahead remain controlled inputs. */
+     * formation-lap head and oracle-backed stall/lookahead globals. */
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
@@ -10583,12 +10584,82 @@ static void gpm2_boot_race_control_strip_redraw(void) {
     }
 }
 
-/* FUN_004875c0 state prefix. The detailed network/type-specific middle is
- * controlled here, but the oracle's entry writes and trailing mode-bit ORs
- * are required for cross-session resume behaviour. */
+static void gpm2_boot_race_stall_producer_invoke(void) {
+    gpm2_race_stall_producer_in_t stall_in;
+    gpm2_race_stall_producer_out_t stall_out;
+    int32_t stall_result;
+    memset(&stall_in, 0, sizeof(stall_in));
+    memset(&stall_out, 0, sizeof(stall_out));
+    stall_in.driver_records = &gpm2_input.driver_records[0][0];
+    stall_in.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
+    stall_in.ttd_words = gpm2_input.race_track.ttd_words;
+    stall_in.track = &gpm2_input.race_track;
+    stall_in.stall_bytes = gpm2_input.race_stall_bytes645de0;
+    stall_in.commentary_words651250 = gpm2_input.race_stall_commentary_words651250;
+    stall_in.lookahead_active = &gpm2_input.race_player_gap_active54dfb0;
+    stall_in.lookahead_car = &gpm2_input.race_player_gap_car54e134;
+    stall_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+    stall_in.network_mode = gpm2_input.dword57b2ee;
+    stall_in.local_message_gate = (int16_t)gpm2_input.byte66d40a;
+    stall_result = gpm2_race_stall_producer51eff0(gpm2_input.race_cars,
+                                                  &stall_in,
+                                                  &gpm2_input.race_rng,
+                                                  &stall_out);
+    gpm2_input_tracef("race_stall_producer result=%d scanned=%d rolls=%d triggered=%d car=%d mode=%d event=%d local=%d network=%d genuine=FUN_0051eff0",
+                      stall_result, stall_out.scanned_cars, stall_out.random_rolls,
+                      stall_out.triggered, stall_out.stall_car,
+                      (int)stall_in.session_kind, stall_out.event_helper_calls,
+                      stall_out.local_message_calls, stall_out.network_message_calls);
+}
+
+/* FUN_004875c0 state prefix and local session-type lane. The network
+ * ordering producer FUN_0049de50, timer-control middle and lower network
+ * transport remain controlled boundaries, but the oracle's entry writes,
+ * stalled-car conversion/production ordering and trailing mode-bit ORs are
+ * genuine. A network client (both network dwords nonzero) skips this local
+ * lane exactly as the oracle does. */
 static void gpm2_boot_session_sim_start_4875c0(void) {
+    uint8_t session_kind = (uint8_t)gpm2_input.byte66dc37;
+    int32_t network_client = gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 != 0;
     gpm2_input.dword66d3b8 = 0;
     gpm2_input.dword638cf4 = 1;
+    if (!network_client) {
+        if (session_kind == 5u) {
+            gpm2_input_tracef("session_start_order_packet boundary=FUN_0049de50 controlled=1");
+            if (gpm2_input.byte67db2b == 0) {
+                gpm2_race_stalled_restore_in_t restore_in;
+                gpm2_race_stalled_restore_out_t restore_out;
+                int32_t restore_result;
+                memset(&restore_in, 0, sizeof(restore_in));
+                memset(&restore_out, 0, sizeof(restore_out));
+                restore_in.stall_bytes = gpm2_input.race_stall_bytes645de0;
+                restore_in.ttd_words = gpm2_input.race_track.ttd_words;
+                restore_in.track = &gpm2_input.race_track;
+                restore_in.active_flag = gpm2_input.race_player_gap_active54dfb0;
+                restore_in.active_car = gpm2_input.race_player_gap_car54e134;
+                restore_result = gpm2_race_stalled_car_restore51f690(
+                    gpm2_input.race_cars, &restore_in, &restore_out);
+                if (restore_result == 1) {
+                    gpm2_input.race_player_gap_active54dfb0 = restore_out.active_flag;
+                    gpm2_input.race_player_gap_car54e134 = restore_out.active_car;
+                }
+                gpm2_input_tracef("race_start_stalled_restore result=%d scanned=%d restored=%d active=%u car=%u genuine=FUN_0051f690",
+                                  restore_result, restore_out.scanned_cars,
+                                  restore_out.restored_cars, restore_out.active_flag,
+                                  restore_out.active_car);
+                gpm2_boot_race_stall_producer_invoke();
+                gpm2_input.word64745c = 0xffff;
+                gpm2_input.dword65123c = 0;
+            }
+        }
+        if (session_kind == 4u && gpm2_input.byte67db2b == 0) {
+            gpm2_input.dword65123c = 0;
+            gpm2_boot_race_stall_producer_invoke();
+        }
+        if (session_kind == 2u && gpm2_input.byte67db2b == 0) {
+            gpm2_input.dword65123c = 0;
+        }
+    }
     gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 | 0x300u);
     gpm2_boot_race_session_start();
     gpm2_boot_race_control_strip_redraw();

@@ -40,7 +40,8 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Mode-four pre-dispatch incident randomness is wired with per-car prevention bytes, the x147/x11 manoeuvre rolls, lateral movement and x47/x147 commentary gates.</li>
 <li>The race random stream is continuous across session setup rather than reseeded per session; successive grid initialisations now observably consume distinct oracle-style stream state.</li>
 <li>Session setup now produces the genuine signed inverse team/seat map through byte-pinned <code>FUN_00526e60</code>.</li>
-<li>Race grid seeding now composes byte-pinned <code>FUN_0051f690</code>: stall bytes are scanned in oracle order, flagged cars are rebuilt as pit-lane starters, and lookahead dwords <code>0x0054dfb0</code>/<code>0x0054e134</code> feed mode-four pace rather than controlled inputs; the upstream producer <code>FUN_0051eff0</code> remains open.</li>
+<li>Race grid seeding and race-session start now compose byte-pinned <code>FUN_0051f690</code>: stall bytes are scanned in oracle order, flagged cars are rebuilt as pit-lane starters, and lookahead dwords <code>0x0054dfb0</code>/<code>0x0054e134</code> feed mode-four pace rather than controlled inputs.</li>
+<li>The upstream stall/driver-error producer <code>FUN_0051eff0</code> is now byte-pinned, reconstructed and integrated at session start: exact driver-byte random quotients, one-event suppression, race state <code>0x8f</code>, formation-lap state <code>0x13</code>, lookahead/stall-byte production, pit positioning and counted message/render boundaries are live.</li>
 <li>Frame entry now clears the oracle car-index queue count and the post-scan zero-count tail executes the reconstructed event-queue gate and final-user-interface branch in order.</li>
 <li>Player-team pit-box arrivals now append through <code>FUN_004816c0</code>; the positive same-frame tail performs the genuine shutdown/pause boundary, resolves and removes the first queued car, opens the player-message chain, and closing that message re-enters the session through <code>FUN_005166c0</code> so qualifying can resume and complete all 26 rows.</li>
 <li>The positive frame tail now uses the reconstructed network/local queue branch rather than a shell-specific scan: native coverage proves the network notice/message composition and the local queue removal ordering, while lower network transport remains controlled.</li>
@@ -62,7 +63,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — reconstruct the mode-four stall producer FUN_0051eff0, lower network object/transport state, remaining queue producers, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — lower network object/transport state, remaining queue producers and message-history internals, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
