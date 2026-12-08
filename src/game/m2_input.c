@@ -9462,6 +9462,40 @@ static int32_t gpm2_boot_media_sound_gets4ee2b0(char *destination, int32_t size,
     return fgets(destination, size, file->handle) != 0 ? 1 : 0;
 }
 
+static uint32_t gpm2_boot_media_global_alloc4ee700(uint32_t flags, uint32_t size, void *user) {
+    HGLOBAL handle;
+    (void)user;
+    handle = GlobalAlloc(flags, size);
+    gpm2_input_tracef("race_media_memory4ee700 alloc size=%u result=%u", (unsigned)size, (unsigned)(uint32_t)handle);
+    return (uint32_t)handle;
+}
+
+static uint32_t gpm2_boot_media_global_lock4ee700(uint32_t handle, void *user) {
+    void *pointer;
+    (void)user;
+    pointer = GlobalLock((HGLOBAL)handle);
+    return (uint32_t)pointer;
+}
+
+static void gpm2_boot_media_global_unlock4ee750(uint32_t pointer, void *user) {
+    (void)user;
+    GlobalUnlock((HGLOBAL)pointer);
+}
+
+static void gpm2_boot_media_global_free4ee750(uint32_t pointer, void *user) {
+    (void)user;
+    GlobalFree((HGLOBAL)pointer);
+    gpm2_input_tracef("race_media_memory4ee750 free pointer=%u", (unsigned)pointer);
+}
+
+static gpm2_media_memory_hooks_t gpm2_boot_media_memory_hooks = {
+    gpm2_boot_media_global_alloc4ee700,
+    gpm2_boot_media_global_lock4ee700,
+    gpm2_boot_media_global_unlock4ee750,
+    gpm2_boot_media_global_free4ee750,
+    0
+};
+
 typedef struct {
     HDC dc;
     HBITMAP bitmap;
@@ -9712,6 +9746,7 @@ static void gpm2_boot_race_tick(void) {
     message_media_first_frame_in.chunk_data = message_media_chunk_data;
     message_media_first_frame_in.chunk_capacity = sizeof(message_media_chunk_data);
     message_media_first_frame_in.use_state_pixel_memory = 1;
+    message_media_first_frame_in.memory_hooks = &gpm2_boot_media_memory_hooks;
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;

@@ -1,6 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #ifdef _WIN32
 #include <direct.h>
 #endif
@@ -16769,12 +16770,32 @@ static void test_wave249_bitmap_helpers(void){
     CHECK(gpm2_bitmap_create(0x140, 200, &create_in, &create_out) == 0);
 }
 
+typedef struct{int32_t alloc_calls;int32_t lock_calls;int32_t unlock_calls;int32_t free_calls;uint8_t *memory;}gpm2_test_media_memory_fixture_t;
+static uint32_t test_media_memory_alloc(uint32_t flags,uint32_t size,void *user){
+ gpm2_test_media_memory_fixture_t *fixture=(gpm2_test_media_memory_fixture_t *)user;(void)flags;fixture->alloc_calls++;fixture->memory=(uint8_t *)malloc(size);return (uint32_t)fixture->memory;
+}
+static uint32_t test_media_memory_lock(uint32_t handle,void *user){
+ gpm2_test_media_memory_fixture_t *fixture=(gpm2_test_media_memory_fixture_t *)user;fixture->lock_calls++;return handle;
+}
+static void test_media_memory_unlock(uint32_t pointer,void *user){
+ gpm2_test_media_memory_fixture_t *fixture=(gpm2_test_media_memory_fixture_t *)user;(void)pointer;fixture->unlock_calls++;
+}
+static void test_media_memory_free(uint32_t pointer,void *user){
+ gpm2_test_media_memory_fixture_t *fixture=(gpm2_test_media_memory_fixture_t *)user;fixture->free_calls++;free((void *)pointer);fixture->memory=0;
+}
+typedef struct{int32_t calls;uint32_t sizes[8];}gpm2_test_chunk_read_fixture_t;
+static int32_t test_chunk_read_hook(uint8_t *destination,int32_t size,void *user){
+ gpm2_test_chunk_read_fixture_t *fixture=(gpm2_test_chunk_read_fixture_t *)user;if(fixture->calls<8)fixture->sizes[fixture->calls]=(uint32_t)size;fixture->calls++;memset(destination,0x5a,(size_t)size);return 0;
+}
+
 static void test_wave248_memory_file_helpers(void){
  {gpm2_mem_alloc_in_t in;gpm2_mem_alloc_out_t out;memset(&in,0,sizeof(in));in.alloc_handle=9;in.lock_ptr=0x777;gpm2_mem_alloc(100,&in,&out);CHECK(out.alloc_args[0]==0&&out.alloc_args[1]==100&&out.lock_events==1&&out.field0==0x777&&out.field4==0x777&&out.result==0);in.alloc_handle=0;memset(&out,0,sizeof(out));gpm2_mem_alloc(100,&in,&out);CHECK(out.lock_events==0&&out.result==-5);}
- {gpm2_mem_free_out_t out;gpm2_mem_free(9,&out);CHECK(out.unlock_events==1&&out.free_events==1);memset(&out,0,sizeof(out));gpm2_mem_free(0,&out);CHECK(out.unlock_events==0&&out.free_events==0);}
+ {uint32_t descriptor[2]={9,9};gpm2_mem_free_in_t in;gpm2_mem_free_out_t out;memset(&in,0,sizeof(in));gpm2_mem_free(descriptor,&in,&out);CHECK(out.unlock_events==1&&out.free_events==1);descriptor[1]=0;memset(&out,0,sizeof(out));gpm2_mem_free(descriptor,&in,&out);CHECK(out.unlock_events==0&&out.free_events==0);}
  {gpm2_file_open_in_t in;gpm2_file_open_out_t out;in.open_result=12;gpm2_file_open("abc",&in,&out);CHECK(out.handle_out==12&&out.result==0);in.open_result=-1;memset(&out,0,sizeof(out));gpm2_file_open("abc",&in,&out);CHECK(out.result==-4);}
  {gpm2_file_read_in_t in;gpm2_file_read_out_t out;in.bytes_read=16;gpm2_file_read(0x100,16,9,&in,&out);CHECK(out.args[0]==9&&out.args[1]==0x100&&out.args[2]==16&&out.result==0);in.bytes_read=15;memset(&out,0,sizeof(out));gpm2_file_read(0x100,16,9,&in,&out);CHECK(out.result==-6);}
- {gpm2_chunk_read_in_t in;gpm2_chunk_read_out_t out;memset(&in,0,sizeof(in));gpm2_chunk_read(0x10005,&in,&out);CHECK(out.count==2&&out.chunks[0]==0xfff0&&out.chunks[1]==0x15&&out.result==0);in.read_error=-9;memset(&out,0,sizeof(out));gpm2_chunk_read(0x10005,&in,&out);CHECK(out.count==1&&out.result==-9);}
+ {gpm2_chunk_read_in_t in;gpm2_chunk_read_out_t out;memset(&in,0,sizeof(in));gpm2_chunk_read(0,0x10005,&in,&out);CHECK(out.count==2&&out.chunks[0]==0xfff0&&out.chunks[1]==0x15&&out.result==0);in.read_error=-9;memset(&out,0,sizeof(out));gpm2_chunk_read(0,0x10005,&in,&out);CHECK(out.count==1&&out.result==-9);}
+ {uint32_t descriptor[2]={0,0};gpm2_test_media_memory_fixture_t memory;gpm2_media_memory_hooks_t hooks;gpm2_mem_alloc_in_t in;gpm2_mem_alloc_out_t out;gpm2_mem_free_in_t free_in;gpm2_mem_free_out_t free_out;memset(&memory,0,sizeof(memory));memset(&hooks,0,sizeof(hooks));hooks.alloc_hook=test_media_memory_alloc;hooks.lock_hook=test_media_memory_lock;hooks.unlock_hook=test_media_memory_unlock;hooks.free_hook=test_media_memory_free;hooks.user=&memory;memset(&in,0,sizeof(in));in.memory_hooks=&hooks;in.descriptor=descriptor;gpm2_mem_alloc(32,&in,&out);CHECK(out.result==0&&descriptor[0]!=0&&descriptor[0]==descriptor[1]&&memory.alloc_calls==1&&memory.lock_calls==1);memset(&free_in,0,sizeof(free_in));free_in.memory_hooks=&hooks;gpm2_mem_free(descriptor,&free_in,&free_out);CHECK(free_out.unlock_events==1&&free_out.free_events==1&&memory.unlock_calls==1&&memory.free_calls==1&&memory.memory==0);}
+ {static uint8_t destination[0x10005];gpm2_test_chunk_read_fixture_t fixture;gpm2_chunk_read_in_t in;gpm2_chunk_read_out_t out;memset(&fixture,0,sizeof(fixture));memset(&in,0,sizeof(in));in.read_hook=test_chunk_read_hook;in.user=&fixture;memset(destination,0,sizeof(destination));gpm2_chunk_read(destination,0x10005,&in,&out);CHECK(out.result==0&&out.count==2&&out.chunks[0]==0xfff0&&out.chunks[1]==0x15&&fixture.calls==2&&fixture.sizes[0]==0xfff0&&fixture.sizes[1]==0x15);CHECK(destination[0]==0x5a&&destination[0x10004]==0x5a);}
 }
 
 static void test_wave247_draw_primitives(void){
@@ -16804,6 +16825,7 @@ static void test_wave245_frame_decode_and_timer(void){
  {uint8_t frame_header[16];uint8_t chunk_data[24];gpm2_test_frame_read_fixture_t file;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x28);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=2;test_put_u32(file.bytes+16,0,12);file.bytes[20]=12;test_put_u32(file.bytes+28,0,12);file.bytes[32]=15;memset(frame_header,0,sizeof(frame_header));memset(chunk_data,0,sizeof(chunk_data));memset(&in,0,sizeof(in));in.validate_result=-9;in.memory_result=-9;in.decode_result=-9;in.frame_header=frame_header;in.chunk_data=chunk_data;in.chunk_capacity=sizeof(chunk_data);in.read_hook=test_frame_read_hook;in.user=&file;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&file.calls==2&&frame_header[6]==2);CHECK(chunk_data[0]==12&&chunk_data[1]==0&&chunk_data[4]==12&&chunk_data[12+4]==15);CHECK(out.dispatch.decoder_count==2&&out.dispatch.decoder_events[0]==0x4ed860&&out.dispatch.decoder_events[1]==0x4ed780);}
  {uint8_t frame_header[16];uint8_t chunk_data[6];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x16);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=1;test_put_u32(file.bytes+16,0,6);file.bytes[20]=13;memset(frame_header,0,sizeof(frame_header));memset(chunk_data,0,sizeof(chunk_data));memset(pixels,0,sizeof(pixels));memset(&in,0,sizeof(in));in.frame_header=frame_header;in.chunk_data=chunk_data;in.chunk_capacity=sizeof(chunk_data);in.read_hook=test_frame_read_hook;in.user=&file;in.pixel_memory=pixels;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&out.dispatch.decoder_count==1&&out.dispatch.decoder_events[0]==0x4edb60);CHECK(pixels[0]==0xa&&pixels[0xfa00-1]==0xa);}
  {uint8_t frame_header[16];uint8_t chunk_data[12];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x1c);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=1;test_put_u32(file.bytes+16,0,12);file.bytes[20]=15;file.bytes[22]=0;file.bytes[23]=2;file.bytes[24]=3;file.bytes[25]=(uint8_t)-2;file.bytes[26]=7;file.bytes[27]=8;memset(frame_header,0,sizeof(frame_header));memset(chunk_data,0,sizeof(chunk_data));memset(pixels,0,sizeof(pixels));memset(&in,0,sizeof(in));in.frame_header=frame_header;in.chunk_data=chunk_data;in.chunk_capacity=sizeof(chunk_data);in.read_hook=test_frame_read_hook;in.user=&file;in.pixel_memory=pixels;in.width_5b08d0=4;in.line_count_5b0a84=1;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&out.dispatch.decoder_count==1&&out.dispatch.decoder_events[0]==0x4ed780);CHECK(pixels[0]==3&&pixels[1]==3&&pixels[2]==7&&pixels[3]==8);}
+ {uint8_t frame_header[16];static uint8_t pixels[0xfa00];gpm2_test_frame_read_fixture_t file;gpm2_test_media_memory_fixture_t memory;gpm2_media_memory_hooks_t hooks;gpm2_frame_decode_in_t in;gpm2_frame_decode_out_t out;memset(&file,0,sizeof(file));test_put_u32(file.bytes,0,0x1c);test_put_u32(file.bytes,4,0xf1fa);file.bytes[6]=1;test_put_u32(file.bytes+16,0,12);file.bytes[20]=15;file.bytes[22]=0;file.bytes[23]=2;file.bytes[24]=3;file.bytes[25]=(uint8_t)-2;file.bytes[26]=7;file.bytes[27]=8;memset(frame_header,0,sizeof(frame_header));memset(pixels,0,sizeof(pixels));memset(&memory,0,sizeof(memory));memset(&hooks,0,sizeof(hooks));hooks.alloc_hook=test_media_memory_alloc;hooks.lock_hook=test_media_memory_lock;hooks.unlock_hook=test_media_memory_unlock;hooks.free_hook=test_media_memory_free;hooks.user=&memory;memset(&in,0,sizeof(in));in.frame_header=frame_header;in.read_hook=test_frame_read_hook;in.user=&file;in.pixel_memory=pixels;in.width_5b08d0=4;in.line_count_5b0a84=1;in.memory_hooks=&hooks;gpm2_frame_decode(&in,&out);CHECK(out.result==0&&out.dispatch.decoder_count==1&&out.dispatch.decoder_events[0]==0x4ed780);CHECK(pixels[0]==3&&pixels[1]==3&&pixels[2]==7&&pixels[3]==8);CHECK(memory.alloc_calls==1&&memory.lock_calls==1&&memory.unlock_calls==1&&memory.free_calls==1&&memory.memory==0);}
  {gpm2_timer_frame_in_t in;gpm2_timer_frame_out_t out;memset(&in,0,sizeof(in));in.frame_5b04ac=1;in.end_5b08dc=2;in.first_decode_result=0;gpm2_timer_frame_callback(&in,&out);CHECK(out.first_decode_events==1&&out.reset_events==0&&out.second_decode_events==0&&out.cleanup_events==0);in.first_decode_result=-1;in.active_5b03ec=1;memset(&out,0,sizeof(out));gpm2_timer_frame_callback(&in,&out);CHECK(out.reset_events==1&&out.offset_events==1&&out.import_events==1&&out.second_decode_events==1&&out.frame_out==1);in.active_5b03ec=0;in.exit_7191ec=0;memset(&out,0,sizeof(out));gpm2_timer_frame_callback(&in,&out);CHECK(out.finish_events==1&&out.cleanup_events==1);}
 }
 

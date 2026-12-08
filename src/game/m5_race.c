@@ -13439,18 +13439,32 @@ void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out
 }
 
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out){
- int32_t result;uint32_t header0;uint32_t header1;int32_t chunk_size;if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;out->validate_events=1;
+ int32_t result;uint32_t header0;uint32_t header1;int32_t chunk_size;const uint8_t *dispatch_data;uint32_t descriptor[2]={0,0};int allocated=0;
+ if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;out->validate_events=1;
  if(in->read_hook!=0&&in->frame_header!=0)result=in->read_hook(in->frame_header,0x10,in->user);else result=in->validate_result;
  if(result<0){out->result=result;return;}
  header0=in->header0;header1=in->header1;
  if(in->frame_header!=0){header0=race_record_read_u32(in->frame_header,0);header1=race_record_read_u32(in->frame_header,4);}
  if((header1&0xffff)!=0xf1fa){out->result=-3;return;}
- chunk_size=(int32_t)(header0-0x10);
+ chunk_size=(int32_t)(header0-0x10);dispatch_data=in->chunk_data;
  if(chunk_size>0){
   out->memory_events=1;
-  if(in->chunk_data!=0)result=(in->chunk_capacity==0||(uint32_t)chunk_size<=in->chunk_capacity)?0:-5;else result=in->memory_result;
-  if(result>=0){out->decode_events=1;if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){{gpm2_rle_dispatch_in_t dispatch_in;memset(&dispatch_in,0,sizeof(dispatch_in));dispatch_in.memory_5b03d8=in->pixel_memory;dispatch_in.palette_5b04d0=in->palette_memory;dispatch_in.xstart_5b04b0=in->xstart_5b04b0;dispatch_in.row_5b08d4=in->row_5b08d4;dispatch_in.width_5b08d0=in->width_5b08d0;dispatch_in.line_count_5b0a84=in->line_count_5b0a84;gpm2_rle_dispatch(in->frame_header,in->chunk_data,&dispatch_in,&out->dispatch);}result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
-  out->free_events=1;
+  if(in->memory_hooks!=0){
+   gpm2_mem_alloc_in_t alloc_in;gpm2_mem_alloc_out_t alloc_out;memset(&alloc_in,0,sizeof(alloc_in));alloc_in.memory_hooks=in->memory_hooks;alloc_in.descriptor=descriptor;gpm2_mem_alloc((uint32_t)chunk_size,&alloc_in,&alloc_out);result=alloc_out.result;if(result>=0){allocated=1;dispatch_data=(const uint8_t *)descriptor[0];}
+  }else if(in->chunk_data!=0)result=(in->chunk_capacity==0||(uint32_t)chunk_size<=in->chunk_capacity)?0:-5;else result=in->memory_result;
+  if(result>=0){
+   out->decode_events=1;
+   if(allocated){
+    gpm2_chunk_read_in_t chunk_in;gpm2_chunk_read_out_t chunk_out;memset(&chunk_in,0,sizeof(chunk_in));chunk_in.read_hook=in->read_hook;chunk_in.user=in->user;gpm2_chunk_read((uint8_t *)dispatch_data,(uint32_t)chunk_size,&chunk_in,&chunk_out);result=chunk_out.result;
+   }else if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;
+   if(result>=0){
+    out->dispatch_events=1;
+    if(in->frame_header!=0&&dispatch_data!=0){gpm2_rle_dispatch_in_t dispatch_in;memset(&dispatch_in,0,sizeof(dispatch_in));dispatch_in.memory_5b03d8=in->pixel_memory;dispatch_in.palette_5b04d0=in->palette_memory;dispatch_in.xstart_5b04b0=in->xstart_5b04b0;dispatch_in.row_5b08d4=in->row_5b08d4;dispatch_in.width_5b08d0=in->width_5b08d0;dispatch_in.line_count_5b0a84=in->line_count_5b0a84;gpm2_rle_dispatch(in->frame_header,dispatch_data,&dispatch_in,&out->dispatch);result=0;}else result=in->dispatch_result;
+    if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;
+   }
+   if(allocated){gpm2_mem_free_in_t free_in;gpm2_mem_free_out_t free_out;memset(&free_in,0,sizeof(free_in));free_in.memory_hooks=in->memory_hooks;gpm2_mem_free(descriptor,&free_in,&free_out);}
+   out->free_events=1;
+  }
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
  if(in->end_5b08d8==in->frame_5b04ac)out->end_events=1;
@@ -13503,11 +13517,25 @@ void gpm2_empty_wrapper(uint32_t a,uint32_t b,uint32_t c,gpm2_empty_wrapper_out_
 }
 
 void gpm2_mem_alloc(uint32_t size,const gpm2_mem_alloc_in_t *in,gpm2_mem_alloc_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));out->alloc_args[0]=0;out->alloc_args[1]=size;if(!in->alloc_handle){out->result=-5;return;}out->lock_events=1;out->field0=in->lock_ptr;out->field4=in->lock_ptr;out->result=0;
+ uint32_t handle;uint32_t pointer;
+ if(!in||!out)return;memset(out,0,sizeof(*out));out->alloc_args[0]=0;out->alloc_args[1]=size;
+ if(in->memory_hooks!=0&&in->memory_hooks->alloc_hook!=0)handle=in->memory_hooks->alloc_hook(0,size,in->memory_hooks->user);else handle=in->alloc_handle;
+ if(!handle){out->result=-5;return;}
+ out->lock_events=1;
+ if(in->memory_hooks!=0&&in->memory_hooks->lock_hook!=0)pointer=in->memory_hooks->lock_hook(handle,in->memory_hooks->user);else pointer=in->lock_ptr;
+ out->field0=pointer;out->field4=pointer;
+ if(in->descriptor!=0){in->descriptor[0]=pointer;in->descriptor[1]=pointer;}
+ out->result=0;
 }
 
-void gpm2_mem_free(uint32_t field4,gpm2_mem_free_out_t *out){
- if(!out)return;memset(out,0,sizeof(*out));if(field4){out->unlock_events=1;out->free_events=1;}
+void gpm2_mem_free(uint32_t *descriptor,const gpm2_mem_free_in_t *in,gpm2_mem_free_out_t *out){
+ uint32_t pointer;
+ if(!descriptor||!out)return;memset(out,0,sizeof(*out));pointer=descriptor[1];if(pointer==0)return;
+ out->unlock_events=1;out->free_events=1;
+ if(in!=0&&in->memory_hooks!=0){
+  if(in->memory_hooks->unlock_hook!=0)in->memory_hooks->unlock_hook(pointer,in->memory_hooks->user);
+  if(in->memory_hooks->free_hook!=0)in->memory_hooks->free_hook(pointer,in->memory_hooks->user);
+ }
 }
 
 void gpm2_file_open(const char *path,const gpm2_file_open_in_t *in,gpm2_file_open_out_t *out){
@@ -13518,8 +13546,16 @@ void gpm2_file_read(uint32_t dest,uint32_t size,uint32_t handle,const gpm2_file_
  if(!in||!out)return;memset(out,0,sizeof(*out));out->args[0]=handle;out->args[1]=dest;out->args[2]=size;out->result=(in->bytes_read==size)?0:-6;
 }
 
-void gpm2_chunk_read(uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chunk_read_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));while(remaining){uint32_t chunk=remaining;if(chunk>=0xfff0)chunk=0xfff0;if(out->count<8)out->chunks[out->count]=chunk;out->count++;if(in->read_error<0){out->result=in->read_error;return;}remaining-=chunk;}out->result=0;
+void gpm2_chunk_read(uint8_t *memory,uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chunk_read_out_t *out){
+ uint32_t offset=0;int32_t result=0;
+ if(!in||!out)return;memset(out,0,sizeof(*out));
+ while(remaining){
+  uint32_t chunk=remaining;if(chunk>=0xfff0)chunk=0xfff0;if(out->count<8)out->chunks[out->count]=chunk;out->count++;
+  if(in->read_hook!=0)result=in->read_hook(memory==0?0:memory+offset,(int32_t)chunk,in->user);else result=in->read_error;
+  if(result<0){out->result=result;return;}
+  offset+=chunk;remaining-=chunk;
+ }
+ out->result=0;
 }
 
 int32_t gpm2_bitmap_create(uint32_t width,int32_t height,const gpm2_bitmap_create_in_t *in,gpm2_bitmap_create_out_t *out){

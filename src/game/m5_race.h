@@ -1335,6 +1335,11 @@ typedef struct { uint32_t callback_5b047c; uint32_t field_5b04b4; uint32_t field
  * open returns 0 or -4 (FUN_004ee790); read returns 0 or -6 (FUN_004ee7d0).
  * Seek is the _llseek platform seam, and close runs when the controlled
  * FUN_004edd10(1) close boundary is reached. */
+typedef uint32_t (*gpm2_media_memory_alloc_hook)(uint32_t flags,uint32_t size,void *user);
+typedef uint32_t (*gpm2_media_memory_lock_hook)(uint32_t handle,void *user);
+typedef void (*gpm2_media_memory_unlock_hook)(uint32_t pointer,void *user);
+typedef void (*gpm2_media_memory_free_hook)(uint32_t pointer,void *user);
+typedef struct{gpm2_media_memory_alloc_hook alloc_hook;gpm2_media_memory_lock_hook lock_hook;gpm2_media_memory_unlock_hook unlock_hook;gpm2_media_memory_free_hook free_hook;void *user;}gpm2_media_memory_hooks_t;
 typedef int32_t (*gpm2_media_file_open_hook)(const char *path, void *user);
 typedef int32_t (*gpm2_media_file_read_hook)(uint8_t *destination, int32_t size, void *user);
 typedef int32_t (*gpm2_media_file_seek_hook)(int32_t offset, int32_t origin, void *user);
@@ -1433,7 +1438,7 @@ void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe
 typedef struct{uint8_t *memory_5b03d8;uint8_t *palette_5b04d0;uint32_t xstart_5b04b0;uint32_t row_5b08d4;uint32_t width_5b08d0;uint32_t line_count_5b0a84;}gpm2_rle_dispatch_in_t;
 typedef struct{uint32_t count;uint32_t types[16];uint32_t payload_offsets[16];uint16_t shift_writes[4];uint32_t shift_count;uint32_t decoder_events[16];uint32_t decoder_count;uint32_t ignored_count;}gpm2_rle_dispatch_out_t;
 void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,const gpm2_rle_dispatch_in_t *in,gpm2_rle_dispatch_out_t *out);
-typedef struct{int32_t validate_result;uint32_t header0;uint32_t header1;int32_t memory_result;int32_t decode_result;int32_t dispatch_result;uint32_t flag_5b03e8;uint32_t frame_5b04ac;uint32_t end_5b08d8;uint32_t delay_5b04a4;uint8_t blit_flags;uint8_t *frame_header;uint8_t *chunk_data;uint32_t chunk_capacity;uint8_t *pixel_memory;uint32_t use_state_pixel_memory;uint32_t xstart_5b04b0;uint32_t row_5b08d4;uint32_t width_5b08d0;uint32_t line_count_5b0a84;uint8_t *palette_memory;gpm2_media_file_read_hook read_hook;void *user;}gpm2_frame_decode_in_t;
+typedef struct{int32_t validate_result;uint32_t header0;uint32_t header1;int32_t memory_result;int32_t decode_result;int32_t dispatch_result;uint32_t flag_5b03e8;uint32_t frame_5b04ac;uint32_t end_5b08d8;uint32_t delay_5b04a4;uint8_t blit_flags;uint8_t *frame_header;uint8_t *chunk_data;uint32_t chunk_capacity;uint8_t *pixel_memory;uint32_t use_state_pixel_memory;uint32_t xstart_5b04b0;uint32_t row_5b08d4;uint32_t width_5b08d0;uint32_t line_count_5b0a84;uint8_t *palette_memory;const gpm2_media_memory_hooks_t *memory_hooks;gpm2_media_file_read_hook read_hook;void *user;}gpm2_frame_decode_in_t;
 typedef struct{int32_t validate_events;int32_t memory_events;int32_t decode_events;int32_t dispatch_events;gpm2_rle_dispatch_out_t dispatch;int32_t free_events;int32_t blit_kind;int32_t end_events;uint32_t frame_out;int32_t result;}gpm2_frame_decode_out_t;
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out);
 typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; uint8_t *palette_5b04d0; const gpm2_bitmap_finish_in_t *bitmap_finish; const gpm2_frame_decode_in_t *first_frame_decode; const gpm2_timer_probe_in_t *timer_start; } gpm2_media_play_open_in_t;
@@ -5303,20 +5308,21 @@ void gpm2_draw_repeat(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint8_t va
 void gpm2_draw_words(gpm2_draw_buffer_t *out,uint32_t x,uint32_t row,uint16_t value,int32_t count);
 typedef struct{int32_t empty_calls;uint32_t forwarded[3];uint32_t discarded_sum;}gpm2_empty_wrapper_out_t;
 void gpm2_empty_wrapper(uint32_t a,uint32_t b,uint32_t c,gpm2_empty_wrapper_out_t *out);
-typedef struct{uint32_t alloc_handle;uint32_t lock_ptr;}gpm2_mem_alloc_in_t;
+typedef struct{uint32_t alloc_handle;uint32_t lock_ptr;const gpm2_media_memory_hooks_t *memory_hooks;uint32_t *descriptor;}gpm2_mem_alloc_in_t;
 typedef struct{uint32_t alloc_args[2];int32_t lock_events;uint32_t field0;uint32_t field4;int32_t result;}gpm2_mem_alloc_out_t;
 void gpm2_mem_alloc(uint32_t size,const gpm2_mem_alloc_in_t *in,gpm2_mem_alloc_out_t *out);
+typedef struct{const gpm2_media_memory_hooks_t *memory_hooks;}gpm2_mem_free_in_t;
 typedef struct{int32_t unlock_events;int32_t free_events;}gpm2_mem_free_out_t;
-void gpm2_mem_free(uint32_t field4,gpm2_mem_free_out_t *out);
+void gpm2_mem_free(uint32_t *descriptor,const gpm2_mem_free_in_t *in,gpm2_mem_free_out_t *out);
 typedef struct{int32_t open_result;}gpm2_file_open_in_t;
 typedef struct{uint32_t handle_out;int32_t result;}gpm2_file_open_out_t;
 void gpm2_file_open(const char *path,const gpm2_file_open_in_t *in,gpm2_file_open_out_t *out);
 typedef struct{uint32_t bytes_read;}gpm2_file_read_in_t;
 typedef struct{uint32_t args[3];int32_t result;}gpm2_file_read_out_t;
 void gpm2_file_read(uint32_t dest,uint32_t size,uint32_t handle,const gpm2_file_read_in_t *in,gpm2_file_read_out_t *out);
-typedef struct{int32_t read_error;}gpm2_chunk_read_in_t;
+typedef struct{int32_t read_error;gpm2_media_file_read_hook read_hook;void *user;}gpm2_chunk_read_in_t;
 typedef struct{uint32_t count;uint32_t chunks[8];int32_t result;}gpm2_chunk_read_out_t;
-void gpm2_chunk_read(uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chunk_read_out_t *out);
+void gpm2_chunk_read(uint8_t *memory,uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chunk_read_out_t *out);
 typedef struct{uint32_t n;uint32_t seq[32];}gpm2_ui_chain_out_t;
 void gpm2_ui_chain_a30(uint32_t window,gpm2_ui_chain_out_t *out);
 void gpm2_ui_chain_a60(gpm2_ui_chain_out_t *out);
