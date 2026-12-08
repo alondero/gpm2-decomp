@@ -10109,6 +10109,29 @@ static int32_t test_race_screen_transition_hook(void *user) {
     return 1;
 }
 
+typedef struct {
+    const uint32_t *career_copy;
+    int32_t kill_before_copy;
+    int32_t close_before_copy;
+} test_race_transition_media_order_t;
+
+static void test_race_transition_media_kill4edd10(uint32_t window, uint32_t timer_id, void *user) {
+    test_race_transition_media_order_t *state = (test_race_transition_media_order_t *)user;
+    (void)window;
+    (void)timer_id;
+    if (*state->career_copy == 0) {
+        state->kill_before_copy = 1;
+    }
+}
+
+static void test_race_transition_media_close4edd10(uint32_t handle, void *user) {
+    test_race_transition_media_order_t *state = (test_race_transition_media_order_t *)user;
+    (void)handle;
+    if (*state->career_copy == 0) {
+        state->close_before_copy = 1;
+    }
+}
+
 static void test_m6_session_dynamic_controls481810(void) {
     static uint8_t controls[10 * 0x40];
     static const int32_t original_ids[5] = {0x2a, 0x29, 0x2b, 0x30, 0x2c};
@@ -10194,12 +10217,31 @@ static void test_m6_race_screen_transition52bd30(void) {
     int16_t focused_copy = -1;
     uint16_t mode_word = 2;
     uint16_t freeze_word = 1;
+    uint32_t media_header_active = 1;
+    uint32_t media_sound_handle = 7;
+    int32_t media_sound_end = 9;
+    gpm2_media_sound_close_in_t media_sound_close;
+    gpm2_timer_cleanup_in_t media_cleanup;
+    test_race_transition_media_order_t media_order;
 
     memset(team_records, 0, sizeof(team_records));
     memset(table, 0, sizeof(table));
     memset(&in, 0, sizeof(in));
     memset(&out, 0, sizeof(out));
     memset(&hook_state, 0, sizeof(hook_state));
+    memset(&media_sound_close, 0, sizeof(media_sound_close));
+    memset(&media_cleanup, 0, sizeof(media_cleanup));
+    memset(&media_order, 0, sizeof(media_order));
+    media_order.career_copy = &career_copy;
+    media_sound_close.handle_5b03e8 = &media_sound_handle;
+    media_sound_close.end_frame_5b08d8 = &media_sound_end;
+    media_cleanup.header_pointer_71b1cc = &media_header_active;
+    media_cleanup.window_6e932c = 0x555;
+    media_cleanup.value_5b03e4 = 0x777;
+    media_cleanup.kill_timer_hook = test_race_transition_media_kill4edd10;
+    media_cleanup.animation_close_hook = test_race_transition_media_close4edd10;
+    media_cleanup.sound_close = &media_sound_close;
+    media_cleanup.user = &media_order;
     team_records[2 * 3704 + 0xaf1] = 5;
     team_records[2 * 3704 + 0xaf2] = 0xff;
     team_records[2 * 3704 + 0xaf3] = 7;
@@ -10213,6 +10255,7 @@ static void test_m6_race_screen_transition52bd30(void) {
     in.mode_word = &mode_word;
     in.freeze_word = &freeze_word;
     in.palette_black = 1;
+    in.media_cleanup = &media_cleanup;
     hook_state.mode_word = &mode_word;
     hook_state.table = table;
     in.registration_hook = test_race_screen_transition_hook;
@@ -10222,6 +10265,13 @@ static void test_m6_race_screen_transition52bd30(void) {
     CHECK(out.seat_mapping_calls == 1 && clear_dword == 0 && focused_copy == 2);
     CHECK(out.header_values[0] == 5 && out.header_values[1] == -1 && out.header_values[2] == 7);
     CHECK(out.header_compacted == 1);
+    CHECK(out.cleanup_calls == 1);
+    CHECK(out.media_cleanup.close_events == 1);
+    CHECK(out.media_cleanup.killtimer_args[0] == 0x555 && out.media_cleanup.killtimer_args[1] == 0x1f);
+    CHECK(out.media_cleanup.animation_close_arg == 0x777);
+    CHECK(out.media_cleanup.helper4ee530_events == 1 && out.media_cleanup.final_callback_events == 0);
+    CHECK(media_header_active == 0 && media_sound_end == 0 && media_sound_handle == 7);
+    CHECK(media_order.kill_before_copy == 1 && media_order.close_before_copy == 1);
     CHECK(test_s16_at(table, 0) == 5 && test_s16_at(table, 2) == 7 && test_s16_at(table, 4) == -1);
     CHECK(career_copy == 0x12345678 && mode_word == 7);
     CHECK(out.registration_callbacks[0] == 0x52c400);
@@ -10238,6 +10288,7 @@ static void test_m6_race_screen_transition52bd30(void) {
     team_records[2 * 3704 + 0xaf2] = 6;
     CHECK(gpm2_race_screen_transition52bd30(&in, &out) == 1);
     CHECK(out.registration_boundary_calls == 1 && out.header_compacted == 0);
+    CHECK(out.media_cleanup.close_events == 0 && out.media_cleanup.helper4ee530_events == 1);
     CHECK(test_s16_at(table, 2) == 6 && test_s16_at(table, 4) == 7);
 }
 

@@ -3894,6 +3894,9 @@ int32_t gpm2_race_screen_transition52bd30(const gpm2_race_screen_transition52bd3
     }
 
     out->cleanup_calls = 1;
+    if (in->media_cleanup != 0) {
+        gpm2_timer_cleanup(in->media_cleanup, 0, &out->media_cleanup);
+    }
     out->palette_probe_calls = 1;
     if (in->palette_black) {
         out->palette_fade_calls = 1;

@@ -12025,6 +12025,8 @@ static int32_t gpm2_boot_race_screen_registration52bd30(void *user) {
 static void gpm2_boot_race_screen_transition52bd30(void) {
     gpm2_race_screen_transition52bd30_in_t in;
     gpm2_race_screen_transition52bd30_out_t out;
+    gpm2_media_sound_close_in_t media_sound_close_in;
+    gpm2_timer_cleanup_in_t media_cleanup_in;
     uint16_t freeze_word = gpm2_input.byte66d40a;
     int32_t result;
     memset(&in, 0, sizeof(in));
@@ -12041,6 +12043,8 @@ static void gpm2_boot_race_screen_transition52bd30(void) {
     in.network_mode = gpm2_input.dword57b2ee;
     in.network_secondary = gpm2_input.dword57b2e6;
     in.palette_black = 1;
+    gpm2_boot_message_media_fill_cleanup4edd10(&media_sound_close_in, &media_cleanup_in, 0);
+    in.media_cleanup = &media_cleanup_in;
     in.registration_hook = gpm2_boot_race_screen_registration52bd30;
     result = gpm2_race_screen_transition52bd30(&in, &out);
     gpm2_input.byte66d40a = (uint8_t)freeze_word;
@@ -12050,6 +12054,12 @@ static void gpm2_boot_race_screen_transition52bd30(void) {
                       (int32_t)gpm2_boot_message_mode_word(),
                       gpm2_input.control_registration44e120.callback695f00,
                       out.registration_hook_calls, out.control_middle_boundaries);
+    if (out.media_cleanup.close_events != 0 || out.media_cleanup.helper4ee530_events != 0) {
+        gpm2_input_tracef("race_screen_transition_media4edd10 close=%d sound=%d final=%d genuine=FUN_004edd10",
+                          out.media_cleanup.close_events,
+                          out.media_cleanup.helper4ee530_events,
+                          out.media_cleanup.final_callback_events);
+    }
     if (result == 1) {
         gpm2_input_tracef("race_screen_transition_tail target=FUN_004875c0 genuine=1");
         gpm2_boot_session_sim_start_4875c0();

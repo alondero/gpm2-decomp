@@ -23472,15 +23472,15 @@
     "title": "menu mode branch"
   },
   "0052bd30": {
-    "area": "Network play",
+    "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave467_small_frontier_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_network_race_output52bd30",
-      "test_wave467_small_frontier"
+      "gpm2_race_screen_transition52bd30",
+      "test_m6_race_screen_transition52bd30"
     ],
-    "title": "network race output"
+    "title": "Race-screen transition"
   },
   "0052c400": {
     "area": "User interface",

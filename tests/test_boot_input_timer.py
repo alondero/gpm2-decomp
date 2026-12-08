@@ -3170,6 +3170,7 @@ def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_p
             "race_session_action FUN_00483730 case=0x1a race_screen genuine=1",
             "race_screen_modebranch result=1 state54df34=1 session=0 transition=1",
             "race_screen_transition result=1",
+            "race_screen_transition_media4edd10 close=0 sound=1 final=0 genuine=FUN_004edd10",
             "race_screen_transition_tail target=FUN_004875c0 genuine=1",
         ],
     )

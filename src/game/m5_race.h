@@ -4076,6 +4076,7 @@ typedef struct {
     uint32_t network_mode;
     uint32_t network_secondary;
     int32_t palette_black;
+    const gpm2_timer_cleanup_in_t *media_cleanup;
     gpm2_race_screen_registration_hook52bd30 registration_hook;
     void *registration_user;
 } gpm2_race_screen_transition52bd30_in_t;
@@ -4092,6 +4093,7 @@ typedef struct {
     int32_t tail_helper_calls;
     int32_t header_values[3];
     int32_t header_compacted;
+    gpm2_timer_cleanup_out_t media_cleanup;
     uint32_t registration_callbacks[3];
 } gpm2_race_screen_transition52bd30_out_t;
 
@@ -4099,7 +4101,9 @@ typedef struct {
    from the focused team's signed inverse seat map (with the oracle's
    second-entry compaction), clears dword 0x71be78, copies the career
    pointer, selects mode word seven and finishes by clearing word
-   0x66d40a and raising message-history gate word 0x67d9d6. The large
+   0x66d40a and raising message-history gate word 0x67d9d6. When supplied,
+   media_cleanup executes the byte-pinned FUN_004edd10(0) close composition
+   at its oracle point immediately before the career-pointer copy. The large
    control-construction middle and rendering helpers remain counted
    controlled boundaries; the control-registration point is exposed as a
    caller hook so the boot shell can run the genuine FUN_0044e0e0 state. */
