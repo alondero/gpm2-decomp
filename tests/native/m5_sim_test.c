@@ -10059,6 +10059,24 @@ static void test_wave12_lap_clock_step(void) {
 #undef W12_CLOCK_RESET
 }
 
+static void test_m6_message_history_init52bc30(void) {
+    static uint8_t table[0x126];
+    gpm2_race_message_history_init52bc30_out_t out;
+    int32_t index;
+    memset(table, 0x5a, sizeof(table));
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_message_history_init52bc30(table, &out) == 1);
+    CHECK(out.header_writes == 3 && out.tail_sentinel_writes == 1);
+    CHECK(test_s16_at(table, 0x00) == -1 && test_s16_at(table, 0x02) == -1);
+    CHECK(test_s16_at(table, 0x04) == -1);
+    CHECK(test_s16_at(table, 0x06) == 0 && test_s16_at(table, 0x08) == 0);
+    CHECK(test_s16_at(table, 0x5c) == 0);
+    CHECK(test_s16_at(table, 0x58) == -1);
+    for (index = 0; index < 39; index++) {
+        CHECK(test_s16_at(table, 0x0a + index * 2) == 0x5a5a);
+    }
+}
+
 static void test_m6_message_history52e690(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t team_records[13 * 3704];
@@ -10075,7 +10093,7 @@ static void test_m6_message_history52e690(void) {
     in.team_records = team_records;
     in.table = table;
     in.session_kind = 5;
-    in.gate_word = 1;
+    test_put_s16(table, 0x06, 1);
     in.tick_word = 123;
     CHECK(gpm2_race_message_history52e690(0xc, 2, -1, &in, &out) == 1);
     CHECK(out.history_copies == 1 && out.history_writes == 1 && out.final_helper_calls == 1);
@@ -10094,6 +10112,7 @@ static void test_m6_message_history52e690(void) {
     memset(table, 0, sizeof(table));
     memset(&out, 0, sizeof(out));
     in.session_kind = 5;
+    test_put_s16(table, 0x06, 1);
     test_put_s16(table, 0x5c, 19);
     for (index = 0; index < 19; index++) {
         test_put_s16(table, 0x5e + index * 10, (int16_t)(100 + index));
@@ -10115,7 +10134,6 @@ static void test_m6_message_history52e690(void) {
     team_records[2 * 3704 + 0x3b] = 1;
     in.network_mode = 1;
     in.network_active_byte = 1;
-    in.gate_word = 0;
     CHECK(gpm2_race_message_history52e690(0xc, 2, 4, &in, &out) == 1);
     CHECK(out.network_send_calls == 1 && out.close_chain_calls == 1);
     CHECK(out.network_send_args[0] == 0 && out.network_send_args[1] == 0xc);
@@ -10173,7 +10191,7 @@ static void test_m6_stall_producer51eff0(void) {
     history_in.team_records = message_team_records;
     history_in.table = message_table;
     history_in.session_kind = 4;
-    history_in.gate_word = 1;
+    test_put_s16(message_table, 0x06, 1);
     history_in.tick_word = 321;
     in.message_history = &history_in;
     in.driver_records = drivers;
@@ -19864,6 +19882,7 @@ int main(void) {
     test_wave13_post_collision_resolution();
     test_wave12_lap_clock_step();
     test_wave9_sponsor_negotiation();
+    test_m6_message_history_init52bc30();
     test_m6_message_history52e690();
     test_m6_stall_producer51eff0();
     test_m6_stalled_flags_clear51f7a0();

@@ -299,7 +299,6 @@ typedef struct {
     uint16_t word66d252;
     uint8_t byte66d268;
     uint8_t byte66d40a;
-    uint16_t word67d9d6;
     uint8_t race_message_history67d9d0[0x126];
     uint32_t dword67d828;
     uint32_t dword71be78;
@@ -422,6 +421,11 @@ typedef struct {
 } gpm2_input_context_t;
 
 static gpm2_input_context_t gpm2_input;
+
+static int16_t gpm2_boot_message_mode_word(void) {
+    return (int16_t)(gpm2_input.race_message_history67d9d0[6] |
+                     ((uint16_t)gpm2_input.race_message_history67d9d0[7] << 8));
+}
 
 static void gpm2_boot_difficulty_action(void);
 static void gpm2_boot_main_menu(void);
@@ -9276,7 +9280,7 @@ static void gpm2_boot_race_tick(void) {
     clock_in.weather_mirror_dword = &gpm2_input.race_weather_mirror;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
-    tail_in.word_67d9d6 = (int16_t)gpm2_input.word67d9d6;
+    tail_in.word_67d9d6 = (int16_t)gpm2_boot_message_mode_word();
     tail_in.network_a = gpm2_input.dword57b2ee;
     tail_in.slot_player_bytes = gpm2_input.race_car_index_queue;
     tail_in.team_records = &gpm2_input.race_cars[0][0];
@@ -9306,7 +9310,7 @@ static void gpm2_boot_race_tick(void) {
     positive_in.cars = &gpm2_input.race_cars[0][0];
     positive_in.car_count = GPM2_RACE_CAR_COUNT;
     positive_in.freeze_word = (int16_t)gpm2_input.byte66d40a;
-    positive_in.field_67d9d6 = (int16_t)gpm2_input.word67d9d6;
+    positive_in.field_67d9d6 = (int16_t)gpm2_boot_message_mode_word();
     positive_in.network_mode = gpm2_input.dword57b2ee;
     positive_in.timer_stop = &positive_timer_in;
     positive_in.notice = &positive_notice_in;
@@ -9447,7 +9451,7 @@ static void gpm2_boot_race_tick(void) {
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_fastest_in.time_acceleration_allowed =
-            gpm2_input.byte66d40a == 0 && gpm2_input.word67d9d6 == 0;
+            gpm2_input.byte66d40a == 0 && gpm2_boot_message_mode_word() == 0;
         lap_fastest_in.network_flags = gpm2_input.word66e508;
         lap_fastest_in.state = &gpm2_input.race_fastest_state;
         lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
@@ -10601,7 +10605,6 @@ static void gpm2_boot_race_stall_producer_invoke(void) {
     history_in.network_mode = gpm2_input.dword57b2ee;
     history_in.network_secondary = gpm2_input.dword57b2e6;
     history_in.network_active_byte = gpm2_input.byte64604f;
-    history_in.gate_word = (int16_t)gpm2_input.word67d9d6;
     history_in.tick_word = gpm2_input.race_tick_word;
     stall_in.message_history = &history_in;
     stall_in.driver_records = &gpm2_input.driver_records[0][0];
@@ -11532,7 +11535,7 @@ static void gpm2_boot_player_message_inactive_5166c0(void) {
                       (uint32_t)gpm2_input.word638cf0,
                       gpm2_input.dword6dc704);
     gpm2_input_tracef("player_message_inactive_resources target=FUN_00518b90+FUN_0050c2f0 genuine=1");
-    if (gpm2_input.word67d9d6 != 0) {
+    if (gpm2_boot_message_mode_word() != 0) {
         gpm2_input_tracef("player_message_inactive_mode target=FUN_0052bcb0 controlled=1");
     } else {
         gpm2_input_tracef("player_message_inactive_mode target=FUN_00480420 genuine=1");
@@ -11619,7 +11622,7 @@ static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t
         }
     }
     in.screen_word = (int16_t)gpm2_input.byte66d40a;
-    in.mode_word = (int16_t)gpm2_input.word67d9d6;
+    in.mode_word = (int16_t)gpm2_boot_message_mode_word();
     in.control_dword_a = &gpm2_input.dword67d828;
     in.control_dword_b = &gpm2_input.dword54e12c;
     in.control_byte = &gpm2_input.byte67db2a;
@@ -12283,6 +12286,14 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         int32_t raceindex = (int32_t)gpm2_input.word69eb24;
         int32_t roll;
         uint8_t target = gpm2_input.race_weather_target;
+        gpm2_race_message_history_init52bc30_out_t history_init_out;
+        int32_t history_init_result;
+        memset(&history_init_out, 0, sizeof(history_init_out));
+        history_init_result = gpm2_race_message_history_init52bc30(
+            gpm2_input.race_message_history67d9d0, &history_init_out);
+        gpm2_input_tracef("race_message_history_init result=%d header=%d sentinel=%d genuine=FUN_0052bc30",
+                          history_init_result, history_init_out.header_writes,
+                          history_init_out.tail_sentinel_writes);
         gpm2_input.race_tick_word = 0;
         gpm2_input.race_minute_reset_word = 0;
         gpm2_input.race_weather_volatility = 0x14;

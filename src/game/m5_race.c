@@ -3660,6 +3660,28 @@ int32_t gpm2_race_pitbox_positioning(uint8_t *car,
     return 1;
 }
 
+int32_t gpm2_race_message_history_init52bc30(uint8_t table[0x126],
+                                             gpm2_race_message_history_init52bc30_out_t *out) {
+    int32_t index;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (table == 0 || out == 0) {
+        return -1;
+    }
+    for (index = 0; index < 3; index++) {
+        race_record_write_s16(table, index * 2, -1);
+        out->header_writes++;
+    }
+    race_record_write_s16(table, 0x0a + 39 * 2, -1);
+    out->tail_sentinel_writes++;
+    race_record_write_s16(table, 0x06, 0);
+    race_record_write_s16(table, 0x08, 0);
+    race_record_write_s16(table, 0x5c, 0);
+    out->cleared_fields = 3;
+    return 1;
+}
+
 static int32_t race_team_controlled52e690(const uint8_t *team_records, int16_t team) {
     if (team_records == 0 || team < 0 || team >= GPM2_RACE_TEAM_COUNT) {
         return -1;
@@ -3728,7 +3750,7 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
             out->close_chain_calls++;
         }
     }
-    if (in->gate_word != 0) {
+    if (race_record_read_s16(in->table, 0x06) != 0) {
         int16_t count = race_record_read_s16(in->table, 0x5c);
         int32_t index;
         if (count >= 0x13) {
@@ -17426,14 +17448,9 @@ int32_t gpm2_available_bits4c9870(const gpm2_wave347_in_t *in, gpm2_wave343_out_
 }
 
 int32_t gpm2_race_words_reset52bc30(const gpm2_wave347_in_t *in, gpm2_wave343_out_t *out) {
-    int32_t i;
+    gpm2_race_message_history_init52bc30_out_t init_out;
     if (!wave347_ok(in, out) || in->table == 0 || in->table_capacity < 0x5e) return -1;
-    for (i = 0; i < 3; i++) race_record_write_s16(in->table, i * 2, -1);
-    race_record_write_s16(in->table, 0xa + 0x27 * 2, -1);
-    race_record_write_s16(in->table, 6, 0);
-    race_record_write_s16(in->table, 8, 0);
-    race_record_write_s16(in->table, 0x5c, 0);
-    return 1;
+    return gpm2_race_message_history_init52bc30(in->table, &init_out);
 }
 
 int32_t gpm2_lookup_rect409ba0(const gpm2_wave347_in_t *in, gpm2_wave343_out_t *out) {

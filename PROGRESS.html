@@ -41,7 +41,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>The race random stream is continuous across session setup rather than reseeded per session; successive grid initialisations now observably consume distinct oracle-style stream state.</li>
 <li>Session setup now produces the genuine signed inverse team/seat map through byte-pinned <code>FUN_00526e60</code>.</li>
 <li>Race grid seeding and race-session start now compose byte-pinned <code>FUN_0051f690</code>: stall bytes are scanned in oracle order, flagged cars are rebuilt as pit-lane starters, and lookahead dwords <code>0x0054dfb0</code>/<code>0x0054e134</code> feed mode-four pace rather than controlled inputs.</li>
-<li>The upstream stall/driver-error producer <code>FUN_0051eff0</code> is now byte-pinned, reconstructed and integrated at session start: exact driver-byte random quotients, one-event suppression, race state <code>0x8f</code>, formation-lap state <code>0x13</code>, lookahead/stall-byte production and pit positioning are live. Its message event now composes byte-pinned <code>FUN_0052e690</code>: network forwarding gates, the 19-entry ten-byte record shift, count cap and <code>(kind,car,other,tick)</code> writes are genuine, while render/resource and lower network helpers remain counted.</li>
+<li>The upstream stall/driver-error producer <code>FUN_0051eff0</code> is now byte-pinned, reconstructed and integrated at session start: exact driver-byte random quotients, one-event suppression, race state <code>0x8f</code>, formation-lap state <code>0x13</code>, lookahead/stall-byte production and pit positioning are live. Its message event now composes byte-pinned <code>FUN_0052e690</code>: network forwarding gates, the 19-entry ten-byte record shift, count cap and <code>(kind,car,other,tick)</code> writes are genuine. Byte-pinned <code>FUN_0052bc30</code> now initializes the table at the <code>FUN_00480090</code> session-setup call site, preserving the oracle loop bug that writes only the index-39 sentinel; render/resource and lower network helpers remain counted.</li>
 <li>Frame entry now clears the oracle car-index queue count and the post-scan zero-count tail executes the reconstructed event-queue gate and final-user-interface branch in order.</li>
 <li>Player-team pit-box arrivals now append through <code>FUN_004816c0</code>; the positive same-frame tail performs the genuine shutdown/pause boundary, resolves and removes the first queued car, opens the player-message chain, and closing that message re-enters the session through <code>FUN_005166c0</code> so qualifying can resume and complete all 26 rows.</li>
 <li>The positive frame tail now uses the reconstructed network/local queue branch rather than a shell-specific scan: native coverage proves the network notice/message composition and the local queue removal ordering, while lower network transport remains controlled.</li>
@@ -63,7 +63,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — lower network object/transport state, remaining queue producers, the producer/owner of message-history gate word <code>0x0067d9d6</code>, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — lower network object/transport state, remaining queue producers, the screen-transition path that raises message-history gate word <code>0x0067d9d6</code>, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -108,6 +108,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Message-history initialization integrated: byte-pinned FUN_0052bc30 now resets oracle-layout table state during FUN_00480090, including the index-39-only sentinel loop bug</td></tr>
 <tr><td><code>pending</code></td><td>Race message-history storage integrated: byte-pinned FUN_0052e690 now performs the stall event table shift/count-cap/record-write chain inside FUN_0051eff0</td></tr>
 <tr><td><code>pending</code></td><td>Session stall production integrated: byte-pinned FUN_0051eff0 now produces formation-lap stall state, race state 0x8f, commentary rows and Driver Error event boundaries</td></tr>
 <tr><td><code>pending</code></td><td>Stalled-car lookahead restoration integrated: byte-pinned FUN_0051f690/FUN_0051f7a0 now own oracle stall bytes and mode-four lookahead state</td></tr>

@@ -3533,6 +3533,18 @@ typedef struct {
 } gpm2_race_stalled_restore_out_t;
 
 typedef struct {
+    int32_t header_writes;
+    int32_t tail_sentinel_writes;
+    int32_t cleared_fields;
+} gpm2_race_message_history_init52bc30_out_t;
+
+/* FUN_0052bc30. Initializes the race message-history table. The oracle's
+   second sentinel loop has its body outside the loop, so only index 39
+   (table+0x58) is written; preserve that exact layout bug. */
+int32_t gpm2_race_message_history_init52bc30(uint8_t table[0x126],
+                                             gpm2_race_message_history_init52bc30_out_t *out);
+
+typedef struct {
     uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
     const uint8_t *team_records;
     uint8_t *table;
@@ -3540,7 +3552,6 @@ typedef struct {
     uint32_t network_mode;
     uint32_t network_secondary;
     uint8_t network_active_byte;
-    int16_t gate_word;
     int16_t tick_word;
 } gpm2_race_message_history52e690_in_t;
 

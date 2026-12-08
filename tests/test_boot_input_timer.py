@@ -4208,6 +4208,7 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
         pace_lines = [ln for ln in text.splitlines() if "race_mode4_pace_head" in ln]
         assert pace_lines, "mode-four movement never used the genuine FUN_00494890 formation-lap head"
         assert "car=0" in pace_lines[0] and "genuine=1" in pace_lines[0], pace_lines[0]
+        assert "race_message_history_init result=1 header=3 sentinel=1 genuine=FUN_0052bc30" in text
         assert "race_stall_producer" in text and "mode=4" in text and "history=" in text and "genuine=FUN_0051eff0" in text
     finally:
         if process.poll() is None:
