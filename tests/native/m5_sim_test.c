@@ -10511,6 +10511,65 @@ static void test_wave51_positive_queue_branch(void) {
     CHECK(gpm2_race_positive_queue_branch(0,&out)==-1);
 }
 
+static void test_race_frame_tail_positive_queue_composition(void) {
+    enum { stride=1542 };
+    static uint8_t cars[9*stride];
+    uint8_t queue[4]={1,0,0,0};
+    uint8_t count=1;
+    uint8_t slots[3]={9,8,7};
+    uint16_t timer_flags=0x100;
+    uint32_t field66d3b8=7,field638cf4=0;
+    gpm2_race_frame_timer_stop_in_t timer_in;
+    gpm2_race_player_message_notice_in_t notice_in;
+    gpm2_race_player_message_in_t message_in;
+    gpm2_race_positive_queue_branch_in_t positive_in;
+    gpm2_race_frame_tail_in_t tail_in;
+    gpm2_race_frame_tail_out_t out;
+
+    memset(cars,0,sizeof(cars));
+    memset(&timer_in,0,sizeof(timer_in)); memset(&notice_in,0,sizeof(notice_in));
+    memset(&message_in,0,sizeof(message_in)); memset(&positive_in,0,sizeof(positive_in));
+    memset(&tail_in,0,sizeof(tail_in)); memset(&out,0xff,sizeof(out));
+    test_put_s16(cars+stride,0x24,2); cars[stride+0x26]=0x9c;
+    test_put_s16(cars+6*stride,6,0x8d); cars[6*stride+0x21]=0x91;
+    test_put_s16(cars+7*stride,6,0x8e); cars[7*stride+0x21]=0x92;
+    test_put_s16(cars+8*stride,6,0x8f); cars[8*stride+0x21]=0x93;
+    timer_in.flags_66e508=&timer_flags; timer_in.field_66d3b8=&field66d3b8;
+    timer_in.field_638cf4=&field638cf4;
+    notice_in.network_mode=1;
+    message_in.network_mode=1; message_in.network_secondary=1;
+    message_in.network_slot_bytes=slots; message_in.network_slot_byte_count=3;
+    message_in.session_kind=2; message_in.flags_66e508=0x1234;
+    message_in.field_718758_initial=0x55; message_in.field_718758_before_send=0x55;
+    message_in.cars=cars; message_in.car_count=9;
+    positive_in.queue=queue; positive_in.queue_capacity=4; positive_in.count_byte=&count;
+    positive_in.cars=cars; positive_in.car_count=9; positive_in.freeze_word=1;
+    positive_in.network_mode=1; positive_in.timer_stop=&timer_in;
+    positive_in.notice=&notice_in; positive_in.message=&message_in;
+    tail_in.screen_count_byte=&count;
+    tail_in.positive_branch=&positive_in;
+
+    CHECK(gpm2_race_frame_tail_step(&tail_in,&out)==1);
+    CHECK(out.positive_queue_branch_calls==1 && out.positive_queue_branch_result==1);
+    CHECK(out.positive_network_branch==1 && out.screen_gate_reads==2);
+    CHECK(out.shutdown_flag_steps==1 && out.shutdown_close_events==1);
+    CHECK(out.network_player_scans==1 && out.checked_player_index==2);
+    CHECK(out.marked_slot_index==1 && out.player_message_events==1);
+    CHECK(out.player_message_args[0]==2 && out.player_message_args[1]==0x9c);
+    CHECK(out.player_message_args[2]==1);
+    CHECK(out.positive_notice_calls==1 && out.positive_message_calls==1);
+    CHECK(count==1 && queue[0]==1);
+
+    positive_in.network_mode=0; count=1; queue[0]=1;
+    memset(&out,0xff,sizeof(out));
+    CHECK(gpm2_race_frame_tail_step(&tail_in,&out)==1);
+    CHECK(out.positive_network_branch==0 && out.positive_queue_process_calls==1);
+    CHECK(out.presenter_events==1 && out.player_message_events==1);
+    CHECK(out.player_message_args[0]==2 && out.player_message_args[1]==0x9c);
+    CHECK(out.player_message_args[2]==1);
+    CHECK(count==0 && queue[0]==1);
+}
+
 static void test_wave50_player_message(void) {
     enum { stride=1542 };
     uint8_t cars[9*stride];
@@ -19503,6 +19562,7 @@ int main(void) {
     test_wave55_event_queue_sync();
     test_wave54_event_queue_count();
     test_wave51_positive_queue_branch();
+    test_race_frame_tail_positive_queue_composition();
     test_wave45_car_index_queue_mutations();
     test_wave44_screen_update_gate();
     test_wave43_car_index_queue_count();

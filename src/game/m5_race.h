@@ -3004,6 +3004,7 @@ typedef struct {
     const uint32_t *inactive_gate_dword;
     const uint8_t *ui_records;
     const gpm2_race_ui_final_in_t *final_ui;
+    const void *positive_branch;
 } gpm2_race_frame_tail_in_t;
 
 typedef struct {
@@ -3026,6 +3027,12 @@ typedef struct {
     int32_t interactive_shutdown_steps;
     int32_t interactive_close_events;
     int32_t interactive_menu_events;
+    int32_t positive_queue_branch_calls;
+    int32_t positive_queue_branch_result;
+    int32_t positive_network_branch;
+    int32_t positive_notice_calls;
+    int32_t positive_message_calls;
+    int32_t positive_queue_process_calls;
 } gpm2_race_frame_tail_out_t;
 
 int32_t gpm2_race_frame_screen_count(const uint8_t *screen_count_byte);

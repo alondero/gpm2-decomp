@@ -6524,6 +6524,56 @@ int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
         return -1;
     }
     memset(out, 0, sizeof(*out));
+    if (in->positive_branch != 0) {
+        gpm2_race_positive_queue_branch_out_t positive;
+        int32_t positive_result = gpm2_race_positive_queue_branch(
+            (const gpm2_race_positive_queue_branch_in_t *)in->positive_branch,
+            &positive);
+        out->positive_queue_branch_calls = 1;
+        out->positive_queue_branch_result = positive_result;
+        out->screen_gate_reads = 1;
+        if (positive_result < 0) {
+            return -1;
+        }
+        if (positive.initial_count > 0) {
+            if (positive.branch_entered != 0) {
+                out->shutdown_flag_steps += positive.timer_stop_calls;
+                out->shutdown_close_events += positive.timer_stop.timer_stop_calls;
+                out->shutdown_rebind_events += positive.timer_stop.control_strip_calls;
+                if (positive.network_branch != 0) {
+                    const gpm2_race_positive_queue_branch_in_t *positive_in =
+                        (const gpm2_race_positive_queue_branch_in_t *)in->positive_branch;
+                    out->screen_gate_reads++;
+                    out->positive_network_branch = 1;
+                    out->positive_notice_calls = positive.notice_calls;
+                    out->positive_message_calls = positive.message_calls;
+                    if (positive.second_count > 0) {
+                        out->network_player_scans = 1;
+                        out->checked_player_index = positive.player_index;
+                        out->marked_slot_index = positive.queued_car_index;
+                        out->player_message_events = positive.message_calls;
+                        out->player_message_args[0] = positive.player_index;
+                        if (positive.queued_car_index >= 0 &&
+                            positive_in->cars != 0 &&
+                            positive.queued_car_index < positive_in->car_count) {
+                            out->player_message_args[1] =
+                                positive_in->cars[(size_t)positive.queued_car_index *
+                                                  GPM2_RACE_CAR_RECORD_SIZE + 0x26];
+                        }
+                        out->player_message_args[2] = 1;
+                    }
+                } else {
+                    out->presenter_events = positive.queue_process_calls;
+                    out->positive_queue_process_calls = positive.queue_process_calls;
+                    out->player_message_events = positive.queue_process.helper_5131c0_calls;
+                    out->player_message_args[0] = positive.queue_process.helper_5131c0_args[0];
+                    out->player_message_args[1] = positive.queue_process.helper_5131c0_args[1];
+                    out->player_message_args[2] = positive.queue_process.helper_5131c0_args[2];
+                }
+            }
+            return 1;
+        }
+    } else {
     screen_count = gpm2_race_frame_screen_count(in->screen_count_byte);
     out->screen_gate_reads++;
     if (screen_count > 0) {
@@ -6583,6 +6633,7 @@ int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
             }
         }
         return 1;
+    }
     }
     out->inactive_gate_reads++;
     {
