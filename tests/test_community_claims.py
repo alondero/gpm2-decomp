@@ -5462,33 +5462,23 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
                 "8b 85 80 f8 ff ff 50 6a 01" + call_bytes))
 
     def test_wave18_key_one_icon_cycle_bytes(self):
-        # FUN_004810e0 sets the control dword before querying boundary
+        # FUN_004810e0 writes control dword 0x0061b258 before querying
         # FUN_004f5890(1). A zero result selects icon codes 0x27..0x2a;
         # nonzero selects 0x2b..0x2e. Values 0/1/2 are explicit and every
-        # other cycle byte uses the fourth code.
-        self.assert_bytes_at_va(0x004810E9, bytes.fromhex(
-            "c7 05 58 b2 61 00 01 00 00 00"
-            "6a 01 e8 96 47 07 00 83 c4 04 85 c0"))
-        self.assert_bytes_at_va(0x00481105, bytes.fromhex(
-            "33 c0 a0 84 87 71 00 89 45 fc"))
-        self.assert_bytes_at_va(0x00481114, bytes.fromhex(
-            "6a 00 6a 27 e8 13 24 03 00"))
-        self.assert_bytes_at_va(0x00481147, bytes.fromhex(
-            "6a 00 6a 2a e8 e0 23 03 00"))
-        self.assert_bytes_at_va(0x00481194, bytes.fromhex(
-            "6a 00 6a 2b e8 93 23 03 00"))
-        self.assert_bytes_at_va(0x004811C7, bytes.fromhex(
-            "6a 00 6a 2e e8 60 23 03 00"))
-        self.assert_bytes_at_va(0x0048115D, bytes.fromhex(
-            "83 7d fc 00 0f 84 ad ff ff ff"
-            "83 7d fc 01 0f 84 b4 ff ff ff"
-            "83 7d fc 02 0f 84 bb ff ff ff"))
-        # The cycle byte is incremented after the icon boundary call, read
-        # back as an unsigned byte and cleared when the widened value reaches 4.
-        self.assert_bytes_at_va(0x00481200, bytes.fromhex(
-            "fe 05 84 87 71 00"
-            "33 c0 a0 84 87 71 00 83 f8 04 0f 8c 07 00 00 00"
-            "c6 05 84 87 71 00 00"))
+        # other cycle byte uses the fourth code. The byte is incremented
+        # after the helper boundary and cleared when the widened value reaches
+        # 4. The complete active oracle run is 322 bytes through the shared
+        # epilogue at virtual address 0x00481221; the inventory extent of 312
+        # bytes ends inside the tail.
+        self.assert_bytes_at_va(0x004810E0, bytes.fromhex(
+            "558bec83ec08535657c70558b26100010000006a01e89647070083c40485c00f858000000033c0a0848771008945fce9"
+            "490000006a006a27e81324030083c408e95b0000006a006a28e80224030083c408e94a0000006a006a29e8f123030083"
+            "c408e9390000006a006a2ae8e023030083c408e928000000e923000000837dfc000f84adffffff837dfc010f84b4ffff"
+            "ff837dfc020f84bbffffffe9c7ffffffe97b00000033c0a0848771008945f8e9490000006a006a2be89323030083c408"
+            "e95b0000006a006a2ce88223030083c408e94a0000006a006a2de87123030083c408e9390000006a006a2ee860230300"
+            "83c408e928000000e923000000837df8000f84adffffff837df8010f84b4ffffff837df8020f84bbffffffe9c7ffffff"
+            "fe058487710033c0a08487710083f8040f8c07000000c60584877100005f5e5bc9c3"
+        ))
 
     def test_wave18_control_strip_redraw_bytes(self):
         # FUN_004823f0 is active only when the signed freeze word is nonzero.

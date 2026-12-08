@@ -332,9 +332,11 @@ typedef struct {
      * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
     uint8_t session_team_records[13 * 0x62];
     uint16_t word61b262;
-    uint16_t word61b258;
+    uint32_t dword61b258;
     uint16_t word61b26e;
     uint32_t dword5caf60;
+    uint32_t dword7191ec;
+    uint8_t byte718784;
     uint8_t byte66d264;
     uint8_t byte66d1cd;
     uint8_t race_session_snapshot[GPM2_RACE_CAR_COUNT * 4];
@@ -10889,6 +10891,38 @@ static void gpm2_boot_race_session_dynamic481810(int32_t redraw) {
     }
 }
 
+/* FUN_00481050 session-entry preparation. The predicate is already
+ * byte-pinned through the wave reconstruction; when it fires, compose the
+ * byte-pinned FUN_004810e0 key-one icon cycle. FUN_004f5890 remains a
+ * controlled window-state boundary, supplied here as result zero. */
+static void gpm2_boot_race_session_prepare481050(void) {
+    gpm2_wave357_in_t in;
+    gpm2_wave343_out_t out;
+    gpm2_race_key_one_icon_cycle_in_t key_in;
+    gpm2_race_key_one_icon_cycle_out_t key_out;
+    int32_t result;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.arg[0] = (int32_t)gpm2_input.dword5caf60;
+    in.arg[1] = (int32_t)gpm2_input.dword7191ec;
+    in.arg[2] = (int32_t)(uint16_t)gpm2_input.word6b4754;
+    in.arg[3] = (int32_t)(uint16_t)gpm2_input.word66e508;
+    result = gpm2_race_conditional_helper481050(&in, &out);
+    gpm2_input_tracef("race_session_prepare481050 result=%d calls=%d genuine=1",
+                      result, out.event_count);
+    if (result == 1 && out.event_count != 0) {
+        memset(&key_in, 0, sizeof(key_in));
+        memset(&key_out, 0, sizeof(key_out));
+        key_in.window_state_result = 0;
+        result = gpm2_race_key_one_icon_cycle(&gpm2_input.byte718784,
+                                              &gpm2_input.dword61b258,
+                                              &key_in, &key_out);
+        gpm2_input_tracef("race_key_one_icon_cycle4810e0 result=%d control=%u code=0x%x cycle=%u window=0 genuine=1",
+                          result, gpm2_input.dword61b258,
+                          key_out.icon_code, (uint32_t)gpm2_input.byte718784);
+    }
+}
+
 static void gpm2_boot_trace_race_session_control(int32_t index, int32_t image) {
     gpm2_input_control_t *control;
     if (index < 0 || index >= gpm2_input.control_count) {
@@ -11037,7 +11071,7 @@ static void gpm2_boot_race_session_screen(void) {
     gpm2_input.dword71be78 = 0;
     gpm2_input.word61b262 = 2;
     if (((uint16_t)gpm2_input.word6b4754 & 0x100u) == 0 || gpm2_input.dword5caf60 != 8) {
-        gpm2_input.word61b258 = 0;
+        gpm2_input.dword61b258 = 0;
         gpm2_input.dword5caf60 = 0;
     }
     gpm2_input_tracef("race_session_entry_state byte67db2a=1 dword71be78=0 word61b262=2");
@@ -11047,7 +11081,7 @@ static void gpm2_boot_race_session_screen(void) {
         gpm2_input.race_session_snapshot[index * 4 + 2] = gpm2_input.race_cars[index][10];
     }
     gpm2_input_tracef("race_session_entry_copy count=39 stride=0x606 fields=0,2,10 target=0x645d10");
-    gpm2_input_tracef("race_session_entry_prepare FUN_00481050 controlled=1");
+    gpm2_boot_race_session_prepare481050();
     gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_00481250",
                             gpm2_boot_session_hub_action, "FUN_00483730",
                             gpm2_input_noop, "FUN_00480d60", 1);

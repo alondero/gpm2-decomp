@@ -769,7 +769,7 @@ The first four visible controls start at cell indexes `0x0d`, `0x0b`, `0x0f` and
 
 The final `0x1d` lookup is performed before a network suppression pair: if network-mode dword `0x0057b2ee` and secondary dword `0x0057b2e6` are both nonzero, the earlier five controls have already been processed but the final control is skipped. Otherwise a valid final index is drawn without the record byte `+0x38` test, using cell `0x25` when network flag bit `0x100` is set and cell `0x24` otherwise. Reconstructed as `gpm2_race_control_strip_redraw`; oracle pins are in `test_wave18_control_strip_redraw_bytes` and native coverage is `test_wave18_control_strip_redraw`.
 
-The lookup, window-state, icon-write, compositor and repaint helper internals remain controlled boundaries. Exact integration into the larger race-frame/key-action callers also remains open; these two reconstructions currently pin the leaf arithmetic, gates and emitted boundary order.
+The lookup, window-state, icon-write, compositor and repaint helper internals remain controlled boundaries. `FUN_004810e0` is now live at the session-screen preparation call site: the boot shell evaluates byte-pinned `FUN_00481050` from oracle-layout sound/session inputs and, when the predicate calls the helper, owns dword `0x0061b258` and cycle byte `0x00718784`. Executable coverage observes the first `0x27` cycle before ordinary input reaches the dynamic race-screen control. Control-strip frame/key-action integration and the lower `FUN_004f5890`/`FUN_004b3530` call-chain composition remain open.
 
 ## Wave 38: action message composer
 
