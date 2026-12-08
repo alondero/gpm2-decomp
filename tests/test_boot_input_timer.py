@@ -3644,6 +3644,8 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
+    assert "qualifying_event_producer" in joined
+    assert "genuine=FUN_00528120" in joined
     grid_lines = [ln for ln in lines if "race_grid_seeded" in ln]
     assert len(grid_lines) >= 3
     seeds = [int(ln.split("rngseed=")[1].split()[0]) for ln in grid_lines[:3] if "rngseed=" in ln]

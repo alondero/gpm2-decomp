@@ -50,6 +50,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Raw lap wear is live in the mode-five frame, and session setup now composes the <code>FUN_00489940</code> fuel-capacity reset so genuine fuel consumption no longer retires cars on the first lap.</li>
 <li>Qualifying grid ordering now applies the genuine <code>FUN_004877e0</code> row-copy mutation: all cars receive sentinel <code>+0x502=0x27</code>, ordered timing rows copy minute/second/fraction into the car best-lap words, and row ordinals become grid slots; the oracle's unreachable penalty/resorting tail is pinned but not executed.</li>
 <li>The qualifying frame tail now composes <code>FUN_004877e0</code> plus genuine <code>FUN_004a9060</code> classification in oracle order: pole-derived 107-percent cutoff arithmetic, exact/fallback car claiming and row status words are live, with executable evidence reaching <code>rows=26 exact=26 fallback=0 status1=26</code>.</li>
+<li>The qualifying/event producer <code>FUN_00528120</code> is now reconstructed and live after classification: controlled-team seat-map scanning, first/position/personal-best/leader/opponent message lanes, oracle-layout lap-time/history backing and the final type-<code>0x1b</code> event-queue append are integrated, with executable qualifying evidence.</li>
 <li>The byte-pinned non-race setup helper <code>FUN_0048a090</code> is now live inside <code>FUN_00486220</code>: all 39 practice/qualifying cars receive its TTD seeding, pit-box positioning, timing resets, component-table copies, ordering-write quirk, field clears and sample-block clears, with executable <code>setupx=39</code> evidence; the interactive setup-table producer remains controlled.</li>
 <li>The qualifying-frame network producer <code>FUN_004a9310</code> is now byte-pinned and integrated at its proven call site: active cars are scanned in ascending order into a count-first type-<code>0x61</code> packet when the qualifying release rotation completes, the independent weather action-<code>0x66</code> tail is composed, and lower network object/transport state remains controlled.</li>
 <li>Movement pace inputs are now wired from live car, driver, team and seat-component records through the byte-pinned <code>FUN_00494890</code> arithmetic, including push-mode heat writeback.</li>
@@ -59,7 +60,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <li>Race/warm-up formation state <code>0x0f</code> now enters normal movement and reaches driving state 8 through the genuine tile-tail transition, with executable shell evidence.</li>
 <li>Executable tests prove the mode-five weather/order/safety/tail chain and the mode-four incident/commentary chain in the real bootable shell.</li>
 </ul>
-<p><strong>Next:</strong> continue milestone 6 — lower network object/transport state, additional queue producers, collision/contact ordering, renderer/message side effects and the differential oracle harness.</p>
+<p><strong>Next:</strong> continue milestone 6 — identify the genuine inverse seat-map writer, lower network object/transport state, remaining queue producers, renderer/message side effects and the differential oracle harness.</p>
 <p>Verification at last commit: <code>verification green: python compile, shim build, native shim test, Python tests</code>.</p>
 </div>
 
@@ -104,6 +105,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Qualifying event producer integrated: FUN_00528120 now scans controlled-team seats, tracks notification/leader/opponent state through oracle-layout backing and appends type-0x1b race events in the live qualifying frame</td></tr>
 <tr><td><code>pending</code></td><td>Qualifying frame classification integrated: FUN_004877e0 now runs before genuine FUN_004a9060 in the live frame tail, including exact 107-percent cutoff arithmetic, exact/fallback car claiming and timing-row status writes</td></tr>
 <tr><td><code>pending</code></td><td>Live raw lap wear integrated: lap-completion composition carries genuine raw-wear inputs, executable mode-five evidence covers wear plus finish, and FUN_00489940 fuel-capacity initialization prevents immediate out-of-fuel retirement</td></tr>
 <tr><td><code>pending</code></td><td>Race event-queue backing integrated: frame-tail count/synchronization now consumes oracle-layout queue storage; native raw-wear composition proves dynamic team-controlled pre-service 0x1c production while live wiring waits for genuine first-tyre setup</td></tr>

@@ -200,9 +200,11 @@ typedef struct {
     uint8_t race_overtake_in_progress;
     int16_t race_lap_current_record;
     int16_t race_lap_total_record;
-    uint8_t race_lap_order_bytes[GPM2_RACE_CAR_COUNT];
-    uint8_t race_lap_current_records[GPM2_RACE_CAR_COUNT * 2];
-    uint8_t race_lap_total_records[GPM2_RACE_CAR_COUNT * 2];
+    uint8_t race_lap_order_bytes[GPM2_RACE_CAR_COUNT * 0x5a];
+    uint8_t race_lap_current_records[GPM2_RACE_CAR_COUNT * 1080];
+    uint8_t race_lap_total_records[GPM2_RACE_CAR_COUNT * 1080];
+    int16_t race_lap_best_words638810[GPM2_RACE_CAR_COUNT * 7];
+    int16_t race_qualifying_leader64604a;
     int32_t race_lap_completions;
     int32_t race_prev_clock_total;
     int32_t race_stuck_car_71877c;
@@ -9199,6 +9201,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_release_rotation_in_t release_in;
     gpm2_network_car_packet4a9310_in_t packet_in;
     gpm2_race_qualifying_frame_in_t qualifying_frame_in;
+    gpm2_race_qualifying_event_in_t qualifying_event_in;
     gpm2_race_pitlane_movement_in_t pitlane_in;
     gpm2_race_pit_exit_in_t pit_exit_in;
     int16_t minute_before;
@@ -9233,6 +9236,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&release_in, 0, sizeof(release_in));
     memset(&packet_in, 0, sizeof(packet_in));
     memset(&qualifying_frame_in, 0, sizeof(qualifying_frame_in));
+    memset(&qualifying_event_in, 0, sizeof(qualifying_event_in));
     static gpm2_race_pit_arrival_in_t pit_arrival_in;
     static gpm2_race_player_arrival_in_t player_arrival_in;
     static gpm2_race_shutdown_flags_in_t shutdown_in;
@@ -9414,6 +9418,7 @@ static void gpm2_boot_race_tick(void) {
         lap_core_in.lap_order_bytes = gpm2_input.race_lap_order_bytes;
         lap_core_in.lap_current_records = gpm2_input.race_lap_current_records;
         lap_core_in.lap_total_records = gpm2_input.race_lap_total_records;
+        lap_core_in.lap_best_words = gpm2_input.race_lap_best_words638810;
         lap_core_in.rng = &gpm2_input.race_rng;
         lap_core_in.hook = gpm2_boot_race_lap_controlled_hook;
         memset(&raw_wear_in, 0, sizeof(raw_wear_in));
@@ -9478,9 +9483,20 @@ static void gpm2_boot_race_tick(void) {
     packet_in.car_records_capacity = sizeof(gpm2_input.race_cars);
     qualifying_frame_in.table = &gpm2_input.race_qualifying_table;
     qualifying_frame_in.seen_words67db30 = gpm2_input.race_qualifying_seen67db30;
+    qualifying_event_in.team_records = &gpm2_input.team_records[0][0];
+    qualifying_event_in.table = &gpm2_input.race_qualifying_table;
+    qualifying_event_in.lap_best_words = gpm2_input.race_lap_best_words638810;
+    qualifying_event_in.lap_history = gpm2_input.race_lap_current_records;
+    qualifying_event_in.leader_word = &gpm2_input.race_qualifying_leader64604a;
+    qualifying_event_in.driver_records = &gpm2_input.driver_records[0][0];
+    qualifying_event_in.message_buffer = gpm2_input.race_event_suffix_661140;
+    qualifying_event_in.message_buffer_capacity = sizeof(gpm2_input.race_event_suffix_661140);
+    qualifying_event_in.event_queue = gpm2_input.race_event_queue;
+    qualifying_event_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
     in.release_rotation = &release_in;
     in.network_car_packet = &packet_in;
     in.qualifying_frame = &qualifying_frame_in;
+    in.qualifying_event = &qualifying_event_in;
     in.message_busy = 0;
     in.display_blocker = gpm2_input.race_display_blocker;
     in.safety_counter_dword = &gpm2_input.race_safety_counter;
@@ -9584,6 +9600,18 @@ static void gpm2_boot_race_tick(void) {
                           out.qualifying_status_counts[0],
                           out.qualifying_status_counts[1],
                           out.qualifying_status_counts[2]);
+    }
+    if (out.qualifying_event_messages != 0) {
+        static int32_t qualifying_event_traced;
+        if (!qualifying_event_traced) {
+            qualifying_event_traced = 1;
+            gpm2_input_tracef("qualifying_event_producer tick=%d messages=%d resource=0x%x car=%d queue=%d genuine=FUN_00528120",
+                              gpm2_input.race_tick_count + 1,
+                              out.qualifying_event_messages,
+                              out.qualifying_event_last_resource,
+                              out.qualifying_event_last_car,
+                              out.qualifying_event_queue_pushes);
+        }
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",
@@ -9880,6 +9908,10 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input.dword66d3a8 = 0;
     gpm2_input.race_field66d3ac = 0;
     memset(gpm2_input.race_event_queue, 0, sizeof(gpm2_input.race_event_queue));
+    memset(gpm2_input.race_lap_current_records, 0, sizeof(gpm2_input.race_lap_current_records));
+    memset(gpm2_input.race_lap_total_records, 0, sizeof(gpm2_input.race_lap_total_records));
+    memset(gpm2_input.race_lap_best_words638810, 0, sizeof(gpm2_input.race_lap_best_words638810));
+    gpm2_input.race_qualifying_leader64604a = -1;
     memset(gpm2_input.race_event_ui_records, 0, sizeof(gpm2_input.race_event_ui_records));
     memset(&gpm2_input.race_event_ui_state, 0, sizeof(gpm2_input.race_event_ui_state));
     gpm2_input.race_event_suffix_661140[0] = 0;
@@ -9991,6 +10023,12 @@ static void gpm2_boot_race_session_setup(void) {
         int32_t eligible_count = 0;
         int32_t rejected_count = 0;
         int32_t missing_driver_count = 0;
+        int32_t map_team;
+        for (map_team = 0; map_team < GPM2_TEAM_RECORD_SLOTS; map_team++) {
+            gpm2_input.team_records[map_team][0xaf1] = 0xff;
+            gpm2_input.team_records[map_team][0xaf2] = 0xff;
+            gpm2_input.team_records[map_team][0xaf3] = 0xff;
+        }
         for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
             uint8_t *car = gpm2_input.race_cars[index];
             int32_t team = index / 3;
@@ -10014,6 +10052,7 @@ static void gpm2_boot_race_session_setup(void) {
                 &gpm2_input.component_table[0][0]);
             if (eligible == 1) {
                 eligible_count++;
+                gpm2_input.team_records[team][0xaf1 + seat] = (uint8_t)index;
                 car[0x514] = 0;
                 car[0x502] = (uint8_t)participant_slot;
                 car[0x503] = 0;

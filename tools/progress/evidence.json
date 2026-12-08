@@ -23263,15 +23263,15 @@
     "title": "mode event queue"
   },
   "00528120": {
-    "area": "Network play",
+    "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave472_small_frontier_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_network_rows_output528120",
-      "test_wave472_small_frontier"
+      "gpm2_race_qualifying_event_producer528120",
+      "test_m6_qualifying_event_producer528120"
     ],
-    "title": "network rows output"
+    "title": "qualifying event producer"
   },
   "00528bb0": {
     "area": "User interface",

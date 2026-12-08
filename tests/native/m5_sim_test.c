@@ -5035,6 +5035,7 @@ static void test_wave14_lap_completion_core(void) {
     uint8_t lap_order[0x27 * 0x5a];
     uint8_t lap_current_records[0x438];
     uint8_t lap_total_records[0x438];
+    int16_t lap_best[7];
     gpm2_race_lap_completion_core_in_t in;
     gpm2_race_lap_completion_core_out_t out;
     int32_t order;
@@ -5045,6 +5046,7 @@ static void test_wave14_lap_completion_core(void) {
     memset(lap_order, 0, sizeof(lap_order));
     memset(lap_current_records, 0, sizeof(lap_current_records));
     memset(lap_total_records, 0, sizeof(lap_total_records));
+    memset(lap_best, 0, sizeof(lap_best));
     memset(&in, 0, sizeof(in));
     in.session_mode = 5;
     in.current_record = current_record;
@@ -5052,6 +5054,7 @@ static void test_wave14_lap_completion_core(void) {
     in.lap_order_bytes = lap_order;
     in.lap_current_records = lap_current_records;
     in.lap_total_records = lap_total_records;
+    in.lap_best_words = lap_best;
     in.hook = wave14_lap_hook;
     in.hook_user = &order;
 
@@ -5088,6 +5091,7 @@ static void test_wave14_lap_completion_core(void) {
     CHECK(test_s16_at(car, 0x1a) == 1);
     CHECK(test_s16_at(car, 0x1c) == 19);
     CHECK(order == 12345);
+    CHECK(lap_best[3] == 0 && lap_best[4] == 1 && lap_best[5] == 10 && lap_best[6] == 10);
     CHECK(current_record[0] == 7 && current_record[1] == 3 && current_record[2] == 2);
     CHECK(current_record[3] == 0 && current_record[4] == 1 &&
           current_record[5] == 10 && current_record[6] == 10);
@@ -9334,6 +9338,191 @@ static void test_m6_qualifying_frame_classify4a9060(void) {
 
     table.count = -1;
     CHECK(gpm2_race_qualifying_frame_classify4a9060(cars, &table, seen, &out) == -1);
+}
+
+static void test_m6_qualifying_event_producer528120(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t team_records[14 * 3704];
+    static int16_t lap_best[GPM2_RACE_CAR_COUNT * 7];
+    static uint8_t lap_history[GPM2_RACE_CAR_COUNT * 1080];
+    static uint8_t driver_records[78 * 174];
+    static uint32_t queue[26 * 3];
+    gpm2_timing_table_t table;
+    gpm2_race_qualifying_event_in_t in;
+    gpm2_race_qualifying_event_out_t out;
+    char message[200];
+    int16_t leader;
+    int32_t queue_count;
+    int32_t index;
+
+#define RESET_528120() do { \
+    memset(cars, 0, sizeof(cars)); \
+    memset(team_records, 0, sizeof(team_records)); \
+    memset(lap_best, 0, sizeof(lap_best)); \
+    memset(lap_history, 0, sizeof(lap_history)); \
+    memset(driver_records, 0, sizeof(driver_records)); \
+    memset(queue, 0, sizeof(queue)); \
+    memset(&table, 0, sizeof(table)); \
+    memset(&in, 0, sizeof(in)); \
+    memset(&out, 0, sizeof(out)); \
+    memset(message, 0, sizeof(message)); \
+    for (index = 0; index < 14; index++) { \
+        team_records[index * 3704 + 0xaf1] = 0xff; \
+        team_records[index * 3704 + 0xaf2] = 0xff; \
+        team_records[index * 3704 + 0xaf3] = 0xff; \
+    } \
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) { \
+        test_put_s16(cars[index], 0x5aa, 9999); \
+        test_put_s16(cars[index], 0x5b0, 9999); \
+        test_put_s16(cars[index], 0x5b2, 9999); \
+        test_put_s16(cars[index], 0x5b4, 9999); \
+    } \
+    leader = -1; \
+    queue_count = 0; \
+    in.team_records = team_records; \
+    in.table = &table; \
+    in.lap_best_words = lap_best; \
+    in.lap_history = lap_history; \
+    in.leader_word = &leader; \
+    in.driver_records = driver_records; \
+    in.message_buffer = message; \
+    in.message_buffer_capacity = sizeof(message); \
+    in.event_queue = queue; \
+    in.event_queue_count = &queue_count; \
+} while (0)
+
+    RESET_528120();
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.message_events == 0 && out.queue_pushes == 0 && queue_count == 0);
+
+    /* First valid qualifying row: resource 0x2702, first-notification latch,
+       exact state copies and one 0x1b queue append. */
+    RESET_528120();
+    team_records[0xb] = 1;
+    team_records[0xaf1] = 0;
+    team_records[0xaf2] = 0xff;
+    team_records[0xaf3] = 0xff;
+    table.count = 1;
+    table.records[0].car_index = 0;
+    table.records[0].driver_id = 22;
+    table.records[0].team_index = 0;
+    table.records[0].reserved[0] = 2;
+    test_put_s16(cars[0], 0x22, 22);
+    test_put_s16(cars[0], 0x502, 0);
+    lap_best[4] = 1;
+    lap_best[5] = 20;
+    lap_best[6] = 500;
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.resource_2702_events == 1 && out.message_events == 1);
+    CHECK(test_s16_at(cars[0], 0x5a8) == 1);
+    CHECK(test_s16_at(cars[0], 0x5aa) == 0);
+    CHECK(test_s16_at(cars[0], 0x5b0) == 1);
+    CHECK(test_s16_at(cars[0], 0x5b2) == 20);
+    CHECK(test_s16_at(cars[0], 0x5b4) == 500);
+    CHECK(out.driver_name_calls == 1 && out.format_calls == 1);
+    CHECK(out.message_copied == 1 && message[0] != 0);
+    CHECK(out.queue_pushes == 1 && queue_count == 1);
+    CHECK(queue[0] == 0 && queue[1] == 0x1b && queue[2] == 0);
+
+    /* A better current position than the nonzero previous position is 0x2705;
+       a worse position is 0x2706. */
+    RESET_528120();
+    team_records[0xb] = 1;
+    team_records[0xaf1] = 0;
+    table.count = 3;
+    table.records[0].car_index = 0;
+    table.records[0].reserved[0] = 1;
+    test_put_s16(cars[0], 0x5a8, 1);
+    test_put_s16(cars[0], 0x502, 1);
+    test_put_s16(cars[0], 0x5aa, 2);
+    leader = 0;
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.resource_2705_events == 1 && out.resource_2706_events == 0);
+    RESET_528120();
+    team_records[0xb] = 1;
+    team_records[0xaf1] = 0;
+    table.count = 3;
+    table.records[0].car_index = 0;
+    table.records[0].reserved[0] = 1;
+    test_put_s16(cars[0], 0x5a8, 1);
+    test_put_s16(cars[0], 0x502, 2);
+    test_put_s16(cars[0], 0x5aa, 1);
+    leader = 0;
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.resource_2706_events == 1 && out.resource_2705_events == 0);
+
+    /* A faster current lap triple, valid lap-history byte and nonzero lap byte
+       produce resource 0x2704 only when the previous minute is not 9999. */
+    RESET_528120();
+    team_records[0xb] = 1;
+    team_records[0xaf1] = 0;
+    table.count = 1;
+    table.records[0].car_index = 0;
+    table.records[0].reserved[0] = 1;
+    test_put_s16(cars[0], 0x5a8, 1);
+    test_put_s16(cars[0], 0x502, 0);
+    test_put_s16(cars[0], 0x5aa, 0);
+    test_put_s16(cars[0], 0x5b0, 1);
+    test_put_s16(cars[0], 0x5b2, 21);
+    test_put_s16(cars[0], 0x5b4, 0);
+    cars[0][0x21] = 2;
+    lap_best[4] = 1;
+    lap_best[5] = 20;
+    lap_best[6] = 900;
+    lap_history[(2 * 3 - 3) * 4 + 0xb] = 1;
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.resource_2704_events == 1 && out.time_compare_calls == 1);
+
+    /* A leader change overwrites any earlier message, updates the leader word
+       and performs the exact controlled FUN_004b4010 boundary. */
+    RESET_528120();
+    team_records[0xb] = 1;
+    team_records[0xaf1] = 0;
+    team_records[0xaf2] = 0xff;
+    team_records[0xaf3] = 1;
+    table.count = 4;
+    table.records[0].car_index = 7;
+    table.records[0].driver_id = 5;
+    table.records[0].reserved[0] = 1;
+    driver_records[5 * 174] = 3;
+    test_put_s16(cars[0], 0x5a8, 1);
+    test_put_s16(cars[0], 0x502, 0);
+    test_put_s16(cars[0], 0x5aa, 0);
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.resource_2707_events == 1 && leader == 7);
+    CHECK(out.leader_helper_calls == 1 && out.leader_helper_driver == 5 && out.leader_helper_driver_byte == 3);
+    CHECK(out.queue_pushes == 1 && queue[0] == 1 && queue[1] == 0x1b);
+
+    /* The opponent scan does not stop inside the ahead-position loop after the
+       first notification: both uncontrolled cars ahead are flagged and the last
+       message wins. */
+    RESET_528120();
+    team_records[0xb] = 1;
+    team_records[0xaf1] = 0;
+    table.count = 3;
+    table.records[0].car_index = 3;
+    table.records[0].driver_id = 30;
+    table.records[0].team_index = 1;
+    table.records[0].reserved[0] = 1;
+    table.records[1].car_index = 4;
+    table.records[1].driver_id = 31;
+    table.records[1].team_index = 2;
+    table.records[1].reserved[0] = 1;
+    table.records[2].car_index = 0;
+    table.records[2].driver_id = 22;
+    table.records[2].team_index = 0;
+    table.records[2].reserved[0] = 1;
+    leader = 3;
+    test_put_s16(cars[0], 0x5a8, 1);
+    test_put_s16(cars[0], 0x502, 2);
+    test_put_s16(cars[0], 0x5aa, 2);
+    CHECK(gpm2_race_qualifying_event_producer528120(cars, &in, &out) == 1);
+    CHECK(out.resource_2703_events == 2 && out.opponent_flag_writes == 2);
+    CHECK(test_s16_at(cars[0], 0x5b8 + 3 * 2) == 1);
+    CHECK(test_s16_at(cars[0], 0x5b8 + 4 * 2) == 1);
+    CHECK(out.driver_name_calls == 4 && out.queue_pushes == 1);
+
+#undef RESET_528120
 }
 
 static void test_m6_network_car_packet4a9310(void) {
@@ -19251,6 +19440,7 @@ int main(void) {
     test_m6_network_packet_release_composition();
     test_m6_qualifying_results_apply4877e0();
     test_m6_qualifying_frame_classify4a9060();
+    test_m6_qualifying_event_producer528120();
     test_m6_grid_order_case61();
     test_race_participation_eligibility489540();
     test_race_movement_threshold488930();

@@ -1651,6 +1651,7 @@ typedef struct {
     uint8_t *lap_order_bytes;
     uint8_t *lap_current_records;
     uint8_t *lap_total_records;
+    int16_t *lap_best_words;
     int32_t defer_timer_reset;
     const gpm2_race_raw_wear_in_t *raw_wear;
     gpm2_rng_t *rng;
@@ -3195,6 +3196,64 @@ int32_t gpm2_race_qualifying_frame_classify4a9060(
     uint32_t seen_words67db30[GPM2_RACE_CAR_COUNT],
     gpm2_race_qualifying_classification_out_t *out);
 
+#define GPM2_RACE_TEAM_RECORD_STRIDE 3704
+#define GPM2_RACE_DRIVER_RECORD_STRIDE 174
+#define GPM2_RACE_LAP_HISTORY_STRIDE 1080
+
+typedef struct {
+    uint8_t *team_records;
+    gpm2_timing_table_t *table;
+    const int16_t *lap_best_words;
+    const uint8_t *lap_history;
+    int16_t *leader_word;
+    const uint8_t *driver_records;
+    char *message_buffer;
+    uint32_t message_buffer_capacity;
+    uint32_t *event_queue;
+    int32_t *event_queue_count;
+} gpm2_race_qualifying_event_in_t;
+
+typedef struct {
+    int32_t controlled_team_scans;
+    int32_t seat_scans;
+    int32_t valid_car_scans;
+    int32_t state_snapshots;
+    int32_t time_compare_calls;
+    int32_t message_events;
+    int32_t resource_2702_events;
+    int32_t resource_2703_events;
+    int32_t resource_2704_events;
+    int32_t resource_2705_events;
+    int32_t resource_2706_events;
+    int32_t resource_2707_events;
+    int32_t driver_name_calls;
+    int32_t format_calls;
+    int32_t leader_helper_calls;
+    int32_t leader_helper_driver;
+    int32_t leader_helper_driver_byte;
+    int32_t opponent_flag_writes;
+    int32_t message_copied;
+    int32_t queue_pushes;
+    int32_t queue_car;
+    int32_t queue_code;
+    int32_t queue_value;
+    int32_t last_scanned_car;
+} gpm2_race_qualifying_event_out_t;
+
+/* FUN_00528120 qualifying-event producer. Uses oracle team-record control
+   byte +0x0b and signed seat-to-car bytes +0xaf1..+0xaf3, car position/state
+   memory, qualifying-row status word +0x12, the seven-word-per-car lap table
+   whose minute/second/fraction live at words 4..6, and the exact lap-history
+   flag index ((lap * 3 - 3) * 4 + car * 1080 + 0xb). Resource loading,
+   driver-name lookup and printf formatting are represented as counted
+   controlled boundaries; the produced buffer is a deterministic stand-in so
+   the oracle nonempty-string queue tail remains observable. Returns 1 for a
+   valid controlled invocation and -1 for invalid controlled input. */
+int32_t gpm2_race_qualifying_event_producer528120(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const gpm2_race_qualifying_event_in_t *in,
+    gpm2_race_qualifying_event_out_t *out);
+
 /* Minimal state dispatch composition: state 8 delegates to the supplied
    normal-driving tick path, state 0x83 runs spin recovery, and other states
    return 0 as unsupported controlled boundaries. */
@@ -3223,6 +3282,7 @@ typedef struct {
     const gpm2_race_release_rotation_in_t *release_rotation;
     const gpm2_network_car_packet4a9310_in_t *network_car_packet;
     const gpm2_race_qualifying_frame_in_t *qualifying_frame;
+    const gpm2_race_qualifying_event_in_t *qualifying_event;
     uint8_t *lap_clock_incident_bytes;
     int32_t lap_clock_network_active;
     int16_t *session_time_up_hour_word;
@@ -3252,6 +3312,11 @@ typedef struct {
     int32_t qualifying_exact_matches;
     int32_t qualifying_fallback_matches;
     int32_t qualifying_status_counts[3];
+    int32_t qualifying_event_calls;
+    int32_t qualifying_event_messages;
+    int32_t qualifying_event_queue_pushes;
+    int32_t qualifying_event_last_resource;
+    int32_t qualifying_event_last_car;
     int32_t release_seat;
     int32_t release_team;
     int32_t release_car;
