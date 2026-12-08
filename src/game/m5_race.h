@@ -3609,6 +3609,52 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
                                         gpm2_race_message_history52e690_out_t *out);
 
 
+typedef struct {
+    int32_t redraw;
+    uint32_t network_mode;
+    uint8_t session_kind;
+    uint8_t control_bank;
+    uint8_t mode_byte6e8ef0;
+    uint8_t *controls;
+    uint32_t control_count;
+    uint32_t dword6e932c;
+} gpm2_session_dynamic_controls481810_in_t;
+
+typedef struct {
+    int32_t lookup46_index;
+    int32_t start_index;
+    int32_t lane;
+    int32_t rows;
+    int32_t visible_rows;
+    int32_t type4_rows;
+    int32_t hidden_rows;
+    int32_t row_indices[5];
+    int32_t row_types[5];
+    int32_t row_ids[5];
+    int32_t row_images[5];
+    int32_t row_draw_modes[5];
+    uint32_t row_flags[5];
+    int32_t initial_copy_calls;
+    int32_t row_refresh_calls;
+    int32_t row_redraw_calls;
+    int32_t hide_calls;
+    int32_t network_anchor_hide_calls;
+    int32_t finalize_prepare_calls;
+    int32_t finalize_lookup_calls;
+    int32_t finalize_paint_calls;
+    int32_t tail_calls;
+} gpm2_session_dynamic_controls481810_out_t;
+
+/* FUN_00481810. Dynamic session-control producer. The oracle locates the
+   control whose id/metadata is 0x46, then rewrites the following five
+   stride-64 control records from parallel three-by-five tables selected by
+   network mode, session kind and bank byte 0x64604e. In the single-player
+   race lane bank two row zero becomes the visible id-0x1a race-screen
+   control. Render helpers are counted boundaries; record type/id/sprite
+   fields and the visibility bit are genuine oracle-layout mutations. */
+int32_t gpm2_session_dynamic_controls481810(const gpm2_session_dynamic_controls481810_in_t *in,
+                                            gpm2_session_dynamic_controls481810_out_t *out);
+
 typedef int32_t (*gpm2_race_screen_registration_hook52bd30)(void *user);
 
 typedef struct {

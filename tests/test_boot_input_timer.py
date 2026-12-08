@@ -3039,6 +3039,64 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
     )
 
 
+def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_process):
+    """Ordinary mouse input reaches the race-screen transition: in the type-five
+    race session, the id-0x46 anchor icon cycles the dynamic icon bank through FUN_00481810,
+    and bank two makes the first repurposed icon the visible id-0x1a control."""
+    import time as _time
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    for _ in range(3):
+        start_running_session(process, hwnd)
+        end_running_session_ok(process, hwnd)
+        _time.sleep(0.2)
+    complete_formation_pit_confirm(process, hwnd)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
+    wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+
+    before = trace_lines(TRACE)
+    population_count = sum("race_session_population controls=27" in line for line in before)
+    press_enter(hwnd, 0.2)
+    if any("race_startlights_register FUN_0050b920" in line for line in trace_lines(TRACE)):
+        for _ in range(6):
+            post_key(hwnd, 0x113, 1)
+        wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=10)
+        post_key(hwnd, 0x113, 3)
+    wait_for_trace_count(TRACE, "race_session_population controls=27", population_count + 1, process)
+
+    for bank in (1, 2):
+        post_mouse(hwnd, WM_MOUSEMOVE, 405, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 405, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 405, 440)
+        wait_for_trace(TRACE, f"race_session_dynamic_bank bank={bank} lane=1", process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 440, 440)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 440, 440)
+    post_mouse(hwnd, WM_LBUTTONUP, 440, 440)
+    lines = wait_for_trace(TRACE, "race_screen_transition result=1", process)
+    assert_ordered(
+        lines,
+        [
+            "race_session_action FUN_00483730 case=0x46 dynamic_bank=2 genuine=1",
+            "race_session_dynamic481810 result=1 bank=2 lane=1",
+            "race_session_action FUN_00483730 case=0x1a race_screen genuine=1",
+            "race_screen_modebranch result=1 state54df34=1 session=0 transition=1",
+            "race_screen_transition result=1",
+            "race_screen_transition_tail target=FUN_004875c0 genuine=1",
+        ],
+    )
+
+
 def test_end_session_native_dialog_confirm(boottrace_process):
     """Escape in the running session is the genuine FUN_00483730 case 0x16:
     it opens the native End Session MessageBox and OK completes the session."""

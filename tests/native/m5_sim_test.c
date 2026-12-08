@@ -10093,6 +10093,80 @@ static int32_t test_race_screen_transition_hook(void *user) {
     return 1;
 }
 
+static void test_m6_session_dynamic_controls481810(void) {
+    static uint8_t controls[10 * 0x40];
+    static const int32_t original_ids[5] = {0x2a, 0x29, 0x2b, 0x30, 0x2c};
+    gpm2_session_dynamic_controls481810_in_t in;
+    gpm2_session_dynamic_controls481810_out_t out;
+    int32_t row;
+
+    memset(controls, 0, sizeof(controls));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    test_put_u32(controls + 3 * 0x40, 0x2c, 0x46);
+    for (row = 0; row < 5; row++) {
+        test_put_u32(controls + (4 + row) * 0x40, 0x2c, (uint32_t)original_ids[row]);
+        test_put_u32(controls + (4 + row) * 0x40, 0x3c, 1);
+    }
+    in.redraw = 1;
+    in.session_kind = 5;
+    in.control_bank = 2;
+    in.mode_byte6e8ef0 = 0xb;
+    in.controls = controls;
+    in.control_count = 9;
+
+    CHECK(gpm2_session_dynamic_controls481810(&in, &out) == 1);
+    CHECK(out.lookup46_index == 3 && out.start_index == 4 && out.lane == 1);
+    CHECK(out.rows == 5 && out.visible_rows == 2 && out.type4_rows == 3 && out.hidden_rows == 0);
+    CHECK(out.row_refresh_calls == 5 && out.row_redraw_calls == 5);
+    CHECK(out.initial_copy_calls == 1 && out.finalize_prepare_calls == 1);
+    CHECK(out.finalize_lookup_calls == 1 && out.finalize_paint_calls == 1 && out.tail_calls == 1);
+    CHECK(out.row_ids[0] == 0x1a && out.row_types[0] == 0x11);
+    CHECK(out.row_images[0] == 0x13 && out.row_draw_modes[0] == 0x12);
+    CHECK(out.row_ids[1] == 0x10 && out.row_types[1] == 4);
+    CHECK(out.row_ids[2] == 0x23 && out.row_types[2] == 0x11);
+    CHECK(out.row_images[2] == 0x2b && out.row_draw_modes[2] == 0x2a);
+    CHECK(out.row_ids[3] == 0x0b && out.row_types[3] == 4);
+    CHECK(out.row_ids[4] == 0x1b && out.row_types[4] == 4);
+    CHECK(test_u32_at(controls + 4 * 0x40, 0x00) == 0x11);
+    CHECK(test_u32_at(controls + 4 * 0x40, 0x20) == 0x12);
+    CHECK(test_u32_at(controls + 4 * 0x40, 0x24) == 0x13);
+    CHECK(test_u32_at(controls + 4 * 0x40, 0x2c) == 0x1a);
+    CHECK((test_u32_at(controls + 4 * 0x40, 0x3c) & 1) == 0);
+
+    memset(controls, 0, sizeof(controls));
+    memset(&out, 0, sizeof(out));
+    test_put_u32(controls + 3 * 0x40, 0x2c, 0x46);
+    for (row = 0; row < 5; row++) {
+        test_put_u32(controls + (4 + row) * 0x40, 0x2c, (uint32_t)original_ids[row]);
+    }
+    in.redraw = 0;
+    in.session_kind = 1;
+    in.control_bank = 0;
+    CHECK(gpm2_session_dynamic_controls481810(&in, &out) == 1);
+    CHECK(out.lane == 2 && out.visible_rows == 2 && out.hidden_rows == 3);
+    CHECK(out.row_refresh_calls == 2 && out.hide_calls == 3);
+    CHECK(out.row_ids[0] == 0x2c && out.row_types[0] == 0x11 && out.row_images[0] == 0x1d);
+    CHECK(out.row_ids[1] == 0x21 && out.row_types[1] == 0x11 && out.row_images[1] == 0x17);
+    CHECK((test_u32_at(controls + 6 * 0x40, 0x3c) & 1) != 0);
+    CHECK((test_u32_at(controls + 7 * 0x40, 0x3c) & 1) != 0);
+    CHECK((test_u32_at(controls + 8 * 0x40, 0x3c) & 1) != 0);
+    CHECK(out.initial_copy_calls == 0 && out.finalize_prepare_calls == 0 && out.tail_calls == 1);
+
+    memset(controls, 0, sizeof(controls));
+    memset(&out, 0, sizeof(out));
+    test_put_u32(controls + 3 * 0x40, 0x2c, 0x46);
+    for (row = 0; row < 5; row++) {
+        test_put_u32(controls + (4 + row) * 0x40, 0x2c, (uint32_t)original_ids[row]);
+    }
+    in.network_mode = 1;
+    CHECK(gpm2_session_dynamic_controls481810(&in, &out) == 1);
+    CHECK(out.lane == 4 && out.network_anchor_hide_calls == 1);
+    CHECK((test_u32_at(controls + 3 * 0x40, 0x3c) & 1) != 0);
+    CHECK(out.row_ids[0] == 0x2c && out.row_ids[1] == 0x21 && out.row_ids[2] == 0x2f);
+    CHECK(out.row_types[3] == 4 && out.row_types[4] == 4);
+}
+
 static void test_m6_race_screen_transition52bd30(void) {
     static uint8_t team_records[13 * 3704];
     static uint8_t table[0x126];
@@ -20100,6 +20174,7 @@ int main(void) {
     test_wave12_lap_clock_step();
     test_wave9_sponsor_negotiation();
     test_m6_message_history_init52bc30();
+    test_m6_session_dynamic_controls481810();
     test_m6_race_screen_transition52bd30();
     test_m6_menu_mode_branch52bcb0_semantic();
     test_m6_message_history52e690();

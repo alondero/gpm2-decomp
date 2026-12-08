@@ -3682,6 +3682,187 @@ int32_t gpm2_race_message_history_init52bc30(uint8_t table[0x126],
     return 1;
 }
 
+static int32_t race_control_lookup481810(uint8_t *controls, uint32_t count, uint32_t id) {
+    uint32_t index;
+    for (index = 0; index < count; index++) {
+        if (race_record_read_u32(controls + index * 0x40u, 0x2c) == id) {
+            return (int32_t)index;
+        }
+    }
+    return -1;
+}
+
+int32_t gpm2_session_dynamic_controls481810(const gpm2_session_dynamic_controls481810_in_t *in,
+                                            gpm2_session_dynamic_controls481810_out_t *out) {
+    static const int32_t sp_race_ids[3][5] = {
+        {0x29, 0x2a, 0x2c, 0x30, 0x2b},
+        {0x2f, 0x2d, 0x2e, 0x0a, 0x0c},
+        {0x1a, 0x10, 0x23, 0x0b, 0x1b}
+    };
+    static const int32_t sp_race_images[3][5] = {
+        {0x1b, 0x19, 0x1d, 0x31, 0x2d},
+        {0x23, 0x1f, 0x21, 0x00, 0x00},
+        {0x13, 0x11, 0x2b, 0x00, 0x2f}
+    };
+    static const int32_t sp_race_flags[3][5] = {
+        {0, 0, 0, 0, 0},
+        {0, 0, 0, 1, 1},
+        {0, 1, 0, 1, 1}
+    };
+    static const int32_t sp_nonrace_ids[3][5] = {
+        {0x2c, 0x21, 0x00, 0x00, 0x00},
+        {0x2f, 0x0a, 0x0c, 0x00, 0x00},
+        {0x10, 0x0b, 0x1b, 0x00, 0x00}
+    };
+    static const int32_t sp_nonrace_images[3][5] = {
+        {0x1d, 0x17, 0x00, 0x00, 0x00},
+        {0x23, 0x00, 0x00, 0x00, 0x00},
+        {0x00, 0x00, 0x2f, 0x00, 0x00}
+    };
+    static const int32_t sp_nonrace_flags[3][5] = {
+        {0, 0, 2, 2, 2},
+        {0, 1, 1, 2, 2},
+        {1, 1, 1, 2, 2}
+    };
+    static const int32_t net_race_ids[3][5] = {
+        {0x29, 0x2a, 0x2c, 0x30, 0x2b},
+        {0x2f, 0x2d, 0x2e, 0x00, 0x00},
+        {0x1a, 0x10, 0x23, 0x1b, 0x00}
+    };
+    static const int32_t net_race_images[3][5] = {
+        {0x1b, 0x19, 0x1d, 0x31, 0x2d},
+        {0x23, 0x1f, 0x21, 0x00, 0x00},
+        {0x13, 0x11, 0x2b, 0x2f, 0x00}
+    };
+    static const int32_t net_race_flags[3][5] = {
+        {0, 0, 0, 0, 0},
+        {0, 0, 0, 2, 2},
+        {0, 1, 0, 1, 2}
+    };
+    static const int32_t net_nonrace_ids[3][5] = {
+        {0x2c, 0x21, 0x2f, 0x10, 0x1b},
+        {0x2f, 0x00, 0x00, 0x00, 0x00},
+        {0x10, 0x1b, 0x00, 0x00, 0x00}
+    };
+    static const int32_t net_nonrace_images[3][5] = {
+        {0x1d, 0x17, 0x23, 0x00, 0x00},
+        {0x23, 0x00, 0x00, 0x00, 0x00},
+        {0x00, 0x00, 0x00, 0x00, 0x00}
+    };
+    static const int32_t net_nonrace_flags[3][5] = {
+        {0, 0, 0, 1, 1},
+        {0, 2, 2, 2, 2},
+        {1, 1, 2, 2, 2}
+    };
+    const int32_t (*ids)[5];
+    const int32_t (*images)[5];
+    const int32_t (*flags)[5];
+    int32_t race_lane;
+    int32_t control_index;
+    int32_t row;
+    uint32_t bank;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->controls == 0 || in->control_count == 0 ||
+        in->control_bank >= 3) {
+        return -1;
+    }
+
+    bank = in->control_bank;
+    race_lane = in->session_kind == 5u;
+    if (in->network_mode != 0) {
+        if (race_lane) {
+            ids = net_race_ids;
+            images = net_race_images;
+            flags = net_race_flags;
+            out->lane = 3;
+        } else {
+            ids = net_nonrace_ids;
+            images = net_nonrace_images;
+            flags = net_nonrace_flags;
+            out->lane = 4;
+        }
+    } else if (race_lane) {
+        ids = sp_race_ids;
+        images = sp_race_images;
+        flags = sp_race_flags;
+        out->lane = 1;
+    } else {
+        ids = sp_nonrace_ids;
+        images = sp_nonrace_images;
+        flags = sp_nonrace_flags;
+        out->lane = 2;
+    }
+
+    out->lookup46_index = race_control_lookup481810(in->controls, in->control_count, 0x46);
+    control_index = out->lookup46_index + 1;
+    out->start_index = control_index;
+    if (control_index < 0 || (uint32_t)(control_index + 4) >= in->control_count) {
+        return -1;
+    }
+
+    if (in->redraw != 0) {
+        out->initial_copy_calls = 1;
+    }
+
+    for (row = 0; row < 5; row++) {
+        uint8_t *record = in->controls + (uint32_t)control_index * 0x40u;
+        int32_t flag = flags[bank][row];
+        int32_t image = images[bank][row];
+        out->rows++;
+        out->row_indices[row] = control_index;
+        out->row_ids[row] = ids[bank][row];
+        race_record_write_u32(record, 0x2c, (uint32_t)ids[bank][row]);
+
+        if (!race_lane && flag == 2) {
+            uint32_t value = race_record_read_u32(record, 0x3c);
+            race_record_write_u32(record, 0x3c, value | 1u);
+            out->hide_calls++;
+            out->hidden_rows++;
+        } else {
+            if (flag != 0) {
+                race_record_write_u32(record, 0x00, 4);
+                out->type4_rows++;
+            } else {
+                race_record_write_u32(record, 0x00, 0x11);
+                race_record_write_u32(record, 0x24, (uint32_t)image);
+                race_record_write_u32(record, 0x20, (uint32_t)(image - 1));
+                out->visible_rows++;
+                out->row_images[row] = image;
+                out->row_draw_modes[row] = image - 1;
+            }
+            race_record_write_u32(record, 0x3c, race_record_read_u32(record, 0x3c) & 0xfffffffeu);
+            out->row_refresh_calls++;
+            if (in->redraw != 0) {
+                out->row_redraw_calls++;
+            }
+        }
+
+        out->row_types[row] = (int32_t)race_record_read_u32(record, 0x00);
+        out->row_flags[row] = race_record_read_u32(record, 0x3c);
+        control_index++;
+    }
+
+    if (in->network_mode != 0 && !race_lane) {
+        int32_t anchor = race_control_lookup481810(in->controls, in->control_count, 0x46);
+        out->network_anchor_hide_calls = 1;
+        if (anchor >= 0 && (uint32_t)anchor < in->control_count) {
+            uint8_t *record = in->controls + (uint32_t)anchor * 0x40u;
+            race_record_write_u32(record, 0x3c, race_record_read_u32(record, 0x3c) | 1u);
+        }
+    }
+
+    if (in->redraw != 0) {
+        out->finalize_prepare_calls = 1;
+        out->finalize_lookup_calls = 1;
+        out->finalize_paint_calls = 1;
+    }
+    out->tail_calls = 1;
+    return 1;
+}
+
 int32_t gpm2_race_screen_transition52bd30(const gpm2_race_screen_transition52bd30_in_t *in,
                                           gpm2_race_screen_transition52bd30_out_t *out) {
     int32_t seat;

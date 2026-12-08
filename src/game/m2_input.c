@@ -290,6 +290,7 @@ typedef struct {
     uint32_t dword5498b4;
     uint32_t byte66dc37;
     uint8_t byte645dd7;
+    uint8_t byte64604e;
     uint8_t byte64604f;
     uint8_t byte589fa2;
     uint16_t word66d26a;
@@ -10818,6 +10819,76 @@ static void gpm2_boot_session_complete(void) {
 
 static void gpm2_boot_session_hub_action(void);
 
+static uint32_t gpm2_input_oracle_read_u32(const uint8_t *record, int32_t offset) {
+    return (uint32_t)record[offset] |
+           ((uint32_t)record[offset + 1] << 8) |
+           ((uint32_t)record[offset + 2] << 16) |
+           ((uint32_t)record[offset + 3] << 24);
+}
+
+static void gpm2_input_oracle_write_u32(uint8_t *record, int32_t offset, uint32_t value) {
+    record[offset] = (uint8_t)value;
+    record[offset + 1] = (uint8_t)(value >> 8);
+    record[offset + 2] = (uint8_t)(value >> 16);
+    record[offset + 3] = (uint8_t)(value >> 24);
+}
+
+/* FUN_00481810 adapter. The native reconstruction owns oracle-layout
+ * stride-64 records; the shell keeps its typed control representation and
+ * projects the mutated type, sprite-state, id and visibility fields back. */
+static void gpm2_boot_race_session_dynamic481810(int32_t redraw) {
+    uint8_t records[GPM2_CONTROL_MAX * 0x40];
+    gpm2_session_dynamic_controls481810_in_t in;
+    gpm2_session_dynamic_controls481810_out_t out;
+    int32_t index;
+    int32_t result;
+    memset(records, 0, sizeof(records));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    for (index = 0; index < gpm2_input.control_count && index < GPM2_CONTROL_MAX; index++) {
+        gpm2_input_control_t *control = &gpm2_input.controls[index];
+        uint8_t *record = records + index * 0x40;
+        gpm2_input_oracle_write_u32(record, 0x00, (uint32_t)control->type);
+        gpm2_input_oracle_write_u32(record, 0x04, (uint32_t)control->left);
+        gpm2_input_oracle_write_u32(record, 0x08, (uint32_t)control->top);
+        gpm2_input_oracle_write_u32(record, 0x0c, (uint32_t)control->right);
+        gpm2_input_oracle_write_u32(record, 0x10, (uint32_t)control->bottom);
+        gpm2_input_oracle_write_u32(record, 0x20, (uint32_t)control->draw_mode);
+        gpm2_input_oracle_write_u32(record, 0x24, (uint32_t)control->draw_state);
+        gpm2_input_oracle_write_u32(record, 0x2c, (uint32_t)control->id);
+        gpm2_input_oracle_write_u32(record, 0x3c, (uint32_t)control->flags);
+    }
+    in.redraw = redraw;
+    in.network_mode = gpm2_input.dword57b2ee;
+    in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+    in.control_bank = gpm2_input.byte64604e;
+    in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
+    in.controls = records;
+    in.control_count = (uint32_t)gpm2_input.control_count;
+    in.dword6e932c = gpm2_input.dword6e932c;
+    result = gpm2_session_dynamic_controls481810(&in, &out);
+    if (result == 1) {
+        for (index = 0; index < gpm2_input.control_count && index < GPM2_CONTROL_MAX; index++) {
+            gpm2_input_control_t *control = &gpm2_input.controls[index];
+            const uint8_t *record = records + index * 0x40;
+            control->type = (int32_t)gpm2_input_oracle_read_u32(record, 0x00);
+            control->draw_mode = (int32_t)gpm2_input_oracle_read_u32(record, 0x20);
+            control->draw_state = (int32_t)gpm2_input_oracle_read_u32(record, 0x24);
+            control->id = (int32_t)gpm2_input_oracle_read_u32(record, 0x2c);
+            control->flags = (int32_t)gpm2_input_oracle_read_u32(record, 0x3c);
+            control->disabled = control->flags;
+        }
+    }
+    gpm2_input_tracef("race_session_dynamic481810 result=%d bank=%u lane=%d start=%d visible=%d type4=%d hidden=%d refresh=%d genuine=FUN_00481810",
+                      result, (uint32_t)gpm2_input.byte64604e, out.lane,
+                      out.start_index, out.visible_rows, out.type4_rows,
+                      out.hidden_rows, out.row_refresh_calls);
+    if (result == 1) {
+        gpm2_input_tracef("race_session_dynamic_bank bank=%u lane=%d",
+                          (uint32_t)gpm2_input.byte64604e, out.lane);
+    }
+}
+
 static void gpm2_boot_trace_race_session_control(int32_t index, int32_t image) {
     gpm2_input_control_t *control;
     if (index < 0 || index >= gpm2_input.control_count) {
@@ -10989,6 +11060,7 @@ static void gpm2_boot_race_session_screen(void) {
         gpm2_boot_race_session_icon(icon_ids[index], icon_x[index], icon_y[index],
                                     icon_key[index], icon_image[index]);
     }
+    gpm2_boot_race_session_dynamic481810(0);
     gpm2_boot_race_session_type9(7, 0x244, 0x190, 0x36, 0x1e);
     gpm2_boot_race_session_type9(0x26, 0xb3, 0x1ad, 0x30, 0x1e);
     gpm2_boot_race_session_type9(0x27, 0xef, 0x1ad, 0x30, 0x1e);
@@ -11857,6 +11929,17 @@ static void gpm2_boot_session_hub_action(void) {
                 gpm2_input_tracef("session_wait1500_tail FUN_00523150 controlled=network");
             }
         }
+        return;
+    }
+    if (session_case == 0x46) {
+        gpm2_input.byte64604e = (uint8_t)(gpm2_input.byte64604e + 1);
+        if (gpm2_input.byte64604e == 3) {
+            gpm2_input.byte64604e = 0;
+        }
+        gpm2_input_tracef("race_session_action FUN_00483730 case=0x46 dynamic_bank=%u genuine=1",
+                          (uint32_t)gpm2_input.byte64604e);
+        gpm2_boot_race_session_dynamic481810(1);
+        gpm2_input_screen_refresh();
         return;
     }
     if (session_case == 0x1d) {
