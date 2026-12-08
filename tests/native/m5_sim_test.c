@@ -15609,6 +15609,22 @@ static void test_wave283_window_create(void){
  in.flags=0x102;gpm2_window_create_shared(&in,&out);CHECK(out.byte_flag==0);
  in.window_ok=0;gpm2_window_create_shared(&in,&out);CHECK(out.result==1&&out.finalize_calls==0&&out.release_calls==1);
  in.window_ok=1;in.resource_ok=0;gpm2_window_create_shared(&in,&out);CHECK(out.release_calls==1);
+ {
+  uint8_t records[7*GPM2_UI_RECORD_STRIDE];uint32_t current_slot=0x11;gpm2_window_create_in_t min;gpm2_window_create_out_t mout;
+  memset(records,0,sizeof(records));memset(&min,0,sizeof(min));test_put_u32(records,8,1);
+  min.type=1;min.flags=3;min.window_ok=1;min.resource_ok=1;min.records=records;min.record_count=7;
+  min.current_slot=&current_slot;min.object=0x11223344;min.device=0x1000;min.palette=0x2000;min.font=0x3000;min.cursor=0x4000;
+  min.callback695f00=0x481250;min.callback695f04=0x483730;min.callback695f08=0x480d60;
+  gpm2_window_create_shared(&min,&mout);
+  CHECK(mout.result==1&&mout.slot==1&&mout.memory_writes==14&&current_slot==1);
+  CHECK(test_u32_at(records+GPM2_UI_RECORD_STRIDE,0)==1&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,8)==1);
+  CHECK(test_u32_at(records+GPM2_UI_RECORD_STRIDE,0xc)==0x11223344&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x10)==0x11);
+  CHECK(test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x14)==3&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x38)==0);
+  CHECK(test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x20)==0x481250&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x24)==0x483730&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x28)==0x480d60);
+  CHECK(test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x5542)==0x2000&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x5546)==0x1000);
+  CHECK(test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x554a)==0x3000&&test_u32_at(records+GPM2_UI_RECORD_STRIDE,0x554e)==0x4000);
+  CHECK(gpm2_ui_record_index_from_id(1,records,7)==1&&gpm2_ui_record_index_active(1,records,7)==1);
+ }
 }
 
 static void test_wave282_type6_paint(void){
@@ -15704,6 +15720,15 @@ static void test_wave271_window_release(void){
  in.type=3;gpm2_window_release(2,&in,&out);CHECK(out.child_close_type==7&&out.command_kind==1);in.type=7;gpm2_window_release(2,&in,&out);CHECK(out.child_close_type==3&&out.command_kind==5);
  in.type=2;gpm2_window_release(2,&in,&out);CHECK(out.command_calls==0&&out.redraw_calls==1);in.type=7;gpm2_window_release(2,&in,&out);CHECK(out.redraw_calls==0);
  in.type=5;in.special_active=0;gpm2_window_release(2,&in,&out);CHECK(out.command_kind==3&&out.redraw_calls==0);
+ {
+  uint8_t records[7*GPM2_UI_RECORD_STRIDE];gpm2_window_release_in_t min;gpm2_window_release_out_t mout;
+  memset(records,0,sizeof(records));memset(&min,0,sizeof(min));min.type=1;min.records=records;min.record_count=7;
+  test_put_u32(records,2*GPM2_UI_RECORD_STRIDE+0xc,0x1111);test_put_u32(records,2*GPM2_UI_RECORD_STRIDE+8,1);
+  test_put_u32(records,2*GPM2_UI_RECORD_STRIDE+0x554a,0x2222);test_put_u32(records,2*GPM2_UI_RECORD_STRIDE+0x554e,0x3333);
+  gpm2_window_release(2,&min,&mout);
+  CHECK(mout.memory_writes==4&&test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+0xc)==0&&test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+8)==0);
+  CHECK(test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+0x554a)==0&&test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+0x554e)==0);
+ }
 }
 
 static void test_wave270_window_destroy(void){

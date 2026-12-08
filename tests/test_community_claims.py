@@ -14876,3 +14876,18 @@ class SessionDynamicControlEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0048376f, bytes.fromhex(
             "fe054e60640033c0a04e60640083f8030f8507000000c6054e606400006a01e87de0ffff83c404e9"
         ))
+
+
+    def test_fun_00483730_type1_toggle_case_bytes(self):
+        # Metadata 0x1b uses post-decrement table index 0x1a. Byte 0x0c
+        # selects jump-table entry 12, target 0x483eb0: query FUN_004f5890(1),
+        # close through FUN_004f4b70 and clear word 0x66d264 when active, or
+        # create through FUN_004f6310, set the word and rerun FUN_00481050.
+        case_table = text_file_offset(0x00484554)
+        self.assertEqual(self.data[case_table + 0x1a], 0x0c)
+        self.assert_bytes_at_va(0x00484510, bytes.fromhex("b03e4800"))
+        self.assert_bytes_at_va(0x00483eb0, bytes.fromhex(
+            "6a01e8d919070083c40485c00f841800000066c70564d2660000006a01e89e0c070083c404e913000000"
+            "e83124070066c70564d266000100e863d1ffff6a00e8dc47070083c4046a016a00e8f0e4ffff83c408"
+            "e828490700833deeb25700000f840f0000000fbf0564d2660085c00f8400000000e9"
+        ))

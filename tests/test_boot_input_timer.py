@@ -3044,6 +3044,58 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
     )
 
 
+def test_type1_window_creation_lane_populates_oracle_record(boot_exe):
+    """The nonzero word-0x66d264 session-entry lane reaches FUN_004f6310.
+    The test seam only selects that already-oracle lane; allocation and the
+    type/object/enabled writes must come from genuine shared creator memory."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_TYPE1_WINDOW"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            press_enter(hwnd, 0.3)
+        wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+        press_enter(hwnd, 0.2)
+        lines = wait_for_trace(TRACE, "race_session_entry_restore FUN_004f55b0", process)
+        assert_ordered(
+            lines,
+            [
+                "race_session_entry_modebranch byte66d264=1 target=FUN_004f6310",
+                "race_type1_window_create4f6310 result=1 slot=1 duplicate=0 memory=14 object=controlled genuine=FUN_004f78a0",
+                "race_window_state4f5890 id=1 index=1 active=1 genuine=1",
+                "race_session_entry_restore FUN_004f55b0",
+            ],
+        )
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                process.wait(timeout=3)
+            except Exception:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+
+
 def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_process):
     """Ordinary mouse input reaches the race-screen transition: in the type-five
     race session, the id-0x46 anchor icon cycles the dynamic icon bank through FUN_00481810,
@@ -3085,6 +3137,12 @@ def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_p
         post_mouse(hwnd, WM_LBUTTONUP, 405, 440)
         wait_for_trace(TRACE, f"race_session_dynamic_bank bank={bank} lane=1", process)
 
+    for toggle_count in (1, 2, 3):
+        post_mouse(hwnd, WM_MOUSEMOVE, 560, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 560, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 560, 440)
+        wait_for_trace_count(TRACE, "race_type1_toggle_tail", toggle_count, process)
+
     post_mouse(hwnd, WM_MOUSEMOVE, 440, 440)
     post_mouse(hwnd, WM_LBUTTONDOWN, 440, 440)
     post_mouse(hwnd, WM_LBUTTONUP, 440, 440)
@@ -3098,6 +3156,17 @@ def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_p
             "race_session_prepare_sound4b3530 index=0x27 result=0 playback=0 current=0 loadstring=0 fileplay=0 genuine=1",
             "race_session_action FUN_00483730 case=0x46 dynamic_bank=2 genuine=1",
             "race_session_dynamic481810 result=1 bank=2 lane=1",
+            "race_session_action FUN_00483730 case=0x1b type1_toggle index=-1 active=0 genuine=1",
+            "race_type1_window_create4f6310 result=1 slot=1 duplicate=0 memory=14 object=controlled genuine=FUN_004f78a0",
+            "race_window_state4f5890 id=1 index=1 active=1 genuine=1",
+            "race_type1_toggle_tail",
+            "race_session_action FUN_00483730 case=0x1b type1_toggle index=1 active=1 genuine=1",
+            "race_type1_window_close4f4b70 id=1 slot=1 memory=4 genuine=FUN_004f5250",
+            "race_type1_toggle_tail",
+            "race_session_action FUN_00483730 case=0x1b type1_toggle index=-1 active=0 genuine=1",
+            "race_type1_window_create4f6310 result=1 slot=1 duplicate=0 memory=14 object=controlled genuine=FUN_004f78a0",
+            "race_window_state4f5890 id=1 index=1 active=1 genuine=1",
+            "race_type1_toggle_tail",
             "race_session_action FUN_00483730 case=0x1a race_screen genuine=1",
             "race_screen_modebranch result=1 state54df34=1 session=0 transition=1",
             "race_screen_transition result=1",

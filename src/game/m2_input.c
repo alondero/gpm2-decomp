@@ -337,7 +337,8 @@ typedef struct {
     uint32_t dword5caf60;
     uint32_t dword7191ec;
     uint8_t byte718784;
-    uint8_t byte66d264;
+    uint32_t dword71b33c;
+    uint16_t word66d264;
     uint8_t byte66d1cd;
     uint8_t race_session_snapshot[GPM2_RACE_CAR_COUNT * 4];
     uint8_t byte67d9c6;
@@ -11088,6 +11089,43 @@ static void gpm2_boot_window_activate_slot0_4f7d80(gpm2_window_activate_out_t *o
     gpm2_window_activate(0, &activation_in, out);
 }
 
+/* FUN_004f6310 reaches the shared small-window creator FUN_004f78a0 with
+ * type one, flags three and callback FUN_004f6650. The shell keeps the
+ * platform object/resource construction controlled, but allocation,
+ * duplicate rejection, record-memory writes, current-slot ownership and
+ * activation composition are genuine oracle-layout state. */
+static void gpm2_boot_type1_window_create4f6310(void) {
+    gpm2_window_create_in_t create_in;
+    gpm2_window_create_out_t create_out;
+    memset(&create_in, 0, sizeof(create_in));
+    memset(&create_out, 0, sizeof(create_out));
+    create_in.type = 1;
+    create_in.flags = 3;
+    create_in.window_ok = 1;
+    create_in.resource_ok = 1;
+    create_in.records = gpm2_input.ui_window_records;
+    create_in.record_count = 7;
+    create_in.current_slot = &gpm2_input.dword71b33c;
+    create_in.object = 0x51500001;
+    create_in.device = 1;
+    create_in.palette = 1;
+    create_in.font = 1;
+    create_in.cursor = 1;
+    create_in.callback695f00 = gpm2_input.control_registration44e120.callback695f00;
+    create_in.callback695f04 = gpm2_input.control_registration44e120.callback695f04;
+    create_in.callback695f08 = gpm2_input.control_registration44e120.callback695f08;
+    gpm2_window_create_shared(&create_in, &create_out);
+    gpm2_input_tracef("race_type1_window_create4f6310 result=%u slot=%d duplicate=%u memory=%u object=controlled genuine=FUN_004f78a0",
+                      create_out.result, create_out.slot, create_out.duplicate_destroy,
+                      create_out.memory_writes);
+    if (create_out.result != 0 && create_out.duplicate_destroy == 0) {
+        int32_t window_index = gpm2_ui_record_index_from_id(1, gpm2_input.ui_window_records, 7);
+        int32_t window_active = gpm2_ui_record_index_active(window_index, gpm2_input.ui_window_records, 7);
+        gpm2_input_tracef("race_window_state4f5890 id=1 index=%d active=%d genuine=1",
+                          window_index, window_active);
+    }
+}
+
 static void gpm2_boot_race_session_screen(void) {
     static const int32_t icon_ids[8] = {0x19, 0x1c, 0x46, 0x2a, 0x29, 0x2b, 0x30, 0x2c};
     static const int32_t icon_x[8] = {0x167, 0x167, 0x189, 0x1aa, 0x1c8, 0x1e6, 0x204, 0x222};
@@ -11166,11 +11204,15 @@ static void gpm2_boot_race_session_screen(void) {
             gpm2_input.control_registration44e120.callback695f08);
     }
     gpm2_input_tracef("race_session_entry_tail calls=FUN_00509e50,FUN_0050ac70,FUN_0050abc0,FUN_004f8c70");
-    if (gpm2_input.byte66d264 == 0) {
+    if (getenv("GPM2_BOOT_TEST_TYPE1_WINDOW") != 0) {
+        gpm2_input.word66d264 = 1;
+    }
+    if (gpm2_input.word66d264 == 0) {
         gpm2_input_tracef("race_session_entry_modebranch byte66d264=0 target=FUN_004f4b70");
     } else {
         gpm2_input_tracef("race_session_entry_modebranch byte66d264=%u target=FUN_004f6310",
-                          (uint32_t)gpm2_input.byte66d264);
+                          (uint32_t)gpm2_input.word66d264);
+        gpm2_boot_type1_window_create4f6310();
     }
     gpm2_input_tracef("race_session_entry_restore FUN_004f55b0");
     gpm2_input.word61b26e = 1;
@@ -12042,6 +12084,31 @@ static void gpm2_boot_session_hub_action(void) {
         gpm2_input_tracef("session_sim_start FUN_004875c0");
         gpm2_boot_session_sim_start_4875c0();
         gpm2_input_tracef("race_session_ready ticks=active");
+        return;
+    }
+    if (session_case == 0x1b) {
+        int32_t window_index = gpm2_ui_record_index_from_id(1, gpm2_input.ui_window_records, 7);
+        int32_t window_active = gpm2_ui_record_index_active(window_index, gpm2_input.ui_window_records, 7);
+        gpm2_input_tracef("race_session_action FUN_00483730 case=0x1b type1_toggle index=%d active=%d genuine=1",
+                          window_index, window_active);
+        if (window_active) {
+            gpm2_window_release_in_t release_in;
+            gpm2_window_release_out_t release_out;
+            memset(&release_in, 0, sizeof(release_in));
+            memset(&release_out, 0, sizeof(release_out));
+            release_in.type = 1;
+            release_in.records = gpm2_input.ui_window_records;
+            release_in.record_count = 7;
+            gpm2_window_release((uint32_t)window_index, &release_in, &release_out);
+            gpm2_input.word66d264 = 0;
+            gpm2_input_tracef("race_type1_window_close4f4b70 id=1 slot=%d memory=%u genuine=FUN_004f5250",
+                              window_index, release_out.memory_writes);
+        } else {
+            gpm2_boot_type1_window_create4f6310();
+            gpm2_input.word66d264 = 1;
+            gpm2_boot_race_session_prepare481050();
+        }
+        gpm2_input_tracef("race_type1_toggle_tail FUN_004f86d0,FUN_004823f0,FUN_004f8830 controlled=1");
         return;
     }
     if (session_case == 0x1a) {

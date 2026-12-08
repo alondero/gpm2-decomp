@@ -12929,6 +12929,14 @@ void gpm2_window_release(uint32_t slot,const gpm2_window_release_in_t *in,gpm2_w
  else if(type==5){out->command_kind=3;out->command_calls=1;}
  else if(type==6){out->command_kind=2;out->command_calls=1;}
  else if(type==7){out->child_close_type=3;out->command_kind=5;out->command_calls=1;}
+ if(in->records!=0&&slot<(uint32_t)in->record_count){
+  uint8_t *record=in->records+slot*GPM2_UI_RECORD_STRIDE;
+  race_record_write_u32(record,0x554e,0);
+  race_record_write_u32(record,0x554a,0);
+  race_record_write_u32(record,8,0);
+  race_record_write_u32(record,0xc,0);
+  out->memory_writes=4;
+ }
  out->deep_calls=1;if(in->special_active&&type>=1&&type<=6)out->redraw_calls=1;
 }
 
@@ -13067,14 +13075,54 @@ void gpm2_type6_paint(const gpm2_type6_paint_in_t *in,gpm2_type6_paint_out_t *ou
 }
 
 void gpm2_window_create_shared(const gpm2_window_create_in_t *in,gpm2_window_create_out_t *out){
- uint32_t i,slot=7;if(!in||!out)return;memset(out,0,sizeof(*out));out->slot=-1;
- for(i=0;i<7;i++)if((in->occupied_mask&(1u<<i))==0){slot=i;break;}
+ uint32_t i,slot=7,prior_slot=0;if(!in||!out)return;memset(out,0,sizeof(*out));out->slot=-1;
+ if(in->records!=0&&in->record_count>0){
+  uint32_t count=(uint32_t)in->record_count<7?(uint32_t)in->record_count:7;
+  for(i=0;i<count;i++)if(race_record_read_u32(in->records+i*GPM2_UI_RECORD_STRIDE,8)==0){slot=i;break;}
+ }else{
+  for(i=0;i<7;i++)if((in->occupied_mask&(1u<<i))==0){slot=i;break;}
+ }
  if(slot==7)return;
- if(in->duplicate_type==in->type){out->duplicate_destroy=1;return;}
+ if(in->records!=0&&in->record_count>0){
+  uint32_t count=(uint32_t)in->record_count<7?(uint32_t)in->record_count:7;
+  for(i=0;i<count;i++){
+   const uint8_t *record=in->records+i*GPM2_UI_RECORD_STRIDE;
+   if(race_record_read_u32(record,8)!=0&&race_record_read_u32(record,0)==in->type){
+    if(in->current_slot)*in->current_slot=i;
+    out->duplicate_destroy=1;return;
+   }
+  }
+ }else if(in->duplicate_type==in->type){out->duplicate_destroy=1;return;}
  if(slot==0)return;
  out->slot=(int32_t)slot;if(in->flags&4)out->font_calls=1;
  if(in->flags&4)out->create_special=1;else if(in->flags&2)out->create_normal=1;
  out->state_writes=6;out->byte_flag=(in->flags&0x100)?0:1;
+ if(in->records!=0&&slot<(uint32_t)in->record_count){
+  uint8_t *record=in->records+slot*GPM2_UI_RECORD_STRIDE;
+  if(in->current_slot){prior_slot=*in->current_slot;*in->current_slot=slot;}
+  race_record_write_u32(record,8,1);
+  race_record_write_u32(record,0xc,0);
+  race_record_write_u32(record,0x20,in->callback695f00);
+  race_record_write_u32(record,0x24,in->callback695f04);
+  race_record_write_u32(record,0x28,in->callback695f08);
+  race_record_write_u32(record,0,in->type);
+  race_record_write_u32(record,0x5546,in->device);
+  race_record_write_u32(record,0x5542,in->palette);
+  race_record_write_u32(record,0x14,in->flags);
+  race_record_write_u32(record,0x10,prior_slot);
+  race_record_write_u32(record,0x38,(in->flags&4)?1:0);
+  race_record_write_u32(record,0x554e,in->cursor);
+  race_record_write_u32(record,0x554a,in->font);
+  if(in->window_ok&&in->resource_ok){
+   race_record_write_u32(record,0xc,in->object);
+   out->memory_writes=14;
+  }else{
+   race_record_write_u32(record,8,0);
+   race_record_write_u32(record,0,0);
+   race_record_write_u32(record,0xc,0);
+   out->memory_writes=16;
+  }
+ }
  if(in->window_ok&&in->resource_ok)out->finalize_calls=1;else out->release_calls=1;
  out->result=1;
 }
