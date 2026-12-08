@@ -13355,11 +13355,19 @@ row_done:
 void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,gpm2_rle_dispatch_out_t *out){
  int32_t i;int16_t count;const uint8_t *cur;if(!header||!chunks||!out)return;memset(out,0,sizeof(*out));count=(int16_t)(header[6]|((uint16_t)header[7]<<8));cur=chunks;
  for(i=0;i<count;i++){
-  const uint8_t *record=cur;uint32_t size;uint16_t type;if(out->count<16){uint32_t slot=out->count;size=(uint32_t)record[0]|((uint32_t)record[1]<<8)|((uint32_t)record[2]<<16)|((uint32_t)record[3]<<24);type=(uint16_t)(record[4]|((uint16_t)record[5]<<8));out->types[slot]=type;out->payload_offsets[slot]=(uint32_t)(record+6-chunks);out->count++;
-   if(type==4){if(out->shift_count<4)out->shift_writes[out->shift_count++]=0;}
-   else if(type==11){if(out->shift_count<4)out->shift_writes[out->shift_count++]=2;}
-   cur+=size;
-  }else{size=(uint32_t)record[0]|((uint32_t)record[1]<<8)|((uint32_t)record[2]<<16)|((uint32_t)record[3]<<24);cur+=size;}
+  const uint8_t *record=cur;uint32_t size;uint16_t type;uint32_t decoder=0;
+  size=(uint32_t)record[0]|((uint32_t)record[1]<<8)|((uint32_t)record[2]<<16)|((uint32_t)record[3]<<24);
+  type=(uint16_t)(record[4]|((uint16_t)record[5]<<8));cur+=size;
+  if(out->count<16){uint32_t slot=out->count;out->types[slot]=type;out->payload_offsets[slot]=(uint32_t)(record+6-chunks);out->count++;}
+  if(type==4){if(out->shift_count<4)out->shift_writes[out->shift_count++]=0;decoder=0x4ed5e0;}
+  else if(type==7)decoder=0x4ed9a0;
+  else if(type==11){if(out->shift_count<4)out->shift_writes[out->shift_count++]=2;decoder=0x4ed5e0;}
+  else if(type==12)decoder=0x4ed860;
+  else if(type==13)decoder=0x4edb60;
+  else if(type==15)decoder=0x4ed780;
+  else if(type==16)decoder=0x4edb80;
+  if(decoder!=0){if(out->decoder_count<16)out->decoder_events[out->decoder_count]=decoder;out->decoder_count++;}
+  else out->ignored_count++;
  }
 }
 
@@ -13375,11 +13383,13 @@ void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out
 }
 
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out){
- int32_t result;if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;out->validate_events=1;result=in->validate_result;if(result<0){out->result=result;return;}
- if((in->header1&0xffff)!=0xf1fa){out->result=-3;return;}
- if((int32_t)(in->header0-0x10)>0){
+ int32_t result;uint32_t header0;uint32_t header1;if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;out->validate_events=1;result=in->validate_result;if(result<0){out->result=result;return;}
+ header0=in->header0;header1=in->header1;
+ if(in->frame_header!=0){header0=race_record_read_u32(in->frame_header,0);header1=race_record_read_u32(in->frame_header,4);}
+ if((header1&0xffff)!=0xf1fa){out->result=-3;return;}
+ if((int32_t)(header0-0x10)>0){
   out->memory_events=1;result=in->memory_result;
-  if(result>=0){out->decode_events=1;result=in->decode_result;if(result>=0){out->dispatch_events=1;result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
+  if(result>=0){out->decode_events=1;result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){gpm2_rle_dispatch(in->frame_header,in->chunk_data,&out->dispatch);result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
   out->free_events=1;
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
