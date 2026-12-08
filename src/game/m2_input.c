@@ -2149,6 +2149,8 @@ static void gpm2_input_timer1_dispatch(uint32_t flags) {
     }
 }
 
+static void gpm2_boot_message_media_timer31(void);
+
 void gpm2_m2_input_timer(gpm2_m2_state_t *state, uint32_t timer_id) {
     (void)state;
     switch (timer_id) {
@@ -2173,15 +2175,16 @@ void gpm2_m2_input_timer(gpm2_m2_state_t *state, uint32_t timer_id) {
         }
         break;
     case 0x1f:
-        /* FLI pixel decoding is a controlled boundary, but the oracle's frame
-         * count and completion timing are not: the first frame is consumed at
-         * open time and each timer-31 tick consumes one subsequent frame. */
+        /* The boot intro still uses its controlled frame-count lane. Race
+         * message media uses the byte-pinned FUN_004ee1b0 ownership path. */
         if (gpm2_input.fli_active && gpm2_input.fli_frames_remaining > 0) {
             gpm2_boot_fli_decode_frame();
             gpm2_input.fli_frames_remaining--;
             if (gpm2_input.fli_frames_remaining == 0) {
                 gpm2_input_fli_close(1);
             }
+        } else {
+            gpm2_boot_message_media_timer31();
         }
         break;
     default:
@@ -9644,6 +9647,74 @@ static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text
     return 1;
 }
 
+static gpm2_media_state_t message_media_state;
+static gpm2_media_sound_state_t message_media_sound_state;
+static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
+static gpm2_media_bitmap_state_t message_media_bitmap_state;
+static gpm2_boot_media_bitmap4ee970_t message_media_bitmap;
+static gpm2_bitmap_finish_in_t message_bitmap_finish_in;
+static uint8_t message_media_header[0x88];
+static gpm2_boot_media_file4edbb0_t message_media_file;
+static uint8_t message_palette_entries[256 * 4];
+static uint8_t message_media_frame_header[16];
+static uint8_t message_media_chunk_data[0x10000];
+
+static void gpm2_boot_message_media_cleanup4edd10(int32_t invoke_final, void *user) {
+    (void)user;
+    gpm2_input_kill_timer(0x1f);
+    gpm2_boot_media_file_close4edbb0(&message_media_file);
+    if (message_media_sound_file.handle != 0) {
+        fclose(message_media_sound_file.handle);
+        message_media_sound_file.handle = 0;
+    }
+    message_media_state.callback_5b047c = 0;
+    gpm2_input_tracef("race_media_cleanup4edd10 invoke=%d", invoke_final);
+}
+
+static void gpm2_boot_message_media_timer31(void) {
+    gpm2_frame_decode_in_t decode_in;
+    gpm2_offset_update_in_t offset_in;
+    gpm2_timer_frame_in_t timer_in;
+    gpm2_timer_frame_out_t timer_out;
+    if (message_media_state.callback_5b047c == 0 || message_media_state.field_5b04b4 != 0) {
+        return;
+    }
+    memset(&decode_in, 0, sizeof(decode_in));
+    memset(&offset_in, 0, sizeof(offset_in));
+    memset(&timer_in, 0, sizeof(timer_in));
+    decode_in.frame_header = message_media_frame_header;
+    decode_in.read_hook = gpm2_boot_media_file_read4edbb0;
+    decode_in.user = &message_media_file;
+    decode_in.pixel_memory = (uint8_t *)(uintptr_t)message_media_state.copy_5b03d8;
+    decode_in.xstart_5b04b0 = message_media_state.field_5b04b0;
+    decode_in.row_5b08d4 = message_media_state.field_5b08d4;
+    decode_in.width_5b08d0 = message_media_state.header_width_5b08d0;
+    decode_in.line_count_5b0a84 = message_media_state.header_height_5b0a84;
+    decode_in.palette_memory = message_palette_entries;
+    decode_in.memory_hooks = &gpm2_boot_media_memory_hooks;
+    decode_in.blit_flags = (uint8_t)message_media_state.flags_copy_5b04bc;
+    decode_in.flag_5b03e8 = message_media_sound_state.handle_5b03e8;
+    decode_in.end_5b08d8 = (uint32_t)message_media_sound_state.end_frame_5b08d8;
+    decode_in.delay_5b04a4 = (uint32_t)message_media_sound_state.event_count_5b04a4;
+    offset_in.header_71b1cc = message_media_header;
+    offset_in.read_hook = gpm2_boot_media_file_read4edbb0;
+    offset_in.seek_hook = gpm2_boot_media_file_seek4edbb0;
+    offset_in.user = &message_media_file;
+    timer_in.state = &message_media_state;
+    timer_in.frame_decode = &decode_in;
+    timer_in.offset_update = &offset_in;
+    timer_in.seek_hook = gpm2_boot_media_file_seek4edbb0;
+    timer_in.user = &message_media_file;
+    timer_in.exit_7191ec = gpm2_input.dword7191ec;
+    timer_in.cleanup_hook = gpm2_boot_message_media_cleanup4edd10;
+    timer_in.cleanup_user = &message_media_file;
+    gpm2_timer_frame_callback(&timer_in, &timer_out);
+    gpm2_input_tracef("race_media_timer4ee1b0 frame=%u first=%d second=%d cleanup=%d result=%d",
+                      (unsigned)timer_out.frame_out, timer_out.first_decode_events,
+                      timer_out.second_decode_events, timer_out.cleanup_events,
+                      timer_out.first_decode.result);
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -9661,17 +9732,6 @@ static void gpm2_boot_race_tick(void) {
     gpm2_media_sound_open_in_t message_media_sound_open_in;
     gpm2_timer_probe_in_t message_media_timer_start_in;
     gpm2_frame_decode_in_t message_media_first_frame_in;
-    static gpm2_media_state_t message_media_state;
-    static gpm2_media_sound_state_t message_media_sound_state;
-    static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
-    static gpm2_media_bitmap_state_t message_media_bitmap_state;
-    static gpm2_boot_media_bitmap4ee970_t message_media_bitmap;
-    static gpm2_bitmap_finish_in_t message_bitmap_finish_in;
-    static uint8_t message_media_header[0x88];
-    static gpm2_boot_media_file4edbb0_t message_media_file;
-    static uint8_t message_palette_entries[256 * 4];
-    static uint8_t message_media_frame_header[16];
-    static uint8_t message_media_chunk_data[0x10000];
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;

@@ -1344,6 +1344,7 @@ typedef int32_t (*gpm2_media_file_open_hook)(const char *path, void *user);
 typedef int32_t (*gpm2_media_file_read_hook)(uint8_t *destination, int32_t size, void *user);
 typedef int32_t (*gpm2_media_file_seek_hook)(int32_t offset, int32_t origin, void *user);
 typedef void (*gpm2_media_file_close_hook)(void *user);
+typedef void (*gpm2_media_cleanup_hook)(int32_t invoke_final,void *user);
 typedef struct{
  const char *path;
  const char *prefix_715008;
@@ -5287,11 +5288,11 @@ void gpm2_rle_rows_decode_words(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t
 typedef struct{uint32_t obj_713cf4;uint32_t window_5b03e0;uint8_t flags_5b04bc;uint32_t width_5b08d0;uint32_t height_5b0a84;uint32_t x_5b04b8;uint32_t y_5b04c4;uint32_t target_6dacd0;}gpm2_blit_select_in_t;
 typedef struct{int32_t map_events;int32_t kind;uint32_t args[10];}gpm2_blit_select_out_t;
 void gpm2_blit_select(const gpm2_blit_select_in_t *in,gpm2_blit_select_out_t *out);
-typedef struct{uint32_t base50;uint32_t read0;int32_t validate_result;}gpm2_offset_update_in_t;
+typedef struct{uint32_t base50;uint32_t read0;int32_t validate_result;uint8_t *header_71b1cc;gpm2_media_file_read_hook read_hook;gpm2_media_file_seek_hook seek_hook;void *user;}gpm2_offset_update_in_t;
 typedef struct{int32_t import_events;int32_t validate_events;uint32_t field54;int32_t result;}gpm2_offset_update_out_t;
 void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out_t *out);
-typedef struct{uint32_t frame_5b04ac;uint32_t end_5b08dc;int32_t first_decode_result;uint32_t active_5b03ec;uint32_t exit_7191ec;int32_t second_decode_result;}gpm2_timer_frame_in_t;
-typedef struct{int32_t first_decode_events;int32_t reset_events;int32_t offset_events;int32_t import_events;int32_t second_decode_events;int32_t finish_events;int32_t cleanup_events;uint32_t frame_out;}gpm2_timer_frame_out_t;
+typedef struct{uint32_t frame_5b04ac;uint32_t end_5b08dc;int32_t first_decode_result;uint32_t active_5b03ec;uint32_t exit_7191ec;int32_t second_decode_result;gpm2_media_state_t *state;const gpm2_frame_decode_in_t *frame_decode;const gpm2_offset_update_in_t *offset_update;gpm2_media_file_seek_hook seek_hook;void *user;gpm2_media_cleanup_hook cleanup_hook;void *cleanup_user;}gpm2_timer_frame_in_t;
+typedef struct{int32_t first_decode_events;int32_t reset_events;int32_t offset_events;int32_t import_events;int32_t second_decode_events;int32_t finish_events;int32_t cleanup_events;uint32_t frame_out;gpm2_frame_decode_out_t first_decode;gpm2_frame_decode_out_t second_decode;gpm2_offset_update_out_t offset;}gpm2_timer_frame_out_t;
 void gpm2_timer_frame_callback(const gpm2_timer_frame_in_t *in,gpm2_timer_frame_out_t *out);
 typedef struct{int32_t contains_result;int32_t open1_result;int32_t open2_result;int32_t validate_result;}gpm2_config_load_in_t;
 typedef struct{int32_t contains_events;int32_t open_events;int32_t fallback_events;int32_t read_events;int32_t validate_events;int32_t init_events;uint32_t flag_out;int32_t result;}gpm2_config_load_out_t;

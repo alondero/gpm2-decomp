@@ -13435,7 +13435,17 @@ void gpm2_blit_select(const gpm2_blit_select_in_t *in,gpm2_blit_select_out_t *ou
 }
 
 void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));out->import_events=1;out->validate_events=1;if(in->validate_result<0){out->result=in->validate_result;return;}out->field54=in->base50+in->read0;out->result=0;
+ uint8_t frame_header[0x10];uint32_t base50;int32_t result;
+ if(!in||!out)return;memset(out,0,sizeof(*out));out->import_events=1;out->validate_events=1;
+ if(in->header_71b1cc!=0&&in->read_hook!=0&&in->seek_hook!=0){
+  memset(frame_header,0,sizeof(frame_header));base50=race_record_read_u32(in->header_71b1cc,0x50);
+  (void)in->seek_hook((int32_t)base50,0,in->user);
+  result=in->read_hook(frame_header,0x10,in->user);
+  if(result<0){out->result=result;return;}
+  out->field54=base50+race_record_read_u32(frame_header,0);
+  race_record_write_u32(in->header_71b1cc,0x54,out->field54);out->result=0;return;
+ }
+ if(in->validate_result<0){out->result=in->validate_result;return;}out->field54=in->base50+in->read0;out->result=0;
 }
 
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out){
@@ -13472,10 +13482,40 @@ void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t 
 }
 
 void gpm2_timer_frame_callback(const gpm2_timer_frame_in_t *in,gpm2_timer_frame_out_t *out){
- int decode=0;if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;
- if(in->frame_5b04ac<=in->end_5b08dc){out->first_decode_events=1;decode=in->first_decode_result;if(decode>=0)return;}
- if(in->active_5b03ec){out->reset_events=1;out->frame_out=1;out->offset_events=1;out->import_events=1;out->second_decode_events=1;return;}
- if(!in->exit_7191ec){out->finish_events=1;out->cleanup_events=1;}
+ int decode=0;uint32_t frame;uint32_t end;uint32_t active;
+ if(!in||!out)return;memset(out,0,sizeof(*out));
+ frame=in->state!=0?in->state->active_5b04ac:in->frame_5b04ac;
+ end=in->state!=0?in->state->frame_count_5b08dc:in->end_5b08dc;
+ active=in->state!=0?in->state->field_5b03ec:in->active_5b03ec;
+ out->frame_out=frame;
+ if(frame<=end){
+  out->first_decode_events=1;
+  if(in->state!=0&&in->frame_decode!=0){
+   gpm2_frame_decode_in_t decode_in=*in->frame_decode;decode_in.frame_5b04ac=frame;
+   gpm2_frame_decode(&decode_in,&out->first_decode);decode=out->first_decode.result;
+   in->state->active_5b04ac=out->first_decode.frame_out;out->frame_out=out->first_decode.frame_out;
+  }else decode=in->first_decode_result;
+  if(decode>=0)return;
+ }
+ if(active){
+  out->reset_events=1;out->frame_out=1;
+  if(in->state!=0)in->state->active_5b04ac=1;
+  out->offset_events=1;out->import_events=1;
+  if(in->state!=0&&in->frame_decode!=0&&in->offset_update!=0){
+   gpm2_frame_decode_in_t decode_in;
+   gpm2_offset_update(in->offset_update,&out->offset);
+   if(in->seek_hook!=0&&in->offset_update->header_71b1cc!=0)(void)in->seek_hook((int32_t)race_record_read_u32(in->offset_update->header_71b1cc,0x54),0,in->user);
+   out->second_decode_events=1;decode_in=*in->frame_decode;decode_in.frame_5b04ac=1;
+   gpm2_frame_decode(&decode_in,&out->second_decode);
+   in->state->active_5b04ac=out->second_decode.frame_out;out->frame_out=out->second_decode.frame_out;
+  }else out->second_decode_events=1;
+  return;
+ }
+ if(!in->exit_7191ec){
+  out->finish_events=1;out->cleanup_events=1;
+  if(in->state!=0)in->state->field_5b04b4=1;
+  if(in->cleanup_hook!=0)in->cleanup_hook(1,in->cleanup_user);
+ }
 }
 
 void gpm2_config_load(const char *path,const gpm2_config_load_in_t *in,gpm2_config_load_out_t *out){
