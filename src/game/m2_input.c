@@ -9538,7 +9538,12 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.network_mode = gpm2_input.dword57b2ee;
         lap_message_history_in.network_secondary = gpm2_input.dword57b2e6;
         lap_message_history_in.handler_695f00 = gpm2_input.dword695f00;
-        lap_message_history_in.handler_58abe0 = 0;
+        lap_message_history_in.handler_58abe0 = (uint32_t)gpm2_input.ui_window_records[0x20] |
+            ((uint32_t)gpm2_input.ui_window_records[0x21] << 8) |
+            ((uint32_t)gpm2_input.ui_window_records[0x22] << 16) |
+            ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
+        lap_message_history_in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
+        lap_message_history_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;

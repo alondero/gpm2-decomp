@@ -10383,6 +10383,7 @@ static void test_m6_message_history_append52e550(void) {
     in.table = table;
     in.table_capacity = sizeof(table);
     in.tick_word = 123;
+    in.mode_byte6e8ef0 = 0xb;
     in.handler_695f00 = 0x52c400;
     test_put_s16(table, 0x06, 1);
     CHECK(gpm2_race_message_history_append52e550(6, 2, 0, &in, &out) == 1);
@@ -10391,6 +10392,8 @@ static void test_m6_message_history_append52e550(void) {
     CHECK(test_s16_at(table, 0x5c) == 1);
     CHECK(test_s16_at(table, 0x5e) == 6 && test_s16_at(table, 0x60) == 2);
     CHECK(test_s16_at(table, 0x62) == 0 && test_s16_at(table, 0x64) == 123);
+    CHECK(out.consumer_count_after == 0 && out.consumer_count_reset_events == 1);
+    CHECK(out.consumer_rectangle_update_calls == 1 && test_u32_at(table, 0x58) == 323);
 
     memset(table, 0, sizeof(table));
     memset(&out, 0, sizeof(out));
@@ -10420,6 +10423,7 @@ static void test_m6_message_history_append52e550(void) {
     in.table = table;
     in.table_capacity = sizeof(table);
     in.tick_word = 77;
+    in.mode_byte6e8ef0 = 0xb;
     in.handler_58abe0 = 0x52c400;
     test_put_s16(table, 0x06, 1);
     cars[0][0x21] = 21;

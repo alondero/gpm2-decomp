@@ -1283,6 +1283,9 @@ typedef struct {
     uint32_t network_secondary;
     uint32_t handler_695f00;
     uint32_t handler_58abe0;
+    uint8_t mode_byte6e8ef0;
+    char *fli_current54df40;
+    int32_t media_open_result;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1294,6 +1297,10 @@ typedef struct {
     int32_t final_helper_calls;
     int32_t final_helper_args[2];
     int32_t consumer_calls;
+    int32_t consumer_count_after;
+    int32_t consumer_count_reset_events;
+    int32_t consumer_rectangle_update_calls;
+    int32_t consumer_dispatch_entered;
 } gpm2_race_message_history_append52e550_out_t;
 
 /* FUN_0052e910 message-history display consumer state. */

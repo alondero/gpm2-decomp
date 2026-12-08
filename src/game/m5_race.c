@@ -4160,7 +4160,27 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         out->final_helper_args[0] = 0xffff;
         out->final_helper_args[1] = 1;
     }
-    out->consumer_calls++;
+    {
+        gpm2_race_message_display52e910_in_t display_in;
+        gpm2_race_message_display52e910_out_t display_out;
+        memset(&display_in, 0, sizeof(display_in));
+        display_in.table = in->table;
+        display_in.table_capacity = in->table_capacity;
+        display_in.mode_byte6e8ef0 = in->mode_byte6e8ef0;
+        display_in.handler_695f00 = in->handler_695f00;
+        display_in.handler_58abe0 = in->handler_58abe0;
+        display_in.tick_word = (uint16_t)in->tick_word;
+        display_in.fli_current54df40 = in->fli_current54df40;
+        display_in.media_open_result = in->media_open_result;
+        out->consumer_calls++;
+        if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
+            return -1;
+        }
+        out->consumer_count_after = display_out.count_after;
+        out->consumer_count_reset_events = display_out.count_reset_events;
+        out->consumer_rectangle_update_calls = display_out.rectangle_update_calls;
+        out->consumer_dispatch_entered = display_out.dispatch_entered;
+    }
     return 1;
 }
 
