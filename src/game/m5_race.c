@@ -4060,6 +4060,7 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
     out->count_before = count;
     if (count == 0) {
         out->empty_display_calls = 2;
+        out->rectangle_update_calls = 1;
         return 1;
     }
     if (count < 0 || count > 19) {
@@ -4081,6 +4082,36 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
     out->other_index = race_record_read_s16(in->table, (int32_t)record + 4);
     out->tick = race_record_read_s16(in->table, (int32_t)record + 6);
     out->dispatch_entered = 1;
+    if (out->message_kind == 0xb) {
+        out->kindb_helper_calls++;
+    } else if (out->message_kind == 0xe) {
+        char filename[100];
+        if (in->fli_current54df40 == 0) {
+            return -1;
+        }
+        out->kinde_redraw_calls++;
+        out->kinde_fac0_calls++;
+        sprintf_s(filename, sizeof(filename), "flis\\%d%c.fli", out->car_index,
+                (char)(out->other_index + 0x61));
+        out->media_compare_calls++;
+        if (strcmp(filename, in->fli_current54df40) == 0) {
+            return 1;
+        }
+        out->media_open_calls++;
+        if (in->media_open_result != 0) {
+            strcpy_s(in->fli_current54df40, 0x100, filename);
+            out->media_copy_writes++;
+            return 1;
+        }
+        out->media_close_calls++;
+    }
+    out->next_display_tick = (uint32_t)in->tick_word + 0xc8u;
+    race_record_write_u32(in->table, 0x58, out->next_display_tick);
+    if (race_record_read_s16(in->table, 0x5c) == 0) {
+        race_record_write_s16(in->table, 0x5c, 1);
+        out->count_reset_events++;
+    }
+    out->rectangle_update_calls++;
     return 1;
 }
 
@@ -6094,8 +6125,10 @@ int32_t gpm2_race_frame_clock_tail(uint8_t session_kind,
     if ((int32_t)(tick % 50u) == 0) {
         out->periodic_helper_calls++;
         if (in->message_display != 0) {
+            gpm2_race_message_display52e910_in_t display_in = *in->message_display;
             gpm2_race_message_display52e910_out_t display_out;
-            if (gpm2_race_message_display52e910(in->message_display, &display_out) < 0) {
+            display_in.tick_word = (uint16_t)*in->tick_word;
+            if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
                 return -1;
             }
             out->message_display_calls++;

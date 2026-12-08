@@ -302,6 +302,7 @@ typedef struct {
     uint8_t byte66d268;
     uint8_t byte66d40a;
     uint32_t dword54df34;
+    char race_fli_current54df40[0x100];
     uint8_t race_message_history67d9d0[0x126];
     uint32_t dword67d828;
     uint32_t dword71be78;
@@ -9323,6 +9324,8 @@ static void gpm2_boot_race_tick(void) {
         ((uint32_t)gpm2_input.ui_window_records[0x21] << 8) |
         ((uint32_t)gpm2_input.ui_window_records[0x22] << 16) |
         ((uint32_t)gpm2_input.ui_window_records[0x23] << 24);
+    display_in.tick_word = (uint16_t)gpm2_input.race_tick_word;
+    display_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;

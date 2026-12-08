@@ -6892,6 +6892,25 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "b93200000033c066a1bcd3660099f7f985d20f8505000000e8a1ae0900"
         ))
 
+    def test_message_display52e910_kind_and_tail_bytes(self):
+        # Kind 0xb helper body and the complete kind 0xe media-control body.
+        # Kind 0xe proves the exact early exits: an unchanged generated FLI
+        # filename returns before the common tail; a nonzero FUN_004ed300
+        # result copies the filename and also returns early; only a zero result
+        # reaches FUN_0052f3b0 and then the common tail.
+        self.assert_bytes_at_va(0x0052e9d0, bytes.fromhex("e8eb34feffe964090000"))
+        self.assert_bytes_at_va(0x0052e9da, bytes.fromhex(
+            "e8818df5ff6a01e8da10eeff83c4048b458083c0610fbec0508b857cffffff506860c671008d459c50e8bcb1000083c4106840df54"
+            "008d459c50e859b2000083c40885c00f8505000000e97d09000068b0f352006a006a2468140100006a0a6870c671008d459c50e8b9"
+            "e8fbff83c41c85c00f850a000000e859090000e9160000008d459c506840df5400e824b1000083c408e934090000e9c7080000"
+        ))
+        # Common successful-display tail: zero-extended tick + 200 is stored as
+        # dword 0x0067da28 (table+0x58), a zero countdown is raised back to one,
+        # then control joins the final rectangle-update helper.
+        self.assert_bytes_at_va(0x0052f33e, bytes.fromhex(
+            "33c066a1bcd3660005c8000000a328da67000fbf052cda670085c00f850900000066c7052cda67000100e920000000"
+        ))
+
     def test_message_history_append52e550_bytes(self):
         # Complete 307-byte FUN_0052e550 append-at-count message producer.
         self.assert_bytes_at_va(0x0052e550, bytes.fromhex(

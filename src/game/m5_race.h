@@ -1303,6 +1303,9 @@ typedef struct {
     uint8_t mode_byte6e8ef0;
     uint32_t handler_695f00;
     uint32_t handler_58abe0;
+    uint16_t tick_word;
+    char *fli_current54df40;
+    int32_t media_open_result;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1315,12 +1318,23 @@ typedef struct {
     int32_t other_index;
     int32_t tick;
     int32_t dispatch_entered;
+    uint32_t next_display_tick;
+    int32_t count_reset_events;
+    int32_t rectangle_update_calls;
+    int32_t kindb_helper_calls;
+    int32_t kinde_redraw_calls;
+    int32_t kinde_fac0_calls;
+    int32_t media_compare_calls;
+    int32_t media_open_calls;
+    int32_t media_copy_writes;
+    int32_t media_close_calls;
 } gpm2_race_message_display52e910_out_t;
 
-/* FUN_0052e910 message-history display consumer head. The genuine head owns
-   the gate word, countdown decrement, screen/callback gates and ten-byte
-   record selection. Its large display dispatch remains a counted controlled
-   boundary in this reconstruction. */
+/* FUN_0052e910 message-history display consumer. The genuine head owns the
+   gate word, countdown decrement, screen/callback gates, ten-byte record
+   selection and successful-display tail. Kind 0xb and kind-0xe media control
+   flow are reconstructed; generic rendering/resource bodies remain counted
+   controlled boundaries. */
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
                                         gpm2_race_message_display52e910_out_t *out);
 

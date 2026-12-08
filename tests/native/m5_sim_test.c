@@ -3095,7 +3095,7 @@ static void test_race_frame_clock_weather_tail(void) {
     CHECK(out.clock_periodic_helper_calls==1 && out.clock_backup_events==1);
     CHECK(out.clock_message_display_calls==1 && out.clock_message_display_count_after==0);
     CHECK(out.clock_message_display_kind==6 && out.clock_message_display_dispatch_events==1);
-    CHECK(test_s16_at(display_table,0x5c)==0);
+    CHECK(test_s16_at(display_table,0x5c)==1 && test_u32_at(display_table,0x58)==800);
     CHECK(display==2 && target==4 && weather_counter==0 && mirror==4);
     CHECK(out.clock_weather_refresh_events==2);
     CHECK(out.clock_weather_network_messages==2);
@@ -15724,6 +15724,40 @@ static void test_wave272_slot_loops(void){
  in.byte_flag=1;gpm2_slot_show(-1,&in,&out);CHECK(out.show_calls==0);gpm2_slot_show(2,&in,&out);CHECK(out.show_calls==1);in.type=1;in.mode_byte=0xb;in.special_active=1;gpm2_slot_show(2,&in,&out);CHECK(out.show_calls==1);in.special_active=0;gpm2_slot_show(2,&in,&out);CHECK(out.show_calls==0);
 }
 
+static void test_race_message_display_tail52e910(void){
+ uint8_t table[0x126];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
+ memset(table,0,sizeof(table));memset(&in,0,sizeof(in));
+ in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;
+ test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,6);
+ CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.count_after==0&&out.count_reset_events==1);
+ CHECK(test_u32_at(table,0x58)==250&&test_s16_at(table,0x5c)==1);
+ CHECK(out.rectangle_update_calls==1&&out.empty_display_calls==0);
+ test_put_u32(table,0x58,0x11223344);test_put_s16(table,0x5c,0);
+ CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(test_u32_at(table,0x58)==0x11223344&&test_s16_at(table,0x5c)==0);
+ CHECK(out.count_reset_events==0&&out.rectangle_update_calls==1&&out.empty_display_calls==2);
+}
+
+static void test_race_message_display_kinde52e910(void){
+ uint8_t table[0x126];char current[0x100];char expected[0x100];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
+ memset(table,0,sizeof(table));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));
+ in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;in.fli_current54df40=current;
+ test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,0xe);test_put_s16(table,0x60,2);test_put_s16(table,0x62,1);
+ strcpy(current,expected);
+ CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.kinde_redraw_calls==1&&out.kinde_fac0_calls==1&&out.media_compare_calls==1);
+ CHECK(out.media_open_calls==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0&&test_u32_at(table,0x58)==0);
+ current[0]=0;in.media_open_result=1;test_put_s16(table,0x5c,1);
+ CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.media_open_calls==1&&out.media_copy_writes==1&&out.media_close_calls==0);
+ CHECK(strcmp(current,expected)==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0);
+ in.media_open_result=0;current[0]=0;test_put_s16(table,0x5c,1);
+ CHECK(gpm2_race_message_display52e910(&in,&out)==1);
+ CHECK(out.media_copy_writes==0&&out.media_close_calls==1&&out.rectangle_update_calls==1);
+ CHECK(test_u32_at(table,0x58)==250&&test_s16_at(table,0x5c)==1);
+}
+
 static void test_race_message_display_head52e910(void){
  uint8_t table[0x126];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
  memset(table,0,sizeof(table));memset(&in,0,sizeof(in));
@@ -20584,6 +20618,8 @@ int main(void) {
     test_wave274_slot_query();
     test_wave273_slot_visibility();
     test_wave272_slot_loops();
+    test_race_message_display_kinde52e910();
+    test_race_message_display_tail52e910();
     test_race_message_display_head52e910();
     test_wave271_window_release();
     test_wave270_window_destroy();
