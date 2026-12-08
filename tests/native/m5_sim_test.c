@@ -10077,6 +10077,106 @@ static void test_m6_message_history_init52bc30(void) {
     }
 }
 
+typedef struct {
+    uint16_t *mode_word;
+    const uint8_t *table;
+    int32_t calls;
+    int32_t mode_was_seven;
+    int32_t gate_was_zero;
+} test_race_screen_hook_state_t;
+
+static int32_t test_race_screen_transition_hook(void *user) {
+    test_race_screen_hook_state_t *state = (test_race_screen_hook_state_t *)user;
+    state->calls++;
+    state->mode_was_seven = *state->mode_word == 7;
+    state->gate_was_zero = test_s16_at(state->table, 6) == 0;
+    return 1;
+}
+
+static void test_m6_race_screen_transition52bd30(void) {
+    static uint8_t team_records[13 * 3704];
+    static uint8_t table[0x126];
+    gpm2_race_screen_transition52bd30_in_t in;
+    gpm2_race_screen_transition52bd30_out_t out;
+    test_race_screen_hook_state_t hook_state;
+    uint32_t clear_dword = 9;
+    uint32_t career_copy = 0;
+    int16_t focused_copy = -1;
+    uint16_t mode_word = 2;
+    uint16_t freeze_word = 1;
+
+    memset(team_records, 0, sizeof(team_records));
+    memset(table, 0, sizeof(table));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    memset(&hook_state, 0, sizeof(hook_state));
+    team_records[2 * 3704 + 0xaf1] = 5;
+    team_records[2 * 3704 + 0xaf2] = 0xff;
+    team_records[2 * 3704 + 0xaf3] = 7;
+    in.team_records = team_records;
+    in.table = table;
+    in.focused_team = 2;
+    in.focused_copy = &focused_copy;
+    in.career_source_dword = 0x12345678;
+    in.career_copy_dword = &career_copy;
+    in.clear_dword = &clear_dword;
+    in.mode_word = &mode_word;
+    in.freeze_word = &freeze_word;
+    in.palette_black = 1;
+    hook_state.mode_word = &mode_word;
+    hook_state.table = table;
+    in.registration_hook = test_race_screen_transition_hook;
+    in.registration_user = &hook_state;
+
+    CHECK(gpm2_race_screen_transition52bd30(&in, &out) == 1);
+    CHECK(out.seat_mapping_calls == 1 && clear_dword == 0 && focused_copy == 2);
+    CHECK(out.header_values[0] == 5 && out.header_values[1] == -1 && out.header_values[2] == 7);
+    CHECK(out.header_compacted == 1);
+    CHECK(test_s16_at(table, 0) == 5 && test_s16_at(table, 2) == 7 && test_s16_at(table, 4) == -1);
+    CHECK(career_copy == 0x12345678 && mode_word == 7);
+    CHECK(out.registration_callbacks[0] == 0x52c400);
+    CHECK(out.registration_callbacks[1] == 0x52d820);
+    CHECK(out.registration_callbacks[2] == 0x407550);
+    CHECK(out.registration_hook_calls == 1 && hook_state.calls == 1);
+    CHECK(hook_state.mode_was_seven == 1 && hook_state.gate_was_zero == 1);
+    CHECK(freeze_word == 0 && test_s16_at(table, 6) == 1);
+    CHECK(out.control_middle_boundaries != 0 && out.tail_helper_calls == 5);
+
+    memset(table, 0, sizeof(table));
+    memset(&out, 0, sizeof(out));
+    in.registration_hook = 0;
+    team_records[2 * 3704 + 0xaf2] = 6;
+    CHECK(gpm2_race_screen_transition52bd30(&in, &out) == 1);
+    CHECK(out.registration_boundary_calls == 1 && out.header_compacted == 0);
+    CHECK(test_s16_at(table, 2) == 6 && test_s16_at(table, 4) == 7);
+}
+
+static void test_m6_menu_mode_branch52bcb0_semantic(void) {
+    static uint8_t table[0x126];
+    gpm2_menu_mode_branch52bcb0_semantic_in_t in;
+    gpm2_menu_mode_branch52bcb0_semantic_out_t out;
+    memset(table, 0, sizeof(table));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.table = table;
+    CHECK(gpm2_menu_mode_branch52bcb0_semantic(&in, &out) == 1);
+    CHECK(out.session_screen_calls == 1 && out.transition_calls == 0);
+
+    memset(&out, 0, sizeof(out));
+    in.screen_state54df34 = 1;
+    test_put_s16(table, 6, 1);
+    CHECK(gpm2_menu_mode_branch52bcb0_semantic(&in, &out) == 1);
+    CHECK(out.queue_event_calls == 1 && out.transition_calls == 1);
+    CHECK(test_s16_at(table, 6) == 1 && out.network_exit == 0);
+
+    memset(&out, 0, sizeof(out));
+    in.network_mode = 1;
+    in.network_secondary = 1;
+    CHECK(gpm2_menu_mode_branch52bcb0_semantic(&in, &out) == 1);
+    CHECK(out.network_close_calls == 1 && out.network_exit == 1);
+    CHECK(out.transition_calls == 0 && test_s16_at(table, 6) == 0);
+}
+
 static void test_m6_message_history52e690(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t team_records[13 * 3704];
@@ -20000,6 +20100,8 @@ int main(void) {
     test_wave12_lap_clock_step();
     test_wave9_sponsor_negotiation();
     test_m6_message_history_init52bc30();
+    test_m6_race_screen_transition52bd30();
+    test_m6_menu_mode_branch52bcb0_semantic();
     test_m6_message_history52e690();
     test_m6_control_registration44e120();
     test_m6_message_history_append52e550();

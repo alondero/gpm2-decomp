@@ -3608,6 +3608,74 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
                                         const gpm2_race_message_history52e690_in_t *in,
                                         gpm2_race_message_history52e690_out_t *out);
 
+
+typedef int32_t (*gpm2_race_screen_registration_hook52bd30)(void *user);
+
+typedef struct {
+    uint8_t *team_records;
+    uint8_t *table;
+    int16_t focused_team;
+    int16_t *focused_copy;
+    uint32_t career_source_dword;
+    uint32_t *career_copy_dword;
+    uint32_t *clear_dword;
+    uint16_t *mode_word;
+    uint16_t *freeze_word;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    int32_t palette_black;
+    gpm2_race_screen_registration_hook52bd30 registration_hook;
+    void *registration_user;
+} gpm2_race_screen_transition52bd30_in_t;
+
+typedef struct {
+    int32_t seat_mapping_calls;
+    int32_t cleanup_calls;
+    int32_t palette_probe_calls;
+    int32_t palette_fade_calls;
+    int32_t resource_copy_calls;
+    int32_t registration_boundary_calls;
+    int32_t registration_hook_calls;
+    int32_t control_middle_boundaries;
+    int32_t tail_helper_calls;
+    int32_t header_values[3];
+    int32_t header_compacted;
+    uint32_t registration_callbacks[3];
+} gpm2_race_screen_transition52bd30_out_t;
+
+/* FUN_0052bd30. The genuine head seeds the three race-screen header words
+   from the focused team's signed inverse seat map (with the oracle's
+   second-entry compaction), clears dword 0x71be78, copies the career
+   pointer, selects mode word seven and finishes by clearing word
+   0x66d40a and raising message-history gate word 0x67d9d6. The large
+   control-construction middle and rendering helpers remain counted
+   controlled boundaries; the control-registration point is exposed as a
+   caller hook so the boot shell can run the genuine FUN_0044e0e0 state. */
+int32_t gpm2_race_screen_transition52bd30(const gpm2_race_screen_transition52bd30_in_t *in,
+                                          gpm2_race_screen_transition52bd30_out_t *out);
+
+typedef struct {
+    uint32_t screen_state54df34;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint8_t *table;
+} gpm2_menu_mode_branch52bcb0_semantic_in_t;
+
+typedef struct {
+    int32_t session_screen_calls;
+    int32_t network_close_calls;
+    int32_t queue_event_calls;
+    int32_t transition_calls;
+    int32_t network_exit;
+} gpm2_menu_mode_branch52bcb0_semantic_out_t;
+
+/* FUN_0052bcb0. Selects the ordinary session screen when dword 0x54df34
+   is clear; otherwise emits the network close/message-queue boundaries and
+   either enters FUN_0052bd30 or, for a network client, clears the
+   message-history gate and exits. */
+int32_t gpm2_menu_mode_branch52bcb0_semantic(const gpm2_menu_mode_branch52bcb0_semantic_in_t *in,
+                                             gpm2_menu_mode_branch52bcb0_semantic_out_t *out);
+
 typedef struct {
     const uint8_t *driver_records;
     int32_t driver_record_count;

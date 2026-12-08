@@ -3682,6 +3682,93 @@ int32_t gpm2_race_message_history_init52bc30(uint8_t table[0x126],
     return 1;
 }
 
+int32_t gpm2_race_screen_transition52bd30(const gpm2_race_screen_transition52bd30_in_t *in,
+                                          gpm2_race_screen_transition52bd30_out_t *out) {
+    int32_t seat;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->team_records == 0 || in->table == 0 ||
+        in->career_copy_dword == 0 || in->clear_dword == 0 ||
+        in->focused_copy == 0 || in->mode_word == 0 || in->freeze_word == 0 ||
+        in->focused_team < 0 || in->focused_team >= GPM2_RACE_TEAM_COUNT) {
+        return -1;
+    }
+
+    out->seat_mapping_calls = 1;
+    *in->clear_dword = 0;
+    for (seat = 0; seat < 3; seat++) {
+        int32_t car_index;
+        *in->focused_copy = in->focused_team;
+        car_index = (int8_t)in->team_records[(uint32_t)in->focused_team * 3704u +
+                                             0xaf1u + (uint32_t)seat];
+        race_record_write_s16(in->table, seat * 2, (int16_t)car_index);
+        out->header_values[seat] = car_index;
+    }
+    if ((int16_t)(in->table[2] | ((uint16_t)in->table[3] << 8)) == -1) {
+        in->table[2] = in->table[4];
+        in->table[3] = in->table[5];
+        race_record_write_s16(in->table, 4, -1);
+        out->header_compacted = 1;
+    }
+
+    out->cleanup_calls = 1;
+    out->palette_probe_calls = 1;
+    if (in->palette_black) {
+        out->palette_fade_calls = 1;
+        out->resource_copy_calls++;
+    }
+    out->resource_copy_calls += 2;
+    *in->career_copy_dword = in->career_source_dword;
+    *in->mode_word = 7;
+
+    out->registration_callbacks[0] = 0x52c400;
+    out->registration_callbacks[1] = 0x52d820;
+    out->registration_callbacks[2] = 0x407550;
+    if (in->registration_hook != 0) {
+        if (in->registration_hook(in->registration_user) != 1) {
+            return -1;
+        }
+        out->registration_hook_calls = 1;
+    } else {
+        out->registration_boundary_calls = 1;
+    }
+
+    if (in->network_mode != 0 && in->network_secondary != 0) {
+        out->control_middle_boundaries++;
+    }
+    out->control_middle_boundaries++;
+    *in->freeze_word = 0;
+    race_record_write_s16(in->table, 6, 1);
+    out->tail_helper_calls = 5;
+    return 1;
+}
+
+int32_t gpm2_menu_mode_branch52bcb0_semantic(const gpm2_menu_mode_branch52bcb0_semantic_in_t *in,
+                                             gpm2_menu_mode_branch52bcb0_semantic_out_t *out) {
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->table == 0) {
+        return -1;
+    }
+    if (in->screen_state54df34 == 0) {
+        out->session_screen_calls = 1;
+        return 1;
+    }
+    if (in->network_mode != 0) {
+        out->network_close_calls = 1;
+    }
+    out->queue_event_calls = 1;
+    if (in->network_mode != 0 && in->network_secondary != 0) {
+        race_record_write_s16(in->table, 6, 0);
+        out->network_exit = 1;
+        return 1;
+    }
+    out->transition_calls = 1;
+    return 1;
+}
+
 static int32_t race_team_controlled52e690(const uint8_t *team_records, int16_t team) {
     if (team_records == 0 || team < 0 || team >= GPM2_RACE_TEAM_COUNT) {
         return -1;

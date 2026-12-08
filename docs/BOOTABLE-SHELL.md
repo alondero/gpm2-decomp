@@ -64,6 +64,10 @@ Harness note: the asset root on the command line stands in for the GPM2MICP.INI 
 | `src/game/m2_input.c` | boot-critical reconstruction: primary control table, hit testing, type-4 immediate activation, keyboard accelerators/fallback, capture and release, timer-1/timer-3 ownership, timers 10/11 hover pipeline, modal FLI filter, boot screen state machine and the career-options screen |
 | `src/game/m2_boot.c` | WinMain, selftest, control probe, boot trace and normal boot wiring |
 
+
+## Race-screen transition state
+
+The boot shell now contains the semantic `FUN_0052bcb0`/`FUN_0052bd30` transition seam. Session action case `0x1a` is the oracle lane that sets dword `0x0054df34` and enters `FUN_0052bcb0`; single-player execution reaches `FUN_0052bd30`, seeds the race message-history header from the focused team inverse seat map, registers the race-screen callback lane (`0x0052c400` in dword `0x00695f00`) through the genuine control-registration state machine, clears freeze word `0x0066d40a`, raises gate word `0x0067d9d6`, and re-enters the session simulation tail `FUN_004875c0`. Large race-screen control construction and resource/render helpers remain controlled boundaries. The normal session screen does not yet create the dynamic visible control with id `0x1a` because `FUN_00481050` and the screen-preparation middle are still controlled; consequently the new chain is verified natively and at integration level, but is not yet executable-reachable by ordinary mouse or keyboard input.
 ## Tests
 
 - `tests/test_boot_smoke.py` — window creation, message-loop responsiveness through the WM_CLOSE path, idle-branch survival.

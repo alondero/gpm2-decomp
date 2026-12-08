@@ -14742,3 +14742,43 @@ class RaceSetupTrackLoaderEvidenceTests(unittest.TestCase):
     def test_track_length_stored_to_66d3b4(self):
         # mov [0x66d3b4], ax
         self.assert_bytes_at_va(0x004898B8, bytes.fromhex("66 a3 b4 d3 66 00"))
+
+
+class RaceScreenTransitionEvidenceTests(unittest.TestCase):
+    """Selected byte pins for the FUN_0052bcb0/FUN_0052bd30 race-screen
+    transition chain. The large control-construction middle of FUN_0052bd30
+    remains a controlled boundary; these pins cover the exact branch, the
+    header-seeding head, the registration setup region and the gate tail."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = EXE.read_bytes()
+
+    def assert_bytes_at_va(self, va, expected):
+        offset = text_file_offset(va)
+        actual = self.data[offset:offset + len(expected)]
+        self.assertEqual(actual, expected, f"at VA {va:08x} / file offset {offset:x}")
+
+    def test_fun_0052bcb0_mode_branch_bytes(self):
+        # Complete 120-byte branch body through the terminal ret. The
+        # network-client lane clears word 0x67d9d6 instead of entering
+        # FUN_0052bd30.
+        self.assert_bytes_at_va(0x0052bcb0, bytes.fromhex("558bec535657833d34df5400000f850a000000e85847f5ffe956000000833deeb25700000f8405000000e85174ffff6a006a006a0c6a006a00e8726c000083c414833deeb25700000f8420000000833de6b25700000f841300000066c705d6d967000000e90a000000e905000000e80d0000005f5e5bc9c3"))
+
+    def test_fun_0052bd30_header_seed_bytes(self):
+        # First 212 bytes: seat-map regeneration boundary, dword
+        # 0x71be78 clear, the three focused-team inverse-map copies into
+        # table words 0/2/4, and the second-entry compaction quirk.
+        self.assert_bytes_at_va(0x0052bd30, bytes.fromhex("558bec83ec40535657c745d007000000c745d419000000c745d81b000000c745dc31000000c745e02d000000c745e41d000000c745e82b000000c745ec2f000000c745f000000000e8e3b0ffffc70578be710000000000c745c000000000e903000000ff45c0837dc0030f8d3f00000066a1f08c630066a3e0c76d000fbf05e0c76d008bc88d04c08d04818d04808d048003c18b4dc0660fbe848121f669008b4dc06689044dd0d96700e9b4ffffff0fbf05d2d9670083f8ff0f851500000066a1d4d9670066a3d2d9670066c705d4d96700ffff"))
+
+    def test_fun_0052bd30_registration_region_bytes(self):
+        # Career-pointer copy, two resource-copy boundaries, mode word
+        # seven and the exact callback order passed to FUN_0044e0e0:
+        # 0x52c400, 0x52d820, 0x407550.
+        self.assert_bytes_at_va(0x0052be3f, bytes.fromhex("a1d08e6e00a304c76d006840290000a104c76d005068a4c57100e8e274edff83c40c682c010000a1f03c710005a86100005068b4c57100e8c574edff83c40c66c70562b26100070068507540006820d852006800c45200e84522f2ff83c40c"))
+
+    def test_fun_0052bd30_gate_tail_bytes(self):
+        # Tail writes freeze word 0x66d40a=0 and message-history gate
+        # 0x67d9d6=1 before the five controlled close/render/session
+        # helpers and function epilogue.
+        self.assert_bytes_at_va(0x0052c3b6, bytes.fromhex("66c7050ad46600000066c705d6d9670001006a00e80127f2ff83c404a12c936e00506a00e8a1b9fcff83c40868007f0000e864dafdff83c404e8cce7fdffe8c7b1f5ff5f5e5bc9c3"))

@@ -300,6 +300,7 @@ typedef struct {
     uint16_t word66d252;
     uint8_t byte66d268;
     uint8_t byte66d40a;
+    uint32_t dword54df34;
     uint8_t race_message_history67d9d0[0x126];
     uint32_t dword67d828;
     uint32_t dword71be78;
@@ -11036,6 +11037,78 @@ static void gpm2_boot_race_session_screen(void) {
     }
 }
 
+static int32_t gpm2_boot_race_screen_registration52bd30(void *user) {
+    (void)user;
+    gpm2_input_control_init(gpm2_input_noop, "FUN_0052c400",
+                            gpm2_input_noop, "FUN_0052d820",
+                            gpm2_input_noop, "FUN_00407550", 1);
+    return 1;
+}
+
+/* FUN_0052bd30. The large race-screen control construction remains a
+ * counted controlled middle, but the genuine head/tail state is live:
+ * inverse-map header seeding, control registration of the 0x52c400 screen
+ * lane, freeze-word clear and message-history gate production. */
+static void gpm2_boot_race_screen_transition52bd30(void) {
+    gpm2_race_screen_transition52bd30_in_t in;
+    gpm2_race_screen_transition52bd30_out_t out;
+    uint16_t freeze_word = gpm2_input.byte66d40a;
+    int32_t result;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.team_records = &gpm2_input.team_records[0][0];
+    in.table = gpm2_input.race_message_history67d9d0;
+    in.focused_team = (int16_t)gpm2_input.word638cf0;
+    in.focused_copy = &gpm2_input.word6dc7e0;
+    in.career_source_dword = gpm2_input.dword6e8ed0;
+    in.career_copy_dword = &gpm2_input.dword6dc704;
+    in.clear_dword = &gpm2_input.dword71be78;
+    in.mode_word = &gpm2_input.word61b262;
+    in.freeze_word = &freeze_word;
+    in.network_mode = gpm2_input.dword57b2ee;
+    in.network_secondary = gpm2_input.dword57b2e6;
+    in.palette_black = 1;
+    in.registration_hook = gpm2_boot_race_screen_registration52bd30;
+    result = gpm2_race_screen_transition52bd30(&in, &out);
+    gpm2_input.byte66d40a = (uint8_t)freeze_word;
+    gpm2_input_tracef("race_screen_transition result=%d header=%d,%d,%d compacted=%d gate=%d callback=0x%x registration=%d middle=%d genuine=FUN_0052bd30",
+                      result, out.header_values[0], out.header_values[1],
+                      out.header_values[2], out.header_compacted,
+                      (int32_t)gpm2_boot_message_mode_word(),
+                      gpm2_input.control_registration44e120.callback695f00,
+                      out.registration_hook_calls, out.control_middle_boundaries);
+    if (result == 1) {
+        gpm2_input_tracef("race_screen_transition_tail target=FUN_004875c0 genuine=1");
+        gpm2_boot_session_sim_start_4875c0();
+    }
+}
+
+/* FUN_0052bcb0. The ordinary-screen lane still returns through the shell's
+ * existing FUN_00480420 preprocess composition; the race-screen lane uses
+ * the genuine transition above. Network-client suppression is semantic. */
+static void gpm2_boot_menu_mode_branch52bcb0(void) {
+    gpm2_menu_mode_branch52bcb0_semantic_in_t in;
+    gpm2_menu_mode_branch52bcb0_semantic_out_t out;
+    int32_t result;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.screen_state54df34 = gpm2_input.dword54df34;
+    in.network_mode = gpm2_input.dword57b2ee;
+    in.network_secondary = gpm2_input.dword57b2e6;
+    in.table = gpm2_input.race_message_history67d9d0;
+    result = gpm2_menu_mode_branch52bcb0_semantic(&in, &out);
+    gpm2_input_tracef("race_screen_modebranch result=%d state54df34=%u session=%d transition=%d network_exit=%d genuine=FUN_0052bcb0",
+                      result, in.screen_state54df34, out.session_screen_calls,
+                      out.transition_calls, out.network_exit);
+    if (out.transition_calls != 0) {
+        gpm2_boot_race_screen_transition52bd30();
+    } else if (out.session_screen_calls != 0) {
+        gpm2_input.byte66d40a = 1;
+        gpm2_boot_conditional_callback_4a2080(gpm2_boot_race_session_screen,
+                                              "FUN_004805b0", 1);
+    }
+}
+
 static void gpm2_boot_session_start_screen_chain(void) {
     gpm2_input_tracef("session_start_chain FUN_0050bca0");
     gpm2_input_tracef("session_start_preprocess FUN_00480420 focus=0");
@@ -11614,7 +11687,7 @@ static void gpm2_boot_player_message_inactive_5166c0(void) {
                       gpm2_input.dword6dc704);
     gpm2_input_tracef("player_message_inactive_resources target=FUN_00518b90+FUN_0050c2f0 genuine=1");
     if (gpm2_boot_message_mode_word() != 0) {
-        gpm2_input_tracef("player_message_inactive_mode target=FUN_0052bcb0 controlled=1");
+        gpm2_boot_menu_mode_branch52bcb0();
     } else {
         gpm2_input_tracef("player_message_inactive_mode target=FUN_00480420 genuine=1");
         gpm2_input.byte66d40a = 1;
@@ -11799,6 +11872,12 @@ static void gpm2_boot_session_hub_action(void) {
         gpm2_input_tracef("session_sim_start FUN_004875c0");
         gpm2_boot_session_sim_start_4875c0();
         gpm2_input_tracef("race_session_ready ticks=active");
+        return;
+    }
+    if (session_case == 0x1a) {
+        gpm2_input_tracef("race_session_action FUN_00483730 case=0x1a race_screen genuine=1");
+        gpm2_input.dword54df34 = 1;
+        gpm2_boot_menu_mode_branch52bcb0();
         return;
     }
     if (session_case == 0x16) {
