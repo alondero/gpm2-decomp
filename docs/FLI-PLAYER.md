@@ -16,6 +16,8 @@ Address convention: executable virtual addresses in the pinned Grand Prix Manage
 
 The timer interval is computed as `1000 / param_3`, where `param_3` is the caller's frames-per-second-like divisor. The drag-and-drop path passes 10, giving a 100 ms interval. Timer 31 invokes `FUN_004ee1b0` for subsequent frames.
 
+`FUN_004ee8a0` and `FUN_004ee970` are now integrated as genuine bitmap construction rather than controlled success inputs. The creation helper starts from the WinG-recommended 8-bit format, overwrites width `0x140` and negated height `-200`, creates a compatible device context and DIB section, and stores the object returned by the initial `SelectObject` in oracle global `0x00717604`. The finish helper then performs the oracle's unusual reselection dance to recover the created bitmap: selecting that prior object returns the media bitmap into `0x005b04c0`, selecting the bitmap again restores it as current, and `WinGGetDIBPointer` stores the pixel memory in `0x005b0480`. Only then is the animation colour table applied to the off-screen context. The boot shell implements these operations with real 32-bit Win32 device-context, DIB-section, object-selection and colour-table calls. `FUN_004ed300` copies the resulting pixel pointer into `0x005b03d8`; the separate outer framebuffer colour-table update, first-frame decode, timer installation and playback/close ownership remain controlled boundaries.
+
 Playback flags include:
 
 | Flag | Behaviour |

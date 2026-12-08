@@ -9449,6 +9449,94 @@ static int32_t gpm2_boot_media_sound_gets4ee2b0(char *destination, int32_t size,
     return fgets(destination, size, file->handle) != 0 ? 1 : 0;
 }
 
+typedef struct {
+    HDC dc;
+    HBITMAP bitmap;
+    void *bits;
+} gpm2_boot_media_bitmap4ee970_t;
+
+static int32_t gpm2_boot_wing_recommend4ee8a0(gpm2_wing_bitmap_info_t *format, void *user) {
+    (void)user;
+    if (format == 0) return 0;
+    memset(format, 0, sizeof(*format));
+    format->size = 40;
+    format->width = 320;
+    format->height = 1;
+    format->planes = 1;
+    format->bit_count = 8;
+    format->compression = BI_RGB;
+    return 1;
+}
+
+static uint32_t gpm2_boot_wing_create_dc4ee8a0(void *user) {
+    gpm2_boot_media_bitmap4ee970_t *media = (gpm2_boot_media_bitmap4ee970_t *)user;
+    HDC dc;
+    if (media == 0) return 0;
+    dc = CreateCompatibleDC(0);
+    media->dc = dc;
+    return (uint32_t)dc;
+}
+
+static uint32_t gpm2_boot_wing_create_bitmap4ee8a0(uint32_t dc_value, const gpm2_wing_bitmap_info_t *format, uint32_t *bits_out, void *user) {
+    gpm2_boot_media_bitmap4ee970_t *media = (gpm2_boot_media_bitmap4ee970_t *)user;
+    uint8_t format_bytes[sizeof(BITMAPINFOHEADER) + 256 * sizeof(RGBQUAD)];
+    BITMAPINFO *bitmap_info = (BITMAPINFO *)format_bytes;
+    void *bits = 0;
+    HBITMAP bitmap;
+    if (media == 0 || format == 0 || bits_out == 0 || dc_value == 0) return 0;
+    memset(format_bytes, 0, sizeof(format_bytes));
+    bitmap_info->bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bitmap_info->bmiHeader.biWidth = format->width;
+    bitmap_info->bmiHeader.biHeight = format->height;
+    bitmap_info->bmiHeader.biPlanes = format->planes;
+    bitmap_info->bmiHeader.biBitCount = format->bit_count;
+    bitmap_info->bmiHeader.biCompression = format->compression;
+    bitmap_info->bmiHeader.biSizeImage = format->size_image;
+    bitmap_info->bmiHeader.biXPelsPerMeter = format->x_pels_per_meter;
+    bitmap_info->bmiHeader.biYPelsPerMeter = format->y_pels_per_meter;
+    bitmap_info->bmiHeader.biClrUsed = format->colors_used;
+    bitmap_info->bmiHeader.biClrImportant = format->colors_important;
+    bitmap = CreateDIBSection((HDC)dc_value, bitmap_info, DIB_RGB_COLORS, &bits, 0, 0);
+    if (bitmap == 0 || bits == 0) return 0;
+    media->bitmap = bitmap;
+    media->bits = bits;
+    *bits_out = (uint32_t)bits;
+    return (uint32_t)bitmap;
+}
+
+static uint32_t gpm2_boot_wing_select_object4ee8a0(uint32_t dc, uint32_t object, void *user) {
+    (void)user;
+    return (uint32_t)SelectObject((HDC)dc, (HGDIOBJ)object);
+}
+
+static int32_t gpm2_boot_wing_delete_dc4ee8a0(uint32_t dc, void *user) {
+    gpm2_boot_media_bitmap4ee970_t *media = (gpm2_boot_media_bitmap4ee970_t *)user;
+    if (media != 0 && (HDC)dc == media->dc) media->dc = 0;
+    return DeleteDC((HDC)dc) != 0;
+}
+
+static uint32_t gpm2_boot_wing_get_dib_pointer4ee970(uint32_t bitmap_value, gpm2_wing_bitmap_info_t *format, void *user) {
+    gpm2_boot_media_bitmap4ee970_t *media = (gpm2_boot_media_bitmap4ee970_t *)user;
+    DIBSECTION section;
+    if (media == 0 || bitmap_value == 0) return 0;
+    if (GetObjectA((HGDIOBJ)bitmap_value, sizeof(section), &section) != sizeof(section)) return 0;
+    if (format != 0) {
+        memset(format, 0, sizeof(*format));
+        format->size = section.dsBmih.biSize;
+        format->width = section.dsBmih.biWidth;
+        format->height = section.dsBmih.biHeight;
+        format->planes = section.dsBmih.biPlanes;
+        format->bit_count = section.dsBmih.biBitCount;
+        format->compression = section.dsBmih.biCompression;
+    }
+    return (uint32_t)section.dsBm.bmBits;
+}
+
+static uint32_t gpm2_boot_wing_set_color_table4ee970(uint32_t dc, uint32_t start, uint32_t entries, const void *colors, void *user) {
+    (void)user;
+    return SetDIBColorTable((HDC)dc, start, entries, (const RGBQUAD *)colors);
+}
+
 static void gpm2_boot_message_present52e910(uint32_t device_context,
                                              int32_t x,
                                              int32_t y,
@@ -9527,6 +9615,9 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_media_state_t message_media_state;
     static gpm2_media_sound_state_t message_media_sound_state;
     static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
+    static gpm2_media_bitmap_state_t message_media_bitmap_state;
+    static gpm2_boot_media_bitmap4ee970_t message_media_bitmap;
+    static gpm2_bitmap_finish_in_t message_bitmap_finish_in;
     static uint8_t message_media_header[0x88];
     static gpm2_boot_media_file4edbb0_t message_media_file;
     static uint8_t message_palette_entries[256 * 4];
@@ -9578,6 +9669,16 @@ static void gpm2_boot_race_tick(void) {
     message_media_sound_open_in.open_hook = gpm2_boot_media_sound_open4ee2b0;
     message_media_sound_open_in.gets_hook = gpm2_boot_media_sound_gets4ee2b0;
     message_media_sound_open_in.user = &message_media_sound_file;
+    memset(&message_bitmap_finish_in, 0, sizeof(message_bitmap_finish_in));
+    message_bitmap_finish_in.create.state = &message_media_bitmap_state;
+    message_bitmap_finish_in.create.recommend_hook = gpm2_boot_wing_recommend4ee8a0;
+    message_bitmap_finish_in.create.create_dc_hook = gpm2_boot_wing_create_dc4ee8a0;
+    message_bitmap_finish_in.create.create_bitmap_hook = gpm2_boot_wing_create_bitmap4ee8a0;
+    message_bitmap_finish_in.create.select_object_hook = gpm2_boot_wing_select_object4ee8a0;
+    message_bitmap_finish_in.create.delete_dc_hook = gpm2_boot_wing_delete_dc4ee8a0;
+    message_bitmap_finish_in.create.user = &message_media_bitmap;
+    message_bitmap_finish_in.get_dib_pointer_hook = gpm2_boot_wing_get_dib_pointer4ee970;
+    message_bitmap_finish_in.set_dib_color_table_hook = gpm2_boot_wing_set_color_table4ee970;
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;
@@ -9590,6 +9691,8 @@ static void gpm2_boot_race_tick(void) {
     message_media_open_in.fli_open = &message_media_fli_open_in;
     message_media_open_in.sound_path = "NULL";
     message_media_open_in.sound_open = &message_media_sound_open_in;
+    message_media_open_in.palette_5b04d0 = message_palette_entries;
+    message_media_open_in.bitmap_finish = &message_bitmap_finish_in;
     memset(message_palette_entries, 0, sizeof(message_palette_entries));
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
         gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);

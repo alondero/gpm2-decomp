@@ -15989,6 +15989,90 @@ static void test_media_sound_open4ee2b0(void) {
     }
 }
 
+typedef struct {
+    uint32_t events[24];
+    uint32_t objects[8];
+    uint32_t event_count;
+    uint32_t select_count;
+    uint32_t set_color_args[4];
+    uint32_t bitmap_bits;
+    gpm2_wing_bitmap_info_t created_format;
+} gpm2_test_bitmap_fixture_t;
+
+static void test_bitmap_event(gpm2_test_bitmap_fixture_t *fixture, uint32_t event) {
+    if (fixture->event_count < 24) fixture->events[fixture->event_count] = event;
+    fixture->event_count++;
+}
+
+static int32_t test_bitmap_recommend(gpm2_wing_bitmap_info_t *format, void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 1);
+    memset(format, 0, sizeof(*format));
+    format->size = 40; format->width = 320; format->height = 1;
+    format->planes = 1; format->bit_count = 8; format->compression = 0;
+    return 1;
+}
+
+static uint32_t test_bitmap_create_dc(void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 2);
+    return 0x100;
+}
+
+static uint32_t test_bitmap_create_bitmap(uint32_t dc, const gpm2_wing_bitmap_info_t *format, uint32_t *bits_out, void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 3);
+    CHECK(dc == 0x100 && bits_out != 0);
+    fixture->created_format = *format;
+    fixture->bitmap_bits = 0x300;
+    *bits_out = fixture->bitmap_bits;
+    return 0x200;
+}
+
+static uint32_t test_bitmap_select_object(uint32_t dc, uint32_t object, void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 4);
+    if (fixture->select_count < 8) fixture->objects[fixture->select_count] = object;
+    fixture->select_count++;
+    CHECK(dc == 0x100);
+    if (object == 0x200) return 0x777;
+    if (object == 0x777) return 0x200;
+    return 0;
+}
+
+static int32_t test_bitmap_delete_dc(uint32_t dc, void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 5);
+    CHECK(dc == 0x100);
+    return 1;
+}
+
+static uint32_t test_bitmap_get_dib_pointer(uint32_t bitmap, gpm2_wing_bitmap_info_t *format, void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 6);
+    CHECK(bitmap == 0x200 && format != 0);
+    return fixture->bitmap_bits;
+}
+
+static uint32_t test_bitmap_set_color_table(uint32_t dc, uint32_t start, uint32_t entries, const void *colors, void *user) {
+    gpm2_test_bitmap_fixture_t *fixture = (gpm2_test_bitmap_fixture_t *)user;
+    test_bitmap_event(fixture, 7);
+    fixture->set_color_args[0] = dc; fixture->set_color_args[1] = start;
+    fixture->set_color_args[2] = entries; fixture->set_color_args[3] = (uint32_t)colors;
+    return entries;
+}
+
+static void test_bitmap_fill_create_in(gpm2_bitmap_create_in_t *in, gpm2_media_bitmap_state_t *state, gpm2_test_bitmap_fixture_t *fixture) {
+    memset(in, 0, sizeof(*in));
+    in->state = state;
+    in->recommend_hook = test_bitmap_recommend;
+    in->create_dc_hook = test_bitmap_create_dc;
+    in->create_bitmap_hook = test_bitmap_create_bitmap;
+    in->select_object_hook = test_bitmap_select_object;
+    in->delete_dc_hook = test_bitmap_delete_dc;
+    in->user = fixture;
+}
+
 static void test_media_play_open_sound4ed300(void) {
     uint8_t header[0x88];
     gpm2_media_state_t media_state;
@@ -15999,6 +16083,10 @@ static void test_media_play_open_sound4ed300(void) {
     gpm2_media_play_open_out_t out;
     gpm2_test_media_file_fixture_t media_file;
     gpm2_test_media_sound_fixture_t sound_file;
+    gpm2_media_bitmap_state_t bitmap_state;
+    gpm2_test_bitmap_fixture_t bitmap_file;
+    gpm2_bitmap_finish_in_t bitmap_finish;
+    static const uint8_t bitmap_palette[4] = {1,2,3,0};
     memset(header, 0, sizeof(header));
     memset(&media_state, 0, sizeof(media_state));
     memset(&sound_state, 0, sizeof(sound_state));
@@ -16007,6 +16095,12 @@ static void test_media_play_open_sound4ed300(void) {
     memset(&in, 0, sizeof(in));
     memset(&media_file, 0, sizeof(media_file));
     memset(&sound_file, 0, sizeof(sound_file));
+    memset(&bitmap_state, 0, sizeof(bitmap_state));
+    memset(&bitmap_file, 0, sizeof(bitmap_file));
+    memset(&bitmap_finish, 0, sizeof(bitmap_finish));
+    test_bitmap_fill_create_in(&bitmap_finish.create, &bitmap_state, &bitmap_file);
+    bitmap_finish.get_dib_pointer_hook = test_bitmap_get_dib_pointer;
+    bitmap_finish.set_dib_color_table_hook = test_bitmap_set_color_table;
     media_file.open_results[0] = 0;
     media_file.magic = 0xaf11;
     media_file.rate = 5;
@@ -16049,12 +16143,18 @@ static void test_media_play_open_sound4ed300(void) {
     in.source_5b0480 = 1;
     in.fli_open = &fli_in;
     in.sound_open = &sound_in;
+    in.bitmap_finish = &bitmap_finish;
+    in.palette_5b04d0 = bitmap_palette;
     CHECK(gpm2_media_play_open(&in, &out) == 1);
     CHECK(out.decoder_calls == 0 && out.sound_open_calls == 1 && out.sound_open_result == 1);
     CHECK(sound_state.end_frame_5b08d8 == 4 && sound_state.event_count_5b04a4 == 1);
     CHECK(strcmp(sound_state.names_5b08e0, "noise.wav") == 0 && sound_state.first_values_5b0490[0] == 12);
     CHECK(sound_state.second_values_5b0a70[0] == 34 && sound_state.third_values_5b0a90[0] == 56);
     CHECK(media_state.width_5b04b8 == 0x114 && media_state.height_5b04c4 == 0x24 && media_state.frame_count_5b08dc == 5);
+    CHECK(out.bitmap_finish_calls == 1 && out.bitmap_finish_result == 1 && out.palette_calls == 0);
+    CHECK(bitmap_state.dc_5b03e0 == 0x100 && bitmap_state.bitmap_5b04c0 == 0x200 && bitmap_state.bits_5b0480 == 0x300);
+    CHECK(media_state.copy_5b03d8 == 0x300);
+    CHECK(bitmap_file.set_color_args[0] == 0x100 && bitmap_file.set_color_args[2] == 0x100 && bitmap_file.set_color_args[3] == (uint32_t)bitmap_palette);
 
     memset(&out, 0, sizeof(out));
     memset(&sound_state, 0, sizeof(sound_state));
@@ -16586,9 +16686,43 @@ static void test_wave250_ui_chain(void){
  {gpm2_ui_chain_out_t o;gpm2_ui_chain_bf0(&o);CHECK(o.n==6&&o.seq[0]==0x4eede0&&o.seq[1]==0x4a2100&&o.seq[2]==0x44e0e0&&o.seq[3]==0x44e7c0&&o.seq[4]==0x44ead0&&o.seq[5]==0x407790);gpm2_ui_chain_c70(&o);CHECK(o.n==4&&o.seq[0]==0x407920&&o.seq[1]==0x44e0e0&&o.seq[2]==0x44e7c0&&o.seq[3]==0x44ead0);}
 }
 
+
 static void test_wave249_bitmap_helpers(void){
- {gpm2_bitmap_create_in_t in;gpm2_bitmap_create_out_t out;memset(&in,0,sizeof(in));in.init_result=1;in.dc=9;in.bitmap=7;gpm2_bitmap_create(0x140,0xc8,&in,&out);CHECK(out.neg_height==-200&&out.create_dc_events==1&&out.create_bitmap_events==1&&out.select_events==1&&out.delete_events==0&&out.result==9);in.bitmap=0;memset(&out,0,sizeof(out));gpm2_bitmap_create(0x140,0xc8,&in,&out);CHECK(out.delete_events==1&&out.result==0);in.init_result=0;memset(&out,0,sizeof(out));gpm2_bitmap_create(0x140,0xc8,&in,&out);CHECK(out.create_dc_events==0&&out.result==0);}
- {gpm2_bitmap_finish_in_t in;gpm2_bitmap_finish_out_t out;memset(&in,0,sizeof(in));in.dc=9;in.bitmap=7;in.old_object=3;in.reselect_result=1;in.info_result=1;gpm2_bitmap_finish(0x555,&in,&out);CHECK(out.select_events==2&&out.info_events==1&&out.memory_events==1&&out.memory_args[0]==9&&out.memory_args[1]==0&&out.memory_args[2]==0x100&&out.memory_args[3]==0x555&&out.result==1);in.info_result=0;memset(&out,0,sizeof(out));gpm2_bitmap_finish(0x555,&in,&out);CHECK(out.memory_events==0&&out.result==0);}
+    static const uint8_t palette[4] = {1,2,3,0};
+    gpm2_media_bitmap_state_t state;
+    gpm2_test_bitmap_fixture_t fixture;
+    gpm2_bitmap_create_in_t create_in;
+    gpm2_bitmap_create_out_t create_out;
+    gpm2_bitmap_finish_in_t finish_in;
+    gpm2_bitmap_finish_out_t finish_out;
+    memset(&state, 0, sizeof(state));
+    memset(&fixture, 0, sizeof(fixture));
+    test_bitmap_fill_create_in(&create_in, &state, &fixture);
+    CHECK(gpm2_bitmap_create(0x140, 200, &create_in, &create_out) == 0x100);
+    CHECK(create_out.format_width == 0x140 && create_out.format_height == -200 && create_out.format_bit_count == 8);
+    CHECK(create_out.dc == 0x100 && create_out.bitmap == 0x200 && create_out.bits == 0x300);
+    CHECK(state.dc_5b03e0 == 0 && state.bitmap_5b04c0 == 0 && state.bits_5b0480 == 0 && state.prior_object_717604 == 0x777);
+    CHECK(fixture.event_count == 4 && fixture.events[0] == 1 && fixture.events[1] == 2 && fixture.events[2] == 3 && fixture.events[3] == 4);
+    CHECK(fixture.created_format.width == 0x140 && fixture.created_format.height == -200);
+
+    memset(&state, 0, sizeof(state));
+    memset(&fixture, 0, sizeof(fixture));
+    memset(&finish_in, 0, sizeof(finish_in));
+    test_bitmap_fill_create_in(&finish_in.create, &state, &fixture);
+    finish_in.get_dib_pointer_hook = test_bitmap_get_dib_pointer;
+    finish_in.set_dib_color_table_hook = test_bitmap_set_color_table;
+    CHECK(gpm2_bitmap_finish(palette, &finish_in, &finish_out) == 1);
+    CHECK(finish_out.create.result == 0x100 && finish_out.select_events == 2 && finish_out.info_events == 1 && finish_out.memory_events == 1);
+    CHECK(state.dc_5b03e0 == 0x100 && state.bitmap_5b04c0 == 0x200 && state.bits_5b0480 == 0x300 && state.prior_object_717604 == 0x777);
+    CHECK(fixture.event_count == 8 && fixture.events[4] == 4 && fixture.events[5] == 4 && fixture.events[6] == 6 && fixture.events[7] == 7);
+    CHECK(fixture.select_count == 3 && fixture.objects[0] == 0x200 && fixture.objects[1] == 0x777 && fixture.objects[2] == 0x200);
+    CHECK(fixture.set_color_args[0] == 0x100 && fixture.set_color_args[1] == 0 && fixture.set_color_args[2] == 0x100 && fixture.set_color_args[3] == (uint32_t)palette);
+
+    memset(&state, 0, sizeof(state));
+    memset(&fixture, 0, sizeof(fixture));
+    test_bitmap_fill_create_in(&create_in, &state, &fixture);
+    create_in.create_bitmap_hook = 0;
+    CHECK(gpm2_bitmap_create(0x140, 200, &create_in, &create_out) == 0);
 }
 
 static void test_wave248_memory_file_helpers(void){

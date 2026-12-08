@@ -1362,8 +1362,72 @@ typedef struct{
  char fallback_path[200];
 }gpm2_media_fli_open_out_t;
 int32_t gpm2_media_fli_open4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_fli_open_out_t *out);
-typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; } gpm2_media_play_open_in_t;
-typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; } gpm2_media_play_open_out_t;
+typedef struct {
+    uint32_t size;
+    int32_t width;
+    int32_t height;
+    uint16_t planes;
+    uint16_t bit_count;
+    uint32_t compression;
+    uint32_t size_image;
+    int32_t x_pels_per_meter;
+    int32_t y_pels_per_meter;
+    uint32_t colors_used;
+    uint32_t colors_important;
+} gpm2_wing_bitmap_info_t;
+typedef struct {
+    uint32_t dc_5b03e0;
+    uint32_t bitmap_5b04c0;
+    uint32_t bits_5b0480;
+    uint32_t prior_object_717604;
+} gpm2_media_bitmap_state_t;
+typedef int32_t (*gpm2_wing_recommend_hook)(gpm2_wing_bitmap_info_t *format, void *user);
+typedef uint32_t (*gpm2_wing_create_dc_hook)(void *user);
+typedef uint32_t (*gpm2_wing_create_bitmap_hook)(uint32_t dc, const gpm2_wing_bitmap_info_t *format, uint32_t *bits_out, void *user);
+typedef uint32_t (*gpm2_wing_select_object_hook)(uint32_t dc, uint32_t object, void *user);
+typedef int32_t (*gpm2_wing_delete_dc_hook)(uint32_t dc, void *user);
+typedef uint32_t (*gpm2_wing_get_dib_pointer_hook)(uint32_t bitmap, gpm2_wing_bitmap_info_t *format, void *user);
+typedef uint32_t (*gpm2_wing_set_dib_color_table_hook)(uint32_t dc, uint32_t start, uint32_t entries, const void *colors, void *user);
+typedef struct {
+    gpm2_media_bitmap_state_t *state;
+    gpm2_wing_recommend_hook recommend_hook;
+    gpm2_wing_create_dc_hook create_dc_hook;
+    gpm2_wing_create_bitmap_hook create_bitmap_hook;
+    gpm2_wing_select_object_hook select_object_hook;
+    gpm2_wing_delete_dc_hook delete_dc_hook;
+    void *user;
+} gpm2_bitmap_create_in_t;
+typedef struct {
+    int32_t format_width;
+    int32_t format_height;
+    uint16_t format_bit_count;
+    int32_t create_dc_events;
+    int32_t create_bitmap_events;
+    int32_t select_events;
+    int32_t delete_events;
+    uint32_t dc;
+    uint32_t bitmap;
+    uint32_t bits;
+    uint32_t prior_object;
+    int32_t result;
+} gpm2_bitmap_create_out_t;
+int32_t gpm2_bitmap_create(uint32_t width,int32_t height,const gpm2_bitmap_create_in_t *in,gpm2_bitmap_create_out_t *out);
+typedef struct {
+    gpm2_bitmap_create_in_t create;
+    gpm2_wing_get_dib_pointer_hook get_dib_pointer_hook;
+    gpm2_wing_set_dib_color_table_hook set_dib_color_table_hook;
+} gpm2_bitmap_finish_in_t;
+typedef struct {
+    gpm2_bitmap_create_out_t create;
+    int32_t select_events;
+    int32_t info_events;
+    int32_t memory_events;
+    uint32_t memory_args[4];
+    int32_t result;
+} gpm2_bitmap_finish_out_t;
+int32_t gpm2_bitmap_finish(const void *arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out);
+typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; const void *palette_5b04d0; const gpm2_bitmap_finish_in_t *bitmap_finish; } gpm2_media_play_open_in_t;
+typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; int32_t bitmap_finish_calls; int32_t bitmap_finish_result; gpm2_bitmap_finish_out_t bitmap_finish; } gpm2_media_play_open_out_t;
 int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out);
 
 typedef struct {
@@ -5251,12 +5315,6 @@ void gpm2_file_read(uint32_t dest,uint32_t size,uint32_t handle,const gpm2_file_
 typedef struct{int32_t read_error;}gpm2_chunk_read_in_t;
 typedef struct{uint32_t count;uint32_t chunks[8];int32_t result;}gpm2_chunk_read_out_t;
 void gpm2_chunk_read(uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chunk_read_out_t *out);
-typedef struct{int32_t init_result;uint32_t dc;uint32_t bitmap;}gpm2_bitmap_create_in_t;
-typedef struct{int32_t neg_height;int32_t create_dc_events;int32_t create_bitmap_events;int32_t select_events;int32_t delete_events;uint32_t old_object_out;int32_t result;}gpm2_bitmap_create_out_t;
-void gpm2_bitmap_create(uint32_t width,int32_t height,const gpm2_bitmap_create_in_t *in,gpm2_bitmap_create_out_t *out);
-typedef struct{uint32_t dc;uint32_t bitmap;uint32_t old_object;uint32_t reselect_result;uint32_t info_result;}gpm2_bitmap_finish_in_t;
-typedef struct{int32_t select_events;int32_t info_events;int32_t memory_events;uint32_t memory_args[4];int32_t result;}gpm2_bitmap_finish_out_t;
-void gpm2_bitmap_finish(uint32_t arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out);
 typedef struct{uint32_t n;uint32_t seq[32];}gpm2_ui_chain_out_t;
 void gpm2_ui_chain_a30(uint32_t window,gpm2_ui_chain_out_t *out);
 void gpm2_ui_chain_a60(gpm2_ui_chain_out_t *out);

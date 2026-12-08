@@ -12427,8 +12427,10 @@ static int32_t race_ascii_ieq(const char *a,const char *b);
 int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out) {
     gpm2_media_state_t *st;
     int32_t open_result;
+    uint32_t bitmap_bits;
     if (in == 0 || out == 0 || in->path == 0 || in->state == 0 || in->divisor == 0) return -1;
     memset(out, 0, sizeof(*out)); st = in->state;
+    bitmap_bits = in->source_5b0480;
     open_result = in->open_result;
     out->reset_calls = 1; out->reset_args[0] = 0;
     st->callback_5b047c = in->callback; st->field_5b04b4 = 0; st->field_5b03ec = 0; st->flags_copy_5b04bc = (uint32_t)in->flags;
@@ -12451,13 +12453,23 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     } else {
         out->decoder_calls = 1; if (in->decoder_result <= 0) return 0;
     }
-    out->palette_calls = 1;
-    if (in->palette_result == 0) { out->reset_calls = 2; out->reset_args[1] = 1; return 0; }
+    if (in->bitmap_finish != 0) {
+        out->bitmap_finish_calls = 1;
+        open_result = gpm2_bitmap_finish(in->palette_5b04d0, in->bitmap_finish, &out->bitmap_finish);
+        out->bitmap_finish_result = open_result;
+        if (open_result == 0) { out->reset_calls = 2; out->reset_args[1] = 1; return 0; }
+        if (in->bitmap_finish->create.state != 0) {
+            bitmap_bits = in->bitmap_finish->create.state->bits_5b0480;
+        }
+    } else {
+        out->palette_calls = 1;
+        if (in->palette_result == 0) { out->reset_calls = 2; out->reset_args[1] = 1; return 0; }
+    }
     out->wing_color_table_calls = 1; out->wing_color_table_args[0] = in->backbuffer_6dacd0; out->wing_color_table_args[2] = 0x100; out->wing_color_table_args[3] = 0x005b04d0u;
     st->pos_x_5b0478 = 0; st->pos_y_5b047a = 0;
     if (((uint32_t)in->flags & 0x200u) != 0) { st->width_5b04b8 = 0xa0; st->height_5b04c4 = 0x82; }
     else { st->width_5b04b8 = (uint32_t)in->width; st->height_5b04c4 = (uint32_t)in->height; }
-    st->field_5b04b0 = 0; st->field_5b08d4 = 0; st->copy_5b03d8 = in->source_5b0480;
+    st->field_5b04b0 = 0; st->field_5b08d4 = 0; st->copy_5b03d8 = bitmap_bits;
     if (in->fli_open != 0 && in->fli_open->header != 0) {
         const uint8_t *header = in->fli_open->header;
         st->header_width_5b08d0 = (uint16_t)(header[8] | ((uint16_t)header[9] << 8));
@@ -13416,12 +13428,72 @@ void gpm2_chunk_read(uint32_t remaining,const gpm2_chunk_read_in_t *in,gpm2_chun
  if(!in||!out)return;memset(out,0,sizeof(*out));while(remaining){uint32_t chunk=remaining;if(chunk>=0xfff0)chunk=0xfff0;if(out->count<8)out->chunks[out->count]=chunk;out->count++;if(in->read_error<0){out->result=in->read_error;return;}remaining-=chunk;}out->result=0;
 }
 
-void gpm2_bitmap_create(uint32_t width,int32_t height,const gpm2_bitmap_create_in_t *in,gpm2_bitmap_create_out_t *out){
- (void)width;if(!in||!out)return;memset(out,0,sizeof(*out));if(!in->init_result){out->result=0;return;}out->neg_height=-height;out->create_dc_events=1;if(!in->dc){out->result=0;return;}out->create_bitmap_events=1;if(!in->bitmap){out->delete_events=1;out->result=0;return;}out->select_events=1;out->result=(int32_t)in->dc;
+int32_t gpm2_bitmap_create(uint32_t width,int32_t height,const gpm2_bitmap_create_in_t *in,gpm2_bitmap_create_out_t *out){
+    gpm2_wing_bitmap_info_t format;
+    uint32_t dc;
+    uint32_t bitmap;
+    uint32_t bits;
+    uint32_t prior;
+    if(!in||!out||!in->state||!in->recommend_hook||!in->create_dc_hook||!in->create_bitmap_hook||!in->select_object_hook||!in->delete_dc_hook)return 0;
+    memset(out,0,sizeof(*out));
+    memset(&format,0,sizeof(format));
+    if(in->recommend_hook(&format,in->user)==0)return 0;
+    format.width=(int32_t)width;
+    format.height=-height;
+    out->format_width=format.width;
+    out->format_height=format.height;
+    out->format_bit_count=format.bit_count;
+    out->create_dc_events=1;
+    dc=in->create_dc_hook(in->user);
+    out->dc=dc;
+    if(dc==0)return 0;
+    out->create_bitmap_events=1;
+    bits=0;
+    bitmap=in->create_bitmap_hook(dc,&format,&bits,in->user);
+    out->bitmap=bitmap;
+    out->bits=bits;
+    if(bitmap==0){
+        out->delete_events=1;
+        in->delete_dc_hook(dc,in->user);
+        return 0;
+    }
+    out->select_events=1;
+    prior=in->select_object_hook(dc,bitmap,in->user);
+    out->prior_object=prior;
+    in->state->prior_object_717604=prior;
+    out->result=(int32_t)dc;
+    return (int32_t)dc;
 }
 
-void gpm2_bitmap_finish(uint32_t arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));if(!in->dc){out->result=0;return;}out->select_events=1;if(!in->bitmap){out->result=0;return;}out->select_events=2;if(!in->reselect_result){out->result=0;return;}out->info_events=1;if(!in->info_result){out->result=0;return;}out->memory_events=1;out->memory_args[0]=in->dc;out->memory_args[1]=0;out->memory_args[2]=0x100;out->memory_args[3]=arg;out->result=1;
+int32_t gpm2_bitmap_finish(const void *arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out){
+    gpm2_wing_bitmap_info_t format;
+    gpm2_media_bitmap_state_t *state;
+    uint32_t object;
+    uint32_t bits;
+    if(!in||!out||!in->create.state||!in->get_dib_pointer_hook||!in->set_dib_color_table_hook)return 0;
+    memset(out,0,sizeof(*out));
+    state=in->create.state;
+    state->dc_5b03e0=(uint32_t)gpm2_bitmap_create(0x140,200,&in->create,&out->create);
+    if(state->dc_5b03e0==0)return 0;
+    out->select_events=1;
+    object=in->create.select_object_hook(state->dc_5b03e0,state->prior_object_717604,in->create.user);
+    state->bitmap_5b04c0=object;
+    if(object==0)return 0;
+    out->select_events=2;
+    if(in->create.select_object_hook(state->dc_5b03e0,object,in->create.user)==0)return 0;
+    out->info_events=1;
+    memset(&format,0,sizeof(format));
+    bits=in->get_dib_pointer_hook(object,&format,in->create.user);
+    state->bits_5b0480=bits;
+    if(bits==0)return 0;
+    out->memory_events=1;
+    out->memory_args[0]=state->dc_5b03e0;
+    out->memory_args[1]=0;
+    out->memory_args[2]=0x100;
+    out->memory_args[3]=(uint32_t)arg;
+    in->set_dib_color_table_hook(state->dc_5b03e0,0,0x100,arg,in->create.user);
+    out->result=1;
+    return 1;
 }
 
 static void gpm2_ui_seq(gpm2_ui_chain_out_t *out,uint32_t tag){if(out&&out->n<32)out->seq[out->n++]=tag;}
