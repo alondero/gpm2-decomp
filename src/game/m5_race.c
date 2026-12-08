@@ -12282,14 +12282,81 @@ int32_t gpm2_media_playback_stop(const gpm2_media_stop_in_t *in,
     return 1;
 }
 
+int32_t gpm2_media_fli_open4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_fli_open_out_t *out){
+ char fallback_path[200];
+ const char *path;
+ int32_t result;
+ uint16_t magic;
+ int32_t rate;
+ uint32_t product;
+ int32_t scaled;
+ if(!in||!out||!in->path||!in->prefix_715008||!in->header||in->header_capacity<0x88||!in->open_hook||!in->read_hook||!in->seek_hook)return -1;
+ memset(out,0,sizeof(*out));
+ memset(fallback_path,0,sizeof(fallback_path));
+ path=in->path;
+ result=in->open_hook(path,in->user);
+ if(result<0){
+  size_t prefix_length=strlen(in->prefix_715008);
+  size_t path_length=strlen(in->path);
+  if(prefix_length+path_length>=sizeof(fallback_path))return result;
+  strcpy_s(fallback_path,sizeof(fallback_path),in->prefix_715008);
+  strcat_s(fallback_path,sizeof(fallback_path),in->path);
+  memcpy(out->fallback_path,fallback_path,sizeof(fallback_path));
+  path=fallback_path;
+  out->fallback_used=1;
+  result=in->open_hook(path,in->user);
+ }
+ if(result<0)return result;
+ result=in->read_hook(in->header,0x80,in->user);
+ if(result<0){
+  out->close_calls++;
+  if(in->close_hook!=0)in->close_hook(in->user);
+  return result;
+ }
+ race_record_write_u32(in->header,0x84,out->fallback_used?in->fallback_path_token:in->primary_path_token);
+ magic=(uint16_t)(in->header[4]|((uint16_t)in->header[5]<<8));
+ rate=(int32_t)race_record_read_u32(in->header,0x10);
+ product=(uint32_t)rate*1000u;
+ scaled=(int32_t)product/70;
+ out->magic=magic;
+ out->scaled_rate=(uint32_t)scaled;
+ if(magic==0xaf12){
+  int32_t first_frame_offset=(int32_t)race_record_read_u32(in->header,0x50);
+  race_record_write_u32(in->header,0x10,(uint32_t)scaled);
+  out->first_frame_offset=(uint32_t)first_frame_offset;
+  out->seek_calls++;
+  in->seek_hook(first_frame_offset,0,in->user);
+  return 0;
+ }
+ if(magic==0xaf11){
+  race_record_write_u32(in->header,0x50,0x80);
+  race_record_write_u32(in->header,0x10,(uint32_t)scaled);
+  out->first_frame_offset=0x80;
+  return 0;
+ }
+ out->close_calls++;
+ if(in->close_hook!=0)in->close_hook(in->user);
+ return -2;
+}
+
 static int32_t race_ascii_ieq(const char *a,const char *b);
 int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out) {
     gpm2_media_state_t *st;
+    int32_t open_result;
     if (in == 0 || out == 0 || in->path == 0 || in->state == 0 || in->divisor == 0) return -1;
     memset(out, 0, sizeof(*out)); st = in->state;
+    open_result = in->open_result;
     out->reset_calls = 1; out->reset_args[0] = 0;
     st->callback_5b047c = in->callback; st->field_5b04b4 = 0; st->field_5b03ec = 0; st->flags_copy_5b04bc = (uint32_t)in->flags;
-    out->open_calls = 1; if (in->open_result < 0) return 0;
+    out->open_calls = 1;
+    if (in->fli_open != 0) {
+        gpm2_media_fli_open_in_t fli_in = *in->fli_open;
+        fli_in.path = in->path;
+        out->fli_open_calls = 1;
+        open_result = gpm2_media_fli_open4edbb0(&fli_in, &out->fli_open);
+        out->fli_open_result = open_result;
+        if (open_result < 0) return 0;
+    } else if (open_result < 0) return 0;
     out->decoder_calls = 1; if (in->decoder_result <= 0) return 0;
     out->palette_calls = 1;
     if (in->palette_result == 0) { out->reset_calls = 2; out->reset_args[1] = 1; return 0; }
@@ -12298,8 +12365,16 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     if (((uint32_t)in->flags & 0x200u) != 0) { st->width_5b04b8 = 0xa0; st->height_5b04c4 = 0x82; }
     else { st->width_5b04b8 = (uint32_t)in->width; st->height_5b04c4 = (uint32_t)in->height; }
     st->field_5b04b0 = 0; st->field_5b08d4 = 0; st->copy_5b03d8 = in->source_5b0480;
-    st->header_width_5b08d0 = in->header_width; st->header_height_5b0a84 = in->header_height;
-    st->header_pointer_71b1cc = 0x005b03f0u; st->frame_count_5b08dc = in->header_frame_count;
+    if (in->fli_open != 0 && in->fli_open->header != 0) {
+        const uint8_t *header = in->fli_open->header;
+        st->header_width_5b08d0 = (uint16_t)(header[8] | ((uint16_t)header[9] << 8));
+        st->header_height_5b0a84 = (uint16_t)(header[0x0a] | ((uint16_t)header[0x0b] << 8));
+        st->frame_count_5b08dc = (uint16_t)(header[6] | ((uint16_t)header[7] << 8));
+    } else {
+        st->header_width_5b08d0 = in->header_width; st->header_height_5b0a84 = in->header_height;
+        st->frame_count_5b08dc = in->header_frame_count;
+    }
+    st->header_pointer_71b1cc = 0x005b03f0u;
     if (race_ascii_ieq(in->path, "flis\x06" "b.fli")) { st->frame_count_5b08dc = 0x27; out->special_6b_path = 1; }
     st->active_5b04ac = 1; out->prepare_calls = 1; st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
     out->start_calls = 1; out->start_result = in->start_result;
@@ -14211,29 +14286,6 @@ void gpm2_player_remove(const gpm2_player_remove_in_t *in,gpm2_player_remove_out
 void gpm2_packet_forward(gpm2_packet_forward_out_t *out){if(!out)return;memset(out,0,sizeof(*out));out->forward_calls=1;}
 void gpm2_packet_setup(const gpm2_packet_setup_in_t *in,gpm2_packet_setup_out_t *out){
  if(!in||!out)return;memset(out,0,sizeof(*out));out->state_writes=3;out->clear_iterations=4;out->copy_bytes=24;out->protocol=in->mode?3:7;out->flags_or2=in->mode?1:0;out->forward_calls=1;
-}
-
-static uint32_t gpm2_get_le32_local(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
-static void gpm2_put_le32_local(uint8_t *p,uint32_t v){p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8);p[2]=(uint8_t)(v>>16);p[3]=(uint8_t)(v>>24);}
-
-void gpm2_record_validate(uint8_t *record,const char *path,const gpm2_record_validate_in_t *in,gpm2_record_validate_out_t *out){
- int32_t result;int32_t adjusted;if(!record||!path||!in||!out)return;memset(out,0,sizeof(*out));adjusted=0;result=in->lookup1_result;out->lookup_calls=1;
- if(result<0){out->prefix_events=1;adjusted=1;result=in->lookup2_result;out->lookup_calls++;}
- if(result>=0){
-  out->validate_events=1;result=in->validate_result;
-  if(result>=0){
-   uint32_t magic=(uint32_t)record[4]|((uint32_t)record[5]<<8);out->stored_path_adjusted=(uint32_t)adjusted;
-   if(magic==0xaf12){
-    int32_t scaled=(int32_t)(gpm2_get_le32_local(record+0x10)*1000);scaled/=70;gpm2_put_le32_local(record+0x10,(uint32_t)scaled);out->import720614_events=1;out->result=0;return;
-   }
-   if(magic==0xaf11){
-    int32_t scaled;gpm2_put_le32_local(record+0x50,0x80);scaled=(int32_t)(gpm2_get_le32_local(record+0x10)*1000);scaled/=70;gpm2_put_le32_local(record+0x10,(uint32_t)scaled);out->result=0;return;
-   }
-   result=-2;
-  }
-  out->cleanup_events=1;
- }
- out->result=result;
 }
 
 void gpm2_timer_start_wrapper(const gpm2_timer_start_wrapper_in_t *in,gpm2_timer_start_wrapper_out_t *out){

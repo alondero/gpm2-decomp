@@ -39,6 +39,8 @@ The header frame rate field at `+0x10` is converted as `rate * 1000 / 70`, altho
 
 For `0xaf11`, `FUN_004ee240` still computes the second-frame position by reading the first frame and adding its size. Local supplied files such as `FLIS/AAPAL.FLI` are 320×200, 8-bit, 13-frame `0xaf11` files with header speed 5.
 
+`FUN_004edbb0` is reconstructed as `gpm2_media_fli_open4edbb0` and is now composed by `gpm2_media_play_open` when file-opening inputs are supplied. Native coverage proves direct open, fallback retry, FLI and FLC lanes, short-read cleanup and bad-magic cleanup. The reconstruction writes the caller-supplied selected-path token at header field `+0x84` rather than truncating a host pointer; this represents the oracle's raw selected-path pointer write without exposing host addresses as game state. The original concatenates into a fixed 200-byte stack buffer with no overflow protection; the reconstruction accepts only paths that fit that buffer rather than reproducing memory corruption. The boot shell implements the open/read/seek/close hooks with host file operations for race-message media, while the higher-level close function and later frame playback remain controlled boundaries.
+
 ## Frame and chunk decoding
 
 Each frame begins with a 16-byte frame header. The player requires frame magic `0xf1fa`. It allocates the remaining frame payload with `GlobalAlloc`, reads it in chunks of at most `0xfff0` bytes, decodes it, then unlocks and frees the allocation.

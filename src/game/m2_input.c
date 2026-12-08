@@ -9364,6 +9364,60 @@ static int32_t gpm2_boot_message_file_block52e910(const char *filename, uint8_t 
     return 1;
 }
 
+typedef struct {
+    FILE *handle;
+    char current_path[GPM2_M3_PATH_BYTES + 64];
+} gpm2_boot_media_file4edbb0_t;
+
+static int32_t gpm2_boot_media_file_open4edbb0(const char *path, void *user) {
+    gpm2_boot_media_file4edbb0_t *file = (gpm2_boot_media_file4edbb0_t *)user;
+    if (file == 0 || path == 0) {
+        return -4;
+    }
+    if (file->handle != 0) {
+        fclose(file->handle);
+        file->handle = 0;
+    }
+    file->handle = fopen(path, "rb");
+    gpm2_input_tracef("race_media_file4edbb0 open path=%s result=%d", path, file->handle != 0 ? 0 : -4);
+    if (file->handle == 0) {
+        return -4;
+    }
+    strcpy_s(file->current_path, sizeof(file->current_path), path);
+    return 0;
+}
+
+static int32_t gpm2_boot_media_file_read4edbb0(uint8_t *destination, int32_t size, void *user) {
+    gpm2_boot_media_file4edbb0_t *file = (gpm2_boot_media_file4edbb0_t *)user;
+    size_t got;
+    if (file == 0 || file->handle == 0 || destination == 0 || size < 0) {
+        return -6;
+    }
+    got = fread(destination, 1, (size_t)size, file->handle);
+    gpm2_input_tracef("race_media_file4edbb0 read size=%d result=%d", size, got == (size_t)size ? 0 : -6);
+    return got == (size_t)size ? 0 : -6;
+}
+
+static int32_t gpm2_boot_media_file_seek4edbb0(int32_t offset, int32_t origin, void *user) {
+    gpm2_boot_media_file4edbb0_t *file = (gpm2_boot_media_file4edbb0_t *)user;
+    int32_t result;
+    if (file == 0 || file->handle == 0 || origin != 0) {
+        return -1;
+    }
+    result = fseek(file->handle, (long)offset, SEEK_SET);
+    gpm2_input_tracef("race_media_file4edbb0 seek offset=%u origin=%d result=%d", (unsigned)(uint32_t)offset, origin, result);
+    return result;
+}
+
+static void gpm2_boot_media_file_close4edbb0(void *user) {
+    gpm2_boot_media_file4edbb0_t *file = (gpm2_boot_media_file4edbb0_t *)user;
+    if (file != 0 && file->handle != 0) {
+        fclose(file->handle);
+        file->handle = 0;
+        gpm2_input_tracef("race_media_file4edbb0 close result=0");
+    }
+}
+
 static void gpm2_boot_message_present52e910(uint32_t device_context,
                                              int32_t x,
                                              int32_t y,
@@ -9437,7 +9491,10 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_palette_rect_fill_in_t message_rect_fill_in;
     gpm2_ui_window_region_update_in_t message_region_update_in;
     gpm2_media_play_open_in_t message_media_open_in;
+    gpm2_media_fli_open_in_t message_media_fli_open_in;
     static gpm2_media_state_t message_media_state;
+    static uint8_t message_media_header[0x88];
+    static gpm2_boot_media_file4edbb0_t message_media_file;
     static uint8_t message_palette_entries[256 * 4];
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
@@ -9468,6 +9525,18 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_rect_fill_in, 0, sizeof(message_rect_fill_in));
     memset(&message_region_update_in, 0, sizeof(message_region_update_in));
     memset(&message_media_open_in, 0, sizeof(message_media_open_in));
+    memset(&message_media_fli_open_in, 0, sizeof(message_media_fli_open_in));
+    message_media_fli_open_in.path = "template.fli";
+    message_media_fli_open_in.prefix_715008 = gpm2_input.loader != 0 ? gpm2_input.loader->fallback_prefix : "";
+    message_media_fli_open_in.header = message_media_header;
+    message_media_fli_open_in.header_capacity = sizeof(message_media_header);
+    message_media_fli_open_in.primary_path_token = 0x0054df40u;
+    message_media_fli_open_in.fallback_path_token = 0x00715008u;
+    message_media_fli_open_in.open_hook = gpm2_boot_media_file_open4edbb0;
+    message_media_fli_open_in.read_hook = gpm2_boot_media_file_read4edbb0;
+    message_media_fli_open_in.seek_hook = gpm2_boot_media_file_seek4edbb0;
+    message_media_fli_open_in.close_hook = gpm2_boot_media_file_close4edbb0;
+    message_media_fli_open_in.user = &message_media_file;
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;
@@ -9478,6 +9547,7 @@ static void gpm2_boot_race_tick(void) {
     message_media_open_in.header_width = 320;
     message_media_open_in.header_height = 200;
     message_media_open_in.header_frame_count = 1;
+    message_media_open_in.fli_open = &message_media_fli_open_in;
     memset(message_palette_entries, 0, sizeof(message_palette_entries));
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
         gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);

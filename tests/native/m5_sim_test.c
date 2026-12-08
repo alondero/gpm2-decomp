@@ -15823,15 +15823,136 @@ static void test_race_message_display_tail52e910(void){
  CHECK(out.count_reset_events==0&&out.rectangle_update_calls==1&&out.empty_display_calls==1);
 }
 
+typedef struct {
+    int32_t open_calls;
+    int32_t read_calls;
+    int32_t seek_calls;
+    int32_t open_results[2];
+    char open_paths[2][200];
+    int32_t read_result;
+    uint16_t magic;
+    int32_t rate;
+    uint32_t first_frame_offset;
+    uint16_t width;
+    uint16_t height;
+    uint16_t frames;
+    uint32_t seek_args[3];
+    int32_t close_calls;
+} gpm2_test_media_file_fixture_t;
+
+static int32_t test_media_file_open(const char *path, void *user) {
+    gpm2_test_media_file_fixture_t *fixture = (gpm2_test_media_file_fixture_t *)user;
+    int32_t index = fixture->open_calls;
+    if (index < 2) strcpy_s(fixture->open_paths[index], sizeof(fixture->open_paths[index]), path);
+    fixture->open_calls++;
+    return fixture->open_results[index < 2 ? index : 1];
+}
+
+static int32_t test_media_file_read(uint8_t *destination, int32_t size, void *user) {
+    gpm2_test_media_file_fixture_t *fixture = (gpm2_test_media_file_fixture_t *)user;
+    fixture->read_calls++;
+    if (size != 0x80 || fixture->read_result != 0) return fixture->read_result;
+    memset(destination, 0, (size_t)size);
+    destination[4] = (uint8_t)fixture->magic;
+    destination[5] = (uint8_t)(fixture->magic >> 8);
+    test_put_u32(destination, 0x10, (uint32_t)fixture->rate);
+    test_put_u32(destination, 0x50, fixture->first_frame_offset);
+    destination[6] = (uint8_t)fixture->frames; destination[7] = (uint8_t)(fixture->frames >> 8);
+    destination[8] = (uint8_t)fixture->width; destination[9] = (uint8_t)(fixture->width >> 8);
+    destination[0x0a] = (uint8_t)fixture->height; destination[0x0b] = (uint8_t)(fixture->height >> 8);
+    return 0;
+}
+
+static int32_t test_media_file_seek(int32_t offset, int32_t origin, void *user) {
+    gpm2_test_media_file_fixture_t *fixture = (gpm2_test_media_file_fixture_t *)user;
+    fixture->seek_calls++;
+    fixture->seek_args[0] = (uint32_t)offset;
+    fixture->seek_args[1] = (uint32_t)origin;
+    return 0;
+}
+
+static void test_media_file_close(void *user) {
+    gpm2_test_media_file_fixture_t *fixture = (gpm2_test_media_file_fixture_t *)user;
+    fixture->close_calls++;
+}
+
+static void test_media_fli_open4edbb0(void) {
+    uint8_t header[0x88];
+    gpm2_test_media_file_fixture_t fixture;
+    gpm2_media_fli_open_in_t in;
+    gpm2_media_fli_open_out_t out;
+    memset(header, 0, sizeof(header));
+    memset(&fixture, 0, sizeof(fixture));
+    memset(&in, 0, sizeof(in));
+    fixture.open_results[0] = 0;
+    fixture.magic = 0xaf11;
+    fixture.rate = 5;
+    in.path = "flis\\x.fli";
+    in.prefix_715008 = "base\\";
+    in.header = header;
+    in.header_capacity = sizeof(header);
+    in.primary_path_token = 0x1111;
+    in.fallback_path_token = 0x2222;
+    in.open_hook = test_media_file_open;
+    in.read_hook = test_media_file_read;
+    in.seek_hook = test_media_file_seek;
+    in.close_hook = test_media_file_close;
+    in.user = &fixture;
+    CHECK(gpm2_media_fli_open4edbb0(&in, &out) == 0);
+    CHECK(fixture.open_calls == 1 && fixture.read_calls == 1 && fixture.seek_calls == 0);
+    CHECK(strcmp(fixture.open_paths[0], "flis\\x.fli") == 0 && out.fallback_used == 0);
+    CHECK(test_u32_at(header, 0x10) == 71 && test_u32_at(header, 0x50) == 0x80);
+    CHECK(test_u32_at(header, 0x84) == 0x1111 && out.close_calls == 0);
+
+    memset(header, 0, sizeof(header));
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = 0;
+    fixture.magic = 0xaf12;
+    fixture.rate = 5;
+    fixture.first_frame_offset = 0x200;
+    CHECK(gpm2_media_fli_open4edbb0(&in, &out) == 0);
+    CHECK(test_u32_at(header, 0x10) == 71 && test_u32_at(header, 0x50) == 0x200);
+    CHECK(fixture.seek_calls == 1 && fixture.seek_args[0] == 0x200 && fixture.seek_args[1] == 0);
+
+    memset(header, 0, sizeof(header));
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = -4;
+    fixture.open_results[1] = 0;
+    fixture.magic = 0xaf11;
+    fixture.rate = 5;
+    CHECK(gpm2_media_fli_open4edbb0(&in, &out) == 0);
+    CHECK(fixture.open_calls == 2 && out.fallback_used == 1);
+    CHECK(strcmp(fixture.open_paths[1], "base\\flis\\x.fli") == 0);
+    CHECK(test_u32_at(header, 0x84) == 0x2222);
+
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = -4;
+    fixture.open_results[1] = -4;
+    CHECK(gpm2_media_fli_open4edbb0(&in, &out) == -4 && out.close_calls == 0);
+
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = 0;
+    fixture.read_result = -6;
+    CHECK(gpm2_media_fli_open4edbb0(&in, &out) == -6 && out.close_calls == 1 && fixture.close_calls == 1);
+
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = 0;
+    fixture.magic = 0x1234;
+    CHECK(gpm2_media_fli_open4edbb0(&in, &out) == -2 && out.close_calls == 1 && fixture.close_calls == 1);
+}
+
 static void test_race_message_display_kinde52e910(void){
  uint8_t table[0x126];static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];static uint8_t teams[13*0xe78];
  char current[0x100];char expected[0x100];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
  uint16_t flags=0x100;uint32_t field66d3b8=1;uint32_t field638cf4=0;gpm2_race_frame_timer_stop_in_t timer_in;
  static uint8_t palette_entries[256*4];uint8_t field7153fc=1;uint32_t resume_flag=1;
  gpm2_ui_palette_rect_fill_in_t fill_in;gpm2_ui_window_region_update_in_t region_in;gpm2_ui_state_t ui_state;
- gpm2_media_state_t media_state;gpm2_media_play_open_in_t media_open;
- memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));memset(&fill_in,0,sizeof(fill_in));memset(&region_in,0,sizeof(region_in));memset(&ui_state,0,sizeof(ui_state));memset(&media_state,0,sizeof(media_state));memset(&media_open,0,sizeof(media_open));
- media_open.state=&media_state;media_open.backbuffer_6dacd0=1;media_open.open_result=0;media_open.decoder_result=1;media_open.palette_result=1;media_open.start_result=1;media_open.source_5b0480=1;media_open.header_width=320;media_open.header_height=200;media_open.header_frame_count=1;
+ gpm2_media_state_t media_state;gpm2_media_play_open_in_t media_open;gpm2_media_fli_open_in_t media_fli_open;
+ uint8_t media_header[0x88];gpm2_test_media_file_fixture_t media_file;
+ memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));memset(&fill_in,0,sizeof(fill_in));memset(&region_in,0,sizeof(region_in));memset(&ui_state,0,sizeof(ui_state));memset(&media_state,0,sizeof(media_state));memset(&media_open,0,sizeof(media_open));memset(&media_fli_open,0,sizeof(media_fli_open));memset(media_header,0,sizeof(media_header));memset(&media_file,0,sizeof(media_file));
+ media_file.magic=0xaf11;media_file.rate=5;media_file.width=320;media_file.height=200;media_file.frames=5;
+ media_fli_open.path="template.fli";media_fli_open.prefix_715008="base\\";media_fli_open.header=media_header;media_fli_open.header_capacity=sizeof(media_header);media_fli_open.primary_path_token=0x1111;media_fli_open.fallback_path_token=0x2222;media_fli_open.open_hook=test_media_file_open;media_fli_open.read_hook=test_media_file_read;media_fli_open.seek_hook=test_media_file_seek;media_fli_open.user=&media_file;
+ media_open.state=&media_state;media_open.backbuffer_6dacd0=1;media_open.open_result=0;media_open.decoder_result=1;media_open.palette_result=1;media_open.start_result=1;media_open.source_5b0480=1;media_open.header_width=320;media_open.header_height=200;media_open.header_frame_count=1;media_open.fli_open=&media_fli_open;
  palette_entries[10*4]=1;palette_entries[10*4+1]=2;palette_entries[10*4+2]=3;
  fill_in.system_palette_entries=palette_entries;fill_in.field_713cf4=1;fill_in.wing_target_6f7380=2;fill_in.create_brush_result=3;fill_in.delete_object_result=1;
  region_in.mode_6e9328=0xb;region_in.strncmp_result=1;region_in.field_7153fc=&field7153fc;
@@ -15850,6 +15971,8 @@ static void test_race_message_display_kinde52e910(void){
  CHECK(out.kinde_timer_stop_calls==1&&field66d3b8==0&&field638cf4==1&&(flags&0x100)==0);
  CHECK(out.media_open_calls==1&&out.media_copy_writes==1&&out.media_close_calls==0);
  CHECK(out.media_open.start_calls==1&&media_state.width_5b04b8==0x114&&media_state.height_5b04c4==0x24&&media_state.tick_5b03dc==100&&media_state.callback_5b047c==0x52f3b0);
+ CHECK(out.media_open.fli_open_calls==1&&out.media_open.fli_open_result==0&&strcmp(media_file.open_paths[0],expected)==0);
+ CHECK(media_state.header_width_5b08d0==320&&media_state.header_height_5b0a84==200&&media_state.frame_count_5b08dc==5);
  CHECK(strcmp(current,expected)==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0);
  media_open.start_result=0;current[0]=0;test_put_s16(table,0x5c,1);flags=0;field66d3b8=1;field638cf4=0;fill_in.delete_object_result=0;
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
@@ -16302,14 +16425,6 @@ static void test_wave245_frame_decode_and_timer(void){
 static void test_wave244_blit_and_offset(void){
  {gpm2_blit_select_in_t in;gpm2_blit_select_out_t out;memset(&in,0,sizeof(in));in.obj_713cf4=1;in.window_5b03e0=0x10;in.width_5b08d0=3;in.height_5b0a84=4;in.x_5b04b8=5;in.y_5b04c4=6;in.target_6dacd0=7;in.flags_5b04bc=1;gpm2_blit_select(&in,&out);CHECK(out.map_events==1&&out.kind==0x6a&&out.args[0]==7&&out.args[1]==5&&out.args[2]==6&&out.args[3]==6&&out.args[4]==8&&out.args[5]==0x10&&out.args[8]==3&&out.args[9]==4);in.flags_5b04bc=2;memset(&out,0,sizeof(out));gpm2_blit_select(&in,&out);CHECK(out.kind==0x6a&&out.args[1]==0&&out.args[3]==0x280&&out.args[4]==0x1cc);in.flags_5b04bc=0;memset(&out,0,sizeof(out));gpm2_blit_select(&in,&out);CHECK(out.kind==0x52&&out.args[0]==7&&out.args[3]==3&&out.args[4]==4);}
  {gpm2_offset_update_in_t in;gpm2_offset_update_out_t out;memset(&in,0,sizeof(in));in.base50=100;in.read0=23;in.validate_result=0;gpm2_offset_update(&in,&out);CHECK(out.import_events==1&&out.validate_events==1&&out.field54==123&&out.result==0);in.validate_result=-4;memset(&out,0,sizeof(out));gpm2_offset_update(&in,&out);CHECK(out.result==-4&&out.field54==0);}
-}
-
-static void test_wave243_record_validate(void){
- {uint8_t rec[0x100];gpm2_record_validate_in_t in;gpm2_record_validate_out_t out;memset(rec,0,sizeof(rec));rec[4]=0x12;rec[5]=0xaf;rec[0x10]=7;memset(&in,0,sizeof(in));in.lookup1_result=0;in.validate_result=0;in.value_5b03e4=0x777;gpm2_record_validate(rec,"abc",&in,&out);CHECK(out.lookup_calls==1&&out.prefix_events==0&&out.validate_events==1&&out.cleanup_events==0&&out.import720614_events==1&&out.result==0&&out.stored_path_adjusted==0&&rec[0x10]==100);}
- {uint8_t rec[0x100];gpm2_record_validate_in_t in;gpm2_record_validate_out_t out;memset(rec,0,sizeof(rec));rec[4]=0x11;rec[5]=0xaf;rec[0x10]=7;memset(&in,0,sizeof(in));in.lookup1_result=0;in.validate_result=0;gpm2_record_validate(rec,"abc",&in,&out);CHECK(out.import720614_events==0&&out.result==0&&rec[0x50]==0x80&&rec[0x10]==100);}
- {uint8_t rec[0x100];gpm2_record_validate_in_t in;gpm2_record_validate_out_t out;memset(rec,0,sizeof(rec));rec[4]=1;memset(&in,0,sizeof(in));in.lookup1_result=0;in.validate_result=0;gpm2_record_validate(rec,"abc",&in,&out);CHECK(out.result==-2&&out.cleanup_events==1);}
- {uint8_t rec[0x100];gpm2_record_validate_in_t in;gpm2_record_validate_out_t out;memset(rec,0,sizeof(rec));memset(&in,0,sizeof(in));in.lookup1_result=-1;in.lookup2_result=-5;gpm2_record_validate(rec,"abc",&in,&out);CHECK(out.lookup_calls==2&&out.prefix_events==1&&out.validate_events==0&&out.cleanup_events==0&&out.result==-5);}
- {uint8_t rec[0x100];gpm2_record_validate_in_t in;gpm2_record_validate_out_t out;memset(rec,0,sizeof(rec));memset(&in,0,sizeof(in));in.lookup1_result=0;in.validate_result=-3;gpm2_record_validate(rec,"abc",&in,&out);CHECK(out.result==-3&&out.cleanup_events==1);}
 }
 
 static void test_wave242_rle_dispatch(void){
@@ -20950,6 +21065,7 @@ int main(void) {
     test_driver_name_lookup4087b0();
     test_race_message_display_text52e910();
     test_race_message_display_generic52e910();
+    test_media_fli_open4edbb0();
     test_race_message_display_kinde52e910();
     test_race_message_display_tail52e910();
     test_race_message_display_head52e910();
@@ -20981,7 +21097,6 @@ int main(void) {
     test_wave246_config_loader();
     test_wave245_frame_decode_and_timer();
     test_wave244_blit_and_offset();
-    test_wave243_record_validate();
     test_wave242_rle_dispatch();
     test_wave241_rle_word_parser();
     test_wave240_rle_parsers();

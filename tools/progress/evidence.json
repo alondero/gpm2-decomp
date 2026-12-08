@@ -12486,11 +12486,11 @@
   "004a9310": {
     "area": "User interface",
     "doc": "RACE-CAR-STATE.md",
-    "pin": "test_wave392_small_frontier_bytes",
+    "pin": "test_network_car_packet4a9310_bytes",
     "source": [
       "m5_race.c",
       "gpm2_network_car_packet4a9310",
-      "test_wave392_small_frontier"
+      "test_m6_network_car_packet4a9310"
     ],
     "title": "network car packet construction"
   },
@@ -17282,14 +17282,14 @@
   },
   "004edbb0": {
     "area": "Race simulation",
-    "doc": "RACE-CAR-STATE.md",
-    "pin": "test_wave243_record_validate_bytes",
+    "doc": "FLI-PLAYER.md",
+    "pin": "test_media_fli_open4edbb0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_record_validate",
-      "test_wave243_record_validate"
+      "gpm2_media_fli_open4edbb0",
+      "test_media_fli_open4edbb0"
     ],
-    "title": "Record validation routine"
+    "title": "FLI/FLC file and header opening"
   },
   "004edd10": {
     "area": "Race simulation",
