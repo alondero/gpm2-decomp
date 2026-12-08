@@ -9636,6 +9636,8 @@ static void gpm2_boot_race_tick(void) {
     static uint8_t message_media_header[0x88];
     static gpm2_boot_media_file4edbb0_t message_media_file;
     static uint8_t message_palette_entries[256 * 4];
+    static uint8_t message_media_frame_header[16];
+    static uint8_t message_media_chunk_data[0x10000];
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9706,6 +9708,9 @@ static void gpm2_boot_race_tick(void) {
     message_media_first_frame_in.memory_result = 0;
     message_media_first_frame_in.decode_result = 0;
     message_media_first_frame_in.dispatch_result = 0;
+    message_media_first_frame_in.frame_header = message_media_frame_header;
+    message_media_first_frame_in.chunk_data = message_media_chunk_data;
+    message_media_first_frame_in.chunk_capacity = sizeof(message_media_chunk_data);
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;

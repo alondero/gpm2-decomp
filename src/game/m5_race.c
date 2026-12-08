@@ -12484,6 +12484,10 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
     st->active_5b04ac = 1;
     if (in->first_frame_decode != 0) {
         gpm2_frame_decode_in_t decode_in = *in->first_frame_decode;
+        if (decode_in.read_hook == 0 && in->fli_open != 0) {
+            decode_in.read_hook = in->fli_open->read_hook;
+            decode_in.user = in->fli_open->user;
+        }
         decode_in.frame_5b04ac = st->active_5b04ac;
         decode_in.blit_flags = (uint8_t)in->flags;
         if (in->sound_open != 0 && in->sound_open->state != 0) {
@@ -13383,13 +13387,17 @@ void gpm2_offset_update(const gpm2_offset_update_in_t *in,gpm2_offset_update_out
 }
 
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out){
- int32_t result;uint32_t header0;uint32_t header1;if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;out->validate_events=1;result=in->validate_result;if(result<0){out->result=result;return;}
+ int32_t result;uint32_t header0;uint32_t header1;int32_t chunk_size;if(!in||!out)return;memset(out,0,sizeof(*out));out->frame_out=in->frame_5b04ac;out->validate_events=1;
+ if(in->read_hook!=0&&in->frame_header!=0)result=in->read_hook(in->frame_header,0x10,in->user);else result=in->validate_result;
+ if(result<0){out->result=result;return;}
  header0=in->header0;header1=in->header1;
  if(in->frame_header!=0){header0=race_record_read_u32(in->frame_header,0);header1=race_record_read_u32(in->frame_header,4);}
  if((header1&0xffff)!=0xf1fa){out->result=-3;return;}
- if((int32_t)(header0-0x10)>0){
-  out->memory_events=1;result=in->memory_result;
-  if(result>=0){out->decode_events=1;result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){gpm2_rle_dispatch(in->frame_header,in->chunk_data,&out->dispatch);result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
+ chunk_size=(int32_t)(header0-0x10);
+ if(chunk_size>0){
+  out->memory_events=1;
+  if(in->chunk_data!=0)result=(in->chunk_capacity==0||(uint32_t)chunk_size<=in->chunk_capacity)?0:-5;else result=in->memory_result;
+  if(result>=0){out->decode_events=1;if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){gpm2_rle_dispatch(in->frame_header,in->chunk_data,&out->dispatch);result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
   out->free_events=1;
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
