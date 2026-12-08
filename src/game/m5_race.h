@@ -1325,6 +1325,7 @@ typedef struct {
     gpm2_file_block_hook52e910 file_block_hook;
     void *file_block_user;
     const gpm2_ui_blit_in_t *sprite_blit;
+    const gpm2_ui_window_blit_in_t *rectangle_blit;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1387,6 +1388,7 @@ typedef struct {
     gpm2_file_block_hook52e910 file_block_hook;
     void *file_block_user;
     const gpm2_ui_blit_in_t *sprite_blit;
+    const gpm2_ui_window_blit_in_t *rectangle_blit;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1402,6 +1404,9 @@ typedef struct {
     uint32_t next_display_tick;
     int32_t count_reset_events;
     int32_t rectangle_update_calls;
+    int32_t rectangle_forward_calls;
+    int32_t rectangle_window_blit_calls;
+    uint32_t rectangle_window_handle;
     int32_t kindb_helper_calls;
     int32_t kinde_redraw_calls;
     int32_t kinde_fac0_calls;

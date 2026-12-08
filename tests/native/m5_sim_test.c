@@ -15769,7 +15769,7 @@ static void test_race_message_display_tail52e910(void){
  test_put_u32(table,0x58,0x11223344);test_put_s16(table,0x5c,0);
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
  CHECK(test_u32_at(table,0x58)==0x11223344&&test_s16_at(table,0x5c)==0);
- CHECK(out.count_reset_events==0&&out.rectangle_update_calls==1&&out.empty_display_calls==2);
+ CHECK(out.count_reset_events==0&&out.rectangle_update_calls==1&&out.empty_display_calls==1);
 }
 
 static void test_race_message_display_kinde52e910(void){
@@ -15878,6 +15878,20 @@ static int32_t test_message_file_block_hook52e910(const char *filename,uint8_t *
  return 1;
 }
 
+typedef struct {
+ int32_t calls;
+ int32_t x;
+ int32_t y;
+ int32_t width;
+ int32_t height;
+} test_rectangle_present_state52e910_t;
+
+static void test_rectangle_present_hook52e910(uint32_t dc,int32_t x,int32_t y,int32_t width,int32_t height,uint32_t source,int32_t source_x,int32_t source_y,void *user){
+ test_rectangle_present_state52e910_t *state=(test_rectangle_present_state52e910_t *)user;
+ (void)dc;(void)source;(void)source_x;(void)source_y;
+ state->calls++;state->x=x;state->y=y;state->width=width;state->height=height;
+}
+
 static void test_race_message_display_text52e910(void){
  uint8_t table[0x126];static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];static uint8_t teams[13*0xe78];
  uint8_t driver_meta[2*0xae];static uint8_t driver_names[80*0x15];static uint8_t driver_fallback[300*0x14];
@@ -15885,12 +15899,14 @@ static void test_race_message_display_text52e910(void){
  static uint8_t fontgsm[0xe000];static uint8_t mc_mono[62000];static uint8_t mc_mono2[62000];
  uint8_t render_mode=0;gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
  gpm2_ui_text_render_in_t text_in;gpm2_ui_glyph_blit_in_t glyph_in;gpm2_ui_raster_in_t raster_in;gpm2_ui_blit_in_t blit_in;
+ gpm2_ui_window_blit_in_t window_blit_in;static uint8_t window_records[GPM2_UI_RECORD_STRIDE];test_rectangle_present_state52e910_t present;
  static uint8_t graphics_object[0x9790];test_message_file_block_state52e910_t blocks;
  memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(&in,0,sizeof(in));
  memset(driver_meta,0,sizeof(driver_meta));memset(driver_names,0,sizeof(driver_names));memset(driver_fallback,0,sizeof(driver_fallback));
  memset(team_names,0,sizeof(team_names));memset(framebuffer,0,sizeof(framebuffer));memset(graphics_object,0,sizeof(graphics_object));memset(&blocks,0,sizeof(blocks));memset(&blit_in,0,sizeof(blit_in));
  memset(fontgsm,0x0f,sizeof(fontgsm));memset(mc_mono,0x0f,sizeof(mc_mono));memset(mc_mono2,0x0f,sizeof(mc_mono2));
  memset(&text_in,0,sizeof(text_in));memset(&glyph_in,0,sizeof(glyph_in));memset(&raster_in,0,sizeof(raster_in));
+ memset(&window_blit_in,0,sizeof(window_blit_in));memset(window_records,0,sizeof(window_records));memset(&present,0,sizeof(present));
  driver_meta[0]=3;driver_meta[0x68]=7;driver_names[3*0x15]='D';team_names[2*20]='A';
  test_put_s16(cars[0],0x22,0);test_put_s16(cars[0],0x24,1);teams[1*0xe78]=2;teams[1*0xe78+3]=3;
  glyph_in.framebuffer=framebuffer;glyph_in.framebuffer_size=sizeof(framebuffer);
@@ -15909,6 +15925,11 @@ static void test_race_message_display_text52e910(void){
  blit_in.source_base=graphics_object;blit_in.source_size=sizeof(graphics_object);
  in.graphics_object713cf0=graphics_object;in.graphics_object_capacity=sizeof(graphics_object);
  in.file_block_hook=test_message_file_block_hook52e910;in.file_block_user=&blocks;in.sprite_blit=&blit_in;
+ test_put_u32(window_records,0x0c,0x5150);
+ window_blit_in.selected_window_index=0;window_blit_in.ui_records=window_records;window_blit_in.ui_record_count=1;
+ window_blit_in.field_713cf4=1;window_blit_in.wing_source_6f7380=2;window_blit_in.getdc_result=3;
+ window_blit_in.bitblt_hook=test_rectangle_present_hook52e910;window_blit_in.bitblt_user=&present;
+ in.rectangle_blit=&window_blit_in;
  test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,6);
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
  CHECK(out.render_team_name==team_names+2*20);
@@ -15925,6 +15946,8 @@ static void test_race_message_display_text52e910(void){
  CHECK(out.portrait_blit_writes==0x1000&&out.team_blit_writes==0xf00);
  CHECK(framebuffer[0xa6*GPM2_UI_FRAMEBUFFER_WIDTH+0x213]==0x5a);
  CHECK(framebuffer[0xab*GPM2_UI_FRAMEBUFFER_WIDTH+0x119]==0x5a);
+ CHECK(out.rectangle_forward_calls==1&&out.rectangle_window_blit_calls==1&&out.rectangle_window_handle==0x5150);
+ CHECK(present.calls==1&&present.x==0x115&&present.y==0x25&&present.width==0x140&&present.height==0xc8);
 }
 
 static void test_race_message_display_generic52e910(void){
@@ -15998,7 +16021,7 @@ static void test_race_message_display_head52e910(void){
  CHECK(out.record_index==1&&out.message_kind==6&&out.car_index==3&&out.other_index==4&&out.tick==50);
  CHECK(out.dispatch_entered==1&&out.empty_display_calls==0);
  test_put_s16(table,0x5c,0);gpm2_race_message_display52e910(&in,&out);
- CHECK(out.count_before==0&&out.count_after==0&&out.empty_display_calls==2&&out.dispatch_entered==0);
+ CHECK(out.count_before==0&&out.count_after==0&&out.empty_display_calls==1&&out.dispatch_entered==0);
  test_put_s16(table,0x5c,2);test_put_s16(table,0x06,0);gpm2_race_message_display52e910(&in,&out);
  CHECK(out.count_after==0&&out.empty_display_calls==0&&out.dispatch_entered==0);
  test_put_s16(table,0x06,1);in.mode_byte6e8ef0=2;gpm2_race_message_display52e910(&in,&out);

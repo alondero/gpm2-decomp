@@ -667,6 +667,16 @@ int32_t gpm2_ui_rectangle_blit_forward(int32_t arg1,
                                        int32_t arg4,
                                        gpm2_ui_rectangle_blit_forward_out_t *out);
 
+typedef void (*gpm2_ui_bitblt_hook)(uint32_t device_context,
+                                    int32_t x,
+                                    int32_t y,
+                                    int32_t width,
+                                    int32_t height,
+                                    uint32_t source_context,
+                                    int32_t source_x,
+                                    int32_t source_y,
+                                    void *user);
+
 typedef struct {
     int32_t selected_window_index;
     const uint8_t *ui_records;
@@ -675,6 +685,8 @@ typedef struct {
     uint32_t wing_source_6f7380;
     uint32_t getdc_result;
     const gpm2_ui_palette_select_in_t *palette_select;
+    gpm2_ui_bitblt_hook bitblt_hook;
+    void *bitblt_user;
 } gpm2_ui_window_blit_in_t;
 
 typedef struct {
@@ -693,11 +705,13 @@ typedef struct {
     uint32_t releasedc_args[2];
 } gpm2_ui_window_blit_out_t;
 
-/* FUN_004f8630 controlled window blit helper. A negative signed selected
-   window index exits. Otherwise record offset +0x0c is read through the
-   21,850-byte record stride, GetDC/ReleaseDC and WinGBitBlt are counted as
-   controlled boundaries, and FUN_00408740(dc,0x00713cf4,0) is counted between
-   them. getdc_result injects the controlled GetDC return value. */
+/* FUN_004f8630 window blit helper. A negative signed selected window index
+   exits. Otherwise record offset +0x0c is read through the 21,850-byte record
+   stride, GetDC/ReleaseDC remain counted platform boundaries, and
+   FUN_00408740(dc,0x00713cf4,0) is counted between them. WinGBitBlt is counted
+   at its byte-pinned argument point; when supplied, bitblt_hook executes the
+   platform bit-block transfer there before the counted release.
+   getdc_result injects the controlled GetDC return value. */
 int32_t gpm2_ui_window_blit(int32_t x,
                             int32_t y,
                             int32_t width,

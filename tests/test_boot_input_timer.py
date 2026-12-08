@@ -4443,6 +4443,10 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
             ln for ln in text.splitlines() if "race_message_asset52e910 file=resulcar.edy" in ln
         )
         assert "race_message_image52e910" in text and "draws=1" in text and "rectangle=1" in text
+        present_lines = [ln for ln in text.splitlines() if "race_message_present52e910" in ln]
+        assert any("x=277" in ln and "y=37" in ln and "width=320" in ln and "height=200" in ln for ln in present_lines), (
+            f"first-finisher display did not present its genuine rectangle chain: {present_lines[-3:]}"
+        )
         image_decode_lines = [ln for ln in text.splitlines() if "race_message_image_decode52e910" in ln]
         assert any(r"file=tvs\end" in ln and " result=1 " in ln for ln in image_decode_lines), image_decode_lines[-3:]
         wear_lines = [ln for ln in text.splitlines() if "race_raw_wear " in ln]

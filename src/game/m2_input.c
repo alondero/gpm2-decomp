@@ -9364,6 +9364,24 @@ static int32_t gpm2_boot_message_file_block52e910(const char *filename, uint8_t 
     return 1;
 }
 
+static void gpm2_boot_message_present52e910(uint32_t device_context,
+                                             int32_t x,
+                                             int32_t y,
+                                             int32_t width,
+                                             int32_t height,
+                                             uint32_t source_context,
+                                             int32_t source_x,
+                                             int32_t source_y,
+                                             void *user) {
+    (void)device_context;
+    (void)source_context;
+    (void)source_x;
+    (void)source_y;
+    gpm2_platform_present((gpm2_platform_t *)user, x, y, width, height);
+    gpm2_input_tracef("race_message_present52e910 x=%d y=%d width=%d height=%d genuine=FUN_004f8630",
+                      x, y, width, height);
+}
+
 static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text_in,
                                                    gpm2_ui_glyph_blit_in_t *glyph_in,
                                                    gpm2_ui_raster_in_t *raster_in) {
@@ -9415,6 +9433,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_glyph_blit_in_t message_glyph_in;
     gpm2_ui_raster_in_t message_raster_in;
     gpm2_ui_blit_in_t message_blit_in;
+    gpm2_ui_window_blit_in_t message_window_blit_in;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9440,6 +9459,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_glyph_in, 0, sizeof(message_glyph_in));
     memset(&message_raster_in, 0, sizeof(message_raster_in));
     memset(&message_blit_in, 0, sizeof(message_blit_in));
+    memset(&message_window_blit_in, 0, sizeof(message_window_blit_in));
     (void)gpm2_boot_message_text_input52e910(&message_text_in, &message_glyph_in, &message_raster_in);
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));
@@ -9532,6 +9552,15 @@ static void gpm2_boot_race_tick(void) {
         message_blit_in.source_base = display_in.graphics_object713cf0;
         message_blit_in.source_size = display_in.graphics_object_capacity;
         display_in.sprite_blit = &message_blit_in;
+        message_window_blit_in.selected_window_index = (int32_t)gpm2_input.dword71b33c;
+        message_window_blit_in.ui_records = gpm2_input.ui_window_records;
+        message_window_blit_in.ui_record_count = 7;
+        message_window_blit_in.field_713cf4 = 1;
+        message_window_blit_in.wing_source_6f7380 = 1;
+        message_window_blit_in.getdc_result = 1;
+        message_window_blit_in.bitblt_hook = gpm2_boot_message_present52e910;
+        message_window_blit_in.bitblt_user = gpm2_input.state->platform;
+        display_in.rectangle_blit = &message_window_blit_in;
     }
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
@@ -9771,6 +9800,7 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.file_block_hook = gpm2_boot_message_file_block52e910;
         lap_message_history_in.file_block_user = gpm2_input.loader;
         lap_message_history_in.sprite_blit = display_in.sprite_blit;
+        lap_message_history_in.rectangle_blit = display_in.rectangle_blit;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -10037,10 +10067,6 @@ static void gpm2_boot_race_tick(void) {
                           gpm2_input.race_tick_count,
                           out.clock_message_display_image_draw_calls + out.lap_message_image_draw_calls,
                           out.clock_message_display_rectangle_update_calls + out.lap_message_rectangle_update_calls);
-    }
-    if ((out.clock_message_display_rectangle_update_calls != 0 ||
-         out.lap_message_rectangle_update_calls != 0) && gpm2_input.state != 0) {
-        gpm2_platform_present(gpm2_input.state->platform, 0x115, 0x25, 0x140, 0xc8);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",

@@ -4150,6 +4150,29 @@ static int32_t race_message_display_text52e910(const char *text,
     return 1;
 }
 
+static int32_t race_message_display_rectangle52e910(const gpm2_race_message_display52e910_in_t *in,
+                                                        gpm2_race_message_display52e910_out_t *out) {
+    gpm2_ui_rectangle_blit_forward_out_t forward_out;
+    gpm2_ui_window_blit_out_t window_out;
+    int32_t result;
+    result = gpm2_ui_rectangle_blit_forward(0x115, 0x25, 0x140, 0xc8, &forward_out);
+    if (result < 0) {
+        return -1;
+    }
+    out->rectangle_update_calls++;
+    out->rectangle_forward_calls++;
+    if (in->rectangle_blit != 0) {
+        result = gpm2_ui_window_blit(0x115, 0x25, 0x140, 0xc8,
+                                     in->rectangle_blit, &window_out);
+        if (result < 0) {
+            return -1;
+        }
+        out->rectangle_window_blit_calls = window_out.bitblt_calls;
+        out->rectangle_window_handle = window_out.record_handle;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
                                         gpm2_race_message_display52e910_out_t *out) {
     int16_t count;
@@ -4166,9 +4189,8 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
     count = race_record_read_s16(in->table, 0x5c);
     out->count_before = count;
     if (count == 0) {
-        out->empty_display_calls = 2;
-        out->rectangle_update_calls = 1;
-        return 1;
+        out->empty_display_calls = 1;
+        return race_message_display_rectangle52e910(in, out);
     }
     if (count < 0 || count > 19) {
         return -1;
@@ -4385,8 +4407,7 @@ int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in
         race_record_write_s16(in->table, 0x5c, 1);
         out->count_reset_events++;
     }
-    out->rectangle_update_calls++;
-    return 1;
+    return race_message_display_rectangle52e910(in, out);
 }
 
 int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
@@ -4466,6 +4487,7 @@ int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
         display_in.file_block_hook = in->file_block_hook;
         display_in.file_block_user = in->file_block_user;
         display_in.sprite_blit = in->sprite_blit;
+        display_in.rectangle_blit = in->rectangle_blit;
         out->consumer_calls++;
         if (gpm2_race_message_display52e910(&display_in, &display_out) < 0) {
             return -1;

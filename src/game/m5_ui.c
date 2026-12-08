@@ -1852,6 +1852,10 @@ int32_t gpm2_ui_window_blit(int32_t x,
     out->bitblt_args[5] = (int32_t)in->wing_source_6f7380;
     out->bitblt_args[6] = x;
     out->bitblt_args[7] = y;
+    if (in->bitblt_hook != 0) {
+        in->bitblt_hook(in->getdc_result, x, y, width, height,
+                        in->wing_source_6f7380, x, y, in->bitblt_user);
+    }
     out->releasedc_calls = 1;
     out->releasedc_args[0] = handle;
     out->releasedc_args[1] = in->getdc_result;
