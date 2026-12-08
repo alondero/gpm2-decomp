@@ -4087,6 +4087,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         assert "race_session_race_init applied=1 active=26 inactive=13" in text, "FUN_00486220 race initialization did not run"
         assert "race_state0f_transition" in text, "formation state 0x0f never reached driving state 8 through the movement tile tail"
         assert "race_collision_interaction flag=1" in text, "live collision scanning never received the genuine DAT_0066d40a interaction gate"
+        assert "race_post_collision_inputs" in text and "drivers=78" in text, "post-collision resolution never received oracle-layout driver and overtake backing"
         pace_lines = [ln for ln in text.splitlines() if "race_pace_inputs" in ln]
         assert pace_lines, "the movement hook never exposed genuine FUN_00494890 input wiring"
         pace = re.search(r"car=0 pace=(-?\d+) mod=(-?\d+) quickness=(\d+) overtaking=(\d+) morale=(\d+) push=(\d+) heat=(\d+)", pace_lines[0])

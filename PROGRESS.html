@@ -33,7 +33,7 @@ This page is updated at the end of every working session; treat it as the narrat
 
 <div class="latest">
 <h2>Latest update — milestone 6 in progress</h2>
-<p><strong>Milestone 6 (race simulation global integration) is STARTED, not complete:</strong> the bootable shell now composes genuine live-race frame slices across weather setup, ordering, participation eligibility, repeated movement accumulation, mode-four incident randomness and player-pit queue processing.</p>
+<p><strong>Milestone 6 (race simulation global integration) is STARTED, not complete:</strong> the bootable shell now composes genuine live-race frame slices across weather setup, ordering, participation eligibility, repeated movement accumulation, mode-four incident randomness, player-pit queue processing and post-collision overtake resolution.</p>
 <ul>
 <li>Weekend entry performs the genuine <code>FUN_00480090</code> weather/session-state head: counters zeroed, volatility 20, MSVC <code>rand()</code> scaling, target weather copied to display weather.</li>
 <li>The running frame scans active cars through genuine reconstruction, sorts global car order through <code>FUN_004abed0</code>, deploys the safety car through the oracle random gates and reaches safety commentary in executable coverage.</li>
@@ -102,6 +102,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>Post-collision composition integrated: live contact resolution now uses genuine dynamic pace comparison, driver byte lanes and oracle overtake-count backing</td></tr>
 <tr><td><code>pending</code></td><td>Collision interaction gate integrated: DAT_0066d40a now enables the live collision scan/probe and oracle sticky-contact backing is wired</td></tr>
 <tr><td><code>pending</code></td><td>Positive queue branch integrated: the live frame tail now composes the genuine timer-stop, network notice/message and local first-car removal branch instead of a shell-specific scan</td></tr>
 <tr><td><code>pending</code></td><td>Network active-car packet integrated: byte-pinned FUN_004a9310 scans active qualifying cars into the count-first type-0x61 payload and composes the independent weather action-0x66 tail when the release rotation completes at the proven frame call site</td></tr>

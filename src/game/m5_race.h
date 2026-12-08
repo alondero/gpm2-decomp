@@ -1955,6 +1955,8 @@ typedef struct {
     int32_t other_pace;
     int8_t right_driver_byte;
     int8_t left_driver_byte;
+    const uint8_t *driver_records;
+    uint32_t driver_record_count;
     uint8_t *overtake_in_progress;
     uint8_t *zero_flags;
     gpm2_race_incident_hook incident_hook;

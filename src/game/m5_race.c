@@ -8065,6 +8065,8 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
     int16_t other_order;
     int16_t marker;
     int32_t maneuver_open;
+    int8_t right_driver_byte;
+    int8_t left_driver_byte;
 
     memset(out, 0, sizeof(*out));
     if (in == 0 || rng == 0 || in->overtake_in_progress == 0 || in->zero_flags == 0 ||
@@ -8074,6 +8076,16 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
     }
     self_car = cars[self_index];
     other_car = cars[other_index];
+    right_driver_byte = in->right_driver_byte;
+    left_driver_byte = in->left_driver_byte;
+    if (in->driver_records != 0) {
+        int32_t driver = race_record_read_s16(self_car, 0x22);
+        if (driver >= 0 && (uint32_t)driver < in->driver_record_count) {
+            const uint8_t *record = in->driver_records + driver * 174;
+            right_driver_byte = (int8_t)record[0x10];
+            left_driver_byte = (int8_t)record[0x14];
+        }
+    }
     self_order = race_record_read_s16(self_car, 0x0c);
     other_order = race_record_read_s16(other_car, 0x0c);
 
@@ -8122,7 +8134,7 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
                 int32_t heading = race_record_read_s16(self_car, 0x0a);
                 uint32_t packed = gpm2_race_lateral_move(x, y, heading, delta);
                 int32_t driver_byte = marker == 0x71 ?
-                                      in->right_driver_byte : in->left_driver_byte;
+                                      right_driver_byte : left_driver_byte;
 
                 race_record_write_s16(self_car, 0x00, (int16_t)(packed & 0xffffu));
                 race_record_write_s16(self_car, 0x02, (int16_t)((packed >> 16) & 0xffffu));
@@ -9126,8 +9138,15 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
                 if (other_index < 0 && in->collision_scan->last_collision_index != 0) {
                     other_index = *in->collision_scan->last_collision_index;
                 }
+                gpm2_race_post_collision_in_t post_copy = *in->post_collision;
+                post_copy.self_pace = tick_pace;
+                if (other_index >= 0 && other_index < GPM2_RACE_CAR_COUNT &&
+                    in->movement_pace_hook != 0) {
+                    post_copy.other_pace = in->movement_pace_hook(cars[other_index], other_index,
+                                                                  in->movement_pace_user);
+                }
                 if (!gpm2_race_post_collision_resolution(cars, self_index, other_index,
-                                                         old_position, in->post_collision,
+                                                         old_position, &post_copy,
                                                          rng, &out->post_collision)) {
                     return -1;
                 }

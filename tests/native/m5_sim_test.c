@@ -8833,6 +8833,12 @@ static int32_t wave13_lap_hook(int32_t car_index, void *user) {
     return 7;
 }
 
+static int32_t wave13_dynamic_pace_hook(uint8_t *car, int32_t car_index, void *user) {
+    (void)car;
+    (void)user;
+    return car_index == 0 ? 4000 : 5000;
+}
+
 static void test_wave13_normal_driving_tick_prefix(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
@@ -8950,6 +8956,22 @@ static void test_wave13_normal_driving_tick_prefix(void) {
     CHECK(test_s16_at(cars[0], 0x00) == 109);
     CHECK(test_s16_at(cars[0], 0x6c) == 1000);
     CHECK(post_in_progress == 1);
+
+    post_in_progress = 0;
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x68, 0);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    test_put_s16(cars[0], 0x00, 100);
+    test_put_s16(cars[0], 0x02, 100);
+    post.self_pace = 5000;
+    post.other_pace = 4000;
+    in.movement_pace_hook = wave13_dynamic_pace_hook;
+    gpm2_msvc_srand(&rng, 1);
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == 2);
+    CHECK(out.post_collision.action == GPM2_POST_COLLISION_BLOCKED);
+    in.movement_pace_hook = 0;
     in.post_collision = 0;
 
     memset(cars[1], 0, sizeof(cars[1]));

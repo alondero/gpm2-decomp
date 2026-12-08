@@ -195,6 +195,7 @@ typedef struct {
     uint32_t race_track_mask;
     int8_t race_driver_collision_bytes[GPM2_RACE_CAR_COUNT];
     uint8_t race_zero_flags[GPM2_RACE_CAR_COUNT];
+    uint8_t race_overtake_in_progress;
     int16_t race_lap_current_record;
     int16_t race_lap_total_record;
     uint8_t race_lap_order_bytes[GPM2_RACE_CAR_COUNT];
@@ -9273,6 +9274,8 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_collision_scan_in_t scan;
     static gpm2_race_driver_speed_in_t speed_in;
     static gpm2_race_mode4_predispatch_in_t mode4_in;
+    static gpm2_race_post_collision_in_t post_collision_in;
+    static int32_t post_collision_inputs_traced;
     memset(&scan, 0, sizeof(scan));
     scan.session_mode = (uint8_t)gpm2_input.byte66dc37;
     scan.car_count = (int32_t)gpm2_input.word66d26a;
@@ -9350,6 +9353,20 @@ static void gpm2_boot_race_tick(void) {
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
+    memset(&post_collision_in, 0, sizeof(post_collision_in));
+    post_collision_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+    post_collision_in.threshold = gpm2_input.race_movement_threshold;
+    post_collision_in.driver_records = &gpm2_input.driver_records[0][0];
+    post_collision_in.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
+    post_collision_in.overtake_in_progress = &gpm2_input.race_overtake_in_progress;
+    post_collision_in.zero_flags = gpm2_input.race_zero_flags;
+    normal_in.post_collision = &post_collision_in;
+    if (!post_collision_inputs_traced) {
+        post_collision_inputs_traced = 1;
+        gpm2_input_tracef("race_post_collision_inputs threshold=%d drivers=%d overtake=%u genuine=FUN_00494890+driverlanes",
+                          post_collision_in.threshold, post_collision_in.driver_record_count,
+                          (unsigned)gpm2_input.race_overtake_in_progress);
+    }
     {
         static gpm2_race_lap_completion_core_in_t lap_core_in;
         static gpm2_race_lap_finish_in_t lap_finish_in;
