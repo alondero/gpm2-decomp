@@ -11143,6 +11143,25 @@ static void gpm2_boot_race_session_screen(void) {
         gpm2_boot_race_session_button(row + 0x50, x, 0x193 + 5, 0x14, 0x14, 0);
     }
     gpm2_input_tracef("race_session_population controls=%d", gpm2_input.control_count);
+    {
+        gpm2_window_activate_in_t activation_in;
+        gpm2_window_activate_out_t activation_out;
+        memset(&activation_in, 0, sizeof(activation_in));
+        activation_in.default_object = gpm2_input.dword6e932c;
+        activation_in.callback695f00 = gpm2_input.control_registration44e120.callback695f00;
+        activation_in.callback695f04 = gpm2_input.control_registration44e120.callback695f04;
+        activation_in.callback695f08 = gpm2_input.control_registration44e120.callback695f08;
+        activation_in.records = gpm2_input.ui_window_records;
+        activation_in.record_count = 7;
+        gpm2_window_activate(0, &activation_in, &activation_out);
+        gpm2_input_tracef(
+            "race_window_activation4f7d80 slot=0 object_set=%d enabled=%u callbacks=0x%x,0x%x,0x%x genuine=1",
+            activation_out.object_source != 0,
+            activation_out.enabled_value,
+            activation_in.callback695f00,
+            activation_in.callback695f04,
+            activation_in.callback695f08);
+    }
     gpm2_input_tracef("race_session_entry_tail calls=FUN_00509e50,FUN_0050ac70,FUN_0050abc0,FUN_004f8c70");
     if (gpm2_input.byte66d264 == 0) {
         gpm2_input_tracef("race_session_entry_modebranch byte66d264=0 target=FUN_004f4b70");
@@ -13957,6 +13976,9 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader) 
     gpm2_input.trace = trace;
     gpm2_input.state = state;
     gpm2_input.loader = loader;
+    if (state != 0 && state->platform != 0) {
+        gpm2_input.dword6e932c = gpm2_platform_window_handle(state->platform);
+    }
     gpm2_input.race_safety_last_car = -1;
     gpm2_input.race_rng.seed = 1;
     gpm2_input.boot_stage = GPM2_BOOT_STAGE_NONE;

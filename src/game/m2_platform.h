@@ -51,6 +51,10 @@ typedef struct {
 int32_t gpm2_platform_create(gpm2_platform_t **out_platform);
 void gpm2_platform_destroy(gpm2_platform_t *platform);
 
+/* Low 32 bits of the platform window handle, standing in for the original
+ * 32-bit HWND stored in global 0x006e932c. */
+uint32_t gpm2_platform_window_handle(gpm2_platform_t *platform);
+
 /* Non-blocking poll mirroring PeekMessageA(..., PM_REMOVE). Returns 1 when an
  * event was written, 0 when the queue is empty. GPM2_EVENT_QUIT is produced
  * once WM_QUIT is seen. */

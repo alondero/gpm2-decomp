@@ -15584,9 +15584,20 @@ static void test_wave285_window_finalize(void){
 }
 
 static void test_wave284_window_activate(void){
- gpm2_window_activate_in_t in;gpm2_window_activate_out_t out;memset(&in,0,sizeof(in));in.object=0x1234;
+ gpm2_window_activate_in_t in;gpm2_window_activate_out_t out;static uint8_t records[7*GPM2_UI_RECORD_STRIDE];
+ memset(&in,0,sizeof(in));memset(records,0,sizeof(records));in.object=0x1234;in.default_object=0x6e932c;
  gpm2_window_activate(0,&in,&out);CHECK(out.object_source==0x6e932c&&out.alternate_resource_lane==0&&out.dword_copies==24&&out.enabled_value==1&&out.string_copies==3&&out.string_sizes[0]==0x2f80&&out.string_sizes[1]==0x32&&out.string_sizes[2]==0x251c);
  gpm2_window_activate(3,&in,&out);CHECK(out.object_source==0x1234&&out.alternate_resource_lane==1&&out.dword_copies==24&&out.string_copies==3);
+ memset(&in,0,sizeof(in));in.default_object=0xabcd;in.callback695f00=0x481250;in.callback695f04=0x483730;in.callback695f08=0x480d60;in.records=records;in.record_count=7;
+ gpm2_window_activate(0,&in,&out);CHECK(out.object_source==0xabcd&&out.memory_writes==5);
+ CHECK(gpm2_ui_record_index_active(0,records,7)==1);
+ CHECK(gpm2_ui_record_index_from_id(1,records,7)==-1);
+ {
+  const uint8_t *r=records;
+  CHECK((uint32_t)(r[0x20]|(r[0x21]<<8)|(r[0x22]<<16)|(r[0x23]<<24))==0x481250);
+  CHECK((uint32_t)(r[0x24]|(r[0x25]<<8)|(r[0x26]<<16)|(r[0x27]<<24))==0x483730);
+  CHECK((uint32_t)(r[0x28]|(r[0x29]<<8)|(r[0x2a]<<16)|(r[0x2b]<<24))==0x480d60);
+ }
 }
 
 static void test_wave283_window_create(void){

@@ -178,6 +178,13 @@ void gpm2_platform_destroy(gpm2_platform_t *platform) {
     free(platform);
 }
 
+uint32_t gpm2_platform_window_handle(gpm2_platform_t *platform) {
+    if (platform == 0) {
+        return 0;
+    }
+    return (uint32_t)(uintptr_t)platform->window;
+}
+
 int32_t gpm2_platform_poll_event(gpm2_platform_t *platform, gpm2_event_t *out_event) {
     MSG message;
     (void)platform;

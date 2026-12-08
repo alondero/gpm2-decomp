@@ -13080,9 +13080,18 @@ void gpm2_window_create_shared(const gpm2_window_create_in_t *in,gpm2_window_cre
 }
 
 void gpm2_window_activate(uint32_t slot,const gpm2_window_activate_in_t *in,gpm2_window_activate_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));
- if(slot==0){out->object_source=0x6e932c;out->alternate_resource_lane=0;}else{out->object_source=in->object;out->alternate_resource_lane=1;}
+ uint32_t object;if(!in||!out)return;memset(out,0,sizeof(*out));
+ if(slot==0){object=in->default_object;out->object_source=object;out->alternate_resource_lane=0;}else{object=in->object;out->object_source=object;out->alternate_resource_lane=1;}
  out->dword_copies=24;out->enabled_value=1;out->string_copies=3;out->string_sizes[0]=0x2f80;out->string_sizes[1]=0x32;out->string_sizes[2]=0x251c;
+ if(in->records!=0&&slot<(uint32_t)in->record_count){
+  uint8_t *record=in->records+slot*GPM2_UI_RECORD_STRIDE;
+  race_record_write_u32(record,0xc,object);
+  race_record_write_u32(record,8,1);
+  race_record_write_u32(record,0x20,in->callback695f00);
+  race_record_write_u32(record,0x24,in->callback695f04);
+  race_record_write_u32(record,0x28,in->callback695f08);
+  out->memory_writes=5;
+ }
 }
 
 void gpm2_window_finalize(uint32_t slot,gpm2_window_finalize_out_t *out){

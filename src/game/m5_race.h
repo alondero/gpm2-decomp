@@ -5121,8 +5121,8 @@ void gpm2_type6_paint(const gpm2_type6_paint_in_t *in,gpm2_type6_paint_out_t *ou
 typedef struct{uint32_t type;uint32_t flags;uint32_t occupied_mask;uint32_t duplicate_type;uint32_t window_ok;uint32_t resource_ok;}gpm2_window_create_in_t;
 typedef struct{uint32_t result;int32_t slot;uint32_t duplicate_destroy;uint32_t font_calls;uint32_t create_normal;uint32_t create_special;uint32_t state_writes;uint32_t finalize_calls;uint32_t release_calls;uint32_t byte_flag;}gpm2_window_create_out_t;
 void gpm2_window_create_shared(const gpm2_window_create_in_t *in,gpm2_window_create_out_t *out);
-typedef struct{uint32_t object;}gpm2_window_activate_in_t;
-typedef struct{uint32_t object_source;uint32_t alternate_resource_lane;uint32_t dword_copies;uint32_t enabled_value;uint32_t string_copies;uint32_t string_sizes[3];}gpm2_window_activate_out_t;
+typedef struct{uint32_t object;uint32_t default_object;uint32_t callback695f00;uint32_t callback695f04;uint32_t callback695f08;uint8_t *records;int32_t record_count;}gpm2_window_activate_in_t;
+typedef struct{uint32_t object_source;uint32_t alternate_resource_lane;uint32_t dword_copies;uint32_t enabled_value;uint32_t string_copies;uint32_t string_sizes[3];uint32_t memory_writes;}gpm2_window_activate_out_t;
 void gpm2_window_activate(uint32_t slot,const gpm2_window_activate_in_t *in,gpm2_window_activate_out_t *out);
 typedef struct{uint32_t slot;uint32_t dword_copies;uint32_t string_copies;uint32_t string_sizes[3];uint32_t final_copy;}gpm2_window_finalize_out_t;
 void gpm2_window_finalize(uint32_t slot,gpm2_window_finalize_out_t *out);
