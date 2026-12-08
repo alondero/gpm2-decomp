@@ -4640,9 +4640,13 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
             race_record_write_s16(car, 0x80, 0);
             car[0x504] = 0;
             out->setup_helper_calls++;
-            if (setup_init != 0 &&
-                gpm2_race_setup_initialize48a090(cars, index, session_kind, setup_init, 0) < 0) {
-                return -1;
+            if (setup_init != 0) {
+                gpm2_race_setup_init48a090_out_t setup_out;
+                if (gpm2_race_setup_initialize48a090(cars, index, session_kind,
+                                                     setup_init, &setup_out) < 0) {
+                    return -1;
+                }
+                out->setup_helper_executed++;
             }
             race_record_write_s16(car, 0x06, 0x8d);
             race_record_write_s16(car, 0x74,

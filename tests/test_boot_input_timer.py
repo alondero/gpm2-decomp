@@ -3484,7 +3484,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
     assert_ordered(
         lines,
         [
-            "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39",
+            "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39 setupx=39",
             "race_release_setup interval=1336 base=334 countdown=16 teams=13 current=0 first=0",
             "race_grid_seeded",
             "race_track_scan",

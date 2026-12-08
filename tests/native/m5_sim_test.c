@@ -8441,6 +8441,39 @@ static void test_race_session_race_init486220(void) {
     memset(cars,0,sizeof(cars));
     CHECK(gpm2_race_session_race_init486220(cars,5,8,0,0,0,0,0,0,&out)==0);
     CHECK(test_s16_at(cars[0],0x06)==0);
+
+    memset(cars,0,sizeof(cars));
+    {
+        uint8_t controls[GPM2_RACE_TEAM_COUNT];
+        uint8_t flags[4]={0,0,0,0};
+        uint8_t table_a[504];
+        uint8_t table_b[504];
+        uint8_t rows[GPM2_RACE_CAR_COUNT*14];
+        int16_t ttd[GPM2_TRACK_TTD_WORDS];
+        gpm2_track_t track;
+        gpm2_race_setup_init48a090_in_t setup;
+        memset(controls,0,sizeof(controls));
+        memset(table_a,0,sizeof(table_a));
+        memset(table_b,0,sizeof(table_b));
+        memset(rows,0xff,sizeof(rows));
+        memset(ttd,0,sizeof(ttd));
+        memset(&track,0,sizeof(track));
+        memset(&setup,0,sizeof(setup));
+        controls[0]=1;
+        track.pit_lane_length=100;
+        track.team_pitbox_positions[0]=0;
+        setup.ttd_words=ttd;
+        setup.session_flag_bytes=flags;
+        setup.table680f90=table_a;
+        setup.table6907e0=table_b;
+        setup.car_word_rows=rows;
+        setup.track=&track;
+        CHECK(gpm2_race_session_race_init486220(cars,2,0,0,3900,controls,0,0,&setup,&out)==1);
+    }
+    CHECK(out.setup_helper_calls==GPM2_RACE_CAR_COUNT && out.setup_helper_executed==GPM2_RACE_CAR_COUNT);
+    CHECK(test_s16_at(cars[0],0x06)==0x8d && test_s16_at(cars[0],0x578)==1);
+    CHECK(test_s16_at(cars[0],0x0c)==0 && test_s16_at(cars[1],0x0c)==0);
+    CHECK(cars[0][0x82]==0 && cars[0][0x2b2]==0);
 }
 
 static void test_wave15_state80_tick(void) {

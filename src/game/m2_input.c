@@ -226,6 +226,10 @@ typedef struct {
     int32_t dword693210;
     int32_t dword693214;
     uint8_t table6b4780[13][3][144];
+    uint8_t race_setup_table680f90[0x1f8];
+    uint8_t race_setup_table6907e0[0x1f8];
+    uint8_t race_setup_word_rows[GPM2_RACE_CAR_COUNT * 14];
+    uint8_t race_setup_session_flags[4];
     uint8_t sponsor_table6b2e30[26][26];
     uint32_t word71625c;
     uint32_t dword69cec0;
@@ -9920,11 +9924,21 @@ static void gpm2_boot_race_session_setup(void) {
                           perf_out.count_caps);
     }
     memset(&session_init, 0, sizeof(session_init));
-    session_init_result = gpm2_race_session_race_init486220(
-        gpm2_input.race_cars, (uint8_t)gpm2_input.byte66dc37,
-        gpm2_input.word66e508, gpm2_input.byte66d268,
-        gpm2_input.race_track.track_length, team_controls, 0, 0, 0,
-        &session_init);
+    {
+        gpm2_race_setup_init48a090_in_t setup_init;
+        memset(&setup_init, 0, sizeof(setup_init));
+        setup_init.ttd_words = gpm2_input.race_track.ttd_words;
+        setup_init.session_flag_bytes = gpm2_input.race_setup_session_flags;
+        setup_init.table680f90 = gpm2_input.race_setup_table680f90;
+        setup_init.table6907e0 = gpm2_input.race_setup_table6907e0;
+        setup_init.car_word_rows = gpm2_input.race_setup_word_rows;
+        setup_init.track = &gpm2_input.race_track;
+        session_init_result = gpm2_race_session_race_init486220(
+            gpm2_input.race_cars, (uint8_t)gpm2_input.byte66dc37,
+            gpm2_input.word66e508, gpm2_input.byte66d268,
+            gpm2_input.race_track.track_length, team_controls, 0, 0, &setup_init,
+            &session_init);
+    }
     if (session_init_result == 1) {
         gpm2_input.race_release_interval = (int16_t)session_init.release_interval;
         gpm2_input.race_release_base_interval = (int16_t)session_init.release_base_interval;
@@ -9937,11 +9951,11 @@ static void gpm2_boot_race_session_setup(void) {
                sizeof(gpm2_input.race_release_team_order));
         gpm2_input.race_release_all_released = 0;
         memset(gpm2_input.race_release_crew_busy, 0, sizeof(gpm2_input.race_release_crew_busy));
-        gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d nonrace=%d setup=%d tyres=%d genuine=FUN_00486220",
+        gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d nonrace=%d setup=%d setupx=%d tyres=%d genuine=FUN_00486220",
                           session_init.active_initialized, session_init.inactive_marked,
                           session_init.weather_reset_cars, session_init.car_bound,
                           session_init.nonrace_initialized, session_init.setup_helper_calls,
-                          session_init.tyre_helper_calls);
+                          session_init.setup_helper_executed, session_init.tyre_helper_calls);
         gpm2_input_tracef("race_release_setup interval=%d base=%d countdown=%d teams=%d current=%d first=%d genuine=FUN_00486160",
                           gpm2_input.race_release_interval, gpm2_input.race_release_base_interval,
                           gpm2_input.race_release_countdown, gpm2_input.race_release_team_count,

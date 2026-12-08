@@ -3386,6 +3386,7 @@ typedef struct {
     int32_t weather_reset_cars;
     int32_t nonrace_initialized;
     int32_t setup_helper_calls;
+    int32_t setup_helper_executed;
     int32_t tyre_helper_calls;
     int32_t tail_reset_cars;
     int32_t release_ai_team_count;
