@@ -12940,6 +12940,19 @@ void gpm2_window_release(uint32_t slot,const gpm2_window_release_in_t *in,gpm2_w
  out->deep_calls=1;if(in->special_active&&type>=1&&type<=6)out->redraw_calls=1;
 }
 
+void gpm2_window_close_by_type4f4b70(const gpm2_window_close_type_in_t *in,gpm2_window_close_type_out_t *out){
+ uint32_t i,count;if(!in||!out)return;memset(out,0,sizeof(*out));count=in->record_count<7?(uint32_t)in->record_count:7;
+ for(i=0;i<count;i++){
+  uint8_t *record;out->scanned++;if(in->records==0)continue;record=in->records+i*GPM2_UI_RECORD_STRIDE;
+  if(race_record_read_u32(record,0)!=in->type)continue;out->matches++;out->gate_calls++;
+  if(race_record_read_u32(record,0xc)!=0&&race_record_read_u32(record,8)!=0){
+   gpm2_window_release_in_t ri;gpm2_window_release_out_t ro;memset(&ri,0,sizeof(ri));memset(&ro,0,sizeof(ro));
+   ri.type=in->type;ri.records=in->records;ri.record_count=in->record_count;gpm2_window_release(i,&ri,&ro);
+   out->release_calls++;out->memory_writes+=ro.memory_writes;out->closed_slots[out->release_calls-1]=(int32_t)i;
+  }
+ }
+}
+
 void gpm2_slot_one_a(uint32_t slot,gpm2_slot_loop_out_t *out){
  if(!out)return;memset(out,0,sizeof(*out));out->calls5770[out->count5770++]=slot;
 }

@@ -12092,17 +12092,17 @@ static void gpm2_boot_session_hub_action(void) {
         gpm2_input_tracef("race_session_action FUN_00483730 case=0x1b type1_toggle index=%d active=%d genuine=1",
                           window_index, window_active);
         if (window_active) {
-            gpm2_window_release_in_t release_in;
-            gpm2_window_release_out_t release_out;
-            memset(&release_in, 0, sizeof(release_in));
-            memset(&release_out, 0, sizeof(release_out));
-            release_in.type = 1;
-            release_in.records = gpm2_input.ui_window_records;
-            release_in.record_count = 7;
-            gpm2_window_release((uint32_t)window_index, &release_in, &release_out);
+            gpm2_window_close_type_in_t close_in;
+            gpm2_window_close_type_out_t close_out;
+            memset(&close_in, 0, sizeof(close_in));
+            memset(&close_out, 0, sizeof(close_out));
+            close_in.type = 1;
+            close_in.records = gpm2_input.ui_window_records;
+            close_in.record_count = 7;
+            gpm2_window_close_by_type4f4b70(&close_in, &close_out);
             gpm2_input.word66d264 = 0;
             gpm2_input_tracef("race_type1_window_close4f4b70 id=1 slot=%d memory=%u genuine=FUN_004f5250",
-                              window_index, release_out.memory_writes);
+                              close_out.closed_slots[0], close_out.memory_writes);
         } else {
             gpm2_boot_type1_window_create4f6310();
             gpm2_input.word66d264 = 1;

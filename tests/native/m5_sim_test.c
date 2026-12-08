@@ -15728,6 +15728,14 @@ static void test_wave271_window_release(void){
   gpm2_window_release(2,&min,&mout);
   CHECK(mout.memory_writes==4&&test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+0xc)==0&&test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+8)==0);
   CHECK(test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+0x554a)==0&&test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+0x554e)==0);
+  {
+   gpm2_window_close_type_in_t cin;gpm2_window_close_type_out_t cout;memset(&cin,0,sizeof(cin));
+   cin.type=1;cin.records=records;cin.record_count=7;test_put_u32(records,2*GPM2_UI_RECORD_STRIDE,1);test_put_u32(records,3*GPM2_UI_RECORD_STRIDE,1);
+   test_put_u32(records,2*GPM2_UI_RECORD_STRIDE+0xc,0x1111);test_put_u32(records,2*GPM2_UI_RECORD_STRIDE+8,1);
+   gpm2_window_close_by_type4f4b70(&cin,&cout);
+   CHECK(cout.scanned==7&&cout.matches==2&&cout.gate_calls==2&&cout.release_calls==1&&cout.closed_slots[0]==2&&cout.memory_writes==4);
+   CHECK(test_u32_at(records,2*GPM2_UI_RECORD_STRIDE+8)==0&&test_u32_at(records,3*GPM2_UI_RECORD_STRIDE+8)==0);
+  }
  }
 }
 

@@ -5067,6 +5067,9 @@ void gpm2_window_destroy_gate(int32_t slot,const gpm2_window_destroy_in_t *in,gp
 typedef struct{uint32_t type;uint32_t special_active;uint8_t *records;int32_t record_count;}gpm2_window_release_in_t;
 typedef struct{uint32_t early_exit;uint32_t release_calls;uint32_t destroy_calls;uint32_t zeroed_fields;uint32_t child_close_type;uint32_t command_kind;uint32_t command_calls;uint32_t deep_calls;uint32_t redraw_calls;uint32_t memory_writes;}gpm2_window_release_out_t;
 void gpm2_window_release(uint32_t slot,const gpm2_window_release_in_t *in,gpm2_window_release_out_t *out);
+typedef struct{uint32_t type;uint8_t *records;int32_t record_count;}gpm2_window_close_type_in_t;
+typedef struct{uint32_t scanned;uint32_t matches;uint32_t gate_calls;uint32_t release_calls;uint32_t memory_writes;int32_t closed_slots[7];}gpm2_window_close_type_out_t;
+void gpm2_window_close_by_type4f4b70(const gpm2_window_close_type_in_t *in,gpm2_window_close_type_out_t *out);
 typedef struct{uint32_t byte_flag;uint32_t type;uint32_t object;uint32_t enabled;uint32_t mode_byte;uint32_t special_active;uint32_t current_equal;}gpm2_slot_loop_in_t;
 typedef struct{uint32_t calls5770[8];uint32_t count5770;uint32_t calls56e0[8];uint32_t count56e0;uint32_t calls5610[8];uint32_t count5610;uint32_t final50e0;uint32_t helper7d80;uint32_t show_calls;}gpm2_slot_loop_out_t;
 void gpm2_slot_one_a(uint32_t slot,gpm2_slot_loop_out_t *out);
