@@ -12498,6 +12498,14 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
         out->prepare_calls = 1;
     }
     st->tick_5b03dc = (uint16_t)(1000 / in->divisor);
+    if (in->timer_start != 0) {
+        gpm2_timer_probe_in_t timer_in = *in->timer_start;
+        timer_in.word_5b03dc = st->tick_5b03dc;
+        out->timer_start_calls = 1;
+        gpm2_timer_probe_or_dialog(&timer_in, &out->timer_start);
+        out->start_result = out->timer_start.result;
+        return out->timer_start.result == 1 ? 1 : 0;
+    }
     out->start_calls = 1; out->start_result = in->start_result;
     return in->start_result == 1 ? 1 : 0;
 }
@@ -14493,8 +14501,10 @@ void gpm2_timer_control_close(const gpm2_timer_control_in_t *in,gpm2_timer_contr
 }
 
 void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe_out_t *out){
+ uint32_t timer_result=0;
  if(!in||!out)return;memset(out,0,sizeof(*out));out->import720880_events=1;out->import720880_args[0]=in->window_6e932c;out->import720880_args[1]=0x1f;out->import720880_args[2]=in->word_5b03dc;out->import720880_args[3]=0;
- if(!in->probe_result){out->gettext_events=1;out->control=0x2301;out->dialog_events=1;out->cleanup_events=1;out->result=0;return;}
+ if(in->set_timer_hook!=0)timer_result=in->set_timer_hook(in->window_6e932c,0x1f,in->word_5b03dc,in->user);
+ if(timer_result==0){out->gettext_events=1;out->control=0x2301;out->dialog_events=1;out->cleanup_events=1;out->result=0;return;}
  out->result=1;
 }
 

@@ -545,6 +545,19 @@ static void gpm2_input_timer3_kill(void) {
     gpm2_input_kill_timer(3);
 }
 
+static uint32_t gpm2_boot_media_set_timer4ed4e0(uint32_t window, uint32_t timer_id,
+                                                 uint32_t interval, void *user) {
+    uint32_t result = 0;
+    (void)window;
+    (void)user;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        result = gpm2_platform_set_timer(gpm2_input.state->platform, timer_id, interval);
+    }
+    gpm2_input_tracef("race_media_timer4ed4e0 id=%u interval=%u result=%u",
+                      timer_id, interval, result);
+    return result;
+}
+
 static void gpm2_input_fli_close(int32_t invoke_completion);
 static void gpm2_boot_fli_decode_frame(void);
 
@@ -9612,6 +9625,8 @@ static void gpm2_boot_race_tick(void) {
     gpm2_media_play_open_in_t message_media_open_in;
     gpm2_media_fli_open_in_t message_media_fli_open_in;
     gpm2_media_sound_open_in_t message_media_sound_open_in;
+    gpm2_timer_probe_in_t message_media_timer_start_in;
+    gpm2_frame_decode_in_t message_media_first_frame_in;
     static gpm2_media_state_t message_media_state;
     static gpm2_media_sound_state_t message_media_sound_state;
     static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
@@ -9652,6 +9667,8 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_media_open_in, 0, sizeof(message_media_open_in));
     memset(&message_media_fli_open_in, 0, sizeof(message_media_fli_open_in));
     memset(&message_media_sound_open_in, 0, sizeof(message_media_sound_open_in));
+    memset(&message_media_timer_start_in, 0, sizeof(message_media_timer_start_in));
+    memset(&message_media_first_frame_in, 0, sizeof(message_media_first_frame_in));
     message_media_fli_open_in.path = "template.fli";
     message_media_fli_open_in.prefix_715008 = gpm2_input.loader != 0 ? gpm2_input.loader->fallback_prefix : "";
     message_media_fli_open_in.header = message_media_header;
@@ -9679,6 +9696,16 @@ static void gpm2_boot_race_tick(void) {
     message_bitmap_finish_in.create.user = &message_media_bitmap;
     message_bitmap_finish_in.get_dib_pointer_hook = gpm2_boot_wing_get_dib_pointer4ee970;
     message_bitmap_finish_in.set_dib_color_table_hook = gpm2_boot_wing_set_color_table4ee970;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        message_media_timer_start_in.window_6e932c = gpm2_platform_window_handle(gpm2_input.state->platform);
+    }
+    message_media_timer_start_in.set_timer_hook = gpm2_boot_media_set_timer4ed4e0;
+    message_media_first_frame_in.validate_result = 0;
+    message_media_first_frame_in.header0 = 0x10;
+    message_media_first_frame_in.header1 = 0xf1fa;
+    message_media_first_frame_in.memory_result = 0;
+    message_media_first_frame_in.decode_result = 0;
+    message_media_first_frame_in.dispatch_result = 0;
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;
@@ -9693,6 +9720,8 @@ static void gpm2_boot_race_tick(void) {
     message_media_open_in.sound_open = &message_media_sound_open_in;
     message_media_open_in.palette_5b04d0 = message_palette_entries;
     message_media_open_in.bitmap_finish = &message_bitmap_finish_in;
+    message_media_open_in.timer_start = &message_media_timer_start_in;
+    message_media_open_in.first_frame_decode = &message_media_first_frame_in;
     memset(message_palette_entries, 0, sizeof(message_palette_entries));
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
         gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);

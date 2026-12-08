@@ -1426,11 +1426,15 @@ typedef struct {
     int32_t result;
 } gpm2_bitmap_finish_out_t;
 int32_t gpm2_bitmap_finish(const void *arg,const gpm2_bitmap_finish_in_t *in,gpm2_bitmap_finish_out_t *out);
+typedef uint32_t (*gpm2_timer_probe_set_timer_fn)(uint32_t window,uint32_t timer_id,uint32_t interval,void *user);
+typedef struct{uint32_t window_6e932c;uint16_t word_5b03dc;gpm2_timer_probe_set_timer_fn set_timer_hook;void *user;}gpm2_timer_probe_in_t;
+typedef struct{int32_t import720880_events;uint32_t import720880_args[4];int32_t gettext_events;uint32_t control;int32_t dialog_events;int32_t cleanup_events;int32_t result;}gpm2_timer_probe_out_t;
+void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe_out_t *out);
 typedef struct{int32_t validate_result;uint32_t header0;uint32_t header1;int32_t memory_result;int32_t decode_result;int32_t dispatch_result;uint32_t flag_5b03e8;uint32_t frame_5b04ac;uint32_t end_5b08d8;uint32_t delay_5b04a4;uint8_t blit_flags;}gpm2_frame_decode_in_t;
 typedef struct{int32_t validate_events;int32_t memory_events;int32_t decode_events;int32_t dispatch_events;int32_t free_events;int32_t blit_kind;int32_t end_events;uint32_t frame_out;int32_t result;}gpm2_frame_decode_out_t;
 void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t *out);
-typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; const void *palette_5b04d0; const gpm2_bitmap_finish_in_t *bitmap_finish; const gpm2_frame_decode_in_t *first_frame_decode; } gpm2_media_play_open_in_t;
-typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; int32_t bitmap_finish_calls; int32_t bitmap_finish_result; gpm2_bitmap_finish_out_t bitmap_finish; int32_t first_frame_decode_calls; gpm2_frame_decode_out_t first_frame_decode; } gpm2_media_play_open_out_t;
+typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; const void *palette_5b04d0; const gpm2_bitmap_finish_in_t *bitmap_finish; const gpm2_frame_decode_in_t *first_frame_decode; const gpm2_timer_probe_in_t *timer_start; } gpm2_media_play_open_in_t;
+typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; int32_t bitmap_finish_calls; int32_t bitmap_finish_result; gpm2_bitmap_finish_out_t bitmap_finish; int32_t first_frame_decode_calls; gpm2_frame_decode_out_t first_frame_decode; int32_t timer_start_calls; gpm2_timer_probe_out_t timer_start; } gpm2_media_play_open_out_t;
 int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out);
 
 typedef struct {
@@ -5253,9 +5257,6 @@ void gpm2_commentary_display4f(gpm2_commentary_display47_out_t *out);
 typedef struct{uint32_t window_6e932c;}gpm2_timer_control_in_t;
 typedef struct{int32_t import720884_events;uint32_t import720884_args[2];}gpm2_timer_control_out_t;
 void gpm2_timer_control_close(const gpm2_timer_control_in_t *in,gpm2_timer_control_out_t *out);
-typedef struct{uint32_t window_6e932c;uint16_t word_5b03dc;uint32_t probe_result;}gpm2_timer_probe_in_t;
-typedef struct{int32_t import720880_events;uint32_t import720880_args[4];int32_t gettext_events;uint32_t control;int32_t dialog_events;int32_t cleanup_events;int32_t result;}gpm2_timer_probe_out_t;
-void gpm2_timer_probe_or_dialog(const gpm2_timer_probe_in_t *in,gpm2_timer_probe_out_t *out);
 typedef struct{uint32_t args[7];int32_t inner_result;}gpm2_timer_start_wrapper_in_t;
 typedef struct{uint32_t forwarded[7];int32_t timer_events;uint32_t timer_args[2];uint32_t dword_5b03ec;int32_t result;}gpm2_timer_start_wrapper_out_t;
 void gpm2_timer_start_wrapper(const gpm2_timer_start_wrapper_in_t *in,gpm2_timer_start_wrapper_out_t *out);

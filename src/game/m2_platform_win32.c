@@ -295,11 +295,11 @@ void gpm2_platform_present(gpm2_platform_t *platform, int32_t x, int32_t y, int3
     ReleaseDC(platform->window, window_dc);
 }
 
-void gpm2_platform_set_timer(gpm2_platform_t *platform, uint32_t timer_id, uint32_t interval_ms) {
+uint32_t gpm2_platform_set_timer(gpm2_platform_t *platform, uint32_t timer_id, uint32_t interval_ms) {
     if (platform == 0 || platform->window == 0) {
-        return;
+        return 0;
     }
-    SetTimer(platform->window, timer_id, interval_ms, 0);
+    return (uint32_t)SetTimer(platform->window, timer_id, interval_ms, 0);
 }
 
 void gpm2_platform_kill_timer(gpm2_platform_t *platform, uint32_t timer_id) {

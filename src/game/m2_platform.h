@@ -77,8 +77,9 @@ void gpm2_platform_get_palette(gpm2_platform_t *platform, uint8_t *bgr0_entries_
  * WinGBitBlt with equal source and destination coordinates. */
 void gpm2_platform_present(gpm2_platform_t *platform, int32_t x, int32_t y, int32_t width, int32_t height);
 
-/* Window-timer primitives. Interval in milliseconds. */
-void gpm2_platform_set_timer(gpm2_platform_t *platform, uint32_t timer_id, uint32_t interval_ms);
+/* Window-timer primitives. Interval in milliseconds. Set returns the nonzero
+ * timer result supplied by the host operating system, or zero on failure. */
+uint32_t gpm2_platform_set_timer(gpm2_platform_t *platform, uint32_t timer_id, uint32_t interval_ms);
 void gpm2_platform_kill_timer(gpm2_platform_t *platform, uint32_t timer_id);
 
 /* Mouse capture ownership used by the original control system. */
