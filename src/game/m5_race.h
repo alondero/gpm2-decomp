@@ -5386,6 +5386,17 @@ typedef struct{uint16_t mode_word_6b4754;uint32_t *current_5caf60;uint32_t *play
 typedef struct{int32_t loadstring_events;int32_t loadstring_id;int32_t file_play_events;gpm2_race_sound_file_play_out_t file_play;int32_t sleep_events;char sleep_labels[2][48];uint32_t current_value;uint32_t playback_value;int32_t result;}gpm2_race_music_sample_out_t;
 int32_t gpm2_race_music_sample_play(int32_t sound_index,const gpm2_race_music_sample_in_t *in,gpm2_race_music_sample_out_t *out);
 
+/* FUN_004810e0 composed with its genuine FUN_004b3530 callee. Unlike the
+   leaf key-cycle helper, this preserves oracle ordering: the playback dword
+   is written, the window-state result selects the sound index, the sound
+   helper runs, and only then the cycle byte increments/wraps. */
+int32_t gpm2_race_key_one_icon_cycle_sound(uint8_t *cycle_index,
+                                           uint32_t *control_flag,
+                                           const gpm2_race_key_one_icon_cycle_in_t *in,
+                                           const gpm2_race_music_sample_in_t *sound_in,
+                                           gpm2_race_key_one_icon_cycle_out_t *out,
+                                           gpm2_race_music_sample_out_t *sound_out);
+
 typedef struct{uint32_t waveout_61b238;int32_t sndplay_result;int32_t waveclose_result;}gpm2_race_mm_wrapper_in_t;
 typedef struct{int32_t entered;int32_t sndplay_events;uint32_t sndplay_args[2];int32_t waveclose_events;uint32_t waveclose_arg;int32_t result;}gpm2_race_mm_wrapper_out_t;
 int32_t gpm2_race_mm_empty_3600(gpm2_race_mm_wrapper_out_t *out);

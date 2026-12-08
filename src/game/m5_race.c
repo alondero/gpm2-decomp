@@ -11488,6 +11488,45 @@ int32_t gpm2_race_key_one_icon_cycle(uint8_t *cycle_index,
     return 1;
 }
 
+int32_t gpm2_race_key_one_icon_cycle_sound(uint8_t *cycle_index,
+                                           uint32_t *control_flag,
+                                           const gpm2_race_key_one_icon_cycle_in_t *in,
+                                           const gpm2_race_music_sample_in_t *sound_in,
+                                           gpm2_race_key_one_icon_cycle_out_t *out,
+                                           gpm2_race_music_sample_out_t *sound_out) {
+    int32_t offset;
+    int32_t sound_index;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (cycle_index == 0 || control_flag == 0 || in == 0 || out == 0 ||
+        sound_in == 0 || sound_out == 0) {
+        return -1;
+    }
+    *control_flag = 1;
+    out->window_lookup_calls = 1;
+    if (*cycle_index == 0) {
+        offset = 0;
+    } else if (*cycle_index == 1) {
+        offset = 1;
+    } else if (*cycle_index == 2) {
+        offset = 2;
+    } else {
+        offset = 3;
+    }
+    sound_index = (in->window_state_result != 0 ? 0x2b : 0x27) + offset;
+    out->icon_calls = 1;
+    out->icon_code = sound_index;
+    out->icon_second_arg = 0;
+    (void)gpm2_race_music_sample_play(sound_index, sound_in, sound_out);
+    *cycle_index = (uint8_t)(*cycle_index + 1u);
+    if (*cycle_index >= 4u) {
+        *cycle_index = 0;
+    }
+    out->next_cycle_index = *cycle_index;
+    return 1;
+}
+
 static int32_t race_control_strip_read_s32(const uint8_t *record, int32_t offset) {
     int32_t value;
     memcpy(&value, record + offset, sizeof(value));

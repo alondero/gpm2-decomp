@@ -325,6 +325,7 @@ typedef struct {
     uint32_t race_event_queue[26 * 3];
     uint32_t race_field66d3ac;
     uint8_t race_event_ui_records[GPM2_UI_RECORD_STRIDE];
+    uint8_t ui_window_records[7 * GPM2_UI_RECORD_STRIDE];
     gpm2_ui_state_t race_event_ui_state;
     char race_event_suffix_661140[32];
     /* Thirteen stride-0x62 session/team control records beginning at the
@@ -10893,13 +10894,18 @@ static void gpm2_boot_race_session_dynamic481810(int32_t redraw) {
 
 /* FUN_00481050 session-entry preparation. The predicate is already
  * byte-pinned through the wave reconstruction; when it fires, compose the
- * byte-pinned FUN_004810e0 key-one icon cycle. FUN_004f5890 remains a
- * controlled window-state boundary, supplied here as result zero. */
+ * byte-pinned FUN_004810e0 key-one icon cycle. FUN_004f5890 now reads
+ * oracle-layout UI record backing; the owner that populates those records and
+ * the sound-resource/file backend remain controlled boundaries. */
 static void gpm2_boot_race_session_prepare481050(void) {
     gpm2_wave357_in_t in;
     gpm2_wave343_out_t out;
     gpm2_race_key_one_icon_cycle_in_t key_in;
     gpm2_race_key_one_icon_cycle_out_t key_out;
+    gpm2_race_music_sample_in_t sound_in;
+    gpm2_race_music_sample_out_t sound_out;
+    int32_t window_index;
+    int32_t window_active;
     int32_t result;
     memset(&in, 0, sizeof(in));
     memset(&out, 0, sizeof(out));
@@ -10913,13 +10919,28 @@ static void gpm2_boot_race_session_prepare481050(void) {
     if (result == 1 && out.event_count != 0) {
         memset(&key_in, 0, sizeof(key_in));
         memset(&key_out, 0, sizeof(key_out));
-        key_in.window_state_result = 0;
-        result = gpm2_race_key_one_icon_cycle(&gpm2_input.byte718784,
-                                              &gpm2_input.dword61b258,
-                                              &key_in, &key_out);
-        gpm2_input_tracef("race_key_one_icon_cycle4810e0 result=%d control=%u code=0x%x cycle=%u window=0 genuine=1",
-                          result, gpm2_input.dword61b258,
-                          key_out.icon_code, (uint32_t)gpm2_input.byte718784);
+        memset(&sound_in, 0, sizeof(sound_in));
+        memset(&sound_out, 0, sizeof(sound_out));
+        window_index = gpm2_ui_record_index_from_id(1, gpm2_input.ui_window_records, 7);
+        window_active = gpm2_ui_record_index_active(window_index, gpm2_input.ui_window_records, 7);
+        gpm2_input_tracef("race_window_state4f5890 id=1 index=%d active=%d genuine=1",
+                          window_index, window_active);
+        key_in.window_state_result = window_active;
+        sound_in.mode_word_6b4754 = gpm2_input.word6b4754;
+        sound_in.current_5caf60 = &gpm2_input.dword5caf60;
+        sound_in.playback_61b258 = &gpm2_input.dword61b258;
+        sound_in.resource_text = "";
+        result = gpm2_race_key_one_icon_cycle_sound(&gpm2_input.byte718784,
+                                                    &gpm2_input.dword61b258,
+                                                    &key_in, &sound_in,
+                                                    &key_out, &sound_out);
+        gpm2_input_tracef("race_key_one_icon_cycle4810e0 result=%d control_write=1 code=0x%x cycle=%u window=%d genuine=1",
+                          result, key_out.icon_code,
+                          (uint32_t)gpm2_input.byte718784, window_active);
+        gpm2_input_tracef("race_session_prepare_sound4b3530 index=0x%x result=%d playback=%u current=%u loadstring=%d fileplay=%d genuine=1",
+                          key_out.icon_code, sound_out.result,
+                          sound_out.playback_value, sound_out.current_value,
+                          sound_out.loadstring_events, sound_out.file_play_events);
     }
 }
 

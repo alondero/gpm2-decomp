@@ -18821,8 +18821,12 @@ static void test_wave17_action_forward_gate(void) {
 static void test_wave18_key_one_icon_cycle(void) {
     uint8_t cycle;
     uint32_t control_flag;
+    uint32_t current_sound;
+    uint32_t playback;
     gpm2_race_key_one_icon_cycle_in_t in;
     gpm2_race_key_one_icon_cycle_out_t out;
+    gpm2_race_music_sample_in_t sound_in;
+    gpm2_race_music_sample_out_t sound_out;
 
     memset(&in,0,sizeof(in));
     cycle=0;
@@ -18846,6 +18850,37 @@ static void test_wave18_key_one_icon_cycle(void) {
     cycle=255;
     CHECK(gpm2_race_key_one_icon_cycle(&cycle,&control_flag,&in,&out)==1);
     CHECK(out.icon_code==0x2a && cycle==0);
+
+    memset(&sound_in,0,sizeof(sound_in));
+    cycle=2;
+    control_flag=0;
+    current_sound=99;
+    playback=0;
+    in.window_state_result=1;
+    sound_in.mode_word_6b4754=0;
+    sound_in.current_5caf60=&current_sound;
+    sound_in.playback_61b258=&playback;
+    CHECK(gpm2_race_key_one_icon_cycle_sound(&cycle,&control_flag,&in,&sound_in,&out,&sound_out)==1);
+    CHECK(out.icon_code==0x2d && cycle==3 && sound_out.result==0);
+    CHECK(sound_out.playback_value==0 && sound_out.current_value==99 && sound_out.loadstring_events==0 && sound_out.file_play_events==0);
+
+    memset(&sound_in,0,sizeof(sound_in));
+    cycle=0;
+    control_flag=0;
+    current_sound=0;
+    playback=0;
+    in.window_state_result=0;
+    sound_in.mode_word_6b4754=1;
+    sound_in.current_5caf60=&current_sound;
+    sound_in.playback_61b258=&playback;
+    sound_in.resource_text="music.wav";
+    sound_in.file_play.open_result=4;
+    sound_in.file_play.window_6e932c=0x1234;
+    sound_in.file_play.speech_play_result=1;
+    CHECK(gpm2_race_key_one_icon_cycle_sound(&cycle,&control_flag,&in,&sound_in,&out,&sound_out)==1);
+    CHECK(out.icon_code==0x27 && cycle==1 && sound_out.result==1);
+    CHECK(sound_out.loadstring_events==1 && sound_out.loadstring_id==0x428e && sound_out.file_play_events==1);
+    CHECK(sound_out.playback_value==1 && sound_out.current_value==0x27);
 }
 
 static void test_wave18_control_strip_redraw(void) {
