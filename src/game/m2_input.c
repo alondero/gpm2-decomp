@@ -9181,6 +9181,12 @@ static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t
 
 static void gpm2_boot_race_session_pause(void);
 
+static void gpm2_boot_race_lap_controlled_hook(uint8_t *car, int32_t stage, void *user) {
+    (void)car;
+    (void)stage;
+    (void)user;
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -9393,6 +9399,7 @@ static void gpm2_boot_race_tick(void) {
     }
     {
         static gpm2_race_lap_completion_core_in_t lap_core_in;
+        static gpm2_race_raw_wear_in_t raw_wear_in;
         static gpm2_race_lap_finish_in_t lap_finish_in;
         static gpm2_race_fastest_in_t lap_fastest_in;
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
@@ -9404,6 +9411,16 @@ static void gpm2_boot_race_tick(void) {
         lap_core_in.lap_current_records = gpm2_input.race_lap_current_records;
         lap_core_in.lap_total_records = gpm2_input.race_lap_total_records;
         lap_core_in.rng = &gpm2_input.race_rng;
+        lap_core_in.hook = gpm2_boot_race_lap_controlled_hook;
+        memset(&raw_wear_in, 0, sizeof(raw_wear_in));
+        raw_wear_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+        raw_wear_in.wet_level = (int8_t)gpm2_input.race_weather_display;
+        raw_wear_in.weather_b = (int8_t)gpm2_input.race_weather_target;
+        raw_wear_in.team_records = &gpm2_input.team_records[0][0];
+        raw_wear_in.component_tables = &gpm2_input.component_table[0][0];
+        raw_wear_in.event_queue = gpm2_input.race_event_queue;
+        raw_wear_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
+        lap_core_in.raw_wear = &raw_wear_in;
         memset(&lap_finish_in, 0, sizeof(lap_finish_in));
         lap_finish_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_finish_in.focus_car = -1;
@@ -9530,6 +9547,14 @@ static void gpm2_boot_race_tick(void) {
     if (gpm2_input.race_tick_count == 0) {
         gpm2_input_tracef("race_collision_interaction flag=%d genuine=DAT_0066d40a",
                           scan.interaction_flag);
+    }
+    if (out.lap_raw_wear_applied != 0) {
+        gpm2_input_tracef("race_raw_wear tick=%d car=%d lap=%d applied=1 rand=%d preq=%d genuine=FUN_0049bba0",
+                          gpm2_input.race_tick_count + 1,
+                          out.lap_raw_wear_last_car,
+                          out.lap_raw_wear_last_lap,
+                          out.lap_raw_wear_rand_calls,
+                          out.lap_pre_service_queue_events);
     }
     if (out.network_car_packet_calls != 0) {
         gpm2_input_tracef("network_car_packet FUN_004a9310 tick=%d count=%d length=%u type=0x61 target=0xfd genuine=1",
@@ -9869,7 +9894,8 @@ static void gpm2_boot_race_session_setup(void) {
      * the 0x6b4780 table. Gear anchors are uniform across all teams and
      * seats (16/32/48/67/83/97/112 at +0x1c..+0x28, count byte seven at
      * +0x2a giving six curve pairs); the +0x7c/+0x80/+0x82 words differ
-     * per team with small per-seat variation on some teams. Evidence
+     * per team with small per-seat variation on some teams; byte +0x0a is the
+     * captured fuel-capacity selector. Evidence
      * dump: analysis/oracle-setup-table-dump.json. The genuine curve
      * spans are always 0x7d0 (start = end - 0x7d0), which is why the
      * oracle's unguarded rescale idiv never divides by zero. */
@@ -9877,6 +9903,7 @@ static void gpm2_boot_race_session_setup(void) {
         int32_t steam;
         int32_t sseat;
         static const uint8_t genuine_anchors[7] = {16, 32, 48, 67, 83, 97, 112};
+        static const uint8_t genuine_fuel_selectors[13] = {6, 6, 6, 3, 5, 3, 5, 4, 6, 5, 5, 6, 4};
         static const uint16_t genuine_baseline_input[13] = {
             0x299, 0x29a, 0x29e, 0x28b, 0x29d, 0x293, 0x28c,
             0x286, 0x285, 0x287, 0x286, 0x2b8, 0x28a
@@ -9904,6 +9931,7 @@ static void gpm2_boot_race_session_setup(void) {
                     rec[0x1c + gear * 2] = genuine_anchors[gear];
                     rec[0x1c + gear * 2 + 1] = 0;
                 }
+                rec[0x0a] = genuine_fuel_selectors[steam];
                 rec[0x2a] = 7;
                 rec[0x70] = 49;
                 rec[0x71] = 0;
@@ -9927,7 +9955,8 @@ static void gpm2_boot_race_session_setup(void) {
     {
         gpm2_race_session_baseline_out_t baseline_out;
         int32_t baseline_result = gpm2_race_session_baseline_fields488930(
-            gpm2_input.race_cars, &gpm2_input.table6b4780[0][0][0], 0, &baseline_out);
+            gpm2_input.race_cars, &gpm2_input.table6b4780[0][0][0], 0,
+            gpm2_input.current_race_record[0], &baseline_out);
         gpm2_input_tracef("race_session_baseline result=%d cars=%d car0input=%d genuine=FUN_00488930",
                           baseline_result, baseline_out.cars_processed,
                           (int16_t)(gpm2_input.race_cars[0][0x576] |

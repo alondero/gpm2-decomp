@@ -9943,7 +9943,8 @@ static void test_m6_session_baseline_fields488930(void) {
     memset(setup, 0, sizeof(setup));
     test_put_s16(&setup[0][0][0], 0x74, 0x0299);
     test_put_s16(&setup[1][2][0], 0x74, 0x028a);
-    CHECK(gpm2_race_session_baseline_fields488930(cars, &setup[0][0][0], 0, &out) == 1);
+    setup[0][0][0x0a] = 6;
+    CHECK(gpm2_race_session_baseline_fields488930(cars, &setup[0][0][0], 0, 99, &out) == 1);
     CHECK(out.cars_processed == 39);
     CHECK(test_s16_at(cars[0], 0x24) == 0 && cars[0][0x26] == 0);
     CHECK(test_s16_at(cars[5], 0x24) == 1 && cars[5][0x26] == 2);
@@ -9958,6 +9959,7 @@ static void test_m6_session_baseline_fields488930(void) {
     CHECK(test_s16_at(cars[0], 0x50e) == 0 && cars[0][0x50d] == 0);
     CHECK(test_s16_at(cars[0], 100) == 0 && test_s16_at(cars[0], 0x78) == 0);
     CHECK(cars[0][0x7e] == 5 && cars[0][0x510] == 0);
+    CHECK(cars[0][0x7f] == 40);
     CHECK(test_s16_at(cars[0], 0x4fc) == 9999 && test_s16_at(cars[0], 0x4fe) == 9999);
     CHECK(test_s16_at(cars[0], 0x500) == 9999 && test_s16_at(cars[0], 0x502) == 0);
     CHECK(test_s16_at(cars[0], 0x6e) == 0x17 && test_s16_at(cars[0], 0x70) == 0x17);
@@ -9976,7 +9978,7 @@ static void test_m6_session_baseline_fields488930(void) {
     CHECK(cars[0][0x5b8] == 0 && cars[0][0x605] == 0);
 
     memset(cars, 0xaa, sizeof(cars));
-    CHECK(gpm2_race_session_baseline_fields488930(cars, &setup[0][0][0], 1, &out) == 1);
+    CHECK(gpm2_race_session_baseline_fields488930(cars, &setup[0][0][0], 1, 99, &out) == 1);
     CHECK(test_s16_at(cars[0], 0x4fc) == -21846);
     CHECK(test_s16_at(cars[0], 0x502) == -21846);
     CHECK(cars[0][0x517] == 0xaa && cars[0][0x5a1] == 0xaa);

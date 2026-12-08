@@ -4263,6 +4263,14 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->qualifying_table_count =
                 state_out.normal.lap_compose.fastest_detail.qualifying_table_count;
         }
+        if (state_out.normal.lap_compose.core.raw_wear_applied != 0) {
+            out->lap_raw_wear_applied += state_out.normal.lap_compose.core.raw_wear_applied;
+            out->lap_raw_wear_rand_calls += state_out.normal.lap_compose.core.raw_wear_rand_calls;
+            out->lap_pre_service_queue_events +=
+                state_out.normal.lap_compose.core.pre_service_queue_events;
+            out->lap_raw_wear_last_car = select_out.car_index;
+            out->lap_raw_wear_last_lap = cars[select_out.car_index][0x21];
+        }
         if (state_out.action >= 0 && state_out.action < 8) {
             out->action_counts[state_out.action]++;
         }
@@ -9402,13 +9410,14 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
 
 /* Reconstructs the per-car field-reset slice of FUN_00488930. Driver
  * resolution, physical grid placement, eligibility and the downstream reset
- * helper are composed by their own reconstruction boundaries; this helper
+ * helper is composed inline through its byte-pinned scaled fuel-capacity chain; this helper
  * owns the constant field writes, timing/lap resets, large record clears,
  * initial pit-command lane writes and the unconditional FUN_00516ca0 flag
  * byte in oracle order. */
 int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                                  const uint8_t *setup_entries_flat,
                                                  int32_t preserve_session_fields,
+                                                 uint8_t fuel_adjustment_byte,
                                                  gpm2_race_session_baseline_out_t *out) {
     int32_t index;
 
@@ -9441,6 +9450,16 @@ int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT
         race_record_write_s16(car, 0x78, 0);
         car[0x7e] = 5;
         car[0x510] = 0;
+        {
+            static const uint8_t fuel_capacity_lookup[8] = {100, 90, 80, 70, 60, 50, 40, 0};
+            uint8_t selector = setup[0x0a];
+            int32_t reset_value = 0;
+            if (selector < 8) {
+                reset_value = gpm2_race_scaled_skill_value(fuel_capacity_lookup[selector],
+                                                           fuel_adjustment_byte);
+            }
+            gpm2_race_replacement_car_reset(car, reset_value);
+        }
         if (!preserve_session_fields) {
             race_record_write_s16(car, 0x4fc, 9999);
             race_record_write_s16(car, 0x4fe, 9999);

@@ -1870,6 +1870,7 @@ typedef struct {
 int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                                  const uint8_t *setup_entries_flat,
                                                  int32_t preserve_session_fields,
+                                                 uint8_t fuel_adjustment_byte,
                                                  gpm2_race_session_baseline_out_t *out);
 
 int32_t gpm2_race_initialize_grid_car_tail(uint8_t *car,
@@ -3225,6 +3226,11 @@ typedef struct {
     int32_t qualifying_insert_events;
     int32_t qualifying_last_position;
     int32_t qualifying_table_count;
+    int32_t lap_raw_wear_applied;
+    int32_t lap_raw_wear_rand_calls;
+    int32_t lap_pre_service_queue_events;
+    int32_t lap_raw_wear_last_car;
+    int32_t lap_raw_wear_last_lap;
     int32_t lap_clock_half_seconds;
     int32_t lap_clock_retirements;
     int32_t lap_clock_message_events;

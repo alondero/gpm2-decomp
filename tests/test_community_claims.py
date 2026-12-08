@@ -3764,6 +3764,7 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004568FF, bytes.fromhex("ff 45 fc"))
         self.assert_bytes_at_va(0x00456905, bytes.fromhex("0f af 45 08"))
         self.assert_bytes_at_va(0x0045690C, bytes.fromhex("b9 64 00 00 00"))
+        self.assert_bytes_at_va(0x00718770, bytes.fromhex("64 5a 50 46 3c 32 28 00"))
         # FUN_0051dff0 is a 20-slot four-word queue. Argument zero clears
         # 0x140 bytes; otherwise the slot is count*16, four words are written
         # and the byte count wraps at 20.
