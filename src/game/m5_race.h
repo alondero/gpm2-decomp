@@ -1274,6 +1274,38 @@ typedef struct {
     uint8_t background[GPM2_RACE_TILEMAP_BYTES];
 } gpm2_race_track_graphics_t;
 
+
+typedef struct {
+    uint8_t *table;
+    uint32_t table_capacity;
+    int16_t tick_word;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint32_t handler_695f00;
+    uint32_t handler_58abe0;
+} gpm2_race_message_history_append52e550_in_t;
+
+typedef struct {
+    int32_t network_send_calls;
+    int32_t network_send_args[5];
+    int32_t history_writes;
+    int32_t count_before;
+    int32_t count_after;
+    int32_t final_helper_calls;
+    int32_t final_helper_args[2];
+    int32_t consumer_calls;
+} gpm2_race_message_history_append52e550_out_t;
+
+/* FUN_0052e550. Append-at-count message-history production used by the
+   first-finisher path. Unlike FUN_0052e690 it performs no shift/cap and it
+   immediately reaches the consumer boundary after insertion. Network
+   forwarding and both display helpers are counted boundaries. */
+int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
+                                               int32_t car_index,
+                                               int32_t other_index,
+                                               const gpm2_race_message_history_append52e550_in_t *in,
+                                               gpm2_race_message_history_append52e550_out_t *out);
+
 typedef struct {
     uint8_t session_mode;
     int32_t focus_car;
@@ -1282,6 +1314,7 @@ typedef struct {
     uint8_t *zero_flags;
     uint32_t *result_queue;
     int32_t *result_queue_count;
+    const gpm2_race_message_history_append52e550_in_t *message_history;
 } gpm2_race_lap_finish_in_t;
 
 typedef struct {
@@ -1291,6 +1324,7 @@ typedef struct {
     int32_t cascaded_cars;
     int32_t result_record_events;
     int32_t focus_events;
+    gpm2_race_message_history_append52e550_out_t message_history;
 } gpm2_race_lap_finish_out_t;
 
 /* Finish branch of FUN_004972e0. Returns 1 when the lap reaches the session

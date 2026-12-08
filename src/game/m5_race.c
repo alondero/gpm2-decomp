@@ -3775,6 +3775,55 @@ int32_t gpm2_race_message_history52e690(int32_t message_kind,
     return 1;
 }
 
+int32_t gpm2_race_message_history_append52e550(int32_t message_kind,
+                                               int32_t car_index,
+                                               int32_t other_index,
+                                               const gpm2_race_message_history_append52e550_in_t *in,
+                                               gpm2_race_message_history_append52e550_out_t *out) {
+    int16_t count;
+    uint32_t record;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->table == 0 || in->table_capacity < 0x126u) {
+        return -1;
+    }
+    if (in->network_mode != 0 && in->network_secondary == 0) {
+        out->network_send_calls++;
+        out->network_send_args[0] = 0;
+        out->network_send_args[1] = message_kind;
+        out->network_send_args[2] = 0x6f;
+        out->network_send_args[3] = car_index;
+        out->network_send_args[4] = other_index;
+    }
+    if (race_record_read_s16(in->table, 0x06) == 0) {
+        return 1;
+    }
+    if (in->handler_695f00 != 0x52c400u && in->handler_58abe0 != 0x52c400u) {
+        return 1;
+    }
+    count = race_record_read_s16(in->table, 0x5c);
+    if (count < 0 || count > 19) {
+        return -1;
+    }
+    record = 0x5e + (uint32_t)count * 10u;
+    race_record_write_s16(in->table, (int32_t)record, (int16_t)message_kind);
+    race_record_write_s16(in->table, (int32_t)record + 2, (int16_t)car_index);
+    race_record_write_s16(in->table, (int32_t)record + 4, (int16_t)other_index);
+    race_record_write_s16(in->table, (int32_t)record + 6, in->tick_word);
+    race_record_write_s16(in->table, 0x5c, (int16_t)(count + 1));
+    out->history_writes++;
+    out->count_before = count;
+    out->count_after = count + 1;
+    if (in->network_mode == 0 || in->network_secondary == 0) {
+        out->final_helper_calls++;
+        out->final_helper_args[0] = 0xffff;
+        out->final_helper_args[1] = 1;
+    }
+    out->consumer_calls++;
+    return 1;
+}
+
 int32_t gpm2_race_stall_producer51eff0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                        const gpm2_race_stall_producer_in_t *in,
                                        gpm2_rng_t *rng,
@@ -8959,6 +9008,15 @@ int32_t gpm2_race_lap_finish_check(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_C
                     record[1] = (uint32_t)self_index;
                     record[2] = 0xffffffffu;
                     (*in->result_queue_count)++;
+                }
+                if (in->message_history != 0) {
+                    gpm2_race_message_history_append52e550_out_t append_out;
+                    if (gpm2_race_message_history_append52e550(6, self_index, 0,
+                                                               in->message_history,
+                                                               &append_out) != 1) {
+                        return -1;
+                    }
+                    out->message_history = append_out;
                 }
                 for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
                     uint8_t *other = cars[index];

@@ -9419,6 +9419,7 @@ static void gpm2_boot_race_tick(void) {
         static gpm2_race_lap_completion_core_in_t lap_core_in;
         static gpm2_race_raw_wear_in_t raw_wear_in;
         static gpm2_race_lap_finish_in_t lap_finish_in;
+        static gpm2_race_message_history_append52e550_in_t lap_message_history_in;
         static gpm2_race_fastest_in_t lap_fastest_in;
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         memset(&lap_core_in, 0, sizeof(lap_core_in));
@@ -9448,6 +9449,15 @@ static void gpm2_boot_race_tick(void) {
         lap_finish_in.zero_flags = gpm2_input.race_zero_flags;
         lap_finish_in.result_queue = gpm2_input.race_result_queue;
         lap_finish_in.result_queue_count = &gpm2_input.race_result_queue_count;
+        memset(&lap_message_history_in, 0, sizeof(lap_message_history_in));
+        lap_message_history_in.table = gpm2_input.race_message_history67d9d0;
+        lap_message_history_in.table_capacity = sizeof(gpm2_input.race_message_history67d9d0);
+        lap_message_history_in.tick_word = (int16_t)gpm2_input.race_tick_word;
+        lap_message_history_in.network_mode = gpm2_input.dword57b2ee;
+        lap_message_history_in.network_secondary = gpm2_input.dword57b2e6;
+        lap_message_history_in.handler_695f00 = gpm2_input.dword695f00;
+        lap_message_history_in.handler_58abe0 = 0;
+        lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_fastest_in.time_acceleration_allowed =
