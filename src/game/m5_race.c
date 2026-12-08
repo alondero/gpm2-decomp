@@ -12491,6 +12491,11 @@ int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play
         decode_in.frame_5b04ac = st->active_5b04ac;
         decode_in.blit_flags = (uint8_t)in->flags;
         if (decode_in.use_state_pixel_memory != 0) decode_in.pixel_memory = (uint8_t *)st->copy_5b03d8;
+        decode_in.xstart_5b04b0 = st->field_5b04b0;
+        decode_in.row_5b08d4 = st->field_5b08d4;
+        decode_in.width_5b08d0 = st->header_width_5b08d0;
+        decode_in.line_count_5b0a84 = st->header_height_5b0a84;
+        decode_in.palette_memory = in->palette_5b04d0;
         if (in->sound_open != 0 && in->sound_open->state != 0) {
             decode_in.flag_5b03e8 = in->sound_open->state->handle_5b03e8;
             decode_in.end_5b08d8 = (uint32_t)in->sound_open->state->end_frame_5b08d8;
@@ -13276,6 +13281,7 @@ void gpm2_rle_palette_load(const gpm2_rle_palette_in_t *in,gpm2_rle_palette_out_
     out->table[outindex*4+1]=(uint8_t)((uint32_t)(src[1])<<shift);
     out->table[outindex*4]=(uint8_t)((uint32_t)(src[2])<<shift);
     out->table[outindex*4+3]=0;
+    if(in->table_memory!=0){in->table_memory[outindex*4+2]=out->table[outindex*4+2];in->table_memory[outindex*4+1]=out->table[outindex*4+1];in->table_memory[outindex*4]=out->table[outindex*4];in->table_memory[outindex*4+3]=0;}
    }
    src+=3;outindex++;
   }
@@ -13289,6 +13295,29 @@ void gpm2_rle_palette_load(const gpm2_rle_palette_in_t *in,gpm2_rle_palette_out_
  out->memory2_args[0]=0x6f7380;out->memory2_args[1]=0;out->memory2_args[2]=0x100;out->memory2_args[3]=0x5b04d0;
 }
 
+static uint32_t gpm2_rle_memory_write_bytes(uint8_t *memory,uint32_t x,uint32_t row,const uint8_t *data,uint8_t repeat,int32_t count){
+ uint32_t offset;uint32_t available;uint32_t n;uint32_t i;
+ if(memory==0||count<=0)return 0;
+ offset=row*320+x;
+ if(offset>=0xfa00)return 0;
+ available=0xfa00-offset;
+ n=(uint32_t)count;if(n>available)n=available;
+ if(repeat){for(i=0;i<n;i++)memory[offset+i]=data[0];}
+ else memcpy(memory+offset,data,n);
+ return n;
+}
+
+static uint32_t gpm2_rle_memory_write_words(uint8_t *memory,uint32_t x,uint32_t row,uint16_t value,int32_t count){
+ uint32_t offset;uint32_t written;int32_t i;
+ if(memory==0||count<=0)return 0;
+ offset=row*320+x;written=0;
+ for(i=0;i<count;i++){
+  if(offset+1>=0xfa00)break;
+  memory[offset]=(uint8_t)value;memory[offset+1]=(uint8_t)(value>>8);offset+=2;written+=2;
+ }
+ return written;
+}
+
 void gpm2_rle_rows_decode(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t *out){
  const uint8_t *src;int32_t lines;uint32_t row;int32_t limit;if(!in||!out||!in->data)return;memset(out,0,sizeof(*out));src=in->data;lines=in->line_count_5b0a84;row=in->row_5b08d4;limit=(int32_t)(in->limit_base_5b08d0+in->xstart_5b04b0);lines--;
  while(lines>=0){
@@ -13297,9 +13326,9 @@ void gpm2_rle_rows_decode(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t *out)
    x+=(int32_t)code;if(x>=limit)break;
    code=(int8_t)*src++;
    if(code>=0){
-    uint32_t color=*src++;gpm2_rle_add_call(out,0x5f0,(uint32_t)x,row,color,code);
+    uint32_t color=*src++;uint8_t color8=(uint8_t)color;gpm2_rle_add_call(out,0x5f0,(uint32_t)x,row,color,code);out->memory_writes+=gpm2_rle_memory_write_bytes(in->memory_5b03d8,(uint32_t)x,row,&color8,1,code);
    }else{
-    uint8_t mag=(uint8_t)(-(uint8_t)code);int32_t count=(int8_t)mag;gpm2_rle_add_call(out,0x590,(uint32_t)x,row,*src,count);src+=(uint32_t)count;code=(int8_t)mag;
+    uint8_t mag=(uint8_t)(-(uint8_t)code);int32_t count=(int8_t)mag;gpm2_rle_add_call(out,0x590,(uint32_t)x,row,*src,count);out->memory_writes+=gpm2_rle_memory_write_bytes(in->memory_5b03d8,(uint32_t)x,row,src,0,count);src+=(uint32_t)count;code=(int8_t)mag;
    }
   }
   row++;lines--;
@@ -13315,9 +13344,9 @@ void gpm2_rle_rows_decode_alt(const gpm2_rle_rows_in_t *in,gpm2_rle_rows_out_t *
   while(items&&x<640){
    int8_t code;x+=(int32_t)(uint8_t)*data++;code=(int8_t)*data++;
    if(code<0){
-    uint8_t mag=(uint8_t)(-(uint8_t)code);int32_t count=(int8_t)mag;uint32_t color=*data++;gpm2_rle_add_call(out,0x5f0,(uint32_t)x,row,color,count);x+=count;
+    uint8_t mag=(uint8_t)(-(uint8_t)code);int32_t count=(int8_t)mag;uint32_t color=*data++;uint8_t color8=(uint8_t)color;gpm2_rle_add_call(out,0x5f0,(uint32_t)x,row,color,count);out->memory_writes+=gpm2_rle_memory_write_bytes(in->memory_5b03d8,(uint32_t)x,row,&color8,1,count);x+=count;
    }else{
-    gpm2_rle_add_call(out,0x590,(uint32_t)x,row,*data,code);data+=(uint32_t)code;x+=code;
+    gpm2_rle_add_call(out,0x590,(uint32_t)x,row,*data,code);out->memory_writes+=gpm2_rle_memory_write_bytes(in->memory_5b03d8,(uint32_t)x,row,data,0,code);data+=(uint32_t)code;x+=code;
    }
    items--;
   }
@@ -13345,9 +13374,9 @@ read_command:
    while(code!=0){
     int32_t doubled;x+=(int32_t)(uint8_t)*ptr++;doubled=(int8_t)*ptr++;doubled+=doubled;
     if(doubled>=0){
-     gpm2_rle_add_call(out,0x590,(uint32_t)x,row,*ptr,doubled);x+=doubled;ptr+=(uint32_t)doubled;
+     gpm2_rle_add_call(out,0x590,(uint32_t)x,row,*ptr,doubled);out->memory_writes+=gpm2_rle_memory_write_bytes(in->memory_5b03d8,(uint32_t)x,row,ptr,0,doubled);x+=doubled;ptr+=(uint32_t)doubled;
     }else{
-     uint16_t word;doubled=-doubled;word=(uint16_t)(ptr[0]|((uint16_t)ptr[1]<<8));ptr+=2;gpm2_rle_add_call(out,0x650,(uint32_t)x,row,word,doubled>>1);x+=doubled;
+     uint16_t word;doubled=-doubled;word=(uint16_t)(ptr[0]|((uint16_t)ptr[1]<<8));ptr+=2;gpm2_rle_add_call(out,0x650,(uint32_t)x,row,word,doubled>>1);out->memory_writes+=gpm2_rle_memory_write_words(in->memory_5b03d8,(uint32_t)x,row,word,doubled>>1);x+=doubled;
     }
     code=(int16_t)(code-1);
    }
@@ -13355,6 +13384,16 @@ read_command:
 row_done:
   row++;rows=(int16_t)(rows-1);if(rows<=0)break;
  }
+}
+
+static void gpm2_rle_dispatch_decode_pixels(uint32_t decoder,const uint8_t *payload,const gpm2_rle_dispatch_in_t *in){
+ gpm2_rle_rows_in_t rows_in;gpm2_rle_rows_out_t rows_out;
+ if(in==0||in->memory_5b03d8==0||payload==0)return;
+ memset(&rows_in,0,sizeof(rows_in));memset(&rows_out,0,sizeof(rows_out));
+ rows_in.data=payload;rows_in.line_count_5b0a84=(int32_t)in->line_count_5b0a84;rows_in.row_5b08d4=in->row_5b08d4;rows_in.limit_base_5b08d0=in->width_5b08d0;rows_in.xstart_5b04b0=in->xstart_5b04b0;rows_in.memory_5b03d8=in->memory_5b03d8;
+ if(decoder==0x4ed780)gpm2_rle_rows_decode(&rows_in,&rows_out);
+ else if(decoder==0x4ed860)gpm2_rle_rows_decode_alt(&rows_in,&rows_out);
+ else if(decoder==0x4ed9a0)gpm2_rle_rows_decode_words(&rows_in,&rows_out);
 }
 
 void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,const gpm2_rle_dispatch_in_t *in,gpm2_rle_dispatch_out_t *out){
@@ -13372,6 +13411,10 @@ void gpm2_rle_dispatch(const uint8_t *header,const uint8_t *chunks,const gpm2_rl
   else if(type==15)decoder=0x4ed780;
   else if(type==16)decoder=0x4edb80;
   if(decoder!=0){
+   if(decoder==0x4ed5e0&&in!=0&&in->palette_5b04d0!=0){
+    gpm2_rle_palette_in_t palette_in;gpm2_rle_palette_out_t palette_out;memset(&palette_in,0,sizeof(palette_in));palette_in.data=record+6;palette_in.shift_5b04a8=(type==11)?2:0;palette_in.table_memory=in->palette_5b04d0;gpm2_rle_palette_load(&palette_in,&palette_out);
+   }
+   gpm2_rle_dispatch_decode_pixels(decoder,record+6,in);
    if(decoder==0x4edb60&&in!=0&&in->memory_5b03d8!=0){
     gpm2_timer_memory_in_t memory_in;gpm2_timer_memory_out_t memory_out;memset(&memory_in,0,sizeof(memory_in));memory_in.value_5b03d8=(uint32_t)in->memory_5b03d8;memory_in.memory=in->memory_5b03d8;gpm2_timer_memory_fill(&memory_in,&memory_out);
    }
@@ -13406,7 +13449,7 @@ void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t 
  if(chunk_size>0){
   out->memory_events=1;
   if(in->chunk_data!=0)result=(in->chunk_capacity==0||(uint32_t)chunk_size<=in->chunk_capacity)?0:-5;else result=in->memory_result;
-  if(result>=0){out->decode_events=1;if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){{gpm2_rle_dispatch_in_t dispatch_in;memset(&dispatch_in,0,sizeof(dispatch_in));dispatch_in.memory_5b03d8=in->pixel_memory;gpm2_rle_dispatch(in->frame_header,in->chunk_data,&dispatch_in,&out->dispatch);}result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
+  if(result>=0){out->decode_events=1;if(in->read_hook!=0&&in->chunk_data!=0)result=in->read_hook(in->chunk_data,chunk_size,in->user);else result=in->decode_result;if(result>=0){out->dispatch_events=1;if(in->frame_header!=0&&in->chunk_data!=0){{gpm2_rle_dispatch_in_t dispatch_in;memset(&dispatch_in,0,sizeof(dispatch_in));dispatch_in.memory_5b03d8=in->pixel_memory;dispatch_in.palette_5b04d0=in->palette_memory;dispatch_in.xstart_5b04b0=in->xstart_5b04b0;dispatch_in.row_5b08d4=in->row_5b08d4;dispatch_in.width_5b08d0=in->width_5b08d0;dispatch_in.line_count_5b0a84=in->line_count_5b0a84;gpm2_rle_dispatch(in->frame_header,in->chunk_data,&dispatch_in,&out->dispatch);}result=0;}else result=in->dispatch_result;if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;}}
   out->free_events=1;
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
