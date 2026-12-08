@@ -15876,6 +15876,199 @@ static void test_media_file_close(void *user) {
     fixture->close_calls++;
 }
 
+typedef struct {
+    const char *lines[16];
+    int32_t line_count;
+    int32_t line_index;
+    int32_t open_calls;
+    int32_t gets_calls;
+    int32_t open_results[2];
+    char open_paths[2][200];
+} gpm2_test_media_sound_fixture_t;
+
+static uint32_t test_media_sound_open(const char *path, void *user) {
+    gpm2_test_media_sound_fixture_t *fixture = (gpm2_test_media_sound_fixture_t *)user;
+    int32_t index = fixture->open_calls;
+    if (index < 2) strcpy_s(fixture->open_paths[index], sizeof(fixture->open_paths[index]), path);
+    fixture->open_calls++;
+    return (uint32_t)fixture->open_results[index < 2 ? index : 1];
+}
+
+static int32_t test_media_sound_gets(char *destination, int32_t size, uint32_t handle, void *user) {
+    gpm2_test_media_sound_fixture_t *fixture = (gpm2_test_media_sound_fixture_t *)user;
+    (void)handle;
+    fixture->gets_calls++;
+    if (size <= 0) return 0;
+    if (fixture->line_index >= fixture->line_count) {
+        destination[0] = 0;
+        return 0;
+    }
+    strcpy_s(destination, (size_t)size, fixture->lines[fixture->line_index++]);
+    return 1;
+}
+
+static void test_media_sound_open4ee2b0(void) {
+    gpm2_media_sound_state_t state;
+    gpm2_media_sound_open_in_t in;
+    gpm2_media_sound_open_out_t out;
+    gpm2_test_media_sound_fixture_t fixture;
+    memset(&state, 0, sizeof(state));
+    memset(&in, 0, sizeof(in));
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = 0x501;
+    fixture.lines[0] = "#FLI_snd\n";
+    fixture.lines[1] = "7\n";
+    fixture.lines[2] = "2\n";
+    fixture.lines[3] = "one.wav\n";
+    fixture.lines[4] = "11\n";
+    fixture.lines[5] = "22\n";
+    fixture.lines[6] = "33\n";
+    fixture.lines[7] = "two.wav\n";
+    fixture.lines[8] = "44\n";
+    fixture.lines[9] = "55\n";
+    fixture.lines[10] = "66\n";
+    fixture.line_count = 11;
+    in.path = "sound\\test.txt";
+    in.prefix_715008 = "base\\";
+    in.state = &state;
+    in.open_hook = test_media_sound_open;
+    in.gets_hook = test_media_sound_gets;
+    in.user = &fixture;
+    CHECK(gpm2_media_sound_open4ee2b0(&in, &out) == 1);
+    CHECK(fixture.open_calls == 1 && fixture.gets_calls == 11 && out.fallback_used == 0);
+    CHECK(out.table_calls == 1 && out.table_result == 0);
+    CHECK(state.handle_5b03e8 == 0x501 && state.end_frame_5b08d8 == 7 && state.event_count_5b04a4 == 2);
+    CHECK(strcmp(state.names_5b08e0, "one.wav") == 0);
+    CHECK(strcmp(state.names_5b08e0 + 0x50, "two.wav") == 0);
+    CHECK(state.first_values_5b0490[0] == 11 && state.second_values_5b0a70[0] == 22 && state.third_values_5b0a90[0] == 33);
+    CHECK(state.first_values_5b0490[1] == 44 && state.second_values_5b0a70[1] == 55 && state.third_values_5b0a90[1] == 66);
+
+    memset(&state, 0, sizeof(state));
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = 0;
+    fixture.open_results[1] = 0x502;
+    fixture.lines[0] = "#FLI_snd\n";
+    fixture.lines[1] = "3\n";
+    fixture.lines[2] = "0\n";
+    fixture.line_count = 3;
+    CHECK(gpm2_media_sound_open4ee2b0(&in, &out) == 1);
+    CHECK(fixture.open_calls == 2 && out.fallback_used == 1);
+    CHECK(strcmp(fixture.open_paths[1], "base\\sound\\test.txt") == 0);
+    CHECK(state.handle_5b03e8 == 0x502 && state.end_frame_5b08d8 == 3 && state.event_count_5b04a4 == 0);
+
+    memset(&state, 0, sizeof(state));
+    memset(&fixture, 0, sizeof(fixture));
+    fixture.open_results[0] = 0x503;
+    fixture.lines[0] = "#BAD\n";
+    fixture.line_count = 1;
+    CHECK(gpm2_media_sound_open4ee2b0(&in, &out) == 0);
+    CHECK(out.table_calls == 0 && state.handle_5b03e8 == 0x503);
+
+    memset(&state, 0, sizeof(state));
+    memset(&fixture, 0, sizeof(fixture));
+    in.path = "NULL";
+    state.handle_5b03e8 = 0x777;
+    CHECK(gpm2_media_sound_open4ee2b0(&in, &out) == 1);
+    CHECK(fixture.open_calls == 0 && fixture.gets_calls == 0 && state.handle_5b03e8 == 0 && out.table_calls == 0);
+
+    {
+        gpm2_media_sound_table_in_t table_in;
+        gpm2_media_sound_table_out_t table_out;
+        memset(&table_in, 0, sizeof(table_in));
+        memset(&state, 0, sizeof(state));
+        memset(&fixture, 0, sizeof(fixture));
+        fixture.lines[0] = "9\n";
+        fixture.lines[1] = "0\n";
+        fixture.line_count = 2;
+        state.handle_5b03e8 = 0x555;
+        table_in.state = &state;
+        table_in.gets_hook = test_media_sound_gets;
+        table_in.user = &fixture;
+        CHECK(gpm2_media_sound_table4ee3d0(&table_in, &table_out) == 0);
+        CHECK(state.end_frame_5b08d8 == 9 && state.event_count_5b04a4 == 0 && table_out.line_reads == 2);
+    }
+}
+
+static void test_media_play_open_sound4ed300(void) {
+    uint8_t header[0x88];
+    gpm2_media_state_t media_state;
+    gpm2_media_sound_state_t sound_state;
+    gpm2_media_fli_open_in_t fli_in;
+    gpm2_media_sound_open_in_t sound_in;
+    gpm2_media_play_open_in_t in;
+    gpm2_media_play_open_out_t out;
+    gpm2_test_media_file_fixture_t media_file;
+    gpm2_test_media_sound_fixture_t sound_file;
+    memset(header, 0, sizeof(header));
+    memset(&media_state, 0, sizeof(media_state));
+    memset(&sound_state, 0, sizeof(sound_state));
+    memset(&fli_in, 0, sizeof(fli_in));
+    memset(&sound_in, 0, sizeof(sound_in));
+    memset(&in, 0, sizeof(in));
+    memset(&media_file, 0, sizeof(media_file));
+    memset(&sound_file, 0, sizeof(sound_file));
+    media_file.open_results[0] = 0;
+    media_file.magic = 0xaf11;
+    media_file.rate = 5;
+    media_file.width = 320;
+    media_file.height = 200;
+    media_file.frames = 5;
+    fli_in.path = "template.fli";
+    fli_in.prefix_715008 = "base\\";
+    fli_in.header = header;
+    fli_in.header_capacity = sizeof(header);
+    fli_in.open_hook = test_media_file_open;
+    fli_in.read_hook = test_media_file_read;
+    fli_in.seek_hook = test_media_file_seek;
+    fli_in.close_hook = test_media_file_close;
+    fli_in.user = &media_file;
+    sound_file.open_results[0] = 0x501;
+    sound_file.lines[0] = "#FLI_snd\n";
+    sound_file.lines[1] = "4\n";
+    sound_file.lines[2] = "1\n";
+    sound_file.lines[3] = "noise.wav\n";
+    sound_file.lines[4] = "12\n";
+    sound_file.lines[5] = "34\n";
+    sound_file.lines[6] = "56\n";
+    sound_file.line_count = 7;
+    sound_in.path = "sound\\test.txt";
+    sound_in.prefix_715008 = "base\\";
+    sound_in.state = &sound_state;
+    sound_in.open_hook = test_media_sound_open;
+    sound_in.gets_hook = test_media_sound_gets;
+    sound_in.user = &sound_file;
+    in.path = "flis\\x.fli";
+    in.divisor = 10;
+    in.width = 0x114;
+    in.height = 0x24;
+    in.state = &media_state;
+    in.backbuffer_6dacd0 = 1;
+    in.decoder_result = 0;
+    in.palette_result = 1;
+    in.start_result = 1;
+    in.source_5b0480 = 1;
+    in.fli_open = &fli_in;
+    in.sound_open = &sound_in;
+    CHECK(gpm2_media_play_open(&in, &out) == 1);
+    CHECK(out.decoder_calls == 0 && out.sound_open_calls == 1 && out.sound_open_result == 1);
+    CHECK(sound_state.end_frame_5b08d8 == 4 && sound_state.event_count_5b04a4 == 1);
+    CHECK(strcmp(sound_state.names_5b08e0, "noise.wav") == 0 && sound_state.first_values_5b0490[0] == 12);
+    CHECK(sound_state.second_values_5b0a70[0] == 34 && sound_state.third_values_5b0a90[0] == 56);
+    CHECK(media_state.width_5b04b8 == 0x114 && media_state.height_5b04c4 == 0x24 && media_state.frame_count_5b08dc == 5);
+
+    memset(&out, 0, sizeof(out));
+    memset(&sound_state, 0, sizeof(sound_state));
+    memset(&sound_file, 0, sizeof(sound_file));
+    sound_file.open_results[0] = 0x501;
+    sound_file.lines[0] = "#BAD\n";
+    sound_file.line_count = 1;
+    media_file.open_calls = 0;
+    media_file.close_calls = 0;
+    CHECK(gpm2_media_play_open(&in, &out) == 0);
+    CHECK(out.sound_open_calls == 1 && out.sound_open_result == 0 && out.palette_calls == 0);
+    CHECK(sound_state.handle_5b03e8 == 0x501 && media_file.close_calls == 0);
+}
+
 static void test_media_fli_open4edbb0(void) {
     uint8_t header[0x88];
     gpm2_test_media_file_fixture_t fixture;
@@ -15948,11 +16141,13 @@ static void test_race_message_display_kinde52e910(void){
  static uint8_t palette_entries[256*4];uint8_t field7153fc=1;uint32_t resume_flag=1;
  gpm2_ui_palette_rect_fill_in_t fill_in;gpm2_ui_window_region_update_in_t region_in;gpm2_ui_state_t ui_state;
  gpm2_media_state_t media_state;gpm2_media_play_open_in_t media_open;gpm2_media_fli_open_in_t media_fli_open;
+ gpm2_media_sound_state_t media_sound_state;gpm2_media_sound_open_in_t media_sound_open;gpm2_test_media_sound_fixture_t media_sound_file;
  uint8_t media_header[0x88];gpm2_test_media_file_fixture_t media_file;
- memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));memset(&fill_in,0,sizeof(fill_in));memset(&region_in,0,sizeof(region_in));memset(&ui_state,0,sizeof(ui_state));memset(&media_state,0,sizeof(media_state));memset(&media_open,0,sizeof(media_open));memset(&media_fli_open,0,sizeof(media_fli_open));memset(media_header,0,sizeof(media_header));memset(&media_file,0,sizeof(media_file));
+ memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));memset(&fill_in,0,sizeof(fill_in));memset(&region_in,0,sizeof(region_in));memset(&ui_state,0,sizeof(ui_state));memset(&media_state,0,sizeof(media_state));memset(&media_open,0,sizeof(media_open));memset(&media_fli_open,0,sizeof(media_fli_open));memset(&media_sound_state,0,sizeof(media_sound_state));memset(&media_sound_open,0,sizeof(media_sound_open));memset(&media_sound_file,0,sizeof(media_sound_file));memset(media_header,0,sizeof(media_header));memset(&media_file,0,sizeof(media_file));
  media_file.magic=0xaf11;media_file.rate=5;media_file.width=320;media_file.height=200;media_file.frames=5;
  media_fli_open.path="template.fli";media_fli_open.prefix_715008="base\\";media_fli_open.header=media_header;media_fli_open.header_capacity=sizeof(media_header);media_fli_open.primary_path_token=0x1111;media_fli_open.fallback_path_token=0x2222;media_fli_open.open_hook=test_media_file_open;media_fli_open.read_hook=test_media_file_read;media_fli_open.seek_hook=test_media_file_seek;media_fli_open.user=&media_file;
- media_open.state=&media_state;media_open.backbuffer_6dacd0=1;media_open.open_result=0;media_open.decoder_result=1;media_open.palette_result=1;media_open.start_result=1;media_open.source_5b0480=1;media_open.header_width=320;media_open.header_height=200;media_open.header_frame_count=1;media_open.fli_open=&media_fli_open;
+ media_sound_open.path="NULL";media_sound_open.prefix_715008="base\\";media_sound_open.state=&media_sound_state;media_sound_open.open_hook=test_media_sound_open;media_sound_open.gets_hook=test_media_sound_gets;media_sound_open.user=&media_sound_file;
+ media_open.state=&media_state;media_open.backbuffer_6dacd0=1;media_open.open_result=0;media_open.decoder_result=1;media_open.palette_result=1;media_open.start_result=1;media_open.source_5b0480=1;media_open.header_width=320;media_open.header_height=200;media_open.header_frame_count=1;media_open.fli_open=&media_fli_open;media_open.sound_path="NULL";media_open.sound_open=&media_sound_open;
  palette_entries[10*4]=1;palette_entries[10*4+1]=2;palette_entries[10*4+2]=3;
  fill_in.system_palette_entries=palette_entries;fill_in.field_713cf4=1;fill_in.wing_target_6f7380=2;fill_in.create_brush_result=3;fill_in.delete_object_result=1;
  region_in.mode_6e9328=0xb;region_in.strncmp_result=1;region_in.field_7153fc=&field7153fc;
@@ -15972,6 +16167,7 @@ static void test_race_message_display_kinde52e910(void){
  CHECK(out.media_open_calls==1&&out.media_copy_writes==1&&out.media_close_calls==0);
  CHECK(out.media_open.start_calls==1&&media_state.width_5b04b8==0x114&&media_state.height_5b04c4==0x24&&media_state.tick_5b03dc==100&&media_state.callback_5b047c==0x52f3b0);
  CHECK(out.media_open.fli_open_calls==1&&out.media_open.fli_open_result==0&&strcmp(media_file.open_paths[0],expected)==0);
+ CHECK(out.media_open.sound_open_calls==1&&out.media_open.sound_open_result==1&&media_sound_state.handle_5b03e8==0);
  CHECK(media_state.header_width_5b08d0==320&&media_state.header_height_5b0a84==200&&media_state.frame_count_5b08dc==5);
  CHECK(strcmp(current,expected)==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0);
  media_open.start_result=0;current[0]=0;test_put_s16(table,0x5c,1);flags=0;field66d3b8=1;field638cf4=0;fill_in.delete_object_result=0;
@@ -21065,6 +21261,8 @@ int main(void) {
     test_driver_name_lookup4087b0();
     test_race_message_display_text52e910();
     test_race_message_display_generic52e910();
+    test_media_sound_open4ee2b0();
+    test_media_play_open_sound4ed300();
     test_media_fli_open4edbb0();
     test_race_message_display_kinde52e910();
     test_race_message_display_tail52e910();

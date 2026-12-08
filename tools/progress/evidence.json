@@ -17358,26 +17358,26 @@
     "title": "Record offset update"
   },
   "004ee2b0": {
-    "area": "Race simulation",
-    "doc": "RACE-CAR-STATE.md",
-    "pin": "test_wave246_config_load_bytes",
+    "area": "Asset loaders",
+    "doc": "FLI-PLAYER.md",
+    "pin": "test_media_sound_open4ee2b0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_config_load",
-      "test_wave246_config_loader"
+      "gpm2_media_sound_open4ee2b0",
+      "test_media_sound_open4ee2b0"
     ],
-    "title": "Configuration loader"
+    "title": "FLI sound-script opening"
   },
   "004ee3d0": {
-    "area": "Race simulation",
-    "doc": "RACE-CAR-STATE.md",
-    "pin": "test_wave246_config_table_bytes",
+    "area": "Asset loaders",
+    "doc": "FLI-PLAYER.md",
+    "pin": "test_media_sound_table4ee3d0_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_config_table_load",
-      "test_wave246_config_loader"
+      "gpm2_media_sound_table4ee3d0",
+      "test_media_sound_open4ee2b0"
     ],
-    "title": "Configuration table parser"
+    "title": "FLI sound-event table parser"
   },
   "004ee530": {
     "area": "Race simulation",

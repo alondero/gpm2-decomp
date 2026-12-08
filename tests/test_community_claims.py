@@ -14516,6 +14516,35 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004A80C0, bytes.fromhex("e8 db 01 01 00"))
 
 
+    def test_media_sound_open4ee2b0_bytes(self):
+        # Complete FUN_004ee2b0 sound-script opening: null/empty/"NULL"
+        # disable lane, exact-path fopen, runtime-prefix fallback, fixed
+        # 0x4e header-line read, exact "#FLI_snd newline" validation and the
+        # unconditional FUN_004ee3d0 table parse on success.
+        self.assert_bytes_at_va(0x004ee2b0, bytes.fromhex(
+            "558bec81ec18010000535657837d08000f84270000008b45080fbe0085c00f841900000068e8b171008b450850e890b90400"
+            "83c40885c00f851e000000837d08000f8500000000c705e8035b0000000000b801000000e9ba00000068f0b171008b450850"
+            "e805b9040083c408a3e8035b00833de8035b00000f855400000068085071008d85e8feffff50e84fb8040083c4088b450850"
+            "8d85e8feffff50e85ab8040083c40868f4b171008d85e8feffff50e8b8b8040083c408a3e8035b00833de8035b00000f8507"
+            "00000033c0e943000000a1e8035b00506a4e8d45b050e885b8040083c40c68f8b171008d45b050e8ceb8040083c40885c00f"
+            "840700000033c0e90f000000e815000000b801000000e9000000005f5e5bc9c3"
+        ))
+
+    def test_media_sound_table4ee3d0_bytes(self):
+        # Complete FUN_004ee3d0 sound-event table parser: endpoint and count
+        # atoi lines, then one fixed-stride filename line and three numeric lines per event.
+        # The pin includes the loop-back and full epilogue missing from the
+        # historical wave-era partial pin.
+        self.assert_bytes_at_va(0x004ee3d0, bytes.fromhex(
+            "558bec83ec6c535657c7459800000000a1e8035b00506a628d459c50e827b8040083c40ce90b000000ff0dd8085b00e91d01"
+            "00008d459c50e8ffb7040083c404a3d8085b00a1e8035b00506a628d459c50e8f2b7040083c40c8d459c50e8dab7040083c4"
+            "04a3a4045b00e903000000ff45988b45983905a4045b000f8ed0000000a1e8035b00506a628b45988d0480c1e00405e0085b"
+            "0050e8abb7040083c40c8b45988d0480c1e00405e0085b0050e81cb7040083c4048945948b45948b4d988d0c89c1e104c684"
+            "08df085b0000a1e8035b00506a628d459c50e869b7040083c40c8d459c50e851b7040083c4048b4d9889048d90045b00a1e8"
+            "035b00506a628d459c50e83fb7040083c40c8d459c50e827b7040083c4048b4d9889048d700a5b00a1e8035b00506a628d45"
+            "9c50e815b7040083c40c8d459c50e8fdb6040083c4048b4d9889048d900a5b00e91effffff5f5e5bc9c3"
+        ))
+
     def test_media_fli_open4edbb0_bytes(self):
         # Complete FUN_004edbb0 FLI/FLC header opening: exact-path open,
         # runtime-prefix fallback concatenation, 128-byte header read, path

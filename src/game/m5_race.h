@@ -1294,6 +1294,42 @@ typedef int32_t (*gpm2_image_draw_hook52e910)(const char *filename,
 
 typedef int32_t (*gpm2_file_block_hook52e910)(const char *filename, uint8_t *destination, uint32_t block_size, uint32_t index, void *user);
 
+typedef struct {
+    uint32_t handle_5b03e8;
+    int32_t end_frame_5b08d8;
+    int32_t event_count_5b04a4;
+    int32_t first_values_5b0490[5];
+    char names_5b08e0[5 * 0x50];
+    int32_t second_values_5b0a70[5];
+    int32_t third_values_5b0a90[5];
+} gpm2_media_sound_state_t;
+typedef uint32_t (*gpm2_media_text_open_hook)(const char *path, void *user);
+typedef int32_t (*gpm2_media_text_gets_hook)(char *destination, int32_t size, uint32_t handle, void *user);
+typedef struct {
+    gpm2_media_sound_state_t *state;
+    gpm2_media_text_gets_hook gets_hook;
+    void *user;
+} gpm2_media_sound_table_in_t;
+typedef struct {
+    int32_t line_reads;
+    int32_t entry_reads;
+} gpm2_media_sound_table_out_t;
+int32_t gpm2_media_sound_table4ee3d0(const gpm2_media_sound_table_in_t *in,gpm2_media_sound_table_out_t *out);
+typedef struct {
+    const char *path;
+    const char *prefix_715008;
+    gpm2_media_sound_state_t *state;
+    gpm2_media_text_open_hook open_hook;
+    gpm2_media_text_gets_hook gets_hook;
+    void *user;
+} gpm2_media_sound_open_in_t;
+typedef struct {
+    int32_t fallback_used;
+    int32_t table_calls;
+    int32_t table_result;
+    char fallback_path[200];
+} gpm2_media_sound_open_out_t;
+int32_t gpm2_media_sound_open4ee2b0(const gpm2_media_sound_open_in_t *in,gpm2_media_sound_open_out_t *out);
 typedef struct { uint32_t callback_5b047c; uint32_t field_5b04b4; uint32_t field_5b03ec; uint32_t flags_copy_5b04bc; uint16_t pos_x_5b0478; uint16_t pos_y_5b047a; uint32_t width_5b04b8; uint32_t height_5b04c4; uint32_t field_5b04b0; uint32_t field_5b08d4; uint32_t copy_5b03d8; uint32_t header_width_5b08d0; uint32_t header_height_5b0a84; uint32_t header_pointer_71b1cc; uint32_t frame_count_5b08dc; uint32_t active_5b04ac; uint16_t tick_5b03dc; } gpm2_media_state_t;
 /* File hooks mirror the byte-pinned wrappers used by FUN_004edbb0:
  * open returns 0 or -4 (FUN_004ee790); read returns 0 or -6 (FUN_004ee7d0).
@@ -1326,8 +1362,8 @@ typedef struct{
  char fallback_path[200];
 }gpm2_media_fli_open_out_t;
 int32_t gpm2_media_fli_open4edbb0(const gpm2_media_fli_open_in_t *in,gpm2_media_fli_open_out_t *out);
-typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; } gpm2_media_play_open_in_t;
-typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; } gpm2_media_play_open_out_t;
+typedef struct { const char *path; int32_t type_arg; int32_t divisor; int32_t width; int32_t height; int32_t flags; uint32_t callback; gpm2_media_state_t *state; uint32_t backbuffer_6dacd0; int32_t open_result; int32_t decoder_result; int32_t palette_result; int32_t start_result; uint32_t source_5b0480; uint16_t header_width; uint16_t header_height; uint16_t header_frame_count; const gpm2_media_fli_open_in_t *fli_open; const char *sound_path; const gpm2_media_sound_open_in_t *sound_open; } gpm2_media_play_open_in_t;
+typedef struct { int32_t reset_calls; int32_t reset_args[2]; int32_t open_calls; int32_t decoder_calls; int32_t palette_calls; int32_t wing_color_table_calls; uint32_t wing_color_table_args[4]; int32_t prepare_calls; int32_t start_calls; int32_t start_result; int32_t special_6b_path; int32_t fli_open_calls; int32_t fli_open_result; gpm2_media_fli_open_out_t fli_open; int32_t sound_open_calls; int32_t sound_open_result; gpm2_media_sound_open_out_t sound_open; } gpm2_media_play_open_out_t;
 int32_t gpm2_media_play_open(const gpm2_media_play_open_in_t *in,gpm2_media_play_open_out_t *out);
 
 typedef struct {

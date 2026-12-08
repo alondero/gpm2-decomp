@@ -9418,6 +9418,37 @@ static void gpm2_boot_media_file_close4edbb0(void *user) {
     }
 }
 
+typedef struct {
+    FILE *handle;
+    char current_path[GPM2_M3_PATH_BYTES + 64];
+} gpm2_boot_media_sound4ee2b0_t;
+
+static uint32_t gpm2_boot_media_sound_open4ee2b0(const char *path, void *user) {
+    gpm2_boot_media_sound4ee2b0_t *file = (gpm2_boot_media_sound4ee2b0_t *)user;
+    if (file == 0 || path == 0) {
+        return 0;
+    }
+    if (file->handle != 0) {
+        fclose(file->handle);
+        file->handle = 0;
+    }
+    file->handle = fopen(path, "r");
+    gpm2_input_tracef("race_media_sound4ee2b0 open path=%s result=%d", path, file->handle != 0 ? 1 : 0);
+    if (file->handle == 0) {
+        return 0;
+    }
+    strcpy_s(file->current_path, sizeof(file->current_path), path);
+    return 1;
+}
+
+static int32_t gpm2_boot_media_sound_gets4ee2b0(char *destination, int32_t size, uint32_t handle, void *user) {
+    gpm2_boot_media_sound4ee2b0_t *file = (gpm2_boot_media_sound4ee2b0_t *)user;
+    if (file == 0 || file->handle == 0 || destination == 0 || size <= 0 || handle == 0) {
+        return 0;
+    }
+    return fgets(destination, size, file->handle) != 0 ? 1 : 0;
+}
+
 static void gpm2_boot_message_present52e910(uint32_t device_context,
                                              int32_t x,
                                              int32_t y,
@@ -9492,7 +9523,10 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_window_region_update_in_t message_region_update_in;
     gpm2_media_play_open_in_t message_media_open_in;
     gpm2_media_fli_open_in_t message_media_fli_open_in;
+    gpm2_media_sound_open_in_t message_media_sound_open_in;
     static gpm2_media_state_t message_media_state;
+    static gpm2_media_sound_state_t message_media_sound_state;
+    static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
     static uint8_t message_media_header[0x88];
     static gpm2_boot_media_file4edbb0_t message_media_file;
     static uint8_t message_palette_entries[256 * 4];
@@ -9526,6 +9560,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_region_update_in, 0, sizeof(message_region_update_in));
     memset(&message_media_open_in, 0, sizeof(message_media_open_in));
     memset(&message_media_fli_open_in, 0, sizeof(message_media_fli_open_in));
+    memset(&message_media_sound_open_in, 0, sizeof(message_media_sound_open_in));
     message_media_fli_open_in.path = "template.fli";
     message_media_fli_open_in.prefix_715008 = gpm2_input.loader != 0 ? gpm2_input.loader->fallback_prefix : "";
     message_media_fli_open_in.header = message_media_header;
@@ -9537,10 +9572,15 @@ static void gpm2_boot_race_tick(void) {
     message_media_fli_open_in.seek_hook = gpm2_boot_media_file_seek4edbb0;
     message_media_fli_open_in.close_hook = gpm2_boot_media_file_close4edbb0;
     message_media_fli_open_in.user = &message_media_file;
+    message_media_sound_open_in.path = "NULL";
+    message_media_sound_open_in.prefix_715008 = gpm2_input.loader != 0 ? gpm2_input.loader->fallback_prefix : "";
+    message_media_sound_open_in.state = &message_media_sound_state;
+    message_media_sound_open_in.open_hook = gpm2_boot_media_sound_open4ee2b0;
+    message_media_sound_open_in.gets_hook = gpm2_boot_media_sound_gets4ee2b0;
+    message_media_sound_open_in.user = &message_media_sound_file;
     message_media_open_in.state = &message_media_state;
     message_media_open_in.backbuffer_6dacd0 = 1;
     message_media_open_in.open_result = 0;
-    message_media_open_in.decoder_result = 1;
     message_media_open_in.palette_result = 1;
     message_media_open_in.start_result = 1;
     message_media_open_in.source_5b0480 = 1;
@@ -9548,6 +9588,8 @@ static void gpm2_boot_race_tick(void) {
     message_media_open_in.header_height = 200;
     message_media_open_in.header_frame_count = 1;
     message_media_open_in.fli_open = &message_media_fli_open_in;
+    message_media_open_in.sound_path = "NULL";
+    message_media_open_in.sound_open = &message_media_sound_open_in;
     memset(message_palette_entries, 0, sizeof(message_palette_entries));
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
         gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);
