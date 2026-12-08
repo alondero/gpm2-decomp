@@ -374,6 +374,7 @@ typedef struct {
     uint32_t teamswitch_original68040c;
     uint32_t dword6e8b04;
     uint8_t byte6dd4f8;
+    uint32_t dword713cf0;
     int16_t word69eb24;
     uint8_t byte6adb1e;
     uint8_t byte6adb8a;
@@ -9329,6 +9330,8 @@ static void gpm2_boot_race_tick(void) {
     display_in.car_records = &gpm2_input.race_cars[0][0];
     display_in.team_records = &gpm2_input.team_records[0][0];
     display_in.rng = &gpm2_input.race_rng;
+    display_in.byte6dd4f8 = &gpm2_input.byte6dd4f8;
+    display_in.value713cf0 = gpm2_input.dword713cf0;
     clock_in.message_display = &display_in;
     tail_in.screen_count_byte = &gpm2_input.byte67dbcc;
     tail_in.word_66d40a = (int16_t)gpm2_input.byte66d40a;
@@ -9550,6 +9553,8 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.car_records = &gpm2_input.race_cars[0][0];
         lap_message_history_in.team_records = &gpm2_input.team_records[0][0];
         lap_message_history_in.rng = &gpm2_input.race_rng;
+        lap_message_history_in.byte6dd4f8 = &gpm2_input.byte6dd4f8;
+        lap_message_history_in.value713cf0 = gpm2_input.dword713cf0;
         lap_finish_in.message_history = &lap_message_history_in;
         memset(&lap_fastest_in, 0, sizeof(lap_fastest_in));
         lap_fastest_in.session_mode = (uint8_t)gpm2_input.byte66dc37;

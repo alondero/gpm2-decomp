@@ -6976,6 +6976,28 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         ):
             self.assert_bytes_at_va(va, b"tvs" + bytes([0x5C]) + leaf + bytes([0]))
 
+    def test_message_display52e910_render_middle_bytes(self):
+        # Complete 393-byte generic render middle at virtual addresses
+        # 0x0052f191..0x0052f319. It proves the ordered helper sequence:
+        # image draw, byte 0x006dd4f8=0x0b, resource/team/driver text draws,
+        # driver lookup and portrait helpers, first sprite draw, resulcar.edy
+        # selection using the oracle's mov-al artifact (low byte from team+3,
+        # upper bits retained from the team-stride multiplication), then the
+        # second sprite draw before joining the common tail.
+        self.assert_bytes_at_va(0x0052F191, bytes.fromhex(
+            "6a1468c800000068400100006a2568150100008d458850e8332ceeff83c418c605f8d46d000b6a0068b9000000689b01"
+            "00008d459c50e8d447edff83c4106a0968ce00000068190100008b857cffffff8bc8c1e00903c103c18d04408b0da88b"
+            "63000fbf4408248bc88d04c08d04818d04808d048003c18a048530eb690025ff000000c1e0028d048005f0e0690050e8"
+            "7b47edff83c4106a0068a9000000689b0100008b857cffffff8bc8c1e00903c103c18d04408b0da88b63000fbf440822"
+            "50e85995edff83c40450e84047edff83c4108b857cffffff8bc8c1e00903c103c18d04408b0da88b63000fbf44082250"
+            "e8ba52eeff83c404a1f03c7100506a406a4068a600000068130200006a00e81c9fedff83c4188b857cffffff8bc8c1e0"
+            "0903c103c18d04408b0da88b63000fbf4408248bc88d04c08d04818d04808d048003c18a048533eb69005068000f0000"
+            "a1f03c7100506840c77100e86f41edff83c410a1f03c7100506a1e688000000068ab00000068190100006a00e8ae9eed"
+            "ff83c418e924000000"
+        ))
+        # The EDY object filename used by the middle is exact initialized data.
+        self.assert_bytes_at_va(0x0071C740, b"resulcar.edy" + bytes([0]))
+
     def test_message_history_append52e550_bytes(self):
         # Complete 307-byte FUN_0052e550 append-at-count message producer.
         self.assert_bytes_at_va(0x0052e550, bytes.fromhex(

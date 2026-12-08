@@ -1289,6 +1289,8 @@ typedef struct {
     const uint8_t *car_records;
     const uint8_t *team_records;
     gpm2_rng_t *rng;
+    uint8_t *byte6dd4f8;
+    uint32_t value713cf0;
 } gpm2_race_message_history_append52e550_in_t;
 
 typedef struct {
@@ -1319,6 +1321,8 @@ typedef struct {
     const uint8_t *car_records;
     const uint8_t *team_records;
     gpm2_rng_t *rng;
+    uint8_t *byte6dd4f8;
+    uint32_t value713cf0;
 } gpm2_race_message_display52e910_in_t;
 
 typedef struct {
@@ -1346,14 +1350,24 @@ typedef struct {
     int32_t generic_rand_rolls;
     int32_t generic_rand_quotient;
     char image_filename[32];
+    int32_t render_event_count;
+    uint32_t render_events[9];
+    int32_t render_mode_write_count;
+    int16_t render_driver_id;
+    int32_t render_team_name_index;
+    uint32_t render_team_name_offset;
+    uint8_t render_team_image_byte;
+    uint32_t render_team_image_arg;
+    uint32_t render_graphics_value;
 } gpm2_race_message_display52e910_out_t;
 
 /* FUN_0052e910 message-history display consumer. The genuine head owns the
    gate word, countdown decrement, screen/callback gates, ten-byte record
    selection and successful-display tail. Kind 0xb, kind-0xe media control,
    generic resource/image selection, kind-five random consumption and the
-   kind-0x10 fallthrough are reconstructed; resource text, rendering, file and
-   display internals remain counted controlled boundaries. */
+   kind-0x10 fallthrough and the ordered generic render-middle composition are
+   reconstructed; resource text, helper implementations, file and drawing
+   internals remain counted controlled boundaries. */
 int32_t gpm2_race_message_display52e910(const gpm2_race_message_display52e910_in_t *in,
                                         gpm2_race_message_display52e910_out_t *out);
 
