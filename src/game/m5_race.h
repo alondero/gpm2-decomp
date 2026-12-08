@@ -1306,6 +1306,10 @@ typedef struct {
     char *fli_current54df40;
     int32_t media_open_result;
     const void *timer_stop;
+    const gpm2_ui_palette_rect_fill_in_t *media_rect_fill;
+    const gpm2_ui_window_region_update_in_t *media_window_region_update;
+    gpm2_ui_state_t *media_ui_state;
+    const uint32_t *media_resume_flag638cf4;
     const uint8_t *car_records;
     const uint8_t *team_records;
     gpm2_rng_t *rng;
@@ -1371,6 +1375,10 @@ typedef struct {
     char *fli_current54df40;
     int32_t media_open_result;
     const void *timer_stop;
+    const gpm2_ui_palette_rect_fill_in_t *media_rect_fill;
+    const gpm2_ui_window_region_update_in_t *media_window_region_update;
+    gpm2_ui_state_t *media_ui_state;
+    const uint32_t *media_resume_flag638cf4;
     const uint8_t *car_records;
     const uint8_t *team_records;
     gpm2_rng_t *rng;
@@ -1419,6 +1427,16 @@ typedef struct {
     int32_t media_open_calls;
     int32_t media_copy_writes;
     int32_t media_close_calls;
+    int32_t media_close_fill_calls;
+    int32_t media_close_rectangle_update_calls;
+    int32_t media_close_region_update_calls;
+    int32_t media_close_screen_refresh_calls;
+    int32_t media_close_resume_entry_calls;
+    int32_t media_close_resume_calls;
+    uint32_t media_close_order[5];
+    uint32_t media_close_fill_args[5];
+    uint32_t media_close_rect_args[4];
+    uint32_t media_close_region_args[2];
     int32_t resource_load_calls;
     int32_t resource_hook_calls;
     int32_t image_draw_calls;

@@ -10391,6 +10391,12 @@ static void test_m6_message_history_append52e550(void) {
     uint32_t kind_field66d3b8;
     uint32_t kind_field638cf4;
     gpm2_race_frame_timer_stop_in_t kind_timer_in;
+    static uint8_t media_palette_entries[256 * 4];
+    uint8_t media_field7153fc;
+    uint32_t media_resume_flag;
+    gpm2_ui_palette_rect_fill_in_t media_fill_in;
+    gpm2_ui_window_region_update_in_t media_region_in;
+    gpm2_ui_state_t media_ui_state;
 
     memset(table, 0, sizeof(table));
     memset(driver_meta, 0, sizeof(driver_meta));
@@ -10408,6 +10414,20 @@ static void test_m6_message_history_append52e550(void) {
     kind_timer_in.field_66d3b8 = &kind_field66d3b8;
     kind_timer_in.field_638cf4 = &kind_field638cf4;
     kind_timer_in.redraw_callback_695f00 = 0x52c400;
+    memset(&media_fill_in, 0, sizeof(media_fill_in));
+    memset(&media_region_in, 0, sizeof(media_region_in));
+    memset(&media_ui_state, 0, sizeof(media_ui_state));
+    media_field7153fc = 1;
+    media_resume_flag = 1;
+    media_fill_in.system_palette_entries = media_palette_entries;
+    media_fill_in.field_713cf4 = 1;
+    media_fill_in.wing_target_6f7380 = 1;
+    media_fill_in.create_brush_result = 1;
+    media_fill_in.delete_object_result = 1;
+    media_region_in.mode_6e9328 = 0;
+    media_region_in.strncmp_result = 0;
+    media_region_in.field_7153fc = &media_field7153fc;
+    media_ui_state.field_695f00 = 0x52c400;
     in.table = table;
     in.table_capacity = sizeof(table);
     in.tick_word = 123;
@@ -10418,6 +10438,10 @@ static void test_m6_message_history_append52e550(void) {
     in.byte6dd4f8 = &message_render_mode;
     in.fli_current54df40 = fli_current;
     in.timer_stop = &kind_timer_in;
+    in.media_rect_fill = &media_fill_in;
+    in.media_window_region_update = &media_region_in;
+    in.media_ui_state = &media_ui_state;
+    in.media_resume_flag638cf4 = &media_resume_flag;
     in.driver_meta6adb20 = driver_meta;
     in.driver_names6b1620 = driver_names;
     in.driver_fallback6b3940 = driver_fallback;
@@ -10443,7 +10467,7 @@ static void test_m6_message_history_append52e550(void) {
     CHECK(gpm2_race_message_history_append52e550(0xe, 2, 0, &in, &out) == 1);
     CHECK(out.consumer_calls == 1 && out.consumer_kinde_timer_stop_calls == 1);
     CHECK(kind_field66d3b8 == 0 && kind_field638cf4 == 1 && (kind_flags & 0x100) == 0);
-    CHECK(out.consumer_rectangle_update_calls == 1 && test_u32_at(table, 0x58) == 323);
+    CHECK(out.consumer_rectangle_update_calls == 2 && test_u32_at(table, 0x58) == 323);
 
     memset(table, 0, sizeof(table));
     memset(&out, 0, sizeof(out));
@@ -15803,9 +15827,16 @@ static void test_race_message_display_kinde52e910(void){
  uint8_t table[0x126];static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];static uint8_t teams[13*0xe78];
  char current[0x100];char expected[0x100];gpm2_race_message_display52e910_in_t in;gpm2_race_message_display52e910_out_t out;
  uint16_t flags=0x100;uint32_t field66d3b8=1;uint32_t field638cf4=0;gpm2_race_frame_timer_stop_in_t timer_in;
- memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));
+ static uint8_t palette_entries[256*4];uint8_t field7153fc=1;uint32_t resume_flag=1;
+ gpm2_ui_palette_rect_fill_in_t fill_in;gpm2_ui_window_region_update_in_t region_in;gpm2_ui_state_t ui_state;
+ memset(table,0,sizeof(table));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(current,0,sizeof(current));memset(expected,0,sizeof(expected));strcpy(expected,"flis\\");strcat(expected,"2b.fli");memset(&in,0,sizeof(in));memset(&timer_in,0,sizeof(timer_in));memset(&fill_in,0,sizeof(fill_in));memset(&region_in,0,sizeof(region_in));memset(&ui_state,0,sizeof(ui_state));
+ palette_entries[10*4]=1;palette_entries[10*4+1]=2;palette_entries[10*4+2]=3;
+ fill_in.system_palette_entries=palette_entries;fill_in.field_713cf4=1;fill_in.wing_target_6f7380=2;fill_in.create_brush_result=3;fill_in.delete_object_result=1;
+ region_in.mode_6e9328=0xb;region_in.strncmp_result=1;region_in.field_7153fc=&field7153fc;
+ ui_state.field_695f00=0x52c400;
  timer_in.flags_66e508=&flags;timer_in.field_66d3b8=&field66d3b8;timer_in.field_638cf4=&field638cf4;timer_in.redraw_callback_695f00=0x52c400;
  in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;in.tick_word=50;in.fli_current54df40=current;in.timer_stop=&timer_in;
+ in.media_rect_fill=&fill_in;in.media_window_region_update=&region_in;in.media_ui_state=&ui_state;in.media_resume_flag638cf4=&resume_flag;
  test_put_s16(table,0x06,1);test_put_s16(table,0x5c,1);test_put_s16(table,0x5e,0xe);test_put_s16(table,0x60,2);test_put_s16(table,0x62,1);
  strcpy(current,expected);
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
@@ -15817,10 +15848,20 @@ static void test_race_message_display_kinde52e910(void){
  CHECK(out.kinde_timer_stop_calls==1&&field66d3b8==0&&field638cf4==1&&(flags&0x100)==0);
  CHECK(out.media_open_calls==1&&out.media_copy_writes==1&&out.media_close_calls==0);
  CHECK(strcmp(current,expected)==0&&out.rectangle_update_calls==0&&test_s16_at(table,0x5c)==0);
- in.media_open_result=0;current[0]=0;test_put_s16(table,0x5c,1);flags=0;field66d3b8=1;field638cf4=0;
+ in.media_open_result=0;current[0]=0;test_put_s16(table,0x5c,1);flags=0;field66d3b8=1;field638cf4=0;fill_in.delete_object_result=0;
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
  CHECK(out.kinde_timer_stop_calls==1&&field66d3b8==0&&field638cf4==0&&flags==0);
- CHECK(out.media_copy_writes==0&&out.media_close_calls==1&&out.rectangle_update_calls==1);
+ CHECK(out.media_copy_writes==0&&out.media_close_calls==1);
+ CHECK(out.media_close_fill_calls==1&&out.media_close_rectangle_update_calls==1);
+ CHECK(out.media_close_region_update_calls==1&&out.media_close_screen_refresh_calls==1);
+ CHECK(out.media_close_resume_entry_calls==1&&out.media_close_resume_calls==1);
+ CHECK(out.media_close_order[0]==0x427b70&&out.media_close_order[1]==0x44d6a0&&out.media_close_order[2]==0x411d80);
+ CHECK(out.media_close_order[3]==0x44ead0&&out.media_close_order[4]==0x4875a0);
+ CHECK(out.media_close_fill_args[0]==0x115&&out.media_close_fill_args[1]==0x25&&out.media_close_fill_args[2]==0x140);
+ CHECK(out.media_close_fill_args[3]==0xc8&&out.media_close_fill_args[4]==10);
+ CHECK(out.media_close_rect_args[0]==0x115&&out.media_close_rect_args[1]==0x25&&out.media_close_rect_args[2]==0x140&&out.media_close_rect_args[3]==0xc8);
+ CHECK(out.media_close_region_args[0]==0x71c760&&out.media_close_region_args[1]==0x104);
+ CHECK(field7153fc==0&&out.rectangle_update_calls==2);
  CHECK(test_u32_at(table,0x58)==250&&test_s16_at(table,0x5c)==1);
 }
 

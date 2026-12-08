@@ -9434,6 +9434,9 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_raster_in_t message_raster_in;
     gpm2_ui_blit_in_t message_blit_in;
     gpm2_ui_window_blit_in_t message_window_blit_in;
+    gpm2_ui_palette_rect_fill_in_t message_rect_fill_in;
+    gpm2_ui_window_region_update_in_t message_region_update_in;
+    static uint8_t message_palette_entries[256 * 4];
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
     gpm2_race_normal_tick_in_t normal_in;
@@ -9460,6 +9463,20 @@ static void gpm2_boot_race_tick(void) {
     memset(&message_raster_in, 0, sizeof(message_raster_in));
     memset(&message_blit_in, 0, sizeof(message_blit_in));
     memset(&message_window_blit_in, 0, sizeof(message_window_blit_in));
+    memset(&message_rect_fill_in, 0, sizeof(message_rect_fill_in));
+    memset(&message_region_update_in, 0, sizeof(message_region_update_in));
+    memset(message_palette_entries, 0, sizeof(message_palette_entries));
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);
+    }
+    message_rect_fill_in.system_palette_entries = message_palette_entries;
+    message_rect_fill_in.field_713cf4 = 1;
+    message_rect_fill_in.wing_target_6f7380 = 1;
+    message_rect_fill_in.create_brush_result = 1;
+    message_rect_fill_in.delete_object_result = 1;
+    message_region_update_in.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
+    message_region_update_in.strncmp_result = 0;
+    message_region_update_in.field_7153fc = &gpm2_input.byte7153fc;
     (void)gpm2_boot_message_text_input52e910(&message_text_in, &message_glyph_in, &message_raster_in);
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));
@@ -9526,6 +9543,12 @@ static void gpm2_boot_race_tick(void) {
     display_in.tick_word = (uint16_t)gpm2_input.race_tick_word;
     display_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
     display_in.timer_stop = &positive_timer_in;
+    display_in.media_rect_fill = &message_rect_fill_in;
+    display_in.media_window_region_update = &message_region_update_in;
+    gpm2_input.race_event_ui_state.field_695f00 = gpm2_input.dword695f00;
+    gpm2_input.race_event_ui_state.control_count = (uint32_t)gpm2_input.control_count;
+    display_in.media_ui_state = &gpm2_input.race_event_ui_state;
+    display_in.media_resume_flag638cf4 = &gpm2_input.dword638cf4;
     display_in.car_records = &gpm2_input.race_cars[0][0];
     display_in.team_records = &gpm2_input.team_records[0][0];
     display_in.rng = &gpm2_input.race_rng;
@@ -9782,6 +9805,10 @@ static void gpm2_boot_race_tick(void) {
         lap_message_history_in.mode_byte6e8ef0 = gpm2_input.byte6e8ef0;
         lap_message_history_in.fli_current54df40 = gpm2_input.race_fli_current54df40;
         lap_message_history_in.timer_stop = &positive_timer_in;
+        lap_message_history_in.media_rect_fill = display_in.media_rect_fill;
+        lap_message_history_in.media_window_region_update = display_in.media_window_region_update;
+        lap_message_history_in.media_ui_state = display_in.media_ui_state;
+        lap_message_history_in.media_resume_flag638cf4 = display_in.media_resume_flag638cf4;
         lap_message_history_in.car_records = &gpm2_input.race_cars[0][0];
         lap_message_history_in.team_records = &gpm2_input.team_records[0][0];
         lap_message_history_in.rng = &gpm2_input.race_rng;
