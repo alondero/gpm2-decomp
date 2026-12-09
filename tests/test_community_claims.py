@@ -5003,6 +5003,7 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "83 f8 03 0f 8e da 00 00 00"))
         self.assert_bytes_at_va(0x0049A69F, bytes.fromhex("0fbf052cd86700"))
         self.assert_bytes_at_va(0x0049A6D9, bytes.fromhex("8a0485a8f26900"))
+        self.assert_bytes_at_va(0x0049A71C, bytes.fromhex("83c005508b450850e8b7500800"))
         self.assert_bytes_at_va(0x0049A6F3, bytes.fromhex(
             "8d 0c 80 8d 0c 49 8d 04 88"))
         self.assert_bytes_at_va(0x0049A711, bytes.fromhex(

@@ -10541,6 +10541,23 @@ int32_t gpm2_race_post_lap_ordinary_tail(uint8_t *car,
             out->rand_calls++;
             out->safety_events++;
             out->safety_period = roll + 5;
+            if (in->incident_bytes != 0) {
+                gpm2_race_car_wear_t wear_view;
+                gpm2_race_incident_context_t incident_context;
+                gpm2_race_incident_out_t incident_out;
+                incident_context.session_kind = in->session_mode;
+                incident_context.track_length = in->track_length;
+                incident_context.car_index = self_index;
+                incident_context.incident_bytes = in->incident_bytes;
+                gpm2_race_wear_view_load(car, &wear_view);
+                gpm2_race_incident_apply(&wear_view, out->safety_period,
+                                         &incident_context, rng, &incident_out);
+                car[0x50d] = wear_view.pit_desire;
+                race_record_write_s16(car, 0x50e, wear_view.pit_schedule_position);
+                out->rand_calls += incident_out.rand_calls;
+                out->safety_incident_events += incident_out.applied;
+                out->message_events += incident_out.message_events;
+            }
         }
     }
 
@@ -10611,6 +10628,7 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
         source_tail.track_length = source->track_length;
         source_tail.safety_global = source->safety_active_count;
         source_tail.network_flags = source->network_flags;
+        source_tail.incident_bytes = source->incident_bytes;
         if (driver >= 0 && (uint32_t)driver < source->driver_record_count &&
             source->driver_records != 0) {
             const uint8_t *record = source->driver_records + (uint32_t)driver * 174u;

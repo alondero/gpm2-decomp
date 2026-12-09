@@ -10361,6 +10361,7 @@ static void gpm2_boot_race_tick(void) {
         lap_post_tail_source.track_length = gpm2_input.race_track.track_length;
         lap_post_tail_source.safety_active_count = (int16_t)gpm2_input.word67d82c;
         lap_post_tail_source.network_flags = gpm2_input.word66e508;
+        lap_post_tail_source.incident_bytes = gpm2_input.race_incident_bytes;
         memset(&lap_compose_in, 0, sizeof(lap_compose_in));
         lap_compose_in.core = &lap_core_in;
         lap_compose_in.fastest = &lap_fastest_in;

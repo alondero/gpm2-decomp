@@ -5956,11 +5956,13 @@ static void test_wave14_lap_completion_compose(void) {
 
 static void test_wave14_post_lap_ordinary_tail(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incident_bytes[GPM2_RACE_CAR_COUNT];
     gpm2_race_post_lap_tail_in_t in;
     gpm2_race_post_lap_tail_out_t out;
     gpm2_rng_t rng;
 
     memset(car, 0, sizeof(car));
+    memset(incident_bytes, 0, sizeof(incident_bytes));
     memset(&in, 0, sizeof(in));
     in.session_mode = 5;
     in.focus_car = 0;
@@ -5982,6 +5984,7 @@ static void test_wave14_post_lap_ordinary_tail(void) {
 
     memset(car, 0, sizeof(car));
     memset(&out, 0, sizeof(out));
+    in.incident_bytes = incident_bytes;
     in.driver_byte_2d = 6;
     in.safety_global = 15;
     in.team_quality_byte = 6;
@@ -5991,10 +5994,13 @@ static void test_wave14_post_lap_ordinary_tail(void) {
     test_put_s16(car, 0x1a, 1);
     gpm2_msvc_srand(&rng, 8);
     CHECK(gpm2_race_post_lap_ordinary_tail(car, 0, &in, &rng, &out) == 0);
-    CHECK(out.rand_calls == 4);
+    CHECK(out.rand_calls == 5);
     CHECK(out.safety_events == 1);
     CHECK(out.safety_period == 9);
-    CHECK(car[0x50d] == 50);
+    CHECK(out.safety_incident_events == 1);
+    CHECK(car[0x50d] == 100);
+    CHECK(test_s16_at(car, 0x50e) == 14);
+    CHECK(in.incident_bytes[0] == 9);
 
     memset(car, 0, sizeof(car));
     memset(&out, 0, sizeof(out));

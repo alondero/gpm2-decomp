@@ -2167,6 +2167,7 @@ typedef struct {
     int16_t safety_global;
     uint8_t team_quality_byte;
     uint16_t network_flags;
+    uint8_t *incident_bytes;
 } gpm2_race_post_lap_tail_in_t;
 
 typedef struct {
@@ -2175,6 +2176,8 @@ typedef struct {
     int32_t pit_schedule_events;
     int32_t safety_events;
     int32_t safety_period;
+    int32_t safety_incident_events;
+    int32_t message_events;
     int32_t ordering_events;
     int32_t ui_events;
     int32_t end_hook_events;
@@ -2204,6 +2207,7 @@ typedef struct {
     int16_t track_length;
     int16_t safety_active_count;
     uint16_t network_flags;
+    uint8_t *incident_bytes;
 } gpm2_race_post_lap_tail_source_in_t;
 
 typedef struct gpm2_race_lap_completion_compose_in_t {
