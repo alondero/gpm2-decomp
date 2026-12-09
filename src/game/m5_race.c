@@ -9362,6 +9362,79 @@ static int32_t race_collision_commentary_dispatch(const gpm2_race_collision_scan
     return 1;
 }
 
+static int32_t race_collision_incident_message(const gpm2_race_collision_scan_in_t *scan,
+                                                const uint8_t *car,
+                                                gpm2_race_collision_scan_out_t *out) {
+    const gpm2_race_collision_incident_message_in_t *message = scan->incident_message;
+    int16_t driver;
+    const uint8_t *driver_name;
+    int32_t formatted;
+    if (message == 0) {
+        return 0;
+    }
+    if (message->normal_driver_names == 0 || message->special_driver_names == 0 ||
+        message->resource_230a == 0 || message->resource_2308 == 0 ||
+        scan->driver_records == 0) {
+        return -1;
+    }
+    driver = race_record_read_s16(car, 0x22);
+    if (driver < 0 || driver >= scan->driver_record_count) {
+        return -1;
+    }
+    driver_name = gpm2_driver_name_lookup4087b0(driver, scan->driver_records,
+                                                message->normal_driver_names,
+                                                message->special_driver_names);
+    if (driver_name == 0) {
+        return -1;
+    }
+    formatted = race_radio_format_message(out->incident_message_text,
+                                          sizeof(out->incident_message_text),
+                                          message->resource_230a,
+                                          (const char *)driver_name, 0, 0,
+                                          GPM2_RACE_ORDERING_PARAM_SURNAME);
+    if (formatted < 0) {
+        return -1;
+    }
+    out->incident_message_format_events++;
+    if (message->network_mode != 0) {
+        gpm2_race_fia_network_in_t network_in;
+        gpm2_race_fia_network_out_t network_out;
+        out->incident_message_resource2308_loads++;
+        network_in.state_57b2ee = (int32_t)message->network_mode;
+        network_in.state_57b2e6 = (int32_t)message->network_secondary;
+        network_in.network_flags = message->network_flags;
+        if (gpm2_race_fia_network_packet(1, 0xfb,
+                                         out->incident_message_text,
+                                         message->resource_2308, 0,
+                                         message->packet, message->packet_capacity,
+                                         &network_in, &network_out) < 0) {
+            return -1;
+        }
+        out->incident_message_network_send_events += network_out.send_events;
+        out->incident_message_packet_length = network_out.packet_length;
+    } else if (message->local_message_gate != 0) {
+        gpm2_race_fia_message_in_t fia_in;
+        gpm2_race_fia_message_out_t fia_out;
+        out->incident_message_resource2308_loads++;
+        memset(&fia_in, 0, sizeof(fia_in));
+        fia_in.network.state_57b2ee = (int32_t)message->network_mode;
+        fia_in.network.state_57b2e6 = (int32_t)message->network_secondary;
+        fia_in.network.network_flags = message->network_flags;
+        fia_in.packet = message->packet;
+        fia_in.packet_capacity = message->packet_capacity;
+        if (gpm2_race_fia_message_step(message->display_context,
+                                       out->incident_message_text,
+                                       message->resource_2308, 0,
+                                       &fia_in, &fia_out) < 0) {
+            return -1;
+        }
+        out->incident_message_network_send_events += fia_out.network_send_events;
+        out->incident_message_packet_length = fia_out.packet_length;
+        out->incident_message_local_display_events += fia_out.local_display_events;
+    }
+    return 1;
+}
+
 static void race_lap_completion_prepare(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                         int32_t self_index,
                                         gpm2_race_lap_completion_compose_in_t *compose_copy,
@@ -9586,6 +9659,9 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
                         out->incident_message_history_calls++;
                         out->incident_message_history_writes += history_out.history_writes;
                         out->incident_message_history_final_helper_calls += history_out.final_helper_calls;
+                    }
+                    if (race_collision_incident_message(scan, other, out) < 0) {
+                        return -1;
                     }
                 }
                 return 1;

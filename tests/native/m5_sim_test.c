@@ -4901,6 +4901,10 @@ static void test_wave13_collision_scan_integration(void) {
     gpm2_race_commentary_dispatch_in_t commentary;
     uint8_t incident_history_table[0x126];
     gpm2_race_message_history52e690_in_t incident_history;
+    uint8_t incident_names[128 * 0x15];
+    uint8_t incident_fallback_names[128 * 0x14];
+    uint8_t incident_packet[256];
+    gpm2_race_collision_incident_message_in_t incident_message;
     gpm2_race_collision_scan_in_t in;
     gpm2_race_collision_scan_out_t out;
     gpm2_rng_t rng;
@@ -4950,6 +4954,20 @@ static void test_wave13_collision_scan_integration(void) {
     incident_history.session_kind = 5;
     incident_history.tick_word = 123;
     in.incident_message_history = &incident_history;
+    memset(incident_names, 0, sizeof(incident_names));
+    memset(incident_fallback_names, 0, sizeof(incident_fallback_names));
+    strcpy((char *)incident_names + 9 * 0x15, "Driver Nine");
+    memset(incident_packet, 0, sizeof(incident_packet));
+    memset(&incident_message, 0, sizeof(incident_message));
+    incident_message.normal_driver_names = incident_names;
+    incident_message.special_driver_names = incident_fallback_names;
+    incident_message.resource_230a = "%s collision";
+    incident_message.resource_2308 = "FIA";
+    incident_message.display_context = 0x6e932c;
+    incident_message.local_message_gate = 1;
+    incident_message.packet = incident_packet;
+    incident_message.packet_capacity = sizeof(incident_packet);
+    in.incident_message = &incident_message;
     in.zero_flags = zero_flags;
     in.track_length = 4000;
     in.wrap_scalar = 2000;
@@ -5040,11 +5058,30 @@ static void test_wave13_collision_scan_integration(void) {
     CHECK(test_s16_at(cars[1], 0x78) == 3);
     CHECK(out.incident_message_history_writes == 1);
     CHECK(out.incident_message_history_final_helper_calls == 1);
+    CHECK(out.incident_message_format_events == 1);
+    CHECK(strcmp(out.incident_message_text, "Driver Nine collision") == 0);
+    CHECK(out.incident_message_resource2308_loads == 1);
+    CHECK(out.incident_message_local_display_events == 1);
+    CHECK(out.incident_message_network_send_events == 0);
     CHECK(test_s16_at(incident_history_table, 0x5e) == 0x0a);
     CHECK(test_s16_at(incident_history_table, 0x60) == 1);
     CHECK(test_s16_at(incident_history_table, 0x62) == -1);
     CHECK(test_s16_at(incident_history_table, 0x64) == 123);
     CHECK(rng.seed == expected.seed);
+
+    incident_message.network_mode = 1;
+    incident_message.local_message_gate = 0;
+    memset(incident_packet, 0, sizeof(incident_packet));
+    test_put_s16(cars[1], 0x78, 0);
+    gpm2_msvc_srand(&rng, 106);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
+    CHECK(out.collision_reason == GPM2_COLLISION_REASON_INCIDENT);
+    CHECK(out.incident_message_format_events == 1);
+    CHECK(out.incident_message_local_display_events == 0);
+    CHECK(out.incident_message_network_send_events == 1);
+    CHECK(out.incident_message_packet_length ==
+          (int32_t)(strlen("Driver Nine collision") + strlen("FIA") + 4));
+    CHECK(incident_packet[0] == 1 && incident_packet[1] == 0);
     cars[1][0x16] = 0;
 
     memset(tilemap, 0, sizeof(tilemap));

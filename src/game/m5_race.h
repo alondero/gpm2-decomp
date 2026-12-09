@@ -1132,6 +1132,20 @@ typedef struct gpm2_race_message_history52e690_in_t gpm2_race_message_history52e
 struct gpm2_race_lap_completion_compose_in_t;
 
 typedef struct {
+    const uint8_t *normal_driver_names;
+    const uint8_t *special_driver_names;
+    const char *resource_230a;
+    const char *resource_2308;
+    uint32_t display_context;
+    int16_t local_message_gate;
+    uint32_t network_mode;
+    uint32_t network_secondary;
+    uint16_t network_flags;
+    uint8_t *packet;
+    uint32_t packet_capacity;
+} gpm2_race_collision_incident_message_in_t;
+
+typedef struct {
     uint8_t session_mode;
     int32_t interaction_flag;
     int32_t car_count;
@@ -1141,6 +1155,7 @@ typedef struct {
     const uint8_t *driver_records;
     const gpm2_race_commentary_dispatch_in_t *commentary;
     const gpm2_race_message_history52e690_in_t *incident_message_history;
+    const gpm2_race_collision_incident_message_in_t *incident_message;
     const uint8_t *zero_flags;
     const gpm2_track_t *track;
     const uint8_t *tilemap;
@@ -1170,6 +1185,12 @@ typedef struct {
     int32_t incident_message_history_calls;
     int32_t incident_message_history_writes;
     int32_t incident_message_history_final_helper_calls;
+    int32_t incident_message_format_events;
+    int32_t incident_message_resource2308_loads;
+    int32_t incident_message_network_send_events;
+    int32_t incident_message_packet_length;
+    int32_t incident_message_local_display_events;
+    char incident_message_text[128];
     int32_t post_evasion_rolls;
     int32_t post_evasion_events;
     int32_t post_evasion_commentary_dispatch_events;

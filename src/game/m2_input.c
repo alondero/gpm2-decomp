@@ -10250,6 +10250,10 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_collision_scan_in_t scan;
     static gpm2_race_commentary_dispatch_in_t commentary_in;
     static gpm2_race_message_history52e690_in_t incident_history_in;
+    static gpm2_race_collision_incident_message_in_t incident_message_in;
+    static char incident_resource230a[256];
+    static char incident_resource2308[256];
+    static uint8_t incident_fia_packet[256];
     static gpm2_race_driver_speed_in_t speed_in;
     static gpm2_race_mode4_predispatch_in_t mode4_in;
     static gpm2_race_post_collision_in_t post_collision_in;
@@ -10293,6 +10297,29 @@ static void gpm2_boot_race_tick(void) {
     incident_history_in.network_active_byte = gpm2_input.byte64604f;
     incident_history_in.tick_word = gpm2_input.race_tick_word;
     scan.incident_message_history = &incident_history_in;
+    incident_resource230a[0] = 0;
+    incident_resource2308[0] = 0;
+    if (gpm2_input.state != 0) {
+        gpm2_boot_message_resource_string52e910(0x230a, incident_resource230a,
+                                                sizeof(incident_resource230a),
+                                                gpm2_input.state->platform);
+        gpm2_boot_message_resource_string52e910(0x2308, incident_resource2308,
+                                                sizeof(incident_resource2308),
+                                                gpm2_input.state->platform);
+    }
+    memset(&incident_message_in, 0, sizeof(incident_message_in));
+    incident_message_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+    incident_message_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+    incident_message_in.resource_230a = incident_resource230a[0] != 0 ? incident_resource230a : 0;
+    incident_message_in.resource_2308 = incident_resource2308[0] != 0 ? incident_resource2308 : 0;
+    incident_message_in.display_context = gpm2_input.dword6e932c;
+    incident_message_in.local_message_gate = (int16_t)gpm2_input.byte66d40a;
+    incident_message_in.network_mode = gpm2_input.dword57b2ee;
+    incident_message_in.network_secondary = gpm2_input.dword57b2e6;
+    incident_message_in.network_flags = gpm2_input.word66e508;
+    incident_message_in.packet = incident_fia_packet;
+    incident_message_in.packet_capacity = sizeof(incident_fia_packet);
+    scan.incident_message = &incident_message_in;
     scan.zero_flags = gpm2_input.race_zero_flags;
     scan.track = &gpm2_input.race_track;
     scan.tilemap = gpm2_input.race_tilemap;
