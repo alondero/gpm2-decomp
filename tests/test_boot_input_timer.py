@@ -1170,6 +1170,11 @@ def test_main_interface_dropdown_escape_cancels_without_selection(boottrace_proc
             "main_interface_dropdown_key type=24 highlight=-1",
             "main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=1 arg=2 controlled=1",
             "panel_close FUN_00406e20 flags=0 mode=11",
+            "window_blit_getdc4f8630",
+            "palette_select411de0",
+            "palette_realize411de0",
+            "race_message_present52e910 x=0 y=0 width=640 height=459 genuine=FUN_004f8630",
+            "window_blit_releasedc4f8630",
             "main_interface_menu_select FUN_0040b450 row=-1 menu=0 cancel=1",
         ],
     )
