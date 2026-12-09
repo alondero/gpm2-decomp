@@ -2896,6 +2896,99 @@ static int16_t ui_pcx_s16(const uint8_t *bytes) {
     return (int16_t)value;
 }
 
+static void ui_palette44dae0_event(gpm2_ui_logical_palette_create44dae0_out_t *out, char event) {
+    if (out->event_count < (int32_t)sizeof(out->events)) {
+        out->events[out->event_count] = event;
+    }
+    out->event_count++;
+}
+
+uint32_t gpm2_ui_logical_palette_create44dae0(const uint8_t *bgr0_entries,
+                                               int32_t count,
+                                               const gpm2_ui_logical_palette_create44dae0_in_t *in,
+                                               gpm2_ui_logical_palette_create44dae0_out_t *out) {
+    uint8_t entries[256 * 4];
+    uint32_t dc;
+    uint32_t use;
+    uint32_t palette;
+    int32_t index;
+    int32_t half;
+    int32_t dynamic_count;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (bgr0_entries == 0 || in == 0 || out == 0 || count < 0) {
+        return 0;
+    }
+    memset(entries, 0, sizeof(entries));
+    ui_palette44dae0_event(out, 'G');
+    dc = in->getdc_hook != 0 ? in->getdc_hook(0, in->hook_user) : in->getdc_result;
+    out->dc = dc;
+    ui_palette44dae0_event(out, 'U');
+    use = in->system_palette_use_hook != 0 ?
+        in->system_palette_use_hook(dc, in->hook_user) : in->system_palette_use_result;
+    out->system_palette_use = use;
+    if (use == 2) {
+        for (index = 0; index < count && index < 0x100; index++) {
+            entries[index * 4 + 0] = bgr0_entries[index * 4 + 2];
+            entries[index * 4 + 1] = bgr0_entries[index * 4 + 1];
+            entries[index * 4 + 2] = bgr0_entries[index * 4 + 0];
+            entries[index * 4 + 3] = 1;
+        }
+        for (; index < 0x100; index++) {
+            entries[index * 4 + 3] = 1;
+        }
+        entries[0xff * 4 + 0] = 0xff;
+        entries[0xff * 4 + 1] = 0xff;
+        entries[0xff * 4 + 2] = 0xff;
+        entries[0xff * 4 + 3] = 0;
+        entries[0] = 0;
+        entries[1] = 0;
+        entries[2] = 0;
+        entries[3] = 0;
+    }
+    else {
+        ui_palette44dae0_event(out, 'C');
+        out->device_caps = in->device_caps_hook != 0 ?
+            in->device_caps_hook(dc, 0x18, in->hook_user) : in->device_caps_result;
+        ui_palette44dae0_event(out, 'E');
+        if (in->system_palette_entries_hook != 0) {
+            in->system_palette_entries_hook(dc, 0, 0x100, entries, in->hook_user);
+        }
+        half = out->device_caps / 2;
+        index = 0;
+        for (; index < half && index < 0x100; index++) {
+            entries[index * 4 + 3] = 0;
+        }
+        dynamic_count = count - half;
+        for (; index < dynamic_count && index < 0x100; index++) {
+            entries[index * 4 + 0] = bgr0_entries[index * 4 + 2];
+            entries[index * 4 + 1] = bgr0_entries[index * 4 + 1];
+            entries[index * 4 + 2] = bgr0_entries[index * 4 + 0];
+            entries[index * 4 + 3] = 1;
+        }
+        for (; index < 0x100 - half && index < 0x100; index++) {
+            entries[index * 4 + 3] = 1;
+        }
+        index = 0x100 - half;
+        if (index < 0) {
+            index = 0;
+        }
+        for (; index < 0x100; index++) {
+            entries[index * 4 + 3] = 0;
+        }
+    }
+    memcpy(out->entries, entries, sizeof(entries));
+    ui_palette44dae0_event(out, 'R');
+    if (in->release_dc_hook != 0) {
+        in->release_dc_hook(0, dc, in->hook_user);
+    }
+    ui_palette44dae0_event(out, 'P');
+    palette = in->create_palette_hook != 0 ?
+        in->create_palette_hook(entries, 0x100, in->hook_user) : in->create_palette_result;
+    return palette;
+}
+
 int32_t gpm2_ui_pcx_draw411de0(const char *path,
                                int32_t x,
                                int32_t y,
@@ -3054,11 +3147,21 @@ int32_t gpm2_ui_pcx_draw411de0(const char *path,
             logical_palette[index * 4 + 0] = system_palette[index * 4 + 2];
             logical_palette[index * 4 + 3] = 0;
         }
-        out->create_palette_calls = 1;
-        if (in->create_palette_hook != 0) {
-            created_palette = in->create_palette_hook(logical_palette, 0x100, in->hook_user);
+        {
+            gpm2_ui_logical_palette_create44dae0_in_t logical_in;
+            gpm2_ui_logical_palette_create44dae0_out_t logical_out;
+            logical_in = in->logical_palette;
+            if (logical_in.create_palette_hook == 0) {
+                logical_in.create_palette_hook = in->create_palette_hook;
+            }
+            if (logical_in.hook_user == 0) {
+                logical_in.hook_user = in->hook_user;
+            }
+            out->create_palette_calls = 1;
+            created_palette = gpm2_ui_logical_palette_create44dae0(logical_palette, 0x100,
+                                                                    &logical_in, &logical_out);
+            out->created_palette = created_palette;
         }
-        out->created_palette = created_palette;
         out->select_palette_calls = 1;
         if (in->select_palette_hook != 0) {
             in->select_palette_hook(in->memory_context, created_palette, 0, in->hook_user);

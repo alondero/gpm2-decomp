@@ -1041,6 +1041,51 @@ typedef struct {
 int32_t gpm2_ui_715a28_update(int32_t arg,
                               gpm2_ui_715a28_update_out_t *out);
 
+typedef uint32_t (*gpm2_ui_getdc44dae0_hook)(uint32_t window, void *user);
+typedef uint32_t (*gpm2_ui_system_palette_use44dae0_hook)(uint32_t dc, void *user);
+typedef int32_t (*gpm2_ui_device_caps44dae0_hook)(uint32_t dc, int32_t index, void *user);
+typedef void (*gpm2_ui_system_palette_entries44dae0_hook)(uint32_t dc,
+                                                           uint32_t start,
+                                                           uint32_t count,
+                                                           uint8_t *entries,
+                                                           void *user);
+typedef void (*gpm2_ui_release_dc44dae0_hook)(uint32_t window, uint32_t dc, void *user);
+typedef uint32_t (*gpm2_ui_create_palette44dae0_hook)(const uint8_t *rgb_entries,
+                                                       uint32_t count,
+                                                       void *user);
+
+typedef struct {
+    uint32_t getdc_result;
+    uint32_t system_palette_use_result;
+    int32_t device_caps_result;
+    uint32_t create_palette_result;
+    gpm2_ui_getdc44dae0_hook getdc_hook;
+    gpm2_ui_system_palette_use44dae0_hook system_palette_use_hook;
+    gpm2_ui_device_caps44dae0_hook device_caps_hook;
+    gpm2_ui_system_palette_entries44dae0_hook system_palette_entries_hook;
+    gpm2_ui_release_dc44dae0_hook release_dc_hook;
+    gpm2_ui_create_palette44dae0_hook create_palette_hook;
+    void *hook_user;
+} gpm2_ui_logical_palette_create44dae0_in_t;
+
+typedef struct {
+    char events[8];
+    int32_t event_count;
+    uint32_t dc;
+    uint32_t system_palette_use;
+    int32_t device_caps;
+    uint8_t entries[256 * 4];
+} gpm2_ui_logical_palette_create44dae0_out_t;
+
+/* FUN_0044dae0 logical-palette creation. Input entries use the BGR0 byte
+   order required by WinGSetDIBColorTable; the constructed entries passed to
+   the CreatePalette boundary use PALETTEENTRY red/green/blue/flags order.
+   Win32 device and object calls remain explicit hooks. */
+uint32_t gpm2_ui_logical_palette_create44dae0(const uint8_t *bgr0_entries,
+                                               int32_t count,
+                                               const gpm2_ui_logical_palette_create44dae0_in_t *in,
+                                               gpm2_ui_logical_palette_create44dae0_out_t *out);
+
 typedef int32_t (*gpm2_ui_error_dialog_hook411de0)(uint32_t window,
                                                     const char *message,
                                                     const char *title,
@@ -1072,6 +1117,7 @@ typedef void (*gpm2_ui_repaint_hook411de0)(int32_t x,
                                             void *user);
 
 typedef struct {
+    gpm2_ui_logical_palette_create44dae0_in_t logical_palette;
     uint8_t *framebuffer;
     const char *fallback_prefix;
     uint32_t window;

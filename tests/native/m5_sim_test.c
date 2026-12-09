@@ -11831,6 +11831,122 @@ static int32_t test_pcx411de0_error_dialog(uint32_t window,
     return 1;
 }
 
+typedef struct {
+    uint32_t use_result;
+    int32_t caps_result;
+    uint32_t dc;
+    uint32_t release_window;
+    uint32_t release_dc;
+    int32_t create_calls;
+    uint8_t create_entries[256 * 4];
+} test_palette44dae0_hooks_t;
+
+static uint32_t test_palette44dae0_getdc(uint32_t window, void *user) {
+    test_palette44dae0_hooks_t *hooks = (test_palette44dae0_hooks_t *)user;
+    CHECK(window == 0);
+    return hooks->dc;
+}
+
+static uint32_t test_palette44dae0_use(uint32_t dc, void *user) {
+    test_palette44dae0_hooks_t *hooks = (test_palette44dae0_hooks_t *)user;
+    CHECK(dc == hooks->dc);
+    return hooks->use_result;
+}
+
+static int32_t test_palette44dae0_caps(uint32_t dc, int32_t index, void *user) {
+    test_palette44dae0_hooks_t *hooks = (test_palette44dae0_hooks_t *)user;
+    CHECK(dc == hooks->dc && index == 0x18);
+    return hooks->caps_result;
+}
+
+static void test_palette44dae0_system_entries(uint32_t dc,
+                                               uint32_t start,
+                                               uint32_t count,
+                                               uint8_t *entries,
+                                               void *user) {
+    test_palette44dae0_hooks_t *hooks = (test_palette44dae0_hooks_t *)user;
+    uint32_t index;
+    CHECK(dc == hooks->dc && start == 0 && count == 0x100u);
+    for (index = 0; index < count; index++) {
+        entries[index * 4 + 0] = (uint8_t)(0x80 + index);
+        entries[index * 4 + 1] = (uint8_t)(0x40 + index);
+        entries[index * 4 + 2] = (uint8_t)(0x20 + index);
+        entries[index * 4 + 3] = 9;
+    }
+}
+
+static void test_palette44dae0_release(uint32_t window, uint32_t dc, void *user) {
+    test_palette44dae0_hooks_t *hooks = (test_palette44dae0_hooks_t *)user;
+    hooks->release_window = window;
+    hooks->release_dc = dc;
+}
+
+static uint32_t test_palette44dae0_create(const uint8_t *entries, uint32_t count, void *user) {
+    test_palette44dae0_hooks_t *hooks = (test_palette44dae0_hooks_t *)user;
+    hooks->create_calls++;
+    CHECK(count == 0x100u);
+    memcpy(hooks->create_entries, entries, sizeof(hooks->create_entries));
+    return 0x5150;
+}
+
+static void test_m6_logical_palette_create44dae0(void) {
+    uint8_t input[256 * 4];
+    test_palette44dae0_hooks_t hooks;
+    gpm2_ui_logical_palette_create44dae0_in_t in;
+    gpm2_ui_logical_palette_create44dae0_out_t out;
+    uint32_t index;
+
+    memset(input, 0, sizeof(input));
+    for (index = 0; index < 0x100; index++) {
+        input[index * 4 + 0] = (uint8_t)(index + 3);
+        input[index * 4 + 1] = (uint8_t)(index + 2);
+        input[index * 4 + 2] = (uint8_t)(index + 1);
+    }
+    memset(&hooks, 0, sizeof(hooks));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0xff, sizeof(out));
+    hooks.dc = 0x600dc;
+    hooks.use_result = 2;
+    in.getdc_hook = test_palette44dae0_getdc;
+    in.system_palette_use_hook = test_palette44dae0_use;
+    in.device_caps_hook = test_palette44dae0_caps;
+    in.system_palette_entries_hook = test_palette44dae0_system_entries;
+    in.release_dc_hook = test_palette44dae0_release;
+    in.create_palette_hook = test_palette44dae0_create;
+    in.hook_user = &hooks;
+    CHECK(gpm2_ui_logical_palette_create44dae0(input, 0x100, &in, &out) == 0x5150u);
+    CHECK(out.event_count == 4 && memcmp(out.events, "GURP", 4) == 0);
+    CHECK(out.dc == 0x600dcu && out.system_palette_use == 2);
+    CHECK(hooks.release_window == 0 && hooks.release_dc == 0x600dcu);
+    CHECK(hooks.create_calls == 1);
+    CHECK(out.entries[0] == 0 && out.entries[1] == 0 && out.entries[2] == 0 && out.entries[3] == 0);
+    CHECK(out.entries[10 * 4 + 0] == 11 && out.entries[10 * 4 + 1] == 12);
+    CHECK(out.entries[10 * 4 + 2] == 13 && out.entries[10 * 4 + 3] == 1);
+    CHECK(out.entries[0xfe * 4 + 3] == 1);
+    CHECK(out.entries[0xff * 4 + 0] == 0xff && out.entries[0xff * 4 + 1] == 0xff);
+    CHECK(out.entries[0xff * 4 + 2] == 0xff && out.entries[0xff * 4 + 3] == 0);
+    CHECK(memcmp(hooks.create_entries, out.entries, sizeof(out.entries)) == 0);
+
+    memset(&hooks, 0, sizeof(hooks));
+    memset(&out, 0xff, sizeof(out));
+    hooks.dc = 0x600dc;
+    hooks.use_result = 1;
+    hooks.caps_result = 20;
+    CHECK(gpm2_ui_logical_palette_create44dae0(input, 0x100, &in, &out) == 0x5150u);
+    CHECK(out.event_count == 6 && memcmp(out.events, "GUCERP", 6) == 0);
+    CHECK(out.device_caps == 20);
+    CHECK(out.entries[0] == 0x80 && out.entries[1] == 0x40 && out.entries[2] == 0x20 && out.entries[3] == 0);
+    CHECK(out.entries[9 * 4 + 0] == 0x89 && out.entries[9 * 4 + 3] == 0);
+    CHECK(out.entries[10 * 4 + 0] == 11 && out.entries[10 * 4 + 1] == 12);
+    CHECK(out.entries[10 * 4 + 2] == 13 && out.entries[10 * 4 + 3] == 1);
+    CHECK(out.entries[0xf5 * 4 + 0] == 0xf6 && out.entries[0xf5 * 4 + 1] == 0xf7);
+    CHECK(out.entries[0xf5 * 4 + 2] == 0xf8 && out.entries[0xf5 * 4 + 3] == 1);
+    CHECK(out.entries[0xf6 * 4 + 0] == (uint8_t)((0x80 + 0xf6) & 0xff));
+    CHECK(out.entries[0xf6 * 4 + 1] == (uint8_t)((0x40 + 0xf6) & 0xff));
+    CHECK(out.entries[0xf6 * 4 + 2] == (uint8_t)((0x20 + 0xf6) & 0xff));
+    CHECK(out.entries[0xf6 * 4 + 3] == 0);
+}
+
 static void test_m6_pcx_wrapper411de0_missing_file_fill_and_invalid_header(void) {
     uint8_t header[0x80];
     uint8_t payload[4 + 0x300];
@@ -11970,14 +12086,14 @@ static void test_m6_pcx_wrapper411de0_palette_preserves_system_entries(void) {
     CHECK(memcmp(hooks.events, "GCSD", 4) == 0);
     CHECK(hooks.get_palette == 0x111u && hooks.get_start == 0 && hooks.get_count == 0x100u);
     CHECK(hooks.create_count == 0x100u);
-    CHECK(hooks.create_entries[0] == 0x92 && hooks.create_entries[1] == 0x91);
-    CHECK(hooks.create_entries[2] == 0x90 && hooks.create_entries[3] == 0);
-    CHECK(hooks.create_entries[10 * 4 + 0] == 13 && hooks.create_entries[10 * 4 + 1] == 12);
-    CHECK(hooks.create_entries[10 * 4 + 2] == 11 && hooks.create_entries[10 * 4 + 3] == 0);
-    CHECK(hooks.create_entries[0xf4 * 4 + 0] == 23 && hooks.create_entries[0xf4 * 4 + 1] == 22);
-    CHECK(hooks.create_entries[0xf4 * 4 + 2] == 21 && hooks.create_entries[0xf4 * 4 + 3] == 0);
-    CHECK(hooks.create_entries[0xf5 * 4 + 0] == 0xa2 && hooks.create_entries[0xf5 * 4 + 1] == 0xa1);
-    CHECK(hooks.create_entries[0xf5 * 4 + 2] == 0xa0 && hooks.create_entries[0xf5 * 4 + 3] == 0);
+    CHECK(hooks.create_entries[0] == 0x90 && hooks.create_entries[1] == 0x91);
+    CHECK(hooks.create_entries[2] == 0x92 && hooks.create_entries[3] == 1);
+    CHECK(hooks.create_entries[10 * 4 + 0] == 11 && hooks.create_entries[10 * 4 + 1] == 12);
+    CHECK(hooks.create_entries[10 * 4 + 2] == 13 && hooks.create_entries[10 * 4 + 3] == 1);
+    CHECK(hooks.create_entries[0xf4 * 4 + 0] == 21 && hooks.create_entries[0xf4 * 4 + 1] == 22);
+    CHECK(hooks.create_entries[0xf4 * 4 + 2] == 23 && hooks.create_entries[0xf4 * 4 + 3] == 1);
+    CHECK(hooks.create_entries[0xf5 * 4 + 0] == 0xa0 && hooks.create_entries[0xf5 * 4 + 1] == 0xa1);
+    CHECK(hooks.create_entries[0xf5 * 4 + 2] == 0xa2 && hooks.create_entries[0xf5 * 4 + 3] == 1);
     CHECK(hooks.select_context == 0x222u && hooks.select_palette == 0x444u && hooks.select_force == 0);
     CHECK(hooks.set_context == 0x333u && hooks.set_start == 0 && hooks.set_count == 0x100u);
     CHECK(out.decode_calls == 0);
@@ -23002,6 +23118,7 @@ int main(void) {
     test_m6_grid_seed_positions();
     test_m6_track_movement_position_step();
     test_m6_pcx_rle_decoder();
+    test_m6_logical_palette_create44dae0();
     test_m6_pcx_wrapper411de0_missing_file_fill_and_invalid_header();
     test_m6_pcx_wrapper411de0_decodes_positioned_image();
     test_m6_pcx_wrapper411de0_palette_preserves_system_entries();
