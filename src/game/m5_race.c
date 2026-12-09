@@ -843,6 +843,24 @@ void gpm2_race_incident_apply(gpm2_race_car_wear_t *car,
     context->incident_bytes[context->car_index] = (uint8_t)incident_code;
     out->applied = 1;
     out->message_events = 1;
+    if (context->ordering_message != 0) {
+        gpm2_race_ordering_message_in_t ordering_in = *context->ordering_message;
+        if (ordering_in.team_car_numbers == 0 && ordering_in.cars_flat != 0 &&
+            context->team_records != 0 && context->car_index >= 0 &&
+            context->car_index < GPM2_RACE_CAR_COUNT) {
+            const uint8_t *raw_car = ordering_in.cars_flat +
+                (uint32_t)context->car_index * GPM2_RACE_CAR_RECORD_SIZE;
+            int16_t team = race_record_read_s16(raw_car, 0x24);
+            if (team >= 0 && (uint32_t)team < context->team_count) {
+                ordering_in.team_car_numbers = context->team_records +
+                    (uint32_t)team * 0xe78u + 0xaee;
+            }
+        }
+        if (gpm2_race_ordering_message(context->car_index, 0x68, 0,
+                                       &ordering_in, &out->ordering_message) >= 0) {
+            out->ordering_message_events++;
+        }
+    }
 }
 
 int32_t gpm2_race_time4_greater(const int32_t first[4], const int32_t second[4]) {
@@ -10109,6 +10127,13 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                 }
                 {
                     uint32_t reliability_flags = 0;
+                    gpm2_race_incident_context_t incident_context_copy;
+                    const gpm2_race_incident_context_t *incident_context = 0;
+                    if (in->raw_wear->incident_context != 0) {
+                        incident_context_copy = *in->raw_wear->incident_context;
+                        incident_context_copy.car_index = in->car_index;
+                        incident_context = &incident_context_copy;
+                    }
                     if (in->raw_wear->reliability != 0) {
                         reliability_flags = in->raw_wear->reliability->reliability_flags;
                     }
@@ -10116,7 +10141,7 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                         gpm2_race_late_failure_in_t late_in = *in->raw_wear->late_failures;
                         late_in.reliability_flags = reliability_flags;
                         if (late_in.incident_context == 0) {
-                            late_in.incident_context = in->raw_wear->incident_context;
+                            late_in.incident_context = incident_context;
                         }
                         if (raw_component_table != 0) {
                             gpm2_race_component_table_view_t table_view;
@@ -10133,7 +10158,7 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                         gpm2_race_reliability_assessment_out_t reliability_out;
                         reliability_in.reliability_flags = reliability_flags;
                         if (reliability_in.incident_context == 0) {
-                            reliability_in.incident_context = in->raw_wear->incident_context;
+                            reliability_in.incident_context = incident_context;
                         }
                         if (raw_component_table != 0) {
                             gpm2_race_component_table_view_t table_view;
@@ -10549,6 +10574,9 @@ int32_t gpm2_race_post_lap_ordinary_tail(uint8_t *car,
                 incident_context.track_length = in->track_length;
                 incident_context.car_index = self_index;
                 incident_context.incident_bytes = in->incident_bytes;
+                incident_context.ordering_message = in->ordering_message;
+                incident_context.team_records = in->team_records;
+                incident_context.team_count = in->team_count;
                 gpm2_race_wear_view_load(car, &wear_view);
                 gpm2_race_incident_apply(&wear_view, out->safety_period,
                                          &incident_context, rng, &incident_out);
@@ -10557,6 +10585,7 @@ int32_t gpm2_race_post_lap_ordinary_tail(uint8_t *car,
                 out->rand_calls += incident_out.rand_calls;
                 out->safety_incident_events += incident_out.applied;
                 out->message_events += incident_out.message_events;
+                out->ordering_message_events += incident_out.ordering_message_events;
             }
         }
     }
@@ -10629,6 +10658,9 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
         source_tail.safety_global = source->safety_active_count;
         source_tail.network_flags = source->network_flags;
         source_tail.incident_bytes = source->incident_bytes;
+        source_tail.ordering_message = source->ordering_message;
+        source_tail.team_records = source->team_records;
+        source_tail.team_count = source->team_count;
         if (driver >= 0 && (uint32_t)driver < source->driver_record_count &&
             source->driver_records != 0) {
             const uint8_t *record = source->driver_records + (uint32_t)driver * 174u;

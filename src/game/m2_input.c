@@ -177,6 +177,8 @@ typedef struct {
     gpm2_race_fastest_state_t race_fastest_state;
     uint8_t race_visited[GPM2_RACE_CAR_COUNT];
     uint8_t race_incident_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t race_radio_log646080[GPM2_RACE_RADIO_LOG_SLOT_SIZE*GPM2_RACE_RADIO_LOG_SLOTS];
+    int16_t race_radio_position67dbd4;
     int16_t race_tick_word;
     int16_t race_minute_word;
     int16_t race_minute_reset_word;
@@ -10276,6 +10278,9 @@ static void gpm2_boot_race_tick(void) {
         static gpm2_race_fastest_in_t lap_fastest_in;
         static gpm2_race_post_lap_tail_source_in_t lap_post_tail_source;
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
+        static gpm2_race_ordering_message_in_t incident_ordering_in;
+        static gpm2_race_incident_context_t raw_incident_context;
+        static char incident_message_format[256];
         memset(&lap_core_in, 0, sizeof(lap_core_in));
         lap_core_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_core_in.current_record = &gpm2_input.race_lap_current_record;
@@ -10294,6 +10299,29 @@ static void gpm2_boot_race_tick(void) {
         raw_wear_in.component_tables = &gpm2_input.component_table[0][0];
         raw_wear_in.event_queue = gpm2_input.race_event_queue;
         raw_wear_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
+        memset(&incident_ordering_in, 0, sizeof(incident_ordering_in));
+        incident_message_format[0] = 0;
+        if (gpm2_input.state != 0) {
+            gpm2_boot_message_resource_string52e910(0x230f, incident_message_format,
+                                                    sizeof(incident_message_format),
+                                                    gpm2_input.state->platform);
+        }
+        incident_ordering_in.cars_flat = &gpm2_input.race_cars[0][0];
+        incident_ordering_in.driver_records = &gpm2_input.driver_records[0][0];
+        incident_ordering_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+        incident_ordering_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+        incident_ordering_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+        incident_ordering_in.message_format = incident_message_format[0] != 0 ? incident_message_format : 0;
+        incident_ordering_in.radio_log = gpm2_input.race_radio_log646080;
+        incident_ordering_in.radio_position_word = &gpm2_input.race_radio_position67dbd4;
+        memset(&raw_incident_context, 0, sizeof(raw_incident_context));
+        raw_incident_context.session_kind = (uint8_t)gpm2_input.byte66dc37;
+        raw_incident_context.track_length = gpm2_input.race_track.track_length;
+        raw_incident_context.incident_bytes = gpm2_input.race_incident_bytes;
+        raw_incident_context.ordering_message = &incident_ordering_in;
+        raw_incident_context.team_records = &gpm2_input.team_records[0][0];
+        raw_incident_context.team_count = GPM2_TEAM_RECORD_SLOTS;
+        raw_wear_in.incident_context = &raw_incident_context;
         lap_core_in.raw_wear = &raw_wear_in;
         memset(&lap_finish_in, 0, sizeof(lap_finish_in));
         lap_finish_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -10362,6 +10390,7 @@ static void gpm2_boot_race_tick(void) {
         lap_post_tail_source.safety_active_count = (int16_t)gpm2_input.word67d82c;
         lap_post_tail_source.network_flags = gpm2_input.word66e508;
         lap_post_tail_source.incident_bytes = gpm2_input.race_incident_bytes;
+        lap_post_tail_source.ordering_message = &incident_ordering_in;
         memset(&lap_compose_in, 0, sizeof(lap_compose_in));
         lap_compose_in.core = &lap_core_in;
         lap_compose_in.fastest = &lap_fastest_in;
@@ -10861,6 +10890,8 @@ static void gpm2_boot_race_session_setup(void) {
     }
     memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
     memset(gpm2_input.race_incident_bytes, 0, sizeof(gpm2_input.race_incident_bytes));
+    memset(gpm2_input.race_radio_log646080, 0, GPM2_RACE_RADIO_LOG_SLOT_SIZE*10);
+    gpm2_input.race_radio_position67dbd4 = 9;
     memset(&gpm2_input.race_fastest_state, 0, sizeof(gpm2_input.race_fastest_state));
     gpm2_input.race_fastest_state.session_fastest.minute = 9999;
     gpm2_input.race_fastest_state.track_fastest.minute = 9999;

@@ -2597,6 +2597,68 @@ static void test_incident_apply(void) {
     CHECK(out.applied==0 && out.rand_calls==0 && rng.seed==1);
 }
 
+static void test_incident_ordering_message(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t drivers[174*2];
+    uint8_t normal_names[21*4];
+    uint8_t special_names[20*4];
+    uint8_t team_records[3*3704];
+    uint8_t incident_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t log[GPM2_RACE_RADIO_LOG_SLOT_SIZE*GPM2_RACE_RADIO_LOG_SLOTS];
+    gpm2_race_car_wear_t car;
+    gpm2_race_incident_context_t context;
+    gpm2_race_incident_out_t out;
+    gpm2_race_ordering_message_in_t ordering_in;
+    gpm2_rng_t rng;
+    int16_t position;
+
+    memset(cars,0,sizeof(cars));
+    memset(drivers,0,sizeof(drivers));
+    memset(normal_names,0,sizeof(normal_names));
+    memset(special_names,0,sizeof(special_names));
+    memset(team_records,0,sizeof(team_records));
+    memset(incident_bytes,0,sizeof(incident_bytes));
+    memset(log,0,sizeof(log));
+    memset(&car,0,sizeof(car));
+    memset(&context,0,sizeof(context));
+    memset(&ordering_in,0,sizeof(ordering_in));
+    position=0;
+    car.state=8;
+    cars[7][0x26]=1;
+    test_put_s16(cars[7],0x22,1);
+    test_put_s16(cars[7],0x24,2);
+    drivers[174]=2;
+    memcpy(normal_names+2*21,"First Surname",14);
+    team_records[2*3704+0xaee+1]=22;
+    ordering_in.cars_flat=(const uint8_t *)cars;
+    ordering_in.driver_records=drivers;
+    ordering_in.normal_driver_names=normal_names;
+    ordering_in.special_driver_names=special_names;
+    ordering_in.session_mode=5;
+    ordering_in.message_format="%s<INCIDENT>";
+    ordering_in.radio_log=log;
+    ordering_in.radio_position_word=&position;
+    context.session_kind=5;
+    context.track_length=100;
+    context.car_index=7;
+    context.incident_bytes=incident_bytes;
+    context.ordering_message=&ordering_in;
+    context.team_records=team_records;
+    context.team_count=3;
+    gpm2_msvc_srand(&rng,1);
+    gpm2_race_incident_apply(&car,9,&context,&rng,&out);
+    CHECK(out.applied==1 && out.rand_calls==1 && out.message_events==1);
+    CHECK(out.ordering_message_events==1);
+    CHECK(out.ordering_message.resource_id==0x230f);
+    CHECK(out.ordering_message.parameter_form==GPM2_RACE_ORDERING_PARAM_SURNAME);
+    CHECK(out.ordering_message.car_number==22);
+    CHECK(out.ordering_message.message_format_events==1);
+    CHECK(out.ordering_message.log_append_events==1);
+    CHECK(position==9);
+    CHECK(strcmp((const char *)log+9*GPM2_RACE_RADIO_LOG_SLOT_SIZE,"Surname<INCIDENT>")==0);
+    CHECK(incident_bytes[7]==9);
+}
+
 static void test_race_event_queue_push(void) {
     uint32_t queue[12];
     int32_t count;
@@ -6016,6 +6078,65 @@ static void test_wave14_post_lap_ordinary_tail(void) {
     CHECK(gpm2_race_post_lap_ordinary_tail(car, 0, &in, &rng, &out) == 1);
     CHECK(car[0x50d] == 0);
     CHECK(out.end_hook_events == 1);
+}
+
+static void test_post_lap_incident_ordering_message(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t drivers[174*2];
+    uint8_t normal_names[21*4];
+    uint8_t special_names[20*4];
+    uint8_t team_records[3*3704];
+    uint8_t incident_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t log[GPM2_RACE_RADIO_LOG_SLOT_SIZE*GPM2_RACE_RADIO_LOG_SLOTS];
+    gpm2_race_post_lap_tail_in_t in;
+    gpm2_race_post_lap_tail_out_t out;
+    gpm2_race_ordering_message_in_t ordering_in;
+    gpm2_rng_t rng;
+    int16_t position;
+
+    memset(cars,0,sizeof(cars));
+    memset(drivers,0,sizeof(drivers));
+    memset(normal_names,0,sizeof(normal_names));
+    memset(special_names,0,sizeof(special_names));
+    memset(team_records,0,sizeof(team_records));
+    memset(incident_bytes,0,sizeof(incident_bytes));
+    memset(log,0,sizeof(log));
+    memset(&in,0,sizeof(in));
+    memset(&ordering_in,0,sizeof(ordering_in));
+    position=0;
+    cars[0][0x26]=1;
+    test_put_s16(cars[0],0x22,1);
+    test_put_s16(cars[0],0x24,2);
+    drivers[174]=2;
+    memcpy(normal_names+2*21,"First Surname",14);
+    team_records[2*3704+0xaee+1]=22;
+    ordering_in.cars_flat=(const uint8_t *)cars;
+    ordering_in.driver_records=drivers;
+    ordering_in.normal_driver_names=normal_names;
+    ordering_in.special_driver_names=special_names;
+    ordering_in.session_mode=5;
+    ordering_in.message_format="%s<INCIDENT>";
+    ordering_in.radio_log=log;
+    ordering_in.radio_position_word=&position;
+    in.session_mode=5;
+    in.driver_byte_2d=6;
+    in.track_length=20;
+    in.safety_global=15;
+    in.team_quality_byte=6;
+    in.incident_bytes=incident_bytes;
+    in.ordering_message=&ordering_in;
+    in.team_records=team_records;
+    in.team_count=3;
+    cars[0][0x21]=4;
+    cars[0][0x50d]=50;
+    test_put_s16(cars[0],0x0c,8);
+    test_put_s16(cars[0],0x1a,1);
+    gpm2_msvc_srand(&rng,8);
+    CHECK(gpm2_race_post_lap_ordinary_tail(cars[0],0,&in,&rng,&out)==0);
+    CHECK(out.safety_incident_events==1);
+    CHECK(out.ordering_message_events==1);
+    CHECK(position==9);
+    CHECK(strcmp((const char *)log+9*GPM2_RACE_RADIO_LOG_SLOT_SIZE,"Surname<INCIDENT>")==0);
 }
 
 static void test_wave15_pit_swerve_check(void) {
@@ -21493,6 +21614,7 @@ int main(void) {
     test_component_table_view();
     test_component_quality_availability();
     test_incident_apply();
+    test_incident_ordering_message();
     test_race_event_queue_push();
     test_late_failure_rolls();
     test_lap_wear_step();
@@ -21562,6 +21684,7 @@ int main(void) {
     test_wave15_collision_scan_lap_completion_compose();
     test_wave14_lap_finish_check();
     test_wave14_post_lap_ordinary_tail();
+    test_post_lap_incident_ordering_message();
     test_wave15_pit_swerve_check();
     test_wave15_pitlane_movement_prefix();
     test_wave15_pit_service_countdown();

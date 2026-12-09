@@ -1770,12 +1770,17 @@ typedef struct {
     int16_t track_length;
     int32_t car_index;
     uint8_t *incident_bytes;
+    const gpm2_race_ordering_message_in_t *ordering_message;
+    const uint8_t *team_records;
+    uint32_t team_count;
 } gpm2_race_incident_context_t;
 
 typedef struct {
     int32_t applied;
     int32_t rand_calls;
     int32_t message_events;
+    int32_t ordering_message_events;
+    gpm2_race_ordering_message_out_t ordering_message;
 } gpm2_race_incident_out_t;
 
 void gpm2_race_incident_apply(gpm2_race_car_wear_t *car,
@@ -2168,6 +2173,9 @@ typedef struct {
     uint8_t team_quality_byte;
     uint16_t network_flags;
     uint8_t *incident_bytes;
+    const gpm2_race_ordering_message_in_t *ordering_message;
+    const uint8_t *team_records;
+    uint32_t team_count;
 } gpm2_race_post_lap_tail_in_t;
 
 typedef struct {
@@ -2178,6 +2186,7 @@ typedef struct {
     int32_t safety_period;
     int32_t safety_incident_events;
     int32_t message_events;
+    int32_t ordering_message_events;
     int32_t ordering_events;
     int32_t ui_events;
     int32_t end_hook_events;
@@ -2208,6 +2217,7 @@ typedef struct {
     int16_t safety_active_count;
     uint16_t network_flags;
     uint8_t *incident_bytes;
+    const gpm2_race_ordering_message_in_t *ordering_message;
 } gpm2_race_post_lap_tail_source_in_t;
 
 typedef struct gpm2_race_lap_completion_compose_in_t {
