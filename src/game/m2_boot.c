@@ -227,7 +227,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     gpm2_m2_input_start_boot(&state, &loader);
 
     result = gpm2_m2_message_loop(&state);
-    gpm2_m2_input_close_trace();
     gpm2_m2_shutdown(&state);
+    gpm2_m2_input_close_trace();
     return result == 0 ? 1 : 0;
 }

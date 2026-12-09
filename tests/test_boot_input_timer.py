@@ -292,6 +292,83 @@ def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
     )
 
 
+def test_network_close_path_closes_active_intro_media_with_completion(boot_exe):
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        wait_for_trace(TRACE, "stage intro_fli", process)
+        post_key(hwnd, 0x113, 3)
+        lines = wait_for_trace(
+            TRACE,
+            "media_cleanup4edd10 caller=FUN_00407920 invoke=1 close=1 sound=1 final=1",
+            process,
+        )
+    finally:
+        if process.poll() is None:
+            if hwnd:
+                user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                try:
+                    process.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+            else:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+    assert_ordered(
+        lines,
+        [
+            "stage intro_fli",
+            "timer3_dispatch mode=11",
+            "timer1_close",
+            "fli_close completion=1",
+            "media_cleanup4edd10 caller=FUN_00407920 invoke=1 close=1 sound=1 final=1",
+            "completion_callback FUN_004eebf0",
+        ],
+    )
+
+
+def test_shutdown_chain_closes_intro_media_without_completion(boot_exe):
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        wait_for_trace(TRACE, "stage intro_fli", process)
+        user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+        process.wait(timeout=5)
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
+    lines = trace_lines(TRACE)
+    assert_ordered(
+        lines,
+        [
+            "stage intro_fli",
+            "shutdown_chain FUN_00402a10",
+            "media_cleanup4edd10 caller=FUN_00402a10 invoke=0 close=1 sound=1 final=0",
+            "shutdown_network_close FUN_00407920",
+        ],
+    )
+    assert not any("completion_callback FUN_004eebf0" in line for line in lines)
+
+
 def test_natural_timer3_message_drives_first_boot_transition(boottrace_process):
     process, _hwnd = boottrace_process
     wait_for_trace(TRACE, "stage mplogo", process)
@@ -333,6 +410,7 @@ def test_modal_fli_filter_completion_attract_and_title_chain(boottrace_process):
             "modal_ignore kind=lbutton_up",
             "modal_skip kind=keydown key=65",
             "fli_close completion=1",
+            "media_cleanup4edd10 caller=FUN_00402730 invoke=1 close=1 sound=1 final=1",
             "completion_callback FUN_004eebf0",
             "stage attract",
             "timer_set id=1 interval=1000 owner=slot0 callback=FUN_004eeec0",
@@ -4006,6 +4084,7 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
             "weekend_orchestrator FUN_0050add0 arg=0 type=4",
             "formation_dialog_state byte66dc37=3 restored=4 dword69c994=0xc",
             "formation_dialog_entry FUN_005191d0 type=4",
+            "media_cleanup4edd10 caller=FUN_005191d0 invoke=0 close=0 sound=1 final=0",
             "formation_dialog_ready type=4",
         ],
     )

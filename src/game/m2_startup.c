@@ -157,6 +157,7 @@ void gpm2_m2_shutdown(gpm2_m2_state_t *state) {
     if (state == 0) {
         return;
     }
+    gpm2_m2_input_shutdown402a10();
     gpm2_m2_free_allocations(state);
     if (state->platform != 0) {
         gpm2_platform_destroy(state->platform);

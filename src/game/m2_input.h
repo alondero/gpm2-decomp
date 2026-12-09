@@ -31,6 +31,9 @@ void gpm2_m2_input_start_boot(gpm2_m2_state_t *state, gpm2_m3_loader_t *loader);
 void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event);
 void gpm2_m2_input_timer(gpm2_m2_state_t *state, uint32_t timer_id);
 
+/* Shutdown-chain media and timer ownership reconstructed from FUN_00402a10. */
+void gpm2_m2_input_shutdown402a10(void);
+
 /* Deterministic executable probe for hit testing, immediate type-4 activation
  * and the timer-10/11 hover pipeline. */
 int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *report_path);

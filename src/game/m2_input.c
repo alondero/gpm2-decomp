@@ -68,6 +68,14 @@ typedef struct {
 } gpm2_input_named_callback_t;
 
 typedef struct {
+    FILE *handle;
+    char current_path[GPM2_M3_PATH_BYTES + 64];
+} gpm2_boot_media_file4edbb0_t;
+
+static gpm2_media_state_t message_media_state;
+static gpm2_boot_media_file4edbb0_t message_media_file;
+
+typedef struct {
     gpm2_m2_state_t *state;
     gpm2_m3_loader_t *loader;
     FILE *trace;
@@ -558,8 +566,9 @@ static uint32_t gpm2_boot_media_set_timer4ed4e0(uint32_t window, uint32_t timer_
     return result;
 }
 
-static void gpm2_input_fli_close(int32_t invoke_completion);
+static void gpm2_input_fli_close(int32_t invoke_completion, const char *caller);
 static void gpm2_boot_fli_decode_frame(void);
+static void gpm2_boot_media_close4edd10(const char *caller, uint32_t invoke_final);
 
 /* FUN_00407920: close timer-1 slot zero, terminate active FLI playback with
  * its completion callback, then restart slot one when configured. */
@@ -567,8 +576,12 @@ static void gpm2_input_timer1_close_slot0(void) {
     gpm2_input.timer1_intervals[0] = 0;
     gpm2_input_kill_timer(1);
     gpm2_input_tracef("timer1_close");
-    if (gpm2_input.fli_active) {
-        gpm2_input_fli_close(1);
+    if (message_media_state.header_pointer_71b1cc) {
+        if (gpm2_input.fli_active) {
+            gpm2_input_fli_close(1, "FUN_00407920");
+        } else {
+            gpm2_boot_media_close4edd10("FUN_00407920", 1);
+        }
     }
     if (gpm2_input.timer1_intervals[1] != 0) {
         gpm2_input_set_os_timer(1, (uint32_t)gpm2_input.timer1_intervals[1]);
@@ -2181,7 +2194,7 @@ void gpm2_m2_input_timer(gpm2_m2_state_t *state, uint32_t timer_id) {
             gpm2_boot_fli_decode_frame();
             gpm2_input.fli_frames_remaining--;
             if (gpm2_input.fli_frames_remaining == 0) {
-                gpm2_input_fli_close(1);
+                gpm2_input_fli_close(1, "FUN_004ed4e0");
             }
         } else {
             gpm2_boot_message_media_timer31();
@@ -2219,21 +2232,29 @@ static void gpm2_input_update_mouse(const gpm2_event_t *event) {
     gpm2_input.dword6be734 = event->y & 0xffff;
 }
 
-static void gpm2_input_fli_close(int32_t invoke_completion) {
+static void gpm2_boot_media_final_callback4edd10(uint32_t callback, void *user) {
     gpm2_input_named_callback_t completion;
-    if (!gpm2_input.fli_active) {
+    (void)user;
+    if (callback != 0x4eebf0u) {
+        gpm2_input_tracef("media_final4edd10 callback=0x%x controlled=1", (unsigned)callback);
         return;
     }
-    gpm2_input_kill_timer(0x1f);
-    gpm2_input.fli_active = 0;
     completion = gpm2_input.fli_completion;
     gpm2_input.fli_completion.callback = 0;
     gpm2_input.fli_completion.name = 0;
-    gpm2_input_tracef("fli_close completion=%d", invoke_completion);
-    if (invoke_completion && completion.callback != 0) {
+    if (completion.callback != 0) {
         gpm2_input_tracef("completion_callback %s", completion.name != 0 ? completion.name : "callback");
         completion.callback();
     }
+}
+
+static void gpm2_input_fli_close(int32_t invoke_completion, const char *caller) {
+    if (!gpm2_input.fli_active) {
+        return;
+    }
+    gpm2_input_tracef("fli_close completion=%d", invoke_completion);
+    gpm2_input.fli_active = 0;
+    gpm2_boot_media_close4edd10(caller, (uint32_t)invoke_completion);
 }
 
 void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event) {
@@ -2258,7 +2279,7 @@ void gpm2_m2_input_event(gpm2_m2_state_t *state, const gpm2_event_t *event) {
                 gpm2_input_update_mouse(event);
                 gpm2_input_tracef("modal_skip kind=%s x=%d y=%d", name, event->x, event->y);
             }
-            gpm2_input_fli_close(1);
+            gpm2_input_fli_close(1, "FUN_00402730");
         } else if (event->kind == GPM2_EVENT_MOUSE_MOVE ||
                    event->kind == GPM2_EVENT_LBUTTON_UP ||
                    event->kind == GPM2_EVENT_KEY_UP) {
@@ -2706,15 +2727,21 @@ static void gpm2_boot_fli_decode_frame(void) {
 
 static int32_t gpm2_boot_open_fli(const char *filename, int32_t *out_frames) {
     FILE *handle;
+    const char *opened_path = filename;
     char fallback[300];
     uint8_t header[128];
     uint32_t magic;
     size_t bytes_read;
+    if (message_media_file.handle != 0) {
+        fclose(message_media_file.handle);
+        message_media_file.handle = 0;
+    }
     handle = fopen(filename, "rb");
     if (handle == 0 && gpm2_input.loader != 0 && gpm2_input.loader->fallback_prefix[0] != '\0') {
         strcpy(fallback, gpm2_input.loader->fallback_prefix);
         strcat(fallback, filename);
         handle = fopen(fallback, "rb");
+        opened_path = fallback;
     }
     if (handle == 0) {
         return 0;
@@ -2736,14 +2763,13 @@ static int32_t gpm2_boot_open_fli(const char *filename, int32_t *out_frames) {
             }
         }
     }
-    fclose(handle);
-    if (bytes_read != sizeof(header)) {
-        return 0;
-    }
     magic = (uint32_t)header[4] | ((uint32_t)header[5] << 8);
-    if (magic != 0xaf11 && magic != 0xaf12) {
+    if (bytes_read != sizeof(header) || (magic != 0xaf11 && magic != 0xaf12)) {
+        fclose(handle);
         return 0;
     }
+    message_media_file.handle = handle;
+    strcpy_s(message_media_file.current_path, sizeof(message_media_file.current_path), opened_path);
     if (out_frames != 0) {
         *out_frames = (int32_t)((uint32_t)header[6] | ((uint32_t)header[7] << 8));
     }
@@ -2764,6 +2790,10 @@ static void gpm2_boot_stage_intro(void) {
         gpm2_boot_completion_attract();
         return;
     }
+    message_media_state.header_pointer_71b1cc = 1;
+    message_media_state.callback_5b047c = 0x4eebf0u;
+    message_media_state.active_5b04ac = 1;
+    message_media_state.frame_count_5b08dc = (uint32_t)frames;
     gpm2_input.fli_active = 1;
     gpm2_input.fli_offset = 0x80;
     gpm2_input.fli_frame_index = 0;
@@ -9380,11 +9410,6 @@ static int32_t gpm2_boot_message_file_block52e910(const char *filename, uint8_t 
     return 1;
 }
 
-typedef struct {
-    FILE *handle;
-    char current_path[GPM2_M3_PATH_BYTES + 64];
-} gpm2_boot_media_file4edbb0_t;
-
 static int32_t gpm2_boot_media_file_open4edbb0(const char *path, void *user) {
     gpm2_boot_media_file4edbb0_t *file = (gpm2_boot_media_file4edbb0_t *)user;
     if (file == 0 || path == 0) {
@@ -9647,14 +9672,12 @@ static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text
     return 1;
 }
 
-static gpm2_media_state_t message_media_state;
 static gpm2_media_sound_state_t message_media_sound_state;
 static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
 static gpm2_media_bitmap_state_t message_media_bitmap_state;
 static gpm2_boot_media_bitmap4ee970_t message_media_bitmap;
 static gpm2_bitmap_finish_in_t message_bitmap_finish_in;
 static uint8_t message_media_header[0x88];
-static gpm2_boot_media_file4edbb0_t message_media_file;
 static uint8_t message_palette_entries[256 * 4];
 static uint8_t message_system_palette_entries[256 * 4];
 static uint8_t message_media_frame_header[16];
@@ -9738,6 +9761,21 @@ static void gpm2_boot_message_media_fill_cleanup4edd10(gpm2_media_sound_close_in
     cleanup_in->final_callback = message_media_state.callback_5b047c;
     cleanup_in->close52f3b0 = close52f3b0_in;
     cleanup_in->user = &message_media_file;
+}
+
+static void gpm2_boot_media_close4edd10(const char *caller, uint32_t invoke_final) {
+    gpm2_media_sound_close_in_t sound_close_in;
+    gpm2_timer_cleanup_in_t cleanup_in;
+    gpm2_timer_cleanup_out_t cleanup_out;
+    gpm2_boot_message_close52f3b0_context_t close_context;
+    uint32_t active = message_media_state.header_pointer_71b1cc;
+    gpm2_boot_message_close52f3b0_input(&close_context);
+    gpm2_boot_message_media_fill_cleanup4edd10(&sound_close_in, &cleanup_in, &close_context.close);
+    cleanup_in.final_callback_hook = gpm2_boot_media_final_callback4edd10;
+    gpm2_input_tracef("media_cleanup4edd10 caller=%s invoke=%u close=%u sound=1 final=%u",
+                      caller != 0 ? caller : "unknown", (unsigned)invoke_final,
+                      (unsigned)(active != 0), (unsigned)(invoke_final != 0));
+    gpm2_timer_cleanup(&cleanup_in, invoke_final, &cleanup_out);
 }
 
 static void gpm2_boot_message_media_timer31(void) {
@@ -13285,6 +13323,7 @@ static void gpm2_boot_formation_dialog_screen(void) {
         allocation5 = (uint8_t *)gpm2_input.state->allocations[5].pointer;
     }
     gpm2_input_tracef("formation_dialog_entry FUN_005191d0 type=%d", (int)type);
+    gpm2_boot_media_close4edd10("FUN_005191d0", 0);
     result = gpm2_m3_read_file(gpm2_input.loader, "resulcar.edy", allocation5, 62000);
     gpm2_input_tracef("formation_assets file=resulcar.edy bytes=62000 result=%d", result);
     result = gpm2_m3_read_file(gpm2_input.loader, "redbloks.edy", allocation4, 0x6e9a);
@@ -15082,4 +15121,11 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
     }
     gpm2_m2_input_close_trace();
     return 0;
+}
+void gpm2_m2_input_shutdown402a10(void) {
+    gpm2_input_tracef("shutdown_chain FUN_00402a10");
+    gpm2_boot_media_close4edd10("FUN_00402a10", 0);
+    gpm2_input_tracef("shutdown_network_close FUN_00407920");
+    gpm2_input_timer1_close_slot0();
+    gpm2_input_kill_timer(1);
 }
