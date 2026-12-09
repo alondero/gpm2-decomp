@@ -1,3 +1,5 @@
+
+ORACLE DIFFERENTIAL BLOCKER: expanding tools/diff_race_session.py beyond qualifying results exposed a genuine input/lifetime question. At the oracle qualifying-results screen, control record zero is the Enter continue control (type 1, rect (570,409)-(630,453), key 0x400d using the oracle control layout base 0x692f9c stride 0x40, type +0x14, rect +0x18, key +0x2c), but posted Enter/Tab+Enter/Space/posted clicks/real clicks did not activate it. word 0x0066e508 remains 0x300 while draw/action callbacks are FUN_004a9420/FUN_004aa050. Do not assume the results continue is a simple shell Enter equivalence; first establish whether the oracle is waiting for simulation completion, a separate input gate, or a different control activation path. Exploratory script changes were reverted.
 # Next-session prompt
 
 ## Active direction: bootable game shell
