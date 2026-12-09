@@ -4930,6 +4930,7 @@ static void test_wave13_collision_scan_integration(void) {
     memset(driver_records, 0, sizeof(driver_records));
     driver_records[0] = 7;
     driver_records[174] = 9;
+    driver_records[174 + 0x14] = 100;
     memset(commentary_sound, 0, sizeof(commentary_sound));
     commentary_overflow = 1;
     memset(&commentary, 0, sizeof(commentary));
@@ -4954,8 +4955,8 @@ static void test_wave13_collision_scan_integration(void) {
     driver_bytes[1] = -1;
     last = 0;
     gpm2_msvc_srand(&rng, 1);
-    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
-    CHECK(out.collision_reason == GPM2_COLLISION_REASON_AVOIDANCE);
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 0);
+    CHECK(out.collision_reason == 0);
     CHECK(out.avoidance_rolls == 1);
 
     driver_bytes[1] = 100;

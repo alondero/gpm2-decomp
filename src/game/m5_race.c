@@ -9323,6 +9323,20 @@ static int32_t race_collision_rand_scaled(gpm2_rng_t *rng, int32_t scale) {
     return (gpm2_msvc_rand(rng) * scale) / 0x7fff;
 }
 
+static int32_t race_collision_driver_lane_byte(const gpm2_race_collision_scan_in_t *scan,
+                                                int32_t driver_index) {
+    if (driver_index < 0) {
+        return 0;
+    }
+    if (scan->driver_records != 0 && driver_index < scan->driver_record_count) {
+        return (int8_t)scan->driver_records[(uint32_t)driver_index * 174u + 0x14u];
+    }
+    if (scan->driver_collision_bytes != 0 && driver_index < scan->driver_count) {
+        return scan->driver_collision_bytes[driver_index];
+    }
+    return 0;
+}
+
 static int32_t race_collision_commentary_dispatch(const gpm2_race_collision_scan_in_t *scan,
                                                    gpm2_rng_t *rng,
                                                    const uint8_t *car,
@@ -9364,7 +9378,9 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
     int32_t index;
 
     memset(out, 0, sizeof(*out));
-    if (scan == 0 || rng == 0 || scan->driver_collision_bytes == 0 ||
+    if (scan == 0 || rng == 0 ||
+        (scan->driver_collision_bytes == 0 &&
+         (scan->driver_records == 0 || scan->driver_record_count <= 0)) ||
         scan->zero_flags == 0 || scan->last_collision_index == 0 ||
         self_index < 0 || self_index >= scan->car_count || scan->car_count > GPM2_RACE_CAR_COUNT) {
         return -1;
@@ -9381,9 +9397,7 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
         int16_t other_pos;
 
         out->scanned++;
-        if (driver_index >= 0 && driver_index < scan->driver_count) {
-            driver_byte = scan->driver_collision_bytes[driver_index];
-        }
+        driver_byte = race_collision_driver_lane_byte(scan, driver_index);
         memset(&candidate, 0, sizeof(candidate));
         candidate.self_index = self_index;
         candidate.other_index = index;
