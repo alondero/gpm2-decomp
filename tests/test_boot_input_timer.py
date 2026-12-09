@@ -4491,6 +4491,7 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "media=1" in first and "flopen=1" in first and "magic=af11" in first, first
         assert "decode=1" in first and "timer=1" in first and "active=1" in first, first
         assert "current=flis" in first and "pal.fli" in first.split("current=", 1)[1], first
+        assert any("timer_set id=1 interval=100 owner=slot0 callback=FUN_004ee1b0" in ln for ln in lines), lines
     finally:
         if process.poll() is None:
             try:

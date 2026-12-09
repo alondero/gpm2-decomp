@@ -9931,6 +9931,13 @@ static void gpm2_boot_message_media_timer31(void) {
     }
 }
 
+static void gpm2_boot_timer_lane_register4ee1b0(uint32_t callback, int32_t divisor, void *user) {
+    (void)user;
+    if (callback == 0x4ee1b0u) {
+        gpm2_input_timer1_set(gpm2_boot_message_media_timer31, "FUN_004ee1b0", divisor, 0);
+    }
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -10307,6 +10314,7 @@ static void gpm2_boot_race_tick(void) {
     zero_processor_in.media_open = &message_media_open_in;
     zero_processor_in.media_active_5b03ec = &message_media_state.field_5b03ec;
     zero_processor_in.filename_54df40 = gpm2_input.race_fli_current54df40;
+    zero_processor_in.timer_lane_hook = gpm2_boot_timer_lane_register4ee1b0;
     zero_command_in.command_processor = &zero_processor_in;
     zero_cleanup_in.busy_71be94 = &gpm2_input.byte71be94;
     zero_cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;

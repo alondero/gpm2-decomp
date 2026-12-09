@@ -17987,20 +17987,26 @@ static void test_wave240_rle_parsers(void){
  {static const uint8_t data[]={2,0,1,0,1,1,(uint8_t)-3,7};gpm2_rle_rows_in_t in;gpm2_rle_rows_out_t out;memset(&in,0,sizeof(in));in.data=data;in.row_5b08d4=0;in.xstart_5b04b0=0;gpm2_rle_rows_decode_alt(&in,&out);CHECK(out.call_count==1&&out.calls[0].kind==0x5f0&&out.calls[0].x==1&&out.calls[0].row==2&&out.calls[0].data==7&&out.calls[0].count==3);}
 }
 
+static void test_timer_lane_register_hook(uint32_t callback,int32_t divisor,void *user){
+ uint32_t *values=(uint32_t *)user;
+ if(values!=0){values[0]++;values[1]=callback;values[2]=(uint32_t)divisor;}
+}
+
 static void test_wave239_timer_wrapper_memory_cleanup(void){
  {gpm2_timer_start_wrapper_in_t in;gpm2_timer_start_wrapper_out_t out;int i;memset(&in,0,sizeof(in));for(i=0;i<7;i++)in.args[i]=(uint32_t)(0x100+i);in.inner_result=1;gpm2_timer_start_wrapper(&in,&out);CHECK(out.forwarded[0]==0x100&&out.forwarded[6]==0x106&&out.timer_events==1&&out.timer_args[0]==0x4ee1b0&&out.timer_args[1]==0x102&&out.dword_5b03ec==1&&out.result==1);in.inner_result=0;memset(&out,0,sizeof(out));gpm2_timer_start_wrapper(&in,&out);CHECK(out.timer_events==0&&out.dword_5b03ec==0&&out.result==0);}
- {gpm2_timer_start_wrapper_in_t in;gpm2_timer_start_wrapper_out_t out;gpm2_media_state_t state;gpm2_media_sound_state_t sound_state;gpm2_media_sound_open_in_t sound_open_in;gpm2_media_play_open_in_t open_in;uint32_t active=0;
+ {gpm2_timer_start_wrapper_in_t in;gpm2_timer_start_wrapper_out_t out;gpm2_media_state_t state;gpm2_media_sound_state_t sound_state;gpm2_media_sound_open_in_t sound_open_in;gpm2_media_play_open_in_t open_in;uint32_t active=0,lane[3]={0};
   memset(&in,0,sizeof(in));memset(&state,0,sizeof(state));memset(&sound_state,0,sizeof(sound_state));memset(&sound_open_in,0,sizeof(sound_open_in));memset(&open_in,0,sizeof(open_in));
   in.args[0]=1;in.args[1]=0x71c08c;in.args[2]=10;in.args[3]=0x9b;in.args[4]=0x53;in.args[5]=0;in.args[6]=0x5181a0;
-  in.path="flis\tyreEpal.fli";in.sound_path="NULL";in.media_open=&open_in;in.dword_5b03ec=&active;
+  in.path="flis\tyreEpal.fli";in.sound_path="NULL";in.media_open=&open_in;in.dword_5b03ec=&active;in.timer_lane_hook=test_timer_lane_register_hook;in.timer_lane_user=lane;
   sound_open_in.path="placeholder.snd";sound_open_in.state=&sound_state;
   open_in.path="placeholder.fli";open_in.state=&state;open_in.open_result=1;open_in.decoder_result=1;open_in.palette_result=1;open_in.start_result=1;open_in.source_5b0480=0x3333;open_in.header_width=0x9b;open_in.header_height=0x53;open_in.header_frame_count=1;open_in.sound_open=&sound_open_in;
   gpm2_timer_start_wrapper(&in,&out);
   CHECK(out.result==1&&out.media_open_result==1&&out.media_open.open_calls==1&&out.media_open.sound_open_calls==1&&out.media_open.sound_open_result==1&&out.media_open.decoder_calls==0&&out.media_open.palette_calls==1&&sound_state.handle_5b03e8==0);
   CHECK(out.forwarded[1]==0x71c08c&&out.forwarded[2]==10&&out.forwarded[6]==0x5181a0&&out.timer_args[0]==0x4ee1b0&&out.timer_args[1]==10);
+  CHECK(out.timer_lane_hook_calls==1&&lane[0]==1&&lane[1]==0x4ee1b0&&lane[2]==10);
   CHECK(state.callback_5b047c==0x5181a0&&state.width_5b04b8==0x9b&&state.height_5b04c4==0x53&&state.tick_5b03dc==100&&active==1);
   open_in.start_result=0;active=0;memset(&out,0,sizeof(out));gpm2_timer_start_wrapper(&in,&out);
-  CHECK(out.result==0&&out.timer_events==0&&active==0&&out.media_open.open_calls==1&&out.media_open.start_calls==1);
+  CHECK(out.result==0&&out.timer_events==0&&active==0&&out.media_open.open_calls==1&&out.media_open.start_calls==1&&lane[0]==1);
  }
  {gpm2_timer_memory_in_t in;gpm2_timer_memory_out_t out;memset(&in,0,sizeof(in));in.value_5b03d8=0x2000;gpm2_timer_memory_fill(&in,&out);CHECK(out.memory_args[0]==0x2000&&out.memory_args[1]==0xa&&out.memory_args[2]==0xfa00);memset(&out,0,sizeof(out));gpm2_timer_memory_copy(&in,0x3000,&out);CHECK(out.memory_args[0]==0x2000&&out.memory_args[1]==0x3000&&out.memory_args[2]==0xfa00);}
  {static uint8_t dest[0xfa00];static uint8_t src[0xfa00];gpm2_timer_memory_in_t in;gpm2_timer_memory_out_t out;memset(dest,0,sizeof(dest));memset(src,0x5c,sizeof(src));memset(&in,0,sizeof(in));in.value_5b03d8=(uint32_t)dest;in.memory=dest;in.source_memory=src;gpm2_timer_memory_fill(&in,&out);CHECK(dest[0]==0xa&&dest[0xfa00-1]==0xa);memset(dest,0,sizeof(dest));gpm2_timer_memory_copy(&in,(uint32_t)src,&out);CHECK(dest[0]==0x5c&&dest[0xfa00-1]==0x5c);}

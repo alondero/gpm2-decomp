@@ -15365,7 +15365,9 @@ void gpm2_timer_start_wrapper(const gpm2_timer_start_wrapper_in_t *in,gpm2_timer
   out->media_open_result=inner_result;
  }
  if(inner_result==1){
-  out->timer_events=1;out->timer_args[0]=0x4ee1b0;out->timer_args[1]=in->args[2];out->dword_5b03ec=1;out->result=1;
+  out->timer_events=1;out->timer_args[0]=0x4ee1b0;out->timer_args[1]=in->args[2];
+  if(in->timer_lane_hook!=0){out->timer_lane_hook_calls=1;in->timer_lane_hook(0x4ee1b0,(int32_t)in->args[2],in->timer_lane_user);}
+  out->dword_5b03ec=1;out->result=1;
   if(in->dword_5b03ec!=0)*in->dword_5b03ec=1;
  }
 }
@@ -16642,6 +16644,8 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
   media_wrapper_in.sound_path="NULL";
   media_wrapper_in.media_open=in->media_open;
   media_wrapper_in.dword_5b03ec=in->media_active_5b03ec;
+  media_wrapper_in.timer_lane_hook=in->timer_lane_hook;
+  media_wrapper_in.timer_lane_user=in->timer_lane_user;
   gpm2_timer_start_wrapper(&media_wrapper_in,&media_wrapper_out);
   out->media_wrapper_result=media_wrapper_out.result;
   out->media_wrapper_timer_events=media_wrapper_out.timer_events;
