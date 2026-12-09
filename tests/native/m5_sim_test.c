@@ -20149,6 +20149,51 @@ static void test_wave77_text_width_helpers(void) {
     CHECK(centered_out.center_adjustment==10 && centered_out.draw_args[1]==90);
 }
 
+typedef struct {
+    char events[5];
+    int32_t event_count;
+    uint8_t entries[1024];
+} test_rect_fill427b70_hooks_t;
+
+static void test_rect_fill427b70_event(test_rect_fill427b70_hooks_t *hooks, char event) {
+    if (hooks->event_count < 4) {
+        hooks->events[hooks->event_count] = event;
+    }
+    hooks->event_count++;
+}
+
+static uint32_t test_rect_fill427b70_get_entries(uint32_t palette, uint32_t start, uint32_t count,
+                                                  uint8_t *entries, void *user) {
+    test_rect_fill427b70_hooks_t *hooks = (test_rect_fill427b70_hooks_t *)user;
+    CHECK(palette == 0xaaaau && start == 0u && count == 0x100u);
+    test_rect_fill427b70_event(hooks, 'G');
+    memcpy(entries, hooks->entries, sizeof(hooks->entries));
+    return 0x100;
+}
+
+static uint32_t test_rect_fill427b70_create_brush(uint32_t colorref, void *user) {
+    test_rect_fill427b70_hooks_t *hooks = (test_rect_fill427b70_hooks_t *)user;
+    CHECK(colorref == 0x563412u);
+    test_rect_fill427b70_event(hooks, 'C');
+    return 0xcccc;
+}
+
+static int32_t test_rect_fill427b70_fill_rect(uint32_t target, const int32_t rect[4],
+                                               uint32_t brush, void *user) {
+    test_rect_fill427b70_hooks_t *hooks = (test_rect_fill427b70_hooks_t *)user;
+    CHECK(target == 0xbbbbu && brush == 0xccccu);
+    CHECK(rect[0] == 10 && rect[1] == 20 && rect[2] == 40 && rect[3] == 60);
+    test_rect_fill427b70_event(hooks, 'F');
+    return 1;
+}
+
+static int32_t test_rect_fill427b70_delete_object(uint32_t object, void *user) {
+    test_rect_fill427b70_hooks_t *hooks = (test_rect_fill427b70_hooks_t *)user;
+    CHECK(object == 0xccccu);
+    test_rect_fill427b70_event(hooks, 'D');
+    return 7;
+}
+
 static void test_wave76_command_processor_small_helpers(void) {
     uint8_t palette_entries[1024];
     gpm2_ui_centered_text_draw_in_t text_in;
@@ -20186,10 +20231,10 @@ static void test_wave76_command_processor_small_helpers(void) {
     rect_in.create_brush_result=0xcccc;
     rect_in.delete_object_result=0x1357;
     CHECK(gpm2_ui_palette_rect_fill(10,20,30,40,7,&rect_in,&rect_out)==0x1357);
-    CHECK(rect_out.get_system_palette_entries_calls==1);
-    CHECK(rect_out.get_system_palette_entries_args[0]==0xaaaau);
-    CHECK(rect_out.get_system_palette_entries_args[1]==0u);
-    CHECK(rect_out.get_system_palette_entries_args[2]==0x100u);
+    CHECK(rect_out.get_palette_entries_calls==1);
+    CHECK(rect_out.get_palette_entries_args[0]==0xaaaau);
+    CHECK(rect_out.get_palette_entries_args[1]==0u);
+    CHECK(rect_out.get_palette_entries_args[2]==0x100u);
     CHECK(rect_out.colorref==0x563412u);
     CHECK(rect_out.create_solid_brush_calls==1 && rect_out.create_solid_brush_arg==0x563412u);
     CHECK(rect_out.rect[0]==10 && rect_out.rect[1]==20);
@@ -20198,6 +20243,37 @@ static void test_wave76_command_processor_small_helpers(void) {
     CHECK(rect_out.fill_rect_target==0xbbbbu && rect_out.fill_rect_brush==0xccccu);
     CHECK(rect_out.delete_object_calls==1 && rect_out.delete_object_arg==0xccccu);
 
+    {
+        test_rect_fill427b70_hooks_t hooks;
+        uint32_t live_palette=0xaaaa;
+        memset(&hooks,0,sizeof(hooks));
+        hooks.entries[7*4+0]=0x12;
+        hooks.entries[7*4+1]=0x34;
+        hooks.entries[7*4+2]=0x56;
+        rect_in.system_palette_entries=0;
+        rect_in.field_713cf4=0x1111;
+        rect_in.field_713cf4_ptr=&live_palette;
+        rect_in.get_palette_entries_hook=test_rect_fill427b70_get_entries;
+        rect_in.create_solid_brush_hook=test_rect_fill427b70_create_brush;
+        rect_in.fill_rect_hook=test_rect_fill427b70_fill_rect;
+        rect_in.delete_object_hook=test_rect_fill427b70_delete_object;
+        rect_in.hook_user=&hooks;
+        memset(&rect_out,0xff,sizeof(rect_out));
+        CHECK(gpm2_ui_palette_rect_fill(10,20,30,40,7,&rect_in,&rect_out)==7);
+        CHECK(hooks.event_count==4 && memcmp(hooks.events,"GCFD",4)==0);
+        CHECK(rect_out.get_palette_entries_result==0x100u);
+        CHECK(rect_out.get_palette_entries_args[0]==0xaaaau);
+        CHECK(rect_out.create_solid_brush_result==0xccccu);
+        CHECK(rect_out.fill_rect_result==1);
+        CHECK(rect_out.fill_rect_brush==0xccccu && rect_out.delete_object_arg==0xccccu);
+    }
+
+    memset(&rect_in,0,sizeof(rect_in));
+    rect_in.system_palette_entries=palette_entries;
+    rect_in.field_713cf4=0xaaaa;
+    rect_in.wing_target_6f7380=0xbbbb;
+    rect_in.create_brush_result=0xcccc;
+    rect_in.delete_object_result=0x1357;
     CHECK(gpm2_ui_palette_rect_fill(10,20,30,40,-1,&rect_in,&rect_out)==-1);
     CHECK(gpm2_ui_palette_rect_fill(10,20,30,40,256,&rect_in,&rect_out)==-1);
     rect_in.system_palette_entries=0;

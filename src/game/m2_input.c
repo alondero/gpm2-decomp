@@ -9970,6 +9970,70 @@ static void gpm2_boot_window_blit_input4f8630(gpm2_ui_window_blit_in_t *window_b
     }
 }
 
+static uint32_t gpm2_boot_palette_entries427b70(uint32_t palette,
+                                                  uint32_t start,
+                                                  uint32_t count,
+                                                  uint8_t *entries,
+                                                  void *user) {
+    UINT result;
+    (void)user;
+    result = GetPaletteEntries((HPALETTE)(uintptr_t)palette, start, count, (LPPALETTEENTRY)entries);
+    gpm2_input_tracef("palette_fill_entries427b70 palette=0x%x start=%u count=%u result=%u",
+                      (unsigned)palette, (unsigned)start, (unsigned)count, (unsigned)result);
+    return (uint32_t)result;
+}
+
+static uint32_t gpm2_boot_palette_create_brush427b70(uint32_t colorref, void *user) {
+    HBRUSH brush;
+    (void)user;
+    brush = CreateSolidBrush((COLORREF)colorref);
+    gpm2_input_tracef("palette_fill_brush427b70 color=0x%x result=0x%x",
+                      (unsigned)colorref, (unsigned)(uintptr_t)brush);
+    return (uint32_t)(uintptr_t)brush;
+}
+
+static int32_t gpm2_boot_palette_fill_rect427b70(uint32_t target,
+                                                  const int32_t rect[4],
+                                                  uint32_t brush,
+                                                  void *user) {
+    RECT rc;
+    int32_t result;
+    (void)user;
+    rc.left = rect[0];
+    rc.top = rect[1];
+    rc.right = rect[2];
+    rc.bottom = rect[3];
+    result = FillRect((HDC)(uintptr_t)target, &rc, (HBRUSH)(uintptr_t)brush);
+    gpm2_input_tracef("palette_fill_rect427b70 dc=0x%x brush=0x%x left=%d top=%d right=%d bottom=%d result=%d",
+                      (unsigned)target, (unsigned)brush, rect[0], rect[1], rect[2], rect[3], result);
+    return result;
+}
+
+static int32_t gpm2_boot_palette_delete_brush427b70(uint32_t object, void *user) {
+    int32_t result;
+    (void)user;
+    result = DeleteObject((HGDIOBJ)(uintptr_t)object);
+    gpm2_input_tracef("palette_fill_delete427b70 object=0x%x result=%d",
+                      (unsigned)object, result);
+    return result;
+}
+
+static void gpm2_boot_palette_rect_fill_input427b70(gpm2_ui_palette_rect_fill_in_t *rect_fill) {
+    rect_fill->field_713cf4 = gpm2_input.dword713cf4;
+    rect_fill->field_713cf4_ptr = &gpm2_input.dword713cf4;
+    rect_fill->wing_target_6f7380 = 1;
+    rect_fill->create_brush_result = 1;
+    rect_fill->delete_object_result = 1;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        rect_fill->wing_target_6f7380 = gpm2_platform_memory_dc(gpm2_input.state->platform);
+        rect_fill->get_palette_entries_hook = gpm2_boot_palette_entries427b70;
+        rect_fill->create_solid_brush_hook = gpm2_boot_palette_create_brush427b70;
+        rect_fill->fill_rect_hook = gpm2_boot_palette_fill_rect427b70;
+        rect_fill->delete_object_hook = gpm2_boot_palette_delete_brush427b70;
+        rect_fill->hook_user = gpm2_input.state->platform;
+    }
+}
+
 static uint32_t gpm2_boot_window_region_select_palette411de0(uint32_t context,
                                                           uint32_t palette,
                                                           uint32_t force_background,
@@ -10105,10 +10169,7 @@ static void gpm2_boot_message_close52f3b0_input(gpm2_boot_message_close52f3b0_co
         gpm2_platform_get_palette(gpm2_input.state->platform, message_system_palette_entries);
     }
     context->rect_fill.system_palette_entries = message_system_palette_entries;
-    context->rect_fill.field_713cf4 = 1;
-    context->rect_fill.wing_target_6f7380 = 1;
-    context->rect_fill.create_brush_result = 1;
-    context->rect_fill.delete_object_result = 1;
+    gpm2_boot_palette_rect_fill_input427b70(&context->rect_fill);
     gpm2_boot_window_blit_input4f8630(&context->window_blit);
     context->region_update.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
     context->region_update.strncmp_result = 0;
@@ -10478,10 +10539,7 @@ static void gpm2_boot_race_tick(void) {
         gpm2_platform_get_palette(gpm2_input.state->platform, message_palette_entries);
     }
     message_rect_fill_in.system_palette_entries = message_palette_entries;
-    message_rect_fill_in.field_713cf4 = 1;
-    message_rect_fill_in.wing_target_6f7380 = 1;
-    message_rect_fill_in.create_brush_result = 1;
-    message_rect_fill_in.delete_object_result = 1;
+    gpm2_boot_palette_rect_fill_input427b70(&message_rect_fill_in);
     message_region_update_in.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
     message_region_update_in.strncmp_result = 0;
     message_region_update_in.field_7153fc = &gpm2_input.byte7153fc;

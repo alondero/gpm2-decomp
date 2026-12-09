@@ -1733,34 +1733,57 @@ int32_t gpm2_ui_palette_rect_fill(int32_t x,
                                   int32_t palette_index,
                                   const gpm2_ui_palette_rect_fill_in_t *in,
                                   gpm2_ui_palette_rect_fill_out_t *out) {
+    uint8_t entries[0x400];
     const uint8_t *entry;
+    uint32_t palette;
     uint32_t colorref;
-    if (in == 0 || out == 0 || in->system_palette_entries == 0 ||
+    uint32_t brush;
+    int32_t delete_result;
+    if (in == 0 || out == 0 ||
+        (in->system_palette_entries == 0 && in->get_palette_entries_hook == 0) ||
         palette_index < 0 || palette_index >= 0x100) {
         return -1;
     }
     memset(out, 0, sizeof(*out));
-    entry = in->system_palette_entries + (uint32_t)palette_index * 4u;
+    memset(entries, 0, sizeof(entries));
+    palette = in->field_713cf4_ptr != 0 ? *in->field_713cf4_ptr : in->field_713cf4;
+    out->get_palette_entries_calls = 1;
+    out->get_palette_entries_args[0] = palette;
+    out->get_palette_entries_args[1] = 0u;
+    out->get_palette_entries_args[2] = 0x100u;
+    if (in->get_palette_entries_hook != 0) {
+        out->get_palette_entries_result = in->get_palette_entries_hook(
+            palette, 0, 0x100, entries, in->hook_user);
+    } else {
+        memcpy(entries, in->system_palette_entries, sizeof(entries));
+    }
+    entry = entries + (uint32_t)palette_index * 4u;
     colorref = (uint32_t)entry[0] |
                ((uint32_t)entry[1] << 8) |
                ((uint32_t)entry[2] << 16);
-    out->get_system_palette_entries_calls = 1;
-    out->get_system_palette_entries_args[0] = in->field_713cf4;
-    out->get_system_palette_entries_args[1] = 0u;
-    out->get_system_palette_entries_args[2] = 0x100u;
     out->colorref = colorref;
     out->create_solid_brush_calls = 1;
     out->create_solid_brush_arg = colorref;
+    brush = in->create_solid_brush_hook != 0 ?
+        in->create_solid_brush_hook(colorref, in->hook_user) :
+        in->create_brush_result;
+    out->create_solid_brush_result = brush;
     out->rect[0] = x;
     out->rect[1] = y;
     out->rect[2] = (int32_t)((uint32_t)width + (uint32_t)x);
     out->rect[3] = (int32_t)((uint32_t)height + (uint32_t)y);
     out->fill_rect_calls = 1;
     out->fill_rect_target = in->wing_target_6f7380;
-    out->fill_rect_brush = in->create_brush_result;
+    out->fill_rect_brush = brush;
+    if (in->fill_rect_hook != 0) {
+        out->fill_rect_result = in->fill_rect_hook(in->wing_target_6f7380, out->rect, brush, in->hook_user);
+    }
     out->delete_object_calls = 1;
-    out->delete_object_arg = in->create_brush_result;
-    return in->delete_object_result;
+    out->delete_object_arg = brush;
+    delete_result = in->delete_object_hook != 0 ?
+        in->delete_object_hook(brush, in->hook_user) :
+        in->delete_object_result;
+    return delete_result;
 }
 
 int32_t gpm2_ui_palette_select(uint32_t device_context,

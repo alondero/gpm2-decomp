@@ -4507,6 +4507,22 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "palette=1" in first and "sound=ftwoc0.wav!" in first, first
         assert "media=1" in first and "flopen=1" in first and "magic=af11" in first, first
         assert any("command_bitblt x=125 y=350 width=383 height=20 oracle=WinGBitBlt" in ln for ln in lines), lines
+        assert any("palette_fill_entries427b70" in ln and " result=256" in ln for ln in lines), (
+            "command rectangle fill did not read the current real logical palette"
+        )
+        assert any("palette_fill_brush427b70" in ln for ln in lines), (
+            "command rectangle fill did not create a real solid brush"
+        )
+        assert any(
+            "palette_fill_rect427b70" in ln and
+            "left=158 top=350 right=473 bottom=366" in ln
+            for ln in lines
+        ), (
+            "command rectangle fill did not target the real memory device context"
+        )
+        assert any("palette_fill_delete427b70" in ln for ln in lines), (
+            "command rectangle fill did not delete its real brush"
+        )
         assert any("window_region_path411d80 oracle=0x71bfcc file=tv_set.pcx" in ln for ln in lines), lines
         assert any("window_region_present411de0 x=0 y=0 width=640 rows=459" in ln for ln in lines), lines
         assert "decode=1" in first and "timer=1" in first and "active=1" in first, first

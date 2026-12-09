@@ -597,29 +597,50 @@ int32_t gpm2_ui_centered_text_draw(int32_t arg1,
                                    gpm2_ui_centered_text_draw_out_t *out);
 
 
+typedef uint32_t (*gpm2_ui_get_palette_entries_hook427b70)(uint32_t palette,
+                                                              uint32_t start,
+                                                              uint32_t count,
+                                                              uint8_t *entries,
+                                                              void *user);
+typedef uint32_t (*gpm2_ui_create_solid_brush_hook427b70)(uint32_t colorref, void *user);
+typedef int32_t (*gpm2_ui_fill_rect_hook427b70)(uint32_t target,
+                                                 const int32_t rect[4],
+                                                 uint32_t brush,
+                                                 void *user);
+typedef int32_t (*gpm2_ui_delete_object_hook427b70)(uint32_t object, void *user);
+
 typedef struct {
     const uint8_t *system_palette_entries;
     uint32_t field_713cf4;
+    const uint32_t *field_713cf4_ptr;
     uint32_t wing_target_6f7380;
     uint32_t create_brush_result;
     int32_t delete_object_result;
+    gpm2_ui_get_palette_entries_hook427b70 get_palette_entries_hook;
+    gpm2_ui_create_solid_brush_hook427b70 create_solid_brush_hook;
+    gpm2_ui_fill_rect_hook427b70 fill_rect_hook;
+    gpm2_ui_delete_object_hook427b70 delete_object_hook;
+    void *hook_user;
 } gpm2_ui_palette_rect_fill_in_t;
 
 typedef struct {
-    int32_t get_system_palette_entries_calls;
-    uint32_t get_system_palette_entries_args[3];
+    int32_t get_palette_entries_calls;
+    uint32_t get_palette_entries_args[3];
+    uint32_t get_palette_entries_result;
     uint32_t colorref;
     int32_t create_solid_brush_calls;
     uint32_t create_solid_brush_arg;
+    uint32_t create_solid_brush_result;
     int32_t rect[4];
     int32_t fill_rect_calls;
     uint32_t fill_rect_target;
     uint32_t fill_rect_brush;
+    int32_t fill_rect_result;
     int32_t delete_object_calls;
     uint32_t delete_object_arg;
 } gpm2_ui_palette_rect_fill_out_t;
 
-/* FUN_00427b70 controlled system-palette rectangle fill helper. */
+/* FUN_00427b70 logical-palette rectangle fill helper. */
 int32_t gpm2_ui_palette_rect_fill(int32_t x,
                                   int32_t y,
                                   int32_t width,
