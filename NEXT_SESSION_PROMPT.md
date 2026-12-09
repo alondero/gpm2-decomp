@@ -18,8 +18,8 @@ Commit each batch of finished files. At the end of the session run `python tools
 ## State on 2026-12-09
 
 - The original compiler (Microsoft Visual C++ 2.0) is installed at `toolchain/msvc20/` and confirmed: it reproduces oracle functions byte for byte.
-- 201 of 2,277 game functions are EXACT in `src/match/`: five written by hand and 196 by `tools/match_auto.py`.
-- About 130 more functions have no local variables and no branches beyond simple `if` tests; they are the easiest hand targets (`next --smallest`). The other roughly 1,680 use local variables and need the normal loop.
+- 211 of 2,277 game functions are EXACT in `src/match/`: 15 written by hand and 196 by `tools/match_auto.py`.
+- About 120 more functions have no local variables and no branches beyond simple `if` tests; they are the easiest hand targets (`next --smallest`). The other roughly 1,680 use local variables and need the normal loop.
 
 ## Good next steps, in order
 

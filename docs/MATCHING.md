@@ -69,10 +69,14 @@ These are starting hypotheses. The diff is the judge.
 | An extra `jmp` to the exit directly after another `jmp` | a `return` inside an `if`/`else` branch, followed by the end of that branch |
 | `jmp COND; INC: inc [i]; COND: cmp [i], N; jge END; body; jmp INC` | `for (i = 0; i < N; i++) { body }` |
 | `TOP: cmp ...; jcc END; body; jmp TOP` | `while (...) { body }` |
+| `call X`, then `jmp` backwards to that call | `while (1) { X(); }` |
 | body first, then `cmp ...; jcc TOP` | `do { body } while (...);` |
+| `jmp` to the epilogue as the only body instruction in an otherwise empty function | `goto done; done: ;` |
 | value stored to a stack slot, then a chain of `cmp`/`je` or `jmp [table + eax*4]` | `switch` |
 | `push` arguments right to left, `call`, `add esp, N` | cdecl call with `N / 4` arguments |
 | `call` with no `add esp` afterwards | stdcall (Windows API) call |
+| `ret 0xN` at the exit of a game function | declare the function itself `__stdcall` with `N / 4` parameters |
+| `xor eax, eax`, then `mov al, byte ptr [X]` in a return sequence | return an `unsigned char` widened to `int` |
 | `lea eax, [ebp+0xc]` passed as an argument in a function whose first parameter is at `[ebp+8]` | address of the variable arguments: `(va_list)(&first + 1)` |
 | `cdq; idiv` / `cdq; sub eax, edx; sar eax, 1` | signed `/` or `%` / signed `/ 2` |
 | `shl`/`lea` multiply chains such as `lea eax, [eax+eax*4]` | multiplication by a constant, often an array index times a structure size |
