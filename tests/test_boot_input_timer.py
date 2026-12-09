@@ -3102,7 +3102,7 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
             "race_session_entry_tail calls=FUN_00509e50,FUN_0050ac70,FUN_0050abc0,FUN_004f8c70",
             "race_session_entry_modebranch byte66d264=0 target=FUN_004f4b70",
             "race_session_entry_restore FUN_004f55b0",
-            "race_session_entry_final FUN_004a1850 word61b26e=1",
+            "race_session_entry_final FUN_004a1850 word61b26e=1 uibatch=1 uirestore=1",
             "session_transition_restore FUN_004f55b0",
             "session_start_preprocess_tail byte66d1a8=0 dword66d3b8=1 controlled=1",
             "session_wait1500 FUN_00507f90 mode=0 dormant=1",
@@ -3775,6 +3775,10 @@ def test_race_cars_move_along_the_track(boottrace_process):
     post_tail = [ln for ln in text.splitlines() if "race_lap_post_tail" in ln]
     assert post_tail, "lap completion never reached the ordinary FUN_004972e0 post-lap tail"
     assert any("genuine=postlap" in ln and "rand=" in ln for ln in post_tail), post_tail[:3]
+    assert any(
+        "ui=1" in ln and "uitext=" in ln and "uicycle=" in ln and "uirestore=1" in ln
+        for ln in post_tail
+    ), post_tail[:3]
     # Lap progression: at 1140 positions per race minute car zero crosses
     # the 4344-length track during minute four; the wrap arithmetic in the
     # movement integration must return the position to the track start.

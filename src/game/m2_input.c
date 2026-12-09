@@ -326,6 +326,8 @@ typedef struct {
     uint16_t word67db2c;
     uint16_t word638cf0;
     uint16_t word645d00;
+    uint16_t word645fe0;
+    uint16_t word645fe2;
     uint32_t dword54e12c;
     uint32_t dword54dfcc;
     uint32_t dword54dfc4;
@@ -9295,6 +9297,74 @@ static int32_t gpm2_boot_message_resource_string52e910(uint32_t resource_id,
                                          destination, capacity);
 }
 
+static void gpm2_boot_race_window_batch_input4a1850(gpm2_race_post_lap_ui_in_t *ui,
+                                                        char *resource_text,
+                                                        uint32_t resource_capacity) {
+    memset(ui, 0, sizeof(*ui));
+    if (resource_text != 0 && resource_capacity != 0) {
+        resource_text[0] = 0;
+    }
+    if (resource_text != 0 && resource_capacity != 0 && gpm2_input.state != 0) {
+        gpm2_boot_message_resource_string52e910(0x2521, resource_text, resource_capacity,
+                                                gpm2_input.state->platform);
+    }
+    ui->cars_flat = &gpm2_input.race_cars[0][0];
+    ui->driver_records = &gpm2_input.driver_records[0][0];
+    ui->normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+    ui->special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+    ui->resource_text = resource_text;
+    ui->override_flag = gpm2_input.word645fe0;
+    ui->override_car = (int16_t)gpm2_input.word645fe2;
+    ui->records = gpm2_input.ui_window_records;
+    ui->record_count = 7;
+    ui->state = &gpm2_input.race_event_ui_state;
+    ui->window_visible = 1;
+    ui->client_input.rect_left = 0;
+    ui->client_input.rect_top = 0;
+    ui->client_input.rect_right = 640;
+    ui->client_input.rect_bottom = 480;
+    ui->client_input.callback_present = 0;
+}
+
+static int32_t gpm2_boot_race_window_batch_update4a1850(int32_t *restore_result) {
+    static char resource_text[256];
+    gpm2_race_post_lap_ui_in_t ui;
+    gpm2_race_window_title_format_in_t title_in;
+    gpm2_race_window_title_format_out_t title_out;
+    gpm2_ui_window_batch_events_t events;
+    char title[200];
+    int32_t format_result;
+    int32_t batch_result;
+
+    if (restore_result != 0) {
+        *restore_result = 0;
+    }
+    gpm2_boot_race_window_batch_input4a1850(&ui, resource_text, sizeof(resource_text));
+    memset(&title_in, 0, sizeof(title_in));
+    memset(&title_out, 0, sizeof(title_out));
+    memset(&events, 0, sizeof(events));
+    memset(title, 0, sizeof(title));
+    title_in.cars_flat = ui.cars_flat;
+    title_in.driver_records = ui.driver_records;
+    title_in.normal_driver_names = ui.normal_driver_names;
+    title_in.special_driver_names = ui.special_driver_names;
+    title_in.resource_text = ui.resource_text;
+    title_in.focus_car = (int16_t)gpm2_input.word645d00;
+    title_in.override_flag = ui.override_flag;
+    title_in.override_car = ui.override_car;
+    format_result = gpm2_race_window_title_format(title, sizeof(title), &title_in, &title_out);
+    if (format_result != 1) {
+        return -1;
+    }
+    batch_result = gpm2_ui_window_batch_update(title, ui.records, ui.record_count,
+                                               ui.state, ui.window_visible,
+                                               &ui.client_input, &events);
+    if (restore_result != 0) {
+        *restore_result = events.restore_result;
+    }
+    return batch_result;
+}
+
 static FILE *gpm2_boot_asset_open_fallback(const char *filename) {
     FILE *handle = fopen(filename, "rb");
     char fallback[100];
@@ -10280,7 +10350,9 @@ static void gpm2_boot_race_tick(void) {
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         static gpm2_race_ordering_message_in_t incident_ordering_in;
         static gpm2_race_incident_context_t raw_incident_context;
+        static gpm2_race_post_lap_ui_in_t lap_post_tail_ui;
         static char incident_message_format[256];
+        static char lap_title_resource[256];
         memset(&lap_core_in, 0, sizeof(lap_core_in));
         lap_core_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
         lap_core_in.current_record = &gpm2_input.race_lap_current_record;
@@ -10391,6 +10463,9 @@ static void gpm2_boot_race_tick(void) {
         lap_post_tail_source.network_flags = gpm2_input.word66e508;
         lap_post_tail_source.incident_bytes = gpm2_input.race_incident_bytes;
         lap_post_tail_source.ordering_message = &incident_ordering_in;
+        gpm2_boot_race_window_batch_input4a1850(&lap_post_tail_ui, lap_title_resource,
+                                                sizeof(lap_title_resource));
+        lap_post_tail_source.ui_batch = &lap_post_tail_ui;
         memset(&lap_compose_in, 0, sizeof(lap_compose_in));
         lap_compose_in.core = &lap_core_in;
         lap_compose_in.fastest = &lap_fastest_in;
@@ -10659,14 +10734,18 @@ static void gpm2_boot_race_tick(void) {
                           out.scan_lap_completion_events);
     }
     if (out.lap_post_tail_calls != 0) {
-        gpm2_input_tracef("race_lap_post_tail tick=%d calls=%d rand=%d desire=%d pit=%d safety=%d end=%d genuine=postlap",
+        gpm2_input_tracef("race_lap_post_tail tick=%d calls=%d rand=%d desire=%d pit=%d safety=%d end=%d ui=%d uitext=%d uicycle=%d uirestore=%d genuine=postlap",
                           gpm2_input.race_tick_count,
                           out.lap_post_tail_calls,
                           out.lap_post_tail_rand_calls,
                           out.lap_post_tail_desire_raises,
                           out.lap_post_tail_pit_schedules,
                           out.lap_post_tail_safety_events,
-                          out.lap_post_tail_end_hooks);
+                          out.lap_post_tail_end_hooks,
+                          out.lap_post_tail_ui_batch_calls,
+                          out.lap_post_tail_ui_text_updates,
+                          out.lap_post_tail_ui_cycle_draws,
+                          out.lap_post_tail_ui_restores);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",
@@ -12132,7 +12211,12 @@ static void gpm2_boot_race_session_screen(void) {
     }
     gpm2_input_tracef("race_session_entry_restore FUN_004f55b0");
     gpm2_input.word61b26e = 1;
-    gpm2_input_tracef("race_session_entry_final FUN_004a1850 word61b26e=1");
+    {
+        int32_t restore_result = 0;
+        int32_t batch_result = gpm2_boot_race_window_batch_update4a1850(&restore_result);
+        gpm2_input_tracef("race_session_entry_final FUN_004a1850 word61b26e=1 uibatch=%d uirestore=%d",
+                          batch_result, restore_result);
+    }
     if ((gpm2_input.byte66dc37 & 0xff) == 5 && gpm2_input.byte66d1cd == 0 &&
         gpm2_input.byte67db2b == 0) {
         gpm2_input.byte66d1cd = 1;

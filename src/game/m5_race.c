@@ -4102,6 +4102,75 @@ const uint8_t *gpm2_driver_name_lookup4087b0(int32_t driver_index,
     return names6b1620 + (uint32_t)selector * 0x15u;
 }
 
+int32_t gpm2_race_window_title_format(char *output,
+                                      uint32_t capacity,
+                                      const gpm2_race_window_title_format_in_t *in,
+                                      gpm2_race_window_title_format_out_t *out) {
+    int32_t effective_car;
+    int32_t driver_index;
+    const uint8_t *driver_name;
+    size_t resource_length;
+    int32_t written;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (output == 0 || capacity == 0 || in == 0 || in->resource_text == 0 || out == 0) {
+        return -1;
+    }
+    output[0] = 0;
+    effective_car = in->focus_car;
+    resource_length = strlen(in->resource_text);
+    if (effective_car == -1) {
+        if ((uint32_t)resource_length + 1u > capacity) {
+            return -1;
+        }
+        memcpy(output, in->resource_text, resource_length + 1u);
+        out->effective_car = -1;
+        out->direct_copy = 1;
+        return 1;
+    }
+    if (in->cars_flat == 0 || in->driver_records == 0 ||
+        in->normal_driver_names == 0 || in->special_driver_names == 0) {
+        return -1;
+    }
+    if (in->override_flag == 0) {
+        int16_t override_state;
+        out->override_probe_events++;
+        if (in->override_car < 0 || in->override_car >= GPM2_RACE_CAR_COUNT) {
+            return -1;
+        }
+        override_state = race_record_read_s16(
+            in->cars_flat + (uint32_t)in->override_car * GPM2_RACE_CAR_RECORD_SIZE, 0x06);
+        if (race_car_state_active51ef20(override_state)) {
+            effective_car = in->override_car;
+            out->override_applied = 1;
+        }
+    }
+    if (effective_car < 0 || effective_car >= GPM2_RACE_CAR_COUNT) {
+        return -1;
+    }
+    driver_index = race_record_read_s16(
+        in->cars_flat + (uint32_t)effective_car * GPM2_RACE_CAR_RECORD_SIZE, 0x22);
+    driver_name = gpm2_driver_name_lookup4087b0(driver_index, in->driver_records,
+                                                in->normal_driver_names,
+                                                in->special_driver_names);
+    out->driver_name_lookup_events++;
+    if (driver_name == 0) {
+        return -1;
+    }
+    written = snprintf(output, capacity, "%s - %s", in->resource_text,
+                       (const char *)driver_name);
+    if (written < 0 || (uint32_t)written >= capacity) {
+        output[capacity - 1] = 0;
+        return -1;
+    }
+    out->effective_car = effective_car;
+    out->driver_index = driver_index;
+    out->formatted = 1;
+    return 1;
+}
+
 static void race_message_display_render_event52e910(gpm2_race_message_display52e910_out_t *out,
                                                     uint32_t helper) {
     if (out->render_event_count < 9) {
@@ -5541,13 +5610,21 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->lap_raw_wear_last_lap = cars[select_out.car_index][0x21];
         }
         out->scan_lap_completion_events += state_out.normal.collision_scan.lap_completion_events;
-        if (state_out.normal.lap_compose.post_tail.ordering_events != 0) {
+        if (state_out.normal.lap_compose.post_tail.ordering_events != 0 ||
+            state_out.normal.lap_compose.post_tail.ui_batch_calls != 0) {
             out->lap_post_tail_calls++;
             out->lap_post_tail_rand_calls += state_out.normal.lap_compose.post_tail.rand_calls;
             out->lap_post_tail_desire_raises += state_out.normal.lap_compose.post_tail.desire_raised;
             out->lap_post_tail_pit_schedules += state_out.normal.lap_compose.post_tail.pit_schedule_events;
             out->lap_post_tail_safety_events += state_out.normal.lap_compose.post_tail.safety_events;
             out->lap_post_tail_end_hooks += state_out.normal.lap_compose.post_tail.end_hook_events;
+            out->lap_post_tail_ui_batch_calls += state_out.normal.lap_compose.post_tail.ui_batch_calls;
+            out->lap_post_tail_ui_text_updates +=
+                state_out.normal.lap_compose.post_tail.ui_batch_events.title_events.set_window_text_calls;
+            out->lap_post_tail_ui_cycle_draws +=
+                (int32_t)state_out.normal.lap_compose.post_tail.ui_batch_events.cycle_events.draw_count;
+            out->lap_post_tail_ui_restores +=
+                state_out.normal.lap_compose.post_tail.ui_batch_events.restore_result == 1 ? 1 : 0;
         }
         if (state_out.action >= 0 && state_out.action < 8) {
             out->action_counts[state_out.action]++;
@@ -10590,8 +10667,37 @@ int32_t gpm2_race_post_lap_ordinary_tail(uint8_t *car,
         }
     }
 
-    out->ordering_events++;
-    out->ui_events++;
+    if (in->ui_batch != 0) {
+        gpm2_race_window_title_format_in_t title_in;
+        char title[200];
+        memset(&title_in, 0, sizeof(title_in));
+        memset(title, 0, sizeof(title));
+        title_in.cars_flat = in->ui_batch->cars_flat;
+        title_in.driver_records = in->ui_batch->driver_records;
+        title_in.normal_driver_names = in->ui_batch->normal_driver_names;
+        title_in.special_driver_names = in->ui_batch->special_driver_names;
+        title_in.resource_text = in->ui_batch->resource_text;
+        title_in.focus_car = (int16_t)in->focus_car;
+        title_in.override_flag = in->ui_batch->override_flag;
+        title_in.override_car = in->ui_batch->override_car;
+        if (gpm2_race_window_title_format(title, sizeof(title), &title_in,
+                                          &out->window_title) != 1) {
+            return -1;
+        }
+        memcpy(out->window_title_text, title, strlen(title) + 1u);
+        out->ui_batch_calls++;
+        out->ui_batch_result = gpm2_ui_window_batch_update(
+            title, in->ui_batch->records, in->ui_batch->record_count,
+            in->ui_batch->state, in->ui_batch->window_visible,
+            &in->ui_batch->client_input, &out->ui_batch_events);
+        if (out->ui_batch_result != 1) {
+            return -1;
+        }
+    }
+    else {
+        out->ordering_events++;
+        out->ui_events++;
+    }
 
     state = race_record_read_s16(car, 0x06);
     if ((state == 0x84 || state == 0x85 || state == 0x86) &&
@@ -10661,6 +10767,7 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
         source_tail.ordering_message = source->ordering_message;
         source_tail.team_records = source->team_records;
         source_tail.team_count = source->team_count;
+        source_tail.ui_batch = source->ui_batch;
         if (driver >= 0 && (uint32_t)driver < source->driver_record_count &&
             source->driver_records != 0) {
             const uint8_t *record = source->driver_records + (uint32_t)driver * 174u;

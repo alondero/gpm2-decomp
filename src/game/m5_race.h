@@ -2162,6 +2162,50 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                                   gpm2_race_fastest_out_t *out);
 
 typedef struct {
+    const uint8_t *cars_flat;
+    const uint8_t *driver_records;
+    const uint8_t *normal_driver_names;
+    const uint8_t *special_driver_names;
+    const char *resource_text;
+    int16_t focus_car;
+    uint16_t override_flag;
+    int16_t override_car;
+} gpm2_race_window_title_format_in_t;
+
+typedef struct {
+    int32_t effective_car;
+    int32_t override_probe_events;
+    int32_t override_applied;
+    int32_t direct_copy;
+    int32_t formatted;
+    int32_t driver_index;
+    int32_t driver_name_lookup_events;
+} gpm2_race_window_title_format_out_t;
+
+/* FUN_004f6370 race-window title formatter. Focus -1 copies resource 0x2521;
+   otherwise the active/override car supplies driver word +0x22 and the oracle
+   formats the fixed "%s - %s" title with the resource text and driver name. */
+int32_t gpm2_race_window_title_format(char *output,
+                                      uint32_t capacity,
+                                      const gpm2_race_window_title_format_in_t *in,
+                                      gpm2_race_window_title_format_out_t *out);
+
+typedef struct {
+    const uint8_t *cars_flat;
+    const uint8_t *driver_records;
+    const uint8_t *normal_driver_names;
+    const uint8_t *special_driver_names;
+    const char *resource_text;
+    uint16_t override_flag;
+    int16_t override_car;
+    uint8_t *records;
+    int32_t record_count;
+    gpm2_ui_state_t *state;
+    uint32_t window_visible;
+    gpm2_ui_client_update_input_t client_input;
+} gpm2_race_post_lap_ui_in_t;
+
+typedef struct {
     uint8_t session_mode;
     int32_t focus_car;
     int16_t race_laps_scalar;
@@ -2176,6 +2220,7 @@ typedef struct {
     const gpm2_race_ordering_message_in_t *ordering_message;
     const uint8_t *team_records;
     uint32_t team_count;
+    const gpm2_race_post_lap_ui_in_t *ui_batch;
 } gpm2_race_post_lap_tail_in_t;
 
 typedef struct {
@@ -2189,15 +2234,24 @@ typedef struct {
     int32_t ordering_message_events;
     int32_t ordering_events;
     int32_t ui_events;
+    int32_t ui_batch_calls;
+    int32_t ui_batch_result;
+    gpm2_race_window_title_format_out_t window_title;
+    char window_title_text[200];
+    gpm2_ui_window_batch_events_t ui_batch_events;
     int32_t end_hook_events;
     int32_t rand_calls;
 } gpm2_race_post_lap_tail_out_t;
 
 /* Ordinary non-finishing tail of FUN_004972e0. Reproduces pit-desire
    adjustment, exact rand consumption/order for pit scheduling and safety-car
-   rolls, scheduled position write and pit-state desire reset. Focus, ordering,
-   safety, UI and end hooks are counted event boundaries. The return value is
-   the oracle's network/session-ending tail result. */
+   rolls, scheduled position write, byte-pinned incident application and
+   pit-state desire reset. When ui_batch is supplied, the post-incident
+   ordering boundary executes the genuine FUN_004f6370 title formatter and
+   FUN_004a1850 title/cycle/restore composition; otherwise it remains a counted
+   compatibility boundary. Focus, safety and end hooks are counted event
+   boundaries. The return value is the oracle's network/session-ending tail
+   result. */
 int32_t gpm2_race_post_lap_ordinary_tail(uint8_t *car,
                                          int32_t self_index,
                                          const gpm2_race_post_lap_tail_in_t *in,
@@ -2218,6 +2272,7 @@ typedef struct {
     uint16_t network_flags;
     uint8_t *incident_bytes;
     const gpm2_race_ordering_message_in_t *ordering_message;
+    const gpm2_race_post_lap_ui_in_t *ui_batch;
 } gpm2_race_post_lap_tail_source_in_t;
 
 typedef struct gpm2_race_lap_completion_compose_in_t {
@@ -3813,6 +3868,10 @@ typedef struct {
     int32_t lap_post_tail_pit_schedules;
     int32_t lap_post_tail_safety_events;
     int32_t lap_post_tail_end_hooks;
+    int32_t lap_post_tail_ui_batch_calls;
+    int32_t lap_post_tail_ui_text_updates;
+    int32_t lap_post_tail_ui_cycle_draws;
+    int32_t lap_post_tail_ui_restores;
     int32_t scan_lap_completion_events;
     int32_t lap_clock_half_seconds;
     int32_t lap_clock_retirements;

@@ -6139,6 +6139,145 @@ static void test_post_lap_incident_ordering_message(void) {
     CHECK(strcmp((const char *)log+9*GPM2_RACE_RADIO_LOG_SLOT_SIZE,"Surname<INCIDENT>")==0);
 }
 
+
+static void test_race_window_title_format(void) {
+    static uint8_t cars[2][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t drivers[174*3];
+    uint8_t normal_names[21*6];
+    uint8_t special_names[20*4];
+    gpm2_race_window_title_format_in_t in;
+    gpm2_race_window_title_format_out_t out;
+    char title[200];
+
+    memset(cars,0,sizeof(cars));
+    memset(drivers,0,sizeof(drivers));
+    memset(normal_names,0,sizeof(normal_names));
+    memset(special_names,0,sizeof(special_names));
+    memset(&in,0,sizeof(in));
+    drivers[1*174]=4;
+    drivers[2*174]=3;
+    memcpy(normal_names+4*21,"Driver One",11);
+    memcpy(normal_names+3*21,"Driver Three",13);
+    test_put_s16(cars[0],0x06,8);
+    test_put_s16(cars[0],0x22,1);
+    test_put_s16(cars[1],0x06,8);
+    test_put_s16(cars[1],0x22,2);
+    in.cars_flat=(const uint8_t *)cars;
+    in.driver_records=drivers;
+    in.normal_driver_names=normal_names;
+    in.special_driver_names=special_names;
+    in.resource_text="Focus Driver";
+    in.focus_car=1;
+    in.override_flag=1;
+    memset(title,0,sizeof(title));
+    CHECK(gpm2_race_window_title_format(title,sizeof(title),&in,&out)==1);
+    CHECK(strcmp(title,"Focus Driver - Driver Three")==0);
+    CHECK(out.effective_car==1);
+    CHECK(out.driver_index==2);
+    CHECK(out.formatted==1);
+
+    memset(title,0,sizeof(title));
+    in.focus_car=-1;
+    CHECK(gpm2_race_window_title_format(title,sizeof(title),&in,&out)==1);
+    CHECK(strcmp(title,"Focus Driver")==0);
+    CHECK(out.direct_copy==1);
+    CHECK(out.formatted==0);
+
+    memset(title,0,sizeof(title));
+    in.focus_car=0;
+    in.override_flag=0;
+    in.override_car=1;
+    CHECK(gpm2_race_window_title_format(title,sizeof(title),&in,&out)==1);
+    CHECK(strcmp(title,"Focus Driver - Driver Three")==0);
+    CHECK(out.override_probe_events==1);
+    CHECK(out.override_applied==1);
+
+    memset(title,0,sizeof(title));
+    test_put_s16(cars[1],0x06,0x87);
+    CHECK(gpm2_race_window_title_format(title,sizeof(title),&in,&out)==1);
+    CHECK(strcmp(title,"Focus Driver - Driver One")==0);
+    CHECK(out.override_probe_events==1);
+    CHECK(out.override_applied==0);
+    CHECK(out.effective_car==0);
+}
+
+static void test_post_lap_ui_batch_composition(void) {
+    enum { stride=21850 };
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t records[7*stride];
+    uint8_t drivers[174*3];
+    uint8_t normal_names[21*6];
+    uint8_t special_names[20*4];
+    gpm2_ui_state_t state;
+    gpm2_race_post_lap_tail_in_t in;
+    gpm2_race_post_lap_tail_out_t out;
+    gpm2_race_post_lap_ui_in_t ui;
+    gpm2_rng_t rng;
+    int32_t index;
+
+    memset(cars,0,sizeof(cars));
+    memset(records,0,sizeof(records));
+    memset(drivers,0,sizeof(drivers));
+    memset(normal_names,0,sizeof(normal_names));
+    memset(special_names,0,sizeof(special_names));
+    memset(&state,0,sizeof(state));
+    memset(&in,0,sizeof(in));
+    memset(&ui,0,sizeof(ui));
+    drivers[2*174]=3;
+    memcpy(normal_names+3*21,"Driver Three",13);
+    test_put_s16(cars[1],0x06,8);
+    test_put_s16(cars[1],0x22,2);
+    ui.cars_flat=(const uint8_t *)cars;
+    ui.driver_records=drivers;
+    ui.normal_driver_names=normal_names;
+    ui.special_driver_names=special_names;
+    ui.resource_text="Focus Driver";
+    ui.override_flag=1;
+    ui.records=records;
+    ui.record_count=7;
+    ui.state=&state;
+    ui.window_visible=1;
+    ui.client_input.rect_left=0;
+    ui.client_input.rect_top=0;
+    ui.client_input.rect_right=640;
+    ui.client_input.rect_bottom=480;
+    ui.client_input.callback_present=0;
+    state.window_index=0;
+    state.field_713d40=0x1111;
+    state.wing_memory_context=0x2222;
+    state.wing_framebuffer=0x3333;
+    state.background_buffer=0x4444;
+    test_put_u32(records,0xc,0x1111);
+    test_put_u32(records,0x5546,0x2222);
+    test_put_u32(records,0x5542,0x3333);
+    test_put_u32(records,0x554a,0x4444);
+    for(index=1;index<7;index++) {
+        test_put_u32(records,index*stride+8,1u);
+        test_put_u32(records,index*stride+0xc,(uint32_t)(0xabc0u+index));
+    }
+    test_put_u32(records,2*stride+0,1u);
+
+    in.session_mode=5;
+    in.focus_car=1;
+    in.track_length=20;
+    in.ui_batch=&ui;
+    cars[0][0x21]=1;
+    test_put_s16(cars[0],0x1a,0);
+    gpm2_msvc_srand(&rng,1);
+    CHECK(gpm2_race_post_lap_ordinary_tail(cars[0],0,&in,&rng,&out)==0);
+    CHECK(out.ui_batch_calls==1);
+    CHECK(out.ui_batch_result==1);
+    CHECK(out.window_title.formatted==1);
+    CHECK(out.window_title.effective_car==1);
+    CHECK(strcmp(out.window_title_text,"Focus Driver - Driver Three")==0);
+    CHECK(out.ui_batch_events.title_events.set_window_text_calls==1);
+    CHECK(strcmp(out.ui_batch_events.title_events.set_window_text_text,"Focus Driver - Driver Three")==0);
+    CHECK(out.ui_batch_events.cycle_events.draw_count==6u);
+    CHECK(out.ui_batch_events.restore_result==1);
+    CHECK(out.ordering_events==0);
+    CHECK(out.ui_events==0);
+}
+
 static void test_wave15_pit_swerve_check(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t incident;
@@ -21685,6 +21824,8 @@ int main(void) {
     test_wave14_lap_finish_check();
     test_wave14_post_lap_ordinary_tail();
     test_post_lap_incident_ordering_message();
+    test_race_window_title_format();
+    test_post_lap_ui_batch_composition();
     test_wave15_pit_swerve_check();
     test_wave15_pitlane_movement_prefix();
     test_wave15_pit_service_countdown();
