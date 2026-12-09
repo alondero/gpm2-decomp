@@ -4895,6 +4895,10 @@ static void test_wave13_collision_scan_integration(void) {
     static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
     int8_t driver_bytes[GPM2_RACE_CAR_COUNT];
     uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    uint8_t driver_records[GPM2_RACE_CAR_COUNT * 174];
+    uint8_t commentary_sound[128];
+    uint8_t commentary_overflow;
+    gpm2_race_commentary_dispatch_in_t commentary;
     gpm2_race_collision_scan_in_t in;
     gpm2_race_collision_scan_out_t out;
     gpm2_rng_t rng;
@@ -4921,6 +4925,19 @@ static void test_wave13_collision_scan_integration(void) {
     in.car_count = GPM2_RACE_CAR_COUNT;
     in.driver_count = GPM2_RACE_CAR_COUNT;
     in.driver_collision_bytes = driver_bytes;
+    in.driver_records = driver_records;
+    memset(driver_records, 0, sizeof(driver_records));
+    driver_records[0] = 7;
+    driver_records[174] = 9;
+    memset(commentary_sound, 0, sizeof(commentary_sound));
+    commentary_overflow = 1;
+    memset(&commentary, 0, sizeof(commentary));
+    commentary.sound_5caf70 = commentary_sound;
+    commentary.overflow_61b260 = &commentary_overflow;
+    commentary.word_67d9d6 = 1;
+    commentary.byte_66dc37 = 5;
+    commentary.sound_flags_6b4754 = 0x100;
+    in.commentary = &commentary;
     in.zero_flags = zero_flags;
     in.track_length = 4000;
     in.wrap_scalar = 2000;
@@ -4949,14 +4966,20 @@ static void test_wave13_collision_scan_integration(void) {
 
     in.session_mode = 5;
     cars[0][0x21] = 11;
-    gpm2_msvc_srand(&rng, 1);
-    gpm2_msvc_srand(&expected, 1);
+    gpm2_msvc_srand(&rng, 42);
+    gpm2_msvc_srand(&expected, 42);
     (void)gpm2_msvc_rand(&expected);
     (void)gpm2_msvc_rand(&expected);
+    (void)gpm2_msvc_rand(&expected);
+    commentary_sound[0] = 0;
+    commentary_overflow = 1;
     CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 0);
     CHECK(out.avoidance_rolls == 1);
     CHECK(out.contact_commentary_rolls == 1);
-    CHECK(out.contact_commentary_events == 0);
+    CHECK(out.contact_commentary_events == 1);
+    CHECK(out.contact_commentary_dispatch_events == 1);
+    CHECK(out.contact_commentary_dispatch_rand_calls == 1);
+    CHECK(commentary_sound[0] != 0);
     CHECK(rng.seed == expected.seed);
 
     memset(&track, 0, sizeof(track));

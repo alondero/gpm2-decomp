@@ -9459,6 +9459,27 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
                 if (roll == 0 && self_car[0x21] > 10u &&
                     scan->zero_flags[self_index] == 0 && scan->zero_flags[index] == 0) {
                     out->contact_commentary_events++;
+                    if (scan->commentary != 0 && scan->driver_records != 0) {
+                        int16_t self_driver = race_record_read_s16(self_car, 0x22);
+                        int16_t other_driver = race_record_read_s16(other, 0x22);
+                        gpm2_race_commentary_dispatch_in_t commentary_in;
+                        gpm2_race_commentary_dispatch_out_t commentary_out;
+                        if (self_driver < 0 || other_driver < 0 ||
+                            self_driver >= scan->driver_count || other_driver >= scan->driver_count) {
+                            return -1;
+                        }
+                        commentary_in = *scan->commentary;
+                        commentary_in.rng = rng;
+                        if (gpm2_race_commentary_dispatch(0x43, 0, 5,
+                                                          scan->driver_records[(uint32_t)self_driver * 174u],
+                                                          scan->driver_records[(uint32_t)other_driver * 174u],
+                                                          0, 0,
+                                                          &commentary_in, &commentary_out) < 0) {
+                            return -1;
+                        }
+                        out->contact_commentary_dispatch_events++;
+                        out->contact_commentary_dispatch_rand_calls += commentary_out.rand_calls;
+                    }
                 }
             }
             continue;

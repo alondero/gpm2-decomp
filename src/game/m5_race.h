@@ -1127,6 +1127,7 @@ typedef struct {
 #define GPM2_COLLISION_REASON_INCIDENT 4
 
 typedef void (*gpm2_race_lap_completion_hook)(int32_t car_index, void *user);
+typedef struct gpm2_race_commentary_dispatch_in_t gpm2_race_commentary_dispatch_in_t;
 struct gpm2_race_lap_completion_compose_in_t;
 
 typedef struct {
@@ -1135,6 +1136,8 @@ typedef struct {
     int32_t car_count;
     int32_t driver_count;
     const int8_t *driver_collision_bytes;
+    const uint8_t *driver_records;
+    const gpm2_race_commentary_dispatch_in_t *commentary;
     const uint8_t *zero_flags;
     const gpm2_track_t *track;
     const uint8_t *tilemap;
@@ -1153,6 +1156,8 @@ typedef struct {
     int32_t avoidance_rolls;
     int32_t contact_commentary_rolls;
     int32_t contact_commentary_events;
+    int32_t contact_commentary_dispatch_events;
+    int32_t contact_commentary_dispatch_rand_calls;
     int32_t repositioned;
     int32_t lap_completion_events;
     int32_t evasions;
@@ -5131,7 +5136,7 @@ int32_t gpm2_race_commentary_sleep_tick(const gpm2_race_commentary_title_in_t *i
 int32_t gpm2_race_commentary_sound_on_title(const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
 int32_t gpm2_race_commentary_sound_off_title(int32_t index,const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
 
-typedef struct{
+typedef struct gpm2_race_commentary_dispatch_in_t{
  uint8_t *sound_5caf70;uint8_t *overflow_61b260;uint32_t dword_7191ec;
  uint32_t variant_719388;uint32_t variant_71938c;uint32_t variant_719390;uint32_t variant_719394;uint32_t variant_719398;uint32_t variant_71939c;uint32_t variant_7193a0;uint32_t variant_7193a4;uint32_t variant_7193a8;
  uint16_t word_67d9d6;uint16_t word_66d40a;uint8_t byte_66dc37;uint32_t network_mode_57b2ee;uint32_t network_flag_57b2e6;uint16_t sound_flags_6b4754;uint32_t playback_state_5caf60;gpm2_rng_t *rng;
