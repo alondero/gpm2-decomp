@@ -4494,8 +4494,29 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "media=1" in first and "flopen=1" in first and "magic=af11" in first, first
         assert "decode=1" in first and "timer=1" in first and "active=1" in first, first
         assert "current=flis" in first and "pal.fli" in first.split("current=", 1)[1], first
-        assert "controlled=popup-display" in first, first
+        assert "controlled=popup-display" not in first, first
         assert any("timer_set id=1 interval=100 owner=slot0 callback=FUN_004ee1b0" in ln for ln in lines), lines
+        assert any("command_popup_open FUN_00405b30 mode=10 controls=2 key0=16397 key1=16416" in ln for ln in lines), lines
+        close_seen = False
+        for _ in range(6):
+            press_enter(hwnd, 0.15)
+            if TRACE.exists() and "command_popup_close FUN_00518200" in TRACE.read_text(errors="replace"):
+                close_seen = True
+                break
+        assert close_seen, "command popup did not close through FUN_00518200"
+        lines = TRACE.read_text(errors="replace").splitlines()
+        assert any("panel_close FUN_00406e20 flags=4 mode=11" in ln for ln in lines), lines
+        assert any("race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1" in ln for ln in lines), lines
+        reopened = False
+        deadline = time.time() + 5
+        while time.time() < deadline:
+            if TRACE.exists():
+                lines = TRACE.read_text(errors="replace").splitlines()
+                if sum("command_popup_open FUN_00405b30" in ln for ln in lines) >= 2:
+                    reopened = True
+                    break
+            time.sleep(0.1)
+        assert reopened, "closing the first command popup did not restart the race and reopen the queued popup"
     finally:
         if process.poll() is None:
             try:

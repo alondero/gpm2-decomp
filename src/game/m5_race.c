@@ -16814,8 +16814,8 @@ int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_
 int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_handler_in_t *in,
                                            gpm2_race_zero_event_queue_handler_out_t *out) {
     static const int32_t create_args[2][5] = {
-        {0x71bfc8, 1, 0x517fd0, 1, 0},
-        {0x71bfc8, 1, 0x518200, 1, 0}
+        {0, 0, 0, 0x280, 0x1cc},
+        {0, 0, 0, 0x280, 0x1cc}
     };
     int32_t count;
     uint32_t record_callback;
@@ -16936,40 +16936,53 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
     out->helper405b30_args[3] = 1;
     out->helper405b30_args[4] = 0x517fd0;
     out->helper405b30_args[5] = 0x518200;
+    in->ui_state->control_count = 0;
+    in->ui_state->focused_control = 9999;
+    in->ui_state->input_state = 0;
+    in->ui_state->field_6be6f0 = 0x517fd0;
+    in->ui_state->field_6be6f4 = 0x518200;
     *in->field_71508c |= 0x20u;
     out->field71508c_or_writes = 1;
 
-    control_index = in->ui_state->control_count - 1u;
-    race_control_table_write_u32(in->ui_state->control_records,
-                                 (int32_t)(control_index * 64u + 0x38u), 0x400du);
-    out->control_type_write_indexes[0] = (int32_t)(control_index * 16u + 14u);
-    out->control_type_write_values[0] = 0x400du;
     memcpy(out->helper406630_args[0], create_args[0], sizeof(create_args[0]));
     if (in->control_create_first != 0) {
-        result = gpm2_ui_control_create_wrapper(0x71bfc8, 1, 0x517fd0, 1, 0,
+        result = gpm2_ui_control_create_wrapper(create_args[0][0], create_args[0][1],
+                                                create_args[0][2], create_args[0][3],
+                                                create_args[0][4],
                                                 in->control_create_first,
                                                 &out->control_create[0]);
         out->control_create_results[0] = result;
         if (result < 0) {
             return -1;
         }
+        control_index = (uint32_t)out->control_create[0].control_index;
+    } else {
+        control_index = in->ui_state->control_count - 1u;
     }
-
-    control_index = in->control_count_after_first_create - 1u;
     race_control_table_write_u32(in->ui_state->control_records,
-                                 (int32_t)(control_index * 64u + 0x38u), 0x4020u);
-    out->control_type_write_indexes[1] = (int32_t)(control_index * 16u + 14u);
-    out->control_type_write_values[1] = 0x4020u;
+                                 (int32_t)(control_index * 64u + 0x38u), 0x400du);
+    out->control_type_write_indexes[0] = (int32_t)(control_index * 16u + 14u);
+    out->control_type_write_values[0] = 0x400du;
+
     memcpy(out->helper406630_args[1], create_args[1], sizeof(create_args[1]));
     if (in->control_create_second != 0) {
-        result = gpm2_ui_control_create_wrapper(0x71bfc8, 1, 0x518200, 1, 0,
+        result = gpm2_ui_control_create_wrapper(create_args[1][0], create_args[1][1],
+                                                create_args[1][2], create_args[1][3],
+                                                create_args[1][4],
                                                 in->control_create_second,
                                                 &out->control_create[1]);
         out->control_create_results[1] = result;
         if (result < 0) {
             return -1;
         }
+        control_index = (uint32_t)out->control_create[1].control_index;
+    } else {
+        control_index = in->control_count_after_first_create - 1u;
     }
+    race_control_table_write_u32(in->ui_state->control_records,
+                                 (int32_t)(control_index * 64u + 0x38u), 0x4020u);
+    out->control_type_write_indexes[1] = (int32_t)(control_index * 16u + 14u);
+    out->control_type_write_values[1] = 0x4020u;
     out->helper406630_calls = 2;
 
     result = gpm2_ui_record_capture(0, in->capture_value_6e932c,

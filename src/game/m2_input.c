@@ -9293,6 +9293,7 @@ static int32_t gpm2_boot_race_active_car_count(void) {
 static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t third);
 
 static void gpm2_boot_race_session_pause(void);
+static void gpm2_boot_race_session_resume(void);
 
 static void gpm2_boot_race_lap_controlled_hook(uint8_t *car, int32_t stage, void *user) {
     (void)car;
@@ -9929,6 +9930,76 @@ static void gpm2_boot_message_media_timer31(void) {
                           timer_out.cleanup_detail.close52f3b0.screen_refresh_calls,
                           timer_out.cleanup_detail.close52f3b0.resume_calls);
     }
+}
+
+/* FUN_00517fd0 is the draw half of the command popup callback pair stored
+ * by FUN_00405b30. Non-weather commands leave the visible popup content to
+ * the FLI playback path after the oracle's initial FUN_004f50e0(0) redraw. */
+static void gpm2_boot_command_popup_draw517fd0(void) {
+    gpm2_input_tracef("command_popup_draw FUN_00517fd0 command=%u genuine=1",
+                      (unsigned)gpm2_input.byte6510d0);
+}
+
+/* FUN_00518200 command popup action/cleanup callback. The detailed helper
+ * chain is composed by the byte-pinned reconstruction; the shell owns the
+ * panel close mode transition and the final conditional race resume. */
+static void gpm2_boot_command_popup_action518200(void) {
+    gpm2_race_command_cleanup_in_t cleanup_in;
+    gpm2_race_command_cleanup_out_t cleanup_out;
+    uint8_t command = gpm2_input.byte6510d0;
+    int32_t result;
+    memset(&cleanup_in, 0, sizeof(cleanup_in));
+    memset(&cleanup_out, 0, sizeof(cleanup_out));
+    cleanup_in.busy_71be94 = &gpm2_input.byte71be94;
+    cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;
+    cleanup_in.command_6510d0 = &gpm2_input.byte6510d0;
+    cleanup_in.dword_5caf60 = &gpm2_input.dword5caf60;
+    result = gpm2_race_command_cleanup(&cleanup_in, &cleanup_out);
+    gpm2_input_tracef("command_popup_close FUN_00518200 command=%u result=%d busy=%u dword5caf60=%u genuine=1",
+                      (unsigned)command, result, (unsigned)gpm2_input.byte71be94,
+                      (unsigned)gpm2_input.dword5caf60);
+    if (command == 0x14) {
+        gpm2_panel_close(0);
+    } else if (command >= 1 && command <= 10) {
+        gpm2_panel_close(4);
+    }
+    gpm2_boot_race_session_resume();
+}
+
+/* Shell ownership of the FUN_00405b30(empty-title,0,0,1,FUN_00517fd0,
+ * FUN_00518200) command panel: reset the mode-10 control table, install the
+ * oracle callback pair, apply the bit-zero full-popup geometry and create
+ * the two oracle full-window type-four hotspot controls. Their key fields
+ * are overwritten after creation with Enter (0x400d) and Space (0x4020). */
+static void gpm2_boot_command_popup_open405b30(void) {
+    int32_t first;
+    int32_t second;
+    gpm2_boot_race_session_pause();
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_command_popup_draw517fd0;
+    gpm2_input.panel_action_callback = gpm2_boot_command_popup_action518200;
+    gpm2_input.panel_action_name = "FUN_00518200";
+    gpm2_input.panel_flags71508c = 0;
+    gpm2_boot_panel_open(0, 0, 1);
+    gpm2_input.panel_flags71508c |= 0x20;
+    first = gpm2_panel_create_row_406630(0, 0, 0, 0x280, 0x1cc);
+    if (first >= 0 && first < gpm2_input.panel_count) {
+        gpm2_input.panel_controls[first].key = 0x400d;
+    }
+    second = gpm2_panel_create_row_406630(0, 0, 0, 0x280, 0x1cc);
+    if (second >= 0 && second < gpm2_input.panel_count) {
+        gpm2_input.panel_controls[second].key = 0x4020;
+    }
+    gpm2_input_tracef("command_popup_open FUN_00405b30 mode=10 controls=%d key0=%d key1=%d geometry=%d,%d,%d,%d genuine=1",
+                      gpm2_input.panel_count,
+                      first >= 0 ? gpm2_input.panel_controls[first].key : -1,
+                      second >= 0 ? gpm2_input.panel_controls[second].key : -1,
+                      gpm2_input.panel_origin_x, gpm2_input.panel_origin_y,
+                      gpm2_input.panel_width_6f734c, gpm2_input.panel_height_6e9330);
 }
 
 static void gpm2_boot_timer_lane_register4ee1b0(uint32_t callback, int32_t divisor, void *user) {
@@ -10773,8 +10844,11 @@ static void gpm2_boot_race_tick(void) {
         gpm2_input_tracef("race_collision_interaction flag=%d genuine=DAT_0066d40a",
                           scan.interaction_flag);
     }
+    if (zero_command_out.main_entered != 0 && zero_command_out.helper518200_calls == 0) {
+        gpm2_boot_command_popup_open405b30();
+    }
     if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
-        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300 controlled=popup-display",
+        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300",
                           gpm2_input.race_tick_count + 1,
                           zero_command_out.command_count,
                           zero_command_out.main_entered,
