@@ -4494,6 +4494,8 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "media=1" in first and "flopen=1" in first and "magic=af11" in first, first
         assert "decode=1" in first and "timer=1" in first and "active=1" in first, first
         assert "current=flis" in first and "pal.fli" in first.split("current=", 1)[1], first
+        message = first.split("msg=", 1)[1].split(" genuine=", 1)[0] if "msg=" in first else ""
+        assert " and " in message and "collided!" in message, first
         assert "controlled=popup-display" not in first, first
         assert any("timer_set id=1 interval=100 owner=slot0 callback=FUN_004ee1b0" in ln for ln in lines), lines
         assert any("command_popup_open FUN_00405b30 mode=10 controls=2 key0=16397 key1=16416" in ln for ln in lines), lines

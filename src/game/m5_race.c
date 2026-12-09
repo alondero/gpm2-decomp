@@ -13320,13 +13320,16 @@ static int32_t race_command_driver_byte(const gpm2_race_command_processor_in_t *
  return (int8_t)in->driver_records[(int32_t)driver*174];
 }
 
-static void race_command_resolve_driver(const gpm2_race_command_processor_in_t *in,gpm2_race_command_processor_out_t *out,int32_t car_index){
- gpm2_race_driver_name_t resolved;int16_t driver=race_command_driver_index(in,car_index);
+static const uint8_t *race_command_resolve_driver(const gpm2_race_command_processor_in_t *in,gpm2_race_command_processor_out_t *out,int32_t car_index){
+ int16_t driver=race_command_driver_index(in,car_index);const uint8_t *name=0;
  if(driver>=0){
-  gpm2_race_driver_name_resolve(in->driver_records,driver,in->normal_driver_names,in->special_driver_names,&resolved);
-  if(out->driver_name_events<2)out->driver_name_order[out->driver_name_events]=driver;
-  out->driver_name_events++;
+  name=gpm2_driver_name_lookup4087b0(driver,in->driver_records,in->normal_driver_names,in->special_driver_names);
+  if(name!=0){
+   if(out->driver_name_events<2)out->driver_name_order[out->driver_name_events]=driver;
+   out->driver_name_events++;
+  }
  }
+ return name;
 }
 
 static int32_t race_commentary_number_sound(const char *prefix,int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out){
@@ -16705,9 +16708,22 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
  out->strcpy_events=1;
  if(in->filename_54df40!=0)strcpy_s(in->filename_54df40,0x100,out->filename);
  out->loadstring_events=1;out->resource_id=resource_ids[command];
- if(command==6){race_command_resolve_driver(in,out,arg2);race_command_resolve_driver(in,out,arg1);}
- else if(command==1)race_command_resolve_driver(in,out,arg2);
- else race_command_resolve_driver(in,out,arg1);
+ {
+  const uint8_t *first_name=0,*second_name=0;
+  if(command==6){second_name=race_command_resolve_driver(in,out,arg2);first_name=race_command_resolve_driver(in,out,arg1);}
+  else if(command==1)second_name=race_command_resolve_driver(in,out,arg2);
+  else first_name=race_command_resolve_driver(in,out,arg1);
+  if(in->resource_string_hook!=0){
+   int32_t written;
+   out->resource_string_result=in->resource_string_hook(resource_ids[command],out->resource_text,255,in->resource_string_user);
+   if(out->resource_string_result<0)return -1;
+   if(command==6)written=snprintf(out->message_text,sizeof(out->message_text),out->resource_text,(const char *)(first_name!=0?first_name:(const uint8_t *)""),(const char *)(second_name!=0?second_name:(const uint8_t *)""));
+   else if(command==1)written=snprintf(out->message_text,sizeof(out->message_text),out->resource_text,(const char *)(second_name!=0?second_name:(const uint8_t *)""));
+   else written=snprintf(out->message_text,sizeof(out->message_text),out->resource_text,(const char *)(first_name!=0?first_name:(const uint8_t *)""));
+   if(written<0||(uint32_t)written>=sizeof(out->message_text))return -1;
+   out->message_bytes=written;
+  }
+ }
  out->message_format_events=1;
  *in->color_6dd4f8=0x0b;out->color_writes=1;
  out->palette_fill_events=1;out->palette_fill_args[0]=0x9e;out->palette_fill_args[1]=0x15e;out->palette_fill_args[2]=0x13b;out->palette_fill_args[3]=0x10;out->palette_fill_args[4]=0xe;

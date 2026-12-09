@@ -18425,6 +18425,16 @@ static void test_wave110_commentary_digit_sound(void) {
  {uint8_t overflow=0;in.overflow_61b260=&overflow;CHECK(gpm2_race_commentary_th_sound(15,0,&in,&out)==1&&strcmp(out.filename,"th16.wav!")==0&&overflow==0);CHECK(gpm2_race_commentary_th_sound(16,0,&in,&out)==1&&strcmp(out.filename,"th17.wav!")==0&&overflow==1);overflow=0;CHECK(gpm2_race_commentary_pos_sound(2,0,&in,&out)==1&&strcmp(out.filename,"pos3.wav!")==0&&overflow==0);in.overflow_61b260=0;}
 }
 
+static int32_t test_command_resource_hook(uint32_t resource_id,char *destination,uint32_t capacity,void *user){
+ int written;
+ (void)user;
+ if(destination==0||capacity<24)return -1;
+ if(resource_id==0x2420)written=snprintf(destination,capacity,"%%s hits %%s");
+ else if(resource_id==0x241e)written=snprintf(destination,capacity,"%%s leads");
+ else written=snprintf(destination,capacity,"%%s command");
+ return written<0?-1:written;
+}
+
 static void test_wave109_command_processor(void) {
  static uint8_t entries[4*16],cars[6*1542],teams[8*3704],drivers[80*174],normal_names[80*21],special_names[20*20];
  static uint8_t palette_entries[256*4],commentary_sound[128];
@@ -18446,13 +18456,15 @@ static void test_wave109_command_processor(void) {
  test_put_s16(cars,5*1542+0x22,4);test_put_s16(cars,5*1542+0x24,2);
  teams[1*3704+3]=4;teams[1*3704]=9;teams[2*3704+3]=5;teams[2*3704]=8;
  drivers[3*174]=1;drivers[4*174]=2;memcpy((char *)normal_names+21,"Alpha",6);memcpy((char *)normal_names+42,"Beta",5);
- index=0;command=0;color=0;memset(&in,0,sizeof(in));in.command_index_647488=&index;in.command_6510d0=&command;in.color_6dd4f8=&color;in.command_entries=entries;in.command_entry_count=1;in.command_entry_capacity=4;in.car_records=cars;in.team_records=teams;in.driver_records=drivers;in.normal_driver_names=normal_names;in.special_driver_names=special_names;in.strcmp_result=1;in.fli_result=1;in.hinstance_6f7348=0x1234;in.wing_source_6f7380=0x2222;in.wing_dest_6dacd0=0x1111;in.palette_fill=&palette_fill_in;in.commentary_dispatch=&commentary_in;in.media_open=&media_open_in;in.media_active_5b03ec=&media_state.field_5b03ec;in.filename_54df40=current54df40;
+ index=0;command=0;color=0;memset(&in,0,sizeof(in));in.command_index_647488=&index;in.command_6510d0=&command;in.color_6dd4f8=&color;in.command_entries=entries;in.command_entry_count=1;in.command_entry_capacity=4;in.car_records=cars;in.team_records=teams;in.driver_records=drivers;in.normal_driver_names=normal_names;in.special_driver_names=special_names;in.strcmp_result=1;in.fli_result=1;in.hinstance_6f7348=0x1234;in.wing_source_6f7380=0x2222;in.wing_dest_6dacd0=0x1111;in.palette_fill=&palette_fill_in;in.commentary_dispatch=&commentary_in;in.media_open=&media_open_in;in.media_active_5b03ec=&media_state.field_5b03ec;in.filename_54df40=current54df40;in.resource_string_hook=test_command_resource_hook;
  CHECK(gpm2_race_command_processor(&in,&out)==1);
  CHECK(index==1&&command==6&&out.command==6&&out.command_args[0]==2&&out.command_args[1]==5);
  CHECK(out.first_team==1&&out.second_team==2&&out.filename_events==1&&strcmp(out.filename,"flis\\tyreEpal.fli")==0);
  CHECK(strcmp(current54df40,out.filename)==0);
  CHECK(out.strcmp_events==1&&out.fli_events==1&&out.fli_args[1]==0x71c08c&&out.fli_args[2]==10&&out.fli_args[3]==0x9b&&out.fli_args[4]==0x53&&out.fli_args[6]==0x5181a0);
  CHECK(out.strcpy_events==1&&out.loadstring_events==1&&out.resource_id==0x2420&&out.driver_name_events==2&&out.driver_name_order[0]==4&&out.driver_name_order[1]==3);
+ CHECK(out.resource_string_result>0&&strcmp(out.resource_text,"%s hits %s")==0);
+ CHECK(strcmp(out.message_text,"Alpha hits Beta")==0&&out.message_bytes==15);
  CHECK(out.message_format_events==1&&out.color_writes==1&&out.palette_fill_events==1&&out.palette_fill_args[0]==0x9e&&out.palette_fill_args[4]==0xe);
  CHECK(out.centered_text_events==1&&out.centered_text_args[0]==0x140&&out.centered_text_args[2]==0);
  CHECK(out.bitblt_events==1&&out.bitblt_args[0]==0x1111&&out.bitblt_args[5]==0x2222&&out.bitblt_args[7]==0x15e);
@@ -18467,6 +18479,7 @@ static void test_wave109_command_processor(void) {
  CHECK(gpm2_race_command_processor(&in,&out)==0&&index==0&&out.strcmp_events==1&&out.fli_events==0);
  entries[0]=1;index=0;memset(&out,0,sizeof(out));
  CHECK(gpm2_race_command_processor(&in,&out)==1&&strcmp(out.filename,"flis\\EFpal.fli")==0&&out.resource_id==0x241e&&out.driver_name_events==1&&out.driver_name_order[0]==4&&out.commentary_args[0]==0x37&&out.commentary_args[3]==2);
+ CHECK(strcmp(out.message_text,"Beta leads")==0&&out.message_bytes==10);
  for(cmd=2;cmd<=10;cmd++){
   static const uint32_t resources[11]={0,0,0x241f,0x241e,0x241f,0x241f,0x2420,0x2421,0x2422,0x2423,0x2424};
   static const int32_t types[11]={0,0,0x39,0x37,0x3a,0x3b,0x3c,0x34,0x35,0x36,0x38};
