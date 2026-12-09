@@ -10348,6 +10348,8 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_event_queue_sync_in_t event_sync_in;
     static gpm2_race_zero_event_queue_handler_in_t zero_command_in;
     static gpm2_race_zero_event_queue_handler_out_t zero_command_out;
+    static gpm2_ui_control_redraw_update_in_t zero_redraw_in;
+    static gpm2_ui_window_blit_in_t zero_redraw_window_blit_in;
     static gpm2_race_command_queue_broadcast_in_t zero_broadcast_in;
     static gpm2_race_command_processor_in_t zero_processor_in;
     static gpm2_race_command_cleanup_in_t zero_cleanup_in;
@@ -10662,6 +10664,18 @@ static void gpm2_boot_race_tick(void) {
     zero_command_in.command_queue_count = (const int32_t *)(const void *)&gpm2_input.race_command_count66e50c;
     zero_command_in.command_queue_broadcast = &zero_broadcast_in;
     zero_command_in.window_region_update = &message_region_update_in;
+    memset(&zero_redraw_in, 0, sizeof(zero_redraw_in));
+    zero_redraw_in.mode_6e8ef0 = &gpm2_input.byte6e8ef0;
+    zero_redraw_in.field_71508c = &gpm2_input.panel_flags71508c;
+    zero_redraw_in.field_6e8eec = (uint32_t)gpm2_input.panel_origin_x;
+    zero_redraw_in.field_6be744 = (uint32_t)gpm2_input.panel_origin_y;
+    zero_redraw_in.field_6f734c = (uint32_t)gpm2_input.panel_width_6f734c;
+    zero_redraw_in.field_6e9330 = (uint32_t)gpm2_input.panel_height_6e9330;
+    zero_redraw_in.callback_6be6f0 = 0x517fd0;
+    zero_redraw_in.control_count = gpm2_input.control_count + 2;
+    gpm2_boot_window_blit_input4f8630(&zero_redraw_window_blit_in);
+    zero_redraw_in.window_blit = &zero_redraw_window_blit_in;
+    zero_command_in.control_redraw_update = &zero_redraw_in;
     zero_command_in.freeze_word_66d40a = (int16_t)gpm2_input.byte66d40a;
     zero_command_in.busy_651108 = &gpm2_input.dword651108;
     zero_command_in.deferred_66d1a8 = &gpm2_input.dword66d1a8;

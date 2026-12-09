@@ -4513,6 +4513,9 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "controlled=popup-display" not in first, first
         assert any("timer_set id=1 interval=100 owner=slot0 callback=FUN_004ee1b0" in ln for ln in lines), lines
         assert any("command_popup_open FUN_00405b30 mode=10 controls=2 key0=16397 key1=16416" in ln for ln in lines), lines
+        assert any("race_message_present52e910 x=0 y=0 width=640 height=459" in ln for ln in lines), (
+            "zero-command control redraw did not present its full-screen rectangle through FUN_004f8630"
+        )
         def first_index(needle):
             for index, line in enumerate(lines):
                 if needle in line:
