@@ -16243,10 +16243,13 @@ static uint32_t race_commentary_dispatch_cycle(uint32_t value,uint32_t limit,uin
 }
 
 int32_t gpm2_race_commentary_dispatch(uint32_t type,uint32_t flags,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6,int32_t arg7,const gpm2_race_commentary_dispatch_in_t *in,gpm2_race_commentary_dispatch_out_t *out){
- gpm2_race_commentary_digit_sound_in_t sound_in;uint32_t variants[9];uint32_t v;int forward;uint32_t playback_state;
+ gpm2_race_commentary_digit_sound_in_t sound_in;uint32_t scalar_variants[9];uint32_t *variants;uint32_t v;int forward;uint32_t playback_state;
  (void)arg3;(void)arg6;(void)arg7;
  if(!in||!out||!in->sound_5caf70||!in->overflow_61b260)return -1;
- memset(out,0,sizeof(*out));memcpy(variants,&in->variant_719388,sizeof(variants));sound_in.sound_5caf70=in->sound_5caf70;sound_in.overflow_61b260=in->overflow_61b260;
+ memset(out,0,sizeof(*out));
+ if(in->variants_719388!=0)variants=in->variants_719388;
+ else{memcpy(scalar_variants,&in->variant_719388,sizeof(scalar_variants));variants=scalar_variants;}
+ sound_in.sound_5caf70=in->sound_5caf70;sound_in.overflow_61b260=in->overflow_61b260;
  if(!(flags&1)&&in->dword_7191ec)return 0;
  out->entered=1;*in->overflow_61b260=0;
  switch(type){
@@ -16533,7 +16536,7 @@ int32_t gpm2_race_commentary_dispatch(uint32_t type,uint32_t flags,int32_t arg3,
  if(!*in->overflow_61b260){playback_state=0;out->playback_events=1;out->playback_args[0]=0x32;out->playback_args[1]=0;}
  out->playback_state_5caf60=playback_state;out->sleep_events=1;strcpy_s(out->sleep_label,sizeof(out->sleep_label),"do speech");
 done:
- memcpy(out->variants,variants,sizeof(variants));out->overflow_61b260=*in->overflow_61b260;out->flags_after=flags;strcpy_s(out->sound_result,sizeof(out->sound_result),(const char *)in->sound_5caf70);return 1;
+ memcpy(out->variants,variants,sizeof(out->variants));out->overflow_61b260=*in->overflow_61b260;out->flags_after=flags;strcpy_s(out->sound_result,sizeof(out->sound_result),(const char *)in->sound_5caf70);return 1;
 }
 
 int32_t gpm2_race_commentary_number_sound(int32_t value,int8_t append,const gpm2_race_commentary_digit_sound_in_t *in,gpm2_race_commentary_digit_sound_out_t *out){

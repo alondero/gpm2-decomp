@@ -10341,15 +10341,7 @@ static void gpm2_boot_race_tick(void) {
     commentary_in.sound_5caf70 = gpm2_input.commentary_sound_5caf70;
     commentary_in.overflow_61b260 = &gpm2_input.byte61b260;
     commentary_in.dword_7191ec = gpm2_input.dword7191ec;
-    commentary_in.variant_719388 = gpm2_input.commentary_variants719388[0];
-    commentary_in.variant_71938c = gpm2_input.commentary_variants719388[1];
-    commentary_in.variant_719390 = gpm2_input.commentary_variants719388[2];
-    commentary_in.variant_719394 = gpm2_input.commentary_variants719388[3];
-    commentary_in.variant_719398 = gpm2_input.commentary_variants719388[4];
-    commentary_in.variant_71939c = gpm2_input.commentary_variants719388[5];
-    commentary_in.variant_7193a0 = gpm2_input.commentary_variants719388[6];
-    commentary_in.variant_7193a4 = gpm2_input.commentary_variants719388[7];
-    commentary_in.variant_7193a8 = gpm2_input.commentary_variants719388[8];
+    commentary_in.variants_719388 = gpm2_input.commentary_variants719388;
     commentary_in.word_67d9d6 = (uint16_t)gpm2_boot_message_mode_word();
     commentary_in.word_66d40a = (uint16_t)gpm2_input.byte66d40a;
     commentary_in.byte_66dc37 = (uint8_t)gpm2_input.byte66dc37;

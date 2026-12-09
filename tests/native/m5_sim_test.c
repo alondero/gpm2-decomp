@@ -12940,6 +12940,20 @@ static void test_wave121_commentary_dispatch_command_types(void){
  in.dword_7191ec=1;CHECK(gpm2_race_commentary_dispatch(0x36,0,0,1,0,0,0,&in,&out)==0&&out.entered==0);in.dword_7191ec=0;
 }
 
+static void test_wave121_commentary_dispatch_persistent_variants(void){
+ uint8_t sound[128];uint8_t overflow;uint32_t variants[9];gpm2_race_commentary_dispatch_in_t in;gpm2_race_commentary_dispatch_out_t out;
+ memset(&in,0,sizeof(in));memset(sound,0,sizeof(sound));memset(variants,0,sizeof(variants));overflow=0;
+ in.sound_5caf70=sound;in.overflow_61b260=&overflow;in.variants_719388=variants;variants[2]=1;
+ CHECK(gpm2_race_commentary_dispatch(0x36,1,0,1,0,0,0,&in,&out)==1);
+ CHECK(strcmp(out.sound_result,"fcheq1.wav!")==0&&variants[2]==2&&out.variants[2]==2);
+ memset(sound,0,sizeof(sound));
+ CHECK(gpm2_race_commentary_dispatch(0x36,1,0,1,0,0,0,&in,&out)==1);
+ CHECK(strcmp(out.sound_result,"fcheq2.wav!")==0&&variants[2]==3&&out.variants[2]==3);
+ variants[2]=5;memset(sound,0,sizeof(sound));
+ CHECK(gpm2_race_commentary_dispatch(0x36,1,0,1,0,0,0,&in,&out)==1);
+ CHECK(strcmp(out.sound_result,"fcheq5.wav!")==0&&variants[2]==1&&out.variants[2]==1);
+}
+
 static void test_wave122_commentary_dispatch_types_3d_to_40(void){
  uint8_t sound[128];uint8_t overflow;gpm2_rng_t rng;gpm2_race_commentary_dispatch_in_t in;gpm2_race_commentary_dispatch_out_t out;
  memset(&in,0,sizeof(in));memset(sound,0,sizeof(sound));overflow=0;in.sound_5caf70=sound;in.overflow_61b260=&overflow;in.rng=&rng;
@@ -22824,6 +22838,7 @@ int main(void) {
     test_wave125_commentary_dispatch_type_4b();
     test_wave124_commentary_dispatch_type_48();
     test_wave123_commentary_dispatch_types_47_4a();
+    test_wave121_commentary_dispatch_persistent_variants();
     test_wave122_commentary_dispatch_types_3d_to_40();
     test_wave121_commentary_dispatch_command_types();
     test_wave114_commentary_title_helpers();

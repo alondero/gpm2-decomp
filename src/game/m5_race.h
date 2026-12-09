@@ -4793,7 +4793,7 @@ int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,
 
 typedef struct gpm2_race_commentary_dispatch_in_t{
  uint8_t *sound_5caf70;uint8_t *overflow_61b260;uint32_t dword_7191ec;
- uint32_t variant_719388;uint32_t variant_71938c;uint32_t variant_719390;uint32_t variant_719394;uint32_t variant_719398;uint32_t variant_71939c;uint32_t variant_7193a0;uint32_t variant_7193a4;uint32_t variant_7193a8;
+ uint32_t variant_719388;uint32_t variant_71938c;uint32_t variant_719390;uint32_t variant_719394;uint32_t variant_719398;uint32_t variant_71939c;uint32_t variant_7193a0;uint32_t variant_7193a4;uint32_t variant_7193a8;uint32_t *variants_719388;
  uint16_t word_67d9d6;uint16_t word_66d40a;uint8_t byte_66dc37;uint32_t network_mode_57b2ee;uint32_t network_flag_57b2e6;uint16_t sound_flags_6b4754;uint32_t playback_state_5caf60;gpm2_rng_t *rng;
 }gpm2_race_commentary_dispatch_in_t;
 typedef struct{
