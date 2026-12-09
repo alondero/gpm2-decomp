@@ -5815,6 +5815,45 @@ static void test_wave14_lap_completion_compose(void) {
     CHECK(out.ordinary_tail_calls == 0);
     in.post_lap_tail = 0;
     tail_in.network_flags = 0;
+
+    {
+        static uint8_t tail_driver_records[2 * 174];
+        static uint8_t tail_team_records[3 * 0xe78];
+        gpm2_race_post_lap_tail_source_in_t tail_source;
+        memset(cars, 0, sizeof(cars));
+        memset(tail_driver_records, 0, sizeof(tail_driver_records));
+        memset(tail_team_records, 0, sizeof(tail_team_records));
+        tail_driver_records[174 + 0x2f] = 1;
+        tail_driver_records[174 + 0x2d] = 7;
+        tail_team_records[2 * 0xe78 + 0x778] = 9;
+        memset(&tail_source, 0, sizeof(tail_source));
+        tail_source.driver_records = tail_driver_records;
+        tail_source.driver_record_count = 2;
+        tail_source.team_records = tail_team_records;
+        tail_source.team_count = 3;
+        tail_source.focus_car = 0;
+        tail_source.race_laps_scalar = 0;
+        tail_source.track_length = 20;
+        tail_source.safety_active_count = 20;
+        tail_source.network_flags = 0;
+        in.post_lap_tail_source = &tail_source;
+        finish_count = 0;
+        first_finisher = -1;
+        memset(zero_flags, 1, sizeof(zero_flags));
+        cars[0][0x21] = 20;
+        cars[0][0x22] = 1;
+        test_put_s16(cars[0], 0x24, 2);
+        test_put_s16(cars[0], 0x1e, 30);
+        test_put_s16(cars[0], 0x4e4, 1);
+        test_put_s16(cars[0], 0x4f4, 1);
+        gpm2_msvc_srand(&rng, 1);
+        CHECK(gpm2_race_lap_completion_compose(cars, 0, &in, &out) == 0);
+        CHECK(out.finish_result == 0);
+        CHECK(out.post_tail.desire_raised == 1);
+        CHECK(cars[0][0x50d] == 3);
+        CHECK(out.post_tail.rand_calls >= 1);
+        in.post_lap_tail_source = 0;
+    }
 }
 
 static void test_wave14_post_lap_ordinary_tail(void) {

@@ -3718,6 +3718,9 @@ def test_race_cars_move_along_the_track(boottrace_process):
     assert any(positions[i + 1] != positions[i] for i in range(len(positions) - 1)), positions
     assert laps and max(laps) > min(laps), f"car zero lap byte did not advance: {laps}"
     assert any(s == 8 for s in states), f"car zero never in normal driving state: {states}"
+    post_tail = [ln for ln in text.splitlines() if "race_lap_post_tail" in ln]
+    assert post_tail, "lap completion never reached the ordinary FUN_004972e0 post-lap tail"
+    assert any("genuine=postlap" in ln and "rand=" in ln for ln in post_tail), post_tail[:3]
     # Lap progression: at 1140 positions per race minute car zero crosses
     # the 4344-length track during minute four; the wrap arithmetic in the
     # movement integration must return the position to the track start.
@@ -4302,6 +4305,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         sorted_active = re.search(r"sortedactive=(\d+)", first_order)
         assert active and int(active.group(1)) == 26, first_order
         assert sorted_active and int(sorted_active.group(1)) == 26, first_order
+        assert "count67d82c=26 overtake638a32=0" in first_order, first_order
 
         assert "race_session_baseline result=1 cars=39 car0input=665 genuine=FUN_00488930" in text, "FUN_00488930 baseline car field initialization did not run"
         assert "race_participation_setup eligible=26 rejected=13 missing_driver=3 car0driver=22 car3driver=0 genuine=FUN_00489540" in text, "genuine participation/driver population did not run"

@@ -313,6 +313,8 @@ typedef struct {
     char race_fli_current54df40[0x100];
     uint8_t race_message_history67d9d0[0x126];
     uint32_t dword67d828;
+    uint16_t word67d830;
+    uint16_t word67d82c;
     uint32_t dword71be78;
     uint32_t dword71be90;
     uint8_t player_message_car_copy[1542];
@@ -9263,13 +9265,13 @@ static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *u
  * session car bound word 0x66d26a and count cars whose participation byte
  * is below eight and whose state is not one of the five inactive states. */
 static int32_t gpm2_boot_race_active_car_count(void) {
-    uint16_t active_word = 0;
-    uint16_t copied_word = 0;
-    uint8_t marker_byte = 0;
     gpm2_race_active_count_out_t out;
     gpm2_race_count_active_cars(gpm2_input.race_cars,
                                 (int32_t)gpm2_input.word66d26a,
-                                &active_word, &copied_word, &marker_byte, &out);
+                                &gpm2_input.word67d830,
+                                &gpm2_input.word67d82c,
+                                &gpm2_input.race_overtake_in_progress,
+                                &out);
     return out.active_count;
 }
 
@@ -10175,6 +10177,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_mode4_predispatch_in_t mode4_in;
     static gpm2_race_post_collision_in_t post_collision_in;
     static int32_t post_collision_inputs_traced;
+    in.active_car_count = gpm2_boot_race_active_car_count();
     memset(&scan, 0, sizeof(scan));
     scan.session_mode = (uint8_t)gpm2_input.byte66dc37;
     scan.car_count = (int32_t)gpm2_input.word66d26a;
@@ -10271,6 +10274,7 @@ static void gpm2_boot_race_tick(void) {
         static gpm2_race_lap_finish_in_t lap_finish_in;
         static gpm2_race_message_history_append52e550_in_t lap_message_history_in;
         static gpm2_race_fastest_in_t lap_fastest_in;
+        static gpm2_race_post_lap_tail_source_in_t lap_post_tail_source;
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         memset(&lap_core_in, 0, sizeof(lap_core_in));
         lap_core_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -10347,15 +10351,25 @@ static void gpm2_boot_race_tick(void) {
         lap_fastest_in.network_flags = gpm2_input.word66e508;
         lap_fastest_in.state = &gpm2_input.race_fastest_state;
         lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
+        memset(&lap_post_tail_source, 0, sizeof(lap_post_tail_source));
+        lap_post_tail_source.driver_records = &gpm2_input.driver_records[0][0];
+        lap_post_tail_source.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
+        lap_post_tail_source.team_records = &gpm2_input.team_records[0][0];
+        lap_post_tail_source.team_count = GPM2_TEAM_RECORD_SLOTS;
+        lap_post_tail_source.focus_car = (int32_t)gpm2_input.word645d00;
+        lap_post_tail_source.race_laps_scalar = (int16_t)gpm2_input.word66d188;
+        lap_post_tail_source.track_length = gpm2_input.race_track.track_length;
+        lap_post_tail_source.safety_active_count = (int16_t)gpm2_input.word67d82c;
+        lap_post_tail_source.network_flags = gpm2_input.word66e508;
         memset(&lap_compose_in, 0, sizeof(lap_compose_in));
         lap_compose_in.core = &lap_core_in;
         lap_compose_in.fastest = &lap_fastest_in;
         lap_compose_in.finish = &lap_finish_in;
         lap_compose_in.rng = &gpm2_input.race_rng;
+        lap_compose_in.post_lap_tail_source = &lap_post_tail_source;
         normal_in.lap_completion_compose = &lap_compose_in;
     }
     in.frame_order_sort_enabled = 1;
-    in.active_car_count = gpm2_boot_race_active_car_count();
     release_in.interval = &gpm2_input.race_release_interval;
     release_in.countdown = &gpm2_input.race_release_countdown;
     release_in.current_team = &gpm2_input.race_release_current_team;
@@ -10552,9 +10566,11 @@ static void gpm2_boot_race_tick(void) {
             ? (int16_t)(gpm2_input.race_cars[first][0x04] | (gpm2_input.race_cars[first][0x05] << 8)) : -1;
         int16_t secondpos = second >= 0 && second < GPM2_RACE_CAR_COUNT
             ? (int16_t)(gpm2_input.race_cars[second][0x04] | (gpm2_input.race_cars[second][0x05] << 8)) : -1;
-        gpm2_input_tracef("race_frame_order active=%d sortedactive=%d swaps=%d first=%d firstpos=%d second=%d secondpos=%d genuine=FUN_004abed0",
+        gpm2_input_tracef("race_frame_order active=%d sortedactive=%d swaps=%d first=%d firstpos=%d second=%d secondpos=%d count67d82c=%u overtake638a32=%u genuine=FUN_004abed0",
                           in.active_car_count, out.frame_order_active_cars,
-                          out.frame_order_swaps, first, firstpos, second, secondpos);
+                          out.frame_order_swaps, first, firstpos, second, secondpos,
+                          (unsigned)gpm2_input.word67d82c,
+                          (unsigned)gpm2_input.race_overtake_in_progress);
     }
     if (out.mode4_notification_events != 0 || out.mode4_maneuver_events != 0 ||
         out.mode4_commentary8_events != 0 || out.mode4_commentary10_events != 0) {
@@ -10605,6 +10621,16 @@ static void gpm2_boot_race_tick(void) {
                           gpm2_input.race_tick_count,
                           out.clock_message_display_image_draw_calls + out.lap_message_image_draw_calls,
                           out.clock_message_display_rectangle_update_calls + out.lap_message_rectangle_update_calls);
+    }
+    if (out.lap_post_tail_calls != 0) {
+        gpm2_input_tracef("race_lap_post_tail tick=%d calls=%d rand=%d desire=%d pit=%d safety=%d end=%d genuine=postlap",
+                          gpm2_input.race_tick_count,
+                          out.lap_post_tail_calls,
+                          out.lap_post_tail_rand_calls,
+                          out.lap_post_tail_desire_raises,
+                          out.lap_post_tail_pit_schedules,
+                          out.lap_post_tail_safety_events,
+                          out.lap_post_tail_end_hooks);
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",

@@ -5522,6 +5522,14 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->lap_raw_wear_last_car = select_out.car_index;
             out->lap_raw_wear_last_lap = cars[select_out.car_index][0x21];
         }
+        if (state_out.normal.lap_compose.post_tail.ordering_events != 0) {
+            out->lap_post_tail_calls++;
+            out->lap_post_tail_rand_calls += state_out.normal.lap_compose.post_tail.rand_calls;
+            out->lap_post_tail_desire_raises += state_out.normal.lap_compose.post_tail.desire_raised;
+            out->lap_post_tail_pit_schedules += state_out.normal.lap_compose.post_tail.pit_schedule_events;
+            out->lap_post_tail_safety_events += state_out.normal.lap_compose.post_tail.safety_events;
+            out->lap_post_tail_end_hooks += state_out.normal.lap_compose.post_tail.end_hook_events;
+        }
         if (state_out.action >= 0 && state_out.action < 8) {
             out->action_counts[state_out.action]++;
         }
@@ -10539,6 +10547,8 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
                                          gpm2_race_lap_completion_compose_out_t *out) {
     uint8_t *car;
     gpm2_race_lap_completion_core_in_t core_in;
+    gpm2_race_post_lap_tail_in_t source_tail;
+    const gpm2_race_post_lap_tail_in_t *tail_input;
     int32_t core_result;
     uint8_t lap;
 
@@ -10570,13 +10580,40 @@ int32_t gpm2_race_lap_completion_compose(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_
         race_record_write_s16(car, 0x4e2, 0);
     }
 
+    tail_input = in->post_lap_tail;
+    if (in->post_lap_tail_source != 0) {
+        const gpm2_race_post_lap_tail_source_in_t *source = in->post_lap_tail_source;
+        int16_t driver = race_record_read_s16(car, 0x22);
+        int16_t team = race_record_read_s16(car, 0x24);
+        memset(&source_tail, 0, sizeof(source_tail));
+        source_tail.session_mode = in->core->session_mode;
+        source_tail.focus_car = source->focus_car;
+        source_tail.race_laps_scalar = source->race_laps_scalar;
+        source_tail.track_length = source->track_length;
+        source_tail.safety_global = source->safety_active_count;
+        source_tail.network_flags = source->network_flags;
+        if (driver >= 0 && (uint32_t)driver < source->driver_record_count &&
+            source->driver_records != 0) {
+            const uint8_t *record = source->driver_records + (uint32_t)driver * 174u;
+            source_tail.driver_byte_2f = (int8_t)record[0x2f];
+            source_tail.driver_byte_2d = (int8_t)record[0x2d];
+        }
+        if (team >= 0 && (uint32_t)team < source->team_count &&
+            source->team_records != 0) {
+            const uint8_t *record = source->team_records + (uint32_t)team * 0xe78u;
+            source_tail.team_flags = record[0xe1];
+            source_tail.team_quality_byte = record[0x778];
+        }
+        tail_input = &source_tail;
+    }
+
     out->finish_called = 1;
     out->finish_result = gpm2_race_lap_finish_check(cars, self_index, in->finish,
                                                     &out->finish);
     if (out->finish_result != 1) {
-        if (in->post_lap_tail != 0) {
+        if (tail_input != 0) {
             int32_t tail_result = gpm2_race_post_lap_ordinary_tail(
-                car, self_index, in->post_lap_tail, in->rng, &out->post_tail);
+                car, self_index, tail_input, in->rng, &out->post_tail);
             if (tail_result != 0) {
                 return tail_result;
             }

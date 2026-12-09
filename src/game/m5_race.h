@@ -2193,11 +2193,24 @@ int32_t gpm2_race_post_lap_ordinary_tail(uint8_t *car,
 typedef void (*gpm2_race_lap_tail_hook)(uint8_t *car, void *user);
 
 typedef struct {
+    const uint8_t *driver_records;
+    uint32_t driver_record_count;
+    const uint8_t *team_records;
+    uint32_t team_count;
+    int32_t focus_car;
+    int16_t race_laps_scalar;
+    int16_t track_length;
+    int16_t safety_active_count;
+    uint16_t network_flags;
+} gpm2_race_post_lap_tail_source_in_t;
+
+typedef struct {
     const gpm2_race_lap_completion_core_in_t *core;
     const gpm2_race_fastest_in_t *fastest;
     const gpm2_race_lap_finish_in_t *finish;
     gpm2_rng_t *rng;
     const gpm2_race_post_lap_tail_in_t *post_lap_tail;
+    const gpm2_race_post_lap_tail_source_in_t *post_lap_tail_source;
     gpm2_race_lap_tail_hook ordinary_tail_hook;
     void *ordinary_tail_user;
 } gpm2_race_lap_completion_compose_in_t;
@@ -3778,6 +3791,12 @@ typedef struct {
     int32_t lap_pre_service_queue_events;
     int32_t lap_raw_wear_last_car;
     int32_t lap_raw_wear_last_lap;
+    int32_t lap_post_tail_calls;
+    int32_t lap_post_tail_rand_calls;
+    int32_t lap_post_tail_desire_raises;
+    int32_t lap_post_tail_pit_schedules;
+    int32_t lap_post_tail_safety_events;
+    int32_t lap_post_tail_end_hooks;
     int32_t lap_clock_half_seconds;
     int32_t lap_clock_retirements;
     int32_t lap_clock_message_events;

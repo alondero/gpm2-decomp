@@ -4974,8 +4974,11 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # Late-race pit desire is raised only after (race_laps/2)+0xf laps,
         # when the team flag bit 0x10 is clear and the driver-derived ceiling
         # exceeds the current desire byte.
+        self.assert_bytes_at_va(0x0049A40E, bytes.fromhex("8a0d88d16600"))
         self.assert_bytes_at_va(0x0049A414, bytes.fromhex(
             "c1 f9 01 83 c1 0f 3b c1"))
+        self.assert_bytes_at_va(0x0049A44C, bytes.fromhex("8a048511ec6900"))
+        self.assert_bytes_at_va(0x0049A48E, bytes.fromhex("0fbe892fdb6a00"))
         self.assert_bytes_at_va(0x0049A458, bytes.fromhex(
             "a8 10 0f 85 b4 00 00 00"))
         self.assert_bytes_at_va(0x0049A50D, bytes.fromhex("88 84 11 0d 05 00 00"))
@@ -4987,6 +4990,7 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "e8 81 f6 09 00 c1 e0 02 8d 04 80 8d 04 80"))
         self.assert_bytes_at_va(0x0049A548, bytes.fromhex(
             "3b d8 0f 8e cb 00 00 00"))
+        self.assert_bytes_at_va(0x0049A5A3, bytes.fromhex("0fbe982ddb6a00"))
         self.assert_bytes_at_va(0x0049A5BC, bytes.fromhex(
             "3b d8 0f 8f 57 00 00 00"))
         self.assert_bytes_at_va(0x0049A5D9, bytes.fromhex("c6 84 08 0d 05 00 00 64"))
@@ -4997,6 +5001,8 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # above five; the first roll is scaled x61, the second x5 plus five.
         self.assert_bytes_at_va(0x0049A649, bytes.fromhex(
             "83 f8 03 0f 8e da 00 00 00"))
+        self.assert_bytes_at_va(0x0049A69F, bytes.fromhex("0fbf052cd86700"))
+        self.assert_bytes_at_va(0x0049A6D9, bytes.fromhex("8a0485a8f26900"))
         self.assert_bytes_at_va(0x0049A6F3, bytes.fromhex(
             "8d 0c 80 8d 0c 49 8d 04 88"))
         self.assert_bytes_at_va(0x0049A711, bytes.fromhex(
