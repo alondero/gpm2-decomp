@@ -10763,7 +10763,7 @@ static void gpm2_boot_race_tick(void) {
                           scan.interaction_flag);
     }
     if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
-        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300 controlled=timer-lane+popup-display",
+        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300 controlled=popup-display",
                           gpm2_input.race_tick_count + 1,
                           zero_command_out.command_count,
                           zero_command_out.main_entered,
