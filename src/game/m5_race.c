@@ -16624,6 +16624,12 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
  out->message_format_events=1;
  *in->color_6dd4f8=0x0b;out->color_writes=1;
  out->palette_fill_events=1;out->palette_fill_args[0]=0x9e;out->palette_fill_args[1]=0x15e;out->palette_fill_args[2]=0x13b;out->palette_fill_args[3]=0x10;out->palette_fill_args[4]=0xe;
+ if(in->palette_fill!=0){
+  int32_t palette_result=gpm2_ui_palette_rect_fill(0x9e,0x15e,0x13b,0x10,0xe,
+                                                    in->palette_fill,&out->palette_fill_detail);
+  out->palette_fill_result=palette_result;
+  if(palette_result<0)return -1;
+ }
  out->centered_text_events=1;out->centered_text_args[0]=0x140;out->centered_text_args[1]=0x160;out->centered_text_args[2]=0;
  out->bitblt_events=1;out->bitblt_args[0]=in->wing_dest_6dacd0;out->bitblt_args[1]=0x7d;out->bitblt_args[2]=0x15e;out->bitblt_args[3]=0x17f;out->bitblt_args[4]=0x14;out->bitblt_args[5]=in->wing_source_6f7380;out->bitblt_args[6]=0x7d;out->bitblt_args[7]=0x15e;
  type=commentary_types[command];out->commentary_events=1;out->commentary_args[0]=type;out->commentary_args[1]=1;out->commentary_args[2]=1;
@@ -16635,6 +16641,14 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
   if(command==7||command==8)out->commentary_args[4]=(int32_t)in->team_records[out->first_team*3704];
  }
  out->commentary_args[5]=0;out->commentary_args[6]=0;
+ if(in->commentary_dispatch!=0){
+  int32_t commentary_result=gpm2_race_commentary_dispatch((uint32_t)type,1,1,
+                                                          out->commentary_args[3],out->commentary_args[4],
+                                                          out->commentary_args[5],out->commentary_args[6],
+                                                          in->commentary_dispatch,&out->commentary_dispatch);
+  out->commentary_dispatch_result=commentary_result;
+  if(commentary_result<0)return -1;
+ }
  (*in->command_index_647488)++;
  return 1;
 }

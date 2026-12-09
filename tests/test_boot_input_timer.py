@@ -3073,7 +3073,7 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
-    lines = wait_for_trace(TRACE, "race_session_population controls=27", process)
+    lines = wait_for_trace(TRACE, "race_session_entry_final FUN_004a1850", process)
     assert_ordered(
         lines,
         [
@@ -4487,6 +4487,7 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "count=1" in first and "main=1" in first, first
         assert "result=1" in first and "command=6" in first and "index=1" in first, first
         assert "file=flis" in first and "tyre" in first and "pal.fli" in first, first
+        assert "palette=1" in first and "sound=ftwoc0.wav!" in first, first
     finally:
         if process.poll() is None:
             try:

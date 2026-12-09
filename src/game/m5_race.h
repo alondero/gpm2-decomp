@@ -4791,12 +4791,20 @@ typedef struct {
 int32_t gpm2_media_device_close(const gpm2_media_close_in_t *in,
                                 gpm2_media_close_out_t *out);
 
+typedef struct gpm2_race_commentary_dispatch_in_t{
+ uint8_t *sound_5caf70;uint8_t *overflow_61b260;uint32_t dword_7191ec;
+ uint32_t variant_719388;uint32_t variant_71938c;uint32_t variant_719390;uint32_t variant_719394;uint32_t variant_719398;uint32_t variant_71939c;uint32_t variant_7193a0;uint32_t variant_7193a4;uint32_t variant_7193a8;
+ uint16_t word_67d9d6;uint16_t word_66d40a;uint8_t byte_66dc37;uint32_t network_mode_57b2ee;uint32_t network_flag_57b2e6;uint16_t sound_flags_6b4754;uint32_t playback_state_5caf60;gpm2_rng_t *rng;
+}gpm2_race_commentary_dispatch_in_t;
+typedef struct{
+ int32_t entered;int32_t case_reached;int32_t terminal_reached;int32_t network_forward_events;uint32_t network_forward_args[6];int32_t playback_events;uint32_t playback_args[2];int32_t sleep_events;char sleep_label[32];uint32_t playback_state_5caf60;uint32_t variants[9];uint8_t overflow_61b260;uint32_t flags_after;int32_t rand_calls;int32_t effective_arg3;char sound_result[256];
+}gpm2_race_commentary_dispatch_out_t;
 typedef struct{uint8_t *busy_71be94;uint32_t *gate_57b2ee;uint8_t *command_6510d0;uint32_t *dword_5caf60;}gpm2_race_command_cleanup_in_t;
 typedef struct{int32_t entered;int32_t delay_calls;int32_t prep_calls[5];int32_t command14_calls[2];int32_t command_range_calls[8];int32_t tail_calls[3];int32_t dword_writes;}gpm2_race_command_cleanup_out_t;
 int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_race_command_cleanup_out_t *out);
 
-typedef struct gpm2_race_command_processor_in_s{uint32_t *command_index_647488;uint8_t *command_6510d0;uint8_t *color_6dd4f8;const uint8_t *command_entries;int32_t command_entry_count;int32_t command_entry_capacity;const uint8_t *car_records;const uint8_t *team_records;const uint8_t *driver_records;const uint8_t *normal_driver_names;const uint8_t *special_driver_names;int32_t strcmp_result;int32_t fli_result;uint32_t hinstance_6f7348;uint32_t wing_source_6f7380;uint32_t wing_dest_6dacd0;}gpm2_race_command_processor_in_t;
-typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t command;int32_t command_args[2];int32_t first_team;int32_t second_team;int32_t filename_events;char filename[64];int32_t strcmp_events;int32_t fli_events;uint32_t fli_args[7];int32_t strcpy_events;int32_t loadstring_events;uint32_t resource_id;int32_t driver_name_events;int32_t driver_name_order[2];int32_t message_format_events;int32_t color_writes;int32_t palette_fill_events;int32_t palette_fill_args[5];int32_t centered_text_events;int32_t centered_text_args[3];int32_t bitblt_events;uint32_t bitblt_args[8];int32_t commentary_events;int32_t commentary_args[7];}gpm2_race_command_processor_out_t;
+typedef struct gpm2_race_command_processor_in_s{uint32_t *command_index_647488;uint8_t *command_6510d0;uint8_t *color_6dd4f8;const uint8_t *command_entries;int32_t command_entry_count;int32_t command_entry_capacity;const uint8_t *car_records;const uint8_t *team_records;const uint8_t *driver_records;const uint8_t *normal_driver_names;const uint8_t *special_driver_names;int32_t strcmp_result;int32_t fli_result;uint32_t hinstance_6f7348;uint32_t wing_source_6f7380;uint32_t wing_dest_6dacd0;const gpm2_ui_palette_rect_fill_in_t *palette_fill;const gpm2_race_commentary_dispatch_in_t *commentary_dispatch;}gpm2_race_command_processor_in_t;
+typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t command;int32_t command_args[2];int32_t first_team;int32_t second_team;int32_t filename_events;char filename[64];int32_t strcmp_events;int32_t fli_events;uint32_t fli_args[7];int32_t strcpy_events;int32_t loadstring_events;uint32_t resource_id;int32_t driver_name_events;int32_t driver_name_order[2];int32_t message_format_events;int32_t color_writes;int32_t palette_fill_events;int32_t palette_fill_args[5];int32_t palette_fill_result;gpm2_ui_palette_rect_fill_out_t palette_fill_detail;int32_t centered_text_events;int32_t centered_text_args[3];int32_t bitblt_events;uint32_t bitblt_args[8];int32_t commentary_events;int32_t commentary_args[7];int32_t commentary_dispatch_result;gpm2_race_commentary_dispatch_out_t commentary_dispatch;}gpm2_race_command_processor_out_t;
 
 typedef struct {
     uint16_t *flags_66e508;
@@ -5223,14 +5231,6 @@ int32_t gpm2_race_commentary_sleep_tick(const gpm2_race_commentary_title_in_t *i
 int32_t gpm2_race_commentary_sound_on_title(const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
 int32_t gpm2_race_commentary_sound_off_title(int32_t index,const gpm2_race_commentary_title_in_t *in,gpm2_race_commentary_title_out_t *out);
 
-typedef struct gpm2_race_commentary_dispatch_in_t{
- uint8_t *sound_5caf70;uint8_t *overflow_61b260;uint32_t dword_7191ec;
- uint32_t variant_719388;uint32_t variant_71938c;uint32_t variant_719390;uint32_t variant_719394;uint32_t variant_719398;uint32_t variant_71939c;uint32_t variant_7193a0;uint32_t variant_7193a4;uint32_t variant_7193a8;
- uint16_t word_67d9d6;uint16_t word_66d40a;uint8_t byte_66dc37;uint32_t network_mode_57b2ee;uint32_t network_flag_57b2e6;uint16_t sound_flags_6b4754;uint32_t playback_state_5caf60;gpm2_rng_t *rng;
-}gpm2_race_commentary_dispatch_in_t;
-typedef struct{
- int32_t entered;int32_t case_reached;int32_t terminal_reached;int32_t network_forward_events;uint32_t network_forward_args[6];int32_t playback_events;uint32_t playback_args[2];int32_t sleep_events;char sleep_label[32];uint32_t playback_state_5caf60;uint32_t variants[9];uint8_t overflow_61b260;uint32_t flags_after;int32_t rand_calls;int32_t effective_arg3;char sound_result[256];
-}gpm2_race_commentary_dispatch_out_t;
 int32_t gpm2_race_commentary_dispatch(uint32_t type,uint32_t flags,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6,int32_t arg7,const gpm2_race_commentary_dispatch_in_t *in,gpm2_race_commentary_dispatch_out_t *out);
 
 typedef struct{uint8_t *sound_5caf70;uint8_t *overflow_61b260;}gpm2_race_commentary_digit_sound_in_t;
