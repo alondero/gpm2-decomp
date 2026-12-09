@@ -9323,6 +9323,31 @@ static int32_t race_collision_rand_scaled(gpm2_rng_t *rng, int32_t scale) {
     return (gpm2_msvc_rand(rng) * scale) / 0x7fff;
 }
 
+static int32_t race_collision_commentary_dispatch(const gpm2_race_collision_scan_in_t *scan,
+                                                   gpm2_rng_t *rng,
+                                                   const uint8_t *car,
+                                                   int32_t mode) {
+    int16_t driver;
+    gpm2_race_commentary_dispatch_in_t commentary_in;
+    gpm2_race_commentary_dispatch_out_t commentary_out;
+    if (scan->commentary == 0 || scan->driver_records == 0) {
+        return 0;
+    }
+    driver = race_record_read_s16(car, 0x22);
+    if (driver < 0 || driver >= scan->driver_record_count) {
+        return -1;
+    }
+    commentary_in = *scan->commentary;
+    commentary_in.rng = rng;
+    if (gpm2_race_commentary_dispatch(0x3d, 0, mode,
+                                      (int8_t)scan->driver_records[(uint32_t)driver * 174u],
+                                      0, 0, 0,
+                                      &commentary_in, &commentary_out) < 0) {
+        return -1;
+    }
+    return 1;
+}
+
 static void race_lap_completion_prepare(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                         int32_t self_index,
                                         gpm2_race_lap_completion_compose_in_t *compose_copy,
@@ -9471,8 +9496,8 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
                         commentary_in = *scan->commentary;
                         commentary_in.rng = rng;
                         if (gpm2_race_commentary_dispatch(0x43, 0, 5,
-                                                          scan->driver_records[(uint32_t)self_driver * 174u],
-                                                          scan->driver_records[(uint32_t)other_driver * 174u],
+                                                          (int8_t)scan->driver_records[(uint32_t)self_driver * 174u],
+                                                          (int8_t)scan->driver_records[(uint32_t)other_driver * 174u],
                                                           0, 0,
                                                           &commentary_in, &commentary_out) < 0) {
                             return -1;
@@ -9524,6 +9549,13 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
                 *scan->last_collision_index = (int16_t)index;
                 out->collision_index = index;
                 out->collision_reason = GPM2_COLLISION_REASON_INCIDENT;
+                {
+                    int32_t dispatched = race_collision_commentary_dispatch(scan, rng, other, 1);
+                    if (dispatched < 0) {
+                        return -1;
+                    }
+                    out->incident_commentary_dispatch_events += dispatched;
+                }
                 damage_roll = race_collision_rand_scaled(rng, 100);
                 out->incident_rolls++;
                 if (damage_roll == 0) {
@@ -9554,6 +9586,13 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
                         if (roll == 0 && message_state != 0x84 && message_state != 0x85 &&
                             message_car[0x21] > 10u) {
                             out->post_evasion_events++;
+                            {
+                                int32_t dispatched = race_collision_commentary_dispatch(scan, rng, message_car, 2);
+                                if (dispatched < 0) {
+                                    return -1;
+                                }
+                                out->post_evasion_commentary_dispatch_events += dispatched;
+                            }
                         }
                     }
                 }

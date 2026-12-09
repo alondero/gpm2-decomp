@@ -4924,6 +4924,7 @@ static void test_wave13_collision_scan_integration(void) {
     in.session_mode = 5;
     in.car_count = GPM2_RACE_CAR_COUNT;
     in.driver_count = GPM2_RACE_CAR_COUNT;
+    in.driver_record_count = GPM2_RACE_CAR_COUNT;
     in.driver_collision_bytes = driver_bytes;
     in.driver_records = driver_records;
     memset(driver_records, 0, sizeof(driver_records));
@@ -4994,11 +4995,19 @@ static void test_wave13_collision_scan_integration(void) {
     tilemap[62184] = 0x60;
     test_put_s16(cars[1], 0x0a, 8);
     test_put_s16(cars[1], 0x6c, 0x71);
+    test_put_s16(cars[1], 0x0c, 6);
+    cars[1][0x21] = 11;
     cars[1][0x534] = 2;
-    last = 0;
-    gpm2_msvc_srand(&rng, 1);
+    last = 1;
+    commentary_sound[0] = 0;
+    commentary_overflow = 1;
+    gpm2_msvc_srand(&rng, 39);
     CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 0);
     CHECK(out.evasions == 1);
+    CHECK(out.post_evasion_rolls == 1);
+    CHECK(out.post_evasion_events == 1);
+    CHECK(out.post_evasion_commentary_dispatch_events == 1);
+    CHECK(strcmp((const char *)commentary_sound, "ord2.wav!d9.wav!ord3.wav!") == 0);
     CHECK(test_s16_at(cars[1], 0x04) == 118);
     CHECK(test_s16_at(cars[1], 0x00) == 107);
     CHECK(test_s16_at(cars[1], 0x02) == 100);
@@ -5014,6 +5023,8 @@ static void test_wave13_collision_scan_integration(void) {
     CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
     CHECK(out.collision_reason == GPM2_COLLISION_REASON_INCIDENT);
     CHECK(out.incident_rolls == 1);
+    CHECK(out.incident_commentary_dispatch_events == 1);
+    CHECK(strcmp((const char *)commentary_sound, "d9.wav!ord1.wav!") == 0);
     CHECK(out.damage_events == 0);
     CHECK(rng.seed == expected.seed);
     cars[1][0x16] = 0;

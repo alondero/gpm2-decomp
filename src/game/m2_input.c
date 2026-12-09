@@ -10258,6 +10258,7 @@ static void gpm2_boot_race_tick(void) {
     scan.session_mode = (uint8_t)gpm2_input.byte66dc37;
     scan.car_count = (int32_t)gpm2_input.word66d26a;
     scan.driver_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
     scan.driver_collision_bytes = gpm2_input.race_driver_collision_bytes;
     scan.driver_records = &gpm2_input.driver_records[0][0];
     memset(&commentary_in, 0, sizeof(commentary_in));

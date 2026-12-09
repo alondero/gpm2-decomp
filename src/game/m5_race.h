@@ -1135,6 +1135,7 @@ typedef struct {
     int32_t interaction_flag;
     int32_t car_count;
     int32_t driver_count;
+    int32_t driver_record_count;
     const int8_t *driver_collision_bytes;
     const uint8_t *driver_records;
     const gpm2_race_commentary_dispatch_in_t *commentary;
@@ -1162,9 +1163,11 @@ typedef struct {
     int32_t lap_completion_events;
     int32_t evasions;
     int32_t incident_rolls;
+    int32_t incident_commentary_dispatch_events;
     int32_t damage_events;
     int32_t post_evasion_rolls;
     int32_t post_evasion_events;
+    int32_t post_evasion_commentary_dispatch_events;
     int32_t scan_abort;
     int32_t scan_abort_index;
     int32_t collision_index;
