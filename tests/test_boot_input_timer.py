@@ -125,11 +125,18 @@ def start_running_session(process, hwnd):
     return wait_for_trace_count(TRACE, "race_session_ready ticks=active", ready_count + 1, process)
 
 
-def end_running_session_ok(process, hwnd):
+def end_running_session_ok(process, hwnd, continue_qualifying_results=True):
+    before = trace_lines(TRACE)
     press_key_escape(hwnd)
     dialog = wait_for_dialog(process, "End Session")
     click_dialog_button(dialog, IDOK)
-    wait_for_trace(TRACE, "race_session_end", process, timeout=10)
+    lines = wait_for_trace(TRACE, "race_session_end", process, timeout=10)
+    time.sleep(0.2)
+    lines = trace_lines(TRACE)
+    if continue_qualifying_results and any(
+        "qualifying_end_results_ready type=2" in line for line in lines[len(before):]
+    ):
+        press_enter(hwnd, 0.3)
 
 
 def press_key_escape(hwnd):
@@ -3524,6 +3531,53 @@ def test_weekend_hub_skips_disabled_practice(boottrace_process):
         ],
     )
     assert "weekend_hub_ready type=1" not in TRACE.read_text(encoding="latin-1")
+
+
+def test_weekend_end_qualifying_enters_results_before_type3(boottrace_process):
+    """Oracle end-session behavior for normal qualifying is type-special:
+    FUN_00483730's confirmed type-two branch enters FUN_004a8f30/FUN_004a8f00
+    rather than FUN_0050beb0, so byte 0x66dc37 does not increment until the
+    results-screen FUN_004aa050 continue action."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    import time as _time
+    for _ in range(3):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        _time.sleep(0.3)
+    wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd)
+    wait_for_trace(TRACE, "weekend_hub_ready type=2", process)
+    start_running_session(process, hwnd)
+    end_running_session_ok(process, hwnd, continue_qualifying_results=False)
+    lines = wait_for_trace(TRACE, "qualifying_end_results_ready type=2", process)
+    assert_ordered(
+        lines,
+        [
+            "write_session_type inc byte66dc37=2",
+            "end_session_confirm result=1",
+            "qualifying_end_results_entry FUN_004a8f30 type=2",
+            "qualifying_end_results_tail FUN_004a8f00 word651b48=1",
+            "qualifying_end_results_ready type=2",
+        ],
+    )
+    text = TRACE.read_text(encoding="latin-1")
+    assert "write_session_type inc byte66dc37=3" not in text
+    press_enter(hwnd, 0.2)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=3", process)
+    assert_ordered(
+        lines,
+        [
+            "qualifying_skip_results_action FUN_004aa050 type=2",
+            "write_session_type inc byte66dc37=3",
+            "weekend_hub_ready type=3",
+        ],
+    )
 
 
 def test_weekend_hub_disabled_qualifying_uses_results_autosession(boottrace_process):

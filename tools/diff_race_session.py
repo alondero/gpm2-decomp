@@ -53,6 +53,13 @@ def oracle_state(pid):
         "word66e508": u16(pid, 0x66E508),
         "dword66d3b8": u32(pid, 0x66D3B8),
         "dword638cf4": u32(pid, 0x638CF4),
+        "draw_callback": u32(pid, 0x695F00),
+        "action_callback": u32(pid, 0x695F04),
+        "control1_type": u32(pid, 0x692FB0),
+        "control1_left": u32(pid, 0x692FB4),
+        "control1_top": u32(pid, 0x692FB8),
+        "control1_right": u32(pid, 0x692FBC),
+        "control1_bottom": u32(pid, 0x692FC0),
     }
 
 
@@ -139,6 +146,16 @@ def drive_oracle_checkpoints(pid, helpers):
     qualifying_paused = wait_oracle(pid, lambda s: s["word66e508"] == 0x200, "paused qualifying session")
     key_press(hwnd, 0x0D, settle=0.6)
     qualifying_resumed = wait_oracle(pid, lambda s: s["word66e508"] == 0x300, "resumed qualifying session")
+    key_press(hwnd, 0x1B, settle=0.7)
+    qualifying_dialog = helpers.find_dialog_by_pid(pid, "End Session")
+    if not qualifying_dialog:
+        raise RuntimeError("oracle qualifying End Session dialog did not appear")
+    helpers.click_dialog_button(qualifying_dialog, helpers.IDOK)
+    qualifying_results = wait_oracle(
+        pid,
+        lambda s: s["control_count"] == 2 and s["session_type"] == 2,
+        "qualifying results after End Session",
+    )
     return {
         "initial": initial,
         "started": started,
@@ -149,6 +166,7 @@ def drive_oracle_checkpoints(pid, helpers):
         "qualifying_one_enter": qualifying_one_enter,
         "qualifying_paused": qualifying_paused,
         "qualifying_resumed": qualifying_resumed,
+        "qualifying_results": qualifying_results,
     }
 
 
@@ -204,6 +222,19 @@ def drive_shell_checkpoints(helpers):
         time.sleep(0.5)
         lines = helpers.trace_lines(TRACE)
         qualifying_resume_tail = chr(10).join(lines[type2_marker:])
+        helpers.press_key_escape(hwnd)
+        dialog = helpers.wait_for_dialog(process, "End Session")
+        helpers.click_dialog_button(dialog, helpers.IDOK)
+        lines = helpers.wait_for_trace(TRACE, "qualifying_end_results_ready type=2", process)
+        qualifying_end_text = chr(10).join(lines)
+        helpers.press_enter(hwnd, 0.2)
+        lines = helpers.wait_for_trace(TRACE, "weekend_hub_ready type=3", process)
+        type3_marker = len(lines)
+        type3_end_text = chr(10).join(lines)
+        helpers.press_enter(hwnd, 0.2)
+        time.sleep(0.7)
+        lines = helpers.trace_lines(TRACE)
+        type3_tail = chr(10).join(lines[type3_marker:])
         type2_tail = qualifying_resume_tail
         text = chr(10).join(lines)
         return {
@@ -220,6 +251,12 @@ def drive_shell_checkpoints(helpers):
             "type2_one_enter_started": "race_session_ready ticks=active" in type2_tail,
             "qualifying_pause_case_observed": "case=0x1d pause_sim" in qualifying_pause_tail,
             "qualifying_resume_case_observed": "case=0x1d start_sim" in qualifying_resume_tail,
+            "type3_end_dialog_confirm_observed": "end_session_confirm result=1" in type3_end_text,
+            "qualifying_end_results_observed": "qualifying_end_results_ready type=2" in qualifying_end_text,
+            "qualifying_results_continue_observed": "qualifying_skip_results_action FUN_004aa050 type=2" in type3_end_text,
+            "type3_hub_observed": "weekend_hub_ready type=3" in type3_end_text,
+            "type3_one_enter_population": "race_session_population controls=27" in type3_tail,
+            "type3_one_enter_started": "race_session_ready ticks=active" in type3_tail,
         }
     finally:
         if process.poll() is None:
@@ -311,6 +348,12 @@ def main():
                 and oracle["qualifying_resumed"]["dword66d3b8"] == 0
                 and oracle["qualifying_resumed"]["dword638cf4"] == 1
                 and shell["qualifying_resume_case_observed"]
+            ),
+            "qualifying_results_match": (
+                oracle["qualifying_results"]["control_count"] == 2
+                and oracle["qualifying_results"]["session_type"] == 2
+                and shell["type3_end_dialog_confirm_observed"]
+                and shell["qualifying_end_results_observed"]
             ),
             "qualifying_population_match": oracle["qualifying_one_enter"]["control_count"] == shell["initial_control_count"] and shell["type2_one_enter_population"],
             "qualifying_one_enter_start_match": (

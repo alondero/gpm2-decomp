@@ -11662,6 +11662,7 @@ static void gpm2_boot_race_weekend_launcher(void);
 static void gpm2_boot_race_weekend_body(void);
 static void gpm2_boot_session_orchestrator(int32_t arg);
 static void gpm2_boot_session_hub_screen(void);
+static void gpm2_boot_qualifying_end_results_screen(void);
 
 static void gpm2_boot_session_complete(void) {
     uint32_t old_type;
@@ -11670,7 +11671,6 @@ static void gpm2_boot_session_complete(void) {
     gpm2_input_tracef("race_session_end tickcount=%d minute=%d timer1_close genuine=teardown",
                       gpm2_input.race_tick_count, gpm2_input.race_minute_word);
     gpm2_input_timer1_close_slot0();
-    gpm2_input_tracef("session_complete FUN_0050beb0 cleanup=FUN_004f4b30 controlled=1");
     old_type = gpm2_input.byte66dc37 & 0xff;
     if (old_type == 2) {
         gpm2_race_qualifying_results_out_t qualifying_out;
@@ -11684,7 +11684,15 @@ static void gpm2_boot_session_complete(void) {
                           result, count, qualifying_out.applied_rows,
                           qualifying_out.defaulted_cars,
                           count > 0 ? (int)gpm2_input.race_qualifying_table.records[0].car_index : -1);
+        /* FUN_00483730's confirmed End Session path is type-special at
+         * virtual addresses 0x0048b9f8..0x0048ba21: type two enters
+         * FUN_004a8f30(0)/FUN_004a8f00 and only its FUN_004aa050 continue
+         * increments byte 0x66dc37. Other types enter FUN_0050beb0 here. */
+        gpm2_input_tracef("session_continue target=FUN_004a8f30 type=2 genuine=0x48ba08");
+        gpm2_boot_qualifying_end_results_screen();
+        return;
     }
+    gpm2_input_tracef("session_complete FUN_0050beb0 cleanup=FUN_004f4b30 controlled=1");
     gpm2_input.byte66dc37 = (gpm2_input.byte66dc37 + 1) & 0xff;
     gpm2_input_tracef("write_session_type inc byte66dc37=%d", (int)gpm2_input.byte66dc37);
     if (old_type < 5) {
@@ -13116,6 +13124,20 @@ static void gpm2_boot_qualifying_skip_results_action(void) {
     gpm2_input_tracef("qualifying_skip_results_continue FUN_004aa140 target=FUN_0050b100");
     gpm2_boot_session_hub_screen();
     gpm2_input_tracef("qualifying_results_posthub FUN_00526e60");
+}
+
+static void gpm2_boot_qualifying_end_results_screen(void) {
+    int32_t index;
+    uint32_t type = gpm2_input.byte66dc37 & 0xff;
+    gpm2_input_tracef("qualifying_end_results_entry FUN_004a8f30 type=%d", (int)type);
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_004a9420",
+                            gpm2_boot_qualifying_skip_results_action, "FUN_004aa050",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    index = gpm2_input_control_create_core(2, "", 570, 409, 2, 0x400d, 1, 5, 0);
+    gpm2_input_tracef("qualifying_end_results_control index=%d rect=(570,409) key=0x400d genuine=1", index);
+    gpm2_input.word651b48 = 1;
+    gpm2_input_tracef("qualifying_end_results_tail FUN_004a8f00 word651b48=1");
+    gpm2_input_tracef("qualifying_end_results_ready type=%d", (int)type);
 }
 
 /* Disabled qualifying uses a different oracle path from the ordinary hub
