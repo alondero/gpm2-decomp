@@ -1826,6 +1826,7 @@ int32_t gpm2_ui_window_blit(int32_t x,
                             gpm2_ui_window_blit_out_t *out) {
     const uint8_t *record;
     uint32_t handle;
+    uint32_t dc;
     if (out != 0) {
         memset(out, 0, sizeof(*out));
     }
@@ -1844,20 +1845,21 @@ int32_t gpm2_ui_window_blit(int32_t x,
     out->record_handle = handle;
     out->getdc_calls = 1;
     out->getdc_arg = handle;
-    out->getdc_result = in->getdc_result;
+    dc = in->getdc_hook != 0 ? in->getdc_hook(handle, in->device_user) : in->getdc_result;
+    out->getdc_result = dc;
     out->helper408740_calls = 1;
-    out->helper408740_args[0] = (int32_t)in->getdc_result;
+    out->helper408740_args[0] = (int32_t)dc;
     out->helper408740_args[1] = (int32_t)in->field_713cf4;
     out->helper408740_args[2] = 0;
     if (in->palette_select != 0) {
-        out->palette_select_result = gpm2_ui_palette_select(in->getdc_result,
+        out->palette_select_result = gpm2_ui_palette_select(dc,
                                                             in->field_713cf4,
                                                             0,
                                                             in->palette_select,
                                                             &out->palette_select);
     }
     out->bitblt_calls = 1;
-    out->bitblt_args[0] = (int32_t)in->getdc_result;
+    out->bitblt_args[0] = (int32_t)dc;
     out->bitblt_args[1] = x;
     out->bitblt_args[2] = y;
     out->bitblt_args[3] = width;
@@ -1866,12 +1868,15 @@ int32_t gpm2_ui_window_blit(int32_t x,
     out->bitblt_args[6] = x;
     out->bitblt_args[7] = y;
     if (in->bitblt_hook != 0) {
-        in->bitblt_hook(in->getdc_result, x, y, width, height,
+        in->bitblt_hook(dc, x, y, width, height,
                         in->wing_source_6f7380, x, y, in->bitblt_user);
     }
     out->releasedc_calls = 1;
     out->releasedc_args[0] = handle;
-    out->releasedc_args[1] = in->getdc_result;
+    out->releasedc_args[1] = dc;
+    if (in->release_dc_hook != 0) {
+        in->release_dc_hook(handle, dc, in->device_user);
+    }
     return 1;
 }
 
@@ -3052,8 +3057,14 @@ int32_t gpm2_ui_palette_apply127b0(const uint8_t *bgr0_target_entries,
         in->release_dc_hook(in->window, dc, in->hook_user);
     }
     out->releasedc_calls = 1;
+    if (in->window_blit != 0) {
+        gpm2_ui_window_blit_in_t final_blit = *in->window_blit;
+        final_blit.field_713cf4 = palette;
+        return gpm2_ui_rectangle_forward(0, 0, 0x280, 0x1cc,
+                                         &final_blit, &out->rectangle) < 0 ? -1 : 1;
+    }
     return gpm2_ui_rectangle_forward(0, 0, 0x280, 0x1cc,
-                                     in->window_blit, &out->rectangle) < 0 ? -1 : 1;
+                                     0, &out->rectangle) < 0 ? -1 : 1;
 }
 
 int32_t gpm2_ui_pcx_draw411de0(const char *path,

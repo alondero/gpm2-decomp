@@ -4693,6 +4693,9 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         assert any("x=277" in ln and "y=37" in ln and "width=320" in ln and "height=200" in ln for ln in present_lines), (
             f"first-finisher display did not present its genuine rectangle chain: {present_lines[-3:]}"
         )
+        assert "window_blit_getdc4f8630" in text and "window_blit_releasedc4f8630" in text, (
+            "first-finisher rectangle chain did not use real window device-context boundaries"
+        )
         image_decode_lines = [ln for ln in text.splitlines() if "race_message_image_decode52e910" in ln]
         assert any(r"file=tvs\end" in ln and " result=1 " in ln for ln in image_decode_lines), image_decode_lines[-3:]
         wear_lines = [ln for ln in text.splitlines() if "race_raw_wear " in ln]

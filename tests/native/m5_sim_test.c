@@ -20287,6 +20287,28 @@ static void test_wave74_palette_select(void) {
     CHECK(gpm2_ui_palette_select(0xdc00,0x5555,0,&in,0)==-1);
 }
 
+typedef struct {
+    int32_t getdc_calls;
+    int32_t release_calls;
+    uint32_t getdc_window;
+    uint32_t release_window;
+    uint32_t release_dc;
+} test_window_blit_device_hooks_t;
+
+static uint32_t test_window_blit_getdc(uint32_t window, void *user) {
+    test_window_blit_device_hooks_t *hooks = (test_window_blit_device_hooks_t *)user;
+    hooks->getdc_calls++;
+    hooks->getdc_window = window;
+    return 0xdc00u;
+}
+
+static void test_window_blit_release(uint32_t window, uint32_t dc, void *user) {
+    test_window_blit_device_hooks_t *hooks = (test_window_blit_device_hooks_t *)user;
+    hooks->release_calls++;
+    hooks->release_window = window;
+    hooks->release_dc = dc;
+}
+
 static void test_wave72_rectangle_blit_chain(void) {
     static uint8_t records[GPM2_UI_RECORD_STRIDE * 2u];
     gpm2_ui_rectangle_blit_forward_out_t forward_out;
@@ -20313,8 +20335,17 @@ static void test_wave72_rectangle_blit_chain(void) {
     blit_in.ui_record_count=2;
     blit_in.field_713cf4=0x5555u;
     blit_in.wing_source_6f7380=0x6666u;
-    blit_in.getdc_result=0xdc00u;
-    CHECK(gpm2_ui_window_blit(1,2,3,4,&blit_in,&blit_out)==1);
+    {
+        static test_window_blit_device_hooks_t device_hooks;
+        memset(&device_hooks,0,sizeof(device_hooks));
+        blit_in.getdc_hook=test_window_blit_getdc;
+        blit_in.release_dc_hook=test_window_blit_release;
+        blit_in.device_user=&device_hooks;
+        CHECK(gpm2_ui_window_blit(1,2,3,4,&blit_in,&blit_out)==1);
+        CHECK(device_hooks.getdc_calls==1 && device_hooks.getdc_window==0xabcdu);
+        CHECK(device_hooks.release_calls==1 && device_hooks.release_window==0xabcdu);
+        CHECK(device_hooks.release_dc==0xdc00u);
+    }
     CHECK(blit_out.entered==1 && blit_out.record_handle==0xabcdu);
     CHECK(blit_out.getdc_calls==1 && blit_out.getdc_arg==0xabcdu);
     CHECK(blit_out.getdc_result==0xdc00u);

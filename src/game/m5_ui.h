@@ -678,6 +678,9 @@ int32_t gpm2_ui_rectangle_blit_forward(int32_t arg1,
                                        int32_t arg4,
                                        gpm2_ui_rectangle_blit_forward_out_t *out);
 
+typedef uint32_t (*gpm2_ui_getdc44dae0_hook)(uint32_t window, void *user);
+typedef void (*gpm2_ui_release_dc44dae0_hook)(uint32_t window, uint32_t dc, void *user);
+
 typedef void (*gpm2_ui_bitblt_hook)(uint32_t device_context,
                                     int32_t x,
                                     int32_t y,
@@ -695,6 +698,9 @@ typedef struct {
     uint32_t field_713cf4;
     uint32_t wing_source_6f7380;
     uint32_t getdc_result;
+    gpm2_ui_getdc44dae0_hook getdc_hook;
+    gpm2_ui_release_dc44dae0_hook release_dc_hook;
+    void *device_user;
     const gpm2_ui_palette_select_in_t *palette_select;
     gpm2_ui_bitblt_hook bitblt_hook;
     void *bitblt_user;
@@ -721,8 +727,9 @@ typedef struct {
    stride, GetDC/ReleaseDC remain counted platform boundaries, and
    FUN_00408740(dc,0x00713cf4,0) is counted between them. WinGBitBlt is counted
    at its byte-pinned argument point; when supplied, bitblt_hook executes the
-   platform bit-block transfer there before the counted release.
-   getdc_result injects the controlled GetDC return value. */
+   platform bit-block transfer there before the release. getdc_hook and
+   release_dc_hook are the real platform device boundaries when supplied;
+   getdc_result remains the controlled fallback return value. */
 int32_t gpm2_ui_window_blit(int32_t x,
                             int32_t y,
                             int32_t width,
@@ -1052,7 +1059,6 @@ typedef struct {
 int32_t gpm2_ui_715a28_update(int32_t arg,
                               gpm2_ui_715a28_update_out_t *out);
 
-typedef uint32_t (*gpm2_ui_getdc44dae0_hook)(uint32_t window, void *user);
 typedef uint32_t (*gpm2_ui_system_palette_use44dae0_hook)(uint32_t dc, void *user);
 typedef int32_t (*gpm2_ui_device_caps44dae0_hook)(uint32_t dc, int32_t index, void *user);
 typedef void (*gpm2_ui_system_palette_entries44dae0_hook)(uint32_t dc,
@@ -1060,7 +1066,6 @@ typedef void (*gpm2_ui_system_palette_entries44dae0_hook)(uint32_t dc,
                                                            uint32_t count,
                                                            uint8_t *entries,
                                                            void *user);
-typedef void (*gpm2_ui_release_dc44dae0_hook)(uint32_t window, uint32_t dc, void *user);
 typedef uint32_t (*gpm2_ui_create_palette44dae0_hook)(const uint8_t *rgb_entries,
                                                        uint32_t count,
                                                        void *user);

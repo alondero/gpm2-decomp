@@ -9900,6 +9900,61 @@ static int32_t gpm2_boot_palette_realize08740(uint32_t dc, void *user) {
     return (int32_t)result;
 }
 
+static uint32_t gpm2_boot_window_getdc4f8630(uint32_t window, void *user) {
+    HDC dc;
+    (void)user;
+    dc = GetDC((HWND)(uintptr_t)window);
+    gpm2_input_tracef("window_blit_getdc4f8630 window=0x%x result=0x%x",
+                      (unsigned)window, (unsigned)(uintptr_t)dc);
+    return (uint32_t)(uintptr_t)dc;
+}
+
+static void gpm2_boot_window_release_dc4f8630(uint32_t window, uint32_t dc, void *user) {
+    (void)user;
+    gpm2_input_tracef("window_blit_releasedc4f8630 window=0x%x dc=0x%x",
+                      (unsigned)window, (unsigned)dc);
+    (void)ReleaseDC((HWND)(uintptr_t)window, (HDC)(uintptr_t)dc);
+}
+
+static void gpm2_boot_window_bitblt4f8630(uint32_t device_context,
+                                           int32_t x,
+                                           int32_t y,
+                                           int32_t width,
+                                           int32_t height,
+                                           uint32_t source_context,
+                                           int32_t source_x,
+                                           int32_t source_y,
+                                           void *user) {
+    (void)user;
+    (void)BitBlt((HDC)(uintptr_t)device_context, x, y, width, height,
+                 (HDC)(uintptr_t)source_context, source_x, source_y, SRCCOPY);
+    gpm2_input_tracef("race_message_present52e910 x=%d y=%d width=%d height=%d genuine=FUN_004f8630",
+                      x, y, width, height);
+}
+
+static void gpm2_boot_window_blit_input4f8630(gpm2_ui_window_blit_in_t *window_blit) {
+    static gpm2_ui_palette_select_in_t palette_select;
+    memset(window_blit, 0, sizeof(*window_blit));
+    memset(&palette_select, 0, sizeof(palette_select));
+    window_blit->selected_window_index = (int32_t)gpm2_input.dword71b33c;
+    window_blit->ui_records = gpm2_input.ui_window_records;
+    window_blit->ui_record_count = 7;
+    window_blit->field_713cf4 = gpm2_input.dword713cf4;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        window_blit->wing_source_6f7380 = gpm2_platform_memory_dc(gpm2_input.state->platform);
+        window_blit->getdc_hook = gpm2_boot_window_getdc4f8630;
+        window_blit->release_dc_hook = gpm2_boot_window_release_dc4f8630;
+        window_blit->device_user = gpm2_input.state->platform;
+        window_blit->bitblt_hook = gpm2_boot_window_bitblt4f8630;
+        window_blit->bitblt_user = gpm2_input.state->platform;
+        palette_select.select_palette_hook = gpm2_boot_palette_select08740;
+        palette_select.delete_object_hook = gpm2_boot_palette_delete08740;
+        palette_select.realize_palette_hook = gpm2_boot_palette_realize08740;
+        palette_select.hook_user = gpm2_input.state->platform;
+        window_blit->palette_select = &palette_select;
+    }
+}
+
 static uint32_t gpm2_boot_window_region_select_palette411de0(uint32_t context,
                                                           uint32_t palette,
                                                           uint32_t force_background,
@@ -9976,6 +10031,11 @@ static void gpm2_boot_window_region_input411d80(gpm2_ui_window_region_update_in_
         pcx->palette_apply.hook_user = gpm2_input.state->platform;
         pcx->palette_apply.logical_palette = pcx->logical_palette;
         pcx->palette_apply.palette_select = pcx->palette_select;
+        {
+            static gpm2_ui_window_blit_in_t palette_apply_blit;
+            gpm2_boot_window_blit_input4f8630(&palette_apply_blit);
+            pcx->palette_apply.window_blit = &palette_apply_blit;
+        }
     }
     if (gpm2_input.loader != 0) {
         pcx->fallback_prefix = gpm2_input.loader->fallback_prefix;
@@ -10034,16 +10094,7 @@ static void gpm2_boot_message_close52f3b0_input(gpm2_boot_message_close52f3b0_co
     context->rect_fill.wing_target_6f7380 = 1;
     context->rect_fill.create_brush_result = 1;
     context->rect_fill.delete_object_result = 1;
-    context->window_blit.selected_window_index = (int32_t)gpm2_input.dword71b33c;
-    context->window_blit.ui_records = gpm2_input.ui_window_records;
-    context->window_blit.ui_record_count = 7;
-    context->window_blit.field_713cf4 = 1;
-    context->window_blit.wing_source_6f7380 = 1;
-    context->window_blit.getdc_result = 1;
-    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
-        context->window_blit.bitblt_hook = gpm2_boot_message_present52e910;
-        context->window_blit.bitblt_user = gpm2_input.state->platform;
-    }
+    gpm2_boot_window_blit_input4f8630(&context->window_blit);
     context->region_update.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
     context->region_update.strncmp_result = 0;
     context->region_update.field_7153fc = &gpm2_input.byte7153fc;
@@ -10526,14 +10577,7 @@ static void gpm2_boot_race_tick(void) {
         message_blit_in.source_base = display_in.graphics_object713cf0;
         message_blit_in.source_size = display_in.graphics_object_capacity;
         display_in.sprite_blit = &message_blit_in;
-        message_window_blit_in.selected_window_index = (int32_t)gpm2_input.dword71b33c;
-        message_window_blit_in.ui_records = gpm2_input.ui_window_records;
-        message_window_blit_in.ui_record_count = 7;
-        message_window_blit_in.field_713cf4 = 1;
-        message_window_blit_in.wing_source_6f7380 = 1;
-        message_window_blit_in.getdc_result = 1;
-        message_window_blit_in.bitblt_hook = gpm2_boot_message_present52e910;
-        message_window_blit_in.bitblt_user = gpm2_input.state->platform;
+        gpm2_boot_window_blit_input4f8630(&message_window_blit_in);
         display_in.rectangle_blit = &message_window_blit_in;
     }
     clock_in.message_display = &display_in;
