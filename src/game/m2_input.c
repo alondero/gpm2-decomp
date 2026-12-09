@@ -10435,6 +10435,10 @@ static void gpm2_boot_race_tick(void) {
     zero_cleanup_in.command_6510d0 = &gpm2_input.byte6510d0;
     zero_cleanup_in.dword_5caf60 = &gpm2_input.dword5caf60;
     zero_cleanup_in.command_count_66e50c = &gpm2_input.race_command_count66e50c;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        zero_cleanup_in.framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+        zero_cleanup_in.background = (uint8_t *)gpm2_input.state->background_buffer;
+    }
     zero_command_in.command_cleanup = &zero_cleanup_in;
     tail_in.zero_event_handler = &zero_command_in;
     tail_in.zero_event_handler_output = &zero_command_out;

@@ -20093,6 +20093,8 @@ static void test_wave58_zero_event_queue_handler(void) {
     uint32_t cleanup_gate;
     uint32_t cleanup_dword;
     gpm2_race_command_cleanup_in_t cleanup_in;
+    static uint8_t cleanup_framebuffer[0x47b80];
+    static uint8_t cleanup_background[0x47b80];
     gpm2_race_zero_event_queue_handler_in_t in;
     gpm2_race_zero_event_queue_handler_out_t out;
 
@@ -20114,6 +20116,8 @@ static void test_wave58_zero_event_queue_handler(void) {
     memset(processor_drivers,0,sizeof(processor_drivers));
     memset(processor_normal_names,0,sizeof(processor_normal_names));
     memset(processor_special_names,0,sizeof(processor_special_names));
+    memset(cleanup_framebuffer,0,sizeof(cleanup_framebuffer));
+    memset(cleanup_background,0x5a,sizeof(cleanup_background));
     memset(&processor_in,0,sizeof(processor_in));
     memset(&cleanup_in,0,sizeof(cleanup_in));
     cleanup_busy=0;
@@ -20234,6 +20238,8 @@ static void test_wave58_zero_event_queue_handler(void) {
     cleanup_in.gate_57b2ee=&cleanup_gate;
     cleanup_in.command_6510d0=&command_code;
     cleanup_in.dword_5caf60=&cleanup_dword;
+    cleanup_in.framebuffer=cleanup_framebuffer;
+    cleanup_in.background=cleanup_background;
     in.command_cleanup=&cleanup_in;
 
     CHECK(gpm2_race_zero_event_queue_handler(&in,&out)==1);
@@ -20349,6 +20355,8 @@ static void test_wave58_zero_event_queue_handler(void) {
     CHECK(out.helper518200_calls==1);
     CHECK(out.command_cleanup_result==1);
     CHECK(out.command_cleanup.entered==1 && out.command_cleanup.delay_calls==1);
+    CHECK(out.command_cleanup.framebuffer_restore_result==1 && out.command_cleanup.framebuffer_restore_bytes==0x47b80);
+    CHECK(cleanup_framebuffer[0]==0x5a && cleanup_framebuffer[sizeof(cleanup_framebuffer)-1]==0x5a);
     CHECK(cleanup_dword==0u && cleanup_busy==0u);
 
     memset(&out,0xff,sizeof(out));
