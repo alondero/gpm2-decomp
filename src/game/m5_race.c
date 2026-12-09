@@ -16734,6 +16734,13 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
   if(palette_result<0)return -1;
  }
  out->centered_text_events=1;out->centered_text_args[0]=0x140;out->centered_text_args[1]=0x160;out->centered_text_args[2]=0;
+ if(in->centered_text!=0){
+  gpm2_ui_centered_text_draw_in_t centered=*in->centered_text;
+  centered.measure_text=out->message_text;
+  centered.draw_text=out->message_text;
+  out->centered_text_result=gpm2_ui_centered_text_draw((int32_t)(size_t)out->message_text,0x140,0x160,0,&centered,&out->centered_text_detail);
+  if(out->centered_text_result<0)return -1;
+ }
  out->bitblt_events=1;out->bitblt_args[0]=in->wing_dest_6dacd0;out->bitblt_args[1]=0x7d;out->bitblt_args[2]=0x15e;out->bitblt_args[3]=0x17f;out->bitblt_args[4]=0x14;out->bitblt_args[5]=in->wing_source_6f7380;out->bitblt_args[6]=0x7d;out->bitblt_args[7]=0x15e;
  type=commentary_types[command];out->commentary_events=1;out->commentary_args[0]=type;out->commentary_args[1]=1;out->commentary_args[2]=1;
  first_driver_byte=race_command_driver_byte(in,arg1);second_driver_byte=race_command_driver_byte(in,arg2);

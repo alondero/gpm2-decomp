@@ -10025,6 +10025,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_clock_in_t clock_in;
     gpm2_race_message_display52e910_in_t display_in;
     gpm2_ui_text_render_in_t message_text_in;
+    gpm2_ui_centered_text_draw_in_t message_centered_in;
     gpm2_ui_glyph_blit_in_t message_glyph_in;
     gpm2_ui_raster_in_t message_raster_in;
     gpm2_ui_blit_in_t message_blit_in;
@@ -10068,6 +10069,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&clock_in, 0, sizeof(clock_in));
     memset(&display_in, 0, sizeof(display_in));
     memset(&message_text_in, 0, sizeof(message_text_in));
+    memset(&message_centered_in, 0, sizeof(message_centered_in));
     memset(&message_glyph_in, 0, sizeof(message_glyph_in));
     memset(&message_raster_in, 0, sizeof(message_raster_in));
     memset(&message_blit_in, 0, sizeof(message_blit_in));
@@ -10392,6 +10394,8 @@ static void gpm2_boot_race_tick(void) {
     zero_processor_in.hinstance_6f7348 = 1;
     zero_processor_in.wing_source_6f7380 = 1;
     zero_processor_in.wing_dest_6dacd0 = 1;
+    message_centered_in.text_render = &message_text_in;
+    zero_processor_in.centered_text = &message_centered_in;
     zero_processor_in.palette_fill = &message_rect_fill_in;
     zero_processor_in.commentary_dispatch = &commentary_in;
     zero_processor_in.media_open = &message_media_open_in;
@@ -10860,7 +10864,7 @@ static void gpm2_boot_race_tick(void) {
                           scan.interaction_flag);
     }
     if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
-        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d msg=%s genuine=FUN_00517190+FUN_00517340+FUN_004ed300",
+        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d centerx=%d msg=%s genuine=FUN_00517190+FUN_00517340+FUN_004ed300",
                           gpm2_input.race_tick_count + 1,
                           zero_command_out.command_count,
                           zero_command_out.main_entered,
@@ -10878,6 +10882,7 @@ static void gpm2_boot_race_tick(void) {
                           zero_command_out.command_processor.media_open.first_frame_decode_calls,
                           zero_command_out.command_processor.media_open.timer_start_calls,
                           (unsigned)zero_command_out.command_processor.media_active_5b03ec,
+                          zero_command_out.command_processor.centered_text_detail.draw_args[1],
                           zero_command_out.command_processor.message_text);
     }
     if (out.lap_raw_wear_applied != 0) {

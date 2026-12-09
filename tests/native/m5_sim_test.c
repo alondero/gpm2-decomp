@@ -18439,12 +18439,12 @@ static void test_wave109_command_processor(void) {
  static uint8_t entries[4*16],cars[6*1542],teams[8*3704],drivers[80*174],normal_names[80*21],special_names[20*20];
  static uint8_t palette_entries[256*4],commentary_sound[128];
  gpm2_race_command_processor_in_t in;gpm2_race_command_processor_out_t out;uint32_t index;uint8_t command;uint8_t color;int32_t cmd;int32_t lane_result;
- gpm2_ui_palette_rect_fill_in_t palette_fill_in;gpm2_race_commentary_dispatch_in_t commentary_in;uint8_t commentary_overflow;
+ gpm2_ui_palette_rect_fill_in_t palette_fill_in;gpm2_ui_text_render_in_t centered_render_in;gpm2_ui_centered_text_draw_in_t centered_in;gpm2_race_commentary_dispatch_in_t commentary_in;uint8_t commentary_overflow;
  gpm2_media_state_t media_state;gpm2_media_play_open_in_t media_open_in;char current54df40[0x100];
  memset(entries,0,sizeof(entries));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(drivers,0,sizeof(drivers));memset(normal_names,0,sizeof(normal_names));memset(special_names,0,sizeof(special_names));
  memset(palette_entries,0,sizeof(palette_entries));memset(commentary_sound,0,sizeof(commentary_sound));
  palette_entries[0xe*4]=0x34;palette_entries[0xe*4+1]=0x12;palette_entries[0xe*4+2]=0x56;
- memset(&palette_fill_in,0,sizeof(palette_fill_in));palette_fill_in.system_palette_entries=palette_entries;palette_fill_in.field_713cf4=0x713;commentary_overflow=1;
+ memset(&palette_fill_in,0,sizeof(palette_fill_in));memset(&centered_in,0,sizeof(centered_in));memset(&centered_render_in,0,sizeof(centered_render_in));centered_render_in.color_6dd4f8=0x30;centered_in.measure_result=60;centered_in.draw_result=1;centered_in.text_render=&centered_render_in;palette_fill_in.system_palette_entries=palette_entries;palette_fill_in.field_713cf4=0x713;commentary_overflow=1;
  palette_fill_in.wing_target_6f7380=0x2222;palette_fill_in.create_brush_result=0xabcd;palette_fill_in.delete_object_result=1;
  memset(&commentary_in,0,sizeof(commentary_in));commentary_in.sound_5caf70=commentary_sound;commentary_in.overflow_61b260=&commentary_overflow;
  memset(&media_state,0,sizeof(media_state));memset(&media_open_in,0,sizeof(media_open_in));memset(current54df40,0,sizeof(current54df40));
@@ -18456,7 +18456,7 @@ static void test_wave109_command_processor(void) {
  test_put_s16(cars,5*1542+0x22,4);test_put_s16(cars,5*1542+0x24,2);
  teams[1*3704+3]=4;teams[1*3704]=9;teams[2*3704+3]=5;teams[2*3704]=8;
  drivers[3*174]=1;drivers[4*174]=2;memcpy((char *)normal_names+21,"Alpha",6);memcpy((char *)normal_names+42,"Beta",5);
- index=0;command=0;color=0;memset(&in,0,sizeof(in));in.command_index_647488=&index;in.command_6510d0=&command;in.color_6dd4f8=&color;in.command_entries=entries;in.command_entry_count=1;in.command_entry_capacity=4;in.car_records=cars;in.team_records=teams;in.driver_records=drivers;in.normal_driver_names=normal_names;in.special_driver_names=special_names;in.strcmp_result=1;in.fli_result=1;in.hinstance_6f7348=0x1234;in.wing_source_6f7380=0x2222;in.wing_dest_6dacd0=0x1111;in.palette_fill=&palette_fill_in;in.commentary_dispatch=&commentary_in;in.media_open=&media_open_in;in.media_active_5b03ec=&media_state.field_5b03ec;in.filename_54df40=current54df40;in.resource_string_hook=test_command_resource_hook;
+ index=0;command=0;color=0;memset(&in,0,sizeof(in));in.command_index_647488=&index;in.command_6510d0=&command;in.color_6dd4f8=&color;in.command_entries=entries;in.command_entry_count=1;in.command_entry_capacity=4;in.car_records=cars;in.team_records=teams;in.driver_records=drivers;in.normal_driver_names=normal_names;in.special_driver_names=special_names;in.strcmp_result=1;in.fli_result=1;in.hinstance_6f7348=0x1234;in.wing_source_6f7380=0x2222;in.wing_dest_6dacd0=0x1111;in.palette_fill=&palette_fill_in;in.centered_text=&centered_in;in.commentary_dispatch=&commentary_in;in.media_open=&media_open_in;in.media_active_5b03ec=&media_state.field_5b03ec;in.filename_54df40=current54df40;in.resource_string_hook=test_command_resource_hook;
  CHECK(gpm2_race_command_processor(&in,&out)==1);
  CHECK(index==1&&command==6&&out.command==6&&out.command_args[0]==2&&out.command_args[1]==5);
  CHECK(out.first_team==1&&out.second_team==2&&out.filename_events==1&&strcmp(out.filename,"flis\\tyreEpal.fli")==0);
@@ -18467,6 +18467,8 @@ static void test_wave109_command_processor(void) {
  CHECK(strcmp(out.message_text,"Alpha hits Beta")==0&&out.message_bytes==15);
  CHECK(out.message_format_events==1&&out.color_writes==1&&out.palette_fill_events==1&&out.palette_fill_args[0]==0x9e&&out.palette_fill_args[4]==0xe);
  CHECK(out.centered_text_events==1&&out.centered_text_args[0]==0x140&&out.centered_text_args[2]==0);
+ CHECK(out.centered_text_result>=0&&out.centered_text_detail.measure_reconstructed==1&&out.centered_text_detail.draw_reconstructed==1);
+ CHECK(out.centered_text_detail.measure_args[1]==0&&out.centered_text_detail.draw_args[1]==0x140-(out.centered_text_detail.center_adjustment)&&out.centered_text_detail.draw_args[2]==0x160);
  CHECK(out.bitblt_events==1&&out.bitblt_args[0]==0x1111&&out.bitblt_args[5]==0x2222&&out.bitblt_args[7]==0x15e);
  CHECK(out.commentary_events==1&&out.commentary_args[0]==0x3c&&out.commentary_args[3]==1&&out.commentary_args[4]==2);
  CHECK(out.palette_fill_result==1&&out.palette_fill_detail.colorref==0x561234&&out.palette_fill_detail.fill_rect_target==0x2222&&out.palette_fill_detail.fill_rect_brush==0xabcd);
