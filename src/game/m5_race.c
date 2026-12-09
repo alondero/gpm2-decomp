@@ -13555,14 +13555,14 @@ void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t 
    if(result>=0){
     out->dispatch_events=1;
     if(in->frame_header!=0&&dispatch_data!=0){gpm2_rle_dispatch_in_t dispatch_in;memset(&dispatch_in,0,sizeof(dispatch_in));dispatch_in.memory_5b03d8=in->pixel_memory;dispatch_in.palette_5b04d0=in->palette_memory;dispatch_in.xstart_5b04b0=in->xstart_5b04b0;dispatch_in.row_5b08d4=in->row_5b08d4;dispatch_in.width_5b08d0=in->width_5b08d0;dispatch_in.line_count_5b0a84=in->line_count_5b0a84;gpm2_rle_dispatch(in->frame_header,dispatch_data,&dispatch_in,&out->dispatch);result=0;}else result=in->dispatch_result;
-    if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)result=(int32_t)in->delay_5b04a4;
+    if(in->flag_5b03e8&&in->frame_5b04ac==in->end_5b08d8)out->sound_scan_events=1;
    }
    if(allocated){gpm2_mem_free_in_t free_in;gpm2_mem_free_out_t free_out;memset(&free_in,0,sizeof(free_in));free_in.memory_hooks=in->memory_hooks;gpm2_mem_free(descriptor,&free_in,&free_out);}
    out->free_events=1;
   }
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
- if(in->end_5b08d8==in->frame_5b04ac)out->end_events=1;
+ if(in->end_5b08d8==in->frame_5b04ac){out->end_events=1;if(in->sound_table!=0){gpm2_media_sound_table_out_t table_out;out->sound_table_calls=1;out->sound_table_result=gpm2_media_sound_table4ee3d0(in->sound_table,&table_out);}}
  out->frame_out=in->frame_5b04ac+1;out->result=result;
 }
 
