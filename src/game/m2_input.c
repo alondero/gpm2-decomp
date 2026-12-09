@@ -10019,6 +10019,24 @@ static void gpm2_boot_timer_lane_register4ee1b0(uint32_t callback, int32_t divis
     }
 }
 
+static void gpm2_boot_command_bitblt(uint32_t device_context,
+                                      int32_t x,
+                                      int32_t y,
+                                      int32_t width,
+                                      int32_t height,
+                                      uint32_t source_context,
+                                      int32_t source_x,
+                                      int32_t source_y,
+                                      void *user) {
+    (void)device_context;
+    (void)source_context;
+    (void)source_x;
+    (void)source_y;
+    gpm2_platform_present((gpm2_platform_t *)user, x, y, width, height);
+    gpm2_input_tracef("command_bitblt x=%d y=%d width=%d height=%d oracle=WinGBitBlt",
+                      x, y, width, height);
+}
+
 static void gpm2_boot_race_tick(void) {
     gpm2_race_frame_tick_in_t in;
     gpm2_race_frame_tick_out_t out;
@@ -10396,6 +10414,8 @@ static void gpm2_boot_race_tick(void) {
     zero_processor_in.wing_dest_6dacd0 = 1;
     message_centered_in.text_render = &message_text_in;
     zero_processor_in.centered_text = &message_centered_in;
+    zero_processor_in.bitblt_hook = gpm2_boot_command_bitblt;
+    zero_processor_in.bitblt_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
     zero_processor_in.palette_fill = &message_rect_fill_in;
     zero_processor_in.commentary_dispatch = &commentary_in;
     zero_processor_in.media_open = &message_media_open_in;

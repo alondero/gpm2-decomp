@@ -16742,6 +16742,7 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
   if(out->centered_text_result<0)return -1;
  }
  out->bitblt_events=1;out->bitblt_args[0]=in->wing_dest_6dacd0;out->bitblt_args[1]=0x7d;out->bitblt_args[2]=0x15e;out->bitblt_args[3]=0x17f;out->bitblt_args[4]=0x14;out->bitblt_args[5]=in->wing_source_6f7380;out->bitblt_args[6]=0x7d;out->bitblt_args[7]=0x15e;
+ if(in->bitblt_hook!=0){in->bitblt_hook(in->wing_dest_6dacd0,0x7d,0x15e,0x17f,0x14,in->wing_source_6f7380,0x7d,0x15e,in->bitblt_user);out->bitblt_result=1;}
  type=commentary_types[command];out->commentary_events=1;out->commentary_args[0]=type;out->commentary_args[1]=1;out->commentary_args[2]=1;
  first_driver_byte=race_command_driver_byte(in,arg1);second_driver_byte=race_command_driver_byte(in,arg2);
  if(command==1)out->commentary_args[3]=second_driver_byte;
