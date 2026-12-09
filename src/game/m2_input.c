@@ -9758,6 +9758,126 @@ static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text
     return 1;
 }
 
+static const char *gpm2_boot_window_region_path411d80(int32_t oracle_path, void *user) {
+    const char *path = 0;
+    (void)user;
+    if (oracle_path == 0x71bed0 || oracle_path == 0x71c760) {
+        path = "dumgame.pcx";
+    }
+    else if (oracle_path == 0x71bfcc) {
+        path = "tv_set.pcx";
+    }
+    gpm2_input_tracef("window_region_path411d80 oracle=0x%x file=%s",
+                      (unsigned)oracle_path, path != 0 ? path : "null");
+    return path;
+}
+
+static int32_t gpm2_boot_window_region_error411de0(uint32_t window,
+                                                    const char *message,
+                                                    const char *title,
+                                                    uint32_t flags,
+                                                    void *user) {
+    (void)window;
+    return gpm2_platform_message_box((gpm2_platform_t *)user, message, title, flags);
+}
+
+static void gpm2_boot_window_region_get_palette411de0(uint32_t palette,
+                                                       uint32_t start,
+                                                       uint32_t count,
+                                                       uint8_t *entries,
+                                                       void *user) {
+    uint8_t platform_palette[256 * 4];
+    uint32_t index;
+    (void)palette;
+    if (entries == 0 || user == 0 || start + count > 0x100) {
+        return;
+    }
+    gpm2_platform_get_palette((gpm2_platform_t *)user, platform_palette);
+    for (index = 0; index < count; index++) {
+        entries[index * 4 + 0] = platform_palette[(start + index) * 4 + 2];
+        entries[index * 4 + 1] = platform_palette[(start + index) * 4 + 1];
+        entries[index * 4 + 2] = platform_palette[(start + index) * 4 + 0];
+        entries[index * 4 + 3] = 0;
+    }
+}
+
+static uint32_t gpm2_boot_window_region_create_palette411de0(const uint8_t *entries,
+                                                              uint32_t count,
+                                                              void *user) {
+    (void)entries;
+    (void)count;
+    (void)user;
+    return 1;
+}
+
+static void gpm2_boot_window_region_select_palette411de0(uint32_t context,
+                                                          uint32_t palette,
+                                                          uint32_t force_background,
+                                                          void *user) {
+    (void)context;
+    (void)palette;
+    (void)force_background;
+    (void)user;
+}
+
+static void gpm2_boot_window_region_set_dib411de0(uint32_t context,
+                                                   uint32_t start,
+                                                   uint32_t count,
+                                                   const uint8_t *entries,
+                                                   void *user) {
+    uint8_t platform_palette[256 * 4];
+    (void)context;
+    if (entries == 0 || user == 0 || start + count > 0x100) {
+        return;
+    }
+    gpm2_platform_get_palette((gpm2_platform_t *)user, platform_palette);
+    memcpy(platform_palette + start * 4, entries, count * 4);
+    gpm2_platform_set_palette((gpm2_platform_t *)user, platform_palette);
+}
+
+static void gpm2_boot_window_region_palette_apply411de0(const uint8_t *entries, void *user) {
+    if (entries != 0 && user != 0) {
+        gpm2_platform_set_palette((gpm2_platform_t *)user, entries);
+    }
+}
+
+static void gpm2_boot_window_region_repaint411de0(int32_t x,
+                                                   int32_t y,
+                                                   int32_t width,
+                                                   int32_t rows,
+                                                   void *user) {
+    if (user != 0) {
+        gpm2_platform_present((gpm2_platform_t *)user, x, y, width, rows);
+    }
+    gpm2_input_tracef("window_region_present411de0 x=%d y=%d width=%d rows=%d",
+                      x, y, width, rows);
+}
+
+static void gpm2_boot_window_region_input411d80(gpm2_ui_window_region_update_in_t *region,
+                                                 gpm2_ui_pcx_draw411de0_in_t *pcx) {
+    if (region == 0 || pcx == 0) {
+        return;
+    }
+    memset(pcx, 0, sizeof(*pcx));
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        pcx->framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+        pcx->window = gpm2_platform_window_handle(gpm2_input.state->platform);
+        pcx->error_dialog_hook = gpm2_boot_window_region_error411de0;
+        pcx->get_palette_entries_hook = gpm2_boot_window_region_get_palette411de0;
+        pcx->create_palette_hook = gpm2_boot_window_region_create_palette411de0;
+        pcx->select_palette_hook = gpm2_boot_window_region_select_palette411de0;
+        pcx->set_dib_color_table_hook = gpm2_boot_window_region_set_dib411de0;
+        pcx->palette_apply_hook = gpm2_boot_window_region_palette_apply411de0;
+        pcx->repaint_hook = gpm2_boot_window_region_repaint411de0;
+        pcx->hook_user = gpm2_input.state->platform;
+    }
+    if (gpm2_input.loader != 0) {
+        pcx->fallback_prefix = gpm2_input.loader->fallback_prefix;
+    }
+    region->path_hook = gpm2_boot_window_region_path411d80;
+    region->pcx_draw = pcx;
+}
+
 static gpm2_media_sound_state_t message_media_sound_state;
 static gpm2_boot_media_sound4ee2b0_t message_media_sound_file;
 static gpm2_media_bitmap_state_t message_media_bitmap_state;
@@ -9795,6 +9915,7 @@ typedef struct {
     gpm2_ui_palette_rect_fill_in_t rect_fill;
     gpm2_ui_window_blit_in_t window_blit;
     gpm2_ui_window_region_update_in_t region_update;
+    gpm2_ui_pcx_draw411de0_in_t region_pcx;
 } gpm2_boot_message_close52f3b0_context_t;
 
 static void gpm2_boot_message_close52f3b0_input(gpm2_boot_message_close52f3b0_context_t *context) {
@@ -9820,6 +9941,7 @@ static void gpm2_boot_message_close52f3b0_input(gpm2_boot_message_close52f3b0_co
     context->region_update.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
     context->region_update.strncmp_result = 0;
     context->region_update.field_7153fc = &gpm2_input.byte7153fc;
+    gpm2_boot_window_region_input411d80(&context->region_update, &context->region_pcx);
     gpm2_input.race_event_ui_state.field_695f00 = gpm2_input.dword695f00;
     gpm2_input.race_event_ui_state.control_count = (uint32_t)gpm2_input.control_count;
     context->close.rect_fill = &context->rect_fill;
@@ -10055,6 +10177,7 @@ static void gpm2_boot_race_tick(void) {
     gpm2_ui_window_blit_in_t message_window_blit_in;
     gpm2_ui_palette_rect_fill_in_t message_rect_fill_in;
     gpm2_ui_window_region_update_in_t message_region_update_in;
+    gpm2_ui_pcx_draw411de0_in_t message_region_pcx_in;
     gpm2_media_play_open_in_t message_media_open_in;
     gpm2_media_fli_open_in_t message_media_fli_open_in;
     gpm2_media_sound_open_in_t message_media_sound_open_in;
@@ -10188,6 +10311,7 @@ static void gpm2_boot_race_tick(void) {
     message_region_update_in.mode_6e9328 = (int8_t)gpm2_input.byte6e9328;
     message_region_update_in.strncmp_result = 0;
     message_region_update_in.field_7153fc = &gpm2_input.byte7153fc;
+    gpm2_boot_window_region_input411d80(&message_region_update_in, &message_region_pcx_in);
     (void)gpm2_boot_message_text_input52e910(&message_text_in, &message_glyph_in, &message_raster_in);
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));

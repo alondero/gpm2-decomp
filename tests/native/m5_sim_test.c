@@ -11723,6 +11723,325 @@ static void test_m6_pcx_rle_decoder(void) {
     CHECK(gpm2_pcx_decode_rle(dest, encoded_plain, 2, 2, 6, 2, 0, 0, &consumed) == 0);
 }
 
+typedef struct {
+    int32_t event_count;
+    char events[8];
+    int32_t get_calls;
+    uint32_t get_palette;
+    uint32_t get_start;
+    uint32_t get_count;
+    int32_t create_calls;
+    uint32_t create_count;
+    uint8_t create_entries[256 * 4];
+    int32_t select_calls;
+    uint32_t select_context;
+    uint32_t select_palette;
+    uint32_t select_force;
+    int32_t set_calls;
+    uint32_t set_context;
+    uint32_t set_start;
+    uint32_t set_count;
+    int32_t repaint_calls;
+    int32_t repaint_args[4];
+    int32_t apply_calls;
+    uint8_t apply_entries[256 * 4];
+} test_pcx411de0_hooks_t;
+
+static void test_pcx411de0_event(test_pcx411de0_hooks_t *hooks, char event) {
+    if (hooks->event_count < (int32_t)sizeof(hooks->events)) {
+        hooks->events[hooks->event_count] = event;
+    }
+    hooks->event_count++;
+}
+
+static void test_pcx411de0_get_palette(uint32_t palette, uint32_t start, uint32_t count, uint8_t *entries, void *user) {
+    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
+    test_pcx411de0_event(hooks, 'G');
+    hooks->get_calls++;
+    hooks->get_palette = palette;
+    hooks->get_start = start;
+    hooks->get_count = count;
+    memset(entries, 0, 256 * 4);
+    entries[0] = 0x90;
+    entries[1] = 0x91;
+    entries[2] = 0x92;
+    entries[3] = 0x93;
+    entries[0xf5 * 4 + 0] = 0xa0;
+    entries[0xf5 * 4 + 1] = 0xa1;
+    entries[0xf5 * 4 + 2] = 0xa2;
+    entries[0xf5 * 4 + 3] = 0xa3;
+}
+
+static uint32_t test_pcx411de0_create_palette(const uint8_t *entries, uint32_t count, void *user) {
+    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
+    test_pcx411de0_event(hooks, 'C');
+    hooks->create_calls++;
+    hooks->create_count = count;
+    memcpy(hooks->create_entries, entries, sizeof(hooks->create_entries));
+    return 0x444;
+}
+
+static void test_pcx411de0_select_palette(uint32_t context, uint32_t palette, uint32_t force, void *user) {
+    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
+    test_pcx411de0_event(hooks, 'S');
+    hooks->select_calls++;
+    hooks->select_context = context;
+    hooks->select_palette = palette;
+    hooks->select_force = force;
+}
+
+static void test_pcx411de0_set_dib_colors(uint32_t context, uint32_t start, uint32_t count, const uint8_t *entries, void *user) {
+    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
+    (void)entries;
+    test_pcx411de0_event(hooks, 'D');
+    hooks->set_calls++;
+    hooks->set_context = context;
+    hooks->set_start = start;
+    hooks->set_count = count;
+}
+
+static void test_pcx411de0_repaint(int32_t x, int32_t y, int32_t width, int32_t rows, void *user) {
+    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
+    test_pcx411de0_event(hooks, 'R');
+    hooks->repaint_calls++;
+    hooks->repaint_args[0] = x;
+    hooks->repaint_args[1] = y;
+    hooks->repaint_args[2] = width;
+    hooks->repaint_args[3] = rows;
+}
+
+static void test_pcx411de0_apply(const uint8_t *entries, void *user) {
+    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
+    test_pcx411de0_event(hooks, 'A');
+    hooks->apply_calls++;
+    memcpy(hooks->apply_entries, entries, sizeof(hooks->apply_entries));
+}
+
+static int32_t test_pcx411de0_error_dialog(uint32_t window,
+                                            const char *message,
+                                            const char *title,
+                                            uint32_t flags,
+                                            void *user) {
+    int32_t *calls = (int32_t *)user;
+    (void)window;
+    (void)message;
+    (void)title;
+    (void)flags;
+    (*calls)++;
+    return 1;
+}
+
+static void test_m6_pcx_wrapper411de0_missing_file_fill_and_invalid_header(void) {
+    uint8_t header[0x80];
+    uint8_t payload[4 + 0x300];
+    uint8_t *framebuffer = (uint8_t *)malloc(0x47b80u);
+    FILE *file;
+    int32_t dialog_calls = 0;
+    gpm2_ui_pcx_draw411de0_in_t in;
+    gpm2_ui_pcx_draw411de0_out_t out;
+
+    CHECK(framebuffer != 0);
+    memset(framebuffer, 0xaa, 0x47b80u);
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0xff, sizeof(out));
+    in.framebuffer = framebuffer;
+    in.fallback_prefix = "build/no-such-prefix/";
+    CHECK(gpm2_ui_pcx_draw411de0("no-such-411de0.pcx", 0, 0, 0, 0, 0, &in, &out) == 0);
+    CHECK(framebuffer[0] == 0x11 && framebuffer[0x47b7f] == 0x11);
+    memset(framebuffer, 0xaa, 0x47b80u);
+    CHECK(gpm2_ui_pcx_draw411de0("no-such-411de0.pcx", 0, 0, 0, 0, 0x20, &in, &out) == 0);
+    CHECK(framebuffer[0] == 0xaa && framebuffer[0x47b7f] == 0xaa);
+
+    memset(header, 0, sizeof(header));
+    memset(payload, 0, sizeof(payload));
+    file = fopen("build/test411de0-invalid.pcx", "wb");
+    CHECK(file != 0);
+    CHECK(fwrite(header, 1, sizeof(header), file) == sizeof(header));
+    CHECK(fwrite(payload, 1, sizeof(payload), file) == sizeof(payload));
+    fclose(file);
+
+    memset(&out, 0xff, sizeof(out));
+    CHECK(gpm2_ui_pcx_draw411de0("build/test411de0-invalid.pcx", 0, 0, 0, 0, 0, &in, &out) == 0);
+    CHECK(out.invalid_header == 1 && out.error_dialog_calls == 0 && out.decode_calls == 0);
+
+    in.error_dialog_hook = test_pcx411de0_error_dialog;
+    in.hook_user = &dialog_calls;
+    memset(&out, 0xff, sizeof(out));
+    CHECK(gpm2_ui_pcx_draw411de0("build/test411de0-invalid.pcx", 0, 0, 0, 0, 8, &in, &out) == 0);
+    CHECK(dialog_calls == 1);
+    CHECK(out.invalid_header == 1 && out.error_dialog_calls == 1 && out.decode_calls == 0);
+    free(framebuffer);
+}
+
+static void test_m6_pcx_wrapper411de0_decodes_positioned_image(void) {
+    uint8_t header[0x80];
+    uint8_t payload[12 + 0x300];
+    uint8_t framebuffer[640 * 8];
+    FILE *file;
+    gpm2_ui_pcx_draw411de0_in_t in;
+    gpm2_ui_pcx_draw411de0_out_t out;
+
+    memset(header, 0, sizeof(header));
+    memset(payload, 0, sizeof(payload));
+    header[0] = 0xa0;
+    header[1] = 5;
+    test_put_s16(header, 0x0a, 3);
+    test_put_s16(header, 0x42, 4);
+    memcpy(payload, "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c", 12);
+    file = fopen("build/test411de0.pcx", "wb");
+    CHECK(file != 0);
+    CHECK(fwrite(header, 1, sizeof(header), file) == sizeof(header));
+    CHECK(fwrite(payload, 1, sizeof(payload), file) == sizeof(payload));
+    fclose(file);
+
+    memset(framebuffer, 0xaa, sizeof(framebuffer));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0xff, sizeof(out));
+    in.framebuffer = framebuffer;
+    CHECK(gpm2_ui_pcx_draw411de0("build/test411de0.pcx", 3, 2, 10, 2, 0x14, &in, &out) == 1);
+    CHECK(out.rows == 2);
+    CHECK(out.row_width == 4);
+    CHECK(out.xstart == 3);
+    CHECK(out.xend == 7);
+    CHECK(framebuffer[2 * 640 + 3] == 1);
+    CHECK(framebuffer[2 * 640 + 4] == 2);
+    CHECK(framebuffer[2 * 640 + 5] == 3);
+    CHECK(framebuffer[2 * 640 + 6] == 4);
+    CHECK(framebuffer[3 * 640 + 3] == 5);
+    CHECK(framebuffer[3 * 640 + 6] == 8);
+    CHECK(framebuffer[2 * 640 + 2] == 0xaa);
+    CHECK(framebuffer[2 * 640 + 7] == 0xaa);
+    CHECK(framebuffer[4 * 640 + 3] == 0xaa);
+}
+
+static void test_m6_pcx_wrapper411de0_palette_preserves_system_entries(void) {
+    uint8_t header[0x80];
+    uint8_t payload[12 + 0x300];
+    uint8_t framebuffer[640 * 8];
+    FILE *file;
+    test_pcx411de0_hooks_t hooks;
+    gpm2_ui_pcx_draw411de0_in_t in;
+    gpm2_ui_pcx_draw411de0_out_t out;
+
+    memset(header, 0, sizeof(header));
+    memset(payload, 0, sizeof(payload));
+    header[1] = 5;
+    test_put_s16(header, 0x0a, 1);
+    test_put_s16(header, 0x42, 4);
+    memcpy(payload, "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c", 12);
+    payload[12 + 0 * 3 + 0] = 1;
+    payload[12 + 0 * 3 + 1] = 2;
+    payload[12 + 0 * 3 + 2] = 3;
+    payload[12 + 10 * 3 + 0] = 11;
+    payload[12 + 10 * 3 + 1] = 12;
+    payload[12 + 10 * 3 + 2] = 13;
+    payload[12 + 0xf4 * 3 + 0] = 21;
+    payload[12 + 0xf4 * 3 + 1] = 22;
+    payload[12 + 0xf4 * 3 + 2] = 23;
+    payload[12 + 0xf5 * 3 + 0] = 31;
+    payload[12 + 0xf5 * 3 + 1] = 32;
+    payload[12 + 0xf5 * 3 + 2] = 33;
+    file = fopen("build/test411de0-pal.pcx", "wb");
+    CHECK(file != 0);
+    CHECK(fwrite(header, 1, sizeof(header), file) == sizeof(header));
+    CHECK(fwrite(payload, 1, sizeof(payload), file) == sizeof(payload));
+    fclose(file);
+
+    memset(framebuffer, 0xaa, sizeof(framebuffer));
+    memset(&hooks, 0, sizeof(hooks));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0xff, sizeof(out));
+    in.framebuffer = framebuffer;
+    in.current_palette = 0x111;
+    in.memory_context = 0x222;
+    in.dib_context = 0x333;
+    in.get_palette_entries_hook = test_pcx411de0_get_palette;
+    in.create_palette_hook = test_pcx411de0_create_palette;
+    in.select_palette_hook = test_pcx411de0_select_palette;
+    in.set_dib_color_table_hook = test_pcx411de0_set_dib_colors;
+    in.hook_user = &hooks;
+    CHECK(gpm2_ui_pcx_draw411de0("build/test411de0-pal.pcx", 0, 0, 0, 0, 0x104, &in, &out) == 1);
+    CHECK(out.get_palette_entries_calls == 1);
+    CHECK(out.create_palette_calls == 1);
+    CHECK(out.select_palette_calls == 1);
+    CHECK(out.set_dib_color_table_calls == 1);
+    CHECK(out.created_palette == 0x444u);
+    CHECK(hooks.event_count == 4);
+    CHECK(memcmp(hooks.events, "GCSD", 4) == 0);
+    CHECK(hooks.get_palette == 0x111u && hooks.get_start == 0 && hooks.get_count == 0x100u);
+    CHECK(hooks.create_count == 0x100u);
+    CHECK(hooks.create_entries[0] == 0x92 && hooks.create_entries[1] == 0x91);
+    CHECK(hooks.create_entries[2] == 0x90 && hooks.create_entries[3] == 0);
+    CHECK(hooks.create_entries[10 * 4 + 0] == 13 && hooks.create_entries[10 * 4 + 1] == 12);
+    CHECK(hooks.create_entries[10 * 4 + 2] == 11 && hooks.create_entries[10 * 4 + 3] == 0);
+    CHECK(hooks.create_entries[0xf4 * 4 + 0] == 23 && hooks.create_entries[0xf4 * 4 + 1] == 22);
+    CHECK(hooks.create_entries[0xf4 * 4 + 2] == 21 && hooks.create_entries[0xf4 * 4 + 3] == 0);
+    CHECK(hooks.create_entries[0xf5 * 4 + 0] == 0xa2 && hooks.create_entries[0xf5 * 4 + 1] == 0xa1);
+    CHECK(hooks.create_entries[0xf5 * 4 + 2] == 0xa0 && hooks.create_entries[0xf5 * 4 + 3] == 0);
+    CHECK(hooks.select_context == 0x222u && hooks.select_palette == 0x444u && hooks.select_force == 0);
+    CHECK(hooks.set_context == 0x333u && hooks.set_start == 0 && hooks.set_count == 0x100u);
+    CHECK(out.decode_calls == 0);
+}
+
+static void test_m6_pcx_wrapper411de0_repaint_and_palette_apply_tail(void) {
+    uint8_t header[0x80];
+    uint8_t payload[12 + 0x300];
+    uint8_t framebuffer[640 * 16];
+    FILE *file;
+    test_pcx411de0_hooks_t hooks;
+    gpm2_ui_pcx_draw411de0_in_t in;
+    gpm2_ui_pcx_draw411de0_out_t out;
+
+    memset(header, 0, sizeof(header));
+    memset(payload, 0, sizeof(payload));
+    header[1] = 5;
+    test_put_s16(header, 0x0a, 3);
+    test_put_s16(header, 0x42, 4);
+    memcpy(payload, "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c", 12);
+    payload[12 + 10 * 3 + 0] = 11;
+    payload[12 + 10 * 3 + 1] = 12;
+    payload[12 + 10 * 3 + 2] = 13;
+    file = fopen("build/test411de0-tail.pcx", "wb");
+    CHECK(file != 0);
+    CHECK(fwrite(header, 1, sizeof(header), file) == sizeof(header));
+    CHECK(fwrite(payload, 1, sizeof(payload), file) == sizeof(payload));
+    fclose(file);
+
+    memset(framebuffer, 0xaa, sizeof(framebuffer));
+    memset(&hooks, 0, sizeof(hooks));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0xff, sizeof(out));
+    in.framebuffer = framebuffer;
+    in.get_palette_entries_hook = test_pcx411de0_get_palette;
+    in.create_palette_hook = test_pcx411de0_create_palette;
+    in.select_palette_hook = test_pcx411de0_select_palette;
+    in.set_dib_color_table_hook = test_pcx411de0_set_dib_colors;
+    in.palette_apply_hook = test_pcx411de0_apply;
+    in.repaint_hook = test_pcx411de0_repaint;
+    in.hook_user = &hooks;
+
+    CHECK(gpm2_ui_pcx_draw411de0("build/test411de0-tail.pcx", 7, 8, 0, 0, 0x10, &in, &out) == 1);
+    CHECK(out.decode_calls == 1);
+    CHECK(out.repaint_calls == 1);
+    CHECK(out.palette_apply_calls == 0);
+    CHECK(hooks.repaint_args[0] == 7 && hooks.repaint_args[1] == 8);
+    CHECK(hooks.repaint_args[2] == 4 && hooks.repaint_args[3] == 3);
+    CHECK(hooks.event_count == 1 && hooks.events[0] == 'R');
+
+    memset(&hooks, 0, sizeof(hooks));
+    memset(&out, 0xff, sizeof(out));
+    CHECK(gpm2_ui_pcx_draw411de0("build/test411de0-tail.pcx", 7, 8, 0, 0, 0x190, &in, &out) == 1);
+    CHECK(out.decode_calls == 0);
+    CHECK(out.repaint_calls == 0);
+    CHECK(out.palette_apply_calls == 1);
+    CHECK(hooks.event_count == 5);
+    CHECK(memcmp(hooks.events, "GCSDA", 5) == 0);
+    CHECK(hooks.apply_entries[10 * 4 + 0] == 13);
+    CHECK(hooks.apply_entries[10 * 4 + 1] == 12);
+    CHECK(hooks.apply_entries[10 * 4 + 2] == 11);
+    CHECK(hooks.apply_entries[10 * 4 + 3] == 0);
+}
+
 static void test_m6_pcx_loads_real_track_image(void) {
     gpm2_pcx_image_t image;
 
@@ -19908,6 +20227,52 @@ static void test_wave66_control_redraw_update(void) {
     CHECK(gpm2_ui_control_redraw_update(0,&in,0)==-1);
 }
 
+static const char *test_window_region_path411d80(int32_t oracle_path, void *user) {
+    (void)oracle_path;
+    return (const char *)user;
+}
+
+static void test_m6_window_region_update_composes_pcx_wrapper(void) {
+    uint8_t header[0x80];
+    uint8_t payload[8 + 0x300];
+    uint8_t framebuffer[640 * 8];
+    FILE *file;
+    gpm2_ui_pcx_draw411de0_in_t draw_in;
+    gpm2_ui_window_region_update_in_t region_in;
+    gpm2_ui_window_region_update_out_t region_out;
+
+    memset(header, 0, sizeof(header));
+    memset(payload, 0, sizeof(payload));
+    header[1] = 5;
+    test_put_s16(header, 0x0a, 2);
+    test_put_s16(header, 0x42, 4);
+    memcpy(payload, "\x01\x02\x03\x04\x05\x06\x07\x08", 8);
+    file = fopen("build/test411d80-region.pcx", "wb");
+    CHECK(file != 0);
+    CHECK(fwrite(header, 1, sizeof(header), file) == sizeof(header));
+    CHECK(fwrite(payload, 1, sizeof(payload), file) == sizeof(payload));
+    fclose(file);
+
+    memset(framebuffer, 0xaa, sizeof(framebuffer));
+    memset(&draw_in, 0, sizeof(draw_in));
+    memset(&region_in, 0, sizeof(region_in));
+    memset(&region_out, 0xff, sizeof(region_out));
+    draw_in.framebuffer = framebuffer;
+    region_in.mode_6e9328 = 0xa;
+    region_in.path_hook = test_window_region_path411d80;
+    region_in.path_user = (void *)"build/test411d80-region.pcx";
+    region_in.pcx_draw = &draw_in;
+    CHECK(gpm2_ui_window_region_update(0x71c760, 0x14, &region_in, &region_out) == 1);
+    CHECK(region_out.helper411de0_calls == 1);
+    CHECK(region_out.pcx_draw_result == 1);
+    CHECK(region_out.pcx_draw.decode_calls == 1);
+    CHECK(region_out.pcx_draw.rows == 2);
+    CHECK(region_out.pcx_draw.row_width == 4);
+    CHECK(framebuffer[0] == 1 && framebuffer[3] == 4);
+    CHECK(framebuffer[640] == 5 && framebuffer[643] == 8);
+    CHECK(framebuffer[4] == 0xaa && framebuffer[1280] == 0xaa);
+}
+
 static void test_wave64_command_body_wrappers(void) {
     uint8_t field7153fc=7;
     gpm2_ui_715a28_update_out_t update_out;
@@ -22637,6 +23002,10 @@ int main(void) {
     test_m6_grid_seed_positions();
     test_m6_track_movement_position_step();
     test_m6_pcx_rle_decoder();
+    test_m6_pcx_wrapper411de0_missing_file_fill_and_invalid_header();
+    test_m6_pcx_wrapper411de0_decodes_positioned_image();
+    test_m6_pcx_wrapper411de0_palette_preserves_system_entries();
+    test_m6_pcx_wrapper411de0_repaint_and_palette_apply_tail();
     test_m6_pcx_loads_real_track_image();
     test_m6_track_graphics_load_real_assets();
     test_m6_session_baseline_fields488930();
@@ -22655,6 +23024,7 @@ int main(void) {
     test_wave49_player_slot_flag();
     test_wave50_player_message();
     test_wave57_zero_count_prerequisites();
+    test_m6_window_region_update_composes_pcx_wrapper();
     test_wave64_command_body_wrappers();
     test_wave68_control_create_wrapper();
     test_wave70_redraw_small_helpers();

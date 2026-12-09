@@ -4493,6 +4493,8 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "palette=1" in first and "sound=ftwoc0.wav!" in first, first
         assert "media=1" in first and "flopen=1" in first and "magic=af11" in first, first
         assert any("command_bitblt x=125 y=350 width=383 height=20 oracle=WinGBitBlt" in ln for ln in lines), lines
+        assert any("window_region_path411d80 oracle=0x71bfcc file=tv_set.pcx" in ln for ln in lines), lines
+        assert any("window_region_present411de0 x=0 y=0 width=640 rows=459" in ln for ln in lines), lines
         assert "decode=1" in first and "timer=1" in first and "active=1" in first, first
         assert "current=flis" in first and "pal.fli" in first.split("current=", 1)[1], first
         center_x = int(first.split("centerx=", 1)[1].split(" ", 1)[0]) if "centerx=" in first else -1

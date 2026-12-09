@@ -1041,10 +1041,94 @@ typedef struct {
 int32_t gpm2_ui_715a28_update(int32_t arg,
                               gpm2_ui_715a28_update_out_t *out);
 
+typedef int32_t (*gpm2_ui_error_dialog_hook411de0)(uint32_t window,
+                                                    const char *message,
+                                                    const char *title,
+                                                    uint32_t flags,
+                                                    void *user);
+typedef void (*gpm2_ui_get_palette_entries_hook411de0)(uint32_t palette,
+                                                        uint32_t start,
+                                                        uint32_t count,
+                                                        uint8_t *entries,
+                                                        void *user);
+typedef uint32_t (*gpm2_ui_create_palette_hook411de0)(const uint8_t *entries,
+                                                       uint32_t count,
+                                                       void *user);
+typedef void (*gpm2_ui_select_palette_hook411de0)(uint32_t context,
+                                                   uint32_t palette,
+                                                   uint32_t force_background,
+                                                   void *user);
+typedef void (*gpm2_ui_set_dib_color_table_hook411de0)(uint32_t context,
+                                                        uint32_t start,
+                                                        uint32_t count,
+                                                        const uint8_t *entries,
+                                                        void *user);
+typedef void (*gpm2_ui_palette_apply_hook411de0)(const uint8_t *entries,
+                                                  void *user);
+typedef void (*gpm2_ui_repaint_hook411de0)(int32_t x,
+                                            int32_t y,
+                                            int32_t width,
+                                            int32_t rows,
+                                            void *user);
+
+typedef struct {
+    uint8_t *framebuffer;
+    const char *fallback_prefix;
+    uint32_t window;
+    uint32_t current_palette;
+    uint32_t memory_context;
+    uint32_t dib_context;
+    int32_t error_dialog_result;
+    gpm2_ui_error_dialog_hook411de0 error_dialog_hook;
+    gpm2_ui_get_palette_entries_hook411de0 get_palette_entries_hook;
+    gpm2_ui_create_palette_hook411de0 create_palette_hook;
+    gpm2_ui_select_palette_hook411de0 select_palette_hook;
+    gpm2_ui_set_dib_color_table_hook411de0 set_dib_color_table_hook;
+    gpm2_ui_palette_apply_hook411de0 palette_apply_hook;
+    gpm2_ui_repaint_hook411de0 repaint_hook;
+    void *hook_user;
+} gpm2_ui_pcx_draw411de0_in_t;
+
+typedef struct {
+    int32_t fallback_used;
+    int32_t invalid_header;
+    int32_t error_dialog_calls;
+    int32_t rows;
+    int32_t row_width;
+    int32_t xstart;
+    int32_t xend;
+    int32_t decode_calls;
+    int32_t get_palette_entries_calls;
+    int32_t create_palette_calls;
+    int32_t select_palette_calls;
+    int32_t set_dib_color_table_calls;
+    int32_t palette_apply_calls;
+    int32_t repaint_calls;
+    int32_t repaint_args[4];
+    uint32_t created_palette;
+} gpm2_ui_pcx_draw411de0_out_t;
+
+/* FUN_00411de0 PCX file/header/palette/positioning wrapper. File decoding is
+   genuine; palette/device, error-dialog, palette-apply and repaint operations
+   are explicit hooks until those lower oracle functions are reconstructed. */
+int32_t gpm2_ui_pcx_draw411de0(const char *path,
+                               int32_t x,
+                               int32_t y,
+                               int32_t width,
+                               int32_t height,
+                               uint32_t flags,
+                               const gpm2_ui_pcx_draw411de0_in_t *in,
+                               gpm2_ui_pcx_draw411de0_out_t *out);
+
+typedef const char *(*gpm2_ui_window_region_path_hook)(int32_t oracle_path, void *user);
+
 typedef struct {
     int8_t mode_6e9328;
     int32_t strncmp_result;
     uint8_t *field_7153fc;
+    gpm2_ui_window_region_path_hook path_hook;
+    void *path_user;
+    const gpm2_ui_pcx_draw411de0_in_t *pcx_draw;
 } gpm2_ui_window_region_update_in_t;
 
 typedef struct {
@@ -1053,12 +1137,15 @@ typedef struct {
     int32_t field7153fc_writes;
     int32_t helper411de0_calls;
     int32_t helper411de0_args[6];
+    int32_t pcx_draw_result;
+    gpm2_ui_pcx_draw411de0_out_t pcx_draw;
 } gpm2_ui_window_region_update_out_t;
 
 /* FUN_00411d80 controlled region-update wrapper. When byte 0x006e9328 is
    sign-extended value 0x0b, it counts strncmp(arg1,0x00715c44,3); a nonzero
-   controlled result clears byte 0x007153fc. It then always counts
-   FUN_00411de0(arg1,0,0,0x280,0x1cc,arg2). The string compare result is a
+   controlled result clears byte 0x007153fc. It then always counts and may
+   genuinely compose FUN_00411de0(arg1,0,0,0x280,0x1cc,arg2) when a PCX input
+   and path translation hook are supplied. The string compare result is a
    controlled input because the oracle reads fixed UI memory not modeled here. */
 int32_t gpm2_ui_window_region_update(int32_t arg1,
                                      int32_t arg2,

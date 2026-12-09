@@ -1,5 +1,11 @@
+#define _CRT_SECURE_NO_WARNINGS
+
 #include "m5_ui.h"
 
+#include "m5_pcx.h"
+
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static uint32_t ui_record_read_u32(const uint8_t *record, uint32_t offset) {
@@ -2885,6 +2891,211 @@ int32_t gpm2_ui_715a28_update(int32_t arg,
     return 1;
 }
 
+static int16_t ui_pcx_s16(const uint8_t *bytes) {
+    uint16_t value = (uint16_t)(bytes[0] | ((uint16_t)bytes[1] << 8));
+    return (int16_t)value;
+}
+
+int32_t gpm2_ui_pcx_draw411de0(const char *path,
+                               int32_t x,
+                               int32_t y,
+                               int32_t width,
+                               int32_t height,
+                               uint32_t flags,
+                               const gpm2_ui_pcx_draw411de0_in_t *in,
+                               gpm2_ui_pcx_draw411de0_out_t *out) {
+    FILE *file;
+    uint8_t header[0x80];
+    uint8_t *payload;
+    uint8_t *framebuffer;
+    long file_size;
+    size_t payload_size;
+    int32_t rows;
+    int32_t row_width;
+    int32_t xstart;
+    int32_t xend;
+    int32_t decoded = 0;
+    uint8_t system_palette[256 * 4];
+    uint8_t logical_palette[256 * 4];
+    uint32_t created_palette = 0;
+    int32_t invalid_file_closed = 0;
+    int32_t index;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (path == 0 || in == 0 || out == 0 || in->framebuffer == 0) {
+        return -1;
+    }
+
+    file = fopen(path, "rb");
+    if (file == 0) {
+        char fallback[512];
+        const char *prefix = in->fallback_prefix != 0 ? in->fallback_prefix : "c:\\gpm\\";
+        fallback[0] = 0;
+        strncat(fallback, prefix, sizeof(fallback) - 1);
+        strncat(fallback, path, sizeof(fallback) - strlen(fallback) - 1);
+        file = fopen(fallback, "rb");
+        out->fallback_used = 1;
+    }
+    if (file == 0) {
+        if ((flags & 0x20u) == 0) {
+            memset(in->framebuffer, 0x11, 0x47b80u);
+        }
+        return 0;
+    }
+
+    (void)fread(header, 1, sizeof(header), file);
+    if ((int32_t)(int8_t)header[0] != 0xa0 && header[1] != 5) {
+        fclose(file);
+        invalid_file_closed = 1;
+        out->invalid_header = 1;
+        if ((flags & 8u) == 0) {
+            return 0;
+        }
+        out->error_dialog_calls = 1;
+        if (in->error_dialog_hook != 0) {
+            if (in->error_dialog_hook(in->window,
+                                      "I don`t think this is a real PCX file. Do you still wish to try and load it?",
+                                      "PCX loader", 0x31, in->hook_user) == 2) {
+                return 0;
+            }
+        }
+        else if (in->error_dialog_result == 2) {
+            return 0;
+        }
+    }
+
+    if (invalid_file_closed) {
+        return 0;
+    }
+
+    if (height == 0) {
+        height = 0x1cc;
+    }
+    if (width == 0) {
+        width = 0x280;
+    }
+    rows = ui_pcx_s16(header + 0x0a);
+    if (height < rows) {
+        rows = height;
+    }
+
+    if (fseek(file, 0, SEEK_END) != 0) {
+        fclose(file);
+        return 0;
+    }
+    file_size = ftell(file);
+    if (file_size < 0x80) {
+        fclose(file);
+        return 0;
+    }
+
+    framebuffer = in->framebuffer;
+    if ((flags & 2u) != 0) {
+        framebuffer += ((height - 1 - rows) / 2) * 0x280;
+    }
+    framebuffer += y * 0x280;
+
+    row_width = ui_pcx_s16(header + 0x42);
+    if ((flags & 1u) != 0) {
+        xstart = (width - row_width) / 2;
+        xend = xstart + row_width;
+    }
+    else if ((flags & 0x40u) != 0) {
+        xstart = 0x280 - row_width;
+        xend = 0x280;
+    }
+    else {
+        xstart = 0;
+        xend = row_width;
+    }
+    xstart += x;
+    xend += x;
+    out->rows = rows;
+    out->row_width = row_width;
+    out->xstart = xstart;
+    out->xend = xend;
+
+    payload = (uint8_t *)malloc((size_t)file_size);
+    if (payload == 0) {
+        fclose(file);
+        return 0;
+    }
+    (void)fseek(file, 0x80, SEEK_SET);
+    payload_size = (size_t)file_size - 0x80u;
+    (void)fread(payload, 1, payload_size, file);
+    fclose(file);
+
+    if ((flags & 0x10u) == 0 || (flags & 0x80u) != 0) {
+        const uint8_t *packed_palette = payload + payload_size - 0x300u;
+        memset(system_palette, 0, sizeof(system_palette));
+        out->get_palette_entries_calls = 1;
+        if (in->get_palette_entries_hook != 0) {
+            in->get_palette_entries_hook(in->current_palette, 0, 0x100,
+                                         system_palette, in->hook_user);
+        }
+        for (index = 0; index < 0x100; index++) {
+            logical_palette[index * 4 + 2] = packed_palette[0];
+            logical_palette[index * 4 + 1] = packed_palette[1];
+            logical_palette[index * 4 + 0] = packed_palette[2];
+            logical_palette[index * 4 + 3] = 0;
+            packed_palette += 3;
+        }
+        for (index = 0; index < 0x0a; index++) {
+            logical_palette[index * 4 + 2] = system_palette[index * 4 + 0];
+            logical_palette[index * 4 + 1] = system_palette[index * 4 + 1];
+            logical_palette[index * 4 + 0] = system_palette[index * 4 + 2];
+            logical_palette[index * 4 + 3] = 0;
+        }
+        for (index = 0xf5; index < 0x100; index++) {
+            logical_palette[index * 4 + 2] = system_palette[index * 4 + 0];
+            logical_palette[index * 4 + 1] = system_palette[index * 4 + 1];
+            logical_palette[index * 4 + 0] = system_palette[index * 4 + 2];
+            logical_palette[index * 4 + 3] = 0;
+        }
+        out->create_palette_calls = 1;
+        if (in->create_palette_hook != 0) {
+            created_palette = in->create_palette_hook(logical_palette, 0x100, in->hook_user);
+        }
+        out->created_palette = created_palette;
+        out->select_palette_calls = 1;
+        if (in->select_palette_hook != 0) {
+            in->select_palette_hook(in->memory_context, created_palette, 0, in->hook_user);
+        }
+        out->set_dib_color_table_calls = 1;
+        if (in->set_dib_color_table_hook != 0) {
+            in->set_dib_color_table_hook(in->dib_context, 0, 0x100,
+                                         logical_palette, in->hook_user);
+        }
+    }
+
+    if ((flags & 0x100u) == 0) {
+        decoded = gpm2_pcx_decode_rle(framebuffer, payload, (uint32_t)payload_size,
+                                      xstart, xend, rows, flags, 0, 0);
+        out->decode_calls = 1;
+    }
+    free(payload);
+    if ((flags & 0x80u) != 0) {
+        out->palette_apply_calls = 1;
+        if (in->palette_apply_hook != 0) {
+            in->palette_apply_hook(logical_palette, in->hook_user);
+        }
+    }
+    else if ((flags & 4u) == 0) {
+        out->repaint_calls = 1;
+        out->repaint_args[0] = x;
+        out->repaint_args[1] = y;
+        out->repaint_args[2] = row_width;
+        out->repaint_args[3] = rows;
+        if (in->repaint_hook != 0) {
+            in->repaint_hook(x, y, row_width, rows, in->hook_user);
+        }
+    }
+    (void)decoded;
+    return 1;
+}
+
 int32_t gpm2_ui_window_region_update(int32_t arg1,
                                      int32_t arg2,
                                      const gpm2_ui_window_region_update_in_t *in,
@@ -2918,6 +3129,17 @@ int32_t gpm2_ui_window_region_update(int32_t arg1,
     out->helper411de0_args[3] = 0x280;
     out->helper411de0_args[4] = 0x1cc;
     out->helper411de0_args[5] = arg2;
+    if (in->pcx_draw != 0) {
+        const char *path = 0;
+        if (in->path_hook != 0) {
+            path = in->path_hook(arg1, in->path_user);
+        }
+        if (path != 0) {
+            out->pcx_draw_result = gpm2_ui_pcx_draw411de0(path, 0, 0, 0x280, 0x1cc,
+                                                          (uint32_t)arg2, in->pcx_draw,
+                                                          &out->pcx_draw);
+        }
+    }
     return 1;
 }
 
