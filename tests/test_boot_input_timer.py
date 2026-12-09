@@ -3775,6 +3775,9 @@ def test_race_cars_move_along_the_track(boottrace_process):
     post_tail = [ln for ln in text.splitlines() if "race_lap_post_tail" in ln]
     assert post_tail, "lap completion never reached the ordinary FUN_004972e0 post-lap tail"
     assert any("genuine=postlap" in ln and "rand=" in ln for ln in post_tail), post_tail[:3]
+    assert any("laps=58" in ln for ln in post_tail), (
+        f"post-lap tail did not receive the session race-length byte: {post_tail[:3]}"
+    )
     assert any(
         "ui=1" in ln and "uitext=" in ln and "uicycle=" in ln and "uirestore=1" in ln
         for ln in post_tail

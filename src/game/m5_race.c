@@ -1287,7 +1287,7 @@ int16_t gpm2_race_team_component_threshold_word(const uint8_t *team_record,
     if (team_record == 0 || threshold_table == 0) {
         return 0;
     }
-    return race_record_read_s16(threshold_table, (int32_t)team_record[0] * 0x20);
+    return race_record_read_s16(threshold_table, (int32_t)team_record[0] * 0x20 + 2);
 }
 
 void gpm2_race_late_failure_rolls(gpm2_race_car_wear_t *car,
@@ -10517,6 +10517,107 @@ static int32_t race_raw_wear_base_value(uint8_t *car,
     return result;
 }
 
+static void race_raw_wear_failure_assessment(const uint8_t *car,
+                                             gpm2_race_car_wear_t *wear_view,
+                                             const gpm2_race_raw_wear_in_t *raw_wear,
+                                             uint8_t *raw_component_table,
+                                             const gpm2_race_incident_context_t *incident_context,
+                                             gpm2_rng_t *rng,
+                                             gpm2_race_late_failure_out_t *late_out,
+                                             uint32_t *reliability_flags_out,
+                                             int32_t *reliability_incident_code,
+                                             int32_t *reliability_incident_events,
+                                             int32_t *rand_calls) {
+    uint32_t reliability_flags = 0;
+    int16_t team;
+
+    if (late_out != 0) {
+        memset(late_out, 0, sizeof(*late_out));
+    }
+    if (reliability_flags_out != 0) {
+        *reliability_flags_out = 0;
+    }
+    if (reliability_incident_code != 0) {
+        *reliability_incident_code = 0;
+    }
+    if (reliability_incident_events != 0) {
+        *reliability_incident_events = 0;
+    }
+    if (car == 0 || wear_view == 0 || raw_wear == 0 || rng == 0 ||
+        late_out == 0 || reliability_flags_out == 0 ||
+        reliability_incident_code == 0 || reliability_incident_events == 0 ||
+        rand_calls == 0) {
+        return;
+    }
+
+    if (raw_component_table != 0) {
+        gpm2_race_component_table_view_t table_view;
+        gpm2_race_component_table_view_load(raw_component_table, &table_view);
+        reliability_flags = table_view.flags_84;
+    }
+    else if (raw_wear->reliability != 0) {
+        reliability_flags = raw_wear->reliability->reliability_flags;
+    }
+
+    if (raw_wear->late_failures != 0) {
+        gpm2_race_late_failure_in_t late_in = *raw_wear->late_failures;
+        late_in.reliability_flags = reliability_flags;
+        if (late_in.incident_context == 0) {
+            late_in.incident_context = incident_context;
+        }
+        if (raw_wear->team_records != 0) {
+            team = race_record_read_s16(car, 0x24);
+            if (team >= 0 && team < 13) {
+                const uint8_t *team_record = raw_wear->team_records + (int32_t)team * 0xe78;
+                late_in.team_control_byte = team_record[0x3b];
+                if (raw_wear->threshold_table != 0) {
+                    late_in.threshold_word = gpm2_race_team_component_threshold_word(
+                        team_record + 0x35, raw_wear->threshold_table);
+                }
+            }
+        }
+        if (raw_component_table != 0) {
+            gpm2_race_component_table_view_t table_view;
+            gpm2_race_component_table_view_load(raw_component_table, &table_view);
+            gpm2_race_component_table_fill_assessment_inputs(&table_view, &late_in, 0);
+        }
+        gpm2_race_late_failure_rolls(wear_view, &late_in, rng, late_out);
+        *rand_calls += late_out->rand_calls;
+        reliability_flags = late_out->reliability_flags;
+    }
+
+    if (raw_wear->reliability != 0) {
+        gpm2_race_reliability_assessment_in_t reliability_in = *raw_wear->reliability;
+        gpm2_race_reliability_assessment_out_t reliability_out;
+        reliability_in.reliability_flags = reliability_flags;
+        if (reliability_in.incident_context == 0) {
+            reliability_in.incident_context = incident_context;
+        }
+        if (raw_component_table != 0) {
+            gpm2_race_component_table_view_t table_view;
+            gpm2_race_component_table_view_load(raw_component_table, &table_view);
+            gpm2_race_component_table_fill_assessment_inputs(&table_view, 0, &reliability_in);
+        }
+        gpm2_race_reliability_assessment(wear_view, &reliability_in,
+                                         rng, &reliability_out);
+        *reliability_flags_out = reliability_out.reliability_flags;
+        *reliability_incident_code = reliability_out.incident_code;
+        *reliability_incident_events = reliability_out.incident_events;
+        reliability_flags = reliability_out.reliability_flags;
+    }
+    else {
+        *reliability_flags_out = reliability_flags;
+    }
+
+    if (raw_component_table != 0 &&
+        (raw_wear->late_failures != 0 || raw_wear->reliability != 0)) {
+        gpm2_race_component_table_view_t table_view;
+        gpm2_race_component_table_view_load(raw_component_table, &table_view);
+        table_view.flags_84 = reliability_flags;
+        gpm2_race_component_table_view_store(raw_component_table, &table_view);
+    }
+}
+
 int32_t gpm2_race_lap_completion_core(uint8_t *car,
                                       const gpm2_race_lap_completion_core_in_t *in,
                                       gpm2_race_lap_completion_core_out_t *out) {
@@ -10614,7 +10715,6 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                     out->raw_wear_rand_calls += tail_out.rand_calls;
                 }
                 {
-                    uint32_t reliability_flags = 0;
                     gpm2_race_incident_context_t incident_context_copy;
                     const gpm2_race_incident_context_t *incident_context = 0;
                     if (in->raw_wear->incident_context != 0) {
@@ -10622,43 +10722,13 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                         incident_context_copy.car_index = in->car_index;
                         incident_context = &incident_context_copy;
                     }
-                    if (in->raw_wear->reliability != 0) {
-                        reliability_flags = in->raw_wear->reliability->reliability_flags;
-                    }
-                    if (in->raw_wear->late_failures != 0) {
-                        gpm2_race_late_failure_in_t late_in = *in->raw_wear->late_failures;
-                        late_in.reliability_flags = reliability_flags;
-                        if (late_in.incident_context == 0) {
-                            late_in.incident_context = incident_context;
-                        }
-                        if (raw_component_table != 0) {
-                            gpm2_race_component_table_view_t table_view;
-                            gpm2_race_component_table_view_load(raw_component_table, &table_view);
-                            gpm2_race_component_table_fill_assessment_inputs(&table_view, &late_in, 0);
-                        }
-                        gpm2_race_late_failure_rolls(&wear_view, &late_in, in->rng,
-                                                     &out->raw_late_failure_events);
-                        out->raw_wear_rand_calls += out->raw_late_failure_events.rand_calls;
-                        reliability_flags = out->raw_late_failure_events.reliability_flags;
-                    }
-                    if (in->raw_wear->reliability != 0) {
-                        gpm2_race_reliability_assessment_in_t reliability_in = *in->raw_wear->reliability;
-                        gpm2_race_reliability_assessment_out_t reliability_out;
-                        reliability_in.reliability_flags = reliability_flags;
-                        if (reliability_in.incident_context == 0) {
-                            reliability_in.incident_context = incident_context;
-                        }
-                        if (raw_component_table != 0) {
-                            gpm2_race_component_table_view_t table_view;
-                            gpm2_race_component_table_view_load(raw_component_table, &table_view);
-                            gpm2_race_component_table_fill_assessment_inputs(&table_view, 0, &reliability_in);
-                        }
-                        gpm2_race_reliability_assessment(&wear_view, &reliability_in,
-                                                         in->rng, &reliability_out);
-                        out->raw_reliability_flags = reliability_out.reliability_flags;
-                        out->raw_reliability_incident_code = reliability_out.incident_code;
-                        out->raw_reliability_incident_events = reliability_out.incident_events;
-                    }
+                    race_raw_wear_failure_assessment(car, &wear_view, in->raw_wear,
+                                                     raw_component_table, incident_context,
+                                                     in->rng, &out->raw_late_failure_events,
+                                                     &out->raw_reliability_flags,
+                                                     &out->raw_reliability_incident_code,
+                                                     &out->raw_reliability_incident_events,
+                                                     &out->raw_wear_rand_calls);
                 }
             }
             gpm2_race_wear_view_store(car, &wear_view);
@@ -10890,44 +10960,20 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                         out->raw_wear_rand_calls += tail_out.rand_calls;
                     }
                     {
-                        uint32_t reliability_flags = 0;
-                        if (in->raw_wear->reliability != 0) {
-                            reliability_flags = in->raw_wear->reliability->reliability_flags;
+                        gpm2_race_incident_context_t incident_context_copy;
+                        const gpm2_race_incident_context_t *incident_context = 0;
+                        if (in->raw_wear->incident_context != 0) {
+                            incident_context_copy = *in->raw_wear->incident_context;
+                            incident_context_copy.car_index = in->car_index;
+                            incident_context = &incident_context_copy;
                         }
-                        if (in->raw_wear->late_failures != 0) {
-                            gpm2_race_late_failure_in_t late_in = *in->raw_wear->late_failures;
-                            late_in.reliability_flags = reliability_flags;
-                            if (late_in.incident_context == 0) {
-                                late_in.incident_context = in->raw_wear->incident_context;
-                            }
-                            if (raw_component_table != 0) {
-                                gpm2_race_component_table_view_t table_view;
-                                gpm2_race_component_table_view_load(raw_component_table, &table_view);
-                                gpm2_race_component_table_fill_assessment_inputs(&table_view, &late_in, 0);
-                            }
-                            gpm2_race_late_failure_rolls(&wear_view, &late_in, rng,
-                                                         &out->raw_late_failure_events);
-                            out->raw_wear_rand_calls += out->raw_late_failure_events.rand_calls;
-                            reliability_flags = out->raw_late_failure_events.reliability_flags;
-                        }
-                        if (in->raw_wear->reliability != 0) {
-                            gpm2_race_reliability_assessment_in_t reliability_in = *in->raw_wear->reliability;
-                            gpm2_race_reliability_assessment_out_t reliability_out;
-                            reliability_in.reliability_flags = reliability_flags;
-                            if (reliability_in.incident_context == 0) {
-                                reliability_in.incident_context = in->raw_wear->incident_context;
-                            }
-                            if (raw_component_table != 0) {
-                                gpm2_race_component_table_view_t table_view;
-                                gpm2_race_component_table_view_load(raw_component_table, &table_view);
-                                gpm2_race_component_table_fill_assessment_inputs(&table_view, 0, &reliability_in);
-                            }
-                            gpm2_race_reliability_assessment(&wear_view, &reliability_in,
-                                                             rng, &reliability_out);
-                            out->raw_reliability_flags = reliability_out.reliability_flags;
-                            out->raw_reliability_incident_code = reliability_out.incident_code;
-                            out->raw_reliability_incident_events = reliability_out.incident_events;
-                        }
+                        race_raw_wear_failure_assessment(car, &wear_view, in->raw_wear,
+                                                         raw_component_table, incident_context,
+                                                         rng, &out->raw_late_failure_events,
+                                                         &out->raw_reliability_flags,
+                                                         &out->raw_reliability_incident_code,
+                                                         &out->raw_reliability_incident_events,
+                                                         &out->raw_wear_rand_calls);
                     }
                 }
                 gpm2_race_wear_view_store(car, &wear_view);

@@ -2092,6 +2092,7 @@ typedef struct {
     uint32_t *event_queue;
     int32_t *event_queue_count;
     const uint8_t *team_records;
+    const uint8_t *threshold_table;
     uint8_t *component_tables;
 } gpm2_race_raw_wear_in_t;
 

@@ -3455,6 +3455,16 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0049CC9D, bytes.fromhex("0f bf 05 30 d8 67 00"))
         self.assert_bytes_at_va(0x0049CCA4, bytes.fromhex("83 f8 0b"))
         self.assert_bytes_at_va(0x0049CCCB, bytes.fromhex("83 f8 2f"))
+        # The first failure allowance derives its threshold through team
+        # byte 0x69eb35 times 32, reading signed word 0x69def2 in the
+        # stride-32 table. The team control byte at 0x69eb3b then selects
+        # the AI/player roll widths.
+        self.assert_bytes_at_va(0x0049CCE7, bytes.fromhex("8a 04 85 35 eb 69 00"))
+        self.assert_bytes_at_va(0x0049CCF3, bytes.fromhex("c1 e0 05"))
+        self.assert_bytes_at_va(0x0049CCF6, bytes.fromhex("0f bf 80 f2 de 69 00"))
+        self.assert_bytes_at_va(0x0049CD29, bytes.fromhex("8a 04 85 3b eb 69 00"))
+        self.assert_bytes_at_va(0x0049CD35, bytes.fromhex("85 c0"))
+        self.assert_bytes_at_va(0x0049CD7B, bytes.fromhex("83 f8 01"))
         self.assert_bytes_at_va(0x0049CD06, bytes.fromhex("e8 e5 04 00 00"))
         self.assert_bytes_at_va(0x0049CD42, bytes.fromhex("c1 e0 03"))
         self.assert_bytes_at_va(0x0049CD45, bytes.fromhex("8d 04 40"))

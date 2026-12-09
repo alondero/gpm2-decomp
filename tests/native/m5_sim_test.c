@@ -2565,7 +2565,7 @@ static void test_component_quality_availability(void) {
         memset(team_record,0,sizeof(team_record));
         memset(threshold_table,0,sizeof(threshold_table));
         team_record[0]=2;
-        test_put_s16(threshold_table,2*32,777);
+        test_put_s16(threshold_table,2*32+2,777);
         CHECK(gpm2_race_team_component_threshold_word(team_record,threshold_table)==777);
     }
 }
@@ -5670,6 +5670,107 @@ static void test_wave14_raw_wear_world_components(void) {
         wear_in.post_wear_score=0;
         wear_in.best_lap_sample=0;
     }
+}
+
+static void test_wave14_raw_wear_team_failure_inputs(void) {
+    uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t team_records[13 * GPM2_TEAM_RECORD_BYTES];
+    uint8_t threshold_table[16 * 0x20];
+    uint8_t component_table[0x90];
+    gpm2_race_lap_completion_core_in_t in;
+    gpm2_race_lap_completion_core_out_t out;
+    gpm2_race_raw_wear_in_t wear_in;
+    gpm2_race_base_wear_in_t base_in;
+    gpm2_race_late_failure_in_t late_in;
+    gpm2_race_reliability_assessment_in_t reliability_in;
+    gpm2_rng_t rng;
+    int32_t order;
+    int32_t i;
+
+    memset(&in,0,sizeof(in));
+    in.session_mode=5;
+    in.hook=wave14_lap_hook;
+    in.hook_user=&order;
+    memset(&wear_in,0,sizeof(wear_in));
+    wear_in.session_mode=5;
+    wear_in.base_tyre_wear=5;
+    in.raw_wear=&wear_in;
+    in.rng=&rng;
+
+    memset(team_records,0,sizeof(team_records));
+    memset(threshold_table,0,sizeof(threshold_table));
+    team_records[2*GPM2_TEAM_RECORD_BYTES+0x35]=3;
+    team_records[2*GPM2_TEAM_RECORD_BYTES+0x3b]=0;
+    test_put_s16(threshold_table,3*0x20+2,1000);
+    wear_in.team_records=team_records;
+    wear_in.threshold_table=threshold_table;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=47; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x24,2);
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    memset(&late_in,0,sizeof(late_in));
+    late_in.word_67d830=12;
+    late_in.table_byte_02=10;
+    late_in.threshold_word=0;
+    late_in.team_control_byte=1;
+    wear_in.late_failures=&late_in;
+    gpm2_msvc_srand(&rng,73);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK(out.raw_wear_rand_calls==2);
+    CHECK(out.raw_late_failure_events.failure9_events==1);
+    CHECK((out.raw_late_failure_events.reliability_flags&0x20u)!=0);
+    wear_in.late_failures=0;
+    wear_in.threshold_table=0;
+
+    memset(&base_in,0,sizeof(base_in));
+    base_in.tyre_type=8;
+    base_in.wear_rate=90;
+    base_in.session_mode=5;
+    wear_in.base_input=&base_in;
+    memset(&reliability_in,0,sizeof(reliability_in));
+    reliability_in.session_kind=5;
+    wear_in.reliability=&reliability_in;
+    memset(component_table,0,sizeof(component_table));
+    for (i=0;i<19;i++) {
+        component_table[i]=10;
+        test_put_s16(component_table,0x2e+i*2,30);
+    }
+    test_put_s16(component_table,0x16,1);
+    test_put_s16(component_table,0x18,1);
+    test_put_s16(component_table,0x1a,90);
+    test_put_s16(component_table,0x2c,50);
+    test_put_u32(component_table,0x84,2);
+    wear_in.component_table=component_table;
+
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x24,2);
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK((out.raw_reliability_flags&2u)!=0);
+    CHECK((out.raw_reliability_flags&0x80u)==0);
+    CHECK(test_u32_at(component_table,0x84)==2u);
+
+    test_put_s16(component_table,0x16,0);
+    memset(car,0,sizeof(car));
+    car[0x21]=1; car[0x511]=1; car[0x517+3]=8; car[0x519+3]=50;
+    car[0x72]=0x17; car[0x5a1]=90; car[0x70]=0x17; car[0x7e]=10;
+    test_put_s16(car,0x24,2);
+    test_put_s16(car,0x06,8); test_put_s16(car,0x1e,60);
+    test_put_s16(car,0x4e4,1); test_put_s16(car,0x4e6,10);
+    gpm2_msvc_srand(&rng,1);
+    order=0;
+    CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
+    CHECK((out.raw_reliability_flags&0x82u)==0x82u);
+    CHECK((test_u32_at(component_table,0x84)&0x82u)==0x82u);
 }
 
 static void test_wave14_lap_finish_check(void) {
@@ -22402,6 +22503,7 @@ int main(void) {
     test_best_lap_sample_update();
     test_wave14_lap_completion_core();
     test_wave14_raw_wear_world_components();
+    test_wave14_raw_wear_team_failure_inputs();
     test_wave14_fastest_lap_update();
     test_wave14_compose_fastest_car_index_injected();
     test_wave14_lap_completion_compose();

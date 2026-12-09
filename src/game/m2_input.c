@@ -10519,6 +10519,8 @@ static void gpm2_boot_race_tick(void) {
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         static gpm2_race_ordering_message_in_t incident_ordering_in;
         static gpm2_race_incident_context_t raw_incident_context;
+        static gpm2_race_late_failure_in_t raw_late_failure_in;
+        static gpm2_race_reliability_assessment_in_t raw_reliability_in;
         static gpm2_race_post_lap_ui_in_t lap_post_tail_ui;
         static char incident_message_format[256];
         static char lap_title_resource[256];
@@ -10562,7 +10564,15 @@ static void gpm2_boot_race_tick(void) {
         raw_incident_context.ordering_message = &incident_ordering_in;
         raw_incident_context.team_records = &gpm2_input.team_records[0][0];
         raw_incident_context.team_count = GPM2_TEAM_RECORD_SLOTS;
+        memset(&raw_late_failure_in, 0, sizeof(raw_late_failure_in));
+        raw_late_failure_in.word_67d830 = (int16_t)gpm2_input.word67d830;
+        raw_late_failure_in.lap_trigger_source = (uint8_t)gpm2_input.word66d188;
+        memset(&raw_reliability_in, 0, sizeof(raw_reliability_in));
+        raw_reliability_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
         raw_wear_in.incident_context = &raw_incident_context;
+        raw_wear_in.threshold_table = &gpm2_input.track_table[0];
+        raw_wear_in.late_failures = &raw_late_failure_in;
+        raw_wear_in.reliability = &raw_reliability_in;
         lap_core_in.raw_wear = &raw_wear_in;
         memset(&lap_finish_in, 0, sizeof(lap_finish_in));
         lap_finish_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
@@ -10619,6 +10629,7 @@ static void gpm2_boot_race_tick(void) {
             gpm2_input.byte66d40a == 0 && gpm2_boot_message_mode_word() == 0;
         lap_fastest_in.network_flags = gpm2_input.word66e508;
         lap_fastest_in.state = &gpm2_input.race_fastest_state;
+        lap_fastest_in.raw_wear = &raw_wear_in;
         lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
         memset(&lap_post_tail_source, 0, sizeof(lap_post_tail_source));
         lap_post_tail_source.driver_records = &gpm2_input.driver_records[0][0];
@@ -10923,10 +10934,11 @@ static void gpm2_boot_race_tick(void) {
                           out.scan_lap_completion_events);
     }
     if (out.lap_post_tail_calls != 0) {
-        gpm2_input_tracef("race_lap_post_tail tick=%d calls=%d rand=%d desire=%d pit=%d safety=%d end=%d ui=%d uitext=%d uicycle=%d uirestore=%d genuine=postlap",
+        gpm2_input_tracef("race_lap_post_tail tick=%d calls=%d rand=%d laps=%d desire=%d pit=%d safety=%d end=%d ui=%d uitext=%d uicycle=%d uirestore=%d genuine=postlap",
                           gpm2_input.race_tick_count,
                           out.lap_post_tail_calls,
                           out.lap_post_tail_rand_calls,
+                          (int32_t)gpm2_input.word66d188,
                           out.lap_post_tail_desire_raises,
                           out.lap_post_tail_pit_schedules,
                           out.lap_post_tail_safety_events,
@@ -11451,8 +11463,7 @@ static void gpm2_boot_race_session_setup(void) {
     }
     /* The genuine grid composition: TTD five-word-group spatial seeding
      * plus pit schedule, fuel and first-tyre initialisation, with the
-     * documented session lap count (Melbourne race distance modelled
-     * 58 laps - controlled input), all-AI team controls. */
+     * fixture session lap count carried in byte 0x0066d188. */
     memset(gpm2_input.race_zero_flags, 0, sizeof(gpm2_input.race_zero_flags));
     memset(gpm2_input.race_driver_collision_bytes, 0, sizeof(gpm2_input.race_driver_collision_bytes));
     /* FUN_0050add0 invokes FUN_0051f7a0 only outside race mode. In race
@@ -11467,7 +11478,7 @@ static void gpm2_boot_race_session_setup(void) {
         gpm2_input.race_prev_clock_total = -1;
         gpm2_race_seed_grid_and_initialize_cars(gpm2_input.race_cars,
                                                 gpm2_input.race_track.ttd_words,
-                                                58, team_controls, 0, 0, 1, 1,
+                                                (int32_t)gpm2_input.word66d188, team_controls, 0, 0, 1, 1,
                                                 &gpm2_input.race_rng, &seed);
     /* Test-harness seam (shell only, not faithful logic): when
      * GPM2_BOOT_TEST_LAPS is set the lap target word is overridden in
@@ -14280,6 +14291,7 @@ static void gpm2_boot_race_announcement_action(void) {
         }
         gpm2_input_tracef("race_announcement_accept dword69c994=%u target=FUN_004a4ed0",
                           gpm2_input.dword69c994);
+        gpm2_input.word66d188 = 58;
         gpm2_boot_transport_options_entry();
         gpm2_input.byte66dc37 = 1;
         gpm2_input_tracef("write_session_type byte66dc37=1");
