@@ -3131,6 +3131,109 @@ static void gpm2_control_sprite_blit_fixed(int32_t sprite, int32_t x, int32_t y,
     gpm2_control_sprite_blit_mode(sprite, x, y, width, height, source, 1, background);
 }
 
+static uint8_t gpm2_control_icon_staging[0x3c * 0x2c];
+
+static void gpm2_boot_control_record_write32(uint8_t *record, uint32_t offset, int32_t value) {
+    memcpy(record + offset, &value, sizeof(value));
+}
+
+static void gpm2_boot_control_icon_sprite_input(const uint8_t *sheet,
+                                                uint32_t sheet_size,
+                                                uint8_t *framebuffer,
+                                                const gpm2_ui_palette_entry_probe_in_t *palette_probe,
+                                                gpm2_ui_blit_in_t *blit_in,
+                                                gpm2_ui_sprite_draw_in_t *sprite_in) {
+    memset(blit_in, 0, sizeof(*blit_in));
+    blit_in->framebuffer_base_6dd4f4 = framebuffer;
+    blit_in->framebuffer_size = GPM2_SCREEN_WIDTH * GPM2_PAINT_ROWS;
+    blit_in->source_base = gpm2_control_icon_staging;
+    blit_in->source_size = sizeof(gpm2_control_icon_staging);
+    memset(sprite_in, 0, sizeof(*sprite_in));
+    sprite_in->screen_base_6b75f0 = framebuffer;
+    sprite_in->screen_size = GPM2_SCREEN_WIDTH * GPM2_PAINT_ROWS;
+    sprite_in->sprite_base = sheet;
+    sprite_in->sprite_size = sheet_size;
+    sprite_in->remap_6bd6e0 = gpm2_panel_remap;
+    sprite_in->remap_size = sizeof(gpm2_panel_remap);
+    sprite_in->staging_6ba800 = gpm2_control_icon_staging;
+    sprite_in->staging_size = sizeof(gpm2_control_icon_staging);
+    sprite_in->blit = blit_in;
+    sprite_in->palette_probe = palette_probe;
+}
+
+/* Boot-shell adapter for reconstructed FUN_0044ac50. The shell keeps its
+ * event-facing controls in a C struct, so the three oracle record fields used
+ * by the helper are copied into the byte-pinned 64-byte record layout before
+ * dispatch. Sprite compositing and rectangle presentation then run through
+ * the genuine m5_ui seams. */
+static int32_t gpm2_boot_control_icon_draw44ac50(int32_t index, uint32_t flags) {
+    gpm2_input_control_t *control;
+    uint8_t record[64];
+    uint8_t *framebuffer;
+    const uint8_t *active_sheet;
+    const uint8_t *workspace_sheet;
+    gpm2_ui_blit_in_t active_blit;
+    gpm2_ui_blit_in_t workspace_blit;
+    gpm2_ui_sprite_draw_in_t active_sprite;
+    gpm2_ui_sprite_draw_in_t workspace_sprite;
+    gpm2_ui_window_blit_in_t window_blit;
+    gpm2_ui_palette_entry_probe_in_t palette_probe;
+    gpm2_ui_control_icon_draw_in_t icon_in;
+    gpm2_ui_control_icon_draw_out_t icon_out;
+    uint8_t palette[256 * 4];
+    int32_t metadata;
+    int32_t doubled;
+    int32_t sprite;
+    int32_t pressed;
+    int32_t workspace;
+    if (index < 0 || index == GPM2_CONTROL_SENTINEL || index >= gpm2_input.control_count ||
+        gpm2_input.state == 0 || gpm2_input.state->platform == 0) {
+        return -1;
+    }
+    control = &gpm2_input.controls[index];
+    framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+    active_sheet = (const uint8_t *)gpm2_input.state->allocations[1].pointer;
+    workspace_sheet = (const uint8_t *)gpm2_input.state->allocations[2].pointer;
+    if (framebuffer == 0 || active_sheet == 0 || workspace_sheet == 0) return -1;
+    metadata = control->id;
+    doubled = metadata * 2;
+    sprite = doubled;
+    if (sprite < 0) {
+        sprite += 2;
+        sprite = -sprite;
+    }
+    pressed = (flags & 0x40u) != 0u;
+    if (!pressed) sprite++;
+    workspace = doubled < 0;
+    gpm2_input_tracef("control_icon44ac50 index=%d metadata=%d sprite=%d x=%d y=%d source=%s pressed=%d",
+                      index, metadata, sprite, control->left, control->top,
+                      workspace ? "workspace" : "active", pressed ? 1 : 0);
+    gpm2_panel_load_remaps();
+    memset(palette, 0, sizeof(palette));
+    gpm2_platform_get_palette(gpm2_input.state->platform, palette);
+    memset(&palette_probe, 0, sizeof(palette_probe));
+    palette_probe.palette_713cf4 = gpm2_input.dword713cf4;
+    palette_probe.pe_red = palette[0x68 * 4 + 2];
+    memset(record, 0, sizeof(record));
+    gpm2_boot_control_record_write32(record, 4, control->left);
+    gpm2_boot_control_record_write32(record, 8, control->top);
+    gpm2_boot_control_record_write32(record, 0x2c, control->id);
+    gpm2_boot_control_icon_sprite_input(active_sheet,
+                                        gpm2_input.state->allocations[1].size,
+                                        framebuffer, &palette_probe, &active_blit, &active_sprite);
+    gpm2_boot_control_icon_sprite_input(workspace_sheet,
+                                        gpm2_input.state->allocations[2].size,
+                                        framebuffer, &palette_probe, &workspace_blit, &workspace_sprite);
+    memset(&window_blit, 0, sizeof(window_blit));
+    gpm2_boot_window_blit_input4f8630(&window_blit);
+    memset(&icon_in, 0, sizeof(icon_in));
+    icon_in.control_records = record;
+    icon_in.active_sprite_draw = &active_sprite;
+    icon_in.workspace_sprite_draw = &workspace_sprite;
+    icon_in.window_blit = &window_blit;
+    return gpm2_ui_control_icon_draw(0, flags, &icon_in, &icon_out);
+}
+
 static void gpm2_control_text_draw(const char *text, int32_t x, int32_t y, uint8_t colour) {
     const uint8_t *font = gpm2_m3_static_buffer(10);
     uint8_t *screen;
@@ -3235,23 +3338,17 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
             int32_t metadata = control->id;
             int32_t base_sprite = metadata * 2;
             int32_t icon = base_sprite;
-            const uint8_t *sheet;
             const char *source_name;
             if (icon < 0) {
                 icon += 2;
                 icon = -icon;
             }
-            if ((flags & 0x40) == 0) {
-                icon++;
-            }
-            sheet = base_sprite < 0 ?
-                (const uint8_t *)gpm2_input.state->allocations[2].pointer :
-                (const uint8_t *)gpm2_input.state->allocations[1].pointer;
+            icon++;
             source_name = base_sprite < 0 ? "workspace" : "active";
-            gpm2_input_tracef("type11_icon index=%d metadata=%d sprite=%d x=%d y=%d source=%s pressed=%d",
+            gpm2_input_tracef("type11_icon index=%d metadata=%d sprite=%d x=%d y=%d source=%s pressed=0",
                               index, metadata, icon, control->left, control->top,
-                              source_name, (flags & 0x40) != 0 ? 1 : 0);
-            gpm2_control_sprite_blit(icon, control->left, control->top, 0x3c, 0x2c, sheet, 1);
+                              source_name);
+            (void)gpm2_boot_control_icon_draw44ac50(index, 0);
             if (gpm2_input.active_control == index && index != 0) {
                 int32_t overlay_cell = (flags & 0x40) != 0 ? 0 : 1;
                 gpm2_input_tracef("type11_focus index=%d cell=%d x=%d y=%d state=%s",
@@ -4129,8 +4226,9 @@ static void gpm2_boot_main_interface_dropdown(int32_t control_index, int32_t men
     base = gpm2_main_interface_resource_bases[menu_index];
     gpm2_input_tracef("main_interface_dropdown FUN_0044a170 control=%d menu=%d items=%d base=%d",
                       control_index, menu_index, count, base);
-    gpm2_input_tracef("main_interface_dropdown_helper FUN_0044ac50 control=%d arg=66 controlled=1",
+    gpm2_input_tracef("main_interface_dropdown_helper FUN_0044ac50 control=%d arg=66",
                       control_index);
+    (void)gpm2_boot_control_icon_draw44ac50(control_index, 0x42);
     for (row = 0; row < count; row++) {
         const char *text = gpm2_main_interface_menu_text[menu_index][row];
         int32_t measured;
@@ -4202,12 +4300,13 @@ static void gpm2_boot_main_interface_dropdown(int32_t control_index, int32_t men
 
 /* FUN_0044ac00 close helper: when the mode-10 panel draw callback is the
  * dropdown painter the oracle closes the panel through FUN_00406e20(0) and
- * re-enables the originating toolbar control through FUN_0044ac50(control,2).
- * The control repaint itself remains a controlled rendering boundary. */
+ * redraws/presents the originating toolbar control through
+ * FUN_0044ac50(control,2). */
 static void gpm2_boot_main_interface_dropdown_close(void) {
-    gpm2_input_tracef("main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=%d arg=2 controlled=1",
+    gpm2_input_tracef("main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=%d arg=2",
                       gpm2_input.dropdown_control697444);
     gpm2_panel_close(0);
+    (void)gpm2_boot_control_icon_draw44ac50(gpm2_input.dropdown_control697444, 2);
 }
 
 /* FUN_00453c40 Car Internals entry prelude. The oracle copies six data

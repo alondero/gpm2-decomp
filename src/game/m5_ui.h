@@ -946,6 +946,38 @@ int32_t gpm2_ui_sprite_draw(int32_t image,
                             const gpm2_ui_sprite_draw_in_t *in,
                             gpm2_ui_sprite_draw_out_t *out);
 
+typedef struct {
+    const uint8_t *control_records;
+    const gpm2_ui_sprite_draw_in_t *active_sprite_draw;
+    const gpm2_ui_sprite_draw_in_t *workspace_sprite_draw;
+    const gpm2_ui_window_blit_in_t *window_blit;
+} gpm2_ui_control_icon_draw_in_t;
+
+typedef struct {
+    int32_t x;
+    int32_t y;
+    int32_t metadata;
+    int32_t doubled_metadata;
+    int32_t sprite;
+    int32_t workspace_source;
+    int32_t pressed;
+    int32_t present;
+    int32_t sprite_draw_calls;
+    int32_t sprite_draw_result;
+    gpm2_ui_sprite_draw_out_t sprite_draw;
+    int32_t rectangle_calls;
+    gpm2_ui_rectangle_forward_out_t rectangle;
+} gpm2_ui_control_icon_draw_out_t;
+
+/* FUN_0044ac50 reconstructed dropdown-origin large-control icon redraw.
+   Oracle control records are 64 bytes wide: x/y live at +4/+8 and the
+   signed image metadata lives at +0x2c. Bit 0x40 suppresses the normal-state
+   sprite increment; bit 2 presents the 60x44 rectangle through FUN_0044d6a0. */
+int32_t gpm2_ui_control_icon_draw(int32_t control_index,
+                                  uint32_t flags,
+                                  const gpm2_ui_control_icon_draw_in_t *in,
+                                  gpm2_ui_control_icon_draw_out_t *out);
+
 typedef void (*gpm2_ui_helper408280_hook)(int32_t arg, void *user);
 typedef struct{int8_t *mode_6e8ef0;uint8_t *color_6dd4f8;uint32_t *field_6e8eec;uint32_t *field_6be744;const uint8_t *source_6e8b00;uint8_t *dest_7153fc;uint32_t flags_71508c;const gpm2_ui_window_blit_in_t *window_blit;gpm2_ui_helper408280_hook helper408280_hook;void *helper408280_user;}gpm2_ui_mode_activate_in_t;
 typedef struct{int32_t entered;int32_t helper408280_calls;int32_t helper407980_calls;int32_t rectangle_calls;gpm2_ui_rectangle_forward_out_t rectangle;}gpm2_ui_mode_activate_out_t;

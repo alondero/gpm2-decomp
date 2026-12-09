@@ -13571,6 +13571,73 @@ static void test_wave93_sprite_draw(void) {
     CHECK(gpm2_ui_sprite_draw(0, 0, 0, 1, 1, 0x6000, &in, &out) == 1);
 }
 
+static void test_control_icon_draw44ac50_record_layout(void) {
+    static uint8_t records[128];
+    static uint8_t screen[640 * 460];
+    static uint8_t framebuffer[640 * 460];
+    static uint8_t active_sheet[0x3c * 0x2c * 8];
+    static uint8_t workspace_sheet[0x3c * 0x2c * 8];
+    static uint8_t remap[0x1000];
+    static uint8_t staging[0x3c * 0x2c];
+    gpm2_ui_blit_in_t blit_in;
+    gpm2_ui_sprite_draw_in_t active_sprite;
+    gpm2_ui_sprite_draw_in_t workspace_sprite;
+    gpm2_ui_control_icon_draw_in_t in;
+    gpm2_ui_control_icon_draw_out_t out;
+
+    memset(records, 0, sizeof(records));
+    memset(screen, 0, sizeof(screen));
+    memset(framebuffer, 0, sizeof(framebuffer));
+    memset(active_sheet, 0, sizeof(active_sheet));
+    memset(workspace_sheet, 0, sizeof(workspace_sheet));
+    memset(remap, 0, sizeof(remap));
+    memset(staging, 0, sizeof(staging));
+    memset(&blit_in, 0, sizeof(blit_in));
+    memset(&active_sprite, 0, sizeof(active_sprite));
+    memset(&in, 0, sizeof(in));
+    blit_in.framebuffer_base_6dd4f4 = framebuffer;
+    blit_in.framebuffer_size = sizeof(framebuffer);
+    blit_in.source_base = staging;
+    blit_in.source_size = sizeof(staging);
+    active_sprite.screen_base_6b75f0 = screen;
+    active_sprite.screen_size = sizeof(screen);
+    active_sprite.sprite_base = active_sheet;
+    active_sprite.sprite_size = sizeof(active_sheet);
+    active_sprite.remap_6bd6e0 = remap;
+    active_sprite.remap_size = sizeof(remap);
+    active_sprite.staging_6ba800 = staging;
+    active_sprite.staging_size = sizeof(staging);
+    active_sprite.blit = &blit_in;
+    workspace_sprite = active_sprite;
+    workspace_sprite.sprite_base = workspace_sheet;
+    workspace_sprite.sprite_size = sizeof(workspace_sheet);
+    in.control_records = records;
+    in.active_sprite_draw = &active_sprite;
+    in.workspace_sprite_draw = &workspace_sprite;
+
+    test_put_u32(records, 64 + 4, 3);
+    test_put_u32(records, 64 + 8, 2);
+    test_put_u32(records, 64 + 0x2c, (uint32_t)-2);
+    memset(&out, 0xff, sizeof(out));
+    CHECK(gpm2_ui_control_icon_draw(1, 2, &in, &out) == 1);
+    CHECK(out.x == 3 && out.y == 2 && out.metadata == -2);
+    CHECK(out.doubled_metadata == -4 && out.sprite == 3);
+    CHECK(out.workspace_source == 1 && out.pressed == 0 && out.present == 1);
+    CHECK(out.sprite_draw_calls == 1 && out.sprite_draw_result == 1);
+    CHECK(out.rectangle_calls == 1);
+    CHECK(out.rectangle.helper44d6a0_args[0] == 3 && out.rectangle.helper44d6a0_args[1] == 2);
+    CHECK(out.rectangle.helper44d6a0_args[2] == 0x3c && out.rectangle.helper44d6a0_args[3] == 0x2c);
+
+    test_put_u32(records, 4, 10);
+    test_put_u32(records, 8, 20);
+    test_put_u32(records, 0x2c, 2);
+    memset(&out, 0xff, sizeof(out));
+    CHECK(gpm2_ui_control_icon_draw(0, 0x40, &in, &out) == 1);
+    CHECK(out.x == 10 && out.y == 20 && out.metadata == 2);
+    CHECK(out.doubled_metadata == 4 && out.sprite == 4);
+    CHECK(out.workspace_source == 0 && out.pressed == 1 && out.present == 0);
+}
+
 static void test_wave105_border_draw(void) {
  gpm2_ui_border_draw_in_t in;gpm2_ui_border_draw_out_t out;gpm2_ui_line_draw_in_t line_in;
  memset(&in,0,sizeof(in));memset(&line_in,0,sizeof(line_in));line_in.horizontal_result=0x101;line_in.vertical_result=0x202;in.line_draw=&line_in;
@@ -23443,6 +23510,7 @@ int main(void) {
     test_wave95_palette_entry_probe();
     test_wave94_blit();
     test_wave93_sprite_draw();
+    test_control_icon_draw44ac50_record_layout();
     test_wave205_network_progress_paint();
     test_wave204_network_timer_chain();
     test_wave203_network_setup_helpers();

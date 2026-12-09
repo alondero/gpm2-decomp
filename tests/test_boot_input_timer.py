@@ -1092,6 +1092,9 @@ def test_main_interface_dropdown_creation_geometry(boottrace_process):
         [
             "main_interface_action_case case=1 target=FUN_0044a170 first=1 second=0 callback=FUN_0040b450",
             "main_interface_dropdown FUN_0044a170 control=1 menu=0 items=7 base=9560",
+            "main_interface_dropdown_helper FUN_0044ac50 control=1 arg=66",
+            "control_icon44ac50 index=1 metadata=0 sprite=0 x=490 y=152 source=active pressed=1",
+            "race_message_present52e910 x=490 y=152 width=60 height=44 genuine=FUN_004f8630",
             "main_interface_dropdown_item menu=0 index=0 id=9560 text='Car Internals' width=95",
             "main_interface_dropdown_item menu=0 index=6 id=9566 text='Manufacturing' width=102",
             "main_interface_dropdown_measure menu=0 width=102 separators=0 height=112 x=490 y=196",
@@ -1141,7 +1144,7 @@ def test_main_interface_dropdown_mouse_row_accept(boottrace_process):
         [
             "main_interface_dropdown_action FUN_0044a6e0 active=2 selector=2 state=4",
             "main_interface_dropdown_accept row=2 menu=0",
-            "main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=1 arg=2 controlled=1",
+            "main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=1 arg=2",
             "panel_close FUN_00406e20 flags=0 mode=11",
             "main_interface_menu_select FUN_0040b450 row=2 menu=0",
             "main_interface_menu_case case=0 target=FUN_00453970 row=2",
@@ -1171,7 +1174,7 @@ def test_main_interface_dropdown_escape_cancels_without_selection(boottrace_proc
         [
             "main_interface_dropdown_action FUN_0044a6e0 active=12 selector=24 state=0",
             "main_interface_dropdown_key type=24 highlight=-1",
-            "main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=1 arg=2 controlled=1",
+            "main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=1 arg=2",
             "panel_close FUN_00406e20 flags=0 mode=11",
             "bitmap4082b0_bitblt direction=restore x=0 y=0 width=640 height=460",
             "bitmap4082b0_delete_dc",
@@ -1180,6 +1183,31 @@ def test_main_interface_dropdown_escape_cancels_without_selection(boottrace_proc
             "palette_realize411de0",
             "race_message_present52e910 x=0 y=0 width=640 height=459 genuine=FUN_004f8630",
             "window_blit_releasedc4f8630",
+            "main_interface_menu_select FUN_0040b450 row=-1 menu=0 cancel=1",
+        ],
+    )
+
+
+def test_main_interface_dropdown_close_redraws_origin_icon_through_window_blit(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+
+    post_key(hwnd, WM_KEYDOWN, 0x1B)
+    wait_for_trace(TRACE, "panel_key_match index=12 type=24 key=16411", process)
+    post_key(hwnd, WM_KEYUP, 0x1B)
+    lines = wait_for_trace(TRACE, "main_interface_menu_select FUN_0040b450 row=-1 menu=0 cancel=1", process)
+    assert_ordered(
+        lines,
+        [
+            "main_interface_dropdown_close FUN_0044ac00 restore=FUN_0044ac50 control=1 arg=2",
+            "panel_close FUN_00406e20 flags=0 mode=11",
+            "race_message_present52e910 x=0 y=0 width=640 height=459 genuine=FUN_004f8630",
+            "control_icon44ac50 index=1 metadata=0 sprite=1 x=490 y=152 source=active pressed=0",
+            "race_message_present52e910 x=490 y=152 width=60 height=44 genuine=FUN_004f8630",
             "main_interface_menu_select FUN_0040b450 row=-1 menu=0 cancel=1",
         ],
     )
@@ -7503,10 +7531,10 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "type11_focus index=15 cell=1 x=140 y=200 state=normal",
             "type11_present index=15 x=140 y=200 width=60 height=44",
             "control_redraw index=16 type=11 flags=64 sprite=0 image=0",
-            "type11_icon index=16 metadata=-2 sprite=2 x=210 y=200 source=workspace pressed=1",
+            "type11_icon index=16 metadata=-2 sprite=3 x=210 y=200 source=workspace pressed=0",
             "type11_present index=16 x=210 y=200 width=60 height=44",
             "control_redraw index=15 type=11 flags=64 sprite=0 image=0",
-            "type11_icon index=15 metadata=3 sprite=6 x=140 y=200 source=active pressed=1",
+            "type11_icon index=15 metadata=3 sprite=7 x=140 y=200 source=active pressed=0",
             "type11_focus index=15 cell=0 x=140 y=200 state=pressed",
             "type11_present index=15 x=140 y=200 width=60 height=44",
             "control_redraw index=17 type=17 flags=0 sprite=7 image=1",

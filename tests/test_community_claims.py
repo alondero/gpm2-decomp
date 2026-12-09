@@ -186,6 +186,27 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004158D2, bytes.fromhex("68 20 5b 41 00"))
         self.assert_bytes_at_va(0x004158D7, bytes.fromhex("68 b0 59 41 00"))
 
+    def test_fun_0044ac50_icon_redraw_bytes(self):
+        # The dropdown-origin large-control redraw reads x/y/metadata through
+        # the 64-byte control stride, doubles the metadata, folds negative
+        # values with +2/negate, increments only when flags bit 0x40 is clear,
+        # draws a 60x44 sprite, and presents that rectangle when bit 2 is set.
+        self.assert_bytes_at_va(0x0044AC50, bytes.fromhex(
+            "55 8b ec 83 ec 0c 53 56 57 8b 45 08 c1 e0 06 8b 80 74 2f 69 00 89 45 f8 8b 45 08 c1 e0 06 8b 80"
+            "78 2f 69 00 89 45 f4 8b 45 08 c1 e0 06 8b 80 9c 2f 69 00 03 c0 89 45 fc 8b 45 fc a3 08 fb 6d 00"
+            "83 3d 08 fb 6d 00 00 0f 8d 13 00 00 00 83 05 08 fb 6d 00 02 a1 08 fb 6d 00 f7 d8 a3 08 fb 6d 00"
+            "f6 45 0c 40 0f 84 05 00 00 00 e9 06 00 00 00 ff 05 08 fb 6d 00 83 7d fc 00 0f 8c 25 00 00 00 a1"
+            "6c 2f 69 00 50 6a 2c 6a 3c 8b 45 f4 50 8b 45 f8 50 a1 08 fb 6d 00 50 e8 04 eb fb ff 83 c4 18 e9"
+            "20 00 00 00 a1 78 73 6f 00 50 6a 2c 6a 3c 8b 45 f4 50 8b 45 f8 50 a1 08 fb 6d 00 50 e8 df ea fb"
+            "ff 83 c4 18 f6 45 0c 02 0f 84 14 00 00 00 6a 2c 6a 3c 8b 45 f4 50 8b 45 f8 50 e8 71 29 00 00 83"
+            "c4 10 5f 5e 5b c9 c3"
+        ))
+
+    def test_type11_redraw_invokes_icon_helper_unpressed(self):
+        # The type-11 branch of FUN_0044eb90 always invokes FUN_0044ac50 with
+        # a zero flags argument; the pressed visual overlay is separate.
+        self.assert_bytes_at_va(0x0044EFDA, bytes.fromhex("6a 00 8b 45 08 50 e8 6b bc ff ff"))
+
     def test_row3_spinner_mutation_evidence(self):
         # The control creation id is the metadata: FUN_0044e240 loads argument
         # one and writes it into the control record at +0x2c.

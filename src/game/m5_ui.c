@@ -2114,6 +2114,54 @@ int32_t gpm2_ui_sprite_draw(int32_t image,
     return 1;
 }
 
+int32_t gpm2_ui_control_icon_draw(int32_t control_index,
+                                  uint32_t flags,
+                                  const gpm2_ui_control_icon_draw_in_t *in,
+                                  gpm2_ui_control_icon_draw_out_t *out) {
+    const uint8_t *record;
+    const gpm2_ui_sprite_draw_in_t *sprite_in;
+    int32_t sprite;
+    int32_t doubled;
+    int32_t result;
+    if (out != 0) memset(out, 0, sizeof(*out));
+    if (in == 0 || out == 0 || in->control_records == 0 ||
+        control_index < 0 || control_index >= GPM2_UI_CONTROL_MAX_ENTRIES) {
+        return -1;
+    }
+    record = in->control_records + (uint32_t)control_index * 64u;
+    out->x = (int32_t)ui_record_read_u32(record, 4);
+    out->y = (int32_t)ui_record_read_u32(record, 8);
+    out->metadata = (int32_t)ui_record_read_u32(record, 0x2c);
+    doubled = ui_i32_add(out->metadata, out->metadata);
+    out->doubled_metadata = doubled;
+    sprite = doubled;
+    if (sprite < 0) {
+        sprite = -ui_i32_add(sprite, 2);
+    }
+    out->pressed = (flags & 0x40u) != 0u;
+    if (!out->pressed) {
+        sprite = ui_i32_add(sprite, 1);
+    }
+    out->sprite = sprite;
+    out->workspace_source = doubled < 0;
+    sprite_in = out->workspace_source ? in->workspace_sprite_draw : in->active_sprite_draw;
+    if (sprite_in == 0) return -1;
+    out->sprite_draw_calls = 1;
+    result = gpm2_ui_sprite_draw(sprite, out->x, out->y, 0x3c, 0x2c,
+                                 out->workspace_source ? 0x006f7378u : 0x00692f6cu,
+                                 sprite_in, &out->sprite_draw);
+    out->sprite_draw_result = result;
+    if (result < 0) return -1;
+    if ((flags & 2u) != 0u) {
+        out->present = 1;
+        out->rectangle_calls = 1;
+        result = gpm2_ui_rectangle_forward(out->x, out->y, 0x3c, 0x2c,
+                                           in->window_blit, &out->rectangle);
+        if (result < 0) return -1;
+    }
+    return 1;
+}
+
 static int32_t ui_fill_rect_valid(int32_t x, int32_t y,
                                   int32_t width_delta, int32_t height_delta,
                                   uint32_t size) {
