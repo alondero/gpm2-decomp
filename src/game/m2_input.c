@@ -10257,6 +10257,8 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_driver_speed_in_t speed_in;
     static gpm2_race_mode4_predispatch_in_t mode4_in;
     static gpm2_race_post_collision_in_t post_collision_in;
+    static gpm2_race_ordering_message_in_t post_ordering_in;
+    static char post_ordering_format[256];
     static int32_t post_collision_inputs_traced;
     in.active_car_count = gpm2_boot_race_active_car_count();
     memset(&scan, 0, sizeof(scan));
@@ -10391,11 +10393,30 @@ static void gpm2_boot_race_tick(void) {
     normal_in.movement_pace_valid = 1;
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
+    post_ordering_format[0] = 0;
+    if (gpm2_input.state != 0) {
+        gpm2_boot_message_resource_string52e910(0x230e, post_ordering_format,
+                                                sizeof(post_ordering_format),
+                                                gpm2_input.state->platform);
+    }
+    memset(&post_ordering_in, 0, sizeof(post_ordering_in));
+    post_ordering_in.cars_flat = &gpm2_input.race_cars[0][0];
+    post_ordering_in.driver_records = &gpm2_input.driver_records[0][0];
+    post_ordering_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+    post_ordering_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+    post_ordering_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+    post_ordering_in.message_format = post_ordering_format[0] != 0 ? post_ordering_format : 0;
+    post_ordering_in.radio_log = gpm2_input.race_radio_log646080;
+    post_ordering_in.radio_position_word = &gpm2_input.race_radio_position67dbd4;
     memset(&post_collision_in, 0, sizeof(post_collision_in));
     post_collision_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
     post_collision_in.threshold = gpm2_input.race_movement_threshold;
     post_collision_in.driver_records = &gpm2_input.driver_records[0][0];
     post_collision_in.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
+    post_collision_in.commentary = &commentary_in;
+    post_collision_in.ordering_message = &post_ordering_in;
+    post_collision_in.team_records = &gpm2_input.team_records[0][0];
+    post_collision_in.team_count = GPM2_TEAM_RECORD_SLOTS;
     post_collision_in.overtake_in_progress = &gpm2_input.race_overtake_in_progress;
     post_collision_in.zero_flags = gpm2_input.race_zero_flags;
     normal_in.post_collision = &post_collision_in;

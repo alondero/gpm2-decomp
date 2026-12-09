@@ -5240,6 +5240,24 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "0f bf 44 08 6c 83 f8 73 0f 84 24 00 00 00"))
         self.assert_bytes_at_va(0x0048FA09, bytes.fromhex(
             "e8 82 4e 00 00 83 c4 08 3b 85 48 ff ff ff 0f 8d 84 09 00 00"))
+        # The race-mode overtake commentary call passes type 0x43, flags zero,
+        # form 1, the moving-car and shared-collision-car stride-174 driver
+        # selector bytes, the moving-car ordering word and trailing zero.
+        self.assert_bytes_at_va(0x0048FA6A, bytes.fromhex(
+            "6a008b8580f8ffff8bc8c1e00903c103c18d04408b0da88b63000fbf44080c50"
+            "0fbf05d85d64008bc8c1e00903c103c18d04408b0da88b63000fbf4408228bc8"
+            "c1e0032bc18d04808d04802bc10fbe8020db6a00508b8580f8ffff8bc8c1e009"
+            "03c103c18d04408b0da88b63000fbf4408228bc8c1e0032bc18d04808d04802b"
+            "c10fbe8020db6a00506a016a006a43e81245020083c41c"))
+        # Crash handling writes the first incident byte, invokes kind-0x67
+        # ordering message FUN_005126f0 before the both-crash roll, and repeats
+        # that ordering call after both additional incident-byte writes.
+        self.assert_bytes_at_va(0x004900C3, bytes.fromhex(
+            "e8f09a0a008d0440b9ff7f000099f7f983c00a8b8d80f8ffff888160746400"
+            "6a006a678b8580f8ffff508b8580f8ffff50e8f725080083c410"))
+        self.assert_bytes_at_va(0x004901AE, bytes.fromhex(
+            "e8059a0a008d0440b9ff7f000099f7f983c00a8b8d80f8ffff888160746400"
+            "6a006a670fbf05d85d6400508b8580f8ffff50e80b25080083c410"))
         self.assert_bytes_at_va(0x0049037D, bytes.fromhex(
             "83 bd e8 f7 ff ff 71 0f 84 9f f7 ff ff"
             "83 bd e8 f7 ff ff 72 0f 84 ba fb ff ff"))

@@ -9985,6 +9985,35 @@ static void race_collision_swap_words(uint8_t *a, uint8_t *b, int32_t offset) {
     race_record_write_s16(b, offset, av);
 }
 
+static int32_t race_post_collision_ordering_message(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                                    int32_t self_index,
+                                                    const gpm2_race_post_collision_in_t *in,
+                                                    gpm2_race_post_collision_out_t *out) {
+    gpm2_race_ordering_message_in_t ordering_in;
+    gpm2_race_ordering_message_out_t ordering_out;
+    const uint8_t *self_car;
+    if (in->ordering_message == 0) {
+        return 0;
+    }
+    ordering_in = *in->ordering_message;
+    self_car = cars[self_index];
+    if (ordering_in.team_car_numbers == 0 && ordering_in.cars_flat != 0 &&
+        in->team_records != 0) {
+        int16_t team = race_record_read_s16(self_car, 0x24);
+        if (team < 0 || (uint32_t)team >= in->team_count) {
+            return -1;
+        }
+        ordering_in.team_car_numbers = in->team_records + (uint32_t)team * 0xe78u + 0xaee;
+    }
+    if (gpm2_race_ordering_message(self_index, 0x67, 0,
+                                   &ordering_in, &ordering_out) < 0) {
+        return -1;
+    }
+    out->crash_ordering_message_events++;
+    out->crash_ordering_log_appends += ordering_out.log_append_events;
+    return 1;
+}
+
 int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                             int32_t self_index,
                                             int32_t other_index,
@@ -10058,6 +10087,29 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
                 out->overtake_commentary_rolls++;
                 if (roll == 0 && self_order > 0) {
                     out->overtake_commentary_events++;
+                    if (in->commentary != 0 && in->driver_records != 0) {
+                        int16_t self_driver = race_record_read_s16(self_car, 0x22);
+                        int16_t other_driver = race_record_read_s16(other_car, 0x22);
+                        gpm2_race_commentary_dispatch_in_t commentary_in;
+                        gpm2_race_commentary_dispatch_out_t commentary_out;
+                        if (self_driver < 0 || other_driver < 0 ||
+                            (uint32_t)self_driver >= in->driver_record_count ||
+                            (uint32_t)other_driver >= in->driver_record_count) {
+                            return -1;
+                        }
+                        commentary_in = *in->commentary;
+                        commentary_in.rng = rng;
+                        if (gpm2_race_commentary_dispatch(
+                                0x43, 0, 1,
+                                (int8_t)in->driver_records[(uint32_t)self_driver * 174u],
+                                (int8_t)in->driver_records[(uint32_t)other_driver * 174u],
+                                self_order, 0,
+                                &commentary_in, &commentary_out) < 0) {
+                            return -1;
+                        }
+                        out->overtake_commentary_dispatch_events++;
+                        out->overtake_commentary_dispatch_rand_calls += commentary_out.rand_calls;
+                    }
                 }
             }
             if (marker == 0x71 || marker == 0x72) {
@@ -10077,24 +10129,39 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
                 out->maneuver = 1;
                 out->action = GPM2_POST_COLLISION_MANEUVER;
 
-                gpm2_race_overtake_crash_resolution(driver_byte, rng,
-                                                    &out->crash_resolution);
-                if (out->crash_resolution.crash) {
-                    race_record_write_s16(self_car, 0x06, 0x80);
-                    self_car[0x6a] = 0;
-                    race_record_write_s16(self_car, 0x62,
-                                          race_record_read_s16(self_car, 0x0a));
-                    in->zero_flags[self_index] = (uint8_t)out->crash_resolution.incident_self;
-                    if (out->crash_resolution.both_crash) {
-                        race_record_write_s16(other_car, 0x06, 0x80);
-                        other_car[0x6a] = 0;
-                        race_record_write_s16(other_car, 0x62,
-                                              race_record_read_s16(other_car, 0x0a));
-                        in->zero_flags[other_index] = (uint8_t)out->crash_resolution.incident_other;
-                        in->zero_flags[self_index] = (uint8_t)out->crash_resolution.incident_self_second;
+                {
+                    int32_t crash_roll = race_collision_rand_scaled(rng, 250);
+                    memset(&out->crash_resolution, 0, sizeof(out->crash_resolution));
+                    if (crash_roll < 4 - driver_byte) {
+                        int32_t both_roll;
+                        out->crash_resolution.crash = 1;
+                        race_record_write_s16(self_car, 0x06, 0x80);
+                        self_car[0x6a] = 0;
+                        race_record_write_s16(self_car, 0x62,
+                                              race_record_read_s16(self_car, 0x0a));
+                        out->crash_resolution.incident_self = race_collision_rand_scaled(rng, 3) + 10;
+                        in->zero_flags[self_index] = (uint8_t)out->crash_resolution.incident_self;
+                        if (race_post_collision_ordering_message(cars, self_index, in, out) < 0) {
+                            return -1;
+                        }
+                        both_roll = race_collision_rand_scaled(rng, 3);
+                        if (both_roll == 0) {
+                            out->crash_resolution.both_crash = 1;
+                            other_car[0x6a] = 0;
+                            race_record_write_s16(other_car, 0x06, 0x80);
+                            race_record_write_s16(other_car, 0x62,
+                                                  race_record_read_s16(other_car, 0x0a));
+                            out->crash_resolution.incident_other = race_collision_rand_scaled(rng, 3) + 10;
+                            in->zero_flags[other_index] = (uint8_t)out->crash_resolution.incident_other;
+                            out->crash_resolution.incident_self_second = race_collision_rand_scaled(rng, 3) + 10;
+                            in->zero_flags[self_index] = (uint8_t)out->crash_resolution.incident_self_second;
+                            if (race_post_collision_ordering_message(cars, self_index, in, out) < 0) {
+                                return -1;
+                            }
+                        }
                     }
                 }
-                else if (self_car[0x16] == 4u) {
+                if (out->crash_resolution.crash == 0 && self_car[0x16] == 4u) {
                     int32_t roll;
                     if (in->incident_hook != 0) {
                         in->incident_hook(self_index, other_index, in->incident_hook_user);
@@ -10105,7 +10172,7 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
                         out->blame_events++;
                     }
                 }
-                else if (other_car[0x16] == 1u) {
+                else if (out->crash_resolution.crash == 0 && other_car[0x16] == 1u) {
                     int32_t roll;
                     if (in->incident_hook != 0) {
                         in->incident_hook(other_index, self_index, in->incident_hook_user);

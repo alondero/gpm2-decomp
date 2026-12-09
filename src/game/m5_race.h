@@ -2490,6 +2490,10 @@ typedef struct {
     int8_t left_driver_byte;
     const uint8_t *driver_records;
     uint32_t driver_record_count;
+    const gpm2_race_commentary_dispatch_in_t *commentary;
+    const gpm2_race_ordering_message_in_t *ordering_message;
+    const uint8_t *team_records;
+    uint32_t team_count;
     uint8_t *overtake_in_progress;
     uint8_t *zero_flags;
     gpm2_race_incident_hook incident_hook;
@@ -2502,6 +2506,10 @@ typedef struct {
     int32_t order_contact_events;
     int32_t overtake_commentary_rolls;
     int32_t overtake_commentary_events;
+    int32_t overtake_commentary_dispatch_events;
+    int32_t overtake_commentary_dispatch_rand_calls;
+    int32_t crash_ordering_message_events;
+    int32_t crash_ordering_log_appends;
     int32_t blame_rolls;
     int32_t blame_events;
     int32_t maneuver;
