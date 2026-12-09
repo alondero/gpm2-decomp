@@ -16628,7 +16628,9 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
   sprintf_s(out->filename,sizeof(out->filename),one_team_format[command],(int32_t)in->team_records[out->first_team*3704+3]+0x41);
  }
  out->strcmp_events=1;
- if(in->strcmp_result==0)return 0;
+ if(in->filename_54df40!=0){
+  if(strcmp(out->filename,in->filename_54df40)==0)return 0;
+ }else if(in->strcmp_result==0)return 0;
  out->fli_events=1;out->fli_args[0]=1;out->fli_args[1]=0x71c08c;out->fli_args[2]=10;out->fli_args[3]=0x9b;out->fli_args[4]=0x53;out->fli_args[5]=0;out->fli_args[6]=0x5181a0;
  {
   gpm2_timer_start_wrapper_in_t media_wrapper_in;
@@ -16648,6 +16650,7 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
   if(media_wrapper_out.result!=1)return 0;
  }
  out->strcpy_events=1;
+ if(in->filename_54df40!=0)strcpy_s(in->filename_54df40,0x100,out->filename);
  out->loadstring_events=1;out->resource_id=resource_ids[command];
  if(command==6){race_command_resolve_driver(in,out,arg2);race_command_resolve_driver(in,out,arg1);}
  else if(command==1)race_command_resolve_driver(in,out,arg2);

@@ -4490,6 +4490,7 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "palette=1" in first and "sound=ftwoc0.wav!" in first, first
         assert "media=1" in first and "flopen=1" in first and "magic=af11" in first, first
         assert "decode=1" in first and "timer=1" in first and "active=1" in first, first
+        assert "current=flis" in first and "pal.fli" in first.split("current=", 1)[1], first
     finally:
         if process.poll() is None:
             try:

@@ -10306,6 +10306,7 @@ static void gpm2_boot_race_tick(void) {
     zero_processor_in.commentary_dispatch = &commentary_in;
     zero_processor_in.media_open = &message_media_open_in;
     zero_processor_in.media_active_5b03ec = &message_media_state.field_5b03ec;
+    zero_processor_in.filename_54df40 = gpm2_input.race_fli_current54df40;
     zero_command_in.command_processor = &zero_processor_in;
     zero_cleanup_in.busy_71be94 = &gpm2_input.byte71be94;
     zero_cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;
@@ -10754,7 +10755,7 @@ static void gpm2_boot_race_tick(void) {
                           scan.interaction_flag);
     }
     if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
-        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300 controlled=timer-lane+popup-display",
+        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300 controlled=timer-lane+popup-display",
                           gpm2_input.race_tick_count + 1,
                           zero_command_out.command_count,
                           zero_command_out.main_entered,
@@ -10762,6 +10763,7 @@ static void gpm2_boot_race_tick(void) {
                           zero_command_out.command_processor.command,
                           (unsigned)gpm2_input.dword647488,
                           zero_command_out.command_processor.filename,
+                          gpm2_input.race_fli_current54df40,
                           zero_command_out.command_processor.palette_fill_result,
                           (unsigned long)zero_command_out.command_processor.palette_fill_detail.colorref,
                           zero_command_out.command_processor.commentary_dispatch.sound_result,
