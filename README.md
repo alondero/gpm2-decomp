@@ -24,6 +24,14 @@ The initial baseline is working:
 
 See `docs/BASELINE.md` for evidence and exact technical findings, `docs/COMMUNITY-SOURCES.md` for extracted community reverse-engineering claims and their verification status, and `docs/ROADMAP.md` for the recovery plan.
 
+## Byte matching
+
+The executable is an unoptimised Visual C++ 2.0 debug build, so each function's C source can be checked against its exact bytes. `src/match/` holds that source and `tools/match.py` compiles and compares it. See [Byte-matching workflow](docs/MATCHING.md).
+
+```sh
+python tools/match.py status
+```
+
 ## Recovery atlas
 
 Generate the offline dashboard from the current checkout, then open `build/progress/index.html` in a browser.

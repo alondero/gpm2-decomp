@@ -14,6 +14,7 @@ This repository's manifest copies:
 | `GPM2/SYSTEM` | small original runtime support directory used by the launcher |
 | `CLAUDE.local.md` | local Ghidra, Java, MSVC and shim locations |
 | `analysis/ghidra/baseline-initial` | Ghidra project, exported pseudocode, assembly evidence and inventory tables |
+| `toolchain/msvc20` | original compiler used by `tools/match.py`, when installed |
 
 The hydrated reverse-engineering set is about 45 MB, dominated by the 35 MB Ghidra baseline. It is copied because recovery sessions need it immediately and because a worktree may have to export additional functions without modifying the main checkout.
 
@@ -33,7 +34,7 @@ Ghidra rejects absolute project paths containing a dot-leading directory, includ
 ## Operating rules in a worktree
 
 1. Treat the worktree as the complete writable workspace.
-2. Use `python tools/verify.py` as the completion gate.
+2. Use `python tools/verify.py` as the completion gate (`--fast` when only `src/match/` and documents changed).
 3. Keep copied inputs ignored and uncommitted.
 4. Commit only reconstructed source, clean tooling, tests and focused documentation.
 5. Preserve the supplied oracle byte-for-byte; read it, never edit it.

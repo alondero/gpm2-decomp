@@ -17,3 +17,6 @@ CLAUDE.local.md
 # pseudocode, assembly TSVs and export tables; keeping the project also lets a
 # worktree export additional functions without touching the main checkout.
 analysis/ghidra/baseline-initial
+
+# Original compiler used by tools/match.py. Skipped when not installed.
+toolchain/msvc20

@@ -1,0 +1,111 @@
+# Byte-matching workflow
+
+This is the main work loop of the project. One unit of work is one oracle function: write C in `src/match/`, compile it with the original compiler, and compare the result with the oracle's bytes. The tool tells you when you are finished. All addresses are virtual addresses.
+
+## Why this works
+
+The oracle is an unoptimised debug build, so each C statement becomes a fixed, recognisable run of instructions.
+
+| Evidence in `GPM2/GPM2.EXE` | Meaning |
+|---|---|
+| Linker version 2.50 in the header; imports `MSVCRT20.dll` | Built with Microsoft Visual C++ 2.0 |
+| Debug path `C:\GPM2\WinDebug\GPM32.pdb` | The project's debug configuration, which compiles with optimisation off (`/Od`) |
+| All 2,277 game functions start `push ebp; mov ebp, esp` and keep every local variable on the stack | No optimiser ran |
+| Functions are 16-byte aligned with `int3` (0xCC) padding | Function boundaries are exact |
+
+Game code is `0x00401000`–`0x00539887`: 2,277 functions, 1,262,784 bytes. Code from `0x00539888` up is C runtime start-up and import thunks and comes from the compiler's libraries.
+
+## Compiler
+
+Put a Visual C++ 2.0 installation at `toolchain/msvc20/` so that `toolchain/msvc20/BIN/CL.EXE`, `toolchain/msvc20/INCLUDE` and `toolchain/msvc20/LIB` exist (or set the `GPM2_MSVC20` environment variable to that folder). The folder is ignored by Git and copied into worktrees.
+
+Without it, `tools/match.py` uses the modern Visual Studio compiler as a stand-in. Stand-in scores are approximate: the control flow and data accesses compare well, but the function entry and exit sequences always differ, so nothing reaches EXACT. With the stand-in, work until the only differences are the known stand-in differences listed at the end of this page.
+
+Compiler flags live in `tools/match_config.json`. Until the first function is EXACT under the original compiler the flags are a starting point; adjust them there, never per file.
+
+## The loop
+
+```
+python tools/match.py next                 # pick a function with no source yet
+python tools/match.py new 0x401350         # creates src/match/fn_00401350.c and build/match/packets/fn_00401350.md
+python tools/match.py diff 0x401350        # compile and compare; repeat until it prints EXACT
+python tools/verify.py --fast              # gate before committing
+```
+
+1. Read the packet. It contains the oracle assembly with every address named, the things the function refers to, and Ghidra's pseudocode when available. The assembly is the truth; the pseudocode is a hint.
+2. Edit the starter file. Translate the assembly statement by statement. Keep the function name ending in the eight-digit address.
+3. Run `diff`. Lines starting `-` are the oracle (wanted). Lines starting `+` are yours (got). Change the C so your line becomes the oracle's line, then run `diff` again.
+4. Stop when it prints `EXACT`. The tool stamps the first line of the file `// MATCH: exact`. Move to the next function.
+5. If a function is not EXACT after about ten attempts, leave the file with its best score (`// MATCH: partial` is stamped automatically by `status`), add a one-line `// STUCK:` comment naming the instruction that differs, and move on.
+
+## Naming rules
+
+The matcher finds addresses in names, so no shared table has to be edited.
+
+| Thing | Write it as | Example |
+|---|---|---|
+| Game function | any name ending `_` + 8 hex digits | `FUN_004ac150`, `message_box_00402cb0` |
+| Global variable | any name ending `_` + 8 hex digits | `DAT_006dc714`, `main_window_006e932c` |
+| Windows function | include `<windows.h>` and call it normally | `WinHelpA(...)` |
+| C runtime function | include the normal header and call it normally | `strcpy(...)` |
+| String literal | write the literal; the matcher checks its contents exist in the oracle | `"gpmhelp.hlp"` |
+| Anything else the tool reports as unresolved | add `name<TAB>0x00123456` to `src/match/symbols.tsv` | `__ftol	0x0053a0f0` |
+
+Declare what a file needs at the top of that file (`extern int DAT_006dc714;`, `int FUN_004ac150();`). Each file is self-contained on purpose: many agents can work at once without editing the same file. When a callee already has a file in `src/match/`, copy its declaration from there; the packet says so.
+
+Give a global the type its instructions imply: `mov eax, dword ptr [X]` is a 4-byte integer or pointer, `mov ax, word ptr [X]` is `short`, `mov al, byte ptr [X]` is `char`, `movsx` means the source type is signed, `xor eax, eax` followed by `mov al/ax` or `movzx` means unsigned.
+
+## Reading unoptimised code
+
+These are starting hypotheses. The diff is the judge.
+
+| Assembly pattern | C that usually produces it |
+|---|---|
+| `sub esp, N` at entry | `N` bytes of local variables. Declaration order sets the offsets; reorder declarations to move a variable. |
+| `mov [ebp-4], eax` straight after a `call`, then `cmp [ebp-4], 0` | `x = f(...); if (x == 0)` |
+| `mov eax, V` / `jmp` to the exit | `return V;` |
+| An extra `jmp` to the exit directly after another `jmp` | a `return` inside an `if`/`else` branch, followed by the end of that branch |
+| `jmp COND; INC: inc [i]; COND: cmp [i], N; jge END; body; jmp INC` | `for (i = 0; i < N; i++) { body }` |
+| `TOP: cmp ...; jcc END; body; jmp TOP` | `while (...) { body }` |
+| body first, then `cmp ...; jcc TOP` | `do { body } while (...);` |
+| value stored to a stack slot, then a chain of `cmp`/`je` or `jmp [table + eax*4]` | `switch` |
+| `push` arguments right to left, `call`, `add esp, N` | cdecl call with `N / 4` arguments |
+| `call` with no `add esp` afterwards | stdcall (Windows API) call |
+| `lea eax, [ebp+0xc]` passed as an argument in a function whose first parameter is at `[ebp+8]` | address of the variable arguments: `(va_list)(&first + 1)` |
+| `cdq; idiv` / `cdq; sub eax, edx; sar eax, 1` | signed `/` or `%` / signed `/ 2` |
+| `shl`/`lea` multiply chains such as `lea eax, [eax+eax*4]` | multiplication by a constant, often an array index times a structure size |
+| `mov eax, offset X; add eax, 8` | address arithmetic written out in source: `(char *)&X + 8` or `&X[2]` |
+
+## Rules
+
+- One function per file, named `src/match/fn_<8 hex digits>.c`, unless functions share a `static` variable.
+- Write what the assembly does, including code that looks pointless (duplicate branches, dead jumps, unused variables). Those are the original program.
+- Never edit `GPM2/`, and never paste oracle bytes or Ghidra output into source files.
+- `src/game/` and its tests are the older behavioural models. They are useful for names and meaning. They are not matching sources; leave them unchanged while matching.
+- Commit small and often: a batch of EXACT files plus any partial ones. Run `python tools/verify.py --fast` first.
+
+## Working in parallel
+
+Each agent takes its own address range so no two agents write the same file, for example `python tools/match.py next --start 0x420000 --max-bytes 300`. Smallest-first (`--smallest`) is the best order for a new or weaker agent. `python tools/match.py status` prints the totals; `python tools/match.py status --progress-html` also refreshes the match line in `PROGRESS.html`.
+
+Prompt for one parallel worker (fill in the range):
+
+```
+Follow docs/MATCHING.md exactly. Your address range is 0x<start> to 0x<end>.
+Repeat: python tools/match.py next --start 0x<start> -n 1, stop if the address is past 0x<end>,
+then new, then diff until EXACT or ten attempts. After every ten functions run
+python tools/verify.py --fast and commit. Touch only files under src/match/.
+```
+
+## Known stand-in differences
+
+When only the modern stand-in compiler is available, these differences are expected and are not your fault:
+
+- The oracle has `push ebx; push esi; push edi` after the entry sequence and `pop edi; pop esi; pop ebx; leave` before `ret`. The stand-in omits the pushes and uses `mov esp, ebp; pop ebp`.
+- The oracle's jumps are always the long 5- or 6-byte forms, so every jump target address differs.
+- The oracle uses `eax` repeatedly for temporaries; the stand-in rotates through `ecx` and `edx`.
+- The oracle uses `inc`/`dec` on memory; the stand-in loads, adds 1 and stores.
+
+## What comes after functions
+
+When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`), order the object files by address, and link with the Visual C++ 2.0 linker to reproduce the whole image (roadmap milestone M7). The modern port (M8) compiles the same `src/match/` sources with a current compiler against a replacement platform layer.

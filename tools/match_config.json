@@ -1,0 +1,11 @@
+{
+  "original": {
+    "search": ["toolchain/msvc20", "toolchain/MSVC20"],
+    "flags": ["/nologo", "/c", "/Od", "/MD", "/W3", "/G3"]
+  },
+  "fallback": {
+    "sdk": "10.0.18362.0",
+    "vcvars": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+    "flags": ["/nologo", "/c", "/Od", "/Oy-", "/GS-", "/Gy-", "/Zl", "/W3", "/arch:IA32"]
+  }
+}

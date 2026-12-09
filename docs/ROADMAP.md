@@ -14,7 +14,9 @@ Recovered code climbs this ladder. When reporting progress, name the rung; unval
 4. **Standalone game** — game logic runs from reconstructed source without executing the oracle.
 5. **Byte-matching build** — the reconstruction links to the oracle's bytes. Requires identifying the compiler, runtime library, optimization style and linker layout; assembly fragments stand in where codegen cannot yet be reproduced. First target: matching `.text` and critical initialized data, then the complete image.
 
-Rungs 1–3 are the working gates while subsystems are being recovered; rungs 4–5 are the final proof. Byte-matching is not the gate for each individual function — per-function work is validated by evidence and equivalence tests as it lands, because exact codegen depends on toolchain facts established late.
+Per-function byte matching is the working gate (decision of 2026-12-09). The oracle is an unoptimised debug build made with Microsoft Visual C++ 2.0 (linker version 2.50, `MSVCRT20.dll`, debug path `C:\GPM2\WinDebug\GPM32.pdb`), so a function's C source can be checked directly against its bytes with `python tools/match.py`. A matched function satisfies rungs 1, 2 and 5 for that function at once, and matched functions are the standalone game of rung 4 once enough of them link together. See `docs/MATCHING.md`.
+
+The earlier behavioural models in `src/game/` and their tests reached rungs 1–3 for parts of the game. They record meaning and names, and they describe calls into output structures rather than making them, so they are reference material for matching rather than the source that will be linked.
 
 ## Milestones
 
@@ -65,14 +67,17 @@ Status (substantially recovered): the career and race systems are reconstructed 
 
 Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` track data through reconstructed C, seeds grid positions from real supplied track assets, advances deterministic car-position and x/y movement steps, loads the PCX tile/visual track graphics and reproduces the post-load track initialization scan without executing the oracle. This is enabling evidence toward rung 4, not rung 4 completion: the full game-state shell, complete race loop, collision/contact ordering, incident/commentary side effects, menus, renderer and differential oracle harness remain open.
 
-### M7 — byte-matching build
+### M7 — byte-matching build (active)
 
 - Ladder rung 5: reconstructed source compiles and links to the oracle's bytes.
-- Identify compiler, CRT, optimization style and linker layout first; expect this toolchain research to be its own effort.
+- Toolchain identified from the executable: Visual C++ 2.0, debug configuration, optimisation off. Confirm the exact compiler version and flags with the first EXACT function.
+- Stage 1 (active): match the 2,277 game functions (1,262,784 bytes) one by one in `src/match/`. Measure with `python tools/match.py status`.
+- Stage 2: reproduce initialised data and link order, then link the whole image with the original linker.
 - Assembly fragments fill gaps where exact codegen is not yet reproducible.
 
 ### M8 — modern port
 
+- Compile the matched `src/match/` sources with a current compiler.
 - Replace Windows/GDI/WinG/DirectPlay boundaries behind portable platform modules.
 - The faithful core stays unchanged; porting and modding extensions build on it.
 
@@ -86,6 +91,8 @@ Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` tra
 - Add or update tests before changing shim or reconstructed behaviour.
 
 ## Next concrete tasks
+
+The active task is function matching (`docs/MATCHING.md`). The list below is the earlier behavioural backlog, kept for reference.
 
 1. Rename startup functions and important globals in the Ghidra project; the byte-checked startup chain is documented in `docs/STARTUP-PLATFORM.md`.
 2. Export and inspect `FUN_00401710`, `FUN_004015f0`, `FUN_00403110`, `FUN_0044d760` and renderer callers in detail.

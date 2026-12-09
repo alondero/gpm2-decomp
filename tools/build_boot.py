@@ -12,12 +12,12 @@ def main():
     parser.parse_args()
     if not VCVARS.is_file():
         raise SystemExit('MSVC vcvarsall.bat not found: %s' % VCVARS)
-    (ROOT / 'build').mkdir(exist_ok=True)
+    (ROOT / 'build' / 'obj').mkdir(parents=True, exist_ok=True)
     batch = ROOT / 'build' / 'build-boot.bat'
     content = '\r\n'.join([
         '@echo off',
         'call "%s" x86 %s >nul' % (VCVARS, SDK_VERSION),
-        'cl /nologo /W4 /WX /O2 /Isrc\\game'
+        'cl /nologo /W4 /WX /O2 /Fobuild\\obj\\ /Isrc\\game'
         ' src\\game\\m2_boot.c src\\game\\m2_startup.c src\\game\\m2_platform_win32.c src\\game\\m3_loader.c src\\game\\m2_render.c src\\game\\m2_input.c'
         ' src\\game\\m5_sim.c src\\game\\m5_career.c src\\game\\m5_race.c src\\game\\m5_track.c'
         ' src\\game\\m5_pcx.c src\\game\\m5_ui.c'

@@ -1,0 +1,739 @@
+"""Byte-matching harness: compile candidate C and compare it with the oracle.
+
+Every function in ``src/match/*.c`` whose name ends in an eight-digit
+hexadecimal virtual address (for example ``FUN_00401350``) is compiled, linked
+in memory at that address and compared byte for byte with ``GPM2/GPM2.EXE``.
+All addresses are preferred-image virtual addresses (image base 0x00400000).
+
+Read ``docs/MATCHING.md`` for the workflow. Commands::
+
+    python tools/match.py next            # what to work on
+    python tools/match.py new 0x401350    # create the starter file and packet
+    python tools/match.py diff 0x401350   # compile and show remaining differences
+    python tools/match.py status          # totals for everything in src/match
+    python tools/match.py check           # gate: files stamped exact must stay exact
+"""
+import argparse
+import bisect
+import csv
+import difflib
+import hashlib
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.pe_inventory import PEImage
+
+ORACLE = ROOT / "GPM2" / "GPM2.EXE"
+SRC = ROOT / "src" / "match"
+OUT = ROOT / "build" / "match"
+CONFIG = ROOT / "tools" / "match_config.json"
+INVENTORY = ROOT / "analysis" / "ghidra" / "baseline-initial" / "exports" / "functions.tsv"
+PSEUDOCODE = ROOT / "analysis" / "ghidra" / "baseline-initial" / "functions"
+EVIDENCE = ROOT / "tools" / "progress" / "evidence.json"
+PROGRESS = ROOT / "PROGRESS.html"
+
+# Functions at or above this virtual address come from the C runtime import
+# library (start-up code and import thunks), not from game source files.
+GAME_CODE_END = 0x00539888
+VA_SUFFIX = re.compile(r"_([0-9a-fA-F]{8})(?:@\d+)?$")
+STAMP = re.compile(r"^// MATCH: (\w+)[^\n]*\n")
+REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
+
+
+# --------------------------------------------------------------------------
+# Oracle
+# --------------------------------------------------------------------------
+
+class Oracle:
+    def __init__(self, path=ORACLE):
+        self.image = PEImage(path)
+        self.base = self.image.image_base
+        self.imports = {}
+        for library in self.image.imports():
+            for entry in library["entries"]:
+                if "name" in entry:
+                    self.imports[entry["name"]] = entry["va"]
+        self.import_names = {va: name for name, va in self.imports.items()}
+        text = self.image.sections[0]
+        self.text_va = text["va"]
+        self.text = self.image.data[text["raw_offset"]:text["raw_offset"] + text["raw_size"]]
+        self.text_end = self.text_va + text["virtual_size"]
+        self.thunks = {}
+        position = self.text.find(b"\xff\x25")
+        while position != -1:
+            slot = struct.unpack_from("<I", self.text, position + 2)[0] if position + 6 <= len(self.text) else 0
+            if slot in self.import_names:
+                self.thunks.setdefault(self.import_names[slot], self.text_va + position)
+            position = self.text.find(b"\xff\x25", position + 1)
+        self.thunk_names = {va: name for name, va in self.thunks.items()}
+        self._relocations = None
+
+    def read(self, va, size):
+        """Bytes stored in the file at a virtual address, or None outside file-backed data."""
+        offset = self.image.rva_to_offset(va - self.base)
+        if offset is None:
+            return None
+        return self.image.data[offset:offset + size]
+
+    def relocation_sites(self):
+        if self._relocations is None:
+            sites = []
+            for item in self.image.relocations():
+                rva = item["rva"] if isinstance(item, dict) else item
+                sites.append(self.base + rva)
+            self._relocations = sorted(sites)
+        return self._relocations
+
+    def find_data(self, content):
+        """Virtual address of the first occurrence of content in the oracle's initialised data, or None."""
+        for section in self.image.sections:
+            if section["name"] in (".data", ".rdata"):
+                raw = self.image.data[section["raw_offset"]:section["raw_offset"] + section["raw_size"]]
+                position = raw.find(content)
+                if position != -1:
+                    return section["va"] + position
+        return None
+
+    def section_name(self, va):
+        for section in self.image.sections:
+            if section["va"] <= va < section["va"] + max(section["virtual_size"], section["raw_size"]):
+                return section["name"]
+        return None
+
+    def c_string(self, va, limit=80):
+        data = self.read(va, limit)
+        if not data:
+            return None
+        end = data.find(b"\0")
+        text = data if end < 0 else data[:end]
+        if len(text) >= 2 and all(32 <= byte < 127 for byte in text):
+            return text.decode("ascii")
+        return None
+
+
+def load_inventory():
+    """Sorted function entry virtual addresses from the hydrated Ghidra export or the committed evidence index."""
+    if INVENTORY.is_file():
+        with INVENTORY.open(encoding="utf-8", newline="") as stream:
+            return sorted(int(row["entry_va"], 16) for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
+    return sorted(int(key, 16) for key in json.loads(EVIDENCE.read_text(encoding="utf-8")))
+
+
+def oracle_extent(oracle, inventory, va):
+    """Oracle bytes of the function at va: up to the next inventoried function, without int3 padding."""
+    index = bisect.bisect_right(inventory, va)
+    end = inventory[index] if index < len(inventory) else oracle.text_end
+    return (oracle.read(va, end - va) or b"").rstrip(b"\xcc")
+
+
+# --------------------------------------------------------------------------
+# COFF object files
+# --------------------------------------------------------------------------
+
+class CoffObject:
+    def __init__(self, data):
+        self.data = data
+        machine, section_count, _, symbol_offset, symbol_count, optional, _ = struct.unpack_from("<HHIIIHH", data, 0)
+        if machine != 0x14c:
+            raise ValueError("expected a 32-bit x86 COFF object, machine=0x%x" % machine)
+        strings = symbol_offset + symbol_count * 18
+        self.sections = []
+        for index in range(section_count):
+            position = 20 + optional + index * 40
+            (_, _, raw_size, raw_offset, reloc_offset, _, reloc_count, _, flags) = struct.unpack_from("<IIIIIIHHI", data, position + 8)
+            relocations = [struct.unpack_from("<IIH", data, reloc_offset + i * 10) for i in range(reloc_count)]
+            self.sections.append({
+                "number": index + 1,
+                "data": data[raw_offset:raw_offset + raw_size] if raw_offset else None,
+                "size": raw_size, "relocations": relocations, "code": bool(flags & 0x20),
+            })
+        self.symbols = {}
+        index = 0
+        while index < symbol_count:
+            position = symbol_offset + index * 18
+            raw, value, section, kind, storage, aux = struct.unpack_from("<8sIhHBB", data, position)
+            if raw[:4] == b"\0\0\0\0":
+                start = strings + struct.unpack_from("<I", raw, 4)[0]
+                name = data[start:data.index(b"\0", start)].decode("latin1")
+            else:
+                name = raw.rstrip(b"\0").decode("latin1")
+            self.symbols[index] = {"name": name, "value": value, "section": section, "type": kind, "storage": storage}
+            index += 1 + aux
+
+    def functions(self):
+        """Yield (symbol, section, start, end) for every function with a virtual-address suffix."""
+        for section in self.sections:
+            if not section["code"] or section["data"] is None:
+                continue
+            starts = sorted({s["value"] for s in self.symbols.values() if s["section"] == section["number"] and s["type"] == 0x20})
+            for symbol in self.symbols.values():
+                if symbol["section"] == section["number"] and symbol["type"] == 0x20 and symbol_va(symbol["name"]) is not None:
+                    following = bisect.bisect_right(starts, symbol["value"])
+                    end = starts[following] if following < len(starts) else section["size"]
+                    yield symbol, section, symbol["value"], end
+
+    def next_symbol_offset(self, section_number, offset, limit):
+        later = [s["value"] for s in self.symbols.values() if s["section"] == section_number and s["value"] > offset]
+        return min(later + [limit])
+
+
+def symbol_va(name):
+    found = VA_SUFFIX.search(name)
+    return int(found[1], 16) if found else None
+
+
+def load_symbol_table():
+    table = {}
+    path = SRC / "symbols.tsv"
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            fields = line.split("\t")
+            if len(fields) >= 2 and not line.startswith("#") and re.fullmatch(r"0x[0-9a-fA-F]{8}", fields[1]):
+                table[fields[0]] = int(fields[1], 16)
+    return table
+
+
+def resolve_symbol(name, oracle, table):
+    """Virtual address a link-time symbol name must have in the oracle, or None."""
+    if name in table:
+        return table[name]
+    va = symbol_va(name)
+    if va is not None:
+        return va
+    bare = re.sub(r"@\d+$", "", name)
+    if bare.startswith("__imp__"):
+        return oracle.imports.get(bare[7:])
+    if bare.startswith("_"):
+        return oracle.thunks.get(bare[1:])
+    return None
+
+
+def link_function(obj, symbol, section, start, end, oracle, table):
+    """Apply relocations as the linker would at the oracle address. Returns (bytes, problems)."""
+    va = symbol_va(symbol["name"])
+    code = bytearray(section["data"][start:end].rstrip(b"\xcc"))
+    problems = []
+    for site, symbol_index, kind in section["relocations"]:
+        if not start <= site < start + len(code) - 3:
+            continue
+        local = site - start
+        target = obj.symbols[symbol_index]
+        addend = struct.unpack_from("<I", code, local)[0]
+        expected = oracle.read(va + local, 4)
+        expected = struct.unpack("<I", expected)[0] if expected and len(expected) == 4 else None
+        if kind not in (REL_DIR32, REL_DIR32NB, REL_REL32):
+            problems.append("unsupported relocation type 0x%x at +0x%x" % (kind, local))
+            continue
+        address = resolve_symbol(target["name"], oracle, table)
+        if address is None and target["section"] == section["number"]:
+            # A label or jump table inside this object's code: placed relative to its function.
+            owner = max((s for s in obj.symbols.values() if s["section"] == section["number"] and s["type"] == 0x20
+                         and s["value"] <= target["value"] and symbol_va(s["name"]) is not None),
+                        key=lambda s: s["value"], default=None)
+            if owner is not None:
+                address = symbol_va(owner["name"]) + target["value"] - owner["value"]
+        if address is None and target["section"] > 0 and kind == REL_DIR32:
+            # Static data such as a string literal has no name to check, so check its contents instead.
+            holder = obj.sections[target["section"] - 1]
+            implied = (expected - addend) & 0xffffffff if expected is not None else None
+            if holder["data"] is None:
+                address = implied
+            else:
+                offset = target["value"]
+                stop = min(obj.next_symbol_offset(target["section"], offset, holder["size"]), offset + 4096)
+                ours = holder["data"][offset:stop]
+                if implied is not None and oracle.read(implied, len(ours)) == ours:
+                    address = implied
+                else:
+                    address = oracle.find_data(ours)
+                    if address is None:
+                        problems.append("static data %s at +0x%x (%r) does not occur in the oracle's data" % (target["name"], local, ours[:40]))
+                        continue
+        if address is None:
+            hint = ""
+            if expected is not None:
+                wanted = expected - addend if kind == REL_DIR32 else va + local + 4 + expected - addend
+                hint = "; the oracle refers to 0x%08x here" % (wanted & 0xffffffff)
+            problems.append("unresolved symbol %s at +0x%x%s" % (target["name"], local, hint))
+            if expected is not None:
+                struct.pack_into("<I", code, local, expected)
+            continue
+        if kind == REL_DIR32:
+            value = address + addend
+        elif kind == REL_DIR32NB:
+            value = address + addend - oracle.base
+        else:
+            value = address + addend - (va + local + 4)
+        struct.pack_into("<I", code, local, value & 0xffffffff)
+    return bytes(code), problems
+
+
+# --------------------------------------------------------------------------
+# Comparison
+# --------------------------------------------------------------------------
+
+def disassemble(code, va):
+    import capstone
+    engine = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    lines = []
+    position = 0
+    while position < len(code):
+        instruction = next(engine.disasm(code[position:position + 16], va + position, 1), None)
+        if instruction is None:
+            lines.append((va + position, code[position:position + 1], ".byte 0x%02x" % code[position]))
+            position += 1
+        else:
+            lines.append((instruction.address, bytes(instruction.bytes), ("%s %s" % (instruction.mnemonic, instruction.op_str)).strip()))
+            position += instruction.size
+    return lines
+
+
+def compare(linked, target, va):
+    """Return (score 0..1, unified instruction diff lines). Score 1.0 means identical bytes."""
+    if linked == target:
+        return 1.0, []
+    ours = disassemble(linked, va)
+    theirs = disassemble(target, va)
+    matcher = difflib.SequenceMatcher(None, [line[1] for line in theirs], [line[1] for line in ours], autojunk=False)
+    score = min(matcher.ratio(), 0.999)
+    left = ["%s" % line[2] for line in theirs]
+    right = ["%s" % line[2] for line in ours]
+    diff = []
+    for tag, a0, a1, b0, b1 in matcher.get_opcodes():
+        if tag == "equal":
+            shown = range(a0, a1) if a1 - a0 <= 4 else list(range(a0, a0 + 2)) + [None] + list(range(a1 - 2, a1))
+            for index in shown:
+                diff.append("  ..." if index is None else "  %08x  %s" % (theirs[index][0], left[index]))
+            continue
+        for index in range(a0, a1):
+            diff.append("- %08x  %s" % (theirs[index][0], left[index]))
+        for index in range(b0, b1):
+            diff.append("+ %08x  %s" % (ours[index][0], right[index]))
+    return score, diff
+
+
+# --------------------------------------------------------------------------
+# Compiler
+# --------------------------------------------------------------------------
+
+def load_config():
+    return json.loads(CONFIG.read_text(encoding="utf-8"))
+
+
+def find_compiler(config):
+    """Return (kind, description, runner) where runner(sources, output_dir) compiles to objects."""
+    override = os.environ.get("GPM2_MSVC20")
+    roots = [Path(override)] if override else []
+    roots += [ROOT / entry for entry in config["original"]["search"]]
+    for root in roots:
+        binary = next((root / sub / name for sub in ("BIN", "bin") for name in ("CL.EXE", "cl.exe") if (root / sub / name).is_file()), None)
+        if binary:
+            def run_original(sources, output, root=root, binary=binary):
+                env = dict(os.environ)
+                env["PATH"] = str(binary.parent) + os.pathsep + env.get("PATH", "")
+                env["INCLUDE"] = str(root / "INCLUDE")
+                env["LIB"] = str(root / "LIB")
+                response = output / "compile.rsp"
+                response.write_text("\n".join(config["original"]["flags"] + ['/Fo%s\\' % output] + ['"%s"' % s for s in sources]), encoding="ascii")
+                return subprocess.run([str(binary), "@%s" % response], cwd=SRC, env=env, capture_output=True, text=True, errors="replace")
+            return "original", "Visual C++ 2.0 at %s" % root, run_original
+    vcvars = Path(config["fallback"]["vcvars"])
+    if vcvars.is_file():
+        def run_fallback(sources, output):
+            response = output / "compile.rsp"
+            response.write_text("\n".join(config["fallback"]["flags"] + ['/Fo"%s\\\\"' % output] + ['"%s"' % s for s in sources]), encoding="ascii")
+            batch = output / "compile.bat"
+            batch.write_text('@echo off\r\ncall "%s" x86 %s >nul 2>nul\r\ncl @"%s"\r\nexit /b %%errorlevel%%\r\n' % (vcvars, config["fallback"].get("sdk", ""), response), encoding="ascii")
+            return subprocess.run(["cmd.exe", "/c", str(batch)], cwd=SRC, capture_output=True, text=True, errors="replace")
+        return "fallback", "modern Visual Studio stand-in (approximate scores only)", run_fallback
+    return "none", "no compiler found", None
+
+
+def compile_sources(paths, config=None):
+    """Compile changed sources. Returns (compiler kind, description, {path: object path or error text})."""
+    config = config or load_config()
+    kind, description, runner = find_compiler(config)
+    objects = OUT / "obj"
+    objects.mkdir(parents=True, exist_ok=True)
+    headers = b"".join(sorted(header.read_bytes() for header in SRC.glob("*.h")))
+    salt = json.dumps([kind, description, config], sort_keys=True).encode() + headers
+    results, stale = {}, []
+    for path in paths:
+        key = hashlib.sha1(salt + path.read_bytes()).hexdigest()
+        obj, key_file = objects / (path.stem + ".obj"), objects / (path.stem + ".key")
+        if obj.is_file() and key_file.is_file() and key_file.read_text() == key:
+            results[path] = obj
+        else:
+            stale.append((path, obj, key_file, key))
+    if stale and runner is None:
+        for path, *_ in stale:
+            results[path] = "no compiler available: see docs/MATCHING.md"
+        return kind, description, results
+    for chunk in range(0, len(stale), 200):
+        batch = stale[chunk:chunk + 200]
+        for _, obj, key_file, _ in batch:
+            obj.unlink(missing_ok=True)
+            key_file.unlink(missing_ok=True)
+        result = runner([str(path) for path, *_ in batch], objects)
+        log = result.stdout + result.stderr
+        for path, obj, key_file, key in batch:
+            if obj.is_file():
+                key_file.write_text(key)
+                results[path] = obj
+            else:
+                results[path] = compile_errors(log, path.name)
+    return kind, description, results
+
+
+def compile_errors(log, name):
+    """Error lines for one source from a batch log: the lines after its banner, up to the next banner."""
+    lines = log.splitlines()
+    mine, active = [], False
+    for line in lines:
+        if re.fullmatch(r"[\w.-]+\.c", line.strip(), re.I):
+            active = line.strip().lower() == name.lower()
+        elif active and "error" in line:
+            mine.append(line.strip())
+    return "\n".join(mine) or "\n".join(line for line in lines if "error" in line) or log.strip() or "compile failed"
+
+
+# --------------------------------------------------------------------------
+# Evaluation
+# --------------------------------------------------------------------------
+
+class Session:
+    def __init__(self):
+        self.oracle = Oracle()
+        self.inventory = load_inventory()
+        self.table = load_symbol_table()
+
+    def evaluate_object(self, obj_bytes):
+        obj = CoffObject(obj_bytes)
+        results = []
+        for symbol, section, start, end in obj.functions():
+            va = symbol_va(symbol["name"])
+            linked, problems = link_function(obj, symbol, section, start, end, self.oracle, self.table)
+            target = oracle_extent(self.oracle, self.inventory, va)
+            if va not in self.inventory:
+                problems.append("0x%08x is not a function entry in the inventory" % va)
+            score, diff = compare(linked, target, va)
+            results.append({
+                "name": symbol["name"].lstrip("_"), "va": va, "size": len(target), "score": score,
+                "exact": score == 1.0 and not problems, "problems": problems, "diff": diff,
+            })
+        return sorted(results, key=lambda item: item["va"])
+
+    def evaluate_sources(self, paths):
+        kind, description, compiled = compile_sources(paths)
+        report = {}
+        for path, outcome in compiled.items():
+            if isinstance(outcome, str):
+                report[path] = {"error": outcome, "functions": []}
+            else:
+                report[path] = {"error": None, "functions": self.evaluate_object(outcome.read_bytes())}
+        return kind, description, report
+
+    def game_functions(self):
+        return [va for va in self.inventory if va < GAME_CODE_END]
+
+
+def source_files():
+    return sorted(SRC.glob("*.c"))
+
+
+def find_source(va):
+    pattern = re.compile(r"_%08x\s*\(" % va, re.I)
+    for path in source_files():
+        if pattern.search(path.read_text(encoding="utf-8", errors="replace")):
+            return path
+    return None
+
+
+def parse_va(text):
+    value = int(text, 16)
+    if not 0x00401000 <= value < 0x00540000:
+        raise SystemExit("expected a code virtual address such as 0x401350, got %s" % text)
+    return value
+
+
+def label(function):
+    if function["exact"]:
+        return "EXACT"
+    if function["score"] == 1.0:
+        return "BYTES EQUAL, SYMBOLS UNVERIFIED"
+    return "%5.1f%%" % (function["score"] * 100)
+
+
+# --------------------------------------------------------------------------
+# Work packets
+# --------------------------------------------------------------------------
+
+def annotated_assembly(session, va):
+    """Oracle disassembly with every relocated address named. Returns (lines, references)."""
+    oracle = session.oracle
+    code = oracle_extent(oracle, session.inventory, va)
+    sites = oracle.relocation_sites()
+    references = {}
+    lines = []
+    for address, raw, text in disassemble(code, va):
+        notes = []
+        first = bisect.bisect_left(sites, address)
+        while first < len(sites) and sites[first] < address + len(raw):
+            value = struct.unpack_from("<I", raw, sites[first] - address)[0]
+            notes.append(describe_address(session, value, references))
+            first += 1
+        if raw[:1] in (b"\xe8", b"\xe9") and len(raw) == 5:
+            target = (address + 5 + struct.unpack_from("<i", raw, 1)[0]) & 0xffffffff
+            if not va <= target < va + len(code):
+                notes.append(describe_address(session, target, references))
+        lines.append("%08x  %-22s %s%s" % (address, raw.hex(), text, ("    ; " + ", ".join(notes)) if notes else ""))
+    return lines, references
+
+
+def describe_address(session, value, references):
+    oracle = session.oracle
+    if value in oracle.import_names:
+        name = "__imp__%s (imported function pointer)" % oracle.import_names[value]
+    elif value in oracle.thunk_names:
+        name = "%s (C runtime or imported function)" % oracle.thunk_names[value]
+    elif value in session.inventory:
+        name = "FUN_%08x" % value
+    else:
+        text = oracle.c_string(value) if oracle.section_name(value) in (".data", ".rdata") else None
+        name = ("string %s" % json.dumps(text)) if text else "DAT_%08x (%s)" % (value, oracle.section_name(value) or "outside image")
+    references[value] = name
+    return name
+
+
+def starter_source(session, va, references):
+    functions = sorted(v for v in references if v in session.inventory and v != va)
+    data = sorted(v for v, name in references.items() if name.startswith("DAT_"))
+    lines = ["// MATCH: todo", "// Oracle function at virtual address 0x%08x. Workflow: docs/MATCHING.md" % va, ""]
+    lines += ["extern int DAT_%08x;" % v for v in data]
+    lines += ["int FUN_%08x();" % v for v in functions]
+    lines += ["", "int FUN_%08x()" % va, "{", "    return 0;", "}", ""]
+    return "\n".join(lines)
+
+
+def write_packet(session, va):
+    lines, references = annotated_assembly(session, va)
+    evidence = json.loads(EVIDENCE.read_text(encoding="utf-8")).get("%08x" % va, {}) if EVIDENCE.is_file() else {}
+    pseudo = PSEUDOCODE / ("fn_%x.c" % va)
+    out = ["# Match packet: FUN_%08x" % va, "",
+           "Goal: make `python tools/match.py diff 0x%x` print EXACT by editing `src/match/fn_%08x.c`." % (va, va),
+           "Follow `docs/MATCHING.md`. Addresses are virtual addresses.", ""]
+    if evidence:
+        out += ["Earlier notes (hints only): %s; area %s; see docs/%s." % (evidence.get("title"), evidence.get("area"), evidence.get("doc")), ""]
+    frame = re.search(r"sub esp, (0x[0-9a-f]+|\d+)", "\n".join(lines[:4]))
+    out += ["Local variable area: %s bytes." % (int(frame[1], 0) if frame else 0), "",
+            "## Oracle assembly (the target)", "", "```"] + lines + ["```", ""]
+    known = []
+    for value, name in sorted(references.items()):
+        source = find_source(value) if value in session.inventory else None
+        known.append("- `%s`%s" % (name, " — already written in `src/match/%s`; copy its declaration" % source.name if source else ""))
+    out += ["## Things this function refers to", ""] + (known or ["- nothing"]) + [""]
+    if pseudo.is_file():
+        out += ["## Ghidra pseudocode (an unvalidated hint; the assembly above is the truth)", "", "```c", pseudo.read_text(encoding="utf-8", errors="replace").strip(), "```", ""]
+    packets = OUT / "packets"
+    packets.mkdir(parents=True, exist_ok=True)
+    path = packets / ("fn_%08x.md" % va)
+    path.write_text("\n".join(out), encoding="utf-8")
+    return path, references
+
+
+# --------------------------------------------------------------------------
+# Commands
+# --------------------------------------------------------------------------
+
+def command_new(session, arguments):
+    for text in arguments.va:
+        va = parse_va(text)
+        if va not in session.inventory:
+            raise SystemExit("0x%08x is not a function entry" % va)
+        packet, references = write_packet(session, va)
+        existing = find_source(va)
+        if existing:
+            print("source exists: %s" % existing.relative_to(ROOT).as_posix())
+        else:
+            SRC.mkdir(parents=True, exist_ok=True)
+            existing = SRC / ("fn_%08x.c" % va)
+            existing.write_text(starter_source(session, va, references), encoding="utf-8")
+            print("created %s" % existing.relative_to(ROOT).as_posix())
+        print("packet  %s" % packet.relative_to(ROOT).as_posix())
+
+
+def command_diff(session, arguments):
+    va = parse_va(arguments.va)
+    path = find_source(va)
+    if path is None:
+        raise SystemExit("no source defines a function ending in _%08x; run: python tools/match.py new 0x%x" % (va, va))
+    kind, description, report = session.evaluate_sources([path])
+    entry = report[path]
+    print("compiler: %s" % description)
+    if entry["error"]:
+        print("COMPILE ERROR in %s:\n%s" % (path.relative_to(ROOT).as_posix(), entry["error"]))
+        return 1
+    function = next((item for item in entry["functions"] if item["va"] == va), None)
+    if function is None:
+        print("the object file has no function ending in _%08x" % va)
+        return 1
+    print("%s  0x%08x  %d bytes  %s" % (function["name"], va, function["size"], label(function)))
+    for problem in function["problems"]:
+        print("PROBLEM: %s" % problem)
+    if function["diff"]:
+        print("lines starting '-' are the oracle (wanted); lines starting '+' are yours (got)")
+        print("\n".join(function["diff"]))
+    if function["exact"] and kind == "original":
+        stamp(path, "exact" if all(item["exact"] for item in entry["functions"]) else "partial")
+    return 0 if function["exact"] else 1
+
+
+def stamp(path, state):
+    text = path.read_text(encoding="utf-8")
+    line = "// MATCH: %s\n" % state
+    updated = STAMP.sub(line, text, count=1) if STAMP.match(text) else line + text
+    if updated != text:
+        path.write_text(updated, encoding="utf-8")
+
+
+def read_stamp(path):
+    found = STAMP.match(path.read_text(encoding="utf-8", errors="replace"))
+    return found[1] if found else None
+
+
+def summarise(session):
+    kind, description, report = session.evaluate_sources(source_files())
+    game = session.game_functions()
+    sizes = {va: len(oracle_extent(session.oracle, session.inventory, va)) for va in game}
+    functions = [dict(item, file=path.name) for path, entry in report.items() for item in entry["functions"] if item["va"] in sizes]
+    exact = {item["va"] for item in functions if item["exact"]}
+    summary = {
+        "compiler": kind, "compiler_description": description,
+        "game_functions": len(game), "game_bytes": sum(sizes.values()),
+        "attempted_functions": len({item["va"] for item in functions}),
+        "exact_functions": len(exact), "exact_bytes": sum(sizes[va] for va in exact),
+        "errors": {path.name: entry["error"] for path, entry in report.items() if entry["error"]},
+        "functions": [{k: item[k] for k in ("name", "va", "size", "score", "exact", "problems", "file")} for item in functions],
+    }
+    return summary, report
+
+
+def command_status(session, arguments):
+    summary, report = summarise(session)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "report.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    if summary["compiler"] == "original":
+        for path, entry in report.items():
+            if not entry["error"] and entry["functions"]:
+                stamp(path, "exact" if all(item["exact"] for item in entry["functions"]) else "partial")
+    print("compiler: %s" % summary["compiler_description"])
+    for item in summary["functions"]:
+        if not item["exact"] or arguments.all:
+            print("  0x%08x %5d bytes  %-10s %s" % (item["va"], item["size"], label(item), item["file"]))
+    for name, error in summary["errors"].items():
+        print("  COMPILE ERROR %s: %s" % (name, error.splitlines()[0] if error else ""))
+    print("byte-matched functions: %d of %d (%.2f%%)" % (summary["exact_functions"], summary["game_functions"], 100 * summary["exact_functions"] / summary["game_functions"]))
+    print("byte-matched code bytes: %d of %d (%.2f%%)" % (summary["exact_bytes"], summary["game_bytes"], 100 * summary["exact_bytes"] / summary["game_bytes"]))
+    if summary["compiler"] != "original":
+        print("NOTE: the original compiler is not installed, so nothing can be confirmed exact. See docs/MATCHING.md.")
+    if arguments.progress_html:
+        update_progress_html(summary)
+    return 0
+
+
+def update_progress_html(summary):
+    text = PROGRESS.read_text(encoding="utf-8")
+    block = ("<!-- match:begin -->Byte-matched with the original compiler: <strong>%d of %d functions</strong> "
+             "(%.2f%% of game code bytes); %d attempted.<!-- match:end -->") % (
+        summary["exact_functions"], summary["game_functions"],
+        100 * summary["exact_bytes"] / summary["game_bytes"], summary["attempted_functions"])
+    updated, count = re.subn(r"<!-- match:begin -->.*?<!-- match:end -->", lambda _: block, text, flags=re.S)
+    if not count:
+        raise SystemExit("PROGRESS.html has no <!-- match:begin --> ... <!-- match:end --> block")
+    PROGRESS.write_text(updated, encoding="utf-8")
+    print("updated PROGRESS.html")
+
+
+def command_check(session, arguments):
+    """Gate: every file stamped exact must still be exact; every source must compile."""
+    files = source_files()
+    kind, description, report = session.evaluate_sources(files)
+    failures = []
+    for path, entry in report.items():
+        if entry["error"]:
+            failures.append("%s does not compile: %s" % (path.name, entry["error"].splitlines()[0]))
+        elif kind == "original" and read_stamp(path) == "exact":
+            failures += ["%s: %s is stamped exact but is %s" % (path.name, item["name"], label(item)) for item in entry["functions"] if not item["exact"]]
+            if not entry["functions"]:
+                failures.append("%s is stamped exact but defines no function with an address suffix" % path.name)
+    for failure in failures:
+        print("FAIL: %s" % failure)
+    if kind != "original":
+        print("match check: %d of %d sources compile; exactness not checked without the original compiler" % (len(files) - len(failures), len(files)))
+    else:
+        print("match check: %d sources, %d failures" % (len(files), len(failures)))
+    return 1 if failures else 0
+
+
+def command_next(session, arguments):
+    done = {symbol_va(name) for path in source_files() for name in re.findall(r"\b(\w+_[0-9a-fA-F]{8})\s*\(", path.read_text(encoding="utf-8", errors="replace"))}
+    evidence = json.loads(EVIDENCE.read_text(encoding="utf-8")) if EVIDENCE.is_file() else {}
+    game = session.game_functions()
+    candidates = []
+    for va in game:
+        if va in done or va < arguments.start:
+            continue
+        size = len(oracle_extent(session.oracle, session.inventory, va))
+        if size <= arguments.max_bytes:
+            candidates.append((va, size))
+    if arguments.smallest:
+        candidates.sort(key=lambda item: item[1])
+    print("%d of %d game functions have no source yet. Next:" % (len(game) - len(done & set(game)), len(game)))
+    for va, size in candidates[:arguments.count]:
+        print("  0x%08x %5d bytes  %s" % (va, size, evidence.get("%08x" % va, {}).get("title", "")))
+    print("start one with: python tools/match.py new 0x<address>")
+    return 0
+
+
+def command_packet(session, arguments):
+    path, _ = write_packet(session, parse_va(arguments.va))
+    print(path.read_text(encoding="utf-8"))
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    new = commands.add_parser("new", help="create a starter source file and work packet")
+    new.add_argument("va", nargs="+")
+    diff = commands.add_parser("diff", help="compile one function and show how it differs from the oracle")
+    diff.add_argument("va")
+    packet = commands.add_parser("packet", help="print the work packet for a function")
+    packet.add_argument("va")
+    status = commands.add_parser("status", help="compile everything and print totals")
+    status.add_argument("--all", action="store_true", help="also list exact functions")
+    status.add_argument("--progress-html", action="store_true", help="refresh the match line in PROGRESS.html")
+    commands.add_parser("check", help="verification gate")
+    following = commands.add_parser("next", help="list functions that have no source yet")
+    following.add_argument("-n", "--count", type=int, default=15)
+    following.add_argument("--start", type=lambda text: int(text, 16), default=0, help="only addresses at or after this")
+    following.add_argument("--max-bytes", type=int, default=1 << 30)
+    following.add_argument("--smallest", action="store_true", help="smallest first instead of address order")
+    arguments = parser.parse_args(argv)
+    session = Session()
+    handler = {"new": command_new, "diff": command_diff, "packet": command_packet, "status": command_status,
+               "check": command_check, "next": command_next}[arguments.command]
+    return handler(session, arguments) or 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

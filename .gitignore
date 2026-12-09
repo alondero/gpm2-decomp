@@ -9,6 +9,9 @@ GPM2/
 .devin/
 CLAUDE.local.md
 
+# Original compiler installation for byte matching (see docs/MATCHING.md)
+toolchain/
+
 # Generated native build and runtime artifacts
 build/
 runtime/
