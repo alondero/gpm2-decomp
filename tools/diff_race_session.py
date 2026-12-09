@@ -135,6 +135,10 @@ def drive_oracle_checkpoints(pid, helpers):
         lambda s: s["control_count"] == 27 and s["session_type"] == 2,
         "qualifying session after one hub Enter",
     )
+    client_click(hwnd, 595, 444, settle=0.6)
+    qualifying_paused = wait_oracle(pid, lambda s: s["word66e508"] == 0x200, "paused qualifying session")
+    key_press(hwnd, 0x0D, settle=0.6)
+    qualifying_resumed = wait_oracle(pid, lambda s: s["word66e508"] == 0x300, "resumed qualifying session")
     return {
         "initial": initial,
         "started": started,
@@ -143,6 +147,8 @@ def drive_oracle_checkpoints(pid, helpers):
         "dialog_active": dialog_active,
         "practice_end": practice_end,
         "qualifying_one_enter": qualifying_one_enter,
+        "qualifying_paused": qualifying_paused,
+        "qualifying_resumed": qualifying_resumed,
     }
 
 
@@ -190,7 +196,15 @@ def drive_shell_checkpoints(helpers):
         helpers.press_enter(hwnd, 0.2)
         time.sleep(0.7)
         lines = helpers.trace_lines(TRACE)
-        type2_tail = chr(10).join(lines[type2_marker:])
+        helpers.press_enter(hwnd, 0.2)
+        time.sleep(0.5)
+        lines = helpers.trace_lines(TRACE)
+        qualifying_pause_tail = chr(10).join(lines[type2_marker:])
+        helpers.press_enter(hwnd, 0.2)
+        time.sleep(0.5)
+        lines = helpers.trace_lines(TRACE)
+        qualifying_resume_tail = chr(10).join(lines[type2_marker:])
+        type2_tail = qualifying_resume_tail
         text = chr(10).join(lines)
         return {
             "initial_control_count": 27 if "race_session_population controls=27" in text else None,
@@ -204,6 +218,8 @@ def drive_shell_checkpoints(helpers):
             "type2_hub_observed": "weekend_hub_ready type=2" in text,
             "type2_one_enter_population": "race_session_population controls=27" in type2_tail,
             "type2_one_enter_started": "race_session_ready ticks=active" in type2_tail,
+            "qualifying_pause_case_observed": "case=0x1d pause_sim" in qualifying_pause_tail,
+            "qualifying_resume_case_observed": "case=0x1d start_sim" in qualifying_resume_tail,
         }
     finally:
         if process.poll() is None:
@@ -283,6 +299,18 @@ def main():
                 and oracle["practice_end"]["dword638cf4"] == 1
                 and shell["end_dialog_confirm_observed"]
                 and shell["type2_hub_observed"]
+            ),
+            "qualifying_pause_transition_match": (
+                oracle["qualifying_paused"]["word66e508"] == 0x200
+                and oracle["qualifying_paused"]["dword66d3b8"] == 1
+                and oracle["qualifying_paused"]["dword638cf4"] == 0
+                and shell["qualifying_pause_case_observed"]
+            ),
+            "qualifying_resume_transition_match": (
+                oracle["qualifying_resumed"]["word66e508"] == 0x300
+                and oracle["qualifying_resumed"]["dword66d3b8"] == 0
+                and oracle["qualifying_resumed"]["dword638cf4"] == 1
+                and shell["qualifying_resume_case_observed"]
             ),
             "qualifying_population_match": oracle["qualifying_one_enter"]["control_count"] == shell["initial_control_count"] and shell["type2_one_enter_population"],
             "qualifying_one_enter_start_match": (
