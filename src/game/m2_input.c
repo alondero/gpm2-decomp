@@ -377,6 +377,7 @@ typedef struct {
     uint32_t dword66d3b8;
     uint32_t dword638cf4;
     uint32_t dword695f00;
+    uint32_t dword713cf4;
     int32_t race_test_player_pit_done;
     uint32_t dword651108;
     uint32_t dword66d1a8;
@@ -9925,12 +9926,6 @@ static void gpm2_boot_window_region_set_dib411de0(uint32_t context,
     gpm2_platform_set_palette((gpm2_platform_t *)user, platform_palette);
 }
 
-static void gpm2_boot_window_region_palette_apply411de0(const uint8_t *entries, void *user) {
-    if (entries != 0 && user != 0) {
-        gpm2_platform_set_palette((gpm2_platform_t *)user, entries);
-    }
-}
-
 static void gpm2_boot_window_region_repaint411de0(int32_t x,
                                                    int32_t y,
                                                    int32_t width,
@@ -9970,9 +9965,17 @@ static void gpm2_boot_window_region_input411d80(gpm2_ui_window_region_update_in_
         pcx->palette_select.hook_user = gpm2_input.state->platform;
         pcx->select_palette_hook = gpm2_boot_window_region_select_palette411de0;
         pcx->set_dib_color_table_hook = gpm2_boot_window_region_set_dib411de0;
-        pcx->palette_apply_hook = gpm2_boot_window_region_palette_apply411de0;
         pcx->repaint_hook = gpm2_boot_window_region_repaint411de0;
         pcx->hook_user = gpm2_input.state->platform;
+        pcx->current_palette = &gpm2_input.dword713cf4;
+        pcx->palette_apply.window = pcx->window;
+        pcx->palette_apply.memory_context = pcx->memory_context;
+        pcx->palette_apply.palette_handle = &gpm2_input.dword713cf4;
+        pcx->palette_apply.getdc_hook = gpm2_boot_palette_getdc44dae0;
+        pcx->palette_apply.release_dc_hook = gpm2_boot_palette_release_dc44dae0;
+        pcx->palette_apply.hook_user = gpm2_input.state->platform;
+        pcx->palette_apply.logical_palette = pcx->logical_palette;
+        pcx->palette_apply.palette_select = pcx->palette_select;
     }
     if (gpm2_input.loader != 0) {
         pcx->fallback_prefix = gpm2_input.loader->fallback_prefix;

@@ -72,7 +72,7 @@ The row loop is controlled by the configured start and end columns, not by a sep
 
 The controlled reconstruction of this decoder is `gpm2_pcx_decode_rle` in `src/game/m5_pcx.c`. It preserves the run marker, six-bit count, row stride, transparent-zero and clipped-write arithmetic. Its compressed-input size and byte-count result are controlled-interface safety additions; the oracle has no equivalent bounds check.
 
-`gpm2_pcx_load_file` and `gpm2_pcx_load_file_into` remain the asset-driven decoder convenience seam for supplied files: they read the file, apply the effective header-version validation quirk, take row count directly from header offset 10 with the caller-height clamp, take row width directly from header offset 66 and decode from offset `0x80`. The full wrapper `FUN_00411de0` is now reconstructed as `gpm2_ui_pcx_draw411de0` in `src/game/m5_ui.c`, including fallback opening, missing-file fill, positioning flags, palette composition, decode suppression and repaint/palette-apply ordering. The boot shell now uses this wrapper for its static/logo, attract, title, career-background, weekend-hub and formation-screen PCX loads; the older `m2_render` lane survives only as an explicit preload/selftest harness. Win32 palette/device operations are explicit hooks at that boundary. `FUN_0044dae0` logical-palette construction and `FUN_00408740` selection/deletion/realization are now genuine, with real Win32 device and palette objects wired in the boot shell; palette application and deeper rectangle/device composition remain controlled until `FUN_004127b0` and `FUN_0044d6a0`/`FUN_004f8630` are integrated.
+`gpm2_pcx_load_file` and `gpm2_pcx_load_file_into` remain the asset-driven decoder convenience seam for supplied files: they read the file, apply the effective header-version validation quirk, take row count directly from header offset 10 with the caller-height clamp, take row width directly from header offset 66 and decode from offset `0x80`. The full wrapper `FUN_00411de0` is now reconstructed as `gpm2_ui_pcx_draw411de0` in `src/game/m5_ui.c`, including fallback opening, missing-file fill, positioning flags, palette composition, decode suppression and repaint/palette-apply ordering. The boot shell now uses this wrapper for its static/logo, attract, title, career-background, weekend-hub and formation-screen PCX loads; the older `m2_render` lane survives only as an explicit preload/selftest harness. Win32 palette/device operations are explicit hooks at that boundary. `FUN_0044dae0` logical-palette construction, `FUN_00408740` selection/deletion/realization and the flag-`0x80` `FUN_004127b0` fade/apply helper are now genuine, with real Win32 device and palette objects wired in the boot shell. `FUN_004127b0` performs the oracle's sixty palette-realization passes, incrementing blue/red/green channels by five with byte clamping in the original `+2`, `+0`, `+1` order before releasing the window device context and calling the `640x460` repaint boundary. Deeper rectangle/device composition behind `FUN_0044d6a0`/`FUN_004f8630` remains controlled.
 
 ## Positioning flags
 
@@ -103,11 +103,11 @@ Flag `0x100` suppresses decoding entirely. When it is clear, the decoder receive
 
 After decoding and freeing the compressed-data allocation, the update path is:
 
-- flag `0x80` set: call palette-copy helper `FUN_004127b0` and do not repaint the decoded rectangle;
+- flag `0x80` set: run the genuine fade/apply helper `FUN_004127b0`; its own tail repaints `(0,0,640,460)` through `FUN_0044d670`, so the decoded rectangle is not separately repainted;
 - otherwise, if flag `0x04` is clear: repaint the rectangle from the caller's x/y using the decoded bytes-per-line and row count;
 - flag `0x04` set: leave repaint to the caller or a later full-screen update.
 
-The exact use of flag `0x80` remains open because the direct callers inspected so far do not use it.
+The exact user-visible use of flag `0x80` remains open because the direct callers inspected so far do not use it; native coverage now proves the reconstructed helper composition at that branch.
 
 ## Confirmed supplied-file examples
 

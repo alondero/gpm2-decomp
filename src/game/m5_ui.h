@@ -1097,6 +1097,36 @@ uint32_t gpm2_ui_logical_palette_create44dae0(const uint8_t *bgr0_entries,
                                                const gpm2_ui_logical_palette_create44dae0_in_t *in,
                                                gpm2_ui_logical_palette_create44dae0_out_t *out);
 
+typedef struct {
+    uint32_t window;
+    uint32_t memory_context;
+    uint32_t *palette_handle;
+    uint32_t getdc_result;
+    gpm2_ui_getdc44dae0_hook getdc_hook;
+    gpm2_ui_release_dc44dae0_hook release_dc_hook;
+    gpm2_ui_logical_palette_create44dae0_in_t logical_palette;
+    gpm2_ui_palette_select_in_t palette_select;
+    const gpm2_ui_window_blit_in_t *window_blit;
+    void *hook_user;
+} gpm2_ui_palette_apply127b0_in_t;
+
+typedef struct {
+    uint32_t dc;
+    int32_t iterations;
+    uint32_t palette_handle;
+    int32_t releasedc_calls;
+    uint8_t final_entries[256 * 4];
+    gpm2_ui_rectangle_forward_out_t rectangle;
+} gpm2_ui_palette_apply127b0_out_t;
+
+/* FUN_004127b0 palette fade/apply helper. It performs sixty five-step
+   channel-clamping passes, deleting the prior global palette before creating
+   and realizing each new one, then releases the window device context and
+   repaints through FUN_0044d670(0,0,0x280,0x1cc). */
+int32_t gpm2_ui_palette_apply127b0(const uint8_t *bgr0_target_entries,
+                                    const gpm2_ui_palette_apply127b0_in_t *in,
+                                    gpm2_ui_palette_apply127b0_out_t *out);
+
 typedef int32_t (*gpm2_ui_error_dialog_hook411de0)(uint32_t window,
                                                     const char *message,
                                                     const char *title,
@@ -1119,8 +1149,6 @@ typedef void (*gpm2_ui_set_dib_color_table_hook411de0)(uint32_t context,
                                                         uint32_t count,
                                                         const uint8_t *entries,
                                                         void *user);
-typedef void (*gpm2_ui_palette_apply_hook411de0)(const uint8_t *entries,
-                                                  void *user);
 typedef void (*gpm2_ui_repaint_hook411de0)(int32_t x,
                                             int32_t y,
                                             int32_t width,
@@ -1130,10 +1158,11 @@ typedef void (*gpm2_ui_repaint_hook411de0)(int32_t x,
 typedef struct {
     gpm2_ui_logical_palette_create44dae0_in_t logical_palette;
     gpm2_ui_palette_select_in_t palette_select;
+    gpm2_ui_palette_apply127b0_in_t palette_apply;
     uint8_t *framebuffer;
     const char *fallback_prefix;
     uint32_t window;
-    uint32_t current_palette;
+    uint32_t *current_palette;
     uint32_t memory_context;
     uint32_t dib_context;
     int32_t error_dialog_result;
@@ -1142,7 +1171,6 @@ typedef struct {
     gpm2_ui_create_palette_hook411de0 create_palette_hook;
     gpm2_ui_select_palette_hook411de0 select_palette_hook;
     gpm2_ui_set_dib_color_table_hook411de0 set_dib_color_table_hook;
-    gpm2_ui_palette_apply_hook411de0 palette_apply_hook;
     gpm2_ui_repaint_hook411de0 repaint_hook;
     void *hook_user;
 } gpm2_ui_pcx_draw411de0_in_t;
@@ -1164,11 +1192,13 @@ typedef struct {
     int32_t repaint_calls;
     int32_t repaint_args[4];
     uint32_t created_palette;
+    gpm2_ui_palette_apply127b0_out_t palette_apply_result;
 } gpm2_ui_pcx_draw411de0_out_t;
 
-/* FUN_00411de0 PCX file/header/palette/positioning wrapper. File decoding is
-   genuine; palette/device, error-dialog, palette-apply and repaint operations
-   are explicit hooks until those lower oracle functions are reconstructed. */
+/* FUN_00411de0 PCX file/header/palette/positioning wrapper. File decoding,
+   logical-palette creation, palette selection and flag-0x80 palette fade/apply
+   composition are genuine. Error-dialog and final repaint operations remain
+   explicit hooks at the platform boundary. */
 int32_t gpm2_ui_pcx_draw411de0(const char *path,
                                int32_t x,
                                int32_t y,

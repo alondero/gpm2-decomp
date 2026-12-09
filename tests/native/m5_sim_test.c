@@ -11811,13 +11811,6 @@ static void test_pcx411de0_repaint(int32_t x, int32_t y, int32_t width, int32_t 
     hooks->repaint_args[3] = rows;
 }
 
-static void test_pcx411de0_apply(const uint8_t *entries, void *user) {
-    test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
-    test_pcx411de0_event(hooks, 'A');
-    hooks->apply_calls++;
-    memcpy(hooks->apply_entries, entries, sizeof(hooks->apply_entries));
-}
-
 static int32_t test_pcx411de0_error_dialog(uint32_t window,
                                             const char *message,
                                             const char *title,
@@ -11948,6 +11941,118 @@ static void test_m6_logical_palette_create44dae0(void) {
     CHECK(out.entries[0xf6 * 4 + 3] == 0);
 }
 
+typedef struct {
+    int32_t create_calls;
+    int32_t select_calls;
+    int32_t delete_calls;
+    int32_t realize_calls;
+    int32_t release_calls;
+    uint32_t next_palette;
+    uint32_t selected_palette;
+    uint8_t first_create_entries[256 * 4];
+    uint8_t final_create_entries[256 * 4];
+} test_palette_apply127b0_hooks_t;
+
+static uint32_t test_palette_apply127b0_create(const uint8_t *entries, uint32_t count, void *user) {
+    test_palette_apply127b0_hooks_t *hooks = (test_palette_apply127b0_hooks_t *)user;
+    CHECK(count == 0x100u);
+    hooks->create_calls++;
+    if (hooks->create_calls == 1) {
+        memcpy(hooks->first_create_entries, entries, sizeof(hooks->first_create_entries));
+    }
+    memcpy(hooks->final_create_entries, entries, sizeof(hooks->final_create_entries));
+    hooks->next_palette += 0x100;
+    return hooks->next_palette;
+}
+
+static uint32_t test_palette_apply127b0_select(uint32_t dc, uint32_t palette, uint32_t force, void *user) {
+    test_palette_apply127b0_hooks_t *hooks = (test_palette_apply127b0_hooks_t *)user;
+    uint32_t previous = hooks->selected_palette;
+    CHECK(dc == 0xabcu && palette == hooks->next_palette && force == 0);
+    hooks->select_calls++;
+    hooks->selected_palette = palette;
+    return previous;
+}
+
+static int32_t test_palette_apply127b0_delete(uint32_t object, void *user) {
+    test_palette_apply127b0_hooks_t *hooks = (test_palette_apply127b0_hooks_t *)user;
+    CHECK(object != 0);
+    hooks->delete_calls++;
+    return 1;
+}
+
+static int32_t test_palette_apply127b0_realize(uint32_t dc, void *user) {
+    test_palette_apply127b0_hooks_t *hooks = (test_palette_apply127b0_hooks_t *)user;
+    CHECK(dc == 0xabcu);
+    hooks->realize_calls++;
+    return 0;
+}
+
+static uint32_t test_palette_apply127b0_getdc(uint32_t window, void *user) {
+    (void)user;
+    CHECK(window == 0x456u);
+    return 0x777u;
+}
+
+static void test_palette_apply127b0_release(uint32_t window, uint32_t dc, void *user) {
+    test_palette_apply127b0_hooks_t *hooks = (test_palette_apply127b0_hooks_t *)user;
+    CHECK(window == 0x456u && dc == 0x777u);
+    hooks->release_calls++;
+}
+
+static void test_m6_palette_apply127b0_fades_and_repaints(void) {
+    uint8_t target[256 * 4];
+    test_palette_apply127b0_hooks_t hooks;
+    uint32_t apply_handle;
+    gpm2_ui_palette_apply127b0_in_t in;
+    gpm2_ui_palette_apply127b0_out_t out;
+    memset(target, 0, sizeof(target));
+    target[1 * 4 + 0] = 200;
+    target[1 * 4 + 1] = 100;
+    target[1 * 4 + 2] = 50;
+    memset(&hooks, 0, sizeof(hooks));
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0xff, sizeof(out));
+    hooks.next_palette = 0x1000;
+    hooks.selected_palette = 0x222;
+    apply_handle = 0x111;
+    in.window = 0x456;
+    in.memory_context = 0xabc;
+    in.palette_handle = &apply_handle;
+    in.getdc_hook = test_palette_apply127b0_getdc;
+    in.release_dc_hook = test_palette_apply127b0_release;
+    in.hook_user = &hooks;
+    in.logical_palette.system_palette_use_result = 2;
+    in.logical_palette.create_palette_hook = test_palette_apply127b0_create;
+    in.logical_palette.hook_user = &hooks;
+    in.palette_select.select_palette_hook = test_palette_apply127b0_select;
+    in.palette_select.delete_object_hook = test_palette_apply127b0_delete;
+    in.palette_select.realize_palette_hook = test_palette_apply127b0_realize;
+    in.palette_select.hook_user = &hooks;
+    CHECK(gpm2_ui_palette_apply127b0(target, &in, &out) == 1);
+    CHECK(out.iterations == 0x3c);
+    CHECK(out.dc == 0x777u);
+    CHECK(hooks.create_calls == 0x3c && hooks.select_calls == 0x3c);
+    CHECK(hooks.realize_calls == 0x3c && hooks.release_calls == 1);
+    CHECK(hooks.delete_calls >= 0x3c);
+    CHECK(out.palette_handle == hooks.next_palette);
+    CHECK(apply_handle == hooks.next_palette);
+    CHECK(out.final_entries[1 * 4 + 0] == 200);
+    CHECK(out.final_entries[1 * 4 + 1] == 100);
+    CHECK(out.final_entries[1 * 4 + 2] == 50);
+    CHECK(hooks.first_create_entries[1 * 4 + 0] == 0);
+    CHECK(hooks.first_create_entries[1 * 4 + 1] == 0);
+    CHECK(hooks.first_create_entries[1 * 4 + 2] == 0);
+    CHECK(hooks.first_create_entries[1 * 4 + 3] == 1);
+    CHECK(hooks.final_create_entries[1 * 4 + 0] == 50);
+    CHECK(hooks.final_create_entries[1 * 4 + 1] == 100);
+    CHECK(hooks.final_create_entries[1 * 4 + 2] == 200);
+    CHECK(hooks.final_create_entries[1 * 4 + 3] == 1);
+    CHECK(out.rectangle.helper44d6a0_calls == 1);
+    CHECK(out.rectangle.helper44d6a0_args[0] == 0 && out.rectangle.helper44d6a0_args[1] == 0);
+    CHECK(out.rectangle.helper44d6a0_args[2] == 0x280 && out.rectangle.helper44d6a0_args[3] == 0x1cc);
+}
+
 static void test_m6_pcx_wrapper411de0_missing_file_fill_and_invalid_header(void) {
     uint8_t header[0x80];
     uint8_t payload[4 + 0x300];
@@ -12069,7 +12174,11 @@ static void test_m6_pcx_wrapper411de0_palette_preserves_system_entries(void) {
     memset(&in, 0, sizeof(in));
     memset(&out, 0xff, sizeof(out));
     in.framebuffer = framebuffer;
-    in.current_palette = 0x111;
+    {
+        static uint32_t current_palette;
+        current_palette = 0x111;
+        in.current_palette = &current_palette;
+    }
     in.memory_context = 0x222;
     in.dib_context = 0x333;
     in.get_palette_entries_hook = test_pcx411de0_get_palette;
@@ -12134,9 +12243,29 @@ static void test_m6_pcx_wrapper411de0_repaint_and_palette_apply_tail(void) {
     in.create_palette_hook = test_pcx411de0_create_palette;
     in.select_palette_hook = test_pcx411de0_select_palette;
     in.set_dib_color_table_hook = test_pcx411de0_set_dib_colors;
-    in.palette_apply_hook = test_pcx411de0_apply;
     in.repaint_hook = test_pcx411de0_repaint;
     in.hook_user = &hooks;
+    {
+        static test_palette_apply127b0_hooks_t apply_hooks;
+        static uint32_t apply_handle;
+        memset(&apply_hooks, 0, sizeof(apply_hooks));
+        apply_hooks.next_palette = 0x2000;
+        apply_hooks.selected_palette = 0x222;
+        apply_handle = 0x111;
+        in.palette_apply.window = 0x456;
+        in.palette_apply.memory_context = 0xabc;
+        in.palette_apply.palette_handle = &apply_handle;
+        in.palette_apply.getdc_hook = test_palette_apply127b0_getdc;
+        in.palette_apply.release_dc_hook = test_palette_apply127b0_release;
+        in.palette_apply.hook_user = &apply_hooks;
+        in.palette_apply.logical_palette.system_palette_use_result = 2;
+        in.palette_apply.logical_palette.create_palette_hook = test_palette_apply127b0_create;
+        in.palette_apply.logical_palette.hook_user = &apply_hooks;
+        in.palette_apply.palette_select.select_palette_hook = test_palette_apply127b0_select;
+        in.palette_apply.palette_select.delete_object_hook = test_palette_apply127b0_delete;
+        in.palette_apply.palette_select.realize_palette_hook = test_palette_apply127b0_realize;
+        in.palette_apply.palette_select.hook_user = &apply_hooks;
+    }
 
     CHECK(gpm2_ui_pcx_draw411de0("build/test411de0-tail.pcx", 7, 8, 0, 0, 0x10, &in, &out) == 1);
     CHECK(out.decode_calls == 1);
@@ -12152,12 +12281,17 @@ static void test_m6_pcx_wrapper411de0_repaint_and_palette_apply_tail(void) {
     CHECK(out.decode_calls == 0);
     CHECK(out.repaint_calls == 0);
     CHECK(out.palette_apply_calls == 1);
-    CHECK(hooks.event_count == 5);
-    CHECK(memcmp(hooks.events, "GCSDA", 5) == 0);
-    CHECK(hooks.apply_entries[10 * 4 + 0] == 13);
-    CHECK(hooks.apply_entries[10 * 4 + 1] == 12);
-    CHECK(hooks.apply_entries[10 * 4 + 2] == 11);
-    CHECK(hooks.apply_entries[10 * 4 + 3] == 0);
+    CHECK(hooks.event_count == 4);
+    CHECK(memcmp(hooks.events, "GCSD", 4) == 0);
+    CHECK(out.palette_apply_result.iterations == 0x3c);
+    CHECK(out.palette_apply_result.releasedc_calls == 1);
+    CHECK(out.palette_apply_result.rectangle.helper44d6a0_calls == 1);
+    CHECK(out.palette_apply_result.rectangle.helper44d6a0_args[2] == 0x280);
+    CHECK(out.palette_apply_result.rectangle.helper44d6a0_args[3] == 0x1cc);
+    CHECK(out.palette_apply_result.final_entries[10 * 4 + 0] == 13);
+    CHECK(out.palette_apply_result.final_entries[10 * 4 + 1] == 12);
+    CHECK(out.palette_apply_result.final_entries[10 * 4 + 2] == 11);
+    CHECK(out.palette_apply_result.final_entries[10 * 4 + 3] == 0);
 }
 
 static void test_m6_pcx_loads_real_track_image(void) {
@@ -23171,6 +23305,7 @@ int main(void) {
     test_m6_track_movement_position_step();
     test_m6_pcx_rle_decoder();
     test_m6_logical_palette_create44dae0();
+    test_m6_palette_apply127b0_fades_and_repaints();
     test_m6_pcx_wrapper411de0_missing_file_fill_and_invalid_header();
     test_m6_pcx_wrapper411de0_decodes_positioned_image();
     test_m6_pcx_wrapper411de0_palette_preserves_system_entries();
