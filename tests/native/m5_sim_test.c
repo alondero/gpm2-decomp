@@ -18620,10 +18620,13 @@ static void test_wave101_mode1_forward(void) {
 }
 
 static void test_wave100_command_cleanup(void) {
+ static uint8_t framebuffer[0x47b80],background[0x47b80];
  uint8_t busy=0,cmd=1;uint32_t gate=1,dword=9,command_count=3;gpm2_race_command_cleanup_in_t in;gpm2_race_command_cleanup_out_t out;
- memset(&in,0,sizeof(in));in.busy_71be94=&busy;in.gate_57b2ee=&gate;in.command_6510d0=&cmd;in.dword_5caf60=&dword;in.command_count_66e50c=&command_count;
+ memset(framebuffer,0,sizeof(framebuffer));memset(background,0x5a,sizeof(background));
+ memset(&in,0,sizeof(in));in.busy_71be94=&busy;in.gate_57b2ee=&gate;in.command_6510d0=&cmd;in.dword_5caf60=&dword;in.command_count_66e50c=&command_count;in.framebuffer=framebuffer;in.background=background;
  CHECK(gpm2_race_command_cleanup(&in,&out)==1);CHECK(out.entered==1&&out.delay_calls==1&&out.command_range_calls[0]==1&&out.tail_calls[2]==1&&dword==0&&busy==0);
  CHECK(command_count==0&&out.command_count_writes==1);
+ CHECK(out.framebuffer_restore_result==1&&out.framebuffer_restore_bytes==0x47b80&&framebuffer[0]==0x5a&&framebuffer[sizeof(framebuffer)-1]==0x5a);
  cmd=0x14;CHECK(gpm2_race_command_cleanup(&in,&out)==1&&out.command14_calls[0]==1&&out.command14_calls[1]==1&&out.command_range_calls[0]==0);
  cmd=11;CHECK(gpm2_race_command_cleanup(&in,&out)==1&&out.command14_calls[0]==0&&out.command_range_calls[0]==0&&out.tail_calls[0]==1);
  busy=1;CHECK(gpm2_race_command_cleanup(&in,&out)==0&&out.entered==0&&out.tail_calls[0]==0);

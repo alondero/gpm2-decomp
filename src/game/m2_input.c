@@ -9955,10 +9955,15 @@ static void gpm2_boot_command_popup_action518200(void) {
     cleanup_in.command_6510d0 = &gpm2_input.byte6510d0;
     cleanup_in.dword_5caf60 = &gpm2_input.dword5caf60;
     cleanup_in.command_count_66e50c = &gpm2_input.race_command_count66e50c;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        cleanup_in.framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
+        cleanup_in.background = (uint8_t *)gpm2_input.state->background_buffer;
+    }
     result = gpm2_race_command_cleanup(&cleanup_in, &cleanup_out);
-    gpm2_input_tracef("command_popup_close FUN_00518200 command=%u result=%d busy=%u dword5caf60=%u genuine=1",
+    gpm2_input_tracef("command_popup_close FUN_00518200 command=%u result=%d busy=%u dword5caf60=%u fbrestore=%d genuine=1",
                       (unsigned)command, result, (unsigned)gpm2_input.byte71be94,
-                      (unsigned)gpm2_input.dword5caf60);
+                      (unsigned)gpm2_input.dword5caf60,
+                      cleanup_out.framebuffer_restore_bytes);
     if (command == 0x14) {
         gpm2_panel_close(0);
     } else if (command >= 1 && command <= 10) {

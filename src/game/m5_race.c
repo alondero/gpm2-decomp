@@ -16835,7 +16835,16 @@ int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_
  out->prep_calls[4]=1;
  if(*in->command_6510d0==0x14){out->command14_calls[0]=1;out->command14_calls[1]=1;}
  else if(*in->command_6510d0>=1&&*in->command_6510d0<=10){
-  out->command_range_calls[0]=1;out->command_range_calls[1]=1;out->command_range_calls[2]=1;out->command_range_calls[3]=1;out->command_range_calls[4]=1;*in->dword_5caf60=0;out->dword_writes=1;out->command_range_calls[5]=1;out->command_range_calls[6]=1;
+  out->command_range_calls[0]=1;out->command_range_calls[1]=1;out->command_range_calls[2]=1;out->command_range_calls[3]=1;out->command_range_calls[4]=1;
+  if(in->framebuffer!=0&&in->background!=0){
+   gpm2_wave340_in_t restore_in;gpm2_wave340_out_t restore_out;
+   memset(&restore_in,0,sizeof(restore_in));memset(&restore_out,0,sizeof(restore_out));
+   restore_in.framebuffer=in->framebuffer;restore_in.background=in->background;
+   out->framebuffer_restore_result=gpm2_framebuffer_from_background412760(&restore_in,&restore_out);
+   out->framebuffer_restore_bytes=restore_out.bytes_copied;
+   if(out->framebuffer_restore_result<0)return -1;
+  }
+  *in->dword_5caf60=0;out->dword_writes=1;out->command_range_calls[5]=1;out->command_range_calls[6]=1;
  }
  out->tail_calls[0]=1;out->tail_calls[1]=1;out->tail_calls[2]=1;return 1;
 }

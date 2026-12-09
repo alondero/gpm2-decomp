@@ -4522,6 +4522,7 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
                 break
         assert close_seen, "command popup did not close through FUN_00518200"
         lines = TRACE.read_text(errors="replace").splitlines()
+        assert any("command_popup_close FUN_00518200" in ln and "fbrestore=293760" in ln for ln in lines), lines
         assert any("panel_close FUN_00406e20 flags=4 mode=11" in ln for ln in lines), lines
         assert any("race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1" in ln for ln in lines), lines
         time.sleep(1.0)
