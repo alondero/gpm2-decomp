@@ -2482,6 +2482,40 @@ void gpm2_race_tilemap_copy_from_frame(uint8_t *tilemap, const uint8_t *frame);
 typedef void (*gpm2_race_incident_hook)(int32_t first_car, int32_t second_car, void *user);
 
 typedef struct {
+    uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
+    const gpm2_race_message_history52e690_in_t *message_history;
+    const uint8_t *notify_bytes66e4e0;
+    uint8_t command_screen_byte6510d1;
+    uint32_t *command_queue;
+    uint32_t command_queue_capacity;
+    uint32_t *command_count;
+    uint8_t session_mode;
+    int32_t fallback_filter_class;
+} gpm2_race_command_message5209f0_in_t;
+
+typedef struct {
+    int32_t filter_class;
+    int32_t history_calls;
+    int32_t history_writes;
+    int32_t queue_appends;
+    int32_t queue_operation;
+    int32_t queue_first;
+    int32_t queue_second;
+} gpm2_race_command_message5209f0_out_t;
+
+/* FUN_005209f0. Race command/message production. Crash operations 2 and 6
+   insert message-history kind five and use notification filter class zero;
+   outside session mode five only operation 0x14 proceeds. Accepted commands
+   append the oracle 16-byte triplet shape operation/first/second. The oracle
+   has no explicit queue bound, so capacity remains an explicit controlled-
+   interface input. */
+int32_t gpm2_race_command_message5209f0(int32_t first_car,
+                                        int32_t second_car,
+                                        int32_t operation,
+                                        const gpm2_race_command_message5209f0_in_t *in,
+                                        gpm2_race_command_message5209f0_out_t *out);
+
+typedef struct {
     uint8_t session_mode;
     int16_t threshold;
     int32_t self_pace;
@@ -2492,6 +2526,7 @@ typedef struct {
     uint32_t driver_record_count;
     const gpm2_race_commentary_dispatch_in_t *commentary;
     const gpm2_race_ordering_message_in_t *ordering_message;
+    const gpm2_race_command_message5209f0_in_t *command_message;
     const uint8_t *team_records;
     uint32_t team_count;
     uint8_t *overtake_in_progress;
@@ -2510,6 +2545,9 @@ typedef struct {
     int32_t overtake_commentary_dispatch_rand_calls;
     int32_t crash_ordering_message_events;
     int32_t crash_ordering_log_appends;
+    int32_t crash_command_message_calls;
+    int32_t crash_command_history_writes;
+    int32_t crash_command_queue_appends;
     int32_t blame_rolls;
     int32_t blame_events;
     int32_t maneuver;

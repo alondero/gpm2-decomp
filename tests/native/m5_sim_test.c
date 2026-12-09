@@ -9216,6 +9216,101 @@ static void test_wave13_probe_collision_scan(void) {
     CHECK(last == 2);
 }
 
+static void test_wave13_command_message5209f0(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t notify[GPM2_RACE_CAR_COUNT];
+    uint32_t queue[100 * 4];
+    uint32_t count;
+    uint8_t table[0x126];
+    gpm2_race_message_history52e690_in_t history;
+    gpm2_race_command_message5209f0_in_t in;
+    gpm2_race_command_message5209f0_out_t out;
+
+    memset(cars, 0, sizeof(cars));
+    memset(notify, 0, sizeof(notify));
+    memset(queue, 0, sizeof(queue));
+    memset(table, 0, sizeof(table));
+    count = 0;
+    test_put_s16(table, 0x06, 1);
+    memset(&history, 0, sizeof(history));
+    history.cars = cars;
+    history.table = table;
+    history.session_kind = 5;
+    history.tick_word = 77;
+    memset(&in, 0, sizeof(in));
+    in.cars = cars;
+    in.message_history = &history;
+    in.notify_bytes66e4e0 = notify;
+    in.command_queue = queue;
+    in.command_queue_capacity = 100;
+    in.command_count = &count;
+    in.session_mode = 5;
+
+    notify[1] = 1;
+    CHECK(gpm2_race_command_message5209f0(0, 1, 6, &in, &out) == 1);
+    CHECK(out.filter_class == 0);
+    CHECK(out.history_calls == 1);
+    CHECK(out.history_writes == 1);
+    CHECK(out.queue_appends == 1);
+    CHECK(test_s16_at(table, 0x5e) == 5);
+    CHECK(test_s16_at(table, 0x60) == 0);
+    CHECK(test_s16_at(table, 0x62) == 1);
+    CHECK(test_s16_at(table, 0x64) == 77);
+    CHECK(count == 1);
+    CHECK(queue[0] == 6);
+    CHECK(queue[1] == 0);
+    CHECK(queue[2] == 1);
+
+    memset(table + 0x5c, 0, 10);
+    memset(queue, 0, sizeof(queue));
+    count = 0;
+    notify[1] = 0;
+    CHECK(gpm2_race_command_message5209f0(0, 1, 6, &in, &out) == 0);
+    CHECK(out.history_writes == 1);
+    CHECK(out.queue_appends == 0);
+    CHECK(count == 0);
+
+    notify[1] = 1;
+    in.command_screen_byte6510d1 = 9;
+    CHECK(gpm2_race_command_message5209f0(0, 1, 6, &in, &out) == 0);
+    CHECK(out.queue_appends == 0);
+    CHECK(count == 0);
+
+    in.command_screen_byte6510d1 = 2;
+    CHECK(gpm2_race_command_message5209f0(-1, -1, 0x14, &in, &out) == 1);
+    CHECK(out.filter_class == 0);
+    CHECK(out.queue_appends == 1);
+    CHECK(count == 1);
+    CHECK(queue[0] == 0x14);
+    CHECK(queue[1] == 0xffffffffu);
+    CHECK(queue[2] == 0xffffffffu);
+    CHECK(test_s16_at(table, 0x5e) == 0x0b);
+    CHECK(test_s16_at(table, 0x60) == -1);
+    CHECK(test_s16_at(table, 0x62) == -1);
+
+    memset(table, 0, sizeof(table));
+    memset(queue, 0, sizeof(queue));
+    test_put_s16(table, 0x06, 1);
+    count = 0;
+    in.command_screen_byte6510d1 = 0;
+    in.session_mode = 3;
+    CHECK(gpm2_race_command_message5209f0(0, 1, 2, &in, &out) == 0);
+    CHECK(out.history_calls == 0);
+    CHECK(out.history_writes == 0);
+    CHECK(out.queue_appends == 0);
+    CHECK(count == 0);
+    CHECK(gpm2_race_command_message5209f0(-1, -1, 0x14, &in, &out) == 1);
+    CHECK(out.filter_class == 0);
+    CHECK(out.history_calls == 1);
+    CHECK(out.history_writes == 1);
+    CHECK(out.queue_appends == 1);
+    CHECK(count == 1);
+    CHECK(queue[0] == 0x14);
+    CHECK(test_s16_at(table, 0x5e) == 0x0b);
+    CHECK(test_s16_at(table, 0x60) == -1);
+    CHECK(test_s16_at(table, 0x62) == -1);
+}
+
 static void test_wave13_post_collision_resolution(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
@@ -9230,6 +9325,12 @@ static void test_wave13_post_collision_resolution(void) {
     uint8_t post_commentary_overflow;
     gpm2_race_commentary_dispatch_in_t post_commentary;
     gpm2_race_ordering_message_in_t post_ordering;
+    uint8_t post_notify66e4e0[GPM2_RACE_CAR_COUNT];
+    uint32_t post_command_queue[100 * 4];
+    uint32_t post_command_count;
+    uint8_t post_history_table[0x126];
+    gpm2_race_message_history52e690_in_t post_history;
+    gpm2_race_command_message5209f0_in_t post_command;
     gpm2_race_post_collision_in_t in;
     gpm2_race_post_collision_out_t out;
     gpm2_rng_t rng;
@@ -9269,6 +9370,25 @@ static void test_wave13_post_collision_resolution(void) {
     post_commentary.word_67d9d6 = 1;
     post_commentary.byte_66dc37 = 5;
     post_commentary.sound_flags_6b4754 = 0x100;
+    memset(post_notify66e4e0, 0, sizeof(post_notify66e4e0));
+    post_notify66e4e0[0] = 1;
+    memset(post_command_queue, 0, sizeof(post_command_queue));
+    post_command_count = 0;
+    memset(post_history_table, 0, sizeof(post_history_table));
+    test_put_s16(post_history_table, 0x06, 1);
+    memset(&post_history, 0, sizeof(post_history));
+    post_history.cars = cars;
+    post_history.table = post_history_table;
+    post_history.session_kind = 5;
+    post_history.tick_word = 321;
+    memset(&post_command, 0, sizeof(post_command));
+    post_command.cars = cars;
+    post_command.message_history = &post_history;
+    post_command.notify_bytes66e4e0 = post_notify66e4e0;
+    post_command.command_queue = post_command_queue;
+    post_command.command_queue_capacity = 100;
+    post_command.command_count = &post_command_count;
+    post_command.session_mode = 5;
     memset(&post_ordering, 0, sizeof(post_ordering));
     post_ordering.cars_flat = &cars[0][0];
     post_ordering.team_car_numbers = post_team_numbers;
@@ -9290,6 +9410,7 @@ static void test_wave13_post_collision_resolution(void) {
     in.driver_record_count = 78;
     in.commentary = &post_commentary;
     in.ordering_message = &post_ordering;
+    in.command_message = &post_command;
 
     gpm2_msvc_srand(&rng, 1);
     CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
@@ -9348,6 +9469,10 @@ static void test_wave13_post_collision_resolution(void) {
     test_put_s16(cars[1], 0x22, 2);
     test_put_s16(cars[1], 0x0a, 6);
     memset(post_radio_log, 0, sizeof(post_radio_log));
+    memset(post_history_table, 0, sizeof(post_history_table));
+    test_put_s16(post_history_table, 0x06, 1);
+    memset(post_command_queue, 0, sizeof(post_command_queue));
+    post_command_count = 0;
     post_radio_position = 0;
     gpm2_msvc_srand(&rng, 68);
     CHECK(gpm2_race_post_collision_resolution(cars, 0, 1, 10, &in, &rng, &out) == 1);
@@ -9361,6 +9486,17 @@ static void test_wave13_post_collision_resolution(void) {
     CHECK(out.crash_ordering_log_appends == 1);
     CHECK(post_radio_position == 9);
     CHECK(strcmp((char *)post_radio_log + 9 * 151, "Nine crash") == 0);
+    CHECK(out.crash_command_message_calls == 1);
+    CHECK(out.crash_command_history_writes == 1);
+    CHECK(out.crash_command_queue_appends == 1);
+    CHECK(test_s16_at(post_history_table, 0x5e) == 5);
+    CHECK(test_s16_at(post_history_table, 0x60) == 0);
+    CHECK(test_s16_at(post_history_table, 0x62) == -1);
+    CHECK(test_s16_at(post_history_table, 0x64) == 321);
+    CHECK(post_command_count == 1);
+    CHECK(post_command_queue[0] == 2);
+    CHECK(post_command_queue[1] == 0);
+    CHECK(post_command_queue[2] == 0xffffffffu);
     CHECK(test_s16_at(cars[0], 0x04) == 10);
 
     memset(cars, 0, sizeof(cars));
@@ -22036,6 +22172,7 @@ int main(void) {
     test_wave15_spin_recovery_tick();
     test_wave14_surface_tile_tail();
     test_wave13_probe_collision_scan();
+    test_wave13_command_message5209f0();
     test_wave13_post_collision_resolution();
     test_wave12_lap_clock_step();
     test_wave9_sponsor_negotiation();

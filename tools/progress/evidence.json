@@ -22559,15 +22559,15 @@
     "title": "car byte refresh"
   },
   "005209f0": {
-    "area": "Network play",
+    "area": "Race simulation",
     "doc": "RACE-CAR-STATE.md",
     "pin": "test_wave454_small_frontier_bytes",
     "source": [
       "m5_race.c",
-      "gpm2_network_pair_chain5209f0",
-      "test_wave454_small_frontier"
+      "gpm2_race_command_message5209f0",
+      "test_wave13_command_message5209f0"
     ],
-    "title": "network pair chain"
+    "title": "race command/message production"
   },
   "00520e30": {
     "area": "Race simulation",

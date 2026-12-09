@@ -9985,6 +9985,148 @@ static void race_collision_swap_words(uint8_t *a, uint8_t *b, int32_t offset) {
     race_record_write_s16(b, offset, av);
 }
 
+static int32_t race_command_message_valid_index(int32_t car_index) {
+    return car_index == -1 || (car_index >= 0 && car_index < GPM2_RACE_CAR_COUNT);
+}
+
+static int32_t race_command_message_history(int32_t message_kind,
+                                            int32_t first_car,
+                                            int32_t second_car,
+                                            const gpm2_race_command_message5209f0_in_t *in,
+                                            gpm2_race_command_message5209f0_out_t *out) {
+    gpm2_race_message_history52e690_in_t history_in;
+    gpm2_race_message_history52e690_out_t history_out;
+    if (in->message_history == 0) {
+        return -1;
+    }
+    history_in = *in->message_history;
+    history_in.cars = in->cars;
+    out->history_calls++;
+    if (gpm2_race_message_history52e690(message_kind, first_car, second_car,
+                                        &history_in, &history_out) < 0) {
+        return -1;
+    }
+    out->history_writes += history_out.history_writes;
+    return 1;
+}
+
+int32_t gpm2_race_command_message5209f0(int32_t first_car,
+                                        int32_t second_car,
+                                        int32_t operation,
+                                        const gpm2_race_command_message5209f0_in_t *in,
+                                        gpm2_race_command_message5209f0_out_t *out) {
+    int32_t filter_class;
+    int32_t history_kind = -1;
+    int32_t history_first = first_car;
+    int32_t history_second = second_car;
+    int32_t notify_allowed = 0;
+    if (in == 0 || out == 0 || in->cars == 0 || in->notify_bytes66e4e0 == 0 ||
+        in->command_queue == 0 || in->command_count == 0 ||
+        !race_command_message_valid_index(first_car) ||
+        !race_command_message_valid_index(second_car)) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    filter_class = in->fallback_filter_class;
+
+    if (in->session_mode == 5u) {
+        if (operation == 2 || operation == 4 || operation == 5 || operation == 6) {
+            history_kind = 5;
+            filter_class = 0;
+        } else if (operation == 0x14) {
+            history_kind = 0x0b;
+            history_first = -1;
+            history_second = -1;
+            filter_class = 0;
+        } else {
+            const uint8_t *first_record;
+            if (first_car < 0) {
+                return -1;
+            }
+            first_record = in->cars[first_car];
+            if (race_record_read_s16(first_record, 0x06) == 0x82) {
+                return 0;
+            }
+            if (operation == 1) {
+                history_kind = 3;
+                filter_class = 2;
+            } else if (operation == 3) {
+                filter_class = 2;
+            } else if (operation == 7) {
+                history_kind = 4;
+                filter_class = 1;
+            } else if (operation == 8) {
+                filter_class = 1;
+            } else if (operation == 10) {
+                filter_class = 2;
+            }
+        }
+    } else {
+        if (operation != 0x14) {
+            return 0;
+        }
+        history_kind = 0x0b;
+        history_first = -1;
+        history_second = -1;
+        filter_class = 0;
+    }
+    if (history_kind != -1 &&
+        race_command_message_history(history_kind, history_first, history_second,
+                                     in, out) < 0) {
+        return -1;
+    }
+    out->filter_class = filter_class;
+
+    {
+        uint32_t notify_bit = 1u << ((uint32_t)filter_class & 31u);
+        if (second_car == -1) {
+            if (first_car != -1 &&
+                ((uint32_t)in->notify_bytes66e4e0[first_car] & notify_bit) != 0u) {
+                notify_allowed = 1;
+            }
+        }
+        if (second_car != -1 &&
+            ((uint32_t)in->notify_bytes66e4e0[second_car] & notify_bit) != 0u) {
+            notify_allowed = 1;
+        }
+    }
+    if (!notify_allowed && operation != 0x14) {
+        return 0;
+    }
+    if (in->command_screen_byte6510d1 == 9u) {
+        return 0;
+    }
+    if (in->command_screen_byte6510d1 != 0u && in->command_screen_byte6510d1 != 1u &&
+        in->command_screen_byte6510d1 != 10u && operation != 0x14) {
+        return 0;
+    }
+    if ((operation == 1 || operation == 10) && first_car >= 0) {
+        int16_t state = race_record_read_s16(in->cars[first_car], 0x06);
+        if (state == 0x86 || state == 0x84 || state == 0x85 || state == 0x82) {
+            return 0;
+        }
+    }
+    if ((operation == 7 || operation == 8) && first_car >= 0 &&
+        in->cars[first_car][0x50d] == 100u) {
+        return 0;
+    }
+    if (*in->command_count >= in->command_queue_capacity) {
+        return -2;
+    }
+    {
+        uint32_t *entry = in->command_queue + (*in->command_count) * 4u;
+        entry[0] = (uint32_t)operation;
+        entry[1] = (uint32_t)first_car;
+        entry[2] = (uint32_t)second_car;
+        (*in->command_count)++;
+    }
+    out->queue_appends++;
+    out->queue_operation = operation;
+    out->queue_first = first_car;
+    out->queue_second = second_car;
+    return 1;
+}
+
 static int32_t race_post_collision_ordering_message(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                                     int32_t self_index,
                                                     const gpm2_race_post_collision_in_t *in,
@@ -10011,6 +10153,25 @@ static int32_t race_post_collision_ordering_message(uint8_t cars[GPM2_RACE_CAR_C
     }
     out->crash_ordering_message_events++;
     out->crash_ordering_log_appends += ordering_out.log_append_events;
+    return 1;
+}
+
+static int32_t race_post_collision_command_message(int32_t first_car,
+                                                   int32_t second_car,
+                                                   int32_t operation,
+                                                   const gpm2_race_post_collision_in_t *in,
+                                                   gpm2_race_post_collision_out_t *out) {
+    gpm2_race_command_message5209f0_out_t command_out;
+    if (in->command_message == 0) {
+        return 0;
+    }
+    if (gpm2_race_command_message5209f0(first_car, second_car, operation,
+                                        in->command_message, &command_out) < 0) {
+        return -1;
+    }
+    out->crash_command_message_calls++;
+    out->crash_command_history_writes += command_out.history_writes;
+    out->crash_command_queue_appends += command_out.queue_appends;
     return 1;
 }
 
@@ -10156,6 +10317,15 @@ int32_t gpm2_race_post_collision_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GP
                             out->crash_resolution.incident_self_second = race_collision_rand_scaled(rng, 3) + 10;
                             in->zero_flags[self_index] = (uint8_t)out->crash_resolution.incident_self_second;
                             if (race_post_collision_ordering_message(cars, self_index, in, out) < 0) {
+                                return -1;
+                            }
+                            if (race_post_collision_command_message(other_index, self_index, 6,
+                                                                    in, out) < 0) {
+                                return -1;
+                            }
+                        } else {
+                            if (race_post_collision_command_message(self_index, -1, 2,
+                                                                    in, out) < 0) {
                                 return -1;
                             }
                         }

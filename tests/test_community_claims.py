@@ -5258,6 +5258,58 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x004901AE, bytes.fromhex(
             "e8059a0a008d0440b9ff7f000099f7f983c00a8b8d80f8ffff888160746400"
             "6a006a670fbf05d85d6400508b8580f8ffff50e80b25080083c410"))
+        # Both-crash resolution passes (shared collision car, moving car, 6);
+        # the single-car crash alternative passes (moving car, -1, 2). These
+        # calls immediately follow the final kind-0x67 ordering message or the
+        # nonzero both-crash roll branch respectively.
+        self.assert_bytes_at_va(0x004901E8, bytes.fromhex(
+            "6a068b8580f8ffff500fbf05d85d640050e8f207090083c40c"))
+        self.assert_bytes_at_va(0x00490206, bytes.fromhex(
+            "6a026aff8b8580f8ffff50e8da07090083c40c"))
+        # FUN_005209f0 crash operations 2 and 6 share the outer compressed
+        # switch target: insert message-history kind five with the unchanged
+        # car pair, then use filter class zero. Operations one through ten use
+        # a second post-decrement compressed switch for the other command forms.
+        self.assert_bytes_at_va(0x00520AA9, bytes.fromhex(
+            "8b450c508b4508506a05e8d8db000083c40c"
+            "c745fc00000000e948010000"))
+        self.assert_bytes_at_va(0x00520BEC, bytes.fromhex(
+            "a90a5200a90a5200c70a5200e10a5200"))
+        self.assert_bytes_at_va(0x00520BFC, bytes.fromhex(
+            "00030101010303030303030303030303030302"))
+        self.assert_bytes_at_va(0x00520BA2, bytes.fromhex(
+            "510b5200390b52001b0b5200450b52006f0b5200c40b5200"))
+        self.assert_bytes_at_va(0x00520BBA, bytes.fromhex(
+            "00050105050502030504"))
+        # Outside session mode five the body jumps directly to the operation-0x14
+        # special case: other operations return before history or queue writes,
+        # while operation 0x14 still invokes kind-0x0b history with (-1,-1) and
+        # filter class zero.
+        self.assert_bytes_at_va(0x00520A8E, bytes.fromhex(
+            "33c0a037dc660083f8050f8576010000"))
+        self.assert_bytes_at_va(0x00520C14, bytes.fromhex(
+            "837d10140f851a000000c745fc000000006aff6aff6a0b"
+            "e860da000083c40ce905000000"))
+        # The oracle control-strip setup tail fills all 39 notification bytes with value 7;
+        # the lane begins immediately after exactly 100 sixteen-byte command
+        # triplets (0x0066dea0 + 100*16 == 0x0066e4e0).
+        self.assert_bytes_at_va(0x0051DF61, bytes.fromhex(
+            "c745f400000000e903000000ff45f4837df4270f8d0f000000"
+            "8b45f4c680e0e4660007e9e4ffffff"))
+        # Queue admission tests the per-car notification lane at 0x0066e4e0
+        # with (1 << filter_class). The command screen byte is 0x006510d1.
+        self.assert_bytes_at_va(0x00520C51, bytes.fromhex(
+            "8b45088a80e0e4660025ff000000ba010000008a4dfcd3e285c2"))
+        self.assert_bytes_at_va(0x00520CA5, bytes.fromhex(
+            "33c0a0d110650083f809"))
+        # Accepted commands are 16-byte triplets at 0x0066dea0 indexed by
+        # count dword 0x0066e50c: operation, first car, second car, then the
+        # count increments. The fourth dword is not written here.
+        self.assert_bytes_at_va(0x00520DE3, bytes.fromhex(
+            "8b45108b0d0ce56600c1e1048981a0de6600"
+            "8b45088b0d0ce56600c1e1048981a4de6600"
+            "8b450c8b0d0ce56600c1e1048981a8de6600"
+            "ff050ce56600"))
         self.assert_bytes_at_va(0x0049037D, bytes.fromhex(
             "83 bd e8 f7 ff ff 71 0f 84 9f f7 ff ff"
             "83 bd e8 f7 ff ff 72 0f 84 ba fb ff ff"))

@@ -339,6 +339,10 @@ typedef struct {
     uint32_t dword66d3a8;
     uint32_t race_event_queue[26 * 3];
     uint32_t race_field66d3ac;
+    uint8_t race_command_notify66e4e0[GPM2_RACE_CAR_COUNT];
+    uint32_t race_command_queue66dea0[100 * 4];
+    uint32_t race_command_count66e50c;
+    uint8_t byte6510d1;
     uint8_t ui_window_records[7 * GPM2_UI_RECORD_STRIDE];
     gpm2_ui_state_t race_event_ui_state;
     char race_event_suffix_661140[32];
@@ -10258,6 +10262,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_mode4_predispatch_in_t mode4_in;
     static gpm2_race_post_collision_in_t post_collision_in;
     static gpm2_race_ordering_message_in_t post_ordering_in;
+    static gpm2_race_command_message5209f0_in_t post_command_in;
     static char post_ordering_format[256];
     static int32_t post_collision_inputs_traced;
     in.active_car_count = gpm2_boot_race_active_car_count();
@@ -10413,8 +10418,18 @@ static void gpm2_boot_race_tick(void) {
     post_collision_in.threshold = gpm2_input.race_movement_threshold;
     post_collision_in.driver_records = &gpm2_input.driver_records[0][0];
     post_collision_in.driver_record_count = GPM2_DRIVER_RECORD_COUNT;
+    memset(&post_command_in, 0, sizeof(post_command_in));
+    post_command_in.cars = gpm2_input.race_cars;
+    post_command_in.message_history = &incident_history_in;
+    post_command_in.notify_bytes66e4e0 = gpm2_input.race_command_notify66e4e0;
+    post_command_in.command_screen_byte6510d1 = gpm2_input.byte6510d1;
+    post_command_in.command_queue = gpm2_input.race_command_queue66dea0;
+    post_command_in.command_queue_capacity = 100;
+    post_command_in.command_count = &gpm2_input.race_command_count66e50c;
+    post_command_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
     post_collision_in.commentary = &commentary_in;
     post_collision_in.ordering_message = &post_ordering_in;
+    post_collision_in.command_message = &post_command_in;
     post_collision_in.team_records = &gpm2_input.team_records[0][0];
     post_collision_in.team_count = GPM2_TEAM_RECORD_SLOTS;
     post_collision_in.overtake_in_progress = &gpm2_input.race_overtake_in_progress;
@@ -10422,9 +10437,10 @@ static void gpm2_boot_race_tick(void) {
     normal_in.post_collision = &post_collision_in;
     if (!post_collision_inputs_traced) {
         post_collision_inputs_traced = 1;
-        gpm2_input_tracef("race_post_collision_inputs threshold=%d drivers=%d overtake=%u genuine=FUN_00494890+driverlanes",
+        gpm2_input_tracef("race_post_collision_inputs threshold=%d drivers=%d overtake=%u commandcount=%u genuine=FUN_00494890+driverlanes+FUN_005209f0",
                           post_collision_in.threshold, post_collision_in.driver_record_count,
-                          (unsigned)gpm2_input.race_overtake_in_progress);
+                          (unsigned)gpm2_input.race_overtake_in_progress,
+                          (unsigned)gpm2_input.race_command_count66e50c);
     }
     {
         static gpm2_race_lap_completion_core_in_t lap_core_in;
@@ -13799,6 +13815,11 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         gpm2_input_tracef("race_message_history_init result=%d header=%d sentinel=%d genuine=FUN_0052bc30",
                           history_init_result, history_init_out.header_writes,
                           history_init_out.tail_sentinel_writes);
+        memset(gpm2_input.race_command_notify66e4e0, 7,
+               sizeof(gpm2_input.race_command_notify66e4e0));
+        memset(gpm2_input.race_command_queue66dea0, 0,
+               sizeof(gpm2_input.race_command_queue66dea0));
+        gpm2_race_reset_dword_66e50c(&gpm2_input.race_command_count66e50c);
         gpm2_input.race_tick_word = 0;
         gpm2_input.race_minute_reset_word = 0;
         gpm2_input.race_weather_volatility = 0x14;
