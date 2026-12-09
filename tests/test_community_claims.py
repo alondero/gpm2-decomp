@@ -11806,6 +11806,14 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
             "ac87efff83c4046a2068ccbf7100e87daaefff83c408e83500000085c00f8505"
             "000000e8e80e0000e914000000e90f000000837df4140f8405000000e9a3ffff"
             "ff5f5e5bc9c3"))
+        # The callback gate compares both the current screen callback and
+        # record-zero callback lane against the constant command-screen callback
+        # 0x00513da0; it is not a comparison of the two callback lanes with
+        # each other.
+        self.assert_bytes_at_va(0x005171d8, bytes.fromhex(
+            "81 3d 00 5f 69 00 a0 3d 51 00"))
+        self.assert_bytes_at_va(0x005171e8, bytes.fromhex(
+            "81 3d e0 ab 58 00 a0 3d 51 00"))
         # The apparent loop has no reachable repeat edge: after the conditional
         # FUN_00518200 call both paths jump directly to the epilogue. The jump
         # at 0x0051732c is therefore byte-present but unreachable.

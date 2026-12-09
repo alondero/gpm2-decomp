@@ -12377,6 +12377,120 @@ static void test_race_frame_tail_event_queue_sync_integration(void) {
     CHECK(field66d3ac==0);
 }
 
+static void test_race_frame_tail_zero_command_integration(void) {
+    static uint8_t ui_records[GPM2_UI_RECORD_STRIDE * 7u];
+    static gpm2_ui_state_t ui_state;
+    static uint8_t command_queue[16];
+    static uint8_t processor_cars[6 * 1542];
+    static uint8_t processor_teams[8 * 3704];
+    static uint8_t processor_drivers[80 * 174];
+    static uint8_t processor_normal_names[80 * 21];
+    static uint8_t processor_special_names[20 * 20];
+    uint8_t screen_count=0;
+    int32_t event_count=0;
+    uint16_t flags=0;
+    int32_t command_count=1;
+    uint32_t busy=7,deferred=9;
+    uint32_t field66d3b8=1,field638cf4=0;
+    uint8_t field54df40=8,command_code=0xaa;
+    uint32_t field647488=9,field71508c=0,field61b250=1,field61b258=2;
+    uint8_t processor_color=0;
+    gpm2_race_frame_timer_stop_in_t timer_in;
+    gpm2_race_command_processor_in_t processor_in;
+    gpm2_race_zero_event_queue_handler_in_t zero_in;
+    gpm2_race_zero_event_queue_handler_out_t zero_out;
+    gpm2_race_frame_tail_in_t tail_in;
+    gpm2_race_frame_tail_out_t out;
+
+    memset(ui_records,0,sizeof(ui_records));
+    memset(&ui_state,0,sizeof(ui_state));
+    memset(command_queue,0,sizeof(command_queue));
+    memset(processor_cars,0,sizeof(processor_cars));
+    memset(processor_teams,0,sizeof(processor_teams));
+    memset(processor_drivers,0,sizeof(processor_drivers));
+    memset(processor_normal_names,0,sizeof(processor_normal_names));
+    memset(processor_special_names,0,sizeof(processor_special_names));
+    memset(&timer_in,0,sizeof(timer_in));
+    memset(&processor_in,0,sizeof(processor_in));
+    memset(&zero_in,0,sizeof(zero_in));
+    memset(&zero_out,0xff,sizeof(zero_out));
+    memset(&tail_in,0,sizeof(tail_in));
+    memset(&out,0xff,sizeof(out));
+
+    test_put_u32(command_queue,0,6);
+    test_put_u32(command_queue,4,2);
+    test_put_u32(command_queue,8,5);
+    test_put_s16(processor_cars,2*1542+0x22,3);
+    test_put_s16(processor_cars,2*1542+0x24,1);
+    test_put_s16(processor_cars,5*1542+0x22,4);
+    test_put_s16(processor_cars,5*1542+0x24,2);
+    processor_teams[1*3704+3]=4;
+    processor_teams[2*3704+3]=5;
+    processor_drivers[3*174]=1;
+    processor_drivers[4*174]=2;
+    memcpy((char *)processor_normal_names+21,"Alpha",6);
+    memcpy((char *)processor_normal_names+42,"Beta",5);
+    ui_state.field_695f00=0x1111u;
+    ui_state.screen_callback=0x2222u;
+    ui_state.control_count=1u;
+    ui_state.zero_field_6e932c=0x7777u;
+    test_put_u32(ui_records,0x20,0x3333u);
+
+    timer_in.flags_66e508=&flags;
+    timer_in.field_66d3b8=&field66d3b8;
+    timer_in.field_638cf4=&field638cf4;
+    timer_in.redraw_callback_695f00=0x1111u;
+    zero_in.flags_66e508=&flags;
+    zero_in.command_queue_count=&command_count;
+    zero_in.freeze_word_66d40a=1;
+    zero_in.busy_651108=&busy;
+    zero_in.deferred_66d1a8=&deferred;
+    zero_in.timer_stop=&timer_in;
+    zero_in.field_54df40=&field54df40;
+    zero_in.ui_records=ui_records;
+    zero_in.ui_record_count=7;
+    zero_in.ui_state=&ui_state;
+    zero_in.command_queue=command_queue;
+    zero_in.command_queue_capacity=1;
+    zero_in.command_code_6510d0=&command_code;
+    zero_in.field_647488=&field647488;
+    zero_in.field_71508c=&field71508c;
+    zero_in.control_count_after_first_create=2u;
+    zero_in.capture_value_6e932c=0x7777u;
+    zero_in.field_61b250=&field61b250;
+    zero_in.field_61b258=&field61b258;
+    processor_in.command_index_647488=&field647488;
+    processor_in.command_6510d0=&command_code;
+    processor_in.color_6dd4f8=&processor_color;
+    processor_in.command_entries=command_queue;
+    processor_in.car_records=processor_cars;
+    processor_in.team_records=processor_teams;
+    processor_in.driver_records=processor_drivers;
+    processor_in.normal_driver_names=processor_normal_names;
+    processor_in.special_driver_names=processor_special_names;
+    processor_in.strcmp_result=1;
+    processor_in.fli_result=1;
+    zero_in.command_processor=&processor_in;
+
+    tail_in.screen_count_byte=&screen_count;
+    tail_in.word_66d40a=1;
+    tail_in.event_queue_count=&event_count;
+    tail_in.zero_event_handler=&zero_in;
+    tail_in.zero_event_handler_output=&zero_out;
+
+    CHECK(gpm2_race_frame_tail_step(&tail_in,&out)==1);
+    CHECK(out.event_queue_count_calls==1 && out.event_queue_count==0);
+    CHECK(out.inactive_fallback_events==1);
+    CHECK(out.zero_event_handler_calls==1);
+    CHECK(out.zero_event_handler_result==1);
+    CHECK(zero_out.command_body_entered==1);
+    CHECK(zero_out.helper517340_result==1);
+    CHECK(zero_out.command_processor.command==6);
+    CHECK(zero_out.command_processor.resource_id==0x2420);
+    CHECK(field647488==1u && command_code==6u);
+    CHECK(field61b250==0u && field61b258==0u);
+}
+
 static void test_race_pre_service_event_queue_dynamic_team_control(void) {
     static uint8_t team_records[GPM2_RACE_TEAM_COUNT*0xe78];
     static uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
@@ -20046,10 +20160,14 @@ static void test_wave58_zero_event_queue_handler(void) {
     command_count=1; in.freeze_word_66d40a=0;
     CHECK(gpm2_race_zero_event_queue_handler(&in,&out)==0);
     in.freeze_word_66d40a=1;
-    test_put_u32(ui_records,0x20,0x1111u);
+    test_put_u32(ui_records,0x20,0x3333u);
+    ui_state.field_695f00=0x513da0u;
     CHECK(gpm2_race_zero_event_queue_handler(&in,&out)==0);
-    test_put_u32(ui_records,0x20,0x2222u);
+    CHECK(out.main_entered==0);
+    ui_state.field_695f00=0x1111u;
+    test_put_u32(ui_records,0x20,0x513da0u);
     CHECK(gpm2_race_zero_event_queue_handler(&in,&out)==0);
+    CHECK(out.main_entered==0);
     test_put_u32(ui_records,0x20,0x3333u);
     CHECK(gpm2_race_zero_event_queue_handler(0,&out)==-1);
     CHECK(gpm2_race_zero_event_queue_handler(&in,0)==-1);
@@ -22736,6 +22854,7 @@ int main(void) {
     test_wave51_positive_queue_branch();
     test_race_frame_tail_positive_queue_composition();
     test_race_frame_tail_event_queue_sync_integration();
+    test_race_frame_tail_zero_command_integration();
     test_race_pre_service_event_queue_dynamic_team_control();
     test_wave45_car_index_queue_mutations();
     test_wave44_screen_update_gate();

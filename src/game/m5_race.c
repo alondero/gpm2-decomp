@@ -8398,6 +8398,18 @@ int32_t gpm2_race_frame_tail_step(const gpm2_race_frame_tail_in_t *in,
         }
         } else {
             out->inactive_fallback_events++;
+            if (in->zero_event_handler != 0) {
+                gpm2_race_zero_event_queue_handler_out_t local_zero_out;
+                gpm2_race_zero_event_queue_handler_out_t *zero_out =
+                    in->zero_event_handler_output != 0 ? in->zero_event_handler_output : &local_zero_out;
+                int32_t zero_result = gpm2_race_zero_event_queue_handler(in->zero_event_handler,
+                                                                         zero_out);
+                out->zero_event_handler_calls = 1;
+                out->zero_event_handler_result = zero_result;
+                if (zero_result < 0) {
+                    return -1;
+                }
+            }
         }
     }
     if (in->word_66d40a != 0) {
@@ -16745,8 +16757,8 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
         return -1;
     }
     record_callback = race_event_queue_read_u32(in->ui_records, 0x20);
-    if (in->ui_state->field_695f00 == record_callback ||
-        in->ui_state->screen_callback == record_callback) {
+    if (in->ui_state->field_695f00 == 0x513da0u ||
+        record_callback == 0x513da0u) {
         return 0;
     }
 

@@ -4448,6 +4448,55 @@ def test_race_player_pitstop_queue_opens_player_message(boot_exe):
             except Exception:
                 process.kill()
 
+def test_race_zero_count_command_consumer_processes_command6(boot_exe):
+    """A queued operation-six command must flow through the live frame tail,
+    FUN_00517190 and genuine FUN_00517340. GPM2_BOOT_TEST_COMMAND6 only seeds
+    the already documented queue entry so the executable reaches the consumer
+    deterministically; the consumption path under test is genuine."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_COMMAND6"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(3):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_zero_command_consumer", process, timeout=10)
+        consumer = [ln for ln in lines if "race_zero_command_consumer" in ln]
+        assert consumer, "zero-count command consumer never ran"
+        first = consumer[0]
+        assert "count=1" in first and "main=1" in first, first
+        assert "result=1" in first and "command=6" in first and "index=1" in first, first
+        assert "file=flis" in first and "tyre" in first and "pal.fli" in first, first
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
     """Mode-four global-frame incident randomness: the oracle warm-up frame
     consumes per-car notification manoeuvre/commentary rolls before state

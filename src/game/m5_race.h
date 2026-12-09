@@ -3563,6 +3563,9 @@ typedef struct {
 int32_t gpm2_race_inactive_screen_step(const gpm2_race_inactive_screen_in_t *in,
                                        gpm2_race_inactive_screen_out_t *out);
 
+typedef struct gpm2_race_zero_event_queue_handler_in_s gpm2_race_zero_event_queue_handler_in_t;
+typedef struct gpm2_race_zero_event_queue_handler_out_s gpm2_race_zero_event_queue_handler_out_t;
+
 typedef struct {
     uint8_t *screen_count_byte;
     uint8_t *slot_player_bytes;
@@ -3601,6 +3604,8 @@ typedef struct {
     const uint8_t *ui_records;
     const gpm2_race_ui_final_in_t *final_ui;
     const void *positive_branch;
+    const gpm2_race_zero_event_queue_handler_in_t *zero_event_handler;
+    gpm2_race_zero_event_queue_handler_out_t *zero_event_handler_output;
 } gpm2_race_frame_tail_in_t;
 
 typedef struct {
@@ -3623,6 +3628,8 @@ typedef struct {
     int32_t event_queue_sync_calls;
     int32_t event_queue_sync_result;
     gpm2_race_event_queue_sync_out_t event_queue_sync;
+    int32_t zero_event_handler_calls;
+    int32_t zero_event_handler_result;
     int32_t final_ui_events;
     int32_t final_ui_lookup_result;
     int32_t interactive_shutdown_steps;
@@ -4821,7 +4828,7 @@ typedef struct {
 int32_t gpm2_race_frame_timer_stop(const gpm2_race_frame_timer_stop_in_t *in,
                                    gpm2_race_frame_timer_stop_out_t *out);
 
-typedef struct {
+struct gpm2_race_zero_event_queue_handler_in_s {
     uint16_t *flags_66e508;
     const int32_t *command_queue_count;
     const gpm2_race_command_queue_broadcast_in_t *command_queue_broadcast;
@@ -4849,9 +4856,9 @@ typedef struct {
     uint32_t *field_61b258;
     const gpm2_race_command_processor_in_t *command_processor;
     const gpm2_race_command_cleanup_in_t *command_cleanup;
-} gpm2_race_zero_event_queue_handler_in_t;
+};
 
-typedef struct {
+struct gpm2_race_zero_event_queue_handler_out_s {
     int32_t command_count_calls;
     int32_t command_count;
     int32_t main_entered;
@@ -4905,7 +4912,7 @@ typedef struct {
     int32_t helper518200_calls;
     int32_t command_cleanup_result;
     gpm2_race_command_cleanup_out_t command_cleanup;
-} gpm2_race_zero_event_queue_handler_out_t;
+};
 
 /* FUN_00517190 zero-event-count command handler. The oracle's loop scaffolding
    has no reachable repeat edge: at most one command body executes, then both

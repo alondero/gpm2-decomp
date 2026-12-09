@@ -342,7 +342,9 @@ typedef struct {
     uint8_t race_command_notify66e4e0[GPM2_RACE_CAR_COUNT];
     uint32_t race_command_queue66dea0[100 * 4];
     uint32_t race_command_count66e50c;
+    uint8_t byte6510d0;
     uint8_t byte6510d1;
+    uint32_t dword647488;
     uint8_t ui_window_records[7 * GPM2_UI_RECORD_STRIDE];
     gpm2_ui_state_t race_event_ui_state;
     char race_event_suffix_661140[32];
@@ -350,10 +352,12 @@ typedef struct {
      * oracle table base represented by 0x6515b0. Word +0x24 is the
      * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
     uint8_t session_team_records[13 * 0x62];
+    uint32_t dword61b250;
     uint16_t word61b262;
     uint32_t dword61b258;
     uint16_t word61b26e;
     uint32_t dword5caf60;
+    uint8_t byte71be94;
     uint8_t commentary_sound_5caf70[128];
     uint8_t byte61b260;
     uint32_t commentary_variants719388[9];
@@ -9950,6 +9954,11 @@ static void gpm2_boot_race_tick(void) {
     gpm2_boot_message_close52f3b0_context_t message_media_close_context;
     gpm2_race_frame_tail_in_t tail_in;
     gpm2_race_event_queue_sync_in_t event_sync_in;
+    static gpm2_race_zero_event_queue_handler_in_t zero_command_in;
+    static gpm2_race_zero_event_queue_handler_out_t zero_command_out;
+    static gpm2_race_command_queue_broadcast_in_t zero_broadcast_in;
+    static gpm2_race_command_processor_in_t zero_processor_in;
+    static gpm2_race_command_cleanup_in_t zero_cleanup_in;
     gpm2_race_normal_tick_in_t normal_in;
     gpm2_race_release_rotation_in_t release_in;
     gpm2_network_car_packet4a9310_in_t packet_in;
@@ -10068,6 +10077,11 @@ static void gpm2_boot_race_tick(void) {
     (void)gpm2_boot_message_text_input52e910(&message_text_in, &message_glyph_in, &message_raster_in);
     memset(&tail_in, 0, sizeof(tail_in));
     memset(&event_sync_in, 0, sizeof(event_sync_in));
+    memset(&zero_command_in, 0, sizeof(zero_command_in));
+    memset(&zero_command_out, 0, sizeof(zero_command_out));
+    memset(&zero_broadcast_in, 0, sizeof(zero_broadcast_in));
+    memset(&zero_processor_in, 0, sizeof(zero_processor_in));
+    memset(&zero_cleanup_in, 0, sizeof(zero_cleanup_in));
     event_sync_in.event_queue_count = (const int32_t *)(const void *)&gpm2_input.dword66d3a8;
     event_sync_in.field_66d3ac = &gpm2_input.race_field66d3ac;
     event_sync_in.event_queue = gpm2_input.race_event_queue;
@@ -10135,6 +10149,9 @@ static void gpm2_boot_race_tick(void) {
     display_in.media_rect_fill = &message_rect_fill_in;
     display_in.media_window_region_update = &message_region_update_in;
     gpm2_input.race_event_ui_state.field_695f00 = gpm2_input.dword695f00;
+    gpm2_input.race_event_ui_state.screen_callback = gpm2_input.control_registration44e120.callback695f04;
+    gpm2_input.race_event_ui_state.field_695f08 = gpm2_input.control_registration44e120.callback695f08;
+    gpm2_input.race_event_ui_state.zero_field_6e932c = gpm2_input.dword6e932c;
     gpm2_input.race_event_ui_state.control_count = (uint32_t)gpm2_input.control_count;
     display_in.media_ui_state = &gpm2_input.race_event_ui_state;
     display_in.media_resume_flag638cf4 = &gpm2_input.dword638cf4;
@@ -10247,6 +10264,51 @@ static void gpm2_boot_race_tick(void) {
     positive_in.notice = &positive_notice_in;
     positive_in.message = &positive_message_in;
     tail_in.positive_branch = &positive_in;
+    zero_broadcast_in.network_mode = gpm2_input.dword57b2ee;
+    zero_broadcast_in.network_secondary = gpm2_input.dword57b2e6;
+    zero_broadcast_in.command_queue_count = (const int32_t *)(const void *)&gpm2_input.race_command_count66e50c;
+    zero_broadcast_in.command_queue = (const uint8_t *)gpm2_input.race_command_queue66dea0;
+    zero_broadcast_in.command_queue_capacity = 100;
+    zero_command_in.flags_66e508 = &gpm2_input.word66e508;
+    zero_command_in.command_queue_count = (const int32_t *)(const void *)&gpm2_input.race_command_count66e50c;
+    zero_command_in.command_queue_broadcast = &zero_broadcast_in;
+    zero_command_in.window_region_update = &message_region_update_in;
+    zero_command_in.freeze_word_66d40a = (int16_t)gpm2_input.byte66d40a;
+    zero_command_in.busy_651108 = &gpm2_input.dword651108;
+    zero_command_in.deferred_66d1a8 = &gpm2_input.dword66d1a8;
+    zero_command_in.timer_stop = &positive_timer_in;
+    zero_command_in.field_54df40 = (uint8_t *)gpm2_input.race_fli_current54df40;
+    zero_command_in.ui_records = gpm2_input.ui_window_records;
+    zero_command_in.ui_record_count = 7;
+    zero_command_in.ui_state = &gpm2_input.race_event_ui_state;
+    zero_command_in.command_queue = (const uint8_t *)gpm2_input.race_command_queue66dea0;
+    zero_command_in.command_queue_capacity = 100;
+    zero_command_in.command_code_6510d0 = &gpm2_input.byte6510d0;
+    zero_command_in.field_647488 = &gpm2_input.dword647488;
+    zero_command_in.field_71508c = &gpm2_input.panel_flags71508c;
+    zero_command_in.control_count_after_first_create = (uint32_t)gpm2_input.control_count + 1u;
+    zero_command_in.capture_value_6e932c = gpm2_input.dword6e932c;
+    zero_command_in.field_61b250 = &gpm2_input.dword61b250;
+    zero_command_in.field_61b258 = &gpm2_input.dword61b258;
+    zero_processor_in.color_6dd4f8 = &gpm2_input.byte6dd4f8;
+    zero_processor_in.car_records = &gpm2_input.race_cars[0][0];
+    zero_processor_in.team_records = &gpm2_input.team_records[0][0];
+    zero_processor_in.driver_records = &gpm2_input.driver_records[0][0];
+    zero_processor_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+    zero_processor_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+    zero_processor_in.strcmp_result = 1;
+    zero_processor_in.fli_result = 1;
+    zero_processor_in.hinstance_6f7348 = 1;
+    zero_processor_in.wing_source_6f7380 = 1;
+    zero_processor_in.wing_dest_6dacd0 = 1;
+    zero_command_in.command_processor = &zero_processor_in;
+    zero_cleanup_in.busy_71be94 = &gpm2_input.byte71be94;
+    zero_cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;
+    zero_cleanup_in.command_6510d0 = &gpm2_input.byte6510d0;
+    zero_cleanup_in.dword_5caf60 = &gpm2_input.dword5caf60;
+    zero_command_in.command_cleanup = &zero_cleanup_in;
+    tail_in.zero_event_handler = &zero_command_in;
+    tail_in.zero_event_handler_output = &zero_command_out;
     tail_in.word_66e508 = &gpm2_input.word66e508;
     tail_in.inactive_gate_dword = &gpm2_input.dword66d3a8;
     tail_in.event_queue_count = (const int32_t *)(const void *)&gpm2_input.dword66d3a8;
@@ -10694,6 +10756,16 @@ static void gpm2_boot_race_tick(void) {
     if (gpm2_input.race_tick_count == 0) {
         gpm2_input_tracef("race_collision_interaction flag=%d genuine=DAT_0066d40a",
                           scan.interaction_flag);
+    }
+    if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
+        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s genuine=FUN_00517190+FUN_00517340 controlled=fli-display",
+                          gpm2_input.race_tick_count + 1,
+                          zero_command_out.command_count,
+                          zero_command_out.main_entered,
+                          zero_command_out.helper517340_result,
+                          zero_command_out.command_processor.command,
+                          (unsigned)gpm2_input.dword647488,
+                          zero_command_out.command_processor.filename);
     }
     if (out.lap_raw_wear_applied != 0) {
         gpm2_input_tracef("race_raw_wear tick=%d car=%d lap=%d applied=1 rand=%d preq=%d genuine=FUN_0049bba0",
@@ -13820,6 +13892,17 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         memset(gpm2_input.race_command_queue66dea0, 0,
                sizeof(gpm2_input.race_command_queue66dea0));
         gpm2_race_reset_dword_66e50c(&gpm2_input.race_command_count66e50c);
+        gpm2_input.byte6510d0 = 0;
+        gpm2_input.dword647488 = 0;
+        gpm2_input.dword61b250 = 0;
+        gpm2_input.byte71be94 = 0;
+        if (getenv("GPM2_BOOT_TEST_COMMAND6") != 0) {
+            gpm2_input.race_command_queue66dea0[0] = 6;
+            gpm2_input.race_command_queue66dea0[1] = 2;
+            gpm2_input.race_command_queue66dea0[2] = 5;
+            gpm2_input.race_command_count66e50c = 1;
+            gpm2_input_tracef("race_test_command6_seed op=6 first=2 second=5 controlled_input=1");
+        }
         gpm2_input.race_tick_word = 0;
         gpm2_input.race_minute_reset_word = 0;
         gpm2_input.race_weather_volatility = 0x14;
