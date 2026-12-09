@@ -4800,8 +4800,8 @@ typedef struct gpm2_race_commentary_dispatch_in_t{
 typedef struct{
  int32_t entered;int32_t case_reached;int32_t terminal_reached;int32_t network_forward_events;uint32_t network_forward_args[6];int32_t playback_events;uint32_t playback_args[2];int32_t sleep_events;char sleep_label[32];uint32_t playback_state_5caf60;uint32_t variants[9];uint8_t overflow_61b260;uint32_t flags_after;int32_t rand_calls;int32_t effective_arg3;char sound_result[256];
 }gpm2_race_commentary_dispatch_out_t;
-typedef struct{uint8_t *busy_71be94;uint32_t *gate_57b2ee;uint8_t *command_6510d0;uint32_t *dword_5caf60;}gpm2_race_command_cleanup_in_t;
-typedef struct{int32_t entered;int32_t delay_calls;int32_t prep_calls[5];int32_t command14_calls[2];int32_t command_range_calls[8];int32_t tail_calls[3];int32_t dword_writes;}gpm2_race_command_cleanup_out_t;
+typedef struct{uint8_t *busy_71be94;uint32_t *gate_57b2ee;uint8_t *command_6510d0;uint32_t *dword_5caf60;uint32_t *command_count_66e50c;}gpm2_race_command_cleanup_in_t;
+typedef struct{int32_t entered;int32_t delay_calls;int32_t prep_calls[5];int32_t command14_calls[2];int32_t command_range_calls[8];int32_t tail_calls[3];int32_t dword_writes;int32_t command_count_writes;}gpm2_race_command_cleanup_out_t;
 int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_race_command_cleanup_out_t *out);
 
 typedef void (*gpm2_timer_lane_register_hook)(uint32_t callback,int32_t divisor,void *user);

@@ -9954,6 +9954,7 @@ static void gpm2_boot_command_popup_action518200(void) {
     cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;
     cleanup_in.command_6510d0 = &gpm2_input.byte6510d0;
     cleanup_in.dword_5caf60 = &gpm2_input.dword5caf60;
+    cleanup_in.command_count_66e50c = &gpm2_input.race_command_count66e50c;
     result = gpm2_race_command_cleanup(&cleanup_in, &cleanup_out);
     gpm2_input_tracef("command_popup_close FUN_00518200 command=%u result=%d busy=%u dword5caf60=%u genuine=1",
                       (unsigned)command, result, (unsigned)gpm2_input.byte71be94,
@@ -10402,6 +10403,7 @@ static void gpm2_boot_race_tick(void) {
     zero_cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;
     zero_cleanup_in.command_6510d0 = &gpm2_input.byte6510d0;
     zero_cleanup_in.dword_5caf60 = &gpm2_input.dword5caf60;
+    zero_cleanup_in.command_count_66e50c = &gpm2_input.race_command_count66e50c;
     zero_command_in.command_cleanup = &zero_cleanup_in;
     tail_in.zero_event_handler = &zero_command_in;
     tail_in.zero_event_handler_output = &zero_command_out;

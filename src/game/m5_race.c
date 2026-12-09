@@ -16806,7 +16806,9 @@ int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_
  if(*in->busy_71be94!=0)return 0;out->entered=1;*in->busy_71be94=1;
  if(*in->gate_57b2ee!=0)out->delay_calls=1;
  *in->busy_71be94=0;
- out->prep_calls[0]=1;out->prep_calls[1]=1;out->prep_calls[2]=1;out->prep_calls[3]=1;out->prep_calls[4]=1;
+ out->prep_calls[0]=1;out->prep_calls[1]=1;out->prep_calls[2]=1;out->prep_calls[3]=1;
+ if(in->command_count_66e50c!=0){*in->command_count_66e50c=0;out->command_count_writes=1;}
+ out->prep_calls[4]=1;
  if(*in->command_6510d0==0x14){out->command14_calls[0]=1;out->command14_calls[1]=1;}
  else if(*in->command_6510d0>=1&&*in->command_6510d0<=10){
   out->command_range_calls[0]=1;out->command_range_calls[1]=1;out->command_range_calls[2]=1;out->command_range_calls[3]=1;out->command_range_calls[4]=1;*in->dword_5caf60=0;out->dword_writes=1;out->command_range_calls[5]=1;out->command_range_calls[6]=1;

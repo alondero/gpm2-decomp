@@ -4519,16 +4519,12 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         lines = TRACE.read_text(errors="replace").splitlines()
         assert any("panel_close FUN_00406e20 flags=4 mode=11" in ln for ln in lines), lines
         assert any("race_session_resume FUN_004875a0 target=FUN_004875c0 genuine=1" in ln for ln in lines), lines
-        reopened = False
-        deadline = time.time() + 5
-        while time.time() < deadline:
-            if TRACE.exists():
-                lines = TRACE.read_text(errors="replace").splitlines()
-                if sum("command_popup_open FUN_00405b30" in ln for ln in lines) >= 2:
-                    reopened = True
-                    break
-            time.sleep(0.1)
-        assert reopened, "closing the first command popup did not restart the race and reopen the queued popup"
+        time.sleep(1.0)
+        lines = TRACE.read_text(errors="replace").splitlines()
+        reopen_count = sum("command_popup_open FUN_00405b30" in ln for ln in lines)
+        assert reopen_count == 1, (
+            "FUN_00518200 must clear command-count dword 0x0066e50c through FUN_00520e30, "
+            "so the exhausted queue must not reopen the popup", reopen_count)
     finally:
         if process.poll() is None:
             try:
