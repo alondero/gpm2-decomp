@@ -4497,6 +4497,18 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         assert "controlled=popup-display" not in first, first
         assert any("timer_set id=1 interval=100 owner=slot0 callback=FUN_004ee1b0" in ln for ln in lines), lines
         assert any("command_popup_open FUN_00405b30 mode=10 controls=2 key0=16397 key1=16416" in ln for ln in lines), lines
+        def first_index(needle):
+            for index, line in enumerate(lines):
+                if needle in line:
+                    return index
+            return -1
+        pause_index = first_index("race_session_pause FUN_00487760")
+        popup_index = first_index("command_popup_open FUN_00405b30")
+        media_timer_index = first_index("timer_set id=1 interval=100 owner=slot0 callback=FUN_004ee1b0")
+        assert pause_index >= 0 and popup_index >= 0 and media_timer_index >= 0, lines
+        assert pause_index < popup_index < media_timer_index, (
+            "oracle lifetime order must pause the race, open the command panel, then start command media",
+            pause_index, popup_index, media_timer_index)
         close_seen = False
         for _ in range(6):
             press_enter(hwnd, 0.15)

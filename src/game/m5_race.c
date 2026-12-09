@@ -12958,6 +12958,9 @@ int32_t gpm2_race_frame_timer_stop(const gpm2_race_frame_timer_stop_in_t *in,
     }
     *in->flags_66e508 = (uint16_t)(*in->flags_66e508 & 0xfeffu);
     out->timer_stop_calls = 1;
+    if (in->timer_stop_hook != 0) {
+        in->timer_stop_hook(in->timer_stop_user);
+    }
 
     if (in->redraw_callback_695f00 == 0x481250u) {
         out->control_strip_calls = 1;
@@ -16941,6 +16944,9 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
     in->ui_state->input_state = 0;
     in->ui_state->field_6be6f0 = 0x517fd0;
     in->ui_state->field_6be6f4 = 0x518200;
+    if (in->panel_open_hook != 0) {
+        in->panel_open_hook(in->panel_open_user);
+    }
     *in->field_71508c |= 0x20u;
     out->field71508c_or_writes = 1;
 

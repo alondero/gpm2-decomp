@@ -9974,7 +9974,6 @@ static void gpm2_boot_command_popup_action518200(void) {
 static void gpm2_boot_command_popup_open405b30(void) {
     int32_t first;
     int32_t second;
-    gpm2_boot_race_session_pause();
     memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
     gpm2_input.panel_count = 0;
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
@@ -10000,6 +9999,16 @@ static void gpm2_boot_command_popup_open405b30(void) {
                       second >= 0 ? gpm2_input.panel_controls[second].key : -1,
                       gpm2_input.panel_origin_x, gpm2_input.panel_origin_y,
                       gpm2_input.panel_width_6f734c, gpm2_input.panel_height_6e9330);
+}
+
+static void gpm2_boot_command_popup_open_hook(void *user) {
+    (void)user;
+    gpm2_boot_command_popup_open405b30();
+}
+
+static void gpm2_boot_race_timer_stop_shell_hook(void *user) {
+    (void)user;
+    gpm2_boot_race_session_pause();
 }
 
 static void gpm2_boot_timer_lane_register4ee1b0(uint32_t callback, int32_t divisor, void *user) {
@@ -10287,6 +10296,7 @@ static void gpm2_boot_race_tick(void) {
     positive_timer_in.field_66d3b8 = &gpm2_input.dword66d3b8;
     positive_timer_in.field_638cf4 = &gpm2_input.dword638cf4;
     positive_timer_in.redraw_callback_695f00 = gpm2_input.dword695f00;
+    positive_timer_in.timer_stop_hook = gpm2_boot_race_timer_stop_shell_hook;
     {
         static const int32_t strip_ids[GPM2_RACE_CONTROL_STRIP_COUNT] = {
             0x0b, 0x0a, 0x0c, 0x1b, 0x10, 0x1d
@@ -10369,6 +10379,7 @@ static void gpm2_boot_race_tick(void) {
     zero_command_in.capture_value_6e932c = gpm2_input.dword6e932c;
     zero_command_in.field_61b250 = &gpm2_input.dword61b250;
     zero_command_in.field_61b258 = &gpm2_input.dword61b258;
+    zero_command_in.panel_open_hook = gpm2_boot_command_popup_open_hook;
     zero_processor_in.color_6dd4f8 = &gpm2_input.byte6dd4f8;
     zero_processor_in.car_records = &gpm2_input.race_cars[0][0];
     zero_processor_in.team_records = &gpm2_input.team_records[0][0];
@@ -10843,9 +10854,6 @@ static void gpm2_boot_race_tick(void) {
     if (gpm2_input.race_tick_count == 0) {
         gpm2_input_tracef("race_collision_interaction flag=%d genuine=DAT_0066d40a",
                           scan.interaction_flag);
-    }
-    if (zero_command_out.main_entered != 0 && zero_command_out.helper518200_calls == 0) {
-        gpm2_boot_command_popup_open405b30();
     }
     if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
         gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s current=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300",

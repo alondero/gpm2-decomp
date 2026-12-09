@@ -4808,6 +4808,8 @@ typedef void (*gpm2_timer_lane_register_hook)(uint32_t callback,int32_t divisor,
 typedef struct gpm2_race_command_processor_in_s{uint32_t *command_index_647488;uint8_t *command_6510d0;uint8_t *color_6dd4f8;const uint8_t *command_entries;int32_t command_entry_count;int32_t command_entry_capacity;const uint8_t *car_records;const uint8_t *team_records;const uint8_t *driver_records;const uint8_t *normal_driver_names;const uint8_t *special_driver_names;int32_t strcmp_result;int32_t fli_result;uint32_t hinstance_6f7348;uint32_t wing_source_6f7380;uint32_t wing_dest_6dacd0;const gpm2_ui_palette_rect_fill_in_t *palette_fill;const gpm2_race_commentary_dispatch_in_t *commentary_dispatch;const gpm2_media_play_open_in_t *media_open;uint32_t *media_active_5b03ec;char *filename_54df40;gpm2_timer_lane_register_hook timer_lane_hook;void *timer_lane_user;}gpm2_race_command_processor_in_t;
 typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t command;int32_t command_args[2];int32_t first_team;int32_t second_team;int32_t filename_events;char filename[64];int32_t strcmp_events;int32_t fli_events;uint32_t fli_args[7];int32_t media_wrapper_result;int32_t media_wrapper_timer_events;uint32_t media_active_5b03ec;gpm2_media_play_open_out_t media_open;int32_t strcpy_events;int32_t loadstring_events;uint32_t resource_id;int32_t driver_name_events;int32_t driver_name_order[2];int32_t message_format_events;int32_t color_writes;int32_t palette_fill_events;int32_t palette_fill_args[5];int32_t palette_fill_result;gpm2_ui_palette_rect_fill_out_t palette_fill_detail;int32_t centered_text_events;int32_t centered_text_args[3];int32_t bitblt_events;uint32_t bitblt_args[8];int32_t commentary_events;int32_t commentary_args[7];int32_t commentary_dispatch_result;gpm2_race_commentary_dispatch_out_t commentary_dispatch;}gpm2_race_command_processor_out_t;
 
+typedef void (*gpm2_race_timer_stop_hook)(void *user);
+
 typedef struct {
     uint16_t *flags_66e508;
     uint32_t *field_66d3b8;
@@ -4815,6 +4817,8 @@ typedef struct {
     uint32_t redraw_callback_695f00;
     const gpm2_race_control_strip_redraw_in_t *strip_in;
     uint32_t *strip_deferred_flag;
+    gpm2_race_timer_stop_hook timer_stop_hook;
+    void *timer_stop_user;
 } gpm2_race_frame_timer_stop_in_t;
 
 typedef struct {
@@ -4864,6 +4868,8 @@ struct gpm2_race_zero_event_queue_handler_in_s {
     uint32_t capture_value_6e932c;
     uint32_t *field_61b250;
     uint32_t *field_61b258;
+    void (*panel_open_hook)(void *user);
+    void *panel_open_user;
     const gpm2_race_command_processor_in_t *command_processor;
     const gpm2_race_command_cleanup_in_t *command_cleanup;
 };
