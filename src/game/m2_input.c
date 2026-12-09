@@ -10304,6 +10304,8 @@ static void gpm2_boot_race_tick(void) {
     zero_processor_in.wing_dest_6dacd0 = 1;
     zero_processor_in.palette_fill = &message_rect_fill_in;
     zero_processor_in.commentary_dispatch = &commentary_in;
+    zero_processor_in.media_open = &message_media_open_in;
+    zero_processor_in.media_active_5b03ec = &message_media_state.field_5b03ec;
     zero_command_in.command_processor = &zero_processor_in;
     zero_cleanup_in.busy_71be94 = &gpm2_input.byte71be94;
     zero_cleanup_in.gate_57b2ee = &gpm2_input.dword57b2ee;
@@ -10752,7 +10754,7 @@ static void gpm2_boot_race_tick(void) {
                           scan.interaction_flag);
     }
     if (zero_command_out.command_count != 0 || zero_command_out.main_entered != 0) {
-        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s palette=%d color=%lx sound=%s genuine=FUN_00517190+FUN_00517340 controlled=fli-display",
+        gpm2_input_tracef("race_zero_command_consumer tick=%d count=%d main=%d result=%d command=%d index=%u file=%s palette=%d color=%lx sound=%s media=%d flopen=%d magic=%x decode=%d timer=%d active=%d genuine=FUN_00517190+FUN_00517340+FUN_004ed300 controlled=timer-lane+popup-display",
                           gpm2_input.race_tick_count + 1,
                           zero_command_out.command_count,
                           zero_command_out.main_entered,
@@ -10762,7 +10764,13 @@ static void gpm2_boot_race_tick(void) {
                           zero_command_out.command_processor.filename,
                           zero_command_out.command_processor.palette_fill_result,
                           (unsigned long)zero_command_out.command_processor.palette_fill_detail.colorref,
-                          zero_command_out.command_processor.commentary_dispatch.sound_result);
+                          zero_command_out.command_processor.commentary_dispatch.sound_result,
+                          zero_command_out.command_processor.media_wrapper_result,
+                          zero_command_out.command_processor.media_open.fli_open_calls,
+                          (unsigned)zero_command_out.command_processor.media_open.fli_open.magic,
+                          zero_command_out.command_processor.media_open.first_frame_decode_calls,
+                          zero_command_out.command_processor.media_open.timer_start_calls,
+                          (unsigned)zero_command_out.command_processor.media_active_5b03ec);
     }
     if (out.lap_raw_wear_applied != 0) {
         gpm2_input_tracef("race_raw_wear tick=%d car=%d lap=%d applied=1 rand=%d preq=%d genuine=FUN_0049bba0",

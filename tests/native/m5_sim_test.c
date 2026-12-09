@@ -17989,6 +17989,19 @@ static void test_wave240_rle_parsers(void){
 
 static void test_wave239_timer_wrapper_memory_cleanup(void){
  {gpm2_timer_start_wrapper_in_t in;gpm2_timer_start_wrapper_out_t out;int i;memset(&in,0,sizeof(in));for(i=0;i<7;i++)in.args[i]=(uint32_t)(0x100+i);in.inner_result=1;gpm2_timer_start_wrapper(&in,&out);CHECK(out.forwarded[0]==0x100&&out.forwarded[6]==0x106&&out.timer_events==1&&out.timer_args[0]==0x4ee1b0&&out.timer_args[1]==0x102&&out.dword_5b03ec==1&&out.result==1);in.inner_result=0;memset(&out,0,sizeof(out));gpm2_timer_start_wrapper(&in,&out);CHECK(out.timer_events==0&&out.dword_5b03ec==0&&out.result==0);}
+ {gpm2_timer_start_wrapper_in_t in;gpm2_timer_start_wrapper_out_t out;gpm2_media_state_t state;gpm2_media_sound_state_t sound_state;gpm2_media_sound_open_in_t sound_open_in;gpm2_media_play_open_in_t open_in;uint32_t active=0;
+  memset(&in,0,sizeof(in));memset(&state,0,sizeof(state));memset(&sound_state,0,sizeof(sound_state));memset(&sound_open_in,0,sizeof(sound_open_in));memset(&open_in,0,sizeof(open_in));
+  in.args[0]=1;in.args[1]=0x71c08c;in.args[2]=10;in.args[3]=0x9b;in.args[4]=0x53;in.args[5]=0;in.args[6]=0x5181a0;
+  in.path="flis\tyreEpal.fli";in.sound_path="NULL";in.media_open=&open_in;in.dword_5b03ec=&active;
+  sound_open_in.path="placeholder.snd";sound_open_in.state=&sound_state;
+  open_in.path="placeholder.fli";open_in.state=&state;open_in.open_result=1;open_in.decoder_result=1;open_in.palette_result=1;open_in.start_result=1;open_in.source_5b0480=0x3333;open_in.header_width=0x9b;open_in.header_height=0x53;open_in.header_frame_count=1;open_in.sound_open=&sound_open_in;
+  gpm2_timer_start_wrapper(&in,&out);
+  CHECK(out.result==1&&out.media_open_result==1&&out.media_open.open_calls==1&&out.media_open.sound_open_calls==1&&out.media_open.sound_open_result==1&&out.media_open.decoder_calls==0&&out.media_open.palette_calls==1&&sound_state.handle_5b03e8==0);
+  CHECK(out.forwarded[1]==0x71c08c&&out.forwarded[2]==10&&out.forwarded[6]==0x5181a0&&out.timer_args[0]==0x4ee1b0&&out.timer_args[1]==10);
+  CHECK(state.callback_5b047c==0x5181a0&&state.width_5b04b8==0x9b&&state.height_5b04c4==0x53&&state.tick_5b03dc==100&&active==1);
+  open_in.start_result=0;active=0;memset(&out,0,sizeof(out));gpm2_timer_start_wrapper(&in,&out);
+  CHECK(out.result==0&&out.timer_events==0&&active==0&&out.media_open.open_calls==1&&out.media_open.start_calls==1);
+ }
  {gpm2_timer_memory_in_t in;gpm2_timer_memory_out_t out;memset(&in,0,sizeof(in));in.value_5b03d8=0x2000;gpm2_timer_memory_fill(&in,&out);CHECK(out.memory_args[0]==0x2000&&out.memory_args[1]==0xa&&out.memory_args[2]==0xfa00);memset(&out,0,sizeof(out));gpm2_timer_memory_copy(&in,0x3000,&out);CHECK(out.memory_args[0]==0x2000&&out.memory_args[1]==0x3000&&out.memory_args[2]==0xfa00);}
  {static uint8_t dest[0xfa00];static uint8_t src[0xfa00];gpm2_timer_memory_in_t in;gpm2_timer_memory_out_t out;memset(dest,0,sizeof(dest));memset(src,0x5c,sizeof(src));memset(&in,0,sizeof(in));in.value_5b03d8=(uint32_t)dest;in.memory=dest;in.source_memory=src;gpm2_timer_memory_fill(&in,&out);CHECK(dest[0]==0xa&&dest[0xfa00-1]==0xa);memset(dest,0,sizeof(dest));gpm2_timer_memory_copy(&in,(uint32_t)src,&out);CHECK(dest[0]==0x5c&&dest[0xfa00-1]==0x5c);}
  {gpm2_timer_cleanup_in_t in;gpm2_timer_cleanup_out_t out;memset(&in,0,sizeof(in));in.flag_71b1cc=1;in.window_6e932c=0x555;in.value_5b03e4=0x777;gpm2_timer_cleanup(&in,1,&out);CHECK(out.close_events==1&&out.free_events==1&&out.flag_out==0&&out.helper4ee530_events==1&&out.final_callback_events==1);in.flag_71b1cc=0;memset(&out,0,sizeof(out));gpm2_timer_cleanup(&in,0,&out);CHECK(out.close_events==0&&out.free_events==0&&out.helper4ee530_events==1&&out.final_callback_events==0);}
@@ -18310,18 +18323,23 @@ static void test_wave109_command_processor(void) {
  static uint8_t palette_entries[256*4],commentary_sound[128];
  gpm2_race_command_processor_in_t in;gpm2_race_command_processor_out_t out;uint32_t index;uint8_t command;uint8_t color;int32_t cmd;int32_t lane_result;
  gpm2_ui_palette_rect_fill_in_t palette_fill_in;gpm2_race_commentary_dispatch_in_t commentary_in;uint8_t commentary_overflow;
+ gpm2_media_state_t media_state;gpm2_media_play_open_in_t media_open_in;
  memset(entries,0,sizeof(entries));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(drivers,0,sizeof(drivers));memset(normal_names,0,sizeof(normal_names));memset(special_names,0,sizeof(special_names));
  memset(palette_entries,0,sizeof(palette_entries));memset(commentary_sound,0,sizeof(commentary_sound));
  palette_entries[0xe*4]=0x34;palette_entries[0xe*4+1]=0x12;palette_entries[0xe*4+2]=0x56;
  memset(&palette_fill_in,0,sizeof(palette_fill_in));palette_fill_in.system_palette_entries=palette_entries;palette_fill_in.field_713cf4=0x713;commentary_overflow=1;
  palette_fill_in.wing_target_6f7380=0x2222;palette_fill_in.create_brush_result=0xabcd;palette_fill_in.delete_object_result=1;
  memset(&commentary_in,0,sizeof(commentary_in));commentary_in.sound_5caf70=commentary_sound;commentary_in.overflow_61b260=&commentary_overflow;
+ memset(&media_state,0,sizeof(media_state));memset(&media_open_in,0,sizeof(media_open_in));
+ media_open_in.path="placeholder.fli";media_open_in.state=&media_state;media_open_in.backbuffer_6dacd0=0x2222;
+ media_open_in.open_result=1;media_open_in.decoder_result=1;media_open_in.palette_result=1;media_open_in.start_result=1;media_open_in.source_5b0480=0x3333;
+ media_open_in.header_width=0x9b;media_open_in.header_height=0x53;media_open_in.header_frame_count=1;
  entries[0]=6;test_put_u32(entries,4,2);test_put_u32(entries,8,5);
  test_put_s16(cars,2*1542+0x22,3);test_put_s16(cars,2*1542+0x24,1);
  test_put_s16(cars,5*1542+0x22,4);test_put_s16(cars,5*1542+0x24,2);
  teams[1*3704+3]=4;teams[1*3704]=9;teams[2*3704+3]=5;teams[2*3704]=8;
  drivers[3*174]=1;drivers[4*174]=2;memcpy((char *)normal_names+21,"Alpha",6);memcpy((char *)normal_names+42,"Beta",5);
- index=0;command=0;color=0;memset(&in,0,sizeof(in));in.command_index_647488=&index;in.command_6510d0=&command;in.color_6dd4f8=&color;in.command_entries=entries;in.command_entry_count=1;in.command_entry_capacity=4;in.car_records=cars;in.team_records=teams;in.driver_records=drivers;in.normal_driver_names=normal_names;in.special_driver_names=special_names;in.strcmp_result=1;in.fli_result=1;in.hinstance_6f7348=0x1234;in.wing_source_6f7380=0x2222;in.wing_dest_6dacd0=0x1111;in.palette_fill=&palette_fill_in;in.commentary_dispatch=&commentary_in;
+ index=0;command=0;color=0;memset(&in,0,sizeof(in));in.command_index_647488=&index;in.command_6510d0=&command;in.color_6dd4f8=&color;in.command_entries=entries;in.command_entry_count=1;in.command_entry_capacity=4;in.car_records=cars;in.team_records=teams;in.driver_records=drivers;in.normal_driver_names=normal_names;in.special_driver_names=special_names;in.strcmp_result=1;in.fli_result=1;in.hinstance_6f7348=0x1234;in.wing_source_6f7380=0x2222;in.wing_dest_6dacd0=0x1111;in.palette_fill=&palette_fill_in;in.commentary_dispatch=&commentary_in;in.media_open=&media_open_in;in.media_active_5b03ec=&media_state.field_5b03ec;
  CHECK(gpm2_race_command_processor(&in,&out)==1);
  CHECK(index==1&&command==6&&out.command==6&&out.command_args[0]==2&&out.command_args[1]==5);
  CHECK(out.first_team==1&&out.second_team==2&&out.filename_events==1&&strcmp(out.filename,"flis\\tyreEpal.fli")==0);
@@ -18334,6 +18352,9 @@ static void test_wave109_command_processor(void) {
  CHECK(out.palette_fill_result==1&&out.palette_fill_detail.colorref==0x561234&&out.palette_fill_detail.fill_rect_target==0x2222&&out.palette_fill_detail.fill_rect_brush==0xabcd);
  CHECK(out.commentary_dispatch_result==1&&out.commentary_dispatch.case_reached==1&&out.commentary_dispatch.terminal_reached==1&&out.commentary_dispatch.variants[8]==1);
  CHECK(strcmp(out.commentary_dispatch.sound_result,"ftwoc0.wav!")==0&&strcmp((const char *)commentary_sound,"ftwoc0.wav!")==0&&commentary_overflow==0);
+ CHECK(out.media_wrapper_result==1&&out.media_wrapper_timer_events==1&&out.media_active_5b03ec==1);
+ CHECK(out.media_open.open_calls==1&&out.media_open.decoder_calls==1&&out.media_open.palette_calls==1&&out.media_open.start_result==1);
+ CHECK(media_state.callback_5b047c==0x5181a0&&media_state.width_5b04b8==0x9b&&media_state.height_5b04c4==0x53&&media_state.tick_5b03dc==100&&media_state.active_5b04ac==1);
  entries[0]=1;index=0;memset(&out,0,sizeof(out));
  CHECK(gpm2_race_command_processor(&in,&out)==1&&strcmp(out.filename,"flis\\EFpal.fli")==0&&out.resource_id==0x241e&&out.driver_name_events==1&&out.driver_name_order[0]==4&&out.commentary_args[0]==0x37&&out.commentary_args[3]==2);
  for(cmd=2;cmd<=10;cmd++){
@@ -18346,8 +18367,9 @@ static void test_wave109_command_processor(void) {
  CHECK(gpm2_race_command_processor(&in,&out)==1&&command==1&&out.command==1&&strcmp(out.filename,"flis\\EFpal.fli")==0&&out.resource_id==0x241e);
  entries[0]=6;index=0;in.strcmp_result=0;memset(&out,0,sizeof(out));
  CHECK(gpm2_race_command_processor(&in,&out)==0&&index==0&&out.strcmp_events==1&&out.fli_events==0);
- in.strcmp_result=1;in.fli_result=0;memset(&out,0,sizeof(out));
- CHECK(gpm2_race_command_processor(&in,&out)==0&&index==0&&out.fli_events==1&&out.strcpy_events==0);
+ in.strcmp_result=1;media_open_in.open_result=-4;memset(&out,0,sizeof(out));
+ CHECK(gpm2_race_command_processor(&in,&out)==0&&index==0&&out.fli_events==1&&out.strcpy_events==0&&out.media_wrapper_result==0&&out.media_open.open_calls==1);
+ media_open_in.open_result=1;
  memcpy(entries+16,entries,12);index=1;in.fli_result=1;memset(&out,0,sizeof(out));
  CHECK(gpm2_race_command_processor(&in,&out)==0&&index==2&&out.duplicate_scan_events==1&&out.duplicate_skips==1);
  CHECK(gpm2_race_command_processor(0,&out)==-1);
