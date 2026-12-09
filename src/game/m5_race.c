@@ -16701,6 +16701,7 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
     uint32_t entry_capacity;
     uint8_t command_code;
     int32_t result;
+    gpm2_race_command_processor_in_t processor_in;
 
     if (out != 0) {
         int32_t i;
@@ -16755,6 +16756,9 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
         in->command_code_6510d0 == 0 || in->field_647488 == 0 ||
         in->field_71508c == 0 || in->field_61b250 == 0 ||
         in->field_61b258 == 0) {
+        return -1;
+    }
+    if (in->command_queue[0] != 0x14u && in->command_processor == 0) {
         return -1;
     }
     entry_capacity = GPM2_UI_CONTROL_TABLE_BYTES / 64u;
@@ -16899,8 +16903,18 @@ int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_hand
             }
         }
         out->helper517340_calls = 1;
-        out->helper517340_result = in->helper517340_result;
-        if (in->helper517340_result == 0) {
+        processor_in = *in->command_processor;
+        processor_in.command_index_647488 = in->field_647488;
+        processor_in.command_6510d0 = in->command_code_6510d0;
+        processor_in.command_entries = in->command_queue;
+        processor_in.command_entry_count = count;
+        processor_in.command_entry_capacity = in->command_queue_capacity;
+        result = gpm2_race_command_processor(&processor_in, &out->command_processor);
+        out->helper517340_result = result;
+        if (result < 0) {
+            return -1;
+        }
+        if (result == 0) {
             out->helper518200_calls = 1;
             if (in->command_cleanup != 0) {
                 out->command_cleanup_result = gpm2_race_command_cleanup(in->command_cleanup,

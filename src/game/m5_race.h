@@ -4788,6 +4788,9 @@ typedef struct{uint8_t *busy_71be94;uint32_t *gate_57b2ee;uint8_t *command_6510d
 typedef struct{int32_t entered;int32_t delay_calls;int32_t prep_calls[5];int32_t command14_calls[2];int32_t command_range_calls[8];int32_t tail_calls[3];int32_t dword_writes;}gpm2_race_command_cleanup_out_t;
 int32_t gpm2_race_command_cleanup(const gpm2_race_command_cleanup_in_t *in,gpm2_race_command_cleanup_out_t *out);
 
+typedef struct gpm2_race_command_processor_in_s{uint32_t *command_index_647488;uint8_t *command_6510d0;uint8_t *color_6dd4f8;const uint8_t *command_entries;int32_t command_entry_count;int32_t command_entry_capacity;const uint8_t *car_records;const uint8_t *team_records;const uint8_t *driver_records;const uint8_t *normal_driver_names;const uint8_t *special_driver_names;int32_t strcmp_result;int32_t fli_result;uint32_t hinstance_6f7348;uint32_t wing_source_6f7380;uint32_t wing_dest_6dacd0;}gpm2_race_command_processor_in_t;
+typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t command;int32_t command_args[2];int32_t first_team;int32_t second_team;int32_t filename_events;char filename[64];int32_t strcmp_events;int32_t fli_events;uint32_t fli_args[7];int32_t strcpy_events;int32_t loadstring_events;uint32_t resource_id;int32_t driver_name_events;int32_t driver_name_order[2];int32_t message_format_events;int32_t color_writes;int32_t palette_fill_events;int32_t palette_fill_args[5];int32_t centered_text_events;int32_t centered_text_args[3];int32_t bitblt_events;uint32_t bitblt_args[8];int32_t commentary_events;int32_t commentary_args[7];}gpm2_race_command_processor_out_t;
+
 typedef struct {
     uint16_t *flags_66e508;
     uint32_t *field_66d3b8;
@@ -4844,7 +4847,7 @@ typedef struct {
     uint32_t capture_value_6e932c;
     uint32_t *field_61b250;
     uint32_t *field_61b258;
-    int32_t helper517340_result;
+    const gpm2_race_command_processor_in_t *command_processor;
     const gpm2_race_command_cleanup_in_t *command_cleanup;
 } gpm2_race_zero_event_queue_handler_in_t;
 
@@ -4898,17 +4901,19 @@ typedef struct {
     gpm2_ui_window_region_update_out_t window_region_update;
     int32_t helper517340_calls;
     int32_t helper517340_result;
+    gpm2_race_command_processor_out_t command_processor;
     int32_t helper518200_calls;
     int32_t command_cleanup_result;
     gpm2_race_command_cleanup_out_t command_cleanup;
 } gpm2_race_zero_event_queue_handler_out_t;
 
-/* FUN_00517190 controlled zero-event-count command handler. The oracle's loop
-   scaffolding has no reachable repeat edge: at most one command body executes,
-   then both paths reach the epilogue. UI creation and command-processing
-   helpers remain counted controlled boundaries; their exact arguments are
-   exposed in the output. Returns 1 when the main sequence is entered, 0 when
-   an oracle gate exits first and -1 for invalid controlled input. */
+/* FUN_00517190 zero-event-count command handler. The oracle's loop scaffolding
+   has no reachable repeat edge: at most one command body executes, then both
+   paths reach the epilogue. The command body requires backing input and composes genuine FUN_00517340
+   for non-0x14 commands; lower media, FLI, drawing, resource and
+   commentary boundaries remain exposed through the nested output. Returns 1
+   when the main sequence is entered, 0 when an oracle gate exits first and -1
+   for invalid controlled input. */
 int32_t gpm2_race_zero_event_queue_handler(const gpm2_race_zero_event_queue_handler_in_t *in,
                                            gpm2_race_zero_event_queue_handler_out_t *out);
 
@@ -6195,8 +6200,6 @@ typedef struct{uint32_t network_57b2ee;uint32_t callback_58abe0;uint32_t gate_71
 typedef struct{int32_t processor_events;int32_t processor_result;int32_t command_writes;int32_t cleanup_events;}gpm2_race_command_processor_wrapper_out_t;
 int32_t gpm2_race_command_processor_wrapper(const gpm2_race_command_processor_wrapper_in_t *in,gpm2_race_command_processor_wrapper_out_t *out);
 
-typedef struct{uint32_t *command_index_647488;uint8_t *command_6510d0;uint8_t *color_6dd4f8;const uint8_t *command_entries;int32_t command_entry_count;int32_t command_entry_capacity;const uint8_t *car_records;const uint8_t *team_records;const uint8_t *driver_records;const uint8_t *normal_driver_names;const uint8_t *special_driver_names;int32_t strcmp_result;int32_t fli_result;uint32_t hinstance_6f7348;uint32_t wing_source_6f7380;uint32_t wing_dest_6dacd0;}gpm2_race_command_processor_in_t;
-typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t command;int32_t command_args[2];int32_t first_team;int32_t second_team;int32_t filename_events;char filename[64];int32_t strcmp_events;int32_t fli_events;uint32_t fli_args[7];int32_t strcpy_events;int32_t loadstring_events;uint32_t resource_id;int32_t driver_name_events;int32_t driver_name_order[2];int32_t message_format_events;int32_t color_writes;int32_t palette_fill_events;int32_t palette_fill_args[5];int32_t centered_text_events;int32_t centered_text_args[3];int32_t bitblt_events;uint32_t bitblt_args[8];int32_t commentary_events;int32_t commentary_args[7];}gpm2_race_command_processor_out_t;
 int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,gpm2_race_command_processor_out_t *out);
 
 typedef struct{uint8_t command_6510d0;int8_t target_weather_66d3b6;int8_t current_weather_645fca;uint8_t *color_6dd4f8;uint32_t hinstance_6f7348;const gpm2_ui_line_draw_in_t *line_draw;}gpm2_race_command_weather_redraw_in_t;
