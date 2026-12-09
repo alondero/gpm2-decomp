@@ -18386,7 +18386,10 @@ static void test_wave109_command_processor(void) {
 }
 
 static void test_wave108_command_processor_wrapper(void) {
+ static uint8_t entries[2*16],cars[3*1542],teams[2*3704],drivers[4*174];
  gpm2_race_command_processor_wrapper_in_t in;gpm2_race_command_processor_wrapper_out_t out;uint8_t command=0;
+ gpm2_race_command_processor_in_t processor_in;gpm2_race_command_cleanup_in_t cleanup_in;
+ uint32_t index=0;uint8_t busy=0;uint32_t gate=0,dword5caf60=9;uint8_t color=0;
  memset(&in,0,sizeof(in));in.command_6510d0=&command;in.processor_result=1;
  CHECK(gpm2_race_command_processor_wrapper(&in,&out)==1);
  CHECK(out.processor_events==1&&out.processor_result==1&&out.cleanup_events==0&&command==0);
@@ -18397,6 +18400,21 @@ static void test_wave108_command_processor_wrapper(void) {
  CHECK(gpm2_race_command_processor_wrapper(&in,&out)==1&&out.processor_events==1);
  memset(&out,0,sizeof(out));in.gate_71be78=0;
  CHECK(gpm2_race_command_processor_wrapper(&in,&out)==1&&out.processor_events==0);
+ memset(entries,0,sizeof(entries));memset(cars,0,sizeof(cars));memset(teams,0,sizeof(teams));memset(drivers,0,sizeof(drivers));
+ entries[0]=7;test_put_u32(entries,4,2);test_put_u32(entries,8,0xffffffffu);
+ test_put_s16(cars,2*1542+0x22,3);test_put_s16(cars,2*1542+0x24,1);teams[1*3704+3]=4;drivers[3*174]=1;
+ memset(&processor_in,0,sizeof(processor_in));processor_in.command_index_647488=&index;processor_in.command_6510d0=&command;processor_in.color_6dd4f8=&color;
+ processor_in.command_entries=entries;processor_in.command_entry_count=1;processor_in.command_entry_capacity=2;processor_in.car_records=cars;processor_in.team_records=teams;processor_in.driver_records=drivers;
+ processor_in.strcmp_result=1;processor_in.fli_result=1;
+ memset(&cleanup_in,0,sizeof(cleanup_in));cleanup_in.busy_71be94=&busy;cleanup_in.gate_57b2ee=&gate;cleanup_in.command_6510d0=&command;cleanup_in.dword_5caf60=&dword5caf60;
+ index=0;command=0;dword5caf60=9;in.network_57b2ee=0;in.callback_58abe0=0;in.gate_71be78=0;in.processor_result=1;in.command_processor=&processor_in;in.command_cleanup=&cleanup_in;memset(&out,0,sizeof(out));
+ CHECK(gpm2_race_command_processor_wrapper(&in,&out)==1);
+ CHECK(out.processor_result==1&&out.command_processor_detail.command==7&&index==1&&out.cleanup_events==0&&command==7);
+ index=1;command=6;dword5caf60=9;memset(&out,0,sizeof(out));
+ CHECK(gpm2_race_command_processor_wrapper(&in,&out)==1);
+ CHECK(out.processor_result==0&&out.command_writes==1&&out.cleanup_events==1&&command==1);
+ CHECK(out.command_cleanup_result==1&&out.command_cleanup.entered==1&&out.command_cleanup.command_range_calls[0]==1&&dword5caf60==0&&busy==0);
+ in.command_processor=0;in.command_cleanup=0;
  CHECK(gpm2_race_command_processor_wrapper(0,&out)==-1);
  CHECK(gpm2_race_command_processor_wrapper(&in,0)==-1);
 }

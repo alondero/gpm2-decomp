@@ -16692,10 +16692,22 @@ int32_t gpm2_race_command_processor(const gpm2_race_command_processor_in_t *in,g
 }
 
 int32_t gpm2_race_command_processor_wrapper(const gpm2_race_command_processor_wrapper_in_t *in,gpm2_race_command_processor_wrapper_out_t *out){
+ int32_t processor_result;
  if(!in||!out||!in->command_6510d0)return -1;memset(out,0,sizeof(*out));
  if(in->network_57b2ee!=0&&(in->callback_58abe0!=0x00481250u||in->gate_71be78==0))return 1;
- out->processor_events=1;out->processor_result=in->processor_result;
- if(in->processor_result==0){*in->command_6510d0=1;out->command_writes=1;out->cleanup_events=1;}
+ out->processor_events=1;processor_result=in->processor_result;
+ if(in->command_processor!=0){
+  processor_result=gpm2_race_command_processor(in->command_processor,&out->command_processor_detail);
+  if(processor_result<0)return -1;
+ }
+ out->processor_result=processor_result;
+ if(processor_result==0){
+  *in->command_6510d0=1;out->command_writes=1;out->cleanup_events=1;
+  if(in->command_cleanup!=0){
+   out->command_cleanup_result=gpm2_race_command_cleanup(in->command_cleanup,&out->command_cleanup);
+   if(out->command_cleanup_result<0)return -1;
+  }
+ }
  return 1;
 }
 

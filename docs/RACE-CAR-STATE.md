@@ -1283,7 +1283,7 @@ Virtual addresses in this section.
 
 ## Wave 108: command-processor wrapper
 
-`FUN_005181a0` is reconstructed as `gpm2_race_command_processor_wrapper`. It enters command processing when network dword `0x0057b2ee` is zero, or when record callback dword `0x0058abe0` equals race callback `0x00481250` and gate dword `0x0071be78` is nonzero. The processor itself remains a controlled result input. A zero result writes command byte `0x006510d0` to 1 and counts the wave-100 cleanup boundary. Complete oracle bytes are pinned in `test_wave108_command_processor_wrapper_bytes`; native coverage is `test_wave108_command_processor_wrapper`.
+`FUN_005181a0` is reconstructed as `gpm2_race_command_processor_wrapper`. It enters command processing when network dword `0x0057b2ee` is zero, or when record callback dword `0x0058abe0` equals race callback `0x00481250` and gate dword `0x0071be78` is nonzero. When processor backing is supplied the wrapper now invokes genuine `FUN_00517340` rather than trusting the scalar compatibility result; a zero result writes command byte `0x006510d0` to 1 and, when cleanup backing is supplied, executes wave-100 `FUN_00518200` in the same oracle tail position. Native coverage proves both a successful queued command lane and the exhausted-queue cleanup lane. Complete oracle bytes are pinned in `test_wave108_command_processor_wrapper_bytes`; native coverage is `test_wave108_command_processor_wrapper`.
 
 
 Wave 109: race command processor
