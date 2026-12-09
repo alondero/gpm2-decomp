@@ -13562,6 +13562,18 @@ void gpm2_frame_decode(const gpm2_frame_decode_in_t *in,gpm2_frame_decode_out_t 
   }
  }
  if(in->blit_flags&3)out->blit_kind=0x6a;else out->blit_kind=0x52;
+ out->presentation_events=1;out->presentation_kind=out->blit_kind;
+ if(in->pixel_memory!=0&&in->present_target!=0&&in->present_pitch!=0&&in->present_height!=0){
+  uint32_t dx0=0,dy0=0,dw=0x280,dh=0x1cc,sx,sy,dx,dy;
+  if((in->blit_flags&1)!=0){dx0=in->pos_x_5b04b8;dy0=in->pos_y_5b04c4;dw=in->width_5b08d0*2;dh=in->line_count_5b0a84*2;}
+  else if((in->blit_flags&2)==0){dx0=in->pos_x_5b04b8;dy0=in->pos_y_5b04c4;dw=in->width_5b08d0;dh=in->line_count_5b0a84;}
+  if(in->width_5b08d0!=0&&in->line_count_5b0a84!=0&&dw!=0&&dh!=0){
+   for(dy=0;dy<dh;dy++){
+    uint32_t ty=dy0+dy;if(ty>=in->present_height)continue;sy=(dy*in->line_count_5b0a84)/dh;
+    for(dx=0;dx<dw;dx++){uint32_t tx=dx0+dx;if(tx>=in->present_pitch)continue;sx=(dx*in->width_5b08d0)/dw;in->present_target[ty*in->present_pitch+tx]=in->pixel_memory[sy*in->width_5b08d0+sx];}
+   }
+  }
+ }
  if(in->end_5b08d8==in->frame_5b04ac){out->end_events=1;if(in->sound_table!=0){gpm2_media_sound_table_out_t table_out;out->sound_table_calls=1;out->sound_table_result=gpm2_media_sound_table4ee3d0(in->sound_table,&table_out);}}
  out->frame_out=in->frame_5b04ac+1;out->result=result;
 }
