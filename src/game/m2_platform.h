@@ -66,6 +66,7 @@ void gpm2_platform_wait_message(gpm2_platform_t *platform);
 
 /* Top-down 8-bit framebuffer, stride 640, 460 rows. */
 uint8_t *gpm2_platform_framebuffer(gpm2_platform_t *platform);
+uint32_t gpm2_platform_memory_dc(gpm2_platform_t *platform);
 
 /* Copies 256 palette entries in BGR0 memory order (the original in-memory
  * layout) into the surface colour table. Entries 0-9 and 0xf5-0xff are the

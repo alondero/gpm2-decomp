@@ -11781,13 +11781,14 @@ static uint32_t test_pcx411de0_create_palette(const uint8_t *entries, uint32_t c
     return 0x444;
 }
 
-static void test_pcx411de0_select_palette(uint32_t context, uint32_t palette, uint32_t force, void *user) {
+static uint32_t test_pcx411de0_select_palette(uint32_t context, uint32_t palette, uint32_t force, void *user) {
     test_pcx411de0_hooks_t *hooks = (test_pcx411de0_hooks_t *)user;
     test_pcx411de0_event(hooks, 'S');
     hooks->select_calls++;
     hooks->select_context = context;
     hooks->select_palette = palette;
     hooks->select_force = force;
+    return 0;
 }
 
 static void test_pcx411de0_set_dib_colors(uint32_t context, uint32_t start, uint32_t count, const uint8_t *entries, void *user) {
@@ -12128,6 +12129,7 @@ static void test_m6_pcx_wrapper411de0_repaint_and_palette_apply_tail(void) {
     memset(&in, 0, sizeof(in));
     memset(&out, 0xff, sizeof(out));
     in.framebuffer = framebuffer;
+    in.memory_context = 0x222;
     in.get_palette_entries_hook = test_pcx411de0_get_palette;
     in.create_palette_hook = test_pcx411de0_create_palette;
     in.select_palette_hook = test_pcx411de0_select_palette;
@@ -20070,11 +20072,56 @@ static void test_wave76_command_processor_small_helpers(void) {
     CHECK(gpm2_ui_palette_rect_fill(10,20,30,40,7,&rect_in,0)==-1);
 }
 
+typedef struct {
+    char events[4];
+    int32_t event_count;
+    uint32_t previous;
+    int32_t realize_result;
+    uint32_t deleted;
+} test_palette_select08740_hooks_t;
+
+static void test_palette_select08740_event(test_palette_select08740_hooks_t *hooks, char event) {
+    if (hooks->event_count < 3) {
+        hooks->events[hooks->event_count] = event;
+    }
+    hooks->event_count++;
+}
+
+static uint32_t test_palette_select08740_select(uint32_t dc, uint32_t palette, uint32_t force, void *user) {
+    test_palette_select08740_hooks_t *hooks = (test_palette_select08740_hooks_t *)user;
+    CHECK(dc == 0xdc00u && palette == 0x5555u);
+    CHECK(force == 0 || force == 1);
+    test_palette_select08740_event(hooks, 'S');
+    return hooks->previous;
+}
+
+static int32_t test_palette_select08740_delete(uint32_t object, void *user) {
+    test_palette_select08740_hooks_t *hooks = (test_palette_select08740_hooks_t *)user;
+    test_palette_select08740_event(hooks, 'D');
+    hooks->deleted = object;
+    return 1;
+}
+
+static int32_t test_palette_select08740_realize(uint32_t dc, void *user) {
+    test_palette_select08740_hooks_t *hooks = (test_palette_select08740_hooks_t *)user;
+    CHECK(dc == 0xdc00u);
+    test_palette_select08740_event(hooks, 'R');
+    return hooks->realize_result;
+}
+
 static void test_wave74_palette_select(void) {
     gpm2_ui_palette_select_in_t in;
     gpm2_ui_palette_select_out_t out;
 
+    test_palette_select08740_hooks_t hooks;
+    memset(&hooks,0,sizeof(hooks));
     memset(&in,0,sizeof(in)); memset(&out,0xff,sizeof(out));
+    hooks.previous=0x999u;
+    hooks.realize_result=3;
+    in.select_palette_hook=test_palette_select08740_select;
+    in.delete_object_hook=test_palette_select08740_delete;
+    in.realize_palette_hook=test_palette_select08740_realize;
+    in.hook_user=&hooks;
     in.select_palette_result=0x999u;
     in.realize_palette_result=3;
     CHECK(gpm2_ui_palette_select(0xdc00,0x5555,0,&in,&out)==3);
@@ -20086,12 +20133,17 @@ static void test_wave74_palette_select(void) {
     CHECK(out.select_palette_result==0x999u);
     CHECK(out.delete_object_calls==1 && out.delete_object_arg==0x999u);
     CHECK(out.realize_palette_calls==1 && out.realize_palette_arg==0xdc00u);
+    CHECK(hooks.event_count==3 && memcmp(hooks.events,"SDR",3)==0);
+    CHECK(hooks.deleted==0x999u);
 
     memset(&out,0xff,sizeof(out));
+    hooks.event_count=0; memset(hooks.events,0,sizeof(hooks.events)); hooks.deleted=0;
+    hooks.previous=0x5555u;
     in.select_palette_result=0x5555u;
     CHECK(gpm2_ui_palette_select(0xdc00,0x5555,1,&in,&out)==3);
     CHECK(out.delete_object_calls==0);
     CHECK(out.select_palette_args[2]==1);
+    CHECK(hooks.event_count==2 && memcmp(hooks.events,"SR",2)==0);
 
     memset(&out,0xff,sizeof(out));
     CHECK(gpm2_ui_palette_select(0,0x5555,0,&in,&out)==0);

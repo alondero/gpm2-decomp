@@ -1782,14 +1782,21 @@ int32_t gpm2_ui_palette_select(uint32_t device_context,
     out->select_palette_args[0] = (int32_t)device_context;
     out->select_palette_args[1] = (int32_t)palette;
     out->select_palette_args[2] = flags;
-    out->select_palette_result = in->select_palette_result;
-    if (in->select_palette_result != palette) {
+    out->select_palette_result = in->select_palette_hook != 0 ?
+        in->select_palette_hook(device_context, palette, flags, in->hook_user) :
+        in->select_palette_result;
+    if (out->select_palette_result != palette) {
         out->delete_object_calls = 1;
-        out->delete_object_arg = in->select_palette_result;
+        out->delete_object_arg = out->select_palette_result;
+        if (in->delete_object_hook != 0) {
+            in->delete_object_hook(out->select_palette_result, in->hook_user);
+        }
     }
     out->realize_palette_calls = 1;
     out->realize_palette_arg = device_context;
-    return in->realize_palette_result;
+    return in->realize_palette_hook != 0 ?
+        in->realize_palette_hook(device_context, in->hook_user) :
+        in->realize_palette_result;
 }
 
 int32_t gpm2_ui_rectangle_blit_forward(int32_t arg1,
@@ -3162,9 +3169,19 @@ int32_t gpm2_ui_pcx_draw411de0(const char *path,
                                                                     &logical_in, &logical_out);
             out->created_palette = created_palette;
         }
-        out->select_palette_calls = 1;
-        if (in->select_palette_hook != 0) {
-            in->select_palette_hook(in->memory_context, created_palette, 0, in->hook_user);
+        {
+            gpm2_ui_palette_select_in_t select_in;
+            gpm2_ui_palette_select_out_t select_out;
+            select_in = in->palette_select;
+            if (select_in.select_palette_hook == 0) {
+                select_in.select_palette_hook = (gpm2_ui_select_palette_hook08740)in->select_palette_hook;
+            }
+            if (select_in.hook_user == 0) {
+                select_in.hook_user = in->hook_user;
+            }
+            out->select_palette_calls = 1;
+            (void)gpm2_ui_palette_select(in->memory_context, created_palette, 0,
+                                         &select_in, &select_out);
         }
         out->set_dib_color_table_calls = 1;
         if (in->set_dib_color_table_hook != 0) {

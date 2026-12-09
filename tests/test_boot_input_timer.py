@@ -268,6 +268,9 @@ def boottrace_process(boot_exe):
 def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
     process, hwnd = boottrace_process
     lines = wait_for_trace(TRACE, "timer_set id=3 interval=3000 owner=slot0 callback=FUN_004eeb00", process)
+    assert any(line.startswith("palette_create411de0 ") for line in lines)
+    assert any(line.startswith("palette_select411de0 ") for line in lines)
+    assert any(line.startswith("palette_realize411de0 ") for line in lines)
     assert_ordered(
         lines,
         [

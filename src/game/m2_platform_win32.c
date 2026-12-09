@@ -265,6 +265,13 @@ uint8_t *gpm2_platform_framebuffer(gpm2_platform_t *platform) {
     return platform->framebuffer;
 }
 
+uint32_t gpm2_platform_memory_dc(gpm2_platform_t *platform) {
+    if (platform == 0) {
+        return 0;
+    }
+    return (uint32_t)(uintptr_t)platform->memory_dc;
+}
+
 void gpm2_platform_set_palette(gpm2_platform_t *platform, const uint8_t *bgr0_entries_1024) {
     if (platform == 0 || bgr0_entries_1024 == 0) {
         return;

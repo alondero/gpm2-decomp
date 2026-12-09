@@ -628,9 +628,20 @@ int32_t gpm2_ui_palette_rect_fill(int32_t x,
                                   const gpm2_ui_palette_rect_fill_in_t *in,
                                   gpm2_ui_palette_rect_fill_out_t *out);
 
+typedef uint32_t (*gpm2_ui_select_palette_hook08740)(uint32_t dc,
+                                                       uint32_t palette,
+                                                       uint32_t force_background,
+                                                       void *user);
+typedef int32_t (*gpm2_ui_delete_object_hook08740)(uint32_t object, void *user);
+typedef int32_t (*gpm2_ui_realize_palette_hook08740)(uint32_t dc, void *user);
+
 typedef struct {
     uint32_t select_palette_result;
     int32_t realize_palette_result;
+    gpm2_ui_select_palette_hook08740 select_palette_hook;
+    gpm2_ui_delete_object_hook08740 delete_object_hook;
+    gpm2_ui_realize_palette_hook08740 realize_palette_hook;
+    void *hook_user;
 } gpm2_ui_palette_select_in_t;
 
 typedef struct {
@@ -644,11 +655,11 @@ typedef struct {
     uint32_t realize_palette_arg;
 } gpm2_ui_palette_select_out_t;
 
-/* FUN_00408740 controlled palette selection helper. With nonzero device
-   context and palette it counts SelectPalette(dc,palette,flags), conditionally
-   counts DeleteObject(previous) when previous differs from palette, then counts
-   RealizePalette(dc). The controlled realize result is returned to preserve the
-   oracle EAX lane; either zero input gate returns 0. */
+/* FUN_00408740 palette selection helper. With nonzero device context and
+   palette it invokes SelectPalette(dc,palette,flags), conditionally invokes
+   DeleteObject(previous) when previous differs from palette, then invokes
+   RealizePalette(dc). Win32 operations are explicit hooks; the realize result
+   is returned to preserve the oracle EAX lane. Either zero input gate returns 0. */
 int32_t gpm2_ui_palette_select(uint32_t device_context,
                                uint32_t palette,
                                int32_t flags,
@@ -1118,6 +1129,7 @@ typedef void (*gpm2_ui_repaint_hook411de0)(int32_t x,
 
 typedef struct {
     gpm2_ui_logical_palette_create44dae0_in_t logical_palette;
+    gpm2_ui_palette_select_in_t palette_select;
     uint8_t *framebuffer;
     const char *fallback_prefix;
     uint32_t window;

@@ -9816,13 +9816,90 @@ static void gpm2_boot_window_region_get_palette411de0(uint32_t palette,
 static uint32_t gpm2_boot_window_region_create_palette411de0(const uint8_t *entries,
                                                               uint32_t count,
                                                               void *user) {
-    (void)entries;
-    (void)count;
+    union {
+        LOGPALETTE palette;
+        struct {
+            WORD version;
+            WORD count;
+            PALETTEENTRY entries[256];
+        } view;
+    } storage;
+    HPALETTE palette;
     (void)user;
-    return 1;
+    if (entries == 0 || count > 0x100) {
+        return 0;
+    }
+    memset(&storage, 0, sizeof(storage));
+    storage.view.version = 0x300;
+    storage.view.count = (WORD)count;
+    memcpy(storage.view.entries, entries, count * 4);
+    palette = CreatePalette(&storage.palette);
+    gpm2_input_tracef("palette_create411de0 entries=%u result=0x%x",
+                      (unsigned)count, (unsigned)(uintptr_t)palette);
+    return (uint32_t)(uintptr_t)palette;
 }
 
-static void gpm2_boot_window_region_select_palette411de0(uint32_t context,
+static uint32_t gpm2_boot_palette_getdc44dae0(uint32_t window, void *user) {
+    (void)user;
+    return (uint32_t)(uintptr_t)GetDC((HWND)(uintptr_t)window);
+}
+
+static uint32_t gpm2_boot_palette_use44dae0(uint32_t dc, void *user) {
+    (void)user;
+    return (uint32_t)GetSystemPaletteUse((HDC)(uintptr_t)dc);
+}
+
+static int32_t gpm2_boot_palette_caps44dae0(uint32_t dc, int32_t index, void *user) {
+    (void)user;
+    return GetDeviceCaps((HDC)(uintptr_t)dc, index);
+}
+
+static void gpm2_boot_palette_system_entries44dae0(uint32_t dc,
+                                                    uint32_t start,
+                                                    uint32_t count,
+                                                    uint8_t *entries,
+                                                    void *user) {
+    (void)user;
+    if (entries != 0) {
+        (void)GetSystemPaletteEntries((HDC)(uintptr_t)dc, start, count,
+                                      (LPPALETTEENTRY)entries);
+    }
+}
+
+static void gpm2_boot_palette_release_dc44dae0(uint32_t window, uint32_t dc, void *user) {
+    (void)user;
+    (void)ReleaseDC((HWND)(uintptr_t)window, (HDC)(uintptr_t)dc);
+}
+
+static uint32_t gpm2_boot_palette_select08740(uint32_t dc,
+                                               uint32_t palette,
+                                               uint32_t force_background,
+                                               void *user) {
+    HPALETTE previous;
+    (void)user;
+    previous = SelectPalette((HDC)(uintptr_t)dc, (HPALETTE)(uintptr_t)palette,
+                             (BOOL)force_background);
+    gpm2_input_tracef("palette_select411de0 dc=0x%x palette=0x%x force=%u previous=0x%x",
+                      (unsigned)dc, (unsigned)palette, (unsigned)force_background,
+                      (unsigned)(uintptr_t)previous);
+    return (uint32_t)(uintptr_t)previous;
+}
+
+static int32_t gpm2_boot_palette_delete08740(uint32_t object, void *user) {
+    (void)user;
+    return DeleteObject((HGDIOBJ)(uintptr_t)object);
+}
+
+static int32_t gpm2_boot_palette_realize08740(uint32_t dc, void *user) {
+    UINT result;
+    (void)user;
+    result = RealizePalette((HDC)(uintptr_t)dc);
+    gpm2_input_tracef("palette_realize411de0 dc=0x%x result=%u",
+                      (unsigned)dc, (unsigned)result);
+    return (int32_t)result;
+}
+
+static uint32_t gpm2_boot_window_region_select_palette411de0(uint32_t context,
                                                           uint32_t palette,
                                                           uint32_t force_background,
                                                           void *user) {
@@ -9830,6 +9907,7 @@ static void gpm2_boot_window_region_select_palette411de0(uint32_t context,
     (void)palette;
     (void)force_background;
     (void)user;
+    return 0;
 }
 
 static void gpm2_boot_window_region_set_dib411de0(uint32_t context,
@@ -9874,9 +9952,22 @@ static void gpm2_boot_window_region_input411d80(gpm2_ui_window_region_update_in_
     if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
         pcx->framebuffer = gpm2_platform_framebuffer(gpm2_input.state->platform);
         pcx->window = gpm2_platform_window_handle(gpm2_input.state->platform);
+        pcx->memory_context = gpm2_platform_memory_dc(gpm2_input.state->platform);
+        pcx->dib_context = pcx->memory_context;
         pcx->error_dialog_hook = gpm2_boot_window_region_error411de0;
         pcx->get_palette_entries_hook = gpm2_boot_window_region_get_palette411de0;
         pcx->create_palette_hook = gpm2_boot_window_region_create_palette411de0;
+        pcx->logical_palette.getdc_hook = gpm2_boot_palette_getdc44dae0;
+        pcx->logical_palette.system_palette_use_hook = gpm2_boot_palette_use44dae0;
+        pcx->logical_palette.device_caps_hook = gpm2_boot_palette_caps44dae0;
+        pcx->logical_palette.system_palette_entries_hook = gpm2_boot_palette_system_entries44dae0;
+        pcx->logical_palette.release_dc_hook = gpm2_boot_palette_release_dc44dae0;
+        pcx->logical_palette.create_palette_hook = gpm2_boot_window_region_create_palette411de0;
+        pcx->logical_palette.hook_user = gpm2_input.state->platform;
+        pcx->palette_select.select_palette_hook = gpm2_boot_palette_select08740;
+        pcx->palette_select.delete_object_hook = gpm2_boot_palette_delete08740;
+        pcx->palette_select.realize_palette_hook = gpm2_boot_palette_realize08740;
+        pcx->palette_select.hook_user = gpm2_input.state->platform;
         pcx->select_palette_hook = gpm2_boot_window_region_select_palette411de0;
         pcx->set_dib_color_table_hook = gpm2_boot_window_region_set_dib411de0;
         pcx->palette_apply_hook = gpm2_boot_window_region_palette_apply411de0;
