@@ -5522,6 +5522,7 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->lap_raw_wear_last_car = select_out.car_index;
             out->lap_raw_wear_last_lap = cars[select_out.car_index][0x21];
         }
+        out->scan_lap_completion_events += state_out.normal.collision_scan.lap_completion_events;
         if (state_out.normal.lap_compose.post_tail.ordering_events != 0) {
             out->lap_post_tail_calls++;
             out->lap_post_tail_rand_calls += state_out.normal.lap_compose.post_tail.rand_calls;
@@ -9227,6 +9228,11 @@ static int32_t race_collision_rand_scaled(gpm2_rng_t *rng, int32_t scale) {
     return (gpm2_msvc_rand(rng) * scale) / 0x7fff;
 }
 
+static void race_lap_completion_prepare(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                        int32_t self_index,
+                                        gpm2_race_lap_completion_compose_in_t *compose_copy,
+                                        gpm2_race_lap_completion_core_in_t *core_copy);
+
 int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                            int32_t self_index,
                                            int32_t target_x,
@@ -9322,7 +9328,20 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
             out->repositioned++;
             if (lap_completion_due) {
                 out->lap_completion_events++;
-                if (scan->lap_completion_hook != 0) {
+                if (scan->lap_completion_compose != 0) {
+                    gpm2_race_lap_completion_compose_in_t compose_copy = *scan->lap_completion_compose;
+                    gpm2_race_lap_completion_core_in_t core_copy;
+                    gpm2_race_lap_completion_compose_out_t compose_out;
+                    if (compose_copy.core == 0) {
+                        return -1;
+                    }
+                    core_copy = *compose_copy.core;
+                    race_lap_completion_prepare(cars, index, &compose_copy, &core_copy);
+                    (void)gpm2_race_lap_completion_compose(cars, index,
+                                                           &compose_copy,
+                                                           &compose_out);
+                }
+                else if (scan->lap_completion_hook != 0) {
                     scan->lap_completion_hook(index, scan->lap_completion_user);
                 }
             }

@@ -4940,6 +4940,104 @@ static void test_wave13_collision_scan_integration(void) {
     CHECK(out.collision_reason == GPM2_COLLISION_REASON_NO_EVASION);
 }
 
+static void test_wave15_collision_scan_lap_completion_compose(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    int8_t driver_bytes[GPM2_RACE_CAR_COUNT];
+    uint8_t zero_flags[GPM2_RACE_CAR_COUNT];
+    int16_t current_record[7];
+    int16_t total_record[7];
+    int32_t finish_count;
+    int16_t first_finisher;
+    int16_t last;
+    int32_t index;
+    gpm2_track_t track;
+    gpm2_rng_t rng;
+    gpm2_race_collision_scan_in_t scan;
+    gpm2_race_collision_scan_out_t scan_out;
+    gpm2_race_lap_completion_core_in_t core_in;
+    gpm2_race_fastest_state_t fastest_state;
+    gpm2_race_fastest_in_t fastest_in;
+    gpm2_race_lap_finish_in_t finish_in;
+    gpm2_race_lap_completion_compose_in_t compose_in;
+
+    memset(cars, 0, sizeof(cars));
+    memset(tilemap, 0, sizeof(tilemap));
+    memset(driver_bytes, 0, sizeof(driver_bytes));
+    memset(zero_flags, 1, sizeof(zero_flags));
+    memset(&track, 0, sizeof(track));
+    memset(current_record, 0, sizeof(current_record));
+    memset(total_record, 0, sizeof(total_record));
+    track.trd_row_count = 100;
+    for (index = 0; index < 100; index++) {
+        track.trd_rows[index].x = 100;
+        track.trd_rows[index].y = 100;
+    }
+    test_put_s16(cars[0], 0x04, 40);
+    test_put_s16(cars[0], 0x0c, 4);
+    test_put_s16(cars[1], 0x00, 105);
+    test_put_s16(cars[1], 0x02, 100);
+    test_put_s16(cars[1], 0x04, 3900);
+    test_put_s16(cars[1], 0x06, 8);
+    test_put_s16(cars[1], 0x0c, 5);
+    test_put_s16(cars[1], 0x22, 7);
+    test_put_s16(cars[1], 0x1e, 20);
+    test_put_s16(cars[1], 0x4e4, 1);
+    test_put_s16(cars[1], 0x4e6, 2);
+    test_put_s16(cars[1], 0x4e8, 300);
+    cars[1][0x21] = 1;
+    driver_bytes[1] = 100;
+
+    memset(&core_in, 0, sizeof(core_in));
+    core_in.session_mode = 5;
+    core_in.current_record = current_record;
+    core_in.total_record = total_record;
+    memset(&fastest_state, 0, sizeof(fastest_state));
+    fastest_state.session_fastest.minute = 9999;
+    memset(&fastest_in, 0, sizeof(fastest_in));
+    fastest_in.session_mode = 5;
+    fastest_in.state = &fastest_state;
+    finish_count = 0;
+    first_finisher = -1;
+    memset(&finish_in, 0, sizeof(finish_in));
+    finish_in.session_mode = 5;
+    finish_in.finish_count = &finish_count;
+    finish_in.first_finisher = &first_finisher;
+    finish_in.zero_flags = zero_flags;
+    memset(&compose_in, 0, sizeof(compose_in));
+    gpm2_msvc_srand(&rng, 1);
+    compose_in.core = &core_in;
+    compose_in.fastest = &fastest_in;
+    compose_in.finish = &finish_in;
+    compose_in.rng = &rng;
+
+    last = 0;
+    memset(&scan, 0, sizeof(scan));
+    scan.session_mode = 5;
+    scan.interaction_flag = 1;
+    scan.car_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_count = GPM2_RACE_CAR_COUNT;
+    scan.driver_collision_bytes = driver_bytes;
+    scan.zero_flags = zero_flags;
+    scan.track = &track;
+    scan.tilemap = tilemap;
+    scan.track_length = 4000;
+    scan.wrap_scalar = 2000;
+    scan.last_collision_index = &last;
+    scan.lap_completion_compose = &compose_in;
+
+    CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &scan, &rng, &scan_out) == 0);
+    CHECK(scan_out.repositioned == 1 && scan_out.lap_completion_events == 1);
+    CHECK(test_s16_at(cars[1], 0x04) == 58);
+    CHECK(cars[1][0x21] == 2);
+    CHECK(test_s16_at(cars[1], 0x4e4) == 0);
+    CHECK(test_s16_at(cars[1], 0x4e6) == 0);
+    CHECK(test_s16_at(cars[1], 0x4e8) == 0);
+    CHECK(fastest_state.session_driver == 7);
+    CHECK(test_s16_at(cars[1], 0x00) == 100);
+    CHECK(test_s16_at(cars[1], 0x02) == 100);
+}
+
 static int32_t wave14_lap_hook_order;
 static void wave14_lap_hook(uint8_t *car, int32_t stage, void *user) {
     int32_t *order = (int32_t *)user;
@@ -21455,6 +21553,7 @@ int main(void) {
     test_wave14_fastest_lap_update();
     test_wave14_compose_fastest_car_index_injected();
     test_wave14_lap_completion_compose();
+    test_wave15_collision_scan_lap_completion_compose();
     test_wave14_lap_finish_check();
     test_wave14_post_lap_ordinary_tail();
     test_wave15_pit_swerve_check();

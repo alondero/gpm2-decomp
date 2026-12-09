@@ -442,7 +442,7 @@ For candidates whose lateral marker `car+0x6c` is `0x71`, `0x72` or the no-manoe
 
 The incident branch writes the candidate index to `DAT_00645dd8`, emits the message-side-effect event, then always consumes `(rand()*100)/0x7fff`; only a zero roll writes damage word `car+0x78 = 3` before the scan returns collision. Successful evasion may additionally consume `(rand()*0x1f)/0x7fff` for commentary. That roll is gated first by the *existing* `DAT_00645dd8` index, not necessarily the candidate being evaded: the indexed car must have ordering word `car+0xc` greater than 5 and zero flag `0x00647460` clear before the roll is consumed; only then do state `0x84/0x85` exclusions and lap byte `car+0x21 > 10` decide the message event. This stale-index behaviour is preserved in the controlled scan interface.
 
-When no evasion is required, race mode 5 consumes `(rand()*0x33)/0x7fff` before checking the moving car's lap byte and the two `0x00647460` zero flags. A zero roll with lap byte above 10 and both flags clear is a contact-commentary event. `gpm2_race_collision_scan_positions` implements the scan ordering, artificial repositioning, x/y reload, lateral writes, collision returns and all of these observable random-consumption points. `FUN_004972e0` artificial lap completion remains an explicit hook boundary, while `FUN_004b4010`/message-box tails are represented as counted events rather than reconstructed UI.
+When no evasion is required, race mode 5 consumes `(rand()*0x33)/0x7fff` before checking the moving car's lap byte and the two `0x00647460` zero flags. A zero roll with lap byte above 10 and both flags clear is a contact-commentary event. `gpm2_race_collision_scan_positions` implements the scan ordering, artificial repositioning, x/y reload, lateral writes, collision returns and all of these observable random-consumption points. Artificial `FUN_004972e0` lap completion can now be composed through the caller-supplied lap-completion composition (the oracle call ignores its return value before the independent doubled-scalar wrap), with the legacy hook retained only as a fallback test seam. `FUN_004b4010`/message-box tails are represented as counted events rather than reconstructed UI.
 
 ### Integrated lap-clock rollover prefix (VA `0x0048c220`..`0x0048c818`)
 
@@ -452,7 +452,7 @@ The whole-second cascade increments `car+0x4e6`, rolls it into `car+0x4e4` at 60
 
 ### Remaining evidence boundaries after wave 12
 
-- `gpm2_race_collision_scan_positions` now covers candidate-scan ordering and contact/evasion random consumption. The artificial `FUN_004972e0` lap-completion call is still an explicit hook boundary rather than a composed simulation step.
+- `gpm2_race_collision_scan_positions` now covers candidate-scan ordering, contact/evasion random consumption and the artificial `FUN_004972e0` lap-completion call through the genuine composition. Native coverage proves the repositioned candidate completes a lap, updates fastest-lap state and then reloads x/y in oracle order.
 - Rendering, commentary and the `FUN_004b4010`/`FUN_005126f0`/`FUN_005209f0` messaging tails are UI-only and out of scope for simulation equivalence; the scan exposes them as counted events only.
 
 ## Wave 13: standalone track/grid slice

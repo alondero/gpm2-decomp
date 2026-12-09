@@ -1127,6 +1127,7 @@ typedef struct {
 #define GPM2_COLLISION_REASON_INCIDENT 4
 
 typedef void (*gpm2_race_lap_completion_hook)(int32_t car_index, void *user);
+struct gpm2_race_lap_completion_compose_in_t;
 
 typedef struct {
     uint8_t session_mode;
@@ -1140,6 +1141,7 @@ typedef struct {
     int16_t track_length;
     int16_t wrap_scalar;
     int16_t *last_collision_index;
+    const struct gpm2_race_lap_completion_compose_in_t *lap_completion_compose;
     gpm2_race_lap_completion_hook lap_completion_hook;
     void *lap_completion_user;
 } gpm2_race_collision_scan_in_t;
@@ -2204,7 +2206,7 @@ typedef struct {
     uint16_t network_flags;
 } gpm2_race_post_lap_tail_source_in_t;
 
-typedef struct {
+typedef struct gpm2_race_lap_completion_compose_in_t {
     const gpm2_race_lap_completion_core_in_t *core;
     const gpm2_race_fastest_in_t *fastest;
     const gpm2_race_lap_finish_in_t *finish;
@@ -3797,6 +3799,7 @@ typedef struct {
     int32_t lap_post_tail_pit_schedules;
     int32_t lap_post_tail_safety_events;
     int32_t lap_post_tail_end_hooks;
+    int32_t scan_lap_completion_events;
     int32_t lap_clock_half_seconds;
     int32_t lap_clock_retirements;
     int32_t lap_clock_message_events;

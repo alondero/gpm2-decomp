@@ -10367,6 +10367,7 @@ static void gpm2_boot_race_tick(void) {
         lap_compose_in.finish = &lap_finish_in;
         lap_compose_in.rng = &gpm2_input.race_rng;
         lap_compose_in.post_lap_tail_source = &lap_post_tail_source;
+        scan.lap_completion_compose = &lap_compose_in;
         normal_in.lap_completion_compose = &lap_compose_in;
     }
     in.frame_order_sort_enabled = 1;
@@ -10621,6 +10622,11 @@ static void gpm2_boot_race_tick(void) {
                           gpm2_input.race_tick_count,
                           out.clock_message_display_image_draw_calls + out.lap_message_image_draw_calls,
                           out.clock_message_display_rectangle_update_calls + out.lap_message_rectangle_update_calls);
+    }
+    if (out.scan_lap_completion_events != 0) {
+        gpm2_input_tracef("race_scan_lap_complete tick=%d events=%d genuine=FUN_0049aa90",
+                          gpm2_input.race_tick_count,
+                          out.scan_lap_completion_events);
     }
     if (out.lap_post_tail_calls != 0) {
         gpm2_input_tracef("race_lap_post_tail tick=%d calls=%d rand=%d desire=%d pit=%d safety=%d end=%d genuine=postlap",
