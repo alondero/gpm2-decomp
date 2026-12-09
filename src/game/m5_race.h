@@ -1128,6 +1128,7 @@ typedef struct {
 
 typedef void (*gpm2_race_lap_completion_hook)(int32_t car_index, void *user);
 typedef struct gpm2_race_commentary_dispatch_in_t gpm2_race_commentary_dispatch_in_t;
+typedef struct gpm2_race_message_history52e690_in_t gpm2_race_message_history52e690_in_t;
 struct gpm2_race_lap_completion_compose_in_t;
 
 typedef struct {
@@ -1139,6 +1140,7 @@ typedef struct {
     const int8_t *driver_collision_bytes;
     const uint8_t *driver_records;
     const gpm2_race_commentary_dispatch_in_t *commentary;
+    const gpm2_race_message_history52e690_in_t *incident_message_history;
     const uint8_t *zero_flags;
     const gpm2_track_t *track;
     const uint8_t *tilemap;
@@ -1165,6 +1167,9 @@ typedef struct {
     int32_t incident_rolls;
     int32_t incident_commentary_dispatch_events;
     int32_t damage_events;
+    int32_t incident_message_history_calls;
+    int32_t incident_message_history_writes;
+    int32_t incident_message_history_final_helper_calls;
     int32_t post_evasion_rolls;
     int32_t post_evasion_events;
     int32_t post_evasion_commentary_dispatch_events;
@@ -4092,7 +4097,7 @@ typedef struct {
 int32_t gpm2_race_message_history_init52bc30(uint8_t table[0x126],
                                              gpm2_race_message_history_init52bc30_out_t *out);
 
-typedef struct {
+typedef struct gpm2_race_message_history52e690_in_t {
     uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
     const uint8_t *team_records;
     uint8_t *table;

@@ -9575,6 +9575,18 @@ int32_t gpm2_race_collision_scan_positions(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM
                 if (damage_roll == 0) {
                     race_record_write_s16(other, 0x78, 3);
                     out->damage_events++;
+                    if (scan->incident_message_history != 0) {
+                        gpm2_race_message_history52e690_in_t history_in = *scan->incident_message_history;
+                        gpm2_race_message_history52e690_out_t history_out;
+                        history_in.cars = cars;
+                        if (gpm2_race_message_history52e690(0x0a, index, -1,
+                                                            &history_in, &history_out) < 0) {
+                            return -1;
+                        }
+                        out->incident_message_history_calls++;
+                        out->incident_message_history_writes += history_out.history_writes;
+                        out->incident_message_history_final_helper_calls += history_out.final_helper_calls;
+                    }
                 }
                 return 1;
             }

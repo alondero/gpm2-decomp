@@ -4899,6 +4899,8 @@ static void test_wave13_collision_scan_integration(void) {
     uint8_t commentary_sound[128];
     uint8_t commentary_overflow;
     gpm2_race_commentary_dispatch_in_t commentary;
+    uint8_t incident_history_table[0x126];
+    gpm2_race_message_history52e690_in_t incident_history;
     gpm2_race_collision_scan_in_t in;
     gpm2_race_collision_scan_out_t out;
     gpm2_rng_t rng;
@@ -4940,6 +4942,14 @@ static void test_wave13_collision_scan_integration(void) {
     commentary.byte_66dc37 = 5;
     commentary.sound_flags_6b4754 = 0x100;
     in.commentary = &commentary;
+    memset(incident_history_table, 0, sizeof(incident_history_table));
+    test_put_s16(incident_history_table, 0x06, 1);
+    memset(&incident_history, 0, sizeof(incident_history));
+    incident_history.cars = cars;
+    incident_history.table = incident_history_table;
+    incident_history.session_kind = 5;
+    incident_history.tick_word = 123;
+    in.incident_message_history = &incident_history;
     in.zero_flags = zero_flags;
     in.track_length = 4000;
     in.wrap_scalar = 2000;
@@ -5017,8 +5027,8 @@ static void test_wave13_collision_scan_integration(void) {
 
     cars[1][0x16] = 1;
     test_put_s16(cars[1], 0x6c, 0x71);
-    gpm2_msvc_srand(&rng, 1);
-    gpm2_msvc_srand(&expected, 1);
+    gpm2_msvc_srand(&rng, 106);
+    gpm2_msvc_srand(&expected, 106);
     (void)gpm2_msvc_rand(&expected);
     (void)gpm2_msvc_rand(&expected);
     CHECK(gpm2_race_collision_scan_positions(cars, 0, 105, 100, &in, &rng, &out) == 1);
@@ -5026,7 +5036,14 @@ static void test_wave13_collision_scan_integration(void) {
     CHECK(out.incident_rolls == 1);
     CHECK(out.incident_commentary_dispatch_events == 1);
     CHECK(strcmp((const char *)commentary_sound, "d9.wav!ord1.wav!") == 0);
-    CHECK(out.damage_events == 0);
+    CHECK(out.damage_events == 1);
+    CHECK(test_s16_at(cars[1], 0x78) == 3);
+    CHECK(out.incident_message_history_writes == 1);
+    CHECK(out.incident_message_history_final_helper_calls == 1);
+    CHECK(test_s16_at(incident_history_table, 0x5e) == 0x0a);
+    CHECK(test_s16_at(incident_history_table, 0x60) == 1);
+    CHECK(test_s16_at(incident_history_table, 0x62) == -1);
+    CHECK(test_s16_at(incident_history_table, 0x64) == 123);
     CHECK(rng.seed == expected.seed);
     cars[1][0x16] = 0;
 

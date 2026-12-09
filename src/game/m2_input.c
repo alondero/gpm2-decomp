@@ -10249,6 +10249,7 @@ static void gpm2_boot_race_tick(void) {
     tail_in.event_queue_sync = &event_sync_in;
     static gpm2_race_collision_scan_in_t scan;
     static gpm2_race_commentary_dispatch_in_t commentary_in;
+    static gpm2_race_message_history52e690_in_t incident_history_in;
     static gpm2_race_driver_speed_in_t speed_in;
     static gpm2_race_mode4_predispatch_in_t mode4_in;
     static gpm2_race_post_collision_in_t post_collision_in;
@@ -10282,6 +10283,16 @@ static void gpm2_boot_race_tick(void) {
     commentary_in.sound_flags_6b4754 = gpm2_input.word6b4754;
     commentary_in.playback_state_5caf60 = gpm2_input.dword5caf60;
     scan.commentary = &commentary_in;
+    memset(&incident_history_in, 0, sizeof(incident_history_in));
+    incident_history_in.cars = gpm2_input.race_cars;
+    incident_history_in.team_records = &gpm2_input.team_records[0][0];
+    incident_history_in.table = gpm2_input.race_message_history67d9d0;
+    incident_history_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+    incident_history_in.network_mode = gpm2_input.dword57b2ee;
+    incident_history_in.network_secondary = gpm2_input.dword57b2e6;
+    incident_history_in.network_active_byte = gpm2_input.byte64604f;
+    incident_history_in.tick_word = gpm2_input.race_tick_word;
+    scan.incident_message_history = &incident_history_in;
     scan.zero_flags = gpm2_input.race_zero_flags;
     scan.track = &gpm2_input.race_track;
     scan.tilemap = gpm2_input.race_tilemap;
