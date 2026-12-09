@@ -946,7 +946,8 @@ int32_t gpm2_ui_sprite_draw(int32_t image,
                             const gpm2_ui_sprite_draw_in_t *in,
                             gpm2_ui_sprite_draw_out_t *out);
 
-typedef struct{int8_t *mode_6e8ef0;uint8_t *color_6dd4f8;uint32_t *field_6e8eec;uint32_t *field_6be744;const uint8_t *source_6e8b00;uint8_t *dest_7153fc;uint32_t flags_71508c;const gpm2_ui_window_blit_in_t *window_blit;}gpm2_ui_mode_activate_in_t;
+typedef void (*gpm2_ui_helper408280_hook)(int32_t arg, void *user);
+typedef struct{int8_t *mode_6e8ef0;uint8_t *color_6dd4f8;uint32_t *field_6e8eec;uint32_t *field_6be744;const uint8_t *source_6e8b00;uint8_t *dest_7153fc;uint32_t flags_71508c;const gpm2_ui_window_blit_in_t *window_blit;gpm2_ui_helper408280_hook helper408280_hook;void *helper408280_user;}gpm2_ui_mode_activate_in_t;
 typedef struct{int32_t entered;int32_t helper408280_calls;int32_t helper407980_calls;int32_t rectangle_calls;gpm2_ui_rectangle_forward_out_t rectangle;}gpm2_ui_mode_activate_out_t;
 int32_t gpm2_ui_mode_activate(int32_t flags,const gpm2_ui_mode_activate_in_t *in,gpm2_ui_mode_activate_out_t *out);
 

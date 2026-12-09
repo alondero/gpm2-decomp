@@ -2205,7 +2205,7 @@ int32_t gpm2_ui_framebuffer_copy(int32_t x,
 
 int32_t gpm2_ui_mode_activate(int32_t flags,const gpm2_ui_mode_activate_in_t *in,gpm2_ui_mode_activate_out_t *out){
  int32_t r;if(!in||!out||!in->mode_6e8ef0||!in->color_6dd4f8||!in->field_6e8eec||!in->field_6be744||!in->source_6e8b00||!in->dest_7153fc)return -1;memset(out,0,sizeof(*out));
- if(*in->mode_6e8ef0!=10)return 0;out->entered=1;if((flags&8)==0&&(in->flags_71508c&8)==0)out->helper408280_calls=1;
+ if(*in->mode_6e8ef0!=10)return 0;out->entered=1;if((flags&8)==0&&(in->flags_71508c&8)==0){out->helper408280_calls=1;if(in->helper408280_hook!=0)in->helper408280_hook(2,in->helper408280_user);}
  *in->mode_6e8ef0=11;*in->color_6dd4f8=10;out->helper407980_calls=1;*in->field_6e8eec=0;*in->field_6be744=0;*in->dest_7153fc=*in->source_6e8b00;
  if((flags&4)==0){out->rectangle_calls=1;r=gpm2_ui_rectangle_forward(0,0,0x280,0x1cb,in->window_blit,&out->rectangle);if(r<0)return -1;}
  return 1;
