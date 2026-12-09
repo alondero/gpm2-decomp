@@ -2404,20 +2404,32 @@ static void gpm2_boot_stop_sound(void) {
     /* FUN_004b3f60 sound shutdown boundary. */
 }
 
+static void gpm2_boot_window_region_input411d80(gpm2_ui_window_region_update_in_t *region,
+                                                 gpm2_ui_pcx_draw411de0_in_t *pcx);
+
+static int32_t gpm2_boot_pcx411de0(const char *filename, uint32_t flags) {
+    gpm2_ui_window_region_update_in_t region;
+    gpm2_ui_pcx_draw411de0_in_t pcx;
+    gpm2_ui_pcx_draw411de0_out_t out;
+    int32_t result;
+    if (gpm2_input.state == 0 || filename == 0) {
+        return 0;
+    }
+    memset(&region, 0, sizeof(region));
+    memset(&out, 0, sizeof(out));
+    gpm2_boot_window_region_input411d80(&region, &pcx);
+    result = gpm2_ui_pcx_draw411de0(filename, 0, 0, 0x280, 0x1cc, flags, &pcx, &out);
+    gpm2_input_tracef("pcx411de0 file=%s result=%d rows=%d width=%d decode=%d repaint=%d",
+                      filename, result, out.rows, out.row_width, out.decode_calls, out.repaint_calls);
+    return result;
+}
+
 static void gpm2_boot_draw_pcx(const char *filename, uint32_t flags) {
-    gpm2_m2_render_state_t render;
-    if (gpm2_input.state == 0) {
+    if (gpm2_input.state == 0 || filename == 0) {
         return;
     }
-    memset(&render, 0, sizeof(render));
     gpm2_input_tracef("pcx %s flags=%u", filename, flags);
-    if ((flags & 0x100u) == 0) {
-        if (gpm2_m2_render_screen_pcx(gpm2_input.state, gpm2_input.loader, &render, filename)) {
-            gpm2_m2_render_present_full(gpm2_input.state, &render);
-        } else {
-            gpm2_m2_render_present_full(gpm2_input.state, &render);
-        }
-    }
+    (void)gpm2_boot_pcx411de0(filename, flags);
 }
 
 static void gpm2_boot_stage_edcom(void);
@@ -11798,17 +11810,7 @@ static void gpm2_boot_load_hotbutts(void) {
 }
 
 static int32_t gpm2_boot_load_screen_pcx_no_present(const char *filename, uint32_t flags) {
-    gpm2_m2_render_state_t render;
-    int32_t decoded;
-    memset(&render, 0, sizeof(render));
-    decoded = 0;
-    if ((flags & 0x100u) == 0) {
-        decoded = gpm2_m2_render_screen_pcx(gpm2_input.state, gpm2_input.loader, &render, filename);
-        if (render.palette_valid && gpm2_input.state != 0) {
-            gpm2_platform_set_palette(gpm2_input.state->platform, render.palette);
-        }
-    }
-    return decoded;
+    return gpm2_boot_pcx411de0(filename, flags);
 }
 
 static void gpm2_boot_blit_transparent_4091c0(int32_t sprite, int32_t x, int32_t y,

@@ -275,6 +275,7 @@ def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
             "control_init count=1 active=9999 mode=11",
             "control_create index=1 type=4 id=2 left=0 top=0 right=640 bottom=460 key=32",
             "stage mplogo",
+            "pcx411de0 file=mplogo.pcx result=1 rows=460 width=640 decode=1 repaint=1",
             "timer_set id=3 interval=3000 owner=slot0 callback=FUN_004eeb00",
         ],
     )
@@ -294,6 +295,7 @@ def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
             "timer1_close",
             "timer3_callback FUN_004eeb00",
             "stage edcom",
+            "pcx411de0 file=edcom.pcx result=1 rows=460 width=640 decode=1 repaint=1",
             "timer_set id=3 interval=5000 owner=slot0 callback=FUN_004eeb90",
         ],
     )
@@ -463,7 +465,9 @@ def test_first_interactive_screen_layout_and_click_activation(boottrace_process)
         [
             "menu_entry FUN_0043b8a0",
             "pcx dumgame.pcx flags=260",
+            "pcx411de0 file=dumgame.pcx result=1 rows=4 width=6 decode=0 repaint=0",
             "pcx main3.pcx flags=4",
+            "pcx411de0 file=main3.pcx result=1 rows=460 width=640 decode=1 repaint=0",
             "control_init count=1 active=9999 mode=11",
             "menu_control index=1 type=1 id=1 text=Quick Start left=34 top=113 right=226 bottom=139 key=113",
             "menu_control index=2 type=1 id=2 text=Long Term Contract left=34 top=162 right=226 bottom=188 key=108",
@@ -3043,6 +3047,7 @@ def test_weekend_hub_draws_visible_track_view_shell(boottrace_process):
             "weekend_hub_assets file=pgmfont.edy bytes=0x2e40 result=1",
             "weekend_hub_assets file=stlites.edy bytes=0x1a40 result=1",
             "weekend_hub_draw FUN_0050b460 type=1",
+            "pcx411de0 file=pit_boy.pcx result=1 rows=460 width=640 decode=1 repaint=0",
             "weekend_hub_background file=pit_boy.pcx flags=4 decoded=1",
             "weekend_hub_framebuffer_copy FUN_004126e0 bytes=0x47b80",
             "weekend_hub_text role=venue x=128 y=347",
@@ -3918,6 +3923,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_assets file=redbloks.edy bytes=0x6e9a" in joined
     assert "formation_background file=dumgame.pcx flags=0x104" in joined
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
+    assert "pcx411de0 file=im0012_2.pcx result=1 rows=459 width=640 decode=1 repaint=0" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
     assert sum("race_release tick=" in line for line in lines) >= 26
     assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
