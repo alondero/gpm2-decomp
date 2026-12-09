@@ -17,10 +17,16 @@ Commit each batch of finished files. At the end of the session run `python tools
 
 ## State on 2026-12-09
 
-- The matching harness exists (`tools/match.py`, tests in `tests/test_match.py`). Five seed functions are in `src/match/`.
-- The original compiler (Microsoft Visual C++ 2.0) is not installed yet at `toolchain/msvc20/`. Until it is, the tool uses a modern stand-in and no function can be confirmed EXACT; work to the "known stand-in differences" standard in `docs/MATCHING.md`.
-- First task once the compiler is installed: run `python tools/match.py status`. If the five seeds are not EXACT, adjust only the flags in `tools/match_config.json` (and try Visual C++ 2.1 or 2.2) until they are. Record the confirmed compiler version and flags in `docs/MATCHING.md`.
+- The original compiler (Microsoft Visual C++ 2.0) is installed at `toolchain/msvc20/` and confirmed: it reproduces oracle functions byte for byte.
+- 201 of 2,277 game functions are EXACT in `src/match/`: five written by hand and 196 by `tools/match_auto.py`.
+- About 130 more functions have no local variables and no branches beyond simple `if` tests; they are the easiest hand targets (`next --smallest`). The other roughly 1,680 use local variables and need the normal loop.
+
+## Good next steps, in order
+
+1. Match by hand, smallest first. Record any new assembly-to-C pattern in the table in `docs/MATCHING.md`.
+2. When one instruction shape keeps recurring, teach it to `tools/match_auto.py` and rerun it.
+3. Run several agents in parallel on separate address ranges (prompt in `docs/MATCHING.md`).
 
 ## Paused work
 
-The behavioural shell in `src/game/` (milestone 6 slices: window-region wrapper `FUN_00411de0`, the qualifying-results input question, command-media completion) is paused. Its last handoff is `docs/history/NEXT-SESSION-PROMPT-2026-12-09.md`. Matched functions replace that work function by function, so prefer matching `FUN_00411de0` to extending the model of it.
+The behavioural shell in `src/game/` (milestone 6) is paused; its last handoff is `docs/history/NEXT-SESSION-PROMPT-2026-12-09.md`. Matched functions replace that work function by function.

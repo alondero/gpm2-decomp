@@ -1,4 +1,4 @@
-// MATCH: todo
+// MATCH: exact
 // Oracle function at virtual address 0x00401350. Workflow: docs/MATCHING.md
 
 extern int DAT_006dc710;
@@ -12,11 +12,7 @@ int FUN_00401350()
     if (DAT_006dc714 != 0) {
         DAT_006dc714 = 0;
         result = FUN_004ac150(8, (char *)&DAT_006dc710 + 8);
-        if (result == 0) {
-            return 1;
-        } else {
-            return 0;
-        }
+        return result == 0;
     } else {
         return 0;
     }

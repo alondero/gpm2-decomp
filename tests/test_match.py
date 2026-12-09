@@ -167,3 +167,21 @@ def test_fast_gate_scope_is_limited_to_match_sources_and_documents():
     assert not verify.match_scope_only({"src/match/fn_00401350.c", "tools/match.py"})
     assert not verify.match_scope_only({"src/game/m5_race.c"})
     assert not verify.match_scope_only(None)
+
+
+def test_automatic_lifter_writes_straight_line_functions(session):
+    from tools import match_auto
+
+    source = match_auto.Lifter(session, 0x0040A750).lift()
+    assert "__declspec(dllimport) int __stdcall WinHelpA(int, int, int, int);" in source
+    assert 'WinHelpA(DAT_006e932c, (int)"gpmhelp.hlp", 3, 0);' in source
+    with pytest.raises(match_auto.Unsupported):
+        match_auto.Lifter(session, 0x00401350).lift()
+
+
+def test_pushed_constants_keep_their_sign():
+    from tools import match_auto
+
+    assert match_auto.immediate(0xFF, b"\x6a\xff") == "-1"
+    assert match_auto.immediate(0x2030, b"\x68\x30\x20\x00\x00") == "0x2030"
+    assert match_auto.immediate(8, b"\x6a\x08") == "8"

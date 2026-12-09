@@ -1,7 +1,7 @@
 {
   "original": {
     "search": ["toolchain/msvc20", "toolchain/MSVC20"],
-    "flags": ["/nologo", "/c", "/Od", "/MD", "/W3", "/G3"]
+    "flags": ["/nologo", "/c", "/Od", "/MD", "/W3", "/G3", "/DWIN32", "/D_X86_=1", "/D_DEBUG", "/D_WINDOWS"]
   },
   "fallback": {
     "sdk": "10.0.18362.0",

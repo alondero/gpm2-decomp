@@ -1,0 +1,9 @@
+// MATCH: exact
+// Oracle function at virtual address 0x0044d670. Written by tools/match_auto.py.
+
+int FUN_0044d6a0();
+
+void FUN_0044d670(int a1, int a2, int a3, int a4)
+{
+    FUN_0044d6a0(a1, a2, a3, a4);
+}

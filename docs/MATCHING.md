@@ -17,15 +17,16 @@ Game code is `0x00401000`–`0x00539887`: 2,277 functions, 1,262,784 bytes. Code
 
 ## Compiler
 
-Put a Visual C++ 2.0 installation at `toolchain/msvc20/` so that `toolchain/msvc20/BIN/CL.EXE`, `toolchain/msvc20/INCLUDE` and `toolchain/msvc20/LIB` exist (or set the `GPM2_MSVC20` environment variable to that folder). The folder is ignored by Git and copied into worktrees.
+Confirmed on 2026-12-09: Microsoft Visual C++ 2.0 (`CL.EXE` reports "32-bit C/C++ Optimizing Compiler Version 9.00") with the flags in `tools/match_config.json` reproduces oracle functions byte for byte. It runs directly on current Windows.
 
-Without it, `tools/match.py` uses the modern Visual Studio compiler as a stand-in. Stand-in scores are approximate: the control flow and data accesses compare well, but the function entry and exit sequences always differ, so nothing reaches EXACT. With the stand-in, work until the only differences are the known stand-in differences listed at the end of this page.
+The compiler lives at `toolchain/msvc20/` (`BIN`, `INCLUDE`, `LIB`), ignored by Git and copied into worktrees. To install it on another machine, download `MSVC20.ISO` from the Internet Archive item `ms-vc20` (SHA-1 `4677c80c31500c1bd08ee5e14e433afa617e9771`) and extract the folders `MSVC20\BIN`, `MSVC20\INCLUDE` and `MSVC20\LIB` into `toolchain/msvc20/`. The `GPM2_MSVC20` environment variable can point at a different folder.
 
-Compiler flags live in `tools/match_config.json`. Until the first function is EXACT under the original compiler the flags are a starting point; adjust them there, never per file.
+Without the compiler, `tools/match.py` falls back to modern Visual Studio. That fallback cannot reach EXACT and exists only so the tool still runs; install the real compiler before matching.
 
 ## The loop
 
 ```
+python tools/match_auto.py                 # optional: auto-writes the simplest functions, keeps only EXACT ones
 python tools/match.py next                 # pick a function with no source yet
 python tools/match.py new 0x401350         # creates src/match/fn_00401350.c and build/match/packets/fn_00401350.md
 python tools/match.py diff 0x401350        # compile and compare; repeat until it prints EXACT
@@ -64,6 +65,7 @@ These are starting hypotheses. The diff is the judge.
 | `sub esp, N` at entry | `N` bytes of local variables. Declaration order sets the offsets; reorder declarations to move a variable. |
 | `mov [ebp-4], eax` straight after a `call`, then `cmp [ebp-4], 0` | `x = f(...); if (x == 0)` |
 | `mov eax, V` / `jmp` to the exit | `return V;` |
+| `cmp ...; jne A; mov eax, 1; jmp B; A: xor eax, eax; B:` | a comparison used as a value: `return x == 0;` or `y = (x == 0);` |
 | An extra `jmp` to the exit directly after another `jmp` | a `return` inside an `if`/`else` branch, followed by the end of that branch |
 | `jmp COND; INC: inc [i]; COND: cmp [i], N; jge END; body; jmp INC` | `for (i = 0; i < N; i++) { body }` |
 | `TOP: cmp ...; jcc END; body; jmp TOP` | `while (...) { body }` |
@@ -97,14 +99,9 @@ then new, then diff until EXACT or ten attempts. After every ten functions run
 python tools/verify.py --fast and commit. Touch only files under src/match/.
 ```
 
-## Known stand-in differences
+## Automatic matching
 
-When only the modern stand-in compiler is available, these differences are expected and are not your fault:
-
-- The oracle has `push ebx; push esi; push edi` after the entry sequence and `pop edi; pop esi; pop ebx; leave` before `ret`. The stand-in omits the pushes and uses `mov esp, ebp; pop ebp`.
-- The oracle's jumps are always the long 5- or 6-byte forms, so every jump target address differs.
-- The oracle uses `eax` repeatedly for temporaries; the stand-in rotates through `ecx` and `edx`.
-- The oracle uses `inc`/`dec` on memory; the stand-in loads, adds 1 and stores.
+`tools/match_auto.py` writes C for straight-line functions with no local variables (calls, simple assignments, one return) and keeps a file only when it is EXACT. It produced 196 of the first 201 matches. Extending it to more instruction patterns is worthwhile whenever the same shape shows up many times; because the matcher judges every proposal, a wrong rule cannot add a wrong file.
 
 ## What comes after functions
 
