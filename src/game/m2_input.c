@@ -14217,6 +14217,58 @@ static void gpm2_boot_race_focus_resolve50be40(int32_t team) {
                       team, seat, focused);
 }
 
+/* FUN_0045c0a0 genuine head: the oracle computes a weighted sum of the
+ * caps-table upper bytes (byte 0x715f8e*10 + 0x715f8d*7 + 0x715f8b*5 +
+ * 0x715f91*3 + 0x715f8c + 0x715f92 - all inside the static nineteen-byte
+ * caps table at 0x715f80), then loops all thirteen teams by three seats
+ * unconditionally, copies each 144-byte seat record locally and runs the
+ * nineteen-attribute normalization: read the attribute byte through the
+ * genuine FUN_00456dc0 semantics, skip when the per-team table slot at
+ * team-record +0x63c + attr*16 + cur holds cur, otherwise scan the first
+ * free replacement index within the cap (a slot not holding its own
+ * index) and write it - including the oracle quirk that an exhausted scan
+ * writes the cap itself. The post-normalization career computation (the
+ * FUN_004417d0 driver resolution, fuel/wear/setup math and the five
+ * helper calls) remains a controlled boundary. */
+static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
+    int32_t team;
+    int32_t seat;
+    int32_t attr_reads = 0;
+    int32_t attr_skips = 0;
+    int32_t attr_writes = 0;
+    int32_t weighted = (int32_t)gpm2_input.byte715f80[0xe] * 10 +
+                       (int32_t)gpm2_input.byte715f80[0xd] * 7 +
+                       (int32_t)gpm2_input.byte715f80[0xb] * 5 +
+                       (int32_t)gpm2_input.byte715f80[0x11] * 3 +
+                       (int32_t)gpm2_input.byte715f80[0xc] +
+                       (int32_t)gpm2_input.byte715f80[0x12];
+    for (team = 0; team < 13; team++) {
+        for (seat = 0; seat < 3; seat++) {
+            int32_t attr;
+            for (attr = 0; attr < 0x13; attr++) {
+                int32_t cur = gpm2_input.seat_records[team][seat][attr];
+                int32_t cap;
+                int32_t repl;
+                attr_reads++;
+                if (gpm2_input.team_records[team][0x63c + attr * 16 + cur] == cur) {
+                    attr_skips++;
+                    continue;
+                }
+                cap = (int32_t)gpm2_input.byte715f80[attr];
+                repl = 0;
+                while (cap > repl &&
+                       gpm2_input.team_records[team][0x63c + attr * 16 + repl] == repl) {
+                    repl++;
+                }
+                gpm2_input.seat_records[team][seat][attr] = (uint8_t)repl;
+                attr_writes++;
+            }
+        }
+    }
+    gpm2_input_tracef("mass_recompute45c0a0 arg=%d weighted=%d attr_reads=%d skips=%d writes=%d genuine_head=1 tail_controlled=1",
+                      arg, weighted, attr_reads, attr_skips, attr_writes);
+}
+
 /* FUN_0050c2f0 genuine: after the controlled FUN_0045c0a0(1) suitability
  * recompute boundary the oracle loops the session car bound word 0x66d26a,
  * rescores each car through FUN_004952d0 and copies the six setup words from
@@ -14226,7 +14278,7 @@ static void gpm2_boot_race_focus_resolve50be40(int32_t team) {
 static void gpm2_boot_race_setup_copy50c2f0(void) {
     int32_t car_index;
     int32_t rescored = 0;
-    gpm2_input_tracef("race_setup_copy50c2f0_head FUN_0045c0a0(1) controlled=1");
+    gpm2_boot_mass_recompute45c0a0(1);
     for (car_index = 0; car_index < (int16_t)gpm2_input.word66d26a &&
          car_index < GPM2_RACE_CAR_COUNT; car_index++) {
         uint8_t *car = gpm2_input.race_cars[car_index];

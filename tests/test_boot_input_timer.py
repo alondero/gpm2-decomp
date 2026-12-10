@@ -3920,6 +3920,13 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 "race_focus_resolve50be40 team=0 seat=0 car=0 genuine=1",
                 "race_focus_resolve50be40 team=0 seat=0 car=0 genuine=1",
                 "race_start_state word66d3bc=0 word66de62=0 byte66d260=0 word67d82e=0 copy6dc704=0 genuine=1",
+                # Genuine FUN_0045c0a0 head: the weighted caps sum is
+                # caps[14]*10+caps[13]*7+caps[11]*5+caps[17]*3+caps[12]+caps[18]
+                # = 70+49+30+18+16+2 = 185 from the static caps table; the
+                # unconditional 13-team/3-seat/19-attribute normalization
+                # reads 741 bytes and skips all of them in flat career
+                # state because cur zero matches the zeroed per-team table.
+                "mass_recompute45c0a0 arg=1 weighted=185 attr_reads=741 skips=741 writes=0 genuine_head=1 tail_controlled=1",
                 # Oracle FUN_0050c2f0 rescores the 39-car session bound through
                 # genuine FUN_004952d0 (the three driverless seats return
                 # without writes) and copies the six setup table words; the

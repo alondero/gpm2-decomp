@@ -4,7 +4,7 @@ Milestone 6 remains in progress. Last verified work (this session, five slices):
 
 Also genuine now: menu2 dispatcher FUN_004e8470 general.edy 0x7bc0 load and choice-event FUN_004c4720 scruits.edy 0x2940 load, both with executable result=1 evidence.
 
-Remaining controlled inside FUN_0050bcc0: the FUN_0045c0a0 mass-recompute driver and the setup-table interactive producer.
+Remaining controlled inside FUN_0050bcc0: the FUN_0045c0a0 post-normalization career tail (the normalization head is now genuine and byte-pinned, weighted=185, 741 reads all skipped in flat state) and the setup-table interactive producer.
 
 ## FUN_0045c0a0 decode notes (multi-session target, 1189 insns, ends 0x45d3d3)
 
