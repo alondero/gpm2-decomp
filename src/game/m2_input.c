@@ -14809,6 +14809,69 @@ static void gpm2_boot_session_hub_action(void) {
         gpm2_input_screen_refresh();
         return;
     }
+    if (session_case == 0x21) {
+        int32_t focused = (int16_t)gpm2_input.word645d00;
+        if (focused >= 0 && focused < GPM2_RACE_CAR_COUNT &&
+            (uint8_t)gpm2_input.byte66dc37 != 5u) {
+            uint8_t *car = gpm2_input.race_cars[focused];
+            int32_t state = car[6] | (car[7] << 8);
+            int32_t participation = car[0x514];
+            if (state == 0x8d && participation < 8) {
+                gpm2_race_release_helper_in_t helper_in;
+                gpm2_race_release_positioning_out_t positioning_out;
+                int32_t positioning_result;
+                if (car[0x21] == 0) {
+                    car[4] = (uint8_t)gpm2_input.race_track.ttd_words[0x82];
+                    car[5] = (uint8_t)(gpm2_input.race_track.ttd_words[0x82] >> 8);
+                    car[0] = (uint8_t)gpm2_input.race_track.ttd_words[0x83];
+                    car[1] = (uint8_t)(gpm2_input.race_track.ttd_words[0x83] >> 8);
+                    car[2] = (uint8_t)gpm2_input.race_track.ttd_words[0x84];
+                    car[3] = (uint8_t)(gpm2_input.race_track.ttd_words[0x84] >> 8);
+                    car[0x0a] = (uint8_t)gpm2_input.race_track.ttd_words[0x85];
+                    car[0x0b] = (uint8_t)(gpm2_input.race_track.ttd_words[0x85] >> 8);
+                    car[0x66] = (uint8_t)gpm2_input.race_track.ttd_words[0x86];
+                    car[0x67] = (uint8_t)(gpm2_input.race_track.ttd_words[0x86] >> 8);
+                    car[0x62] = car[0x66];
+                    car[0x63] = car[0x67];
+                    car[0x64] = 0;
+                    car[0x65] = 0;
+                    car[0x512] = 0;
+                    car[0x513] = 0;
+                }
+                car[0x1a] = 0;
+                car[0x1b] = 0;
+                gpm2_input.word66e508 = (uint16_t)(gpm2_input.word66e508 & ~0x80u);
+                memset(&helper_in, 0, sizeof(helper_in));
+                memset(&positioning_out, 0, sizeof(positioning_out));
+                helper_in.team_control_bytes = gpm2_input.race_player_team_control_bytes;
+                helper_in.crew_busy = gpm2_input.race_release_crew_busy;
+                helper_in.session_team_records = gpm2_input.session_team_records;
+                helper_in.multiplayer_active = (int32_t)gpm2_input.dword57b2ee;
+                helper_in.multiplayer_team = (int32_t)gpm2_input.dword57b2e6;
+                helper_in.focus_car = (int16_t)gpm2_input.word645d00;
+                positioning_result = gpm2_race_release_positioning489aa0(
+                    gpm2_input.race_cars, &gpm2_input.race_track,
+                    (int16_t)gpm2_input.word67db2c, (int16_t)gpm2_input.word638cf0,
+                    (uint8_t)gpm2_input.byte66dc37, &helper_in, &positioning_out);
+                gpm2_input_tracef("race_manual_release52f410 car=%d seat=%d team=%d state=0x%x positioning=%d genuine=1",
+                                  positioning_out.resolved_car,
+                                  (int16_t)gpm2_input.word67db2c,
+                                  (int16_t)gpm2_input.word638cf0,
+                                  positioning_out.resolved_car >= 0 ?
+                                      (gpm2_input.race_cars[positioning_out.resolved_car][6] |
+                                       (gpm2_input.race_cars[positioning_out.resolved_car][7] << 8)) : -1,
+                                  positioning_result);
+                gpm2_input_tracef("race_manual_release52f410_tail controls=FUN_00484bc0 redraw=0x80 resume=FUN_004875c0 genuine=1");
+                return;
+            }
+            gpm2_input_tracef("race_manual_release52f410 blocked car=%d state=0x%x participation=%d genuine=1",
+                              focused, state, participation);
+            return;
+        }
+        gpm2_input_tracef("race_manual_release52f410 blocked session=%d focus=%d genuine=1",
+                          (int)gpm2_input.byte66dc37, focused);
+        return;
+    }
     if (session_case == 0x1d) {
         if (gpm2_input.race_session_started == 2) {
             gpm2_input_tracef("race_session_action FUN_00483730 case=0x1d pause_sim genuine=1");

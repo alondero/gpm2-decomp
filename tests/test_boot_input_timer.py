@@ -4188,6 +4188,61 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
     assert any("race_release tick=17 seat=0 team=1 car=3" in line for line in lines), lines[-20:]
 
 
+def test_manual_player_release_control_sends_focused_car_out(boot_exe):
+    """FUN_00483730 control id 0x21 is the genuine non-race player release
+    command. With the controlled-team harness pre-release disabled, clicking
+    the second dynamic session icon sends focused car zero through the
+    FUN_0052f410/FUN_00489aa0 path into pit-exit state 0x85."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env.pop("GPM2_BOOT_TEST_PLAYER_RELEASE", None)
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+        lines = wait_for_trace(TRACE, "race_manual_release52f410", process, timeout=10)
+        assert any(
+            "race_manual_release52f410 car=0 seat=0 team=0 state=0x85 positioning=1 genuine=1" in line
+            for line in lines
+        ), lines[-80:]
+        for _ in range(1200):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_progress minute=1", process, timeout=15)
+        states = [
+            int(match.group(1))
+            for match in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", "\n".join(lines))
+        ]
+        assert any(state == 8 for state in states), states
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_cars_move_along_the_track(boottrace_process):
     """Movement integration: with the genuine grid seeding (TTD five-word
     groups), the track tilemap decoded from TRACK16.PCX and the collision
