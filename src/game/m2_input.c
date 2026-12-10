@@ -7198,14 +7198,14 @@ static void gpm2_boot_car_menu_row4_action(void) {
 
 /* FUN_004695a0 car-menu row-4 entry. A complete screen in one function:
  * career pointer copy plus the player-team word written back into dword
- * 0x69c994, three data copies, callback registration, two key-0x400d
+ * 0x69c994, three genuine FUN_00403340 file loads, callback registration, two key-0x400d
  * header controls, then three digit-keyed rows (resource 0x1bfb) and
  * three letter-keyed rows (resource 0x3ae0). A three-iteration loop reads
  * the team-strided byte at 0x69f61e and resolves the row driver through
  * FUN_004417d0: a nonzero result stores the decremented index in the
  * three-entry dword table at 0x680f70, resolves the helmet image index
  * through genuine FUN_00414580, then uses that index as the block number
- * for the controlled 4,096-byte FUN_00403460 image read. A zero result
+ * for the genuine 4,096-byte FUN_00403460 image read. A zero result
  * hides the row's digit and letter controls. Genuine career state
  * resolves drivers in the executable shell. The finish
  * chain ends at FUN_0044ea90 — unlike the sibling screens there is no
@@ -7216,13 +7216,20 @@ static void gpm2_boot_car_menu_row4_entry(void) {
     static const int32_t row_x[3] = {6, 200, 420};
     int32_t index;
     int32_t row;
+    uint8_t *career_stream = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+    uint8_t *redbloks = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[4].pointer : 0;
+    uint8_t *graphics_dest = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[5].pointer : 0;
+    int32_t result = 0;
     gpm2_input_tracef("car_menu_row4_prelude FUN_004695a0");
     gpm2_input_tracef("car_menu_row4_state copy6dc704=%u copy69c994=%d",
                       gpm2_input.dword6e8ed0, gpm2_input.word6dc7e0);
     gpm2_input.dword69c994 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
-    gpm2_input_tracef("car_menu_row4_copy index=0 size=5280 source_base=6e8ed0 source_offset=0 controlled=1");
-    gpm2_input_tracef("car_menu_row4_copy index=1 size=10560 source_base=6e8ed0 source_offset=5280 controlled=1");
-    gpm2_input_tracef("car_menu_row4_copy index=2 size=7040 source_base=6f7344 source_offset=15000 controlled=1");
+    result = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "general.edy", career_stream, 0x14a0) : 0;
+    gpm2_input_tracef("car_menu_row4_file file=general.edy dest=6e8ed0 offset=0 size=5280 result=%d", result);
+    result = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "chasbutt.edy", career_stream + 0x14a0, 0x2940) : 0;
+    gpm2_input_tracef("car_menu_row4_file file=chasbutt.edy dest=6e8ed0 offset=5280 size=10560 result=%d", result);
+    result = graphics_dest != 0 ? gpm2_m3_read_file(gpm2_input.loader, "colflags.edy", graphics_dest + 0x3a98, 0x1b80) : 0;
+    gpm2_input_tracef("car_menu_row4_file file=colflags.edy dest=6f7344 offset=15000 size=7040 result=%d", result);
     gpm2_input_tracef("car_menu_row4_init FUN_0044e0e0 draw=FUN_00469930 action=FUN_00469d60 fallback=FUN_0040bd00");
     gpm2_input_control_init(gpm2_input_noop, "FUN_00469930",
                             gpm2_boot_car_menu_row4_action, "FUN_00469d60",
@@ -7266,6 +7273,11 @@ static void gpm2_boot_car_menu_row4_entry(void) {
          * resolves real drivers for teams with assigned seats. */
         int32_t scan = 0;
         int32_t d;
+        uint8_t block_index = gpm2_input.team_records[gpm2_input.word6dc7e0][0xaee + row];
+        result = redbloks != 0 ? gpm2_m3_read_file_block(gpm2_input.loader, "redbloks.edy",
+                                                          redbloks + row * 0x441, 0x441, block_index) : 0;
+        gpm2_input_tracef("car_menu_row4_block file=redbloks.edy row=%d index=%u size=1089 result=%d",
+                          row, block_index, result);
         for (d = 0; d < GPM2_DRIVER_RECORD_COUNT; ++d) {
             if ((int32_t)gpm2_input.driver_records[d][1] == (int32_t)gpm2_input.word6dc7e0 &&
                 (int32_t)gpm2_input.driver_records[d][2] == row) {
@@ -7284,14 +7296,20 @@ static void gpm2_boot_car_menu_row4_entry(void) {
                                                      gpm2_input.word6dc7e0);
             gpm2_input_tracef("car_menu_row4_driver_helmet row=%d driver=%d FUN_00414580 result=%d",
                               row, driver, helmet);
-            gpm2_input_tracef("car_menu_row4_driver_image row=%d driver=%d helmet=%d size=4096 target=FUN_00403460 controlled=1",
-                              row, driver, helmet);
+            result = graphics_dest != 0 ? gpm2_m3_read_file_block(gpm2_input.loader, "helm1.edy",
+                                                                   graphics_dest, 0x1000, helmet) : 0;
+            gpm2_input_tracef("car_menu_row4_driver_image file=helm1.edy row=%d driver=%d helmet=%d size=4096 result=%d",
+                              row, driver, helmet, result);
+            graphics_dest += 0x1000;
         } else {
             gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 result=0", row);
             gpm2_input_control_flag_or1(row + 3, "car_menu_row4_control_flag");
             gpm2_input_control_flag_or1(row + 6, "car_menu_row4_control_flag");
         }
     }
+    result = redbloks != 0 ? gpm2_m3_read_file_block(gpm2_input.loader, "redbloks.edy",
+                                                      redbloks + 0x882, 0x441, 0x1c) : 0;
+    gpm2_input_tracef("car_menu_row4_block file=redbloks.edy row=final index=28 size=1089 result=%d", result);
     gpm2_input_tracef("car_menu_row4_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1");

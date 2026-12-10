@@ -52,6 +52,29 @@ int32_t gpm2_m3_read_file(gpm2_m3_loader_t *loader, const char *filename, void *
     return 1;
 }
 
+int32_t gpm2_m3_read_file_block(gpm2_m3_loader_t *loader, const char *filename,
+                                void *destination, uint32_t block_size, int32_t index) {
+    FILE *handle;
+    char fallback[100];
+    long offset;
+    handle = fopen(filename, "rb");
+    if (handle == 0 && loader != 0 && loader->fallback_prefix[0] != 0) {
+        strcpy(fallback, loader->fallback_prefix);
+        strcat(fallback, filename);
+        handle = fopen(fallback, "rb");
+    }
+    if (handle == 0) {
+        return 0;
+    }
+    offset = (long)(int8_t)index * (long)block_size;
+    (void)fseek(handle, offset, SEEK_SET);
+    if (destination != 0 && block_size != 0) {
+        (void)fread(destination, 1, block_size, handle);
+    }
+    fclose(handle);
+    return 1;
+}
+
 int32_t gpm2_m3_setup_paths(gpm2_m3_loader_t *loader, const char *game_directory) {
     if (loader == 0) {
         return 0;

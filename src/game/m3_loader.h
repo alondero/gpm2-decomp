@@ -36,6 +36,12 @@ typedef struct {
  * 4. return 1 when either open succeeded, 0 only when both fail. */
 int32_t gpm2_m3_read_file(gpm2_m3_loader_t *loader, const char *filename, void *destination, uint32_t byte_count);
 
+/* Original FUN_00403460 semantics: the same open/fallback behaviour as
+ * FUN_00403340, then seek to signed-byte block index times block_size and
+ * read one block. Seek and read results are deliberately ignored. */
+int32_t gpm2_m3_read_file_block(gpm2_m3_loader_t *loader, const char *filename,
+                                void *destination, uint32_t block_size, int32_t index);
+
 /* Installation-path setup in the spirit of FUN_004056c0: changes into the
  * supplied game directory when one is configured and records the working
  * directory. Harness note: the original reads the GAME key from
