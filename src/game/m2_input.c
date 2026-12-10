@@ -4455,12 +4455,28 @@ static void gpm2_boot_car_internals_entry(void) {
  * index, choosing the mode-11 table or the general table by byte 0x6e8ef0.
  * Index -1 returns immediately. The shell keeps one unified control array;
  * the rendering effect of the flag remains a controlled boundary. */
+static void gpm2_control_redraw(int32_t index, uint32_t flags);
+
 static void gpm2_input_control_flag_or1(int32_t index, const char *trace_prefix) {
     if (index == -1 || index < 0 || index >= GPM2_CONTROL_MAX) {
         return;
     }
     gpm2_input.controls[index].flags |= 1;
     gpm2_input_tracef("%s FUN_00450010 index=%d", trace_prefix, index);
+}
+
+/* FUN_0044fe20. In mode eleven the leading FUN_00450010 call and the
+ * following oracle write both set bits in the same stride-64 control flag
+ * word; the redraw uses flags zero when argument two is nonzero and flags
+ * four otherwise. */
+static void gpm2_input_control_mark44fe20(int32_t index, int32_t redraw_now) {
+    if (index < 0 || index >= gpm2_input.control_count) {
+        return;
+    }
+    gpm2_input.controls[index].flags |= 3;
+    gpm2_control_redraw(index, redraw_now != 0 ? 0 : 4);
+    gpm2_input_tracef("control_mark44fe20 index=%d redraw=%d flags=%d",
+                      index, redraw_now, gpm2_input.controls[index].flags);
 }
 
 /* FUN_00411bf0 in-place text normalization. ASCII bytes pass through the
@@ -5270,7 +5286,15 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
         gpm2_input_tracef("car_internals_create index=%d key=%d x=%d y=%d image=%d",
                           index, row_keys[row], row_x[row], row_y[row], row * 2 + 1);
     }
-    gpm2_input_tracef("car_internals_conditional FUN_0044fe20 skipped controlled=1");
+    {
+        int32_t teambyte = gpm2_input.row4_slottype_records[gpm2_input.word6dc7e0 * 3704 + 0xe5a];
+        if (teambyte != 0 && mode != 6) {
+            gpm2_input_tracef("car_internals_conditional FUN_0044fe20 teambyte=%d mode=%d call=index1,redraw0", teambyte, mode);
+            gpm2_input_control_mark44fe20(1, 0);
+        } else {
+            gpm2_input_tracef("car_internals_conditional FUN_0044fe20 teambyte=%d mode=%d skipped=1", teambyte, mode);
+        }
+    }
     index = gpm2_input_control_create_core(0, "", 570, 259, 4, 0x30, 0, 19, 0);
     gpm2_input_tracef("car_internals_create index=%d key=48 x=570 y=259 image=19", index);
     gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_internals_control_flag");
@@ -5387,7 +5411,15 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     gpm2_input_tracef("car_externals_create index=%d key=0 x=67 y=58 image=87 flags=32768", index);
     index = gpm2_input_control_create_core(0, "", 570, 259, 4, 0x6e, 0, -13, 0);
     gpm2_input_tracef("car_externals_create index=%d key=110 x=570 y=259 image=-13", index);
-    gpm2_input_tracef("car_externals_conditional FUN_0044fe20 skipped controlled=1");
+    {
+        int32_t teambyte = gpm2_input.row4_slottype_records[gpm2_input.word6dc7e0 * 3704 + 0xe5a];
+        if (teambyte != 0 && mode != 6) {
+            gpm2_input_tracef("car_externals_conditional FUN_0044fe20 teambyte=%d mode=%d call=index1,redraw0", teambyte, mode);
+            gpm2_input_control_mark44fe20(1, 0);
+        } else {
+            gpm2_input_tracef("car_externals_conditional FUN_0044fe20 teambyte=%d mode=%d skipped=1", teambyte, mode);
+        }
+    }
     gpm2_input_tracef("car_externals_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_externals_activate FUN_0044ea90 arg=0 controlled=1");
