@@ -2398,6 +2398,10 @@ typedef struct {
     int32_t cars_processed;
 } gpm2_race_session_baseline_out_t;
 
+int32_t gpm2_race_initial_grid_placement488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                                const gpm2_track_t *track,
+                                                int16_t skip_gate,
+                                                int16_t track_length);
 int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                                  const uint8_t *setup_entries_flat,
                                                  int32_t preserve_session_fields,

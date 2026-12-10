@@ -331,6 +331,7 @@ typedef struct {
     uint16_t word64604c;
     uint8_t byte66d3b2;
     uint16_t word69d23c;
+    uint16_t word66d262;
     uint8_t byte66d268;
     uint8_t byte66d40a;
     uint32_t dword54df34;
@@ -15490,6 +15491,28 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
             gpm2_input.current_race_record[0], &baseline_out);
         gpm2_input_tracef("race_weekend_baseline FUN_00488930 arg=0 result=%d cars=%d controlled=1",
                           baseline_result, baseline_out.cars_processed);
+        if (baseline_result == 1) {
+            int32_t placed = gpm2_race_initial_grid_placement488930(
+                gpm2_input.race_cars, &gpm2_input.race_track,
+                (int16_t)gpm2_input.word66d262, (int16_t)gpm2_input.word66d3b4);
+            int32_t car0pos = (int16_t)((uint16_t)gpm2_input.race_cars[0][4] |
+                                        ((uint16_t)gpm2_input.race_cars[0][5] << 8));
+            int32_t car0x = (int16_t)((uint16_t)gpm2_input.race_cars[0][0] |
+                                      ((uint16_t)gpm2_input.race_cars[0][1] << 8));
+            int32_t car0y = (int16_t)((uint16_t)gpm2_input.race_cars[0][2] |
+                                      ((uint16_t)gpm2_input.race_cars[0][3] << 8));
+            int32_t car0head = (int16_t)((uint16_t)gpm2_input.race_cars[0][0x0a] |
+                                         ((uint16_t)gpm2_input.race_cars[0][0x0b] << 8));
+            int32_t car0delta = (int16_t)((uint16_t)gpm2_input.race_cars[0][0x66] |
+                                          ((uint16_t)gpm2_input.race_cars[0][0x67] << 8));
+            int32_t car1x = (int16_t)((uint16_t)gpm2_input.race_cars[1][0] |
+                                      ((uint16_t)gpm2_input.race_cars[1][1] << 8));
+            int32_t car1y = (int16_t)((uint16_t)gpm2_input.race_cars[1][2] |
+                                      ((uint16_t)gpm2_input.race_cars[1][3] << 8));
+            gpm2_input_tracef("race_weekend_grid_placement gate=%d cars=%d car0pos=%d car0xy=%d,%d car0head=%d car0delta=%d car1xy=%d,%d genuine=1",
+                              (int)(int16_t)gpm2_input.word66d262, placed,
+                              car0pos, car0x, car0y, car0head, car0delta, car1x, car1y);
+        }
         /* FUN_00488930 resolves drivers through FUN_004417d0: scan
          * seventy-eight stride-174 driver records for matching team byte
          * +1 and seat byte +2, then store the zero-based index (or -1) in

@@ -8755,6 +8755,47 @@ uint32_t gpm2_race_lateral_move(int32_t x, int32_t y, int32_t heading, int32_t d
     return (uint32_t)(uint16_t)x | ((uint32_t)(uint16_t)y << 16);
 }
 
+int32_t gpm2_race_initial_grid_placement488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                                const gpm2_track_t *track,
+                                                int16_t skip_gate,
+                                                int16_t track_length) {
+    int32_t index;
+    if (cars == 0 || track == 0) {
+        return -1;
+    }
+    if (skip_gate != 0) {
+        return 0;
+    }
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = cars[index];
+        int32_t position = (int32_t)track_length - (index * 10 + 2);
+        int32_t row = (position & ~1) / 2;
+        int32_t x;
+        int32_t y;
+        int32_t heading;
+        int32_t delta;
+        uint32_t packed;
+        if (position < 0 || position + 1 >= track->trk_word_count ||
+            row < 0 || row >= track->trd_row_count) {
+            return -1;
+        }
+        race_record_write_s16(car, 4, (int16_t)position);
+        x = (int32_t)track->trk_words[position] - 4;
+        y = (int32_t)track->trk_words[position + 1] - 4;
+        race_record_write_s16(car, 0, (int16_t)x);
+        race_record_write_s16(car, 2, (int16_t)y);
+        heading = track->trd_rows[row].heading;
+        race_record_write_s16(car, 0x0a, (int16_t)heading);
+        delta = (index & 1) != 0 ? 4 : -4;
+        race_record_write_s16(car, 0x62, (int16_t)delta);
+        race_record_write_s16(car, 0x66, (int16_t)delta);
+        packed = gpm2_race_lateral_move(x, y, heading, delta);
+        race_record_write_s16(car, 0, (int16_t)(packed & 0xffffu));
+        race_record_write_s16(car, 2, (int16_t)((packed >> 16) & 0xffffu));
+    }
+    return GPM2_RACE_CAR_COUNT;
+}
+
 static int32_t gpm2_track_pixel_scan_offset(const gpm2_track_geometry_row_t *rows,
                                             int32_t count, int32_t x, int32_t y,
                                             int32_t lo, int32_t hi) {

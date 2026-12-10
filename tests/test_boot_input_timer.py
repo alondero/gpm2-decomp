@@ -3276,6 +3276,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_track_geometry FUN_00489800 length=4344 word638800=363 split1=1448 split2=2896 genuine=1",
             "race_weekend_global_head word661208=265 dword67dbd0=36 dword66d40c=7342 word645fe0=1 word645fe2=0 reset489770=1 car0_57c=-1 car38_594=-1 genuine=1",
             "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 controlled=1",
+            "race_weekend_grid_placement gate=0 cars=39 car0pos=4342 car0xy=125,145 car0head=2 car0delta=-4 car1xy=122,134 genuine=1",
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-513 target=FUN_004952d0 genuine=1",
             "race_weekend_prepare FUN_00486220 controlled=1",
