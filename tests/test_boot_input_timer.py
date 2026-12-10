@@ -5596,7 +5596,7 @@ def test_team_menu_row4_slot_select(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 222, 388)
     post_mouse(hwnd, WM_LBUTTONDOWN, 222, 388)
     post_mouse(hwnd, WM_LBUTTONUP, 222, 388)
-    lines = wait_for_trace(TRACE, "team_menu_row4_panel_finalize", process)
+    lines = wait_for_trace(TRACE, "panel_finalize_mode byte6e8ef0=11", process)
     assert_ordered(
         lines,
         [
@@ -5604,6 +5604,8 @@ def test_team_menu_row4_slot_select(boottrace_process):
             "team_menu_row4_case case=slot control=5 write69c998=1",
             "team_menu_row4_panel FUN_00414a10 slot=1 height=0xdc slotbyte=0 scanhit=0 res=0x79 draw=0x414cd0",
             "team_menu_row4_panel_button res=0x1fd9 key=0x73 x=5 y=105",
+            "panel_finalize FUN_00406770 arg=0",
+            "panel_finalize_mode byte6e8ef0=11",
         ],
     )
 

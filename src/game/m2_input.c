@@ -8193,7 +8193,7 @@ static void gpm2_team_menu_row4_slot_panel(void) {
         y += 0x22;
         gpm2_input_tracef("team_menu_row4_panel_button res=0x1fdd key=0x73 x=5 y=%d", y);
     }
-    gpm2_input_tracef("team_menu_row4_panel_finalize target=FUN_00406770 arg=0 controlled=1");
+    gpm2_boot_panel_activate406770(0);
 }
 
 static void gpm2_boot_team_menu_dispatch(int32_t row) {
