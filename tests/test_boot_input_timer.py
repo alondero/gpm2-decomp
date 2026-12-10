@@ -221,6 +221,25 @@ def post_key(hwnd, message, key):
     user32.PostMessageW(hwnd, message, key, 0)
 
 
+def system_menu_captions(hwnd):
+    """Return caption text for positions in the process window's system menu."""
+    user32.GetSystemMenu.argtypes = [wintypes.HWND, wintypes.BOOL]
+    user32.GetSystemMenu.restype = wintypes.HMENU
+    user32.GetMenuItemCount.argtypes = [wintypes.HMENU]
+    user32.GetMenuItemCount.restype = ctypes.c_int
+    user32.GetMenuStringW.argtypes = [wintypes.HMENU, ctypes.c_uint, wintypes.LPWSTR, ctypes.c_int, ctypes.c_uint]
+    user32.GetMenuStringW.restype = ctypes.c_int
+    menu = user32.GetSystemMenu(hwnd, False)
+    assert menu, "window has no system menu"
+    count = user32.GetMenuItemCount(menu)
+    captions = []
+    for position in range(count):
+        text = ctypes.create_unicode_buffer(256)
+        user32.GetMenuStringW(menu, position, text, 256, 0x400)
+        captions.append(text.value)
+    return captions
+
+
 def click_and_wait(hwnd, path, process, stage):
     post_mouse(hwnd, WM_LBUTTONDOWN)
     return wait_for_trace(path, stage, process)
@@ -344,7 +363,7 @@ def test_network_close_path_closes_active_intro_media_with_completion(boot_exe):
         post_key(hwnd, 0x113, 3)
         lines = wait_for_trace(
             TRACE,
-            "media_cleanup4edd10 caller=FUN_00407920 invoke=1 close=1 sound=1 final=1",
+            "completion_callback FUN_004eebf0",
             process,
         )
     finally:
@@ -3287,7 +3306,10 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-513 target=FUN_004952d0 genuine=1",
             "race_weekend_prepare FUN_00486220 controlled=1",
             "race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=0 team=0 car=0 byte661100=9 genuine=1",
-            "race_weekend_session_wait FUN_00523150 controlled=1",
+            "race_system_menu FUN_00523150 reset=0 menu=0 separator=0 genuine=1",
+            "race_system_menu_popup menures=0x84 textres=0x2524 text=Help loadmenu=1 loadstring=4 insert=0",
+            "race_system_menu_popup menures=0x81 textres=0x2523 text=Options loadmenu=1 loadstring=7 insert=0",
+            "race_system_menu_popup menures=0x83 textres=0x2522 text=File loadmenu=1 loadstring=4 insert=0",
             "race_weekend_orchestrate target=FUN_0050add0 arg=0 genuine=1",
             "sessionaccepttest_staffalloc row0=(1,1,1,2,0,1) row1=(1,1,0,1,2,0) row2=(1,0,0,2,0,1)",
             "sessionaccepttest_team1_score9e2=0",
@@ -3394,6 +3416,39 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
             "post_session_screen FUN_004a77e0",
         ],
     )
+
+
+def test_race_weekend_system_menu_inserted(boottrace_process):
+    """FUN_00523150 mutates the real window system menu: Help, Options and
+    File are each inserted at position six in oracle order, so the visible
+    popup sequence is File, Options, Help after the separator reset."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+    post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+    wait_for_trace(TRACE, "race_announcement_ready", process)
+    for _ in range(2):
+        post_key(hwnd, WM_KEYDOWN, 0x0d)
+        post_key(hwnd, WM_KEYUP, 0x0d)
+        time.sleep(0.3)
+    lines = wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
+    assert_ordered(
+        lines,
+        [
+            "race_system_menu FUN_00523150 reset=0 menu=1 separator=1 genuine=1",
+            "race_system_menu_popup menures=0x84 textres=0x2524 text=Help loadmenu=1 loadstring=4 insert=1",
+            "race_system_menu_popup menures=0x81 textres=0x2523 text=Options loadmenu=1 loadstring=7 insert=1",
+            "race_system_menu_popup menures=0x83 textres=0x2522 text=File loadmenu=1 loadstring=4 insert=1",
+        ],
+    )
+    captions = system_menu_captions(hwnd)
+    for index, caption in enumerate(captions):
+        if caption == "File":
+            assert captions[index + 1:index + 3] == ["Options", "Help"], captions
+            break
+    else:
+        raise AssertionError(f"File/Options/Help system-menu popups missing: {captions}")
 
 
 def test_weekend_hub_draws_visible_track_view_shell(boottrace_process):

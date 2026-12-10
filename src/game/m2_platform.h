@@ -104,6 +104,10 @@ int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
 int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resource_id,
                                       char *destination, uint32_t capacity);
 
+/* Returns the loaded supplied-oracle resource module, loading it lazily when
+ * necessary. This is a host address, not original global memory. */
+uintptr_t gpm2_platform_resource_module(gpm2_platform_t *platform);
+
 /* Millisecond wall clock for timer-driven reconstruction logic. */
 uint32_t gpm2_platform_time_ms(void);
 

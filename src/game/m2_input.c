@@ -15264,6 +15264,59 @@ static void gpm2_boot_race_weekend_launcher(void) {
     gpm2_boot_race_weekend_body();
 }
 
+/* FUN_00523150 resets the window system menu, inserts the oracle separator
+ * at position six, then inserts the three popup menu resources at that same
+ * position in oracle order. Because every insertion uses position six, the
+ * visible popup order becomes File, Options, Help even though the calls load
+ * Help, Options and File. */
+static void gpm2_boot_race_system_menu523150(void) {
+    static const struct {
+        uint32_t menu_resource;
+        uint32_t text_resource;
+    } popups[3] = {
+        {0x84, 0x2524},
+        {0x81, 0x2523},
+        {0x83, 0x2522}
+    };
+    HWND window = (HWND)(uintptr_t)gpm2_input.dword6e932c;
+    HMODULE module = 0;
+    HMENU system_menu = 0;
+    int32_t reset_result = 0;
+    int32_t separator_result = 0;
+    int32_t index;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        module = (HMODULE)gpm2_platform_resource_module(gpm2_input.state->platform);
+    }
+    if (window != 0) {
+        reset_result = GetSystemMenu(window, TRUE) != 0;
+        system_menu = GetSystemMenu(window, FALSE);
+    }
+    if (system_menu != 0) {
+        separator_result = InsertMenuA(system_menu, 6, 0xc00, 0, "") != 0;
+    }
+    gpm2_input_tracef("race_system_menu FUN_00523150 reset=%d menu=%d separator=%d genuine=1",
+                      reset_result, system_menu != 0, separator_result);
+    for (index = 0; index < 3; index++) {
+        char text[256];
+        HMENU popup = 0;
+        int32_t string_result = 0;
+        int32_t insert_result = 0;
+        text[0] = 0;
+        if (module != 0) {
+            popup = LoadMenuA(module, MAKEINTRESOURCEA(popups[index].menu_resource));
+            string_result = (int32_t)LoadStringA(module, popups[index].text_resource,
+                                                 text, sizeof(text));
+        }
+        if (system_menu != 0) {
+            insert_result = InsertMenuA(system_menu, 6, 0x410,
+                                        (UINT_PTR)popup, text) != 0;
+        }
+        gpm2_input_tracef("race_system_menu_popup menures=0x%x textres=0x%x text=%s loadmenu=%d loadstring=%d insert=%d",
+                          popups[index].menu_resource, popups[index].text_resource,
+                          text, popup != 0, string_result, insert_result);
+    }
+}
+
 /* FUN_004a8720 resolves the current track number from the fixture
  * permutation in the non-network lane, validates that the corresponding TTD
  * file opens, falls back to track seventeen when it does not, and copies the
@@ -15622,7 +15675,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
             gpm2_input_tracef("race_weekend_bit3_entry target=FUN_00523130 controlled=1");
         } else {
-            gpm2_input_tracef("race_weekend_session_wait FUN_00523150 controlled=1");
+            gpm2_boot_race_system_menu523150();
         }
         gpm2_input_tracef("race_weekend_orchestrate target=FUN_0050add0 arg=%d genuine=1", arg == 1 ? 1 : 0);
         gpm2_boot_session_orchestrator(arg == 1 ? 1 : 0);

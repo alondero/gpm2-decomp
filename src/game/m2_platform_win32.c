@@ -353,12 +353,7 @@ int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
     return MessageBoxA(0, text, title, (style & 0xffffu) | 0x2000u);
 }
 
-int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resource_id,
-                                      char *destination, uint32_t capacity) {
-    if (destination == 0 || capacity == 0) {
-        return 0;
-    }
-    destination[0] = 0;
+static HMODULE gpm2_platform_resource_module_impl(gpm2_platform_t *platform) {
     if (platform == 0) {
         return 0;
     }
@@ -374,10 +369,25 @@ int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resour
                 "GPM2\\GPM2.EXE", 0, LOAD_LIBRARY_AS_IMAGE_RESOURCE);
         }
     }
-    if (platform->resource_module == 0) {
+    return platform->resource_module;
+}
+
+uintptr_t gpm2_platform_resource_module(gpm2_platform_t *platform) {
+    return (uintptr_t)gpm2_platform_resource_module_impl(platform);
+}
+
+int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resource_id,
+                                      char *destination, uint32_t capacity) {
+    HMODULE module;
+    if (destination == 0 || capacity == 0) {
         return 0;
     }
-    return (int32_t)LoadStringA(platform->resource_module, (UINT)resource_id,
+    destination[0] = 0;
+    module = gpm2_platform_resource_module_impl(platform);
+    if (module == 0) {
+        return 0;
+    }
+    return (int32_t)LoadStringA(module, (UINT)resource_id,
                                 destination, (int)capacity);
 }
 
