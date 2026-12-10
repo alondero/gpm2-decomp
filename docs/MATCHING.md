@@ -82,6 +82,43 @@ These are starting hypotheses. The diff is the judge.
 | `shl`/`lea` multiply chains such as `lea eax, [eax+eax*4]` | multiplication by a constant, often an array index times a structure size |
 | `mov eax, offset X; add eax, 8` | address arithmetic written out in source: `(char *)&X + 8` or `&X[2]` |
 
+## Hard-won codegen facts (probe-verified)
+
+These come from compiling probe programs with the original compiler and
+disassembling the objects (harness: write a probe into `build/probe/`, compile
+through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disassemble`).
+
+- **Local stack slots are allocated in a name-determined hash-bucket order.**
+  Declaration order is completely irrelevant: two probes with identical names in
+  opposite declaration orders compile byte-identical layouts. For plain `int`
+  scalars the doubled-letter names sort exactly:
+  `pp mm jj ww gg tt dd qq aa nn kk xx hh uu ee rr bb oo ll ii vv ff ss cc`
+  (first name gets `ebp-4`, next `ebp-8`, and so on). The ordering can shift with
+  the total symbol set, so verify against the object - but picking names in palette
+  order to match oracle slots works and turned several multi-local functions from
+  hopeless to near-exact in one step.
+- A struct local among scalar ints does not always land at its palette position;
+  it can shift a slot. Verify with a probe before committing to names.
+- **Multiplication by constants strength-reduces even at `/Od`**: `x*432`
+  becomes `lea eax,[eax+eax*2]; lea eax,[eax+eax*8]; shl eax,4` style chains.
+  Single-expression address arithmetic keeps this shape; splitting into
+  separate statements spills.
+- **for-loops compile with the increment before the condition**: jump into the
+  test, increment label, test, body, jump back to the increment. If the oracle
+  shows `jmp` over an `inc` that the loop-back targets, the source was a `for`.
+- **Addition grouping matters for register allocation in addressing**:
+  `(index*2 + base1) + base2` with explicit parens reproduces oracle lea/movsx
+  shapes that the unparenthesised left-to-right form does not.
+- Division by powers of two on signed ints is `cdq; sub eax,edx; sar eax,1` style;
+  plain `/ 2` in source matches.
+- OPEN PROBLEM: plain comparison operand order. Probes show VC2 canonicalises
+  written order (`a > b` and `b < a` compile identically). Local-vs-local in
+  simple straight-line code puts the left operand in eax; inside loops after a
+  subtraction assignment the right operand goes in eax. Some oracle functions
+  (0x49d640, 0x4e2760) show the inverse of what every probed structure produces;
+  the subtraction form `a - b > 0` reproduces the oracle operand order but with
+  `sub`+`test` instead of `cmp`. The producing source structure is unidentified.
+
 ## Rules
 
 - One function per file, named `src/match/fn_<8 hex digits>.c`, unless functions share a `static` variable.
