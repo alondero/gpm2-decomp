@@ -5388,7 +5388,8 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     index = gpm2_input_control_create_core(0, "", 570, 259, 4, 0x6e, 0, -13, 0);
     gpm2_input_tracef("car_externals_create index=%d key=110 x=570 y=259 image=-13", index);
     gpm2_input_tracef("car_externals_conditional FUN_0044fe20 skipped controlled=1");
-    gpm2_input_tracef("car_externals_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_externals_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_externals_activate FUN_0044ea90 arg=0 controlled=1");
     gpm2_input_tracef("car_externals_finalize FUN_004e06a0 arg=23 controlled=1");
     gpm2_input_tracef("car_externals_ready mode=11");
