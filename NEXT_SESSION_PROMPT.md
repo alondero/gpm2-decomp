@@ -4,7 +4,7 @@ Milestone 6 remains in progress. Last verified work integrated the manual-releas
 
 ## Next milestone-6 target
 
-1. Finish `FUN_0052f410` redraw/control tail and network packet lane.
+1. Implement `FUN_0052f410` `FUN_00484bc0`/`FUN_00482840` redraw-control middle and network packet lane.
 2. Replace the controlled `FUN_00459eb0` suitability-score boundary and notification-window internals.
 3. Continue remaining `FUN_00486220` type-two/network preparation lanes.
 3. Preserve genuine qualifying evidence: 26 rows before detail cutoff, 23 rows copied into formation, driver 23 on pole.

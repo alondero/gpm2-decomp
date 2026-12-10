@@ -4230,6 +4230,8 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
             "race_manual_release52fb30_validation car=0 team=0 seat=0 eligible=1" in line
             for line in lines
         ), lines[-80:]
+        assert sum("session_sim_start FUN_004875c0" in line for line in lines) >= 2
+        assert sum("race_window_activation4f7d80" in line for line in lines) >= 2
         post_mouse(hwnd, WM_MOUSEMOVE, 50, 410)
         post_mouse(hwnd, WM_LBUTTONDOWN, 50, 410)
         post_mouse(hwnd, WM_LBUTTONUP, 50, 410)

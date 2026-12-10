@@ -15010,7 +15010,19 @@ static void gpm2_boot_session_hub_action(void) {
                                       (gpm2_input.race_cars[positioning_out.resolved_car][6] |
                                        (gpm2_input.race_cars[positioning_out.resolved_car][7] << 8)) : -1,
                                   positioning_result);
-                gpm2_input_tracef("race_manual_release52f410_tail controls=FUN_00484bc0 redraw=0x80 resume=FUN_004875c0 genuine=1");
+                {
+                    gpm2_window_activate_out_t activation_out;
+                    gpm2_boot_window_activate_slot0_4f7d80(&activation_out);
+                    gpm2_input_tracef("race_window_activation4f7d80 slot=0 object_set=%d enabled=%u callbacks=0x%x,0x%x,0x%x genuine=1",
+                                      activation_out.object_source != 0,
+                                      activation_out.enabled_value,
+                                      gpm2_input.control_registration44e120.callback695f00,
+                                      gpm2_input.control_registration44e120.callback695f04,
+                                      gpm2_input.control_registration44e120.callback695f08);
+                }
+                gpm2_input_tracef("race_manual_release52f410_tail controls=FUN_00484bc0 redraw=0x80 controlled=1");
+                gpm2_input_tracef("session_sim_start FUN_004875c0");
+                gpm2_boot_session_sim_start_4875c0();
                 return;
             }
             gpm2_input_tracef("race_manual_release52f410 blocked car=%d state=0x%x participation=%d genuine=1",
