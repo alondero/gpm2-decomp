@@ -1,4 +1,6 @@
 <!DOCT
+<tr><td></td><td>FUN_0049d640 slot layout solved (80.6%); FUN_004e2760 to 97.8% with for-loop shape and parens-grouping techniques</td></tr>
+
 <tr><td></td><td>VC2 slot allocation proven name-determined via probe harness; FUN_0049d640 57.3 to 81.6 percent with palette renaming</td></tr>
 
 <tr><td></td><td>FUN_0046d020 byte-exact (217/2277); FUN_0049d640 stuck-partial with documented oracle layout; FUN_004e2760 staged</td></tr>
@@ -50,10 +52,10 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update - VC2 local-slot allocation cracked open, FUN_0049d640 to 81.6 percent (2026-12-12)</h2>
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>217 of 2277 functions</strong> (0.78% of game code bytes); 219 attempted.<!-- match:end --></p>
-<p><strong>Done this session:</strong> a probe-harness investigation (build/probe, compiling through the original compiler and disassembling the objects) proved Visual C++ 2.0 allocates local stack slots in a NAME-DETERMINED hash-bucket order - declaration order is completely irrelevant. The scalar ordering palette (pp,mm,jj,ww,gg,tt,...) is now documented, and renaming FUN_0049d640's locals into palette order jumped the match from 57.3 to 81.6 percent. One puzzle remains: a struct among scalars demotes one slot versus its palette position, so the result-pair still lands one slot off - documented as a STUCK partial with the full theory.</p>
-<p><strong>Next:</strong> solve the struct-demote ordering rule (unlocks EXACT here and a general matching technique), FUN_004e2760 byte-match, then the remaining FUN_0045c0a0 career-math tail decode. Milestone 6 remains in progress.</p>
+<h2>Latest update - FUN_004e2760 to 97.8 percent, palette technique proven twice (2026-12-12)</h2>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>217 of 2277 functions</strong> (0.78% of game code bytes); 220 attempted.<!-- match:end --></p>
+<p><strong>Done this session:</strong> FUN_0049d640's slot puzzle is fully solved - palette name set {pp,mm,jj,ww,tt,dd} reproduces the oracle layout exactly, lifting it to 80.6 percent with only comparison operand order remaining. FUN_004e2760 (500 bytes, the largest manual match attempted) reached 97.8 percent on a methodical run: the palette gave exact slots on the first try, the oracle's for-loop compile shape (increment before condition) was identified, and explicit parenthesization of the index arithmetic fixed loop-body register allocation. One artifact remains in each: VC2 canonicalizes comparison operand order for simple forms, so the oracle's inverted operand order implies a source structure not yet identified - probes documented in the STUCK notes.</p>
+<p><strong>Next:</strong> crack the comparison-operand-order artifact (would EXACT both functions), then the remaining FUN_0045c0a0 career-math tail decode. Milestone 6 remains in progress.</p>
 </div>
 
 <div class="latest" style="background:#f5f5f5;border-color:#ccc">

@@ -41,3 +41,4 @@ __pycache__/
 # Accidental Windows shell output file
 NUL
 analysis/oracle-dumps/
+verify-output.txt

@@ -1,2 +1,0 @@
-verification green: python compile, shim build, native shim test, Python tests
-exit=0
