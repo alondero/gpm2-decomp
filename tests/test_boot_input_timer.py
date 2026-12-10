@@ -20,6 +20,10 @@ user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintyp
 user32.GetWindowThreadProcessId.restype = wintypes.DWORD
 user32.IsWindowVisible.argtypes = [wintypes.HWND]
 user32.IsWindowVisible.restype = wintypes.BOOL
+user32.GetDlgItem.argtypes = [wintypes.HWND, ctypes.c_int]
+user32.GetDlgItem.restype = wintypes.HWND
+user32.GetDlgCtrlID.argtypes = [wintypes.HWND]
+user32.GetDlgCtrlID.restype = ctypes.c_int
 
 WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 WM_CLOSE = 0x0010
@@ -89,6 +93,26 @@ def click_dialog_button(hwnd, control_id, timeout=10):
     deadline = time.time() + timeout
     while time.time() < deadline:
         button = user32.GetDlgItem(hwnd, control_id)
+        if not button:
+            matching = []
+            buttons = []
+
+            @WNDENUMPROC
+            def callback(child, lparam):
+                class_bytes = ctypes.create_string_buffer(64)
+                user32.GetClassNameA(child, class_bytes, 64)
+                if class_bytes.value != b"Button":
+                    return True
+                buttons.append(child)
+                if user32.GetDlgCtrlID(child) == control_id:
+                    matching.append(child)
+                return True
+
+            user32.EnumChildWindows(hwnd, callback, 0)
+            if matching:
+                button = matching[0]
+            elif control_id == IDOK and len(buttons) == 1:
+                button = buttons[0]
         if button:
             user32.PostMessageW(button, BM_CLICK, control_id, 0)
             return
@@ -3223,14 +3247,18 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "session_select_row_decrement control=2 row=0 value=1",
             "sessionaccepttest_invalid_activate control=22",
             "session_select_accept_validate team=0 crew=10 valid=0 resource=0x2403",
-            "session_select_accept_dialog resource=0x2403 title=0x2404 controlled=1",
+            "session_select_accept_loadstring resource=0x2404 result=3 text=FIA",
+            "session_select_accept_loadstring resource=0x2403 result=49 text=You need at least 11 people to act as a pit crew.",
+            "session_select_accept_dialog44d760 resource=0x2403 title=0x2404 style=0 path=FUN_00505030 controlled=1",
             "sessionaccepttest_increment control=1 iteration=1",
             "session_select_row_increment control=1 row=0 value=2",
             "session_select_row_increment control=1 row=0 value=6",
             "sessionaccepttest_valid_activate control=22",
             "session_select_accept_validate team=0 crew=15 valid=1",
             "session_select_accept_write6b3d28 team=0 value=1",
-            "session_select_accept_editor target=FUN_004a7350 controlled=1",
+            "session_select_accept_staffdist team=0 row=0 count=6 weights=(1,1,1,2,0,1) alloc=(1,1,1,2,0,1)",
+            "session_select_accept_staffdist team=0 row=1 count=5 weights=(1,1,0,1,2,0) alloc=(1,1,0,1,2,0)",
+            "session_select_accept_staffdist team=0 row=2 count=4 weights=(1,0,0,2,0,1) alloc=(1,0,0,2,0,1)",
             "session_select_accept_score team=0 helper=FUN_004a7600 score=116240 write9e2=116240",
             "session_select_accept_carscale team=0 car=0 quality=4 required=3 before=100 after=105",
             "session_select_accept_carscale team=0 car=1 quality=4 required=5 before=100 after=90",
@@ -3239,12 +3267,53 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "session_select_accept_third_driver_random team=0 roll=0 scan=3 write14=1 target=FUN_005022a0(3,9,1)+FUN_00507f90(1500)",
             "session_select_accept_tail dword69c994=13 target=FUN_004a8310+FUN_00480000(4)",
             "race_weekend FUN_00480000 arg=4",
+            "sessionaccepttest_staffalloc row0=(1,1,1,2,0,1) row1=(1,1,0,1,2,0) row2=(1,0,0,2,0,1)",
             "sessionaccepttest_team1_score9e2=0",
             "sessionaccepttest end",
         ],
     )
     text = "\n".join(lines)
     assert text.count("race_weekend FUN_00480000 arg=4") == 1
+
+
+def test_session_accept_cash_warning_native_dialog(boot_exe, tmp_path):
+    """A valid accept whose travel score exceeds the unsigned team budget
+    loads the oracle cash-flow resources and opens the direct FUN_0044d8a0
+    modal dialog before staff allocation and the rest of the cascade."""
+    trace = tmp_path / "sessioncash.trace"
+    process = subprocess.Popen(
+        [str(boot_exe), "--sessioncashtest", str(trace)],
+        cwd=ASSET_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        dialog = wait_for_dialog(process, "Cash Flow Disaster", timeout=10)
+        click_dialog_button(dialog, IDOK)
+        result = process.wait(timeout=30)
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
+    assert result == 0
+    lines = trace.read_text(encoding="latin-1").splitlines()
+    assert_ordered(
+        lines,
+        [
+            "sessionaccepttest begin",
+            "sessionaccepttest_valid_activate control=22",
+            "session_select_accept_validate team=0 crew=15 valid=1",
+            "session_select_accept_write6b3d28 team=0 value=1",
+            "session_select_accept_cash_warning team=0 budget=1000 score=116240 resource=0x1c59 title=0x1c5a",
+            "session_select_accept_loadstring resource=0x1c5a result=18 text=Cash Flow Disaster",
+            "session_select_accept_loadstring resource=0x1c59 result=58 text=You haven't got enough money to travel to the Grand Prix!",
+            "session_select_accept_cash_dialog FUN_0044d8a0 style=0x30 result=1",
+            "session_select_accept_staffdist team=0 row=0 count=6",
+            "session_select_accept_score team=0 helper=FUN_004a7600 score=116240 write9e2=116240",
+            "race_weekend FUN_00480000 arg=4",
+            "sessionaccepttest end",
+        ],
+    )
 
 
 def test_session_select_accept_enters_race_weekend(boottrace_process):

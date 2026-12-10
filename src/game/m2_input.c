@@ -15838,13 +15838,70 @@ static int16_t gpm2_compressed_word(int32_t team, int32_t row);
 static void gpm2_compressed_word_write(int32_t team, int32_t row, int32_t value);
 static int32_t gpm2_transport_driver_pair_scan(int32_t team);
 static int32_t gpm2_boot_weighted_team_score4a7600(int32_t team);
+static void gpm2_session_staff_distribution4a7350(int32_t team);
 static void gpm2_boot_session_select_entry(void);
 
-static int32_t gpm2_session_accept_validate(int32_t team, int32_t *warning) {
+static void gpm2_session_dialog_text_sanitize(char *text) {
+    size_t length;
+    char *cursor;
+    for (cursor = text; *cursor != 0; cursor++) {
+        if (*cursor == 13 || *cursor == 10 || *cursor == 9) {
+            *cursor = ' ';
+        }
+    }
+    length = strlen(text);
+    while (length != 0 && text[length - 1] == ' ') {
+        text[--length] = 0;
+    }
+}
+
+/* LoadString at the same supplied-oracle resource boundary used by the
+ * control-22 dialogs. The trace text is flattened only so newline-bearing
+ * resources remain one executable evidence line. */
+static int32_t gpm2_session_accept_loadstring(uint32_t resource, char *text, uint32_t capacity) {
+    int32_t result = 0;
+    text[0] = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        result = gpm2_platform_resource_string(gpm2_input.state->platform, resource, text, capacity);
+    }
+    gpm2_session_dialog_text_sanitize(text);
+    gpm2_input_tracef("session_select_accept_loadstring resource=0x%x result=%d text=%s", resource, result, text);
+    return result;
+}
+
+/* Validation failures pass style zero to FUN_0044d760. In the flat
+ * single-player branch that wrapper therefore selects the non-modal
+ * FUN_00505030 notification window rather than MessageBox; the window
+ * itself remains a controlled boundary. */
+static void gpm2_session_accept_failure_dialog44d760(uint32_t resource) {
+    char title[256];
+    char body[256];
+    gpm2_session_accept_loadstring(0x2404, title, sizeof(title));
+    gpm2_session_accept_loadstring(resource, body, sizeof(body));
+    gpm2_input_tracef("session_select_accept_dialog44d760 resource=0x%x title=0x2404 style=0 path=FUN_00505030 controlled=1",
+                      resource);
+}
+
+/* The cash-flow warning calls FUN_0044d8a0 directly with style 0x30, so it
+ * is the native modal MessageBox path rather than the FUN_0044d760
+ * notification-wrapper path used by validation failures. */
+static int32_t gpm2_session_accept_cash_dialog44d8a0(void) {
+    char title[256];
+    char body[256];
+    int32_t result = 1;
+    gpm2_session_accept_loadstring(0x1c5a, title, sizeof(title));
+    gpm2_session_accept_loadstring(0x1c59, body, sizeof(body));
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        result = gpm2_platform_message_box(gpm2_input.state->platform, body, title, 0x30);
+    }
+    gpm2_input_tracef("session_select_accept_cash_dialog FUN_0044d8a0 style=0x30 result=%d", result);
+    return result;
+}
+
+static int32_t gpm2_session_accept_validate(int32_t team) {
     int32_t resource = 0;
     int32_t capcrew = gpm2_session_word(team, 0xc) + gpm2_session_word(team, 0xe) + gpm2_session_word(team, 0x10);
     int32_t crew = gpm2_session_word(team, 0) + gpm2_session_word(team, 2) + gpm2_session_word(team, 4);
-    *warning = 0;
     if (gpm2_session_word(team, 8) < 2 && gpm2_session_word(team, 0x14) >= 2) {
         resource = 0x2401;
     } else if (gpm2_session_word(team, 6) < 2 && gpm2_session_word(team, 0x12) >= 2) {
@@ -15853,35 +15910,31 @@ static int32_t gpm2_session_accept_validate(int32_t team, int32_t *warning) {
         resource = 0x2403;
     }
     gpm2_input_tracef("session_select_accept_validate team=%d crew=%d valid=%d resource=0x%x", team, crew, resource == 0, resource);
-    if (resource == 0) {
-        int32_t score = gpm2_boot_weighted_team_score4a7600(team);
-        int32_t budget = (int32_t)((uint32_t)gpm2_input.team_records[team][0x9bc] |
-                              ((uint32_t)gpm2_input.team_records[team][0x9bd] << 8) |
-                              ((uint32_t)gpm2_input.team_records[team][0x9be] << 16) |
-                              ((uint32_t)gpm2_input.team_records[team][0x9bf] << 24));
-        if (budget < score) {
-            *warning = 1;
-            gpm2_input_tracef("session_select_accept_cash_warning team=%d budget=%d score=%d resource=0x1c59 title=0x1c5a", team, budget, score);
-        }
-    }
     return resource;
 }
 
 static void gpm2_session_accept_cascade(int32_t team) {
-    int32_t warning;
-    int32_t resource = gpm2_session_accept_validate(team, &warning);
+    int32_t resource = gpm2_session_accept_validate(team);
     int32_t score, row, car, quality, base;
     if (resource != 0) {
-        gpm2_input_tracef("session_select_accept_dialog resource=0x%x title=0x2404 controlled=1", resource);
+        gpm2_session_accept_failure_dialog44d760((uint32_t)resource);
         return;
     }
     gpm2_input.byte6b3d28 = 1;
     gpm2_input_tracef("session_select_accept_write6b3d28 team=%d value=1", team);
-    if (warning != 0) {
-        gpm2_session_word_write(team, 0x24, gpm2_session_word(team, 0x24) | 1);
-        gpm2_input_tracef("session_select_accept_dialog resource=0x1c59 title=0x1c5a controlled=1");
+    score = gpm2_boot_weighted_team_score4a7600(team);
+    {
+        uint32_t budget = (uint32_t)gpm2_input.team_records[team][0x9bc] |
+                          ((uint32_t)gpm2_input.team_records[team][0x9bd] << 8) |
+                          ((uint32_t)gpm2_input.team_records[team][0x9be] << 16) |
+                          ((uint32_t)gpm2_input.team_records[team][0x9bf] << 24);
+        if (budget < (uint32_t)score) {
+            gpm2_input_tracef("session_select_accept_cash_warning team=%d budget=%u score=%d resource=0x1c59 title=0x1c5a", team, budget, score);
+            gpm2_session_accept_cash_dialog44d8a0();
+            gpm2_session_word_write(team, 0x24, gpm2_session_word(team, 0x24) | 1);
+        }
     }
-    gpm2_input_tracef("session_select_accept_editor target=FUN_004a7350 controlled=1");
+    gpm2_session_staff_distribution4a7350(team);
     score = gpm2_boot_weighted_team_score4a7600(team);
     gpm2_career_record_write_dword(team, 0x9e2, (uint32_t)score);
     gpm2_input_tracef("session_select_accept_score team=%d helper=FUN_004a7600 score=%d write9e2=%d", team, score, score);
@@ -16273,38 +16326,90 @@ static void gpm2_compressed_word_write(int32_t team, int32_t row, int32_t value)
     gpm2_le16_write(gpm2_input.session_compressed_records, team * 14 + row * 2, (uint16_t)value);
 }
 
-/* The personnel scan helpers behind FUN_0041de80. Each scans the genuine
- * personnel records by signed team byte +1, uses record fourteen when no
- * match exists, and sums the five signed words at +0x1c..+0x24. */
-static int32_t gpm2_transport_personnel_value(int32_t team, int32_t type) {
-    uint8_t *records;
-    int32_t stride;
-    int32_t index = 14;
-    int32_t i;
-    int32_t sum = 0;
+static uint8_t *gpm2_transport_personnel_records(int32_t type, int32_t *stride) {
     if (type == 4) {
-        records = &gpm2_input.personnel_records1[0][0];
-        stride = GPM2_PERSONNEL_RECORD_BYTES;
-    } else if (type == 5) {
-        records = &gpm2_input.personnel_records2[0][0];
-        stride = GPM2_PERSONNEL_RECORD_BYTES;
-    } else if (type == 6) {
-        records = &gpm2_input.personnel_records3[0][0];
-        stride = GPM2_PERSONNEL_RECORD_BYTES;
-    } else {
-        records = &gpm2_input.personnel_records4[0][0];
-        stride = GPM2_PERSONNEL_CLASS4_RECORD_BYTES;
+        *stride = GPM2_PERSONNEL_RECORD_BYTES;
+        return &gpm2_input.personnel_records1[0][0];
     }
-    for (i = 0; i < GPM2_PERSONNEL_RECORD_COUNT; i++) {
-        if ((int32_t)(int8_t)records[i * stride + 1] == team) {
-            index = i;
-            break;
+    if (type == 5) {
+        *stride = GPM2_PERSONNEL_RECORD_BYTES;
+        return &gpm2_input.personnel_records2[0][0];
+    }
+    if (type == 6) {
+        *stride = GPM2_PERSONNEL_RECORD_BYTES;
+        return &gpm2_input.personnel_records3[0][0];
+    }
+    *stride = GPM2_PERSONNEL_CLASS4_RECORD_BYTES;
+    return &gpm2_input.personnel_records4[0][0];
+}
+
+/* FUN_00441650/FUN_004416b0/FUN_00441710: scan thirty-two stride-76
+ * personnel records by signed team byte +1 and use record fourteen when no
+ * match exists. */
+static int32_t gpm2_transport_personnel_index(int32_t team, int32_t type) {
+    int32_t stride;
+    uint8_t *records = gpm2_transport_personnel_records(type, &stride);
+    int32_t index;
+    for (index = 0; index < GPM2_PERSONNEL_RECORD_COUNT; index++) {
+        if ((int32_t)(int8_t)records[index * stride + 1] == team) {
+            return index;
         }
     }
+    return 14;
+}
+
+/* The personnel-stat helper behind FUN_0041de80 sums the five signed words
+ * at +0x1c..+0x24 in the selected record. */
+static int32_t gpm2_transport_personnel_value(int32_t team, int32_t type) {
+    int32_t stride;
+    uint8_t *records = gpm2_transport_personnel_records(type, &stride);
+    int32_t index = gpm2_transport_personnel_index(team, type);
+    int32_t i;
+    int32_t sum = 0;
     for (i = 0; i < 5; i++) {
         sum += (int16_t)gpm2_le16_read(records, index * stride + 0x1c + i * 2);
     }
     return sum;
+}
+
+/* FUN_004a7350. For each of the first three transport rows this distributes
+ * the selected headcount across six stride-0x62 allocation words at
+ * +0x26/+0x32/+0x3e. The first weight is fixed one; the other five are the
+ * selected personnel record's signed stat words in reverse order +0x24,
+ * +0x22,+0x20,+0x1e,+0x1c. Each weight clamps only against the remaining count
+ * and any leftover remains unallocated, matching the oracle. */
+static void gpm2_session_staff_distribution4a7350(int32_t team) {
+    int32_t row;
+    for (row = 0; row < 3; row++) {
+        int32_t stride;
+        uint8_t *records = gpm2_transport_personnel_records(row + 4, &stride);
+        int32_t index = gpm2_transport_personnel_index(team, row + 4);
+        uint8_t *record = records + index * stride;
+        int32_t weights[6];
+        int32_t alloc[6];
+        int32_t remaining = gpm2_session_word(team, row * 2);
+        int32_t count = remaining;
+        int32_t slot;
+        weights[0] = 1;
+        weights[1] = (int16_t)gpm2_le16_read(record, 0x24);
+        weights[2] = (int16_t)gpm2_le16_read(record, 0x22);
+        weights[3] = (int16_t)gpm2_le16_read(record, 0x20);
+        weights[4] = (int16_t)gpm2_le16_read(record, 0x1e);
+        weights[5] = (int16_t)gpm2_le16_read(record, 0x1c);
+        for (slot = 0; slot < 6; slot++) {
+            alloc[slot] = weights[slot];
+            if (alloc[slot] > remaining) {
+                alloc[slot] = remaining;
+            }
+            remaining -= alloc[slot];
+            gpm2_session_word_write(team, 0x26 + row * 12 + slot * 2, alloc[slot]);
+        }
+        if (team == 0) {
+            gpm2_input_tracef("session_select_accept_staffdist team=0 row=%d count=%d weights=(%d,%d,%d,%d,%d,%d) alloc=(%d,%d,%d,%d,%d,%d)",
+                              row, count, weights[0], weights[1], weights[2], weights[3], weights[4], weights[5],
+                              alloc[0], alloc[1], alloc[2], alloc[3], alloc[4], alloc[5]);
+        }
+    }
 }
 
 static int32_t gpm2_transport_driver_pair_scan(int32_t team) {
@@ -17475,7 +17580,7 @@ int32_t gpm2_m2_input_transport_selftest(gpm2_m2_state_t *state, const char *rep
     return 0;
 }
 
-int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char *report_path) {
+static int32_t gpm2_sessionaccept_selftest_run(gpm2_m2_state_t *state, const char *report_path, int32_t low_budget) {
     int32_t i;
     memset(&gpm2_input, 0, sizeof(gpm2_input));
     gpm2_input.state = state;
@@ -17493,10 +17598,15 @@ int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char 
     memset(gpm2_input.personnel_records2, 0, sizeof(gpm2_input.personnel_records2));
     memset(gpm2_input.personnel_records3, 0, sizeof(gpm2_input.personnel_records3));
     memset(gpm2_input.personnel_records4, 0, sizeof(gpm2_input.personnel_records4));
-    for (i = 0; i < 5; i++) {
-        gpm2_le16_write(&gpm2_input.personnel_records1[0][0], 0x1c + i * 2, 1);
-        gpm2_le16_write(&gpm2_input.personnel_records2[0][0], 0x1c + i * 2, (uint16_t)(i < 4 ? 1 : 0));
-        gpm2_le16_write(&gpm2_input.personnel_records3[0][0], 0x1c + i * 2, (uint16_t)(i < 3 ? 1 : 0));
+    {
+        static const uint16_t stats1[5] = {1, 0, 2, 1, 1};
+        static const uint16_t stats2[5] = {0, 2, 1, 0, 1};
+        static const uint16_t stats3[5] = {1, 0, 2, 0, 0};
+        for (i = 0; i < 5; i++) {
+            gpm2_le16_write(&gpm2_input.personnel_records1[0][0], 0x1c + i * 2, stats1[i]);
+            gpm2_le16_write(&gpm2_input.personnel_records2[0][0], 0x1c + i * 2, stats2[i]);
+            gpm2_le16_write(&gpm2_input.personnel_records3[0][0], 0x1c + i * 2, stats3[i]);
+        }
     }
     gpm2_input.driver_records[2][1] = 0;
     gpm2_input.driver_records[2][2] = 2;
@@ -17520,7 +17630,7 @@ int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char 
         gpm2_le16_write(gpm2_input.str26_table, i * 26 + 0x10, (uint16_t)(i == 0 ? 3 : (i == 1 ? 5 : 4)));
         gpm2_le16_write(&gpm2_input.team_records[0][0], 0x39c + i * 2, 100);
     }
-    gpm2_career_record_write_dword(0, 0x9bc, 200000);
+    gpm2_career_record_write_dword(0, 0x9bc, low_budget ? 1000 : 200000);
     gpm2_boot_transport_accept();
     for (i = 0; i < 5; i++) {
         gpm2_input.active_control = 2;
@@ -17538,6 +17648,13 @@ int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char 
     gpm2_input.active_control = 22;
     gpm2_input_tracef("sessionaccepttest_valid_activate control=22");
     gpm2_boot_session_select_action();
+    gpm2_input_tracef("sessionaccepttest_staffalloc row0=(%d,%d,%d,%d,%d,%d) row1=(%d,%d,%d,%d,%d,%d) row2=(%d,%d,%d,%d,%d,%d)",
+                      gpm2_session_word(0, 0x26), gpm2_session_word(0, 0x28), gpm2_session_word(0, 0x2a),
+                      gpm2_session_word(0, 0x2c), gpm2_session_word(0, 0x2e), gpm2_session_word(0, 0x30),
+                      gpm2_session_word(0, 0x32), gpm2_session_word(0, 0x34), gpm2_session_word(0, 0x36),
+                      gpm2_session_word(0, 0x38), gpm2_session_word(0, 0x3a), gpm2_session_word(0, 0x3c),
+                      gpm2_session_word(0, 0x3e), gpm2_session_word(0, 0x40), gpm2_session_word(0, 0x42),
+                      gpm2_session_word(0, 0x44), gpm2_session_word(0, 0x46), gpm2_session_word(0, 0x48));
     gpm2_input_tracef("sessionaccepttest_team1_score9e2=%d",
                       (int32_t)((uint32_t)gpm2_input.team_records[1][0x9e2] |
                                 ((uint32_t)gpm2_input.team_records[1][0x9e3] << 8) |
@@ -17545,6 +17662,14 @@ int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char 
                                 ((uint32_t)gpm2_input.team_records[1][0x9e5] << 24)));
     gpm2_input_tracef("sessionaccepttest end");
     return 0;
+}
+
+int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char *report_path) {
+    return gpm2_sessionaccept_selftest_run(state, report_path, 0);
+}
+
+int32_t gpm2_m2_input_sessioncash_selftest(gpm2_m2_state_t *state, const char *report_path) {
+    return gpm2_sessionaccept_selftest_run(state, report_path, 1);
 }
 
 int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *report_path) {
