@@ -516,6 +516,7 @@ static void gpm2_boot_car_internals_teamswitch(void);
 static void gpm2_boot_car_internals_part_detail_action(void);
 static void gpm2_boot_car_internals_teamswitch_action(void);
 static void gpm2_boot_main_interface_entry(void);
+static void gpm2_boot_choice_event_entry(void);
 static void gpm2_boot_team_menu_dispatch(int32_t row);
 static void gpm2_boot_team_menu_entry(int32_t mode);
 static void gpm2_boot_team_menu_action(void);
@@ -8424,6 +8425,7 @@ static void gpm2_boot_menu7_dispatch(int32_t row) {
         }
         gpm2_input_tracef("menu7_row1_finalize target=FUN_0044ead0");
         gpm2_input_screen_refresh();
+        gpm2_input_tracef("menu7_row1_ready mode=11");
     } else if (row == 2) {
         gpm2_input.dword69c998 = 1;
         gpm2_input_tracef("menu7_row2 write69c998=1 target=FUN_00472180 controlled=1");
@@ -15502,7 +15504,13 @@ static void gpm2_boot_calendar_dispatch(void) {
         gpm2_input_tracef("calendar_event cursor=%d type=%d subject=%d context=%d case=%d",
                           gpm2_input.byte5ca094, type, subject,
                           gpm2_input.calendar_queue[gpm2_input.byte5ca094][2], case_index);
-        if (case_index == 3) {
+        if (case_index == 0) {
+            /* Types one through four share the rules/choice-event screen.
+             * In flat single-player state the network-mismatch gate is
+             * clear, so FUN_004c4720 fires and the walk stops for input. */
+            gpm2_boot_choice_event_entry();
+            local4 = 0;
+        } else if (case_index == 3) {
             /* Type 8 - the race screen, unconditional in the oracle. */
             gpm2_boot_race_screen_entry();
             local4 = 0;
@@ -15904,6 +15912,143 @@ static void gpm2_boot_session_select_entry(void) {
     gpm2_input_tracef("session_select_ready mode=11 active=%d", gpm2_input.active_control);
 }
 
+static int32_t gpm2_boot_calendar_event_arg(int32_t index) {
+    const uint8_t *record;
+    int32_t offset;
+    if (gpm2_input.byte5ca094 >= 80 || index < 0 || index >= 10) {
+        return 0;
+    }
+    record = gpm2_input.calendar_queue[gpm2_input.byte5ca094];
+    offset = 4 + index * 4;
+    return (int32_t)((uint32_t)record[offset] |
+                     ((uint32_t)record[offset + 1] << 8) |
+                     ((uint32_t)record[offset + 2] << 16) |
+                     ((uint32_t)record[offset + 3] << 24));
+}
+
+static void gpm2_boot_choice_event_resume(void) {
+    if ((int32_t)gpm2_input.word645d02 == 0xa) {
+        gpm2_input_tracef("choice_event_resume target=FUN_004c3df0");
+        gpm2_boot_calendar_dispatch();
+    } else {
+        gpm2_input_tracef("choice_event_resume target=FUN_0040b0a0");
+        gpm2_boot_main_interface_entry();
+    }
+}
+
+/* FUN_004c54d0 - the rules-infringement choice-event action. Calendar
+ * argument dwords three/four/five are the fine, exclusion byte and
+ * severe-penalty flag. The genuine shared tail applies the money helper,
+ * writes nonzero argument four into team record byte +0x771 at oracle
+ * instruction 0x4c58dc, invokes the severe-penalty helper, classifies the
+ * news code as fine=0/severe=1/exclusion=2 in that overwrite order, then
+ * resumes according to word 0x645d02. Dialog randomization behind the
+ * appeal control remains a controlled seam in this increment. */
+static void gpm2_boot_choice_event_action(void) {
+    int32_t control = gpm2_input.active_control;
+    int32_t args0 = gpm2_boot_calendar_event_arg(0);
+    int32_t fine = gpm2_boot_calendar_event_arg(3);
+    int32_t exclusion = gpm2_boot_calendar_event_arg(4);
+    int32_t severe = gpm2_boot_calendar_event_arg(5);
+    int32_t team = (int32_t)gpm2_input.word6dc7e0;
+    int32_t news_code;
+    int32_t news_rand;
+    int32_t news_value;
+    if (control == 0 || control == GPM2_CONTROL_SENTINEL) {
+        gpm2_input_tracef("choice_event_action gated_out control=%d", control);
+        return;
+    }
+    gpm2_input_tracef("choice_event_action FUN_004c54d0 control=%d args0=%d fine=%d exclusion=%d severe=%d",
+                      control, args0, fine, exclusion, severe);
+    if (control == 1) {
+        if (args0 != 2) {
+            gpm2_input_tracef("choice_event_accept_nopenalty args0=%d resume=1", args0);
+            gpm2_boot_choice_event_resume();
+            return;
+        }
+    } else if (control == 2) {
+        /* Oracle control two loads resources 0x2199/0x2198 and calls the
+         * dialog helper with style four. An affirmative answer randomizes
+         * the penalty outcome (clear/double/fine conversion); the dialog
+         * and random middle remain controlled here, modelled as no change. */
+        gpm2_input_tracef("choice_event_appeal_dialog FUN_0044d760 resources=(0x2199,0x2198) style=4 controlled=no-change");
+    } else {
+        gpm2_input_tracef("choice_event_action_unmapped control=%d", control);
+        return;
+    }
+    if (fine != 0) {
+        gpm2_input_tracef("choice_event_money FUN_00475390 team=%d kind=0x18 amount=%d controlled=1",
+                          team, fine);
+    }
+    if (exclusion != 0 && team >= 0 && team < GPM2_TEAM_RECORD_SLOTS) {
+        gpm2_input.team_records[team][0x771] = (uint8_t)exclusion;
+        gpm2_input_tracef("team_availability_write FUN_004c58dc team=%d offset=0x771 value=%d",
+                          team, exclusion & 0xff);
+    }
+    if (severe != 0) {
+        gpm2_input_tracef("choice_event_severe FUN_004c59e0 team=%d controlled=1", team);
+    }
+    news_code = -1;
+    if (severe != 0) {
+        gpm2_input_tracef("choice_event_severe_second FUN_004c59e0 team=%d controlled=1", team);
+        news_code = 1;
+    }
+    if (fine != 0) {
+        news_code = 0;
+    }
+    if (exclusion != 0) {
+        news_code = 2;
+    }
+    if (news_code != -1) {
+        news_rand = (rand() * 10) / 0x7fff;
+        news_value = (news_rand << 2) | news_code;
+        gpm2_input_tracef("choice_event_news FUN_004e59b0 type=0x10 team=%d code=%d value=0x%x controlled=1 rand=%d",
+                          team, news_code, news_value, news_rand);
+    }
+    gpm2_boot_choice_event_resume();
+}
+
+/* FUN_004c4720 - the rules-infringement choice-event entry. It reads the
+ * scruits.edy stream, registers draw FUN_004c47e0/action FUN_004c54d0,
+ * creates the standard image-one Enter control at (570,409), and only
+ * when argument dword zero is two creates the image-three appeal control
+ * key 0x61 at (500,409), then activates the screen through FUN_0044ead0. */
+static void gpm2_boot_choice_event_entry(void) {
+    int32_t type = 0;
+    int32_t args0;
+    int32_t index;
+    if (gpm2_input.byte5ca094 < 80) {
+        type = gpm2_input.calendar_queue[gpm2_input.byte5ca094][0];
+    }
+    args0 = gpm2_boot_calendar_event_arg(0);
+    gpm2_input_tracef("choice_event_entry FUN_004c4720 type=%d args0=%d", type, args0);
+    gpm2_input_tracef("choice_event_assets file=scruits.edy bytes=0x2940 target=FUN_00403340 controlled=1");
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_004c47e0",
+                            gpm2_boot_choice_event_action, "FUN_004c54d0",
+                            gpm2_input_noop, "FUN_00407550", 0);
+    index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+    if (index != GPM2_CONTROL_SENTINEL) {
+        gpm2_input_tracef("choice_event_control index=%d key=16397 image=1 left=%d top=%d right=%d bottom=%d",
+                          index, gpm2_input.controls[index].left,
+                          gpm2_input.controls[index].top,
+                          gpm2_input.controls[index].right,
+                          gpm2_input.controls[index].bottom);
+    }
+    if (args0 == 2) {
+        index = gpm2_input_control_create_core(0, "", 500, 409, 0, 0x61, 0, 3, 0);
+        if (index != GPM2_CONTROL_SENTINEL) {
+            gpm2_input_tracef("choice_event_control index=%d key=97 image=3 left=%d top=%d right=%d bottom=%d",
+                              index, gpm2_input.controls[index].left,
+                              gpm2_input.controls[index].top,
+                              gpm2_input.controls[index].right,
+                              gpm2_input.controls[index].bottom);
+        }
+    }
+    gpm2_input_tracef("choice_event_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
+    gpm2_input_tracef("choice_event_ready mode=11 active=%d", gpm2_input.active_control);
+}
+
 static void gpm2_boot_transport_accept(void) {
     gpm2_input.dword69c994 = 0;
     gpm2_input_tracef("transport_accept FUN_004a5360 write69c994=0");
@@ -15917,58 +16062,65 @@ static void gpm2_boot_transport_accept(void) {
     gpm2_boot_session_select_entry();
 }
 
+/* FUN_004a5140 - the transport action. Network ownership can first refresh
+ * the network control record; in every case any nonzero active control
+ * invokes the FUN_004a5360 accept chain. There is no row or cancel case in
+ * the oracle action body. */
 static void gpm2_boot_transport_options_action(void) {
     int32_t control = gpm2_input.active_control;
     gpm2_input_tracef("transport_options_action FUN_004a5140 control=%d", control);
-    if (control == 0) {
-        return;
+    if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 == 0) {
+        gpm2_input_tracef("transport_options_network FUN_00506c40 id=0x1d arg=(0,0xfe,0,count,4) controlled=1");
     }
-    if (control == 22) {
+    if (control != 0 && control != GPM2_CONTROL_SENTINEL) {
+        gpm2_boot_transport_accept();
+    }
+}
+
+/* FUN_004a4ed0 - byte-pinned transport entry. Count the thirteen team
+ * record availability bytes at +0x771. When none are nonzero the screen is
+ * bypassed and FUN_004a5360 runs immediately. Otherwise the oracle screen
+ * is conditional and small: register draw FUN_004a5000/action FUN_004a5140,
+ * create one image-five Enter control at (570,409) in the flat/network-owner
+ * branches, and activate through FUN_0044ead0. */
+static void gpm2_boot_transport_options_entry(void) {
+    int32_t unavailable = 0;
+    int32_t team;
+    int32_t index;
+    for (team = 0; team < 13; team++) {
+        if (gpm2_input.team_records[team][0x771] != 0) {
+            unavailable++;
+        }
+    }
+    gpm2_input_tracef("transport_options_entry FUN_004a4ed0 unavailable=%d", unavailable);
+    if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 == 0) {
+        int32_t network_count = unavailable == 0 ? 0xb : 0xc;
+        gpm2_input_tracef("transport_options_network FUN_00506c40 id=0x1d arg=(0,0xfe,0,%d,4) controlled=1",
+                          network_count);
+    }
+    if (unavailable == 0) {
+        gpm2_input_tracef("transport_options_bypass count=0 target=FUN_004a5360");
         gpm2_boot_transport_accept();
         return;
     }
-    if (control == 23) {
-        gpm2_input_tracef("transport_options_cancel control=%d target=FUN_004a5360-cancel-path controlled=1", control);
-        return;
-    }
-    gpm2_input_tracef("transport_options_row control=%d spinner target=FUN_004a5360-row-path controlled=1", control);
-}
-
-static void gpm2_boot_transport_options_entry(void) {
-    static const int32_t row_y[7] = {98, 118, 138, 158, 208, 228, 278};
-    static const int32_t value_ids[7] = {113, 119, 101, 114, 116, 121, 117};
-    int32_t teams = 13;
-    int32_t row;
-    int32_t index;
-    gpm2_input_tracef("transport_options_entry FUN_004a4ed0 teams=%d", teams);
     gpm2_input_tracef("transport_options_init FUN_0044e0e0 draw=FUN_004a5000 action=FUN_004a5140 fallback=FUN_00407550");
     gpm2_input_control_init(gpm2_input_noop, "FUN_004a5000",
                             gpm2_boot_transport_options_action, "FUN_004a5140",
                             gpm2_input_noop, "FUN_00407550", 0);
-    for (row = 0; row < 7; row++) {
-        index = gpm2_input_control_create_button(49 + row, 250, row_y[row], 20, 20, 0);
+    if (gpm2_input.dword57b2ee == 0 || gpm2_input.dword57b2e6 == 0) {
+        index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 1, 5, 0);
         if (index != GPM2_CONTROL_SENTINEL) {
-            gpm2_input.controls[index].type = 8;
+            gpm2_input_tracef("transport_options_control index=%d kind=ok key=16397 image=5 left=%d top=%d right=%d bottom=%d",
+                              index, gpm2_input.controls[index].left,
+                              gpm2_input.controls[index].top,
+                              gpm2_input.controls[index].right,
+                              gpm2_input.controls[index].bottom);
         }
-        gpm2_input_tracef("transport_options_control index=%d kind=arrow type=8 id=%d left=250 top=%d right=270 bottom=%d",
-                          index, 49 + row, row_y[row], row_y[row] + 20);
-        index = gpm2_input_control_create_button(value_ids[row], 230, row_y[row], 20, 20, 0);
-        if (index != GPM2_CONTROL_SENTINEL) {
-            gpm2_input.controls[index].type = 16;
-        }
-        gpm2_input_tracef("transport_options_control index=%d kind=value type=16 id=%d left=230 top=%d right=250 bottom=%d",
-                          index, value_ids[row], row_y[row], row_y[row] + 20);
-        index = gpm2_input_control_create_button(0, 110, row_y[row] + 2, 120, 16, 0);
-        if (index != GPM2_CONTROL_SENTINEL) {
-            gpm2_input.controls[index].type = 9;
-        }
-        gpm2_input_tracef("transport_options_control index=%d kind=label type=9 left=110 top=%d right=230 bottom=%d",
-                          index, row_y[row] + 2, row_y[row] + 18);
+    } else {
+        gpm2_input_tracef("transport_options_control_skip network_owner=1");
     }
-    index = gpm2_input_control_create_button(0, 570, 409, 60, 44, 0x400d);
-    gpm2_input_tracef("transport_options_control index=%d kind=ok key=16397 left=570 top=409 right=630 bottom=453", index);
-    index = gpm2_input_control_create_button(0, 500, 409, 60, 44, 0x401b);
-    gpm2_input_tracef("transport_options_control index=%d kind=cancel key=16411 left=500 top=409 right=560 bottom=453", index);
+    gpm2_input_tracef("transport_options_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     gpm2_input_tracef("transport_options_ready mode=11 active=%d", gpm2_input.active_control);
 }
 
@@ -16848,6 +17000,41 @@ int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *rep
     }
     gpm2_boot_calendar_finalise();
     gpm2_input_tracef("gentest end");
+    return 0;
+}
+
+/* Harness entry: --transporttest composes the genuine calendar choice-event
+ * action with the byte-pinned transport predicate. The event record itself
+ * is harness-seeded because the large per-player generator middle that would
+ * create rules-infringement events is still a controlled boundary. Word
+ * 0x645d02 is seeded to the calendar continuation mode so the action resumes
+ * the queue rather than re-entering the main-interface screen. */
+int32_t gpm2_m2_input_transport_selftest(gpm2_m2_state_t *state, const char *report_path) {
+    int32_t args[7] = {2, 0, 0, 50000, 2, 1, -1};
+    int32_t initial_nonzero = 0;
+    int32_t team;
+    memset(&gpm2_input, 0, sizeof(gpm2_input));
+    gpm2_input.state = state;
+    gpm2_m2_input_set_trace(report_path);
+    gpm2_input_tracef("transporttest begin");
+    gpm2_boot_load_personnel_names();
+    gpm2_boot_team_records_init();
+    for (team = 0; team < 13; team++) {
+        if (gpm2_input.team_records[team][0x771] != 0) {
+            initial_nonzero++;
+        }
+    }
+    gpm2_input.word645d02 = 0xa;
+    gpm2_input_tracef("transporttest_seed initial_nonzero=%d args0=2 fine=50000 exclusion=2 severe=1 sessionword=10 controlled=harness",
+                      initial_nonzero);
+    gpm2_boot_calendar_reset();
+    gpm2_boot_calendar_append(1, 0, 1, args);
+    gpm2_boot_calendar_finalise();
+    gpm2_input.active_control = 1;
+    gpm2_input_tracef("transporttest_activate control=1 harness=1");
+    gpm2_boot_choice_event_action();
+    gpm2_boot_transport_options_entry();
+    gpm2_input_tracef("transporttest end");
     return 0;
 }
 

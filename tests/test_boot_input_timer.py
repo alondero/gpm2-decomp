@@ -3041,16 +3041,12 @@ def test_race_announcement_a_key_cycles_fixture_record(boottrace_process):
     )
 
 
-def test_race_announcement_accept_writes_session_type_and_enters_transport(boottrace_process):
-    """Accepting the race announcement: case zero of FUN_004a4c90 keys on
-    dword 0x69c994 (zero in the flat fresh-career state), running the
-    default path - FUN_004a4ed0 transport entry plus the session-type byte
-    0x66dc37 write of one, both empirically confirmed against the live
-    oracle (the byte read 01 on the transport screen). The transport entry
-    counts the thirteen stride-148 team records and creates the seven
-    spinner rows plus OK/cancel captured live: type-9 row labels at
-    (110,y)-(230,y+16), type-8 arrows at (250,y)-(270,y+20), type-16 value
-    displays at (230,y)-(250,y+20) for y 98/118/138/158/208/228/278."""
+def test_race_announcement_accept_bypasses_transport_when_no_team_is_unavailable(boottrace_process):
+    """FUN_004a4ed0 counts nonzero team-record availability bytes at
+    +0x771. Fresh career initialization clears all thirteen bytes, so the
+    oracle entry bypasses the transport screen entirely and calls the
+    FUN_004a5360 accept chain directly; the session-select screen appears
+    after only the race-announcement Enter."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
@@ -3065,12 +3061,17 @@ def test_race_announcement_accept_writes_session_type_and_enters_transport(boott
         [
             "race_announcement_action FUN_004a4c90 control=1",
             "race_announcement_accept dword69c994=0 target=FUN_004a4ed0",
-            "transport_options_entry FUN_004a4ed0 teams=",
-            "transport_options_control index=22 kind=ok key=16397",
-            "transport_options_ready",
+            "transport_options_entry FUN_004a4ed0 unavailable=0",
+            "transport_options_bypass count=0 target=FUN_004a5360",
+            "transport_accept FUN_004a5360 write69c994=0",
+            "session_select_entry draw=FUN_004a6590 action=FUN_004a68a0",
+            "session_select_ready",
             "write_session_type byte66dc37=1",
         ],
     )
+    text = "\n".join(lines)
+    assert "transport_options_ready" not in text
+    assert "transport_options_control" not in text
 
 
 def test_race_announcement_cancel_returns_to_main_interface(boottrace_process):
@@ -3097,15 +3098,11 @@ def test_race_announcement_cancel_returns_to_main_interface(boottrace_process):
     )
 
 
-def test_transport_accept_enters_weekend_chain(boottrace_process):
-    """The transport accept chain: the OK control (index 22) routes through
-    FUN_004a5140 into FUN_004a5360, which writes dword 0x69c994 zero, runs
-    the FUN_004a7780 race-state buffer allocation (0x606*0x27 and 0x47b80
-    bytes), processes the thirteen team records, writes dword 0x69c994
-    0xffffffff and then - in the empirically observed fresh-career path -
-    registers the session-select screen (draw FUN_004a6590, action
-    FUN_004a68a0) rather than entering FUN_00480000(4) directly. The
-    session-select accept enters the race-weekend entry chain."""
+def test_transport_accept_chain_enters_session_select_after_bypass(boottrace_process):
+    """The bypassed transport path still runs the genuine FUN_004a5360
+    accept chain: dword 0x69c994 zero, the FUN_004a7780 race-state buffer
+    allocation, the thirteen-team controlled processing loop, the
+    0xffffffff write and then the session-select screen."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
@@ -3114,14 +3111,11 @@ def test_transport_accept_enters_weekend_chain(boottrace_process):
     wait_for_trace(TRACE, "race_announcement_ready", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
-    wait_for_trace(TRACE, "transport_options_ready", process)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
     lines = wait_for_trace(TRACE, "session_select_ready", process)
     assert_ordered(
         lines,
         [
-            "transport_options_action FUN_004a5140 control=22",
+            "transport_options_bypass count=0 target=FUN_004a5360",
             "transport_accept FUN_004a5360 write69c994=0",
             "transport_accept_alloc FUN_004a7780 alloc1=(0x27,0x606) alloc2=(0x1,0x47b80)",
             "transport_accept_teams write69c994=0xffffffff",
@@ -3140,6 +3134,56 @@ def test_transport_accept_enters_weekend_chain(boottrace_process):
     )
 
 
+def test_rules_infringement_writer_enables_conditional_transport_screen(boot_exe):
+    """The +0x771 writer is the rules-infringement action FUN_004c54d0:
+    calendar argument dwords three/four/five are the fine, exclusion byte
+    and severe-penalty flag. Activating the type-one screen's accept
+    control with exclusion value two writes byte two into team zero record
+    offset 0x771 at oracle instruction 0x4c58dc. The transport entry then
+    counts one nonzero availability byte and shows the oracle conditional
+    one-control screen - the image-five Enter control at (570,409), with
+    no seven-row live-capture model."""
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    trace = ROOT / "build" / "transporttest-trace.txt"
+    trace.unlink(missing_ok=True)
+    result = subprocess.run(
+        [str(boot_exe), "--transporttest", str(trace)],
+        cwd=ASSET_ROOT,
+        capture_output=True,
+        timeout=60,
+    )
+    assert result.returncode == 0
+    lines = trace.read_text(encoding="latin-1").splitlines()
+    assert_ordered(
+        lines,
+        [
+            "transporttest begin",
+            "career_init genuine seed=1",
+            "transporttest_seed initial_nonzero=0 args0=2 fine=50000 exclusion=2 severe=1",
+            "calendar_append FUN_004c3c40 slot=0 type=1 subject=0 context=1 count=1",
+            "calendar_event cursor=0 type=1 subject=0 context=1 case=0",
+            "choice_event_entry FUN_004c4720 type=1 args0=2",
+            "choice_event_control index=1 key=16397 image=1 left=570 top=409 right=630 bottom=453",
+            "choice_event_control index=2 key=97 image=3 left=500 top=409 right=560 bottom=453",
+            "choice_event_ready",
+            "transporttest_activate control=1",
+            "choice_event_action FUN_004c54d0 control=1 args0=2 fine=50000 exclusion=2 severe=1",
+            "choice_event_money FUN_00475390 team=0 kind=0x18 amount=50000 controlled=1",
+            "team_availability_write FUN_004c58dc team=0 offset=0x771 value=2",
+            "choice_event_severe FUN_004c59e0 team=0 controlled=1",
+            "choice_event_news FUN_004e59b0 type=0x10 team=0 code=2 value=0x12 controlled=1",
+            "transport_options_entry FUN_004a4ed0 unavailable=1",
+            "transport_options_control index=1 kind=ok key=16397 image=5 left=570 top=409 right=630 bottom=453",
+            "transport_options_ready mode=11",
+            "transporttest end",
+        ],
+    )
+    text = "\n".join(lines)
+    assert "kind=cancel" not in text
+    assert "kind=arrow" not in text
+
+
 def test_session_select_accept_enters_race_weekend(boottrace_process):
     """The session-select accept enters the race-weekend entry FUN_00480000
     (arg four, controlled seam pending the FUN_004a5ce0 activation decode),
@@ -3154,9 +3198,6 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    post_key(hwnd, WM_KEYDOWN, 0x0d)
-    post_key(hwnd, WM_KEYUP, 0x0d)
-    wait_for_trace(TRACE, "transport_options_ready", process)
     post_key(hwnd, WM_KEYDOWN, 0x0d)
     post_key(hwnd, WM_KEYUP, 0x0d)
     wait_for_trace(TRACE, "session_select_ready", process)
@@ -3210,7 +3251,7 @@ def test_weekend_hub_draws_visible_track_view_shell(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         time.sleep(0.3)
@@ -3245,7 +3286,7 @@ def test_weekend_hub_start_enters_live_session_control_screen(boottrace_process)
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         time.sleep(0.3)
@@ -3333,7 +3374,7 @@ def test_type1_window_creation_lane_populates_oracle_record(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             press_enter(hwnd, 0.3)
         wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
         press_enter(hwnd, 0.2)
@@ -3371,7 +3412,7 @@ def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_p
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         time.sleep(0.3)
@@ -3449,7 +3490,7 @@ def test_end_session_native_dialog_confirm(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         time.sleep(0.3)
@@ -3486,7 +3527,7 @@ def test_type2_hub_entry_resumes_after_prior_end_session(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         press_enter(hwnd, 0.3)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
     start_running_session(process, hwnd)
@@ -3516,7 +3557,7 @@ def test_session_start_control_pauses_and_end_dialog_cancel_resumes(boottrace_pr
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         press_enter(hwnd, 0.3)
     wait_for_trace(TRACE, "weekend_hub_ready type=1", process)
     start_running_session(process, hwnd)
@@ -3589,7 +3630,7 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             press_enter(hwnd, 0.3)
         wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
         press_enter(hwnd)
@@ -3647,7 +3688,7 @@ def test_weekend_hub_waits_for_start_before_sim(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
@@ -3694,7 +3735,7 @@ def test_weekend_hub_skips_disabled_practice(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 150, 230)
     lines = wait_for_trace(TRACE, "race_announcement_checkbox control=3 state=0", process)
     assert_ordered(lines, ["race_announcement_checkbox control=3 state=0"])
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
@@ -3724,7 +3765,7 @@ def test_weekend_end_qualifying_enters_results_before_type3(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
@@ -3779,7 +3820,7 @@ def test_weekend_hub_disabled_qualifying_uses_results_autosession(boottrace_proc
     post_mouse(hwnd, WM_LBUTTONUP, 150, 278)
     wait_for_trace(TRACE, "race_announcement_checkbox control=4 state=0", process)
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
@@ -3839,7 +3880,7 @@ def test_weekend_hub_formation_direct_and_skip_tail(boottrace_process):
         post_mouse(hwnd, WM_LBUTTONUP, x, y)
     import time as _time
     _time.sleep(0.3)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
@@ -3879,7 +3920,7 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
@@ -3924,7 +3965,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
@@ -3980,7 +4021,7 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         import time as _time
@@ -4020,7 +4061,7 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
@@ -4065,7 +4106,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         press_enter(hwnd, 0.3)
     for session_index in range(3):
         start_running_session(process, hwnd)
@@ -4183,7 +4224,7 @@ def test_formation_transition_bit_invokes_detailed_516460(boot_exe):
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
         import time as _time
-        for _ in range(3):
+        for _ in range(2):
             press_enter(hwnd, 0.3)
         for _ in range(3):
             start_running_session(process, hwnd)
@@ -4210,7 +4251,7 @@ def drive_to_formation_dialog(process, hwnd):
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         press_enter(hwnd, 0.3)
     for _ in range(3):
         start_running_session(process, hwnd)
@@ -4309,7 +4350,7 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
@@ -4384,7 +4425,7 @@ def test_weekend_disabled_qualifying_detail_cutoff_integration(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 150, 278)
         post_mouse(hwnd, WM_LBUTTONUP, 150, 278)
         wait_for_trace(TRACE, "race_announcement_checkbox control=4 state=0", process)
-        for _ in range(3):
+        for _ in range(2):
             post_key(hwnd, WM_KEYDOWN, 0x0d)
             post_key(hwnd, WM_KEYUP, 0x0d)
             time.sleep(0.3)
@@ -4455,7 +4496,7 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             post_key(hwnd, WM_KEYDOWN, 0x0d)
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
@@ -4518,7 +4559,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             post_key(hwnd, WM_KEYDOWN, 0x0d)
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
@@ -4601,7 +4642,7 @@ def test_race_player_pitstop_queue_opens_player_message(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             press_enter(hwnd, 0.3)
         start_running_session(process, hwnd)
         for _ in range(8):
@@ -4658,7 +4699,7 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             press_enter(hwnd, 0.3)
         start_running_session(process, hwnd)
         for _ in range(12):
@@ -4768,7 +4809,7 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             post_key(hwnd, WM_KEYDOWN, 0x0d)
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
@@ -4825,7 +4866,7 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             post_key(hwnd, WM_KEYDOWN, 0x0d)
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
@@ -4935,7 +4976,7 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
         post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
         post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
         wait_for_trace(TRACE, "race_announcement_ready", process)
-        for _ in range(3):
+        for _ in range(2):
             post_key(hwnd, WM_KEYDOWN, 0x0d)
             post_key(hwnd, WM_KEYUP, 0x0d)
             import time as _time
@@ -4977,10 +5018,10 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     wait_for_trace(TRACE, "race_announcement_ready", process)
-    # Three enters walk transport/session-select into the first hub. Each
-    # session then takes one activation to start and one activation to end.
+    # Two enters walk the bypassed transport/session-select chain into the
+    # first hub. Each session then takes one activation to start and one to end.
     import time as _time
-    for _ in range(3):
+    for _ in range(2):
         post_key(hwnd, WM_KEYDOWN, 0x0d)
         post_key(hwnd, WM_KEYUP, 0x0d)
         _time.sleep(0.3)
@@ -5294,11 +5335,10 @@ def test_menu7_row1_screen_skeleton(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 115)
     lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
     dd = [l for l in lines if 'dropdown_ready' in l]
-    print('DD7:', dd[-1][:90] if dd else 'none')
     post_mouse(hwnd, WM_MOUSEMOVE, 560, 160)
     post_mouse(hwnd, WM_LBUTTONDOWN, 560, 160)
     post_mouse(hwnd, WM_LBUTTONUP, 560, 160)
-    lines = wait_for_trace(TRACE, "menu7_row1_create key=0x401b", process, timeout=2.0)
+    lines = wait_for_trace(TRACE, "menu7_row1_ready mode=11", process, timeout=2.0)
     assert_ordered(
         lines,
         [
@@ -5317,6 +5357,7 @@ def test_menu7_row1_screen_skeleton(boottrace_process):
             "control_redraw index=1 type=1 flags=4 sprite=1 image=1",
             "control_redraw index=12 type=10 flags=4 sprite=82 image=0",
             "control_refresh_tail timer_flags=4 present=full",
+            "menu7_row1_ready mode=11",
         ],
     )
 

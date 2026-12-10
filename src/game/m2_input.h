@@ -38,5 +38,6 @@ void gpm2_m2_input_shutdown402a10(void);
  * and the timer-10/11 hover pipeline. */
 int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *report_path);
 int32_t gpm2_m2_input_generator_selftest(gpm2_m2_state_t *state, const char *report_path, int32_t iterations);
+int32_t gpm2_m2_input_transport_selftest(gpm2_m2_state_t *state, const char *report_path);
 
 #endif
