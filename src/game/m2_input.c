@@ -14707,6 +14707,98 @@ static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t
                       team, seat, out.control_writes, branch);
 }
 
+/* FUN_00450270/FUN_00451620 are the oracle control erase lanes used by
+ * FUN_00484bc0. The flag mutation and redraw ordering are genuine; rectangle
+ * backing-store painting remains controlled in the shell renderer. */
+static void gpm2_boot_control_erase450270(int32_t index) {
+    if (index < 0 || index >= gpm2_input.control_count) return;
+    gpm2_input.controls[index].flags &= ~1;
+    gpm2_input_tracef("control_erase450270 index=%d flags=%d genuine=1", index, gpm2_input.controls[index].flags);
+    gpm2_control_redraw(index, 4);
+}
+
+static void gpm2_boot_control_erase451620(int32_t index) {
+    if (index < 0 || index >= gpm2_input.control_count) return;
+    gpm2_input_tracef("control_erase451620 index=%d rect=(%d,%d,%d,%d) backing=FUN_0049d850 controlled=1",
+                      index, gpm2_input.controls[index].left, gpm2_input.controls[index].top,
+                      gpm2_input.controls[index].right, gpm2_input.controls[index].bottom);
+}
+
+/* FUN_0051ef20. States 0x87, 0x82, 0x8d and 0x8e are inactive for release
+ * control maintenance; every other state is active. */
+static int32_t gpm2_boot_race_car_active51ef20(int32_t car_index) {
+    int32_t state;
+    if (car_index < 0 || car_index >= GPM2_RACE_CAR_COUNT) return 0;
+    state = gpm2_input.race_cars[car_index][6] | (gpm2_input.race_cars[car_index][7] << 8);
+    return state != 0x87 && state != 0x82 && state != 0x8d && state != 0x8e;
+}
+
+/* FUN_00484bc0. For the race-session screen the oracle maintains four crew
+ * rows: text controls 0x37-0x3a receive the decimal bytes at car+0x5e+row,
+ * while buttons 0x50-0x53 are hidden or erased according to car activity,
+ * participation and the 0xff empty-row sentinel. */
+static void gpm2_boot_race_release_controls484bc0(int32_t car_index) {
+    int32_t row;
+    int32_t rows = 0;
+    int32_t active;
+    uint8_t *car;
+    if (car_index < 0 || car_index >= GPM2_RACE_CAR_COUNT) return;
+    if ((int8_t)gpm2_input.byte6e8ef0 != 0xb ||
+        gpm2_input.control_registration44e120.callback695f00 != 0x481250) {
+        gpm2_input_tracef("race_release_controls484bc0 car=%d skipped mode=%u draw=0x%x genuine=1",
+                          car_index, gpm2_input.byte6e8ef0,
+                          gpm2_input.control_registration44e120.callback695f00);
+        return;
+    }
+    car = gpm2_input.race_cars[car_index];
+    active = gpm2_boot_race_car_active51ef20(car_index);
+    for (row = 0; row < 4; row++) {
+        int32_t text_index = gpm2_input_lookup_metadata(row + 0x37);
+        int32_t button_index = gpm2_input_lookup_metadata(row + 0x50);
+        int32_t value = car[0x5e + row];
+        int32_t participation = car[0x514];
+        char number[8];
+        snprintf(number, sizeof(number), "%d", value);
+        if (text_index >= 0 && text_index < gpm2_input.control_count) {
+            strncpy(gpm2_input.controls[text_index].text, number,
+                    sizeof(gpm2_input.controls[text_index].text) - 1);
+            gpm2_input.controls[text_index].text[sizeof(gpm2_input.controls[text_index].text) - 1] = 0;
+        }
+        if (!active || participation >= 8) {
+            gpm2_input_control_flag_or1(button_index, "control_hide");
+            gpm2_input_control_flag_or1(text_index, "control_hide");
+            gpm2_boot_control_erase451620(text_index);
+            gpm2_input_tracef("race_release_control484bc0 row=%d branch=inactive value=%d text=%d button=%d genuine=1",
+                              row, value, text_index, button_index);
+        } else if (value == 0xff) {
+            gpm2_boot_control_erase450270(button_index);
+            gpm2_input_control_flag_or1(text_index, "control_hide");
+            gpm2_boot_control_erase451620(text_index);
+            gpm2_input_tracef("race_release_control484bc0 row=%d branch=empty value=%d text=%d button=%d genuine=1",
+                              row, value, text_index, button_index);
+        } else {
+            gpm2_input_control_flag_or1(button_index, "control_hide");
+            gpm2_boot_control_erase450270(text_index);
+            gpm2_control_redraw(text_index, 4);
+            gpm2_input_tracef("race_release_control484bc0 row=%d branch=occupied value=%d text=%d button=%d genuine=1",
+                              row, value, text_index, button_index);
+        }
+        rows++;
+    }
+    gpm2_input_tracef("race_release_controls484bc0 car=%d rows=%d active=%d genuine=1",
+                      car_index, rows, active);
+}
+
+/* FUN_00482840 dispatches the session redraw through the full race-screen
+ * lane when message-mode word 0x67d9d6 is nonzero, otherwise through the
+ * ordinary control redraw lane. The callee bodies remain controlled; the
+ * selector and ordering are genuine. */
+static void gpm2_boot_race_redraw482840(int32_t mask, int32_t now) {
+    int32_t selected = gpm2_boot_message_mode_word() != 0;
+    gpm2_input_tracef("race_redraw482840 mask=0x%x now=%d target=%s genuine=1",
+                      mask, now, selected ? "FUN_0052c5d0" : "FUN_00482880");
+}
+
 /* FUN_00407a50 - team balance mutation used by the release penalty. */
 static int32_t gpm2_boot_team_balance407a50(int32_t team, int32_t amount) {
     uint8_t *rec;
@@ -14998,6 +15090,12 @@ static void gpm2_boot_session_hub_action(void) {
                 helper_in.multiplayer_active = (int32_t)gpm2_input.dword57b2ee;
                 helper_in.multiplayer_team = (int32_t)gpm2_input.dword57b2e6;
                 helper_in.focus_car = (int16_t)gpm2_input.word645d00;
+                {
+                    int32_t restore_result = 0;
+                    int32_t batch_result = gpm2_boot_race_window_batch_update4a1850(&restore_result);
+                    gpm2_input_tracef("race_manual_release52f410_uibatch FUN_004a1850 result=%d restore=%d genuine=1",
+                                      batch_result, restore_result);
+                }
                 positioning_result = gpm2_race_release_positioning489aa0(
                     gpm2_input.race_cars, &gpm2_input.race_track,
                     (int16_t)gpm2_input.word67db2c, (int16_t)gpm2_input.word638cf0,
@@ -15010,6 +15108,8 @@ static void gpm2_boot_session_hub_action(void) {
                                       (gpm2_input.race_cars[positioning_out.resolved_car][6] |
                                        (gpm2_input.race_cars[positioning_out.resolved_car][7] << 8)) : -1,
                                   positioning_result);
+                gpm2_boot_race_release_controls484bc0(focused);
+                gpm2_boot_race_redraw482840(0x80, 1);
                 {
                     gpm2_window_activate_out_t activation_out;
                     gpm2_boot_window_activate_slot0_4f7d80(&activation_out);
@@ -15020,7 +15120,6 @@ static void gpm2_boot_session_hub_action(void) {
                                       gpm2_input.control_registration44e120.callback695f04,
                                       gpm2_input.control_registration44e120.callback695f08);
                 }
-                gpm2_input_tracef("race_manual_release52f410_tail controls=FUN_00484bc0 redraw=0x80 controlled=1");
                 gpm2_input_tracef("session_sim_start FUN_004875c0");
                 gpm2_boot_session_sim_start_4875c0();
                 return;

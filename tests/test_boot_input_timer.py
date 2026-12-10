@@ -4232,6 +4232,8 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
         ), lines[-80:]
         assert sum("session_sim_start FUN_004875c0" in line for line in lines) >= 2
         assert sum("race_window_activation4f7d80" in line for line in lines) >= 2
+        assert any("race_release_controls484bc0 car=0 rows=4" in line for line in lines)
+        assert any("race_redraw482840 mask=0x80 now=1 target=FUN_00482880" in line for line in lines)
         post_mouse(hwnd, WM_MOUSEMOVE, 50, 410)
         post_mouse(hwnd, WM_LBUTTONDOWN, 50, 410)
         post_mouse(hwnd, WM_LBUTTONUP, 50, 410)

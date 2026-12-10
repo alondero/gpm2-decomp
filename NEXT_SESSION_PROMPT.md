@@ -1,10 +1,10 @@
 # Next session
 
-Milestone 6 remains in progress. Last verified work integrated the manual-release lap-limit warning and qualifying FIA validation gate. `FUN_0052fb30` now uses genuine seat eligibility, bypass ordering, ledger type `0x18` and balance clamping; the suitability score and notification window remain controlled.
+Milestone 6 remains in progress. Last verified work integrated the manual-release control/redraw composition: genuine pre-positioning `FUN_004a1850`, crew-control maintenance `FUN_00484bc0`, redraw dispatch `FUN_00482840`, window activation and simulation resume. The large redraw callees, suitability score and notification window remain controlled.
 
 ## Next milestone-6 target
 
-1. Implement `FUN_0052f410` `FUN_00484bc0`/`FUN_00482840` redraw-control middle and network packet lane.
+1. Implement the `FUN_0052f410` network packet lane and deepen the large `FUN_00482880`/`FUN_0052c5d0` redraw callees.
 2. Replace the controlled `FUN_00459eb0` suitability-score boundary and notification-window internals.
 3. Continue remaining `FUN_00486220` type-two/network preparation lanes.
 3. Preserve genuine qualifying evidence: 26 rows before detail cutoff, 23 rows copied into formation, driver 23 on pole.
