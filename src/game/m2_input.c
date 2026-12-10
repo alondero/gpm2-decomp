@@ -5806,7 +5806,8 @@ static void gpm2_boot_car_menu_row3_action(void) {
             gpm2_input_tracef("car_menu_row3_navigate FUN_00459df0 write69c998=%u result=1",
                               gpm2_input.dword69c998);
             gpm2_input_tracef("car_menu_row3_navigate_refresh FUN_0046aad0 controlled=1");
-            gpm2_input_tracef("car_menu_row3_navigate_redraw FUN_0044ea90 arg=0 controlled=1");
+            gpm2_input_tracef("car_menu_row3_navigate_redraw FUN_0044ea90 arg=0");
+            gpm2_input_activate44ea90(0);
         } else {
             gpm2_input_tracef("car_menu_row3_navigate FUN_00459df0 mode=%d controlled=1",
                               gpm2_input.word645d02);
@@ -6937,7 +6938,8 @@ static void gpm2_boot_car_externals_action(void) {
                               gpm2_input.word645d02);
         }
         gpm2_input_tracef("car_externals_navigate_refresh FUN_00453a20 controlled=1");
-        gpm2_input_tracef("car_externals_navigate_redraw FUN_0044ea90 arg=0 controlled=1");
+        gpm2_input_tracef("car_externals_navigate_redraw FUN_0044ea90 arg=0");
+        gpm2_input_activate44ea90(0);
     } else {
         /* Oracle default case at 0x4587bf: controls above four dispatch
          * through the metadata dword at control record offset 0x1c (the
@@ -7390,7 +7392,8 @@ static void gpm2_boot_car_menu_row4_entry(void) {
     gpm2_input_tracef("car_menu_row4_block file=redbloks.edy row=final index=28 size=1089 result=%d", result);
     gpm2_input_tracef("car_menu_row4_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
-    gpm2_input_tracef("car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row4_activate FUN_0044ea90 arg=0");
+    gpm2_input_activate44ea90(0);
     gpm2_input_tracef("car_menu_row4_ready mode=11");
 }
 

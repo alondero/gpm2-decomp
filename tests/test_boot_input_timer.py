@@ -5973,12 +5973,16 @@ def test_car_externals_navigation_cycles_part_index(boottrace_process):
 
     post_key(hwnd, WM_KEYDOWN, ord(" "))
     post_key(hwnd, WM_KEYUP, ord(" "))
-    lines = wait_for_trace(TRACE, "car_externals_navigate FUN_00459df0 write69c998=1 result=1", process)
+    lines = wait_for_trace_count(TRACE, "control_cursor509e50 resource=0x7f00 result=1", 2, process)
     assert_ordered(
         lines,
         [
             "car_externals_action FUN_004585a0 active=4",
             "car_externals_navigate FUN_00459df0 write69c998=1 result=1",
+            "car_externals_navigate_redraw FUN_0044ea90 arg=0",
+            "control_cursor509e50 resource=0x7f02 result=1",
+            "control_refresh_tail timer_flags=4 present=full",
+            "control_cursor509e50 resource=0x7f00 result=1",
         ],
     )
 
@@ -6126,14 +6130,17 @@ def test_car_menu_row3_navigation_cycles_stat_index(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 575, 265)
     post_mouse(hwnd, WM_LBUTTONDOWN, 575, 265)
     post_mouse(hwnd, WM_LBUTTONUP, 575, 265)
-    lines = wait_for_trace(TRACE, "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0", process)
     assert_ordered(
         lines,
         [
             "car_menu_row3_action FUN_0046b130 active=5",
             "car_menu_row3_navigate FUN_00459df0 write69c998=1 result=1",
             "car_menu_row3_navigate_refresh FUN_0046aad0 controlled=1",
-            "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0 controlled=1",
+            "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0",
+            "control_cursor509e50 resource=0x7f02 result=1",
+            "control_refresh_tail timer_flags=4 present=full",
+            "control_cursor509e50 resource=0x7f00 result=1",
         ],
     )
 
@@ -6588,7 +6595,10 @@ def test_car_menu_row4_entry_population(boottrace_process):
             "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
             "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
             "control_setup4508f0_complete icons=10 hit=9999",
-            "car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1",
+            "car_menu_row4_activate FUN_0044ea90 arg=0",
+            "control_cursor509e50 resource=0x7f02 result=1",
+            "control_refresh_tail timer_flags=4 present=full",
+            "control_cursor509e50 resource=0x7f00 result=1",
             "car_menu_row4_ready mode=11",
         ],
     )
