@@ -1016,7 +1016,7 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "career_record_reorder FUN_00444910",
             "career_record_scan start=1 result=0",
             "quick_start_sponsor_reset FUN_00430f10 input=0 scaled=0 rows=26",
-            "quick_start_sponsor index=0 x4_status=14 x6_pending=0 category_x10=0 x12=13500000 x16=13500000",
+            "quick_start_sponsor index=0 x4_status=14 x6_pending=0 category_x10=3 x12=2500000 x16=2500000",
             "quick_start_sponsor index=25 x4_status=14 x6_pending=0 category_x10=0 x12=13500000 x16=13500000",
             "quick_start_accept_difficulty_copy skipped=1 scenario=0",
             "quick_start_accept_finance_row team=0 difficulty=0 budget=20000000 quarter=5000000 controlled=1 x14=4 x15=10 x20=5",
@@ -3180,7 +3180,7 @@ def test_rules_infringement_writer_enables_conditional_transport_screen(boot_exe
             "transport_options_action FUN_004a5140 control=1",
             "transport_accept_scan team=0 availability=2 controlled=1 excluded=1",
             "transport_accept_exclusion_write team=0 offset=0x24 value=1",
-            "transport_accept_uncontrolled team=1 helper=FUN_004a7600 score=6780 write9e2=6780",
+            "transport_accept_uncontrolled team=1 helper=FUN_004a7600 score=121040 write9e2=121040",
             "transport_accept_uncontrolled team=12 helper=FUN_004a7600",
             "transport_accept_tail dword69c994=-1 target=FUN_004a8310+FUN_00480000(4)",
             "race_weekend FUN_00480000 arg=4",
@@ -3196,6 +3196,55 @@ def test_rules_infringement_writer_enables_conditional_transport_screen(boot_exe
     assert "kind=cancel" not in text
     assert "kind=arrow" not in text
     assert "session_select_entry" not in text
+
+
+def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
+    """The transport/session accept cascade is executable: row mutations obey
+    caps, an eleven-person pit-crew validation failure blocks the weekend,
+    and a valid accept scores, scales, copies back and enters FUN_00480000."""
+    trace = tmp_path / "sessionaccept.trace"
+    result = subprocess.run(
+        [str(boot_exe), "--sessionaccepttest", str(trace)],
+        cwd=ASSET_ROOT,
+        capture_output=True,
+        timeout=60,
+    )
+    assert result.returncode == 0
+    lines = trace.read_text(encoding="latin-1").splitlines()
+    assert_ordered(
+        lines,
+        [
+            "sessionaccepttest begin",
+            "sessionaccepttest_sponsor_unified before=0 after=14",
+            "transport_accept_defaults FUN_004a51a0 team=0 rows=(6,5,4,3,3,100) quality=4",
+            "transport_accept_init team=0 rows=(6,5,4,3,2,100) caps=(6,5,4,3,2,100) cars=3 weights=(1080,21600,336) resultcount=3 racematch=1",
+            "sessionaccepttest_decrement control=2 iteration=1",
+            "session_select_row_decrement control=2 row=0 value=5",
+            "session_select_row_decrement control=2 row=0 value=1",
+            "sessionaccepttest_invalid_activate control=22",
+            "session_select_accept_validate team=0 crew=10 valid=0 resource=0x2403",
+            "session_select_accept_dialog resource=0x2403 title=0x2404 controlled=1",
+            "sessionaccepttest_increment control=1 iteration=1",
+            "session_select_row_increment control=1 row=0 value=2",
+            "session_select_row_increment control=1 row=0 value=6",
+            "sessionaccepttest_valid_activate control=22",
+            "session_select_accept_validate team=0 crew=15 valid=1",
+            "session_select_accept_write6b3d28 team=0 value=1",
+            "session_select_accept_editor target=FUN_004a7350 controlled=1",
+            "session_select_accept_score team=0 helper=FUN_004a7600 score=116240 write9e2=116240",
+            "session_select_accept_carscale team=0 car=0 quality=4 required=3 before=100 after=105",
+            "session_select_accept_carscale team=0 car=1 quality=4 required=5 before=100 after=90",
+            "session_select_accept_carscale team=0 car=2 quality=4 required=4 before=100 after=105",
+            "session_select_accept_copyback team=0 rows=(6,5,4,3,2,100) quality=4",
+            "session_select_accept_third_driver_random team=0 roll=0 scan=3 write14=1 target=FUN_005022a0(3,9,1)+FUN_00507f90(1500)",
+            "session_select_accept_tail dword69c994=13 target=FUN_004a8310+FUN_00480000(4)",
+            "race_weekend FUN_00480000 arg=4",
+            "sessionaccepttest_team1_score9e2=0",
+            "sessionaccepttest end",
+        ],
+    )
+    text = "\n".join(lines)
+    assert text.count("race_weekend FUN_00480000 arg=4") == 1
 
 
 def test_session_select_accept_enters_race_weekend(boottrace_process):
@@ -3237,7 +3286,8 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
         lines,
         [
             "session_select_action FUN_004a68a0 control=22",
-            "session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled",
+            "session_select_accept_validate team=0 crew=95 valid=1 resource=0x0",
+            "session_select_accept_tail dword69c994=13 target=FUN_004a8310+FUN_00480000(4)",
             "race_weekend FUN_00480000 arg=4 modeword66e508=0x0",
             "race_weekend_orchestrate target=FUN_0050add0 arg=0 genuine=1",
             "weekend_orchestrator FUN_0050add0 arg=0 type=1",

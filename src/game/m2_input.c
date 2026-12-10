@@ -253,7 +253,6 @@ typedef struct {
     uint8_t race_setup_table6907e0[0x1f8];
     uint8_t race_setup_word_rows[GPM2_RACE_CAR_COUNT * 14];
     uint8_t race_setup_session_flags[4];
-    uint8_t sponsor_table6b2e30[26][26];
     uint32_t word71625c;
     uint32_t dword69cec0;
     char team_names[14][20];
@@ -364,6 +363,9 @@ typedef struct {
      * oracle table base represented by 0x6515b0. Word +0x24 is the
      * 0x6515d4 branch word and byte +0x5e is the 0x65160e order byte. */
     uint8_t session_team_records[13 * 0x62];
+    /* Thirteen stride-14 compressed transport-option rows based at the
+     * oracle table represented by 0x6514e0. */
+    uint8_t session_compressed_records[13 * 14];
     uint32_t dword61b250;
     uint16_t word61b262;
     uint32_t dword61b258;
@@ -3956,7 +3958,7 @@ static void gpm2_boot_sponsor_reset(void) {
     gpm2_input_tracef("quick_start_sponsor_reset FUN_00430f10 input=%u scaled=%u rows=26",
                       input, scaled);
     for (index = 0; index < 26; index++) {
-        uint8_t *sponsor = gpm2_input.sponsor_table6b2e30[index];
+        uint8_t *sponsor = gpm2_input.str26_table + index * 26;
         uint16_t category;
         uint32_t value;
         gpm2_le16_write(sponsor, 4, 14);
@@ -15830,16 +15832,160 @@ static void gpm2_boot_noevents_wrapper(void) {
  * byte-pinned to enter FUN_00480000(4); cancel runs
  * FUN_0040d760/FUN_004a3cf0/FUN_004a3d20, clears the session-type byte and
  * re-enters the main interface (oracle 0x4a6b89-0x4a6ba4). */
+static int16_t gpm2_session_word(int32_t team, int32_t offset);
+static void gpm2_session_word_write(int32_t team, int32_t offset, int32_t value);
+static int16_t gpm2_compressed_word(int32_t team, int32_t row);
+static void gpm2_compressed_word_write(int32_t team, int32_t row, int32_t value);
+static int32_t gpm2_transport_driver_pair_scan(int32_t team);
+static int32_t gpm2_boot_weighted_team_score4a7600(int32_t team);
+static void gpm2_boot_session_select_entry(void);
+
+static int32_t gpm2_session_accept_validate(int32_t team, int32_t *warning) {
+    int32_t resource = 0;
+    int32_t capcrew = gpm2_session_word(team, 0xc) + gpm2_session_word(team, 0xe) + gpm2_session_word(team, 0x10);
+    int32_t crew = gpm2_session_word(team, 0) + gpm2_session_word(team, 2) + gpm2_session_word(team, 4);
+    *warning = 0;
+    if (gpm2_session_word(team, 8) < 2 && gpm2_session_word(team, 0x14) >= 2) {
+        resource = 0x2401;
+    } else if (gpm2_session_word(team, 6) < 2 && gpm2_session_word(team, 0x12) >= 2) {
+        resource = 0x2402;
+    } else if (capcrew > 11 && crew < 11) {
+        resource = 0x2403;
+    }
+    gpm2_input_tracef("session_select_accept_validate team=%d crew=%d valid=%d resource=0x%x", team, crew, resource == 0, resource);
+    if (resource == 0) {
+        int32_t score = gpm2_boot_weighted_team_score4a7600(team);
+        int32_t budget = (int32_t)((uint32_t)gpm2_input.team_records[team][0x9bc] |
+                              ((uint32_t)gpm2_input.team_records[team][0x9bd] << 8) |
+                              ((uint32_t)gpm2_input.team_records[team][0x9be] << 16) |
+                              ((uint32_t)gpm2_input.team_records[team][0x9bf] << 24));
+        if (budget < score) {
+            *warning = 1;
+            gpm2_input_tracef("session_select_accept_cash_warning team=%d budget=%d score=%d resource=0x1c59 title=0x1c5a", team, budget, score);
+        }
+    }
+    return resource;
+}
+
+static void gpm2_session_accept_cascade(int32_t team) {
+    int32_t warning;
+    int32_t resource = gpm2_session_accept_validate(team, &warning);
+    int32_t score, row, car, quality, base;
+    if (resource != 0) {
+        gpm2_input_tracef("session_select_accept_dialog resource=0x%x title=0x2404 controlled=1", resource);
+        return;
+    }
+    gpm2_input.byte6b3d28 = 1;
+    gpm2_input_tracef("session_select_accept_write6b3d28 team=%d value=1", team);
+    if (warning != 0) {
+        gpm2_session_word_write(team, 0x24, gpm2_session_word(team, 0x24) | 1);
+        gpm2_input_tracef("session_select_accept_dialog resource=0x1c59 title=0x1c5a controlled=1");
+    }
+    gpm2_input_tracef("session_select_accept_editor target=FUN_004a7350 controlled=1");
+    score = gpm2_boot_weighted_team_score4a7600(team);
+    gpm2_career_record_write_dword(team, 0x9e2, (uint32_t)score);
+    gpm2_input_tracef("session_select_accept_score team=%d helper=FUN_004a7600 score=%d write9e2=%d", team, score, score);
+    base = team * 0x62;
+    quality = gpm2_input.session_team_records[base + 0x60];
+    for (car = 0; car < 26; car++) {
+        uint8_t *entry = gpm2_input.str26_table + car * 26;
+        int32_t required, before, after;
+        if ((int16_t)gpm2_le16_read(entry, 4) != team) continue;
+        required = (int16_t)gpm2_le16_read(entry, 0x10);
+        before = (int16_t)gpm2_le16_read(&gpm2_input.team_records[team][0], 0x39c + car * 2);
+        after = before * (quality >= required ? 105 : 90) / 100;
+        gpm2_le16_write(&gpm2_input.team_records[team][0], 0x39c + car * 2, (uint16_t)after);
+        gpm2_input_tracef("session_select_accept_carscale team=%d car=%d quality=%d required=%d before=%d after=%d", team, car, quality, required, before, after);
+    }
+    for (row = 0; row < 6; row++) gpm2_compressed_word_write(team, row, gpm2_session_word(team, row * 2));
+    gpm2_compressed_word_write(team, 6, quality);
+    gpm2_input_tracef("session_select_accept_copyback team=%d rows=(%d,%d,%d,%d,%d,%d) quality=%d", team,
+                      gpm2_compressed_word(team, 0), gpm2_compressed_word(team, 1), gpm2_compressed_word(team, 2),
+                      gpm2_compressed_word(team, 3), gpm2_compressed_word(team, 4), gpm2_compressed_word(team, 5), quality);
+    if (gpm2_session_word(team, 6) == 3) {
+        int32_t roll = (int32_t)(((uint32_t)gpm2_msvc_rand(&gpm2_input.race_rng) * 7u) / 32767u);
+        if (roll == 0) {
+            int32_t scan = gpm2_transport_driver_pair_scan(team);
+            if (scan != 0) {
+                int32_t value = (int8_t)gpm2_input.driver_records[scan][0x14];
+                if (value < 1) {
+                    value++;
+                    gpm2_input.driver_records[scan][0x14] = (uint8_t)value;
+                }
+                gpm2_input_tracef("session_select_accept_third_driver_random team=%d roll=%d scan=%d write14=%d target=FUN_005022a0(%d,9,1)+FUN_00507f90(1500)",
+                                  team, roll, scan, value, scan);
+            }
+        }
+    }
+    if (gpm2_input.dword57b2ee == 0) {
+        int32_t found = 0;
+        while (!found) {
+            gpm2_input.dword69c994++;
+            if (gpm2_input.dword69c994 == 13) {
+                gpm2_input_tracef("session_select_accept_tail dword69c994=13 target=FUN_004a8310+FUN_00480000(4)");
+                gpm2_boot_race_weekend_entry(4);
+                break;
+            }
+            if (gpm2_input.team_records[gpm2_input.dword69c994][GPM2_TEAM_RECORD_CONTROLLED] == 1) {
+                int32_t previous = gpm2_input.word6dc7e0;
+                gpm2_input.word6dc7e0 = (int16_t)gpm2_input.dword69c994;
+                gpm2_input_tracef("session_select_accept_tail dword69c994=%d controlledteam=1 target=FUN_0040d760+FUN_0044ead0 controlled=1",
+                                  (int32_t)gpm2_input.dword69c994);
+                gpm2_input.word6dc7e0 = (int16_t)previous;
+                found = 1;
+            }
+        }
+    } else {
+        gpm2_input_tracef("session_select_accept_network_tail controlled=1");
+    }
+}
+
 static void gpm2_boot_session_select_action(void) {
     int32_t control = gpm2_input.active_control;
     gpm2_input_tracef("session_select_action FUN_004a68a0 control=%d controlled=1", control);
+    if (control >= 1 && control <= 18) {
+        int32_t kind = (control - 1) % 3;
+        int32_t row = (control - 1) / 3;
+        int32_t team = (int32_t)gpm2_input.dword69c994;
+        int32_t value = gpm2_session_word(team, row * 2);
+        if (kind == 0) {
+            int32_t cap = gpm2_session_word(team, 0xc + row * 2);
+            if (cap > value) value++;
+            gpm2_session_word_write(team, row * 2, value);
+            gpm2_input_tracef("session_select_row_increment control=%d row=%d value=%d", control, row, value);
+        } else if (kind == 1) {
+            if (value > 0) value--;
+            gpm2_session_word_write(team, row * 2, value);
+            gpm2_input_tracef("session_select_row_decrement control=%d row=%d value=%d", control, row, value);
+        } else {
+            int32_t cap = gpm2_session_word(team, 0xc + row * 2);
+            int32_t auto_value = cap * (gpm2_input.dword6be730 - 0x78) / 100 + 1;
+            if (auto_value > cap) auto_value = cap;
+            if (auto_value < 0) auto_value = 0;
+            gpm2_session_word_write(team, row * 2, auto_value);
+            gpm2_input_tracef("session_select_row_auto control=%d row=%d value=%d", control, row, auto_value);
+        }
+        return;
+    }
+    if (control >= 19 && control <= 21) {
+        int32_t team = (int32_t)gpm2_input.dword69c994;
+        int32_t base = team * 0x62;
+        int32_t quality = gpm2_input.session_team_records[base + 0x60];
+        if (control == 19) {
+            if (quality < 4) quality++;
+        } else if (control == 20) {
+            if (quality > 0) quality--;
+        } else {
+            quality = (gpm2_input.dword6be730 * 5 - 0x258) / 100;
+            if (quality > 4) quality = 4;
+            if (quality < 0) quality = 0;
+        }
+        gpm2_input.session_team_records[base + 0x60] = (uint8_t)quality;
+        gpm2_input_tracef("session_select_quality control=%d value=%d", control, quality);
+        return;
+    }
     if (control == 22) {
-        /* Oracle accept case: the single-player tail increments the team
-         * scan to thirteen and enters the genuine race-weekend entry
-         * FUN_00480000(4). The validation/copy cascade before that tail is
-         * still a controlled boundary. */
-        gpm2_input_tracef("session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled");
-        gpm2_boot_race_weekend_entry(4);
+        gpm2_session_accept_cascade((int32_t)gpm2_input.dword69c994);
         return;
     }
     if (control == 23) {
@@ -16089,6 +16235,191 @@ static int32_t gpm2_boot_weighted_team_score4a7600(int32_t team) {
     return score;
 }
 
+/* Oracle data table 0x7168d8: transport weight bases indexed by team
+ * byte +0x29 and current-race word +0x14. Rows are separated by twenty-one
+ * dwords in the original data even though the 1996 calendar uses sixteen. */
+static const uint32_t gpm2_transport_cost_table[16][21] = {
+    {0u,120000u,120000u,120000u,80000u,40000u,120000u,40000u,120000u,120000u,80000u,120000u,120000u,120000u,120000u,40000u,0u,0u,0u,0u,120000u},
+    {120000u,0u,40000u,40000u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,40000u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,0u,40000u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,40000u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,40000u,0u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,40000u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {80000u,180000u,180000u,180000u,0u,80000u,180000u,80000u,180000u,180000u,40000u,180000u,180000u,180000u,180000u,80000u,0u,0u,0u,0u,100000u},
+    {40000u,120000u,120000u,120000u,80000u,0u,120000u,40000u,120000u,120000u,80000u,120000u,120000u,120000u,120000u,40000u,0u,0u,0u,0u,120000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,0u,120000u,40000u,40000u,180000u,40000u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {40000u,120000u,120000u,120000u,80000u,40000u,120000u,0u,120000u,120000u,80000u,120000u,120000u,120000u,120000u,40000u,0u,0u,0u,0u,120000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,40000u,120000u,0u,40000u,180000u,40000u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,40000u,120000u,40000u,0u,180000u,40000u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {80000u,180000u,180000u,180000u,40000u,80000u,180000u,80000u,180000u,180000u,0u,180000u,180000u,180000u,180000u,80000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,0u,40000u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,40000u,0u,40000u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,40000u,40000u,0u,40000u,120000u,0u,0u,0u,0u,100000u},
+    {120000u,40000u,40000u,40000u,180000u,120000u,40000u,120000u,40000u,40000u,180000u,40000u,40000u,40000u,0u,120000u,0u,0u,0u,0u,100000u},
+    {40000u,120000u,120000u,120000u,80000u,40000u,120000u,40000u,120000u,120000u,80000u,120000u,120000u,120000u,120000u,0u,0u,0u,0u,0u,120000u}
+};
+
+static int16_t gpm2_session_word(int32_t team, int32_t offset) {
+    return (int16_t)gpm2_le16_read(gpm2_input.session_team_records, team * 0x62 + offset);
+}
+
+static void gpm2_session_word_write(int32_t team, int32_t offset, int32_t value) {
+    gpm2_le16_write(gpm2_input.session_team_records, team * 0x62 + offset, (uint16_t)value);
+}
+
+static int16_t gpm2_compressed_word(int32_t team, int32_t row) {
+    return (int16_t)gpm2_le16_read(gpm2_input.session_compressed_records, team * 14 + row * 2);
+}
+
+static void gpm2_compressed_word_write(int32_t team, int32_t row, int32_t value) {
+    gpm2_le16_write(gpm2_input.session_compressed_records, team * 14 + row * 2, (uint16_t)value);
+}
+
+/* The personnel scan helpers behind FUN_0041de80. Each scans the genuine
+ * personnel records by signed team byte +1, uses record fourteen when no
+ * match exists, and sums the five signed words at +0x1c..+0x24. */
+static int32_t gpm2_transport_personnel_value(int32_t team, int32_t type) {
+    uint8_t *records;
+    int32_t stride;
+    int32_t index = 14;
+    int32_t i;
+    int32_t sum = 0;
+    if (type == 4) {
+        records = &gpm2_input.personnel_records1[0][0];
+        stride = GPM2_PERSONNEL_RECORD_BYTES;
+    } else if (type == 5) {
+        records = &gpm2_input.personnel_records2[0][0];
+        stride = GPM2_PERSONNEL_RECORD_BYTES;
+    } else if (type == 6) {
+        records = &gpm2_input.personnel_records3[0][0];
+        stride = GPM2_PERSONNEL_RECORD_BYTES;
+    } else {
+        records = &gpm2_input.personnel_records4[0][0];
+        stride = GPM2_PERSONNEL_CLASS4_RECORD_BYTES;
+    }
+    for (i = 0; i < GPM2_PERSONNEL_RECORD_COUNT; i++) {
+        if ((int32_t)(int8_t)records[i * stride + 1] == team) {
+            index = i;
+            break;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        sum += (int16_t)gpm2_le16_read(records, index * stride + 0x1c + i * 2);
+    }
+    return sum;
+}
+
+static int32_t gpm2_transport_driver_pair_scan(int32_t team) {
+    int32_t index;
+    for (index = 0; index < GPM2_DRIVER_RECORD_COUNT; index++) {
+        if ((int32_t)(int8_t)gpm2_input.driver_records[index][1] == team &&
+            (int32_t)(int8_t)gpm2_input.driver_records[index][2] == 2) {
+            return index + 1;
+        }
+    }
+    return 0;
+}
+
+/* FUN_004a51a0. Fresh 1996 careers seed the compressed seven-word transport
+ * rows from personnel group sizes, the third-driver scan, and fixed quality
+ * constants. Network play only marks car records; the flat shell has no
+ * network allocation backing, so the network side remains controlled. */
+static void gpm2_boot_transport_defaults4a51a0(void) {
+    int32_t team;
+    for (team = 0; team < 13; team++) {
+        int32_t row0 = gpm2_transport_personnel_value(team, 4) + 1;
+        int32_t row1 = gpm2_transport_personnel_value(team, 5) + 1;
+        int32_t row2 = gpm2_transport_personnel_value(team, 6) + 1;
+        int32_t drivers = gpm2_transport_driver_pair_scan(team) != 0 ? 3 : 2;
+        gpm2_compressed_word_write(team, 0, row0);
+        gpm2_compressed_word_write(team, 1, row1);
+        gpm2_compressed_word_write(team, 2, row2);
+        gpm2_compressed_word_write(team, 3, drivers);
+        gpm2_compressed_word_write(team, 4, 3);
+        gpm2_compressed_word_write(team, 5, 100);
+        gpm2_compressed_word_write(team, 6, 4);
+        if (team == 0) {
+            gpm2_input_tracef("transport_accept_defaults FUN_004a51a0 team=0 rows=(%d,%d,%d,%d,3,100) quality=4",
+                              row0, row1, row2, drivers);
+        }
+    }
+    if (gpm2_input.dword57b2ee != 0) {
+        gpm2_input_tracef("transport_accept_defaults_network carflag=0x200 controlled=1");
+    }
+}
+
+/* Initial population loop of FUN_004a5360. The cap writes, compressed-row
+ * clamps, car-count bytes, exclusion clear and oracle travel-table weight
+ * arithmetic are genuine. */
+static void gpm2_boot_transport_rows_initialise(void) {
+    int32_t team;
+    int32_t row;
+    for (team = 0; team < 13; team++) {
+        int32_t base = team * 0x62;
+        int32_t cars = 0;
+        int32_t racematch = 0;
+        int32_t seats = 0;
+        int32_t car;
+        int32_t seat;
+        int32_t caps[6];
+        int32_t rows[6];
+        caps[0] = gpm2_transport_personnel_value(team, 4) + 1;
+        caps[1] = gpm2_transport_personnel_value(team, 5) + 1;
+        caps[2] = gpm2_transport_personnel_value(team, 6) + 1;
+        caps[3] = gpm2_transport_driver_pair_scan(team) != 0 ? 3 : 2;
+        for (seat = 0; seat < 3; seat++) {
+            if ((int16_t)gpm2_le16_read(&gpm2_input.component_table[team][seat * 144], 0x7a) != -1) {
+                seats++;
+            }
+        }
+        caps[4] = seats;
+        caps[5] = 100;
+        for (row = 0; row < 5; row++) {
+            rows[row] = gpm2_compressed_word(team, row);
+            if (rows[row] > caps[row]) {
+                rows[row] = caps[row];
+            }
+            gpm2_session_word_write(team, row * 2, rows[row]);
+            gpm2_session_word_write(team, 0xc + row * 2, caps[row]);
+        }
+        rows[5] = gpm2_compressed_word(team, 5);
+        gpm2_session_word_write(team, 0xa, rows[5]);
+        gpm2_session_word_write(team, 0x16, caps[5]);
+        gpm2_input.session_team_records[base + 0x5f] = 0;
+        gpm2_input.session_team_records[base + 0x61] = 0;
+        for (car = 0; car < 26; car++) {
+            uint8_t *entry = gpm2_input.str26_table + car * 26;
+            if ((int16_t)gpm2_le16_read(entry, 4) == team) {
+                cars++;
+                gpm2_input.session_team_records[base + 0x5f] = (uint8_t)cars;
+                if ((int16_t)gpm2_le16_read(entry, 2) ==
+                    (int16_t)gpm2_le16_read(gpm2_input.current_race_record, 0x14)) {
+                    racematch = 1;
+                    gpm2_input.session_team_records[base + 0x61] = 1;
+                }
+            }
+        }
+        gpm2_input.session_team_records[base + 0x60] =
+            (uint8_t)gpm2_compressed_word(team, 6);
+        gpm2_session_word_write(team, 0x24, 0);
+        {
+            uint32_t cost = gpm2_transport_cost_table[gpm2_input.team_records[team][0x29]]
+                [(int16_t)gpm2_le16_read(gpm2_input.current_race_record, 0x14)];
+            uint32_t weight18 = ((cost * 18u) / 100u) / 20u;
+            uint32_t weight1c = ((cost * 54u) / 100u) / 3u;
+            uint32_t weight20 = ((cost * 28u) / 100u) / 100u;
+            gpm2_le32_write(gpm2_input.session_team_records, base + 0x18, weight18);
+            gpm2_le32_write(gpm2_input.session_team_records, base + 0x1c, weight1c);
+            gpm2_le32_write(gpm2_input.session_team_records, base + 0x20, weight20);
+            gpm2_career_record_write_dword(team, 0x9e2, 0);
+            if (team == 0) {
+                gpm2_input_tracef("transport_accept_init team=0 rows=(%d,%d,%d,%d,%d,%d) caps=(%d,%d,%d,%d,%d,%d) cars=%d weights=(%u,%u,%u) resultcount=%d racematch=%d",
+                                  rows[0], rows[1], rows[2], rows[3], rows[4], rows[5],
+                                  caps[0], caps[1], caps[2], caps[3], caps[4], caps[5], cars,
+                                  weight18, weight1c, weight20, cars, racematch);
+            }
+        }
+    }
+}
+
 /* FUN_004a5360 scan/tail. In the flat single-player branch every team with
  * availability byte +0x771 clear is either the first controlled team (which
  * selects session-select) or an uncontrolled team whose FUN_004a7600 score
@@ -16106,9 +16437,14 @@ static void gpm2_boot_transport_accept(void) {
         gpm2_input.dword69c994 = (int32_t)gpm2_input.word6dc7e0;
         gpm2_input_tracef("transport_accept_network write69c994=%d controlled=1", gpm2_input.dword69c994);
     }
-    gpm2_input_tracef("transport_accept_cost word69eb24=%d word716120 target=FUN_004a51a0 controlled=1",
-                      gpm2_input.word69eb24);
-    gpm2_input_tracef("transport_accept_loop teams=13 target=FUN_0041de80,FUN_004417d0 controlled=1");
+    if (gpm2_input.dword57b2ee == 0 && gpm2_input.word69eb24 == 0 &&
+        gpm2_input.word716120 == 0x7cc) {
+        gpm2_boot_transport_defaults4a51a0();
+    } else {
+        gpm2_input_tracef("transport_accept_cost_skip word69eb24=%d word716120=%u",
+                          gpm2_input.word69eb24, (uint16_t)gpm2_input.word716120);
+    }
+    gpm2_boot_transport_rows_initialise();
     gpm2_input.dword69c994 = 0xffffffff;
     gpm2_input_tracef("transport_accept_teams write69c994=0xffffffff");
     if (gpm2_input.dword57b2ee == 0) {
@@ -17136,6 +17472,78 @@ int32_t gpm2_m2_input_transport_selftest(gpm2_m2_state_t *state, const char *rep
     gpm2_input_tracef("transporttest_transport_activate control=1 harness=1");
     gpm2_boot_transport_options_action();
     gpm2_input_tracef("transporttest end");
+    return 0;
+}
+
+int32_t gpm2_m2_input_sessionaccept_selftest(gpm2_m2_state_t *state, const char *report_path) {
+    int32_t i;
+    memset(&gpm2_input, 0, sizeof(gpm2_input));
+    gpm2_input.state = state;
+    gpm2_m2_input_set_trace(report_path);
+    gpm2_input_tracef("sessionaccepttest begin");
+    gpm2_boot_load_personnel_names();
+    gpm2_boot_team_records_init();
+    gpm2_input.word69eb24 = 0;
+    gpm2_input.word716120 = 0x7cc;
+    gpm2_input.team_records[0][GPM2_TEAM_RECORD_CONTROLLED] = 1;
+    gpm2_input.team_records[0][0x771] = 0;
+    gpm2_input.team_records[0][0x29] = 0;
+    gpm2_le16_write(gpm2_input.current_race_record, 0x14, 1);
+    memset(gpm2_input.personnel_records1, 0, sizeof(gpm2_input.personnel_records1));
+    memset(gpm2_input.personnel_records2, 0, sizeof(gpm2_input.personnel_records2));
+    memset(gpm2_input.personnel_records3, 0, sizeof(gpm2_input.personnel_records3));
+    memset(gpm2_input.personnel_records4, 0, sizeof(gpm2_input.personnel_records4));
+    for (i = 0; i < 5; i++) {
+        gpm2_le16_write(&gpm2_input.personnel_records1[0][0], 0x1c + i * 2, 1);
+        gpm2_le16_write(&gpm2_input.personnel_records2[0][0], 0x1c + i * 2, (uint16_t)(i < 4 ? 1 : 0));
+        gpm2_le16_write(&gpm2_input.personnel_records3[0][0], 0x1c + i * 2, (uint16_t)(i < 3 ? 1 : 0));
+    }
+    gpm2_input.driver_records[2][1] = 0;
+    gpm2_input.driver_records[2][2] = 2;
+    /* The quick-start reset and transport scan share oracle table 0x6b2e30.
+     * Prove that backing is unified before installing the scan fixture. */
+    gpm2_le16_write(gpm2_input.str26_table, 4, 0);
+    gpm2_boot_sponsor_reset();
+    gpm2_input_tracef("sessionaccepttest_sponsor_unified before=0 after=%d",
+                      (int16_t)gpm2_le16_read(gpm2_input.str26_table, 4));
+    /* Oracle row-four capacity comes from the three stride-144 seat records:
+     * zero at +0x7a counts as present, while -1 does not. Make that source
+     * distinct from the stride-26 ownership scan by leaving two present
+     * seats but assigning three stride-26 entries to team zero. */
+    gpm2_le16_write(&gpm2_input.component_table[0][2 * 144], 0x7a, 0xffff);
+    for (i = 0; i < 26; i++) {
+        gpm2_le16_write(gpm2_input.str26_table, i * 26 + 4, 0xffff);
+    }
+    for (i = 0; i < 3; i++) {
+        gpm2_le16_write(gpm2_input.str26_table, i * 26 + 4, 0);
+        gpm2_le16_write(gpm2_input.str26_table, i * 26 + 2, 1);
+        gpm2_le16_write(gpm2_input.str26_table, i * 26 + 0x10, (uint16_t)(i == 0 ? 3 : (i == 1 ? 5 : 4)));
+        gpm2_le16_write(&gpm2_input.team_records[0][0], 0x39c + i * 2, 100);
+    }
+    gpm2_career_record_write_dword(0, 0x9bc, 200000);
+    gpm2_boot_transport_accept();
+    for (i = 0; i < 5; i++) {
+        gpm2_input.active_control = 2;
+        gpm2_input_tracef("sessionaccepttest_decrement control=2 iteration=%d", i + 1);
+        gpm2_boot_session_select_action();
+    }
+    gpm2_input.active_control = 22;
+    gpm2_input_tracef("sessionaccepttest_invalid_activate control=22");
+    gpm2_boot_session_select_action();
+    for (i = 0; i < 5; i++) {
+        gpm2_input.active_control = 1;
+        gpm2_input_tracef("sessionaccepttest_increment control=1 iteration=%d", i + 1);
+        gpm2_boot_session_select_action();
+    }
+    gpm2_input.active_control = 22;
+    gpm2_input_tracef("sessionaccepttest_valid_activate control=22");
+    gpm2_boot_session_select_action();
+    gpm2_input_tracef("sessionaccepttest_team1_score9e2=%d",
+                      (int32_t)((uint32_t)gpm2_input.team_records[1][0x9e2] |
+                                ((uint32_t)gpm2_input.team_records[1][0x9e3] << 8) |
+                                ((uint32_t)gpm2_input.team_records[1][0x9e4] << 16) |
+                                ((uint32_t)gpm2_input.team_records[1][0x9e5] << 24)));
+    gpm2_input_tracef("sessionaccepttest end");
     return 0;
 }
 

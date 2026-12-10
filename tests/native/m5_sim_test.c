@@ -454,11 +454,12 @@ static void test_tail_str26_costs(void) {
     gpm2_init_tail_str26_generation(table, &rng);
     gpm2_init_tail_str26_costs(table, &budget);
     CHECK(budget == 136000000u);
-    /* Entry zero has type zero - cost 13500000 in both dwords. */
-    CHECK(table[0] == 0xe && table[1] == 0);
-    CHECK(table[2] == 0 && table[5] == 0);
+    /* Entry zero has owner fourteen, a zero dword at +6, and type-zero
+     * cost 13500000 in both dwords at +0x12/+0x16. */
+    CHECK(table[4] == 0xe && table[5] == 0);
+    CHECK(table[6] == 0 && table[9] == 0);
     CHECK(table[0x12] == 0x60 && table[0x13] == 0xfe && table[0x14] == 0xcd);
-    CHECK(table[0xe] == 0x60 && table[0xf] == 0xfe && table[0x10] == 0xcd);
+    CHECK(table[0x16] == 0x60 && table[0x17] == 0xfe && table[0x18] == 0xcd);
     /* Entry one has type four - cost 750000. */
     CHECK(table[26 + 0x12] == 0xb0 && table[26 + 0x13] == 0x71 && table[26 + 0x14] == 0x0b);
 }
@@ -497,10 +498,10 @@ static void test_tail_str26_generation(void) {
     gpm2_init_tail_str26_generation(table, &rng);
     /* MSVC seed-1 stream: entry 0 type 0 words 5/12, entry 1 type 4
      * words 13/2, entry 3 type 3 words 9/6. */
-    CHECK(table[6] == 5 && table[7] == 0 && table[8] == 12 && table[9] == 0);
-    CHECK(table[0xc] == 0 && table[0xd] == 0);
-    CHECK(table[26 + 6] == 13 && table[26 + 8] == 2 && table[26 + 0xc] == 4);
-    CHECK(table[3 * 26 + 6] == 9 && table[3 * 26 + 8] == 6 && table[3 * 26 + 0xc] == 3);
+    CHECK(table[0xa] == 5 && table[0xb] == 0 && table[0xc] == 12 && table[0xd] == 0);
+    CHECK(table[0x10] == 0 && table[0x11] == 0);
+    CHECK(table[26 + 0xa] == 13 && table[26 + 0xc] == 2 && table[26 + 0x10] == 4);
+    CHECK(table[3 * 26 + 0xa] == 9 && table[3 * 26 + 0xc] == 6 && table[3 * 26 + 0x10] == 3);
     /* Bytes before the written fields stay untouched. */
     CHECK(table[4] == 0xaa && table[5] == 0xaa);
     /* Type distribution matches the quotas exactly: 6/5/4/5/6. */
@@ -508,7 +509,7 @@ static void test_tail_str26_generation(void) {
         int32_t counts[5] = {0, 0, 0, 0, 0};
         int32_t i;
         for (i = 0; i < 26; i++) {
-            counts[table[i * 26 + 0xc]]++;
+            counts[table[i * 26 + 0x10]]++;
         }
         CHECK(counts[0] == 6 && counts[1] == 5 && counts[2] == 4);
         CHECK(counts[3] == 5 && counts[4] == 6);

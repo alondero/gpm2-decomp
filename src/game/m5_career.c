@@ -2248,15 +2248,15 @@ void gpm2_init_tail_str26_costs(uint8_t *table, uint32_t *budget_out) {
     *budget_out = (160000000u / 100u) * 85u;
     for (i = 0; i < 26; i++) {
         uint8_t *entry = table + i * 26;
-        int32_t type = (int16_t)(entry[0xc] | (entry[0xd] << 8));
+        int32_t type = (int16_t)(entry[0x10] | (entry[0x11] << 8));
         uint32_t cost = costs[type];
         int32_t d;
-        entry[0] = 0xe;
-        entry[1] = 0;
+        entry[4] = 0xe;
+        entry[5] = 0;
         for (d = 0; d < 4; d++) {
-            entry[2 + d] = 0;
+            entry[6 + d] = 0;
             entry[0x12 + d] = (uint8_t)(cost >> (d * 8));
-            entry[0xe + d] = (uint8_t)(cost >> (d * 8));
+            entry[0x16 + d] = (uint8_t)(cost >> (d * 8));
         }
     }
 }
@@ -2922,12 +2922,12 @@ void gpm2_init_tail_str26_generation(uint8_t *table, gpm2_rng_t *rng) {
             type = 4;
             break;
         }
-        entry[6] = (uint8_t)word0;
-        entry[7] = (uint8_t)((uint16_t)word0 >> 8);
-        entry[8] = (uint8_t)word1;
-        entry[9] = (uint8_t)((uint16_t)word1 >> 8);
-        entry[0xc] = (uint8_t)type;
-        entry[0xd] = (uint8_t)((uint16_t)type >> 8);
+        entry[0xa] = (uint8_t)word0;
+        entry[0xb] = (uint8_t)((uint16_t)word0 >> 8);
+        entry[0xc] = (uint8_t)word1;
+        entry[0xd] = (uint8_t)((uint16_t)word1 >> 8);
+        entry[0x10] = (uint8_t)type;
+        entry[0x11] = (uint8_t)((uint16_t)type >> 8);
     }
 }
 

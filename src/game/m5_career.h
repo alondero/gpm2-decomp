@@ -395,9 +395,9 @@ void gpm2_team_ledger_update(uint8_t *team_records, int32_t team, int32_t mode, 
 /* Tail helper 0x431200: twenty-six iterations generating the stride-26
  * table entries. Per iteration a type 0-4 is drawn with quotas 6/5/4/5/6
  * (re-rolling exhausted types), then two rand draws produce offsets in
- * -1..1. Words at +0/+2 receive type-dependent complementary bases plus
+ * -1..1. Words at +0xa/+0xc receive type-dependent complementary bases plus
  * the offsets (type0 5/13, type1 3/11, type2 7/7, type3 10/5, default
- * 13/2) and the word at +6 receives the type. Oracle quirk reproduced
+ * 13/2) and the word at +0x10 receives the type. Oracle quirk reproduced
  * faithfully: a maximum rand draw yields type 5, whose quota slot aliases
  * the second offset variable in oracle locals - replicated here through
  * a shared array element. */
@@ -457,10 +457,10 @@ void gpm2_init_setup_stat_seeding(uint8_t *team_records,
                                   gpm2_rng_t *rng);
 void gpm2_init_freeagent_drivers(uint8_t *driver_records, gpm2_rng_t *rng);
 
-/* Tail helper 0x430f10: per stride-26 entry, word +0 receives fourteen,
- * dword +2 zero, and the type word at +0xc selects one of five static
+/* Tail helper 0x430f10: per stride-26 entry, word +4 receives fourteen,
+ * dword +6 zero, and the type word at +0x10 selects one of five static
  * costs (13500000/9000000/6000000/2500000/750000) written into dwords
- * +0x12 and +0xe. Also computes the global budget reference as
+ * +0x12 and +0x16. Also computes the global budget reference as
  * (160000000/100)*85 = 136000000. */
 void gpm2_init_tail_str26_costs(uint8_t *table, uint32_t *budget_out);
 
