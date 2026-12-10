@@ -29,3 +29,5 @@ Remaining controlled inside FUN_0050bcc0: the FUN_0045c0a0 mass-recompute driver
 - Keep harness seams only where the oracle genuinely lacks a path; manual release runs entirely through ordinary input: control id 0x21 releases the focused car, control id 0x06 cycles focus.
 - `python tools/verify.py --fast` must print `verification green` before commit; commit and push verified work.
 - Unrelated local untracked files stay outside commits: `.agents/`, `analysis/fun483730.asm`, `src/match/fn_0044ac50.c`, `verify-output.txt`.
+- KEY STRUCTURAL FACT: byte table 0x69f16c is NOT standalone - it is team-record-relative: 0x69f16c = team_records(0x69eb30) + 0x63c, so [team*3704 + attr*16 + x] is a per-team attribute table embedded in the 3704-byte team record stride. The init region 0x40fe63-0x40ff78 (same function family as the word69cefa init) references BOTH 0x69f16c and the static caps at 0x715f80 - decode that region first; it populates the bss table from static data.
+- Static caps at 0x715f80 (in .data, confirmed): 19 bytes = [16,16,16,16,16,16,16,16,16,16,7,6,16,7,7,6,2,6,2] - these bound the replacement-scan loop and feed byte69ced4=cap-1.
