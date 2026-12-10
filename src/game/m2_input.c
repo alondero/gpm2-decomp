@@ -14707,6 +14707,86 @@ static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t
                       team, seat, out.control_writes, branch);
 }
 
+/* FUN_00407a50 - team balance mutation used by the release penalty. */
+static int32_t gpm2_boot_team_balance407a50(int32_t team, int32_t amount) {
+    uint8_t *rec;
+    uint32_t current;
+    uint32_t negated;
+    if (team < 0 || team >= GPM2_TEAM_RECORD_SLOTS) return 3;
+    rec = gpm2_input.team_records[team];
+    current = (uint32_t)rec[0x9bc] | ((uint32_t)rec[0x9bd] << 8) |
+              ((uint32_t)rec[0x9be] << 16) | ((uint32_t)rec[0x9bf] << 24);
+    if (amount > 0 && current + (uint32_t)amount < current) {
+        memset(rec + 0x9bc, 0xff, 4);
+        return 2;
+    }
+    if (amount < 0) {
+        negated = (uint32_t)(-amount);
+        if (current < negated) {
+            memset(rec + 0x9bc, 0, 4);
+            return 3;
+        }
+    }
+    if (amount == 0) return 3;
+    current += (uint32_t)amount;
+    rec[0x9bc] = (uint8_t)current;
+    rec[0x9bd] = (uint8_t)(current >> 8);
+    rec[0x9be] = (uint8_t)(current >> 16);
+    rec[0x9bf] = (uint8_t)(current >> 24);
+    return current == 0 ? 3 : 0;
+}
+
+/* FUN_0052fb30 - qualifying FIA validation. Eligibility uses FUN_004a8dd0;
+ * low funds, a nonzero one-in-three roll or a computer-controlled team bypass
+ * the penalty. Otherwise the FIA resource is shown and FUN_00475390 records
+ * 10000 in ledger type 0x18 before subtracting it from the balance. The
+ * notification-window implementation remains controlled. */
+static int32_t gpm2_boot_manual_release_validation52fb30(int32_t focused) {
+    uint8_t *car = gpm2_input.race_cars[focused];
+    int32_t team = (int16_t)(car[0x24] | (car[0x25] << 8));
+    int32_t seat = car[0x26];
+    int32_t bits = 0;
+    int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &bits);
+    uint8_t *team_rec = team >= 0 && team < GPM2_TEAM_RECORD_SLOTS ? gpm2_input.team_records[team] : 0;
+    int32_t funds;
+    int32_t roll;
+    int32_t balance_result;
+    char title[128];
+    char body[256];
+    gpm2_input_tracef("race_manual_release52fb30_validation car=%d team=%d seat=%d eligible=%d bits=0x%x genuine=1",
+                      focused, team, seat, eligible, bits);
+    if (eligible != 0) return 1;
+    if (team_rec == 0) return 0;
+    funds = (int32_t)((uint32_t)team_rec[0x9bc] | ((uint32_t)team_rec[0x9bd] << 8) |
+                      ((uint32_t)team_rec[0x9be] << 16) | ((uint32_t)team_rec[0x9bf] << 24));
+    if (funds <= 10000) {
+        gpm2_input_tracef("race_manual_release52fb30_bypass reason=funds funds=%d genuine=1", funds);
+        return 1;
+    }
+    roll = (gpm2_msvc_rand(&gpm2_input.race_rng) * 3) / 0x7fff;
+    if (roll != 0) {
+        gpm2_input_tracef("race_manual_release52fb30_bypass reason=random roll=%d genuine=1", roll);
+        return 1;
+    }
+    if (team_rec[0xb] != 1) {
+        gpm2_input_tracef("race_manual_release52fb30_bypass reason=computer controlled=%u genuine=1", team_rec[0xb]);
+        return 1;
+    }
+    (void)gpm2_boot_resource_string(0x2404, title, sizeof(title));
+    (void)gpm2_boot_resource_string(0x3b6e, body, sizeof(body));
+    if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 == 0 &&
+        ((uint16_t)gpm2_input.word66e508 & 8u) == 0) {
+        gpm2_input_tracef("race_manual_release52fb30_dialog resource=0x3b6e title=0x2404 path=FUN_00531b40 controlled=1");
+    } else {
+        gpm2_input_tracef("race_manual_release52fb30_dialog resource=0x3b6e title=0x2404 path=FUN_0044d760 controlled=1");
+    }
+    gpm2_team_ledger_update(&gpm2_input.team_records[0][0], team, 0x18, 10000);
+    balance_result = gpm2_boot_team_balance407a50(team, -10000);
+    gpm2_input_tracef("race_manual_release52fb30_penalty team=%d ledgertype=0x18 amount=10000 result=%d genuine=1",
+                      team, balance_result);
+    return 0;
+}
+
 /* FUN_0052f410 lap-limit warning composition. The oracle selects the
  * session-name resource, resolves and trims the driver name, formats resource
  * 0x1bf5 as (driver, session-name), then enters FUN_0044d6d0 with style zero.
@@ -14877,6 +14957,10 @@ static void gpm2_boot_session_hub_action(void) {
             uint8_t *car = gpm2_input.race_cars[focused];
             int32_t state = car[6] | (car[7] << 8);
             int32_t participation = car[0x514];
+            if ((uint8_t)gpm2_input.byte66dc37 == 2u &&
+                gpm2_boot_manual_release_validation52fb30(focused) == 0) {
+                return;
+            }
             if (state == 0x87 || state == 0x82 || car[0x21] >= car[0x20]) {
                 gpm2_boot_manual_release_warning52f410(focused, car, state);
                 return;
@@ -17781,6 +17865,13 @@ static void gpm2_boot_team_records_init(void) {
     int32_t index;
     FILE *probe;
     memset(gpm2_input.team_records, 0, sizeof(gpm2_input.team_records));
+    {
+        static const uint8_t attribute_rows[20] = {
+            0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10,
+            0x07, 0x06, 0x10, 0x07, 0x07, 0x06, 0x02, 0x06, 0x02, 0x00
+        };
+        memcpy(gpm2_input.byte715f80, attribute_rows, sizeof(attribute_rows));
+    }
     gpm2_input.byte6b4756 = 0x3f;
     {
         static const uint8_t icon_values[10] = {0, 1, 2, 0xd, 0xe, 0xf, 0x1a, 0x1d, 0x23, 0x29};

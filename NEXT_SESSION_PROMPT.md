@@ -1,11 +1,11 @@
 # Next session
 
-Milestone 6 remains in progress. Last verified work removed the temporary controlled-player pre-release implementation. The manual-release lap-limit warning is now genuine: finished states or lap `+0x21 >= +0x20` format the oracle driver/resource text and return before positioning.
+Milestone 6 remains in progress. Last verified work integrated the manual-release lap-limit warning and qualifying FIA validation gate. `FUN_0052fb30` now uses genuine seat eligibility, bypass ordering, ledger type `0x18` and balance clamping; the suitability score and notification window remain controlled.
 
 ## Next milestone-6 target
 
-1. Implement type-two validation helper `FUN_0052fb30`, including FIA resource `0x3b6e`, penalty `FUN_00475390(team,0x18,10000)` and notification lane.
-2. Finish `FUN_0052f410` redraw/control tail and network packet lane.
+1. Finish `FUN_0052f410` redraw/control tail and network packet lane.
+2. Replace the controlled `FUN_00459eb0` suitability-score boundary and notification-window internals.
 3. Continue remaining `FUN_00486220` type-two/network preparation lanes.
 3. Preserve genuine qualifying evidence: 26 rows before detail cutoff, 23 rows copied into formation, driver 23 on pole.
 4. Rebuild `build/gpm2-boot.exe` after every C change, run focused tests serially, then `python tools/verify.py --fast`.

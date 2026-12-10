@@ -4200,6 +4200,7 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
         pytest.skip("supplied GPM2 asset directory not present")
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -4223,6 +4224,10 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
         lines = wait_for_trace(TRACE, "race_manual_release52f410", process, timeout=10)
         assert any(
             "race_manual_release52f410 car=0 seat=0 team=0 state=0x85 positioning=1 genuine=1" in line
+            for line in lines
+        ), lines[-80:]
+        assert any(
+            "race_manual_release52fb30_validation car=0 team=0 seat=0 eligible=1" in line
             for line in lines
         ), lines[-80:]
         post_mouse(hwnd, WM_MOUSEMOVE, 50, 410)
