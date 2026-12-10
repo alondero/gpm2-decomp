@@ -1745,9 +1745,10 @@ void gpm2_init_staff_seed_sentinels(uint8_t *staff_table) {
  * rows of the stride-6 seed table (buckets zero through eighteen with the
  * seven/eight and eleven/twelve read pairs swapped, which is unobservable in
  * the sum). Adds the sign-extended component word at +0x76, the word+4
- * characteristic of the track indexed by the team-record byte at +0x15,
- * flag bonuses from component word +0x14 - bits zero through eight adding
- * 8,3,5,2,2,5,7,3,8 - and the final constant 0xe8. */
+ * characteristic of the track-table entry indexed by the team-record byte
+ * at +5 (oracle read 0x69def4 + byte*32), flag bonuses from component word
+ * +0x14 - bits zero through eight adding 8,3,5,2,2,5,7,3,8 - and the final
+ * constant 0xe8. */
 
 /* Gate helper 0x49d1f0: threshold from component byte+2 scaled by twenty-five
  * plus 0x294, with ten added when the component word at +0x2a is six or twenty
@@ -1852,7 +1853,11 @@ int32_t gpm2_component_value(const uint8_t *component_table, const uint8_t *staf
     }
     value += (int16_t)(comp[0x76] | (comp[0x77] << 8));
     {
-        int32_t track = teamrec[0x15];
+        /* Oracle 0x45a0fe-0x45a127: team-record byte +5 times 32 selects
+         * the track-table entry; the signed word at entry +4 is added.
+         * The track table base is oracle 0x69def0 (stride 32), making the
+         * read address 0x69def4 + byte*32 exactly. */
+        int32_t track = teamrec[0x05];
         const uint8_t *tent = track_table + track * 32;
         value += (int16_t)(tent[0x04] | (tent[0x05] << 8));
     }

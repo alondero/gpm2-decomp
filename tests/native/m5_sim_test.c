@@ -244,9 +244,16 @@ static void test_component_value(void) {
     CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 7);
     comps[0x01] = 0;
     staff[4 + (16 + 1) * 6] = 0;
-    /* Team-record byte +0x15 selects the track; word+4 of track zero adds. */
+    /* Team-record byte +5 times 32 selects the track-table entry and its
+     * word+4 is added (oracle read 0x69def4 + byte*32); byte +0x15 must not
+     * influence the selection. */
     tracks[0x04] = 30;
     CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 30);
+    teamrecs[0x05] = 1;
+    teamrecs[0x15] = 2;
+    tracks[0x24] = 11;
+    tracks[0x44] = 99;
+    CHECK(gpm2_component_value(comps, staff, teamrecs, tracks, 0, 0) == 0xe8 + 11);
 }
 
 static void test_season_calendar(void) {

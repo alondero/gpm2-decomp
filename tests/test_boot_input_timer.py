@@ -3318,7 +3318,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_eligibility eligible=26 rejected=13 car0state=0 car0part=0 car1part=0 car2state=142 car2part=100 genuine=1",
             "race_seat_mapping result=1 teams=13 rotations=39 writes=39 team0=0,1,-1 genuine=FUN_00526e60",
-            "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-513 target=FUN_004952d0 genuine=1",
+            "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-382 target=FUN_004952d0 genuine=1",
             "race_weekend_prepare FUN_00486220 controlled=1",
             "race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=0 team=0 car=0 byte661100=9 genuine=1",
             "race_system_menu FUN_00523150 reset=0 menu=0 separator=0 genuine=1",
@@ -4226,10 +4226,11 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
             "race_manual_release52f410 car=0 seat=0 team=0 state=0x85 positioning=1 genuine=1" in line
             for line in lines
         ), lines[-80:]
-        assert any(
-            "race_manual_release52fb30_validation car=0 team=0 seat=0 eligible=1" in line
-            for line in lines
-        ), lines[-80:]
+        validation = next(
+            line for line in lines
+            if "race_manual_release52fb30_validation car=0 team=0 seat=0 eligible=1" in line
+        )
+        assert " score=633 " in validation, validation
         assert sum("session_sim_start FUN_004875c0" in line for line in lines) >= 2
         assert sum("race_window_activation4f7d80" in line for line in lines) >= 2
         assert any("race_release_controls484bc0 car=0 rows=4" in line for line in lines)
@@ -4508,6 +4509,13 @@ def pump_qualifying_to_complete_table(process, hwnd):
                 press_enter(hwnd, 0.1)
                 player_messages_seen += 1
             if "count=26" in pump_text:
+                # End at a quantized sim point: the 26th insertion can appear
+                # mid-chunk, so pump one final fixed chunk before returning.
+                # Otherwise End Session lands at a wall-clock-dependent lap
+                # position and the copied grid outcome oscillates run to run.
+                for _ in range(200):
+                    post_key(hwnd, 0x113, 1)
+                _time.sleep(0.1)
                 return
         if process.poll() is not None:
             pytest.fail("boot process exited before qualifying reached the complete 26-car table")
@@ -4546,7 +4554,11 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
     assert sum("race_release tick=" in line for line in lines) == 24
     assert sum("race_manual_release52f410 car=" in line for line in lines) >= 2
-    assert "session_prepare_copy FUN_00487020 rows=23 byte645dda=23 pole_driver638ba7=23" in joined
+    # Anchors follow the genuine suitability threshold word 0x69cefa=600 (oracle
+    # write at 0x42d87a) reaching race scoring. The pump ends at a quantized sim
+    # point - without that the copied grid oscillated run to run because End
+    # Session landed at wall-clock-dependent lap positions.
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
@@ -4563,7 +4575,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
             "formation_timer_restore FUN_0049d850 x=50 y=360 width=580 height=26",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=23 team=0 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=0 team=1 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )

@@ -5785,14 +5785,14 @@ static void gpm2_boot_car_menu_row2_action(void) {
                  * the oracle record base is 0x6b4780 - fourteen bytes
                  * before the shell component base - so rec[-] indexing
                  * mirrors the oracle addressing exactly. Fifteen part-type
-                 * bytes at rec[0..14] index the runtime part-stat table
-                 * (type times three plus slot times 0x30 words, flat zeros
-                 * in this shell model), plus the signed word at rec+0x76,
-                 * plus the team-byte-indexed driver word (team record +5
-                 * times 32 into the flat table), plus nine constants gated
-                 * by bits zero through eight of the parts word at rec+0x14
-                 * and a final 0xe8 base. The result writes the component
-                 * word at +0x60. */
+                 * bytes at rec[0..14] index the stride-6 seed table at
+                 * oracle 0x6b2254 (type plus slot times sixteen entries,
+                 * signed word at entry bytes 0-1), plus the signed word at
+                 * rec+0x76, plus the track-table word+4 indexed by team
+                 * record byte +5 times 32 (oracle read 0x69def4 + byte*32),
+                 * plus nine constants gated by bits zero through eight of
+                 * the parts word at rec+0x14 and a final 0xe8 base. The
+                 * result writes the component word at +0x60. */
                 static const int32_t bitcost[9] = {8, 3, 5, 2, 2, 5, 7, 3, 8};
                 uint8_t *rec = comp - 0x14;
                 uint8_t *teamrec2 = &gpm2_input.team_records[gpm2_input.dword69c994][0];
@@ -5800,12 +5800,12 @@ static void gpm2_boot_car_menu_row2_action(void) {
                 int32_t slot;
                 int32_t bit;
                 int32_t partsword = rec[0x14] | (rec[0x15] << 8);
-                int16_t driverword = (int16_t)(gpm2_input.driver_stat_table[(teamrec2[5] << 5) & 0x1fff] |
-                                               (gpm2_input.driver_stat_table[((teamrec2[5] << 5) & 0x1fff) + 1] << 8));
+                int16_t driverword = (int16_t)(gpm2_input.track_table[(teamrec2[5] << 5) + 4] |
+                                               (gpm2_input.track_table[(teamrec2[5] << 5) + 5] << 8));
                 for (slot = 0; slot < 15; slot++) {
                     int32_t parttype = rec[slot];
-                    sum += (int16_t)(gpm2_input.part_stat_table[(parttype * 3 + slot * 0x30) * 2] |
-                                     (gpm2_input.part_stat_table[(parttype * 3 + slot * 0x30) * 2 + 1] << 8));
+                    const uint8_t *seedent = &gpm2_input.staff_seed_table[4 + (parttype + slot * 16) * 6];
+                    sum += (int16_t)(seedent[0] | (seedent[1] << 8));
                 }
                 sum += (int16_t)(rec[0x76] | (rec[0x77] << 8));
                 sum += driverword;
@@ -10043,10 +10043,11 @@ static int32_t gpm2_boot_driver_sentinel_scan(int32_t team, int32_t driver);
  * FUN_00459eb0 suitability score below word 0x69cefa sets bit 0x10000000
  * and clears eligibility. The score helper is a controlled boundary in
  * this increment (modelled as passing); loop logic is genuine. */
-static int32_t gpm2_boot_seat_eligibility(int32_t team, int32_t seat, int32_t *out) {
+static int32_t gpm2_boot_seat_eligibility(int32_t team, int32_t seat, int32_t *out, int32_t *score_out) {
     int32_t i;
     int32_t eligible;
     uint32_t bits;
+    int32_t score;
     uint16_t w = (uint16_t)(gpm2_input.seat_records[team][seat][0x14] |
                             (gpm2_input.seat_records[team][seat][0x15] << 8));
     w &= (uint16_t)gpm2_input.word69cefc;
@@ -10062,9 +10063,23 @@ static int32_t gpm2_boot_seat_eligibility(int32_t team, int32_t seat, int32_t *o
             bits |= (uint32_t)(1 << (i + 9));
         }
     }
-    /* FUN_00459eb0 suitability score - controlled, modelled as passing. */
-    gpm2_input_tracef("seat_eligibility_score team=%d seat=%d target=FUN_00459eb0 controlled=1", team, seat);
+    /* FUN_00459eb0 suitability score over the 0x6b4780 seat-record backing:
+     * genuine composition. Below word 0x69cefa the oracle sets bit
+     * 0x10000000 and clears eligibility. */
+    score = gpm2_component_value(&gpm2_input.seat_records[0][0][0],
+                                 &gpm2_input.staff_seed_table[0],
+                                 &gpm2_input.team_records[0][0],
+                                 &gpm2_input.track_table[0], team, seat);
+    if (score < (int32_t)gpm2_input.word69cefa) {
+        eligible = 0;
+        bits |= 0x10000000;
+    }
+    gpm2_input_tracef("seat_eligibility_score team=%d seat=%d score=%d threshold=%d genuine=1",
+                      team, seat, score, (int32_t)gpm2_input.word69cefa);
     *out = (int32_t)bits;
+    if (score_out != 0) {
+        *score_out = score;
+    }
     return eligible;
 }
 
@@ -14838,15 +14853,16 @@ static int32_t gpm2_boot_manual_release_validation52fb30(int32_t focused) {
     int32_t team = (int16_t)(car[0x24] | (car[0x25] << 8));
     int32_t seat = car[0x26];
     int32_t bits = 0;
-    int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &bits);
+    int32_t score = 0;
+    int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &bits, &score);
     uint8_t *team_rec = team >= 0 && team < GPM2_TEAM_RECORD_SLOTS ? gpm2_input.team_records[team] : 0;
     int32_t funds;
     int32_t roll;
     int32_t balance_result;
     char title[128];
     char body[256];
-    gpm2_input_tracef("race_manual_release52fb30_validation car=%d team=%d seat=%d eligible=%d bits=0x%x genuine=1",
-                      focused, team, seat, eligible, bits);
+    gpm2_input_tracef("race_manual_release52fb30_validation car=%d team=%d seat=%d eligible=%d bits=0x%x score=%d genuine=1",
+                      focused, team, seat, eligible, bits, score);
     if (eligible != 0) return 1;
     if (team_rec == 0) return 0;
     funds = (int32_t)((uint32_t)team_rec[0x9bc] | ((uint32_t)team_rec[0x9bd] << 8) |
@@ -17382,7 +17398,7 @@ static void gpm2_boot_calendar_build_start(void) {
              * eligibility one means the seat is FREE and needs no event.
              * Append argument order byte-matched to 0x4a8c47-0x4a8c5b:
              * (0xa, team, 2, 0xa, seat, mask, -1). */
-            int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &avail);
+            int32_t eligible = gpm2_boot_seat_eligibility(team, seat, &avail, 0);
             int32_t args[7] = {0xa, 0xa, seat, avail, -1, 0, 0};
             gpm2_input_tracef("calendar_build_seat team=%d seat=%d eligible=%d avail=%x resolve=FUN_004417d0 controlled=1",
                               team, seat, eligible, avail);
@@ -17983,6 +17999,14 @@ static void gpm2_boot_team_records_init(void) {
         };
         memcpy(gpm2_input.byte715f80, attribute_rows, sizeof(attribute_rows));
     }
+    /* Oracle FUN_0042cc20 at 0x42d842-0x42d882: the nineteen per-attribute
+     * preference bytes are cap-minus-one, the occupancy mask word is 0x1df
+     * and the suitability threshold word is 0x258. */
+    for (index = 0; index < 0x13; index++) {
+        gpm2_input.byte69ced4[index] = (int8_t)(gpm2_input.byte715f80[index] - 1);
+    }
+    gpm2_input.word69cefc = 0x1df;
+    gpm2_input.word69cefa = 0x258;
     gpm2_input.byte6b4756 = 0x3f;
     {
         static const uint8_t icon_values[10] = {0, 1, 2, 0xd, 0xe, 0xf, 0x1a, 0x1d, 0x23, 0x29};
