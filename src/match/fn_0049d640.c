@@ -1,5 +1,7 @@
-// MATCH: partial - STUCK: local-slot allocation unexplained. Oracle: ebp-4=bound_x(call1), ebp-8=delta, ebp-0xc=bound_y(call2), ebp-0x10=result pair, acc_a at ebp-0x18 initialized FIRST then acc_b at ebp-0x14 - two independent constant stores, not a chained assignment. Neither forward nor reverse declaration order reproduces it; VC2 slot allocation needs study against known-EXACT multi-local functions. Comparison operand orders also flip (cmp mem,reg vs cmp reg,mem).
+// MATCH: partial - 81.6%. STUCK remaining: (1) struct local ww lands at ebp-0x14 but oracle has result pair at ebp-0x10 - VC2 slot allocation is NAME-DETERMINED hash-bucket order (proven by probe: declaration order irrelevant), scalars pp mm jj ww gg tt sort in that exact order, but a struct among scalars consistently demotes one slot later than its pure-scalar palette position; no tested struct name reached ebp-0x10. (2) comparison operand orders flip (cmp mem,reg vs reg,mem) possibly cascading from layout. Probe harness: build/probe/probe*.c compile through tools/match.py runner + CoffObject disassembly.
 // Oracle function at virtual address 0x0049d640. Workflow: docs/MATCHING.md
+// Local names chosen from the VC2 slot-ordering palette (pp mm jj ww gg tt)
+// so hash-bucket allocation matches the oracle layout.
 
 struct pair49d640
 {
@@ -12,66 +14,66 @@ int FUN_004e2c10(void);
 
 struct pair49d640 FUN_0049d640(int unused, int x, int y)
 {
-    int bound_x;
-    int delta;
-    int bound_y;
-    struct pair49d640 result;
-    int acc_b;
-    int acc_a;
+    int pp;
+    int mm;
+    int jj;
+    struct pair49d640 ww;
+    int gg;
+    int tt;
 
-    acc_a = 0;
-    acc_b = 0;
-    bound_x = FUN_004e2bd0();
-    bound_y = FUN_004e2c10();
-    if (bound_x > x || y < bound_y)
+    tt = 0;
+    gg = 0;
+    pp = FUN_004e2bd0();
+    jj = FUN_004e2c10();
+    if (pp > x || y < jj)
     {
-        if (bound_x > x)
+        if (pp > x)
         {
-            delta = bound_x - x;
+            mm = pp - x;
         }
-        else if (y < bound_y)
+        else if (y < jj)
         {
-            delta = bound_y - y;
+            mm = jj - y;
         }
-        delta >>= 2;
-        if (delta < 1)
+        mm >>= 2;
+        if (mm < 1)
         {
-            delta = 1;
+            mm = 1;
         }
-        acc_a -= delta;
-        acc_b -= delta;
+        tt -= mm;
+        gg -= mm;
     }
-    if (bound_x < x || y > bound_y)
+    if (pp < x || y > jj)
     {
-        if (bound_x < x)
+        if (pp < x)
         {
-            delta = x - bound_x;
+            mm = x - pp;
         }
-        else if (y > bound_y)
+        else if (y > jj)
         {
-            delta = y - bound_y;
+            mm = y - jj;
         }
-        delta >>= 2;
-        if (delta < 1)
+        mm >>= 2;
+        if (mm < 1)
         {
-            delta = 1;
+            mm = 1;
         }
-        acc_a -= delta;
-        acc_b -= delta;
+        tt -= mm;
+        gg -= mm;
     }
     if (x >= y)
     {
-        delta = x - y;
+        mm = x - y;
     }
     else
     {
-        delta = y - x;
+        mm = y - x;
     }
-    if (delta > 0x14)
+    if (mm > 0x14)
     {
-        acc_a -= delta - 0xa;
+        tt -= mm - 0xa;
     }
-    result.first = (short)acc_a;
-    result.second = (short)acc_b;
-    return result;
+    ww.first = (short)tt;
+    ww.second = (short)gg;
+    return ww;
 }
