@@ -14218,7 +14218,20 @@ static void gpm2_boot_race_start_go(void) {
      * FUN_005329d0 when the network primary is nonzero. The lower transport
      * remains a controlled boundary. */
     if (gpm2_input.dword57b2ee != 0) {
-        gpm2_input_tracef("race_start_networkhead FUN_005329d0 type=0x73 controlled=send");
+        /* The oracle invokes FUN_005329d0 directly here, bypassing the
+         * FUN_00532960 freeze/session/bit-8 gate. The send composition is
+         * genuine; the lower transport remains a counted boundary. */
+        gpm2_race_action_message_in_t message_in;
+        gpm2_race_action_message_out_t message_out;
+        int32_t send_result;
+        memset(&message_in, 0, sizeof(message_in));
+        memset(&message_out, 0, sizeof(message_out));
+        message_in.car_records = &gpm2_input.race_cars[0][0];
+        message_in.car_count = GPM2_RACE_CAR_COUNT;
+        send_result = gpm2_race_action_message(0, 0, 0x73, 0, 0,
+                                               &message_in, &message_out);
+        gpm2_input_tracef("race_start_networkhead FUN_005329d0 type=0x73 result=%d sends=%d controlled=transport",
+                          send_result, message_out.send_calls);
     }
     /* FUN_0050bd90 genuine: in the single-player lane the team word copies
      * word 0x6dc7e0 and the focus resolution runs for that team. The network
