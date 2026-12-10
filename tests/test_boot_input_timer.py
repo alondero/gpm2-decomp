@@ -2661,6 +2661,7 @@ def test_menu2_row0_championship_scan(boottrace_process):
         lines,
         [
             "menu2_dispatch FUN_004e8470 row=0",
+            "menu2_file file=general.edy dest=6dc704 offset=0 size=0x7bc0 result=1 genuine=FUN_00403340",
             "menu2_row0 target=FUN_004e9040 scan=FUN_004e9dd0 count=",
             "menu2_row0_create key=0x400d x=570 y=409",
             "menu2_row0_create key=0x4025 x=430 y=409",
@@ -3241,6 +3242,7 @@ def test_rules_infringement_writer_enables_conditional_transport_screen(boot_exe
             "calendar_append FUN_004c3c40 slot=0 type=1 subject=0 context=1 count=1",
             "calendar_event cursor=0 type=1 subject=0 context=1 case=0",
             "choice_event_entry FUN_004c4720 type=1 args0=2",
+            "choice_event_file file=scruits.edy dest=6dc704 offset=0 size=0x2940 result=1 genuine=FUN_00403340",
             "choice_event_control index=1 key=16397 image=1 left=570 top=409 right=630 bottom=453",
             "choice_event_control index=2 key=97 image=3 left=500 top=409 right=560 bottom=453",
             "choice_event_ready",

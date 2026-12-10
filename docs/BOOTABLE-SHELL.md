@@ -374,3 +374,7 @@ MESSAGE-HISTORY DISPLAY HEAD INTEGRATED - the running race-frame clock now invok
 ## Team-menu asset file loads (genuine)
 
 The team-menu dispatcher `FUN_00412a50` and its row entries now perform the oracle `FUN_00403340` file loads genuinely: the dispatcher prelude loads `persbutt.edy` (0x6720 bytes) into the career stream base after the byte-`0x6dd4f8`=11 write and the career-pointer copy; row four (`FUN_00413200`, byte-pinned full body) loads `persbutt.edy` 0x5280 bytes into the career stream base and `flagpics.edy` 0xc004 bytes into the graphics memory base (oracle `dword 0x6f7344`, allocation index five); row five (`FUN_0041a990` head) loads `general.edy` 0x7bc0 bytes into the career stream base before the `FUN_0041a8f0` scan. The trace markers naming `dest=0x715cXX` were corrected - those addresses are the oracle filename-string locations, not destinations. Executable coverage clicks each dropdown row end to end and proves `result=1` for every load. Oracle bytes for all three functions were already pinned in `tests/test_community_claims.py`.
+
+## Menu-two and choice-event asset file loads (genuine)
+
+The menu-two dispatcher `FUN_004e8470` prelude now loads `general.edy` (0x7bc0 bytes) into the career stream base through genuine `FUN_00403340`, and the choice-event entry `FUN_004c4720` loads `scruits.edy` (0x2940 bytes) into the career stream after its queue-type resolution. Both oracle heads verified byte-by-byte against the pinned executable; executable coverage proves `result=1` for each load end to end.

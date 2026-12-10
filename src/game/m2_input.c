@@ -8411,7 +8411,16 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
 static void gpm2_boot_menu2_dispatch(int32_t row) {
     gpm2_input_tracef("menu2_dispatch FUN_004e8470 row=%d", row);
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
-    gpm2_input_tracef("menu2_prelude copy6dc704=%u copy71aff8 size=0x7bc0 controlled=1", gpm2_input.dword6dc704);
+    {
+        /* FUN_004e8470 oracle head: after the career-pointer copy the
+         * dispatcher loads general.edy 0x7bc0 bytes into the career stream
+         * base through genuine FUN_00403340 - 0x71aff8 is the oracle
+         * filename-string location, not the destination. */
+        uint8_t *career_stream = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+        int32_t result = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "general.edy", career_stream, 0x7bc0) : 0;
+        gpm2_input_tracef("menu2_prelude copy6dc704=%u", gpm2_input.dword6dc704);
+        gpm2_input_tracef("menu2_file file=general.edy dest=6dc704 offset=0 size=0x7bc0 result=%d genuine=FUN_00403340", result);
+    }
     gpm2_input.dword69c994 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
     if (row == 0) {
         int32_t scan = gpm2_boot_championship_scan();
@@ -17257,7 +17266,15 @@ static void gpm2_boot_choice_event_entry(void) {
     }
     args0 = gpm2_boot_calendar_event_arg(0);
     gpm2_input_tracef("choice_event_entry FUN_004c4720 type=%d args0=%d", type, args0);
-    gpm2_input_tracef("choice_event_assets file=scruits.edy bytes=0x2940 target=FUN_00403340 controlled=1");
+    {
+        /* FUN_004c4720 oracle head: after the queue-type resolution the
+         * entry loads scruits.edy 0x2940 bytes into the career stream base
+         * (dword 0x6dc704) through genuine FUN_00403340 - 0x7198ec is the
+         * oracle filename-string location, not the destination. */
+        uint8_t *career_stream = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+        int32_t result = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "scruits.edy", career_stream, 0x2940) : 0;
+        gpm2_input_tracef("choice_event_file file=scruits.edy dest=6dc704 offset=0 size=0x2940 result=%d genuine=FUN_00403340", result);
+    }
     gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, "FUN_004c47e0",
                             gpm2_boot_choice_event_action, "FUN_004c54d0",
                             gpm2_input_noop, "FUN_00407550", 0);

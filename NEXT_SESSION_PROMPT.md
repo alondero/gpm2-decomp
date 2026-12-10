@@ -2,6 +2,8 @@
 
 Milestone 6 remains in progress. Last verified work (this session, five slices): the FUN_0050bcc0 race start-go chain completed at oracle ordering - KillTimer head, genuine type-0x73 network head send, FUN_0050c2f0 setup copy, genuine FUN_00518b90 asset file loads (tmprace/phasebut/general/racebutt/slidebar/carcrash .edy through real file reads), genuine FUN_00523150 system-menu tail, genuine FUN_0050bd90 network lane per-player loop - plus oracle byte pins for FUN_0050bcc0/FUN_0050c2f0 locked into test_community_claims.py, and genuine team-menu file loads: the FUN_00412a50 dispatcher prelude loads persbutt.edy 0x6720, FUN_00413200 row four loads persbutt.edy 0x5280 + flagpics.edy 0xc004 (graphics base, allocation index five), FUN_0041a990 row five loads general.edy 0x7bc0, all through the real loader with executable result=1 evidence. Key correction: the old trace markers naming dest=0x715cXX were wrong - those VAs are oracle filename-string locations (persbutt.edy/flagpics.edy/general.edy), not destinations.
 
+Also genuine now: menu2 dispatcher FUN_004e8470 general.edy 0x7bc0 load and choice-event FUN_004c4720 scruits.edy 0x2940 load, both with executable result=1 evidence.
+
 Remaining controlled inside FUN_0050bcc0: the FUN_0045c0a0 mass-recompute driver and the setup-table interactive producer.
 
 ## FUN_0045c0a0 decode notes (multi-session target, 1189 insns, ends 0x45d3d3)
