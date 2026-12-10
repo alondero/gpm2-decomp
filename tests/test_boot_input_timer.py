@@ -5311,6 +5311,10 @@ def test_team_menu_row0_entry_prelude(boottrace_process):
             "team_menu_entry FUN_0041b090 mode=4",
             "team_menu_aggregate FUN_0041e2a0 rows=7 written=42",
             "team_menu_lookup team=0 result=0 target=FUN_00441650",
+            "team_menu_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
+            "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
+            "control_setup4508f0_complete icons=10 hit=9999",
         ],
     )
 

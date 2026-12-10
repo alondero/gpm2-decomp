@@ -7830,7 +7830,13 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
         gpm2_input_tracef("team_menu_create index=%d key=16411 x=570 y=359 image=9", index);
         index = gpm2_input_control_create_core(0, "", 230, 100, 2, 0, 1, 7, 0);
         gpm2_input_tracef("team_menu_create index=%d key=0 x=230 y=100 image=7 keyindex=1", index);
-        gpm2_input_tracef("team_menu_finish target=FUN_0044ead0 mode10create=FUN_004508b0 statloop=FUN_0041d970 controlled=1");
+        if ((int32_t)gpm2_input.word645d02 != 0xa) {
+            gpm2_input_tracef("team_menu_finish FUN_004508f0 y=21 flags=0");
+            gpm2_input_control_setup4508f0(0x15, 0);
+        } else {
+            gpm2_input_tracef("team_menu_finish FUN_004508b0 skipped mode10=1");
+        }
+        gpm2_input_tracef("team_menu_activate FUN_0044ead0 callback=FUN_0041b640 statloop=FUN_0041d970 controlled=1");
     }
     gpm2_input_tracef("team_menu_ready mode=11");
 }
