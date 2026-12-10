@@ -1420,7 +1420,7 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
         [
             "car_internals_action FUN_00455820 active=1",
             "car_internals_teamswitch FUN_0045ebd0",
-            "car_internals_teamswitch_loadstring resource=6850 controlled=1",
+            "car_internals_teamswitch_titleresource resource=0x1ac2 result=25",
             "car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0",
             "panel_open FUN_00405b30 width=320 height=384 flags=0 left=160 top=50 mode=10 selector=9999",
             "car_internals_teamswitch_row team=0 row=0 key=49 type=4 left=178 top=100 right=462 bottom=118",
@@ -1429,6 +1429,7 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
             "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
         ],
     )
+    assert any("panel_open FUN_00405b30 width=320 height=384 flags=0 left=160 top=50 mode=10 selector=9999 title=CAR DESIGNS FOR ALL TEAMS" in line for line in lines), lines
     assert any("panel_standard_resource FUN_00405c90 resource=0x12f0 result=2" in line for line in lines), lines
     assert any("panel_standard_resource FUN_00405c90 resource=0x12f1 result=6" in line for line in lines), lines
     assert any("panel_standard_buttons FUN_00405c90 mode=2 first=0 second=1" in line for line in lines), lines
@@ -5988,6 +5989,8 @@ def test_car_menu_row5_case2_helper_panel(boottrace_process):
     assert "key=98" in creation_lines[1], creation_lines
     assert any("panel_standard_resource FUN_00405c90 resource=0x12f0 result=2" in line for line in lines), lines
     assert any("panel_standard_buttons FUN_00405c90 mode=1 first=0 second=9999" in line for line in lines), lines
+    assert any("car_menu_row5_helper_titleresource resource=0x2432 result=10" in line for line in lines), lines
+    assert any("panel_open FUN_00405b30 width=320 height=224 flags=0 left=160 top=50 mode=10 selector=9999 title=FACILITIES" in line for line in lines), lines
     assert any("car_menu_row5_helper_resource resource=0x2772 result=5" in line for line in lines), lines
     assert_ordered(
         lines,

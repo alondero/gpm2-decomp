@@ -431,6 +431,7 @@ typedef struct {
     /* The 0x6b4780-region per-seat records: stride 144 per seat,
      * 432 per team - distinct from the flat driver_records array. */
     uint8_t seat_records[13][3][144];
+    char panel_title713d00[0x50];
     uint8_t byte7153fc;
     int32_t calendar_slots[15][5];
     uint8_t byte6dc708;
@@ -4381,16 +4382,41 @@ static void gpm2_input_control_flag_or1(int32_t index, const char *trace_prefix)
     gpm2_input_tracef("%s FUN_00450010 index=%d", trace_prefix, index);
 }
 
+/* FUN_00411bf0 in-place text normalization. ASCII bytes pass through the
+ * oracle toupper import; high bytes keep their value except for the oracle's
+ * four indexed substitutions in the signed -28..-4 table range. */
+static void gpm2_boot_text_normalize411bf0(char *text) {
+    while (*text != 0) {
+        uint8_t value = (uint8_t)*text;
+        if (value > 0x7f) {
+            int32_t index = (int8_t)value + 28;
+            if (index == 0) {
+                value = 0xc4;
+            } else if (index == 5) {
+                value = 0xc9;
+            } else if (index == 18) {
+                value = 0xd6;
+            } else if (index == 24) {
+                value = 0xdc;
+            }
+        } else {
+            value = (uint8_t)toupper(value);
+        }
+        *text++ = (char)value;
+    }
+}
+
 /* FUN_00405b30 panel owner entry. The oracle saves the current mode byte
  * from 0x7153fc into 0x6e8b00, zeroes the panel count, flags and auxiliary
  * state, writes the selector sentinel 9999, stores the draw/action callbacks,
- * copies the title, rounds the width and height arguments down to 32-pixel
+ * copies the title into the 0x50-byte buffer at 0x713d00 and normalizes it
+ * through FUN_00411bf0, rounds the width and height arguments down to 32-pixel
  * units, then positions the panel: flags bit 1 forces x 40, flags bit 2
  * right-aligns at 600 - width, otherwise the panel is centred at
  * (640 - width) / 2 with y base 50; flags bit 0 overrides everything with
  * the full-screen rectangle x 16, y 32, width 608, height 416. The mode
  * byte becomes 10 and, unless flags bit 3 is set, FUN_00408280(1) runs. */
-static void gpm2_boot_panel_open(int32_t width_arg, int32_t height_arg, uint32_t flags) {
+static void gpm2_boot_panel_open(const char *title, int32_t width_arg, int32_t height_arg, uint32_t flags) {
     int32_t width = width_arg & (int32_t)0xffffffe0;
     int32_t height = height_arg & (int32_t)0xffffffe0;
     int32_t left;
@@ -4408,14 +4434,20 @@ static void gpm2_boot_panel_open(int32_t width_arg, int32_t height_arg, uint32_t
         width = 0x260;
         height = 0x1a0;
     }
+    if (title == 0) {
+        title = "";
+    }
+    strncpy(gpm2_input.panel_title713d00, title, sizeof(gpm2_input.panel_title713d00) - 1);
+    gpm2_input.panel_title713d00[sizeof(gpm2_input.panel_title713d00) - 1] = 0;
+    gpm2_boot_text_normalize411bf0(gpm2_input.panel_title713d00);
     gpm2_input.panel_origin_x = left;
     gpm2_input.panel_origin_y = top;
     gpm2_input.panel_width_6f734c = width;
     gpm2_input.panel_height_6e9330 = height;
     gpm2_input.panel_flags71508c = 0;
     gpm2_boot_panel_mode_write10();
-    gpm2_input_tracef("panel_open FUN_00405b30 width=%d height=%d flags=%u left=%d top=%d mode=10 selector=9999",
-                      width, height, flags, left, top);
+    gpm2_input_tracef("panel_open FUN_00405b30 width=%d height=%d flags=%u left=%d top=%d mode=10 selector=9999 title=%s",
+                      width, height, flags, left, top, gpm2_input.panel_title713d00);
     if ((flags & 8) == 0) {
         gpm2_boot_helper408280(1);
     }
@@ -4798,7 +4830,7 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     gpm2_input.panel_pressed_state = 0;
     gpm2_input.panel_action_callback = gpm2_boot_car_internals_part_detail_action;
     gpm2_input.panel_action_name = "FUN_0045ad50";
-    gpm2_boot_panel_open(0x140, 0x180, 0);
+    gpm2_boot_panel_open("", 0x140, 0x180, 0);
     gpm2_input_tracef("car_internals_part_detail_panel FUN_00405b30 width=%d height=%d left=%d top=%d",
                       gpm2_input.panel_width_6f734c, gpm2_input.panel_height_6e9330,
                       gpm2_input.panel_origin_x, gpm2_input.panel_origin_y);
@@ -4916,8 +4948,15 @@ static void gpm2_boot_car_internals_teamswitch(void) {
     int32_t viewed = (int32_t)gpm2_input.dword69c994;
     int32_t row = 0;
     int32_t team;
+    char panel_title[256];
+    int32_t title_result = 0;
     gpm2_input_tracef("car_internals_teamswitch FUN_0045ebd0");
-    gpm2_input_tracef("car_internals_teamswitch_loadstring resource=6850 controlled=1");
+    panel_title[0] = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        title_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                     0x1ac2, panel_title, sizeof(panel_title));
+    }
+    gpm2_input_tracef("car_internals_teamswitch_titleresource resource=0x1ac2 result=%d", title_result);
     gpm2_input.teamswitch_original68040c = gpm2_input.dword69c994;
     memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
     gpm2_input.panel_count = 0;
@@ -4928,7 +4967,7 @@ static void gpm2_boot_car_internals_teamswitch(void) {
     gpm2_input.panel_action_name = "FUN_0045efe0";
     gpm2_boot_panel_mode_write10();
     gpm2_input_tracef("car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0");
-    gpm2_boot_panel_open(0x140, 0x180, 0);
+    gpm2_boot_panel_open(panel_title, 0x140, 0x180, 0);
     gpm2_input.panel_flags71508c = 0x24;
     gpm2_panel_standard_buttons_405c90(2);
     for (team = 0; team < 14; ++team) {
@@ -6815,9 +6854,17 @@ static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_na
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
     gpm2_input.panel_input_state = 0;
     gpm2_input.panel_pressed_state = 0;
+    char panel_title[256];
+    int32_t title_result = 0;
     gpm2_input.panel_action_callback = action;
     gpm2_input.panel_action_name = action_name;
-    gpm2_boot_panel_open(0x140, 0xe0, 0);
+    panel_title[0] = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        title_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                     0x2432, panel_title, sizeof(panel_title));
+    }
+    gpm2_input_tracef("car_menu_row5_helper_titleresource resource=0x2432 result=%d", title_result);
+    gpm2_boot_panel_open(panel_title, 0x140, 0xe0, 0);
     gpm2_input_tracef("car_menu_row5_helper_panel FUN_00405b30 width=320 height=224 draw=%s action=%s",
                       draw_name, action_name);
     gpm2_panel_standard_buttons_405c90(1);
@@ -6924,7 +6971,7 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
     gpm2_input.panel_action_callback = digit ? gpm2_boot_car_menu_row4_digitpanel_action
                                              : gpm2_boot_car_menu_row4_letterpanel_action;
     gpm2_input.panel_action_name = digit ? "FUN_00415b20" : "FUN_0046a030";
-    gpm2_boot_panel_open(0x100, 0xd8, 0);
+    gpm2_boot_panel_open("", 0x100, 0xd8, 0);
     gpm2_input_tracef("car_menu_row4_clickpanel_panel FUN_00405b30 width=256 height=216 draw=%s action=%s",
                       digit ? "FUN_004159b0" : "FUN_00469f20",
                       digit ? "FUN_00415b20" : "FUN_0046a030");
@@ -10571,7 +10618,7 @@ static void gpm2_boot_command_popup_open405b30(void) {
     gpm2_input.panel_action_callback = gpm2_boot_command_popup_action518200;
     gpm2_input.panel_action_name = "FUN_00518200";
     gpm2_input.panel_flags71508c = 0;
-    gpm2_boot_panel_open(0, 0, 1);
+    gpm2_boot_panel_open("", 0, 0, 1);
     gpm2_input.panel_flags71508c |= 0x20;
     first = gpm2_panel_create_row_406630(0, 0, 0, 0x280, 0x1cc);
     if (first >= 0 && first < gpm2_input.panel_count) {
