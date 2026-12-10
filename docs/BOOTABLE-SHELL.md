@@ -174,7 +174,7 @@ Remaining race-loop seams are still substantial: lower network object/transport 
 5. Timer 12/tool-help cleanup inside `FUN_00451550`, mode-2 cleanup in `FUN_00407730`, screen-specific active-sheet population, the full default career-state initialization in `FUN_0042b4e0`, full quick team career-record mutation, other downstream post-menu destination interactions and the exact attract credit-string count remain controlled or incomplete.
 6. The FLI frame/chunk decoder is still absent. The current boundary proves input, timer and completion ownership but not visuals.
 7. Modes 2, 10 and 12 remain distinct oracle paths and must not be collapsed into mode 11. The complete timer-1 mode jump table is not yet reconstructed.
-8. The exact outer modal-forwarding condition involving `DAT_005b03ec` remains unproven.
+8. `DAT_005b03ec` is now understood as the media-loop ownership flag rather than a missing completion input: `FUN_004ed300` clears it when opening playback, the outer `FUN_004ed570` command-media wrapper sets it after successful registration, and `FUN_004ee1b0` loops back to frame one while it is nonzero. Command popup media therefore remains owned by popup/external close rather than end-of-animation completion; direct race-message playback leaves it clear, so frame exhaustion genuinely enters the `FUN_004edd10`/`FUN_0052f3b0` completion close.
 9. Race-loop integration is only partial: exact initial grid ordering and remaining session-setup helpers, controlled track number, additional queue producers, renderer/message side effects and the oracle differential harness remain open.
 
 ## Next concrete steps

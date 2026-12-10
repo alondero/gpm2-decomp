@@ -1,16 +1,16 @@
 # Next session
 
-Control redraw presentation is now genuine for type-three rows, type-eleven icons, type-seventeen race icons and the generic large-button tail. The shell preserves oracle rectangle argument values, and type 8/16/32 redraws now return after their 20x20 presentation instead of falling through to focus/text handling.
+Media-close ownership has been audited. Dword `0x005b03ec` is the oracle loop flag: command-media startup through `FUN_004ed570` sets it, so command animation loops until popup/external close; direct race-message media leaves it clear and can genuinely exhaust into `FUN_004edd10`/`FUN_0052f3b0`. Native composition already proves the close reaches rectangle presentation, and the boot shell supplies genuine `FUN_004f8630` for that input. No missing ownership input was found in that path.
 
 ## Next milestone-6 target
 
-Audit the remaining controlled media-close input path. Prove whether live `FUN_004edd10` / `FUN_0052f3b0` completion reaches genuine `FUN_004f8630` presentation with executable evidence, then close any missing input or ownership gap. After that, continue command/control creation internals that remain controlled.
+Continue command/control creation internals that remain controlled. Pick one narrow controlled input, preferably a command-popup or panel-control creation path with existing byte-pinned reconstruction backing, reproduce the missing live behaviour in a focused executable/native test, then implement through existing reconstruction seams rather than shell shortcuts.
 
 Start with:
 
-1. `rg -n "race_media_close52f3b0|rectangle_blit|media_close52f3b0|controlled=1" src/game tests/test_boot_input_timer.py`
-2. identify one narrow missing genuine media-close presentation or ownership input,
-3. reproduce it in a focused Python/native test,
-4. implement through existing reconstruction seams rather than shell shortcuts.
+1. `rg -n "controlled=1|controlled_input|control_create|panel_create|command_popup" src/game/m2_input.c tests/test_boot_input_timer.py docs/BOOTABLE-SHELL.md`
+2. choose one narrow creation/input seam,
+3. write the failing focused test first,
+4. implement only that seam.
 
 Before handoff run `python tools/verify.py --fast`, update `PROGRESS.html`, refresh this file, commit, and push.
