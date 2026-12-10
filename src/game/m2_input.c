@@ -8261,7 +8261,15 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
     gpm2_input_tracef("team_menu_dispatch FUN_00412a50 row=%d", row);
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
     gpm2_input_tracef("team_menu_prelude write6dd4f8=11 copy6dc704=%u", gpm2_input.dword6dc704);
-    gpm2_input_tracef("team_menu_copy FUN_00403340 dest=0x715ca8 size=0x6720 controlled=1");
+    {
+        /* FUN_00412a50 oracle head: after the byte-0x6dd4f8 write and the
+         * career-pointer copy, the dispatcher loads persbutt.edy 0x6720
+         * bytes into the career stream base through genuine FUN_00403340
+         * before the row jump table. */
+        uint8_t *career_stream = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+        int32_t result = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "persbutt.edy", career_stream, 0x6720) : 0;
+        gpm2_input_tracef("team_menu_file file=persbutt.edy dest=6dc704 offset=0 size=0x6720 result=%d genuine=FUN_00403340", result);
+    }
     if (row == 0) {
         gpm2_input_tracef("team_menu_entry_row0 write6e9328=4 target=FUN_0041b090");
         gpm2_boot_team_menu_entry(4);
@@ -8287,8 +8295,19 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
         gpm2_input.dword6e8b04 = (uint32_t)(int32_t)gpm2_input.word6dc7e0;
         gpm2_input_tracef("team_menu_row4_zero write6b7570=0");
         gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
-        gpm2_input_tracef("team_menu_row4_copy FUN_00403340 dest=0x715cd0 size=0x5280 controlled=1");
-        gpm2_input_tracef("team_menu_row4_copy2 FUN_00403340 dest=0x715ce0 size=0xc004 controlled=1");
+        {
+            /* FUN_00413200 oracle: after the personnel-source resolution and
+             * the career-pointer copy, row four loads persbutt.edy 0x5280
+             * bytes into the career stream base and flagpics.edy 0xc004
+             * bytes into the graphics memory base (oracle dword 0x6f7344,
+             * allocation index five), both through genuine FUN_00403340. */
+            uint8_t *career_stream = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+            uint8_t *graphics_dest = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[5].pointer : 0;
+            int32_t r_persbutt = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "persbutt.edy", career_stream, 0x5280) : 0;
+            int32_t r_flagpics = graphics_dest != 0 ? gpm2_m3_read_file(gpm2_input.loader, "flagpics.edy", graphics_dest, 0xc004) : 0;
+            gpm2_input_tracef("team_menu_row4_file file=persbutt.edy dest=6dc704 offset=0 size=0x5280 result=%d genuine=FUN_00403340", r_persbutt);
+            gpm2_input_tracef("team_menu_row4_file file=flagpics.edy dest=6f7344 offset=0 size=0xc004 result=%d genuine=FUN_00403340", r_flagpics);
+        }
         {
             /* FUN_00413280 row-four population skeleton: registration
              * draw FUN_004134c0 action FUN_004148c0 with the mode-ten
@@ -8337,7 +8356,15 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
         gpm2_input_tracef("team_menu_entry_row5 target=FUN_0041a990");
         gpm2_input_tracef("team_menu_row5_entry FUN_0041a990");
         gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
-        gpm2_input_tracef("team_menu_row5_copy FUN_00403340 dest=0x715d6c size=0x7bc0 controlled=1");
+        {
+            /* FUN_0041a990 oracle head: after the career-pointer copy, row
+             * five loads general.edy 0x7bc0 bytes into the career stream
+             * base through genuine FUN_00403340 before zeroing dword
+             * 0x69c994 and running the FUN_0041a8f0 scan. */
+            uint8_t *career_stream = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+            int32_t result = career_stream != 0 ? gpm2_m3_read_file(gpm2_input.loader, "general.edy", career_stream, 0x7bc0) : 0;
+            gpm2_input_tracef("team_menu_row5_file file=general.edy dest=6dc704 offset=0 size=0x7bc0 result=%d genuine=FUN_00403340", result);
+        }
         gpm2_input.dword69c994 = 0;
         {
             /* FUN_0041a8f0 scan: seventy-eight iterations stride 174
