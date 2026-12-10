@@ -16049,17 +16049,100 @@ static void gpm2_boot_choice_event_entry(void) {
     gpm2_input_tracef("choice_event_ready mode=11 active=%d", gpm2_input.active_control);
 }
 
+static int32_t gpm2_boot_session_record_dword(int32_t team, int32_t offset) {
+    int32_t base = team * 0x62 + offset;
+    return (int32_t)((uint32_t)gpm2_input.session_team_records[base] |
+                     ((uint32_t)gpm2_input.session_team_records[base + 1] << 8) |
+                     ((uint32_t)gpm2_input.session_team_records[base + 2] << 16) |
+                     ((uint32_t)gpm2_input.session_team_records[base + 3] << 24));
+}
+
+/* FUN_004a76f0 - the stride-0x62 result component. Byte +0x5f is the base
+ * count, byte +0x61 adds two when it equals one, and byte +0x60 multiplies
+ * that total by exactly 1000 through the oracle's repeated times-five and
+ * shift arithmetic. */
+static int32_t gpm2_boot_session_result_value4a76f0(int32_t team) {
+    int32_t base = team * 0x62;
+    int32_t count = gpm2_input.session_team_records[base + 0x5f];
+    if (gpm2_input.session_team_records[base + 0x61] == 1) {
+        count += 2;
+    }
+    return (int32_t)gpm2_input.session_team_records[base + 0x60] * count * 1000;
+}
+
+/* FUN_004a7600 - weighted session-team score: the first four stride-0x62
+ * words times dword +0x18, word +8 times dword +0x1c, word +0xa times
+ * dword +0x20, plus the FUN_004a76f0 result component. */
+static int32_t gpm2_boot_weighted_team_score4a7600(int32_t team) {
+    int32_t base = team * 0x62;
+    int32_t index;
+    int32_t score = 0;
+    for (index = 0; index < 4; index++) {
+        int16_t word = (int16_t)gpm2_le16_read(gpm2_input.session_team_records, base + index * 2);
+        score += (int32_t)word * gpm2_boot_session_record_dword(team, 0x18);
+    }
+    score += (int16_t)gpm2_le16_read(gpm2_input.session_team_records, base + 8) *
+             gpm2_boot_session_record_dword(team, 0x1c);
+    score += (int16_t)gpm2_le16_read(gpm2_input.session_team_records, base + 0xa) *
+             gpm2_boot_session_record_dword(team, 0x20);
+    score += gpm2_boot_session_result_value4a76f0(team);
+    return score;
+}
+
+/* FUN_004a5360 scan/tail. In the flat single-player branch every team with
+ * availability byte +0x771 clear is either the first controlled team (which
+ * selects session-select) or an uncontrolled team whose FUN_004a7600 score
+ * is written to team record dword +0x9e2. Every unavailable team instead
+ * receives the stride-0x62 exclusion marker word +0x24=1. If no controlled
+ * available team is found the tail enters FUN_00480000(4) directly through
+ * FUN_004a8310; otherwise it registers session-select. */
 static void gpm2_boot_transport_accept(void) {
+    int32_t team;
     gpm2_input.dword69c994 = 0;
     gpm2_input_tracef("transport_accept FUN_004a5360 write69c994=0");
-    gpm2_input_tracef("transport_accept_alloc FUN_004a7780 alloc1=(0x27,0x606) alloc2=(0x1,0x47b80)");
+    if (gpm2_input.dword57b2ee == 0) {
+        gpm2_input_tracef("transport_accept_alloc FUN_004a7780 alloc1=(0x27,0x606) alloc2=(0x1,0x47b80)");
+    } else {
+        gpm2_input.dword69c994 = (int32_t)gpm2_input.word6dc7e0;
+        gpm2_input_tracef("transport_accept_network write69c994=%d controlled=1", gpm2_input.dword69c994);
+    }
     gpm2_input_tracef("transport_accept_cost word69eb24=%d word716120 target=FUN_004a51a0 controlled=1",
                       gpm2_input.word69eb24);
     gpm2_input_tracef("transport_accept_loop teams=13 target=FUN_0041de80,FUN_004417d0 controlled=1");
     gpm2_input.dword69c994 = 0xffffffff;
     gpm2_input_tracef("transport_accept_teams write69c994=0xffffffff");
-    gpm2_input_tracef("transport_accept_branch splash=1 direct=FUN_00480000(4)-when-unchanged controlled=1");
-    gpm2_boot_session_select_entry();
+    if (gpm2_input.dword57b2ee == 0) {
+        for (team = 0; team < 13; team++) {
+            int32_t availability = gpm2_input.team_records[team][0x771];
+            int32_t controlled = gpm2_input.team_records[team][GPM2_TEAM_RECORD_CONTROLLED];
+            int32_t excluded = availability != 0;
+            gpm2_input_tracef("transport_accept_scan team=%d availability=%d controlled=%d excluded=%d",
+                              team, availability, controlled, excluded);
+            if (excluded) {
+                gpm2_le16_write(gpm2_input.session_team_records, team * 0x62 + 0x24, 1);
+                gpm2_input_tracef("transport_accept_exclusion_write team=%d offset=0x24 value=1", team);
+            } else if (controlled == 1) {
+                gpm2_input.dword69c994 = (uint32_t)team;
+                gpm2_input_tracef("transport_accept_controlled team=%d dword69c994=%d", team, team);
+                break;
+            } else {
+                int32_t score = gpm2_boot_weighted_team_score4a7600(team);
+                gpm2_career_record_write_dword(team, 0x9e2, (uint32_t)score);
+                gpm2_input_tracef("transport_accept_uncontrolled team=%d helper=FUN_004a7600 score=%d write9e2=%d",
+                                  team, score, score);
+            }
+        }
+    } else {
+        gpm2_input_tracef("transport_accept_network_scan controlled=1");
+    }
+    if ((int32_t)gpm2_input.dword69c994 == -1) {
+        gpm2_input_tracef("transport_accept_tail dword69c994=-1 target=FUN_004a8310+FUN_00480000(4)");
+        gpm2_boot_race_weekend_entry(4);
+    } else {
+        gpm2_input_tracef("transport_accept_tail dword69c994=%d target=session_select",
+                          (int32_t)gpm2_input.dword69c994);
+        gpm2_boot_session_select_entry();
+    }
 }
 
 /* FUN_004a5140 - the transport action. Network ownership can first refresh
@@ -17034,6 +17117,24 @@ int32_t gpm2_m2_input_transport_selftest(gpm2_m2_state_t *state, const char *rep
     gpm2_input_tracef("transporttest_activate control=1 harness=1");
     gpm2_boot_choice_event_action();
     gpm2_boot_transport_options_entry();
+    {
+        int32_t base = 0x62;
+        gpm2_le16_write(gpm2_input.session_team_records, base + 0, 2);
+        gpm2_le16_write(gpm2_input.session_team_records, base + 2, 3);
+        gpm2_le16_write(gpm2_input.session_team_records, base + 4, 5);
+        gpm2_le16_write(gpm2_input.session_team_records, base + 6, 7);
+        gpm2_le32_write(gpm2_input.session_team_records, base + 0x18, 10);
+        gpm2_le16_write(gpm2_input.session_team_records, base + 8, 11);
+        gpm2_le32_write(gpm2_input.session_team_records, base + 0x1c, 20);
+        gpm2_le16_write(gpm2_input.session_team_records, base + 0xa, 13);
+        gpm2_le32_write(gpm2_input.session_team_records, base + 0x20, 30);
+        gpm2_input.session_team_records[base + 0x5f] = 1;
+        gpm2_input.session_team_records[base + 0x60] = 2;
+        gpm2_input.session_team_records[base + 0x61] = 1;
+    }
+    gpm2_input.active_control = 1;
+    gpm2_input_tracef("transporttest_transport_activate control=1 harness=1");
+    gpm2_boot_transport_options_action();
     gpm2_input_tracef("transporttest end");
     return 0;
 }

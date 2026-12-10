@@ -3172,16 +3172,30 @@ def test_rules_infringement_writer_enables_conditional_transport_screen(boot_exe
             "choice_event_money FUN_00475390 team=0 kind=0x18 amount=50000 controlled=1",
             "team_availability_write FUN_004c58dc team=0 offset=0x771 value=2",
             "choice_event_severe FUN_004c59e0 team=0 controlled=1",
-            "choice_event_news FUN_004e59b0 type=0x10 team=0 code=2 value=0x12 controlled=1",
+            "choice_event_news FUN_004e59b0 type=0x10 team=0 code=2",
             "transport_options_entry FUN_004a4ed0 unavailable=1",
             "transport_options_control index=1 kind=ok key=16397 image=5 left=570 top=409 right=630 bottom=453",
             "transport_options_ready mode=11",
+            "transporttest_transport_activate control=1",
+            "transport_options_action FUN_004a5140 control=1",
+            "transport_accept_scan team=0 availability=2 controlled=1 excluded=1",
+            "transport_accept_exclusion_write team=0 offset=0x24 value=1",
+            "transport_accept_uncontrolled team=1 helper=FUN_004a7600 score=6780 write9e2=6780",
+            "transport_accept_uncontrolled team=12 helper=FUN_004a7600",
+            "transport_accept_tail dword69c994=-1 target=FUN_004a8310+FUN_00480000(4)",
+            "race_weekend FUN_00480000 arg=4",
             "transporttest end",
         ],
     )
     text = "\n".join(lines)
+    news_line = next(line for line in lines if "choice_event_news FUN_004e59b0" in line)
+    import re
+    match = re.search(r"code=(\d+) value=0x([0-9a-f]+) controlled=1 rand=(\d+)", news_line)
+    assert match, news_line
+    assert int(match.group(2), 16) == ((int(match.group(3)) << 2) | int(match.group(1))), news_line
     assert "kind=cancel" not in text
     assert "kind=arrow" not in text
+    assert "session_select_entry" not in text
 
 
 def test_session_select_accept_enters_race_weekend(boottrace_process):
