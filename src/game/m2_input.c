@@ -14809,6 +14809,26 @@ static void gpm2_boot_session_hub_action(void) {
         gpm2_input_screen_refresh();
         return;
     }
+    if (session_case == 0x06) {
+        int32_t team = (int16_t)gpm2_input.word638cf0;
+        int32_t next_seat = (int16_t)gpm2_input.word67db2c + 1;
+        int32_t scan_seat;
+        int32_t focused;
+        if (next_seat == 3) {
+            next_seat = 0;
+        }
+        scan_seat = gpm2_race_seat_scan50bbd0(gpm2_input.race_cars, team, next_seat);
+        focused = gpm2_race_team_car_resolution(gpm2_input.race_cars, scan_seat, team,
+                                                (int16_t)gpm2_input.word645d00);
+        if (focused >= 0) {
+            gpm2_input.word645d00 = (uint16_t)focused;
+            gpm2_input.word67db2c = (uint16_t)scan_seat;
+        }
+        gpm2_input_tracef("race_focus_cycle4a1d00 seat=%d team=%d car=%d genuine=1",
+                          scan_seat, team, focused);
+        gpm2_input_tracef("race_focus_cycle_tail controls=FUN_00484bc0 genuine=1");
+        return;
+    }
     if (session_case == 0x21) {
         int32_t focused = (int16_t)gpm2_input.word645d00;
         if (focused >= 0 && focused < GPM2_RACE_CAR_COUNT &&

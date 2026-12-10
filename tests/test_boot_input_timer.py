@@ -4225,6 +4225,19 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
             "race_manual_release52f410 car=0 seat=0 team=0 state=0x85 positioning=1 genuine=1" in line
             for line in lines
         ), lines[-80:]
+        post_mouse(hwnd, WM_MOUSEMOVE, 50, 410)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 50, 410)
+        post_mouse(hwnd, WM_LBUTTONUP, 50, 410)
+        lines = wait_for_trace(TRACE, "race_focus_cycle4a1d00", process, timeout=10)
+        assert any("race_focus_cycle4a1d00 seat=1 team=0 car=1 genuine=1" in line for line in lines), lines[-80:]
+        post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+        lines = wait_for_trace_count(TRACE, "race_manual_release52f410 car=", 2, process, timeout=10)
+        assert any(
+            "race_manual_release52f410 car=1 seat=1 team=0 state=0x85 positioning=1 genuine=1" in line
+            for line in lines
+        ), lines[-80:]
         for _ in range(1200):
             post_key(hwnd, 0x113, 1)
         lines = wait_for_trace(TRACE, "race_progress minute=1", process, timeout=15)
