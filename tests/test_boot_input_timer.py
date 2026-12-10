@@ -2058,6 +2058,12 @@ def test_team_menu_row0_dispatch(boottrace_process):
             "team_menu_valuerow row=0 index=11 x=107 y=270 flags=16",
             "team_menu_create index=16 key=16397 x=570 y=409 image=0",
             "team_menu_create index=17 key=16411 x=570 y=359 image=9",
+            "team_menu_activate FUN_0044ead0 arg=0",
+            "team_menu_activation_loop FUN_0041b640",
+            "team_menu_activation_statrow FUN_0041d970 index=1 arg=0 controlled=1",
+            "team_menu_activation_statrow FUN_0041d970 index=5 arg=0 controlled=1",
+            "team_menu_activation_loop_complete count=5",
+            "team_menu_ready mode=11",
         ],
     )
 
@@ -3120,6 +3126,15 @@ def test_transport_accept_enters_weekend_chain(boottrace_process):
             "transport_accept_alloc FUN_004a7780 alloc1=(0x27,0x606) alloc2=(0x1,0x47b80)",
             "transport_accept_teams write69c994=0xffffffff",
             "session_select_entry draw=FUN_004a6590 action=FUN_004a68a0",
+            "session_select_row row=0 key=49 index=1 x=250 y=98 flags=8",
+            "session_select_row row=0 key=113 index=2 x=230 y=98 flags=16",
+            "session_select_rowhelper row=0 index=3 x=110 y=100 width=120 height=16 type=9",
+            "session_select_row row=6 key=55 index=19 x=250 y=278 flags=8",
+            "session_select_row row=6 key=117 index=20 x=230 y=278 flags=16",
+            "session_select_rowhelper row=6 index=21 x=110 y=280 width=120 height=16 type=9",
+            "session_select_control index=22 kind=ok key=16397 image=7",
+            "session_select_control index=23 kind=cancel key=16411 image=9",
+            "session_select_activate FUN_0044ead0 arg=0",
             "session_select_ready",
         ],
     )
@@ -3166,7 +3181,7 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
     assert_ordered(
         lines,
         [
-            "session_select_action FUN_004a68a0 control=1",
+            "session_select_action FUN_004a68a0 control=22",
             "session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled",
             "race_weekend FUN_00480000 arg=4 modeword66e508=0x0",
             "race_weekend_orchestrate target=FUN_0050add0 arg=0 genuine=1",

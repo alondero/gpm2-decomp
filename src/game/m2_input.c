@@ -7953,6 +7953,18 @@ static void gpm2_staff_stat_aggregate(void) {
     gpm2_input_tracef("team_menu_aggregate FUN_0041e2a0 rows=7 written=42");
 }
 
+/* FUN_0041b640 team-menu activation tail. The byte-pinned loop invokes
+ * FUN_0041d970(row, 0) for rows one through five in ascending order. The
+ * stat-row renderer remains a controlled boundary in this slice. */
+static void gpm2_boot_team_menu_activation_loop41b640(void) {
+    int32_t row;
+    gpm2_input_tracef("team_menu_activation_loop FUN_0041b640");
+    for (row = 1; row < 6; ++row) {
+        gpm2_input_tracef("team_menu_activation_statrow FUN_0041d970 index=%d arg=0 controlled=1", row);
+    }
+    gpm2_input_tracef("team_menu_activation_loop_complete count=5");
+}
+
 static void gpm2_boot_team_menu_entry(int32_t mode) {
     int32_t result;
     gpm2_input.byte6e9328 = (uint8_t)mode;
@@ -8058,7 +8070,7 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
         }
         gpm2_input_tracef("team_menu_activate FUN_0044ead0 arg=0");
         gpm2_input_screen_refresh();
-        gpm2_input_tracef("team_menu_activation_tail callback=FUN_0041b640 statloop=FUN_0041d970 controlled=1");
+        gpm2_boot_team_menu_activation_loop41b640();
     }
     gpm2_input_tracef("team_menu_ready mode=11");
 }
@@ -15803,25 +15815,26 @@ static void gpm2_boot_noevents_wrapper(void) {
  * type-16 value display at (230,y)-(250,y+20) and a type-9 row label at
  * (110,y)-(230,y+16), for y 98/118/138/158 (personnel), 208/228
  * (equipment) and 278 (hospitality). */
-/* FUN_004a68a0 session-select action - the accept control enters the
- * race-weekend chain. The genuine oracle cases all funnel through
- * FUN_004a5ce0 session activation (controlled boundary this increment);
- * the cancel case runs FUN_0040d760/FUN_004a3cf0/FUN_004a3d20, clears the
- * session-type byte and re-enters the main interface (oracle
- * 0x4a6b89-0x4a6ba4). */
+/* FUN_004a68a0 session-select action. Oracle audit: controls 1-21 are the
+ * seven three-control session rows and invoke FUN_004a5ce0 only to redraw
+ * changed row state; control 22 is accept and control 23 cancel. The accept
+ * validation/copy cascade remains controlled, but its single-player tail is
+ * byte-pinned to enter FUN_00480000(4); cancel runs
+ * FUN_0040d760/FUN_004a3cf0/FUN_004a3d20, clears the session-type byte and
+ * re-enters the main interface (oracle 0x4a6b89-0x4a6ba4). */
 static void gpm2_boot_session_select_action(void) {
     int32_t control = gpm2_input.active_control;
-    gpm2_input_tracef("session_select_action FUN_004a68a0 control=%d activation=FUN_004a5ce0 controlled=1", control);
-    if (control == 1) {
-        /* The genuine activation path through FUN_004a5ce0 is undecoded in
-         * depth; empirically the chain enters the race weekend. Enter the
-         * genuine race-weekend entry FUN_00480000 as a controlled seam -
-         * arg four matching the transport-chain direct-path argument. */
+    gpm2_input_tracef("session_select_action FUN_004a68a0 control=%d controlled=1", control);
+    if (control == 22) {
+        /* Oracle accept case: the single-player tail increments the team
+         * scan to thirteen and enters the genuine race-weekend entry
+         * FUN_00480000(4). The validation/copy cascade before that tail is
+         * still a controlled boundary. */
         gpm2_input_tracef("session_select_accept weekend_entry=FUN_00480000 arg=4 seam=controlled");
         gpm2_boot_race_weekend_entry(4);
         return;
     }
-    if (control == 2) {
+    if (control == 23) {
         gpm2_input.byte66dc37 = 0;
         gpm2_input_tracef("session_select_cancel write66dc37=0 target=FUN_0040d760+FUN_004a3cf0+FUN_004a3d20+FUN_0040b0a0");
         gpm2_boot_main_interface_entry();
@@ -15844,11 +15857,50 @@ static void gpm2_boot_session_select_entry(void) {
     gpm2_input_control_init(gpm2_input_noop, "FUN_004a6590",
                             gpm2_boot_session_select_action, "FUN_004a68a0",
                             gpm2_input_noop, "FUN_00407550", 0);
-    index = gpm2_input_control_create_button(0, 570, 409, 60, 44, 0x400d);
-    gpm2_input_tracef("session_select_control index=%d kind=ok key=16397", index);
-    index = gpm2_input_control_create_button(0, 500, 409, 60, 44, 0x401b);
-    gpm2_input_tracef("session_select_control index=%d kind=cancel key=16411", index);
-    gpm2_input_tracef("session_select_rows count=5 target=loop_0x4a5b81 controlled=1");
+    {
+        /* Oracle row loop at 0x4a5b81: seven rows in three groups. Each row
+         * creates the digit-keyed flags-8 increment control, letter-keyed
+         * flags-0x10 decrement control, then the FUN_0044e980 type-nine row
+         * hotspot. This produces oracle indices 1-21 before OK/Cancel. */
+        static const int32_t pair_keys[7][2] = {
+            {0x31, 0x71}, {0x32, 0x77}, {0x33, 0x65}, {0x34, 0x72},
+            {0x35, 0x74}, {0x36, 0x79}, {0x37, 0x75}
+        };
+        int32_t row;
+        for (row = 0; row < 7; ++row) {
+            int32_t row_y;
+            if (row < 4) {
+                row_y = row * 20 + 0x64;
+            } else if (row < 6) {
+                row_y = row * 20 + 0x82;
+            } else {
+                row_y = row * 20 + 0xa0;
+            }
+            index = gpm2_input_control_create_core(0, "", 250, row_y - 2, 0,
+                                                   pair_keys[row][0], 0, 0, 8);
+            gpm2_input_tracef("session_select_row row=%d key=%d index=%d x=250 y=%d flags=8",
+                              row, pair_keys[row][0], index, row_y - 2);
+            index = gpm2_input_control_create_core(0, "", 230, row_y - 2, 0,
+                                                   pair_keys[row][1], 0, 0, 0x10);
+            gpm2_input_tracef("session_select_row row=%d key=%d index=%d x=230 y=%d flags=16",
+                              row, pair_keys[row][1], index, row_y - 2);
+            index = gpm2_input_control_create_button(0, 110, row_y, 120, 16, 0);
+            if (index != GPM2_CONTROL_SENTINEL) {
+                gpm2_input.controls[index].type = 9;
+            }
+            gpm2_input_tracef("session_select_rowhelper row=%d index=%d x=110 y=%d width=120 height=16 type=9",
+                              row, index, row_y);
+        }
+    }
+    index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 1, 7, 0);
+    gpm2_input_tracef("session_select_control index=%d kind=ok key=16397 image=7", index);
+    index = gpm2_input_control_create_core(0, "", 500, 409, 2, 0x401b, 1, 9, 0);
+    gpm2_input_tracef("session_select_control index=%d kind=cancel key=16411 image=9", index);
+    if (gpm2_input.dword57b2ee != 0) {
+        gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "session_select_network");
+    }
+    gpm2_input_tracef("session_select_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     gpm2_input_tracef("session_select_ready mode=11 active=%d", gpm2_input.active_control);
 }
 
