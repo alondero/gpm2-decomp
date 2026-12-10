@@ -254,7 +254,6 @@ typedef struct {
     int16_t word6dc7e0;
     int32_t dword693210;
     int32_t dword693214;
-    uint8_t table6b4780[13][3][144];
     uint8_t race_setup_table680f90[0x1f8];
     uint8_t race_setup_table6907e0[0x1f8];
     uint8_t race_setup_word_rows[GPM2_RACE_CAR_COUNT * 14];
@@ -12859,7 +12858,7 @@ static void gpm2_boot_race_session_setup(void) {
         };
         for (steam = 0; steam < 13; steam++) {
             for (sseat = 0; sseat < 3; sseat++) {
-                uint8_t *rec = &gpm2_input.table6b4780[steam][sseat][0];
+                uint8_t *rec = &gpm2_input.seat_records[steam][sseat][0];
                 int32_t gear;
                 for (gear = 0; gear < 7; gear++) {
                     rec[0x1c + gear * 2] = genuine_anchors[gear];
@@ -12888,7 +12887,7 @@ static void gpm2_boot_race_session_setup(void) {
     {
         gpm2_race_performance_init_out_t perf_out;
         int32_t perf_result = gpm2_race_performance_init(gpm2_input.race_cars,
-                                                         &gpm2_input.table6b4780[0][0][0],
+                                                         &gpm2_input.seat_records[0][0][0],
                                                          0, 0, 0, &perf_out);
         {
         const uint8_t *rows = (const uint8_t *)gpm2_input.race_track.trd_rows;
@@ -15984,7 +15983,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     {
         gpm2_race_session_baseline_out_t baseline_out;
         int32_t baseline_result = gpm2_race_session_baseline_fields488930(
-            gpm2_input.race_cars, &gpm2_input.table6b4780[0][0][0], 0,
+            gpm2_input.race_cars, &gpm2_input.seat_records[0][0][0], 0,
             gpm2_input.current_race_record[0], &baseline_out);
         gpm2_input_tracef("race_weekend_baseline FUN_00488930 arg=0 result=%d cars=%d controlled=1",
                           baseline_result, baseline_out.cars_processed);
@@ -17663,7 +17662,7 @@ static void gpm2_boot_driver_identifiers(void) {
     gpm2_input_tracef("quick_start_driver_ids FUN_00430b50 rows=13 entries=3");
     for (team = 0; team < 13; team++) {
         for (entry_index = 0; entry_index < 3; entry_index++) {
-            uint8_t *entry = gpm2_input.table6b4780[team][entry_index];
+            uint8_t *entry = gpm2_input.seat_records[team][entry_index];
             uint16_t previous = gpm2_driver_entry_read_word(entry, 0x7a);
             uint16_t serial = (uint16_t)(previous + 1);
             int32_t team_index = gpm2_input.team_records[team][GPM2_TEAM_RECORD_TEAM];

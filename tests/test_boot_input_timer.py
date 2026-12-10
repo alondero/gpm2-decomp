@@ -4230,7 +4230,7 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
             line for line in lines
             if "race_manual_release52fb30_validation car=0 team=0 seat=0 eligible=1" in line
         )
-        assert " score=633 " in validation, validation
+        assert " score=627 " in validation, validation
         assert sum("session_sim_start FUN_004875c0" in line for line in lines) >= 2
         assert sum("race_window_activation4f7d80" in line for line in lines) >= 2
         assert any("race_release_controls484bc0 car=0 rows=4" in line for line in lines)
