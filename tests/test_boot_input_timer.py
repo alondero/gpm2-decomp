@@ -5202,8 +5202,19 @@ def test_menu7_row1_screen_skeleton(boottrace_process):
         [
             "menu7_dispatch FUN_004707e0 row=1",
             "menu7_row1 write645d02=0 target=FUN_00470860",
+            "control_create index=1 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
             "menu7_row1_create key=0x400d x=570 y=409",
+            "control_create index=2 type=1 id=0 left=500 top=409 right=560 bottom=453 key=16411",
             "menu7_row1_create key=0x401b x=500 y=409",
+            "menu7_row1_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
+            "control_setup4508f0_icon slot=8 id=236 x=160 y=21 state=70 mode=71 flags=4",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu7_row1_finalize target=FUN_0044ead0",
+            "menu7_row1_draw FUN_00470920 controlled=1",
+            "control_redraw index=1 type=1 flags=4 sprite=1 image=1",
+            "control_redraw index=12 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
         ],
     )
 

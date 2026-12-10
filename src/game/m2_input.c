@@ -8183,6 +8183,14 @@ static void gpm2_boot_menu2_dispatch(int32_t row) {
  * action 0x472080 fallback FUN_0040bd00, the enter key-0x400d control
  * at (570,409) and the escape key-0x401b control at (500,409), the
  * mode-ten FUN_004508b0 variant and the finalize. */
+static void gpm2_boot_menu7_row1_draw(void) {
+    gpm2_input_tracef("menu7_row1_draw FUN_00470920 controlled=1");
+}
+
+static void gpm2_boot_menu7_row1_action(void) {
+    gpm2_input_tracef("menu7_row1_action FUN_00472080 active=%d controlled=1", gpm2_input.active_control);
+}
+
 static void gpm2_boot_menu7_dispatch(int32_t row) {
     gpm2_input_tracef("menu7_dispatch FUN_004707e0 row=%d", row);
     if (row == 0) {
@@ -8194,10 +8202,23 @@ static void gpm2_boot_menu7_dispatch(int32_t row) {
         gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
         gpm2_input_tracef("menu7_row1_prelude write69c994=1 copy6dc704=%u copy717cd4 size=0x3de0 controlled=1",
                           gpm2_input.dword6dc704);
+        int32_t index;
         gpm2_input_tracef("menu7_row1_init FUN_0044e0e0 draw=0x470920 action=0x472080 fallback=FUN_0040bd00");
-        gpm2_input_tracef("menu7_row1_create key=0x400d x=570 y=409");
-        gpm2_input_tracef("menu7_row1_create key=0x401b x=500 y=409");
-        gpm2_input_tracef("menu7_row1_finalize target=FUN_0044ead0 controlled=1");
+        gpm2_input_control_init(gpm2_boot_menu7_row1_draw, "FUN_00470920",
+                                gpm2_boot_menu7_row1_action, "FUN_00472080",
+                                gpm2_input_noop, "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 2, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu7_row1_create key=0x400d x=570 y=409 index=%d", index);
+        index = gpm2_input_control_create_core(0, "", 500, 409, 2, 0x401b, 0, 3, 0);
+        gpm2_input_tracef("menu7_row1_create key=0x401b x=500 y=409 index=%d", index);
+        if ((int32_t)gpm2_input.word645d02 != 0xa) {
+            gpm2_input_tracef("menu7_row1_finish FUN_004508f0 y=21 flags=0");
+            gpm2_input_control_setup4508f0(0x15, 0);
+        } else {
+            gpm2_input_tracef("menu7_row1_finish FUN_004508b0 skipped mode10=1");
+        }
+        gpm2_input_tracef("menu7_row1_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
     } else if (row == 2) {
         gpm2_input.dword69c998 = 1;
         gpm2_input_tracef("menu7_row2 write69c998=1 target=FUN_00472180 controlled=1");
