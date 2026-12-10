@@ -792,7 +792,7 @@ def reach_main_interface_after_quick_start(process, hwnd):
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
-    return wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=13", process)
+    return wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=23", process)
 
 
 def test_quick_start_accepts_into_mode11_team_entry_screen(boottrace_process):
@@ -1004,7 +1004,7 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
     wait_for_trace(TRACE, "input kind=lbutton_down x=600 y=430", process)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
-    lines = wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=13", process)
+    lines = wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999", process)
     assert_ordered(
         lines,
         [
@@ -1033,7 +1033,11 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
             "main_interface_control index=10 control=9 type=11 id=-2 left=565 top=396 right=625 bottom=440 key=61 config=4",
             "main_interface_control index=11 control=10 type=11 id=-3 left=490 top=396 right=550 bottom=440 key=45 config=5",
             "main_interface_control index=12 control=11 type=1 id=0 left=10 top=340 right=70 bottom=384 key=32 image=-1",
-            "main_interface_ready mode=11 active=9999 controls=13",
+            "main_interface_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
+            "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
+            "control_setup4508f0_complete icons=10 hit=10",
+            "main_interface_ready mode=11 active=9999 controls=23",
         ],
     )
 
@@ -7016,7 +7020,7 @@ def test_quick_start_accept_finance_uses_difficulty_scaled_budget(boottrace_proc
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
-    lines = wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=13", process)
+    lines = wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=23", process)
     assert_ordered(
         lines,
         [

@@ -15687,7 +15687,9 @@ static void gpm2_boot_main_interface_entry(void) {
                           gpm2_input.controls[index].right, gpm2_input.controls[index].bottom,
                           gpm2_input.controls[index].key);
     }
-    gpm2_input_tracef("main_interface_finish FUN_004508b0,FUN_0044ead0 controlled=1");
+    gpm2_input_tracef("main_interface_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
+    gpm2_input_tracef("main_interface_activate FUN_0044ead0 arg=0 controlled=1");
     gpm2_input_tracef("main_interface_ready mode=11 active=%d controls=%d",
                       gpm2_input.active_control, gpm2_input.control_count);
 }
