@@ -8378,6 +8378,14 @@ static void gpm2_boot_menu9_row1_action(void) {
     gpm2_input_tracef("menu9_row1_action FUN_004e0580 active=%d controlled=1", gpm2_input.active_control);
 }
 
+static void gpm2_boot_menu9_row2_draw(void) {
+    gpm2_input_tracef("menu9_row2_draw FUN_004deaa0 controlled=1");
+}
+
+static void gpm2_boot_menu9_row2_action(void) {
+    gpm2_input_tracef("menu9_row2_action FUN_004ded40 active=%d controlled=1", gpm2_input.active_control);
+}
+
 /* FUN_004d71d0 - the menu-nine personnel dispatcher. The prelude copies dword
  * 0x6e8ed0 to 0x6dc704 and formats three resource strings through FUN_00403340;
  * four rows enter FUN_004e3460/FUN_004df7b0/FUN_004de950/FUN_004d7290 through
@@ -8451,16 +8459,33 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
          * table-keyed controls. Key table implemented as oracle data;
          * remaining depth controlled. */
         static const uint32_t row2_keys[17] = {
-            0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39,
+            0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30,
             0x71, 0x77, 0x65, 0x72, 0x74, 0x79, 0x75
         };
         gpm2_input_tracef("menu9_row2 target=FUN_004de950");
         gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
         gpm2_input_tracef("menu9_row2_write copy6dc704=%u key0=0x%x key16=0x%x",
                           gpm2_input.dword6e8ed0, row2_keys[0], row2_keys[16]);
+        int32_t index;
+        int32_t entry;
         gpm2_input_tracef("menu9_row2_init FUN_0044e0e0 draw=0x4deaa0 action=0x4ded40 fallback=FUN_0040bd00");
-        gpm2_input_tracef("menu9_row2_create key=1 x=570 y=409 image=0x400d");
-        gpm2_input_tracef("menu9_row2_rows bound=byte69cf0c tablekeys=17 controlled=1");
+        gpm2_input_control_init(gpm2_boot_menu9_row2_draw, "FUN_004deaa0",
+                                gpm2_boot_menu9_row2_action, "FUN_004ded40",
+                                gpm2_input_noop, "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu9_row2_create key=1 x=570 y=409 image=0x400d index=%d", index);
+        for (entry = 0; entry < (int32_t)gpm2_input.byte69cf0c; entry++) {
+            int32_t id = entry >= 0 && entry < 20 ? gpm2_input.fixture_order[entry] : 0;
+            index = gpm2_input_control_create_core(id, "", 42, entry * 20 + 108,
+                                                   1, (int32_t)row2_keys[entry], 1, 0x55, 0x8000);
+            gpm2_input_tracef("menu9_row2_row row=%d index=%d id=%d x=42 y=%d key=0x%x",
+                              entry, index, id, entry * 20 + 108, row2_keys[entry]);
+        }
+        gpm2_input_tracef("menu9_row2_rows bound=byte69cf0c tablekeys=17");
+        gpm2_input_tracef("menu9_row2_finish FUN_004508f0 y=21 flags=0");
+        gpm2_input_control_setup4508f0(0x15, 0);
+        gpm2_input_tracef("menu9_row2_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
     } else if (row == 3) {
         /* FUN_004d7290 staff screen entry: copies 0xe000 bytes from
          * 0x705cf0 into the 0x71a830 stream, calls population helper

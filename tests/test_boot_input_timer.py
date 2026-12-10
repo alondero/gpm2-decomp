@@ -2495,8 +2495,17 @@ def test_menu9_row2_staff_screen(boottrace_process):
             "menu9_row2 target=FUN_004de950",
             "menu9_row2_write copy6dc704=",
             "menu9_row2_init FUN_0044e0e0 draw=0x4deaa0 action=0x4ded40 fallback=FUN_0040bd00",
+            "control_create index=1 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
             "menu9_row2_create key=1 x=570 y=409 image=0x400d",
+            "menu9_row2_row row=0 index=2 id=15 x=42 y=108 key=0x31",
+            "menu9_row2_row row=15 index=17 id=14 x=42 y=408 key=0x79",
             "menu9_row2_rows bound=byte69cf0c tablekeys=17",
+            "menu9_row2_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu9_row2_finalize target=FUN_0044ead0",
+            "menu9_row2_draw FUN_004deaa0 controlled=1",
+            "control_redraw index=27 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
         ],
     )
 
