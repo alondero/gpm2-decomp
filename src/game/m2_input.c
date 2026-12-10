@@ -533,6 +533,7 @@ static int32_t gpm2_panel_hit_test(void);
 static void gpm2_difficulty_row_render(int32_t selection);
 static void gpm2_panel_action_invoke(void);
 static void gpm2_boot_main_interface_dropdown_action(void);
+static int32_t gpm2_boot_driver_scan4417d0(int32_t team, int32_t seat);
 static void gpm2_boot_car_menu_dispatch(int32_t row);
 static void gpm2_boot_car_externals_entry(void);
 static void gpm2_boot_car_menu_row2_entry(void);
@@ -7482,13 +7483,8 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
     if (!digit) {
         scan = 1;
     } else {
-        for (d = 0; d < GPM2_DRIVER_RECORD_COUNT; ++d) {
-            if ((int32_t)gpm2_input.driver_records[d][1] == team &&
-                (int32_t)gpm2_input.driver_records[d][2] == 2) {
-                scan = d + 1;
-                break;
-            }
-        }
+        scan = gpm2_boot_driver_scan4417d0(team, 2);
+        (void)d;
     }
     if (scan != 0) {
         (void)gpm2_panel_create_row_406630(0, 0x11, 0x50, gpm2_input.panel_width_6f734c - 0x22, 0x10);
@@ -7618,13 +7614,8 @@ static void gpm2_boot_car_menu_row4_entry(void) {
                                                           redbloks + row * 0x441, 0x441, block_index) : 0;
         gpm2_input_tracef("car_menu_row4_block file=redbloks.edy row=%d index=%u size=1089 result=%d",
                           row, block_index, result);
-        for (d = 0; d < GPM2_DRIVER_RECORD_COUNT; ++d) {
-            if ((int32_t)gpm2_input.driver_records[d][1] == (int32_t)gpm2_input.word6dc7e0 &&
-                (int32_t)gpm2_input.driver_records[d][2] == row) {
-                scan = d + 1;
-                break;
-            }
-        }
+        scan = gpm2_boot_driver_scan4417d0((int32_t)gpm2_input.word6dc7e0, row);
+        (void)d;
         if (scan != 0) {
             int32_t driver = scan - 1;
             int32_t helmet;
@@ -14217,6 +14208,22 @@ static void gpm2_boot_race_focus_resolve50be40(int32_t team) {
                       team, seat, focused);
 }
 
+/* FUN_004417d0 genuine: scan the 78 driver records stride 174 for the
+ * first record whose team byte matches arg one and seat byte matches arg
+ * two, returning the one-based index or zero. The oracle scans absolute
+ * bytes 0x6adb21 (team) and 0x6adb22 (seat); the shell backing base is
+ * oracle 0x6adb20, so those are backing offsets one and two. */
+static int32_t gpm2_boot_driver_scan4417d0(int32_t team, int32_t seat) {
+    int32_t d;
+    for (d = 0; d < GPM2_DRIVER_RECORD_COUNT; ++d) {
+        if ((int32_t)gpm2_input.driver_records[d][1] == team &&
+            (int32_t)gpm2_input.driver_records[d][2] == seat) {
+            return d + 1;
+        }
+    }
+    return 0;
+}
+
 /* FUN_0045c0a0 genuine head: the oracle computes a weighted sum of the
  * caps-table upper bytes (byte 0x715f8e*10 + 0x715f8d*7 + 0x715f8b*5 +
  * 0x715f91*3 + 0x715f8c + 0x715f92 - all inside the static nineteen-byte
@@ -14267,6 +14274,22 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
     }
     gpm2_input_tracef("mass_recompute45c0a0 arg=%d weighted=%d attr_reads=%d skips=%d writes=%d genuine_head=1 tail_controlled=1",
                       arg, weighted, attr_reads, attr_skips, attr_writes);
+    {
+        /* Oracle tail at 0x45c2cc-0x45c306: each seat resolves its driver
+         * through genuine FUN_004417d0(team, seat) decremented to the
+         * zero-based index (-1 when the seat has no driver), then the
+         * career computation continues - still a controlled boundary. */
+        int32_t seat_i;
+        int32_t driver_results = 0;
+        for (seat_i = 0; seat_i < 3 * 13; seat_i++) {
+            int32_t scan = gpm2_boot_driver_scan4417d0(seat_i / 3, seat_i % 3);
+            if (scan != 0) {
+                driver_results++;
+            }
+        }
+        gpm2_input_tracef("mass_recompute45c0a0_drivers scans=39 resolved=%d lookup=FUN_004417d0 genuine=1",
+                          driver_results);
+    }
 }
 
 /* FUN_0050c2f0 genuine: after the controlled FUN_0045c0a0(1) suitability

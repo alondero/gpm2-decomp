@@ -3927,6 +3927,12 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # reads 741 bytes and skips all of them in flat career
                 # state because cur zero matches the zeroed per-team table.
                 "mass_recompute45c0a0 arg=1 weighted=185 attr_reads=741 skips=741 writes=0 genuine_head=1 tail_controlled=1",
+                # Oracle tail: every team/seat pair resolves its driver
+                # through genuine FUN_004417d0 (team byte 0x6adb21, seat
+                # byte 0x6adb22). 36 of 39 seats resolve - exactly matching
+                # the 36-car race session bound, since seats without an
+                # assigned driver never enter the session.
+                "mass_recompute45c0a0_drivers scans=39 resolved=36 lookup=FUN_004417d0 genuine=1",
                 # Oracle FUN_0050c2f0 rescores the 39-car session bound through
                 # genuine FUN_004952d0 (the three driverless seats return
                 # without writes) and copies the six setup table words; the

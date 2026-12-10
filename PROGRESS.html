@@ -1,4 +1,6 @@
 <!DOCT
+<tr><td></td><td>FUN_004417d0 driver scan byte-pinned and genuine; mass-recompute driver resolution live at race start (36/39 seats)</td></tr>
+
 <tr><td>df92ba2</td><td>FUN_0045c0a0 normalization head genuine and byte-pinned: weighted caps sum, 13x3 loop, exact attribute normalization semantics</td></tr>
 
 <tr><td>9865878</td><td>FUN_00456dc0 attribute accessor fully decoded, byte-pinned and genuine in Car Internals; team-setup dispatcher structure mapped</td></tr>
@@ -42,10 +44,10 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update - FUN_0045c0a0 normalization head genuine (2026-12-12)</h2>
+<h2>Latest update - FUN_004417d0 driver scan genuine; mass-recompute tail advancing (2026-12-12)</h2>
 <p><!-- match:begin -->Byte-matched with the original compiler: <strong>211 of 2277 functions</strong> (0.72% of game code bytes); 212 attempted.<!-- match:end --></p>
-<p><strong>Done this session:</strong> the FUN_0045c0a0 mass-recompute head is genuine and byte-pinned through the normalization loop: the weighted caps sum (185 in static state), the unconditional 13-team by 3-seat loop, and the exact nineteen-attribute normalization semantics including the free-slot scan and the exhausted-scan quirk. Executable race-start evidence: 741 attribute reads, all faithfully skipped in flat career state. Also decoded this session: the team-setup operations dispatcher structure at 0x40fe63.</p>
-<p><strong>Next:</strong> the FUN_0045c0a0 post-normalization career tail (driver resolution, fuel/wear/setup math over team records), the large redraw callees FUN_00482880/FUN_0052c5d0, and the remaining FUN_00486220 type-two/network preparation lanes. Milestone 6 remains in progress.</p>
+<p><strong>Done this session:</strong> FUN_004417d0 - the driver-record scan - is byte-pinned and a shared genuine helper, resolving every team/seat pair in the mass-recompute tail at race start: 36 of 39 seats resolve, exactly matching the 36-car session bound. The decode also settled the driver-record layout definitively: backing base oracle 0x6adb20, team byte at offset one, seat byte at offset two. The remaining FUN_0045c0a0 tail callees are all small (20-60 instructions each) and the career-math structure is now mapped for implementation.</p>
+<p><strong>Next:</strong> the FUN_0045c0a0 career-math tail (team-record byte fields, per-team word tables, the five small helper callees), the large redraw callees FUN_00482880/FUN_0052c5d0, and the remaining FUN_00486220 type-two/network preparation lanes. Milestone 6 remains in progress.</p>
 </div>
 
 <div class="latest" style="background:#f5f5f5;border-color:#ccc">

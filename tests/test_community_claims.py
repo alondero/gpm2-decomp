@@ -12396,6 +12396,12 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         self.assert_bytes_at_va(0x0050bd90, bytes.fromhex("558bec83ec04535657833deeb25700000f846a000000833de6b25700000f855d000000c745fc00000000e903000000ff45fc8b45fc3905eab257000f8e1f0000008b45fc50e86600000083c404a0005d64008b4dfc888157606400e9cfffffffa1e6b2570066a3f08c63000fbf05f08c630050e83800000083c404e91c00000066a1e0c76d0066a3f08c63000fbf05e0c76d0050e81700000083c4045f5e5bc9c3"))
         self.assert_bytes_at_va(0x0050bf20, bytes.fromhex("558bec535657680401000068d0be7100e84b5ef0ff83c408e80300f2ff33c066a108e56600a8080f840a000000e84e000000e905000000e8240e0000c60580507100ff33c066a108e56600a8080f850a000000e868b8f9ffe9130000006a01a12c936e0050ff1598087200e8703c01005f5e5bc9c3"))
 
+    def test_wave224a1_driver_scan_bytes(self):
+        # FUN_004417d0 full body: the 78-record stride-174 scan matching
+        # team byte 0x6adb21 and seat byte 0x6adb22, returning the
+        # one-based index or zero.
+        self.assert_bytes_at_va(0x004417d0, bytes.fromhex("558bec83ec04535657c745fc00000000e903000000ff45fc837dfc4e0f8d5a0000008b45fc8bc8c1e0032bc18d04808d04802bc18a8021db6a0025ff0000003b45080f852f0000008b45fc8bc8c1e0032bc18d04808d04802bc18a8022db6a0025ff0000003b450c0f85090000008b45fc40e90c000000e999ffffff33c0e9000000005f5e5bc9c3"))
+
     def test_wave224a2_mass_recompute_head_bytes(self):
         # FUN_0045c0a0 genuine head region (through the end of the attr
         # normalization loop at 0x45c2c7): the weighted caps sum, the
