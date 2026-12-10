@@ -15415,24 +15415,66 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
             gpm2_input.current_race_record[0], &baseline_out);
         gpm2_input_tracef("race_weekend_baseline FUN_00488930 arg=0 result=%d cars=%d controlled=1",
                           baseline_result, baseline_out.cars_processed);
+        /* FUN_00488930 resolves drivers through FUN_004417d0: scan
+         * seventy-eight stride-174 driver records for matching team byte
+         * +1 and seat byte +2, then store the zero-based index (or -1) in
+         * car word +0x22. The scan has no data dependency on the constant
+         * field resets; placement/eligibility composition remains controlled. */
+        if (baseline_result == 1) {
+            int32_t car;
+            for (car = 0; car < GPM2_RACE_CAR_COUNT; car++) {
+                uint8_t *record = gpm2_input.race_cars[car];
+                int32_t team = (int16_t)(record[0x24] | (record[0x25] << 8));
+                int32_t seat = record[0x26];
+                int32_t scan = gpm2_driver_pair_scan(&gpm2_input.driver_records[0][0], team, seat);
+                int16_t driver = (int16_t)(scan != 0 ? scan - 1 : -1);
+                record[0x22] = (uint8_t)driver;
+                record[0x23] = (uint8_t)((uint16_t)driver >> 8);
+            }
+            gpm2_input_tracef("race_weekend_baseline_drivers car0=%d car1=%d car2=%d car3=%d scan=FUN_004417d0 genuine=1",
+                              (int16_t)(gpm2_input.race_cars[0][0x22] | (gpm2_input.race_cars[0][0x23] << 8)),
+                              (int16_t)(gpm2_input.race_cars[1][0x22] | (gpm2_input.race_cars[1][0x23] << 8)),
+                              (int16_t)(gpm2_input.race_cars[2][0x22] | (gpm2_input.race_cars[2][0x23] << 8)),
+                              (int16_t)(gpm2_input.race_cars[3][0x22] | (gpm2_input.race_cars[3][0x23] << 8)));
+        }
     }
     if (arg == 4 || arg == 8) {
         int32_t car;
         int32_t marked = 0;
+        int32_t scored = 0;
+        int32_t car0score = 0;
         gpm2_input.byte66dc37 = 1;
         for (car = 0; car < GPM2_RACE_CAR_COUNT; car++) {
-            int32_t team = (int16_t)(gpm2_input.race_cars[car][0x24] |
-                                     (gpm2_input.race_cars[car][0x25] << 8));
+            uint8_t *record = gpm2_input.race_cars[car];
+            int32_t team = (int16_t)(record[0x24] |
+                                     (record[0x25] << 8));
+            int16_t driver = (int16_t)(record[0x22] | (record[0x23] << 8));
+            gpm2_race_post_wear_score_in_t score_in;
+            gpm2_race_post_wear_score_out_t score_out;
             if ((team >= 0 && team < GPM2_RACE_TEAM_COUNT &&
                  gpm2_input.team_records[team][GPM2_TEAM_RECORD_CONTROLLED] == 1) ||
-                (int8_t)gpm2_input.race_cars[car][0x7e] > 100) {
-                if (gpm2_input.race_cars[car][0x7e] != 7) {
+                (int8_t)record[0x7e] > 100) {
+                if (record[0x7e] != 7) {
                     marked++;
                 }
-                gpm2_input.race_cars[car][0x7e] = 7;
+                record[0x7e] = 7;
+            }
+            memset(&score_in, 0, sizeof(score_in));
+            score_in.weather = (int8_t)gpm2_input.race_weather_display;
+            score_in.position_reference = gpm2_input.word69cefa;
+            score_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+            if (driver >= 0 && driver < GPM2_DRIVER_RECORD_COUNT) {
+                score_in.driver_weather_byte = (int8_t)gpm2_input.driver_records[driver][0x0e];
+            }
+            if (gpm2_race_post_wear_score_update(record, &score_in, &score_out) == 1) {
+                scored++;
+                if (car == 0) {
+                    car0score = score_out.score;
+                }
             }
         }
-        gpm2_input_tracef("race_weekend_raceinit byte66dc37=1 cars=39 marked=%d target=FUN_004952d0 controlled=1", marked);
+        gpm2_input_tracef("race_weekend_raceinit byte66dc37=1 cars=39 marked=%d scored=%d car0score=%d target=FUN_004952d0 genuine=1",
+                          marked, scored, car0score);
     } else {
         gpm2_input_tracef("race_weekend_practicesetup target=FUN_00489800 controlled=1");
     }
