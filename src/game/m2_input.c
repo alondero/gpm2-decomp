@@ -8402,6 +8402,22 @@ static void gpm2_boot_menu10_row0_action(void) {
     gpm2_input_tracef("menu10_row0_action FUN_00451830 active=%d controlled=1", gpm2_input.active_control);
 }
 
+static void gpm2_boot_menu10_row1_draw(void) {
+    gpm2_input_tracef("menu10_row1_draw FUN_004f00f0 controlled=1");
+}
+
+static void gpm2_boot_menu10_row1_action(void) {
+    gpm2_input_tracef("menu10_row1_action FUN_004f0ae0 active=%d controlled=1", gpm2_input.active_control);
+}
+
+static void gpm2_boot_menu10_row2_draw(void) {
+    gpm2_input_tracef("menu10_row2_draw FUN_004ef570 controlled=1");
+}
+
+static void gpm2_boot_menu10_row2_action(void) {
+    gpm2_input_tracef("menu10_row2_action FUN_004efa60 active=%d controlled=1", gpm2_input.active_control);
+}
+
 /* FUN_004d71d0 - the menu-nine personnel dispatcher. The prelude copies dword
  * 0x6e8ed0 to 0x6dc704 and formats three resource strings through FUN_00403340;
  * four rows enter FUN_004e3460/FUN_004df7b0/FUN_004de950/FUN_004d7290 through
@@ -8604,12 +8620,26 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
         gpm2_input_tracef("menu10_row1 target=FUN_004eff60");
         gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
         gpm2_input_tracef("menu10_row1_write dword69c994=%d recordwords=0x6bec2e stride=18 count=5", gpm2_input.dword69c994);
+        int32_t index;
         gpm2_input_tracef("menu10_row1_init FUN_0044e0e0 draw=0x4f00f0 action=0x4f0ae0 fallback=%s word645d02=%d",
                           gpm2_input.word645d02 == 0xa ? "0x407550" : "FUN_0040bd00",
                           (int32_t)gpm2_input.word645d02);
-        gpm2_input_tracef("menu10_row1_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_control_init(gpm2_boot_menu10_row1_draw, "FUN_004f00f0",
+                                gpm2_boot_menu10_row1_action, "FUN_004f0ae0",
+                                gpm2_input_noop,
+                                gpm2_input.word645d02 == 0xa ? "FUN_00407550" : "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu10_row1_create key=1 x=570 y=409 image=0x400d index=%d", index);
         gpm2_input_tracef("menu10_row1_rows count=5 imagebase=0x56 controlled=1");
-        gpm2_input_tracef("menu10_row1_finalize target=FUN_0044ead0 controlled=1");
+        if ((int32_t)gpm2_input.word645d02 == 0xa) {
+            gpm2_input_control_flag_or1(0, "menu10_row1");
+        } else {
+            gpm2_input_tracef("menu10_row1_strip FUN_004508f0 y=21 flags=0");
+            gpm2_input_control_setup4508f0(0x15, 0);
+        }
+        gpm2_input_tracef("menu10_row1_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
+        gpm2_input_tracef("menu10_row1_finish4e06a0 arg=25 controlled=1");
     } else if (row == 2) {
         /* FUN_004ef440 driver-contract screen entry: copies the player-team
          * word into dword 0x69c994, registers draw 0x4ef570 action 0x4efa60
@@ -8622,13 +8652,38 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
         gpm2_input_tracef("menu10_row2 target=FUN_004ef440");
         gpm2_input.dword69c994 = (int32_t)(int16_t)gpm2_input.word6dc7e0;
         gpm2_input_tracef("menu10_row2_write dword69c994=%d", gpm2_input.dword69c994);
+        int32_t index;
+        int32_t entry;
         gpm2_input_tracef("menu10_row2_init FUN_0044e0e0 draw=0x4ef570 action=0x4efa60 fallback=%s word645d02=%d",
                           gpm2_input.word645d02 == 0xa ? "0x407550" : "FUN_0040bd00",
                           (int32_t)gpm2_input.word645d02);
-        gpm2_input_tracef("menu10_row2_create key=1 x=570 y=409 image=0x400d");
+        gpm2_input_control_init(gpm2_boot_menu10_row2_draw, "FUN_004ef570",
+                                gpm2_boot_menu10_row2_action, "FUN_004efa60",
+                                gpm2_input_noop,
+                                gpm2_input.word645d02 == 0xa ? "FUN_00407550" : "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu10_row2_create key=1 x=570 y=409 image=0x400d index=%d", index);
+        for (entry = 0; entry < 5; entry++) {
+            index = gpm2_input_control_create_core(entry, "", 28, entry * 10 + 88,
+                                                   5, 0, 0, 0, 0);
+            gpm2_input_tracef("menu10_row2_row row=%d index=%d id=%d x=28 y=%d",
+                              entry, index, entry, entry * 10 + 88);
+        }
         gpm2_input_tracef("menu10_row2_rows count=5 imagebase=0x1c variant=%s",
                           gpm2_input.word645d02 == 0xa ? "FUN_00450010" : "FUN_004508b0");
-        gpm2_input_tracef("menu10_row2_finalize target=FUN_0044ead0 gate=word6b4754bit3 controlled=1");
+        if ((int32_t)gpm2_input.word645d02 == 0xa) {
+            gpm2_input_control_flag_or1(0, "menu10_row2");
+        } else {
+            gpm2_input_tracef("menu10_row2_strip FUN_004508f0 y=21 flags=0");
+            gpm2_input_control_setup4508f0(0x15, 0);
+        }
+        gpm2_input_tracef("menu10_row2_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
+        if (((uint16_t)gpm2_input.word6b4754 & 8) != 0) {
+            gpm2_input_tracef("menu10_row2_finish4e06a0 arg=26 controlled=1");
+        }
+        gpm2_input_tracef("menu10_row2_tail gate=word6b4754bit3 value=%d",
+                          ((uint16_t)gpm2_input.word6b4754 & 8) != 0 ? 1 : 0);
     } else if (row == 3) {
         /* FUN_004f0f90 contract screen entry: copies the player-team word
          * into dword 0x69c994, registers draw 0x4f1110 action 0x4f17c0 with

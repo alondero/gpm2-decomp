@@ -5135,41 +5135,78 @@ def test_menu10_row0_engine_byte_read(boottrace_process):
 
 
 
-def test_menu10_rows12_driver_contract_screens(boottrace_process):
-    """FUN_004eff60 and FUN_004ef440 rows one and two execute their genuine
-    entries: team-word copy into dword 0x69c994, the mode-0xa fallback
-    registration selection, the key-1 control creation and the driver-row
-    control loops. Dropdown rows step sixteen pixels."""
+def test_menu10_row2_driver_contract_screen(boottrace_process):
+    """FUN_004ef440 row two creates its keyed enter control and five
+    driver-row controls before the icon strip and direct activation."""
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
-    xpos = ypos = 0
-    for row, needle in ((1, "menu10_row1_finalize"), (2, "menu10_row2_finalize")):
-        post_mouse(hwnd, WM_MOUSEMOVE, 520, 415)
-        post_mouse(hwnd, WM_LBUTTONDOWN, 520, 415)
-        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
-        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=10' in l]
-        parts = dd[-1].rsplit('x=', 1)[1]
-        xpos = int(parts.split()[0]) + 10
-        ypos = int(parts.split('y=')[1].split()[0]) + 8
-        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
-        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
-        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
-        lines = wait_for_trace(TRACE, needle, process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 520, 415)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 520, 415)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l and 'menu=10' in l]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + 32)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + 32)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + 32)
+    lines = wait_for_trace(TRACE, "menu10_row2_tail", process)
+    assert_ordered(
+        lines,
+        [
+            "menu10_row2 target=FUN_004ef440",
+            "menu10_row2_write dword69c994=",
+            "menu10_row2_init FUN_0044e0e0 draw=0x4ef570 action=0x4efa60 fallback=",
+            "control_create index=1 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
+            "menu10_row2_create key=1 x=570 y=409 image=0x400d",
+            "control_create index=2 type=1 id=0 left=28 top=88 right=188 bottom=114 key=0",
+            "menu10_row2_row row=0 index=2 id=0 x=28 y=88",
+            "control_create index=6 type=1 id=4 left=28 top=128 right=188 bottom=154 key=0",
+            "menu10_row2_row row=4 index=6 id=4 x=28 y=128",
+            "menu10_row2_rows count=5 imagebase=0x1c",
+            "menu10_row2_strip FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu10_row2_finalize target=FUN_0044ead0",
+            "menu10_row2_draw FUN_004ef570 controlled=1",
+            "control_redraw index=16 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
+            "menu10_row2_tail gate=word6b4754bit3",
+        ],
+    )
+
+
+def test_menu10_row1_driver_contract_screen(boottrace_process):
+    """FUN_004eff60 row one registers its screen, creates the keyed enter
+    control, creates the non-mode-ten icon strip and activates directly."""
+    process, hwnd = boottrace_process
+    reach_main_interface_after_quick_start(process, hwnd)
+    post_mouse(hwnd, WM_MOUSEMOVE, 520, 415)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 520, 415)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l and 'menu=10' in l]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + 16)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + 16)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + 16)
+    lines = wait_for_trace(TRACE, "menu10_row1_finish4e06a0", process)
     assert_ordered(
         lines,
         [
             "menu10_row1 target=FUN_004eff60",
             "menu10_row1_write dword69c994=",
             "menu10_row1_init FUN_0044e0e0 draw=0x4f00f0 action=0x4f0ae0 fallback=",
+            "control_create index=1 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
             "menu10_row1_create key=1 x=570 y=409 image=0x400d",
             "menu10_row1_rows count=5 imagebase=0x56",
-            "menu10_row1_finalize",
-            "menu10_row2 target=FUN_004ef440",
-            "menu10_row2_write dword69c994=",
-            "menu10_row2_init FUN_0044e0e0 draw=0x4ef570 action=0x4efa60 fallback=",
-            "menu10_row2_create key=1 x=570 y=409 image=0x400d",
-            "menu10_row2_rows count=5 imagebase=0x1c variant=",
-            "menu10_row2_finalize",
+            "menu10_row1_strip FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu10_row1_finalize target=FUN_0044ead0",
+            "menu10_row1_draw FUN_004f00f0 controlled=1",
+            "control_redraw index=11 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
+            "menu10_row1_finish4e06a0 arg=25 controlled=1",
         ],
     )
 
