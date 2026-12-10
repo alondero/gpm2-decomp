@@ -13003,6 +13003,9 @@ static void gpm2_boot_race_session_setup(void) {
             for (lindex = 0; lindex < GPM2_RACE_CAR_COUNT; lindex++) {
                 gpm2_input.race_cars[lindex][0x1e] = (uint8_t)laps_override;
                 gpm2_input.race_cars[lindex][0x1f] = (uint8_t)((laps_override >> 8) & 0xff);
+                if ((uint8_t)gpm2_input.byte66dc37 != 5u) {
+                    gpm2_input.race_cars[lindex][0x20] = (uint8_t)laps_override;
+                }
             }
         }
     }
@@ -14704,6 +14707,81 @@ static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t
                       team, seat, out.control_writes, branch);
 }
 
+/* FUN_0052f410 lap-limit warning composition. The oracle selects the
+ * session-name resource, resolves and trims the driver name, formats resource
+ * 0x1bf5 as (driver, session-name), then enters FUN_0044d6d0 with style zero.
+ * That wrapper pauses through FUN_00487760 before the dialog and conditionally
+ * resumes through FUN_004875a0. FUN_00505030 remains the controlled non-modal
+ * notification boundary in the flat single-player lane. */
+static void gpm2_boot_manual_release_warning52f410(int32_t focused, uint8_t *car, int32_t state) {
+    uint32_t resource;
+    int32_t lap = car[0x21];
+    int32_t limit = car[0x20];
+    int32_t driver_index = (int16_t)(car[0x22] | (car[0x23] << 8));
+    char reason[256];
+    char format[256];
+    char title[256];
+    char body[512];
+    char driver_name[64];
+    const uint8_t *resolved_name;
+    uint8_t saved_byte67db2a;
+    size_t length;
+    int32_t reason_result;
+    int32_t format_result;
+    int32_t title_result;
+    char *cursor;
+    if ((uint8_t)gpm2_input.byte66dc37 == 1u || ((uint16_t)gpm2_input.word66e508 & 8u) != 0) {
+        resource = 0x240f;
+    } else if ((uint8_t)gpm2_input.byte66dc37 == 2u) {
+        resource = 0x240e;
+    } else {
+        resource = 0x2410;
+    }
+    reason_result = gpm2_boot_resource_string(resource, reason, sizeof(reason));
+    format_result = gpm2_boot_resource_string(0x1bf5, format, sizeof(format));
+    title_result = gpm2_boot_resource_string(0x1bf6, title, sizeof(title));
+    driver_name[0] = 0;
+    if (driver_index >= 0) {
+        resolved_name = gpm2_driver_name_lookup4087b0(
+            driver_index, &gpm2_input.driver_records[0][0],
+            (const uint8_t *)&gpm2_input.career_names.driver_names[0][0],
+            (const uint8_t *)&gpm2_input.career_names.name_pool[0][0]);
+        if (resolved_name != 0) {
+            strncpy(driver_name, (const char *)resolved_name, sizeof(driver_name) - 1);
+            driver_name[sizeof(driver_name) - 1] = 0;
+        }
+    }
+    length = strlen(driver_name);
+    while (length != 0 && driver_name[length - 1] == ' ') {
+        driver_name[--length] = 0;
+    }
+    body[0] = 0;
+    if (format[0] != 0) {
+        (void)snprintf(body, sizeof(body), format, driver_name, reason);
+    }
+    for (cursor = body; *cursor != 0; cursor++) {
+        if (*cursor == 13 || *cursor == 10 || *cursor == 9) {
+            *cursor = ' ';
+        }
+    }
+    for (cursor = title; *cursor != 0; cursor++) {
+        if (*cursor == 13 || *cursor == 10 || *cursor == 9) {
+            *cursor = ' ';
+        }
+    }
+    saved_byte67db2a = gpm2_input.byte67db2a;
+    gpm2_input.byte67db2a = 0;
+    gpm2_boot_race_session_pause();
+    gpm2_input_tracef("race_manual_release52f410_warning resource=0x%x car=%d state=0x%x lap=%d limit=%d driver=%d reasonresult=%d formatresult=%d titleresult=%d body=%s title=%s genuine=1",
+                      resource, focused, state, lap, limit, driver_index,
+                      reason_result, format_result, title_result, body, title);
+    gpm2_input_tracef("race_manual_release52f410_dialog FUN_0044d6d0 style=0 path=FUN_00505030 controlled=1");
+    gpm2_input.byte67db2a = saved_byte67db2a;
+    if (gpm2_input.byte67db2b == 1 && gpm2_input.byte67db2a == 1) {
+        gpm2_boot_race_session_resume();
+    }
+}
+
 static void gpm2_boot_session_hub_action(void) {
     int32_t control = gpm2_input.active_control;
     int32_t session_case = -1;
@@ -14799,6 +14877,10 @@ static void gpm2_boot_session_hub_action(void) {
             uint8_t *car = gpm2_input.race_cars[focused];
             int32_t state = car[6] | (car[7] << 8);
             int32_t participation = car[0x514];
+            if (state == 0x87 || state == 0x82 || car[0x21] >= car[0x20]) {
+                gpm2_boot_manual_release_warning52f410(focused, car, state);
+                return;
+            }
             if (state == 0x8d && participation < 8) {
                 gpm2_race_release_helper_in_t helper_in;
                 gpm2_race_release_positioning_out_t positioning_out;

@@ -1,11 +1,12 @@
 # Next session
 
-Milestone 6 remains in progress. Last verified work removed the temporary controlled-player pre-release implementation. Executable tests now release both player cars through ordinary input: control id `0x21` releases the focused car through `FUN_0052f410`, and control id `0x06` cycles focus through `FUN_004a1d00`/`FUN_0050bbd0`/`FUN_004a1f20`.
+Milestone 6 remains in progress. Last verified work removed the temporary controlled-player pre-release implementation. The manual-release lap-limit warning is now genuine: finished states or lap `+0x21 >= +0x20` format the oracle driver/resource text and return before positioning.
 
 ## Next milestone-6 target
 
-1. Finish missing `FUN_0052f410` branches: type-two validation helper `FUN_0052fb30`, state `0x82/0x87` and lap-limit warning dialogs, redraw helpers, and network packet lane.
-2. Continue remaining `FUN_00486220` type-two/network preparation lanes.
+1. Implement type-two validation helper `FUN_0052fb30`, including FIA resource `0x3b6e`, penalty `FUN_00475390(team,0x18,10000)` and notification lane.
+2. Finish `FUN_0052f410` redraw/control tail and network packet lane.
+3. Continue remaining `FUN_00486220` type-two/network preparation lanes.
 3. Preserve genuine qualifying evidence: 26 rows before detail cutoff, 23 rows copied into formation, driver 23 on pole.
 4. Rebuild `build/gpm2-boot.exe` after every C change, run focused tests serially, then `python tools/verify.py --fast`.
 

@@ -4256,6 +4256,65 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
                 process.kill()
 
 
+def test_manual_player_release_lap_limit_warning_blocks_second_release(boot_exe):
+    """A focused car that has reached the non-race lap limit cannot be
+    released again. In session type two FUN_0052f410 selects resource
+    0x240e and returns before the positioning helper."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_LAPS"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+        wait_for_trace(TRACE, "race_manual_release52f410 car=0 seat=0 team=0", process, timeout=10)
+        for _chunk in range(180):
+            for _ in range(10):
+                post_key(hwnd, 0x113, 1)
+            import time as _time
+            _time.sleep(0.01)
+            if TRACE.exists() and "race_progress minute=2" in TRACE.read_text(encoding="latin-1"):
+                break
+        wait_for_trace(TRACE, "race_progress minute=2", process, timeout=15)
+        post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+        lines = wait_for_trace(TRACE, "race_manual_release52f410_warning resource=0x240e", process, timeout=10)
+        warning = next(line for line in lines if "race_manual_release52f410_warning resource=0x240e" in line)
+        assert "car=0" in warning, warning
+        assert "lap=1 limit=1" in warning, warning
+        assert "body=Jean Alesi's qualifying laps are over. title=Chief Mechanic" in warning, warning
+        assert sum("race_manual_release52f410 car=0 seat=0 team=0 state=" in line for line in lines) == 1
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_cars_move_along_the_track(boottrace_process):
     """Movement integration: with the genuine grid seeding (TTD five-word
     groups), the track tilemap decoded from TRACK16.PCX and the collision
