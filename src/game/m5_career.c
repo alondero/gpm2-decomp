@@ -1208,6 +1208,9 @@ void gpm2_init_team_baseline(uint8_t *team_records, char *team_names, gpm2_rng_t
         rec[0xe4] = 0; rec[0xe5] = 0; rec[0xe6] = 0; rec[0xe7] = 0;
         rec[0xec] = 0; rec[0xed] = 0; rec[0xee] = 0; rec[0xef] = 0;
         rec[0xf4] = 0; rec[0xf5] = 0; rec[0xf6] = 0; rec[0xf7] = 0;
+        rec[0xaee] = gpm2_team_drivers[i][0];
+        rec[0xaef] = gpm2_team_drivers[i][1];
+        rec[0xaf0] = gpm2_team_drivers[i][2];
         rec[0x61e] = gpm2_team_drivers[i][0];
         rec[0x61f] = gpm2_team_drivers[i][1];
         rec[0x620] = gpm2_team_drivers[i][2];

@@ -1,9 +1,9 @@
 # Next session
 
-Car-menu row four now performs its genuine file loading: `general.edy`, `chasbutt.edy`, `colflags.edy`, indexed `redbloks.edy` blocks and helmet-indexed `helm1.edy` blocks all flow through reconstructed `FUN_00403340`/`FUN_00403460` into the oracle allocation-backed buffers. Row car-number bytes at team record `+0xaee` are still zero because that career initialization write is not yet reconstructed.
+Car-menu row four now uses genuine initialized team car numbers at record `+0xaee`; team zero selects `redbloks.edy` blocks 3, 4 and 30 before the final block-28 reload. The oracle proof is the staged 42-byte table in `FUN_0042cc20`, whose first triples are `3,4,30`, `5,6,31`, `1,2,32`; the same table also feeds the driver-slot writes at `+0x61e`.
 
 ## Next milestone-6 target
 
-Reconstruct the team-record car-number initialization at `+0xaee` so row-four `redbloks.edy` block selection uses genuine nonzero car numbers, or propagate genuine `FUN_004508f0` beyond row four one tested finish chain at a time. Write the failing executable test first.
+Propagate genuine `FUN_004508f0` beyond row four one tested finish chain at a time, or choose the next controlled row-four/creation helper. Write the failing executable test first.
 
 Before handoff run `python tools/verify.py --fast`, update `PROGRESS.html`, refresh this file, commit, and push.
