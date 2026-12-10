@@ -5257,8 +5257,17 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
                             gpm2_input_noop, "FUN_0040bd00", 0);
     index = gpm2_input_control_create_core(0, "", 570, 359, 0, 0x6c, 0, -11, 0);
     gpm2_input_tracef("car_externals_create index=%d key=108 x=570 y=359 image=-11", index);
-    gpm2_input_tracef("car_externals_loadstring resource=6631 controlled=1");
-    index = gpm2_input_control_create_core(0, "", 480, 425, 2, 0x70, 1, 0, 0);
+    {
+        char plans_text[256];
+        int32_t resource_result = 0;
+        plans_text[0] = 0;
+        if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+            resource_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                            0x19e7, plans_text, sizeof(plans_text));
+        }
+        gpm2_input_tracef("car_externals_plansresource resource=0x19e7 result=%d", resource_result);
+        index = gpm2_input_control_create_core(0, plans_text, 480, 425, 2, 0x70, 1, 0, 0);
+    }
     gpm2_input_tracef("car_externals_create index=%d key=112 x=480 y=425 image=0", index);
     gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_externals_control_flag");
     index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, -9, 0);
@@ -5507,8 +5516,17 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
     } else {
         index = gpm2_input_control_create_core(0, "", 570, 359, 4, 0x6c, 0, -9, 0);
         gpm2_input_tracef("car_menu_row2_create index=%d key=108 x=570 y=359 image=-9", index);
-        gpm2_input_tracef("car_menu_row2_loadstring resource=6631 controlled=1");
-        index = gpm2_input_control_create_core(0, "", 480, 425, 2, 0x70, 1, 0, 0);
+        {
+            char plans_text[256];
+            int32_t resource_result = 0;
+            plans_text[0] = 0;
+            if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+                resource_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                                0x19e7, plans_text, sizeof(plans_text));
+            }
+            gpm2_input_tracef("car_menu_row2_plansresource resource=0x19e7 result=%d", resource_result);
+            index = gpm2_input_control_create_core(0, plans_text, 480, 425, 2, 0x70, 1, 0, 0);
+        }
         gpm2_input_tracef("car_menu_row2_create index=%d key=112 x=480 y=425 image=0", index);
         gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row2_control_flag");
     }
