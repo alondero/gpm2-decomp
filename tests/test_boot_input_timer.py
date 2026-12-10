@@ -3960,7 +3960,7 @@ def test_race_type5_start_networkhead_send(boot_exe):
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
-    env["GPM2_BOOT_TEST_NETWORK"] = "1"
+    env["GPM2_BOOT_TEST_NETWORK"] = "0"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -3995,6 +3995,12 @@ def test_race_type5_start_networkhead_send(boot_exe):
             ],
         )
         assert any("race_start_networkhead FUN_005329d0 type=0x73 result=1" in line
+                   for line in lines), lines[-40:]
+        # With the secondary dword clear the genuine FUN_0050bd90 network lane
+        # fires; the override seeds no players, so the per-player loop is empty
+        # and the zero-team resolution quirk follows.
+        lines = wait_for_trace(TRACE, "race_start_prepare", process)
+        assert any("race_start_prepare FUN_0050bd90 lane=network players=0 genuine=1" in line
                    for line in lines), lines[-40:]
     finally:
         if process.poll() is None:

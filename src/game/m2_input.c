@@ -362,6 +362,8 @@ typedef struct {
     uint32_t dword71be90;
     uint8_t player_message_car_copy[1542];
     uint32_t dword57b2e6;
+    uint32_t dword57b2ea;
+    uint8_t network_focus_bytes646057[16];
     uint32_t dword71875c;
     int8_t byte67db2b;
     uint16_t word67db2c;
@@ -14076,6 +14078,7 @@ static void gpm2_boot_session_start_screen_chain(void) {
 }
 
 static void gpm2_boot_race_start_go(void);
+static void gpm2_boot_race_system_menu523150(void);
 
 static void gpm2_boot_race_startlight_tick(void) {
     static const int32_t light_x[6] = {0, 0x1b4, 0x170, 0x130, 0xf0, 0xb0};
@@ -14239,7 +14242,20 @@ static void gpm2_boot_race_start_go(void) {
      * the focus bytes at 0x646057; its lower transport backing remains a
      * controlled boundary, so the lane is composition-only here. */
     if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 == 0) {
-        gpm2_input_tracef("race_start_prepare FUN_0050bd90 lane=network controlled_transport=1");
+        /* Oracle network lane at 0x50bdb3-0x50be0b: resolve the focus once
+         * per network player (dword 0x57b2ea count) and cache each resulting
+         * focus byte at 0x646057+i, then carry the zero secondary dword into
+         * the team word and resolve once more. The player-index-as-team
+         * argument and the zero-team resolution are oracle quirks. */
+        uint32_t player;
+        for (player = 0; player < gpm2_input.dword57b2ea; player++) {
+            gpm2_boot_race_focus_resolve50be40((int32_t)player);
+            if (player < sizeof(gpm2_input.network_focus_bytes646057)) {
+                gpm2_input.network_focus_bytes646057[player] = (uint8_t)gpm2_input.word645d00;
+            }
+        }
+        gpm2_input_tracef("race_start_prepare FUN_0050bd90 lane=network players=%u genuine=1",
+                          gpm2_input.dword57b2ea);
         gpm2_input.word638cf0 = (uint16_t)gpm2_input.dword57b2e6;
         gpm2_boot_race_focus_resolve50be40((int32_t)(uint16_t)gpm2_input.word638cf0);
     } else {
@@ -14301,7 +14317,8 @@ static void gpm2_boot_race_start_go(void) {
      * menu through genuine FUN_00523150; a nonzero signed byte 0x67db2b
      * invokes the FUN_004875a0 resume gate. */
     if (gpm2_input.dword57b2ee == 2) {
-        gpm2_input_tracef("race_start_sysmenu FUN_00523150 genuine=1");
+        gpm2_input_tracef("race_start_sysmenu target=FUN_00523150 genuine=1");
+        gpm2_boot_race_system_menu523150();
     }
     if (gpm2_input.byte67db2b != 0) {
         gpm2_input_tracef("race_start_resume4875a0 byte67db2b=%d genuine=1",
