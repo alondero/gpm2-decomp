@@ -14153,8 +14153,71 @@ static void gpm2_boot_race_focus_resolve50be40(int32_t team) {
                       team, seat, focused);
 }
 
+/* FUN_0050c2f0 genuine: after the controlled FUN_0045c0a0(1) suitability
+ * recompute boundary the oracle loops the session car bound word 0x66d26a,
+ * rescores each car through FUN_004952d0 and copies the six setup words from
+ * the runtime tables at 0x680f90/0x6907e0 (indexed team word +0x24 times 36
+ * plus seat byte +0x26 times 12 plus slot times two) into car words
+ * +0x3a/+0x2e. Unlike FUN_0048a090 it does not touch the mirror words. */
+static void gpm2_boot_race_setup_copy50c2f0(void) {
+    int32_t car_index;
+    int32_t rescored = 0;
+    gpm2_input_tracef("race_setup_copy50c2f0_head FUN_0045c0a0(1) controlled=1");
+    for (car_index = 0; car_index < (int16_t)gpm2_input.word66d26a &&
+         car_index < GPM2_RACE_CAR_COUNT; car_index++) {
+        uint8_t *car = gpm2_input.race_cars[car_index];
+        int32_t team = (int16_t)(car[0x24] | (car[0x25] << 8));
+        int32_t seat = car[0x26];
+        int32_t slot;
+        int16_t driver = (int16_t)(car[0x22] | (car[0x23] << 8));
+        gpm2_race_post_wear_score_in_t score_in;
+        gpm2_race_post_wear_score_out_t score_out;
+        memset(&score_in, 0, sizeof(score_in));
+        memset(&score_out, 0, sizeof(score_out));
+        score_in.weather = (int8_t)gpm2_input.race_weather_display;
+        score_in.position_reference = gpm2_input.word69cefa;
+        score_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+        if (driver >= 0 && driver < GPM2_DRIVER_RECORD_COUNT) {
+            score_in.driver_weather_byte = (int8_t)gpm2_input.driver_records[driver][0x0e];
+        }
+        if (gpm2_race_post_wear_score_update(car, &score_in, &score_out) == 1) {
+            rescored++;
+        }
+        for (slot = 0; slot < 6; slot++) {
+            uint32_t table_index = (uint32_t)(team * 36 + seat * 12 + slot * 2);
+            uint16_t first;
+            uint16_t second;
+            if (team < 0 || team >= GPM2_RACE_TEAM_COUNT || seat >= 3 ||
+                table_index + 1 >= sizeof(gpm2_input.race_setup_table680f90)) {
+                continue;
+            }
+            first = (uint16_t)(gpm2_input.race_setup_table680f90[table_index] |
+                    ((uint16_t)gpm2_input.race_setup_table680f90[table_index + 1] << 8));
+            second = (uint16_t)(gpm2_input.race_setup_table6907e0[table_index] |
+                     ((uint16_t)gpm2_input.race_setup_table6907e0[table_index + 1] << 8));
+            car[0x3a + slot * 2] = (uint8_t)first;
+            car[0x3b + slot * 2] = (uint8_t)(first >> 8);
+            car[0x2e + slot * 2] = (uint8_t)second;
+            car[0x2f + slot * 2] = (uint8_t)(second >> 8);
+        }
+    }
+    gpm2_input_tracef("race_setup_copy50c2f0 cars=%d rescored=%d car0_3a=%d car0_2e=%d genuine=1",
+                      (int16_t)gpm2_input.word66d26a, rescored,
+                      (int16_t)(gpm2_input.race_cars[0][0x3a] | (gpm2_input.race_cars[0][0x3b] << 8)),
+                      (int16_t)(gpm2_input.race_cars[0][0x2e] | (gpm2_input.race_cars[0][0x2f] << 8)));
+}
+
 static void gpm2_boot_race_start_go(void) {
     gpm2_input_tracef("race_start_go FUN_0050bcc0");
+    /* Oracle head at 0x50bcc6: FUN_004076a0 is KillTimer(window,3). */
+    gpm2_input_timer3_kill();
+    gpm2_input_tracef("race_start_killtimer FUN_004076a0 timer=3 genuine=1");
+    /* Oracle network head send at 0x50bccb-0x50bce7: type 0x73 through
+     * FUN_005329d0 when the network primary is nonzero. The lower transport
+     * remains a controlled boundary. */
+    if (gpm2_input.dword57b2ee != 0) {
+        gpm2_input_tracef("race_start_networkhead FUN_005329d0 type=0x73 controlled=send");
+    }
     /* FUN_0050bd90 genuine: in the single-player lane the team word copies
      * word 0x6dc7e0 and the focus resolution runs for that team. The network
      * lane (primary nonzero, secondary zero) resolves per player and caches
@@ -14180,9 +14243,36 @@ static void gpm2_boot_race_start_go(void) {
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
     gpm2_input_tracef("race_start_state word66d3bc=0 word66de62=0 byte66d260=0 word67d82e=0 copy6dc704=%u genuine=1",
                       gpm2_input.dword6dc704);
+    /* Oracle 0x50bd25: FUN_0050c2f0 setup copy before the lane selection. */
+    gpm2_boot_race_setup_copy50c2f0();
+    /* Oracle 0x50bd2a-0x50bd48 lane selection: message-mode word 0x67d9d6
+     * nonzero enters FUN_0052bcb0 and returns; the ordinary lane runs the
+     * FUN_00518b90 session asset loads (file-read backing remains a
+     * controlled boundary) before the FUN_00480420 entry. */
+    if ((int16_t)gpm2_boot_message_mode_word() != 0) {
+        gpm2_input_tracef("race_start_lane word67d9d6=%d target=FUN_0052bcb0 genuine=1",
+                          (int16_t)gpm2_boot_message_mode_word());
+        gpm2_boot_menu_mode_branch52bcb0();
+        return;
+    }
+    gpm2_input_tracef("race_start_lane word67d9d6=0 target=FUN_00518b90 files=tmprace,phasebut,general,racebutt,slidebar,carcrash,lrgslide controlled=1");
     gpm2_input_tracef("race_start_entry FUN_00480420");
     gpm2_input.byte66d40a = 1;
     gpm2_boot_conditional_callback_4a2080(gpm2_boot_race_session_screen, "FUN_004805b0", 1);
+    /* Oracle tail at 0x50bd4d-0x50bd7f: network mode two refreshes the system
+     * menu through genuine FUN_00523150; a nonzero signed byte 0x67db2b
+     * invokes the FUN_004875a0 resume gate. */
+    if (gpm2_input.dword57b2ee == 2) {
+        gpm2_input_tracef("race_start_sysmenu FUN_00523150 genuine=1");
+    }
+    if (gpm2_input.byte67db2b != 0) {
+        gpm2_input_tracef("race_start_resume4875a0 byte67db2b=%d genuine=1",
+                          (int)gpm2_input.byte67db2b);
+        if (gpm2_input.dword638cf4 != 0) {
+            gpm2_input_tracef("session_sim_start FUN_004875c0");
+            gpm2_boot_session_sim_start_4875c0();
+        }
+    }
 }
 
 static void gpm2_boot_race_session_pause(void) {

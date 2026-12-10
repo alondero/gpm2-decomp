@@ -3909,6 +3909,8 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
             lines,
             [
                 "race_start_go FUN_0050bcc0",
+                # Oracle head: FUN_004076a0 is KillTimer(window,3).
+                "race_start_killtimer FUN_004076a0 timer=3 genuine=1",
                 "race_start_prepare FUN_0050bd90 lane=local team=0 genuine=1",
                 # FUN_0050bd90 resolves the local team first; oracle
                 # FUN_0050bcc0 then invokes FUN_0050be40(0) unconditionally,
@@ -3916,6 +3918,16 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 "race_focus_resolve50be40 team=0 seat=0 car=0 genuine=1",
                 "race_focus_resolve50be40 team=0 seat=0 car=0 genuine=1",
                 "race_start_state word66d3bc=0 word66de62=0 byte66d260=0 word67d82e=0 copy6dc704=0 genuine=1",
+                # Oracle FUN_0050c2f0 rescores the 39-car session bound through
+                # genuine FUN_004952d0 (the three driverless seats return
+                # without writes) and copies the six setup table words; the
+                # harness setup-table producer is a controlled boundary, so
+                # the copied words are honestly zero here.
+                "race_setup_copy50c2f0 cars=39 rescored=36 car0_3a=0 car0_2e=0 genuine=1",
+                # Oracle lane selection: word 0x67d9d6 is zero at race start,
+                # so the ordinary FUN_00518b90 asset-load lane runs before
+                # the FUN_00480420 session entry.
+                "race_start_lane word67d9d6=0 target=FUN_00518b90",
                 "race_start_entry FUN_00480420",
                 "session_transition FUN_004a2080 target=FUN_004805b0 restore=1",
                 "session_palette_fade FUN_004a2100 target=FUN_004805b0 steps=0x16 decrement=0x0c",
