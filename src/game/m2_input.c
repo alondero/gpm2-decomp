@@ -4819,10 +4819,24 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
  * FUN_00407420 and the draw/action callbacks remain controlled boundaries:
  * the byte table is runtime career state not yet modeled in the shell. */
 static void gpm2_boot_car_internals_part_detail(int32_t stat) {
+    static const char *const titles71d330[28] = {
+        "Electrical System", "Cooling System", "Gear Box", "Suspension",
+        "Brake System", "Transmission", "E.M.S.", "Steering System",
+        "Fuel Injection", "Radiator", "Fuel Tank", "Side Pods",
+        "Air Box", "Front Wing", "Rear Wing", "Stepped Bottom",
+        "Skirt", "Vanes", "Nose Cone", "Active Suspension",
+        "Traction Control", "Turbo", "Advanced Steering", "Skirt",
+        "Semi Automatic Gears", "Fully Automatic Gears", "Advanced Suspension", "ABS"
+    };
+    const char *title = "";
     int32_t ok;
     int32_t cancel;
     int32_t third;
+    if (stat >= 0 && stat < 28) {
+        title = titles71d330[stat];
+    }
     gpm2_input_tracef("car_internals_part_detail FUN_0045a3c0 stat=%d", stat);
+    gpm2_input_tracef("car_internals_part_detail_titletable stat=%d title=%s", stat, title);
     memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
     gpm2_input.panel_count = 0;
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
@@ -4830,7 +4844,7 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     gpm2_input.panel_pressed_state = 0;
     gpm2_input.panel_action_callback = gpm2_boot_car_internals_part_detail_action;
     gpm2_input.panel_action_name = "FUN_0045ad50";
-    gpm2_boot_panel_open("", 0x140, 0x180, 0);
+    gpm2_boot_panel_open(title, 0x140, 0x180, 0);
     gpm2_input_tracef("car_internals_part_detail_panel FUN_00405b30 width=%d height=%d left=%d top=%d",
                       gpm2_input.panel_width_6f734c, gpm2_input.panel_height_6e9330,
                       gpm2_input.panel_origin_x, gpm2_input.panel_origin_y);

@@ -6749,6 +6749,7 @@ def test_car_internals_part_detail_entry(boottrace_process):
         [
             "car_internals_part_select write69c99c=0",
             "car_internals_part_detail FUN_0045a3c0 stat=0",
+            "car_internals_part_detail_titletable stat=0 title=Electrical System",
             "car_internals_part_detail_panel FUN_00405b30 width=320 height=384 left=160 top=50",
             "car_internals_part_detail_adjust6be744 top=42",
             "car_internals_part_detail_button key=111 flags=256 left=400 top=384 right=464 bottom=410",
@@ -6758,6 +6759,7 @@ def test_car_internals_part_detail_entry(boottrace_process):
             "car_internals_part_detail_ready mode=10",
         ],
     )
+    assert any("panel_open FUN_00405b30 width=320 height=384 flags=0 left=160 top=50 mode=10 selector=9999 title=ELECTRICAL SYSTEM" in line for line in lines), lines
 
 
 def test_car_internals_part_row_dispatch(boottrace_process):
