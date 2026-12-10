@@ -207,6 +207,26 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # a zero flags argument; the pressed visual overlay is separate.
         self.assert_bytes_at_va(0x0044EFDA, bytes.fromhex("6a 00 8b 45 08 50 e8 6b bc ff ff"))
 
+    def test_control_redraw_rectangle_argument_bytes(self):
+        # FUN_0044eb90 forwards oracle rectangle arguments directly into the
+        # FUN_0044d670/FUN_0044d6a0 chain. These are deliberately not normalised
+        # inclusive rectangles: type 3 uses right2/bottom+1, type 17 uses the
+        # record-right value with constant height 30, type 11 uses 60x44, and
+        # the generic tail uses right2/bottom+4.
+        self.assert_bytes_at_va(0x0044ED37, bytes.fromhex(
+            "6a146a148b4508c1e0068b80782f6900508b4508c1e0068b80742f690050e846e9ffff"))
+        self.assert_bytes_at_va(0x0044EF80, bytes.fromhex(
+            "8b4508c1e0068b80802f690040508b4508c1e0068b80a82f690050"
+            "8b4508c1e0068b80782f6900508b4508c1e0068b80742f690050e8b6e6ffff"))
+        self.assert_bytes_at_va(0x0044EDA6, bytes.fromhex(
+            "6a1e8b4508c1e0068b807c2f6900508b4508c1e0068b80782f690050"
+            "8b4508c1e0068b80742f690050e8cce8ffff"))
+        self.assert_bytes_at_va(0x0044F018, bytes.fromhex(
+            "6a2c6a3c8b4508c1e0068b80782f6900508b4508c1e0068b80742f690050e865e6ffff"))
+        self.assert_bytes_at_va(0x0044F373, bytes.fromhex(
+            "8b4508c1e0068b80802f690083c004508b4508c1e0068b80a82f690050"
+            "8b4508c1e0068b80782f6900508b4508c1e0068b80742f690050e8c1e2ffff"))
+
     def test_row3_spinner_mutation_evidence(self):
         # The control creation id is the metadata: FUN_0044e240 loads argument
         # one and writes it into the control record at +0x2c.

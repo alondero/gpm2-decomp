@@ -975,6 +975,7 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
 
 static void gpm2_panel_load_remaps(void);
 static void gpm2_control_text_draw(const char *text, int32_t x, int32_t y, uint8_t colour);
+static int32_t gpm2_boot_rectangle_present44d670(int32_t x, int32_t y, int32_t width, int32_t height);
 static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, int32_t bottom);
 
 static uint8_t gpm2_type3_source[GPM2_FRAMEBUFFER_BYTES];
@@ -1071,7 +1072,7 @@ static void gpm2_input_type3_draw_text(int32_t index, const char *text, int32_t 
     if ((flags & 2) != 0) {
         gpm2_input_tracef("type3_row_present index=%d left=%d top=%d right=%d bottom=%d",
                           index, x0, y0, x1, y1);
-        gpm2_control_present_rect(x0, y0, x1, y1);
+        (void)gpm2_boot_rectangle_present44d670(x0, y0, x1, y1);
     }
 }
 
@@ -3272,6 +3273,16 @@ static int32_t gpm2_boot_race30_load(void) {
                              gpm2_race30_sheet, sizeof(gpm2_race30_sheet));
 }
 
+static int32_t gpm2_boot_rectangle_present44d670(int32_t x, int32_t y, int32_t width, int32_t height) {
+    gpm2_ui_window_blit_in_t window_blit;
+    gpm2_ui_rectangle_forward_out_t rectangle;
+    if (gpm2_input.state == 0 || gpm2_input.state->platform == 0) return -1;
+    memset(&window_blit, 0, sizeof(window_blit));
+    memset(&rectangle, 0, sizeof(rectangle));
+    gpm2_boot_window_blit_input4f8630(&window_blit);
+    return gpm2_ui_rectangle_forward(x, y, width, height, &window_blit, &rectangle);
+}
+
 static void gpm2_control_present_rect(int32_t left, int32_t top, int32_t right, int32_t bottom) {
     if (gpm2_input.state == 0 || gpm2_input.state->platform == 0) return;
     if (left < 0) left = 0;
@@ -3315,6 +3326,11 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
             const uint8_t *hotbutts = gpm2_input.state != 0 ?
                 (const uint8_t *)gpm2_input.state->allocations[7].pointer : 0;
             gpm2_control_sprite_blit(sprite, control->left, control->top, 0x14, 0x14, hotbutts, 1);
+            if ((flags & 4) == 0) {
+                (void)gpm2_boot_rectangle_present44d670(control->left, control->top,
+                                                        0x14, 0x14);
+            }
+            return;
         } else if (control->type == 0x11) {
             gpm2_input_tracef("type17_icon index=%d sprite=%d x=%d y=%d width=30 height=28",
                               index, sprite, control->left, control->top);
@@ -3323,15 +3339,15 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
             if ((flags & 4) == 0) {
                 gpm2_input_tracef("type17_present index=%d x=%d y=%d width=30 height=28",
                                   index, control->left, control->top);
-                gpm2_control_present_rect(control->left, control->top,
-                                          control->left + 0x1d, control->top + 0x1b);
+                (void)gpm2_boot_rectangle_present44d670(control->left, control->top,
+                                                        control->right, 0x1e);
             }
             return;
         } else if (control->type == 3) {
             gpm2_input_type3_row_context(index, control->text_x, control->text, control->draw_mode);
             if ((flags & 4) == 0) {
-                gpm2_control_present_rect(control->left, control->top,
-                                          control->right2, control->bottom + 1);
+                (void)gpm2_boot_rectangle_present44d670(control->left, control->top,
+                                                        control->right2, control->bottom + 1);
             }
             return;
         } else if (control->type == 11) {
@@ -3360,8 +3376,8 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
             if ((flags & 4) == 0) {
                 gpm2_input_tracef("type11_present index=%d x=%d y=%d width=60 height=44",
                                   index, control->left, control->top);
-                gpm2_control_present_rect(control->left, control->top,
-                                          control->left + 0x3b, control->top + 0x2b);
+                (void)gpm2_boot_rectangle_present44d670(control->left, control->top,
+                                                        0x3c, 0x2c);
             }
             return;
         } else if (control->type == (int32_t)0xffff8000) {
@@ -3445,8 +3461,8 @@ static void gpm2_control_redraw(int32_t index, uint32_t flags) {
         }
     }
     if ((flags & 4) == 0) {
-        gpm2_control_present_rect(control->left, control->top,
-                                  control->right2, control->bottom + 4);
+        (void)gpm2_boot_rectangle_present44d670(control->left, control->top,
+                                                control->right2, control->bottom + 4);
     }
 }
 
