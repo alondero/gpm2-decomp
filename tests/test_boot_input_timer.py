@@ -300,7 +300,6 @@ def boottrace_process(boot_exe):
         pytest.skip("supplied GPM2 asset directory not present")
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
-    env["GPM2_BOOT_TEST_PLAYER_RELEASE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -4171,6 +4170,7 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
             "race_tick_register divisor=5 slot=0 genuine=FUN_00407790",
         ],
     )
+    release_both_player_cars_input(process, hwnd)
     for _ in range(1300):
         post_key(hwnd, 0x113, 1)  # WM_TIMER wParam=1 pumps the tick
     lines = wait_for_trace(TRACE, "race_minute", process, timeout=20)
@@ -4183,8 +4183,9 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
     )
     first_tick = next(line for line in lines if "race_tick first=1" in line)
     assert "result=2 scanned=39 selected_skipped=37 lapclock=2 speedsteps=2 helpercalls=2" in first_tick, first_tick
-    assert any("race_test_player_release seat=0 team=0 car=0 positioning=1 prepare=1 controlled_input=1" in line for line in lines), lines[-80:]
-    assert any("race_test_player_release seat=1 team=0 car=1 positioning=1 prepare=1 controlled_input=1" in line for line in lines), lines[-80:]
+    lines = trace_lines(TRACE)
+    assert any("race_manual_release52f410 car=0 seat=0 team=0" in line for line in lines), lines[-80:]
+    assert any("race_manual_release52f410 car=1 seat=1 team=0" in line for line in lines), lines[-80:]
     assert any("race_release tick=17 seat=0 team=1 car=3" in line for line in lines), lines[-20:]
 
 
@@ -4199,7 +4200,6 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
         pytest.skip("supplied GPM2 asset directory not present")
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
-    env.pop("GPM2_BOOT_TEST_PLAYER_RELEASE", None)
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -4401,12 +4401,29 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
     assert mode5, f"no progress lines ran in mode five: {progress[-1] if progress else 'none'}"
 
 
+def release_both_player_cars_input(process, hwnd):
+    """Release both controlled cars through the genuine session controls."""
+    post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+    post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+    wait_for_trace(TRACE, "race_manual_release52f410 car=0 seat=0 team=0", process, timeout=10)
+    post_mouse(hwnd, WM_MOUSEMOVE, 50, 410)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 50, 410)
+    post_mouse(hwnd, WM_LBUTTONUP, 50, 410)
+    wait_for_trace(TRACE, "race_focus_cycle4a1d00 seat=1 team=0 car=1", process, timeout=10)
+    post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+    post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+    wait_for_trace(TRACE, "race_manual_release52f410 car=1 seat=1 team=0", process, timeout=10)
+
+
 def pump_qualifying_to_complete_table(process, hwnd):
     """Pump the qualifying session in bounded chunks so the Windows message
     queue is not left full of timer posts after the table reaches 26 rows.
     Player-message screens are acknowledged through their genuine Enter path
     whenever they appear."""
     import time as _time
+    release_both_player_cars_input(process, hwnd)
     player_messages_seen = 0
     if TRACE.exists():
         player_messages_seen = TRACE.read_text(encoding="latin-1").count(
@@ -4460,7 +4477,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "pcx411de0 file=im0012_2.pcx result=1 rows=459 width=640 decode=1 repaint=0" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
     assert sum("race_release tick=" in line for line in lines) == 24
-    assert sum("race_test_player_release " in line for line in lines) == 4
+    assert sum("race_manual_release52f410 car=" in line for line in lines) >= 2
     assert "session_prepare_copy FUN_00487020 rows=23 byte645dda=23 pole_driver638ba7=23" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
@@ -5286,7 +5303,6 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_LAPS"] = "2"
-    env["GPM2_BOOT_TEST_PLAYER_RELEASE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -5307,6 +5323,7 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
             import time as _time
             _time.sleep(0.3)
         start_running_session(process, hwnd)
+        release_both_player_cars_input(process, hwnd)
         for _ in range(3600):
             post_key(hwnd, 0x113, 1)
         wait_for_trace(TRACE, "race_progress minute=6", process, timeout=25)

@@ -13040,43 +13040,6 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_track_scan positions=%d samples=%d interval=%d genuine=FUN_00481270",
                       gpm2_input.race_scan.positions_scanned, gpm2_input.race_scan.samples_written,
                       gpm2_input.race_scan.sample_interval);
-    {
-        const char *release_env = getenv("GPM2_BOOT_TEST_PLAYER_RELEASE");
-        if (release_env != 0 && release_env[0] != 0 &&
-            (uint8_t)gpm2_input.byte66dc37 != 4u && (uint8_t)gpm2_input.byte66dc37 != 5u) {
-            int32_t team;
-            for (team = 0; team < GPM2_RACE_TEAM_COUNT; team++) {
-                if (team_controls[team] == 1) {
-                    int32_t seat;
-                    for (seat = 0; seat < 2; seat++) {
-                        gpm2_race_release_helper_in_t helper_in;
-                        gpm2_race_release_positioning_out_t positioning_out;
-                        gpm2_race_release_prepare_out_t prepare_out;
-                        int32_t positioning_result;
-                        int32_t prepare_result;
-                        memset(&helper_in, 0, sizeof(helper_in));
-                        memset(&positioning_out, 0, sizeof(positioning_out));
-                        memset(&prepare_out, 0, sizeof(prepare_out));
-                        helper_in.team_control_bytes = team_controls;
-                        helper_in.crew_busy = gpm2_input.race_release_crew_busy;
-                        helper_in.session_team_records = gpm2_input.session_team_records;
-                        helper_in.multiplayer_active = (int32_t)gpm2_input.dword57b2ee;
-                        helper_in.multiplayer_team = (int32_t)gpm2_input.dword57b2e6;
-                        helper_in.focus_car = (int16_t)gpm2_input.word645d00;
-                        positioning_result = gpm2_race_release_positioning489aa0(
-                            gpm2_input.race_cars, &gpm2_input.race_track, seat, team,
-                            (uint8_t)gpm2_input.byte66dc37, &helper_in, &positioning_out);
-                        prepare_result = gpm2_race_release_prepare489dd0(
-                            gpm2_input.race_cars, seat, team, (uint8_t)gpm2_input.byte66dc37,
-                            gpm2_input.word66e508, &helper_in, &prepare_out);
-                        gpm2_input_tracef("race_test_player_release seat=%d team=%d car=%d positioning=%d prepare=%d controlled_input=1",
-                                          seat, team, positioning_out.resolved_car,
-                                          positioning_result, prepare_result);
-                    }
-                }
-            }
-        }
-    }
     gpm2_input_tracef("race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80 init controlled=1");
 }
 
