@@ -7140,14 +7140,32 @@ static void gpm2_boot_car_menu_row4_entry(void) {
     index = gpm2_input_control_create_core(2, "", 570, 359, 2, 0x400d, 1, 5, 0);
     gpm2_input_tracef("car_menu_row4_create index=%d key=16397 x=570 y=359 image=5", index);
     for (row = 0; row < 3; ++row) {
-        gpm2_input_tracef("car_menu_row4_loadstring resource=7163 controlled=1");
-        index = gpm2_input_control_create_core(2, "", row_x[row], 419, 2, digit_keys[row], 0, 0, 0);
+        {
+            char row_text[256];
+            int32_t resource_result = 0;
+            row_text[0] = 0;
+            if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+                resource_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                                0x1bfb, row_text, sizeof(row_text));
+            }
+            gpm2_input_tracef("car_menu_row4_rowresource resource=0x1bfb result=%d", resource_result);
+            index = gpm2_input_control_create_core(2, row_text, row_x[row], 419, 2, digit_keys[row], 0, 0, 0);
         gpm2_input_tracef("car_menu_row4_row key=%d x=%d y=419", digit_keys[row], row_x[row]);
+        }
     }
     for (row = 0; row < 3; ++row) {
-        gpm2_input_tracef("car_menu_row4_loadstring resource=15072 controlled=1");
-        index = gpm2_input_control_create_core(2, "", row_x[row], 386, 2, letter_keys[row], 0, 0, 0);
+        {
+            char row_text[256];
+            int32_t resource_result = 0;
+            row_text[0] = 0;
+            if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+                resource_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                                0x3ae0, row_text, sizeof(row_text));
+            }
+            gpm2_input_tracef("car_menu_row4_rowresource resource=0x3ae0 result=%d", resource_result);
+            index = gpm2_input_control_create_core(2, row_text, row_x[row], 386, 2, letter_keys[row], 0, 0, 0);
         gpm2_input_tracef("car_menu_row4_row key=%d x=%d y=386", letter_keys[row], row_x[row]);
+        }
     }
     for (row = 0; row < 3; ++row) {
         /* FUN_004417d0 genuinely: scan the 78 driver records stride 174 for
