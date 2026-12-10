@@ -1,14 +1,14 @@
 # Next session
 
-Milestone 6 remains in progress. Last verified work deepened `FUN_00486220`: its preparation head now builds the genuine computer-team order table at `0x651b10`, mirrors the first entry through words `0x6510d2`/`0x66120a`, selects the focus team, records the computer-team count in word `0x66d1ac`, clears the sixteen bytes at `0x6515a0`, and performs the final collision reset (car sentinel 99, zero ticks).
+Milestone 6 remains in progress. Last verified work corrected non-race release ordering around `FUN_00486220`: controlled team zero is excluded from the computer-team rotation, `FUN_00511a30` table resets run at the oracle position, and executable qualifying now drives the complete results/detail/cutoff path into formation.
 
 ## Next milestone-6 target
 
-1. Split the duplicate `FUN_00486220` invocation and grid seeding into oracle ordering: `FUN_00480090` calls preparation before focus, while `FUN_0050add0` seeds type-four/five grids before its own preparation call.
-2. Implement `FUN_00511a30` table resets and the remaining type-two preparation block inside `FUN_00486220`.
-3. Continue network bit-eight preparation lanes only after the normal lane ordering is correct.
+1. Decode the manual player-release command in `FUN_00483730`, especially targets `0x483f47`, `0x484046` and `0x4840f1`; replace `GPM2_BOOT_TEST_PLAYER_RELEASE` with the genuine input path.
+2. Continue remaining `FUN_00486220` type-two/network preparation lanes after the manual-release ordering is proven.
+3. Preserve the genuine qualifying flow: 26 rows before detail cutoff, 23 rows copied into formation, driver 23 on pole in the controlled-release harness.
 4. Rebuild `build/gpm2-boot.exe` after every C change, run focused tests, then `python tools/verify.py --fast`.
 
 Before handoff update `PROGRESS.html`, refresh this file under 40 lines, commit, and push.
 
-Unrelated untracked local files remain outside commits: `.agents/`, `src/match/fn_0044ac50.c`, `verify-output.txt`.
+Unrelated untracked local files remain outside commits: `.agents/`, `analysis/fun483730.asm`, `src/match/fn_0044ac50.c`, `verify-output.txt`.

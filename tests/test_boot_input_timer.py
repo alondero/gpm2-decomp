@@ -161,6 +161,19 @@ def end_running_session_ok(process, hwnd, continue_qualifying_results=True):
         "qualifying_end_results_ready type=2" in line for line in lines[len(before):]
     ):
         press_enter(hwnd, 0.3)
+        deadline = time.time() + 10
+        while time.time() < deadline:
+            continued = trace_lines(TRACE)[len(before):]
+            if any("qualifying_detail_ready" in line for line in continued):
+                press_enter(hwnd, 0.3)
+                break
+            if any("qualifying_skip_results_continue" in line for line in continued):
+                break
+            if process.poll() is not None:
+                pytest.fail("boot process exited before qualifying results continuation")
+            time.sleep(0.05)
+        else:
+            pytest.fail("timed out waiting for qualifying detail or direct continuation")
 
 
 def press_key_escape(hwnd):
@@ -286,11 +299,14 @@ def boottrace_process(boot_exe):
     if not ASSET_ROOT.is_dir():
         pytest.skip("supplied GPM2 asset directory not present")
     TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_PLAYER_RELEASE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
+        env=env,
     )
     try:
         hwnd = wait_for_window(process)
@@ -3313,7 +3329,10 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_weekend_orchestrate target=FUN_0050add0 arg=0 genuine=1",
             "weekend_orchestrator_prepare FUN_00486220 controlled=1",
             "race_prepare_head FUN_00486220 ai_teams=12 first=1 last=12 focus=0 word66d1ac=12 genuine=1",
-            "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39 setupx=39 tyres=39 genuine=FUN_00486220",
+            "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39 setupx=39 tyres=36 genuine=FUN_00486220",
+            "race_release_setup interval=968 base=242 countdown=16 teams=12 current=1 first=1 genuine=FUN_00486160",
+            "race_tables_reset FUN_00511a30 arrays=6 rows=10 slot=151 position=9 genuine=1",
+            "session_prepare_copy FUN_00487020 rows=0 byte645dda=0 pole_driver638ba7=0 source=0x6b1ca2 genuine=1",
             "race_prepare_tail FUN_00486220 stuck=99 ticks=0 genuine=1",
             "sessionaccepttest_staffalloc row0=(1,1,1,2,0,1) row1=(1,1,0,1,2,0) row2=(1,0,0,2,0,1)",
             "sessionaccepttest_team1_score9e2=0",
@@ -4163,16 +4182,19 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
         ],
     )
     first_tick = next(line for line in lines if "race_tick first=1" in line)
-    assert "result=0 scanned=39 selected_skipped=39 lapclock=0" in first_tick, first_tick
-    assert any("race_release tick=17 seat=0 team=0 car=0" in line for line in lines), lines[-20:]
+    assert "result=2 scanned=39 selected_skipped=37 lapclock=2 speedsteps=2 helpercalls=2" in first_tick, first_tick
+    assert any("race_test_player_release seat=0 team=0 car=0 positioning=1 prepare=1 controlled_input=1" in line for line in lines), lines[-80:]
+    assert any("race_test_player_release seat=1 team=0 car=1 positioning=1 prepare=1 controlled_input=1" in line for line in lines), lines[-80:]
+    assert any("race_release tick=17 seat=0 team=1 car=3" in line for line in lines), lines[-20:]
 
 
 def test_race_cars_move_along_the_track(boottrace_process):
     """Movement integration: with the genuine grid seeding (TTD five-word
     groups), the track tilemap decoded from TRACK16.PCX and the collision
     scan inputs wired, cars in state 8 advance their track positions
-    through the reconstructed normal-driving tick. The trace reports car
-    zero position every race minute. Positions wrap at the track end, so the
+    through the reconstructed normal-driving tick. The first automatically
+    released computer-team car is car three; the controlled team's cars wait
+    for the player-release seam. Positions wrap at the track end, so the
     evidence is changing positions plus lap-byte progression rather than a
     strictly increasing raw position."""
     import re
@@ -4192,7 +4214,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
         lines,
         [
             "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39 setupx=39",
-            "race_release_setup interval=896 base=224 countdown=16 teams=13 current=0 first=0",
+            "race_release_setup interval=968 base=242 countdown=16 teams=12 current=1 first=1",
             "race_grid_seeded",
             "race_track_scan",
             "weekend_hub_action FUN_0050bab0 type=1 start=1",
@@ -4202,13 +4224,13 @@ def test_race_cars_move_along_the_track(boottrace_process):
         post_key(hwnd, 0x113, 1)
     wait_for_trace(TRACE, "race_progress minute=4", process, timeout=20)
     text = TRACE.read_text(encoding="latin-1")
-    positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=(-?\d+)", text)]
-    states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=(\d+)", text)]
-    laps = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ car0pos=-?\d+ car0state=\d+ car1pos=-?\d+ car25pos=-?\d+ car0speed530=-?\d+ car25speed530=-?\d+ car0lap=(\d+)", text)]
+    positions = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ .*car3pos=(-?\d+)", text)]
+    states = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ .*car3pos=-?\d+ car3state=(\d+)", text)]
+    laps = [int(m.group(1)) for m in re.finditer(r"race_progress minute=\d+ .*car3pos=-?\d+ car3state=\d+ car3lap=(\d+)", text)]
     assert len(positions) >= 4, f"expected at least four progress reports, got {positions}"
     assert any(positions[i + 1] != positions[i] for i in range(len(positions) - 1)), positions
-    assert laps and max(laps) > min(laps), f"car zero lap byte did not advance: {laps}"
-    assert any(s == 8 for s in states), f"car zero never in normal driving state: {states}"
+    assert laps and max(laps) > min(laps), f"car three lap byte did not advance: {laps}"
+    assert any(s == 8 for s in states), f"car three never in normal driving state: {states}"
     post_tail = [ln for ln in text.splitlines() if "race_lap_post_tail" in ln]
     assert post_tail, "lap completion never reached the ordinary FUN_004972e0 post-lap tail"
     assert any("genuine=postlap" in ln and "rand=" in ln for ln in post_tail), post_tail[:3]
@@ -4219,11 +4241,11 @@ def test_race_cars_move_along_the_track(boottrace_process):
         "ui=1" in ln and "uitext=" in ln and "uicycle=" in ln and "uirestore=1" in ln
         for ln in post_tail
     ), post_tail[:3]
-    # Lap progression: at 1140 positions per race minute car zero crosses
+    # Lap progression: at 1140 positions per race minute car three crosses
     # the 2912-length track during minute three; the wrap arithmetic in the
     # movement integration must return the position to the track start.
     wrapped = any(positions[i + 1] < positions[i] for i in range(len(positions) - 1))
-    assert wrapped, f"car zero never wrapped past the track end: {positions}"
+    assert wrapped, f"car three never wrapped past the track end: {positions}"
 
 
 def test_weekend_session_type_progresses_across_sessions(boottrace_process):
@@ -4311,6 +4333,34 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
     assert mode5, f"no progress lines ran in mode five: {progress[-1] if progress else 'none'}"
 
 
+def pump_qualifying_to_complete_table(process, hwnd):
+    """Pump the qualifying session in bounded chunks so the Windows message
+    queue is not left full of timer posts after the table reaches 26 rows.
+    Player-message screens are acknowledged through their genuine Enter path
+    whenever they appear."""
+    import time as _time
+    player_messages_seen = 0
+    if TRACE.exists():
+        player_messages_seen = TRACE.read_text(encoding="latin-1").count(
+            "player_message_screen FUN_00513690 entry")
+    for _ in range(90):
+        for _ in range(200):
+            post_key(hwnd, 0x113, 1)
+        _time.sleep(0.1)
+        if TRACE.exists():
+            pump_text = TRACE.read_text(encoding="latin-1")
+            message_count = pump_text.count("player_message_screen FUN_00513690 entry")
+            while message_count > player_messages_seen:
+                press_enter(hwnd, 0.1)
+                press_enter(hwnd, 0.1)
+                player_messages_seen += 1
+            if "count=26" in pump_text:
+                return
+        if process.poll() is not None:
+            pytest.fail("boot process exited before qualifying reached the complete 26-car table")
+    pytest.fail("timed out pumping qualifying to the complete 26-car table")
+
+
 def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     """FUN_00519340 is a real asset-backed formation screen, not the generic
     stub: it loads resulcar/redbloks/dumgame, registers the divisor-0xf
@@ -4328,26 +4378,10 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     for session_index in range(3):
         start_running_session(process, hwnd)
         if session_index == 1:
-            player_messages_seen = 0
-            if TRACE.exists():
-                player_messages_seen = TRACE.read_text(encoding="latin-1").count(
-                    "player_message_screen FUN_00513690 entry")
-            for _ in range(30):
-                for _ in range(600):
-                    post_key(hwnd, 0x113, 1)
-                _time.sleep(0.15)
-                if TRACE.exists():
-                    pump_text = TRACE.read_text(encoding="latin-1")
-                    message_count = pump_text.count("player_message_screen FUN_00513690 entry")
-                    while message_count > player_messages_seen:
-                        press_enter(hwnd, 0.1)
-                        press_enter(hwnd, 0.1)
-                        player_messages_seen += 1
-                    if "count=26" in pump_text:
-                        break
-            else:
-                pytest.fail("timed out pumping qualifying to the complete 26-car table")
+            pump_qualifying_to_complete_table(process, hwnd)
         end_running_session_ok(process, hwnd)
+        if session_index < 2:
+            wait_for_trace(TRACE, f"weekend_hub_ready type={session_index + 2}", process)
         _time.sleep(0.2)
     lines = wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
     joined = '\n'.join(lines)
@@ -4357,8 +4391,9 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "formation_draw FUN_0051bbc0 case=0x55 file=im0012_2.pcx" in joined
     assert "pcx411de0 file=im0012_2.pcx result=1 rows=459 width=640 decode=1 repaint=0" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
-    assert sum("race_release tick=" in line for line in lines) >= 26
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
+    assert sum("race_release tick=" in line for line in lines) == 24
+    assert sum("race_test_player_release " in line for line in lines) == 4
+    assert "session_prepare_copy FUN_00487020 rows=23 byte645dda=23 pole_driver638ba7=23" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
@@ -4375,7 +4410,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
             "formation_timer_restore FUN_0049d850 x=50 y=360 width=580 height=26",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=0 team=1 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=23 team=0 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -4474,26 +4509,10 @@ def drive_to_formation_dialog(process, hwnd):
     for session_index in range(3):
         start_running_session(process, hwnd)
         if session_index == 1:
-            player_messages_seen = 0
-            if TRACE.exists():
-                player_messages_seen = TRACE.read_text(encoding="latin-1").count(
-                    "player_message_screen FUN_00513690 entry")
-            for _ in range(30):
-                for _ in range(600):
-                    post_key(hwnd, 0x113, 1)
-                _time.sleep(0.15)
-                if TRACE.exists():
-                    pump_text = TRACE.read_text(encoding="latin-1")
-                    message_count = pump_text.count("player_message_screen FUN_00513690 entry")
-                    while message_count > player_messages_seen:
-                        press_enter(hwnd, 0.1)
-                        press_enter(hwnd, 0.1)
-                        player_messages_seen += 1
-                    if "count=26" in pump_text:
-                        break
-            else:
-                pytest.fail("timed out pumping qualifying to the complete 26-car table")
+            pump_qualifying_to_complete_table(process, hwnd)
         end_running_session_ok(process, hwnd)
+        if session_index < 2:
+            wait_for_trace(TRACE, f"weekend_hub_ready type={session_index + 2}", process)
         _time.sleep(0.2)
     wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
 
@@ -4750,11 +4769,11 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
             first,
         )
         assert match, f"unparseable qualifying insertion trace: {first}"
-        assert int(match.group(1)) == 0, first
+        assert int(match.group(1)) == int(match.group(8)) - 1, first
         assert int(match.group(2)) >= 0 and int(match.group(3)) >= 0, first
         assert int(match.group(8)) >= 1, first
         assert "genuine_table=0x6b1ca0" in first
-        assert any("race_release tick=17 seat=0 team=0 car=0" in ln for ln in lines), lines[-80:]
+        assert any("race_release tick=17 seat=0 team=1 car=3" in ln for ln in lines), lines[-80:]
         assert any("race_movement_threshold scalar=5761 trackword=1456 value=395" in ln for ln in lines)
     finally:
         if process.poll() is None:
@@ -5199,6 +5218,7 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_LAPS"] = "2"
+    env["GPM2_BOOT_TEST_PLAYER_RELEASE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
