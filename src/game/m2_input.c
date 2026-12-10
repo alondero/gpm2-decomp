@@ -320,6 +320,10 @@ typedef struct {
     uint32_t dword717614;
     uint16_t word66d188;
     uint16_t word66d252;
+    uint16_t word66d3b4;
+    uint16_t word638800;
+    uint32_t dword66d258;
+    uint32_t dword66d25c;
     uint8_t byte66d268;
     uint8_t byte66d40a;
     uint32_t dword54df34;
@@ -12584,13 +12588,46 @@ static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *u
     return result;
 }
 
+static void gpm2_boot_race_track_data_setup489800(void) {
+    static gpm2_race_track_graphics_t graphics;
+    int32_t graphics_ok;
+    int32_t pit_row;
+    int32_t length;
+
+    /* FUN_00489800 reads TRACK<n>.TRK (0x4e20 bytes), TRACK<n>.TTD
+     * (0x140) and FILE<n>.TRD (0xf63e), derives the length word as twice
+     * the first TRK word, then derives the fixed split positions. The
+     * track number remains controlled pending fixture track-field decode. */
+    gpm2_input.race_track_mask = gpm2_track_load("tracks", 1, &gpm2_input.race_track);
+    gpm2_input_tracef("race_track_load mask=0x%x length=%d trk_bytes=%u trd_bytes=%u trd_rows=%d controlled_trackno=1",
+                      gpm2_input.race_track_mask, gpm2_input.race_track.track_length,
+                      gpm2_input.race_track.trk_bytes_read, gpm2_input.race_track.trd_bytes_read,
+                      gpm2_input.race_track.trd_row_count);
+    for (pit_row = 0; pit_row < GPM2_TRACK_PIT_ROW_COUNT; pit_row++) {
+        gpm2_input.race_pitlane_rows[pit_row].x = gpm2_input.race_track.pit_rows[pit_row].x;
+        gpm2_input.race_pitlane_rows[pit_row].y = gpm2_input.race_track.pit_rows[pit_row].y;
+        gpm2_input.race_pitlane_rows[pit_row].heading = gpm2_input.race_track.pit_rows[pit_row].heading;
+    }
+    graphics_ok = gpm2_race_load_track_graphics("tracks", 1, &graphics);
+    memcpy(gpm2_input.race_tilemap, graphics.tilemap, sizeof(gpm2_input.race_tilemap));
+    gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d controlled_trackno=1",
+                      graphics_ok, graphics.loaded_mask, graphics.tile_rows);
+    length = gpm2_input.race_track.track_length;
+    gpm2_input.word66d3b4 = (uint16_t)length;
+    gpm2_input.word638800 = 0x16b;
+    gpm2_input.dword66d258 = (uint32_t)((length / 3) & ~1);
+    gpm2_input.dword66d25c = (uint32_t)(((length * 2) / 3) & ~1);
+    gpm2_input_tracef("race_track_geometry FUN_00489800 length=%d word638800=%u split1=%u split2=%u genuine=1",
+                      length, (unsigned)gpm2_input.word638800,
+                      (unsigned)gpm2_input.dword66d258,
+                      (unsigned)gpm2_input.dword66d25c);
+}
+
 static void gpm2_boot_race_session_setup(void) {
     int32_t index;
-    static gpm2_race_track_graphics_t graphics;
     gpm2_race_grid_seed_result_t seed;
     gpm2_race_session_race_init_out_t session_init;
     uint32_t rngseed;
-    int32_t graphics_ok;
     int32_t session_init_result;
     uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
     memset(team_controls, 0, sizeof(team_controls));
@@ -12600,7 +12637,6 @@ static void gpm2_boot_race_session_setup(void) {
             gpm2_input.team_records[index][GPM2_TEAM_RECORD_CONTROLLED] == 1;
     }
     memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
-    memset(gpm2_input.race_tilemap, 0, sizeof(gpm2_input.race_tilemap));
     memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
     /* The grid order: 0x1a slots - the genuine 26-car field of thirteen
      * teams. Population order is a controlled seam pending the grid
@@ -12647,28 +12683,9 @@ static void gpm2_boot_race_session_setup(void) {
     memset(&gpm2_input.race_event_ui_state, 0, sizeof(gpm2_input.race_event_ui_state));
     gpm2_input.race_event_suffix_661140[0] = 0;
     gpm2_input.byte718760 = 1;
-    /* The genuine track load inside FUN_00489800: reads TRACK<n>.TRK
-     * (0x4e20 bytes), TRACK<n>.TTD (0x140) and FILE<n>.TRD (0xf63e) and
-     * derives the length word as twice the first TRK word - byte-pinned.
-     * The track number is a controlled input pending the fixture-record
-     * track field decode; Melbourne is race index zero. */
-    gpm2_input.race_track_mask = gpm2_track_load("tracks", 1, &gpm2_input.race_track);
-    gpm2_input_tracef("race_track_load mask=0x%x length=%d trk_bytes=%u trd_bytes=%u trd_rows=%d controlled_trackno=1",
-                      gpm2_input.race_track_mask, gpm2_input.race_track.track_length,
-                      gpm2_input.race_track.trk_bytes_read, gpm2_input.race_track.trd_bytes_read,
-                      gpm2_input.race_track.trd_row_count);
-    {
-        int32_t pit_row;
-        for (pit_row = 0; pit_row < GPM2_TRACK_PIT_ROW_COUNT; pit_row++) {
-            gpm2_input.race_pitlane_rows[pit_row].x = gpm2_input.race_track.pit_rows[pit_row].x;
-            gpm2_input.race_pitlane_rows[pit_row].y = gpm2_input.race_track.pit_rows[pit_row].y;
-            gpm2_input.race_pitlane_rows[pit_row].heading = gpm2_input.race_track.pit_rows[pit_row].heading;
-        }
+    if (gpm2_input.race_track.trk_bytes_read == 0) {
+        gpm2_boot_race_track_data_setup489800();
     }
-    graphics_ok = gpm2_race_load_track_graphics("tracks", 1, &graphics);
-    memcpy(gpm2_input.race_tilemap, graphics.tilemap, sizeof(gpm2_input.race_tilemap));
-    gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d controlled_trackno=1",
-                      graphics_ok, graphics.loaded_mask, graphics.tile_rows);
     /* Genuine gearbox/performance seeding: captured live from the oracle
      * at the transport-accept step of a rookie quick-start career (race
      * one, Melbourne) - the moment the car-development pipeline populates
@@ -15408,6 +15425,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                           (int)gpm2_input.race_weather_volatility,
                           wet_prone, raceindex);
     }
+    gpm2_boot_race_track_data_setup489800();
     {
         gpm2_race_session_baseline_out_t baseline_out;
         int32_t baseline_result = gpm2_race_session_baseline_fields488930(

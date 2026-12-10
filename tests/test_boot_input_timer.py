@@ -3273,6 +3273,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_command_reset FUN_0051dff0 zeros=4 controlled=1",
             "race_session_state_reset word66d3bc=0 word66de62=0 byte66d3d0=20 byte66d260=0 word67d82e=0 genuine=1",
             "race_weather_setup FUN_00480090 target=0 current=0 volatility=20 wetflag=0 raceindex=0 genuine=1",
+            "race_track_geometry FUN_00489800 length=4344 word638800=363 split1=1448 split2=2896 genuine=1",
             "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 controlled=1",
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-513 target=FUN_004952d0 genuine=1",
