@@ -6985,7 +6985,16 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
                       digit ? "FUN_004159b0" : "FUN_00469f20",
                       digit ? "FUN_00415b20" : "FUN_0046a030");
     {
-        int32_t ok = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x6f, 1, 0, 0x4100);
+        char ok_text[256];
+        int32_t resource_result = 0;
+        int32_t ok;
+        ok_text[0] = 0;
+        if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+            resource_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                            0x12f0, ok_text, sizeof(ok_text));
+        }
+        gpm2_input_tracef("car_menu_row4_clickpanel_okresource resource=0x12f0 result=%d", resource_result);
+        ok = gpm2_panel_create_405f00(0, ok_text, 0, 0, 2, 0x6f, 1, 0, 0x4100);
         gpm2_input_tracef("car_menu_row4_clickpanel_okbutton key=111 flags=16640");
         (void)ok;
     }
