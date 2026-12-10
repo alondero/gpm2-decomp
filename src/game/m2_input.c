@@ -309,6 +309,16 @@ typedef struct {
     uint8_t byte6b3d28;
     uint8_t customize_flags647460[0x27];
     uint8_t byte6b4756;
+    uint8_t byte6b4757;
+    uint8_t byte690a04;
+    uint8_t table6b4748[12];
+    uint32_t dword690a00;
+    int32_t dword695ef4;
+    int32_t dword6909f8;
+    int32_t dword695f0c;
+    int32_t dword692f64;
+    int32_t dword692f68;
+    uint32_t dword717614;
     uint16_t word66d188;
     uint16_t word66d252;
     uint8_t byte66d268;
@@ -972,6 +982,76 @@ static int32_t gpm2_input_control_create_button(int32_t id, int32_t x, int32_t y
                       index, control->type, control->id, control->left, control->top,
                       control->right, control->bottom, control->key);
     return index;
+}
+
+/* FUN_00450a70. Because FUN_004508f0 sets byte 0x690a04 immediately before
+ * calling this helper, the five selection slots are always reset here. */
+static void gpm2_input_control_setup_reset450a70(void) {
+    if (gpm2_input.byte690a04 == 0) {
+        return;
+    }
+    gpm2_input.dword695ef4 = -1;
+    gpm2_input.dword6909f8 = -1;
+    gpm2_input.dword695f0c = -1;
+    gpm2_input.dword692f64 = -1;
+    gpm2_input.dword692f68 = -1;
+    gpm2_input.dword717614 = 0;
+}
+
+/* FUN_004508f0. The first argument is the icon-strip y coordinate (the
+ * FUN_004508b0 wrapper passes 0x15); the second controls whether bit two is
+ * ORed into each new control's flags. Up to ten type-10 20x20 icon controls
+ * are created from the oracle table at 0x6b4748, stopping at the 0xfa
+ * sentinel. The post-creation hit test reproduces the oracle ordering: only
+ * an icon whose id exceeds 200 rewrites the selection state and starts the
+ * genuine timer-12 ownership edge. */
+static void gpm2_input_control_setup4508f0(int32_t y, int32_t flag2) {
+    int32_t slot;
+    int32_t icons = 0;
+    int32_t hit;
+    gpm2_input.byte690a04 = 1;
+    gpm2_input_control_setup_reset450a70();
+    if (gpm2_input.byte6b4757 == 1) {
+        for (slot = 0; slot < 10; ++slot) {
+            int32_t sprite = gpm2_input.table6b4748[slot];
+            int32_t index;
+            gpm2_input_control_t *control;
+            if (sprite == 0xfa) {
+                break;
+            }
+            index = gpm2_input_control_create_button(sprite + 0xc9, slot * 20, y, 20, 20, 0);
+            if (index == GPM2_CONTROL_SENTINEL) {
+                break;
+            }
+            control = &gpm2_input.controls[index];
+            control->type = 10;
+            gpm2_input.dword690a00 |= 0x10;
+            control->draw_mode = sprite * 2 + 1;
+            control->draw_state = control->draw_mode - 1;
+            if (flag2 != 0) {
+                control->disabled |= 2;
+            }
+            icons++;
+            gpm2_input_tracef("control_setup4508f0_icon slot=%d id=%d x=%d y=%d state=%d mode=%d flags=%d",
+                              slot, control->id, control->left, control->top,
+                              control->draw_state, control->draw_mode, control->disabled);
+        }
+    }
+    hit = gpm2_input_hit_test();
+    if (hit != GPM2_CONTROL_SENTINEL && hit >= 0 && hit < gpm2_input.control_count) {
+        gpm2_input_control_t *control = &gpm2_input.controls[hit];
+        if (control->id > 200) {
+            gpm2_input.dword695ef4 = control->id - 0xc9;
+            gpm2_input.dword695f0c = gpm2_input.dword695ef4;
+            gpm2_input.dword6909f8 = hit;
+            gpm2_input_set_os_timer(12, 500);
+            gpm2_input_tracef("control_setup4508f0_timer id=12 interval=500 hit=%d", hit);
+            gpm2_input.dword692f64 = control->left;
+            gpm2_input.dword692f68 = control->top;
+            gpm2_input.dword717614 = 1;
+        }
+    }
+    gpm2_input_tracef("control_setup4508f0_complete icons=%d hit=%d", icons, hit);
 }
 
 static void gpm2_panel_load_remaps(void);
@@ -7199,7 +7279,8 @@ static void gpm2_boot_car_menu_row4_entry(void) {
             gpm2_input_control_flag_or1(row + 6, "car_menu_row4_control_flag");
         }
     }
-    gpm2_input_tracef("car_menu_row4_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_menu_row4_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1");
     gpm2_input_tracef("car_menu_row4_ready mode=11");
 }
@@ -15941,6 +16022,14 @@ static void gpm2_boot_team_records_init(void) {
     FILE *probe;
     memset(gpm2_input.team_records, 0, sizeof(gpm2_input.team_records));
     gpm2_input.byte6b4756 = 0x3f;
+    {
+        static const uint8_t icon_values[10] = {0, 1, 2, 0xd, 0xe, 0xf, 0x1a, 0x1d, 0x23, 0x29};
+        memset(gpm2_input.table6b4748, 0xfa, sizeof(gpm2_input.table6b4748));
+        memcpy(gpm2_input.table6b4748, icon_values, sizeof(icon_values));
+        gpm2_input.byte6b4757 = 1;
+        gpm2_input_tracef("career_init_icon_table count=10 active=1 first=%u last=%u",
+                          gpm2_input.table6b4748[0], gpm2_input.table6b4748[9]);
+    }
     probe = fopen("persname.dat", "r");
     if (probe != 0) {
         gpm2_rng_t rng;

@@ -6513,6 +6513,7 @@ def test_car_menu_row4_entry_population(boottrace_process):
     assert_ordered(
         lines,
         [
+            "career_init_icon_table count=10 active=1 first=0 last=41",
             "car_menu_case case=4 target=FUN_004695a0",
             "car_menu_row4_prelude FUN_004695a0",
             "car_menu_row4_copy index=0 size=5280 source_base=6e8ed0 source_offset=0 controlled=1",
@@ -6535,7 +6536,10 @@ def test_car_menu_row4_entry_population(boottrace_process):
             "car_menu_row4_driver_name row=1 driver=23 target=FUN_00414580 controlled=1",
             "car_menu_row4_driver row=2 FUN_004417d0 result=6 driver=5",
             "car_menu_row4_driver_name row=2 driver=5 target=FUN_00414580 controlled=1",
-            "car_menu_row4_finish FUN_004508b0 controlled=1",
+            "car_menu_row4_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
+            "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
+            "control_setup4508f0_complete icons=10 hit=9999",
             "car_menu_row4_activate FUN_0044ea90 arg=0 controlled=1",
             "car_menu_row4_ready mode=11",
         ],
