@@ -1429,6 +1429,9 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
             "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
         ],
     )
+    assert any("panel_standard_resource FUN_00405c90 resource=0x12f0 result=2" in line for line in lines), lines
+    assert any("panel_standard_resource FUN_00405c90 resource=0x12f1 result=6" in line for line in lines), lines
+    assert any("panel_standard_buttons FUN_00405c90 mode=2 first=0 second=1" in line for line in lines), lines
 
 
 def test_car_internals_team_switch_selects_team(boottrace_process):
@@ -5964,6 +5967,28 @@ def test_car_menu_row5_case2_helper_panel(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, 390, 419)
     post_mouse(hwnd, WM_LBUTTONUP, 390, 419)
     lines = wait_for_trace(TRACE, "car_menu_row5_helper_ready helper=FUN_00460c70", process)
+    panel_index = next(
+        index for index, line in enumerate(lines)
+        if "car_menu_row5_helper_panel FUN_00405b30" in line
+    )
+    key_index = next(
+        index for index, line in enumerate(lines)
+        if "car_menu_row5_helper_keycontrol input_key=99 flags=20480" in line
+    )
+    creation_lines = [
+        line for line in lines[panel_index:key_index]
+        if "panel_create FUN_00405f00" in line
+    ]
+    assert len(creation_lines) == 2, (
+        "FUN_00460c70 passes flags one to FUN_00405c90, so the oracle creates "
+        "standalone OK before the explicit resource-backed key control",
+        creation_lines,
+    )
+    assert "key=111" in creation_lines[0], creation_lines
+    assert "key=98" in creation_lines[1], creation_lines
+    assert any("panel_standard_resource FUN_00405c90 resource=0x12f0 result=2" in line for line in lines), lines
+    assert any("panel_standard_buttons FUN_00405c90 mode=1 first=0 second=9999" in line for line in lines), lines
+    assert any("car_menu_row5_helper_resource resource=0x2772 result=5" in line for line in lines), lines
     assert_ordered(
         lines,
         [
@@ -5972,7 +5997,7 @@ def test_car_menu_row5_case2_helper_panel(boottrace_process):
             "car_menu_row5_helper_gate FUN_00461830 count=6",
             "car_menu_row5_helper_write69c994=-1 write69c998=0",
             "car_menu_row5_helper_panel FUN_00405b30 width=320 height=224 draw=FUN_00460e50 action=FUN_00460f80",
-            "car_menu_row5_helper_keycontrol key=99 flags=20480",
+            "car_menu_row5_helper_keycontrol input_key=99 flags=20480",
             "car_menu_row5_helper_row row=0 id=0 x=18 y=50",
             "car_menu_row5_helper_first69c994 row=0",
             "car_menu_row5_helper_row row=1 id=1 x=18 y=68",

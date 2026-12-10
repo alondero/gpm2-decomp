@@ -4567,18 +4567,48 @@ static int32_t gpm2_panel_create_405f00(int32_t id, const char *text, int32_t x,
     return index;
 }
 
-/* FUN_00405c90 standard panel buttons, flags bit 2 form used by the
- * team-switch panel: an OK-type button with resource text 0x12f0, key 'o',
- * flags 0x4100 (bottom y, right-aligned x) and a cancel button with resource
- * text 0x12f1, key 'c', flags 0x5000 (bottom y, right-aligned x minus an
- * additional 0x4a), both width units 2. Resource text loading stays
- * controlled; the shell passes empty text because the accelerator key is
- * written directly by the creation arguments. */
-static void gpm2_panel_standard_buttons_405c90(void) {
-    int32_t ok = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x6f, 1, 0, 0x4100);
-    int32_t cancel = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x63, 1, 0, 0x5000);
-    gpm2_input_tracef("panel_standard_buttons FUN_00405c90 ok_index=%d cancel_index=%d controlled_text=1",
-                      ok, cancel);
+/* FUN_00405c90 standard panel buttons. The oracle is a bitmask dispatcher:
+ * bit value one or bit value four first creates standalone OK; bit value
+ * two then creates the OK/cancel pair and returns, otherwise bit value four
+ * creates the Prev/Next pair and returns, bit value eight creates standalone
+ * Yes, and bit value sixteen creates the Yes/No pair. Resource
+ * text is loaded through the genuine oracle image resource seam before each
+ * FUN_00405f00 creation. */
+static int32_t gpm2_panel_standard_button_create405c90(uint32_t resource,
+                                                       int32_t key,
+                                                       uint32_t flags) {
+    char text[256];
+    int32_t result = 0;
+    text[0] = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                               resource, text, sizeof(text));
+    }
+    gpm2_input_tracef("panel_standard_resource FUN_00405c90 resource=0x%x result=%d",
+                      (unsigned)resource, result);
+    return gpm2_panel_create_405f00(0, text, 0, 0, 2, key, 1, 0, flags);
+}
+
+static void gpm2_panel_standard_buttons_405c90(uint32_t mode) {
+    int32_t first = GPM2_CONTROL_SENTINEL;
+    int32_t second = GPM2_CONTROL_SENTINEL;
+    if ((mode & 1) != 0 || (mode & 4) != 0) {
+        first = gpm2_panel_standard_button_create405c90(0x12f0, 0x6f, 0x4100);
+    }
+    if ((mode & 2) != 0) {
+        first = gpm2_panel_standard_button_create405c90(0x12f0, 0x6f, 0x4100);
+        second = gpm2_panel_standard_button_create405c90(0x12f1, 0x63, 0x5000);
+    } else if ((mode & 4) != 0) {
+        first = gpm2_panel_standard_button_create405c90(0x12f2, 0x70, 0x5000);
+        second = gpm2_panel_standard_button_create405c90(0x12f3, 0x6e, 0x6000);
+    } else if ((mode & 8) != 0) {
+        first = gpm2_panel_standard_button_create405c90(0x12f4, 0x79, 0x4100);
+    } else if ((mode & 0x10) != 0) {
+        first = gpm2_panel_standard_button_create405c90(0x12f4, 0x79, 0x5000);
+        second = gpm2_panel_standard_button_create405c90(0x12f5, 0x6e, 0x4100);
+    }
+    gpm2_input_tracef("panel_standard_buttons FUN_00405c90 mode=%u first=%d second=%d",
+                      (unsigned)mode, first, second);
 }
 
 /* FUN_00406630 row hotspot wrapper. Creates a flags-4 (type-4) control with
@@ -4900,7 +4930,7 @@ static void gpm2_boot_car_internals_teamswitch(void) {
     gpm2_input_tracef("car_internals_teamswitch_panel FUN_00405b30 x=320 y=384 draw=FUN_0045ed60 action=FUN_0045efe0");
     gpm2_boot_panel_open(0x140, 0x180, 0);
     gpm2_input.panel_flags71508c = 0x24;
-    gpm2_panel_standard_buttons_405c90();
+    gpm2_panel_standard_buttons_405c90(2);
     for (team = 0; team < 14; ++team) {
         /* Rows are created through the oracle FUN_00406630 wrapper:
          * x 0x12, y 50 + row * 18, width panel width minus 0x24, height
@@ -6790,10 +6820,19 @@ static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_na
     gpm2_boot_panel_open(0x140, 0xe0, 0);
     gpm2_input_tracef("car_menu_row5_helper_panel FUN_00405b30 width=320 height=224 draw=%s action=%s",
                       draw_name, action_name);
-    gpm2_panel_standard_buttons_405c90();
+    gpm2_panel_standard_buttons_405c90(1);
     {
-        int32_t index = gpm2_panel_create_405f00(0, "", 0, 0, 2, 0x63, 1, 0, 0x5000);
-        gpm2_input_tracef("car_menu_row5_helper_keycontrol key=99 flags=20480");
+        char key_text[256];
+        int32_t resource_result = 0;
+        int32_t index;
+        key_text[0] = 0;
+        if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+            resource_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                            0x2772, key_text, sizeof(key_text));
+        }
+        gpm2_input_tracef("car_menu_row5_helper_resource resource=0x2772 result=%d", resource_result);
+        index = gpm2_panel_create_405f00(0, key_text, 0, 0, 2, 0x63, 1, 0, 0x5000);
+        gpm2_input_tracef("car_menu_row5_helper_keycontrol input_key=99 flags=20480");
         (void)index;
     }
     ypos = 0x32;
@@ -8911,7 +8950,7 @@ static void gpm2_boot_game_advance(int32_t arg) {
                  * in dword 0x6ba640, dword 0x6be738 copies into 0x6dc704,
                  * string resource 0x12b6 titles a FUN_00405b30 panel at
                  * width 0x180 height 0xc0 with draw 0x40e2d0 action
-                 * 0x40e390, FUN_00405c90(1) adds the standard buttons, then
+                 * 0x40e390, FUN_00405c90(1) creates the standalone-OK standard button, then
                  * three row controls at x 30/78/126 y 0xb4 whose states are
                  * genuinely computed from word 0x6b4754 - bit zero doubled
                  * plus one, bit one plus one, bit eight shifted seven plus
@@ -8958,7 +8997,7 @@ static void gpm2_boot_game_advance(int32_t arg) {
                 /* FUN_0040dea0 race-panel entry: dword 0x6be738 copies into
                  * 0x6dc704, string resource 0x12ac titles a FUN_00405b30
                  * panel width 0x180 height 0x100 draw 0x40df80 action
-                 * 0x40e0e0, FUN_00405c90(1) standard buttons. Panel depth
+                 * 0x40e0e0, FUN_00405c90(1) creates the standalone-OK standard button. Panel depth
                  * controlled. */
                 gpm2_input.dword6dc704 = gpm2_input.dword6be738;
                 gpm2_input_tracef("game_advance_phase2_entry state=4 target=FUN_0040dea0");
