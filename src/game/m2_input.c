@@ -5287,7 +5287,7 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
                           index, row_keys[row], row_x[row], row_y[row], row * 2 + 1);
     }
     {
-        int32_t teambyte = gpm2_input.row4_slottype_records[gpm2_input.word6dc7e0 * 3704 + 0xe5a];
+        int32_t teambyte = gpm2_input.team_records[gpm2_input.word6dc7e0][GPM2_TEAM_RECORD_DIFFICULTY];
         if (teambyte != 0 && mode != 6) {
             gpm2_input_tracef("car_internals_conditional FUN_0044fe20 teambyte=%d mode=%d call=index1,redraw0", teambyte, mode);
             gpm2_input_control_mark44fe20(1, 0);
@@ -5412,7 +5412,7 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     index = gpm2_input_control_create_core(0, "", 570, 259, 4, 0x6e, 0, -13, 0);
     gpm2_input_tracef("car_externals_create index=%d key=110 x=570 y=259 image=-13", index);
     {
-        int32_t teambyte = gpm2_input.row4_slottype_records[gpm2_input.word6dc7e0 * 3704 + 0xe5a];
+        int32_t teambyte = gpm2_input.team_records[gpm2_input.word6dc7e0][GPM2_TEAM_RECORD_DIFFICULTY];
         if (teambyte != 0 && mode != 6) {
             gpm2_input_tracef("car_externals_conditional FUN_0044fe20 teambyte=%d mode=%d call=index1,redraw0", teambyte, mode);
             gpm2_input_control_mark44fe20(1, 0);

@@ -6575,6 +6575,47 @@ def test_car_menu_row4_entry_population(boottrace_process):
     )
 
 
+def test_car_externals_nonzero_difficulty_marks_control(boottrace_process):
+    process, hwnd = boottrace_process
+    reach_difficulty_panel_for_menu_row(process, hwnd, 120)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 215)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 215)
+    wait_for_trace(TRACE, "difficulty_selection previous=0 selected=3", process)
+    press_difficulty_enter(process, hwnd)
+    wait_for_trace(TRACE, "quick_start_ready mode=11 active=9999", process)
+
+    post_key(hwnd, WM_KEYDOWN, ord("S"))
+    post_key(hwnd, WM_KEYUP, ord("S"))
+    wait_for_trace(TRACE, "quick_team_selection_ready mode=10 active=9999 selected=0", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 100, 90)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 100, 90)
+    wait_for_trace(TRACE, "quick_team_selection_select previous=0 selected=1", process)
+    post_key(hwnd, WM_KEYDOWN, 0x0D)
+    post_key(hwnd, WM_KEYUP, 0x0D)
+    wait_for_trace_count(TRACE, "quick_start_ready mode=11 active=9999", 2, process)
+
+    post_mouse(hwnd, WM_MOUSEMOVE, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 600, 430)
+    post_mouse(hwnd, WM_LBUTTONUP, 600, 430)
+    wait_for_trace(TRACE, "main_interface_ready mode=11 active=9999 controls=23", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 160)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 160)
+    wait_for_trace(TRACE, "main_interface_dropdown_ready menu=0 items=7 width=102 height=112 x=490 y=196 mode=10", process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 500, 220)
+    wait_for_trace(TRACE, "main_interface_dropdown_hover state=1 hit=1 highlight=1", process)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 500, 220)
+    post_mouse(hwnd, WM_LBUTTONUP, 500, 220)
+    lines = wait_for_trace(TRACE, "car_externals_ready mode=11", process)
+    assert_ordered(
+        lines,
+        [
+            "quick_team_selection_accept previous=0 selected=1 difficulty=3",
+            "car_externals_conditional FUN_0044fe20 teambyte=3 mode=0 call=index1,redraw0",
+            "control_mark44fe20 index=1 redraw=0 flags=3",
+        ],
+    )
+
+
 def test_car_externals_entry_prelude(boottrace_process):
     process, hwnd = boottrace_process
     reach_main_interface_after_quick_start(process, hwnd)
