@@ -4505,6 +4505,14 @@ static void gpm2_boot_car_internals_entry(void) {
     } else {
         gpm2_input_tracef("car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1");
     }
+    /* FUN_00456dc0 genuine: the nineteen-attribute accessor. Attribute N
+     * is the byte at offset N of the 144-byte seat record (oracle base
+     * 0x6b4780, team stride 432, seat stride 144); mode one writes the
+     * supplied value into the byte first, then the byte returns
+     * zero-extended either way. Oracle-verified call shape for the part
+     * table: FUN_00456dc0(dword0x69c994, dword0x69c998, attr, 0, 2). */
+    int32_t attr_team = (int32_t)gpm2_input.dword69c994;
+    int32_t attr_seat = (int32_t)gpm2_input.dword69c998;
     /* FUN_00453b20 per-part table: eight records at stride 5280, each
      * formatting the part string through FUN_00539bc4, resolving the part
      * value through FUN_00456dc0(team, dword0x69c998, index, 0, 2) in
@@ -4518,11 +4526,21 @@ static void gpm2_boot_car_internals_entry(void) {
             gpm2_input_tracef("car_internals_part index=%d record_offset=%d lookup=byte_table controlled=1",
                               part, part * 5280);
         } else {
-            gpm2_input_tracef("car_internals_part index=%d record_offset=%d lookup=FUN_00456dc0 controlled=1",
-                              part, part * 5280);
+            int32_t part_value = 0;
+            if (attr_team >= 0 && attr_team < 13 && attr_seat >= 0 && attr_seat < 3) {
+                part_value = gpm2_input.seat_records[attr_team][attr_seat][part];
+            }
+            gpm2_input_tracef("car_internals_part index=%d record_offset=%d lookup=FUN_00456dc0 value=%d genuine=1",
+                              part, part * 5280, part_value);
         }
     }
-    gpm2_input_tracef("car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 controlled=1");
+    {
+        int32_t final_value = 0;
+        if (attr_team >= 0 && attr_team < 13 && attr_seat >= 0 && attr_seat < 3) {
+            final_value = gpm2_input.seat_records[attr_team][attr_seat][0xa];
+        }
+        gpm2_input_tracef("car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 value=%d genuine=1", final_value);
+    }
     gpm2_boot_car_internals_populate(mode);
 }
 
@@ -5221,7 +5239,12 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
      * state. The highlight scan then searches the VIEWED team byte table for
      * the first option index whose byte equals the current value and rewrites
      * dword 0x6909e0 with that index. */
-    gpm2_input_tracef("car_internals_part_detail_value FUN_00456dc0 controlled=1 result=0");
+    int32_t detail_value = 0;
+    if ((int32_t)gpm2_input.dword69c994 >= 0 && (int32_t)gpm2_input.dword69c994 < 13 &&
+        (int32_t)gpm2_input.dword69c998 >= 0 && (int32_t)gpm2_input.dword69c998 < 3 && stat >= 0 && stat < 19) {
+        detail_value = gpm2_input.seat_records[(int32_t)gpm2_input.dword69c994][(int32_t)gpm2_input.dword69c998][stat];
+    }
+    gpm2_input_tracef("car_internals_part_detail_value FUN_00456dc0 value=%d genuine=1", detail_value);
     gpm2_input.dword6909e0 = 0;
     {
         int32_t scan;

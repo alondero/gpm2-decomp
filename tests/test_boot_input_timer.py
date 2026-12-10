@@ -1391,9 +1391,9 @@ def test_car_internals_entry_prelude(boottrace_process):
             "car_internals_copy index=4 size=10560 source_base=6f7378 source_offset=15840 controlled=1",
             "car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1",
             "car_internals_table FUN_00453b20",
-            "car_internals_part index=0 record_offset=0 lookup=FUN_00456dc0 controlled=1",
-            "car_internals_part index=7 record_offset=36960 lookup=FUN_00456dc0 controlled=1",
-            "car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 controlled=1",
+            "car_internals_part index=0 record_offset=0 lookup=FUN_00456dc0 value=0 genuine=1",
+            "car_internals_part index=7 record_offset=36960 lookup=FUN_00456dc0 value=0 genuine=1",
+            "car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 value=0 genuine=1",
             "car_internals_entry FUN_00453db0 word645d02=0",
         ],
     )
@@ -1627,7 +1627,7 @@ def test_car_internals_part_detail_option_rows(boottrace_process):
     assert_ordered(
         lines,
         [
-            "car_internals_part_detail_value FUN_00456dc0 controlled=1 result=0",
+            "car_internals_part_detail_value FUN_00456dc0 value=0 genuine=1",
             "car_internals_part_detail_highlight index=0 write6909e0=0",
             "car_internals_part_detail_option_row option=0 index=3 value=0 type=10 left=182 top=88 right=248 bottom=156",
             "car_internals_part_detail_option_row option=1 index=4 value=1 type=10 left=251 top=88 right=317 bottom=156",
