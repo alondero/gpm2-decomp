@@ -1240,6 +1240,40 @@ static int32_t gpm2_input_control_create_menu(int32_t id, const char *text,
 
 static void gpm2_control_redraw(int32_t index, uint32_t flags);
 
+static void gpm2_input_screen_refresh(void);
+
+/* FUN_00509e50. The oracle numeric cursor resources are the stock wait and
+ * arrow cursors. It brackets the class-cursor swap with ShowCursor hide/show;
+ * the host uses the 64-bit class-long interface while preserving the same
+ * window-class ownership model. */
+static void gpm2_input_cursor509e50(uint32_t resource) {
+    HWND window = (HWND)(uintptr_t)gpm2_input.dword6e932c;
+    HCURSOR class_cursor;
+    HCURSOR cursor;
+    if (window == 0) {
+        gpm2_input_tracef("control_cursor509e50 resource=0x%x result=0", resource);
+        return;
+    }
+    ShowCursor(FALSE);
+    class_cursor = (HCURSOR)GetClassLongPtrA(window, GCLP_HCURSOR);
+    if (class_cursor != 0) {
+        DestroyCursor(class_cursor);
+    }
+    cursor = LoadCursorA(0, (LPCSTR)(uintptr_t)resource);
+    SetClassLongPtrA(window, GCLP_HCURSOR, (LONG_PTR)cursor);
+    SetCursor(cursor);
+    ShowCursor(TRUE);
+    gpm2_input_tracef("control_cursor509e50 resource=0x%x result=%d", resource, cursor != 0);
+}
+
+/* FUN_0044ea90: wait cursor, genuine FUN_0044ead0 activation, arrow cursor. */
+static void gpm2_input_activate44ea90(int32_t arg) {
+    (void)arg;
+    gpm2_input_cursor509e50(0x7f02);
+    gpm2_input_screen_refresh();
+    gpm2_input_cursor509e50(0x7f00);
+}
+
 /* FUN_0044eaf0. The ordering is genuine: the screen draw callback runs first,
  * controls redraw in ascending creation order with flags four, the timer
  * dispatcher is probed with flags four, and the full paint rectangle is
@@ -5304,7 +5338,8 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
     gpm2_input_tracef("car_internals_create index=%d key=108 x=570 y=309 image=-11", index);
     gpm2_input_tracef("car_internals_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
-    gpm2_input_tracef("car_internals_activate FUN_0044ea90 arg=0 controlled=1");
+    gpm2_input_tracef("car_internals_activate FUN_0044ea90 arg=0");
+    gpm2_input_activate44ea90(0);
     gpm2_input_tracef("car_internals_finalize FUN_004e06a0 arg=22 controlled=1");
     gpm2_input_tracef("car_internals_ready mode=11");
 }
@@ -5422,7 +5457,8 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     }
     gpm2_input_tracef("car_externals_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
-    gpm2_input_tracef("car_externals_activate FUN_0044ea90 arg=0 controlled=1");
+    gpm2_input_tracef("car_externals_activate FUN_0044ea90 arg=0");
+    gpm2_input_activate44ea90(0);
     gpm2_input_tracef("car_externals_finalize FUN_004e06a0 arg=23 controlled=1");
     gpm2_input_tracef("car_externals_ready mode=11");
 }
@@ -5686,7 +5722,8 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
         gpm2_input_tracef("car_menu_row2_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
     }
-    gpm2_input_tracef("car_menu_row2_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row2_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     if (mode == 0) {
         gpm2_input_tracef("car_menu_row2_finalize FUN_004e06a0 arg=24 controlled=1");
     }
@@ -6513,7 +6550,8 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
         gpm2_input_tracef("car_menu_row3_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
     }
-    gpm2_input_tracef("car_menu_row3_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row3_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     gpm2_input_tracef("car_menu_row3_ready mode=11");
 }
 
@@ -6581,7 +6619,8 @@ static void gpm2_boot_car_menu_row5_entry(void) {
     }
     gpm2_input_tracef("car_menu_row5_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
-    gpm2_input_tracef("car_menu_row5_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row5_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     gpm2_input_tracef("car_menu_row5_finalize FUN_004e06a0 arg=29 controlled=1");
     gpm2_input_tracef("car_menu_row5_ready mode=11");
 }
@@ -6803,7 +6842,8 @@ static void gpm2_boot_car_menu_row6_populate(void) {
     }
     gpm2_input_tracef("car_menu_row6_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
-    gpm2_input_tracef("car_menu_row6_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("car_menu_row6_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     gpm2_input_tracef("car_menu_row6_finalize FUN_004e06a0 arg=41 controlled=1");
     gpm2_input_tracef("car_menu_row6_ready mode=11");
 }
@@ -7836,7 +7876,9 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
         } else {
             gpm2_input_tracef("team_menu_finish FUN_004508b0 skipped mode10=1");
         }
-        gpm2_input_tracef("team_menu_activate FUN_0044ead0 callback=FUN_0041b640 statloop=FUN_0041d970 controlled=1");
+        gpm2_input_tracef("team_menu_activate FUN_0044ead0 arg=0");
+        gpm2_input_screen_refresh();
+        gpm2_input_tracef("team_menu_activation_tail callback=FUN_0041b640 statloop=FUN_0041d970 controlled=1");
     }
     gpm2_input_tracef("team_menu_ready mode=11");
 }
@@ -15727,7 +15769,8 @@ static void gpm2_boot_main_interface_entry(void) {
     }
     gpm2_input_tracef("main_interface_finish FUN_004508f0 y=21 flags=0");
     gpm2_input_control_setup4508f0(0x15, 0);
-    gpm2_input_tracef("main_interface_activate FUN_0044ead0 arg=0 controlled=1");
+    gpm2_input_tracef("main_interface_activate FUN_0044ead0 arg=0");
+    gpm2_input_screen_refresh();
     gpm2_input_tracef("main_interface_ready mode=11 active=%d controls=%d",
                       gpm2_input.active_control, gpm2_input.control_count);
 }
