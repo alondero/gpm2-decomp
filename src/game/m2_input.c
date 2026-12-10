@@ -4818,6 +4818,15 @@ static void gpm2_boot_car_internals_part_detail_action(void) {
  * 16-option scan of the runtime byte table, option row creation through
  * FUN_00407420 and the draw/action callbacks remain controlled boundaries:
  * the byte table is runtime career state not yet modeled in the shell. */
+static int32_t gpm2_boot_resource_string(uint32_t resource, char *text, size_t capacity) {
+    text[0] = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        return gpm2_platform_resource_string(gpm2_input.state->platform,
+                                             resource, text, (int32_t)capacity);
+    }
+    return 0;
+}
+
 static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     static const char *const titles71d330[28] = {
         "Electrical System", "Cooling System", "Gear Box", "Suspension",
@@ -4829,9 +4838,6 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
         "Semi Automatic Gears", "Fully Automatic Gears", "Advanced Suspension", "ABS"
     };
     const char *title = "";
-    int32_t ok;
-    int32_t cancel;
-    int32_t third;
     if (stat >= 0 && stat < 28) {
         title = titles71d330[stat];
     }
@@ -4855,17 +4861,20 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
      * normalization derives the lowercased first character of "OK"/"Cancel"/
      * "List" — matching the o/c/l key arguments. Passing empty text here
      * instead would zero the keys, an observable difference. */
-    ok = gpm2_panel_create_405f00(0, "OK", 0, 0x156, 2, 0x6f, 1, 0, 0x100);
-    cancel = gpm2_panel_create_405f00(0, "Cancel", 0, 0x156, 2, 0x63, 1, 0, 0x1000);
-    third = gpm2_panel_create_405f00(0, "List", 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
     {
-        const int32_t indices[3] = {ok, cancel, third};
+        const uint32_t resources[3] = {0x12f0, 0x12f1, 0x1ef3};
         const int32_t keys[3] = {0x6f, 0x63, 0x6c};
         const int32_t flagnos[3] = {0x100, 0x1000, 0x2000};
+        char text[256];
         int32_t i;
         for (i = 0; i < 3; ++i) {
-            if (indices[i] >= 0 && indices[i] < gpm2_input.panel_count) {
-                gpm2_input_control_t *control = &gpm2_input.panel_controls[indices[i]];
+            int32_t result = gpm2_boot_resource_string(resources[i], text, sizeof(text));
+            int32_t index;
+            gpm2_input_tracef("car_internals_part_detail_buttonresource resource=0x%x result=%d",
+                              resources[i], result);
+            index = gpm2_panel_create_405f00(0, text, 0, 0x156, 2, keys[i], 1, 0, flagnos[i]);
+            if (index >= 0 && index < gpm2_input.panel_count) {
+                gpm2_input_control_t *control = &gpm2_input.panel_controls[index];
                 gpm2_input_tracef("car_internals_part_detail_button key=%d flags=%d left=%d top=%d right=%d bottom=%d",
                                   keys[i], flagnos[i], control->left, control->top,
                                   control->right, control->bottom);
