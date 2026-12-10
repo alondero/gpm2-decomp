@@ -327,6 +327,13 @@ typedef struct {
     uint32_t dword67dbd0;
     uint32_t dword66d40c;
     uint8_t byte6515a0[16];
+    uint8_t byte651b10[14];
+    uint16_t word6510d2;
+    uint16_t word66120a;
+    uint16_t word64745a;
+    uint16_t word66d266;
+    uint16_t word66d1ac;
+    uint8_t byte66d3e0[32];
     uint16_t word64604c;
     uint8_t byte66d3b2;
     uint16_t word69d23c;
@@ -12658,6 +12665,58 @@ static void gpm2_boot_race_track_data_setup489800(void) {
                       (unsigned)gpm2_input.dword66d25c);
 }
 
+/* Oracle head of FUN_00486220 after the FUN_00486160/FUN_00489770 setup
+ * calls: preserve the thirteen team music selectors as the original does,
+ * build the computer-team order table at 0x651b10, mirror its first entry
+ * through words 0x6510d2/0x66120a, choose the focused team, record the
+ * team count and clear the sixteen bytes at 0x6515a0. The network bit-eight
+ * lane instead copies its three entries from the oracle table at 0x66d3e0
+ * and copies the existing focus word in the opposite direction. */
+static void gpm2_boot_race_prepare_head486220(void) {
+    uint8_t team_selectors[13];
+    int32_t team;
+    int32_t ai_count = 0;
+    for (team = 0; team < 13; team++) {
+        team_selectors[team] = gpm2_input.team_records[team][0x776];
+    }
+    if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
+        for (team = 0; team < 3; team++) {
+            gpm2_input.byte651b10[team] = gpm2_input.byte66d3e0[(team * 5 + 5) * 2];
+        }
+    } else {
+        for (team = 0; team < 13; team++) {
+            if (gpm2_input.team_records[team][GPM2_TEAM_RECORD_CONTROLLED] == 0) {
+                gpm2_input.byte651b10[ai_count] = (uint8_t)team;
+                ai_count++;
+            }
+        }
+    }
+    gpm2_input.word6510d2 = gpm2_input.byte651b10[0];
+    gpm2_input.word66120a = gpm2_input.word6510d2;
+    gpm2_input.word64745a = 0;
+    gpm2_input.word66d266 = 0;
+    if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
+        gpm2_input.word638cf0 = (uint16_t)gpm2_input.word6dc7e0;
+        gpm2_input.word66d1ac = 3;
+    } else {
+        if (gpm2_input.dword57b2ee != 0) {
+            gpm2_input.word638cf0 = (uint16_t)gpm2_input.dword57b2e6;
+        } else {
+            gpm2_input.word638cf0 = 0;
+        }
+        gpm2_input.word6dc7e0 = (int16_t)gpm2_input.word638cf0;
+        gpm2_input.word66d1ac = (uint16_t)ai_count;
+    }
+    memset(gpm2_input.byte6515a0, 0, sizeof(gpm2_input.byte6515a0));
+    gpm2_input_tracef("race_prepare_head FUN_00486220 ai_teams=%d first=%d last=%d focus=%d word66d1ac=%u genuine=1",
+                      ai_count,
+                      ai_count != 0 ? gpm2_input.byte651b10[0] : -1,
+                      ai_count != 0 ? gpm2_input.byte651b10[ai_count - 1] : -1,
+                      (int16_t)gpm2_input.word638cf0,
+                      (unsigned)gpm2_input.word66d1ac);
+    (void)team_selectors;
+}
+
 static void gpm2_boot_race_session_setup(void) {
     int32_t index;
     gpm2_race_grid_seed_result_t seed;
@@ -12829,6 +12888,7 @@ static void gpm2_boot_race_session_setup(void) {
                           perf_out.count_caps);
     }
     memset(&session_init, 0, sizeof(session_init));
+    gpm2_boot_race_prepare_head486220();
     {
         gpm2_race_setup_init48a090_in_t setup_init;
         memset(&setup_init, 0, sizeof(setup_init));
@@ -12890,6 +12950,9 @@ static void gpm2_boot_race_session_setup(void) {
                           gpm2_input.race_qualifying_table.count,
                           gpm2_input.byte645dda, gpm2_input.byte638ba7);
     }
+    gpm2_input.race_stuck_car_71877c = 99;
+    gpm2_input.race_stuck_ticks_718780 = 0;
+    gpm2_input_tracef("race_prepare_tail FUN_00486220 stuck=99 ticks=0 genuine=1");
     /* The genuine grid composition: TTD five-word-group spatial seeding
      * plus pit schedule, fuel and first-tyre initialisation, with the
      * fixture session lap count carried in byte 0x0066d188. */
