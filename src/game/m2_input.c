@@ -6958,11 +6958,20 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
     int32_t team = (int32_t)gpm2_input.word6dc7e0;
     int32_t scan = 0;
     int32_t d;
+    char panel_title[256];
+    int32_t title_result = 0;
+    uint32_t title_resource = digit ? 0x79 : 0x3ae1;
     gpm2_input_tracef("car_menu_row4_clickpanel %s", digit ? "FUN_004158a0" : "FUN_00469e30");
     if (digit) {
         gpm2_input_tracef("car_menu_row4_clickpanel_write6b7588 byte=%d", (int32_t)(gpm2_input.dword69c998 & 0xff));
     }
-    gpm2_input_tracef("car_menu_row4_clickpanel_loadstring resource=%d controlled=1", digit ? 0x79 : 0x3ae1);
+    panel_title[0] = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        title_result = gpm2_platform_resource_string(gpm2_input.state->platform,
+                                                     title_resource, panel_title, sizeof(panel_title));
+    }
+    gpm2_input_tracef("car_menu_row4_clickpanel_titleresource resource=0x%x result=%d",
+                      (unsigned)title_resource, title_result);
     memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
     gpm2_input.panel_count = 0;
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
@@ -6971,7 +6980,7 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
     gpm2_input.panel_action_callback = digit ? gpm2_boot_car_menu_row4_digitpanel_action
                                              : gpm2_boot_car_menu_row4_letterpanel_action;
     gpm2_input.panel_action_name = digit ? "FUN_00415b20" : "FUN_0046a030";
-    gpm2_boot_panel_open("", 0x100, 0xd8, 0);
+    gpm2_boot_panel_open(panel_title, 0x100, 0xd8, 0);
     gpm2_input_tracef("car_menu_row4_clickpanel_panel FUN_00405b30 width=256 height=216 draw=%s action=%s",
                       digit ? "FUN_004159b0" : "FUN_00469f20",
                       digit ? "FUN_00415b20" : "FUN_0046a030");

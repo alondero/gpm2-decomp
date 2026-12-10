@@ -5782,6 +5782,7 @@ def test_car_menu_row4_digit_row_opens_click_panel(boottrace_process):
             "car_menu_row4_row row=0 write69c998=0 write69c99c=0 target=FUN_004158a0",
             "car_menu_row4_clickpanel FUN_004158a0",
             "car_menu_row4_clickpanel_write6b7588 byte=0",
+            "car_menu_row4_clickpanel_titleresource resource=0x79 result=7",
             "car_menu_row4_clickpanel_panel FUN_00405b30 width=256 height=216 draw=FUN_004159b0 action=FUN_00415b20",
             "car_menu_row4_clickpanel_row x=17 y=40 width=215",
             "car_menu_row4_clickpanel_row x=17 y=60 width=215",
@@ -5789,6 +5790,7 @@ def test_car_menu_row4_digit_row_opens_click_panel(boottrace_process):
             "car_menu_row4_clickpanel_ready digit=1",
         ],
     )
+    assert any("panel_open FUN_00405b30 width=256 height=192 flags=0 left=192 top=50 mode=10 selector=9999 title=DRIVERS" in line for line in lines), lines
 
 
 def test_car_menu_row4_letter_row_opens_click_panel(boottrace_process):
@@ -5815,6 +5817,7 @@ def test_car_menu_row4_letter_row_opens_click_panel(boottrace_process):
             "car_menu_row4_action FUN_00469d60 active=6",
             "car_menu_row4_row row=0 write69c998=0 write69c99c=0 target=FUN_00469e30",
             "car_menu_row4_clickpanel FUN_00469e30",
+            "car_menu_row4_clickpanel_titleresource resource=0x3ae1 result=8",
             "car_menu_row4_clickpanel_panel FUN_00405b30 width=256 height=216 draw=FUN_00469f20 action=FUN_0046a030",
             "car_menu_row4_clickpanel_row x=17 y=40 widthpanel=1",
             "car_menu_row4_clickpanel_row x=17 y=60 widthpanel=1",
@@ -5822,6 +5825,7 @@ def test_car_menu_row4_letter_row_opens_click_panel(boottrace_process):
             "car_menu_row4_clickpanel_ready digit=0",
         ],
     )
+    assert any("panel_open FUN_00405b30 width=256 height=192 flags=0 left=192 top=50 mode=10 selector=9999 title=SWAP CAR" in line for line in lines), lines
 
 
 def test_car_menu_row5_back_returns_to_main_interface(boottrace_process):
