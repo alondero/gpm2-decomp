@@ -405,6 +405,9 @@ typedef struct {
     uint32_t dword7153f8;
     uint32_t dword6ba640;
     uint16_t word6b4754;
+    uint32_t notification_seen716122[14];
+    uint8_t notification_kind5c80fa;
+    char notification_body[96];
     uint32_t dword69c998;
     uint32_t dword69c99c;
     uint8_t row4_slottype_records[14 * 3704];
@@ -5003,6 +5006,100 @@ static int32_t gpm2_boot_resource_string(uint32_t resource, char *text, size_t c
     return 0;
 }
 
+
+/* FUN_004e0b10 notification-panel draw callback. The oracle jump table draws
+ * kind-dependent notification artwork; that drawing is still a controlled
+ * boundary, but the callback identity is genuine panel state. */
+static void gpm2_boot_notification_draw(void) {
+    gpm2_input_tracef("notification_draw FUN_004e0b10 kind=%u controlled=1",
+                      (unsigned)gpm2_input.notification_kind5c80fa);
+}
+
+/* FUN_004e0f80 notification-panel close thunk: the oracle byte pin is exactly
+ * FUN_00406e20(0). */
+static void gpm2_boot_notification_close(void) {
+    gpm2_input_tracef("notification_close FUN_004e0f80 target=FUN_00406e20 arg=0");
+    gpm2_panel_close(0);
+}
+
+/* FUN_004e06a0 shared notification-panel finalize. The oracle first applies
+ * the repeat/notification gate: arguments 0x25..0x27 bypass it, other kinds
+ * require word 0x6b4754 bit three and suppress kinds whose team-indexed bit is
+ * already present at 0x716122. It then selects body resource text through the
+ * byte-pinned embedded jump table, opens a 416x228 notification panel titled
+ * by resource 0x3b01, moves the panel origin to y 60, records the kind byte,
+ * creates the standalone OK button and activates through FUN_00406770(0).
+ * Kinds with no resource table entry leave the oracle's local body buffer
+ * uninitialized; the shell uses an empty deterministic body while keeping the
+ * resource id visible as zero. */
+static void gpm2_boot_notification_finalize4e06a0(int32_t arg) {
+    static const uint32_t resources[22] = {
+        0x7d6, 0x22b8, 0, 0x7d5, 0x7d5, 0, 0x22b7, 0x2358,
+        0x7d4, 0x22b9, 0, 0, 0x7d4, 0x7d5, 0x22b8, 0x22b7,
+        0x22b6, 0x22b8, 0, 0x22b7, 0x22b9, 0x22b9
+    };
+    int32_t width = 0x1a0;
+    int32_t height = 0xe4;
+    uint32_t resource = 0;
+    char title[256];
+    int32_t title_result;
+    int32_t body_result = 0;
+    int32_t team;
+    uint32_t bit;
+    gpm2_input_tracef("notification_finalize FUN_004e06a0 arg=%d", arg);
+    if (arg < 0x25 || arg > 0x27) {
+        if (((uint16_t)gpm2_input.word6b4754 & 8) == 0) {
+            gpm2_input_tracef("notification_finalize_gate wordbit3=0 skipped=1");
+            return;
+        }
+        if (arg >= 0x14 && arg < 0x14 + 32) {
+            team = (int16_t)gpm2_input.word6dc7e0;
+            bit = 1u << (arg - 0x14);
+            if (team >= 0 && team < 14 && (gpm2_input.notification_seen716122[team] & bit) != 0) {
+                gpm2_input_tracef("notification_finalize_gate team=%d bit=0x%x repeat=1 skipped=1",
+                                  team, (unsigned)bit);
+                return;
+            }
+            gpm2_input_tracef("notification_finalize_gate team=%d bit=0x%x repeat=0",
+                              team, (unsigned)bit);
+        }
+    } else {
+        gpm2_input_tracef("notification_finalize_gate bypass=1");
+    }
+    if (arg >= 0x14 && arg < 0x14 + 22) {
+        resource = resources[arg - 0x14];
+    }
+    if (arg == 0x25) {
+        width -= 0x40;
+        height -= 0x20;
+    }
+    gpm2_input.notification_body[0] = 0;
+    if (resource != 0) {
+        body_result = gpm2_boot_resource_string(resource, gpm2_input.notification_body,
+                                                sizeof(gpm2_input.notification_body));
+    }
+    title_result = gpm2_boot_resource_string(0x3b01, title, sizeof(title));
+    gpm2_input_tracef("notification_finalize_resources arg=%d bodyresource=0x%x bodyresult=%d titleresource=0x3b01 titleresult=%d",
+                      arg, (unsigned)resource, body_result, title_result);
+    memset(gpm2_input.panel_controls, 0, sizeof(gpm2_input.panel_controls));
+    gpm2_input.panel_count = 0;
+    gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
+    gpm2_input.panel_input_state = 0;
+    gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_notification_draw;
+    gpm2_input.panel_draw_name = "FUN_004e0b10";
+    gpm2_input.panel_action_callback = gpm2_boot_notification_close;
+    gpm2_input.panel_action_name = "FUN_004e0f80";
+    gpm2_boot_panel_open(title, width, height, 0);
+    gpm2_input.panel_origin_y = 0x3c;
+    gpm2_input_tracef("notification_finalize_adjust6be744 top=%d", gpm2_input.panel_origin_y);
+    gpm2_input.notification_kind5c80fa = (uint8_t)arg;
+    gpm2_input_tracef("notification_finalize_write5c80fa byte=%u",
+                      (unsigned)gpm2_input.notification_kind5c80fa);
+    gpm2_panel_standard_buttons_405c90(1);
+    gpm2_boot_panel_activate406770(0);
+}
+
 static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     static const char *const titles71d330[28] = {
         "Electrical System", "Cooling System", "Gear Box", "Suspension",
@@ -5395,7 +5492,8 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
     gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_internals_activate FUN_0044ea90 arg=0");
     gpm2_input_activate44ea90(0);
-    gpm2_input_tracef("car_internals_finalize FUN_004e06a0 arg=22 controlled=1");
+    gpm2_boot_notification_finalize4e06a0(22);
+    gpm2_input_tracef("car_internals_finalize FUN_004e06a0 arg=22");
     gpm2_input_tracef("car_internals_ready mode=11");
 }
 
@@ -5514,7 +5612,8 @@ static void gpm2_boot_car_externals_populate(int32_t mode) {
     gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_externals_activate FUN_0044ea90 arg=0");
     gpm2_input_activate44ea90(0);
-    gpm2_input_tracef("car_externals_finalize FUN_004e06a0 arg=23 controlled=1");
+    gpm2_boot_notification_finalize4e06a0(23);
+    gpm2_input_tracef("car_externals_finalize FUN_004e06a0 arg=23");
     gpm2_input_tracef("car_externals_ready mode=11");
 }
 
@@ -5780,7 +5879,8 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
     gpm2_input_tracef("car_menu_row2_activate FUN_0044ead0 arg=0");
     gpm2_input_screen_refresh();
     if (mode == 0) {
-        gpm2_input_tracef("car_menu_row2_finalize FUN_004e06a0 arg=24 controlled=1");
+        gpm2_boot_notification_finalize4e06a0(24);
+        gpm2_input_tracef("car_menu_row2_finalize FUN_004e06a0 arg=24");
     }
     gpm2_input_tracef("car_menu_row2_ready mode=11");
 }
@@ -6677,7 +6777,8 @@ static void gpm2_boot_car_menu_row5_entry(void) {
     gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_menu_row5_activate FUN_0044ead0 arg=0");
     gpm2_input_screen_refresh();
-    gpm2_input_tracef("car_menu_row5_finalize FUN_004e06a0 arg=29 controlled=1");
+    gpm2_boot_notification_finalize4e06a0(29);
+    gpm2_input_tracef("car_menu_row5_finalize FUN_004e06a0 arg=29");
     gpm2_input_tracef("car_menu_row5_ready mode=11");
 }
 
@@ -6900,7 +7001,8 @@ static void gpm2_boot_car_menu_row6_populate(void) {
     gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_menu_row6_activate FUN_0044ead0 arg=0");
     gpm2_input_screen_refresh();
-    gpm2_input_tracef("car_menu_row6_finalize FUN_004e06a0 arg=41 controlled=1");
+    gpm2_boot_notification_finalize4e06a0(41);
+    gpm2_input_tracef("car_menu_row6_finalize FUN_004e06a0 arg=41");
     gpm2_input_tracef("car_menu_row6_ready mode=11");
 }
 
@@ -8699,7 +8801,8 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
         }
         gpm2_input_tracef("menu10_row0_finalize target=FUN_0044ead0");
         gpm2_input_screen_refresh();
-        gpm2_input_tracef("menu10_row0_finish4e06a0 arg=30 controlled=1");
+        gpm2_boot_notification_finalize4e06a0(30);
+        gpm2_input_tracef("menu10_row0_finish4e06a0 arg=30");
     } else if (row == 1) {
         /* FUN_004eff60 driver-contract screen entry: a five-pass loop builds
          * byte/word local tables reading the stride-18 record words at
@@ -8730,7 +8833,8 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
         }
         gpm2_input_tracef("menu10_row1_finalize target=FUN_0044ead0");
         gpm2_input_screen_refresh();
-        gpm2_input_tracef("menu10_row1_finish4e06a0 arg=25 controlled=1");
+        gpm2_boot_notification_finalize4e06a0(25);
+        gpm2_input_tracef("menu10_row1_finish4e06a0 arg=25");
     } else if (row == 2) {
         /* FUN_004ef440 driver-contract screen entry: copies the player-team
          * word into dword 0x69c994, registers draw 0x4ef570 action 0x4efa60
@@ -8771,7 +8875,8 @@ static void gpm2_boot_menu10_dispatch(int32_t row) {
         gpm2_input_tracef("menu10_row2_finalize target=FUN_0044ead0");
         gpm2_input_screen_refresh();
         if (((uint16_t)gpm2_input.word6b4754 & 8) != 0) {
-            gpm2_input_tracef("menu10_row2_finish4e06a0 arg=26 controlled=1");
+            gpm2_boot_notification_finalize4e06a0(26);
+            gpm2_input_tracef("menu10_row2_finish4e06a0 arg=26");
         }
         gpm2_input_tracef("menu10_row2_tail gate=word6b4754bit3 value=%d",
                           ((uint16_t)gpm2_input.word6b4754 & 8) != 0 ? 1 : 0);
@@ -16867,6 +16972,12 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
         state->mouse_y = 100;
         gpm2_boot_race_screen_entry();
     }
+    /* Direct notification-panel creation fixture: bit three permits the
+     * gated kind, team zero has not yet seen bit 0x40 (kind 0x1a), and the
+     * genuine oracle resources resolve through the Win32 image boundary. */
+    gpm2_input.word6b4754 = 8;
+    gpm2_input.word6dc7e0 = 0;
+    gpm2_boot_notification_finalize4e06a0(26);
     gpm2_m2_input_close_trace();
     return 0;
 }

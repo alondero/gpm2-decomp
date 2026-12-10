@@ -1381,7 +1381,9 @@ def test_car_internals_control_population(boottrace_process):
             "control_cursor509e50 resource=0x7f02 result=1",
             "control_refresh_tail timer_flags=4 present=full",
             "control_cursor509e50 resource=0x7f00 result=1",
-            "car_internals_finalize FUN_004e06a0 arg=22 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=22",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "car_internals_finalize FUN_004e06a0 arg=22",
             "car_internals_ready mode=11",
         ],
     )
@@ -1818,7 +1820,9 @@ def test_car_menu_row5_entry_population(boottrace_process):
             "car_menu_row5_activate FUN_0044ead0 arg=0",
             "control_redraw index=0 type=4 flags=4 sprite=0 image=0",
             "control_refresh_tail timer_flags=4 present=full",
-            "car_menu_row5_finalize FUN_004e06a0 arg=29 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=29",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "car_menu_row5_finalize FUN_004e06a0 arg=29",
             "car_menu_row5_ready mode=11",
         ],
     )
@@ -1903,7 +1907,9 @@ def test_car_menu_row6_entry_population(boottrace_process):
             "car_menu_row6_activate FUN_0044ead0 arg=0",
             "control_redraw index=0 type=4 flags=4 sprite=0 image=0",
             "control_refresh_tail timer_flags=4 present=full",
-            "car_menu_row6_finalize FUN_004e06a0 arg=41 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=41",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "car_menu_row6_finalize FUN_004e06a0 arg=41",
             "car_menu_row6_ready mode=11",
         ],
     )
@@ -1959,7 +1965,9 @@ def test_car_menu_row2_entry_population(boottrace_process):
             "car_menu_row2_activate FUN_0044ead0 arg=0",
             "control_redraw index=0 type=4 flags=4 sprite=0 image=0",
             "control_refresh_tail timer_flags=4 present=full",
-            "car_menu_row2_finalize FUN_004e06a0 arg=24 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=24",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "car_menu_row2_finalize FUN_004e06a0 arg=24",
             "car_menu_row2_ready mode=11",
         ],
     )
@@ -5139,7 +5147,9 @@ def test_menu10_row0_engine_byte_read(boottrace_process):
             "menu10_row0_draw FUN_00452030 controlled=1",
             "control_redraw index=13 type=10 flags=4 sprite=82 image=0",
             "control_refresh_tail timer_flags=4 present=full",
-            "menu10_row0_finish4e06a0 arg=30 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=30",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "menu10_row0_finish4e06a0 arg=30",
         ],
     )
 
@@ -5216,7 +5226,9 @@ def test_menu10_row1_driver_contract_screen(boottrace_process):
             "menu10_row1_draw FUN_004f00f0 controlled=1",
             "control_redraw index=11 type=10 flags=4 sprite=82 image=0",
             "control_refresh_tail timer_flags=4 present=full",
-            "menu10_row1_finish4e06a0 arg=25 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=25",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "menu10_row1_finish4e06a0 arg=25",
         ],
     )
 
@@ -6846,7 +6858,9 @@ def test_car_externals_entry_prelude(boottrace_process):
             "control_cursor509e50 resource=0x7f02 result=1",
             "control_refresh_tail timer_flags=4 present=full",
             "control_cursor509e50 resource=0x7f00 result=1",
-            "car_externals_finalize FUN_004e06a0 arg=23 controlled=1",
+            "notification_finalize FUN_004e06a0 arg=23",
+            "notification_finalize_gate wordbit3=0 skipped=1",
+            "car_externals_finalize FUN_004e06a0 arg=23",
             "car_externals_ready mode=11",
         ],
     )
@@ -7873,6 +7887,17 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
             "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
             "control_setup4508f0_complete icons=10 hit=9999",
+            "notification_finalize FUN_004e06a0 arg=26",
+            "notification_finalize_gate team=0 bit=0x40 repeat=0",
+            "notification_finalize_resources arg=26 bodyresource=0x22b7 bodyresult=30 titleresource=0x3b01 titleresult=6",
+            "panel_open FUN_00405b30 width=416 height=224 flags=0 left=112 top=50 mode=10 selector=9999 title=ADVICE",
+            "notification_finalize_adjust6be744 top=60",
+            "notification_finalize_write5c80fa byte=26",
+            "panel_standard_buttons FUN_00405c90 mode=1 first=0 second=9999",
+            "panel_finalize_layout FUN_00405830 x=112 y=60 widthunits=13 heightunits=7 controlled=1",
+            "notification_draw FUN_004e0b10 kind=26 controlled=1",
+            "panel_redraw index=0 state=4 controlled=1",
+            "panel_finalize_present FUN_0044d670 x=0 y=0 width=640 height=459",
         ],
     )
     assert not any("control_focus index=2" in line for line in lines)

@@ -369,6 +369,10 @@ int32_t gpm2_platform_resource_string(gpm2_platform_t *platform, uint32_t resour
          * resources in the reconstruction executable. */
         platform->resource_module = LoadLibraryExA(
             "GPM2.EXE", 0, LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+        if (platform->resource_module == 0) {
+            platform->resource_module = LoadLibraryExA(
+                "GPM2\\GPM2.EXE", 0, LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+        }
     }
     if (platform->resource_module == 0) {
         return 0;
