@@ -1056,17 +1056,22 @@ def test_quick_start_enter_accepts_to_controlled_team_entry_destination(boottrac
         ],
     )
 
+    refresh_count = sum("control_refresh_tail timer_flags=4 present=full" in line for line in trace_lines(TRACE))
     post_mouse(hwnd, WM_MOUSEMOVE, 20, 350)
     post_mouse(hwnd, WM_LBUTTONDOWN, 20, 350)
     post_mouse(hwnd, WM_LBUTTONUP, 20, 350)
-    lines = wait_for_trace(TRACE, "main_interface_action_case12 team_word=0 out693210=-1 out693214=-2 finish=FUN_0044ead0 controlled=1", process)
+    lines = wait_for_trace_count(TRACE, "control_refresh_tail timer_flags=4 present=full", refresh_count + 1, process)
     assert_ordered(
         lines,
         [
             "control_hit index=12",
             "main_interface_action active=12 copy6e8ed0=0",
             "main_interface_action_case case=12 helpers=FUN_0040bbf0,FUN_00448530 controlled=1",
-            "main_interface_action_case12 team_word=0 out693210=-1 out693214=-2 finish=FUN_0044ead0 controlled=1",
+            "main_interface_action_case12 team_word=0 out693210=-1 out693214=-2 finish=FUN_0044ead0",
+            "main_interface_draw FUN_0040b2f0 target=FUN_0040bd30 arg=1 controlled=1",
+            "control_redraw index=0 type=4 flags=4 sprite=0 image=0",
+            "control_redraw index=22 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
         ],
     )
 
@@ -2941,14 +2946,20 @@ def test_race_announcement_a_key_cycles_fixture_record(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
     lines = wait_for_trace(TRACE, "race_announcement_ready", process)
     assert "race_announcement_venue text=Melbourne source=0x6ac440" in "\n".join(lines)
+    refresh_count = sum("control_refresh_tail timer_flags=4 present=full" in line for line in lines)
     post_key(hwnd, WM_KEYDOWN, 0x41)
     post_key(hwnd, WM_KEYUP, 0x41)
-    lines = wait_for_trace(TRACE, "race_announcement_cycle key=61", process)
+    lines = wait_for_trace_count(TRACE, "control_refresh_tail timer_flags=4 present=full", refresh_count + 1, process)
     assert_ordered(
         lines,
         [
             "keyboard_fallback FUN_004a41b0",
             "race_announcement_cycle key=61 fixture_slot=0 old_record=15 new_record=16 copy_slot=0 venue=Hungaroring",
+            "race_announcement_refresh target=FUN_0044ead0 arg=0",
+            "race_announcement_draw FUN_004a42c0 controlled=1",
+            "control_redraw index=0 type=4 flags=4 sprite=0 image=0",
+            "control_redraw index=7 type=4 flags=4 sprite=0 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
         ],
     )
 
@@ -7708,6 +7719,12 @@ def test_control_selftest_covers_hit_testing_type4_and_hover_timers(boot_exe):
             "control_focus index=18 cell=0 x=350 y=100 state=pressed",
             "control_remap_probe name=ordinary_negative x=370 y=120 background=10 value=83",
             "control_remap_probe name=special81 x=440 y=120 background=10 fixed=14 value=77",
+            "race_screen FUN_004e8650 dword69c99c=0",
+            "race_screen_control index=1 rect=(570,409) key=0x400d",
+            "race_screen_alt FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
+            "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
+            "control_setup4508f0_complete icons=10 hit=9999",
         ],
     )
     assert not any("control_focus index=2" in line for line in lines)

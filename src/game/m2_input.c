@@ -9845,7 +9845,8 @@ static void gpm2_boot_race_screen_entry(void) {
         index = gpm2_input_control_create_core(0, "", 500, 409, 0, 0x72, 0, 1, 0);
         gpm2_input_tracef("race_screen_control index=%d rect=(500,409) key=0x72 sessiontype10=1", index);
     } else {
-        gpm2_input_tracef("race_screen_alt FUN_004508b0 controlled=1");
+        gpm2_input_tracef("race_screen_alt FUN_004508f0 y=21 flags=0");
+        gpm2_input_control_setup4508f0(0x15, 0);
     }
 }
 
@@ -15286,7 +15287,8 @@ static void gpm2_boot_race_announcement_fallback(void) {
         gpm2_input_tracef("race_announcement_cycle key=61 fixture_slot=%d old_record=%d new_record=%d copy_slot=%u venue=%s",
                           fixture_slot, old_record, new_record,
                           gpm2_input.dword69c998, venue);
-        gpm2_input_tracef("race_announcement_refresh target=FUN_0044ead0 arg=0 controlled=1");
+        gpm2_input_tracef("race_announcement_refresh target=FUN_0044ead0 arg=0");
+        gpm2_input_screen_refresh();
     } else if (key == 0x6a) {
         gpm2_input.byte6adb8b = 3;
         gpm2_input.byte6adb8a = 3;
@@ -15656,8 +15658,9 @@ static void gpm2_boot_main_interface_action(void) {
             gpm2_input.dword693214 = -2;
         }
         gpm2_input_tracef("main_interface_action_case case=12 helpers=FUN_0040bbf0,FUN_00448530 controlled=1");
-        gpm2_input_tracef("main_interface_action_case12 team_word=%u out693210=%d out693214=%d finish=FUN_0044ead0 controlled=1",
+        gpm2_input_tracef("main_interface_action_case12 team_word=%u out693210=%d out693214=%d finish=FUN_0044ead0",
                           team_word, gpm2_input.dword693210, gpm2_input.dword693214);
+        gpm2_input_screen_refresh();
     } else if ((uint32_t)control > 12u) {
         gpm2_input_tracef("main_interface_action_case case=default target=FUN_00450ad0 controlled=1");
     }
@@ -16573,6 +16576,15 @@ int32_t gpm2_m2_input_control_selftest(gpm2_m2_state_t *state, const char *repor
                 }
             }
         }
+    }
+    {
+        static const uint8_t icon_values[10] = {0, 1, 2, 13, 14, 15, 26, 29, 35, 41};
+        memset(gpm2_input.table6b4748, 0xfa, sizeof(gpm2_input.table6b4748));
+        memcpy(gpm2_input.table6b4748, icon_values, sizeof(icon_values));
+        gpm2_input.byte6b4757 = 1;
+        state->mouse_x = 500;
+        state->mouse_y = 100;
+        gpm2_boot_race_screen_entry();
     }
     gpm2_m2_input_close_trace();
     return 0;
