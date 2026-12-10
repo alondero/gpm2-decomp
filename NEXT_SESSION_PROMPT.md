@@ -4,6 +4,6 @@ All car-menu rows two through six, Car Internals, Car Externals, the main interf
 
 ## Next milestone-6 target
 
-Direct `FUN_0044ead0`/`FUN_0044ea90` activation seams are now integrated. Audit the remaining controlled finalize tails - especially shared `FUN_004e06a0`, the team-menu activation tail and session-select activation - and implement the narrowest byte-pinned helper test-first. Write the failing executable test first; genuinely populated screens are interactive, so keep multi-row tests in separate boot processes unless a genuine back path exists.
+Direct `FUN_0044ead0`/`FUN_0044ea90` activation seams are now integrated. `FUN_00406770` panel activation is genuine for team-switch, car-menu row-five helper, part-detail and row-four click panels. Next reconstruct shared `FUN_004e06a0` notification-panel creation using that helper, then audit the team-menu activation tail and session-select activation. Write the failing executable test first; genuinely populated screens are interactive, so keep multi-row tests in separate boot processes unless a genuine back path exists.
 
 Before handoff run `python tools/verify.py --fast`, update `PROGRESS.html`, refresh this file, commit, and push.

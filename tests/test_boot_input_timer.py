@@ -1431,7 +1431,7 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
-    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_ready mode=10", process)
     assert_ordered(
         lines,
         [
@@ -1443,7 +1443,17 @@ def test_car_internals_team_switch_panel_entry(boottrace_process):
             "car_internals_teamswitch_row team=0 row=0 key=49 type=4 left=178 top=100 right=462 bottom=118",
             "car_internals_teamswitch_remap team=0 row=0 copy69c994=0",
             "car_internals_teamswitch_row team=13 row=13 key=121 type=4 left=178 top=334 right=462 bottom=352",
-            "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
+            "panel_finalize FUN_00406770 arg=0",
+            "panel_finalize_mode byte6e8ef0=11",
+            "panel_finalize_layout skipped flags=0x34",
+            "panel_finalize_mode byte6e8ef0=10",
+            "car_internals_teamswitch_draw FUN_0045ed60 controlled=1",
+            "panel_redraw index=0 state=4 controlled=1",
+            "panel_redraw index=15 state=4 controlled=1",
+            "panel_finalize_dispatch FUN_004079d0 arg=5 mode=5 callbacks=none",
+            "panel_finalize_present FUN_0044d670 x=0 y=0 width=640 height=459",
+            "car_internals_teamswitch_finish FUN_00406770 arg=0",
+            "car_internals_teamswitch_ready mode=10",
         ],
     )
     assert any("panel_open FUN_00405b30 width=320 height=384 flags=0 left=160 top=50 mode=10 selector=9999 title=CAR DESIGNS FOR ALL TEAMS" in line for line in lines), lines
@@ -1468,7 +1478,7 @@ def test_car_internals_team_switch_selects_team(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
-    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0", process)
     assert any("car_internals_teamswitch_ready mode=10" in line for line in lines)
 
     post_mouse(hwnd, WM_MOUSEMOVE, 200, 125)
@@ -1971,14 +1981,14 @@ def test_car_externals_team_switch_panel_entry(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
-    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0", process)
     assert_ordered(
         lines,
         [
             "car_externals_action FUN_004585a0 active=1",
             "car_externals_teamswitch target=FUN_0045ebd0",
             "car_internals_teamswitch FUN_0045ebd0",
-            "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
+            "car_internals_teamswitch_finish FUN_00406770 arg=0",
         ],
     )
 
@@ -5753,14 +5763,14 @@ def test_car_menu_row2_team_switch_panel_entry(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 600, 370)
     post_mouse(hwnd, WM_LBUTTONDOWN, 600, 370)
     post_mouse(hwnd, WM_LBUTTONUP, 600, 370)
-    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1", process)
+    lines = wait_for_trace(TRACE, "car_internals_teamswitch_finish FUN_00406770 arg=0", process)
     assert_ordered(
         lines,
         [
             "car_menu_row2_action FUN_00459890 active=1",
             "car_menu_row2_teamswitch target=FUN_0045ebd0",
             "car_internals_teamswitch FUN_0045ebd0",
-            "car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1",
+            "car_internals_teamswitch_finish FUN_00406770 arg=0",
         ],
     )
 
@@ -5955,6 +5965,13 @@ def test_car_menu_row4_digit_row_opens_click_panel(boottrace_process):
             "car_menu_row4_clickpanel_row x=17 y=40 width=215",
             "car_menu_row4_clickpanel_row x=17 y=60 width=215",
             "car_menu_row4_clickpanel_row x=17 y=80 widthpanel=1 scan=6",
+            "panel_finalize FUN_00406770 arg=0",
+            "panel_finalize_layout FUN_00405830 x=192 y=50 widthunits=8 heightunits=6 controlled=1",
+            "car_menu_row4_digitpanel_draw FUN_004159b0 controlled=1",
+            "panel_redraw index=0 state=4 controlled=1",
+            "panel_redraw index=3 state=4 controlled=1",
+            "panel_finalize_present FUN_0044d670 x=0 y=0 width=640 height=459",
+            "car_menu_row4_clickpanel_finish FUN_00406770 arg=0",
             "car_menu_row4_clickpanel_ready digit=1",
         ],
     )
@@ -6185,7 +6202,16 @@ def test_car_menu_row5_case2_helper_panel(boottrace_process):
             "car_menu_row5_helper_row row=3 id=3 x=18 y=104",
             "car_menu_row5_helper_row row=4 id=4 x=18 y=122",
             "car_menu_row5_helper_row row=5 id=5 x=18 y=140",
-            "car_menu_row5_helper_finish FUN_00406770 arg=0 controlled=1",
+            "panel_finalize FUN_00406770 arg=0",
+            "panel_finalize_mode byte6e8ef0=11",
+            "panel_finalize_layout FUN_00405830 x=160 y=50 widthunits=10 heightunits=7 controlled=1",
+            "panel_finalize_mode byte6e8ef0=10",
+            "car_menu_row5_helper_draw FUN_00460e50 controlled=1",
+            "panel_redraw index=0 state=4 controlled=1",
+            "panel_redraw index=7 state=4 controlled=1",
+            "panel_finalize_dispatch FUN_004079d0 arg=5 mode=5 callbacks=none",
+            "panel_finalize_present FUN_0044d670 x=0 y=0 width=640 height=459",
+            "car_menu_row5_helper_finish FUN_00406770 arg=0",
             "car_menu_row5_helper_ready helper=FUN_00460c70",
         ],
     )
@@ -6996,6 +7022,13 @@ def test_car_internals_part_detail_entry(boottrace_process):
             "car_internals_part_detail_buttonresource resource=0x1ef3 result=4",
             "car_internals_part_detail_button key=108 flags=8192 left=252 top=384 right=316 bottom=410",
             "car_internals_part_detail_rows_complete count=3",
+            "panel_finalize FUN_00406770 arg=0",
+            "panel_finalize_layout FUN_00405830 x=160 y=42 widthunits=10 heightunits=12 controlled=1",
+            "car_internals_part_detail_draw FUN_0045a680 controlled=1",
+            "panel_redraw index=0 state=4 controlled=1",
+            "panel_redraw index=5 state=4 controlled=1",
+            "panel_finalize_present FUN_0044d670 x=0 y=0 width=640 height=459",
+            "car_internals_part_detail_finish FUN_00406770 arg=0",
             "car_internals_part_detail_ready mode=10",
         ],
     )

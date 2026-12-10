@@ -4774,6 +4774,47 @@ static void gpm2_panel_standard_buttons_405c90(uint32_t mode) {
                       (unsigned)mode, first, second);
 }
 
+/* FUN_00406770 panel activation. The byte-pinned ordering writes mode eleven,
+ * conditionally lays out the panel chrome, returns to mode ten, invokes the
+ * registered draw callback, redraws every panel control with flags four,
+ * dispatches the masked callback mode and presents the full window unless the
+ * caller sets bit four. The chrome and per-control drawing internals remain
+ * controlled boundaries; the activation ordering itself is genuine. */
+static void gpm2_boot_panel_activate406770(uint32_t arg) {
+    int32_t index;
+    gpm2_input_tracef("panel_finalize FUN_00406770 arg=%u", (unsigned)arg);
+    gpm2_input.byte6e8ef0 = 0xb;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 0xb;
+    }
+    gpm2_input_tracef("panel_finalize_mode byte6e8ef0=11");
+    if ((gpm2_input.panel_flags71508c & 0x20u) == 0) {
+        gpm2_input_tracef("panel_finalize_layout FUN_00405830 x=%d y=%d widthunits=%d heightunits=%d controlled=1",
+                          gpm2_input.panel_origin_x, gpm2_input.panel_origin_y,
+                          gpm2_input.panel_width_6f734c >> 5,
+                          gpm2_input.panel_height_6e9330 >> 5);
+    } else {
+        gpm2_input_tracef("panel_finalize_layout skipped flags=0x%x",
+                          (unsigned)gpm2_input.panel_flags71508c);
+    }
+    gpm2_input.byte6e8ef0 = 0xa;
+    if (gpm2_input.state != 0) {
+        gpm2_input.state->mode_byte = 0xa;
+    }
+    gpm2_input_tracef("panel_finalize_mode byte6e8ef0=10");
+    if (gpm2_input.panel_draw_callback != 0) {
+        gpm2_input.panel_draw_callback();
+    }
+    for (index = 0; index < gpm2_input.panel_count; ++index) {
+        gpm2_panel_redraw(index, 4);
+    }
+    gpm2_input_tracef("panel_finalize_dispatch FUN_004079d0 arg=5 mode=5 callbacks=none");
+    if ((arg & 4u) == 0) {
+        gpm2_input_tracef("panel_finalize_present FUN_0044d670 x=0 y=0 width=640 height=459");
+        (void)gpm2_boot_rectangle_present44d670(0, 0, 0x280, 0x1cb);
+    }
+}
+
 /* FUN_00406630 row hotspot wrapper. Creates a flags-4 (type-4) control with
  * zero width units through FUN_00405f00 using the scratch string 0x7152c8,
  * then overrides the rectangle right/bottom with the exact pixel width and
@@ -4828,6 +4869,10 @@ static int32_t gpm2_boot_staff_seed_gate(int32_t index) {
  * above 2 are the option rows with their auxiliary-state highlight logic.
  * Only the cancel close is reconstructed; the other paths stay controlled
  * boundaries. */
+static void gpm2_boot_car_internals_part_detail_draw(void) {
+    gpm2_input_tracef("car_internals_part_detail_draw FUN_0045a680 controlled=1");
+}
+
 static void gpm2_boot_car_internals_part_detail_action(void) {
     int32_t selector = gpm2_input.panel_active;
     if (selector == 0) {
@@ -4979,6 +5024,8 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
     gpm2_input.panel_input_state = 0;
     gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_car_internals_part_detail_draw;
+    gpm2_input.panel_draw_name = "FUN_0045a680";
     gpm2_input.panel_action_callback = gpm2_boot_car_internals_part_detail_action;
     gpm2_input.panel_action_name = "FUN_0045ad50";
     gpm2_boot_panel_open(title, 0x140, 0x180, 0);
@@ -5080,7 +5127,8 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
     }
     gpm2_input.dword68040c_partdetail = 0;
     gpm2_input_tracef("car_internals_part_detail_save68040c FUN_00456dc0 controlled=1 result=0");
-    gpm2_input_tracef("car_internals_part_detail_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_boot_panel_activate406770(0);
+    gpm2_input_tracef("car_internals_part_detail_finish FUN_00406770 arg=0");
     gpm2_input_tracef("car_internals_part_detail_ready mode=10");
 }
 
@@ -5094,6 +5142,10 @@ static void gpm2_boot_car_internals_part_detail(int32_t stat) {
  * because the loop covers only fourteen teams. Row text content, panel
  * interaction and FUN_00406770 remain
  * controlled boundaries; with zeroed career data no team is skipped. */
+static void gpm2_boot_car_internals_teamswitch_draw(void) {
+    gpm2_input_tracef("car_internals_teamswitch_draw FUN_0045ed60 controlled=1");
+}
+
 static void gpm2_boot_car_internals_teamswitch(void) {
     static const int32_t row_keys[14] = {
         0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38,
@@ -5117,6 +5169,8 @@ static void gpm2_boot_car_internals_teamswitch(void) {
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
     gpm2_input.panel_input_state = 0;
     gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_car_internals_teamswitch_draw;
+    gpm2_input.panel_draw_name = "FUN_0045ed60";
     gpm2_input.panel_action_callback = gpm2_boot_car_internals_teamswitch_action;
     gpm2_input.panel_action_name = "FUN_0045efe0";
     gpm2_boot_panel_mode_write10();
@@ -5148,7 +5202,8 @@ static void gpm2_boot_car_internals_teamswitch(void) {
         }
         ++row;
     }
-    gpm2_input_tracef("car_internals_teamswitch_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_boot_panel_activate406770(0);
+    gpm2_input_tracef("car_internals_teamswitch_finish FUN_00406770 arg=0");
     gpm2_input_tracef("car_internals_teamswitch_ready mode=10");
 }
 
@@ -7038,6 +7093,11 @@ static void gpm2_boot_car_menu_row5_helper_action_case3(void) {
     gpm2_boot_car_menu_row5_helper_action("FUN_004615a0");
 }
 
+static void gpm2_boot_car_menu_row5_helper_draw(void) {
+    gpm2_input_tracef("car_menu_row5_helper_draw %s controlled=1",
+                      gpm2_input.panel_draw_name != 0 ? gpm2_input.panel_draw_name : "FUN_00460e50");
+}
+
 static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_name,
                                            const char *gate_name, int32_t resource,
                                            const char *draw_name, const char *action_name,
@@ -7067,6 +7127,8 @@ static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_na
     gpm2_input.panel_pressed_state = 0;
     char panel_title[256];
     int32_t title_result = 0;
+    gpm2_input.panel_draw_callback = gpm2_boot_car_menu_row5_helper_draw;
+    gpm2_input.panel_draw_name = draw_name;
     gpm2_input.panel_action_callback = action;
     gpm2_input.panel_action_name = action_name;
     panel_title[0] = 0;
@@ -7107,7 +7169,8 @@ static void gpm2_boot_car_menu_row5_helper(int32_t filter, const char *helper_na
             gpm2_input_tracef("car_menu_row5_helper_first69c994 row=%d", row);
         }
     }
-    gpm2_input_tracef("car_menu_row5_helper_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_boot_panel_activate406770(0);
+    gpm2_input_tracef("car_menu_row5_helper_finish FUN_00406770 arg=0");
     gpm2_input_tracef("car_menu_row5_helper_ready helper=%s", helper_name);
 }
 
@@ -7157,6 +7220,14 @@ static void gpm2_boot_car_menu_row5_action(void) {
  * action FUN_0046a030, and three unconditional rows at y 40/60/80 width
  * panel-width-minus-34. The panel draw/action callbacks remain controlled
  * boundaries. */
+static void gpm2_boot_car_menu_row4_digitpanel_draw(void) {
+    gpm2_input_tracef("car_menu_row4_digitpanel_draw FUN_004159b0 controlled=1");
+}
+
+static void gpm2_boot_car_menu_row4_letterpanel_draw(void) {
+    gpm2_input_tracef("car_menu_row4_letterpanel_draw FUN_00469f20 controlled=1");
+}
+
 static void gpm2_boot_car_menu_row4_digitpanel_action(void) {
     gpm2_input_tracef("car_menu_row4_digitpanel_action FUN_00415b20 controlled=1");
 }
@@ -7188,6 +7259,9 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
     gpm2_input.panel_active = GPM2_CONTROL_SENTINEL;
     gpm2_input.panel_input_state = 0;
     gpm2_input.panel_pressed_state = 0;
+    gpm2_input.panel_draw_callback = digit ? gpm2_boot_car_menu_row4_digitpanel_draw
+                                           : gpm2_boot_car_menu_row4_letterpanel_draw;
+    gpm2_input.panel_draw_name = digit ? "FUN_004159b0" : "FUN_00469f20";
     gpm2_input.panel_action_callback = digit ? gpm2_boot_car_menu_row4_digitpanel_action
                                              : gpm2_boot_car_menu_row4_letterpanel_action;
     gpm2_input.panel_action_name = digit ? "FUN_00415b20" : "FUN_0046a030";
@@ -7235,7 +7309,8 @@ static void gpm2_boot_car_menu_row4_clickpanel(int32_t digit) {
         (void)gpm2_panel_create_row_406630(0, 0x11, 0x50, gpm2_input.panel_width_6f734c - 0x22, 0x10);
         gpm2_input_tracef("car_menu_row4_clickpanel_row x=17 y=80 widthpanel=1 scan=%d", scan);
     }
-    gpm2_input_tracef("car_menu_row4_clickpanel_finish FUN_00406770 arg=0 controlled=1");
+    gpm2_boot_panel_activate406770(0);
+    gpm2_input_tracef("car_menu_row4_clickpanel_finish FUN_00406770 arg=0");
     gpm2_input_tracef("car_menu_row4_clickpanel_ready digit=%d", digit);
 }
 
