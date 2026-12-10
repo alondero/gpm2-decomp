@@ -393,6 +393,9 @@ typedef struct {
     uint32_t commentary_variants719388[9];
     uint32_t dword7191ec;
     uint8_t byte718784;
+    uint16_t word718778;
+    uint16_t word66d250;
+    uint8_t flagpics66d410[0x800];
     uint32_t dword71b33c;
     uint16_t word66d264;
     uint8_t byte66d1cd;
@@ -12493,8 +12496,12 @@ static void gpm2_boot_race_tick(void) {
                               (int16_t)(gpm2_input.race_cars[0][0x4ee] | (gpm2_input.race_cars[0][0x4ef] << 8)),
                               (int)gpm2_input.race_session_timeup_hour);
             if (gpm2_input.race_finish_count != 0) {
-                gpm2_input_tracef("race_finish count=%d first=%d car0state=%d",
-                                  gpm2_input.race_finish_count, (int)gpm2_input.word64745c,
+                int32_t first = (int32_t)gpm2_input.word64745c;
+                int16_t firststate = first >= 0 && first < GPM2_RACE_CAR_COUNT
+                    ? (int16_t)(gpm2_input.race_cars[first][6] | (gpm2_input.race_cars[first][7] << 8))
+                    : (int16_t)-1;
+                gpm2_input_tracef("race_finish count=%d first=%d firststate=%d car0state=%d",
+                                  gpm2_input.race_finish_count, first, firststate,
                                   (int16_t)(gpm2_input.race_cars[0][6] | (gpm2_input.race_cars[0][7] << 8)));
             }
         }
@@ -12601,24 +12608,45 @@ static void gpm2_boot_race_track_data_setup489800(void) {
     int32_t pit_row;
     int32_t length;
 
-    /* FUN_00489800 reads TRACK<n>.TRK (0x4e20 bytes), TRACK<n>.TTD
-     * (0x140) and FILE<n>.TRD (0xf63e), derives the length word as twice
-     * the first TRK word, then derives the fixed split positions. The
-     * track number remains controlled pending fixture track-field decode. */
-    gpm2_input.race_track_mask = gpm2_track_load("tracks", 1, &gpm2_input.race_track);
-    gpm2_input_tracef("race_track_load mask=0x%x length=%d trk_bytes=%u trd_bytes=%u trd_rows=%d controlled_trackno=1",
-                      gpm2_input.race_track_mask, gpm2_input.race_track.track_length,
-                      gpm2_input.race_track.trk_bytes_read, gpm2_input.race_track.trd_bytes_read,
-                      gpm2_input.race_track.trd_row_count);
+    /* FUN_00489800 reads the flag-image block selected by current-race
+     * record word +0x14, all of tinycars.edy, TRACK<n>.TRK (0x4e20 bytes),
+     * TRACK<n>.TTD (0x140) and FILE<n>.TRD (0xf63e), then derives the
+     * length and fixed split positions. */
+    {
+        int32_t flag_index = (int16_t)gpm2_le16_read(gpm2_input.current_race_record, 0x14);
+        int32_t flag_result = gpm2_m3_read_file_block(gpm2_input.loader, "flagpics.edy",
+                                                       gpm2_input.flagpics66d410, 0x800,
+                                                       flag_index);
+        uint8_t *allocation4 = 0;
+        int32_t tiny_result;
+        int32_t trackno = (int16_t)gpm2_input.word718778;
+        if (gpm2_input.state != 0) {
+            allocation4 = (uint8_t *)gpm2_input.state->allocations[4].pointer;
+        }
+        tiny_result = gpm2_m3_read_file(gpm2_input.loader, "tinycars.edy", allocation4, 0x5a68);
+        gpm2_input_tracef("race_track_asset file=flagpics.edy index=%d bytes=0x800 result=%d genuine=FUN_00403460",
+                          flag_index, flag_result);
+        gpm2_input_tracef("race_track_asset file=tinycars.edy bytes=0x5a68 result=%d genuine=FUN_00403340",
+                          tiny_result);
+        if (trackno <= 0) {
+            trackno = 1;
+        }
+        gpm2_input.race_track_mask = gpm2_track_load("tracks", trackno, &gpm2_input.race_track);
+        gpm2_input_tracef("race_track_load mask=0x%x length=%d trk_bytes=%u trd_bytes=%u trd_rows=%d trackno=%d",
+                          gpm2_input.race_track_mask, gpm2_input.race_track.track_length,
+                          gpm2_input.race_track.trk_bytes_read, gpm2_input.race_track.trd_bytes_read,
+                          gpm2_input.race_track.trd_row_count, trackno);
+    }
     for (pit_row = 0; pit_row < GPM2_TRACK_PIT_ROW_COUNT; pit_row++) {
         gpm2_input.race_pitlane_rows[pit_row].x = gpm2_input.race_track.pit_rows[pit_row].x;
         gpm2_input.race_pitlane_rows[pit_row].y = gpm2_input.race_track.pit_rows[pit_row].y;
         gpm2_input.race_pitlane_rows[pit_row].heading = gpm2_input.race_track.pit_rows[pit_row].heading;
     }
-    graphics_ok = gpm2_race_load_track_graphics("tracks", 1, &graphics);
+    graphics_ok = gpm2_race_load_track_graphics("tracks", (int16_t)gpm2_input.word718778, &graphics);
     memcpy(gpm2_input.race_tilemap, graphics.tilemap, sizeof(gpm2_input.race_tilemap));
-    gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d controlled_trackno=1",
-                      graphics_ok, graphics.loaded_mask, graphics.tile_rows);
+    gpm2_input_tracef("race_graphics_load ok=%d mask=0x%x tile_rows=%d trackno=%d",
+                      graphics_ok, graphics.loaded_mask, graphics.tile_rows,
+                      (int16_t)gpm2_input.word718778);
     length = gpm2_input.race_track.track_length;
     gpm2_input.word66d3b4 = (uint16_t)length;
     gpm2_input.word638800 = 0x16b;
@@ -15236,6 +15264,39 @@ static void gpm2_boot_race_weekend_launcher(void) {
     gpm2_boot_race_weekend_body();
 }
 
+/* FUN_004a8720 resolves the current track number from the fixture
+ * permutation in the non-network lane, validates that the corresponding TTD
+ * file opens, falls back to track seventeen when it does not, and copies the
+ * selected stride-148 season record into current-race memory. */
+static void gpm2_boot_race_weekend_track_select(void) {
+    int32_t fixture_slot = (int16_t)gpm2_input.word69eb24;
+    int32_t fixture_record = (int16_t)gpm2_input.word66d250;
+    int32_t trackno;
+    char filename[100];
+    uint8_t scratch[1];
+    int32_t open_ok;
+    if (fixture_slot < 0 || fixture_slot >= 20) {
+        fixture_slot = 0;
+    }
+    if (((uint16_t)gpm2_input.word66e508 & 0x8) == 0) {
+        fixture_record = (int16_t)gpm2_input.fixture_order[fixture_slot];
+    }
+    trackno = fixture_record + 1;
+    snprintf(filename, sizeof(filename), "tracks/track%d.ttd", trackno);
+    open_ok = gpm2_m3_read_file(gpm2_input.loader, filename, scratch, 0);
+    if (!open_ok) {
+        trackno = 0x11;
+    }
+    gpm2_input.word718778 = (uint16_t)trackno;
+    if (trackno >= 1 && trackno <= 20) {
+        memcpy(gpm2_input.current_race_record,
+               &gpm2_input.season_table[(trackno - 1) * 148], 148);
+    }
+    gpm2_input_tracef("race_weekend_track_select FUN_004a8720 modebit=%d fixture_slot=%d fixture_record=%d trackno=%d genuine=1",
+                      ((uint16_t)gpm2_input.word66e508 & 0x8) != 0,
+                      fixture_slot, fixture_record, trackno);
+}
+
 /* FUN_00480000 - the race-weekend entry. Genuine oracle logic: arguments
  * 4 or 8 clear the mode word 0x66e508, argument 2 sets bit 3 (the bit the
  * launcher body FUN_0050bf20 tests to select between the post-session
@@ -15254,6 +15315,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     }
     gpm2_input_tracef("race_weekend FUN_00480000 arg=%d modeword66e508=0x%x helpers=FUN_004a8720+FUN_00518b90 controlled=1",
                       arg, (uint16_t)gpm2_input.word66e508);
+    gpm2_boot_race_weekend_track_select();
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
     gpm2_input.dword69c994 = arg;
     gpm2_timing_table_reset(&gpm2_input.race_qualifying_table);

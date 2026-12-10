@@ -3267,16 +3267,20 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "session_select_accept_third_driver_random team=0 roll=0 scan=3 write14=1 target=FUN_005022a0(3,9,1)+FUN_00507f90(1500)",
             "session_select_accept_tail dword69c994=13 target=FUN_004a8310+FUN_00480000(4)",
             "race_weekend FUN_00480000 arg=4",
+            "race_weekend_track_select FUN_004a8720 modebit=0 fixture_slot=0 fixture_record=15 trackno=16 genuine=1",
             "race_weekend_session_head FUN_00480090 input=4 output_reset=FUN_0045c0a0(1) controlled=1",
             "race_weekend_network_reset FUN_0050bd90+FUN_0050be40 team=0 controlled=1",
             "race_message_history_init result=1 header=3 sentinel=1 genuine=FUN_0052bc30",
             "race_command_reset FUN_0051dff0 zeros=4 controlled=1",
             "race_session_state_reset word66d3bc=0 word66de62=0 byte66d3d0=20 byte66d260=0 word67d82e=0 genuine=1",
             "race_weather_setup FUN_00480090 target=0 current=0 volatility=20 wetflag=0 raceindex=0 genuine=1",
-            "race_track_geometry FUN_00489800 length=4344 word638800=363 split1=1448 split2=2896 genuine=1",
-            "race_weekend_global_head word661208=265 dword67dbd0=36 dword66d40c=7342 word645fe0=1 word645fe2=0 reset489770=1 car0_57c=-1 car38_594=-1 genuine=1",
+            "race_track_asset file=flagpics.edy index=10 bytes=0x800 result=1 genuine=FUN_00403460",
+            "race_track_asset file=tinycars.edy bytes=0x5a68 result=1 genuine=FUN_00403340",
+            "race_track_load mask=0x7 length=2912 trk_bytes=5840 trd_bytes=63038 trd_rows=1459 trackno=16",
+            "race_track_geometry FUN_00489800 length=2912 word638800=363 split1=970 split2=1940 genuine=1",
+            "race_weekend_global_head word661208=395 dword67dbd0=53 dword66d40c=7342 word645fe0=1 word645fe2=0 reset489770=1 car0_57c=-1 car38_594=-1 genuine=1",
             "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 controlled=1",
-            "race_weekend_grid_placement gate=0 cars=39 car0pos=4342 car0xy=125,145 car0head=2 car0delta=-4 car1xy=122,134 genuine=1",
+            "race_weekend_grid_placement gate=0 cars=39 car0pos=2910 car0xy=296,381 car0head=4 car0delta=-4 car1xy=301,373 genuine=1",
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_eligibility eligible=26 rejected=13 car0state=0 car0part=0 car1part=0 car2state=142 car2part=100 genuine=1",
             "race_seat_mapping result=1 teams=13 rotations=39 writes=39 team0=0,1,-1 genuine=FUN_00526e60",
@@ -4106,7 +4110,7 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
 
 def test_race_cars_move_along_the_track(boottrace_process):
     """Movement integration: with the genuine grid seeding (TTD five-word
-    groups), the track tilemap decoded from TRACK1.PCX and the collision
+    groups), the track tilemap decoded from TRACK16.PCX and the collision
     scan inputs wired, cars in state 8 advance their track positions
     through the reconstructed normal-driving tick. The trace reports car
     zero position every race minute. Positions wrap at the track end, so the
@@ -4129,7 +4133,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
         lines,
         [
             "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39 setupx=39",
-            "race_release_setup interval=1336 base=334 countdown=16 teams=13 current=0 first=0",
+            "race_release_setup interval=896 base=224 countdown=16 teams=13 current=0 first=0",
             "race_grid_seeded",
             "race_track_scan",
             "weekend_hub_action FUN_0050bab0 type=1 start=1",
@@ -4157,7 +4161,7 @@ def test_race_cars_move_along_the_track(boottrace_process):
         for ln in post_tail
     ), post_tail[:3]
     # Lap progression: at 1140 positions per race minute car zero crosses
-    # the 4344-length track during minute four; the wrap arithmetic in the
+    # the 2912-length track during minute three; the wrap arithmetic in the
     # movement integration must return the position to the track start.
     wrapped = any(positions[i + 1] < positions[i] for i in range(len(positions) - 1))
     assert wrapped, f"car zero never wrapped past the track end: {positions}"
@@ -4295,7 +4299,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "pcx411de0 file=im0012_2.pcx result=1 rows=459 width=640 decode=1 repaint=0" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
     assert sum("race_release tick=" in line for line in lines) >= 26
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=4" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
@@ -4312,7 +4316,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
             "formation_timer_restore FUN_0049d850 x=50 y=360 width=580 height=26",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=2 x=100 y=350 driver=4 team=2 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=0 team=1 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -4692,7 +4696,7 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         assert int(match.group(8)) >= 1, first
         assert "genuine_table=0x6b1ca0" in first
         assert any("race_release tick=17 seat=0 team=0 car=0" in ln for ln in lines), lines[-80:]
-        assert any("race_movement_threshold scalar=5761 trackword=2172 value=265" in ln for ln in lines)
+        assert any("race_movement_threshold scalar=5761 trackword=1456 value=395" in ln for ln in lines)
     finally:
         if process.poll() is None:
             try:
@@ -5071,8 +5075,8 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         import re
         fincount = re.search(r"count=(\d+)", first)
         assert fincount and int(fincount.group(1)) >= 1, f"no finisher counted: {first}"
-        assert "car0state=135" in first or "car0state=135" in text, (
-            f"finisher did not freeze into state 0x87: {first}"
+        assert "firststate=135" in first, (
+            f"first finisher did not freeze into state 0x87: {first}"
         )
         assert "race_stalled_restore result=1 scanned=39 restored=0 active=0 car=0 genuine=FUN_0051f690" in text
         assert "race_start_stalled_restore" in text
