@@ -328,6 +328,11 @@ typedef struct {
     uint32_t dword67d828;
     uint16_t word67d830;
     uint16_t word67d82c;
+    uint16_t word67d82e;
+    uint16_t word66d3bc;
+    uint16_t word66de62;
+    uint8_t byte66d260;
+    uint8_t byte661100;
     uint32_t dword71be78;
     uint32_t dword71be90;
     uint8_t player_message_car_copy[1542];
@@ -15332,7 +15337,10 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     gpm2_input.byte6b1fac = 0;
     gpm2_input.byte638ba7 = 0;
     gpm2_input_tracef("qualifying_table_reset FUN_00522c70 table=0x6b1ca0 genuine=1");
+    gpm2_input_tracef("race_weekend_session_head FUN_00480090 input=%d output_reset=FUN_0045c0a0(1) controlled=1", arg);
     if (arg == 2 || arg == 4 || arg == 8) {
+        gpm2_input_tracef("race_weekend_network_reset FUN_0050bd90+FUN_0050be40 team=%d controlled=1",
+                          (int32_t)gpm2_input.word6dc7e0);
         /* FUN_00480090 weather/session-state head, byte-pinned at
          * 0x4800e8-0x480219. The wet-venue flag is current-race record
          * byte +0x92 (oracle byte 0x006ac4d2; record base 0x006ac440,
@@ -15349,6 +15357,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         gpm2_input_tracef("race_message_history_init result=%d header=%d sentinel=%d genuine=FUN_0052bc30",
                           history_init_result, history_init_out.header_writes,
                           history_init_out.tail_sentinel_writes);
+        gpm2_input_tracef("race_command_reset FUN_0051dff0 zeros=4 controlled=1");
         memset(gpm2_input.race_command_notify66e4e0, 7,
                sizeof(gpm2_input.race_command_notify66e4e0));
         memset(gpm2_input.race_command_queue66dea0, 0,
@@ -15358,6 +15367,11 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         gpm2_input.dword647488 = 0;
         gpm2_input.dword61b250 = 0;
         gpm2_input.byte71be94 = 0;
+        gpm2_input.word66d3bc = 0;
+        gpm2_input.word66de62 = 0;
+        gpm2_input.byte66d260 = 0;
+        gpm2_input.word67d82e = 0;
+        gpm2_input_tracef("race_session_state_reset word66d3bc=0 word66de62=0 byte66d3d0=20 byte66d260=0 word67d82e=0 genuine=1");
         if (getenv("GPM2_BOOT_TEST_COMMAND6") != 0) {
             gpm2_input.race_command_queue66dea0[0] = 6;
             gpm2_input.race_command_queue66dea0[1] = 2;
@@ -15394,15 +15408,58 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                           (int)gpm2_input.race_weather_volatility,
                           wet_prone, raceindex);
     }
-    gpm2_input_tracef("race_weekend_session_setup FUN_00480090 dword69c994=%d weather_setup genuine=1", arg);
-    if (arg == 4 || arg == 8) {
-        gpm2_input_tracef("race_weekend_racesetup target=FUN_00489800 controlled=1");
-    } else {
-        gpm2_input_tracef("race_weekend_practicesetup target=FUN_00488930 controlled=1");
+    {
+        gpm2_race_session_baseline_out_t baseline_out;
+        int32_t baseline_result = gpm2_race_session_baseline_fields488930(
+            gpm2_input.race_cars, &gpm2_input.table6b4780[0][0][0], 0,
+            gpm2_input.current_race_record[0], &baseline_out);
+        gpm2_input_tracef("race_weekend_baseline FUN_00488930 arg=0 result=%d cars=%d controlled=1",
+                          baseline_result, baseline_out.cars_processed);
     }
-    if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
-        gpm2_input_tracef("race_weekend_bit3_entry target=FUN_00523130 controlled=1");
+    if (arg == 4 || arg == 8) {
+        int32_t car;
+        int32_t marked = 0;
+        gpm2_input.byte66dc37 = 1;
+        for (car = 0; car < GPM2_RACE_CAR_COUNT; car++) {
+            int32_t team = (int16_t)(gpm2_input.race_cars[car][0x24] |
+                                     (gpm2_input.race_cars[car][0x25] << 8));
+            if ((team >= 0 && team < GPM2_RACE_TEAM_COUNT &&
+                 gpm2_input.team_records[team][GPM2_TEAM_RECORD_CONTROLLED] == 1) ||
+                (int8_t)gpm2_input.race_cars[car][0x7e] > 100) {
+                if (gpm2_input.race_cars[car][0x7e] != 7) {
+                    marked++;
+                }
+                gpm2_input.race_cars[car][0x7e] = 7;
+            }
+        }
+        gpm2_input_tracef("race_weekend_raceinit byte66dc37=1 cars=39 marked=%d target=FUN_004952d0 controlled=1", marked);
     } else {
+        gpm2_input_tracef("race_weekend_practicesetup target=FUN_00489800 controlled=1");
+    }
+    gpm2_input.word66d26a = 0;
+    gpm2_input.word67d830 = gpm2_input.word66d26a;
+    gpm2_input_tracef("race_weekend_prepare FUN_00486220 controlled=1");
+    if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
+        gpm2_input_tracef("race_weekend_bit3_prepare target=FUN_00487180 controlled=1");
+    }
+    {
+        int32_t seat = 0;
+        int32_t team = (int32_t)(int16_t)gpm2_input.word638cf0;
+        int32_t focused;
+        gpm2_input.word67db2c = 0;
+        focused = gpm2_race_team_car_resolution(gpm2_input.race_cars, seat, team,
+                                                (int16_t)gpm2_input.word645d00);
+        gpm2_input.word645d00 = (uint16_t)focused;
+        gpm2_input.byte661100 = 9;
+        gpm2_input_tracef("race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=%d team=%d car=%d byte661100=9",
+                          seat, team, focused);
+    }
+    if (arg != 8) {
+        if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
+            gpm2_input_tracef("race_weekend_bit3_entry target=FUN_00523130 controlled=1");
+        } else {
+            gpm2_input_tracef("race_weekend_session_wait FUN_00523150 controlled=1");
+        }
         gpm2_input_tracef("race_weekend_orchestrate target=FUN_0050add0 arg=%d genuine=1", arg == 1 ? 1 : 0);
         gpm2_boot_session_orchestrator(arg == 1 ? 1 : 0);
     }
