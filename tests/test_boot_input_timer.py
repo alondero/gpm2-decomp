@@ -2497,6 +2497,10 @@ def test_menu9_row0_dispatch(boottrace_process):
     post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
     lines = wait_for_trace(TRACE, "menu9_row0_finalize", process)
+    # The finalize marker is written before the draw/redraw lines it triggers;
+    # waiting on the redraw line itself keeps the capture complete instead of
+    # racing the wall-clock write order.
+    lines = wait_for_trace(TRACE, "control_redraw index=13 type=10", process)
     assert_ordered(
         lines,
         [
@@ -2545,6 +2549,7 @@ def test_menu9_row1_staff_screen(boottrace_process):
     process, hwnd = boottrace_process
     open_menu9_row(process, hwnd, 1)
     lines = wait_for_trace(TRACE, "menu9_row1_finalize", process)
+    lines = wait_for_trace(TRACE, "control_redraw index=13 type=10", process)
     assert_ordered(
         lines,
         [
@@ -4201,6 +4206,125 @@ def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):
     assert any("race_manual_release52f410 car=0 seat=0 team=0" in line for line in lines), lines[-80:]
     assert any("race_manual_release52f410 car=1 seat=1 team=0" in line for line in lines), lines[-80:]
     assert any("race_release tick=17 seat=0 team=1 car=3" in line for line in lines), lines[-20:]
+
+
+def test_manual_player_release_networkhead_packet_replaces_local_release(boot_exe):
+    """Oracle head lane at 0x52f41c-0x52f462: with both network dwords
+    nonzero the manual release emits the type-0x39 packet carrying the seat
+    and team bytes and returns before any local processing - no positioning,
+    no validation, no control redraw."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_NETWORK"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+        lines = wait_for_trace(TRACE, "race_manual_release52f410_networkhead", process, timeout=10)
+        # The packet bytes mirror the harness flat focus state under the network
+        # override; the oracle-ordering evidence is the lane firing with no local
+        # release processing after it.
+        assert any(
+            "race_manual_release52f410_networkhead FUN_00506c40 id=0x39 arg=(0,0xfc,0,payload,2) seat=0 team=1 controlled=send" in line
+            for line in lines
+        ), lines[-60:]
+        assert not any("race_manual_release52f410 car=" in line for line in lines), lines[-60:]
+        assert not any("race_manual_release52fb30_validation" in line for line in lines), lines[-60:]
+    finally:
+        if process.poll() is None:
+            try:
+                user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                process.wait(timeout=3)
+            except Exception:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+
+
+def test_manual_player_release_networktail_forwards_action(boot_exe):
+    """Oracle tail lane at 0x52fab6-0x52fae5: with network active but the team
+    dword clear, positioning is followed by the genuine FUN_00532960 gate
+    evaluation for the code-0x74 action before the control redraw. In the
+    flat state the gate forwards genuinely because freeze word 0x66d40a is nonzero
+    in a running session, producing one composed send."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_NETWORK"] = "0"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 470, 440)
+        post_mouse(hwnd, WM_LBUTTONUP, 470, 440)
+        lines = wait_for_trace(TRACE, "race_manual_release52f410_networktail", process, timeout=10)
+        assert any(
+            "race_manual_release52f410 car=0 seat=0 team=0 state=0x85 positioning=1 genuine=1" in line
+            for line in lines
+        ), lines[-60:]
+        tail_index = next(
+            index for index, line in enumerate(lines)
+            if "race_manual_release52f410_networktail FUN_00532960 code=0x74 car=0" in line
+        )
+        positioning_index = next(
+            index for index, line in enumerate(lines)
+            if "race_manual_release52f410 car=0 seat=0" in line
+        )
+        controls_index = next(
+            index for index, line in enumerate(lines)
+            if "race_release_controls484bc0 car=0" in line
+        )
+        assert positioning_index < tail_index < controls_index, (
+            positioning_index, tail_index, controls_index)
+        assert "forward=1 sends=1" in lines[tail_index], lines[tail_index]
+    finally:
+        if process.poll() is None:
+            try:
+                user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                process.wait(timeout=3)
+            except Exception:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
 
 
 def test_manual_player_release_control_sends_focused_car_out(boot_exe):

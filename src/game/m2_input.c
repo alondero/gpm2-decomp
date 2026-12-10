@@ -12816,6 +12816,19 @@ static void gpm2_boot_race_session_setup(void) {
             }
         }
     }
+    {
+        /* Harness seam: network state is normally established by the network
+         * game setup, which is outside the single-player boot path. The
+         * override lets executable tests prove the genuine network-lane
+         * gating in the manual release composition. */
+        const char *network_env = getenv("GPM2_BOOT_TEST_NETWORK");
+        if (network_env != 0 && network_env[0] != 0) {
+            gpm2_input.dword57b2ee = 1;
+            gpm2_input.dword57b2e6 = (uint32_t)atoi(network_env);
+            gpm2_input_tracef("network_state test_override dword57b2ee=1 dword57b2e6=%u",
+                              gpm2_input.dword57b2e6);
+        }
+    }
     memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
     memset(gpm2_input.race_incident_bytes, 0, sizeof(gpm2_input.race_incident_bytes));
     memset(gpm2_input.race_radio_log646080, 0, GPM2_RACE_RADIO_LOG_SLOT_SIZE*10);
@@ -15086,6 +15099,19 @@ static void gpm2_boot_session_hub_action(void) {
     }
     if (session_case == 0x21) {
         int32_t focused = (int16_t)gpm2_input.word645d00;
+        /* Oracle head lane at 0x52f41c-0x52f462: when both network dwords are
+         * nonzero the function emits the type-0x39 packet carrying the seat
+         * and team bytes and returns before any local processing - the
+         * release is performed by the receiving machines. FUN_00506c40
+         * remains a counted network-send boundary. */
+        if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 != 0) {
+            uint8_t release_packet[2];
+            release_packet[0] = (uint8_t)gpm2_input.word67db2c;
+            release_packet[1] = (uint8_t)gpm2_input.word638cf0;
+            gpm2_input_tracef("race_manual_release52f410_networkhead FUN_00506c40 id=0x39 arg=(0,0xfc,0,payload,2) seat=%u team=%u controlled=send",
+                              (unsigned)release_packet[0], (unsigned)release_packet[1]);
+            return;
+        }
         if (focused >= 0 && focused < GPM2_RACE_CAR_COUNT &&
             (uint8_t)gpm2_input.byte66dc37 != 5u) {
             uint8_t *car = gpm2_input.race_cars[focused];
@@ -15150,6 +15176,27 @@ static void gpm2_boot_session_hub_action(void) {
                                       (gpm2_input.race_cars[positioning_out.resolved_car][6] |
                                        (gpm2_input.race_cars[positioning_out.resolved_car][7] << 8)) : -1,
                                   positioning_result);
+                /* Oracle tail lane at 0x52fab6-0x52fae5: after positioning,
+                 * when the network-active dword is set but the team dword is
+                 * clear, the genuine FUN_00532960 gate forwards the code-0x74
+                 * action. The gate backing is oracle-exact: freeze word
+                 * 0x66d40a, session byte 0x66dc37, flags word 0x66e508. */
+                if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 == 0) {
+                    gpm2_race_action_forward_in_t action_in;
+                    gpm2_race_action_forward_out_t action_out;
+                    int32_t forward_result;
+                    memset(&action_in, 0, sizeof(action_in));
+                    action_in.network_mode = (uint32_t)gpm2_input.dword57b2ee;
+                    action_in.freeze_word = (int16_t)gpm2_input.byte66d40a;
+                    action_in.session_kind = (uint8_t)gpm2_input.byte66dc37;
+                    action_in.network_flags = gpm2_input.word66e508;
+                    action_in.car_records = &gpm2_input.race_cars[0][0];
+                    action_in.car_count = GPM2_RACE_CAR_COUNT;
+                    forward_result = gpm2_race_action_forward(0, 0, 0x74, focused, 0,
+                                                              &action_in, &action_out);
+                    gpm2_input_tracef("race_manual_release52f410_networktail FUN_00532960 code=0x74 car=%d forward=%d sends=%d",
+                                      focused, forward_result, action_out.message.send_calls);
+                }
                 gpm2_boot_race_release_controls484bc0(focused);
                 gpm2_boot_race_redraw482840(0x80, 1);
                 {
