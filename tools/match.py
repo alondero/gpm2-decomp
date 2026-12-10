@@ -452,6 +452,9 @@ def source_files():
 
 def find_source(va):
     pattern = re.compile(r"_%08x\s*\(" % va, re.I)
+    conventional = SRC / ("fn_%08x.c" % va)
+    if conventional.exists() and pattern.search(conventional.read_text(encoding="utf-8", errors="replace")):
+        return conventional
     for path in source_files():
         if pattern.search(path.read_text(encoding="utf-8", errors="replace")):
             return path
