@@ -2423,41 +2423,75 @@ def test_menu9_row0_dispatch(boottrace_process):
             "menu9_row0 target=FUN_004e3460",
             "menu9_row0_write dword69c994=0",
             "menu9_row0_init FUN_0044e0e0 draw=0x4e3510 action=0x4e46f0 fallback=FUN_0040bd00",
+            "control_create index=1 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
             "menu9_row0_create key=1 x=570 y=409 image=0x400d",
+            "control_create index=3 type=1 id=0 left=430 top=409 right=490 bottom=453 key=16421",
             "menu9_row0_create key=3 x=430 y=409 image=0x4025",
+            "menu9_row0_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
+            "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu9_row0_finalize target=FUN_0044ead0",
+            "menu9_row0_draw FUN_004e3510 controlled=1",
+            "control_redraw index=1 type=1 flags=4 sprite=1 image=1",
+            "control_redraw index=13 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
         ],
     )
 
 
 
 
-def test_menu9_rows12_staff_screens(boottrace_process):
-    """FUN_004df7b0 and FUN_004de950 rows one and two execute their genuine
-    entries: row one zeroes dword 0x69c994 and creates the personnel-layout
-    control trio, row two copies dword 0x6e8ed0 and builds the seventeen-key
-    accelerator table. Control nine sits at x 565-625 y 396-440."""
-    process, hwnd = boottrace_process
+def open_menu9_row(process, hwnd, row):
     reach_main_interface_after_quick_start(process, hwnd)
-    for row, needle in ((1, "menu9_row1_finalize"), (2, "menu9_row2_rows")):
-        post_mouse(hwnd, WM_MOUSEMOVE, 595, 415)
-        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 415)
-        lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
-        dd = [l for l in lines if 'dropdown_ready' in l and 'menu=9' in l]
-        parts = dd[-1].rsplit('x=', 1)[1]
-        xpos = int(parts.split()[0]) + 10
-        ypos = int(parts.split('y=')[1].split()[0]) + 8
-        post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos + row * 16)
-        post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos + row * 16)
-        post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos + row * 16)
-        lines = wait_for_trace(TRACE, needle, process)
+    post_mouse(hwnd, WM_MOUSEMOVE, 595, 415)
+    post_mouse(hwnd, WM_LBUTTONDOWN, 595, 415)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_ready", process)
+    dd = [l for l in lines if 'dropdown_ready' in l and 'menu=9' in l]
+    parts = dd[-1].rsplit('x=', 1)[1]
+    xpos = int(parts.split()[0]) + 10
+    ypos = int(parts.split('y=')[1].split()[0]) + 8 + row * 16
+    post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
+    post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
+
+
+def test_menu9_row1_staff_screen(boottrace_process):
+    """FUN_004df7b0 executes its genuine entry control population, the
+    unconditional index-three FUN_0044fe20 mark, the icon strip and direct
+    screen activation."""
+    process, hwnd = boottrace_process
+    open_menu9_row(process, hwnd, 1)
+    lines = wait_for_trace(TRACE, "menu9_row1_finalize", process)
     assert_ordered(
         lines,
         [
             "menu9_row1 target=FUN_004df7b0",
             "menu9_row1_write dword69c994=0",
             "menu9_row1_init FUN_0044e0e0 draw=0x4df870 action=0x4e0580 fallback=FUN_0040bd00",
+            "control_create index=1 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
             "menu9_row1_create key=1 x=570 y=409 image=0x400d",
-            "menu9_row1_finalize",
+            "control_create index=3 type=1 id=0 left=430 top=409 right=490 bottom=453 key=16421",
+            "control_mark44fe20 index=3 redraw=0 flags=3",
+            "menu9_row1_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu9_row1_finalize target=FUN_0044ead0",
+            "menu9_row1_draw FUN_004df870 controlled=1",
+            "control_redraw index=13 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
+        ],
+    )
+
+
+def test_menu9_row2_staff_screen(boottrace_process):
+    """FUN_004de950 row two copies dword 0x6e8ed0 and builds the seventeen-key
+    accelerator table. Control nine sits at x 565-625 y 396-440."""
+    process, hwnd = boottrace_process
+    open_menu9_row(process, hwnd, 2)
+    lines = wait_for_trace(TRACE, "menu9_row2_rows", process)
+    assert_ordered(
+        lines,
+        [
             "menu9_row2 target=FUN_004de950",
             "menu9_row2_write copy6dc704=",
             "menu9_row2_init FUN_0044e0e0 draw=0x4deaa0 action=0x4ded40 fallback=FUN_0040bd00",

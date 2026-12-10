@@ -1,9 +1,9 @@
 # Next session
 
-All car-menu rows two through six, Car Internals, Car Externals, the main interface, the shared team-menu staff screen and the non-session-type-10 race-screen branch now run genuine `FUN_004508f0` icon-strip creation. Entry-time `FUN_0044ead0(0)` activation is genuine for the main interface, team-menu staff screen and car-menu rows two/three/five/six. Cursor-wrapped `FUN_0044ea90` activation is genuine for Car Internals, Car Externals, car-menu row four and the car navigation redraw paths. Race-announcement fixture cycling and main-interface control twelve now finish through genuine direct screen activation. `FUN_0044fe20` is genuine and executable-proven for zero and nonzero difficulty.
+All car-menu rows two through six, Car Internals, Car Externals, the main interface, the shared team-menu staff screen, the non-session-type-10 race-screen branch and menu-nine rows zero/one now run genuine `FUN_004508f0` icon-strip creation. Entry-time `FUN_0044ead0(0)` activation is genuine for the main interface, team-menu staff screen, car-menu rows two/three/five/six and menu-nine rows zero/one. Cursor-wrapped `FUN_0044ea90` activation is genuine for Car Internals, Car Externals, car-menu row four and the car navigation redraw paths. Race-announcement fixture cycling and main-interface control twelve finish through genuine direct screen activation. `FUN_0044fe20` is genuine and executable-proven for zero/nonzero difficulty and the menu-nine row-one unconditional mark.
 
 ## Next milestone-6 target
 
-The remaining direct `FUN_0044ead0` sites are screen-entry skeletons in menu7/menu9/menu10 plus composite team-menu row-four tail work. These need genuine control registration/creation before activation can be truthful. Alternatively decode the remaining conditional player-message `FUN_0044fe20` path. Write the failing executable test first.
+Use the byte-pinned nine-argument `FUN_0044e240` calls to propagate genuine entry control populations and activation through menu-nine rows two/three, then menu-ten rows zero through two and menu-seven row one. Write the failing executable test first; genuinely populated screens are interactive, so keep multi-row tests in separate boot processes unless a genuine back path exists.
 
 Before handoff run `python tools/verify.py --fast`, update `PROGRESS.html`, refresh this file, commit, and push.

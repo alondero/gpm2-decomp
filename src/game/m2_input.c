@@ -8341,10 +8341,28 @@ static void gpm2_boot_menu4_dispatch(int32_t row) {
     }
 }
 
+static void gpm2_boot_menu9_row0_draw(void) {
+    gpm2_input_tracef("menu9_row0_draw FUN_004e3510 controlled=1");
+}
+
+static void gpm2_boot_menu9_row1_draw(void) {
+    gpm2_input_tracef("menu9_row1_draw FUN_004df870 controlled=1");
+}
+
+static void gpm2_boot_menu9_row0_action(void) {
+    gpm2_input_tracef("menu9_row0_action FUN_004e46f0 active=%d controlled=1", gpm2_input.active_control);
+}
+
+static void gpm2_boot_menu9_row1_action(void) {
+    gpm2_input_tracef("menu9_row1_action FUN_004e0580 active=%d controlled=1", gpm2_input.active_control);
+}
+
 /* FUN_004d71d0 - the menu-nine personnel dispatcher. The prelude copies dword
  * 0x6e8ed0 to 0x6dc704 and formats three resource strings through FUN_00403340;
  * four rows enter FUN_004e3460/FUN_004df7b0/FUN_004de950/FUN_004d7290 through
- * the byte-pinned jump table at 0x4d7276 - all controlled screen depth. */
+ * the byte-pinned jump table at 0x4d7276. Rows zero and one have genuine
+ * registration, control creation, icon-strip and activation tails; deeper draw
+ * and action behavior remains controlled. */
 static void gpm2_boot_menu9_dispatch(int32_t row) {
     gpm2_input_tracef("menu9_dispatch FUN_004d71d0 row=%d", row);
     gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
@@ -8361,11 +8379,21 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
         gpm2_input_tracef("menu9_row0 target=FUN_004e3460");
         gpm2_input.dword69c994 = (int32_t)gpm2_input.word6dc7e0;
         gpm2_input_tracef("menu9_row0_write dword69c994=%d", gpm2_input.dword69c994);
+        int32_t index;
         gpm2_input_tracef("menu9_row0_init FUN_0044e0e0 draw=0x4e3510 action=0x4e46f0 fallback=FUN_0040bd00");
-        gpm2_input_tracef("menu9_row0_create key=1 x=570 y=409 image=0x400d");
-        gpm2_input_tracef("menu9_row0_create key=5 x=500 y=409 image=0x4027");
-        gpm2_input_tracef("menu9_row0_create key=3 x=430 y=409 image=0x4025");
-        gpm2_input_tracef("menu9_row0_finalize target=FUN_0044ead0 controlled=1");
+        gpm2_input_control_init(gpm2_boot_menu9_row0_draw, "FUN_004e3510",
+                                gpm2_boot_menu9_row0_action, "FUN_004e46f0",
+                                gpm2_input_noop, "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu9_row0_create key=1 x=570 y=409 image=0x400d index=%d", index);
+        index = gpm2_input_control_create_core(0, "", 500, 409, 0, 0x4027, 0, 5, 0);
+        gpm2_input_tracef("menu9_row0_create key=5 x=500 y=409 image=0x4027 index=%d", index);
+        index = gpm2_input_control_create_core(0, "", 430, 409, 0, 0x4025, 0, 3, 0);
+        gpm2_input_tracef("menu9_row0_create key=3 x=430 y=409 image=0x4025 index=%d", index);
+        gpm2_input_tracef("menu9_row0_finish FUN_004508f0 y=21 flags=0");
+        gpm2_input_control_setup4508f0(0x15, 0);
+        gpm2_input_tracef("menu9_row0_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
     } else if (row == 1) {
         /* FUN_004df7b0 staff screen entry: zeroes dword 0x69c994, registers
          * draw 0x4df870 action 0x4e0580 with fallback FUN_0040bd00 (no
@@ -8377,11 +8405,22 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
         gpm2_input_tracef("menu9_row1 target=FUN_004df7b0");
         gpm2_input.dword69c994 = 0;
         gpm2_input_tracef("menu9_row1_write dword69c994=0");
+        int32_t index;
         gpm2_input_tracef("menu9_row1_init FUN_0044e0e0 draw=0x4df870 action=0x4e0580 fallback=FUN_0040bd00");
-        gpm2_input_tracef("menu9_row1_create key=1 x=570 y=409 image=0x400d");
-        gpm2_input_tracef("menu9_row1_create key=5 x=500 y=409 image=0x4027");
-        gpm2_input_tracef("menu9_row1_create key=3 x=430 y=409 image=0x4025");
-        gpm2_input_tracef("menu9_row1_finalize target=FUN_0044ead0 controlled=1");
+        gpm2_input_control_init(gpm2_boot_menu9_row1_draw, "FUN_004df870",
+                                gpm2_boot_menu9_row1_action, "FUN_004e0580",
+                                gpm2_input_noop, "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu9_row1_create key=1 x=570 y=409 image=0x400d index=%d", index);
+        index = gpm2_input_control_create_core(0, "", 500, 409, 0, 0x4027, 0, 5, 0);
+        gpm2_input_tracef("menu9_row1_create key=5 x=500 y=409 image=0x4027 index=%d", index);
+        index = gpm2_input_control_create_core(0, "", 430, 409, 0, 0x4025, 0, 3, 0);
+        gpm2_input_tracef("menu9_row1_create key=3 x=430 y=409 image=0x4025 index=%d", index);
+        gpm2_input_control_mark44fe20(3, 0);
+        gpm2_input_tracef("menu9_row1_finish FUN_004508f0 y=21 flags=0");
+        gpm2_input_control_setup4508f0(0x15, 0);
+        gpm2_input_tracef("menu9_row1_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
     } else if (row == 2) {
         /* FUN_004de950 staff screen entry: a seventeen-entry key table of
          * digits 0x30-0x39 then qwerty row keys 0x71/0x77/0x65/0x72/0x74/
