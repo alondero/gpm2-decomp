@@ -3279,6 +3279,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_weekend_grid_placement gate=0 cars=39 car0pos=4342 car0xy=125,145 car0head=2 car0delta=-4 car1xy=122,134 genuine=1",
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_eligibility eligible=26 rejected=13 car0state=0 car0part=0 car1part=0 car2state=142 car2part=100 genuine=1",
+            "race_seat_mapping result=1 teams=13 rotations=39 writes=39 team0=0,1,-1 genuine=FUN_00526e60",
             "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-513 target=FUN_004952d0 genuine=1",
             "race_weekend_prepare FUN_00486220 controlled=1",
             "race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=0 team=0 car=0 byte661100=9 genuine=1",
@@ -3291,6 +3292,9 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
     )
     text = "\n".join(lines)
     assert text.count("race_weekend FUN_00480000 arg=4") == 1
+    assert "race_session_baseline" not in text
+    assert "race_participation_setup" not in text
+    assert "race_session_race_init applied=1 active=26" in text
 
 
 def test_session_accept_cash_warning_native_dialog(boot_exe, tmp_path):
@@ -4291,7 +4295,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert "pcx411de0 file=im0012_2.pcx result=1 rows=459 width=640 decode=1 repaint=0" in joined
     assert "formation_timer_register FUN_0051c0e0 divisor=15" in joined
     assert sum("race_release tick=" in line for line in lines) >= 26
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
+    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=4" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
@@ -4307,7 +4311,8 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         lines,
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=0 team=1 table=0x6b1ca0",
+            "formation_timer_restore FUN_0049d850 x=50 y=360 width=580 height=26",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=2 x=100 y=350 driver=4 team=2 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )
@@ -4328,7 +4333,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
             "formation_assets file=tinycars.edy bytes=0x5a68",
             "formation_prepare FUN_005117d0 order_helper=FUN_00511670(6) writes=13 value_stride=5 controlled_order=0 order=11,6,12,7,8,10,9,5,3,4,1,2,0",
             "formation_gridseed FUN_00487f10 controlled=1",
-            "formation_start FUN_0051bd00 team=0 seat=0 participation=0",
+            "formation_start FUN_0051bd00 team=0 seat=0 participation=3",
             "player_message_prepare FUN_00513600 first=0 second=0 third=1 group=0 display=0 helper489940=1 mirror54dfcc=0 mirror54dfc4=0 mirror54dfc0=1 byte511=0 genuine=1",
             "formation_begin FUN_005131c0 team=0 seat=0 resets=3 branch=FUN_00513690_direct detailed=1",
         ],
@@ -4403,8 +4408,28 @@ def drive_to_formation_dialog(process, hwnd):
     import time as _time
     for _ in range(2):
         press_enter(hwnd, 0.3)
-    for _ in range(3):
+    for session_index in range(3):
         start_running_session(process, hwnd)
+        if session_index == 1:
+            player_messages_seen = 0
+            if TRACE.exists():
+                player_messages_seen = TRACE.read_text(encoding="latin-1").count(
+                    "player_message_screen FUN_00513690 entry")
+            for _ in range(30):
+                for _ in range(600):
+                    post_key(hwnd, 0x113, 1)
+                _time.sleep(0.15)
+                if TRACE.exists():
+                    pump_text = TRACE.read_text(encoding="latin-1")
+                    message_count = pump_text.count("player_message_screen FUN_00513690 entry")
+                    while message_count > player_messages_seen:
+                        press_enter(hwnd, 0.1)
+                        press_enter(hwnd, 0.1)
+                        player_messages_seen += 1
+                    if "count=26" in pump_text:
+                        break
+            else:
+                pytest.fail("timed out pumping qualifying to the complete 26-car table")
         end_running_session_ok(process, hwnd)
         _time.sleep(0.2)
     wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
@@ -4435,14 +4460,13 @@ def test_player_message_genuine_pit_strategy_path(boottrace_process):
     import time as _time
     process, hwnd = boottrace_process
     drive_to_formation_dialog(process, hwnd)
+    ready_before_action = trace_lines(TRACE).count("race_session_ready ticks=active")
     press_enter(hwnd)
     lines = wait_for_trace(TRACE, "player_message_screen FUN_00513690 entry copy606=1", process)
     joined = chr(10).join(lines)
     assert "player_message_compressed_continue" not in joined
-    # The oracle performs no session sim start in the initial formation
-    # action: exactly three session starts exist so far, one for each
-    # completed session type.
-    assert joined.count("race_session_ready ticks=active") == 3
+    # The oracle performs no session sim start in the initial formation action.
+    assert joined.count("race_session_ready ticks=active") == ready_before_action
     # Lane row clicks dispatch the genuine case-six state machine; whether
     # the assign or select branch fires depends on the lane command bytes.
     post_mouse(hwnd, WM_MOUSEMOVE, 140, 230)
@@ -4459,7 +4483,7 @@ def test_player_message_genuine_pit_strategy_path(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, 300, 120)
     post_mouse(hwnd, WM_LBUTTONDOWN, 300, 120)
     post_mouse(hwnd, WM_LBUTTONUP, 300, 120)
-    lines = wait_for_trace_count(TRACE, "player_message_screen FUN_00513690 entry copy606=1", 2, process)
+    lines = wait_for_trace(TRACE, "player_message_case2_commit", process)
     joined = chr(10).join(lines)
     assert "player_message_case2_commit" in joined
     assert "player_message_case2_navigate nextseat=1 genuine=1" in joined
@@ -4739,8 +4763,8 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
         assert sorted_active and int(sorted_active.group(1)) == 26, first_order
         assert "count67d82c=26 overtake638a32=0" in first_order, first_order
 
-        assert "race_session_baseline result=1 cars=39 car0input=665 genuine=FUN_00488930" in text, "FUN_00488930 baseline car field initialization did not run"
-        assert "race_participation_setup eligible=26 rejected=13 missing_driver=3 car0driver=22 car3driver=0 genuine=FUN_00489540" in text, "genuine participation/driver population did not run"
+        assert "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39" in text, "FUN_00488930 baseline car field initialization did not run"
+        assert "race_weekend_eligibility eligible=26 rejected=13" in text, "genuine participation/driver population did not run"
         assert "race_session_race_init applied=1 active=26 inactive=13" in text, "FUN_00486220 race initialization did not run"
         assert "race_state0f_transition" in text, "formation state 0x0f never reached driving state 8 through the movement tile tail"
         assert "race_collision_interaction flag=1" in text, "live collision scanning never received the genuine DAT_0066d40a interaction gate"

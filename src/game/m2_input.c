@@ -12643,7 +12643,6 @@ static void gpm2_boot_race_session_setup(void) {
         gpm2_input.race_player_team_control_bytes[index] =
             gpm2_input.team_records[index][GPM2_TEAM_RECORD_CONTROLLED] == 1;
     }
-    memset(gpm2_input.race_cars, 0, sizeof(gpm2_input.race_cars));
     memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
     /* The grid order: 0x1a slots - the genuine 26-car field of thirteen
      * teams. Population order is a controlled seam pending the grid
@@ -12657,9 +12656,28 @@ static void gpm2_boot_race_session_setup(void) {
     {
         const char *mode_env = getenv("GPM2_BOOT_TEST_SESSION_MODE");
         if (mode_env != 0 && mode_env[0] != 0) {
-            gpm2_input.byte66dc37 = (uint32_t)atoi(mode_env);
+            uint32_t override_mode = (uint32_t)atoi(mode_env);
+            gpm2_input.byte66dc37 = override_mode;
             gpm2_input_tracef("write_session_type test_override byte66dc37=%d",
                               (int)gpm2_input.byte66dc37);
+            if (override_mode == 4u || override_mode == 5u) {
+                int32_t car_index;
+                int32_t slot = 0;
+                memset(gpm2_input.race_order_words, 0xff, sizeof(gpm2_input.race_order_words));
+                for (car_index = 0; car_index < GPM2_RACE_CAR_COUNT; car_index++) {
+                    gpm2_input.race_cars[car_index][0x502] = 0x27;
+                    gpm2_input.race_cars[car_index][0x503] = 0;
+                    if (gpm2_input.race_cars[car_index][0x514] < 8u &&
+                        slot < GPM2_RACE_GRID_SLOTS) {
+                        gpm2_input.race_cars[car_index][0x502] = (uint8_t)slot;
+                        gpm2_input.race_cars[car_index][0x503] = 0;
+                        gpm2_input.race_order_words[slot] = (int16_t)car_index;
+                        slot++;
+                    }
+                }
+                gpm2_input_tracef("write_session_type test_override_grid eligible_slots=%d",
+                                  slot);
+            }
         }
     }
     memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
@@ -12752,98 +12770,6 @@ static void gpm2_boot_race_session_setup(void) {
                 rec[0x83] = (uint8_t)(genuine_perf[steam][sseat][2] >> 8);
             }
         }
-    }
-    /* FUN_00488930 per-car baseline field initialization. The shell has
-     * already populated the oracle-captured setup-table inputs used at
-     * +0x576; driver resolution, physical placement and eligibility remain
-     * composed by their own genuine boundaries below. */
-    {
-        gpm2_race_session_baseline_out_t baseline_out;
-        int32_t baseline_result = gpm2_race_session_baseline_fields488930(
-            gpm2_input.race_cars, &gpm2_input.table6b4780[0][0][0], 0,
-            gpm2_input.current_race_record[0], &baseline_out);
-        gpm2_input_tracef("race_session_baseline result=%d cars=%d car0input=%d genuine=FUN_00488930",
-                          baseline_result, baseline_out.cars_processed,
-                          (int16_t)(gpm2_input.race_cars[0][0x576] |
-                                    (gpm2_input.race_cars[0][0x577] << 8)));
-    }
-    /* Records 0-38 are three seats for each of the thirteen racing teams.
-     * Driver resolution now uses the genuine FUN_004417d0 scan over the
-     * initialized career database, and participation uses the byte-pinned
-     * FUN_00489540 predicate over team, driver and component availability.
-     * The starting-grid assignment order itself remains a controlled seam
-     * pending the qualifying/grid-order producer. */
-    {
-        int32_t participant_slot = 0;
-        int32_t eligible_count = 0;
-        int32_t rejected_count = 0;
-        int32_t missing_driver_count = 0;
-        int32_t map_team;
-        for (map_team = 0; map_team < GPM2_TEAM_RECORD_SLOTS; map_team++) {
-            gpm2_input.team_records[map_team][0xaf1] = 0xff;
-            gpm2_input.team_records[map_team][0xaf2] = 0xff;
-            gpm2_input.team_records[map_team][0xaf3] = 0xff;
-        }
-        for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
-            uint8_t *car = gpm2_input.race_cars[index];
-            int32_t team = index / 3;
-            int32_t seat = index % 3;
-            int32_t driver_scan = gpm2_driver_pair_scan(
-                &gpm2_input.driver_records[0][0], team, seat);
-            int16_t driver = (int16_t)(driver_scan != 0 ? driver_scan - 1 : -1);
-            int32_t eligible;
-            car[0x24] = (uint8_t)team;
-            car[0x25] = 0;
-            car[0x26] = (uint8_t)seat;
-            car[0x22] = (uint8_t)driver;
-            car[0x23] = (uint8_t)((uint16_t)driver >> 8);
-            if (driver == -1) {
-                missing_driver_count++;
-            }
-            eligible = gpm2_race_participation_eligibility489540(
-                gpm2_input.race_cars, index,
-                &gpm2_input.team_records[0][0],
-                &gpm2_input.driver_records[0][0],
-                &gpm2_input.component_table[0][0]);
-            if (eligible == 1) {
-                eligible_count++;
-                car[0x514] = 0;
-                car[0x502] = (uint8_t)participant_slot;
-                car[0x503] = 0;
-                participant_slot++;
-            } else {
-                rejected_count++;
-                car[0x514] = 100;
-                car[0x502] = 0;
-                car[0x503] = 0;
-                car[0x06] = 0x8e;
-                car[0x07] = 0;
-            }
-        }
-        {
-            gpm2_race_seat_mapping526e60_in_t seat_in;
-            gpm2_race_seat_mapping526e60_out_t seat_out;
-            memset(&seat_in, 0, sizeof(seat_in));
-            memset(&seat_out, 0, sizeof(seat_out));
-            seat_in.team_records = &gpm2_input.team_records[0][0];
-            seat_in.focus_car = -1;
-            {
-                int32_t seat_result = gpm2_race_seat_mapping526e60(
-                    gpm2_input.race_cars, &seat_in, &seat_out);
-                gpm2_input_tracef("race_seat_mapping result=%d teams=%d rotations=%d writes=%d team0=%d,%d,%d genuine=FUN_00526e60",
-                                  seat_result, seat_out.team_scans, seat_out.rotation_calls,
-                                  seat_out.seat_writes,
-                                  (int8_t)gpm2_input.team_records[0][0xaf1],
-                                  (int8_t)gpm2_input.team_records[0][0xaf2],
-                                  (int8_t)gpm2_input.team_records[0][0xaf3]);
-            }
-        }
-        gpm2_input_tracef("race_participation_setup eligible=%d rejected=%d missing_driver=%d car0driver=%d car3driver=%d genuine=FUN_00489540",
-                          eligible_count, rejected_count, missing_driver_count,
-                          (int16_t)(gpm2_input.race_cars[0][0x22] |
-                                    (gpm2_input.race_cars[0][0x23] << 8)),
-                          (int16_t)(gpm2_input.race_cars[3][0x22] |
-                                    (gpm2_input.race_cars[3][0x23] << 8)));
     }
     /* The genuine performance initialisation FUN_005235a0: stability
      * wear words, pace word, curve count and the gearbox curve build,
@@ -15549,6 +15475,24 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                                   car0state, gpm2_input.race_cars[0][0x514],
                                   gpm2_input.race_cars[1][0x514], car2state,
                                   gpm2_input.race_cars[2][0x514]);
+            }
+            {
+                gpm2_race_seat_mapping526e60_in_t seat_in;
+                gpm2_race_seat_mapping526e60_out_t seat_out;
+                memset(&seat_in, 0, sizeof(seat_in));
+                memset(&seat_out, 0, sizeof(seat_out));
+                seat_in.team_records = &gpm2_input.team_records[0][0];
+                seat_in.focus_car = -1;
+                {
+                    int32_t seat_result = gpm2_race_seat_mapping526e60(
+                        gpm2_input.race_cars, &seat_in, &seat_out);
+                    gpm2_input_tracef("race_seat_mapping result=%d teams=%d rotations=%d writes=%d team0=%d,%d,%d genuine=FUN_00526e60",
+                                      seat_result, seat_out.team_scans, seat_out.rotation_calls,
+                                      seat_out.seat_writes,
+                                      (int8_t)gpm2_input.team_records[0][0xaf1],
+                                      (int8_t)gpm2_input.team_records[0][0xaf2],
+                                      (int8_t)gpm2_input.team_records[0][0xaf3]);
+                }
             }
         }
     }
