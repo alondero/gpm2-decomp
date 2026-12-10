@@ -4969,7 +4969,7 @@ def test_calendar_arrow_key_navigation(boottrace_process):
         "byte715074=2" in l for l in lines)
     post_key(hwnd, WM_KEYDOWN, 0x28)
     post_key(hwnd, WM_KEYUP, 0x28)
-    lines = wait_for_trace(TRACE, "game_advance_down counter=0", process)
+    lines = wait_for_trace(TRACE, "game_advance_highlight_write dword715404=0", process)
     assert_ordered(
         lines,
         [
@@ -6531,11 +6531,11 @@ def test_car_menu_row4_entry_population(boottrace_process):
             "car_menu_row4_row key=119 x=200 y=386",
             "car_menu_row4_row key=101 x=420 y=386",
             "car_menu_row4_driver row=0 FUN_004417d0 result=23 driver=22",
-            "car_menu_row4_driver_name row=0 driver=22 target=FUN_00414580 controlled=1",
+            "car_menu_row4_driver_helmet row=0 driver=22 FUN_00414580 result=22",
             "car_menu_row4_driver row=1 FUN_004417d0 result=24 driver=23",
-            "car_menu_row4_driver_name row=1 driver=23 target=FUN_00414580 controlled=1",
+            "car_menu_row4_driver_helmet row=1 driver=23 FUN_00414580 result=23",
             "car_menu_row4_driver row=2 FUN_004417d0 result=6 driver=5",
-            "car_menu_row4_driver_name row=2 driver=5 target=FUN_00414580 controlled=1",
+            "car_menu_row4_driver_helmet row=2 driver=5 FUN_00414580 result=28",
             "car_menu_row4_finish FUN_004508f0 y=21 flags=0",
             "control_setup4508f0_icon slot=0 id=201 x=0 y=21 state=0 mode=1 flags=4",
             "control_setup4508f0_icon slot=9 id=242 x=180 y=21 state=82 mode=83 flags=4",

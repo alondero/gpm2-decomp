@@ -410,6 +410,7 @@ typedef struct {
     uint8_t row4_slottype_records[14 * 3704];
     uint32_t row5_scan_matches[24];
     int32_t dword680f60;
+    int32_t row4_driver680f70[3];
     int32_t dword68118c;
     int32_t dword6909e0;
     int32_t dword68040c_partdetail;
@@ -7201,10 +7202,12 @@ static void gpm2_boot_car_menu_row4_action(void) {
  * header controls, then three digit-keyed rows (resource 0x1bfb) and
  * three letter-keyed rows (resource 0x3ae0). A three-iteration loop reads
  * the team-strided byte at 0x69f61e and resolves the row driver through
- * FUN_004417d0: a nonzero result stores the decremented index and copies
- * the driver name through FUN_00414580 into 4,096-byte slots, while a
- * zero result hides the row's digit and letter controls. Flat career
- * state resolves zero, so all three row pairs are hidden. The finish
+ * FUN_004417d0: a nonzero result stores the decremented index in the
+ * three-entry dword table at 0x680f70, resolves the helmet image index
+ * through genuine FUN_00414580, then uses that index as the block number
+ * for the controlled 4,096-byte FUN_00403460 image read. A zero result
+ * hides the row's digit and letter controls. Genuine career state
+ * resolves drivers in the executable shell. The finish
  * chain ends at FUN_0044ea90 — unlike the sibling screens there is no
  * FUN_004e06a0 finalize. */
 static void gpm2_boot_car_menu_row4_entry(void) {
@@ -7271,8 +7274,18 @@ static void gpm2_boot_car_menu_row4_entry(void) {
             }
         }
         if (scan != 0) {
-            gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 result=%d driver=%d", row, scan, scan - 1);
-            gpm2_input_tracef("car_menu_row4_driver_name row=%d driver=%d target=FUN_00414580 controlled=1", row, scan - 1);
+            int32_t driver = scan - 1;
+            int32_t helmet;
+            gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 result=%d driver=%d", row, scan, driver);
+            gpm2_input.row4_driver680f70[row] = driver;
+            helmet = gpm2_driver_helmet_index414580(driver,
+                                                     &gpm2_input.driver_records[0][0],
+                                                     &gpm2_input.team_records[0][0],
+                                                     gpm2_input.word6dc7e0);
+            gpm2_input_tracef("car_menu_row4_driver_helmet row=%d driver=%d FUN_00414580 result=%d",
+                              row, driver, helmet);
+            gpm2_input_tracef("car_menu_row4_driver_image row=%d driver=%d helmet=%d size=4096 target=FUN_00403460 controlled=1",
+                              row, driver, helmet);
         } else {
             gpm2_input_tracef("car_menu_row4_driver row=%d FUN_004417d0 result=0", row);
             gpm2_input_control_flag_or1(row + 3, "car_menu_row4_control_flag");

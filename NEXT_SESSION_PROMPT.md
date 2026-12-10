@@ -1,9 +1,9 @@
 # Next session
 
-`FUN_004508f0` is now genuinely integrated for car-menu row four: career initialization seeds the oracle icon table/gate, and the finish creates the ten type-10 top-strip controls with oracle sprite pairs before the hit-test/reset tail.
+Car-menu row four now stores genuine driver indices and resolves helmet image block numbers through byte-pinned `FUN_00414580`; the 4,096-byte image block read remains the controlled boundary.
 
 ## Next milestone-6 target
 
-Propagate the genuine `FUN_004508f0` finish to the other car-menu/car-internals/car-externals call sites one tested screen at a time, watching for mouse-position-dependent timer-12 selection behavior. A parallel narrow target is the row-four `FUN_00414580` driver-name lookup, already byte-pinned as a record-offset helper but still controlled in the shell.
+Propagate genuine `FUN_004508f0` beyond row four one tested finish chain at a time, or implement the row-four `FUN_00403460` helmet-image block read if the source asset/path ownership can be established narrowly. Write the failing executable test first.
 
 Before handoff run `python tools/verify.py --fast`, update `PROGRESS.html`, refresh this file, commit, and push.
