@@ -3927,7 +3927,10 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # Oracle lane selection: word 0x67d9d6 is zero at race start,
                 # so the ordinary FUN_00518b90 asset-load lane runs before
                 # the FUN_00480420 session entry.
-                "race_start_lane word67d9d6=0 target=FUN_00518b90",
+                # FUN_00518b90 loads the six session asset files through real
+                # reads; lrgslide.edy is genuinely absent from the supplied
+                # assets and the oracle ignores the read result.
+                "race_start_lane word67d9d6=0 target=FUN_00518b90 tmprace=1 phasebut=1 general=1 racebutt=1 slidebar=1 carcrash=1 lrgslide=0 genuine=1",
                 "race_start_entry FUN_00480420",
                 "session_transition FUN_004a2080 target=FUN_004805b0 restore=1",
                 "session_palette_fade FUN_004a2100 target=FUN_004805b0 steps=0x16 decrement=0x0c",

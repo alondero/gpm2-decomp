@@ -255,6 +255,8 @@ typedef struct {
     int32_t dword693210;
     int32_t dword693214;
     uint8_t race_setup_table680f90[0x1f8];
+    uint8_t race_slidebar680420[0x120];
+    uint8_t race_carcrash661210[0x1a68];
     uint8_t race_setup_table6907e0[0x1f8];
     uint8_t race_setup_word_rows[GPM2_RACE_CAR_COUNT * 14];
     uint8_t race_setup_session_flags[4];
@@ -14255,7 +14257,30 @@ static void gpm2_boot_race_start_go(void) {
         gpm2_boot_menu_mode_branch52bcb0();
         return;
     }
-    gpm2_input_tracef("race_start_lane word67d9d6=0 target=FUN_00518b90 files=tmprace,phasebut,general,racebutt,slidebar,carcrash,lrgslide controlled=1");
+    /* FUN_00518b90 genuine: the ordinary lane loads the session asset files
+     * through the real file reads in oracle order - tmprace.edy and
+     * phasebut.edy into the dword-0x6e8ed0 backing (allocation index three),
+     * general.edy over the same base again (oracle overlap quirk),
+     * racebutt.edy into the dword-0x6f7350 backing (allocation index seven),
+     * slidebar.edy and carcrash.edy into the fixed bss backing, and
+     * lrgslide.edy into the dword-0x713cf0 backing plus 0x61a8 through the
+     * FUN_00518c50 tail. The oracle ignores the read results, so a missing
+     * file simply leaves zeroed backing. */
+    {
+        uint8_t *base6e8ed0 = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[3].pointer : 0;
+        uint8_t *base6f7350 = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[7].pointer : 0;
+        uint8_t *base713cf0 = gpm2_input.state != 0 ? (uint8_t *)gpm2_input.state->allocations[4].pointer : 0;
+        int32_t r_tmprace = base6e8ed0 != 0 ? gpm2_m3_read_file(gpm2_input.loader, "tmprace.edy", base6e8ed0, 0x3de0) : 0;
+        int32_t r_phasebut = base6e8ed0 != 0 ? gpm2_m3_read_file(gpm2_input.loader, "phasebut.edy", base6e8ed0 + 0x3de0, 0x2940) : 0;
+        int32_t r_general = base6e8ed0 != 0 ? gpm2_m3_read_file(gpm2_input.loader, "general.edy", base6e8ed0, 0x3de0) : 0;
+        int32_t r_racebutt = base6f7350 != 0 ? gpm2_m3_read_file(gpm2_input.loader, "racebutt.edy", base6f7350, 0x9c40) : 0;
+        int32_t r_slidebar = gpm2_m3_read_file(gpm2_input.loader, "slidebar.edy", gpm2_input.race_slidebar680420, 0x120);
+        int32_t r_carcrash = gpm2_m3_read_file(gpm2_input.loader, "carcrash.edy", gpm2_input.race_carcrash661210, 0x1a68);
+        int32_t r_lrgslide = base713cf0 != 0 ? gpm2_m3_read_file(gpm2_input.loader, "lrgslide.edy", base713cf0 + 0x61a8, 0xae) : 0;
+        gpm2_input_tracef("race_start_lane word67d9d6=0 target=FUN_00518b90 tmprace=%d phasebut=%d general=%d racebutt=%d slidebar=%d carcrash=%d lrgslide=%d genuine=1",
+                          r_tmprace, r_phasebut, r_general, r_racebutt,
+                          r_slidebar, r_carcrash, r_lrgslide);
+    }
     gpm2_input_tracef("race_start_entry FUN_00480420");
     gpm2_input.byte66d40a = 1;
     gpm2_boot_conditional_callback_4a2080(gpm2_boot_race_session_screen, "FUN_004805b0", 1);
