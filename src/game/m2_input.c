@@ -5278,7 +5278,8 @@ static void gpm2_boot_car_internals_populate(int32_t mode) {
     gpm2_input_tracef("car_internals_create index=%d key=0 x=67 y=58 image=87 flags=32768", index);
     index = gpm2_input_control_create_core(0, "", 570, 309, 4, 0x6c, 0, -11, 0);
     gpm2_input_tracef("car_internals_create index=%d key=108 x=570 y=309 image=-11", index);
-    gpm2_input_tracef("car_internals_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_internals_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_internals_activate FUN_0044ea90 arg=0 controlled=1");
     gpm2_input_tracef("car_internals_finalize FUN_004e06a0 arg=22 controlled=1");
     gpm2_input_tracef("car_internals_ready mode=11");
