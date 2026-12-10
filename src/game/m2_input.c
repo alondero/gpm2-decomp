@@ -14116,11 +14116,70 @@ static void gpm2_boot_race_startlight_tick(void) {
     }
 }
 
+/* FUN_0050bb50 seat rotation scan: starting from the initial seat the oracle
+ * rotates two to zero (otherwise incrementing), scans through genuine
+ * FUN_0050bbd0, carries the scan result into the next rotation and stops
+ * early when the result differs from the initial seat. */
+static int32_t gpm2_boot_seat_rotation_scan50bb50(int32_t team, int32_t initial) {
+    int32_t seat = initial;
+    int32_t index;
+    for (index = 0; index < 3; index++) {
+        int32_t result;
+        if (seat == 2) seat = 0;
+        else seat++;
+        result = gpm2_race_seat_scan50bbd0(gpm2_input.race_cars, team, seat);
+        seat = result;
+        if (initial != result) break;
+    }
+    return seat;
+}
+
+/* FUN_0050be40 focus resolution: rotate-scan the seats from seat two, carry
+ * the oracle focus/seat/team backing writes in order, seed the focus word
+ * with team times three and resolve the focused car through genuine
+ * FUN_004a1f20. */
+static void gpm2_boot_race_focus_resolve50be40(int32_t team) {
+    int32_t seat = gpm2_boot_seat_rotation_scan50bb50(team, 2);
+    int32_t focused;
+    gpm2_input.dword69c998 = (uint32_t)seat;
+    gpm2_input.word67db2c = (uint16_t)seat;
+    gpm2_input.dword69c994 = (uint32_t)team;
+    gpm2_input.word638cf0 = (uint16_t)team;
+    gpm2_input.word645d00 = (uint16_t)(team * 3);
+    focused = gpm2_race_team_car_resolution(gpm2_input.race_cars, seat, team,
+                                            (int16_t)gpm2_input.word645d00);
+    gpm2_input.word645d00 = (uint16_t)focused;
+    gpm2_input_tracef("race_focus_resolve50be40 team=%d seat=%d car=%d genuine=1",
+                      team, seat, focused);
+}
+
 static void gpm2_boot_race_start_go(void) {
     gpm2_input_tracef("race_start_go FUN_0050bcc0");
-    gpm2_input_tracef("race_start_prepare FUN_0050bd90 controlled=1");
-    gpm2_input_tracef("race_start_grid FUN_0050be40 controlled=1");
-    gpm2_input_tracef("race_start_state byte66d3bc=0 word66de62=0 byte66d260=0 byte67d82e=0 controlled=1");
+    /* FUN_0050bd90 genuine: in the single-player lane the team word copies
+     * word 0x6dc7e0 and the focus resolution runs for that team. The network
+     * lane (primary nonzero, secondary zero) resolves per player and caches
+     * the focus bytes at 0x646057; its lower transport backing remains a
+     * controlled boundary, so the lane is composition-only here. */
+    if (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 == 0) {
+        gpm2_input_tracef("race_start_prepare FUN_0050bd90 lane=network controlled_transport=1");
+        gpm2_input.word638cf0 = (uint16_t)gpm2_input.dword57b2e6;
+        gpm2_boot_race_focus_resolve50be40((int32_t)(uint16_t)gpm2_input.word638cf0);
+    } else {
+        gpm2_input.word638cf0 = gpm2_input.word6dc7e0;
+        gpm2_input_tracef("race_start_prepare FUN_0050bd90 lane=local team=%d genuine=1",
+                          (int16_t)gpm2_input.word638cf0);
+        gpm2_boot_race_focus_resolve50be40((int16_t)gpm2_input.word638cf0);
+    }
+    /* Oracle FUN_0050bcc0 then invokes FUN_0050be40(0) unconditionally at
+     * 0x50bcef-0x50bcf6, overwriting the resolution with team zero. */
+    gpm2_boot_race_focus_resolve50be40(0);
+    gpm2_input.word66d3bc = 0;
+    gpm2_input.word66de62 = 0;
+    gpm2_input.byte66d260 = 0;
+    gpm2_input.word67d82e = 0;
+    gpm2_input.dword6dc704 = gpm2_input.dword6e8ed0;
+    gpm2_input_tracef("race_start_state word66d3bc=0 word66de62=0 byte66d260=0 word67d82e=0 copy6dc704=%u genuine=1",
+                      gpm2_input.dword6dc704);
     gpm2_input_tracef("race_start_entry FUN_00480420");
     gpm2_input.byte66d40a = 1;
     gpm2_boot_conditional_callback_4a2080(gpm2_boot_race_session_screen, "FUN_004805b0", 1);

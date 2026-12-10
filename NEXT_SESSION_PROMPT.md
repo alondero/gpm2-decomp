@@ -1,6 +1,6 @@
 # Next session
 
-Milestone 6 remains in progress. Last verified work wired the two FUN_0052f410 network lanes with oracle-exact control flow: the head type-0x39 packet lane replaces local release when both network dwords are nonzero, and the post-positioning FUN_00532960 code-0x74 gate forwards genuinely (forward=1 sends=1 in a running session). Before that, the genuine FUN_00505030 notification window landed with all six call sites wired, and the qualifying pump was fixed to end at insertion saturation (deterministic formation grid: 25 rows, driver 22 on pole).
+Milestone 6 remains in progress. Last verified work made the FUN_0050bcc0 race start-go head genuine: the FUN_0050bd90 network/local lane gate, FUN_0050bb50 seat-rotation scan, FUN_0050be40 focus resolution (seat to dword 0x69c998/word 0x67db2c, team to dword 0x69c994/word 0x638cf0, FUN_004a1f20 car into word 0x645d00), the unconditional FUN_0050be40(0) quirk overwrite, and the four state writes plus dword 0x6dc704 copy. Before that, the two FUN_0052f410 network lanes were wired with oracle-exact control flow (head type-0x39 packet replaces local release when both network dwords are nonzero; post-positioning FUN_00532960 code-0x74 gate forwards genuinely). Remaining controlled inside FUN_0050bcc0: FUN_004076a0/FUN_0050c2f0/FUN_0052bcb0/FUN_00518b90 helpers and the type-0x73 network head send.
 
 ## Next milestone-6 target
 
