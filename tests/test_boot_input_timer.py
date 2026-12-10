@@ -2746,7 +2746,7 @@ def test_menu2_row4_lastrace_gate_flat(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
-    lines = wait_for_trace(TRACE, "menu2_row4", process)
+    lines = wait_for_trace(TRACE, "notify505030_window", process)
     assert_ordered(
         lines,
         [
@@ -2754,6 +2754,20 @@ def test_menu2_row4_lastrace_gate_flat(boottrace_process):
             "menu2_row4 gate=0 dialog=0x1b96/0x1b95 flags=0x30 notify=FUN_00505030 result=1",
         ],
     )
+    notify_lines = [l for l in lines if l.startswith("notify505030_window hwnd=")]
+    assert notify_lines, lines[-20:]
+    notify_hwnd_value = int(notify_lines[-1].split("hwnd=")[1].split()[0])
+    assert notify_hwnd_value != 0, notify_lines[-1]
+    find_window = user32.FindWindowA
+    find_window.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
+    find_window.restype = wintypes.HWND
+    found = find_window(b"CMBClass", None)
+    assert found, "expected a genuine CMBClass notification window"
+    user32.PostMessageW(found, 0x100, 0x0d, 0)
+    deadline = time.time() + 5
+    while time.time() < deadline and find_window(b"CMBClass", None):
+        time.sleep(0.05)
+    assert not find_window(b"CMBClass", None), "Enter keypress must close the notification window"
 
 
 
@@ -3283,7 +3297,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "session_select_accept_validate team=0 crew=10 valid=0 resource=0x2403",
             "session_select_accept_loadstring resource=0x2404 result=3 text=FIA",
             "session_select_accept_loadstring resource=0x2403 result=49 text=You need at least 11 people to act as a pit crew.",
-            "session_select_accept_dialog44d760 resource=0x2403 title=0x2404 style=0 path=FUN_00505030 controlled=1",
+            "session_select_accept_dialog44d760 resource=0x2403 title=0x2404 style=0 path=FUN_00505030 genuine=1",
             "sessionaccepttest_increment control=1 iteration=1",
             "session_select_row_increment control=1 row=0 value=2",
             "session_select_row_increment control=1 row=0 value=6",
@@ -4509,13 +4523,31 @@ def pump_qualifying_to_complete_table(process, hwnd):
                 press_enter(hwnd, 0.1)
                 player_messages_seen += 1
             if "count=26" in pump_text:
-                # End at a quantized sim point: the 26th insertion can appear
-                # mid-chunk, so pump one final fixed chunk before returning.
-                # Otherwise End Session lands at a wall-clock-dependent lap
-                # position and the copied grid outcome oscillates run to run.
-                for _ in range(200):
-                    post_key(hwnd, 0x113, 1)
-                _time.sleep(0.1)
+                # End at a saturated sim point: keep pumping until no new
+                # qualifying insertions appear across three consecutive
+                # chunks. The copied grid depends on how much the field
+                # improves after the table completes, so ending anywhere
+                # before saturation oscillates with wall-clock timing; at
+                # saturation further ticks change nothing and the outcome is
+                # deterministic.
+                quiet_chunks = 0
+                last_inserts = -1
+                for _ in range(120):
+                    for _ in range(200):
+                        post_key(hwnd, 0x113, 1)
+                    _time.sleep(0.1)
+                    if not TRACE.exists():
+                        continue
+                    sat_text = TRACE.read_text(encoding="latin-1")
+                    inserts = sat_text.count("qualifying_insert")
+                    if inserts == last_inserts:
+                        quiet_chunks += 1
+                        if quiet_chunks >= 3:
+                            return
+                    else:
+                        quiet_chunks = 0
+                        last_inserts = inserts
+                pytest.fail("qualifying insertions never saturated after the complete table")
                 return
         if process.poll() is not None:
             pytest.fail("boot process exited before qualifying reached the complete 26-car table")
@@ -4555,10 +4587,12 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     assert sum("race_release tick=" in line for line in lines) == 24
     assert sum("race_manual_release52f410 car=" in line for line in lines) >= 2
     # Anchors follow the genuine suitability threshold word 0x69cefa=600 (oracle
-    # write at 0x42d87a) reaching race scoring. The pump ends at a quantized sim
-    # point - without that the copied grid oscillated run to run because End
-    # Session landed at wall-clock-dependent lap positions.
-    assert "session_prepare_copy FUN_00487020 rows=26 byte645dda=26 pole_driver638ba7=0" in joined
+    # write at 0x42d87a) reaching race scoring. The pump ends at saturation -
+    # insertions stop before End Session - because mid-session end points made
+    # the copied grid oscillate with wall-clock timing. At saturation the
+    # slowest car falls outside the 107 percent cutoff: 25 rows, driver 22 on
+    # pole, stable across repeated runs.
+    assert "session_prepare_copy FUN_00487020 rows=25 byte645dda=25 pole_driver638ba7=22" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
@@ -4575,7 +4609,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
             "formation_timer_restore FUN_0049d850 x=50 y=360 width=580 height=26",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=1 x=100 y=350 driver=0 team=1 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=22 team=0 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )

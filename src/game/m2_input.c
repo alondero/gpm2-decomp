@@ -5040,6 +5040,28 @@ static int32_t gpm2_boot_resource_string(uint32_t resource, char *text, size_t c
     return 0;
 }
 
+/* Genuine FUN_00505030 boundary: the non-modal topmost CMBClass notification
+ * window. Returns one when the window handle is nonzero, matching how every
+ * caller treats the result. */
+static int32_t gpm2_boot_notify505030(const char *body, const char *title) {
+    int32_t hwnd = 0;
+    if (gpm2_input.state != 0 && gpm2_input.state->platform != 0) {
+        hwnd = gpm2_platform_notify(gpm2_input.state->platform, body, title);
+    }
+    gpm2_input_tracef("notify505030_window hwnd=%d title=%s body=%.60s", hwnd, title, body);
+    return hwnd != 0 ? 1 : 0;
+}
+
+/* Loads the LoadString pair used by the FUN_0044d760 dialog family and shows
+ * it through the genuine non-modal notification window. */
+static int32_t gpm2_boot_notify_dialog44d760(uint32_t body_resource, uint32_t title_resource) {
+    char body[256];
+    char title[256];
+    gpm2_boot_resource_string(body_resource, body, sizeof(body));
+    gpm2_boot_resource_string(title_resource, title, sizeof(title));
+    return gpm2_boot_notify505030(body, title);
+}
+
 
 /* FUN_004e0b10 notification-panel draw callback. The oracle jump table draws
  * kind-dependent notification artwork; that drawing is still a controlled
@@ -7909,6 +7931,7 @@ static void gpm2_boot_team_menu_action(void) {
         if (slot == 0x21) {
             gpm2_input_tracef("team_menu_action_case case=7 slot=0x21 suppressed=1");
         } else {
+            gpm2_boot_notify_dialog44d760(0x2008, 0x2201);
             gpm2_input_tracef("team_menu_action_case case=7 slot=%u dialog=0x2008/0x2201 notify=FUN_00505030 result=1", slot);
         }
     } else {
@@ -8386,6 +8409,7 @@ static void gpm2_boot_menu2_dispatch(int32_t row) {
         gpm2_input_tracef("menu2_row2_create key=0x4027 x=500 y=409");
     } else if (row == 3) {
         if ((int32_t)gpm2_input.word716120 == 0x7cc) {
+            gpm2_boot_notify_dialog44d760(0x9c5, 0x1b92);
             gpm2_input_tracef("menu2_row3 year=1996 dialog=0x9c5/0x1b92 flags=0x30 notify=FUN_00505030 result=1");
         } else {
             gpm2_input_tracef("menu2_row3 year=%d write645d02=-1 target=FUN_004dee50 controlled=1",
@@ -8393,6 +8417,7 @@ static void gpm2_boot_menu2_dispatch(int32_t row) {
         }
     } else if (row == 4) {
         if ((int32_t)gpm2_input.word69eb24 == 0 && (int32_t)gpm2_input.byte6adb1e == 0) {
+            gpm2_boot_notify_dialog44d760(0x1b96, 0x1b95);
             gpm2_input_tracef("menu2_row4 gate=0 dialog=0x1b96/0x1b95 flags=0x30 notify=FUN_00505030 result=1");
         } else {
             gpm2_input_tracef("menu2_row4 gate=1 target=FUN_00406e20 arg=4 then FUN_004e8650 controlled=1");
@@ -8510,6 +8535,7 @@ static void gpm2_boot_menu3_dispatch(int32_t row) {
     } else if (row == 2) {
         uint8_t gate = gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0xe0];
         if ((int8_t)gate > 0) {
+            gpm2_boot_notify_dialog44d760(0x1ede, 0x1edd);
             gpm2_input_tracef("menu3_row2 gate=%d dialog=0x1ede/0x1edd notify=FUN_00505030 result=1", gate);
         } else {
             /* FUN_00476b50 R&D screen entry: builds a sixteen-entry key
@@ -14962,7 +14988,8 @@ static void gpm2_boot_manual_release_warning52f410(int32_t focused, uint8_t *car
     gpm2_input_tracef("race_manual_release52f410_warning resource=0x%x car=%d state=0x%x lap=%d limit=%d driver=%d reasonresult=%d formatresult=%d titleresult=%d body=%s title=%s genuine=1",
                       resource, focused, state, lap, limit, driver_index,
                       reason_result, format_result, title_result, body, title);
-    gpm2_input_tracef("race_manual_release52f410_dialog FUN_0044d6d0 style=0 path=FUN_00505030 controlled=1");
+    gpm2_boot_notify505030(body, title);
+    gpm2_input_tracef("race_manual_release52f410_dialog FUN_0044d6d0 style=0 path=FUN_00505030 genuine=1");
     gpm2_input.byte67db2a = saved_byte67db2a;
     if (gpm2_input.byte67db2b == 1 && gpm2_input.byte67db2a == 1) {
         gpm2_boot_race_session_resume();
@@ -16608,7 +16635,8 @@ static void gpm2_session_accept_failure_dialog44d760(uint32_t resource) {
     char body[256];
     gpm2_session_accept_loadstring(0x2404, title, sizeof(title));
     gpm2_session_accept_loadstring(resource, body, sizeof(body));
-    gpm2_input_tracef("session_select_accept_dialog44d760 resource=0x%x title=0x2404 style=0 path=FUN_00505030 controlled=1",
+    gpm2_boot_notify505030(body, title);
+    gpm2_input_tracef("session_select_accept_dialog44d760 resource=0x%x title=0x2404 style=0 path=FUN_00505030 genuine=1",
                       resource);
 }
 

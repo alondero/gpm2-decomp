@@ -97,6 +97,13 @@ int32_t gpm2_platform_has_palette_support(void);
 int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
                                   const char *title, uint32_t style);
 
+/* Genuine FUN_00505030 non-modal notification window: copies the message
+ * into the notification backing, creates or reuses the topmost CMBClass
+ * window and returns its nonzero handle. Window behaviour mirrors the oracle
+ * procedure: Enter/Escape/Space or the button close it, and destruction
+ * clears the handle so the next notification creates a fresh window. */
+int32_t gpm2_platform_notify(gpm2_platform_t *platform, const char *text, const char *title);
+
 /* Loads a string resource from the supplied original executable image. This
  * stands at the same Win32 boundary as the oracle's LoadStringA calls; the
  * reconstruction executable does not embed original string resources. The

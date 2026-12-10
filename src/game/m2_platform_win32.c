@@ -191,7 +191,6 @@ uint32_t gpm2_platform_window_handle(gpm2_platform_t *platform) {
 
 int32_t gpm2_platform_poll_event(gpm2_platform_t *platform, gpm2_event_t *out_event) {
     MSG message;
-    (void)platform;
     if (out_event == 0) {
         return 0;
     }
@@ -202,6 +201,14 @@ int32_t gpm2_platform_poll_event(gpm2_platform_t *platform, gpm2_event_t *out_ev
     }
     if (message.message == WM_QUIT) {
         out_event->kind = GPM2_EVENT_QUIT;
+        return 1;
+    }
+    if (platform != 0 && message.hwnd != 0 && message.hwnd != platform->window) {
+        /* Messages addressed to other thread windows - the notification
+         * window and its button child - must reach their own procedures
+         * rather than being consumed as game input events. */
+        TranslateMessage(&message);
+        DispatchMessageA(&message);
         return 1;
     }
     switch (message.message) {
@@ -344,6 +351,128 @@ int32_t gpm2_platform_has_palette_support(void) {
      * probe. */
     (void)raster_caps;
     return 1;
+}
+
+/* Genuine FUN_00505030: the non-modal topmost notification window backed by
+ * the registered CMBClass. Oracle globals 0x57b3d0 (window handle) and the
+ * message text copy at 0x57b3d4 are mirrored by these statics. The window
+ * procedure below reproduces the oracle dispatch at 0x5053e0: WM_CREATE
+ * builds the standard "button" child with the resource-0x12f0 label,
+ * WM_SIZE recentres it, WM_PAINT draws the buffered message text, key 0xd /
+ * 0x1b / 0x20 or the button command close the window, and WM_DESTROY zeroes
+ * the handle so a later notification creates a fresh window. The oracle's
+ * detailed font-metrics layout (GetTextExtentPoint32-driven sizing at
+ * 0x5054c7-0x5057ed) is approximated with a plain centred DrawText; the
+ * composition and close behaviour are genuine. */
+static HWND gpm2_notify_window;
+static char gpm2_notify_text[1024];
+static HMODULE gpm2_notify_resources;
+
+static LRESULT CALLBACK gpm2_notify_wndproc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
+    switch (message) {
+    case WM_CREATE: {
+        char label[64];
+        RECT client;
+        int width;
+        label[0] = 0;
+        if (gpm2_notify_resources == 0 ||
+            LoadStringA(gpm2_notify_resources, 0x12f0, label, sizeof(label)) == 0) {
+            lstrcpyA(label, "OK");
+        }
+        GetClientRect(window, &client);
+        width = client.right - client.left;
+        CreateWindowExA(0, "button", label, 0x40000001,
+                        (width - 0x4b) / 2, 0x44, 0x4b, 0x14, window, 0,
+                        GetModuleHandleA(0), 0);
+        return 0;
+    }
+    case WM_SIZE: {
+        HWND child = GetWindow(window, GW_CHILD);
+        if (child != 0) {
+            int width = (int)(short)(lparam & 0xffff);
+            int height = (int)(short)((lparam >> 16) & 0xffff);
+            SetWindowPos(child, 0, (width - 0x4b) / 2, height - 0x14 - 10,
+                         0, 0, SWP_NOSIZE | SWP_NOZORDER);
+        }
+        return 0;
+    }
+    case WM_PAINT: {
+        PAINTSTRUCT paint;
+        RECT area;
+        HDC dc = BeginPaint(window, &paint);
+        if (dc != 0) {
+            GetClientRect(window, &area);
+            area.bottom -= 0x1e;
+            SetBkMode(dc, 1);
+            DrawTextA(dc, gpm2_notify_text, -1, &area, 0x110);
+            EndPaint(window, &paint);
+        }
+        return 0;
+    }
+    case WM_KEYDOWN:
+        if (wparam == 0xd || wparam == 0x1b || wparam == 0x20) {
+            DestroyWindow(window);
+            return 0;
+        }
+        break;
+    case WM_COMMAND:
+        DestroyWindow(window);
+        return 0;
+    case WM_DESTROY:
+        gpm2_notify_window = 0;
+        return 0;
+    default:
+        break;
+    }
+    return DefWindowProcA(window, message, wparam, lparam);
+}
+
+static HMODULE gpm2_platform_resource_module_impl(gpm2_platform_t *platform);
+
+int32_t gpm2_platform_notify(gpm2_platform_t *platform, const char *text, const char *title) {
+    HINSTANCE instance = GetModuleHandleA(0);
+    gpm2_notify_resources = gpm2_platform_resource_module_impl(platform);
+    if (text == 0) {
+        text = "";
+    }
+    if (title == 0) {
+        title = "";
+    }
+    lstrcpynA(gpm2_notify_text, text, sizeof(gpm2_notify_text) - 1);
+    if (gpm2_notify_window != 0) {
+        InvalidateRect(gpm2_notify_window, 0, 1);
+        SetWindowTextA(gpm2_notify_window, title);
+    } else {
+        WNDCLASSA notify_class;
+        memset(&notify_class, 0, sizeof(notify_class));
+        notify_class.style = 0x1003;
+        notify_class.lpfnWndProc = gpm2_notify_wndproc;
+        notify_class.hInstance = instance;
+        notify_class.hCursor = LoadCursorA(0, IDC_ARROW);
+        notify_class.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
+        notify_class.lpszClassName = "CMBClass";
+        if (RegisterClassA(&notify_class) == 0 && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
+            return 0;
+        }
+        gpm2_notify_window = CreateWindowExA(0, "CMBClass", title, 0xc40000,
+                                             0, 0, 0x190, 0x64, 0, 0, instance, 0);
+    }
+    if (gpm2_notify_window == 0) {
+        return 0;
+    }
+    /* GPM2_HEADLESS keeps batch test runs from raising visible windows, the
+     * same accommodation as the main window; posted messages reach the
+     * hidden window identically. */
+    {
+        char headless[8];
+        if (GetEnvironmentVariableA("GPM2_HEADLESS", headless, sizeof(headless)) == 0) {
+            ShowWindow(gpm2_notify_window, 5);
+        }
+    }
+    BringWindowToTop(gpm2_notify_window);
+    SetWindowPos(gpm2_notify_window, (HWND)(intptr_t)-1, 0, 0, 0, 0, 3);
+    (void)platform;
+    return (int32_t)(intptr_t)gpm2_notify_window;
 }
 
 int32_t gpm2_platform_message_box(gpm2_platform_t *platform, const char *text,
