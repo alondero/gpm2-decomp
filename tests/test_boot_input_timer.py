@@ -5503,7 +5503,12 @@ def test_team_menu_row4_entry_prelude(boottrace_process):
             "team_menu_row4_create index=1 key=110 x=340 y=425 keyindex=1",
             "team_menu_row4_create index=4 key=49 x=5 y=387 keyindex=0",
             "team_menu_row4_create index=6 key=51 x=432 y=387 keyindex=0",
-            "team_menu_row4_tail mutations=3 finalize=FUN_0044ead0 slots=FUN_004417d0 textdraws controlled=1",
+            "team_menu_row4_mutations skipped team=0 selected=0",
+            "team_menu_row4_finalize target=FUN_0044ead0",
+            "team_menu_row4_draw FUN_004134c0 controlled=1",
+            "control_redraw index=6 type=1 flags=4 sprite=9 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
+            "team_menu_row4_tail mutations=3 slots=FUN_004417d0 textdraws controlled=1",
         ],
     )
 

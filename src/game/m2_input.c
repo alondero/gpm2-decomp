@@ -7893,6 +7893,10 @@ static void gpm2_boot_team_menu_entry(int32_t mode) {
  * share FUN_0041b090; row four copies the player-team word to 0x6e8b04,
  * writes byte eight and enters FUN_00413200; row five enters FUN_0041a990.
  * Destination entries stay controlled boundaries. */
+static void gpm2_boot_team_menu_row4_draw(void) {
+    gpm2_input_tracef("team_menu_row4_draw FUN_004134c0 controlled=1");
+}
+
 static void gpm2_boot_team_menu_row4_action(void) {
     /* Oracle FUN_004148c0 jump table at 0x4149d1 covering controls zero
      * through six: the base control exits through FUN_00409dc0 outside
@@ -8050,7 +8054,7 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
             int32_t index;
             const char *fallback = (int32_t)gpm2_input.word645d02 == 0xa ? "FUN_00407550" : "FUN_0040bd00";
             gpm2_input_tracef("team_menu_row4_init FUN_0044e0e0 draw=FUN_004134c0 action=FUN_004148c0 fallback=%s", fallback);
-            gpm2_input_control_init(gpm2_input_noop, "FUN_004134c0",
+            gpm2_input_control_init(gpm2_boot_team_menu_row4_draw, "FUN_004134c0",
                                     gpm2_boot_team_menu_row4_action, "FUN_004148c0",
                                     gpm2_input_noop, fallback, 0);
             index = gpm2_input_control_create_core(0, "", 340, 425, 3, 0x6e, 1, 0, 0);
@@ -8065,7 +8069,19 @@ static void gpm2_boot_team_menu_dispatch(int32_t row) {
             gpm2_input_tracef("team_menu_row4_create index=%d key=50 x=221 y=387 keyindex=0", index);
             index = gpm2_input_control_create_core(0, "", 432, 387, 3, 0x33, 0, 0, 0);
             gpm2_input_tracef("team_menu_row4_create index=%d key=51 x=432 y=387 keyindex=0", index);
-            gpm2_input_tracef("team_menu_row4_tail mutations=3 finalize=FUN_0044ead0 slots=FUN_004417d0 textdraws controlled=1");
+            if ((int32_t)(int16_t)gpm2_input.word6dc7e0 != (int32_t)gpm2_input.dword6e8b04) {
+                int32_t count = gpm2_input.control_count;
+                gpm2_input_control_flag_or1(count - 3, "team_menu_row4");
+                gpm2_input_control_flag_or1(count - 2, "team_menu_row4");
+                gpm2_input_control_flag_or1(count - 1, "team_menu_row4");
+            } else {
+                gpm2_input_tracef("team_menu_row4_mutations skipped team=%d selected=%d",
+                                  (int32_t)(int16_t)gpm2_input.word6dc7e0,
+                                  (int32_t)gpm2_input.dword6e8b04);
+            }
+            gpm2_input_tracef("team_menu_row4_finalize target=FUN_0044ead0");
+            gpm2_input_screen_refresh();
+            gpm2_input_tracef("team_menu_row4_tail mutations=3 slots=FUN_004417d0 textdraws controlled=1");
         }
     } else if (row == 5) {
         gpm2_input_tracef("team_menu_entry_row5 target=FUN_0041a990");
