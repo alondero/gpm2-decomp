@@ -5651,7 +5651,8 @@ static void gpm2_boot_car_menu_row2_populate(int32_t mode) {
         }
     }
     if (mode == 0) {
-        gpm2_input_tracef("car_menu_row2_finish FUN_004508b0 controlled=1");
+        gpm2_input_tracef("car_menu_row2_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     }
     gpm2_input_tracef("car_menu_row2_activate FUN_0044ead0 arg=0 controlled=1");
     if (mode == 0) {
@@ -6477,7 +6478,8 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
         gpm2_input_control_flag_or1(5, "car_menu_row3_control_flag");
     }
     if (mode == 0) {
-        gpm2_input_tracef("car_menu_row3_finish FUN_004508b0 controlled=1");
+        gpm2_input_tracef("car_menu_row3_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     }
     gpm2_input_tracef("car_menu_row3_activate FUN_0044ead0 arg=0 controlled=1");
     gpm2_input_tracef("car_menu_row3_ready mode=11");
@@ -6545,7 +6547,8 @@ static void gpm2_boot_car_menu_row5_entry(void) {
             gpm2_input_control_flag_or1(gpm2_input.control_count - 1, "car_menu_row5_control_flag");
         }
     }
-    gpm2_input_tracef("car_menu_row5_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_menu_row5_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_menu_row5_activate FUN_0044ead0 arg=0 controlled=1");
     gpm2_input_tracef("car_menu_row5_finalize FUN_004e06a0 arg=29 controlled=1");
     gpm2_input_tracef("car_menu_row5_ready mode=11");
@@ -6766,7 +6769,8 @@ static void gpm2_boot_car_menu_row6_populate(void) {
         ++created;
         ++team_index;
     }
-    gpm2_input_tracef("car_menu_row6_finish FUN_004508b0 controlled=1");
+    gpm2_input_tracef("car_menu_row6_finish FUN_004508f0 y=21 flags=0");
+    gpm2_input_control_setup4508f0(0x15, 0);
     gpm2_input_tracef("car_menu_row6_activate FUN_0044ead0 arg=0 controlled=1");
     gpm2_input_tracef("car_menu_row6_finalize FUN_004e06a0 arg=41 controlled=1");
     gpm2_input_tracef("car_menu_row6_ready mode=11");
