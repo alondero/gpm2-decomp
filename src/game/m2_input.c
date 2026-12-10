@@ -8386,6 +8386,14 @@ static void gpm2_boot_menu9_row2_action(void) {
     gpm2_input_tracef("menu9_row2_action FUN_004ded40 active=%d controlled=1", gpm2_input.active_control);
 }
 
+static void gpm2_boot_menu9_row3_draw(void) {
+    gpm2_input_tracef("menu9_row3_draw FUN_004d7390 controlled=1");
+}
+
+static void gpm2_boot_menu9_row3_action(void) {
+    gpm2_input_tracef("menu9_row3_action FUN_004d75a0 active=%d controlled=1", gpm2_input.active_control);
+}
+
 /* FUN_004d71d0 - the menu-nine personnel dispatcher. The prelude copies dword
  * 0x6e8ed0 to 0x6dc704 and formats three resource strings through FUN_00403340;
  * four rows enter FUN_004e3460/FUN_004df7b0/FUN_004de950/FUN_004d7290 through
@@ -8495,12 +8503,32 @@ static void gpm2_boot_menu9_dispatch(int32_t row) {
          * rectangles at sixteen-pixel pitch from y 0x50, and a genuine
          * team-indexed word read at [team*2+0x5c80e0] gating a push-one
          * branch. Stream content and population controlled. */
+        int32_t index;
+        int32_t entry;
+        int32_t team_index = (int16_t)gpm2_input.word6dc7e0;
         gpm2_input_tracef("menu9_row3 target=FUN_004d7290");
         gpm2_input_tracef("menu9_row3_stream src=0x705cf0 dst=0x71a830 len=0xe000 helper=FUN_004d77a0 controlled=1");
         gpm2_input_tracef("menu9_row3_init FUN_0044e0e0 draw=0x4d7390 action=0x4d75a0 fallback=FUN_0040bd00");
-        gpm2_input_tracef("menu9_row3_create key=7 x=570 y=359 image=0x402e");
-        gpm2_input_tracef("menu9_row3_create key=1 x=570 y=409 image=0x400d");
-        gpm2_input_tracef("menu9_row3_rows count=14 pitch=16 ybase=0x50 height=0x10 controlled=1");
+        gpm2_input_control_init(gpm2_boot_menu9_row3_draw, "FUN_004d7390",
+                                gpm2_boot_menu9_row3_action, "FUN_004d75a0",
+                                gpm2_input_noop, "FUN_0040bd00", 0);
+        index = gpm2_input_control_create_core(0, "", 570, 359, 0, 0x402e, 0, 7, 0);
+        gpm2_input_tracef("menu9_row3_create key=7 x=570 y=359 image=0x402e index=%d", index);
+        index = gpm2_input_control_create_core(0, "", 570, 409, 0, 0x400d, 0, 1, 0);
+        gpm2_input_tracef("menu9_row3_create key=1 x=570 y=409 image=0x400d index=%d", index);
+        for (entry = 1; entry < 15; entry++) {
+            index = gpm2_input_control_create_button(0, 72, entry * 16 + 80, 385, 16, 0);
+            gpm2_input_tracef("menu9_row3_row row=%d index=%d x=72 y=%d width=385 height=16",
+                              entry, index, entry * 16 + 80);
+        }
+        gpm2_input_tracef("menu9_row3_rows count=14 pitch=16 ybase=0x50 height=0x10");
+        if (team_index >= 0 && team_index < 14 && gpm2_input.table5c80e0[team_index] == 0) {
+            gpm2_input_control_flag_or1(1, "menu9_row3");
+        }
+        gpm2_input_tracef("menu9_row3_finish FUN_004508f0 y=21 flags=0");
+        gpm2_input_control_setup4508f0(0x15, 0);
+        gpm2_input_tracef("menu9_row3_finalize target=FUN_0044ead0");
+        gpm2_input_screen_refresh();
     } else {
         gpm2_input_tracef("menu9_row%d noop=1", row);
     }

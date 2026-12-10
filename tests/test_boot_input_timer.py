@@ -2527,16 +2527,26 @@ def test_menu9_row3_staff_screen(boottrace_process):
     post_mouse(hwnd, WM_MOUSEMOVE, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONDOWN, xpos, ypos)
     post_mouse(hwnd, WM_LBUTTONUP, xpos, ypos)
-    lines = wait_for_trace(TRACE, "menu9_row3_rows", process)
+    lines = wait_for_trace(TRACE, "menu9_row3_finalize", process)
     assert_ordered(
         lines,
         [
             "menu9_row3 target=FUN_004d7290",
             "menu9_row3_stream src=0x705cf0 dst=0x71a830 len=0xe000",
             "menu9_row3_init FUN_0044e0e0 draw=0x4d7390 action=0x4d75a0 fallback=FUN_0040bd00",
+            "control_create index=1 type=1 id=0 left=570 top=359 right=630 bottom=403 key=16430",
             "menu9_row3_create key=7 x=570 y=359 image=0x402e",
+            "control_create index=2 type=1 id=0 left=570 top=409 right=630 bottom=453 key=16397",
             "menu9_row3_create key=1 x=570 y=409 image=0x400d",
+            "menu9_row3_row row=1 index=3 x=72 y=96 width=385 height=16",
+            "menu9_row3_row row=14 index=16 x=72 y=304 width=385 height=16",
             "menu9_row3_rows count=14 pitch=16",
+            "menu9_row3_finish FUN_004508f0 y=21 flags=0",
+            "control_setup4508f0_complete icons=10 hit=9999",
+            "menu9_row3_finalize target=FUN_0044ead0",
+            "menu9_row3_draw FUN_004d7390 controlled=1",
+            "control_redraw index=26 type=10 flags=4 sprite=82 image=0",
+            "control_refresh_tail timer_flags=4 present=full",
         ],
     )
 
