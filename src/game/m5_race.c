@@ -3341,7 +3341,7 @@ int32_t gpm2_race_team_car_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RAC
 
 /* FUN_0050bbd0. Return the first active seat in the oracle's three-seat
    rotation, or the requested start when no active seat is found. */
-static int32_t race_seat_scan50bbd0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+int32_t gpm2_race_seat_scan50bbd0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                     int32_t team,
                                     int32_t start) {
     int32_t scan;
@@ -3369,7 +3369,7 @@ static int32_t race_seat_rotate50bb50(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RAC
     int32_t scan;
     for (scan = 0; scan < 3; scan++) {
         current = current == 2 ? 0 : current + 1;
-        current = race_seat_scan50bbd0(cars, team, current);
+        current = gpm2_race_seat_scan50bbd0(cars, team, current);
         if (current != requested) {
             break;
         }

@@ -4107,6 +4107,8 @@ typedef struct {
 
 /* FUN_004a1f20. Resolves team/seat to a car index; inactive cars substitute
    the supplied focus-car word exactly as the oracle helper does. */
+int32_t gpm2_race_seat_scan50bbd0(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                     int32_t team, int32_t start);
 int32_t gpm2_race_team_car_resolution(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                       int32_t seat,
                                       int32_t team,

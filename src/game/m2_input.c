@@ -15443,15 +15443,17 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         gpm2_input_tracef("race_weekend_bit3_prepare target=FUN_00487180 controlled=1");
     }
     {
-        int32_t seat = 0;
+        int32_t seat;
         int32_t team = (int32_t)(int16_t)gpm2_input.word638cf0;
         int32_t focused;
         gpm2_input.word67db2c = 0;
+        seat = gpm2_race_seat_scan50bbd0(gpm2_input.race_cars, team, 0);
+        gpm2_input.word67db2c = (uint16_t)seat;
         focused = gpm2_race_team_car_resolution(gpm2_input.race_cars, seat, team,
                                                 (int16_t)gpm2_input.word645d00);
         gpm2_input.word645d00 = (uint16_t)focused;
         gpm2_input.byte661100 = 9;
-        gpm2_input_tracef("race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=%d team=%d car=%d byte661100=9",
+        gpm2_input_tracef("race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=%d team=%d car=%d byte661100=9 genuine=1",
                           seat, team, focused);
     }
     if (arg != 8) {
