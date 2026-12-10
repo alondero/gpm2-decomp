@@ -324,6 +324,13 @@ typedef struct {
     uint16_t word638800;
     uint32_t dword66d258;
     uint32_t dword66d25c;
+    uint32_t dword67dbd0;
+    uint32_t dword66d40c;
+    uint8_t byte6515a0[16];
+    uint8_t byte6515fa_table[13 * 87];
+    uint16_t word64604c;
+    uint8_t byte66d3b2;
+    uint16_t word69d23c;
     uint8_t byte66d268;
     uint8_t byte66d40a;
     uint32_t dword54df34;
@@ -12998,15 +13005,6 @@ static void gpm2_boot_race_session_setup(void) {
     gpm2_input_tracef("race_track_scan positions=%d samples=%d interval=%d genuine=FUN_00481270",
                       gpm2_input.race_scan.positions_scanned, gpm2_input.race_scan.samples_written,
                       gpm2_input.race_scan.sample_interval);
-    {
-        uint16_t scalar = (uint16_t)((uint16_t)gpm2_input.current_race_record[0x8a] |
-                                     ((uint16_t)gpm2_input.current_race_record[0x8b] << 8));
-        gpm2_input.race_movement_threshold =
-            (int16_t)gpm2_race_movement_threshold488930(scalar, gpm2_input.race_track.trk_words[0]);
-        gpm2_input_tracef("race_movement_threshold scalar=%u trackword=%d value=%d genuine=FUN_00488930",
-                          scalar, (int)gpm2_input.race_track.trk_words[0],
-                          (int)gpm2_input.race_movement_threshold);
-    }
     gpm2_input_tracef("race_session_setup cars=0x27 stride=0x606 tilemap=0x47b80 init controlled=1");
 }
 
@@ -15426,6 +15424,65 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                           wet_prone, raceindex);
     }
     gpm2_boot_race_track_data_setup489800();
+    {
+        /* FUN_00488930 global head: the active fixture record copy at
+         * oracle 0x66d110 supplies word +0x8a, bytes +0x8c/+0x8d and word
+         * +0x8e. In the shell those are the same offsets in the copied
+         * 148-byte current-race record. */
+        uint16_t scalar = (uint16_t)((uint16_t)gpm2_input.current_race_record[0x8a] |
+                                     ((uint16_t)gpm2_input.current_race_record[0x8b] << 8));
+        uint32_t byte8c = gpm2_input.current_race_record[0x8c];
+        uint32_t byte8d = gpm2_input.current_race_record[0x8d];
+        uint16_t word8e = (uint16_t)((uint16_t)gpm2_input.current_race_record[0x8e] |
+                                   ((uint16_t)gpm2_input.current_race_record[0x8f] << 8));
+        int16_t trackword = gpm2_input.race_track.trk_words[0];
+        int32_t team;
+        gpm2_wave342_in_t reset_in;
+        int32_t reset_result;
+        gpm2_input.race_movement_threshold =
+            (int16_t)gpm2_race_movement_threshold488930(scalar, trackword);
+        gpm2_input_tracef("race_movement_threshold scalar=%u trackword=%d value=%d genuine=FUN_00488930",
+                          scalar, (int)trackword,
+                          (int)gpm2_input.race_movement_threshold);
+        gpm2_input.dword67dbd0 =
+            (byte8c * 40000u + byte8d * 1000u + 5000u + (uint16_t)word8e) /
+            (uint32_t)(int32_t)trackword;
+        gpm2_input.dword66d40c =
+            byte8c * 4000u + byte8d * 100u + (uint32_t)(word8e / 10);
+        memset(gpm2_input.byte6515a0, 0, sizeof(gpm2_input.byte6515a0));
+        gpm2_input.word645fe0 = 1;
+        gpm2_input.word645fe2 =
+            (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 != 0)
+                ? (uint16_t)(gpm2_input.dword57b2e6 * 3u) : 0;
+        gpm2_input.word64604c = 0;
+        gpm2_input.word67d82c = 0;
+        gpm2_input.dword54df34 = 0;
+        gpm2_input.byte66d3b2 = 0;
+        gpm2_input.byte661137 = 0;
+        memset(&reset_in, 0, sizeof(reset_in));
+        reset_in.table = &gpm2_input.race_cars[0][0];
+        reset_in.table_capacity = sizeof(gpm2_input.race_cars);
+        reset_result = gpm2_car_words_reset489770(&reset_in);
+        if (gpm2_input.byte66dc37 != 5) {
+            for (team = 0; team < 13; team++) {
+                gpm2_input.byte6515fa_table[team * 87] = 0;
+            }
+        }
+        gpm2_input.word69d23c = 0;
+        {
+            int32_t car0_57c = (int16_t)((uint16_t)gpm2_input.race_cars[0][0x57c] |
+                                         ((uint16_t)gpm2_input.race_cars[0][0x57d] << 8));
+            int32_t car38_594 = (int16_t)((uint16_t)gpm2_input.race_cars[38][0x594] |
+                                          ((uint16_t)gpm2_input.race_cars[38][0x595] << 8));
+            gpm2_input_tracef("race_weekend_global_head word661208=%d dword67dbd0=%u dword66d40c=%u word645fe0=%u word645fe2=%u reset489770=%d car0_57c=%d car38_594=%d genuine=1",
+                              (int)gpm2_input.race_movement_threshold,
+                              (unsigned)gpm2_input.dword67dbd0,
+                              (unsigned)gpm2_input.dword66d40c,
+                              (unsigned)gpm2_input.word645fe0,
+                              (unsigned)gpm2_input.word645fe2,
+                              reset_result, car0_57c, car38_594);
+        }
+    }
     {
         gpm2_race_session_baseline_out_t baseline_out;
         int32_t baseline_result = gpm2_race_session_baseline_fields488930(
