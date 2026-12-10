@@ -1351,7 +1351,7 @@ def test_car_internals_control_population(boottrace_process):
             "car_internals_init FUN_0044e0e0 draw=FUN_004544d0 action=FUN_00455820 fallback=FUN_0040bd00",
             "control_init count=1 active=9999 mode=11",
             "car_internals_create index=1 key=108 x=570 y=359 image=-9",
-            "car_internals_loadstring resource=6631 controlled=1",
+            "car_internals_plansresource resource=0x19e7 result=5",
             "car_internals_create index=2 key=112 x=480 y=425 image=0",
             "car_internals_control_flag FUN_00450010 index=2",
             "car_internals_create index=3 key=16397 x=570 y=409 image=-7",

@@ -1,11 +1,9 @@
 # Next session
 
-The part-detail panel now uses the genuine 28-entry stat-indexed component-name table at `0x71d330`; executable coverage proves stat zero opens with normalized title `ELECTRICAL SYSTEM`.
+Car-internals control population now loads resource `0x19e7` (`Plans`) and passes that genuine text into the dynamic navigation control.
 
 ## Next milestone-6 target
 
-Continue controlled panel-control creation inputs. Inspect remaining controlled resource loads around car-internals, car-externals, and menu row-two entries (`loadstring resource=... controlled=1`). Choose one byte-pinned caller, reproduce the missing input in a focused executable test, then implement only that seam.
-
-Start with `rg -n "loadstring resource=.*controlled=1" src/game/m2_input.c tests/test_boot_input_timer.py`.
+Apply the same byte-pinned `0x19e7` resource-text seam to the sibling car-menu row-two and car-externals control populations, proving each with focused executable tests. Then continue auditing remaining controlled creation inputs.
 
 Before handoff run `python tools/verify.py --fast`, update `PROGRESS.html`, refresh this file, commit, and push.
