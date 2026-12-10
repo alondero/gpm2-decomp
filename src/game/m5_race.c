@@ -6167,6 +6167,47 @@ int32_t gpm2_race_participation_eligibility489540(
     return 1;
 }
 
+int32_t gpm2_race_baseline_eligibility488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                              uint8_t *session_table_base,
+                                              const uint8_t *team_records,
+                                              const uint8_t *driver_records,
+                                              const uint8_t *component_table,
+                                              gpm2_race_baseline_eligibility_out_t *out) {
+    int32_t index;
+    if (cars == 0 || session_table_base == 0 || team_records == 0 ||
+        driver_records == 0 || component_table == 0 || out == 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = cars[index];
+        int32_t team = race_record_read_s16(car, 0x24);
+        int32_t seat = car[0x26];
+        uint8_t *session = session_table_base + team * 0x62;
+        int16_t branch_word = (int16_t)((uint16_t)session[0x24] |
+                                        ((uint16_t)session[0x25] << 8));
+        int16_t limit1 = (int16_t)((uint16_t)session[0x06] |
+                                   ((uint16_t)session[0x07] << 8));
+        int16_t limit2 = (int16_t)((uint16_t)session[0x08] |
+                                   ((uint16_t)session[0x09] << 8));
+        int32_t eligible = 0;
+        if ((branch_word & 1) == 0 && limit1 > seat && limit2 > seat) {
+            eligible = gpm2_race_participation_eligibility489540(
+                (const uint8_t (*)[GPM2_RACE_CAR_RECORD_SIZE])cars, index,
+                team_records, driver_records, component_table);
+        }
+        if (eligible == 1) {
+            car[0x514] = 0;
+            out->eligible++;
+        } else {
+            race_record_write_s16(car, 0x06, 0x8e);
+            car[0x514] = 100;
+            out->rejected++;
+        }
+    }
+    return 1;
+}
+
 int32_t gpm2_race_setup_initialize48a090(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                          int32_t car_index,
                                          uint8_t session_kind,

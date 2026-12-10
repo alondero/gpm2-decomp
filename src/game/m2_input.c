@@ -327,7 +327,6 @@ typedef struct {
     uint32_t dword67dbd0;
     uint32_t dword66d40c;
     uint8_t byte6515a0[16];
-    uint8_t byte6515fa_table[13 * 87];
     uint16_t word64604c;
     uint8_t byte66d3b2;
     uint16_t word69d23c;
@@ -15466,7 +15465,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         reset_result = gpm2_car_words_reset489770(&reset_in);
         if (gpm2_input.byte66dc37 != 5) {
             for (team = 0; team < 13; team++) {
-                gpm2_input.byte6515fa_table[team * 87] = 0;
+                gpm2_input.session_team_records[team * 0x62 + 0x4a] = 0;
             }
         }
         gpm2_input.word69d23c = 0;
@@ -15534,6 +15533,23 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                               (int16_t)(gpm2_input.race_cars[1][0x22] | (gpm2_input.race_cars[1][0x23] << 8)),
                               (int16_t)(gpm2_input.race_cars[2][0x22] | (gpm2_input.race_cars[2][0x23] << 8)),
                               (int16_t)(gpm2_input.race_cars[3][0x22] | (gpm2_input.race_cars[3][0x23] << 8)));
+            {
+                gpm2_race_baseline_eligibility_out_t eligibility_out;
+                int32_t eligibility_result = gpm2_race_baseline_eligibility488930(
+                    gpm2_input.race_cars, gpm2_input.session_team_records,
+                    &gpm2_input.team_records[0][0], &gpm2_input.driver_records[0][0],
+                    &gpm2_input.component_table[0][0], &eligibility_out);
+                int32_t car0state = (int16_t)((uint16_t)gpm2_input.race_cars[0][0x06] |
+                                              ((uint16_t)gpm2_input.race_cars[0][0x07] << 8));
+                int32_t car2state = (int16_t)((uint16_t)gpm2_input.race_cars[2][0x06] |
+                                              ((uint16_t)gpm2_input.race_cars[2][0x07] << 8));
+                gpm2_input_tracef("race_weekend_eligibility eligible=%d rejected=%d car0state=%d car0part=%u car1part=%u car2state=%d car2part=%u genuine=1",
+                                  eligibility_result == 1 ? eligibility_out.eligible : -1,
+                                  eligibility_result == 1 ? eligibility_out.rejected : -1,
+                                  car0state, gpm2_input.race_cars[0][0x514],
+                                  gpm2_input.race_cars[1][0x514], car2state,
+                                  gpm2_input.race_cars[2][0x514]);
+            }
         }
     }
     if (arg == 4 || arg == 8) {

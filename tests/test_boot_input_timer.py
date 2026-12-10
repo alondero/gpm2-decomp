@@ -3278,6 +3278,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 controlled=1",
             "race_weekend_grid_placement gate=0 cars=39 car0pos=4342 car0xy=125,145 car0head=2 car0delta=-4 car1xy=122,134 genuine=1",
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
+            "race_weekend_eligibility eligible=26 rejected=13 car0state=0 car0part=0 car1part=0 car2state=142 car2part=100 genuine=1",
             "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-513 target=FUN_004952d0 genuine=1",
             "race_weekend_prepare FUN_00486220 controlled=1",
             "race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=0 team=0 car=0 byte661100=9 genuine=1",

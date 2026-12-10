@@ -4491,6 +4491,18 @@ typedef struct {
 /* FUN_0048a090 per-car non-race setup initialisation. The two component
    tables and the four session flag bytes remain controlled inputs. The
    positioning table is the genuine TTD word table at 0x00638bb0. */
+typedef struct {
+    int32_t eligible;
+    int32_t rejected;
+} gpm2_race_baseline_eligibility_out_t;
+
+int32_t gpm2_race_baseline_eligibility488930(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+                                              uint8_t *session_table_base,
+                                              const uint8_t *team_records,
+                                              const uint8_t *driver_records,
+                                              const uint8_t *component_table,
+                                              gpm2_race_baseline_eligibility_out_t *out);
+
 int32_t gpm2_race_setup_initialize48a090(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                                          int32_t car_index,
                                          uint8_t session_kind,
