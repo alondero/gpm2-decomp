@@ -140,6 +140,12 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   directly from the oracle binary (file offset = 0x400 + va - 0x401000) to
   recover exact case values; case bodies emit in source-written order and each
   stacked label gets its own table entry. Unlocked `FUN_00402ac0`/`FUN_00403d60`.
+- **Small switches can compile as compare chains with the tests after the
+  bodies.** Write the switch directly on its input expression, not on a local
+  copy: the compiler already saves the switch value in a hidden stack slot, and
+  an extra source local becomes a second copy. Three contiguous cases can emit
+  a lower/upper range test (`FUN_00507600`); a single case emits one compare
+  (`FUN_00494090`).
 - **Ternary `return cond ? 1 : 0`** produces the chained return jumps where the
   first return targets the second return's jump rather than the epilogue.
   Unlocked the network/communication predicate family (`FUN_00507c30` and kin).
@@ -166,6 +172,21 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   is written, and `(x + 0)` composites do not override it. Declaring the operand
   as an array and indexing `[0]` changes the expression tree enough to reproduce
   the oracle's load-first ordering. Unlocked `FUN_00407470`.
+- **Extern object spelling controls address/value loads.** Array-typed extern
+  globals decay to immediate address pushes; scalar `int` externs emit value
+  loads. Choose the declaration according to the oracle (`FUN_0040d760`,
+  `FUN_004e8390`).
+- **Increment and bitwise-memory idioms are shape-sensitive.** Write
+  `pp = -x; pp++;` rather than `1 - x` for `neg` plus `inc mem`
+  (`FUN_00427750`); write `++` on a char global for direct `inc byte ptr`
+  (`FUN_0050beb0`). Indexed `(int *)&arr[i * 64] |= 1` reproduces folded
+  `or dword ptr [mem], imm` (`FUN_00450010`); the corresponding AND-mask fold is
+  still unsolved.
+- **Address additions canonicalise base first, then constant offset.** In table
+  addressing the winning written order can be `(int)&DAT[0] + idx * scale + 0x6a`
+  (`FUN_0045f640`); do not treat the constant position as irrelevant.
+- **An empty `if (x != 0) {}` body** still emits `cmp` plus a zero-displacement
+  `je`; keep the empty branch when the oracle has that shape.
 - **COM/vtable calls are stdcall**: `(*(int (__stdcall **)(int, int *, int))`
   reproduces the no-caller-cleanup indirect call. Unlocked `FUN_00538320`.
 
