@@ -1,12 +1,14 @@
 # Next session
 
 Milestone 6 in progress. Match total 264/2277 (1.39% of code bytes). Last
-session byte-matched nine small user-interface support functions exactly
-(0x403950 vertical char render, 0x4035a0 bounded random, 0x403630/0x4036a0
-hit encoding, 0x403710 overlap checking, 0x4033d0/0x403460 fallback file
-reading, 0x403830 colored text with comma separators, 0x402fb0 display
-stripe drawing). FUN_00401510 (application entry message loop) remains
-parked at 96.8% partial on loop-end jump threading.
+session: fixed tools/match.py packet generation for functions whose relocation
+sites sit near instruction/extent ends (struct.error crash); parked
+FUN_00402590 system-key dispatcher at 91.4% partial - oracle emits dead
+end-of-then jumps after return-0 in an else-if chain that VC2 prunes in every
+tried structure. Key new finding: equality operand order `aa[i] == param_1`
+(array element written left) flips || operand evaluation order vs
+`param_1 == aa[i]`; written order of the || operands themselves does not
+matter. FUN_00401510 remains parked at 96.8% on loop-end jump threading.
 
 ## Immediate next steps (in order)
 

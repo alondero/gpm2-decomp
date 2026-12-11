@@ -491,8 +491,10 @@ def annotated_assembly(session, va):
         notes = []
         first = bisect.bisect_left(sites, address)
         while first < len(sites) and sites[first] < address + len(raw):
-            value = struct.unpack_from("<I", raw, sites[first] - address)[0]
-            notes.append(describe_address(session, value, references))
+            offset = sites[first] - va
+            if 0 <= offset + 4 <= len(code):
+                value = struct.unpack_from("<I", code, offset)[0]
+                notes.append(describe_address(session, value, references))
             first += 1
         if raw[:1] in (b"\xe8", b"\xe9") and len(raw) == 5:
             target = (address + 5 + struct.unpack_from("<i", raw, 1)[0]) & 0xffffffff

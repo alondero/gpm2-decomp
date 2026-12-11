@@ -123,6 +123,15 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   Related probe result: where both branches of an absolute-difference selection
   coincide at equality, the oracle's strict `x > y` form emits `jge` for the
   reversed branch, while written `x >= y` emits `jg`.
+- **`||` operand evaluation order follows equality operand order, not written
+  order.** In `A == x || B == x` VC2 evaluates whichever comparison puts its
+  composite/memory operand first in the expression tree; swapping the written
+  order of the `||` operands changes nothing. Writing the memory operand on
+  the left (`arr[i] == param`) flips the emission order versus
+  `param == arr[i]`. Observed on `FUN_00402590` (91.4% partial).
+- **Assignment-as-loop-condition**: `while (buf[0] = *p++)` reproduces a direct
+  positive conditional loop exit that `if (...) break` never emits. Unlocked
+  `FUN_00403950` EXACT.
 
 ## Rules
 
