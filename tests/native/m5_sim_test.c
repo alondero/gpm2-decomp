@@ -9159,6 +9159,83 @@ static void test_race_session_race_init486220(void) {
     CHECK(cars[0][0x82]==0 && cars[0][0x2b2]==0);
 }
 
+static void test_race_network_prepare487180(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t session[13 * 0x62];
+    uint8_t network_bytes[0x20];
+    uint16_t timing[GPM2_RACE_CAR_COUNT * 7];
+    uint8_t team_records[13 * GPM2_TEAM_RECORD_BYTES];
+    uint8_t driver_records[78 * 174];
+    uint8_t component_table[13 * 432];
+    uint16_t car_bound = 0;
+    gpm2_race_network_prepare487180_in_t in;
+    gpm2_race_network_prepare487180_out_t out;
+    int32_t index;
+    memset(cars, 0, sizeof(cars));
+    memset(session, 0, sizeof(session));
+    memset(network_bytes, 0, sizeof(network_bytes));
+    memset(timing, 0xff, sizeof(timing));
+    memset(team_records, 0, sizeof(team_records));
+    memset(driver_records, 0, sizeof(driver_records));
+    memset(component_table, 0, sizeof(component_table));
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        int32_t team = index / 3;
+        int32_t seat = index % 3;
+        driver_records[index * 174 + 1] = (uint8_t)team;
+        driver_records[index * 174 + 2] = (uint8_t)seat;
+        component_table[team * 432 + seat * 144 + 0x88] = 1;
+        cars[index][0x514] = 8;
+    }
+    network_bytes[0x00] = 0;
+    network_bytes[0x0a] = 1;
+    network_bytes[0x14] = 2;
+    network_bytes[0x1e] = 3;
+    memset(&in, 0, sizeof(in));
+    memset(&out, 0, sizeof(out));
+    in.session_team_records = session;
+    in.network_team_bytes66d3e0 = network_bytes;
+    in.car_bound66d26a = &car_bound;
+    in.timing_words651250 = timing;
+    in.focus_team6dc7e0 = 2;
+    in.team_records = team_records;
+    in.driver_records = driver_records;
+    in.component_table = component_table;
+    CHECK(gpm2_race_network_prepare487180(cars, &in, &out) == 1);
+    CHECK(test_s16_at(session, 2 * 0x62 + 0x06) == 3);
+    CHECK(test_s16_at(session, 2 * 0x62 + 0x08) == 3);
+    CHECK(test_s16_at(session, 2 * 0x62 + 0x24) == 0);
+    CHECK(car_bound == GPM2_RACE_CAR_COUNT && out.car_bound == GPM2_RACE_CAR_COUNT);
+    CHECK(out.cars_scanned == 39 && out.driver_lookup_calls == 39 && out.resolved_drivers == 39);
+    CHECK(out.network_team_matches == 12 && out.eligibility_calls == 12);
+    CHECK(out.eligible_cars == 12 && out.inactive_cars == 27 && out.timing_rows_written == 39);
+    CHECK(test_s16_at(cars[0], 0x24) == 0 && cars[0][0x26] == 0 && test_s16_at(cars[0], 0x22) == 0);
+    CHECK(test_s16_at(cars[11], 0x24) == 3 && cars[11][0x26] == 2 && test_s16_at(cars[11], 0x22) == 11);
+    CHECK(test_s16_at(cars[12], 0x24) == 4 && cars[12][0x26] == 0 && test_s16_at(cars[12], 0x22) == 12);
+    CHECK(test_s16_at(cars[0], 0x06) == 0x8d && test_s16_at(cars[11], 0x06) == 0x8d);
+    CHECK(test_s16_at(cars[12], 0x06) == 0x8e && test_s16_at(cars[38], 0x06) == 0x8e);
+    CHECK(test_s16_at(cars[4], 0x1c) == 0x5a && test_s16_at(cars[4], 0x28) == 0);
+    CHECK(test_s16_at(cars[4], 0x64) == 0 && test_s16_at(cars[4], 0x78) == 0);
+    CHECK(cars[4][0x5e] == 0xff && cars[4][0x5f] == 0xff && cars[4][0x60] == 0xff && cars[4][0x61] == 0xff);
+    CHECK(timing[11 * 7 + 0] == 11 && timing[11 * 7 + 1] == 3);
+    CHECK(timing[11 * 7 + 2] == 0 && timing[11 * 7 + 6] == 0);
+    CHECK(timing[12 * 7 + 0] == 12 && timing[12 * 7 + 1] == 4);
+
+    network_bytes[0x0a] = 0xff;
+    network_bytes[0x14] = 0xff;
+    network_bytes[0x1e] = 0xff;
+    driver_records[0x9b] = 1;
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_network_prepare487180(cars, &in, &out) == 1);
+    CHECK(out.network_team_matches == 3 && out.eligibility_calls == 3);
+    CHECK(out.eligible_cars == 2 && out.inactive_cars == 37);
+    CHECK(test_s16_at(cars[0], 0x06) == 0x8e);
+    CHECK(test_s16_at(cars[1], 0x06) == 0x8d && test_s16_at(cars[2], 0x06) == 0x8d);
+    CHECK(timing[0] == 0 && timing[1] == 0);
+
+    memset(&out, 0, sizeof(out));
+    CHECK(gpm2_race_network_prepare487180(cars, 0, &out) == -1);
+}
+
 static void test_wave15_state80_tick(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
@@ -23523,6 +23600,7 @@ int main(void) {
     test_race_team_car_resolution4a1f20();
     test_race_setup_initialize48a090();
     test_race_session_race_init486220();
+    test_race_network_prepare487180();
     test_wave15_state80_tick();
     test_wave15_spin_recovery_tick();
     test_wave14_surface_tile_tail();

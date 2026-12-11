@@ -16717,6 +16717,15 @@ static void gpm2_boot_race_weekend_track_select(void) {
  * race setup FUN_00489800 depending on the argument. The setup internals
  * are controlled seams in this increment; entry structure is genuine. */
 static void gpm2_boot_race_weekend_entry(int32_t arg) {
+    {
+        /* Harness seam: network/direct weekend entry argument two is normally
+         * reached from network game flow outside the single-player boot path. */
+        const char *arg_env = getenv("GPM2_BOOT_TEST_RACE_ENTRY_ARG");
+        if (arg_env != 0 && arg_env[0] != 0) {
+            arg = atoi(arg_env);
+            gpm2_input_tracef("race_weekend_entry test_override arg=%d", arg);
+        }
+    }
     if (arg == 4 || arg == 8) {
         gpm2_input.word66e508 = 0;
     } else if (arg == 2) {
@@ -17009,9 +17018,35 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     }
     gpm2_input.word66d26a = 0;
     gpm2_input.word67d830 = gpm2_input.word66d26a;
-    gpm2_input_tracef("race_weekend_prepare FUN_00486220 controlled=1");
     if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
-        gpm2_input_tracef("race_weekend_bit3_prepare target=FUN_00487180 controlled=1");
+        gpm2_race_network_prepare487180_in_t prepare_in;
+        gpm2_race_network_prepare487180_out_t prepare_out;
+        int32_t prepare_result;
+        /* Transitional ordering: the oracle invokes FUN_00486220 here in
+         * FUN_00480090. The shell still uses the unified session-setup body
+         * that also contains the later grid-seed composition, but in the
+         * bit-three network lane this is the only invocation because the
+         * oracle does not enter FUN_0050add0. */
+        gpm2_boot_race_session_setup();
+        memset(&prepare_in, 0, sizeof(prepare_in));
+        memset(&prepare_out, 0, sizeof(prepare_out));
+        prepare_in.session_team_records = gpm2_input.session_team_records;
+        prepare_in.network_team_bytes66d3e0 = gpm2_input.byte66d3e0;
+        prepare_in.car_bound66d26a = &gpm2_input.word66d26a;
+        prepare_in.timing_words651250 = gpm2_input.race_stall_commentary_words651250;
+        prepare_in.focus_team6dc7e0 = (int16_t)gpm2_input.word6dc7e0;
+        prepare_in.team_records = &gpm2_input.team_records[0][0];
+        prepare_in.driver_records = &gpm2_input.driver_records[0][0];
+        prepare_in.component_table = &gpm2_input.seat_records[0][0][0];
+        prepare_result = gpm2_race_network_prepare487180(
+            gpm2_input.race_cars, &prepare_in, &prepare_out);
+        gpm2_input_tracef("race_network_prepare487180 result=%d cars=%d resolved=%d matches=%d eligible=%d inactive=%d carbound=%d timing=%d genuine=FUN_00487180",
+                          prepare_result, prepare_out.cars_scanned,
+                          prepare_out.resolved_drivers, prepare_out.network_team_matches,
+                          prepare_out.eligible_cars, prepare_out.inactive_cars,
+                          prepare_out.car_bound, prepare_out.timing_rows_written);
+    } else {
+        gpm2_input_tracef("race_weekend_prepare FUN_00486220 controlled=1");
     }
     {
         int32_t seat;
@@ -17032,9 +17067,9 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
             gpm2_input_tracef("race_weekend_bit3_entry target=FUN_00523130 controlled=1");
         } else {
             gpm2_boot_race_system_menu523150();
+            gpm2_input_tracef("race_weekend_orchestrate target=FUN_0050add0 arg=%d genuine=1", arg == 1 ? 1 : 0);
+            gpm2_boot_session_orchestrator(arg == 1 ? 1 : 0);
         }
-        gpm2_input_tracef("race_weekend_orchestrate target=FUN_0050add0 arg=%d genuine=1", arg == 1 ? 1 : 0);
-        gpm2_boot_session_orchestrator(arg == 1 ? 1 : 0);
     }
 }
 

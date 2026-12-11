@@ -6122,6 +6122,22 @@ int32_t gpm2_race_grid_order_case61_apply(
     return (int32_t)count;
 }
 
+int32_t gpm2_race_driver_scan4417d0(const uint8_t *driver_records,
+                                    int32_t team,
+                                    int32_t seat) {
+    int32_t index;
+    if (driver_records == 0) {
+        return 0;
+    }
+    for (index = 0; index < 78; index++) {
+        const uint8_t *record = driver_records + index * 174;
+        if ((int32_t)record[1] == team && (int32_t)record[2] == seat) {
+            return index + 1;
+        }
+    }
+    return 0;
+}
+
 int32_t gpm2_race_participation_eligibility489540(
     const uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
     int32_t car_index,
@@ -6163,6 +6179,89 @@ int32_t gpm2_race_participation_eligibility489540(
     if ((int16_t)(component[0x7a] | (component[0x7b] << 8)) == -1 ||
         component[0x88] == 0) {
         return 0;
+    }
+    return 1;
+}
+
+int32_t gpm2_race_network_prepare487180(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const gpm2_race_network_prepare487180_in_t *in,
+    gpm2_race_network_prepare487180_out_t *out) {
+    static const uint8_t network_team_offsets[4] = {0x00, 0x0a, 0x14, 0x1e};
+    int32_t index;
+    if (cars == 0 || in == 0 || out == 0 || in->session_team_records == 0 ||
+        in->network_team_bytes66d3e0 == 0 || in->car_bound66d26a == 0 ||
+        in->timing_words651250 == 0 || in->team_records == 0 ||
+        in->driver_records == 0 || in->component_table == 0 ||
+        in->focus_team6dc7e0 < 0 || in->focus_team6dc7e0 >= GPM2_RACE_TEAM_COUNT) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    {
+        uint8_t *focus = in->session_team_records + (int32_t)in->focus_team6dc7e0 * 0x62;
+        race_record_write_s16(focus, 0x06, 3);
+        race_record_write_s16(focus, 0x08, race_record_read_s16(focus, 0x06));
+        race_record_write_s16(focus, 0x24, 0);
+    }
+    *in->car_bound66d26a = GPM2_RACE_CAR_COUNT;
+    out->car_bound = GPM2_RACE_CAR_COUNT;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = cars[index];
+        int16_t team = (int16_t)(index / 3);
+        uint8_t seat = (uint8_t)(index % 3);
+        int32_t scan;
+        int16_t driver;
+        int32_t network_team = 0;
+        int32_t slot;
+        int32_t eligible = 0;
+        out->cars_scanned++;
+        race_record_write_s16(car, 0x24, team);
+        car[0x26] = seat;
+        out->driver_lookup_calls++;
+        scan = gpm2_race_driver_scan4417d0(in->driver_records, team, seat);
+        driver = (int16_t)(scan - 1);
+        if (scan != 0) {
+            out->resolved_drivers++;
+        }
+        race_record_write_s16(car, 0x22, driver);
+        race_record_write_s16(car, 0x28, 0);
+        race_record_write_s16(car, 0x64, 0);
+        race_record_write_s16(car, 0x78, 0);
+        car[0x5e] = 0xff;
+        car[0x5f] = 0xff;
+        car[0x60] = 0xff;
+        car[0x61] = 0xff;
+        race_record_write_s16(car, 0x1c, 0x5a);
+        for (slot = 0; slot < 4; slot++) {
+            if ((int32_t)team == (int32_t)in->network_team_bytes66d3e0[network_team_offsets[slot]]) {
+                network_team = 1;
+            }
+        }
+        if (network_team != 0) {
+            out->network_team_matches++;
+            out->eligibility_calls++;
+            eligible = gpm2_race_participation_eligibility489540(
+                (const uint8_t (*)[GPM2_RACE_CAR_RECORD_SIZE])cars, index,
+                in->team_records, in->driver_records, in->component_table);
+            if (eligible < 0) {
+                return -1;
+            }
+        }
+        if (network_team == 0 || eligible == 0) {
+            race_record_write_s16(car, 0x06, 0x8e);
+            out->inactive_cars++;
+        } else {
+            race_record_write_s16(car, 0x06, 0x8d);
+            out->eligible_cars++;
+        }
+        in->timing_words651250[index * 7 + 0] = (uint16_t)driver;
+        in->timing_words651250[index * 7 + 1] = (uint16_t)team;
+        in->timing_words651250[index * 7 + 2] = 0;
+        in->timing_words651250[index * 7 + 3] = 0;
+        in->timing_words651250[index * 7 + 4] = 0;
+        in->timing_words651250[index * 7 + 5] = 0;
+        in->timing_words651250[index * 7 + 6] = 0;
+        out->timing_rows_written++;
     }
     return 1;
 }

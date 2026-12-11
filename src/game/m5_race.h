@@ -4473,6 +4473,47 @@ int32_t gpm2_race_participation_eligibility489540(
     const uint8_t *driver_records,
     const uint8_t *component_table);
 
+/* FUN_004417d0: scan the seventy-eight stride-174 driver records for the
+   first matching team byte +1 and seat byte +2. Returns the one-based index,
+   or zero when no seat occupant exists. */
+int32_t gpm2_race_driver_scan4417d0(const uint8_t *driver_records,
+                                    int32_t team,
+                                    int32_t seat);
+
+typedef struct {
+    uint8_t *session_team_records;
+    const uint8_t *network_team_bytes66d3e0;
+    uint16_t *car_bound66d26a;
+    uint16_t *timing_words651250;
+    int16_t focus_team6dc7e0;
+    const uint8_t *team_records;
+    const uint8_t *driver_records;
+    const uint8_t *component_table;
+} gpm2_race_network_prepare487180_in_t;
+
+typedef struct {
+    int32_t cars_scanned;
+    int32_t driver_lookup_calls;
+    int32_t resolved_drivers;
+    int32_t network_team_matches;
+    int32_t eligibility_calls;
+    int32_t eligible_cars;
+    int32_t inactive_cars;
+    int32_t timing_rows_written;
+    int32_t car_bound;
+} gpm2_race_network_prepare487180_out_t;
+
+/* FUN_00487180 network/direct-session preparation. The oracle rebuilds all
+   39 car team/seat/driver assignments, admits only cars belonging to the four
+   network player team bytes through the FUN_00489540 predicate, and mirrors
+   driver/team plus five zero words into the seven-word-per-car table at
+   0x00651250. Session backing uses the oracle 0x006515b0 record base: words
+   +0x06/+0x08 are the seat limits and word +0x24 is the branch word. */
+int32_t gpm2_race_network_prepare487180(
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
+    const gpm2_race_network_prepare487180_in_t *in,
+    gpm2_race_network_prepare487180_out_t *out);
+
 typedef struct {
     const int16_t *ttd_words;
     const uint8_t *session_flag_bytes;
