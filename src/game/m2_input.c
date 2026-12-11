@@ -531,6 +531,7 @@ static int16_t gpm2_boot_message_mode_word(void) {
 
 static void gpm2_boot_difficulty_action(void);
 static void gpm2_boot_main_menu(void);
+static void gpm2_boot_race_system_menu_reset523130(void);
 static void gpm2_boot_scenario_entry(void);
 static void gpm2_boot_team_selection_entry(void);
 static void gpm2_boot_link_play_entry(void);
@@ -15244,7 +15245,7 @@ static void gpm2_boot_player_message_screen_513690(void) {
     }
     participation = gpm2_input.race_cars[selected][0x514];
     if (gpm2_input.dword57b2ee != 0) {
-        gpm2_input_tracef("player_message_network_helper target=FUN_00523130 controlled=1");
+        gpm2_boot_race_system_menu_reset523130();
     }
     memcpy(gpm2_input.player_message_car_copy, gpm2_input.race_cars[selected], 1542);
     gpm2_input_tracef("player_message_screen FUN_00513690 entry copy606=1 word61b262=3");
@@ -16620,6 +16621,17 @@ static void gpm2_boot_race_weekend_launcher(void) {
     gpm2_boot_race_weekend_body();
 }
 
+/* FUN_00523130 resets the window system menu through GetSystemMenu with
+ * the revert argument. The oracle discards the return value. */
+static void gpm2_boot_race_system_menu_reset523130(void) {
+    HWND window = (HWND)(uintptr_t)gpm2_input.dword6e932c;
+    if (window != 0) {
+        (void)GetSystemMenu(window, TRUE);
+    }
+    gpm2_input_tracef("race_system_menu_reset523130 FUN_00523130 window=%d genuine=1",
+                      window != 0);
+}
+
 /* FUN_00523150 resets the window system menu, inserts the oracle separator
  * at position six, then inserts the three popup menu resources at that same
  * position in oracle order. Because every insertion uses position six, the
@@ -17064,7 +17076,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     }
     if (arg != 8) {
         if (((uint16_t)gpm2_input.word66e508 & 0x8) != 0) {
-            gpm2_input_tracef("race_weekend_bit3_entry target=FUN_00523130 controlled=1");
+            gpm2_boot_race_system_menu_reset523130();
         } else {
             gpm2_boot_race_system_menu523150();
             gpm2_input_tracef("race_weekend_orchestrate target=FUN_0050add0 arg=%d genuine=1", arg == 1 ? 1 : 0);

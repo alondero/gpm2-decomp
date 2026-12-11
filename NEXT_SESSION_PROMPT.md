@@ -1,12 +1,13 @@
 # Next session
 
 Milestone 6 in progress. Last verified: FUN_00487180 network preparation is
-byte-EXACT and genuinely integrated; match total 245/2277 after twenty-three race/session support functions. The oracle stride
-for the team-indexed session backing is decimal 98 (0x62). FUN_00486220
-network lane and the thirteen-team finance/staff scan are genuine. Native
-coverage proves network preparation admission/rejection; executable
-argument-two evidence is result=1 cars=39 resolved=36 matches=3 eligible=2
-inactive=37 carbound=39 timing=39 before FUN_00523130, with no FUN_0050add0
+byte-EXACT and genuinely integrated; match total 245/2277. FUN_00523130 is
+now genuinely integrated as the bit-three network system-menu reset and in
+the network player-message head. The oracle stride for the team-indexed
+session backing is decimal 98 (0x62). FUN_00486220 network lane and the
+thirteen-team finance/staff scan are genuine. Executable argument-two
+evidence is result=1 cars=39 resolved=36 matches=3 eligible=2 inactive=37
+carbound=39 timing=39 before genuine FUN_00523130, with no FUN_0050add0
 orchestrator entry.
 
 ## Immediate next steps (in order)

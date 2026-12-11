@@ -4090,7 +4090,7 @@ def test_race_weekend_bit3_network_preparation(boot_exe):
         press_enter(hwnd)
         wait_for_trace(TRACE, "session_select_ready", process)
         press_enter(hwnd)
-        lines = wait_for_trace(TRACE, "race_network_prepare487180", process, timeout=15)
+        lines = wait_for_trace(TRACE, "race_system_menu_reset523130", process, timeout=15)
         assert_ordered(
             lines,
             [
@@ -4098,7 +4098,7 @@ def test_race_weekend_bit3_network_preparation(boot_exe):
                 "race_weekend FUN_00480000 arg=2 modeword66e508=0x8",
                 "race_session_network_init486220 lane=1 limit=90 tail=26 marker=2 carbound=12 genuine=FUN_00486220",
                 "race_network_prepare487180 result=1 cars=39",
-                "race_weekend_bit3_entry target=FUN_00523130 controlled=1",
+                "race_system_menu_reset523130 FUN_00523130 window=1 genuine=1",
             ],
         )
         prepare_lines = [line for line in lines if "race_network_prepare487180 result=1" in line]
