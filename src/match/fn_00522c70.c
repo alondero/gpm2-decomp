@@ -1,0 +1,11 @@
+// MATCH: exact
+typedef struct {
+    char pad_0000[0x030c];
+    short word_030c;
+} Record522c70;
+
+int FUN_00522c70(Record522c70 *record)
+{
+    record->word_030c = 0;
+    return 1;
+}
