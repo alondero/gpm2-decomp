@@ -1,10 +1,11 @@
 # Next session
 
-Milestone 6 in progress. Match total 402/2277 (1.98% of code bytes). Last
-session byte-matched 22 more functions exactly (64-67 byte range). Hit rate
+Milestone 6 in progress. Match total 409/2277 (2.02% of code bytes). Last
+session byte-matched 29 more functions exactly (62-68 byte range). Hit rate
 very high. Parked: FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0
-54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1% (oracle folds indexed
-`arr[i] &= mask` into one memory-op; VC2 splits load/and/store - unsolved).
+54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1% (indexed AND-mask memory fold
+unsolved - note OR-mask folding DOES reproduce, see FUN_00450010),
+FUN_0049d810 92.3% (commutative-sum operand order in byte-read addressing).
 
 ## Immediate next steps (in order)
 
@@ -40,6 +41,10 @@ very high. Parked: FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0
   externs emit value loads - choose per oracle (FUN_0040d760/FUN_004e8390).
 - `++` on a char global reproduces direct `inc byte ptr` memory increments;
   `x = x + 1` does not (FUN_0050beb0).
+- `or dword ptr [mem], imm` folding DOES reproduce for indexed arrays via
+  `*(int *)&arr[i*64] |= 1` (FUN_00450010) - the AND variant does not fold.
+- Explicit `return;` after a final void call emits the dead jmp-to-epilogue
+  (confirmed again in FUN_004432a0/FUN_004432f0 label formatters).
 - Addition canonicalization: base address first, then constant offset
   (`(int)&DAT[0] + idx*scale + 0x6a` ordering matters) - FUN_0045f640.
 - Empty `if (x != 0) {}` emits cmp + je +0 (zero displacement).
