@@ -1,15 +1,12 @@
 # Next session
 
-Milestone 6 in progress. Match total 266/2277. Last session byte-matched the
-two jump-table switch functions exactly: FUN_00402ac0 central timer dispatcher
-(485 bytes, sparse switch with byte remap table - extract remap/jump tables
-directly from oracle binary, case bodies emit in source order, stacked labels
-each get a dense index) and FUN_00403d60 character-width font dispatch (208
-bytes - callee char prototypes avoid promotion movsx). Key unlock: oracle
-dead end-of-then jumps after return ARE emitted by plain `if (c) { return; }
-else { ... }` - this shape matched FUN_00402ac0 first try; retry FUN_00402590
-(91.4%) with per-link nested if/else rather than flat else-if chain.
-FUN_00401510 remains parked at 96.8%.
+Milestone 6 in progress. Match total 278/2277 (1.46% of code bytes). Last
+session byte-matched 14 functions exactly including the two jump-table
+switches (FUN_00402ac0 timer dispatcher 485b, FUN_00403d60 font width 208b)
+plus twelve small helpers. New encodings in docs/MATCHING.md: explicit
+`return;` emits dead jmp-to-next in void tails; sparse-switch remap/jump
+tables extract directly from oracle binary. Retry FUN_00402590 (91.4%) with
+the plain if/else dead-jump shape; FUN_00401510 remains parked at 96.8%.
 
 ## Immediate next steps (in order)
 

@@ -31,11 +31,11 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>).
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>266 of 2277 functions</strong> (1.45% of game code bytes); 269 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>278 of 2277 functions</strong> (1.47% of game code bytes); 281 attempted.<!-- match:end --></p>
 
 <div class="latest">
-<h2>Latest update - jump-table switch functions byte-exact (2026-12-11)</h2>
-<p>Two jump-table switch functions byte-matched exactly: the central timer dispatcher <code>FUN_00402ac0</code> (485 bytes, sparse switch with byte remap table) and the character-width font dispatch <code>FUN_00403d60</code> (208 bytes). The match total is <strong>266 of 2277 functions</strong>. Proven technique: oracle dead end-of-then jumps after return are emitted by plain if/else structure - a lead for finishing the parked key dispatcher. Next: redraw callee bodies and remaining small packets.</p>
+<h2>Latest update - fourteen-function match batch byte-exact (2026-12-11)</h2>
+<p>Fourteen oracle functions byte-matched this session, raising the total to <strong>278 of 2277 functions</strong> (1.46% of game code bytes). Highlights: the central timer dispatcher <code>FUN_00402ac0</code> (485 bytes, sparse switch with byte remap table) and the character-width font dispatch <code>FUN_00403d60</code> (208 bytes, dense jump table), plus twelve small helpers. New compiler-shape encodings proven: explicit <code>return;</code> emits the dead jump-to-next in void tails, and sparse-switch tables can be extracted directly from the oracle binary. Next: redraw callee bodies and further small-function batches.</p>
 <p><strong>Evidence:</strong> <code>python tools/match.py new 0x402ac0</code> and other previously crashing packets now generate; <code>python tools/match.py diff 0x402590</code> reports 91.4%; full verification is green.</p>
 <p><strong>Next:</strong> redraw callee bodies <code>FUN_00482880</code>/<code>FUN_0052c5d0</code> (large compiler-shape work), tractable small packets such as <code>FUN_00402ac0</code>/<code>FUN_00403d60</code>, and the remaining milestone-6 network/live-race integration lanes.</p>
 </div>
@@ -118,6 +118,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Ladder of proof</h2>
 <table>
 <tr><th>Rung</th><th>Status</th></tr>
+<tr><td>2026-12-11</td><td>Fourteen functions byte-exact in one session including both jump-table switch dispatchers; match total 278/2277</td></tr>
 <tr><td>2026-12-11</td><td>FUN_00402ac0 timer dispatcher (485b) and FUN_00403d60 font width dispatch (208b) byte-exact - both jump-table switches; dead end-of-then jump shape identified</td></tr>
 <tr><td>2026-12-11</td><td>tools/match.py packet-generation crash fixed; FUN_00402590 key dispatcher hand-matched to 91.4% partial (dead end-of-then jump pruning unsolved); || evaluation-order finding documented</td></tr>
 <tr><td>2026-12-12</td><td>FUN_0045c0a0 career-math first sections and driver-form reconciliation genuine (byte-pinned, unified 0x6b4780 backing, acc evidence first=4521 last=4761)</td></tr>

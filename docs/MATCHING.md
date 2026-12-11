@@ -132,6 +132,14 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 - **Assignment-as-loop-condition**: `while (buf[0] = *p++)` reproduces a direct
   positive conditional loop exit that `if (...) break` never emits. Unlocked
   `FUN_00403950` EXACT.
+- **Explicit `return;` in a void function** emits the dead jmp-to-next before
+  the epilogue (same artifact as the return-value load in non-void tails).
+  Unlocked `FUN_00537870` EXACT. Stdcall definitions spell
+  `void __stdcall FUN(int a, ...)` which reproduces `ret 0x10` tail bytes.
+- **Sparse-switch reconstruction**: extract the byte remap table and jump table
+  directly from the oracle binary (file offset = 0x400 + va - 0x401000) to
+  recover exact case values; case bodies emit in source-written order and each
+  stacked label gets its own table entry. Unlocked `FUN_00402ac0`/`FUN_00403d60`.
 
 ## Rules
 
