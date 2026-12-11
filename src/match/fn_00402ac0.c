@@ -1,27 +1,62 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x00402ac0. Workflow: docs/MATCHING.md
 
-extern int DAT_00402b52;
-extern int DAT_00402b61;
-extern int DAT_00402b70;
-extern int DAT_00402bc6;
-extern int DAT_00402bda;
-extern int DAT_00402c35;
-extern int DAT_006e89ef;
-extern int DAT_006e8ef0;
-extern int DAT_00715084;
-int FUN_00407730();
-int FUN_004079d0();
-int FUN_00448590();
-int FUN_00450650();
-int FUN_004506e0();
-int FUN_00451410();
-int FUN_004b33f0();
-int FUN_004ee1b0();
-int FUN_00504870();
-int FUN_00538e60();
+extern char DAT_006e89ef;
+extern char DAT_006e8ef0;
+extern unsigned char DAT_00715084;
+void FUN_00407730();
+void FUN_004079d0();
+void FUN_00448590();
+void FUN_00450650();
+void FUN_004506e0();
+void FUN_00451410();
+void FUN_004b33f0();
+void FUN_004ee1b0();
+void FUN_00504870();
+void FUN_00538e60();
 
-int FUN_00402ac0()
+void FUN_00402ac0(int param_1)
 {
-    return 0;
+    if (DAT_00715084 != 0) {
+        return;
+    } else {
+        DAT_00715084 = 1;
+    }
+    if (param_1 == 0xb) {
+        FUN_004506e0();
+    } else if (param_1 == 10) {
+        FUN_00450650();
+    } else if (param_1 == 3) {
+        FUN_00407730();
+    } else if (param_1 == 0x47) {
+        FUN_004b33f0();
+    } else if (param_1 == 1) {
+        switch (DAT_006e8ef0) {
+        case 0xb:
+        case 100:
+            FUN_004079d0(2);
+            break;
+        case 10:
+            FUN_004079d0(3);
+            break;
+        case 0xc:
+            if (DAT_006e89ef == 10) {
+                FUN_004079d0(3);
+            } else {
+                FUN_004079d0(2);
+            }
+            break;
+        }
+    } else if (param_1 == 6) {
+        FUN_00448590();
+    } else if (param_1 == 0x1f) {
+        FUN_004ee1b0();
+    } else if (param_1 == 0xc) {
+        FUN_00451410();
+    } else if (param_1 == 0x1e) {
+        FUN_00504870();
+    } else if (param_1 == 0x11) {
+        FUN_00538e60();
+    }
+    DAT_00715084 = 0;
 }

@@ -1,14 +1,15 @@
 # Next session
 
-Milestone 6 in progress. Match total 264/2277 (1.39% of code bytes). Last
-session: fixed tools/match.py packet generation for functions whose relocation
-sites sit near instruction/extent ends (struct.error crash); parked
-FUN_00402590 system-key dispatcher at 91.4% partial - oracle emits dead
-end-of-then jumps after return-0 in an else-if chain that VC2 prunes in every
-tried structure. Key new finding: equality operand order `aa[i] == param_1`
-(array element written left) flips || operand evaluation order vs
-`param_1 == aa[i]`; written order of the || operands themselves does not
-matter. FUN_00401510 remains parked at 96.8% on loop-end jump threading.
+Milestone 6 in progress. Match total 266/2277. Last session byte-matched the
+two jump-table switch functions exactly: FUN_00402ac0 central timer dispatcher
+(485 bytes, sparse switch with byte remap table - extract remap/jump tables
+directly from oracle binary, case bodies emit in source order, stacked labels
+each get a dense index) and FUN_00403d60 character-width font dispatch (208
+bytes - callee char prototypes avoid promotion movsx). Key unlock: oracle
+dead end-of-then jumps after return ARE emitted by plain `if (c) { return; }
+else { ... }` - this shape matched FUN_00402ac0 first try; retry FUN_00402590
+(91.4%) with per-link nested if/else rather than flat else-if chain.
+FUN_00401510 remains parked at 96.8%.
 
 ## Immediate next steps (in order)
 
