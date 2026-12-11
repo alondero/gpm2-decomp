@@ -16509,6 +16509,65 @@ static void gpm2_boot_formation_dialog_screen(void) {
     gpm2_input_tracef("formation_dialog_ready type=%d", (int)type);
 }
 
+/* FUN_00514530 initial-fuel calculation over the live stride-0x606 car
+ * record: laps remaining, the next positive pit-stop delta, two extra laps,
+ * the signed capacity cap at +0x7f and the negative-to-zero clamp. */
+static int32_t gpm2_boot_initial_fuel514530(int32_t car_index) {
+    uint8_t *car = gpm2_input.race_cars[car_index];
+    int16_t laps = (int16_t)gpm2_le16_read(car, 0x1c);
+    return gpm2_calc_initial_fuel_load(laps, car[0x21], car + 0x5e, (int8_t)car[0x7f]);
+}
+
+/* FUN_00522300 controlled-team fuel packing. The oracle scans all 39 cars,
+ * selects cars whose signed team word names a team-record controlled byte,
+ * then switches on session type one through five. Practice/qualifying types
+ * write five litres, the formation type recalculates only when the current
+ * signed fuel is at most five, and the race type recalculates for argument
+ * zero. The race lane also makes the dead FUN_00489a20 call before the
+ * overwriting FUN_00514530 call; preserve that ordering evidence without
+ * treating the dead result as fuel. */
+static void gpm2_boot_network_car_pack522300(int32_t arg) {
+    int32_t scanned = 0;
+    int32_t controlled = 0;
+    int32_t writes = 0;
+    int32_t dead489a20 = 0;
+    int32_t first_fuel = -1;
+    int32_t index;
+    uint32_t type = gpm2_input.byte66dc37 & 0xff;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        uint8_t *car = gpm2_input.race_cars[index];
+        int32_t team = (int16_t)gpm2_le16_read(car, 0x24);
+        int32_t fuel = 0;
+        scanned++;
+        if (team < 0 || team >= GPM2_TEAM_RECORD_SLOTS ||
+            gpm2_input.team_records[team][GPM2_TEAM_RECORD_CONTROLLED] != 1) {
+            continue;
+        }
+        controlled++;
+        if (type == 1 || type == 2 || type == 3) {
+            fuel = 5;
+        } else if (type == 4) {
+            if ((int8_t)car[0x7e] <= 5) {
+                fuel = gpm2_boot_initial_fuel514530(index);
+            }
+        } else if (type == 5) {
+            if (arg == 0) {
+                if ((int8_t)car[0x7e] <= 5) {
+                    dead489a20++;
+                }
+                fuel = gpm2_boot_initial_fuel514530(index);
+            }
+        }
+        car[0x7e] = (uint8_t)fuel;
+        writes++;
+        if (first_fuel < 0) {
+            first_fuel = fuel;
+        }
+    }
+    gpm2_input_tracef("weekend_orchestrator_carpack FUN_00522300 arg=%d scanned=%d controlled=%d writes=%d firstfuel=%d dead489a20=%d genuine=1",
+                      arg, scanned, controlled, writes, first_fuel, dead489a20);
+}
+
 static void gpm2_boot_session_orchestrator(int32_t arg) {
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
     int32_t index;
@@ -16516,14 +16575,23 @@ static void gpm2_boot_session_orchestrator(int32_t arg) {
     gpm2_input_tracef("weekend_orchestrator_cleanup FUN_0050ac70+FUN_0050b040 controlled=1");
     gpm2_input.word651b48 = 0;
     gpm2_input.word66e508 = 0;
-    gpm2_input.word66d252 = (type == 5) ? gpm2_input.word66d188 : 3;
-    if (type == 4) {
-        gpm2_input.word66d252 = 1;
+    /* The exact FUN_0050add0 match preserves the original conversion artifact
+     * in the type-five conditional expression: the byte lap-count source is
+     * masked through 0xffff00ff before the word store, so the result is zero. */
+    gpm2_input.word66d252 = (type == 5) ? 0 : 3;
+    if (type == 5) {
+        gpm2_input_tracef("weekend_orchestrator_type5_word66d252=0 genuine=1");
     }
     if (arg != 0 && type >= 4) {
         gpm2_input.byte661137 = 1;
     }
+    if (gpm2_input.dword57b2ee == 0) {
+        gpm2_boot_network_car_pack522300(arg);
+    }
     gpm2_input.byte651240 = 0;
+    if (type == 4) {
+        gpm2_input.word66d252 = 1;
+    }
     if (type != 5) {
         gpm2_input_tracef("weekend_orchestrator_racecontrol FUN_0051f7a0 controlled=1");
     }
@@ -16544,13 +16612,12 @@ static void gpm2_boot_session_orchestrator(int32_t arg) {
             gpm2_input.race_cars[index][0x16] = 0;
         }
     }
-    gpm2_input_tracef("weekend_orchestrator_prepare FUN_00486220 controlled=1");
-    gpm2_boot_race_session_setup();
     if ((gpm2_input.byte6b4756 & 4) != 0 && type == 4 && gpm2_input.byte67d9c6 == 0 &&
         ((gpm2_input.byte6b4756 & 0x10) != 0 || (gpm2_input.byte6b4756 & 8) != 0)) {
         gpm2_input.byte66d268 = 1;
         gpm2_input.byte66dc37 = 3;
         gpm2_input_tracef("formation_dialog_prepare FUN_00486220 controlled=1");
+        gpm2_boot_race_session_setup();
         gpm2_input.byte66dc37 = 4;
         gpm2_input.byte67d9c6 = 1;
         gpm2_input.word645d02 = 0;
@@ -16561,6 +16628,8 @@ static void gpm2_boot_session_orchestrator(int32_t arg) {
         gpm2_boot_formation_dialog_screen();
         return;
     }
+    gpm2_input_tracef("weekend_orchestrator_prepare FUN_00486220 controlled=1");
+    gpm2_boot_race_session_setup();
     gpm2_boot_session_hub_screen();
 }
 

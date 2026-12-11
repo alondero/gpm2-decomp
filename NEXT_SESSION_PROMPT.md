@@ -1,7 +1,7 @@
 # Next session
 
 Milestone 6 in progress. Last verified: FUN_00487180 network preparation is
-byte-EXACT and genuinely integrated; match total 246/2277 after FUN_0050add0 became byte-EXACT. FUN_00523130 is
+byte-EXACT and genuinely integrated; match total 246/2277 after FUN_0050add0 became byte-EXACT; its ordering and FUN_00522300 fuel packing are now genuine in the shell. FUN_00523130 is
 now genuinely integrated as the bit-three network system-menu reset and in
 the network player-message head. The oracle stride for the team-indexed
 session backing is decimal 98 (0x62). FUN_00486220 network lane and the
@@ -12,9 +12,9 @@ orchestrator entry.
 
 ## Immediate next steps (in order)
 
-1. Use exact FUN_0050add0 as reference to correct shell orchestrator ordering (type-five word quirk, FUN_00522300 nonnetwork call, formation-edge FUN_00486220 ordering).
-2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 (large multi-session compiler-shape work) and the remaining network lanes.
-3. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
+1. Redraw callee bodies FUN_00482880/FUN_0052c5d0 (large multi-session compiler-shape work) and the remaining network lanes.
+2. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
+3. Candidate exact-match follow-up: FUN_00522300 fuel packing, now genuinely integrated in the shell.
 
 ## Guardrails
 
