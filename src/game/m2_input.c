@@ -16522,15 +16522,16 @@ static int32_t gpm2_boot_initial_fuel514530(int32_t car_index) {
  * selects cars whose signed team word names a team-record controlled byte,
  * then switches on session type one through five. Practice/qualifying types
  * write five litres, the formation type recalculates only when the current
- * signed fuel is at most five, and the race type recalculates for argument
- * zero. The race lane also makes the dead FUN_00489a20 call before the
- * overwriting FUN_00514530 call; preserve that ordering evidence without
- * treating the dead result as fuel. */
+ * signed fuel is at most five, and the race type always recalculates. The
+ * race argument only selects whether the dead FUN_00489a20 lane is reached;
+ * FUN_00514530 overwrites its result in either lane. A zero result is not
+ * written back, preserving the prior fuel byte exactly as the oracle does. */
 static void gpm2_boot_network_car_pack522300(int32_t arg) {
     int32_t scanned = 0;
     int32_t controlled = 0;
     int32_t writes = 0;
     int32_t dead489a20 = 0;
+    int32_t preserved = 0;
     int32_t first_fuel = -1;
     int32_t index;
     uint32_t type = gpm2_input.byte66dc37 & 0xff;
@@ -16551,21 +16552,23 @@ static void gpm2_boot_network_car_pack522300(int32_t arg) {
                 fuel = gpm2_boot_initial_fuel514530(index);
             }
         } else if (type == 5) {
-            if (arg == 0) {
-                if ((int8_t)car[0x7e] <= 5) {
-                    dead489a20++;
-                }
-                fuel = gpm2_boot_initial_fuel514530(index);
+            if (arg == 0 && (int8_t)car[0x7e] <= 5) {
+                dead489a20++;
             }
+            fuel = gpm2_boot_initial_fuel514530(index);
         }
-        car[0x7e] = (uint8_t)fuel;
-        writes++;
         if (first_fuel < 0) {
             first_fuel = fuel;
         }
+        if (fuel != 0) {
+            car[0x7e] = (uint8_t)fuel;
+            writes++;
+        } else {
+            preserved++;
+        }
     }
-    gpm2_input_tracef("weekend_orchestrator_carpack FUN_00522300 arg=%d scanned=%d controlled=%d writes=%d firstfuel=%d dead489a20=%d genuine=1",
-                      arg, scanned, controlled, writes, first_fuel, dead489a20);
+    gpm2_input_tracef("weekend_orchestrator_carpack FUN_00522300 arg=%d type=%d scanned=%d controlled=%d writes=%d preserved=%d firstfuel=%d dead489a20=%d genuine=1",
+                      arg, (int)type, scanned, controlled, writes, preserved, first_fuel, dead489a20);
 }
 
 static void gpm2_boot_session_orchestrator(int32_t arg) {

@@ -4347,7 +4347,7 @@ def test_weekend_hub_formation_direct_and_skip_tail(boottrace_process):
             "weekend_hub_skip type=4 bit=0 next=5",
             "weekend_orchestrator FUN_0050add0 arg=0 type=5",
             "weekend_orchestrator_type5_word66d252=0 genuine=1",
-            "weekend_orchestrator_carpack FUN_00522300 arg=0 scanned=39 controlled=3 writes=3 firstfuel=21 dead489a20=1 genuine=1",
+            "weekend_orchestrator_carpack FUN_00522300 arg=0 type=5 scanned=39 controlled=3 writes=3 preserved=0 firstfuel=21 dead489a20=0 genuine=1",
             "weekend_hub_skip type=5 bit=0 target=FUN_0050bf20",
             "race_weekend_tail target=FUN_004a77e0 post_session genuine=1",
             "post_session_screen FUN_004a77e0",
@@ -5149,6 +5149,9 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
             "formation_dialog_ready type=4",
         ],
     )
+    carpack4 = next(line for line in lines
+                    if "weekend_orchestrator_carpack" in line and "type=4" in line)
+    assert "writes=2 preserved=1" in carpack4
     assert "weekend_hub_ready type=4" not in TRACE.read_text(encoding="latin-1")
     # The formation screen identity must not leak into the following race
     # hub: after the genuine formation pit-confirm plus the type-four
