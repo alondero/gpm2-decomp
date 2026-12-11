@@ -1,11 +1,15 @@
-// MATCH: todo
+// MATCH: exact
 // Oracle function at virtual address 0x00410870. Workflow: docs/MATCHING.md
 
-extern int DAT_006dc7e0;
+extern short DAT_006dc7e0;
 int FUN_004108b0();
-int FUN_00539bc4();
+int sprintf();
 
-int FUN_00410870()
+void FUN_00410870(int param_1)
 {
-    return 0;
+    int pp;
+
+    pp = 0;
+    pp = FUN_004108b0(DAT_006dc7e0);
+    sprintf(param_1, "phot%c.pcx", pp + 0x61);
 }

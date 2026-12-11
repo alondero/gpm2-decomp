@@ -1,22 +1,20 @@
 # Next session
 
-Milestone 6 in progress. Match total 373/2277 (1.84% of code bytes). Last
-session byte-matched 32 functions exactly in small/medium batches (58-59
-byte helpers, file open/destroy validators, table cell address calculators,
-media stream callback, pixel plot, sound option branch). Hit rate now very
-high: most small functions match first try. Parked: FUN_00402590 91.4%,
-FUN_00401510 96.8% (STUCK notes in files), FUN_0046edc0 54.5% partial.
+Milestone 6 in progress. Match total 402/2277 (1.98% of code bytes). Last
+session byte-matched 22 more functions exactly (64-67 byte range). Hit rate
+very high. Parked: FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0
+54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1% (oracle folds indexed
+`arr[i] &= mask` into one memory-op; VC2 splits load/and/store - unsolved).
 
 ## Immediate next steps (in order)
 
-1. Continue smallest-first batch matching (~1660 unmatched; next candidates
-   59-60+ bytes growing into medium functions). Batch workflow: generate
-   packets for 8 at once, write all reconstructions via python script files
+1. Continue smallest-first batch matching (~1630 unmatched; next candidates
+   67+ bytes: 0x410900/0x410940 area and beyond). Batch workflow: generate
+   packets for 8 at once, write reconstructions via python script files
    (shell heredocs mangle backslashes), diff, fix shapes.
 2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 (large multi-session
    compiler-shape work) and the remaining network lanes.
-3. Optional: retry FUN_00402590 with plain if/else dead-jump shape; finish
-   FUN_00401510 jump-threading shape.
+3. Optional: retry FUN_00402590 with plain if/else dead-jump shape.
 
 ## Proven expression-shape encodings (add to docs/MATCHING.md when convenient)
 
@@ -31,8 +29,20 @@ FUN_00401510 96.8% (STUCK notes in files), FUN_0046edc0 54.5% partial.
 - `void __stdcall` reproduces `ret 0x10` epilogues (@16 file name suffix).
 - `__fastcall` reproduces the `mov [ebp-4], ecx` artifact.
 - Explicit `return;` in void functions emits the dead jmp-to-next shape.
-- if/else with returns in both branches threads through a shared tail;
-  dropping the else when control flows to a single return matches oracle.
+- Nested `} else { if }` with continuation return outside emits the dead
+  end-of-then jump targeting the continuation (FUN_004d1da0).
+- Unreachable code after `return;` IS emitted literally by VC2 - shared
+  continuation entries reconstruct as `call; return;` plus dead code; goto
+  guards work there (FUN_00537b30, FUN_004d7160).
+- extern `__stdcall` WITHOUT dllimport reproduces direct thunk calls;
+  dllimport emits `call dword ptr [__imp__]` instead (both occur in oracle).
+- Array-typed extern globals decay to immediate address pushes; scalar int
+  externs emit value loads - choose per oracle (FUN_0040d760/FUN_004e8390).
+- `++` on a char global reproduces direct `inc byte ptr` memory increments;
+  `x = x + 1` does not (FUN_0050beb0).
+- Addition canonicalization: base address first, then constant offset
+  (`(int)&DAT[0] + idx*scale + 0x6a` ordering matters) - FUN_0045f640.
+- Empty `if (x != 0) {}` emits cmp + je +0 (zero displacement).
 - Sparse-switch remap/jump tables extract directly from oracle binary bytes.
 
 ## Guardrails
