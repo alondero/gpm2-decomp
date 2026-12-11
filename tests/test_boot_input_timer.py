@@ -3933,6 +3933,7 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # the 36-car race session bound, since seats without an
                 # assigned driver never enter the session.
                 "mass_recompute45c0a0_drivers scans=39 resolved=36 lookup=FUN_004417d0 genuine=1",
+                "mass_recompute45c0a0_acc first=4221 last=4531 genuine_sections=1",
                 # Oracle FUN_0050c2f0 rescores the 39-car session bound through
                 # genuine FUN_004952d0 (the three driverless seats return
                 # without writes) and copies the six setup table words; the

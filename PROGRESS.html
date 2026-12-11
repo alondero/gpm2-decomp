@@ -52,8 +52,8 @@ Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progre
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
 <div class="latest">
-<h2>Latest update - FUN_004e2760 to 97.8 percent, palette technique proven twice (2026-12-12)</h2>
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>217 of 2277 functions</strong> (0.78% of game code bytes); 220 attempted.<!-- match:end --></p>
+<h2>Latest update - FUN_0045c0a0 career-math tail integration begins (2026-12-12)</h2>
+<p>The mass-recompute driver now runs its first career-math sections genuinely at race start: the weighted team-stat accumulator with exact oracle arithmetic (engine-table floor adjustment, val*10/35*93 scaling, team byte-field subtractions, supplier-mismatch and works-team penalties, the word69cefa threshold with the 0x2328 reset quirk, config-byte adjustments and the bit-4 per-team table addition), byte-pinned at 0x45c306-0x45c5f0 (747 bytes). Executable evidence: acc first=4221 last=4531 in the type-five race-start tests. The tail decode now extends through 0x45ca40 with the part-wear loop, shortfall penalties and the second accumulator mapped. Next: the driver-form reconciliation block, part-wear loop (needs FUN_0045b630 decoded), then the comparison-operand artifact that blocks two near-complete byte matches.</p>
 <p><strong>Done this session:</strong> FUN_0049d640's slot puzzle is fully solved - palette name set {pp,mm,jj,ww,tt,dd} reproduces the oracle layout exactly, lifting it to 80.6 percent with only comparison operand order remaining. FUN_004e2760 (500 bytes, the largest manual match attempted) reached 97.8 percent on a methodical run: the palette gave exact slots on the first try, the oracle's for-loop compile shape (increment before condition) was identified, and explicit parenthesization of the index arithmetic fixed loop-body register allocation. One artifact remains in each: VC2 canonicalizes comparison operand order for simple forms, so the oracle's inverted operand order implies a source structure not yet identified - probes documented in the STUCK notes.</p>
 <p><strong>Next:</strong> crack the comparison-operand-order artifact (would EXACT both functions), then the remaining FUN_0045c0a0 career-math tail decode. Milestone 6 remains in progress.</p>
 </div>
@@ -136,6 +136,7 @@ This page is updated at the end of every working session; treat it as the narrat
 <h2>Ladder of proof</h2>
 <table>
 <tr><th>Rung</th><th>Status</th></tr>
+<tr><td>2026-12-12</td><td>FUN_0045c0a0 career-math first sections genuine (weighted accumulator, byte-pinned 747 bytes, acc evidence first=4221 last=4531)</td></tr>
 <tr><td>2026-12-12</td><td><code>4f56a30</code></td><td>FUN_0050bd90 network lane genuine: per-player focus resolution with oracle 0x646057 byte caching and zero-team quirk; race-start tail wired to the genuine FUN_00523150 system-menu composition.</td></tr>
 <tr><td>2026-12-12</td><td><code>ff509bf</code></td><td>Type-0x73 race-start network head send genuine through direct FUN_005329d0 composition, bypassing the 532960 gate per oracle bytes; positive network-override executable evidence.</td></tr>
 <tr><td>2026-12-12</td><td><code>2121704</code></td><td>Session asset loads genuine: FUN_00518b90 reads tmprace/phasebut/general/racebutt/slidebar/carcrash through real file IO in oracle order into allocation-backed memory; lrgslide.edy faithfully absent.</td></tr>

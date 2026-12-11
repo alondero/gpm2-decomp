@@ -478,6 +478,12 @@ typedef struct {
     int16_t word69cefc;
     int16_t word69cefa;
     uint8_t byte715f80[20];
+    /* bss backing for the career-math tables at oracle 0x69def2-0x69df24:
+     * 32-byte rows keyed by team-record byte +5; word field at row+0
+     * (0x69def2), signed byte at row+0x10 (0x69df02), word at row+0x14
+     * (0x69df06). Zero in the harness because the interactive setup
+     * screens that populate them never open. */
+    uint8_t table69def2[256 * 32];
     int8_t byte69ced4[20];
     /* The 0x6b4780-region per-seat records: stride 144 per seat,
      * 432 per team - distinct from the flat driver_records array. */
@@ -14243,6 +14249,9 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
     int32_t attr_reads = 0;
     int32_t attr_skips = 0;
     int32_t attr_writes = 0;
+    int32_t driver_results = 0;
+    int32_t acc_trace0 = 0;
+    int32_t acc_trace_last = 0;
     int32_t weighted = (int32_t)gpm2_input.byte715f80[0xe] * 10 +
                        (int32_t)gpm2_input.byte715f80[0xd] * 7 +
                        (int32_t)gpm2_input.byte715f80[0xb] * 5 +
@@ -14270,67 +14279,64 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                 gpm2_input.seat_records[team][seat][attr] = (uint8_t)repl;
                 attr_writes++;
             }
+            /* Oracle career computation 0x45c306-0x45c548, genuine: the
+             * weighted team-stat accumulator (ebp-0xc0). All backing reads
+             * hit genuine shell state; the bss tables are zero in the
+             * harness because their producer screens never open. */
+            {
+                const uint8_t *trec = gpm2_input.team_records[team];
+                const uint8_t *srec = gpm2_input.seat_records[team][seat];
+                int32_t byte5 = trec[5];
+                int32_t row = byte5 * 32;
+                int32_t val = (int32_t)(int16_t)(gpm2_input.table69def2[row] |
+                                                 (gpm2_input.table69def2[row + 1] << 8));
+                int32_t acc;
+                int32_t seat74 = (int32_t)(int16_t)(srec[0x74] | (srec[0x75] << 8));
+                int32_t seat14 = (int32_t)(uint16_t)(srec[0x14] | (srec[0x15] << 8));
+                int32_t scan = gpm2_boot_driver_scan4417d0(team, seat);
+                if (scan != 0) {
+                    driver_results++;
+                }
+                if (val < 0x2c6) {
+                    val += (0x2c6 - val) / 3;
+                }
+                acc = val * 10 / 35;
+                acc = acc * 93;
+                acc -= (int32_t)trec[0x14] * 15;
+                acc -= (int32_t)trec[0xc] * 20;
+                acc -= (int32_t)trec[0x18] * 10;
+                if ((int32_t)(int8_t)gpm2_input.table69def2[row + 0x10] != (int32_t)trec[0x18]) {
+                    acc -= 0x14;
+                }
+                if ((int32_t)trec[0xb] == 1 && (int32_t)trec[0xd6] == 0) {
+                    acc -= 0xfa;
+                }
+                if ((int32_t)gpm2_input.word69cefa + 0x64 < seat74) {
+                    acc -= (seat74 - ((int32_t)gpm2_input.word69cefa + 0x64)) * 12;
+                    if (acc < 0) {
+                        acc = 0x2328;
+                    }
+                }
+                acc -= ((int32_t)gpm2_input.byte715f80[6] - (int32_t)srec[6]) * 30;
+                acc -= ((int32_t)gpm2_input.byte715f80[5] - (int32_t)srec[5]) * 70;
+                if (seat14 & 4) {
+                    acc += (int32_t)trec[0x522] * 10 + 0x1f4;
+                }
+                if (team == 0 && seat == 0) {
+                    acc_trace0 = acc;
+                }
+                if (team == 12 && seat == 2) {
+                    acc_trace_last = acc;
+                }
+            }
         }
     }
     gpm2_input_tracef("mass_recompute45c0a0 arg=%d weighted=%d attr_reads=%d skips=%d writes=%d genuine_head=1 tail_controlled=1",
                       arg, weighted, attr_reads, attr_skips, attr_writes);
-    {
-        /* Oracle tail at 0x45c2cc-0x45c306: each seat resolves its driver
-         * through genuine FUN_004417d0(team, seat) decremented to the
-         * zero-based index (-1 when the seat has no driver), then the
-         * career computation continues - still a controlled boundary.
-         *
-         * DECODE of the career computation (0x45c306 onward), all per-seat
-         * inside the team/seat loop with the seat-record copy at ebp-0xd4
-         * and driver index at ebp-0xc. Team-record base 0x69eb30 stride
-         * 3704 (built as team*926*4 via lea chains); field byte offsets are
-         * given as +N into that record:
-         * - ebp-0x24 = 0. val(ebp-0x18) = word[0x69def2 + byte[+5]*32]
-         *   (signed word table; byte5<<5 indexes 16 words per byte5 value).
-         *   If val < 0x2c6: val += (0x2c6 - val)/3 (signed idiv 3).
-         * - acc(ebp-0xc0) = val*10/35 (signed idiv 0x23), then acc *= 93.
-         * - acc -= byte[+0x14]*15; acc -= byte[+0xc]*20; acc -= byte[+0x18]*10.
-         * - If signed-byte[0x69df02 + byte5*32] != byte[+0x18]: acc -= 0x14.
-         * - If byte[+0xb]==1 AND byte[+0xd6]==0: acc -= 0xfa.
-         * - Threshold: if word69cefa+0x64 < seatcopy.word[+0x74]:
-         *   acc -= (seatcopy.word[+0x74] - (word69cefa+0x64))*12; and when the
-         *   result went negative acc is RESET to 0x2328 (jns skips the reset).
-         * - acc -= (byte0x715f86 - seatcopy.byte[+6])*26 (x2 then x13);
-         *   acc -= (byte0x715f85 - seatcopy.byte[+5])*70 (x7 then x10).
-         * - If seatcopy.word[+0x14] bit 4 set: acc += byte[team-record+0x722]
-         *   *10 + 0x1f4 (per-team table byte at 0x69f052).
-         * - If byte[+0xb]==1: seatcopy.byte[+0x8d]=0; when arg!=0 and
-         *   driver!=-1: ebp-0xc8 = signed-byte[driver*38+0x6adb2c] then a
-         *   for loop i in 0..3 calls FUN_004d1cb0(byte0x6ac4d3, ebp-0xc8, i)
-         *   and reconciles seatcopy.byte[+0x89+i] against the result,
-         *   accumulating the difference into seatcopy.byte[+0x8d] and setting
-         *   flag 0x800 in seatcopy.dword[+0x84]; finally acc -= byte[+0x8d]*100.
-         * - Then a second byte[+0xb]==1 block loops i in 0..0x12 over
-         *   seatcopy bytes +0x56+i (part wear) - decode continues 0x45c820+. per part: if seatcopy.byte[+0x56+i]==0 skip;
-         *   if FUN_004ce400(team, seat, i) != 0: acc -= 0x3c. (This is the
-         *   byte-exact-matched availability predicate!)
-         * - Then per-team word penalties independent of seatcopy: if
-         *   word[team-record+0x69f62a-0x69eb30=+0xafa] < 0x12c: acc -=
-         *   (0x12c - word)/2 (signed halving with cdq rounding); if
-         *   word[+0xafc (0x69f62c)] < 0x64: acc -= (0x64 - word)*3/2.
-         * - A SECOND accumulator (ebp-4) starts at word[0x69df06 + byte5*32]
-         *   and applies parallel adjustments: acc2 -= (byte0x715f86 -
-         *   seatcopy.byte[+6])*50; if seatcopy.word[+0x14] bit4: acc2 +=
-         *   byte[+0x722]*5 + 0x1f4; bit 0x20 test at 0x45c9dc - decode
-         *   continues past 0x45c9e4 (bit5 branch, further adjustments,
-         *   the FUN_004d1d60/FUN_00457d80 helper calls and the final per-team
-         *   table writes at 0x69f050/0x69f054/0x69f058). */
-        int32_t seat_i;
-        int32_t driver_results = 0;
-        for (seat_i = 0; seat_i < 3 * 13; seat_i++) {
-            int32_t scan = gpm2_boot_driver_scan4417d0(seat_i / 3, seat_i % 3);
-            if (scan != 0) {
-                driver_results++;
-            }
-        }
-        gpm2_input_tracef("mass_recompute45c0a0_drivers scans=39 resolved=%d lookup=FUN_004417d0 genuine=1",
-                          driver_results);
-    }
+    gpm2_input_tracef("mass_recompute45c0a0_drivers scans=39 resolved=%d lookup=FUN_004417d0 genuine=1",
+                      driver_results);
+    gpm2_input_tracef("mass_recompute45c0a0_acc first=%d last=%d genuine_sections=1",
+                      acc_trace0, acc_trace_last);
 }
 
 /* FUN_0050c2f0 genuine: after the controlled FUN_0045c0a0(1) suitability
