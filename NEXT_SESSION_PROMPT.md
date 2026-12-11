@@ -1,11 +1,14 @@
 # Next session
 
-Milestone 6 in progress. Match total 409/2277 (2.02% of code bytes). Last
+Milestone 6 in progress. Match total 422/2277 (~2.1% of code bytes). Last
 session byte-matched 29 more functions exactly (62-68 byte range). Hit rate
 very high. Parked: FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0
 54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1% (indexed AND-mask memory fold
 unsolved - note OR-mask folding DOES reproduce, see FUN_00450010),
-FUN_0049d810 92.3% (commutative-sum operand order in byte-read addressing).
+FUN_0049d810 92.3% (commutative-sum operand order in byte-read addressing),
+FUN_00504420 92.0% (dead jump chain without comparisons), FUN_00427c40 88.9%
+(addition canonicalization resists written order and composite trick),
+FUN_0050a740 81.5% (shared-return threading with cmp-ah byte test).
 
 ## Immediate next steps (in order)
 
@@ -39,6 +42,8 @@ FUN_0049d810 92.3% (commutative-sum operand order in byte-read addressing).
   dllimport emits `call dword ptr [__imp__]` instead (both occur in oracle).
 - Array-typed extern globals decay to immediate address pushes; scalar int
   externs emit value loads - choose per oracle (FUN_0040d760/FUN_004e8390).
+- Negation-then-increment written as `pp = -x; pp++;` reproduces neg+inc-mem;
+  the algebraic `1 - x` does not (FUN_00427750).
 - `++` on a char global reproduces direct `inc byte ptr` memory increments;
   `x = x + 1` does not (FUN_0050beb0).
 - `or dword ptr [mem], imm` folding DOES reproduce for indexed arrays via
