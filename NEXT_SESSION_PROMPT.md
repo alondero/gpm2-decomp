@@ -1,20 +1,18 @@
 # Next session
 
-Milestone 6 in progress. Last verified: the genuine FUN_00486220 network-bit
-lane is integrated. Network mode now takes non-race initialization even for
-race/warm-up session bytes, applies the oracle car mutations (third-car byte
-+0x26=2, car bound 12, cars 13..38 driver/team words -1, limit 0x5a, byte
-+0x7e=0x14), and preserves car bound 12 through grid seeding. Native evidence
-and oracle byte pins are green. Earlier verified work: the VC2 comparison
-operand artifact is solved; FUN_0049d640 and FUN_004e2760 are byte-EXACT;
-match total 219/2277.
+Milestone 6 in progress. Last verified: FUN_00486220 network lane and the
+thirteen-team finance/staff scan are genuine. The scan uses class-three
+personnel lookup, session allocation words +0x30..+0x38 in the local lane,
+the personnel-only weighted score in the network/empty lane, and writes
+sar(score,2) to team-record dword +0x606. Native coverage is green and
+quick-start executable evidence is teams=13 simple=0 weighted=13 first=75
+last=0. Earlier verified work: the VC2 comparison operand artifact is
+solved; FUN_0049d640 and FUN_004e2760 are byte-EXACT; match total 219/2277.
 
 ## Immediate next steps (in order)
 
-1. Reconstruct the FUN_00486220 thirteen-team finance/staff scan
-   (oracle 0x486cb7-0x00486deb) over the correct stride-0x62 backing.
-2. Redraw callees FUN_00482880/FUN_0052c5d0 and the remaining network lanes.
-3. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
+1. Redraw callees FUN_00482880/FUN_0052c5d0 and the remaining network lanes.
+2. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
 
 ## Guardrails
 

@@ -741,6 +741,51 @@ static void test_setup_chain_invariants(void) {
         gpm2_init_finance_distribution(teams, linkrec, class2, class3, drivers, comp, 0);
         CHECK(test_u32_at(teams, 0x61a) == 10 && test_u32_at(teams, 0x61e) == 10);
 
+        /* FUN_00486220 oracle 0x486cb7-0x486deb: the thirteen-team
+         * finance scan uses the class-three personnel lookup, the simple
+         * weighted personnel score when the session allocation word is
+         * below one or network bit three is set, and otherwise the same
+         * personnel base plus session allocation words +0x30..+0x38
+         * weighted by (slot+1)*20. The team-record write is sar(score,2)
+         * at dword +0x606. */
+        {
+            static uint8_t session_rows[13 * 0x62];
+            gpm2_race_finance_scan486cb7_out_t finance_out;
+            memset(teams, 0, sizeof(teams));
+            memset(class3, 0, sizeof(class3));
+            memset(session_rows, 0, sizeof(session_rows));
+            {
+                int32_t staff_team;
+                for (staff_team = 0; staff_team < 13; staff_team++) {
+                    uint8_t *staff_record = class3 + staff_team * GPM2_PERSONNEL_RECORD_BYTES;
+                    staff_record[1] = (uint8_t)staff_team;
+                    staff_record[0x10] = 2;
+                    test_put_s16(staff_record, 0x1c, 1);
+                }
+            }
+            CHECK(gpm2_race_session_finance_scan486cb7(teams, session_rows, class3, 0, &finance_out) == 1);
+            CHECK(finance_out.teams_scanned == 13 && finance_out.simple_score_teams == 13);
+            CHECK(finance_out.weighted_score_teams == 0 && finance_out.values[0] == 30);
+            CHECK(test_u32_at(teams, 0x606) == 30 && test_u32_at(teams + 12 * GPM2_TEAM_RECORD_BYTES, 0x606) == 30);
+
+            memset(teams, 0, sizeof(teams));
+            memset(session_rows, 0, sizeof(session_rows));
+            test_put_s16(session_rows, 0, 1);
+            test_put_s16(session_rows, 0x30, 1);
+            test_put_s16(session_rows, 0x32, 2);
+            test_put_s16(session_rows, 0x34, 3);
+            test_put_s16(session_rows, 0x36, 4);
+            test_put_s16(session_rows, 0x38, 5);
+            CHECK(gpm2_race_session_finance_scan486cb7(teams, session_rows, class3, 0, &finance_out) == 1);
+            CHECK(finance_out.simple_score_teams == 12 && finance_out.weighted_score_teams == 1);
+            CHECK(finance_out.values[0] == 375 && test_u32_at(teams, 0x606) == 375);
+
+            memset(teams, 0, sizeof(teams));
+            CHECK(gpm2_race_session_finance_scan486cb7(teams, session_rows, class3, 8, &finance_out) == 1);
+            CHECK(finance_out.simple_score_teams == 13 && finance_out.weighted_score_teams == 0);
+            CHECK(finance_out.values[0] == 30 && test_u32_at(teams, 0x606) == 30);
+        }
+
         /* FUN_004d1630 writes its four signed setup words at +0xe38,
          * not anywhere else in the team record. Seed one starts with
          * -5, 0, -4, 3 for team zero. */

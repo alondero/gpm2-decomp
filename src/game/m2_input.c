@@ -13060,6 +13060,17 @@ static void gpm2_boot_race_session_setup(void) {
                               session_init.network_limit, session_init.network_tail_reset_cars,
                               gpm2_input.race_cars[2][0x26], session_init.car_bound);
         }
+        {
+            gpm2_race_finance_scan486cb7_out_t finance_out;
+            int32_t finance_result = gpm2_race_session_finance_scan486cb7(
+                &gpm2_input.team_records[0][0], gpm2_input.session_team_records,
+                &gpm2_input.personnel_records3[0][0], gpm2_input.word66e508,
+                &finance_out);
+            gpm2_input_tracef("race_session_finance_scan486cb7 result=%d teams=%d simple=%d weighted=%d first=%d last=%d genuine=FUN_00486220",
+                              finance_result, finance_out.teams_scanned,
+                              finance_out.simple_score_teams, finance_out.weighted_score_teams,
+                              finance_out.values[0], finance_out.values[12]);
+        }
         gpm2_input_tracef("race_release_setup interval=%d base=%d countdown=%d teams=%d current=%d first=%d genuine=FUN_00486160",
                           gpm2_input.race_release_interval, gpm2_input.race_release_base_interval,
                           gpm2_input.race_release_countdown, gpm2_input.race_release_team_count,

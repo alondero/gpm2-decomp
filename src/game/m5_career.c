@@ -2486,6 +2486,46 @@ static int32_t gpm2_class3_rating(const uint8_t *class3_records, int32_t idx) {
     return (int8_t)rec[0x10] * 50 + gpm2_finance_weighted_stats(rec);
 }
 
+int32_t gpm2_race_session_finance_scan486cb7(uint8_t *team_records,
+                                             const uint8_t *session_team_records,
+                                             const uint8_t *class3_records,
+                                             uint16_t network_flags,
+                                             gpm2_race_finance_scan486cb7_out_t *out) {
+    int32_t team;
+    if (team_records == 0 || session_team_records == 0 || class3_records == 0 || out == 0) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    for (team = 0; team < 13; team++) {
+        const uint8_t *session = session_team_records + team * 0x62;
+        uint8_t *trec = team_records + team * GPM2_TEAM_RECORD_BYTES;
+        int16_t allocation_count = (int16_t)(session[0] | (session[1] << 8));
+        int32_t idx = gpm2_personnel_lookup(class3_records, GPM2_PERSONNEL_RECORD_BYTES, team);
+        int32_t score;
+        if (idx < 0 || idx >= 0x20) {
+            idx = 0;
+        }
+        if (allocation_count < 1 || (network_flags & 8u) != 0) {
+            score = gpm2_class3_rating(class3_records, idx);
+            out->simple_score_teams++;
+        } else {
+            int32_t slot;
+            score = (int8_t)class3_records[idx * GPM2_PERSONNEL_RECORD_BYTES + 0x10] * 50;
+            for (slot = 1; slot < 6; slot++) {
+                int32_t offset = 0x2e + slot * 2;
+                int16_t allocation = (int16_t)(session[offset] | (session[offset + 1] << 8));
+                score += allocation * (slot + 1) * 0x14;
+            }
+            out->weighted_score_teams++;
+        }
+        score >>= 2;
+        gpm2_put32le(trec + 0x606, (uint32_t)score);
+        out->values[team] = score;
+        out->teams_scanned++;
+    }
+    return 1;
+}
+
 static void gpm2_finance_split(uint8_t *trec, int32_t wordoff, int32_t sum,
                                int32_t out1, int32_t out2, int32_t out3) {
     int16_t w = (int16_t)(trec[wordoff] | (trec[wordoff + 1] << 8));

@@ -448,6 +448,23 @@ void gpm2_init_finance_distribution(uint8_t *team_records,
                                     const uint8_t *driver_records,
                                     const uint8_t *component_table,
                                     int32_t team);
+
+typedef struct {
+    int32_t teams_scanned;
+    int32_t simple_score_teams;
+    int32_t weighted_score_teams;
+    int32_t values[13];
+} gpm2_race_finance_scan486cb7_out_t;
+
+/* FUN_00486220 oracle 0x486cb7-0x486deb: refresh each team-record finance
+ * dword +0x606 from the class-three personnel score. Network mode and empty
+ * session allocations use the personnel-only score; otherwise session
+ * allocation words +0x30..+0x38 supply the weighted staff contribution. */
+int32_t gpm2_race_session_finance_scan486cb7(uint8_t *team_records,
+                                             const uint8_t *session_team_records,
+                                             const uint8_t *class3_records,
+                                             uint16_t network_flags,
+                                             gpm2_race_finance_scan486cb7_out_t *out);
 void gpm2_init_setup_team_words(uint8_t *team_records, gpm2_rng_t *rng);
 void gpm2_init_setup_stat_seeding(uint8_t *team_records,
                                   uint8_t *linking_records,

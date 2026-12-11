@@ -3363,6 +3363,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "weekend_orchestrator_prepare FUN_00486220 controlled=1",
             "race_prepare_head FUN_00486220 ai_teams=12 first=1 last=12 focus=0 word66d1ac=12 genuine=1",
             "race_session_race_init applied=1 active=26 inactive=0 weather_resets=39 carbound=39 nonrace=39 setup=39 setupx=39 tyres=36 genuine=FUN_00486220",
+            "race_session_finance_scan486cb7 result=1 teams=13 simple=0 weighted=13 first=75 last=0 genuine=FUN_00486220",
             "race_release_setup interval=968 base=242 countdown=16 teams=12 current=1 first=1 genuine=FUN_00486160",
             "race_tables_reset FUN_00511a30 arrays=6 rows=10 slot=151 position=9 genuine=1",
             "session_prepare_copy FUN_00487020 rows=0 byte645dda=0 pole_driver638ba7=0 source=0x6b1ca2 genuine=1",
