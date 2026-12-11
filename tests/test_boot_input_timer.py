@@ -3939,8 +3939,11 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # unconditional 13-team/3-seat/19-attribute normalization
                 # reads 741 bytes and skips all of them in the fresh-career
                 # state because the initialized per-team availability table
-                # already accepts each generated attribute value.
-                "mass_recompute45c0a0 arg=1 weighted=185 attr_reads=741 skips=741 writes=0 genuine_head=1 tail_controlled=1",
+                # already accepts most generated attribute values. The genuine
+                # attribute accessor's 7/8 column swap makes eighteen probes
+                # normalize transiently; the oracle stack-copy writeback means
+                # those normalization writes do not persist after each seat.
+                "mass_recompute45c0a0 arg=1 weighted=185 attr_reads=741 skips=723 writes=18 genuine_head=1 tail_genuine=1",
                 # Oracle tail: every team/seat pair resolves its driver
                 # through genuine FUN_004417d0 (team byte 0x6adb21, seat
                 # byte 0x6adb22). 36 of 39 seats resolve - exactly matching
@@ -3955,7 +3958,12 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # exactly the FUN_004d1cb0 targets, so no difference, flag or
                 # accumulator penalty is produced.
                 "mass_recompute45c0a0_form controlled=3 drivers=3 racebyte93=2 weather=0 seatbytes=(03020302,03020302,02010201) diffs=(0,0,0) flags=0 genuine=1",
-                "mass_recompute45c0a0_acc first=4521 last=4761 genuine_sections=1",
+                # The genuine controlled-team tail subtracts sixteen missing
+                # part penalties per controlled seat and both zeroed team
+                # shortfall penalties, then adds the position/mode/setup terms.
+                # Non-controlled team twelve seat two is unchanged at 4761.
+                "mass_recompute45c0a0_tail wear=48 classpen=0 reliability=0 first=(3611,513,2612,784) last=(4761,513,2552,779) genuine=1",
+                "mass_recompute45c0a0_acc first=3611 last=4761 genuine_sections=1",
                 # Oracle FUN_0050c2f0 rescores the 39-car session bound through
                 # genuine FUN_004952d0 (the three driverless seats return
                 # without writes) and copies the six setup table words; the

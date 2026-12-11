@@ -325,6 +325,7 @@ typedef struct {
     int32_t dword692f68;
     uint32_t dword717614;
     uint16_t word66d188;
+    uint16_t word66d16a;
     uint16_t word66d252;
     uint16_t word66d3b4;
     uint16_t word638800;
@@ -3976,6 +3977,13 @@ static uint16_t gpm2_le16_read(const uint8_t *bytes, int32_t offset) {
 static void gpm2_le16_write(uint8_t *bytes, int32_t offset, uint16_t value) {
     bytes[offset] = (uint8_t)value;
     bytes[offset + 1] = (uint8_t)(value >> 8);
+}
+
+static uint32_t gpm2_le32_read(const uint8_t *bytes, int32_t offset) {
+    return (uint32_t)bytes[offset] |
+           ((uint32_t)bytes[offset + 1] << 8) |
+           ((uint32_t)bytes[offset + 2] << 16) |
+           ((uint32_t)bytes[offset + 3] << 24);
 }
 
 static void gpm2_le32_write(uint8_t *bytes, int32_t offset, uint32_t value) {
@@ -14230,20 +14238,169 @@ static int32_t gpm2_boot_driver_scan4417d0(int32_t team, int32_t seat) {
     return 0;
 }
 
-/* FUN_0045c0a0 genuine head: the oracle computes a weighted sum of the
- * caps-table upper bytes (byte 0x715f8e*10 + 0x715f8d*7 + 0x715f8b*5 +
- * 0x715f91*3 + 0x715f8c + 0x715f92 - all inside the static nineteen-byte
- * caps table at 0x715f80), then loops all thirteen teams by three seats
- * unconditionally, copies each 144-byte seat record locally and runs the
- * nineteen-attribute normalization: read the attribute byte through the
- * genuine FUN_00456dc0 semantics, skip when the per-team table slot at
- * team-record +0x63c + attr*16 + cur holds cur, otherwise scan the first
- * free replacement index within the cap (a slot not holding its own
- * index) and write it - including the oracle quirk that an exhausted scan
- * writes the cap itself. Driver resolution and the controlled-team
- * driver-form reconciliation are genuine; the remaining part-wear/setup
- * math and helper calls remain a controlled boundary. */
+
+static int32_t gpm2_boot_part_availability4ce400(int32_t team, int32_t seat, int32_t attr) {
+    int32_t local;
+    if (attr == 8 || attr == 0x10 || attr == 9) {
+        return 0;
+    }
+    if (attr == 0x11) {
+        local = gpm2_boot_seat_attribute_fetch(team, seat, attr);
+        if (local == 0) {
+            return 0;
+        }
+    } else if (attr == 0xf) {
+        local = gpm2_boot_seat_attribute_fetch(team, seat, attr);
+        if ((int32_t)gpm2_input.byte715f80[attr] - 1 == local) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static int32_t gpm2_boot_classify457d80(int32_t value) {
+    if (value == -0x69 || value == -0x46) {
+        return -3;
+    }
+    if (value >= 0x28 && value <= 0x82) {
+        return 0;
+    }
+    if (value >= 0x82 && value <= 0xb4) {
+        return -1;
+    }
+    if (value >= 0) {
+        return 1;
+    }
+    if (value >= -0x46) {
+        return 2;
+    }
+    return -2;
+}
+
+static int32_t gpm2_boot_conditional_increment4d1d60(int32_t value) {
+    if ((int32_t)(int8_t)gpm2_input.race_weather_display >= 2 && value < 1) {
+        value++;
+    }
+    return value;
+}
+
+static int32_t gpm2_boot_base_plus_five4e2bd0(void) {
+    int32_t value = (int32_t)gpm2_input.current_race_record[0x91];
+    if ((int32_t)(int8_t)gpm2_input.race_weather_display >= 2) {
+        value += 5;
+    }
+    return value;
+}
+
+static int32_t gpm2_boot_clamped_mode_value4e2c10(void) {
+    int32_t value = (int32_t)gpm2_input.current_race_record[0x91] + 7;
+    if ((int32_t)(int8_t)gpm2_input.race_weather_display >= 2) {
+        value += 5;
+    }
+    if (value > 0x57) {
+        value = 0x57;
+    }
+    return value;
+}
+
+static uint32_t gpm2_boot_mode_pair49d640(int32_t x, int32_t y) {
+    int32_t pp;
+    int32_t mm;
+    int32_t jj;
+    int32_t dd = 0;
+    int32_t tt = 0;
+    pp = gpm2_boot_base_plus_five4e2bd0();
+    jj = gpm2_boot_clamped_mode_value4e2c10();
+    if (pp > x || jj > y) {
+        if (pp > x) {
+            mm = pp - x;
+        } else {
+            mm = jj - y;
+        }
+        mm >>= 2;
+        if (mm < 1) {
+            mm = 1;
+        }
+        tt -= mm;
+        dd -= mm;
+    }
+    if (pp < x || jj < y) {
+        if (pp < x) {
+            mm = x - pp;
+        } else {
+            mm = y - jj;
+        }
+        mm >>= 2;
+        if (mm < 1) {
+            mm = 1;
+        }
+        tt -= mm;
+        dd -= mm;
+    }
+    if (x >= y) {
+        mm = x - y;
+    } else {
+        mm = y - x;
+    }
+    if (mm > 0x14) {
+        tt -= mm - 0xa;
+    }
+    return (uint32_t)(uint16_t)tt | ((uint32_t)(uint16_t)dd << 16);
+}
+
+static int32_t gpm2_boot_position_target4e26c0(const uint8_t *srec) {
+    int32_t seat74 = (int32_t)(int16_t)gpm2_le16_read(srec, 0x74);
+    return (seat74 - (int32_t)gpm2_input.word69cefa) / 10 + 0x37;
+}
+
+static int32_t gpm2_boot_component_target46d020(const uint8_t *srec) {
+    int32_t seat74 = (int32_t)(int16_t)gpm2_le16_read(srec, 0x74);
+    return 0x84 - (seat74 - 0x1f4) / 2;
+}
+
+static int32_t gpm2_boot_reliability_penalty4e2760(const uint8_t *srec) {
+    int32_t ww = 0;
+    int32_t count = (int32_t)(int16_t)gpm2_le16_read(srec, 0x2a);
+    int32_t jj = 0x64 / (count - 1);
+    int32_t pp = 0;
+    int32_t mm = (int32_t)(int16_t)gpm2_le16_read(srec, 0x1c + (count - 2) * 2);
+    if ((int32_t)gpm2_input.current_race_record[0x91] < 0x20) {
+        if (mm < 0x65 || mm > 0x69) {
+            pp = 1;
+        }
+    } else if ((int32_t)gpm2_input.current_race_record[0x91] > 0x3c) {
+        if (mm < 0x5b || mm > 0x5f) {
+            pp = 1;
+        }
+    } else if (mm < 0x60 || mm > 0x64) {
+        pp = 1;
+    }
+    if (mm < 0x59) {
+        pp = 5;
+    }
+    mm = (int32_t)(int16_t)gpm2_le16_read(srec, 0x1c);
+    if (mm > 0x14) {
+        pp = 7;
+    }
+    jj = jj * 130 / 100;
+    for (; count - 2 > ww; ww++) {
+        mm = (int32_t)(int16_t)gpm2_le16_read(srec, 0x1c + (ww + 1) * 2) -
+             (int32_t)(int16_t)gpm2_le16_read(srec, 0x1c + ww * 2);
+        if (mm > jj) {
+            pp += 2;
+        }
+    }
+    return pp;
+}
+
+/* FUN_0045c0a0 genuine mass recompute. The oracle copies each 144-byte
+ * seat record to a stack copy, performs the normalization and scoring against
+ * the backing record, then copies the stack record back before writing only
+ * the four result words. That copyback is observable: byte/flag mutations in
+ * the body are transient for later helper calls but do not persist, while
+ * dword +0x84 is cleared because the stack-copy dword is explicitly zeroed. */
 static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
+    static const uint8_t perm[19] = {0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
     int32_t team;
     int32_t seat;
     int32_t attr_reads = 0;
@@ -14252,9 +14409,18 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
     int32_t driver_results = 0;
     int32_t acc_trace0 = 0;
     int32_t acc_trace_last = 0;
+    int32_t acc2_trace0 = 0;
+    int32_t acc2_trace_last = 0;
+    int32_t acc3_trace0 = 0;
+    int32_t acc3_trace_last = 0;
+    int32_t acc4_trace0 = 0;
+    int32_t acc4_trace_last = 0;
     int32_t form_controlled = 0;
     int32_t form_drivers = 0;
     int32_t form_flags = 0;
+    int32_t wear_penalties = 0;
+    int32_t class_penalties = 0;
+    int32_t reliability_penalties = 0;
     int32_t form_diffs[3] = {0, 0, 0};
     uint32_t form_bytes[3] = {0, 0, 0};
     int32_t weighted = (int32_t)gpm2_input.byte715f80[0xe] * 10 +
@@ -14265,9 +14431,29 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                        (int32_t)gpm2_input.byte715f80[0x12];
     for (team = 0; team < 13; team++) {
         for (seat = 0; seat < 3; seat++) {
+            uint8_t copy[144];
+            const uint8_t *trec = gpm2_input.team_records[team];
+            uint8_t *srec = gpm2_input.seat_records[team][seat];
             int32_t attr;
+            int32_t byte5;
+            int32_t row;
+            int32_t val;
+            int32_t acc;
+            int32_t acc2;
+            int32_t acc3;
+            int32_t acc4;
+            int32_t seat74;
+            int32_t seat14;
+            int32_t scan;
+            int32_t driver;
+            int32_t sum1;
+            int32_t sum2;
+            int32_t scaled;
+            int32_t classval;
+            memcpy(copy, srec, sizeof(copy));
             for (attr = 0; attr < 0x13; attr++) {
-                int32_t cur = gpm2_input.seat_records[team][seat][attr];
+                int32_t column = perm[attr];
+                int32_t cur = srec[column];
                 int32_t cap;
                 int32_t repl;
                 attr_reads++;
@@ -14281,112 +14467,279 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                        gpm2_input.team_records[team][0x63c + attr * 16 + repl] == repl) {
                     repl++;
                 }
-                gpm2_input.seat_records[team][seat][attr] = (uint8_t)repl;
+                srec[column] = (uint8_t)repl;
                 attr_writes++;
             }
-            /* Oracle career computation 0x45c306-0x45c548, genuine: the
-             * weighted team-stat accumulator (ebp-0xc0). All backing reads
-             * hit genuine shell state; the bss tables are zero in the
-             * harness because their producer screens never open. */
-            {
-                const uint8_t *trec = gpm2_input.team_records[team];
-                uint8_t *srec = gpm2_input.seat_records[team][seat];
-                int32_t byte5 = trec[5];
-                int32_t row = byte5 * 32;
-                int32_t val = (int32_t)(int16_t)(gpm2_input.table69def2[row] |
-                                                 (gpm2_input.table69def2[row + 1] << 8));
-                int32_t acc;
-                int32_t seat74 = (int32_t)(int16_t)(srec[0x74] | (srec[0x75] << 8));
-                int32_t seat14 = (int32_t)(uint16_t)(srec[0x14] | (srec[0x15] << 8));
-                int32_t scan = gpm2_boot_driver_scan4417d0(team, seat);
-                int32_t driver = scan - 1;
-                if (scan != 0) {
-                    driver_results++;
+
+            byte5 = trec[5];
+            row = byte5 * 32;
+            val = (int32_t)(int16_t)(gpm2_input.table69def2[row] |
+                                     (gpm2_input.table69def2[row + 1] << 8));
+            scan = gpm2_boot_driver_scan4417d0(team, seat);
+            driver = scan - 1;
+            if (scan != 0) {
+                driver_results++;
+            }
+            gpm2_le32_write(srec, 0x84, 0);
+            gpm2_le32_write(copy, 0x84, 0);
+            if (val < 0x2c6) {
+                val += (0x2c6 - val) / 3;
+            }
+            acc = val * 10 / 35;
+            acc = acc * 93;
+            acc -= (int32_t)trec[0x14] * 15;
+            acc -= (int32_t)trec[0xc] * 20;
+            acc -= (int32_t)trec[0x18] * 10;
+            if ((int32_t)(int8_t)gpm2_input.table69def2[row + 0x10] != (int32_t)trec[0x18]) {
+                acc -= 0x14;
+            }
+            if ((int32_t)trec[0xb] == 1 && (int32_t)trec[0xd6] == 0) {
+                acc -= 0xfa;
+            }
+            seat74 = (int32_t)(int16_t)gpm2_le16_read(srec, 0x74);
+            seat14 = (int32_t)(uint16_t)gpm2_le16_read(srec, 0x14);
+            if ((int32_t)gpm2_input.word69cefa + 0x64 < seat74) {
+                acc -= (seat74 - ((int32_t)gpm2_input.word69cefa + 0x64)) * 12;
+                if (acc < 0) {
+                    acc = 0x2328;
                 }
-                /* Oracle 0x45c309 clears the seat flag dword before the
-                 * career accumulators; later reconciliation bits are
-                 * persistent record writes, not scratch-copy writes. */
-                gpm2_le32_write(srec, 0x84, 0);
-                if (val < 0x2c6) {
-                    val += (0x2c6 - val) / 3;
-                }
-                acc = val * 10 / 35;
-                acc = acc * 93;
-                acc -= (int32_t)trec[0x14] * 15;
-                acc -= (int32_t)trec[0xc] * 20;
-                acc -= (int32_t)trec[0x18] * 10;
-                if ((int32_t)(int8_t)gpm2_input.table69def2[row + 0x10] != (int32_t)trec[0x18]) {
-                    acc -= 0x14;
-                }
-                if ((int32_t)trec[0xb] == 1 && (int32_t)trec[0xd6] == 0) {
-                    acc -= 0xfa;
-                }
-                if ((int32_t)gpm2_input.word69cefa + 0x64 < seat74) {
-                    acc -= (seat74 - ((int32_t)gpm2_input.word69cefa + 0x64)) * 12;
-                    if (acc < 0) {
-                        acc = 0x2328;
-                    }
-                }
-                acc -= ((int32_t)gpm2_input.byte715f80[6] - (int32_t)srec[6]) * 30;
-                acc -= ((int32_t)gpm2_input.byte715f80[5] - (int32_t)srec[5]) * 70;
-                if (seat14 & 4) {
-                    acc += (int32_t)trec[0x522] * 10 + 0x1f4;
-                }
-                /* Oracle 0x45c61c-0x45c7bd driver-form reconciliation.
-                 * The oracle seat-copy pointer aliases the backing record,
-                 * so byte +0x8d and flag bit 0x800 in dword +0x84 persist.
-                 * Each of the four form slots compares the unsigned seat
-                 * byte with byte-exact FUN_004d1cb0(current race byte
-                 * +0x93, signed driver form byte +0xc, slot, weather byte
-                 * 0x645fca); both positive and negative differences
-                 * accumulate modulo 256 into byte +0x8d, then cost acc
-                 * byte8d*100. */
-                if ((int32_t)trec[0xb] == 1) {
-                    int32_t form_flagged = 0;
-                    form_controlled++;
-                    srec[0x8d] = 0;
-                    if (arg != 0 && driver != -1) {
-                        int32_t driver_form = (int32_t)(int8_t)gpm2_input.driver_records[driver][0xc];
-                        int32_t position;
-                        form_drivers++;
-                        for (position = 0; position < 4; position++) {
-                            int32_t target = gpm2_nibble_adjust(
-                                (int32_t)gpm2_input.current_race_record[0x93],
-                                driver_form, position,
-                                (int32_t)(int8_t)gpm2_input.race_weather_display);
-                            int32_t current = (int32_t)srec[0x89 + position];
-                            if (team == 0) {
-                                form_bytes[seat] |= (uint32_t)current << (24 - position * 8);
-                            }
-                            if (current > target) {
-                                srec[0x8d] = (uint8_t)(current - target + (int32_t)srec[0x8d]);
-                                gpm2_le32_write(srec, 0x84, 0x800);
-                                form_flagged = 1;
-                            } else if (current < target) {
-                                srec[0x8d] = (uint8_t)(target - current + (int32_t)srec[0x8d]);
-                                gpm2_le32_write(srec, 0x84, 0x800);
-                                form_flagged = 1;
-                            }
+            }
+            acc -= ((int32_t)gpm2_input.byte715f80[6] - (int32_t)srec[6]) * 30;
+            acc -= ((int32_t)gpm2_input.byte715f80[5] - (int32_t)srec[5]) * 70;
+            if (seat14 & 4) {
+                acc += (int32_t)trec[0x522] * 10 + 0x1f4;
+            }
+
+            if ((int32_t)trec[0xb] == 1) {
+                int32_t form_flagged = 0;
+                form_controlled++;
+                srec[0x8d] = 0;
+                if (arg != 0 && driver != -1) {
+                    int32_t driver_form = (int32_t)(int8_t)gpm2_input.driver_records[driver][0xc];
+                    int32_t position;
+                    form_drivers++;
+                    for (position = 0; position < 4; position++) {
+                        int32_t target = gpm2_nibble_adjust(
+                            (int32_t)gpm2_input.current_race_record[0x93],
+                            driver_form, position,
+                            (int32_t)(int8_t)gpm2_input.race_weather_display);
+                        int32_t current = (int32_t)srec[0x89 + position];
+                        if (team == 0) {
+                            form_bytes[seat] |= (uint32_t)current << (24 - position * 8);
+                        }
+                        if (current > target) {
+                            srec[0x8d] = (uint8_t)(current - target + (int32_t)srec[0x8d]);
+                            gpm2_le32_write(srec, 0x84, gpm2_le32_read(srec, 0x84) | 0x800);
+                            form_flagged = 1;
+                        } else if (current < target) {
+                            srec[0x8d] = (uint8_t)(target - current + (int32_t)srec[0x8d]);
+                            gpm2_le32_write(srec, 0x84, gpm2_le32_read(srec, 0x84) | 0x800);
+                            form_flagged = 1;
                         }
                     }
-                    if (form_flagged != 0) {
-                        form_flags++;
+                }
+                if (form_flagged != 0) {
+                    form_flags++;
+                }
+                if (team == 0) {
+                    form_diffs[seat] = (int32_t)srec[0x8d];
+                }
+                acc -= (int32_t)srec[0x8d] * 100;
+
+                for (attr = 0; attr < 0x13; attr++) {
+                    if (srec[0x56 + attr] == 0 &&
+                        gpm2_boot_part_availability4ce400(team, seat, attr) != 0) {
+                        acc -= 0x3c;
+                        wear_penalties++;
                     }
-                    if (team == 0) {
-                        form_diffs[seat] = (int32_t)srec[0x8d];
+                }
+                {
+                    uint16_t shortfall = gpm2_le16_read(trec, 0xafa);
+                    if (shortfall < 0x12c) {
+                        acc -= (0x12c - (int32_t)shortfall) / 2;
                     }
-                    acc -= (int32_t)srec[0x8d] * 100;
+                    shortfall = gpm2_le16_read(trec, 0xafc);
+                    if (shortfall < 0x64) {
+                        acc -= ((0x64 - (int32_t)shortfall) * 3) / 2;
+                    }
                 }
-                if (team == 0 && seat == 0) {
-                    acc_trace0 = acc;
+            }
+
+            acc2 = (int32_t)(int16_t)(gpm2_input.table69def2[row + 0x14] |
+                                      (gpm2_input.table69def2[row + 0x15] << 8));
+            acc2 -= ((int32_t)gpm2_input.byte715f80[6] - (int32_t)srec[6]) * 50;
+            if (seat14 & 4) {
+                acc2 += (int32_t)trec[0x522] * 5 + 0x1f4;
+            }
+            if ((seat14 & 0x20) && (seat14 & 0x40) == 0) {
+                acc2 += (int32_t)trec[0x525] + 0x32;
+            }
+            if (seat14 & 0x40) {
+                acc2 += ((int32_t)trec[0x526] * 25) / 10 + 0x7d;
+            }
+
+            acc3 = 0;
+            acc4 = 0;
+            acc3 += (((int32_t)gpm2_input.byte715f80[7] - (int32_t)srec[8]) * 3 + 3) * 5;
+            acc3 += (((int32_t)gpm2_input.byte715f80[3] - (int32_t)srec[3]) * 2 + 2) * 15;
+            acc3 += (((int32_t)gpm2_input.byte715f80[4] - (int32_t)srec[4]) * 4 + 4) * 15;
+            if ((int32_t)trec[0xb] == 1 && arg != 0 && driver >= 0 &&
+                (int32_t)(int8_t)gpm2_input.driver_records[driver][0x14] < 2) {
+                acc3 += 0x1f4;
+            }
+            if (seat14 & 8) {
+                acc3 -= (int32_t)trec[0x523] * 10;
+            }
+            if (seat14 & 0x80) {
+                acc3 -= (int32_t)trec[0x527] * 25;
+            }
+
+            sum1 = (int32_t)srec[0xe] * 10 +
+                   (int32_t)srec[0xd] * 7 +
+                   (int32_t)srec[0xb] * 5 +
+                   (int32_t)srec[0x11] * 3 +
+                   (int32_t)srec[0xc] +
+                   (int32_t)srec[0x12];
+            sum1 -= (5 - (int32_t)srec[0xf]) * 5;
+            sum2 = (int32_t)srec[0xe] * 10 +
+                    (int32_t)srec[0xd] * 7 +
+                    (int32_t)srec[0xb] * 5 +
+                    (int32_t)srec[0x11] * 3 +
+                    (int32_t)srec[0xc] +
+                    (int32_t)srec[0x12];
+            if ((int32_t)(int16_t)gpm2_le16_read(srec, 0x7a) != (int32_t)gpm2_input.byte6adb1e) {
+                sum1 -= 0x32;
+                sum2 -= 0x32;
+                gpm2_le32_write(srec, 0x84, gpm2_le32_read(srec, 0x84) | 1);
+            }
+            scaled = (-(sum1 * 1000)) / weighted + 0x3e8;
+            if (scaled > 0) {
+                acc3 += scaled;
+            }
+            scaled = (-(sum2 * 1000)) / weighted + 0x3e8;
+            if (scaled > 0) {
+                acc4 += scaled;
+            }
+
+            classval = (int32_t)(int16_t)gpm2_le16_read(srec, 0x1a);
+            if (gpm2_boot_conditional_increment4d1d60((int32_t)(int16_t)gpm2_input.word66d16a) !=
+                gpm2_boot_classify457d80(classval)) {
+                acc -= 0x2bc;
+                class_penalties++;
+            }
+            if (classval < -0x5a) {
+                classval = 0xb4;
+            }
+            if (classval < 0) {
+                classval = 0;
+            }
+            if (classval < 0xa) {
+                gpm2_le32_write(srec, 0x84, gpm2_le32_read(srec, 0x84) | 4);
+            } else if (classval < 0x5a) {
+                classval = (0x5a - classval) / 7;
+                scaled = classval * 170 / 80;
+                acc3 += scaled;
+                acc2 += scaled;
+            } else if (classval > 0xaa) {
+                gpm2_le32_write(srec, 0x84, gpm2_le32_read(srec, 0x84) | 8);
+            } else if (classval > 0x5a) {
+                classval = (classval - 0x5a) / 7;
+                scaled = classval * 170 / 80;
+                acc3 -= scaled;
+                acc2 -= scaled;
+            }
+
+            if ((int32_t)trec[0xb] == 1) {
+                int32_t target = gpm2_boot_position_target4e26c0(srec);
+                int32_t current = (int32_t)(int16_t)gpm2_le16_read(srec, 0x2c);
+                int32_t diff;
+                int32_t pair_first;
+                int32_t pair_second;
+                int32_t penalty;
+                uint32_t pair;
+                if (target > current) {
+                    diff = target - current;
+                } else {
+                    diff = current - target;
                 }
-                if (team == 12 && seat == 2) {
-                    acc_trace_last = acc;
+                acc3 += diff * 1000 / 0x12c;
+                if ((int32_t)(int16_t)gpm2_le16_read(srec, 0x76) > 0) {
+                    diff = (int32_t)(int16_t)gpm2_le16_read(srec, 0x72) -
+                           gpm2_boot_component_target46d020(srec);
+                    if (diff > 0) {
+                        acc3 += diff * 500 / 0x1e;
+                    } else if (diff < 0) {
+                        acc3 += -(diff * 500 / 0x1e);
+                    }
                 }
+                pair = gpm2_boot_mode_pair49d640((int32_t)(int16_t)gpm2_le16_read(srec, 0x16),
+                                                 (int32_t)(int16_t)gpm2_le16_read(srec, 0x18));
+                pair_first = (int32_t)(int16_t)(pair & 0xffffu);
+                pair_second = (int32_t)(int16_t)((pair >> 16) & 0xffffu);
+                acc3 -= pair_second * 45;
+                acc += pair_first * 60;
+                penalty = gpm2_boot_reliability_penalty4e2760(srec);
+                if (penalty > 0) {
+                    acc -= penalty * 1000;
+                    reliability_penalties++;
+                }
+                if (seat74 > 0x29e) {
+                    acc -= (seat74 * 4 - 0xa78) * 5;
+                } else if (seat74 < 0x29e) {
+                    acc += (0x29e - seat74) * 10;
+                }
+                if ((int32_t)(int16_t)gpm2_le16_read(srec, 0x7a) != (int32_t)gpm2_input.byte6adb1e) {
+                    acc -= 0x3e8;
+                }
+            }
+
+            if (seat14 & 0x10) {
+                acc3 -= (int32_t)trec[0x524] * 50;
+                acc4 -= (int32_t)trec[0x524] * 50;
+            }
+            if (seat14 & 1) {
+                acc3 -= (int32_t)trec[0x520] * 50 + 0x64;
+            }
+            if (seat14 & 0x100) {
+                acc3 -= (int32_t)trec[0x528] * 50 + 0x12c;
+            }
+            if (acc3 < 0) {
+                acc3 = 0;
+            }
+
+            memcpy(srec, copy, sizeof(copy));
+            gpm2_le16_write(srec, 0x82, (uint16_t)acc);
+            gpm2_le16_write(srec, 0x7c, (uint16_t)acc3);
+            gpm2_le16_write(srec, 0x7e, (uint16_t)acc4);
+            if (acc2 < 0x384) {
+                acc2 = 0x384 - (0x384 - acc2) / 4;
+            }
+            gpm2_le16_write(srec, 0x80, (uint16_t)acc2);
+
+            if (team == 0 && seat == 0) {
+                acc_trace0 = acc;
+                acc2_trace0 = acc2;
+                acc3_trace0 = acc3;
+                acc4_trace0 = acc4;
+            }
+            if (team == 12 && seat == 2) {
+                acc_trace_last = acc;
+                acc2_trace_last = acc2;
+                acc3_trace_last = acc3;
+                acc4_trace_last = acc4;
             }
         }
     }
-    gpm2_input_tracef("mass_recompute45c0a0 arg=%d weighted=%d attr_reads=%d skips=%d writes=%d genuine_head=1 tail_controlled=1",
+    {
+        gpm2_race_performance_init_out_t perf_out;
+        int32_t perf_result = gpm2_race_performance_init(gpm2_input.race_cars,
+                                                         &gpm2_input.seat_records[0][0][0],
+                                                         0, 0, 0, &perf_out);
+        gpm2_input_tracef("mass_recompute45c0a0_perfinit result=%d cars=%d gears=%d caps=%d genuine=FUN_005235a0",
+                          perf_result, perf_out.cars_processed, perf_out.gears_written,
+                          perf_out.count_caps);
+    }
+    gpm2_input_tracef("mass_recompute45c0a0 arg=%d weighted=%d attr_reads=%d skips=%d writes=%d genuine_head=1 tail_genuine=1",
                       arg, weighted, attr_reads, attr_skips, attr_writes);
     gpm2_input_tracef("mass_recompute45c0a0_drivers scans=39 resolved=%d lookup=FUN_004417d0 genuine=1",
                       driver_results);
@@ -14397,6 +14750,10 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                       (unsigned int)form_bytes[0], (unsigned int)form_bytes[1],
                       (unsigned int)form_bytes[2],
                       form_diffs[0], form_diffs[1], form_diffs[2], form_flags);
+    gpm2_input_tracef("mass_recompute45c0a0_tail wear=%d classpen=%d reliability=%d first=(%d,%d,%d,%d) last=(%d,%d,%d,%d) genuine=1",
+                      wear_penalties, class_penalties, reliability_penalties,
+                      acc_trace0, acc2_trace0, acc3_trace0, acc4_trace0,
+                      acc_trace_last, acc2_trace_last, acc3_trace_last, acc4_trace_last);
     gpm2_input_tracef("mass_recompute45c0a0_acc first=%d last=%d genuine_sections=1",
                       acc_trace0, acc_trace_last);
 }
