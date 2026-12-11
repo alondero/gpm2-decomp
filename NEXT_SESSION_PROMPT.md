@@ -1,7 +1,7 @@
 # Next session
 
 Milestone 6 in progress. Last verified: FUN_00487180 network preparation is
-byte-EXACT and genuinely integrated; match total 222/2277. The oracle stride
+byte-EXACT and genuinely integrated; match total 231/2277 after nine race/session support functions. The oracle stride
 for the team-indexed session backing is decimal 98 (0x62). FUN_00486220
 network lane and the thirteen-team finance/staff scan are genuine. Native
 coverage proves network preparation admission/rejection; executable
@@ -11,7 +11,7 @@ orchestrator entry.
 
 ## Immediate next steps (in order)
 
-1. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and the remaining network lanes.
+1. Redraw callee bodies FUN_00482880/FUN_0052c5d0 (large multi-session compiler-shape work) and the remaining network lanes.
 2. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
 
 ## Guardrails
