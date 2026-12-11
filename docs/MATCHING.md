@@ -140,6 +140,27 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   directly from the oracle binary (file offset = 0x400 + va - 0x401000) to
   recover exact case values; case bodies emit in source-written order and each
   stacked label gets its own table entry. Unlocked `FUN_00402ac0`/`FUN_00403d60`.
+- **Ternary `return cond ? 1 : 0`** produces the chained return jumps where the
+  first return targets the second return's jump rather than the epilogue.
+  Unlocked the network/communication predicate family (`FUN_00507c30` and kin).
+- **if/else with returns in both branches** emits the dead end-of-then jump even
+  when both jumps share one target (`FUN_0049d370`); plain if without else
+  prunes it. **Inverted empty-then if/else** (`if (c) {} else { body }`)
+  reproduces the je-body/jmp-end layout (`FUN_004cf1b0`, `FUN_00494020`).
+- **goto-skipped dead regions** reproduce unreachable call tails after an
+  unconditional jump (`FUN_00475710`, `FUN_004ef0b0`).
+- **Callee char prototypes avoid promotion extension**: when the oracle passes a
+  byte with plain `mov al` (no movsx/movzx), declare the callee with a char
+  parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
+  sign-extension. Unlocked `FUN_004a63f0` family.
+- **Extern stdcall without dllimport** (`int __stdcall waveOutOpen(...)`) calls
+  the .text import thunk directly; adding dllimport calls through the import
+  pointer instead. Match whichever the oracle shows.
+- **`mov dword ptr [ebp - 4], ecx` at entry** with no other use of the slot is a
+  fastcall first parameter: write `int __fastcall FUN(int param_1)`. Unlocked
+  `FUN_00507bf0`. A function whose last parameter reads at a lower ebp offset
+  than declared means a trailing parameter does not exist - count parameters
+  from the highest ebp offset read.
 
 ## Rules
 
