@@ -468,16 +468,16 @@ void gpm2_init_tail_str26_costs(uint8_t *table, uint32_t *budget_out);
  * three bits, increments for positions zero/two when the value exceeds
  * two below the cap, decrements for positions one/three then re-
  * increments under the same gate, and finally decrements once when the
- * difficulty global byte at 0x645fca reaches two. At first init the
+ * signed current-weather byte at 0x645fca reaches two. At first init the
  * global is zero so the final step never fires. */
-int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t difficulty);
+int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t weather);
 
 /* Tail helper 0x4d1c00: when the driver pair scan finds the team/seat
  * combination, reads the signed byte at +0x0c of the matched driver
  * record and writes four nibble-adjusted bytes into the component slot
- * at +0x89..+0x8c, fed by the season-copy byte (oracle 0x6ac4d3). */
+ * at +0x89..+0x8c, fed by the current race-copy byte (oracle 0x6ac4d3). */
 void gpm2_init_tail_nibble_pass(uint8_t *component_table, const uint8_t *driver_records,
-                                int32_t team, int32_t seat, int32_t season_byte, int32_t difficulty);
+                                int32_t team, int32_t seat, int32_t race_byte, int32_t weather);
 
 /* Initializer-tail 78-loop: writes the hardcoded driver-ordering
  * permutation into byte +0x68 of each driver record. Entries 0-47 hold

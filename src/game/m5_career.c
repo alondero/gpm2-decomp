@@ -2214,7 +2214,7 @@ void gpm2_init_tail_driver_ordering(uint8_t *driver_records) {
     }
 }
 
-int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t difficulty) {
+int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t weather) {
     int32_t fc = a & 7;
     if ((position == 2 || position == 0) && b > 2 && fc < 4) {
         fc++;
@@ -2227,14 +2227,14 @@ int32_t gpm2_nibble_adjust(int32_t a, int32_t b, int32_t position, int32_t diffi
             fc++;
         }
     }
-    if (difficulty >= 2 && fc > 0) {
+    if (weather >= 2 && fc > 0) {
         fc--;
     }
     return fc;
 }
 
 void gpm2_init_tail_nibble_pass(uint8_t *component_table, const uint8_t *driver_records,
-                                int32_t team, int32_t seat, int32_t season_byte, int32_t difficulty) {
+                                int32_t team, int32_t seat, int32_t race_byte, int32_t weather) {
     int32_t count = gpm2_driver_pair_scan(driver_records, team, seat);
     if (count != 0) {
         const uint8_t *driver = driver_records + (count - 1) * GPM2_DRIVER_RECORD_BYTES;
@@ -2242,7 +2242,7 @@ void gpm2_init_tail_nibble_pass(uint8_t *component_table, const uint8_t *driver_
         uint8_t *comp = component_table + team * GPM2_COMPONENT_TEAM_STRIDE + seat * GPM2_COMPONENT_SLOT_STRIDE;
         int32_t j;
         for (j = 0; j < 4; j++) {
-            comp[0x89 + j] = (uint8_t)gpm2_nibble_adjust(season_byte, val, j, difficulty);
+            comp[0x89 + j] = (uint8_t)gpm2_nibble_adjust(race_byte, val, j, weather);
         }
     }
 }

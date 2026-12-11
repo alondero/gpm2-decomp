@@ -151,8 +151,21 @@ def start_running_session(process, hwnd):
 
 def end_running_session_ok(process, hwnd, continue_qualifying_results=True):
     before = trace_lines(TRACE)
-    press_key_escape(hwnd)
-    dialog = wait_for_dialog(process, "End Session")
+    dialog = 0
+    for _ in range(4):
+        press_key_escape(hwnd)
+        deadline = time.time() + 2
+        while time.time() < deadline:
+            dialog = find_dialog_by_pid(process.pid, "End Session")
+            if dialog:
+                break
+            if process.poll() is not None:
+                pytest.fail("boot process exited before dialog 'End Session'")
+            time.sleep(0.05)
+        if dialog:
+            break
+    if not dialog:
+        pytest.fail("timed out waiting for dialog 'End Session'")
     click_dialog_button(dialog, IDOK)
     lines = wait_for_trace(TRACE, "race_session_end", process, timeout=10)
     time.sleep(0.2)
@@ -1391,9 +1404,9 @@ def test_car_internals_entry_prelude(boottrace_process):
             "car_internals_copy index=4 size=10560 source_base=6f7378 source_offset=15840 controlled=1",
             "car_internals_copy index=5 size=5280 source_base=6f7378 source_offset=26400 controlled=1",
             "car_internals_table FUN_00453b20",
-            "car_internals_part index=0 record_offset=0 lookup=FUN_00456dc0 value=0 genuine=1",
-            "car_internals_part index=7 record_offset=36960 lookup=FUN_00456dc0 value=0 genuine=1",
-            "car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 value=0 genuine=1",
+            "car_internals_part index=0 record_offset=0 lookup=FUN_00456dc0 value=2 genuine=1",
+            "car_internals_part index=7 record_offset=36960 lookup=FUN_00456dc0 value=2 genuine=1",
+            "car_internals_part_final index=8 record_offset=42240 stat=10 lookup=FUN_00456dc0 value=6 genuine=1",
             "car_internals_entry FUN_00453db0 word645d02=0",
         ],
     )
@@ -1627,7 +1640,7 @@ def test_car_internals_part_detail_option_rows(boottrace_process):
     assert_ordered(
         lines,
         [
-            "car_internals_part_detail_value FUN_00456dc0 value=0 genuine=1",
+            "car_internals_part_detail_value FUN_00456dc0 value=2 genuine=1",
             "car_internals_part_detail_highlight index=0 write6909e0=0",
             "car_internals_part_detail_option_row option=0 index=3 value=0 type=10 left=182 top=88 right=248 bottom=156",
             "car_internals_part_detail_option_row option=1 index=4 value=1 type=10 left=251 top=88 right=317 bottom=156",
@@ -3339,7 +3352,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_eligibility eligible=26 rejected=13 car0state=0 car0part=0 car1part=0 car2state=142 car2part=100 genuine=1",
             "race_seat_mapping result=1 teams=13 rotations=39 writes=39 team0=0,1,-1 genuine=FUN_00526e60",
-            "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-382 target=FUN_004952d0 genuine=1",
+            "race_weekend_raceinit byte66dc37=1 cars=39 marked=3 scored=35 car0score=-528 target=FUN_004952d0 genuine=1",
             "race_weekend_prepare FUN_00486220 controlled=1",
             "race_weekend_focus FUN_0050bbd0+FUN_004a1f20 seat=0 team=0 car=0 byte661100=9 genuine=1",
             "race_system_menu FUN_00523150 reset=0 menu=0 separator=0 genuine=1",
@@ -3924,8 +3937,9 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # caps[14]*10+caps[13]*7+caps[11]*5+caps[17]*3+caps[12]+caps[18]
                 # = 70+49+30+18+16+2 = 185 from the static caps table; the
                 # unconditional 13-team/3-seat/19-attribute normalization
-                # reads 741 bytes and skips all of them in flat career
-                # state because cur zero matches the zeroed per-team table.
+                # reads 741 bytes and skips all of them in the fresh-career
+                # state because the initialized per-team availability table
+                # already accepts each generated attribute value.
                 "mass_recompute45c0a0 arg=1 weighted=185 attr_reads=741 skips=741 writes=0 genuine_head=1 tail_controlled=1",
                 # Oracle tail: every team/seat pair resolves its driver
                 # through genuine FUN_004417d0 (team byte 0x6adb21, seat
@@ -3933,7 +3947,15 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 # the 36-car race session bound, since seats without an
                 # assigned driver never enter the session.
                 "mass_recompute45c0a0_drivers scans=39 resolved=36 lookup=FUN_004417d0 genuine=1",
-                "mass_recompute45c0a0_acc first=4221 last=4531 genuine_sections=1",
+                # Driver-form reconciliation (oracle 0x45c61c-0x45c7bd):
+                # team zero is the controlled team, all three seats resolve,
+                # race byte +0x93 is two and current weather is zero. The
+                # unified 0x6b4780 backing carries the initialized form bytes
+                # 3/2/3/2 for seats zero and one and 2/1/2/1 for seat two,
+                # exactly the FUN_004d1cb0 targets, so no difference, flag or
+                # accumulator penalty is produced.
+                "mass_recompute45c0a0_form controlled=3 drivers=3 racebyte93=2 weather=0 seatbytes=(03020302,03020302,02010201) diffs=(0,0,0) flags=0 genuine=1",
+                "mass_recompute45c0a0_acc first=4521 last=4761 genuine_sections=1",
                 # Oracle FUN_0050c2f0 rescores the 39-car session bound through
                 # genuine FUN_004952d0 (the three driverless seats return
                 # without writes) and copies the six setup table words; the
@@ -4469,7 +4491,7 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
             line for line in lines
             if "race_manual_release52fb30_validation car=0 team=0 seat=0 eligible=1" in line
         )
-        assert " score=627 " in validation, validation
+        assert " score=672 " in validation, validation
         assert sum("session_sim_start FUN_004875c0" in line for line in lines) >= 2
         assert sum("race_window_activation4f7d80" in line for line in lines) >= 2
         assert any("race_release_controls484bc0 car=0 rows=4" in line for line in lines)
@@ -4815,9 +4837,9 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
     # write at 0x42d87a) reaching race scoring. The pump ends at saturation -
     # insertions stop before End Session - because mid-session end points made
     # the copied grid oscillate with wall-clock timing. At saturation the
-    # slowest car falls outside the 107 percent cutoff: 25 rows, driver 22 on
-    # pole, stable across repeated runs.
-    assert "session_prepare_copy FUN_00487020 rows=25 byte645dda=25 pole_driver638ba7=22" in joined
+    # slowest three cars fall outside the 107 percent cutoff: 23 rows, driver 23
+    # on pole.
+    assert "session_prepare_copy FUN_00487020 rows=23 byte645dda=23 pole_driver638ba7=23" in joined
     assert "qualifying_results_apply FUN_004877e0 result=1 rows=26 applied=26 defaulted=39" in joined
     assert "qualifying_frame_classify rows=26" in joined
     assert "genuine=FUN_004a9060" in joined
@@ -4834,7 +4856,7 @@ def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
         [
             "formation_timer_restore FUN_0049d850 x=50 y=35 width=580 height=35",
             "formation_timer_restore FUN_0049d850 x=50 y=360 width=580 height=26",
-            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=22 team=0 table=0x6b1ca0",
+            "formation_row_draw row=0 car_cell=0 x=50 y=347 result_cell=0 x=100 y=350 driver=23 team=0 table=0x6b1ca0",
             "formation_timer_tick FUN_0051c0e0 row=0 y=350",
         ],
     )

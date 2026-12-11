@@ -12431,6 +12431,22 @@ class CommunityClaimEvidenceTests(unittest.TestCase):
         # threshold with the 0x2328 reset quirk, config byte adjustments and
         # the bit-4 per-team table addition. Genuine in the shell.
         self.assert_bytes_at_va(0x0045c306, bytes.fromhex("8945f48b852cffffffc7808400000000000000c745dc000000008b8524ffffff8bc88d04c08d04818d04808d048003c18a048535eb690025ff000000c1e0050fbf80f2de69008945e8817de8c60200000f8d13000000b8c60200002b45e8b90300000099f7f90145e88b45e88d048003c0b92300000099f7f9898540ffffff8b8540ffffff8bc8c1e0052bc18d0440898540ffffff33c08b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca8a0c8d44eb690081e1ff0000008d0c498d0c892bc1f7d8298540ffffff33c08b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca8a0c8d3ceb690081e1ff000000c1e1028d0c892bc1f7d8298540ffffff33c08b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca8a0c8d48eb690081e1ff0000008d0c8903c92bc1f7d8298540ffffff8b8524ffffff8bc88d04c08d04818d04808d048003c18a048535eb690025ff000000c1e0050fbe8002df69008b8d24ffffff8bd18d0cc98d0c8a8d0c898d0c8903ca8a0c8d48eb690081e1ff0000003bc10f840700000083ad40ffffff148b8524ffffff8bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8010f85340000008b8524ffffff8bc88d04c08d04818d04808d048003c18a048506ec690025ff00000085c00f850a00000081ad40fffffffa0000000fbf05face690083c0648b8d2cffffff0fbf49743bc10f8d3800000033c08b8d2cffffff0fbf49740fbf15face690083c2642bca8d0c49c1e1022bc1f7d8298540ffffff0f890a000000c78540ffffff2823000033c033c98a0d865f71008b952cffffff8a520681e2ff0000002bca03c98d0c498d0c892bc1f7d8298540ffffff33c033c98a0d855f71008b952cffffff8a520581e2ff0000002bca8bd1c1e1032bca8d0c8903c92bc1f7d8298540ffffff8b852cffffff668b401425ffff0000a8040f84320000008b8524ffffff8bc88d04c08d04818d04808d048003c18a048552f0690025ff0000008d048003c005f4010000018540ffffff"))
+        # Driver-form reconciliation gate and body (0x45c5f1-0x45c7bd):
+        # controlled-team byte +0xb gate, byte +0x8d clear, driver-form
+        # signed-byte read through stride-174 driver records, four genuine
+        # FUN_004d1cb0 comparisons, absolute differences accumulated modulo
+        # 256 into byte +0x8d, persistent flag 0x800 in dword +0x84, and the
+        # final accumulator penalty byte8d*100. Genuine in the shell.
+        self.assert_bytes_at_va(0x0045c5f1, bytes.fromhex("8b8524ffffff8bc88d04c08d04818d04808d048003c18a04853beb690025ff00000083f8010f85a20100008b852cffffffc6808d00000000837d08000f8464010000837df4ff0f845a0100008b45f48bc8c1e0032bc18d04808d04802bc10fbe802cdb6a00898538ffffffc78528ffffff00000000e906000000ff8528ffffff83bd28ffffff040f8d190100008b8528ffffff508b8538ffffff5033c0a0d3c46a0050e81756070083c40c898550ffffff8b8528ffffff8b8d2cffffff8a84088900000025ff0000003b8550ffffff0f8e570000008b8528ffffff8b8d2cffffff8a84088900000025ff00000033c98a8d50ffffff2bc18b8d2cffffff8a898d00000081e1ff00000003c18b8d2cffffff88818d0000008b852cffffff81888400000000080000e9750000008b8528ffffff8b8d2cffffff8a84088900000025ff0000003b8550ffffff0f8d510000008b8550ffffff8b8d28ffffff8b952cffffff8a8c118900000081e1ff0000002bc18b8d2cffffff8a898d00000081e1ff00000003c18b8d2cffffff88818d0000008b852cffffff81888400000000080000e9d4feffff33c08b8d2cffffff8a898d00000081e1ff000000c1e1028d0c898d0c892bc1f7d8298540ffffff"))
+
+        # FUN_004d1c00 driver-form initializer (167 bytes): resolve the
+        # team/seat driver through FUN_004417d0, read signed driver form
+        # byte +0xc, call genuine FUN_004d1cb0 with current race byte
+        # 0x6ac4d3 for positions zero through three, and write the results
+        # to 0x6b4780 seat-record bytes +0x89..+0x8c. This is the producer
+        # that makes the unified backing nonzero before race start.
+        self.assert_bytes_at_va(0x004d1c00, bytes.fromhex("558bec83ec105356578b450c508b450850e8bafbf6ff83c4088945fc8b45fc8945f0ff4dfc837df0000f84730000008b45fc8bc8c1e0032bc18d04808d04802bc10fbe802cdb6a008945f8c745f400000000e903000000ff45f4837df4040f8d3e0000008b45f4508b45f85033c0a0d3c46a0050e83700000083c40c8b4d0c8d0cc9c1e1048b55088d14528d14d2c1e20403ca8b55f488841109486b00e9b5ffffff5f5e5bc9c3"))
+
 # FUN_0050c2f0: the controlled FUN_0045c0a0(1) head, the session car
         # bound loop over word 0x66d26a, the per-car FUN_004952d0 rescore and
         # the six setup word copies indexed team*36+seat*12+slot*2 from the

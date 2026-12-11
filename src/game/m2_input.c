@@ -137,7 +137,6 @@ typedef struct {
     uint8_t personnel_records2[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
     uint8_t personnel_records3[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_RECORD_BYTES];
     uint8_t personnel_records4[GPM2_PERSONNEL_RECORD_COUNT][GPM2_PERSONNEL_CLASS4_RECORD_BYTES];
-    uint8_t component_table[GPM2_TEAM_RECORD_SLOTS][GPM2_COMPONENT_TEAM_STRIDE];
     uint8_t part_stat_table[15 * 0x60];
     uint8_t byte6e9328;
     uint8_t staff_stat_tables[4][0x20 + 32 * 76];
@@ -485,9 +484,11 @@ typedef struct {
      * screens that populate them never open. */
     uint8_t table69def2[256 * 32];
     int8_t byte69ced4[20];
-    /* The 0x6b4780-region per-seat records: stride 144 per seat,
-     * 432 per team - distinct from the flat driver_records array. */
-    uint8_t seat_records[13][3][144];
+    /* The 0x6b4780-region per-seat/component records: stride 144 per
+     * seat and 432 per team. Storage keeps the same team-slot count as
+     * team_records because a few oracle-boundary scans use the spare slot;
+     * the initialized semantic table remains thirteen teams. */
+    uint8_t seat_records[GPM2_TEAM_RECORD_SLOTS][3][144];
     char panel_title713d00[0x50];
     uint8_t byte7153fc;
     int32_t calendar_slots[15][5];
@@ -5820,8 +5821,7 @@ static void gpm2_boot_car_menu_row2_action(void) {
              * recomputes the aggregate word written at component +0x60;
              * the aggregation table and bit-gated constants are decoded
              * but stay a controlled boundary this slice. */
-            uint8_t *comp = &gpm2_input.component_table[gpm2_input.dword69c994][0] +
-                            gpm2_input.dword69c998 * 144;
+            uint8_t *comp = &gpm2_input.seat_records[gpm2_input.dword69c994][gpm2_input.dword69c998][0];
             int32_t word_before = comp[0] | (comp[1] << 8);
             int32_t toggled = word_before ^ (1 << (metadata & 0x1f));
             gpm2_input_tracef("car_menu_row2_gridrow resolver=FUN_004655a0 team=%d car=%d result=1",
@@ -6121,7 +6121,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                  * the previous value. */
                 int32_t team5 = (int32_t)gpm2_input.dword69c994;
                 int32_t car5 = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp5 = &gpm2_input.component_table[team5][0] + car5 * 144;
+                uint8_t *comp5 = &gpm2_input.seat_records[team5][car5][0];
                 int16_t oldstat = (int16_t)(comp5[0x1a] | (comp5[0x1b] << 8));
                 int16_t stat = oldstat;
                 int32_t mutated = 0;
@@ -6193,7 +6193,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                  * at +0x2c. */
                 int32_t team4 = (int32_t)gpm2_input.dword69c994;
                 int32_t car4 = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp4 = &gpm2_input.component_table[team4][0] + car4 * 144;
+                uint8_t *comp4 = &gpm2_input.seat_records[team4][car4][0];
                 int16_t stat = (int16_t)(comp4[0x2c] | (comp4[0x2d] << 8));
                 if (metadata == 0x23) {
                     gpm2_input.dword68118c = (gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0) - 8;
@@ -6256,7 +6256,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                 if (proceed) {
                     int32_t team2 = (int32_t)gpm2_input.dword69c994;
                     int32_t car2 = (int32_t)gpm2_input.dword69c998;
-                    uint8_t *comp2 = &gpm2_input.component_table[team2][0] + car2 * 144;
+                    uint8_t *comp2 = &gpm2_input.seat_records[team2][car2][0];
                     int32_t inverse;
                     gpm2_input.dword680f60 = (gpm2_input.state != 0 ? gpm2_input.state->mouse_y : 0) - 6;
                     if (gpm2_input.dword680f60 >= 0x152) {
@@ -6291,7 +6291,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                 {
                     int32_t team3 = (int32_t)gpm2_input.dword69c994;
                     int32_t car3 = (int32_t)gpm2_input.dword69c998;
-                    uint8_t *comp3 = &gpm2_input.component_table[team3][0] + car3 * 144;
+                    uint8_t *comp3 = &gpm2_input.seat_records[team3][car3][0];
                     int32_t inverse = 0x152 - gpm2_input.dword680f60;
                     comp3[0x72] = (uint8_t)(inverse & 0xff);
                     comp3[0x73] = (uint8_t)((inverse >> 8) & 0xff);
@@ -6316,7 +6316,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                     if (budget >= 1) {
                         int32_t team = (int32_t)gpm2_input.dword69c994;
                         int32_t car = (int32_t)gpm2_input.dword69c998;
-                        uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                        uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                         int16_t stat = (int16_t)(comp[0x2a] | (comp[0x2b] << 8));
                         int32_t base = (gpm2_input.state != 0 ? gpm2_input.state->mouse_x : 0) - 0x66;
                         int32_t best = 999;
@@ -6352,7 +6352,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                  * charge entirely; cost-check failure exits quietly. */
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                 const char *text = control >= 0 && control < gpm2_input.control_count
                     ? gpm2_input.controls[control].text : "";
                 int32_t parsed = atoi(text);
@@ -6422,7 +6422,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                     int32_t written;
                     int32_t team = (int32_t)gpm2_input.dword69c994;
                     int32_t car = (int32_t)gpm2_input.dword69c998;
-                    uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                    uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                     if (v <= 0.0) {
                         v = 0.0;
                     }
@@ -6446,7 +6446,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                  * failure exits quietly before the parse. */
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                 uint32_t voff = metadata == 13 ? 0x16 : 0x18;
                 uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
                 int32_t budget = (int32_t)((uint32_t)teamrec[0x606] |
@@ -6485,7 +6485,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
                  * 0x45a1d0/0x4555a0 refresh helpers) stays controlled. */
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                 const char *text = control >= 0 && control < gpm2_input.control_count
                     ? gpm2_input.controls[control].text : "";
                 int32_t parsed = atoi(text);
@@ -6532,7 +6532,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
             } else if (statoff >= 0) {
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                 int16_t stat = (int16_t)(comp[statoff] | (comp[statoff + 1] << 8));
                 if ((direction == 1 && stat < bound) || (direction == -1 && stat > bound)) {
                     uint8_t *teamrec = &gpm2_input.team_records[(int32_t)gpm2_input.word6dc7e0][0];
@@ -6596,7 +6596,7 @@ static void gpm2_boot_car_menu_row3_action(void) {
 static int32_t gpm2_boot_row3_stat(uint32_t offset) {
     int32_t team = (int32_t)gpm2_input.dword69c994;
     int32_t car = (int32_t)gpm2_input.dword69c998;
-    const uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144 + offset;
+    const uint8_t *comp = &gpm2_input.seat_records[team][car][0] + offset;
     return (int32_t)(int16_t)(comp[0] | (comp[1] << 8));
 }
 
@@ -6766,7 +6766,7 @@ static void gpm2_boot_car_menu_row3_populate(int32_t mode) {
          * against before case 0x34 writes the inverse back. */
         int32_t team = (int32_t)gpm2_input.dword69c994;
         int32_t car = (int32_t)gpm2_input.dword69c998;
-        uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+        uint8_t *comp = &gpm2_input.seat_records[team][car][0];
         int16_t stat72 = (int16_t)(comp[0x72] | (comp[0x73] << 8));
         {
             int16_t stat2c = (int16_t)(comp[0x2c] | (comp[0x2d] << 8));
@@ -7222,7 +7222,7 @@ static void gpm2_boot_car_externals_action(void) {
                  * cancelling the row click. */
                 int32_t team = (int32_t)gpm2_input.dword69c994;
                 int32_t car = (int32_t)gpm2_input.dword69c998;
-                uint8_t *comp = &gpm2_input.component_table[team][0] + car * 144;
+                uint8_t *comp = &gpm2_input.seat_records[team][car][0];
                 int16_t word7a = (int16_t)(comp[0x7a] | (comp[0x7b] << 8));
                 if (word7a != -1 && word7a < 0xfe) {
                     rowstate = 1;
@@ -12115,7 +12115,7 @@ static void gpm2_boot_race_tick(void) {
         raw_wear_in.wet_level = (int8_t)gpm2_input.race_weather_display;
         raw_wear_in.weather_b = (int8_t)gpm2_input.race_weather_target;
         raw_wear_in.team_records = &gpm2_input.team_records[0][0];
-        raw_wear_in.component_tables = &gpm2_input.component_table[0][0];
+        raw_wear_in.component_tables = &gpm2_input.seat_records[0][0][0];
         raw_wear_in.event_queue = gpm2_input.race_event_queue;
         raw_wear_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
         memset(&incident_ordering_in, 0, sizeof(incident_ordering_in));
@@ -14240,9 +14240,9 @@ static int32_t gpm2_boot_driver_scan4417d0(int32_t team, int32_t seat) {
  * team-record +0x63c + attr*16 + cur holds cur, otherwise scan the first
  * free replacement index within the cap (a slot not holding its own
  * index) and write it - including the oracle quirk that an exhausted scan
- * writes the cap itself. The post-normalization career computation (the
- * FUN_004417d0 driver resolution, fuel/wear/setup math and the five
- * helper calls) remains a controlled boundary. */
+ * writes the cap itself. Driver resolution and the controlled-team
+ * driver-form reconciliation are genuine; the remaining part-wear/setup
+ * math and helper calls remain a controlled boundary. */
 static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
     int32_t team;
     int32_t seat;
@@ -14252,6 +14252,11 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
     int32_t driver_results = 0;
     int32_t acc_trace0 = 0;
     int32_t acc_trace_last = 0;
+    int32_t form_controlled = 0;
+    int32_t form_drivers = 0;
+    int32_t form_flags = 0;
+    int32_t form_diffs[3] = {0, 0, 0};
+    uint32_t form_bytes[3] = {0, 0, 0};
     int32_t weighted = (int32_t)gpm2_input.byte715f80[0xe] * 10 +
                        (int32_t)gpm2_input.byte715f80[0xd] * 7 +
                        (int32_t)gpm2_input.byte715f80[0xb] * 5 +
@@ -14285,7 +14290,7 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
              * harness because their producer screens never open. */
             {
                 const uint8_t *trec = gpm2_input.team_records[team];
-                const uint8_t *srec = gpm2_input.seat_records[team][seat];
+                uint8_t *srec = gpm2_input.seat_records[team][seat];
                 int32_t byte5 = trec[5];
                 int32_t row = byte5 * 32;
                 int32_t val = (int32_t)(int16_t)(gpm2_input.table69def2[row] |
@@ -14294,9 +14299,14 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                 int32_t seat74 = (int32_t)(int16_t)(srec[0x74] | (srec[0x75] << 8));
                 int32_t seat14 = (int32_t)(uint16_t)(srec[0x14] | (srec[0x15] << 8));
                 int32_t scan = gpm2_boot_driver_scan4417d0(team, seat);
+                int32_t driver = scan - 1;
                 if (scan != 0) {
                     driver_results++;
                 }
+                /* Oracle 0x45c309 clears the seat flag dword before the
+                 * career accumulators; later reconciliation bits are
+                 * persistent record writes, not scratch-copy writes. */
+                gpm2_le32_write(srec, 0x84, 0);
                 if (val < 0x2c6) {
                     val += (0x2c6 - val) / 3;
                 }
@@ -14322,6 +14332,51 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                 if (seat14 & 4) {
                     acc += (int32_t)trec[0x522] * 10 + 0x1f4;
                 }
+                /* Oracle 0x45c61c-0x45c7bd driver-form reconciliation.
+                 * The oracle seat-copy pointer aliases the backing record,
+                 * so byte +0x8d and flag bit 0x800 in dword +0x84 persist.
+                 * Each of the four form slots compares the unsigned seat
+                 * byte with byte-exact FUN_004d1cb0(current race byte
+                 * +0x93, signed driver form byte +0xc, slot, weather byte
+                 * 0x645fca); both positive and negative differences
+                 * accumulate modulo 256 into byte +0x8d, then cost acc
+                 * byte8d*100. */
+                if ((int32_t)trec[0xb] == 1) {
+                    int32_t form_flagged = 0;
+                    form_controlled++;
+                    srec[0x8d] = 0;
+                    if (arg != 0 && driver != -1) {
+                        int32_t driver_form = (int32_t)(int8_t)gpm2_input.driver_records[driver][0xc];
+                        int32_t position;
+                        form_drivers++;
+                        for (position = 0; position < 4; position++) {
+                            int32_t target = gpm2_nibble_adjust(
+                                (int32_t)gpm2_input.current_race_record[0x93],
+                                driver_form, position,
+                                (int32_t)(int8_t)gpm2_input.race_weather_display);
+                            int32_t current = (int32_t)srec[0x89 + position];
+                            if (team == 0) {
+                                form_bytes[seat] |= (uint32_t)current << (24 - position * 8);
+                            }
+                            if (current > target) {
+                                srec[0x8d] = (uint8_t)(current - target + (int32_t)srec[0x8d]);
+                                gpm2_le32_write(srec, 0x84, 0x800);
+                                form_flagged = 1;
+                            } else if (current < target) {
+                                srec[0x8d] = (uint8_t)(target - current + (int32_t)srec[0x8d]);
+                                gpm2_le32_write(srec, 0x84, 0x800);
+                                form_flagged = 1;
+                            }
+                        }
+                    }
+                    if (form_flagged != 0) {
+                        form_flags++;
+                    }
+                    if (team == 0) {
+                        form_diffs[seat] = (int32_t)srec[0x8d];
+                    }
+                    acc -= (int32_t)srec[0x8d] * 100;
+                }
                 if (team == 0 && seat == 0) {
                     acc_trace0 = acc;
                 }
@@ -14335,6 +14390,13 @@ static void gpm2_boot_mass_recompute45c0a0(int32_t arg) {
                       arg, weighted, attr_reads, attr_skips, attr_writes);
     gpm2_input_tracef("mass_recompute45c0a0_drivers scans=39 resolved=%d lookup=FUN_004417d0 genuine=1",
                       driver_results);
+    gpm2_input_tracef("mass_recompute45c0a0_form controlled=%d drivers=%d racebyte93=%d weather=%d seatbytes=(%08x,%08x,%08x) diffs=(%d,%d,%d) flags=%d genuine=1",
+                      form_controlled, form_drivers,
+                      (int32_t)gpm2_input.current_race_record[0x93],
+                      (int32_t)(int8_t)gpm2_input.race_weather_display,
+                      (unsigned int)form_bytes[0], (unsigned int)form_bytes[1],
+                      (unsigned int)form_bytes[2],
+                      form_diffs[0], form_diffs[1], form_diffs[2], form_flags);
     gpm2_input_tracef("mass_recompute45c0a0_acc first=%d last=%d genuine_sections=1",
                       acc_trace0, acc_trace_last);
 }
@@ -16494,7 +16556,7 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
                 int32_t eligibility_result = gpm2_race_baseline_eligibility488930(
                     gpm2_input.race_cars, gpm2_input.session_team_records,
                     &gpm2_input.team_records[0][0], &gpm2_input.driver_records[0][0],
-                    &gpm2_input.component_table[0][0], &eligibility_out);
+                    &gpm2_input.seat_records[0][0][0], &eligibility_out);
                 int32_t car0state = (int16_t)((uint16_t)gpm2_input.race_cars[0][0x06] |
                                               ((uint16_t)gpm2_input.race_cars[0][0x07] << 8));
                 int32_t car2state = (int16_t)((uint16_t)gpm2_input.race_cars[2][0x06] |
@@ -17669,7 +17731,7 @@ static void gpm2_boot_transport_rows_initialise(void) {
         caps[2] = gpm2_transport_personnel_value(team, 6) + 1;
         caps[3] = gpm2_transport_driver_pair_scan(team) != 0 ? 3 : 2;
         for (seat = 0; seat < 3; seat++) {
-            if ((int16_t)gpm2_le16_read(&gpm2_input.component_table[team][seat * 144], 0x7a) != -1) {
+            if ((int16_t)gpm2_le16_read(&gpm2_input.seat_records[team][seat][0], 0x7a) != -1) {
                 seats++;
             }
         }
@@ -18493,7 +18555,7 @@ static void gpm2_boot_team_records_init(void) {
         memset(gpm2_input.personnel_records2, 0, sizeof(gpm2_input.personnel_records2));
         memset(gpm2_input.personnel_records3, 0, sizeof(gpm2_input.personnel_records3));
         memset(gpm2_input.personnel_records4, 0, sizeof(gpm2_input.personnel_records4));
-        memset(gpm2_input.component_table, 0, sizeof(gpm2_input.component_table));
+        memset(gpm2_input.seat_records, 0, sizeof(gpm2_input.seat_records));
         memset(gpm2_input.linking_records, 0, sizeof(gpm2_input.linking_records));
         memset(&gpm2_input.career_names, 0, sizeof(gpm2_input.career_names));
         rng.seed = 1;
@@ -18518,9 +18580,9 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_input.word716120 = 0x7cc;
         gpm2_init_team_baseline(&gpm2_input.team_records[0][0],
                                 (char *)gpm2_input.career_names.team_names, &rng);
-        gpm2_init_component_baseline(&gpm2_input.component_table[0][0],
+        gpm2_init_component_baseline(&gpm2_input.seat_records[0][0][0],
                                      &gpm2_input.team_records[0][0], 600);
-        gpm2_init_component_curve(&gpm2_input.component_table[0][0]);
+        gpm2_init_component_curve(&gpm2_input.seat_records[0][0][0]);
         /* Setup chain at oracle 0x43004b onward: the staff table must exist
          * before the matrix randomize consumes it, so its seeding is hoisted
          * here from the tail group. Byte +0x778 identity ordering comes from
@@ -18529,7 +18591,7 @@ static void gpm2_boot_team_records_init(void) {
         gpm2_init_staff_seed_table(&gpm2_input.staff_seed_table[0]);
         gpm2_init_staff_seed_sentinels(&gpm2_input.staff_seed_table[0]);
         gpm2_init_team_order778(&gpm2_input.team_records[0][0]);
-        gpm2_init_matrix_randomize(&gpm2_input.component_table[0][0],
+        gpm2_init_matrix_randomize(&gpm2_input.seat_records[0][0][0],
                                    &gpm2_input.team_records[0][0],
                                    &gpm2_input.driver_records[0][0],
                                    &gpm2_input.staff_seed_table[0], &rng);
@@ -18550,7 +18612,7 @@ static void gpm2_boot_team_records_init(void) {
                                                &gpm2_input.personnel_records2[0][0],
                                                &gpm2_input.personnel_records3[0][0],
                                                &gpm2_input.driver_records[0][0],
-                                               &gpm2_input.component_table[0][0], fin);
+                                               &gpm2_input.seat_records[0][0][0], fin);
             }
         }
         gpm2_init_postloop_class4_transform(&gpm2_input.personnel_records4[0][0]);
@@ -18558,9 +18620,9 @@ static void gpm2_boot_team_records_init(void) {
                                    &gpm2_input.personnel_records2[0][0],
                                    &gpm2_input.personnel_records3[0][0],
                                    &gpm2_input.personnel_records4[0][0], &rng);
-        gpm2_init_postloop_component_words(&gpm2_input.component_table[0][0]);
+        gpm2_init_postloop_component_words(&gpm2_input.seat_records[0][0][0]);
         gpm2_init_postloop_team_zero_words(&gpm2_input.team_records[0][0]);
-        gpm2_init_postloop_component_names(&gpm2_input.component_table[0][0],
+        gpm2_init_postloop_component_names(&gpm2_input.seat_records[0][0][0],
                                            &gpm2_input.team_records[0][0],
                                            (const char *)gpm2_input.career_names.team_names);
         gpm2_init_tail_str26_generation(&gpm2_input.str26_table[0], &rng);
@@ -18613,21 +18675,22 @@ static void gpm2_boot_team_records_init(void) {
             for (tail_team = 0; tail_team < GPM2_TEAM_INIT_COUNT; tail_team++) {
                 int32_t tail_seat;
                 for (tail_seat = 0; tail_seat < 3; tail_seat++) {
-                    gpm2_init_tail_nibble_pass(&gpm2_input.component_table[0][0],
+                    gpm2_init_tail_nibble_pass(&gpm2_input.seat_records[0][0][0],
                                                &gpm2_input.driver_records[0][0],
-                                               tail_team, tail_seat, 0, 0);
+                                               tail_team, tail_seat,
+                                               (int32_t)gpm2_input.current_race_record[0x93], 0);
                 }
                 {
                     /* Tail loop at 0x430602: the three per-slot component values
                      * land at component word +0x74. */
                     int32_t cv_slot;
                     for (cv_slot = 0; cv_slot < 3; cv_slot++) {
-                        int32_t cv = gpm2_component_value(&gpm2_input.component_table[0][0],
+                        int32_t cv = gpm2_component_value(&gpm2_input.seat_records[0][0][0],
                                                           &gpm2_input.staff_seed_table[0],
                                                           &gpm2_input.team_records[0][0],
                                                           &gpm2_input.track_table[0],
                                                           tail_team, cv_slot);
-                        uint8_t *comp = &gpm2_input.component_table[tail_team][cv_slot * GPM2_COMPONENT_SLOT_STRIDE];
+                        uint8_t *comp = &gpm2_input.seat_records[tail_team][cv_slot][0];
                         comp[0x74] = (uint8_t)(cv & 0xff);
                         comp[0x75] = (uint8_t)((cv >> 8) & 0xff);
                     }
@@ -18635,21 +18698,12 @@ static void gpm2_boot_team_records_init(void) {
                 gpm2_team_ledger_update(&gpm2_input.team_records[0][0], tail_team, 1, 0);
                 gpm2_init_tail_team_words(&gpm2_input.team_records[0][0],
                                           &gpm2_input.driver_records[0][0],
-                                          &gpm2_input.component_table[0][0], tail_team);
+                                          &gpm2_input.seat_records[0][0][0], tail_team);
             }
         }
-        /* Seat-record baseline slice of FUN_0042cc20 (oracle 0x42fc00-
-         * 0x430046 inside the team loop plus the 0x4304dc word-array loop):
-         * the genuine constant writes, zeroed words, name-field clear and
-         * the FUN_004e26c0/FUN_0046d020 derived-word arithmetic. The
-         * FUN_00459eb0 scoring stores into word +0x74 and the
-         * FUN_0046ee00/FUN_00455c60 chain remain controlled seams. */
-        gpm2_init_seat_record_baseline(&gpm2_input.seat_records[0][0][0],
-                                       gpm2_input.word69cefa);
-        gpm2_input_tracef("career_init seat_records baseline genuine");
         gpm2_init_tail_driver_ordering(&gpm2_input.driver_records[0][0]);
         gpm2_init_tail_enhancements(&gpm2_input.team_records[0][0],
-                                    &gpm2_input.component_table[0][0],
+                                    &gpm2_input.seat_records[0][0][0],
                                     &gpm2_input.track_table[0], &rng);
         gpm2_init_freeagent_drivers(&gpm2_input.driver_records[0][0], &rng);
         gpm2_init_tail_freeagent_randomize(&gpm2_input.driver_records[0][0], &rng);
@@ -18833,7 +18887,7 @@ static int32_t gpm2_sessionaccept_selftest_run(gpm2_m2_state_t *state, const cha
      * zero at +0x7a counts as present, while -1 does not. Make that source
      * distinct from the stride-26 ownership scan by leaving two present
      * seats but assigning three stride-26 entries to team zero. */
-    gpm2_le16_write(&gpm2_input.component_table[0][2 * 144], 0x7a, 0xffff);
+    gpm2_le16_write(&gpm2_input.seat_records[0][2][0], 0x7a, 0xffff);
     for (i = 0; i < 26; i++) {
         gpm2_le16_write(gpm2_input.str26_table, i * 26 + 4, 0xffff);
     }

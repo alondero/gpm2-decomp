@@ -1,28 +1,28 @@
 # Next session
 
-Milestone 6 in progress. Last verified: the FUN_0045c0a0 career-math tail
-integration has begun - first sections (0x45c306-0x45c5f0, byte-pinned 747 bytes)
-genuine at race start: weighted team-stat accumulator, exact oracle arithmetic
-(engine-table floor adj, val*10/35*93 scaling, byte-field subtractions, supplier
-and works-team penalties, word69cefa threshold with 0x2328 reset quirk, config
-adjustments, bit-4 table addition). Evidence: mass_recompute45c0a0_acc first=4221
-last=4531 pinned in race-start tests. Decode extended through 0x45ca40 in
+Milestone 6 in progress. Last verified: FUN_0045c0a0 driver-form
+reconciliation (oracle gate/body 0x45c5f1-0x45c7bd, byte-pinned 461 bytes)
+is genuine at race start, and the split shell backing is unified. Career
+initialization, car-menu component operations, race wear and mass recompute
+now share the oracle 0x6b4780 seat/component table. FUN_004d1c00 is
+byte-pinned (167 bytes): it resolves the driver, reads signed form byte +0xc,
+calls FUN_004d1cb0 with current race byte 0x6ac4d3, and writes seat bytes
++0x89..+0x8c. Fresh Melbourne form bytes are 3/2/3/2, 3/2/3/2 and 2/1/2/1,
+exactly matching the reconciliation targets, so diffs and flags are zero;
+acc first=4521 last=4761. Decode through 0x45ca40 remains in
 analysis/tail-decode-45c7e9.txt (part-wear loop, shortfall penalties, acc2).
 
 ## Immediate next steps (in order)
 
-1. Integrate driver-form reconciliation block (0x45c61c-0x45c7bd): shell
-   FUN_004d1cb0 semantics in src/match/fn_004d1cb0.c. Reads byte 0x6ac4d3 =
-   current_race_record[+0x93], driver form signed byte driver_records[drv][0xc],
-   seatcopy bytes +0x89..+0x8c; diffs accumulate into byte+0x8d, flag 0x800 into
-   dword+0x84, acc -= byte8d*100. NOTE: seatcopy is a scratch copy - check
-   whether oracle copies it back before investing in its writes.
-2. Integrate part-wear loop + shortfall penalties + acc2 per the analysis file.
-   BLOCKER: FUN_0045b630 undecoded, needed by FUN_004ce400 indexes 0xf/0x11;
-   decode it first - flat-state acc depends on it (acc -= 0x3c per open index).
-3. Comparison-operand artifact (docs/MATCHING.md): unlocks EXACT for
+1. Integrate the part-wear loop, shortfall penalties and acc2 from the
+   analysis file. Do not re-decode FUN_0045b630 blindly: the shell already
+   has gpm2_boot_seat_attribute_fetch near src/game/m2_input.c:10171 with the
+   permutation and 7/8 swap quirk. Audit whether that is sufficient, then use
+   byte-exact FUN_004ce400/FUN_004ce4c0 semantics for indexes 0xf/0x11 and
+   the flat-state acc -= 0x3c penalties.
+2. Comparison-operand artifact (docs/MATCHING.md): unlocks EXACT for
    FUN_0049d640 (80.6%) and FUN_004e2760 (97.8%).
-4. Then redraw callees FUN_00482880/FUN_0052c5d0, FUN_00486220 network lanes.
+3. Then redraw callees FUN_00482880/FUN_0052c5d0, FUN_00486220 network lanes.
 
 ## Guardrails
 
@@ -35,6 +35,3 @@ analysis/tail-decode-45c7e9.txt (part-wear loop, shortfall penalties, acc2).
 - Untracked stays uncommitted: .agents/, analysis/, src/match/fn_0044ac50.c.
 - A concurrent agent session shares this checkout (spawns gpm2-boot.exe linker
   locks LNK1104 - kill zombies and retry; coordinate separate checkouts).
-- Known flake: test_formation_dialog_visible_shell_and_action_chain fails under
-  machine load, passes in isolation - confirmed twice. Investigate sim tick
-  starvation under load if it recurs.
