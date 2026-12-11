@@ -6312,9 +6312,6 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
         return -1;
     }
     memset(out, 0, sizeof(*out));
-    if ((network_flags & 8u) != 0) {
-        return 0;
-    }
     if (team_control_bytes == 0) {
         return -1;
     }
@@ -6348,7 +6345,7 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
         out->release_seat_phase = 0;
         out->release_order_index = 0;
     }
-    if (session_kind == 4u || session_kind == 5u) {
+    if ((session_kind == 4u || session_kind == 5u) && (network_flags & 8u) == 0) {
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
         uint8_t *car = cars[index];
         int16_t grid = race_record_read_s16(car, 0x502);
@@ -6447,7 +6444,26 @@ int32_t gpm2_race_session_race_init486220(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2
             out->weather_reset_cars++;
         }
     }
-    out->car_bound = GPM2_RACE_CAR_COUNT;
+    if ((network_flags & 8u) != 0) {
+        cars[2][0x26] = 2;
+        out->network_lane = 1;
+        out->network_limit = 0x5a;
+        for (index = 0xd; index < GPM2_RACE_CAR_COUNT; index++) {
+            race_record_write_s16(cars[index], 0x24, -1);
+            race_record_write_s16(cars[index], 0x22, -1);
+            out->network_tail_reset_cars++;
+        }
+        for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+            uint8_t *car = cars[index];
+            car[0x20] = (uint8_t)out->network_limit;
+            race_record_write_s16(car, 0x1c, (int16_t)out->network_limit);
+            race_record_write_s16(car, 0x1e, (int16_t)out->network_limit);
+            car[0x7e] = 0x14;
+        }
+        out->car_bound = 0x0c;
+    } else {
+        out->car_bound = GPM2_RACE_CAR_COUNT;
+    }
     return 1;
 }
 

@@ -4430,6 +4430,9 @@ typedef struct {
     int32_t release_order_index;
     uint8_t release_team_order[16];
     int32_t car_bound;
+    int32_t network_lane;
+    int32_t network_limit;
+    int32_t network_tail_reset_cars;
 } gpm2_race_session_race_init_out_t;
 
 typedef struct {

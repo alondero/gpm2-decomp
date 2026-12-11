@@ -13046,11 +13046,20 @@ static void gpm2_boot_race_session_setup(void) {
                sizeof(gpm2_input.race_release_team_order));
         gpm2_input.race_release_all_released = 0;
         memset(gpm2_input.race_release_crew_busy, 0, sizeof(gpm2_input.race_release_crew_busy));
+        gpm2_input.word66d26a = (uint16_t)session_init.car_bound;
+        if (session_init.network_lane != 0) {
+            gpm2_input.word66d252 = (uint16_t)session_init.network_limit;
+        }
         gpm2_input_tracef("race_session_race_init applied=1 active=%d inactive=%d weather_resets=%d carbound=%d nonrace=%d setup=%d setupx=%d tyres=%d genuine=FUN_00486220",
                           session_init.active_initialized, session_init.inactive_marked,
                           session_init.weather_reset_cars, session_init.car_bound,
                           session_init.nonrace_initialized, session_init.setup_helper_calls,
                           session_init.setup_helper_executed, session_init.tyre_helper_calls);
+        if (session_init.network_lane != 0) {
+            gpm2_input_tracef("race_session_network_init486220 lane=1 limit=%d tail=%d marker=%u carbound=%d genuine=FUN_00486220",
+                              session_init.network_limit, session_init.network_tail_reset_cars,
+                              gpm2_input.race_cars[2][0x26], session_init.car_bound);
+        }
         gpm2_input_tracef("race_release_setup interval=%d base=%d countdown=%d teams=%d current=%d first=%d genuine=FUN_00486160",
                           gpm2_input.race_release_interval, gpm2_input.race_release_base_interval,
                           gpm2_input.race_release_countdown, gpm2_input.race_release_team_count,
@@ -13153,7 +13162,9 @@ static void gpm2_boot_race_session_setup(void) {
             }
         }
     }
-    gpm2_input.word66d26a = GPM2_RACE_CAR_COUNT;
+    if (((uint16_t)gpm2_input.word66e508 & 8u) == 0) {
+        gpm2_input.word66d26a = GPM2_RACE_CAR_COUNT;
+    }
     gpm2_input_tracef("race_grid_seeded matched=%d consumed=%d carbound=%d rngseed=%u genuine=FUN_00487f10",
                       seed.matched_cars, seed.consumed_groups,
                       (int)gpm2_input.word66d26a, rngseed);
