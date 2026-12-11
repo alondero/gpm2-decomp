@@ -161,6 +161,13 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `FUN_00507bf0`. A function whose last parameter reads at a lower ebp offset
   than declared means a trailing parameter does not exist - count parameters
   from the highest ebp offset read.
+- **Memory+memory addition operand order is canonicalised**, not written-order
+  controlled: VC2 picks the same load/add arrangement regardless of how the sum
+  is written, and `(x + 0)` composites do not override it. Declaring the operand
+  as an array and indexing `[0]` changes the expression tree enough to reproduce
+  the oracle's load-first ordering. Unlocked `FUN_00407470`.
+- **COM/vtable calls are stdcall**: `(*(int (__stdcall **)(int, int *, int))`
+  reproduces the no-caller-cleanup indirect call. Unlocked `FUN_00538320`.
 
 ## Rules
 
