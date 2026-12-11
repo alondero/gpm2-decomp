@@ -1,4 +1,4 @@
-// MATCH: partial - 97.8%. Everything matches except the loop-guard comparison operand order: oracle reloads mm into eax then cmp jj-mem,eax + jge; VC2 canonicalizes all written forms (mm>jj, jj<mm, inverted if/else, assignment-in-condition) to eax=jj/cmp mm-mem/jle. Cause unknown. CLUE: subtraction form mm-jj>0 produces the oracle operand order (eax=mm) but with sub+test instead of cmp - so operand order is expression-structure dependent, and the oracle cmp shape sits between the two forms. Palette names pp,mm,jj,ww gave exact slot layout first try. Explicit parens ((ww+1)*2 + first*432) + second*144 fixed the loop-body regalloc.
+// MATCH: exact
 // Oracle function at virtual address 0x004e2760. Workflow: docs/MATCHING.md
 
 extern short DAT_006b47aa;
@@ -52,7 +52,7 @@ int FUN_004e2760(int first, int second)
     {
         mm = (int)(short)*(short *)((char *)&DAT_006b479c + ((ww + 1) * 2 + first * 432) + second * 144) -
              (int)(short)*(short *)((char *)&DAT_006b479c + (ww * 2 + first * 432) + second * 144);
-        if (mm > jj)
+        if (mm > (jj + 0))
         {
             pp += 2;
         }

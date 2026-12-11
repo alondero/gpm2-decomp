@@ -1,21 +1,17 @@
 # Next session
 
-Milestone 6 in progress. Last verified: FUN_0045c0a0 is genuine in the
-bootable shell through oracle end 0x45d3e8. The complete mass-recompute tail
-now includes the 7/8-swapped attribute normalization, driver-form
-reconciliation, part-wear and team-shortfall penalties, all four
-accumulators, class scaling, controlled-team scoring, shared flag penalties,
-stack-copy writeback, result-word stores and conditional performance-init.
-Fresh Melbourne evidence: wear=48 classpen=0 reliability=0,
-first=(3611,513,2612,784), last=(4761,513,2552,779); acc first=3611
-last=4761. Six byte pins cover 3115 tail bytes 0x45c7be-0x45d3e8.
+Milestone 6 in progress. Last verified: the VC2 comparison-operand artifact
+is solved. A composite right operand that constant-folds away, such as
+`(value + 0)`, selects inverse compare emission with no extra instructions.
+FUN_0049d640 (350 bytes) and FUN_004e2760 (500 bytes) are now byte-EXACT;
+match total 219/2277. FUN_0045c0a0 is genuine in the bootable shell through
+oracle end 0x45d3e8; fresh Melbourne evidence first=(3611,513,2612,784),
+last=(4761,513,2552,779), acc first=3611 last=4761.
 
 ## Immediate next steps (in order)
 
-1. Comparison-operand artifact (docs/MATCHING.md): unlocks EXACT for
-   FUN_0049d640 (80.6%) and FUN_004e2760 (97.8%).
-2. Redraw callees FUN_00482880/FUN_0052c5d0 and FUN_00486220 network lanes.
-3. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
+1. Redraw callees FUN_00482880/FUN_0052c5d0 and FUN_00486220 network lanes.
+2. Continue milestone-6 live-race integration from docs/BOOTABLE-SHELL.md.
 
 ## Guardrails
 

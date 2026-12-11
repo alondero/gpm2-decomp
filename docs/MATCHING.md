@@ -111,13 +111,18 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   shapes that the unparenthesised left-to-right form does not.
 - Division by powers of two on signed ints is `cdq; sub eax,edx; sar eax,1` style;
   plain `/ 2` in source matches.
-- OPEN PROBLEM: plain comparison operand order. Probes show VC2 canonicalises
-  written order (`a > b` and `b < a` compile identically). Local-vs-local in
-  simple straight-line code puts the left operand in eax; inside loops after a
-  subtraction assignment the right operand goes in eax. Some oracle functions
-  (0x49d640, 0x4e2760) show the inverse of what every probed structure produces;
-  the subtraction form `a - b > 0` reproduces the oracle operand order but with
-  `sub`+`test` instead of `cmp`. The producing source structure is unidentified.
+- **Comparison operand order is expression-shape dependent.** Probes show VC2
+  canonicalises written order for simple operands (`a > b` and `b < a` compile
+  identically), and the surrounding control-flow form does not select the oracle's
+  inverse order. The working encoding is to make the right operand a composite
+  expression that constant-folds away: `a > (b + 0)` emits the inverse
+  `mov eax, [a]; cmp [b], eax` shape with no extra instructions. This unlocked
+  EXACT for both former blockers: `FUN_0049d640` (mixed local/parameter compares)
+  and `FUN_004e2760` (the loop-local compare). Do not “simplify” such no-op
+  arithmetic in match sources; it encodes the compiler's expression-tree shape.
+  Related probe result: where both branches of an absolute-difference selection
+  coincide at equality, the oracle's strict `x > y` form emits `jge` for the
+  reversed branch, while written `x >= y` emits `jg`.
 
 ## Rules
 

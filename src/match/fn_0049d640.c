@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x0049d640. Workflow: docs/MATCHING.md
 // Local names chosen from the VC2 slot-ordering palette (pp mm jj ww gg tt)
 // so hash-bucket allocation matches the oracle layout.
@@ -25,13 +25,13 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
     tt = 0;
     pp = FUN_004e2bd0();
     jj = FUN_004e2c10();
-    if (pp > x || jj > y)
+    if (pp > x || jj > (y + 0))
     {
         if (pp > x)
         {
             mm = pp - x;
         }
-        else if (jj > y)
+        else if (jj > (y + 0))
         {
             mm = jj - y;
         }
@@ -40,16 +40,16 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
         {
             mm = 1;
         }
-        tt -= mm;
         dd -= mm;
+        tt -= mm;
     }
-    if (pp < x || jj < y)
+    if (pp < x || jj < (y + 0))
     {
         if (pp < x)
         {
             mm = x - pp;
         }
-        else if (jj < y)
+        else if (jj < (y + 0))
         {
             mm = y - jj;
         }
@@ -58,10 +58,10 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
         {
             mm = 1;
         }
-        tt -= mm;
         dd -= mm;
+        tt -= mm;
     }
-    if (x >= y)
+    if (x > y)
     {
         mm = x - y;
     }
@@ -71,9 +71,9 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
     }
     if (mm > 0x14)
     {
-        tt -= mm - 0xa;
+        dd -= mm - 0xa;
     }
-    ww.first = (short)tt;
-    ww.second = (short)dd;
+    ww.first = (short)dd;
+    ww.second = (short)tt;
     return ww;
 }
