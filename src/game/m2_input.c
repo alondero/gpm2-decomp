@@ -364,6 +364,11 @@ typedef struct {
     uint8_t player_message_car_copy[1542];
     uint32_t dword57b2e6;
     uint32_t dword57b2ea;
+    uint32_t dword57b2ca;
+    uint32_t network_object_handler;
+    uint32_t dword57b294;
+    uint32_t dword71b9e0;
+    int32_t network_transport_result;
     uint8_t network_focus_bytes646057[16];
     uint32_t dword71875c;
     int8_t byte67db2b;
@@ -12325,6 +12330,14 @@ static void gpm2_boot_race_tick(void) {
         normal_in.lap_completion_compose = &lap_compose_in;
     }
     in.frame_order_sort_enabled = 1;
+    if (getenv("GPM2_BOOT_TEST_NETWORK_PACKET") != 0) {
+        static int network_packet_override_traced = 0;
+        gpm2_input.byte66d40a = 0;
+        if (!network_packet_override_traced) {
+            network_packet_override_traced = 1;
+            gpm2_input_tracef("network_packet4a9310 test_override freeze=0 controlled=phase");
+        }
+    }
     release_in.interval = &gpm2_input.race_release_interval;
     release_in.countdown = &gpm2_input.race_release_countdown;
     release_in.current_team = &gpm2_input.race_release_current_team;
@@ -12352,6 +12365,13 @@ static void gpm2_boot_race_tick(void) {
     packet_in.current_weather = (int8_t)gpm2_input.race_weather_display;
     packet_in.car_records = &gpm2_input.race_cars[0][0];
     packet_in.car_records_capacity = sizeof(gpm2_input.race_cars);
+    packet_in.network_block_71b944 = gpm2_input.dword71b944;
+    packet_in.network_object_57b2ca = gpm2_input.dword57b2ca;
+    packet_in.network_object_handler = gpm2_input.network_object_handler;
+    packet_in.network_queue_57b294 = gpm2_input.dword57b294;
+    packet_in.network_players_57b2ea = gpm2_input.dword57b2ea;
+    packet_in.network_init_71b9e0 = gpm2_input.dword71b9e0;
+    packet_in.network_send_result = gpm2_input.network_transport_result;
     qualifying_frame_in.table = &gpm2_input.race_qualifying_table;
     qualifying_frame_in.seen_words67db30 = gpm2_input.race_qualifying_seen67db30;
     qualifying_event_in.team_records = &gpm2_input.team_records[0][0];
@@ -12503,10 +12523,17 @@ static void gpm2_boot_race_tick(void) {
                           out.lap_pre_service_queue_events);
     }
     if (out.network_car_packet_calls != 0) {
-        gpm2_input_tracef("network_car_packet FUN_004a9310 tick=%d count=%d length=%u type=0x61 target=0xfd genuine=1",
+        gpm2_input_tracef("network_car_packet FUN_004a9310 tick=%d count=%d length=%u type=0x61 target=0xfd root=%d entered=%d early=%d payload=%u recips=%u-%u mask=%u object=controlled genuine=1",
                           gpm2_input.race_tick_count + 1,
                           out.network_car_packet_included_count,
-                          (unsigned)out.network_car_packet_length);
+                          (unsigned)out.network_car_packet_length,
+                          out.network_car_packet_root_calls,
+                          out.network_car_packet_root_entered,
+                          out.network_car_packet_root_early,
+                          (unsigned)out.network_car_packet_root_payload_len,
+                          (unsigned)out.network_car_packet_root_recipient_first,
+                          (unsigned)out.network_car_packet_root_recipient_last,
+                          (unsigned)out.network_car_packet_root_send_mask);
     }
     if (out.network_weather_action_events != 0) {
         gpm2_input_tracef("network_weather_action FUN_004a9310 tick=%d kind=0x66 sends=%d genuine=1",
@@ -13010,6 +13037,16 @@ static void gpm2_boot_race_session_setup(void) {
             gpm2_input.dword57b2e6 = (uint32_t)atoi(network_env);
             gpm2_input_tracef("network_state test_override dword57b2ee=1 dword57b2e6=%u",
                               gpm2_input.dword57b2e6);
+            if (getenv("GPM2_BOOT_TEST_NETWORK_OBJECT") != 0) {
+                gpm2_input.dword71b944 = 1;
+                gpm2_input.dword57b2ca = 1;
+                gpm2_input.network_object_handler = 1;
+                gpm2_input.dword57b294 = 1;
+                gpm2_input.dword57b2ea = 2;
+                gpm2_input.dword71b9e0 = 1;
+                gpm2_input.network_transport_result = 0;
+                gpm2_input_tracef("network_object test_override present=1 players=2 controlled=object+transport");
+            }
         }
     }
     memset(gpm2_input.race_visited, 0, sizeof(gpm2_input.race_visited));
@@ -13190,6 +13227,12 @@ static void gpm2_boot_race_session_setup(void) {
                           gpm2_input.race_release_interval, gpm2_input.race_release_base_interval,
                           gpm2_input.race_release_countdown, gpm2_input.race_release_team_count,
                           gpm2_input.race_release_current_team, gpm2_input.race_release_team_order[0]);
+        if (getenv("GPM2_BOOT_TEST_RELEASE_FINISH") != 0) {
+            gpm2_input.race_release_countdown = 0;
+            gpm2_input.race_release_seat_phase = 1;
+            gpm2_input.race_release_order_index = 15;
+            gpm2_input_tracef("race_release_finish test_override countdown=0 seat=1 order=15 controlled=placement");
+        }
     }
     memset(gpm2_input.race_bytes6789d0, 0, sizeof(gpm2_input.race_bytes6789d0));
     memset(gpm2_input.race_bytes645db0, 0, sizeof(gpm2_input.race_bytes645db0));

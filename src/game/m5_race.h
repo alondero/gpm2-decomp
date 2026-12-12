@@ -3729,6 +3729,13 @@ typedef struct {
     int8_t current_weather;
     const uint8_t *car_records;
     uint32_t car_records_capacity;
+    uint32_t network_block_71b944;
+    uint32_t network_object_57b2ca;
+    uint32_t network_object_handler;
+    uint32_t network_queue_57b294;
+    uint32_t network_players_57b2ea;
+    uint32_t network_init_71b9e0;
+    int32_t network_send_result;
 } gpm2_network_car_packet4a9310_in_t;
 
 typedef struct {
@@ -3739,6 +3746,13 @@ typedef struct {
     uint32_t packet_length;
     int32_t packet_send_events;
     uint32_t packet_send_args[6];
+    int32_t root_dispatch_calls;
+    int32_t root_dispatch_entered;
+    int32_t root_dispatch_early;
+    uint32_t root_payload_len;
+    uint32_t root_recipient_first;
+    uint32_t root_recipient_last;
+    uint32_t root_send_mask;
     int32_t weather_gate_open;
     gpm2_race_action_message_out_t weather_message;
 } gpm2_network_car_packet4a9310_out_t;
@@ -3908,6 +3922,13 @@ typedef struct {
     int32_t network_car_packet_scan_events;
     int32_t network_car_packet_included_count;
     uint32_t network_car_packet_length;
+    int32_t network_car_packet_root_calls;
+    int32_t network_car_packet_root_entered;
+    int32_t network_car_packet_root_early;
+    uint32_t network_car_packet_root_payload_len;
+    uint32_t network_car_packet_root_recipient_first;
+    uint32_t network_car_packet_root_recipient_last;
+    uint32_t network_car_packet_root_send_mask;
     int32_t network_weather_action_events;
     int32_t network_weather_action_send_calls;
     int32_t qualifying_results_calls;

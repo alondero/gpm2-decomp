@@ -10574,8 +10574,18 @@ static void test_m6_network_car_packet4a9310(void) {
     in.car_records_capacity = sizeof(cars);
     in.target_weather = 3;
     in.current_weather = 1;
+    in.network_block_71b944 = 1;
+    in.network_object_57b2ca = 0x1000;
+    in.network_object_handler = 0x2000;
+    in.network_players_57b2ea = 3;
+    in.network_init_71b9e0 = 1;
 
     CHECK(gpm2_network_car_packet4a9310(&in, &out) == 1);
+    CHECK(out.root_dispatch_calls == 1);
+    CHECK(out.root_dispatch_entered == 1);
+    CHECK(out.root_payload_len == 36);
+    CHECK(out.root_recipient_first == 1 && out.root_recipient_last == 2);
+    CHECK(out.root_send_mask == 6);
     CHECK(out.scan_entered == 1);
     CHECK(out.state_checks == 39);
     CHECK(out.included_count == 35);
@@ -10720,6 +10730,11 @@ static void test_m6_network_packet_release_composition(void) {
     packet_in.network_mode = 1;
     packet_in.car_records = &cars[0][0];
     packet_in.car_records_capacity = sizeof(cars);
+    packet_in.network_block_71b944 = 1;
+    packet_in.network_object_57b2ca = 0x1000;
+    packet_in.network_object_handler = 0x2000;
+    packet_in.network_players_57b2ea = 2;
+    packet_in.network_init_71b9e0 = 1;
     frame_in.order_words = order_words;
     frame_in.visited_bytes = visited;
     frame_in.release_rotation = &release_in;
@@ -10730,6 +10745,13 @@ static void test_m6_network_packet_release_composition(void) {
     CHECK(out.release_finished == 1);
     CHECK(out.network_car_packet_calls == 1);
     CHECK(out.network_car_packet_scan_events == 1);
+    CHECK(out.network_car_packet_root_calls == 1);
+    CHECK(out.network_car_packet_root_entered == 1);
+    CHECK(out.network_car_packet_root_early == 0);
+    CHECK(out.network_car_packet_root_payload_len == out.network_car_packet_length);
+    CHECK(out.network_car_packet_root_recipient_first == 1);
+    CHECK(out.network_car_packet_root_recipient_last == 1);
+    CHECK(out.network_car_packet_root_send_mask == 2);
     CHECK(out.network_weather_action_events == 1);
 
     memset(&out, 0, sizeof(out));

@@ -771,6 +771,12 @@ The three lap-clock retirement tails share one call shape at virtual addresses `
 
 Other direct `FUN_00532960` callers and the remaining internals of larger race-frame message paths remain open integration boundaries. The focus-marker wrapper placement itself is now controlled by wave 40.
 
+## Milestone 6: type-`0x61` active-car packet root dispatch
+
+`FUN_004a9310` scans car records in network modes `1` and `0x63` when the secondary network state and freeze word are clear. States `0x87`, `0x82`, `0x8d` and `0x8e` are excluded; accepted car indexes are stored in a count-first packet payload. The producer now invokes reconstructed `FUN_00506c40` with type `0x61`, recipient `0xfd`, the payload pointer as `var0` and the payload byte length as `var1`. This is the root dispatcher's default payload-selection case, so recipient expansion, local-player suppression and per-recipient send-mask composition are genuine reconstruction behavior rather than shell-specific argument counting.
+
+The bootable shell wires the scalar network state into that composition: primary mode `0x0057b2ee`, secondary/local player `0x0057b2e6`, player count `0x0057b2ea`, queue state `0x0057b294`, in-career/block state `0x0071b944` and initialization state `0x0071b9e0`. Executable evidence uses controlled placement for the long qualifying-release lead-in and controlled network object presence/transport result. Real network object creation and transport internals remain open boundaries.
+
 ## Wave 18: key-one icon cycle and control-strip redraw
 
 Virtual addresses in this section.

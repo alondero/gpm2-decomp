@@ -3996,6 +3996,54 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                 process.kill()
 
 
+def test_race_type61_network_packet_uses_root_dispatch(boot_exe):
+    """With the controlled network object seam present, the genuine type-0x61
+    producer must lower its send through reconstructed FUN_00506c40 rather
+    than stopping at counted send arguments."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_NETWORK"] = "0"
+    env["GPM2_BOOT_TEST_NETWORK_OBJECT"] = "1"
+    env["GPM2_BOOT_TEST_NETWORK_PACKET"] = "1"
+    env["GPM2_BOOT_TEST_RELEASE_FINISH"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        lines = wait_for_trace(TRACE, "network_car_packet FUN_004a9310", process, timeout=10)
+        line = next(line for line in lines if "network_car_packet FUN_004a9310" in line)
+        assert "count=1 length=2 type=0x61 target=0xfd" in line, line
+        assert "root=1 entered=1 early=0 payload=2 recips=1-1 mask=2 object=controlled genuine=1" in line, line
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+
+
 def test_race_type5_start_networkhead_send(boot_exe):
     """Oracle head at 0x50bccb-0x50bce7: with the network primary nonzero the
     race start-go invokes FUN_005329d0 directly with type 0x73 before the

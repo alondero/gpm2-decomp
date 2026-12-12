@@ -2,28 +2,30 @@
 
 Milestone 6 is the active user-directed lane: close behavioral race-shell
 integration seams. Match total remains 705/2277 functions (30.96%; 6.32% of
-code bytes). The latest verified slice wired live state-0x8c terminal crashes
-through oracle-layout shell state and fixed post-collision negative-error
-propagation.
+code bytes). The latest verified slice lowered the type-0x61 active-car packet
+through reconstructed FUN_00506c40 root dispatch in the live race frame.
 
 ## Current position
 
-- State-0x8c live wiring is integrated and executable-verified:
-  `race_state8c_timeout ... incident=12 teamwrite=1 state=0x82 backing=live`.
-- `GPM2_BOOT_TEST_CRASH8C` only controls initial crash placement at the timeout
-  boundary; counter, incident, team, severity and message behavior are genuine.
-- Track selection and mode-four stall/lookahead wiring are already live and
-  executable-verified; do not treat them as open seams.
-- Replacement-counter ownership, driver-value lookup/adjustment ownership, the
-  deeper spare-car allocation branch and network transport remain controlled.
+- Type-0x61 integration now covers scan, count-first payload construction,
+  root recipient expansion, local-player suppression and send-mask evidence.
+- The shell wires scalar network state 0x57b2ee/0x57b2e6/0x57b2ea/0x57b294/
+  0x71b944/0x71b9e0 into the packet producer.
+- Executable evidence is `network_car_packet FUN_004a9310 ... root=1 entered=1
+  early=0 ... object=controlled genuine=1`.
+- `GPM2_BOOT_TEST_RELEASE_FINISH` and `GPM2_BOOT_TEST_NETWORK_PACKET` only place
+  the compressed test at the packet boundary; `GPM2_BOOT_TEST_NETWORK_OBJECT`
+  supplies controlled object presence/transport result.
+- Live state-0x8c terminal crashes and post-collision error propagation are
+  already integrated. Track selection and mode-four stall/lookahead are live.
 
 ## Immediate next steps
 
 1. Pick the smallest unintegrated race-loop seam and write a failing executable
-   or native test first. Candidate: lower the type-0x61 active-car packet behind
-   the reconstructed network send/transport state.
-2. If that proves too large, continue additional queue producers or complete
-   collision/contact ordering with a narrow oracle-backed slice.
+   or native test first. Candidates: additional queue producers, complete
+   collision/contact ordering, or pre-frame renderer/commentary ownership.
+2. Genuine network object creation and transport internals remain controlled;
+   only attack them with oracle evidence, not by widening test overrides.
 3. Keep docs/BOOTABLE-SHELL.md and docs/RACE-CAR-STATE.md precise about what is
    genuine versus controlled.
 

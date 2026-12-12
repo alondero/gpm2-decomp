@@ -5334,6 +5334,13 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
                 out->network_car_packet_scan_events++;
                 out->network_car_packet_included_count = packet_out.included_count;
                 out->network_car_packet_length = packet_out.packet_length;
+                out->network_car_packet_root_calls += packet_out.root_dispatch_calls;
+                out->network_car_packet_root_entered = packet_out.root_dispatch_entered;
+                out->network_car_packet_root_early = packet_out.root_dispatch_early;
+                out->network_car_packet_root_payload_len = packet_out.root_payload_len;
+                out->network_car_packet_root_recipient_first = packet_out.root_recipient_first;
+                out->network_car_packet_root_recipient_last = packet_out.root_recipient_last;
+                out->network_car_packet_root_send_mask = packet_out.root_send_mask;
             }
             if (packet_out.weather_gate_open != 0) {
                 out->network_weather_action_events++;
@@ -21265,6 +21272,36 @@ int32_t gpm2_network_car_packet4a9310(const gpm2_network_car_packet4a9310_in_t *
         out->packet_send_args[3] = 0;
         out->packet_send_args[4] = (uint32_t)(uintptr_t)out->packet_payload;
         out->packet_send_args[5] = out->packet_length;
+        {
+            gpm2_network_root_in_t root_in;
+            gpm2_network_root_out_t root_out;
+            memset(&root_in, 0, sizeof(root_in));
+            root_in.block_71b944 = in->network_block_71b944;
+            root_in.network_57b2ee = in->network_mode;
+            root_in.object_57b2ca = in->network_object_57b2ca;
+            root_in.object_handler = in->network_object_handler;
+            root_in.queue_57b294 = in->network_queue_57b294;
+            root_in.players_57b2ea = in->network_players_57b2ea;
+            root_in.local_57b2e6 = in->network_secondary;
+            root_in.init_71b9e0 = in->network_init_71b9e0;
+            root_in.type = 0x61;
+            root_in.flags = 0;
+            root_in.recipient = 0xfd;
+            root_in.flags4 = 0;
+            root_in.var0 = (uint32_t)(uintptr_t)out->packet_payload;
+            root_in.var1 = out->packet_length;
+            root_in.send_result = in->network_send_result;
+            if (gpm2_network_root_dispatch(&root_in, &root_out) < 0) {
+                return -1;
+            }
+            out->root_dispatch_calls = 1;
+            out->root_dispatch_entered = root_out.entered;
+            out->root_dispatch_early = root_out.early;
+            out->root_payload_len = root_out.payload_len;
+            out->root_recipient_first = root_out.recipient_first;
+            out->root_recipient_last = root_out.recipient_last;
+            out->root_send_mask = root_out.send_mask;
+        }
     }
     if (in->network_mode != 0 && in->network_secondary == 0 &&
         (in->network_flags & 8u) == 0) {
