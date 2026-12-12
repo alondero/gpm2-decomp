@@ -12542,6 +12542,10 @@ static void gpm2_boot_race_tick(void) {
                     if (rng_seed_env != 0 && rng_seed_env[0] != 0) {
                         gpm2_input.race_rng.seed = (uint32_t)strtoul(rng_seed_env, 0, 0);
                     }
+                    if (getenv("GPM2_BOOT_TEST_FIA_EXISTING_POPUP") != 0) {
+                        gpm2_input.race_event_ui_state.field_715000 = 0x4321u;
+                        gpm2_input.race_event_ui_state.field_6973d4 = 0x5678u;
+                    }
                     gpm2_input.race_test_crash8c_done = 1;
                     gpm2_input_tracef("race_test_crash8c car=%d controlled_input=1", car_index);
                     break;
@@ -12632,7 +12636,7 @@ static void gpm2_boot_race_tick(void) {
                                          (gpm2_input.race_cars[state_index][0x25] << 8));
                 uint32_t team_write = team >= 0 && team < GPM2_TEAM_RECORD_SLOTS
                     ? gpm2_input.team_records[team][0xdd] : 0;
-                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u fx=%d fxxy=%d,%d sev=%d q17=%d q18=%d q19=%d q0a=%d repl=%d backing=live genuine=state0x8c",
+                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u fx=%d fxxy=%d,%d sev=%d q17=%d q18=%d q19=%d q0a=%d repl=%d pxclose=%d backing=live genuine=state0x8c",
                                   state_index, state_after,
                                   (unsigned)gpm2_input.race_zero_flags[state_index],
                                   (unsigned)team_write,
@@ -12646,7 +12650,8 @@ static void gpm2_boot_race_tick(void) {
                                   out.state8c_substitution_queue18_events,
                                   out.state8c_replacement_missing_queue19_events,
                                   out.state8c_replacement_no_spare_queue10_events,
-                                  out.state8c_replacement_triggered_events);
+                                  out.state8c_replacement_triggered_events,
+                                  out.state8c_radio_fia_existing_popup_close_events);
             }
         }
     }

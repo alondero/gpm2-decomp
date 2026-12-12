@@ -1,7 +1,7 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: FIA existing-popup close ownership.
+of code bytes). Latest verified slice: state-0x8c popup-close evidence propagation.
 
 ## Current position
 
@@ -9,7 +9,7 @@ of code bytes). Latest verified slice: FIA existing-popup close ownership.
   dword-0x00715000 backing restores the 0x006973d4 procedure value, records
   close message 0x112/0xf060, clears the handle, and only then performs the
   direct/dialog/popup branch. Native coverage proves the mutation; executable
-  practice coverage injects only pre-existing backing and observes pxclose=1.
+  practice coverage injects only pre-existing backing and observes pxclose=1 in state-0x80 and state-0x8c evidence.
 - FUN_0044d760 branch selection, substitution queues, crash display ordering,
   fuel capacity scaling, replacement counters, severe queue-0x17 production,
   state-0x80 incident/radio production and network packet root dispatch are

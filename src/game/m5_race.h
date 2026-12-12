@@ -612,6 +612,7 @@ typedef struct {
     int32_t radio_fia_popup_events;
     int32_t radio_fia_network_send_events;
     int32_t radio_fia_local_display_events;
+    int32_t radio_fia_existing_popup_close_events;
     int32_t radio_fia_packet_length;
     int32_t radio_message_format_events;
     int32_t radio_message_bytes;
@@ -4123,6 +4124,7 @@ typedef struct {
     int32_t state8c_replacement_missing_queue19_events;
     int32_t state8c_replacement_no_spare_queue10_events;
     int32_t state8c_replacement_triggered_events;
+    int32_t state8c_radio_fia_existing_popup_close_events;
     int32_t pit_queue_append_events;
     int32_t pit_queue_last_car_index;
     int32_t clock_tick_increments;

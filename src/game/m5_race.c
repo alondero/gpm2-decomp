@@ -3041,6 +3041,7 @@ static void race_state8c_ordering_event(uint8_t *car,
         out->radio_fia_popup_events += radio_out.fia_popup_events;
         out->radio_fia_network_send_events += radio_out.fia_network_send_events;
         out->radio_fia_local_display_events += radio_out.fia_local_display_events;
+        out->radio_fia_existing_popup_close_events += radio_out.fia_existing_popup_close_events;
         out->radio_fia_packet_length = radio_out.fia_packet_length;
         out->radio_message_format_events += radio_out.message_format_events;
         out->radio_message_bytes = radio_out.message_bytes;
@@ -5815,6 +5816,7 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->state8c_replacement_missing_queue19_events += state_out.state8c.replacement_missing_queue19_events;
             out->state8c_replacement_no_spare_queue10_events += state_out.state8c.replacement_no_spare_queue10_events;
             out->state8c_replacement_triggered_events += state_out.state8c.replacement_triggered;
+            out->state8c_radio_fia_existing_popup_close_events += state_out.state8c.radio_fia_existing_popup_close_events;
         }
         if (state_out.pit_arrival.player_queue_appends != 0) {
             out->pit_queue_append_events += state_out.pit_arrival.player_queue_appends;

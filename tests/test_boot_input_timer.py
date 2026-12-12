@@ -5596,6 +5596,7 @@ def test_practice_state8c_substitution_queue_production(boot_exe):
     env["GPM2_BOOT_TEST_CRASH8C"] = "1"
     env["GPM2_BOOT_TEST_CRASH8C_PLAYER"] = "1"
     env["GPM2_BOOT_TEST_CRASH8C_RNG_SEED"] = "323"
+    env["GPM2_BOOT_TEST_FIA_EXISTING_POPUP"] = "1"
     env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
@@ -5621,6 +5622,7 @@ def test_practice_state8c_substitution_queue_production(boot_exe):
         first = next(ln for ln in lines if "race_state8c_timeout" in ln)
         assert "sev=0" in first and "repl=1" in first, first
         assert "q18=1" in first and "q0a=0" in first, first
+        assert "pxclose=1" in first, first
         assert "eventq=1" in first and "uiq=1" in first, first
         assert "backing=live" in first, first
     finally:
