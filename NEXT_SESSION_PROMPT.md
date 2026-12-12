@@ -1,8 +1,8 @@
 # Next session
 
-Milestone 6 in progress. Match total 648/2277 functions (28.46%; 4.56% of code
-bytes). Last batch byte-matched fourteen network, race, DDE, menu, diagnostic,
-speed, queue, cleanup, copy, and car-update helpers exactly. Parked:
+Milestone 6 in progress. Match total 651/2277 functions (28.59%; 4.63% of code
+bytes). Last batch byte-matched seventeen network, race, DDE, menu, diagnostic,
+speed, queue, cleanup, copy, startup, and car-update helpers exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
