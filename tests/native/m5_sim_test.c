@@ -7310,8 +7310,87 @@ static void test_race_ordering_message_compose(void) {
     CHECK(strcmp((const char *)log+9*GPM2_RACE_RADIO_LOG_SLOT_SIZE,"12|Part")==0);
 }
 
-static void test_race_fia_network_packet(void) {
-    uint8_t packet[64];
+typedef struct {
+    int32_t calls;
+    uint32_t last_resource_id;
+} test_ordering_reason_hook_state_t;
+
+static int32_t test_ordering_reason_resource_hook(uint32_t resource_id,
+                                                  char *destination,
+                                                  uint32_t capacity,
+                                                  void *user) {
+    test_ordering_reason_hook_state_t *state=(test_ordering_reason_hook_state_t *)user;
+    static const char text[]="Spun Off";
+    state->calls++;
+    state->last_resource_id=resource_id;
+    if (capacity < sizeof(text)) return -1;
+    memcpy(destination,text,sizeof(text));
+    return (int32_t)sizeof(text)-1;
+}
+
+static void test_race_ordering_message_loads_reason_resource(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t drivers[174*2];
+    uint8_t normal_names[21*4];
+    uint8_t special_names[20*4];
+    uint8_t team_numbers[4]={11,12,13,14};
+    uint8_t log[GPM2_RACE_RADIO_LOG_SLOT_SIZE*GPM2_RACE_RADIO_LOG_SLOTS];
+    uint8_t fia_packet[128];
+    int16_t position;
+    uint8_t reason;
+    uint8_t sent;
+    test_ordering_reason_hook_state_t hook_state;
+    gpm2_race_ordering_message_in_t in;
+    gpm2_race_ordering_message_out_t out;
+
+    memset(cars,0,sizeof(cars));
+    memset(drivers,0,sizeof(drivers));
+    memset(normal_names,0,sizeof(normal_names));
+    memset(special_names,0,sizeof(special_names));
+    memset(&in,0,sizeof(in));
+    memset(log,0,sizeof(log));
+    memset(fia_packet,0,sizeof(fia_packet));
+    memset(&hook_state,0,sizeof(hook_state));
+    position=0;
+    reason=0x0c;
+    sent=0;
+    cars[3][0x26]=1;
+    test_put_s16(cars[3],0x22,1);
+    drivers[174]=2;
+    memcpy(normal_names+2*21,"First Surname",14);
+    in.cars_flat=(const uint8_t *)cars;
+    in.team_car_numbers=team_numbers;
+    in.driver_records=drivers;
+    in.normal_driver_names=normal_names;
+    in.special_driver_names=special_names;
+    in.reason_code=&reason;
+    in.prefix_sent=&sent;
+    in.team_flag=1;
+    in.session_mode=2;
+    in.prefix_format="%s is in trouble! Reason:";
+    in.reason_text="<WRONG>";
+    in.message_format="%s Out!";
+    in.radio_log=log;
+    in.radio_position_word=&position;
+    in.fia_resource_2404="FIA";
+    in.fia_network_state_57b2ee=1;
+    in.fia_packet=fia_packet;
+    in.fia_packet_capacity=sizeof(fia_packet);
+    in.resource_string_hook=test_ordering_reason_resource_hook;
+    in.resource_string_user=&hook_state;
+
+    CHECK(gpm2_race_ordering_message(3,0x67,0,&in,&out)==1);
+    CHECK(out.prefix_entered==1 && out.reason_resource_id==0x2327);
+    CHECK(out.reason_resource_load_calls==1);
+    CHECK(out.reason_resource_load_result==8);
+    CHECK(hook_state.calls==1 && hook_state.last_resource_id==0x2327);
+    CHECK(strstr((const char *)fia_packet+2,"Spun Off")!=0);
+    CHECK(strstr((const char *)fia_packet+2,"<WRONG>")==0);
+    CHECK(reason==0x0c && sent==1);
+    CHECK(out.fia_network_send_events==1 && out.log_append_events==1);
+}
+
+static void test_race_fia_network_packet(void) {    uint8_t packet[64];
     gpm2_race_fia_network_in_t in;
     gpm2_race_fia_network_out_t out;
 
@@ -23684,6 +23763,7 @@ int main(void) {
     test_race_radio_trouble_prefix_step();
     test_race_radio_reason_resource();
     test_race_ordering_message_compose();
+    test_race_ordering_message_loads_reason_resource();
     test_race_fia_network_packet();
     test_race_fia_message_step();
     test_race_radio_redraw_text();

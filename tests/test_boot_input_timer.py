@@ -5577,6 +5577,50 @@ def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
                 process.kill()
 
 
+def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
+    """A non-race state-0x80 transition must load the reason text selected by
+    a pre-existing incident byte. The test hooks only place the car and incident
+    byte at the boundary; kind dispatch and resource selection are genuine."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_PIT_SWERVE"] = "1"
+    env["GPM2_BOOT_TEST_PIT_SWERVE_INCIDENT"] = "12"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        lines = wait_for_trace(TRACE, "race_radio_reason_resource", process, timeout=10)
+        line = next(ln for ln in lines if "race_radio_reason_resource" in ln)
+        assert "id=0x2327" in line and "text=Spun Off" in line, line
+        assert "backing=live" in line, line
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_pit_swerve_queues_live_incident_event(boot_exe):
     """A locked pit decision must enter state 0x80 and append the incident
     event through FUN_00528070 using live per-car incident/team state.

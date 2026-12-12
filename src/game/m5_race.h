@@ -6,6 +6,14 @@
 #include "m5_track.h"
 #include "m5_ui.h"
 
+/* Resource-string callback standing at the same boundary as the oracle's
+   Win32 LoadStringA call in FUN_0052e910. The destination capacity is the
+   oracle's 255-byte request; implementations return the copied length. */
+typedef int32_t (*gpm2_resource_string_hook52e910)(uint32_t resource_id,
+                                                   char *destination,
+                                                   uint32_t capacity,
+                                                   void *user);
+
 #define GPM2_RACE_CAR_COUNT 0x27
 #define GPM2_RACE_CAR_RECORD_SIZE 0x606
 
@@ -523,6 +531,8 @@ typedef struct {
     uint8_t *radio_log;
     int16_t *radio_position_word;
     const char *radio_reason_text;
+    gpm2_resource_string_hook52e910 radio_resource_string_hook;
+    void *radio_resource_string_user;
     uint32_t radio_fia_display_context;
     const char *radio_fia_resource_2404;
     int32_t radio_fia_network_state_57b2ee;
@@ -752,6 +762,8 @@ typedef struct {
     uint32_t fia_packet_capacity;
     const char *prefix_format;
     const char *reason_text;
+    gpm2_resource_string_hook52e910 resource_string_hook;
+    void *resource_string_user;
     const char *message_format;
     const char *component_text;
     const char *const *component_names;
@@ -775,6 +787,8 @@ typedef struct {
     int32_t driver_name_offset;
     int32_t prefix_entered;
     int32_t reason_resource_id;
+    int32_t reason_resource_load_calls;
+    int32_t reason_resource_load_result;
     int32_t fia_popup_events;
     int32_t fia_network_send_events;
     int32_t fia_local_display_events;
@@ -1331,14 +1345,6 @@ typedef struct {
     uint8_t background[GPM2_RACE_TILEMAP_BYTES];
 } gpm2_race_track_graphics_t;
 
-
-/* Resource-string callback standing at the same boundary as the oracle's
-   Win32 LoadStringA call in FUN_0052e910. The destination capacity is the
-   oracle's 255-byte request; implementations return the copied length. */
-typedef int32_t (*gpm2_resource_string_hook52e910)(uint32_t resource_id,
-                                                   char *destination,
-                                                   uint32_t capacity,
-                                                   void *user);
 
 /* Positioned PCX image-draw callback standing at the FUN_00411de0 boundary. */
 typedef int32_t (*gpm2_image_draw_hook52e910)(const char *filename,

@@ -2524,38 +2524,55 @@ int32_t gpm2_race_ordering_message(int32_t car_index,
         out->reason_resource_id = prefix_out.reason_resource_id;
         out->fia_popup_events = prefix_out.fia_popup_events;
         out->prefix_sent_writes = prefix_out.prefix_sent_writes;
-        if (prefix_out.entered && in->prefix_format != 0) {
-            char prefix_message[152];
-            int32_t prefix_bytes = race_radio_format_message(
-                prefix_message, sizeof(prefix_message), in->prefix_format,
-                surname, out->car_number, component_text,
-                GPM2_RACE_ORDERING_PARAM_SURNAME);
-            if (prefix_bytes >= 0 && in->reason_text != 0 &&
-                (uint32_t)prefix_bytes + (uint32_t)strlen(in->reason_text) + 1u <= sizeof(prefix_message)) {
-                if (gpm2_race_radio_reason_append(
-                        (uint8_t *)prefix_message + prefix_bytes, in->reason_text) >= 0) {
-                    prefix_bytes += (int32_t)strlen(in->reason_text);
+        if (prefix_out.entered) {
+            const char *reason_text = in->reason_text;
+            char loaded_reason_text[256];
+            if (in->resource_string_hook != 0) {
+                int32_t load_result;
+                memset(loaded_reason_text, 0, sizeof(loaded_reason_text));
+                load_result = in->resource_string_hook(
+                    (uint32_t)prefix_out.reason_resource_id,
+                    loaded_reason_text, 255, in->resource_string_user);
+                out->reason_resource_load_calls++;
+                out->reason_resource_load_result = load_result;
+                if (load_result >= 0) {
+                    loaded_reason_text[255] = 0;
+                    reason_text = loaded_reason_text;
                 }
             }
-            if (prefix_bytes >= 0 && prefix_out.fia_popup_events != 0 &&
-                in->fia_resource_2404 != 0) {
-                gpm2_race_fia_message_in_t fia_in;
-                gpm2_race_fia_message_out_t fia_out;
-                memset(&fia_in, 0, sizeof(fia_in));
-                fia_in.network.state_57b2ee = in->fia_network_state_57b2ee;
-                fia_in.network.state_57b2e6 = in->fia_network_state_57b2e6;
-                fia_in.network.network_flags = in->fia_network_flags;
-                fia_in.packet = in->fia_packet;
-                fia_in.packet_capacity = in->fia_packet_capacity;
-                if (gpm2_race_fia_message_step(in->fia_display_context,
-                                               prefix_message,
-                                               in->fia_resource_2404,
-                                               0, &fia_in, &fia_out) < 0) {
-                    return -2;
+            if (in->prefix_format != 0) {
+                char prefix_message[152];
+                int32_t prefix_bytes = race_radio_format_message(
+                    prefix_message, sizeof(prefix_message), in->prefix_format,
+                    surname, out->car_number, component_text,
+                    GPM2_RACE_ORDERING_PARAM_SURNAME);
+                if (prefix_bytes >= 0 && reason_text != 0 &&
+                    (uint32_t)prefix_bytes + (uint32_t)strlen(reason_text) + 1u <= sizeof(prefix_message)) {
+                    if (gpm2_race_radio_reason_append(
+                            (uint8_t *)prefix_message + prefix_bytes, reason_text) >= 0) {
+                        prefix_bytes += (int32_t)strlen(reason_text);
+                    }
                 }
-                out->fia_network_send_events += fia_out.network_send_events;
-                out->fia_local_display_events += fia_out.local_display_events;
-                out->fia_packet_length = fia_out.packet_length;
+                if (prefix_bytes >= 0 && prefix_out.fia_popup_events != 0 &&
+                    in->fia_resource_2404 != 0) {
+                    gpm2_race_fia_message_in_t fia_in;
+                    gpm2_race_fia_message_out_t fia_out;
+                    memset(&fia_in, 0, sizeof(fia_in));
+                    fia_in.network.state_57b2ee = in->fia_network_state_57b2ee;
+                    fia_in.network.state_57b2e6 = in->fia_network_state_57b2e6;
+                    fia_in.network.network_flags = in->fia_network_flags;
+                    fia_in.packet = in->fia_packet;
+                    fia_in.packet_capacity = in->fia_packet_capacity;
+                    if (gpm2_race_fia_message_step(in->fia_display_context,
+                                                   prefix_message,
+                                                   in->fia_resource_2404,
+                                                   0, &fia_in, &fia_out) < 0) {
+                        return -2;
+                    }
+                    out->fia_network_send_events += fia_out.network_send_events;
+                    out->fia_local_display_events += fia_out.local_display_events;
+                    out->fia_packet_length = fia_out.packet_length;
+                }
             }
         }
     }
@@ -2936,6 +2953,8 @@ static void race_state8c_ordering_event(uint8_t *car,
         radio_in.fia_packet_capacity = in->radio_fia_packet_capacity;
         radio_in.prefix_format = in->format_resource_242d;
         radio_in.reason_text = in->radio_reason_text;
+        radio_in.resource_string_hook = in->radio_resource_string_hook;
+        radio_in.resource_string_user = in->radio_resource_string_user;
         radio_in.message_format = format;
         radio_in.radio_log = in->radio_log;
         radio_in.radio_position_word = in->radio_position_word;

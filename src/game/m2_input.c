@@ -10449,6 +10449,19 @@ static int32_t gpm2_boot_message_resource_string52e910(uint32_t resource_id,
                                          destination, capacity);
 }
 
+static int32_t gpm2_boot_race_reason_resource_string52e910(uint32_t resource_id,
+                                                           char *destination,
+                                                           uint32_t capacity,
+                                                           void *user) {
+    int32_t result = gpm2_boot_message_resource_string52e910(
+        resource_id, destination, capacity, user);
+    if (result >= 0) {
+        gpm2_input_tracef("race_radio_reason_resource id=0x%x text=%s backing=live genuine=FUN_00521d40+FUN_0052e910",
+                          (unsigned)resource_id, destination);
+    }
+    return result;
+}
+
 static void gpm2_boot_race_window_batch_input4a1850(gpm2_race_post_lap_ui_in_t *ui,
                                                         char *resource_text,
                                                         uint32_t resource_capacity) {
@@ -11934,6 +11947,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_command_message5209f0_in_t post_command_in;
     static gpm2_race_state8c_in_t state8c_in;
     static char post_ordering_format[256];
+    static uint8_t post_fia_packet[256];
     static char state8c_resource2305[256];
     static char state8c_resource2306[256];
     static char state8c_resource240c[256];
@@ -12092,6 +12106,17 @@ static void gpm2_boot_race_tick(void) {
     post_ordering_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
     post_ordering_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
     post_ordering_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
+    post_ordering_in.fia_word = (int16_t)gpm2_input.byte66d40a;
+    post_ordering_in.fia_display_context = gpm2_input.dword6e932c;
+    post_ordering_in.fia_resource_2404 = state8c_resource2404[0] != 0 ? state8c_resource2404 : 0;
+    post_ordering_in.fia_network_state_57b2ee = (int32_t)gpm2_input.dword57b2ee;
+    post_ordering_in.fia_network_state_57b2e6 = (int32_t)gpm2_input.dword57b2e6;
+    post_ordering_in.fia_network_flags = gpm2_input.word66e508;
+    post_ordering_in.fia_packet = post_fia_packet;
+    post_ordering_in.fia_packet_capacity = sizeof(post_fia_packet);
+    post_ordering_in.prefix_format = state8c_resource242d[0] != 0 ? state8c_resource242d : 0;
+    post_ordering_in.resource_string_hook = gpm2_boot_race_reason_resource_string52e910;
+    post_ordering_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
     post_ordering_in.message_format = post_ordering_format[0] != 0 ? post_ordering_format : 0;
     post_ordering_in.radio_log = gpm2_input.race_radio_log646080;
     post_ordering_in.radio_position_word = &gpm2_input.race_radio_position67dbd4;
@@ -12175,6 +12200,9 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.radio_reason_codes = gpm2_input.race_zero_flags;
     state8c_in.radio_prefix_sent = gpm2_input.race_radio_prefix_sent651b50;
     state8c_in.radio_reason_text = state8c_resource2324[0] != 0 ? state8c_resource2324 : 0;
+    state8c_in.radio_resource_string_hook = gpm2_boot_race_reason_resource_string52e910;
+    state8c_in.radio_resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
+    state8c_in.radio_fia_word = (int16_t)gpm2_input.byte66d40a;
     state8c_in.radio_fia_display_context = gpm2_input.dword6e932c;
     state8c_in.radio_fia_resource_2404 = state8c_resource2404[0] != 0 ? state8c_resource2404 : 0;
     state8c_in.radio_fia_network_state_57b2ee = (int32_t)gpm2_input.dword57b2ee;
@@ -12511,8 +12539,15 @@ static void gpm2_boot_race_tick(void) {
                 car[0x50d] = 100;
                 car[0x511] = 0;
                 car[0x519] = 50;
+                {
+                    const char *incident_env = getenv("GPM2_BOOT_TEST_PIT_SWERVE_INCIDENT");
+                    if (incident_env != 0 && incident_env[0] != 0) {
+                        gpm2_input.race_zero_flags[car_index] = (uint8_t)atoi(incident_env);
+                    }
+                }
                 pit_swerve_done = 1;
-                gpm2_input_tracef("race_test_pit_swerve car=%d controlled_input=1", car_index);
+                gpm2_input_tracef("race_test_pit_swerve car=%d incident=%u controlled_input=1",
+                                  car_index, (unsigned)gpm2_input.race_zero_flags[car_index]);
             }
         }
     }
