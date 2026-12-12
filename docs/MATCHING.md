@@ -173,6 +173,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `(int)(unsigned short)((unsigned int)x >> 0x10) >> 1` preserves the oracle's
   `shr`/`and`/`sar` sequence instead of letting the compiler fold the mask and
   emit logical shifts. Unlocked `FUN_00535250`.
+- **Write out a remainder when the oracle keeps the dividend in a register**:
+  `x - (x / 1000) * 1000` reproduces the strength-reduced multiplication and
+  subtraction sequence that `% 1000` compiles differently. Unlocked
+  `FUN_0052ffd0`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
