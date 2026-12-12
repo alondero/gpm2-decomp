@@ -158,6 +158,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   when both jumps share one target (`FUN_0049d370`); plain if without else
   prunes it. **Inverted empty-then if/else** (`if (c) {} else { body }`)
   reproduces the je-body/jmp-end layout (`FUN_004cf1b0`, `FUN_00494020`).
+- **An empty `else` can preserve a dead end-of-then jump**. When the oracle
+  jumps to the next instruction at the end of a positive `if` body before the
+  loop-continuation jump, write the empty `else`; a plain `if` prunes the
+  artifact. Unlocked `FUN_00537790`.
 - **goto-skipped dead regions** reproduce unreachable call tails after an
   unconditional jump (`FUN_00475710`, `FUN_004ef0b0`).
 - **`if (0)` still compiles its dead body** while emitting an unconditional
@@ -228,6 +232,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   is written, and `(x + 0)` composites do not override it. Declaring the operand
   as an array and indexing `[0]` changes the expression tree enough to reproduce
   the oracle's load-first ordering. Unlocked `FUN_00407470`.
+- **A scalar loop-index subscript can need address-of indexing**. Writing the
+  index as `(&i)[0]` changes the expression tree enough to preload it before a
+  following multiplication chain when plain scalar spelling canonicalises the
+  multiplication first. Unlocked `FUN_0052a830`.
 - **Two independent index multiplication chains** may canonicalise in the wrong
   register order when written inside one subscript. Splitting byte-pointer
   arithmetic as `(&arr[a * 432] + b * 144)` changed the expression tree enough
