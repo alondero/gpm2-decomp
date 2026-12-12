@@ -1,33 +1,35 @@
 # Next session
 
-Milestone 6 in progress. Match total 688/2277 functions (30.22%; 5.58% of code
-bytes). Last batch byte-matched network reset display, DDE connect/server
-messaging, network race setup, radio car-number resolution, file/network
-dialogs, post-window command dispatch, and network slot scoring exactly.
+Milestone 6 in progress. Match total 704/2277 functions (30.92%; 6.27% of code
+bytes). Last batch byte-matched sixteen helpers exactly: network compaction,
+eligibility and record predicates, session ordering, command and animation
+gates, DDE string handles, sponsor-name initialization, track-editor setup,
+mode record copying, and large dialog data-transfer helpers.
+The largest exact additions were 890, 832, 802, 753, and 645 bytes.
 Parked: FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%,
 FUN_00538e60 88.3%, FUN_00402590 91.4%, FUN_0044fe90 82.1%.
 
 ## Immediate next steps
 
-1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 400 --smallest`: next candidates include
-   FUN_00537b70 and other sub-400-byte network, race, and dialog helpers.
-   Skip 0x00539830: slice includes thunks.
-2. Optional: FUN_005134f0 still needs positive branch/body block ordering.
-3. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
+1. Mine large low-branch functions first: scan unmatched 400-900 byte functions
+   for straight-line UI/data initialization; good candidates include
+   FUN_004db9d0 (800), FUN_004da0b0 (784), FUN_0043d810 (637),
+   FUN_00451830 (582), and FUN_0047a5e0 (517).
+2. Continue network lane candidates FUN_00522490, FUN_005242b0, FUN_00526520,
+   and the large dialog procedure FUN_00536840 when control-flow shape work is
+   worthwhile. Skip 0x00539830: slice includes thunks.
+3. Optional: revisit parked positive-branch/control-flow partials.
 
 ## Compiler-shape notes
 
-- Sequential exclusion guards can be written as one `||` condition to reproduce
-  direct positive branches into a shared return body.
-- `(x * 1)` on a memory leaf is folded away but can tune additive operand-order
-  weighting; one extra composite level may make the term too heavy.
-- An equality `je` over a non-empty block can be the skip edge of `if (a != b)
-  { ...; goto done; }` with the equality body as fallthrough.
-- Small compare-chain switches can own apparent locals through the compiler's
-  hidden temporary. Two-dimensional array spelling can control row/column
-  evaluation order. Nested duplicated ternaries can avoid an intermediate
-  store/reload in clamped minimum expressions.
+- `0 + (i * 1)` can tune indexed-memory comparison operand order.
+- Stacked sparse switch cases can share one body while retaining compressed
+  jump-table remap indexes; put explicit `default` inside the switch.
+- Do not cache record stride arithmetic when the oracle recomputes it at every
+  access; inline `index * size` preserves repeated strength-reduced chains.
+- Large straight-line UI/data initialization functions often match exactly when
+  calls and push order are transcribed literally. `(int)(-(unsigned int)x)`
+  can force oracle-style negation before strength-reduced multiplication.
 
 ## Guardrails
 

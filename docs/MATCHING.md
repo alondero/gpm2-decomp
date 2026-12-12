@@ -339,6 +339,29 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   store/reload, write the minimum expression again inside the outer clamping
   ternary. Verbose as it looks, VC2 evaluates the selection once and carries it
   directly into the zero test. Unlocked `FUN_00514530`.
+- **Composite no-op index spelling can control memory comparison order**. When
+  simple array indexing or one `* 1` term still loads the indexed memory operand
+  in the wrong order, write the index as `0 + (i * 1)`. The no-op is folded
+  away but weights the expression tree like the oracle. Unlocked `FUN_00537b70`.
+- **Stacked switch cases can share one body while keeping compressed indexes**.
+  For sparse jump-table switches whose valid cases all select the same result,
+  place all case labels together before one body and put an explicit `default`
+  inside the switch. The compiler still assigns separate remap indexes to
+  non-contiguous clusters but emits only the shared body in the oracle position.
+  Unlocked `FUN_00535870`.
+- **Do not cache stride arithmetic that the oracle recomputes**. In repeated
+  record accesses, an extra `record = index * size` local both changes frame
+  layout and alters operand order. Write `index * size` at each access; VC2 then
+  reproduces the oracle's repeated strength-reduced multiplication chains.
+  Unlocked `FUN_004d59a0` and helped unlock `FUN_004f81f0`.
+- **An unsigned-cast negation can pin negation before strength reduction**.
+  VC2 often distributes a written unary minus through a following multiply,
+  emitting positive multiplication chain instructions before the final `neg`.
+  When the oracle instead negates the loaded value first and then uses
+  subtraction-style scaled-address chains, write the value as
+  `(int)(-(unsigned int)x)` before subtracting and multiplying. The cast is
+  folded away semantically but blocks the undesirable reassociation. Unlocked
+  `FUN_004d5190`.
 
 ## Rules
 
