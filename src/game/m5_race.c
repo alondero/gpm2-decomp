@@ -5673,6 +5673,12 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         if (tick_result < 0) {
             return -1;
         }
+        if (state_out.state8c.timeout != 0) {
+            out->state8c_timeout_events++;
+            out->state8c_severe_events += state_out.state8c.severe;
+            out->state8c_severe_queue17_events += state_out.state8c.severe_queue17_events;
+            out->state8c_replacement_triggered_events += state_out.state8c.replacement_triggered;
+        }
         if (state_out.pit_arrival.player_queue_appends != 0) {
             out->pit_queue_append_events += state_out.pit_arrival.player_queue_appends;
             out->pit_queue_last_car_index = state_out.pit_arrival.player_queued_car_index;

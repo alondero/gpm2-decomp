@@ -4049,6 +4049,10 @@ typedef struct {
     int32_t pit_swerve_radio_log_appends;
     int32_t pit_swerve_radio_car;
     int32_t pit_swerve_radio_bytes;
+    int32_t state8c_timeout_events;
+    int32_t state8c_severe_events;
+    int32_t state8c_severe_queue17_events;
+    int32_t state8c_replacement_triggered_events;
     int32_t pit_queue_append_events;
     int32_t pit_queue_last_car_index;
     int32_t clock_tick_increments;

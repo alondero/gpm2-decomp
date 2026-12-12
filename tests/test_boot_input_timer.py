@@ -5542,6 +5542,8 @@ def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
     env["GPM2_BOOT_TEST_CRASH8C"] = "1"
+    env["GPM2_BOOT_TEST_CRASH8C_PLAYER"] = "1"
+    env["GPM2_BOOT_TEST_CRASH8C_DRIVER12"] = "-128"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -5567,6 +5569,7 @@ def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
         assert "result=2" in first and "timeout=1" in first, first
         assert "incident=12" in first and "teamwrite=1" in first, first
         assert "state=0x82" in first and "backing=live" in first, first
+        assert "sev=1" in first and "q17=1" in first, first
     finally:
         if process.poll() is None:
             try:

@@ -12484,9 +12484,23 @@ static void gpm2_boot_race_tick(void) {
         const char *crash_env = getenv("GPM2_BOOT_TEST_CRASH8C");
         if (crash_env != 0 && crash_env[0] != 0 && !gpm2_input.race_test_crash8c_done) {
             int32_t car_index;
+            const char *player_env = getenv("GPM2_BOOT_TEST_CRASH8C_PLAYER");
+            const char *driver12_env = getenv("GPM2_BOOT_TEST_CRASH8C_DRIVER12");
             for (car_index = 0; car_index < GPM2_RACE_CAR_COUNT; car_index++) {
                 if (gpm2_input.race_cars[car_index][0x514] < 8u) {
                     uint8_t *car = gpm2_input.race_cars[car_index];
+                    int16_t team = (int16_t)(car[0x24] | ((uint16_t)car[0x25] << 8));
+                    if (player_env != 0 && player_env[0] != 0 &&
+                        (team < 0 || team >= GPM2_RACE_TEAM_COUNT ||
+                         gpm2_input.race_player_team_control_bytes[team] != 1u)) {
+                        continue;
+                    }
+                    if (driver12_env != 0 && driver12_env[0] != 0) {
+                        int16_t driver = (int16_t)(car[0x22] | ((uint16_t)car[0x23] << 8));
+                        if (driver >= 0 && driver < GPM2_DRIVER_RECORD_COUNT) {
+                            gpm2_input.driver_records[driver][0x12] = (uint8_t)atoi(driver12_env);
+                        }
+                    }
                     car[0x06] = 0x8c;
                     car[0x07] = 0;
                     car[0x62] = 9;
@@ -12574,12 +12588,15 @@ static void gpm2_boot_race_tick(void) {
                                          (gpm2_input.race_cars[state_index][0x25] << 8));
                 uint32_t team_write = team >= 0 && team < GPM2_TEAM_RECORD_SLOTS
                     ? gpm2_input.team_records[team][0xdd] : 0;
-                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u backing=live genuine=state0x8c",
+                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u sev=%d q17=%d repl=%d backing=live genuine=state0x8c",
                                   state_index, state_after,
                                   (unsigned)gpm2_input.race_zero_flags[state_index],
                                   (unsigned)team_write,
                                   (int)gpm2_input.dword66d3a8,
-                                  (unsigned)gpm2_input.race_substitution_ui_count);
+                                  (unsigned)gpm2_input.race_substitution_ui_count,
+                                  out.state8c_severe_events,
+                                  out.state8c_severe_queue17_events,
+                                  out.state8c_replacement_triggered_events);
             }
         }
     }
