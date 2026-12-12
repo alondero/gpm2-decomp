@@ -109,6 +109,12 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 - **Addition grouping matters for register allocation in addressing**:
   `(index*2 + base1) + base2` with explicit parens reproduces oracle lea/movsx
   shapes that the unparenthesised left-to-right form does not.
+- **Shift-then-multiply can be strength-reduced through the shift**: write
+  `(i >> 1) * 3704` when the oracle emits `and i,0xfffffffe; sar eax,0` ahead
+  of the multiplication chain; writing the already-halved mask omits the dead
+  shift. Likewise, preserve two-stage ternary arithmetic such as
+  `(cond ? 0x23 : 0xf0) - 0xa` when the oracle emits separate `add`/`sub`
+  instructions instead of folding the final constants. Unlocked `FUN_0052b6b0`.
 - Division by powers of two on signed ints is `cdq; sub eax,edx; sar eax,1` style;
   plain `/ 2` in source matches.
 - **Comparison operand order is expression-shape dependent.** Probes show VC2
