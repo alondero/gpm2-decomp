@@ -1,11 +1,11 @@
 # Next session
 
-Milestone 6 in progress. Match total 704/2277 functions (30.92%; 6.27% of code
-bytes). Last batch byte-matched sixteen helpers exactly: network compaction,
+Milestone 6 in progress. Match total 705/2277 functions (30.96%; 6.32% of code
+bytes). Last batch byte-matched seventeen helpers exactly: network compaction,
 eligibility and record predicates, session ordering, command and animation
 gates, DDE string handles, sponsor-name initialization, track-editor setup,
-mode record copying, and large dialog data-transfer helpers.
-The largest exact additions were 890, 832, 802, 753, and 645 bytes.
+mode record copying, large dialog data-transfer helpers, and
+custom-interface rectangle setup.
 Parked: FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%,
 FUN_00538e60 88.3%, FUN_00402590 91.4%, FUN_0044fe90 82.1%.
 
@@ -13,8 +13,8 @@ FUN_00538e60 88.3%, FUN_00402590 91.4%, FUN_0044fe90 82.1%.
 
 1. Mine large low-branch functions first: scan unmatched 400-900 byte functions
    for straight-line UI/data initialization; good candidates include
-   FUN_004db9d0 (800), FUN_004da0b0 (784), FUN_0043d810 (637),
-   FUN_00451830 (582), and FUN_0047a5e0 (517).
+   FUN_004db9d0 (800), FUN_004da0b0 (784), FUN_00451830 (582),
+   and FUN_0047a5e0 (517).
 2. Continue network lane candidates FUN_00522490, FUN_005242b0, FUN_00526520,
    and the large dialog procedure FUN_00536840 when control-flow shape work is
    worthwhile. Skip 0x00539830: slice includes thunks.
