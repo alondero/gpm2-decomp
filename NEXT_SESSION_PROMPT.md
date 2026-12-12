@@ -1,15 +1,14 @@
 # Next session
 
-Milestone 6 in progress. Match total 675/2277 functions (29.64%; 5.22% of code
-bytes). Last batch byte-matched DDE service scanning exactly. Parked:
+Milestone 6 in progress. Match total 676/2277 functions (29.69%; 5.24% of code
+bytes). Last batch byte-matched network position rows exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 350 --smallest`: next are FUN_0050a3d0, FUN_0050c190,
-   and FUN_00523440. Skip 0x00539830: slice includes thunks.
+   0x00500000 --max-bytes 350 --smallest`: next are FUN_0050a3d0 and FUN_00523440. Skip 0x00539830: slice includes thunks.
 2. Optional: FUN_005134f0 still needs positive branch/body block ordering; the
    combined-condition shape is now documented and partially decoded.
 3. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
