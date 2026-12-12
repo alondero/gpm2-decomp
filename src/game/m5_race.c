@@ -6735,6 +6735,28 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
                 state_out.normal.lap_compose.fastest_detail.qualifying_driver_copies;
             out->qualifying_season_record_copies +=
                 state_out.normal.lap_compose.fastest_detail.qualifying_season_record_copies;
+            out->qualifying_resource_id =
+                state_out.normal.lap_compose.fastest_detail.qualifying_resource_id;
+            out->qualifying_resource_load_calls +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_resource_load_calls;
+            out->qualifying_format_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_format_events;
+            out->qualifying_icon_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_icon_events;
+            out->qualifying_commentary_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_commentary_events;
+            out->qualifying_commentary_rand_calls +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_commentary_rand_calls;
+            race_copy_c_string((uint8_t *)out->qualifying_commentary_sound,
+                               state_out.normal.lap_compose.fastest_detail.qualifying_commentary_sound);
+            out->qualifying_fia_message_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_fia_message_events;
+            out->qualifying_fia_direct_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_fia_direct_events;
+            out->qualifying_network_packet_events +=
+                state_out.normal.lap_compose.fastest_detail.qualifying_network_packet_events;
+            out->qualifying_network_packet_length =
+                state_out.normal.lap_compose.fastest_detail.qualifying_network_packet_length;
         }
         out->lap_message_image_draw_calls +=
             state_out.normal.lap_compose.finish.message_history.consumer_image_draw_calls;
@@ -12456,63 +12478,141 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
         qualifying_best[2] = *in->qualifying_best_second_66d170;
         qualifying_best[3] = *in->qualifying_best_millisecond_66d172;
         if (gpm2_race_time4_greater(car_best, qualifying_best) == 1) {
+            int16_t driver_index = race_record_read_s16(car, 0x22);
+            const uint8_t *driver_name = 0;
+            const char *driver_text = "";
+            int32_t previous_minute = qualifying_best[1];
+            char format_text[256];
+            char message_text[256];
+            char title_text[64];
+            format_text[0] = 0;
+            message_text[0] = 0;
+            title_text[0] = 0;
             out->qualifying_completion_events++;
             out->qualifying_history_events++;
             out->qualifying_resource_events++;
+            if (driver_index >= 0 && in->driver_records != 0 &&
+                in->normal_driver_names != 0 && in->special_driver_names != 0) {
+                driver_name = gpm2_driver_name_lookup4087b0(driver_index,
+                                                            in->driver_records,
+                                                            in->normal_driver_names,
+                                                            in->special_driver_names);
+                if (driver_name != 0) {
+                    driver_text = (const char *)driver_name;
+                }
+            }
+            out->qualifying_resource_id = previous_minute == 9999 ? 0x3b97 : 0x3b03;
+            out->qualifying_resource_load_calls++;
+            if (in->resource_string_hook != 0) {
+                in->resource_string_hook((uint32_t)out->qualifying_resource_id,
+                                         format_text, sizeof(format_text),
+                                         in->resource_string_user);
+            }
+            if (previous_minute == 9999) {
+                snprintf(message_text, sizeof(message_text), format_text,
+                         driver_text, car_best[1], car_best[2], car_best[3]);
+            } else {
+                snprintf(message_text, sizeof(message_text), format_text,
+                         driver_text, qualifying_best[1], qualifying_best[2],
+                         qualifying_best[3], car_best[1], car_best[2], car_best[3]);
+            }
+            message_text[sizeof(message_text) - 1] = 0;
+            race_copy_c_string((uint8_t *)out->qualifying_message_text, message_text);
+            out->qualifying_format_events++;
             *in->completion_word_64604c = 1;
             out->qualifying_completion_word_writes++;
             if (in->network_mode_57b2ee != 0u) {
                 out->qualifying_message_events++;
-            }
-            {
-                int16_t driver_index = race_record_read_s16(car, 0x22);
-                const uint8_t *driver_name = 0;
-                if (driver_index >= 0 && in->driver_records != 0 &&
-                    in->normal_driver_names != 0 && in->special_driver_names != 0) {
-                    driver_name = gpm2_driver_name_lookup4087b0(driver_index,
-                                                                in->driver_records,
-                                                                in->normal_driver_names,
-                                                                in->special_driver_names);
+                out->qualifying_resource_load_calls++;
+                if (in->resource_string_hook != 0) {
+                    in->resource_string_hook(0x23ad, title_text, sizeof(title_text),
+                                             in->resource_string_user);
                 }
-                if (in->current_race_record_6ac440 != 0) {
-                    race_record_write_s16(in->current_race_record_6ac440, 0x5e,
-                                          (int16_t)car_best[1]);
-                    race_record_write_s16(in->current_race_record_6ac440, 0x60,
-                                          (int16_t)car_best[2]);
-                    race_record_write_s16(in->current_race_record_6ac440, 0x62,
-                                          (int16_t)car_best[3]);
-                    if (driver_name != 0) {
-                        race_copy_c_string(in->current_race_record_6ac440 + 0x64,
-                                           (const char *)driver_name);
-                        out->qualifying_driver_copies++;
+                race_copy_c_string((uint8_t *)out->qualifying_title_text, title_text);
+                if (in->fia_message != 0) {
+                    gpm2_race_fia_network_out_t network_out;
+                    if (gpm2_race_fia_network_packet(1, 0xfb, message_text, title_text, 0,
+                                                     in->fia_message->packet,
+                                                     in->fia_message->packet_capacity,
+                                                     &in->fia_message->network,
+                                                     &network_out) >= 0) {
+                        out->qualifying_network_packet_events = network_out.send_events;
+                        out->qualifying_network_packet_length = network_out.packet_length;
                     }
-                    out->qualifying_current_record_copies++;
                 }
-                *in->qualifying_best_minute_66d16e = (int16_t)car_best[1];
-                *in->qualifying_best_second_66d170 = (int16_t)car_best[2];
-                *in->qualifying_best_millisecond_66d172 = (int16_t)car_best[3];
-                if (driver_name != 0 && in->qualifying_driver_66d174 != 0) {
-                    race_copy_c_string(in->qualifying_driver_66d174,
+            }
+            else if (in->interaction_word_66d40a != 0) {
+                out->qualifying_message_events++;
+                if (in->commentary != 0 && in->driver_records != 0 && driver_index >= 0) {
+                    gpm2_race_commentary_dispatch_in_t commentary_in = *in->commentary;
+                    gpm2_race_commentary_dispatch_out_t commentary_out;
+                    commentary_in.rng = rng;
+                    out->qualifying_commentary_events++;
+                    if (gpm2_race_commentary_dispatch(
+                            0x49, 0, 0xb,
+                            (int8_t)in->driver_records[(uint32_t)driver_index * 174u],
+                            0, 0, 0, &commentary_in, &commentary_out) >= 0) {
+                        out->qualifying_commentary_rand_calls += commentary_out.rand_calls;
+                        race_copy_c_string((uint8_t *)out->qualifying_commentary_sound,
+                                           commentary_out.sound_result);
+                    }
+                } else {
+                    out->qualifying_icon_events++;
+                }
+                out->qualifying_resource_load_calls++;
+                if (in->resource_string_hook != 0) {
+                    in->resource_string_hook(0x23ad, title_text, sizeof(title_text),
+                                             in->resource_string_user);
+                }
+                race_copy_c_string((uint8_t *)out->qualifying_title_text, title_text);
+                if (in->fia_message != 0) {
+                    gpm2_race_fia_message_out_t fia_out;
+                    if (gpm2_race_fia_message_step(in->display_context_6e932c,
+                                                   message_text, title_text, 0,
+                                                   in->fia_message, &fia_out) >= 0) {
+                        out->qualifying_fia_message_events++;
+                        out->qualifying_fia_direct_events = fia_out.local_display_direct_events;
+                    }
+                }
+            }
+            if (in->current_race_record_6ac440 != 0) {
+                race_record_write_s16(in->current_race_record_6ac440, 0x5e,
+                                      (int16_t)car_best[1]);
+                race_record_write_s16(in->current_race_record_6ac440, 0x60,
+                                      (int16_t)car_best[2]);
+                race_record_write_s16(in->current_race_record_6ac440, 0x62,
+                                      (int16_t)car_best[3]);
+                if (driver_name != 0) {
+                    race_copy_c_string(in->current_race_record_6ac440 + 0x64,
                                        (const char *)driver_name);
                     out->qualifying_driver_copies++;
                 }
-                out->qualifying_best_copies++;
-                if (in->season_table_6b65f0 != 0 &&
-                    in->fixture_permutation_69cf0e != 0 &&
-                    in->race_index_69eb24 >= 0 && in->race_index_69eb24 < 20) {
-                    int32_t fixture_record = in->fixture_permutation_69cf0e[in->race_index_69eb24];
-                    uint32_t row_offset = (uint32_t)fixture_record * 0x94u;
-                    if (fixture_record >= 0 && row_offset + 0x94u <= in->season_table_capacity) {
-                        uint8_t *row = in->season_table_6b65f0 + row_offset;
-                        race_record_write_s16(row, 0x5e, (int16_t)car_best[1]);
-                        race_record_write_s16(row, 0x60, (int16_t)car_best[2]);
-                        race_record_write_s16(row, 0x62, (int16_t)car_best[3]);
-                        if (driver_name != 0) {
-                            race_copy_c_string(row + 0x64, (const char *)driver_name);
-                            out->qualifying_driver_copies++;
-                        }
-                        out->qualifying_season_record_copies++;
+                out->qualifying_current_record_copies++;
+            }
+            *in->qualifying_best_minute_66d16e = (int16_t)car_best[1];
+            *in->qualifying_best_second_66d170 = (int16_t)car_best[2];
+            *in->qualifying_best_millisecond_66d172 = (int16_t)car_best[3];
+            if (driver_name != 0 && in->qualifying_driver_66d174 != 0) {
+                race_copy_c_string(in->qualifying_driver_66d174,
+                                   (const char *)driver_name);
+                out->qualifying_driver_copies++;
+            }
+            out->qualifying_best_copies++;
+            if (in->season_table_6b65f0 != 0 &&
+                in->fixture_permutation_69cf0e != 0 &&
+                in->race_index_69eb24 >= 0 && in->race_index_69eb24 < 20) {
+                int32_t fixture_record = in->fixture_permutation_69cf0e[in->race_index_69eb24];
+                uint32_t row_offset = (uint32_t)fixture_record * 0x94u;
+                if (fixture_record >= 0 && row_offset + 0x94u <= in->season_table_capacity) {
+                    uint8_t *row = in->season_table_6b65f0 + row_offset;
+                    race_record_write_s16(row, 0x5e, (int16_t)car_best[1]);
+                    race_record_write_s16(row, 0x60, (int16_t)car_best[2]);
+                    race_record_write_s16(row, 0x62, (int16_t)car_best[3]);
+                    if (driver_name != 0) {
+                        race_copy_c_string(row + 0x64, (const char *)driver_name);
+                        out->qualifying_driver_copies++;
                     }
+                    out->qualifying_season_record_copies++;
                 }
             }
         }

@@ -1,28 +1,31 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: qualifying session-best writer inside
-FUN_004972e0.
+of code bytes). Latest verified slice: qualifying record resource, commentary
+and message composition inside FUN_004972e0.
 
 ## Current position
 
-- The qualifying writer now compares car best `+0x4f4/+0x4f6/+0x4f8` with
-  global backing `0x0066d16e/0x0066d170/0x0066d172`; direct assembly correction
-  showed interaction word `0x0066d40a` is not a writer gate.
-- On a new best it writes `0x0064604c=1`, updates the global time/driver
-  backing, active fixture record and fixture-permutation-selected stride-148
-  season-table row. Native and executable coverage prove the live copies.
-- Weekend initialization now sources the qualifying baseline from active
-  fixture record bytes `+0x5e..+0x62` instead of unconditional 9999 scalars.
-- FUN_00450270 control erase, FUN_004ab2b0 network results packets and the
-  completion/results-output gates documented in BOOTABLE-SHELL.md are already
-  integrated. Resource formatting, message helper interiors, network transport,
-  results-screen control creation and display internals remain controlled.
+- The qualifying writer owns record comparison, backing copies, resource
+  selection/formatting, genuine type-0x49 qualifying commentary and the
+  local/network FIA message-dispatch branch.
+- First valid records load resource `0x3b97`; existing records load `0x3b03`.
+  Title resource `0x23ad` is loaded for the selected local/network lane.
+- Native coverage proves exact first-record text, commentary sound composition
+  `d1.wav!qual11.wav!`, direct display dispatch and the type-`0xfb` double-NUL
+  network packet bytes.
+- Single-player executable evidence proves `res=3b97 loads=2 fmt=1
+  cboundary=0 comm=1 fia=1 direct=1 net=0 backing=live` beside record copies.
+- Still controlled: kind-`0x11` history internals, operating-system display
+  behavior, results-screen control creation, network transport internals,
+  collision/contact ordering and most pre-frame renderer/commentary ownership.
 
 ## Immediate next steps
 
-1. Next candidates: collision/contact ordering, resource/format helper
-   internals, the large FUN_004fc400 tail, network transport internals and
-   pre-frame renderer/commentary ownership.
-2. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
+1. Continue with collision/contact ordering, results-screen control creation,
+   network transport internals or remaining pre-frame renderer ownership.
+2. If choosing message work next, investigate kind-`0x11` helper
+   `FUN_0052e690` or lower network packet production behind the composed
+   boundaries. Write native failing coverage first and preserve oracle order.
+3. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
    controlled behavior. Leave the three analysis/ artifacts out.

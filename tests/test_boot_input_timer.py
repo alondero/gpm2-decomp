@@ -5392,6 +5392,11 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         assert "current=1" in completion_first and "season=1" in completion_first, completion_first
         assert "drivers=3" in completion_first, completion_first
         assert "word=1" in completion_first and "backing=live" in completion_first, completion_first
+        assert "res=3b97" in completion_first and "loads=2" in completion_first, completion_first
+        assert "fmt=1" in completion_first and "cboundary=0" in completion_first, completion_first
+        assert "comm=1" in completion_first, completion_first
+        assert "fia=1" in completion_first and "direct=1" in completion_first, completion_first
+        assert "net=0" in completion_first, completion_first
         assert "genuine=FUN_004972e0" in completion_first, completion_first
         assert any("race_release tick=17 seat=0 team=1 car=3" in ln for ln in lines), lines[-80:]
         assert any("race_movement_threshold scalar=5761 trackword=1456 value=395" in ln for ln in lines)

@@ -6051,6 +6051,23 @@ static void test_wave14_fastest_lap_update(void) {
     CHECK(test_s16_at(car, 0x4f4) == 1 && test_s16_at(car, 0x4f6) == 20);
 }
 
+static int32_t test_qualifying_writer_resource_hook(uint32_t resource_id,
+                                                      char *destination,
+                                                      uint32_t capacity,
+                                                      void *user) {
+    const char *text = "";
+    int32_t *calls = (int32_t *)user;
+    (void)capacity;
+    if (calls != 0) {
+        (*calls)++;
+    }
+    if (resource_id == 0x3b97u) text = "%s has broken the qualifying lap record with a time of %.1d:%.2d.%.3d!";
+    else if (resource_id == 0x3b03u) text = "%s has just broken the qualifying lap record of %.1d:%.2d.%.3d with a time of %.1d:%.2d.%.3d";
+    else if (resource_id == 0x23adu) text = "Fastest Lap";
+    strcpy(destination, text);
+    return (int32_t)strlen(text);
+}
+
 static void test_wave14_compose_fastest_car_index_injected(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     int16_t current_record[7];
@@ -6067,6 +6084,16 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     static uint8_t qualifying_driver[32];
     static uint8_t season_table[20 * 148];
     static int16_t fixture_permutation[20];
+    gpm2_race_fia_message_in_t fia_in;
+    gpm2_race_commentary_dispatch_in_t commentary_in;
+    static uint8_t commentary_sound[128];
+    uint8_t commentary_overflow = 0;
+    uint8_t fia_packet[256];
+    uint8_t fia_payload[256];
+    uint32_t popup_handle = 0;
+    uint32_t popup_proc = 0x1234;
+    uint8_t draw_state = 1;
+    int32_t resource_calls = 0;
     int16_t qualifying_best_minute;
     int16_t qualifying_best_second;
     int16_t qualifying_best_millisecond;
@@ -6115,6 +6142,11 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     fastest_in.driver_records = driver_meta;
     fastest_in.normal_driver_names = normal_names;
     fastest_in.special_driver_names = fallback_names;
+    fastest_in.resource_string_hook = test_qualifying_writer_resource_hook;
+    fastest_in.resource_string_user = &resource_calls;
+    fastest_in.display_context_6e932c = 0x5150;
+    fastest_in.fia_message = &fia_in;
+    fastest_in.commentary = &commentary_in;
     finish_in.session_mode = 2;
     finish_in.finish_count = &finish_count;
     finish_in.first_finisher = &first_finisher;
@@ -6122,6 +6154,26 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     in.core = &core_in;
     in.fastest = &fastest_in;
     in.finish = &finish_in;
+    memset(&fia_in, 0, sizeof(fia_in));
+    memset(fia_packet, 0, sizeof(fia_packet));
+    memset(fia_payload, 0, sizeof(fia_payload));
+    fia_in.network.state_57b2ee = 0;
+    fia_in.network.state_57b2e6 = 0;
+    fia_in.network.network_flags = 0;
+    fia_in.packet = fia_packet;
+    fia_in.packet_capacity = sizeof(fia_packet);
+    fia_in.display_payload = fia_payload;
+    fia_in.display_payload_capacity = sizeof(fia_payload);
+    fia_in.popup_handle_715000 = &popup_handle;
+    fia_in.popup_window_proc_6973d4 = &popup_proc;
+    fia_in.draw_state_67db2a = &draw_state;
+    fia_in.draw_state_67db2b = 1;
+    memset(&commentary_in, 0, sizeof(commentary_in));
+    memset(commentary_sound, 0, sizeof(commentary_sound));
+    commentary_in.sound_5caf70 = commentary_sound;
+    commentary_in.overflow_61b260 = &commentary_overflow;
+    commentary_in.word_66d40a = 1;
+    commentary_in.byte_66dc37 = 2;
     in.rng = &rng;
     gpm2_msvc_srand(&rng, 1);
     driver_meta[9 * 0xae] = 1;
@@ -6143,6 +6195,20 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     CHECK(out.fastest_detail.qualifying_current_record_copies == 1);
     CHECK(out.fastest_detail.qualifying_season_record_copies == 1);
     CHECK(out.fastest_detail.qualifying_driver_copies == 3);
+    CHECK(out.fastest_detail.qualifying_resource_id == 0x3b97);
+    CHECK(out.fastest_detail.qualifying_resource_load_calls == 2);
+    CHECK(out.fastest_detail.qualifying_format_events == 1);
+    CHECK(out.fastest_detail.qualifying_icon_events == 0);
+    CHECK(out.fastest_detail.qualifying_commentary_events == 1);
+    CHECK(out.fastest_detail.qualifying_commentary_rand_calls == 0);
+    CHECK(strcmp(out.fastest_detail.qualifying_commentary_sound,
+                 "d1.wav!qual11.wav!") == 0);
+    CHECK(out.fastest_detail.qualifying_fia_message_events == 1);
+    CHECK(out.fastest_detail.qualifying_fia_direct_events == 1);
+    CHECK(out.fastest_detail.qualifying_network_packet_events == 0);
+    CHECK(strcmp(out.fastest_detail.qualifying_message_text,
+                 "Driver One has broken the qualifying lap record with a time of 1:40.000!") == 0);
+    CHECK(resource_calls == 2);
     CHECK(current_race_record[0x5e] == 1 && current_race_record[0x60] == 40);
     CHECK(strcmp((const char *)current_race_record + 0x64, "Driver One") == 0);
     CHECK(strcmp((const char *)qualifying_driver, "Driver One") == 0);
@@ -6151,6 +6217,35 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     CHECK(qualifying_table.count == 1);
     CHECK(qualifying_table.records[0].car_index == 1);
 
+    {
+        gpm2_race_fastest_out_t direct_out;
+        qualifying_best_minute = 9999;
+        qualifying_best_second = 9999;
+        qualifying_best_millisecond = 9999;
+        completion_word = 0;
+        resource_calls = 0;
+        memset(fia_packet, 0, sizeof(fia_packet));
+        test_put_s16(cars[1], 0x4f4, 0);
+        test_put_s16(cars[1], 0x4f6, 30);
+        test_put_s16(cars[1], 0x4f8, 0);
+        fastest_in.network_mode_57b2ee = 1;
+        fia_in.network.state_57b2ee = 1;
+        gpm2_race_fastest_lap_update(cars[1], &fastest_in, &rng, &direct_out);
+        CHECK(direct_out.qualifying_completion_events == 1);
+        CHECK(direct_out.qualifying_icon_events == 0);
+        CHECK(direct_out.qualifying_fia_message_events == 0);
+        CHECK(direct_out.qualifying_network_packet_events == 1);
+        CHECK(direct_out.qualifying_network_packet_length == 87);
+        CHECK(direct_out.qualifying_resource_load_calls == 2);
+        CHECK(resource_calls == 2);
+        CHECK(strcmp(direct_out.qualifying_message_text,
+                     "Driver One has broken the qualifying lap record with a time of 0:30.000!") == 0);
+        CHECK(strcmp(direct_out.qualifying_title_text, "Fastest Lap") == 0);
+        CHECK(fia_packet[0] == 1 && fia_packet[1] == 0);
+        CHECK(strcmp((const char *)fia_packet + 2,
+                     "Driver One has broken the qualifying lap record with a time of 0:30.000!") == 0);
+        CHECK(strcmp((const char *)fia_packet + 75, "Fastest Lap") == 0);
+    }
 }
 
 static void test_wave14_lap_completion_compose(void) {

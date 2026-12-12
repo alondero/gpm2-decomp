@@ -12456,6 +12456,9 @@ static void gpm2_boot_race_tick(void) {
         static gpm2_race_lap_finish_in_t lap_finish_in;
         static gpm2_race_message_history_append52e550_in_t lap_message_history_in;
         static gpm2_race_fastest_in_t lap_fastest_in;
+        static gpm2_race_fia_message_in_t lap_fastest_fia_in;
+        static uint8_t lap_fastest_fia_packet[256];
+        static uint8_t lap_fastest_fia_payload[256];
         static gpm2_race_post_lap_tail_source_in_t lap_post_tail_source;
         static gpm2_race_lap_completion_compose_in_t lap_compose_in;
         static gpm2_race_ordering_message_in_t incident_ordering_in;
@@ -12590,6 +12593,25 @@ static void gpm2_boot_race_tick(void) {
         lap_fastest_in.driver_records = &gpm2_input.driver_records[0][0];
         lap_fastest_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
         lap_fastest_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
+        memset(&lap_fastest_fia_in, 0, sizeof(lap_fastest_fia_in));
+        memset(lap_fastest_fia_packet, 0, sizeof(lap_fastest_fia_packet));
+        memset(lap_fastest_fia_payload, 0, sizeof(lap_fastest_fia_payload));
+        lap_fastest_fia_in.network.state_57b2ee = (int32_t)gpm2_input.dword57b2ee;
+        lap_fastest_fia_in.network.state_57b2e6 = (int32_t)gpm2_input.dword57b2e6;
+        lap_fastest_fia_in.network.network_flags = gpm2_input.word66e508;
+        lap_fastest_fia_in.packet = lap_fastest_fia_packet;
+        lap_fastest_fia_in.packet_capacity = sizeof(lap_fastest_fia_packet);
+        lap_fastest_fia_in.display_payload = lap_fastest_fia_payload;
+        lap_fastest_fia_in.display_payload_capacity = sizeof(lap_fastest_fia_payload);
+        lap_fastest_fia_in.popup_handle_715000 = &gpm2_input.race_event_ui_state.field_715000;
+        lap_fastest_fia_in.popup_window_proc_6973d4 = &gpm2_input.race_event_ui_state.field_6973d4;
+        lap_fastest_fia_in.draw_state_67db2a = &gpm2_input.byte67db2a;
+        lap_fastest_fia_in.draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
+        lap_fastest_in.resource_string_hook = gpm2_boot_message_resource_string52e910;
+        lap_fastest_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
+        lap_fastest_in.display_context_6e932c = gpm2_input.dword6e932c;
+        lap_fastest_in.fia_message = &lap_fastest_fia_in;
+        lap_fastest_in.commentary = &commentary_in;
         lap_fastest_in.raw_wear = &raw_wear_in;
         lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
         memset(&lap_post_tail_source, 0, sizeof(lap_post_tail_source));
@@ -13283,7 +13305,7 @@ static void gpm2_boot_race_tick(void) {
                           gpm2_input.race_safety_last_car);
     }
     if (out.qualifying_completion_events != 0) {
-        gpm2_input_tracef("qualifying_completion_write tick=%d events=%d writes=%d copies=%d current=%d season=%d drivers=%d word=%u best=%d/%d/%d backing=live genuine=FUN_004972e0",
+        gpm2_input_tracef("qualifying_completion_write tick=%d events=%d writes=%d copies=%d current=%d season=%d drivers=%d word=%u best=%d/%d/%d res=%x loads=%d fmt=%d cboundary=%d comm=%d fia=%d direct=%d net=%d backing=live genuine=FUN_004972e0",
                           gpm2_input.race_tick_count,
                           out.qualifying_completion_events,
                           out.qualifying_completion_word_writes,
@@ -13294,7 +13316,15 @@ static void gpm2_boot_race_tick(void) {
                           (unsigned)gpm2_input.word64604c,
                           (int)gpm2_input.word66d16e,
                           (int)gpm2_input.word66d170,
-                          (int)gpm2_input.word66d172);
+                          (int)gpm2_input.word66d172,
+                          (unsigned)out.qualifying_resource_id,
+                          out.qualifying_resource_load_calls,
+                          out.qualifying_format_events,
+                          out.qualifying_icon_events,
+                          out.qualifying_commentary_events,
+                          out.qualifying_fia_message_events,
+                          out.qualifying_fia_direct_events,
+                          out.qualifying_network_packet_events);
     }
     if (out.qualifying_insert_events != 0) {
         int32_t row = out.qualifying_last_position;
