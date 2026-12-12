@@ -177,6 +177,9 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `x - (x / 1000) * 1000` reproduces the strength-reduced multiplication and
   subtraction sequence that `% 1000` compiles differently. Unlocked
   `FUN_0052ffd0`.
+- **An explicit empty `case 0: break;` can be real switch structure**. It
+  reproduces the zero test and detached break jump before later case bodies in
+  small compare-chain switches. Unlocked `FUN_00502f90`/`FUN_00503030`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
