@@ -5818,6 +5818,7 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
         for _ in range(700):
             post_key(hwnd, 0x113, 1)
         wait_for_trace(TRACE, "race_mode4_commentary", process, timeout=20)
+        wait_for_trace(TRACE, "race_message_display52e910 tick=50 count=0 emptyhelpers=0 kind=0 dispatch=0 handler=0x481250 resource=0x0 reslen=0 reshook=0 genuine=head", process, timeout=20)
         text = TRACE.read_text(encoding="latin-1")
         assert "race_mode4_commentary" in text
         pace_lines = [ln for ln in text.splitlines() if "race_mode4_pace_head" in ln]

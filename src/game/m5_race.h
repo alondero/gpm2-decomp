@@ -515,6 +515,7 @@ typedef struct {
     uint32_t *substitution_event_queue;
     int32_t *substitution_event_count;
     int16_t *replacement_counter_word;
+    uint8_t *replacement_counter_table;
     const uint8_t *cars_flat;
     const uint8_t *normal_driver_names;
     const uint8_t *special_driver_names;

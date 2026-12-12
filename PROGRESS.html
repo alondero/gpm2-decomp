@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - FIA popup state ownership in race shell (2026-12-12)</h2>
-<p>The M6 lane integrated the outer state ownership of local FIA display helper <code>FUN_0044d6d0</code>: supplied live backing now saves and clears byte <code>0x0067db2a</code>, performs the counted local display boundary, restores the byte, and records the conditional resume gate with byte <code>0x0067db2b</code>. The boot shell wires those bytes into state-<code>0x80</code> and state-<code>0x8c</code> radio ordering. Native coverage proves pause, restore and resume evidence. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
-<p><strong>Next:</strong> replacement-counter ownership, remaining queue producers, collision/contact ordering, pre-frame renderer/commentary ownership and deeper <code>FUN_0044d760</code> internals.</p>
+<h2>Latest update - team-indexed replacement counters in race shell (2026-12-12)</h2>
+<p>The M6 lane integrated oracle-backed replacement-counter ownership for state-<code>0x8c</code>. The counter is now the signed word at byte offset <code>team*0x62+8</code> in the session-team table based at oracle address <code>0x006515b0</code> (team zero uses <code>0x006515b8</code>), backed live by <code>session_team_records</code> and populated by the existing <code>FUN_004a5360</code> transport row initialization. Successful substitution decrements only the crashing car's team entry; the scalar input remains only as an isolated native-test fallback. The full gate also exposed a timing race in the existing mode-four executable test, which now explicitly waits for the tick-50 display evidence instead of assuming the message pump had caught up. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
+<p><strong>Next:</strong> remaining queue producers, collision/contact ordering, pre-frame renderer/commentary ownership, network transport internals, driver-value adjustment ownership and deeper spare-car allocation internals.</p>
 </div>
 
 <div class="position">
@@ -133,6 +133,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-12</td><td>Team-indexed state-<code>0x8c</code> replacement-counter ownership integrated against live oracle-layout session-team backing; mode-four executable evidence wait hardened</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>State-<code>0x8c</code> severe branch and queue-<code>0x17</code> production propagated and executable-proven in the bootable race shell</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Raw lap-wear pre-service display dispatch ordering integrated through reconstructed <code>FUN_00482840</code> in the bootable shell</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Incident-specific trouble-reason resource loading integrated for non-race radio ordering in the bootable shell</td></tr>

@@ -8074,6 +8074,45 @@ static void test_race_state_tick_state8c_dispatch(void) {
     CHECK(test_s16_at(cars[0],0x06)==0x8c && incident==0);
 }
 
+static void test_race_state_tick_state8c_team_counter_table(void) {
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t replacement[13*432];
+    uint8_t counter_table[13*0x62];
+    int16_t scalar_counter=3;
+    gpm2_race_state8c_in_t crash;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(replacement,0,sizeof(replacement));
+    memset(counter_table,0,sizeof(counter_table));
+    memset(&crash,0,sizeof(crash));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    test_put_s16(cars[0],0x06,0x8c);
+    test_put_s16(cars[0],0x62,9);
+    test_put_s16(cars[0],0x24,1);
+    cars[3][0x514]=9;
+    cars[4][0x514]=9;
+    cars[5][0x514]=8;
+    replacement[1*432+1*144+0x7a]=100;
+    test_put_s16(counter_table,1*0x62+8,3);
+    crash.session_mode=2;
+    crash.car_check_result=1;
+    crash.replacement_table=replacement;
+    crash.replacement_counter_word=&scalar_counter;
+    crash.replacement_counter_table=counter_table;
+    in.state8c=&crash;
+    gpm2_msvc_srand(&rng,3u);
+
+    CHECK(gpm2_race_car_state_tick(cars,0,0,0,0,0,&in,&rng,&out)==6);
+    CHECK(out.state8c.replacement_triggered==1);
+    CHECK(out.state8c.replacement_counter_writes==1);
+    CHECK(test_s16_at(counter_table,1*0x62+8)==2);
+    CHECK(scalar_counter==3);
+}
+
 static void test_race_state_tick_pit_swerve_then_offline(void) {
     static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
@@ -23790,6 +23829,7 @@ int main(void) {
     test_race_mode4_predispatch_maneuver();
     test_race_state8c_injury_severity();
     test_race_state_tick_state8c_dispatch();
+    test_race_state_tick_state8c_team_counter_table();
     test_race_state8c_timeout_step();
     test_race_state_tick_pit_swerve_then_offline();
     test_race_state_tick_pit_swerve_queue_context();

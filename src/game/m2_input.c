@@ -12185,6 +12185,7 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
     state8c_in.network_flags = gpm2_input.word66e508;
     state8c_in.replacement_table = &gpm2_input.seat_records[0][0][0];
+    state8c_in.replacement_counter_table = gpm2_input.session_team_records;
     state8c_in.substitution_ui_queue = gpm2_input.race_substitution_ui_queue;
     state8c_in.substitution_ui_count = &gpm2_input.race_substitution_ui_count;
     state8c_in.substitution_event_queue = gpm2_input.race_event_queue;

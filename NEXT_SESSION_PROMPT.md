@@ -1,16 +1,20 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: outer FIA popup state ownership.
+of code bytes). Latest verified slice: team-indexed replacement-counter
+ownership in the state-0x8c crash/substitution path.
 
 ## Current position
 
-- FIA local display composition now saves/clears/restores byte 0x0067db2a and
-  records the conditional resume gate with byte 0x0067db2b when live backing is
-  supplied; the shell wires both bytes into state-0x80/state-0x8c ordering.
-- FUN_0044d760 internals, network transport, replacement-counter ownership,
-  remaining queue producers, collision/contact ordering and pre-frame renderer
-  ownership remain open.
+- Replacement counters now use oracle layout team*0x62+8 in the session-team
+  table based at 0x006515b0, backed live by session_team_records and populated
+  by the existing FUN_004a5360 transport row initialization.
+- Native composition coverage proves successful substitution decrements only
+  the crashing car's team entry; the scalar input remains only an isolated
+  native-test fallback.
+- FUN_0044d760 internals, network transport, remaining queue producers,
+  collision/contact ordering, driver-value adjustment ownership, deeper spare
+  allocation and pre-frame renderer ownership remain open.
 
 ## Immediate next steps
 

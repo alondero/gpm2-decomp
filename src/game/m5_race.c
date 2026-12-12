@@ -3060,8 +3060,13 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
                     in->replacement_table[offset + 1] = 0xff;
                     out->replacement_table_writes++;
                 }
-                if (in->replacement_counter_word != 0 && in->replacement_table != 0) {
-                    if (*in->replacement_counter_word == 3 && in->cars_flat != 0) {
+                if ((in->replacement_counter_word != 0 || in->replacement_counter_table != 0) &&
+                    in->replacement_table != 0) {
+                    int16_t replacement_counter = in->replacement_counter_table != 0
+                        ? (int16_t)(in->replacement_counter_table[(int32_t)team_index * 0x62 + 8] |
+                                    ((uint16_t)in->replacement_counter_table[(int32_t)team_index * 0x62 + 9] << 8))
+                        : *in->replacement_counter_word;
+                    if (replacement_counter == 3 && in->cars_flat != 0) {
                         gpm2_race_replacement_scan_out_t scan;
                         const uint8_t (*scan_cars)[GPM2_RACE_CAR_RECORD_SIZE] =
                             (const uint8_t (*)[GPM2_RACE_CAR_RECORD_SIZE])in->cars_flat;
@@ -3088,7 +3093,14 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
                             int32_t entry_base = (int32_t)team_index * 432;
                             int32_t source = entry_base + scan.selected_seat * 144;
                             int32_t destination = entry_base + (int32_t)car[0x26] * 144;
-                            (*in->replacement_counter_word)--;
+                            if (in->replacement_counter_table != 0) {
+                                int32_t counter_offset = (int32_t)team_index * 0x62 + 8;
+                                uint16_t next_counter = (uint16_t)(replacement_counter - 1);
+                                in->replacement_counter_table[counter_offset] = (uint8_t)next_counter;
+                                in->replacement_counter_table[counter_offset + 1] = (uint8_t)(next_counter >> 8);
+                            } else {
+                                (*in->replacement_counter_word)--;
+                            }
                             out->replacement_counter_writes++;
                             memmove(in->replacement_table + destination,
                                     in->replacement_table + source, 0x90);
@@ -3127,7 +3139,7 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
                                                     2, team_index, 0, 0);
                         }
                     }
-                    else if (*in->replacement_counter_word != 3) {
+                    else if (replacement_counter != 3) {
                         out->replacement_no_spare_format_events++;
                         race_state8c_format_driver_message(
                             car, in, 0x2306, in->format_resource_2306, out);
