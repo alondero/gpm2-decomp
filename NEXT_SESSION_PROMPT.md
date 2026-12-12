@@ -1,39 +1,37 @@
 # Next session
 
-Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of game-code bytes). Latest verified slice: registration focus/restore ownership
-through FUN_004f50e0 and FUN_004f81f0.
+Match total: 804/2277 functions (35.31%; 8.02% of game-code bytes). The
+2026-12-12 tooling session added a Ghidra starter pipeline that makes byte
+matching far cheaper per function. Matching (M7) is the fastest route to the
+standalone game too: matched `src/match/` sources are what M6/M8 will compile.
 
-## Current position
+## Fast lane: finish Ghidra starters
 
-- Release-timeout FUN_004a8f30 composes small-window close, system-menu reset,
-  dumgame region update, registration, control creation, activation,
-  results-word write, capture and close/output tail in oracle order.
-- FUN_0044e0e0 now invokes genuine FUN_004f50e0(0) before FUN_0044e120 when
-  oracle-layout UI backing is present. Direct import correction: the operations
-  are SetWindowLongA, close message 0x112/0xf060, BringWindowToTop,
-  SetActiveWindow and FUN_004f81f0 restore; it is not window destruction.
-- Native coverage proves the exact events, owner clearing and restored state.
-  Executable evidence observes `control_registration44e0e0_focus result=1
-  setlong=1 closemsg=1 top=1 active=1`.
-- FUN_004f4b30 close scanning, release-field memory clearing, FUN_00411d80
-  dumgame decoding and FUN_00523130 system-menu reset remain integrated.
-- Still controlled: FUN_004f5250 device/font/memory release internals,
-  collision/contact ordering, network transport internals and most pre-frame
-  renderer/commentary ownership.
+1. If `build/match/starters/index.json` is missing (new clone), run
+   `python tools/match_ghidra.py` once (~15 minutes).
+2. `python tools/match.py next --closest` lists functions whose starters are
+   nearest to exact (105 at 90% or better, 259 at 80-90%).
+3. `python tools/match.py new 0x<va>` copies the starter; `diff` until EXACT.
+   Typical fixes are in "Fixing Ghidra starters" in `docs/MATCHING.md`:
+   dropped dead stores, copy-propagated reloads, comma-initialised `for`
+   loops and merged local arrays. Delete Ghidra-derived files that stay
+   partial after ten attempts; commit only EXACT ones.
+4. Run several workers in parallel on disjoint `--start` ranges (prompt in
+   `docs/MATCHING.md`); `tools/match.py` is safe for concurrent runs.
+5. When the same fix appears across many functions, add it as a rule in
+   `tools/match_ghidra.py`, check with `--measure`, and rerun the full pass.
 
-## Immediate next steps
+## M6 behavioural lane (user-directed earlier)
 
-1. Continue with collision/contact ordering, network transport internals,
-   remaining pre-frame renderer ownership, or FUN_004f5250 release internals.
-2. If choosing display work next, implement FUN_004f5250 release internals in
-   oracle order: FUN_0044e090 selects stock object dword 0x00717604 into
-   record+0x5546, deletes the previous object and deletes the device context;
-   then GlobalFree(record+0x554e), clears +0x554e/+0x554a,
-   DestroyWindow(record+0x0c), clears +0x08/+0x0c, then type dispatch. Write
-   native failing coverage first.
-3. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
-   controlled behavior. Leave the three analysis/ artifacts out.
-4. Before handoff run `python tools/verify.py --fast`, refresh PROGRESS.html with
-   `python tools/match.py status --progress-html`, update this file, commit and
-   push verified work.
+- Release-timeout FUN_004a8f30 composition, registration focus/restore via
+  FUN_004f50e0 and FUN_004f81f0 are integrated in `src/game/`.
+- Next M6 candidate: FUN_004f5250 release internals (FUN_0044e090 selects
+  stock object 0x00717604, deletes the previous object and device context,
+  GlobalFree(record+0x554e), DestroyWindow(record+0x0c), then type dispatch).
+  Write native failing coverage first.
+
+## Handoff
+
+Run `python tools/verify.py --fast`, refresh PROGRESS.html with
+`python tools/match.py status --progress-html`, replace this file, commit
+and push. Leave the three untracked `analysis/` artifacts out.

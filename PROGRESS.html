@@ -41,20 +41,20 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>705 of 2277 functions</strong> (6.32% of game code bytes); 712 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>804 of 2277 functions</strong> (8.02% of game code bytes); 811 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>705 / 2,277</strong>functions byte-exact<br><span class="meta">30.96% of oracle game functions</span><div class="bar"><div class="fill" style="width:30.96%"></div></div></div>
-  <div class="metric"><strong>79,803 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">6.32% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:6.32%"></div></div></div>
-  <div class="metric"><strong>1,565</strong>functions with no source yet</div>
+  <div class="metric"><strong>804 / 2,277</strong>functions byte-exact<br><span class="meta">35.31% of oracle game functions</span><div class="bar"><div class="fill" style="width:35.31%"></div></div></div>
+  <div class="metric"><strong>101,260 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">8.02% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:8.02%"></div></div></div>
+  <div class="metric"><strong>1,466</strong>functions with no source yet</div>
   <div class="metric"><strong>7</strong>parked partial functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - registration focus and restore ownership (2026-12-12)</h2>
-<p>The M6 lane corrected and integrated the oracle <code>FUN_004f50e0</code> slot-focus semantics inside <code>FUN_0044e0e0</code> registration. Active record backing now performs the popup close, top/active-window ordering, and genuine <code>FUN_004f81f0</code> UI-record restore before the control reset. Native coverage proves exact events and state mutation; executable evidence observes <code>setlong=1 closemsg=1 top=1 active=1</code> in the live release-timeout lane. No new oracle functions were byte-matched; the match total remains 705/2277 functions (30.96%; 6.32% of game-code bytes).</p>
+<h2>Latest update - Ghidra starter pipeline for byte matching (2026-12-12)</h2>
+<p>New <code>tools/match_ghidra.py</code> converts Ghidra pseudocode (now exported for all 2,277 functions, up from 556) into Visual C++ 2.0 source, keeps EXACT results and scores the rest as starters. Its first pass matched 96 functions outright; three top starters were then finished by hand in minutes, including the 3,079-byte <code>FUN_0043a250</code>. Total: 804/2277 functions (35.31%; 8.02% of game-code bytes). <code>tools/match.py</code> is now safe for parallel agents in one checkout. Next: work the <code>python tools/match.py next --closest</code> queue (105 starters at 90% or better) and run parallel workers.</p>
 </div>
 
 <div class="position">
@@ -62,7 +62,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 <ul>
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M6 — standalone faithful game</strong>, closing behavioral race-shell integration seams. Milestone M7 byte matching remains the long-term measurement lane.</li>
 <li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven; data layout and linking have not started.</li>
-<li><strong>Why the two percentages differ:</strong> many early matches were small helper functions, so 30.96% of functions are exact but they cover only 6.32% of code bytes. Large functions are now deliberately preferred.</li>
+<li><strong>Fastest lane (2026-12-12):</strong> Ghidra starters make byte matching far cheaper per function: <code>python tools/match.py next --closest</code> lists 105 functions whose starters already score 90% or better, and 259 more at 80-90%.</li>
+<li><strong>Why the two percentages differ:</strong> many early matches were small helper functions, so 35.31% of functions are exact but they cover only 8.02% of code bytes. Large functions are now deliberately preferred.</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> is active in the current lane. Its bootable shell remains valuable reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
@@ -92,7 +93,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <table>
 <tr><th>Phase</th><th>Name</th><th>Status</th><th>Exit criteria</th></tr>
 <tr class="done"><td>1</td><td>Compiler and matcher proof</td><td><span class="badge b-done">complete</span></td><td>Microsoft Visual C++ 2.0 identified; <code>tools/match.py</code> compiles candidate C and compares exact oracle bytes.</td></tr>
-<tr class="active"><td>2</td><td>Per-function byte matching</td><td><span class="badge b-active">active — 705/2,277 exact</span></td><td>Every game function in <code>0x00401000</code>-<code>0x00539887</code> has source under <code>src/match/</code> and reports EXACT.</td></tr>
+<tr class="active"><td>2</td><td>Per-function byte matching</td><td><span class="badge b-active">active — 804/2,277 exact</span></td><td>Every game function in <code>0x00401000</code>-<code>0x00539887</code> has source under <code>src/match/</code> and reports EXACT.</td></tr>
 <tr class="pending"><td>3</td><td>Initialized data reconstruction</td><td><span class="badge b-pending">pending</span></td><td>Initialized <code>.data</code> contents, ordering and storage layout reproduce the oracle.</td></tr>
 <tr class="pending"><td>4</td><td>Object order and original-linker build</td><td><span class="badge b-pending">pending</span></td><td>Matched objects are ordered and linked with the Visual C++ 2.0 linker.</td></tr>
 <tr class="pending"><td>5</td><td>Whole-image byte comparison</td><td><span class="badge b-pending">pending</span></td><td>The reconstructed executable image matches the oracle, with any unavoidable assembly fragments explicitly bounded.</td></tr>
@@ -101,10 +102,10 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>M7 phase 2 work queue — what comes next</h2>
 <table>
 <tr><th>Order</th><th>Work lane</th><th>Status</th><th>Concrete next targets</th></tr>
-<tr class="active"><td>1</td><td>Large low-branch interface/data initialization functions</td><td><span class="badge b-active">current lane</span></td><td>Scan unmatched 400-900 byte functions for straight-line UI/data initialization. Recommended candidates: <code>FUN_004db9d0</code> (800 bytes), <code>FUN_004da0b0</code> (784), <code>FUN_00451830</code> (582), <code>FUN_0047a5e0</code> (517).</td></tr>
+<tr class="active"><td>1</td><td>Ghidra starters nearest to exact</td><td><span class="badge b-active">current lane</span></td><td><code>python tools/match.py next --closest</code>, then <code>new</code> and <code>diff</code>; fix the remaining diff using “Fixing Ghidra starters” in <code>docs/MATCHING.md</code>. 105 starters score 90% or better; split address ranges across parallel workers.</td></tr>
 <tr class="pending"><td>2</td><td>Network lane and larger control-flow shapes</td><td><span class="badge b-pending">next</span></td><td><code>FUN_00522490</code>, <code>FUN_005242b0</code>, <code>FUN_00526520</code>, and large dialog procedure <code>FUN_00536840</code>. Skip <code>0x00539830</code>: the slice includes thunks.</td></tr>
 <tr class="pending"><td>3</td><td>Parked control-flow partials</td><td><span class="badge b-pending">optional revisit</span></td><td><code>FUN_00516ab0</code> 95.8%, <code>FUN_005134f0</code> 92.8%, <code>FUN_00401510</code> 96.8%, <code>FUN_00538e60</code> 88.3%, <code>FUN_00402590</code> 91.4%, <code>FUN_0044fe90</code> 82.1%, <code>FUN_0044ac50</code> 23.5%.</td></tr>
-<tr class="pending"><td>4</td><td>Matcher automation</td><td><span class="badge b-pending">continuous opportunity</span></td><td>Extend <code>tools/match_auto.py</code> only when the same simple instruction shape appears repeatedly. The latest automatic pass proposed and kept zero functions.</td></tr>
+<tr class="pending"><td>4</td><td>Matcher automation</td><td><span class="badge b-pending">continuous opportunity</span></td><td>Improve conversion rules in <code>tools/match_ghidra.py</code> (check with <code>--measure</code>) and rerun: each rule applies to every remaining function. First pass: 96 exact, 1,361 of 1,565 candidates compile.</td></tr>
 </table>
 
 <h2>Milestone M6 integration track — six parallel workstreams</h2>
@@ -122,7 +123,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>What has been done so far</h2>
 <ul>
 <li><strong>Evidence base:</strong> all 2,460 inventory entries byte-pinned; the pinned oracle is stable and the compiler/matcher loop is proven.</li>
-<li><strong>Byte-exact reconstruction:</strong> 705 oracle game functions already compile byte-exact with Visual C++ 2.0.</li>
+<li><strong>Byte-exact reconstruction:</strong> 804 oracle game functions already compile byte-exact with Visual C++ 2.0.</li>
 <li><strong>Compiler-shape knowledge:</strong> the project has a large catalog of proven Visual C++ 2.0 code-generation shapes in <code>docs/MATCHING.md</code>, including switches, jumps, indexing, comparisons, structure copies and dead-code artifacts.</li>
 <li><strong>Bootable shell:</strong> genuine boot order, career-options flow, Quick Start panels, main-interface toolbar, race-weekend paths, control system depth, qualifying ordering and many race/message/media slices are integrated as behavioral evidence.</li>
 <li><strong>Career and race reconstruction:</strong> finance, contracts, driver/team state, development, qualifying and large parts of race movement, incidents, pit behavior and message production are reconstructed in the behavioral track.</li>
@@ -132,6 +133,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-12</td><td>Ghidra starter pipeline: full pseudocode export, <code>tools/match_ghidra.py</code> (96 exact), <code>next --closest</code>, parallel-safe compiles; 99 new exact functions</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Registration FUN_004f50e0 popup-close/focus ordering and FUN_004f81f0 restore integrated with live backing</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Results-screen small-window close, dumgame region update and system-menu reset integrated inside FUN_004a8f30</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Results-screen activation ordering and live UI-record capture integrated inside FUN_004a8f30</td></tr>
