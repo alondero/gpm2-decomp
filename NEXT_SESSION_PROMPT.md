@@ -1,7 +1,7 @@
 # Next session
 
-Milestone 6 in progress. Match total 668/2277 functions (29.34%; 5.06% of code
-bytes). Last batch byte-matched the controlled car reposition and network race preparation helpers exactly. Parked:
+Milestone 6 in progress. Match total 669/2277 functions (29.38%; 5.09% of code
+bytes). Last batch byte-matched the 320-byte communication message processor exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
