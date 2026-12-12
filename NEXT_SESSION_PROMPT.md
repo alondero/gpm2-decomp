@@ -1,7 +1,7 @@
 # Next session
 
-Milestone 6 in progress. Match total 661/2277 functions (29.03%; 4.86% of code
-bytes). Last batch byte-matched the 309-byte network status menu helper exactly. Parked:
+Milestone 6 in progress. Match total 662/2277 functions (29.07%; 4.91% of code
+bytes). Last batch byte-matched the DDE error text and race position flashing helpers exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
