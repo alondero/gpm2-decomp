@@ -13056,7 +13056,7 @@ static void test_m6_control_registration44e120(void) {
     memset(&out, 0, sizeof(out));
     state.dword6dc704 = 0x12345678;
     CHECK(gpm2_control_registration_setup44e0e0(0x52c400, 0x52d820, 0x407550,
-                                                &state, &out) == 1);
+                                                &state, &out, 0) == 1);
     CHECK(out.screen_close_calls == 1 && out.registration_calls == 1);
     CHECK(out.tooltip_calls == 1 && out.close_helper_calls == 1);
     CHECK(state.dword717608 == 1 && state.byte690a04 == 0);
@@ -13074,6 +13074,35 @@ static void test_m6_control_registration44e120(void) {
     CHECK(state.control0_bottom == 0x13 && state.dword692fac == 0);
     CHECK(state.dword692f6c == 0x12345678);
     CHECK(state.dword6b741c == 0 && state.byte6e8ef0 == 0xb);
+
+    {
+        uint8_t records[GPM2_UI_RECORD_STRIDE];
+        gpm2_ui_state_t ui_state;
+        gpm2_control_registration44e0e0_window_in_t window;
+        memset(records, 0, sizeof(records));
+        memset(&ui_state, 0, sizeof(ui_state));
+        test_put_u32(records, 0x08, 1);
+        test_put_u32(records, 0x0c, 0xabc);
+        test_put_u32(records, 0x38, 39);
+        ui_state.field_715000 = 0x7777;
+        ui_state.field_6e5710 = 1;
+        ui_state.field_6973d4 = 0x5555;
+        memset(&window, 0, sizeof(window));
+        window.records = records;
+        window.record_count = 1;
+        window.ui_state = &ui_state;
+        memset(&state, 0x5a, sizeof(state));
+        memset(&out, 0, sizeof(out));
+        CHECK(gpm2_control_registration_setup44e0e0(0x52c400, 0x52d820, 0x407550,
+                                                    &state, &out, &window) == 1);
+        CHECK(out.window_destroy.focus_result == 1 && out.window_destroy.restore_result == 1);
+        CHECK(out.window_destroy.focus_events.set_window_long_calls == 1);
+        CHECK(out.window_destroy.focus_events.send_message_calls == 1);
+        CHECK(out.window_destroy.focus_events.bring_to_top_calls == 1);
+        CHECK(out.window_destroy.focus_events.set_active_calls == 1);
+        CHECK(ui_state.field_715000 == 0 && ui_state.window_index == 0 && ui_state.control_count == 39);
+        CHECK(out.registration_calls == 1 && state.dword717608 == 1);
+    }
 
     memset(&state, 0x5a, sizeof(state));
     memset(&out, 0, sizeof(out));
@@ -20300,11 +20329,27 @@ static void test_wave271_window_release(void){
 }
 
 static void test_wave270_window_destroy(void){
- gpm2_window_destroy_in_t in;gpm2_window_destroy_out_t out;memset(&in,0,sizeof(in));in.slot_valid=1;in.object=1;in.enabled=1;in.owner=1;in.peer=1;
- gpm2_window_destroy_deep(2,&in,&out);CHECK(out.owner_messages==2&&out.update_calls==1&&out.destroy_calls==1&&out.final_calls==1);
- in.owner=0;gpm2_window_destroy_deep(2,&in,&out);CHECK(out.owner_messages==0&&out.update_calls==1&&out.destroy_calls==1);
- in.owner=1;in.enabled=0;gpm2_window_destroy_deep(2,&in,&out);CHECK(out.owner_messages==0&&out.update_calls==0&&out.destroy_calls==0&&out.final_calls==0);
- in.enabled=1;gpm2_window_destroy_gate(-1,&in,&out);CHECK(out.forwarded==0&&out.destroy_calls==0);gpm2_window_destroy_gate(3,&in,&out);CHECK(out.forwarded==1);
+ gpm2_window_destroy_in_t in;gpm2_window_destroy_out_t out;
+ uint8_t records[3*GPM2_UI_RECORD_STRIDE];gpm2_ui_state_t state;int base=2*GPM2_UI_RECORD_STRIDE;
+ memset(&in,0,sizeof(in));memset(records,0,sizeof(records));memset(&state,0,sizeof(state));
+ test_put_u32(records,base+0x00,3);test_put_u32(records,base+0x08,1);test_put_u32(records,base+0x0c,0xabcd);
+ test_put_u32(records,base+0x18,0x55555555);test_put_u32(records,base+0x38,39);test_put_u32(records,base+0x3c,7);
+ state.field_715000=0x7777;state.field_6e5710=1;state.field_6973d4=0x5555;
+ in.records=records;in.record_count=3;in.ui_state=&state;
+ gpm2_window_destroy_deep(2,&in,&out);
+ CHECK(out.focus_result==1&&out.final_calls==1&&out.restore_result==1);
+ CHECK(out.focus_events.set_window_long_calls==1&&out.focus_events.set_window_long_hwnd==0x7777);
+ CHECK(out.focus_events.set_window_long_index==0xfffffffcu&&out.focus_events.set_window_long_value==0x5555);
+ CHECK(out.focus_events.send_message_calls==1&&out.focus_events.send_message_message==0x112&&out.focus_events.send_message_wparam==0xf060);
+ CHECK(out.focus_events.bring_to_top_calls==1&&out.focus_events.bring_to_top_hwnd==0xabcd);
+ CHECK(out.focus_events.set_active_calls==1&&out.focus_events.set_active_hwnd==0xabcd);
+ CHECK(state.field_715000==0&&state.window_index==2&&state.field_6909fc==0x55555555&&state.control_count==39&&state.focused_control==7);
+ memset(&in,0,sizeof(in));in.slot_valid=1;in.object=1;in.enabled=1;in.owner=1;in.peer=1;
+ gpm2_window_destroy_deep(2,&in,&out);
+ CHECK(out.focus_events.set_window_long_calls==1&&out.focus_events.send_message_calls==1&&out.focus_events.bring_to_top_calls==1&&out.focus_events.set_active_calls==1&&out.final_calls==1);
+ in.owner=0;gpm2_window_destroy_deep(2,&in,&out);CHECK(out.focus_events.set_window_long_calls==0&&out.focus_events.send_message_calls==0&&out.focus_events.bring_to_top_calls==1&&out.focus_events.set_active_calls==1);
+ in.owner=1;in.enabled=0;gpm2_window_destroy_deep(2,&in,&out);CHECK(out.focus_events.bring_to_top_calls==0&&out.focus_events.set_active_calls==0&&out.final_calls==0);
+ in.enabled=1;gpm2_window_destroy_gate(-1,&in,&out);CHECK(out.forwarded==0&&out.focus_events.set_active_calls==0);gpm2_window_destroy_gate(3,&in,&out);CHECK(out.forwarded==1);
  in.object=0;gpm2_window_destroy_gate(3,&in,&out);CHECK(out.forwarded==0);
 }
 

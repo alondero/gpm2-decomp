@@ -16387,12 +16387,34 @@ void gpm2_window_small_close(gpm2_window_small_out_t *out){
 }
 
 void gpm2_window_destroy_deep(uint32_t slot,const gpm2_window_destroy_in_t *in,gpm2_window_destroy_out_t *out){
- (void)slot;if(!in||!out)return;memset(out,0,sizeof(*out));if(!in->object||!in->enabled)return;
- if(in->owner&&in->peer)out->owner_messages=2;
- out->update_calls=1;out->destroy_calls=1;out->final_calls=1;
+ int32_t focus_result;
+ if(!in||!out)return;memset(out,0,sizeof(*out));
+ if(in->records!=0&&in->ui_state!=0&&in->record_count>0&&slot<(uint32_t)in->record_count){
+  focus_result=gpm2_ui_record_focus_window((int32_t)slot,in->records,in->record_count,in->ui_state,&out->focus_events);
+  out->focus_result=focus_result;
+  if(focus_result==1){out->final_calls=1;out->restore_result=1;}
+  return;
+ }
+ if(!in->object||!in->enabled)return;
+ if(in->owner&&in->peer){
+  out->focus_events.set_window_long_calls=1;out->focus_events.set_window_long_hwnd=in->owner;
+  out->focus_events.set_window_long_index=0xfffffffcu;
+  out->focus_events.send_message_calls=1;out->focus_events.send_message_hwnd=in->owner;
+  out->focus_events.send_message_message=0x112;out->focus_events.send_message_wparam=0xf060;
+ }
+ out->focus_events.bring_to_top_calls=1;out->focus_events.bring_to_top_hwnd=in->object;
+ out->focus_events.set_active_calls=1;out->focus_events.set_active_hwnd=in->object;
+ out->focus_result=1;out->final_calls=1;
 }
 void gpm2_window_destroy_gate(int32_t slot,const gpm2_window_destroy_in_t *in,gpm2_window_destroy_out_t *out){
- if(!in||!out)return;memset(out,0,sizeof(*out));if(slot<0||!in->object||!in->enabled)return;out->forwarded=1;
+ uint32_t object,enabled;
+ if(!in||!out)return;memset(out,0,sizeof(*out));if(slot<0)return;
+ object=in->object;enabled=in->enabled;
+ if(in->records!=0&&in->record_count>0&&slot<in->record_count){
+  const uint8_t *record=in->records+(uint32_t)slot*GPM2_UI_RECORD_STRIDE;
+  object=race_record_read_u32(record,0xc);enabled=race_record_read_u32(record,8);
+ }
+ if(!object||!enabled)return;out->forwarded=1;
 }
 
 void gpm2_window_release(uint32_t slot,const gpm2_window_release_in_t *in,gpm2_window_release_out_t *out){
@@ -22639,18 +22661,30 @@ int32_t gpm2_control_registration_setup44e0e0(uint32_t draw_callback,
                                               uint32_t action_callback,
                                               uint32_t fallback_callback,
                                               gpm2_control_registration44e120_state_t *state,
-                                              gpm2_control_registration44e120_out_t *out) {
+                                              gpm2_control_registration44e120_out_t *out,
+                                              const gpm2_control_registration44e0e0_window_in_t *window) {
     int32_t result;
+    gpm2_window_destroy_out_t destroy_out;
+    memset(&destroy_out, 0, sizeof(destroy_out));
     if (state == 0 || out == 0) {
         return -1;
     }
     state->dword717608 = 1;
+    if (window != 0) {
+        gpm2_window_destroy_in_t destroy_in;
+        memset(&destroy_in, 0, sizeof(destroy_in));
+        destroy_in.records = window->records;
+        destroy_in.record_count = window->record_count;
+        destroy_in.ui_state = window->ui_state;
+        gpm2_window_destroy_deep(0, &destroy_in, &destroy_out);
+    }
     result = gpm2_control_registration44e120(draw_callback, action_callback,
                                              fallback_callback, 1,
                                              state, out);
     if (result != 1) {
         return result;
     }
+    out->window_destroy = destroy_out;
     out->screen_close_calls = 1;
     out->registration_calls = 1;
     return 1;

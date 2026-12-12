@@ -6313,6 +6313,7 @@ def test_race_release_timeout_completion_uses_live_frame_backing(boot_exe):
         assert "scan=39" in first and "resultmsg=2" in first, first
         assert "cerase=0x44eb90" in first and "ceflags=" in first, first
         assert "backing=live" in first and "genuine=0x48b350-release-timeout" in first, first
+        assert any("control_registration44e0e0_focus result=1 setlong=1 closemsg=1 top=1 active=1" in line for line in lines), lines
         lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
         completion_index = max(index for index, line in enumerate(lines) if "race_release_timeout_completion" in line)
         tick_line = next((line for line in lines[completion_index + 1:] if "race_tick first=1" in line), None)

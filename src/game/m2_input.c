@@ -776,12 +776,19 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
     uint32_t oracle_draw = gpm2_input_oracle_function_address(draw_name);
     uint32_t oracle_action = gpm2_input_oracle_function_address(action_name);
     uint32_t oracle_fallback = gpm2_input_oracle_function_address(fallback_name);
+    gpm2_control_registration44e0e0_window_in_t registration_window;
     memset(&registration, 0, sizeof(registration));
+    memset(&registration_out, 0, sizeof(registration_out));
+    memset(&registration_window, 0, sizeof(registration_window));
+    registration_window.records = gpm2_input.ui_window_records;
+    registration_window.record_count = 7;
+    registration_window.ui_state = &gpm2_input.race_event_ui_state;
     registration.dword6dc704 = gpm2_input.dword6dc704;
     if ((close_timer1 != 0 &&
          gpm2_control_registration_setup44e0e0(oracle_draw, oracle_action,
                                                oracle_fallback,
-                                               &registration, &registration_out) == 1) ||
+                                               &registration, &registration_out,
+                                               &registration_window) == 1) ||
         (close_timer1 == 0 &&
          gpm2_control_registration44e120(oracle_draw, oracle_action,
                                          oracle_fallback, 0,
@@ -789,6 +796,14 @@ static void gpm2_input_control_init(gpm2_input_callback_t draw, const char *draw
         gpm2_input.control_registration44e120 = registration;
         gpm2_input.dword695f00 = registration.callback695f00;
         gpm2_input.dword717610 = registration.dword717610;
+    }
+    if (close_timer1 != 0 && registration_out.window_destroy.focus_result == 1) {
+        const gpm2_ui_window_focus_events_t *focus = &registration_out.window_destroy.focus_events;
+        gpm2_input_tracef("control_registration44e0e0_focus result=1 setlong=%u closemsg=%u top=%u active=%u genuine=FUN_004f50e0",
+                          (unsigned)focus->set_window_long_calls,
+                          (unsigned)focus->send_message_calls,
+                          (unsigned)focus->bring_to_top_calls,
+                          (unsigned)focus->set_active_calls);
     }
     memset(gpm2_input.controls, 0, sizeof(gpm2_input.controls));
     gpm2_input.control_count = 1;
@@ -11599,6 +11614,14 @@ static void gpm2_boot_results_control_registration44e0e0(uint32_t draw_callback,
     if (action_callback != 0x4aa050u || fallback_callback != 0x407550u) {
         gpm2_input_tracef("results_registration unexpected_callbacks controlled=1");
     }
+    {
+        const char *timeout_env = getenv("GPM2_BOOT_TEST_RELEASE_TIMEOUT");
+        if (timeout_env != 0 && timeout_env[0] != 0) {
+            gpm2_input.race_event_ui_state.field_715000 = 0x7777;
+            gpm2_input.race_event_ui_state.field_6e5710 = 1;
+            gpm2_input.race_event_ui_state.field_6973d4 = 0x5555;
+        }
+    }
     gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, draw_name,
                             gpm2_boot_qualifying_skip_results_action, "FUN_004aa050",
                             gpm2_input_noop, "FUN_00407550", 1);
@@ -11808,12 +11831,18 @@ static void gpm2_boot_race_tick(void) {
             gpm2_input.race_release_all_released = 5999;
             {
                 uint8_t *close_record = gpm2_input.ui_window_records + 2 * GPM2_UI_RECORD_STRIDE;
+                uint8_t *root_record = gpm2_input.ui_window_records;
                 close_record[0x00] = 1;
                 close_record[0x08] = 1;
                 close_record[0x0c] = 1;
+                root_record[0x08] = 1;
+                root_record[0x0c] = 1;
+                gpm2_input.race_event_ui_state.field_715000 = 0x7777;
+                gpm2_input.race_event_ui_state.field_6e5710 = 1;
+                gpm2_input.race_event_ui_state.field_6973d4 = 0x5555;
             }
             release_timeout_done = 1;
-            gpm2_input_tracef("race_test_release_timeout counter=5999 active_window_slot=2 controlled_input=1");
+            gpm2_input_tracef("race_test_release_timeout counter=5999 active_window_slot=2 root_window_slot=0 controlled_input=1");
         }
     }
     {

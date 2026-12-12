@@ -6397,8 +6397,8 @@ void gpm2_window_small_close(gpm2_window_small_out_t *out);
 void gpm2_window_small_one(uint32_t arg,gpm2_window_small_out_t *out);
 void gpm2_window_small_all(gpm2_window_small_out_t *out);
 void gpm2_window_small_scan(const uint32_t handles[8],uint32_t needle,gpm2_window_small_out_t *out);
-typedef struct{uint32_t slot_valid;uint32_t object;uint32_t enabled;uint32_t owner;uint32_t peer;}gpm2_window_destroy_in_t;
-typedef struct{uint32_t owner_messages;uint32_t update_calls;uint32_t destroy_calls;uint32_t final_calls;uint32_t forwarded;}gpm2_window_destroy_out_t;
+typedef struct{uint32_t slot_valid;uint32_t object;uint32_t enabled;uint32_t owner;uint32_t peer;const uint8_t *records;int32_t record_count;gpm2_ui_state_t *ui_state;}gpm2_window_destroy_in_t;
+typedef struct{int32_t focus_result;int32_t restore_result;gpm2_ui_window_focus_events_t focus_events;uint32_t final_calls;uint32_t forwarded;}gpm2_window_destroy_out_t;
 void gpm2_window_destroy_deep(uint32_t slot,const gpm2_window_destroy_in_t *in,gpm2_window_destroy_out_t *out);
 void gpm2_window_destroy_gate(int32_t slot,const gpm2_window_destroy_in_t *in,gpm2_window_destroy_out_t *out);
 typedef struct{uint32_t type;uint32_t special_active;uint8_t *records;int32_t record_count;}gpm2_window_release_in_t;
@@ -8234,10 +8234,17 @@ typedef struct {
 } gpm2_control_registration44e120_state_t;
 
 typedef struct {
+    const uint8_t *records;
+    int32_t record_count;
+    gpm2_ui_state_t *ui_state;
+} gpm2_control_registration44e0e0_window_in_t;
+
+typedef struct {
     int32_t screen_close_calls;
     int32_t registration_calls;
     int32_t tooltip_calls;
     int32_t close_helper_calls;
+    gpm2_window_destroy_out_t window_destroy;
 } gpm2_control_registration44e120_out_t;
 
 /* FUN_0044e120 and the byte-pinned FUN_0044e0e0 composition. The helper
@@ -8253,7 +8260,8 @@ int32_t gpm2_control_registration_setup44e0e0(uint32_t draw_callback,
                                               uint32_t action_callback,
                                               uint32_t fallback_callback,
                                               gpm2_control_registration44e120_state_t *state,
-                                              gpm2_control_registration44e120_out_t *out);
+                                              gpm2_control_registration44e120_out_t *out,
+                                              const gpm2_control_registration44e0e0_window_in_t *window);
 
 int32_t gpm2_control_state_reset44e120(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);
 int32_t gpm2_race_finish_menu4df680(const gpm2_wave357_in_t *in, gpm2_wave343_out_t *out);

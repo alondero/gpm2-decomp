@@ -53,8 +53,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - results-screen close, region and menu ownership (2026-12-12)</h2>
-<p>The M6 lane integrated the remaining oracle <code>FUN_004a8f30</code> prologue/epilogue helpers. Small-window close now scans slots zero through six and clears active release memory, <code>FUN_00411d80</code> reaches the genuine <code>dumgame.pcx</code> region decode path, and <code>FUN_00523130</code> invokes the real system-menu reset in the oracle initial/final positions. Native coverage proves ordering and memory mutation; executable evidence observes <code>wclose=4 region=1 menu=1</code> alongside activation and capture. No new oracle functions were byte-matched; the match total remains 705/2277 functions (30.96%; 6.32% of game-code bytes).</p>
+<h2>Latest update - registration focus and restore ownership (2026-12-12)</h2>
+<p>The M6 lane corrected and integrated the oracle <code>FUN_004f50e0</code> slot-focus semantics inside <code>FUN_0044e0e0</code> registration. Active record backing now performs the popup close, top/active-window ordering, and genuine <code>FUN_004f81f0</code> UI-record restore before the control reset. Native coverage proves exact events and state mutation; executable evidence observes <code>setlong=1 closemsg=1 top=1 active=1</code> in the live release-timeout lane. No new oracle functions were byte-matched; the match total remains 705/2277 functions (30.96%; 6.32% of game-code bytes).</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-12</td><td>Registration FUN_004f50e0 popup-close/focus ordering and FUN_004f81f0 restore integrated with live backing</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Results-screen small-window close, dumgame region update and system-menu reset integrated inside FUN_004a8f30</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Results-screen activation ordering and live UI-record capture integrated inside FUN_004a8f30</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Results-screen registration/reset and oracle control-table projection integrated before FUN_0044e240 creation</td></tr>
