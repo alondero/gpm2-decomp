@@ -1,7 +1,7 @@
 # Next session
 
-Milestone 6 in progress. Match total 578/2277 functions (25.38%; 3.43% of code
-bytes). Last session byte-matched five queue, drawing, mode, table and packet
+Milestone 6 in progress. Match total 583/2277 functions (25.60%; 3.50% of code
+bytes). Last session byte-matched five menu, record, scan, packet and COM
 functions exactly. Parked: FUN_00532960 97.3% (outer gate jumps directly to the
 epilogue; oracle targets the inner return trampoline), FUN_00402590 91.4%,
 FUN_00401510 96.8%, FUN_0046edc0 54.5%, FUN_0044ac50 23.5%, FUN_0044fe90
@@ -10,16 +10,16 @@ FUN_0050a740 81.5%.
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 190 --smallest`: 0x00523390 (166, system menu
-   enabling), 0x00516ca0 (167, record flag writing), 0x0052b420 (167, wrapping
-   table scan), 0x00506b90 (169, Packet setup helper), 0x00538390 (171, COM
-   single enumeration), then 0x005131c0/0x00528070. Skip 0x00539830: final
+   0x00500000 --max-bytes 190 --smallest`: 0x005131c0 (172, Presenter player
+   message step), 0x00528070 (174, mode event queue), 0x005226a0 (175, record
+   part pointer), 0x00533c90 (177, window text setup), 0x00537960 (177,
+   protocol row clearing), then 0x00538da0/0x00518b90. Skip 0x00539830: final
    slice includes thunks.
 2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
 3. Optional: retry FUN_00532960 outer-gate threading or FUN_00402590.
 ## Compiler-shape notes
 
-- A local struct can pin mixed scalar/array frame layout; explicit goto+label
+- Local structs can pin mixed scalar/array frame layout; explicit goto+label
   can preserve a threaded jump chain. More proven encodings are in docs/MATCHING.md.
 ## Guardrails
 

@@ -188,6 +188,11 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   oracle jumps directly to the common epilogue but still emits the structured
   branch's now-dead jump over an `else`, writing the direct `goto` reproduces both
   instructions. Unlocked `FUN_00532820`.
+- **Byte-scaled table arithmetic may feed an unaligned word write**. When the
+  oracle adds separately scaled byte and word indices directly to a byte base
+  before writing a word, declare the destination as bytes and cast the final
+  address to `short *`; a short-array subscript adds an unwanted scale. Unlocked
+  `FUN_00516ca0`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
