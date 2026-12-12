@@ -2565,6 +2565,8 @@ int32_t gpm2_race_ordering_message(int32_t car_index,
                     fia_in.packet_capacity = in->fia_packet_capacity;
                     fia_in.display_payload = in->fia_display_payload;
                     fia_in.display_payload_capacity = in->fia_display_payload_capacity;
+                    fia_in.popup_handle_715000 = in->fia_popup_handle_715000;
+                    fia_in.popup_window_proc_6973d4 = in->fia_popup_window_proc_6973d4;
                     fia_in.draw_state_67db2a = in->fia_draw_state_67db2a;
                     fia_in.draw_state_67db2b = in->fia_draw_state_67db2b;
                     if (gpm2_race_fia_message_step(in->fia_display_context,
@@ -2578,6 +2580,7 @@ int32_t gpm2_race_ordering_message(int32_t car_index,
                     out->fia_local_display_popup_events += fia_out.local_display_popup_events;
                     out->fia_local_display_popup_length = fia_out.local_display_popup_length;
                     out->fia_local_display_direct_events += fia_out.local_display_direct_events;
+                    out->fia_existing_popup_close_events += fia_out.existing_popup_close_events;
                     out->fia_local_display_pause_events += fia_out.local_display_pause_events;
                     out->fia_packet_length = fia_out.packet_length;
                 }
@@ -2738,6 +2741,43 @@ int32_t gpm2_race_fia_network_packet(uint8_t leading_byte,
     return 1;
 }
 
+static int32_t race_fia_local_display_dispatch(uint32_t display_context,
+                                                const char *first_text,
+                                                const char *second_text,
+                                                uint32_t display_flags,
+                                                const gpm2_race_fia_message_in_t *in,
+                                                gpm2_race_fia_message_out_t *out) {
+    if (in->popup_handle_715000 != 0 && *in->popup_handle_715000 != 0) {
+        out->existing_popup_close_events++;
+        out->existing_popup_handle = (int32_t)*in->popup_handle_715000;
+        out->existing_popup_proc_restore = in->popup_window_proc_6973d4 != 0 ? (int32_t)*in->popup_window_proc_6973d4 : 0;
+        out->existing_popup_close_message = 0x112;
+        out->existing_popup_close_wparam = 0xf060;
+        *in->popup_handle_715000 = 0;
+        out->existing_popup_handle_clears++;
+    }
+    if (in->network.state_57b2ee == 0 || (display_flags & 0x0fu) != 0u) {
+        if ((display_flags & 0x0fu) == 0u) out->local_display_direct_events++;
+        else out->local_display_dialog_events++;
+        return 1;
+    }
+    {
+        uint32_t first_length = (uint32_t)strlen(first_text);
+        uint32_t second_length = (uint32_t)strlen(second_text);
+        uint32_t payload_length = first_length + second_length + 2u;
+        out->local_display_popup_events++;
+        out->local_display_popup_context = (int32_t)display_context;
+        out->local_display_popup_message = 0x46b;
+        out->local_display_popup_length = (int32_t)payload_length;
+        if (in->display_payload != 0) {
+            if (payload_length > in->display_payload_capacity) return -3;
+            race_copy_c_string(in->display_payload, first_text);
+            race_copy_c_string(in->display_payload + first_length + 1u, second_text);
+        }
+    }
+    return 1;
+}
+
 int32_t gpm2_race_fia_message_step(uint32_t display_context,
                                    const char *first_text,
                                    const char *second_text,
@@ -2746,6 +2786,7 @@ int32_t gpm2_race_fia_message_step(uint32_t display_context,
                                    gpm2_race_fia_message_out_t *out) {
     gpm2_race_fia_network_out_t network_out;
     int32_t network_result;
+    int32_t display_result;
     if (first_text == 0 || second_text == 0 || in == 0 || out == 0) return -1;
     memset(out, 0, sizeof(*out));
     network_result = gpm2_race_fia_network_packet(
@@ -2759,64 +2800,24 @@ int32_t gpm2_race_fia_message_step(uint32_t display_context,
             out->packet_trailing_byte = (uint8_t)display_flags;
         }
     }
-    {
-        int32_t display_error = 0;
-        int32_t direct_display = 0;
-        if (in->network.state_57b2ee == 0 || (display_flags & 0x0fu) != 0u) {
-            direct_display = 1;
+    if (in->draw_state_67db2a != 0) {
+        uint8_t saved_draw_state = *in->draw_state_67db2a;
+        *in->draw_state_67db2a = 0;
+        out->local_display_pause_events++;
+        out->local_display_events++;
+        display_result = race_fia_local_display_dispatch(
+            display_context, first_text, second_text, display_flags, in, out);
+        *in->draw_state_67db2a = saved_draw_state;
+        out->local_display_restore_writes++;
+        if (in->draw_state_67db2b == 1u && saved_draw_state == 1u) {
+            out->local_display_resume_events++;
         }
-        if (in->draw_state_67db2a != 0) {
-            uint8_t saved_draw_state = *in->draw_state_67db2a;
-            *in->draw_state_67db2a = 0;
-            out->local_display_pause_events++;
-            out->local_display_events++;
-            if (direct_display) {
-                if ((display_flags & 0x0fu) == 0u) out->local_display_direct_events++;
-                else out->local_display_dialog_events++;
-            } else {
-                uint32_t first_length = (uint32_t)strlen(first_text);
-                uint32_t second_length = (uint32_t)strlen(second_text);
-                uint32_t payload_length = first_length + second_length + 2u;
-                out->local_display_popup_events++;
-                out->local_display_popup_context = (int32_t)display_context;
-                out->local_display_popup_message = 0x46b;
-                out->local_display_popup_length = (int32_t)payload_length;
-                if (in->display_payload != 0) {
-                    if (payload_length > in->display_payload_capacity) {
-                        display_error = -3;
-                    } else {
-                        race_copy_c_string(in->display_payload, first_text);
-                        race_copy_c_string(in->display_payload + first_length + 1u, second_text);
-                    }
-                }
-            }
-            *in->draw_state_67db2a = saved_draw_state;
-            out->local_display_restore_writes++;
-            if (in->draw_state_67db2b == 1u && saved_draw_state == 1u) {
-                out->local_display_resume_events++;
-            }
-            if (display_error < 0) return display_error;
-        } else {
-            out->local_display_events++;
-            if (direct_display) {
-                if ((display_flags & 0x0fu) == 0u) out->local_display_direct_events++;
-                else out->local_display_dialog_events++;
-            } else {
-                uint32_t first_length = (uint32_t)strlen(first_text);
-                uint32_t second_length = (uint32_t)strlen(second_text);
-                uint32_t payload_length = first_length + second_length + 2u;
-                out->local_display_popup_events++;
-                out->local_display_popup_context = (int32_t)display_context;
-                out->local_display_popup_message = 0x46b;
-                out->local_display_popup_length = (int32_t)payload_length;
-                if (in->display_payload != 0) {
-                    if (payload_length > in->display_payload_capacity) return -3;
-                    race_copy_c_string(in->display_payload, first_text);
-                    race_copy_c_string(in->display_payload + first_length + 1u, second_text);
-                }
-            }
-        }
+    } else {
+        out->local_display_events++;
+        display_result = race_fia_local_display_dispatch(
+            display_context, first_text, second_text, display_flags, in, out);
     }
+    if (display_result < 0) return display_result;
     return network_result < 0 ? network_result : 1;
 }
 
@@ -3019,6 +3020,8 @@ static void race_state8c_ordering_event(uint8_t *car,
         radio_in.fia_packet_capacity = in->radio_fia_packet_capacity;
         radio_in.fia_display_payload = in->radio_fia_display_payload;
         radio_in.fia_display_payload_capacity = in->radio_fia_display_payload_capacity;
+        radio_in.fia_popup_handle_715000 = in->radio_fia_popup_handle_715000;
+        radio_in.fia_popup_window_proc_6973d4 = in->radio_fia_popup_window_proc_6973d4;
         radio_in.fia_draw_state_67db2a = in->radio_fia_draw_state_67db2a;
         radio_in.fia_draw_state_67db2b = in->radio_fia_draw_state_67db2b;
         radio_in.prefix_format = in->format_resource_242d;
@@ -3332,6 +3335,7 @@ int32_t gpm2_race_pit_swerve_check(uint8_t *car,
         out->ordering_message_fia_popup_events += radio_out.fia_local_display_popup_events;
         out->ordering_message_fia_popup_length = radio_out.fia_local_display_popup_length;
         out->ordering_message_fia_direct_events += radio_out.fia_local_display_direct_events;
+        out->ordering_message_fia_existing_popup_close_events += radio_out.fia_existing_popup_close_events;
         out->ordering_message_fia_pause_events += radio_out.fia_local_display_pause_events;
     }
     if (*in->incident_byte == 0u) {
@@ -5764,6 +5768,7 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->pit_swerve_radio_fia_local_display_events += swerve_out.ordering_message_fia_local_display_events;
             out->pit_swerve_radio_fia_popup_events += swerve_out.ordering_message_fia_popup_events;
             out->pit_swerve_radio_fia_direct_events += swerve_out.ordering_message_fia_direct_events;
+            out->pit_swerve_radio_fia_existing_popup_close_events += swerve_out.ordering_message_fia_existing_popup_close_events;
             if (swerve_out.ordering_message_fia_popup_events != 0) {
                 out->pit_swerve_radio_fia_popup_length = swerve_out.ordering_message_fia_popup_length;
             }

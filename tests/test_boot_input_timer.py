@@ -5644,6 +5644,7 @@ def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
     env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
     env["GPM2_BOOT_TEST_PIT_SWERVE"] = "1"
     env["GPM2_BOOT_TEST_PIT_SWERVE_INCIDENT"] = "12"
+    env["GPM2_BOOT_TEST_FIA_EXISTING_POPUP"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -5669,6 +5670,7 @@ def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
         lines = wait_for_trace(TRACE, "race_pit_swerve_radio", process, timeout=5)
         radio = next(ln for ln in lines if "race_pit_swerve_radio" in ln)
         assert "fia=1 direct=1 popup=0" in radio, radio
+        assert "pxclose=1" in radio, radio
         assert "popuplen=" in radio and "backing=live" in radio, radio
     finally:
         if process.poll() is None:

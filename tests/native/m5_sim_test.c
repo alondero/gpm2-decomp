@@ -7430,6 +7430,8 @@ static void test_race_fia_message_step(void) {
     gpm2_race_fia_message_out_t out;
 
     uint8_t draw_state=1;
+    uint32_t popup_handle=0x4321;
+    uint32_t popup_proc=0x5678;
     memset(packet,0,sizeof(packet));
     memset(display_payload,0,sizeof(display_payload));
     memset(&in,0,sizeof(in));
@@ -7440,6 +7442,8 @@ static void test_race_fia_message_step(void) {
     in.packet_capacity=sizeof(packet);
     in.display_payload=display_payload;
     in.display_payload_capacity=sizeof(display_payload);
+    in.popup_handle_715000=&popup_handle;
+    in.popup_window_proc_6973d4=&popup_proc;
     CHECK(gpm2_race_fia_message_step(0x1234,"prefix","reason",0x120,&in,&out)==1);
     CHECK(out.network_send_events==1 && out.local_display_events==1);
     CHECK(out.network_type_code==0xfe && out.packet_trailing_byte==0x20);
@@ -7451,6 +7455,12 @@ static void test_race_fia_message_step(void) {
     CHECK(out.local_display_popup_context==0x1234);
     CHECK(out.local_display_popup_message==0x46b);
     CHECK(out.local_display_popup_length==14);
+    CHECK(out.existing_popup_close_events==1);
+    CHECK(out.existing_popup_handle==0x4321);
+    CHECK(out.existing_popup_proc_restore==0x5678);
+    CHECK(out.existing_popup_close_message==0x112);
+    CHECK(out.existing_popup_close_wparam==0xf060);
+    CHECK(out.existing_popup_handle_clears==1 && popup_handle==0);
     CHECK(memcmp(display_payload,"prefix",7)==0);
     CHECK(memcmp(display_payload+7,"reason",7)==0);
     CHECK(memcmp(packet+2,"prefix",7)==0);

@@ -12128,6 +12128,8 @@ static void gpm2_boot_race_tick(void) {
     post_ordering_in.fia_packet_capacity = sizeof(post_fia_packet);
     post_ordering_in.fia_display_payload = post_fia_display_payload;
     post_ordering_in.fia_display_payload_capacity = sizeof(post_fia_display_payload);
+    post_ordering_in.fia_popup_handle_715000 = &gpm2_input.race_event_ui_state.field_715000;
+    post_ordering_in.fia_popup_window_proc_6973d4 = &gpm2_input.race_event_ui_state.field_6973d4;
     post_ordering_in.fia_draw_state_67db2a = &gpm2_input.byte67db2a;
     post_ordering_in.fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
     post_ordering_in.prefix_format = post_prefix_resource242d[0] != 0 ? post_prefix_resource242d : 0;
@@ -12233,6 +12235,8 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.radio_fia_packet_capacity = sizeof(state8c_fia_packet);
     state8c_in.radio_fia_display_payload = state8c_fia_display_payload;
     state8c_in.radio_fia_display_payload_capacity = sizeof(state8c_fia_display_payload);
+    state8c_in.radio_fia_popup_handle_715000 = &gpm2_input.race_event_ui_state.field_715000;
+    state8c_in.radio_fia_popup_window_proc_6973d4 = &gpm2_input.race_event_ui_state.field_6973d4;
     state8c_in.radio_fia_draw_state_67db2a = &gpm2_input.byte67db2a;
     state8c_in.radio_fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
     state8c_in.radio_log = gpm2_input.race_radio_log646080;
@@ -12297,6 +12301,8 @@ static void gpm2_boot_race_tick(void) {
         incident_ordering_in.message_format = incident_message_format[0] != 0 ? incident_message_format : 0;
         incident_ordering_in.radio_log = gpm2_input.race_radio_log646080;
         incident_ordering_in.radio_position_word = &gpm2_input.race_radio_position67dbd4;
+        incident_ordering_in.fia_popup_handle_715000 = &gpm2_input.race_event_ui_state.field_715000;
+        incident_ordering_in.fia_popup_window_proc_6973d4 = &gpm2_input.race_event_ui_state.field_6973d4;
         incident_ordering_in.fia_draw_state_67db2a = &gpm2_input.byte67db2a;
         incident_ordering_in.fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
         memset(&raw_incident_context, 0, sizeof(raw_incident_context));
@@ -12591,6 +12597,13 @@ static void gpm2_boot_race_tick(void) {
                         gpm2_input.race_zero_flags[car_index] = (uint8_t)atoi(incident_env);
                     }
                 }
+                {
+                    const char *popup_env = getenv("GPM2_BOOT_TEST_FIA_EXISTING_POPUP");
+                    if (popup_env != 0 && popup_env[0] != 0) {
+                        gpm2_input.race_event_ui_state.field_715000 = 0x4321u;
+                        gpm2_input.race_event_ui_state.field_6973d4 = 0x5678u;
+                    }
+                }
                 pit_swerve_done = 1;
                 gpm2_input_tracef("race_test_pit_swerve car=%d incident=%u controlled_input=1",
                                   car_index, (unsigned)gpm2_input.race_zero_flags[car_index]);
@@ -12727,7 +12740,7 @@ static void gpm2_boot_race_tick(void) {
                                     (gpm2_input.race_cars[swerve_car][0x07] << 8)) : 0);
     }
     if (out.pit_swerve_radio_calls != 0) {
-        gpm2_input_tracef("race_pit_swerve_radio car=%d tick=%d kind=0x67 calls=%d appends=%d bytes=%d fia=%d direct=%d popup=%d popuplen=%d backing=live genuine=FUN_005126f0",
+        gpm2_input_tracef("race_pit_swerve_radio car=%d tick=%d kind=0x67 calls=%d appends=%d bytes=%d fia=%d direct=%d popup=%d popuplen=%d pxclose=%d backing=live genuine=FUN_005126f0",
                           out.pit_swerve_radio_car,
                           gpm2_input.race_tick_count + 1,
                           out.pit_swerve_radio_calls,
@@ -12736,7 +12749,8 @@ static void gpm2_boot_race_tick(void) {
                           out.pit_swerve_radio_fia_local_display_events,
                           out.pit_swerve_radio_fia_direct_events,
                           out.pit_swerve_radio_fia_popup_events,
-                          out.pit_swerve_radio_fia_popup_length);
+                          out.pit_swerve_radio_fia_popup_length,
+                          out.pit_swerve_radio_fia_existing_popup_close_events);
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",

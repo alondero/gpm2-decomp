@@ -547,6 +547,8 @@ typedef struct {
     uint32_t radio_fia_packet_capacity;
     uint8_t *radio_fia_display_payload;
     uint32_t radio_fia_display_payload_capacity;
+    uint32_t *radio_fia_popup_handle_715000;
+    const uint32_t *radio_fia_popup_window_proc_6973d4;
     uint8_t *radio_fia_draw_state_67db2a;
     uint8_t radio_fia_draw_state_67db2b;
     char *driver_message_buffer;
@@ -706,6 +708,8 @@ typedef struct {
     uint32_t packet_capacity;
     uint8_t *display_payload;
     uint32_t display_payload_capacity;
+    uint32_t *popup_handle_715000;
+    const uint32_t *popup_window_proc_6973d4;
     uint8_t *draw_state_67db2a;
     uint8_t draw_state_67db2b;
 } gpm2_race_fia_message_in_t;
@@ -725,6 +729,12 @@ typedef struct {
     int32_t local_display_popup_length;
     int32_t local_display_direct_events;
     int32_t local_display_dialog_events;
+    int32_t existing_popup_close_events;
+    int32_t existing_popup_handle;
+    int32_t existing_popup_proc_restore;
+    int32_t existing_popup_close_message;
+    int32_t existing_popup_close_wparam;
+    int32_t existing_popup_handle_clears;
 } gpm2_race_fia_message_out_t;
 
 typedef struct {
@@ -794,6 +804,8 @@ typedef struct {
     uint32_t fia_packet_capacity;
     uint8_t *fia_display_payload;
     uint32_t fia_display_payload_capacity;
+    uint32_t *fia_popup_handle_715000;
+    const uint32_t *fia_popup_window_proc_6973d4;
     uint8_t *fia_draw_state_67db2a;
     uint8_t fia_draw_state_67db2b;
     const char *prefix_format;
@@ -831,6 +843,7 @@ typedef struct {
     int32_t fia_local_display_popup_events;
     int32_t fia_local_display_popup_length;
     int32_t fia_local_display_direct_events;
+    int32_t fia_existing_popup_close_events;
     int32_t fia_local_display_pause_events;
     int32_t fia_packet_length;
     int32_t prefix_sent_writes;
@@ -942,6 +955,7 @@ typedef struct {
     int32_t ordering_message_fia_popup_events;
     int32_t ordering_message_fia_popup_length;
     int32_t ordering_message_fia_direct_events;
+    int32_t ordering_message_fia_existing_popup_close_events;
     int32_t ordering_message_fia_pause_events;
     int32_t service_events;
     int32_t service_reason;
@@ -4096,6 +4110,7 @@ typedef struct {
     int32_t pit_swerve_radio_fia_popup_events;
     int32_t pit_swerve_radio_fia_popup_length;
     int32_t pit_swerve_radio_fia_direct_events;
+    int32_t pit_swerve_radio_fia_existing_popup_close_events;
     int32_t pit_swerve_radio_car;
     int32_t pit_swerve_radio_bytes;
     int32_t state8c_timeout_events;

@@ -1,23 +1,21 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: live state-0x8c crash-substitution queue
-evidence.
+of code bytes). Latest verified slice: FIA existing-popup close ownership.
 
 ## Current position
 
-- Frame evidence now propagates successful substitution queue 0x18,
-  missing-replacement queue 0x19 and no-spare queue 0x0a. Executable practice
-  coverage uses narrow test-only crash placement plus random-seed selection,
-  then leaves the severity roll, replacement roll, substitution scan/copy and
-  queue append genuine. It proves q18=1 q0a=0 eventq=1 uiq=1.
-- FUN_0044d760 branch selection, crash display ordering, fuel capacity
-  scaling, replacement counters, severe queue-0x17 production, state-0x80
-  incident/radio production and network packet root dispatch are already
-  integrated in earlier M6 slices.
+- The FIA display path now owns the oracle popup-close prologue. Nonzero
+  dword-0x00715000 backing restores the 0x006973d4 procedure value, records
+  close message 0x112/0xf060, clears the handle, and only then performs the
+  direct/dialog/popup branch. Native coverage proves the mutation; executable
+  practice coverage injects only pre-existing backing and observes pxclose=1.
+- FUN_0044d760 branch selection, substitution queues, crash display ordering,
+  fuel capacity scaling, replacement counters, severe queue-0x17 production,
+  state-0x80 incident/radio production and network packet root dispatch are
+  already integrated in earlier M6 slices.
 - Collision/contact ordering, deeper spare allocation internals, network
-  transport, existing-popup close ownership and pre-frame renderer ownership
-  remain open.
+  transport and pre-frame renderer ownership remain open.
 
 ## Immediate next steps
 
