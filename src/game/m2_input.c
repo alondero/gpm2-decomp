@@ -10420,20 +10420,6 @@ static void gpm2_boot_race_screen_entry(void) {
  * track/tilemap integration slice. */
 static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *user);
 
-/* Oracle FUN_0048b350 active-car count at 0x48b63d-0x48b68b: scan the
- * session car bound word 0x66d26a and count cars whose participation byte
- * is below eight and whose state is not one of the five inactive states. */
-static int32_t gpm2_boot_race_active_car_count(void) {
-    gpm2_race_active_count_out_t out;
-    gpm2_race_count_active_cars(gpm2_input.race_cars,
-                                (int32_t)gpm2_input.word66d26a,
-                                &gpm2_input.word67d830,
-                                &gpm2_input.word67d82c,
-                                &gpm2_input.race_overtake_in_progress,
-                                &out);
-    return out.active_count;
-}
-
 static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t third);
 
 static void gpm2_boot_race_session_pause(void);
@@ -11965,7 +11951,7 @@ static void gpm2_boot_race_tick(void) {
     static uint8_t state8c_fia_packet[256];
     static uint8_t state8c_fia_display_payload[256];
     static int32_t post_collision_inputs_traced;
-    in.active_car_count = gpm2_boot_race_active_car_count();
+    in.active_car_count = gpm2_input.word67d82c;
     memset(&scan, 0, sizeof(scan));
     scan.session_mode = (uint8_t)gpm2_input.byte66dc37;
     scan.car_count = (int32_t)gpm2_input.word66d26a;
@@ -12472,6 +12458,9 @@ static void gpm2_boot_race_tick(void) {
     in.frame_entry_event_count_66d3a8 = &gpm2_input.dword66d3a8;
     in.frame_entry_command_count_66e50c = &gpm2_input.race_command_count66e50c;
     in.frame_entry_erase_hook = gpm2_boot_race_frame_erase_hook;
+    in.active_count_word_67d830 = &gpm2_input.word67d830;
+    in.active_count_copy_67d82c = &gpm2_input.word67d82c;
+    in.active_count_marker_638a32 = &gpm2_input.race_overtake_in_progress;
     in.release_rotation = &release_in;
     in.network_car_packet = &packet_in;
     in.qualifying_frame = &qualifying_frame_in;
@@ -12822,7 +12811,7 @@ static void gpm2_boot_race_tick(void) {
         int16_t secondpos = second >= 0 && second < GPM2_RACE_CAR_COUNT
             ? (int16_t)(gpm2_input.race_cars[second][0x04] | (gpm2_input.race_cars[second][0x05] << 8)) : -1;
         gpm2_input_tracef("race_frame_order active=%d sortedactive=%d swaps=%d first=%d firstpos=%d second=%d secondpos=%d count67d82c=%u overtake638a32=%u genuine=FUN_004abed0",
-                          in.active_car_count, out.frame_order_active_cars,
+                          out.active_count_value, out.frame_order_active_cars,
                           out.frame_order_swaps, first, firstpos, second, secondpos,
                           (unsigned)gpm2_input.word67d82c,
                           (unsigned)gpm2_input.race_overtake_in_progress);
@@ -12899,7 +12888,7 @@ static void gpm2_boot_race_tick(void) {
     }
     if (out.safety_stage_writes != 0) {
         gpm2_input_tracef("race_safety_deploy tick=%d active=%d stage=%d counter=%d genuine=0x48b6f7",
-                          gpm2_input.race_tick_count, in.active_car_count,
+                          gpm2_input.race_tick_count, out.active_count_value,
                           (int)gpm2_input.race_safety_stage,
                           gpm2_input.race_safety_counter);
     }

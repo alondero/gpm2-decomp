@@ -11280,6 +11280,94 @@ static void test_m6_network_packet_release_composition(void) {
     CHECK(out.network_weather_action_events == 0);
 }
 
+static void test_m6_frame_active_count_oracle_ordering(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_track_t track;
+    uint8_t controls[GPM2_RACE_TEAM_COUNT];
+    uint8_t crew_busy[16];
+    uint8_t team_records[GPM2_RACE_TEAM_COUNT * 0x62];
+    uint8_t team_order[16];
+    int16_t interval;
+    int16_t countdown;
+    int16_t current_team;
+    int16_t seat_phase;
+    int16_t order_index;
+    int16_t all_released;
+    int16_t order_words[GPM2_RACE_GRID_SLOTS];
+    uint8_t visited[GPM2_RACE_CAR_COUNT];
+    uint16_t active_word;
+    uint16_t copied_word;
+    uint8_t marker_byte;
+    gpm2_race_release_rotation_in_t release_in;
+    gpm2_race_frame_tick_in_t frame_in;
+    gpm2_race_frame_tick_out_t out;
+    gpm2_rng_t rng;
+    int32_t index;
+
+    memset(cars, 0, sizeof(cars));
+    memset(&track, 0, sizeof(track));
+    memset(controls, 0, sizeof(controls));
+    memset(crew_busy, 0, sizeof(crew_busy));
+    memset(team_records, 0, sizeof(team_records));
+    memset(team_order, 0, sizeof(team_order));
+    memset(visited, 0, sizeof(visited));
+    memset(&release_in, 0, sizeof(release_in));
+    memset(&frame_in, 0, sizeof(frame_in));
+    for (index = 0; index < GPM2_RACE_GRID_SLOTS; index++) {
+        order_words[index] = -1;
+    }
+    for (index = 8; index < GPM2_RACE_CAR_COUNT; index++) {
+        cars[index][0x514] = 8;
+    }
+    team_order[0] = 0;
+    track.pit_lane_length = 100;
+    track.pit_rows[20].x = 50;
+    track.pit_rows[20].y = 60;
+    track.pit_rows[20].heading = 3;
+    track.team_pitbox_positions[0] = 20;
+    interval = 5;
+    countdown = 0;
+    current_team = 0;
+    seat_phase = 1;
+    order_index = 0;
+    all_released = 0;
+    active_word = 99;
+    copied_word = 7;
+    marker_byte = 99;
+    release_in.interval = &interval;
+    release_in.countdown = &countdown;
+    release_in.current_team = &current_team;
+    release_in.seat_phase = &seat_phase;
+    release_in.order_index = &order_index;
+    release_in.all_released = &all_released;
+    release_in.team_order = team_order;
+    release_in.team_count = 1;
+    release_in.race_started = 1;
+    release_in.active_car_count = 8;
+    release_in.network_flags = 0;
+    release_in.track = &track;
+    release_in.focus_car = -1;
+    release_in.helper.team_control_bytes = controls;
+    release_in.helper.crew_busy = crew_busy;
+    release_in.helper.session_team_records = team_records;
+    release_in.helper.focus_car = -1;
+    frame_in.order_words = order_words;
+    frame_in.visited_bytes = visited;
+    frame_in.release_rotation = &release_in;
+    frame_in.active_count_word_67d830 = &active_word;
+    frame_in.active_count_copy_67d82c = &copied_word;
+    frame_in.active_count_marker_638a32 = &marker_byte;
+    gpm2_msvc_srand(&rng, 1u);
+
+    CHECK(gpm2_race_frame_tick(cars, 8, 2, &frame_in, &rng, &out) == 0);
+    CHECK(out.release_triggers == 1);
+    CHECK(out.active_count_scans == 1);
+    CHECK(out.active_count_value == 8);
+    CHECK(active_word == 8);
+    CHECK(copied_word == 8);
+    CHECK(marker_byte == 0);
+}
+
 static void test_m6_grid_order_case61(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t payload[4] = {2, 5, 3, 0};
@@ -24055,6 +24143,7 @@ int main(void) {
     test_race_mode4_pace_head();
     test_m6_network_car_packet4a9310();
     test_m6_network_packet_release_composition();
+    test_m6_frame_active_count_oracle_ordering();
     test_m6_qualifying_results_apply4877e0();
     test_m6_qualifying_frame_classify4a9060();
     test_m6_qualifying_event_producer528120();

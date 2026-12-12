@@ -5591,10 +5591,18 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
                              gpm2_race_frame_tick_out_t *out) {
     int32_t scan_count;
     int32_t scan_index;
+    int32_t active_car_count;
     memset(out, 0, sizeof(*out));
     if (cars == 0 || in == 0 || in->order_words == 0 || in->visited_bytes == 0) {
         return -1;
     }
+    if ((in->active_count_word_67d830 != 0 || in->active_count_copy_67d82c != 0 ||
+         in->active_count_marker_638a32 != 0) &&
+        (in->active_count_word_67d830 == 0 || in->active_count_copy_67d82c == 0 ||
+         in->active_count_marker_638a32 == 0)) {
+        return -1;
+    }
+    active_car_count = in->active_car_count;
     if (in->frame_entry_event_count_66d3a8 != 0) {
         gpm2_race_reset_dword_66d3a8(in->frame_entry_event_count_66d3a8);
         out->frame_entry_event_count_clears++;
@@ -5637,9 +5645,13 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
     }
     memset(in->visited_bytes, 0, GPM2_RACE_CAR_COUNT);
     if (in->release_rotation != 0) {
+        gpm2_race_release_rotation_in_t release_copy = *in->release_rotation;
         gpm2_race_release_rotation_out_t release_out;
+        if (in->active_count_copy_67d82c != 0) {
+            release_copy.active_car_count = *in->active_count_copy_67d82c;
+        }
         if (gpm2_race_release_rotation_tick(cars, session_kind,
-                                            in->release_rotation,
+                                            &release_copy,
                                             &release_out) < 0) {
             return -1;
         }
@@ -5683,6 +5695,19 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->release_team = release_out.release_team;
         out->release_car = release_out.last_positioned_car;
     }
+    if (in->active_count_word_67d830 != 0) {
+        gpm2_race_active_count_out_t active_out;
+        gpm2_race_count_active_cars(cars, car_count,
+                                    in->active_count_word_67d830,
+                                    in->active_count_copy_67d82c,
+                                    in->active_count_marker_638a32,
+                                    &active_out);
+        out->active_count_scans++;
+        out->active_count_value = active_out.active_count;
+        out->active_count_scanned_cars = active_out.scanned_cars;
+        out->active_count_marker_count = active_out.overtake_markers;
+        active_car_count = active_out.active_count;
+    }
     scan_count = session_kind == 5u ? GPM2_RACE_GRID_SLOTS : car_count;
     if (session_kind == 4u && in->safety_counter_dword != 0 &&
         in->safety_driver_index_words != 0 && in->driver_records != 0) {
@@ -5706,8 +5731,8 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->safety_commentary_events += safety_out.commentary_events;
     }
     if (session_kind == 5u && in->safety_stage_byte != 0 && !in->message_busy &&
-        in->active_car_count > 5 && (int8_t)*in->safety_stage_byte < 2) {
-        int32_t stale = in->active_car_count - 3;
+        active_car_count > 5 && (int8_t)*in->safety_stage_byte < 2) {
+        int32_t stale = active_car_count - 3;
         if (stale > 15) stale = 15;
         if (*in->safety_stage_byte == 0u) {
             int32_t roll = (gpm2_msvc_rand(rng) * 200) / 0x7fff;

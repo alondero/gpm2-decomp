@@ -1336,7 +1336,7 @@ def test_main_interface_dropdown_keyboard_down_enter_selects_row(boottrace_proce
     post_key(hwnd, WM_KEYDOWN, 0x28)
     wait_for_trace(TRACE, "panel_key_match index=9 type=22 key=16424", process)
     post_key(hwnd, WM_KEYUP, 0x28)
-    lines = wait_for_trace(TRACE, "main_interface_dropdown_key type=22 highlight=0", process)
+    lines = wait_for_trace(TRACE, "main_interface_dropdown_row_redraw row=0 arg=1 controlled=1", process)
     assert_ordered(
         lines,
         [
@@ -7476,10 +7476,11 @@ def test_car_menu_row3_navigation_cycles_stat_index(boottrace_process):
         ],
     )
 
+    cursor_restores = sum("control_cursor509e50 resource=0x7f00 result=1" in line for line in trace_lines(TRACE))
     post_mouse(hwnd, WM_MOUSEMOVE, 575, 265)
     post_mouse(hwnd, WM_LBUTTONDOWN, 575, 265)
     post_mouse(hwnd, WM_LBUTTONUP, 575, 265)
-    lines = wait_for_trace(TRACE, "car_menu_row3_navigate_redraw FUN_0044ea90 arg=0", process)
+    lines = wait_for_trace_count(TRACE, "control_cursor509e50 resource=0x7f00 result=1", cursor_restores + 1, process)
     assert_ordered(
         lines,
         [

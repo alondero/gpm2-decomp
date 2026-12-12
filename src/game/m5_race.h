@@ -3998,6 +3998,9 @@ typedef struct {
     int32_t pre_scan_stale_car_index;
     int32_t frame_order_sort_enabled; /* order_words has GPM2_RACE_GRID_SLOTS entries */
     int32_t active_car_count;
+    uint16_t *active_count_word_67d830;
+    uint16_t *active_count_copy_67d82c;
+    uint8_t *active_count_marker_638a32;
     int32_t message_busy;
     int32_t display_blocker;
     int32_t *safety_counter_dword;
@@ -4035,6 +4038,10 @@ typedef struct {
     int32_t frame_entry_erase_first_y;
     int32_t frame_entry_erase_width;
     int32_t frame_entry_erase_height;
+    int32_t active_count_scans;
+    int32_t active_count_value;
+    int32_t active_count_scanned_cars;
+    int32_t active_count_marker_count;
     int32_t frame_order_sorts;
     int32_t frame_order_active_cars;
     int32_t frame_order_swaps;

@@ -1,26 +1,28 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: state-0x8c component-damage allocation.
+of code bytes). Latest verified slice: frame active-count ordering ownership.
 
 ## Current position
 
-- Non-replacement state-0x8c crashes now consume the oracle component-damage
-  count/selection rolls, apply FUN_005115b0 availability and the FUN_0045b630
-  7/8 attribute-swap lookup, charge stock costs from oracle table 0x006b2254
-  against session-team spare-parts word team*0x62+0x0a, repair non-race
-  components when stock suffices, or retire/queue event 0x1a when it does not.
-  Executable practice evidence observes cdmg=1 cdcost=3 cdrep=1 cdins=0 q1a=0.
-- Frame-entry reset/erase ownership, FIA popup-close ownership, substitution
-  queues, crash display ordering, fuel scaling, replacement counters, severe
-  queue production, state-0x80 incident/radio production and network packet
-  root dispatch are already integrated.
-- Collision/contact ordering, network transport internals and remaining
-  pre-frame renderer/commentary ownership stay open.
+- Release rotation now consumes previous-frame copied active-count word
+  0x0067d82c, then the frame performs the oracle active-car scan after the
+  release slice, writes 0x0067d830, refreshes 0x0067d82c and overtake byte
+  0x00638a32, and uses that refreshed count for safety/order processing.
+  Native coverage proves the stale-copy gate; executable race evidence observes
+  active=26 count67d82c=26 overtake638a32=0.
+- State-0x8c component damage, frame-entry reset/erase ownership, FIA
+  popup-close ownership, substitution queues, crash display ordering, fuel
+  scaling, replacement counters, severe queue production, state-0x80
+  incident/radio production and network packet root dispatch are integrated.
+- Race-completion branches behind active-count zero, collision/contact
+  ordering, network transport internals and remaining pre-frame
+  renderer/commentary ownership stay open.
 
 ## Immediate next steps
 
-1. Pick the smallest unintegrated race-loop seam test-first.
+1. Pick the smallest unintegrated race-loop seam test-first; the active-count
+   zero race-completion branches are now a natural candidate.
 2. Use oracle evidence rather than widening test overrides.
 3. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
    controlled behavior.
