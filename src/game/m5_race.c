@@ -5977,6 +5977,12 @@ int32_t gpm2_race_results_screen_setup4a8f30(
     }
     out->registration_action = 0x4aa050u;
     out->registration_fallback = 0x407550u;
+    if (in->control_registration_hook != 0) {
+        in->control_registration_hook(out->registration_draw,
+                                      out->registration_action,
+                                      out->registration_fallback,
+                                      in->control_registration_user);
+    }
     out->control_create_events++;
     out->control_create_result = -1;
     out->control_create_args[0] = 2;

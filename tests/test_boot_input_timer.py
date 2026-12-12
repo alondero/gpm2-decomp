@@ -6307,7 +6307,7 @@ def test_race_release_timeout_completion_uses_live_frame_backing(boot_exe):
         assert "timer=2" in first and "screen=1" in first, first
         assert "fia=1" in first and "prepare=1" in first and "results=1" in first, first
         assert "seen=39" in first and "copy=1" in first and "reg=0x4a9420" in first, first
-        assert "create=1" in first and "ckey=0x400d" in first and "cindex=9999" not in first, first
+        assert "create=1" in first and "cindex=1" in first and "ckey=0x400d" in first, first
         assert "scan=39" in first and "resultmsg=2" in first, first
         assert "cerase=0x44eb90" in first and "ceflags=" in first, first
         assert "backing=live" in first and "genuine=0x48b350-release-timeout" in first, first

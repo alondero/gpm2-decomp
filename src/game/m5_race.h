@@ -4180,6 +4180,11 @@ typedef struct {
     uint32_t result_message_resource;
 } gpm2_race_results_output4ab0e0_out_t;
 
+typedef void (*gpm2_race_control_registration44e0e0_hook)(uint32_t draw_callback,
+                                                            uint32_t action_callback,
+                                                            uint32_t fallback_callback,
+                                                            void *user);
+
 typedef int32_t (*gpm2_race_control_create44e240_hook)(int32_t id,
                                                          const char *text,
                                                          int32_t x,
@@ -4201,6 +4206,8 @@ typedef struct {
     uint16_t *results_word_651b48;
     gpm2_race_control_create44e240_hook control_create_hook;
     void *control_create_user;
+    gpm2_race_control_registration44e0e0_hook control_registration_hook;
+    void *control_registration_user;
 } gpm2_race_results_screen_setup4a8f30_in_t;
 
 typedef struct {

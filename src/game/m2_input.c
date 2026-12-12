@@ -11566,6 +11566,25 @@ static void gpm2_boot_sync_control_flags_from_oracle_table(void) {
     }
 }
 
+static void gpm2_boot_qualifying_skip_results_action(void);
+
+static void gpm2_boot_results_control_registration44e0e0(uint32_t draw_callback,
+                                                         uint32_t action_callback,
+                                                         uint32_t fallback_callback,
+                                                         void *user) {
+    const char *draw_name = draw_callback == 0x4a9d50u ? "FUN_004a9d50" : "FUN_004a9420";
+    (void)user;
+    gpm2_input_tracef("results_registration FUN_0044e0e0 draw=0x%x action=0x%x fallback=0x%x genuine=1",
+                      draw_callback, action_callback, fallback_callback);
+    if (action_callback != 0x4aa050u || fallback_callback != 0x407550u) {
+        gpm2_input_tracef("results_registration unexpected_callbacks controlled=1");
+    }
+    gpm2_input_control_init(gpm2_boot_event_detail_draw_stub, draw_name,
+                            gpm2_boot_qualifying_skip_results_action, "FUN_004aa050",
+                            gpm2_input_noop, "FUN_00407550", 1);
+    gpm2_boot_sync_controls_to_oracle_table();
+}
+
 static int32_t gpm2_boot_results_control_create44e240(int32_t id,
                                                         const char *text,
                                                         int32_t x,
@@ -11580,6 +11599,7 @@ static int32_t gpm2_boot_results_control_create44e240(int32_t id,
     (void)user;
     index = gpm2_input_control_create_core(id, text, x, y, width_units,
                                            key, key_index, image, flags);
+    gpm2_boot_sync_controls_to_oracle_table();
     gpm2_input_tracef("results_control_create FUN_0044e240 index=%d id=%d x=%d y=%d width=%d key=0x%x keyindex=%d image=%d flags=0x%x genuine=1",
                       index, id, x, y, width_units, key, key_index, image, flags);
     return index;
@@ -12016,6 +12036,7 @@ static void gpm2_boot_race_tick(void) {
     mode2_results_setup_in.career_source_6be738 = &gpm2_input.dword6be738;
     mode2_results_setup_in.career_destination_6dc704 = &gpm2_input.dword6dc704;
     mode2_results_setup_in.control_create_hook = gpm2_boot_results_control_create44e240;
+    mode2_results_setup_in.control_registration_hook = gpm2_boot_results_control_registration44e0e0;
     mode2_results_forward_in.network_mode_57b2ee = gpm2_input.dword57b2ee;
     mode2_results_forward_in.network_secondary_57b2e6 = gpm2_input.dword57b2e6;
     mode2_results_forward_in.table = &gpm2_input.race_qualifying_table;
