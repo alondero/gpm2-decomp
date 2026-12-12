@@ -11514,6 +11514,96 @@ static void test_m6_frame_mode4_completion_oracle_ordering(void) {
     CHECK(context_depth == 1);
 }
 
+static void test_m6_frame_network_completion_precedes_session5(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    static uint8_t ui_records[7 * GPM2_UI_RECORD_STRIDE];
+    int16_t order_words[GPM2_RACE_GRID_SLOTS];
+    uint8_t visited[GPM2_RACE_CAR_COUNT];
+    uint16_t active_word;
+    uint16_t copied_word;
+    uint8_t marker_byte;
+    uint16_t flags;
+    uint32_t field66d3b8;
+    uint32_t field638cf4;
+    uint8_t context_depth;
+    int16_t first_finisher;
+    gpm2_race_frame_timer_stop_in_t timer_in;
+    gpm2_race_session5_completion_in_t session5_in;
+    gpm2_race_network_completion_in_t network_in;
+    gpm2_race_frame_tick_in_t frame_in;
+    gpm2_race_frame_tick_out_t out;
+    gpm2_ui_state_t ui_state;
+    gpm2_rng_t rng;
+    int32_t index;
+
+    memset(cars, 0, sizeof(cars));
+    memset(visited, 0, sizeof(visited));
+    memset(ui_records, 0, sizeof(ui_records));
+    memset(&ui_state, 0, sizeof(ui_state));
+    memset(&timer_in, 0, sizeof(timer_in));
+    memset(&session5_in, 0, sizeof(session5_in));
+    memset(&network_in, 0, sizeof(network_in));
+    memset(&frame_in, 0, sizeof(frame_in));
+    for (index = 0; index < GPM2_RACE_GRID_SLOTS; index++) {
+        order_words[index] = -1;
+    }
+    cars[0][0x06] = 0x8e;
+    active_word = 99;
+    copied_word = 99;
+    marker_byte = 99;
+    flags = 0x108;
+    field66d3b8 = 1;
+    field638cf4 = 0;
+    context_depth = 2;
+    first_finisher = 0;
+    ui_state.control_count = 2;
+    test_put_u32(ui_state.control_records, 0x3c, 3);
+    test_put_u32(ui_state.control_records, 0x40 + 0x3c, 3);
+    timer_in.flags_66e508 = &flags;
+    timer_in.field_66d3b8 = &field66d3b8;
+    timer_in.field_638cf4 = &field638cf4;
+    session5_in.flags_66e508 = &flags;
+    session5_in.context_depth_71b344 = &context_depth;
+    session5_in.timer_stop = &timer_in;
+    network_in.context_depth_71b344 = &context_depth;
+    network_in.timer_stop = &timer_in;
+    network_in.ui_state = &ui_state;
+    network_in.ui_records = ui_records;
+    network_in.ui_record_count = 7;
+    network_in.capture_index_71b33c = 1;
+    network_in.capture_value_713d40 = 0x5555;
+    frame_in.order_words = order_words;
+    frame_in.visited_bytes = visited;
+    frame_in.active_count_word_67d830 = &active_word;
+    frame_in.active_count_copy_67d82c = &copied_word;
+    frame_in.active_count_marker_638a32 = &marker_byte;
+    frame_in.first_finisher_word_64745c = &first_finisher;
+    frame_in.session5_completion = &session5_in;
+    frame_in.network_completion = &network_in;
+    frame_in.frame_order_sort_enabled = 1;
+    gpm2_msvc_srand(&rng, 1u);
+
+    CHECK(gpm2_race_frame_tick(cars, 1, 5, &frame_in, &rng, &out) == 0);
+    CHECK(out.active_count_scans == 1);
+    CHECK(out.active_count_value == 0);
+    CHECK(out.network_completion_events == 1);
+    CHECK(out.network_completion_fc400_calls == 1);
+    CHECK(out.network_completion_timer_stop_calls == 2);
+    CHECK(out.network_completion_control_flag_clears == 2);
+    CHECK(out.network_completion_capture_calls == 1);
+    CHECK(out.network_completion_context_depth_after == 1);
+    CHECK(out.session5_completion_events == 0);
+    CHECK(out.frame_order_sorts == 0);
+    CHECK(out.scanned_slots == 0);
+    CHECK(flags == 0x28);
+    CHECK(context_depth == 1);
+    CHECK(test_u32_at(ui_state.control_records, 0x3c) == 0);
+    CHECK(test_u32_at(ui_state.control_records, 0x40 + 0x3c) == 0);
+    CHECK(test_u32_at(ui_records, GPM2_UI_RECORD_STRIDE + 0x0c) == 0x5555);
+    CHECK(test_u32_at(ui_records, GPM2_UI_RECORD_STRIDE + 0x38) == 2);
+    CHECK(test_u32_at(ui_records, GPM2_UI_RECORD_STRIDE + 0x005c + 0x3c) == 0);
+}
+
 static void test_m6_grid_order_case61(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t payload[4] = {2, 5, 3, 0};
@@ -24292,6 +24382,7 @@ int main(void) {
     test_m6_frame_active_count_oracle_ordering();
     test_m6_frame_session5_completion_oracle_ordering();
     test_m6_frame_mode4_completion_oracle_ordering();
+    test_m6_frame_network_completion_precedes_session5();
     test_m6_qualifying_results_apply4877e0();
     test_m6_qualifying_frame_classify4a9060();
     test_m6_qualifying_event_producer528120();

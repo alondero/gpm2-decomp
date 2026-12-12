@@ -5644,6 +5644,68 @@ int32_t gpm2_race_mode4_completion_step(const gpm2_race_mode4_completion_in_t *i
     return 1;
 }
 
+int32_t gpm2_race_network_completion_step(
+    const gpm2_race_network_completion_in_t *in,
+    gpm2_race_frame_tick_out_t *out) {
+    uint16_t *flags;
+    uint32_t control_index;
+    uint32_t control_capacity;
+
+    if (in == 0 || out == 0 || in->context_depth_71b344 == 0 ||
+        in->timer_stop == 0 || in->timer_stop->flags_66e508 == 0 ||
+        in->ui_state == 0 || in->ui_records == 0 || in->ui_record_count <= 0) {
+        return -1;
+    }
+    control_capacity = GPM2_UI_CONTROL_TABLE_BYTES / 0x40u;
+    if (in->ui_state->control_count > control_capacity) {
+        return -1;
+    }
+    flags = in->timer_stop->flags_66e508;
+    out->network_completion_context_depth_before = *in->context_depth_71b344;
+    if (*in->context_depth_71b344 != 0) {
+        (*in->context_depth_71b344)--;
+    }
+    out->network_completion_context_depth_after = *in->context_depth_71b344;
+
+    out->network_completion_fc400_calls++;
+    out->network_completion_fc400_argument = 0;
+    out->network_completion_timer_stop_calls++;
+    {
+        gpm2_race_frame_timer_stop_out_t timer_out;
+        if (gpm2_race_frame_timer_stop(in->timer_stop, &timer_out) != 1) {
+            return -1;
+        }
+    }
+    *flags = (uint16_t)(*flags | 0x20u);
+    for (control_index = 0; control_index < in->ui_state->control_count; control_index++) {
+        uint8_t *record = in->ui_state->control_records + control_index * 0x40u;
+        uint32_t control_flags;
+        uint32_t cleared_flags;
+        memcpy(&control_flags, record + 0x3c, sizeof(control_flags));
+        cleared_flags = control_flags & 0xfffffffcu;
+        memcpy(record + 0x3c, &cleared_flags, sizeof(cleared_flags));
+        out->network_completion_control_flag_clears++;
+    }
+    if (gpm2_ui_record_capture((int32_t)in->capture_index_71b33c,
+                               in->capture_value_713d40,
+                               in->ui_records,
+                               in->ui_record_count,
+                               in->ui_state) != 1) {
+        return -1;
+    }
+    out->network_completion_capture_calls++;
+    out->network_completion_timer_stop_calls++;
+    {
+        gpm2_race_frame_timer_stop_out_t timer_out;
+        if (gpm2_race_frame_timer_stop(in->timer_stop, &timer_out) != 1) {
+            return -1;
+        }
+    }
+    out->network_completion_controlled_tail_events++;
+    out->network_completion_events++;
+    return 1;
+}
+
 int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                              int32_t car_count,
                              uint8_t session_kind,
@@ -5768,6 +5830,23 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->active_count_scanned_cars = active_out.scanned_cars;
         out->active_count_marker_count = active_out.overtake_markers;
         active_car_count = active_out.active_count;
+    }
+    if (in->network_completion != 0) {
+        out->network_completion_gate_reads++;
+        if (active_car_count == 0) {
+            const gpm2_race_frame_timer_stop_in_t *timer_stop =
+                in->network_completion->timer_stop;
+            if (timer_stop == 0 || timer_stop->flags_66e508 == 0) {
+                return -1;
+            }
+            if ((*timer_stop->flags_66e508 & 8u) != 0u) {
+                if (gpm2_race_network_completion_step(in->network_completion,
+                                                      out) < 0) {
+                    return -1;
+                }
+                return out->selected_cars;
+            }
+        }
     }
     if (session_kind == 5u && in->session5_completion != 0) {
         out->session5_completion_gate_reads++;

@@ -4030,6 +4030,16 @@ typedef struct {
 int32_t gpm2_race_mode4_completion_step(const gpm2_race_mode4_completion_in_t *in,
                                         gpm2_race_mode4_completion_out_t *out);
 
+typedef struct {
+    uint8_t *context_depth_71b344;
+    const struct gpm2_race_frame_timer_stop_in_s *timer_stop;
+    gpm2_ui_state_t *ui_state;
+    uint8_t *ui_records;
+    int32_t ui_record_count;
+    uint32_t capture_index_71b33c;
+    uint32_t capture_value_713d40;
+} gpm2_race_network_completion_in_t;
+
 typedef void (*gpm2_race_frame_erase_hook)(int32_t x, int32_t y,
                                            int32_t width, int32_t height,
                                            void *user);
@@ -4049,6 +4059,7 @@ typedef struct {
     int32_t active_car_count;
     int16_t *first_finisher_word_64745c;
     const gpm2_race_session5_completion_in_t *session5_completion;
+    const gpm2_race_network_completion_in_t *network_completion;
     const gpm2_race_mode4_completion_in_t *mode4_completion;
     uint16_t *active_count_word_67d830;
     uint16_t *active_count_copy_67d82c;
@@ -4097,6 +4108,16 @@ typedef struct {
     int32_t session5_completion_gate_reads;
     int32_t session5_completion_events;
     int32_t session5_completion_timer_stop_calls;
+    int32_t network_completion_gate_reads;
+    int32_t network_completion_events;
+    int32_t network_completion_fc400_calls;
+    int32_t network_completion_fc400_argument;
+    int32_t network_completion_timer_stop_calls;
+    int32_t network_completion_control_flag_clears;
+    int32_t network_completion_capture_calls;
+    int32_t network_completion_context_depth_before;
+    int32_t network_completion_context_depth_after;
+    int32_t network_completion_controlled_tail_events;
     int32_t session5_completion_weekend_launcher_events;
     uint8_t session5_completion_context_depth_after;
     int32_t session5_completion_early_returns;
@@ -4289,6 +4310,14 @@ typedef struct {
     int32_t tail_interactive_close_events;
     int32_t tail_interactive_menu_events;
 } gpm2_race_frame_tick_out_t;
+
+/* Zero-active-car network completion branch of FUN_0048b350. Oracle ordering
+   is FUN_004f8970 followed by FUN_004fc400(0). The implemented FUN_004fc400
+   head performs both FUN_00487760 calls, word 0x0066e508 bit 0x20,
+   stride-64 control flag clears and the FUN_004f7d80 capture; its remaining
+   tail is counted as a controlled boundary. */
+int32_t gpm2_race_network_completion_step(const gpm2_race_network_completion_in_t *in,
+                                          gpm2_race_frame_tick_out_t *out);
 
 int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                              int32_t car_count,

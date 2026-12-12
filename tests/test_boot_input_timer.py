@@ -6084,6 +6084,116 @@ def test_race_mode4_empty_field_completion_uses_live_frame_backing(boot_exe):
             except Exception:
                 process.kill()
 
+def test_race_frame_preserves_typed_control_flags_without_network_completion(boot_exe):
+    """Oracle-layout control-table projection must not erase typed control
+    flags during an ordinary race frame. The test seam only creates the same
+    flags/disabled divergence produced by FUN_00450010; frame execution is genuine."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_CONTROL_FLAG_PROBE"] = "1"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_control_projection_probe", process, timeout=10)
+        probe = next(ln for ln in lines if "race_control_projection_probe" in ln)
+        before = re.search(r"before=([0-9]+)", probe)
+        after = re.search(r"after=([0-9]+)", probe)
+        assert before and after and before.group(1) == "1", probe
+        assert after.group(1) == "1", probe
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
+def test_race_network_empty_field_completion_uses_live_frame_backing(boot_exe):
+    """A network-mode frame with no active cars must take the oracle network
+    completion branch before the session-five gate. The harness only forces
+    the empty field, network bit and initial depth; depth mutation, timer stops,
+    control-flag clearing, window capture and early return remain genuine composition."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_NETWORK_EMPTY_FIELD"] = "1"
+    env["GPM2_BOOT_TEST_WINDOW_DEPTH"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_network_completion", process, timeout=10)
+        first = next(ln for ln in lines if "race_network_completion" in ln)
+        import re
+        flags_match = re.search(r"flags=0x([0-9a-fA-F]+)", first)
+        assert flags_match is not None, first
+        flags_value = int(flags_match.group(1), 16)
+        assert "depth=1" in first, first
+        assert (flags_value & 0x28) == 0x28 and (flags_value & 0x100) == 0, first
+        assert "timer=2" in first and "fc400=1" in first, first
+        assert "ctlclear=" in first and "capture=1" in first, first
+        assert "backing=live" in first and "genuine=0x48b350-network-completion" in first, first
+        lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
+        completion_index = max(index for index, line in enumerate(lines) if "race_network_completion" in line)
+        tick_line = next((line for line in lines[completion_index + 1:] if "race_tick first=1" in line), None)
+        assert tick_line is not None, first
+        assert "scanned=0" in tick_line, tick_line
+        text = TRACE.read_text(encoding="latin-1")
+        assert "race_session5_completion" not in text
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
     """Mode-5 finish cascade: with the session-mode test seam forcing
     byte66dc37=5 (the genuine weekend progression to the race session
