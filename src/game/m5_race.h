@@ -3981,6 +3981,32 @@ int32_t gpm2_race_qualifying_event_producer528120(
     const gpm2_race_qualifying_event_in_t *in,
     gpm2_race_qualifying_event_out_t *out);
 
+struct gpm2_race_frame_timer_stop_in_s;
+
+typedef struct {
+    uint16_t *flags_66e508;
+    uint8_t *context_depth_71b344;
+    const struct gpm2_race_frame_timer_stop_in_s *timer_stop;
+} gpm2_race_session5_completion_in_t;
+
+typedef struct {
+    int32_t timer_stop_calls;
+    int32_t timer_stop_result;
+    int32_t network_end_writes;
+    int32_t context_depth_decrements;
+    uint8_t context_depth_after;
+    int32_t weekend_launcher_events;
+} gpm2_race_session5_completion_out_t;
+
+/* Session-five completion tail of FUN_0048b350. The oracle ordering is
+   FUN_00487760, word 0x0066e508 bit 0x20 set, FUN_004f8970 context-depth
+   decrement at byte 0x0071b344, then the FUN_0050bf00 weekend-launcher
+   registration boundary. The launcher body remains a counted controlled
+   boundary. Returns 1 for a valid controlled invocation and -1 for invalid
+   input or a failed timer stop. */
+int32_t gpm2_race_session5_completion_step(const gpm2_race_session5_completion_in_t *in,
+                                           gpm2_race_session5_completion_out_t *out);
+
 typedef void (*gpm2_race_frame_erase_hook)(int32_t x, int32_t y,
                                            int32_t width, int32_t height,
                                            void *user);
@@ -3998,6 +4024,8 @@ typedef struct {
     int32_t pre_scan_stale_car_index;
     int32_t frame_order_sort_enabled; /* order_words has GPM2_RACE_GRID_SLOTS entries */
     int32_t active_car_count;
+    int16_t *first_finisher_word_64745c;
+    const gpm2_race_session5_completion_in_t *session5_completion;
     uint16_t *active_count_word_67d830;
     uint16_t *active_count_copy_67d82c;
     uint8_t *active_count_marker_638a32;
@@ -4042,6 +4070,12 @@ typedef struct {
     int32_t active_count_value;
     int32_t active_count_scanned_cars;
     int32_t active_count_marker_count;
+    int32_t session5_completion_gate_reads;
+    int32_t session5_completion_events;
+    int32_t session5_completion_timer_stop_calls;
+    int32_t session5_completion_weekend_launcher_events;
+    uint8_t session5_completion_context_depth_after;
+    int32_t session5_completion_early_returns;
     int32_t frame_order_sorts;
     int32_t frame_order_active_cars;
     int32_t frame_order_swaps;
@@ -5065,7 +5099,7 @@ typedef struct{int32_t duplicate_scan_events;int32_t duplicate_skips;int32_t com
 
 typedef void (*gpm2_race_timer_stop_hook)(void *user);
 
-typedef struct {
+typedef struct gpm2_race_frame_timer_stop_in_s {
     uint16_t *flags_66e508;
     uint32_t *field_66d3b8;
     uint32_t *field_638cf4;

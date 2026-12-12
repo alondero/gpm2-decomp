@@ -422,6 +422,7 @@ typedef struct {
     uint16_t word66d250;
     uint8_t flagpics66d410[0x800];
     uint32_t dword71b33c;
+    uint8_t byte71b344;
     uint16_t word66d264;
     uint8_t byte66d1cd;
     uint8_t race_session_snapshot[GPM2_RACE_CAR_COUNT * 4];
@@ -10419,6 +10420,7 @@ static void gpm2_boot_race_screen_entry(void) {
  * arithmetic advance while the movement machinery awaits the
  * track/tilemap integration slice. */
 static int32_t gpm2_boot_race_pace_hook(uint8_t *car, int32_t car_index, void *user);
+static void gpm2_boot_race_weekend_launcher(void);
 
 static void gpm2_boot_formation_begin_5131c0(int32_t team, int32_t seat, int32_t third);
 
@@ -11693,6 +11695,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_player_arrival_in_t player_arrival_in;
     static gpm2_race_shutdown_flags_in_t shutdown_in;
     static gpm2_race_frame_timer_stop_in_t positive_timer_in;
+    static gpm2_race_session5_completion_in_t completion_in;
     static gpm2_race_player_message_notice_in_t positive_notice_in;
     static gpm2_race_player_message_in_t positive_message_in;
     static gpm2_race_positive_queue_branch_in_t positive_in;
@@ -11701,6 +11704,7 @@ static void gpm2_boot_race_tick(void) {
     static uint8_t positive_network_slots[4];
     memset(&shutdown_in, 0, sizeof(shutdown_in));
     memset(&positive_timer_in, 0, sizeof(positive_timer_in));
+    memset(&completion_in, 0, sizeof(completion_in));
     memset(&positive_notice_in, 0, sizeof(positive_notice_in));
     memset(&positive_message_in, 0, sizeof(positive_message_in));
     memset(&positive_in, 0, sizeof(positive_in));
@@ -11839,6 +11843,9 @@ static void gpm2_boot_race_tick(void) {
     positive_in.field_67d9d6 = (int16_t)gpm2_boot_message_mode_word();
     positive_in.network_mode = gpm2_input.dword57b2ee;
     positive_in.timer_stop = &positive_timer_in;
+    completion_in.flags_66e508 = &gpm2_input.word66e508;
+    completion_in.context_depth_71b344 = &gpm2_input.byte71b344;
+    completion_in.timer_stop = &positive_timer_in;
     positive_in.notice = &positive_notice_in;
     positive_in.message = &positive_message_in;
     tail_in.positive_branch = &positive_in;
@@ -12461,6 +12468,8 @@ static void gpm2_boot_race_tick(void) {
     in.active_count_word_67d830 = &gpm2_input.word67d830;
     in.active_count_copy_67d82c = &gpm2_input.word67d82c;
     in.active_count_marker_638a32 = &gpm2_input.race_overtake_in_progress;
+    in.first_finisher_word_64745c = &gpm2_input.word64745c;
+    in.session5_completion = &completion_in;
     in.release_rotation = &release_in;
     in.network_car_packet = &packet_in;
     in.qualifying_frame = &qualifying_frame_in;
@@ -12482,6 +12491,21 @@ static void gpm2_boot_race_tick(void) {
     in.driver_records = &gpm2_input.driver_records[0][0];
     in.driver_speed_in = &speed_in;
     minute_before = gpm2_input.race_minute_word;
+    {
+        const char *finisher_env = getenv("GPM2_BOOT_TEST_RACE_FIRST_FINISHER");
+        static int first_finisher_done;
+        if (finisher_env != 0 && finisher_env[0] != 0 && !first_finisher_done) {
+            const char *depth_env = getenv("GPM2_BOOT_TEST_WINDOW_DEPTH");
+            gpm2_input.word64745c = (int16_t)atoi(finisher_env);
+            if (depth_env != 0 && depth_env[0] != 0) {
+                gpm2_input.byte71b344 = (uint8_t)atoi(depth_env);
+            }
+            first_finisher_done = 1;
+            gpm2_input_tracef("race_test_first_finisher value=%d depth=%u controlled_input=1",
+                              (int)gpm2_input.word64745c,
+                              (unsigned)gpm2_input.byte71b344);
+        }
+    }
     {
         const char *pit_env = getenv("GPM2_BOOT_TEST_PLAYER_PIT");
         if (pit_env != 0 && pit_env[0] != 0 && !gpm2_input.race_test_player_pit_done) {
@@ -12778,6 +12802,17 @@ static void gpm2_boot_race_tick(void) {
                           out.pit_queue_last_car_index,
                           gpm2_input.race_tick_count + 1,
                           out.pit_queue_append_events);
+    }
+    if (out.session5_completion_events != 0) {
+        gpm2_input_tracef("race_session5_completion tick=%d first=%d active=%d depth=%u flags=0x%x timer=%d weekend=%d backing=live genuine=0x48b350-completion",
+                          gpm2_input.race_tick_count + 1,
+                          (int)gpm2_input.word64745c,
+                          out.active_count_value,
+                          (unsigned)gpm2_input.byte71b344,
+                          (unsigned)gpm2_input.word66e508,
+                          out.session5_completion_timer_stop_calls,
+                          out.session5_completion_weekend_launcher_events);
+        gpm2_boot_race_weekend_launcher();
     }
     if (out.tail_shutdown_close_events != 0) {
         gpm2_input_tracef("race_positive_shutdown tick=%d flags=%d close_timer=1 genuine=FUN_00487760",
@@ -17079,6 +17114,8 @@ static void gpm2_boot_race_weekend_body(void) {
 }
 
 static void gpm2_boot_race_weekend_launcher(void) {
+    gpm2_input.race_session_active = 0;
+    gpm2_input.race_session_started = 0;
     gpm2_input_tracef("race_weekend_launcher FUN_0050bf00 driver=FUN_004a2050 body=FUN_0050bf20");
     gpm2_boot_race_weekend_body();
 }

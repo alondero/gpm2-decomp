@@ -4838,9 +4838,10 @@ def test_weekend_session_type_progresses_across_sessions(boottrace_process):
 
 def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
     """Full progression evidence: ending sessions one through four in turn
-    advances byte66dc37 to five, and the fifth session then simulates with
-    genuine mode-five arithmetic - the session-mode byte feeding the tick
-    wiring comes from the progression itself, with no test seam."""
+    advances byte66dc37 to five. Because the compressed early session exits
+    leave every car without a qualifying time, the genuine race session starts
+    with no active cars and the oracle session-five completion branch fires
+    immediately instead of fabricating further race simulation."""
     import os
     import re
     process, hwnd = boottrace_process
@@ -4873,14 +4874,14 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
             "write_session_type inc byte66dc37=5",
         ],
     )
-    for _ in range(700):
+    for _ in range(10):
         post_key(hwnd, 0x113, 1)
-    wait_for_trace(TRACE, "race_progress minute=1", process, timeout=20)
+    lines = wait_for_trace(TRACE, "race_session5_completion", process, timeout=20)
+    completion = next(ln for ln in lines if "race_session5_completion" in ln)
+    assert "first=-1" in completion and "active=0" in completion, completion
     text = TRACE.read_text(encoding="latin-1")
-    progress = [ln for ln in text.splitlines() if "race_progress minute=" in ln]
-    assert progress, "the fifth session produced no sim progress"
-    mode5 = [ln for ln in progress if "mode=5" in ln]
-    assert mode5, f"no progress lines ran in mode five: {progress[-1] if progress else 'none'}"
+    assert "race_weekend_launcher FUN_0050bf00" in text
+    assert "post_session_screen FUN_004a77e0" in text
 
 
 def release_both_player_cars_input(process, hwnd):
@@ -5532,6 +5533,67 @@ def test_race_player_pitstop_queue_opens_player_message(boot_exe):
             except Exception:
                 process.kill()
 
+def test_race_session5_completion_uses_live_frame_backing(boot_exe):
+    """A first-finisher write in race mode must enter the oracle completion
+    tail before downstream frame scanning. The hook only seeds the first-
+    finisher word and initial window depth; timer-stop flags, context-depth
+    mutation, branch selection and early return remain genuine."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_RACE_FIRST_FINISHER"] = "0"
+    env["GPM2_BOOT_TEST_WINDOW_DEPTH"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_session5_completion", process, timeout=10)
+        first = next(ln for ln in lines if "race_session5_completion" in ln)
+        assert "first=0" in first and "depth=1" in first, first
+        assert "timer=1" in first and "weekend=1" in first, first
+        assert "backing=live" in first and "genuine=0x48b350-completion" in first, first
+        match = re.search(r"flags=0x([0-9a-fA-F]+)", first)
+        assert match, first
+        flags = int(match.group(1), 16)
+        assert flags & 0x20, first
+        assert not flags & 0x100, first
+        lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
+        completion_index = max(index for index, line in enumerate(lines) if "race_session5_completion" in line)
+        tick_line = next((line for line in lines[completion_index + 1:] if "race_tick first=1" in line), None)
+        assert tick_line is not None, first
+        assert "scanned=0" in tick_line, tick_line
+        assert any("post_session_screen FUN_004a77e0" in line for line in lines)
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
     """A stopped wreck must leave state 0x8c through the live terminal-crash
     inputs. GPM2_BOOT_TEST_CRASH8C only places one already-active car at the
@@ -6011,17 +6073,19 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         # is the first finish opportunity.
         for _ in range(4900):
             post_key(hwnd, 0x113, 1)
-        wait_for_trace(TRACE, "race_finish count=", process, timeout=25)
-        text = TRACE.read_text(encoding="latin-1")
-        lines = [ln for ln in text.splitlines() if "race_finish count=" in ln]
-        assert lines, "finish transition never fired"
-        first = lines[0]
+        lines = wait_for_trace(TRACE, "race_session5_completion", process, timeout=25)
+        completion_lines = [ln for ln in lines if "race_session5_completion" in ln]
+        assert completion_lines, "finish completion never fired"
+        first = completion_lines[0]
         import re
-        fincount = re.search(r"count=(\d+)", first)
-        assert fincount and int(fincount.group(1)) >= 1, f"no finisher counted: {first}"
-        assert "firststate=135" in first, (
-            f"first finisher did not freeze into state 0x87: {first}"
+        firstfin = re.search(r"first=(-?\d+)", first)
+        active = re.search(r"active=(\d+)", first)
+        assert firstfin and int(firstfin.group(1)) >= 0, f"no first finisher recorded: {first}"
+        assert active and int(active.group(1)) == 0, (
+            f"first-finisher cascade did not leave every car inactive: {first}"
         )
+        text = TRACE.read_text(encoding="latin-1")
+        assert "post_session_screen FUN_004a77e0" in text
         assert "race_stalled_restore result=1 scanned=39 restored=0 active=0 car=0 genuine=FUN_0051f690" in text
         assert "race_start_stalled_restore" in text
         assert "race_stall_producer" in text and "mode=5" in text and "history=" in text

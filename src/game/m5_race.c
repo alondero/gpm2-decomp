@@ -5583,6 +5583,36 @@ int32_t gpm2_race_frame_select_car(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_C
     return 1;
 }
 
+int32_t gpm2_race_session5_completion_step(const gpm2_race_session5_completion_in_t *in,
+                                           gpm2_race_session5_completion_out_t *out) {
+    int32_t timer_result;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->flags_66e508 == 0 ||
+        in->context_depth_71b344 == 0 || in->timer_stop == 0) {
+        return -1;
+    }
+    {
+        gpm2_race_frame_timer_stop_out_t timer_out;
+        timer_result = gpm2_race_frame_timer_stop(in->timer_stop, &timer_out);
+    }
+    out->timer_stop_calls = 1;
+    out->timer_stop_result = timer_result;
+    if (timer_result < 0) {
+        return -1;
+    }
+    *in->flags_66e508 = (uint16_t)(*in->flags_66e508 | 0x20u);
+    out->network_end_writes = 1;
+    if (*in->context_depth_71b344 != 0u) {
+        (*in->context_depth_71b344)--;
+        out->context_depth_decrements = 1;
+    }
+    out->context_depth_after = *in->context_depth_71b344;
+    out->weekend_launcher_events = 1;
+    return 1;
+}
+
 int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                              int32_t car_count,
                              uint8_t session_kind,
@@ -5707,6 +5737,28 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->active_count_scanned_cars = active_out.scanned_cars;
         out->active_count_marker_count = active_out.overtake_markers;
         active_car_count = active_out.active_count;
+    }
+    if (session_kind == 5u && in->session5_completion != 0) {
+        out->session5_completion_gate_reads++;
+        if (in->first_finisher_word_64745c == 0) {
+            return -1;
+        }
+        if (active_car_count == 0 || *in->first_finisher_word_64745c != -1) {
+            gpm2_race_session5_completion_out_t completion_out;
+            if (gpm2_race_session5_completion_step(in->session5_completion,
+                                                   &completion_out) < 0) {
+                return -1;
+            }
+            out->session5_completion_events++;
+            out->session5_completion_timer_stop_calls +=
+                completion_out.timer_stop_calls;
+            out->session5_completion_weekend_launcher_events +=
+                completion_out.weekend_launcher_events;
+            out->session5_completion_context_depth_after =
+                completion_out.context_depth_after;
+            out->session5_completion_early_returns++;
+            return out->selected_cars;
+        }
     }
     scan_count = session_kind == 5u ? GPM2_RACE_GRID_SLOTS : car_count;
     if (session_kind == 4u && in->safety_counter_dword != 0 &&
