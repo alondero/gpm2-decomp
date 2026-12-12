@@ -5385,6 +5385,14 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
         assert int(match.group(2)) >= 0 and int(match.group(3)) >= 0, first
         assert int(match.group(8)) >= 1, first
         assert "genuine_table=0x6b1ca0" in first
+        completion_lines = [ln for ln in lines if "qualifying_completion_write" in ln]
+        assert completion_lines, "qualifying lap completion did not write word 0x0064604c"
+        completion_first = completion_lines[0]
+        assert "writes=1" in completion_first and "copies=1" in completion_first, completion_first
+        assert "current=1" in completion_first and "season=1" in completion_first, completion_first
+        assert "drivers=3" in completion_first, completion_first
+        assert "word=1" in completion_first and "backing=live" in completion_first, completion_first
+        assert "genuine=FUN_004972e0" in completion_first, completion_first
         assert any("race_release tick=17 seat=0 team=1 car=3" in ln for ln in lines), lines[-80:]
         assert any("race_movement_threshold scalar=5761 trackword=1456 value=395" in ln for ln in lines)
     finally:

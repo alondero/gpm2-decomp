@@ -6060,6 +6060,17 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     int16_t first_finisher;
     gpm2_timing_table_t qualifying_table;
     gpm2_race_fastest_state_t fastest_state;
+    static uint8_t driver_meta[10 * 0xae];
+    static uint8_t normal_names[2 * 0x15];
+    static uint8_t fallback_names[0x15];
+    static uint8_t current_race_record[148];
+    static uint8_t qualifying_driver[32];
+    static uint8_t season_table[20 * 148];
+    static int16_t fixture_permutation[20];
+    int16_t qualifying_best_minute;
+    int16_t qualifying_best_second;
+    int16_t qualifying_best_millisecond;
+    uint16_t completion_word;
     gpm2_race_lap_completion_core_in_t core_in;
     gpm2_race_fastest_in_t fastest_in;
     gpm2_race_lap_finish_in_t finish_in;
@@ -6077,6 +6088,10 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     memset(&in, 0, sizeof(in));
     memset(&fastest_state, 0, sizeof(fastest_state));
     memset(&qualifying_table, 0, sizeof(qualifying_table));
+    qualifying_best_minute = 9999;
+    qualifying_best_second = 9999;
+    qualifying_best_millisecond = 9999;
+    completion_word = 0;
     finish_count = 0;
     first_finisher = -1;
     core_in.session_mode = 2;
@@ -6086,6 +6101,20 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     fastest_in.car_index = 0;
     fastest_in.state = &fastest_state;
     fastest_in.qualifying_table = &qualifying_table;
+    fastest_in.qualifying_best_minute_66d16e = &qualifying_best_minute;
+    fastest_in.qualifying_best_second_66d170 = &qualifying_best_second;
+    fastest_in.qualifying_best_millisecond_66d172 = &qualifying_best_millisecond;
+    fastest_in.completion_word_64604c = &completion_word;
+    fastest_in.interaction_word_66d40a = 1;
+    fastest_in.current_race_record_6ac440 = current_race_record;
+    fastest_in.qualifying_driver_66d174 = qualifying_driver;
+    fastest_in.season_table_6b65f0 = season_table;
+    fastest_in.season_table_capacity = sizeof(season_table);
+    fastest_in.fixture_permutation_69cf0e = fixture_permutation;
+    fastest_in.race_index_69eb24 = 0;
+    fastest_in.driver_records = driver_meta;
+    fastest_in.normal_driver_names = normal_names;
+    fastest_in.special_driver_names = fallback_names;
     finish_in.session_mode = 2;
     finish_in.finish_count = &finish_count;
     finish_in.first_finisher = &first_finisher;
@@ -6095,6 +6124,8 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     in.finish = &finish_in;
     in.rng = &rng;
     gpm2_msvc_srand(&rng, 1);
+    driver_meta[9 * 0xae] = 1;
+    strcpy((char *)normal_names + 0x15, "Driver One");
     cars[1][0x22] = 9;
     test_put_s16(cars[1], 0x1a, 1);
     test_put_s16(cars[1], 0x1e, 12);
@@ -6103,8 +6134,23 @@ static void test_wave14_compose_fastest_car_index_injected(void) {
     test_put_s16(cars[1], 0x4e6, 40);
     CHECK(gpm2_race_lap_completion_compose(cars, 1, &in, &out) >= 0);
     CHECK(out.fastest_detail.qualifying_insert_events == 1);
+    CHECK(out.fastest_detail.qualifying_completion_events == 1);
+    CHECK(out.fastest_detail.qualifying_completion_word_writes == 1);
+    CHECK(out.fastest_detail.qualifying_best_copies == 1);
+    CHECK(completion_word == 1);
+    CHECK(qualifying_best_minute == 1 && qualifying_best_second == 40 &&
+          qualifying_best_millisecond == 0);
+    CHECK(out.fastest_detail.qualifying_current_record_copies == 1);
+    CHECK(out.fastest_detail.qualifying_season_record_copies == 1);
+    CHECK(out.fastest_detail.qualifying_driver_copies == 3);
+    CHECK(current_race_record[0x5e] == 1 && current_race_record[0x60] == 40);
+    CHECK(strcmp((const char *)current_race_record + 0x64, "Driver One") == 0);
+    CHECK(strcmp((const char *)qualifying_driver, "Driver One") == 0);
+    CHECK(season_table[0x5e] == 1 && season_table[0x60] == 40);
+    CHECK(strcmp((const char *)season_table + 0x64, "Driver One") == 0);
     CHECK(qualifying_table.count == 1);
     CHECK(qualifying_table.records[0].car_index == 1);
+
 }
 
 static void test_wave14_lap_completion_compose(void) {

@@ -346,6 +346,10 @@ typedef struct {
     uint16_t word66d1ac;
     uint8_t byte66d3e0[32];
     uint16_t word64604c;
+    int16_t word66d16e;
+    int16_t word66d170;
+    int16_t word66d172;
+    uint8_t text66d174[32];
     uint8_t byte66d3b2;
     uint16_t word69d23c;
     uint16_t word66d262;
@@ -12571,6 +12575,21 @@ static void gpm2_boot_race_tick(void) {
             gpm2_input.byte66d40a == 0 && gpm2_boot_message_mode_word() == 0;
         lap_fastest_in.network_flags = gpm2_input.word66e508;
         lap_fastest_in.state = &gpm2_input.race_fastest_state;
+        lap_fastest_in.qualifying_best_minute_66d16e = &gpm2_input.word66d16e;
+        lap_fastest_in.qualifying_best_second_66d170 = &gpm2_input.word66d170;
+        lap_fastest_in.qualifying_best_millisecond_66d172 = &gpm2_input.word66d172;
+        lap_fastest_in.completion_word_64604c = &gpm2_input.word64604c;
+        lap_fastest_in.interaction_word_66d40a = (int16_t)gpm2_input.byte66d40a;
+        lap_fastest_in.network_mode_57b2ee = gpm2_input.dword57b2ee;
+        lap_fastest_in.current_race_record_6ac440 = gpm2_input.current_race_record;
+        lap_fastest_in.qualifying_driver_66d174 = gpm2_input.text66d174;
+        lap_fastest_in.season_table_6b65f0 = gpm2_input.season_table;
+        lap_fastest_in.season_table_capacity = sizeof(gpm2_input.season_table);
+        lap_fastest_in.fixture_permutation_69cf0e = gpm2_input.fixture_order;
+        lap_fastest_in.race_index_69eb24 = gpm2_input.word69eb24;
+        lap_fastest_in.driver_records = &gpm2_input.driver_records[0][0];
+        lap_fastest_in.normal_driver_names = (const uint8_t *)&gpm2_input.career_names.driver_names[0][0];
+        lap_fastest_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
         lap_fastest_in.raw_wear = &raw_wear_in;
         lap_fastest_in.qualifying_table = &gpm2_input.race_qualifying_table;
         memset(&lap_post_tail_source, 0, sizeof(lap_post_tail_source));
@@ -13262,6 +13281,20 @@ static void gpm2_boot_race_tick(void) {
                           (int)gpm2_input.race_safety_stage,
                           gpm2_input.race_safety_counter,
                           gpm2_input.race_safety_last_car);
+    }
+    if (out.qualifying_completion_events != 0) {
+        gpm2_input_tracef("qualifying_completion_write tick=%d events=%d writes=%d copies=%d current=%d season=%d drivers=%d word=%u best=%d/%d/%d backing=live genuine=FUN_004972e0",
+                          gpm2_input.race_tick_count,
+                          out.qualifying_completion_events,
+                          out.qualifying_completion_word_writes,
+                          out.qualifying_best_copies,
+                          out.qualifying_current_record_copies,
+                          out.qualifying_season_record_copies,
+                          out.qualifying_driver_copies,
+                          (unsigned)gpm2_input.word64604c,
+                          (int)gpm2_input.word66d16e,
+                          (int)gpm2_input.word66d170,
+                          (int)gpm2_input.word66d172);
     }
     if (out.qualifying_insert_events != 0) {
         int32_t row = out.qualifying_last_position;
@@ -17690,6 +17723,13 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
             (gpm2_input.dword57b2ee != 0 && gpm2_input.dword57b2e6 != 0)
                 ? (uint16_t)(gpm2_input.dword57b2e6 * 3u) : 0;
         gpm2_input.word64604c = 0;
+        gpm2_input.word66d16e = (int16_t)gpm2_le16_read(gpm2_input.current_race_record, 0x5e);
+        gpm2_input.word66d170 = (int16_t)gpm2_le16_read(gpm2_input.current_race_record, 0x60);
+        gpm2_input.word66d172 = (int16_t)gpm2_le16_read(gpm2_input.current_race_record, 0x62);
+        strncpy((char *)gpm2_input.text66d174,
+                (const char *)gpm2_input.current_race_record + 0x64,
+                sizeof(gpm2_input.text66d174) - 1);
+        gpm2_input.text66d174[sizeof(gpm2_input.text66d174) - 1] = 0;
         gpm2_input.word67d82c = 0;
         gpm2_input.dword54df34 = 0;
         gpm2_input.byte66d3b2 = 0;
