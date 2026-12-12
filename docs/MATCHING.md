@@ -129,6 +129,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   order of the `||` operands changes nothing. Writing the memory operand on
   the left (`arr[i] == param`) flips the emission order versus
   `param == arr[i]`. Observed on `FUN_00402590` (91.4% partial).
+- **Two indexed-memory operands can ignore written comparison order.** When the
+  preferred first load canonicalises second, write its index as `[0 + i]` (or
+  add zero to that side) to change the expression tree without extra bytes.
+  Unlocked `FUN_005130a0`.
 - **Assignment-as-loop-condition**: `while (buf[0] = *p++)` reproduces a direct
   positive conditional loop exit that `if (...) break` never emits. Unlocked
   `FUN_00403950` EXACT.
