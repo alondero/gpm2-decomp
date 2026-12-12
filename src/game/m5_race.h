@@ -4080,6 +4080,34 @@ int32_t gpm2_network_results_forward4ab2b0(
 #define GPM2_RACE_TEAM_RECORD_SLOTS 13
 
 typedef struct {
+    int32_t index;
+    int32_t repaint;
+    int8_t mode_byte_6e8ef0;
+    uint8_t *primary_records;
+    uint8_t *alternate_records;
+    uint32_t record_count;
+} gpm2_race_control_erase450270_in_t;
+
+typedef struct {
+    int32_t flag_writes;
+    uint32_t flags_after;
+    int32_t erase_helper;
+    int32_t rectangle_events;
+    int32_t x;
+    int32_t y;
+    int32_t width;
+    int32_t height;
+} gpm2_race_control_erase450270_out_t;
+
+/* FUN_00450270 control erase. The oracle reads stride-64 control geometry at
+   record offsets +4/+8/+0xc/+0x10, clears bit zero of flags at +0x3c, selects
+   FUN_00406830 for display mode ten and FUN_0044eb90 otherwise, then optionally
+   reaches FUN_0044d6a0 with width and height+2. Those callee bodies remain
+   controlled rectangle/redraw boundaries. */
+int32_t gpm2_race_control_erase450270(const gpm2_race_control_erase450270_in_t *in,
+                                      gpm2_race_control_erase450270_out_t *out);
+
+typedef struct {
     uint16_t *mode_word_61b262;
     uint32_t network_mode_57b2ee;
     uint16_t completion_word_64604c;
@@ -4087,10 +4115,14 @@ typedef struct {
     uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
     const uint8_t *team_records;
     const gpm2_network_results_forward4ab2b0_in_t *network_forward;
+    const gpm2_race_control_erase450270_in_t *control_erase;
 } gpm2_race_results_output4ab0e0_in_t;
 
 typedef struct {
     int32_t control_prepare_events;
+    int32_t control_erase_helper;
+    int32_t control_erase_rectangle_events;
+    uint32_t control_erase_flags_after;
     int32_t display_control_events;
     int32_t menu_events;
     int32_t row_forward_events;
@@ -4171,6 +4203,9 @@ typedef struct {
     int32_t results_output_car_scans;
     int32_t results_output_result_messages;
     int32_t results_output_mode_word_writes;
+    int32_t results_output_control_erase_helper;
+    int32_t results_output_control_erase_rectangle_events;
+    uint32_t results_output_control_erase_flags_after;
     int32_t results_word_writes;
 } gpm2_race_mode2_completion_out_t;
 
@@ -4193,6 +4228,9 @@ typedef struct {
     int32_t results_output_car_scans;
     int32_t results_output_result_messages;
     int32_t results_output_mode_word_writes;
+    int32_t results_output_control_erase_helper;
+    int32_t results_output_control_erase_rectangle_events;
+    uint32_t results_output_control_erase_flags_after;
     int32_t results_word_writes;
     int32_t session_complete_events;
 } gpm2_race_release_timeout_out_t;
@@ -4290,6 +4328,9 @@ typedef struct {
     int32_t mode2_completion_results_output_car_scans;
     int32_t mode2_completion_results_output_result_messages;
     int32_t mode2_completion_results_output_mode_word_writes;
+    int32_t mode2_completion_results_output_control_erase_helper;
+    int32_t mode2_completion_results_output_control_erase_rectangle_events;
+    uint32_t mode2_completion_results_output_control_erase_flags_after;
     int32_t mode2_completion_results_word_writes;
     uint8_t mode2_completion_context_depth_after;
     int32_t mode2_completion_early_returns;
@@ -4308,6 +4349,9 @@ typedef struct {
     int32_t release_timeout_completion_results_output_car_scans;
     int32_t release_timeout_completion_results_output_result_messages;
     int32_t release_timeout_completion_results_output_mode_word_writes;
+    int32_t release_timeout_completion_results_output_control_erase_helper;
+    int32_t release_timeout_completion_results_output_control_erase_rectangle_events;
+    uint32_t release_timeout_completion_results_output_control_erase_flags_after;
     int32_t release_timeout_completion_results_word_writes;
     int32_t release_timeout_completion_session_complete_events;
     uint8_t release_timeout_completion_context_depth_after;

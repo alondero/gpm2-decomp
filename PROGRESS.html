@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - network results packet construction (2026-12-12)</h2>
-<p>The M6 lane integrated <code>FUN_004ab2b0</code> inside the completion results output. In the primary-network/secondary-zero lane it now copies stride-26 timing rows into the oracle eight-byte network row layout, builds the count/weather/completion/scaled-time header, scales the first-row time by exactly 107/100, and forwards <code>count*8+8</code> bytes as type <code>0x1a</code>, recipient <code>0xfe</code> through reconstructed <code>FUN_00506c40</code>. Native coverage proves the exact payload bytes and recipient mask; transport internals and display helper internals remain controlled. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
-<p><strong>Next:</strong> the writer of word <code>0x0064604c</code>, collision/contact ordering, resource/format helper internals, renderer ownership and network transport internals.</p>
+<h2>Latest update - completion control erase semantics (2026-12-12)</h2>
+<p>The M6 lane deepened the completion results output by reconstructing <code>FUN_00450270</code> inside <code>FUN_004ab0e0</code>. The first control erase now reads oracle stride-64 geometry, clears flag bit zero at record <code>+0x3c</code>, selects <code>FUN_0044eb90</code> outside display mode ten or <code>FUN_00406830</code> in mode ten, and preserves the repaint rectangle ordering with height plus two. Native coverage proves the geometry, flag mutation and helper selection; executable completion evidence now carries <code>cerase=0x44eb90</code>. Results-screen control creation and display internals remain controlled. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
+<p><strong>Next:</strong> the writer of word <code>0x0064604c</code>, results-screen control creation, collision/contact ordering, resource/format helper internals, renderer ownership and network transport internals.</p>
 </div>
 
 <div class="position">
@@ -132,7 +132,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 
 <h2>Recently completed slices</h2>
 <table>
-<tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><th>Commit</th><th>Date</th><th>Slice</th></tr><tr><td><code>pending</code></td><td>2026-12-12</td><td>Completion control erase semantics integrated from FUN_00450270 oracle instructions</td></tr>
+
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Network results packet construction integrated from FUN_004ab2b0 oracle instructions</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Completion results-output scan, mode-word and controlled-team filtering integrated from FUN_004ab0e0 oracle instructions</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Completion display state ownership integrated for FUN_004a8f30 zero/copy/registration/result writes</td></tr>

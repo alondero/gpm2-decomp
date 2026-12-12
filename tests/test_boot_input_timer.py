@@ -6234,6 +6234,7 @@ def test_race_mode2_empty_field_completion_uses_live_frame_backing(boot_exe):
         assert "timer=2" in first and "screen=1" in first, first
         assert "fia=1" in first and "dialog=1" in first and "results=1" in first, first
         assert "scan=39" in first and "resultmsg=2" in first, first
+        assert "cerase=0x44eb90" in first and "ceflags=" in first, first
         assert "backing=live" in first and "genuine=0x48b350-mode2-completion" in first, first
         lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
         completion_index = max(index for index, line in enumerate(lines) if "race_mode2_completion" in line)
@@ -6294,6 +6295,7 @@ def test_race_release_timeout_completion_uses_live_frame_backing(boot_exe):
         assert "fia=1" in first and "prepare=1" in first and "results=1" in first, first
         assert "seen=39" in first and "copy=1" in first and "reg=0x4a9420" in first, first
         assert "scan=39" in first and "resultmsg=2" in first, first
+        assert "cerase=0x44eb90" in first and "ceflags=" in first, first
         assert "backing=live" in first and "genuine=0x48b350-release-timeout" in first, first
         lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
         completion_index = max(index for index, line in enumerate(lines) if "race_release_timeout_completion" in line)

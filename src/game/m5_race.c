@@ -5738,6 +5738,9 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
         out->results_output_car_scans = output_out.car_scans;
         out->results_output_result_messages = output_out.result_message_events;
         out->results_output_mode_word_writes = 1;
+        out->results_output_control_erase_helper = output_out.control_erase_helper;
+        out->results_output_control_erase_rectangle_events = output_out.control_erase_rectangle_events;
+        out->results_output_control_erase_flags_after = output_out.control_erase_flags_after;
     }
     *in->results_word_651b48 = 1;
     out->results_word_writes++;
@@ -5826,6 +5829,42 @@ int32_t gpm2_network_results_forward4ab2b0(
     return 1;
 }
 
+int32_t gpm2_race_control_erase450270(const gpm2_race_control_erase450270_in_t *in,
+                                      gpm2_race_control_erase450270_out_t *out) {
+    uint8_t *table;
+    uint8_t *record;
+    uint32_t flags;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->primary_records == 0 ||
+        in->index < 0 || (uint32_t)in->index >= in->record_count) {
+        return -1;
+    }
+    table = in->primary_records;
+    if (in->mode_byte_6e8ef0 == 10) {
+        if (in->alternate_records == 0) {
+            return -1;
+        }
+        table = in->alternate_records;
+    }
+    record = table + (uint32_t)in->index * 0x40u;
+    out->x = (int32_t)race_record_read_u32(record, 0x04);
+    out->y = (int32_t)race_record_read_u32(record, 0x08);
+    out->width = (int32_t)race_record_read_u32(record, 0x0c) - out->x;
+    out->height = (int32_t)race_record_read_u32(record, 0x10) - out->y;
+    flags = race_record_read_u32(record, 0x3c) & 0xfffffffeu;
+    race_record_write_u32(record, 0x3c, flags);
+    out->flag_writes++;
+    out->flags_after = flags;
+    out->erase_helper = in->mode_byte_6e8ef0 == 10 ? 0x406830 : 0x44eb90;
+    if (in->repaint != 0) {
+        out->height += 2;
+        out->rectangle_events++;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_results_output4ab0e0(
     const gpm2_race_results_output4ab0e0_in_t *in,
     gpm2_race_results_output4ab0e0_out_t *out) {
@@ -5841,6 +5880,18 @@ int32_t gpm2_race_results_output4ab0e0(
     }
 
     out->control_prepare_events++;
+    if (in->control_erase != 0) {
+        gpm2_race_control_erase450270_in_t erase_copy = *in->control_erase;
+        gpm2_race_control_erase450270_out_t erase_out;
+        erase_copy.index = 1;
+        erase_copy.repaint = 1;
+        if (gpm2_race_control_erase450270(&erase_copy, &erase_out) != 1) {
+            return -1;
+        }
+        out->control_erase_helper = erase_out.erase_helper;
+        out->control_erase_rectangle_events = erase_out.rectangle_events;
+        out->control_erase_flags_after = erase_out.flags_after;
+    }
     out->display_control_events++;
     *in->mode_word_61b262 = 5;
     if (in->network_mode_57b2ee == 0u) {
@@ -6040,6 +6091,9 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
             out->results_output_car_scans = output_out.car_scans;
             out->results_output_result_messages = output_out.result_message_events;
             out->results_output_mode_word_writes = 1;
+            out->results_output_control_erase_helper = output_out.control_erase_helper;
+            out->results_output_control_erase_rectangle_events = output_out.control_erase_rectangle_events;
+            out->results_output_control_erase_flags_after = output_out.control_erase_flags_after;
         }
         *in->results_word_651b48 = 1;
         out->results_word_writes++;
@@ -6266,6 +6320,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->release_timeout_completion_results_output_car_scans += timeout_out.results_output_car_scans;
             out->release_timeout_completion_results_output_result_messages += timeout_out.results_output_result_messages;
             out->release_timeout_completion_results_output_mode_word_writes += timeout_out.results_output_mode_word_writes;
+            out->release_timeout_completion_results_output_control_erase_helper = timeout_out.results_output_control_erase_helper;
+            out->release_timeout_completion_results_output_control_erase_rectangle_events += timeout_out.results_output_control_erase_rectangle_events;
+            out->release_timeout_completion_results_output_control_erase_flags_after = timeout_out.results_output_control_erase_flags_after;
             out->release_timeout_completion_results_word_writes += timeout_out.results_word_writes;
             out->release_timeout_completion_session_complete_events += timeout_out.session_complete_events;
             out->release_timeout_completion_context_depth_after = timeout_out.context_depth_after;
@@ -6324,6 +6381,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->mode2_completion_results_output_car_scans += completion_out.results_output_car_scans;
             out->mode2_completion_results_output_result_messages += completion_out.results_output_result_messages;
             out->mode2_completion_results_output_mode_word_writes += completion_out.results_output_mode_word_writes;
+            out->mode2_completion_results_output_control_erase_helper = completion_out.results_output_control_erase_helper;
+            out->mode2_completion_results_output_control_erase_rectangle_events += completion_out.results_output_control_erase_rectangle_events;
+            out->mode2_completion_results_output_control_erase_flags_after = completion_out.results_output_control_erase_flags_after;
             out->mode2_completion_results_word_writes += completion_out.results_word_writes;
             out->mode2_completion_context_depth_after = completion_out.context_depth_after;
             out->mode2_completion_early_returns++;

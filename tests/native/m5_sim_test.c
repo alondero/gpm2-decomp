@@ -11936,11 +11936,13 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
 static void test_m6_results_output4ab0e0_oracle_ordering(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t team_records[GPM2_RACE_TEAM_RECORD_SLOTS][GPM2_TEAM_RECORD_BYTES];
+    static uint8_t control_records[64 * 0x40];
     uint16_t mode_word;
     uint16_t completion_word;
     uint8_t draw_state;
     gpm2_timing_table_t forward_table;
     gpm2_network_results_forward4ab2b0_in_t forward_in;
+    gpm2_race_control_erase450270_in_t control_erase_in;
     gpm2_race_results_output4ab0e0_in_t in;
     gpm2_race_results_output4ab0e0_out_t out;
 
@@ -11948,7 +11950,18 @@ static void test_m6_results_output4ab0e0_oracle_ordering(void) {
     memset(team_records, 0, sizeof(team_records));
     gpm2_timing_table_reset(&forward_table);
     memset(&forward_in, 0, sizeof(forward_in));
+    memset(&control_erase_in, 0, sizeof(control_erase_in));
     memset(&in, 0, sizeof(in));
+    memset(control_records, 0, sizeof(control_records));
+    test_put_u32(control_records + 0x40, 0x04, 10);
+    test_put_u32(control_records + 0x40, 0x08, 20);
+    test_put_u32(control_records + 0x40, 0x0c, 30);
+    test_put_u32(control_records + 0x40, 0x10, 50);
+    test_put_u32(control_records + 0x40, 0x3c, 3);
+    control_erase_in.mode_byte_6e8ef0 = 11;
+    control_erase_in.primary_records = control_records;
+    control_erase_in.alternate_records = control_records;
+    control_erase_in.record_count = 64;
     forward_in.table = &forward_table;
     cars[2][0x514] = 7;
     cars[3][0x514] = 8;
@@ -11968,11 +11981,16 @@ static void test_m6_results_output4ab0e0_oracle_ordering(void) {
     in.cars = cars;
     in.team_records = (const uint8_t *)team_records;
     in.network_forward = &forward_in;
+    in.control_erase = &control_erase_in;
 
     CHECK(gpm2_race_results_output4ab0e0(&in, &out) == 1);
     CHECK(mode_word == 5);
     CHECK(draw_state == 0);
     CHECK(out.control_prepare_events == 1);
+    CHECK(out.control_erase_helper == 0x44eb90);
+    CHECK(out.control_erase_rectangle_events == 1);
+    CHECK(out.control_erase_flags_after == 2);
+    CHECK(test_u32_at(control_records + 0x40, 0x3c) == 2);
     CHECK(out.display_control_events == 1);
     CHECK(out.menu_events == 1);
     CHECK(out.row_forward_events == 1);
@@ -11984,6 +12002,7 @@ static void test_m6_results_output4ab0e0_oracle_ordering(void) {
     CHECK(out.result_message_first_car == 2);
     CHECK(out.result_message_resource == 0x3b9a);
 
+    test_put_u32(control_records + 0x40, 0x3c, 3);
     mode_word = 1;
     draw_state = 1;
     in.network_mode_57b2ee = 0x63;
@@ -11994,6 +12013,7 @@ static void test_m6_results_output4ab0e0_oracle_ordering(void) {
     CHECK(out.fia_message_events == 0);
     CHECK(out.result_message_events == 1);
 
+    test_put_u32(control_records + 0x40, 0x3c, 3);
     mode_word = 1;
     draw_state = 1;
     in.network_mode_57b2ee = 0;
@@ -12063,6 +12083,50 @@ static void test_m6_network_results_forward4ab2b0_oracle_payload(void) {
     in.network_secondary_57b2e6 = 1;
     CHECK(gpm2_network_results_forward4ab2b0(&in, &out) == 1);
     CHECK(out.entered == 0 && out.rows_copied == 0 && out.root_calls == 0);
+}
+
+static void test_m6_control_erase450270_oracle_geometry(void) {
+    uint8_t primary[2 * 0x40];
+    uint8_t alternate[2 * 0x40];
+    gpm2_race_control_erase450270_in_t in;
+    gpm2_race_control_erase450270_out_t out;
+
+    memset(primary, 0, sizeof(primary));
+    memset(alternate, 0, sizeof(alternate));
+    test_put_u32(primary + 0x40, 0x04, 10);
+    test_put_u32(primary + 0x40, 0x08, 20);
+    test_put_u32(primary + 0x40, 0x0c, 30);
+    test_put_u32(primary + 0x40, 0x10, 50);
+    test_put_u32(primary + 0x40, 0x3c, 3);
+    test_put_u32(alternate + 0x40, 0x04, 1);
+    test_put_u32(alternate + 0x40, 0x08, 2);
+    test_put_u32(alternate + 0x40, 0x0c, 5);
+    test_put_u32(alternate + 0x40, 0x10, 9);
+    test_put_u32(alternate + 0x40, 0x3c, 3);
+    memset(&in, 0, sizeof(in));
+    in.index = 1;
+    in.repaint = 1;
+    in.mode_byte_6e8ef0 = 11;
+    in.primary_records = primary;
+    in.alternate_records = alternate;
+    in.record_count = 2;
+
+    CHECK(gpm2_race_control_erase450270(&in, &out) == 1);
+    CHECK(out.flag_writes == 1);
+    CHECK(out.flags_after == 2);
+    CHECK(out.erase_helper == 0x44eb90);
+    CHECK(out.rectangle_events == 1);
+    CHECK(out.x == 10 && out.y == 20 && out.width == 20 && out.height == 32);
+    CHECK(test_u32_at(primary + 0x40, 0x3c) == 2);
+    CHECK(test_u32_at(alternate + 0x40, 0x3c) == 3);
+
+    in.mode_byte_6e8ef0 = 10;
+    in.repaint = 0;
+    CHECK(gpm2_race_control_erase450270(&in, &out) == 1);
+    CHECK(out.erase_helper == 0x406830);
+    CHECK(out.rectangle_events == 0);
+    CHECK(out.x == 1 && out.y == 2 && out.width == 4 && out.height == 7);
+    CHECK(test_u32_at(alternate + 0x40, 0x3c) == 2);
 }
 
 static void test_m6_grid_order_case61(void) {
@@ -24849,6 +24913,7 @@ int main(void) {
     test_m6_results_screen_setup4a8f30_oracle_ordering();
     test_m6_results_output4ab0e0_oracle_ordering();
     test_m6_network_results_forward4ab2b0_oracle_payload();
+    test_m6_control_erase450270_oracle_geometry();
     test_m6_qualifying_results_apply4877e0();
     test_m6_qualifying_frame_classify4a9060();
     test_m6_qualifying_event_producer528120();

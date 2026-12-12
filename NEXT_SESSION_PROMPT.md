@@ -1,8 +1,8 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: FUN_004ab2b0 network results packet construction
-inside FUN_004ab0e0.
+of code bytes). Latest verified slice: FUN_00450270 semantic control erase inside
+FUN_004ab0e0.
 
 ## Current position
 
@@ -17,8 +17,11 @@ inside FUN_004ab0e0.
   the header carries count/weather/completion/scaled time, first-row time is
   scaled by 107/100, and type 0x1a recipient 0xfe goes through reconstructed
   FUN_00506c40. Native coverage proves exact bytes and root recipient mask.
-- Resource formatting, menu/display helpers, FIA internals, network transport
-  internals and per-car message helper internals remain controlled boundaries.
+- FUN_00450270 now clears control flag bit zero, derives oracle stride-64
+  geometry, selects FUN_0044eb90 outside display mode ten versus FUN_00406830
+  in mode ten, and orders the repaint rectangle. Results-screen control
+  creation, resource formatting, menu/display helpers, FIA internals, network
+  transport internals and per-car message helper internals remain controlled.
 - Network-zero, session-five, session-four and mode-two empty-field completion
   gates are integrated, along with the previously documented frame, damage,
   incident, substitution, radio and packet-root slices.
