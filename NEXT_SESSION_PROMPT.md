@@ -1,29 +1,26 @@
 # Next session
 
-Milestone 6 in progress. Match total 545/2277 functions (23.94%; 3.08% of code
-bytes). Last session byte-matched nine race, diagnostic, media-stream and
-interface helpers exactly. Parked: FUN_00402590 91.4% (|| ordering),
-FUN_00401510 96.8%, FUN_0046edc0 54.5%, FUN_0044ac50 23.5%, FUN_0044fe90
-82.1% (AND-mask fold), FUN_0049d810 92.3% (sum operand order), FUN_00504420
-92.0% (dead jump chain), FUN_00427c40 88.9% (addition canonicalization),
-FUN_0050a740 81.5% (shared-return cmp-ah threading).
+Milestone 6 in progress. Match total 548/2277 functions (24.07%; 3.10% of code
+bytes). Last session byte-matched three comparator, screen-setup and media-stream
+functions exactly. Parked: FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0
+54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1%, FUN_0049d810 92.3%, FUN_00504420
+92.0%, FUN_00427c40 88.9%, FUN_0050a740 81.5%.
+
 ## Immediate next steps
 
 1. Continue the remaining race/network helpers: 0x00512260 (133, race screen
    open B), 0x00512f50 (147, rotating radio-message append), 0x00512650 (146,
-   radio text redraw); then nearby support functions 0x00511610 (91, six-byte
-   sort comparator), 0x0052aa10 (91, dumgame screen setup), 0x00535380 (95,
-   media stream write gate), 0x00537ac0 (100), 0x00526b00 (106, control row
-   batch) and further `python tools/match.py next --start 0x00500000
-   --max-bytes 180 --smallest` results. Skip 0x00539830: the final
-   game-function slice includes import thunks.
+   radio text redraw); then use `python tools/match.py next --start 0x00500000
+   --max-bytes 180 --smallest` for nearby support functions. Skip 0x00539830:
+   the final game-function slice includes import thunks.
 2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
 3. Optional: retry FUN_00402590 with plain if/else dead-jump shape.
+
 ## Compiler-shape notes
 
-- Loop if/else with continue in one branch and break in the other reproduces
-  unreachable jump chains; sixteen-byte structure assignment reproduces manual
-  dword copies. More proven encodings are in docs/MATCHING.md.
+- Nested if/else returns reproduce threaded comparator jumps; extern stdcall
+  without dllimport calls the .text import thunk. More notes: docs/MATCHING.md.
+
 ## Guardrails
 
 - Read AGENTS.md first. Oracle GPM2/GPM2.EXE; Ghidra pseudocode is a hypothesis.
