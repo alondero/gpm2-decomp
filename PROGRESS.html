@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - live fuel-capacity scaling in race shell (2026-12-12)</h2>
-<p>The M6 lane integrated oracle-backed <code>FUN_004568d0</code> fuel-capacity scaling into both weekend baseline initialization and state-<code>0x8c</code> substitution. The scale now resolves live through race-index word <code>0x0069eb24</code>, fixture permutation <code>0x0069cf0e</code> and persistent-track capacity byte <code>+0x78</code> in the stride-<code>0x94</code> table based at oracle address <code>0x006b65f0</code>; the state-<code>0x8c</code> capacity lane itself is the byte-pinned <code>{100,90,80,70,60,50,40,0}</code> table at <code>0x00718770</code>. This exposed and corrected a real baseline-projection error: the opening Melbourne weekend now produces executable evidence <code>scale=58 cap0=23</code>, not the prior controlled byte-zero result <code>scale=77 cap0=31</code>. Native composition coverage proves the fixture permutation and stride-148 scaling inputs during substitution. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
-<p><strong>Next:</strong> remaining queue producers, collision/contact ordering, pre-frame renderer/commentary ownership, network transport internals and deeper spare-car allocation internals.</p>
+<h2>Latest update - clamped crash display-effect ordering in race shell (2026-12-12)</h2>
+<p>The M6 lane integrated the state-<code>0x8c</code> crash timeout display-effect ordering. When live interaction/freeze backing at oracle dword <code>0x0066d40a</code> is nonzero, the shell now derives the effect origin from car coordinates minus nine, applies the oracle clamps, counts copy boundary <code>FUN_0049d850(x,y,0x1a,0x1a)</code>, preserves the dead <code>max(value-6,value)</code> coordinate artifact, and then counts rectangle boundary <code>FUN_0044d6a0(x,y,0x20,0x20)</code> in the original order. Native coverage proves clamping and zero-gate suppression; executable race evidence now carries <code>fx=1</code> and live effect coordinates. The two display helper interiors remain controlled boundaries. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
+<p><strong>Next:</strong> remaining queue producers, collision/contact ordering, pre-frame renderer/commentary ownership, network transport internals, <code>FUN_0044d760</code> internals and deeper spare-car allocation internals.</p>
 </div>
 
 <div class="position">
@@ -133,6 +133,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-12</td><td>Clamped state-<code>0x8c</code> crash display-effect ordering integrated through live interaction backing and executable race evidence</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Live <code>FUN_004568d0</code> fuel-capacity scaling integrated for weekend baseline and state-<code>0x8c</code> substitution; baseline projection corrected to opening evidence <code>scale=58 cap0=23</code></td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Team-indexed state-<code>0x8c</code> replacement-counter ownership integrated against live oracle-layout session-team backing; mode-four executable evidence wait hardened</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>State-<code>0x8c</code> severe branch and queue-<code>0x17</code> production propagated and executable-proven in the bootable race shell</td></tr>

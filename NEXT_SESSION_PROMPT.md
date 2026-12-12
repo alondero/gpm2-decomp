@@ -1,20 +1,20 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: live FUN_004568d0 fuel-capacity scaling
-in weekend baseline initialization and state-0x8c substitution.
+of code bytes). Latest verified slice: clamped state-0x8c crash display-effect
+ordering in the bootable race shell.
 
 ## Current position
 
-- Fuel scaling now resolves raceindex word 0x0069eb24 through fixture
-  permutation 0x0069cf0e into persistent-track capacity byte +0x78 in the
-  stride-0x94 table based at oracle 0x006b65f0 (the shell field is still named
-  season_table). The capacity lane is the byte-pinned 0x00718770 table
-  {100,90,80,70,60,50,40,0}.
-- Executable opening-weekend evidence is scale=58 cap0=23. This corrected the
-  prior controlled byte-zero projection (scale=77 cap0=31).
-- Replacement counters already use oracle layout team*0x62+8 in live
-  session-team backing.
+- Crash timeout ordering now uses live interaction backing for oracle dword
+  0x0066d40a, clamps effect coordinates, counts FUN_0049d850 copy boundary
+  then FUN_0044d6a0 rectangle boundary, and preserves the dead
+  max(value-6,value) artifact. Native coverage proves clamping and gate
+  suppression; executable evidence carries fx=1 fxxy=x,y.
+- The interiors of both display helpers remain controlled boundaries.
+- Fuel capacity scaling, replacement counters, severe queue-0x17 production,
+  state-0x80 incident/radio production and network packet root dispatch are
+  already integrated in earlier M6 slices.
 - FUN_0044d760 internals, network transport, remaining queue producers,
   collision/contact ordering, deeper spare allocation and pre-frame renderer
   ownership remain open.

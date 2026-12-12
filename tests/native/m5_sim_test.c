@@ -7814,6 +7814,39 @@ static void test_race_state8c_oracle_capacity_scaling_inputs(void) {
     CHECK(cars[3][0x7f]==35);
 }
 
+static void test_race_state8c_crash_effect_clamps(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    gpm2_race_state8c_in_t in;
+    gpm2_race_state8c_out_t out;
+    gpm2_rng_t rng;
+
+    memset(cars,0,sizeof(cars));
+    memset(&in,0,sizeof(in));
+    test_put_s16(cars[3],0x06,0x8c);
+    test_put_s16(cars[3],0x62,9);
+    test_put_s16(cars[3],0x00,1);
+    test_put_s16(cars[3],0x02,500);
+    in.car_index=3;
+    in.session_mode=2;
+    in.crash_effect_gate=1;
+    gpm2_msvc_srand(&rng,3u);
+
+    CHECK(gpm2_race_state8c_timeout_step(cars[3],&in,&rng,&out)==2);
+    CHECK(out.crash_effect_copy_events==1);
+    CHECK(out.crash_effect_copy_x==10 && out.crash_effect_copy_y==0x179);
+    CHECK(out.crash_effect_copy_width==0x1a && out.crash_effect_copy_height==0x1a);
+    CHECK(out.crash_effect_rect_events==1);
+    CHECK(out.crash_effect_rect_x==10 && out.crash_effect_rect_y==0x179);
+    CHECK(out.crash_effect_rect_width==0x20 && out.crash_effect_rect_height==0x20);
+
+    test_put_s16(cars[3],0x06,0x8c);
+    test_put_s16(cars[3],0x62,9);
+    in.crash_effect_gate=0;
+    memset(&out,0,sizeof(out));
+    CHECK(gpm2_race_state8c_timeout_step(cars[3],&in,&rng,&out)==2);
+    CHECK(out.crash_effect_copy_events==0 && out.crash_effect_rect_events==0);
+}
+
 static void test_race_state8c_missing_replacement_message_tail(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t incident;
@@ -23878,6 +23911,7 @@ int main(void) {
     test_race_state_tick_state8c_dispatch();
     test_race_state_tick_state8c_team_counter_table();
     test_race_state8c_oracle_capacity_scaling_inputs();
+    test_race_state8c_crash_effect_clamps();
     test_race_state8c_timeout_step();
     test_race_state_tick_pit_swerve_then_offline();
     test_race_state_tick_pit_swerve_queue_context();

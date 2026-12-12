@@ -3039,6 +3039,29 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
         in->team_records[(int32_t)team_index * 0xe78 + 0xdd] = 1;
         out->team_record_writes++;
     }
+    if (in != 0 && in->crash_effect_gate != 0) {
+        int32_t effect_x = (int32_t)race_record_read_s16(car, 0x00) - 9;
+        int32_t effect_y = (int32_t)race_record_read_s16(car, 0x02) - 9;
+        int32_t rect_x;
+        int32_t rect_y;
+        if (effect_y > 0x179) effect_y = 0x179;
+        if (effect_x < 10) effect_x = 10;
+        if (effect_y < 8) effect_y = 9;
+        out->crash_effect_copy_events++;
+        out->crash_effect_copy_x = effect_x;
+        out->crash_effect_copy_y = effect_y;
+        out->crash_effect_copy_width = 0x1a;
+        out->crash_effect_copy_height = 0x1a;
+        rect_x = effect_x - 6;
+        if (rect_x <= effect_x) rect_x = effect_x;
+        rect_y = effect_y - 6;
+        if (rect_y <= effect_y) rect_y = effect_y;
+        out->crash_effect_rect_events++;
+        out->crash_effect_rect_x = rect_x;
+        out->crash_effect_rect_y = rect_y;
+        out->crash_effect_rect_width = 0x20;
+        out->crash_effect_rect_height = 0x20;
+    }
     if (rng != 0 && in != 0) {
         int32_t severity_a = 0;
         int32_t severity_b = 0;
@@ -5713,6 +5736,11 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         }
         if (state_out.state8c.timeout != 0) {
             out->state8c_timeout_events++;
+            out->state8c_crash_effect_events += state_out.state8c.crash_effect_copy_events;
+            if (state_out.state8c.crash_effect_copy_events != 0) {
+                out->state8c_crash_effect_x = state_out.state8c.crash_effect_copy_x;
+                out->state8c_crash_effect_y = state_out.state8c.crash_effect_copy_y;
+            }
             out->state8c_severe_events += state_out.state8c.severe;
             out->state8c_severe_queue17_events += state_out.state8c.severe_queue17_events;
             out->state8c_replacement_triggered_events += state_out.state8c.replacement_triggered;

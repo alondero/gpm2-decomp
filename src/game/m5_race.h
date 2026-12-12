@@ -506,6 +506,7 @@ typedef struct {
     uint8_t session_mode;
     uint8_t player_team;
     uint16_t network_flags;
+    int32_t crash_effect_gate;
     uint8_t *replacement_table;
     const uint8_t *driver_value_lookup;
     uint8_t driver_value_adjustment;
@@ -556,6 +557,16 @@ typedef struct {
     int32_t timeout;
     int32_t incident_events;
     int32_t team_record_writes;
+    int32_t crash_effect_copy_events;
+    int32_t crash_effect_copy_x;
+    int32_t crash_effect_copy_y;
+    int32_t crash_effect_copy_width;
+    int32_t crash_effect_copy_height;
+    int32_t crash_effect_rect_events;
+    int32_t crash_effect_rect_x;
+    int32_t crash_effect_rect_y;
+    int32_t crash_effect_rect_width;
+    int32_t crash_effect_rect_height;
     int32_t severity_random_rolls;
     int32_t severe;
     int32_t severity_a;
@@ -4063,6 +4074,9 @@ typedef struct {
     int32_t pit_swerve_radio_car;
     int32_t pit_swerve_radio_bytes;
     int32_t state8c_timeout_events;
+    int32_t state8c_crash_effect_events;
+    int32_t state8c_crash_effect_x;
+    int32_t state8c_crash_effect_y;
     int32_t state8c_severe_events;
     int32_t state8c_severe_queue17_events;
     int32_t state8c_replacement_triggered_events;

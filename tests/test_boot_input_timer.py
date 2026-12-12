@@ -5570,6 +5570,7 @@ def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
         first = next(ln for ln in lines if "race_state8c_timeout" in ln)
         assert "result=2" in first and "timeout=1" in first, first
         assert "incident=12" in first and "teamwrite=1" in first, first
+        assert "fx=1" in first and "fxxy=" in first, first
         assert "state=0x82" in first and "backing=live" in first, first
         assert "sev=1" in first and "q17=1" in first, first
     finally:

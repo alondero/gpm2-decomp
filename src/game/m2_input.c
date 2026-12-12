@@ -12184,6 +12184,7 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.car_check_result = 1;
     state8c_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
     state8c_in.network_flags = gpm2_input.word66e508;
+    state8c_in.crash_effect_gate = gpm2_input.byte66d40a != 0;
     state8c_in.replacement_table = &gpm2_input.seat_records[0][0][0];
     state8c_in.replacement_counter_table = gpm2_input.session_team_records;
     state8c_in.driver_value_selector_table = gpm2_input.fixture_order;
@@ -12596,12 +12597,15 @@ static void gpm2_boot_race_tick(void) {
                                          (gpm2_input.race_cars[state_index][0x25] << 8));
                 uint32_t team_write = team >= 0 && team < GPM2_TEAM_RECORD_SLOTS
                     ? gpm2_input.team_records[team][0xdd] : 0;
-                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u sev=%d q17=%d repl=%d backing=live genuine=state0x8c",
+                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u fx=%d fxxy=%d,%d sev=%d q17=%d repl=%d backing=live genuine=state0x8c",
                                   state_index, state_after,
                                   (unsigned)gpm2_input.race_zero_flags[state_index],
                                   (unsigned)team_write,
                                   (int)gpm2_input.dword66d3a8,
                                   (unsigned)gpm2_input.race_substitution_ui_count,
+                                  out.state8c_crash_effect_events,
+                                  out.state8c_crash_effect_x,
+                                  out.state8c_crash_effect_y,
                                   out.state8c_severe_events,
                                   out.state8c_severe_queue17_events,
                                   out.state8c_replacement_triggered_events);
