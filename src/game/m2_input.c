@@ -11720,6 +11720,19 @@ static void gpm2_boot_race_tick(void) {
     memset(&zero_processor_in, 0, sizeof(zero_processor_in));
     memset(&zero_cleanup_in, 0, sizeof(zero_cleanup_in));
     {
+        const char *timeout_env = getenv("GPM2_BOOT_TEST_RELEASE_TIMEOUT");
+        static int release_timeout_done;
+        if (timeout_env != 0 && timeout_env[0] != 0 && !release_timeout_done) {
+            const char *depth_env = getenv("GPM2_BOOT_TEST_WINDOW_DEPTH");
+            if (depth_env != 0 && depth_env[0] != 0) {
+                gpm2_input.byte71b344 = (uint8_t)atoi(depth_env);
+            }
+            gpm2_input.race_release_all_released = 5999;
+            release_timeout_done = 1;
+            gpm2_input_tracef("race_test_release_timeout counter=5999 controlled_input=1");
+        }
+    }
+    {
         const char *mode2_empty_env = getenv("GPM2_BOOT_TEST_MODE2_EMPTY_FIELD");
         static int mode2_empty_done;
         if (mode2_empty_env != 0 && mode2_empty_env[0] != 0 && !mode2_empty_done) {
@@ -11771,6 +11784,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_ui_record_close_in_t mode2_close_in;
     static char mode2_resource2404[256];
     static char mode2_resource2418[256];
+    static char mode2_resource2417[256];
     static uint8_t mode2_fia_packet[256];
     static uint8_t mode2_fia_display_payload[256];
     static gpm2_race_player_message_notice_in_t positive_notice_in;
@@ -11941,12 +11955,16 @@ static void gpm2_boot_race_tick(void) {
     network_completion_in.capture_value_713d40 = gpm2_input.race_event_ui_state.field_713d40;
     mode2_resource2404[0] = 0;
     mode2_resource2418[0] = 0;
+    mode2_resource2417[0] = 0;
     if (gpm2_input.state != 0) {
         gpm2_boot_message_resource_string52e910(0x2404, mode2_resource2404,
                                                 sizeof(mode2_resource2404),
                                                 gpm2_input.state->platform);
         gpm2_boot_message_resource_string52e910(0x2418, mode2_resource2418,
                                                 sizeof(mode2_resource2418),
+                                                gpm2_input.state->platform);
+        gpm2_boot_message_resource_string52e910(0x2417, mode2_resource2417,
+                                                sizeof(mode2_resource2417),
                                                 gpm2_input.state->platform);
     }
     mode2_fia_in.network.state_57b2ee = (int32_t)gpm2_input.dword57b2ee;
@@ -11975,6 +11993,7 @@ static void gpm2_boot_race_tick(void) {
     release_completion_in.display_context_6e932c = gpm2_input.dword6e932c;
     release_completion_in.title_text_2404 = mode2_resource2404[0] != 0 ? mode2_resource2404 : 0;
     release_completion_in.body_text_2418 = mode2_resource2418[0] != 0 ? mode2_resource2418 : 0;
+    release_completion_in.body_text_2417 = mode2_resource2417[0] != 0 ? mode2_resource2417 : 0;
     release_completion_in.fia_message = &mode2_fia_in;
     release_completion_in.record_close = &mode2_close_in;
     release_completion_in.results_word_651b48 = &gpm2_input.word651b48;
@@ -12850,6 +12869,23 @@ static void gpm2_boot_race_tick(void) {
                               out.mode2_completion_record_close_events,
                               out.mode2_completion_dialog_output_events,
                               out.mode2_completion_results_word_writes);
+        }
+        if (out.release_timeout_completion_events != 0) {
+            gpm2_input_tracef("race_release_timeout_completion tick=%d counter=%d depth=%u timer=%d screen=%d fia=%d prepare=%d close=%d dialog=%d results=%d sessioncomplete=%d backing=live genuine=0x48b350-release-timeout",
+                              gpm2_input.race_tick_count + 1,
+                              out.release_completion_counter_value,
+                              (unsigned)out.release_timeout_completion_context_depth_after,
+                              out.release_timeout_completion_timer_stop_calls,
+                              out.release_timeout_completion_screen_update_calls,
+                              out.release_timeout_completion_fia_message_events,
+                              out.release_timeout_completion_mode2_prepare_events,
+                              out.release_timeout_completion_record_close_events,
+                              out.release_timeout_completion_dialog_output_events,
+                              out.release_timeout_completion_results_word_writes,
+                              out.release_timeout_completion_session_complete_events);
+            if (out.release_timeout_completion_session_complete_events != 0) {
+                gpm2_boot_session_complete();
+            }
         }
         if (control_flag_probe_before >= 0 && gpm2_input.control_count > 0) {
             gpm2_input_tracef("race_control_projection_probe before=%d after=%d backing=typed genuine=frame-projection",
