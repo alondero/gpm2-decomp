@@ -8,8 +8,7 @@ FUN_0044fe90
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 250 --smallest`: 0x005050f0 (240, Communication main
-   window creation), then the next unwritten entries after 0x00520f60. Skip
+   0x00500000 --max-bytes 250 --smallest`: the next unwritten entries after 0x00520f60. Skip
    0x00539830: slice includes thunks.
 2. Optional: FUN_005134f0 still needs positive branch/body block ordering; the
    combined-condition shape is now documented and partially decoded.
