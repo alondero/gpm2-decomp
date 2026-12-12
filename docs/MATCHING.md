@@ -182,6 +182,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `x - (x / 1000) * 1000` reproduces the strength-reduced multiplication and
   subtraction sequence that `% 1000` compiles differently. Unlocked
   `FUN_0052ffd0`.
+- **Pointer-difference rescaling can need `sizeof` spelling**. Writing
+  `(out - base) * sizeof(int)` preserves the oracle's pointer-scale `sar` and
+  rescaling `shl`; writing the literal `4` lets VC2 algebraically cancel the
+  operations into a different mask/shift sequence. Unlocked `FUN_00520e70`.
 - **An explicit empty `case 0: break;` can be real switch structure**. It
   reproduces the zero test and detached break jump before later case bodies in
   small compare-chain switches. Unlocked `FUN_00502f90`/`FUN_00503030`.
