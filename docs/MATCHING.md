@@ -196,6 +196,11 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 - **Fixed-size struct assignment is the rep-movs copy idiom.** A packed struct
   with the exact byte size, assigned as `dest[index] = *source`, reproduces
   constant-size `rep movsd` plus tail `movsw` copying. Unlocked `FUN_00506790`.
+  Sixteen-byte assignments instead compile as four direct dword copies; the
+  same structure-assignment idiom reproduces them, including the COM identifier
+  copies in `FUN_00538030`/`FUN_00538170`. Adding no-op zero to the memory side
+  of a comparison (`pp + 1 == DAT[0] + 0`) can force oracle memory-first compare
+  ordering, as in `FUN_00506800`.
 - **Extern object spelling controls address/value loads.** Array-typed extern
   globals decay to immediate address pushes; scalar `int` externs emit value
   loads. Choose the declaration according to the oracle (`FUN_0040d760`,
