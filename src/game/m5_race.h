@@ -4180,6 +4180,17 @@ typedef struct {
     uint32_t result_message_resource;
 } gpm2_race_results_output4ab0e0_out_t;
 
+typedef int32_t (*gpm2_race_control_create44e240_hook)(int32_t id,
+                                                         const char *text,
+                                                         int32_t x,
+                                                         int32_t y,
+                                                         int32_t width_units,
+                                                         int32_t key,
+                                                         int32_t key_index,
+                                                         int32_t image,
+                                                         uint32_t flags,
+                                                         void *user);
+
 typedef struct {
     int32_t param;
     uint32_t network_mode_57b2ee;
@@ -4188,6 +4199,8 @@ typedef struct {
     const uint32_t *career_source_6be738;
     uint32_t *career_destination_6dc704;
     uint16_t *results_word_651b48;
+    gpm2_race_control_create44e240_hook control_create_hook;
+    void *control_create_user;
 } gpm2_race_results_screen_setup4a8f30_in_t;
 
 typedef struct {
@@ -4201,6 +4214,8 @@ typedef struct {
     uint32_t registration_action;
     uint32_t registration_fallback;
     int32_t control_create_events;
+    int32_t control_create_result;
+    int32_t control_create_args[9];
     int32_t parameter_display_events;
     int32_t control_activation_events;
     int32_t results_word_writes;
@@ -4265,6 +4280,9 @@ typedef struct {
     int32_t mode2_results_seen_clears;
     int32_t mode2_results_career_copy_writes;
     uint32_t mode2_results_registration_draw;
+    int32_t mode2_results_control_create_events;
+    int32_t mode2_results_control_create_result;
+    uint32_t mode2_results_control_create_key;
     int32_t record_close_events;
     int32_t dialog_output_events;
     int32_t results_output_car_scans;
@@ -4386,6 +4404,9 @@ typedef struct {
     int32_t release_timeout_completion_mode2_results_seen_clears;
     int32_t release_timeout_completion_mode2_results_career_copy_writes;
     uint32_t release_timeout_completion_mode2_results_registration_draw;
+    int32_t release_timeout_completion_mode2_results_control_create_events;
+    int32_t release_timeout_completion_mode2_results_control_create_result;
+    uint32_t release_timeout_completion_mode2_results_control_create_key;
     int32_t release_timeout_completion_record_close_events;
     int32_t release_timeout_completion_dialog_output_events;
     int32_t release_timeout_completion_results_output_car_scans;

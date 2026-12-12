@@ -5978,6 +5978,21 @@ int32_t gpm2_race_results_screen_setup4a8f30(
     out->registration_action = 0x4aa050u;
     out->registration_fallback = 0x407550u;
     out->control_create_events++;
+    out->control_create_result = -1;
+    out->control_create_args[0] = 2;
+    out->control_create_args[1] = 0;
+    out->control_create_args[2] = 0x23a;
+    out->control_create_args[3] = 0x199;
+    out->control_create_args[4] = 2;
+    out->control_create_args[5] = 0x400d;
+    out->control_create_args[6] = 1;
+    out->control_create_args[7] = 5;
+    out->control_create_args[8] = 0;
+    if (in->control_create_hook != 0) {
+        out->control_create_result = in->control_create_hook(2, "", 0x23a, 0x199,
+                                                              2, 0x400d, 1, 5, 0,
+                                                              in->control_create_user);
+    }
     if (in->param != 0) {
         out->parameter_display_events += 2;
     }
@@ -6077,6 +6092,9 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
         out->mode2_results_seen_clears = setup_out.seen_clear_writes;
         out->mode2_results_career_copy_writes = setup_out.career_copy_writes;
         out->mode2_results_registration_draw = setup_out.registration_draw;
+        out->mode2_results_control_create_events = setup_out.control_create_events;
+        out->mode2_results_control_create_result = setup_out.control_create_result;
+        out->mode2_results_control_create_key = (uint32_t)setup_out.control_create_args[5];
         close_result = gpm2_race_ui_record_close_step(in->record_close, &close_out);
         if (close_result < 0) {
             return -1;
@@ -6315,6 +6333,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->release_timeout_completion_mode2_results_seen_clears += timeout_out.mode2_results_seen_clears;
             out->release_timeout_completion_mode2_results_career_copy_writes += timeout_out.mode2_results_career_copy_writes;
             out->release_timeout_completion_mode2_results_registration_draw = timeout_out.mode2_results_registration_draw;
+            out->release_timeout_completion_mode2_results_control_create_events += timeout_out.mode2_results_control_create_events;
+            out->release_timeout_completion_mode2_results_control_create_result = timeout_out.mode2_results_control_create_result;
+            out->release_timeout_completion_mode2_results_control_create_key = timeout_out.mode2_results_control_create_key;
             out->release_timeout_completion_record_close_events += timeout_out.record_close_events;
             out->release_timeout_completion_dialog_output_events += timeout_out.dialog_output_events;
             out->release_timeout_completion_results_output_car_scans += timeout_out.results_output_car_scans;

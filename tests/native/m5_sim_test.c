@@ -11872,6 +11872,17 @@ static void test_m6_frame_mode2_empty_completion_oracle_ordering(void) {
     CHECK(active_word == 0 && copied_word == 0 && marker_byte == 0);
 }
 
+static int32_t test_results_control_create_hook(int32_t id,
+                                                   const char *text,
+                                                   int32_t x,
+                                                   int32_t y,
+                                                   int32_t width_units,
+                                                   int32_t key,
+                                                   int32_t key_index,
+                                                   int32_t image,
+                                                   uint32_t flags,
+                                                   void *user);
+
 static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t ui_records[7 * GPM2_UI_RECORD_STRIDE];
@@ -11906,6 +11917,7 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     gpm2_race_frame_tick_in_t frame_in;
     gpm2_race_frame_tick_out_t out;
     gpm2_rng_t rng;
+    int32_t create_values[10] = {0};
     int32_t index;
 
     memset(cars, 0, sizeof(cars));
@@ -11970,6 +11982,8 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     setup_in.career_source_6be738 = &setup_career_source;
     setup_in.career_destination_6dc704 = &setup_career_destination;
     setup_in.results_word_651b48 = &results_word;
+    setup_in.control_create_hook = test_results_control_create_hook;
+    setup_in.control_create_user = create_values;
     completion_in.release_counter_651474 = &release_counter;
     completion_in.freeze_word_66d40a = 1;
     completion_in.draw_state_67db2a = &draw_state;
@@ -12008,6 +12022,11 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     CHECK(out.release_timeout_completion_mode2_results_seen_clears == GPM2_RACE_CAR_COUNT);
     CHECK(out.release_timeout_completion_mode2_results_career_copy_writes == 1);
     CHECK(out.release_timeout_completion_mode2_results_registration_draw == 0x4a9420);
+    CHECK(out.release_timeout_completion_mode2_results_control_create_events == 1);
+    CHECK(out.release_timeout_completion_mode2_results_control_create_result == 7);
+    CHECK(out.release_timeout_completion_mode2_results_control_create_key == 0x400d);
+    CHECK(create_values[0] == 1 && create_values[2] == 0x23a && create_values[3] == 0x199);
+    CHECK(create_values[5] == 0x400d && create_values[6] == 1 && create_values[7] == 5);
     CHECK(out.release_timeout_completion_record_close_events == 2);
     CHECK(out.release_timeout_completion_dialog_output_events == 1);
     CHECK(out.release_timeout_completion_results_output_car_scans == GPM2_RACE_CAR_COUNT);
@@ -12027,6 +12046,30 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     }
 }
 
+static int32_t test_results_control_create_hook(int32_t id,
+                                                   const char *text,
+                                                   int32_t x,
+                                                   int32_t y,
+                                                   int32_t width_units,
+                                                   int32_t key,
+                                                   int32_t key_index,
+                                                   int32_t image,
+                                                   uint32_t flags,
+                                                   void *user) {
+    int32_t *values = (int32_t *)user;
+    values[0]++;
+    values[1] = id;
+    values[2] = x;
+    values[3] = y;
+    values[4] = width_units;
+    values[5] = key;
+    values[6] = key_index;
+    values[7] = image;
+    values[8] = (int32_t)flags;
+    values[9] = text != 0 && text[0] == 0;
+    return 7;
+}
+
 static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     uint32_t seen[GPM2_RACE_CAR_COUNT];
     uint32_t destination;
@@ -12034,6 +12077,7 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     uint16_t results_word;
     gpm2_race_results_screen_setup4a8f30_in_t in;
     gpm2_race_results_screen_setup4a8f30_out_t out;
+    int32_t create_values[10] = {0};
     int32_t index;
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) seen[index] = 0x1000 + index;
     destination = 0x1111;
@@ -12047,6 +12091,8 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     in.career_source_6be738 = &career_source;
     in.career_destination_6dc704 = &destination;
     in.results_word_651b48 = &results_word;
+    in.control_create_hook = test_results_control_create_hook;
+    in.control_create_user = create_values;
     CHECK(gpm2_race_results_screen_setup4a8f30(&in, &out) == 1);
     CHECK(out.window_close_events == 1);
     CHECK(out.initial_network_menu_events == 0);
@@ -12055,6 +12101,16 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     CHECK(out.career_copy_writes == 1 && destination == 0xabcd);
     CHECK(out.registration_events == 1 && out.registration_draw == 0x4a9420);
     CHECK(out.control_create_events == 1);
+    CHECK(out.control_create_result == 7);
+    CHECK(out.control_create_args[0] == 2 && out.control_create_args[2] == 0x23a);
+    CHECK(out.control_create_args[3] == 0x199 && out.control_create_args[4] == 2);
+    CHECK(out.control_create_args[5] == 0x400d && out.control_create_args[6] == 1);
+    CHECK(out.control_create_args[7] == 5 && out.control_create_args[8] == 0);
+    CHECK(create_values[0] == 1 && create_values[1] == 2);
+    CHECK(create_values[2] == 0x23a && create_values[3] == 0x199);
+    CHECK(create_values[4] == 2 && create_values[5] == 0x400d);
+    CHECK(create_values[6] == 1 && create_values[7] == 5);
+    CHECK(create_values[8] == 0 && create_values[9] == 1);
     CHECK(out.parameter_display_events == 0);
     CHECK(out.results_word_writes == 1 && results_word == 0);
     CHECK(out.capture_events == 1);
