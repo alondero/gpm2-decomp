@@ -169,6 +169,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   tail**. Use this when the oracle enters with a return-value load and an
   unconditional jump to the epilogue but still contains a full unreachable body;
   it unlocked `FUN_00537ac0`.
+- **High-word extraction followed by signed halving can need a type-cast seam**:
+  `(int)(unsigned short)((unsigned int)x >> 0x10) >> 1` preserves the oracle's
+  `shr`/`and`/`sar` sequence instead of letting the compiler fold the mask and
+  emit logical shifts. Unlocked `FUN_00535250`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
