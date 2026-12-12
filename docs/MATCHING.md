@@ -201,6 +201,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   nested calls, follow cdecl's right-to-left pushes before assigning source and
   destination roles; what looks like an early destination push can prove the
   operands are in the opposite order. Unlocked `FUN_00531b70`.
+- **An unsigned comparison type can select the `sbb` boolean idiom**. A ternary
+  such as `flags < 1 ? 4 : 0` emits `cmp`/`sbb`/`and` when the parameter is
+  unsigned, but signed comparison emits a longer `setcc` sequence. Unlocked
+  `FUN_0052c510`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
