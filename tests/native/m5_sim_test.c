@@ -7767,6 +7767,53 @@ static void test_race_state8c_replacement_scan_integration(void) {
     CHECK(replacement[1*432+1*144+0x7b]==0xff);
 }
 
+static void test_race_state8c_oracle_capacity_scaling_inputs(void) {
+    static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t replacement[4096];
+    int16_t counter_word;
+    int16_t selectors[4];
+    static uint8_t adjustments[2048];
+    gpm2_race_state8c_in_t in;
+    gpm2_race_state8c_out_t out;
+    gpm2_rng_t rng;
+    int32_t offset;
+
+    memset(cars,0,sizeof(cars));
+    memset(replacement,0,sizeof(replacement));
+    memset(&in,0,sizeof(in));
+    memset(selectors,0,sizeof(selectors));
+    memset(adjustments,0,sizeof(adjustments));
+    counter_word=3;
+    test_put_s16(cars[3],0x06,0x8c);
+    test_put_s16(cars[3],0x62,9);
+    test_put_s16(cars[3],0x24,1);
+    cars[3][0x514]=9;
+    cars[4][0x514]=9;
+    cars[5][0x514]=8;
+    offset=1*432+1*144;
+    replacement[offset+0x7a]=100;
+    replacement[offset+0x0a]=3;
+    selectors[2]=1;
+    adjustments[1*148]=49;
+    in.driver_byte_0x12=6;
+    in.car_check_result=1;
+    in.car_index=3;
+    in.session_mode=2;
+    in.replacement_table=replacement;
+    in.replacement_counter_word=&counter_word;
+    in.cars_flat=(const uint8_t *)cars;
+    in.driver_value_adjustment=1;
+    in.driver_value_selector_table=selectors;
+    in.driver_value_selector=2;
+    in.driver_value_adjustment_table=adjustments;
+    gpm2_msvc_srand(&rng,3u);
+
+    CHECK(gpm2_race_state8c_timeout_step(cars[3],&in,&rng,&out)==2);
+    CHECK(out.replacement_scan_runs==1 && out.replacement_selected_seat==1);
+    CHECK(out.substitution_copy_events==1);
+    CHECK(cars[3][0x7f]==35);
+}
+
 static void test_race_state8c_missing_replacement_message_tail(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t incident;
@@ -23830,6 +23877,7 @@ int main(void) {
     test_race_state8c_injury_severity();
     test_race_state_tick_state8c_dispatch();
     test_race_state_tick_state8c_team_counter_table();
+    test_race_state8c_oracle_capacity_scaling_inputs();
     test_race_state8c_timeout_step();
     test_race_state_tick_pit_swerve_then_offline();
     test_race_state_tick_pit_swerve_queue_context();

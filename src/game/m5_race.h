@@ -509,6 +509,9 @@ typedef struct {
     uint8_t *replacement_table;
     const uint8_t *driver_value_lookup;
     uint8_t driver_value_adjustment;
+    const int16_t *driver_value_selector_table;
+    int16_t driver_value_selector;
+    const uint8_t *driver_value_adjustment_table;
     uint8_t substitution_team_flag;
     uint32_t *substitution_ui_queue;
     uint8_t *substitution_ui_count;

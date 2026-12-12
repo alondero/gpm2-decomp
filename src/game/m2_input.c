@@ -12186,6 +12186,9 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.network_flags = gpm2_input.word66e508;
     state8c_in.replacement_table = &gpm2_input.seat_records[0][0][0];
     state8c_in.replacement_counter_table = gpm2_input.session_team_records;
+    state8c_in.driver_value_selector_table = gpm2_input.fixture_order;
+    state8c_in.driver_value_selector = gpm2_input.word69eb24;
+    state8c_in.driver_value_adjustment_table = &gpm2_input.season_table[0x78];
     state8c_in.substitution_ui_queue = gpm2_input.race_substitution_ui_queue;
     state8c_in.substitution_ui_count = &gpm2_input.race_substitution_ui_count;
     state8c_in.substitution_event_queue = gpm2_input.race_event_queue;
@@ -17271,11 +17274,16 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
     }
     {
         gpm2_race_session_baseline_out_t baseline_out;
+        uint8_t fuel_scale = gpm2_race_driver_value_adjustment(
+            gpm2_input.fixture_order, gpm2_input.word69eb24,
+            &gpm2_input.season_table[0x78]);
         int32_t baseline_result = gpm2_race_session_baseline_fields488930(
             gpm2_input.race_cars, &gpm2_input.seat_records[0][0][0], 0,
-            gpm2_input.current_race_record[0], &baseline_out);
-        gpm2_input_tracef("race_weekend_baseline FUN_00488930 arg=0 result=%d cars=%d controlled=1",
-                          baseline_result, baseline_out.cars_processed);
+            fuel_scale, &baseline_out);
+        gpm2_input_tracef("race_weekend_baseline FUN_00488930 arg=0 result=%d cars=%d scale=%u cap0=%d controlled=1",
+                          baseline_result, baseline_out.cars_processed,
+                          (unsigned)fuel_scale,
+                          (int32_t)(int8_t)gpm2_input.race_cars[0][0x7f]);
         if (baseline_result == 1) {
             int32_t placed = gpm2_race_initial_grid_placement488930(
                 gpm2_input.race_cars, &gpm2_input.race_track,

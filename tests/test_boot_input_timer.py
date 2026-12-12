@@ -3377,7 +3377,7 @@ def test_session_accept_validation_copy_cascade(boot_exe, tmp_path):
             "race_track_load mask=0x7 length=2912 trk_bytes=5840 trd_bytes=63038 trd_rows=1459 trackno=16",
             "race_track_geometry FUN_00489800 length=2912 word638800=363 split1=970 split2=1940 genuine=1",
             "race_weekend_global_head word661208=395 dword67dbd0=53 dword66d40c=7342 word645fe0=1 word645fe2=0 reset489770=1 car0_57c=-1 car38_594=-1 genuine=1",
-            "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 controlled=1",
+            "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 scale=58 cap0=23 controlled=1",
             "race_weekend_grid_placement gate=0 cars=39 car0pos=2910 car0xy=296,381 car0head=4 car0delta=-4 car1xy=301,373 genuine=1",
             "race_weekend_baseline_drivers car0=22 car1=23 car2=2 car3=0 scan=FUN_004417d0 genuine=1",
             "race_weekend_eligibility eligible=26 rejected=13 car0state=0 car0part=0 car1part=0 car2state=142 car2part=100 genuine=1",
@@ -4431,7 +4431,9 @@ def test_weekend_hub_formation_direct_and_skip_tail(boottrace_process):
             "post_session_screen FUN_004a77e0",
         ],
     )
-    assert "race_weekend_launcher FUN_0050bf00" not in TRACE.read_text(encoding="latin-1")
+    text = TRACE.read_text(encoding="latin-1")
+    assert "race_weekend_baseline FUN_00488930 arg=0 result=1 cars=39 scale=58 cap0=23" in text
+    assert "race_weekend_launcher FUN_0050bf00" not in text
 
 
 def test_race_weekend_session_ticks_advance_the_sim(boottrace_process):

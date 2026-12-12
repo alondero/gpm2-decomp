@@ -2869,6 +2869,8 @@ void gpm2_race_ui_queue_push(uint32_t *queue, uint8_t *count, int32_t a, int32_t
     if (*count >= 20) *count = 0;
 }
 
+static const uint8_t gpm2_race_capacity_table718770[8] = {100, 90, 80, 70, 60, 50, 40, 0};
+
 uint8_t gpm2_race_driver_value_adjustment(const int16_t *selector_table, int16_t selector, const uint8_t *adjustment_table) {
     int16_t index;
     if (selector_table == 0 || adjustment_table == 0) {
@@ -3109,11 +3111,19 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
                             in->replacement_table[source + 0x7b] = 0xff;
                             out->substitution_table_writes++;
                             int32_t reset_value = 0;
-                            if (in->driver_value_lookup != 0) {
-                                reset_value = gpm2_race_scaled_skill_value(
-                                    in->driver_value_lookup[in->replacement_table[destination + 0x0a]],
-                                    in->driver_value_adjustment);
+                            const uint8_t *capacity_lookup = in->driver_value_lookup != 0
+                                ? in->driver_value_lookup : gpm2_race_capacity_table718770;
+                            uint8_t adjustment_byte = in->driver_value_adjustment;
+                            if (in->driver_value_selector_table != 0 &&
+                                in->driver_value_adjustment_table != 0) {
+                                adjustment_byte = gpm2_race_driver_value_adjustment(
+                                    in->driver_value_selector_table,
+                                    in->driver_value_selector,
+                                    in->driver_value_adjustment_table);
                             }
+                            reset_value = gpm2_race_scaled_skill_value(
+                                capacity_lookup[in->replacement_table[destination + 0x0a]],
+                                adjustment_byte);
                             gpm2_race_replacement_car_reset(car, reset_value);
                             car[0x7e] = 0;
                             out->substitution_fuel_writes++;
@@ -12137,11 +12147,10 @@ int32_t gpm2_race_session_baseline_fields488930(uint8_t cars[GPM2_RACE_CAR_COUNT
         car[0x7e] = 5;
         car[0x510] = 0;
         {
-            static const uint8_t fuel_capacity_lookup[8] = {100, 90, 80, 70, 60, 50, 40, 0};
             uint8_t selector = setup[0x0a];
             int32_t reset_value = 0;
             if (selector < 8) {
-                reset_value = gpm2_race_scaled_skill_value(fuel_capacity_lookup[selector],
+                reset_value = gpm2_race_scaled_skill_value(gpm2_race_capacity_table718770[selector],
                                                            fuel_adjustment_byte);
             }
             gpm2_race_replacement_car_reset(car, reset_value);
