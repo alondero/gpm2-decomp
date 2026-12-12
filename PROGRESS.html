@@ -31,13 +31,13 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed function-level evidence: recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>).
 This page is updated at the end of every working session; treat it as the narrative summary and the atlas as the mechanical evidence.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>676 of 2277 functions</strong> (5.24% of game code bytes); 683 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>678 of 2277 functions</strong> (5.30% of game code bytes); 685 attempted.<!-- match:end --></p>
 
 <div class="latest">
-<h2>Latest update - network position rows byte-exact (2026-12-12)</h2>
-<p>One additional oracle function byte-matched, raising the total to <strong>676 of 2277 functions</strong> and <strong>5.24% of game code bytes</strong>. The 350-byte network position-row helper now matches exactly.</p>
+<h2>Latest update - network purge and menu dispatch byte-exact (2026-12-12)</h2>
+<p>Two additional oracle functions byte-matched, raising the total to <strong>678 of 2277 functions</strong> and <strong>5.30% of game code bytes</strong>. The exact pair covers the network receive-queue purge and the network menu dispatch jump table.</p>
 <p><strong>Evidence:</strong> <code>python tools/match.py status</code>; verification is green.</p>
-<p><strong>Next:</strong> continue through the small network receive-queue and menu-dispatch helpers.</p>
+<p><strong>Next:</strong> continue through the following small race, network, and DDE helpers.</p>
 </div>
 
 <div class="latest" style="background:#f5f5f5;border-color:#ccc">
