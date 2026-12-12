@@ -1,26 +1,29 @@
 # Next session
 
-Milestone 6 in progress. Match total 548/2277 functions (24.07%; 3.10% of code
-bytes). Last session byte-matched three comparator, screen-setup and media-stream
-functions exactly. Parked: FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0
-54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1%, FUN_0049d810 92.3%, FUN_00504420
-92.0%, FUN_00427c40 88.9%, FUN_0050a740 81.5%.
-
+Milestone 6 in progress. Match total 555/2277 functions (24.37%; 3.17% of code
+bytes). Last session byte-matched seven race-screen, media and interface helpers
+exactly and parked FUN_00532960 at 97.3% (outer gate jumps directly to the
+epilogue; oracle targets the inner return trampoline). Other parked:
+FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0 54.5%, FUN_0044ac50 23.5%,
+FUN_0044fe90 82.1%, FUN_0049d810 92.3%, FUN_00504420 92.0%, FUN_00427c40 88.9%,
+FUN_0050a740 81.5%.
 ## Immediate next steps
 
-1. Continue the remaining race/network helpers: 0x00512260 (133, race screen
-   open B), 0x00512f50 (147, rotating radio-message append), 0x00512650 (146,
-   radio text redraw); then use `python tools/match.py next --start 0x00500000
-   --max-bytes 180 --smallest` for nearby support functions. Skip 0x00539830:
-   the final game-function slice includes import thunks.
+1. Continue small/medium helpers from `python tools/match.py next --start
+   0x00500000 --max-bytes 180 --smallest`: 0x00530060 (113, track dialog
+   setup), 0x00535fb0 (113, team-name fixed-slot index), 0x00538620 (114,
+   menu item data cleanup), 0x00535250 (115, split window layout),
+   0x0052bcb0 (120, menu mode branch), 0x005166c0 (129, inactive-screen
+   display step), 0x00524f00 (136, ordered range selection), 0x0052ffd0
+   (140, timed result marker write) and 0x00503930 (142, dialog centering).
+   Skip 0x00539830: the final game-function slice includes import thunks.
 2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
-3. Optional: retry FUN_00402590 with plain if/else dead-jump shape.
-
+3. Optional: retry FUN_00532960 outer-gate threading or FUN_00402590.
 ## Compiler-shape notes
 
-- Nested if/else returns reproduce threaded comparator jumps; extern stdcall
-  without dllimport calls the .text import thunk. More notes: docs/MATCHING.md.
-
+- An early return before ordinary statements can reproduce an unreachable body
+  after an unconditional entry jump. More proven encodings are in
+  docs/MATCHING.md.
 ## Guardrails
 
 - Read AGENTS.md first. Oracle GPM2/GPM2.EXE; Ghidra pseudocode is a hypothesis.

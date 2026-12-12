@@ -165,6 +165,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 - **A loop `if`/`else` with `continue` in one branch and `break` in the other**
   reproduces chains of unreachable jump artifacts after both terminal branches.
   Unlocked the stream free-slot scan `FUN_00535bb0`.
+- **An early `return` before ordinary statements keeps compiling the unreachable
+  tail**. Use this when the oracle enters with a return-value load and an
+  unconditional jump to the epilogue but still contains a full unreachable body;
+  it unlocked `FUN_00537ac0`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
