@@ -11725,10 +11725,14 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     uint16_t results_word;
     int32_t release_counter;
     uint32_t transient_handle;
+    uint32_t setup_seen[GPM2_RACE_CAR_COUNT];
+    uint32_t setup_career_source;
+    uint32_t setup_career_destination;
     gpm2_ui_state_t ui_state;
     gpm2_race_frame_timer_stop_in_t timer_in;
     gpm2_race_fia_message_in_t fia_in;
     gpm2_race_ui_record_close_in_t close_in;
+    gpm2_race_results_screen_setup4a8f30_in_t setup_in;
     gpm2_race_release_completion_in_t completion_in;
     gpm2_race_frame_tick_in_t frame_in;
     gpm2_race_frame_tick_out_t out;
@@ -11742,11 +11746,17 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     memset(&timer_in, 0, sizeof(timer_in));
     memset(&fia_in, 0, sizeof(fia_in));
     memset(&close_in, 0, sizeof(close_in));
+    memset(&setup_in, 0, sizeof(setup_in));
     memset(&completion_in, 0, sizeof(completion_in));
     memset(&frame_in, 0, sizeof(frame_in));
     for (index = 0; index < GPM2_RACE_GRID_SLOTS; index++) {
         order_words[index] = -1;
     }
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        setup_seen[index] = 0x2000 + index;
+    }
+    setup_career_source = 0x3456;
+    setup_career_destination = 0x9999;
     cars[0][0x06] = 8;
     active_word = 99;
     copied_word = 99;
@@ -11770,6 +11780,13 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     close_in.record_index = 0;
     close_in.ui_records = ui_records;
     close_in.transient_handle = &transient_handle;
+    setup_in.param = 0;
+    setup_in.network_mode_57b2ee = 0;
+    setup_in.network_secondary_57b2e6 = 0;
+    setup_in.seen_table_67db30 = setup_seen;
+    setup_in.career_source_6be738 = &setup_career_source;
+    setup_in.career_destination_6dc704 = &setup_career_destination;
+    setup_in.results_word_651b48 = &results_word;
     completion_in.release_counter_651474 = &release_counter;
     completion_in.freeze_word_66d40a = 1;
     completion_in.draw_state_67db2a = &draw_state;
@@ -11783,6 +11800,7 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     completion_in.body_text_2417 = "timeout-body";
     completion_in.fia_message = &fia_in;
     completion_in.record_close = &close_in;
+    completion_in.results_screen_setup = &setup_in;
     completion_in.results_word_651b48 = &results_word;
     frame_in.order_words = order_words;
     frame_in.visited_bytes = visited;
@@ -11803,6 +11821,9 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     CHECK(out.release_timeout_completion_fia_message_events == 1);
     CHECK(out.release_timeout_completion_registration_events == 1);
     CHECK(out.release_timeout_completion_mode2_prepare_events == 1);
+    CHECK(out.release_timeout_completion_mode2_results_seen_clears == GPM2_RACE_CAR_COUNT);
+    CHECK(out.release_timeout_completion_mode2_results_career_copy_writes == 1);
+    CHECK(out.release_timeout_completion_mode2_results_registration_draw == 0x4a9420);
     CHECK(out.release_timeout_completion_record_close_events == 2);
     CHECK(out.release_timeout_completion_dialog_output_events == 1);
     CHECK(out.release_timeout_completion_results_word_writes == 1);
@@ -11815,6 +11836,57 @@ static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     CHECK(context_depth == 1);
     CHECK(results_word == 1);
     CHECK(active_word == 0 && copied_word == 99 && marker_byte == 0);
+    CHECK(setup_career_destination == 0x3456);
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        CHECK(setup_seen[index] == 0);
+    }
+}
+
+static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
+    uint32_t seen[GPM2_RACE_CAR_COUNT];
+    uint32_t destination;
+    uint32_t career_source;
+    uint16_t results_word;
+    gpm2_race_results_screen_setup4a8f30_in_t in;
+    gpm2_race_results_screen_setup4a8f30_out_t out;
+    int32_t index;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) seen[index] = 0x1000 + index;
+    destination = 0x1111;
+    career_source = 0xabcd;
+    results_word = 0x2222;
+    memset(&in, 0, sizeof(in));
+    in.param = 0;
+    in.network_mode_57b2ee = 0;
+    in.network_secondary_57b2e6 = 0;
+    in.seen_table_67db30 = seen;
+    in.career_source_6be738 = &career_source;
+    in.career_destination_6dc704 = &destination;
+    in.results_word_651b48 = &results_word;
+    CHECK(gpm2_race_results_screen_setup4a8f30(&in, &out) == 1);
+    CHECK(out.window_close_events == 1);
+    CHECK(out.initial_network_menu_events == 0);
+    CHECK(out.region_update_events == 1);
+    CHECK(out.seen_clear_writes == GPM2_RACE_CAR_COUNT);
+    CHECK(out.career_copy_writes == 1 && destination == 0xabcd);
+    CHECK(out.registration_events == 1 && out.registration_draw == 0x4a9420);
+    CHECK(out.control_create_events == 1);
+    CHECK(out.parameter_display_events == 0);
+    CHECK(out.results_word_writes == 1 && results_word == 0);
+    CHECK(out.capture_events == 1);
+    CHECK(out.final_network_menu_events == 1);
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) CHECK(seen[index] == 0);
+
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) seen[index] = 1;
+    destination = 0;
+    results_word = 0;
+    in.param = 1;
+    in.network_mode_57b2ee = 2;
+    in.network_secondary_57b2e6 = 1;
+    CHECK(gpm2_race_results_screen_setup4a8f30(&in, &out) == 1);
+    CHECK(out.initial_network_menu_events == 1);
+    CHECK(out.registration_draw == 0x4a9d50);
+    CHECK(out.parameter_display_events == 2);
+    CHECK(results_word == 1);
 }
 
 static void test_m6_grid_order_case61(void) {
@@ -24598,6 +24670,7 @@ int main(void) {
     test_m6_frame_network_completion_precedes_session5();
     test_m6_frame_mode2_empty_completion_oracle_ordering();
     test_m6_frame_release_timeout_completion_oracle_ordering();
+    test_m6_results_screen_setup4a8f30_oracle_ordering();
     test_m6_qualifying_results_apply4877e0();
     test_m6_qualifying_frame_classify4a9060();
     test_m6_qualifying_event_producer528120();

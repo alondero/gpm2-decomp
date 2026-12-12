@@ -4041,6 +4041,34 @@ typedef struct {
 } gpm2_race_network_completion_in_t;
 
 typedef struct {
+    int32_t param;
+    uint32_t network_mode_57b2ee;
+    uint32_t network_secondary_57b2e6;
+    uint32_t *seen_table_67db30;
+    const uint32_t *career_source_6be738;
+    uint32_t *career_destination_6dc704;
+    uint16_t *results_word_651b48;
+} gpm2_race_results_screen_setup4a8f30_in_t;
+
+typedef struct {
+    int32_t window_close_events;
+    int32_t initial_network_menu_events;
+    int32_t region_update_events;
+    int32_t seen_clear_writes;
+    int32_t career_copy_writes;
+    int32_t registration_events;
+    uint32_t registration_draw;
+    uint32_t registration_action;
+    uint32_t registration_fallback;
+    int32_t control_create_events;
+    int32_t parameter_display_events;
+    int32_t control_activation_events;
+    int32_t results_word_writes;
+    int32_t capture_events;
+    int32_t final_network_menu_events;
+} gpm2_race_results_screen_setup4a8f30_out_t;
+
+typedef struct {
     int32_t *release_counter_651474;
     int16_t freeze_word_66d40a;
     uint8_t *draw_state_67db2a;
@@ -4054,6 +4082,7 @@ typedef struct {
     const char *body_text_2417;
     const gpm2_race_fia_message_in_t *fia_message;
     const gpm2_race_ui_record_close_in_t *record_close;
+    const gpm2_race_results_screen_setup4a8f30_in_t *results_screen_setup;
     uint16_t *results_word_651b48;
 } gpm2_race_release_completion_in_t;
 
@@ -4086,6 +4115,9 @@ typedef struct {
     int32_t context_depth_decrements;
     uint8_t context_depth_after;
     int32_t mode2_prepare_events;
+    int32_t mode2_results_seen_clears;
+    int32_t mode2_results_career_copy_writes;
+    uint32_t mode2_results_registration_draw;
     int32_t record_close_events;
     int32_t dialog_output_events;
     int32_t results_word_writes;
@@ -4192,6 +4224,9 @@ typedef struct {
     int32_t release_timeout_completion_fia_message_events;
     int32_t release_timeout_completion_registration_events;
     int32_t release_timeout_completion_mode2_prepare_events;
+    int32_t release_timeout_completion_mode2_results_seen_clears;
+    int32_t release_timeout_completion_mode2_results_career_copy_writes;
+    uint32_t release_timeout_completion_mode2_results_registration_draw;
     int32_t release_timeout_completion_record_close_events;
     int32_t release_timeout_completion_dialog_output_events;
     int32_t release_timeout_completion_results_word_writes;
@@ -4411,7 +4446,11 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
 /* Pre-scan DAT_00651474 timeout completion branch of FUN_0048b350. The oracle
    ordering differs from the empty-field branch: FUN_00494020 precedes the
    byte-0x0067db2a clear, resource 0x2417 is the timeout body, and the mode-two
-   tail includes the controlled FUN_004a8f30(0) boundary before FUN_004a8f00. */
+   tail includes semantic FUN_004a8f30(0) state ownership before FUN_004a8f00. */
+int32_t gpm2_race_results_screen_setup4a8f30(
+    const gpm2_race_results_screen_setup4a8f30_in_t *in,
+    gpm2_race_results_screen_setup4a8f30_out_t *out);
+
 int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
                                                   const gpm2_race_release_completion_in_t *in,
                                                   gpm2_race_release_timeout_out_t *out);

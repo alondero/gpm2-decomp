@@ -5735,6 +5735,51 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
     return 1;
 }
 
+int32_t gpm2_race_results_screen_setup4a8f30(
+    const gpm2_race_results_screen_setup4a8f30_in_t *in,
+    gpm2_race_results_screen_setup4a8f30_out_t *out) {
+    int32_t index;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->seen_table_67db30 == 0 ||
+        in->career_source_6be738 == 0 || in->career_destination_6dc704 == 0 ||
+        in->results_word_651b48 == 0) {
+        return -1;
+    }
+
+    out->window_close_events++;
+    if (in->network_mode_57b2ee != 0u) {
+        out->initial_network_menu_events++;
+    }
+    out->region_update_events++;
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        in->seen_table_67db30[index] = 0;
+        out->seen_clear_writes++;
+    }
+    *in->career_destination_6dc704 = *in->career_source_6be738;
+    out->career_copy_writes++;
+
+    out->registration_events++;
+    if (in->network_mode_57b2ee == 0u || in->network_secondary_57b2e6 == 0u) {
+        out->registration_draw = 0x4a9420u;
+    } else {
+        out->registration_draw = 0x4a9d50u;
+    }
+    out->registration_action = 0x4aa050u;
+    out->registration_fallback = 0x407550u;
+    out->control_create_events++;
+    if (in->param != 0) {
+        out->parameter_display_events += 2;
+    }
+    out->control_activation_events++;
+    *in->results_word_651b48 = (uint16_t)in->param;
+    out->results_word_writes++;
+    out->capture_events++;
+    out->final_network_menu_events++;
+    return 1;
+}
+
 int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
                                                   const gpm2_race_release_completion_in_t *in,
                                                   gpm2_race_release_timeout_out_t *out) {
@@ -5750,8 +5795,7 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
         in->context_depth_71b344 == 0 || in->timer_stop == 0 ||
         in->timer_stop->flags_66e508 == 0 || in->screen_update_ui_state == 0 ||
         in->title_text_2404 == 0 || in->body_text_2417 == 0 ||
-        in->fia_message == 0 || in->record_close == 0 ||
-        in->results_word_651b48 == 0) {
+        in->fia_message == 0) {
         return -1;
     }
     flags = in->timer_stop->flags_66e508;
@@ -5810,8 +5854,20 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
     out->context_depth_after = *in->context_depth_71b344;
 
     if (session_kind == 2u) {
+        gpm2_race_results_screen_setup4a8f30_out_t setup_out;
         gpm2_race_ui_record_close_out_t close_out;
+        if (in->results_screen_setup == 0 || in->record_close == 0 ||
+            in->results_word_651b48 == 0) {
+            return -1;
+        }
+        if (gpm2_race_results_screen_setup4a8f30(in->results_screen_setup,
+                                                 &setup_out) != 1) {
+            return -1;
+        }
         out->mode2_prepare_events++;
+        out->mode2_results_seen_clears = setup_out.seen_clear_writes;
+        out->mode2_results_career_copy_writes = setup_out.career_copy_writes;
+        out->mode2_results_registration_draw = setup_out.registration_draw;
         close_result = gpm2_race_ui_record_close_step(in->record_close, &close_out);
         if (close_result < 0) {
             return -1;
@@ -6035,6 +6091,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->release_timeout_completion_fia_message_events += timeout_out.fia_message_events;
             out->release_timeout_completion_registration_events += timeout_out.registration_events;
             out->release_timeout_completion_mode2_prepare_events += timeout_out.mode2_prepare_events;
+            out->release_timeout_completion_mode2_results_seen_clears += timeout_out.mode2_results_seen_clears;
+            out->release_timeout_completion_mode2_results_career_copy_writes += timeout_out.mode2_results_career_copy_writes;
+            out->release_timeout_completion_mode2_results_registration_draw = timeout_out.mode2_results_registration_draw;
             out->release_timeout_completion_record_close_events += timeout_out.record_close_events;
             out->release_timeout_completion_dialog_output_events += timeout_out.dialog_output_events;
             out->release_timeout_completion_results_word_writes += timeout_out.results_word_writes;
