@@ -5634,6 +5634,62 @@ def test_practice_state8c_substitution_queue_production(boot_exe):
             except Exception:
                 process.kill()
 
+def test_practice_state8c_component_damage_allocation(boot_exe):
+    """A non-severe practice crash that does not take the replacement-driver
+    roll must reach the oracle component-damage allocation branch. The hook only
+    places a player car at the timeout boundary and selects the random seed;
+    component selection, stock-cost arithmetic and repair/retirement ordering
+    remain genuine."""
+    import os
+    import re
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_CRASH8C"] = "1"
+    env["GPM2_BOOT_TEST_CRASH8C_PLAYER"] = "1"
+    env["GPM2_BOOT_TEST_CRASH8C_RNG_SEED"] = "19"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_state8c_timeout", process, timeout=10)
+        first = next(ln for ln in lines if "race_state8c_timeout" in ln)
+        assert "sev=0" in first and "repl=0" in first, first
+        assert "cdmg=1" in first and "cdcost=3" in first, first
+        assert "cdrep=1 cdins=0 q1a=0" in first, first
+        match = re.search(r"cdrep=(\d+) cdins=(\d+) q1a=(\d+)", first)
+        assert match, first
+        assert int(match.group(1)) + int(match.group(2)) == 1, first
+        assert "backing=live" in first, first
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
     """A non-race state-0x80 transition must load the reason text selected by
     a pre-existing incident byte. The test hooks only place the car and incident

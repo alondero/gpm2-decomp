@@ -508,6 +508,7 @@ typedef struct {
     uint16_t network_flags;
     int32_t crash_effect_gate;
     uint8_t *replacement_table;
+    const uint8_t *component_stock_table;
     const uint8_t *driver_value_lookup;
     uint8_t driver_value_adjustment;
     const int16_t *driver_value_selector_table;
@@ -525,6 +526,7 @@ typedef struct {
     const uint8_t *special_driver_names;
     const char *format_resource_2305;
     const char *format_resource_2306;
+    const char *format_resource_2307;
     const char *format_resource_240c;
     const uint8_t *team_car_numbers;
     uint8_t *radio_reason_codes;
@@ -543,6 +545,7 @@ typedef struct {
     int32_t radio_fia_network_state_57b2ee;
     int32_t radio_fia_network_state_57b2e6;
     uint16_t radio_fia_network_flags;
+    uint32_t network_primary_state_57b2ee;
     uint8_t *radio_fia_packet;
     uint32_t radio_fia_packet_capacity;
     uint8_t *radio_fia_display_payload;
@@ -627,6 +630,22 @@ typedef struct {
     int32_t replacement_no_spare_ordering_events;
     int32_t replacement_no_spare_queue10_events;
     int32_t replacement_no_spare_retirements;
+    int32_t component_damage_random_rolls;
+    int32_t component_damage_count;
+    int32_t component_damage_first_component;
+    int32_t component_damage_fetch_events;
+    int32_t component_damage_cost;
+    int32_t component_damage_stock_before;
+    int32_t component_damage_stock_after;
+    int32_t component_damage_repair_events;
+    int32_t component_damage_insufficient_events;
+    int32_t component_damage_zeroed_conditions;
+    int32_t component_damage_format_events;
+    int32_t component_damage_ordering_events;
+    int32_t component_damage_queue1a_events;
+    int32_t component_damage_participation_writes;
+    int32_t component_damage_network_update_events;
+    int32_t component_damage_network_message_send_events;
     int32_t unrecovered_tail;
 } gpm2_race_state8c_out_t;
 
@@ -4143,6 +4162,11 @@ typedef struct {
     int32_t state8c_replacement_missing_queue19_events;
     int32_t state8c_replacement_no_spare_queue10_events;
     int32_t state8c_replacement_triggered_events;
+    int32_t state8c_component_damage_events;
+    int32_t state8c_component_damage_cost;
+    int32_t state8c_component_damage_repair_events;
+    int32_t state8c_component_damage_insufficient_events;
+    int32_t state8c_component_damage_queue1a_events;
     int32_t state8c_radio_fia_existing_popup_close_events;
     int32_t pit_queue_append_events;
     int32_t pit_queue_last_car_index;

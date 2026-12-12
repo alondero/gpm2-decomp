@@ -3245,6 +3245,110 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
                     }
                 }
             }
+            else if ((in->network_flags & 8u) == 0u) {
+                if (in->replacement_table != 0 && in->replacement_counter_table != 0 &&
+                    in->component_stock_table != 0 && team_index >= 0 &&
+                    team_index < GPM2_RACE_TEAM_COUNT && car[0x26] < 3u) {
+                    static const uint8_t attribute_perm[19] = {
+                        0, 1, 2, 3, 4, 5, 6, 8, 7, 9,
+                        10, 11, 12, 13, 14, 15, 16, 17, 18
+                    };
+                    int32_t selected[3] = {0, 0, 0};
+                    int32_t entry_base = (int32_t)team_index * 432 + (int32_t)car[0x26] * 144;
+                    uint8_t *entry = in->replacement_table + entry_base;
+                    int32_t damage_count;
+                    int32_t select_index;
+                    int32_t damage_index;
+                    damage_count = ((out->component_damage_random_rolls++,
+                                     gpm2_msvc_rand(rng)) * 3) / 0x7fff + 1;
+                    out->component_damage_count = damage_count;
+                    for (select_index = 0; select_index < damage_count; select_index++) {
+                        int32_t component;
+                        int32_t available;
+                        do {
+                            component = ((out->component_damage_random_rolls++,
+                                          gpm2_msvc_rand(rng)) * 0x13) / 0x7fff;
+                            available = gpm2_race_component_available(entry, component);
+                        } while (available == 0);
+                        selected[select_index] = component;
+                        if (select_index == 0) {
+                            out->component_damage_first_component = component;
+                        }
+                    }
+                    for (damage_index = 0; damage_index < damage_count; damage_index++) {
+                        int32_t component = selected[damage_index];
+                        int32_t slot = entry[attribute_perm[component]];
+                        const uint8_t *stock_entry = in->component_stock_table +
+                            ((component * 0x10 + slot) * 6);
+                        int16_t stock_value = race_record_read_s16(stock_entry, 0);
+                        int32_t cost = ((int32_t)stock_value +
+                                        (((int32_t)stock_value >> 31) & 3)) >> 2;
+                        int32_t spare_offset = (int32_t)team_index * 0x62 + 0x0a;
+                        int16_t spare_before = race_record_read_s16(
+                            in->replacement_counter_table, spare_offset);
+                        out->component_damage_fetch_events++;
+                        out->component_damage_cost = cost;
+                        out->component_damage_stock_before = spare_before;
+                        if ((int32_t)spare_before - cost < 0) {
+                            int32_t zero_index;
+                            out->component_damage_insufficient_events++;
+                            for (zero_index = damage_index; zero_index < damage_count; zero_index++) {
+                                int32_t condition_offset = entry_base + 0x2e + selected[zero_index] * 2;
+                                in->replacement_table[condition_offset] = 0;
+                                in->replacement_table[condition_offset + 1] = 0;
+                                out->component_damage_zeroed_conditions++;
+                            }
+                            race_state8c_write_retirement(car, in->session_mode);
+                            out->component_damage_ordering_events++;
+                            race_state8c_ordering_event(car, in, out, 0x67);
+                            out->component_damage_format_events++;
+                            race_state8c_format_driver_message(
+                                car, in, 0x2307, in->format_resource_2307, out);
+                            if (in->substitution_team_flag == 1u &&
+                                in->session_mode != 5u &&
+                                (in->network_flags & 8u) == 0u) {
+                                out->component_damage_queue1a_events++;
+                                race_state8c_event_queue_push(in, 0x1a);
+                            }
+                            break;
+                        }
+                        else {
+                            uint16_t spare_after = (uint16_t)(spare_before - cost);
+                            in->replacement_counter_table[spare_offset] = (uint8_t)spare_after;
+                            in->replacement_counter_table[spare_offset + 1] = (uint8_t)(spare_after >> 8);
+                            out->component_damage_stock_after = (int16_t)spare_after;
+                            out->component_damage_repair_events++;
+                            if (in->session_mode != 5u) {
+                                int32_t condition_offset = entry_base + 0x2e + component * 2;
+                                in->replacement_table[condition_offset] = 100;
+                                in->replacement_table[condition_offset + 1] = 0;
+                            }
+                        }
+                    }
+                    if (in->session_mode == 5u && car[0x514] < 8u) {
+                        car[0x514] = (uint8_t)(car[0x514] + 0x14u);
+                        out->component_damage_participation_writes++;
+                        if (in->network_primary_state_57b2ee != 0u) {
+                            gpm2_race_action_forward_in_t action_in;
+                            gpm2_race_action_forward_out_t action_out;
+                            memset(&action_in, 0, sizeof(action_in));
+                            action_in.network_mode = in->network_primary_state_57b2ee;
+                            action_in.freeze_word = in->radio_fia_word;
+                            action_in.session_kind = in->session_mode;
+                            action_in.network_flags = in->network_flags;
+                            action_in.network_value = (uint32_t)in->radio_fia_network_state_57b2e6;
+                            if (gpm2_race_action_forward(1, in->car_index, 0x70,
+                                                         race_record_read_s16(car, 0x06),
+                                                         car[0x514], &action_in,
+                                                         &action_out) < 0) {
+                                return -1;
+                            }
+                            out->component_damage_network_update_events += action_out.inner_calls;
+                            out->component_damage_network_message_send_events += action_out.message.send_calls;
+                        }
+                    }
+                }
+            }
         }
         if (severe) {
             int16_t driver_index = race_record_read_s16(car, 0x22);
@@ -5849,6 +5953,11 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->state8c_replacement_missing_queue19_events += state_out.state8c.replacement_missing_queue19_events;
             out->state8c_replacement_no_spare_queue10_events += state_out.state8c.replacement_no_spare_queue10_events;
             out->state8c_replacement_triggered_events += state_out.state8c.replacement_triggered;
+            out->state8c_component_damage_events += state_out.state8c.component_damage_count;
+            out->state8c_component_damage_cost = state_out.state8c.component_damage_cost;
+            out->state8c_component_damage_repair_events += state_out.state8c.component_damage_repair_events;
+            out->state8c_component_damage_insufficient_events += state_out.state8c.component_damage_insufficient_events;
+            out->state8c_component_damage_queue1a_events += state_out.state8c.component_damage_queue1a_events;
             out->state8c_radio_fia_existing_popup_close_events += state_out.state8c.radio_fia_existing_popup_close_events;
         }
         if (state_out.pit_arrival.player_queue_appends != 0) {

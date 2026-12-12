@@ -11954,6 +11954,7 @@ static void gpm2_boot_race_tick(void) {
     static uint8_t post_fia_display_payload[256];
     static char state8c_resource2305[256];
     static char state8c_resource2306[256];
+    static char state8c_resource2307[256];
     static char state8c_resource240c[256];
     static char state8c_resource242d[256];
     static char state8c_resource230e[256];
@@ -12163,6 +12164,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&state8c_in, 0, sizeof(state8c_in));
     state8c_resource2305[0] = 0;
     state8c_resource2306[0] = 0;
+    state8c_resource2307[0] = 0;
     state8c_resource240c[0] = 0;
     state8c_resource242d[0] = 0;
     state8c_resource230e[0] = 0;
@@ -12175,6 +12177,9 @@ static void gpm2_boot_race_tick(void) {
                                                 gpm2_input.state->platform);
         gpm2_boot_message_resource_string52e910(0x2306, state8c_resource2306,
                                                 sizeof(state8c_resource2306),
+                                                gpm2_input.state->platform);
+        gpm2_boot_message_resource_string52e910(0x2307, state8c_resource2307,
+                                                sizeof(state8c_resource2307),
                                                 gpm2_input.state->platform);
         gpm2_boot_message_resource_string52e910(0x240c, state8c_resource240c,
                                                 sizeof(state8c_resource240c),
@@ -12205,6 +12210,7 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.network_flags = gpm2_input.word66e508;
     state8c_in.crash_effect_gate = gpm2_input.byte66d40a != 0;
     state8c_in.replacement_table = &gpm2_input.seat_records[0][0][0];
+    state8c_in.component_stock_table = &gpm2_input.staff_seed_table[4];
     state8c_in.replacement_counter_table = gpm2_input.session_team_records;
     state8c_in.driver_value_selector_table = gpm2_input.fixture_order;
     state8c_in.driver_value_selector = gpm2_input.word69eb24;
@@ -12217,6 +12223,7 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.special_driver_names = (const uint8_t *)&gpm2_input.career_names.name_pool[0][0];
     state8c_in.format_resource_2305 = state8c_resource2305[0] != 0 ? state8c_resource2305 : 0;
     state8c_in.format_resource_2306 = state8c_resource2306[0] != 0 ? state8c_resource2306 : 0;
+    state8c_in.format_resource_2307 = state8c_resource2307[0] != 0 ? state8c_resource2307 : 0;
     state8c_in.format_resource_240c = state8c_resource240c[0] != 0 ? state8c_resource240c : 0;
     state8c_in.format_resource_242d = state8c_resource242d[0] != 0 ? state8c_resource242d : 0;
     state8c_in.format_resource_230e = state8c_resource230e[0] != 0 ? state8c_resource230e : 0;
@@ -12232,6 +12239,7 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.radio_fia_network_state_57b2ee = (int32_t)gpm2_input.dword57b2ee;
     state8c_in.radio_fia_network_state_57b2e6 = (int32_t)gpm2_input.dword57b2e6;
     state8c_in.radio_fia_network_flags = gpm2_input.word66e508;
+    state8c_in.network_primary_state_57b2ee = gpm2_input.dword57b2ee;
     state8c_in.radio_fia_packet = state8c_fia_packet;
     state8c_in.radio_fia_packet_capacity = sizeof(state8c_fia_packet);
     state8c_in.radio_fia_display_payload = state8c_fia_display_payload;
@@ -12642,7 +12650,7 @@ static void gpm2_boot_race_tick(void) {
                                          (gpm2_input.race_cars[state_index][0x25] << 8));
                 uint32_t team_write = team >= 0 && team < GPM2_TEAM_RECORD_SLOTS
                     ? gpm2_input.team_records[team][0xdd] : 0;
-                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u fx=%d fxxy=%d,%d sev=%d q17=%d q18=%d q19=%d q0a=%d repl=%d pxclose=%d backing=live genuine=state0x8c",
+                gpm2_input_tracef("race_state8c_timeout car=%d result=2 timeout=1 state=0x%x incident=%u teamwrite=%u eventq=%d uiq=%u fx=%d fxxy=%d,%d sev=%d q17=%d q18=%d q19=%d q0a=%d repl=%d cdmg=%d cdcost=%d cdrep=%d cdins=%d q1a=%d pxclose=%d backing=live genuine=state0x8c",
                                   state_index, state_after,
                                   (unsigned)gpm2_input.race_zero_flags[state_index],
                                   (unsigned)team_write,
@@ -12657,6 +12665,11 @@ static void gpm2_boot_race_tick(void) {
                                   out.state8c_replacement_missing_queue19_events,
                                   out.state8c_replacement_no_spare_queue10_events,
                                   out.state8c_replacement_triggered_events,
+                                  out.state8c_component_damage_events,
+                                  out.state8c_component_damage_cost,
+                                  out.state8c_component_damage_repair_events,
+                                  out.state8c_component_damage_insufficient_events,
+                                  out.state8c_component_damage_queue1a_events,
                                   out.state8c_radio_fia_existing_popup_close_events);
             }
         }
