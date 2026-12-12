@@ -4184,6 +4184,7 @@ typedef void (*gpm2_race_control_registration44e0e0_hook)(uint32_t draw_callback
                                                             uint32_t action_callback,
                                                             uint32_t fallback_callback,
                                                             void *user);
+typedef int32_t (*gpm2_race_activation44ead0_hook)(int32_t arg, void *user);
 
 typedef int32_t (*gpm2_race_control_create44e240_hook)(int32_t id,
                                                          const char *text,
@@ -4208,6 +4209,12 @@ typedef struct {
     void *control_create_user;
     gpm2_race_control_registration44e0e0_hook control_registration_hook;
     void *control_registration_user;
+    gpm2_race_activation44ead0_hook activation_hook;
+    void *activation_user;
+    uint32_t capture_value_6e932c;
+    uint8_t *capture_ui_records;
+    int32_t capture_ui_record_count;
+    const gpm2_ui_state_t *capture_ui_state;
 } gpm2_race_results_screen_setup4a8f30_in_t;
 
 typedef struct {
@@ -4224,9 +4231,12 @@ typedef struct {
     int32_t control_create_result;
     int32_t control_create_args[9];
     int32_t parameter_display_events;
-    int32_t control_activation_events;
+    int32_t activation_events;
+    int32_t activation_result;
+    int32_t activation_arg;
     int32_t results_word_writes;
     int32_t capture_events;
+    int32_t capture_result;
     int32_t final_network_menu_events;
 } gpm2_race_results_screen_setup4a8f30_out_t;
 
@@ -4290,6 +4300,8 @@ typedef struct {
     int32_t mode2_results_control_create_events;
     int32_t mode2_results_control_create_result;
     uint32_t mode2_results_control_create_key;
+    int32_t mode2_results_capture_result;
+    int32_t mode2_results_activation_result;
     int32_t record_close_events;
     int32_t dialog_output_events;
     int32_t results_output_car_scans;
@@ -4414,6 +4426,8 @@ typedef struct {
     int32_t release_timeout_completion_mode2_results_control_create_events;
     int32_t release_timeout_completion_mode2_results_control_create_result;
     uint32_t release_timeout_completion_mode2_results_control_create_key;
+    int32_t release_timeout_completion_mode2_results_capture_result;
+    int32_t release_timeout_completion_mode2_results_activation_result;
     int32_t release_timeout_completion_record_close_events;
     int32_t release_timeout_completion_dialog_output_events;
     int32_t release_timeout_completion_results_output_car_scans;

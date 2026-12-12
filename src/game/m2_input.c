@@ -11568,6 +11568,26 @@ static void gpm2_boot_sync_control_flags_from_oracle_table(void) {
 
 static void gpm2_boot_qualifying_skip_results_action(void);
 
+static void gpm2_boot_sync_results_ui_state_from_registration(void) {
+    const gpm2_control_registration44e120_state_t *registration = &gpm2_input.control_registration44e120;
+    gpm2_input.race_event_ui_state.field_717608 = registration->dword717608;
+    gpm2_input.race_event_ui_state.field_690a04 = registration->byte690a04;
+    gpm2_input.race_event_ui_state.control_count = registration->dword71760c;
+    gpm2_input.race_event_ui_state.field_690a00 = registration->dword690a00;
+    gpm2_input.race_event_ui_state.field_717610 = registration->dword717610;
+    gpm2_input.race_event_ui_state.field_695f00 = registration->callback695f00;
+    gpm2_input.race_event_ui_state.screen_callback = registration->callback695f04;
+    gpm2_input.race_event_ui_state.field_695f08 = registration->callback695f08;
+    gpm2_input.race_event_ui_state.field_6909fc = registration->dword6909fc;
+    gpm2_input.race_event_ui_state.field_695f10 = registration->dword695f10;
+    gpm2_input.race_event_ui_state.field_695f18 = registration->dword695f18;
+    gpm2_input.race_event_ui_state.field_690a08 = registration->dword690a08;
+    gpm2_input.race_event_ui_state.field_695ef0 = registration->dword695ef0;
+    gpm2_input.race_event_ui_state.field_692f6c = registration->dword692f6c;
+    gpm2_input.race_event_ui_state.field_6b741c = registration->dword6b741c;
+    gpm2_input.race_event_ui_state.field_6e8ef0 = (int8_t)registration->byte6e8ef0;
+}
+
 static void gpm2_boot_results_control_registration44e0e0(uint32_t draw_callback,
                                                          uint32_t action_callback,
                                                          uint32_t fallback_callback,
@@ -11583,6 +11603,15 @@ static void gpm2_boot_results_control_registration44e0e0(uint32_t draw_callback,
                             gpm2_boot_qualifying_skip_results_action, "FUN_004aa050",
                             gpm2_input_noop, "FUN_00407550", 1);
     gpm2_boot_sync_controls_to_oracle_table();
+    gpm2_boot_sync_results_ui_state_from_registration();
+}
+
+static int32_t gpm2_boot_results_activation44ead0(int32_t arg, void *user) {
+    (void)user;
+    gpm2_input_tracef("results_activation FUN_0044ead0 arg=%d genuine=1", arg);
+    gpm2_input_screen_refresh();
+    gpm2_input.race_event_ui_state.field_717608 = 0;
+    return 1;
 }
 
 static int32_t gpm2_boot_results_control_create44e240(int32_t id,
@@ -11600,6 +11629,7 @@ static int32_t gpm2_boot_results_control_create44e240(int32_t id,
     index = gpm2_input_control_create_core(id, text, x, y, width_units,
                                            key, key_index, image, flags);
     gpm2_boot_sync_controls_to_oracle_table();
+    gpm2_input.race_event_ui_state.control_count = (uint32_t)gpm2_input.control_count;
     gpm2_input_tracef("results_control_create FUN_0044e240 index=%d id=%d x=%d y=%d width=%d key=0x%x keyindex=%d image=%d flags=0x%x genuine=1",
                       index, id, x, y, width_units, key, key_index, image, flags);
     return index;
@@ -12037,6 +12067,11 @@ static void gpm2_boot_race_tick(void) {
     mode2_results_setup_in.career_destination_6dc704 = &gpm2_input.dword6dc704;
     mode2_results_setup_in.control_create_hook = gpm2_boot_results_control_create44e240;
     mode2_results_setup_in.control_registration_hook = gpm2_boot_results_control_registration44e0e0;
+    mode2_results_setup_in.activation_hook = gpm2_boot_results_activation44ead0;
+    mode2_results_setup_in.capture_value_6e932c = gpm2_input.dword6e932c;
+    mode2_results_setup_in.capture_ui_records = gpm2_input.ui_window_records;
+    mode2_results_setup_in.capture_ui_record_count = 7;
+    mode2_results_setup_in.capture_ui_state = &gpm2_input.race_event_ui_state;
     mode2_results_forward_in.network_mode_57b2ee = gpm2_input.dword57b2ee;
     mode2_results_forward_in.network_secondary_57b2e6 = gpm2_input.dword57b2e6;
     mode2_results_forward_in.table = &gpm2_input.race_qualifying_table;
@@ -12999,7 +13034,7 @@ static void gpm2_boot_race_tick(void) {
             gpm2_boot_sync_control_flags_from_oracle_table();
         }
         if (out.release_timeout_completion_events != 0) {
-            gpm2_input_tracef("race_release_timeout_completion tick=%d counter=%d depth=%u timer=%d screen=%d fia=%d prepare=%d seen=%d copy=%d reg=0x%x create=%d cindex=%d ckey=0x%x close=%d dialog=%d scan=%d resultmsg=%d results=%d cerase=0x%x ceflags=%u sessioncomplete=%d backing=live genuine=0x48b350-release-timeout",
+            gpm2_input_tracef("race_release_timeout_completion tick=%d counter=%d depth=%u timer=%d screen=%d fia=%d prepare=%d seen=%d copy=%d reg=0x%x create=%d cindex=%d ckey=0x%x act=%d cap=%d close=%d dialog=%d scan=%d resultmsg=%d results=%d cerase=0x%x ceflags=%u sessioncomplete=%d backing=live genuine=0x48b350-release-timeout",
                               gpm2_input.race_tick_count + 1,
                               out.release_completion_counter_value,
                               (unsigned)out.release_timeout_completion_context_depth_after,
@@ -13013,6 +13048,8 @@ static void gpm2_boot_race_tick(void) {
                               out.release_timeout_completion_mode2_results_control_create_events,
                               out.release_timeout_completion_mode2_results_control_create_result,
                               (unsigned)out.release_timeout_completion_mode2_results_control_create_key,
+                              out.release_timeout_completion_mode2_results_activation_result,
+                              out.release_timeout_completion_mode2_results_capture_result,
                               out.release_timeout_completion_record_close_events,
                               out.release_timeout_completion_dialog_output_events,
                               out.release_timeout_completion_results_output_car_scans,
