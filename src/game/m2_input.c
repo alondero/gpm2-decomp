@@ -38,6 +38,9 @@
 
 static uint8_t gpm2_panel_remap[0x1000];
 static int32_t gpm2_type3_source_valid = 0;
+static void gpm2_boot_race_frame_erase_hook(int32_t x, int32_t y,
+                                            int32_t width, int32_t height,
+                                            void *user);
 
 typedef void (*gpm2_input_callback_t)(void);
 
@@ -439,6 +442,7 @@ typedef struct {
     uint32_t dword53e010;
     int32_t race_test_player_pit_done;
     int32_t race_test_crash8c_done;
+    int32_t race_test_command6_pending;
     uint32_t dword651108;
     uint32_t dword66d1a8;
     int32_t race_session_started;
@@ -11718,10 +11722,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&pitlane_in, 0, sizeof(pitlane_in));
     memset(&pit_exit_in, 0, sizeof(pit_exit_in));
     memset(&pit_arrival_in, 0, sizeof(pit_arrival_in));
-    /* FUN_0048b350 frame entry invokes FUN_004816a0 before the scan: the
-     * car-index queue count is cleared every frame while stale queue bytes
-     * remain in place. */
-    gpm2_input.byte67dbcc = 0;
+    /* FUN_0048b350 frame-entry reset ownership is inside the race frame. */
     clock_in.tick_word = &gpm2_input.race_tick_word;
     clock_in.minute_word = &gpm2_input.race_minute_word;
     clock_in.minute_reset_word = &gpm2_input.race_minute_reset_word;
@@ -12458,6 +12459,11 @@ static void gpm2_boot_race_tick(void) {
     qualifying_event_in.message_buffer_capacity = sizeof(gpm2_input.race_event_suffix_661140);
     qualifying_event_in.event_queue = gpm2_input.race_event_queue;
     qualifying_event_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
+    in.frame_entry_interaction_flag = gpm2_input.byte66d40a != 0;
+    in.frame_entry_queue_count_67dbcc = &gpm2_input.byte67dbcc;
+    in.frame_entry_event_count_66d3a8 = &gpm2_input.dword66d3a8;
+    in.frame_entry_command_count_66e50c = &gpm2_input.race_command_count66e50c;
+    in.frame_entry_erase_hook = gpm2_boot_race_frame_erase_hook;
     in.release_rotation = &release_in;
     in.network_car_packet = &packet_in;
     in.qualifying_frame = &qualifying_frame_in;
@@ -12656,6 +12662,14 @@ static void gpm2_boot_race_tick(void) {
         }
     }
     if (gpm2_input.race_tick_count == 0) {
+        gpm2_input_tracef("race_frame_entry tick=1 resets=%d scan=%d copies=%d first=%d,%d backing=live genuine=FUN_0048b350-entry",
+                          out.frame_entry_event_count_clears +
+                              out.frame_entry_queue_count_clears +
+                              out.frame_entry_command_count_clears,
+                          out.frame_entry_erase_scan_count,
+                          out.frame_entry_erase_copy_events,
+                          out.frame_entry_erase_first_x,
+                          out.frame_entry_erase_first_y);
         gpm2_input_tracef("race_collision_interaction flag=%d genuine=DAT_0066d40a",
                           scan.interaction_flag);
     }
@@ -16690,8 +16704,9 @@ static void gpm2_boot_session_hub_screen(void) {
     gpm2_input_tracef("weekend_hub_ready type=%d", (int)type);
 }
 
-static void gpm2_boot_copy_background_rect_49d850(int32_t x, int32_t y,
-                                                   int32_t width, int32_t height) {
+static void gpm2_boot_copy_background_rect_49d850_impl(int32_t x, int32_t y,
+                                                        int32_t width, int32_t height,
+                                                        int32_t trace_enabled) {
     uint8_t *framebuffer;
     int32_t row;
     int32_t col;
@@ -16702,8 +16717,10 @@ static void gpm2_boot_copy_background_rect_49d850(int32_t x, int32_t y,
     if (framebuffer == 0) {
         return;
     }
-    gpm2_input_tracef("formation_timer_restore FUN_0049d850 x=%d y=%d width=%d height=%d",
-                      x, y, width, height);
+    if (trace_enabled) {
+        gpm2_input_tracef("formation_timer_restore FUN_0049d850 x=%d y=%d width=%d height=%d",
+                          x, y, width, height);
+    }
     for (row = 0; row <= height; row++) {
         int32_t sy = y + row;
         if (sy < 0 || sy >= GPM2_PAINT_ROWS) {
@@ -16719,6 +16736,26 @@ static void gpm2_boot_copy_background_rect_49d850(int32_t x, int32_t y,
             framebuffer[offset] = gpm2_input.state->background_buffer[offset];
         }
     }
+}
+
+static void gpm2_boot_copy_background_rect_49d850(int32_t x, int32_t y,
+                                                   int32_t width, int32_t height) {
+    gpm2_boot_copy_background_rect_49d850_impl(x, y, width, height, 1);
+}
+
+static void gpm2_boot_race_frame_erase_hook(int32_t x, int32_t y,
+                                            int32_t width, int32_t height,
+                                            void *user) {
+    (void)user;
+    if (gpm2_input.race_test_command6_pending) {
+        gpm2_input.race_command_queue66dea0[0] = 6;
+        gpm2_input.race_command_queue66dea0[1] = 2;
+        gpm2_input.race_command_queue66dea0[2] = 5;
+        gpm2_input.race_command_count66e50c = 1;
+        gpm2_input.race_test_command6_pending = 0;
+        gpm2_input_tracef("race_test_command6_seed op=6 first=2 second=5 after_frame_entry_reset=1 controlled_input=1");
+    }
+    gpm2_boot_copy_background_rect_49d850_impl(x, y, width, height, 0);
 }
 
 /* FUN_0051c0e0. The formation screen is an animated scrolling grid: each
@@ -17228,12 +17265,9 @@ static void gpm2_boot_race_weekend_entry(int32_t arg) {
         gpm2_input.byte66d260 = 0;
         gpm2_input.word67d82e = 0;
         gpm2_input_tracef("race_session_state_reset word66d3bc=0 word66de62=0 byte66d3d0=20 byte66d260=0 word67d82e=0 genuine=1");
+        gpm2_input.race_test_command6_pending = 0;
         if (getenv("GPM2_BOOT_TEST_COMMAND6") != 0) {
-            gpm2_input.race_command_queue66dea0[0] = 6;
-            gpm2_input.race_command_queue66dea0[1] = 2;
-            gpm2_input.race_command_queue66dea0[2] = 5;
-            gpm2_input.race_command_count66e50c = 1;
-            gpm2_input_tracef("race_test_command6_seed op=6 first=2 second=5 controlled_input=1");
+            gpm2_input.race_test_command6_pending = 1;
         }
         gpm2_input.race_tick_word = 0;
         gpm2_input.race_minute_reset_word = 0;

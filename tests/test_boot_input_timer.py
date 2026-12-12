@@ -5639,6 +5639,7 @@ def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
     a pre-existing incident byte. The test hooks only place the car and incident
     byte at the boundary; kind dispatch and resource selection are genuine."""
     import os
+    import re
     if not ASSET_ROOT.is_dir():
         pytest.skip("supplied GPM2 asset directory not present")
     TRACE.unlink(missing_ok=True)
@@ -5674,6 +5675,9 @@ def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
         assert "fia=1 direct=1 popup=0" in radio, radio
         assert "pxclose=1" in radio, radio
         assert "popuplen=" in radio and "backing=live" in radio, radio
+        entry = next(ln for ln in lines if "race_frame_entry" in ln)
+        assert "resets=3" in entry and "backing=live" in entry, entry
+        assert re.search(r"copies=[1-9]", entry), entry
     finally:
         if process.poll() is None:
             try:

@@ -5491,6 +5491,39 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
     if (cars == 0 || in == 0 || in->order_words == 0 || in->visited_bytes == 0) {
         return -1;
     }
+    if (in->frame_entry_event_count_66d3a8 != 0) {
+        gpm2_race_reset_dword_66d3a8(in->frame_entry_event_count_66d3a8);
+        out->frame_entry_event_count_clears++;
+    }
+    if (in->frame_entry_queue_count_67dbcc != 0) {
+        gpm2_race_reset_byte_67dbcc(in->frame_entry_queue_count_67dbcc);
+        out->frame_entry_queue_count_clears++;
+    }
+    if (in->frame_entry_command_count_66e50c != 0) {
+        gpm2_race_reset_dword_66e50c(in->frame_entry_command_count_66e50c);
+        out->frame_entry_command_count_clears++;
+    }
+    if (in->frame_entry_interaction_flag != 0) {
+        int32_t erase_index;
+        out->frame_entry_erase_scan_count = car_count;
+        for (erase_index = 0; erase_index < car_count; erase_index++) {
+            int32_t erase_x = race_record_read_s16(cars[erase_index], 0x00);
+            int32_t erase_y = race_record_read_s16(cars[erase_index], 0x02);
+            if (erase_x > 0 && erase_y > 0 && erase_x < 0x278 && erase_y < 0x193) {
+                if (out->frame_entry_erase_copy_events == 0) {
+                    out->frame_entry_erase_first_x = erase_x;
+                    out->frame_entry_erase_first_y = erase_y;
+                    out->frame_entry_erase_width = 8;
+                    out->frame_entry_erase_height = 8;
+                }
+                out->frame_entry_erase_copy_events++;
+                if (in->frame_entry_erase_hook != 0) {
+                    in->frame_entry_erase_hook(erase_x, erase_y, 8, 8,
+                                               in->frame_entry_erase_user);
+                }
+            }
+        }
+    }
     if (in->frame_clock != 0) {
         if (in->frame_clock->tick_word == 0) {
             return -1;

@@ -1,21 +1,23 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: state-0x8c popup-close evidence propagation.
+of code bytes). Latest verified slice: oracle frame-entry reset and erase
+ownership.
 
 ## Current position
 
-- The FIA display path now owns the oracle popup-close prologue. Nonzero
-  dword-0x00715000 backing restores the 0x006973d4 procedure value, records
-  close message 0x112/0xf060, clears the handle, and only then performs the
-  direct/dialog/popup branch. Native coverage proves the mutation; executable
-  practice coverage injects only pre-existing backing and observes pxclose=1 in state-0x80 and state-0x8c evidence.
-- FUN_0044d760 branch selection, substitution queues, crash display ordering,
-  fuel capacity scaling, replacement counters, severe queue-0x17 production,
-  state-0x80 incident/radio production and network packet root dispatch are
-  already integrated in earlier M6 slices.
+- Frame entry now clears event count 0x0066d3a8, car-index queue byte
+  0x0067dbcc and command count 0x0066e50c through the reconstructed reset
+  helpers in oracle order. With live interaction backing nonzero, it scans
+  all car positions before the tick increment and invokes the shell's real
+  FUN_0049d850 background-copy implementation for in-bounds (x,y,8,8)
+  rectangles. Executable evidence observes resets=3 scan=39 copies=39.
+- FIA popup-close ownership and its state-0x80/state-0x8c evidence, branch
+  selection, substitution queues, crash display ordering, fuel scaling,
+  replacement counters, severe queue production, state-0x80 incident/radio
+  production and network packet root dispatch are already integrated.
 - Collision/contact ordering, deeper spare allocation internals, network
-  transport and pre-frame renderer ownership remain open.
+  transport and remaining pre-frame renderer/commentary ownership stay open.
 
 ## Immediate next steps
 

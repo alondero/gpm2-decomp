@@ -3962,10 +3962,20 @@ int32_t gpm2_race_qualifying_event_producer528120(
     const gpm2_race_qualifying_event_in_t *in,
     gpm2_race_qualifying_event_out_t *out);
 
+typedef void (*gpm2_race_frame_erase_hook)(int32_t x, int32_t y,
+                                           int32_t width, int32_t height,
+                                           void *user);
+
 /* Minimal state dispatch composition: state 8 delegates to the supplied
    normal-driving tick path, state 0x83 runs spin recovery, and other states
    return 0 as unsupported controlled boundaries. */
 typedef struct {
+    int32_t frame_entry_interaction_flag;
+    uint8_t *frame_entry_queue_count_67dbcc;
+    uint32_t *frame_entry_event_count_66d3a8;
+    uint32_t *frame_entry_command_count_66e50c;
+    gpm2_race_frame_erase_hook frame_entry_erase_hook;
+    void *frame_entry_erase_user;
     int32_t pre_scan_stale_car_index;
     int32_t frame_order_sort_enabled; /* order_words has GPM2_RACE_GRID_SLOTS entries */
     int32_t active_car_count;
@@ -3997,6 +4007,15 @@ typedef struct {
 } gpm2_race_frame_tick_in_t;
 
 typedef struct {
+    int32_t frame_entry_queue_count_clears;
+    int32_t frame_entry_event_count_clears;
+    int32_t frame_entry_command_count_clears;
+    int32_t frame_entry_erase_scan_count;
+    int32_t frame_entry_erase_copy_events;
+    int32_t frame_entry_erase_first_x;
+    int32_t frame_entry_erase_first_y;
+    int32_t frame_entry_erase_width;
+    int32_t frame_entry_erase_height;
     int32_t frame_order_sorts;
     int32_t frame_order_active_cars;
     int32_t frame_order_swaps;

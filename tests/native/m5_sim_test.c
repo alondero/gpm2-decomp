@@ -8388,6 +8388,14 @@ static void test_race_state_tick_session_time_up_freeze(void) {
     CHECK(test_s16_at(cars[2],0x06)==0x87 && test_s16_at(cars[2],0x08)==0);
 }
 
+static void test_frame_erase_hook(int32_t x,int32_t y,int32_t width,int32_t height,void *user) {
+    int32_t *values=(int32_t *)user;
+    if (values[0]==0) {
+        values[1]=x; values[2]=y; values[3]=width; values[4]=height;
+    }
+    values[0]++;
+}
+
 static void test_race_frame_tick(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     int16_t order[GPM2_RACE_GRID_SLOTS]={2,0,1};
@@ -8406,6 +8414,10 @@ static void test_race_frame_tick(void) {
     uint8_t drivers[40 * 174];
     int32_t safety_counter;
     int32_t safety_last;
+    uint8_t frame_queue_count=7;
+    uint32_t frame_event_count=9;
+    uint32_t frame_command_count=11;
+    int32_t erase_hook_values[5]={0,0,0,0,0};
     gpm2_rng_t rng;
 
     memset(cars,0,sizeof(cars));
@@ -8440,6 +8452,8 @@ static void test_race_frame_tick(void) {
     test_put_s16(cars[2],0x06,0x87);
     test_put_s16(cars[0],0x04,20); cars[0][0x514]=4;
     test_put_s16(cars[1],0x04,30); cars[1][0x514]=4;
+    test_put_s16(cars[0],0x00,20); test_put_s16(cars[0],0x02,30);
+    test_put_s16(cars[1],0x00,40); test_put_s16(cars[1],0x02,50);
     test_put_s16(cars[2],0x04,10); cars[2][0x514]=4;
     memset(safety_index_words,0,sizeof(safety_index_words));
     memset(drivers,0,sizeof(drivers));
@@ -8455,6 +8469,12 @@ static void test_race_frame_tick(void) {
     in.safety_last_car_dword=&safety_last;
     in.safety_driver_index_words=safety_index_words;
     in.frame_order_sort_enabled=1;
+    in.frame_entry_interaction_flag=1;
+    in.frame_entry_queue_count_67dbcc=&frame_queue_count;
+    in.frame_entry_event_count_66d3a8=&frame_event_count;
+    in.frame_entry_command_count_66e50c=&frame_command_count;
+    in.frame_entry_erase_hook=test_frame_erase_hook;
+    in.frame_entry_erase_user=erase_hook_values;
     gpm2_msvc_srand(&rng,1u);
 
     CHECK(gpm2_race_frame_tick(cars,3,4,&in,&rng,&out)==2);
@@ -8464,6 +8484,14 @@ static void test_race_frame_tick(void) {
     CHECK(out.driver_speed_steps==2);
     CHECK(out.frame_order_sorts==1 && out.frame_order_active_cars==3);
     CHECK(out.frame_order_swaps==1);
+    CHECK(out.frame_entry_queue_count_clears==1 && frame_queue_count==0);
+    CHECK(out.frame_entry_event_count_clears==1 && frame_event_count==0);
+    CHECK(out.frame_entry_command_count_clears==1 && frame_command_count==0);
+    CHECK(out.frame_entry_erase_scan_count==3 && out.frame_entry_erase_copy_events==2);
+    CHECK(out.frame_entry_erase_first_x==20 && out.frame_entry_erase_first_y==30);
+    CHECK(out.frame_entry_erase_width==8 && out.frame_entry_erase_height==8);
+    CHECK(erase_hook_values[0]==2 && erase_hook_values[1]==20 && erase_hook_values[2]==30);
+    CHECK(erase_hook_values[3]==8 && erase_hook_values[4]==8);
     CHECK(out.safety_commentary_ticks==1 && out.safety_commentary_events==1);
     CHECK(safety_counter==1);
     CHECK(out.lap_clock_steps==2 && out.session_timer_steps==2);
