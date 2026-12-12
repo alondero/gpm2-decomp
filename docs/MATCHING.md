@@ -159,6 +159,9 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   reproduces the je-body/jmp-end layout (`FUN_004cf1b0`, `FUN_00494020`).
 - **goto-skipped dead regions** reproduce unreachable call tails after an
   unconditional jump (`FUN_00475710`, `FUN_004ef0b0`).
+- **`if (0)` still compiles its dead body** while emitting an unconditional
+  entry jump to the function end. Use it for oracle bodies that are present but
+  unreachable from the first instruction. Unlocked `FUN_0050a8c0`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
