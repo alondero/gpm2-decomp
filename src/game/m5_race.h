@@ -863,18 +863,26 @@ int32_t gpm2_race_state8c_timeout_step(uint8_t *car,
 typedef struct {
     uint8_t player_team;
     uint8_t *incident_byte;
+    uint8_t *incident_bytes;
+    const uint8_t *player_team_control_bytes;
+    int32_t car_index;
+    uint32_t *event_queue;
+    int32_t *event_queue_count;
 } gpm2_race_pit_swerve_in_t;
 
 typedef struct {
     int32_t ordering_events;
     int32_t player_team_events;
+    int32_t event_queue_calls;
+    int32_t event_queue_pushes;
     int32_t service_events;
     int32_t service_reason;
 } gpm2_race_pit_swerve_out_t;
 
 /* Pit-entry swerve trigger from FUN_0048b350: a locked pit decision at or
    before its scheduled unsigned track position moves a non-crashing car into
-   state 0x80, copies heading +0x0a to +0x62, clears +0x6a and emits the
+   state 0x80, copies heading +0x0a to +0x62, clears +0x6a, writes incident
+   byte 0x0c when clear, queues that incident for player teams and emits the
    controlled ordering/service events in oracle order. */
 int32_t gpm2_race_pit_swerve_check(uint8_t *car,
                                    const gpm2_race_pit_swerve_in_t *in,
@@ -4006,6 +4014,10 @@ typedef struct {
     int32_t mode4_commentary10_events;
     int32_t pit_swerve_checks;
     int32_t pit_swerve_entries;
+    int32_t pit_swerve_queue_calls;
+    int32_t pit_swerve_queue_pushes;
+    int32_t pit_swerve_queue_car;
+    int32_t pit_swerve_queue_code;
     int32_t pit_queue_append_events;
     int32_t pit_queue_last_car_index;
     int32_t clock_tick_increments;

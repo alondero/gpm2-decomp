@@ -6524,6 +6524,8 @@ static void test_post_lap_ui_batch_composition(void) {
 static void test_wave15_pit_swerve_check(void) {
     uint8_t car[GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t incident;
+    uint32_t event_queue[12];
+    int32_t event_count;
     gpm2_race_pit_swerve_in_t in;
     gpm2_race_pit_swerve_out_t out;
 
@@ -6556,9 +6558,18 @@ static void test_wave15_pit_swerve_check(void) {
     car[0x511] = 0;
     car[0x519] = 0;
     in.player_team = 1;
+    in.car_index = 4;
+    memset(event_queue, 0, sizeof(event_queue));
+    event_count = 0;
+    in.event_queue = event_queue;
+    in.event_queue_count = &event_count;
     CHECK(gpm2_race_pit_swerve_check(car, &in, &out) == 1);
     CHECK(out.service_reason == 5);
     CHECK(out.player_team_events == 1);
+    CHECK(out.event_queue_calls == 1);
+    CHECK(out.event_queue_pushes == 1);
+    CHECK(event_count == 1);
+    CHECK(event_queue[0] == 4 && event_queue[1] == 0x47 && event_queue[2] == 0);
 
     memset(car, 0, sizeof(car));
     memset(&out, 0, sizeof(out));
@@ -8013,6 +8024,55 @@ static void test_race_state_tick_pit_swerve_then_offline(void) {
     CHECK(test_s16_at(cars[0],0x06)==0x80);
     CHECK(test_s16_at(cars[0],0x62)==3 && test_s16_at(cars[0],0x0a)==4);
     CHECK(incident==0x0c && cars[0][0x6a]==1);
+}
+
+static void test_race_state_tick_pit_swerve_queue_context(void) {
+    static uint8_t tilemap[GPM2_RACE_TILEMAP_BYTES];
+    uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
+    uint8_t incidents[GPM2_RACE_CAR_COUNT];
+    uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
+    uint32_t event_queue[12];
+    int32_t event_count;
+    gpm2_race_pit_swerve_in_t swerve;
+    gpm2_race_normal_tick_in_t in;
+    gpm2_race_state_tick_out_t out;
+    gpm2_rng_t rng;
+
+    memset(tilemap,0x60,sizeof(tilemap));
+    memset(cars,0,sizeof(cars));
+    memset(incidents,0,sizeof(incidents));
+    memset(team_controls,0,sizeof(team_controls));
+    memset(event_queue,0,sizeof(event_queue));
+    memset(&swerve,0,sizeof(swerve));
+    memset(&in,0,sizeof(in));
+    memset(&out,0,sizeof(out));
+    event_count=0;
+    team_controls[2]=1;
+    test_put_s16(cars[1],0x06,8);
+    test_put_s16(cars[1],0x04,20);
+    test_put_s16(cars[1],0x50e,10);
+    test_put_s16(cars[1],0x0a,3);
+    test_put_s16(cars[1],0x00,100);
+    test_put_s16(cars[1],0x02,100);
+    test_put_s16(cars[1],0x24,2);
+    cars[1][0x50d]=100;
+    cars[1][0x511]=0;
+    cars[1][0x519]=50;
+    swerve.incident_bytes=incidents;
+    swerve.player_team_control_bytes=team_controls;
+    swerve.event_queue=event_queue;
+    swerve.event_queue_count=&event_count;
+    in.pit_swerve=&swerve;
+    gpm2_msvc_srand(&rng,1u);
+
+    CHECK(gpm2_race_car_state_tick(cars,1,0,tilemap,0,0,&in,&rng,&out)==3);
+    CHECK(out.pit_swerve_entered==1);
+    CHECK(out.pit_swerve.event_queue_calls==1);
+    CHECK(out.pit_swerve.event_queue_pushes==1);
+    CHECK(incidents[1]==0x0c && incidents[0]==0);
+    CHECK(event_count==1);
+    CHECK(event_queue[0]==1 && event_queue[1]==0x0c && event_queue[2]==0);
+    CHECK(test_s16_at(cars[1],0x06)==0x80);
 }
 
 static void test_race_state_tick_session_time_up_freeze(void) {
@@ -23603,6 +23663,7 @@ int main(void) {
     test_race_state_tick_state8c_dispatch();
     test_race_state8c_timeout_step();
     test_race_state_tick_pit_swerve_then_offline();
+    test_race_state_tick_pit_swerve_queue_context();
     test_race_state_tick_session_time_up_freeze();
     test_race_state_tick_session_jitter_after_rollover();
     test_race_frame_tick();

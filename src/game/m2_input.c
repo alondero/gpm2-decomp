@@ -11543,6 +11543,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_command_cleanup_in_t zero_cleanup_in;
     static gpm2_race_commentary_dispatch_in_t commentary_in;
     gpm2_race_normal_tick_in_t normal_in;
+    gpm2_race_pit_swerve_in_t pit_swerve_in;
     gpm2_race_release_rotation_in_t release_in;
     gpm2_network_car_packet4a9310_in_t packet_in;
     gpm2_race_qualifying_frame_in_t qualifying_frame_in;
@@ -11680,6 +11681,7 @@ static void gpm2_boot_race_tick(void) {
     event_sync_in.network_player_count = 0;
     event_sync_in.suffix_661140 = gpm2_input.race_event_suffix_661140;
     memset(&normal_in, 0, sizeof(normal_in));
+    memset(&pit_swerve_in, 0, sizeof(pit_swerve_in));
     memset(&release_in, 0, sizeof(release_in));
     memset(&packet_in, 0, sizeof(packet_in));
     memset(&qualifying_frame_in, 0, sizeof(qualifying_frame_in));
@@ -12062,6 +12064,11 @@ static void gpm2_boot_race_tick(void) {
     normal_in.pit_arrival = &pit_arrival_in;
     normal_in.pit_exit = &pit_exit_in;
     normal_in.pit_incident_bytes = gpm2_input.race_zero_flags;
+    pit_swerve_in.incident_bytes = gpm2_input.race_zero_flags;
+    pit_swerve_in.player_team_control_bytes = gpm2_input.race_player_team_control_bytes;
+    pit_swerve_in.event_queue = gpm2_input.race_event_queue;
+    pit_swerve_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
+    normal_in.pit_swerve = &pit_swerve_in;
     /* FUN_00494890 pace inputs are wired from the live car, driver,
      * team and seat-component records. Mode four uses the reconstructed
      * formation-lap head and oracle-backed stall/lookahead globals. */
@@ -12458,6 +12465,53 @@ static void gpm2_boot_race_tick(void) {
         }
     }
     {
+        const char *suppress_swerve_env = getenv("GPM2_BOOT_TEST_SUPPRESS_SWERVE");
+        if (suppress_swerve_env != 0 && suppress_swerve_env[0] != 0) {
+            int32_t stable_index;
+            for (stable_index = 0; stable_index < GPM2_RACE_CAR_COUNT; stable_index++) {
+                uint8_t *stable_car = gpm2_input.race_cars[stable_index];
+                stable_car[0x50d] = 0;
+                stable_car[0x50e] = 0;
+                stable_car[0x50f] = 0;
+            }
+        }
+    }
+    {
+        const char *swerve_env = getenv("GPM2_BOOT_TEST_PIT_SWERVE");
+        static int pit_swerve_done = 0;
+        if (swerve_env != 0 && swerve_env[0] != 0 && !pit_swerve_done) {
+            int32_t team;
+            int32_t car_index = -1;
+            for (team = 0; team < GPM2_RACE_TEAM_COUNT; team++) {
+                if (gpm2_input.race_player_team_control_bytes[team] == 1) {
+                    int32_t candidate;
+                    for (candidate = 0; candidate < GPM2_RACE_CAR_COUNT; candidate++) {
+                        if ((int32_t)gpm2_input.race_cars[candidate][0x24] == team &&
+                            gpm2_input.race_cars[candidate][0x514] < 8u) {
+                            car_index = candidate;
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+            if (car_index >= 0) {
+                uint8_t *car = gpm2_input.race_cars[car_index];
+                car[0x06] = 8;
+                car[0x07] = 0;
+                car[0x04] = 20;
+                car[0x05] = 0;
+                car[0x50e] = 10;
+                car[0x50f] = 0;
+                car[0x50d] = 100;
+                car[0x511] = 0;
+                car[0x519] = 50;
+                pit_swerve_done = 1;
+                gpm2_input_tracef("race_test_pit_swerve car=%d controlled_input=1", car_index);
+            }
+        }
+    }
+    {
         int16_t states_before[GPM2_RACE_CAR_COUNT];
         int32_t state_index;
         for (state_index = 0; state_index < GPM2_RACE_CAR_COUNT; state_index++) {
@@ -12562,6 +12616,17 @@ static void gpm2_boot_race_tick(void) {
                               out.qualifying_event_last_car,
                               out.qualifying_event_queue_pushes);
         }
+    }
+    if (out.pit_swerve_queue_pushes != 0) {
+        int32_t swerve_car = out.pit_swerve_queue_car;
+        gpm2_input_tracef("race_pit_swerve_queue car=%d tick=%d code=%d pushes=%d state=0x%x backing=live genuine=FUN_00528070",
+                          swerve_car,
+                          gpm2_input.race_tick_count + 1,
+                          out.pit_swerve_queue_code,
+                          out.pit_swerve_queue_pushes,
+                          swerve_car >= 0 && swerve_car < GPM2_RACE_CAR_COUNT ?
+                              (int)(gpm2_input.race_cars[swerve_car][0x06] |
+                                    (gpm2_input.race_cars[swerve_car][0x07] << 8)) : 0);
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",

@@ -336,6 +336,36 @@ def boottrace_process(boot_exe):
         process.wait()
 
 
+@pytest.fixture()
+def boottrace_process_stable_race(boot_exe):
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    try:
+        hwnd = wait_for_window(process)
+        yield process, hwnd
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+
+
 def test_type4_activation_uses_timer3_callback_ownership(boottrace_process):
     process, hwnd = boottrace_process
     lines = wait_for_trace(TRACE, "timer_set id=3 interval=3000 owner=slot0 callback=FUN_004eeb00", process)
@@ -4921,12 +4951,12 @@ def pump_qualifying_to_complete_table(process, hwnd):
     pytest.fail("timed out pumping qualifying to the complete 26-car table")
 
 
-def test_formation_dialog_visible_shell_and_action_chain(boottrace_process):
+def test_formation_dialog_visible_shell_and_action_chain(boottrace_process_stable_race):
     """FUN_00519340 is a real asset-backed formation screen, not the generic
     stub: it loads resulcar/redbloks/dumgame, registers the divisor-0xf
     FUN_0051c0e0 timer, paints the FUN_0040bd30 case-U background, and the
     continue action runs the decoded grid/start chain."""
-    process, hwnd = boottrace_process
+    process, hwnd = boottrace_process_stable_race
     reach_main_interface_after_quick_start(process, hwnd)
     post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
     post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
@@ -5098,7 +5128,7 @@ def complete_formation_pit_confirm(process, hwnd):
     wait_for_trace(TRACE, "weekend_hub_ready type=4", process)
 
 
-def test_player_message_genuine_pit_strategy_path(boottrace_process):
+def test_player_message_genuine_pit_strategy_path(boottrace_process_stable_race):
     """FUN_00514fd0 genuine action body replaces the compressed continue:
     the type-four formation start performs no session sim start; the lane
     rows dispatch the genuine case-six mutation path, the Driver control
@@ -5106,7 +5136,7 @@ def test_player_message_genuine_pit_strategy_path(boottrace_process):
     runs the genuine case-one commit whose tail chains through FUN_00516460
     across the type-one teams back into the type-four session hub."""
     import time as _time
-    process, hwnd = boottrace_process
+    process, hwnd = boottrace_process_stable_race
     drive_to_formation_dialog(process, hwnd)
     ready_before_action = trace_lines(TRACE).count("race_session_ready ticks=active")
     press_enter(hwnd)
@@ -5309,6 +5339,7 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_LAPS"] = "1"
     env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
@@ -5546,6 +5577,50 @@ def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
                 process.kill()
 
 
+def test_race_pit_swerve_queues_live_incident_event(boot_exe):
+    """A locked pit decision must enter state 0x80 and append the incident
+    event through FUN_00528070 using live per-car incident/team state.
+    GPM2_BOOT_TEST_PIT_SWERVE only places one player car at the decision
+    boundary; the transition, incident write and queue production are genuine."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_PIT_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        lines = wait_for_trace(TRACE, "race_pit_swerve_queue", process, timeout=10)
+        first = next(ln for ln in lines if "race_pit_swerve_queue" in ln)
+        assert "code=12" in first and "pushes=1" in first, first
+        assert "state=0x80" in first and "backing=live" in first, first
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_zero_count_command_consumer_processes_command6(boot_exe):
     """A queued operation-six command must flow through the live frame tail,
     FUN_00517190 and genuine FUN_00517340. GPM2_BOOT_TEST_COMMAND6 only seeds
@@ -5725,6 +5800,7 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_LAPS"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
     env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
@@ -5836,6 +5912,7 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
     TRACE.unlink(missing_ok=True)
     env = dict(os.environ)
     env["GPM2_BOOT_TEST_LAPS"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
     process = subprocess.Popen(
         [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
         cwd=ROOT,
