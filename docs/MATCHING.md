@@ -197,6 +197,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `if (a == 0 && b == 0) return;` emits `jne body` for each nonzero test and a
   final jump to the epilogue, where the equivalent positive `if (a || b)` often
   inverts the last test. Unlocked `FUN_005131c0`/`FUN_00528070`.
+- **A pre-pushed simple outer argument is usually the rightmost argument**. In
+  nested calls, follow cdecl's right-to-left pushes before assigning source and
+  destination roles; what looks like an early destination push can prove the
+  operands are in the opposite order. Unlocked `FUN_00531b70`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
