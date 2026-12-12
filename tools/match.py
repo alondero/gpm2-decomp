@@ -450,13 +450,43 @@ def source_files():
     return sorted(SRC.glob("*.c"))
 
 
+FUNCTION_HEAD = re.compile(r"\b(\w+_[0-9a-fA-F]{8})(?:@\d+)?\s*\(")
+
+
+def defined_function_vas(paths):
+    """Virtual-address suffixes defined as functions in the given C sources.
+
+    Declarations and calls use the same names, so this deliberately looks for
+    a top-level function head whose first significant terminator is an opening
+    brace rather than a semicolon.
+    """
+    defined = set()
+    for path in paths:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        for number, line in enumerate(lines):
+            if line[:1].isspace():
+                continue
+            found = FUNCTION_HEAD.search(line)
+            if found is None:
+                continue
+            tail = "\n".join([line[found.end():]] + lines[number + 1:number + 24])
+            for character in tail:
+                if character == ";":
+                    break
+                if character == "{":
+                    va = symbol_va(found.group(1))
+                    if va is not None:
+                        defined.add(va)
+                    break
+    return defined
+
+
 def find_source(va):
-    pattern = re.compile(r"_%08x\s*\(" % va, re.I)
     conventional = SRC / ("fn_%08x.c" % va)
-    if conventional.exists() and pattern.search(conventional.read_text(encoding="utf-8", errors="replace")):
+    if conventional.exists() and va in defined_function_vas([conventional]):
         return conventional
     for path in source_files():
-        if pattern.search(path.read_text(encoding="utf-8", errors="replace")):
+        if va in defined_function_vas([path]):
             return path
     return None
 
@@ -690,7 +720,7 @@ def command_check(session, arguments):
 
 
 def command_next(session, arguments):
-    done = {symbol_va(name) for path in source_files() for name in re.findall(r"\b(\w+_[0-9a-fA-F]{8})\s*\(", path.read_text(encoding="utf-8", errors="replace"))}
+    done = defined_function_vas(source_files())
     evidence = json.loads(EVIDENCE.read_text(encoding="utf-8")) if EVIDENCE.is_file() else {}
     game = session.game_functions()
     candidates = []

@@ -6,6 +6,7 @@ would emit them. Linking it back must reproduce the oracle, so these tests
 exercise the matcher without needing any compiler.
 """
 import struct
+from types import SimpleNamespace
 
 import pytest
 
@@ -154,6 +155,40 @@ def test_progress_page_line_is_replaced_between_markers(tmp_path, monkeypatch):
     text = page.read_text(encoding="utf-8")
     assert text.startswith("<p>a</p><!-- match:begin -->") and text.endswith("<!-- match:end --><p>b</p>")
     assert "<strong>3 of 2277 functions</strong> (0.02% of game code bytes); 5 attempted." in text
+
+
+def test_next_does_not_treat_callee_references_as_sources(session, tmp_path, monkeypatch, capsys):
+    source = tmp_path / "caller.c"
+    source.write_text(
+        "void FUN_00509a90();\n"
+        "void caller(void) { FUN_00509a90(); }\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(match, "source_files", lambda: [source])
+    arguments = SimpleNamespace(start=0x00509A90, max_bytes=100, smallest=False, count=50)
+    assert match.command_next(session, arguments) == 0
+    assert "0x00509a90" in capsys.readouterr().out
+
+    source.write_text("int FUN_00509a90()\n{\n    return 0;\n}\n", encoding="utf-8")
+    assert match.command_next(session, arguments) == 0
+    assert "0x00509a90" not in capsys.readouterr().out
+
+
+def test_find_source_requires_a_function_definition(tmp_path, monkeypatch):
+    reference = tmp_path / "caller.c"
+    reference.write_text(
+        "void FUN_00509a90();\n"
+        "void caller(void) { FUN_00509a90(); }\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(match, "source_files", lambda: [reference])
+    monkeypatch.setattr(match, "SRC", tmp_path)
+    assert match.find_source(0x00509A90) is None
+
+    definition = tmp_path / "fn_00509a90.c"
+    definition.write_text("int FUN_00509a90()\n{\n    return 0;\n}\n", encoding="utf-8")
+    monkeypatch.setattr(match, "source_files", lambda: [reference, definition])
+    assert match.find_source(0x00509A90) == definition
 
 
 def test_committed_sources_pass_the_match_gate(session):
