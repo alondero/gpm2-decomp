@@ -180,6 +180,14 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 - **An explicit empty `case 0: break;` can be real switch structure**. It
   reproduces the zero test and detached break jump before later case bodies in
   small compare-chain switches. Unlocked `FUN_00502f90`/`FUN_00503030`.
+- **A local struct can pin mixed scalar/array frame layout**. When scalars and a
+  buffer are allocated in the opposite order from declarations, make them members
+  of one local struct in the oracle's offset order; member accesses then compile
+  to the same direct frame references. Unlocked `FUN_00531520`.
+- **An explicit `goto` plus label can preserve a threaded jump chain**. When the
+  oracle jumps directly to the common epilogue but still emits the structured
+  branch's now-dead jump over an `else`, writing the direct `goto` reproduces both
+  instructions. Unlocked `FUN_00532820`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
