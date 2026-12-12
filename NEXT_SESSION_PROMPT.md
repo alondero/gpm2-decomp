@@ -26,9 +26,12 @@ through FUN_004f50e0 and FUN_004f81f0.
 
 1. Continue with collision/contact ordering, network transport internals,
    remaining pre-frame renderer ownership, or FUN_004f5250 release internals.
-2. If choosing display work next, inspect FUN_0044e090 device-context release,
-   GlobalFree, DestroyWindow and the type-specific command tails in
-   FUN_004f5250. Write native failing coverage first and preserve oracle order.
+2. If choosing display work next, implement FUN_004f5250 release internals in
+   oracle order: FUN_0044e090 selects stock object dword 0x00717604 into
+   record+0x5546, deletes the previous object and deletes the device context;
+   then GlobalFree(record+0x554e), clears +0x554e/+0x554a,
+   DestroyWindow(record+0x0c), clears +0x08/+0x0c, then type dispatch. Write
+   native failing coverage first.
 3. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
    controlled behavior. Leave the three analysis/ artifacts out.
 4. Before handoff run `python tools/verify.py --fast`, refresh PROGRESS.html with
