@@ -275,6 +275,18 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   goto done; }` and leave the equality body as fallthrough after it. An
   if/else or a positive `if (a == b) goto` creates extra trampoline jumps.
   Unlocked `FUN_00537620`.
+- **A small compare-chain switch can own the oracle's apparent local**. If the
+  first move into a frame slot is only the switch input, write `switch`
+  directly on that expression and let the compiler's hidden temporary use the
+  slot; do not copy it into a named local first. Explicit `break` after a
+  nested switch can preserve the oracle's jump-chain trampoline. Unlocked
+  `FUN_0050a530` and `FUN_00536f80`.
+- **Two-dimensional array spelling can control index evaluation order**. When
+  a byte-plus-scaled-row subscript evaluates the scaled row first but the
+  oracle evaluates the byte column first, declare the table as
+  `type table[][row_size]` and write `table[row][column]`. The row/column
+  expression tree reproduces the oracle order with no extra instructions.
+  Unlocked `FUN_00527180`.
 - **A global loop bound can need array-index spelling** to control compare
   operand order: declaring the scalar extern as an array and writing
   `bound[0] > i` reproduced `cmp [global], eax` where scalar spelling emitted
@@ -312,6 +324,21 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `FUN_00531720`.
 - **COM/vtable calls are stdcall**: `(*(int (__stdcall **)(int, int *, int))`
   reproduces the no-caller-cleanup indirect call. Unlocked `FUN_00538320`.
+
+- **An equality guard with `break` can preserve switch body order**. When a
+  nonzero test jumps forward over a physically earlier zero/error body, write
+  `if (x == 0) { error-body; break; }` and let the nonzero body fall through
+  after it. This keeps the oracle's body order while making the break target
+  the end of the nested switch. Unlocked `FUN_00536030`.
+- **A final empty switch case can be zero-length**. When a compare-chain switch
+  tests a pivot value and jumps straight to the epilogue, place the empty case
+  after the default at the end of the switch (`case x: ;`) rather than before a
+  following `return`; the case then owns no bytes. Unlocked `FUN_005082f0`.
+- **Nested duplicated ternaries can keep a selected value in `eax`**. When the
+  oracle clamps the result of a minimum selection without an intermediate
+  store/reload, write the minimum expression again inside the outer clamping
+  ternary. Verbose as it looks, VC2 evaluates the selection once and carries it
+  directly into the zero test. Unlocked `FUN_00514530`.
 
 ## Rules
 
