@@ -868,6 +868,11 @@ typedef struct {
     int32_t car_index;
     uint32_t *event_queue;
     int32_t *event_queue_count;
+    const gpm2_race_ordering_message_in_t *ordering_message;
+    const uint8_t *team_records;
+    uint32_t team_count;
+    uint8_t *radio_reason_codes;
+    uint8_t *radio_prefix_sent;
 } gpm2_race_pit_swerve_in_t;
 
 typedef struct {
@@ -875,15 +880,20 @@ typedef struct {
     int32_t player_team_events;
     int32_t event_queue_calls;
     int32_t event_queue_pushes;
+    int32_t ordering_message_calls;
+    int32_t ordering_message_log_appends;
+    int32_t ordering_message_car_number;
+    int32_t ordering_message_bytes;
     int32_t service_events;
     int32_t service_reason;
 } gpm2_race_pit_swerve_out_t;
 
-/* Pit-entry swerve trigger from FUN_0048b350: a locked pit decision at or
-   before its scheduled unsigned track position moves a non-crashing car into
-   state 0x80, copies heading +0x0a to +0x62, clears +0x6a, writes incident
-   byte 0x0c when clear, queues that incident for player teams and emits the
-   controlled ordering/service events in oracle order. */
+/* Decision-swerve trigger from FUN_0048b350: a locked decision at or before
+   its scheduled unsigned track position moves a non-crashing car into state
+   0x80, copies heading +0x0a to +0x62, clears +0x6a and invokes ordering kind
+   0x67. It then writes incident byte 0x0c when clear, queues that incident for
+   player teams and classifies the later service command in oracle order. The
+   historical pit-entry name is not proof that this branch enters the pits. */
 int32_t gpm2_race_pit_swerve_check(uint8_t *car,
                                    const gpm2_race_pit_swerve_in_t *in,
                                    gpm2_race_pit_swerve_out_t *out);
@@ -4018,6 +4028,10 @@ typedef struct {
     int32_t pit_swerve_queue_pushes;
     int32_t pit_swerve_queue_car;
     int32_t pit_swerve_queue_code;
+    int32_t pit_swerve_radio_calls;
+    int32_t pit_swerve_radio_log_appends;
+    int32_t pit_swerve_radio_car;
+    int32_t pit_swerve_radio_bytes;
     int32_t pit_queue_append_events;
     int32_t pit_queue_last_car_index;
     int32_t clock_tick_increments;

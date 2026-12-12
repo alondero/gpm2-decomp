@@ -12068,6 +12068,11 @@ static void gpm2_boot_race_tick(void) {
     pit_swerve_in.player_team_control_bytes = gpm2_input.race_player_team_control_bytes;
     pit_swerve_in.event_queue = gpm2_input.race_event_queue;
     pit_swerve_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
+    pit_swerve_in.ordering_message = &post_ordering_in;
+    pit_swerve_in.team_records = &gpm2_input.team_records[0][0];
+    pit_swerve_in.team_count = GPM2_TEAM_RECORD_SLOTS;
+    pit_swerve_in.radio_reason_codes = gpm2_input.race_zero_flags;
+    pit_swerve_in.radio_prefix_sent = gpm2_input.race_radio_prefix_sent651b50;
     normal_in.pit_swerve = &pit_swerve_in;
     /* FUN_00494890 pace inputs are wired from the live car, driver,
      * team and seat-component records. Mode four uses the reconstructed
@@ -12627,6 +12632,14 @@ static void gpm2_boot_race_tick(void) {
                           swerve_car >= 0 && swerve_car < GPM2_RACE_CAR_COUNT ?
                               (int)(gpm2_input.race_cars[swerve_car][0x06] |
                                     (gpm2_input.race_cars[swerve_car][0x07] << 8)) : 0);
+    }
+    if (out.pit_swerve_radio_calls != 0) {
+        gpm2_input_tracef("race_pit_swerve_radio car=%d tick=%d kind=0x67 calls=%d appends=%d bytes=%d backing=live genuine=FUN_005126f0",
+                          out.pit_swerve_radio_car,
+                          gpm2_input.race_tick_count + 1,
+                          out.pit_swerve_radio_calls,
+                          out.pit_swerve_radio_log_appends,
+                          out.pit_swerve_radio_bytes);
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",

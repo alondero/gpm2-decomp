@@ -5611,6 +5611,10 @@ def test_race_pit_swerve_queues_live_incident_event(boot_exe):
         first = next(ln for ln in lines if "race_pit_swerve_queue" in ln)
         assert "code=12" in first and "pushes=1" in first, first
         assert "state=0x80" in first and "backing=live" in first, first
+        lines = wait_for_trace(TRACE, "race_pit_swerve_radio", process, timeout=5)
+        radio = next(ln for ln in lines if "race_pit_swerve_radio" in ln)
+        assert "kind=0x67" in radio and "appends=1" in radio, radio
+        assert "backing=live" in radio, radio
     finally:
         if process.poll() is None:
             try:

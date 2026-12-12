@@ -8031,8 +8031,16 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     uint8_t incidents[GPM2_RACE_CAR_COUNT];
     uint8_t team_controls[GPM2_RACE_TEAM_COUNT];
+    uint8_t drivers[174*2];
+    uint8_t normal_names[21*4];
+    uint8_t special_names[20*4];
+    uint8_t team_records[3*3704];
+    uint8_t radio_log[GPM2_RACE_RADIO_LOG_SLOT_SIZE*GPM2_RACE_RADIO_LOG_SLOTS];
+    uint8_t radio_prefix_sent[GPM2_RACE_CAR_COUNT];
+    int16_t radio_position;
     uint32_t event_queue[12];
     int32_t event_count;
+    gpm2_race_ordering_message_in_t ordering;
     gpm2_race_pit_swerve_in_t swerve;
     gpm2_race_normal_tick_in_t in;
     gpm2_race_state_tick_out_t out;
@@ -8042,12 +8050,33 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     memset(cars,0,sizeof(cars));
     memset(incidents,0,sizeof(incidents));
     memset(team_controls,0,sizeof(team_controls));
+    memset(drivers,0,sizeof(drivers));
+    memset(normal_names,0,sizeof(normal_names));
+    memset(special_names,0,sizeof(special_names));
+    memset(team_records,0,sizeof(team_records));
+    memset(radio_log,0,sizeof(radio_log));
+    memset(radio_prefix_sent,0,sizeof(radio_prefix_sent));
     memset(event_queue,0,sizeof(event_queue));
+    memset(&ordering,0,sizeof(ordering));
     memset(&swerve,0,sizeof(swerve));
     memset(&in,0,sizeof(in));
     memset(&out,0,sizeof(out));
     event_count=0;
+    radio_position=0;
     team_controls[2]=1;
+    cars[1][0x26]=1;
+    test_put_s16(cars[1],0x22,1);
+    drivers[174]=2;
+    memcpy(normal_names+2*21,"First Surname",14);
+    team_records[2*3704+0xaee+1]=22;
+    ordering.cars_flat=(const uint8_t *)cars;
+    ordering.driver_records=drivers;
+    ordering.normal_driver_names=normal_names;
+    ordering.special_driver_names=special_names;
+    ordering.session_mode=5;
+    ordering.message_format="%s Out!";
+    ordering.radio_log=radio_log;
+    ordering.radio_position_word=&radio_position;
     test_put_s16(cars[1],0x06,8);
     test_put_s16(cars[1],0x04,20);
     test_put_s16(cars[1],0x50e,10);
@@ -8062,6 +8091,11 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     swerve.player_team_control_bytes=team_controls;
     swerve.event_queue=event_queue;
     swerve.event_queue_count=&event_count;
+    swerve.ordering_message=&ordering;
+    swerve.team_records=team_records;
+    swerve.team_count=3;
+    swerve.radio_reason_codes=incidents;
+    swerve.radio_prefix_sent=radio_prefix_sent;
     in.pit_swerve=&swerve;
     gpm2_msvc_srand(&rng,1u);
 
@@ -8072,6 +8106,11 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     CHECK(incidents[1]==0x0c && incidents[0]==0);
     CHECK(event_count==1);
     CHECK(event_queue[0]==1 && event_queue[1]==0x0c && event_queue[2]==0);
+    CHECK(out.pit_swerve.ordering_message_calls==1);
+    CHECK(out.pit_swerve.ordering_message_log_appends==1);
+    CHECK(out.pit_swerve.ordering_message_car_number==22);
+    CHECK(radio_position==9);
+    CHECK(strcmp((const char *)radio_log+9*GPM2_RACE_RADIO_LOG_SLOT_SIZE,"Surname Out!")==0);
     CHECK(test_s16_at(cars[1],0x06)==0x80);
 }
 

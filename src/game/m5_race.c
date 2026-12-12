@@ -3170,6 +3170,33 @@ int32_t gpm2_race_pit_swerve_check(uint8_t *car,
     race_record_write_s16(car, 0x06, 0x80);
     race_record_write_s16(car, 0x62, race_record_read_s16(car, 0x0a));
     out->ordering_events++;
+    if (in->ordering_message != 0) {
+        gpm2_race_ordering_message_in_t radio_in = *in->ordering_message;
+        gpm2_race_ordering_message_out_t radio_out;
+        int16_t team = race_record_read_s16(car, 0x24);
+
+        if (radio_in.team_car_numbers == 0 && in->team_records != 0 &&
+            team >= 0 && (uint32_t)team < in->team_count) {
+            radio_in.team_car_numbers = in->team_records + (uint32_t)team * 0xe78u + 0xaeeu;
+        }
+        if (in->radio_reason_codes != 0 && in->car_index >= 0 &&
+            in->car_index < GPM2_RACE_CAR_COUNT) {
+            radio_in.reason_code = in->radio_reason_codes + in->car_index;
+        }
+        if (in->radio_prefix_sent != 0 && in->car_index >= 0 &&
+            in->car_index < GPM2_RACE_CAR_COUNT) {
+            radio_in.prefix_sent = in->radio_prefix_sent + in->car_index;
+        }
+        radio_in.team_flag = in->player_team;
+        out->ordering_message_calls++;
+        if (gpm2_race_ordering_message(in->car_index, 0x67, 0,
+                                       &radio_in, &radio_out) < 0) {
+            return -1;
+        }
+        out->ordering_message_log_appends += radio_out.log_append_events;
+        out->ordering_message_car_number = radio_out.car_number;
+        out->ordering_message_bytes = radio_out.message_bytes;
+    }
     if (*in->incident_byte == 0u) {
         *in->incident_byte = 0x0c;
     }
@@ -5595,6 +5622,12 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->pit_swerve_checks++;
             out->pit_swerve_queue_calls += swerve_out.event_queue_calls;
             out->pit_swerve_queue_pushes += swerve_out.event_queue_pushes;
+            out->pit_swerve_radio_calls += swerve_out.ordering_message_calls;
+            out->pit_swerve_radio_log_appends += swerve_out.ordering_message_log_appends;
+            if (swerve_out.ordering_message_calls != 0) {
+                out->pit_swerve_radio_car = select_out.car_index;
+                out->pit_swerve_radio_bytes = swerve_out.ordering_message_bytes;
+            }
             if (swerve_out.event_queue_pushes != 0) {
                 out->pit_swerve_queue_car = select_out.car_index;
                 out->pit_swerve_queue_code = *swerve_in.incident_byte;
