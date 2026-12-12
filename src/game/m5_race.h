@@ -487,8 +487,11 @@ int32_t gpm2_race_mode4_predispatch(uint8_t *car,
 
 typedef struct {
     uint8_t *incident_byte;
+    uint8_t *incident_bytes;
     uint8_t *team_records;
     uint8_t *driver_records;
+    int32_t driver_record_count;
+    const uint8_t *player_team_control_bytes;
     int32_t driver_byte_0x12;
     int32_t car_check_result;
     int32_t car_index;

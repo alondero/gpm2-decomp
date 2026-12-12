@@ -1,39 +1,37 @@
 # Next session
 
-Milestone 6 in progress. Match total 705/2277 functions (30.96%; 6.32% of code
-bytes). Last batch byte-matched seventeen helpers exactly: network compaction,
-eligibility and record predicates, session ordering, command and animation
-gates, DDE string handles, sponsor-name initialization, track-editor setup,
-mode record copying, large dialog data-transfer helpers, and
-custom-interface rectangle setup.
-Parked: FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%,
-FUN_00538e60 88.3%, FUN_00402590 91.4%, FUN_0044fe90 82.1%.
+Milestone 6 is the active user-directed lane: close behavioral race-shell
+integration seams. Match total remains 705/2277 functions (30.96%; 6.32% of
+code bytes). The latest verified slice wired live state-0x8c terminal crashes
+through oracle-layout shell state and fixed post-collision negative-error
+propagation.
+
+## Current position
+
+- State-0x8c live wiring is integrated and executable-verified:
+  `race_state8c_timeout ... incident=12 teamwrite=1 state=0x82 backing=live`.
+- `GPM2_BOOT_TEST_CRASH8C` only controls initial crash placement at the timeout
+  boundary; counter, incident, team, severity and message behavior are genuine.
+- Track selection and mode-four stall/lookahead wiring are already live and
+  executable-verified; do not treat them as open seams.
+- Replacement-counter ownership, driver-value lookup/adjustment ownership, the
+  deeper spare-car allocation branch and network transport remain controlled.
 
 ## Immediate next steps
 
-1. Mine large low-branch functions first: scan unmatched 400-900 byte functions
-   for straight-line UI/data initialization; good candidates include
-   FUN_004db9d0 (800), FUN_004da0b0 (784), FUN_00451830 (582),
-   and FUN_0047a5e0 (517).
-2. Continue network lane candidates FUN_00522490, FUN_005242b0, FUN_00526520,
-   and the large dialog procedure FUN_00536840 when control-flow shape work is
-   worthwhile. Skip 0x00539830: slice includes thunks.
-3. Optional: revisit parked positive-branch/control-flow partials.
-
-## Compiler-shape notes
-
-- `0 + (i * 1)` can tune indexed-memory comparison operand order.
-- Stacked sparse switch cases can share one body while retaining compressed
-  jump-table remap indexes; put explicit `default` inside the switch.
-- Do not cache record stride arithmetic when the oracle recomputes it at every
-  access; inline `index * size` preserves repeated strength-reduced chains.
-- Large straight-line UI/data initialization functions often match exactly when
-  calls and push order are transcribed literally. `(int)(-(unsigned int)x)`
-  can force oracle-style negation before strength-reduced multiplication.
+1. Pick the smallest unintegrated race-loop seam and write a failing executable
+   or native test first. Candidate: lower the type-0x61 active-car packet behind
+   the reconstructed network send/transport state.
+2. If that proves too large, continue additional queue producers or complete
+   collision/contact ordering with a narrow oracle-backed slice.
+3. Keep docs/BOOTABLE-SHELL.md and docs/RACE-CAR-STATE.md precise about what is
+   genuine versus controlled.
 
 ## Guardrails
 
 - Read AGENTS.md first. Oracle GPM2/GPM2.EXE; Ghidra pseudocode is a hypothesis.
-- Oracle file offset = 0x400 + (va - 0x400000 - 0x1000); addresses are virtual.
-- python tools/verify.py --fast must print verification green; commit and push.
-- analysis/ artifacts stay untracked and make verify.py run the full gate.
+- Large files: search narrowly; do not read m2_input.c, m5_race.c or
+  tests/native/m5_sim_test.c whole.
+- `python tools/verify.py --fast` must print verification green before handoff.
+- Update PROGRESS.html once at session end, commit and push verified work.
+- The three untracked analysis/ artifacts are pre-existing noise; leave them out.

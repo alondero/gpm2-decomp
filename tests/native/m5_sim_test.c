@@ -9923,6 +9923,15 @@ static void test_wave13_normal_driving_tick_prefix(void) {
                                                  &in, &rng, &out) == 2);
     CHECK(out.post_collision.action == GPM2_POST_COLLISION_BLOCKED);
     in.movement_pace_hook = 0;
+
+    test_put_s16(cars[0], 0x04, 10);
+    test_put_s16(cars[0], 0x0e, 100);
+    test_put_s16(cars[0], 0x68, 0);
+    test_put_s16(cars[0], 0x6c, 0x71);
+    post.overtake_in_progress = 0;
+    CHECK(gpm2_race_normal_driving_position_tick(cars, 0, &track, tilemap, 100, 0,
+                                                 &in, &rng, &out) == -1);
+    post.overtake_in_progress = &post_in_progress;
     in.post_collision = 0;
 
     memset(cars[1], 0, sizeof(cars[1]));

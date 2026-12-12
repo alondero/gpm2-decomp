@@ -5451,6 +5451,53 @@ def test_race_player_pitstop_queue_opens_player_message(boot_exe):
             except Exception:
                 process.kill()
 
+def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
+    """A stopped wreck must leave state 0x8c through the live terminal-crash
+    inputs. GPM2_BOOT_TEST_CRASH8C only places one already-active car at the
+    timeout boundary; the counter, incident-byte and team-record writes under
+    test are genuine race-loop integration."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "5"
+    env["GPM2_BOOT_TEST_CRASH8C"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_state8c_timeout", process, timeout=10)
+        first = next(ln for ln in lines if "race_state8c_timeout" in ln)
+        assert "result=2" in first and "timeout=1" in first, first
+        assert "incident=12" in first and "teamwrite=1" in first, first
+        assert "state=0x82" in first and "backing=live" in first, first
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_zero_count_command_consumer_processes_command6(boot_exe):
     """A queued operation-six command must flow through the live frame tail,
     FUN_00517190 and genuine FUN_00517340. GPM2_BOOT_TEST_COMMAND6 only seeds

@@ -2896,9 +2896,15 @@ static void race_state8c_ordering_event(uint8_t *car,
                                         gpm2_race_state8c_out_t *out,
                                         int32_t kind) {
     const char *format = 0;
-    (void)car;
+    const uint8_t *team_car_numbers = in != 0 ? in->team_car_numbers : 0;
     out->ordering_message_kind = kind;
-    if (in == 0 || in->cars_flat == 0 || in->team_car_numbers == 0 ||
+    if (team_car_numbers == 0 && in != 0 && in->team_records != 0) {
+        int16_t team = race_record_read_s16(car, 0x24);
+        if (team >= 0 && team < GPM2_RACE_TEAM_COUNT) {
+            team_car_numbers = in->team_records + (int32_t)team * 0xe78 + 0xaee;
+        }
+    }
+    if (in == 0 || in->cars_flat == 0 || team_car_numbers == 0 ||
         in->driver_records == 0 || in->radio_reason_codes == 0 ||
         in->radio_prefix_sent == 0 || in->radio_log == 0 ||
         in->radio_position_word == 0) {
@@ -2912,7 +2918,7 @@ static void race_state8c_ordering_event(uint8_t *car,
         gpm2_race_ordering_message_out_t radio_out;
         memset(&radio_in, 0, sizeof(radio_in));
         radio_in.cars_flat = in->cars_flat;
-        radio_in.team_car_numbers = in->team_car_numbers;
+        radio_in.team_car_numbers = team_car_numbers;
         radio_in.driver_records = in->driver_records;
         radio_in.normal_driver_names = in->normal_driver_names;
         radio_in.special_driver_names = in->special_driver_names;
@@ -6755,6 +6761,25 @@ int32_t gpm2_race_car_state_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR
             crash_in = *normal_in->state8c;
             crash_in.cars_flat = (const uint8_t *)cars;
             crash_in.car_index = self_index;
+            if (crash_in.incident_bytes != 0) {
+                crash_in.incident_byte = crash_in.incident_bytes + self_index;
+            }
+            {
+                int16_t crash_team = race_record_read_s16(car, 0x24);
+                if (crash_in.player_team_control_bytes != 0 &&
+                    crash_team >= 0 && crash_team < GPM2_RACE_TEAM_COUNT) {
+                    uint8_t controlled = crash_in.player_team_control_bytes[crash_team] == 1u ? 1u : 0u;
+                    crash_in.player_team = controlled;
+                    crash_in.substitution_team_flag = controlled;
+                }
+                if (crash_in.driver_records != 0 && crash_in.driver_record_count > 0) {
+                    int16_t crash_driver = race_record_read_s16(car, 0x22);
+                    if (crash_driver >= 0 && crash_driver < crash_in.driver_record_count) {
+                        crash_in.driver_byte_0x12 =
+                            (int8_t)crash_in.driver_records[(int32_t)crash_driver * 174 + 0x12];
+                    }
+                }
+            }
             crash_in_ptr = &crash_in;
         }
         crash_result = gpm2_race_state8c_timeout_step(
@@ -11735,9 +11760,9 @@ int32_t gpm2_race_normal_driving_position_tick(uint8_t cars[GPM2_RACE_CAR_COUNT]
                     post_copy.other_pace = in->movement_pace_hook(cars[other_index], other_index,
                                                                   in->movement_pace_user);
                 }
-                if (!gpm2_race_post_collision_resolution(cars, self_index, other_index,
+                if (gpm2_race_post_collision_resolution(cars, self_index, other_index,
                                                          old_position, &post_copy,
-                                                         rng, &out->post_collision)) {
+                                                         rng, &out->post_collision) < 0) {
                     return -1;
                 }
             }
