@@ -269,6 +269,12 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   memory leaf as `(x * 1)` is folded away but changes the compiler's operand
   ordering. One extra composite level can make the term too heavy, so tune one
   leaf at a time. Unlocked `FUN_0052b560` and `FUN_00511670`.
+- **Positive branches can be the skip edge of an inverted guard**. When the
+  oracle tests equality with `je` over a non-empty first block and that block
+  jumps to the function exit, write the first block as `if (a != b) { ...;
+  goto done; }` and leave the equality body as fallthrough after it. An
+  if/else or a positive `if (a == b) goto` creates extra trampoline jumps.
+  Unlocked `FUN_00537620`.
 - **A global loop bound can need array-index spelling** to control compare
   operand order: declaring the scalar extern as an array and writing
   `bound[0] > i` reproduced `cmp [global], eax` where scalar spelling emitted

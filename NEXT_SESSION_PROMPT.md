@@ -1,16 +1,15 @@
 # Next session
 
-Milestone 6 in progress. Match total 674/2277 functions (29.60%; 5.19% of code
-bytes). Last batch byte-matched network result copying, driver grid drawing,
-race speed control, and formation team-order sorting exactly. Parked:
+Milestone 6 in progress. Match total 675/2277 functions (29.64%; 5.22% of code
+bytes). Last batch byte-matched DDE service scanning exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 350 --smallest`: the next unwritten entries. Skip
-   0x00539830: slice includes thunks.
+   0x00500000 --max-bytes 350 --smallest`: next are FUN_0050a3d0, FUN_0050c190,
+   and FUN_00523440. Skip 0x00539830: slice includes thunks.
 2. Optional: FUN_005134f0 still needs positive branch/body block ordering; the
    combined-condition shape is now documented and partially decoded.
 3. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
@@ -25,6 +24,8 @@ FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
   parameter-first multiplication order needed with pinned frame members.
 - `(x * 1)` on a memory leaf is folded away but can tune additive operand-order
   weighting; one extra composite level may make the term too heavy.
+- An equality `je` over a non-empty block can be the skip edge of `if (a != b)
+  { ...; goto done; }` with the equality body as fallthrough.
 
 ## Guardrails
 
