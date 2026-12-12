@@ -1,8 +1,7 @@
 # Next session
 
-Milestone 6 in progress. Match total 657/2277 functions (28.85%; 4.76% of code
-bytes). Last batch byte-matched six network dialog, receive-pump, table-writing,
-car-slot scanning, session-driver, and points-row helpers exactly. Parked:
+Milestone 6 in progress. Match total 658/2277 functions (28.90%; 4.79% of code
+bytes). Last batch byte-matched the 300-byte name-value text renderer exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
