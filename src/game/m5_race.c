@@ -5944,6 +5944,54 @@ int32_t gpm2_race_results_output4ab0e0(
     return 1;
 }
 
+void gpm2_window_close_all4f4b30(const gpm2_window_close_all4f4b30_in_t *in,
+                                 gpm2_window_close_all4f4b30_out_t *out) {
+    int32_t slot;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        for (slot = 0; slot < 7; slot++) {
+            out->closed_slots[slot] = -1;
+        }
+    }
+    if (in == 0 || out == 0) {
+        return;
+    }
+    for (slot = 0; slot < 7; slot++) {
+        gpm2_window_destroy_in_t destroy_in;
+        gpm2_window_destroy_out_t destroy_out;
+        const uint8_t *record = 0;
+        out->scanned++;
+        memset(&destroy_in, 0, sizeof(destroy_in));
+        memset(&destroy_out, 0, sizeof(destroy_out));
+        if (in->records != 0 && slot < in->record_count) {
+            record = in->records + (uint32_t)slot * GPM2_UI_RECORD_STRIDE;
+            destroy_in.object = race_record_read_u32(record, 0x0c);
+            destroy_in.enabled = race_record_read_u32(record, 0x08);
+        }
+        gpm2_window_destroy_gate(slot, &destroy_in, &destroy_out);
+        out->gate_calls++;
+        if (destroy_out.forwarded == 0 || record == 0) {
+            continue;
+        }
+        {
+            gpm2_window_release_in_t release_in;
+            gpm2_window_release_out_t release_out;
+            memset(&release_in, 0, sizeof(release_in));
+            memset(&release_out, 0, sizeof(release_out));
+            release_in.type = race_record_read_u32(record, 0x00);
+            release_in.special_active = in->special_active;
+            release_in.records = in->records;
+            release_in.record_count = in->record_count;
+            gpm2_window_release((uint32_t)slot, &release_in, &release_out);
+            out->release_calls++;
+            out->memory_writes += release_out.memory_writes;
+            if (out->release_calls <= 7) {
+                out->closed_slots[out->release_calls - 1] = slot;
+            }
+        }
+    }
+}
+
 int32_t gpm2_race_results_screen_setup4a8f30(
     const gpm2_race_results_screen_setup4a8f30_in_t *in,
     gpm2_race_results_screen_setup4a8f30_out_t *out) {
@@ -5958,10 +6006,39 @@ int32_t gpm2_race_results_screen_setup4a8f30(
     }
 
     out->window_close_events++;
+    if (in->window_close_all != 0) {
+        gpm2_window_close_all4f4b30_out_t close_out;
+        gpm2_window_close_all4f4b30(in->window_close_all, &close_out);
+        out->window_close_scanned = close_out.scanned;
+        out->window_close_release_calls = close_out.release_calls;
+        out->window_close_memory_writes = close_out.memory_writes;
+        for (index = 0; index < 7; index++) {
+            out->window_close_slots[index] = close_out.closed_slots[index];
+        }
+    }
     if (in->network_mode_57b2ee != 0u) {
         out->initial_network_menu_events++;
+        if (in->system_menu_hook != 0) {
+            in->system_menu_hook(in->system_menu_user);
+        }
     }
     out->region_update_events++;
+    out->region_update_result = -1;
+    out->region_update_args[0] = 0x718c38;
+    out->region_update_args[1] = 0;
+    out->region_update_args[2] = 0;
+    out->region_update_args[3] = 0x280;
+    out->region_update_args[4] = 0x1cc;
+    out->region_update_args[5] = 0x104;
+    if (in->window_region_update != 0) {
+        gpm2_ui_window_region_update_out_t region_out;
+        out->region_update_result = gpm2_ui_window_region_update(0x718c38, 0x104,
+                                                                  in->window_region_update,
+                                                                  &region_out);
+        for (index = 0; index < 6; index++) {
+            out->region_update_args[index] = region_out.helper411de0_args[index];
+        }
+    }
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
         in->seen_table_67db30[index] = 0;
         out->seen_clear_writes++;
@@ -6021,6 +6098,9 @@ int32_t gpm2_race_results_screen_setup4a8f30(
         }
     }
     out->final_network_menu_events++;
+    if (in->system_menu_hook != 0) {
+        in->system_menu_hook(in->system_menu_user);
+    }
     return 1;
 }
 
@@ -6117,6 +6197,9 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
         out->mode2_results_control_create_key = (uint32_t)setup_out.control_create_args[5];
         out->mode2_results_capture_result = setup_out.capture_result;
         out->mode2_results_activation_result = setup_out.activation_result;
+        out->mode2_results_window_close_memory_writes = setup_out.window_close_memory_writes;
+        out->mode2_results_region_update_result = setup_out.region_update_result;
+        out->mode2_results_final_network_menu_events = setup_out.final_network_menu_events;
         close_result = gpm2_race_ui_record_close_step(in->record_close, &close_out);
         if (close_result < 0) {
             return -1;
@@ -6360,6 +6443,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->release_timeout_completion_mode2_results_control_create_key = timeout_out.mode2_results_control_create_key;
             out->release_timeout_completion_mode2_results_capture_result = timeout_out.mode2_results_capture_result;
             out->release_timeout_completion_mode2_results_activation_result = timeout_out.mode2_results_activation_result;
+            out->release_timeout_completion_mode2_results_window_close_memory_writes = timeout_out.mode2_results_window_close_memory_writes;
+            out->release_timeout_completion_mode2_results_region_update_result = timeout_out.mode2_results_region_update_result;
+            out->release_timeout_completion_mode2_results_final_network_menu_events = timeout_out.mode2_results_final_network_menu_events;
             out->release_timeout_completion_record_close_events += timeout_out.record_close_events;
             out->release_timeout_completion_dialog_output_events += timeout_out.dialog_output_events;
             out->release_timeout_completion_results_output_car_scans += timeout_out.results_output_car_scans;

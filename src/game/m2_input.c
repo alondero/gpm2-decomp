@@ -10912,7 +10912,7 @@ static int32_t gpm2_boot_message_text_input52e910(gpm2_ui_text_render_in_t *text
 static const char *gpm2_boot_window_region_path411d80(int32_t oracle_path, void *user) {
     const char *path = 0;
     (void)user;
-    if (oracle_path == 0x71bed0 || oracle_path == 0x71c760) {
+    if (oracle_path == 0x718c38 || oracle_path == 0x71bed0 || oracle_path == 0x71c760) {
         path = "dumgame.pcx";
     }
     else if (oracle_path == 0x71bfcc) {
@@ -11614,6 +11614,11 @@ static int32_t gpm2_boot_results_activation44ead0(int32_t arg, void *user) {
     return 1;
 }
 
+static void gpm2_boot_results_system_menu523130(void *user) {
+    (void)user;
+    gpm2_boot_race_system_menu_reset523130();
+}
+
 static int32_t gpm2_boot_results_control_create44e240(int32_t id,
                                                         const char *text,
                                                         int32_t x,
@@ -11801,8 +11806,14 @@ static void gpm2_boot_race_tick(void) {
                 gpm2_input.byte71b344 = (uint8_t)atoi(depth_env);
             }
             gpm2_input.race_release_all_released = 5999;
+            {
+                uint8_t *close_record = gpm2_input.ui_window_records + 2 * GPM2_UI_RECORD_STRIDE;
+                close_record[0x00] = 1;
+                close_record[0x08] = 1;
+                close_record[0x0c] = 1;
+            }
             release_timeout_done = 1;
-            gpm2_input_tracef("race_test_release_timeout counter=5999 controlled_input=1");
+            gpm2_input_tracef("race_test_release_timeout counter=5999 active_window_slot=2 controlled_input=1");
         }
     }
     {
@@ -11856,6 +11867,7 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_fia_message_in_t mode2_fia_in;
     static gpm2_race_ui_record_close_in_t mode2_close_in;
     static gpm2_race_results_screen_setup4a8f30_in_t mode2_results_setup_in;
+    static gpm2_window_close_all4f4b30_in_t mode2_window_close_in;
     static gpm2_network_results_forward4ab2b0_in_t mode2_results_forward_in;
     static gpm2_race_control_erase450270_in_t mode2_control_erase_in;
     static gpm2_race_results_output4ab0e0_in_t mode2_results_output_in;
@@ -11879,6 +11891,7 @@ static void gpm2_boot_race_tick(void) {
     memset(&mode2_fia_in, 0, sizeof(mode2_fia_in));
     memset(&mode2_close_in, 0, sizeof(mode2_close_in));
     memset(&mode2_results_setup_in, 0, sizeof(mode2_results_setup_in));
+    memset(&mode2_window_close_in, 0, sizeof(mode2_window_close_in));
     memset(&mode2_results_forward_in, 0, sizeof(mode2_results_forward_in));
     memset(&mode2_control_erase_in, 0, sizeof(mode2_control_erase_in));
     memset(&mode2_results_output_in, 0, sizeof(mode2_results_output_in));
@@ -12068,6 +12081,11 @@ static void gpm2_boot_race_tick(void) {
     mode2_results_setup_in.control_create_hook = gpm2_boot_results_control_create44e240;
     mode2_results_setup_in.control_registration_hook = gpm2_boot_results_control_registration44e0e0;
     mode2_results_setup_in.activation_hook = gpm2_boot_results_activation44ead0;
+    mode2_window_close_in.records = gpm2_input.ui_window_records;
+    mode2_window_close_in.record_count = 7;
+    mode2_results_setup_in.window_close_all = &mode2_window_close_in;
+    mode2_results_setup_in.window_region_update = &message_region_update_in;
+    mode2_results_setup_in.system_menu_hook = gpm2_boot_results_system_menu523130;
     mode2_results_setup_in.capture_value_6e932c = gpm2_input.dword6e932c;
     mode2_results_setup_in.capture_ui_records = gpm2_input.ui_window_records;
     mode2_results_setup_in.capture_ui_record_count = 7;
@@ -13034,7 +13052,7 @@ static void gpm2_boot_race_tick(void) {
             gpm2_boot_sync_control_flags_from_oracle_table();
         }
         if (out.release_timeout_completion_events != 0) {
-            gpm2_input_tracef("race_release_timeout_completion tick=%d counter=%d depth=%u timer=%d screen=%d fia=%d prepare=%d seen=%d copy=%d reg=0x%x create=%d cindex=%d ckey=0x%x act=%d cap=%d close=%d dialog=%d scan=%d resultmsg=%d results=%d cerase=0x%x ceflags=%u sessioncomplete=%d backing=live genuine=0x48b350-release-timeout",
+            gpm2_input_tracef("race_release_timeout_completion tick=%d counter=%d depth=%u timer=%d screen=%d fia=%d prepare=%d seen=%d copy=%d reg=0x%x create=%d cindex=%d ckey=0x%x act=%d cap=%d wclose=%u region=%d menu=%d close=%d dialog=%d scan=%d resultmsg=%d results=%d cerase=0x%x ceflags=%u sessioncomplete=%d backing=live genuine=0x48b350-release-timeout",
                               gpm2_input.race_tick_count + 1,
                               out.release_completion_counter_value,
                               (unsigned)out.release_timeout_completion_context_depth_after,
@@ -13050,6 +13068,9 @@ static void gpm2_boot_race_tick(void) {
                               (unsigned)out.release_timeout_completion_mode2_results_control_create_key,
                               out.release_timeout_completion_mode2_results_activation_result,
                               out.release_timeout_completion_mode2_results_capture_result,
+                              out.release_timeout_completion_mode2_results_window_close_memory_writes,
+                              out.release_timeout_completion_mode2_results_region_update_result,
+                              out.release_timeout_completion_mode2_results_final_network_menu_events,
                               out.release_timeout_completion_record_close_events,
                               out.release_timeout_completion_dialog_output_events,
                               out.release_timeout_completion_results_output_car_scans,

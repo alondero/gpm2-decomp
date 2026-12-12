@@ -11898,6 +11898,15 @@ typedef struct {
 } test_results_activation_values_t;
 
 static int32_t test_results_activation_hook(int32_t arg, void *user);
+typedef struct {
+    int32_t calls;
+    const uint32_t *seen;
+    const uint8_t *capture_records;
+    uint32_t first_seen_at_call[2];
+    uint32_t capture_active_at_call[2];
+} test_results_menu_values_t;
+
+static void test_results_menu_hook(void *user);
 static void test_m6_frame_release_timeout_completion_oracle_ordering(void) {
     static uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE];
     static uint8_t ui_records[7 * GPM2_UI_RECORD_STRIDE];
@@ -12132,18 +12141,32 @@ static int32_t test_results_activation_hook(int32_t arg, void *user) {
     return 1;
 }
 
+static void test_results_menu_hook(void *user) {
+    test_results_menu_values_t *values = (test_results_menu_values_t *)user;
+    int32_t index = values->calls;
+    if (index < 2) {
+        values->first_seen_at_call[index] = values->seen[0];
+        values->capture_active_at_call[index] = test_u32_at(values->capture_records, 0x08);
+    }
+    values->calls++;
+}
+
 static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     uint32_t seen[GPM2_RACE_CAR_COUNT];
     uint32_t destination;
     uint32_t career_source;
     uint16_t results_word;
     static uint8_t capture_records[GPM2_UI_RECORD_STRIDE];
+    static uint8_t close_records[7 * GPM2_UI_RECORD_STRIDE];
     gpm2_ui_state_t capture_state;
+    gpm2_window_close_all4f4b30_in_t close_in;
+    gpm2_ui_window_region_update_in_t region_in;
     gpm2_race_results_screen_setup4a8f30_in_t in;
     gpm2_race_results_screen_setup4a8f30_out_t out;
     int32_t create_values[10] = {0};
     int32_t registration_values[4] = {0};
     test_results_activation_values_t activation_values;
+    test_results_menu_values_t menu_values;
     int32_t index;
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) seen[index] = 0x1000 + index;
     destination = 0x1111;
@@ -12151,7 +12174,17 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     results_word = 0x2222;
     memset(&in, 0, sizeof(in));
     memset(capture_records, 0, sizeof(capture_records));
+    memset(close_records, 0, sizeof(close_records));
+    memset(&close_in, 0, sizeof(close_in));
+    memset(&region_in, 0, sizeof(region_in));
     memset(&capture_state, 0, sizeof(capture_state));
+    close_in.records = close_records;
+    close_in.record_count = 7;
+    test_put_u32(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x00, 1);
+    test_put_u32(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x0c, 0x1111);
+    test_put_u32(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x08, 1);
+    test_put_u32(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x554a, 0x2222);
+    test_put_u32(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x554e, 0x3333);
     capture_state.zero_field_6e932c = 0xaaaa;
     capture_state.control_count = 2;
     capture_state.control_records[4] = 0x3a;
@@ -12175,12 +12208,27 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     in.capture_ui_records = capture_records;
     in.capture_ui_record_count = 1;
     in.capture_ui_state = &capture_state;
+    in.window_close_all = &close_in;
+    in.window_region_update = &region_in;
+    memset(&menu_values, 0, sizeof(menu_values));
+    menu_values.seen = seen;
+    menu_values.capture_records = capture_records;
+    in.system_menu_hook = test_results_menu_hook;
+    in.system_menu_user = &menu_values;
     memset(test_results_order, 0, sizeof(test_results_order));
     test_results_order_count = 0;
     CHECK(gpm2_race_results_screen_setup4a8f30(&in, &out) == 1);
     CHECK(out.window_close_events == 1);
+    CHECK(out.window_close_scanned == 7 && out.window_close_release_calls == 1);
+    CHECK(out.window_close_memory_writes == 4 && out.window_close_slots[0] == 2);
+    CHECK(test_u32_at(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x08) == 0);
+    CHECK(test_u32_at(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x0c) == 0);
+    CHECK(test_u32_at(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x554a) == 0);
+    CHECK(test_u32_at(close_records, 2 * GPM2_UI_RECORD_STRIDE + 0x554e) == 0);
     CHECK(out.initial_network_menu_events == 0);
     CHECK(out.region_update_events == 1);
+    CHECK(out.region_update_result == 1);
+    CHECK(out.region_update_args[0] == 0x718c38 && out.region_update_args[5] == 0x104);
     CHECK(out.seen_clear_writes == GPM2_RACE_CAR_COUNT);
     CHECK(out.career_copy_writes == 1 && destination == 0xabcd);
     CHECK(out.registration_events == 1 && out.registration_draw == 0x4a9420);
@@ -12213,8 +12261,13 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     CHECK(capture_records[0x5c + 4] == 0x3a);
     CHECK(capture_records[0x5c + 5] == 0x02);
     CHECK(out.final_network_menu_events == 1);
+    CHECK(menu_values.calls == 1 && menu_values.capture_active_at_call[0] == 1);
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) CHECK(seen[index] == 0);
 
+    memset(capture_records, 0, sizeof(capture_records));
+    memset(&menu_values, 0, sizeof(menu_values));
+    menu_values.seen = seen;
+    menu_values.capture_records = capture_records;
     for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) seen[index] = 1;
     destination = 0;
     results_word = 0;
@@ -12225,6 +12278,11 @@ static void test_m6_results_screen_setup4a8f30_oracle_ordering(void) {
     CHECK(out.initial_network_menu_events == 1);
     CHECK(out.registration_draw == 0x4a9d50);
     CHECK(out.parameter_display_events == 2);
+    CHECK(out.initial_network_menu_events == 1);
+    CHECK(out.final_network_menu_events == 1);
+    CHECK(menu_values.calls == 2);
+    CHECK(menu_values.first_seen_at_call[0] == 1 && menu_values.capture_active_at_call[0] == 0);
+    CHECK(menu_values.first_seen_at_call[1] == 0 && menu_values.capture_active_at_call[1] == 1);
     CHECK(results_word == 1);
 }
 

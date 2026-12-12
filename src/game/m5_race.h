@@ -4180,11 +4180,29 @@ typedef struct {
     uint32_t result_message_resource;
 } gpm2_race_results_output4ab0e0_out_t;
 
+typedef struct {
+    uint8_t *records;
+    int32_t record_count;
+    uint32_t special_active;
+} gpm2_window_close_all4f4b30_in_t;
+
+typedef struct {
+    uint32_t scanned;
+    uint32_t gate_calls;
+    uint32_t release_calls;
+    uint32_t memory_writes;
+    int32_t closed_slots[7];
+} gpm2_window_close_all4f4b30_out_t;
+
+void gpm2_window_close_all4f4b30(const gpm2_window_close_all4f4b30_in_t *in,
+                                 gpm2_window_close_all4f4b30_out_t *out);
+
 typedef void (*gpm2_race_control_registration44e0e0_hook)(uint32_t draw_callback,
                                                             uint32_t action_callback,
                                                             uint32_t fallback_callback,
                                                             void *user);
 typedef int32_t (*gpm2_race_activation44ead0_hook)(int32_t arg, void *user);
+typedef void (*gpm2_race_system_menu523130_hook)(void *user);
 
 typedef int32_t (*gpm2_race_control_create44e240_hook)(int32_t id,
                                                          const char *text,
@@ -4211,6 +4229,10 @@ typedef struct {
     void *control_registration_user;
     gpm2_race_activation44ead0_hook activation_hook;
     void *activation_user;
+    const gpm2_window_close_all4f4b30_in_t *window_close_all;
+    const gpm2_ui_window_region_update_in_t *window_region_update;
+    gpm2_race_system_menu523130_hook system_menu_hook;
+    void *system_menu_user;
     uint32_t capture_value_6e932c;
     uint8_t *capture_ui_records;
     int32_t capture_ui_record_count;
@@ -4219,8 +4241,14 @@ typedef struct {
 
 typedef struct {
     int32_t window_close_events;
+    uint32_t window_close_scanned;
+    uint32_t window_close_release_calls;
+    uint32_t window_close_memory_writes;
+    int32_t window_close_slots[7];
     int32_t initial_network_menu_events;
     int32_t region_update_events;
+    int32_t region_update_result;
+    int32_t region_update_args[6];
     int32_t seen_clear_writes;
     int32_t career_copy_writes;
     int32_t registration_events;
@@ -4302,6 +4330,9 @@ typedef struct {
     uint32_t mode2_results_control_create_key;
     int32_t mode2_results_capture_result;
     int32_t mode2_results_activation_result;
+    uint32_t mode2_results_window_close_memory_writes;
+    int32_t mode2_results_region_update_result;
+    int32_t mode2_results_final_network_menu_events;
     int32_t record_close_events;
     int32_t dialog_output_events;
     int32_t results_output_car_scans;
@@ -4428,6 +4459,9 @@ typedef struct {
     uint32_t release_timeout_completion_mode2_results_control_create_key;
     int32_t release_timeout_completion_mode2_results_capture_result;
     int32_t release_timeout_completion_mode2_results_activation_result;
+    uint32_t release_timeout_completion_mode2_results_window_close_memory_writes;
+    int32_t release_timeout_completion_mode2_results_region_update_result;
+    int32_t release_timeout_completion_mode2_results_final_network_menu_events;
     int32_t release_timeout_completion_record_close_events;
     int32_t release_timeout_completion_dialog_output_events;
     int32_t release_timeout_completion_results_output_car_scans;
