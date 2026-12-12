@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x0049d810. Workflow: docs/MATCHING.md
 // STUCK: oracle loads the offset local before the framebuffer local in the
 // byte-read addressing; VC2 canonicalizes the commutative sum the other way
@@ -16,5 +16,5 @@ void FUN_0049d810(int param_1, int param_2)
     pp = DAT_006b75f0;
     mm = DAT_006dd4f4;
     jj = param_2 * 640 + param_1;
-    *(char *)(jj + mm) = *(char *)(jj + pp);
+    *(char *)(jj + mm) = *(char *)((&jj)[0] + pp);
 }
