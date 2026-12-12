@@ -11947,7 +11947,10 @@ static void gpm2_boot_race_tick(void) {
     static gpm2_race_command_message5209f0_in_t post_command_in;
     static gpm2_race_state8c_in_t state8c_in;
     static char post_ordering_format[256];
+    static char post_prefix_resource242d[256];
+    static char post_fia_resource2404[256];
     static uint8_t post_fia_packet[256];
+    static uint8_t post_fia_display_payload[256];
     static char state8c_resource2305[256];
     static char state8c_resource2306[256];
     static char state8c_resource240c[256];
@@ -11958,6 +11961,7 @@ static void gpm2_boot_race_tick(void) {
     static char state8c_resource2404[256];
     static char state8c_driver_message[256];
     static uint8_t state8c_fia_packet[256];
+    static uint8_t state8c_fia_display_payload[256];
     static int32_t post_collision_inputs_traced;
     in.active_car_count = gpm2_boot_race_active_car_count();
     memset(&scan, 0, sizeof(scan));
@@ -12095,9 +12099,17 @@ static void gpm2_boot_race_tick(void) {
     normal_in.movement_pace = 36000;
     normal_in.movement_pace_hook = gpm2_boot_race_pace_hook;
     post_ordering_format[0] = 0;
+    post_prefix_resource242d[0] = 0;
+    post_fia_resource2404[0] = 0;
     if (gpm2_input.state != 0) {
         gpm2_boot_message_resource_string52e910(0x230e, post_ordering_format,
                                                 sizeof(post_ordering_format),
+                                                gpm2_input.state->platform);
+        gpm2_boot_message_resource_string52e910(0x242d, post_prefix_resource242d,
+                                                sizeof(post_prefix_resource242d),
+                                                gpm2_input.state->platform);
+        gpm2_boot_message_resource_string52e910(0x2404, post_fia_resource2404,
+                                                sizeof(post_fia_resource2404),
                                                 gpm2_input.state->platform);
     }
     memset(&post_ordering_in, 0, sizeof(post_ordering_in));
@@ -12108,13 +12120,17 @@ static void gpm2_boot_race_tick(void) {
     post_ordering_in.session_mode = (uint8_t)gpm2_input.byte66dc37;
     post_ordering_in.fia_word = (int16_t)gpm2_input.byte66d40a;
     post_ordering_in.fia_display_context = gpm2_input.dword6e932c;
-    post_ordering_in.fia_resource_2404 = state8c_resource2404[0] != 0 ? state8c_resource2404 : 0;
+    post_ordering_in.fia_resource_2404 = post_fia_resource2404[0] != 0 ? post_fia_resource2404 : 0;
     post_ordering_in.fia_network_state_57b2ee = (int32_t)gpm2_input.dword57b2ee;
     post_ordering_in.fia_network_state_57b2e6 = (int32_t)gpm2_input.dword57b2e6;
     post_ordering_in.fia_network_flags = gpm2_input.word66e508;
     post_ordering_in.fia_packet = post_fia_packet;
     post_ordering_in.fia_packet_capacity = sizeof(post_fia_packet);
-    post_ordering_in.prefix_format = state8c_resource242d[0] != 0 ? state8c_resource242d : 0;
+    post_ordering_in.fia_display_payload = post_fia_display_payload;
+    post_ordering_in.fia_display_payload_capacity = sizeof(post_fia_display_payload);
+    post_ordering_in.fia_draw_state_67db2a = &gpm2_input.byte67db2a;
+    post_ordering_in.fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
+    post_ordering_in.prefix_format = post_prefix_resource242d[0] != 0 ? post_prefix_resource242d : 0;
     post_ordering_in.resource_string_hook = gpm2_boot_race_reason_resource_string52e910;
     post_ordering_in.resource_string_user = gpm2_input.state != 0 ? (void *)gpm2_input.state->platform : 0;
     post_ordering_in.message_format = post_ordering_format[0] != 0 ? post_ordering_format : 0;
@@ -12215,6 +12231,8 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.radio_fia_network_flags = gpm2_input.word66e508;
     state8c_in.radio_fia_packet = state8c_fia_packet;
     state8c_in.radio_fia_packet_capacity = sizeof(state8c_fia_packet);
+    state8c_in.radio_fia_display_payload = state8c_fia_display_payload;
+    state8c_in.radio_fia_display_payload_capacity = sizeof(state8c_fia_display_payload);
     state8c_in.radio_fia_draw_state_67db2a = &gpm2_input.byte67db2a;
     state8c_in.radio_fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
     state8c_in.radio_log = gpm2_input.race_radio_log646080;
@@ -12702,12 +12720,16 @@ static void gpm2_boot_race_tick(void) {
                                     (gpm2_input.race_cars[swerve_car][0x07] << 8)) : 0);
     }
     if (out.pit_swerve_radio_calls != 0) {
-        gpm2_input_tracef("race_pit_swerve_radio car=%d tick=%d kind=0x67 calls=%d appends=%d bytes=%d backing=live genuine=FUN_005126f0",
+        gpm2_input_tracef("race_pit_swerve_radio car=%d tick=%d kind=0x67 calls=%d appends=%d bytes=%d fia=%d direct=%d popup=%d popuplen=%d backing=live genuine=FUN_005126f0",
                           out.pit_swerve_radio_car,
                           gpm2_input.race_tick_count + 1,
                           out.pit_swerve_radio_calls,
                           out.pit_swerve_radio_log_appends,
-                          out.pit_swerve_radio_bytes);
+                          out.pit_swerve_radio_bytes,
+                          out.pit_swerve_radio_fia_local_display_events,
+                          out.pit_swerve_radio_fia_direct_events,
+                          out.pit_swerve_radio_fia_popup_events,
+                          out.pit_swerve_radio_fia_popup_length);
     }
     if (out.pit_queue_append_events != 0) {
         gpm2_input_tracef("race_pit_queue_append car=%d tick=%d count=%d genuine=FUN_004816c0",

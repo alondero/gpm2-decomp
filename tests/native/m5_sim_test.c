@@ -7425,17 +7425,21 @@ static void test_race_fia_network_packet(void) {    uint8_t packet[64];
 
 static void test_race_fia_message_step(void) {
     uint8_t packet[64];
+    uint8_t display_payload[64];
     gpm2_race_fia_message_in_t in;
     gpm2_race_fia_message_out_t out;
 
     uint8_t draw_state=1;
     memset(packet,0,sizeof(packet));
+    memset(display_payload,0,sizeof(display_payload));
     memset(&in,0,sizeof(in));
     in.network.state_57b2ee=1;
     in.draw_state_67db2a=&draw_state;
     in.draw_state_67db2b=1;
     in.packet=packet;
     in.packet_capacity=sizeof(packet);
+    in.display_payload=display_payload;
+    in.display_payload_capacity=sizeof(display_payload);
     CHECK(gpm2_race_fia_message_step(0x1234,"prefix","reason",0x120,&in,&out)==1);
     CHECK(out.network_send_events==1 && out.local_display_events==1);
     CHECK(out.network_type_code==0xfe && out.packet_trailing_byte==0x20);
@@ -7443,12 +7447,28 @@ static void test_race_fia_message_step(void) {
     CHECK(packet[0]==0 && packet[1]==0x20);
     CHECK(out.local_display_pause_events==1 && out.local_display_restore_writes==1);
     CHECK(out.local_display_resume_events==1 && draw_state==1);
+    CHECK(out.local_display_popup_events==1);
+    CHECK(out.local_display_popup_context==0x1234);
+    CHECK(out.local_display_popup_message==0x46b);
+    CHECK(out.local_display_popup_length==14);
+    CHECK(memcmp(display_payload,"prefix",7)==0);
+    CHECK(memcmp(display_payload+7,"reason",7)==0);
     CHECK(memcmp(packet+2,"prefix",7)==0);
     CHECK(memcmp(packet+9,"reason",7)==0);
 
+    memset(display_payload,0,sizeof(display_payload));
     in.network.state_57b2ee=0;
     CHECK(gpm2_race_fia_message_step(0x1234,"prefix","reason",0,&in,&out)==1);
     CHECK(out.network_send_events==0 && out.local_display_events==1);
+    CHECK(out.local_display_popup_events==0);
+    CHECK(out.local_display_direct_events==1);
+    CHECK(display_payload[0]==0);
+
+    in.network.state_57b2ee=1;
+    CHECK(gpm2_race_fia_message_step(0x1234,"prefix","reason",1,&in,&out)==1);
+    CHECK(out.local_display_events==1);
+    CHECK(out.local_display_popup_events==0);
+    CHECK(out.local_display_dialog_events==1);
 }
 
 static void test_race_radio_redraw_text(void) {
@@ -8240,6 +8260,7 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     uint8_t team_records[3*3704];
     uint8_t radio_log[GPM2_RACE_RADIO_LOG_SLOT_SIZE*GPM2_RACE_RADIO_LOG_SLOTS];
     uint8_t radio_prefix_sent[GPM2_RACE_CAR_COUNT];
+    uint8_t draw_state;
     int16_t radio_position;
     uint32_t event_queue[12];
     int32_t event_count;
@@ -8266,6 +8287,8 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     memset(&out,0,sizeof(out));
     event_count=0;
     radio_position=0;
+    draw_state=1;
+    incidents[1]=0x0c;
     team_controls[2]=1;
     cars[1][0x26]=1;
     test_put_s16(cars[1],0x22,1);
@@ -8276,8 +8299,15 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     ordering.driver_records=drivers;
     ordering.normal_driver_names=normal_names;
     ordering.special_driver_names=special_names;
-    ordering.session_mode=5;
+    ordering.session_mode=2;
     ordering.message_format="%s Out!";
+    ordering.prefix_format="%s<PREFIX>";
+    ordering.reason_text="<REASON>";
+    ordering.fia_display_context=0x1234;
+    ordering.fia_resource_2404="FIA";
+    ordering.fia_network_state_57b2ee=1;
+    ordering.fia_draw_state_67db2a=&draw_state;
+    ordering.fia_draw_state_67db2b=1;
     ordering.radio_log=radio_log;
     ordering.radio_position_word=&radio_position;
     test_put_s16(cars[1],0x06,8);
@@ -8312,6 +8342,10 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     CHECK(out.pit_swerve.ordering_message_calls==1);
     CHECK(out.pit_swerve.ordering_message_log_appends==1);
     CHECK(out.pit_swerve.ordering_message_car_number==22);
+    CHECK(out.pit_swerve.ordering_message_fia_popup_events==1);
+    CHECK(out.pit_swerve.ordering_message_fia_popup_length==28);
+    CHECK(out.pit_swerve.ordering_message_fia_pause_events==1);
+    CHECK(draw_state==1);
     CHECK(radio_position==9);
     CHECK(strcmp((const char *)radio_log+9*GPM2_RACE_RADIO_LOG_SLOT_SIZE,"Surname Out!")==0);
     CHECK(test_s16_at(cars[1],0x06)==0x80);

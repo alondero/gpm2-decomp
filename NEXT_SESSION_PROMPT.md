@@ -1,23 +1,26 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: clamped state-0x8c crash display-effect
-ordering in the bootable race shell.
+of code bytes). Latest verified slice: FIA display-branch composition in
+state-0x80 radio ordering.
 
 ## Current position
 
-- Crash timeout ordering now uses live interaction backing for oracle dword
-  0x0066d40a, clamps effect coordinates, counts FUN_0049d850 copy boundary
-  then FUN_0044d6a0 rectangle boundary, and preserves the dead
-  max(value-6,value) artifact. Native coverage proves clamping and gate
-  suppression; executable evidence carries fx=1 fxxy=x,y.
-- The interiors of both display helpers remain controlled boundaries.
-- Fuel capacity scaling, replacement counters, severe queue-0x17 production,
-  state-0x80 incident/radio production and network packet root dispatch are
-  already integrated in earlier M6 slices.
-- FUN_0044d760 internals, network transport, remaining queue producers,
-  collision/contact ordering, deeper spare allocation and pre-frame renderer
-  ownership remain open.
+- FUN_0044d760 branch selection is integrated: ordinary single-player ordering
+  selects the direct FUN_00505030 boundary for display-flag low nibble zero,
+  nonzero low nibbles select FUN_0044d8a0, and the network-state popup path
+  constructs the exact double-NUL-terminated payload layout before recording
+  message 0x46b for the live display context.
+- State-0x80 wiring now supplies prefix resource 0x242d, FIA title resource
+  0x2404, payload memory and live bytes 0x0067db2a/0x0067db2b before use.
+  Executable practice evidence is fia=1 direct=1 popup=0; native network-state
+  coverage proves the popup payload. Operating-system posting, existing-popup
+  closure and helper interiors remain controlled.
+- Crash display ordering, fuel capacity scaling, replacement counters, severe
+  queue-0x17 production, state-0x80 incident/radio production and network
+  packet root dispatch are already integrated in earlier M6 slices.
+- Remaining queue producers, collision/contact ordering, deeper spare
+  allocation, network transport and pre-frame renderer ownership remain open.
 
 ## Immediate next steps
 

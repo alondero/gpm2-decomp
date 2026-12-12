@@ -545,6 +545,8 @@ typedef struct {
     uint16_t radio_fia_network_flags;
     uint8_t *radio_fia_packet;
     uint32_t radio_fia_packet_capacity;
+    uint8_t *radio_fia_display_payload;
+    uint32_t radio_fia_display_payload_capacity;
     uint8_t *radio_fia_draw_state_67db2a;
     uint8_t radio_fia_draw_state_67db2b;
     char *driver_message_buffer;
@@ -702,6 +704,8 @@ typedef struct {
     gpm2_race_fia_network_in_t network;
     uint8_t *packet;
     uint32_t packet_capacity;
+    uint8_t *display_payload;
+    uint32_t display_payload_capacity;
     uint8_t *draw_state_67db2a;
     uint8_t draw_state_67db2b;
 } gpm2_race_fia_message_in_t;
@@ -715,6 +719,12 @@ typedef struct {
     int32_t local_display_pause_events;
     int32_t local_display_restore_writes;
     int32_t local_display_resume_events;
+    int32_t local_display_popup_events;
+    int32_t local_display_popup_context;
+    int32_t local_display_popup_message;
+    int32_t local_display_popup_length;
+    int32_t local_display_direct_events;
+    int32_t local_display_dialog_events;
 } gpm2_race_fia_message_out_t;
 
 typedef struct {
@@ -782,6 +792,8 @@ typedef struct {
     uint16_t fia_network_flags;
     uint8_t *fia_packet;
     uint32_t fia_packet_capacity;
+    uint8_t *fia_display_payload;
+    uint32_t fia_display_payload_capacity;
     uint8_t *fia_draw_state_67db2a;
     uint8_t fia_draw_state_67db2b;
     const char *prefix_format;
@@ -816,6 +828,10 @@ typedef struct {
     int32_t fia_popup_events;
     int32_t fia_network_send_events;
     int32_t fia_local_display_events;
+    int32_t fia_local_display_popup_events;
+    int32_t fia_local_display_popup_length;
+    int32_t fia_local_display_direct_events;
+    int32_t fia_local_display_pause_events;
     int32_t fia_packet_length;
     int32_t prefix_sent_writes;
     int32_t message_format_events;
@@ -922,6 +938,11 @@ typedef struct {
     int32_t ordering_message_log_appends;
     int32_t ordering_message_car_number;
     int32_t ordering_message_bytes;
+    int32_t ordering_message_fia_local_display_events;
+    int32_t ordering_message_fia_popup_events;
+    int32_t ordering_message_fia_popup_length;
+    int32_t ordering_message_fia_direct_events;
+    int32_t ordering_message_fia_pause_events;
     int32_t service_events;
     int32_t service_reason;
 } gpm2_race_pit_swerve_out_t;
@@ -4071,6 +4092,10 @@ typedef struct {
     int32_t pit_swerve_queue_code;
     int32_t pit_swerve_radio_calls;
     int32_t pit_swerve_radio_log_appends;
+    int32_t pit_swerve_radio_fia_local_display_events;
+    int32_t pit_swerve_radio_fia_popup_events;
+    int32_t pit_swerve_radio_fia_popup_length;
+    int32_t pit_swerve_radio_fia_direct_events;
     int32_t pit_swerve_radio_car;
     int32_t pit_swerve_radio_bytes;
     int32_t state8c_timeout_events;

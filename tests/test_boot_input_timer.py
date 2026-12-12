@@ -5617,6 +5617,10 @@ def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
         line = next(ln for ln in lines if "race_radio_reason_resource" in ln)
         assert "id=0x2327" in line and "text=Spun Off" in line, line
         assert "backing=live" in line, line
+        lines = wait_for_trace(TRACE, "race_pit_swerve_radio", process, timeout=5)
+        radio = next(ln for ln in lines if "race_pit_swerve_radio" in ln)
+        assert "fia=1 direct=1 popup=0" in radio, radio
+        assert "popuplen=" in radio and "backing=live" in radio, radio
     finally:
         if process.poll() is None:
             try:
