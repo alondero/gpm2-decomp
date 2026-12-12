@@ -1,7 +1,7 @@
 # Next session
 
-Milestone 6 in progress. Match total 664/2277 functions (29.16%; 4.96% of code
-bytes). Last batch byte-matched the network player dialog and DDE error reporting helpers exactly. Parked:
+Milestone 6 in progress. Match total 666/2277 functions (29.25%; 5.01% of code
+bytes). Last batch byte-matched the DDE string cleanup and driver table fields helpers exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
