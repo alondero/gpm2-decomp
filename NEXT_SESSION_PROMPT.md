@@ -1,17 +1,20 @@
 # Next session
 
-Milestone 6 in progress. Match total 669/2277 functions (29.38%; 5.09% of code
-bytes). Last batch byte-matched the 320-byte communication message processor exactly. Parked:
+Milestone 6 in progress. Match total 674/2277 functions (29.60%; 5.19% of code
+bytes). Last batch byte-matched network result copying, driver grid drawing,
+race speed control, and formation team-order sorting exactly. Parked:
 FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
 FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
+
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 300 --smallest`: the next unwritten entries. Skip
+   0x00500000 --max-bytes 350 --smallest`: the next unwritten entries. Skip
    0x00539830: slice includes thunks.
 2. Optional: FUN_005134f0 still needs positive branch/body block ordering; the
    combined-condition shape is now documented and partially decoded.
 3. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
+
 ## Compiler-shape notes
 
 - Sequential exclusion guards can be written as one `||` condition to reproduce
@@ -20,6 +23,9 @@ FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
   0x5f00` to emit `and eax,0xffff; cmp ah,imm`.
 - A local struct can pin oracle frame offsets. `(pp + 0)` can force the
   parameter-first multiplication order needed with pinned frame members.
+- `(x * 1)` on a memory leaf is folded away but can tune additive operand-order
+  weighting; one extra composite level may make the term too heavy.
+
 ## Guardrails
 
 - Read AGENTS.md first. Oracle GPM2/GPM2.EXE; Ghidra pseudocode is a hypothesis.

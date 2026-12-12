@@ -264,6 +264,11 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   arithmetic as `(&arr[a * 432] + b * 144)` changed the expression tree enough
   to evaluate the oracle's first chain before the second with no extra
   instructions. Unlocked `FUN_0046f100`.
+- **A leaf multiplication by one can tune arithmetic evaluation weighting**.
+  When additive terms are otherwise emitted in the wrong order, spelling one
+  memory leaf as `(x * 1)` is folded away but changes the compiler's operand
+  ordering. One extra composite level can make the term too heavy, so tune one
+  leaf at a time. Unlocked `FUN_0052b560` and `FUN_00511670`.
 - **A global loop bound can need array-index spelling** to control compare
   operand order: declaring the scalar extern as an array and writing
   `bound[0] > i` reproduced `cmp [global], eax` where scalar spelling emitted
