@@ -193,6 +193,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   before writing a word, declare the destination as bytes and cast the final
   address to `short *`; a short-array subscript adds an unwanted scale. Unlocked
   `FUN_00516ca0`.
+- **A two-condition early-return guard yields the positive-body jump chain**:
+  `if (a == 0 && b == 0) return;` emits `jne body` for each nonzero test and a
+  final jump to the epilogue, where the equivalent positive `if (a || b)` often
+  inverts the last test. Unlocked `FUN_005131c0`/`FUN_00528070`.
 - **Callee char prototypes avoid promotion extension**: when the oracle passes a
   byte with plain `mov al` (no movsx/movzx), declare the callee with a char
   parameter (`int FUN(char, int, int, int);`); unprototyped declarations force
