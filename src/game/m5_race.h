@@ -4104,6 +4104,9 @@ typedef struct {
     int32_t state8c_crash_effect_y;
     int32_t state8c_severe_events;
     int32_t state8c_severe_queue17_events;
+    int32_t state8c_substitution_queue18_events;
+    int32_t state8c_replacement_missing_queue19_events;
+    int32_t state8c_replacement_no_spare_queue10_events;
     int32_t state8c_replacement_triggered_events;
     int32_t pit_queue_append_events;
     int32_t pit_queue_last_car_index;

@@ -1,26 +1,23 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: FIA display-branch composition in
-state-0x80 radio ordering.
+of code bytes). Latest verified slice: live state-0x8c crash-substitution queue
+evidence.
 
 ## Current position
 
-- FUN_0044d760 branch selection is integrated: ordinary single-player ordering
-  selects the direct FUN_00505030 boundary for display-flag low nibble zero,
-  nonzero low nibbles select FUN_0044d8a0, and the network-state popup path
-  constructs the exact double-NUL-terminated payload layout before recording
-  message 0x46b for the live display context.
-- State-0x80 wiring now supplies prefix resource 0x242d, FIA title resource
-  0x2404, payload memory and live bytes 0x0067db2a/0x0067db2b before use.
-  Executable practice evidence is fia=1 direct=1 popup=0; native network-state
-  coverage proves the popup payload. Operating-system posting, existing-popup
-  closure and helper interiors remain controlled.
-- Crash display ordering, fuel capacity scaling, replacement counters, severe
-  queue-0x17 production, state-0x80 incident/radio production and network
-  packet root dispatch are already integrated in earlier M6 slices.
-- Remaining queue producers, collision/contact ordering, deeper spare
-  allocation, network transport and pre-frame renderer ownership remain open.
+- Frame evidence now propagates successful substitution queue 0x18,
+  missing-replacement queue 0x19 and no-spare queue 0x0a. Executable practice
+  coverage uses narrow test-only crash placement plus random-seed selection,
+  then leaves the severity roll, replacement roll, substitution scan/copy and
+  queue append genuine. It proves q18=1 q0a=0 eventq=1 uiq=1.
+- FUN_0044d760 branch selection, crash display ordering, fuel capacity
+  scaling, replacement counters, severe queue-0x17 production, state-0x80
+  incident/radio production and network packet root dispatch are already
+  integrated in earlier M6 slices.
+- Collision/contact ordering, deeper spare allocation internals, network
+  transport, existing-popup close ownership and pre-frame renderer ownership
+  remain open.
 
 ## Immediate next steps
 

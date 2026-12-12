@@ -5806,6 +5806,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             }
             out->state8c_severe_events += state_out.state8c.severe;
             out->state8c_severe_queue17_events += state_out.state8c.severe_queue17_events;
+            out->state8c_substitution_queue18_events += state_out.state8c.substitution_queue18_events;
+            out->state8c_replacement_missing_queue19_events += state_out.state8c.replacement_missing_queue19_events;
+            out->state8c_replacement_no_spare_queue10_events += state_out.state8c.replacement_no_spare_queue10_events;
             out->state8c_replacement_triggered_events += state_out.state8c.replacement_triggered;
         }
         if (state_out.pit_arrival.player_queue_appends != 0) {

@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - FIA display-branch composition in race shell (2026-12-12)</h2>
-<p>The M6 lane integrated the <code>FUN_0044d760</code> display-branch composition used by race radio ordering. The reconstruction now preserves the oracle branch split: ordinary single-player state selects the direct <code>FUN_00505030</code> boundary when the display-flag low nibble is zero, nonzero low nibbles select dialog boundary <code>FUN_0044d8a0</code>, and the network-state popup path constructs the exact double-NUL-terminated first/second payload layout before recording message <code>0x46b</code> for the live display context. The state-<code>0x80</code> shell wiring now supplies the prefix resource, FIA title resource, payload memory and live draw-state bytes before use. Native coverage proves popup payload layout and branch selection; executable practice evidence shows <code>fia=1 direct=1 popup=0</code>. Operating-system posting, existing-popup closure and nested display helper interiors remain controlled. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
-<p><strong>Next:</strong> remaining queue producers, collision/contact ordering, pre-frame renderer/commentary ownership, network transport internals, existing-popup close ownership and deeper spare-car allocation internals.</p>
+<h2>Latest update - live crash-substitution queue evidence (2026-12-12)</h2>
+<p>The M6 lane propagated state-<code>0x8c</code> substitution queue production through the race frame and executable trace. Successful substitution queue <code>0x18</code>, missing-replacement queue <code>0x19</code> and no-spare queue <code>0x0a</code> are now visible as live frame evidence instead of being confined to the per-car reconstruction. New executable practice coverage uses narrow test-only crash placement and random-seed selection, then leaves the severity roll, replacement roll, substitution scan/copy and queue append genuine; it proves the successful-substitution branch with <code>q18=1 q0a=0 eventq=1 uiq=1</code>. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
+<p><strong>Next:</strong> collision/contact ordering, pre-frame renderer/commentary ownership, network transport internals, existing-popup close ownership and deeper spare-car allocation internals.</p>
 </div>
 
 <div class="position">
@@ -133,6 +133,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-12</td><td>State-<code>0x8c</code> substitution queue production propagated through live frame evidence and executable-proven for successful queue <code>0x18</code></td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>FIA display-branch composition integrated for state-<code>0x80</code> radio ordering, with live resource/draw-state wiring and native popup-payload coverage</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Clamped state-<code>0x8c</code> crash display-effect ordering integrated through live interaction backing and executable race evidence</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Live <code>FUN_004568d0</code> fuel-capacity scaling integrated for weekend baseline and state-<code>0x8c</code> substitution; baseline projection corrected to opening evidence <code>scale=58 cap0=23</code></td></tr>
