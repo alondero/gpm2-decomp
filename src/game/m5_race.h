@@ -4040,6 +4040,42 @@ typedef struct {
     uint32_t capture_value_713d40;
 } gpm2_race_network_completion_in_t;
 
+typedef struct {
+    uint32_t network_mode_57b2ee;
+    uint32_t network_secondary_57b2e6;
+    const gpm2_timing_table_t *table;
+    uint8_t byte_645fca;
+    uint8_t completion_low_64604c;
+    uint32_t network_block_71b944;
+    uint32_t network_object_57b2ca;
+    uint32_t network_object_handler;
+    uint32_t network_queue_57b294;
+    uint32_t network_players_57b2ea;
+    uint32_t network_init_71b9e0;
+    int32_t network_send_result;
+} gpm2_network_results_forward4ab2b0_in_t;
+
+typedef struct {
+    int32_t entered;
+    int32_t rows_copied;
+    uint32_t payload_len;
+    uint8_t payload[8 + GPM2_TIMING_TABLE_CAPACITY * 8];
+    int32_t scaled_time;
+    int32_t minute;
+    int32_t second;
+    int32_t millisecond;
+    int32_t root_calls;
+    int32_t root_entered;
+    uint32_t root_type;
+    uint32_t root_recipient;
+    uint32_t root_len;
+    uint32_t root_send_mask;
+} gpm2_network_results_forward4ab2b0_out_t;
+
+int32_t gpm2_network_results_forward4ab2b0(
+    const gpm2_network_results_forward4ab2b0_in_t *in,
+    gpm2_network_results_forward4ab2b0_out_t *out);
+
 #define GPM2_RACE_TEAM_RECORD_BYTES 3704
 #define GPM2_RACE_TEAM_RECORD_SLOTS 13
 
@@ -4050,6 +4086,7 @@ typedef struct {
     uint8_t *draw_state_67db2a;
     uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
     const uint8_t *team_records;
+    const gpm2_network_results_forward4ab2b0_in_t *network_forward;
 } gpm2_race_results_output4ab0e0_in_t;
 
 typedef struct {
@@ -4057,6 +4094,9 @@ typedef struct {
     int32_t display_control_events;
     int32_t menu_events;
     int32_t row_forward_events;
+    int32_t network_forward_entered;
+    uint32_t network_forward_payload_len;
+    uint32_t network_forward_root_send_mask;
     int32_t classification_format_events;
     int32_t resource_load_events;
     int32_t fia_message_events;

@@ -1,36 +1,32 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: FUN_004ab0e0 results-output control flow.
+of code bytes). Latest verified slice: FUN_004ab2b0 network results packet construction
+inside FUN_004ab0e0.
 
 ## Current position
 
-- Both DAT_00651474 completion consumers are integrated. The pre-scan >5999
-  timeout branch runs before active-count scanning; the mode-two empty-field
-  branch runs after that scan when its oracle gates are met.
-- FUN_004a8f30 owns zeroing 39 dwords at 0x0067db30, copying 0x006be738 to
-  0x006dc704, registration callback selection and word 0x00651b48=param.
-- FUN_004ab0e0 now owns word 0x0061b262=5, its network-zero menu ordering,
+- Both DAT_00651474 completion consumers are integrated. Timeout runs before
+  active-count scanning; mode-two empty-field completion runs after that scan.
+- FUN_004a8f30 owns results-screen zero/copy/registration/result-word state.
+- FUN_004ab0e0 owns word 0x0061b262=5, network-zero menu ordering, the
   word-0x0064604c classification gate, byte-0x0067db2a clear, all-car scan,
-  byte +0x514<8 filter and stride-3704 controlled-team byte +0xb filter.
-  Resource formatting, row/menu helpers, FIA display and per-car message helper
-  internals remain counted controlled boundaries.
-- Timeout executable evidence observes scan=39 resultmsg=2; mode-two empty
-  executable evidence also observes scan=39 resultmsg=2 because the oracle scan
-  uses byte +0x514 rather than the active-state byte cleared by the empty-field
-  test hook.
+  byte +0x514<8 filtering and stride-3704 controlled-team byte +0xb filtering.
+- FUN_004ab2b0 now builds the oracle network results packet in the primary-
+  network/secondary-zero lane: stride-26 timing rows become eight-byte rows,
+  the header carries count/weather/completion/scaled time, first-row time is
+  scaled by 107/100, and type 0x1a recipient 0xfe goes through reconstructed
+  FUN_00506c40. Native coverage proves exact bytes and root recipient mask.
+- Resource formatting, menu/display helpers, FIA internals, network transport
+  internals and per-car message helper internals remain controlled boundaries.
 - Network-zero, session-five, session-four and mode-two empty-field completion
-  gates are integrated. Frame active-count ordering, state-0x8c damage,
-  frame-entry reset/erase, FIA popup-close ownership, substitution queues,
-  crash display ordering, fuel scaling, replacement counters, severe queue
-  production, state-0x80 incident/radio production and network packet root
-  dispatch are integrated.
+  gates are integrated, along with the previously documented frame, damage,
+  incident, substitution, radio and packet-root slices.
 
 ## Immediate next steps
 
-1. Next candidates: collision/contact ordering, resource/format helper internals,
-   the large FUN_004fc400 tail, network transport internals, child-window handle
-   ownership and pre-frame renderer/commentary ownership.
+1. Next candidates: wire the writer of word 0x0064604c, collision/contact
+   ordering, resource/format helper internals, the large FUN_004fc400 tail,
+   network transport internals and pre-frame renderer/commentary ownership.
 2. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
-   controlled behavior.
-3. Leave the three analysis/ artifacts out.
+   controlled behavior. Leave the three analysis/ artifacts out.

@@ -5744,6 +5744,88 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
     return 1;
 }
 
+int32_t gpm2_network_results_forward4ab2b0(
+    const gpm2_network_results_forward4ab2b0_in_t *in,
+    gpm2_network_results_forward4ab2b0_out_t *out) {
+    int32_t row;
+    int32_t count;
+    int32_t base_time;
+    int32_t scaled;
+    gpm2_network_root_in_t root_in;
+    gpm2_network_root_out_t root_out;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->table == 0) {
+        return -1;
+    }
+    if (in->network_mode_57b2ee == 0u || in->network_secondary_57b2e6 != 0u) {
+        return 1;
+    }
+    out->entered = 1;
+    count = in->table->count;
+    if (count < 0) count = 0;
+    if (count > GPM2_TIMING_TABLE_CAPACITY) count = GPM2_TIMING_TABLE_CAPACITY;
+    for (row = 0; row < count; row++) {
+        const gpm2_timing_record_t *record = &in->table->records[row];
+        uint8_t *dest = out->payload + 8 + row * 8;
+        dest[0] = (uint8_t)record->driver_id;
+        dest[1] = (uint8_t)record->team_index;
+        dest[2] = (uint8_t)record->car_index;
+        dest[3] = (uint8_t)record->reserved[0];
+        dest[4] = (uint8_t)record->minute;
+        dest[5] = (uint8_t)record->second;
+        dest[6] = (uint8_t)record->millisecond;
+        dest[7] = (uint8_t)((uint16_t)record->millisecond >> 8);
+        out->rows_copied++;
+    }
+
+    base_time = ((int32_t)in->table->records[0].minute * 60 +
+                 (int32_t)in->table->records[0].second) * 1000 +
+                (int32_t)in->table->records[0].millisecond;
+    scaled = base_time * 107 / 100;
+    out->scaled_time = scaled;
+    out->minute = scaled / 60000;
+    out->second = scaled / 1000 - out->minute * 60;
+    out->millisecond = scaled % 1000;
+    out->payload[0] = (uint8_t)in->table->count;
+    out->payload[1] = in->byte_645fca;
+    out->payload[2] = 1;
+    out->payload[3] = in->completion_low_64604c;
+    out->payload[4] = (uint8_t)out->minute;
+    out->payload[5] = (uint8_t)out->second;
+    out->payload[6] = (uint8_t)out->millisecond;
+    out->payload[7] = (uint8_t)((uint32_t)out->millisecond >> 8);
+    out->payload_len = (uint32_t)(count * 8 + 8);
+
+    memset(&root_in, 0, sizeof(root_in));
+    root_in.block_71b944 = in->network_block_71b944;
+    root_in.network_57b2ee = in->network_mode_57b2ee;
+    root_in.object_57b2ca = in->network_object_57b2ca;
+    root_in.object_handler = in->network_object_handler;
+    root_in.queue_57b294 = in->network_queue_57b294;
+    root_in.players_57b2ea = in->network_players_57b2ea;
+    root_in.local_57b2e6 = in->network_secondary_57b2e6;
+    root_in.init_71b9e0 = in->network_init_71b9e0;
+    root_in.type = 0x1a;
+    root_in.flags = 0;
+    root_in.recipient = 0xfe;
+    root_in.flags4 = 0;
+    root_in.var0 = (uint32_t)(uintptr_t)out->payload;
+    root_in.var1 = out->payload_len;
+    root_in.send_result = in->network_send_result;
+    if (gpm2_network_root_dispatch(&root_in, &root_out) < 0) {
+        return -1;
+    }
+    out->root_calls = 1;
+    out->root_entered = root_out.entered;
+    out->root_type = 0x1a;
+    out->root_recipient = 0xfe;
+    out->root_len = root_out.payload_len;
+    out->root_send_mask = root_out.send_mask;
+    return 1;
+}
+
 int32_t gpm2_race_results_output4ab0e0(
     const gpm2_race_results_output4ab0e0_in_t *in,
     gpm2_race_results_output4ab0e0_out_t *out) {
@@ -5754,7 +5836,7 @@ int32_t gpm2_race_results_output4ab0e0(
     }
     if (in == 0 || out == 0 || in->mode_word_61b262 == 0 ||
         in->draw_state_67db2a == 0 || in->cars == 0 ||
-        in->team_records == 0) {
+        in->team_records == 0 || in->network_forward == 0) {
         return -1;
     }
 
@@ -5764,7 +5846,16 @@ int32_t gpm2_race_results_output4ab0e0(
     if (in->network_mode_57b2ee == 0u) {
         out->menu_events++;
     }
-    out->row_forward_events++;
+    {
+        gpm2_network_results_forward4ab2b0_out_t forward_out;
+        if (gpm2_network_results_forward4ab2b0(in->network_forward, &forward_out) != 1) {
+            return -1;
+        }
+        out->row_forward_events++;
+        out->network_forward_entered = forward_out.entered;
+        out->network_forward_payload_len = forward_out.payload_len;
+        out->network_forward_root_send_mask = forward_out.root_send_mask;
+    }
 
     if (in->completion_word_64604c != 0u) {
         int32_t show_local_message;
