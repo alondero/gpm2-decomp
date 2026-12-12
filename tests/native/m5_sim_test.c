@@ -13552,6 +13552,7 @@ static void test_race_pre_service_event_queue_dynamic_team_control(void) {
     wear_in.event_queue=event_queue;
     wear_in.event_queue_count=&event_count;
     wear_in.team_records=team_records;
+    wear_in.flagged_action_selector_word=1;
     in.session_mode=5;
     in.car_index=0;
     in.raw_wear=&wear_in;
@@ -13562,6 +13563,10 @@ static void test_race_pre_service_event_queue_dynamic_team_control(void) {
 
     CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
     CHECK(out.pre_service_queue_events==1);
+    CHECK(out.pre_service_display_events==1);
+    CHECK(out.pre_service_display_target==0x52c5d0);
+    CHECK(out.pre_service_display_first_arg==0x18);
+    CHECK(out.pre_service_display_second_arg==1);
     CHECK(event_count==1);
     CHECK(event_queue[0]==0 && event_queue[1]==0x1c && event_queue[2]==0);
 }

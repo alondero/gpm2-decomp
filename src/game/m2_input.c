@@ -12256,6 +12256,7 @@ static void gpm2_boot_race_tick(void) {
         raw_wear_in.component_tables = &gpm2_input.seat_records[0][0][0];
         raw_wear_in.event_queue = gpm2_input.race_event_queue;
         raw_wear_in.event_queue_count = (int32_t *)(void *)&gpm2_input.dword66d3a8;
+        raw_wear_in.flagged_action_selector_word = gpm2_boot_message_mode_word();
         memset(&incident_ordering_in, 0, sizeof(incident_ordering_in));
         incident_message_format[0] = 0;
         if (gpm2_input.state != 0) {
@@ -12609,12 +12610,15 @@ static void gpm2_boot_race_tick(void) {
                           zero_command_out.command_processor.message_text);
     }
     if (out.lap_raw_wear_applied != 0) {
-        gpm2_input_tracef("race_raw_wear tick=%d car=%d lap=%d applied=1 rand=%d preq=%d genuine=FUN_0049bba0",
+        gpm2_input_tracef("race_raw_wear tick=%d car=%d lap=%d applied=1 rand=%d preq=%d displayargs=%d/%d displaytarget=0x%x genuine=FUN_0049bba0+FUN_00482840",
                           gpm2_input.race_tick_count + 1,
                           out.lap_raw_wear_last_car,
                           out.lap_raw_wear_last_lap,
                           out.lap_raw_wear_rand_calls,
-                          out.lap_pre_service_queue_events);
+                          out.lap_pre_service_queue_events,
+                          out.lap_pre_service_display_first_arg,
+                          out.lap_pre_service_display_second_arg,
+                          (unsigned)out.lap_pre_service_display_target);
     }
     if (out.network_car_packet_calls != 0) {
         gpm2_input_tracef("network_car_packet FUN_004a9310 tick=%d count=%d length=%u type=0x61 target=0xfd root=%d entered=%d early=%d payload=%u recips=%u-%u mask=%u object=controlled genuine=1",

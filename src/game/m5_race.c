@@ -5705,6 +5705,16 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->lap_raw_wear_rand_calls += state_out.normal.lap_compose.core.raw_wear_rand_calls;
             out->lap_pre_service_queue_events +=
                 state_out.normal.lap_compose.core.pre_service_queue_events;
+            out->lap_pre_service_display_events +=
+                state_out.normal.lap_compose.core.pre_service_display_events;
+            if (state_out.normal.lap_compose.core.pre_service_display_events != 0) {
+                out->lap_pre_service_display_target =
+                    state_out.normal.lap_compose.core.pre_service_display_target;
+                out->lap_pre_service_display_first_arg =
+                    state_out.normal.lap_compose.core.pre_service_display_first_arg;
+                out->lap_pre_service_display_second_arg =
+                    state_out.normal.lap_compose.core.pre_service_display_second_arg;
+            }
             out->lap_raw_wear_last_car = select_out.car_index;
             out->lap_raw_wear_last_lap = cars[select_out.car_index][0x21];
         }
@@ -11014,7 +11024,13 @@ int32_t gpm2_race_lap_completion_core(uint8_t *car,
                     out->raw_wear_rand_calls += component_out.rand_calls;
                 }
                 if (wear_view.state != 0x84) {
-                    out->pre_service_display_events++;
+                    gpm2_race_flagged_dispatch_out_t display_out;
+                    (void)gpm2_race_flagged_action_dispatch(
+                        0x18, 1, in->raw_wear->flagged_action_selector_word, &display_out);
+                    out->pre_service_display_events += display_out.dispatch_calls;
+                    out->pre_service_display_target = display_out.selected_target;
+                    out->pre_service_display_first_arg = display_out.first_arg;
+                    out->pre_service_display_second_arg = display_out.second_arg;
                     if (raw_player_team != 0u && wear_view.pit_phase >= 1) {
                         out->pre_service_queue_events += gpm2_race_event_queue_push(
                             in->car_index, 0x1c, 0, raw_player_team,
@@ -11259,7 +11275,13 @@ void gpm2_race_fastest_lap_update(uint8_t *car,
                         out->raw_wear_rand_calls += component_out.rand_calls;
                     }
                     if (wear_view.state != 0x84) {
-                        out->pre_service_display_events++;
+                        gpm2_race_flagged_dispatch_out_t display_out;
+                        (void)gpm2_race_flagged_action_dispatch(
+                            0x18, 1, in->raw_wear->flagged_action_selector_word, &display_out);
+                        out->pre_service_display_events += display_out.dispatch_calls;
+                        out->pre_service_display_target = display_out.selected_target;
+                        out->pre_service_display_first_arg = display_out.first_arg;
+                        out->pre_service_display_second_arg = display_out.second_arg;
                         if (raw_player_team != 0u && wear_view.pit_phase >= 1) {
                             out->pre_service_queue_events += gpm2_race_event_queue_push(
                                 in->car_index, 0x1c, 0, raw_player_team,

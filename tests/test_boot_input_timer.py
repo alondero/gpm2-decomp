@@ -5932,6 +5932,9 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
         assert any("applied=1" in ln and "preq=" in ln for ln in wear_lines), (
             f"raw lap-wear evidence incomplete: {wear_lines[:3]}"
         )
+        assert any("displayargs=24/1" in ln and "displaytarget=0x" in ln for ln in wear_lines), (
+            f"raw lap-wear display dispatch evidence incomplete: {wear_lines[:3]}"
+        )
     finally:
         if process.poll() is None:
             try:

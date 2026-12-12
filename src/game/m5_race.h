@@ -2118,6 +2118,7 @@ typedef struct {
     const gpm2_race_best_lap_sample_in_t *best_lap_sample;
     uint32_t *event_queue;
     int32_t *event_queue_count;
+    int16_t flagged_action_selector_word;
     const uint8_t *team_records;
     const uint8_t *threshold_table;
     uint8_t *component_tables;
@@ -2154,6 +2155,9 @@ typedef struct {
     int32_t raw_reliability_incident_events;
     gpm2_race_late_failure_out_t raw_late_failure_events;
     int32_t pre_service_display_events;
+    int32_t pre_service_display_target;
+    int32_t pre_service_display_first_arg;
+    int32_t pre_service_display_second_arg;
     int32_t pre_service_queue_events;
     int32_t ordering_hook_calls;
     int32_t pit_scan_hook_calls;
@@ -2211,6 +2215,9 @@ typedef struct {
     int32_t raw_reliability_incident_events;
     gpm2_race_late_failure_out_t raw_late_failure_events;
     int32_t pre_service_display_events;
+    int32_t pre_service_display_target;
+    int32_t pre_service_display_first_arg;
+    int32_t pre_service_display_second_arg;
     int32_t pre_service_queue_events;
 } gpm2_race_fastest_out_t;
 
@@ -4000,6 +4007,10 @@ typedef struct {
     int32_t lap_raw_wear_applied;
     int32_t lap_raw_wear_rand_calls;
     int32_t lap_pre_service_queue_events;
+    int32_t lap_pre_service_display_events;
+    int32_t lap_pre_service_display_target;
+    int32_t lap_pre_service_display_first_arg;
+    int32_t lap_pre_service_display_second_arg;
     int32_t lap_raw_wear_last_car;
     int32_t lap_raw_wear_last_lap;
     int32_t lap_post_tail_calls;
