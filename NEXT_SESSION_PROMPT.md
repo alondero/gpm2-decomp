@@ -1,11 +1,11 @@
 # Next session
 
-Milestone 6 in progress. Match total 625/2277 functions (27.45%; 4.16% of code
+Milestone 6 in progress. Match total 626/2277 functions (27.50%; 4.16% of code
 bytes). Last session byte-matched the network join dialog driver, driver speed
-panel and pit status drawing exactly. Parked: FUN_005134f0 92.8%, FUN_00532960
+panel, pit status drawing and the small race-table clearing helper exactly. Parked: FUN_005134f0 92.8%, FUN_00532960
 97.3%, FUN_00401510 96.8%, FUN_00538e60 88.3%, FUN_00402590 91.4%,
 FUN_0049d810 92.3%, FUN_00504420 92.0%, FUN_00427c40 88.9%, FUN_0044fe90
-82.1%, FUN_0046edc0 54.5%, FUN_0044ac50 23.5%.
+82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
