@@ -26,15 +26,15 @@ Without the compiler, `tools/match.py` falls back to modern Visual Studio. That 
 ## The loop
 
 ```
-python tools/match_auto.py                 # optional: auto-writes the simplest functions, keeps only EXACT ones
-python tools/match.py next                 # pick a function with no source yet
-python tools/match.py new 0x401350         # creates src/match/fn_00401350.c and build/match/packets/fn_00401350.md
+python tools/match_ghidra.py               # once per checkout (~15 min): converts Ghidra pseudocode, keeps EXACT ones, scores the rest
+python tools/match.py next --closest       # functions whose Ghidra starter is nearest to exact first
+python tools/match.py new 0x401350         # creates src/match/fn_00401350.c (from the starter when one exists) and the packet
 python tools/match.py diff 0x401350        # compile and compare; repeat until it prints EXACT
 python tools/verify.py --fast              # gate before committing
 ```
 
-1. Read the packet. It contains the oracle assembly with every address named, the things the function refers to, and Ghidra's pseudocode when available. The assembly is the truth; the pseudocode is a hint.
-2. Edit the starter file. Translate the assembly statement by statement. Keep the function name ending in the eight-digit address.
+1. Read the packet. It contains the oracle assembly with every address named, the things the function refers to, and Ghidra's pseudocode. The assembly is the truth; the pseudocode is a hint.
+2. Edit the starter file. When `new` reports a Ghidra starter score, fix only the remaining diff (see "Fixing Ghidra starters" below); otherwise translate the assembly statement by statement. Keep the function name ending in the eight-digit address.
 3. Run `diff`. Lines starting `-` are the oracle (wanted). Lines starting `+` are yours (got). Change the C so your line becomes the oracle's line, then run `diff` again.
 4. Stop when it prints `EXACT`. The tool stamps the first line of the file `// MATCH: exact`. Move to the next function.
 5. If a function is not EXACT after about ten attempts, leave the file with its best score (`// MATCH: partial` is stamped automatically by `status`), add a one-line `// STUCK:` comment naming the instruction that differs, and move on.
@@ -367,7 +367,7 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 
 - One function per file, named `src/match/fn_<8 hex digits>.c`, unless functions share a `static` variable.
 - Write what the assembly does, including code that looks pointless (duplicate branches, dead jumps, unused variables). Those are the original program.
-- Never edit `GPM2/`, and never paste oracle bytes or Ghidra output into source files.
+- Never edit `GPM2/`, and never paste oracle bytes into source files. Ghidra-derived source may be committed only once it is EXACT (decision of 2026-12-12: the compiler check is the proof). If a Ghidra starter is not EXACT after about ten attempts, delete the file instead of parking it; the starter stays in `build/match/starters/` for the next attempt.
 - `src/game/` and its tests are the older behavioural models. They are useful for names and meaning. They are not matching sources; leave them unchanged while matching.
 - Commit small and often: a batch of EXACT files plus any partial ones. Run `python tools/verify.py --fast` first.
 
@@ -375,11 +375,13 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 
 Each agent takes its own address range so no two agents write the same file, for example `python tools/match.py next --start 0x420000 --max-bytes 300`. Smallest-first (`--smallest`) is the best order for a new or weaker agent. `python tools/match.py status` prints the totals; `python tools/match.py status --progress-html` also refreshes the match line in `PROGRESS.html`.
 
+Each `tools/match.py` run compiles in a private staging directory and moves finished objects into the shared cache atomically, so several agents can run `diff` in one checkout at once; separate worktrees remain the cleaner option for commits.
+
 Prompt for one parallel worker (fill in the range):
 
 ```
 Follow docs/MATCHING.md exactly. Your address range is 0x<start> to 0x<end>.
-Repeat: python tools/match.py next --start 0x<start> -n 1, stop if the address is past 0x<end>,
+Repeat: python tools/match.py next --closest --start 0x<start> -n 1, stop if the address is past 0x<end>,
 then new, then diff until EXACT or ten attempts. After every ten functions run
 python tools/verify.py --fast and commit. Touch only files under src/match/.
 ```
@@ -387,6 +389,22 @@ python tools/verify.py --fast and commit. Touch only files under src/match/.
 ## Automatic matching
 
 `tools/match_auto.py` writes C for straight-line functions with no local variables (calls, simple assignments, one return) and keeps a file only when it is EXACT. It produced 196 of the first 201 matches. Extending it to more instruction patterns is worthwhile whenever the same shape shows up many times; because the matcher judges every proposal, a wrong rule cannot add a wrong file.
+
+`tools/match_ghidra.py` converts Ghidra pseudocode for every function without a source into C that Visual C++ 2.0 accepts, tries three variants (unsigned or signed globals, with or without Ghidra's trailing `return;`), writes EXACT results to `src/match/`, and stores the best compiling candidate as a scored starter in `build/match/starters/` (`index.json` holds the scores). Its first run on 2026-12-12 matched 96 functions outright; 105 more starters scored 90% or better. `python tools/match_ghidra.py --measure` scores the converter against already-exact functions without writing sources (38 of the first 60 came out EXACT), so a conversion rule can be checked before rerunning the full pass. Improving a rule and rerunning is often worth more than matching one function by hand.
+
+How the conversion works: Ghidra's global names (`DAT_`, `_DAT_`, `PTR_…`, `s_…`) already end in the address suffix the matcher resolves; a global's width comes from the oracle's own memory operands, except that a `DAT_` used in byte arithmetic (`*(undefined4 *)(&DAT_x + i * 0x40)`) stays a byte; callees are declared from their own pseudocode heads (`void` returns become `int`, `__thiscall` becomes `__fastcall`); a Windows API the oracle calls through its `.text` thunk is hidden from `windows.h` and declared as a plain `__stdcall`, or as `cdecl` when the oracle cleans the stack after the call.
+
+The pseudocode for all 2,277 game functions lives in `analysis/ghidra/baseline-initial/functions/`. To regenerate it (only needed if the Ghidra project changes), run headless Ghidra with `-process GPM2.EXE -noanalysis -readOnly -postScript ExportAllPseudocode.java <functions dir> 0x401000 0x539888`; existing files are kept.
+
+### Fixing Ghidra starters
+
+Ghidra simplifies; the unoptimised oracle never does. Near-miss starters are usually one of these reversals:
+
+- **Dropped dead store**: the oracle stores to a slot that Ghidra removed. Put the assignment back where the oracle makes it.
+- **Copy propagation**: after `A = B;` the oracle reloads `A` for the next use, but Ghidra substituted `B`. Write `A`. (`FUN_004e7900`)
+- **Comma-initialised `for`**: two stores before the loop's first jump into its test are `for (i = 0, j = 0; ...)`. (`FUN_0042b030`)
+- **Merged locals**: Ghidra may merge adjacent stack variables into one large array (`local_4cc[306]`). Index `k` of an array at `ebp-X` is the slot `ebp-X+4k`; an initialisation the oracle performs at the top of the function and a `for` with an empty initialiser at the bottom reproduce the oracle's placement. (`FUN_0043a250`, 3,079 bytes, matched in two edits)
+- Diff lines showing the same `call` target on both sides are not errors: an earlier inserted or missing instruction shifts every later relative call offset. Fix the first real difference and they disappear.
 
 ## What comes after functions
 

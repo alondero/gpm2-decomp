@@ -6,7 +6,7 @@ Start every session by reading `NEXT_SESSION_PROMPT.md` (short) and `docs/MATCHI
 
 ## Default work: match functions
 
-Progress is measured by `python tools/match.py status`: the number of oracle functions whose C source in `src/match/` compiles to the oracle's exact bytes. One function is one unit of work, and the tool decides when it is done. Follow `docs/MATCHING.md` step by step. `tools/match_auto.py` writes the simplest functions automatically.
+Progress is measured by `python tools/match.py status`: the number of oracle functions whose C source in `src/match/` compiles to the oracle's exact bytes. One function is one unit of work, and the tool decides when it is done. Follow `docs/MATCHING.md` step by step. `tools/match_auto.py` writes the simplest functions automatically. `tools/match_ghidra.py` converts Ghidra pseudocode, keeps EXACT results and scores the rest as starters; `python tools/match.py next --closest` lists the starters nearest to exact, which are the cheapest functions to finish.
 
 ## Working cheaply
 

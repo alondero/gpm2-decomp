@@ -21,9 +21,12 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +38,7 @@ from tools.pe_inventory import PEImage
 ORACLE = ROOT / "GPM2" / "GPM2.EXE"
 SRC = ROOT / "src" / "match"
 OUT = ROOT / "build" / "match"
+STARTERS = OUT / "starters"
 CONFIG = ROOT / "tools" / "match_config.json"
 INVENTORY = ROOT / "analysis" / "ghidra" / "baseline-initial" / "exports" / "functions.tsv"
 PSEUDOCODE = ROOT / "analysis" / "ghidra" / "baseline-initial" / "functions"
@@ -380,18 +384,37 @@ def compile_sources(paths, config=None):
         return kind, description, results
     for chunk in range(0, len(stale), 200):
         batch = stale[chunk:chunk + 200]
-        for _, obj, key_file, _ in batch:
-            obj.unlink(missing_ok=True)
-            key_file.unlink(missing_ok=True)
-        result = runner([str(path) for path, *_ in batch], objects)
-        log = result.stdout + result.stderr
-        for path, obj, key_file, key in batch:
-            if obj.is_file():
-                key_file.write_text(key)
-                results[path] = obj
-            else:
-                results[path] = compile_errors(log, path.name)
+        # A private staging directory keeps parallel agents from sharing the
+        # response file or reading each other's half-written objects.
+        staging = Path(tempfile.mkdtemp(prefix="stage-", dir=objects))
+        try:
+            result = runner([str(path) for path, *_ in batch], staging)
+            log = result.stdout + result.stderr
+            for path, obj, key_file, key in batch:
+                built = staging / obj.name
+                if built.is_file():
+                    publish(built, obj)
+                    published_key = staging / key_file.name
+                    published_key.write_text(key)
+                    publish(published_key, key_file)
+                    results[path] = obj
+                else:
+                    results[path] = compile_errors(log, path.name)
+        finally:
+            shutil.rmtree(staging, ignore_errors=True)
     return kind, description, results
+
+
+def publish(source, destination, attempts=20):
+    """Atomically move a staged file into the shared cache, retrying while another process holds it open."""
+    for attempt in range(attempts):
+        try:
+            os.replace(source, destination)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.05)
 
 
 def compile_errors(log, name):
@@ -399,8 +422,8 @@ def compile_errors(log, name):
     lines = log.splitlines()
     mine, active = [], False
     for line in lines:
-        if re.fullmatch(r"[\w.-]+\.c", line.strip(), re.I):
-            active = line.strip().lower() == name.lower()
+        if re.fullmatch(r"(?:.*[\\/])?[\w.-]+\.c", line.strip(), re.I):
+            active = re.split(r"[\\/]", line.strip())[-1].lower() == name.lower()
         elif active and "error" in line:
             mine.append(line.strip())
     return "\n".join(mine) or "\n".join(line for line in lines if "error" in line) or log.strip() or "compile failed"
@@ -589,7 +612,26 @@ def write_packet(session, va):
 # Commands
 # --------------------------------------------------------------------------
 
+def starter_scores():
+    """{va: score} for the Ghidra-derived starters written by tools/match_ghidra.py."""
+    index = STARTERS / "index.json"
+    if not index.is_file():
+        return {}
+    entries = json.loads(index.read_text(encoding="utf-8"))
+    return {int(key, 16): entry["score"] for key, entry in entries.items()
+            if entry.get("score") and (STARTERS / ("fn_%s.c" % key)).is_file()}
+
+
+def shown(path):
+    """A path for messages: repository-relative when inside the checkout."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def command_new(session, arguments):
+    scores = starter_scores()
     for text in arguments.va:
         va = parse_va(text)
         if va not in session.inventory:
@@ -597,13 +639,17 @@ def command_new(session, arguments):
         packet, references = write_packet(session, va)
         existing = find_source(va)
         if existing:
-            print("source exists: %s" % existing.relative_to(ROOT).as_posix())
+            print("source exists: %s" % shown(existing))
         else:
             SRC.mkdir(parents=True, exist_ok=True)
             existing = SRC / ("fn_%08x.c" % va)
-            existing.write_text(starter_source(session, va, references), encoding="utf-8")
-            print("created %s" % existing.relative_to(ROOT).as_posix())
-        print("packet  %s" % packet.relative_to(ROOT).as_posix())
+            if va in scores:
+                existing.write_text((STARTERS / ("fn_%08x.c" % va)).read_text(encoding="utf-8"), encoding="utf-8")
+                print("created %s from the Ghidra starter (scored %.1f%%; fix the remaining diff)" % (shown(existing), 100 * scores[va]))
+            else:
+                existing.write_text(starter_source(session, va, references), encoding="utf-8")
+                print("created %s" % shown(existing))
+        print("packet  %s" % shown(packet))
 
 
 def command_diff(session, arguments):
@@ -730,11 +776,16 @@ def command_next(session, arguments):
         size = len(oracle_extent(session.oracle, session.inventory, va))
         if size <= arguments.max_bytes:
             candidates.append((va, size))
-    if arguments.smallest:
+    scores = starter_scores()
+    closest = getattr(arguments, "closest", False)
+    if closest:
+        candidates = sorted((item for item in candidates if item[0] in scores), key=lambda item: (-scores[item[0]], item[1]))
+    elif arguments.smallest:
         candidates.sort(key=lambda item: item[1])
     print("%d of %d game functions have no source yet. Next:" % (len(game) - len(done & set(game)), len(game)))
     for va, size in candidates[:arguments.count]:
-        print("  0x%08x %5d bytes  %s" % (va, size, evidence.get("%08x" % va, {}).get("title", "")))
+        starter = ("starter %5.1f%%  " % (100 * scores[va])) if va in scores else ""
+        print("  0x%08x %5d bytes  %s%s" % (va, size, starter, evidence.get("%08x" % va, {}).get("title", "")))
     print("start one with: python tools/match.py new 0x<address>")
     return 0
 
@@ -763,6 +814,7 @@ def main(argv=None):
     following.add_argument("--start", type=lambda text: int(text, 16), default=0, help="only addresses at or after this")
     following.add_argument("--max-bytes", type=int, default=1 << 30)
     following.add_argument("--smallest", action="store_true", help="smallest first instead of address order")
+    following.add_argument("--closest", action="store_true", help="best Ghidra starter score first (run tools/match_ghidra.py to score)")
     arguments = parser.parse_args(argv)
     session = Session()
     handler = {"new": command_new, "diff": command_diff, "packet": command_packet, "status": command_status,

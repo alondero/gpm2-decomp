@@ -1,0 +1,405 @@
+"""Turn Ghidra pseudocode into compilable starter C, score it, and keep exact matches.
+
+Ghidra's pseudocode is close to the original source for this unoptimised
+build, but it does not compile as written. This tool converts it for Visual
+C++ 2.0: it supplies Ghidra's type names, declares globals with the width the
+oracle's instructions use, declares callees from their own pseudocode, and
+rewrites Ghidra-only syntax. Every candidate is compiled and compared by
+``tools/match.py``; the compiler is the judge, so several variants are tried
+and the best one wins.
+
+* An EXACT candidate is written to ``src/match/fn_<va>.c`` stamped exact.
+* Every other candidate that compiles is kept as a scored starter in
+  ``build/match/starters/``. ``python tools/match.py new`` starts from it, and
+  ``python tools/match.py next --closest`` lists functions whose starters are
+  nearest to exact first.
+
+Addresses are virtual addresses. Commands::
+
+    python tools/match_ghidra.py                 # every function with no source yet
+    python tools/match_ghidra.py 0x4d5190 ...    # specific functions, with diagnostics
+    python tools/match_ghidra.py --measure       # score against already-exact functions (writes nothing to src/match)
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools import match
+
+STARTERS = match.STARTERS
+INDEX = STARTERS / "index.json"
+
+PRELUDE = """#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+typedef unsigned char undefined;
+typedef unsigned char undefined1;
+typedef unsigned short undefined2;
+typedef unsigned int undefined3;
+typedef unsigned int undefined4;
+typedef unsigned char byte;
+typedef unsigned int uint3;
+typedef int int3;
+typedef double undefined8;
+typedef double longlong;
+typedef double ulonglong;
+typedef unsigned char uchar;
+typedef unsigned short ushort;
+typedef unsigned int uint;
+typedef unsigned long ulong;
+typedef double float10;
+typedef char bool;
+typedef int code();
+#define true 1
+#define false 0
+#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
+#define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
+#define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
+#define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
+#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
+#define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT14(x) ((unsigned int)(unsigned char)(x))
+#define ZEXT24(x) ((unsigned int)(unsigned short)(x))
+#define ZEXT12(x) ((unsigned short)(unsigned char)(x))
+#define SEXT14(x) ((int)(char)(x))
+#define SEXT24(x) ((int)(short)(x))
+#define SEXT12(x) ((short)(char)(x))
+#define ROUND(x) ((int)(x))
+#define TRUNC(x) ((int)(x))
+#define NAN(x) 0
+#define halt_baddata() 0
+"""
+
+# C runtime functions that return a floating-point value; the rest are declared int.
+FLOAT_RUNTIME = {"atof", "sqrt", "sin", "cos", "tan", "atan", "atan2", "pow", "floor", "ceil", "fabs", "log", "log10", "exp", "strtod", "fmod", "asin", "acos"}
+WINDOWS_TYPES_KEEP = re.compile(r"^(H[A-Z]+|LP\w+|[A-Z][A-Z0-9_]+)$")
+GLOBAL = re.compile(r"\b(_?DAT_[0-9a-f]{8}|PTR_\w+_[0-9a-f]{8}|s_\w*_[0-9a-f]{8}|u_\w*_[0-9a-f]{8}|PTR_[0-9a-f]{8})\b")
+CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+GHIDRA_REGISTERS = re.compile(r"\b(in_\w+|unaff_\w+|extraout_\w+|in_stack_[0-9a-f]+)\b")
+KEYWORDS = {"if", "while", "for", "switch", "return", "sizeof", "do", "else", "case", "goto"}
+
+
+def pseudocode_path(va):
+    return match.PSEUDOCODE / ("fn_%x.c" % va)
+
+
+def read_pseudocode(va):
+    path = pseudocode_path(va)
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return re.sub(r"^/\* UNVALIDATED GHIDRA PSEUDOCODE[^\n]*\*/\n", "", text).strip() + "\n"
+
+
+def signature(text):
+    """The function head of a pseudocode text: everything before the first opening brace."""
+    head = text.split("{", 1)[0]
+    head = re.sub(r"/\*.*?\*/", "", head, flags=re.S)
+    return " ".join(head.split())
+
+
+class SignatureTable:
+    """Prototypes of game functions taken from their own pseudocode."""
+
+    def __init__(self, session):
+        self.session = session
+        self.cache = {}
+
+    def prototype(self, va):
+        if va not in self.cache:
+            text = read_pseudocode(va)
+            self.cache[va] = clean_head(signature(text)) + ";" if text else "int FUN_%08x();" % va
+        return self.cache[va]
+
+
+def clean_head(head):
+    head = head.replace("__thiscall", "__fastcall").replace("__cdecl ", "")
+    # A callee Ghidra typed void may still have its result used by a caller;
+    # declaring int changes no code at call sites that ignore the result.
+    head = re.sub(r"^void\s+(?!\*)", "int ", head)
+    head = re.sub(r"\(\s*void\s*\)", "(void)", head)
+    # Ghidra writes `type *param_1`; parameter names stay so the prototype is valid C.
+    return head
+
+
+def runtime_names(session):
+    """Names imported from the C runtime DLL; every other import is a Windows API."""
+    if not hasattr(session, "_runtime_names"):
+        session._runtime_names = {entry["name"] for library in session.oracle.image.imports()
+                                  if (library.get("dll") or library.get("name") or "").upper().startswith("MSVCRT")
+                                  for entry in library["entries"] if "name" in entry}
+    return session._runtime_names
+
+
+def call_modes(session, va):
+    """How this oracle function calls each import: 'thunk' (call into .text) or 'pointer' (call [import slot])."""
+    code = match.oracle_extent(session.oracle, session.inventory, va)
+    modes = {}
+    lines = match.disassemble(code, va)
+    for index, (_, _, text) in enumerate(lines):
+        found = re.fullmatch(r"call (0x[0-9a-f]+)", text)
+        if found and int(found[1], 16) in session.oracle.thunk_names:
+            cleanup = index + 1 < len(lines) and lines[index + 1][2].startswith("add esp, ")
+            modes.setdefault(session.oracle.thunk_names[int(found[1], 16)], "cdecl" if cleanup else "thunk")
+        found = re.fullmatch(r"call dword ptr \[(0x[0-9a-f]+)\]", text)
+        if found and int(found[1], 16) in session.oracle.import_names:
+            modes.setdefault(session.oracle.import_names[int(found[1], 16)], "pointer")
+    return modes
+
+
+def call_arity(body, name):
+    """Argument count of the first call to name in the pseudocode, counting top-level commas."""
+    found = re.search(r"\b%s\s*\(" % re.escape(name), body)
+    if not found:
+        return 0
+    depth, count, position, seen = 1, 0, found.end(), False
+    while position < len(body) and depth:
+        character = body[position]
+        if character == "(":
+            depth += 1
+        elif character == ")":
+            depth -= 1
+        elif character == "," and depth == 1:
+            count += 1
+        elif not character.isspace() and depth >= 1:
+            seen = True
+        position += 1
+    return count + 1 if seen else 0
+
+
+def access_sizes(session, va):
+    """Map data address -> set of (size, float) for every memory operand in the oracle function."""
+    code = match.oracle_extent(session.oracle, session.inventory, va)
+    sizes = {}
+    for _, _, text in match.disassemble(code, va):
+        found = re.search(r"\b(byte|word|dword|qword|tbyte) ptr \[([^\]]*)\]", text)
+        if not found:
+            continue
+        for number in re.findall(r"0x([0-9a-f]{6,8})", found[2]):
+            address = int(number, 16)
+            if address >= 0x00540000:
+                floating = text.startswith("f")
+                sizes.setdefault(address, set()).add((found[1], floating))
+    return sizes
+
+
+def global_type(name, sizes, signed, body=""):
+    address = int(name[-8:], 16)
+    if name.startswith(("s_", "u_")):
+        return "%s %s[]" % ("char" if name.startswith("s_") else "unsigned short", name)
+    if name.startswith("PTR_"):
+        return "unsigned char *%s" % name
+    found = sizes.get(address, set())
+    # Ghidra's untyped `DAT_` symbols are single bytes: wider accesses appear as
+    # `*(undefined4 *)(&DAT_x + offset)`, so byte arithmetic must keep a byte type.
+    escaped = re.escape(name)
+    byte_arithmetic = re.search(r"&%s\s*[+-]|\*\)\s*&%s\b|\(\s*\w+\s*\)\s*&%s\b" % (escaped, escaped, escaped), body)
+    if name.startswith("DAT_") and byte_arithmetic:
+        found = set()
+    kinds = {kind for kind, _ in found}
+    floating = any(flag for _, flag in found)
+    if "qword" in kinds and floating:
+        base = "double"
+    elif "dword" in kinds and floating and len(kinds) == 1:
+        base = "float"
+    elif "dword" in kinds:
+        base = "int" if signed else "unsigned int"
+    elif "word" in kinds:
+        base = "short" if signed else "unsigned short"
+    elif name.startswith("_DAT_"):
+        base = "int" if signed else "unsigned int"
+    else:
+        base = "char" if signed else "unsigned char"
+    return "%s %s" % (base, name)
+
+
+VARIANTS = (
+    {"signed": False, "strip_return": True},
+    {"signed": True, "strip_return": True},
+    {"signed": False, "strip_return": False},
+)
+
+
+def strip_final_return(body):
+    """Drop Ghidra's explicit `return;` before the closing brace: written out, VC2 emits a dead jump."""
+    return re.sub(r"\n\s*return;\s*\n\}\s*$", "\n}\n", body)
+
+
+def convert(session, signatures, va, signed=False, strip_return=True):
+    """Compilable C for one function from its pseudocode, or raise ValueError."""
+    text = read_pseudocode(va)
+    if text is None:
+        raise ValueError("no pseudocode")
+    body = strip_final_return(text) if strip_return else text
+    body = re.sub(r"[ \t]*/\* WARNING:.*?\*/[ \t]*\n?", "", body, flags=re.S)
+    body = re.sub(r"\bswitchD_([0-9a-f]+)::(\w+)", r"switchD_\1_\2", body)
+    body = body.replace("__thiscall", "__fastcall")
+    body = re.sub(r"\btag([A-Z]\w*)\b", r"\1", body)
+    # Ghidra's stack0xNN is the caller's stack at entry offset NN: parameter N/4.
+    body = re.sub(r"\bstack0x([0-9a-f]+)\b", lambda m: "(*(int *)((char *)&param_1 + %d))" % (int(m[1], 16) - 4), body)
+    head = signature(body)
+    if "FUN_%08x" % va not in head:
+        raise ValueError("pseudocode head does not name the function")
+    sizes = access_sizes(session, va)
+    modes = call_modes(session, va)
+    runtime = runtime_names(session)
+    names = sorted(set(GLOBAL.findall(body)))
+    declared_here = set(re.findall(r"\b(\w+)\s*\(", head))
+    calls = (set(CALL.findall(body)) | set(re.findall(r"\bFUN_[0-9a-f]{8}\b", body))) - KEYWORDS - declared_here
+    hidden, declarations = [], []
+    for name in sorted(calls):
+        callee = match.symbol_va(name)
+        if name.startswith("FUN_") and callee is not None:
+            if callee in session.inventory:
+                declarations.append(signatures.prototype(callee))
+            continue
+        if name not in session.oracle.imports:
+            continue
+        if name in runtime:
+            # windows.h pulls in some C runtime prototypes; hide them so the
+            # unprototyped cdecl declaration (default argument promotion) wins.
+            hidden.append(name)
+            declarations.append("%s %s();" % ("double" if name in FLOAT_RUNTIME else "int", name))
+            continue
+        # A Windows API: windows.h declares it dllimport, which calls through the
+        # import slot. When the oracle calls the .text thunk instead, hide the
+        # header's declaration and declare a plain stdcall function.
+        arguments = ", ".join(["int"] * call_arity(body, name)) or "void"
+        if modes.get(name) == "pointer" and not name.startswith("WinG"):
+            continue
+        if modes.get(name) == "cdecl":
+            hidden.append(name)
+            declarations.append("int %s();" % name)
+            continue
+        hidden.append(name)
+        prefix = "__declspec(dllimport) " if modes.get(name) == "pointer" else ""
+        declarations.append("%sint __stdcall %s(%s);" % (prefix, name, arguments))
+    prelude = PRELUDE
+    if hidden:
+        prelude = prelude.replace("#include <windows.h>\n", "".join("#define %s %s_hidden\n" % (n, n) for n in hidden)
+                                  + "#include <windows.h>\n" + "".join("#undef %s\n" % n for n in hidden))
+    lines = ["// MATCH: todo", "// Oracle function at virtual address 0x%08x. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely." % va, "", prelude]
+    lines += ["extern %s;" % global_type(name, sizes, signed, body) for name in names]
+    lines += declarations
+    registers = sorted(set(GHIDRA_REGISTERS.findall(body)))
+    if registers:
+        body = body.replace("{", "{\n  int %s;" % ", ".join(registers), 1)
+    lines += ["", body]
+    return "\n".join(lines)
+
+
+def evaluate(session, candidates):
+    """candidates: {path: va}. Returns {va: (score, exact, error)} for the best entry per va."""
+    if not candidates:
+        return {}
+    kind, _, report = session.evaluate_sources(sorted(candidates))
+    if kind != "original":
+        raise SystemExit("match_ghidra needs the original compiler; see docs/MATCHING.md")
+    results = {}
+    for path, va in candidates.items():
+        entry = report[path]
+        function = next((item for item in entry["functions"] if item["va"] == va), None)
+        if entry["error"] or function is None:
+            results[path] = (0.0, False, (entry["error"] or "no function produced").splitlines()[0])
+        else:
+            results[path] = (function["score"], function["exact"], "; ".join(function["problems"][:2]) or None)
+    return results
+
+
+def run(session, targets, write_exact=True, verbose=False):
+    signatures = SignatureTable(session)
+    work = STARTERS / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    candidates, sources = {}, {}
+    for va in targets:
+        for number, variant in enumerate(VARIANTS):
+            try:
+                source = convert(session, signatures, va, **variant)
+            except ValueError as reason:
+                if verbose:
+                    print("0x%08x skipped: %s" % (va, reason))
+                break
+            path = work / ("ghidra_v%d_%08x.c" % (number, va))
+            path.write_text(source, encoding="utf-8")
+            candidates[path.resolve()] = va
+            sources[path.resolve()] = source
+    results = evaluate(session, candidates)
+    best = {}
+    for path, (score, exact, error) in results.items():
+        va = candidates[path]
+        if va not in best or (exact, score) > (best[va][1], best[va][0]):
+            best[va] = (score, exact, error, path)
+    index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.is_file() else {}
+    kept = 0
+    for va, (score, exact, error, path) in sorted(best.items()):
+        key = "%08x" % va
+        starter = STARTERS / ("fn_%08x.c" % va)
+        if error and score == 0.0:
+            index[key] = {"score": 0.0, "exact": False, "error": error}
+            starter.unlink(missing_ok=True)
+        else:
+            starter.write_text(sources[path], encoding="utf-8")
+            index[key] = {"score": round(score, 4), "exact": exact, "error": error}
+        if exact and write_exact:
+            destination = match.SRC / ("fn_%08x.c" % va)
+            if not destination.exists():
+                destination.write_text(sources[path], encoding="utf-8")
+                match.stamp(destination, "exact")
+                kept += 1
+        if verbose:
+            print("0x%08x  %s%s" % (va, "EXACT" if exact else "%5.1f%%" % (score * 100), ("  " + error) if error else ""))
+    for path in candidates:
+        path.unlink(missing_ok=True)
+    STARTERS.mkdir(parents=True, exist_ok=True)
+    INDEX.write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
+    return best, kept
+
+
+def summary(best):
+    compiled = [entry for entry in best.values() if not (entry[2] and entry[0] == 0.0)]
+    bands = [(1.0, "exact"), (0.95, ">=95%"), (0.9, "90-95%"), (0.8, "80-90%"), (0.6, "60-80%"), (0.0, "<60%")]
+    counts = {name: 0 for _, name in bands}
+    for score, exact, _, _ in compiled:
+        for floor, name in bands:
+            if (exact and name == "exact") or (not exact and name != "exact" and score >= floor):
+                counts[name] += 1
+                break
+    print("candidates: %d functions, %d compile" % (len(best), len(compiled)))
+    print("  " + ", ".join("%s: %d" % (name, counts[name]) for _, name in bands))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("va", nargs="*")
+    parser.add_argument("--measure", action="store_true", help="score the converter against functions that are already exact")
+    parser.add_argument("--limit", type=int, default=0, help="only the first N targets")
+    arguments = parser.parse_args(argv)
+    session = match.Session()
+    if arguments.va:
+        targets = [match.parse_va(text) for text in arguments.va]
+    elif arguments.measure:
+        report = json.loads((match.OUT / "report.json").read_text(encoding="utf-8"))
+        targets = sorted(item["va"] for item in report["functions"] if item["exact"])
+    else:
+        done = match.defined_function_vas(match.source_files())
+        targets = [va for va in session.game_functions() if va not in done]
+    if arguments.limit:
+        targets = targets[:arguments.limit]
+    best, kept = run(session, targets, write_exact=not arguments.measure, verbose=bool(arguments.va))
+    summary(best)
+    if not arguments.measure:
+        print("wrote %d exact sources to src/match; starters in %s" % (kept, STARTERS.relative_to(ROOT).as_posix()))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

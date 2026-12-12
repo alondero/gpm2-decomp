@@ -6,6 +6,7 @@ would emit them. Linking it back must reproduce the oracle, so these tests
 exercise the matcher without needing any compiler.
 """
 import struct
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -189,6 +190,89 @@ def test_find_source_requires_a_function_definition(tmp_path, monkeypatch):
     definition.write_text("int FUN_00509a90()\n{\n    return 0;\n}\n", encoding="utf-8")
     monkeypatch.setattr(match, "source_files", lambda: [reference, definition])
     assert match.find_source(0x00509A90) == definition
+
+
+def test_concurrent_compiles_use_private_staging_directories(tmp_path, monkeypatch):
+    """Parallel agents share build/match/obj; each compile must stage its response file and objects privately."""
+    monkeypatch.setattr(match, "OUT", tmp_path / "out")
+    monkeypatch.setattr(match, "SRC", tmp_path)
+    seen = []
+
+    def runner(sources, output):
+        seen.append(Path(output))
+        (Path(output) / "compile.rsp").write_text("\n".join(sources), encoding="ascii")
+        for source in sources:
+            (Path(output) / (Path(source).stem + ".obj")).write_bytes(Path(source).read_bytes())
+        return SimpleNamespace(stdout="", stderr="")
+
+    monkeypatch.setattr(match, "find_compiler", lambda config: ("original", "fake", runner))
+    first, second = tmp_path / "fn_a.c", tmp_path / "fn_b.c"
+    first.write_text("int a;", encoding="utf-8")
+    second.write_text("int b;", encoding="utf-8")
+    objects = tmp_path / "out" / "obj"
+    _, _, one = match.compile_sources([first], config={})
+    _, _, two = match.compile_sources([second], config={})
+    assert len(seen) == 2 and seen[0] != seen[1]
+    assert all(path != objects and path.parent == objects for path in seen)
+    assert one[first] == objects / "fn_a.obj" and one[first].read_bytes() == b"int a;"
+    assert two[second] == objects / "fn_b.obj" and two[second].read_bytes() == b"int b;"
+    assert not any(path.exists() for path in seen)
+
+
+def test_compile_errors_are_attributed_to_their_own_file_when_banners_are_full_paths():
+    log = (
+        "F:\\work\\fn_a.c\n"
+        "F:\\work\\fn_a.c(3) : error C2373: 'first' : redefinition\n"
+        "F:\\work\\fn_b.c\n"
+        "F:\\work\\fn_b.c(9) : error C2065: 'second' : undeclared identifier\n"
+    )
+    assert match.compile_errors(log, "fn_b.c") == "F:\\work\\fn_b.c(9) : error C2065: 'second' : undeclared identifier"
+    assert match.compile_errors(log, "fn_a.c") == "F:\\work\\fn_a.c(3) : error C2373: 'first' : redefinition"
+
+
+def write_starter_index(directory, scores):
+    directory.mkdir(parents=True, exist_ok=True)
+    index = {}
+    for va, score in scores.items():
+        (directory / ("fn_%08x.c" % va)).write_text("// MATCH: todo\nint FUN_%08x(void)\n{\n    return %d;\n}\n" % (va, va & 0xff), encoding="utf-8")
+        index["%08x" % va] = {"score": score, "exact": False, "error": None}
+    (directory / "index.json").write_text(__import__("json").dumps(index), encoding="utf-8")
+
+
+def test_new_starts_from_the_scored_ghidra_starter(session, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(match, "SRC", tmp_path / "src")
+    monkeypatch.setattr(match, "OUT", tmp_path / "out")
+    monkeypatch.setattr(match, "STARTERS", tmp_path / "out" / "starters")
+    monkeypatch.setattr(match, "source_files", lambda: sorted((tmp_path / "src").glob("*.c")))
+    write_starter_index(match.STARTERS, {VA: 0.9732})
+    match.command_new(session, SimpleNamespace(va=["0x%x" % VA]))
+    created = (tmp_path / "src" / ("fn_%08x.c" % VA)).read_text(encoding="utf-8")
+    assert "return %d;" % (VA & 0xff) in created
+    assert "97.3%" in capsys.readouterr().out
+
+
+def test_next_closest_lists_the_best_starters_first(session, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(match, "STARTERS", tmp_path / "starters")
+    monkeypatch.setattr(match, "source_files", lambda: [])
+    write_starter_index(match.STARTERS, {0x00509A90: 0.81, 0x00401350: 0.99, 0x004013C0: 0.42})
+    arguments = SimpleNamespace(start=0, max_bytes=1 << 30, smallest=False, closest=True, count=2)
+    assert match.command_next(session, arguments) == 0
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("  0x")]
+    assert [line.split()[0] for line in lines] == ["0x00401350", "0x00509a90"]
+    assert "99.0%" in lines[0]
+
+
+def test_ghidra_starter_rules():
+    from tools import match_ghidra
+
+    assert match_ghidra.strip_final_return("void f(void)\n{\n  g();\n  return;\n}\n") == "void f(void)\n{\n  g();\n}\n"
+    assert match_ghidra.call_arity("x = SendMessageA(h,0xc4,0,(LPARAM)buf);", "SendMessageA") == 4
+    assert match_ghidra.call_arity("GetTickCount();", "GetTickCount") == 0
+    sizes = {0x006E5738: {("dword", False)}, 0x006DC714: {("dword", False)}}
+    assert match_ghidra.global_type("DAT_006e5738", sizes, False, "*(undefined4 *)(&DAT_006e5738 + i * 0x40) = 1;") == "unsigned char DAT_006e5738"
+    assert match_ghidra.global_type("DAT_006dc714", sizes, True, "DAT_006dc714 = 1;") == "int DAT_006dc714"
+    assert match_ghidra.global_type("s_Benetton_006f0010", sizes, False) == "char s_Benetton_006f0010[]"
+    assert match_ghidra.clean_head("void __thiscall FUN_00401000(int param_1)") == "int __fastcall FUN_00401000(int param_1)"
 
 
 def test_committed_sources_pass_the_match_gate(session):

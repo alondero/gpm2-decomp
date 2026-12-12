@@ -20,3 +20,7 @@ analysis/ghidra/baseline-initial
 
 # Original compiler used by tools/match.py. Skipped when not installed.
 toolchain/msvc20
+
+# Scored Ghidra starters from tools/match_ghidra.py (about 15 minutes to
+# regenerate). Parallel matching workers read them through match.py new/next.
+build/match/starters

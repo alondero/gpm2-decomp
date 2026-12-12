@@ -15,6 +15,7 @@ This repository's manifest copies:
 | `CLAUDE.local.md` | local Ghidra, Java, MSVC and shim locations |
 | `analysis/ghidra/baseline-initial` | Ghidra project, exported pseudocode, assembly evidence and inventory tables |
 | `toolchain/msvc20` | original compiler used by `tools/match.py`, when installed |
+| `build/match/starters` | scored Ghidra starters from `tools/match_ghidra.py`, read by `match.py new` and `match.py next --closest` |
 
 The hydrated reverse-engineering set is about 45 MB, dominated by the 35 MB Ghidra baseline. It is copied because recovery sessions need it immediately and because a worktree may have to export additional functions without modifying the main checkout.
 
