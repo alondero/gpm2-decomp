@@ -149,7 +149,8 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   copy: the compiler already saves the switch value in a hidden stack slot, and
   an extra source local becomes a second copy. Three contiguous cases can emit
   a lower/upper range test (`FUN_00507600`); a single case emits one compare
-  (`FUN_00494090`).
+  (`FUN_00494090`). Write cases in oracle body order rather than numeric order
+  when those orders differ (`FUN_00503700`).
 - **Ternary `return cond ? 1 : 0`** produces the chained return jumps where the
   first return targets the second return's jump rather than the epilogue.
   Unlocked the network/communication predicate family (`FUN_00507c30` and kin).

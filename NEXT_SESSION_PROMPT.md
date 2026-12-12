@@ -1,19 +1,19 @@
 # Next session
 
-Milestone 6 in progress. Match total 599/2277 functions (26.31%; 3.73% of code
-bytes). Last session byte-matched sound buffer refresh, state pair assignment
-and the counter-driven record loop exactly. Parked: FUN_00532960 97.3% (outer
-gate jumps directly to the epilogue; oracle targets the inner return
-trampoline), FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0 54.5%,
-FUN_0044ac50 23.5%, FUN_0044fe90 82.1%, FUN_0049d810 92.3%, FUN_00504420
-92.0%, FUN_00427c40 88.9%, FUN_0050a740 81.5%.
+Milestone 6 in progress. Match total 603/2277 functions (26.48%; 3.79% of code
+bytes). Last session byte-matched mode-selected file dialog creation,
+allocation release, mode confirmation and position text drawing exactly.
+Parked: FUN_00532960 97.3% (outer gate jumps directly to the epilogue; oracle
+targets the inner return trampoline), FUN_00402590 91.4%, FUN_00401510 96.8%,
+FUN_0046edc0 54.5%, FUN_0044ac50 23.5%, FUN_0044fe90 82.1%, FUN_0049d810
+92.3%, FUN_00504420 92.0%, FUN_00427c40 88.9%, FUN_0050a740 81.5%.
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 210 --smallest`: 0x00503700 (191, Mode-selected file
-   dialog creation), 0x00535e20 (191, allocation release), 0x00518c80 (193,
-   mode or confirmation), 0x00526450 (193, position text drawing), then query
-   `next` again. Skip 0x00539830: final slice includes thunks.
+   0x00500000 --max-bytes 210 --smallest`: 0x0050bbd0 (197, network mode
+   candidate scan), 0x0050bcc0 (197, race mode startup), 0x0051ef20 (197, car
+   state predicate), 0x005165f0 (200, Network alternate screen step), then
+   0x00528bb0. Skip 0x00539830: final slice includes thunks.
 2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
 3. Optional: retry FUN_00532960 outer-gate threading or FUN_00402590.
 ## Compiler-shape notes
