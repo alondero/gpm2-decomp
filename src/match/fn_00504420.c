@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x00504420. Workflow: docs/MATCHING.md
 // STUCK: copies all match; oracle then emits a four-instruction dead jump
 // chain threading to the epilogue with no comparisons at all. Empty
@@ -16,4 +16,13 @@ void FUN_00504420(int *param_1, int *param_2)
     pp = *(int *)((int)param_1 + 6);
     mm = *param_2;
     ww = *(int *)((int)param_2 + 0x10);
+    goto aa;
+l1:
+    goto end;
+l2:
+    goto end;
+aa:
+    goto end;
+end:
+    ;
 }
