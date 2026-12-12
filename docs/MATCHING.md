@@ -182,6 +182,13 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   arithmetic as `(&arr[a * 432] + b * 144)` changed the expression tree enough
   to evaluate the oracle's first chain before the second with no extra
   instructions. Unlocked `FUN_0046f100`.
+- **A global loop bound can need array-index spelling** to control compare
+  operand order: declaring the scalar extern as an array and writing
+  `bound[0] > i` reproduced `cmp [global], eax` where scalar spelling emitted
+  the reverse. Unlocked `FUN_00513170`.
+- **Fixed-size struct assignment is the rep-movs copy idiom.** A packed struct
+  with the exact byte size, assigned as `dest[index] = *source`, reproduces
+  constant-size `rep movsd` plus tail `movsw` copying. Unlocked `FUN_00506790`.
 - **Extern object spelling controls address/value loads.** Array-typed extern
   globals decay to immediate address pushes; scalar `int` externs emit value
   loads. Choose the declaration according to the oracle (`FUN_0040d760`,
