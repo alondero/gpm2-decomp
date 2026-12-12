@@ -4040,6 +4040,32 @@ typedef struct {
     uint32_t capture_value_713d40;
 } gpm2_race_network_completion_in_t;
 
+#define GPM2_RACE_TEAM_RECORD_BYTES 3704
+#define GPM2_RACE_TEAM_RECORD_SLOTS 13
+
+typedef struct {
+    uint16_t *mode_word_61b262;
+    uint32_t network_mode_57b2ee;
+    uint16_t completion_word_64604c;
+    uint8_t *draw_state_67db2a;
+    uint8_t (*cars)[GPM2_RACE_CAR_RECORD_SIZE];
+    const uint8_t *team_records;
+} gpm2_race_results_output4ab0e0_in_t;
+
+typedef struct {
+    int32_t control_prepare_events;
+    int32_t display_control_events;
+    int32_t menu_events;
+    int32_t row_forward_events;
+    int32_t classification_format_events;
+    int32_t resource_load_events;
+    int32_t fia_message_events;
+    int32_t car_scans;
+    int32_t result_message_events;
+    int32_t result_message_first_car;
+    uint32_t result_message_resource;
+} gpm2_race_results_output4ab0e0_out_t;
+
 typedef struct {
     int32_t param;
     uint32_t network_mode_57b2ee;
@@ -4083,6 +4109,7 @@ typedef struct {
     const gpm2_race_fia_message_in_t *fia_message;
     const gpm2_race_ui_record_close_in_t *record_close;
     const gpm2_race_results_screen_setup4a8f30_in_t *results_screen_setup;
+    const gpm2_race_results_output4ab0e0_in_t *results_output;
     uint16_t *results_word_651b48;
 } gpm2_race_release_completion_in_t;
 
@@ -4101,6 +4128,9 @@ typedef struct {
     int32_t record_close_events;
     int32_t record_close_final_events;
     int32_t dialog_output_events;
+    int32_t results_output_car_scans;
+    int32_t results_output_result_messages;
+    int32_t results_output_mode_word_writes;
     int32_t results_word_writes;
 } gpm2_race_mode2_completion_out_t;
 
@@ -4120,6 +4150,9 @@ typedef struct {
     uint32_t mode2_results_registration_draw;
     int32_t record_close_events;
     int32_t dialog_output_events;
+    int32_t results_output_car_scans;
+    int32_t results_output_result_messages;
+    int32_t results_output_mode_word_writes;
     int32_t results_word_writes;
     int32_t session_complete_events;
 } gpm2_race_release_timeout_out_t;
@@ -4214,6 +4247,9 @@ typedef struct {
     int32_t mode2_completion_fia_direct_events;
     int32_t mode2_completion_record_close_events;
     int32_t mode2_completion_dialog_output_events;
+    int32_t mode2_completion_results_output_car_scans;
+    int32_t mode2_completion_results_output_result_messages;
+    int32_t mode2_completion_results_output_mode_word_writes;
     int32_t mode2_completion_results_word_writes;
     uint8_t mode2_completion_context_depth_after;
     int32_t mode2_completion_early_returns;
@@ -4229,6 +4265,9 @@ typedef struct {
     uint32_t release_timeout_completion_mode2_results_registration_draw;
     int32_t release_timeout_completion_record_close_events;
     int32_t release_timeout_completion_dialog_output_events;
+    int32_t release_timeout_completion_results_output_car_scans;
+    int32_t release_timeout_completion_results_output_result_messages;
+    int32_t release_timeout_completion_results_output_mode_word_writes;
     int32_t release_timeout_completion_results_word_writes;
     int32_t release_timeout_completion_session_complete_events;
     uint8_t release_timeout_completion_context_depth_after;
@@ -4438,7 +4477,7 @@ int32_t gpm2_race_network_completion_step(const gpm2_race_network_completion_in_
    is FUN_00487760, byte 0x0067db2a clear, FUN_00494020, the conditional
    resource-0x2404/0x2418 FUN_00531b00 message, a second FUN_00487760,
    FUN_004f8970, then the small FUN_004a8f00 tail. That tail performs
-   FUN_004f50e0(0), the controlled FUN_004ab0e0 dialog-output boundary and
+   FUN_004f50e0(0), the FUN_004ab0e0 results-output control flow and
    word 0x00651b48=1 in oracle order. */
 int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion_in_t *in,
                                               gpm2_race_mode2_completion_out_t *out);
@@ -4447,6 +4486,10 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
    ordering differs from the empty-field branch: FUN_00494020 precedes the
    byte-0x0067db2a clear, resource 0x2417 is the timeout body, and the mode-two
    tail includes semantic FUN_004a8f30(0) state ownership before FUN_004a8f00. */
+int32_t gpm2_race_results_output4ab0e0(
+    const gpm2_race_results_output4ab0e0_in_t *in,
+    gpm2_race_results_output4ab0e0_out_t *out);
+
 int32_t gpm2_race_results_screen_setup4a8f30(
     const gpm2_race_results_screen_setup4a8f30_in_t *in,
     gpm2_race_results_screen_setup4a8f30_out_t *out);

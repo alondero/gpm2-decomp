@@ -5659,7 +5659,7 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
         in->timer_stop->flags_66e508 == 0 || in->screen_update_ui_state == 0 ||
         in->title_text_2404 == 0 || in->body_text_2418 == 0 ||
         in->fia_message == 0 || in->record_close == 0 ||
-        in->results_word_651b48 == 0) {
+        in->results_output == 0 || in->results_word_651b48 == 0) {
         return -1;
     }
     flags = in->timer_stop->flags_66e508;
@@ -5729,9 +5729,76 @@ int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion
         out->record_close_events = close_out.close_events;
         out->record_close_final_events = close_out.final_events;
     }
-    out->dialog_output_events++;
+    {
+        gpm2_race_results_output4ab0e0_out_t output_out;
+        if (gpm2_race_results_output4ab0e0(in->results_output, &output_out) != 1) {
+            return -1;
+        }
+        out->dialog_output_events++;
+        out->results_output_car_scans = output_out.car_scans;
+        out->results_output_result_messages = output_out.result_message_events;
+        out->results_output_mode_word_writes = 1;
+    }
     *in->results_word_651b48 = 1;
     out->results_word_writes++;
+    return 1;
+}
+
+int32_t gpm2_race_results_output4ab0e0(
+    const gpm2_race_results_output4ab0e0_in_t *in,
+    gpm2_race_results_output4ab0e0_out_t *out) {
+    int32_t index;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+        out->result_message_first_car = -1;
+    }
+    if (in == 0 || out == 0 || in->mode_word_61b262 == 0 ||
+        in->draw_state_67db2a == 0 || in->cars == 0 ||
+        in->team_records == 0) {
+        return -1;
+    }
+
+    out->control_prepare_events++;
+    out->display_control_events++;
+    *in->mode_word_61b262 = 5;
+    if (in->network_mode_57b2ee == 0u) {
+        out->menu_events++;
+    }
+    out->row_forward_events++;
+
+    if (in->completion_word_64604c != 0u) {
+        int32_t show_local_message;
+        out->resource_load_events++;
+        out->classification_format_events++;
+        *in->draw_state_67db2a = 0;
+        show_local_message = in->network_mode_57b2ee == 0u ||
+            (in->network_mode_57b2ee != 0x63u && in->network_mode_57b2ee != 1u);
+        if (show_local_message) {
+            out->resource_load_events++;
+            out->fia_message_events++;
+        }
+    }
+
+    for (index = 0; index < GPM2_RACE_CAR_COUNT; index++) {
+        const uint8_t *car = in->cars[index];
+        int32_t team;
+        out->car_scans++;
+        if (car[0x514] >= 8u) {
+            continue;
+        }
+        team = (int16_t)(car[0x24] | ((uint16_t)car[0x25] << 8));
+        if (team < 0 || team >= GPM2_RACE_TEAM_RECORD_SLOTS) {
+            continue;
+        }
+        if (in->team_records[team * GPM2_RACE_TEAM_RECORD_BYTES + 0xb] != 1u) {
+            continue;
+        }
+        if (out->result_message_first_car < 0) {
+            out->result_message_first_car = index;
+        }
+        out->result_message_resource = 0x3b9au;
+        out->result_message_events++;
+    }
     return 1;
 }
 
@@ -5857,7 +5924,7 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
         gpm2_race_results_screen_setup4a8f30_out_t setup_out;
         gpm2_race_ui_record_close_out_t close_out;
         if (in->results_screen_setup == 0 || in->record_close == 0 ||
-            in->results_word_651b48 == 0) {
+            in->results_output == 0 || in->results_word_651b48 == 0) {
             return -1;
         }
         if (gpm2_race_results_screen_setup4a8f30(in->results_screen_setup,
@@ -5873,7 +5940,16 @@ int32_t gpm2_race_release_timeout_completion_step(uint8_t session_kind,
             return -1;
         }
         out->record_close_events = close_out.close_events;
-        out->dialog_output_events++;
+        {
+            gpm2_race_results_output4ab0e0_out_t output_out;
+            if (gpm2_race_results_output4ab0e0(in->results_output, &output_out) != 1) {
+                return -1;
+            }
+            out->dialog_output_events++;
+            out->results_output_car_scans = output_out.car_scans;
+            out->results_output_result_messages = output_out.result_message_events;
+            out->results_output_mode_word_writes = 1;
+        }
         *in->results_word_651b48 = 1;
         out->results_word_writes++;
     } else {
@@ -6096,6 +6172,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->release_timeout_completion_mode2_results_registration_draw = timeout_out.mode2_results_registration_draw;
             out->release_timeout_completion_record_close_events += timeout_out.record_close_events;
             out->release_timeout_completion_dialog_output_events += timeout_out.dialog_output_events;
+            out->release_timeout_completion_results_output_car_scans += timeout_out.results_output_car_scans;
+            out->release_timeout_completion_results_output_result_messages += timeout_out.results_output_result_messages;
+            out->release_timeout_completion_results_output_mode_word_writes += timeout_out.results_output_mode_word_writes;
             out->release_timeout_completion_results_word_writes += timeout_out.results_word_writes;
             out->release_timeout_completion_session_complete_events += timeout_out.session_complete_events;
             out->release_timeout_completion_context_depth_after = timeout_out.context_depth_after;
@@ -6151,6 +6230,9 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->mode2_completion_fia_direct_events += completion_out.fia_direct_events;
             out->mode2_completion_record_close_events += completion_out.record_close_events;
             out->mode2_completion_dialog_output_events += completion_out.dialog_output_events;
+            out->mode2_completion_results_output_car_scans += completion_out.results_output_car_scans;
+            out->mode2_completion_results_output_result_messages += completion_out.results_output_result_messages;
+            out->mode2_completion_results_output_mode_word_writes += completion_out.results_output_mode_word_writes;
             out->mode2_completion_results_word_writes += completion_out.results_word_writes;
             out->mode2_completion_context_depth_after = completion_out.context_depth_after;
             out->mode2_completion_early_returns++;
