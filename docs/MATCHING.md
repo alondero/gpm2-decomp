@@ -193,6 +193,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   buffer are allocated in the opposite order from declarations, make them members
   of one local struct in the oracle's offset order; member accesses then compile
   to the same direct frame references. Unlocked `FUN_00531520`.
+- **A zero-composite parameter can control multiplication operand order**. When
+  a pinned local struct member otherwise becomes the first `imul` load, spelling
+  the parameter as `(pp + 0)` makes VC2 load the parameter first and use the
+  frame member as the memory multiplier. Unlocked `FUN_00520f60`.
 - **An explicit `goto` plus label can preserve a threaded jump chain**. When the
   oracle jumps directly to the common epilogue but still emits the structured
   branch's now-dead jump over an `else`, writing the direct `goto` reproduces both
