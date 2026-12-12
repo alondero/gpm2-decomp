@@ -206,6 +206,15 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `if (a == 0 && b == 0) return;` emits `jne body` for each nonzero test and a
   final jump to the epilogue, where the equivalent positive `if (a || b)` often
   inverts the last test. Unlocked `FUN_005131c0`/`FUN_00528070`.
+- **Sequential exclusion guards can be one `||` condition**. When the oracle
+  jumps directly from the first positive test into a shared return body placed
+  between later tests and the continuation, write the guards as a single combined
+  `if (a || b) return;` rather than separate `if` statements or explicit gotos.
+  Unlocked `FUN_00511c50` and `FUN_0050a740`.
+- **A masked high-byte comparison can use `cmp ah`**. Spell the test as
+  `(((unsigned short)x) & 0xff00) == 0x5f00`; VC2 then emits `and eax,0xffff`
+  followed by `cmp ah,imm`. Arithmetic shifts or divisions algebraically expand
+  into longer masked-register comparisons. Unlocked `FUN_0050a740`.
 - **A pre-pushed simple outer argument is usually the rightmost argument**. In
   nested calls, follow cdecl's right-to-left pushes before assigning source and
   destination roles; what looks like an early destination push can prove the

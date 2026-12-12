@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x00511c50. Workflow: docs/MATCHING.md
 
 extern unsigned char DAT_00638b80[];
@@ -25,10 +25,7 @@ void FUN_00511c50(void)
     if (mm == pp + 0) {
         return;
     }
-    if (*jj + 1 == pp) {
-        return;
-    }
-    if (*jj == 9 && pp == 0) {
+    if (*jj + 1 == pp || (*jj == 9 && pp == 0)) {
         return;
     }
     (*jj)++;
