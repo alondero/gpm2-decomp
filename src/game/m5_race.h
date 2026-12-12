@@ -4007,6 +4007,29 @@ typedef struct {
 int32_t gpm2_race_session5_completion_step(const gpm2_race_session5_completion_in_t *in,
                                            gpm2_race_session5_completion_out_t *out);
 
+typedef struct {
+    uint8_t *context_depth_71b344;
+    const uint8_t *customization_6b4756;
+    const struct gpm2_race_frame_timer_stop_in_s *timer_stop;
+} gpm2_race_mode4_completion_in_t;
+
+typedef struct {
+    int32_t timer_stop_calls;
+    int32_t timer_stop_result;
+    int32_t context_depth_decrements;
+    uint8_t context_depth_after;
+    int32_t session_complete_events;
+    int32_t race_reprepare_events;
+} gpm2_race_mode4_completion_out_t;
+
+/* Mode-four zero-active-car completion tail of FUN_0048b350. The oracle
+   ordering is FUN_00487760, FUN_004f8970 context-depth decrement at byte
+   0x0071b344, FUN_004a2050(FUN_0050beb0,0), then conditional FUN_00486220
+   when byte 0x006b4756 bit 0x10 is set. The driver registration and race
+   preparation bodies remain counted controlled boundaries. */
+int32_t gpm2_race_mode4_completion_step(const gpm2_race_mode4_completion_in_t *in,
+                                        gpm2_race_mode4_completion_out_t *out);
+
 typedef void (*gpm2_race_frame_erase_hook)(int32_t x, int32_t y,
                                            int32_t width, int32_t height,
                                            void *user);
@@ -4026,6 +4049,7 @@ typedef struct {
     int32_t active_car_count;
     int16_t *first_finisher_word_64745c;
     const gpm2_race_session5_completion_in_t *session5_completion;
+    const gpm2_race_mode4_completion_in_t *mode4_completion;
     uint16_t *active_count_word_67d830;
     uint16_t *active_count_copy_67d82c;
     uint8_t *active_count_marker_638a32;
@@ -4076,6 +4100,13 @@ typedef struct {
     int32_t session5_completion_weekend_launcher_events;
     uint8_t session5_completion_context_depth_after;
     int32_t session5_completion_early_returns;
+    int32_t mode4_completion_gate_reads;
+    int32_t mode4_completion_events;
+    int32_t mode4_completion_timer_stop_calls;
+    int32_t mode4_completion_session_complete_events;
+    int32_t mode4_completion_race_reprepare_events;
+    uint8_t mode4_completion_context_depth_after;
+    int32_t mode4_completion_early_returns;
     int32_t frame_order_sorts;
     int32_t frame_order_active_cars;
     int32_t frame_order_swaps;

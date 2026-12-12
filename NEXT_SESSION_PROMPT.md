@@ -1,7 +1,7 @@
 # Next session
 
 Milestone 6 is active. Match total remains 705/2277 functions (30.96%; 6.32%
-of code bytes). Latest verified slice: session-five race-completion ordering.
+of code bytes). Latest verified slice: mode-four formation-lap completion ordering.
 
 ## Current position
 
@@ -14,19 +14,24 @@ of code bytes). Latest verified slice: session-five race-completion ordering.
   inactive afterward so queued test timer messages cannot re-enter a completed
   race. Executable evidence observes first=0 active=26 depth=1 flags=0x220
   timer=1 weekend=1 followed by scanned=0 and the post-session screen.
+- Session kind four now implements the oracle zero-active-car completion
+  branch: genuine timer-stop and context-depth ordering, compressed
+  FUN_0050beb0 session completion, conditional FUN_00486220 preparation and
+  executable-proven early return before scanning.
 - Frame active-count scan/copy ordering, state-0x8c component damage,
   frame-entry reset/erase ownership, FIA popup-close ownership, substitution
   queues, crash display ordering, fuel scaling, replacement counters, severe
   queue production, state-0x80 incident/radio production and network packet
   root dispatch are integrated.
-- Remaining open seams: network-zero/mode-two/mode-four completion branches,
+- Remaining open seams: network-zero and mode-two completion branches,
   collision/contact ordering, network transport internals and pre-frame
   renderer/commentary ownership.
 
 ## Immediate next steps
 
-1. Pick the smallest unintegrated race-loop seam test-first; the remaining
-   completion branches beside the session-five gate are a natural candidate.
+1. Pick the smallest unintegrated race-loop seam test-first; the network-zero
+   and mode-two completion branches beside the integrated mode-four/mode-five
+   gates are natural candidates.
 2. Use oracle evidence rather than widening test overrides.
 3. Keep BOOTABLE-SHELL.md and RACE-CAR-STATE.md precise about genuine versus
    controlled behavior.

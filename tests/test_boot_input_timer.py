@@ -149,6 +149,17 @@ def start_running_session(process, hwnd):
     return wait_for_trace_count(TRACE, "race_session_ready ticks=active", ready_count + 1, process)
 
 
+def complete_empty_mode4_session(process, hwnd):
+    """The compressed instant-session progression leaves every car without a
+    qualifying time, so the genuine formation-lap frame has no active cars and
+    completes itself. Wait for that oracle completion and the type-five hub
+    instead of demanding the obsolete manual End Session path."""
+    lines = wait_for_trace(TRACE, "race_mode4_completion", process, timeout=10)
+    completion = next(line for line in lines if "race_mode4_completion" in line)
+    assert "active=0" in completion, completion
+    return wait_for_trace(TRACE, "weekend_hub_ready type=5", process, timeout=10)
+
+
 def end_running_session_ok(process, hwnd, continue_qualifying_results=True):
     before = trace_lines(TRACE)
     dialog = 0
@@ -3480,8 +3491,7 @@ def test_session_select_accept_enters_race_weekend(boottrace_process):
         _time.sleep(0.2)
     complete_formation_pit_confirm(process, hwnd)
     start_running_session(process, hwnd)
-    end_running_session_ok(process, hwnd)
-    wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    complete_empty_mode4_session(process, hwnd)
     start_running_session(process, hwnd)
     end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)
@@ -3723,8 +3733,7 @@ def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_p
         _time.sleep(0.2)
     complete_formation_pit_confirm(process, hwnd)
     start_running_session(process, hwnd)
-    end_running_session_ok(process, hwnd)
-    wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    complete_empty_mode4_session(process, hwnd)
 
     before = trace_lines(TRACE)
     population_count = sum("race_session_population controls=27" in line for line in before)
@@ -4861,8 +4870,7 @@ def test_weekend_progression_reaches_mode5_race_session(boottrace_process):
         _time.sleep(0.2)
     complete_formation_pit_confirm(process, hwnd)
     start_running_session(process, hwnd)
-    end_running_session_ok(process, hwnd)
-    lines = wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    lines = complete_empty_mode4_session(process, hwnd)
     start_running_session(process, hwnd)
     lines = wait_for_trace(TRACE, "race_session_ready ticks=active", process)
     assert_ordered(
@@ -5240,8 +5248,7 @@ def test_weekend_type4_uses_formation_dialog_path(boottrace_process):
     # action again.
     complete_formation_pit_confirm(process, hwnd)
     start_running_session(process, hwnd)
-    end_running_session_ok(process, hwnd)
-    lines = wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    lines = complete_empty_mode4_session(process, hwnd)
     assert_ordered(
         lines,
         [
@@ -6019,6 +6026,64 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
                 process.kill()
 
 
+
+def test_race_mode4_empty_field_completion_uses_live_frame_backing(boot_exe):
+    """A mode-four frame with no active cars must enter the oracle completion
+    tail before downstream scanning. The harness only forces the empty-field
+    input; timer-stop flags, context-depth mutation, session completion and
+    conditional race preparation remain genuine composition."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "4"
+    env["GPM2_BOOT_TEST_MODE4_EMPTY_FIELD"] = "1"
+    env["GPM2_BOOT_TEST_WINDOW_DEPTH"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_mode4_completion", process, timeout=10)
+        first = next(ln for ln in lines if "race_mode4_completion" in ln)
+        assert "depth=1" in first and "timer=1" in first, first
+        assert "complete=1" in first and "reprepare=1" in first, first
+        assert "backing=live" in first and "genuine=0x48b350-mode4-completion" in first, first
+        lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
+        completion_index = max(index for index, line in enumerate(lines) if "race_mode4_completion" in line)
+        tick_line = next((line for line in lines[completion_index + 1:] if "race_tick first=1" in line), None)
+        assert tick_line is not None, first
+        assert "scanned=0" in tick_line, tick_line
+        text = TRACE.read_text(encoding="latin-1")
+        assert "session_complete FUN_0050beb0" in text
+        assert "write_session_type inc byte66dc37=5" in text
+        assert "race_mode4_reprepare FUN_00486220" in text
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
     """Mode-5 finish cascade: with the session-mode test seam forcing
     byte66dc37=5 (the genuine weekend progression to the race session
@@ -6223,8 +6288,7 @@ def test_season_loop_closes_through_post_session_continue(boottrace_process):
         _time.sleep(0.2)
     complete_formation_pit_confirm(process, hwnd)
     start_running_session(process, hwnd)
-    end_running_session_ok(process, hwnd)
-    wait_for_trace(TRACE, "weekend_hub_ready type=5", process)
+    complete_empty_mode4_session(process, hwnd)
     start_running_session(process, hwnd)
     end_running_session_ok(process, hwnd)
     lines = wait_for_trace(TRACE, "post_session_screen FUN_004a77e0", process)

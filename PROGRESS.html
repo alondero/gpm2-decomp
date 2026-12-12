@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - session-five race-completion ordering (2026-12-12)</h2>
-<p>The M6 lane integrated the first race-completion branch behind the active-count scan. In session kind five, a zero refreshed active count or first-finisher word <code>0x0064745c</code> other than <code>-1</code> now stops the frame before order sorting and per-car scanning, performs genuine <code>FUN_00487760</code> timer-stop ownership, sets network-end bit <code>0x20</code>, decrements context-depth byte <code>0x0071b344</code>, and reaches the shell's compressed <code>FUN_0050bf00</code> weekend-launcher transition. Native coverage proves the early return and flag/depth mutations; executable evidence observes <code>first=0 active=26 depth=1 flags=0x220 timer=1 weekend=1</code> followed by <code>scanned=0</code> and the post-session screen. The full-progression test exposed the oracle-correct empty-field case: when compressed qualifying exits leave no active cars, the race completes on its first frame rather than fabricating further simulation. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
-<p><strong>Next:</strong> the remaining network-zero, mode-two pause and mode-four completion branches after the active-count scan, then collision/contact ordering, pre-frame renderer/commentary ownership and network transport internals.</p>
+<h2>Latest update - mode-four completion ordering (2026-12-12)</h2>
+<p>The M6 lane integrated the formation-lap completion branch beside the session-five gate. In session kind four, a zero refreshed active count now stops the frame before ordering and per-car scanning, performs genuine <code>FUN_00487760</code> timer-stop ownership, decrements context-depth byte <code>0x0071b344</code>, reaches the compressed <code>FUN_0050beb0</code> session-completion transition and conditionally reapplies <code>FUN_00486220</code> race preparation when byte <code>0x006b4756</code> bit <code>0x10</code> is set. Native coverage proves both conditional outcomes and executable evidence observes <code>depth=1 timer=1 complete=1 reprepare=1 backing=live</code> followed by <code>scanned=0</code>, session type increment to five and the conditional preparation tail. No new oracle functions were byte-matched; the match total remains <strong>705 of 2,277 functions</strong> and <strong>6.32% of code bytes</strong>.</p>
+<p><strong>Next:</strong> the remaining network-zero and mode-two pause branches after the active-count scan, then collision/contact ordering, pre-frame renderer/commentary ownership and network transport internals.</p>
 </div>
 
 <div class="position">
@@ -133,6 +133,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-12</td><td>Mode-four zero-active-car completion integrated in oracle order with live timer flags, context depth, session completion and conditional race preparation</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Session-five race-completion gate integrated in oracle order with live timer flags, context depth, weekend-launcher transition and executable-proven early frame return</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Frame active-count scan/copy ownership integrated in oracle order with live <code>0x0067d830/0x0067d82c</code> and <code>0x00638a32</code> backing</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>State-<code>0x8c</code> component-damage stock allocation integrated with live seat/session backing and executable-proven through <code>cdmg=1 cdcost=3 cdrep=1</code></td></tr>

@@ -5613,6 +5613,37 @@ int32_t gpm2_race_session5_completion_step(const gpm2_race_session5_completion_i
     return 1;
 }
 
+int32_t gpm2_race_mode4_completion_step(const gpm2_race_mode4_completion_in_t *in,
+                                        gpm2_race_mode4_completion_out_t *out) {
+    int32_t timer_result;
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->context_depth_71b344 == 0 ||
+        in->customization_6b4756 == 0 || in->timer_stop == 0) {
+        return -1;
+    }
+    {
+        gpm2_race_frame_timer_stop_out_t timer_out;
+        timer_result = gpm2_race_frame_timer_stop(in->timer_stop, &timer_out);
+    }
+    out->timer_stop_calls = 1;
+    out->timer_stop_result = timer_result;
+    if (timer_result < 0) {
+        return -1;
+    }
+    if (*in->context_depth_71b344 != 0u) {
+        (*in->context_depth_71b344)--;
+        out->context_depth_decrements = 1;
+    }
+    out->context_depth_after = *in->context_depth_71b344;
+    out->session_complete_events = 1;
+    if ((*in->customization_6b4756 & 0x10u) != 0u) {
+        out->race_reprepare_events = 1;
+    }
+    return 1;
+}
+
 int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                              int32_t car_count,
                              uint8_t session_kind,
@@ -5757,6 +5788,27 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
             out->session5_completion_context_depth_after =
                 completion_out.context_depth_after;
             out->session5_completion_early_returns++;
+            return out->selected_cars;
+        }
+    }
+    if (session_kind == 4u && in->mode4_completion != 0) {
+        out->mode4_completion_gate_reads++;
+        if (active_car_count == 0) {
+            gpm2_race_mode4_completion_out_t completion_out;
+            if (gpm2_race_mode4_completion_step(in->mode4_completion,
+                                                &completion_out) < 0) {
+                return -1;
+            }
+            out->mode4_completion_events++;
+            out->mode4_completion_timer_stop_calls +=
+                completion_out.timer_stop_calls;
+            out->mode4_completion_session_complete_events +=
+                completion_out.session_complete_events;
+            out->mode4_completion_race_reprepare_events +=
+                completion_out.race_reprepare_events;
+            out->mode4_completion_context_depth_after =
+                completion_out.context_depth_after;
+            out->mode4_completion_early_returns++;
             return out->selected_cars;
         }
     }
