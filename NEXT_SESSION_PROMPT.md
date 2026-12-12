@@ -1,13 +1,14 @@
 # Next session
 
-Milestone 6 in progress. Match total 634/2277 functions (27.84%; 4.27% of code
-bytes). Last session byte-matched temperature band classification exactly. Parked:
-FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%, FUN_00402590 91.4%,
-FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
+Milestone 6 in progress. Match total 648/2277 functions (28.46%; 4.56% of code
+bytes). Last batch byte-matched fourteen network, race, DDE, menu, diagnostic,
+speed, queue, cleanup, copy, and car-update helpers exactly. Parked:
+FUN_00516ab0 95.8%, FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%,
+FUN_00402590 91.4%, FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 250 --smallest`: the next unwritten entries after 0x00520f60. Skip
+   0x00500000 --max-bytes 300 --smallest`: the next unwritten entries. Skip
    0x00539830: slice includes thunks.
 2. Optional: FUN_005134f0 still needs positive branch/body block ordering; the
    combined-condition shape is now documented and partially decoded.

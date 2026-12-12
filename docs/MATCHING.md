@@ -285,6 +285,14 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   (`FUN_0045f640`); do not treat the constant position as irrelevant.
 - **An empty `if (x != 0) {}` body** still emits `cmp` plus a zero-displacement
   `je`; keep the empty branch when the oracle has that shape.
+- **Subtraction of a negative constant can preserve pre-index arithmetic**. When
+  `x + 3` is folded into the final memory displacement but the oracle evaluates
+  it in a register before adding another index term, write `x - -3`. Unlocked
+  `FUN_005221f0`.
+- **Masked high-byte extraction can compile as a partial-register move**. When
+  the oracle sign-extends a word and stores `ah`, write `(*(short *)(p + off) &
+  0xff00) >> 8` rather than reading the following byte directly. Unlocked
+  `FUN_00531720`.
 - **COM/vtable calls are stdcall**: `(*(int (__stdcall **)(int, int *, int))`
   reproduces the no-caller-cleanup indirect call. Unlocked `FUN_00538320`.
 
