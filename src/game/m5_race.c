@@ -5644,6 +5644,97 @@ int32_t gpm2_race_mode4_completion_step(const gpm2_race_mode4_completion_in_t *i
     return 1;
 }
 
+int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion_in_t *in,
+                                              gpm2_race_mode2_completion_out_t *out) {
+    uint16_t *flags;
+    int32_t screen_result;
+    int32_t fia_result;
+    int32_t close_result;
+
+    if (out != 0) {
+        memset(out, 0, sizeof(*out));
+    }
+    if (in == 0 || out == 0 || in->draw_state_67db2a == 0 ||
+        in->context_depth_71b344 == 0 || in->timer_stop == 0 ||
+        in->timer_stop->flags_66e508 == 0 || in->screen_update_ui_state == 0 ||
+        in->title_text_2404 == 0 || in->body_text_2418 == 0 ||
+        in->fia_message == 0 || in->record_close == 0 ||
+        in->results_word_651b48 == 0) {
+        return -1;
+    }
+    flags = in->timer_stop->flags_66e508;
+
+    out->timer_stop_calls++;
+    {
+        gpm2_race_frame_timer_stop_out_t timer_out;
+        if (gpm2_race_frame_timer_stop(in->timer_stop, &timer_out) != 1) {
+            return -1;
+        }
+    }
+    *in->draw_state_67db2a = 0;
+    out->draw_state_writes++;
+
+    {
+        gpm2_race_screen_update_in_t screen_in;
+        gpm2_race_screen_update_out_t screen_out;
+        memset(&screen_in, 0, sizeof(screen_in));
+        screen_in.flags_66e508 = *flags;
+        screen_in.ui_state = in->screen_update_ui_state;
+        screen_result = gpm2_race_screen_update(&screen_in, &screen_out);
+        out->screen_update_calls++;
+        out->screen_update_result = screen_result;
+        if (screen_result < 0) {
+            return -1;
+        }
+        out->screen_update_helper_calls = screen_out.helper_4877e0_calls;
+    }
+
+    if (in->network_mode_57b2ee == 0u ||
+        (in->network_mode_57b2ee != 0x63u && in->network_mode_57b2ee != 1u)) {
+        gpm2_race_fia_message_out_t fia_out;
+        out->resource_load_events += 2;
+        fia_result = gpm2_race_fia_message_step(in->display_context_6e932c,
+                                                in->body_text_2418,
+                                                in->title_text_2404,
+                                                0,
+                                                in->fia_message,
+                                                &fia_out);
+        out->fia_message_events++;
+        if (fia_result < 0) {
+            return -1;
+        }
+        out->fia_network_send_events = fia_out.network_send_events;
+        out->fia_direct_events = fia_out.local_display_direct_events;
+    }
+
+    out->timer_stop_calls++;
+    {
+        gpm2_race_frame_timer_stop_out_t timer_out;
+        if (gpm2_race_frame_timer_stop(in->timer_stop, &timer_out) != 1) {
+            return -1;
+        }
+    }
+    if (*in->context_depth_71b344 != 0u) {
+        (*in->context_depth_71b344)--;
+        out->context_depth_decrements++;
+    }
+    out->context_depth_after = *in->context_depth_71b344;
+
+    {
+        gpm2_race_ui_record_close_out_t close_out;
+        close_result = gpm2_race_ui_record_close_step(in->record_close, &close_out);
+        if (close_result < 0) {
+            return -1;
+        }
+        out->record_close_events = close_out.close_events;
+        out->record_close_final_events = close_out.final_events;
+    }
+    out->dialog_output_events++;
+    *in->results_word_651b48 = 1;
+    out->results_word_writes++;
+    return 1;
+}
+
 int32_t gpm2_race_network_completion_step(
     const gpm2_race_network_completion_in_t *in,
     gpm2_race_frame_tick_out_t *out) {
@@ -5819,6 +5910,27 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
         out->release_car = release_out.last_positioned_car;
     }
     if (in->active_count_word_67d830 != 0) {
+        *in->active_count_word_67d830 = 0;
+    }
+    if (in->active_count_marker_638a32 != 0) {
+        *in->active_count_marker_638a32 = 0;
+    }
+    if (in->release_completion != 0) {
+        const gpm2_race_frame_timer_stop_in_t *timer_stop =
+            in->release_completion->timer_stop;
+        if (in->release_completion->release_counter_651474 == 0 ||
+            timer_stop == 0 || timer_stop->flags_66e508 == 0) {
+            return -1;
+        }
+        if ((*timer_stop->flags_66e508 & 8u) == 0u &&
+            *in->release_completion->release_counter_651474 != 0) {
+            (*in->release_completion->release_counter_651474)++;
+            out->release_completion_counter_increments++;
+        }
+        out->release_completion_counter_value =
+            *in->release_completion->release_counter_651474;
+    }
+    if (in->active_count_word_67d830 != 0) {
         gpm2_race_active_count_out_t active_out;
         gpm2_race_count_active_cars(cars, car_count,
                                     in->active_count_word_67d830,
@@ -5846,6 +5958,30 @@ int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_REC
                 }
                 return out->selected_cars;
             }
+        }
+    }
+    if (session_kind == 2u && in->release_completion != 0) {
+        out->mode2_completion_gate_reads++;
+        if (active_car_count == 0 &&
+            in->release_completion->freeze_word_66d40a == 0 &&
+            *in->release_completion->release_counter_651474 > 0x3c) {
+            gpm2_race_mode2_completion_out_t completion_out;
+            if (gpm2_race_mode2_empty_completion_step(in->release_completion,
+                                                      &completion_out) < 0) {
+                return -1;
+            }
+            out->mode2_completion_events++;
+            out->mode2_completion_timer_stop_calls += completion_out.timer_stop_calls;
+            out->mode2_completion_screen_update_calls += completion_out.screen_update_calls;
+            out->mode2_completion_resource_load_events += completion_out.resource_load_events;
+            out->mode2_completion_fia_message_events += completion_out.fia_message_events;
+            out->mode2_completion_fia_direct_events += completion_out.fia_direct_events;
+            out->mode2_completion_record_close_events += completion_out.record_close_events;
+            out->mode2_completion_dialog_output_events += completion_out.dialog_output_events;
+            out->mode2_completion_results_word_writes += completion_out.results_word_writes;
+            out->mode2_completion_context_depth_after = completion_out.context_depth_after;
+            out->mode2_completion_early_returns++;
+            return out->selected_cars;
         }
     }
     if (session_kind == 5u && in->session5_completion != 0) {

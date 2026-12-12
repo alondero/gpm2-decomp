@@ -3800,7 +3800,7 @@ typedef struct {
     int16_t *current_team;
     int16_t *seat_phase;
     int16_t *order_index;
-    int16_t *all_released;
+    int32_t *all_released;
     uint8_t *team_order;
     int16_t team_count;
     int16_t race_started;
@@ -4040,6 +4040,40 @@ typedef struct {
     uint32_t capture_value_713d40;
 } gpm2_race_network_completion_in_t;
 
+typedef struct {
+    int32_t *release_counter_651474;
+    int16_t freeze_word_66d40a;
+    uint8_t *draw_state_67db2a;
+    uint8_t *context_depth_71b344;
+    const struct gpm2_race_frame_timer_stop_in_s *timer_stop;
+    gpm2_ui_state_t *screen_update_ui_state;
+    uint32_t network_mode_57b2ee;
+    uint32_t display_context_6e932c;
+    const char *title_text_2404;
+    const char *body_text_2418;
+    const gpm2_race_fia_message_in_t *fia_message;
+    const gpm2_race_ui_record_close_in_t *record_close;
+    uint16_t *results_word_651b48;
+} gpm2_race_release_completion_in_t;
+
+typedef struct {
+    int32_t timer_stop_calls;
+    int32_t draw_state_writes;
+    int32_t screen_update_calls;
+    int32_t screen_update_result;
+    int32_t screen_update_helper_calls;
+    int32_t resource_load_events;
+    int32_t fia_message_events;
+    int32_t fia_network_send_events;
+    int32_t fia_direct_events;
+    int32_t context_depth_decrements;
+    uint8_t context_depth_after;
+    int32_t record_close_events;
+    int32_t record_close_final_events;
+    int32_t dialog_output_events;
+    int32_t results_word_writes;
+} gpm2_race_mode2_completion_out_t;
+
 typedef void (*gpm2_race_frame_erase_hook)(int32_t x, int32_t y,
                                            int32_t width, int32_t height,
                                            void *user);
@@ -4060,6 +4094,7 @@ typedef struct {
     int16_t *first_finisher_word_64745c;
     const gpm2_race_session5_completion_in_t *session5_completion;
     const gpm2_race_network_completion_in_t *network_completion;
+    const gpm2_race_release_completion_in_t *release_completion;
     const gpm2_race_mode4_completion_in_t *mode4_completion;
     uint16_t *active_count_word_67d830;
     uint16_t *active_count_copy_67d82c;
@@ -4118,6 +4153,20 @@ typedef struct {
     int32_t network_completion_context_depth_before;
     int32_t network_completion_context_depth_after;
     int32_t network_completion_controlled_tail_events;
+    int32_t release_completion_counter_increments;
+    int32_t release_completion_counter_value;
+    int32_t mode2_completion_gate_reads;
+    int32_t mode2_completion_events;
+    int32_t mode2_completion_timer_stop_calls;
+    int32_t mode2_completion_screen_update_calls;
+    int32_t mode2_completion_resource_load_events;
+    int32_t mode2_completion_fia_message_events;
+    int32_t mode2_completion_fia_direct_events;
+    int32_t mode2_completion_record_close_events;
+    int32_t mode2_completion_dialog_output_events;
+    int32_t mode2_completion_results_word_writes;
+    uint8_t mode2_completion_context_depth_after;
+    int32_t mode2_completion_early_returns;
     int32_t session5_completion_weekend_launcher_events;
     uint8_t session5_completion_context_depth_after;
     int32_t session5_completion_early_returns;
@@ -4318,6 +4367,15 @@ typedef struct {
    tail is counted as a controlled boundary. */
 int32_t gpm2_race_network_completion_step(const gpm2_race_network_completion_in_t *in,
                                           gpm2_race_frame_tick_out_t *out);
+
+/* Mode-two empty-field completion branch of FUN_0048b350. The oracle ordering
+   is FUN_00487760, byte 0x0067db2a clear, FUN_00494020, the conditional
+   resource-0x2404/0x2418 FUN_00531b00 message, a second FUN_00487760,
+   FUN_004f8970, then the small FUN_004a8f00 tail. That tail performs
+   FUN_004f50e0(0), the controlled FUN_004ab0e0 dialog-output boundary and
+   word 0x00651b48=1 in oracle order. */
+int32_t gpm2_race_mode2_empty_completion_step(const gpm2_race_release_completion_in_t *in,
+                                              gpm2_race_mode2_completion_out_t *out);
 
 int32_t gpm2_race_frame_tick(uint8_t cars[GPM2_RACE_CAR_COUNT][GPM2_RACE_CAR_RECORD_SIZE],
                              int32_t car_count,

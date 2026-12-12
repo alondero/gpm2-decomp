@@ -6194,6 +6194,65 @@ def test_race_network_empty_field_completion_uses_live_frame_backing(boot_exe):
                 process.kill()
 
 
+def test_race_mode2_empty_field_completion_uses_live_frame_backing(boot_exe):
+    """A mode-two frame with no active cars, a clear interaction word and a
+    release counter crossing 60 must take the oracle empty-completion branch.
+    The harness only forces those inputs; the counter increment, timer stops,
+    screen update, FIA ordering, depth mutation and FUN_004a8f00 tail remain genuine."""
+    import os
+    if not ASSET_ROOT.is_dir():
+        pytest.skip("supplied GPM2 asset directory not present")
+    TRACE.unlink(missing_ok=True)
+    env = dict(os.environ)
+    env["GPM2_BOOT_TEST_SESSION_MODE"] = "2"
+    env["GPM2_BOOT_TEST_MODE2_EMPTY_FIELD"] = "1"
+    env["GPM2_BOOT_TEST_WINDOW_DEPTH"] = "2"
+    env["GPM2_BOOT_TEST_SUPPRESS_SWERVE"] = "1"
+    process = subprocess.Popen(
+        [str(boot_exe), "--boottrace", str(ASSET_ROOT), str(TRACE)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=env,
+    )
+    hwnd = None
+    try:
+        hwnd = wait_for_window(process)
+        reach_main_interface_after_quick_start(process, hwnd)
+        post_mouse(hwnd, WM_MOUSEMOVE, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONDOWN, 595, 296)
+        post_mouse(hwnd, WM_LBUTTONUP, 595, 296)
+        wait_for_trace(TRACE, "race_announcement_ready", process)
+        for _ in range(2):
+            press_enter(hwnd, 0.3)
+        start_running_session(process, hwnd)
+        for _ in range(12):
+            post_key(hwnd, 0x113, 1)
+        lines = wait_for_trace(TRACE, "race_mode2_completion", process, timeout=10)
+        first = next(ln for ln in lines if "race_mode2_completion" in ln)
+        assert "counter=61" in first and "depth=1" in first, first
+        assert "timer=2" in first and "screen=1" in first, first
+        assert "fia=1" in first and "dialog=1" in first and "results=1" in first, first
+        assert "backing=live" in first and "genuine=0x48b350-mode2-completion" in first, first
+        lines = wait_for_trace(TRACE, "race_tick first=1", process, timeout=10)
+        completion_index = max(index for index, line in enumerate(lines) if "race_mode2_completion" in line)
+        tick_line = next((line for line in lines[completion_index + 1:] if "race_tick first=1" in line), None)
+        assert tick_line is not None, first
+        assert "scanned=0" in tick_line, tick_line
+        text = TRACE.read_text(encoding="latin-1")
+        assert "race_session5_completion" not in text
+        assert "race_mode4_completion" not in text
+        assert "race_network_completion" not in text
+    finally:
+        if process.poll() is None:
+            try:
+                if hwnd:
+                    user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                    process.wait(timeout=3)
+            except Exception:
+                process.kill()
+
+
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
     """Mode-5 finish cascade: with the session-mode test seam forcing
     byte66dc37=5 (the genuine weekend progression to the race session
