@@ -1,9 +1,9 @@
 # Next session
 
-Milestone 6 in progress. Match total 626/2277 functions (27.50%; 4.16% of code
-bytes). Last session byte-matched the network join dialog driver, driver speed
-panel, pit status drawing and the small race-table clearing helper exactly. Parked: FUN_005134f0 92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%, FUN_00402590 91.4%,
-FUN_0044fe90
+Milestone 6 in progress. Match total 632/2277 functions (27.76%; 4.23% of code
+bytes). Last session byte-matched network menu opening exactly. Parked: FUN_005134f0
+92.8%, FUN_00401510 96.8%, FUN_00538e60 88.3%, FUN_00402590 91.4%,
+FUN_0044fe90 82.1%, FUN_0044ac50 23.5%.
 82.1%, FUN_0044ac50 23.5%.
 ## Immediate next steps
 
