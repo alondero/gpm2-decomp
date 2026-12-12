@@ -540,6 +540,8 @@ typedef struct {
     uint16_t radio_fia_network_flags;
     uint8_t *radio_fia_packet;
     uint32_t radio_fia_packet_capacity;
+    uint8_t *radio_fia_draw_state_67db2a;
+    uint8_t radio_fia_draw_state_67db2b;
     char *driver_message_buffer;
     uint32_t driver_message_buffer_size;
 } gpm2_race_state8c_in_t;
@@ -685,6 +687,8 @@ typedef struct {
     gpm2_race_fia_network_in_t network;
     uint8_t *packet;
     uint32_t packet_capacity;
+    uint8_t *draw_state_67db2a;
+    uint8_t draw_state_67db2b;
 } gpm2_race_fia_message_in_t;
 
 typedef struct {
@@ -693,6 +697,9 @@ typedef struct {
     int32_t packet_trailing_byte;
     int32_t packet_length;
     int32_t local_display_events;
+    int32_t local_display_pause_events;
+    int32_t local_display_restore_writes;
+    int32_t local_display_resume_events;
 } gpm2_race_fia_message_out_t;
 
 typedef struct {
@@ -760,6 +767,8 @@ typedef struct {
     uint16_t fia_network_flags;
     uint8_t *fia_packet;
     uint32_t fia_packet_capacity;
+    uint8_t *fia_draw_state_67db2a;
+    uint8_t fia_draw_state_67db2b;
     const char *prefix_format;
     const char *reason_text;
     gpm2_resource_string_hook52e910 resource_string_hook;

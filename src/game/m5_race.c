@@ -2563,6 +2563,8 @@ int32_t gpm2_race_ordering_message(int32_t car_index,
                     fia_in.network.network_flags = in->fia_network_flags;
                     fia_in.packet = in->fia_packet;
                     fia_in.packet_capacity = in->fia_packet_capacity;
+                    fia_in.draw_state_67db2a = in->fia_draw_state_67db2a;
+                    fia_in.draw_state_67db2b = in->fia_draw_state_67db2b;
                     if (gpm2_race_fia_message_step(in->fia_display_context,
                                                    prefix_message,
                                                    in->fia_resource_2404,
@@ -2752,7 +2754,19 @@ int32_t gpm2_race_fia_message_step(uint32_t display_context,
             out->packet_trailing_byte = (uint8_t)display_flags;
         }
     }
-    out->local_display_events++;
+    if (in->draw_state_67db2a != 0) {
+        uint8_t saved_draw_state = *in->draw_state_67db2a;
+        *in->draw_state_67db2a = 0;
+        out->local_display_pause_events++;
+        out->local_display_events++;
+        *in->draw_state_67db2a = saved_draw_state;
+        out->local_display_restore_writes++;
+        if (in->draw_state_67db2b == 1u && saved_draw_state == 1u) {
+            out->local_display_resume_events++;
+        }
+    } else {
+        out->local_display_events++;
+    }
     return network_result < 0 ? network_result : 1;
 }
 
@@ -2951,6 +2965,8 @@ static void race_state8c_ordering_event(uint8_t *car,
         radio_in.fia_network_flags = in->radio_fia_network_flags;
         radio_in.fia_packet = in->radio_fia_packet;
         radio_in.fia_packet_capacity = in->radio_fia_packet_capacity;
+        radio_in.fia_draw_state_67db2a = in->radio_fia_draw_state_67db2a;
+        radio_in.fia_draw_state_67db2b = in->radio_fia_draw_state_67db2b;
         radio_in.prefix_format = in->format_resource_242d;
         radio_in.reason_text = in->radio_reason_text;
         radio_in.resource_string_hook = in->radio_resource_string_hook;

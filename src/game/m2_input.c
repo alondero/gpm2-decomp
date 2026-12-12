@@ -12210,6 +12210,8 @@ static void gpm2_boot_race_tick(void) {
     state8c_in.radio_fia_network_flags = gpm2_input.word66e508;
     state8c_in.radio_fia_packet = state8c_fia_packet;
     state8c_in.radio_fia_packet_capacity = sizeof(state8c_fia_packet);
+    state8c_in.radio_fia_draw_state_67db2a = &gpm2_input.byte67db2a;
+    state8c_in.radio_fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
     state8c_in.radio_log = gpm2_input.race_radio_log646080;
     state8c_in.radio_position_word = &gpm2_input.race_radio_position67dbd4;
     state8c_in.driver_message_buffer = state8c_driver_message;
@@ -12272,6 +12274,8 @@ static void gpm2_boot_race_tick(void) {
         incident_ordering_in.message_format = incident_message_format[0] != 0 ? incident_message_format : 0;
         incident_ordering_in.radio_log = gpm2_input.race_radio_log646080;
         incident_ordering_in.radio_position_word = &gpm2_input.race_radio_position67dbd4;
+        incident_ordering_in.fia_draw_state_67db2a = &gpm2_input.byte67db2a;
+        incident_ordering_in.fia_draw_state_67db2b = (uint8_t)gpm2_input.byte67db2b;
         memset(&raw_incident_context, 0, sizeof(raw_incident_context));
         raw_incident_context.session_kind = (uint8_t)gpm2_input.byte66dc37;
         raw_incident_context.track_length = gpm2_input.race_track.track_length;

@@ -7428,9 +7428,12 @@ static void test_race_fia_message_step(void) {
     gpm2_race_fia_message_in_t in;
     gpm2_race_fia_message_out_t out;
 
+    uint8_t draw_state=1;
     memset(packet,0,sizeof(packet));
     memset(&in,0,sizeof(in));
     in.network.state_57b2ee=1;
+    in.draw_state_67db2a=&draw_state;
+    in.draw_state_67db2b=1;
     in.packet=packet;
     in.packet_capacity=sizeof(packet);
     CHECK(gpm2_race_fia_message_step(0x1234,"prefix","reason",0x120,&in,&out)==1);
@@ -7438,6 +7441,8 @@ static void test_race_fia_message_step(void) {
     CHECK(out.network_type_code==0xfe && out.packet_trailing_byte==0x20);
     CHECK(out.packet_length==16);
     CHECK(packet[0]==0 && packet[1]==0x20);
+    CHECK(out.local_display_pause_events==1 && out.local_display_restore_writes==1);
+    CHECK(out.local_display_resume_events==1 && draw_state==1);
     CHECK(memcmp(packet+2,"prefix",7)==0);
     CHECK(memcmp(packet+9,"reason",7)==0);
 
