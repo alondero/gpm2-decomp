@@ -167,11 +167,21 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `FUN_00507bf0`. A function whose last parameter reads at a lower ebp offset
   than declared means a trailing parameter does not exist - count parameters
   from the highest ebp offset read.
+- **A struct-member function pointer called with ecx/edx setup is fastcall**:
+  cast the member to `int (__fastcall **)(int, int, int)` and write the
+  object expression directly rather than caching it in a local. Caching changes
+  stack layout and suppresses the oracle's duplicate object loads. Unlocked
+  `FUN_00508130`.
 - **Memory+memory addition operand order is canonicalised**, not written-order
   controlled: VC2 picks the same load/add arrangement regardless of how the sum
   is written, and `(x + 0)` composites do not override it. Declaring the operand
   as an array and indexing `[0]` changes the expression tree enough to reproduce
   the oracle's load-first ordering. Unlocked `FUN_00407470`.
+- **Two independent index multiplication chains** may canonicalise in the wrong
+  register order when written inside one subscript. Splitting byte-pointer
+  arithmetic as `(&arr[a * 432] + b * 144)` changed the expression tree enough
+  to evaluate the oracle's first chain before the second with no extra
+  instructions. Unlocked `FUN_0046f100`.
 - **Extern object spelling controls address/value loads.** Array-typed extern
   globals decay to immediate address pushes; scalar `int` externs emit value
   loads. Choose the declaration according to the oracle (`FUN_0040d760`,
