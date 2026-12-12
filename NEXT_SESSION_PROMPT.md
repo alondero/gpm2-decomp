@@ -1,18 +1,20 @@
 # Next session
 
-Milestone 6 in progress. Match total 593/2277 functions (26.04%; 3.64% of code
-bytes). Last session byte-matched FIA network packet construction and
-Communication child window creation exactly. Parked: FUN_00532960 97.3% (outer
-gate jumps directly to the epilogue; oracle targets the inner return
-trampoline), FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0 54.5%,
-FUN_0044ac50 23.5%, FUN_0044fe90 82.1%, FUN_0049d810 92.3%, FUN_00504420
-92.0%, FUN_00427c40 88.9%, FUN_0050a740 81.5%.
+Milestone 6 in progress. Match total 596/2277 functions (26.17%; 3.69% of code
+bytes). Last session byte-matched car state refresh, DirectPlay send retry and
+car incident application exactly. Parked: FUN_00532960 97.3% (outer gate jumps
+directly to the epilogue; oracle targets the inner return trampoline),
+FUN_00402590 91.4%, FUN_00401510 96.8%, FUN_0046edc0 54.5%, FUN_0044ac50
+23.5%, FUN_0044fe90 82.1%, FUN_0049d810 92.3%, FUN_00504420 92.0%,
+FUN_00427c40 88.9%, FUN_0050a740 81.5%.
 ## Immediate next steps
 
 1. Continue small/medium helpers from `python tools/match.py next --start
-   0x00500000 --max-bytes 210 --smallest`: 0x00520720 (192, car state refresh),
-   then query `next` again for the following network/race/interface helpers.
-   Skip 0x00539830: final slice includes thunks.
+   0x00500000 --max-bytes 210 --smallest`: 0x00538260 (188, sound buffer
+   refresh), 0x0052c510 (190, state pair assignment), 0x005025b0 (191,
+   Counter-driven record loop), 0x00503700 (191, Mode-selected file dialog
+   creation), 0x00535e20 (191, allocation release), then 0x00518c80. Skip
+   0x00539830: final slice includes thunks.
 2. Redraw callee bodies FUN_00482880/FUN_0052c5d0 and remaining network lanes.
 3. Optional: retry FUN_00532960 outer-gate threading or FUN_00402590.
 ## Compiler-shape notes
