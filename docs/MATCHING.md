@@ -23,6 +23,8 @@ The compiler lives at `toolchain/msvc20/` (`BIN`, `INCLUDE`, `LIB`), ignored by 
 
 Without the compiler, `tools/match.py` falls back to modern Visual Studio. That fallback cannot reach EXACT and exists only so the tool still runs; install the real compiler before matching.
 
+On Linux the original compiler runs through 32-bit Wine. `tools/match.py` converts its include and library paths with `winepath` and invokes `CL.EXE` directly, so the Wine binfmt handler must be registered. MinGW-w64 is only a portability fallback for the behavioral shim/boot/native-test binaries; it cannot prove byte equality.
+
 ## The loop
 
 ```

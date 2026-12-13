@@ -2,6 +2,7 @@
 validation and load the documented interface preload table from the supplied
 GPM2 installation."""
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -16,7 +17,7 @@ REPORT = ROOT / "build" / "selftest-report.txt"
 def report():
     if not BOOT_EXE.is_file():
         build = subprocess.run(
-            ["python", "tools/build_boot.py"], cwd=ROOT, capture_output=True, text=True
+            [sys.executable, "tools/build_boot.py"], cwd=ROOT, capture_output=True, text=True
         )
         assert build.returncode == 0, build.stdout + build.stderr
     if not ASSET_ROOT.is_dir():

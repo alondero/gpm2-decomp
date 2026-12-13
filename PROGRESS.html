@@ -53,9 +53,12 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - close-queue matching reaches 1,035 exact (2026-12-13)</h2>
-<p>The byte-exact total is now <strong>1,035/2,277 functions (45.45%)</strong>, covering <strong>171,487/1,262,784 game-code bytes (13.58%)</strong>. The newest matches are smaller menu, dialog and dispatch routines; they were unlocked by reusing oracle local slots, splitting record addresses, correcting parameter widths and using unsigned ternary comparisons that reproduce the compiler's carry-mask idiom.</p>
-<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is still about 88.7%, so the target remains open.</p>
+<h2>Latest update - Linux toolchain and oracle-free verification (2026-12-13)</h2>
+<p>The reconstruction environment is now reproducible on Linux without proprietary game files. Visual C++ 2.0 runs through Wine/binfmt from the ignored <code>toolchain/msvc20</code> directory, match sources compile in oracle-free compile-only mode, and MinGW-w64 fallback builds pass the shim, boot and native M5 verification path. Oracle- and asset-dependent tests skip cleanly when <code>GPM2/</code> is absent; the <code>ctypes</code> boot-window integration tests remain Windows-only. This session added no new oracle functions; the integrated match total remains <strong>1,035 of 2,277 functions</strong> and <strong>13.58% of code bytes</strong>.</p>
+<p><strong>Next:</strong> restore the supplied oracle and hydrated reverse-engineering inputs to resume exact matching with <code>python tools/match.py next --closest</code>; the queue head remains about 88.7%, so the target of falling below 80% remains open.</p>
+</div>
+
+<div class="position">
 <h2>Where we are, in one minute</h2>
 <ul>
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M6 — standalone faithful game</strong>, closing behavioral race-shell integration seams. Milestone M7 byte matching remains the long-term measurement lane.</li>
@@ -131,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-13</td><td>Linux/Wine/MinGW toolchain portability and oracle-free verification fallback established</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Four close-queue menu/dialog functions byte-exact; total 1,035/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Seven close-queue functions byte-exact including large race/control/network rows; total 1,031/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Five close-queue functions byte-exact through hidden temporary and control-flow shaping; total 1,024/2,277</td></tr>

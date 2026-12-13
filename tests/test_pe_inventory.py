@@ -6,6 +6,7 @@ from tools.pe_inventory import PEImage
 ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT / 'GPM2' / 'GPM2.EXE'
 
+@unittest.skipUnless(EXE.is_file(), "oracle executable not present")
 class PEInventoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

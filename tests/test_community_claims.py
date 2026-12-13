@@ -1,10 +1,15 @@
 import unittest
 from pathlib import Path
 
+import pytest
+
 from tools.pe_inventory import PEImage
 
 ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT / "GPM2" / "GPM2.EXE"
+
+if not EXE.is_file():
+    pytest.skip("oracle executable not present", allow_module_level=True)
 IMAGE_BASE = 0x400000
 TEXT_RVA = 0x1000
 TEXT_RAW_OFFSET = 0x400

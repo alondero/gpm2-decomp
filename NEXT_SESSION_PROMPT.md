@@ -5,6 +5,15 @@ Match total: 1035/2277 functions (45.45%; 171,487/1,262,784 game-code bytes,
 queue head below 80%; the head is FUN_004d7960 at 88.7%, so keep consuming
 the closest queue. Read `docs/MATCHING.md` before editing.
 
+## Environment
+
+- The repository blueprint installs Linux wine32/binfmt, xorriso, MinGW-w64,
+  Python 3.11 and the hash-checked Visual C++ 2.0 toolchain.
+- In an asset-free Linux checkout, `python tools/match.py check` is compile-only.
+  Do not treat that as byte matching; exactness still requires `GPM2/GPM2.EXE`.
+- MinGW-w64 is only the behavioral shim/boot/native-test fallback. Windows
+  `ctypes` boot-window integration tests still require a Windows Python runtime.
+
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced

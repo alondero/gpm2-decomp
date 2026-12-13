@@ -13,6 +13,9 @@ import pytest
 
 from tools import match
 
+if not (Path(__file__).resolve().parents[1] / "GPM2" / "GPM2.EXE").is_file():
+    pytest.skip("oracle executable not present", allow_module_level=True)
+
 VA = 0x00401350
 CALL_SITE = 0x0040137B
 CALLEE = 0x004AC150

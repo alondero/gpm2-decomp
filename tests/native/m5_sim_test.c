@@ -24,6 +24,30 @@ static void test_put_u32(uint8_t *bytes, int32_t offset, uint32_t value);
 
 static int failures = 0;
 
+static int test_file_exists(const char *path) {
+    FILE *file = fopen(path, "rb");
+    if (file == NULL) {
+        return 0;
+    }
+    fclose(file);
+    return 1;
+}
+
+static int test_one_of_two_files(const char *first, const char *second) {
+    return test_file_exists(first) || test_file_exists(second);
+}
+
+static int test_track_assets_present(void) {
+    return test_one_of_two_files("GPM2/TRACKS/track1.trk", "GPM2/TRACKS/TRACK1.TRK") &&
+           test_one_of_two_files("GPM2/TRACKS/track1.ttd", "GPM2/TRACKS/TRACK1.TTD") &&
+           test_one_of_two_files("GPM2/TRACKS/file1.trd", "GPM2/TRACKS/FILE1.TRD") &&
+           test_one_of_two_files("GPM2/TRACKS/track1.pcx", "GPM2/TRACKS/TRACK1.PCX");
+}
+
+static int test_persname_asset_present(void) {
+    return test_one_of_two_files("GPM2/persname.dat", "GPM2/PERSNAME.DAT");
+}
+
 #define CHECK(cond) do { \
     if (!(cond)) { \
         failures++; \
@@ -2553,7 +2577,7 @@ static void test_component_table_view(void) {
     test_put_s16(raw,0x16,6); test_put_s16(raw,0x18,7); test_put_s16(raw,0x1a,-8);
     test_put_s16(raw,0x2a,9); test_put_s16(raw,0x2c,10);
     raw[0x84]=0x60; raw[0x85]=0;
-    for (i=0;i<19;i++) { test_put_s16(raw,0x2e+i*2,(int16_t)(20+i)); raw[0x56+i]=(uint8_t)(40+i); }
+    for (i=0;i<19;i++) { test_put_s16(raw,0x2e + i*2,(int16_t)(20+i)); raw[0x56+i]=(uint8_t)(40+i); }
     memset(&view,0,sizeof(view));
     gpm2_race_component_table_view_load(raw,&view);
     CHECK(view.byte_02==2 && view.word_1a==-8 && view.word_2c==10);
@@ -2561,7 +2585,7 @@ static void test_component_table_view(void) {
     CHECK(view.flags_84==0x60 && view.condition[18]==38 && view.age[18]==58);
     memset(raw,0,sizeof(raw));
     gpm2_race_component_table_view_store(raw,&view);
-    CHECK(raw[1]==1 && test_s16_at(raw,0x1a)==-8 && test_s16_at(raw,0x2e+18*2)==38);
+    CHECK(raw[1]==1 && test_s16_at(raw,0x1a)==-8 && test_s16_at(raw,0x2e + 18*2)==38);
     CHECK(raw[0x56+18]==58 && raw[0x84]==0x60);
 }
 
@@ -2682,7 +2706,7 @@ static void test_incident_ordering_message(void) {
     test_put_s16(cars[7],0x24,2);
     drivers[174]=2;
     memcpy(normal_names+2*21,"First Surname",14);
-    team_records[2*3704+0xaee+1]=22;
+    team_records[2*3704+0xaee + 1]=22;
     ordering_in.cars_flat=(const uint8_t *)cars;
     ordering_in.driver_records=drivers;
     ordering_in.normal_driver_names=normal_names;
@@ -5657,7 +5681,7 @@ static void test_wave14_raw_wear_world_components(void) {
     memset(component_table,0,sizeof(component_table));
     for (i=0;i<19;i++) {
         component_table[i]=10;
-        test_put_s16(component_table,0x2e+i*2,30);
+        test_put_s16(component_table,0x2e + i*2,30);
     }
     test_put_s16(component_table,0x16,0);
     test_put_s16(component_table,0x18,100);
@@ -5682,9 +5706,9 @@ static void test_wave14_raw_wear_world_components(void) {
     CHECK(gpm2_race_lap_completion_core(car,&in,&out)==0);
 
     CHECK(test_s16_at(component_table,0x2e)==29);
-    CHECK(test_s16_at(component_table,0x2e+1*2)==29);
-    CHECK(test_s16_at(component_table,0x2e+12*2)==30);
-    CHECK(test_s16_at(component_table,0x2e+17*2)==29);
+    CHECK(test_s16_at(component_table,0x2e + 1*2)==29);
+    CHECK(test_s16_at(component_table,0x2e + 12*2)==30);
+    CHECK(test_s16_at(component_table,0x2e + 17*2)==29);
     CHECK(component_table[0x56]==1 && component_table[0x56+12]==1 && component_table[0x56+18]==1);
     CHECK(out.raw_wear_rand_calls==17);
     CHECK((out.raw_reliability_flags&0x80u)!=0);
@@ -5790,7 +5814,7 @@ static void test_wave14_raw_wear_team_failure_inputs(void) {
     memset(component_table,0,sizeof(component_table));
     for (i=0;i<19;i++) {
         component_table[i]=10;
-        test_put_s16(component_table,0x2e+i*2,30);
+        test_put_s16(component_table,0x2e + i*2,30);
     }
     test_put_s16(component_table,0x16,1);
     test_put_s16(component_table,0x18,1);
@@ -6493,7 +6517,7 @@ static void test_post_lap_incident_ordering_message(void) {
     test_put_s16(cars[0],0x24,2);
     drivers[174]=2;
     memcpy(normal_names+2*21,"First Surname",14);
-    team_records[2*3704+0xaee+1]=22;
+    team_records[2*3704+0xaee + 1]=22;
     ordering_in.cars_flat=(const uint8_t *)cars;
     ordering_in.driver_records=drivers;
     ordering_in.normal_driver_names=normal_names;
@@ -8575,7 +8599,7 @@ static void test_race_state_tick_pit_swerve_queue_context(void) {
     test_put_s16(cars[1],0x22,1);
     drivers[174]=2;
     memcpy(normal_names+2*21,"First Surname",14);
-    team_records[2*3704+0xaee+1]=22;
+    team_records[2*3704+0xaee + 1]=22;
     ordering.cars_flat=(const uint8_t *)cars;
     ordering.driver_records=drivers;
     ordering.normal_driver_names=normal_names;
@@ -18504,7 +18528,7 @@ static void test_wave347_pure_state_helpers(void){
  in.arg[0]=1996;in.arg[1]=3;in.arg[2]=1;CHECK(gpm2_date_serial53d610(&in,&out)==2450144);in.arg[1]=1;CHECK(gpm2_date_serial53d610(&in,&out)==2450084);
  CHECK(gpm2_path_basename53c460(&in,&out)==7);in.string="c:file";CHECK(gpm2_path_basename53c460(&in,&out)==2);in.string="plain";CHECK(gpm2_path_basename53c460(&in,&out)==0);
  in.arg[0]=0;CHECK(gpm2_table_entry_address408860(&in,&out)==0x6b1620);in.arg[0]=-1;CHECK(gpm2_table_entry_address408860(&in,&out)==0x6b3940);
- memset(t,0,sizeof(t));memset(dst,0,sizeof(dst));t[0x6a]=1;t[0]=2;t[0xae+0x6a]=1;t[0xae]=13;t[2*0xae+0x6a]=1;t[2*0xae]=3;CHECK(gpm2_collect_active41a8f0(&in,&out)==2&&dst[0]==0&&dst[1]==2);
+ memset(t,0,sizeof(t));memset(dst,0,sizeof(dst));t[0x6a]=1;t[0]=2;t[0xae + 0x6a]=1;t[0xae]=13;t[2*0xae + 0x6a]=1;t[2*0xae]=3;CHECK(gpm2_collect_active41a8f0(&in,&out)==2&&dst[0]==0&&dst[1]==2);
  in.rand_result=0;in.byte_680396=0;CHECK(gpm2_random_lock464470(&in,&out)==0&&out.final_values[0]==1);in.rand_result=30000;in.byte_680396=0;CHECK(gpm2_random_lock464470(&in,&out)==1);
  memset(t,0,sizeof(t));memset(t2,0,sizeof(t2));in.arg[0]=1;in.arg[1]=2;in.mask_69cefc=3;t[0xe78]=1;t[0xe78+1]=1;t[0xe78+2]=1;CHECK(gpm2_available_bits4c9870(&in,&out)==1&&*(uint16_t *)(t2+0x1b0+2*0x90)==4);
  memset(t,0xaa,0x100);CHECK(gpm2_race_words_reset52bc30(&in,&out)==1);for(i=0;i<3;i++)CHECK(*(uint16_t *)(t+i*2)==0xffff);CHECK(*(uint16_t *)(t+0xa+0x27*2)==0xffff&&*(uint16_t *)(t+6)==0&&*(uint16_t *)(t+8)==0&&*(uint16_t *)(t+0x5c)==0);
@@ -18647,7 +18671,7 @@ static void test_wave341_pure_loops(void){
  memset(t,0,0x4e*0xae);t[0]=1;t[0xae]=2;t[2*0xae]=3;CHECK(gpm2_count_nonzero_stride_41a890(&in)==3);
  memset(t,0,0x40000);for(i=0;i<3;i++){*(int16_t *)(t+i*0x1a)=(int16_t)(i==1?6:5);*(uint32_t *)(t+i*0x1a+2)=(uint32_t)((i+1)*10);}in.arg1=5;CHECK(gpm2_sum_matching_word_47bae0(&in)==40);
  memset(t,0,sizeof(t));in.arg1=1;base=0xe78;for(i=0;i<20;i++)*(uint32_t *)(t+0x2f4+base+i*4)=(uint32_t)(i+1);t[0x2e0+base+2]=1;CHECK(gpm2_sum_zero_flags_47df70(&in)==207);
- memset(t,0xff,0x2000);for(i=0;i<30;i++)*(uint32_t *)(t+0x20e+base+i*4)=2;t[0x1f0+base]=0;t[0x1f0+base+1]=1;CHECK(gpm2_sum_active_entries_47e000(&in)==4);
+ memset(t,0xff,0x2000);for(i=0;i<30;i++)*(uint32_t *)(t+0x20e + base+i*4)=2;t[0x1f0+base]=0;t[0x1f0+base+1]=1;CHECK(gpm2_sum_active_entries_47e000(&in)==4);
 }
 
 static void test_wave340_pure_accessors(void){
@@ -20287,7 +20311,7 @@ static void test_race_message_display_head52e910(void){
  in.table=table;in.table_capacity=sizeof(table);in.mode_byte6e8ef0=0xb;in.handler_695f00=0x52c400;
  in.car_records=&cars[0][0];in.team_records=teams;in.byte6dd4f8=&render_mode;
  test_put_s16(table,0x06,1);test_put_s16(table,0x5c,2);
- test_put_s16(table,0x5e+10,6);test_put_s16(table,0x5e+12,3);test_put_s16(table,0x5e+14,4);test_put_s16(table,0x5e+16,50);
+ test_put_s16(table,0x5e + 10,6);test_put_s16(table,0x5e + 12,3);test_put_s16(table,0x5e + 14,4);test_put_s16(table,0x5e + 16,50);
  CHECK(gpm2_race_message_display52e910(&in,&out)==1);
  CHECK(out.count_before==2&&out.count_after==1&&test_s16_at(table,0x5c)==1);
  CHECK(out.record_index==1&&out.message_kind==6&&out.car_index==3&&out.other_index==4&&out.tick==50);
@@ -24164,7 +24188,7 @@ static void test_wave19_ui_record_restore(void) {
         records[base+0x2fdc+i]=(uint8_t)(0xc0+i);
     }
     for (i=0; i<0x251c; i++) {
-        records[base+0x300e+i]=(uint8_t)(i*5+1);
+        records[base+0x300e + i]=(uint8_t)(i*5+1);
     }
 
     CHECK(gpm2_ui_record_restore(1,records,2,&state)==1);
@@ -25195,6 +25219,7 @@ static void test_calendar_mutate4c8a80(void) {
 }
 
 int main(void) {
+    int track_assets_present = test_track_assets_present();
     test_calendar_mutate4c8a80();
     test_rng();
     test_postloop_component_words();
@@ -25423,7 +25448,9 @@ int main(void) {
     test_m6_stalled_flags_clear51f7a0();
     test_m6_stalled_car_restore51f690();
     test_m6_grid_seed_positions();
-    test_m6_track_movement_position_step();
+    if (track_assets_present) {
+        test_m6_track_movement_position_step();
+    }
     test_m6_pcx_rle_decoder();
     test_m6_logical_palette_create44dae0();
     test_m6_palette_apply127b0_fades_and_repaints();
@@ -25431,16 +25458,22 @@ int main(void) {
     test_m6_pcx_wrapper411de0_decodes_positioned_image();
     test_m6_pcx_wrapper411de0_palette_preserves_system_entries();
     test_m6_pcx_wrapper411de0_repaint_and_palette_apply_tail();
-    test_m6_pcx_loads_real_track_image();
-    test_m6_track_graphics_load_real_assets();
+    if (track_assets_present) {
+        test_m6_pcx_loads_real_track_image();
+        test_m6_track_graphics_load_real_assets();
+    }
     test_m6_session_baseline_fields488930();
     test_m6_initial_tyre_set_write();
-    test_m6_grid_level_initialization_order();
+    if (track_assets_present) {
+        test_m6_grid_level_initialization_order();
+    }
     test_m6_grid_car_initialization_tail_order();
     test_m6_pit_schedule_and_fuel_seed();
-    test_m6_track_init_scan_real_assets();
-    test_m6_movement_xy_step();
-    test_m6_track_loads_real_assets();
+    if (track_assets_present) {
+        test_m6_track_init_scan_real_assets();
+        test_m6_movement_xy_step();
+        test_m6_track_loads_real_assets();
+    }
     test_wave16_focus_marker_update();
     test_wave16_focus_marker_window_wrapper();
     test_wave46_queue_first_process();
@@ -25943,7 +25976,9 @@ int main(void) {
     test_wave252_ui_timer_helpers();
     test_wave253_ui_misc_helpers();
     test_race_performance_init();
-    test_persname_loader();
+    if (test_persname_asset_present()) {
+        test_persname_loader();
+    }
     test_driver_baseline_init();
     test_personnel_class1_init();
     test_personnel_class2_init();

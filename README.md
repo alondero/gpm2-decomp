@@ -64,6 +64,10 @@ Expected test output:
 ok
 ```
 
+### Linux verification without game files
+
+With 32-bit Wine/binfmt, xorriso, MinGW-w64 and Python 3.11 installed, the build scripts fall back to `i686-w64-mingw32-gcc` when the MSVC development environment is absent, and the resulting Win32 test binaries run through Wine. The original Visual C++ 2.0 matcher also runs under Wine once `toolchain/msvc20/` is extracted as described in [Byte-matching workflow](docs/MATCHING.md). Tests that need the proprietary oracle or game assets skip cleanly when `GPM2/` is not present; the `ctypes` boot-window integration tests still require a Windows Python runtime.
+
 ## Run the game with the shim
 
 ```sh

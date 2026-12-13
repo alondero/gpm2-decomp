@@ -4,10 +4,14 @@ import ctypes
 import os
 from ctypes import wintypes
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 import pytest
+
+if os.name != "nt":
+    pytest.skip("boot window integration requires a Windows Python runtime", allow_module_level=True)
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOT_EXE = ROOT / "build" / "gpm2-boot.exe"
@@ -46,7 +50,7 @@ def find_window_by_pid(pid):
 def boot_exe():
     if not BOOT_EXE.is_file():
         build = subprocess.run(
-            ["python", "tools/build_boot.py"], cwd=ROOT, capture_output=True, text=True
+            [sys.executable, "tools/build_boot.py"], cwd=ROOT, capture_output=True, text=True
         )
         assert build.returncode == 0, build.stdout + build.stderr
     return BOOT_EXE

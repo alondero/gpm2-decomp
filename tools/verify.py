@@ -59,7 +59,10 @@ def main(argv=None):
     if arguments.fast and match_scope_only(changed_files()):
         run([sys.executable, "tools/match.py", "check"])
         run([sys.executable, "-m", "pytest", "tests/test_match.py", "-q"])
-        print(MATCH_GREEN)
+        if (ROOT / "GPM2" / "GPM2.EXE").is_file():
+            print(MATCH_GREEN)
+        else:
+            print("verification green (match scope, no oracle): python compile, match-source compile, oracle-dependent tests skipped")
         return
     run([sys.executable, "tools/build_wing32_shim.py"])
     run([sys.executable, "tools/build_boot.py"])

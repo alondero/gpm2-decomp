@@ -356,6 +356,19 @@ def load_config():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
 
+def compiler_path(path, cwd):
+    """Relative Windows-style path for both native Windows and Wine-hosted compilers."""
+    return os.path.relpath(str(path), str(cwd)).replace(os.sep, "\\")
+
+
+def compiler_env_path(path):
+    """Host path spelling understood by the compiler process."""
+    if os.name == "nt":
+        return str(path)
+    converted = subprocess.run(["winepath", "-w", str(path)], capture_output=True, text=True)
+    return converted.stdout.strip() if converted.returncode == 0 else str(path)
+
+
 def find_compiler(config):
     """Return (kind, description, runner) where runner(sources, output_dir) compiles to objects."""
     override = os.environ.get("GPM2_MSVC20")
@@ -367,11 +380,17 @@ def find_compiler(config):
             def run_original(sources, output, root=root, binary=binary):
                 env = dict(os.environ)
                 env["PATH"] = str(binary.parent) + os.pathsep + env.get("PATH", "")
-                env["INCLUDE"] = str(root / "INCLUDE")
-                env["LIB"] = str(root / "LIB")
+                env["INCLUDE"] = compiler_env_path(root / "INCLUDE")
+                env["LIB"] = compiler_env_path(root / "LIB")
                 response = output / "compile.rsp"
-                response.write_text("\n".join(config["original"]["flags"] + ['/Fo%s\\' % output] + ['"%s"' % s for s in sources]), encoding="ascii")
-                return subprocess.run([str(binary), "@%s" % response], cwd=SRC, env=env, capture_output=True, text=True, errors="replace")
+                include_flags = [] if os.name == "nt" else ["/I%s" % env["INCLUDE"]]
+                response.write_text("\n".join(
+                    config["original"]["flags"]
+                    + include_flags
+                    + ['/Fo%s\\' % compiler_path(output, SRC)]
+                    + ['"%s"' % compiler_path(source, SRC) for source in sources]
+                ), encoding="ascii")
+                return subprocess.run([str(binary), "@%s" % compiler_path(response, SRC)], cwd=SRC, env=env, capture_output=True, text=True, errors="replace")
             return "original", "Visual C++ 2.0 at %s" % root, run_original
     vcvars = Path(config["fallback"]["vcvars"])
     if vcvars.is_file():
@@ -789,6 +808,21 @@ def command_check(session, arguments):
     return 1 if failures else 0
 
 
+def command_check_without_oracle():
+    """Compile-only gate for clean checkouts where the proprietary oracle is absent."""
+    files = source_files()
+    kind, description, compiled = compile_sources(files)
+    failures = []
+    for path, outcome in compiled.items():
+        if isinstance(outcome, str):
+            failures.append("%s does not compile: %s" % (path.name, outcome.splitlines()[0]))
+    for failure in failures:
+        print("FAIL: %s" % failure)
+    print("compiler: %s" % description)
+    print("match check: %d of %d sources compile; oracle executable not present, so exactness not checked" % (len(files) - len(failures), len(files)))
+    return 1 if failures else 0
+
+
 def command_next(session, arguments):
     done = defined_function_vas(source_files())
     evidence = json.loads(EVIDENCE.read_text(encoding="utf-8")) if EVIDENCE.is_file() else {}
@@ -840,6 +874,13 @@ def main(argv=None):
     following.add_argument("--smallest", action="store_true", help="smallest first instead of address order")
     following.add_argument("--closest", action="store_true", help="best Ghidra starter score first (run tools/match_ghidra.py to score)")
     arguments = parser.parse_args(argv)
+    if arguments.command == "check" and not ORACLE.is_file():
+        return command_check_without_oracle() or 0
+    if arguments.command == "status" and not ORACLE.is_file():
+        if arguments.progress_html:
+            print("oracle executable not present; PROGRESS.html match line unchanged")
+            return 0
+        raise SystemExit("oracle executable not present; only 'check' supports compile-only mode")
     session = Session()
     handler = {"new": command_new, "diff": command_diff, "packet": command_packet, "status": command_status,
                "check": command_check, "next": command_next}[arguments.command]

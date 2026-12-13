@@ -26,6 +26,8 @@ class WorktreeIncludeTests(unittest.TestCase):
 
     def test_listed_paths_exist_in_hydrated_workspace(self):
         missing = [entry for entry in manifest_entries() if not (ROOT / entry).exists()]
+        if missing and not (ROOT / 'GPM2' / 'GPM2.EXE').exists():
+            self.skipTest('local oracle and hydrated reverse-engineering inputs not present')
         self.assertEqual(missing, [])
 
     def test_full_game_asset_tree_is_not_listed(self):
