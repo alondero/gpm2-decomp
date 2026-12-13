@@ -1564,3 +1564,26 @@ def test_bounded_counter_loop_can_return_a_body_expression_at_the_hit():
     assert "for (i = 0; i < 0xd; i = i + 1) {" in variants["bounded-counter-loop"]
     assert "if (y == x) {\n      return x;\n    }" in variants["bounded-counter-loop"]
     assert variants["bounded-counter-loop"].endswith("  return -1;\n}\n")
+
+
+def test_branching_global_toggle_moves_boolean_recompute_into_branches():
+    from tools.match_tune import branching_global_toggles
+
+    source = """void f(void)
+{
+  int x;
+  
+  if (DAT_0069c998 != 0) {
+    x = 10;
+  }
+  else {
+    x = 0xe0;
+  }
+  DAT_0069c998 = (uint)(DAT_0069c998 == 0);
+}
+"""
+    variants = branching_global_toggles(source)
+    out = variants["branching-global-toggle"]
+    assert "x = 10;\n    DAT_0069c998 = 0;" in out
+    assert "x = 0xe0;\n    DAT_0069c998 = 1;" in out
+    assert "(uint)(DAT_0069c998 == 0)" not in out

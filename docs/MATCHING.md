@@ -522,3 +522,14 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
   When VC2 canonicalises a local/global comparison the wrong way, write the
   global side as `(global + 0)` rather than changing the comparison direction.
   Unlocked `FUN_004eca40`.
+- **A boolean global toggle can be branch-specific assignments**. When Ghidra
+  writes independent values in an `if`/`else` and then recomputes the global as
+  `(uint)(global == 0)`, the oracle often instead stores `0` in the nonzero
+  branch and `1` in the zero branch immediately after the independent values.
+  The tuner now offers this as `branching-global-toggle`. Unlocked
+  `FUN_004d3950`.
+- **Adjacent buffers and result slots may form one precise frame struct**. A
+  20-byte probe buffer, its `memchr` result pointer, and a following 120-byte
+  formatting buffer can be contiguous rather than independent variables. The
+  first character argument to a `char` callee may compile as a partial-register
+  load that reuses unrelated high bits. Unlocked `FUN_004a6290`.

@@ -299,6 +299,29 @@ def bounded_counter_loops(source):
     changed = pattern.sub(replace, source, count=1)
     return {"bounded-counter-loop": changed} if changed != source else {}
 
+
+def branching_global_toggles(source):
+    """Split a boolean global toggle into the branch-specific assignments."""
+    pattern = re.compile(
+        r"if \((?P<global>DAT_[0-9a-fA-F]+) != 0\) \{\n"
+        r"(?P<then>(?:    .*\n)+?)"
+        r"  \}\n"
+        r"  else \{\n"
+        r"(?P<else>(?:    .*\n)+?)"
+        r"  \}\n"
+        r"  (?P=global) = \(uint\)\((?P=global) == 0\);\n"
+    )
+
+    def replace(found):
+        return (
+            "if (%s != 0) {\n%s    %s = 0;\n  }\n"
+            "  else {\n%s    %s = 1;\n  }\n"
+        ) % (found.group("global"), found.group("then"), found.group("global"),
+             found.group("else"), found.group("global"))
+
+    changed = pattern.sub(replace, source, count=1)
+    return {"branching-global-toggle": changed} if changed != source else {}
+
 def duplicate_loop_initialiser(source):
     """Reinsert stores Ghidra deduplicated from immediately before for-loop headers."""
     lines = source.splitlines(True)
@@ -1942,6 +1965,7 @@ RULES = (
     zero_initialised_assignment_updates,
     merge_loop_initialisers,
     bounded_counter_loops,
+    branching_global_toggles,
     duplicate_loop_initialiser,
     hoist_loop_initialisers,
     signed_local_scalars,
