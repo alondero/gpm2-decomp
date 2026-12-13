@@ -505,9 +505,20 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
 - **Ghidra's guarded infinite counter loop is often a bounded `for` loop**. When
   the oracle has the normal initializer/increment/condition layout, rewrite
   `while( true )` plus an empty lower-bound guard and final miss return as a
-  `for`, returning the index directly at the match. The tuner now offers this as
-  `bounded-counter-loop`. Unlocked `FUN_0041d4d0` and `FUN_004f58c0`.
+  `for`, returning the matching expression directly at the hit. The tuner now offers this as
+  `bounded-counter-loop` for both index-return and scan-value-return forms. Unlocked `FUN_0041d4d0` and `FUN_004f58c0`.
 - **Oracle stack constants can be memory-backed scalars**. When the oracle
   initialises a small constant in a frame slot and reloads it for drawing or
   message calls, reintroduce an initialised local rather than repeating the C
   immediate. The tuner now offers oracle-guided constant-scalar bindings.
+- **Trailing dead calls can be real oracle bytes**. When unreachable trailing code
+  follows an end-of-function jump, write an explicit `goto` before the dead call
+  and place the label at the function end. Unlocked `FUN_00513300`.
+- **A nested `else` can reproduce a dead compiler jump**. When an apparently
+  unreachable jump sits between two comparison bodies, put the second comparison
+  inside the first comparison's `else` rather than after an empty `else`.
+  Unlocked `FUN_004e2b20`.
+- **A zero addition on the right side of a comparison can pin operand order**.
+  When VC2 canonicalises a local/global comparison the wrong way, write the
+  global side as `(global + 0)` rather than changing the comparison direction.
+  Unlocked `FUN_004eca40`.

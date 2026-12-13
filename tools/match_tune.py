@@ -279,7 +279,7 @@ def bounded_counter_loops(source):
         r"(?P<body>(?:(?!\n  \}).)*?)"
         r"(?P=indent)  (?P=var) = (?P=var) \+ 1;\n"
         r"(?P=indent)\}\n"
-        r"(?P=indent)return (?P=var);\n",
+        r"(?P=indent)return (?P<hit>[^;]+);\n",
         re.S,
     )
 
@@ -287,7 +287,7 @@ def bounded_counter_loops(source):
         body = found.group("body")
         if not body.rstrip().endswith("break;"):
             return found.group(0)
-        body = body.rstrip()[:-len("break;")].rstrip() + " {\n      return " + found.group("var") + ";\n    }\n"
+        body = body.rstrip()[:-len("break;")].rstrip() + " {\n      return " + found.group("hit") + ";\n    }\n"
         return (
             found.group("indent") + "for (" + found.group("var") + " = 0; " +
             found.group("var") + " < " + found.group("bound") + "; " +

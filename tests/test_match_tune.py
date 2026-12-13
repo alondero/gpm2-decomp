@@ -1537,3 +1537,30 @@ def test_bounded_counter_loop_rewrites_ghidra_infinite_loop_shape():
     assert "for (i = 0; i < 0xd; i = i + 1) {" in variants["bounded-counter-loop"]
     assert "if (x == i) {\n      return i;\n    }" in variants["bounded-counter-loop"]
     assert variants["bounded-counter-loop"].endswith("  return 0xe;\n}\n")
+
+
+def test_bounded_counter_loop_can_return_a_body_expression_at_the_hit():
+    from tools.match_tune import bounded_counter_loops
+
+    source = """int f(int x,int y)
+{
+  int i;
+  
+  i = 0;
+  while( true ) {
+    if (i < 0xd) {
+    }
+    else {
+      return -1;
+    }
+    x = x + 1;
+    if (y == x) break;
+    i = i + 1;
+  }
+  return x;
+}
+"""
+    variants = bounded_counter_loops(source)
+    assert "for (i = 0; i < 0xd; i = i + 1) {" in variants["bounded-counter-loop"]
+    assert "if (y == x) {\n      return x;\n    }" in variants["bounded-counter-loop"]
+    assert variants["bounded-counter-loop"].endswith("  return -1;\n}\n")
