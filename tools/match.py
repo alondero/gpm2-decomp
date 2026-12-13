@@ -301,6 +301,29 @@ def disassemble(code, va):
     return lines
 
 
+def structural_instruction_text(instruction):
+    """Instruction text with direct control-flow destinations normalised."""
+    text = instruction[2]
+    parts = text.split(None, 1)
+    if len(parts) == 2 and (parts[0] == "call" or parts[0].startswith("j")):
+        if re.fullmatch(r"0x[0-9a-f]+", parts[1]):
+            return parts[0] + " <target>"
+    return text
+
+
+def structural_score(linked, target, va):
+    """Sequence similarity after normalising position-dependent control-flow targets."""
+    ours = disassemble(linked, va)
+    theirs = disassemble(target, va)
+    matcher = difflib.SequenceMatcher(
+        None,
+        [structural_instruction_text(line) for line in theirs],
+        [structural_instruction_text(line) for line in ours],
+        autojunk=False,
+    )
+    return min(matcher.ratio(), 0.999)
+
+
 def compare(linked, target, va):
     """Return (score 0..1, unified instruction diff lines). Score 1.0 means identical bytes."""
     if linked == target:
@@ -451,6 +474,7 @@ class Session:
             score, diff = compare(linked, target, va)
             results.append({
                 "name": symbol["name"].lstrip("_"), "va": va, "size": len(target), "score": score,
+                "shape_score": structural_score(linked, target, va),
                 "exact": score == 1.0 and not problems, "problems": problems, "diff": diff,
             })
         return sorted(results, key=lambda item: item["va"])

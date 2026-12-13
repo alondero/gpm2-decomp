@@ -342,8 +342,10 @@ def boottrace_process(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -372,8 +374,10 @@ def boottrace_process_stable_race(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -443,10 +447,13 @@ def test_network_close_path_closes_active_intro_media_with_completion(boot_exe):
                     process.wait(timeout=3)
                 except subprocess.TimeoutExpired:
                     process.kill()
+                    process.wait()
             else:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
     assert_ordered(
         lines,
@@ -3706,8 +3713,10 @@ def test_type1_window_creation_lane_populates_oracle_record(boot_exe):
                 process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -4033,6 +4042,7 @@ def test_race_type5_start_lights_gate_session_screen(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_type61_network_packet_uses_root_dispatch(boot_exe):
@@ -4078,8 +4088,10 @@ def test_race_type61_network_packet_uses_root_dispatch(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -4143,8 +4155,10 @@ def test_race_type5_start_networkhead_send(boot_exe):
                 process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -4204,8 +4218,10 @@ def test_race_weekend_bit3_network_preparation(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -4541,8 +4557,10 @@ def test_manual_player_release_networkhead_packet_replaces_local_release(boot_ex
                 process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -4606,8 +4624,10 @@ def test_manual_player_release_networktail_forwards_action(boot_exe):
                 process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
         if process.poll() is None:
             process.kill()
+            process.wait()
         process.wait()
 
 
@@ -4686,6 +4706,7 @@ def test_manual_player_release_control_sends_focused_car_out(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_manual_player_release_lap_limit_warning_blocks_second_release(boot_exe):
@@ -4745,6 +4766,7 @@ def test_manual_player_release_lap_limit_warning_blocks_second_release(boot_exe)
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_cars_move_along_the_track(boottrace_process):
@@ -5335,6 +5357,7 @@ def test_weekend_disabled_qualifying_detail_cutoff_integration(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
@@ -5408,6 +5431,7 @@ def test_qualifying_lap_completion_inserts_timing_row(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
@@ -5492,6 +5516,7 @@ def test_race_mode5_global_loop_integrates_order_weather_and_safety(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 
@@ -5552,6 +5577,7 @@ def test_race_player_pitstop_queue_opens_player_message(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 def test_race_session5_completion_uses_live_frame_backing(boot_exe):
     """A first-finisher write in race mode must enter the oracle completion
@@ -5612,6 +5638,7 @@ def test_race_session5_completion_uses_live_frame_backing(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
@@ -5663,6 +5690,7 @@ def test_race_state8c_timeout_uses_live_oracle_incident_state(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_practice_state8c_substitution_queue_production(boot_exe):
@@ -5715,6 +5743,7 @@ def test_practice_state8c_substitution_queue_production(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 def test_practice_state8c_component_damage_allocation(boot_exe):
     """A non-severe practice crash that does not take the replacement-driver
@@ -5770,6 +5799,7 @@ def test_practice_state8c_component_damage_allocation(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
@@ -5824,6 +5854,7 @@ def test_practice_state80_loads_dynamic_trouble_reason(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_pit_swerve_queues_live_incident_event(boot_exe):
@@ -5872,6 +5903,7 @@ def test_race_pit_swerve_queues_live_incident_event(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_zero_count_command_consumer_processes_command6(boot_exe):
@@ -5983,6 +6015,7 @@ def test_race_zero_count_command_consumer_processes_command6(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
@@ -6037,6 +6070,7 @@ def test_race_mode4_frame_incident_commentary_is_wired(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 
@@ -6096,6 +6130,7 @@ def test_race_mode4_empty_field_completion_uses_live_frame_backing(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 def test_race_frame_preserves_typed_control_flags_without_network_completion(boot_exe):
     """Oracle-layout control-table projection must not erase typed control
@@ -6143,6 +6178,7 @@ def test_race_frame_preserves_typed_control_flags_without_network_completion(boo
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_network_empty_field_completion_uses_live_frame_backing(boot_exe):
@@ -6205,6 +6241,7 @@ def test_race_network_empty_field_completion_uses_live_frame_backing(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_mode2_empty_field_completion_uses_live_frame_backing(boot_exe):
@@ -6266,6 +6303,7 @@ def test_race_mode2_empty_field_completion_uses_live_frame_backing(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_release_timeout_completion_uses_live_frame_backing(boot_exe):
@@ -6327,6 +6365,7 @@ def test_race_release_timeout_completion_uses_live_frame_backing(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
@@ -6441,6 +6480,7 @@ def test_race_mode5_finish_cascade_fires_on_final_lap(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
@@ -6504,6 +6544,7 @@ def test_race_session_clock_accumulates_without_garbage_jump(boot_exe):
                     process.wait(timeout=3)
             except Exception:
                 process.kill()
+                process.wait()
 
 
 def test_season_loop_closes_through_post_session_continue(boottrace_process):

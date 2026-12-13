@@ -1,39 +1,39 @@
 # Next session
 
-Match total: 814/2277 functions (35.75%; 8.55% of game-code bytes). The
-Ghidra starter pipeline remains the fast lane: ten nearest starters were
-finished last session, including 2,157-byte FUN_0046a260 and 1,586-byte
-FUN_0041fd80. Matched `src/match/` sources are what M6/M8 will compile.
+Match total: 974/2277 functions (42.78%; 144,585/1,262,784 game-code bytes,
+11.45%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the current head is still about 95%, so keep consuming
+the closest queue. Read `docs/MATCHING.md` before editing functions.
 
-## Fast lane: finish Ghidra starters
+## Fast lane
 
-1. If `build/match/starters/index.json` is missing (new clone), run
-   `python tools/match_ghidra.py` once (~15 minutes).
-2. `python tools/match.py next --closest` lists functions whose starters are
-   nearest to exact (92 at 90% or better, 259 at 80-90%). The queue starts
-   with FUN_0041a8f0 (97.8%), FUN_00452350 (97.7%) and FUN_0042a450 (97.3%).
-3. `python tools/match.py new 0x<va>` copies the starter; `diff` until EXACT.
-   Typical fixes are in "Fixing Ghidra starters" in `docs/MATCHING.md`:
-   dropped dead stores, copy-propagated reloads, comma-initialised `for`
-   loops, merged local arrays, final-case `break` artifacts and comparison or
-   addition expression shaping. Delete Ghidra-derived files that stay partial
-   after ten attempts; commit only EXACT ones.
-4. Run several workers in parallel on disjoint `--start` ranges (prompt in
-   `docs/MATCHING.md`); `tools/match.py` is safe for concurrent runs.
-5. When the same fix appears across many functions, add it as a rule in
-   `tools/match_ghidra.py`, check with `--measure`, and rerun the full pass.
-
-## M6 behavioural lane (user-directed earlier)
-
-- Release-timeout FUN_004a8f30 composition, registration focus/restore via
-  FUN_004f50e0 and FUN_004f81f0 are integrated in `src/game/`.
-- Next M6 candidate: FUN_004f5250 release internals (FUN_0044e090 selects
-  stock object 0x00717604, deletes the previous object and device context,
-  GlobalFree(record+0x554e), DestroyWindow(record+0x0c), then type dispatch).
-  Write native failing coverage first.
+1. Run `python tools/match.py next --closest`. At handoff it starts with
+   FUN_004108b0 (95.3%), FUN_004cba90 (94.4%), FUN_0045e230 (94.1%),
+   FUN_004940e0 (93.9%) and FUN_00467c90 (93.5%).
+2. `tools/match_tune.py` is the automation lane, but the last 15-function run
+   found no exacts. Use small batches and no more than about `--jobs 4`.
+   Check for duplicate tuner/verify processes before starting another run.
+3. Recent proven manual rewrites worth generalising or looking for first:
+   - reverse an addition operand (`0xdc + local[...]`) when VC++ must load a
+     memory value instead of folding a constant;
+   - add `+ 0` to one side of a comparison when operand order is wrong
+     (`local < DAT + 0` proved FUN_004572b0 exact);
+   - cache repeated global addresses in a temporary after `LoadStringA`;
+   - merge adjacent byte arrays when Ghidra split one contiguous stack buffer.
+4. The last two ideas now have test-first tuner rules:
+   `zero_added_comparison_operands` and `merge_adjacent_byte_arrays`. The
+   prioritiser also recognises constant-address spills. `tests/test_match_tune.py`
+   had 92 passing tests before handoff.
+5. FUN_004f8630 is a partial source, not exact. Its remaining problem is stack
+   slot ordering: the parameter copy lands at `[ebp - 4]` while the oracle puts
+   it at `[ebp - 8]` and the device-context handle at `[ebp - 4]`. Declaration
+   order and block scope did not fix it. Either finish or remove/rework it.
+6. FUN_004e7d60 is also partial, not exact. Try a separate branch temporary
+   copied into the second local before the switch; declaration order alone did
+   not reproduce the oracle's two-slot pattern.
+7. Leave the three pre-existing untracked `analysis/` artifacts uncommitted.
 
 ## Handoff
 
 Run `python tools/verify.py --fast`, refresh PROGRESS.html with
-`python tools/match.py status --progress-html`, replace this file, commit and push;
-leave the three untracked `analysis/` artifacts out.
+`python tools/match.py status --progress-html`, replace this file, commit and push.

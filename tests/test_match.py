@@ -89,6 +89,13 @@ def test_wrong_instruction_is_reported_with_an_instruction_diff(session):
     assert "+ 00401390  mov eax, 2" in result["diff"]
 
 
+def test_control_flow_targets_are_normalised_for_structural_scores():
+    assert match.structural_instruction_text((0, b"", "call 0x004ac150")) == "call <target>"
+    assert match.structural_instruction_text((0, b"", "jne 0x00401390")) == "jne <target>"
+    assert match.structural_instruction_text((0, b"", "cmp eax, 0x10")) == "cmp eax, 0x10"
+    assert match.structural_instruction_text((0, b"", "call dword ptr [0x00720614]")) == "call dword ptr [0x00720614]"
+
+
 def test_reference_to_the_wrong_address_is_a_byte_difference(session):
     code, relocations = object_from_oracle(session, callee_name="_FUN_004ac160")
     result, = session.evaluate_object(build_object(code, relocations, "_FUN_%08x" % VA))
