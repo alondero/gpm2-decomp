@@ -548,3 +548,19 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
 - **Callback functions may need `__stdcall` even when Ghidra omits it**. Hook
   callbacks use callee-popped parameters and return with `ret 0xc`. Unlocked
   `FUN_004f90d0`.
+- **Sparse-switch dispatch is compiler-copied automatically**. When the oracle
+  copies a switch parameter once and then jumps to comparisons at the bottom,
+  write `switch (param)` directly rather than copying the parameter by hand; the
+  compiler itself creates the cached slot. Unlocked `FUN_0044af20`.
+- **A `break` after `return` can be live compiler bytes**. VC2 emits both the
+  return jump and the otherwise unreachable break jump. If the oracle has no
+  trailing default return, let the non-void function fall off the end after the
+  switch. Unlocked `FUN_0041ddc0`.
+- **Signed byte temporaries need explicit character conversion**. When the
+  oracle sign-extends a byte into a dword frame slot, write `(int)(char)byte`;
+  leaving an unsigned byte global uncast zero-extends it. Direct `rand()`
+  expressions avoid unwanted random-result temporaries. Unlocked `FUN_0042be60`.
+- **A bit-feature wrapper can use positive branch layout**. Write the enabled
+  feature body under `(flags & bit) != 0` and the disabled reset under `else`;
+  testing the byte call result directly also removes a padded frame slot.
+  Unlocked `FUN_004b2e70`.
