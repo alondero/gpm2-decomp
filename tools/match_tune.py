@@ -1217,6 +1217,89 @@ def byte_minus_one_literals(source):
     return variants
 
 
+def byte_decrements(source):
+    """Offer direct decrement forms for byte-memory decrement assignments."""
+    variants = {}
+    indexed = re.compile(
+        r"(?m)^(?P<indent>\s+)\(&(?P<name>_?DAT_[0-9a-f]{8})\)\[(?P<index>[^\]]+)\] = "
+        r"\(&(?P=name)\)\[(?P=index)\] \+ -1;"
+    )
+    for found in indexed.finditer(source):
+        indent, name, index = found["indent"], found["name"], found["index"]
+        access = "(&%s)[%s]" % (name, index)
+        for kind, replacement in (("indexed-pre", indent + "--" + access + ";\n"), ("indexed-post", indent + access + "--;\n")):
+            changed = source[:found.start()] + replacement + source[found.end():]
+            variants["byte-decrement-%s-%d" % (kind, len(variants))] = changed
+        if len(variants) >= 8:
+            return variants
+    patterns = [
+        re.compile(r"(?m)^(?P<indent>\s+)\(&(?P<name>_?DAT_[0-9a-f]{8})\)\[0\] = (?P=name) \+ -1;"),
+        re.compile(r"(?m)^(?P<indent>\s+)(?P<name>_?DAT_[0-9a-f]{8}) = (?P=name) \+ -1;"),
+    ]
+    for pattern in patterns:
+        for found in pattern.finditer(source):
+            indent, name = found["indent"], found["name"]
+            for kind, replacement in (("pre", indent + "--" + name + ";\n"), ("post", indent + name + "--;\n")):
+                changed = source[:found.start()] + replacement + source[found.end():]
+                variants["byte-decrement-%s-%d" % (kind, len(variants))] = changed
+            if len(variants) >= 8:
+                return variants
+    return variants
+
+
+def concat31_call_arguments(source):
+    """Drop Ghidra's reconstructed high bytes from CONCAT31 call arguments."""
+    variants = {}
+    positions = [found.start() for found in re.finditer(r"\bCONCAT31\(", source)]
+    replacements = []
+    for position in positions:
+        opening = position + len("CONCAT31")
+        depth = 1
+        comma = None
+        index = opening + 1
+        while index < len(source) and depth:
+            if source[index] == "(":
+                depth += 1
+            elif source[index] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif source[index] == "," and depth == 1:
+                comma = index
+            index += 1
+        if depth or comma is None:
+            continue
+        low = source[comma + 1:index].strip()
+        if not low:
+            continue
+        replacements.append((position, index + 1, low))
+    for number, (start, end, low) in enumerate(replacements[:8]):
+        variants["concat-argument-%d" % number] = source[:start] + low + source[end:]
+    if len(replacements) > 1:
+        changed = source
+        for start, end, low in reversed(replacements):
+            changed = changed[:start] + low + changed[end:]
+        variants["concat-argument-all"] = changed
+    return variants
+
+
+def copy_propagated_zero_parameters(source):
+    """Copy a just-zeroed parameter into the next zeroed parameter."""
+    pattern = re.compile(
+        r"(?m)^(?P<indent>\s+)(?P<first>param_\w+) = 0;\n"
+        r"(?P=indent)(?P<second>param_\w+) = 0;"
+    )
+    variants = {}
+    for found in pattern.finditer(source):
+        replacement = "%s%s = 0;\n%s%s = %s;" % (
+            found["indent"], found["first"], found["indent"], found["second"], found["first"])
+        changed = source[:found.start()] + replacement + source[found.end():]
+        variants["copy-zero-param-%d" % len(variants)] = changed
+        if len(variants) >= 4:
+            break
+    return variants
+
+
 def byte_increments(source):
     """Offer direct increment forms for byte-memory increment assignments."""
     variants = {}
@@ -1759,6 +1842,9 @@ RULES = (
     arithmetic_shapes,
     mask_equality_tests,
     comparison_mask_ternaries,
+    byte_decrements,
+    concat31_call_arguments,
+    copy_propagated_zero_parameters,
     inline_single_use_call_results,
     cache_repeated_parameters,
     split_return_expressions,
@@ -2168,7 +2254,7 @@ def prioritise_variants(variants, diff):
         (first_position(("re:\\bj[a-z]+\\b",)), ("invert-", "remove-empty", "flatten-", "split-conjunction", "direct-return", "case-", "final-switch", "integer-boundary", "nonzero-", "zero-equality", "swap-comparison")),
         (first_position(("imul",)), ("swap-multiply",)),
         (first_position((" xor eax", " inc ")), ("byte-increment",)),
-        (first_position((" add ", " sub ", " lea ")), ("oracle-split", "unit-product", "swap-add", "split-add", "arithmetic-", "global-use", "copy-prop", "cache-global", "move-cached", "zero-index")),
+        (first_position((" add ", " sub ", " lea ", " and ecx", " or eax", " dec eax")), ("byte-decrement", "concat-argument", "inline-call", "copy-zero", "oracle-split", "unit-product", "swap-add", "split-add", "arithmetic-", "global-use", "copy-prop", "cache-global", "move-cached", "zero-index")),
         (first_position((" call ",)), ("inline-call", "cache-param", "fold-call")),
         (first_position((" mov eax, dword ptr",)), ("swap-assignments", "reverse-copy", "flip-copy", "global-use", "copy-prop")),
     ]

@@ -1396,3 +1396,32 @@ def test_oracle_loadstring_temp_rotations_reuse_existing_slots_in_a_new_order():
     assert "LoadStringA(DAT_006f7348,1,&DAT_006dace0,0xff);\n  cc = (int)&DAT_006dace0;\n  FUN_0044e240(0,cc);" in rotated
     assert "LoadStringA(DAT_006f7348,2,&DAT_006dace0,0xff);\n  vv = (int)&DAT_006dace0;\n  FUN_0044e240(0,vv);" in rotated
     assert "  int vv;\n  int ff;\n  int ss;\n  int cc;\n" in rotated
+
+
+def test_byte_decrements_offer_direct_indexed_memory_decrements():
+    from tools.match_tune import byte_decrements
+
+    source = "  (&DAT_0069eb4b)[param_1 * 0xe78] = (&DAT_0069eb4b)[param_1 * 0xe78] + -1;\n"
+    variants = byte_decrements(source)
+    assert any("--(&DAT_0069eb4b)[param_1 * 0xe78];" in variant for variant in variants.values())
+    assert any("(&DAT_0069eb4b)[param_1 * 0xe78]--;" in variant for variant in variants.values())
+
+
+def test_concat31_call_arguments_drop_reconstructed_high_bytes():
+    from tools.match_tune import concat31_call_arguments
+
+    source = """  uVar1 = FUN_004f1c20(CONCAT31((int3)((uint)(param_1 * 0x39e) >> 8),
+                                    (&DAT_0069eb48)[param_1 * 0xe78]));
+"""
+    variants = concat31_call_arguments(source)
+    assert "concat-argument-0" in variants
+    assert "FUN_004f1c20((&DAT_0069eb48)[param_1 * 0xe78])" in variants["concat-argument-0"]
+    assert "CONCAT31" not in variants["concat-argument-0"]
+
+
+def test_copy_propagated_zero_parameters_copy_the_first_zero():
+    from tools.match_tune import copy_propagated_zero_parameters
+
+    source = "  param_7 = 0;\n  param_6 = 0;\n"
+    variants = copy_propagated_zero_parameters(source)
+    assert variants == {"copy-zero-param-0": "  param_7 = 0;\n  param_6 = param_7;\n"}

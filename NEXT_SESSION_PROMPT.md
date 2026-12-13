@@ -1,8 +1,8 @@
 # Next session
 
-Match total: 1057/2277 functions (46.42%; 178,440/1,262,784 game-code bytes,
-14.13%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is FUN_004cbd90 at 90.2%, so keep consuming
+Match total: 1086/2277 functions (47.69%; 187,073/1,262,784 game-code bytes,
+14.81%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the head is FUN_0043c0e0 at 88.3%, so keep consuming
 the closest queue. Read `docs/MATCHING.md` before editing.
 
 ## Environment
@@ -17,24 +17,21 @@ the closest queue. Read `docs/MATCHING.md` before editing.
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced
-   starters include FUN_004cbd90 (90.2%, 1820 bytes), FUN_00427330 (88.7%),
-   FUN_00448020 (88.3%), FUN_0043c0e0 (88.3%), FUN_0041a610 (87.0%) and
-   FUN_0041a750 (87.0%).
-2. Newly exact since the 1,035 checkpoint: FUN_004d7960, FUN_0041a990,
-   FUN_0043bff0, FUN_004533b0, FUN_0040d500, FUN_0044c2b0, FUN_0045ee00,
-   FUN_004158a0, FUN_004462c0, FUN_00460c70, FUN_00461290, FUN_00469e30,
-   FUN_00413280, FUN_00446c30, FUN_004d77a0, FUN_0046aad0, FUN_00472930,
-   FUN_00440140, FUN_004faff0, FUN_00440070, FUN_004b6600 and FUN_004d1630.
-3. `tools/match_tune.py` now prioritises variants from the first instruction
-   difference, widens narrow callee parameters, accepts either byte or structural
-   improvement, and knows interleaved LoadStringA hidden-address temporaries.
-4. Useful manual shapes: write subtraction with a positive product rather than
-   addition with a negative product; preserve folded index offsets as
-   `(base + 2)[index - 2 + record]`; inline repeated `rand()` calls when the
-   oracle has no temporary; rewrite manual `while` bounds as `for` loops.
-5. FUN_0041a610/FUN_0041a750 probes improved to about 90.8% by folding the
-   post-call decrements into assignment expressions, but their accumulation
-   expression shape is still not exact. Probe leftovers are ignored under build/.
+   starters include FUN_0043c0e0 (88.3%), FUN_004244a0 (85.8%),
+   FUN_005048f0 (85.4%), FUN_00411d00 (85.0%), FUN_00453320/FUN_004534a0
+   (84.9%) and FUN_0045c000 (84.8%).
+2. Reusable exact shapes just proven: explicit stack-slot structs/arrays control
+   hidden LoadStringA temporaries and adjacent string buffers; ternary
+   `(cond ? -1 : 0)` reproduces the oracle's `sbb` mask; adding `+ 0` to the
+   right side of a loop bound can force oracle comparison operand order.
+3. The race-commentary composers use `struct { char text[20]; char number[12]; }`
+   so text starts at ebp-0x20 and number at ebp-0xc. Larger switch composers
+   still need the compiler's extra switch-break trampoline shape.
+4. FUN_0043c0e0 improved to 92.2% with a row-cache struct. Remaining shape:
+   write the second range comparison as `(table[i] - 2) > param` and reverse the
+   equality operands so the cached row is loaded before comparing the global.
+5. FUN_004b7db0/FUN_004b7e50 need preincremented parameters; FUN_004b8150 needs
+   the decrement after `strcpy`, immediately before `_itoa`.
 6. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
 7. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
 

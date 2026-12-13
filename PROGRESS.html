@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1057 of 2277 functions</strong> (14.13% of game code bytes); 1066 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1086 of 2277 functions</strong> (14.81% of game code bytes); 1095 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,057 / 2,277</strong>functions byte-exact<br><span class="meta">46.42% of oracle game functions</span><div class="bar"><div class="fill" style="width:46.42%"></div></div></div>
-  <div class="metric"><strong>178,440 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">14.13% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:14.13%"></div></div></div>
-  <div class="metric"><strong>1,211</strong>functions with no source yet</div>
+  <div class="metric"><strong>1,086 / 2,277</strong>functions byte-exact<br><span class="meta">47.69% of oracle game functions</span><div class="bar"><div class="fill" style="width:47.69%"></div></div></div>
+  <div class="metric"><strong>187,073 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">14.81% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:14.81%"></div></div></div>
+  <div class="metric"><strong>1,182</strong>functions with no source yet</div>
   <div class="metric"><strong>9</strong>parked partial functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - close-queue matching reaches 1,057 exact (2026-12-13)</h2>
-<p>The byte-exact total is now <strong>1,057/2,277 functions (46.42%)</strong>, covering <strong>178,440/1,262,784 game-code bytes (14.13%)</strong>. The newest matches are menu, table, driver, sound and file-output routines; they were unlocked by oracle-guided hidden string temporaries, callee and extern width corrections, loop restructuring, inline random calls and preserving address arithmetic that Ghidra had folded.</p>
-<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is still about 90.2%, so the target remains open.</p>
+<h2>Latest update - close-queue matching reaches 1,086 exact (2026-12-13)</h2>
+<p>The byte-exact total is now <strong>1,086/2,277 functions (47.69%)</strong>, covering <strong>187,073/1,262,784 game-code bytes (14.81%)</strong>. This batch added 29 routines, including the 1,820-byte byte-memory decrement function, the 756-byte menu-row output routine and fifteen race-commentary sound composers. Explicit stack-slot structs and arrays were the key repeatable shape for hidden LoadStringA results and adjacent string buffers.</p>
+<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is FUN_0043c0e0 at about 88.3%, so the target remains open.</p>
 </div>
 
 <div class="position">
@@ -64,7 +64,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M6 — standalone faithful game</strong>, closing behavioral race-shell integration seams. Milestone M7 byte matching remains the long-term measurement lane.</li>
 <li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven; data layout and linking have not started.</li>
 <li><strong>Fastest lane (2026-12-12):</strong> Ghidra starters make byte matching far cheaper per function: <code>python tools/match.py next --closest</code> lists 92 functions whose starters already score 90% or better, and 259 more at 80-90%.</li>
-<li><strong>Why the two percentages differ:</strong> many early matches were small helper functions, so 46.42% of functions are exact and they cover 14.13% of code bytes. Large functions are now deliberately preferred.</li>
+<li><strong>Why the two percentages differ:</strong> many early matches were small helper functions, so 47.69% of functions are exact and they cover 14.81% of code bytes. Large functions are now deliberately preferred.</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> is active in the current lane. Its bootable shell remains valuable reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
