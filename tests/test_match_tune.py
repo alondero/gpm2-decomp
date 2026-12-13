@@ -1645,3 +1645,34 @@ def test_sparse_switch_chain_rewrites_repeated_equality_ifs():
     assert "case 2:\n    y = 4;\n    break;" in out
     assert "else if" not in out
 
+
+
+def test_loadstring_address_slots_materialise_cached_buffer_pointers():
+    from tools.match_tune import loadstring_address_slots
+
+    source = """void f(void)
+{
+  LoadStringA(h,1,&DAT_006dace0,0xff);
+  draw(&DAT_006dace0,1,2,0);
+  if (mode == 5) {
+    LoadStringA(h,2,&DAT_006dace0,0xff);
+    draw(&DAT_006dace0,3,2,0);
+  }
+  else {
+    LoadStringA(h,3,&DAT_006dace0,0xff);
+    draw(&DAT_006dace0,3,2,0);
+  }
+  LoadStringA(h,4,&DAT_006dace0,0xff);
+  draw(&DAT_006dace0,4,2,0);
+}
+"""
+    variants = loadstring_address_slots(source)
+    assert "loadstring-slots-forward" in variants
+    out = variants["loadstring-slots-forward"]
+    assert "struct {" in out
+    assert "char *slot0;" in out
+    assert "s.slot0 = &DAT_006dace0;" in out
+    assert "draw(s.slot0,1,2,0);" in out
+    assert "draw(&DAT_006dace0" not in out
+    reverse = variants["loadstring-slots-reverse"]
+    assert reverse.index("char *slot3;") < reverse.index("char *slot0;")

@@ -1472,6 +1472,78 @@ def frame_ordering_structs(source):
     return variants
 
 
+LOADSTRING_LINE = re.compile(
+    r"^(?P<indent>\s*)LoadStringA\([^\n]*?&(?P<buf>_?DAT_[0-9a-f]{8})[^\n]*\);\s*$"
+)
+
+
+def loadstring_address_slots(source):
+    """Materialise repeated LoadString buffer addresses as ordered pointer slots."""
+    if "s.slot" in source or source.count("LoadStringA(") < 3:
+        return {}
+    lines = source.splitlines(True)
+    load_positions = []
+    buffers = {}
+    for index, line in enumerate(lines):
+        found = LOADSTRING_LINE.match(line)
+        if found:
+            load_positions.append(index)
+            buffers[index] = found["buf"]
+    if len(load_positions) < 3:
+        return {}
+
+    uses = {}
+    use_positions = {}
+    for number, position in enumerate(load_positions):
+        end = load_positions[number + 1] if number + 1 < len(load_positions) else len(lines)
+        buffer_name = buffers[position]
+        for use_position in range(position + 1, end):
+            line = lines[use_position]
+            if "&" + buffer_name in line and "LoadStringA(" not in line:
+                uses[position] = (use_position, buffer_name)
+                use_positions[use_position] = position
+                break
+    if len(uses) < 3:
+        return {}
+
+    slot_names = {}
+    for number, position in enumerate(sorted(uses)):
+        slot_names[position] = "slot%d" % number
+
+    def build(reverse):
+        output = []
+        inserted = False
+        for index, line in enumerate(lines):
+            if index in use_positions:
+                load_position = use_positions[index]
+                buffer_name = uses[load_position][1]
+                line = line.replace("&" + buffer_name, "s." + slot_names[load_position], 1)
+            output.append(line)
+            if not inserted and line.strip() == "{":
+                ordered = [slot_names[pos] for pos in sorted(slot_names)]
+                if reverse:
+                    ordered.reverse()
+                fields = "".join("    char *%s;\n" % name for name in ordered)
+                output.append("  struct {\n" + fields + "  } s;\n")
+                inserted = True
+            if index in uses:
+                buffer_name = uses[index][1]
+                indent = LOADSTRING_LINE.match(lines[index])["indent"]
+                output.append(indent + "s." + slot_names[index] + " = &" + buffer_name + ";\n")
+        if not inserted:
+            return source
+        return "".join(output)
+
+    forward = build(False)
+    reverse = build(True)
+    variants = {}
+    if forward != source:
+        variants["loadstring-slots-forward"] = forward
+    if reverse != source:
+        variants["loadstring-slots-reverse"] = reverse
+    return variants
+
+
 def byte_minus_one_literals(source):
     """Spell byte negative-one comparisons as their unsigned byte boundary value."""
     variants = {}
@@ -2062,6 +2134,7 @@ RULES = (
     local_type_widths,
     reorder_local_declarations,
     frame_ordering_structs,
+    loadstring_address_slots,
     volatile_single_use_locals,
     split_constant_address_locals,
     byte_minus_one_literals,
