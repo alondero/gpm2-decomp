@@ -1,25 +1,25 @@
 # Next session
 
-Match total: 1031/2277 functions (45.28%; 170,426/1,262,784 game-code bytes,
-13.50%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is FUN_00454370 at 89.2%, so keep consuming
+Match total: 1035/2277 functions (45.45%; 171,487/1,262,784 game-code bytes,
+13.58%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the head is FUN_004d7960 at 88.7%, so keep consuming
 the closest queue. Read `docs/MATCHING.md` before editing.
 
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced
-   starters include FUN_00454370 (89.2%), FUN_00473290 (89.2%),
-   FUN_0040dea0 (89.0%), FUN_004cfe70 (88.9%) and FUN_004d7960 (88.7%).
-2. Newly proven exact since the 1,024 checkpoint: FUN_00473900,
-   FUN_00416f20, FUN_0045a1d0, FUN_004cd1d0, FUN_00453db0, FUN_004f2070
-   and FUN_0041b090.
-3. Useful shapes: record bases often need base-plus-offset split with a real
-   pointer local (FUN_004cd1d0); forcing distinct numeric constant addresses on
-   both sides of a memory addition can preserve oracle operand order
-   (FUN_00473900); terminal switch `break` statements can be real byte
-   differences (FUN_0041b090); DAT_0071760c is a dword in FUN_0041b090.
-4. Hash-name placement remains important. FUN_0045a1d0 used pp/mm/jj/ww/tt;
-   adding gg sorted before ww in that symbol set, while tt landed after it.
+   starters include FUN_004d7960 (88.7%), FUN_0041a990 (88.7%),
+   FUN_0043bff0 (88.5%), FUN_004533b0 (88.5%) and FUN_0040d500 (88.5%).
+2. Newly proven exact since the 1,031 checkpoint: FUN_00454370,
+   FUN_00473290, FUN_0040dea0 and FUN_004cfe70.
+3. Useful shapes: use an unsigned-parameter ternary such as
+   `param < 1 ? 4 : 0` for `cmp/sbb/and` carry-mask code; write bit selection
+   as `(((int)(uint)flags >> bit) & 1) == 0 ? a : b` when the oracle uses
+   `sar` plus the same carry idiom; widen narrow callee prototype parameters
+   when the oracle passes a sign-extended dword.
+4. Reusing one oracle local for related values can remove Ghidra temporaries:
+   FUN_00454370 stores the first drawing result back into the vertical-position
+   local before passing it to the second drawing call.
 5. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
 6. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
 
