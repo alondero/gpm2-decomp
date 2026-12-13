@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1123 of 2277 functions</strong> (15.49% of game code bytes); 1132 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1132 of 2277 functions</strong> (15.79% of game code bytes); 1141 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,123 / 2,277</strong>functions byte-exact<br><span class="meta">49.32% of oracle game functions</span><div class="bar"><div class="fill" style="width:49.32%"></div></div></div>
-  <div class="metric"><strong>195,653 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">15.49% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:15.49%"></div></div></div>
-  <div class="metric"><strong>1,145</strong>functions with no source yet</div>
+  <div class="metric"><strong>1,132 / 2,277</strong>functions byte-exact<br><span class="meta">49.71% of oracle game functions</span><div class="bar"><div class="fill" style="width:49.71%"></div></div></div>
+  <div class="metric"><strong>199,371 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">15.79% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:15.79%"></div></div></div>
+  <div class="metric"><strong>1,136</strong>functions with no source yet</div>
   <div class="metric"><strong>9</strong>parked partial functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - close-queue matching reaches 1,123 exact (2026-12-13)</h2>
-<p>The byte-exact total is now <strong>1,123/2,277 functions (49.32%)</strong>, covering <strong>195,653/1,262,784 game-code bytes (15.49%)</strong>. This batch added seventeen interface, markup, driver-age, tooltip and row-formatting routines. The exact-only tuner contributed five matches, while manual probes pinned nested call results, hidden string temporaries and mixed scalar/buffer frame layouts with local structs.</p>
-<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is FUN_004244a0 at about 85.8%, so the target remains open.</p>
+<h2>Latest update - close-queue matching reaches 1,132 exact (2026-12-13)</h2>
+<p>The byte-exact total is now <strong>1,132/2,277 functions (49.71%)</strong>, covering <strong>199,371/1,262,784 game-code bytes (15.79%)</strong>. This batch added nine network-dispatch, communication, menu-row and utility routines, including the 1,008-byte menu output function and the 958-byte network pair dispatcher.</p>
+<p>Next: continue <code>python tools/match.py next --closest</code>; the queue head is FUN_004bf170 at 84.2%, still above the user-requested 80% target.</p>
 </div>
 
 <div class="position">
