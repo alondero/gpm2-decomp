@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>974 of 2277 functions</strong> (11.45% of game code bytes); 984 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>986 of 2277 functions</strong> (11.76% of game code bytes); 995 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>974 / 2,277</strong>functions byte-exact<br><span class="meta">42.78% of oracle game functions</span><div class="bar"><div class="fill" style="width:42.78%"></div></div></div>
-  <div class="metric"><strong>144,585 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">11.45% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:11.45%"></div></div></div>
-  <div class="metric"><strong>1,293</strong>functions with no source yet</div>
-  <div class="metric"><strong>7</strong>parked partial functions</div>
+  <div class="metric"><strong>986 / 2,277</strong>functions byte-exact<br><span class="meta">43.30% of oracle game functions</span><div class="bar"><div class="fill" style="width:43.30%"></div></div></div>
+  <div class="metric"><strong>148,471 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">11.76% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:11.76%"></div></div></div>
+  <div class="metric"><strong>1,279</strong>functions with no source yet</div>
+  <div class="metric"><strong>9</strong>parked partial functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - compiler-shape matching reaches 974 exact (2026-12-13)</h2>
-<p>The byte-exact total is now <strong>974/2,277 functions (42.78%)</strong>, covering <strong>144,585/1,262,784 game-code bytes (11.45%)</strong>. This session proved four close functions exact and added test-first tuner rewrites for zero-added comparison operands, adjacent byte-array merging, and constant-address spill prioritisation.</p>
-<p>Next: continue <code>python tools/match.py next --closest</code> through <code>tools/match_tune.py</code> until the queue head falls below 80%; it is still above that target.</p>
+<h2>Latest update - close-queue matching reaches 986 exact (2026-12-13)</h2>
+<p>The byte-exact total is now <strong>986/2,277 functions (43.30%)</strong>, covering <strong>148,471/1,262,784 game-code bytes (11.76%)</strong>. This session proved twelve close-queue functions exact, including compiler-shape fixes for hidden switch temporaries, scoped local slots, dead returns, switch fallthrough artifacts, and cached string-table addresses.</p>
+<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is still above 92%, so the target remains open.</p>
 <h2>Where we are, in one minute</h2>
 <ul>
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M6 — standalone faithful game</strong>, closing behavioral race-shell integration seams. Milestone M7 byte matching remains the long-term measurement lane.</li>
@@ -131,6 +131,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-13</td><td>Twelve close-queue functions byte-exact through compiler-shape reconstruction; total 986/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Close-queue compiler-shape matching and tuner rules; total 974/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-12</td><td>Automated Ghidra-starter tuner plus manual follow-ups: 137 additional byte-exact functions; total 951/2,277</td></tr>
 <tr><td><code>d9d0c3b</code></td><td>2026-12-12</td><td>Ten close Ghidra starters byte-exact, including large control-value rows and race-screen output; total 814/2,277</td></tr>
