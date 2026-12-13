@@ -41,27 +41,27 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1024 of 2277 functions</strong> (12.90% of game code bytes); 1033 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1031 of 2277 functions</strong> (13.50% of game code bytes); 1040 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,024 / 2,277</strong>functions byte-exact<br><span class="meta">44.97% of oracle game functions</span><div class="bar"><div class="fill" style="width:44.97%"></div></div></div>
-  <div class="metric"><strong>162,912 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">12.90% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:12.90%"></div></div></div>
-  <div class="metric"><strong>1,244</strong>functions with no source yet</div>
+  <div class="metric"><strong>1,031 / 2,277</strong>functions byte-exact<br><span class="meta">45.28% of oracle game functions</span><div class="bar"><div class="fill" style="width:45.28%"></div></div></div>
+  <div class="metric"><strong>170,426 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">13.50% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:13.50%"></div></div></div>
+  <div class="metric"><strong>1,237</strong>functions with no source yet</div>
   <div class="metric"><strong>9</strong>parked partial functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - close-queue matching reaches 1,024 exact (2026-12-13)</h2>
-<p>The byte-exact total is now <strong>1,024/2,277 functions (44.97%)</strong>, covering <strong>162,912/1,262,784 game-code bytes (12.90%)</strong>. The newest matches include two menu-row drawing routines and three larger record/control functions; the remaining differences were mostly hidden compiler temporaries, hash-ordered stack slots, comparison branch polarity and address arithmetic that must stay split.</p>
-<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is still about 90.5%, so the target remains open.</p>
+<h2>Latest update - close-queue matching reaches 1,031 exact (2026-12-13)</h2>
+<p>The byte-exact total is now <strong>1,031/2,277 functions (45.28%)</strong>, covering <strong>170,426/1,262,784 game-code bytes (13.50%)</strong>. The newest matches include large race-screen, network-key, control-pair and record-table routines; the decisive fixes were split base-plus-offset addressing, switch terminal jumps, hash-ordered locals, cursor assignment shape and exact integer widths.</p>
+<p>Next: continue <code>python tools/match.py next --closest</code> until the queue head falls below 80%; the head is still about 89.2%, so the target remains open.</p>
 <h2>Where we are, in one minute</h2>
 <ul>
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M6 — standalone faithful game</strong>, closing behavioral race-shell integration seams. Milestone M7 byte matching remains the long-term measurement lane.</li>
 <li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven; data layout and linking have not started.</li>
 <li><strong>Fastest lane (2026-12-12):</strong> Ghidra starters make byte matching far cheaper per function: <code>python tools/match.py next --closest</code> lists 92 functions whose starters already score 90% or better, and 259 more at 80-90%.</li>
-<li><strong>Why the two percentages differ:</strong> many early matches were small helper functions, so 44.97% of functions are exact and they cover 12.90% of code bytes. Large functions are now deliberately preferred.</li>
+<li><strong>Why the two percentages differ:</strong> many early matches were small helper functions, so 45.28% of functions are exact and they cover 13.50% of code bytes. Large functions are now deliberately preferred.</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> is active in the current lane. Its bootable shell remains valuable reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
@@ -91,7 +91,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <table>
 <tr><th>Phase</th><th>Name</th><th>Status</th><th>Exit criteria</th></tr>
 <tr class="done"><td>1</td><td>Compiler and matcher proof</td><td><span class="badge b-done">complete</span></td><td>Microsoft Visual C++ 2.0 identified; <code>tools/match.py</code> compiles candidate C and compares exact oracle bytes.</td></tr>
-<tr class="active"><td>2</td><td>Per-function byte matching</td><td><span class="badge b-active">active — 1,024/2,277 exact</span></td><td>Every game function in <code>0x00401000</code>-<code>0x00539887</code> has source under <code>src/match/</code> and reports EXACT.</td></tr>
+<tr class="active"><td>2</td><td>Per-function byte matching</td><td><span class="badge b-active">active — 1,031/2,277 exact</span></td><td>Every game function in <code>0x00401000</code>-<code>0x00539887</code> has source under <code>src/match/</code> and reports EXACT.</td></tr>
 <tr class="pending"><td>3</td><td>Initialized data reconstruction</td><td><span class="badge b-pending">pending</span></td><td>Initialized <code>.data</code> contents, ordering and storage layout reproduce the oracle.</td></tr>
 <tr class="pending"><td>4</td><td>Object order and original-linker build</td><td><span class="badge b-pending">pending</span></td><td>Matched objects are ordered and linked with the Visual C++ 2.0 linker.</td></tr>
 <tr class="pending"><td>5</td><td>Whole-image byte comparison</td><td><span class="badge b-pending">pending</span></td><td>The reconstructed executable image matches the oracle, with any unavoidable assembly fragments explicitly bounded.</td></tr>
@@ -121,7 +121,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>What has been done so far</h2>
 <ul>
 <li><strong>Evidence base:</strong> all 2,460 inventory entries byte-pinned; the pinned oracle is stable and the compiler/matcher loop is proven.</li>
-<li><strong>Byte-exact reconstruction:</strong> 1,024 oracle game functions already compile byte-exact with Visual C++ 2.0.</li>
+<li><strong>Byte-exact reconstruction:</strong> 1,031 oracle game functions already compile byte-exact with Visual C++ 2.0.</li>
 <li><strong>Compiler-shape knowledge:</strong> the project has a large catalog of proven Visual C++ 2.0 code-generation shapes in <code>docs/MATCHING.md</code>, including switches, jumps, indexing, comparisons, structure copies and dead-code artifacts.</li>
 <li><strong>Bootable shell:</strong> genuine boot order, career-options flow, Quick Start panels, main-interface toolbar, race-weekend paths, control system depth, qualifying ordering and many race/message/media slices are integrated as behavioral evidence.</li>
 <li><strong>Career and race reconstruction:</strong> finance, contracts, driver/team state, development, qualifying and large parts of race movement, incidents, pit behavior and message production are reconstructed in the behavioral track.</li>
@@ -131,6 +131,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-13</td><td>Seven close-queue functions byte-exact including large race/control/network rows; total 1,031/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Five close-queue functions byte-exact through hidden temporary and control-flow shaping; total 1,024/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Three large close-queue functions byte-exact, including network leaf initialization; total 1,019/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Ten close-queue functions byte-exact plus unit-product tuner rule; total 1,016/2,277</td></tr>

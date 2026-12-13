@@ -1,24 +1,25 @@
 # Next session
 
-Match total: 1024/2277 functions (44.97%; 162,912/1,262,784 game-code bytes,
-12.90%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is FUN_00473900 at 90.5%, so keep consuming
+Match total: 1031/2277 functions (45.28%; 170,426/1,262,784 game-code bytes,
+13.50%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the head is FUN_00454370 at 89.2%, so keep consuming
 the closest queue. Read `docs/MATCHING.md` before editing.
 
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced
-   starters include FUN_00473900 (90.5%), FUN_00416f20 (90.4%),
-   FUN_0045a1d0 (89.9%), FUN_004cd1d0 (89.9%) and FUN_00453db0 (89.7%).
-2. Newly proven exact since the 1,019 checkpoint: FUN_004c1130,
-   FUN_0040e920, FUN_004f7d80, FUN_0043f200 and FUN_00458d90.
-3. Useful shapes: FUN_0043f200 and FUN_00458d90 needed explicit string-address
-   spill locals after LoadStringA; FUN_00458d90 also used a positive empty-then
-   if/else to preserve the skip-over-select branch layout. FUN_0043f200 used
-   hash-palette names `pp` (100-byte buffer), `mm` (loop counter) and `jj`
-   (string pointer), letting the hidden switch temporary land below them.
-4. tools/match_tune.py has additive unit-product and other compiler-shape
-   rewrites, but manual compiler-shape work remains the primary lane.
+   starters include FUN_00454370 (89.2%), FUN_00473290 (89.2%),
+   FUN_0040dea0 (89.0%), FUN_004cfe70 (88.9%) and FUN_004d7960 (88.7%).
+2. Newly proven exact since the 1,024 checkpoint: FUN_00473900,
+   FUN_00416f20, FUN_0045a1d0, FUN_004cd1d0, FUN_00453db0, FUN_004f2070
+   and FUN_0041b090.
+3. Useful shapes: record bases often need base-plus-offset split with a real
+   pointer local (FUN_004cd1d0); forcing distinct numeric constant addresses on
+   both sides of a memory addition can preserve oracle operand order
+   (FUN_00473900); terminal switch `break` statements can be real byte
+   differences (FUN_0041b090); DAT_0071760c is a dword in FUN_0041b090.
+4. Hash-name placement remains important. FUN_0045a1d0 used pp/mm/jj/ww/tt;
+   adding gg sorted before ww in that symbol set, while tt landed after it.
 5. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
 6. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
 
