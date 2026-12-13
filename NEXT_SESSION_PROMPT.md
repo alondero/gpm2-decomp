@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1262/2277 functions (55.42%; 242,743/1,262,784 game-code bytes, 19.22%).
+Match total: 1272/2277 functions (55.86%; 245,228/1,262,784 game-code bytes, 19.42%).
 Read `docs/MATCHING.md` before editing. Continue the user's batch loop: tuner over
 70%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
@@ -15,12 +15,15 @@ and commits of 10-20 exact functions.
    repeated blockers; skip them unless new oracle evidence suggests a different rewrite.
 2. Large byte-heavy targets include FUN_00481810 (3,034 bytes, 80.2%),
    FUN_00494890 (2,616, 82.6%), FUN_0042b670 (2,026, 77.3%), FUN_0051eff0
-   (1,262, 81.2%), FUN_0045fc30 (1,270, 76.6%) and FUN_004dc120 (1,229, 76.1%).
-3. Useful new facts: sparse switches copy the parameter themselves and use
-   bottom comparisons; `break` after `return` emits dead-but-real bytes; signed
-   byte temporaries need `(int)(char)`; positive feature-flag layout can avoid
-   inverted outer branches.
-4. Ghidra starters not exact after about ten attempts must be deleted, not parked.
+   (1,262, 81.2%), FUN_0045fc30 (1,270, 77.7%) and FUN_004dc120 (1,229, 76.1%).
+3. Useful new facts: sparse equality chains are now a tuner rule; deliberate
+   switch fallthrough can share trailing calls; modal string addresses often use
+   branch-specific frame slots; parameter slots may be scratch storage; max-clamps
+   can need ternary spelling.
+4. FUN_0045a3c0 reached about 95% but was deleted: remaining work is the oracle's
+   no-op sar/mul/div arithmetic sequence in one table index. FUN_004d1c00 reached
+   about 95% but was deleted: remaining work is parameter multiplication order.
+5. Ghidra starters not exact after about ten attempts must be deleted, not parked.
    The only older parked partial is FUN_0044ac50 (23.5%).
 
 ## Handoff

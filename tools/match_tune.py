@@ -59,6 +59,82 @@ def negative_range_comparisons(source):
     return {"negative-range": changed} if changed != source else {}
 
 
+
+def sparse_switch_chains(source):
+    """Rewrite a repeated equality if/else-if chain as a sparse switch."""
+    lines = source.splitlines(True)
+    variants = {}
+    first_header = re.compile(r"^(?P<indent>\s*)if \((?P<expr>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?) == (?P<value>(?:0x)?[0-9a-fA-F]+|\d+)\) \{\s*$")
+
+    for start, line in enumerate(lines):
+        found = first_header.match(line)
+        if not found:
+            continue
+        indent = found["indent"]
+        expr = found["expr"]
+        cases = []
+        position = start
+        end = None
+        default_body = None
+        valid = True
+
+        while True:
+            if position == start:
+                header = first_header.match(lines[position])
+            else:
+                elif_pattern = re.compile(
+                    r"^" + re.escape(indent) + r"else if \(" + re.escape(expr) +
+                    r" == ((?:0x)?[0-9a-fA-F]+|\d+)\) \{\s*$"
+                )
+                header = elif_pattern.match(lines[position])
+            if not header:
+                valid = False
+                break
+            value = header["value"] if position == start else header.group(1)
+            close = position + 1
+            while close < len(lines) and lines[close] != indent + "}\n":
+                close += 1
+            if close >= len(lines):
+                valid = False
+                break
+            cases.append((value, lines[position + 1:close]))
+
+            next_line = close + 1
+            if next_line < len(lines) and lines[next_line].startswith(indent + "else if (" + expr + " == "):
+                position = next_line
+                continue
+            if next_line < len(lines) and lines[next_line] == indent + "else {\n":
+                default_close = next_line + 1
+                while default_close < len(lines) and lines[default_close] != indent + "}\n":
+                    default_close += 1
+                if default_close >= len(lines):
+                    valid = False
+                    break
+                default_body = lines[next_line + 1:default_close]
+                end = default_close + 1
+            else:
+                end = close + 1
+            break
+
+        if not valid or len(cases) < 2 or end is None:
+            continue
+
+        replacement = [indent + "switch (" + expr + ") {\n"]
+        for value, body in cases:
+            replacement.append(indent + "case " + value + ":\n")
+            replacement.extend(body)
+            replacement.append(indent + "  break;\n")
+        if default_body is not None:
+            replacement.append(indent + "default:\n")
+            replacement.extend(default_body)
+            replacement.append(indent + "  break;\n")
+        replacement.append(indent + "}\n")
+        changed = lines[:start] + replacement + lines[end:]
+        variants["sparse-switch-chain-%d" % len(variants)] = "".join(changed)
+        if len(variants) >= 4:
+            break
+    return variants
+
 def final_switch_break(source):
     """Add a terminal `break` to the last switch case when Ghidra omitted it."""
     switch_at = source.rfind("switch")
@@ -2026,6 +2102,7 @@ RULES = (
     nonzero_byte_tests,
     nonzero_numeric_tests,
     zero_equality_tests,
+    sparse_switch_chains,
     final_switch_break,
     hoist_case_before_default,
     swap_adjacent_case_blocks,

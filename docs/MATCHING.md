@@ -564,3 +564,7 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
   feature body under `(flags & bit) != 0` and the disabled reset under `else`;
   testing the byte call result directly also removes a padded frame slot.
   Unlocked `FUN_004b2e70`.
+- **Sparse equality chains can be rewritten as switches automatically**. The tuner now offers `sparse-switch-chain`; case order and deliberate fallthrough still matter. Shared trailing calls may physically live in a later case reached by fallthrough. Unlocked `FUN_004193c0`, `FUN_0043fad0` and `FUN_00472f60`.
+- **Modal message frames cache loaded string addresses**. Branch-specific pointer slots sit below a 200-byte formatting buffer; pass the cached slot rather than repeating the global. Unlocked `FUN_004654a0`.
+- **Parameter slots can be intentional scratch variables**. Some sound wrappers overwrite a second parameter with a boolean and read an uninitialised frame slot after an API call; preserving those bugs matters. Unlocked `FUN_004b2de0`.
+- **A conditional-expression maximum avoids local rewrites**. When the oracle adjusts only `eax` before storing back to a parameter, write the max as a ternary rather than an if assignment. Unlocked `FUN_004433b0`.

@@ -1617,3 +1617,31 @@ def test_type_creator_frame_uses_text_slot_and_direct_result_test():
     assert "s.text = (undefined4)&DAT_006dace0;" in out
     assert "if (FUN_004f78a0(5,&s.local_14,s.text,0x24" in out
     assert "iVar1" not in out
+
+def test_sparse_switch_chain_rewrites_repeated_equality_ifs():
+    from tools.match_tune import sparse_switch_chains
+
+    source = """void f(int x)
+{
+  int y;
+
+  if (x == 0) {
+    y = 0xb4;
+  }
+  else if (x == 1) {
+    y = 0x18;
+  }
+  else if (x == 2) {
+    y = 4;
+  }
+  g(y);
+}
+"""
+    variants = sparse_switch_chains(source)
+    out = variants["sparse-switch-chain-0"]
+    assert "switch (x) {" in out
+    assert "case 0:\n    y = 0xb4;\n    break;" in out
+    assert "case 1:\n    y = 0x18;\n    break;" in out
+    assert "case 2:\n    y = 4;\n    break;" in out
+    assert "else if" not in out
+
