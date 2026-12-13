@@ -1484,3 +1484,56 @@ def test_even_product_offsets_offer_factored_multiplication():
 
     variants = even_product_factorisation("  x = param_1 * 2 - 15;\n")
     assert any("(param_1 - 8) * 2 + 1" in variant for variant in variants.values())
+
+
+def test_oracle_variants_reintroduce_initialized_constant_scalars():
+    from tools.match_tune import oracle_shape_variants
+
+    source = """void FUN_00401000(void)
+{
+  undefined1 local_pad[4];
+
+  FUN_00402000(0xd6,0x50,0x28,0x10);
+  FUN_00403000(0xd6,0x49,0x28,0x23);
+}
+"""
+    instructions = [
+        (0, b"", "mov dword ptr [ebp - 4], 0xd6"),
+        (1, b"", "mov eax, dword ptr [ebp - 4]"),
+        (2, b"", "ret"),
+    ]
+    variants = oracle_shape_variants(source, instructions)
+    variant = variants["oracle-constant-scalar-0-all"]
+    assert "  int kk;\n" in variant
+    assert "  kk = 0xd6;\n" in variant
+    assert variant.count("kk") >= 4
+    assert "FUN_00402000(kk,0x50,0x28,0x10);" in variant
+    assert "FUN_00403000(kk,0x49,0x28,0x23);" in variant
+    assert "local_pad" not in variant
+
+
+def test_bounded_counter_loop_rewrites_ghidra_infinite_loop_shape():
+    from tools.match_tune import bounded_counter_loops
+
+    source = """int f(int x)
+{
+  int i;
+  
+  i = 0;
+  while( true ) {
+    if (i < 0xd) {
+    }
+    else {
+      return 0xe;
+    }
+    if (x == i) break;
+    i = i + 1;
+  }
+  return i;
+}
+"""
+    variants = bounded_counter_loops(source)
+    assert "bounded-counter-loop" in variants
+    assert "for (i = 0; i < 0xd; i = i + 1) {" in variants["bounded-counter-loop"]
+    assert "if (x == i) {\n      return i;\n    }" in variants["bounded-counter-loop"]
+    assert variants["bounded-counter-loop"].endswith("  return 0xe;\n}\n")

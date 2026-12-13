@@ -502,3 +502,12 @@ Ghidra simplifies; the unoptimised oracle never does. Near-miss starters are usu
 ## What comes after functions
 
 When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`), order the object files by address, and link with the Visual C++ 2.0 linker to reproduce the whole image (roadmap milestone M7). The modern port (M8) compiles the same `src/match/` sources with a current compiler against a replacement platform layer.
+- **Ghidra's guarded infinite counter loop is often a bounded `for` loop**. When
+  the oracle has the normal initializer/increment/condition layout, rewrite
+  `while( true )` plus an empty lower-bound guard and final miss return as a
+  `for`, returning the index directly at the match. The tuner now offers this as
+  `bounded-counter-loop`. Unlocked `FUN_0041d4d0` and `FUN_004f58c0`.
+- **Oracle stack constants can be memory-backed scalars**. When the oracle
+  initialises a small constant in a frame slot and reloads it for drawing or
+  message calls, reintroduce an initialised local rather than repeating the C
+  immediate. The tuner now offers oracle-guided constant-scalar bindings.

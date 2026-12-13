@@ -266,6 +266,39 @@ def nonzero_byte_tests(source):
     return {"nonzero-byte-positive": changed} if changed != source else {}
 
 
+def bounded_counter_loops(source):
+    """Rewrite Ghidra's guarded infinite counter loop as a bounded for-loop."""
+    pattern = re.compile(
+        r"(?P<indent>  )(?P<var>[A-Za-z_]\w*) = 0;\n"
+        r"(?P=indent)while\( true \) \{\n"
+        r"(?P=indent)  if \((?P=var) < (?P<bound>[^)]+)\) \{\n"
+        r"(?P=indent)  \}\n"
+        r"(?P=indent)  else \{\n"
+        r"(?P=indent)    return (?P<miss>[^;]+);\n"
+        r"(?P=indent)  \}\n"
+        r"(?P<body>(?:(?!\n  \}).)*?)"
+        r"(?P=indent)  (?P=var) = (?P=var) \+ 1;\n"
+        r"(?P=indent)\}\n"
+        r"(?P=indent)return (?P=var);\n",
+        re.S,
+    )
+
+    def replace(found):
+        body = found.group("body")
+        if not body.rstrip().endswith("break;"):
+            return found.group(0)
+        body = body.rstrip()[:-len("break;")].rstrip() + " {\n      return " + found.group("var") + ";\n    }\n"
+        return (
+            found.group("indent") + "for (" + found.group("var") + " = 0; " +
+            found.group("var") + " < " + found.group("bound") + "; " +
+            found.group("var") + " = " + found.group("var") + " + 1) {\n" +
+            body + found.group("indent") + "}\n" +
+            found.group("indent") + "return " + found.group("miss") + ";\n"
+        )
+
+    changed = pattern.sub(replace, source, count=1)
+    return {"bounded-counter-loop": changed} if changed != source else {}
+
 def duplicate_loop_initialiser(source):
     """Reinsert stores Ghidra deduplicated from immediately before for-loop headers."""
     lines = source.splitlines(True)
@@ -1908,6 +1941,7 @@ RULES = (
     assigned_global_uses,
     zero_initialised_assignment_updates,
     merge_loop_initialisers,
+    bounded_counter_loops,
     duplicate_loop_initialiser,
     hoist_loop_initialisers,
     signed_local_scalars,
@@ -2237,10 +2271,152 @@ def oracle_loadstring_temp_rotations(source):
     return variants
 
 
+ORACLE_STACK_CONSTANT = re.compile(
+    r"mov dword ptr \[ebp - (0x[0-9a-f]+|[0-9]+)\], (-?(?:0x[0-9a-f]+|[0-9]+))"
+)
+NUMERIC_TOKEN = re.compile(r"(?<![A-Za-z0-9_])(0x[0-9a-fA-F]+|[0-9]+)(?![A-Za-z0-9_])")
+
+
+def numeric_token_value(text):
+    """Parse a decimal or hexadecimal C integer token."""
+    try:
+        return int(text, 0)
+    except ValueError:
+        return None
+
+
+def consume_local_pad(lines, width):
+    """Consume bytes from a top-of-function local_pad declaration, if present."""
+    for index, line in enumerate(lines):
+        found = re.fullmatch(r"  undefined1 local_pad\[([0-9]+)\];\n?", line)
+        if not found:
+            continue
+        size = int(found.group(1))
+        if size < width:
+            return lines
+        changed = lines[:]
+        if size == width:
+            del changed[index]
+        else:
+            ending = "\n" if line.endswith("\n") else ""
+            changed[index] = "  undefined1 local_pad[%d];%s" % (size - width, ending)
+        return changed
+    return lines
+
+
+def introduce_constant_scalar(source, name, literal, spans, replace_all):
+    """Introduce an initialised scalar and rewrite selected literal occurrences."""
+    opening = source.find("\n{\n")
+    if opening < 0:
+        return None
+    body_at = opening + 3
+    body = source[body_at:]
+    pieces = []
+    cursor = 0
+    selected = spans if replace_all else spans[:1]
+    for start, end in selected:
+        pieces.append(body[cursor:start])
+        pieces.append(name)
+        cursor = end
+    pieces.append(body[cursor:])
+    changed = source[:body_at] + "".join(pieces)
+
+    lines = changed.splitlines(True)
+    lines = consume_local_pad(lines, 4)
+    declarations = local_declaration_indices(lines)
+    opening_index = next((index for index, line in enumerate(lines) if line == "{\n"), None)
+    if opening_index is None:
+        return None
+    declaration_at = declarations[-1] + 1 if declarations else opening_index + 1
+    lines.insert(declaration_at, "  int %s;\n" % name)
+
+    statement_at = declaration_at + 1
+    while statement_at < len(lines) and not lines[statement_at].strip():
+        statement_at += 1
+    lines.insert(statement_at, "  %s = %s;\n" % (name, literal))
+    return "".join(lines)
+
+
+def oracle_constant_scalar_bindings(source, instructions):
+    """Reintroduce scalar constants whose oracle form is memory-backed."""
+    constants = []
+    for position, instruction in enumerate(instructions[:32]):
+        found = ORACLE_STACK_CONSTANT.fullmatch(instruction[2])
+        if not found:
+            continue
+        value = int(found.group(2), 0)
+        if value < 2 or value > 0xffff:
+            continue
+        slot = int(found.group(1), 0)
+        slot_pattern = re.compile(
+            r"\[ebp - (?:%s|%d)\]" % (re.escape(hex(slot)), slot)
+        )
+        if not any(slot_pattern.search(later[2]) for later in instructions[position + 1:]):
+            continue
+        if all(existing[1] != value for existing in constants):
+            constants.append((slot, value))
+        if len(constants) >= 4:
+            break
+    if not constants:
+        return {}
+
+    opening = source.find("\n{\n")
+    if opening < 0:
+        return {}
+    body = source[opening + 3:]
+    variants = {}
+    usable_names = [name for name in ("kk", "xx", "hh", "uu") if not re.search(r"\b%s\b" % name, source)]
+    for number, (_, value) in enumerate(constants):
+        matches = []
+        for token in NUMERIC_TOKEN.finditer(body):
+            if numeric_token_value(token.group(1)) == value:
+                matches.append((token.start(), token.end(), token.group(1)))
+        if not matches or number >= len(usable_names):
+            continue
+        name = usable_names[number]
+        literal = matches[0][2]
+        spans = [(start, end) for start, end, _ in matches]
+        for mode in ("first", "all"):
+            if mode == "all" and len(spans) == 1:
+                continue
+            changed = introduce_constant_scalar(source, name, literal, spans, mode == "all")
+            if changed is not None and changed != source:
+                variants["oracle-constant-scalar-%d-%s" % (number, mode)] = changed
+        for occurrence, span in enumerate(spans[:2]):
+            changed = introduce_constant_scalar(source, name, literal, [span], False)
+            if changed is not None and changed != source:
+                variants["oracle-constant-scalar-%d-at-%d" % (number, occurrence)] = changed
+
+    if len(constants) > 1:
+        changed = source
+        used = []
+        for number in reversed(range(min(len(constants), len(usable_names), 3))):
+            value = constants[number][1]
+            opening = changed.find("\n{\n")
+            body = changed[opening + 3:]
+            matches = [
+                (token.start(), token.end(), token.group(1))
+                for token in NUMERIC_TOKEN.finditer(body)
+                if numeric_token_value(token.group(1)) == value
+            ]
+            if not matches:
+                break
+            name = usable_names[number]
+            used.append(name)
+            spans = [(start, end) for start, end, _ in matches]
+            changed = introduce_constant_scalar(changed, name, matches[0][2], spans, True)
+            if changed is None:
+                break
+        if changed and changed != source and len(used) > 1:
+            variants["oracle-constant-scalars-all"] = changed
+    return variants
+
+
 def oracle_shape_variants(source, instructions, generated_alloc=None):
     """Variants inferred from oracle instructions rather than source text alone."""
     variants = oracle_loadstring_address_temps(source, instructions)
     variants.update(oracle_loadstring_temp_rotations(source))
+    variants.update(oracle_constant_scalar_bindings(source, instructions))
     split_count = 0
     for first, second in zip(instructions, instructions[1:]):
         left = re.fullmatch(r"add (e[a-d]x|e[sb]p|e[sd]i), (0x[0-9a-f]+|\d+)", first[2])

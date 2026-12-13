@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1212/2277 functions (53.23%; 228,152/1,262,784 game-code bytes, 18.07%).
+Match total: 1222/2277 functions (53.67%; 233,737/1,262,784 game-code bytes, 18.51%).
 Read `docs/MATCHING.md` before editing. Continue the user's batch loop: tuner over
 70%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
@@ -11,17 +11,18 @@ and commits of 10-20 exact functions.
   fun45c0a0-full-disassembly.txt, mass45c0a0-fragment.c, tail-decode-45c7e9.txt.
 
 ## Fast lane
-1. Closest starters after this batch begin near FUN_00426a70 (963 bytes; previously
-   stuck on the switch-default jump-table target after about ten attempts),
-   FUN_0047df70 (previously stuck on row-stride operand order), FUN_004ebdf0,
-   FUN_00464750, and FUN_00494890.
+1. Closest starters begin near FUN_00426a70 and FUN_0047df70, both documented
+   repeated blockers; skip them unless new oracle evidence suggests a different rewrite.
 2. Large byte-heavy nearby targets include FUN_00494890 (2,616 bytes),
-   FUN_004a2340 (1,925), FUN_0047f9b0 (1,342), FUN_004f7070 (985), and FUN_004ebdf0 (832).
-3. New tuner rules cover explicit frame-ordering structs and factored
-   multiply-plus-offset arithmetic. They already produced FUN_00451620.
-4. Useful manual facts: switch expressions may need an explicit local constant or
-   compiler temporary slot; oracle-only dead result stores and dead control-flow
-   jumps are real byte requirements. See FUN_00440850, FUN_00443340, FUN_004f5810.
+   FUN_004db9d0 (800), FUN_004655a0 (470), FUN_0045a3c0 (692), and FUN_004f7070 (985).
+   FUN_00494890 reached 97.0% but was deleted after the ten-attempt budget; its blockers
+   were switch trampoline/table layout and addition operand order.
+3. New tuner rules cover oracle-guided memory-backed constants and bounded
+   counter-loop reconstruction. Frame-ordering structs and factored even products
+   remain available too.
+4. Useful manual facts: typed `(int)&base + row * stride` indexing can control
+   row/index register order; split result words may need `((undefined2 *)&result)[n]`;
+   sequential table reads sometimes require incrementing the cursor before each read.
 5. Ghidra starters not exact after about ten attempts must be deleted, not parked.
    The only older parked partial is FUN_0044ac50 (23.5%).
 
