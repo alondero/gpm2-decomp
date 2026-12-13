@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // STUCK: oracle emits dead end-of-then jumps after each return-0 in the
 // else-if chain (jmp chain-end unreachable); VC2 prunes them in every
 // structural variant tried (flat chain, nested braces, independent ifs).
@@ -36,11 +36,11 @@ int FUN_00402590(unsigned short param_1, int param_2)
             FUN_00409cf0(1);
             return 0;
         }
-        if (aa[1] == param_1 || ff[1] == param_1) {
+        else if (aa[1] == param_1 || ff[1] == param_1) {
             FUN_00409cf0(2);
             return 0;
         }
-        if (aa[2] == param_1 || ff[2] == param_1) {
+        else if (aa[2] == param_1 || ff[2] == param_1) {
             FUN_00409cf0(3);
             return 0;
         }

@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x004940e0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -59,7 +59,6 @@ undefined4 FUN_0051ef20(int param_1);
 undefined4 FUN_004940e0(unsigned int param_1)
 
 {
-  int uVar2;
   int local_c;
   int local_8;
   
@@ -79,13 +78,13 @@ undefined4 FUN_004940e0(unsigned int param_1)
         local_c = *(byte *)(param_1 * 0x606 + 0x26 + DAT_00638ba8) + 1;
       }
     }
-    if ((*(ushort *)(param_1 * 0x606 + 4 + DAT_00638ba8) & 3) != 0) {
+    if ((*(short *)(param_1 * 0x606 + 4 + DAT_00638ba8) & 3) != 0) {
       FUN_004091c0(local_8,(int)*(short *)(param_1 * 0x606 + DAT_00638ba8),
                    (int)*(short *)(param_1 * 0x606 + 2 + DAT_00638ba8),8,8,&DAT_00638d00);
     }
     else {
       FUN_004091c0(local_8,(int)*(short *)(param_1 * 0x606 + DAT_00638ba8),
-                   (int)*(short *)(param_1 * 0x606 + 2 + DAT_00638ba8),8,8,&DAT_0063c3b0);
+                   (int)*(short *)(param_1 * 0x606 + 2 + DAT_00638ba8),8,8,&DAT_00638d00 + 0x36b0);
     }
     if ((DAT_0066e508 & 0x10) != 0) {
       switch(local_c) {
@@ -118,6 +117,6 @@ undefined4 FUN_004940e0(unsigned int param_1)
     return 1;
   }
   else {
-    uVar2 = 0;
+    return 0;
   }
 }

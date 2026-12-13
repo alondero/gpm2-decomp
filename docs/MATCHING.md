@@ -432,6 +432,28 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   folded away semantically but blocks the undesirable reassociation. Unlocked
   `FUN_004d5190`.
 
+- **Typed table indexing can pin row-stride address order**. When byte-pointer
+  arithmetic such as `*(int *)(base + row * 0xe78 + column * 4)` makes VC2 use
+  the column as the scaled memory operand but the oracle keeps the row stride in
+  the scale-by-four operand, write the access as typed indexing:
+  `((int *)(base + row * 0xe78))[column]` or, when the row factor must stay
+  divided by four, an equivalent nested indexed form. Unlocked `FUN_0047cad0`.
+- **A scalar-only local struct can pin hash-colliding frame slots**. If renaming
+  doubled-letter locals cannot separate two variables, replace the contiguous
+  scalar frame with one struct ordered from the lowest oracle slot upward. This
+  preserves the frame size while making each member's offset explicit. Unlocked
+  `FUN_0047cad0`.
+- **A compound guard plus an explicit loop-exit label can share trampolines**.
+  When nested `if` statements make VC2 create separate end-of-`else` trampolines
+  but the oracle sends every exit to one `jmp return` block, fold the entry
+  tests into one short-circuit guard and use `goto loop_exit` in its `else`,
+  with `loop_exit:` directly on the return. The loop's own end jump remains the
+  loop-back trampoline. Unlocked `FUN_00538e60`.
+- **Even multiplication-plus-offset pairs may be factorable**. When the oracle
+  forms `x * 2 - 15` as `lea eax,[eax*2 - 0x10]; inc eax`, spell the expression
+  as `(x - 8) * 2 + 1` rather than the algebraically flattened form. Unlocked
+  `FUN_004452f0`.
+
 ## Rules
 
 - One function per file, named `src/match/fn_<8 hex digits>.c`, unless functions share a `static` variable.
