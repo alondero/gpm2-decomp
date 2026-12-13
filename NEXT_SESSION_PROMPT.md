@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1202/2277 functions (52.79%; 224,107/1,262,784 game-code bytes, 17.75%).
+Match total: 1212/2277 functions (53.23%; 228,152/1,262,784 game-code bytes, 18.07%).
 Read `docs/MATCHING.md` before editing. Continue the user's batch loop: tuner over
 70%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
@@ -11,15 +11,17 @@ and commits of 10-20 exact functions.
   fun45c0a0-full-disassembly.txt, mass45c0a0-fragment.c, tail-decode-45c7e9.txt.
 
 ## Fast lane
-1. Closest starters after this batch begin at FUN_00426a70 (88.1%, 963 bytes),
-   FUN_00405830 (88.0%, 691), FUN_00455db0 (87.4%, 348), FUN_00440850 (85.9%, 679).
-2. Large byte-heavy nearby targets include FUN_004a2340 (1,925 bytes),
-   FUN_00494890 (2,616), FUN_0047f9b0 (1,342), and FUN_004f7070 (985).
-3. Typed table indexing can pin row-stride scale order; scalar-only local structs
-   can pin hash-colliding frame slots. See the newest MATCHING.md bullets.
-4. Compound guards plus an explicit loop-exit label can share exit trampolines;
-   see FUN_00538e60. Even multiply-plus-offset forms may need factoring; see
-   FUN_004452f0.
+1. Closest starters after this batch begin near FUN_00426a70 (963 bytes; previously
+   stuck on the switch-default jump-table target after about ten attempts),
+   FUN_0047df70 (previously stuck on row-stride operand order), FUN_004ebdf0,
+   FUN_00464750, and FUN_00494890.
+2. Large byte-heavy nearby targets include FUN_00494890 (2,616 bytes),
+   FUN_004a2340 (1,925), FUN_0047f9b0 (1,342), FUN_004f7070 (985), and FUN_004ebdf0 (832).
+3. New tuner rules cover explicit frame-ordering structs and factored
+   multiply-plus-offset arithmetic. They already produced FUN_00451620.
+4. Useful manual facts: switch expressions may need an explicit local constant or
+   compiler temporary slot; oracle-only dead result stores and dead control-flow
+   jumps are real byte requirements. See FUN_00440850, FUN_00443340, FUN_004f5810.
 5. Ghidra starters not exact after about ten attempts must be deleted, not parked.
    The only older parked partial is FUN_0044ac50 (23.5%).
 

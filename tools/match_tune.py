@@ -175,6 +175,60 @@ def arithmetic_shapes(source):
     return variants
 
 
+NESTED_PRODUCT_OFFSET = re.compile(
+    r"\((?P<expr>[^;\n]+?)\s*\*\s*(?P<a>0x[0-9a-f]+|\d+)\s*-\s*(?P<c>0x[0-9a-f]+|\d+)\)\s*\*\s*(?P<b>0x[0-9a-f]+|\d+)"
+)
+DOUBLE_PRODUCT_ODD_OFFSET = re.compile(
+    r"\b(?P<name>[A-Za-z_]\w*)\s*\*\s*2\s*-\s*(?P<c>0x[0-9a-f]+|\d+)"
+)
+
+
+def even_product_factorisation(source):
+    """Offer factored spellings for multiplication-plus-offset arithmetic."""
+    variants = {}
+    for number, found in enumerate(NESTED_PRODUCT_OFFSET.finditer(source)):
+        factor = int(found["a"], 0)
+        offset = int(found["c"], 0)
+        outer = int(found["b"], 0)
+        if factor != offset:
+            continue
+        replacement = "(%s - 1) * %s" % (found["expr"].strip(), str(factor * outer))
+        changed = source[:found.start()] + replacement + source[found.end():]
+        variants["factor-product-offset-%d" % number] = changed
+        if number >= 7:
+            break
+    for number, found in enumerate(DOUBLE_PRODUCT_ODD_OFFSET.finditer(source)):
+        offset = int(found["c"], 0)
+        if offset < 1 or offset % 2 != 1:
+            continue
+        replacement = "(%s - %s) * 2 + 1" % (found["name"], str((offset + 1) // 2))
+        changed = source[:found.start()] + replacement + source[found.end():]
+        variants["factor-double-offset-%d" % number] = changed
+        if number >= 7:
+            break
+    return variants
+
+
+TYPED_WORD_BYTE_ACCESS = re.compile(
+    r"\*\((?P<type>u?int|unsigned int|undefined4) \*\)\((?P<base>&DAT_[0-9a-f]{8}) \+ "
+    r"(?P<row>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?\s*\*\s*(?:0x[0-9a-f]+|[0-9]+)) \+ "
+    r"(?P<index>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?) \* 4\)"
+)
+
+
+def typed_table_indexing(source):
+    """Offer typed word-array indexing for manual byte-offset word-table accesses."""
+    variants = {}
+    for number, found in enumerate(TYPED_WORD_BYTE_ACCESS.finditer(source)):
+        replacement = "((%s *)(%s + %s))[%s]" % (
+            found["type"], found["base"], found["row"], found["index"])
+        changed = source[:found.start()] + replacement + source[found.end():]
+        variants["typed-table-index-%d" % number] = changed
+        if number >= 7:
+            break
+    return variants
+
+
 EXTERN_SCALAR = re.compile(r"^extern (unsigned char|char|unsigned short|short|unsigned int|int) ([A-Za-z_]\w+);$")
 
 
@@ -1200,6 +1254,50 @@ def reorder_local_declarations(source):
     return variants
 
 
+FRAME_DECLARATION = re.compile(
+    r"^  (?P<type>[A-Za-z_]\w*(?: [A-Za-z_]\w*)?)\s+"
+    r"(?P<name>[A-Za-z_]\w*)\s*(?:\[(?P<size>[0-9]+)\])?;\s*$"
+)
+
+
+def frame_ordering_structs(source):
+    """Offer contiguous local frames grouped into explicitly ordered structs."""
+    lines = source.splitlines(True)
+    indices = local_declaration_indices(lines)
+    if len(indices) < 2 or re.search(r"\bstruct\s*\{", source):
+        return {}
+    declarations = []
+    for index in indices:
+        found = FRAME_DECLARATION.match(lines[index])
+        if not found:
+            return {}
+        declarations.append(found)
+    names = [found["name"] for found in declarations]
+    if "s" in names or re.search(r"\bs\s*\.", source):
+        return {}
+    end = indices[-1] + 1
+    prefix = "".join(lines[:indices[0]])
+    suffix = "".join(lines[end:])
+    variants = {}
+
+    def build(order):
+        fields = []
+        for position in order:
+            found = declarations[position]
+            array = "[%s]" % found["size"] if found["size"] else ""
+            fields.append("    %s %s%s;" % (found["type"], found["name"], array))
+        struct = "  struct {\n" + "\n".join(fields) + "\n  } s;\n"
+        body = suffix
+        for name in names:
+            body = re.sub(r"\b%s\b" % re.escape(name), "s." + name, body)
+        return prefix + struct + body
+
+    order = list(range(len(declarations)))
+    variants["frame-struct-forward"] = build(order)
+    variants["frame-struct-reverse"] = build(list(reversed(order)))
+    return variants
+
+
 def byte_minus_one_literals(source):
     """Spell byte negative-one comparisons as their unsigned byte boundary value."""
     variants = {}
@@ -1789,6 +1887,7 @@ def comparison_mask_ternaries(source):
 RULES = (
     local_type_widths,
     reorder_local_declarations,
+    frame_ordering_structs,
     volatile_single_use_locals,
     split_constant_address_locals,
     byte_minus_one_literals,
@@ -1803,6 +1902,8 @@ RULES = (
     additive_operand_swaps,
     additive_unit_products,
     additive_constant_splits,
+    even_product_factorisation,
+    typed_table_indexing,
     adjacent_assignment_swaps,
     assigned_global_uses,
     zero_initialised_assignment_updates,

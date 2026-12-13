@@ -1425,3 +1425,62 @@ def test_copy_propagated_zero_parameters_copy_the_first_zero():
     source = "  param_7 = 0;\n  param_6 = 0;\n"
     variants = copy_propagated_zero_parameters(source)
     assert variants == {"copy-zero-param-0": "  param_7 = 0;\n  param_6 = param_7;\n"}
+
+
+
+
+def test_word_table_byte_offsets_offer_typed_indexing():
+    from tools.match_tune import typed_table_indexing
+
+    source = """  total = *(int *)(&DAT_0069ee24 + param_1 * 0xe78 + local_c * 4);
+"""
+    variants = typed_table_indexing(source)
+    assert "typed-table-index-0" in variants
+    assert "((int *)(&DAT_0069ee24 + param_1 * 0xe78))[local_c]" in variants["typed-table-index-0"]
+
+    unchanged = typed_table_indexing("""  total = ((int *)(&DAT_0069ee24 + param_1 * 0xe78))[local_c];
+""")
+    assert unchanged == {}
+
+
+
+def test_contiguous_local_frames_offer_struct_ordering():
+    from tools.match_tune import frame_ordering_structs
+
+    source = """void FUN_00401000(void)
+{
+  int first;
+  int second;
+  char buffer[8];
+
+  first = second;
+  buffer[0] = first;
+}
+"""
+    variants = frame_ordering_structs(source)
+    assert "frame-struct-forward" in variants
+    forward = variants["frame-struct-forward"]
+    assert """  struct {
+    int first;
+    int second;
+    char buffer[8];
+  } s;
+""" in forward
+    assert "first = second;" not in forward
+    assert "s.first = s.second;" in forward
+    assert "\n  buffer[0]" not in forward
+    assert "s.buffer[0]" in forward
+
+    reverse = variants["frame-struct-reverse"]
+    assert reverse.index("int second;") < reverse.index("int first;")
+
+
+def test_even_product_offsets_offer_factored_multiplication():
+    from tools.match_tune import even_product_factorisation
+
+    source = "  value = ((row + column * 0x10) * 3 - 3) * 2;\n"
+    variants = even_product_factorisation(source)
+    assert any("((row + column * 0x10) - 1) * 6" in variant for variant in variants.values())
+
+    variants = even_product_factorisation("  x = param_1 * 2 - 15;\n")
+    assert any("(param_1 - 8) * 2 + 1" in variant for variant in variants.values())
