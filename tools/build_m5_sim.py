@@ -17,8 +17,8 @@ def build_with_mingw():
     if compiler is None:
         return False
     (ROOT / 'build').mkdir(exist_ok=True)
-    # Keep the generated monolithic test harness out of line; GCC otherwise
-    # merges hundreds of fixtures into one frame and trips over its dense test writes.
+    # Keep test boundaries intact: the fully inlined O2 build of this generated
+    # monolithic harness crashes under MinGW/Wine.
     command = [compiler, '-w', '-O2', '-fno-inline', '-Isrc/game', *M5_SOURCES, '-o', 'build/m5-sim-test.exe']
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
     (ROOT / 'build' / 'build-m5-sim.log').write_text(result.stdout + result.stderr, encoding='utf-8')
