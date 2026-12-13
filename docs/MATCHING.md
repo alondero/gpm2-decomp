@@ -533,3 +533,18 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
   formatting buffer can be contiguous rather than independent variables. The
   first character argument to a `char` callee may compile as a partial-register
   load that reuses unrelated high bits. Unlocked `FUN_004a6290`.
+- **Type-five/six creator frames are packed structs**. The oracle keeps the
+  loaded-string pointer below four rectangle fields and tests the creator result
+  directly in `eax`; the tuner now offers this as `type-creator-frame`.
+  Unlocked `FUN_004f7480` and `FUN_004f7650`.
+- **Use the real Windows `RGB` macro for palette colors**. Open-coded byte
+  concatenation either reorders the color component evaluation or inserts a
+  16-bit mask; `RGB(red,green,blue)` produces the oracle order exactly.
+  Unlocked `FUN_00427b70`.
+- **Variadic event writers should use `stdarg.h`**. `va_start`, `va_arg` and
+  `va_end` reproduce the argument-pointer walk and the final pointer clear. A
+  compound do-while exit can avoid the compiler's inverted `break` trampoline.
+  Unlocked `FUN_004c3c40`.
+- **Callback functions may need `__stdcall` even when Ghidra omits it**. Hook
+  callbacks use callee-popped parameters and return with `ret 0xc`. Unlocked
+  `FUN_004f90d0`.

@@ -1587,3 +1587,33 @@ def test_branching_global_toggle_moves_boolean_recompute_into_branches():
     assert "x = 10;\n    DAT_0069c998 = 0;" in out
     assert "x = 0xe0;\n    DAT_0069c998 = 1;" in out
     assert "(uint)(DAT_0069c998 == 0)" not in out
+
+
+def test_type_creator_frame_uses_text_slot_and_direct_result_test():
+    from tools.match_tune import type_creator_frames
+
+    source = """void f(void)
+{
+  int iVar1;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
+  undefined4 local_8;
+  
+  local_14 = 0x80000000;
+  local_10 = 0x80000000;
+  local_c = 0x13a;
+  local_8 = 0xe2;
+  LoadStringA(DAT_006f7348,0x25f1,&DAT_006dace0,0xff);
+  iVar1 = FUN_004f78a0(5,&local_14,&DAT_006dace0,0x24,FUN_004f7540,FUN_00407550,0);
+  if (iVar1 != 0) {
+    FUN_004126e0();
+  }
+}
+"""
+    variants = type_creator_frames(source)
+    out = variants["type-creator-frame"]
+    assert "undefined4 text;" in out
+    assert "s.text = (undefined4)&DAT_006dace0;" in out
+    assert "if (FUN_004f78a0(5,&s.local_14,s.text,0x24" in out
+    assert "iVar1" not in out

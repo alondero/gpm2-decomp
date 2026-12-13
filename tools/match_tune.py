@@ -322,6 +322,48 @@ def branching_global_toggles(source):
     changed = pattern.sub(replace, source, count=1)
     return {"branching-global-toggle": changed} if changed != source else {}
 
+def type_creator_frames(source):
+    """Rebuild the packed type-creator frame and test the creator result directly."""
+    pattern = re.compile(
+        r"  int iVar1;\n"
+        r"  undefined4 local_14;\n"
+        r"  undefined4 local_10;\n"
+        r"  undefined4 local_c;\n"
+        r"  undefined4 local_8;\n"
+        r"  \n"
+        r"  local_14 = 0x80000000;\n"
+        r"  local_10 = 0x80000000;\n"
+        r"  local_c = 0x13a;\n"
+        r"  local_8 = 0xe2;\n"
+        r"(?P<load>  LoadStringA\([^\n]+\n)"
+        r"  iVar1 = FUN_004f78a0\((?P<args>[^\n]+)\);\n"
+        r"  if \(iVar1 != 0\) \{\n"
+    )
+
+    def replace(found):
+        args = found.group("args").replace("&local_14", "&s.local_14").replace("&DAT_006dace0", "s.text")
+        return (
+            "  struct {\n"
+            "    undefined4 text;\n"
+            "    undefined4 local_14;\n"
+            "    undefined4 local_10;\n"
+            "    undefined4 local_c;\n"
+            "    undefined4 local_8;\n"
+            "  } s;\n"
+            "  \n"
+            "  s.local_14 = 0x80000000;\n"
+            "  s.local_10 = 0x80000000;\n"
+            "  s.local_c = 0x13a;\n"
+            "  s.local_8 = 0xe2;\n"
+            + found.group("load") +
+            "  s.text = (undefined4)&DAT_006dace0;\n"
+            "  if (FUN_004f78a0(%s) != 0) {\n"
+        ) % args
+
+    changed = pattern.sub(replace, source, count=1)
+    return {"type-creator-frame": changed} if changed != source else {}
+
+
 def duplicate_loop_initialiser(source):
     """Reinsert stores Ghidra deduplicated from immediately before for-loop headers."""
     lines = source.splitlines(True)
@@ -1966,6 +2008,7 @@ RULES = (
     merge_loop_initialisers,
     bounded_counter_loops,
     branching_global_toggles,
+    type_creator_frames,
     duplicate_loop_initialiser,
     hoist_loop_initialisers,
     signed_local_scalars,
