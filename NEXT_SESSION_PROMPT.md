@@ -1,41 +1,33 @@
 # Next session
 
-Match total: 1132/2277 functions (49.71%; 199,371/1,262,784 game-code bytes,
-15.79%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is FUN_004bf170 at 84.2%. Read
-`docs/MATCHING.md` before editing.
+Match total: 1178/2277 functions (51.73%; 217,051/1,262,784 game-code bytes, 17.19%).
+The user's closest-queue target is met: `python tools/match.py next --closest` starts
+below 80%, at FUN_00474f00 (79.9%, 954 bytes). Read `docs/MATCHING.md` before editing.
 
 ## Environment
 
-- The repository blueprint installs Linux wine32/binfmt, xorriso, MinGW-w64,
-  Python 3.11 and the hash-checked Visual C++ 2.0 toolchain.
-- In an asset-free Linux checkout, `python tools/match.py check` is compile-only.
-  Do not treat that as byte matching; exactness still requires `GPM2/GPM2.EXE`.
-- MinGW-w64 is only the behavioral shim/boot/native-test fallback. Windows
-  `ctypes` boot-window integration tests still require a Windows Python runtime.
+- Linux blueprint: wine32/binfmt, xorriso, MinGW-w64, Python 3.11 and VC++ 2.0.
+- In an asset-free Linux checkout, `python tools/match.py check` is compile-only;
+  exactness still requires `GPM2/GPM2.EXE`. Windows ctypes boot tests need Windows Python.
 
 ## Fast lane
 
-1. Closest unsourced starters: FUN_004bf170 (84.2%, 477 bytes),
-   FUN_00479850 (84.0%), FUN_00511840 (84.0%), FUN_0043b8a0 (83.9%, 752 bytes),
-   FUN_00450270 (83.8%), FUN_0042b350 (83.7%), FUN_004e2710 (83.6%),
-   FUN_00409cf0 (83.3%) and FUN_00489800 (83.3%).
-2. Newly proven shapes: inline repeated rand() calls instead of compiler-visible
-   temporaries; make result variables int when the oracle returns eax directly;
-   write direct failure returns outside small if/else assignment bodies.
-3. FUN_005048f0's calloc branch only assigns DAT_0057b2ca in the small else;
-   initialization is unconditional. Its event failure branch directly returns 0.
-4. FUN_0043cf50 uses fourteen hidden string-address slots, modelled as
-   `int local_38[14]` with local_38[13] down to local_38[0].
-5. FUN_0046efc0 uses struct { int counter; char data[8]; int unused; }.
-   FUN_00474e00 uses struct { char currency; char pad[3]; char buffer[52]; }.
-6. FUN_004568d0 intentionally round-trips each arithmetic stage through one
-   integer temporary. FUN_00450820 uses while layout plus unsigned 0xfa.
-7. FUN_004e2710 was advanced to 94.3% with an explicit if/return shape; oracle
-   still has one extra dead jump after the return-one branch.
-8. FUN_0042b350 needs direct early returns plus an unsigned sixteen-bit test;
-   the first scripted rewrite was not applied correctly.
-9. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
+1. Closest unsourced starters: FUN_00474f00 (79.9%), FUN_00450380 (79.9%),
+   FUN_0051eff0 (79.8%), FUN_0041fa00 (79.6%), FUN_004cf1e0 (79.6%),
+   FUN_004417d0/FUN_0046ef50/FUN_0042ae80/FUN_00416ce0 (79.5%).
+2. Frame-ordering structs are proven when VC++ 2.0 scrambles scalar slots. Order
+   fields from the lowest oracle slot upward; arrays/explicit padding reproduce gaps.
+3. Compiler-generated switch temporaries are not source locals. Omit them from frame
+   structs so the compiler allocates that slot itself.
+4. For adjacent globals, use base-global-plus-byte-offset when the oracle emits
+   `mov eax, base; add eax, imm`; separate externs/folded constants can collapse it.
+5. Preserve redundant tests, dead locals and un-folded arithmetic visible in the oracle.
+   Equality operand order can sometimes be fixed with `+ 0`; the tuner used
+   `zero-add-comparison-right-0` for FUN_00416930.
+6. FUN_00429910's oracle stride is 0xe78. Record/name bases must stay
+   `DAT_0069eb30 + 0x3b4/0x3c6`, not folded immediates.
+7. Leave these pre-existing untracked analysis/ artifacts uncommitted:
+   fun45c0a0-full-disassembly.txt, mass45c0a0-fragment.c, tail-decode-45c7e9.txt.
 
 ## Handoff
 
