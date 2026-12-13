@@ -650,6 +650,34 @@ def parameter_width_widening(source):
     return variants
 
 
+def callee_parameter_widening(source):
+    """Declare one narrow game-callee parameter at full stack width at a time."""
+    prototype = re.compile(r"^(?P<ret>[A-Za-z_]\w*)\s+(?P<name>FUN_[0-9a-f]{8})\((?P<params>[^;\n]*)\)\s*;\s*$")
+    narrow = {"char", "byte", "undefined1", "unsigned char", "short", "undefined2", "unsigned short", "ushort"}
+    lines = source.splitlines(True)
+    variants = {}
+    for line_index, line in enumerate(lines):
+        found = prototype.match(line)
+        if not found:
+            continue
+        parameters = [item.strip() for item in found.group("params").split(",")]
+        if parameters == [""] or parameters == ["void"]:
+            continue
+        for parameter_index, parameter in enumerate(parameters):
+            parts = parameter.rsplit(" ", 1)
+            if len(parts) != 2 or parts[0] not in narrow:
+                continue
+            widened = parameters[:]
+            widened[parameter_index] = "int " + parts[1]
+            replacement = "%s %s(%s);\n" % (found.group("ret"), found.group("name"), ",".join(widened))
+            changed = lines[:]
+            changed[line_index] = replacement
+            variants["callee-width-%d" % len(variants)] = "".join(changed)
+            if len(variants) >= 8:
+                return variants
+    return variants
+
+
 def split_return_expressions(source):
     """Store a composite return value in a temporary before returning it."""
     variants = {}
@@ -1703,6 +1731,7 @@ RULES = (
     unsigned_byte_casts,
     parameter_sign_flips,
     parameter_width_widening,
+    callee_parameter_widening,
     negative_range_comparisons,
     integer_boundary_comparisons,
     strict_integer_boundaries,
@@ -1771,9 +1800,260 @@ def object_frame_allocation(path, va):
     return None
 
 
+LOADSTRING_CALL = re.compile(
+    r"^(?P<indent>\s*)LoadStringA\([^;\n]*,&(?P<data>_?DAT_[0-9a-f]{8})\s*,\s*0xff\);\s*$"
+)
+ORACLE_LOCAL_ADDRESS_COPY = re.compile(
+    r"mov dword ptr \[ebp - (?:0x[0-9a-f]+|[0-9]+)\], (0x[0-9a-f]+)"
+)
+ADDRESS_TEMP_ASSIGNMENT = re.compile(
+    r"^(?P<indent>\s*)(?P<name>[A-Za-z_]\w*) = \(int\)&(?P<data>_?DAT_[0-9a-f]{8});\s*$"
+)
+
+
+def oracle_loadstring_address_temps(source, instructions):
+    """Interleave the address copies VC++ emits immediately after LoadStringA.
+
+    Ghidra often drops these dead-looking copies even though they occupy real
+    oracle stack slots. The oracle instruction stream tells us how many copies
+    exist and which string buffer each one caches; the exact byte comparison
+    decides which candidate naming order reproduces VC++'s local-slot order.
+    """
+    oracle_addresses = []
+    for first, second in zip(instructions, instructions[1:]):
+        if first[2] != "call dword ptr [0x7208a0]":
+            continue
+        found = ORACLE_LOCAL_ADDRESS_COPY.fullmatch(second[2])
+        if found:
+            oracle_addresses.append(int(found.group(1), 16))
+    if not oracle_addresses:
+        return {}
+
+    lines = source.splitlines(True)
+    loads = []
+    for index, line in enumerate(lines):
+        found = LOADSTRING_CALL.match(line)
+        if found:
+            loads.append((index, found.group("indent"), found.group("data")))
+    if len(loads) < len(oracle_addresses):
+        return {}
+    pairs = []
+    for number, address in enumerate(oracle_addresses):
+        index, indent, data = loads[number]
+        if int(data[-8:], 16) != address:
+            return {}
+        pairs.append((index, indent, data))
+
+    already_interleaved = 0
+    for index, _, data in pairs:
+        following = lines[index + 1] if index + 1 < len(lines) else ""
+        assigned = ADDRESS_TEMP_ASSIGNMENT.match(following)
+        if assigned and assigned.group("data") == data:
+            already_interleaved += 1
+    if already_interleaved == len(pairs):
+        return {}
+
+    data_names = {data for _, _, data in pairs}
+    removals = set()
+    use_replacements = {}
+    reusable_names = []
+    for index, line in enumerate(lines):
+        found = ADDRESS_TEMP_ASSIGNMENT.match(line)
+        if not found or found.group("data") not in data_names:
+            continue
+        name = found.group("name")
+        data = found.group("data")
+        word = re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name))
+        if len(word.findall(source)) != 3:
+            continue
+        for use_index in range(index + 1, len(lines)):
+            if "LoadStringA" in lines[use_index]:
+                continue
+            if word.search(lines[use_index]) and not ADDRESS_TEMP_ASSIGNMENT.match(lines[use_index]):
+                removals.add(index)
+                use_replacements[use_index] = word.sub("&" + data, lines[use_index], count=1)
+                reusable_names.append(name)
+                break
+
+    normalised = []
+    for index, line in enumerate(lines):
+        if index in removals:
+            continue
+        normalised.append(use_replacements.get(index, line))
+    lines = normalised
+
+    loads = []
+    for index, line in enumerate(lines):
+        found = LOADSTRING_CALL.match(line)
+        if found:
+            loads.append((index, found.group("indent"), found.group("data")))
+    if len(loads) < len(oracle_addresses):
+        return {}
+    pairs = []
+    for number, address in enumerate(oracle_addresses):
+        index, indent, data = loads[number]
+        if int(data[-8:], 16) != address:
+            return {}
+        pairs.append((index, indent, data))
+
+    def rewrite(names, remove_pad):
+        work = lines[:]
+
+        for number, (load_index, indent, data) in enumerate(pairs):
+            name = names[number]
+            next_same = len(work)
+            for other_index, _, other_data in pairs[number + 1:]:
+                if other_data == data:
+                    next_same = other_index
+                    break
+            direct = re.compile(r"&%s\b" % re.escape(data))
+            for use_index in range(load_index + 1, next_same):
+                if "LoadStringA" in work[use_index] or ADDRESS_TEMP_ASSIGNMENT.match(work[use_index]):
+                    continue
+                if direct.search(work[use_index]):
+                    work[use_index] = direct.sub(name, work[use_index], count=1)
+                    break
+
+        if remove_pad:
+            needed = len(pairs) * 4
+            filtered = []
+            removed = 0
+            for line in work:
+                pad = re.match(r"^  undefined1 local_pad\[([0-9]+)\];\n$", line)
+                if pad and removed < needed:
+                    size = int(pad.group(1))
+                    if removed + size <= needed:
+                        removed += size
+                        continue
+                filtered.append(line)
+            work = filtered
+
+        load_positions = []
+        for index, line in enumerate(work):
+            if LOADSTRING_CALL.match(line):
+                load_positions.append(index)
+        if len(load_positions) < len(pairs):
+            return None
+        load_lines = {load_positions[number]: number for number in range(len(pairs))}
+        inserted = []
+        for index, line in enumerate(work):
+            inserted.append(line)
+            if index in load_lines:
+                number = load_lines[index]
+                inserted.append("%s%s = (int)&%s;\n" % (pairs[number][1], names[number], pairs[number][2]))
+        work = inserted
+
+        existing_declarations = set()
+        for line in work:
+            declaration = re.match(r"^  [A-Za-z_]\w*(?: [A-Za-z_]\w*)?[ *]+([A-Za-z_]\w*)(?:\[[^\]]+\])?;\s*$", line)
+            if declaration:
+                existing_declarations.add(declaration.group(1))
+        missing = [name for name in names if name not in existing_declarations]
+        if missing:
+            opening = next((index for index, line in enumerate(work) if line == "{\n"), None)
+            if opening is None:
+                return None
+            insert_at = opening + 1
+            last_declaration = insert_at
+            index = insert_at
+            while index < len(work):
+                line = work[index]
+                if not line.strip():
+                    index += 1
+                    continue
+                if LOCAL_DECLARATION_LINE.match(line):
+                    last_declaration = index + 1
+                    index += 1
+                    continue
+                break
+            declarations = ["  int %s;\n" % name for name in missing]
+            work = work[:last_declaration] + declarations + work[last_declaration:]
+        return "".join(work)
+
+    palettes = (
+        ("late", ("ff", "ss", "cc", "cccc", "ccccc", "cccccc")),
+        ("later", ("vv", "ff", "ss", "cc", "cccc", "ccccc")),
+        ("middle", ("ii", "vv", "ff", "ss", "cc", "cccc")),
+        ("early", ("pp", "mm", "jj", "ww", "gg", "tt")),
+        ("early-middle", ("mm", "jj", "ww", "gg", "tt", "dd")),
+    )
+    count = len(pairs)
+    variants = {}
+    pad_present = re.search(r"(?m)^  undefined1 local_pad\[[0-9]+\];$", source) is not None
+    pad_choices = (True, False) if pad_present else (False,)
+    for remove_pad in pad_choices:
+        for label, palette in palettes:
+            if len(palette) < count:
+                continue
+            if reusable_names:
+                names = [reusable_names[0]] + list(palette[:count - 1])
+                suffix = "reuse-" + label
+            else:
+                names = list(palette[:count])
+                suffix = label
+            if len(set(names)) != len(names):
+                continue
+            changed = rewrite(names, remove_pad)
+            if changed is not None and changed != source:
+                key = "loadstring-address-temps-%s%s" % (suffix, "-keep-pad" if remove_pad is False and pad_present else "")
+                variants[key] = changed
+    return variants
+
+
+def oracle_loadstring_temp_rotations(source):
+    """Rotate cached string-address variable uses without changing declarations."""
+    lines = source.splitlines(True)
+    pairs = []
+    for index, line in enumerate(lines[:-1]):
+        load = LOADSTRING_CALL.match(line)
+        assigned = ADDRESS_TEMP_ASSIGNMENT.match(lines[index + 1])
+        if load and assigned and load.group("data") == assigned.group("data"):
+            pairs.append((index, index + 1, assigned.group("name")))
+    generated_names = {
+        "ff", "ss", "cc", "cccc", "ccccc", "cccccc",
+        "vv", "ii", "pp", "mm", "jj", "ww", "gg", "tt", "dd", "qq",
+        "aa", "nn", "kk", "xx", "hh", "uu", "ee", "rr", "bb", "oo", "ll",
+    }
+    pairs = [pair for pair in pairs if pair[2] in generated_names]
+    if len(pairs) < 2:
+        return {}
+    names = [name for _, _, name in pairs]
+    if len(set(names)) != len(names):
+        return {}
+    for name in names:
+        word = re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name))
+        if len(word.findall(source)) != 3:
+            return {}
+
+    variants = {}
+    count = len(pairs)
+    for rotation in range(1, count):
+        rotated_names = names[-rotation:] + names[:-rotation]
+        work = lines[:]
+        for number, (load_index, assignment_index, old_name) in enumerate(pairs):
+            new_name = rotated_names[number]
+            assigned = ADDRESS_TEMP_ASSIGNMENT.match(work[assignment_index])
+            work[assignment_index] = "%s%s = (int)&%s;%s" % (
+                assigned.group("indent"), new_name, assigned.group("data"),
+                "\n" if lines[assignment_index].endswith("\n") else "",
+            )
+            end = pairs[number + 1][0] if number + 1 < count else len(work)
+            word = re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(old_name))
+            for use_index in range(assignment_index + 1, end):
+                if "LoadStringA" in work[use_index] or ADDRESS_TEMP_ASSIGNMENT.match(work[use_index]):
+                    continue
+                if word.search(work[use_index]):
+                    work[use_index] = word.sub(new_name, work[use_index])
+        changed = "".join(work)
+        if changed != source:
+            variants["loadstring-temp-rotate-right-%d" % rotation] = changed
+    return variants
+
+
 def oracle_shape_variants(source, instructions, generated_alloc=None):
     """Variants inferred from oracle instructions rather than source text alone."""
-    variants = {}
+    variants = oracle_loadstring_address_temps(source, instructions)
+    variants.update(oracle_loadstring_temp_rotations(source))
     split_count = 0
     for first, second in zip(instructions, instructions[1:]):
         left = re.fullmatch(r"add (e[a-d]x|e[sb]p|e[sd]i), (0x[0-9a-f]+|\d+)", first[2])
@@ -1881,10 +2161,10 @@ def prioritise_variants(variants, diff):
         return text.rfind("\n", 0, first) + 1
 
     feature_groups = [
-        (first_position((r"re:mov dword ptr \[ebp[^\n]*0x[0-9a-f]{6}",)), ("cache-global", "move-cached", "split-address", "volatile-local", "oracle-frame", "local-order", "local-pad")),
+        (first_position((r"re:mov dword ptr \[ebp[^\n]*0x[0-9a-f]{6}",)), ("loadstring", "cache-global", "move-cached", "split-address", "volatile-local", "oracle-frame", "local-order", "local-pad")),
         (first_position(("sub esp",)), ("oracle-frame", "split-address", "volatile-local", "local-order", "local-pad", "local-type", "inline-call", "remove-dead")),
         (first_position((r"re:\bcmp\b",)), ("zero-add-comparison", "swap-comparison", "integer-boundary", "strict-boundary")),
-        (first_position(("movsx", "movzx", "mov al", "test al", "byte ptr", "word ptr", "dword ptr")), ("local-type", "unsigned-byte", "byte-pointer", "explicit-byte", "short-cast", "remove-narrow", "param-width", "param-sign", "extern-sign", "byte-minus")),
+        (first_position(("movsx", "movzx", "mov al", "test al")), ("extern-sign", "callee-width", "local-type", "unsigned-byte", "byte-pointer", "explicit-byte", "short-cast", "remove-narrow", "param-width", "param-sign", "byte-minus")),
         (first_position(("re:\\bj[a-z]+\\b",)), ("invert-", "remove-empty", "flatten-", "split-conjunction", "direct-return", "case-", "final-switch", "integer-boundary", "nonzero-", "zero-equality", "swap-comparison")),
         (first_position(("imul",)), ("swap-multiply",)),
         (first_position((" xor eax", " inc ")), ("byte-increment",)),
@@ -1897,6 +2177,8 @@ def prioritise_variants(variants, diff):
         families.extend(group)
 
     def rank(name):
+        if name.startswith("loadstring"):
+            return -1
         for position, family in enumerate(families):
             if name.startswith(family):
                 return position
@@ -1956,6 +2238,11 @@ def evaluate_variant_batch(session, candidates, jobs=1, batch_size=200):
         for group_results in pool.map(evaluate, groups):
             results.update(group_results)
     return results
+
+
+def variant_candidate_improvement(raw_score, shape_score, base_raw_score, base_shape_score):
+    """Measure progress in either exact bytes or instruction structure."""
+    return max(raw_score - base_raw_score, shape_score - base_shape_score)
 
 
 def tune(session, targets, rounds=4, write_exact=True, max_variants=16, jobs=1, batch_size=200):
@@ -2037,10 +2324,17 @@ def tune(session, targets, rounds=4, write_exact=True, max_variants=16, jobs=1, 
             grouped.setdefault(candidates[path], []).append((exact_now, shape_score, raw_score, path, error))
         improved = 0
         for va, entries in sorted(grouped.items()):
-            entries.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
-            exact_now, shape_score, raw_score, path, error = entries[0]
             state = states[va]
-            if not exact_now and shape_score <= state["shape_score"]:
+            entries.sort(
+                key=lambda entry: (
+                    entry[0],
+                    variant_candidate_improvement(entry[2], entry[1], state["score"], state["shape_score"]),
+                    entry[2] + entry[1],
+                ),
+                reverse=True,
+            )
+            exact_now, shape_score, raw_score, path, error = entries[0]
+            if not exact_now and variant_candidate_improvement(raw_score, shape_score, state["score"], state["shape_score"]) <= 0:
                 continue
             name, variant = details[path]
             state["source"] = variant

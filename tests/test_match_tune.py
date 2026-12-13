@@ -209,7 +209,7 @@ def test_shape_variants_include_value_used_extern_sign_flips():
 def test_oracle_variants_declare_stdcall_cleanup_parameters():
     from tools.match_tune import oracle_shape_variants
 
-    source = "void FUN_004d6e60(void)\n\n{\n  FUN_other();\n}\n"
+    source = "void FUN_004d6e60(void)\n\n{\n  FUN_00401230();\n}\n"
     variants = oracle_shape_variants(source, [(0, "", "ret 0x10")])
     assert "stdcall-cleanup" in variants
     assert "void __stdcall FUN_004d6e60(int param_1,int param_2,int param_3,int param_4)" in variants["stdcall-cleanup"]
@@ -238,6 +238,42 @@ def test_frame_allocation_reads_vc2_prologue_forms():
     assert frame_allocation(bytes.fromhex("558bec81ecc8000000")) == 200
     assert frame_allocation(bytes.fromhex("558bec83ec08")) == 8
     assert frame_allocation(bytes.fromhex("558bec535657")) == 0
+
+
+def test_oracle_loadstring_address_temps_interleave_copies_after_each_load():
+    from tools.match_tune import oracle_loadstring_address_temps
+
+    source = """void FUN_0040d500(void)
+{
+  undefined1 local_pad[8];
+  char local_d0 [200];
+
+  LoadStringA(DAT_006f7348,0x2522,&DAT_006dace0,0xff);
+  sprintf(local_d0,&DAT_00715928,&DAT_006dace0);
+  LoadStringA(DAT_006f7348,0x2523,&DAT_006dace0,0xff);
+  sprintf(local_d0,&DAT_00715930,&DAT_006dace0);
+}
+"""
+    instructions = [
+        (0, b"", "call dword ptr [0x7208a0]"),
+        (1, b"", "mov dword ptr [ebp - 0xd0], 0x6dace0"),
+        (2, b"", "call dword ptr [0x7208a0]"),
+        (3, b"", "mov dword ptr [ebp - 0xd4], 0x6dace0"),
+    ]
+    variants = oracle_loadstring_address_temps(source, instructions)
+    assert variants
+    assert any(
+        "LoadStringA(DAT_006f7348,0x2522,&DAT_006dace0,0xff);\n  ff = (int)&DAT_006dace0;\n  sprintf(local_d0,&DAT_00715928,ff);" in variant
+        and "LoadStringA(DAT_006f7348,0x2523,&DAT_006dace0,0xff);\n  ss = (int)&DAT_006dace0;\n  sprintf(local_d0,&DAT_00715930,ss);" in variant
+        and "local_pad" not in variant
+        for variant in variants.values()
+    )
+
+    from tools.match_tune import oracle_shape_variants
+
+    assert any(key.startswith("loadstring-address-temps-") for key in oracle_shape_variants(source, instructions))
+
+    assert oracle_loadstring_address_temps(variants["loadstring-address-temps-late"], instructions) == {}
 
 
 def test_nonzero_byte_tests_offer_positive_boundary_form():
@@ -1194,6 +1230,24 @@ def test_prioritise_variants_uses_the_first_compiler_difference_shape():
     ]
     assert list(prioritise_variants(variants, diff))[0] == "zero-add-comparison-right-0"
 
+    variants = {"swap-add-0": "a", "loadstring-address-temps-late": "b", "local-type-0": "c"}
+    assert list(prioritise_variants(variants, diff))[0] == "loadstring-address-temps-late"
+
+
+    variants = {"local-type-0": "a", "zero-add-comparison-left-0": "b", "callee-width-0": "c", "extern-sign-5": "d"}
+    diff = [
+        "- 0045ee54  mov eax, dword ptr [0x69c994]",
+        "- 0045ee59  cmp dword ptr [ebp + 8], eax",
+        "+ 0045ee54  mov eax, dword ptr [ebp + 8]",
+        "+ 0045ee57  cmp dword ptr [0x69c994], eax",
+        "- 0045ee75  movsx eax, byte ptr [0x6dd4f8]",
+        "+ 0045ee76  mov al, byte ptr [0x6dd4f8]",
+    ]
+    ordered = list(prioritise_variants(variants, diff))
+    assert ordered[0] == "zero-add-comparison-left-0"
+    assert ordered.index("extern-sign-5") < ordered.index("local-type-0")
+    assert ordered.index("callee-width-0") < ordered.index("local-type-0")
+
 
 def test_narrowing_cast_removals_offer_one_castless_expression_at_a_time():
     from tools.match_tune import narrowing_cast_removals
@@ -1283,3 +1337,62 @@ def test_additive_unit_products_rewrite_repeated_left_operands_together():
     variants = additive_unit_products(source)
     assert "unit-product-left-0" in variants
     assert "f(x * 1 + y,x * 1 + y,z + x)" in variants["unit-product-left-0"]
+
+
+def test_callee_parameter_widening_offers_full_width_prototypes():
+    from tools.match_tune import callee_parameter_widening
+
+    source = """int FUN_00406de0(undefined4 param_1,int param_2,int param_3,undefined4 param_4,undefined1 param_5);
+int FUN_00401230(byte param_1,short param_2);
+
+void FUN_0045ee00(void)
+{
+  FUN_00406de0(1,2,3,4,5);
+}
+"""
+    variants = callee_parameter_widening(source)
+    assert "callee-width-0" in variants
+    assert "undefined4 param_4,int param_5);" in variants["callee-width-0"]
+    assert "callee-width-1" in variants
+    assert "FUN_00401230(int param_1,short param_2);" in variants["callee-width-1"]
+    assert "callee-width-2" in variants
+    assert "FUN_00401230(byte param_1,int param_2);" in variants["callee-width-2"]
+
+
+def test_variant_candidate_improvement_accepts_either_byte_or_shape_progress():
+    from tools.match_tune import variant_candidate_improvement
+
+    assert variant_candidate_improvement(0.9786, 0.9786, 0.9496, 0.9856) > 0
+    assert variant_candidate_improvement(0.5, 0.98, 0.9, 0.9) > 0
+    assert variant_candidate_improvement(0.9496, 0.9856, 0.9496, 0.9856) == 0
+
+
+def test_oracle_loadstring_temp_rotations_reuse_existing_slots_in_a_new_order():
+    from tools.match_tune import oracle_loadstring_temp_rotations
+
+    source = """void FUN_00413280(void)
+{
+  int vv;
+  int ff;
+  int ss;
+  int cc;
+
+  LoadStringA(DAT_006f7348,1,&DAT_006dace0,0xff);
+  vv = (int)&DAT_006dace0;
+  FUN_0044e240(0,vv);
+  LoadStringA(DAT_006f7348,2,&DAT_006dace0,0xff);
+  ff = (int)&DAT_006dace0;
+  FUN_0044e240(0,ff);
+  LoadStringA(DAT_006f7348,3,&DAT_006dace0,0xff);
+  ss = (int)&DAT_006dace0;
+  FUN_0044e240(0,ss);
+  LoadStringA(DAT_006f7348,4,&DAT_006dace0,0xff);
+  cc = (int)&DAT_006dace0;
+  FUN_0044e240(0,cc);
+}
+"""
+    variants = oracle_loadstring_temp_rotations(source)
+    rotated = variants["loadstring-temp-rotate-right-1"]
+    assert "LoadStringA(DAT_006f7348,1,&DAT_006dace0,0xff);\n  cc = (int)&DAT_006dace0;\n  FUN_0044e240(0,cc);" in rotated
+    assert "LoadStringA(DAT_006f7348,2,&DAT_006dace0,0xff);\n  vv = (int)&DAT_006dace0;\n  FUN_0044e240(0,vv);" in rotated
+    assert "  int vv;\n  int ff;\n  int ss;\n  int cc;\n" in rotated

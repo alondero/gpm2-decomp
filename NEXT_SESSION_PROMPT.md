@@ -1,8 +1,8 @@
 # Next session
 
-Match total: 1035/2277 functions (45.45%; 171,487/1,262,784 game-code bytes,
-13.58%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is FUN_004d7960 at 88.7%, so keep consuming
+Match total: 1057/2277 functions (46.42%; 178,440/1,262,784 game-code bytes,
+14.13%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the head is FUN_004cbd90 at 90.2%, so keep consuming
 the closest queue. Read `docs/MATCHING.md` before editing.
 
 ## Environment
@@ -17,20 +17,26 @@ the closest queue. Read `docs/MATCHING.md` before editing.
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced
-   starters include FUN_004d7960 (88.7%), FUN_0041a990 (88.7%),
-   FUN_0043bff0 (88.5%), FUN_004533b0 (88.5%) and FUN_0040d500 (88.5%).
-2. Newly proven exact since the 1,031 checkpoint: FUN_00454370,
-   FUN_00473290, FUN_0040dea0 and FUN_004cfe70.
-3. Useful shapes: use an unsigned-parameter ternary such as
-   `param < 1 ? 4 : 0` for `cmp/sbb/and` carry-mask code; write bit selection
-   as `(((int)(uint)flags >> bit) & 1) == 0 ? a : b` when the oracle uses
-   `sar` plus the same carry idiom; widen narrow callee prototype parameters
-   when the oracle passes a sign-extended dword.
-4. Reusing one oracle local for related values can remove Ghidra temporaries:
-   FUN_00454370 stores the first drawing result back into the vertical-position
-   local before passing it to the second drawing call.
-5. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
-6. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
+   starters include FUN_004cbd90 (90.2%, 1820 bytes), FUN_00427330 (88.7%),
+   FUN_00448020 (88.3%), FUN_0043c0e0 (88.3%), FUN_0041a610 (87.0%) and
+   FUN_0041a750 (87.0%).
+2. Newly exact since the 1,035 checkpoint: FUN_004d7960, FUN_0041a990,
+   FUN_0043bff0, FUN_004533b0, FUN_0040d500, FUN_0044c2b0, FUN_0045ee00,
+   FUN_004158a0, FUN_004462c0, FUN_00460c70, FUN_00461290, FUN_00469e30,
+   FUN_00413280, FUN_00446c30, FUN_004d77a0, FUN_0046aad0, FUN_00472930,
+   FUN_00440140, FUN_004faff0, FUN_00440070, FUN_004b6600 and FUN_004d1630.
+3. `tools/match_tune.py` now prioritises variants from the first instruction
+   difference, widens narrow callee parameters, accepts either byte or structural
+   improvement, and knows interleaved LoadStringA hidden-address temporaries.
+4. Useful manual shapes: write subtraction with a positive product rather than
+   addition with a negative product; preserve folded index offsets as
+   `(base + 2)[index - 2 + record]`; inline repeated `rand()` calls when the
+   oracle has no temporary; rewrite manual `while` bounds as `for` loops.
+5. FUN_0041a610/FUN_0041a750 probes improved to about 90.8% by folding the
+   post-call decrements into assignment expressions, but their accumulation
+   expression shape is still not exact. Probe leftovers are ignored under build/.
+6. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
+7. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
 
 ## Handoff
 
