@@ -1,8 +1,8 @@
 # Next session
 
-Match total: 1106/2277 functions (48.57%; 191,660/1,262,784 game-code bytes,
-15.18%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is FUN_0043c0e0 at 88.3%, so keep consuming
+Match total: 1123/2277 functions (49.32%; 195,653/1,262,784 game-code bytes,
+15.49%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the head is FUN_004244a0 at 85.8%, so keep consuming
 the closest queue. Read `docs/MATCHING.md` before editing.
 
 ## Environment
@@ -17,24 +17,24 @@ the closest queue. Read `docs/MATCHING.md` before editing.
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced
-   starters include FUN_0043c0e0 (88.3%), FUN_004244a0 (85.8%),
-   FUN_005048f0 (85.4%), the four FUN_004f0ca0-family row drawers (84.7%),
-   FUN_0051ed70 (84.4%), and several 84.2% text/control routines.
-2. Switch composers are solved by `struct { char text[20]; char number[12]; }`,
-   changing the switch input parameter to `char`, and adding both `break` after
-   the final case and an empty `default: break;`. Thirteen exact examples are
-   under `src/match/fn_004b67a0.c` and neighboring files.
-3. FUN_0043c0e0 is at 95.7% in probe `build/probe-work/fn_0043c0e0_guard_normal.c`:
-   its inverse `&&` range guard now matches the oracle control flow. The only
-   real mismatch is equality operand order: oracle loads cached row then
-   `cmp [DAT_0069c994],eax`; VC2 normally canonicalises the reverse. A subtraction
-   comparison reaches 99.1% but emits `sub` instead of `cmp`.
-4. Reusable exact shapes: hidden LoadStringA results often need explicit struct
-   or array slot layouts; preincremented/decremented parameters reproduce direct
-   `inc/dec [ebp+arg]`; positive subtraction bodies with trailing `return 0`
-   reproduce conditional word-subtraction layout.
-5. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
-6. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
+   starters include FUN_004244a0 (85.8%, 958 bytes), FUN_005048f0 (85.4%),
+   FUN_0043cf50 (84.7%, 1008 bytes), FUN_0051ed70 (84.4%), FUN_004bf170 (84.2%),
+   FUN_00479850 (84.0%), FUN_00511840 (84.0%) and FUN_0043b8a0 (83.9%).
+2. The exact-only tuner found FUN_0040a770, FUN_0040e2d0, FUN_004abcf0,
+   FUN_00464920 and FUN_004fb150. A four-round tuner run was still expensive and
+   was stopped; prefer one/two rounds or specific targets when time matters.
+3. Reusable exact shapes newly proven: nest `FUN(..., atoi(...))` or the value
+   call inside `sprintf` when the oracle passes eax without a frame temporary;
+   assign even dead final call results when the oracle stores them; split
+   width arithmetic as `width = measure(...) + 10` then use `width + 2`.
+4. Frame-layout examples: row drawers use struct { hidden; char buffer[232];
+   value; }; FUN_00451410 uses { hidden, width, oldcolor, char buffer[100] };
+   FUN_00476390 uses { ff, vv, x, width, char buffer[152] }.
+5. FUN_00427c90 is exact through `while ((b = *p++) != 0)`, no `else`, and
+   `continue` in the tilde branch. FUN_004112e0 needed an int return plus an
+   explicit if/else to preserve both return trampolines.
+6. FUN_004940e0 and FUN_004452f0 are partial sources, not exact.
+7. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
 
 ## Handoff
 
