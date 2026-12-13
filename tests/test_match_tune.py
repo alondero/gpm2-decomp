@@ -1274,3 +1274,12 @@ def test_power_of_two_masks_do_not_rewrite_call_results():
     from tools.match_tune import mask_equality_tests
 
     assert mask_equality_tests("if (foo(x & 1) != 0) {\n") == {}
+
+
+def test_additive_unit_products_rewrite_repeated_left_operands_together():
+    from tools.match_tune import additive_unit_products
+
+    source = "  f(x + y,x + y,z + x);"
+    variants = additive_unit_products(source)
+    assert "unit-product-left-0" in variants
+    assert "f(x * 1 + y,x * 1 + y,z + x)" in variants["unit-product-left-0"]

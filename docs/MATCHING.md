@@ -188,6 +188,35 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   the base-plus-index address in the `lea` and the byte constant in a separate
   `add`; naming the already-offset global lets the compiler fold both into one
   `lea`. Unlocked `FUN_004752c0`.
+- **Read a global in the operation that mutates its value**. When the oracle
+  reloads a global and emits `or eax, 2` instead of using an immediate `push 2`,
+  pass `DAT_global | 2`; this also preserves the global read even when the
+  variable was just zeroed. Unlocked `FUN_0046f430` and `FUN_0046f490`.
+- **A positive empty-then `if`/`else` can reproduce inverted branch layout**.
+  When the oracle tests a guard with the body in the `else` and an explicit end
+  jump after the body, write `if (guard) {} else { body }` even if earlier
+  forms look semantically simpler. Unlocked `FUN_00481710`.
+- **Write both sides of a boolean return as an `if`/`else`** when the oracle
+  shares the one-result block but aims a final inverse test directly at the
+  zero-result block. `if (cond) return 1; else return 0;` preserved the dead
+  end-of-then jump and exact branch targets for `FUN_0042b2c0`.
+- **A folded `* 1` can control addition operand order**. Writing
+  `param_4 * 1 + param_2` makes the desired left addition operand canonical
+  without changing the arithmetic cost. Unlocked `FUN_0043dc10`.
+- **Cache reused output-string addresses in pointer locals when the oracle
+  spills them**. VC2 may store `&DAT_string` in a stack slot after `LoadStringA`
+  and reload that slot for a following draw call; explicit pointer locals
+  reproduce both the spill and the nested-call argument pre-push shape.
+  Unlocked `FUN_00418f70` and `FUN_0043fa00`.
+- **Merge overlapping Ghidra stack locals into the real object**. If qsort or
+  indexing shows a scalar local is merely the first bytes of a following packed
+  array, delete the scalar and use one correctly sized byte array. This fixes
+  both stack placement and field offsets. Unlocked `FUN_004eff60`.
+- **Remove Ghidra temporaries when the oracle recomputes a call**. If the
+  oracle calls `abs` separately for a comparison and an assignment, write the
+  calls inline rather than caching the result in `iVar`. Avoid an extra cast in
+  the negated assignment when the oracle negates the full `eax` and stores
+  only `ax`. Unlocked `FUN_004d8450`.
 - **goto-skipped dead regions** reproduce unreachable call tails after an
   unconditional jump (`FUN_00475710`, `FUN_004ef0b0`).
 - **`if (0)` still compiles its dead body** while emitting an unconditional

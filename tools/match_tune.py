@@ -1367,6 +1367,26 @@ def additive_operand_swaps(source):
     return variants
 
 
+UNIT_ADDITIVE = re.compile(r"\b([A-Za-z_]\w*)\s*\+\s*([A-Za-z_]\w*)\b")
+
+
+def additive_unit_products(source):
+    """Write repeated simple additions with a folded unit product on the left operand."""
+    variants = {}
+    expressions = []
+    for found in UNIT_ADDITIVE.finditer(source):
+        expression = found.group(0)
+        if expression not in expressions:
+            expressions.append(expression)
+    for number, expression in enumerate(expressions[:8]):
+        found = UNIT_ADDITIVE.fullmatch(expression)
+        replacement = found.group(1) + " * 1 + " + found.group(2)
+        changed = source.replace(expression, replacement)
+        if changed != source:
+            variants["unit-product-left-%d" % number] = changed
+    return variants
+
+
 def additive_constant_splits(source):
     """Reassociate one additive constant across a boundary to tune expression trees."""
     pattern = re.compile(r"(?<![A-Za-z0-9_])([+-])\s*(0x[0-9a-f]+|[1-9][0-9]*)\b")
@@ -1670,6 +1690,7 @@ RULES = (
     comparison_operand_swaps,
     zero_added_comparison_operands,
     additive_operand_swaps,
+    additive_unit_products,
     additive_constant_splits,
     adjacent_assignment_swaps,
     assigned_global_uses,
@@ -1867,7 +1888,7 @@ def prioritise_variants(variants, diff):
         (first_position(("re:\\bj[a-z]+\\b",)), ("invert-", "remove-empty", "flatten-", "split-conjunction", "direct-return", "case-", "final-switch", "integer-boundary", "nonzero-", "zero-equality", "swap-comparison")),
         (first_position(("imul",)), ("swap-multiply",)),
         (first_position((" xor eax", " inc ")), ("byte-increment",)),
-        (first_position((" add ", " sub ", " lea ")), ("oracle-split", "swap-add", "split-add", "arithmetic-", "global-use", "copy-prop", "cache-global", "move-cached", "zero-index")),
+        (first_position((" add ", " sub ", " lea ")), ("oracle-split", "unit-product", "swap-add", "split-add", "arithmetic-", "global-use", "copy-prop", "cache-global", "move-cached", "zero-index")),
         (first_position((" call ",)), ("inline-call", "cache-param", "fold-call")),
         (first_position((" mov eax, dword ptr",)), ("swap-assignments", "reverse-copy", "flip-copy", "global-use", "copy-prop")),
     ]

@@ -1,29 +1,28 @@
 # Next session
 
-Match total: 1006/2277 functions (44.18%; 153,344/1,262,784 game-code bytes,
-12.14%). The user's target remains a `python tools/match.py next --closest`
-queue head below 80%; the head is still above 92%, so keep consuming the
+Match total: 1016/2277 functions (44.62%; 154,964/1,262,784 game-code bytes,
+12.27%). The user's target remains a `python tools/match.py next --closest`
+queue head below 80%; the head is FUN_0043f4c0 at 93.1%, so keep consuming the
 closest queue. Read `docs/MATCHING.md` before editing functions.
 
 ## Fast lane
 
 1. Run `python tools/match.py next --closest`. At handoff the closest unsourced
-   starters include FUN_004af9c0 (92.7%), FUN_0048a090 (92.2%),
-   FUN_004c1130 (91.7%), FUN_0040e920 (91.7%) and FUN_004f7d80 (90.8%).
-2. Newly proven exact since the 986 checkpoint: FUN_004e9dd0, FUN_0040dad0,
-   FUN_00445c10, FUN_00447300, FUN_0049a8f0, FUN_00407cc0, FUN_0049bad0,
-   FUN_00489540, FUN_0044f3c0, FUN_004752c0, FUN_0047a3e0, FUN_004ec420,
-   FUN_0046f7d0, FUN_0046f700, FUN_004088f0, FUN_0042af30, FUN_00446ac0,
-   FUN_00407da0, FUN_004f8b70 and FUN_004dee50.
-3. Newly proven rewrites are documented in docs/MATCHING.md: use equality with
-   a power-of-two mask for direct memory bit tests; use a negated whole-
-   condition if/else for inverted boolean tails; use explicit goto loop shape
-   when body/condition physical order is wrong; split global base and byte
-   constants when the oracle emits lea then add.
-4. tools/match_tune.py now has a power-of-two mask-equality rewrite, including
-   indexed memory expressions, with tests. Two automated 120-target tuner runs
-   were stopped for verification after limited progress; the first completed
-   round 1 with 26 improved starters and one exact (FUN_00407cc0).
+   starters include FUN_0043f4c0 (93.1%), FUN_004af9c0 (92.7%),
+   FUN_0048a090 (92.2%), FUN_004c1130 (91.7%) and FUN_0040e920 (91.7%).
+2. Newly proven exact since the 1,006 checkpoint: FUN_0046f430,
+   FUN_0046f490, FUN_00481710, FUN_0042a010, FUN_0043dc10,
+   FUN_00418f70, FUN_0042b2c0, FUN_0043fa00, FUN_004eff60 and
+   FUN_004d8450.
+3. Newly proven rewrites are documented in docs/MATCHING.md: reread a global
+   with `DAT | 2`; use a positive empty-then if/else for inverted guard
+   layout; write boolean returns as full if/else; use `x * 1 + y` to control
+   addition operand order; cache spilled string addresses in pointer locals;
+   merge overlapping Ghidra stack locals; remove recomputed-call temporaries.
+4. tools/match_tune.py now has an additive unit-product rewrite with tests.
+   Targeted automated tuner runs remain weak: one ten-target rerun produced
+   no exact and no improved starters, so manual compiler-shape work is still
+   the primary lane.
 5. FUN_004940e0 and FUN_004452f0 are partial sources, not exact. Do not treat
    them as proof; either finish them or replace them with better starters.
 6. Leave the three pre-existing untracked analysis/ artifacts uncommitted.
