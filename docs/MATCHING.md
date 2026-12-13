@@ -96,7 +96,8 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   (first name gets `ebp-4`, next `ebp-8`, and so on). The ordering can shift with
   the total symbol set, so verify against the object - but picking names in palette
   order to match oracle slots works and turned several multi-local functions from
-  hopeless to near-exact in one step.
+  hopeless to near-exact in one step. It completed the 2,229-byte
+  `FUN_0048a090`.
 - A struct local among scalar ints does not always land at its palette position;
   it can shift a slot. Verify with a probe before committing to names.
 - **Multiplication by constants strength-reduces even at `/Od`**: `x*432`
