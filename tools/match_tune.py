@@ -1593,6 +1593,55 @@ NEGATED_COMPARISON_MASK = re.compile(
 )
 
 
+MASKED_NONZERO_TEST = re.compile(
+    r"&\s*(?P<mask>0x[0-9a-fA-F]+|[0-9]+)(?P<close>\))\s*(?P<neq>!=\s*0\b)"
+)
+
+
+def mask_equality_tests(source):
+    """Spell power-of-two bit tests as equality against the whole mask."""
+    variants = {}
+    for found in MASKED_NONZERO_TEST.finditer(source):
+        text = found["mask"]
+        value = int(text, 16 if text.lower().startswith("0x") else 10)
+        if value == 0 or value & (value - 1):
+            continue
+
+        close = found.start("close")
+        depth = 1
+        opening = close - 1
+        while opening >= 0 and depth:
+            if source[opening] == ")":
+                depth += 1
+            elif source[opening] == "(":
+                depth -= 1
+            opening -= 1
+        if depth or opening < 0:
+            continue
+        opening += 1
+
+        before = opening - 1
+        while before >= 0 and source[before].isspace():
+            before -= 1
+        if before >= 0 and (source[before].isalnum() or source[before] == "_"):
+            continue
+
+        depth = 0
+        for index in range(opening + 1, found.start()):
+            if source[index] == "(":
+                depth += 1
+            elif source[index] == ")":
+                depth -= 1
+        if depth != 0:
+            continue
+
+        changed = source[:found.start("neq")] + "== " + text + source[found.end("neq"):]
+        variants["mask-equality-%d" % len(variants)] = changed
+        if len(variants) >= 8:
+            break
+    return variants
+
+
 def comparison_mask_ternaries(source):
     """Spell negated comparison bitmasks as the equivalent ternary choice."""
     variants = {}
@@ -1658,6 +1707,7 @@ RULES = (
     indexed_comparison_zeroes,
     scalar_comparison_zeroes,
     arithmetic_shapes,
+    mask_equality_tests,
     comparison_mask_ternaries,
     inline_single_use_call_results,
     cache_repeated_parameters,

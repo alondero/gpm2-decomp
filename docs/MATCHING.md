@@ -168,6 +168,26 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   jumps to the next instruction at the end of a positive `if` body before the
   loop-continuation jump, write the empty `else`; a plain `if` prunes the
   artifact. Unlocked `FUN_00537790`.
+- **A negated whole-condition if/else can invert a boolean tail**. Writing
+  `if (!(cond)) return 0; else return 1;` keeps the short-circuit failure
+  branches aimed at the zero block, makes the final success test jump directly
+  to the one block, and preserves both dead return jumps. Plain
+  `return cond;` and `return cond ? 1 : 0;` instead emitted inverse final
+  control flow. Unlocked `FUN_00489540`.
+- **Power-of-two bit tests can need equality against the mask**. When the
+  oracle uses `test byte ptr [memory], 0x40` directly, writing
+  `(x & 0x40) == 0x40` can reproduce that memory-bit test where
+  `(x & 0x40) != 0` loads and sign-extends the byte first. Unlocked
+  `FUN_0044f3c0`, `FUN_0046f7d0` and `FUN_0046f700`.
+- **An explicit goto-shaped loop can force body-before-condition layout**.
+  When neither `for` nor `while` emits the oracle's initial jump into the
+  condition with the body physically before it, write `goto test; loop: body;
+  test: if (cond) goto loop;`. Unlocked `FUN_0049bad0`.
+- **Split global-address constants across expressions when the oracle emits
+  `lea` then `add`**. Writing `(&base + index * stride) + constant` can keep
+  the base-plus-index address in the `lea` and the byte constant in a separate
+  `add`; naming the already-offset global lets the compiler fold both into one
+  `lea`. Unlocked `FUN_004752c0`.
 - **goto-skipped dead regions** reproduce unreachable call tails after an
   unconditional jump (`FUN_00475710`, `FUN_004ef0b0`).
 - **`if (0)` still compiles its dead body** while emitting an unconditional

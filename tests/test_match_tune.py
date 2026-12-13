@@ -1240,3 +1240,37 @@ def test_merge_adjacent_byte_arrays_preserves_the_second_array_offset():
     merged = variants["merge-byte-arrays-0"]
     assert "undefined1 local_20 [28];" in merged
     assert "memcpy(local_20 + 2,y,0x1a);" in merged
+
+
+def test_power_of_two_masks_can_use_equality_boundary_form():
+    from tools.match_tune import mask_equality_tests
+
+    source = """void f(char x)
+{
+  if ((x & 0x40) != 0) {
+    g();
+  }
+  if ((x & 3) != 0) {
+    h();
+  }
+}
+"""
+    variants = mask_equality_tests(source)
+    assert "mask-equality-0" in variants
+    assert "if ((x & 0x40) == 0x40)" in variants["mask-equality-0"]
+    assert "if ((x & 3) == 3)" not in variants["mask-equality-0"]
+
+
+def test_power_of_two_masks_cover_indexed_memory_expressions():
+    from tools.match_tune import mask_equality_tests
+
+    source = "  while (((&DAT_006e575c)[DAT_00717ca4 * 0x40] & 1) != 0) {\n"
+    variants = mask_equality_tests(source)
+    assert "mask-equality-0" in variants
+    assert "((&DAT_006e575c)[DAT_00717ca4 * 0x40] & 1) == 1" in variants["mask-equality-0"]
+
+
+def test_power_of_two_masks_do_not_rewrite_call_results():
+    from tools.match_tune import mask_equality_tests
+
+    assert mask_equality_tests("if (foo(x & 1) != 0) {\n") == {}
