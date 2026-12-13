@@ -327,6 +327,21 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   goto done; }` and leave the equality body as fallthrough after it. An
   if/else or a positive `if (a == b) goto` creates extra trampoline jumps.
   Unlocked `FUN_00537620`.
+- **`||` short-circuit truth jumps can be direct positive branches**. When a
+  guard enters the body if either of two inequalities holds, write one combined
+  `if (a != 0 || b != 5)`: the first true test can jump directly to the body
+  and the second false test directly past the `if`. Nested positive `goto`
+  tests instead emit inverse-branch trampolines. Unlocked `FUN_005134f0`.
+- **A trailing loop label can preserve a jump trampoline**. When `continue`
+  jumps straight to the loop start but the oracle jumps first to the loop-back
+  jump instruction, write `goto loop_end` and place `loop_end:` immediately
+  before the loop's closing brace. Unlocked `FUN_00401510`.
+- **A `do`/`while` shell can emit a direct positive backward branch**. When an
+  explicit positive `if`/`goto` produces an inverse branch plus trampoline,
+  placing the tail in `do { ... entry: ; } while (cond);` and jumping to
+  `entry` can reproduce a direct backward conditional jump followed by the
+  fallthrough `goto`. An otherwise ignored repeated jump can be materialised
+  by separating it with an unreferenced label. Unlocked `FUN_00516ab0`.
 - **A small compare-chain switch can own the oracle's apparent local**. If the
   first move into a frame slot is only the switch input, write `switch`
   directly on that expression and let the compiler's hidden temporary use the
@@ -359,8 +374,10 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `pp = -x; pp++;` rather than `1 - x` for `neg` plus `inc mem`
   (`FUN_00427750`); write `++` on a char global for direct `inc byte ptr`
   (`FUN_0050beb0`). Indexed `(int *)&arr[i * 64] |= 1` reproduces folded
-  `or dword ptr [mem], imm` (`FUN_00450010`); the corresponding AND-mask fold is
-  still unsolved.
+  `or dword ptr [mem], imm` (`FUN_00450010`). The corresponding AND-mask fold
+  needs signed mask spelling such as `&= -4`; the same bits written as
+  `0xfffffffc` are an unsigned constant and split into load/and/store.
+  Unlocked `FUN_0044fe90`.
 - **Address additions canonicalise base first, then constant offset.** In table
   addressing the winning written order can be `(int)&DAT[0] + idx * scale + 0x6a`
   (`FUN_0045f640`); do not treat the constant position as irrelevant.

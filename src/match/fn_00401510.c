@@ -1,6 +1,4 @@
-// MATCH: partial
-// STUCK: end-of-loop-branch jumps thread to the loop-end goto instruction (0x4015c8)
-// instead of the shared loop-end stub label (0x4015cd); je after FUN_004015f0 likewise.
+// MATCH: exact
 // Oracle function at virtual address 0x00401510. Workflow: docs/MATCHING.md
 
 #include <windows.h>
@@ -40,10 +38,10 @@ int __stdcall FUN_00401510(int param_1, int param_2, int param_3, int param_4)
             }
             if (FUN_004015f0() != 0) {
                 WaitMessage();
+                goto loop_end;
             }
         }
-        goto end;
-    end:;
+    loop_end:;
     }
     FUN_00401490();
     return msg.wParam;

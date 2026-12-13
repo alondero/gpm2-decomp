@@ -1,5 +1,4 @@
-// MATCH: partial
-// STUCK: oracle uses a direct positive je to the shared return-one tail; written positive goto emits jne plus a separate jmp. Best 92.8%.
+// MATCH: exact
 // Oracle function at virtual address 0x005134f0. Workflow: docs/MATCHING.md
 
 extern unsigned char DAT_0054e124[];
@@ -21,19 +20,16 @@ int FUN_005134f0(int player,int slot)
         return DAT_0054e124[slot];
         goto ret1;
     }
-    if (DAT_0067db2b == 0) {
-        if (DAT_0066dc37 == 5) {
-            goto ret1;
-        }
-    }
-    if (DAT_0066dc37 < 5) {
-        if (pp + 0 != slot) {
-            if (*(short *)(DAT_00638ba8 + (player * 3 + pp) * 0x606 + 6) == 0x8d) {
-                goto ret1;
+    if (DAT_0067db2b != 0 || DAT_0066dc37 != 5) {
+        if (DAT_0066dc37 < 5) {
+            if (pp + 0 != slot) {
+                if (*(short *)(DAT_00638ba8 + (player * 3 + pp) * 0x606 + 6) == 0x8d) {
+                    goto ret1;
+                }
             }
         }
+        return 0;
     }
-    return 0;
 ret1:
     return 1;
 
