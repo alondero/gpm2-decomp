@@ -182,23 +182,28 @@ def call_modes(session, va):
 
 
 def call_arity(body, name):
-    """Argument count of the first call to name in the pseudocode, counting top-level commas."""
-    found = re.search(r"\b%s\s*\(" % re.escape(name), body)
-    if not found:
-        return 0
-    depth, count, position, seen = 1, 0, found.end(), False
-    while position < len(body) and depth:
-        character = body[position]
-        if character == "(":
-            depth += 1
-        elif character == ")":
-            depth -= 1
-        elif character == "," and depth == 1:
-            count += 1
-        elif not character.isspace() and depth >= 1:
-            seen = True
-        position += 1
-    return count + 1 if seen else 0
+    """Smallest argument count used at any call to name, counting top-level commas.
+
+    Ghidra sometimes pads one call with invented trailing values while another
+    call exposes the unprototyped callee's real, smaller arity. Use the small
+    shape: a fixed wide prototype is what produces C2198 errors in MSVC 2.0.
+    """
+    counts = []
+    for found in re.finditer(r"\b%s\s*\(" % re.escape(name), body):
+        depth, count, position, seen = 1, 0, found.end(), False
+        while position < len(body) and depth:
+            character = body[position]
+            if character == "(":
+                depth += 1
+            elif character == ")":
+                depth -= 1
+            elif character == "," and depth == 1:
+                count += 1
+            elif not character.isspace() and depth >= 1:
+                seen = True
+            position += 1
+        counts.append(count + 1 if seen else 0)
+    return min(counts) if counts else 0
 
 
 def access_sizes(session, va):
