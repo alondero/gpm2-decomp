@@ -41,11 +41,11 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1408 of 2277 functions</strong> (23.96% of game code bytes); 1413 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1409 of 2277 functions</strong> (24.01% of game code bytes); 1414 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,408 / 2,277</strong>functions byte-exact<br><span class="meta">61.84% of oracle game functions</span><div class="bar"><div class="fill" style="width:61.84%"></div></div></div>
-  <div class="metric"><strong>302,594 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">23.96% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:23.96%"></div></div></div>
+  <div class="metric"><strong>1,409 / 2,277</strong>functions byte-exact<br><span class="meta">61.88% of oracle game functions</span><div class="bar"><div class="fill" style="width:61.88%"></div></div></div>
+  <div class="metric"><strong>303,166 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">24.01% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:24.01%"></div></div></div>
   <div class="metric"><strong>882</strong>functions with no source yet</div>
   <div class="metric"><strong>1</strong>parked partial functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
@@ -53,8 +53,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - fourteen driver/control functions, 1,408 exact (2026-12-14)</h2>
-<p>The byte-exact total is now <strong>1,408/2,277 functions (61.84%)</strong>, covering <strong>302,594/1,262,784 game-code bytes (23.96%)</strong>. This batch matched driver contract and row output <code>FUN_004159b0</code>, <code>FUN_004442c0</code> and <code>FUN_0043e1b0</code>, file-browser key handling <code>FUN_00453760</code>, the control leaf dispatcher <code>FUN_00456dc0</code>, display setup <code>FUN_0046d620</code>, driver-name drawing <code>FUN_00469f20</code>, driver value pair printing <code>FUN_00453b20</code>, file key dispatch <code>FUN_00426a70</code>, network rows output <code>FUN_0051c0e0</code>, file menu key handling <code>FUN_0045fc30</code>, multiplayer table drawing <code>FUN_00514b30</code>, menu forwarding <code>FUN_00489dd0</code>, and car order updating <code>FUN_004c3a60</code>.</p>
+<h2>Latest update - fifteen driver/control functions, 1,409 exact (2026-12-14)</h2>
+<p>The byte-exact total is now <strong>1,409/2,277 functions (61.88%)</strong>, covering <strong>303,166/1,262,784 game-code bytes (24.01%)</strong>. This batch matched driver contract and row output <code>FUN_004159b0</code>, <code>FUN_004442c0</code> and <code>FUN_0043e1b0</code>, file-browser key handling <code>FUN_00453760</code>, the control leaf dispatcher <code>FUN_00456dc0</code>, display setup <code>FUN_0046d620</code>, driver-name drawing <code>FUN_00469f20</code>, driver value pair printing <code>FUN_00453b20</code>, file key dispatch <code>FUN_00426a70</code>, network rows output <code>FUN_0051c0e0</code>, file menu key handling <code>FUN_0045fc30</code>, multiplayer table drawing <code>FUN_00514b30</code>, menu forwarding <code>FUN_00489dd0</code>, car order updating <code>FUN_004c3a60</code>, and editor row keys <code>FUN_0041de80</code>.</p>
 <p>The batch reinforced compact frame structs, reverse-chronological string-cache slots, out-of-order sparse switch cases, carry-preserving negative ternaries, and deliberate base-plus-offset arithmetic that survives constant folding. Next are the remaining high-byte close starters, led by <code>FUN_004972e0</code>, <code>FUN_00481810</code> and <code>FUN_00494890</code>.</p>
 </div>
 
@@ -134,13 +134,14 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>Menu forwarding and car order updating byte-exact through ordered frame and operand-order shapes; total 1,408/2,277</td></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>Multiplayer table drawing byte-exact through ordered caches and selective dead return stores; total 1,408/2,277</td></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>File menu key handling byte-exact through frame caches and return-outside-else shape; total 1,408/2,277</td></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>Network rows output byte-exact through ordered row-frame reuse and byte increment shape; total 1,408/2,277</td></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>File key dispatch byte-exact through return-separated sparse switch layout; total 1,408/2,277</td></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>Driver value pair printing byte-exact through ordered frame reuse and indexed-table ordering; total 1,408/2,277</td></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>Driver-name drawing byte-exact through precise memory-comparison ordering; total 1,408/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Editor row keys byte-exact through direct jump-table returns and compiler-shaped table sums; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Menu forwarding and car order updating byte-exact through ordered frame and operand-order shapes; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Multiplayer table drawing byte-exact through ordered caches and selective dead return stores; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>File menu key handling byte-exact through frame caches and return-outside-else shape; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Network rows output byte-exact through ordered row-frame reuse and byte increment shape; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>File key dispatch byte-exact through return-separated sparse switch layout; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Driver value pair printing byte-exact through ordered frame reuse and indexed-table ordering; total 1,409/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Driver-name drawing byte-exact through precise memory-comparison ordering; total 1,409/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-14</td><td>Display setup byte-exact through carry-preserving ternary masks; total 1,400/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-14</td><td>Five driver, file-browser and control functions byte-exact plus switch-table and base-offset shapes; total 1,399/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-14</td><td>Network communication setup byte-exact through scalar-comparison ordering; total 1,394/2,277</td></tr>
