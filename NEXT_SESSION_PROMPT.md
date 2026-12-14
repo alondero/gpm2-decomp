@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1282/2277 functions (56.30%; 249,750/1,262,784 game-code bytes, 19.78%).
+Match total: 1292/2277 functions (56.74%; 252,378/1,262,784 game-code bytes, 19.99%).
 Read `docs/MATCHING.md` before editing. Continue the user's batch loop: tuner over
 70%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
@@ -16,13 +16,13 @@ and commits of 10-20 exact functions.
 2. Large byte-heavy targets include FUN_00481810 (3,034 bytes, 80.2%),
    FUN_00494890 (2,616, 82.6%), FUN_0042b670 (2,026, 77.3%), FUN_0051eff0
    (1,262, 81.2%), FUN_0045fc30 (1,270, 77.7%) and FUN_004dc120 (1,229, 77.4%).
-3. Useful new facts: repeated LoadString output pointers often occupy ordered cached
-   frame slots; natural `(x >> 1) * 0xe` can produce the oracle's apparently redundant
-   `and eax,-2; sar eax,0`; write `switch (global)` directly and omit redundant trailing
-   returns when matching compiler switch trampolines.
-4. FUN_0051eff0 was attempted but deleted: its remaining work is loop-continue control
-   layout in a large driver scan. FUN_0044b210 was attempted but deleted: its remaining
-   problem was the unresolved DirectPlayEnumerate import reference.
+3. Useful new facts: positive comparison guards can be inverted empty-if guards;
+   write signed power-of-two division directly; byte locals can need duplicate outer
+   and loop initialisation plus direct `index++` memory increments; precise ordered
+   frame structs continue to unlock dialog and table-output functions.
+4. FUN_00481810 was sampled and deleted immediately because its large remaining diff
+   spans loop-control, indexed-frame addressing and counter updates rather than one
+   localized rewrite. FUN_0051eff0 and FUN_0044b210 remain documented dead ends.
 5. Ghidra starters not exact after about ten attempts must be deleted, not parked.
    The only older parked partial is FUN_0044ac50 (23.5%).
 

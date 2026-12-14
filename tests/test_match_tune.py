@@ -1676,3 +1676,20 @@ def test_loadstring_address_slots_materialise_cached_buffer_pointers():
     assert "draw(&DAT_006dace0" not in out
     reverse = variants["loadstring-slots-reverse"]
     assert reverse.index("char *slot3;") < reverse.index("char *slot0;")
+
+
+def test_inverted_empty_if_guard_rewrites_positive_body():
+    from tools.match_tune import inverted_empty_if_guards
+
+    source = """void f(int x)
+{
+  if (x != -1) {
+    g(x);
+  }
+}
+"""
+    variants = inverted_empty_if_guards(source)
+    out = variants["inverted-empty-if-0"]
+    assert "if (x == -1) {" in out
+    assert "  }\n  else {\n    g(x);\n  }" in out
+    assert "if (x != -1)" not in out

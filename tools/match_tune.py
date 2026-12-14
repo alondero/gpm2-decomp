@@ -2117,6 +2117,54 @@ def mask_equality_tests(source):
     return variants
 
 
+def inverted_empty_if_guards(source):
+    """Offer inverted empty-if forms for positive single-block guards."""
+    variants = {}
+    header = re.compile(r"^(?P<indent>\s*)if \((?P<cond>[^\n]+?)\) \{[ \t]*$", re.M)
+    for number, found in enumerate(header.finditer(source)):
+        condition = found["cond"].strip()
+        if "&&" in condition or "||" in condition:
+            continue
+        inverted = None
+        for operator, replacement in (("!=", "=="), ("==", "!="), ("<=", ">"), (">=", "<"), ("<", ">="), (">", "<=")):
+            if operator in condition:
+                inverted = condition.replace(operator, replacement, 1)
+                break
+        if inverted is None:
+            continue
+        indent = found["indent"]
+        position = found.end()
+        depth = 1
+        close_start = None
+        close_end = None
+        for line_match in re.finditer(r"^.*(?:\n|$)", source[position:], re.M):
+            line = line_match.group(0)
+            depth += line.count("{") - line.count("}")
+            if depth == 0 and line == indent + "}\n":
+                close_start = position + line_match.start()
+                close_end = position + line_match.end()
+                break
+        if close_start is None:
+            continue
+        body = source[found.end():close_start]
+        if body.startswith("\n"):
+            body = body[1:]
+        if not body.strip() or source[close_end:close_end + 5] == "else":
+            continue
+        replacement = (
+            indent + "if (" + inverted + ") {\n" +
+            indent + "}\n" +
+            indent + "else {\n" +
+            body +
+            indent + "}\n"
+        )
+        changed = source[:found.start()] + replacement + source[close_end:]
+        variants["inverted-empty-if-%d" % len(variants)] = changed
+        if len(variants) >= 5:
+            break
+    return variants
+
+
 def comparison_mask_ternaries(source):
     """Spell negated comparison bitmasks as the equivalent ternary choice."""
     variants = {}
@@ -2176,6 +2224,7 @@ RULES = (
     nonzero_numeric_tests,
     zero_equality_tests,
     sparse_switch_chains,
+    inverted_empty_if_guards,
     final_switch_break,
     hoist_case_before_default,
     swap_adjacent_case_blocks,
