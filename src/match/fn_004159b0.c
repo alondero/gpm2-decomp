@@ -75,8 +75,7 @@ void FUN_004159b0(void)
       DAT_006dd4f8 = -0x24;
     }
     else {
-      DAT_006dd4f8 = '
-';
+      DAT_006dd4f8 = 11;
     }
     f.result = FUN_004417d0((int)DAT_006dc7e0,f.loop) - 1;
     if (0 <= f.result) {
