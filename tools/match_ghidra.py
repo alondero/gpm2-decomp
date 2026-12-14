@@ -131,6 +131,31 @@ def clean_head(head):
     return head
 
 
+def prototype_for_call_arity(prototype, arity):
+    """Use an unprototyped game-function declaration when Ghidra invented trailing parameters."""
+    opening = prototype.find("(")
+    closing = prototype.rfind(")")
+    if opening < 0 or closing < opening:
+        return prototype
+    text = prototype[opening + 1:closing].strip()
+    if not text or text == "void":
+        formal_count = 0
+    else:
+        depth = 0
+        commas = 0
+        for character in text:
+            if character == "(":
+                depth += 1
+            elif character == ")":
+                depth -= 1
+            elif character == "," and depth == 0:
+                commas += 1
+        formal_count = commas + 1
+    if formal_count <= arity or "__fastcall" in prototype:
+        return prototype
+    return prototype[:opening].strip() + "();"
+
+
 def runtime_names(session):
     """Names imported from the C runtime DLL; every other import is a Windows API."""
     if not hasattr(session, "_runtime_names"):
@@ -260,7 +285,7 @@ def convert(session, signatures, va, signed=False, strip_return=True):
         callee = match.symbol_va(name)
         if name.startswith("FUN_") and callee is not None:
             if callee in session.inventory:
-                declarations.append(signatures.prototype(callee))
+                declarations.append(prototype_for_call_arity(signatures.prototype(callee), call_arity(body, name)))
             continue
         if name not in session.oracle.imports:
             continue

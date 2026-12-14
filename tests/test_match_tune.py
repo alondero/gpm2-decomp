@@ -1758,3 +1758,39 @@ def test_scalar_comparison_addressing_supports_frame_struct_members():
     assert "(&local.result)[0] != local.length" in variants["compare-address-left-0"]
     assert "compare-address-right-0" in variants
     assert "local.result != (&local.length)[0]" in variants["compare-address-right-0"]
+
+
+def test_indexed_call_zeroes_tune_call_multiplication_order_one_call_at_a_time():
+    from tools.match_tune import indexed_call_zeroes
+
+    source = """void f(void)
+{
+  DAT_00680410 = 0x1e - ((&DAT_006ac4f0)[FUN_004416b0((int)DAT_006dc7e0) * 0x4c] +
+                         (&DAT_006ad160)[FUN_00441710((int)DAT_006dc7e0) * 0x4c]);
+}
+"""
+    variants = indexed_call_zeroes(source)
+    assert "indexed-call-zero-0" in variants
+    assert "(&DAT_006ac4f0)[(FUN_004416b0((int)DAT_006dc7e0) + 0) * 0x4c]" in variants["indexed-call-zero-0"]
+    assert "indexed-call-zero-1" in variants
+    assert "(&DAT_006ad160)[(FUN_00441710((int)DAT_006dc7e0) + 0) * 0x4c]" in variants["indexed-call-zero-1"]
+
+
+def test_nested_call_argument_splits_redistribute_flattened_outer_arguments():
+    from tools.match_tune import nested_call_argument_splits
+
+    source = """int FUN_00000010(int param_1,int param_2,int param_3,int param_4);
+int FUN_00000020(int param_1);
+void FUN_00000100(void)
+{
+  int first;
+  int second;
+  first = FUN_00000010(1,first,3,4);
+  second = FUN_00000020(first + 7);
+}
+"""
+    variants = nested_call_argument_splits(source)
+    assert "nested-call-split-0-1" in variants
+    assert "second = FUN_00000020(first + 7 + FUN_00000010(1),first,3,4);" not in variants["nested-call-split-0-1"]
+    assert "second = FUN_00000020(FUN_00000010(1) + 7,first,3,4);" in variants["nested-call-split-0-1"]
+    assert "int FUN_00000010();" in variants["nested-call-split-0-1"]

@@ -2295,6 +2295,110 @@ def comparison_mask_ternaries(source):
     return variants
 
 
+INDEXED_CALL_HEAD = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+INDEXED_CALL_PRODUCT = re.compile(r"\s*\*\s*(?:0x[0-9a-fA-F]+|[0-9]+)")
+INDEXED_CALL_KEYWORDS = {"if", "while", "for", "switch", "return", "sizeof"}
+
+
+def split_call_arguments(text):
+    """Split a simple one-line C argument list at top-level commas."""
+    if not text.strip():
+        return []
+    parts, start, depth = [], 0, 0
+    for index, character in enumerate(text):
+        if character in "([{":
+            depth += 1
+        elif character in ")]}":
+            depth -= 1
+        elif character == "," and depth == 0:
+            parts.append(text[start:index].strip())
+            start = index + 1
+    parts.append(text[start:].strip())
+    return parts
+
+
+NESTED_CALL_PAIR = re.compile(
+    r"(?m)^(?P<indent>[ \t]+)(?P<temp>[A-Za-z_]\w*) = (?P<inner>FUN_[0-9a-f]{8})\((?P<iargs>[^\n;]*)\);\n"
+    r"(?P=indent)(?:(?P<outtemp>[A-Za-z_]\w*) = )?(?P<outer>FUN_[0-9a-f]{8})\((?P<oargs>[^\n;]*)\);"
+)
+
+
+def unprototyped_declaration(source, name):
+    """Drop a fixed game-function prototype so a redistributed call can compile."""
+    pattern = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_ \*]*\b%s)\([^;{}]*\);" % re.escape(name))
+    found = pattern.search(source)
+    if found and "__fastcall" not in found.group(0):
+        return source[:found.start()] + found.group(1) + "();" + source[found.end():]
+    return source
+
+
+def nested_call_argument_splits(source):
+    """Redistribute flattened Ghidra arguments around a nested call result.
+
+    Ghidra often turns outer-call arguments that were pushed before an inner
+    call into extra parameters on that inner call.  Try each plausible split;
+    the compiler check keeps only redistribution that matches the oracle shape.
+    """
+    variants = {}
+    for pair_number, found in enumerate(NESTED_CALL_PAIR.finditer(source)):
+        inner_args = split_call_arguments(found.group("iargs"))
+        outer_args = found.group("oargs")
+        temp = found.group("temp")
+        if len(inner_args) < 2 or not re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(temp), outer_args):
+            continue
+        for split in range(1, len(inner_args)):
+            kept = inner_args[:split]
+            moved = inner_args[split:]
+            inner_call = "%s(%s)" % (found.group("inner"), ",".join(kept))
+            replaced = re.sub(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(temp), inner_call, outer_args)
+            if moved:
+                replaced = replaced + "," + ",".join(moved)
+            assignment = (found.group("outtemp") + " = ") if found.group("outtemp") else ""
+            replacement = "%s%s%s(%s);" % (found.group("indent"), assignment, found.group("outer"), replaced)
+            variant = source[:found.start()] + replacement + source[found.end():]
+            variant = unprototyped_declaration(variant, found.group("inner"))
+            variant = unprototyped_declaration(variant, found.group("outer"))
+            variants["nested-call-split-%d-%d" % (pair_number, split)] = variant
+        if pair_number >= 2:
+            break
+    return variants
+
+
+def indexed_call_zeroes(source):
+    """Add a folded-away zero to one call-led indexed multiplication at a time."""
+    variants = {}
+    number = 0
+    for found in INDEXED_CALL_HEAD.finditer(source):
+        if found.group(1) in INDEXED_CALL_KEYWORDS:
+            continue
+        opening = source.find("(", found.start(), found.end() + 1)
+        if opening < 0:
+            continue
+        depth = 1
+        position = opening + 1
+        while position < len(source) and depth:
+            if source[position] == "(":
+                depth += 1
+            elif source[position] == ")":
+                depth -= 1
+            position += 1
+        if depth:
+            continue
+        close = position - 1
+        product = INDEXED_CALL_PRODUCT.match(source, position)
+        if not product:
+            continue
+        bracket = source.rfind("[", 0, found.start())
+        if bracket < 0 or source.rfind("]", 0, found.start()) > bracket:
+            continue
+        changed = source[:found.start()] + "(" + source[found.start():close + 1] + " + 0)" + source[close + 1:]
+        variants["indexed-call-zero-%d" % number] = changed
+        number += 1
+        if number >= 8:
+            break
+    return variants
+
+
 RULES = (
     local_type_widths,
     reorder_local_declarations,
@@ -2362,6 +2466,8 @@ RULES = (
     arithmetic_shapes,
     mask_equality_tests,
     comparison_mask_ternaries,
+    indexed_call_zeroes,
+    nested_call_argument_splits,
     byte_decrements,
     concat31_call_arguments,
     copy_propagated_zero_parameters,

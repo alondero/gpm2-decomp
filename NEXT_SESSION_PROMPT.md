@@ -1,8 +1,8 @@
 # Next session
 
-Match total: 1342/2277 functions (58.94%; 267,239/1,262,784 game-code bytes, 21.16%).
+Match total: 1354/2277 functions (59.46%; 271,491/1,262,784 game-code bytes, 21.50%).
 Read `docs/MATCHING.md` before editing. Continue the batch loop: tuner over
-70%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
+75%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
 
 ## Environment
@@ -11,20 +11,23 @@ and commits of 10-20 exact functions.
   fun45c0a0-full-disassembly.txt, mass45c0a0-fragment.c, tail-decode-45c7e9.txt.
 
 ## Fast lane
-1. The closest starter is FUN_00426a70 at 87.9%, but it is a repeated documented
-   blocker. Skip unless new oracle evidence suggests a different rewrite.
-2. FUN_0047e000 remains blocked on scaled row/index address order: grouped forms add
-   the index before scaling, while distributed forms evaluate the index side first.
-3. FUN_00480420 is now 84.9%-adjacent territory after tuner improvement (reported
-   86.7% in the closest queue) but remains a repeated blocker; inspect carefully first.
-4. Better fresh close starters are FUN_00494890 (84.9%, large), FUN_0052fb30
-   (83.5%), FUN_00464030 (83.2%), FUN_0045a3c0 (82.8%) and FUN_0045d3f0 (81.8%).
-5. Useful newly proven patterns: menu string calls need ordered frame structs; small
-   boolean helpers may need combined `&&` conditions plus explicit literal returns;
-   unsigned compound assignment can produce direct memory `add`; sibling prompt
-   functions can often be cloned after one exact frame layout is found.
-6. The tuner now offers `compare-address-*`: `(&local)[0]` spellings can control
-   scalar comparison operand order without extra bytes, including frame-struct members.
+1. Closest starters after the last tuner pass included FUN_0047b670 (93.0%),
+   FUN_004f5ec0 (91.6%), FUN_00419000 (91.4%), FUN_0043f840 (90.7%),
+   FUN_0047d350 (90.5%), FUN_004f2e30 (90.2%) and FUN_00445980 (90.2%).
+2. Avoid repeated blockers FUN_00426a70 and FUN_00480420 unless fresh oracle
+   evidence suggests a different rewrite.
+3. Newly proven scaled-row indexing: keep the row-scaled value in `eax`, separately
+   load the loop index into `ecx`, shift it by two, then index `[ecx + eax*4 + base]`.
+   See exact `src/match/fn_0047df70.c` and `fn_0047e000.c`.
+4. Newly proven nested-call argument distribution: pushes for trailing outer-call
+   arguments can precede a one/two-argument inner call. Write the true nested C call,
+   for example `OUTER(INNER(a), trailing...)`, rather than Ghidra's flattened sequence.
+   See exact `fn_0041dcd0.c`, `fn_00461ed0.c`, `fn_0047f1a0.c` and `fn_004a6230.c`.
+5. Power-of-two byte-parameter tests may need `(param & mask) == mask` to produce
+   direct `test byte ptr [ebp + 8], mask`; see exact `fn_0041dcd0.c`.
+6. The tuner now has `nested-call-split-*` for the flattened nested-call shape and
+   `indexed-call-zero-N` for zero-composite call multiplication. The last 75%+ tuner pass improved 19 starters;
+   rerun the tuner before repeating manual work.
 7. Ghidra starters not exact after about ten attempts must be deleted, not parked.
    The only older parked partial is FUN_0044ac50 (23.5%).
 
