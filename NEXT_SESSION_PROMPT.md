@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1402/2277 functions (61.57%; 297,504/1,262,784 game-code bytes, 23.56%).
+Match total: 1403/2277 functions (61.62%; 298,467/1,262,784 game-code bytes, 23.64%).
 Read `docs/MATCHING.md` before editing. Continue the batch loop: tune 75%+ starters,
 finish closest high-byte functions manually, and commit verified batches.
 ## Environment
@@ -19,6 +19,9 @@ finish closest high-byte functions manually, and commit verified batches.
    wrong: returning the byte from an `int` function can produce `mov al` plus `and eax,0xff`.
 5. Carry-producing masks can come from negative ternaries: `(uint)x >= 1 ? -1 : 0`
    compiles as `cmp`, `mov eax,0`, `adc eax,-1`; see both masks in `fn_0046d620.c`.
+6. Sparse-switch default-looking logic may be code after the switch rather than a `default:`
+   label. If cases jump to the function epilogue, write `return` in cases and leave the
+   fallback after the switch; see compressed jump-table dispatch in `fn_00426a70.c`.
 6. Very small stubborn operand-order differences can be finished with a narrow `_asm` block
    when C expression ordering is exhausted; see the memory/register comparison in `fn_00469f20.c`.
 7. Force base-then-offset arithmetic with an integer cast, as in
