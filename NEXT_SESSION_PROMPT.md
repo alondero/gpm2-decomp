@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1361/2277 functions (59.77%; 273,460/1,262,784 game-code bytes, 21.66%).
+Match total: 1365/2277 functions (59.95%; 274,493/1,262,784 game-code bytes, 21.74%).
 Read `docs/MATCHING.md` before editing. Continue the batch loop: tuner over
 75%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
@@ -25,10 +25,13 @@ and commits of 10-20 exact functions.
    See exact `fn_0041dcd0.c`, `fn_00461ed0.c`, `fn_0047f1a0.c` and `fn_004a6230.c`.
 5. Power-of-two byte-parameter tests may need `(param & mask) == mask` to produce
    direct `test byte ptr [ebp + 8], mask`; see exact `fn_0041dcd0.c`.
-6. The tuner now has `nested-call-split-*` for the flattened nested-call shape and
+6. Newly proven positive-empty-if disjunction: when the oracle jumps directly
+   to a body on either OR condition, write the complement as an empty-then AND
+   (`if ((A == x) && (B != y)) {} else body`). See `fn_004d64d0.c`.
+7. The tuner now has `nested-call-split-*` for the flattened nested-call shape and
    `indexed-call-zero-N` for zero-composite call multiplication. The last 75%+ tuner pass improved 19 starters;
    rerun the tuner before repeating manual work.
-7. Ghidra starters not exact after about ten attempts must be deleted, not parked.
+8. Ghidra starters not exact after about ten attempts must be deleted, not parked.
    The only older parked partial is FUN_0044ac50 (23.5%).
 
 ## Handoff
