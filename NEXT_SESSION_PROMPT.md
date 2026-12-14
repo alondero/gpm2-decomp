@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1377/2277 functions (60.48%; 280,030/1,262,784 game-code bytes, 22.18%).
+Match total: 1379/2277 functions (60.56%; 280,861/1,262,784 game-code bytes, 22.24%).
 Read `docs/MATCHING.md` before editing. Continue the batch loop: tuner over
 75%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
@@ -23,6 +23,10 @@ and commits of 10-20 exact functions.
    arguments can precede a one/two-argument inner call. Write the true nested C call,
    for example `OUTER(INNER(a), trailing...)`, rather than Ghidra's flattened sequence.
    See exact `fn_0041dcd0.c`, `fn_00461ed0.c`, `fn_0047f1a0.c` and `fn_004a6230.c`.
+5. Comparison operand order can be tuned with a folded-away zero: `(loop+0) < max`
+   fixed local/local order in `fn_0049dce0.c`, while `loop < (global_short+0)`
+   fixed local/global-short order in `fn_0050c410.c`. Equality comparisons such as
+   FUN_00469f20 did not respond to these forms.
 5. Power-of-two byte-parameter tests may need `(param & mask) == mask` to produce
    direct `test byte ptr [ebp + 8], mask`; see exact `fn_0041dcd0.c`.
 6. Newly proven positive-empty-if disjunction: when the oracle jumps directly
