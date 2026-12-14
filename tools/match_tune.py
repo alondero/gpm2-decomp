@@ -1774,6 +1774,12 @@ COMPARISON_ATOM = r"(?:_?DAT_[0-9a-f]{8}|(?:param|local)_[A-Za-z0-9_]+|[sciu]Var
 COMPARISON = re.compile(
     r"\b(" + COMPARISON_ATOM + r")\s*(==|!=|<=|>=|<|>)\s*(" + COMPARISON_ATOM + r")\b"
 )
+ADDRESS_COMPARISON_ATOM = (
+    r"(?:_?DAT_[0-9a-f]{8}|(?:param|local)(?:_[A-Za-z0-9_]+)?(?:\.[A-Za-z_]\w*)?|[sciu]Var[A-Za-z0-9_]+)"
+)
+ADDRESS_COMPARISON = re.compile(
+    r"\b(" + ADDRESS_COMPARISON_ATOM + r")\s*(==|!=|<=|>=|<|>)\s*(" + ADDRESS_COMPARISON_ATOM + r")\b"
+)
 
 
 def comparison_operand_swaps(source):
@@ -1799,6 +1805,22 @@ def zero_added_comparison_operands(source):
         left = found.group(1) + " + 0 " + found.group(2) + " " + found.group(3)
         changed = source[:found.start()] + left + source[found.end():]
         variants["zero-add-comparison-left-%d" % number] = changed
+        if number >= 7:
+            break
+    return variants
+
+
+def scalar_comparison_addressing(source):
+    """Offer address-of scalar spellings that tune comparison operand ordering."""
+    variants = {}
+    for number, found in enumerate(ADDRESS_COMPARISON.finditer(source)):
+        for side, group in (("left", 1), ("right", 3)):
+            atom = found.group(group)
+            if not atom.startswith(("local", "param")):
+                continue
+            replacement = "(&%s)[0]" % atom
+            changed = source[:found.start(group)] + replacement + source[found.end(group):]
+            variants["compare-address-%s-%d" % (side, number)] = changed
         if number >= 7:
             break
     return variants
@@ -2289,6 +2311,7 @@ RULES = (
     multiplication_operand_swaps,
     comparison_operand_swaps,
     zero_added_comparison_operands,
+    scalar_comparison_addressing,
     additive_operand_swaps,
     additive_unit_products,
     additive_constant_splits,

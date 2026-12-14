@@ -132,6 +132,12 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   Related probe result: where both branches of an absolute-difference selection
   coincide at equality, the oracle's strict `x > y` form emits `jge` for the
   reversed branch, while written `x >= y` emits `jg`.
+- **Address-of scalar spelling can force comparison load order**. When both
+  comparison operands are stack or scalar memory slots and zero-composites or
+  written order still canonicalise the wrong way, write the operand that must
+  load first as `(&i)[0]`; the extra expression-tree shape emits no extra bytes.
+  This works for plain locals and frame-struct members. Unlocked
+  `FUN_004d0090` and `FUN_004ee7d0`.
 - **`||` operand evaluation order follows equality operand order, not written
   order.** In `A == x || B == x` VC2 evaluates whichever comparison puts its
   composite/memory operand first in the expression tree; swapping the written

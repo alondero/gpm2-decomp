@@ -1714,3 +1714,47 @@ def test_sprintf_nested_format_calls_reclaim_outer_variadic_arguments():
     assert "sprintf(buf,fmt,FUN_004a6370(total),price,FUN_004a63b0(cost));" in out
     assert "uVar2 = FUN_004a6370" not in out
     assert "undefined4 uVar2;" not in out
+
+
+def test_scalar_comparison_addressing_offers_stack_slot_order_variants():
+    from tools.match_tune import scalar_comparison_addressing
+
+    source = """int FUN_004d0090(int param_1,int param_2)
+{
+  int local_c;
+  int local_8;
+
+  for (local_c = 0; local_c < param_2; local_c++) {
+    local_8 = local_8 + 1;
+  }
+  return local_8;
+}
+"""
+    variants = scalar_comparison_addressing(source)
+    assert "compare-address-left-0" in variants
+    assert "for (local_c = 0; (&local_c)[0] < param_2; local_c++)" in variants["compare-address-left-0"]
+    assert "compare-address-right-0" in variants
+    assert "for (local_c = 0; local_c < (&param_2)[0]; local_c++)" in variants["compare-address-right-0"]
+
+
+def test_scalar_comparison_addressing_supports_frame_struct_members():
+    from tools.match_tune import scalar_comparison_addressing
+
+    source = """int f(int param_2)
+{
+  struct {
+    int length;
+    long result;
+  } local;
+
+  if (local.result != local.length) {
+    return 1;
+  }
+  return 0;
+}
+"""
+    variants = scalar_comparison_addressing(source)
+    assert "compare-address-left-0" in variants
+    assert "(&local.result)[0] != local.length" in variants["compare-address-left-0"]
+    assert "compare-address-right-0" in variants
+    assert "local.result != (&local.length)[0]" in variants["compare-address-right-0"]
