@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1356 of 2277 functions</strong> (21.54% of game code bytes); 1357 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1361 of 2277 functions</strong> (21.66% of game code bytes); 1362 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,342 / 2,277</strong>functions byte-exact<br><span class="meta">58.94% of oracle game functions</span><div class="bar"><div class="fill" style="width:58.94%"></div></div></div>
@@ -53,8 +53,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - fourteen-function batch, 1,356 exact (2026-12-14)</h2>
-<p>The byte-exact total is now <strong>1,356/2,277 functions (59.55%)</strong>, covering <strong>271,961/1,262,784 game-code bytes (21.54%)</strong>. This batch matched scaled-row table scans, menu text/dialog helpers, nested drawing-call chains and compact file/text helpers.</p>
+<h2>Latest update - five-function batch, 1,361 exact (2026-12-14)</h2>
+<p>The byte-exact total is now <strong>1,361/2,277 functions (59.77%)</strong>, covering <strong>273,460/1,262,784 game-code bytes (21.66%)</strong>. This batch matched scaled-row table scans, menu text/dialog helpers, nested drawing-call chains and compact file/text helpers.</p>
 <p>The matcher automation gained oracle-driven indexed-call zero-composite and nested-call argument-redistribution rewrites. Two tuner passes produced two additional exact functions and improved dozens of starters; the next lane is the refreshed 90%+ closest-starter queue.</p>
 </div>
 
@@ -134,7 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
-<tr><td><code>pending</code></td><td>2026-12-14</td><td>Fourteen scan, menu and nested-call functions byte-exact plus two tuner rewrite families; total 1,356/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-14</td><td>Five menu, startup and table helper functions byte-exact plus two tuner rewrite families; total 1,361/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-14</td><td>Nine menu, file and helper functions byte-exact; total 1,342/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-14</td><td>Eleven close-queue functions byte-exact plus scalar-comparison-addressing tuner rule; total 1,333/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-13</td><td>Ten control and output functions byte-exact plus nested-sprintf tuner rule; total 1,322/2,277</td></tr>
