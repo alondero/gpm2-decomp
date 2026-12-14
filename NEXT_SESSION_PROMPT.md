@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1409/2277 functions (61.88%; 303,166/1,262,784 game-code bytes, 24.01%).
+Match total: 1410/2277 functions (61.92%; 303,973/1,262,784 game-code bytes, 24.07%).
 Read `docs/MATCHING.md` before editing. Continue the batch loop: tune 75%+ starters,
 finish closest high-byte functions manually, and commit verified batches.
 ## Environment
