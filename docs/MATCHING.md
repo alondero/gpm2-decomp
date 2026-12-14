@@ -581,3 +581,21 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
 - **A pre-increment row count can need a separate copied slot**. When the oracle copies the count, increments the original, uses the copy for the row position and the incremented count as the next table index, write that copy/increment sequence explicitly rather than using `count + 1` in the index. Unlocked `FUN_00476b50`.
 - **Dead overwritten state assignments are still real bytes**. A short mode-dependent `if/else` can assign `1` or `0` to a global immediately before a later `-1` overwrite; all three stores are required even though only the last survives. Unlocked `FUN_00476b50`.
 - **Small-value table scans follow the same bounded-loop reconstruction**. Rewrite Ghidra's infinite-loop guard as a `for` loop with the successful index returned inside the body and the failure value after the loop. Unlocked `FUN_0044ff50`, `FUN_004e7850` and `FUN_00441770`.
+- **Nested `sprintf` formatting calls are nested source expressions**. When Ghidra
+  chains one formatting helper temporary into the next before `sprintf`, the tuner now offers
+  `sprintf-nested-format-calls`; keep the helper calls nested in the variadic argument list.
+  Unlocked `FUN_00474390`.
+- **Post-decrement in the guard explains a hidden compare slot**. If the oracle stores
+  a call result, copies it, decrements the original and compares the copy with zero, write
+  `if (index-- != 0)`. Unlocked `FUN_004d1c00`.
+- **A zero-composite parameter can control multiplication operand order**. When two
+  parameter multiplication chains are emitted in the wrong order, write the parameter that
+  must be evaluated first as `(param + 0) * stride`; no extra add is emitted. Unlocked
+  `FUN_004d1c00`.
+- **Sequential `return` guards are not always `else if` chains**. When every comparison
+  body in the oracle is just `xor eax,eax; jmp end` and the next comparison follows without
+  an extra skip jump, write independent `if (...) return 0;` statements and a final `return 1`.
+  Unlocked `FUN_00485fc0`.
+- **A zero-composite global can pin equality operand order**. If VC2 canonicalises
+  `global == param` into the wrong memory/register comparison, write `(global + 0) == param`;
+  no extra instruction is emitted. Unlocked `FUN_00443bd0`.

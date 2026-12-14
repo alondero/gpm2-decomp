@@ -2165,6 +2165,101 @@ def inverted_empty_if_guards(source):
     return variants
 
 
+def split_call_arguments(text):
+    """Split a C argument list at top-level commas."""
+    parts = []
+    start = 0
+    depth = 0
+    for index, char in enumerate(text):
+        if char in "([":
+            depth += 1
+        elif char in ")]":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parts.append(text[start:index].strip())
+            start = index + 1
+    parts.append(text[start:].strip())
+    return parts
+
+
+def extract_call(source, position, name):
+    """Return (arguments, index-after-close) for a call whose name starts at position."""
+    if not source.startswith(name, position):
+        return None
+    opening = position + len(name)
+    if opening >= len(source) or source[opening] != "(":
+        return None
+    depth = 1
+    for index in range(opening + 1, len(source)):
+        char = source[index]
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return source[opening + 1:index], index + 1
+    return None
+
+
+def sprintf_nested_format_calls(source):
+    """Reclaim sprintf arguments Ghidra folded into multi-argument format calls.
+
+    FUN_004a6370 takes one argument. In the oracle, later sprintf arguments are
+    already on the stack while that one-argument call is made, so Ghidra often
+    misreads those outer arguments as extra arguments to FUN_004a6370.
+    """
+    pattern = re.compile(r"(?m)^(?P<indent>[ 	]+)(?P<temp>[A-Za-z_]\w*) = FUN_004a63b0\(")
+    changed = source
+    replaced = False
+    for _ in range(4):
+        found = pattern.search(changed)
+        if not found:
+            break
+        indent = found["indent"]
+        temp = found["temp"]
+        call1 = extract_call(changed, changed.find("FUN_004a63b0", found.start()), "FUN_004a63b0")
+        if not call1:
+            break
+        copied_args, after_call1 = call1
+        if after_call1 >= len(changed) or changed[after_call1] != ";":
+            break
+        second_start = after_call1 + 1
+        prefix2 = chr(10) + indent + temp + " = "
+        if not changed.startswith(prefix2, second_start):
+            break
+        name2 = second_start + len(prefix2)
+        call2 = extract_call(changed, name2, "FUN_004a6370")
+        if not call2:
+            break
+        format_args, after_call2 = call2
+        if after_call2 >= len(changed) or changed[after_call2] != ";":
+            break
+        third_start = after_call2 + 1
+        prefix3 = chr(10) + indent
+        if not changed.startswith(prefix3, third_start):
+            break
+        name3 = third_start + len(prefix3)
+        call3 = extract_call(changed, name3, "sprintf")
+        if not call3:
+            break
+        sprintf_args, after_call3 = call3
+        if after_call3 >= len(changed) or changed[after_call3] != ";":
+            break
+        nested = split_call_arguments(format_args)
+        outer = split_call_arguments(sprintf_args)
+        if len(nested) < 2 or not outer or nested[-1] != temp or outer[-1] != temp:
+            break
+        rebuilt = outer[:-1] + ["FUN_004a6370(%s)" % nested[0]] + nested[1:-1] + ["FUN_004a63b0(%s)" % copied_args]
+        replacement = indent + "sprintf(" + ",".join(rebuilt) + ");"
+        changed = changed[:found.start()] + replacement + changed[after_call3 + 1:]
+        if len(re.findall(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(temp), changed)) == 1:
+            declaration = re.compile((r"(?m)^\s*(?:undefined4|undefined \*|int|uint|char \*) %s;" % re.escape(temp)) + chr(10))
+            changed = declaration.sub("", changed, count=1)
+        replaced = True
+    return {"sprintf-nested-format-calls": changed} if replaced else {}
+
+
+
 def comparison_mask_ternaries(source):
     """Spell negated comparison bitmasks as the equivalent ternary choice."""
     variants = {}
@@ -2225,6 +2320,7 @@ RULES = (
     zero_equality_tests,
     sparse_switch_chains,
     inverted_empty_if_guards,
+    sprintf_nested_format_calls,
     final_switch_break,
     hoist_case_before_default,
     swap_adjacent_case_blocks,

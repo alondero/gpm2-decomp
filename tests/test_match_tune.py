@@ -1693,3 +1693,24 @@ def test_inverted_empty_if_guard_rewrites_positive_body():
     assert "if (x == -1) {" in out
     assert "  }\n  else {\n    g(x);\n  }" in out
     assert "if (x != -1)" not in out
+
+
+def test_sprintf_nested_format_calls_reclaim_outer_variadic_arguments():
+    from tools.match_tune import sprintf_nested_format_calls
+
+    source = """void f(void)
+{
+  undefined4 uVar2;
+  char buf[200];
+
+  uVar2 = FUN_004a63b0(cost);
+  uVar2 = FUN_004a6370(total,price,uVar2);
+  sprintf(buf,fmt,uVar2);
+}
+"""
+    variants = sprintf_nested_format_calls(source)
+    assert "sprintf-nested-format-calls" in variants
+    out = variants["sprintf-nested-format-calls"]
+    assert "sprintf(buf,fmt,FUN_004a6370(total),price,FUN_004a63b0(cost));" in out
+    assert "uVar2 = FUN_004a6370" not in out
+    assert "undefined4 uVar2;" not in out
