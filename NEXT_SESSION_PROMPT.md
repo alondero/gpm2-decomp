@@ -1,6 +1,6 @@
 # Next session
 
-Match total: 1376/2277 functions (60.43%; 279,460/1,262,784 game-code bytes, 22.13%).
+Match total: 1377/2277 functions (60.48%; 280,030/1,262,784 game-code bytes, 22.18%).
 Read `docs/MATCHING.md` before editing. Continue the batch loop: tuner over
 75%+ starters, manual closest failures, test-first tuner rules for repeated rewrites,
 and commits of 10-20 exact functions.
