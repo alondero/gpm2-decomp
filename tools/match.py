@@ -789,8 +789,8 @@ def command_diff(session, arguments):
             print("masked diff: local stack-slot offsets and jump targets are not compared")
         print("lines starting '-' are the oracle (wanted); lines starting '+' are yours (got)")
         print("\n".join(function["diff"]))
-    if function["exact"] and kind == "original":
-        stamp(path, "exact" if all(item["exact"] for item in entry["functions"]) else "partial")
+    if kind == "original":
+        stamp_progress(path, entry["functions"])
     return 0 if function["exact"] else 1
 
 
@@ -800,6 +800,23 @@ def stamp(path, state):
     updated = STAMP.sub(line, text, count=1) if STAMP.match(text) else line + text
     if updated != text:
         path.write_text(updated, encoding="utf-8")
+
+
+def stamp_progress(path, functions):
+    """Stamp exact, or partial with the masked progress of the furthest function, so later sessions can resume."""
+    if all(item["exact"] for item in functions):
+        stamp(path, "exact")
+        return
+    worst = max((item for item in functions if not item["exact"]), key=lambda item: item["masked_differences"])
+    stamp(path, "partial (masked %.1f%%, %d differ)" % (100 * worst["masked_score"], worst["masked_differences"]))
+
+
+STAMPED_DIFFERENCES = re.compile(r"^// MATCH: partial \(masked [\d.]+%, (\d+) differ\)")
+
+
+def stamped_differences(path):
+    found = STAMPED_DIFFERENCES.match(path.read_text(encoding="utf-8", errors="replace"))
+    return int(found[1]) if found else None
 
 
 def read_stamp(path):
@@ -831,7 +848,7 @@ def command_status(session, arguments):
     if summary["compiler"] == "original":
         for path, entry in report.items():
             if not entry["error"] and entry["functions"]:
-                stamp(path, "exact" if all(item["exact"] for item in entry["functions"]) else "partial")
+                stamp_progress(path, entry["functions"])
     print("compiler: %s" % summary["compiler_description"])
     for item in summary["functions"]:
         if not item["exact"] or arguments.all:
@@ -896,7 +913,37 @@ def command_check_without_oracle():
     return 1 if failures else 0
 
 
+def command_resume(arguments):
+    """Partial sources, fewest recorded masked differences first."""
+    rows = []
+    for path in source_files():
+        if read_stamp(path) != "partial":
+            continue
+        for va in sorted(defined_function_vas([path])):
+            if va >= arguments.start:
+                rows.append((stamped_differences(path), va, path))
+    rows.sort(key=lambda row: (row[0] is None, row[0] or 0, row[1]))
+    rows = shard(rows, getattr(arguments, "shard", None))
+    print("%d partial sources to resume. Next:" % len(rows))
+    for differing, va, path in rows[:arguments.count]:
+        print("  0x%08x  %s  %s" % (va, "unknown" if differing is None else "%d differ" % differing, path.name))
+    print("continue one with: python tools/match.py lines 0x<address>  (or diff --masked)")
+    return 0
+
+
+def shard(items, spec):
+    """Round-robin share K of N ('K/N') of an ordered queue, so parallel agents get equally good work."""
+    if not spec:
+        return items
+    number, total = (int(part) for part in spec.split("/"))
+    if not 1 <= number <= total:
+        raise SystemExit("--shard expects K/N with 1 <= K <= N, got %s" % spec)
+    return items[number - 1::total]
+
+
 def command_next(session, arguments):
+    if getattr(arguments, "resume", False):
+        return command_resume(arguments)
     done = defined_function_vas(source_files())
     evidence = json.loads(EVIDENCE.read_text(encoding="utf-8")) if EVIDENCE.is_file() else {}
     game = session.game_functions()
@@ -914,6 +961,7 @@ def command_next(session, arguments):
                             key=lambda item: (-closeness(starters[item[0]]), item[1]))
     elif arguments.smallest:
         candidates.sort(key=lambda item: item[1])
+    candidates = shard(candidates, getattr(arguments, "shard", None))
     print("%d of %d game functions have no source yet. Next:" % (len(game) - len(done & set(game)), len(game)))
     for va, size in candidates[:arguments.count]:
         entry = starters.get(va)
@@ -996,6 +1044,8 @@ def main(argv=None):
     following.add_argument("--max-bytes", type=int, default=1 << 30)
     following.add_argument("--smallest", action="store_true", help="smallest first instead of address order")
     following.add_argument("--closest", action="store_true", help="best Ghidra starter score first (run tools/match_ghidra.py to score)")
+    following.add_argument("--resume", action="store_true", help="partial sources instead, fewest masked differences first")
+    following.add_argument("--shard", help="K/N: this agent's round-robin share of the queue, for N parallel agents")
     arguments = parser.parse_args(argv)
     if arguments.command == "check" and not ORACLE.is_file():
         return command_check_without_oracle() or 0

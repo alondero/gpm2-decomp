@@ -212,6 +212,44 @@ def test_stamp_rewrites_only_the_first_line(tmp_path):
     assert match.read_stamp(path) == "exact"
 
 
+def test_partial_stamp_records_masked_progress(tmp_path):
+    path = tmp_path / "fn.c"
+    path.write_text("// MATCH: todo\nint x;\n", encoding="utf-8")
+    match.stamp_progress(path, [{"exact": False, "masked_score": 0.9789, "masked_differences": 62}])
+    assert path.read_text(encoding="utf-8") == "// MATCH: partial (masked 97.9%, 62 differ)\nint x;\n"
+    assert match.read_stamp(path) == "partial"
+    assert match.stamped_differences(path) == 62
+    match.stamp_progress(path, [{"exact": True, "masked_score": 1.0, "masked_differences": 0}])
+    assert path.read_text(encoding="utf-8") == "// MATCH: exact\nint x;\n"
+
+
+def test_next_resume_lists_partial_sources_closest_first(session, tmp_path, monkeypatch, capsys):
+    sources = []
+    for va, stamp_line in ((0x00401350, "partial (masked 90.0%, 40 differ)"), (0x004013C0, "partial (masked 99.0%, 3 differ)"),
+                           (0x00509A90, "exact")):
+        path = tmp_path / ("fn_%08x.c" % va)
+        path.write_text("// MATCH: %s\nint FUN_%08x(void)\n{\n    return 0;\n}\n" % (stamp_line, va), encoding="utf-8")
+        sources.append(path)
+    monkeypatch.setattr(match, "source_files", lambda: sources)
+    arguments = SimpleNamespace(start=0, max_bytes=1 << 30, smallest=False, closest=False, resume=True, shard=None, count=5)
+    assert match.command_next(session, arguments) == 0
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("  0x")]
+    assert [line.split()[0] for line in lines] == ["0x004013c0", "0x00401350"]
+    assert "3 differ" in lines[0]
+
+
+def test_next_shard_splits_the_queue_round_robin(session, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(match, "STARTERS", tmp_path / "starters")
+    monkeypatch.setattr(match, "source_files", lambda: [])
+    write_starter_index(match.STARTERS, {0x00509A90: 0.81, 0x00401350: 0.99, 0x004013C0: 0.42})
+    seen = []
+    for shard in ("1/2", "2/2"):
+        arguments = SimpleNamespace(start=0, max_bytes=1 << 30, smallest=False, closest=True, resume=False, shard=shard, count=5)
+        assert match.command_next(session, arguments) == 0
+        seen.append([line.split()[0] for line in capsys.readouterr().out.splitlines() if line.startswith("  0x")])
+    assert seen == [["0x00401350", "0x004013c0"], ["0x00509a90"]]
+
+
 def test_progress_page_line_is_replaced_between_markers(tmp_path, monkeypatch):
     page = tmp_path / "PROGRESS.html"
     page.write_text("<p>a</p><!-- match:begin -->old<!-- match:end --><p>b</p>", encoding="utf-8")
