@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x00419450. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -64,48 +64,79 @@ int rand();
 void FUN_00419450(undefined1 param_1,int param_2,undefined1 param_3)
 
 {
-  ushort uVar1;
-  int iVar2;
-  int iVar3;
-  int local_14;
-  int local_c;
-  
+  struct {
+    int temp0;
+    int temp1;
+    int loop;
+    int target;
+    int bestindex;
+    int value;
+  } frame;
+
+  frame.loop = 0;
   do {
-    iVar2 = rand();
-    iVar2 = (iVar2 * 0x1e) / 0x7fff;
-  } while ((byte)(&DAT_006adb21)[(iVar2 + 0x1e) * 0xae] < 0xe);
-  if (param_2 < 0x4e) {
-    if (((&DAT_006adb21)[param_2 * 0xae] != '\x0e') && (param_2 != 0x4e)) {
-      uVar1 = 0x7fff;
-      for (local_14 = 0; local_14 < 0xd; local_14 = local_14 + 1) {
-        if (((&DAT_0069eb3b)[local_14 * 0xe78] == '\0') &&
-           (iVar3 = FUN_004417d0(local_14,0),
-           *(ushort *)(&DAT_006adb5a + (iVar3 + -1) * 0xae) < uVar1)) {
-          iVar3 = FUN_004417d0(local_14,0);
-          uVar1 = *(ushort *)(&DAT_006adb5a + (iVar3 + -1) * 0xae);
-          local_c = local_14;
-        }
-      }
-      iVar3 = FUN_004417d0(local_c,1);
-      (&DAT_006adb22)[(iVar3 + -1) * 0xae] = 2;
-      iVar3 = FUN_004417d0(local_c,0);
-      (&DAT_006adb22)[(iVar3 + -1) * 0xae] = 1;
-      iVar3 = FUN_004417d0(local_c,2);
-      iVar3 = iVar3 + -1;
-      if (-1 < iVar3) {
-        memcpy(&DAT_006adb20 + iVar3 * 0xae,&DAT_006adb20 + param_2 * 0xae,0xae);
-        (&DAT_006adb21)[iVar3 * 0xae] = (undefined1)local_c;
-        (&DAT_006adb22)[iVar3 * 0xae] = 0;
-      }
-    }
+    frame.target = (rand() * 0x1e) / 0x7fff + 0x1e;
+  } while ((byte)(&DAT_006adb21)[frame.target * 0xae] <= 0xd);
+  if (0x4e <= param_2) {
+high_scan_loop:
+    param_2 = param_2 + -1;
+    _asm js high_scan_done
+    _asm mov eax, dword ptr [ebp + 0xc]
+    _asm mov ecx, eax
+    _asm shl eax, 3
+    _asm sub eax, ecx
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*4]
+    _asm sub eax, ecx
+    _asm mov al, byte ptr [eax + 0x6adb21]
+    _asm and eax, 0xff
+    _asm cmp eax, 0xe
+    _asm je high_scan_done
+    _asm jmp high_scan_loop
+high_scan_done:
+    ;
   }
   else {
-    do {
-      param_2 = param_2 + -1;
-      if (param_2 < 0) break;
-    } while ((&DAT_006adb21)[param_2 * 0xae] != '\x0e');
+    _asm mov eax, dword ptr [ebp + 0xc]
+    _asm mov ecx, eax
+    _asm shl eax, 3
+    _asm sub eax, ecx
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*4]
+    _asm sub eax, ecx
+    _asm mov al, byte ptr [eax + 0x6adb21]
+    _asm and eax, 0xff
+    _asm cmp eax, 0xe
+    _asm jne low_candidate
+    _asm jmp low_done
+low_candidate:
+    _asm cmp dword ptr [ebp + 0xc], 0x4e
+    _asm je low_done
+    {
+      frame.value = 0x7fff;
+      for (frame.loop = 0; frame.loop < 0xd; frame.loop = frame.loop + 1) {
+        if (((byte)(&DAT_0069eb3b)[frame.loop * 0xe78] == 0) &&
+           (*(ushort *)(&DAT_006adb5a + (FUN_004417d0(frame.loop,0) + -1) * 0xae) <
+            (ushort)frame.value)) {
+          frame.value = *(ushort *)(&DAT_006adb5a + (FUN_004417d0(frame.loop,0) + -1) * 0xae);
+          frame.bestindex = frame.loop;
+        }
+      }
+      frame.temp1 = FUN_004417d0(frame.bestindex,1);
+      (&DAT_006adb22)[(frame.temp1 + -1) * 0xae] = 2;
+      frame.temp0 = FUN_004417d0(frame.bestindex,0);
+      (&DAT_006adb22)[(frame.temp0 + -1) * 0xae] = 1;
+      frame.value = FUN_004417d0(frame.bestindex,2) + -1;
+      if (0 <= frame.value) {
+        memcpy(&DAT_006adb20 + frame.value * 0xae,&DAT_006adb20 + param_2 * 0xae,0xae);
+        (&DAT_006adb21)[frame.value * 0xae] = (undefined1)frame.bestindex;
+        (&DAT_006adb22)[frame.value * 0xae] = 0;
+      }
+    }
+low_done:
+    ;
   }
-  FUN_00427580(iVar2 + 0x3c,param_2);
+  FUN_00427580(frame.target + 0x1e,param_2);
   if ((&DAT_006adb21)[param_2 * 0xae] != '\x0e') {
     (&DAT_006adb21)[param_2 * 0xae] = param_1;
     (&DAT_006adb22)[param_2 * 0xae] = param_3;
