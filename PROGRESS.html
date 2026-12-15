@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1530 of 2277 functions</strong> (29.33% of game code bytes); 1532 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1534 of 2277 functions</strong> (29.62% of game code bytes); 1536 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,526 / 2,277</strong>functions byte-exact<br><span class="meta">67.02% of oracle game functions</span><div class="bar"><div class="fill" style="width:67.02%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - 1,530 functions exact, dispatch and table batch recovered (2026-12-15)</h2>
-<p>The byte-exact total is now <strong>1,530/2,277 functions (67.19%)</strong>, covering <strong>370,370/1,262,784 game-code bytes (29.33%)</strong>. This batch added <code>FUN_004e8710</code> (1,505 bytes), <code>FUN_004f28d0</code> (850 bytes), <code>FUN_004d85a0</code> (806 bytes) and <code>FUN_004d1de0</code> (436 bytes).</p>
-<p>The latest matches use ordered frame reconstruction, hidden switch temporaries, direct nested formatting calls, compiler-ordered switch bodies and tightly bounded inline assembly for two indexed multiplication chains. The directed target is 70% functions and 30% game-code bytes: 64 functions and about 8,466 bytes remain.</p>
+<h2>Latest update - 1,534 functions exact, row-output batch recovered (2026-12-15)</h2>
+<p>The byte-exact total is now <strong>1,534/2,277 functions (67.37%)</strong>, covering <strong>374,096/1,262,784 game-code bytes (29.62%)</strong>. This batch added <code>FUN_0051e1a0</code> (1,249 bytes), <code>FUN_004f00f0</code> (1,207 bytes), <code>FUN_004cf4c0</code> (690 bytes) and <code>FUN_00445730</code> (580 bytes).</p>
+<p>The latest matches use interleaved compiler temporaries, ordered coordinate and string-cache frames, reused output registers and exact branch layout. The directed target is 70% functions and 30% game-code bytes: 60 functions and about 4,740 bytes remain.</p>
 </div>
 
 <div class="position">
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>4af9dbe</code></td><td>2026-12-15</td><td>Four menu, editor, dialog and control row-output functions byte-exact, including two 1.2 KB tables; total 1,534/2,277</td></tr>
 <tr><td><code>da80793</code></td><td>2026-12-15</td><td>Four dispatch, table and network packet functions byte-exact, including 1,505-byte qualifying rows; total 1,530/2,277</td></tr>
 <tr><td><code>45e2e47</code></td><td>2026-12-15</td><td>Seven decision, loader, network and search functions byte-exact, including 2,710-byte save loading; total 1,526/2,277</td></tr>
 <tr><td><code>0fb87d8</code></td><td>2026-12-15</td><td>Six decision, loader, driver-curve and network functions byte-exact, including 2,710-byte save loading; total 1,525/2,277</td></tr>
