@@ -1794,3 +1794,13 @@ void FUN_00000100(void)
     assert "second = FUN_00000020(first + 7 + FUN_00000010(1),first,3,4);" not in variants["nested-call-split-0-1"]
     assert "second = FUN_00000020(FUN_00000010(1) + 7,first,3,4);" in variants["nested-call-split-0-1"]
     assert "int FUN_00000010();" in variants["nested-call-split-0-1"]
+
+
+def test_local_array_sign_flips_offer_each_array_with_the_other_signedness():
+    from tools.match_tune import local_array_sign_flips
+
+    source = "void f(void)\n{\n  char local_16c [256];\n  byte abStack_20 [8];\n  int i;\n}\n"
+    variants = local_array_sign_flips(source)
+    assert "  unsigned char local_16c [256];\n" in variants["local-array-sign-0"]
+    assert "  char abStack_20 [8];\n" in variants["local-array-sign-1"]
+    assert len(variants) == 2

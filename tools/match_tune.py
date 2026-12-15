@@ -336,6 +336,20 @@ def extern_sign_flips(source):
     return variants
 
 
+LOCAL_ARRAY = re.compile(r"(?m)^([ \t]+)(unsigned char|char|byte|uchar|undefined1|undefined|short|unsigned short|ushort|undefined2)(\s+\w+\s*\[[^\]]+\];)$")
+ARRAY_OPPOSITES = {"char": "unsigned char", "unsigned char": "char", "byte": "char", "uchar": "char", "undefined1": "char",
+                   "undefined": "char", "short": "unsigned short", "unsigned short": "short", "ushort": "short", "undefined2": "short"}
+
+
+def local_array_sign_flips(source):
+    """Flip one local byte or short array's signedness at a time (movsx against movzx/and on element loads)."""
+    variants = {}
+    for number, found in enumerate(list(LOCAL_ARRAY.finditer(source))[:12]):
+        replacement = found[1] + ARRAY_OPPOSITES[found[2]] + found[3]
+        variants["local-array-sign-%d" % number] = source[:found.start()] + replacement + source[found.end():]
+    return variants
+
+
 def nonzero_byte_tests(source):
     """Write byte nonzero tests as the equivalent positive boundary comparison."""
     changed = re.sub(r"\b([A-Za-z_]\w*)\s*!=\s*'\\0'", r"\1 > 0", source)
@@ -2481,6 +2495,7 @@ RULES = (
     invert_if_without_else,
     split_conjunction_guards,
     extern_sign_flips,
+    local_array_sign_flips,
 )
 
 

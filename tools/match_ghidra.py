@@ -206,6 +206,40 @@ def call_arity(body, name):
     return min(counts) if counts else 0
 
 
+PARTIAL_ACCESS = re.compile(r"\b([A-Za-z_]\w*)\._(\d+)_([124])_")
+PARTIAL_TYPES = {"1": "unsigned char", "2": "unsigned short", "4": "unsigned int"}
+RAM_NAME = re.compile(r"\b[a-z]{1,3}Ram([0-9a-f]{8})\b")
+FUNCTION_VALUE = re.compile(r"(?<![&\w])(?<!\(void \*\))\b(FUN_[0-9a-f]{8})\b(?!\s*\()")
+LABEL_BEFORE_CLOSE = re.compile(r"(?m)^([ \t]*(?:case [^\n]+?|\w+):)[ \t]*\n([ \t]*\})")
+ODD_STRING_LABEL = re.compile(r"\b([su])_(?![\w]*_[0-9a-f]{8}\b)[^\s,;]*?_([0-9a-f]{8})(?![0-9a-f])")
+# Type names that WIN32_LEAN_AND_MEAN or Visual C++ 2.0's headers leave out, declared only when used.
+EXTRA_TYPES = {
+    "time_t": "#include <time.h>", "FILE": "#include <stdio.h>",
+    "SIZE_T": "typedef unsigned long SIZE_T;", "INT_PTR": "typedef int INT_PTR;", "UINT_PTR": "typedef unsigned int UINT_PTR;",
+    "LONG_PTR": "typedef long LONG_PTR;", "ULONG_PTR": "typedef unsigned long ULONG_PTR;", "DWORD_PTR": "typedef unsigned long DWORD_PTR;",
+    "HDROP": "typedef HANDLE HDROP;", "MCIERROR": "typedef DWORD MCIERROR;", "MCIDEVICEID": "typedef UINT MCIDEVICEID;",
+    "HDDEDATA": "typedef void *HDDEDATA;", "HSZ": "typedef void *HSZ;", "HCONV": "typedef void *HCONV;", "HCONVLIST": "typedef void *HCONVLIST;",
+}
+
+
+def normalise_body(body):
+    """Rewrite Ghidra-only syntax into C that Visual C++ 2.0 accepts, without changing what it computes."""
+    body = PARTIAL_ACCESS.sub(lambda m: "(*(%s *)((char *)&%s + %s))" % (PARTIAL_TYPES[m[3]], m[1], m[2]), body)
+    body = RAM_NAME.sub(r"DAT_\1", body)
+    body = ODD_STRING_LABEL.sub(r"\1_str_\2", body)
+    body = re.sub(r"\(\s*ulonglong\s*\)", "(unsigned int)", body)
+    body = re.sub(r"\(\s*longlong\s*\)", "(int)", body)
+    body = FUNCTION_VALUE.sub(r"(void *)\1", body)
+    body = LABEL_BEFORE_CLOSE.sub(r"\1 ;\n\2", body)
+    return body
+
+
+def needed_prelude(body):
+    """Includes and typedefs for the type names the body uses that the standard prelude lacks."""
+    lines = [line for name, line in EXTRA_TYPES.items() if re.search(r"\b%s\b" % name, body)]
+    return "".join(line + "\n" for line in sorted(set(lines), key=lambda line: (not line.startswith("#"), line)))
+
+
 def access_sizes(session, va):
     """Map data address -> set of (size, float) for every memory operand in the oracle function."""
     code = match.oracle_extent(session.oracle, session.inventory, va)
@@ -228,6 +262,10 @@ def global_type(name, sizes, signed, body=""):
         return "%s %s[]" % ("char" if name.startswith("s_") else "unsigned short", name)
     if name.startswith("PTR_"):
         return "unsigned char *%s" % name
+    if re.search(r"\(\*%s\)\s*\(" % re.escape(name), body):
+        return "int (*%s)()" % name
+    if re.search(r"(?:^|[=(,;{\s])\*%s\b" % re.escape(name), body, re.M) and not re.search(r"\w\s*\*\s*%s\b" % re.escape(name), body):
+        return "int *%s" % name
     found = sizes.get(address, set())
     # Ghidra's untyped `DAT_` symbols are single bytes: wider accesses appear as
     # `*(undefined4 *)(&DAT_x + offset)`, so byte arithmetic must keep a byte type.
@@ -277,6 +315,7 @@ def convert(session, signatures, va, signed=False, strip_return=True):
     # Ghidra's stack0xNN is the caller's stack at entry offset NN: parameter N/4.
     body = re.sub(r"\bstack0x([0-9a-f]+)\b", lambda m: "(*(int *)((char *)&param_1 + %d))" % (int(m[1], 16) - 4), body)
     head = signature(body)
+    body = normalise_body(body)
     if "FUN_%08x" % va not in head:
         raise ValueError("pseudocode head does not name the function")
     sizes = access_sizes(session, va)
@@ -313,14 +352,16 @@ def convert(session, signatures, va, signed=False, strip_return=True):
         hidden.append(name)
         prefix = "__declspec(dllimport) " if modes.get(name) == "pointer" else ""
         declarations.append("%sint __stdcall %s(%s);" % (prefix, name, arguments))
-    prelude = PRELUDE
+    includes = "#include <windows.h>\n" + needed_prelude(body + "\n" + "\n".join(declarations))
+    prelude = PRELUDE.replace("#include <windows.h>\n", includes)
     if hidden:
-        prelude = prelude.replace("#include <windows.h>\n", "".join("#define %s %s_hidden\n" % (n, n) for n in hidden)
-                                  + "#include <windows.h>\n" + "".join("#undef %s\n" % n for n in hidden))
+        prelude = prelude.replace(includes, "".join("#define %s %s_hidden\n" % (n, n) for n in hidden)
+                                  + includes + "".join("#undef %s\n" % n for n in hidden))
     lines = ["// MATCH: todo", "// Oracle function at virtual address 0x%08x. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely." % va, "", prelude]
     lines += ["extern %s;" % global_type(name, sizes, signed, body) for name in names]
     lines += declarations
-    registers = sorted(set(GHIDRA_REGISTERS.findall(body)))
+    registers = sorted(name for name in set(GHIDRA_REGISTERS.findall(body))
+                       if not re.search(r"(?m)^\s*[A-Za-z_][\w \t*]*\b%s\s*(\[[^\]]*\])?;" % re.escape(name), body))
     if registers:
         body = body.replace("{", "{\n  int %s;" % ", ".join(registers), 1)
     lines += ["", body]
