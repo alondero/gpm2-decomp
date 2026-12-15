@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x004bf7b0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -45,7 +45,10 @@ typedef int code();
 #define halt_baddata() 0
 
 extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_006b2250;
+#pragma pack(push,1)
+struct timing_entry_004bf7b0 { int value; char pad[2]; };
+#pragma pack(pop)
+extern struct timing_entry_004bf7b0 DAT_006b2250[];
 extern unsigned char DAT_00715f80;
 
 undefined4 FUN_004bf7b0(int param_1,int param_2)
@@ -62,15 +65,18 @@ undefined4 FUN_004bf7b0(int param_1,int param_2)
   f.found = 0;
   if ((param_2 != 10) && (param_2 != 0x12)) {
     for (; f.slot < 0x10; f.slot = f.slot + 1) {
-      if (((*(int *)(&DAT_006b2250 + (param_2 * 0x10 + f.slot) * 6) >= 0) &&
+      if (((DAT_006b2250[(param_2 + 0) * 0x10 + f.slot].value >= 0) &&
           ((byte)(&DAT_00715f80)[param_2] - 1 == (uint)*f.part)) &&
          ((byte)(&DAT_00715f80)[param_2] - 1 != f.slot)) {
         *f.part = (byte)f.slot;
         f.found = 1;
-        break;
+        goto end;
       }
-      f.part = f.part + 1;
+      else {
+        f.part = f.part + 1;
+      }
     }
   }
+end:
   return f.found;
 }

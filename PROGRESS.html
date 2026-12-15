@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1459 of 2277 functions</strong> (25.13% of game code bytes); 1468 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1481 of 2277 functions</strong> (25.55% of game code bytes); 1491 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,459 / 2,277</strong>functions byte-exact<br><span class="meta">64.08% of oracle game functions</span><div class="bar"><div class="fill" style="width:64.08%"></div></div></div>
-  <div class="metric"><strong>317,383 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">25.13% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:25.13%"></div></div></div>
-  <div class="metric"><strong>809</strong>functions with no source yet</div>
-  <div class="metric"><strong>9</strong>partial starter functions</div>
+  <div class="metric"><strong>1,481 / 2,277</strong>functions byte-exact<br><span class="meta">65.04% of oracle game functions</span><div class="bar"><div class="fill" style="width:65.04%"></div></div></div>
+  <div class="metric"><strong>322,587 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">25.55% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:25.55%"></div></div></div>
+  <div class="metric"><strong>786</strong>functions with no source yet</div>
+  <div class="metric"><strong>10</strong>partial starter functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - twenty control, copy and helper functions, 1,459 exact (2026-12-15)</h2>
-<p>The byte-exact total is now <strong>1,459/2,277 functions (64.08%)</strong>, covering <strong>317,383/1,262,784 game-code bytes (25.13%)</strong>. The 25% game-code byte milestone is now crossed. This batch matched active control scanning, track eligibility and edit selection, mode refresh, counter advance, rectangle updating, race announcement fallback, primary control hit testing, hook installation, cyclic selection loading, range validation, music sample dispatch, sponsor offer acceptance, scaled table helpers, network game joining, and option total scanning.</p>
-<p>Useful compiler shapes included fixed-size structure assignment for <code>rep movsd</code> copies, ordered two-slot frame structs, positive-empty guards, explicit else returns that preserve dead jump chains, direct one-use call results, and narrow inline assembly for bit tests. The remaining 65% function milestone is about 22 functions away.</p>
+<h2>Latest update - sixty-five percent function milestone crossed, 1,481 exact (2026-12-15)</h2>
+<p>The byte-exact total is now <strong>1,481/2,277 functions (65.04%)</strong>, covering <strong>322,587/1,262,784 game-code bytes (25.55%)</strong>. Both primary milestones are now crossed. This batch added twenty-two sound, record sorting, staff selection, palette, bitmap, file-view, race-screen, text drawing, font decoding, part-slot, comparison and helper functions.</p>
+<p>Useful compiler shapes included ordered frame structs, direct parameter bit tests, explicit jump-threading labels, mutation of an incoming command cursor, base-plus-offset immediates, dead comparison guards, and narrow inline assembly where the original compiler exposed partial-register and branch-chain artifacts. The next natural threshold is 66% functions, while larger starters offer the fastest byte gains.</p>
 </div>
 
 <div class="position">
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-15</td><td>Twenty-two sound, drawing, file-view and helper functions byte-exact; 65% function milestone crossed; total 1,481/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-15</td><td>Twenty control, copy, validation and helper functions byte-exact; 25% byte milestone crossed; total 1,459/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-15</td><td>Ten compact control, drawing and comparison functions byte-exact; total 1,439/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-14</td><td>Eighteen network, table, control and compact helper functions byte-exact; total 1,429/2,277</td></tr>
