@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x004cbb90. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -48,34 +48,36 @@ extern unsigned int DAT_0057b2ee;
 extern unsigned char DAT_0069eb3b;
 undefined4 FUN_00506c40(int param_1,int param_2,int param_3,uint param_4);
 
-void FUN_004cbb90(undefined1 param_1,byte param_2,undefined1 param_3)
+void FUN_004cbb90(undefined1 param_1,byte param_2,undefined1 param_3,int param_4,...)
 
 {
-  int iVar1;
-  byte local_3c;
-  int *local_38;
-  undefined1 local_30;
-  int local_2f;
-  undefined1 local_2e;
-  int aiStack_2c [10];
+  struct {
+    byte counter;
+    int *cursor;
+    int value;
+    undefined1 first;
+    byte second;
+    undefined1 third;
+    int values[10];
+  } frame;
   
-  local_3c = 0;
+  frame.counter = 0;
   if (((&DAT_0069eb3b)[(uint)param_2 * 0xe78] != '\x01') || (param_2 == 0)) {
   }
   else {
-    local_30 = param_1;
-    local_2f = param_2;
-    local_2e = param_3;
-    local_38 = (int *)&(*(int *)((char *)&param_1 + 12));
+    frame.first = param_1;
+    frame.second = param_2;
+    frame.third = param_3;
+    frame.cursor = &param_4;
     do {
-      iVar1 = *local_38;
-      aiStack_2c[local_3c] = iVar1;
-      local_3c = local_3c + 1;
-      if (iVar1 == -1) break;
-      local_38 = local_38 + 1;
-    } while (local_3c < 10);
+      frame.cursor = frame.cursor + 1;
+      frame.value = frame.cursor[-1];
+      frame.values[frame.counter] = frame.value;
+      frame.counter++;
+    } while (frame.value != -1 && (uint)frame.counter < 10);
+    frame.cursor = 0;
     if (DAT_0057b2ee != 0) {
-      FUN_00506c40(0x53,0,param_2,0,&local_30,0x2c);
+      FUN_00506c40(0x53,0,param_2,0,&frame.first,0x2c);
     }
   }
 }
