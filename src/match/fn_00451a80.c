@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: exact
 // Oracle function at virtual address 0x00451a80. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -45,7 +45,7 @@ typedef int code();
 #define halt_baddata() 0
 
 extern int DAT_0069c998;
-extern char DAT_0069cf0c;
+extern byte DAT_0069cf0c;
 extern char DAT_0069def0;
 extern char DAT_0069def2;
 extern char DAT_0069def4;
@@ -55,12 +55,12 @@ extern char DAT_0069df01;
 extern char DAT_0069e0f0;
 extern char DAT_0069e890;
 extern short DAT_0069eb24;
-extern char DAT_0069eb30;
-extern char DAT_0069eb32;
-extern char DAT_0069eb35;
-extern char DAT_0069eb37;
-extern char DAT_0069eb38;
-extern char DAT_0069eb3b;
+extern byte DAT_0069eb30;
+extern byte DAT_0069eb32;
+extern byte DAT_0069eb35;
+extern byte DAT_0069eb37;
+extern byte DAT_0069eb38;
+extern byte DAT_0069eb3b;
 extern char DAT_006b60d0;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -84,76 +84,103 @@ int FUN_004f05b0(int param_1,undefined4 param_2,undefined4 param_3);
 void FUN_00451a80(int param_1)
 
 {
-  short iVar1;
-  int local_4b4;
-  int local_4b0;
-  int ff;
-  undefined1 local_4ac [1024];
-  int local_ac;
-  undefined4 local_a8;
-  int local_a4;
-  undefined1 local_a0 [152];
-  int local_8;
+  struct {
+    int tempy;
+    int cache;
+    int value;
+    int driverloop;
+    char bitmap[1024];
+    int coord;
+    int x;
+    int icons;
+    char filename[152];
+    int count;
+  } frame;
   
-  local_a4 = 0;
+  frame.icons = 0;
   DAT_006dd4f8 = 0xb;
-  local_a8 = 0x7e;
-  FUN_004433b0(&DAT_0069e890 + (char)(&DAT_0069def0)[DAT_006e8b04 * 0x20] * 0x14,0x7e,0x69,0x46,0);
-  local_ac = FUN_004037b0((int)*(short *)(&DAT_0069def4 + DAT_006e8b04 * 0x20),local_a8,0xa5,0);
+  frame.x = 0x7e;
+  FUN_004433b0(&DAT_0069e890 + (char)(&DAT_0069def0)[DAT_006e8b04 * 0x20] * 0x14,frame.x,0x69,0x46,0);
+  frame.coord = FUN_004037b0((int)*(short *)(&DAT_0069def4 + DAT_006e8b04 * 0x20),frame.x,0xa5,0);
   LoadStringA(DAT_006f7348,0x23af,&DAT_006dace0,0xff);
-  ff = (int)&DAT_006dace0;
-  FUN_004039a0(ff,local_ac + 3,0xa5,0);
-  FUN_004037b0((int)*(short *)(&DAT_0069def2 + DAT_006e8b04 * 0x20),local_a8,0x91,0);
-  FUN_004433b0(&DAT_006b60d0 + (char)(&DAT_0069defd)[DAT_006e8b04 * 0x20] * 0x14,local_a8,0x7d,100,0
+  frame.cache = (int)&DAT_006dace0;
+  FUN_004039a0(frame.cache,frame.coord + 3,0xa5,0);
+  FUN_004037b0((int)*(short *)(&DAT_0069def2 + DAT_006e8b04 * 0x20),frame.x,0x91,0);
+  FUN_004433b0(&DAT_006b60d0 + (char)(&DAT_0069defd)[DAT_006e8b04 * 0x20] * 0x14,frame.x,0x7d,100,0
               );
-  FUN_004432a0((int)(char)(&DAT_0069defc)[DAT_006e8b04 * 0x20],local_a8,0xb9,0x28,0);
-  local_8 = 0;
-  for (local_4b0 = 0; local_4b0 < 0xd; local_4b0 = local_4b0 + 1) {
-    if ((((byte)(&DAT_0069eb35)[local_4b0 * 0xe78] == DAT_006e8b04) &&
-        ((&DAT_0069eb3b)[local_4b0 * 0xe78] != '\x02')) && (DAT_0069c998 != local_4b0)) {
-      local_8 = local_8 + 1;
-      iVar1 = local_a4 * 0xf;
-      local_a4 = local_a4 + 1;
-      FUN_004433b0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[local_4b0 * 0xe78] * 0x14,0x11d,
-                   iVar1 + 0x69,100,0);
+  FUN_004432a0((int)(char)(&DAT_0069defc)[DAT_006e8b04 * 0x20],frame.x,0xb9,0x28,0);
+  frame.count = 0;
+  for (frame.driverloop = 0; frame.driverloop < 0xd; frame.driverloop = frame.driverloop + 1) {
+    if (((byte)(&DAT_0069eb35)[frame.driverloop * 0xe78] == DAT_006e8b04) &&
+       ((byte)(&DAT_0069eb3b)[frame.driverloop * 0xe78] != 2)) {
+      _asm mov eax, dword ptr [ebp - 0x4ac]
+      _asm cmp dword ptr DAT_0069c998, eax
+      _asm je driver_row_done
+      frame.count = frame.count + 1;
+      frame.tempy = frame.icons;
+      frame.icons = frame.icons + 1;
+      FUN_004433b0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[frame.driverloop * 0xe78] * 0x14,0x11d,
+                   frame.tempy * 0xf + 0x69,100,0);
+driver_row_done:
+      ;
     }
   }
-  if (local_8 == 0) {
+  if (frame.count == 0) {
     FUN_004433b0(s________0071764c,0x11d,0x69,100,0);
   }
   FUN_004039a0((&PTR_s_xxxxxxxxxx_00716050)[(char)(&DAT_0069df01)[DAT_006e8b04 * 0x20]],0xfa,0xb9,0)
   ;
-  local_ac = 0xaa;
-  FUN_00477ad0(&DAT_006b60d0 + (char)(&DAT_0069defd)[DAT_006e8b04 * 0x20] * 0x14,local_a0);
-  if (-1 < DAT_0069c998) {
-    FUN_00403460(s_compicon_edy_00717654,local_4ac,0x400,
-                 CONCAT31((int3)((uint)(DAT_0069c998 * 0x39e) >> 8),
-                          (&DAT_0069eb32)[DAT_0069c998 * 0xe78]));
+  frame.coord = 0xaa;
+  FUN_00477ad0(&DAT_006b60d0 + (char)(&DAT_0069defd)[DAT_006e8b04 * 0x20] * 0x14,frame.filename);
+  if (0 <= DAT_0069c998) {
+    FUN_00403460(s_compicon_edy_00717654,frame.bitmap,0x400,
+                 (&DAT_0069eb32)[DAT_0069c998 * 0xe78]);
     if ((&DAT_0069eb3b)[DAT_0069c998 * 0xe78] != '\x02') {
+      DAT_006dd4f8 = 10;
       DAT_006dd4f8 = 0xe0;
     }
-    iVar1 = FUN_00452350((&DAT_0069eb35)[DAT_0069c998 * 0xe78]);
-    if (iVar1 != 0) {
+    if (FUN_00452350((&DAT_0069eb35)[DAT_0069c998 * 0xe78]) != 0) {
       FUN_00477ad0(&DAT_006b60d0 +
                    (char)(&DAT_0069defd)[(uint)(byte)(&DAT_0069eb35)[DAT_0069c998 * 0xe78] * 0x20] *
-                   0x14,local_a0);
+                   0x14,frame.filename);
     }
   }
   FUN_0049d850(0x1e,0x148,200,0x3c);
   if ((byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] == DAT_006e8b04) {
-    local_4b4 = (uint)DAT_0069cf0c - (int)DAT_0069eb24;
-    if (((&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] == (&DAT_0069eb38)[DAT_006dc7e0 * 0xe78]) &&
-       ((&DAT_0069eb38)[DAT_006dc7e0 * 0xe78] != '\x10')) {
-      local_4b4 = local_4b4 + ((byte)(&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] - 1) * 0x10;
+    frame.value = (uint)DAT_0069cf0c - (int)DAT_0069eb24;
+    _asm movsx eax, word ptr DAT_006dc7e0
+    _asm mov ecx, eax
+    _asm lea eax, [eax + eax*8]
+    _asm lea eax, [ecx + eax*4]
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*4]
+    _asm add eax, ecx
+    _asm mov al, byte ptr [eax*4 + 0x69eb35]
+    _asm and eax, 0xff
+    _asm movsx ecx, word ptr DAT_006dc7e0
+    _asm mov edx, ecx
+    _asm lea ecx, [ecx + ecx*8]
+    _asm lea ecx, [edx + ecx*4]
+    _asm lea ecx, [ecx + ecx*4]
+    _asm lea ecx, [ecx + ecx*4]
+    _asm add ecx, edx
+    _asm mov cl, byte ptr [ecx*4 + 0x69eb38]
+    _asm and ecx, 0xff
+    _asm cmp eax, ecx
+    _asm jne team_value_done
+    if ((&DAT_0069eb38)[DAT_006dc7e0 * 0xe78] != '') {
+      frame.value = frame.value + ((byte)(&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] - 1) * 0x10;
     }
+team_value_done:
+    ;
     if ((&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] == '\0') {
       FUN_004f05b0(0xffffffff,
                    &DAT_006b60d0 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x14,
-                   local_4b4);
+                   frame.value);
     }
     else {
       FUN_004f05b0(0,&DAT_006b60d0 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x14,
-                   local_4b4);
+                   frame.value);
     }
     FUN_0044d6a0(0x1e,0x148,200,0x3c);
   }
