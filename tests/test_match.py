@@ -204,6 +204,17 @@ def test_packet_names_everything_the_function_refers_to(session):
     assert "int FUN_00401350()" in starter
 
 
+def test_packet_shows_ledger_types_for_globals(session, tmp_path, monkeypatch):
+    from tools import match_types
+    ledger = tmp_path / "types.tsv"
+    ledger.write_text("name\ttype\tstatus\tfiles\tother types\tfiles needing another type\n"
+                      "main_value_006dc714\tint\tproven\t12\tunsigned int x3\t\n", encoding="utf-8")
+    monkeypatch.setattr(match_types, "LEDGER", ledger)
+    monkeypatch.setattr(match, "OUT", tmp_path / "out")
+    path, _ = match.write_packet(session, VA)
+    assert "- `DAT_006dc714 (.bss)` — ledger: `extern int main_value_006dc714;` (proven, 12 files)" in path.read_text(encoding="utf-8")
+
+
 def test_stamp_rewrites_only_the_first_line(tmp_path):
     path = tmp_path / "fn.c"
     path.write_text("// MATCH: todo\nint x;\n", encoding="utf-8")

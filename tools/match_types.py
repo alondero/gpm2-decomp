@@ -139,6 +139,19 @@ def load():
     return found
 
 
+def by_address():
+    """{virtual address: (type, name, status, file count)} from the committed ledger."""
+    if not LEDGER.is_file():
+        return {}
+    found = {}
+    for line in LEDGER.read_text(encoding="utf-8").splitlines()[1:]:
+        fields = line.split("\t")
+        address = match.symbol_va(fields[0]) if fields else None
+        if address is not None and len(fields) >= 4:
+            found[address] = (fields[1], fields[0], fields[2], fields[3])
+    return found
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--prove", action="store_true", help="recompile disagreeing files with the majority type")

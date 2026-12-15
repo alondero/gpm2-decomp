@@ -70,3 +70,15 @@ def test_string_labels_with_punctuation_become_identifiers():
 def test_global_dereferenced_directly_is_declared_as_a_pointer():
     assert global_type("DAT_006ba6f4", {}, False, "*DAT_006ba6f4 = *param_6;") == "int *DAT_006ba6f4"
     assert global_type("DAT_006ba6f4", {}, False, "x = y * DAT_006ba6f4;") == "unsigned char DAT_006ba6f4"
+
+
+from tools.match_ghidra import keeps_existing_starter
+
+
+def test_a_better_existing_starter_is_kept():
+    tuned = {"score": 0.775, "masked": 0.979, "masked_differences": 62, "exact": False, "error": None}
+    assert keeps_existing_starter(tuned, 0.70, {"masked": 0.90, "masked_differences": 245})
+    assert not keeps_existing_starter(tuned, 0.80, {"masked": 0.99, "masked_differences": 10})
+    assert keeps_existing_starter({"score": 0.9, "exact": False, "error": None}, 0.7, None)
+    assert not keeps_existing_starter(None, 0.1, None)
+    assert not keeps_existing_starter({"score": 0.0, "exact": False, "error": "C2224"}, 0.1, None)

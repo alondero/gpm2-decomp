@@ -688,10 +688,17 @@ def write_packet(session, va):
     frame = re.search(r"sub esp, (0x[0-9a-f]+|\d+)", "\n".join(lines[:4]))
     out += ["Local variable area: %s bytes." % (int(frame[1], 0) if frame else 0), "",
             "## Oracle assembly (the target)", "", "```"] + lines + ["```", ""]
+    from tools import match_types
+    ledger = match_types.by_address()
     known = []
     for value, name in sorted(references.items()):
         source = find_source(value) if value in session.inventory else None
-        known.append("- `%s`%s" % (name, " — already written in `src/match/%s`; copy its declaration" % source.name if source else ""))
+        note = " — already written in `src/match/%s`; copy its declaration" % source.name if source else ""
+        if value in ledger:
+            declared, kind, status, files = ledger[value]
+            note += " — ledger: `extern %s %s%s;` (%s, %s files)" % (
+                declared.rstrip("[]"), kind, "[]" if declared.endswith("[]") else "", status, files)
+        known.append("- `%s`%s" % (name, note))
     out += ["## Things this function refers to", ""] + (known or ["- nothing"]) + [""]
     if pseudo.is_file():
         out += ["## Ghidra pseudocode (an unvalidated hint; the assembly above is the truth)", "", "```c", pseudo.read_text(encoding="utf-8", errors="replace").strip(), "```", ""]

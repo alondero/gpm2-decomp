@@ -387,6 +387,19 @@ def evaluate(session, candidates):
     return results
 
 
+def keeps_existing_starter(existing, score, masked):
+    """True when the starter already on disk is better than a new conversion.
+
+    match_tune.py and match_permute.py improve starters in place, so a rerun of
+    the converter must not throw those improvements away.
+    """
+    if not existing or existing.get("error") and not existing.get("score"):
+        return False
+    if masked and "masked_differences" in existing:
+        return (existing["masked_differences"], -existing["score"]) < (masked["masked_differences"], -score)
+    return existing.get("score", 0.0) > score
+
+
 def run(session, targets, write_exact=True, verbose=False):
     signatures = SignatureTable(session)
     work = STARTERS / "work"
@@ -415,9 +428,13 @@ def run(session, targets, write_exact=True, verbose=False):
     for va, (score, exact, error, path, masked) in sorted(best.items()):
         key = "%08x" % va
         starter = STARTERS / ("fn_%08x.c" % va)
-        if error and score == 0.0:
+        if error and score == 0.0 and starter.is_file() and keeps_existing_starter(index.get(key), 0.0, None):
+            pass
+        elif error and score == 0.0:
             index[key] = {"score": 0.0, "exact": False, "error": error}
             starter.unlink(missing_ok=True)
+        elif not exact and starter.is_file() and keeps_existing_starter(index.get(key), score, masked):
+            pass
         else:
             starter.write_text(sources[path], encoding="utf-8")
             index[key] = dict({"score": round(score, 4), "exact": exact, "error": error}, **(masked or {}))
