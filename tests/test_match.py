@@ -130,6 +130,12 @@ def test_masked_score_counts_real_instruction_differences():
     assert 0.5 < score < 0.999
 
 
+def test_masked_score_counts_extra_instructions_on_our_side():
+    oracle = PROLOGUE + STORE_SLOT_10 + EPILOGUE
+    ours = PROLOGUE + STORE_SLOT_10 + bytes.fromhex("25ffff0000") + EPILOGUE   # and eax, 0xffff
+    assert match.masked_score(ours, oracle, VA)[1] == 1
+
+
 def test_masked_diff_shows_only_real_differences():
     oracle = PROLOGUE + STORE_SLOT_10 + LOAD_ONE + EPILOGUE
     ours = PROLOGUE + STORE_SLOT_14 + LOAD_TWO + EPILOGUE

@@ -338,7 +338,10 @@ def masked_instruction_text(instruction):
 
 
 def masked_score(linked, target, va):
-    """(similarity, oracle instructions that differ) ignoring local slots and jump targets.
+    """(similarity, instructions that differ) ignoring local slots and jump targets.
+
+    The count is the larger of the unmatched oracle and unmatched candidate
+    instructions, so extra instructions on either side are counted.
 
     A large function whose byte score is low can be one frame-layout fix away
     from exact; this score measures the distance that remains in the code itself.
@@ -349,7 +352,7 @@ def masked_score(linked, target, va):
     ours = [masked_instruction_text(line) for line in disassemble(linked, va)]
     matcher = difflib.SequenceMatcher(None, theirs, ours, autojunk=False)
     same = sum(block.size for block in matcher.get_matching_blocks())
-    return min(matcher.ratio(), 0.999), len(theirs) - same
+    return min(matcher.ratio(), 0.999), max(len(theirs), len(ours)) - same
 
 
 def compare(linked, target, va, masked=False):
@@ -440,11 +443,18 @@ def find_compiler(config):
     return "none", "no compiler found", None
 
 
-def compile_sources(paths, config=None):
-    """Compile changed sources. Returns (compiler kind, description, {path: object path or error text})."""
-    config = config or load_config()
+def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
+    """Compile changed sources. Returns (compiler kind, description, {path: object path or error text}).
+
+    extra_flags are added to the original compiler's flags (for example /Zi for
+    debug records); give such builds their own cache folder so they never
+    replace the objects of the normal build.
+    """
+    config = json.loads(json.dumps(config or load_config()))
+    if extra_flags:
+        config["original"]["flags"] = config["original"]["flags"] + list(extra_flags)
     kind, description, runner = find_compiler(config)
-    objects = OUT / "obj"
+    objects = OUT / cache
     objects.mkdir(parents=True, exist_ok=True)
     headers = b"".join(sorted(header.read_bytes() for header in SRC.glob("*.h")))
     salt = json.dumps([kind, description, config], sort_keys=True).encode() + headers
@@ -539,8 +549,8 @@ class Session:
             })
         return sorted(results, key=lambda item: item["va"])
 
-    def evaluate_sources(self, paths):
-        kind, description, compiled = compile_sources(paths)
+    def evaluate_sources(self, paths, extra_flags=(), cache="obj"):
+        kind, description, compiled = compile_sources(paths, extra_flags=extra_flags, cache=cache)
         report = {}
         for path, outcome in compiled.items():
             if isinstance(outcome, str):
@@ -963,6 +973,17 @@ def main(argv=None):
     diff.add_argument("va")
     diff.add_argument("--masked", action="store_true", help="ignore local stack-slot offsets and jump targets; show only real instruction differences")
     commands.add_parser("rescore", help="record masked scores for all Ghidra starters (ranks next --closest)")
+    frame = commands.add_parser("frame", help="local variable layout against the oracle; --solve renames locals until it matches")
+    frame.add_argument("va", nargs="?")
+    frame.add_argument("--solve", action="store_true", help="rename locals until the frame matches; writes only an EXACT result")
+    frame.add_argument("--auto", action="store_true", help="solve every starter without a source whose masked differences are at most --max-differences")
+    frame.add_argument("--max-differences", type=int, default=0)
+    lines = commands.add_parser("lines", help="differences attributed to the C source lines that produced them")
+    lines.add_argument("va")
+    lines.add_argument("--all", action="store_true", help="also list matching lines")
+    probe = commands.add_parser("probe", help="compile a C file or snippet and print its code and frame (no oracle needed)")
+    probe.add_argument("file", nargs="?")
+    probe.add_argument("--code", help="C source text to compile instead of a file")
     packet = commands.add_parser("packet", help="print the work packet for a function")
     packet.add_argument("va")
     status = commands.add_parser("status", help="compile everything and print totals")
@@ -983,6 +1004,11 @@ def main(argv=None):
             print("oracle executable not present; PROGRESS.html match line unchanged")
             return 0
         raise SystemExit("oracle executable not present; only 'check' supports compile-only mode")
+    if arguments.command in ("frame", "lines", "probe"):
+        from tools import match_debug
+        if arguments.command == "probe":
+            return match_debug.command_probe(None, arguments) or 0
+        return getattr(match_debug, "command_" + arguments.command)(Session(), arguments)
     session = Session()
     handler = {"new": command_new, "diff": command_diff, "packet": command_packet, "status": command_status,
                "check": command_check, "next": command_next, "rescore": command_rescore}[arguments.command]
