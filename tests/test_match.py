@@ -99,6 +99,54 @@ def test_control_flow_targets_are_normalised_for_structural_scores():
     assert match.structural_instruction_text((0, b"", "call dword ptr [0x00720614]")) == "call dword ptr [0x00720614]"
 
 
+PROLOGUE, EPILOGUE = bytes.fromhex("558bec"), bytes.fromhex("c9c3")
+STORE_SLOT_10, STORE_SLOT_14 = bytes.fromhex("8945f0"), bytes.fromhex("8945ec")
+LOAD_ONE, LOAD_TWO = bytes.fromhex("b801000000"), bytes.fromhex("b802000000")
+
+
+def test_masked_text_hides_local_slots_and_control_flow_targets_but_keeps_parameters():
+    assert match.masked_instruction_text((0, b"", "mov dword ptr [ebp - 0x10], eax")) == "mov dword ptr [ebp - <slot>], eax"
+    assert match.masked_instruction_text((0, b"", "lea eax, [ebp + eax*4 - 0x1c]")) == "lea eax, [ebp + eax*4 - <slot>]"
+    assert match.masked_instruction_text((0, b"", "mov dword ptr [ebp - 8], eax")) == "mov dword ptr [ebp - <slot>], eax"
+    assert match.masked_instruction_text((0, b"", "mov eax, dword ptr [ebp + 8]")) == "mov eax, dword ptr [ebp + 8]"
+    assert match.masked_instruction_text((0, b"", "jne 0x00401390")) == "jne <target>"
+    assert match.masked_instruction_text((0, b"", "sub esp, 0x10")) == "sub esp, 0x10"
+
+
+def test_masked_score_ignores_a_shifted_stack_slot():
+    oracle = PROLOGUE + STORE_SLOT_10 + LOAD_ONE + EPILOGUE
+    ours = PROLOGUE + STORE_SLOT_14 + LOAD_ONE + EPILOGUE
+    score, differing = match.masked_score(ours, oracle, VA)
+    assert differing == 0
+    assert score == 0.999
+    assert match.masked_score(oracle, oracle, VA) == (1.0, 0)
+
+
+def test_masked_score_counts_real_instruction_differences():
+    oracle = PROLOGUE + STORE_SLOT_10 + LOAD_ONE + EPILOGUE
+    ours = PROLOGUE + STORE_SLOT_14 + LOAD_TWO + EPILOGUE
+    score, differing = match.masked_score(ours, oracle, VA)
+    assert differing == 1
+    assert 0.5 < score < 0.999
+
+
+def test_masked_diff_shows_only_real_differences():
+    oracle = PROLOGUE + STORE_SLOT_10 + LOAD_ONE + EPILOGUE
+    ours = PROLOGUE + STORE_SLOT_14 + LOAD_TWO + EPILOGUE
+    _, diff = match.compare(ours, oracle, VA, masked=True)
+    changed = [line for line in diff if line[:1] in "-+"]
+    assert changed == ["- 00401356  mov eax, 1", "+ 00401356  mov eax, 2"]
+
+
+def test_evaluated_functions_carry_masked_scores(session):
+    code, relocations = object_from_oracle(session)
+    changed = bytearray(code)
+    changed[0x41] = 2
+    result, = session.evaluate_object(build_object(bytes(changed), relocations, "_FUN_%08x" % VA))
+    assert result["masked_differences"] == 1
+    assert result["score"] <= result["masked_score"] < 1.0
+
+
 def test_reference_to_the_wrong_address_is_a_byte_difference(session):
     code, relocations = object_from_oracle(session, callee_name="_FUN_004ac160")
     result, = session.evaluate_object(build_object(code, relocations, "_FUN_%08x" % VA))
@@ -240,12 +288,14 @@ def test_compile_errors_are_attributed_to_their_own_file_when_banners_are_full_p
     assert match.compile_errors(log, "fn_a.c") == "F:\\work\\fn_a.c(3) : error C2373: 'first' : redefinition"
 
 
-def write_starter_index(directory, scores):
+def write_starter_index(directory, scores, masked=None):
     directory.mkdir(parents=True, exist_ok=True)
     index = {}
     for va, score in scores.items():
         (directory / ("fn_%08x.c" % va)).write_text("// MATCH: todo\nint FUN_%08x(void)\n{\n    return %d;\n}\n" % (va, va & 0xff), encoding="utf-8")
         index["%08x" % va] = {"score": score, "exact": False, "error": None}
+        if masked and va in masked:
+            index["%08x" % va].update(masked=masked[va][0], masked_differences=masked[va][1])
     (directory / "index.json").write_text(__import__("json").dumps(index), encoding="utf-8")
 
 
@@ -270,6 +320,48 @@ def test_next_closest_lists_the_best_starters_first(session, tmp_path, monkeypat
     lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("  0x")]
     assert [line.split()[0] for line in lines] == ["0x00401350", "0x00509a90"]
     assert "99.0%" in lines[0]
+
+
+def test_next_closest_prefers_the_masked_score_when_recorded(session, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(match, "STARTERS", tmp_path / "starters")
+    monkeypatch.setattr(match, "source_files", lambda: [])
+    write_starter_index(match.STARTERS, {0x00509A90: 0.55, 0x00401350: 0.99, 0x004013C0: 0.42},
+                        masked={0x00509A90: (0.98, 4), 0x00401350: (0.90, 9)})
+    arguments = SimpleNamespace(start=0, max_bytes=1 << 30, smallest=False, closest=True, count=3)
+    assert match.command_next(session, arguments) == 0
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("  0x")]
+    assert [line.split()[0] for line in lines] == ["0x00509a90", "0x00401350", "0x004013c0"]
+    assert "masked  98.0%" in lines[0] and "4 instructions differ" in lines[0]
+
+
+def test_rescore_records_masked_scores_in_the_starter_index(session, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(match, "STARTERS", tmp_path / "starters")
+    monkeypatch.setattr(match, "OUT", tmp_path / "out")
+    already_matched = tmp_path / "src" / "fn_004013c0.c"
+    already_matched.parent.mkdir()
+    already_matched.write_text("int FUN_004013c0(void)\n{\n    return 0;\n}\n", encoding="utf-8")
+    monkeypatch.setattr(match, "source_files", lambda: [already_matched])
+    write_starter_index(match.STARTERS, {0x00509A90: 0.55, 0x00401350: 0.99, 0x004013C0: 0.42})
+    compiled = []
+
+    def fake_evaluate(paths):
+        report = {}
+        for path in paths:
+            compiled.append(Path(path).stem)
+            va = int(Path(path).stem[-8:], 16)
+            report[path] = {"error": None, "functions": [
+                {"va": va, "score": 0.5, "masked_score": 0.875 if va == 0x00509A90 else 0.75, "masked_differences": 3}]}
+        return "original", "test compiler", report
+
+    monkeypatch.setattr(session, "evaluate_sources", fake_evaluate)
+    assert match.command_rescore(session, SimpleNamespace()) == 0
+    index = __import__("json").loads((match.STARTERS / "index.json").read_text(encoding="utf-8"))
+    assert index["00509a90"]["masked"] == 0.875
+    assert index["00509a90"]["masked_differences"] == 3
+    assert index["00401350"]["masked"] == 0.75
+    assert index["00401350"]["score"] == 0.99
+    assert "masked" not in index["004013c0"]
+    assert sorted(compiled) == ["starter_00401350", "starter_00509a90"]
 
 
 def test_ghidra_starter_rules():

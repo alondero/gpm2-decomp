@@ -324,13 +324,49 @@ def structural_score(linked, target, va):
     return min(matcher.ratio(), 0.999)
 
 
-def compare(linked, target, va):
-    """Return (score 0..1, unified instruction diff lines). Score 1.0 means identical bytes."""
+LOCAL_SLOT = re.compile(r"\[ebp([^\]]*?) - (?:0x[0-9a-f]+|[0-9]+)\]")
+
+
+def masked_instruction_text(instruction):
+    """Structural text with local stack-slot displacements hidden as well.
+
+    Parameters (``[ebp + N]``) keep their offsets because they are fixed by the
+    signature; locals move whenever the frame layout differs, which otherwise
+    marks every later local access as a difference.
+    """
+    return LOCAL_SLOT.sub(r"[ebp\1 - <slot>]", structural_instruction_text(instruction))
+
+
+def masked_score(linked, target, va):
+    """(similarity, oracle instructions that differ) ignoring local slots and jump targets.
+
+    A large function whose byte score is low can be one frame-layout fix away
+    from exact; this score measures the distance that remains in the code itself.
+    """
+    if linked == target:
+        return 1.0, 0
+    theirs = [masked_instruction_text(line) for line in disassemble(target, va)]
+    ours = [masked_instruction_text(line) for line in disassemble(linked, va)]
+    matcher = difflib.SequenceMatcher(None, theirs, ours, autojunk=False)
+    same = sum(block.size for block in matcher.get_matching_blocks())
+    return min(matcher.ratio(), 0.999), len(theirs) - same
+
+
+def compare(linked, target, va, masked=False):
+    """Return (score 0..1, unified instruction diff lines). Score 1.0 means identical bytes.
+
+    With masked=True the diff ignores local stack-slot offsets and jump targets,
+    leaving only differences in the instructions themselves.
+    """
     if linked == target:
         return 1.0, []
     ours = disassemble(linked, va)
     theirs = disassemble(target, va)
-    matcher = difflib.SequenceMatcher(None, [line[1] for line in theirs], [line[1] for line in ours], autojunk=False)
+    if masked:
+        matcher = difflib.SequenceMatcher(None, [masked_instruction_text(line) for line in theirs],
+                                          [masked_instruction_text(line) for line in ours], autojunk=False)
+    else:
+        matcher = difflib.SequenceMatcher(None, [line[1] for line in theirs], [line[1] for line in ours], autojunk=False)
     score = min(matcher.ratio(), 0.999)
     left = ["%s" % line[2] for line in theirs]
     right = ["%s" % line[2] for line in ours]
@@ -480,6 +516,7 @@ class Session:
         self.oracle = Oracle()
         self.inventory = load_inventory()
         self.table = load_symbol_table()
+        self.masked_diff = False
 
     def evaluate_object(self, obj_bytes):
         obj = CoffObject(obj_bytes)
@@ -491,9 +528,13 @@ class Session:
             if va not in self.inventory:
                 problems.append("0x%08x is not a function entry in the inventory" % va)
             score, diff = compare(linked, target, va)
+            if self.masked_diff:
+                diff = compare(linked, target, va, masked=True)[1]
+            masked, differing = masked_score(linked, target, va)
             results.append({
                 "name": symbol["name"].lstrip("_"), "va": va, "size": len(target), "score": score,
                 "shape_score": structural_score(linked, target, va),
+                "masked_score": masked, "masked_differences": differing,
                 "exact": score == 1.0 and not problems, "problems": problems, "diff": diff,
             })
         return sorted(results, key=lambda item: item["va"])
@@ -665,6 +706,21 @@ def starter_scores():
             if entry.get("score") and (STARTERS / ("fn_%s.c" % key)).is_file()}
 
 
+def starter_index():
+    """{va: index entry} for starters that compiled, with their file present."""
+    index = STARTERS / "index.json"
+    if not index.is_file():
+        return {}
+    entries = json.loads(index.read_text(encoding="utf-8"))
+    return {int(key, 16): entry for key, entry in entries.items()
+            if entry.get("score") and (STARTERS / ("fn_%s.c" % key)).is_file()}
+
+
+def closeness(entry):
+    """Ranking key for a starter: the masked score when recorded, else the byte score."""
+    return entry.get("masked", entry["score"])
+
+
 def shown(path):
     """A path for messages: repository-relative when inside the checkout."""
     try:
@@ -697,6 +753,7 @@ def command_new(session, arguments):
 
 def command_diff(session, arguments):
     va = parse_va(arguments.va)
+    session.masked_diff = getattr(arguments, "masked", False)
     path = find_source(va)
     if path is None:
         raise SystemExit("no source defines a function ending in _%08x; run: python tools/match.py new 0x%x" % (va, va))
@@ -711,9 +768,15 @@ def command_diff(session, arguments):
         print("the object file has no function ending in _%08x" % va)
         return 1
     print("%s  0x%08x  %d bytes  %s" % (function["name"], va, function["size"], label(function)))
+    if not function["exact"]:
+        print("masked %5.1f%%: %d oracle instructions differ when local stack slots and jump targets are ignored%s" % (
+            100 * function["masked_score"], function["masked_differences"],
+            "" if session.masked_diff else " (diff --masked shows only those)"))
     for problem in function["problems"]:
         print("PROBLEM: %s" % problem)
     if function["diff"]:
+        if session.masked_diff:
+            print("masked diff: local stack-slot offsets and jump targets are not compared")
         print("lines starting '-' are the oracle (wanted); lines starting '+' are yours (got)")
         print("\n".join(function["diff"]))
     if function["exact"] and kind == "original":
@@ -834,17 +897,54 @@ def command_next(session, arguments):
         size = len(oracle_extent(session.oracle, session.inventory, va))
         if size <= arguments.max_bytes:
             candidates.append((va, size))
-    scores = starter_scores()
+    starters = starter_index()
     closest = getattr(arguments, "closest", False)
     if closest:
-        candidates = sorted((item for item in candidates if item[0] in scores), key=lambda item: (-scores[item[0]], item[1]))
+        candidates = sorted((item for item in candidates if item[0] in starters),
+                            key=lambda item: (-closeness(starters[item[0]]), item[1]))
     elif arguments.smallest:
         candidates.sort(key=lambda item: item[1])
     print("%d of %d game functions have no source yet. Next:" % (len(game) - len(done & set(game)), len(game)))
     for va, size in candidates[:arguments.count]:
-        starter = ("starter %5.1f%%  " % (100 * scores[va])) if va in scores else ""
+        entry = starters.get(va)
+        starter = ("starter %5.1f%%  " % (100 * entry["score"])) if entry else ""
+        if entry and "masked" in entry:
+            starter += "masked %5.1f%% (%d instructions differ)  " % (100 * entry["masked"], entry.get("masked_differences", 0))
         print("  0x%08x %5d bytes  %s%s" % (va, size, starter, evidence.get("%08x" % va, {}).get("title", "")))
     print("start one with: python tools/match.py new 0x<address>")
+    return 0
+
+
+def command_rescore(session, arguments):
+    """Record masked scores for every compiling starter so next --closest can rank by them."""
+    path = STARTERS / "index.json"
+    done = defined_function_vas(source_files())
+    entries = {va: entry for va, entry in starter_index().items() if va not in done}
+    # Copies under their own names keep the object cache of src/match/fn_*.c intact.
+    work = OUT / "rescore"
+    work.mkdir(parents=True, exist_ok=True)
+    sources = {}
+    for va in entries:
+        copy = work / ("starter_%08x.c" % va)
+        copy.write_bytes((STARTERS / ("fn_%08x.c" % va)).read_bytes())
+        sources[copy] = va
+    if not sources:
+        print("no scored starters without a source; run tools/match_ghidra.py first")
+        return 0
+    kind, description, report = session.evaluate_sources(sorted(sources))
+    index = json.loads(path.read_text(encoding="utf-8"))
+    updated = 0
+    for source, va in sources.items():
+        entry = report.get(source) or report.get(str(source)) or {"error": "not compiled", "functions": []}
+        function = next((item for item in entry["functions"] if item["va"] == va), None)
+        if entry["error"] or function is None:
+            continue
+        index["%08x" % va].update(masked=round(function["masked_score"], 4),
+                                  masked_differences=function["masked_differences"])
+        updated += 1
+    path.write_text(json.dumps(index, indent=1), encoding="utf-8")
+    print("compiler: %s" % description)
+    print("recorded masked scores for %d of %d starters; rank them with: python tools/match.py next --closest" % (updated, len(sources)))
     return 0
 
 
@@ -861,6 +961,8 @@ def main(argv=None):
     new.add_argument("va", nargs="+")
     diff = commands.add_parser("diff", help="compile one function and show how it differs from the oracle")
     diff.add_argument("va")
+    diff.add_argument("--masked", action="store_true", help="ignore local stack-slot offsets and jump targets; show only real instruction differences")
+    commands.add_parser("rescore", help="record masked scores for all Ghidra starters (ranks next --closest)")
     packet = commands.add_parser("packet", help="print the work packet for a function")
     packet.add_argument("va")
     status = commands.add_parser("status", help="compile everything and print totals")
@@ -883,7 +985,7 @@ def main(argv=None):
         raise SystemExit("oracle executable not present; only 'check' supports compile-only mode")
     session = Session()
     handler = {"new": command_new, "diff": command_diff, "packet": command_packet, "status": command_status,
-               "check": command_check, "next": command_next}[arguments.command]
+               "check": command_check, "next": command_next, "rescore": command_rescore}[arguments.command]
     return handler(session, arguments) or 0
 
 

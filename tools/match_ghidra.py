@@ -328,7 +328,7 @@ def convert(session, signatures, va, signed=False, strip_return=True):
 
 
 def evaluate(session, candidates):
-    """candidates: {path: va}. Returns {va: (score, exact, error)} for the best entry per va."""
+    """candidates: {path: va}. Returns {path: (score, exact, error, masked score fields or None)}."""
     if not candidates:
         return {}
     kind, _, report = session.evaluate_sources(sorted(candidates))
@@ -339,9 +339,10 @@ def evaluate(session, candidates):
         entry = report[path]
         function = next((item for item in entry["functions"] if item["va"] == va), None)
         if entry["error"] or function is None:
-            results[path] = (0.0, False, (entry["error"] or "no function produced").splitlines()[0])
+            results[path] = (0.0, False, (entry["error"] or "no function produced").splitlines()[0], None)
         else:
-            results[path] = (function["score"], function["exact"], "; ".join(function["problems"][:2]) or None)
+            masked = {"masked": round(function["masked_score"], 4), "masked_differences": function["masked_differences"]}
+            results[path] = (function["score"], function["exact"], "; ".join(function["problems"][:2]) or None, masked)
     return results
 
 
@@ -364,13 +365,13 @@ def run(session, targets, write_exact=True, verbose=False):
             sources[path.resolve()] = source
     results = evaluate(session, candidates)
     best = {}
-    for path, (score, exact, error) in results.items():
+    for path, (score, exact, error, masked) in results.items():
         va = candidates[path]
         if va not in best or (exact, score) > (best[va][1], best[va][0]):
-            best[va] = (score, exact, error, path)
+            best[va] = (score, exact, error, path, masked)
     index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.is_file() else {}
     kept = 0
-    for va, (score, exact, error, path) in sorted(best.items()):
+    for va, (score, exact, error, path, masked) in sorted(best.items()):
         key = "%08x" % va
         starter = STARTERS / ("fn_%08x.c" % va)
         if error and score == 0.0:
@@ -378,7 +379,7 @@ def run(session, targets, write_exact=True, verbose=False):
             starter.unlink(missing_ok=True)
         else:
             starter.write_text(sources[path], encoding="utf-8")
-            index[key] = {"score": round(score, 4), "exact": exact, "error": error}
+            index[key] = dict({"score": round(score, 4), "exact": exact, "error": error}, **(masked or {}))
         if exact and write_exact:
             destination = match.SRC / ("fn_%08x.c" % va)
             if not destination.exists():
@@ -398,7 +399,7 @@ def summary(best):
     compiled = [entry for entry in best.values() if not (entry[2] and entry[0] == 0.0)]
     bands = [(1.0, "exact"), (0.95, ">=95%"), (0.9, "90-95%"), (0.8, "80-90%"), (0.6, "60-80%"), (0.0, "<60%")]
     counts = {name: 0 for _, name in bands}
-    for score, exact, _, _ in compiled:
+    for score, exact, *_ in compiled:
         for floor, name in bands:
             if (exact and name == "exact") or (not exact and name != "exact" and score >= floor):
                 counts[name] += 1

@@ -29,11 +29,15 @@ On Linux the original compiler runs through 32-bit Wine. `tools/match.py` conver
 
 ```
 python tools/match_ghidra.py               # once per checkout (~15 min): converts Ghidra pseudocode, keeps EXACT ones, scores the rest
+python tools/match.py rescore              # once per checkout (~5 min): records masked scores for the starters
 python tools/match.py next --closest       # functions whose Ghidra starter is nearest to exact first
 python tools/match.py new 0x401350         # creates src/match/fn_00401350.c (from the starter when one exists) and the packet
 python tools/match.py diff 0x401350        # compile and compare; repeat until it prints EXACT
+python tools/match.py diff 0x401350 --masked   # only real instruction differences, ignoring stack slots and jump targets
 python tools/verify.py --fast              # gate before committing
 ```
+
+The **masked score** ignores local stack-slot offsets and jump targets, so it measures how far the code itself is from the oracle. The byte score drops sharply when one local is misplaced, because every later `[ebp-N]` and jump displacement changes. When `diff` reports `0 oracle instructions differ`, only the frame layout is wrong: rename the locals (see the hash-bucket order under "Hard-won codegen facts") and the function becomes EXACT. Fix the masked differences first with `--masked`, then fix the frame. `docs/ACCELERATION.md` explains the measurements and the planned tools.
 
 1. Read the packet. It contains the oracle assembly with every address named, the things the function refers to, and Ghidra's pseudocode. The assembly is the truth; the pseudocode is a hint.
 2. Edit the starter file. When `new` reports a Ghidra starter score, fix only the remaining diff (see "Fixing Ghidra starters" below); otherwise translate the assembly statement by statement. Keep the function name ending in the eight-digit address.
