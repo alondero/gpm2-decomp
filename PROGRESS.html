@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1548 of 2277 functions</strong> (30.25% of game code bytes); 1550 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1594 of 2277 functions</strong> (30.74% of game code bytes); 1609 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,548 / 2,277</strong>functions byte-exact<br><span class="meta">67.98% of oracle game functions</span><div class="bar"><div class="fill" style="width:67.98%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - 1,548 functions exact, byte target crossed (2026-12-15)</h2>
-<p>The byte-exact total is now <strong>1,548/2,277 functions (67.98%)</strong>, covering <strong>381,967/1,262,784 game-code bytes (30.25%)</strong>. The directed 30% byte target is complete; <strong>46 functions</strong> remain for the 70% function target.</p>
-<p>This batch added eight compact exact functions: sound-file reading, network time sending, control text output, control value rows, driver control rows, network log closing, menu layout setup and network session setup. The most reusable result was confirmation that the zero-composite comparison shape in <code>docs/MATCHING.md</code> can finish local loop-bound ordering without assembly.</p>
+<h2>Latest update - both directed targets complete: 70% functions and 30% bytes (2026-12-15)</h2>
+<p>The byte-exact total is now <strong>1,594/2,277 functions (70.00%)</strong>, covering <strong>388,240/1,262,784 game-code bytes (30.74%)</strong>. Both directed targets are complete: <strong>70% of functions</strong> and <strong>30% of game-code bytes</strong> are byte-exact reconstructions.</p>
+<p>This final batch swept 46 mostly small functions: file dialog wrappers, timer helpers, scan loops, sprite copy loops, network packet writers, compare-chain switches and the memory allocation helper that crossed the target. Reusable discoveries included the memory-operand subtraction idiom, the assignment-in-condition loop shape, imported API stdcall spellings and palette-order frame naming for multi-local functions.</p>
 </div>
 
 <div class="position">
@@ -64,7 +64,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M7 — byte-matching build</strong>, per-function exact reconstruction using the original compiler.</li>
 <li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven; data layout and linking have not started.</li>
 <li><strong>Fastest lane:</strong> Ghidra starters make byte matching far cheaper per function: <code>python tools/match.py next --closest</code> lists the closest unfinished candidates.</li>
-<li><strong>Why the two percentages differ:</strong> many matched functions are small helpers, so 67.98% of functions cover 30.25% of game-code bytes. With the byte target complete, small simple functions are now preferred because only the function-count target remains.</li>
+<li><strong>Why the two percentages differ:</strong> many matched functions are small helpers, so 70.00% of functions cover 30.74% of game-code bytes. Both directed targets are now complete.</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> remains useful reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
