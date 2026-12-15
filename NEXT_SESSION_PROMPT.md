@@ -1,37 +1,36 @@
 # Next session
 
-Match total: 1526/2277 functions (67.02%; 366773/1262784 game-code bytes, 29.04%).
+Match total: 1530/2277 functions (67.19%; 370370/1262784 game-code bytes, 29.33%).
 Directed target: 70% functions (1594) and 30% game-code bytes (378836).
-Remaining: 68 functions and 12063 bytes. Read `docs/MATCHING.md` before editing.
+Remaining: 64 functions and 8466 bytes. Read `docs/MATCHING.md` before editing.
 Use `python tools/match.py next --closest`; prefer large high-score starters for bytes.
 
 ## Environment
 - Visual C++ 2.0 is at `toolchain/msvc20`; exactness requires `GPM2/GPM2.EXE`.
 - Leave the three pre-existing untracked `analysis/` artifacts uncommitted.
-- Exact committed work is pushed through `45e2e47` before final documentation.
+- Exact committed work is pushed through `da80793` before final documentation.
 - MSYS converts pytest `::` nodeids to `;`; select one test with `-k test_name`.
 
 ## Fast lane
 1. Best large starters: FUN_004972e0 (13831 bytes, 82.2%), FUN_004203c0 (9391,
-   77.5%), FUN_00488930 (3082, 74.2%), then existing partial FUN_00494890 (2616,
-   78.4%). Refresh queue first.
+   77.5%), FUN_00488930 (3082, 74.2%), FUN_00528120 (2704, 72.0%), then existing
+   partial FUN_00494890 (2616, 78.4%). Refresh queue first.
 2. Other useful starters: FUN_004c8f40 (746, 80.4%), FUN_0046dd90 (785, 76.2%),
-   FUN_00460720 (1355, 76.2%), FUN_004d85a0 (806, 74.6%), FUN_004f28d0 (850,
-   73.3%), FUN_004e8710 (1505, 72.6%).
+   FUN_00460720 (1355, 76.2%), FUN_004771b0 (1586, 73.0%), FUN_0051e1a0 (1249,
+   71.7%), FUN_004f00f0 (1207, 71.2%).
 3. Existing partials are FUN_00494890 (2616, 78.4%) and FUN_0044ac50 (231, 23.5%).
    Finish or delete non-exact source files; do not park new partials.
-4. Loop-end trampolines can be real: `fn_004f9db0.c` uses a zero-result
-   `goto loop_end` so VC2 preserves both the positive branch and the trampoline.
-5. Hidden switch copies are compiler temporaries: do not include them in an ordered
-   frame struct. See `fn_0045f220.c` (compare-chain switch) and `fn_004a7350.c`.
-6. Direct-return decision chains may need asymmetric terminal `if`/`else` nesting:
-   in `fn_004523e0.c`, the `-1` test is independent while only `-2`/`-3` form an
-   `if`/`else`, reproducing exactly one dead epilogue jump.
-7. Narrow inline assembly remains appropriate for branch polarity, accumulator clamp
-   order, one indexed-store address shape, or a small compiler-threaded join region;
-   see `fn_00419450.c`, `fn_004a7350.c`, `fn_00523930.c` and `fn_004523e0.c`.
-8. FUN_00539830 was deleted: its trailing bytes are import jump thunks after the
-   real function epilogue, which ordinary function codegen cannot order correctly.
+4. Hidden switch copies are compiler temporaries: do not include them in an ordered
+   frame struct. See `fn_004f28d0.c` and `fn_004d85a0.c`.
+5. Switch case bodies are emitted in source order. In `fn_004d85a0.c`, cases 2/13
+   share one empty-case jump, case 14 has its own break, and the compiler still
+   emits a final protection jump.
+6. A final `break` in a switch can be real: `fn_004f28d0.c` needs both the explicit
+   break jump and the compiler's fall-through-protection jump.
+7. Explicit trailing `return` can add a loop-exit trampoline; `fn_004e8710.c` is
+   exact only when the void function falls off the end.
+8. Narrow inline assembly remains appropriate for compiler-canonicalised operand
+   order. `fn_004d1de0.c` uses it only for two indexed multiplication-chain loads.
 9. FUN_004972e0 and FUN_004203c0 were inspected and abandoned as deep control-flow
    reconstructions; regenerate starters and notes before retrying.
 
