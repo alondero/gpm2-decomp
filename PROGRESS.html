@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1507 of 2277 functions</strong> (27.41% of game code bytes); 1513 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1514 of 2277 functions</strong> (27.95% of game code bytes); 1519 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,500 / 2,277</strong>functions byte-exact<br><span class="meta">65.88% of oracle game functions</span><div class="bar"><div class="fill" style="width:65.88%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - 1,500 functions exact, large network routine recovered (2026-12-15)</h2>
-<p>The byte-exact total is now <strong>1,500/2,277 functions (65.88%)</strong>, covering <strong>336,430/1,262,784 game-code bytes (26.64%)</strong>. This session added ten menu, driver and helper functions, then two large race/network routines: <code>FUN_00481810</code> (3,034 bytes) and <code>FUN_0052f410</code> (1,809 bytes).</p>
-<p>The large network output match required a precise 336-byte frame struct, nested-call argument pre-pushing, unsigned byte reads, an incrementing sprite-table cursor, and a positive zero-check guard that reproduces the original jump-threaded control flow. The directed target is now 70% functions and 30% game-code bytes: 94 functions and about 42,406 bytes remain.</p>
+<h2>Latest update - 1,514 functions exact, row-output batch recovered (2026-12-15)</h2>
+<p>The byte-exact total is now <strong>1,514/2,277 functions (66.49%)</strong>, covering <strong>352,966/1,262,784 game-code bytes (27.95%)</strong>. This batch added network and driver row-output functions including <code>FUN_004805b0</code> (1,958 bytes), <code>FUN_00451a80</code> (1,448 bytes), <code>FUN_004e97d0</code> (848 bytes) and <code>FUN_00451830</code> (582 bytes).</p>
+<p>The latest matches reuse ordered frame structs, compiler-visible dead stores, narrow operand-order assembly, explicit resource-id temporaries and inverted empty conditional branches. The directed target is 70% functions and 30% game-code bytes: 80 functions and about 25,870 bytes remain.</p>
 </div>
 
 <div class="position">
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>b4972e2</code></td><td>2026-12-15</td><td>Four network/driver row-output functions byte-exact, including 1,958-byte control-pair rows; total 1,514/2,277</td></tr>
 <tr><td><code>64c50aa</code></td><td>2026-12-15</td><td>Two large race/network routines byte-exact, including 1,809-byte network rows output; total 1,500/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-15</td><td>Twenty-two sound, drawing, file-view and helper functions byte-exact; 65% function milestone crossed; total 1,481/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-15</td><td>Twenty control, copy, validation and helper functions byte-exact; 25% byte milestone crossed; total 1,459/2,277</td></tr>
