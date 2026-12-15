@@ -1,5 +1,6 @@
 """Tests for compiler-shape rewrites used to tune Ghidra starters."""
 
+from tools import match_tune
 from tools.match_tune import merge_loop_initialisers
 
 
@@ -1804,3 +1805,27 @@ def test_local_array_sign_flips_offer_each_array_with_the_other_signedness():
     assert "  unsigned char local_16c [256];\n" in variants["local-array-sign-0"]
     assert "  char abStack_20 [8];\n" in variants["local-array-sign-1"]
     assert len(variants) == 2
+
+
+def test_final_case_breaks_restore_the_break_ghidra_drops_after_the_last_case():
+    source = (
+        "void f(void)\n{\n"
+        "  switch(a) {\n"
+        "  case 1:\n"
+        "    x = 1;\n"
+        "    break;\n"
+        "  case 2:\n"
+        "    x = 2;\n"
+        "  }\n"
+        "  switch(b) {\n"
+        "  case 3:\n"
+        "    return;\n"
+        "  }\n"
+        "}\n"
+    )
+    variants = match_tune.final_case_breaks(source)
+    assert list(variants) == ["final-case-break"]
+    assert "    x = 2;\n    break;\n  }\n  switch(b)" in variants["final-case-break"]
+    assert "    return;\n  }\n}" in variants["final-case-break"]
+    assert match_tune.final_case_breaks(variants["final-case-break"]) == {}
+    assert match_tune.final_case_breaks in match_tune.RULES

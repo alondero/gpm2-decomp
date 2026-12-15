@@ -2413,11 +2413,37 @@ def indexed_call_zeroes(source):
     return variants
 
 
+SWITCH_OPEN = re.compile(r"(?m)^( *)switch ?\(.*\) \{\n")
+ENDS_CASE = re.compile(r"^\s*(?:break;|return\b.*;|goto \w+;|continue;)\s*$")
+
+
+def final_case_breaks(source):
+    """Restore the break Ghidra drops after a switch's last case.
+
+    VC2 compiles that break to a jump past the dispatch table, so the oracle has
+    an instruction the pseudocode lost.
+    """
+    lines = source.splitlines(keepends=True)
+    changed = False
+    for index in range(len(lines) - 1, -1, -1):
+        found = SWITCH_OPEN.match(lines[index])
+        if not found:
+            continue
+        indent = found.group(1)
+        close = next((n for n in range(index + 1, len(lines)) if lines[n] == indent + "}\n"), None)
+        if close is None or close == index + 1 or ENDS_CASE.match(lines[close - 1]):
+            continue
+        lines.insert(close, indent + "  break;\n")
+        changed = True
+    return {"final-case-break": "".join(lines)} if changed else {}
+
+
 RULES = (
     local_type_widths,
     reorder_local_declarations,
     frame_ordering_structs,
     loadstring_address_slots,
+    final_case_breaks,
     volatile_single_use_locals,
     split_constant_address_locals,
     byte_minus_one_literals,

@@ -194,7 +194,7 @@ def frame_report(session, path, va):
 
 
 def evaluate_candidates(session, va, sources, work):
-    """Compile renamed sources in one batch. Returns [(exact, misplaced count, text)]."""
+    """Compile renamed sources in one batch. Returns [(exact, misplaced count, text, layout)]."""
     work.mkdir(parents=True, exist_ok=True)
     paths = []
     for number, text in enumerate(sources):
@@ -206,15 +206,15 @@ def evaluate_candidates(session, va, sources, work):
     for path, text in zip(paths, sources):
         outcome = compiled[path]
         if isinstance(outcome, str):
-            results.append((False, 1 << 20, text))
+            results.append((False, 1 << 20, text, {}))
             continue
         data = outcome.read_bytes()
         linked, target, name = linked_function(session, data, va)
         if linked is None:
-            results.append((False, 1 << 20, text))
+            results.append((False, 1 << 20, text, {}))
             continue
         layout = wanted_offsets(linked, target, va, frame_records(data, name))
-        results.append((linked == target, misplaced(layout), text))
+        results.append((linked == target, misplaced(layout), text, layout))
     return results
 
 
@@ -250,13 +250,21 @@ def solve_frame(session, source, va, rounds=12, log=print):
     for _ in range(rounds):
         if best[0]:
             break
+        # Only move locals that are still misplaced: with dozens of locals the full
+        # neighbourhood would be thousands of compiles per round.
+        renamed = {new: old for old, new in assignment.items()}
+        wrong = [renamed[name] for name, (current, wanted, _) in best[3].items()
+                 if wanted is not None and current != wanted and name in renamed] or order
         neighbours = []
-        for first, second in itertools.combinations(order, 2):
-            trial = dict(assignment)
-            trial[first], trial[second] = trial[second], trial[first]
-            neighbours.append(trial)
+        for first in wrong:
+            for second in order:
+                if second == first:
+                    continue
+                trial = dict(assignment)
+                trial[first], trial[second] = trial[second], trial[first]
+                neighbours.append(trial)
         unused = [name for name in pool if name not in assignment.values()][:len(names) + 4]
-        for local in order:
+        for local in wrong:
             for spare in unused:
                 trial = dict(assignment)
                 trial[local] = spare

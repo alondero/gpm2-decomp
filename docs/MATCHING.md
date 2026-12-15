@@ -30,20 +30,39 @@ On Linux the original compiler runs through 32-bit Wine. `tools/match.py` conver
 ```
 python tools/match_ghidra.py               # once per checkout (~15 min): converts Ghidra pseudocode, keeps EXACT ones, scores the rest
 python tools/match.py rescore              # once per checkout (~5 min): records masked scores for the starters
-python tools/match.py next --closest       # functions whose Ghidra starter is nearest to exact first
+python tools/match.py frame --auto         # automatic: starters whose code already matches get their locals renamed
+python tools/match_permute.py --auto --max-differences 10   # automatic: rewrite search on the nearest starters and partials
+python tools/match.py next --closest       # by hand: starters nearest to exact first (add --shard K/N per parallel agent)
+python tools/match.py next --resume        # by hand: partial files left by earlier sessions, fewest differences first
 python tools/match.py new 0x401350         # creates src/match/fn_00401350.c (from the starter when one exists) and the packet
+python tools/match.py lines 0x401350       # differences grouped by the C line that produced them (best for large functions)
 python tools/match.py diff 0x401350        # compile and compare; repeat until it prints EXACT
-python tools/match.py diff 0x401350 --masked   # only real instruction differences, ignoring stack slots and jump targets
+python tools/match.py frame 0x401350       # local layout against the oracle's; --solve renames locals until it matches
 python tools/verify.py --fast              # gate before committing
 ```
 
-The **masked score** ignores local stack-slot offsets and jump targets, so it measures how far the code itself is from the oracle. The byte score drops sharply when one local is misplaced, because every later `[ebp-N]` and jump displacement changes. When `diff` reports `0 oracle instructions differ`, only the frame layout is wrong: rename the locals (see the hash-bucket order under "Hard-won codegen facts") and the function becomes EXACT. Fix the masked differences first with `--masked`, then fix the frame. `docs/ACCELERATION.md` explains the measurements and the planned tools.
+The **masked score** ignores local stack-slot offsets and jump targets, so it counts the instructions that really differ. The byte score drops sharply when one local is misplaced, because every later `[ebp-N]` and jump displacement changes. Work in this order:
 
-1. Read the packet. It contains the oracle assembly with every address named, the things the function refers to, and Ghidra's pseudocode. The assembly is the truth; the pseudocode is a hint.
+1. `lines` (or `diff --masked`) until the masked difference count is 0. Each differing C line is listed with only its own instructions; a block marked "the oracle has these instructions after this line" is a statement your source is missing.
+2. `frame <va> --solve` to rename locals until the frame matches. `frame <va>` alone shows each local's current and wanted offset.
+3. `diff` for anything left (usually nothing).
+
+The tools read the original compiler's own debug records: `/Zi` gives every local's frame offset and `/Zd` gives the source line of every instruction, and neither changes the code bytes. `match.py probe file.c` (or `--code "..."`) compiles any snippet and prints its code and frame, which is the quickest way to test a compiler-shape idea.
+
+`diff` stamps unfinished files `// MATCH: partial (masked 97.9%, 62 differ)`. **Commit partial files whose masked count went down**: `next --resume` lists them for the next session, and `match_permute.py --auto` picks them up.
+
+1. Read the packet. It contains the oracle assembly with every address named, the things the function refers to (with the proven declaration from `src/match/types.tsv` when there is one), and Ghidra's pseudocode. The assembly is the truth; the pseudocode is a hint.
 2. Edit the starter file. When `new` reports a Ghidra starter score, fix only the remaining diff (see "Fixing Ghidra starters" below); otherwise translate the assembly statement by statement. Keep the function name ending in the eight-digit address.
-3. Run `diff`. Lines starting `-` are the oracle (wanted). Lines starting `+` are yours (got). Change the C so your line becomes the oracle's line, then run `diff` again.
+3. Run `lines` or `diff`. Lines starting `-` are the oracle (wanted). Lines starting `+` are yours (got). Change the C so your line becomes the oracle's line, then run it again.
 4. Stop when it prints `EXACT`. The tool stamps the first line of the file `// MATCH: exact`. Move to the next function.
-5. If a function is not EXACT after about ten attempts, leave the file with its best score (`// MATCH: partial` is stamped automatically by `status`), add a one-line `// STUCK:` comment naming the instruction that differs, and move on.
+5. If a function is not EXACT after about ten attempts, commit it as a partial file, add a one-line `// STUCK:` comment naming the instruction that differs, and move on.
+6. When a fix is a reusable compiler shape, add it to `tools/match_tune.py` as a rule (with a test) rather than only to this document: the permuter then applies it to every function.
+
+## More automatic tools
+
+- `tools/match_lift.py --scan` lifts functions made only of constant stores, index assignments and strength-reduced table stores straight from the assembly. It matched the 28 KB `FUN_00431ca0` that Ghidra's pseudocode had mangled. Extend its patterns when another family of mechanical functions appears.
+- `tools/match_types.py --prove` rebuilds `src/match/types.tsv`: one declaration per global, with conflicts proven harmless or listed with the files that need a cast. Rerun it after a batch of matches.
+- `tools/tu_boundaries.py` lists source-file (translation unit) boundary candidates for the linking stage, from gaps between neighbouring functions' string literals in `.data`.
 
 ## Naming rules
 

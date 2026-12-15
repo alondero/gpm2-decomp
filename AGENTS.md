@@ -6,7 +6,9 @@ Start every session by reading `NEXT_SESSION_PROMPT.md` (short) and `docs/MATCHI
 
 ## Default work: match functions
 
-Progress is measured by `python tools/match.py status`: the number of oracle functions whose C source in `src/match/` compiles to the oracle's exact bytes. One function is one unit of work, and the tool decides when it is done. Follow `docs/MATCHING.md` step by step. `tools/match_auto.py` writes the simplest functions automatically. `tools/match_ghidra.py` converts Ghidra pseudocode, keeps EXACT results and scores the rest as starters; `python tools/match.py next --closest` lists the starters nearest to exact, which are the cheapest functions to finish; it ranks by the masked score that `python tools/match.py rescore` records. `docs/ACCELERATION.md` lists the measured blockers and the tools planned next.
+Progress is measured by `python tools/match.py status`: the number of oracle functions whose C source in `src/match/` compiles to the oracle's exact bytes. One function is one unit of work, and the tool decides when it is done. Follow `docs/MATCHING.md` step by step. `tools/match_auto.py` writes the simplest functions automatically. `tools/match_ghidra.py` converts Ghidra pseudocode, keeps EXACT results and scores the rest as starters; `python tools/match.py next --closest` lists the starters nearest to exact, ranked by the masked score that `python tools/match.py rescore` records.
+
+Most remaining bytes are in large functions. Work them with `match.py lines` (differences per C source line) and `match.py frame --solve` (local layout), save progress as partial files, and run the automatic passes (`match.py frame --auto`, `tools/match_permute.py --auto`, `tools/match_lift.py --scan`) before hand work. Turn each reusable fix into a `tools/match_tune.py` rule. `docs/ACCELERATION.md` records why.
 
 ## Working cheaply
 
