@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.9%, 0 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00495a20. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -170,8 +170,9 @@ LAB_00495e91:
       if ((rand() * 100) / 0x7fff <
           4 - (int)(char)(&DAT_006adb2d)[*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae]) {
         *(undefined2 *)(param_1 * 0x606 + 100 + DAT_00638ba8) = 0x32;
+        return;
       }
-      else {
+      {
         if (*(short *)(param_1 * 0x606 + 0x78 + DAT_00638ba8) == 3) {
           FUN_0052e690(0x10,param_1,0);
           FUN_005209f0(param_1,0,8);
@@ -208,8 +209,9 @@ LAB_00495e91:
         }
       }
     }
+    return;
   }
-  else if ((*(short *)(param_1 * 0x606 + 6 + DAT_00638ba8) == 0x84) &&
+  if ((*(short *)(param_1 * 0x606 + 6 + DAT_00638ba8) == 0x84) &&
           (*(short *)(&DAT_006907c2 + *(short *)(param_1 * 0x606 + 0x24 + DAT_00638ba8) * 2) <=
            *(short *)(param_1 * 0x606 + 0x578 + DAT_00638ba8))) {
     FUN_004972e0(param_1);
@@ -223,8 +225,9 @@ LAB_00495e91:
                      (int)(char)(&DAT_006adb20)
                                 [*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae],0,0,0);
       }
+      return;
     }
-    else {
+    {
       if (DAT_0066dc37 == 5) {
         if (*(short *)(param_1 * 0x606 + 0x78 + DAT_00638ba8) == 2) {
           *(undefined2 *)(param_1 * 0x606 + 6 + DAT_00638ba8) = 0x82;
@@ -322,8 +325,18 @@ LAB_00495e91:
         *f.local_ac = FUN_00487130();
       }
     }
+    return;
   }
-  else if (DAT_0068ec62 <= *(short *)(param_1 * 0x606 + 0x578 + DAT_00638ba8)) {
+  _asm mov eax, dword ptr [ebp + 8]
+  _asm mov ecx, eax
+  _asm shl eax, 9
+  _asm add eax, ecx
+  _asm add eax, ecx
+  _asm lea eax, [eax + eax*2]
+  _asm mov ecx, DAT_00638ba8
+  _asm movsx eax, word ptr [eax + ecx + 0x578]
+  _asm cmp eax, DAT_0068ec62
+  _asm jl function_end
     *(short *)(param_1 * 0x606 + DAT_00638ba8) = (short)f.local_a0;
     *(short *)(param_1 * 0x606 + 2 + DAT_00638ba8) = (short)f.local_a4;
     f.local_a0 = (int)(&DAT_0068ec6a)[(DAT_0068ec62 + -1) * 7] + -4;
@@ -395,6 +408,6 @@ LAB_00496fcd:
       FUN_005329d0(1,param_1,0x70,(int)*(short *)(param_1 * 0x606 + 6 + DAT_00638ba8),
                    *(undefined1 *)(param_1 * 0x606 + 0x514 + DAT_00638ba8));
     }
-  }
-return;
+  return;
+function_end:;
 }

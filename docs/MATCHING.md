@@ -655,3 +655,11 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
   instead of the loop increment, a small `_asm` loop/branch skeleton can fix the
   targets while the duplicated swap bodies remain ordinary C. Use fixed `ebp`
   slots only after the ordered frame is proven. Unlocked `FUN_0050ffe0`.
+- **Terminal branches can replace jump-over-else trampolines**. When the oracle
+  branches directly to the epilogue from the end of an `if` body, write an explicit
+  `return` and let the alternative body follow without `else`; adding `return`
+  while keeping `else` often makes VC2 emit both jumps. If only the final guard's
+  target is wrong, inline assembly can reproduce the comparison and use
+  `jl function_end`, with `function_end` placed **after** the final `return` jump
+  so the label denotes the epilogue itself. Use C extern names inside the assembly
+  for absolute memory operands. Unlocked `FUN_00495a20`.
