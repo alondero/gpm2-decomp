@@ -2438,12 +2438,111 @@ def final_case_breaks(source):
     return {"final-case-break": "".join(lines)} if changed else {}
 
 
+LOCAL_DECLARATION = re.compile(
+    r"^(?P<indent> +)(?P<type>[A-Za-z_][\w ]*?[\w*])\s*\*?\s*(?P<name>local_(?P<offset>[0-9a-f]+))"
+    r"\s*(?:\[(?P<size>0x[0-9a-f]+|\d+)\])?;\n$")
+BYTE_TYPES = {"char", "undefined1", "undefined", "byte", "uchar", "unsigned char", "BYTE", "CHAR"}
+
+
+def local_declarations(lines):
+    """[(line index, match)] for Ghidra local_<offset> declarations at the top of the body."""
+    found = []
+    for index, line in enumerate(lines):
+        match = LOCAL_DECLARATION.match(line)
+        if match:
+            found.append((index, match))
+        elif found and line.strip() and not line.strip().endswith(";"):
+            break
+    return found
+
+
+def split_array_merges(source):
+    """Merge byte locals that Ghidra split off a char array back into the array.
+
+    Ghidra names locals by frame offset, so local_6c [3] followed by local_69
+    and then local_8 is one 0x64-byte buffer whose byte 3 was written on its own.
+    """
+    lines = source.splitlines(keepends=True)
+    declared = local_declarations(lines)
+    by_offset = sorted(((int(m["offset"], 16), index, m) for index, m in declared), reverse=True)
+    variants = {}
+    for position, (offset, index, found) in enumerate(by_offset):
+        if found["size"] is None or found["type"] not in BYTE_TYPES:
+            continue
+        absorbed, end = [], 0
+        for other_offset, other_index, other in by_offset[position + 1:]:
+            if other["size"] is None and other["type"] in BYTE_TYPES:
+                absorbed.append((other_offset, other_index, other["name"]))
+                continue
+            end = other_offset
+            break
+        if not absorbed:
+            continue
+        changed = list(lines)
+        changed[index] = "%s%s %s [%d];\n" % (found["indent"], found["type"], found["name"], offset - end)
+        for _, other_index, _ in absorbed:
+            changed[other_index] = None
+        text = "".join(line for line in changed if line is not None)
+        for other_offset, _, name in absorbed:
+            text = re.sub(r"\b%s\b" % name, "%s[%d]" % (found["name"], offset - other_offset), text)
+        variants["split-array-" + found["name"]] = text
+    return variants
+
+
+ZERO_VALUE = r"(?:0|0x0|'\\0')"
+
+
+def hoisted_zero_initialisers(source):
+    """Move or copy one local's first zero store to the top of the body.
+
+    The original often initialised counters at the start of the function; Ghidra
+    sinks the store to the first use or folds it into a for header.
+    """
+    lines = source.splitlines(keepends=True)
+    declared = local_declarations(lines)
+    if not declared:
+        return {}
+    start = declared[-1][0] + 1
+    while start < len(lines) and not lines[start].strip():
+        start += 1
+    if start >= len(lines):
+        return {}
+    indent = declared[0][1]["indent"]
+    variants = {}
+    for _, found in declared:
+        name = found["name"]
+        statement = re.compile(r"^ +%s = %s;\n$" % (name, ZERO_VALUE))
+        header = re.compile(r"\bfor \(%s = %s;" % (name, ZERO_VALUE))
+        for index in range(start, len(lines)):
+            if statement.match(lines[index]):
+                if index == start:
+                    break
+                changed = list(lines)
+                del changed[index]
+            elif header.search(lines[index]):
+                changed = list(lines)
+                changed[index] = header.sub("for (;", lines[index], count=1)
+            else:
+                continue
+            changed.insert(start, "%s%s = 0;\n" % (indent, name))
+            variants["hoist-init-" + name] = "".join(changed)
+            copied = list(lines)
+            copied.insert(start, "%s%s = 0;\n" % (indent, name))
+            variants["copy-init-" + name] = "".join(copied)
+            break
+        if len(variants) >= 16:
+            break
+    return variants
+
+
 RULES = (
     local_type_widths,
     reorder_local_declarations,
     frame_ordering_structs,
     loadstring_address_slots,
     final_case_breaks,
+    split_array_merges,
+    hoisted_zero_initialisers,
     volatile_single_use_locals,
     split_constant_address_locals,
     byte_minus_one_literals,

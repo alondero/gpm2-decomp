@@ -8,7 +8,7 @@ Read `docs/MATCHING.md` "The loop" before editing.
 ## Start here
 1. Once per checkout: `python tools/match_ghidra.py`, then `python tools/match.py rescore`.
    A rerun keeps any existing starter that ranks better than the new conversion.
-2. Automatic passes (long; run in the background or with `--shard`):
+2. Automatic passes (long; run them in the background):
    `python tools/match.py frame --auto` and
    `python tools/match_permute.py --auto --max-differences 20 --batch 24 --patience 2`
    (126 functions; the patience limit stops a function that stops improving).

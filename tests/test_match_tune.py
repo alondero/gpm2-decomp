@@ -1829,3 +1829,49 @@ def test_final_case_breaks_restore_the_break_ghidra_drops_after_the_last_case():
     assert "    return;\n  }\n}" in variants["final-case-break"]
     assert match_tune.final_case_breaks(variants["final-case-break"]) == {}
     assert match_tune.final_case_breaks in match_tune.RULES
+
+
+def test_split_arrays_are_merged_back_up_to_the_next_local():
+    source = (
+        "void f(void)\n{\n"
+        "  char local_6c [3];\n"
+        "  undefined1 local_69;\n"
+        "  HFILE local_8;\n"
+        "  \n"
+        "  local_69 = 0;\n"
+        "  strcpy(local_6c,p);\n"
+        "}\n"
+    )
+    variants = match_tune.split_array_merges(source)
+    merged = variants["split-array-local_6c"]
+    assert "  char local_6c [100];\n" in merged
+    assert "local_69" not in merged
+    assert "  local_6c[3] = 0;\n" in merged
+    assert "HFILE local_8;" in merged
+    assert match_tune.split_array_merges in match_tune.RULES
+
+
+def test_zero_initialisers_are_offered_at_the_top_of_the_body():
+    source = (
+        "void f(void)\n{\n"
+        "  int local_10;\n"
+        "  int local_48;\n"
+        "  \n"
+        "  g();\n"
+        "  local_10 = 0;\n"
+        "  for (local_48 = 0; local_48 < 0x10; local_48 = local_48 + 1) {\n"
+        "    h();\n"
+        "  }\n"
+        "}\n"
+    )
+    variants = match_tune.hoisted_zero_initialisers(source)
+    first = variants["hoist-init-local_10"]
+    assert first.index("  local_10 = 0;\n") < first.index("  g();")
+    assert first.count("local_10 = 0;") == 1
+    loop = variants["hoist-init-local_48"]
+    assert loop.index("  local_48 = 0;\n") < loop.index("  g();")
+    assert "for (; local_48 < 0x10;" in loop
+    copied = variants["copy-init-local_48"]
+    assert copied.index("  local_48 = 0;\n") < copied.index("  g();")
+    assert "for (local_48 = 0; local_48 < 0x10;" in copied
+    assert match_tune.hoisted_zero_initialisers in match_tune.RULES
