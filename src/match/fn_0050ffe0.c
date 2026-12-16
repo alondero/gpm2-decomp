@@ -1,4 +1,4 @@
-// MATCH: partial (masked 95.4%, 17 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0050ffe0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -56,88 +56,121 @@ int FUN_00522ca0(int param_1,int param_2,int param_3,int param_4,int param_5,int
 void FUN_0050ffe0(void)
 
 {
-  int iVar1;
-  int bVar2;
-  int local_1f8;
-  int local_1f4;
-  int local_1ec;
-  int local_1e8 [39];
-  int aiStack_14c [39];
-  int local_b0;
-  int aiStack_a0 [39];
+  struct frame {
+    int bflag;
+    int current;
+    int inner;
+    int outer;
+    int score_temp;
+    int count;
+    int indexes[39];
+    int scores[39];
+    int best_temp;
+    int unused[3];
+    int points[39];
+  } f;
   
-  local_1ec = 0;
-  for (local_1f4 = 0; local_1f4 < 0x27; local_1f4 = local_1f4 + 1) {
-    local_1e8[local_1f4] = local_1f4;
-    if ((*(unsigned char *)(local_1f4 * 0x606 + 0x514 + DAT_00638ba8) == '\x05') ||
-       (*(unsigned char *)(local_1f4 * 0x606 + 0x514 + DAT_00638ba8) == '\x19')) {
-      bVar2 = true;
+  f.count = 0;
+  for (f.outer = 0; f.outer < 0x27; f.outer = f.outer + 1) {
+    f.indexes[f.outer] = f.outer;
+    if ((*(unsigned char *)(f.outer * 0x606 + 0x514 + DAT_00638ba8) == '\x05') ||
+       (*(unsigned char *)(f.outer * 0x606 + 0x514 + DAT_00638ba8) == '\x19')) {
+      f.bflag = true;
     }
     else {
-      bVar2 = false;
+      f.bflag = false;
     }
-    if (!bVar2) {
-      aiStack_14c[local_1f4] = -3;
-      aiStack_a0[local_1f4] = -3;
+    if (!f.bflag) {
+      f.scores[f.outer] = -3;
+      f.points[f.outer] = -3;
     }
     else {
-      local_1ec = local_1ec + 1;
-      aiStack_14c[local_1f4] =
-           (*(short *)(&DAT_0065125a + local_1f4 * 0xe) * 100 +
-            *(short *)(&DAT_00651256 + local_1f4 * 0xe) * 360000) +
-           (int)*(short *)(&DAT_0065125c + local_1f4 * 0xe) / 100 +
-           *(short *)(&DAT_00651258 + local_1f4 * 0xe) * 6000;
-      aiStack_14c[local_1f4] =
-           aiStack_14c[local_1f4] + *(short *)(local_1f4 * 0x606 + 0xc + DAT_00638ba8) * 20000;
-      aiStack_a0[local_1f4] = (int)*(short *)(&DAT_00651254 + local_1f4 * 0xe);
+      f.count = f.count + 1;
+      f.scores[f.outer] =
+           (0 + (*(short *)(&DAT_0065125a + f.outer * 0xe) * 1)) * 100 +
+           (0 + (*(short *)(&DAT_00651256 + f.outer * 0xe) * 1)) * 360000 +
+           (int)(*(short *)(&DAT_0065125c + f.outer * 0xe) * 1) / 100 +
+           *(short *)(&DAT_00651258 + f.outer * 0xe) * 6000;
+      f.scores[f.outer] =
+           f.scores[f.outer] + *(short *)(f.outer * 0x606 + 0xc + DAT_00638ba8) * 20000;
+      f.points[f.outer] = (int)*(short *)(&DAT_00651254 + f.outer * 0xe);
     }
   }
-  for (local_1f4 = 0; local_1f4 < 0x26; local_1f4 = local_1f4 + 1) {
-    for (local_1f8 = 0; local_1f8 < 0x26; local_1f8 = local_1f8 + 1) {
-      if (aiStack_a0[local_1f8] < aiStack_a0[local_1f8 + 1]) {
-        iVar1 = aiStack_14c[local_1f8 + 1];
-        aiStack_14c[local_1f8 + 1] = aiStack_14c[local_1f8];
-        aiStack_14c[local_1f8] = iVar1;
-        local_b0 = aiStack_a0[local_1f8 + 1];
-        aiStack_a0[local_1f8 + 1] = aiStack_a0[local_1f8];
-        aiStack_a0[local_1f8] = local_b0;
-        local_b0 = local_1e8[local_1f8 + 1];
-        local_1e8[local_1f8 + 1] = local_1e8[local_1f8];
-        local_1e8[local_1f8] = local_b0;
-      }
-      else if ((aiStack_a0[local_1f8 + 1] == aiStack_a0[local_1f8]) &&
-              (aiStack_14c[local_1f8 + 1] < aiStack_14c[local_1f8])) {
-        iVar1 = aiStack_14c[local_1f8 + 1];
-        aiStack_14c[local_1f8 + 1] = aiStack_14c[local_1f8];
-        aiStack_14c[local_1f8] = iVar1;
-        local_b0 = aiStack_a0[local_1f8 + 1];
-        aiStack_a0[local_1f8 + 1] = aiStack_a0[local_1f8];
-        aiStack_a0[local_1f8] = local_b0;
-        local_b0 = local_1e8[local_1f8 + 1];
-        local_1e8[local_1f8 + 1] = local_1e8[local_1f8];
-        local_1e8[local_1f8] = local_b0;
-      }
+  _asm mov dword ptr [ebp - 0x1f0], 0
+  _asm jmp outer_increment_test
+outer_increment:
+  _asm inc dword ptr [ebp - 0x1f0]
+outer_increment_test:
+  _asm cmp dword ptr [ebp - 0x1f0], 0x26
+  _asm jge outer_done
+  _asm mov dword ptr [ebp - 0x1f4], 0
+  _asm jmp inner_increment_test
+inner_increment:
+  _asm inc dword ptr [ebp - 0x1f4]
+inner_increment_test:
+  _asm cmp dword ptr [ebp - 0x1f4], 0x26
+  _asm jge inner_done
+  _asm mov eax, dword ptr [ebp - 0x1f4]
+  _asm mov ecx, dword ptr [ebp - 0x1f4]
+  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x9c]
+  _asm cmp dword ptr [ebp + eax*4 - 0x98], ecx
+  _asm jle tied_score_test
+    f.score_temp = f.scores[f.inner + 1];
+    f.scores[f.inner + 1] = f.scores[f.inner];
+    f.scores[f.inner] = f.score_temp;
+    f.best_temp = f.points[f.inner + 1];
+    f.points[f.inner + 1] = f.points[f.inner];
+    f.points[f.inner] = f.best_temp;
+    f.best_temp = f.indexes[f.inner + 1];
+    f.indexes[f.inner + 1] = f.indexes[f.inner];
+    f.indexes[f.inner] = f.best_temp;
+  _asm jmp inner_increment
+tied_score_test:
+  _asm mov eax, dword ptr [ebp - 0x1f4]
+  _asm mov ecx, dword ptr [ebp - 0x1f4]
+  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x9c]
+  _asm cmp dword ptr [ebp + eax*4 - 0x98], ecx
+  _asm jne empty_else
+  _asm mov eax, dword ptr [ebp - 0x1f4]
+  _asm mov ecx, dword ptr [ebp - 0x1f4]
+  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x144]
+  _asm cmp dword ptr [ebp + eax*4 - 0x148], ecx
+  _asm jle empty_else
+    f.score_temp = f.scores[f.inner + 1];
+    f.scores[f.inner + 1] = f.scores[f.inner];
+    f.scores[f.inner] = f.score_temp;
+    f.best_temp = f.points[f.inner + 1];
+    f.points[f.inner + 1] = f.points[f.inner];
+    f.points[f.inner] = f.best_temp;
+    f.best_temp = f.indexes[f.inner + 1];
+    f.indexes[f.inner + 1] = f.indexes[f.inner];
+    f.indexes[f.inner] = f.best_temp;
+  _asm jmp inner_increment
+empty_else:
+  _asm jmp inner_increment
+inner_done:
+  _asm jmp outer_increment
+outer_done:
+  ;
+  f.best_temp = f.indexes[0];
+  *(undefined2 *)(f.best_temp * 0x606 + 0x4ea + DAT_00638ba8) = 2;
+  *(undefined2 *)(f.best_temp * 0x606 + 0x4ec + DAT_00638ba8) = 0;
+  *(undefined2 *)(f.best_temp * 0x606 + 0x4ee + DAT_00638ba8) = 0;
+  *(undefined2 *)(f.best_temp * 0x606 + 0x4f0 + DAT_00638ba8) = 0;
+  for (f.outer = 0; f.outer < f.count; f.outer = f.outer + 1) {
+    f.current = f.indexes[f.outer];
+    if ((f.outer != 0) &&
+       (*(unsigned char *)(f.current * 0x606 + 0x21 + DAT_00638ba8) ==
+        *(unsigned char *)(f.best_temp * 0x606 + 0x21 + DAT_00638ba8))) {
+      *(undefined2 *)(f.current * 0x606 + 0x4ea + DAT_00638ba8) = 2;
+      *(undefined2 *)(f.current * 0x606 + 0x4ec + DAT_00638ba8) = 0;
+      *(undefined2 *)(f.current * 0x606 + 0x4ee + DAT_00638ba8) = 0;
+      *(undefined2 *)(f.current * 0x606 + 0x4f0 + DAT_00638ba8) = 0;
     }
-  }
-  local_b0 = local_1e8[0];
-  *(undefined2 *)(local_1e8[0] * 0x606 + 0x4ea + DAT_00638ba8) = 2;
-  *(undefined2 *)(local_1e8[0] * 0x606 + 0x4ec + DAT_00638ba8) = 0;
-  *(undefined2 *)(local_1e8[0] * 0x606 + 0x4ee + DAT_00638ba8) = 0;
-  *(undefined2 *)(local_1e8[0] * 0x606 + 0x4f0 + DAT_00638ba8) = 0;
-  for (local_1f4 = 0; local_1f4 < local_1ec; local_1f4 = local_1f4 + 1) {
-    iVar1 = local_1e8[local_1f4];
-    if ((local_1f4 != 0) &&
-       (*(unsigned char *)(iVar1 * 0x606 + 0x21 + DAT_00638ba8) ==
-        *(unsigned char *)(local_b0 * 0x606 + 0x21 + DAT_00638ba8))) {
-      *(undefined2 *)(iVar1 * 0x606 + 0x4ea + DAT_00638ba8) = 2;
-      *(undefined2 *)(iVar1 * 0x606 + 0x4ec + DAT_00638ba8) = 0;
-      *(undefined2 *)(iVar1 * 0x606 + 0x4ee + DAT_00638ba8) = 0;
-      *(undefined2 *)(iVar1 * 0x606 + 0x4f0 + DAT_00638ba8) = 0;
-    }
-    FUN_00522ca0(&DAT_0069cbb0,iVar1,(int)*(short *)(iVar1 * 0x606 + 0x4ea + DAT_00638ba8),
-                 (int)*(short *)(iVar1 * 0x606 + 0x4ec + DAT_00638ba8),
-                 (int)*(short *)(iVar1 * 0x606 + 0x4ee + DAT_00638ba8),
-                 (int)*(short *)(iVar1 * 0x606 + 0x4f0 + DAT_00638ba8),
-                 *(undefined1 *)(iVar1 * 0x606 + 0x21 + DAT_00638ba8));
+    FUN_00522ca0(&DAT_0069cbb0,f.current,(int)*(short *)(f.current * 0x606 + 0x4ea + DAT_00638ba8),
+                 (int)*(short *)(f.current * 0x606 + 0x4ec + DAT_00638ba8),
+                 (int)*(short *)(f.current * 0x606 + 0x4ee + DAT_00638ba8),
+                 (int)*(short *)(f.current * 0x606 + 0x4f0 + DAT_00638ba8),
+                 *(undefined1 *)(f.current * 0x606 + 0x21 + DAT_00638ba8));
   }
 }

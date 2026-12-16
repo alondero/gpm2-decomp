@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1616 of 2277 functions</strong> (34.85% of game code bytes); 1631 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1627 of 2277 functions</strong> (35.59% of game code bytes); 1643 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,616 / 2,277</strong>functions byte-exact<br><span class="meta">70.97% of oracle game functions</span><div class="bar"><div class="fill" style="width:70.97%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - eight more exact; 5.3 KB switch function matched (2026-12-16)</h2>
-<p>The byte-exact total is now <strong>1,616/2,277 functions (70.97%)</strong>, covering <strong>440,049/1,262,784 game-code bytes (34.85%)</strong>.</p>
-<p>Eight functions became byte-exact, led by the 5,350-byte <code>FUN_004d3a40</code> nested-switch function and the 2,185-byte <code>FUN_004d2dd0</code> switch chain. The matcher also gained a branch-temporary merge rewrite. Next: finish the interrupted permuter pass, then take the closest starters (<code>0x00453250</code> has only two masked differences) and keep turning repeated fixes into tuner rules.</p>
+<h2>Latest update - eight more exact; large-frame control flow unlocked (2026-12-16)</h2>
+<p>The byte-exact total is now <strong>1,627/2,277 functions (71.45%)</strong>, covering <strong>449,396/1,262,784 game-code bytes (35.59%)</strong>.</p>
+<p>Eight functions became byte-exact in this slice, led by <code>FUN_0050ffe0</code> (1,694 bytes), <code>FUN_004e9160</code> (1,514), <code>FUN_00448da0</code> (614), <code>FUN_004b26f0</code> (430) and <code>FUN_004acee0</code> (401). The work added reusable lessons about folded arithmetic weighting, hidden frame gaps and exact loop-back control flow. Next: keep prioritising multi-kilobyte starters, especially <code>FUN_004e3510</code> (4.6 KB) and <code>FUN_00495a20</code> (6.3 KB), whose improved partials remain parked.</p>
 </div>
 
 <div class="position">
@@ -134,7 +134,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
-<tr><td><code>pending</code></td><td>2026-12-16</td><td>Eight exact functions including 5.3 KB nested-switch FUN_004d3a40; branch-temporary merge tuner rule; total 1,616/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-16</td><td>Eight exact functions totalling 5,373 bytes; arithmetic weighting, hidden frame padding and exact jump threading lessons; total 1,627/2,277</td></tr>
+<tr><td><code>553ff28</code></td><td>2026-12-16</td><td>Eight exact functions including 5.3 KB nested-switch FUN_004d3a40; branch-temporary merge tuner rule; total 1,616/2,277</td></tr>
 <tr><td><code>1107cf6</code></td><td>2026-12-16</td><td>FUN_0043be40 byte-exact through packed thirteen-record qsort frame; 34% byte mark crossed; total 1,608/2,277</td></tr>
 <tr><td><code>abf8c75</code></td><td>2026-12-16</td><td>Large-function tooling: frame solver, line diff, probe, permuter, lifter, type ledger, translation-unit boundaries, converter rules; FUN_00431ca0 (28 KB) and FUN_004203c0 (9.4 KB) byte-exact; total 1,607/2,277</td></tr>
 <tr><td><code>ad2cac2</code></td><td>2026-12-15</td><td>Acceleration review (docs/ACCELERATION.md); masked score, <code>diff --masked</code> and <code>rescore</code> in match.py; two functions byte-exact by renaming locals; total 1,596/2,277</td></tr>

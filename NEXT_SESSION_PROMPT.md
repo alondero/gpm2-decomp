@@ -1,31 +1,41 @@
 # Next session
 
-Match total: 1,616/2,277 functions, 440,049/1,262,784 bytes (34.85%).
-Most remaining bytes are in functions of 1 KB+. `docs/ACCELERATION.md` "Status"
-lists the automatic tools and what they found. Read `docs/MATCHING.md` "The loop"
+Match total: 1,627/2,277 functions, 449,396/1,262,784 bytes (35.59%).
+Most remaining bytes are in functions of 1 KB+. Read `docs/MATCHING.md` "The loop"
 before editing.
 
 ## Start here
-1. Once per checkout: `python tools/match_ghidra.py`, then `python tools/match.py rescore`.
-   A rerun keeps any existing starter that ranks better than the new conversion.
-2. Restart the interrupted automatic permuter pass in the background:
-   `python tools/match_permute.py --auto --max-differences 20 --batch 24 --patience 2`
-   and commit any EXACT files it writes. `frame --auto` found nothing this session.
-3. By hand, take the closest starters with `next --closest`; use `lines` until the
-   masked count is 0, then `frame --solve`. The permuter ended near these:
-   `0x00453250` (2 masked), `0x004290b0` (5), `0x0041aef0` (9), and
-   `0x00407f50` (10). `0x004d3a40` and `0x00431410` are now exact.
+1. Continue prioritising byte-heavy starters rather than small functions.
+   Two large partials are already parked in the tree:
+   `0x00495a20` (6,325 bytes, about 247 masked differences) and
+   `0x004e3510` (4,576, about 205 after one tuner improvement).
+   Other large unscored/unfinished candidates include `0x0051c460` (6,723, 171),
+   `0x0052c5d0` (4,675, 193), `0x004e3510` and `0x004bfa50` (4,673, 167).
+   Re-run `python tools/match.py next --closest` and inspect large-starter scores first.
+2. Use `lines` until the masked count is 0, then solve the frame. Ordered frame
+   structs may include silent padding in the middle as well as at the edges; fixed
+   `ebp` inline assembly is acceptable for loop-back jump threading after the frame
+   is proven.
+3. `python tools/match_permute.py --auto --max-differences 20 --batch 24 --patience 2`
+   was restarted and appears finished without writing new exact files. Do not assume
+   it is still running; inspect before restarting.
 4. Commit partial files whose masked count went down; `next --resume` lists them.
 
 ## Lessons from this session
-- A switch body can need both inner and outer breaks; repeated case bodies may
-  physically share trailing code through fallthrough. This unlocked the 5.3 KB
-  `FUN_004d3a40`.
-- Signed temporaries can be shared across mutually exclusive if/else branches even
-  when one branch logically uses unsigned byte values; the tuner's
-  `merge-branch-temps-all` now tries that shape.
-- Network client calls may need an explicitly `__stdcall` indirect method pointer,
-  and contiguous packet/name buffers often belong in one ordered frame struct.
+- `FUN_004e9160`: correct Ghidra argument placement (`FUN_004087b0` takes one
+  argument; the following drawing call takes four), signed/unsigned table types,
+  and an ordered frame struct made it exact. A zero-composite global pinned one
+  equality comparison.
+- `FUN_0050ffe0`: folded no-op leaf weights `(0 + (x * 1))` controlled additive
+  term order; `0 + (i * 1)` in the left subscript controlled memory comparison
+  order; a silent four-int frame gap and an inline-assembly loop skeleton pinned
+  the final bytes.
+- The scoring expression compiler weighting is extremely sensitive to whether
+  locals are plain names or struct members; retune no-op leaves after changing
+  frame representation.
+- Small exacts this session reused known patterns: direct call-result tests,
+  cached `LoadStringA` pointer slots, contiguous ordered frame structs, positive
+  range guards, and inline-assembly bit tests.
 
 ## Environment
 - Visual C++ 2.0 is at `toolchain/msvc20`; exactness requires `GPM2/GPM2.EXE`.

@@ -640,3 +640,18 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
   and trailing alignment padding can form one ordered frame struct. Declare the
   indirect client method `__stdcall` so the caller does not clean the stack.
   Unlocked `FUN_0044c070` and `FUN_0044d410`.
+- **Folded leaf weights may need stacking on several additive terms**. When one
+  `(x * 1)` or `(0 + x)` is not enough after moving locals into a frame struct,
+  tune each multiplication leaf independently; a combination such as
+  `(0 + (x * 1))` on the first terms and `(x * 1)` on the division leaf is folded
+  away but can restore the oracle's additive evaluation order. Unlocked
+  `FUN_0050ffe0`.
+- **An otherwise unused frame gap can be part of the ordered struct**. If oracle
+  slots leave a small silent gap before the final array, represent it as unused
+  integer fields or an unused array member rather than shrinking the explicit
+  frame. Unlocked `FUN_0050ffe0`.
+- **Inline assembly can pin loop-back jump threading**. When C control flow emits
+  the correct instructions but sends two body-ending jumps to a shared trampoline
+  instead of the loop increment, a small `_asm` loop/branch skeleton can fix the
+  targets while the duplicated swap bodies remain ordinary C. Use fixed `ebp`
+  slots only after the ordered frame is proven. Unlocked `FUN_0050ffe0`.
