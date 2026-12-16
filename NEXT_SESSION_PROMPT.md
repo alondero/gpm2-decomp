@@ -2,8 +2,10 @@
 
 Read `docs/MATCHING.md`; check `python tools/match.py status`, `python tools/match.py next --closest`, and `python tools/match.py next --resume`.
 
-Baseline: 1,664/2,277 functions and 489,972/1,262,784 bytes (38.80%) are byte-exact. About 141,420 more exact bytes are needed for 50%.
+Baseline: 1,669/2,277 functions and 493,941/1,262,784 bytes (39.12%) are byte-exact. About 137,451 more exact bytes are needed for 50%.
 
-Best next steps: continue close medium starters `FUN_005235a0` (901 bytes), `FUN_00504470` (1,015 bytes), `FUN_00445380` (942 bytes), `FUN_005022e0` (664 bytes) and `FUN_005272f0` (447 bytes), then return to the 13.8 KB `FUN_004972e0` partial. `FUN_00504470` is parked only as an initial starter at 18 masked differences; its remaining issues include a hidden loop trampoline, compiler boolean temporaries and exact table-address arithmetic.
+Best next steps: continue the close queue, especially `FUN_00456520` (941 bytes), `FUN_0046dd90` (785 bytes), `FUN_004c8f40` (746 bytes), `FUN_00457870` (678 bytes) and `FUN_00461900` (634 bytes), then return to the 13.8 KB `FUN_004972e0` partial (89.1% masked). Small close starters such as `FUN_0040ed20`, `FUN_0048a950` and `FUN_0042a9b0` are useful filler but do not move the byte target quickly.
+
+Reusable lessons just added to `docs/MATCHING.md`: Windows import prototypes control direct versus indirect call length; byte-pointer casts can preserve strength-reduced table offsets; packed packet records may need explicit trailing padding; small assembly guard and scan-loop skeletons can pin positive success jumps and signed memory comparisons.
 
 Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html`, replace this file, commit and push.
