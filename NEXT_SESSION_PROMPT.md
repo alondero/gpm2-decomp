@@ -1,7 +1,7 @@
 # Next session
 
-Match total: see `python tools/match.py status` (1,602 functions and 427,654 bytes,
-33.9%, before the automatic run below). Most remaining bytes are in functions of 1 KB+.
+Match total: 1,607/2,277 functions, 429,059/1,262,784 bytes (33.98%).
+`0x0043be40` has 0 masked differences: declare its 13 six-byte qsort records as one array. Most remaining bytes are in functions of 1 KB+.
 `docs/ACCELERATION.md` "Status" lists the tools built on 2026-12-15 and what they found.
 Read `docs/MATCHING.md` "The loop" before editing.
 

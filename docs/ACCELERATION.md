@@ -163,7 +163,7 @@ The same session that wrote the review above built every tool it proposed. Resul
 | F. probe | `match.py probe file.c` or `--code "..."` prints code and frame | Seconds per compiler experiment |
 | G. Stage 2 groundwork | `tools/tu_boundaries.py` | 469 functions own private string literals, in function order with only 2 inversions; 248 boundary candidates, 37 with gaps of 32 bytes or more |
 
-Session totals: functions 1,596 to 1,602; matched bytes 388,977 to 427,654 (30.8% to 33.9%). Most of the gain is in two large functions that the old loop could not attempt.
+Session totals: functions 1,596 to 1,607; matched bytes 388,977 to 429,059 (30.8% to 34.0%). A bounded permuter run (`--max-differences 10 --batch 24 --patience 2`, about an hour) matched 3 of 48 functions; the two newest rules (`split_array_merges`, `hoisted_zero_initialisers`) matched two more by hand that it had missed. Most of the gain is in two large functions that the old loop could not attempt.
 
 What is still open:
 
