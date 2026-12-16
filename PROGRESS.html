@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1633 of 2277 functions</strong> (37.42% of game code bytes); 1645 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1636 of 2277 functions</strong> (38.07% of game code bytes); 1648 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,633 / 2,277</strong>functions byte-exact<br><span class="meta">71.72% of oracle game functions</span><div class="bar"><div class="fill" style="width:71.72%"></div></div></div>
-  <div class="metric"><strong>472,518 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">37.42% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:37.42%"></div></div></div>
-  <div class="metric"><strong>632</strong>functions with no source yet</div>
+  <div class="metric"><strong>1,636 / 2,277</strong>functions byte-exact<br><span class="meta">71.85% of oracle game functions</span><div class="bar"><div class="fill" style="width:71.85%"></div></div></div>
+  <div class="metric"><strong>480,683 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">38.07% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:38.07%"></div></div></div>
+  <div class="metric"><strong>629</strong>functions with no source yet</div>
   <div class="metric"><strong>12</strong>partial starter functions</div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - qualifying scan exact (2026-12-16)</h2>
-<p>The byte-exact total is now <strong>1,633/2,277 functions (71.72%)</strong>, covering <strong>472,518/1,262,784 game-code bytes (37.42%)</strong>.</p>
-<p><code>FUN_00528120</code> (2,704 bytes) and the eight-parameter comparator <code>FUN_004c3230</code> (178 bytes) are byte-exact. The qualifying scan needed a packed scalar/buffer frame, direct nested variadic helper calls, factored strength-reduced arithmetic and an inline-assembly scan-loop skeleton to preserve the oracle's trampoline targets. Next: return to the multi-kilobyte starters while using the closest small starters as quick wins.</p>
+<h2>Latest update - ranking table exact (2026-12-16)</h2>
+<p>The byte-exact total is now <strong>1,636/2,277 functions (71.85%)</strong>, covering <strong>480,683/1,262,784 game-code bytes (38.07%)</strong>.</p>
+<p><code>FUN_004bfa50</code> (4,673 bytes), <code>FUN_004df870</code> (3,336 bytes) and <code>FUN_004f0e90</code> (156 bytes) are byte-exact. The ranking table needed a fully contiguous frame, positive continue guards, direct random expressions, inline-assembly branch pinning and exact switch-default fallthrough jumps. Next: continue multi-kilobyte interface and race starters.</p>
 </div>
 
 <div class="position">
@@ -64,7 +64,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M7 — byte-matching build</strong>, per-function exact reconstruction using the original compiler.</li>
 <li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven; data layout and linking have not started.</li>
 <li><strong>Fastest lane:</strong> Ghidra starters make byte matching far cheaper per function: <code>python tools/match.py next --closest</code> lists the closest unfinished candidates, ranked by masked score (<code>docs/ACCELERATION.md</code>).</li>
-<li><strong>Why the two percentages differ:</strong> many matched functions are small helpers, so 71.72% of functions cover 37.42% of game-code bytes. The remaining work is dominated by large functions.</li>
+<li><strong>Why the two percentages differ:</strong> many matched functions are small helpers, so 71.85% of functions cover 38.07% of game-code bytes. The remaining work is dominated by large functions.</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> remains useful reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_004bfa50</code>, <code>FUN_004df870</code> and <code>FUN_004f0e90</code> exact: 8,165 bytes; contiguous frame, retry-loop and switch-layout lessons; total 1,636/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_00528120</code> and <code>FUN_004c3230</code> exact: 2,882 bytes; packed frame, factored arithmetic and scan-loop trampoline lessons; total 1,633/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_0051c460</code> and <code>FUN_00494890</code> exact: 9,339 bytes; ordered frame, structure-copy, time-decomposition and jump-threading lessons; total 1,631/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_00495a20</code> exact: 6,325 bytes; terminal-branch and epilogue-label jump-threading lessons; total 1,628/2,277</td></tr>
