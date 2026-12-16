@@ -663,3 +663,5 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
   `jl function_end`, with `function_end` placed **after** the final `return` jump
   so the label denotes the epilogue itself. Use C extern names inside the assembly
   for absolute memory operands. Unlocked `FUN_00495a20`.
+- **A factored minus-one multiplication can preserve an unflattened displacement**. When the oracle forms `x * 3 - 3` as `lea eax,[eax+eax*2-3]` but VC2 folds the plain expression into the table base, write `(x - 1) * 3`; the factored source keeps the `-3` inside the strength-reduced address calculation. Unlocked `FUN_00528120`.
+- **Inline assembly can pin nested scan-loop trampolines**. When the correct instructions are present but VC2 threads a break directly to the epilogue and a loop-exit goto directly to the increment, replace only the outer scan-loop control with a small `_asm` skeleton: explicit initialization/test, the byte-table comparison, then ordered trampolines for break, normal loop continuation and epilogue. Use fixed `ebp` slots only after the ordered frame is exact. Unlocked `FUN_00528120`.
