@@ -51,12 +51,16 @@ def candidates(source, variants, rng, batch):
     return chosen
 
 
-def search(source, evaluate, variants, rounds=20, batch=48, sideways=0.3, rng=None, log=None):
-    """Return (best source, best result). evaluate(list of sources) -> list of results or None."""
+def search(source, evaluate, variants, rounds=20, batch=48, sideways=0.3, rng=None, log=None, patience=None):
+    """Return (best source, best result). evaluate(list of sources) -> list of results or None.
+
+    patience: stop after this many rounds in a row without a better result.
+    """
     rng = rng or random.Random(0)
     best_source, best = source, evaluate([source])[0]
     current_source, current = best_source, best
     seen = {hashlib.sha1(source.encode()).hexdigest()}
+    stale = 0
     for number in range(rounds):
         if best is not None and best["exact"]:
             break
@@ -72,8 +76,13 @@ def search(source, evaluate, variants, rounds=20, batch=48, sideways=0.3, rng=No
             current_source, current = pool[index], results[index]
         if rank(current) < rank(best):
             best_source, best = current_source, current
+            stale = 0
+        else:
+            stale += 1
         if log:
             log("round %d: best %s" % (number + 1, describe(best)))
+        if patience and stale >= patience:
+            break
     return best_source, best
 
 
@@ -106,7 +115,7 @@ def compiler_evaluator(session, va, work):
     return evaluate
 
 
-def permute(session, va, rounds, batch, seed, log=print):
+def permute(session, va, rounds, batch, seed, log=print, patience=None):
     """Search from the function's source, or its starter when there is none. Returns (exact, describe)."""
     path = match.find_source(va)
     starter = match.STARTERS / ("fn_%08x.c" % va)
@@ -116,7 +125,7 @@ def permute(session, va, rounds, batch, seed, log=print):
     source = origin.read_text(encoding="utf-8")
     evaluate = compiler_evaluator(session, va, match.OUT / "permute")
     best_source, best = search(source, evaluate, match_tune.shape_variants, rounds=rounds, batch=batch,
-                               rng=random.Random(seed), log=log)
+                               rng=random.Random(seed), log=log, patience=patience)
     if best is not None and not best["exact"] and best["masked_differences"] == 0:
         from tools import match_debug
         solved, exact = match_debug.solve_frame(session, best_source, va, log=lambda *_: None)
@@ -158,6 +167,7 @@ def main(argv=None):
     parser.add_argument("--rounds", type=int, default=20)
     parser.add_argument("--batch", type=int, default=48, help="candidates compiled per round")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--patience", type=int, default=3, help="stop a function after this many rounds without improvement (0: never)")
     arguments = parser.parse_args(argv)
     session = match.Session()
     targets = auto_targets(arguments.max_differences) if arguments.auto else [match.parse_va(text) for text in arguments.va]
@@ -165,7 +175,8 @@ def main(argv=None):
     solved = 0
     for va in targets:
         exact, outcome = permute(session, va, arguments.rounds, arguments.batch, arguments.seed,
-                                 log=(lambda *_: None) if arguments.auto else print)
+                                 log=(lambda *_: None) if arguments.auto else (lambda text: print(text, flush=True)),
+                                 patience=arguments.patience or None)
         solved += exact
         print("0x%08x  %s" % (va, outcome), flush=True)
     print("%d of %d EXACT" % (solved, len(targets)))

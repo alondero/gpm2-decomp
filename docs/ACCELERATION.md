@@ -42,17 +42,17 @@ Examples: `0x004203c0` (9.4 KB, menu text rows) has a byte score of 77.5% but on
 
 `next --closest` ranked by the byte score, so agents never saw these near-misses. This session added the masked score (see "Tools added in this session").
 
-### 2. Large functions are all-or-nothing with no way to save progress
+### 2. Large functions are all-or-nothing with no way to save progress (addressed: see Status)
 
 - Only 15 partial files exist. Agents have never saved an attempt at 666 of the 681 unmatched functions: work on a hard function is thrown away when a session ends, so nobody starts a 10 KB function.
 - For a large function, `diff` prints hundreds of lines (311 for the 78% `0x00494890`), mostly false differences caused by shifted offsets. Nothing says which C line produced a wrong instruction.
 - There is no progress measure finer than "the whole function".
 
-### 3. Stack-frame layout is solved by guessing
+### 3. Stack-frame layout is solved by guessing (fixed: see Status)
 
 Visual C++ 2.0 places locals in an order set by a hash of their names, not by declaration order (`docs/MATCHING.md`). Agents currently try names from the "palette" by hand. The compiler will report the layout itself: compiling with `/Zi` emits CodeView `S_BPREL32` records that give each local's name and frame offset (verified: `local_4d0` at `ebp-1228` in `fn_0043a250`), without changing the code bytes.
 
-### 4. Starter coverage stops at Ghidra idioms the converter does not handle
+### 4. Starter coverage stops at Ghidra idioms the converter does not handle (fixed: see Status)
 
 121 Ghidra conversions fail to compile, and 120 of those functions are unmatched (about 240 KB). The failures fall into a few mechanical groups:
 
@@ -66,18 +66,18 @@ Visual C++ 2.0 places locals in an order set by a hash of their names, not by de
 
 These include four of the twelve largest functions (`0x0048b350` 36 KB, `0x004fceb0` 21 KB, `0x0042cc20` 16 KB, `0x0050cd80` 10 KB).
 
-### 5. Ghidra is wrong about some giants
+### 5. Ghidra is wrong about some giants (fixed for 0x00431ca0: see Status)
 
 `0x00431ca0` (28 KB, 2.3% of all game code) is a table initialiser: thousands of `table[i].field = constant` stores, with the index multiplied by 174 through `shl`/`sub`/`lea` chains. Ghidra merged neighbouring stores and lost most of the loop bodies, so its starter compiles to 1,118 of the 8,761 oracle instructions. A starter cannot be fixed from there; the function needs a dedicated lifter that reads the assembly.
 
-### 6. No shared type knowledge
+### 6. No shared type knowledge (addressed: see Status)
 
 - Every match file declares its own globals and callees. Across the 1,594 exact files, **534 globals are declared with conflicting types**. For example, `DAT_006dace0` is `unsigned char` in 153 files and `char` in 82, and `DAT_00638ba8` appears as `int`, `unsigned int`, `unsigned char *` and two struct pointers.
 - Many of these conflicts are harmless locally (the code does not depend on signedness), but every new function re-derives types from scratch, and starters cannot benefit from types that are already proven.
 - Linking the whole image (milestone M7 stage 2) needs one declaration per global. Each true conflict will need a cast in some function, and that work grows with every new match.
 - The Ghidra project has no struct types at all (no `->` in the pseudocode), although `docs/RACE-CAR-STATE.md` and `docs/CAR-COMPONENTS.md` document many layouts.
 
-### 7. Knowledge is stored as prose
+### 7. Knowledge is stored as prose (ongoing: see Status)
 
 `docs/MATCHING.md` has grown to 600 lines of compiler tricks. An agent has to read them and recognise when one applies. Tricks that are not encoded as `match_tune.py` rewrites are applied only when an agent remembers them.
 
@@ -147,21 +147,36 @@ Compile a snippet and print its disassembly in one command. Most tricks in `MATC
 - Use the type ledger (C) to produce one header of global declarations.
 - Push the documented struct layouts into the Ghidra project and re-export the pseudocode. This helps readability and the modern port (M8) more than matching.
 
+## Status after the build session (2026-12-15)
+
+The same session that wrote the review above built every tool it proposed. Results, measured:
+
+| Blocker / tool | What exists now | Measured result |
+|---|---|---|
+| 1. Byte score hid near-misses | `diff --masked`, `rescore`, `next --closest` | Near-miss starters are ranked by real instruction differences |
+| 2. No progress for large functions / B. line diff | `match.py lines <va>` (from `/Zd` line records); `diff` stamps `// MATCH: partial (masked 97.9%, 62 differ)`; `next --resume`; `next --shard K/N` | `0x004203c0` (9,391 bytes) went from 25 differing source lines to EXACT in one sitting |
+| 3. Frame guessing / A. frame solver | `match.py frame <va>` shows current and wanted slot per local (from `/Zi` records); `--solve` renames until EXACT; `--auto` runs it on every 0-difference starter | Solved `0x004fcd10`, `0x0040f900` and the 20-local frame of `0x004203c0` with no hand renaming |
+| 4. Converter failures | Rules for partial access (`x._2_2_`), `uRam` names, odd string labels, `longlong` casts, function values, labels before `}`, called and dereferenced globals; a rerun keeps better existing starters | Starters that compile: 659 of 665; 121 conversions failed before these rules |
+| 5. Ghidra wrong on giants / D. lifter | `tools/match_lift.py` lifts constant and table-store functions from assembly; `--scan` checks every unmatched function | `0x00431ca0` (28,459 bytes) EXACT; no other function is fully liftable as is |
+| 6. Type knowledge / C. ledger | `tools/match_types.py --prove` writes `src/match/types.tsv`; packets show the ledger declaration of each global | 2,471 globals: 1,936 consistent, 353 conflicts proven harmless by recompiling, 182 real conflicts (34 sign, 110 width, 38 array versus scalar) for the link stage |
+| 7. Prose tricks / E. permuter | `tools/match_permute.py` searches combinations of `match_tune.py` rewrites by masked score, then hands 0-difference results to the frame solver; new rules `local_array_sign_flips`, `final_case_breaks` | `0x0040f900` EXACT with no hand edits |
+| F. probe | `match.py probe file.c` or `--code "..."` prints code and frame | Seconds per compiler experiment |
+| G. Stage 2 groundwork | `tools/tu_boundaries.py` | 469 functions own private string literals, in function order with only 2 inversions; 248 boundary candidates, 37 with gaps of 32 bytes or more |
+
+Session totals: functions 1,596 to 1,602; matched bytes 388,977 to 427,654 (30.8% to 33.9%). Most of the gain is in two large functions that the old loop could not attempt.
+
+What is still open:
+
+- **Blocker 7** stays open by nature: each new trick needs to become a rule. The large-function fixes seen so far that are not yet rules: Ghidra folding `a - b` into a constant, wrong call arity guessed by Ghidra, and dropped result assignments.
+- **The automatic passes need a long run.** `match_permute.py --auto --max-differences 20` covers 126 functions; run it overnight or sharded.
+- **Struct types** are still missing from the Ghidra project (G, third item).
+
 ## Suggested order for the next sessions
 
-1. Run `python tools/match.py next --closest` and clear the starters with 5 or fewer differing instructions, using the frame search by hand where needed.
-2. Build the frame solver (A). It turns every 0-difference function into an automatic match.
-3. Build the line-attributed diff (B), then attack `0x004203c0` (9.4 KB) as its proving ground.
-4. Fix the converter's partial-access rule and rerun `match_ghidra.py` (opportunity 2).
-5. Build the type ledger (C) before the number of conflicting declarations grows further.
-6. Build the lifter for `0x00431ca0` (D), the permuter (E) and stage 2 groundwork (G) as they become the bottleneck.
-
-## Tools added in this session
-
-- `python tools/match.py diff <va>` prints a masked line: how many oracle instructions differ when local stack slots and jump targets are ignored.
-- `python tools/match.py diff <va> --masked` shows only those differences.
-- `python tools/match.py rescore` records masked scores for all unmatched Ghidra starters in `build/match/starters/index.json` (about 5 minutes). `match_ghidra.py` now records them too.
-- `python tools/match.py next --closest` ranks by masked score when it is recorded.
+1. Run the automatic passes (`frame --auto`, `match_permute.py --auto`) and commit what they find.
+2. Take large functions from `next --closest` one at a time with `lines`, committing partial progress.
+3. Add a `match_tune.py` rule for each fix that repeats.
+4. Use the ledger and `tu_boundaries.py` to start the link stage (M7 stage 2) when the matched share is high enough to make it worthwhile.
 
 ## Reproducing the numbers
 

@@ -1,4 +1,4 @@
-// MATCH: partial
+// MATCH: partial (masked 25.9%, 62 differ)
 // Oracle function at virtual address 0x0044ac50. Workflow: docs/MATCHING.md
 
 extern int DAT_00692f6c;

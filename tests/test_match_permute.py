@@ -41,3 +41,15 @@ def test_search_keeps_the_original_when_nothing_compiles():
     best_source, best = match_permute.search("start", lambda sources: [result(4) if s == "start" else None for s in sources],
                                              lambda text: {"x": "broken"} if text == "start" else {}, rounds=3, batch=2)
     assert best_source == "start" and best["masked_differences"] == 4
+
+
+def test_search_stops_after_patience_rounds_without_improvement():
+    counter = iter(range(10 ** 6))
+
+    def variants(text):
+        return {"r%d" % n: "%s.%d" % (text, next(counter)) for n in range(3)}
+
+    rounds_run = []
+    match_permute.search("start", lambda sources: [result(5) for _ in sources], variants,
+                         rounds=50, batch=4, rng=random.Random(0), patience=3, log=rounds_run.append)
+    assert len(rounds_run) == 3

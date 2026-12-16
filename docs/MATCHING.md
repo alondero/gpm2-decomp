@@ -31,7 +31,7 @@ On Linux the original compiler runs through 32-bit Wine. `tools/match.py` conver
 python tools/match_ghidra.py               # once per checkout (~15 min): converts Ghidra pseudocode, keeps EXACT ones, scores the rest
 python tools/match.py rescore              # once per checkout (~5 min): records masked scores for the starters
 python tools/match.py frame --auto         # automatic: starters whose code already matches get their locals renamed
-python tools/match_permute.py --auto --max-differences 10   # automatic: rewrite search on the nearest starters and partials
+python tools/match_permute.py --auto --max-differences 10 --batch 24 --patience 2   # automatic: rewrite search on the nearest starters and partials
 python tools/match.py next --closest       # by hand: starters nearest to exact first (add --shard K/N per parallel agent)
 python tools/match.py next --resume        # by hand: partial files left by earlier sessions, fewest differences first
 python tools/match.py new 0x401350         # creates src/match/fn_00401350.c (from the starter when one exists) and the packet

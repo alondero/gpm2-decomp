@@ -1,30 +1,35 @@
 # Next session
 
-Match total: 1596/2277 functions (70.09%; 388977/1262784 game-code bytes, 30.80%).
-The 681 unmatched functions hold 874 KB; those of 1 KB or more hold 74% of it.
-Read `docs/ACCELERATION.md` first: measured blockers and the prioritised tool plan.
-Then read `docs/MATCHING.md` before editing.
+Match total: see `python tools/match.py status` (1,602 functions and 427,654 bytes,
+33.9%, before the automatic run below). Most remaining bytes are in functions of 1 KB+.
+`docs/ACCELERATION.md` "Status" lists the tools built on 2026-12-15 and what they found.
+Read `docs/MATCHING.md` "The loop" before editing.
 
 ## Start here
-1. `python tools/match.py rescore` once per checkout (about 5 minutes) if
-   `build/match/starters/index.json` has no `masked` fields.
-2. `python tools/match.py next --closest`: ranks by masked score (stack slots and
-   jump targets ignored). Clear the starters with 5 or fewer differing instructions.
-3. `diff <va> --masked` shows only real differences. When it reports 0, only the
-   frame layout is wrong: rename locals using the palette order in MATCHING.md.
-   `fn_004127b0` needed a search over permutations of five palette names (96 compiles).
+1. Once per checkout: `python tools/match_ghidra.py`, then `python tools/match.py rescore`.
+   A rerun keeps any existing starter that ranks better than the new conversion.
+2. Automatic passes (long; run in the background or with `--shard`):
+   `python tools/match.py frame --auto` and
+   `python tools/match_permute.py --auto --max-differences 20 --batch 24 --patience 2`
+   (126 functions; the patience limit stops a function that stops improving).
+   Commit the EXACT files they write to `src/match/`.
+3. By hand, large functions first: `next --closest`, `new <va>`, then
+   `lines <va>` until the masked count is 0, then `frame <va> --solve`.
+   Commit partial files whose masked count went down; `next --resume` lists them.
 
-## Next tool to build (docs/ACCELERATION.md, tool A)
-Frame solver `match.py frame <va>`: compile with `/Zi` (code bytes unchanged,
-verified) and read `S_BPREL32` records for each local's offset; align with the
-oracle through the masked comparison; search names until EXACT.
-Then tool B: a line-attributed diff using `/Zd` line records (also verified).
-Proving ground for B: `0x004203c0` (9.4 KB, 62 differing instructions).
+## Lessons from 0x004203c0 (9.4 KB, matched with `lines`)
+- Start from the best tuned candidate: `build/match/starters/tune-work/tune_<va>_*.c`.
+- Ghidra mistakes to look for: constants folded from `a - b`, `bool` locals that are
+  ints, signed byte tables (`movsx`) that are unsigned (`mov al` + `and 0xff`), call
+  arguments merged into the wrong call, dropped result assignments, and the missing
+  `break` after a switch's last case (now the `final_case_breaks` tuner rule).
+- String-pointer slots grouped in `struct s` must be declared in reverse when the
+  oracle's slots descend.
+- Turn each fix that repeats into a `tools/match_tune.py` rule with a test.
 
 ## Environment
 - Visual C++ 2.0 is at `toolchain/msvc20`; exactness requires `GPM2/GPM2.EXE`.
 - Leave the three untracked `analysis/` artifacts and the 13 untracked partial
   `src/match/` files from earlier sessions uncommitted unless finishing them.
-- MSYS converts pytest `::` nodeids to `;`; select one test with `-k test_name`.
-- `rescore` compiles copies named `starter_*.c` under `build/match/rescore/`, so the
-  object cache of `src/match/fn_*.c` stays warm.
+- MSYS converts pytest `::` node IDs to `;`; select one test with `-k test_name`.
+- Tests that compile need paths on the F: drive (the `build_tmp` fixture).
