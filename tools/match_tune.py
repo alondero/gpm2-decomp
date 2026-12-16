@@ -2413,6 +2413,83 @@ def indexed_call_zeroes(source):
     return variants
 
 
+def matching_brace(source, opening):
+    depth = 0
+    for position in range(opening, len(source)):
+        if source[position] == "{":
+            depth += 1
+        elif source[position] == "}":
+            depth -= 1
+            if depth == 0:
+                return position
+    return -1
+
+
+BRANCH_TEMP_DECLARATION = re.compile(r"(?m)^\s*(?:uint|int|undefined4) ((?:uVar|iVar)\d+);\n")
+
+
+def merge_exclusive_branch_temporaries(source):
+    """Merge temporaries whose uses are confined to opposite sides of an if/else."""
+    variants = {}
+    word = lambda name: re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name))
+
+    def without_declaration(text, name):
+        return re.sub(r"(?m)^\s*(?:uint|int|undefined4) %s;\n" % re.escape(name), "", text, count=1)
+
+    def merge(text, pairs):
+        for unsigned, signed in pairs:
+            text = without_declaration(text, unsigned)
+            text = word(unsigned).sub(signed, text)
+        return text
+
+    for branch in re.finditer(r"(?m)^  if \([^\n]+\) \{\n", source):
+        if_start = branch.start()
+        if_open = source.find("{", branch.start(), branch.end())
+        if_close = matching_brace(source, if_open)
+        if if_close < 0:
+            continue
+        else_head = re.match(r"\n  else \{\n", source[if_close + 1:])
+        if not else_head:
+            continue
+        else_open = if_close + 1 + else_head.group(0).index("{")
+        else_close = matching_brace(source, else_open)
+        if else_close < 0:
+            continue
+        before = source[:if_start]
+        if_body = source[if_open + 1:if_close]
+        else_body = source[else_open + 1:else_close]
+        after = source[else_close + 1:]
+        declarations = [found.group(1) for found in BRANCH_TEMP_DECLARATION.finditer(before)]
+        unsigned_names = [name for name in declarations if name.startswith("uVar")]
+        signed_names = [name for name in declarations if name.startswith("iVar")]
+        eligible = []
+        for unsigned in unsigned_names:
+            if not word(unsigned).search(if_body) or word(unsigned).search(else_body) or word(unsigned).search(after):
+                continue
+            if word(unsigned).search(without_declaration(before, unsigned)):
+                continue
+            for signed in signed_names:
+                if not word(signed).search(else_body) or word(signed).search(if_body) or word(signed).search(after):
+                    continue
+                if word(signed).search(without_declaration(before, signed)):
+                    continue
+                eligible.append((unsigned, signed))
+        for number, pair in enumerate(eligible[:8]):
+            variants["merge-branch-temp-%d-%s" % (number, pair[0])] = merge(source, [pair])
+        combined = []
+        used_signed = set()
+        for unsigned in unsigned_names:
+            pair = next((item for item in eligible if item[0] == unsigned and item[1] not in used_signed), None)
+            if pair:
+                combined.append(pair)
+                used_signed.add(pair[1])
+        if len(combined) > 1:
+            variants["merge-branch-temps-all"] = merge(source, combined)
+        if variants:
+            break
+    return variants
+
+
 SWITCH_OPEN = re.compile(r"(?m)^( *)switch ?\(.*\) \{\n")
 ENDS_CASE = re.compile(r"^\s*(?:break;|return\b.*;|goto \w+;|continue;)\s*$")
 
@@ -2536,6 +2613,7 @@ def hoisted_zero_initialisers(source):
 
 
 RULES = (
+    merge_exclusive_branch_temporaries,
     local_type_widths,
     reorder_local_declarations,
     frame_ordering_structs,

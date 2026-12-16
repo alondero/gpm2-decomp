@@ -629,3 +629,14 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
 - **A zero-composite global can pin equality operand order**. If VC2 canonicalises
   `global == param` into the wrong memory/register comparison, write `(global + 0) == param`;
   no extra instruction is emitted. Unlocked `FUN_00443bd0`.
+- **Branch-local unsigned and signed temporaries can be one reused variable**. When
+  Ghidra invents `uVar` temporaries in an `if` branch and `iVar` temporaries in the
+  opposite `else`, the unoptimised frame often has only the signed slots. The tuner
+  now offers `merge-branch-temps-all` for variables confined to opposite branches.
+  Unlocked `FUN_00464cd0`.
+- **Network name-result buffers are 200-byte frame objects**. Ghidra may split the
+  first few used dwords into tiny overlapping locals, but the contiguous object,
+  its string pointer at offset eight, the loop counters, the outgoing packet bytes
+  and trailing alignment padding can form one ordered frame struct. Declare the
+  indirect client method `__stdcall` so the caller does not clean the stack.
+  Unlocked `FUN_0044c070` and `FUN_0044d410`.

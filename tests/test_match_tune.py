@@ -76,6 +76,44 @@ def test_final_switch_break_adds_the_missing_terminal_case_break_only():
     assert final_switch_break(already) == {}
 
 
+def test_merge_exclusive_branch_temporaries_reuses_signed_slots_across_if_else():
+    from tools.match_tune import merge_exclusive_branch_temporaries
+
+    source = """int f(int a,int b)
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  int local_8;
+
+  if (a == 0) {
+    uVar1 = (uint)(byte)DAT_x[b];
+    uVar2 = (uint)(byte)DAT_x[a];
+    if (uVar2 <= uVar1) {
+      local_8 = uVar1 - uVar2;
+    }
+  }
+  else {
+    iVar3 = FUN_x(b);
+    iVar4 = FUN_x(a);
+    if (iVar4 <= iVar3) {
+      local_8 = iVar3 - iVar4;
+    }
+  }
+  return local_8;
+}
+"""
+    variants = merge_exclusive_branch_temporaries(source)
+    assert "merge-branch-temps-all" in variants
+    merged = variants["merge-branch-temps-all"]
+    assert "uint uVar1" not in merged
+    assert "uint uVar2" not in merged
+    assert "iVar3 = (uint)(byte)DAT_x[b];" in merged
+    assert "iVar4 = (uint)(byte)DAT_x[a];" in merged
+    assert "iVar4 <= iVar3" in merged
+
+
 def test_copy_propagated_global_reload_rewrites_uses_after_assignment():
     from tools.match_tune import copy_propagated_global_reloads
 
