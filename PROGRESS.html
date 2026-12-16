@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1636 of 2277 functions</strong> (38.07% of game code bytes); 1648 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1639 of 2277 functions</strong> (38.13% of game code bytes); 1652 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,636 / 2,277</strong>functions byte-exact<br><span class="meta">71.85% of oracle game functions</span><div class="bar"><div class="fill" style="width:71.85%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - ranking table exact (2026-12-16)</h2>
-<p>The byte-exact total is now <strong>1,636/2,277 functions (71.85%)</strong>, covering <strong>480,683/1,262,784 game-code bytes (38.07%)</strong>.</p>
-<p><code>FUN_004bfa50</code> (4,673 bytes), <code>FUN_004df870</code> (3,336 bytes) and <code>FUN_004f0e90</code> (156 bytes) are byte-exact. The ranking table needed a fully contiguous frame, positive continue guards, direct random expressions, inline-assembly branch pinning and exact switch-default fallthrough jumps. Next: continue multi-kilobyte interface and race starters.</p>
+<h2>Latest update - three dispatch functions exact (2026-12-16)</h2>
+<p>The byte-exact total is now <strong>1,639/2,277 functions (71.98%)</strong>, covering <strong>481,512/1,262,784 game-code bytes (38.13%)</strong>.</p>
+<p><code>FUN_00406ec0</code> (354 bytes), <code>FUN_004e5220</code> (267 bytes) and <code>FUN_00453250</code> (208 bytes) are byte-exact. The large race-simulation starter <code>FUN_004972e0</code> is parked at 398 masked differing instructions after frame, signedness, random-expression and temporary-removal work. Next: finish the closest medium starters and return to that 13.8 KB race function.</p>
 </div>
 
 <div class="position">
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_00406ec0</code>, <code>FUN_004e5220</code> and <code>FUN_00453250</code> exact: 829 bytes; indexed bit-test and switch-layout lessons; total 1,639/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_004bfa50</code>, <code>FUN_004df870</code> and <code>FUN_004f0e90</code> exact: 8,165 bytes; contiguous frame, retry-loop and switch-layout lessons; total 1,636/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_00528120</code> and <code>FUN_004c3230</code> exact: 2,882 bytes; packed frame, factored arithmetic and scan-loop trampoline lessons; total 1,633/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td><code>FUN_0051c460</code> and <code>FUN_00494890</code> exact: 9,339 bytes; ordered frame, structure-copy, time-decomposition and jump-threading lessons; total 1,631/2,277</td></tr>
