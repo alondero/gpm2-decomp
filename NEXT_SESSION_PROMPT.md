@@ -5,41 +5,36 @@ Most remaining bytes are in functions of 1 KB+. Read `docs/MATCHING.md` "The loo
 before editing.
 
 ## Start here
-1. Continue prioritising byte-heavy starters rather than small functions.
-   Two large partials are already parked in the tree:
-   `0x00495a20` (6,325 bytes, about 247 masked differences) and
-   `0x004e3510` (4,576, about 205 after one tuner improvement).
-   Other large unscored/unfinished candidates include `0x0051c460` (6,723, 171),
-   `0x0052c5d0` (4,675, 193), `0x004e3510` and `0x004bfa50` (4,673, 167).
-   Re-run `python tools/match.py next --closest` and inspect large-starter scores first.
-2. Use `lines` until the masked count is 0, then solve the frame. Ordered frame
-   structs may include silent padding in the middle as well as at the edges; fixed
-   `ebp` inline assembly is acceptable for loop-back jump threading after the frame
-   is proven.
-3. `python tools/match_permute.py --auto --max-differences 20 --batch 24 --patience 2`
-   was restarted and appears finished without writing new exact files. Do not assume
-   it is still running; inspect before restarting.
+1. Finish `0x00495a20` first. It is 6,325 bytes, has **zero masked differences**,
+   and the ordered frame struct already lands at `ebp-0xc4` exactly. Do not redo
+   types or expressions. Remaining raw differences are jump threading: oracle
+   branches/jumps target epilogue `0x4972d0`; candidate often targets trampoline
+   `0x4972cb` or intermediate block exits. Key oracle sites: `0x495fc4`,
+   `0x4962d9`, `0x49644d`, `0x496c14`, conditional `jl` at `0x496c3c`.
+2. The failed experiment was adding `return;` inside existing `if/else` bodies:
+   Visual C++ 2.0 emitted both the return jump and the structural jump-over-else,
+   shifting later code. Restructure terminal branches so the false body follows
+   without an `else`, or use another shape that replaces rather than adds jumps.
+3. After it is exact, continue large starters: `0x004e3510` (4,576, about 205
+   masked), `0x0051c460` (6,723), `0x0052c5d0` (4,675), `0x004bfa50` (4,673).
+   Re-run `python tools/match.py next --closest` before choosing.
 4. Commit partial files whose masked count went down; `next --resume` lists them.
 
 ## Lessons from this session
-- `FUN_004e9160`: correct Ghidra argument placement (`FUN_004087b0` takes one
-  argument; the following drawing call takes four), signed/unsigned table types,
-  and an ordered frame struct made it exact. A zero-composite global pinned one
-  equality comparison.
-- `FUN_0050ffe0`: folded no-op leaf weights `(0 + (x * 1))` controlled additive
-  term order; `0 + (i * 1)` in the left subscript controlled memory comparison
-  order; a silent four-int frame gap and an inline-assembly loop skeleton pinned
-  the final bytes.
-- The scoring expression compiler weighting is extremely sensitive to whether
-  locals are plain names or struct members; retune no-op leaves after changing
-  frame representation.
-- Small exacts this session reused known patterns: direct call-result tests,
-  cached `LoadStringA` pointer slots, contiguous ordered frame structs, positive
-  range guards, and inline-assembly bit tests.
+- Direct `++`/`--` on a typed memory expression reproduces oracle `inc/dec word`;
+  pointer temporaries do not.
+- A dword return whose low/high words are later copied can be a union of dword and
+  word halves. Use signed word members when the oracle uses `movsx`.
+- Remove comma-operator call temporaries (`x = rand(), x ...`); direct expressions
+  avoid boolean temporaries and extra frame slots.
+- Adjacent byte output parameters should be a two-byte array, not two standalone
+  byte locals; standalone bytes can cost separate aligned frame slots.
+- Cache `&DAT_006dace0` immediately after each `LoadStringA` in the distinct slots
+  the oracle uses, then pass the cached pointer.
+- Invert physical branch bodies when the oracle has the logically negative body as
+  fallthrough; compare raw oracle control flow, not just conditions.
 
 ## Environment
 - Visual C++ 2.0 is at `toolchain/msvc20`; exactness requires `GPM2/GPM2.EXE`.
-- Leave the three untracked `analysis/` artifacts and the still-untracked partial
-  `src/match/` files from earlier sessions uncommitted unless finishing them.
+- Leave untracked `analysis/` artifacts and unrelated partial match files alone.
 - MSYS converts pytest `::` node IDs to `;`; select one test with `-k test_name`.
-- Tests that compile need paths on the F: drive (the `build_tmp` fixture).
