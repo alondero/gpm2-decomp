@@ -1,9 +1,9 @@
 # Next session
 
-Match total: 1,607/2,277 functions, 429,059/1,262,784 bytes (33.98%).
-`0x0043be40` has 0 masked differences: declare its 13 six-byte qsort records as one array. Most remaining bytes are in functions of 1 KB+.
-`docs/ACCELERATION.md` "Status" lists the tools built on 2026-12-15 and what they found.
-Read `docs/MATCHING.md` "The loop" before editing.
+Match total: 1,608/2,277 functions, 429,482/1,262,784 bytes (34.01%).
+Most remaining bytes are in functions of 1 KB+. `docs/ACCELERATION.md` "Status"
+lists the automatic tools and what they found. Read `docs/MATCHING.md` "The loop"
+before editing.
 
 ## Start here
 1. Once per checkout: `python tools/match_ghidra.py`, then `python tools/match.py rescore`.
@@ -15,17 +15,14 @@ Read `docs/MATCHING.md` "The loop" before editing.
    Commit the EXACT files they write to `src/match/`.
 3. By hand, large functions first: `next --closest`, `new <va>`, then
    `lines <va>` until the masked count is 0, then `frame <va> --solve`.
+   `0x004d3a40` is the closest large starter (5.3 KB, 10 masked differences);
+   `0x00431410` is smaller but has only 1 masked difference.
    Commit partial files whose masked count went down; `next --resume` lists them.
 
-## Lessons from 0x004203c0 (9.4 KB, matched with `lines`)
-- Start from the best tuned candidate: `build/match/starters/tune-work/tune_<va>_*.c`.
-- Ghidra mistakes to look for: constants folded from `a - b`, `bool` locals that are
-  ints, signed byte tables (`movsx`) that are unsigned (`mov al` + `and 0xff`), call
-  arguments merged into the wrong call, dropped result assignments, and the missing
-  `break` after a switch's last case (now the `final_case_breaks` tuner rule).
-- String-pointer slots grouped in `struct s` must be declared in reverse when the
-  oracle's slots descend.
-- Turn each fix that repeats into a `tools/match_tune.py` rule with a test.
+## Lesson from 0x0043be40
+- Thirteen six-byte qsort records can be one packed array in an explicit ordered
+  frame struct. The six bytes of padding between the records and the loop counter
+  are real frame layout, not extra record data.
 
 ## Environment
 - Visual C++ 2.0 is at `toolchain/msvc20`; exactness requires `GPM2/GPM2.EXE`.
