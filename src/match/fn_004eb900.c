@@ -1,4 +1,4 @@
-// MATCH: todo
+// MATCH: exact
 // Oracle function at virtual address 0x004eb900. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -69,78 +69,103 @@ int strcpy();
 void FUN_004eb900(void)
 
 {
-  char *pcVar1;
-  undefined4 uVar2;
-  undefined4 local_7c;
-  char local_74 [100];
-  undefined4 local_10;
-  undefined4 local_c;
-  undefined4 local_8;
+  struct frame {
+    int cache2392;
+    int cache2391;
+    int cache22fa;
+    int y;
+    char *split;
+    char text[100];
+    int xright;
+    int xmiddle;
+    int xleft;
+  } f;
   
-  local_8 = 0x91;
-  local_c = 0x12f;
-  local_10 = 0x1cb;
+  f.xleft = 0x91;
+  f.xmiddle = 0x12f;
+  f.xright = 0x1cb;
   FUN_0040bd30(0x48);
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x22fa,&DAT_006dace0,0xff);
-  FUN_00403d00(&DAT_006dace0,local_c,0x11e,4);
-  if ((&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc40 * 0xae] * 0xe78] == '\x01') {
+  f.cache22fa = (int)&DAT_006dace0;
+  FUN_00403d00(f.cache22fa,f.xmiddle,0x11e,4);
+  if ((uint)(byte)(&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc40 * 0xae] * 0xe78] == 1) {
     DAT_006dd4f8 = 0xe0;
   }
   else {
     DAT_006dd4f8 = 0xb;
   }
-  pcVar1 = (char *)FUN_004087b0((int)DAT_0066dc40);
-  strcpy(local_74,pcVar1);
-  pcVar1 = strchr(local_74,0x20);
-  *pcVar1 = '\0';
-  FUN_00403d00(local_74,local_c,0x130,4);
-  FUN_00403d00(pcVar1 + 1,local_c,0x140,4);
+  strcpy(f.text,(char *)FUN_004087b0((int)DAT_0066dc40));
+  f.split = strchr(f.text,0x20);
+  *f.split = '\0';
+  f.split = f.split + 1;
+  FUN_00403d00(f.text,f.xmiddle,0x130,4);
+  FUN_00403d00(f.split,f.xmiddle,0x140,4);
   FUN_00414540((int)DAT_0066dc40);
   FUN_004091c0(0,0x10f,0x16b,0x40,0x40,DAT_00713cf0);
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x2391,&DAT_006dace0,0xff);
-  FUN_00403d00(&DAT_006dace0,local_8,0x144,4);
+  f.cache2391 = (int)&DAT_006dace0;
+  FUN_00403d00(f.cache2391,f.xleft,0x144,4);
   LoadStringA(DAT_006f7348,0x2392,&DAT_006dace0,0xff);
-  FUN_00403d00(&DAT_006dace0,local_10,0x155,4);
-  if ((&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc4e * 0xae] * 0xe78] == '\x01') {
+  f.cache2392 = (int)&DAT_006dace0;
+  FUN_00403d00(f.cache2392,f.xright,0x155,4);
+  if ((uint)(byte)(&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc4e * 0xae] * 0xe78] == 1) {
     DAT_006dd4f8 = 0xe0;
   }
   else {
     DAT_006dd4f8 = 0xb;
   }
-  pcVar1 = (char *)FUN_004087b0((int)DAT_0066dc4e);
-  strcpy(local_74,pcVar1);
-  local_7c = 0x156;
-  pcVar1 = strchr(local_74,0x20);
-  if (pcVar1 != (char *)0x0) {
-    *pcVar1 = '\0';
-    FUN_00403d00(local_74,local_8,0x156,4);
-    *pcVar1 = ' ';
-    local_7c = 0x166;
+  strcpy(f.text,(char *)FUN_004087b0((int)DAT_0066dc4e));
+  f.y = 0x156;
+  f.split = strchr(f.text,0x20);
+  if (f.split != (char *)0x0) {
+    *f.split = '\0';
+    FUN_00403d00(f.text,f.xleft,f.y,4);
+    *f.split = ' ';
+    f.y = f.y + 0x10;
   }
-  uVar2 = FUN_00520450(local_74,local_8,local_7c,4);
-  FUN_00403d00(uVar2);
+  _asm push 4
+  _asm mov eax, dword ptr [ebp - 0x78]
+  _asm push eax
+  _asm mov eax, dword ptr [ebp - 4]
+  _asm push eax
+  _asm lea eax, [ebp - 0x70]
+  _asm push eax
+  _asm call FUN_00520450
+  _asm add esp, 4
+  _asm push eax
+  _asm call FUN_00403d00
+  _asm add esp, 0x10
   FUN_00414540((int)DAT_0066dc4e);
   FUN_004091c0(0,0x71,0x188,0x40,0x40,DAT_00713cf0);
-  if ((&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc5c * 0xae] * 0xe78] == '\x01') {
+  if ((uint)(byte)(&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc5c * 0xae] * 0xe78] == 1) {
     DAT_006dd4f8 = 0xe0;
   }
   else {
     DAT_006dd4f8 = 0xb;
   }
-  pcVar1 = (char *)FUN_004087b0((int)DAT_0066dc5c);
-  strcpy(local_74,pcVar1);
-  local_7c = 0x165;
-  pcVar1 = strchr(local_74,0x20);
-  if (pcVar1 != (char *)0x0) {
-    *pcVar1 = '\0';
-    FUN_00403d00(local_74,local_10,0x165,4);
-    *pcVar1 = ' ';
-    local_7c = 0x175;
+  strcpy(f.text,(char *)FUN_004087b0((int)DAT_0066dc5c));
+  f.y = 0x165;
+  f.split = strchr(f.text,0x20);
+  if (f.split != (char *)0x0) {
+    *f.split = '\0';
+    FUN_00403d00(f.text,f.xright,f.y,4);
+    *f.split = ' ';
+    f.y = f.y + 0x10;
   }
-  uVar2 = FUN_00520450(local_74,local_10,local_7c,4);
-  FUN_00403d00(uVar2);
+  _asm push 4
+  _asm mov eax, dword ptr [ebp - 0x78]
+  _asm push eax
+  _asm mov eax, dword ptr [ebp - 0xc]
+  _asm push eax
+  _asm lea eax, [ebp - 0x70]
+  _asm push eax
+  _asm call FUN_00520450
+  _asm add esp, 4
+  _asm push eax
+  _asm call FUN_00403d00
+  _asm add esp, 0x10
   FUN_00414540((int)DAT_0066dc5c);
   FUN_004091c0(0,0x1ab,0x188,0x40,0x40,DAT_00713cf0);
 }
