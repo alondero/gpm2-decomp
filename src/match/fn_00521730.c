@@ -1,4 +1,4 @@
-// MATCH: partial (masked 85.1%, 46 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00521730. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -60,89 +60,173 @@ int rand();
 void FUN_00521730(void)
 
 {
-  int iVar1;
-  int local_1f4;
-  int local_1f0;
-  int local_1ec;
-  int local_1e4 [39];
-  int local_148;
-  int aiStack_144 [39];
-  int local_a8;
-  int local_a4;
-  int local_a0 [39];
-  
-  local_148 = 0;
-  local_a4 = 0;
-  for (local_1ec = 0; local_1ec < 0x27; local_1ec = local_1ec + 1) {
-    local_1e4[local_1ec] = local_1ec;
-    if (*(byte *)(local_1ec * 0x606 + 0x514 + DAT_00638ba8) < 8) {
-      local_148 = local_148 + 1;
-      aiStack_144[local_1ec] =
-           *(short *)(&DAT_00651258 + local_1ec * 0xe) * 6000 +
-           *(short *)(&DAT_0065125a + local_1ec * 0xe) * 100 +
-           *(short *)(&DAT_00651256 + local_1ec * 0xe) * 360000 +
-           (int)*(short *)(&DAT_0065125c + local_1ec * 0xe) / 100;
-      local_a0[local_1ec] = (int)*(short *)(&DAT_00651254 + local_1ec * 0xe);
-      if ((*(short *)(local_1ec * 0x606 + 6 + DAT_00638ba8) == 0x82) &&
-         (DAT_0066d252 <= *(short *)(&DAT_00651254 + local_1ec * 0xe))) {
-        local_a0[local_1ec] = local_a0[local_1ec] + -1;
-      }
-      if (*(short *)(local_1ec * 0x606 + 6 + DAT_00638ba8) == 0x87) {
-        local_a0[local_1ec] = local_a0[local_1ec] + 10;
-      }
+  struct {
+    int inner;
+    int final_loop;
+    int row;
+    int temp_time;
+    int indices[39];
+    int valid_count;
+    int times[39];
+    int temp_swap;
+    int pass;
+    int scores[39];
+  } f;
+
+  f.valid_count = 0;
+  f.pass = 0;
+  for (f.row = 0; f.row < 0x27; f.row = f.row + 1) {
+    f.indices[f.row] = f.row;
+    _asm mov eax, dword ptr [ebp - 0x1e8]
+    _asm mov ecx, eax
+    _asm shl eax, 9
+    _asm add eax, ecx
+    _asm add eax, ecx
+    _asm lea eax, [eax + eax*2]
+    _asm mov ecx, dword ptr DAT_00638ba8
+    _asm mov al, byte ptr [eax + ecx + 0x514]
+    _asm and eax, 0xff
+    _asm cmp eax, 8
+    _asm jl row_valid
+    f.times[f.row] = -3;
+    f.scores[f.row] = -3;
+    _asm jmp row_valid_done
+row_valid:
+    f.valid_count = f.valid_count + 1;
+    _asm mov eax, dword ptr [ebp - 0x1e8]
+    _asm mov ecx, eax
+    _asm shl eax, 3
+    _asm sub eax, ecx
+    _asm movsx ecx, word ptr [eax*2 + 0x651258]
+    _asm lea ecx, [ecx + ecx*4]
+    _asm lea ecx, [ecx + ecx*4]
+    _asm lea ecx, [ecx + ecx*2]
+    _asm lea ecx, [ecx + ecx*4]
+    _asm shl ecx, 4
+    _asm mov eax, dword ptr [ebp - 0x1e8]
+    _asm mov edx, eax
+    _asm shl eax, 3
+    _asm sub eax, edx
+    _asm movsx eax, word ptr [eax*2 + 0x65125a]
+    _asm shl eax, 2
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*4]
+    _asm add ecx, eax
+    _asm mov eax, dword ptr [ebp - 0x1e8]
+    _asm mov edx, eax
+    _asm shl eax, 3
+    _asm sub eax, edx
+    _asm movsx eax, word ptr [eax*2 + 0x651256]
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*2]
+    _asm lea eax, [eax + eax*4]
+    _asm lea eax, [eax + eax*2]
+    _asm lea eax, [eax + eax*4]
+    _asm shl eax, 6
+    _asm add ecx, eax
+    _asm mov eax, dword ptr [ebp - 0x1e8]
+    _asm mov edx, eax
+    _asm shl eax, 3
+    _asm sub eax, edx
+    _asm mov ebx, 0x64
+    _asm movsx eax, word ptr [eax*2 + 0x65125c]
+    _asm cdq
+    _asm idiv ebx
+    _asm add ecx, eax
+    _asm mov eax, dword ptr [ebp - 0x1e8]
+    _asm mov dword ptr [ebp + eax*4 - 0x140], ecx
+    f.scores[f.row] = (int)*(short *)(&DAT_00651254 + f.row * 0xe);
+    if ((*(short *)(f.row * 0x606 + 6 + DAT_00638ba8) == 0x82) &&
+       (DAT_0066d252 <= *(short *)(&DAT_00651254 + f.row * 0xe))) {
+      f.scores[f.row] = f.scores[f.row] - 1;
     }
-    else {
-      aiStack_144[local_1ec] = -3;
-      local_a0[local_1ec] = -3;
+    if (*(short *)(f.row * 0x606 + 6 + DAT_00638ba8) == 0x87) {
+      f.scores[f.row] = f.scores[f.row] + 10;
     }
+row_valid_done:
+    ;
   }
-  do {
-    for (local_1ec = 0; local_1ec < 0x26; local_1ec = local_1ec + 1) {
-      for (local_1f4 = 0; local_1f4 < 0x26; local_1f4 = local_1f4 + 1) {
-        if (local_a0[local_1f4] < local_a0[local_1f4 + 1]) {
-          iVar1 = aiStack_144[local_1f4 + 1];
-          aiStack_144[local_1f4 + 1] = aiStack_144[local_1f4];
-          aiStack_144[local_1f4] = iVar1;
-          iVar1 = local_a0[local_1f4 + 1];
-          local_a0[local_1f4 + 1] = local_a0[local_1f4];
-          local_a0[local_1f4] = iVar1;
-          local_a8 = local_1e4[local_1f4 + 1];
-          local_1e4[local_1f4 + 1] = local_1e4[local_1f4];
-          local_1e4[local_1f4] = local_a8;
-        }
-        else if ((local_a0[local_1f4 + 1] == local_a0[local_1f4]) &&
-                (aiStack_144[local_1f4 + 1] < aiStack_144[local_1f4])) {
-          iVar1 = aiStack_144[local_1f4 + 1];
-          aiStack_144[local_1f4 + 1] = aiStack_144[local_1f4];
-          aiStack_144[local_1f4] = iVar1;
-          iVar1 = local_a0[local_1f4 + 1];
-          local_a0[local_1f4 + 1] = local_a0[local_1f4];
-          local_a0[local_1f4] = iVar1;
-          local_a8 = local_1e4[local_1f4 + 1];
-          local_1e4[local_1f4 + 1] = local_1e4[local_1f4];
-          local_1e4[local_1f4] = local_a8;
-        }
-      }
-    }
-    if (local_a0[0] <= local_a0[1] + 4) break;
-    local_a0[0] = local_a0[1] + -2;
-    *(short *)(&DAT_00651254 + local_1e4[0] * 0xe) = (short)(local_a0[1] + -2);
-    local_a4 = local_a4 + 1;
-  } while (local_a4 < 3);
-  for (local_1f4 = 0; local_1f4 < 0x27; local_1f4 = local_1f4 + 1) {
-    *(short *)(local_1e4[local_1f4] * 0x606 + 0xc + DAT_00638ba8) = (short)local_1f4;
+sort_outer_start:
+  f.row = 0;
+  _asm jmp sort_outer_test
+sort_outer_increment:
+  f.row = f.row + 1;
+sort_outer_test:
+  _asm cmp dword ptr [ebp - 0x1e8], 0x26
+  _asm jge sort_threshold
+  f.inner = 0;
+  _asm jmp sort_inner_test
+sort_inner_increment:
+  f.inner = f.inner + 1;
+sort_inner_test:
+  _asm cmp dword ptr [ebp - 0x1f0], 0x26
+  _asm jge sort_inner_done
+  _asm mov eax, dword ptr [ebp - 0x1f0]
+  _asm mov ecx, dword ptr [ebp - 0x1f0]
+  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x9c]
+  _asm cmp dword ptr [ebp + eax*4 - 0x98], ecx
+  _asm jle sort_first_not_greater
+    f.temp_time = f.times[f.inner + 1];
+    f.times[f.inner + 1] = f.times[f.inner];
+    f.times[f.inner] = f.temp_time;
+    f.temp_swap = f.scores[f.inner + 1];
+    f.scores[f.inner + 1] = f.scores[f.inner];
+    f.scores[f.inner] = f.temp_swap;
+    f.temp_swap = f.indices[f.inner + 1];
+    f.indices[f.inner + 1] = f.indices[f.inner];
+    f.indices[f.inner] = f.temp_swap;
+  _asm jmp sort_inner_increment
+sort_first_not_greater:
+  _asm mov eax, dword ptr [ebp - 0x1f0]
+  _asm mov ecx, dword ptr [ebp - 0x1f0]
+  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x9c]
+  _asm cmp dword ptr [ebp + eax*4 - 0x98], ecx
+  _asm jne sort_no_swap
+  _asm mov eax, dword ptr [ebp - 0x1f0]
+  _asm mov ecx, dword ptr [ebp - 0x1f0]
+  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x140]
+  _asm cmp dword ptr [ebp + eax*4 - 0x13c], ecx
+  _asm jge sort_no_swap
+    f.temp_time = f.times[f.inner + 1];
+    f.times[f.inner + 1] = f.times[f.inner];
+    f.times[f.inner] = f.temp_time;
+    f.temp_swap = f.scores[f.inner + 1];
+    f.scores[f.inner + 1] = f.scores[f.inner];
+    f.scores[f.inner] = f.temp_swap;
+    f.temp_swap = f.indices[f.inner + 1];
+    f.indices[f.inner + 1] = f.indices[f.inner];
+    f.indices[f.inner] = f.temp_swap;
+  _asm jmp sort_inner_increment
+sort_no_swap:
+  _asm jmp sort_inner_increment
+sort_inner_done:
+  _asm jmp sort_outer_increment
+sort_threshold:
+  _asm mov eax, dword ptr [ebp - 0x98]
+  _asm add eax, 4
+  _asm cmp eax, dword ptr [ebp - 0x9c]
+  _asm jge sort_finished
+  f.scores[0] = f.scores[1] - 2;
+  *(short *)(&DAT_00651254 + f.indices[0] * 0xe) = (short)f.scores[0];
+  f.pass = f.pass + 1;
+  _asm cmp dword ptr [ebp - 0xa0], 3
+  _asm jge sort_finished
+  _asm jmp sort_outer_start
+sort_finished:
+  for (f.inner = 0; f.inner < 0x27; f.inner = f.inner + 1) {
+    *(short *)(f.indices[f.inner] * 0x606 + 0xc + DAT_00638ba8) = (short)f.inner;
   }
-  for (local_1f0 = 0; local_1f0 < DAT_0066d26a; local_1f0 = local_1f0 + 1) {
-    if ((*(short *)(local_1f0 * 0x606 + 6 + DAT_00638ba8) == 0x96) &&
-       ((int)*(short *)(&DAT_00651254 + local_1f0 * 0xe) < DAT_0066d252 + -4)) {
-      iVar1 = rand();
-      (&DAT_00647460)[local_1f0] = (char)((iVar1 << 4) / 0x7fff);
-      if (((&DAT_00647460)[local_1f0] == '\0') ||
-         ((((&DAT_00647460)[local_1f0] == '\r' || ((&DAT_00647460)[local_1f0] == '\x0e')) ||
-          ((&DAT_00647460)[local_1f0] == 'G')))) {
-        (&DAT_00647460)[local_1f0] = 10;
+  for (f.final_loop = 0; f.final_loop < DAT_0066d26a; f.final_loop = f.final_loop + 1) {
+    if ((*(short *)(f.final_loop * 0x606 + 6 + DAT_00638ba8) == 0x96) &&
+       ((int)*(short *)(&DAT_00651254 + f.final_loop * 0xe) < DAT_0066d252 + -4)) {
+      (&DAT_00647460)[f.final_loop] = (char)((rand() << 4) / 0x7fff);
+      if (((&DAT_00647460)[f.final_loop] == '\0') ||
+         ((((&DAT_00647460)[f.final_loop] == '\r' || ((&DAT_00647460)[f.final_loop] == '\x0e')) ||
+          ((&DAT_00647460)[f.final_loop] == 'G')))) {
+        (&DAT_00647460)[f.final_loop] = 10;
       }
-      *(undefined2 *)(local_1f0 * 0x606 + 6 + DAT_00638ba8) = 0x82;
+      *(undefined2 *)(f.final_loop * 0x606 + 6 + DAT_00638ba8) = 0x82;
     }
   }
 }

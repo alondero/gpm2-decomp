@@ -1,4 +1,4 @@
-// MATCH: partial (masked 93.3%, 267 differ)
+// MATCH: partial (masked 94.4%, 232 differ)
 // Oracle function at virtual address 0x004972e0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -94,7 +94,7 @@ extern unsigned char DAT_0066dc37;
 extern char DAT_0066dea0;
 extern char DAT_0066dea4;
 extern char DAT_0066dea8;
-extern short DAT_0066e508;
+extern unsigned short DAT_0066e508;
 extern int DAT_0066e50c;
 extern char DAT_0066e540;
 extern short DAT_0067d82c;
@@ -168,8 +168,6 @@ int strcpy();
 char FUN_004972e0(int param_1)
 
 {
-  char cVar3;
-  int iVar4;
   struct frame {
     char *slot10;
     char *slot9;
@@ -356,13 +354,13 @@ char FUN_004972e0(int param_1)
       }
       if ((DAT_00645fc6 == 3) && (DAT_0066dc37 == '\x05')) {
         for (f.local_78 = 0; f.local_78 < 0x27; f.local_78 = f.local_78 + 1) {
-          if ((((*(byte *)(f.local_78 * 0x606 + 0x514 + DAT_00638ba8) < 8) &&
-               (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x87)) &&
-              (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x82)) &&
-             (((*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x8d &&
-               (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x85)) &&
-              ((*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x13 &&
-               (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x8e)))))) {
+          if (*(byte *)(f.local_78 * 0x606 + 0x514 + DAT_00638ba8) < 8) {
+            if (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x87) {
+              if (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x82) {
+                if (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x8d) {
+                  if (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x85) {
+                    if (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x13) {
+                      if (*(short *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) != 0x8e) {
             f.local_74 = (char)(&DAT_006adb34)
                              [*(short *)(f.local_78 * 0x606 + 0x22 + DAT_00638ba8) * 0xae] * 0x14 +
                        0xb;
@@ -388,6 +386,12 @@ char FUN_004972e0(int param_1)
               FUN_004b4010(0x3f,0,1,(int)(char)(&DAT_006adb20)
                                                [*(short *)(f.local_78 * 0x606 + 0x22 + DAT_00638ba8) *
                                                 0xae],0,0,0);
+            }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -492,13 +496,13 @@ char FUN_004972e0(int param_1)
         }
         FUN_0050ca80(param_1,FUN_00487130(0));
       }
-      iVar4 = FUN_004c3230(0,(int)*(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8),
+      if ((FUN_004c3230(0,(int)*(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8),
                            (int)*(short *)(param_1 * 0x606 + 0x4e6 + DAT_00638ba8),
                            (int)*(short *)(param_1 * 0x606 + 0x4e8 + DAT_00638ba8),0,
                            (int)*(short *)(param_1 * 0x606 + 0x4f4 + DAT_00638ba8),
                            (int)*(short *)(param_1 * 0x606 + 0x4f6 + DAT_00638ba8),
-                           (int)*(short *)(param_1 * 0x606 + 0x4f8 + DAT_00638ba8));
-      if ((iVar4 == 1) && (0 < *(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8))) {
+                           (int)*(short *)(param_1 * 0x606 + 0x4f8 + DAT_00638ba8)) == 1) &&
+          (0 < *(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8))) {
         *(undefined2 *)(param_1 * 0x606 + 0x4f4 + DAT_00638ba8) =
              *(undefined2 *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8);
         *(undefined2 *)(param_1 * 0x606 + 0x4f6 + DAT_00638ba8) =
@@ -518,13 +522,12 @@ char FUN_004972e0(int param_1)
                   *(ushort *)(param_1 * 0x606 + 0x24 + DAT_00638ba8)))) {
             f.local_80 = f.local_80 + 1;
           }
-          iVar4 = FUN_004c3230(0,(int)*(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8),
+          if (FUN_004c3230(0,(int)*(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8),
                                (int)*(short *)(param_1 * 0x606 + 0x4e6 + DAT_00638ba8),
                                (int)*(short *)(param_1 * 0x606 + 0x4e8 + DAT_00638ba8),0,
                                *(undefined2 *)(&DAT_0066d3e4 + f.local_80 * 10),
                                *(undefined2 *)(&DAT_0066d3e6 + f.local_80 * 10),
-                               *(undefined2 *)(&DAT_0066d3e8 + f.local_80 * 10));
-          if (iVar4 == 1) {
+                               *(undefined2 *)(&DAT_0066d3e8 + f.local_80 * 10)) == 1) {
             (&DAT_0066d3e2)[f.local_80 * 10] = *(undefined1 *)(param_1 * 0x606 + 0x22 + DAT_00638ba8);
             *(undefined2 *)(&DAT_0066d3e4 + f.local_80 * 10) =
                  *(undefined2 *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8);
@@ -567,10 +570,10 @@ char FUN_004972e0(int param_1)
       }
       if ((((DAT_0066dc37 == '\x05') && (0 < *(short *)(param_1 * 0x606 + 0x1a + DAT_00638ba8))) &&
           (0 < *(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8))) &&
-         (iVar4 = FUN_004c3230(0,(int)*(short *)(&DAT_00638818 + param_1 * 0xe),
+         (FUN_004c3230(0,(int)*(short *)(&DAT_00638818 + param_1 * 0xe),
                                (int)*(short *)(&DAT_0063881a + param_1 * 0xe),
                                (int)*(short *)(&DAT_0063881c + param_1 * 0xe),0,(int)DAT_0066d128,
-                               (int)DAT_0066d12a,(int)DAT_0066d12c), iVar4 != 0)) {
+                               (int)DAT_0066d12a,(int)DAT_0066d12c) != 0)) {
         if (DAT_0067d9d6 == 0) {
           FUN_004b4010(0x33,1,1,(int)(char)(&DAT_006adb20)
                                            [*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae
@@ -630,11 +633,10 @@ char FUN_004972e0(int param_1)
       else if (((DAT_0066dc37 == '\x02') &&
                (((0 < *(short *)(param_1 * 0x606 + 0x1a + DAT_00638ba8) && (DAT_0066d40a != 0)) ||
                 ((0 < *(short *)(param_1 * 0x606 + 0x1a + DAT_00638ba8) && (DAT_0066d40a == 0))))))
-              && (iVar4 = FUN_004c3230(0,(int)*(short *)(param_1 * 0x606 + 0x4f4 + DAT_00638ba8),
+              && (FUN_004c3230(0,(int)*(short *)(param_1 * 0x606 + 0x4f4 + DAT_00638ba8),
                                        (int)*(short *)(param_1 * 0x606 + 0x4f6 + DAT_00638ba8),
                                        (int)*(short *)(param_1 * 0x606 + 0x4f8 + DAT_00638ba8),0,
-                                       (int)DAT_0066d16e,(int)DAT_0066d170,(int)DAT_0066d172),
-                 iVar4 != 0)) {
+                                       (int)DAT_0066d16e,(int)DAT_0066d170,(int)DAT_0066d172) != 0)) {
         FUN_0052e690(0x11,param_1,0xffffffff);
         if (DAT_0066d16e == 9999) {
           LoadStringA(DAT_006f7348,0x3b97,&DAT_006dace0,0xff);
@@ -762,18 +764,17 @@ char FUN_004972e0(int param_1)
       if ((((rand() * 100) / 0x7fff <
           (int)(uint)*(byte *)(param_1 * 0x606 + 0x50d + DAT_00638ba8)) &&
           (*(byte *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) < 100)) &&
-         (cVar3 = (&DAT_006adb2d)[*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae],
-         iVar4 = rand(), (int)cVar3 <= (iVar4 * 6) / 0x7fff)) {
+         ((int)(char)(&DAT_006adb2d)[*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae] <=
+          (rand() * 6) / 0x7fff)) {
         *(undefined1 *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) = 100;
-        iVar4 = rand();
         *(short *)(param_1 * 0x606 + 0x50e + DAT_00638ba8) =
-             (short)((iVar4 * (DAT_0066d3b4 + -4)) / 0x7fff) + 2;
+             (short)((rand() * (DAT_0066d3b4 + -4)) / 0x7fff) + 2;
       }
       if (((DAT_0066dc37 == '\x05') && (3 < *(byte *)(param_1 * 0x606 + 0x21 + DAT_00638ba8))) &&
          ((((*(byte *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) < 100 &&
             ((7 < *(short *)(param_1 * 0x606 + 0xc + DAT_00638ba8) && (0xe < DAT_0067d82c)))) &&
            (5 < (byte)(&DAT_0069f2a8)[*(short *)(param_1 * 0x606 + 0x24 + DAT_00638ba8) * 0xe78]))
-          && (iVar4 = rand(), (iVar4 * 0x3d) / 0x7fff == 0)))) {
+          && ((rand() * 0x3d) / 0x7fff == 0)))) {
         FUN_0051f7e0(param_1,(rand() * 5) / 0x7fff + 5);
       }
       FUN_004a1850();
