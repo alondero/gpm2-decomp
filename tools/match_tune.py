@@ -3368,7 +3368,7 @@ def tune(session, targets, rounds=4, write_exact=True, max_variants=16, jobs=1, 
             variants = oracle_shape_variants(state["source"], state["instructions"], generated_alloc)
             variants.update(shape_variants(state["source"]))
             diff = []
-            if object_path.is_file():
+            if object_path.is_file() and hasattr(session, "evaluate_object"):
                 functions = session.evaluate_object(object_path.read_bytes())
                 function = next((item for item in functions if item["va"] == va), None)
                 if function:
