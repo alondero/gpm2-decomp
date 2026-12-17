@@ -2,10 +2,10 @@
 
 Read `docs/MATCHING.md`; check `python tools/match.py status`, `python tools/match.py next --closest`, and `python tools/match.py next --resume`.
 
-Baseline: 1,747/2,277 functions and 546,295/1,262,784 bytes (43.26%) are byte-exact. About 85,097 more exact bytes are needed for 50%.
+Baseline: 1,750/2,277 functions and 550,683/1,262,784 bytes (43.61%) are byte-exact. About 80,709 more exact bytes are needed for 50%.
 
-Best next steps: finish parked `FUN_0044eb90` (2,087 bytes), then large row-output starters `FUN_0051a3e0` (2,630), `FUN_00488930` (3,082), `FUN_004aa220` (2,917), or the 13.8 KB `FUN_004972e0` partial. Smaller close starters are scarce, so prefer multi-kilobyte work. `FUN_00517190` (422 bytes) is a parked partial with remaining positive-first control-flow jumps.
+Best next steps: finish parked `FUN_00488930` (3,082 bytes, masked 87.5%), then `FUN_004aa220` (2,917), `FUN_0051ae30` (2,645), `FUN_00482880` (3,752), or the 13.8 KB `FUN_004972e0` partial. `FUN_0044eb90` (2,087) also remains parked.
 
-Useful new lesson: zeroed byte tables can require padding-sensitive ordered frame ranges and explicit `rep stosd`/`stosw` block-clear sequences; unused Ghidra temporaries still consume frame slots.
+Useful new lessons: use explicit inner-loop labels when direct continue jumps and bottom trampolines coexist; factor strides such as `(row * 0x13) * 4` to select scaled-memory indexing; pin stubborn random-expression register order or final memory comparisons in small assembly blocks.
 
 Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html`, replace this file, commit and push.
