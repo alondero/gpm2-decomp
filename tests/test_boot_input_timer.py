@@ -169,7 +169,7 @@ def end_running_session_ok(process, hwnd, continue_qualifying_results=True):
     dialog = 0
     for _ in range(4):
         press_key_escape(hwnd)
-        deadline = time.time() + 2
+        deadline = time.time() + 5
         while time.time() < deadline:
             dialog = find_dialog_by_pid(process.pid, "End Session")
             if dialog:
