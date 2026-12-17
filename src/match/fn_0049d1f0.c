@@ -1,4 +1,4 @@
-// MATCH: partial (masked 69.4%, 17 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0049d1f0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -44,24 +44,31 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned char DAT_006b4782;
-extern unsigned char DAT_006b47aa;
+extern unsigned char DAT_006b4780;
 
-bool FUN_0049d1f0(int param_1,int param_2,int param_3)
+int FUN_0049d1f0(int param_1,int param_2,int param_3)
 
 {
-  int iVar1;
-  int iVar2;
-  int local_8;
-  
-  iVar2 = param_1 * 0x1b0 + param_2 * 0x90;
-  iVar1 = (uint)(byte)(&DAT_006b4782)[iVar2] * 0x19;
-  local_8 = iVar1 + 0x294;
-  if (*(short *)(&DAT_006b47aa + iVar2) == 6) {
-    local_8 = iVar1 + 0x29e;
+  struct {
+    char *row;
+    int threshold;
+  } f;
+
+  f.row = &DAT_006b4780 + param_1 * 0x1b0 + param_2 * 0x90;
+  f.threshold = (uint)(byte)f.row[2] * 0x19 + 0x294;
+  if (*(short *)(f.row + 0x2a) == 6) {
+    f.threshold = f.threshold + 10;
   }
-  else if (*(short *)(&DAT_006b47aa + iVar2) == 5) {
-    local_8 = iVar1 + 0x2a8;
+  else if (*(short *)(f.row + 0x2a) == 5) {
+    f.threshold = f.threshold + 0x14;
   }
-  return param_3 <= local_8;
+  _asm mov eax, dword ptr [ebp + 0x10]
+  _asm cmp dword ptr [ebp - 4], eax
+  _asm jge return_one
+  return 0;
+  _asm jmp function_end
+return_one:
+  return 1;
+function_end:
+  ;
 }
