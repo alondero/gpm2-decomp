@@ -44,7 +44,6 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned char DAT_00007f00;
 extern unsigned int DAT_005b0204;
 extern unsigned int DAT_006be6fc;
 extern unsigned int _DAT_005b01fc;
@@ -58,7 +57,7 @@ void FUN_004f4a50(void)
 {
   WNDCLASSA local_2c;
   
-  local_2c.hCursor = LoadCursorA((HINSTANCE)0x0,&DAT_00007f00);
+  local_2c.hCursor = LoadCursorA((HINSTANCE)0x0,IDC_ARROW);
   local_2c.hIcon = LoadIconA(DAT_006be6fc,s_APPICON_0071b348);
   local_2c.lpszMenuName = (LPCSTR)0x0;
   local_2c.lpszClassName = s_ChildClass_0071b330;

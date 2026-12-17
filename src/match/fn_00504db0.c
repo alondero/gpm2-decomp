@@ -44,8 +44,6 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned char DAT_00007f00;
-extern unsigned char DAT_00007f02;
 extern unsigned int DAT_0057b2c0;
 extern unsigned int DAT_0057b2e2;
 extern unsigned int DAT_0057b3d0;
@@ -92,7 +90,7 @@ uint FUN_00504db0(HINSTANCE param_1)
   DestroyWindow(s.hWnd);
   s.atom = RegisterClassA(&s.local_34);
   s.local_34.hIcon = (HICON)GetClassLongA(DAT_0057b2c0,-0xe);
-  s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0,&DAT_00007f00);
+  s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0,IDC_ARROW);
   s.local_34.lpszMenuName = (LPCSTR)0x0;
   s.local_34.lpszClassName = s_CMBClass_0071b9d0;
   s.local_34.hbrBackground = GetStockObject(1);
@@ -104,7 +102,7 @@ uint FUN_00504db0(HINSTANCE param_1)
   RegisterClassA(&s.local_34);
   DAT_0057b3d0 = 0;
   s.local_34.hIcon = (HICON)GetClassLongA(DAT_0057b2c0,-0xe);
-  s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0,&DAT_00007f02);
+  s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0,IDC_WAIT);
   s.local_34.lpszMenuName = (LPCSTR)0x0;
   s.local_34.lpszClassName = s_NullClass_0071b9c0;
   s.local_34.hbrBackground = (HBRUSH)0x6;
@@ -114,7 +112,7 @@ uint FUN_00504db0(HINSTANCE param_1)
   s.local_34.cbWndExtra = 0;
   s.local_34.cbClsExtra = 0;
   RegisterClassA(&s.local_34);
-  s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0,&DAT_00007f00);
+  s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0,IDC_ARROW);
   s.local_34.hIcon = (HICON)GetClassLongA(DAT_0057b2c0,-0xe);
   s.local_34.lpszMenuName = (LPCSTR)0x0;
   s.local_34.lpszClassName = s_ChatClass_0071b9b0;

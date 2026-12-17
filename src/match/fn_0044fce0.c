@@ -60,7 +60,7 @@ int FUN_0044fce0(void)
   for (index = 0; DAT_0071760c > (index + 0); index = index + 1) {
     _asm mov eax, dword ptr [ebp - 4]
     _asm shl eax, 6
-    _asm test byte ptr [eax + 0x692fac], 1
+    _asm test byte ptr DAT_00692fac[eax], 1
     _asm jne skip_control_body
     if (FUN_00403630(*(undefined4 *)(&DAT_00692f74 + index * 0x40),
                      *(undefined4 *)(&DAT_00692f78 + index * 0x40),

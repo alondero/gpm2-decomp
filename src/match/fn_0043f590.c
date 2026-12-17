@@ -114,7 +114,7 @@ void FUN_0043f590(void)
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm sub eax, ecx
-    _asm mov ax, word ptr [eax + 0x6adb40]
+    _asm mov ax, word ptr DAT_006adb40[eax]
     _asm and eax, 0xffff
     _asm mov ecx, dword ptr DAT_0069c998
     _asm mov edx, ecx
@@ -123,7 +123,7 @@ void FUN_0043f590(void)
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm sub ecx, edx
-    _asm mov cx, word ptr [ecx + 0x6adb42]
+    _asm mov cx, word ptr DAT_006adb42[ecx]
     _asm and ecx, 0xffff
     _asm cmp eax, ecx
     _asm jge pit_order_done

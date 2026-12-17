@@ -115,12 +115,12 @@ undefined4 FUN_004523e0(int param_1,uint param_2)
   }
     _asm mov eax, dword ptr [ebp + 0xc]
     _asm shl eax, 5
-    _asm movsx eax, word ptr [eax + 0x69df04]
+    _asm movsx eax, word ptr DAT_0069df04[eax]
     _asm cmp eax, 1
     _asm jne class5_done
     _asm mov eax, dword ptr [ebp + 0xc]
     _asm shl eax, 5
-    _asm cmp dword ptr [eax + 0x69def6], 0
+    _asm cmp dword ptr DAT_0069def6[eax], 0
     _asm jne class5_done
     _asm mov eax, dword ptr [ebp + 8]
     _asm mov ecx, eax
@@ -129,11 +129,11 @@ undefined4 FUN_004523e0(int param_1,uint param_2)
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm add eax, ecx
-    _asm mov al, byte ptr [eax*4 + 0x69eb58]
+    _asm mov al, byte ptr DAT_0069eb58[eax*4]
     _asm and eax, 0xff
     _asm mov ecx, dword ptr [ebp + 0xc]
     _asm shl ecx, 5
-    _asm movsx ecx, word ptr [ecx + 0x69defe]
+    _asm movsx ecx, word ptr DAT_0069defe[ecx]
     _asm cmp eax, ecx
     _asm je class5_false
     _asm push 0
@@ -148,11 +148,11 @@ undefined4 FUN_004523e0(int param_1,uint param_2)
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm sub eax, ecx
-    _asm mov al, byte ptr [eax + 0x6adb89]
+    _asm mov al, byte ptr DAT_006adb89[eax]
     _asm and eax, 0xff
     _asm mov ecx, dword ptr [ebp + 0xc]
     _asm shl ecx, 5
-    _asm movsx ecx, word ptr [ecx + 0x69defe]
+    _asm movsx ecx, word ptr DAT_0069defe[ecx]
     _asm cmp eax, ecx
     _asm je class5_false
     _asm push 1
@@ -167,11 +167,11 @@ undefined4 FUN_004523e0(int param_1,uint param_2)
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm sub eax, ecx
-    _asm mov al, byte ptr [eax + 0x6adb89]
+    _asm mov al, byte ptr DAT_006adb89[eax]
     _asm and eax, 0xff
     _asm mov ecx, dword ptr [ebp + 0xc]
     _asm shl ecx, 5
-    _asm movsx ecx, word ptr [ecx + 0x69defe]
+    _asm movsx ecx, word ptr DAT_0069defe[ecx]
     _asm cmp eax, ecx
     _asm jne class5_final
 class5_false:
@@ -196,7 +196,7 @@ class5_final:
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm sub eax, ecx
-    _asm mov al, byte ptr [eax + 0x6adb89]
+    _asm mov al, byte ptr DAT_006adb89[eax]
     _asm and eax, 0xff
     _asm mov ecx, dword ptr [ebp + 8]
     _asm mov edx, ecx
@@ -205,7 +205,7 @@ class5_final:
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm add ecx, edx
-    _asm mov cl, byte ptr [ecx*4 + 0x69eb58]
+    _asm mov cl, byte ptr DAT_0069eb58[ecx*4]
     _asm and ecx, 0xff
     _asm cmp eax, ecx
     _asm jne class5_return

@@ -2,6 +2,10 @@
 
 This is the main work loop of the project. One unit of work is one oracle function: write C in `src/match/`, compile it with the original compiler, and compare the result with the oracle's bytes. The tool tells you when you are finished. All addresses are virtual addresses.
 
+`python tools/match.py status` reports two figures. **Decompiled to C** (the headline) counts functions whose source in `src/match/` is EXACT and contains no inline assembly. **Rebuildable** also counts assembly scaffolds (see "Scaffolds" below); it reached 100% on 2026-12-17 once the scaffolds are generated, so every game function can already be rebuilt from source, and the work now is replacing scaffolds with C.
+
+EXACT means the linked bytes equal the oracle's **and** every absolute address the oracle relocates is a relocation in the object (and no other word is). An address typed as a number, such as `_asm push 0x6dace0` or Ghidra's `SendMessageA(h,0xc,0,0x6be700)`, gives equal bytes but breaks as soon as the code is relinked, so the matcher reports `no relocation at +0x.. where the oracle relocates an address`. Write such an address as a symbol (`(int)&DAT_006be700`, `offset DAT_006dace0`). The reverse message, `relocation at +0x.. where the oracle has a constant`, means Ghidra turned a number (often a resource identifier such as `IDC_ARROW`) into `&DAT_00007f00`.
+
 ## Why this works
 
 The oracle is an unoptimised debug build, so each C statement becomes a fixed, recognisable run of instructions.
@@ -61,9 +65,22 @@ The tools read the original compiler's own debug records: `/Zi` gives every loca
 ## More automatic tools
 
 - `tools/match_lift.py --scan` lifts functions made only of constant stores, index assignments and strength-reduced table stores straight from the assembly. It matched the 28 KB `FUN_00431ca0` that Ghidra's pseudocode had mangled. Extend its patterns when another family of mechanical functions appears.
-- `tools/match_asmlift.py` lifts a whole linear oracle body into readable `_asm` instructions, while the original compiler still emits the frame prologue and epilogue. It is a byte-exact scaffold for large functions whose C reconstruction is not yet understood: absolute memory operands use `DAT_<address>` externs, direct calls use the callee/import name, and internal branches use C labels. The tool compiles every candidate and writes a file only when the ordinary matcher says EXACT. It currently rejects embedded jump tables and other non-linear data. Treat the result as a reversible scaffold: later sessions can replace instructions with ordinary C piece by piece without losing byte equality.
 - `tools/match_types.py --prove` rebuilds `src/match/types.tsv`: one declaration per global, with conflicts proven harmless or listed with the files that need a cast. Rerun it after a batch of matches.
 - `tools/tu_boundaries.py` lists source-file (translation unit) boundary candidates for the linking stage, from gaps between neighbouring functions' string literals in `.data`.
+
+## Scaffolds
+
+A scaffold keeps a function rebuildable until its C source is EXACT. Scaffolds are **generated from the oracle, not committed**: `src/scaffold/` is ignored by Git (it is disassembly of the original game) and copied into worktrees through `.worktreeinclude`. Regenerate them after a fresh clone, or after deleting some, with:
+
+```
+python tools/match_masm.py        # every function with no exact C source or scaffold (about two minutes for all 485)
+```
+
+`match_masm.py` writes `src/scaffold/asm_<address>.asm`: the whole function for the Microsoft Macro Assembler (MASM). It follows control flow from the entry point and through jump tables, so switch tables become `DD offset L<address>` data, and it handles nonstandard frames. Where MASM encodes an instruction differently from the original compiler (mostly `sar reg, 1`), that instruction is written as `DB` bytes with the instruction as a comment. It writes a file only when the matcher says EXACT, relocations included. It needs `ml.exe` from Visual Studio 2019 or 2022 (found through `assembler.search` in `tools/match_config.json`, or the `GPM2_ML` environment variable).
+
+Scaffolds stay out of `src/match/`, so C work and scaffolds never overwrite each other, and every C tool (`next`, `new`, the permuter, the starters) still treats a scaffolded function as C work to do. Sources in `src/match/` that pin a few statements with `_asm` count as rebuildable but not as C. When a C source becomes EXACT, `status` lists its scaffold as redundant: delete it.
+
+`tools/match_asmlift.py` is the older inline-assembly lifter (linear functions with the standard frame only). Its `--fix-relocations` mode rewrites hard-coded addresses in `_asm` lines of `src/match/` sources as symbols.
 
 ## Naming rules
 

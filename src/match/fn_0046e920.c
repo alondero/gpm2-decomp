@@ -94,13 +94,13 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
       _asm shl ecx, 4
       _asm lea eax, [ecx + eax*4]
       _asm mov ecx, dword ptr [ebp - 0xcc]
-      _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+      _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
       _asm and eax, 0xff
       _asm mov ecx, dword ptr [ebp - 0xd8]
       _asm shl ecx, 4
       _asm add eax, ecx
       _asm lea eax, [eax + eax*2]
-      _asm mov eax, dword ptr [eax*2 + 0x6b2250]
+      _asm mov eax, dword ptr DAT_006b2250[eax*2]
       _asm add dword ptr [ebp - 0xd4], eax
       _asm add dword ptr [ebp - 0xd0], 0xa
     }
@@ -120,7 +120,7 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
             if (FUN_0045c000(param_1,(uint)(byte)(&DAT_0069f16c)[((param_1 * 0xe78 + f.part) | 0) + f.index * 0x10]) != 0) {
               _asm push 0
               _asm mov eax, dword ptr [ebp - 0xd8]
-              _asm movsx eax, byte ptr [eax + 0x69ced4]
+              _asm movsx eax, byte ptr DAT_0069ced4[eax]
               _asm mov ecx, dword ptr [ebp + 8]
               _asm mov edx, ecx
               _asm lea ecx, [ecx + ecx*8]
@@ -131,7 +131,7 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
               _asm lea eax, [eax + ecx*4]
               _asm mov ecx, dword ptr [ebp - 0xd8]
               _asm shl ecx, 4
-              _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+              _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
               _asm and eax, 0xff
               _asm push eax
               _asm mov eax, dword ptr [ebp - 0xd8]

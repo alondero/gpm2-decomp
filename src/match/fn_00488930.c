@@ -218,7 +218,7 @@ void FUN_00488930(int param_1)
       _asm mov ecx, eax
       _asm shl eax, 3
       _asm sub eax, ecx
-      _asm mov ax, word ptr [eax + 0x6811a6]
+      _asm mov ax, word ptr DAT_006811a6[eax]
       _asm mov ecx, dword ptr [ebp - 0x10]
       _asm mov edx, ecx
       _asm shl ecx, 9

@@ -72,9 +72,9 @@ void FUN_00484bc0(int param_1)
   _asm movsx eax, byte ptr DAT_006e8ef0
   _asm cmp eax, 0xb
   _asm jne control_row_exit
-  _asm cmp dword ptr DAT_00695f00, 0x481250
+  _asm cmp dword ptr DAT_00695f00, offset FUN_00481250
   _asm jne control_row_exit
-  _asm cmp dword ptr DAT_0058abe0, 0x481250
+  _asm cmp dword ptr DAT_0058abe0, offset FUN_00481250
   _asm jne control_row_exit
   _asm jmp control_row_body
 control_row_exit:
@@ -95,11 +95,11 @@ control_row_body:
       _asm mov al, byte ptr [eax + ecx + 0x5e]
       _asm and eax, 0xff
       _asm push eax
-      _asm push 0x718880
+      _asm push offset DAT_00718880
       _asm mov eax, dword ptr [ebp - 8]
       _asm lea eax, [eax + eax*4]
       _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax*2 + 0x690a10]
+      _asm lea eax, DAT_00690a10[eax*2]
       _asm push eax
       _asm call sprintf
       _asm add esp, 0xc

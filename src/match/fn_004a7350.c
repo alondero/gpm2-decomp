@@ -131,7 +131,7 @@ void FUN_004a7350(void)
       _asm lea ecx, [edx + ecx*2]
       _asm mov edx, dword ptr [ebp - 0x24]
       _asm lea edx, [edx + edx*2]
-      _asm mov word ptr [ecx + edx*4 + 0x6515d6], ax
+      _asm mov word ptr DAT_006515d6[ecx + edx*4], ax
     }
   }
 }

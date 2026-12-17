@@ -44,7 +44,6 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned char DAT_005b8d80;
 extern unsigned char DAT_006b2e34;
 extern unsigned char DAT_006b2e36;
 extern unsigned char DAT_006b2e40;
@@ -65,7 +64,7 @@ void FUN_00430f10(void)
   s.index = 0;
   s.values[0] = (undefined *)0xcdfe60;
   s.values[1] = (undefined *)0x895440;
-  s.values[2] = &DAT_005b8d80;
+  s.values[2] = (undefined *)0x5b8d80;
   s.values[3] = (undefined *)0x2625a0;
   s.values[4] = (undefined *)0xb71b0;
   _DAT_0069cec0 = (DAT_0071625c / 100) * 0x55;

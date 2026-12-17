@@ -76,7 +76,7 @@ void FUN_0046f160(int param_1,int param_2)
       _asm lea ecx, [ecx + ecx*2]
       _asm lea ecx, [ecx + ecx*8]
       _asm shl ecx, 4
-      _asm mov al, byte ptr [eax + ecx + 0x6b479c]
+      _asm mov al, byte ptr DAT_006b479c[eax + ecx]
       _asm xor ecx, ecx
       _asm mov cl, byte ptr [ebp - 0x10]
       _asm mov byte ptr [ebp + ecx - 9], al

@@ -63,8 +63,8 @@ void FUN_00473900(char param_1)
   
   if (param_1 == '\0') {
   *(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78) =
-         *(int *)(0x69f500 + DAT_006dc7e0 * 0xe78) +
-         *(int *)(0x69f4e4 + DAT_006dc7e0 * 0xe78);
+         *(int *)((int)&DAT_0069f500 + DAT_006dc7e0 * 0xe78) +
+         *(int *)((int)&DAT_0069f4e4 + DAT_006dc7e0 * 0xe78);
     *(undefined4 *)(&DAT_0069f4f0 + DAT_006dc7e0 * 0xe78) = 0;
     local_8 = *(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78);
     for (local_c = 0; local_c < 0x20; local_c = local_c + 1) {
@@ -87,7 +87,7 @@ void FUN_00473900(char param_1)
   }
   else {
     *(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78) =
-         *(int *)(0x69f500 + DAT_006dc7e0 * 0xe78) -
+         *(int *)((int)&DAT_0069f500 + DAT_006dc7e0 * 0xe78) -
          *(int *)(&DAT_0069f4e8 + DAT_006dc7e0 * 0xe78);
     *(undefined4 *)(&DAT_0069f4f0 + DAT_006dc7e0 * 0xe78) = 0;
     local_8 = *(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78);

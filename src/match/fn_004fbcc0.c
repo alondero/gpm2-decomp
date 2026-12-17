@@ -121,7 +121,7 @@ void FUN_004fbcc0(void)
       _asm mov ecx, dword ptr DAT_0058a5fc
       _asm lea ecx, [ecx + ecx*8]
       _asm shl ecx, 4
-      _asm movsx eax, word ptr [eax + ecx + 0x6b47ae]
+      _asm movsx eax, word ptr DAT_006b47ae[eax + ecx]
       _asm cmp eax, dword ptr [ebp - 0xcc]
       _asm jge scan_continue
       f.best_index = f.i;
@@ -134,7 +134,7 @@ void FUN_004fbcc0(void)
       _asm mov ecx, dword ptr DAT_0058a5fc
       _asm lea ecx, [ecx + ecx*8]
       _asm shl ecx, 4
-      _asm movsx eax, word ptr [eax + ecx + 0x6b47ae]
+      _asm movsx eax, word ptr DAT_006b47ae[eax + ecx]
       _asm mov dword ptr [ebp - 0xcc], eax
     }
 scan_continue:

@@ -89,7 +89,7 @@ void FUN_004eb740(void)
           _asm neg eax
           _asm lea eax, [eax*4 - 4]
           _asm lea eax, [eax + eax*4]
-          _asm add eax, 0x6b3940
+          _asm add eax, offset DAT_006b3940
           _asm mov dword ptr [ebp - 0x14], eax
         }
         FUN_0040d810(f.row,f.xpos + 0x82,f.ypos,10,0x1fe,0);

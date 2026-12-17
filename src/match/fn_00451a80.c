@@ -155,7 +155,7 @@ driver_row_done:
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm add eax, ecx
-    _asm mov al, byte ptr [eax*4 + 0x69eb35]
+    _asm mov al, byte ptr DAT_0069eb35[eax*4]
     _asm and eax, 0xff
     _asm movsx ecx, word ptr DAT_006dc7e0
     _asm mov edx, ecx
@@ -164,7 +164,7 @@ driver_row_done:
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm add ecx, edx
-    _asm mov cl, byte ptr [ecx*4 + 0x69eb38]
+    _asm mov cl, byte ptr DAT_0069eb38[ecx*4]
     _asm and ecx, 0xff
     _asm cmp eax, ecx
     _asm jne team_value_done

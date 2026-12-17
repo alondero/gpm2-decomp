@@ -41,30 +41,30 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1884 of 2277 functions</strong> (64.76% of game code bytes); 1892 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1676 of 2277 functions</strong> (37.14% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,884 / 2,277</strong>functions byte-exact<br><span class="meta">82.74% of oracle game functions</span><div class="bar"><div class="fill" style="width:82.74%"></div></div></div>
-  <div class="metric"><strong>817,758 / 1,262,784</strong>game-code bytes byte-exact<br><span class="meta">64.76% of oracle game-code bytes</span><div class="bar"><div class="fill" style="width:64.76%"></div></div></div>
-  <div class="metric"><strong>385</strong>functions with no source yet</div>
-  <div class="metric"><strong>8</strong>partial starter functions</div>
+  <div class="metric"><strong>1,676 / 2,277</strong>functions decompiled to C<br><span class="meta">73.61% of oracle game functions</span><div class="bar"><div class="fill" style="width:73.61%"></div></div></div>
+  <div class="metric"><strong>468,960 / 1,262,784</strong>game-code bytes decompiled to C<br><span class="meta">37.14% of game-code bytes: the headline figure</span><div class="bar"><div class="fill" style="width:37.14%"></div></div></div>
+  <div class="metric"><strong>2,277 / 2,277</strong>functions rebuildable<br><span class="meta">C plus generated assembly scaffolds, bytes and relocations exact</span><div class="bar"><div class="fill" style="width:100%"></div></div></div>
+  <div class="metric"><strong>601</strong>functions still to write in C<br><span class="meta">485 scaffold-only, 116 C with inline-assembly pins</span></div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - large-function assembly scaffolds exact (2026-12-17)</h2>
-<p>The byte-exact total is now <strong>1,884/2,277 functions (82.74%)</strong>, covering <strong>817,758/1,262,784 game-code bytes (64.76%)</strong>.</p>
-<p>A new verified assembly lifter matched 92 large linear functions in one pass, adding 226,647 exact bytes. Every file was accepted only after Visual C++ 2.0 reproduced the oracle exactly. Next: separate embedded switch jump tables from code so the remaining large functions can use the same scaffold, then raise scaffolds back to ordinary C.</p>
+<h2>Latest update - every function rebuildable; progress now counts C only (2026-12-17)</h2>
+<p><strong>Decompiled to C: 1,676/2,277 functions, 468,960/1,262,784 game-code bytes (37.14%).</strong> The earlier 64.76% figure counted transcribed assembly as matched, and the matcher did not check relocations, so 147 "exact" files had hard-coded addresses that would break on relinking; all are repaired and EXACT now checks relocations.</p>
+<p>A new assembler-based lifter separates jump tables from code and generates byte- and relocation-exact scaffolds for all 485 functions without exact C, so the whole game is now rebuildable from source. Scaffolds are generated locally (never committed). Next: start the link stage, and keep replacing scaffolds with C.</p>
 </div>
 
 <div class="position">
 <h2>Where we are, in one minute</h2>
 <ul>
 <li><strong>Current directed work:</strong> roadmap milestone <strong>M7 — byte-matching build</strong>, per-function exact reconstruction using the original compiler.</li>
-<li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven; data layout and linking have not started.</li>
-<li><strong>Fastest lane:</strong> <code>tools/match_asmlift.py</code> now supplies byte-exact assembly scaffolds for linear large functions; Ghidra starters and masked-score ranking remain the route for raising them to ordinary C (<code>docs/ACCELERATION.md</code>).</li>
-<li><strong>Why the two percentages differ:</strong> large functions hold most byte mass; after the assembly-lift pass, 82.74% of functions cover 64.76% of game-code bytes. The remaining work is still dominated by large functions and embedded jump tables.</li>
+<li><strong>Position inside M7:</strong> phase <strong>2 of 5</strong> (per-function byte matching). The compiler and harness are proven and every function is rebuildable; data layout and linking (stage 2) are unblocked but not started.</li>
+<li><strong>Two figures:</strong> <em>decompiled to C</em> (37.14% of bytes) measures progress toward the port; <em>rebuildable</em> (100%) means every function has exact C or a generated assembly scaffold (<code>python tools/match_masm.py</code>), so the link stage can start.</li>
+<li><strong>Why functions and bytes differ:</strong> 73.61% of functions are C but only 37.14% of bytes, because the remaining functions are the large ones (<code>docs/ACCELERATION.md</code>).</li>
 <li><strong>Parallel integration track:</strong> milestone <strong>M6</strong> remains useful reference evidence for names, behavior, and call meaning.</li>
 </ul>
 </div>
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-17</td><td>Relocation-checked EXACT, two-tier progress (C 37.14%, rebuildable 100%), MASM scaffolds for all 485 non-C functions including jump tables</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-17</td><td>Large-function assembly scaffolds exact: 92 functions and 226,647 bytes; total 1,884/2,277 and 64.76% of game-code bytes</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-17</td><td>Repeated mode dispatch cluster exact: 411 bytes; bottom-dispatched guards and dead trampoline skeletons; total 1,792/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-17</td><td>Table initialization helper exact: 295 bytes; unsigned threshold boolean and compiler-owned switch temporary; total 1,789/2,277</td></tr>

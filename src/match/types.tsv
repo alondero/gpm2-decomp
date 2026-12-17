@@ -1,8 +1,5 @@
 name	type	status	files	other types	files needing another type
 DAT_00000067	unsigned char	consistent	1		
-DAT_0000006d	unsigned char	consistent	1		
-DAT_00007f00	unsigned char	consistent	3		
-DAT_00007f02	unsigned char	consistent	2		
 DAT_0053e000	int	consistent	1		
 DAT_0053e004	unsigned int	consistent	1		
 DAT_0053e008	unsigned int	consistent	1		
@@ -338,7 +335,6 @@ DAT_005b7981	unsigned char	consistent	1
 DAT_005b7982	unsigned char	consistent	1		
 DAT_005b7a30	char	consistent	1		
 DAT_005b7ae0	unsigned char	width-conflict	3	char x1, int x1	
-DAT_005b8d80	unsigned char	consistent	1		
 _DAT_005bb140	unsigned short	consistent	1		
 DAT_005bb142	unsigned char	consistent	3		
 DAT_005bb144	int	proven	3	unsigned int x1	
@@ -1353,7 +1349,7 @@ DAT_006b4748	unsigned char	consistent	4
 DAT_006b4754	unsigned short	proven	17	short x1	
 DAT_006b4756	unsigned char	consistent	4		
 DAT_006b4757	unsigned char	consistent	3		
-DAT_006b4780	unsigned char	proven	17	char x2, char[] x1, unsigned char[] x1	
+DAT_006b4780	unsigned char	proven	18	char x2, char[] x1, unsigned char[] x1	
 DAT_006b4781	unsigned char	consistent	4		
 DAT_006b4782	unsigned char	consistent	4		
 DAT_006b4783	unsigned char	consistent	4		
@@ -1392,7 +1388,7 @@ DAT_006b47fc	unsigned char	consistent	1
 DAT_006b4800	unsigned char	consistent	1		
 DAT_006b4802	unsigned char	consistent	1		
 DAT_006b4808	unsigned char	array-vs-scalar	4	unsigned char[] x1	
-DAT_006b4809	unsigned char	consistent	3		
+DAT_006b4809	unsigned char	consistent	4		
 DAT_006b480d	unsigned char	consistent	1		
 DAT_006b4884	char	consistent	1		
 DAT_006b488a	unsigned char	consistent	1		
@@ -1591,7 +1587,7 @@ DAT_006f7378	int	proven	8	unsigned int x2
 DAT_006f7380	int	proven	18	unsigned int x8	
 DAT_006f7390	char	width-conflict	6	int x2, unsigned char x1	
 DAT_006f7cf0	int	consistent	1		
-DAT_00705cf0	unsigned char	width-conflict	5	char x1, int x2	
+DAT_00705cf0	unsigned char	width-conflict	6	char x1, int x2	
 DAT_00713cf0	int	width-conflict	37	char * x1, unsigned int x14	
 DAT_00713cf4	unsigned int	proven	16	int x8	
 DAT_00713d00	unsigned char	consistent	3		
@@ -2311,9 +2307,13 @@ s_tmp_back_zzz_007190c0	char[]	consistent	1
 DAT_007190d0	char	consistent	1		
 DAT_007190d4	char	consistent	1		
 s___gps_007190d8	char[]	consistent	1		
+DAT_007190e0	unsigned char	consistent	1		
 s___tel_007190e4	char[]	consistent	1		
+DAT_007190fc	unsigned char	consistent	1		
 s___csu_00719100	char[]	consistent	1		
+DAT_00719108	unsigned char	consistent	1		
 s___gcf_0071910c	char[]	consistent	1		
+DAT_00719114	unsigned char	consistent	1		
 s_GPM__v2_00_XX_00719198	char[]	consistent	1		
 DAT_007191ec	int	proven	6	unsigned int x2	
 DAT_007191f0	char	consistent	3		
@@ -2922,6 +2922,7 @@ s_L_pos____d_0071c470	char[]	consistent	1
 s_R_pos____d_0071c47c	char[]	consistent	1		
 s_Total____d_0071c488	char[]	consistent	1		
 DAT_0071c4f0	char	consistent	1		
+DAT_0071c51c	unsigned char	consistent	1		
 DAT_0071c558	int	consistent	1		
 DAT_0071c55c	int	consistent	1		
 DAT_0071c560	int	consistent	1		
@@ -2943,6 +2944,7 @@ s_lastpit_pcx_0071c778	char[]	consistent	1
 DAT_0071c784	char	consistent	1		
 s__d__d_0071c788	char[]	consistent	1		
 DAT_0071c790	char	consistent	1		
+DAT_0071c7f0	unsigned char	consistent	1		
 DAT_0071c7f8	int	consistent	2		
 DAT_0071c7fc	int	consistent	3		
 DAT_0071c800	unsigned char	proven	3	char x1	

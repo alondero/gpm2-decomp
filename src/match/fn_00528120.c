@@ -182,7 +182,7 @@ second_outer_test:
   _asm lea eax, [eax + eax*4]
   _asm lea eax, [eax + eax*4]
   _asm add eax, ecx
-  _asm mov al, byte ptr [eax*4 + 0x69eb3b]
+  _asm mov al, byte ptr DAT_0069eb3b[eax*4]
   _asm and eax, 0xff
   _asm cmp eax, 1
   _asm jne second_scan_done_trampoline

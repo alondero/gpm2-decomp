@@ -80,7 +80,7 @@ void FUN_00475820(int param_1)
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm add eax, ecx
-    _asm mov al, byte ptr [eax*4 + 0x69ec10]
+    _asm mov al, byte ptr DAT_0069ec10[eax*4]
     _asm and eax, 0xff
     _asm test eax, eax
     _asm jle track_menu_case_else

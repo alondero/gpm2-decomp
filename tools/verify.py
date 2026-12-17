@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FULL_GREEN = "verification green: python compile, shim build, native shim test, Python tests"
 MATCH_GREEN = "verification green (match scope): python compile, match check, match tests"
-MATCH_SCOPE = ("src/match/", "docs/", "PROGRESS.html", "NEXT_SESSION_PROMPT.md", "README.md")
+MATCH_SCOPE = ("src/match/", "src/scaffold/", "docs/", "PROGRESS.html", "NEXT_SESSION_PROMPT.md", "README.md")
 
 
 def run(command, cwd=ROOT):
@@ -58,7 +58,7 @@ def main(argv=None):
     compile_tools()
     if arguments.fast and match_scope_only(changed_files()):
         run([sys.executable, "tools/match.py", "check"])
-        run([sys.executable, "-m", "pytest", "tests/test_match.py", "-q"])
+        run([sys.executable, "-m", "pytest", "tests/test_match.py", "tests/test_match_asmlift.py", "tests/test_match_masm.py", "-q"])
         if (ROOT / "GPM2" / "GPM2.EXE").is_file():
             print(MATCH_GREEN)
         else:

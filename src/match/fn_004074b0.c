@@ -63,7 +63,7 @@ int FUN_004074b0(void)
                      *(undefined4 *)(&DAT_006e5730 + index * 0x40)) == 1) {
       _asm mov eax, dword ptr [ebp - 4]
       _asm shl eax, 6
-      _asm test byte ptr [eax + 0x6e575c], 1
+      _asm test byte ptr DAT_006e575c[eax], 1
       _asm jne skip_hit_body
       return index;
     }

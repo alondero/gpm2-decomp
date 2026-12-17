@@ -69,13 +69,13 @@ undefined4 __stdcall FUN_004a8840(HWND param_1,short param_2,short param_3,undef
     CheckDlgButton(param_1,0x3eb,0);
     CheckDlgButton(param_1,0x3ec,0);
     CheckDlgButton(param_1,0x3ed,1);
-    SendMessageA(control,0xc,0,0x6be700);
+    SendMessageA(control,0xc,0,(int)&DAT_006be700);
     return 1;
   case 0x111:
     switch ((ushort)param_3) {
     case 1:
       control = GetDlgItem(param_1,1000);
-      SendMessageA(control,0xd,0x28,0x6be700);
+      SendMessageA(control,0xd,0x28,(int)&DAT_006be700);
       DAT_00718778 = (undefined2)atoi(&DAT_006be700);
       _DAT_0066d3cc = (short)IsDlgButtonChecked(param_1,0x3f0);
       DAT_0066d262 = (short)IsDlgButtonChecked(param_1,0x3f1);

@@ -93,7 +93,7 @@ void FUN_00406830(int param_1,byte param_2)
   _asm je control_inactive
   _asm mov eax, dword ptr [ebp + 8]
   _asm shl eax, 6
-  _asm test byte ptr [eax + 0x6e575c], 1
+  _asm test byte ptr DAT_006e575c[eax], 1
   _asm je control_active
 control_inactive:
   _asm jmp function_end

@@ -114,7 +114,7 @@ void FUN_0040fda0(void)
           _asm lea ecx, [edx + ecx*4 + 1]
           _asm mov edx, dword ptr [ebp - 0x14]
           _asm shl edx, 4
-          _asm mov byte ptr [ecx + edx + 0x69f16c], al
+          _asm mov byte ptr DAT_0069f16c[ecx + edx], al
         }
       }
     }
@@ -134,7 +134,7 @@ void FUN_0040fda0(void)
         _asm add ecx, dword ptr [ebp - 4]
         _asm mov edx, dword ptr [ebp - 0x14]
         _asm shl edx, 4
-        _asm mov byte ptr [ecx + edx + 0x69f16c], al
+        _asm mov byte ptr DAT_0069f16c[ecx + edx], al
       }
     }
     break;

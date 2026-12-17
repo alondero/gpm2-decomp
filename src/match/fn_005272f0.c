@@ -92,9 +92,9 @@ void FUN_005272f0(void)
 guard_fail_first:
   _asm jmp function_end
 guard_first_passed:
-  _asm cmp dword ptr DAT_00695f00, 0x513da0
+  _asm cmp dword ptr DAT_00695f00, offset FUN_00513da0
   _asm je guard_fail_second
-  _asm cmp dword ptr DAT_0058abe0, 0x513da0
+  _asm cmp dword ptr DAT_0058abe0, offset FUN_00513da0
   _asm jne guard_body
 guard_fail_second:
   _asm jmp function_end

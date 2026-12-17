@@ -81,7 +81,7 @@ void FUN_00453b20(void)
       _asm shl ecx, 4
       _asm lea eax, [ecx + eax*4]
       _asm mov ecx, dword ptr [ebp - 0x18]
-      _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+      _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
       _asm and eax, 0xff
       _asm mov dword ptr [ebp - 0x18], eax
     }

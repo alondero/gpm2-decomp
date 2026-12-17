@@ -112,7 +112,7 @@ void FUN_0046dd90(int param_1,int param_2,int param_3,int param_4)
             _asm add eax, dword ptr [ebp - 0xcc]
             _asm mov ecx, dword ptr [ebp - 0xd8]
             _asm shl ecx, 4
-            _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+            _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
             _asm and eax, 0xff
             _asm push eax
             _asm mov eax, dword ptr [ebp + 8]
@@ -124,7 +124,7 @@ void FUN_0046dd90(int param_1,int param_2,int param_3,int param_4)
             {
               _asm push 0
               _asm mov eax, dword ptr [ebp - 0xd8]
-              _asm movsx eax, byte ptr [eax + 0x69ced4]
+              _asm movsx eax, byte ptr DAT_0069ced4[eax]
               _asm mov ecx, dword ptr [ebp + 8]
               _asm mov edx, ecx
               _asm lea ecx, [ecx + ecx*8]
@@ -135,7 +135,7 @@ void FUN_0046dd90(int param_1,int param_2,int param_3,int param_4)
               _asm lea eax, [eax + ecx*4]
               _asm mov ecx, dword ptr [ebp - 0xd8]
               _asm shl ecx, 4
-              _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+              _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
               _asm and eax, 0xff
               _asm push eax
               _asm mov eax, dword ptr [ebp - 0xd8]

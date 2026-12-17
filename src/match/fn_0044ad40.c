@@ -84,10 +84,10 @@ void FUN_0044ad40(int param_1,int param_2,uint param_3)
     if (DAT_006e8ef0 == '\n') {
       _asm mov eax, dword ptr [ebp + 0xc]
       _asm shl eax, 6
-      _asm mov eax, dword ptr [eax + 0x6e572c]
+      _asm mov eax, dword ptr DAT_006e572c[eax]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm shl ecx, 6
-      _asm mov ecx, dword ptr [ecx + 0x6e572c]
+      _asm mov ecx, dword ptr DAT_006e572c[ecx]
       _asm cmp eax, ecx
       _asm jg max_net_x_done
       _asm mov eax, ecx
@@ -95,10 +95,10 @@ max_net_x_done:
       _asm mov dword ptr [ebp - 4], eax
       _asm mov eax, dword ptr [ebp + 0xc]
       _asm shl eax, 6
-      _asm mov eax, dword ptr [eax + 0x6e5730]
+      _asm mov eax, dword ptr DAT_006e5730[eax]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm shl ecx, 6
-      _asm mov ecx, dword ptr [ecx + 0x6e5730]
+      _asm mov ecx, dword ptr DAT_006e5730[ecx]
       _asm cmp eax, ecx
       _asm jg max_net_y_done
       _asm mov eax, ecx
@@ -108,10 +108,10 @@ max_net_y_done:
     else {
       _asm mov eax, dword ptr [ebp + 0xc]
       _asm shl eax, 6
-      _asm mov eax, dword ptr [eax + 0x692f7c]
+      _asm mov eax, dword ptr DAT_00692f7c[eax]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm shl ecx, 6
-      _asm mov ecx, dword ptr [ecx + 0x692f7c]
+      _asm mov ecx, dword ptr DAT_00692f7c[ecx]
       _asm cmp eax, ecx
       _asm jg max_off_x_done
       _asm mov eax, ecx
@@ -119,10 +119,10 @@ max_off_x_done:
       _asm mov dword ptr [ebp - 4], eax
       _asm mov eax, dword ptr [ebp + 0xc]
       _asm shl eax, 6
-      _asm mov eax, dword ptr [eax + 0x692f80]
+      _asm mov eax, dword ptr DAT_00692f80[eax]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm shl ecx, 6
-      _asm mov ecx, dword ptr [ecx + 0x692f80]
+      _asm mov ecx, dword ptr DAT_00692f80[ecx]
       _asm cmp eax, ecx
       _asm jg max_off_y_done
       _asm mov eax, ecx

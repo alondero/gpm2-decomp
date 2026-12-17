@@ -125,7 +125,7 @@ LAB_004eb0b7:
       _asm mov ecx, eax
       _asm shl eax, 3
       _asm sub eax, ecx
-      _asm movsx eax, word ptr [eax*2 + 0x66dc42]
+      _asm movsx eax, word ptr DAT_0066dc42[eax*2]
       _asm cmp eax, -1
       _asm je SENTINEL_ZERO
       f.participant = (int)(&DAT_0066dc40)[f.index * 7];

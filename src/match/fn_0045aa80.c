@@ -121,7 +121,7 @@ void FUN_0045aa80(uint param_1)
   _asm add eax, dword ptr [ebp + 8]
   _asm mov ecx, dword ptr DAT_0069c99c
   _asm shl ecx, 4
-  _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+  _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
   _asm and eax, 0xff
   _asm mov dword ptr [ebp - 0xdc], eax
   _asm cmp dword ptr [ebp + 8], 0x10
@@ -143,7 +143,7 @@ within_bounds:
   _asm mov ecx, eax
   _asm add eax, eax
   _asm sub eax, ecx
-  _asm mov eax, dword ptr [eax + 0x7176c8]
+  _asm mov eax, dword ptr DAT_007176c8[eax]
   _asm mov ecx, dword ptr [ebp + 8]
   _asm mov cl, byte ptr [ebp + ecx - 0xf4]
   _asm and ecx, 0xff

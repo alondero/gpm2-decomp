@@ -1,648 +1,255 @@
-// MATCH: exact
-// Oracle function at virtual address 0x0044eb90. Assembly-lifted by tools/match_asmlift.py.
+// MATCH: partial (masked 87.6%, 77 differ)
+// Oracle function at virtual address 0x0044eb90. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
-extern int DAT_00692f6c;
-extern int DAT_00695f14;
-extern int DAT_006dd4f8;
-extern int DAT_006f7350;
-extern int DAT_006f7378;
-int FUN_004039a0();
-int FUN_00405530();
-int FUN_004091c0();
-int FUN_004097f0();
-int FUN_00409980();
-int FUN_0044ac50();
-int FUN_0044d670();
-int FUN_0044d6a0();
-int FUN_0044f3c0();
-int FUN_0046f3a0();
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
 
-int FUN_0044eb90()
+typedef unsigned char undefined;
+typedef unsigned char undefined1;
+typedef unsigned short undefined2;
+typedef unsigned int undefined3;
+typedef unsigned int undefined4;
+typedef unsigned char byte;
+typedef unsigned int uint3;
+typedef int int3;
+typedef double undefined8;
+typedef double longlong;
+typedef double ulonglong;
+typedef unsigned char uchar;
+typedef unsigned short ushort;
+typedef unsigned int uint;
+typedef unsigned long ulong;
+typedef double float10;
+typedef char bool;
+typedef int code();
+#define true 1
+#define false 0
+#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
+#define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
+#define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
+#define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
+#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
+#define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
+#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
+#define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define ZEXT14(x) ((unsigned int)(unsigned char)(x))
+#define ZEXT24(x) ((unsigned int)(unsigned short)(x))
+#define ZEXT12(x) ((unsigned short)(unsigned char)(x))
+#define SEXT14(x) ((int)(char)(x))
+#define SEXT24(x) ((int)(short)(x))
+#define SEXT12(x) ((short)(char)(x))
+#define ROUND(x) ((int)(x))
+#define TRUNC(x) ((int)(x))
+#define NAN(x) 0
+#define halt_baddata() 0
+
+extern unsigned char DAT_00651b80;
+extern unsigned char DAT_00690a10;
+extern unsigned int DAT_00692f6c;
+extern unsigned char DAT_00692f70;
+extern unsigned char DAT_00692f74;
+extern unsigned char DAT_00692f78;
+extern unsigned char DAT_00692f7c;
+extern unsigned char DAT_00692f80;
+extern unsigned char DAT_00692f84;
+extern unsigned char DAT_00692f8c;
+extern unsigned char DAT_00692f90;
+extern unsigned char DAT_00692f94;
+extern unsigned char DAT_00692f98;
+extern unsigned char DAT_00692f9c;
+extern unsigned char DAT_00692fa0;
+extern unsigned char DAT_00692fa4;
+extern unsigned char DAT_00692fa8;
+extern unsigned char DAT_00692fac;
+extern unsigned int DAT_00695f14;
+extern unsigned char DAT_006b9560;
+extern unsigned char DAT_006db300;
+extern unsigned char DAT_006dd4f8;
+extern unsigned char DAT_006dfb10;
+extern unsigned int DAT_006f7350;
+extern unsigned int DAT_006f7378;
+int FUN_004039a0(byte *param_1,int param_2,int param_3,int param_4);
+int FUN_00405530(int param_1,int param_2,int param_3,int param_4,undefined4 param_5);
+int FUN_004091c0(int param_1,int param_2,int param_3,int param_4,int param_5,char *param_6);
+int FUN_004097f0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
+int FUN_00409980(int param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5, int param_6,int param_7);
+int FUN_0044ac50(int param_1,byte param_2);
+int FUN_0044d670(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
+int FUN_0044d6a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
+int FUN_0044f3c0(int param_1,byte param_2,int param_3);
+int FUN_0046f3a0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
+
+void FUN_0044eb90(int param_1,uint param_2)
+
 {
-  unsigned char local_pad[48];
-
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm mov dword ptr [ebp - 0x14], eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm mov dword ptr [ebp - 0x20], eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f98]
-  _asm mov dword ptr [ebp - 0x1c], eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm mov dword ptr [ebp - 0xc], eax
-  _asm mov dword ptr [ebp - 4], 0
-  _asm mov dword ptr [ebp - 8], 0
-  _asm cmp dword ptr [ebp + 8], -1
-  _asm je L0044ec17
-  _asm cmp dword ptr [ebp + 8], 0x270f
-  _asm je L0044ec17
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
-  _asm je L0044ec1c
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 2
-  _asm jne L0044ec1c
-L0044ec17:
-  _asm jmp L0044f3b2
-L0044ec1c:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 4
-  _asm je L0044f364
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 9
-  _asm je L0044f364
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 0xa
-  _asm je L0044f364
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm mov dword ptr [ebp - 0x28], eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm mov dword ptr [ebp - 0x2c], eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f7c]
-  _asm sub eax, dword ptr [ebp - 0x28]
-  _asm mov dword ptr [ebp - 0x18], eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f80]
-  _asm sub eax, dword ptr [ebp - 0x2c]
-  _asm mov dword ptr [ebp - 0x24], eax
-  _asm test byte ptr [ebp + 0xc], 0x40
-  _asm je L0044ecc3
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f90]
-  _asm mov dword ptr [ebp - 0x10], eax
-  _asm mov dword ptr [ebp - 4], 1
-  _asm mov dword ptr [ebp - 8], 1
-  _asm jmp L0044ecd2
-L0044ecc3:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f94]
-  _asm mov dword ptr [ebp - 0x10], eax
-L0044ecd2:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 8
-  _asm je L0044ed0b
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 0x10
-  _asm je L0044ed0b
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 0x20
-  _asm jne L0044ed67
-L0044ed0b:
-  _asm push 0x6db300
-  _asm push 0x14
-  _asm push 0x14
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044ed37
-  _asm jmp L0044f3b2
-L0044ed37:
-  _asm push 0x14
-  _asm push 0x14
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d6a0
-  _asm add esp, 0x10
-  _asm jmp L0044f3b2
-  _asm jmp L0044f043
-L0044ed67:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 0x11
-  _asm jne L0044ede1
-  _asm push 0x651b80
-  _asm push 0x1c
-  _asm push 0x1e
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044eda6
-  _asm jmp L0044f3b2
-L0044eda6:
-  _asm push 0x1e
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f7c]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d6a0
-  _asm add esp, 0x10
-  _asm jmp L0044f3b2
-  _asm jmp L0044f043
-L0044ede1:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 0xffff8000
-  _asm jne L0044ee76
-  _asm mov eax, dword ptr DAT_006f7350
-  _asm push eax
-  _asm push 0x14
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f7c]
-  _asm mov ecx, dword ptr [ebp + 8]
-  _asm shl ecx, 6
-  _asm sub eax, dword ptr [ecx + 0x692f74]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044ee3b
-  _asm jmp L0044f3b2
-L0044ee3b:
-  _asm push 0x14
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f7c]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d6a0
-  _asm add esp, 0x10
-  _asm jmp L0044f3b2
-  _asm jmp L0044f043
-L0044ee76:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 2
-  _asm jne L0044ef27
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f98], -2
-  _asm jne L0044ef27
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
-  _asm je L0044eeb4
-  _asm jmp L0044f3b2
-L0044eeb4:
-  _asm push 0x6dfb10
-  _asm push 0x20
-  _asm push 0x20
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044eee0
-  _asm jmp L0044f3b2
-L0044eee0:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f80]
-  _asm inc eax
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa8]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d670
-  _asm add esp, 0x10
-  _asm jmp L0044f3b2
-  _asm jmp L0044f043
-L0044ef27:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 3
-  _asm jne L0044efc7
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f90]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax*2 + 0x690a10]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f8c]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm push eax
-  _asm call FUN_0046f3a0
-  _asm add esp, 0x10
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044ef80
-  _asm jmp L0044f3b2
-L0044ef80:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f80]
-  _asm inc eax
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa8]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d670
-  _asm add esp, 0x10
-  _asm jmp L0044f3b2
-  _asm jmp L0044f043
-L0044efc7:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 0xb
-  _asm jne L0044f043
-  _asm push 0
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm push eax
-  _asm call FUN_0044ac50
-  _asm add esp, 8
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm cmp dword ptr DAT_00695f14, eax
-  _asm jne L0044f009
-  _asm push 0
-  _asm mov eax, dword ptr [ebp + 0xc]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm push eax
-  _asm call FUN_0044f3c0
-  _asm add esp, 0xc
-L0044f009:
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044f018
-  _asm jmp L0044f3b2
-L0044f018:
-  _asm push 0x2c
-  _asm push 0x3c
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d6a0
-  _asm add esp, 0x10
-  _asm jmp L0044f3b2
-L0044f043:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f84], 0
-  _asm jne L0044f0ea
-  _asm push 0x6dfb10
-  _asm push 0x20
-  _asm push 0x20
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm inc dword ptr [ebp - 0x10]
-  _asm cmp dword ptr [ebp - 0x1c], 0
-  _asm jle L0044f0c1
-  _asm mov dword ptr [ebp - 0x30], 0
-  _asm jmp L0044f08f
-L0044f08c:
-  _asm inc dword ptr [ebp - 0x30]
-L0044f08f:
-  _asm mov eax, dword ptr [ebp - 0x30]
-  _asm cmp dword ptr [ebp - 0x1c], eax
-  _asm jle L0044f0c1
-  _asm add dword ptr [ebp - 0x14], 0x20
-  _asm push 0x6dfb10
-  _asm push 0x20
-  _asm push 0x20
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm jmp L0044f08c
-L0044f0c1:
-  _asm inc dword ptr [ebp - 0x10]
-  _asm add dword ptr [ebp - 0x14], 0x20
-  _asm push 0x6dfb10
-  _asm push 0x20
-  _asm push 0x20
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm jmp L0044f20a
-L0044f0ea:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f9c], 0x81
-  _asm jne L0044f157
-  _asm cmp dword ptr [ebp - 0x10], 0
-  _asm jl L0044f12f
-  _asm push 0xe
-  _asm mov eax, dword ptr DAT_00692f6c
-  _asm push eax
-  _asm push 0x2c
-  _asm push 0x3c
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_00409980
-  _asm add esp, 0x1c
-  _asm jmp L0044f152
-L0044f12f:
-  _asm push 0xe
-  _asm mov eax, dword ptr DAT_006f7378
-  _asm push eax
-  _asm push 0x2c
-  _asm push 0x3c
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm neg eax
-  _asm dec eax
-  _asm push eax
-  _asm call FUN_00409980
-  _asm add esp, 0x1c
-L0044f152:
-  _asm jmp L0044f1a5
-L0044f157:
-  _asm cmp dword ptr [ebp - 0x10], 0
-  _asm jl L0044f184
-  _asm mov eax, dword ptr DAT_00692f6c
-  _asm push eax
-  _asm push 0x2c
-  _asm push 0x3c
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-  _asm jmp L0044f1a5
-L0044f184:
-  _asm mov eax, dword ptr DAT_006f7378
-  _asm push eax
-  _asm push 0x2c
-  _asm push 0x3c
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm neg eax
-  _asm dec eax
-  _asm push eax
-  _asm call FUN_004097f0
-  _asm add esp, 0x18
-L0044f1a5:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 2
-  _asm je L0044f1d9
-  _asm push 0x6b9560
-  _asm push 0x24
-  _asm push 0x28
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm add eax, 4
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0x14]
-  _asm add eax, 0xa
-  _asm push eax
-  _asm push 0
-  _asm call FUN_004091c0
-  _asm add esp, 0x18
-L0044f1d9:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm cmp dword ptr DAT_00695f14, eax
-  _asm jne L0044f20a
-  _asm sub dword ptr [ebp - 0x28], 5
-  _asm sub dword ptr [ebp - 0x2c], 5
-  _asm add dword ptr [ebp - 0x18], 0xa
-  _asm add dword ptr [ebp - 0x24], 0xa
-  _asm push 0
-  _asm mov eax, dword ptr [ebp + 0xc]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm push eax
-  _asm call FUN_0044f3c0
-  _asm add esp, 0xc
-L0044f20a:
-  _asm mov byte ptr DAT_006dd4f8, 0xb
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692f70], 2
-  _asm jne L0044f253
-  _asm add dword ptr [ebp - 0xc], 0x28
-  _asm push 0xb
-  _asm mov eax, dword ptr [ebp - 0x20]
-  _asm add eax, 8
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0xc]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax*2 + 0x690a10]
-  _asm push eax
-  _asm call FUN_004039a0
-  _asm add esp, 0x10
-  _asm jmp L0044f297
-L0044f253:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f8c]
-  _asm add eax, dword ptr [ebp - 4]
-  _asm mov dword ptr [ebp - 0xc], eax
-  _asm push 0xb
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm add eax, dword ptr [ebp - 8]
-  _asm add eax, 8
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0xc]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax*2 + 0x690a10]
-  _asm push eax
-  _asm call FUN_004039a0
-  _asm add esp, 0x10
-L0044f297:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm cmp dword ptr [eax + 0x692fa0], 0
-  _asm je L0044f364
-  _asm push 0xa
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm add eax, dword ptr [ebp - 8]
-  _asm add eax, 0x13
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa0]
-  _asm mov ecx, dword ptr [ebp + 8]
-  _asm shl ecx, 6
-  _asm add eax, dword ptr [ecx + 0x692fa4]
-  _asm add eax, dword ptr [ebp - 0xc]
-  _asm dec eax
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm add eax, dword ptr [ebp - 8]
-  _asm add eax, 0x13
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa4]
-  _asm add eax, dword ptr [ebp - 0xc]
-  _asm dec eax
-  _asm push eax
-  _asm call FUN_00405530
-  _asm add esp, 0x14
-  _asm push 0xb
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm add eax, dword ptr [ebp - 8]
-  _asm add eax, 0x14
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa0]
-  _asm mov ecx, dword ptr [ebp + 8]
-  _asm shl ecx, 6
-  _asm add eax, dword ptr [ecx + 0x692fa4]
-  _asm add eax, dword ptr [ebp - 0xc]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm add eax, dword ptr [ebp - 8]
-  _asm add eax, 0x14
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa4]
-  _asm add eax, dword ptr [ebp - 0xc]
-  _asm push eax
-  _asm call FUN_00405530
-  _asm add esp, 0x14
-L0044f364:
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je L0044f373
-  _asm jmp L0044f3b2
-L0044f373:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f80]
-  _asm add eax, 4
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692fa8]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm mov eax, dword ptr [eax + 0x692f74]
-  _asm push eax
-  _asm call FUN_0044d670
-  _asm add esp, 0x10
-L0044f3b2:
-  ;
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  int local_34;
+  int local_18;
+  int local_14;
+  int local_10;
+  uint local_c;
+  uint local_8;
+  
+  local_10 = *(int *)(&DAT_00692f74 + param_1 * 0x40);
+  iVar1 = *(int *)(&DAT_00692f78 + param_1 * 0x40);
+  iVar2 = *(int *)(&DAT_00692f98 + param_1 * 0x40);
+  if (param_1 == -1) {
+    return;
+  }
+  if (param_1 == 9999) {
+    return;
+  }
+  if ((((&DAT_00692fac)[param_1 * 0x40] & 1) != 0) && (((&DAT_00692fac)[param_1 * 0x40] & 2) == 0))
+  {
+    return;
+  }
+  if (((*(int *)(&DAT_00692f70 + param_1 * 0x40) != 4) &&
+      (*(int *)(&DAT_00692f70 + param_1 * 0x40) != 9)) &&
+     (*(int *)(&DAT_00692f70 + param_1 * 0x40) != 10)) {
+    bVar3 = (param_2 & 0x40) == 0;
+    if (bVar3) {
+      local_14 = *(int *)(&DAT_00692f94 + param_1 * 0x40);
+    }
+    else {
+      local_14 = *(int *)(&DAT_00692f90 + param_1 * 0x40);
+    }
+    local_8 = (uint)!bVar3;
+    local_c = (uint)!bVar3;
+    if (((*(int *)(&DAT_00692f70 + param_1 * 0x40) == 8) ||
+        (*(int *)(&DAT_00692f70 + param_1 * 0x40) == 0x10)) ||
+       (*(int *)(&DAT_00692f70 + param_1 * 0x40) == 0x20)) {
+      FUN_004097f0(local_14,local_10,iVar1,0x14,0x14,&DAT_006db300);
+      if ((param_2 & 4) != 0) {
+        return;
+      }
+      FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),0x14,0x14);
+      return;
+    }
+    if (*(int *)(&DAT_00692f70 + param_1 * 0x40) == 0x11) {
+      FUN_004097f0(local_14,local_10,iVar1,0x1e,0x1c,&DAT_00651b80);
+      if ((param_2 & 4) != 0) {
+        return;
+      }
+      FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f7c + param_1 * 0x40),0x1e);
+      return;
+    }
+    if (*(int *)(&DAT_00692f70 + param_1 * 0x40) == -0x8000) {
+      FUN_004097f0(local_14,local_10,iVar1,
+                   *(int *)(&DAT_00692f7c + param_1 * 0x40) -
+                   *(int *)(&DAT_00692f74 + param_1 * 0x40),0x14,DAT_006f7350);
+      if ((param_2 & 4) != 0) {
+        return;
+      }
+      FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f7c + param_1 * 0x40),0x14);
+      return;
+    }
+    if ((*(int *)(&DAT_00692f70 + param_1 * 0x40) == 2) &&
+       (*(int *)(&DAT_00692f98 + param_1 * 0x40) == -2)) {
+      if (((&DAT_00692fac)[param_1 * 0x40] & 1) != 0) {
+        return;
+      }
+      FUN_004097f0(local_14,local_10,iVar1,0x20,0x20,&DAT_006dfb10);
+      if ((param_2 & 4) != 0) {
+        return;
+      }
+      FUN_0044d670(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692fa8 + param_1 * 0x40),
+                   *(int *)(&DAT_00692f80 + param_1 * 0x40) + 1);
+      return;
+    }
+    if (*(int *)(&DAT_00692f70 + param_1 * 0x40) == 3) {
+      FUN_0046f3a0(param_1,*(undefined4 *)(&DAT_00692f8c + param_1 * 0x40),
+                   &DAT_00690a10 + param_1 * 0x32,*(undefined4 *)(&DAT_00692f90 + param_1 * 0x40));
+      if ((param_2 & 4) != 0) {
+        return;
+      }
+      FUN_0044d670(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692fa8 + param_1 * 0x40),
+                   *(int *)(&DAT_00692f80 + param_1 * 0x40) + 1);
+      return;
+    }
+    if (*(int *)(&DAT_00692f70 + param_1 * 0x40) == 0xb) {
+      FUN_0044ac50(param_1,0);
+      if (DAT_00695f14 == param_1) {
+        FUN_0044f3c0(param_1,param_2,0);
+      }
+      if ((param_2 & 4) != 0) {
+        return;
+      }
+      FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                   *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),0x3c,0x2c);
+      return;
+    }
+    if (*(int *)(&DAT_00692f84 + param_1 * 0x40) == 0) {
+      FUN_004097f0(local_14,local_10,iVar1,0x20,0x20,&DAT_006dfb10);
+      local_18 = local_10;
+      if (0 < iVar2) {
+        for (local_34 = 0; local_34 < iVar2; local_34 = local_34 + 1) {
+          local_18 = local_18 + 0x20;
+          FUN_004097f0(local_14 + 1,local_18,iVar1,0x20,0x20,&DAT_006dfb10);
+        }
+      }
+      FUN_004097f0(local_14 + 2,local_18 + 0x20,iVar1,0x20,0x20,&DAT_006dfb10);
+    }
+    else {
+      if (*(int *)(&DAT_00692f9c + param_1 * 0x40) == 0x81) {
+        if (local_14 < 0) {
+          FUN_00409980(-1 - local_14,local_10,iVar1,0x3c,0x2c,DAT_006f7378,0xe);
+        }
+        else {
+          FUN_00409980(local_14,local_10,iVar1,0x3c,0x2c,DAT_00692f6c,0xe);
+        }
+      }
+      else if (local_14 < 0) {
+        FUN_004097f0(-1 - local_14,local_10,iVar1,0x3c,0x2c,DAT_006f7378);
+      }
+      else {
+        FUN_004097f0(local_14,local_10,iVar1,0x3c,0x2c,DAT_00692f6c);
+      }
+      if (((&DAT_00692fac)[param_1 * 0x40] & 2) != 0) {
+        FUN_004091c0(0,local_10 + 10,iVar1 + 4,0x28,0x24,&DAT_006b9560);
+      }
+      if (DAT_00695f14 == param_1) {
+        FUN_0044f3c0(param_1,param_2,0);
+      }
+    }
+    DAT_006dd4f8 = 0xb;
+    if (*(int *)(&DAT_00692f70 + param_1 * 0x40) == 2) {
+      local_10 = local_10 + 0x28;
+      FUN_004039a0(&DAT_00690a10 + param_1 * 0x32,local_10,iVar1 + 8,0xb);
+    }
+    else {
+      local_10 = *(int *)(&DAT_00692f8c + param_1 * 0x40) + local_8;
+      FUN_004039a0(&DAT_00690a10 + param_1 * 0x32,local_10,
+                   *(int *)(&DAT_00692f78 + param_1 * 0x40) + local_c + 8,0xb);
+    }
+    if (*(int *)(&DAT_00692fa0 + param_1 * 0x40) != 0) {
+      FUN_00405530(*(int *)(&DAT_00692fa4 + param_1 * 0x40) + local_10 + -1,
+                   *(int *)(&DAT_00692f78 + param_1 * 0x40) + local_c + 0x13,
+                   *(int *)(&DAT_00692fa0 + param_1 * 0x40) +
+                   *(int *)(&DAT_00692fa4 + param_1 * 0x40) + local_10 + -1,
+                   *(int *)(&DAT_00692f78 + param_1 * 0x40) + local_c + 0x13,10);
+      FUN_00405530(*(int *)(&DAT_00692fa4 + param_1 * 0x40) + local_10,
+                   *(int *)(&DAT_00692f78 + param_1 * 0x40) + local_c + 0x14,
+                   *(int *)(&DAT_00692fa0 + param_1 * 0x40) +
+                   *(int *)(&DAT_00692fa4 + param_1 * 0x40) + local_10,
+                   *(int *)(&DAT_00692f78 + param_1 * 0x40) + local_c + 0x14,0xb);
+    }
+  }
+  if ((param_2 & 4) == 0) {
+    FUN_0044d670(*(undefined4 *)(&DAT_00692f74 + param_1 * 0x40),
+                 *(undefined4 *)(&DAT_00692f78 + param_1 * 0x40),
+                 *(undefined4 *)(&DAT_00692fa8 + param_1 * 0x40),
+                 *(int *)(&DAT_00692f80 + param_1 * 0x40) + 4);
+  }
 }

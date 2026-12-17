@@ -138,11 +138,11 @@ void FUN_004ea8e0(void)
     }
     else {
       _asm mov eax, dword ptr [ebp - 0xa0]
-      _asm movsx eax, byte ptr [eax + 0x7161aa]
+      _asm movsx eax, byte ptr DAT_007161aa[eax]
       _asm neg eax
       _asm lea eax, [eax*4 - 4]
       _asm lea eax, [eax + eax*4]
-      _asm add eax, 0x6b3940
+      _asm add eax, offset DAT_006b3940
       _asm mov dword ptr [ebp - 0xc4], eax
     }
     sprintf(f.text,&DAT_0071b114,f.pointer);

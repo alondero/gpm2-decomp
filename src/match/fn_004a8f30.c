@@ -44,7 +44,6 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned char DAT_00007f02;
 extern unsigned int DAT_0057b2e6;
 extern unsigned int DAT_0057b2ee;
 extern unsigned short DAT_00651b48;
@@ -92,7 +91,7 @@ void FUN_004a8f30(int param_1)
   FUN_0044e240(2,&DAT_00718c44,0x23a,0x199,2,0x400d,1,5,0);
   if (param_1 != 0) {
     FUN_00450010(DAT_0071760c + -1);
-    FUN_00509e50(&DAT_00007f02);
+    FUN_00509e50((LPCSTR)0x7f02);
   }
   FUN_0044ead0(0);
   DAT_00651b48 = (undefined2)param_1;

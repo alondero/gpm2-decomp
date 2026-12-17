@@ -1,8 +1,22 @@
-# Assembly-lift acceleration (2026-12-17)
+# Rebuildable scaffolds and honest progress (2026-12-17, second session)
 
-A new automated lane now handles the exact problem described below: large functions whose instruction stream is already known but whose C structure is not. `tools/match_asmlift.py` transcribes the oracle body as readable inline assembly, leaves prologue/epilogue emission to Visual C++ 2.0, and accepts a function only when the normal byte matcher reports EXACT. Its first large pass matched 91 of 94 compilable candidates at least 1 KB long, including `FUN_004b82a0` (14,314 bytes), `FUN_0050cd80` (10,342 bytes) and `FUN_0049de50` (7,122 bytes). Together with the initial probe it added 92 exact functions and 226,647 bytes, moving the project from 591,111/1,262,784 bytes (46.81%) to 817,758/1,262,784 bytes (64.76%).
+The first assembly-lift session (below) counted inline-assembly transcriptions as matched, which moved the single progress figure from 46.81% to 64.76% of code bytes. Measured afterwards: only 468,960 of those 817,758 bytes (37.14%) were C. The rest was transcribed assembly (226,647 bytes) or C that pinned statements with `_asm` (122,151 bytes). The matcher also compared bytes without checking relocations, so 147 "exact" files (284,076 bytes) wrote 3,721 addresses as plain numbers and would have broken on relinking. Fourteen of those were plain C where Ghidra had turned an address into a number or the reverse.
 
-The lifter currently rejects embedded switch jump tables and other non-linear data. The next acceleration is a code/data separation pass for those tables, followed by raising assembly scaffolds back to ordinary C without losing byte equality.
+What changed:
+
+| Problem | Fix | Result |
+|---|---|---|
+| EXACT ignored relocations | `link_function` compares the object's absolute relocations with the oracle's base relocations | All 147 repaired: lifter re-run, `match_asmlift.py --fix-relocations` for 41 mixed files, 16 by hand |
+| One figure mixed C and assembly | `status` reports **decompiled to C** (headline) and **rebuildable** | 37.14% C; rebuildable reported separately |
+| Lifting overwrote partial C (`0x0044eb90`, `0x0051ae30`) | Scaffolds live in `src/scaffold/`; C tools ignore them | Both partial C sources restored |
+| Jump tables and nonstandard frames could not be lifted | `tools/match_masm.py` writes whole-function MASM scaffolds, separating tables from code by following control flow | 485 of 485 non-C functions EXACT; **rebuildable 100%** |
+| Transcribed game code was committed | Scaffolds are generated into the ignored `src/scaffold/` and copied into worktrees | No disassembly in Git |
+
+What this unblocks: every game function can now be rebuilt from source with correct relocations, so the link stage (M7 stage 2) can start, and a relinked executable can serve as a whole-program check while scaffolds are replaced by C one function at a time. Progress toward the port is the decompiled-to-C figure.
+
+# Assembly-lift acceleration (2026-12-17, first session)
+
+`tools/match_asmlift.py` transcribes a linear oracle body as inline assembly and lets Visual C++ 2.0 emit the frame. Its first pass produced 92 functions (226,647 bytes); `match_masm.py` now generates those scaffolds instead. Its first version wrote indexed and immediate addresses as numbers; see the section above.
 
 # Acceleration review (2026-12-15)
 

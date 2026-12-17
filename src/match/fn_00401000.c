@@ -169,7 +169,7 @@ undefined4 FUN_00401000(HINSTANCE param_1,int param_2,int param_3,char *param_4)
   DAT_006dd4f4 = WinGGetDIBPointer(f.object,&DAT_006e8f00);
   DAT_0058aa10 = DAT_006dd4f4;
   f.dib_copy = DAT_0058aa10;
-  f.dib_address = 0x58aa10;
+  f.dib_address = (int)&DAT_0058aa10;
   FUN_0040fba0(10);
   FUN_0044ddc0();
   FUN_00402e20();

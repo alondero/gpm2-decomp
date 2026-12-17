@@ -435,7 +435,7 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       _asm mov ecx, eax
       _asm shl eax, 3
       _asm sub eax, ecx
-      _asm movsx eax, word ptr [eax*2 + 0x65125c]
+      _asm movsx eax, word ptr DAT_0065125c[eax*2]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm mov edx, ecx
       _asm shl ecx, 9
@@ -449,7 +449,7 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       _asm mov edx, ecx
       _asm shl ecx, 3
       _asm sub ecx, edx
-      _asm mov word ptr [ecx*2 + 0x65125c], ax
+      _asm mov word ptr DAT_0065125c[ecx*2], ax
       while (*(short *)(&DAT_0065125c + param_1 * 0xe) >= 1000) {
         *(short *)(&DAT_0065125c + param_1 * 0xe) -= 1000;
         (*(short *)(&DAT_0065125a + param_1 * 0xe))++;
@@ -458,7 +458,7 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       _asm mov ecx, eax
       _asm shl eax, 3
       _asm sub eax, ecx
-      _asm movsx eax, word ptr [eax*2 + 0x65125a]
+      _asm movsx eax, word ptr DAT_0065125a[eax*2]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm mov edx, ecx
       _asm shl ecx, 9
@@ -472,7 +472,7 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       _asm mov edx, ecx
       _asm shl ecx, 3
       _asm sub ecx, edx
-      _asm mov word ptr [ecx*2 + 0x65125a], ax
+      _asm mov word ptr DAT_0065125a[ecx*2], ax
       while (*(short *)(&DAT_0065125a + param_1 * 0xe) >= 0x3c) {
         *(short *)(&DAT_0065125a + param_1 * 0xe) -= 0x3c;
         (*(short *)(&DAT_00651258 + param_1 * 0xe))++;
@@ -481,7 +481,7 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       _asm mov ecx, eax
       _asm shl eax, 3
       _asm sub eax, ecx
-      _asm movsx eax, word ptr [eax*2 + 0x651258]
+      _asm movsx eax, word ptr DAT_00651258[eax*2]
       _asm mov ecx, dword ptr [ebp + 8]
       _asm mov edx, ecx
       _asm shl ecx, 9
@@ -495,7 +495,7 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       _asm mov edx, ecx
       _asm shl ecx, 3
       _asm sub ecx, edx
-      _asm mov word ptr [ecx*2 + 0x651258], ax
+      _asm mov word ptr DAT_00651258[ecx*2], ax
       while (*(short *)(&DAT_00651258 + param_1 * 0xe) >= 0x3c) {
         *(short *)(&DAT_00651258 + param_1 * 0xe) -= 0x3c;
         (*(short *)(&DAT_00651256 + param_1 * 0xe))++;
@@ -933,7 +933,7 @@ finished_race_done:
       _asm lea eax, [eax + eax*4]
       _asm lea eax, [eax + eax*4]
       _asm sub eax, ecx
-      _asm movsx ebx, byte ptr [eax + 0x6adb2d]
+      _asm movsx ebx, byte ptr DAT_006adb2d[eax]
       _asm call rand
       _asm lea eax, [eax + eax*2]
       _asm add eax, eax

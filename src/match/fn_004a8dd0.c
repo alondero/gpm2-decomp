@@ -70,7 +70,7 @@ int FUN_004a8dd0(int param_1,int param_2,uint *param_3)
   _asm lea ecx, [ecx + ecx*2]
   _asm lea ecx, [ecx + ecx*8]
   _asm shl ecx, 4
-  _asm mov ax, word ptr [eax + ecx + 0x6b4794]
+  _asm mov ax, word ptr DAT_006b4794[eax + ecx]
   _asm and eax, 0xffff
   _asm xor ecx, ecx
   _asm mov cx, word ptr DAT_0069cefc

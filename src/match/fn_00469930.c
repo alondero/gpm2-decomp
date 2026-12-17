@@ -114,7 +114,7 @@ void FUN_00469930(void)
       _asm mov ecx, dword ptr [ebp - 0x6c]
       _asm lea ecx, [ecx + ecx*8]
       _asm shl ecx, 4
-      _asm movsx eax, word ptr [eax + ecx + 0x6b47fa]
+      _asm movsx eax, word ptr DAT_006b47fa[eax + ecx]
       _asm test eax, eax
       _asm jl FIRST_ROW_DONE
       FUN_004a7e80((int)DAT_006dc7e0,f.row,f.row,0x7fff);
@@ -129,7 +129,7 @@ FIRST_ROW_DONE:
       _asm mov ecx, dword ptr [ebp - 0x6c]
       _asm lea ecx, [ecx + ecx*8]
       _asm shl ecx, 4
-      _asm movsx eax, word ptr [eax + ecx + 0x6b47fa]
+      _asm movsx eax, word ptr DAT_006b47fa[eax + ecx]
       _asm test eax, eax
       _asm jl SECOND_ROW_DONE
       {
@@ -140,7 +140,7 @@ FIRST_ROW_DONE:
         _asm lea eax, [eax + eax*4]
         _asm lea eax, [eax + eax*4]
         _asm add eax, ecx
-        _asm mov al, byte ptr [eax*4 + 0x69f2a1]
+        _asm mov al, byte ptr DAT_0069f2a1[eax*4]
         _asm and eax, 0xff
         _asm test eax, eax
         _asm jne PIT_STATUS3
@@ -165,7 +165,7 @@ PIT_BODY:
             _asm shl ecx, 4
             _asm add eax, ecx
             _asm mov ecx, dword ptr [ebp - 0x64]
-            _asm movsx eax, word ptr [eax + ecx*2 + 0x6b47ae]
+            _asm movsx eax, word ptr DAT_006b47ae[eax + ecx*2]
             _asm add dword ptr [ebp - 0x58], eax
           }
         }

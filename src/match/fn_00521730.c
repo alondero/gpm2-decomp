@@ -97,7 +97,7 @@ row_valid:
     _asm mov ecx, eax
     _asm shl eax, 3
     _asm sub eax, ecx
-    _asm movsx ecx, word ptr [eax*2 + 0x651258]
+    _asm movsx ecx, word ptr DAT_00651258[eax*2]
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*2]
@@ -107,7 +107,7 @@ row_valid:
     _asm mov edx, eax
     _asm shl eax, 3
     _asm sub eax, edx
-    _asm movsx eax, word ptr [eax*2 + 0x65125a]
+    _asm movsx eax, word ptr DAT_0065125a[eax*2]
     _asm shl eax, 2
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
@@ -116,7 +116,7 @@ row_valid:
     _asm mov edx, eax
     _asm shl eax, 3
     _asm sub eax, edx
-    _asm movsx eax, word ptr [eax*2 + 0x651256]
+    _asm movsx eax, word ptr DAT_00651256[eax*2]
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*2]
@@ -130,7 +130,7 @@ row_valid:
     _asm shl eax, 3
     _asm sub eax, edx
     _asm mov ebx, 0x64
-    _asm movsx eax, word ptr [eax*2 + 0x65125c]
+    _asm movsx eax, word ptr DAT_0065125c[eax*2]
     _asm cdq
     _asm idiv ebx
     _asm add ecx, eax

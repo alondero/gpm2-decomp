@@ -94,7 +94,7 @@ void FUN_0048a950(void)
   _asm push eax
   _asm mov eax, dword ptr DAT_00661138
   _asm push eax
-  _asm push 0x6be700
+  _asm push offset DAT_006be700
   _asm call FUN_00403510
   _asm add esp, 0xc
 }

@@ -89,7 +89,7 @@ loop_test:
   {
     fgets(&DAT_005b08e0 + f.local_6c * 0x50,0x62,DAT_005b03e8);
     f.sVar1 = strlen(&DAT_005b08e0 + f.local_6c * 0x50);
-    *(undefined1 *)(f.sVar1 + 0x5b08e0 - 1 + f.local_6c * 0x50) = 0;
+    *(undefined1 *)(f.sVar1 + (int)&DAT_005b08e0 - 1 + f.local_6c * 0x50) = 0;
     fgets(f.local_68,0x62,DAT_005b03e8);
     *(int *)(&DAT_005b0490 + f.local_6c * 4) = atoi(f.local_68);
     fgets(f.local_68,0x62,DAT_005b03e8);

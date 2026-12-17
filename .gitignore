@@ -43,3 +43,6 @@ __pycache__/
 NUL
 analysis/oracle-dumps/
 verify-output.txt
+
+# Assembly scaffolds are generated from the oracle by tools/match_masm.py.
+src/scaffold/

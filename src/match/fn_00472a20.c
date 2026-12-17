@@ -127,13 +127,7 @@ void FUN_00472a20(void)
   _asm inc eax
       _asm cdq
       _asm idiv ecx
-      _asm _emit 0x0f
-      _asm _emit 0xbf
-      _asm _emit 0x0d
-      _asm _emit 0xe0
-      _asm _emit 0xc7
-      _asm _emit 0x6d
-      _asm _emit 0x00
+      _asm movsx ecx, word ptr DAT_006dc7e0
       _asm mov edx, ecx
       _asm lea ecx, [ecx + ecx*8]
       _asm lea ecx, [edx + ecx*4]
@@ -141,7 +135,7 @@ void FUN_00472a20(void)
       _asm lea ecx, [ecx + ecx*4]
       _asm add ecx, edx
       _asm shl ecx, 2
-      _asm test byte ptr [ecx + eax*4 + 0x69ec20], 2
+      _asm test byte ptr DAT_0069ec20[ecx + eax*4], 2
       _asm je skip_toggle_bit2
 toggle_bit2:
       *(uint *)(&DAT_0069ec20 + (DAT_00717610 + 1) / 5 * 4 + DAT_006dc7e0 * 0xe78) =
@@ -172,13 +166,7 @@ skip_toggle_bit2:
       _asm mov eax, dword ptr DAT_00717610
       _asm cdq
       _asm idiv ecx
-      _asm _emit 0x0f
-      _asm _emit 0xbf
-      _asm _emit 0x0d
-      _asm _emit 0xe0
-      _asm _emit 0xc7
-      _asm _emit 0x6d
-      _asm _emit 0x00
+      _asm movsx ecx, word ptr DAT_006dc7e0
       _asm mov edx, ecx
       _asm lea ecx, [ecx + ecx*8]
       _asm lea ecx, [edx + ecx*4]
@@ -186,7 +174,7 @@ skip_toggle_bit2:
       _asm lea ecx, [ecx + ecx*4]
       _asm add ecx, edx
       _asm shl ecx, 2
-      _asm test byte ptr [ecx + eax*4 + 0x69ec20], 4
+      _asm test byte ptr DAT_0069ec20[ecx + eax*4], 4
       _asm je skip_toggle_bit4
 toggle_bit4:
       *(uint *)(&DAT_0069ec20 + DAT_00717610 / 5 * 4 + DAT_006dc7e0 * 0xe78) =

@@ -88,7 +88,7 @@ high_scan_loop:
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm sub eax, ecx
-    _asm mov al, byte ptr [eax + 0x6adb21]
+    _asm mov al, byte ptr DAT_006adb21[eax]
     _asm and eax, 0xff
     _asm cmp eax, 0xe
     _asm je high_scan_done
@@ -104,7 +104,7 @@ high_scan_done:
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm sub eax, ecx
-    _asm mov al, byte ptr [eax + 0x6adb21]
+    _asm mov al, byte ptr DAT_006adb21[eax]
     _asm and eax, 0xff
     _asm cmp eax, 0xe
     _asm jne low_candidate

@@ -83,7 +83,7 @@ LAB_0048242e:
   _asm je NEXT0
   _asm mov eax, dword ptr [ebp - 4]
   _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
+  _asm test byte ptr DAT_00692fac[eax], 1
   _asm jne NEXT0
   f.sprite = 0xd;
   if (FUN_004f5890(3) != 0) {
@@ -101,7 +101,7 @@ NEXT0:
   _asm je NEXT1
   _asm mov eax, dword ptr [ebp - 4]
   _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
+  _asm test byte ptr DAT_00692fac[eax], 1
   _asm jne NEXT1
   f.sprite = 0xb;
   if (FUN_004f5890(5) != 0) {
@@ -119,7 +119,7 @@ NEXT1:
   _asm je NEXT2
   _asm mov eax, dword ptr [ebp - 4]
   _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
+  _asm test byte ptr DAT_00692fac[eax], 1
   _asm jne NEXT2
   f.sprite = 0xf;
   if (FUN_004f5890(6) != 0) {
@@ -137,7 +137,7 @@ NEXT2:
   _asm je NEXT3
   _asm mov eax, dword ptr [ebp - 4]
   _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
+  _asm test byte ptr DAT_00692fac[eax], 1
   _asm jne NEXT3
   f.sprite = 0x2f;
   if (FUN_004f5890(1) != 0) {
@@ -155,7 +155,7 @@ NEXT3:
   _asm je NEXT4
   _asm mov eax, dword ptr [ebp - 4]
   _asm shl eax, 6
-  _asm test byte ptr [eax + 0x692fac], 1
+  _asm test byte ptr DAT_00692fac[eax], 1
   _asm jne NEXT4
   f.sprite = 0x11;
   if ((DAT_0066e508 & 0x10) != 0) {

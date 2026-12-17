@@ -92,7 +92,7 @@ void FUN_0044fa80(void)
             0x3c) {
           _asm mov eax, dword ptr [ebp - 4]
           _asm shl eax, 6
-          _asm test byte ptr [eax + 0x692fac], 1
+          _asm test byte ptr DAT_00692fac[eax], 1
           _asm jne candidate_next
           if (DAT_00695f14 == candidate) {
             DAT_00695f14 = 0;
@@ -116,7 +116,7 @@ bottom_scan:
     _asm je scan_start
     _asm mov eax, dword ptr DAT_00717610
     _asm shl eax, 6
-    _asm cmp dword ptr [eax + 0x692f70], 0xa
+    _asm cmp dword ptr DAT_00692f70[eax], 0xa
     _asm je scan_start
     _asm jmp function_done
 scan_start:
@@ -125,7 +125,7 @@ scan_start:
         if (FUN_00407560(*(uint *)(&DAT_00692f88 + index * 0x40),DAT_00715078) == 1) {
           _asm mov eax, dword ptr [ebp - 8]
           _asm shl eax, 6
-          _asm test byte ptr [eax + 0x692fac], 1
+          _asm test byte ptr DAT_00692fac[eax], 1
           _asm jne scan_next
           if (*(int *)(&DAT_00692f70 + index * 0x40) == 4) {
             DAT_00717610 = index;

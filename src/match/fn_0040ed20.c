@@ -83,7 +83,7 @@ scan_test:
     _asm cmp eax, dword ptr [ebp - 0x38]
     _asm jle scan_done
     _asm mov eax, dword ptr [ebp - 0x38]
-    _asm mov al, byte ptr [eax*2 + 0x6ba680]
+    _asm mov al, byte ptr DAT_006ba680[eax*2]
     _asm and eax, 0xff
     _asm cmp eax, dword ptr [ebp - 0x3c]
     _asm jne scan_continue

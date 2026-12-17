@@ -169,6 +169,35 @@ def test_unresolved_symbol_blocks_exact_and_names_the_oracle_address(session):
     assert match.label(result) == "BYTES EQUAL, SYMBOLS UNVERIFIED"
 
 
+def hardcode_first_data_relocation(session):
+    """Oracle object whose first absolute relocation is replaced by its literal address, as `_asm push 0x...` emits."""
+    code, relocations = object_from_oracle(session)
+    code = bytearray(code)
+    offset, name, kind = next(item for item in relocations if item[2] == match.REL_DIR32)
+    struct.pack_into("<I", code, offset, int(name[-8:], 16))
+    return bytes(code), [item for item in relocations if item[0] != offset], offset
+
+
+def test_hardcoded_address_without_relocation_blocks_exact(session):
+    code, relocations, offset = hardcode_first_data_relocation(session)
+    result, = session.evaluate_object(build_object(code, relocations, "_FUN_%08x" % VA))
+    assert result["score"] == 1.0
+    assert result["exact"] is False
+    assert result["problems"] == ["no relocation at +0x%x where the oracle relocates an address" % offset]
+
+
+def test_relocation_where_the_oracle_has_none_blocks_exact(session):
+    code, relocations = object_from_oracle(session)
+    code = bytearray(code)
+    assert code[0x40:0x45] == bytes.fromhex("b801000000")
+    struct.pack_into("<I", code, 0x41, 0)
+    relocations = relocations + [(0x41, "_DAT_00000001", match.REL_DIR32)]
+    result, = session.evaluate_object(build_object(bytes(code), relocations, "_FUN_%08x" % VA))
+    assert result["score"] == 1.0
+    assert result["exact"] is False
+    assert result["problems"] == ["relocation at +0x41 where the oracle has a constant"]
+
+
 def test_symbols_tsv_names_resolve(session, monkeypatch):
     code, relocations = object_from_oracle(session, callee_name="_mystery")
     monkeypatch.setattr(session, "table", {"_mystery": CALLEE})
@@ -265,10 +294,24 @@ def test_progress_page_line_is_replaced_between_markers(tmp_path, monkeypatch):
     page = tmp_path / "PROGRESS.html"
     page.write_text("<p>a</p><!-- match:begin -->old<!-- match:end --><p>b</p>", encoding="utf-8")
     monkeypatch.setattr(match, "PROGRESS", page)
-    match.update_progress_html({"exact_functions": 3, "game_functions": 2277, "exact_bytes": 213, "game_bytes": 1262784, "attempted_functions": 5})
+    match.update_progress_html({"exact_functions": 3, "game_functions": 2277, "exact_bytes": 213, "game_bytes": 1262784,
+                                "attempted_functions": 5, "c_functions": 2, "c_bytes": 126})
     text = page.read_text(encoding="utf-8")
     assert text.startswith("<p>a</p><!-- match:begin -->") and text.endswith("<!-- match:end --><p>b</p>")
-    assert "<strong>3 of 2277 functions</strong> (0.02% of game code bytes); 5 attempted." in text
+    assert "Decompiled to C: <strong>2 of 2277 functions</strong> (0.01% of game code bytes)." in text
+    assert "Rebuildable (C plus assembly scaffolds): 3 functions (0.02% of game code bytes); 5 attempted." in text
+
+
+def test_inline_assembly_marks_a_source_as_scaffold(tmp_path):
+    plain = tmp_path / "fn_00401000.c"
+    plain.write_text("// MATCH: exact\n// mentions _asm in a comment only\nint FUN_00401000(void)\n{\n    return 0;\n}\n", encoding="utf-8")
+    mixed = tmp_path / "fn_00401010.c"
+    mixed.write_text("// MATCH: exact\nint FUN_00401010(void)\n{\n    x = 1;\n    _asm inc eax\n}\n", encoding="utf-8")
+    emitted = tmp_path / "fn_00401020.c"
+    emitted.write_text("// MATCH: exact\nint FUN_00401020(void)\n{\n    __asm { nop }\n}\n", encoding="utf-8")
+    assert match.uses_inline_assembly(plain) is False
+    assert match.uses_inline_assembly(mixed) is True
+    assert match.uses_inline_assembly(emitted) is True
 
 
 def test_next_does_not_treat_callee_references_as_sources(session, tmp_path, monkeypatch, capsys):
@@ -461,3 +504,75 @@ def test_pushed_constants_keep_their_sign():
     assert match_auto.immediate(0xFF, b"\x6a\xff") == "-1"
     assert match_auto.immediate(0x2030, b"\x68\x30\x20\x00\x00") == "0x2030"
     assert match_auto.immediate(8, b"\x6a\x08") == "8"
+
+
+def test_scaffolds_count_as_rebuildable_but_not_as_c(session, tmp_path, monkeypatch):
+    c_dir, scaffold_dir = tmp_path / "match", tmp_path / "scaffold"
+    c_dir.mkdir()
+    scaffold_dir.mkdir()
+    c_exact = c_dir / "fn_00401350.c"
+    c_exact.write_text("// MATCH: exact\nint FUN_00401350(void)\n{\n    return 0;\n}\n", encoding="utf-8")
+    c_partial = c_dir / "fn_004013c0.c"
+    c_partial.write_text("// MATCH: partial\nint FUN_004013c0(void)\n{\n    return 0;\n}\n", encoding="utf-8")
+    redundant = scaffold_dir / "asm_00401350.c"
+    covering = scaffold_dir / "asm_004013c0.c"
+    for path in (redundant, covering):
+        path.write_text("// MATCH: exact\nint FUN_%s(void)\n{\n    _asm nop\n}\n" % path.stem[4:], encoding="utf-8")
+    monkeypatch.setattr(match, "source_files", lambda: [c_exact, c_partial])
+    monkeypatch.setattr(match, "scaffold_files", lambda: [redundant, covering])
+    exact = {c_exact, redundant, covering}
+
+    def evaluate(paths, **_):
+        report = {}
+        for path in paths:
+            va = int(path.stem[-8:], 16)
+            report[path] = {"error": None, "functions": [{"name": "FUN_%08x" % va, "va": va, "size": 0, "score": 1.0,
+                                                          "exact": path in exact, "problems": []}]}
+        return "original", "test", report
+
+    monkeypatch.setattr(session, "evaluate_sources", evaluate)
+    summary, _ = match.summarise(session)
+    sizes = {va: len(match.oracle_extent(session.oracle, session.inventory, va)) for va in (0x00401350, 0x004013C0)}
+    assert summary["c_functions"] == 1 and summary["c_bytes"] == sizes[0x00401350]
+    assert summary["exact_functions"] == 2 and summary["exact_bytes"] == sum(sizes.values())
+    assert summary["redundant_scaffolds"] == ["asm_00401350.c"]
+
+
+def switch_scaffold(session, tmp_path):
+    """Scaffold for a small switch function, generated from the oracle (scaffolds are never committed)."""
+    from tools import match_masm
+
+    text, _ = match_masm.render(session, match_masm.discover(session, 0x004653A0))
+    path = tmp_path / "asm_004653a0.asm"
+    path.write_text(text.replace("; MATCH: todo", "; MATCH: exact", 1), encoding="utf-8")
+    return path
+
+
+def test_assembly_scaffold_defines_its_proc_and_carries_a_stamp(session, tmp_path):
+    path = switch_scaffold(session, tmp_path)
+    assert match.defined_function_vas([path]) == {0x004653A0}
+    assert match.read_stamp(path) == "exact"
+    match.stamp(path, "partial")
+    assert path.read_text(encoding="utf-8").startswith("; MATCH: partial\n; Oracle function at virtual address 0x004653a0.")
+    assert match.is_scaffold(path) is True
+
+
+def test_assembly_scaffold_with_a_jump_table_assembles_to_an_exact_match(session, tmp_path, monkeypatch):
+    if match.find_assembler(match.load_config()) is None:
+        pytest.skip("no assembler installed")
+    monkeypatch.setattr(match, "OUT", tmp_path)
+    path = switch_scaffold(session, tmp_path)
+    _, _, report = session.evaluate_sources([path])
+    assert report[path]["error"] is None
+    result, = report[path]["functions"]
+    assert result["va"] == 0x004653A0 and result["problems"] == [] and result["exact"] is True
+
+
+def test_assembly_errors_are_reported_per_file(session, tmp_path, monkeypatch):
+    if match.find_assembler(match.load_config()) is None:
+        pytest.skip("no assembler installed")
+    monkeypatch.setattr(match, "OUT", tmp_path)
+    path = tmp_path / "asm_00401000.asm"
+    path.write_text(".386\n.model flat\n_TEXT SEGMENT\nbogus eax\n_TEXT ENDS\nEND\n", encoding="utf-8")
+    _, _, report = session.evaluate_sources([path])
+    assert "bogus" in report[path]["error"] or "error" in report[path]["error"]

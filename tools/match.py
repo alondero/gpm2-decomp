@@ -17,6 +17,7 @@ import argparse
 import bisect
 import csv
 import difflib
+import glob
 import hashlib
 import json
 import os
@@ -37,6 +38,7 @@ from tools.pe_inventory import PEImage
 
 ORACLE = ROOT / "GPM2" / "GPM2.EXE"
 SRC = ROOT / "src" / "match"
+SCAFFOLD = ROOT / "src" / "scaffold"
 OUT = ROOT / "build" / "match"
 STARTERS = OUT / "starters"
 CONFIG = ROOT / "tools" / "match_config.json"
@@ -49,7 +51,7 @@ PROGRESS = ROOT / "PROGRESS.html"
 # library (start-up code and import thunks), not from game source files.
 GAME_CODE_END = 0x00539888
 VA_SUFFIX = re.compile(r"_([0-9a-fA-F]{8})(?:@\d+)?$")
-STAMP = re.compile(r"^// MATCH: (\w+)[^\n]*\n")
+STAMP = re.compile(r"^(?://|;) MATCH: (\w+)[^\n]*\n")
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
 
 
@@ -278,7 +280,26 @@ def link_function(obj, symbol, section, start, end, oracle, table):
         else:
             value = address + addend - (va + local + 4)
         struct.pack_into("<I", code, local, value & 0xffffffff)
+    problems += relocation_parity(section, start, len(code), va, oracle)
     return bytes(code), problems
+
+
+def relocation_parity(section, start, length, va, oracle):
+    """Problems where absolute relocations differ from the oracle's base relocations.
+
+    Equal bytes are not enough: an address written as a literal (for example in
+    inline assembly) links to the right bytes only while the data stays where the
+    oracle put it, and the relinked image would lack the oracle's relocation entry.
+    """
+    ours = {site - start for site, _, kind in section["relocations"]
+            if kind == REL_DIR32 and start <= site < start + length - 3}
+    sites = oracle.relocation_sites()
+    low = bisect.bisect_left(sites, va)
+    high = bisect.bisect_left(sites, va + length - 3)
+    theirs = {site - va for site in sites[low:high]}
+    problems = ["no relocation at +0x%x where the oracle relocates an address" % local for local in sorted(theirs - ours)]
+    problems += ["relocation at +0x%x where the oracle has a constant" % local for local in sorted(ours - theirs)]
+    return problems
 
 
 # --------------------------------------------------------------------------
@@ -443,6 +464,52 @@ def find_compiler(config):
     return "none", "no compiler found", None
 
 
+def find_assembler(config):
+    """(description, runner) for the assembler used by .asm scaffolds, or None. runner(source, object) -> CompletedProcess."""
+    candidates = [os.environ["GPM2_ML"]] if os.environ.get("GPM2_ML") else []
+    for pattern in config.get("assembler", {}).get("search", []):
+        candidates += sorted(glob.glob(str(ROOT / pattern) if not os.path.isabs(pattern) else pattern), reverse=True)
+    binary = next((Path(candidate) for candidate in candidates if Path(candidate).is_file()), None)
+    if binary is None:
+        return None
+
+    def run(source, obj):
+        return subprocess.run([str(binary), "/nologo", "/c", "/coff", "/Cp", "/Fo" + str(obj), str(source)],
+                              cwd=str(Path(source).parent), capture_output=True, text=True, errors="replace")
+    return "MASM at %s" % binary, run
+
+
+def assemble_sources(paths, config, objects):
+    """Assemble .asm scaffolds with the object cache. Returns {path: object path or error text}."""
+    assembler = find_assembler(config)
+    salt = json.dumps(["masm", assembler[0] if assembler else None]).encode()
+    results = {}
+    for path in paths:
+        key = hashlib.sha1(salt + path.read_bytes()).hexdigest()
+        obj, key_file = objects / (path.stem + ".obj"), objects / (path.stem + ".key")
+        if obj.is_file() and key_file.is_file() and key_file.read_text() == key:
+            results[path] = obj
+            continue
+        if assembler is None:
+            results[path] = "no assembler available for .asm scaffolds: see docs/MATCHING.md"
+            continue
+        staging = Path(tempfile.mkdtemp(prefix="stage-", dir=objects))
+        try:
+            built = staging / obj.name
+            result = assembler[1](path, built)
+            if result.returncode == 0 and built.is_file():
+                publish(built, obj)
+                (staging / key_file.name).write_text(key)
+                publish(staging / key_file.name, key_file)
+                results[path] = obj
+            else:
+                log = (result.stdout + result.stderr).strip()
+                results[path] = "\n".join(line for line in log.splitlines() if "error" in line.lower()) or log or "assembly failed"
+        finally:
+            shutil.rmtree(staging, ignore_errors=True)
+    return results
+
+
 def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
     """Compile changed sources. Returns (compiler kind, description, {path: object path or error text}).
 
@@ -456,6 +523,9 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
     kind, description, runner = find_compiler(config)
     objects = OUT / cache
     objects.mkdir(parents=True, exist_ok=True)
+    assembly = [path for path in paths if Path(path).suffix.lower() == ".asm"]
+    paths = [path for path in paths if Path(path).suffix.lower() != ".asm"]
+    assembled = assemble_sources(assembly, config, objects) if assembly else {}
     headers = b"".join(sorted(header.read_bytes() for header in SRC.glob("*.h")))
     salt = json.dumps([kind, description, config], sort_keys=True).encode() + headers
     results, stale = {}, []
@@ -469,6 +539,7 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
     if stale and runner is None:
         for path, *_ in stale:
             results[path] = "no compiler available: see docs/MATCHING.md"
+        results.update(assembled)
         return kind, description, results
     for chunk in range(0, len(stale), 200):
         batch = stale[chunk:chunk + 200]
@@ -490,6 +561,7 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
                     results[path] = compile_errors(log, path.name)
         finally:
             shutil.rmtree(staging, ignore_errors=True)
+    results.update(assembled)
     return kind, description, results
 
 
@@ -564,10 +636,22 @@ class Session:
 
 
 def source_files():
+    """C reconstructions (exact or partial): the decompilation itself."""
     return sorted(SRC.glob("*.c"))
 
 
+def scaffold_files():
+    """Byte-exact assembly scaffolds that keep a function rebuildable until its C source is exact.
+
+    asm_<address>.c holds VC++ inline assembly inside a compiler-made frame;
+    asm_<address>.asm is a whole function for the assembler, used where inline
+    assembly cannot express the code (jump tables, nonstandard frames).
+    """
+    return sorted(list(SCAFFOLD.glob("asm_*.c")) + list(SCAFFOLD.glob("asm_*.asm")))
+
+
 FUNCTION_HEAD = re.compile(r"\b(\w+_[0-9a-fA-F]{8})(?:@\d+)?\s*\(")
+PROC_HEAD = re.compile(r"(?mi)^(\w+_[0-9a-fA-F]{8})(?:@\d+)?\s+PROC\b")
 
 
 def defined_function_vas(paths):
@@ -579,6 +663,10 @@ def defined_function_vas(paths):
     """
     defined = set()
     for path in paths:
+        if path.suffix.lower() == ".asm":
+            defined.update(va for va in (symbol_va(name) for name in PROC_HEAD.findall(path.read_text(encoding="utf-8", errors="replace")))
+                           if va is not None)
+            continue
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         for number, line in enumerate(lines):
             if line[:1].isspace():
@@ -803,7 +891,7 @@ def command_diff(session, arguments):
 
 def stamp(path, state):
     text = path.read_text(encoding="utf-8")
-    line = "// MATCH: %s\n" % state
+    line = "%s MATCH: %s\n" % (";" if path.suffix.lower() == ".asm" else "//", state)
     updated = STAMP.sub(line, text, count=1) if STAMP.match(text) else line + text
     if updated != text:
         path.write_text(updated, encoding="utf-8")
@@ -831,17 +919,35 @@ def read_stamp(path):
     return found[1] if found else None
 
 
+INLINE_ASSEMBLY = re.compile(r"^[^/\n]*\b_{1,2}asm\b", re.M)
+
+
+def uses_inline_assembly(path):
+    """True when a source relies on inline assembly: rebuildable, but not yet decompiled to C."""
+    return bool(INLINE_ASSEMBLY.search(path.read_text(encoding="utf-8", errors="replace")))
+
+
+def is_scaffold(path):
+    """True for sources that keep a function rebuildable without decompiling it: assembly files and inline assembly."""
+    return path.suffix.lower() == ".asm" or uses_inline_assembly(path)
+
+
 def summarise(session):
-    kind, description, report = session.evaluate_sources(source_files())
+    kind, description, report = session.evaluate_sources(source_files() + scaffold_files())
     game = session.game_functions()
     sizes = {va: len(oracle_extent(session.oracle, session.inventory, va)) for va in game}
     functions = [dict(item, file=path.name) for path, entry in report.items() for item in entry["functions"] if item["va"] in sizes]
     exact = {item["va"] for item in functions if item["exact"]}
+    assembly = {path.name for path in report if is_scaffold(path)}
+    c_exact = {item["va"] for item in functions if item["exact"] and item["file"] not in assembly}
+    redundant = sorted({item["file"] for item in functions if item["va"] in c_exact and item["file"] in assembly
+                        and item["file"].startswith("asm_")})
     summary = {
         "compiler": kind, "compiler_description": description,
         "game_functions": len(game), "game_bytes": sum(sizes.values()),
         "attempted_functions": len({item["va"] for item in functions}),
         "exact_functions": len(exact), "exact_bytes": sum(sizes[va] for va in exact),
+        "c_functions": len(c_exact), "c_bytes": sum(sizes[va] for va in c_exact), "redundant_scaffolds": redundant,
         "errors": {path.name: entry["error"] for path, entry in report.items() if entry["error"]},
         "functions": [{k: item[k] for k in ("name", "va", "size", "score", "exact", "problems", "file")} for item in functions],
     }
@@ -862,8 +968,13 @@ def command_status(session, arguments):
             print("  0x%08x %5d bytes  %-10s %s" % (item["va"], item["size"], label(item), item["file"]))
     for name, error in summary["errors"].items():
         print("  COMPILE ERROR %s: %s" % (name, error.splitlines()[0] if error else ""))
-    print("byte-matched functions: %d of %d (%.2f%%)" % (summary["exact_functions"], summary["game_functions"], 100 * summary["exact_functions"] / summary["game_functions"]))
-    print("byte-matched code bytes: %d of %d (%.2f%%)" % (summary["exact_bytes"], summary["game_bytes"], 100 * summary["exact_bytes"] / summary["game_bytes"]))
+    print("decompiled to C: %d of %d functions (%.2f%%), %d of %d code bytes (%.2f%%)" % (
+        summary["c_functions"], summary["game_functions"], 100 * summary["c_functions"] / summary["game_functions"],
+        summary["c_bytes"], summary["game_bytes"], 100 * summary["c_bytes"] / summary["game_bytes"]))
+    print("rebuildable functions (exact C or scaffold): %d of %d (%.2f%%)" % (summary["exact_functions"], summary["game_functions"], 100 * summary["exact_functions"] / summary["game_functions"]))
+    print("rebuildable code bytes: %d of %d (%.2f%%)" % (summary["exact_bytes"], summary["game_bytes"], 100 * summary["exact_bytes"] / summary["game_bytes"]))
+    for name in summary["redundant_scaffolds"]:
+        print("  scaffold %s is redundant: its function is exact in C; delete it from src/scaffold" % name)
     if summary["compiler"] != "original":
         print("NOTE: the original compiler is not installed, so nothing can be confirmed exact. See docs/MATCHING.md.")
     if arguments.progress_html:
@@ -873,10 +984,10 @@ def command_status(session, arguments):
 
 def update_progress_html(summary):
     text = PROGRESS.read_text(encoding="utf-8")
-    block = ("<!-- match:begin -->Byte-matched with the original compiler: <strong>%d of %d functions</strong> "
-             "(%.2f%% of game code bytes); %d attempted.<!-- match:end -->") % (
-        summary["exact_functions"], summary["game_functions"],
-        100 * summary["exact_bytes"] / summary["game_bytes"], summary["attempted_functions"])
+    block = ("<!-- match:begin -->Decompiled to C: <strong>%d of %d functions</strong> (%.2f%% of game code bytes). "
+             "Rebuildable (C plus assembly scaffolds): %d functions (%.2f%% of game code bytes); %d attempted.<!-- match:end -->") % (
+        summary["c_functions"], summary["game_functions"], 100 * summary["c_bytes"] / summary["game_bytes"],
+        summary["exact_functions"], 100 * summary["exact_bytes"] / summary["game_bytes"], summary["attempted_functions"])
     updated, count = re.subn(r"<!-- match:begin -->.*?<!-- match:end -->", lambda _: block, text, flags=re.S)
     if not count:
         raise SystemExit("PROGRESS.html has no <!-- match:begin --> ... <!-- match:end --> block")
@@ -886,7 +997,7 @@ def update_progress_html(summary):
 
 def command_check(session, arguments):
     """Gate: every file stamped exact must still be exact; every source must compile."""
-    files = source_files()
+    files = source_files() + scaffold_files()
     kind, description, report = session.evaluate_sources(files)
     failures = []
     for path, entry in report.items():
@@ -907,7 +1018,7 @@ def command_check(session, arguments):
 
 def command_check_without_oracle():
     """Compile-only gate for clean checkouts where the proprietary oracle is absent."""
-    files = source_files()
+    files = source_files() + scaffold_files()
     kind, description, compiled = compile_sources(files)
     failures = []
     for path, outcome in compiled.items():

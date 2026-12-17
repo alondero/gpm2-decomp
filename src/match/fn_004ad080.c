@@ -81,6 +81,10 @@ extern char s___csu_00719100[];
 extern char s___gcf_0071910c[];
 extern char s___gps_007190d8[];
 extern char s___tel_007190e4[];
+extern unsigned char DAT_007190e0;
+extern unsigned char DAT_007190fc;
+extern unsigned char DAT_00719108;
+extern unsigned char DAT_00719114;
 int memset();
 int strcpy();
 
@@ -110,28 +114,28 @@ void FUN_004ad080(undefined4 param_1,int param_2)
     frame.ii = (int)&DAT_006dace0;
     strcpy(&DAT_0053e1e0,frame.ii);
     strcpy(&(&DAT_0053e1e0)[0x17],s___gps_007190d8);
-    DAT_0053e1cc = 0x7190e0;
+    DAT_0053e1cc = (int)&DAT_007190e0;
   }
   else if ((param_2 == 0x20) || (param_2 == 0x40)) {
     LoadStringA(DAT_006f7348,0x17ae,&DAT_006dace0,0xff);
     frame.vv = (int)&DAT_006dace0;
     strcpy(&DAT_0053e1e0,frame.vv);
     strcpy(&(&DAT_0053e1e0)[0x17],s___tel_007190e4);
-    DAT_0053e1cc = 0x7190fc;
+    DAT_0053e1cc = (int)&DAT_007190fc;
   }
   else if ((param_2 == 0x200) || (param_2 == 0x100)) {
     LoadStringA(DAT_006f7348,0x17af,&DAT_006dace0,0xff);
     frame.ff = (int)&DAT_006dace0;
     strcpy(&DAT_0053e1e0,frame.ff);
     strcpy(&(&DAT_0053e1e0)[0x17],s___csu_00719100);
-    DAT_0053e1cc = 0x719108;
+    DAT_0053e1cc = (int)&DAT_00719108;
   }
   else {
     LoadStringA(DAT_006f7348,0x17b0,&DAT_006dace0,0xff);
     frame.ss = (int)&DAT_006dace0;
     strcpy(&DAT_0053e1e0,frame.ss);
     strcpy(&(&DAT_0053e1e0)[0x17],s___gcf_0071910c);
-    DAT_0053e1cc = 0x719114;
+    DAT_0053e1cc = (int)&DAT_00719114;
   }
   DAT_0053e1cc = &(&DAT_0053e1e0)[0x17];
   for (frame.outer = 0; frame.outer < 5; frame.outer = frame.outer + 1) {

@@ -1,11 +1,42 @@
 {
   "original": {
-    "search": ["toolchain/msvc20", "toolchain/MSVC20"],
-    "flags": ["/nologo", "/c", "/Od", "/MD", "/W3", "/G3", "/DWIN32", "/D_X86_=1", "/D_DEBUG", "/D_WINDOWS"]
+    "search": [
+      "toolchain/msvc20",
+      "toolchain/MSVC20"
+    ],
+    "flags": [
+      "/nologo",
+      "/c",
+      "/Od",
+      "/MD",
+      "/W3",
+      "/G3",
+      "/DWIN32",
+      "/D_X86_=1",
+      "/D_DEBUG",
+      "/D_WINDOWS"
+    ]
   },
   "fallback": {
     "sdk": "10.0.18362.0",
     "vcvars": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Auxiliary\\Build\\vcvarsall.bat",
-    "flags": ["/nologo", "/c", "/Od", "/Oy-", "/GS-", "/Gy-", "/Zl", "/W3", "/arch:IA32"]
+    "flags": [
+      "/nologo",
+      "/c",
+      "/Od",
+      "/Oy-",
+      "/GS-",
+      "/Gy-",
+      "/Zl",
+      "/W3",
+      "/arch:IA32"
+    ]
+  },
+  "assembler": {
+    "search": [
+      "toolchain/masm/ml.exe",
+      "C:/Program Files (x86)/Microsoft Visual Studio/2019/*/VC/Tools/MSVC/*/bin/Hostx86/x86/ml.exe",
+      "C:/Program Files/Microsoft Visual Studio/2022/*/VC/Tools/MSVC/*/bin/Hostx86/x86/ml.exe"
+    ]
   }
 }

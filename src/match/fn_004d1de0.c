@@ -92,7 +92,7 @@ void FUN_004d1de0(undefined4 param_1,int param_2)
     _asm mov ecx, dword ptr [ebp - 0x5c]
     _asm lea ecx, [ecx + ecx*8]
     _asm shl ecx, 4
-    _asm mov al, byte ptr [eax + ecx + 0x6b4808]
+    _asm mov al, byte ptr DAT_006b4808[eax + ecx]
     _asm and eax, 0xff
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov dword ptr [ecx], eax
@@ -104,7 +104,7 @@ void FUN_004d1de0(undefined4 param_1,int param_2)
     _asm mov ecx, dword ptr [ebp - 0x5c]
     _asm lea ecx, [ecx + ecx*8]
     _asm shl ecx, 4
-    _asm movsx eax, word ptr [eax + ecx + 0x6b47fa]
+    _asm movsx eax, word ptr DAT_006b47fa[eax + ecx]
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov dword ptr [ecx], eax
     frame.out = frame.out + 1;

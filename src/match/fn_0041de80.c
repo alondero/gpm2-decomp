@@ -81,30 +81,30 @@ int FUN_0041de80(undefined4 param_1,int param_2)
     _asm mov ecx, eax
     _asm lea eax, [eax + eax*8]
     _asm lea eax, [ecx + eax*2]
-    _asm movsx eax, word ptr [eax*4 + 0x6b3d4e]
+    _asm movsx eax, word ptr DAT_006b3d4e[eax*4]
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6b3d50]
+    _asm movsx ecx, word ptr DAT_006b3d50[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6b3d52]
+    _asm movsx ecx, word ptr DAT_006b3d52[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6b3d54]
+    _asm movsx ecx, word ptr DAT_006b3d54[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6b3d4c]
+    _asm movsx ecx, word ptr DAT_006b3d4c[ecx*4]
     _asm add eax, ecx
     goto done;
   case 5:
@@ -113,30 +113,30 @@ int FUN_0041de80(undefined4 param_1,int param_2)
     _asm mov ecx, eax
     _asm lea eax, [eax + eax*8]
     _asm lea eax, [ecx + eax*2]
-    _asm movsx eax, word ptr [eax*4 + 0x6ac4fe]
+    _asm movsx eax, word ptr DAT_006ac4fe[eax*4]
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ac500]
+    _asm movsx ecx, word ptr DAT_006ac500[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ac502]
+    _asm movsx ecx, word ptr DAT_006ac502[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ac504]
+    _asm movsx ecx, word ptr DAT_006ac504[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ac4fc]
+    _asm movsx ecx, word ptr DAT_006ac4fc[ecx*4]
     _asm add eax, ecx
     goto done;
   case 6:
@@ -145,30 +145,30 @@ int FUN_0041de80(undefined4 param_1,int param_2)
     _asm mov ecx, eax
     _asm lea eax, [eax + eax*8]
     _asm lea eax, [ecx + eax*2]
-    _asm movsx eax, word ptr [eax*4 + 0x6ad16e]
+    _asm movsx eax, word ptr DAT_006ad16e[eax*4]
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ad170]
+    _asm movsx ecx, word ptr DAT_006ad170[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ad172]
+    _asm movsx ecx, word ptr DAT_006ad172[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ad174]
+    _asm movsx ecx, word ptr DAT_006ad174[ecx*4]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*8]
     _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr [ecx*4 + 0x6ad16c]
+    _asm movsx ecx, word ptr DAT_006ad16c[ecx*4]
     _asm add eax, ecx
     goto done;
   case 7:
@@ -178,34 +178,34 @@ int FUN_0041de80(undefined4 param_1,int param_2)
     _asm lea eax, [eax + eax*4]
     _asm lea eax, [eax + eax*4]
     _asm add eax, ecx
-    _asm movsx eax, word ptr [eax + eax*2 + 0x69d260]
+    _asm movsx eax, word ptr DAT_0069d260[eax + eax*2]
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm add ecx, edx
-    _asm movsx ecx, word ptr [ecx + ecx*2 + 0x69d262]
+    _asm movsx ecx, word ptr DAT_0069d262[ecx + ecx*2]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm add ecx, edx
-    _asm movsx ecx, word ptr [ecx + ecx*2 + 0x69d264]
+    _asm movsx ecx, word ptr DAT_0069d264[ecx + ecx*2]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm add ecx, edx
-    _asm movsx ecx, word ptr [ecx + ecx*2 + 0x69d266]
+    _asm movsx ecx, word ptr DAT_0069d266[ecx + ecx*2]
     _asm add eax, ecx
     _asm mov ecx, dword ptr [ebp - 4]
     _asm mov edx, ecx
     _asm lea ecx, [ecx + ecx*4]
     _asm lea ecx, [ecx + ecx*4]
     _asm add ecx, edx
-    _asm movsx ecx, word ptr [ecx + ecx*2 + 0x69d25e]
+    _asm movsx ecx, word ptr DAT_0069d25e[ecx + ecx*2]
     _asm add eax, ecx
     goto done;
   }

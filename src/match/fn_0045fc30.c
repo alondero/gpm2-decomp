@@ -147,7 +147,7 @@ undefined4 FUN_0045fc30(int param_1,int param_2,int param_3,int param_4)
     _asm shl edx, 4
     _asm add ecx, edx
     _asm mov edx, dword ptr [ebp - 0xd4]
-    _asm mov byte ptr [ecx + edx + 0x6b4809], al
+    _asm mov byte ptr DAT_006b4809[ecx + edx], al
   }
   (&DAT_006b480d)[param_4 * 0x90 + param_3 * 0x1b0] = *(byte *)(f.base + 0x8d);
   *(undefined2 *)(&DAT_006b47f2 + param_4 * 0x90 + param_3 * 0x1b0) = *(undefined2 *)(f.base + 0x72);

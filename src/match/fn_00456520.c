@@ -105,7 +105,7 @@ void FUN_00456520(int param_1,int param_2)
   _asm add eax, dword ptr [ebp + 8]
   _asm mov ecx, dword ptr DAT_0069c99c
   _asm shl ecx, 4
-  _asm mov al, byte ptr [eax + ecx + 0x69f16c]
+  _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
   _asm and eax, 0xff
   _asm mov dword ptr [ebp - 0x64], eax
   if (f.uVar1 != 0x10) {

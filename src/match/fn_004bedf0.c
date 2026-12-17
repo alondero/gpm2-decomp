@@ -131,7 +131,7 @@ void FUN_004bedf0(void)
         _asm shl edx, 4
         _asm lea ecx, [edx + ecx*4]
         _asm mov edx, dword ptr [ebp - 0x50]
-        _asm mov byte ptr [ecx + edx + 0x69f16c], al
+        _asm mov byte ptr DAT_0069f16c[ecx + edx], al
       }
     }
     for (f.selector = 0; f.selector < 0x4e; f.selector = f.selector + 1) {
@@ -145,7 +145,7 @@ void FUN_004bedf0(void)
         _asm lea eax, [eax + eax*4]
         _asm lea eax, [eax + eax*4]
         _asm sub eax, ecx
-        _asm mov al, byte ptr [eax + 0x6adb22]
+        _asm mov al, byte ptr DAT_006adb22[eax]
         _asm and eax, 0xff
         _asm inc eax
         _asm xor ecx, ecx
