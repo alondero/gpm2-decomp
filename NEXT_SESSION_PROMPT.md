@@ -2,10 +2,10 @@
 
 Read `docs/MATCHING.md`; check `python tools/match.py status`, `python tools/match.py next --closest`, and `python tools/match.py next --resume`.
 
-Baseline: 1,753/2,277 functions and 554,357/1,262,784 bytes (43.90%) are byte-exact. About 77,035 more exact bytes are needed for 50%.
+Baseline: 1,759/2,277 functions and 558,105/1,262,784 bytes (44.20%) are byte-exact. About 73,287 more exact bytes are needed for 50%.
 
-Best next steps: finish large starters `FUN_004aa220` (2,917 bytes, parked), `FUN_0051ae30` (2,645), `FUN_00482880` (3,752), `FUN_004df870` (3,336), `FUN_0044eb90` (2,087), or the 13.8 KB `FUN_004972e0` partial. Smaller close starters include `FUN_00431000`, `FUN_004c8680`, `FUN_00509780` and `FUN_0047a5e0`.
+Best next steps: finish parked `FUN_0047aad0` (1,323 bytes), `FUN_004aa220` (2,917), then create/work `FUN_0051ae30` (2,645), `FUN_00482880` (3,752), `FUN_00510680` (2,903), or the 13.8 KB `FUN_004972e0` partial. Smaller close starters include `FUN_00509780`, `FUN_0050b460` and `FUN_004c32f0`.
 
-Useful new lessons: Ghidra pseudo-arrays may include a scalar at index zero and should not be reordered; fixed drawing coordinates can be real ordered frame slots even when compile-time constants.
+Useful new lessons: values pushed before nested helper calls can be additional outer variadic arguments; use one base-plus-offset record pointer for relative fields; bitwise zero composites and explicit stride factoring can stop unwanted multiplication commutation.
 
 Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html`, replace this file, commit and push.
