@@ -88,10 +88,7 @@ void FUN_004ecb70(void)
   f.index = (uint)DAT_005b0ae0;
   f.unused = 0;
   FUN_00412760();
-  while (f.ypos < 0x168) {
-    _asm mov eax, dword ptr [ebp - 0x44]
-    _asm cmp dword ptr DAT_0069c994, eax
-    _asm jle LAB_004ecdd8
+  while ((f.ypos < 0x168) && ((int)f.index < ((int)DAT_0069c994 + 0))) {
     if ((uint)*(byte *)(DAT_005b0bd0[f.index] + 0xb) == 2) {
       f.text[0] = '\0';
     }

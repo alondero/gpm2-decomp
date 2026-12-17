@@ -137,13 +137,7 @@ void FUN_004ea8e0(void)
       f.pointer = (int)(&DAT_006b1620 + (char)(&DAT_007161aa)[f.index] * 0x15);
     }
     else {
-      _asm mov eax, dword ptr [ebp - 0xa0]
-      _asm movsx eax, byte ptr DAT_007161aa[eax]
-      _asm neg eax
-      _asm lea eax, [eax*4 - 4]
-      _asm lea eax, [eax + eax*4]
-      _asm add eax, offset DAT_006b3940
-      _asm mov dword ptr [ebp - 0xc4], eax
+      f.pointer = (int)(&DAT_006b3940 + (-(char)(&DAT_007161aa)[f.index] - 1) * 0x14);
     }
     sprintf(f.text,&DAT_0071b114,f.pointer);
     FUN_004039a0((int)f.text,0x106,f.y,0);

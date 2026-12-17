@@ -82,13 +82,11 @@ void FUN_0049fa30(void)
     f.row_count = 6;
   }
   DAT_006dd4f8 = 10;
-  _asm jmp row_loop_test
+  goto row_loop_test;
 row_loop_increment:
   f.row = f.row + 1;
 row_loop_test:
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm cmp dword ptr [ebp - 8], eax
-  _asm jle row_loop_done
+  if (f.row < (f.row_count + 0)) {
   {
     f.y = f.y + 0xf;
     f.car = FUN_004a0a20(f.row);
@@ -111,7 +109,8 @@ row_loop_test:
     }
     FUN_004037b0(f.row + 1,0x21,f.y,0);
   }
-  _asm jmp row_loop_increment
+  goto row_loop_increment;
+  }
 row_loop_done:
   LoadStringA(DAT_006f7348,0x1c04,&DAT_006dace0,0xff);
   f.final_measure = (int)&DAT_006dace0;

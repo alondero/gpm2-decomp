@@ -124,10 +124,7 @@ void FUN_00440210(int param_1)
   if (DAT_0069c998 != 5) {
     FUN_004066f0(0,DAT_006e8eec + 0xc5,0x50,DAT_006e8eec + 300,f.count * f.step + 0x4a);
   }
-  for (f.row = 0;; f.row = f.row + 1) {
-    _asm mov eax, dword ptr [ebp - 0x40]
-    _asm cmp dword ptr [ebp - 0x10], eax
-    _asm jle LOOP0_DONE
+  for (f.row = 0; f.row < (f.count + 0); f.row = f.row + 1) {
     f.height = 0xf;
     switch(DAT_0069c998) {
     case 1:
@@ -158,10 +155,7 @@ void FUN_00440210(int param_1)
   }
 LOOP0_DONE:
   if (DAT_0069c998 == 5) {
-    for (f.row = 0;; f.row = f.row + 1) {
-      _asm mov eax, dword ptr [ebp - 0x40]
-      _asm cmp dword ptr [ebp - 0x10], eax
-      _asm jle LOOP1_DONE
+    for (f.row = 0; f.row < (f.count + 0); f.row = f.row + 1) {
       FUN_00405f00(1,&DAT_0071714c,0x19a,(f.step | 0) * f.row + 0x2b,2,0x2d,0xe,0,0x10);
       FUN_00405f00(2,&DAT_00717150,0x1fe,(f.step | 0) * f.row + 0x2b,2,0x3d,0xe,0,8);
     }
@@ -169,10 +163,7 @@ LOOP1_DONE:
     ;
   }
   else {
-    for (f.row = 0;; f.row = f.row + 1) {
-      _asm mov eax, dword ptr [ebp - 0x40]
-      _asm cmp dword ptr [ebp - 0x10], eax
-      _asm jle LOOP2_DONE
+    for (f.row = 0; f.row < (f.count + 0); f.row = f.row + 1) {
       FUN_00405f00(1,&DAT_00717154,0x136,(f.step | 0) * f.row + 0x2b,2,0x2d,0xe,0,0x10);
       FUN_00405f00(2,&DAT_00717158,0x19a,(f.step | 0) * f.row + 0x2b,2,0x3d,0xe,0,8);
     }

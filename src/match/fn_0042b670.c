@@ -174,16 +174,7 @@ void FUN_0042b670(void)
       frame.values[0xc] = (rand() * 0x1e) / 0x7fff + 0x1e;
     } while ((&DAT_006adb50)[frame.values[0xc] * 0xae] != '\0');
     frame.random = (rand() * 6) / 0x7fff;
-    _asm mov eax, dword ptr [ebp - 0x180]
-    _asm cmp eax, 7
-    _asm jl random_upper_clamp_done
-    _asm mov eax, 7
-random_upper_clamp_done:
-    _asm cmp eax, 1
-    _asm jg random_lower_clamp_done
-    _asm mov eax, 1
-random_lower_clamp_done:
-    _asm mov dword ptr [ebp - 0x180], eax
+    frame.random = (frame.random < 7 ? frame.random : 7) > 1 ? (frame.random < 7 ? frame.random : 7) : 1;
     (&DAT_006adb50)[frame.values[0xc] * 0xae] = 1;
     *(int *)(&DAT_006adb4c + frame.values[0xc] * 0xae) = frame.random * 500000;
     *(undefined4 *)(&DAT_006adb38 + frame.values[0xc] * 0xae) = 0;

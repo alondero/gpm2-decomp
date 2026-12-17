@@ -2,17 +2,17 @@
 
 Read `docs/MATCHING.md` (start, "Scaffolds", "Whole-program relink check") and run `python tools/match.py status`.
 
-Baseline (2026-12-17): **decompiled to C 1,676/2,277 functions, 468,960/1,262,784 bytes (37.14%)** — the headline. Rebuildable (exact C or scaffold): 2,277/2,277, 100%.
+Current checkpoint: **decompiled to C 1,694/2,277 functions, 501,472/1,262,784 bytes (39.71%)**. Rebuildable: 2,277/2,277, 100%.
 
 What changed last session:
 
-- `python tools/relink.py --strict` now links all 2,277 exact-C/scaffold game objects in oracle address order with the original Visual C++ 2.0 linker and reproduces the whole `.text` section byte for byte. The regression test is `tests/test_relink.py`.
-- The harness merges functions into batches because the 1994 linker/library manager fail internally around a hundred separate objects. It carries relocations, canonicalises C/assembly symbol spelling and stdcall decoration, retargets compiler-private literals, and checks the entry point/section layout.
-- This is a scaffolded link, not finished data/runtime reconstruction: `.bss`/`.rdata`/`.data`, `.idata` and the post-game `.text` tail are generated locally in `build/relink/` from oracle bytes with linker symbols at oracle addresses. They are never committed.
+- Eighteen byte-exact pinned files became clean C, adding 32,512 headline bytes. Useful patterns: restore hidden ordinary `for` loops; use `(x + 0)` or composite-zero operands for comparison load order; use positive guards; an empty `else` can preserve the compiler's dead jump.
+- Experimental edits to seven previously exact pinned files were backed up in `build/experiment-backup/` and the exact versions restored. Do not commit those backups.
+- `src/match/fn_004bc6b0.c` is an uncommitted 10,045-byte Ghidra starter at 59.0% byte score / about 80.5% masked closeness. It is highly repetitive; use `python tools/match.py lines 0x004bc6b0` and fix repeated patterns rather than individual instructions.
 
 Best next steps, in order:
 
-1. **Link-stage hardening.** Replace the oracle-derived data scaffold with reconstructed initialised data (ordering, alignment, relocations); then replace `.idata` and the runtime/import tail with real import-library and C runtime objects. Use `tools/tu_boundaries.py`, `src/match/types.tsv`, the linker map and `build/relink/report.json` as evidence.
-2. **C replacement.** `python tools/match.py next --closest` and `next --resume`. The 116 `src/match/` files that pin statements with `_asm` are mostly C already: replace the pins. After each batch, `python tools/relink.py --strict` is the whole-program regression check.
-
-Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html` (`python tools/match.py status --progress-html`), replace this file, commit and push.
+1. Continue large high-scoring starters: `0x004bc6b0` (10,045 bytes), `0x00465ab0` (8,668), `0x00528d40` (6,744), `0x00438bd0` (5,753), `0x004134c0` (4,224). These are the realistic path toward 45%.
+2. Solve `fn_0051c460` (6,723 bytes, currently exact only because of assembly pins). Its first arithmetic block is close: all-multiplication terms match, but the oracle evaluates minutes, centiseconds, seconds, hours in that order. Sort loops remain pinned.
+3. Remove more small pins with the hidden-`for`-loop pattern. `fn_004bc0b0` (1,527 bytes) has three such loops; mapping is staff counter `f.local_1c` and allocation condition `f.local_14 < f.cVar1`.
+4. Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html`, replace this file, commit and push.

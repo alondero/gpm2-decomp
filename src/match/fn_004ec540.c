@@ -73,48 +73,43 @@ int sprintf();
 void FUN_004ec540(void)
 
 {
-  struct frame {
-    int footer2;
-    int footer1;
-    int index;
-    int width;
-    int y;
-    char text[52];
-    int unused;
-  } f;
+  int dd;
+  int tt;
+  int gg;
+  int ww;
+  int jj;
+  char mm[52];
+  int pp;
   
-  f.y = DAT_005b0b04;
-  f.index = (int)(unsigned char)DAT_005b0ae0;
-  f.unused = 0;
+  jj = DAT_005b0b04;
+  gg = (int)(unsigned char)DAT_005b0ae0;
+  pp = 0;
   FUN_00412760();
-  while (f.y < 0x168) {
-    _asm mov eax, dword ptr [ebp - 0x44]
-    _asm cmp dword ptr DAT_0069c994, eax
-    _asm jle LAB_004ec7bd
-    sprintf(f.text,&DAT_0071b180,*(byte *)(*(int *)(&DAT_005b0b10 + f.index * 4) + 0x38) + 1);
-    FUN_0040d810(f.text,0x34,f.y + 5,10,0,0);
-    FUN_0040d810(f.text,0x32,f.y + 3,0xdc,0,0);
-    if ((*(byte *)(*(int *)(&DAT_005b0b10 + f.index * 4) + 1) < 0xd) &&
-       ((&DAT_0069eb3b)[(uint)*(byte *)(*(int *)(&DAT_005b0b10 + f.index * 4) + 1) * 0xe78] !=
+  while (jj < 0x168 && (DAT_0069c994 + 0) > gg) {
+    sprintf(mm,&DAT_0071b180,*(byte *)(*(int *)(&DAT_005b0b10 + gg * 4) + 0x38) + 1);
+    FUN_0040d810(mm,0x34,jj + 5,10,0,0);
+    FUN_0040d810(mm,0x32,jj + 3,0xdc,0,0);
+    if ((*(byte *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) < 0xd) &&
+       ((&DAT_0069eb3b)[(uint)*(byte *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78] !=
         '\x02')) {
       FUN_004091c0((&DAT_0069eb33)
-                   [(uint)*(byte *)(*(int *)(&DAT_005b0b10 + f.index * 4) + 1) * 0xe78],100,
-                   f.y,0x80,0x1e,DAT_006f7344);
+                   [(uint)*(byte *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78],100,
+                   jj,0x80,0x1e,DAT_006f7344);
     }
-    f.y = f.y + 3;
-    FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + f.index * 4)),0xf2,f.y + 2,10,0,0);
-    if ((&DAT_0069eb3b)[(uint)*(byte *)(*(int *)(&DAT_005b0b10 + f.index * 4) + 1) * 0xe78] ==
+    jj = jj + 3;
+    FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)),0xf2,jj + 2,10,0,0);
+    if ((&DAT_0069eb3b)[(uint)*(byte *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78] ==
         '\x01') {
-      FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + f.index * 4)),0xf0,f.y,0xe0,0,0);
+      FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)),0xf0,jj,0xe0,0,0);
     }
     else {
-      FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + f.index * 4)),0xf0,f.y,0xdc,0,0);
+      FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)),0xf0,jj,0xdc,0,0);
     }
-    sprintf(f.text,&DAT_0071b184,(uint)*(ushort *)(*(int *)(&DAT_005b0b10 + f.index * 4) + 0x3a));
-    FUN_0040d810(f.text,0x21e,f.y + 2,10,0,0);
-    FUN_0040d810(f.text,0x21c,f.y,0xdc,0,0);
-    f.y = f.y + 0x20;
-    f.index = f.index + 1;
+    sprintf(mm,&DAT_0071b184,(uint)*(ushort *)(*(int *)(&DAT_005b0b10 + gg * 4) + 0x3a));
+    FUN_0040d810(mm,0x21e,jj + 2,10,0,0);
+    FUN_0040d810(mm,0x21c,jj,0xdc,0,0);
+    jj = jj + 0x20;
+    gg = gg + 1;
   }
 LAB_004ec7bd:
   DAT_005b0b04 = DAT_005b0b04 - 4;
@@ -135,14 +130,14 @@ LAB_004ec7bd:
     FUN_0044eb90(1,0);
   }
   LoadStringA(DAT_006f7348,0x22fc,&DAT_006dace0,0xff);
-  f.footer1 = (int)&DAT_006dace0;
-  FUN_0040d810(f.footer1,0x16,0x1b,10,0,0);
+  tt = (int)&DAT_006dace0;
+  FUN_0040d810(tt,0x16,0x1b,10,0,0);
   LoadStringA(DAT_006f7348,0x22fc,&DAT_006dace0,0xff);
-  f.footer2 = (int)&DAT_006dace0;
-  f.width = FUN_0040d810(f.footer2,0x13,0x18,0xdc,0,0);
-  sprintf(f.text,&DAT_0071b188,(int)DAT_00716120);
-  FUN_0040d810(f.text,f.width + 9,0x1b,10,0,0);
-  FUN_0040d810(f.text,f.width + 6,0x18,0xe0,0,0);
+  dd = (int)&DAT_006dace0;
+  ww = FUN_0040d810(dd,0x13,0x18,0xdc,0,0);
+  sprintf(mm,&DAT_0071b188,(int)DAT_00716120);
+  FUN_0040d810(mm,ww + 9,0x1b,10,0,0);
+  FUN_0040d810(mm,ww + 6,0x18,0xe0,0,0);
   FUN_0044d6a0(0x13,0x14,0x24e,0x1e);
   FUN_0044d6a0(0x32,0x3c,0x24e,300);
 }

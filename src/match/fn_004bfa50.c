@@ -213,19 +213,10 @@ void FUN_004bfa50(void)
           default:
             break;
           }
-          FUN_0041d4d0(f.local_3c4 + 4,f.local_5a4);
-          _asm cmp eax, 0xe
-          _asm jne choose_fallback
-          rand();
-          _asm add eax, eax
-          _asm mov ecx, 0x7fff
-          _asm cdq
-          _asm idiv ecx
-          _asm test eax, eax
-          _asm jne choose_fallback
-          _asm jmp choose_fallback_done
-          choose_fallback:
-          {
+          if (FUN_0041d4d0(f.local_3c4 + 4,f.local_5a4) == 0xe &&
+              (rand() * 2) / 0x7fff == 0) {
+          }
+          else {
             switch(f.local_3c4) {
             case 0:
               while (FUN_0041d4d0(4,f.auStack_1f4[f.local_3b8]) != 0xe) {
@@ -266,7 +257,6 @@ void FUN_004bfa50(void)
               break;
             }
           }
-          choose_fallback_done:
           f.local_3c8 = (rand() * 3) / 0x7fff;
           if (f.local_3c8 == 0) {
             f.local_3c8 = 1;

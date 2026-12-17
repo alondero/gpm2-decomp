@@ -135,19 +135,7 @@ undefined4 FUN_0045fc30(int param_1,int param_2,int param_3,int param_4)
          *(undefined2 *)(f.base + f.loop * 2 + 0x1c);
   }
   for (f.loop = 0; f.loop < 4; f.loop = f.loop + 1) {
-    _asm mov eax, dword ptr [ebp - 0xd4]
-    _asm mov ecx, dword ptr [ebp - 0xd8]
-    _asm mov al, byte ptr [eax + ecx + 0x89]
-    _asm mov ecx, dword ptr [ebp + 0x10]
-    _asm lea ecx, [ecx + ecx*2]
-    _asm lea ecx, [ecx + ecx*8]
-    _asm shl ecx, 4
-    _asm mov edx, dword ptr [ebp + 0x14]
-    _asm lea edx, [edx + edx*8]
-    _asm shl edx, 4
-    _asm add ecx, edx
-    _asm mov edx, dword ptr [ebp - 0xd4]
-    _asm mov byte ptr DAT_006b4809[ecx + edx], al
+    *((byte *)((int)&DAT_006b4809 + param_4 * 0x90 + param_3 * 0x1b0) + f.loop) = *(byte *)((f.loop | 0) + f.base + 0x89);
   }
   (&DAT_006b480d)[param_4 * 0x90 + param_3 * 0x1b0] = *(byte *)(f.base + 0x8d);
   *(undefined2 *)(&DAT_006b47f2 + param_4 * 0x90 + param_3 * 0x1b0) = *(undefined2 *)(f.base + 0x72);

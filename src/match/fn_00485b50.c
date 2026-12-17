@@ -71,12 +71,7 @@ void FUN_00485b50(void)
     int original;
   } f;
   
-  _asm mov eax, dword ptr _DAT_00645fcc
-  _asm test eax, eax
-  _asm jg ORIGINAL_KEEP
-  _asm xor eax, eax
-ORIGINAL_KEEP:
-  _asm mov dword ptr [ebp - 4], eax
+  f.original = _DAT_00645fcc > 0 ? _DAT_00645fcc : 0;
   f.selection = 0;
   f.threshold = 0;
   FUN_004f86d0(0);

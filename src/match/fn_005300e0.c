@@ -124,14 +124,7 @@ void FUN_005300e0(void)
   DAT_006dd4f8 = 0xb;
   f.record = &DAT_0069cf30;
   DAT_006dd4f8 = 0xb;
-  f.row = 0;
-  goto row_test;
-row_increment:
-  f.row = f.row + 1;
-row_test:
-  _asm movsx eax, word ptr DAT_0069d23c
-  _asm cmp eax, dword ptr [ebp - 0x70]
-  _asm jle row_done
+  for (f.row = 0; f.row < ((int)DAT_0069d23c + 0); f.row = f.row + 1) {
     f.x = f.row < 0xd ? 7 : 0x145;
     f.ycalc = f.row < 0xd ? f.row << 4 : (f.row - 0xd) << 4;
     f.y = f.ycalc + 0x98;
@@ -146,7 +139,8 @@ row_test:
     sprintf(f.text,&DAT_0071c790,(int)*(short *)(f.record + 0xe));
     FUN_004039a0(f.text,f.x + 0x11f,f.y,0);
     f.record = f.record + 0x1a;
-  goto row_increment;
+  }
+
 row_done:
   ;
 }

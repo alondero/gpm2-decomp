@@ -75,7 +75,7 @@ void FUN_00535510(int param_1,char *param_2,int param_3)
     if (FUN_00535760(param_1,*(int *)(local_4 + 2),(int)param_2,param_3) != 0) {
       return;
     }
-    _asm jmp LAB_00535666
+    break;
   }
 LAB_00535666:
   DAT_0054cf90[DAT_0054cb58] = param_3;

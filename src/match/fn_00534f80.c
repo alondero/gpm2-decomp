@@ -73,10 +73,9 @@ void FUN_00534f80(HWND param_1,undefined4 param_2,int param_3)
 {
   char local_84 [128];
   
-  _asm cmp dword ptr [ebp + 0x10], 0
-  _asm jne LAB_00534f9b
-  _asm jmp LAB_005351d1
-LAB_00534f9b:
+  if (param_3 == 0) {
+  }
+  else {
     switch(param_3) {
     case 0x4000:
       strcpy(local_84,s_DMLERR_ADVACKTIMEOUT_0071c908);
@@ -134,10 +133,10 @@ LAB_00534f9b:
       break;
     default:
       strcpy(local_84,&DAT_0071ca98);
-      _asm jmp LAB_005351bc
+      break;
     }
-LAB_005351bc:
     MessageBoxA(param_1,local_84,s_Grand_Prix_Manager_2_00715030,0);
+  }
 LAB_005351d1:
     ;
 }

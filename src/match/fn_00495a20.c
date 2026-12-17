@@ -327,16 +327,7 @@ LAB_00495e91:
     }
     return;
   }
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm mov ecx, eax
-  _asm shl eax, 9
-  _asm add eax, ecx
-  _asm add eax, ecx
-  _asm lea eax, [eax + eax*2]
-  _asm mov ecx, DAT_00638ba8
-  _asm movsx eax, word ptr [eax + ecx + 0x578]
-  _asm cmp eax, DAT_0068ec62
-  _asm jl function_end
+  if (*(short *)(param_1 * 0x606 + 0x578 + DAT_00638ba8) >= DAT_0068ec62) {
     *(short *)(param_1 * 0x606 + DAT_00638ba8) = (short)f.local_a0;
     *(short *)(param_1 * 0x606 + 2 + DAT_00638ba8) = (short)f.local_a4;
     f.local_a0 = (int)(&DAT_0068ec6a)[(DAT_0068ec62 + -1) * 7] + -4;
@@ -408,6 +399,6 @@ LAB_00496fcd:
       FUN_005329d0(1,param_1,0x70,(int)*(short *)(param_1 * 0x606 + 6 + DAT_00638ba8),
                    *(undefined1 *)(param_1 * 0x606 + 0x514 + DAT_00638ba8));
     }
-  return;
-function_end:;
+    return;
+  }
 }

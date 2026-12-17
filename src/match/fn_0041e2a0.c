@@ -172,13 +172,9 @@ void FUN_0041e2a0(void)
       if (f.value2 < f.min2) {
         f.min2 = f.value2;
       }
-      _asm mov eax, dword ptr [ebp - 0x18]
-      _asm cmp dword ptr [ebp - 0x28], eax
-      _asm jge MAX2_DONE
-      _asm mov eax, dword ptr [ebp - 0x18]
-      _asm mov dword ptr [ebp - 0x28], eax
-MAX2_DONE:
-      ;
+      if ((f.max2 + 0) < f.value2) {
+        f.max2 = f.value2;
+      }
     }
     (&DAT_006b7430)[f.out] = f.min1;
     f.out++;

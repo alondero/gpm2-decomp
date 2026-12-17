@@ -347,10 +347,7 @@ void FUN_004e3510(void)
     case 8:
     case 9:
       f.iVar3 = FUN_004417d0(DAT_0069c994,f.switchi + -7) + -1;
-      _asm cmp f.iVar3, 0
-      _asm jge case79_body
-      _asm jmp switch_loop_done
-case79_body:
+      if (f.iVar3 < 0) break;
         LoadStringA(DAT_006f7348,0x22c8,&DAT_006dace0,0xff);
         f.slot17 = &DAT_006dace0;
         sprintf(f.local_bc,f.slot17,FUN_004087b0(f.iVar3),
@@ -396,8 +393,6 @@ case79_body:
       FUN_00450ad0();
       break;
     }
-switch_loop_done:
-    ;
   }
   FUN_004091c0((&DAT_0069eb33)[DAT_0069c994 * 0xe78],0x192,0x30,0x80,0x1e,DAT_006f7344);
 }

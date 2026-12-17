@@ -99,17 +99,17 @@ void FUN_004cc4b0(void)
     if ((&DAT_0069eb3b)[f.local_28c * 0xe78] != '\x02') {
       for (f.local_148 = 0; f.local_148 < 3; f.local_148 = f.local_148 + 1) {
         f.local_150 = FUN_004417d0(f.local_28c,f.local_148);
-        _asm cmp dword ptr [ebp - 0x14c], 0
-        _asm je set_local150_one
-        if ((&DAT_006adb29)[(f.local_150 + -1) * 0xae] != '\0') {
-          f.local_150 = 0;
-          goto join_local150;
+        if (f.local_150 != 0) {
+          if ((&DAT_006adb29)[(f.local_150 + -1) * 0xae] != 0) {
+            f.local_150 = 0;
+          }
+          else {
+          }
         }
-join_local150:
-        goto local150_ready;
-set_local150_one:
-        f.local_150 = 1;
-local150_ready:
+        else {
+          f.local_150 = 1;
+        }
+
         if ((f.local_150 != 0) && (FUN_0042ae40(f.local_28c,f.local_148) != 0)) {
           f.local_14c = FUN_0042aef0(f.local_28c,f.local_148);
           f.local_8 = FUN_0042ae80(f.local_28c,f.local_148);

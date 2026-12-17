@@ -130,13 +130,11 @@ void FUN_0047aad0(void)
     f.y = 0x28;
     do {
       f.scan = 0;
-      _asm jmp scan_test
+      goto scan_test;
 scan_increment:
       f.scan = f.scan + 1;
 scan_test:
-      _asm mov eax, dword ptr [ebp - 0x114]
-      _asm cmp dword ptr [ebp - 0x110], eax
-      _asm jge scan_done
+      if ((f.scan + 0) < f.count) {
       if (f.displayed < 0xb) {
         f.flag = 1;
         if (f.pairs[f.scan * 2 + 1] == f.group) {
@@ -155,7 +153,8 @@ scan_test:
             f.flag = 0;
           }
         }
-        _asm jmp scan_increment
+        goto scan_increment;
+      }
       }
 scan_done:
       f.post = f.group;

@@ -219,22 +219,14 @@ void FUN_0052bd30(void)
     f.xpos = f.xpos + 0x1e;
     FUN_0044e240(f.local_44 + 0x1e,&DAT_0071c5e4,f.xpos,f.consty,1,0,0,f.local_34[f.local_44],0x11);
   }
-  if (DAT_0057b2ee == 0) {
-    FUN_004ab610();
-    _asm test eax, eax
-    _asm jne LAB_0052c2f7
+  if ((DAT_0057b2ee != 0) || (FUN_004ab610() == 0)) {
+    FUN_00450010(FUN_0044ff50(0x1e));
   }
-  FUN_00450010(FUN_0044ff50(0x1e));
 LAB_0052c2f7:
   f.consty = 0x146;
   for (f.local_44 = 0; f.local_44 < 2; f.local_44 = f.local_44 + 1) {
     if (*(short *)(&DAT_0067d9d0 + f.local_44 * 2) != -1) {
-      _asm cmp dword ptr [ebp - 0x40], 1
-      _asm sbb eax, eax
-      _asm and eax, 0xffffff3a
-      _asm add eax, 0x1c2
-      _asm dec eax
-      _asm mov dword ptr [ebp - 0x34], eax
+      f.xpos = ((uint)f.local_44 < 1 ? 252 : 450) - 1;
       FUN_0044e980(f.local_44 + 0x3c,f.xpos,f.consty,0x32,0x1e);
       FUN_0044e980(f.local_44 + 0x3e,f.xpos + 0x3c,f.consty,0x32,0x1e);
       FUN_0044e980(f.local_44 + 0x40,f.xpos + 0x78,f.consty,0x32,0x1e);
