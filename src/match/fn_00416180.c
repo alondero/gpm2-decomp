@@ -1,4 +1,4 @@
-// MATCH: partial (masked 84.0%, 35 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00416180. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -50,7 +50,7 @@ extern unsigned char DAT_006b7575;
 extern unsigned char DAT_006b7588;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
+extern char DAT_006dd4f8;
 extern unsigned int DAT_006e5728;
 extern unsigned char DAT_006e574c;
 extern unsigned int DAT_006f7348;
@@ -64,63 +64,80 @@ int FUN_0044ad40(int param_1,int param_2,uint param_3);
 void FUN_00416180(void)
 
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 uVar4;
-  uint local_20;
-  int local_18;
-  undefined4 local_10 [3];
-  
-  local_18 = 0;
-  local_10[0] = 0xb4;
-  local_10[1] = 0x140;
-  local_10[2] = 0x1cc;
+  struct frame {
+    char *string5;
+    char *string4;
+    char *string3;
+    char *string2;
+    char *string1;
+    int inner;
+    uint team;
+    int outer;
+    int index;
+    int coords [3];
+  } f;
+
+  f.outer = 0;
+  f.team = 0;
+  f.coords[0] = 0xb4;
+  f.coords[1] = 0x140;
+  f.coords[2] = 0x1cc;
   FUN_0044ad40(4,DAT_00715088 + -1,1);
   LoadStringA(DAT_006f7348,0x2203,&DAT_006dace0,0xff);
-  FUN_00406de0(&DAT_006dace0,0x14,0x24,0,0xdc);
+  f.string1 = &DAT_006dace0;
+  FUN_00406de0(f.string1,0x14,0x24,0,0xdc);
   LoadStringA(DAT_006f7348,0x134,&DAT_006dace0,0xff);
-  FUN_00406de0(&DAT_006dace0,0xb4,0x24,0,0xdc);
+  f.string2 = &DAT_006dace0;
+  FUN_00406de0(f.string2,0xb4,0x24,0,0xdc);
   LoadStringA(DAT_006f7348,0x135,&DAT_006dace0,0xff);
-  FUN_00406de0(&DAT_006dace0,0x140,0x24,0,0xdc);
+  f.string3 = &DAT_006dace0;
+  FUN_00406de0(f.string3,0x140,0x24,0,0xdc);
   LoadStringA(DAT_006f7348,0x136,&DAT_006dace0,0xff);
-  FUN_00406de0(&DAT_006dace0,0x1cc,0x24,0,0xdc);
-  for (; local_18 < DAT_00715088 + -4; local_18 = local_18 + 1) {
-    uVar1 = *(uint *)(&DAT_006e574c + (local_18 + 4) * 0x40);
-    if (DAT_006b7588 == uVar1) {
+  f.string4 = &DAT_006dace0;
+  FUN_00406de0(f.string4,0x1cc,0x24,0,0xdc);
+  goto outer_test;
+outer_increment:
+  f.outer++;
+outer_test:
+  _asm mov eax, dword ptr DAT_00715088
+  _asm sub eax, 4
+  _asm cmp eax, f.outer
+  _asm jle outer_done
+    f.team = *(uint *)(&DAT_006e574c + (f.outer + 4) * 0x40);
+    if (DAT_006b7588 == f.team) {
       DAT_006dd4f8 = 'd';
     }
     else {
       DAT_006dd4f8 = -0x24;
     }
-    FUN_00406de0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[uVar1 * 0xe78] * 0x14,0x14,
-                 (&DAT_006e5728)[(local_18 + 4) * 0x10] - DAT_006be744,0,(int)DAT_006dd4f8);
-    for (local_20 = 0; (int)local_20 < 3; local_20 = local_20 + 1) {
-      if ((DAT_006b7575 == local_20) && (DAT_006b7588 == uVar1)) {
+    FUN_00406de0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[f.team * 0xe78] * 0x14,0x14,
+                 (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744,0,(int)DAT_006dd4f8);
+    for (f.inner = 0; f.inner < 3; f.inner++) {
+      if ((DAT_006b7575 == f.inner) && (DAT_006b7588 == f.team)) {
         DAT_006dd4f8 = -0x24;
       }
       else {
-        DAT_006dd4f8 = '\v';
+        DAT_006dd4f8 = '';
       }
-      iVar2 = FUN_004417d0(uVar1,local_20);
-      iVar2 = iVar2 + -1;
-      if (-1 < iVar2) {
-        iVar3 = FUN_0042af30(iVar2);
-        if (iVar3 != 0) {
+      f.index = FUN_004417d0(f.team,f.inner) - 1;
+      if (0 <= f.index) {
+        if (FUN_0042af30(f.index) != 0) {
           DAT_006dd4f8 = -0x20;
         }
       }
-      if (iVar2 < 0) {
-        LoadStringA(DAT_006f7348,0x125c,&DAT_006dace0,0xff);
-        FUN_00406de0(&DAT_006dace0,local_10[local_20],
-                     (&DAT_006e5728)[(local_18 + 4) * 0x10] - DAT_006be744,0,(int)DAT_006dd4f8);
+      if (0 <= f.index) {
+        FUN_00406de0(FUN_004087b0(f.index),f.coords[f.inner],
+                     (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744,0,
+                     (int)DAT_006dd4f8);
       }
       else {
-        uVar4 = FUN_004087b0(iVar2,local_10[local_20],
-                             (&DAT_006e5728)[(local_18 + 4) * 0x10] - DAT_006be744,0,
-                             (int)DAT_006dd4f8);
-        FUN_00406de0(uVar4);
+        LoadStringA(DAT_006f7348,0x125c,&DAT_006dace0,0xff);
+        f.string5 = &DAT_006dace0;
+        FUN_00406de0(f.string5,f.coords[f.inner],
+                     (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744,0,(int)DAT_006dd4f8);
       }
     }
-  }
+  _asm jmp outer_increment
+outer_done:
+  ;
 }
