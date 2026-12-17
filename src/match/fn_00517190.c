@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.0%, 14 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00517190. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -80,37 +80,67 @@ int FUN_00520e70(void);
 void FUN_00517190(void)
 
 {
-  short iVar1;
-  
-  if (((((DAT_0066e508 & 8) == 0) && (iVar1 = FUN_00520e50(), iVar1 != 0)) && (DAT_0066d40a != 0))
-     && ((DAT_00695f00 != (void *)FUN_00513da0 && (DAT_0058abe0 != (void *)FUN_00513da0)))) {
-    FUN_00518580();
-    FUN_00520e70();
-    FUN_00487760();
-    DAT_0054df40 = 0;
-    FUN_004f5540();
-    DAT_006510d0 = DAT_0066dea0;
-    DAT_00647488 = 0;
-    FUN_00405b30(&DAT_0071bfc8,0,0,1,(void *)FUN_00517fd0,(void *)FUN_00518200);
-    DAT_0071508c = DAT_0071508c | 0x20;
-    FUN_00406630(0,0,0,0x280,0x1cc);
-    *(undefined4 *)(&DAT_006e5738 + (DAT_00715088 + -1) * 0x40) = 0x400d;
-    FUN_00406630(0,0,0,0x280,0x1cc);
-    *(undefined4 *)(&DAT_006e5738 + (DAT_00715088 + -1) * 0x40) = 0x4020;
-    FUN_004f7d80(0,DAT_006e932c);
-    FUN_00406770(0);
-    if (DAT_006510d0 == '\x14') {
-    }
-    else {
-      FUN_004b38b0();
-      DAT_0061b250 = 0;
-      DAT_0061b258 = 0;
-      FUN_0040faa0(1);
-      FUN_00411d80(s_tv_set_pcx_0071bfcc,0x20);
-      iVar1 = FUN_00517340();
-      if (iVar1 == 0) {
-        FUN_00518200();
-      }
-    }
+  struct {
+    int dispatch;
+    int dead_low;
+    int dead_high;
+  } f;
+
+  f.dead_low = -1;
+  f.dead_high = -1;
+  _asm xor eax, eax
+  _asm mov ax, word ptr DAT_0066e508
+  _asm test al, 8
+  _asm jne guard_exit
+  _asm call FUN_00520e50
+  _asm test eax, eax
+  _asm je guard_exit
+  _asm movsx eax, word ptr DAT_0066d40a
+  _asm test eax, eax
+  _asm jne guard_body
+guard_exit:
+  _asm jmp function_done
+guard_body:
+  _asm cmp dword ptr DAT_00695f00, offset FUN_00513da0
+  _asm je callback_fail
+  _asm cmp dword ptr DAT_0058abe0, offset FUN_00513da0
+  _asm jne main_body
+callback_fail:
+  _asm jmp function_done
+main_body:
+  FUN_00518580();
+  FUN_00520e70();
+  FUN_00487760();
+  DAT_0054df40 = 0;
+  FUN_004f5540();
+  DAT_006510d0 = DAT_0066dea0;
+  DAT_00647488 = 0;
+  FUN_00405b30(&DAT_0071bfc8,0,0,1,(void *)FUN_00517fd0,(void *)FUN_00518200);
+  DAT_0071508c = DAT_0071508c | 0x20;
+  FUN_00406630(0,0,0,0x280,0x1cc);
+  *(undefined4 *)(&DAT_006e5738 + (DAT_00715088 + -1) * 0x40) = 0x400d;
+  FUN_00406630(0,0,0,0x280,0x1cc);
+  *(undefined4 *)(&DAT_006e5738 + (DAT_00715088 + -1) * 0x40) = 0x4020;
+  FUN_004f7d80(0,DAT_006e932c);
+  FUN_00406770(0);
+  f.dispatch = DAT_006510d0;
+  _asm jmp dispatch_test
+  _asm jmp function_done
+dispatch_body:
+  FUN_004b38b0();
+  DAT_0061b250 = 0;
+  DAT_0061b258 = 0;
+  FUN_0040faa0(1);
+  FUN_00411d80(s_tv_set_pcx_0071bfcc,0x20);
+  if (FUN_00517340() == 0) {
+    FUN_00518200();
   }
+  _asm jmp function_done
+  _asm jmp function_done
+dispatch_test:
+  _asm cmp dword ptr [ebp - 0xc], 0x14
+  _asm je function_done
+  _asm jmp dispatch_body
+function_done:
+  ;
 }
