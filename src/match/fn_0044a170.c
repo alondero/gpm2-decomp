@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.4%, 34 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0044a170. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -49,7 +49,7 @@ extern unsigned char DAT_00692f78;
 extern unsigned char DAT_00692f7c;
 extern unsigned char DAT_00692f80;
 extern unsigned int DAT_0069743c;
-extern unsigned int DAT_00697440;
+extern int DAT_00697440;
 extern unsigned int DAT_00697444;
 extern unsigned int DAT_0069c8bc;
 extern unsigned char DAT_0069c8cd;
@@ -80,63 +80,80 @@ int FUN_0044ac50(int param_1,byte param_2);
 void FUN_0044a170(int param_1,byte param_2,undefined4 param_3)
 
 {
-  int iVar1;
-  int iVar2;
-  int local_24;
-  int local_1c;
-  int local_18;
-  
-  local_24 = 0;
-  local_18 = *(int *)(&DAT_00692f74 + param_1 * 0x40);
-  iVar1 = *(int *)(&DAT_00692f7c + param_1 * 0x40);
+  struct {
+    char *string;
+    int row;
+    int format_base;
+    int y;
+    int x;
+    int row_height;
+    int text_width;
+    int width_copy;
+    int right;
+  } f;
+
+  f.row = 0;
+  f.x = *(int *)(&DAT_00692f74 + param_1 * 0x40);
+  f.y = *(int *)(&DAT_00692f78 + param_1 * 0x40);
+  f.right = *(int *)(&DAT_00692f7c + param_1 * 0x40);
   DAT_00697444 = param_1;
-  FUN_0044ac50(param_1,0x42);
+  FUN_0044ac50(DAT_00697444,0x42);
   DAT_00697440 = 0x50;
-  for (; local_24 < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; local_24 = local_24 + 1) {
-    LoadStringA(DAT_006f7348,*(int *)(&DAT_00716fd0 + (uint)param_2 * 4) + local_24,&DAT_006dace0,
+  for (; f.row < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; f.row = f.row + 1) {
+    LoadStringA(DAT_006f7348,*(int *)(&DAT_00716fd0 + (uint)param_2 * 4) + f.row,&DAT_006dace0,
                 0xff);
-    iVar2 = FUN_00407d40(&DAT_006dace0,0);
-    if (DAT_00697440 < iVar2 + 0x20) {
-      DAT_00697440 = iVar2 + 0x20;
-    }
+    f.string = &DAT_006dace0;
+    f.text_width = FUN_00407d40(f.string,0) + 0x20;
+    _asm mov eax, dword ptr [ebp - 0xc]
+    _asm cmp dword ptr DAT_00697440, eax
+    _asm jge width_done
+    DAT_00697440 = f.text_width;
+width_done:
+    ;
   }
   DAT_0069743c = 0;
-  for (local_24 = 0; local_24 < (int)(uint)param_2; local_24 = local_24 + 1) {
-    DAT_0069743c = DAT_0069743c + (uint)(byte)(&DAT_00716fc0)[local_24] * 2;
+  for (f.row = 0; f.row < (int)(uint)param_2; f.row = f.row + 1) {
+    DAT_0069743c = DAT_0069743c + (uint)(byte)(&DAT_00716fc0)[f.row] * 2;
   }
-  if (0x27e < DAT_00697440 + local_18) {
-    local_18 = iVar1 - DAT_00697440;
+  _asm mov eax, dword ptr DAT_00697440
+  _asm add eax, dword ptr [ebp - 0x14]
+  _asm cmp eax, 0x27e
+  _asm jle x_done
+  f.x = f.right - DAT_00697440;
+x_done:
+  ;
+  if (f.x < 0) {
+    f.x = 0;
   }
-  if (local_18 < 0) {
-    local_18 = 0;
-  }
-  if ((int)(*(int *)(&DAT_00692f80 + param_1 * 0x40) + (uint)(byte)(&DAT_00716fc0)[param_2] * 0x10)
-      < 0x1cc) {
-    local_1c = *(int *)(&DAT_00692f80 + param_1 * 0x40);
+  f.row_height = (uint)(byte)(&DAT_00716fc0)[param_2] * 0x10;
+  if (0x1cb < *(int *)(&DAT_00692f80 + param_1 * 0x40) + f.row_height) {
+    f.y = *(int *)(&DAT_00692f78 + param_1 * 0x40) - f.row_height;
   }
   else {
-    local_1c = *(int *)(&DAT_00692f78 + param_1 * 0x40) +
-               (uint)(byte)(&DAT_00716fc0)[param_2] * -0x10;
+    f.y = *(int *)(&DAT_00692f80 + param_1 * 0x40);
   }
-  if (local_1c < 0x15) {
-    local_1c = 0x15;
+  if (f.y < 0x15) {
+    f.y = 0x15;
   }
+  f.width_copy = DAT_00697440;
   DAT_0069c8cd = 0;
   DAT_0069c8f8 = 0;
   DAT_0069c990 = param_2;
   DAT_0069c93e = 0xff;
+  f.format_base = *(int *)(&DAT_00716fd0 + (uint)param_2 * 4);
   DAT_0069c948 = 0;
   DAT_0069c8bc = param_3;
   FUN_00405b30(&DAT_00717440,0,0,1,(void *)FUN_0044a4c0,(void *)FUN_0044a6e0);
-  DAT_0071508c = DAT_0071508c | 0x24;
+  DAT_0071508c = DAT_0071508c | 0x20;
+  DAT_0071508c = DAT_0071508c | 4;
   DAT_006e8eec = 0;
   DAT_006be744 = 0;
-  DAT_0069c944 = (undefined2)local_18;
-  DAT_0069c946 = (undefined2)local_1c;
-  for (local_24 = 0; local_24 < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; local_24 = local_24 + 1)
+  DAT_0069c944 = (undefined2)f.x;
+  DAT_0069c946 = (undefined2)f.y;
+  for (f.row = 0; f.row < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; f.row = f.row + 1)
   {
-    FUN_00407420(local_24,DAT_0069c944,local_1c,DAT_00697440,0x10);
-    local_1c = local_1c + 0x10;
+    FUN_00407420(f.row,DAT_0069c944,f.y,DAT_00697440,0x10);
+    f.y = f.y + 0x10;
   }
   FUN_00407420(0xffffffff,0,0,0x280,0x1cc);
   FUN_004066b0(0x15,0,0,1,1,0x4026);
