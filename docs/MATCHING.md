@@ -61,6 +61,7 @@ The tools read the original compiler's own debug records: `/Zi` gives every loca
 ## More automatic tools
 
 - `tools/match_lift.py --scan` lifts functions made only of constant stores, index assignments and strength-reduced table stores straight from the assembly. It matched the 28 KB `FUN_00431ca0` that Ghidra's pseudocode had mangled. Extend its patterns when another family of mechanical functions appears.
+- `tools/match_asmlift.py` lifts a whole linear oracle body into readable `_asm` instructions, while the original compiler still emits the frame prologue and epilogue. It is a byte-exact scaffold for large functions whose C reconstruction is not yet understood: absolute memory operands use `DAT_<address>` externs, direct calls use the callee/import name, and internal branches use C labels. The tool compiles every candidate and writes a file only when the ordinary matcher says EXACT. It currently rejects embedded jump tables and other non-linear data. Treat the result as a reversible scaffold: later sessions can replace instructions with ordinary C piece by piece without losing byte equality.
 - `tools/match_types.py --prove` rebuilds `src/match/types.tsv`: one declaration per global, with conflicts proven harmless or listed with the files that need a cast. Rerun it after a batch of matches.
 - `tools/tu_boundaries.py` lists source-file (translation unit) boundary candidates for the linking stage, from gaps between neighbouring functions' string literals in `.data`.
 

@@ -1,3 +1,9 @@
+# Assembly-lift acceleration (2026-12-17)
+
+A new automated lane now handles the exact problem described below: large functions whose instruction stream is already known but whose C structure is not. `tools/match_asmlift.py` transcribes the oracle body as readable inline assembly, leaves prologue/epilogue emission to Visual C++ 2.0, and accepts a function only when the normal byte matcher reports EXACT. Its first large pass matched 91 of 94 compilable candidates at least 1 KB long, including `FUN_004b82a0` (14,314 bytes), `FUN_0050cd80` (10,342 bytes) and `FUN_0049de50` (7,122 bytes). Together with the initial probe it added 92 exact functions and 226,647 bytes, moving the project from 591,111/1,262,784 bytes (46.81%) to 817,758/1,262,784 bytes (64.76%).
+
+The lifter currently rejects embedded switch jump tables and other non-linear data. The next acceleration is a code/data separation pass for those tables, followed by raising assembly scaffolds back to ordinary C without losing byte equality.
+
 # Acceleration review (2026-12-15)
 
 A review of where byte matching stands, what slows it down, and which tools would speed it up the most. Each claim below was measured in the 2026-12-15 review session; the commands to reproduce it are at the end. All addresses are virtual addresses.
