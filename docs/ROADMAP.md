@@ -73,7 +73,7 @@ Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` tra
 - Toolchain identified from the executable: Visual C++ 2.0, debug configuration, optimisation off. Confirm the exact compiler version and flags with the first EXACT function.
 - Stage 1 (active): match the 2,277 game functions (1,262,784 bytes) one by one in `src/match/`. Measure with the "decompiled to C" line of `python tools/match.py status`.
 - Scaffolds (done 2026-12-17): every function without exact C has a byte- and relocation-exact assembly scaffold in `src/scaffold/`, so the "rebuildable" line is 100%. Scaffolds are replaced by C one function at a time.
-- Stage 2 (unblocked by the scaffolds): reproduce initialised data and link order, then link the whole image with the original linker (`toolchain/msvc20/BIN/link.exe`, version 2.50, as in the oracle header). A relinked image becomes a whole-program check for every later C replacement.
+- Stage 2 (in progress): `python tools/relink.py --strict` now links all 2,277 exact-C/scaffold function objects in oracle order with the original linker (`toolchain/msvc20/BIN/link.exe`, version 2.50, as in the oracle header) and reproduces the whole `.text` section byte for byte. The run still uses local oracle-derived scaffolds for initialised data, `.idata` and the post-game runtime/import tail; replacing those with reconstructed data, import-library and C runtime inputs is the remaining link-stage work. The relink is a whole-program check for every later C replacement.
 
 ### M8 — modern port
 

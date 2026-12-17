@@ -82,6 +82,18 @@ Scaffolds stay out of `src/match/`, so C work and scaffolds never overwrite each
 
 `tools/match_asmlift.py` is the older inline-assembly lifter (linear functions with the standard frame only). Its `--fix-relocations` mode rewrites hard-coded addresses in `_asm` lines of `src/match/` sources as symbols.
 
+## Whole-program relink check
+
+Run the oracle-order link harness with:
+
+```
+python tools/relink.py --strict
+```
+
+The harness chooses exact C first and a scaffold otherwise for all 2,277 game functions, merges their objects in oracle address order, carries their relocations into the merged objects, links them with the original Visual C++ 2.0 linker, and compares `.text` with `GPM2/GPM2.EXE`. Objects are merged in batches because the 1994 linker and library manager fail internally when given roughly a hundred or more separate objects.
+
+A green run proves the object order, 16-byte function alignment, relocation transport and cross-object symbol resolution for every game object. It is not yet proof that data, imports or the C runtime have been reconstructed: the current harness generates `.bss`/`.rdata`/`.data`, `.idata` and the post-game `.text` tail as local byte-exact scaffolds copied from the oracle, then places real linker symbols at their oracle addresses. Those scaffolds stay in `build/relink/` and are never committed. Replacing them with reconstructed initialized data, import-library contributions and C runtime objects is the remaining link-stage work.
+
 ## Naming rules
 
 The matcher finds addresses in names, so no shared table has to be edited.
