@@ -1,4 +1,4 @@
-// MATCH: todo
+// MATCH: exact
 // Oracle function at virtual address 0x0040a980. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -62,67 +62,87 @@ int FUN_0040ae50(int param_1);
 void FUN_0040a980(int param_1,int param_2,int param_3,undefined4 param_4,char *param_5)
 
 {
-  int iVar1;
-  char local_58;
-  int local_50;
-  char local_4c [52];
-  int local_18;
-  char *local_14;
-  int local_10;
-  int local_c;
-  int local_8;
+  struct frame {
+    char current;
+    int xbase;
+    int xcursor;
+    char text[52];
+    int box;
+    char *cursor;
+    int ybase;
+    int width;
+    int length;
+  } f;
   
-  local_14 = param_5;
-  local_10 = param_2 + 8;
-  local_8 = 0;
+  f.cursor = param_5;
+  f.xbase = param_1 + 10;
+  f.ybase = param_2 + 8;
+  f.length = 0;
   FUN_0040ada0(param_1,param_2,param_3 * 0x10 + param_1 + 0x14,param_2 + 200);
   DAT_006dd4f8 = 10;
   DAT_006b9554 = 0;
-  for (local_18 = 0; local_18 < 0xf; local_18 = local_18 + 1) {
-    *(undefined4 *)(&DAT_00713d50 + local_18 * 0x14) = 0;
-    *(undefined4 *)(&DAT_00713d54 + local_18 * 0x14) = 0;
-    *(undefined4 *)(&DAT_00713d58 + local_18 * 0x14) = 0;
-    *(undefined4 *)(&DAT_00713d5c + local_18 * 0x14) = 0;
+  for (f.box = 0; f.box < 0xf; f.box = f.box + 1) {
+    *(undefined4 *)(&DAT_00713d50 + f.box * 0x14) = 0;
+    *(undefined4 *)(&DAT_00713d54 + f.box * 0x14) = 0;
+    *(undefined4 *)(&DAT_00713d58 + f.box * 0x14) = 0;
+    *(undefined4 *)(&DAT_00713d5c + f.box * 0x14) = 0;
   }
   FUN_00404f90(param_1,param_2,param_3,param_4);
-  param_2 = local_10;
-  local_18 = 0;
-  while (*local_14 != '@') {
-    if (*local_14 == '~') {
-      FUN_00405150(param_1,param_2 + -1,param_3);
-      param_2 = param_2 + 10;
-      local_14 = local_14 + 2;
-    }
-    else if (*local_14 == '\0') {
-      local_14 = local_14 + 1;
-    }
-    else {
-      *(int *)(&DAT_00713d50 + local_18 * 0x14) = param_1;
-      *(int *)(&DAT_00713d54 + local_18 * 0x14) = param_2;
-      *(int *)(&DAT_00713d58 + local_18 * 0x14) = param_1 + param_3 * 0x10;
-      *(int *)(&DAT_00713d5c + local_18 * 0x14) = param_2 + 0xf;
-      local_18 = local_18 + 1;
-      local_8 = 0;
-      local_58 = *local_14;
-      local_50 = param_1 + 10;
-      while (local_14 = local_14 + 1, local_58 != '\0') {
-        if (local_58 == '&') {
-          local_c = FUN_00404210(CONCAT31((int3)((uint)local_14 >> 8),*local_14));
-          FUN_00405530(local_50,param_2 + 0xc,local_c + local_50,param_2 + 0xc,10);
-        }
-        else {
-          local_4c[local_8] = local_58;
-          local_8 = local_8 + 1;
-          iVar1 = FUN_00404210((int)local_58);
-          local_50 = local_50 + iVar1 + 1;
-        }
-        local_58 = *local_14;
-      }
-      local_4c[local_8] = '\0';
-      FUN_004039a0(local_4c,param_1 + 10,param_2,7);
-      param_2 = param_2 + 0x10;
-    }
-  }
-  DAT_006b9554 = local_18 + -1;
+  param_2 = f.ybase;
+  f.box = 0;
+outer_test:
+  if (*f.cursor == '@') goto outer_done;
+  _asm mov eax, dword ptr [ebp - 0x10]
+  _asm movsx eax, byte ptr [eax]
+  _asm cmp eax, 0x7e
+  _asm jne not_tilde
+  param_2 = param_2 - 1;
+  FUN_00405150(param_1,param_2,param_3);
+  param_2 = param_2 + 0xb;
+  f.cursor = f.cursor + 2;
+  goto outer_join;
+not_tilde:
+  _asm mov eax, dword ptr [ebp - 0x10]
+  _asm movsx eax, byte ptr [eax]
+  _asm test eax, eax
+  _asm je empty_string
+  *(int *)(&DAT_00713d50 + f.box * 0x14) = f.xbase - 10;
+  *(int *)(&DAT_00713d54 + f.box * 0x14) = param_2;
+  *(int *)(&DAT_00713d58 + f.box * 0x14) = (f.xbase - 10) + param_3 * 0x10;
+  *(int *)(&DAT_00713d5c + f.box * 0x14) = param_2 + 0xf;
+  f.box = f.box + 1;
+  f.length = 0;
+  f.xcursor = f.xbase;
+  f.current = *f.cursor;
+  f.cursor = f.cursor + 1;
+string_test:
+  _asm movsx eax, byte ptr [ebp - 0x54]
+  _asm test eax, eax
+  _asm je string_done
+  _asm movsx eax, byte ptr [ebp - 0x54]
+  _asm cmp eax, 0x26
+  _asm jne normal_character
+  f.width = FUN_00404210((uint)(byte)*f.cursor);
+  FUN_00405530(f.xcursor,param_2 + 0xc,f.width + f.xcursor,param_2 + 0xc,10);
+  goto string_next;
+normal_character:
+  f.text[f.length] = f.current;
+  f.length = f.length + 1;
+  f.xcursor = f.xcursor + FUN_00404210((int)f.current) + 1;
+string_next:
+  f.current = *f.cursor;
+  f.cursor = f.cursor + 1;
+  goto string_test;
+string_done:
+  f.text[f.length] = '\0';
+  FUN_004039a0(f.text,f.xbase,param_2,7);
+  param_2 = param_2 + 0x10;
+  goto outer_join;
+empty_string:
+  f.cursor = f.cursor + 1;
+outer_join:
+  goto outer_test;
+outer_done:
+  DAT_006b9554 = f.box - 1;
   FUN_0040ae50(DAT_00715408);
 }

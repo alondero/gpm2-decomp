@@ -1,4 +1,4 @@
-// MATCH: partial (masked 87.4%, 45 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0051fe30. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -59,7 +59,7 @@ extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_0069ec11;
 extern unsigned char DAT_0069ec12;
 extern unsigned char DAT_006dace0;
-extern unsigned short DAT_006dc7e0;
+extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned char DAT_006e8a00;
 extern unsigned int DAT_006f7348;
@@ -76,91 +76,106 @@ int strcpy();
 void FUN_0051fe30(void)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int local_1dc;
-  char local_1d8;
-  undefined4 local_1d7 [33];
-  undefined4 local_150;
-  int local_14c;
-  int local_148;
-  char local_144 [320];
+  struct frame {
+    int cache2356;
+    int cache2355;
+    int cache2354;
+    int cache2353;
+    int cache2352;
+    int cache_bits;
+    int cache_driver;
+    int cache2349;
+    int cache2348;
+    int row;
+    char driver[135];
+    int x;
+    int y;
+    int count;
+    char text[320];
+  } f;
   
-  local_150 = 0x20;
-  local_148 = 0;
-  local_1d8 = '\0';
-  puVar3 = local_1d7;
-  for (iVar2 = 0x21; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar3 = 0;
-    puVar3 = puVar3 + 1;
-  }
-  *(undefined2 *)puVar3 = 0;
-  local_14c = 0x5a;
+  f.x = 0x20;
+  f.count = 0;
+  _asm mov byte ptr [ebp - 0x1d4], 0
+  _asm lea edi, [ebp - 0x1d3]
+  _asm xor eax, eax
+  _asm mov ecx, 0x21
+  _asm rep stosd
+  _asm stosw
+  f.y = 0x5a;
   FUN_0040bd30(0x54);
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x2348,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,0x20,0x41,0);
+  f.cache2348 = (int)&DAT_006dace0;
+  FUN_004039a0(f.cache2348,0x20,0x41,0);
   DAT_006dd4f8 = 0xdc;
   LoadStringA(DAT_006f7348,0x2349,&DAT_006dace0,0xff);
-  local_150 = FUN_004039a0(&DAT_006dace0,0x20,local_14c,0);
+  f.cache2349 = (int)&DAT_006dace0;
+  f.x = FUN_004039a0(f.cache2349,0x20,f.y,0);
   if ((&DAT_0069ec12)[DAT_006dc7e0 * 0xe78] != '\0') {
     LoadStringA(DAT_006f7348,0x234a,&DAT_006dace0,0xff);
-    strcpy(&local_1d8,&DAT_006dace0);
+    f.cache_driver = (int)&DAT_006dace0;
+    strcpy(f.driver,f.cache_driver);
   }
-  for (local_1dc = 0; local_1dc < 6; local_1dc = local_1dc + 1) {
-    if ((1 << ((byte)local_1dc & 0x1f) & (uint)(byte)(&DAT_0066d3e1)[DAT_006dc7e0 * 10]) != 0) {
-      LoadStringA(DAT_006f7348,local_1dc + 0x234b,&DAT_006dace0,0xff);
-      sprintf(local_144,&DAT_006dace0,&local_1d8);
+  for (f.row = 0; f.row < 6; f.row = f.row + 1) {
+    if (((1 << (byte)f.row) & (uint)(byte)(&DAT_0066d3e1)[DAT_006dc7e0 * 10]) != 0) {
+      LoadStringA(DAT_006f7348,f.row + 0x234b,&DAT_006dace0,0xff);
+      f.cache_bits = (int)&DAT_006dace0;
+      sprintf(f.text,f.cache_bits,f.driver);
       (&DAT_0069ec11)[DAT_006dc7e0 * 0xe78] =
-           (&DAT_0069ec11)[DAT_006dc7e0 * 0xe78] | (byte)(1 << ((byte)local_1dc & 0x1f));
-      if (local_148 == 1) {
-        local_14c = local_14c + 0x10;
+           (&DAT_0069ec11)[DAT_006dc7e0 * 0xe78] | (byte)(1 << (byte)f.row);
+      if (f.count == 1) {
+        f.y = f.y + 0x10;
         LoadStringA(DAT_006f7348,0x2352,&DAT_006e8a00,0xff);
-        local_150 = FUN_004039a0(&DAT_006e8a00,0x20,local_14c,0);
+        f.cache2352 = (int)&DAT_006e8a00;
+        f.x = FUN_004039a0(f.cache2352,0x20,f.y,0);
       }
-      local_150 = FUN_004039a0(local_144,local_150,local_14c,0);
-      local_148 = local_148 + 1;
+      f.x = FUN_004039a0(f.text,f.x,f.y,0);
+      f.count = f.count + 1;
     }
   }
   if ((&DAT_0066d3e1)[DAT_006dc7e0 * 10] == '\0') {
     LoadStringA(DAT_006f7348,0x2353,&DAT_006dace0,0xff);
-    local_150 = FUN_004039a0(&DAT_006dace0,local_150,local_14c,0);
+    f.cache2353 = (int)&DAT_006dace0;
+    f.x = FUN_004039a0(f.cache2353,f.x,f.y,0);
   }
-  local_150 = FUN_004039a0(&DAT_0071c2e8,local_150,local_14c,0);
-  local_14c = local_14c + 0x20;
-  for (local_1dc = 0; local_1dc < 4; local_1dc = local_1dc + 1) {
+  f.x = FUN_004039a0(&DAT_0071c2e8,f.x,f.y,0);
+  f.y = f.y + 0x20;
+  for (f.row = 0; f.row < 4; f.row = f.row + 1) {
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348,0x2354,&DAT_006dace0,0xff);
-    local_150 = FUN_004039a0(&DAT_006dace0,0x20,local_14c,0);
+    f.cache2354 = (int)&DAT_006dace0;
+    f.x = FUN_004039a0(f.cache2354,0x20,f.y,0);
     DAT_006dd4f8 = 0xb;
-    uVar1 = FUN_004087b0((&DAT_0066d3e2)[local_1dc * 10],local_150,local_14c,0);
-    local_150 = FUN_004039a0(uVar1);
-    local_150 = FUN_004039a0(&DAT_0071c2ec,local_150,local_14c,0);
+    f.x = FUN_004039a0(FUN_004087b0((&DAT_0066d3e2)[f.row * 10]),f.x,f.y,0);
+    f.x = FUN_004039a0(&DAT_0071c2ec,f.x,f.y,0);
     DAT_006dd4f8 = 0xdc;
-    local_150 = FUN_004039a0(&DAT_0069e0f0 +
-                             (uint)(byte)(&DAT_0069eb30)
-                                         [(uint)(byte)(&DAT_0066d3e0)[local_1dc * 10] * 0xe78] *
-                             0x14,local_150,local_14c,0);
-    local_14c = local_14c + 0x10;
+    f.x = FUN_004039a0(&DAT_0069e0f0 +
+                       (uint)(byte)(&DAT_0069eb30)
+                           [(uint)(byte)(&DAT_0066d3e0)[f.row * 10] * 0xe78] * 0x14,
+                       f.x,f.y,0);
+    f.y = f.y + 0x10;
     LoadStringA(DAT_006f7348,0x2355,&DAT_006dace0,0xff);
-    local_150 = FUN_004039a0(&DAT_006dace0,0x20,local_14c,0);
+    f.cache2355 = (int)&DAT_006dace0;
+    f.x = FUN_004039a0(f.cache2355,0x20,f.y,0);
     DAT_006dd4f8 = 0xb;
-    if (*(short *)(&DAT_0066d3e4 + local_1dc * 10) == 9999) {
-      sprintf(local_144,s_______0071c2f0);
+    if (*(ushort *)(&DAT_0066d3e4 + f.row * 10) == 9999) {
+      sprintf(f.text,s_______0071c2f0);
     }
     else {
-      sprintf(local_144,s___2d___2d___3d_0071c2f8,(uint)*(ushort *)(&DAT_0066d3e4 + local_1dc * 10),
-              (uint)*(ushort *)(&DAT_0066d3e6 + local_1dc * 10),
-              (uint)*(ushort *)(&DAT_0066d3e8 + local_1dc * 10));
+      sprintf(f.text,s___2d___2d___3d_0071c2f8,(uint)*(ushort *)(&DAT_0066d3e4 + f.row * 10),
+              (uint)*(ushort *)(&DAT_0066d3e6 + f.row * 10),
+              (uint)*(ushort *)(&DAT_0066d3e8 + f.row * 10));
     }
-    FUN_004039a0(local_144,local_150,local_14c,0);
-    if (local_1dc == 0) {
+    FUN_004039a0(f.text,f.x,f.y,0);
+    f.y = f.y + 0x10;
+    if (f.row == 0) {
       DAT_006dd4f8 = 100;
-      local_14c = local_14c + 0x20;
+      f.y = f.y + 0x10;
       LoadStringA(DAT_006f7348,0x2356,&DAT_006dace0,0xff);
-      FUN_004039a0(&DAT_006dace0,0x20,local_14c,0);
+      f.cache2356 = (int)&DAT_006dace0;
+      FUN_004039a0(f.cache2356,0x20,f.y,0);
+      f.y = f.y + 0x10;
     }
-    local_14c = local_14c + 0x10;
   }
 }
