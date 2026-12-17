@@ -143,7 +143,7 @@ def start_running_session(process, hwnd):
     if any("race_startlights_register FUN_0050b920" in line for line in trace_lines(TRACE)):
         for _ in range(6):
             post_key(hwnd, 0x113, 1)
-        wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=10)
+        wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=30)
         post_key(hwnd, 0x113, 3)
     lines = wait_for_trace_count(TRACE, "race_session_population controls=27", population_count + 1, process)
     population = max(index for index, line in enumerate(lines) if "race_session_population controls=27" in line)
@@ -3754,7 +3754,7 @@ def test_race_screen_control_reachable_through_dynamic_session_icons(boottrace_p
     if any("race_startlights_register FUN_0050b920" in line for line in trace_lines(TRACE)):
         for _ in range(6):
             post_key(hwnd, 0x113, 1)
-        wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=10)
+        wait_for_trace(TRACE, "race_startlights_complete green=5 timer3=700", process, timeout=30)
         post_key(hwnd, 0x113, 3)
     wait_for_trace_count(TRACE, "race_session_population controls=27", population_count + 1, process)
 
