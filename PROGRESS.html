@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1737 of 2277 functions</strong> (42.88% of game code bytes); 1751 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Byte-matched with the original compiler: <strong>1739 of 2277 functions</strong> (42.93% of game code bytes); 1754 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,735 / 2,277</strong>functions byte-exact<br><span class="meta">76.20% of oracle game functions</span><div class="bar"><div class="fill" style="width:76.20%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - save transition and race data loader exact (2026-12-17)</h2>
-<p>The byte-exact total is now <strong>1,737/2,277 functions (76.28%)</strong>, covering <strong>541,439/1,262,784 game-code bytes (42.88%)</strong>.</p>
-<p><code>FUN_004fbcc0</code> adds 1,850 bytes and <code>FUN_0043b340</code> adds 1,366 bytes. Next: finish the parked editor text-row function or continue the largest row-output starters.</p>
+<h2>Latest update - two compact scan helpers exact (2026-12-17)</h2>
+<p>The byte-exact total is now <strong>1,739/2,277 functions (76.37%)</strong>, covering <strong>542,128/1,262,784 game-code bytes (42.93%)</strong>.</p>
+<p><code>FUN_004a0a20</code> adds 256 bytes and <code>FUN_004a51a0</code> adds 433 bytes. The 838-byte <code>FUN_00401000</code> starter is parked. Next: continue larger row-output functions.</p>
 </div>
 
 <div class="position">
@@ -140,6 +140,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <tr><td><code>pending</code></td><td>2026-12-16</td><td>Two kilobyte row screens exact: 2,080 bytes; step-local multiplication, empty default trampolines and nested name-string call lessons; total 1,718/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td>Seven close functions exact: 4,115 bytes; repeated bit-test guards, ordered row frames, direct byte increments, loop-form and immediate-return lessons; total 1,716/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-16</td><td>Two kilobyte row and control functions exact: 2,146 bytes; mutable row coordinates, ordered network-row frame and assembly guard-chain lessons; total 1,711/2,277</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-17</td><td>Two compact scan helpers exact: 689 bytes; direct helper arithmetic, branch-order and explicit scan-loop jump lessons; total 1,739/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-17</td><td>Save transition and race data loader exact: 3,216 bytes; branch-specific string caches, ordered index assembly and postfix counter temporaries; total 1,737/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-17</td><td><code>FUN_004eb900</code> network row output exact: 1,006 bytes; contiguous split-name frame, mutable y increments and ordered nested-call stack reuse; total 1,735/2,277</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-17</td><td><code>FUN_0044a4c0</code> visible row drawing exact: 197 bytes; dead ordered frame variables and width-copy arithmetic lessons; <code>FUN_004eb900</code> parked; total 1,734/2,277</td></tr>
