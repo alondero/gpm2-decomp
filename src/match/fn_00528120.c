@@ -166,26 +166,8 @@ void FUN_00528120(void)
     f.bVar1 = true;
     FUN_004b4010(0x49,0,9,(int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae],0,0,0);
   }
-  _asm mov dword ptr [ebp - 0xd8], 0
-  _asm jmp second_outer_test
-second_outer_increment:
-  _asm inc dword ptr [ebp - 0xd8]
-second_outer_test:
-  _asm cmp dword ptr [ebp - 0xd8], 0xe
-  _asm jge second_scan_done
-  _asm cmp dword ptr [ebp - 0xd0], 0
-  _asm jne second_scan_done
-  _asm mov eax, dword ptr [ebp - 0xd8]
-  _asm mov ecx, eax
-  _asm lea eax, [eax + eax*8]
-  _asm lea eax, [ecx + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm add eax, ecx
-  _asm mov al, byte ptr DAT_0069eb3b[eax*4]
-  _asm and eax, 0xff
-  _asm cmp eax, 1
-  _asm jne second_scan_done_trampoline
+  for (f.local_dc = 0; (f.local_dc < 0xe && (!f.bVar1)); f.local_dc = f.local_dc + 1) {
+    if ((&DAT_0069eb3b)[f.local_dc * 0xe78] == '') {
     f.local_e0 = 0;
     for (; (f.local_e0 < 3 && (!f.bVar1)); f.local_e0 = f.local_e0 + 1) {
       f.local_d0 = (int)(char)(&DAT_0069f621)[f.local_dc * 0xe78 + f.local_e0];
@@ -208,12 +190,11 @@ second_outer_test:
         }
       }
     }
-  _asm jmp second_outer_continue_jump
-second_scan_done_trampoline:
-  _asm jmp second_scan_done
-second_outer_continue_jump:
-  _asm jmp second_outer_increment
-second_scan_done:
+    }
+    else {
+      break;
+    }
+  }
   if ((f.bVar1) && (f.local_cc[0] != '\0')) {
     strcpy(&DAT_00661140,f.local_cc);
     FUN_00528070(f.local_d0,0x1b,0);
