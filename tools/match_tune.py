@@ -2153,6 +2153,98 @@ def mask_equality_tests(source):
     return variants
 
 
+def nested_guard_conjunctions(source):
+    """Merge nested positive guards, also offering the inverted empty-if form."""
+    variants = {}
+
+    def matching_parenthesis(opening):
+        depth = 0
+        for position in range(opening, len(source)):
+            if source[position] == "(":
+                depth += 1
+            elif source[position] == ")":
+                depth -= 1
+                if depth == 0:
+                    return position
+        return -1
+
+    def parse_if(position):
+        found = re.match(r"(?P<indent>[ \t]*)if\s*\(", source[position:])
+        if not found:
+            return None
+        line_start = source.rfind("\n", 0, position) + 1
+        indent = source[line_start:position] + found.group("indent")
+        opening = position + found.end() - 1
+        close = matching_parenthesis(opening)
+        if close < 0:
+            return None
+        brace = close + 1
+        while brace < len(source) and source[brace].isspace():
+            brace += 1
+        if brace >= len(source) or source[brace] != "{":
+            return None
+        end = matching_brace(source, brace)
+        if end < 0:
+            return None
+        return {
+            "start": position, "indent": indent, "condition": source[opening + 1:close],
+            "open": brace, "close": end,
+        }
+
+    def compact(condition):
+        return " ".join(condition.strip().split())
+
+    number = 0
+    for outer_marker in re.finditer(r"(?m)^[ \t]*(?=if\s*\()", source):
+        outer = parse_if(outer_marker.start())
+        if outer is None:
+            continue
+        if re.match(r"\s*else\b", source[outer["close"] + 1:]):
+            continue
+        inner_start = outer["open"] + 1
+        while inner_start < len(source) and source[inner_start].isspace():
+            inner_start += 1
+        inner = parse_if(inner_start)
+        if inner is None or inner["close"] >= outer["close"]:
+            continue
+        if source[inner["close"] + 1:outer["close"]].strip():
+            continue
+
+        body = source[inner["open"] + 1:inner["close"]].rstrip(" \t")
+        if not body.strip():
+            continue
+        if not body.endswith("\n"):
+            body += "\n"
+        dedent = ""
+        if inner["indent"].startswith(outer["indent"]):
+            dedent = inner["indent"][len(outer["indent"]):]
+        if dedent:
+            body = "".join(
+                line[len(dedent):] if line.startswith(dedent) else line
+                for line in body.splitlines(True)
+            )
+        combined = "(%s) && (%s)" % (compact(outer["condition"]), compact(inner["condition"]))
+        positive = outer["indent"] + "if (" + combined + ") {" + body + outer["indent"] + "}\n"
+        inverted = (
+            outer["indent"] + "if (!(" + combined + ")) {\n" +
+            outer["indent"] + "}\n" +
+            outer["indent"] + "else {" + body + outer["indent"] + "}\n"
+        )
+        suffix = str(number)
+        replacement_start = outer_marker.start()
+        replacement_end = outer["close"] + 1
+        if source.startswith("\r\n", replacement_end):
+            replacement_end += 2
+        elif source.startswith("\n", replacement_end):
+            replacement_end += 1
+        variants["nested-guard-conjunction-" + suffix] = source[:replacement_start] + positive + source[replacement_end:]
+        variants["nested-guard-inverted-" + suffix] = source[:replacement_start] + inverted + source[replacement_end:]
+        number += 1
+        if number >= 5:
+            break
+    return variants
+
+
 def inverted_empty_if_guards(source):
     """Offer inverted empty-if forms for positive single-block guards."""
     variants = {}
@@ -2663,6 +2755,7 @@ RULES = (
     nonzero_numeric_tests,
     zero_equality_tests,
     sparse_switch_chains,
+    nested_guard_conjunctions,
     inverted_empty_if_guards,
     sprintf_nested_format_calls,
     final_switch_break,
@@ -3237,7 +3330,7 @@ def prioritise_variants(variants, diff):
         (first_position(("sub esp",)), ("oracle-frame", "split-address", "volatile-local", "local-order", "local-pad", "local-type", "inline-call", "remove-dead")),
         (first_position((r"re:\bcmp\b",)), ("zero-add-comparison", "swap-comparison", "integer-boundary", "strict-boundary")),
         (first_position(("movsx", "movzx", "mov al", "test al")), ("extern-sign", "callee-width", "local-type", "unsigned-byte", "byte-pointer", "explicit-byte", "short-cast", "remove-narrow", "param-width", "param-sign", "byte-minus")),
-        (first_position(("re:\\bj[a-z]+\\b",)), ("invert-", "remove-empty", "flatten-", "split-conjunction", "direct-return", "case-", "final-switch", "integer-boundary", "nonzero-", "zero-equality", "swap-comparison")),
+        (first_position(("re:\\bj[a-z]+\\b",)), ("invert-", "nested-guard", "remove-empty", "flatten-", "split-conjunction", "direct-return", "case-", "final-switch", "integer-boundary", "nonzero-", "zero-equality", "swap-comparison")),
         (first_position(("imul",)), ("swap-multiply",)),
         (first_position((" xor eax", " inc ")), ("byte-increment",)),
         (first_position((" add ", " sub ", " lea ", " and ecx", " or eax", " dec eax")), ("byte-decrement", "concat-argument", "inline-call", "copy-zero", "oracle-split", "unit-product", "swap-add", "split-add", "arithmetic-", "global-use", "copy-prop", "cache-global", "move-cached", "zero-index")),

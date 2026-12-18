@@ -1253,6 +1253,9 @@ def test_prioritise_variants_uses_the_first_compiler_difference_shape():
     diff = ["- 004a8f9f  je 0x4a8fce", "+ 004a8f9f  je 0x4a8fb2"]
     assert list(prioritise_variants(variants, diff))[0] == "invert-if-else-0"
 
+    variants = {"swap-add-0": "a", "nested-guard-inverted-0": "b", "cache-global-address-0": "c"}
+    assert list(prioritise_variants(variants, diff))[0] == "nested-guard-inverted-0"
+
     variants = {"swap-assignments-0": "a", "cache-global-address-0": "b", "local-type-0": "c"}
     diff = [
         "- 00465a01  mov dword ptr [ebp - 4], 0x6dace0",
@@ -1913,3 +1916,45 @@ def test_zero_initialisers_are_offered_at_the_top_of_the_body():
     assert copied.index("  local_48 = 0;\n") < copied.index("  g();")
     assert "for (local_48 = 0; local_48 < 0x10;" in copied
     assert match_tune.hoisted_zero_initialisers in match_tune.RULES
+
+
+def test_nested_positive_guards_can_merge_into_plain_and_inverted_conjunctions():
+    source = (
+        "void f(void)\n{\n"
+        "  if (DAT_0069f2a1 == 0) {\n"
+        "    if (FUN_004a8dd0(1,2,3) != 0) {\n"
+        "      body();\n"
+        "    }\n"
+        "  }\n"
+        "  after();\n"
+        "}\n"
+    )
+    variants = match_tune.nested_guard_conjunctions(source)
+    positive = variants["nested-guard-conjunction-0"]
+    inverted = variants["nested-guard-inverted-0"]
+    assert "if ((DAT_0069f2a1 == 0) && (FUN_004a8dd0(1,2,3) != 0))" in positive
+    assert "body();" in positive
+    assert "if (!((DAT_0069f2a1 == 0) && (FUN_004a8dd0(1,2,3) != 0)))" in inverted
+    assert inverted.index("else") < inverted.index("body();")
+    assert "\n    body();\n" in inverted
+    assert match_tune.nested_guard_conjunctions in match_tune.RULES
+
+
+def test_nested_guard_conjunctions_accept_multiline_conditions():
+    source = (
+        "void f(int param_1)\n{\n"
+        "  if ((DAT_0069df04 == 1) &&\n"
+        "     (DAT_0069def6 == 0)) {\n"
+        "    if (((byte)(&DAT_0069eb58)[param_1] != 0) &&\n"
+        "       (FUN_004417d0(param_1,0) != 0)) {\n"
+        "      body();\n"
+        "    }\n"
+        "  }\n"
+        "}\n"
+    )
+    variants = match_tune.nested_guard_conjunctions(source)
+    assert variants
+    inverted = variants["nested-guard-inverted-0"]
+    assert "!((" in inverted
+    assert "DAT_0069df04 == 1" in inverted
+    assert "FUN_004417d0(param_1,0) != 0" in inverted

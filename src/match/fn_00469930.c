@@ -1,4 +1,4 @@
-// MATCH: partial (masked 97.1%, 9 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00469930. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -83,7 +83,7 @@ void FUN_00469930(void)
     int stringptr;
     int row;
     int x;
-    unsigned int pit;
+    int pit;
     char *split;
     char *name;
     int total;
@@ -107,27 +107,26 @@ void FUN_00469930(void)
   FUN_0040bd30(0x5d);
   if (f.modeflag != 0) {
     for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-      if (*(short *)(&DAT_006b47fa + DAT_006dc7e0 * 0x1b0 + f.row * 0x90) >= 0) {
+      if (*(short *)((&DAT_006b47fa + ((DAT_006dc7e0 * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
         FUN_004a7e80((int)DAT_006dc7e0,f.row,f.row,0x7fff);
       }
     }
     for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-      if (*(short *)(&DAT_006b47fa + DAT_006dc7e0 * 0x1b0 + f.row * 0x90) >= 0) {
-        if ((uint)(byte)(&DAT_0069f2a1)[DAT_006dc7e0 * 0xe78] == 0) {
-          if (FUN_004a8dd0((int)DAT_006dc7e0,f.row,f.out) != 0) goto PIT_BODY;
+      if (*(short *)((&DAT_006b47fa + ((DAT_006dc7e0 * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
+        if (!((uint)(byte)(&DAT_0069f2a1)[DAT_006dc7e0 * 0xe78] == 0 &&
+             (FUN_004a8dd0((int)DAT_006dc7e0,f.row,f.out) != 0))) {
+          f.status = 3;
         }
-        f.status = 3;
-        goto PIT_DRAW;
-PIT_BODY:
+        else {
         f.target = 0;
         f.total = 0;
         for (f.pit = 0; f.pit < 0x13; f.pit = f.pit + 1) {
           if (FUN_004ce400(DAT_0069c994,f.row,f.pit) != 0) {
             f.target = f.target + 100;
-            f.total = f.total + *(short *)(&DAT_006b47ae + f.row * 0x90 + DAT_0069c994 * 0x1b0 + f.pit * 2);
+            f.total = f.total + ((short *)((int)(&DAT_006b47ae) + f.row * 0x90 + DAT_0069c994 * 0x1b0))[f.pit];
           }
         }
-        if (f.total == f.target) {
+        if ((f.total + 0) == f.target) {
           f.status = 0;
         }
         else if (f.total < f.target / 2) {
@@ -135,6 +134,7 @@ PIT_BODY:
         }
         else {
           f.status = 1;
+        }
         }
 PIT_DRAW:
         FUN_004091c0(f.status,f.row * 0xd7 + 10,0x14d,0x28,0x2c,DAT_006f7344 + 15000);
