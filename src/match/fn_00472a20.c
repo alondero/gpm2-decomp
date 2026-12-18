@@ -120,32 +120,15 @@ void FUN_00472a20(void)
       FUN_0044d760(DAT_006e932c,(char *)frame.text3,(char *)frame.title3,0);
     }
     else {
-      _asm cmp dword ptr [ebp - 4], 0
-      _asm jne toggle_bit2
-      _asm mov eax, dword ptr DAT_00717610
-      _asm mov ecx, 5
-  _asm inc eax
-      _asm cdq
-      _asm idiv ecx
-      _asm movsx ecx, word ptr DAT_006dc7e0
-      _asm mov edx, ecx
-      _asm lea ecx, [ecx + ecx*8]
-      _asm lea ecx, [edx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm add ecx, edx
-      _asm shl ecx, 2
-      _asm test byte ptr DAT_0069ec20[ecx + eax*4], 2
-      _asm je skip_toggle_bit2
-toggle_bit2:
-      *(uint *)(&DAT_0069ec20 + (DAT_00717610 + 1) / 5 * 4 + DAT_006dc7e0 * 0xe78) =
-           *(uint *)(&DAT_0069ec20 + (DAT_00717610 + 1) / 5 * 4 + DAT_006dc7e0 * 0xe78) ^ 2;
-      FUN_00474f00((int)DAT_006dc7e0);
-      FUN_00472f60(DAT_00717610,0);
-      FUN_0044ead0(0);
-      DAT_006b3d28 = 1;
-skip_toggle_bit2:
-      ;
+      if ((frame.result != 0) ||
+          (((&DAT_0069ec20)[DAT_006dc7e0 * 0xe78 + ((DAT_00717610 + 1) / 5) * 4] & 2) == 2)) {
+        *(uint *)(&DAT_0069ec20 + (DAT_00717610 + 1) / 5 * 4 + DAT_006dc7e0 * 0xe78) =
+             *(uint *)(&DAT_0069ec20 + (DAT_00717610 + 1) / 5 * 4 + DAT_006dc7e0 * 0xe78) ^ 2;
+        FUN_00474f00((int)DAT_006dc7e0);
+        FUN_00472f60(DAT_00717610,0);
+        FUN_0044ead0(0);
+        DAT_006b3d28 = 1;
+      }
     }
     break;
   case 4:
@@ -160,31 +143,15 @@ skip_toggle_bit2:
       FUN_0044d760(DAT_006e932c,(char *)frame.text4,(char *)frame.title4,0);
     }
     else {
-      _asm cmp dword ptr [ebp - 4], 0
-      _asm jne toggle_bit4
-      _asm mov ecx, 5
-      _asm mov eax, dword ptr DAT_00717610
-      _asm cdq
-      _asm idiv ecx
-      _asm movsx ecx, word ptr DAT_006dc7e0
-      _asm mov edx, ecx
-      _asm lea ecx, [ecx + ecx*8]
-      _asm lea ecx, [edx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm add ecx, edx
-      _asm shl ecx, 2
-      _asm test byte ptr DAT_0069ec20[ecx + eax*4], 4
-      _asm je skip_toggle_bit4
-toggle_bit4:
-      *(uint *)(&DAT_0069ec20 + DAT_00717610 / 5 * 4 + DAT_006dc7e0 * 0xe78) =
-           *(uint *)(&DAT_0069ec20 + DAT_00717610 / 5 * 4 + DAT_006dc7e0 * 0xe78) ^ 4;
-      FUN_00474f00((int)DAT_006dc7e0);
-      FUN_00472f60(DAT_00717610,0);
-      FUN_0044ead0(0);
-      DAT_006b3d28 = 1;
-skip_toggle_bit4:
-      ;
+      if ((frame.result != 0) ||
+          (((&DAT_0069ec20)[DAT_006dc7e0 * 0xe78 + (DAT_00717610 / 5) * 4] & 4) == 4)) {
+        *(uint *)(&DAT_0069ec20 + DAT_00717610 / 5 * 4 + DAT_006dc7e0 * 0xe78) =
+             *(uint *)(&DAT_0069ec20 + DAT_00717610 / 5 * 4 + DAT_006dc7e0 * 0xe78) ^ 4;
+        FUN_00474f00((int)DAT_006dc7e0);
+        FUN_00472f60(DAT_00717610,0);
+        FUN_0044ead0(0);
+        DAT_006b3d28 = 1;
+      }
     }
     break;
   default:
