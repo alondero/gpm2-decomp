@@ -139,71 +139,17 @@ void FUN_0051c460(void)
       f.aiStack_a4[f.local_2b0] = -3;
     }
     else {
-      _asm mov eax, dword ptr [ebp - 0x2ac]
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm movsx ecx, word ptr DAT_00651258[eax*2]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*2]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm shl ecx, 4
-      _asm mov eax, dword ptr [ebp - 0x2ac]
-      _asm mov edx, eax
-      _asm shl eax, 3
-      _asm sub eax, edx
-      _asm mov ebx, 0x64
-      _asm movsx eax, word ptr DAT_0065125c[eax*2]
-      _asm cdq
-      _asm idiv ebx
-      _asm add ecx, eax
-      _asm mov eax, dword ptr [ebp - 0x2ac]
-      _asm mov edx, eax
-      _asm shl eax, 3
-      _asm sub eax, edx
-      _asm movsx eax, word ptr DAT_0065125a[eax*2]
-      _asm shl eax, 2
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm add ecx, eax
-      _asm mov eax, dword ptr [ebp - 0x2ac]
-      _asm mov edx, eax
-      _asm shl eax, 3
-      _asm sub eax, edx
-      _asm movsx eax, word ptr DAT_00651256[eax*2]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*2]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*2]
-      _asm lea eax, [eax + eax*4]
-      _asm shl eax, 6
-      _asm add ecx, eax
-      _asm mov eax, dword ptr [ebp - 0x2ac]
-      _asm mov dword ptr [ebp + eax*4 - 0x204], ecx
+      f.local_20c[f.local_2b0 + 1] =
+           (((*(short *)(&DAT_00651258 + f.local_2b0 * 0xe) * 6000 +
+             (int)*(short *)(&DAT_0065125c + f.local_2b0 * 0xe) / 100) * 1 +
+            *(short *)(&DAT_0065125a + f.local_2b0 * 0xe) * 100) * 1 +
+           *(short *)(&DAT_00651256 + f.local_2b0 * 0xe) * 360000) * 1;
       f.aiStack_a4[f.local_2b0] = (int)*(short *)(&DAT_00651254 + f.local_2b0 * 0xe);
     }
   }
-  _asm mov dword ptr [ebp - 0x2ac], 0
-  _asm jmp outer_increment_test
-outer_increment:
-  _asm inc dword ptr [ebp - 0x2ac]
-outer_increment_test:
-  _asm cmp dword ptr [ebp - 0x2ac], 0x26
-  _asm jge outer_done
-  _asm mov dword ptr [ebp - 0x2b0], 0
-  _asm jmp inner_increment_test
-inner_increment:
-  _asm inc dword ptr [ebp - 0x2b0]
-inner_increment_test:
-  _asm cmp dword ptr [ebp - 0x2b0], 0x26
-  _asm jge inner_done
-  _asm mov eax, dword ptr [ebp - 0x2b0]
-  _asm mov ecx, dword ptr [ebp - 0x2b0]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0xa0]
-  _asm cmp dword ptr [ebp + eax*4 - 0x9c], ecx
-  _asm jle tied_score_test
+  for (f.local_2b0 = 0; f.local_2b0 < 0x26; f.local_2b0 = f.local_2b0 + 1) {
+    for (f.local_2b4 = 0; f.local_2b4 < 0x26; f.local_2b4 = f.local_2b4 + 1) {
+      if (f.aiStack_a4[f.local_2b4] < f.aiStack_a4[f.local_2b4 + 1]) {
         f.local_2ac[0] = f.local_20c[f.local_2b4 + 2];
         f.local_20c[f.local_2b4 + 2] = f.local_20c[f.local_2b4 + 1];
         f.local_20c[f.local_2b4 + 1] = f.local_2ac[0];
@@ -213,18 +159,10 @@ inner_increment_test:
         f.local_16c = f.local_2ac[f.local_2b4 + 2];
         f.local_2ac[f.local_2b4 + 2] = f.local_2ac[f.local_2b4 + 1];
         f.local_2ac[f.local_2b4 + 1] = f.local_16c;
-  _asm jmp inner_increment
-tied_score_test:
-  _asm mov eax, dword ptr [ebp - 0x2b0]
-  _asm mov ecx, dword ptr [ebp - 0x2b0]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0xa0]
-  _asm cmp dword ptr [ebp + eax*4 - 0x9c], ecx
-  _asm jne empty_else
-  _asm mov eax, dword ptr [ebp - 0x2b0]
-  _asm mov ecx, dword ptr [ebp - 0x2b0]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x204]
-  _asm cmp dword ptr [ebp + eax*4 - 0x200], ecx
-  _asm jge empty_else
+        continue;
+      }
+      if ((f.aiStack_a4[f.local_2b4 + 1] == f.aiStack_a4[f.local_2b4]) &&
+          (f.local_20c[f.local_2b4 + 2] < f.local_20c[f.local_2b4 + 1])) {
         f.local_2ac[0] = f.local_20c[f.local_2b4 + 2];
         f.local_20c[f.local_2b4 + 2] = f.local_20c[f.local_2b4 + 1];
         f.local_20c[f.local_2b4 + 1] = f.local_2ac[0];
@@ -234,13 +172,10 @@ tied_score_test:
         f.local_16c = f.local_2ac[f.local_2b4 + 2];
         f.local_2ac[f.local_2b4 + 2] = f.local_2ac[f.local_2b4 + 1];
         f.local_2ac[f.local_2b4 + 1] = f.local_16c;
-  _asm jmp inner_increment
-empty_else:
-  _asm jmp inner_increment
-inner_done:
-  _asm jmp outer_increment
-outer_done:
-  ;
+        continue;
+      }
+    }
+  }
   LoadStringA(DAT_006f7348,0x233b,&DAT_006dace0,0xff);
   f.local_2cc = &DAT_006dace0;
   f.local_2c8 = FUN_0040d810(f.local_2cc,0x20,0x14,10,0,0);
