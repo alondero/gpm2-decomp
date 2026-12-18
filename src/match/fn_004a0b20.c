@@ -81,20 +81,14 @@ void FUN_004a0b20(int param_1,undefined2 *param_2)
       if (s.local_14 < 0) {
         s.local_14 = s.local_14 + DAT_0066d3b4;
       }
-      _asm mov eax, dword ptr [ebp - 0x14]
-      _asm cmp dword ptr [ebp - 0x10], eax
-      _asm jge skip_min
-      s.local_18 = s.local_14;
-      s.local_c = s.local_10;
-skip_min:
-      ;
-      _asm mov eax, dword ptr [ebp - 4]
-      _asm cmp dword ptr [ebp - 0x10], eax
-      _asm jle skip_max
-      s.local_8 = s.local_14;
-      s.local_1c = s.local_10;
-skip_max:
-      ;
+      if (s.local_18 > (s.local_14 + 0)) {
+        s.local_18 = s.local_14;
+        s.local_c = s.local_10;
+      }
+      if (s.local_8 < (s.local_14 + 0)) {
+        s.local_8 = s.local_14;
+        s.local_1c = s.local_10;
+      }
     }
   }
   *param_2 = (short)s.local_c;

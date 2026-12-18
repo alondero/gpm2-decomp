@@ -62,9 +62,7 @@ void FUN_004052d0(int param_1,int param_2,int param_3,int param_4,undefined4 par
   f.cache_x = param_1;
   f.cache_y = param_2;
   DAT_006dfb08 = param_5;
-  _asm mov eax, dword ptr [ebp + 0xc]
-  _asm cmp dword ptr [ebp + 0x14], eax
-  _asm jne vertical_case
+  if (param_2 == (param_4 + 0)) {
   if (param_3 < param_1) {
     f.local_18 = param_1;
     param_1 = param_3;
@@ -85,10 +83,8 @@ void FUN_004052d0(int param_1,int param_2,int param_3,int param_4,undefined4 par
     }
   } while (0 < f.local_8);
   goto function_end;
-vertical_case:
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm cmp dword ptr [ebp + 0x10], eax
-  _asm jne function_end
+  }
+  if (param_1 == (param_3 + 0)) {
   if (param_4 < param_2) {
     f.local_18 = param_2;
     param_2 = param_4;
@@ -109,6 +105,7 @@ vertical_case:
     }
   } while (0 < f.local_8);
   goto function_end;
+  }
 function_end:
   ;
 }

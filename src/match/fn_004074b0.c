@@ -61,11 +61,9 @@ int FUN_004074b0(void)
     if (FUN_00403630((&DAT_006e5724)[index * 0x10],(&DAT_006e5728)[index * 0x10],
                      (&DAT_006e572c)[index * 0x10],
                      *(undefined4 *)(&DAT_006e5730 + index * 0x40)) == 1) {
-      _asm mov eax, dword ptr [ebp - 4]
-      _asm shl eax, 6
-      _asm test byte ptr DAT_006e575c[eax], 1
-      _asm jne skip_hit_body
-      return index;
+      if (((((&DAT_006e575c)[index * 0x40] & 1) == 1) == 0)) {
+        return index;
+      }
     }
 skip_hit_body:
     ;

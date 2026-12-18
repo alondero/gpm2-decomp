@@ -58,15 +58,13 @@ int FUN_0044fd80(int param_1)
   int index;
 
   for (index = param_1; index < DAT_0071760c; index = index + 1) {
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm shl eax, 6
-    _asm test byte ptr DAT_00692fac[eax], 1
-    _asm jne skip_region_body
+    if (((((&DAT_00692fac)[index * 0x40] & 1) == 1) == 0)) {
     if (FUN_00403630(*(int *)(&DAT_00692f74 + index * 0x40),
                      *(int *)(&DAT_00692f78 + index * 0x40),
                      *(int *)(&DAT_00692f7c + index * 0x40),
                      *(int *)(&DAT_00692f80 + index * 0x40)) == 1) {
       return index;
+    }
     }
 skip_region_body:
     ;

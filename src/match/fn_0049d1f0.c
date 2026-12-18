@@ -62,12 +62,10 @@ int FUN_0049d1f0(int param_1,int param_2,int param_3)
   else if (*(short *)(f.row + 0x2a) == 5) {
     f.threshold = f.threshold + 0x14;
   }
-  _asm mov eax, dword ptr [ebp + 0x10]
-  _asm cmp dword ptr [ebp - 4], eax
-  _asm jge return_one
-  return 0;
-  _asm jmp function_end
-return_one:
+  if (f.threshold < param_3) {
+    return 0;
+    goto function_end;
+  }
   return 1;
 function_end:
   ;
