@@ -68,16 +68,10 @@ void FUN_005235a0(void)
   } f;
   
   f.local_28 = 0;
-  _asm cmp dword ptr DAT_0057b2ee, 0
-  _asm je guard_body
-  _asm cmp dword ptr DAT_0057b2e6, 0
-  _asm je guard_body
-  _asm xor eax, eax
-  _asm mov ax, word ptr DAT_0066e508
-  _asm test al, 8
-  _asm jne guard_body
-  _asm jmp function_end
-guard_body:
+  if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0) && ((DAT_0066e508 & 8) == 0)) {
+    goto function_end;
+  }
+  {
     for (; f.local_28 < 0x27; f.local_28 = f.local_28 + 1) {
       f.iVar2 = (uint)*(byte *)(f.local_28 * 0x606 + 0x26 + DAT_00638ba8) * 0x90 +
               *(short *)(f.local_28 * 0x606 + 0x24 + DAT_00638ba8) * 0x1b0 + (int)&DAT_006b4780;
@@ -116,6 +110,7 @@ guard_body:
       *(undefined4 *)(f.local_28 * 0x606 + 0x540 + DAT_00638ba8) = 7000;
       *(undefined4 *)(f.local_28 * 0x606 + 0x53c + DAT_00638ba8) = 0;
     }
+  }
 function_end:
   ;
 }

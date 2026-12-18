@@ -99,10 +99,7 @@ void FUN_00416180(void)
 outer_increment:
   f.outer++;
 outer_test:
-  _asm mov eax, dword ptr DAT_00715088
-  _asm sub eax, 4
-  _asm cmp eax, f.outer
-  _asm jle outer_done
+  if (((int)DAT_00715088 - 4 + 0) > f.outer) {
     f.team = *(uint *)(&DAT_006e574c + (f.outer + 4) * 0x40);
     if (DAT_006b7588 == f.team) {
       DAT_006dd4f8 = 'd';
@@ -137,7 +134,6 @@ outer_test:
                      (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744,0,(int)DAT_006dd4f8);
       }
     }
-  _asm jmp outer_increment
-outer_done:
-  ;
+    goto outer_increment;
+  }
 }

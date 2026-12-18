@@ -80,25 +80,15 @@ void __fastcall FUN_005079b0(int param_1)
   f.local_14.left = f.local_128.left + 0xf;
   f.local_14.right = (f.local_128.right - f.local_128.left) - f.local_14.left * 2;
   f.local_14.top = f.local_118.tmHeight * 3 + 5;
-  _asm mov eax, dword ptr [ebp - 0x114]
-  _asm cdq
-  _asm sub eax, edx
-  _asm sar eax, 1
-  _asm mov ecx, dword ptr [ebp - 0xc]
-  _asm add ecx, eax
-  _asm add ecx, dword ptr [ebp - 0x114]
-  _asm mov dword ptr [ebp - 4], ecx
+  f.local_14.bottom = (f.local_14.top * 1) + f.local_118.tmHeight / 2 + f.local_118.tmHeight;
   if (*(int *)(param_1 + 0xc) != DAT_0055dbec) {
     FillRect(f.local_e0,&f.local_14,GetStockObject(4));
     if ((*(int *)(param_1 + 0xc) <= *(int *)(param_1 + 0x10)) && (0 < *(int *)(param_1 + 0x10)) &&
         (0 < *(int *)(param_1 + 0xc))) {
       f.local_14.right = (*(int *)(param_1 + 0xc) * f.local_14.right) / *(int *)(param_1 + 0x10);
-      _asm mov eax, dword ptr [ebp - 0x10]
-      _asm cmp dword ptr [ebp - 8], eax
-      _asm jl fill_done
-      FillRect(f.local_e0,&f.local_14,GetStockObject(2));
-fill_done:
-      ;
+      if (f.local_14.left <= (f.local_14.right + 0)) {
+        FillRect(f.local_e0,&f.local_14,GetStockObject(2));
+      }
     }
     LoadStringA(DAT_006f7348,0x3e83,&DAT_006dace0,0xff);
   f.string_ptr = (int)&DAT_006dace0;

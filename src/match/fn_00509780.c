@@ -78,10 +78,9 @@ void FUN_00509780(void)
     int packet_index;
   } f;
 
-  _asm cmp dword ptr DAT_0057b294, 1
-  _asm jge queue_body
-  _asm jmp queue_done
-queue_body:
+  if (DAT_0057b294 < 1) {
+    goto queue_done;
+  }
   {
     FUN_00509a90(s_Stored_Packets_Sent_0071bdb0);
     f.packet_index = 0;
