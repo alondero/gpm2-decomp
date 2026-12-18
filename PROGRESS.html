@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Decompiled to C: <strong>1694 of 2277 functions</strong> (39.71% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1698 of 2277 functions</strong> (41.01% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,694 / 2,277</strong>functions decompiled to C<br><span class="meta">74.40% of oracle game functions</span><div class="bar"><div class="fill" style="width:74.40%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - large season-update starter nearly matched (2026-12-17)</h2>
-<p><strong>Decompiled to C: 1,694/2,277 functions, 501,472/1,262,784 game-code bytes (39.71%).</strong> Rebuildable exact C plus generated assembly scaffolds remains 100%.</p>
-<p>This pass verified the inherited pin-removal winners and advanced the 10,045-byte season-update starter <code>FUN_004bc6b0</code> to 98.1% byte equality with only four masked instruction differences. A hand-built fixed frame now matches every real local; hidden compiler temporaries, two operand-order details and one zero-extension remain. Next: finish that function and continue the large starters.</p>
+<h2>Latest update - season update exact, pin removal reaches 41% (2026-12-17)</h2>
+<p><strong>Decompiled to C: 1,698/2,277 functions, 517,898/1,262,784 game-code bytes (41.01%).</strong> Rebuildable exact C plus generated assembly scaffolds remains 100%.</p>
+<p>The 10,045-byte season-update function <code>FUN_004bc6b0</code> is now byte-exact clean C. Three more pinned exact functions were converted by reconstructing ordinary loops, bit tests and compiler-inlined zeroing: <code>FUN_004df870</code>, <code>FUN_004bc0b0</code> and <code>FUN_0051fe30</code>. Next: continue exact-with-assembly pin removal, especially the nearly converted bubble-sort and component-scan functions.</p>
 </div>
 
 <div class="position">

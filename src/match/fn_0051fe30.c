@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #define strcpy strcpy_hidden
 #include <windows.h>
+#pragma intrinsic(memset)
 #undef sprintf
 #undef strcpy
 
@@ -96,12 +97,8 @@ void FUN_0051fe30(void)
   
   f.x = 0x20;
   f.count = 0;
-  _asm mov byte ptr [ebp - 0x1d4], 0
-  _asm lea edi, [ebp - 0x1d3]
-  _asm xor eax, eax
-  _asm mov ecx, 0x21
-  _asm rep stosd
-  _asm stosw
+  f.driver[0] = 0;
+  memset(f.driver + 1,0,0x86);
   f.y = 0x5a;
   FUN_0040bd30(0x54);
   DAT_006dd4f8 = 0xb;

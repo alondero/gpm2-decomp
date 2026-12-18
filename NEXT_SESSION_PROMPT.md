@@ -2,23 +2,25 @@
 
 Read `docs/MATCHING.md` (start, "Scaffolds", "Whole-program relink check") and run `python tools/match.py status`.
 
-Current checkpoint: **decompiled to C 1,694/2,277 functions, 501,472/1,262,784 bytes (39.71%)**. Rebuildable: 2,277/2,277, 100%. The 45% target needs about 66,781 more decompiled-to-C bytes.
+Current checkpoint: **decompiled to C 1,698/2,277 functions, 517,898/1,262,784 bytes (41.01%)**. Rebuildable: 2,277/2,277, 100%. The 45% target needs about 50,326 more decompiled-to-C bytes.
 
 What changed last session:
 
-- Verified the inherited pin-removal winners: `fn_0052bd30`, `fn_00440210`, `fn_00535510`, `fn_00534f80`, `fn_0049fa30`, `fn_0042b670`, `fn_0045fc30`, `fn_0041e2a0`, `fn_004ec540`, and `fn_004cc4b0` are EXACT and `_asm`-free. `fn_00523930` is EXACT but still has 30 `_asm` pins.
-- `src/match/fn_004bc6b0.c` improved from about 75% byte-equal to **98.1% byte-equal, 99.9% masked, only 4 oracle instructions differ**. It is not counted yet because it is not EXACT. A hand-built `struct frame` now places every real local correctly (`frame` reports only `f ebp-488`, no misplaced locals), but compiler temporaries still make the prologue `sub esp,0x220` instead of oracle `sub esp,0x1e8`.
-- Important structural wins in that file: invert the driver-condition branch with an empty positive arm; invert the byte `<=0xc` random/`-1` if/else; swap the large retirement-decrement if/else; rewrite the long `&&` condition as nested positive `if` statements; force the char comparison orientation with `(left + 0) < right`.
+- `FUN_004bc6b0` (10,045 bytes) is finished as byte-exact clean C and committed locally in `e3c3cf1`.
+- Three pinned exact files were converted to clean C: `fn_004df870` (3,336 bytes), `fn_004bc0b0` (1,527), and `fn_0051fe30` (1,518). All are EXACT with zero `_asm` lines.
+- Reusable win: fixed `struct frame` members can change expression evaluation order. Converting the frame to plain locals, then naming those locals in the compiler's empirical allocation order (`pp mm jj gg ww dd tt aa qq nn kk hh xx ...`), can preserve the frame and fix ordering.
+- For comparisons, composite identities such as `(global + 0)` or `(global | 0)` can force the oracle operand order. For duplicated conditional bodies, use separate positive `if`/`else if` arms rather than merging them with `||`.
+- `fn_0051fe30` now uses `#pragma intrinsic(memset)` plus `memset(f.driver + 1,0,0x86)`; this reproduces the oracle's inline `rep stosd` zeroing exactly.
 
-Remaining `fn_004bc6b0` differences before EXACT:
+Useful unfinished probes (local ignored `build/` backups, not committed):
 
-1. Prologue frame `0x220` vs `0x1e8` (56 bytes of hidden compiler temporaries). Oracle cannot use extra slots because all 488 bytes are already occupied by the fixed struct; removing or overlapping temporaries is the hard part.
-2. Addition at the `DAT_0069f2b0`/`DAT_0069f61c` word line loads the two operands in reverse order. Tried textual reversal, `+=`, and `(left + 0)`; none changed it.
-3. The `(uint)DAT_0069cf0c` argument lacks oracle `xor eax,eax` before `mov al`. Tried `(uint)(byte)` and `(uint)(byte)(x + 0)`; neither changed it.
-4. Two relocation problems at `+0x2009` and `+0x2029` are likely alignment fallout, but recheck after instruction equality.
+- `build/fn_0050ffe0-nearly.c`: bubble-sort function converted to plain palette locals. Frame perfect and masked differences zero before further control-flow experiments, but byte target/control-flow and one equality operand order remained. Restore `src/match/fn_0050ffe0.c` from `build/fn_0050ffe0-close-struct.c` if useful; the committed source is still pinned EXACT.
+- `build/fn_004fbcc0-close-struct.c`: plain-palette frame is perfect; remaining problems are indexed-address evaluation order, one inverted repair comparison, and a global loop comparison. The committed source is still pinned EXACT.
+- `fn_00523930` remains pinned EXACT. A clean expression for case 4 reached only 2 masked differences: oracle orders the shared value shifts as `>>4` then `>>1`, while every simple C addition variant emitted `>>1` then `>>4`.
 
 Best next steps, in order:
 
-1. Finish `fn_004bc6b0` (10,045 bytes). Backups: `build/fn_004bc6b0-4diff.c` is the current best source; `build/fn_004bc6b0-prestruct.c` preceded the fixed-frame rewrite.
-2. Continue large high-scoring starters: `0x00465ab0` (8,668), `0x00528d40` (6,744), `0x00438bd0` (5,753), `0x004134c0` (4,224), plus much larger `0x0042cc20` (16,175) and `0x0048b350` (36,038).
-3. Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html`, replace this file, commit and push.
+1. Continue pin removal in exact-with-assembly files; about 83 KB remains available there. Largest: `004972e0` (13,831), `0051c460` (6,723), `00488930` (3,082), `004aa220` (2,917), `00528120` (2,704), `00523930` (2,431).
+2. Finish the nearly converted `0050ffe0` (1,694), `004fbcc0` (1,850), and `00523930` (2,431) probes using the breadcrumbs above.
+3. Keep `fn_00465ab0` (8,668-byte partial starter, 45.4% byte / 78.4% masked) as a larger fallback.
+4. Before handoff: `python tools/verify.py --fast`, refresh `PROGRESS.html`, replace this file, commit and push.
