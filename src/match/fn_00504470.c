@@ -125,19 +125,18 @@ void FUN_00504470(int param_1)
     }
     for (f.local_1b4 = 0; (int)f.local_1b4 < f.local_d4 + 0; f.local_1b4 = f.local_1b4 + 1) {
       f.local_d0 = 0;
-      _asm jmp player_scan_test
+      goto player_scan_test;
 player_scan_increment:
-      _asm inc dword ptr [ebp - 0xcc]
+      f.local_d0 = f.local_d0 + 1;
 player_scan_test:
-      _asm cmp dword ptr [ebp - 0xcc], 0xd
-      _asm jge player_scan_done
-      strcmp(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[f.local_d0 * 0xe78] * 0x14,
-             &DAT_0054ccb0 + f.local_1b4 * 0x46 + 0x18);
-      _asm test eax, eax
-      _asm jne player_scan_continue
-      _asm jmp player_scan_done
-player_scan_continue:
-      _asm jmp player_scan_increment
+      if (f.local_d0 < 0xd) {
+        if (strcmp(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[f.local_d0 * 0xe78] * 0x14,
+                   &DAT_0054ccb0 + f.local_1b4 * 0x46 + 0x18) == 0) {
+        }
+        else {
+          goto player_scan_increment;
+        }
+      }
 player_scan_done:
       ;
       *(short *)(&DAT_00589f02 + f.local_1b4 * 0x22) = (short)f.local_1b4;
@@ -162,14 +161,11 @@ player_scan_done:
     DAT_006a8a63 = 2;
     DAT_00589f00 = 1;
     f.local_1b4 = 1;
-    _asm jmp send_test
+    goto send_test;
 send_increment:
-    _asm inc dword ptr [ebp - 0x1b0]
+    f.local_1b4 = f.local_1b4 + 1;
 send_test:
-    _asm mov eax, dword ptr [ebp - 0x1b0]
-    _asm cmp dword ptr [ebp - 0xd0], eax
-    _asm jle send_done
-    {
+    if ((f.local_d4 + 0) > (int)f.local_1b4) {
       f.local_4[0] = 0x1f;
       f.local_4[1] = 0;
       f.local_1ae = 0x16;
@@ -179,7 +175,7 @@ send_test:
       f.local_19c = (undefined1)f.local_1b4;
       memcpy(f.local_19b,&f.local_4[0],0x12);
       FUN_005354c0(f.local_1b4,&f.local_19c,0x13);
-      _asm jmp send_increment
+      goto send_increment;
     }
 send_done:
     ;
