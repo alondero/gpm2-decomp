@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Decompiled to C: <strong>1783 of 2277 functions</strong> (46.67% of game code bytes). Rebuildable (C plus assembly scaffolds): 2267 functions (99.07% of game code bytes); 2277 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1785 of 2277 functions</strong> (46.74% of game code bytes). Rebuildable (C plus assembly scaffolds): 2267 functions (99.07% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,755 / 2,277</strong>functions decompiled to C<br><span class="meta">77.08% of oracle game functions</span><div class="bar"><div class="fill" style="width:77.08%"></div></div></div>
@@ -54,7 +54,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 
 <div class="latest">
 <h2>Latest update - zero inline assembly in match sources (2026-12-18)</h2>
-<p><strong>Decompiled to C: 1,783/2,277 functions, 589,378/1,262,784 game-code bytes (46.67%).</strong> Rebuildable exact C plus generated assembly scaffolds is 99.56%.</p>
+<p><strong>Decompiled to C: 1,785/2,277 functions, 590,202/1,262,784 game-code bytes (46.74%).</strong> Rebuildable exact C plus generated assembly scaffolds is 99.56%.</p>
 <p><code>src/match/</code> now contains zero <code>_asm</code> lines: the last seven pinned files (<code>FUN_004523e0</code>, <code>FUN_0041de80</code>, <code>FUN_00469930</code>, <code>FUN_0046dd90</code>, <code>FUN_0046e920</code>, <code>FUN_00484bc0</code>, <code>FUN_004aa220</code>) were converted to clean C. Ten converted functions are partial (masked scores 73.6-99.7%) rather than byte-exact, mainly because VC2 addition-operand canonicalisation in row-chain table indexing resists every documented spelling in context. Next: close those ordering gaps so partial functions become exact again, then resume unmatched functions.</p>
 </div>
 
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-18</td><td>Nearest-exact starter conversions: <code>FUN_00444df0</code> (menu text dispatch) and <code>FUN_00449e50</code> (menu row cycling) exact via ordered struct frames and corrected branch shapes; total 1,785/2,277 and 590,202 bytes</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>Zero inline assembly in <code>src/match/</code>: final seven pinned files converted to clean C; ten functions now partial pending operand-order exactness; decompiled total steady at 1,783/2,277 and 589,378 bytes</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>Register-resident maxima in clean C: <code>FUN_0044ad40</code> converted; total 1,783/2,277 and 589,378 bytes</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>Scan-loop jump threading in clean C: <code>FUN_004c8f40</code> and <code>FUN_0052e2d0</code> converted; total 1,782/2,277 and 588,912 bytes</td></tr>
