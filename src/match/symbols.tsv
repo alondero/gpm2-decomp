@@ -1,0 +1,4 @@
+# Oracle CRT helper symbols resolved by virtual address.
+# Columns: link_symbol_name<TAB>virtual_address
+__chkstk	0x00539c98
+_ftol	0x00539c3c

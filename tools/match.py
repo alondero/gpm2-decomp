@@ -15,6 +15,8 @@ Read ``docs/MATCHING.md`` for the workflow. Commands::
 """
 import argparse
 import bisect
+import collections
+import concurrent.futures
 import csv
 import difflib
 import glob
@@ -27,6 +29,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -306,20 +309,161 @@ def relocation_parity(section, start, length, va, oracle):
 # Comparison
 # --------------------------------------------------------------------------
 
+_CS_LOCAL = threading.local()
+
+
+def _cs_engine():
+    engine = getattr(_CS_LOCAL, "engine", None)
+    if engine is None:
+        import capstone
+        engine = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        _CS_LOCAL.engine = engine
+    return engine
+
+
 def disassemble(code, va):
-    import capstone
-    engine = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    engine = _cs_engine()
     lines = []
     position = 0
-    while position < len(code):
-        instruction = next(engine.disasm(code[position:position + 16], va + position, 1), None)
-        if instruction is None:
-            lines.append((va + position, code[position:position + 1], ".byte 0x%02x" % code[position]))
-            position += 1
-        else:
-            lines.append((instruction.address, bytes(instruction.bytes), ("%s %s" % (instruction.mnemonic, instruction.op_str)).strip()))
+    total = len(code)
+    while position < total:
+        advanced = False
+        for instruction in engine.disasm(code[position:], va + position):
+            text = ("%s %s" % (instruction.mnemonic, instruction.op_str)).strip()
+            lines.append((instruction.address, bytes(instruction.bytes), text))
             position += instruction.size
+            advanced = True
+        if position < total:
+            if not advanced:
+                lines.append((va + position, code[position:position + 1], ".byte 0x%02x" % code[position]))
+                position += 1
+            else:
+                # disasm stopped at an undecodable byte; emit it and resume bulk decoding
+                lines.append((va + position, code[position:position + 1], ".byte 0x%02x" % code[position]))
+                position += 1
     return lines
+
+
+def _lis_pairs(pairs):
+    """Longest increasing subsequence of (i, j) pairs ordered by i, strictly increasing in j."""
+    if not pairs:
+        return []
+    tails = []
+    tail_indices = []
+    prev = [-1] * len(pairs)
+    for idx, (_, j) in enumerate(pairs):
+        pos = bisect.bisect_left(tails, j)
+        if pos == len(tails):
+            tails.append(j)
+            tail_indices.append(idx)
+        else:
+            tails[pos] = j
+            tail_indices[pos] = idx
+        if pos > 0:
+            prev[idx] = tail_indices[pos - 1]
+    result = []
+    cur = tail_indices[-1]
+    while cur != -1:
+        result.append(pairs[cur])
+        cur = prev[cur]
+    result.reverse()
+    return result
+
+
+def _anchored_opcodes(a, b, a0, a1, b0, b1, depth=0):
+    """Patience-anchored diff for large sequences; falls back to SequenceMatcher on small slices."""
+    while a0 < a1 and b0 < b1 and a[a0] == b[b0]:
+        a0 += 1
+        b0 += 1
+    # Track prefix/suffix matches cleanly
+    return _anchored_opcodes_inner(a, b, a0, a1, b0, b1, depth)
+
+
+def _anchored_opcodes_inner(a, b, a0, a1, b0, b1, depth):
+    if a0 == a1 and b0 == b1:
+        return []
+    if a0 == a1:
+        return [("insert", a0, a1, b0, b1)]
+    if b0 == b1:
+        return [("delete", a0, a1, b0, b1)]
+    if (a1 - a0 <= 450 and b1 - b0 <= 450) or depth >= 6:
+        sm = difflib.SequenceMatcher(None, a[a0:a1], b[b0:b1], autojunk=False)
+        return [(tag, a0 + i1, a0 + i2, b0 + j1, b0 + j2) for tag, i1, i2, j1, j2 in sm.get_opcodes()]
+    # Strip common prefix and suffix
+    pa, pb = a0, b0
+    while pa < a1 and pb < b1 and a[pa] == b[pb]:
+        pa += 1
+        pb += 1
+    sa, sb = a1, b1
+    while sa > pa and sb > pb and a[sa - 1] == b[sb - 1]:
+        sa -= 1
+        sb -= 1
+    ops = []
+    if pa > a0:
+        ops.append(("equal", a0, pa, b0, pb))
+    if pa < sa or pb < sb:
+        if sa - pa <= 450 and sb - pb <= 450:
+            sm = difflib.SequenceMatcher(None, a[pa:sa], b[pb:sb], autojunk=False)
+            ops.extend((tag, pa + i1, pa + i2, pb + j1, pb + j2) for tag, i1, i2, j1, j2 in sm.get_opcodes())
+        else:
+            # Find unique lines in both slices (patience anchors)
+            ca = collections.Counter(a[pa:sa])
+            cb = collections.Counter(b[pb:sb])
+            b_pos = {}
+            for j in range(pb, sb):
+                item = b[j]
+                if cb[item] == 1 and ca.get(item) == 1:
+                    b_pos[item] = j
+            pairs = [(i, b_pos[a[i]]) for i in range(pa, sa) if a[i] in b_pos]
+            anchors = _lis_pairs(pairs)
+            if not anchors:
+                # Try rare lines (freq <= 3) greedily matched in order
+                b_lists = collections.defaultdict(list)
+                for j in range(pb, sb):
+                    if cb[b[j]] <= 3 and 1 <= ca.get(b[j], 0) <= 3:
+                        b_lists[b[j]].append(j)
+                if b_lists:
+                    pairs2 = []
+                    for i in range(pa, sa):
+                        item = a[i]
+                        if item in b_lists:
+                            for j in reversed(b_lists[item]):
+                                pairs2.append((i, j))
+                    anchors = _lis_pairs(pairs2)
+            if not anchors:
+                # Fall back to autojunk=True SequenceMatcher so pathological huge slices stay fast
+                sm = difflib.SequenceMatcher(None, a[pa:sa], b[pb:sb], autojunk=True)
+                ops.extend((tag, pa + i1, pa + i2, pb + j1, pb + j2) for tag, i1, i2, j1, j2 in sm.get_opcodes())
+            else:
+                cur_a, cur_b = pa, pb
+                for ia, ib in anchors:
+                    if ia > cur_a or ib > cur_b:
+                        ops.extend(_anchored_opcodes_inner(a, b, cur_a, ia, cur_b, ib, depth + 1))
+                    if ops and ops[-1][0] == "equal" and ops[-1][2] == ia and ops[-1][4] == ib:
+                        t, x0, _, y0, _ = ops[-1]
+                        ops[-1] = (t, x0, ia + 1, y0, ib + 1)
+                    else:
+                        ops.append(("equal", ia, ia + 1, ib, ib + 1))
+                    cur_a, cur_b = ia + 1, ib + 1
+                if cur_a < sa or cur_b < sb:
+                    ops.extend(_anchored_opcodes_inner(a, b, cur_a, sa, cur_b, sb, depth + 1))
+    if sa < a1:
+        ops.append(("equal", sa, a1, sb, b1))
+    return ops
+
+
+def fast_opcodes(a, b):
+    """Compute diff opcodes between two sequences, fast even for 10,000-instruction functions."""
+    if len(a) <= 450 and len(b) <= 450:
+        return difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    return _anchored_opcodes_inner(a, b, 0, len(a), 0, len(b), 0)
+
+
+def _ratio_and_same(a, b, opcodes):
+    same = sum(a1 - a0 for tag, a0, a1, _, _ in opcodes if tag == "equal")
+    total = len(a) + len(b)
+    ratio = (2.0 * same / total) if total else 1.0
+    return ratio, same
 
 
 def structural_instruction_text(instruction):
@@ -332,33 +476,37 @@ def structural_instruction_text(instruction):
     return text
 
 
-def structural_score(linked, target, va):
+def structural_score(linked, target, va, _ours=None, _theirs=None):
     """Sequence similarity after normalising position-dependent control-flow targets."""
-    ours = disassemble(linked, va)
-    theirs = disassemble(target, va)
-    matcher = difflib.SequenceMatcher(
-        None,
-        [structural_instruction_text(line) for line in theirs],
-        [structural_instruction_text(line) for line in ours],
-        autojunk=False,
-    )
-    return min(matcher.ratio(), 0.999)
+    if linked == target:
+        return 1.0
+    ours = _ours if _ours is not None else disassemble(linked, va)
+    theirs = _theirs if _theirs is not None else disassemble(target, va)
+    a = [structural_instruction_text(line) for line in theirs]
+    b = [structural_instruction_text(line) for line in ours]
+    ratio, _ = _ratio_and_same(a, b, fast_opcodes(a, b))
+    return min(ratio, 0.999)
 
 
 LOCAL_SLOT = re.compile(r"\[ebp([^\]]*?) - (?:0x[0-9a-f]+|[0-9]+)\]")
+JUMP_TABLE = re.compile(r"^(jmp dword ptr \[[^\]]*?\+ )0x(?:00)?4[0-9a-f]{5}|0x(?:00)?5[0-3][0-9a-f]{4}(\])$")
+JUMP_TABLE_BASE = re.compile(r"^(jmp dword ptr \[\w+\*4 \+ )0x(?:00)?(?:4[0-9a-f]{5}|5[0-3][0-9a-f]{4})(\])$")
 
 
 def masked_instruction_text(instruction):
-    """Structural text with local stack-slot displacements hidden as well.
+    """Structural text with local stack-slot displacements and jump-table bases hidden as well.
 
     Parameters (``[ebp + N]``) keep their offsets because they are fixed by the
     signature; locals move whenever the frame layout differs, which otherwise
     marks every later local access as a difference.
     """
-    return LOCAL_SLOT.sub(r"[ebp\1 - <slot>]", structural_instruction_text(instruction))
+    text = structural_instruction_text(instruction)
+    if text.startswith("jmp dword ptr ["):
+        text = JUMP_TABLE_BASE.sub(r"\1<table_va>\2", text)
+    return LOCAL_SLOT.sub(r"[ebp\1 - <slot>]", text)
 
 
-def masked_score(linked, target, va):
+def masked_score(linked, target, va, _ours=None, _theirs=None, _theirs_masked=None):
     """(similarity, instructions that differ) ignoring local slots and jump targets.
 
     The count is the larger of the unmatched oracle and unmatched candidate
@@ -369,14 +517,16 @@ def masked_score(linked, target, va):
     """
     if linked == target:
         return 1.0, 0
-    theirs = [masked_instruction_text(line) for line in disassemble(target, va)]
-    ours = [masked_instruction_text(line) for line in disassemble(linked, va)]
-    matcher = difflib.SequenceMatcher(None, theirs, ours, autojunk=False)
-    same = sum(block.size for block in matcher.get_matching_blocks())
-    return min(matcher.ratio(), 0.999), max(len(theirs), len(ours)) - same
+    theirs = _theirs_masked if _theirs_masked is not None else [
+        masked_instruction_text(line) for line in (_theirs if _theirs is not None else disassemble(target, va))
+    ]
+    ours = [masked_instruction_text(line) for line in (_ours if _ours is not None else disassemble(linked, va))]
+    opcodes = fast_opcodes(theirs, ours)
+    ratio, same = _ratio_and_same(theirs, ours, opcodes)
+    return min(ratio, 0.999), max(len(theirs), len(ours)) - same
 
 
-def compare(linked, target, va, masked=False):
+def compare(linked, target, va, masked=False, _ours=None, _theirs=None, _theirs_masked=None):
     """Return (score 0..1, unified instruction diff lines). Score 1.0 means identical bytes.
 
     With masked=True the diff ignores local stack-slot offsets and jump targets,
@@ -384,21 +534,24 @@ def compare(linked, target, va, masked=False):
     """
     if linked == target:
         return 1.0, []
-    ours = disassemble(linked, va)
-    theirs = disassemble(target, va)
+    ours = _ours if _ours is not None else disassemble(linked, va)
+    theirs = _theirs if _theirs is not None else disassemble(target, va)
     if masked:
-        matcher = difflib.SequenceMatcher(None, [masked_instruction_text(line) for line in theirs],
-                                          [masked_instruction_text(line) for line in ours], autojunk=False)
+        a = _theirs_masked if _theirs_masked is not None else [masked_instruction_text(line) for line in theirs]
+        b = [masked_instruction_text(line) for line in ours]
     else:
-        matcher = difflib.SequenceMatcher(None, [line[1] for line in theirs], [line[1] for line in ours], autojunk=False)
-    score = min(matcher.ratio(), 0.999)
+        a = [line[1] for line in theirs]
+        b = [line[1] for line in ours]
+    opcodes = fast_opcodes(a, b)
+    ratio, _ = _ratio_and_same(a, b, opcodes)
+    score = min(ratio, 0.999)
     left = ["%s" % line[2] for line in theirs]
     right = ["%s" % line[2] for line in ours]
     diff = []
-    for tag, a0, a1, b0, b1 in matcher.get_opcodes():
+    for tag, a0, a1, b0, b1 in opcodes:
         if tag == "equal":
-            shown = range(a0, a1) if a1 - a0 <= 4 else list(range(a0, a0 + 2)) + [None] + list(range(a1 - 2, a1))
-            for index in shown:
+            shown_idx = range(a0, a1) if a1 - a0 <= 4 else list(range(a0, a0 + 2)) + [None] + list(range(a1 - 2, a1))
+            for index in shown_idx:
                 diff.append("  ..." if index is None else "  %08x  %s" % (theirs[index][0], left[index]))
             continue
         for index in range(a0, a1):
@@ -541,10 +694,8 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
             results[path] = "no compiler available: see docs/MATCHING.md"
         results.update(assembled)
         return kind, description, results
-    for chunk in range(0, len(stale), 200):
-        batch = stale[chunk:chunk + 200]
-        # A private staging directory keeps parallel agents from sharing the
-        # response file or reading each other's half-written objects.
+    def run_batch(batch):
+        batch_results = {}
         staging = Path(tempfile.mkdtemp(prefix="stage-", dir=objects))
         try:
             result = runner([str(path) for path, *_ in batch], staging)
@@ -556,11 +707,24 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
                     published_key = staging / key_file.name
                     published_key.write_text(key)
                     publish(published_key, key_file)
-                    results[path] = obj
+                    batch_results[path] = obj
                 else:
-                    results[path] = compile_errors(log, path.name)
+                    batch_results[path] = compile_errors(log, path.name)
         finally:
             shutil.rmtree(staging, ignore_errors=True)
+        return batch_results
+
+    if stale:
+        workers = min(8, max(1, (os.cpu_count() or 2) // 2))
+        if len(stale) >= 24 and workers > 1:
+            chunk_size = max(12, min(48, (len(stale) + workers - 1) // workers))
+            chunks = [stale[i:i + chunk_size] for i in range(0, len(stale), chunk_size)]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=min(workers, len(chunks))) as pool:
+                for batch_results in pool.map(run_batch, chunks):
+                    results.update(batch_results)
+        else:
+            for chunk in range(0, len(stale), 200):
+                results.update(run_batch(stale[chunk:chunk + 200]))
     results.update(assembled)
     return kind, description, results
 
@@ -599,23 +763,57 @@ class Session:
         self.inventory = load_inventory()
         self.table = load_symbol_table()
         self.masked_diff = False
+        self.fast_eval = False
+        self._oracle_cache = {}
 
-    def evaluate_object(self, obj_bytes):
+    def _oracle_info(self, va):
+        cached = self._oracle_cache.get(va)
+        if cached is None:
+            target = oracle_extent(self.oracle, self.inventory, va)
+            cached = {"target": target, "disasm": None, "masked": None}
+            self._oracle_cache[va] = cached
+        return cached
+
+    def oracle_disasm(self, va):
+        info = self._oracle_info(va)
+        if info["disasm"] is None:
+            info["disasm"] = disassemble(info["target"], va)
+            info["masked"] = [masked_instruction_text(line) for line in info["disasm"]]
+        return info["target"], info["disasm"], info["masked"]
+
+    def evaluate_object(self, obj_bytes, fast=None):
+        if fast is None:
+            fast = self.fast_eval
         obj = CoffObject(obj_bytes)
         results = []
         for symbol, section, start, end in obj.functions():
             va = symbol_va(symbol["name"])
             linked, problems = link_function(obj, symbol, section, start, end, self.oracle, self.table)
-            target = oracle_extent(self.oracle, self.inventory, va)
+            info = self._oracle_info(va)
+            target = info["target"]
             if va not in self.inventory:
                 problems.append("0x%08x is not a function entry in the inventory" % va)
-            score, diff = compare(linked, target, va)
-            if self.masked_diff:
-                diff = compare(linked, target, va, masked=True)[1]
-            masked, differing = masked_score(linked, target, va)
+            if linked == target:
+                score, shape, masked, differing, diff = 1.0, 1.0, 1.0, 0, []
+            else:
+                _, theirs, theirs_masked = self.oracle_disasm(va)
+                ours = disassemble(linked, va)
+                masked, differing = masked_score(linked, target, va, _ours=ours, _theirs=theirs, _theirs_masked=theirs_masked)
+                if fast:
+                    a_b = [line[1] for line in theirs]
+                    b_b = [line[1] for line in ours]
+                    ratio, _ = _ratio_and_same(a_b, b_b, fast_opcodes(a_b, b_b))
+                    score = min(ratio, 0.999)
+                    shape = masked
+                    diff = []
+                else:
+                    score, diff = compare(linked, target, va, masked=False, _ours=ours, _theirs=theirs)
+                    if self.masked_diff:
+                        _, diff = compare(linked, target, va, masked=True, _ours=ours, _theirs=theirs, _theirs_masked=theirs_masked)
+                    shape = structural_score(linked, target, va, _ours=ours, _theirs=theirs)
             results.append({
                 "name": symbol["name"].lstrip("_"), "va": va, "size": len(target), "score": score,
-                "shape_score": structural_score(linked, target, va),
+                "shape_score": shape,
                 "masked_score": masked, "masked_differences": differing,
                 "exact": score == 1.0 and not problems, "problems": problems, "diff": diff,
             })
@@ -933,7 +1131,12 @@ def is_scaffold(path):
 
 
 def summarise(session):
-    kind, description, report = session.evaluate_sources(source_files() + scaffold_files())
+    prev = getattr(session, "fast_eval", False)
+    session.fast_eval = True
+    try:
+        kind, description, report = session.evaluate_sources(source_files() + scaffold_files())
+    finally:
+        session.fast_eval = prev
     game = session.game_functions()
     sizes = {va: len(oracle_extent(session.oracle, session.inventory, va)) for va in game}
     functions = [dict(item, file=path.name) for path, entry in report.items() for item in entry["functions"] if item["va"] in sizes]
@@ -998,7 +1201,12 @@ def update_progress_html(summary):
 def command_check(session, arguments):
     """Gate: every file stamped exact must still be exact; every source must compile."""
     files = source_files() + scaffold_files()
-    kind, description, report = session.evaluate_sources(files)
+    prev = getattr(session, "fast_eval", False)
+    session.fast_eval = True
+    try:
+        kind, description, report = session.evaluate_sources(files)
+    finally:
+        session.fast_eval = prev
     failures = []
     for path, entry in report.items():
         if entry["error"]:
@@ -1074,7 +1282,11 @@ def command_next(session, arguments):
             candidates.append((va, size))
     starters = starter_index()
     closest = getattr(arguments, "closest", False)
-    if closest:
+    roi = getattr(arguments, "roi", False)
+    if roi:
+        candidates = sorted((item for item in candidates if item[0] in starters),
+                            key=lambda item: (-(item[1] / max(1, starters[item[0]].get("masked_differences", item[1]))), -item[1]))
+    elif closest:
         candidates = sorted((item for item in candidates if item[0] in starters),
                             key=lambda item: (-closeness(starters[item[0]]), item[1]))
     elif arguments.smallest:
@@ -1085,7 +1297,9 @@ def command_next(session, arguments):
         entry = starters.get(va)
         starter = ("starter %5.1f%%  " % (100 * entry["score"])) if entry else ""
         if entry and "masked" in entry:
-            starter += "masked %5.1f%% (%d instructions differ)  " % (100 * entry["masked"], entry.get("masked_differences", 0))
+            diffs = entry.get("masked_differences", 0)
+            bpd = (" [%.0f B/diff]" % (size / max(1, diffs))) if roi else ""
+            starter += "masked %5.1f%% (%d instructions differ)%s  " % (100 * entry["masked"], diffs, bpd)
         print("  0x%08x %5d bytes  %s%s" % (va, size, starter, evidence.get("%08x" % va, {}).get("title", "")))
     print("start one with: python tools/match.py new 0x<address>")
     return 0
@@ -1107,7 +1321,12 @@ def command_rescore(session, arguments):
     if not sources:
         print("no scored starters without a source; run tools/match_ghidra.py first")
         return 0
-    kind, description, report = session.evaluate_sources(sorted(sources))
+    prev = getattr(session, "fast_eval", False)
+    session.fast_eval = True
+    try:
+        kind, description, report = session.evaluate_sources(sorted(sources))
+    finally:
+        session.fast_eval = prev
     index = json.loads(path.read_text(encoding="utf-8"))
     updated = 0
     for source, va in sources.items():
@@ -1142,11 +1361,15 @@ def main(argv=None):
     frame = commands.add_parser("frame", help="local variable layout against the oracle; --solve renames locals until it matches")
     frame.add_argument("va", nargs="?")
     frame.add_argument("--solve", action="store_true", help="rename locals until the frame matches; writes only an EXACT result")
+    frame.add_argument("--struct", action="store_true", help="pin local offsets deterministically with a packed local struct")
     frame.add_argument("--auto", action="store_true", help="solve every starter without a source whose masked differences are at most --max-differences")
     frame.add_argument("--max-differences", type=int, default=0)
     lines = commands.add_parser("lines", help="differences attributed to the C source lines that produced them")
     lines.add_argument("va")
     lines.add_argument("--all", action="store_true", help="also list matching lines")
+    focus = commands.add_parser("focus", help="compact AI-ready view of only differing lines, frame layout, and VC2 idiom hints")
+    focus.add_argument("va")
+    focus.add_argument("--max-lines", type=int, default=30, help="maximum differing C lines to display")
     probe = commands.add_parser("probe", help="compile a C file or snippet and print its code and frame (no oracle needed)")
     probe.add_argument("file", nargs="?")
     probe.add_argument("--code", help="C source text to compile instead of a file")
@@ -1162,6 +1385,7 @@ def main(argv=None):
     following.add_argument("--max-bytes", type=int, default=1 << 30)
     following.add_argument("--smallest", action="store_true", help="smallest first instead of address order")
     following.add_argument("--closest", action="store_true", help="best Ghidra starter score first (run tools/match_ghidra.py to score)")
+    following.add_argument("--roi", action="store_true", help="highest bytes-per-masked-difference first (best byte yield per edit)")
     following.add_argument("--resume", action="store_true", help="partial sources instead, fewest masked differences first")
     following.add_argument("--shard", help="K/N: this agent's round-robin share of the queue, for N parallel agents")
     arguments = parser.parse_args(argv)
@@ -1172,7 +1396,7 @@ def main(argv=None):
             print("oracle executable not present; PROGRESS.html match line unchanged")
             return 0
         raise SystemExit("oracle executable not present; only 'check' supports compile-only mode")
-    if arguments.command in ("frame", "lines", "probe"):
+    if arguments.command in ("frame", "lines", "probe", "focus"):
         from tools import match_debug
         if arguments.command == "probe":
             return match_debug.command_probe(None, arguments) or 0

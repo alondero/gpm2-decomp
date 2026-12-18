@@ -1,3 +1,48 @@
+# 100x acceleration review and buildout (2026-12-18)
+
+A quantitative audit of the 489 remaining unmatched functions (671,216 bytes, 53.15% of game code) and the tooling built to remove the bottlenecks holding back large-function and multi-agent throughput. All addresses are virtual addresses.
+
+## State of the project at audit
+
+- **Decompiled to C**: 1,788 / 2,277 functions (78.52%), 591,568 / 1,262,784 bytes (46.85%), zero `_asm` lines in `src/match/`.
+- **Rebuildable**: 2,277 / 2,277 functions (100.00%, 1,262,784 / 1,262,784 bytes) after regenerating 10 missing MASM scaffolds; `python tools/relink.py --strict` reproduces all 1,297,226 `.text` bytes with 0 differing bytes using VC2 `LINK.EXE` 2.50.
+- **Profile of the 489 remaining functions (671,216 bytes, 173,670 instructions)**:
+  - **100% standard `push ebp; mov ebp, esp` prologues**, 0 fastcall, 1 `__chkstk`, only 15-30 functions with x87 FP.
+  - Size concentration: 149 large functions (1-4 KB) hold 277.6 KB (41.4%) and 27 giant functions (>=4 KB) hold 233.6 KB (34.8%) — **176 functions hold 76.2% of all remaining bytes**.
+  - Dominant mechanical patterns across remaining bytes: `for` loops (293 funcs, 526 KB / 78.4%), large frames >=64 B (198 funcs, 472 KB / 70.3%), constant-propagated locals (210 funcs, 453 KB / 67.4%), UI draw functions (188 funcs, 372 KB / 55.5%), jump-table switches (141 funcs, 323 KB / 48.1%), Ghidra `while` loops for oracle `for` loops (66 funcs, 185 KB / 27.6%), Ghidra expanded `rep movs` loops (32 funcs, 87 KB / 13.0%).
+- **Why progress stalled at ~5 small functions (~3 KB) per session**:
+  1. `match.py` ran single-threaded compilation and 6x redundant Capstone disassemblies + 3x O(N^2) `SequenceMatcher` passes per evaluation (`0x0048b350` took 5.99 s per single evaluation).
+  2. `match_debug.py`'s `solve_frame` relied on blind hash-palette name guessing (failing or taking hundreds of compiles on frames with >=10 locals or interleaved arrays).
+  3. `match_ghidra.py` ignored `src/match/types.tsv` and exact-C callee signatures, ranked variants by raw byte score instead of masked differences, left 78 Ghidra `rep movs` loops and `while`-for-`for` loops uncollapsed, and lacked CRT helper symbols (`__chkstk`, `_ftol`).
+  4. `match_permute.py` mutated 1 random line per round, compiled 48 whole-file variants, kept only 1 winner, and only ran on <=20-diff functions (leaving 98% of remaining bytes untouched).
+  5. Agents ranked by `next --closest` (tiny 200 B functions, ~20 B/diff) and read 2,500-line work packets instead of compact line-focused diffs on high-ROI functions.
+
+## What was built and measured (2026-12-18)
+
+| Bottleneck | Fix built | Measured result |
+|---|---|---|
+| Slow evaluation & single-threaded builds | `tools/match.py`: cached bulk Capstone engine, patience-anchored `fast_opcodes`, cached oracle disasm, `fast_eval` mode, jump-table base masking, multi-core parallel `compile_sources` | `0x0048b350` (36 KB) `evaluate_object`: **5.99 s -> 0.15 s (39x faster)**; `match.py check` (2,289 files): **2.1 s**; full `match_ghidra.py` corpus (467 funcs x 4 variants): **1m 17s** (was ~20 min) |
+| Frame layout guessing | `tools/match_debug.py`: deterministic `#pragma pack(push, 1)` struct-frame solver (`pack_frame_struct`, `--struct`, automatic in `solve_frame`) | Any frame size / interleaved array layout solved in **1 compile** instead of hundreds |
+| Broken & noisy Ghidra starters | `src/match/symbols.tsv` (`__chkstk` `0x00539c98`, `_ftol` `0x00539c3c`); `tools/match_ghidra.py` uses `types.tsv` + exact-C callee prototypes, collapses `rep movs` copy loops, rewrites `while`->`for`, adds `CONCAT24`/`CONCAT26`/`builtin_strncpy`/`ram0x`, ranks variants by masked diffs | Non-compiling starters cut from **18 (32.5 KB) -> 5 (9.7 KB)**; `0x004c5be0` (10.9 KB) cut from **2,159 -> 1,071 masked diffs** in one shot |
+| Monolithic single-edit search | `tools/match_solve.py`: `/Zd` line-targeted solver compiling targeted per-line patches (cmp/for/&&/||/cast/bitmask/dead-jmp/decl-sign) in parallel and **simultaneously merging all non-overlapping winners per round**, then handing 0-diff results to `solve_frame` | Automatically improved 4 partial files (`0x004c32f0` 26->11 diffs, `0x00465ab0` 8.6 KB) and large ROI starters (`0x0050cd80` 10.3 KB 318->291, `0x00510680` 2.9 KB 91->68, `0x00482880` 3.7 KB 136->114, `0x0049de50` 7.1 KB 298->279) |
+| Agent context & prioritization | `python tools/match.py next --roi`, `python tools/match.py focus <va>` (only differing C lines + `-`/`+` asm + VC2 idiom hints), `tools/match_plan.py` (burn-down + N-way snake-drafted zero-overlap agent shards) | Compact ~50-line focus briefs; 4-16 parallel agents can run disjoint ROI shards with zero file conflicts |
+
+## Master execution plan to 100% C and modern port
+
+1. **Track 1 — Automated sweep (minutes, zero hand work)**:
+   - Run `python tools/match_solve.py --roi --max-differences 350 --rounds 6` across all 489 starters to shrink every function mechanically before agents touch it.
+   - Extend `tools/match_solve.py` with two high-yield automated rules next: (a) un-propagating Ghidra constant locals (`mov [ebp-X], C` + reloads), and (b) `do-while` -> `for` rewriting (46 funcs, 144 KB).
+2. **Track 2 — Parallel multi-agent ROI blitz (10x-50x throughput)**:
+   - Run `python tools/match_plan.py --shards N --per-shard 10` (with N = 4 to 16 parallel agents/worktrees).
+   - Each agent runs the tight loop per function: `new` -> `focus` -> fix differing C lines -> `match_solve.py <va> --update-partials` -> `frame <va> --solve --struct` -> commit (exact OR strictly improved partial).
+   - Prioritize highest `B/diff` functions first (`next --roi`) instead of tiny 200 B functions: closing the top 50 ROI functions yields ~150 KB of exact C.
+3. **Track 3 — Giant functions (>=4 KB, 27 funcs = 234 KB = 35% of remaining bytes)**:
+   - Work incrementally via `focus --max-lines 25`, committing partial progress every 20-30 fixed lines; once masked diffs hit 0, `frame <va> --solve --struct` solves the 30-80 local frame deterministically in 1 compile.
+4. **Track 4 — Stage 2 full-image relink (parallel with C matching)**:
+   - Now that `relink.py --strict` is 100% `.text`-exact with scaffolds, replace its 3 remaining oracle scaffolds independently: (a) `.data`/`.rdata` (only 43 KB + 336 B, using `tools/tu_boundaries.py` and `src/match/types.tsv`), (b) `.idata` via VC2 import libraries, and (c) CRT startup tail via `toolchain/msvc20/LIB/`.
+5. **Track 5 — M8 Modern Port**:
+   - Once C coverage + unified headers (`types.tsv`) cover the game core, compile with modern MSVC/Clang behind the existing `runtime/shim` WinG/GDI/DirectPlay boundary.
+
 # Rebuildable scaffolds and honest progress (2026-12-17, second session)
 
 The first assembly-lift session (below) counted inline-assembly transcriptions as matched, which moved the single progress figure from 46.81% to 64.76% of code bytes. Measured afterwards: only 468,960 of those 817,758 bytes (37.14%) were C. The rest was transcribed assembly (226,647 bytes) or C that pinned statements with `_asm` (122,151 bytes). The matcher also compared bytes without checking relocations, so 147 "exact" files (284,076 bytes) wrote 3,721 addresses as plain numbers and would have broken on relinking. Fourteen of those were plain C where Ghidra had turned an address into a number or the reverse.

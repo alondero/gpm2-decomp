@@ -1,4 +1,4 @@
-// MATCH: partial (masked 78.4%, 427 differ)
+// MATCH: partial (masked 78.8%, 423 differ)
 // Oracle function at virtual address 0x00465ab0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -56,7 +56,7 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned short DAT_00645d02;
+extern short DAT_00645d02;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
 extern unsigned short DAT_0069cefa;
@@ -81,7 +81,7 @@ extern unsigned char DAT_006adb1e;
 extern unsigned char DAT_006b2254;
 extern unsigned char DAT_006b4780;
 extern unsigned char DAT_006dace0;
-extern unsigned short DAT_006dc7e0;
+extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7348;
 extern unsigned int DAT_00713cf0;
@@ -199,7 +199,7 @@ void FUN_00465ab0(void)
   for (local_7fc = 0; local_7fc < 0xd; local_7fc = local_7fc + 1) {
     if ((&DAT_0069eb3b)[local_7fc * 0xe78] != '\x02') {
       for (local_808 = 0; local_808 < 3; local_808 = local_808 + 1) {
-        local_568 = &DAT_006b4780 + local_7fc * 0x1b0 + local_808 * 0x90;
+        local_568 = local_7fc * 0x1b0 + local_808 * 0x90 + &DAT_006b4780;
         for (local_800 = 0; (int)local_800 < 0x13; local_800 = local_800 + 1) {
           FUN_0045b630(local_7fc,local_808,local_800,0,&local_550);
           if ((int)local_74c[local_800 * 3] < (int)local_550) {
@@ -689,7 +689,7 @@ void FUN_00465ab0(void)
     DAT_006dd4f8 = 0xb;
     FUN_004039a0(local_204,local_22c,local_554 + 0x13,0);
     local_558 = local_204;
-    while (local_558 = strchr(local_558,0x7e), local_558 != (char *)0x0) {
+    while ((local_558 = strchr(local_558,0x7e), local_558 + 0) != (char *)0x0) {
       local_554 = local_554 + 0x10;
       local_558 = local_558 + 1;
     }

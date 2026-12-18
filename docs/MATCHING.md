@@ -32,16 +32,19 @@ On Linux the original compiler runs through 32-bit Wine. `tools/match.py` conver
 ## The loop
 
 ```
-python tools/match_ghidra.py               # once per checkout (~15 min): converts Ghidra pseudocode, keeps EXACT ones, scores the rest
-python tools/match.py rescore              # once per checkout (~5 min): records masked scores for the starters
-python tools/match.py frame --auto         # automatic: starters whose code already matches get their locals renamed
-python tools/match_permute.py --auto --max-differences 10 --batch 24 --patience 2   # automatic: rewrite search on the nearest starters and partials
-python tools/match.py next --closest       # by hand: starters nearest to exact first (add --shard K/N per parallel agent)
+python tools/match_ghidra.py               # once per checkout (~1.5 min parallel): converts Ghidra pseudocode using types.tsv + exact callees, collapses rep movs & while->for
+python tools/match.py rescore              # once per checkout (~1 min parallel): records masked scores for the starters
+python tools/match_solve.py --roi --max-differences 350 --rounds 6  # automatic: /Zd line-targeted parallel simultaneous-merge solver
+python tools/match.py frame --auto         # automatic: starters with 0 masked diffs get frames solved (palette or 1-compile --struct)
+python tools/match_plan.py --shards 8      # burn-down report and N disjoint, ROI-balanced parallel agent shards
+python tools/match.py next --roi           # by hand: highest bytes-per-diff targets first (add --shard K/N per parallel agent)
+python tools/match.py next --closest       # by hand: starters nearest to exact first
 python tools/match.py next --resume        # by hand: partial files left by earlier sessions, fewest differences first
 python tools/match.py new 0x401350         # creates src/match/fn_00401350.c (from the starter when one exists) and the packet
+python tools/match.py focus 0x401350       # compact view: ONLY differing C lines, -/+ asm, frame summary, and VC2 idiom hints
 python tools/match.py lines 0x401350       # differences grouped by the C line that produced them (best for large functions)
 python tools/match.py diff 0x401350        # compile and compare; repeat until it prints EXACT
-python tools/match.py frame 0x401350       # local layout against the oracle's; --solve renames locals until it matches
+python tools/match.py frame 0x401350 --solve --struct  # deterministic 1-compile packed-struct frame solver
 python tools/verify.py --fast              # gate before committing
 ```
 

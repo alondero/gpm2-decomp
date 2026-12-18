@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Decompiled to C: <strong>1788 of 2277 functions</strong> (46.85% of game code bytes). Rebuildable (C plus assembly scaffolds): 2267 functions (99.07% of game code bytes); 2277 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1788 of 2277 functions</strong> (46.85% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,755 / 2,277</strong>functions decompiled to C<br><span class="meta">77.08% of oracle game functions</span><div class="bar"><div class="fill" style="width:77.08%"></div></div></div>
-  <div class="metric"><strong>573,886 / 1,262,784</strong>game-code bytes decompiled to C<br><span class="meta">45.45% of game-code bytes: the headline figure</span><div class="bar"><div class="fill" style="width:45.45%"></div></div></div>
+  <div class="metric"><strong>1,788 / 2,277</strong>functions decompiled to C<br><span class="meta">78.52% of oracle game functions</span><div class="bar"><div class="fill" style="width:78.52%"></div></div></div>
+  <div class="metric"><strong>591,568 / 1,262,784</strong>game-code bytes decompiled to C<br><span class="meta">46.85% of game-code bytes: the headline figure</span><div class="bar"><div class="fill" style="width:46.85%"></div></div></div>
   <div class="metric"><strong>2,277 / 2,277</strong>functions rebuildable<br><span class="meta">C plus generated assembly scaffolds, bytes and relocations exact</span><div class="bar"><div class="fill" style="width:100%"></div></div></div>
-  <div class="metric"><strong>522</strong>functions still to write in C<br><span class="meta">485 scaffold-only or partial, 37 C with inline-assembly pins</span></div>
+  <div class="metric"><strong>489</strong>functions still to write in C<br><span class="meta">467 scaffold-only, 22 partial pure C, zero _asm pins</span></div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - zero inline assembly in match sources (2026-12-18)</h2>
-<p><strong>Decompiled to C: 1,788/2,277 functions, 591,568/1,262,784 game-code bytes (46.85%).</strong> Rebuildable exact C plus generated assembly scaffolds is 99.56%.</p>
-<p><code>src/match/</code> now contains zero <code>_asm</code> lines: the last seven pinned files (<code>FUN_004523e0</code>, <code>FUN_0041de80</code>, <code>FUN_00469930</code>, <code>FUN_0046dd90</code>, <code>FUN_0046e920</code>, <code>FUN_00484bc0</code>, <code>FUN_004aa220</code>) were converted to clean C. Ten converted functions are partial (masked scores 73.6-99.7%) rather than byte-exact, mainly because VC2 addition-operand canonicalisation in row-chain table indexing resists every documented spelling in context. Next: close those ordering gaps so partial functions become exact again, then resume unmatched functions.</p>
+<h2>Latest update - 100x acceleration tooling buildout and audit (2026-12-18)</h2>
+<p><strong>Decompiled to C: 1,788/2,277 functions, 591,568/1,262,784 game-code bytes (46.85%).</strong> Rebuildable exact C plus generated assembly scaffolds is back to <strong>100.00%</strong> (2,277/2,277 functions; <code>relink.py --strict</code> reproduces all 1,297,226 <code>.text</code> bytes with 0 diffs).</p>
+<p>Built and measured a five-pillar acceleration stack in <code>docs/ACCELERATION.md</code>: (1) 39x faster evaluation and multi-core parallel builds in <code>tools/match.py</code> (36 KB function 5.99 s &rarr; 0.15 s; full check in 2.1 s), (2) deterministic 1-compile packed-struct frame solver (<code>frame --solve --struct</code>) and compact <code>focus</code> diagnostics in <code>tools/match_debug.py</code>, (3) upgraded <code>tools/match_ghidra.py</code> + <code>src/match/symbols.tsv</code> (using <code>types.tsv</code>, exact-C callees, <code>rep movs</code> collapse, and <code>while</code>&rarr;<code>for</code>), (4) <code>tools/match_solve.py</code> line-targeted simultaneous-merge solver across CPU cores, and (5) <code>tools/match_plan.py</code> ROI burn-down and disjoint N-agent shard planner. Next: run parallel ROI shards with <code>match_plan.py --shards N</code> using the <code>focus</code> &rarr; <code>match_solve.py</code> &rarr; <code>frame --solve --struct</code> loop.</p>
 </div>
 
 <div class="position">
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-18</td><td>100x acceleration tooling buildout: 39x faster <code>match.py</code> + multi-core builds + <code>next --roi</code>, 1-compile <code>--struct</code> frame solver &amp; <code>focus</code> brief, upgraded <code>match_ghidra.py</code> + <code>symbols.tsv</code> (non-compiling starters 18&rarr;5, <code>0x004c5be0</code> diffs halved), new <code>match_solve.py</code> line-targeted simultaneous-merge solver, <code>match_plan.py</code> multi-agent shard planner, and 100% rebuildable scaffolds + strict <code>.text</code> relink green</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>Five more exact starters: <code>FUN_00470270</code> (race text output), <code>FUN_004eeec0</code> (marker renderer) and <code>FUN_004ed300</code> (FLI animation playback) via ordered struct frames, inlined call-result tests and callee-signedness declaration fixes; total 1,788/2,277 and 591,568 bytes</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>Nearest-exact starter conversions: <code>FUN_00444df0</code> (menu text dispatch) and <code>FUN_00449e50</code> (menu row cycling) exact via ordered struct frames and corrected branch shapes; total 1,785/2,277 and 590,202 bytes</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>Zero inline assembly in <code>src/match/</code>: final seven pinned files converted to clean C; ten functions now partial pending operand-order exactness; decompiled total steady at 1,783/2,277 and 589,378 bytes</td></tr>

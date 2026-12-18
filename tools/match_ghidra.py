@@ -43,6 +43,7 @@ typedef unsigned char undefined1;
 typedef unsigned short undefined2;
 typedef unsigned int undefined3;
 typedef unsigned int undefined4;
+typedef double undefined6;
 typedef unsigned char byte;
 typedef unsigned int uint3;
 typedef int int3;
@@ -63,10 +64,16 @@ typedef int code();
 #define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
 #define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
 #define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
+#define CONCAT24(a, b) ((unsigned int)(b))
+#define CONCAT26(a, b) ((unsigned int)(b))
 #define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
+#define CONCAT44(a, b) ((double)(unsigned int)(b))
 #define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
 #define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
 #define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
+#define SUB84(x, n) ((unsigned int)(x))
+#define SUB82(x, n) ((unsigned short)(x))
+#define SUB81(x, n) ((unsigned char)(x))
 #define ZEXT14(x) ((unsigned int)(unsigned char)(x))
 #define ZEXT24(x) ((unsigned int)(unsigned short)(x))
 #define ZEXT12(x) ((unsigned short)(unsigned char)(x))
@@ -108,16 +115,41 @@ def signature(text):
 
 
 class SignatureTable:
-    """Prototypes of game functions taken from their own pseudocode."""
+    """Prototypes of game functions: proven exact C definitions first, then Ghidra pseudocode."""
 
     def __init__(self, session):
         self.session = session
         self.cache = {}
 
+    def _exact_prototype(self, va):
+        path = match.SRC / ("fn_%08x.c" % va)
+        if not path.is_file():
+            return None
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if match.read_stamp(path) != "exact":
+            return None
+        found = re.search(
+            r"(?m)^([A-Za-z_][\w\s\*]*?\b(?:__stdcall\s+|__fastcall\s+|__cdecl\s+)?\w+_%08x\s*\([^;{]*\))\s*\{" % va,
+            text, re.I,
+        )
+        if not found:
+            return None
+        head = " ".join(found.group(1).split())
+        # Ensure the declared name is FUN_<va> so Ghidra callers match it.
+        head = re.sub(r"\b\w+_%08x\b" % va, "FUN_%08x" % va, head, flags=re.I)
+        # Skip signatures that rely on custom typedefs not in PRELUDE.
+        if re.search(r"\b(?:struct|union)\s+\w+", head):
+            return None
+        return clean_head(head) + ";"
+
     def prototype(self, va):
         if va not in self.cache:
-            text = read_pseudocode(va)
-            self.cache[va] = clean_head(signature(text)) + ";" if text else "int FUN_%08x();" % va
+            proven = self._exact_prototype(va)
+            if proven:
+                self.cache[va] = proven
+            else:
+                text = read_pseudocode(va)
+                self.cache[va] = clean_head(signature(text)) + ";" if text else "int FUN_%08x();" % va
         return self.cache[va]
 
 
@@ -208,7 +240,7 @@ def call_arity(body, name):
 
 PARTIAL_ACCESS = re.compile(r"\b([A-Za-z_]\w*)\._(\d+)_([124])_")
 PARTIAL_TYPES = {"1": "unsigned char", "2": "unsigned short", "4": "unsigned int"}
-RAM_NAME = re.compile(r"\b[a-z]{1,3}Ram([0-9a-f]{8})\b")
+RAM_NAME = re.compile(r"\b(?:[a-z]{1,3}Ram|ram0x)([0-9a-f]{8})\b")
 FUNCTION_VALUE = re.compile(r"(?<![&\w])(?<!\(void \*\))\b(FUN_[0-9a-f]{8})\b(?!\s*\()")
 LABEL_BEFORE_CLOSE = re.compile(r"(?m)^([ \t]*(?:case [^\n]+?|\w+):)[ \t]*\n([ \t]*\})")
 ODD_STRING_LABEL = re.compile(r"\b([su])_(?![\w]*_[0-9a-f]{8}\b)[^\s,;]*?_([0-9a-f]{8})(?![0-9a-f])")
@@ -229,9 +261,116 @@ def normalise_body(body):
     body = ODD_STRING_LABEL.sub(r"\1_str_\2", body)
     body = re.sub(r"\(\s*ulonglong\s*\)", "(unsigned int)", body)
     body = re.sub(r"\(\s*longlong\s*\)", "(int)", body)
+    body = re.sub(r"\(\s*(?:unsigned\s+|signed\s+)?(?:char|short|int|byte|undefined[124]?)\s*\[\s*\d+\s*\]\s*\)", "(void *)", body)
+    body = re.sub(r"\bbuiltin_strncpy\s*\(", "strncpy(", body)
+    body = re.sub(r"(?<!_)\bftol\s*\(", "_ftol(", body)
     body = FUNCTION_VALUE.sub(r"(void *)\1", body)
     body = LABEL_BEFORE_CLOSE.sub(r"\1 ;\n\2", body)
     return body
+
+
+REP_MOVS_LOOP = re.compile(
+    r"(?P<indent>[ \t]+)(?P<v1>\w+)\s*=\s*(?P<e1>[^;]+?);\s*\n"
+    r"[ \t]+(?P<v2>\w+)\s*=\s*(?P<e2>[^;]+?);\s*\n"
+    r"[ \t]+for\s*\(\s*(?P<cnt>\w+)\s*=\s*(?P<num>0x[0-9a-fA-F]+|\d+);\s*(?P=cnt)\s*!=\s*0;\s*(?P=cnt)\s*=\s*(?P=cnt)\s*\+\s*-1\)\s*\{\s*\n"
+    r"[ \t]+\*(?P<dst>\w+)\s*=\s*\*(?P<src>\w+);\s*\n"
+    r"[ \t]+(?P<inc1>\w+)\s*=\s*(?P=inc1)\s*\+\s*1;\s*\n"
+    r"[ \t]+(?P<inc2>\w+)\s*=\s*(?P=inc2)\s*\+\s*1;\s*\n"
+    r"[ \t]+\}"
+    r"(?P<tail>(?:\s*\n[ \t]+\*\((?:undefined2|short|ushort|unsigned short)\s*\*\)(?P=dst)\s*=\s*\*(?:\((?:undefined2|short|ushort|unsigned short)\s*\*\)|\(short\)\*)(?P=src);)?"
+    r"(?:\s*\n[ \t]+\*\((?:undefined1|char|byte|unsigned char)\s*\*\)(?P=dst)\s*=\s*\*(?:\((?:undefined1|char|byte|unsigned char)\s*\*\))(?P=src);|"
+    r"\s*\n[ \t]+(?P=dst)\[2\]\s*=\s*(?P=src)\[2\];)?)"
+)
+
+
+def collapse_rep_movs(body):
+    """Replace Ghidra's expanded rep-movsd copy loops with VC2 packed-struct assignments.
+
+    Returns (rewritten_body, set_of_copy_byte_sizes).
+    """
+    copy_sizes = set()
+    maybe_dead = set()
+
+    def replace(m):
+        v1, e1, v2, e2 = m.group("v1"), m.group("e1"), m.group("v2"), m.group("e2")
+        dst, src = m.group("dst"), m.group("src")
+        if {v1, v2} != {dst, src} or {m.group("inc1"), m.group("inc2")} != {dst, src}:
+            return m.group(0)
+        src_expr = e1 if v1 == src else e2
+        dst_expr = e1 if v1 == dst else e2
+        total = int(m.group("num"), 0) * 4
+        tail = m.group("tail") or ""
+        if "undefined2" in tail or "short" in tail:
+            total += 2
+        if "[2]" in tail or "undefined1" in tail or "char" in tail or "byte" in tail:
+            total += 1
+        if total <= 0:
+            return m.group(0)
+        copy_sizes.add(total)
+        maybe_dead.update((src, dst, m.group("cnt")))
+        return "%s*(_copy_%d *)(%s) = *(_copy_%d *)(%s);" % (
+            m.group("indent"), total, " ".join(dst_expr.split()), total, " ".join(src_expr.split())
+        )
+
+    rewritten = REP_MOVS_LOOP.sub(replace, body)
+    if not copy_sizes:
+        return body, copy_sizes
+    # Remove local declarations that became completely unused after collapsing the copy loops.
+    open_brace = rewritten.find("{")
+    if open_brace >= 0:
+        head, rest = rewritten[:open_brace + 1], rewritten[open_brace + 1:]
+        for var in maybe_dead:
+            decl_re = re.compile(r"(?m)^[ \t]+(?:(?:unsigned|signed)\s+)?[A-Za-z_]\w*\s+\**\s*%s\s*;\s*\n" % re.escape(var))
+            without_decl = decl_re.sub("", rest, count=1)
+            if without_decl != rest and not re.search(r"\b%s\b" % re.escape(var), without_decl):
+                rest = without_decl
+        rewritten = head + rest
+    return rewritten, copy_sizes
+
+
+def convert_while_to_for(body):
+    """Convert Ghidra `v = init; while (cond) { ...; v = v + step; }` into `for (v = init; cond; v = v + step)`."""
+    lines = body.splitlines(keepends=True)
+    out = []
+    i = 0
+    n = len(lines)
+    init_re = re.compile(r"^(?P<indent>[ \t]+)(?P<var>\w+)\s*=\s*(?P<init>[^;]+);\s*$")
+    while_re = re.compile(r"^(?P<indent>[ \t]+)while\s*\((?P<cond>.+)\)\s*\{\s*$")
+    while i < n:
+        m_init = init_re.match(lines[i].rstrip("\r\n"))
+        if m_init and i + 1 < n:
+            m_while = while_re.match(lines[i + 1].rstrip("\r\n"))
+            if m_while and m_while.group("indent") == m_init.group("indent"):
+                var = m_init.group("var")
+                cond = m_while.group("cond").strip()
+                if re.search(r"\b%s\b" % re.escape(var), cond):
+                    # Find matching closing brace of this while loop.
+                    depth = 1
+                    j = i + 2
+                    while j < n and depth > 0:
+                        depth += lines[j].count("{") - lines[j].count("}")
+                        j += 1
+                    close_idx = j - 1
+                    if depth == 0 and close_idx > i + 2:
+                        step_line = lines[close_idx - 1].strip()
+                        step_re = re.fullmatch(
+                            r"%s\s*=\s*%s\s*([+-])\s*([^;]+);" % (re.escape(var), re.escape(var)),
+                            step_line,
+                        )
+                        if step_re and "continue;" not in "".join(lines[i + 2:close_idx - 1]):
+                            step_expr = "%s = %s %s %s" % (var, var, step_re.group(1), step_re.group(2).strip())
+                            indent = m_init.group("indent")
+                            out.append("%sfor (%s = %s; %s; %s) {\n" % (
+                                indent, var, m_init.group("init").strip(), cond, step_expr
+                            ))
+                            inner = convert_while_to_for("".join(lines[i + 2:close_idx - 1]))
+                            out.append(inner)
+                            out.append(lines[close_idx])
+                            i = close_idx + 1
+                            continue
+        out.append(lines[i])
+        i += 1
+    return "".join(out)
 
 
 def needed_prelude(body):
@@ -256,7 +395,7 @@ def access_sizes(session, va):
     return sizes
 
 
-def global_type(name, sizes, signed, body=""):
+def global_type(name, sizes, signed, body="", ledger=None):
     address = int(name[-8:], 16)
     if name.startswith(("s_", "u_")):
         return "%s %s[]" % ("char" if name.startswith("s_") else "unsigned short", name)
@@ -271,6 +410,10 @@ def global_type(name, sizes, signed, body=""):
     # `*(undefined4 *)(&DAT_x + offset)`, so byte arithmetic must keep a byte type.
     escaped = re.escape(name)
     byte_arithmetic = re.search(r"&%s\s*[+-]|\*\)\s*&%s\b|\(\s*\w+\s*\)\s*&%s\b" % (escaped, escaped, escaped), body)
+    if ledger and not byte_arithmetic and address in ledger:
+        decl, _, status, _ = ledger[address]
+        if status in ("consistent", "proven") and not decl.endswith("[]") and "*" not in decl:
+            return "%s %s" % (decl, name)
     if name.startswith("DAT_") and byte_arithmetic:
         found = set()
     kinds = {kind for kind, _ in found}
@@ -291,9 +434,10 @@ def global_type(name, sizes, signed, body=""):
 
 
 VARIANTS = (
-    {"signed": False, "strip_return": True},
-    {"signed": True, "strip_return": True},
-    {"signed": False, "strip_return": False},
+    {"signed": False, "strip_return": True, "use_ledger": True, "clean_loops": True},
+    {"signed": True, "strip_return": True, "use_ledger": True, "clean_loops": True},
+    {"signed": False, "strip_return": True, "use_ledger": False, "clean_loops": False},
+    {"signed": False, "strip_return": False, "use_ledger": True, "clean_loops": True},
 )
 
 
@@ -302,7 +446,7 @@ def strip_final_return(body):
     return re.sub(r"\n\s*return;\s*\n\}\s*$", "\n}\n", body)
 
 
-def convert(session, signatures, va, signed=False, strip_return=True):
+def convert(session, signatures, va, signed=False, strip_return=True, use_ledger=False, clean_loops=False, ledger=None):
     """Compilable C for one function from its pseudocode, or raise ValueError."""
     text = read_pseudocode(va)
     if text is None:
@@ -316,6 +460,10 @@ def convert(session, signatures, va, signed=False, strip_return=True):
     body = re.sub(r"\bstack0x([0-9a-f]+)\b", lambda m: "(*(int *)((char *)&param_1 + %d))" % (int(m[1], 16) - 4), body)
     head = signature(body)
     body = normalise_body(body)
+    copy_sizes = set()
+    if clean_loops:
+        body, copy_sizes = collapse_rep_movs(body)
+        body = convert_while_to_for(body)
     if "FUN_%08x" % va not in head:
         raise ValueError("pseudocode head does not name the function")
     sizes = access_sizes(session, va)
@@ -330,6 +478,9 @@ def convert(session, signatures, va, signed=False, strip_return=True):
         if name.startswith("FUN_") and callee is not None:
             if callee in session.inventory:
                 declarations.append(prototype_for_call_arity(signatures.prototype(callee), call_arity(body, name)))
+            continue
+        if name == "_ftol":
+            declarations.append("int _ftol();")
             continue
         if name not in session.oracle.imports:
             continue
@@ -358,7 +509,12 @@ def convert(session, signatures, va, signed=False, strip_return=True):
         prelude = prelude.replace(includes, "".join("#define %s %s_hidden\n" % (n, n) for n in hidden)
                                   + includes + "".join("#undef %s\n" % n for n in hidden))
     lines = ["// MATCH: todo", "// Oracle function at virtual address 0x%08x. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely." % va, "", prelude]
-    lines += ["extern %s;" % global_type(name, sizes, signed, body) for name in names]
+    if copy_sizes:
+        lines += ["#pragma pack(push, 1)"]
+        lines += ["typedef struct { unsigned char b[%d]; } _copy_%d;" % (sz, sz) for sz in sorted(copy_sizes)]
+        lines += ["#pragma pack(pop)"]
+    active_ledger = ledger if use_ledger else None
+    lines += ["extern %s;" % global_type(name, sizes, signed, body, ledger=active_ledger) for name in names]
     lines += declarations
     registers = sorted(name for name in set(GHIDRA_REGISTERS.findall(body))
                        if not re.search(r"(?m)^\s*[A-Za-z_][\w \t*]*\b%s\s*(\[[^\]]*\])?;" % re.escape(name), body))
@@ -372,7 +528,12 @@ def evaluate(session, candidates):
     """candidates: {path: va}. Returns {path: (score, exact, error, masked score fields or None)}."""
     if not candidates:
         return {}
-    kind, _, report = session.evaluate_sources(sorted(candidates))
+    prev = getattr(session, "fast_eval", False)
+    session.fast_eval = True
+    try:
+        kind, _, report = session.evaluate_sources(sorted(candidates))
+    finally:
+        session.fast_eval = prev
     if kind != "original":
         raise SystemExit("match_ghidra needs the original compiler; see docs/MATCHING.md")
     results = {}
@@ -395,24 +556,38 @@ def keeps_existing_starter(existing, score, masked):
     """
     if not existing or existing.get("error") and not existing.get("score"):
         return False
+    if "unresolved symbol" in str(existing.get("error") or ""):
+        return False
     if masked and "masked_differences" in existing:
         return (existing["masked_differences"], -existing["score"]) < (masked["masked_differences"], -score)
     return existing.get("score", 0.0) > score
 
 
+def _variant_rank(score, exact, masked):
+    """Larger is better: exact first, then fewest masked differences, then highest byte score."""
+    diffs = masked["masked_differences"] if masked and "masked_differences" in masked else (1 << 30)
+    return (1 if exact else 0, -diffs, score)
+
+
 def run(session, targets, write_exact=True, verbose=False):
+    from tools import match_types
     signatures = SignatureTable(session)
+    ledger = match_types.by_address()
     work = STARTERS / "work"
     work.mkdir(parents=True, exist_ok=True)
     candidates, sources = {}, {}
     for va in targets:
+        seen_texts = set()
         for number, variant in enumerate(VARIANTS):
             try:
-                source = convert(session, signatures, va, **variant)
+                source = convert(session, signatures, va, ledger=ledger, **variant)
             except ValueError as reason:
                 if verbose:
                     print("0x%08x skipped: %s" % (va, reason))
                 break
+            if source in seen_texts:
+                continue
+            seen_texts.add(source)
             path = work / ("ghidra_v%d_%08x.c" % (number, va))
             path.write_text(source, encoding="utf-8")
             candidates[path.resolve()] = va
@@ -421,7 +596,7 @@ def run(session, targets, write_exact=True, verbose=False):
     best = {}
     for path, (score, exact, error, masked) in results.items():
         va = candidates[path]
-        if va not in best or (exact, score) > (best[va][1], best[va][0]):
+        if va not in best or _variant_rank(score, exact, masked) > _variant_rank(best[va][0], best[va][1], best[va][4]):
             best[va] = (score, exact, error, path, masked)
     index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.is_file() else {}
     kept = 0
