@@ -44,7 +44,7 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned int DAT_0069c994;
+extern unsigned int DAT_0069c994[];
 extern unsigned int DAT_0069c998;
 extern unsigned char DAT_0069eb5a;
 extern unsigned char DAT_006dace0;
@@ -75,14 +75,12 @@ void FUN_00461470(void)
   FUN_00406de0(f.cache_outer,0x14,0x1e,0,0xdc);
   for (; f.index < 6; f.index = f.index + 1) {
     if ((&DAT_0069eb5a)[(int)(short)DAT_006dc7e0 * 0xe78 + f.index] == '\x02') {
-      _asm mov eax, dword ptr [ebp - 0xc]
-      _asm cmp dword ptr [DAT_0069c994], eax
-      _asm jne car_name_not_selected
-      f.colour = 0xdc;
-      goto car_name_colour_done;
-car_name_not_selected:
-      f.colour = 0xb;
-car_name_colour_done:
+      if (f.index == (int)(DAT_0069c994[0] + 0)) {
+        f.colour = 0xdc;
+      }
+      else {
+        f.colour = 0xb;
+      }
       LoadStringA(DAT_006f7348,f.string_id,&DAT_006dace0,0xff);
       f.cache_inner = (int)&DAT_006dace0;
       FUN_00406de0(f.cache_inner,0x14,f.y,0,f.colour);

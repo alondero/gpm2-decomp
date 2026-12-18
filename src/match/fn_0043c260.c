@@ -92,12 +92,10 @@ void FUN_0043c260(void)
       f.value = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
     }
     DAT_0069c994 = f.value - 2;
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm cmp dword ptr [DAT_0069c994], eax
-    _asm je skip_race_update
-    FUN_0043c0e0(f.old,1);
-    FUN_0043c0e0(DAT_0069c994,1);
-skip_race_update:
+    if (f.old != ((&DAT_0069c994)[0] + 0)) {
+      FUN_0043c0e0(f.old,1);
+      FUN_0043c0e0(DAT_0069c994,1);
+    }
     break;
   }
 }
