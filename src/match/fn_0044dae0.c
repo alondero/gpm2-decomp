@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 99.3%, 1 differ)
 // Oracle function at virtual address 0x0044dae0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -43,6 +43,7 @@ typedef int code();
 #define TRUNC(x) ((int)(x))
 #define NAN(x) 0
 #define halt_baddata() 0
+#pragma intrinsic(memset)
 
 
 void FUN_0044dae0(int param_1,int param_2)
@@ -60,10 +61,7 @@ void FUN_0044dae0(int param_1,int param_2)
 
   f.version = 0x300;
   f.count = 0x100;
-  _asm lea edi, [ebp - 0x400]
-  _asm xor eax, eax
-  _asm mov ecx, 0x100
-  _asm rep stosd
+  memset(f.palette,0,0x400);
   f.dc = GetDC((HWND)0);
   if (GetSystemPaletteUse(f.dc) == 2) {
     for (f.index = 0; f.index < param_2; f.index = f.index + 1) {
@@ -96,14 +94,13 @@ void FUN_0044dae0(int param_1,int param_2)
 copy2_inc:
     f.index = f.index + 1;
 copy2_test:
-    _asm mov eax, dword ptr [ebp - 0x410]
-    _asm cmp dword ptr [ebp - 0x40c], eax
-    _asm jge copy2_done
+    if (((f.index + 0) * 1) < f.remaining) {
     f.palette[f.index * 4] = *(unsigned char *)(param_1 + 2 + f.index * 4);
     f.palette[f.index * 4 + 1] = *(unsigned char *)(param_1 + 1 + f.index * 4);
     f.palette[f.index * 4 + 2] = *(unsigned char *)(param_1 + f.index * 4);
     f.palette[f.index * 4 + 3] = 1;
     goto copy2_inc;
+    }
 copy2_done:
     ;
     for (; f.index < 0x100 - f.half; f.index = f.index + 1) {
