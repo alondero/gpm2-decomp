@@ -107,7 +107,7 @@ void FUN_00488930(int param_1)
     int inner;
     int row;
     int coordinate_pair;
-    int total_time;
+    uint total_time;
     int initial_seed;
   } f;
   
@@ -115,33 +115,11 @@ void FUN_00488930(int param_1)
   f.initial_seed = (int)DAT_0066d26a;
   FUN_00489800();
   DAT_00661208 = (undefined2)(((uint)DAT_0066d19a * 100) / (uint)(int)DAT_00678a00);
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_0066d19c
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*2]
-  _asm lea eax, [eax + eax*4]
-  _asm shl eax, 5
-  _asm mov dword ptr [ebp - 8], eax
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_0066d19d
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm shl eax, 3
-  _asm add eax, 0x1388
-  _asm add dword ptr [ebp - 8], eax
-  _asm xor eax, eax
-  _asm mov ax, word ptr DAT_0066d19e
-  _asm add dword ptr [ebp - 8], eax
-  _asm movsx ecx, word ptr DAT_00678a00
-  _asm mov eax, dword ptr [ebp - 8]
-  _asm sub edx, edx
-  _asm div ecx
-  _asm mov dword ptr [ebp - 8], eax
-  _asm mov eax, dword ptr [ebp - 8]
-  _asm mov dword ptr DAT_0067dbd0, eax
+  f.total_time = (uint)DAT_0066d19c * 60000;
+  f.total_time += (uint)DAT_0066d19d * 1000 + 5000;
+  f.total_time += (uint)DAT_0066d19e;
+  f.total_time = f.total_time / (uint)(int)DAT_00678a00;
+  DAT_0067dbd0 = f.total_time;
   for (f.row = 0; (int)f.row < 0x10; f.row = f.row + 1) {
     (&DAT_006515a0)[f.row] = 0;
   }
@@ -205,28 +183,9 @@ void FUN_00488930(int param_1)
            (&DAT_00678a00)[*(short *)(f.row * 0x606 + 4 + DAT_00638ba8)] + -4;
       *(short *)(f.row * 0x606 + 2 + DAT_00638ba8) =
            *(short *)(&DAT_00678a02 + *(short *)(f.row * 0x606 + 4 + DAT_00638ba8) * 2) + -4;
-      _asm mov eax, dword ptr [ebp - 0x10]
-      _asm mov ecx, eax
-      _asm shl eax, 9
-      _asm add eax, ecx
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm movsx eax, word ptr [eax + ecx + 4]
-      _asm and eax, 0xfffffffe
-      _asm sar eax, 0
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm mov ax, word ptr DAT_006811a6[eax]
-      _asm mov ecx, dword ptr [ebp - 0x10]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm mov edx, dword ptr DAT_00638ba8
-      _asm mov word ptr [ecx + edx + 0xa], ax
+      *(undefined2 *)(f.row * 0x606 + 10 + DAT_00638ba8) =
+           *(undefined2 *)((int)&DAT_006811a6 +
+                          ((int)*(short *)(f.row * 0x606 + 4 + DAT_00638ba8) >> 1) * 0xe);
       if ((f.row & 1) != 0) {
         *(undefined2 *)(f.row * 0x606 + 0x62 + DAT_00638ba8) = 4;
         *(undefined2 *)(f.row * 0x606 + 0x66 + DAT_00638ba8) = 4;

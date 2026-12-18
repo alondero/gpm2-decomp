@@ -77,65 +77,14 @@ void FUN_00521730(void)
   f.pass = 0;
   for (f.row = 0; f.row < 0x27; f.row = f.row + 1) {
     f.indices[f.row] = f.row;
-    _asm mov eax, dword ptr [ebp - 0x1e8]
-    _asm mov ecx, eax
-    _asm shl eax, 9
-    _asm add eax, ecx
-    _asm add eax, ecx
-    _asm lea eax, [eax + eax*2]
-    _asm mov ecx, dword ptr DAT_00638ba8
-    _asm mov al, byte ptr [eax + ecx + 0x514]
-    _asm and eax, 0xff
-    _asm cmp eax, 8
-    _asm jl row_valid
-    f.times[f.row] = -3;
-    f.scores[f.row] = -3;
-    _asm jmp row_valid_done
-row_valid:
+    if (8 <= *(byte *)(f.row * 0x606 + 0x514 + DAT_00638ba8)) {
+      f.times[f.row] = -3;
+      f.scores[f.row] = -3;
+      goto row_valid_done;
+    }
     f.valid_count = f.valid_count + 1;
-    _asm mov eax, dword ptr [ebp - 0x1e8]
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm movsx ecx, word ptr DAT_00651258[eax*2]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*2]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm shl ecx, 4
-    _asm mov eax, dword ptr [ebp - 0x1e8]
-    _asm mov edx, eax
-    _asm shl eax, 3
-    _asm sub eax, edx
-    _asm movsx eax, word ptr DAT_0065125a[eax*2]
-    _asm shl eax, 2
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm add ecx, eax
-    _asm mov eax, dword ptr [ebp - 0x1e8]
-    _asm mov edx, eax
-    _asm shl eax, 3
-    _asm sub eax, edx
-    _asm movsx eax, word ptr DAT_00651256[eax*2]
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*2]
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*2]
-    _asm lea eax, [eax + eax*4]
-    _asm shl eax, 6
-    _asm add ecx, eax
-    _asm mov eax, dword ptr [ebp - 0x1e8]
-    _asm mov edx, eax
-    _asm shl eax, 3
-    _asm sub eax, edx
-    _asm mov ebx, 0x64
-    _asm movsx eax, word ptr DAT_0065125c[eax*2]
-    _asm cdq
-    _asm idiv ebx
-    _asm add ecx, eax
-    _asm mov eax, dword ptr [ebp - 0x1e8]
-    _asm mov dword ptr [ebp + eax*4 - 0x140], ecx
+    f.times[f.row] =
+         (((*(short *)(&DAT_00651258 + f.row * 0xe) * 6000 + *(short *)(&DAT_0065125a + f.row * 0xe) * 100) * 1 + *(short *)(&DAT_00651256 + f.row * 0xe) * 360000) * 1 + (int)*(short *)(&DAT_0065125c + f.row * 0xe) / 100) * 1;
     f.scores[f.row] = (int)*(short *)(&DAT_00651254 + f.row * 0xe);
     if ((*(short *)(f.row * 0x606 + 6 + DAT_00638ba8) == 0x82) &&
        (DAT_0066d252 <= *(short *)(&DAT_00651254 + f.row * 0xe))) {
@@ -147,73 +96,46 @@ row_valid:
 row_valid_done:
     ;
   }
+  do {
 sort_outer_start:
-  f.row = 0;
-  _asm jmp sort_outer_test
-sort_outer_increment:
-  f.row = f.row + 1;
-sort_outer_test:
-  _asm cmp dword ptr [ebp - 0x1e8], 0x26
-  _asm jge sort_threshold
-  f.inner = 0;
-  _asm jmp sort_inner_test
-sort_inner_increment:
-  f.inner = f.inner + 1;
-sort_inner_test:
-  _asm cmp dword ptr [ebp - 0x1f0], 0x26
-  _asm jge sort_inner_done
-  _asm mov eax, dword ptr [ebp - 0x1f0]
-  _asm mov ecx, dword ptr [ebp - 0x1f0]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x9c]
-  _asm cmp dword ptr [ebp + eax*4 - 0x98], ecx
-  _asm jle sort_first_not_greater
-    f.temp_time = f.times[f.inner + 1];
-    f.times[f.inner + 1] = f.times[f.inner];
-    f.times[f.inner] = f.temp_time;
-    f.temp_swap = f.scores[f.inner + 1];
-    f.scores[f.inner + 1] = f.scores[f.inner];
-    f.scores[f.inner] = f.temp_swap;
-    f.temp_swap = f.indices[f.inner + 1];
-    f.indices[f.inner + 1] = f.indices[f.inner];
-    f.indices[f.inner] = f.temp_swap;
-  _asm jmp sort_inner_increment
-sort_first_not_greater:
-  _asm mov eax, dword ptr [ebp - 0x1f0]
-  _asm mov ecx, dword ptr [ebp - 0x1f0]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x9c]
-  _asm cmp dword ptr [ebp + eax*4 - 0x98], ecx
-  _asm jne sort_no_swap
-  _asm mov eax, dword ptr [ebp - 0x1f0]
-  _asm mov ecx, dword ptr [ebp - 0x1f0]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x140]
-  _asm cmp dword ptr [ebp + eax*4 - 0x13c], ecx
-  _asm jge sort_no_swap
-    f.temp_time = f.times[f.inner + 1];
-    f.times[f.inner + 1] = f.times[f.inner];
-    f.times[f.inner] = f.temp_time;
-    f.temp_swap = f.scores[f.inner + 1];
-    f.scores[f.inner + 1] = f.scores[f.inner];
-    f.scores[f.inner] = f.temp_swap;
-    f.temp_swap = f.indices[f.inner + 1];
-    f.indices[f.inner + 1] = f.indices[f.inner];
-    f.indices[f.inner] = f.temp_swap;
-  _asm jmp sort_inner_increment
-sort_no_swap:
-  _asm jmp sort_inner_increment
-sort_inner_done:
-  _asm jmp sort_outer_increment
-sort_threshold:
-  _asm mov eax, dword ptr [ebp - 0x98]
-  _asm add eax, 4
-  _asm cmp eax, dword ptr [ebp - 0x9c]
-  _asm jge sort_finished
-  f.scores[0] = f.scores[1] - 2;
-  *(short *)(&DAT_00651254 + f.indices[0] * 0xe) = (short)f.scores[0];
-  f.pass = f.pass + 1;
-  _asm cmp dword ptr [ebp - 0xa0], 3
-  _asm jge sort_finished
-  _asm jmp sort_outer_start
-sort_finished:
+    for (f.row = 0; f.row < 0x26; f.row = f.row + 1) {
+      for (f.inner = 0; f.inner < 0x26; f.inner = f.inner + 1) {
+        if (f.scores[f.inner] < f.scores[f.inner + 1]) {
+          f.temp_time = f.times[f.inner + 1];
+          f.times[f.inner + 1] = f.times[f.inner];
+          f.times[f.inner] = f.temp_time;
+          f.temp_swap = f.scores[f.inner + 1];
+          f.scores[f.inner + 1] = f.scores[f.inner];
+          f.scores[f.inner] = f.temp_swap;
+          f.temp_swap = f.indices[f.inner + 1];
+          f.indices[f.inner + 1] = f.indices[f.inner];
+          f.indices[f.inner] = f.temp_swap;
+          continue;
+        }
+        if ((f.scores[f.inner] == f.scores[f.inner + 1]) &&
+           (f.times[f.inner + 1] < f.times[f.inner])) {
+          f.temp_time = f.times[f.inner + 1];
+          f.times[f.inner + 1] = f.times[f.inner];
+          f.times[f.inner] = f.temp_time;
+          f.temp_swap = f.scores[f.inner + 1];
+          f.scores[f.inner + 1] = f.scores[f.inner];
+          f.scores[f.inner] = f.temp_swap;
+          f.temp_swap = f.indices[f.inner + 1];
+          f.indices[f.inner + 1] = f.indices[f.inner];
+          f.indices[f.inner] = f.temp_swap;
+          continue;
+        }
+      }
+    }
+    if (f.scores[1] + 4 < f.scores[0]) {
+      f.scores[0] = f.scores[1] - 2;
+      *(short *)(&DAT_00651254 + f.indices[0] * 0xe) = (short)f.scores[0];
+      f.pass = f.pass + 1;
+      if (f.pass < 3) {
+        goto sort_outer_start;
+      }
+    }
+  } while (0);
   for (f.inner = 0; f.inner < 0x27; f.inner = f.inner + 1) {
     *(short *)(f.indices[f.inner] * 0x606 + 0xc + DAT_00638ba8) = (short)f.inner;
   }
