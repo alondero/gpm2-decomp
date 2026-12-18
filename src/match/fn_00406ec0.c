@@ -65,10 +65,7 @@ void FUN_00406ec0(void)
      (*(int *)(&DAT_006e5720 + DAT_00715090 * 0x40) == 10)) {
     DAT_00715090 = FUN_004074b0();
     if (DAT_00715090 != 9999) {
-      _asm mov eax, dword ptr DAT_00715090
-      _asm shl eax, 6
-      _asm test byte ptr DAT_006e575c[eax], 1
-      _asm jne epilogue
+      if (((((&DAT_006e575c)[DAT_00715090 * 0x40] & 1) == 1) == 0)) {
       if (*(int *)(&DAT_006e5720 + DAT_00715090 * 0x40) == 4) {
         (*DAT_006be6f4)();
         DAT_00715090 = 9999;
@@ -91,6 +88,7 @@ void FUN_00406ec0(void)
         if (DAT_00715090 < DAT_00715088 + 0) {
           FUN_00406830(DAT_00715090,0x40);
         }
+      }
       }
     }
   }

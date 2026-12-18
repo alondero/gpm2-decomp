@@ -55,7 +55,7 @@ int FUN_004037b0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 pa
 int FUN_004253d0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6, int param_7);
 int FUN_0044d670(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 
-void FUN_0041db30(byte param_1)
+void FUN_0041db30(int param_1)
 
 {
   struct {
@@ -84,9 +84,7 @@ void FUN_0041db30(byte param_1)
     DAT_006dd4f8 = 0xb;
     FUN_004037b0(frame.value,0x96,frame.loop * 0x14 + 0x112,0);
   }
-  _asm test byte ptr [ebp + 8], 2
-  _asm je editor_keys_done
-  FUN_0044d670(0x82,0x112,0xaf,0x188);
-editor_keys_done:
-  ;
+  if ((param_1 & 2) != 0) {
+    FUN_0044d670(0x82,0x112,0xaf,0x188);
+  }
 }

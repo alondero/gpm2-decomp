@@ -65,11 +65,9 @@ void FUN_00406770(int param_1)
   
   local_8 = 0;
   DAT_006e8ef0 = 0xb;
-  _asm test byte ptr DAT_0071508c, 0x20
-  _asm jne skip_redraw
-  FUN_00405830(DAT_006e8eec,DAT_006be744,DAT_006f734c >> 5,DAT_006e9330 >> 5,&DAT_00713d00);
-skip_redraw:
-  ;
+  if (((DAT_0071508c & 0x20) == 0x20) == 0) {
+    FUN_00405830(DAT_006e8eec,DAT_006be744,DAT_006f734c >> 5,DAT_006e9330 >> 5,&DAT_00713d00);
+  }
   DAT_006e8ef0 = 10;
   (*DAT_006be6f0)();
   for (; local_8 + 0 < DAT_00715088; local_8 = local_8 + 1) {

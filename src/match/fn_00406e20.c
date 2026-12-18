@@ -62,11 +62,9 @@ void FUN_00406e20(int param_1)
   }
   else {
     if ((param_1 & 8) == 0) {
-      _asm test byte ptr DAT_0071508c, 8
-      _asm jne skip_mode_reset
-      FUN_00408280(2);
-skip_mode_reset:
-      ;
+      if (((DAT_0071508c & 8) == 8) == 0) {
+        FUN_00408280(2);
+      }
     }
     DAT_006e8ef0 = '\v';
     DAT_006dd4f8 = 10;

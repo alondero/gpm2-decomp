@@ -66,9 +66,7 @@ void FUN_004f93c0(HDC param_1)
     char text[200];
   } frame;
   
-  _asm test byte ptr DAT_0058aa20, 0x20
-  _asm je paint_done
-  {
+  if ((DAT_0058aa20 & 0x20) == 0x20) {
     GetClientRect(DAT_0058aa38,&frame.client);
     GetWindowRect(DAT_0058aa38,&frame.window);
     GetTextMetricsA(param_1,&frame.metrics);
@@ -77,6 +75,4 @@ void FUN_004f93c0(HDC param_1)
     frame.client.top = frame.client.bottom - (frame.metrics.tmHeight + 1);
     ExtTextOutA(param_1,2,frame.client.top,2,&frame.client,frame.text,strlen(frame.text),0);
   }
-paint_done:
-  ;
 }
