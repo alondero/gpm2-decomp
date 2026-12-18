@@ -43,6 +43,7 @@ typedef int code();
 #define TRUNC(x) ((int)(x))
 #define NAN(x) 0
 #define halt_baddata() 0
+#pragma intrinsic(memset)
 
 extern unsigned char DAT_006adb21;
 extern unsigned char DAT_006adb22;
@@ -113,11 +114,7 @@ void FUN_00431880(void)
   f.a4[0x2d] = 0xc;
   f.a4[0x2e] = 5;
   f.a4[0x2f] = 1;
-  _asm lea edi, [ebp - 0x70]
-  _asm xor eax, eax
-  _asm mov ecx, 7
-  _asm rep stosd
-  _asm stosw
+  memset(f.zero_74,0,0x1e);
   f.f4[0] = 0;
   f.f4[1] = 0;
   f.f4[2] = 0;
@@ -166,11 +163,7 @@ void FUN_00431880(void)
   f.f4[0x2d] = 1;
   f.f4[0x2e] = 2;
   f.f4[0x2f] = 2;
-  _asm lea edi, [ebp - 0xc0]
-  _asm xor eax, eax
-  _asm mov ecx, 7
-  _asm rep stosd
-  _asm stosw
+  memset(f.zero_c4,0,0x1e);
   f.t54[0] = 0xd;
   f.t54[1] = 6;
   f.t54[2] = 4;
@@ -219,11 +212,7 @@ void FUN_00431880(void)
   f.t54[0x2d] = 6;
   f.t54[0x2e] = 6;
   f.t54[0x2f] = 9;
-  _asm lea edi, [ebp - 0x20]
-  _asm xor eax, eax
-  _asm mov ecx, 7
-  _asm rep stosd
-  _asm stosw
+  memset(f.zero_24,0,0x1e);
   for (f.counter = 0; f.counter < 0x30; f.counter = f.counter + 1) {
     (&DAT_006adb22)[f.counter * 0xae] = f.f4[f.counter];
     (&DAT_006adb21)[f.counter * 0xae] = f.a4[f.counter];
