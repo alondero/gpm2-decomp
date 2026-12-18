@@ -221,20 +221,16 @@ void FUN_00488930(int param_1)
       *(undefined1 *)(f.row * 0x606 + 0x510 + DAT_00638ba8) = 0;
       FUN_00516ca0(f.row);
       if ((((*(short *)(&DAT_006515d4 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62)
-            & 1) == 0) &&
-          ((short)(ushort)*(byte *)(f.row * 0x606 + 0x26 + DAT_00638ba8) <
-           *(short *)(&DAT_006515b6 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62)))
-         && ((short)(ushort)*(byte *)(f.row * 0x606 + 0x26 + DAT_00638ba8) <
-             *(short *)(&DAT_006515b8 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62)))
-      {
-        FUN_00489540(f.row);
-        _asm test eax, eax
-        _asm jne race_success
+            & 1) != 0) ||
+          (*(short *)(&DAT_006515b6 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62) <=
+           (short)(ushort)*(byte *)(f.row * 0x606 + 0x26 + DAT_00638ba8)) ||
+         (*(short *)(&DAT_006515b8 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62) <=
+          (short)(ushort)*(byte *)(f.row * 0x606 + 0x26 + DAT_00638ba8)) ||
+         (FUN_00489540(f.row) == 0))) {
+        *(undefined2 *)(f.row * 0x606 + 6 + DAT_00638ba8) = 0x8e;
+        *(undefined1 *)(f.row * 0x606 + 0x514 + DAT_00638ba8) = 100;
+        goto LAB_00488afd;
       }
-      *(undefined2 *)(f.row * 0x606 + 6 + DAT_00638ba8) = 0x8e;
-      *(undefined1 *)(f.row * 0x606 + 0x514 + DAT_00638ba8) = 100;
-      _asm jmp LAB_00488afd
-race_success:
       *(undefined1 *)(f.row * 0x606 + 0x514 + DAT_00638ba8) = 0;
     }
 LAB_00488afd:
