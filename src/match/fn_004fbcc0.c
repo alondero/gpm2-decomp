@@ -112,33 +112,11 @@ void FUN_004fbcc0(void)
   f.durability = atoi(&DAT_00690a10 + 0x1c2);
   for (f.i = 0; f.i < 0x13; f.i = f.i + 1) {
     if (FUN_005115b0((int)DAT_006dc7e0,DAT_0058a5fc,f.i) != 0) {
-      _asm movsx eax, word ptr DAT_006dc7e0
-      _asm lea eax, [eax + eax*2]
-      _asm lea eax, [eax + eax*8]
-      _asm shl eax, 4
-      _asm mov ecx, dword ptr [ebp - 0xd8]
-      _asm lea eax, [eax + ecx*2]
-      _asm mov ecx, dword ptr DAT_0058a5fc
-      _asm lea ecx, [ecx + ecx*8]
-      _asm shl ecx, 4
-      _asm movsx eax, word ptr DAT_006b47ae[eax + ecx]
-      _asm cmp eax, dword ptr [ebp - 0xcc]
-      _asm jge scan_continue
-      f.best_index = f.i;
-      _asm movsx eax, word ptr DAT_006dc7e0
-      _asm lea eax, [eax + eax*2]
-      _asm lea eax, [eax + eax*8]
-      _asm shl eax, 4
-      _asm mov ecx, dword ptr [ebp - 0xd8]
-      _asm lea eax, [eax + ecx*2]
-      _asm mov ecx, dword ptr DAT_0058a5fc
-      _asm lea ecx, [ecx + ecx*8]
-      _asm shl ecx, 4
-      _asm movsx eax, word ptr DAT_006b47ae[eax + ecx]
-      _asm mov dword ptr [ebp - 0xcc], eax
+      if (*(short *)(&DAT_006b47ae + (DAT_006dc7e0 * 1) * 0x1b0 + f.i * 2 + DAT_0058a5fc * 0x90) < f.best) {
+        f.best_index = f.i;
+        f.best = *(short *)(&DAT_006b47ae + (DAT_006dc7e0 * 1) * 0x1b0 + f.i * 2 + DAT_0058a5fc * 0x90);
     }
-scan_continue:
-    ;
+  }
   }
   if (f.durability > 100) {
     LoadStringA(DAT_006f7348,0x68,&DAT_006e8a00,0xff);
@@ -168,10 +146,7 @@ scan_continue:
         return;
       }
       else {
-        _asm mov eax, dword ptr [ebp - 0xd0]
-        _asm cmp dword ptr [ebp - 0xcc], eax
-        _asm jge save_write
-        {
+        if (f.durability > (f.best + 0)) {
           LoadStringA(DAT_006f7348,0x2735,&DAT_006dace0,0xff);
           f.repair_body = &DAT_006dace0;
           sprintf(f.text,f.repair_body,(&PTR_s_Electrical_System_0071d330)[f.best_index],f.durability,
@@ -184,7 +159,6 @@ scan_continue:
       }
     }
   }
-save_write:
   sprintf(&DAT_00690a10 + 0x1c2,&DAT_0071b628,f.durability);
   FUN_0044eb90(9,0);
   FUN_00509e50(0x7f02);
