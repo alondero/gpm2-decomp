@@ -66,17 +66,7 @@ void FUN_004253d0(int param_1,int param_2,int param_3,int param_4,int param_5,in
   if (*(int *)(&DAT_006b7438 + param_6 * 4) != 0) {
     s.local_c = ((param_5 - (&DAT_006b7430)[param_6]) * s.iVar2) / *(int *)(&DAT_006b7438 + param_6 * 4)
     ;
-    _asm mov eax, dword ptr [ebp - 8]
-    _asm mov ecx, dword ptr [ebp - 0xc]
-    _asm cmp eax, ecx
-    _asm jl clamped_min
-    _asm mov eax, ecx
-clamped_min:
-    _asm test eax, eax
-    _asm jg clamped_max
-    _asm xor eax, eax
-clamped_max:
-    _asm mov dword ptr [ebp - 8], eax
+    s.local_c = (s.local_c < s.iVar2 ? s.local_c : s.iVar2) > 0 ? (s.local_c < s.iVar2 ? s.local_c : s.iVar2) : 0;
   }
   else {
     if (param_5 >= (int)(&DAT_006b7434)[param_6]) {

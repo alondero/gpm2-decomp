@@ -30,18 +30,18 @@ typedef int code();
 #define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
 #define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
 #define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT14(x) ((unsigned int)(unsigned char)(x))
-#define ZEXT24(x) ((unsigned int)(unsigned short)(x))
-#define ZEXT12(x) ((unsigned short)(unsigned char)(x))
-#define SEXT14(x) ((int)(char)(x))
-#define SEXT24(x) ((int)(short)(x))
-#define SEXT12(x) ((short)(char)(x))
-#define ROUND(x) ((int)(x))
-#define TRUNC(x) ((int)(x))
-#define NAN(x) 0
+#define SUB41(gg, n) ((unsigned char)((unsigned int)(gg) >> ((n) * 8)))
+#define SUB42(gg, n) ((unsigned short)((unsigned int)(gg) >> ((n) * 8)))
+#define SUB21(gg, n) ((unsigned char)((unsigned int)(gg) >> ((n) * 8)))
+#define ZEXT14(gg) ((unsigned int)(unsigned char)(gg))
+#define ZEXT24(gg) ((unsigned int)(unsigned short)(gg))
+#define ZEXT12(gg) ((unsigned short)(unsigned char)(gg))
+#define SEXT14(gg) ((int)(char)(gg))
+#define SEXT24(gg) ((int)(short)(gg))
+#define SEXT12(gg) ((short)(char)(gg))
+#define ROUND(gg) ((int)(gg))
+#define TRUNC(gg) ((int)(gg))
+#define NAN(gg) 0
 #define halt_baddata() 0
 
 extern unsigned char DAT_00692f74;
@@ -80,67 +80,58 @@ int FUN_0044ac50(int param_1,byte param_2);
 void FUN_0044a170(int param_1,byte param_2,undefined4 param_3)
 
 {
-  struct {
-    char *string;
-    int row;
-    int format_base;
-    int y;
-    int x;
-    int row_height;
-    int text_width;
-    int width_copy;
-    int right;
-  } f;
+  char *aa;
+  int qq;
+  int dd;
+  int tt;
+  int gg;
+  int ww;
+  int jj;
+  int mm;
+  int pp;
 
-  f.row = 0;
-  f.x = *(int *)(&DAT_00692f74 + param_1 * 0x40);
-  f.y = *(int *)(&DAT_00692f78 + param_1 * 0x40);
-  f.right = *(int *)(&DAT_00692f7c + param_1 * 0x40);
+  qq = 0;
+  gg = *(int *)(&DAT_00692f74 + param_1 * 0x40);
+  tt = *(int *)(&DAT_00692f78 + param_1 * 0x40);
+  pp = *(int *)(&DAT_00692f7c + param_1 * 0x40);
   DAT_00697444 = param_1;
   FUN_0044ac50(DAT_00697444,0x42);
   DAT_00697440 = 0x50;
-  for (; f.row < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; f.row = f.row + 1) {
-    LoadStringA(DAT_006f7348,*(int *)(&DAT_00716fd0 + (uint)param_2 * 4) + f.row,&DAT_006dace0,
+  for (; qq < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; qq = qq + 1) {
+    LoadStringA(DAT_006f7348,*(int *)(&DAT_00716fd0 + (uint)param_2 * 4) + qq,&DAT_006dace0,
                 0xff);
-    f.string = &DAT_006dace0;
-    f.text_width = FUN_00407d40(f.string,0) + 0x20;
-    _asm mov eax, dword ptr [ebp - 0xc]
-    _asm cmp dword ptr DAT_00697440, eax
-    _asm jge width_done
-    DAT_00697440 = f.text_width;
-width_done:
-    ;
+    aa = &DAT_006dace0;
+    jj = FUN_00407d40(aa,0) + 0x20;
+    if ((DAT_00697440 + 0) < jj) {
+      DAT_00697440 = jj;
+    }
   }
   DAT_0069743c = 0;
-  for (f.row = 0; f.row < (int)(uint)param_2; f.row = f.row + 1) {
-    DAT_0069743c = DAT_0069743c + (uint)(byte)(&DAT_00716fc0)[f.row] * 2;
+  for (qq = 0; qq < (int)(uint)param_2; qq = qq + 1) {
+    DAT_0069743c = DAT_0069743c + (uint)(byte)(&DAT_00716fc0)[qq] * 2;
   }
-  _asm mov eax, dword ptr DAT_00697440
-  _asm add eax, dword ptr [ebp - 0x14]
-  _asm cmp eax, 0x27e
-  _asm jle x_done
-  f.x = f.right - DAT_00697440;
-x_done:
-  ;
-  if (f.x < 0) {
-    f.x = 0;
+  if (DAT_00697440 + gg > 0x27e) {
+    gg = pp - DAT_00697440;
   }
-  f.row_height = (uint)(byte)(&DAT_00716fc0)[param_2] * 0x10;
-  if (0x1cb < *(int *)(&DAT_00692f80 + param_1 * 0x40) + f.row_height) {
-    f.y = *(int *)(&DAT_00692f78 + param_1 * 0x40) - f.row_height;
+  if (gg < 0) {
+    gg = 0;
+  }
+  ww = (uint)(byte)(&DAT_00716fc0)[param_2] * 0x10;
+  if (0x1cb < *(int *)(&DAT_00692f80 + param_1 * 0x40) + ww) {
+    tt = *(int *)(&DAT_00692f78 + param_1 * 0x40) - ww;
   }
   else {
-    f.y = *(int *)(&DAT_00692f80 + param_1 * 0x40);
+    tt = *(int *)(&DAT_00692f80 + param_1 * 0x40);
   }
-  if (f.y < 0x15) {
-    f.y = 0x15;
+  if (tt < 0x15) {
+    tt = 0x15;
   }
-  f.width_copy = DAT_00697440;
+  mm = DAT_00697440;
   DAT_0069c8cd = 0;
   DAT_0069c8f8 = 0;
   DAT_0069c990 = param_2;
   DAT_0069c93e = 0xff;
-  f.format_base = *(int *)(&DAT_00716fd0 + (uint)param_2 * 4);
+  dd = *(int *)(&DAT_00716fd0 + (uint)param_2 * 4);
   DAT_0069c948 = 0;
   DAT_0069c8bc = param_3;
   FUN_00405b30(&DAT_00717440,0,0,1,(void *)FUN_0044a4c0,(void *)FUN_0044a6e0);
@@ -148,12 +139,12 @@ x_done:
   DAT_0071508c = DAT_0071508c | 4;
   DAT_006e8eec = 0;
   DAT_006be744 = 0;
-  DAT_0069c944 = (undefined2)f.x;
-  DAT_0069c946 = (undefined2)f.y;
-  for (f.row = 0; f.row < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; f.row = f.row + 1)
+  DAT_0069c944 = (undefined2)gg;
+  DAT_0069c946 = (undefined2)tt;
+  for (qq = 0; qq < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; qq = qq + 1)
   {
-    FUN_00407420(f.row,DAT_0069c944,f.y,DAT_00697440,0x10);
-    f.y = f.y + 0x10;
+    FUN_00407420(qq,DAT_0069c944,tt,DAT_00697440,0x10);
+    tt = tt + 0x10;
   }
   FUN_00407420(0xffffffff,0,0,0x280,0x1cc);
   FUN_004066b0(0x15,0,0,1,1,0x4026);

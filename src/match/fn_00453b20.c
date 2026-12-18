@@ -70,20 +70,7 @@ void FUN_00453b20(void)
     sprintf(f.text,s_part_part_d_edy_007176f8,f.loop);
     if (DAT_00645d02 == 6) {
       f.value = (int)FUN_004c9950(DAT_0069c994,f.loop);
-      _asm mov eax, dword ptr [DAT_0069c994]
-      _asm mov ecx, eax
-      _asm lea eax, [eax + eax*8]
-      _asm lea eax, [ecx + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm add eax, ecx
-      _asm mov ecx, dword ptr [ebp - 0x1c]
-      _asm shl ecx, 4
-      _asm lea eax, [ecx + eax*4]
-      _asm mov ecx, dword ptr [ebp - 0x18]
-      _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
-      _asm and eax, 0xff
-      _asm mov dword ptr [ebp - 0x18], eax
+      f.value = (uint)(byte)*(&DAT_0069f16c + (DAT_0069c994 * 0xe78) * 1 + f.loop * 0x10 + f.value);
     }
     else {
       f.value = FUN_00456dc0(DAT_0069c994,DAT_0069c998,f.loop,0,2);

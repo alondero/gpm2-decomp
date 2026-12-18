@@ -55,43 +55,23 @@ int atoi();
 undefined4 FUN_004290b0(int param_1)
 
 {
-  struct frame {
-    uint local_c;
-    int iVar1;
-  } f;
+  int local_c;
+  uint iVar1;
   
-  f.iVar1 = atoi(&DAT_00690a10 + 0x64);
+  local_c = atoi(&DAT_00690a10 + 0x64);
   if (param_1 >= 0) {
-    f.local_c = (uint)(byte)(&DAT_006adb29)[param_1 * 0xae];
+    iVar1 = (uint)(byte)(&DAT_006adb29)[param_1 * 0xae];
   }
   else {
-    f.local_c = 0;
+    iVar1 = 0;
   }
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_0069cf0c
-  _asm inc eax
-  _asm movsx ecx, word ptr DAT_0069eb24
-  _asm add ecx, dword ptr [ebp - 8]
-  _asm cmp eax, ecx
-  _asm jge second_value_test
-  _asm mov eax, 1
-  _asm jmp value_done
-second_value_test:
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_0069cf0c
-  _asm xor ecx, ecx
-  _asm mov cl, byte ptr DAT_0069cf0c
-  _asm add eax, ecx
-  _asm movsx ecx, word ptr DAT_0069eb24
-  _asm add ecx, dword ptr [ebp - 4]
-  _asm add ecx, dword ptr [ebp - 8]
-  _asm cmp eax, ecx
-  _asm jge return_one
-  _asm xor eax, eax
-  _asm jmp value_done
-return_one:
-  _asm mov eax, 1
-  _asm jmp value_done
+  if ((int)((&DAT_0069cf0c)[0] + 1) < (int)((int)DAT_0069eb24 + iVar1)) {
+    return 1;
+  }
+  if ((int)((uint)DAT_0069cf0c + (uint)DAT_0069cf0c) < (int)(DAT_0069eb24 + local_c + iVar1)) {
+    return 0;
+  }
+  return 1;
 value_done:
   ;
 }

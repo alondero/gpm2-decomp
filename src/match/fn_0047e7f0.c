@@ -67,20 +67,9 @@ void FUN_0047e7f0(void)
     for (s.local_10 = 0x19; s.local_10 >= 0; s.local_10 = s.local_10 + -1) {
       if (*(short *)(&DAT_006b2e40 + (&DAT_006b7430)[s.local_10] * 0x1a) == s.local_14) {
         s.uVar1 = (&DAT_006b7430)[s.local_10];
-        _asm mov eax, dword ptr [ebp - 0xc]
-        _asm inc eax
-        _asm mov dword ptr [ebp - 0x14], eax
-        _asm jmp copy_test
-copy_increment:
-        _asm inc dword ptr [ebp - 0x14]
-copy_test:
-        _asm mov eax, dword ptr [ebp - 4]
-        _asm cmp dword ptr [ebp - 0x14], eax
-        _asm jg copy_done
-        (&DAT_006b742c)[s.local_18] = (&DAT_006b7430)[s.local_18];
-        _asm jmp copy_increment
-copy_done:
-        ;
+        for (s.local_18 = s.local_10 + 1; s.local_8 >= (s.local_18 + 0); s.local_18 = s.local_18 + 1) {
+          (&DAT_006b742c)[s.local_18] = (&DAT_006b7430)[s.local_18];
+        }
         (&DAT_006b7430)[s.local_8] = s.uVar1;
         s.local_8 = s.local_8 + -1;
       }

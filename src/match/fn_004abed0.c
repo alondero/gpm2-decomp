@@ -76,38 +76,19 @@ void FUN_004abed0(void)
       f.scores[f.outer] = (int)*(short *)(f.outer * 0x606 + 4 + DAT_00638ba8);
     }
   }
-  _asm mov dword ptr [ebp - 0xa4], 0
-  _asm jmp outer_increment_test
-outer_increment:
-  _asm inc dword ptr [ebp - 0xa4]
-outer_increment_test:
-  _asm cmp dword ptr [ebp - 0xa4], 0x26
-  _asm jge outer_done
-  _asm mov dword ptr [ebp - 0xa8], 0
-  _asm jmp inner_increment_test
-inner_increment:
-  _asm inc dword ptr [ebp - 0xa8]
-inner_increment_test:
-  _asm cmp dword ptr [ebp - 0xa8], 0x26
-  _asm jge inner_done
-  _asm mov eax, dword ptr [ebp - 0xa8]
-  _asm mov ecx, dword ptr [ebp - 0xa8]
-  _asm mov ecx, dword ptr [ebp + ecx*4 - 0x144]
-  _asm cmp dword ptr [ebp + eax*4 - 0x140], ecx
-  _asm jle empty_else
-  f.temp = f.scores[f.inner + 1];
-  f.scores[f.inner + 1] = f.scores[f.inner];
-  f.scores[f.inner] = f.temp;
-  f.temp = f.order[f.inner + 1];
-  f.order[f.inner + 1] = f.order[f.inner];
-  f.order[f.inner] = f.temp;
-  _asm jmp inner_increment
-empty_else:
-  _asm jmp inner_increment
-inner_done:
-  _asm jmp outer_increment
-outer_done:
-  ;
+  for (f.outer = 0; f.outer < 0x26; f.outer = f.outer + 1) {
+    for (f.inner = 0; f.inner < 0x26; f.inner = f.inner + 1) {
+      if (f.scores[f.inner] < f.scores[f.inner + 1]) {
+        f.temp = f.scores[f.inner + 1];
+        f.scores[f.inner + 1] = f.scores[f.inner];
+        f.scores[f.inner] = f.temp;
+        f.temp = f.order[f.inner + 1];
+        f.order[f.inner + 1] = f.order[f.inner];
+        f.order[f.inner] = f.temp;
+        continue;
+      }
+    }
+  }
   for (f.outer = 0; f.outer < 0x1a; f.outer = f.outer + 1) {
     *(short *)(&DAT_00651480 + f.outer * 2) = (short)f.order[f.outer];
   }

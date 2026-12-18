@@ -58,13 +58,9 @@ void FUN_00408b40(char param_1,char param_2)
 
   saved_mode = DAT_006dd4f4;
   table = (int)&DAT_006e9340;
-  _asm cmp dword ptr DAT_006dfb08, 0
-  _asm jl guard_exit
-  _asm cmp dword ptr DAT_006dfb08, 0x83
-  _asm jne dispatch_body
-guard_exit:
-  _asm jmp function_done
-dispatch_body:
+  if ((DAT_006dfb08 < 0) || (DAT_006dfb08 == 0x83)) {
+    goto function_done;
+  }
   {
     if (param_2 == '\x04') {
       FUN_00408c30(param_1,param_2,0x10,0x18);
@@ -82,8 +78,7 @@ dispatch_body:
       FUN_00408c30(param_1,param_2,0x10,0x10);
     }
   }
-chain_done:
-  _asm jmp function_done
+  return;
 function_done:
   ;
 }

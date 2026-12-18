@@ -87,14 +87,5 @@ void FUN_0048a950(void)
   sprintf(f.local_2c,s_tracks_track_d_ttd_00718918,(int)DAT_00718778);
   strcpy(&DAT_006be700,f.local_2c);
   FUN_004130c0(0);
-  _asm mov eax, dword ptr DAT_0066d1b0
-  _asm sub eax, dword ptr DAT_00661138
-  _asm and eax, 0xfffffffe
-  _asm sar eax, 0
-  _asm push eax
-  _asm mov eax, dword ptr DAT_00661138
-  _asm push eax
-  _asm push offset DAT_006be700
-  _asm call FUN_00403510
-  _asm add esp, 0xc
+  FUN_00403510(&DAT_006be700,(LPCCH)DAT_00661138,(((int)DAT_0066d1b0 - (int)DAT_00661138) >> 1) << 1);
 }

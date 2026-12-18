@@ -65,36 +65,26 @@ int strlen();
 void FUN_0044c1a0(void)
 
 {
-  int iVar1;
+  int jj;
+  int mm;
 
   struct frame {
-    int local_2c8;
     char local_2c4 [500];
     int local_d0;
     char local_cc [200];
-  } f;
+  } pp;
   
-  f.local_2c4[0] = '\0';
-  f.local_d0 = 0;
+  pp.local_2c4[0] = '\0';
+  pp.local_d0 = 0;
   LoadStringA(DAT_006f7348,0x3b93,&DAT_006dace0,0xff);
-  iVar1 = (int)&DAT_006dace0;
-  FUN_00509ad0(iVar1);
-  f.local_2c8 = 0;
-  _asm jmp scan_test
-scan_increment:
-  _asm inc dword ptr [ebp - 0x2c4]
-scan_test:
-  _asm mov eax, dword ptr [ebp - 0x2c4]
-  _asm cmp dword ptr DAT_0057b2ea, eax
-  _asm jle scan_end
-  {
-    FUN_00509ad0(f.local_cc);
-    strcpy(strchr(f.local_2c4,0) + 1,f.local_cc);
-    f.local_d0 = strlen(f.local_cc) + 1;
-    _asm jmp scan_increment
+  jj = (int)&DAT_006dace0;
+  FUN_00509ad0(jj);
+  for (mm = 0; (&DAT_0057b2ea)[0] > mm; mm = mm + 1) {
+    FUN_00509ad0(pp.local_cc);
+    strcpy(strchr(pp.local_2c4,0) + 1,pp.local_cc);
+    pp.local_d0 = strlen(pp.local_cc) + 1;
   }
-scan_end:
-  memset(f.local_cc,0x2d,0xc6);
-  FUN_00509ad0(f.local_cc);
-  FUN_00506c40(0x67,0,0xfe,0,f.local_2c4,f.local_d0);
+  memset(pp.local_cc,0x2d,0xc6);
+  FUN_00509ad0(pp.local_cc);
+  FUN_00506c40(0x67,0,0xfe,0,pp.local_2c4,pp.local_d0);
 }

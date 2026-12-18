@@ -85,28 +85,9 @@ void FUN_004d1de0(undefined4 param_1,int param_2)
   *frame.out = (uint)*(ushort *)(&DAT_0069eb66 + param_2 * 0xe78);
   frame.out = frame.out + 1;
   for (frame.loop[0] = 0; frame.loop[0] < 3; frame.loop[0] = frame.loop[0] + 1) {
-    _asm mov eax, dword ptr [ebp + 0xc]
-    _asm lea eax, [eax + eax*2]
-    _asm lea eax, [eax + eax*8]
-    _asm shl eax, 4
-    _asm mov ecx, dword ptr [ebp - 0x5c]
-    _asm lea ecx, [ecx + ecx*8]
-    _asm shl ecx, 4
-    _asm mov al, byte ptr DAT_006b4808[eax + ecx]
-    _asm and eax, 0xff
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov dword ptr [ecx], eax
+    *frame.out = (uint)(byte)((unsigned char (*)[0x90])(DAT_006b4808 + param_2 * 0x1b0))[frame.loop[0]][0];
     frame.out = frame.out + 1;
-    _asm mov eax, dword ptr [ebp + 0xc]
-    _asm lea eax, [eax + eax*2]
-    _asm lea eax, [eax + eax*8]
-    _asm shl eax, 4
-    _asm mov ecx, dword ptr [ebp - 0x5c]
-    _asm lea ecx, [ecx + ecx*8]
-    _asm shl ecx, 4
-    _asm movsx eax, word ptr DAT_006b47fa[eax + ecx]
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov dword ptr [ecx], eax
+    *frame.out = (int)*(short *)&((unsigned char (*)[0x90])(DAT_006b47fa + param_2 * 0x1b0))[frame.loop[0]][0];
     frame.out = frame.out + 1;
   }
   FUN_00506c40(0x56,0,param_1,0,frame.packet,0x54);

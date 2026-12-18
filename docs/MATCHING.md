@@ -265,6 +265,22 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
 - **A folded `* 1` can control addition operand order**. Writing
   `param_4 * 1 + param_2` makes the desired left addition operand canonical
   without changing the arithmetic cost. Unlocked `FUN_0043dc10`.
+- **A folded `sizeof(char) - 1` term is a stronger zero-cost addition-shape
+  control**. When `+ 0`, `* 1`, casts and address-of spellings all canonicalise
+  to the wrong operand order, adding `(sizeof(char) - 1)` to the operand that
+  must evaluate first can flip the tree while emitting no extra instructions.
+  Unlocked the trailing rectangle call in `FUN_00526b70`.
+- **Nested row-pointer casts force multidimensional-table evaluation order**.
+  When the oracle evaluates an outer-record stride before an inner-record
+  stride, write `((unsigned char (*)[inner_stride])(base + outer *
+  outer_stride))[inner][0]` rather than one flattened index expression. The
+  pointer-type boundary keeps the outer multiplication first and preserves the
+  strength-reduced chains. Unlocked `FUN_004d1de0`.
+- **Duplicated nested ternaries compile as register-only clamp chains**. When
+  the oracle conditionally moves a bounded value and then clamps it at zero
+  without reloading memory, write the minimum expression twice inside the
+  maximum ternary: `(x < hi ? x : hi) > 0 ? (x < hi ? x : hi) : 0`.
+  Unlocked `FUN_004253d0`.
 - **Cache reused output-string addresses in pointer locals when the oracle
   spills them**. VC2 may store `&DAT_string` in a stack slot after `LoadStringA`
   and reload that slot for a following draw call; explicit pointer locals

@@ -103,15 +103,6 @@ void FUN_00526b70(int param_1,int param_2)
                (uint)(byte)(&DAT_0069eb30)[*(short *)(frame.carid * 0x606 + 0x24 + DAT_00638ba8) * 0xe78]
                * 0x14,frame.x + 0x8c,frame.y,0,(int)DAT_006dd4f8);
   if (param_2 != 0) {
-    _asm push 0x10
-    _asm push 0xc8
-    _asm mov eax, dword ptr [DAT_006be744]
-    _asm add eax, dword ptr [ebp - 0x10]
-    _asm push eax
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm add eax, dword ptr [DAT_006e8eec]
-    _asm push eax
-    _asm call FUN_0044d6a0
-    _asm add esp, 0x10
+    FUN_0044d6a0(frame.x + DAT_006e8eec,(DAT_006be744 + sizeof(char) - 1) + frame.y,200,0x10);
   }
 }

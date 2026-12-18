@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x004ebcf0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
+// Oracle function at virtual address 0x004ec130. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -58,28 +58,28 @@ void FUN_004ec130(void)
   } f;
 
   f.enabled = DAT_00717610;
-  _asm jmp outer_test
+  goto outer_test;
 outer_body:
-  switch ((int)DAT_00645d02) {
-  case 0:
-    FUN_004e8400();
-    break;
-  case 10:
-    FUN_004c3df0();
-    break;
-  default:
-    FUN_00480000(1);
-    break;
-  }
-  _asm jmp function_done
+  do {
+    switch ((int)DAT_00645d02) {
+    case 0:
+      FUN_004e8400();
+      break;
+    case 10:
+      FUN_004c3df0();
+      break;
+    default:
+      FUN_00480000(1);
+      break;
+    }
+    goto function_done;
 outer_dead1:
-  _asm jmp function_done
+    goto function_done;
 outer_dead2:
-  _asm jmp function_done
-outer_test:
-  _asm cmp f.enabled, 1
-  _asm je outer_body
-  _asm jmp function_done
+    goto function_done;
+outer_test: ;
+  } while (f.enabled == 1);
+  goto function_done;
 function_done:
   ;
 }

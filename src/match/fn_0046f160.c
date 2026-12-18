@@ -66,20 +66,7 @@ void FUN_0046f160(int param_1,int param_2)
     f.second = (byte)param_2;
     f.third = (&DAT_006b47aa)[((param_2 * 9) << 4) + ((param_1 * 0x1b) << 4)];
     for (f.counter = 0; f.counter < 7; f.counter++) {
-      _asm xor eax, eax
-      _asm mov al, byte ptr [ebp - 0x10]
-      _asm mov ecx, dword ptr [ebp + 0xc]
-      _asm lea ecx, [ecx + ecx*8]
-      _asm shl ecx, 4
-      _asm lea eax, [ecx + eax*2]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm lea ecx, [ecx + ecx*2]
-      _asm lea ecx, [ecx + ecx*8]
-      _asm shl ecx, 4
-      _asm mov al, byte ptr DAT_006b479c[eax + ecx]
-      _asm xor ecx, ecx
-      _asm mov cl, byte ptr [ebp - 0x10]
-      _asm mov byte ptr [ebp + ecx - 9], al
+      f.values[f.counter] = (&DAT_006b479c)[f.counter * 2 + (param_2 * 0x90) * 1 + param_1 * 0x1b0];
     }
     FUN_00506c40(0x6d,0,0xfe,0,&f.first,10);
   }
