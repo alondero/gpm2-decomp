@@ -82,52 +82,16 @@ void FUN_0044ad40(int param_1,int param_2,uint param_3)
   if ((param_3 & 2) != 0) {
     param_3 = param_3 & 0xfffffffd;
     if (DAT_006e8ef0 == '\n') {
-      _asm mov eax, dword ptr [ebp + 0xc]
-      _asm shl eax, 6
-      _asm mov eax, dword ptr DAT_006e572c[eax]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm shl ecx, 6
-      _asm mov ecx, dword ptr DAT_006e572c[ecx]
-      _asm cmp eax, ecx
-      _asm jg max_net_x_done
-      _asm mov eax, ecx
-max_net_x_done:
-      _asm mov dword ptr [ebp - 4], eax
-      _asm mov eax, dword ptr [ebp + 0xc]
-      _asm shl eax, 6
-      _asm mov eax, dword ptr DAT_006e5730[eax]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm shl ecx, 6
-      _asm mov ecx, dword ptr DAT_006e5730[ecx]
-      _asm cmp eax, ecx
-      _asm jg max_net_y_done
-      _asm mov eax, ecx
-max_net_y_done:
-      _asm mov dword ptr [ebp - 8], eax
+      f.local_8 = (&DAT_006e572c)[param_2 * 0x10] <= (&DAT_006e572c)[param_1 * 0x10] ?
+                  (&DAT_006e572c)[param_1 * 0x10] : (&DAT_006e572c)[param_2 * 0x10];
+      f.local_c = *(int *)(&DAT_006e5730 + (param_2 + 0) * 0x40) <= *(int *)(&DAT_006e5730 + param_1 * 0x40) ?
+                  *(int *)(&DAT_006e5730 + param_1 * 0x40) : *(int *)(&DAT_006e5730 + (param_2 + 0) * 0x40);
     }
     else {
-      _asm mov eax, dword ptr [ebp + 0xc]
-      _asm shl eax, 6
-      _asm mov eax, dword ptr DAT_00692f7c[eax]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm shl ecx, 6
-      _asm mov ecx, dword ptr DAT_00692f7c[ecx]
-      _asm cmp eax, ecx
-      _asm jg max_off_x_done
-      _asm mov eax, ecx
-max_off_x_done:
-      _asm mov dword ptr [ebp - 4], eax
-      _asm mov eax, dword ptr [ebp + 0xc]
-      _asm shl eax, 6
-      _asm mov eax, dword ptr DAT_00692f80[eax]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm shl ecx, 6
-      _asm mov ecx, dword ptr DAT_00692f80[ecx]
-      _asm cmp eax, ecx
-      _asm jg max_off_y_done
-      _asm mov eax, ecx
-max_off_y_done:
-      _asm mov dword ptr [ebp - 8], eax
+      f.local_8 = *(int *)(&DAT_00692f7c + param_2 * 0x40) <= *(int *)(&DAT_00692f7c + param_1 * 0x40) ?
+                  *(int *)(&DAT_00692f7c + param_1 * 0x40) : *(int *)(&DAT_00692f7c + param_2 * 0x40);
+      f.local_c = *(int *)(&DAT_00692f80 + param_2 * 0x40) <= *(int *)(&DAT_00692f80 + param_1 * 0x40) ?
+                  *(int *)(&DAT_00692f80 + param_1 * 0x40) : *(int *)(&DAT_00692f80 + param_2 * 0x40);
     }
     f.local_8 = f.local_8 - f.local_10;
     f.local_c = f.local_c - f.local_14;
