@@ -106,44 +106,10 @@ void FUN_004c8f40(void)
     }
     s.local_8 = (uint)(byte)(&DAT_006adb21)[s.local_c * 0xae];
     if (s.local_18 != -1) {
-      _asm mov eax, dword ptr [ebp - 0x1c]
-      _asm mov ecx, dword ptr [ebp - 4]
-      _asm mov edx, ecx
-      _asm lea ecx, [ecx + ecx*8]
-      _asm lea ecx, [edx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm add ecx, edx
-      _asm mov al, byte ptr DAT_0069f61e[eax + ecx*4]
-      _asm mov ecx, dword ptr [ebp - 0x14]
-      _asm mov edx, ecx
-      _asm lea ecx, [ecx + ecx*8]
-      _asm lea ecx, [edx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm add ecx, edx
-      _asm mov edx, dword ptr [ebp - 0x1c]
-      _asm mov byte ptr DAT_0069f61e[edx + ecx*4], al
+      (&DAT_0069f61e)[s.local_18 * 0xe78 + s.local_20] = (&DAT_0069f61e)[s.local_8 * 0xe78 + ((s.local_20 + 0) + 0)];
     }
     if (s.local_14 != -1) {
-      _asm mov eax, dword ptr [ebp - 0x18]
-      _asm mov ecx, dword ptr [ebp - 4]
-      _asm mov edx, ecx
-      _asm lea ecx, [ecx + ecx*8]
-      _asm lea ecx, [edx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm add ecx, edx
-      _asm mov al, byte ptr DAT_0069f61e[eax + ecx*4]
-      _asm mov ecx, dword ptr [ebp - 0x10]
-      _asm mov edx, ecx
-      _asm lea ecx, [ecx + ecx*8]
-      _asm lea ecx, [edx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm lea ecx, [ecx + ecx*4]
-      _asm add ecx, edx
-      _asm mov edx, dword ptr [ebp - 0x18]
-      _asm mov byte ptr DAT_0069f61e[edx + ecx*4], al
+      (&DAT_0069f61e)[s.local_14 * 0xe78 + s.local_1c] = (&DAT_0069f61e)[s.local_8 * 0xe78 + ((s.local_1c + 0) + 0)];
     }
     (&DAT_0069f61e)[s.local_8 * 0xe78] = 1;
     (&DAT_0069f61f)[s.local_8 * 0xe78] = 2;

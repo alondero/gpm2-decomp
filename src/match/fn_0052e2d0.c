@@ -69,25 +69,9 @@ void FUN_0052e2d0(void)
   f.local_10 = f.local_16f;
   if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && (DAT_0066dc37 == '\x05')) {
     f.local_170 = '\0';
-    _asm mov dword ptr [ebp - 0x170], 0
-    _asm jmp first_scan_test
-first_scan_increment:
-    _asm inc dword ptr [ebp - 0x170]
-first_scan_test:
-    _asm cmp dword ptr [ebp - 0x170], 0x1a
-    _asm jge first_scan_done
-    {
+    for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
       f.local_c = FUN_004a0a20(f.local_174);
-      _asm mov eax, dword ptr [ebp - 8]
-      _asm mov ecx, eax
-      _asm shl eax, 9
-      _asm add eax, ecx
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm movsx eax, word ptr [eax + ecx + 0xc]
-      _asm cmp eax, dword ptr [ebp - 0x170]
-      _asm jne first_scan_failed
+      if (*(short *)(f.local_c * 0x606 + 0xc + DAT_00638ba8) == f.local_174) {
       f.local_8 = &DAT_00662c80 +
                 f.local_c * 0x438 +
                 ((uint)*(byte *)(f.local_c * 0x606 + 0x21 + DAT_00638ba8) - 1) * 3 * 4;
@@ -115,40 +99,19 @@ first_scan_test:
       f.local_10 = f.local_10 + 1;
       *f.local_10 = f.local_8[8];
       f.local_10 = f.local_10 + 1;
-      _asm mov eax, dword ptr [ebp - 4]
-      _asm movsx eax, word ptr [eax + 8]
-      _asm mov ecx, dword ptr [ebp - 0xc]
-      _asm mov byte ptr [ecx], ah
-      _asm inc dword ptr [ebp - 0xc]
-      _asm inc byte ptr [ebp - 0x16c]
-      _asm jmp first_scan_continue
-first_scan_failed:
-      _asm jmp first_scan_done
-first_scan_continue:
-      _asm jmp first_scan_increment
+      *f.local_10 = (char)(*(short *)(f.local_8 + 8) >> 8);
+      f.local_10 = f.local_10 + 1;
+      f.local_170++;
+      }
+      else {
+        goto first_scan_done;
+      }
     }
 first_scan_done:
-    ;
-    _asm mov dword ptr [ebp - 0x170], 1
-    _asm jmp second_scan_test
-second_scan_increment:
-    _asm inc dword ptr [ebp - 0x170]
-second_scan_test:
-    _asm mov eax, dword ptr [ebp - 0x170]
-    _asm cmp dword ptr DAT_0057b2ea, eax
-    _asm jle second_scan_done
-    _asm xor eax, eax
-    _asm mov al, byte ptr DAT_0064604f
-    _asm mov edx, 1
-    _asm mov cl, byte ptr [ebp - 0x170]
-    _asm shl edx, cl
-    _asm _emit 0x85
-    _asm _emit 0xc2
-    _asm je second_scan_continue
-    FUN_00506c40(0x43,0,f.local_174,0,&f.local_170,(int)f.local_10 - (int)&f.local_170);
-second_scan_continue:
-    _asm jmp second_scan_increment
-second_scan_done:
-    ;
+    for (f.local_174 = 1; (DAT_0057b2ea + 0) > f.local_174; f.local_174 = f.local_174 + 1) {
+      if ((((uint)DAT_0064604f + 0) & (1 << *(&f.local_174))) != 0) {
+        FUN_00506c40(0x43,0,f.local_174,0,&f.local_170,(int)f.local_10 - (int)&f.local_170);
+      }
+    }
   }
 }
