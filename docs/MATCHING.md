@@ -392,6 +392,8 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `if (a != 0 || b != 5)`: the first true test can jump directly to the body
   and the second false test directly past the `if`. Nested positive `goto`
   tests instead emit inverse-branch trampolines. Unlocked `FUN_005134f0`.
+- **Adjacent record fields can control equality evaluation order**. When VC2 canonicalises a comparison of two nearby byte fields into the reverse load order, write the first field through the higher sibling with a negative offset (`higher[index - 3] == higher[index]`). The emitted addresses are unchanged, but the composite first subscript wins the oracle's evaluation order. Unlocked `FUN_00451a80`.
+- **Composite-zero comparisons also unlock parameter dispatch order**. For equality or relational comparisons whose operands are all memory slots, combine the documented forms: `local != ((&global)[0] + 0)`, `minimum > (value + 0)`, or `x == (y + 0)` can preserve the oracle's load/`cmp` operand order without extra instructions. Unlocked `FUN_00451a80`, `FUN_0043c260`, `FUN_004a0b20` and `FUN_004052d0`.
 - **An unreachable `goto` after `return` can preserve a dead trampoline**. When the oracle has an unconditional exit jump immediately followed by an unreferenced jump back into later control flow, place `return; goto later_label;` inside the guard. This emits both jumps without making the second reachable. Unlocked `FUN_004823f0`.
 - **A trailing loop label can preserve a jump trampoline**. When `continue`
   jumps straight to the loop start but the oracle jumps first to the loop-back
