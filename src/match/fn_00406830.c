@@ -60,7 +60,7 @@ extern char DAT_006e5748;
 extern char DAT_006e5750;
 extern char DAT_006e5754;
 extern char DAT_006e5758;
-extern char DAT_006e575c;
+extern char DAT_006e575c[];
 extern int DAT_006f7350;
 extern int DAT_006f7374;
 int FUN_004039a0(byte *param_1,int param_2,int param_3,int param_4);
@@ -69,7 +69,7 @@ int FUN_004097f0(int param_1,int param_2,int param_3,int param_4,int param_5,int
 int FUN_0044d670(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 int FUN_0046f310(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 
-void FUN_00406830(int param_1,byte param_2)
+void FUN_00406830(int param_1,int param_2)
 
 {
   struct frame {
@@ -89,35 +89,23 @@ void FUN_00406830(int param_1,byte param_2)
   f.local_18 = f.local_10;
   f.local_8 = 0;
   f.local_c = 0;
-  _asm cmp dword ptr [ebp + 8], -1
-  _asm je control_inactive
-  _asm mov eax, dword ptr [ebp + 8]
-  _asm shl eax, 6
-  _asm test byte ptr DAT_006e575c[eax], 1
-  _asm je control_active
-control_inactive:
-  _asm jmp function_end
-control_active:
+  if ((param_1 == -1) || ((DAT_006e575c[param_1 * 0x40] & 1) == 1)) return;
   if (((*(int *)(&DAT_006e5720 + param_1 * 0x40) != 4) &&
       (*(int *)(&DAT_006e5720 + param_1 * 0x40) != 9)) &&
      (*(int *)(&DAT_006e5720 + param_1 * 0x40) != 10)) {
-    _asm test byte ptr [ebp + 0xc], 0x40
-    _asm je pressed_state_clear
-    f.local_14 = *(int *)(&DAT_006e5740 + param_1 * 0x40);
-    f.local_8 = 1;
-    f.local_c = 1;
-    _asm jmp pressed_state_done
-pressed_state_clear:
-    f.local_14 = *(int *)(&DAT_006e5744 + param_1 * 0x40);
-pressed_state_done:
+    if ((param_2 & 0x40) != 0) {
+      f.local_14 = *(int *)(&DAT_006e5740 + param_1 * 0x40);
+      f.local_8 = 1;
+      f.local_c = 1;
+    }
+    else {
+      f.local_14 = *(int *)(&DAT_006e5744 + param_1 * 0x40);
+    }
     if (((*(int *)(&DAT_006e5720 + param_1 * 0x40) == 8) ||
         (*(int *)(&DAT_006e5720 + param_1 * 0x40) == 0x10)) ||
        (*(int *)(&DAT_006e5720 + param_1 * 0x40) == 0x20)) {
       FUN_004097f0(f.local_14,f.local_10,f.iVar1,0x14,0x14,&DAT_006db300);
-      _asm test byte ptr [ebp + 0xc], 4
-      _asm je first_border_needed
-      _asm jmp function_end
-first_border_needed:
+      if ((param_2 & 4) != 0) goto function_end;
       FUN_0044d670((&DAT_006e5724)[param_1 * 0x10],(&DAT_006e5728)[param_1 * 0x10],
                    *(undefined4 *)(&DAT_006e5758 + param_1 * 0x40),
                    *(int *)(&DAT_006e5730 + param_1 * 0x40) + 1);
@@ -126,27 +114,23 @@ first_border_needed:
     else if ((*(int *)(&DAT_006e5720 + param_1 * 0x40) == 2) &&
        (*(int *)(&DAT_006e5748 + param_1 * 0x40) == -2)) {
       FUN_004097f0(f.local_14,f.local_10,f.iVar1,0x20,0x20,&DAT_006dfb10);
-      _asm test byte ptr [ebp + 0xc], 4
-      _asm je second_border_needed
-      _asm jmp function_end
-second_border_needed:
+      if ((param_2 & 4) != 0) goto function_end;
       FUN_0044d670((&DAT_006e5724)[param_1 * 0x10],(&DAT_006e5728)[param_1 * 0x10],
                    *(undefined4 *)(&DAT_006e5758 + param_1 * 0x40),
                    *(int *)(&DAT_006e5730 + param_1 * 0x40) + 1);
       return;
     }
     else if (*(int *)(&DAT_006e5720 + param_1 * 0x40) == 3) {
-      _asm test byte ptr [ebp + 0xc], 4
-      _asm je type3_unpressed
-      FUN_0046f310(param_1,*(undefined4 *)(&DAT_006e573c + param_1 * 0x40),
-                   &DAT_006dd500 + param_1 * 0x32,
-                   *(undefined4 *)(&DAT_006e5740 + param_1 * 0x40));
-      _asm jmp type3_done
-type3_unpressed:
-      FUN_0046f310(param_1,*(undefined4 *)(&DAT_006e573c + param_1 * 0x40),
-                   &DAT_006dd500 + param_1 * 0x32,*(uint *)(&DAT_006e5740 + param_1 * 0x40) | 2);
-type3_done:
-      _asm jmp function_end
+      if ((param_2 & 4) != 0) {
+        FUN_0046f310(param_1,*(undefined4 *)(&DAT_006e573c + param_1 * 0x40),
+                     &DAT_006dd500 + param_1 * 0x32,
+                     *(undefined4 *)(&DAT_006e5740 + param_1 * 0x40));
+      }
+      else {
+        FUN_0046f310(param_1,*(undefined4 *)(&DAT_006e573c + param_1 * 0x40),
+                     &DAT_006dd500 + param_1 * 0x32,*(uint *)(&DAT_006e5740 + param_1 * 0x40) | 2);
+      }
+      return;
     }
     if (*(int *)(&DAT_006e5734 + param_1 * 0x40) == 0) {
       FUN_004097f0(f.local_14,f.local_10,f.iVar1,0x20,0x20,&DAT_006dfb10);
@@ -190,10 +174,7 @@ type3_done:
                    (&DAT_006e5728)[param_1 * 0x10] + f.local_c + 0x14,0xb);
     }
   }
-  _asm test byte ptr [ebp + 0xc], 4
-  _asm je final_border_needed
-  _asm jmp function_end
-final_border_needed:
+  if ((param_2 & 4) != 0) goto function_end;
   FUN_0044d670((&DAT_006e5724)[param_1 * 0x10],(&DAT_006e5728)[param_1 * 0x10],
                *(undefined4 *)(&DAT_006e5758 + param_1 * 0x40),
                *(int *)(&DAT_006e5730 + param_1 * 0x40) + 1);
