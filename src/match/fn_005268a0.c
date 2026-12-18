@@ -81,80 +81,35 @@ void FUN_005268a0(void)
   
   f.local_f8 = 0;
   f.local_8 = 0;
-  _asm jmp scan1_test
-scan1_increment:
-  _asm inc dword ptr [ebp - 0xf4]
-scan1_test:
-  _asm movsx eax, word ptr DAT_0066d26a
-  _asm cmp eax, dword ptr [ebp - 0xf4]
-  _asm jle scan1_end
-  {
+  for (; f.local_f8 < (DAT_0066d26a + 0); f.local_f8 = f.local_f8 + 1) {
     if ((*(byte *)(f.local_f8 * 0x606 + 0x514 + DAT_00638ba8) < 8) && (f.local_f8 >= 0)) {
       *(undefined4 *)((int)&f.local_f4 + f.local_8 * 6) = FUN_00527180(f.local_f8);
       f.abStack_f0[f.local_8 * 6] = (byte)f.local_f8;
       f.local_8 = f.local_8 + 1;
     }
-    _asm jmp scan1_increment
   }
-scan1_end:
   qsort(&f.local_f4,f.local_8,6,(void *)FUN_00511610);
-  f.local_f8 = 0;
-  _asm jmp scan2_test
-scan2_increment:
-  _asm inc dword ptr [ebp - 0xf4]
-scan2_test:
-  _asm mov eax, dword ptr [ebp - 0xf4]
-  _asm cmp dword ptr [ebp - 4], eax
-  _asm jle scan2_end
-  {
+  for (f.local_f8 = 0; f.local_f8 < (int)(f.local_8 + 0); f.local_f8 = f.local_f8 + 1) {
     *(ushort *)(&DAT_00645fe6 + f.local_f8 * 2) = (ushort)f.abStack_f0[f.local_f8 * 6];
     if (f.abStack_f0[f.local_f8 * 6] == DAT_00645fe2) {
       DAT_00646048 = (undefined2)f.local_f8;
     }
-    _asm jmp scan2_increment
   }
-scan2_end:
   DAT_00646046 = (undefined2)f.local_8;
   FUN_005232f0();
   LoadStringA(DAT_006f7348,0x2687,&DAT_006dace0,0xff);
   f.string_ptr = (int)&DAT_006dace0;
   FUN_00405b30(f.string_ptr,0x1e2,0x170,0,(void *)FUN_00526b00,(void *)FUN_00526d10);
   FUN_00405c90(2);
-  f.local_f8 = 0;
-  _asm jmp scan3_test
-scan3_increment:
-  _asm inc dword ptr [ebp - 0xf4]
-scan3_test:
-  _asm mov eax, dword ptr [ebp - 0xf4]
-  _asm cmp dword ptr [ebp - 4], eax
-  _asm jle scan3_end
-  {
+  for (f.local_f8 = 0; f.local_f8 < (int)(f.local_8 + 0); f.local_f8 = f.local_f8 + 1) {
     if (f.local_f8 >= 0xd) {
       f.local_100 = (f.local_f8 + -0xd) * 0x10;
     }
     else {
       f.local_100 = f.local_f8 << 4;
     }
-    _asm push 0x10
-    _asm push 0xc8
-    _asm mov eax, dword ptr [ebp - 0xfc]
-    _asm add eax, 0x24
-    _asm push eax
-    _asm xor eax, eax
-    _asm cmp dword ptr [ebp - 0xf4], 0xd
-    _asm setl al
-    _asm dec eax
-    _asm and eax, 0xcd
-    _asm add eax, 0x23
-    _asm sub eax, 0xa
-    _asm push eax
-    _asm mov eax, dword ptr [ebp - 0xf4]
-    _asm push eax
-    _asm call FUN_00406630
-    _asm add esp, 0x14
-    _asm jmp scan3_increment
+    FUN_00406630(f.local_f8,(((f.local_f8 < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1),f.local_100 + 0x24,200,0x10);
   }
-scan3_end:
   FUN_00406770(0);
   FUN_004f7d80(0,DAT_006e932c);
 }

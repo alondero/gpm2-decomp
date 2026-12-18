@@ -53,7 +53,7 @@ extern char DAT_0069f16c;
 extern char DAT_006b9560;
 extern short DAT_006dc7e0;
 extern int DAT_006f7344;
-extern char DAT_007176c8;
+extern int DAT_007176c8[];
 extern char s_part_part_d_edy_00717988[];
 undefined4 FUN_00403460(LPCSTR param_1,LPVOID param_2,UINT param_3,char param_4);
 int FUN_00407de0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4, undefined4 param_5,undefined4 param_6,byte param_7);
@@ -110,24 +110,10 @@ void FUN_0045aa80(uint param_1)
   f.local_f8[0xf] = 6;
   f.cache_100 = DAT_006909e0;
   sprintf((char *)(f.local_dc + 0x10),s_part_part_d_edy_00717988,DAT_0069c99c);
-  _asm movsx eax, word ptr DAT_006dc7e0
-  _asm mov ecx, eax
-  _asm lea eax, [eax + eax*8]
-  _asm lea eax, [ecx + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm add eax, ecx
-  _asm shl eax, 2
-  _asm add eax, dword ptr [ebp + 8]
-  _asm mov ecx, dword ptr DAT_0069c99c
-  _asm shl ecx, 4
-  _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
-  _asm and eax, 0xff
-  _asm mov dword ptr [ebp - 0xdc], eax
-  _asm cmp dword ptr [ebp + 8], 0x10
-  _asm jl within_bounds
-  _asm jmp function_end
-within_bounds:
+  f.local_e0 = (uint)(byte)(&DAT_0069f16c)[(((DAT_006dc7e0 * 0xe78 + param_1) | 0) + DAT_0069c99c * 0x10)];
+  if ((int)param_1 >= 0x10) {
+  }
+  else {
     FUN_00403460(f.local_dc + 0x10,DAT_006f7344,0x14a0,f.local_e0);
     if (DAT_006909e0 == param_1) {
       f.local_100 = 0xb;
@@ -137,18 +123,7 @@ within_bounds:
       f.local_100 = 10;
       f.local_e8 = 0x700;
     }
-    _asm mov eax, dword ptr [ebp + 8]
-  _asm and eax, 0xfffffffc
-  _asm sar eax, 0
-  _asm mov ecx, eax
-  _asm add eax, eax
-  _asm sub eax, ecx
-  _asm mov eax, dword ptr DAT_007176c8[eax]
-  _asm mov ecx, dword ptr [ebp + 8]
-  _asm mov cl, byte ptr [ebp + ecx - 0xf4]
-  _asm and ecx, 0xff
-  _asm add eax, ecx
-  _asm mov dword ptr [ebp - 0xf8], eax
+    f.iVar1 = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (uint)f.local_f8[param_1];
     f.local_e4 = (uint)f.local_dc[param_1] + (param_1 & 3) * 0x45 + 0xb6;
     FUN_00409670(0,f.local_e4,f.iVar1,0x3c,0x2c,DAT_006f7344,f.local_e8);
     FUN_00407de0(f.local_e4,f.iVar1,f.local_e4 + 0x3c,f.iVar1 + 0x2c,f.local_100,f.local_100,0);
@@ -156,6 +131,5 @@ within_bounds:
       FUN_004091c0(2,f.local_e4 + 0xf,f.iVar1 + 9,0x28,0x24,&DAT_006b9560);
     }
     FUN_0044d6a0(f.local_e4,f.iVar1,0x3d,0x2d);
-function_end:
-  ;
+  }
 }

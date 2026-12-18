@@ -92,28 +92,19 @@ void FUN_0051bd80(void)
   
   f.y = DAT_005b0b04;
   f.index = (int)(unsigned char)DAT_005b0ae0;
-  _asm inc byte ptr DAT_0071be7c
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_0071be7c
-  _asm cmp eax, 3
-  _asm jge LAB_0051bdbb
-  _asm jmp LAB_0051c0d5
-  _asm jmp LAB_0051bdc2
-LAB_0051bdbb:
-  _asm mov byte ptr DAT_0071be7c, 0
-LAB_0051bdc2:
+  DAT_0071be7c++;
+  if ((int)(uint)DAT_0071be7c < 3) {
+    goto function_done;
+counter_dead_jump:
+    goto counter_reset_done;
+  }
+  DAT_0071be7c = 0;
+counter_reset_done:
   FUN_00412760();
   if (0x1a < DAT_00645dda) {
     DAT_00645dda = 0x1a;
   }
-  _asm movsx eax, word ptr DAT_006b1fac
-  _asm xor ecx, ecx
-  _asm mov cl, byte ptr DAT_00645dda
-  _asm cmp eax, ecx
-  _asm jl LAB_0051bdf7
-  _asm mov eax, ecx
-LAB_0051bdf7:
-  _asm mov byte ptr DAT_00645dda, al
+  DAT_00645dda = (DAT_006b1fac * 1) < (int)(uint)DAT_00645dda ? (DAT_006b1fac * 1) : (int)(uint)DAT_00645dda;
   if ((int)(unsigned char)DAT_00645dda == f.index) {
     DAT_005b0ae0 = 0;
     f.index = (int)(unsigned char)DAT_005b0ae0;
@@ -160,6 +151,6 @@ LAB_0051bdf7:
   f.width = FUN_0040d810(f.footer2,0x13,0x19,0xdc,0,0);
   FUN_0040d810(f.text,f.width,0x19,0xe0,0,0);
   FUN_0044d6a0(0,0,0x280,0x1e0);
-LAB_0051c0d5:
+function_done:
   ;
 }

@@ -63,19 +63,7 @@ int FUN_004a8dd0(int param_1,int param_2,uint *param_3)
     unsigned int bits;
   } f;
   
-  _asm mov eax, dword ptr [ebp + 0xc]
-  _asm lea eax, [eax + eax*8]
-  _asm shl eax, 4
-  _asm mov ecx, dword ptr [ebp + 8]
-  _asm lea ecx, [ecx + ecx*2]
-  _asm lea ecx, [ecx + ecx*8]
-  _asm shl ecx, 4
-  _asm mov ax, word ptr DAT_006b4794[eax + ecx]
-  _asm and eax, 0xffff
-  _asm xor ecx, ecx
-  _asm mov cx, word ptr DAT_0069cefc
-  _asm and eax, ecx
-  _asm mov dword ptr [ebp - 4], eax
+  f.bits = (uint)*(ushort *)(&DAT_006b4794 + (param_2 * 0x90 + sizeof(char) - 1) + param_1 * 0x1b0) & DAT_0069cefc;
   if (f.bits != 0) {
     f.valid = 0;
   }

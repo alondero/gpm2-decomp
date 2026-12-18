@@ -107,30 +107,11 @@ void FUN_0043f590(void)
         break;
       }
     }
-    _asm mov eax, dword ptr DAT_0069c998
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm sub eax, ecx
-    _asm mov ax, word ptr DAT_006adb40[eax]
-    _asm and eax, 0xffff
-    _asm mov ecx, dword ptr DAT_0069c998
-    _asm mov edx, ecx
-    _asm shl ecx, 3
-    _asm sub ecx, edx
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm sub ecx, edx
-    _asm mov cx, word ptr DAT_006adb42[ecx]
-    _asm and ecx, 0xffff
-    _asm cmp eax, ecx
-    _asm jge pit_order_done
+    if (((int)(uint)*(ushort *)(&DAT_006adb40 + DAT_0069c998 * 0xae) + 0) <
+        (int)(uint)*(ushort *)(&DAT_006adb42 + DAT_0069c998 * 0xae)) {
     *(undefined2 *)(&DAT_006adb42 + DAT_0069c998 * 0xae) =
          *(undefined2 *)(&DAT_006adb40 + DAT_0069c998 * 0xae);
-pit_order_done:
-    ;
+    }
   }
   if ((DAT_00715090 == 0) || (DAT_00715090 == 1)) {
     FUN_0043e580();

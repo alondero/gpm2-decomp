@@ -60,39 +60,29 @@ int FUN_004a0a20(int param_1)
   f.index = 0;
   f.unused1 = 0;
   f.unused2 = 0;
-scan_loop:
-  _asm mov eax, dword ptr [ebp - 0xc]
-  _asm mov ecx, eax
-  _asm shl eax, 9
-  _asm add eax, ecx
-  _asm add eax, ecx
-  _asm lea eax, [eax + eax*2]
-  _asm mov ecx, dword ptr DAT_00638ba8
-  _asm movsx eax, word ptr [eax + ecx + 0xc]
-  _asm cmp eax, dword ptr [ebp + 8]
-  _asm jne scan_increment
-  if ((*(byte *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) ||
-     ((uint)*(byte *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37 + 0x14)) {
-    f.valid = 1;
+  do {
+    if (*(short *)(f.index * 0x606 + 0xc + DAT_00638ba8) == param_1) {
+      if ((*(byte *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) ||
+         ((uint)*(byte *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37 + 0x14)) {
+        f.valid = 1;
+      }
+      else {
+        f.valid = 0;
+      }
+      if (f.valid != 0) {
+        return f.index;
+        goto scan_test;
+      }
+    }
+    f.index = f.index + 1;
+scan_test: ;
+  } while (f.index < 0x27);
+  if (f.index >= 0x27) {
+    return 0;
   }
   else {
-    f.valid = 0;
+    return f.index;
   }
-  _asm cmp dword ptr [ebp - 0x10], 0
-  _asm je scan_increment
-  return f.index;
-  _asm jmp scan_test
-scan_increment:
-  f.index = f.index + 1;
-scan_test:
-  _asm cmp dword ptr [ebp - 0xc], 0x27
-  _asm jl scan_loop
-  _asm cmp dword ptr [ebp - 0xc], 0x27
-  _asm jl return_index
-  return 0;
-  goto function_end;
-return_index:
-  return f.index;
 function_end:
   ;
 }

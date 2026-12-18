@@ -101,20 +101,7 @@ void FUN_0040fda0(void)
       if (FUN_004bf7b0((int)DAT_006dc7e0,f.row) == 0) {
         f.inner = FUN_004c9950((int)DAT_006dc7e0,f.row);
         if (f.inner < (int)((byte)(&DAT_00715f80)[f.row] - 1)) {
-          _asm mov eax, dword ptr [ebp - 4]
-          _asm inc eax
-          _asm movsx ecx, word ptr DAT_006dc7e0
-          _asm mov edx, ecx
-          _asm lea ecx, [ecx + ecx*8]
-          _asm lea ecx, [edx + ecx*4]
-          _asm lea ecx, [ecx + ecx*4]
-          _asm lea ecx, [ecx + ecx*4]
-          _asm add ecx, edx
-          _asm mov edx, dword ptr [ebp - 4]
-          _asm lea ecx, [edx + ecx*4 + 1]
-          _asm mov edx, dword ptr [ebp - 0x14]
-          _asm shl edx, 4
-          _asm mov byte ptr DAT_0069f16c[ecx + edx], al
+          *(&DAT_0069f16c + (((DAT_006dc7e0 * 0xe78 * 1) + (f.inner + 1 | 0)) + f.row * 0x10)) = (undefined1)(f.inner + 1);
         }
       }
     }
@@ -122,19 +109,7 @@ void FUN_0040fda0(void)
   case 2:
     for (; f.row < 0x13; f.row = f.row + 1) {
       for (f.inner = 0; f.inner < (int)(uint)(byte)(&DAT_00715f80)[f.row]; f.inner = f.inner + 1) {
-        _asm mov al, byte ptr [ebp - 4]
-        _asm movsx ecx, word ptr DAT_006dc7e0
-        _asm mov edx, ecx
-        _asm lea ecx, [ecx + ecx*8]
-        _asm lea ecx, [edx + ecx*4]
-        _asm lea ecx, [ecx + ecx*4]
-        _asm lea ecx, [ecx + ecx*4]
-        _asm add ecx, edx
-        _asm shl ecx, 2
-        _asm add ecx, dword ptr [ebp - 4]
-        _asm mov edx, dword ptr [ebp - 0x14]
-        _asm shl edx, 4
-        _asm mov byte ptr DAT_0069f16c[ecx + edx], al
+        *(&DAT_0069f16c + ((DAT_006dc7e0 * 0xe78 + (f.inner | 0)) + f.row * 0x10)) = (undefined1)f.inner;
       }
     }
     break;
@@ -170,10 +145,7 @@ void FUN_0040fda0(void)
     break;
   case 8:
     f.hfile = _lopen(s_WAVTEST_TXT_00715b20,0);
-    _asm cmp dword ptr [ebp - 0x10], -1
-    _asm jne wav_body
-    _asm jmp switch_done
-wav_body:
+    if (f.hfile == -1) goto switch_done;
     _hread(f.hfile,&DAT_005caf70,100);
     _lclose(f.hfile);
     DAT_007191f0 = 1;

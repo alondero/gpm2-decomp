@@ -90,58 +90,47 @@ void FUN_0040a980(int param_1,int param_2,int param_3,undefined4 param_4,char *p
   FUN_00404f90(param_1,param_2,param_3,param_4);
   param_2 = f.ybase;
   f.box = 0;
-outer_test:
-  if (*f.cursor == '@') goto outer_done;
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm movsx eax, byte ptr [eax]
-  _asm cmp eax, 0x7e
-  _asm jne not_tilde
-  param_2 = param_2 - 1;
-  FUN_00405150(param_1,param_2,param_3);
-  param_2 = param_2 + 0xb;
-  f.cursor = f.cursor + 2;
-  goto outer_join;
-not_tilde:
-  _asm mov eax, dword ptr [ebp - 0x10]
-  _asm movsx eax, byte ptr [eax]
-  _asm test eax, eax
-  _asm je empty_string
-  *(int *)(&DAT_00713d50 + f.box * 0x14) = f.xbase - 10;
-  *(int *)(&DAT_00713d54 + f.box * 0x14) = param_2;
-  *(int *)(&DAT_00713d58 + f.box * 0x14) = (f.xbase - 10) + param_3 * 0x10;
-  *(int *)(&DAT_00713d5c + f.box * 0x14) = param_2 + 0xf;
-  f.box = f.box + 1;
-  f.length = 0;
-  f.xcursor = f.xbase;
-  f.current = *f.cursor;
-  f.cursor = f.cursor + 1;
-string_test:
-  _asm movsx eax, byte ptr [ebp - 0x54]
-  _asm test eax, eax
-  _asm je string_done
-  _asm movsx eax, byte ptr [ebp - 0x54]
-  _asm cmp eax, 0x26
-  _asm jne normal_character
-  f.width = FUN_00404210((uint)(byte)*f.cursor);
-  FUN_00405530(f.xcursor,param_2 + 0xc,f.width + f.xcursor,param_2 + 0xc,10);
-  goto string_next;
-normal_character:
-  f.text[f.length] = f.current;
-  f.length = f.length + 1;
-  f.xcursor = f.xcursor + FUN_00404210((int)f.current) + 1;
-string_next:
-  f.current = *f.cursor;
-  f.cursor = f.cursor + 1;
-  goto string_test;
-string_done:
-  f.text[f.length] = '\0';
-  FUN_004039a0(f.text,f.xbase,param_2,7);
-  param_2 = param_2 + 0x10;
-  goto outer_join;
-empty_string:
-  f.cursor = f.cursor + 1;
-outer_join:
-  goto outer_test;
+  while (1) {
+    if (*f.cursor == '@') break;
+    if (*f.cursor == '~') {
+      param_2 = param_2 - 1;
+      FUN_00405150(param_1,param_2,param_3);
+      param_2 = param_2 + 0xb;
+      f.cursor = f.cursor + 2;
+    }
+    else {
+      if (*f.cursor != 0) {
+        *(int *)(&DAT_00713d50 + f.box * 0x14) = f.xbase - 10;
+        *(int *)(&DAT_00713d54 + f.box * 0x14) = param_2;
+        *(int *)(&DAT_00713d58 + f.box * 0x14) = (f.xbase - 10) + param_3 * 0x10;
+        *(int *)(&DAT_00713d5c + f.box * 0x14) = param_2 + 0xf;
+        f.box = f.box + 1;
+        f.length = 0;
+        f.xcursor = f.xbase;
+        f.current = *f.cursor;
+        f.cursor = f.cursor + 1;
+        while (f.current != 0) {
+          if (f.current == '&') {
+            f.width = FUN_00404210((uint)(byte)*f.cursor);
+            FUN_00405530(f.xcursor,param_2 + 0xc,f.width + f.xcursor,param_2 + 0xc,10);
+          }
+          else {
+            f.text[f.length] = f.current;
+            f.length = f.length + 1;
+            f.xcursor = f.xcursor + FUN_00404210((int)f.current) + 1;
+          }
+          f.current = *f.cursor;
+          f.cursor = f.cursor + 1;
+        }
+        f.text[f.length] = 0;
+        FUN_004039a0(f.text,f.xbase,param_2,7);
+        param_2 = param_2 + 0x10;
+      }
+      else {
+        f.cursor = f.cursor + 1;
+      }
+    }
+  }
 outer_done:
   DAT_006b9554 = f.box - 1;
   FUN_0040ae50(DAT_00715408);

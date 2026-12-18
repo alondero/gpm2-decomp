@@ -74,24 +74,11 @@ void FUN_0040ed20(void)
   }
   for (f.local_40 = 0; (int)f.local_40 < 0x30; f.local_40 = f.local_40 + 1) {
     f.local_3c = 0;
-    _asm jmp scan_test
-scan_increment:
-    _asm inc dword ptr [ebp - 0x38]
-scan_test:
-    _asm xor eax, eax
-    _asm mov al, byte ptr DAT_006ba6f1
-    _asm cmp eax, dword ptr [ebp - 0x38]
-    _asm jle scan_done
-    _asm mov eax, dword ptr [ebp - 0x38]
-    _asm mov al, byte ptr DAT_006ba680[eax*2]
-    _asm and eax, 0xff
-    _asm cmp eax, dword ptr [ebp - 0x3c]
-    _asm jne scan_continue
-    _asm jmp scan_done
-scan_continue:
-    _asm jmp scan_increment
-scan_done:
-    ;
+    for (; (int)(uint)DAT_006ba6f1 > (int)f.local_3c; f.local_3c = f.local_3c + 1) {
+      if ((uint)(byte)(&DAT_006ba680)[f.local_3c * 2] == f.local_40) {
+        break;
+      }
+    }
     if (DAT_006ba6f1 == f.local_3c) {
       f.auStack_38[DAT_006b9558] = (undefined1)f.local_40;
       DAT_006b9558++;

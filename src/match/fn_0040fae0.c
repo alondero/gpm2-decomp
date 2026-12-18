@@ -62,27 +62,12 @@ void FUN_0040fae0(undefined4 param_1,int param_2)
   f.dead_pointer = (int)f.table;
   f.font = (byte *)DAT_006dd4f4;
   FUN_00403340(param_1,f.table,0x100);
-  _asm mov dword ptr [ebp - 0x10c], 0
-  _asm jmp font_loop_test
-font_loop_increment:
-  _asm inc dword ptr [ebp - 0x10c]
-font_loop_test:
-  _asm cmp dword ptr [ebp - 0x10c], 0x47b80
-  _asm jge font_loop_done
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm mov al, byte ptr [eax]
-  _asm and eax, 0xffff00ff
-  _asm mov word ptr DAT_00645ddc, ax
-  _asm movsx eax, word ptr DAT_00645ddc
-  _asm mov al, byte ptr [ebp + eax - 0x104]
-  _asm and eax, 0xffff00ff
-  _asm mov word ptr DAT_00645ddc, ax
-  _asm mov al, byte ptr DAT_00645ddc
-  _asm mov ecx, dword ptr [ebp - 4]
-  _asm mov byte ptr [ecx], al
-  _asm inc dword ptr [ebp - 4]
-  _asm jmp font_loop_increment
-font_loop_done:
+  for (f.counter = 0; f.counter < 0x47b80; f.counter = f.counter + 1) {
+    DAT_00645ddc = (ushort)*f.font;
+    DAT_00645ddc = (ushort)f.table[(short)DAT_00645ddc];
+    *f.font = (byte)DAT_00645ddc;
+    f.font = f.font + 1;
+  }
   if (param_2 != 0) {
     FUN_0044d6a0(0,0,0x280,0x1cc);
   }

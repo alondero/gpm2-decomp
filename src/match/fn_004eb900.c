@@ -125,18 +125,7 @@ void FUN_004eb900(void)
     *f.split = ' ';
     f.y = f.y + 0x10;
   }
-  _asm push 4
-  _asm mov eax, dword ptr [ebp - 0x78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm push eax
-  _asm lea eax, [ebp - 0x70]
-  _asm push eax
-  _asm call FUN_00520450
-  _asm add esp, 4
-  _asm push eax
-  _asm call FUN_00403d00
-  _asm add esp, 0x10
+  FUN_00403d00((int)FUN_00520450(f.text),f.xleft,f.y,4);
   FUN_00414540((int)DAT_0066dc4e);
   FUN_004091c0(0,0x71,0x188,0x40,0x40,DAT_00713cf0);
   if ((uint)(byte)(&DAT_0069eb3b)[(uint)(byte)(&DAT_006adb21)[DAT_0066dc5c * 0xae] * 0xe78] == 1) {
@@ -154,18 +143,7 @@ void FUN_004eb900(void)
     *f.split = ' ';
     f.y = f.y + 0x10;
   }
-  _asm push 4
-  _asm mov eax, dword ptr [ebp - 0x78]
-  _asm push eax
-  _asm mov eax, dword ptr [ebp - 0xc]
-  _asm push eax
-  _asm lea eax, [ebp - 0x70]
-  _asm push eax
-  _asm call FUN_00520450
-  _asm add esp, 4
-  _asm push eax
-  _asm call FUN_00403d00
-  _asm add esp, 0x10
+  FUN_00403d00((int)FUN_00520450(f.text),f.xright,f.y,4);
   FUN_00414540((int)DAT_0066dc5c);
   FUN_004091c0(0,0x1ab,0x188,0x40,0x40,DAT_00713cf0);
 }

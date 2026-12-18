@@ -73,27 +73,16 @@ void FUN_00475820(int param_1)
     FUN_00462980();
     break;
   case 2:
-    _asm movsx eax, word ptr DAT_006dc7e0
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*8]
-    _asm lea eax, [ecx + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm add eax, ecx
-    _asm mov al, byte ptr DAT_0069ec10[eax*4]
-    _asm and eax, 0xff
-    _asm test eax, eax
-    _asm jle track_menu_case_else
+    if ((byte)(&DAT_0069ec10)[DAT_006dc7e0 * 0xe78] > 0) {
     LoadStringA(DAT_006f7348,0x1ede,&DAT_006e8a00,0xff);
     iVar1 = (int)&DAT_006e8a00;
     LoadStringA(DAT_006f7348,0x1edd,&DAT_006dace0,0xff);
     iVar2 = (int)&DAT_006dace0;
     FUN_0044d760(DAT_006e932c,iVar2,iVar1,0);
-    _asm jmp track_menu_case_done
-track_menu_case_else:
-    FUN_00476b50();
-track_menu_case_done:
-    ;
+    }
+    else {
+      FUN_00476b50();
+    }
     break;
   }
 }

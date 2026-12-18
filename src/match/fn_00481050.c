@@ -53,34 +53,17 @@ int FUN_004810e0(void);
 void FUN_00481050(void)
 
 {
-  _asm cmp dword ptr DAT_005caf60, 0x27
-  _asm jl check_focus_flag
-  _asm cmp dword ptr DAT_005caf60, 0x2e
-  _asm jle race_bit
-check_focus_flag:
-  _asm cmp dword ptr DAT_007191ec, 0
-  _asm je test_helper_bit
-race_bit:
-  _asm xor eax, eax
-  _asm mov ax, word ptr DAT_006b4754
-  _asm test ah, 1
-  _asm jne range_test
-test_helper_bit:
-  _asm xor eax, eax
-  _asm mov ax, word ptr DAT_0066e508
-  _asm test al, 8
-  _asm je helper_call
-  _asm jmp helper_done_jump
-helper_call:
-  FUN_004810e0();
-helper_done_jump:
-  _asm jmp all_done
-range_test:
-  _asm cmp dword ptr DAT_005caf60, 0x27
-  _asm jl all_done
-  _asm cmp dword ptr DAT_005caf60, 0x2e
-  _asm jg all_done
-  FUN_004810e0();
-all_done:
-  ;
+  if (!(((((int)DAT_005caf60 >= 0x27) && ((int)DAT_005caf60 <= 0x2e)) || (DAT_007191ec != 0)) && ((DAT_006b4754 & 0x100) != 0))) {
+    if ((DAT_0066e508 & 8) != 0) {
+    }
+    else {
+      FUN_004810e0();
+    }
+  }
+  else {
+    if ((((int)DAT_005caf60 >= 0x27) && ((int)DAT_005caf60 <= 0x2e))) {
+      FUN_004810e0();
+    }
+  }
+
 }

@@ -92,26 +92,19 @@ void FUN_004eb040(void)
   
   f.y = DAT_005b0b04;
   f.index = (int)(unsigned char)DAT_005b0ae0;
-  _asm inc dword ptr DAT_0071be7c
-  _asm cmp dword ptr DAT_0071be7c, 3
-  _asm jge LAB_004eb078
-  _asm jmp LAB_004eb3e4
-  _asm jmp LAB_004eb082
-LAB_004eb078:
-  _asm mov dword ptr DAT_0071be7c, 0
-LAB_004eb082:
+  DAT_0071be7c++;
+  if ((int)DAT_0071be7c < 3) {
+    goto function_done;
+counter_dead_jump:
+    goto counter_reset_done;
+  }
+  DAT_0071be7c = 0;
+counter_reset_done:
   FUN_00412760();
   if (0x1a < DAT_00645dda) {
     DAT_00645dda = 0x1a;
   }
-  _asm movsx eax, word ptr DAT_0069cebc
-  _asm xor ecx, ecx
-  _asm mov cl, byte ptr DAT_00645dda
-  _asm cmp eax, ecx
-  _asm jl LAB_004eb0b7
-  _asm mov eax, ecx
-LAB_004eb0b7:
-  _asm mov byte ptr DAT_00645dda, al
+  DAT_00645dda = (DAT_0069cebc * 1) < (int)(uint)DAT_00645dda ? (DAT_0069cebc * 1) : (int)(uint)DAT_00645dda;
   if ((int)(unsigned char)DAT_00645dda == f.index) {
     DAT_005b0ae0 = 0;
     f.index = (int)(unsigned char)DAT_005b0ae0;
@@ -121,13 +114,7 @@ LAB_004eb0b7:
     if ((int)(unsigned char)DAT_00645dda > f.index) {
       f.participant = (int)(&DAT_0066dc40)[f.index * 7];
       f.record = (int)(&DAT_0066dc42)[f.index * 7];
-      _asm mov eax, dword ptr [ebp - 0x50]
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm movsx eax, word ptr DAT_0066dc42[eax*2]
-      _asm cmp eax, -1
-      _asm je SENTINEL_ZERO
+      if ((&DAT_0066dc42)[f.index * 7] != -1) {
       f.participant = (int)(&DAT_0066dc40)[f.index * 7];
       f.record = (int)(&DAT_0066dc42)[f.index * 7];
       f.name = FUN_00520450(FUN_004087b0(f.participant));
@@ -145,11 +132,10 @@ LAB_004eb0b7:
       f.y = f.y + 0x20;
       f.index = f.index + 1;
       DAT_005b0ae0++;
-      goto ROW_INNER_DONE;
-SENTINEL_ZERO:
-      DAT_005b0ae0 = 0;
-ROW_INNER_DONE:
-      ;
+      }
+      else {
+        DAT_005b0ae0 = 0;
+      }
     }
     else {
       DAT_005b0ae0 = 0;
@@ -172,6 +158,6 @@ ROW_INNER_DONE:
   f.width = FUN_0040d810(f.footer2,0x13,0x19,0xdc,0,0);
   FUN_0040d810(f.text,f.width,0x19,0xe0,0,0);
   FUN_0044d6a0(0,0,0x280,0x1e0);
-LAB_004eb3e4:
+function_done:
   ;
 }

@@ -118,42 +118,14 @@ void FUN_004bedf0(void)
       f.position = (int)FUN_004c9950(f.car,f.random_row);
       if (f.position < (int)((byte)(&DAT_00715f80)[f.random_row] - 1)) {
         f.position = f.position + 1;
-        _asm mov al, byte ptr [ebp - 0x50]
-        _asm xor ecx, ecx
-        _asm mov cl, byte ptr [ebp - 0x58]
-        _asm mov edx, ecx
-        _asm lea ecx, [ecx + ecx*8]
-        _asm lea ecx, [edx + ecx*4]
-        _asm lea ecx, [ecx + ecx*4]
-        _asm lea ecx, [ecx + ecx*4]
-        _asm add ecx, edx
-        _asm mov edx, dword ptr [ebp - 0x5c]
-        _asm shl edx, 4
-        _asm lea ecx, [edx + ecx*4]
-        _asm mov edx, dword ptr [ebp - 0x50]
-        _asm mov byte ptr DAT_0069f16c[ecx + edx], al
+        *(&DAT_0069f16c + (uint)f.car * 0xe78 + f.random_row * 0x10 + f.position) = (undefined1)f.position;
       }
     }
     for (f.selector = 0; f.selector < 0x4e; f.selector = f.selector + 1) {
       if ((((&DAT_006adb21)[f.selector * 0xae] == f.car) &&
           ((byte)(&DAT_006adb22)[f.selector * 0xae] < 2)) &&
          (0x27 < (byte)(&DAT_006adb2a)[f.selector * 0xae])) {
-        _asm mov eax, dword ptr [ebp - 0x18]
-        _asm mov ecx, eax
-        _asm shl eax, 3
-        _asm sub eax, ecx
-        _asm lea eax, [eax + eax*4]
-        _asm lea eax, [eax + eax*4]
-        _asm sub eax, ecx
-        _asm mov al, byte ptr DAT_006adb22[eax]
-        _asm and eax, 0xff
-        _asm inc eax
-        _asm xor ecx, ecx
-        _asm mov cl, byte ptr [ebp - 0x58]
-        _asm or al, byte ptr [ebp + ecx - 0x10]
-        _asm xor ecx, ecx
-        _asm mov cl, byte ptr [ebp - 0x58]
-        _asm mov byte ptr [ebp + ecx - 0x10], al
+        f.flags[f.car] = (((&DAT_006adb22)[f.selector * 0xae] + 1) + 0) | f.flags[f.car];
       }
     }
   }

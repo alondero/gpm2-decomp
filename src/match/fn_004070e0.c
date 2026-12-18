@@ -67,19 +67,8 @@ void FUN_004070e0(void)
     (*DAT_006be6f4)();
     DAT_00715090 = 9999;
   }
-  else {
-    _asm mov eax, dword ptr DAT_00715090
-    _asm cmp dword ptr DAT_00715088, eax
-    _asm jge third_case
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm cmp dword ptr DAT_00715088, eax
-    _asm jle third_case
-    _asm test byte ptr DAT_0071508c, 0x10
-    _asm je third_case
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm shl eax, 6
-    _asm cmp dword ptr DAT_006e5720[eax], 0xa
-    _asm jne third_case
+  else if (((DAT_00715090 > (DAT_00715088 + 0)) && (iVar1 < DAT_00715088)) &&
+           (((DAT_0071508c & 0x10) == 0x10) && (*(int *)(&DAT_006e5720 + iVar1 * 0x40) == 10))) {
     if ((DAT_00715094 == 3) || (DAT_00715094 == 0)) {
       DAT_00715094 = 1;
     }
@@ -88,18 +77,11 @@ void FUN_004070e0(void)
     }
     DAT_00715090 = iVar1;
     (*DAT_006be6f4)();
-    _asm jmp function_end
-third_case:
-    _asm cmp dword ptr DAT_00715078, 0
-    _asm jne third_case_failed
-    _asm cmp dword ptr DAT_00715090, 0x270f
-    _asm je third_case_failed
-    _asm cmp dword ptr DAT_00715090, -1
-    _asm jne third_case_body
-third_case_failed:
-    _asm jmp function_end
-third_case_body:
-    ;
+  }
+  else {
+    if (!(((DAT_00715078 == 0) && (DAT_00715090 != 0x270f)) && (DAT_00715090 != -1))) {
+    }
+    else {
     if (DAT_00715090 == iVar1) {
       if (*(int *)(&DAT_006e5720 + DAT_00715090 * 0x40) == 9) {
         DAT_0071508c = DAT_0071508c | 2;
@@ -115,7 +97,6 @@ third_case_body:
       DAT_00715098 = 0;
       FUN_00406830(DAT_00715090,DAT_00715098);
     }
-function_end:
-    ;
+    }
   }
 }

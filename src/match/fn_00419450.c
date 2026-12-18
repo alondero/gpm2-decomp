@@ -80,39 +80,16 @@ void FUN_00419450(undefined1 param_1,int param_2,undefined1 param_3)
   if (0x4e <= param_2) {
 high_scan_loop:
     param_2 = param_2 + -1;
-    _asm js high_scan_done
-    _asm mov eax, dword ptr [ebp + 0xc]
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm sub eax, ecx
-    _asm mov al, byte ptr DAT_006adb21[eax]
-    _asm and eax, 0xff
-    _asm cmp eax, 0xe
-    _asm je high_scan_done
-    _asm jmp high_scan_loop
+    if (param_2 >= 0) {
+      if ((byte)(&DAT_006adb21)[param_2 * 0xae] != 0xe) goto high_scan_loop;
+    }
 high_scan_done:
     ;
   }
   else {
-    _asm mov eax, dword ptr [ebp + 0xc]
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm sub eax, ecx
-    _asm mov al, byte ptr DAT_006adb21[eax]
-    _asm and eax, 0xff
-    _asm cmp eax, 0xe
-    _asm jne low_candidate
-    _asm jmp low_done
+    if ((byte)(&DAT_006adb21)[param_2 * 0xae] == 0xe) goto low_done;
 low_candidate:
-    _asm cmp dword ptr [ebp + 0xc], 0x4e
-    _asm je low_done
-    {
+    if (param_2 != 0x4e) {
       frame.value = 0x7fff;
       for (frame.loop = 0; frame.loop < 0xd; frame.loop = frame.loop + 1) {
         if (((byte)(&DAT_0069eb3b)[frame.loop * 0xe78] == 0) &&

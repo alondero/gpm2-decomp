@@ -88,26 +88,8 @@ void FUN_00517190(void)
 
   f.dead_low = -1;
   f.dead_high = -1;
-  _asm xor eax, eax
-  _asm mov ax, word ptr DAT_0066e508
-  _asm test al, 8
-  _asm jne guard_exit
-  _asm call FUN_00520e50
-  _asm test eax, eax
-  _asm je guard_exit
-  _asm movsx eax, word ptr DAT_0066d40a
-  _asm test eax, eax
-  _asm jne guard_body
-guard_exit:
-  _asm jmp function_done
-guard_body:
-  _asm cmp dword ptr DAT_00695f00, offset FUN_00513da0
-  _asm je callback_fail
-  _asm cmp dword ptr DAT_0058abe0, offset FUN_00513da0
-  _asm jne main_body
-callback_fail:
-  _asm jmp function_done
-main_body:
+  if (((DAT_0066e508 & 8) != 0) || (FUN_00520e50() == 0) || (DAT_0066d40a == 0)) goto function_done;
+  if (((int)DAT_00695f00 == (int)FUN_00513da0) || ((int)DAT_0058abe0 == (int)FUN_00513da0)) goto function_done;
   FUN_00518580();
   FUN_00520e70();
   FUN_00487760();
@@ -124,8 +106,9 @@ main_body:
   FUN_004f7d80(0,DAT_006e932c);
   FUN_00406770(0);
   f.dispatch = DAT_006510d0;
-  _asm jmp dispatch_test
-  _asm jmp function_done
+  goto dispatch_test;
+dispatch_dead0:
+  goto function_done;
 dispatch_body:
   FUN_004b38b0();
   DAT_0061b250 = 0;
@@ -135,12 +118,11 @@ dispatch_body:
   if (FUN_00517340() == 0) {
     FUN_00518200();
   }
-  _asm jmp function_done
-  _asm jmp function_done
+  goto function_done;
+dispatch_dead1:
+  goto function_done;
 dispatch_test:
-  _asm cmp dword ptr [ebp - 0xc], 0x14
-  _asm je function_done
-  _asm jmp dispatch_body
+  if (f.dispatch != 0x14) goto dispatch_body;
 function_done:
   ;
 }

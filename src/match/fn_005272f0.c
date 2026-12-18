@@ -84,32 +84,11 @@ void FUN_005272f0(void)
   } f;
   
   f.local_8 = FUN_00528050();
-  _asm cmp dword ptr [ebp - 4], 0
-  _asm je guard_fail_first
-  _asm movsx eax, word ptr DAT_0066d40a
-  _asm test eax, eax
-  _asm jne guard_first_passed
-guard_fail_first:
-  _asm jmp function_end
-guard_first_passed:
-  _asm cmp dword ptr DAT_00695f00, offset FUN_00513da0
-  _asm je guard_fail_second
-  _asm cmp dword ptr DAT_0058abe0, offset FUN_00513da0
-  _asm jne guard_body
-guard_fail_second:
-  _asm jmp function_end
-guard_body:
+  if (((f.local_8 == 0) || (DAT_0066d40a == 0))) goto function_end;
+  if ((((int)DAT_00695f00 == (int)FUN_00513da0) || ((int)DAT_0058abe0 == (int)FUN_00513da0))) goto function_end;
   {
     if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
-      f.local_c = 1;
-      _asm jmp scan_test
-scan_increment:
-      _asm inc dword ptr [ebp - 8]
-scan_test:
-      _asm mov eax, dword ptr [ebp - 8]
-      _asm cmp dword ptr DAT_0057b2ea, eax
-      _asm jle scan_end
-      {
+      for (f.local_c = 1; f.local_c < ((int)DAT_0057b2ea + (int)sizeof(char) - 1); f.local_c = f.local_c + 1) {
         f.local_224 = 0;
         f.local_14 = 0xc;
         f.local_10 = f.local_21f;
@@ -128,10 +107,7 @@ scan_test:
         if (f.local_228 != 0) {
           FUN_00506c40(0x3c,0,0xfd,0,&f.local_220,(int)f.local_10 - (int)&f.local_220);
         }
-        _asm jmp scan_increment
       }
-scan_end:
-      ;
     }
     FUN_004f81f0(0);
     DAT_0066d3ac = 0;

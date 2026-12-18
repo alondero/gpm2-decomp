@@ -57,35 +57,22 @@ void FUN_0040afc0(uint param_1,uint param_2,uint param_3,uint param_4)
   } f;
 
   f.base = DAT_006dd4f4;
-  f.y = param_2;
-  goto outer_test;
-outer_increment:
-  f.y = f.y + 1;
-outer_test:
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm cmp dword ptr [ebp + 0x14], eax
-  _asm jbe outer_done
-  for (f.x = param_1; f.x < param_3; f.x = f.x + 1) {
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm lea eax, [eax + eax*4]
-    _asm shl eax, 7
-    _asm add eax, dword ptr [ebp - 0x10]
-    _asm add eax, dword ptr [ebp - 8]
-    _asm mov dword ptr [ebp - 0xc], eax
-    if (*(unsigned char *)f.pointer == 0x3f) {
-      *(unsigned char *)f.pointer = 0xe;
-    }
-    else if (*(unsigned char *)f.pointer == 0xe) {
-      *(unsigned char *)f.pointer = 0x3f;
-    }
-    else if (*(unsigned char *)f.pointer == 10) {
-      *(unsigned char *)f.pointer = 0xb;
-    }
-    else if (*(unsigned char *)f.pointer == 0xb) {
-      *(unsigned char *)f.pointer = 10;
+  for (f.y = param_2; f.y < (param_4 + sizeof(char) - 1); f.y = f.y + 1) {
+    for (f.x = param_1; f.x < param_3; f.x = f.x + 1) {
+      f.pointer = f.y * 5 * 0x80 + f.base + (f.x * 1);
+      if (*(unsigned char *)f.pointer == 0x3f) {
+        *(unsigned char *)f.pointer = 0xe;
+      }
+      else if (*(unsigned char *)f.pointer == 0xe) {
+        *(unsigned char *)f.pointer = 0x3f;
+      }
+      else if (*(unsigned char *)f.pointer == 10) {
+        *(unsigned char *)f.pointer = 0xb;
+      }
+      else if (*(unsigned char *)f.pointer == 0xb) {
+        *(unsigned char *)f.pointer = 10;
+      }
     }
   }
-  goto outer_increment;
-outer_done:
-  ;
+
 }

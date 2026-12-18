@@ -96,26 +96,12 @@ undefined4 FUN_00463ea0(int param_1)
   if (5 < (int)f.a[0]) {
     f.a[0] = 5;
   }
-  _asm mov ebx, dword ptr [ebp - 0x7c]
-  _asm mov eax, dword ptr [ebp - 0x80]
-  _asm shl eax, 2
-  _asm lea eax, [eax + eax*4]
-  _asm lea ebx, [eax + ebx*4 - 4]
-  _asm call rand
-  _asm shl eax, 2
-  _asm lea eax, [eax + eax*4]
-  _asm lea eax, [eax + eax*4]
-  _asm mov ecx, 0x7fff
-  _asm cdq
-  _asm idiv ecx
-  _asm cmp dword ptr [ebp + ebx - 0x78], eax
-  _asm jle zero_path
-  _asm mov eax, 1
-  _asm jmp function_done
-  _asm jmp function_done
-zero_path:
-  _asm xor eax, eax
-  _asm jmp function_done
+  if ((rand() * 100) / 0x7fff < (int)((uint (*)[5])&f.a[1])[f.group][f.a[0] - 1]) {
+    return 1;
+  }
+  else {
+    return 0;
+  }
 function_done:
   ;
 }

@@ -45,7 +45,7 @@ typedef int code();
 #define halt_baddata() 0
 
 extern unsigned char DAT_006515b0;
-extern unsigned char DAT_006515d6;
+extern unsigned char DAT_006515d6[];
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ac4fe;
@@ -120,18 +120,7 @@ void FUN_004a7350(void)
         frame.current = frame.remaining;
       }
       frame.remaining = frame.remaining - -(-frame.current);
-      _asm mov eax, dword ptr [ebp - 0x28]
-      _asm mov ecx, dword ptr [ebp - 4]
-      _asm mov edx, DAT_0069c994
-      _asm mov ebx, edx
-      _asm lea edx, [edx + edx*4]
-      _asm lea edx, [ebx + edx*2]
-      _asm lea edx, [edx + edx*8]
-      _asm sub edx, ebx
-      _asm lea ecx, [edx + ecx*2]
-      _asm mov edx, dword ptr [ebp - 0x24]
-      _asm lea edx, [edx + edx*2]
-      _asm mov word ptr DAT_006515d6[ecx + edx*4], ax
+      *(short *)(DAT_006515d6 + (DAT_0069c994 * 0x62 + sizeof(char) - 1) + (frame.inner * 2 + sizeof(char) - 1) + frame.outer * 0xc) = (short)frame.current;
     }
   }
 }

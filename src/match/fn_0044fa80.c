@@ -46,6 +46,10 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
+struct record_flag_bit {
+  unsigned int enabled:1;
+};
+
 extern char DAT_00692f70;
 extern char DAT_00692f74;
 extern char DAT_00692f7c;
@@ -76,7 +80,8 @@ void FUN_0044fa80(void)
     DAT_00717610 = DAT_00695f14;
     FUN_0044eb90(DAT_00717610,0x40);
     goto function_done;
-    _asm jmp bottom_scan
+dead_enter_scan:
+    goto bottom_scan;
   }
   {
     if (DAT_00715078 == 0x70) {
@@ -90,10 +95,7 @@ void FUN_0044fa80(void)
         }
         if (*(int *)(&DAT_00692f7c + candidate * 0x40) - *(int *)(&DAT_00692f74 + candidate * 0x40) ==
             0x3c) {
-          _asm mov eax, dword ptr [ebp - 4]
-          _asm shl eax, 6
-          _asm test byte ptr DAT_00692fac[eax], 1
-          _asm jne candidate_next
+          if (((struct record_flag_bit *)(&DAT_00692fac + candidate * 0x40))->enabled == 0) {
           if (DAT_00695f14 == candidate) {
             DAT_00695f14 = 0;
             FUN_0044f460(candidate,1);
@@ -106,27 +108,19 @@ void FUN_0044fa80(void)
             FUN_0044f460(DAT_00695f14,1);
             break;
           }
+          }
         }
 candidate_next:
         candidate = candidate + 1;
       }
     }
 bottom_scan:
-    _asm cmp dword ptr DAT_00717610, 0x270f
-    _asm je scan_start
-    _asm mov eax, dword ptr DAT_00717610
-    _asm shl eax, 6
-    _asm cmp dword ptr DAT_00692f70[eax], 0xa
-    _asm je scan_start
-    _asm jmp function_done
+    if ((DAT_00717610 != 0x270f) && (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) != 10)) goto function_done;
 scan_start:
     {
       for (index = 0; index < DAT_0071760c; index = index + 1) {
         if (FUN_00407560(*(uint *)(&DAT_00692f88 + index * 0x40),DAT_00715078) == 1) {
-          _asm mov eax, dword ptr [ebp - 8]
-          _asm shl eax, 6
-          _asm test byte ptr DAT_00692fac[eax], 1
-          _asm jne scan_next
+          if (((struct record_flag_bit *)(&DAT_00692fac + index * 0x40))->enabled == 0) {
           if (*(int *)(&DAT_00692f70 + index * 0x40) == 4) {
             DAT_00717610 = index;
             (*DAT_00695f04)();
@@ -136,6 +130,7 @@ scan_start:
           DAT_00717610 = index;
           FUN_0044eb90(DAT_00717610,0x40);
           return;
+          }
         }
 scan_next:
       ;

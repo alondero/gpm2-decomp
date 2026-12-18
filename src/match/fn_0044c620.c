@@ -83,26 +83,27 @@ void FUN_0044c620(int param_1)
   for (; f.row < 4; f.row = f.row + 1) {
     if (f.entry[5] != 0) {
       f.inner_mode = f.mode;
-      _asm jmp inner_mode_test
+      goto inner_mode_test;
 inner_mode_body:
-      if (*f.entry != 0) {
-        f.available = 0;
-      }
+      do {
+        if (*f.entry != 0) {
+          f.available = 0;
+        }
+        goto inner_mode_done;
+inner_mode_dead:
+        goto inner_mode_done;
+inner_mode_test: ;
+      } while (f.inner_mode == 2);
       goto inner_mode_done;
-      _asm jmp inner_mode_done
-inner_mode_test:
-      _asm cmp dword ptr [ebp - 0x34], 2
-      _asm je inner_mode_body
-      _asm jmp inner_mode_done
 inner_mode_done:
       ;
     }
     f.entry = f.entry + 6;
   }
   f.outer_mode = f.mode;
-  _asm jmp outer_mode_test
+  goto outer_mode_test;
 outer_mode_body:
-  {
+  do {
     if (f.available == 0) {
       FUN_00507e90();
       LoadStringA(DAT_006f7348,0x3a9f,&DAT_006e8a00,0xff);
@@ -119,13 +120,12 @@ outer_mode_body:
              &DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14);
       FUN_00506b90(0xfc,0,f.packet,0);
     }
-  }
-  _asm jmp function_done
-  _asm jmp function_done
-outer_mode_test:
-  _asm cmp dword ptr [ebp - 0x38], 2
-  _asm je outer_mode_body
-  _asm jmp function_done
+    goto function_done;
+outer_mode_dead:
+    goto function_done;
+outer_mode_test: ;
+  } while (f.outer_mode == 2);
+  goto function_done;
 function_done:
   ;
 }
