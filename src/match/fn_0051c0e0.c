@@ -95,14 +95,8 @@ void FUN_0051c0e0(void)
   if (0x1a < DAT_00645dda) {
     DAT_00645dda = 0x1a;
   }
-  _asm movsx eax, word ptr [DAT_006b1fac]
-  _asm xor ecx, ecx
-  _asm mov cl, byte ptr [DAT_00645dda]
-  _asm cmp eax, ecx
-  _asm jl clamp_done
-  _asm mov eax, ecx
-clamp_done:
-  _asm mov byte ptr [DAT_00645dda], al
+  DAT_00645dda = (char)(((int)(short)DAT_006b1fac * 1) < (int)(uint)(byte)DAT_00645dda ?
+                        ((int)(short)DAT_006b1fac * 1) : (int)(uint)(byte)DAT_00645dda);
   while (f.y < 0x168 && f.row < (int)(uint)DAT_00645dda) {
     f.temp = (int)(short)(&DAT_006b1ca2)[f.row * 0xd];
     f.driver = (int)*(short *)(&DAT_006b1ca4 + f.row * 0x1a);
