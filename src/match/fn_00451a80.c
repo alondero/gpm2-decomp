@@ -57,9 +57,9 @@ extern char DAT_0069e890;
 extern short DAT_0069eb24;
 extern byte DAT_0069eb30;
 extern byte DAT_0069eb32;
-extern byte DAT_0069eb35;
+extern byte DAT_0069eb35[];
 extern byte DAT_0069eb37;
-extern byte DAT_0069eb38;
+extern byte DAT_0069eb38[];
 extern byte DAT_0069eb3b;
 extern char DAT_006b60d0;
 extern char DAT_006dace0;
@@ -111,18 +111,15 @@ void FUN_00451a80(int param_1)
   FUN_004432a0((int)(char)(&DAT_0069defc)[DAT_006e8b04 * 0x20],frame.x,0xb9,0x28,0);
   frame.count = 0;
   for (frame.driverloop = 0; frame.driverloop < 0xd; frame.driverloop = frame.driverloop + 1) {
-    if (((byte)(&DAT_0069eb35)[frame.driverloop * 0xe78] == DAT_006e8b04) &&
+    if (((byte)DAT_0069eb35[frame.driverloop * 0xe78] == DAT_006e8b04) &&
        ((byte)(&DAT_0069eb3b)[frame.driverloop * 0xe78] != 2)) {
-      _asm mov eax, dword ptr [ebp - 0x4ac]
-      _asm cmp dword ptr DAT_0069c998, eax
-      _asm je driver_row_done
+      if (frame.driverloop != ((&DAT_0069c998)[0] + 0)) {
       frame.count = frame.count + 1;
       frame.tempy = frame.icons;
       frame.icons = frame.icons + 1;
       FUN_004433b0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[frame.driverloop * 0xe78] * 0x14,0x11d,
                    frame.tempy * 0xf + 0x69,100,0);
-driver_row_done:
-      ;
+      }
     }
   }
   if (frame.count == 0) {
@@ -139,47 +136,28 @@ driver_row_done:
       DAT_006dd4f8 = 10;
       DAT_006dd4f8 = 0xe0;
     }
-    if (FUN_00452350((&DAT_0069eb35)[DAT_0069c998 * 0xe78]) != 0) {
+    if (FUN_00452350(DAT_0069eb35[DAT_0069c998 * 0xe78]) != 0) {
       FUN_00477ad0(&DAT_006b60d0 +
-                   (char)(&DAT_0069defd)[(uint)(byte)(&DAT_0069eb35)[DAT_0069c998 * 0xe78] * 0x20] *
+                   (char)(&DAT_0069defd)[(uint)(byte)DAT_0069eb35[DAT_0069c998 * 0xe78] * 0x20] *
                    0x14,frame.filename);
     }
   }
   FUN_0049d850(0x1e,0x148,200,0x3c);
-  if ((byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] == DAT_006e8b04) {
+  if ((byte)DAT_0069eb35[DAT_006dc7e0 * 0xe78] == DAT_006e8b04) {
     frame.value = (uint)DAT_0069cf0c - (int)DAT_0069eb24;
-    _asm movsx eax, word ptr DAT_006dc7e0
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*8]
-    _asm lea eax, [ecx + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm add eax, ecx
-    _asm mov al, byte ptr DAT_0069eb35[eax*4]
-    _asm and eax, 0xff
-    _asm movsx ecx, word ptr DAT_006dc7e0
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm add ecx, edx
-    _asm mov cl, byte ptr DAT_0069eb38[ecx*4]
-    _asm and ecx, 0xff
-    _asm cmp eax, ecx
-    _asm jne team_value_done
-    if ((&DAT_0069eb38)[DAT_006dc7e0 * 0xe78] != '') {
+    if ((uint)(byte)DAT_0069eb38[DAT_006dc7e0 * 0xe78 + -3] ==
+        (uint)(byte)DAT_0069eb38[DAT_006dc7e0 * 0xe78]) {
+    if (DAT_0069eb38[DAT_006dc7e0 * 0xe78] != '') {
       frame.value = frame.value + ((byte)(&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] - 1) * 0x10;
     }
-team_value_done:
-    ;
+    }
     if ((&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] == '\0') {
       FUN_004f05b0(0xffffffff,
-                   &DAT_006b60d0 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x14,
+                   &DAT_006b60d0 + (uint)(byte)DAT_0069eb35[DAT_006dc7e0 * 0xe78] * 0x14,
                    frame.value);
     }
     else {
-      FUN_004f05b0(0,&DAT_006b60d0 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x14,
+      FUN_004f05b0(0,&DAT_006b60d0 + (uint)(byte)DAT_0069eb35[DAT_006dc7e0 * 0xe78] * 0x14,
                    frame.value);
     }
     FUN_0044d6a0(0x1e,0x148,200,0x3c);
