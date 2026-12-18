@@ -112,23 +112,17 @@ undefined4 FUN_00411de0(LPCSTR param_1,int param_2,int param_3,int param_4,int p
     }
   }
   f.counter_or_read = _lread(f.file,f.header,0x80);
-  _asm movsx eax, byte ptr [ebp - 0x89c]
-  _asm cmp eax, 0xa0
-  _asm je valid_header
-  _asm movsx eax, byte ptr [ebp - 0x89b]
-  _asm cmp eax, 5
-  _asm je valid_header
-  _lclose(f.file);
-  _asm test byte ptr [ebp + 0x1c], 8
-  _asm je invalid_return0
-  if (FUN_0044d760(DAT_006e932c,s_I_don_t_think_this_is_a_real_PCX_00715c54,
-                   s_PCX_loader_00715c48,0x31) == 2) {
+  if (((char)f.header[0] != 0xa0) && ((char)f.header[1] != 5)) {
+    _lclose(f.file);
+    if ((param_6 & 8) != 0) {
+      if (FUN_0044d760(DAT_006e932c,s_I_don_t_think_this_is_a_real_PCX_00715c54,
+                       s_PCX_loader_00715c48,0x31) == 2) {
+        return 0;
+      }
+      goto valid_header;
+    }
     return 0;
   }
-invalid_accepted:
-  _asm jmp valid_header
-invalid_return0:
-  return 0;
 valid_header:
   if (param_5 == 0) {
     param_5 = 0x1cc;
@@ -137,13 +131,9 @@ valid_header:
     param_4 = 0x280;
   }
   f.height = (int)*(short *)(f.header + 10);
-  _asm mov eax, dword ptr [ebp - 8]
-  _asm cmp dword ptr [ebp + 0x18], eax
-  _asm jge height_clamped
-  _asm mov eax, dword ptr [ebp + 0x18]
-  _asm mov dword ptr [ebp - 8], eax
-height_clamped:
-  ;
+  if ((param_5 + 0) < f.height) {
+    f.height = param_5;
+  }
   f.file_size = _llseek(f.file,0,2);
   if ((param_6 & 2) != 0) {
     f.screen = f.screen + (((param_5 + -1) - f.height) / 2) * 0x280;
@@ -205,13 +195,9 @@ height_clamped:
     WinGSetDIBColorTable(DAT_006f7380,0,0x100,f.color_table);
   }
   f.encoded_cursor = f.encoded_allocation;
-  _asm test byte ptr [ebp + 0x1d], 1
-  _asm je decode_image
-  _asm jmp decode_done
-decode_image:
-  FUN_00412380(f.screen,f.encoded_cursor,f.x_start,f.x_end,f.height,param_6);
-decode_done:
-  ;
+  if (((param_6 & 0x100) == 0) || 0) {
+    FUN_00412380(f.screen,f.encoded_cursor,f.x_start,f.x_end,f.height,param_6);
+  }
   free(f.encoded_allocation);
   if ((param_6 & 0x80) != 0) {
     FUN_004127b0(f.color_table);
