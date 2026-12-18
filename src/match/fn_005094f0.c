@@ -80,27 +80,16 @@ void FUN_005094f0(void)
     unsigned char *packet;
   } f;
   
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_00541eac
-  _asm cmp eax, 1
-  _asm je packet_type_return
-  _asm xor eax, eax
-  _asm mov al, byte ptr DAT_00541eac
-  _asm cmp eax, 7
-  _asm jne packet_type_body
-packet_type_return:
-  _asm jmp packet_function_end
-packet_type_body:
+  if ((DAT_00541eac == 1) || (DAT_00541eac == 7)) {
+  }
+  else {
     if (0 < DAT_0057b294) {
       f.source = &DAT_00541ea8;
       for (f.counter = 0; f.counter < DAT_0057b294; f.counter = f.counter + 1) {
         f.packet = &DAT_0053ecd0 + f.counter * 0x7f;
-        _asm xor eax, eax
-        _asm mov al, byte ptr DAT_00541eac
-        _asm cmp eax, 3
-        _asm jne packet_type_not3
-        _asm jmp duplicate_compare
-packet_type_not3:
+        if (DAT_00541eac == 3) {
+        }
+        else {
           if (DAT_00541eac == '\x06') {
             if (((char)(&DAT_0053ecd4)[f.counter * 0x7f] == '\x06') &&
                ((int)(char)(&DAT_0053ecd5)[f.counter * 0x7f] == (uint)(byte)DAT_00541ead)) {
@@ -114,7 +103,7 @@ packet_type_not3:
             memmove(&DAT_0053ecd0 + f.counter * 0x7f,&DAT_00541ea8,0x7f);
             FUN_00509a90(s_Duplicate_SPEECH_packet__replace_0071bd38);
           }
-duplicate_compare:
+        }
         if (memcmp(f.packet,f.source,(uint)DAT_0057b2fe) == 0) {
           FUN_00509a90(s_Duplicate_Stored_Packet_Prevente_0071bd5c);
           return;
@@ -150,4 +139,5 @@ duplicate_compare:
     }
 packet_function_end:
   ;
+  }
 }
