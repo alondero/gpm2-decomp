@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 99.7%, 11 differ)
 // Oracle function at virtual address 0x004972e0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -431,71 +431,23 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
       FUN_00532960(0,param_1,0x6b,0,0);
     }
     if (1 < *(byte *)(param_1 * 0x606 + 0x21 + DAT_00638ba8)) {
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm movsx eax, word ptr DAT_0065125c[eax*2]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm mov edx, dword ptr DAT_00638ba8
-      _asm movsx ecx, word ptr [ecx + edx + 0x4e8]
-      _asm add eax, ecx
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 3
-      _asm sub ecx, edx
-      _asm mov word ptr DAT_0065125c[ecx*2], ax
+      *(short *)(&DAT_0065125c + param_1 * 0xe) =
+           (*(short *)(&DAT_0065125c + param_1 * 0xe) * 1) +
+           *(short *)(param_1 * 0x606 + 0x4e8 + DAT_00638ba8);
       while (*(short *)(&DAT_0065125c + param_1 * 0xe) >= 1000) {
         *(short *)(&DAT_0065125c + param_1 * 0xe) -= 1000;
         (*(short *)(&DAT_0065125a + param_1 * 0xe))++;
       }
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm movsx eax, word ptr DAT_0065125a[eax*2]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm mov edx, dword ptr DAT_00638ba8
-      _asm movsx ecx, word ptr [ecx + edx + 0x4e6]
-      _asm add eax, ecx
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 3
-      _asm sub ecx, edx
-      _asm mov word ptr DAT_0065125a[ecx*2], ax
+      *(short *)(&DAT_0065125a + param_1 * 0xe) =
+           (*(short *)(&DAT_0065125a + param_1 * 0xe) * 1) +
+           *(short *)(param_1 * 0x606 + 0x4e6 + DAT_00638ba8);
       while (*(short *)(&DAT_0065125a + param_1 * 0xe) >= 0x3c) {
         *(short *)(&DAT_0065125a + param_1 * 0xe) -= 0x3c;
         (*(short *)(&DAT_00651258 + param_1 * 0xe))++;
       }
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm movsx eax, word ptr DAT_00651258[eax*2]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm mov edx, dword ptr DAT_00638ba8
-      _asm movsx ecx, word ptr [ecx + edx + 0x4e4]
-      _asm add eax, ecx
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 3
-      _asm sub ecx, edx
-      _asm mov word ptr DAT_00651258[ecx*2], ax
+      *(short *)(&DAT_00651258 + param_1 * 0xe) =
+           (*(short *)(&DAT_00651258 + param_1 * 0xe) * 1) +
+           *(short *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8);
       while (*(short *)(&DAT_00651258 + param_1 * 0xe) >= 0x3c) {
         *(short *)(&DAT_00651258 + param_1 * 0xe) -= 0x3c;
         (*(short *)(&DAT_00651256 + param_1 * 0xe))++;
@@ -519,31 +471,11 @@ if ((rand() * f.local_74) / 0x7fff == 0) {
     *(undefined2 *)(f.local_6c + 4) = *(undefined2 *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8);
     *(undefined2 *)(f.local_6c + 6) = *(undefined2 *)(param_1 * 0x606 + 0x4e6 + DAT_00638ba8);
     *(undefined2 *)(f.local_6c + 8) = *(undefined2 *)(param_1 * 0x606 + 0x4e8 + DAT_00638ba8);
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm mov ecx, eax
-    _asm shl eax, 9
-    _asm add eax, ecx
-    _asm add eax, ecx
-    _asm lea eax, [eax + eax*2]
-    _asm mov ecx, dword ptr DAT_00638ba8
-    _asm movsx eax, word ptr [eax + ecx + 0x1a]
-    _asm test eax, eax
-    _asm jle lap_valid_zero
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm mov ecx, eax
-    _asm shl eax, 9
-    _asm add eax, ecx
-    _asm add eax, ecx
-    _asm lea eax, [eax + eax*2]
-    _asm mov ecx, dword ptr DAT_00638ba8
-    _asm mov al, byte ptr [eax + ecx + 0x21]
-    _asm and eax, 0xff
-    _asm cmp eax, 1
-    _asm jg lap_valid_one
-lap_valid_zero:
-    f.local_6c[0xb] = 0;
-    goto lap_valid_done;
-lap_valid_one:
+    if ((*(short *)(param_1 * 0x606 + 0x1a + DAT_00638ba8) <= 0) ||
+        (*(byte *)(param_1 * 0x606 + 0x21 + DAT_00638ba8) <= 1)) {
+      f.local_6c[0xb] = 0;
+      goto lap_valid_done;
+    }
     f.local_6c[0xb] = 1;
 lap_valid_done:
     if ((((&DAT_0069eb3b)[*(short *)(param_1 * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == '\x01') &&
@@ -589,29 +521,9 @@ lap_valid_done:
         *(char *)(param_1 * 0x606 + 0x505 + DAT_00638ba8) =
              (char)((uint)*(byte *)(param_1 * 0x606 + 0x21 + DAT_00638ba8) - 1);
         if ((DAT_0066d40a == 0) && (DAT_0067d9d6 == 0)) {
-          _asm mov eax, dword ptr [ebp + 8]
-          _asm mov ecx, eax
-          _asm shl eax, 9
-          _asm add eax, ecx
-          _asm add eax, ecx
-          _asm lea eax, [eax + eax*2]
-          _asm mov ecx, dword ptr DAT_00638ba8
-          _asm xor ebx, ebx
-          _asm mov bl, byte ptr [eax + ecx + 0x505]
-          _asm call rand
-          _asm add eax, eax
-          _asm mov ecx, 0x7fff
-          _asm cdq
-          _asm idiv ecx
-          _asm add ebx, eax
-          _asm mov eax, dword ptr [ebp + 8]
-          _asm mov ecx, eax
-          _asm shl eax, 9
-          _asm add eax, ecx
-          _asm add eax, ecx
-          _asm lea eax, [eax + eax*2]
-          _asm mov ecx, dword ptr DAT_00638ba8
-          _asm mov byte ptr [eax + ecx + 0x505], bl
+          *(char *)(param_1 * 0x606 + 0x505 + DAT_00638ba8) =
+               (char)((uint)*(byte *)(param_1 * 0x606 + 0x505 + DAT_00638ba8) +
+                      rand() * 2 / 0x7fff);
         }
         if ((DAT_0066e508 & 8) != 0) {
           for (f.local_80 = 0; f.local_80 < 4; f.local_80 = f.local_80 + 1) {
@@ -787,28 +699,13 @@ lap_valid_done:
                 strcpy(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[DAT_0069eb24] * 0x94 + 0x64,(char *)FUN_004087b0((int)*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8)));
       }
     }
-    _asm xor eax, eax
-    _asm mov al, byte ptr DAT_0066dc37
-    _asm cmp eax, 5
-    _asm jne lap_reset_needed
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm mov ecx, eax
-    _asm shl eax, 9
-    _asm add eax, ecx
-    _asm add eax, ecx
-    _asm lea eax, [eax + eax*2]
-    _asm mov ecx, dword ptr DAT_00638ba8
-    _asm mov al, byte ptr [eax + ecx + 0x21]
-    _asm and eax, 0xff
-    _asm cmp eax, 1
-    _asm jne lap_reset_needed
-    _asm jmp lap_reset_done
-lap_reset_needed:
+    if ((DAT_0066dc37 != 5) ||
+        (*(byte *)(param_1 * 0x606 + 0x21 + DAT_00638ba8) != 1) || 0) {
     *(undefined2 *)(param_1 * 0x606 + 0x4e8 + DAT_00638ba8) = 0;
     *(undefined2 *)(param_1 * 0x606 + 0x4e6 + DAT_00638ba8) = 0;
     *(undefined2 *)(param_1 * 0x606 + 0x4e4 + DAT_00638ba8) = 0;
     *(undefined2 *)(param_1 * 0x606 + 0x4e2 + DAT_00638ba8) = 0;
-lap_reset_done:
+    }
     if ((((DAT_0066e508 & 7) != 3) && (DAT_00645d00 == param_1)) &&
        (((DAT_0066e508 & 7) == 1 || ((DAT_0066e508 & 7) == 2)))) {
       FUN_004a1850();
@@ -834,11 +731,7 @@ lap_reset_done:
                        (int)*(short *)(param_1 * 0x606 + 0x4ee + DAT_00638ba8),
                        (int)*(short *)(param_1 * 0x606 + 0x4f0 + DAT_00638ba8),
                        *(undefined1 *)(param_1 * 0x606 + 0x21 + DAT_00638ba8));
-          _asm movsx eax, word ptr DAT_0064745c
-          _asm cmp eax, -1
-          _asm je finished_race_body
-          _asm jmp finished_race_done
-finished_race_body:
+          if ((DAT_0064745c == -1) || 0) {
             DAT_0064745c = (short)param_1;
             *(undefined4 *)(&DAT_0066dea0 + DAT_0066e50c * 0x10) = 9;
             *(int *)(&DAT_0066dea4 + DAT_0066e50c * 0x10) = param_1;
@@ -869,8 +762,7 @@ finished_race_body:
               *(undefined2 *)(f.local_78 * 0x606 + 6 + DAT_00638ba8) = 0x87;
               (&DAT_00647460)[f.local_78] = 0;
             }
-finished_race_done:
-          ;
+          }
         }
       }
       if (DAT_00645d00 == param_1) {
@@ -890,63 +782,15 @@ finished_race_done:
         *(char *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) =
              '\x04' - (&DAT_006adb2f)[*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae];
       }
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 9
-      _asm add eax, ecx
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm xor ebx, ebx
-      _asm mov bl, byte ptr [eax + ecx + 0x50d]
-      _asm call rand
-      _asm shl eax, 2
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm mov ecx, 0x7fff
-      _asm cdq
-      _asm idiv ecx
-      _asm cmp ebx, eax
-      _asm jle wear_random_done
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 9
-      _asm add eax, ecx
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm mov al, byte ptr [eax + ecx + 0x50d]
-      _asm and eax, 0xff
-      _asm cmp eax, 0x64
-      _asm jge wear_random_done
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 9
-      _asm add eax, ecx
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm movsx eax, word ptr [eax + ecx + 0x22]
-      _asm mov ecx, eax
-      _asm shl eax, 3
-      _asm sub eax, ecx
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm sub eax, ecx
-      _asm movsx ebx, byte ptr DAT_006adb2d[eax]
-      _asm call rand
-      _asm lea eax, [eax + eax*2]
-      _asm add eax, eax
-      _asm mov ecx, 0x7fff
-      _asm cdq
-      _asm idiv ecx
-      _asm cmp ebx, eax
-      _asm jg wear_random_done
+      if ((((rand() * 100) / 0x7fff <
+            ((int)(uint)*(byte *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) * 1)) &&
+           (*(byte *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) < 100)) &&
+          ((int)(&DAT_006adb2d)[*(short *)(param_1 * 0x606 + 0x22 + DAT_00638ba8) * 0xae] <=
+           (rand() * 6) / 0x7fff)) {
         *(undefined1 *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) = 100;
         *(short *)(param_1 * 0x606 + 0x50e + DAT_00638ba8) =
              (rand() * (DAT_0066d3b4 + -4)) / 0x7fff + 2;
-wear_random_done:
-      ;
+      }
       if (((DAT_0066dc37 == '\x05') && (3 < *(byte *)(param_1 * 0x606 + 0x21 + DAT_00638ba8))) &&
          ((((*(byte *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) < 100 &&
             ((7 < *(short *)(param_1 * 0x606 + 0xc + DAT_00638ba8) && (0xe < DAT_0067d82c)))) &&
@@ -967,26 +811,7 @@ wear_random_done:
           (*(char *)(param_1 * 0x606 + 0x7e + DAT_00638ba8) == '\0')))) {
         *(undefined1 *)(param_1 * 0x606 + 0x50d + DAT_00638ba8) = 0;
       }
-      _asm xor eax, eax
-      _asm mov ax, word ptr DAT_0066e508
-      _asm test al, 8
-      _asm je race_terminal_zero
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm shl eax, 9
-      _asm add eax, ecx
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm movsx eax, word ptr [eax + ecx + 0x1a]
-      _asm cmp eax, 1
-      _asm jl race_terminal_zero
-      FUN_004fc400(1);
-      _asm mov al, 1
-      _asm jmp race_terminal_done
-race_terminal_zero:
-      _asm xor al, al
-      _asm jmp race_terminal_done
-race_terminal_done:
-      ;
+      return (((DAT_0066e508 & 8) != 0) &&
+              (1 <= *(short *)(param_1 * 0x606 + 0x1a + DAT_00638ba8))) ?
+             (FUN_004fc400(1),1) : 0;
 }
