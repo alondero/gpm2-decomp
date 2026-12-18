@@ -53,7 +53,7 @@ extern short DAT_0066d40a;
 extern unsigned short DAT_0066e508;
 extern unsigned char DAT_00692f74;
 extern unsigned char DAT_00692f78;
-extern unsigned char DAT_00692fac;
+extern unsigned char DAT_00692fac[];
 int FUN_004097f0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
 int FUN_0044d6a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 int FUN_0044ff50(int param_1);
@@ -67,24 +67,17 @@ void FUN_004823f0(undefined4 param_1,int param_2)
     int index;
   } f;
   
-  _asm movsx eax, word ptr DAT_0066d40a
-  _asm test eax, eax
-  _asm jne LAB_00482412
-  _asm jmp LAB_0048283b
-  _asm jmp LAB_0048242e
-LAB_00482412:
+  if ((short)DAT_0066d40a == 0) {
+    return;
+    goto LAB_0048242e;
+  }
   if (DAT_00651108 != 0) {
     DAT_0066d1a8 = 1;
     return;
   }
 LAB_0048242e:
   f.index = FUN_0044ff50(0xb);
-  _asm cmp dword ptr [ebp - 4], -1
-  _asm je NEXT0
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm shl eax, 6
-  _asm test byte ptr DAT_00692fac[eax], 1
-  _asm jne NEXT0
+  if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
   f.sprite = 0xd;
   if (FUN_004f5890(3) != 0) {
     f.sprite = f.sprite - 1;
@@ -95,14 +88,10 @@ LAB_0048242e:
     FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c);
   }
+  }
 NEXT0:
   f.index = FUN_0044ff50(10);
-  _asm cmp dword ptr [ebp - 4], -1
-  _asm je NEXT1
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm shl eax, 6
-  _asm test byte ptr DAT_00692fac[eax], 1
-  _asm jne NEXT1
+  if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
   f.sprite = 0xb;
   if (FUN_004f5890(5) != 0) {
     f.sprite = f.sprite - 1;
@@ -113,14 +102,10 @@ NEXT0:
     FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c);
   }
+  }
 NEXT1:
   f.index = FUN_0044ff50(0xc);
-  _asm cmp dword ptr [ebp - 4], -1
-  _asm je NEXT2
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm shl eax, 6
-  _asm test byte ptr DAT_00692fac[eax], 1
-  _asm jne NEXT2
+  if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
   f.sprite = 0xf;
   if (FUN_004f5890(6) != 0) {
     f.sprite = f.sprite - 1;
@@ -131,14 +116,10 @@ NEXT1:
     FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c);
   }
+  }
 NEXT2:
   f.index = FUN_0044ff50(0x1b);
-  _asm cmp dword ptr [ebp - 4], -1
-  _asm je NEXT3
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm shl eax, 6
-  _asm test byte ptr DAT_00692fac[eax], 1
-  _asm jne NEXT3
+  if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
   f.sprite = 0x2f;
   if (FUN_004f5890(1) != 0) {
     f.sprite = f.sprite - 1;
@@ -149,14 +130,10 @@ NEXT2:
     FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c);
   }
+  }
 NEXT3:
   f.index = FUN_0044ff50(0x10);
-  _asm cmp dword ptr [ebp - 4], -1
-  _asm je NEXT4
-  _asm mov eax, dword ptr [ebp - 4]
-  _asm shl eax, 6
-  _asm test byte ptr DAT_00692fac[eax], 1
-  _asm jne NEXT4
+  if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
   f.sprite = 0x11;
   if ((DAT_0066e508 & 0x10) != 0) {
     f.sprite = f.sprite - 1;
@@ -167,16 +144,13 @@ NEXT3:
     FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c);
   }
+  }
 NEXT4:
   f.index = FUN_0044ff50(0x1d);
-  _asm cmp dword ptr DAT_0057b2ee, 0
-  _asm je LAB_00482791
-  _asm cmp dword ptr DAT_0057b2e6, 0
-  _asm je LAB_00482791
-  _asm jmp LAB_0048283b
-LAB_00482791:
-  _asm cmp dword ptr [ebp - 4], -1
-  _asm je LAB_0048283b
+  if (!((DAT_0057b2ee == 0) || (DAT_0057b2e6 == 0))) {
+  }
+  else {
+  if (f.index != -1) {
   if ((DAT_0066e508 & 0x100) != 0) {
     FUN_004097f0(0x25,*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c,&DAT_00651b80);
@@ -188,6 +162,8 @@ LAB_00482791:
   if (param_2 != 0) {
     FUN_0044d6a0(*(undefined4 *)(&DAT_00692f74 + f.index * 0x40),
                  *(undefined4 *)(&DAT_00692f78 + f.index * 0x40),0x1e,0x1c);
+  }
+  }
   }
 LAB_0048283b:
   ;
