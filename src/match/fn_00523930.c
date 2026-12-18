@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 99.7%, 2 differ)
 // Oracle function at virtual address 0x00523930. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -95,36 +95,10 @@ void FUN_00523930(int param_1)
            ((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 1);
       break;
     case 4:
-      _asm xor eax, eax
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm mov edx, dword ptr DAT_00638ba8
-      _asm movsx ecx, word ptr [ecx + edx + 0x53a]
-      _asm sar ecx, 4
-      _asm mov edx, dword ptr [ebp + 8]
-      _asm mov ebx, edx
-      _asm shl edx, 9
-      _asm add edx, ebx
-      _asm add edx, ebx
-      _asm lea edx, [edx + edx*2]
-      _asm mov ebx, dword ptr DAT_00638ba8
-      _asm movsx edx, word ptr [edx + ebx + 0x53a]
-      _asm sar edx, 1
-      _asm add ecx, edx
-      _asm sub eax, ecx
-      _asm neg eax
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm mov edx, dword ptr DAT_00638ba8
-      _asm sub dword ptr [ecx + edx + 0x536], eax
+      *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
+           *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) -
+           (((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 4) +
+            (((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 1) + 0));
       if (DAT_006ac4d1 == 0) {
         *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
              *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) -

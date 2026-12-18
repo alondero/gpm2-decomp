@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 96.4%, 11 differ)
 // Oracle function at virtual address 0x00469930. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -107,47 +107,15 @@ void FUN_00469930(void)
   FUN_0040bd30(0x5d);
   if (f.modeflag != 0) {
     for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-      _asm movsx eax, word ptr DAT_006dc7e0
-      _asm lea eax, [eax + eax*2]
-      _asm lea eax, [eax + eax*8]
-      _asm shl eax, 4
-      _asm mov ecx, dword ptr [ebp - 0x6c]
-      _asm lea ecx, [ecx + ecx*8]
-      _asm shl ecx, 4
-      _asm movsx eax, word ptr DAT_006b47fa[eax + ecx]
-      _asm test eax, eax
-      _asm jl FIRST_ROW_DONE
-      FUN_004a7e80((int)DAT_006dc7e0,f.row,f.row,0x7fff);
-FIRST_ROW_DONE:
-      ;
+      if (*(short *)(&DAT_006b47fa + DAT_006dc7e0 * 0x1b0 + f.row * 0x90) >= 0) {
+        FUN_004a7e80((int)DAT_006dc7e0,f.row,f.row,0x7fff);
+      }
     }
     for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-      _asm movsx eax, word ptr DAT_006dc7e0
-      _asm lea eax, [eax + eax*2]
-      _asm lea eax, [eax + eax*8]
-      _asm shl eax, 4
-      _asm mov ecx, dword ptr [ebp - 0x6c]
-      _asm lea ecx, [ecx + ecx*8]
-      _asm shl ecx, 4
-      _asm movsx eax, word ptr DAT_006b47fa[eax + ecx]
-      _asm test eax, eax
-      _asm jl SECOND_ROW_DONE
-      {
-        _asm movsx eax, word ptr DAT_006dc7e0
-        _asm mov ecx, eax
-        _asm lea eax, [eax + eax*8]
-        _asm lea eax, [ecx + eax*4]
-        _asm lea eax, [eax + eax*4]
-        _asm lea eax, [eax + eax*4]
-        _asm add eax, ecx
-        _asm mov al, byte ptr DAT_0069f2a1[eax*4]
-        _asm and eax, 0xff
-        _asm test eax, eax
-        _asm jne PIT_STATUS3
-        FUN_004a8dd0((int)DAT_006dc7e0,f.row,f.out);
-        _asm test eax, eax
-        _asm jne PIT_BODY
-PIT_STATUS3:
+      if (*(short *)(&DAT_006b47fa + DAT_006dc7e0 * 0x1b0 + f.row * 0x90) >= 0) {
+        if ((uint)(byte)(&DAT_0069f2a1)[DAT_006dc7e0 * 0xe78] == 0) {
+          if (FUN_004a8dd0((int)DAT_006dc7e0,f.row,f.out) != 0) goto PIT_BODY;
+        }
         f.status = 3;
         goto PIT_DRAW;
 PIT_BODY:
@@ -156,33 +124,18 @@ PIT_BODY:
         for (f.pit = 0; f.pit < 0x13; f.pit = f.pit + 1) {
           if (FUN_004ce400(DAT_0069c994,f.row,f.pit) != 0) {
             f.target = f.target + 100;
-            _asm mov eax, dword ptr [ebp - 0x6c]
-            _asm lea eax, [eax + eax*8]
-            _asm shl eax, 4
-            _asm mov ecx, dword ptr DAT_0069c994
-            _asm lea ecx, [ecx + ecx*2]
-            _asm lea ecx, [ecx + ecx*8]
-            _asm shl ecx, 4
-            _asm add eax, ecx
-            _asm mov ecx, dword ptr [ebp - 0x64]
-            _asm movsx eax, word ptr DAT_006b47ae[eax + ecx*2]
-            _asm add dword ptr [ebp - 0x58], eax
+            f.total = f.total + *(short *)(&DAT_006b47ae + f.row * 0x90 + DAT_0069c994 * 0x1b0 + f.pit * 2);
           }
         }
-        _asm mov eax, dword ptr [ebp - 0x48]
-        _asm cmp dword ptr [ebp - 0x58], eax
-        _asm jne PIT_NOT_EQUAL
-        f.status = 0;
-        goto PIT_STATUS_DONE;
-PIT_NOT_EQUAL:
-        if (f.total < f.target / 2) {
+        if (f.total == f.target) {
+          f.status = 0;
+        }
+        else if (f.total < f.target / 2) {
           f.status = 2;
         }
         else {
           f.status = 1;
         }
-PIT_STATUS_DONE:
-        ;
 PIT_DRAW:
         FUN_004091c0(f.status,f.row * 0xd7 + 10,0x14d,0x28,0x2c,DAT_006f7344 + 15000);
       }

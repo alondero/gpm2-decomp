@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 99.2%, 4 differ)
 // Oracle function at virtual address 0x004523e0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -113,107 +113,17 @@ undefined4 FUN_004523e0(int param_1,uint param_2)
      ((byte)(&DAT_0069eb37)[param_1 * 0xe78] != 0xff)) {
     return 4;
   }
-    _asm mov eax, dword ptr [ebp + 0xc]
-    _asm shl eax, 5
-    _asm movsx eax, word ptr DAT_0069df04[eax]
-    _asm cmp eax, 1
-    _asm jne class5_done
-    _asm mov eax, dword ptr [ebp + 0xc]
-    _asm shl eax, 5
-    _asm cmp dword ptr DAT_0069def6[eax], 0
-    _asm jne class5_done
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*8]
-    _asm lea eax, [ecx + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm add eax, ecx
-    _asm mov al, byte ptr DAT_0069eb58[eax*4]
-    _asm and eax, 0xff
-    _asm mov ecx, dword ptr [ebp + 0xc]
-    _asm shl ecx, 5
-    _asm movsx ecx, word ptr DAT_0069defe[ecx]
-    _asm cmp eax, ecx
-    _asm je class5_false
-    _asm push 0
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm push eax
-    _asm call FUN_004417d0
-    _asm add esp, 8
-    _asm dec eax
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm sub eax, ecx
-    _asm mov al, byte ptr DAT_006adb89[eax]
-    _asm and eax, 0xff
-    _asm mov ecx, dword ptr [ebp + 0xc]
-    _asm shl ecx, 5
-    _asm movsx ecx, word ptr DAT_0069defe[ecx]
-    _asm cmp eax, ecx
-    _asm je class5_false
-    _asm push 1
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm push eax
-    _asm call FUN_004417d0
-    _asm add esp, 8
-    _asm dec eax
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm sub eax, ecx
-    _asm mov al, byte ptr DAT_006adb89[eax]
-    _asm and eax, 0xff
-    _asm mov ecx, dword ptr [ebp + 0xc]
-    _asm shl ecx, 5
-    _asm movsx ecx, word ptr DAT_0069defe[ecx]
-    _asm cmp eax, ecx
-    _asm jne class5_final
-class5_false:
-    _asm jmp class5_done
-class5_final:
-    _asm push 2
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm push eax
-    _asm call FUN_004417d0
-    _asm add esp, 8
-    _asm test eax, eax
-    _asm je class5_return
-    _asm push 2
-    _asm mov eax, dword ptr [ebp + 8]
-    _asm push eax
-    _asm call FUN_004417d0
-    _asm add esp, 8
-    _asm dec eax
-    _asm mov ecx, eax
-    _asm shl eax, 3
-    _asm sub eax, ecx
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm sub eax, ecx
-    _asm mov al, byte ptr DAT_006adb89[eax]
-    _asm and eax, 0xff
-    _asm mov ecx, dword ptr [ebp + 8]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm add ecx, edx
-    _asm mov cl, byte ptr DAT_0069eb58[ecx*4]
-    _asm and ecx, 0xff
-    _asm cmp eax, ecx
-    _asm jne class5_return
-    _asm jmp class5_done
-class5_return:
-  return 5;
-class5_done:
-  ;
+  if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 1) &&
+     (*(int *)(&DAT_0069def6 + param_2 * 0x20) == 0) &&
+     ((int)(byte)(&DAT_0069eb58)[param_1 * 0xe78] != *(short *)(&DAT_0069defe + param_2 * 0x20)) &&
+     ((int)(byte)(&DAT_006adb89)[(FUN_004417d0(param_1,0) - 1) * 0xae] != *(short *)(&DAT_0069defe + param_2 * 0x20))) {
+    if ((int)(byte)(&DAT_006adb89)[(FUN_004417d0(param_1,1) - 1) * 0xae] != *(short *)(&DAT_0069defe + param_2 * 0x20)) {
+      if ((FUN_004417d0(param_1,2) == 0) ||
+         ((int)(byte)(&DAT_006adb89)[(FUN_004417d0(param_1,2) - 1) * 0xae] != (int)(byte)(&DAT_0069eb58)[param_1 * 0xe78])) {
+        return 5;
+      }
+    }
+  }
   if ((frame.category >= 2) &&
      (*(short *)(&DAT_0069df04 + param_2 * 0x20) == 1)) {
     return 6;

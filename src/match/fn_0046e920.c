@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 93.3%, 14 differ)
 // Oracle function at virtual address 0x0046e920. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -83,26 +83,8 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
   for (f.index = param_3; f.index < param_4; f.index = f.index + 1) {
     if (FUN_0046e8c0(param_1,param_2,f.index) != 0) {
       f.part = FUN_004c9950(param_1,f.index);
-      _asm mov eax, dword ptr [ebp + 8]
-      _asm mov ecx, eax
-      _asm lea eax, [eax + eax*8]
-      _asm lea eax, [ecx + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm add eax, ecx
-      _asm mov ecx, dword ptr [ebp - 0xd8]
-      _asm shl ecx, 4
-      _asm lea eax, [ecx + eax*4]
-      _asm mov ecx, dword ptr [ebp - 0xcc]
-      _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
-      _asm and eax, 0xff
-      _asm mov ecx, dword ptr [ebp - 0xd8]
-      _asm shl ecx, 4
-      _asm add eax, ecx
-      _asm lea eax, [eax + eax*2]
-      _asm mov eax, dword ptr DAT_006b2250[eax*2]
-      _asm add dword ptr [ebp - 0xd4], eax
-      _asm add dword ptr [ebp - 0xd0], 0xa
+      f.cost = f.cost + *(int *)(&DAT_006b2250 + ((uint)(byte)(&DAT_0069f16c)[param_1 * 0xe78 + f.index * 0x10 + f.part] + f.index * 0x10) * 6);
+      f.count = f.count + 10;
     }
   }
   if (FUN_0046db80(param_1,f.count,f.cost) != 0) {
@@ -118,30 +100,7 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
           if (FUN_0045bae0(param_1,param_2,f.index,
                            (uint)(byte)(&DAT_0069f16c)[((param_1 * 0xe78 + f.part) | 0) + f.index * 0x10],0) == 0) {
             if (FUN_0045c000(param_1,(uint)(byte)(&DAT_0069f16c)[((param_1 * 0xe78 + f.part) | 0) + f.index * 0x10]) != 0) {
-              _asm push 0
-              _asm mov eax, dword ptr [ebp - 0xd8]
-              _asm movsx eax, byte ptr DAT_0069ced4[eax]
-              _asm mov ecx, dword ptr [ebp + 8]
-              _asm mov edx, ecx
-              _asm lea ecx, [ecx + ecx*8]
-              _asm lea ecx, [edx + ecx*4]
-              _asm lea ecx, [ecx + ecx*4]
-              _asm lea ecx, [ecx + ecx*4]
-              _asm add ecx, edx
-              _asm lea eax, [eax + ecx*4]
-              _asm mov ecx, dword ptr [ebp - 0xd8]
-              _asm shl ecx, 4
-              _asm mov al, byte ptr DAT_0069f16c[eax + ecx]
-              _asm and eax, 0xff
-              _asm push eax
-              _asm mov eax, dword ptr [ebp - 0xd8]
-              _asm push eax
-              _asm mov eax, dword ptr [ebp + 0xc]
-              _asm push eax
-              _asm mov eax, dword ptr [ebp + 8]
-              _asm push eax
-              _asm call FUN_0045bae0
-              _asm add esp, 0x14
+              FUN_0045bae0(param_1,param_2,f.index,(uint)(byte)(&DAT_0069f16c)[(int)(char)(&DAT_0069ced4)[f.index] + param_1 * 0xe78 + f.index * 0x10],0);
             }
           }
         }

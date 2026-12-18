@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 78.8%, 40 differ)
 // Oracle function at virtual address 0x0041de80. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -77,138 +77,36 @@ int FUN_0041de80(undefined4 param_1,int param_2)
   iVar1 = FUN_00441650(param_1);
   switch(param_2) {
   case 4:
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*8]
-    _asm lea eax, [ecx + eax*2]
-    _asm movsx eax, word ptr DAT_006b3d4e[eax*4]
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006b3d50[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006b3d52[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006b3d54[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006b3d4c[ecx*4]
-    _asm add eax, ecx
-    goto done;
+    param_2 = (int)*(short *)(&DAT_006b3d4e + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006b3d50 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006b3d52 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006b3d54 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006b3d4c + iVar1 * 0x4c);
+    break;
   case 5:
     iVar1 = FUN_004416b0(param_1);
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*8]
-    _asm lea eax, [ecx + eax*2]
-    _asm movsx eax, word ptr DAT_006ac4fe[eax*4]
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ac500[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ac502[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ac504[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ac4fc[ecx*4]
-    _asm add eax, ecx
-    goto done;
+    param_2 = (int)*(short *)(&DAT_006ac4fe + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ac500 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ac502 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ac504 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ac4fc + iVar1 * 0x4c);
+    break;
   case 6:
     iVar1 = FUN_00441710(param_1);
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*8]
-    _asm lea eax, [ecx + eax*2]
-    _asm movsx eax, word ptr DAT_006ad16e[eax*4]
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ad170[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ad172[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ad174[ecx*4]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*8]
-    _asm lea ecx, [edx + ecx*2]
-    _asm movsx ecx, word ptr DAT_006ad16c[ecx*4]
-    _asm add eax, ecx
-    goto done;
+    param_2 = (int)*(short *)(&DAT_006ad16e + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ad170 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ad172 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ad174 + iVar1 * 0x4c) +
+              (int)*(short *)(&DAT_006ad16c + iVar1 * 0x4c);
+    break;
   case 7:
     iVar1 = FUN_00441770(param_1);
-    _asm mov eax, dword ptr [ebp - 4]
-    _asm mov ecx, eax
-    _asm lea eax, [eax + eax*4]
-    _asm lea eax, [eax + eax*4]
-    _asm add eax, ecx
-    _asm movsx eax, word ptr DAT_0069d260[eax + eax*2]
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm add ecx, edx
-    _asm movsx ecx, word ptr DAT_0069d262[ecx + ecx*2]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm add ecx, edx
-    _asm movsx ecx, word ptr DAT_0069d264[ecx + ecx*2]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm add ecx, edx
-    _asm movsx ecx, word ptr DAT_0069d266[ecx + ecx*2]
-    _asm add eax, ecx
-    _asm mov ecx, dword ptr [ebp - 4]
-    _asm mov edx, ecx
-    _asm lea ecx, [ecx + ecx*4]
-    _asm lea ecx, [ecx + ecx*4]
-    _asm add ecx, edx
-    _asm movsx ecx, word ptr DAT_0069d25e[ecx + ecx*2]
-    _asm add eax, ecx
-    goto done;
+    param_2 = (int)*(short *)(&DAT_0069d260 + iVar1 * 0x4e) +
+              (int)*(short *)(&DAT_0069d262 + iVar1 * 0x4e) +
+              (int)*(short *)(&DAT_0069d264 + iVar1 * 0x4e) +
+              (int)*(short *)(&DAT_0069d266 + iVar1 * 0x4e) +
+              (int)*(short *)(&DAT_0069d25e + iVar1 * 0x4e);
+    break;
   }
- done:
-  ;
+  return param_2;
 }

@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 89.1%, 16 differ)
 // Oracle function at virtual address 0x00484bc0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -69,71 +69,28 @@ void FUN_00484bc0(int param_1)
   int local_10;
   
   local_10 = 0;
-  _asm movsx eax, byte ptr DAT_006e8ef0
-  _asm cmp eax, 0xb
-  _asm jne control_row_exit
-  _asm cmp dword ptr DAT_00695f00, offset FUN_00481250
-  _asm jne control_row_exit
-  _asm cmp dword ptr DAT_0058abe0, offset FUN_00481250
-  _asm jne control_row_exit
-  _asm jmp control_row_body
-control_row_exit:
-  _asm jmp control_row_epilogue
-control_row_body:
+  if ((DAT_006e8ef0 == 0xb) && (DAT_00695f00 == (uint)FUN_00481250) && (DAT_0058abe0 == (uint)FUN_00481250)) {
     for (; local_10 < 4; local_10 = local_10 + 1) {
       iVar1 = FUN_0044ff50(local_10 + 0x37);
       uVar2 = FUN_0044ff50(local_10 + 0x50);
-      _asm mov eax, dword ptr [ebp - 0xc]
-      _asm mov ecx, dword ptr [ebp + 8]
-      _asm mov edx, ecx
-      _asm shl ecx, 9
-      _asm add ecx, edx
-      _asm add ecx, edx
-      _asm lea ecx, [ecx + ecx*2]
-      _asm add eax, ecx
-      _asm mov ecx, dword ptr DAT_00638ba8
-      _asm mov al, byte ptr [eax + ecx + 0x5e]
-      _asm and eax, 0xff
-      _asm push eax
-      _asm push offset DAT_00718880
-      _asm mov eax, dword ptr [ebp - 8]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, [eax + eax*4]
-      _asm lea eax, DAT_00690a10[eax*2]
-      _asm push eax
-      _asm call sprintf
-      _asm add esp, 0xc
+      sprintf(&DAT_00690a10 + uVar2 * 0x32,(char *)&DAT_00718880,(uint)*(byte *)(local_10 + param_1 * 0x606 + 0x5e + DAT_00638ba8));
       if ((FUN_0051ef20(param_1) == 0) || (8 <= (int)(uint)*(byte *)(param_1 * 0x606 + 0x514 + DAT_00638ba8))) {
         FUN_00450010(uVar2);
         FUN_00450010(iVar1);
         FUN_00451620(iVar1,0);
       }
       else {
-        _asm mov eax, dword ptr [ebp - 0xc]
-        _asm mov ecx, dword ptr [ebp + 8]
-        _asm mov edx, ecx
-        _asm shl ecx, 9
-        _asm add ecx, edx
-        _asm add ecx, edx
-        _asm lea ecx, [ecx + ecx*2]
-        _asm add eax, ecx
-        _asm mov ecx, dword ptr DAT_00638ba8
-        _asm mov al, byte ptr [eax + ecx + 0x5e]
-        _asm and eax, 0xff
-        _asm cmp eax, 0xff
-        _asm jne control_row_final
-        FUN_00450270(uVar2,0);
-        FUN_00450010(iVar1);
-        FUN_00451620(iVar1,0);
-        _asm jmp control_row_done
-control_row_final:
-        FUN_00450010(uVar2);
-        FUN_00450270(iVar1,0);
-        FUN_0044eb90(iVar1,4);
-control_row_done:
-        ;
+        if (*(byte *)(local_10 + param_1 * 0x606 + 0x5e + DAT_00638ba8) == 0xff) {
+          FUN_00450270(uVar2,0);
+          FUN_00450010(iVar1);
+          FUN_00451620(iVar1,0);
+        }
+        else {
+          FUN_00450010(uVar2);
+          FUN_00450270(iVar1,0);
+          FUN_0044eb90(iVar1,4);
+        }
       }
     }
-control_row_epilogue:
-  ;
+  }
 }

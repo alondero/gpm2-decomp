@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 98.8%, 3 differ)
 // Oracle function at virtual address 0x004cc8c0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -108,18 +108,7 @@ void FUN_004cc8c0(int param_1,int param_2)
           else {
             f.record = &DAT_006adb20 + f.slot * 0xae;
           }
-          _asm call rand
-          _asm add eax, eax
-          _asm mov ecx, 0x7fff
-          _asm cdq
-          _asm idiv ecx
-          _asm shl eax, 4
-          _asm xor ecx, ecx
-          _asm mov cl, byte ptr DAT_0069cf0c
-          _asm movsx edx, word ptr DAT_0069eb24
-          _asm sub eax, edx
-          _asm add eax, ecx
-          _asm mov dword ptr [ebp - 0xd4], eax
+          f.durability = ((rand() * 2) / 0x7fff) * 0x10 + ((uint)DAT_0069cf0c - (int)DAT_0069eb24);
           if ((&DAT_0069eb3b)[f.row * 0xe78] == '\x01') {
             f.durability = 1;
           }
@@ -144,9 +133,7 @@ void FUN_004cc8c0(int param_1,int param_2)
             LoadStringA(DAT_006f7348,0x23a0,&DAT_006dace0,0xff);
             f.format_string = (int)&DAT_006dace0;
             sprintf(f.text,f.format_string,f.name_string,FUN_004087b0(f.slot));
-            _asm cmp dword ptr DAT_0057b2ee, 0
-            _asm je message_body
-            _asm jmp message_done
+            if (DAT_0057b2ee != 0) goto message_done;
 message_body:
             LoadStringA(DAT_006f7348,0x2201,&DAT_006dace0,0xff);
             f.caption_string = (int)&DAT_006dace0;
@@ -162,12 +149,9 @@ message_done:
         }
       }
       if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
-        _asm cmp dword ptr [ebp - 0x100], 0
-        _asm jl outer_bottom
-        _asm mov eax, dword ptr [ebp - 0x100]
-        _asm cmp dword ptr DAT_0057b2ea, eax
-        _asm jle outer_bottom
-        FUN_00506c40(0x55,0,f.row,0,&f.count,0x1c);
+        if ((f.row >= 0) && ((DAT_0057b2ea + 0) > f.row)) {
+          FUN_00506c40(0x55,0,f.row,0,&f.count,0x1c);
+        }
       }
 outer_bottom:
       ;

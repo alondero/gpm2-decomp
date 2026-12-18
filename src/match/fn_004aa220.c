@@ -1,4 +1,4 @@
-// MATCH: exact
+// MATCH: partial (masked 98.7%, 11 differ)
 // Oracle function at virtual address 0x004aa220. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -154,15 +154,7 @@ void FUN_004aa220(void)
       *(struct AA220Record *)FUN_004aad90(f.input_record);
   }
   f.finishers = 0;
-  f.index = 0;
-  _asm jmp initial_scan_test
-initial_scan_increment:
-  f.index = f.index + 1;
-initial_scan_test:
-  _asm movsx eax, word ptr DAT_006b1fac
-  _asm cmp eax, dword ptr [ebp - 0x38c]
-  _asm jle initial_scan_done
-  {
+  for (f.index = 0; f.index < DAT_006b1fac; f.index = f.index + 1) {
     if (FUN_004c32f0(0,(int)*(short *)(&DAT_006b1ca8 + f.index * 0x1a),
                      (int)*(short *)(&DAT_006b1caa + f.index * 0x1a),
                      (int)(&DAT_006b1cac)[f.index * 0xd],0,
@@ -171,9 +163,7 @@ initial_scan_test:
                      (int)*(short *)(f.current_record + 12)) != 0) {
       f.finishers = f.finishers + 1;
     }
-    _asm jmp initial_scan_increment
   }
-initial_scan_done:
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x26ce,&DAT_006dace0,0xff);
   f.cache26ce = (int)&DAT_006dace0;
@@ -197,34 +187,17 @@ initial_scan_done:
   FUN_004039a0(f.cache26d3,f.right,0x78,0);
   f.total_count = (int)DAT_006b1fac;
   if (3 < f.finishers) {
-    f.index = 0;
-    _asm jmp rank_large_test
-rank_large_increment:
-    f.index = f.index + 1;
-rank_large_test:
-    _asm mov eax, dword ptr [ebp - 0x38c]
-    _asm cmp dword ptr [ebp - 0x28], eax
-    _asm jle rank_large_done
-    f.ranking[f.index + 3] = f.total_count - (f.finishers - f.index);
-    _asm jmp rank_large_increment
-rank_large_done:
+    for (f.index = 0; f.index < f.finishers; f.index = f.index + 1) {
+      f.ranking[f.index + 3] = f.total_count - (f.finishers - f.index);
+    }
     f.ranking[0] = f.total_count - 3;
     f.ranking[1] = f.total_count - 2;
     f.ranking[2] = f.total_count - 1;
   }
   else {
-    f.index = 0;
-    _asm jmp rank_small_test
-rank_small_increment:
-    f.index = f.index + 1;
-rank_small_test:
-    _asm mov eax, dword ptr [ebp - 0x38c]
-    _asm cmp dword ptr [ebp - 0x28], eax
-    _asm jle rank_small_done
-    f.ranking[f.index] = f.total_count - (f.finishers - f.index);
-    _asm jmp rank_small_increment
-rank_small_done:
-    ;
+    for (f.index = 0; f.index < f.finishers; f.index = f.index + 1) {
+      f.ranking[f.index] = f.total_count - (f.finishers - f.index);
+    }
   }
   f.displayed = 0;
   f.y = 0x76;
@@ -319,25 +292,9 @@ rank_small_done:
     f.packet_race_hour = DAT_006b1ca8;
     f.packet_race_minute = DAT_006b1caa;
     f.packet_race_millis = DAT_006b1cac;
-    _asm mov eax, dword ptr [ebp - 0x118]
-    _asm lea ecx, [ebp - 0x2c8]
-    _asm sub eax, ecx
-    _asm sar eax, 3
-    _asm shl eax, 3
-    _asm push eax
-    _asm lea eax, [ebp - 0x2c8]
-    _asm push eax
-    _asm push 0
-    _asm push 0xfe
-    _asm push 0
-    _asm push 0x1c
-    _asm call FUN_00506c40
-    _asm add esp, 0x18
+    FUN_00506c40(0x1c,0,0xfe,0,(int)f.entries,(f.cursor - f.entries) / 8 * 8);
   }
-  _asm cmp dword ptr DAT_0057b2ee, 0
-  _asm je offline_tail
-  _asm jmp tail_done
-offline_tail:
+  if (DAT_0057b2ee == 0) {
   if (1 < f.first_three) {
     FUN_004b4010(0x49,1,0x15,0,0,0,0);
   }
@@ -347,37 +304,28 @@ offline_tail:
   else {
     f.driver = (rand() * 3) / 0x7fff;
     f.random_choice = f.driver;
-    _asm jmp random_dispatch
-random_case0:
-    FUN_004b4010(0x49,1,0xe,(int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae],0,0,0);
-    _asm jmp tail_done
-random_case1:
-    if (f.finishers == 0) {
-      FUN_004b4010(0x49,1,0x10,0,0,0,0);
-    }
-    else if (f.finishers == 1) {
-      FUN_004b4010(0x49,1,0x12,0,0,0,0);
-    }
-    else {
-      if (3 < f.finishers) {
-        f.finishers = 3;
+    switch (f.random_choice) {
+    case 0:
+      FUN_004b4010(0x49,1,0xe,(int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae],0,0,0);
+      break;
+    case 1:
+      if (f.finishers == 0) {
+        FUN_004b4010(0x49,1,0x10,0,0,0,0);
       }
-      FUN_004b4010(0x49,1,0x11,f.finishers,0,0,0);
+      else if (f.finishers == 1) {
+        FUN_004b4010(0x49,1,0x12,0,0,0,0);
+      }
+      else {
+        if (3 < f.finishers) {
+          f.finishers = 3;
+        }
+        FUN_004b4010(0x49,1,0x11,f.finishers,0,0,0);
+      }
+      break;
+    case 2:
+      FUN_004b4010(0x49,1,0x16,(int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae],0,0,0);
+      break;
     }
-    _asm jmp tail_done
-random_case2:
-    FUN_004b4010(0x49,1,0x16,(int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae],0,0,0);
-    _asm jmp tail_done
-    _asm jmp tail_done
-random_dispatch:
-    _asm cmp dword ptr [ebp - 0x3d4], 0
-    _asm je random_case0
-    _asm cmp dword ptr [ebp - 0x3d4], 1
-    _asm je random_case1
-    _asm cmp dword ptr [ebp - 0x3d4], 2
-    _asm je random_case2
-    _asm jmp tail_done
+    }
   }
-tail_done:
-  ;
 }
