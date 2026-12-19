@@ -1,4 +1,4 @@
-// MATCH: partial (masked 82.8%, 29 differ)
+// MATCH: partial (masked 88.7%, 17 differ)
 // Oracle function at virtual address 0x00524aa0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -57,14 +57,14 @@ int FUN_00524aa0(int param_1,int param_2)
   short *local_c;
   
   iVar1 = (int)DAT_006811a0;
-  local_c = &DAT_006811a2;
+  local_c = (&DAT_006811a0 + 1);
   for (local_14 = 0; local_14 < iVar1; local_14 = local_14 + 1) {
     if ((*local_c == param_1) && (local_c[1] == param_2)) {
       return local_14;
     }
     local_c = local_c + 7;
   }
-  local_c = &DAT_006811a2;
+  local_c = (&DAT_006811a0 + 1);
   for (local_14 = 0; local_14 < iVar1; local_14 = local_14 + 1) {
     for (local_18 = -1; local_18 < 2; local_18 = local_18 + 1) {
       for (local_10 = -1; local_10 < 2; local_10 = local_10 + 1) {
@@ -75,7 +75,7 @@ int FUN_00524aa0(int param_1,int param_2)
     }
     local_c = local_c + 7;
   }
-  local_c = &DAT_006811a2;
+  local_c = (&DAT_006811a0 + 1);
   for (local_14 = 0; local_14 < iVar1; local_14 = local_14 + 1) {
     for (local_18 = -4; local_18 < 6; local_18 = local_18 + 1) {
       for (local_10 = -4; local_10 < 6; local_10 = local_10 + 1) {
@@ -86,7 +86,7 @@ int FUN_00524aa0(int param_1,int param_2)
     }
     local_c = local_c + 7;
   }
-  local_c = &DAT_006811a2;
+  local_c = (&DAT_006811a0 + 1);
   local_14 = 0;
   do {
     if (iVar1 <= local_14) {

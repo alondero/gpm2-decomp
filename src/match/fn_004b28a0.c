@@ -1,5 +1,5 @@
 // MATCH: partial (masked 99.9%, 0 differ)
-// STUCK: loop-test comparison operand order (canonicalisation) - oracle evaluates local_24 side first
+// STUCK: while-test cmp order - equality canonicalisation fixes operand order independent of spelling; written as subtraction (99.0%) since it at least preserves oracle load order, but oracle emits cmp not sub
 // Oracle function at virtual address 0x004b28a0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
