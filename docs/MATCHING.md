@@ -871,3 +871,38 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
 - **Maximum-value ternaries can keep both indexed endpoints in registers**. Write the comparison and both result expressions as one ternary rather than assigning the first endpoint before an `if`; VC2 evaluates the two table loads into `eax`/`ecx`, compares them there and stores only the selected value. A zero-composite parameter term can choose operand order when one case canonicalises backwards. Unlocked `FUN_0044ad40`.
 - **Compile-unit state can flip expression canonicalisation**. A spelling that produces oracle operand order in a multi-variant probe batch (many copied functions in one file) can silently revert when compiled alone in the real file; batch-probe ordering hits must always be confirmed in place with `match.py diff`. Even minimal repros mislead: additive memory terms bound to parameters canonicalise in a different order than the same expressions bound to negative-offset struct frame locals, so only the real function context is decisive. Investigation of `FUN_0046dd90`.
 - **Row-chain byte-table sums can resist every zero-composite spelling**. For `table[param * 0xe78 + inner + row * 0x10]` passed as a call argument, roughly forty zero-composite, nested-indexing, bitwise-identity and shift spellings all canonicalise the `row * 0x10` shift before the `0xe78` chain in the real function context, although the oracle evaluates the chain first; the exact trigger is unknown and remains the blocker for exact conversion of `FUN_0046dd90`, `FUN_0046e920` and siblings after their pinned assembly was removed.
+
+### Ternary temps and shared negative tails (FUN_004771b0)
+
+When the oracle stores a value in both branches of an if/else and then reloads it for a
+single use, the source is usually a **ternary inside the condition**, not an if/else
+assignment into a local. The ternary materialises a compiler temp (store in each branch,
+reload at the join) and — crucially — a comparison against a global then emits as
+`cmp [global], eax` instead of the canonicalised load-and-cmp. Ternary temps interleave
+with named locals in declaration-independent positions; if/else-assigned locals cannot
+reproduce that frame layout. When two nested negative branches in the oracle jump to the
+**same** shared tail call, the source shape is a combined `if (a && b) { ... } else { tail; }`:
+the positive body ends jumping to the end-of-ifelse label (an untheaded jmp-to-jmp), which
+no amount of `break`/`return` rearrangement reproduces.
+
+### Comparison canonicalisation and dead jumps (FUN_004f4190 family)
+
+- When every plain spelling of `if (x >= lim)` canonicalises to the wrong cmp operand order
+  (loads the left operand instead of comparing it in memory), writing the left operand as
+  `0 + x` changes the expression-tree shape so VC2 evaluates it into a register first and
+  emits `cmp [mem], eax`. Identity wrappers on the right operand do nothing.
+- A vestigial `return;` as the very last statement of the function creates a dead
+  end-of-if jump before the epilogue. If the oracle falls straight into `pop edi`, delete
+  the trailing return.
+- VC2 evaluates complex call arguments before simple ones regardless of parameter order:
+  a two-argument helper whose second argument is a table-address computation pushes that
+  computation first. A push that survives across a call (only partially popped by
+  `add esp, 4`) belongs to a LATER call — e.g. a hidden fourth sprintf argument.
+- Nested `sprintf((char *)strchr(buf, 0), fmt, ...)` compiles to the outer sprintf's later
+  arguments pushed before the strchr call; never split it through Ghidra's `_Dest`/`_Format`
+  temporaries.
+- The race-rows family (`fn_004f4190.c` is the template): atoi/atol arguments are written
+  as split base-plus-offset `&DAT_006dd500 + 0xc8` (oracle `mov eax, base; add eax, off`),
+  byte-row indexing uses the `* 0xe78` lea chain, and the third && test is `0 < (byte)row[...]`
+  (oracle `test eax, eax; jle`), not `!= 0`. Siblings differ only in helper targets, field
+  offsets and a few constants — copy the template and substitute.
