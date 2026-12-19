@@ -906,3 +906,32 @@ no amount of `break`/`return` rearrangement reproduces.
   byte-row indexing uses the `* 0xe78` lea chain, and the third && test is `0 < (byte)row[...]`
   (oracle `test eax, eax; jle`), not `!= 0`. Siblings differ only in helper targets, field
   offsets and a few constants — copy the template and substitute.
+- **Positive accept-sets should be written positively**. When the oracle tests a
+  byte/word against a range plus several equality values and lays out the true
+  assignment fallthrough first, write `if ((v >= lo) && (v <= hi) || v == a || ...)`
+  with the true body first rather than Ghidra's inverted De Morgan chain. Flood-fill
+  recursion with eight repeated direction tests also wants one named flag variable per
+  direction, `short *` output pointers advanced by one element, and direct `counter++`
+  on word globals. Unlocked `FUN_0048aa60` (2,105 bytes).
+- **Window-creation guards are positive chains with direct returns**. Write the scan
+  loops as plain `for` (the first one with an empty initialiser when the counter is
+  already zeroed at entry), `if (flag != 0) return 0` guards, `return 1` tail, direct
+  `GlobalAlloc`/`GlobalLock` table stores without temporaries, and nested
+  `sprintf`-style result use. Unlocked `FUN_004f78a0` (1,239 bytes).
+- **Dead constant-zero if bodies are live bytes**. `if (0) { ... }` inside a switch
+  case emits an unconditional jump over the dead body — matching oracle blocks that
+  no table entry targets. Nested positive empty-if (`if (c) {} else { body }`)
+  reproduces `je/jmp` threading without boolean temporaries. Unlocked `FUN_0043bcf0`.
+- **Drop narrowing casts on shift counts**. `1 << local` (no `(byte)` cast) makes VC2
+  evaluate the memory operand first (`mov edx,1; shl edx,cl; test edx,eax`); the cast
+  forces shift-first ordering. Unlocked `FUN_0049d120`.
+- **else-if chains with `return` in every body** produce the double jump-to-end after
+  each body plus the dead trailing jump in the final else. Unlocked `FUN_00475f90`.
+- **Variadic-format helper results can carry a trailing raw argument**. When the oracle
+  pops fewer bytes than the pushes before a nested helper call, the first push is the
+  final `sprintf` vararg: `sprintf(buf, fmt, helper(...), raw)`. Two-way if/else on a
+  parameter can be a bottom-dispatched `switch` with `case 0`/`default`. Splitting a
+  byte index as `*(&arr[bigterm + i] + smallterm)` stops VC2 reassociating the strides,
+  and writing `(x * 926 << 2)` style nested-shift multiplications blocks lea-scale
+  folding in context. Width constants used in many calls can be one cached local.
+  Unlocked `FUN_0045b1e0`.

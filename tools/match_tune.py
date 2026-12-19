@@ -18,6 +18,26 @@ if str(ROOT) not in sys.path:
 
 from tools import match
 
+RELATIONAL_SIMPLE = re.compile(
+    r"\b([A-Za-z_]\w*)\s*(<=|>=|<|>)\s*([A-Za-z_]\w*)\b")
+
+
+def relational_comparison_zeroes(source):
+    """Add folded-away zeroes to either side of relational comparisons.
+
+    VC2 canonicalises cmp operand order invariantly for plain spellings, but a
+    0 + x expression tree flips which operand it materialises in a register.
+    """
+    left = RELATIONAL_SIMPLE.sub(r"0 + \1 \2 \3", source)
+    right = RELATIONAL_SIMPLE.sub(r"\1 \2 0 + \3", source)
+    variants = {}
+    if left != source:
+        variants["relational-left-zero"] = left
+    if right != source:
+        variants["relational-right-zero"] = right
+    return variants
+
+
 LOOP_INIT_MERGE = re.compile(
     r"(?m)^(?P<indent>\s+)(?P<pre>[A-Za-z_]\w*) = (?P<value>[^;]+);\n"
     r"(?P=indent)for \((?P<init>[A-Za-z_]\w* = [^;]+);(?P<rest>[^\n]*\n)"
@@ -2705,6 +2725,7 @@ def hoisted_zero_initialisers(source):
 
 
 RULES = (
+    relational_comparison_zeroes,
     merge_exclusive_branch_temporaries,
     local_type_widths,
     reorder_local_declarations,

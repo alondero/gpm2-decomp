@@ -83,7 +83,7 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
   for (f.index = param_3; f.index < param_4; f.index = f.index + 1) {
     if (FUN_0046e8c0(param_1,param_2,f.index) != 0) {
       f.part = FUN_004c9950(param_1,f.index);
-      f.cost = f.cost + *(int *)(&DAT_006b2250 + ((uint)(byte)((unsigned char (*)[0x10])((int)&DAT_0069f16c + param_1 * 0xe78))[f.index][f.part] + f.index * 0x10) * 6);
+      f.cost = f.cost + *(int *)(&DAT_006b2250 + ((uint)(byte)((unsigned char (*)[0x10])((int)&DAT_0069f16c + param_1 * 0x39e * 4))[f.index][f.part] + f.index * 0x10) * 6);
       f.count = f.count + 10;
     }
   }
