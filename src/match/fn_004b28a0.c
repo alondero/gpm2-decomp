@@ -1,4 +1,5 @@
-// MATCH: partial (masked 87.3%, 15 differ)
+// MATCH: partial (masked 99.9%, 0 differ)
+// STUCK: loop-test comparison operand order (canonicalisation) - oracle evaluates local_24 side first
 // Oracle function at virtual address 0x004b28a0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -52,47 +53,51 @@ undefined4 FUN_004b28a0(LPCSTR param_1,LPCSTR param_2)
 
 {
   struct {
-    UINT UVar2;
     uint local_24;
     UINT local_20;
     int local_1c;
     unsigned short local_18;
+    undefined1 pad_12[2];
     undefined1 local_14;
+    undefined1 pad_11[3];
     int local_10;
+    char local_c[4];
+    HFILE local_8;
   } s;
-  char local_c [4];
-  HFILE local_8;
   
   s.local_10 = 0;
   s.local_14 = 0x5a;
-  local_c[0] = 'X';
+  s.local_c[0] = 'X';
   s.local_1c = _lopen(param_1,0x10);
-  local_8 = _lcreat(param_2,0);
-  if ((s.local_1c == -1) || (local_8 == -1)) {
-    _lclose(local_8);
+  s.local_8 = _lcreat(param_2,0);
+  if ((s.local_1c == -1) || (s.local_8 == -1)) {
+    _lclose(s.local_8);
     _lclose(s.local_1c);
     return 0;
   }
-  else {
+  {
     do {
-      _lread(s.local_1c,local_c,1);
-      if (local_c[0] == 'Z') break;
-      if (local_c[0] != 'X') {
-        _lclose(local_8);
-        _lclose(s.local_1c);
-        return 1;
+      _lread(s.local_1c,s.local_c,1);
+      if (s.local_c[0] == 'Z') {
+        break;
       }
+      else if (s.local_c[0] == 'X') {
       _lread(s.local_1c,&s.local_24,2);
-      s.UVar2 = _lread(s.local_1c,&DAT_0061b340,s.local_24 & 0xffff);
-      s.local_18 = CONCAT22((*(unsigned short *)((char *)&s.local_18 + 2)),(short)s.UVar2);
+      *(unsigned short *)&s.local_18 = (unsigned short)_lread(s.local_1c,&DAT_0061b340,s.local_24 & 0xffff);
       s.local_20 = FUN_004b2a00();
       if (50000 < (int)s.local_20) {
         s.local_20 = 50000;
       }
-      _lwrite(local_8,&DAT_00629da0,s.local_20);
+      _lwrite(s.local_8,&DAT_00629da0,s.local_20);
       s.local_10 = s.local_20 + s.local_10;
+      }
+      else {
+        _lclose(s.local_8);
+        _lclose(s.local_1c);
+        return 1;
+      }
     } while ((s.local_24 & 0xffff) == (s.local_18 & 0xffff));
-    _lclose(local_8);
+    _lclose(s.local_8);
     _lclose(s.local_1c);
     return 1;
   }

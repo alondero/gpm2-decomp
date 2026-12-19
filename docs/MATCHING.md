@@ -871,6 +871,35 @@ When most functions are EXACT: lay out initialised data (`.data` at `0x00715000`
 - **Maximum-value ternaries can keep both indexed endpoints in registers**. Write the comparison and both result expressions as one ternary rather than assigning the first endpoint before an `if`; VC2 evaluates the two table loads into `eax`/`ecx`, compares them there and stores only the selected value. A zero-composite parameter term can choose operand order when one case canonicalises backwards. Unlocked `FUN_0044ad40`.
 - **Compile-unit state can flip expression canonicalisation**. A spelling that produces oracle operand order in a multi-variant probe batch (many copied functions in one file) can silently revert when compiled alone in the real file; batch-probe ordering hits must always be confirmed in place with `match.py diff`. Even minimal repros mislead: additive memory terms bound to parameters canonicalise in a different order than the same expressions bound to negative-offset struct frame locals, so only the real function context is decisive. Investigation of `FUN_0046dd90`.
 - **Row-chain byte-table sums can resist every zero-composite spelling**. For `table[param * 0xe78 + inner + row * 0x10]` passed as a call argument, roughly forty zero-composite, nested-indexing, bitwise-identity and shift spellings all canonicalise the `row * 0x10` shift before the `0xe78` chain in the real function context, although the oracle evaluates the chain first; the exact trigger is unknown and remains the blocker for exact conversion of `FUN_0046dd90`, `FUN_0046e920` and siblings after their pinned assembly was removed.
+- **Sequence-compare chains are separate if/else-if pairs, not one chain** (FUN_004c32f0).
+  When the oracle shows each `return` body followed by a dead jump OVER only the next test
+  (rather than to a shared chain end), write `if (a < b) return 1; else if (b < a) return 0;`
+  as independent pairs in sequence. The dead jump-over-else after each returning positive
+  body is the signature.
+- **Truncating word stores with dword-plus-mask reads are word writes through a cast pointer**.
+  `mov word ptr [ebp-N], ax` at the assignment but `mov ecx, dword ptr [ebp-N]; and ecx, 0xffff`
+  at the compare means the local is dword-sized in the compare but word-sized at the store:
+  `*(unsigned short *)&v = (unsigned short)x` with `v` declared `uint` (or the reverse with a
+  `ushort` local read through `*(uint *)&v`). Investigation of FUN_004b28a0.
+- **Multiplication leaf order is fully canonicalised in additive chains**. For
+  `base + p1 * p5 * p4` roughly thirty spellings (operand reversal, nesting, zero-or-one
+  composites, shifts, unsigned casts in signature or at use site, subscript forms) all emit
+  identical code: VC2 sorts the multiplication leaves by an internal key and evaluates the
+  chain in that order regardless of source order or parentheses. The oracle's strict
+  left-to-right order in `FUN_00409980` therefore cannot come from any pure multiplication
+  chain; the trigger is unknown and the function stays at 2 masked diffs.
+- **Row-table base constants join the final byte-load displacement only when the base is
+  structurally outside the scaled additive chain**. `(unsigned char (*)[0x10])(base + row * 0xe78)`
+  folds the base into the scaling `lea` no matter where the constant is written; the oracle's
+  `lea` without displacement requires the indexing cast on the scaled term alone with the base
+  added at the outermost dereference. That shape is correct but the remaining evaluation-order
+  inversion (scaled chain in `eax` before the index `shl`) resisted all zero-composite spellings;
+  `FUN_0046e920` stays at 2 masked diffs.
+- **Comma-expression locals still spill at /Od**. `(v = *p, v >= 100 ? 100 : v)` reproduces a
+  register clamp except for one store/reload pair; no comma, ternary, nested-if or `register`
+  variant keeps a named local in `eax` across two sequential clamp statements the way
+  `FUN_004653a0`'s oracle does. The narrow ordered-assembly note for clamp sequences remains
+  the only known shape.
 
 ### Ternary temps and shared negative tails (FUN_004771b0)
 
