@@ -1,4 +1,4 @@
-// MATCH: partial (masked 89.1%, 16 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00484bc0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -64,33 +64,39 @@ int sprintf();
 void FUN_00484bc0(int param_1)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  int local_10;
+  struct {
+    int local_10;
+    int iVar1;
+    undefined4 uVar2;
+  } s;
   
-  local_10 = 0;
-  if ((DAT_006e8ef0 == 0xb) && (DAT_00695f00 == (uint)FUN_00481250) && (DAT_0058abe0 == (uint)FUN_00481250)) {
-    for (; local_10 < 4; local_10 = local_10 + 1) {
-      iVar1 = FUN_0044ff50(local_10 + 0x37);
-      uVar2 = FUN_0044ff50(local_10 + 0x50);
-      sprintf(&DAT_00690a10 + uVar2 * 0x32,(char *)&DAT_00718880,(uint)*(byte *)(local_10 + param_1 * 0x606 + 0x5e + DAT_00638ba8));
+  s.local_10 = 0;
+  if ((DAT_006e8ef0 == 0xb) && (DAT_00695f00 == (uint)FUN_00481250) && (DAT_0058abe0 == (uint)FUN_00481250)){
+    goto body;
+  }
+  goto end;
+body:
+    for (; s.local_10 < 4; s.local_10 = s.local_10 + 1) {
+      s.iVar1 = FUN_0044ff50(s.local_10 + 0x37);
+      s.uVar2 = FUN_0044ff50(s.local_10 + 0x50);
+      sprintf(&DAT_00690a10 + s.iVar1 * 0x32,(char *)&DAT_00718880,(uint)*(byte *)((s.local_10 | 0) + param_1 * 0x606 + 0x5e + DAT_00638ba8));
       if ((FUN_0051ef20(param_1) == 0) || (8 <= (int)(uint)*(byte *)(param_1 * 0x606 + 0x514 + DAT_00638ba8))) {
-        FUN_00450010(uVar2);
-        FUN_00450010(iVar1);
-        FUN_00451620(iVar1,0);
+        FUN_00450010(s.uVar2);
+        FUN_00450010(s.iVar1);
+        FUN_00451620(s.iVar1,0);
       }
       else {
-        if (*(byte *)(local_10 + param_1 * 0x606 + 0x5e + DAT_00638ba8) == 0xff) {
-          FUN_00450270(uVar2,0);
-          FUN_00450010(iVar1);
-          FUN_00451620(iVar1,0);
+        if (*(byte *)((s.local_10 | 0) + param_1 * 0x606 + 0x5e + DAT_00638ba8) == 0xff) {
+          FUN_00450270(s.uVar2,0);
+          FUN_00450010(s.iVar1);
+          FUN_00451620(s.iVar1,0);
         }
         else {
-          FUN_00450010(uVar2);
-          FUN_00450270(iVar1,0);
-          FUN_0044eb90(iVar1,4);
+          FUN_00450010(s.uVar2);
+          FUN_00450270(s.iVar1,0);
+          FUN_0044eb90(s.iVar1,4);
         }
       }
     }
-  }
+end:;
 }

@@ -1,17 +1,22 @@
 # Next session
 
-Read `docs/MATCHING.md` and `docs/ACCELERATION.md` (top 2026-12-18 section), then run `python tools/match_plan.py`.
+Read `docs/MATCHING.md` and `docs/ACCELERATION.md` (top section), then run `python tools/match.py next --closest`.
 
-Current checkpoint: **decompiled to C 1,791/2,277 functions, 594,090/1,262,784 bytes (47.05%)**; rebuildable exact C plus scaffolds is **100.00%** (2,277/2,277, strict `.text` relink previously green). Zero `_asm` lines in `src/match/`. Full verification green.
+Current checkpoint: **decompiled to C 1,820/2,277 functions, 612,945/1,262,784 bytes (48.54%)**; rebuildable exact C plus scaffolds is 100%. Goal: cross 50% of code bytes — **18,447 more exact bytes needed**.
 
-Latest progress: `FUN_00469930`, `FUN_004cc8c0` and `FUN_004875c0` are exact clean C. `FUN_004523e0` now has **zero masked instruction differences** but is not byte-exact because Visual C++ 2.0 jump-target threading still differs. `tools/match_tune.py` now has the tested `nested_guard_conjunctions` rewrite for merging nested positive guards and offering inverted empty-if forms.
+Latest progress: seven exact conversions since the last commit — `FUN_004ce1c0` (573 B), `FUN_004523e0` (1,435 B), `FUN_00523930` (2,431 B), `FUN_004faa90` (937 B), `FUN_00462cf0` (368 B), `FUN_004c1cc0` (330 B), `FUN_004c17b0` (319 B), plus `FUN_004aa220`, `FUN_004d8130`, `FUN_004a9060` earlier in the thread. `FUN_004771b0` (1,586 B) was rebuilt from scratch to **1 masked diff / 99.5%** — only one comparison remains: oracle wants `cmp dword ptr [global], eax` but VC2 canonicalises every spelling to `sub eax, dword ptr [global]` or a reversed cmp.
+
+Reusable unlocks this session (details in `docs/MATCHING.md` top bullets):
+
+1. **Nested-shift decomposition** — rewrite `x >> 4` as `(x >> 2) >> 2` etc. to reorder independent shift chains; now automatic in `tools/match_solve.py` as `shift-nest-*` candidates. Unlocked `FUN_00523930`.
+2. **Cache-and-accumulate loop bodies** — oracle reinitialises a frame slot per inner iteration, adds scaled contributions into memory, then tests and uses the slot; write exactly those statements. Matrix indices factor as `(row * 8) * 4 + col * 4` byte arithmetic when 2-D indexing evaluates backwards. `#pragma intrinsic(memset)` reproduces `rep stosd`. Unlocked `FUN_004faa90`.
+3. **windows.h `max(0,min(x,100))`** reproduces in-register clamping; split struct-field base constants (`&DAT_base + row * stride + 0x36c`); per-branch constant returns are `return 0` in the else plus a shared `return 1` tail; cached `LoadStringA` destinations are pointer locals assigned right after each load; helper calls tested directly in `if`. Unlocked `FUN_00462cf0`, `FUN_004c1cc0`, `FUN_004c17b0`.
+4. **Out-of-line else blocks** come from ordinary `if (test) {A} else {B}` when the oracle's conditional jump targets the else; Ghidra's empty-if-plus-fallthrough reading is often wrong. Unlocked most of `FUN_004771b0`.
 
 Fastest path forward:
 
-1. **First target `0x004523e0` (1,435 B, 0 masked diffs)**. The remaining oracle/candidate difference is control-flow threading: the oracle sends the first two outer guard failures directly to the end, the next two to the pre-body trampoline, and preserves separate jumps to the same end. Plain, inverted, explicit-label and dead-`goto` layouts were probed; none reproduced all targets. Solve this and 1,435 bytes become exact.
-2. **Then near-exact partials**: `0x00523930` (2,431 B, 2 diffs), `0x004aa220` (2,917 B, 11 diffs), `0x00409980` (322 B, 2 diffs), `0x0046e920` (763 B, 14 diffs), `0x0046dd90` (785 B, 15 diffs).
-3. **Automated sweep**: `python tools/match_solve.py --roi --max-differences 350 --rounds 6`. Still worth adding: constant-propagated local restoration (210 funcs / 453 KB) and `do-while` -> `for` rewriting (46 funcs / 144 KB).
-4. **Parallel ROI blitz**: `python tools/match_plan.py --shards N --per-shard 10`. Per function use `match.py focus`, fix differing lines, then `tools/match_solve.py <va> --update-partials`; at zero masked diffs use `match.py frame <va> --solve --struct`.
-5. **Other large starters**: `0x00510680` (2,903 B, 68 diffs), `0x0050cd80` (10,352 B, 291 diffs), `0x00482880` (3,752 B, 114 diffs).
-6. **Stage 2 relink (parallel track)**: replace the 3 local scaffolds in `tools/relink.py` (`.data`/`.rdata` 43 KB via `tu_boundaries.py` + `types.tsv`, `.idata`, CRT tail).
-7. **Before handoff**: run `python tools/verify.py --fast`, refresh `PROGRESS.html` (`python tools/match.py status --progress-html` plus the latest-update box and recent-slices row), replace this file, commit and push.
+1. **`0x004771b0` (1,586 B, 1 masked diff)** — solve the final `cmp mem, eax` vs `sub eax, mem` canonicalisation at the `f.local_fc - DAT_0069c994 != 0` comparison in the default case. Ideas not yet tried: making the global look cheaper to keep in memory, reusing the select value already in eax, comma/assignment forms.
+2. **Sibling network/menu starters with the same patterns**: `0x00414700` (418 B, driver value output — strchr/strcpy shapes), `0x004ad4e0` (764 B), `0x004af1d0` (2,018 B, same `\x19` counter family), `0x004a6450`, `0x004eded0`, `0x004b28a0`, `0x004777f0` (729 B). All have sources in `src/match/` already improved by one tuner pass.
+3. **Large partials**: `0x00510680` (2,903 B, 98 diffs but only 15 bad lines), `0x0051ae30` (2,645 B), `0x0044eb90` (2,087 B), `0x00465ab0` (8,668 B, LoadStringA-cache patterns throughout).
+4. **Ordering blockers**: `0x0046e920` (763 B, 2 diffs — byte-table row-chain ordering), `0x00409980` (322 B, 2 diffs — imul operand order). Apply the nested-shift lesson: alter the multiplication/factorisation expression tree rather than wrapping terms in identity operations.
+5. **Before handoff**: `python tools/verify.py --fast`, refresh `PROGRESS.html` (`python tools/match.py status --progress-html` plus latest-update box and recent-slices row), replace this file, delete redundant scaffolds of newly exact functions, commit and push.

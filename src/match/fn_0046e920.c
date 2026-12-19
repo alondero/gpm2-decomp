@@ -1,4 +1,4 @@
-// MATCH: partial (masked 93.3%, 14 differ)
+// MATCH: partial (masked 99.0%, 2 differ)
 // Oracle function at virtual address 0x0046e920. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -83,7 +83,7 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
   for (f.index = param_3; f.index < param_4; f.index = f.index + 1) {
     if (FUN_0046e8c0(param_1,param_2,f.index) != 0) {
       f.part = FUN_004c9950(param_1,f.index);
-      f.cost = f.cost + *(int *)(&DAT_006b2250 + ((uint)(byte)(&DAT_0069f16c)[param_1 * 0xe78 + f.index * 0x10 + f.part] + f.index * 0x10) * 6);
+      f.cost = f.cost + *(int *)(&DAT_006b2250 + ((uint)(byte)((unsigned char (*)[0x10])((int)&DAT_0069f16c + param_1 * 0xe78))[f.index][f.part] + f.index * 0x10) * 6);
       f.count = f.count + 10;
     }
   }
@@ -98,9 +98,9 @@ void FUN_0046e920(int param_1,undefined4 param_2,int param_3,int param_4)
         if (FUN_0046e8c0(param_1,param_2,f.index) != 0) {
           f.part = FUN_004c9950(param_1,f.index);
           if (FUN_0045bae0(param_1,param_2,f.index,
-                           (uint)(byte)(&DAT_0069f16c)[((param_1 * 0xe78 + f.part) | 0) + f.index * 0x10],0) == 0) {
-            if (FUN_0045c000(param_1,(uint)(byte)(&DAT_0069f16c)[((param_1 * 0xe78 + f.part) | 0) + f.index * 0x10]) != 0) {
-              FUN_0045bae0(param_1,param_2,f.index,(uint)(byte)(&DAT_0069f16c)[(int)(char)(&DAT_0069ced4)[f.index] + param_1 * 0xe78 + f.index * 0x10],0);
+                           (uint)(byte)(&DAT_0069f16c + (param_1 * 0x39e * 4 + f.part))[f.index * 0x10],0) == 0) {
+            if (FUN_0045c000(param_1,(uint)(byte)(&DAT_0069f16c + (param_1 * 0x39e * 4 + f.part))[f.index * 0x10]) != 0) {
+              FUN_0045bae0(param_1,param_2,f.index,(uint)(byte)(&DAT_0069f16c + ((int)(char)(&DAT_0069ced4)[f.index] + param_1 * 0xe78))[f.index * 0x10],0);
             }
           }
         }

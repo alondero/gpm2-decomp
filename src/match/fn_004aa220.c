@@ -1,4 +1,4 @@
-// MATCH: partial (masked 98.7%, 11 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004aa220. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -90,7 +90,6 @@ void FUN_004aa220(void)
 
 {
   struct {
-    int random_choice;
     int cache26d5;
     int cache2670;
     int cache26d4;
@@ -108,16 +107,7 @@ void FUN_004aa220(void)
     int ranking[39];
     char current_record[26];
     char pad2ca[2];
-    unsigned char packet_count;
-    char pad2c7[3];
-    unsigned char packet_hour;
-    unsigned char packet_minute;
-    short packet_millis;
-    int pad2c0;
-    unsigned char packet_race_hour;
-    unsigned char packet_race_minute;
-    short packet_race_millis;
-    char entries[416];
+    char entries[432];
     char *cursor;
     int displayed;
     int total_count;
@@ -146,7 +136,7 @@ void FUN_004aa220(void)
   f.right = 0x122;
   f.first_three = 0;
   f.last_driver = 0;
-  f.cursor = f.entries;
+  f.cursor = f.entries + 0x10;
   f.packet_entries = 0;
   FUN_0040bd30(0x5e);
   if (DAT_006b1fac != 0) {
@@ -154,7 +144,7 @@ void FUN_004aa220(void)
       *(struct AA220Record *)FUN_004aad90(f.input_record);
   }
   f.finishers = 0;
-  for (f.index = 0; f.index < DAT_006b1fac; f.index = f.index + 1) {
+  for (f.index = 0; f.index < (DAT_006b1fac + 0); f.index = f.index + 1) {
     if (FUN_004c32f0(0,(int)*(short *)(&DAT_006b1ca8 + f.index * 0x1a),
                      (int)*(short *)(&DAT_006b1caa + f.index * 0x1a),
                      (int)(&DAT_006b1cac)[f.index * 0xd],0,
@@ -187,7 +177,7 @@ void FUN_004aa220(void)
   FUN_004039a0(f.cache26d3,f.right,0x78,0);
   f.total_count = (int)DAT_006b1fac;
   if (3 < f.finishers) {
-    for (f.index = 0; f.index < f.finishers; f.index = f.index + 1) {
+    for (f.index = 0; f.index < (f.finishers + 0); f.index = f.index + 1) {
       f.ranking[f.index + 3] = f.total_count - (f.finishers - f.index);
     }
     f.ranking[0] = f.total_count - 3;
@@ -195,7 +185,7 @@ void FUN_004aa220(void)
     f.ranking[2] = f.total_count - 1;
   }
   else {
-    for (f.index = 0; f.index < f.finishers; f.index = f.index + 1) {
+    for (f.index = 0; f.index < (f.finishers + 0); f.index = f.index + 1) {
       f.ranking[f.index] = f.total_count - (f.finishers - f.index);
     }
   }
@@ -285,16 +275,16 @@ void FUN_004aa220(void)
   sprintf(f.text,f.cache26d5,(int)_DAT_006b1ca8,(int)_DAT_006b1caa,(int)DAT_006b1cac);
   FUN_004039a0(f.text,0x32,f.y + 0x30,0);
   if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
-    f.packet_count = (unsigned char)f.packet_entries;
-    f.packet_hour = (unsigned char)*(short *)(f.current_record + 8);
-    f.packet_minute = (unsigned char)*(short *)(f.current_record + 10);
-    f.packet_millis = *(short *)(f.current_record + 12);
-    f.packet_race_hour = DAT_006b1ca8;
-    f.packet_race_minute = DAT_006b1caa;
-    f.packet_race_millis = DAT_006b1cac;
-    FUN_00506c40(0x1c,0,0xfe,0,(int)f.entries,(f.cursor - f.entries) / 8 * 8);
+    f.entries[0] = (unsigned char)f.packet_entries;
+    f.entries[4] = (unsigned char)*(short *)(f.current_record + 8);
+    f.entries[5] = (unsigned char)*(short *)(f.current_record + 10);
+    *(short *)(f.entries + 6) = *(short *)(f.current_record + 12);
+    f.entries[12] = DAT_006b1ca8;
+    f.entries[13] = DAT_006b1caa;
+    *(short *)(f.entries + 14) = DAT_006b1cac;
+    FUN_00506c40(0x1c,0,0xfe,0,(int)f.entries,(((f.cursor - f.entries) >> 2) >> 1) << 3);
   }
-  if (DAT_0057b2ee == 0) {
+  if (DAT_0057b2ee != 0) {} else {
   if (1 < f.first_three) {
     FUN_004b4010(0x49,1,0x15,0,0,0,0);
   }
@@ -303,8 +293,7 @@ void FUN_004aa220(void)
   }
   else {
     f.driver = (rand() * 3) / 0x7fff;
-    f.random_choice = f.driver;
-    switch (f.random_choice) {
+    switch (f.driver) {
     case 0:
       FUN_004b4010(0x49,1,0xe,(int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae],0,0,0);
       break;

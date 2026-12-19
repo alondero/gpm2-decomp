@@ -351,6 +351,43 @@ def line_patches(lines, ln, diff_lines, max_per_line=14):
         # Remove or flip explicit + 0 weighting
         if "+ 0)" in body_line:
             add(ln, ln, body_line.replace("+ 0)", ")", 1) + nl, "drop-+0")
+        # Nested-shift decomposition: rewrite x >> n as a chain of smaller
+        # arithmetic shifts. VC2 folds the chain back to a single sar but the
+        # altered expression tree can reorder two independent shift chains.
+        # Unlocked FUN_00523930 case 4: (x >> 4) + (x >> 1) ordering.
+        for sm in re.finditer(r">>\s*(\d+)\)", body_line):
+            total = int(sm.group(1))
+            if not (2 <= total <= 8):
+                continue
+            close = sm.end() - 1
+            depth = 0
+            start = -1
+            for pos in range(close, -1, -1):
+                ch = body_line[pos]
+                if ch == ")":
+                    depth += 1
+                elif ch == "(":
+                    depth -= 1
+                    if depth == 0:
+                        start = pos
+                        break
+            if start < 0:
+                continue
+            inner_full = body_line[start + 1:close]
+            cut = inner_full.rfind(">>")
+            if cut < 0:
+                continue
+            inner = inner_full[:cut].strip()
+            if not inner or ">>" in inner:
+                continue
+            for split in ((2, total - 2), (1, total - 1), (total - 1, 1)):
+                if split[1] < 1:
+                    continue
+                chain = "((%s >> %d) >> %d)" % (inner, split[0], split[1])
+                add(ln, ln, body_line[:start] + chain + body_line[close + 1:] + nl, "shift-nest-%d-%d" % split)
+            if total == 4:
+                chain = "((((%s >> 1) >> 1) >> 1) >> 1)" % inner
+                add(ln, ln, body_line[:start] + chain + body_line[close + 1:] + nl, "shift-nest-1111")
         # Swap shift amounts on same line if two shifts appear (e.g. (x >> 4) + (x >> 1))
         shifts = list(re.finditer(r">>\s*(\d+)", body_line))
         if len(shifts) == 1 and ln > 1 and ">>" in lines[ln - 2]:
@@ -535,18 +572,22 @@ def solve_function(session, va, rounds=8, max_candidates=96, use_tune_fallback=T
             if len(cand_texts) >= max_candidates:
                 break
 
-        # Optional fallback to match_tune whole-file rules when line patches run dry on small diffs
+        # Whole-file compiler-shape rules are useful even when line patches exist:
+        # several decisive rewrites (loop skeletons, branch inversion, temporary merging)
+        # span multiple lines and initially look worse line-by-line.  Keep a bounded
+        # sample in every round rather than using them only as a last-ditch fallback.
         extra_sources = []
         extra_names = []
-        if not cand_texts and use_tune_fallback and best["masked_differences"] <= 25:
+        if use_tune_fallback and best["masked_differences"] <= 80:
             from tools import match_tune
+            extra_limit = max(8, min(32, max_candidates // 3))
             for vname, vtext in match_tune.shape_variants(best_source).items():
                 h = hashlib.sha1(vtext.encode()).hexdigest()
                 if h not in seen_hashes:
                     seen_hashes.add(h)
                     extra_names.append(vname)
                     extra_sources.append(vtext)
-                if len(extra_sources) >= max_candidates:
+                if len(extra_sources) >= extra_limit:
                     break
 
         all_texts = cand_texts + extra_sources

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.5%, 96 differ)
+// MATCH: partial (masked 86.1%, 98 differ)
 // Oracle function at virtual address 0x0051ae30. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -160,7 +160,7 @@ void FUN_0051ae30(void)
     }
     local_e0 = local_1bc + 0x98;
     iVar3 = aiStack_17c[local_184];
-    if (((DAT_0066e508 & 8) == 0) || ((-1 < iVar3 && (iVar3 < 0xc)))) {
+    if (((DAT_0066e508 & 8) == 0) || ((iVar3 >= 0 && (iVar3 <= 11)))) {
       if ((*(byte *)(iVar3 * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) ||
          ((uint)*(byte *)(iVar3 * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37 + 0x14)) {
         bVar1 = true;
