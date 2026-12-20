@@ -1,4 +1,4 @@
-// MATCH: partial (masked 84.3%, 20 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00443a50. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -60,29 +60,33 @@ char * FUN_00477ad0(char *param_1,char *param_2);
 void FUN_00443a50(void)
 
 {
-  int iVar1;
-
-  int local_30;
-  int ff;
-  undefined1 local_pad[8];
-  undefined1 local_24 [32];
+  struct {
+    int ff2;
+    int ff1;
+    int counter;
+    int y;
+    int x;
+    char buf[32];
+  } s;
   
   FUN_0040bd30(0x13);
   FUN_0044af20(0x1cc,0x32,0x98,0x14a,0);
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x3af3,&DAT_006dace0,0xff);
-  iVar1 = (int)&DAT_006dace0;
-  FUN_004039a0(iVar1,0x1d1,0x38,0);
+  s.ff1 = (int)&DAT_006dace0;
+  FUN_004039a0(s.ff1,0x1d1,0x38,0);
   LoadStringA(DAT_006f7348,0x3af2,&DAT_006dace0,0xff);
-  ff = (int)&DAT_006dace0;
-  FUN_004039a0(ff,0x21,0x14,4);
+  s.ff2 = (int)&DAT_006dace0;
+  FUN_004039a0(s.ff2,0x21,0x14,4);
   DAT_006dd4f8 = 0xb;
-  for (local_30 = 0; local_30 < 0x14; local_30 = local_30 + 1) {
-    FUN_00477ad0((&PTR_s_Brazil_0071e800)[*(short *)(&DAT_006b6604 + local_30 * 0x94)],local_24);
-    FUN_00403d00(local_24,(local_30 % 5) * 0x51 + 0x43,(local_30 / 5 & 3U) * 100 + 0x79 - 1,0);
+  for (s.counter = 0; s.counter < 0x14; s.counter = s.counter + 1) {
+    s.x = (s.counter % 5) * 0x51 + 0x21;
+    s.y = (s.counter / 5 & 3U) * 100 + 0x32;
+    FUN_00477ad0((&PTR_s_Brazil_0071e800)[*(short *)(&DAT_006b6604 + s.counter * 0x94)],s.buf);
+    FUN_00403d00(s.buf,s.x + 0x22,s.y + 0x46,0);
   }
-  for (local_30 = 0; local_30 < 0x10; local_30 = local_30 + 2 - 1) {
-    FUN_00443bd0(local_30,0);
+  for (s.counter = 0; s.counter < 0x10; s.counter = s.counter + 2 - 1) {
+    FUN_00443bd0(s.counter,0);
   }
   FUN_004428f0(1);
 }

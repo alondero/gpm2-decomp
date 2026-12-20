@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Decompiled to C: <strong>1894 of 2277 functions</strong> (53.19% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1896 of 2277 functions</strong> (53.26% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,891 / 2,277</strong>functions decompiled to C<br><span class="meta">83.05% of oracle game functions</span><div class="bar"><div class="fill" style="width:83.05%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - 53%: three more exact, clamp shape nearly cracked (2026-12-19)</h2>
-<p><strong>Decompiled to C: 1,894/2,277 functions, 671,659/1,262,784 game-code bytes (53.19%).</strong> Rebuildable exact C plus generated assembly scaffolds remains <strong>100.00%</strong> (2,277/2,277 functions). 55% needs 22,873 more exact bytes.</p>
-<p>Three exact conversions this session: <code>FUN_004b28a0</code> (345 B, zero-composite on the left comparison operand), <code>FUN_0044a590</code> (336 B, dead-copy local reconstructs the frame) and <code>FUN_00475ec0</code> (195 B, arguments written relative to base locals, parenthesised additive grouping). <code>FUN_004134c0</code> (4,224 B race rows) advanced from 30 to 3 masked diffs using two new reusable tricks: unsigned operand types control the accumulator add shape, and a zero-composited reassociation (<code>x + 6 + 0 - r + r * 0xaf</code>) controls evaluation order. Its last blocker is a single subtraction-placement shape. Next: finish the clamp, then the large row-family starters toward 55%.</p>
+<h2>Latest update - 53%: five exact conversions, row-family patterns productive (2026-12-19)</h2>
+<p><strong>Decompiled to C: 1,896/2,277 functions, 672,613/1,262,784 game-code bytes (53.26%).</strong> Rebuildable exact C plus generated assembly scaffolds remains <strong>100.00%</strong> (2,277/2,277 functions). 55% needs 21,919 more exact bytes.</p>
+<p>Five exact conversions this session: <code>FUN_004b28a0</code> (345 B), <code>FUN_0044a590</code> (336 B), <code>FUN_00475ec0</code> (195 B), <code>FUN_0040b0a0</code> (579 B screen row chain, index-local rewrite) and <code>FUN_00443a50</code> (375 B, hoisted modulo locals with split constants). New reusable tricks landed in docs/MATCHING.md: unsigned operand types control the accumulator add shape, zero-composited reassociation controls additive evaluation order, dead-copy locals fill real frame slots, and oracle arguments are often written relative to base locals. <code>FUN_004134c0</code> (4,224 B) is down to 3 masked diffs. Next: the large row-family starters toward 55%.</p>
 </div>
 
 <div class="position">
@@ -134,7 +134,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
-<tr><td><code>pending</code></td><td>2026-12-19</td><td>Three exact conversions: <code>FUN_004b28a0</code> (345 B), <code>FUN_0044a590</code> (336 B), <code>FUN_00475ec0</code> (195 B); <code>FUN_004134c0</code> race rows advanced to 3 masked diffs with unsigned-accumulator and reassociation tricks; total 1,894/2,277 and 671,659 bytes (53.19%)</td></tr>
+<tr><td><code>pending</code></td><td>2026-12-19</td><td>Two more exact conversions: <code>FUN_0040b0a0</code> (579 B) and <code>FUN_00443a50</code> (375 B) by semantic oracle reading; total 1,896/2,277 and 672,613 bytes (53.26%)</td></tr>
+<tr><td><code>c988cb7</code></td><td>2026-12-19</td><td>Three exact conversions: <code>FUN_004b28a0</code> (345 B), <code>FUN_0044a590</code> (336 B), <code>FUN_00475ec0</code> (195 B); <code>FUN_004134c0</code> race rows advanced to 3 masked diffs with unsigned-accumulator and reassociation tricks; total 1,894/2,277 and 671,659 bytes (53.19%)</td></tr>
 <tr><td><code>47c1203</code></td><td>2026-12-19</td><td>Twenty-two exact conversions incl. <code>FUN_004e2d40</code> (1,630 B), <code>FUN_004f1110</code> (1,504 B), <code>FUN_0047ec10</code> (1,168 B) and tuner-rewritten <code>FUN_004a77e0</code> (1,043 B); total 1,891/2,277 and 670,783 bytes (53.12%)</td></tr>
 <tr><td><code>5a8ce27</code></td><td>2026-12-19</td><td>Queued rows family exact: <code>FUN_004a5ce0</code>, <code>FUN_004ea070</code>, <code>FUN_005309c0</code>, <code>FUN_004d8ab0</code>, <code>FUN_00454f30</code> and <code>FUN_004fc400</code> converted for 9,986 bytes; nested array-pointer multiplication ordering and positive-branch empty-side shapes proven; total 1,869/2,277 and 655,793 bytes (51.93%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-19</td><td>Thirteen exact conversions incl. <code>FUN_00424d80</code> (1,601 B, leaf-weighting unlock) and <code>FUN_00478860</code> (1,557 B, packed frame); all five font-width switch functions exact; <code>FUN_004a5ce0</code> at zero masked diffs; total 1,863/2,277 and 645,807 bytes (51.14%)</td></tr>
