@@ -41,21 +41,21 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Decompiled to C: <strong>1863 of 2277 functions</strong> (51.14% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1869 of 2277 functions</strong> (51.93% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
-  <div class="metric"><strong>1,820 / 2,277</strong>functions decompiled to C<br><span class="meta">79.93% of oracle game functions</span><div class="bar"><div class="fill" style="width:79.93%"></div></div></div>
-  <div class="metric"><strong>612,945 / 1,262,784</strong>game-code bytes decompiled to C<br><span class="meta">48.54% of game-code bytes: the headline figure</span><div class="bar"><div class="fill" style="width:48.54%"></div></div></div>
+  <div class="metric"><strong>1,869 / 2,277</strong>functions decompiled to C<br><span class="meta">82.08% of oracle game functions</span><div class="bar"><div class="fill" style="width:82.08%"></div></div></div>
+  <div class="metric"><strong>655,793 / 1,262,784</strong>game-code bytes decompiled to C<br><span class="meta">51.93% of game-code bytes: the headline figure</span><div class="bar"><div class="fill" style="width:51.93%"></div></div></div>
   <div class="metric"><strong>2,277 / 2,277</strong>functions rebuildable<br><span class="meta">C plus generated assembly scaffolds, bytes and relocations exact</span><div class="bar"><div class="fill" style="width:100%"></div></div></div>
-  <div class="metric"><strong>457</strong>functions still to write in C<br><span class="meta">429 scaffold-only, 28 partial pure C, zero _asm pins</span></div>
+  <div class="metric"><strong>408</strong>functions still to write in C<br><span class="meta">352 scaffold-only, 56 partial pure C, zero _asm pins</span></div>
   <div class="metric"><strong>2,460 / 2,460</strong>inventory entries byte-pinned as supporting evidence</div>
   <div class="metric"><strong>Phase 4</strong>current primary roadmap phase: byte-matching build</div>
 </div>
 
 <div class="latest">
-<h2>Latest update - 51%: rows-family patterns and the leaf-weighting unlock (2026-12-19)</h2>
-<p><strong>Decompiled to C: 1,863/2,277 functions, 645,807/1,262,784 game-code bytes (51.14%).</strong> Rebuildable exact C plus generated assembly scaffolds remains <strong>100.00%</strong> (2,277/2,277 functions). 55% needs 48,726 more exact bytes.</p>
-<p>Across the last two sessions, thirteen functions converted to exact, including <code>FUN_00424d80</code> (1,601 B) via the leaf-weighting unlock <code>(param_1 * 1 - 1) * 4</code> that forces the oracle's multiplication operand order, and <code>FUN_00478860</code> (1,557 B) plus <code>FUN_004fb680</code> (1,385 B) via packed-struct frames rebuilt in oracle slot order. The five-function font-width switch family (<code>FUN_00404530</code> and siblings, sparse jump-table switches extracted directly from the oracle binary) is fully exact, and the Bresenham pair <code>FUN_00405410</code>/<code>FUN_004054a0</code> fell to the shared loop template. <code>FUN_004a5ce0</code> (1,266 B race rows) is at zero masked differences with only the prologue frame size 8 bytes short: the session cracked the outer-call argument shape where trailing arguments are pre-pushed right-to-left before a nested one-argument inner call. Next: finish that prologue byte, then the rows family (<code>0x004ea070</code>, <code>0x005309c0</code>, <code>0x004d8ab0</code>, <code>0x00454f30</code>, <code>0x004fc400</code>) and the large <code>0x0049de50</code> network dispatch toward 55%.</p>
+<h2>Latest update - 52%: the queued rows family is exact (2026-12-19)</h2>
+<p><strong>Decompiled to C: 1,869/2,277 functions, 655,793/1,262,784 game-code bytes (51.93%).</strong> Rebuildable exact C plus generated assembly scaffolds remains <strong>100.00%</strong> (2,277/2,277 functions). 55% needs 38,739 more exact bytes.</p>
+<p>Six queued row-output functions converted to exact C for 9,986 bytes: <code>FUN_004a5ce0</code> (1,266 B), <code>FUN_004ea070</code> (1,530 B), <code>FUN_005309c0</code> (1,496 B), <code>FUN_004d8ab0</code> (1,765 B), <code>FUN_00454f30</code> (1,641 B) and <code>FUN_004fc400</code> (2,288 B). The reusable wins were ordered frame structs in oracle slot order, nested array-pointer casts to pin multiplication-chain order, scan loops written as <code>for</code> plus <code>break</code>, inverse zero-composites for comparison operand order, direct memory increments, and a positive branch with an empty side to reproduce Visual C++ 2.0's threaded conditional jump chain. Next: <code>0x00423180</code> (2,495 B staff offer), the small high-masked starters, <code>0x004e2d40</code>/<code>0x004134c0</code> rows, and the 7,127-byte <code>0x0049de50</code> network dispatch toward 55%.</p>
 </div>
 
 <div class="position">
@@ -124,7 +124,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>What has been done so far</h2>
 <ul>
 <li><strong>Evidence base:</strong> all 2,460 inventory entries byte-pinned; the pinned oracle is stable and the compiler/matcher loop is proven.</li>
-<li><strong>Byte-exact reconstruction:</strong> 1,791 oracle game functions are decompiled to exact C; all 2,277 are rebuildable as exact C or generated assembly scaffolds, and the scaffolded oracle-order relink reproduces <code>.text</code>.</li>
+<li><strong>Byte-exact reconstruction:</strong> 1,869 oracle game functions are decompiled to exact C; all 2,277 are rebuildable as exact C or generated assembly scaffolds, and the scaffolded oracle-order relink reproduces <code>.text</code>.</li>
 <li><strong>Compiler-shape knowledge:</strong> the project has a large catalog of proven Visual C++ 2.0 code-generation shapes in <code>docs/MATCHING.md</code>, including switches, jumps, indexing, comparisons, structure copies and dead-code artifacts.</li>
 <li><strong>Bootable shell:</strong> genuine boot order, career-options flow, Quick Start panels, main-interface toolbar, race-weekend paths, control system depth, qualifying ordering and many race/message/media slices are integrated as behavioral evidence.</li>
 <li><strong>Career and race reconstruction:</strong> finance, contracts, driver/team state, development, qualifying and large parts of race movement, incidents, pit behavior and message production are reconstructed in the behavioral track.</li>
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-19</td><td>Queued rows family exact: <code>FUN_004a5ce0</code>, <code>FUN_004ea070</code>, <code>FUN_005309c0</code>, <code>FUN_004d8ab0</code>, <code>FUN_00454f30</code> and <code>FUN_004fc400</code> converted for 9,986 bytes; nested array-pointer multiplication ordering and positive-branch empty-side shapes proven; total 1,869/2,277 and 655,793 bytes (51.93%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-19</td><td>Thirteen exact conversions incl. <code>FUN_00424d80</code> (1,601 B, leaf-weighting unlock) and <code>FUN_00478860</code> (1,557 B, packed frame); all five font-width switch functions exact; <code>FUN_004a5ce0</code> at zero masked diffs; total 1,863/2,277 and 645,807 bytes (51.14%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-19</td><td><code>FUN_004c32f0</code> exact via separate if/else-if pairs; <code>FUN_004b28a0</code> to zero masked diffs, <code>FUN_004ee1b0</code> and <code>FUN_004653a0</code> improved; multiplication-ordering family confirmed as the key blocker; total 1,842/2,277 and 631,637 bytes (50.02%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-18</td><td>50% milestone crossed: seven exact conversions including <code>FUN_0048aa60</code> (2,105 B flood fill), <code>FUN_004f78a0</code> (1,239 B window creation) and <code>FUN_0045b1e0</code> (807 B); total 1,841/2,277 and 631,459 bytes (50.01%)</td></tr>

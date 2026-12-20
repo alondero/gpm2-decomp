@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.9%, 0 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004a5ce0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -83,8 +83,9 @@ void FUN_004a5ce0(int param_1,int param_2)
 {
 #pragma pack(push, 1)
   struct {
-    unsigned char _padlo[8];
-    char *local_34;
+    char *ptr_40;
+    char *ptr_3c;
+    char *ptr_38;
     int local_38;
     int local_30;
     undefined4 uVar1;
@@ -119,8 +120,8 @@ void FUN_004a5ce0(int param_1,int param_2)
   DAT_006dd4f8 = 0xb;
   if (param_1 == 6) {
     LoadStringA(DAT_006f7348,_f.local_2c + 600,&DAT_006dace0,0xff);
-    _f.local_34 = &DAT_006dace0;
-    strcpy(_f.local_28,_f.local_34);
+    _f.ptr_38 = &DAT_006dace0;
+    strcpy(_f.local_28,_f.ptr_38);
     FUN_004433b0(_f.local_28,_f.local_30 + 0x9b,_f.local_38,0x28,0);
   }
   else if (param_1 < 5) {
@@ -129,8 +130,8 @@ void FUN_004a5ce0(int param_1,int param_2)
     _f.uVar1 = FUN_004433b0(_f.local_28,_f.local_30 + 0x9b,_f.local_38,0x28,0);
     DAT_006dd4f8 = 100;
     LoadStringA(DAT_006f7348,0x1c1b,&DAT_006dace0,0xff);
-    _f.local_34 = &DAT_006dace0;
-    _f.uVar1 = FUN_004433b0(_f.local_34,_f.uVar1,_f.local_38,0x28,0);
+    _f.ptr_3c = &DAT_006dace0;
+    _f.uVar1 = FUN_004433b0(_f.ptr_3c,_f.uVar1,_f.local_38,0x28,0);
     DAT_006dd4f8 = 0xb;
     sprintf(_f.local_28,&DAT_00718b3c,
             (int)*(short *)(&DAT_006515bc + param_1 * 2 + DAT_0069c994 * 0x62));
@@ -160,8 +161,8 @@ void FUN_004a5ce0(int param_1,int param_2)
   }
   DAT_006dd4f8 = 0xdc;
   LoadStringA(DAT_006f7348,0x1c1c,&DAT_006dace0,0xff);
-  _f.local_34 = &DAT_006dace0;
-  _f.uVar1 = FUN_004433b0(_f.local_34,0x1e,0x133,0x82,0);
+  _f.ptr_40 = &DAT_006dace0;
+  _f.uVar1 = FUN_004433b0(_f.ptr_40,0x1e,0x133,0x82,0);
   DAT_006dd4f8 = 0xb;
   FUN_004a6300(&DAT_00718b58,FUN_004a7600(DAT_0069c994),_f.uVar1,0x133,0x3c,0);
   if (param_2 != 0) {
