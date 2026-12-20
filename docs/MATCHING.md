@@ -468,6 +468,39 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   `type table[][row_size]` and write `table[row][column]`. The row/column
   expression tree reproduces the oracle order with no extra instructions.
   Unlocked `FUN_00527180`.
+- **A guard written as `if (bound <= idx) continue;` can produce the
+  jump-into-body loop layout**. When the oracle enters a large trailing loop
+  body with a forward conditional jump (`jl body`) and skips it with a direct
+  unconditional backward jump to the loop increment, write the guard as an
+  inverted `continue` with the body in a plain following block, not as
+  `if (idx < bound) body` nor as an empty-branch `if`/`else`. The empty-branch
+  form instead threads the skip edge into the shared loop-end trampoline.
+  Unlocked `FUN_005210b0`.
+- **A scan loop written with `break` reproduces inverted conditional
+  back-edges**. When the oracle tests a search condition with the not-equal
+  jump going backward to the loop increment and the equal case falling to an
+  unconditional exit jump, write `for (...) { if (a == b) break; }` instead of
+  folding the inequality into the `for` condition with `&&`. Unlocked
+  `FUN_005210b0`.
+- **`0 + (int)GLOBAL > var` can pin a short global's loop-condition load in
+  the accumulator**. When the oracle sign-extends the global into `eax` and
+  compares `cmp eax, dword` against the in-memory index but written order does
+  not matter, leading-zero-composite the global side. Unlocked `FUN_004aae80`.
+- **String literals and tables can be addressed base-plus-offset**. When the
+  oracle forms a string address as `mov eax, base; add eax, offset` rather
+  than pushing the folded literal, write `&DAT_base + 0xoffset` with an extern
+  for the table base instead of `&DAT_folded`. Unlocked `FUN_004fa5e0`.
+- **An if/else-if/else chain over small integers can be a compare-chain
+  `switch`**. When the oracle copies the value into a hidden frame slot and
+  jumps into a chain of `cmp`/`je` at the end of the region, write `switch`
+  with a trailing `break` in `default`; the hidden copy is the compiler-owned
+  switch temporary and enlarges the frame. Unlocked `FUN_004fa5e0`.
+- **Call results consumed once can be written without any local**. When the
+  oracle keeps a call result in `eax` straight into the next expression
+  (byte-store truncation, scaled arithmetic, nested call argument), do not
+  stage it through a Ghidra-invented local; write the nested expression.
+  Unlocked `FUN_004fa5e0` and `FUN_004bf350`.
+
 - **A global loop bound can need array-index spelling** to control compare
   operand order: declaring the scalar extern as an array and writing
   `bound[0] > i` reproduced `cmp [global], eax` where scalar spelling emitted

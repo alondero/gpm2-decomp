@@ -1,4 +1,4 @@
-// MATCH: partial (masked 89.6%, 25 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004bf350. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -70,45 +70,42 @@ void FUN_004bf350(void)
 {
   struct {
     int sVar1;
-    int sVar2;
-    int uVar3;
-    undefined4 uVar4;
-    int uVar5;
-    int iVar6;
-    int iVar7;
     int local_24;
+    int iVar6;
+    int uVarT;
+    int iVar7;
+    int uVar3;
+    int uVar5;
+    int sVar2;
+    int uVar4;
   } s;
   
-  for (s.local_24 = 0; s.local_24 < 5; s.local_24 = s.local_24 + 1) {
-    s.uVar4 = FUN_004f1d00(*(undefined4 *)(&DAT_006e8b30 + s.local_24 * 0x24),2,0xfa);
-    *(undefined4 *)(&DAT_006e8b30 + s.local_24 * 0x24) = s.uVar4;
-    s.uVar4 = FUN_004f1d00(*(undefined4 *)(&DAT_006bec30 + s.local_24 * 0x24),2,0xfa);
-    *(undefined4 *)(&DAT_006bec30 + s.local_24 * 0x24) = s.uVar4;
+  for (s.local_24 = 0; s.local_24 < 5; s.local_24++) {
+    s.uVarT = *(undefined4 *)(&DAT_006e8b30 + s.local_24 * 0x24);
+    *(undefined4 *)(&DAT_006e8b30 + s.local_24 * 0x24) = FUN_004f1d00(s.uVarT,2,0xfa);
+    s.uVarT = *(undefined4 *)(&DAT_006bec30 + s.local_24 * 0x24);
+    *(undefined4 *)(&DAT_006bec30 + s.local_24 * 0x24) = FUN_004f1d00(s.uVarT,2,0xfa);
   }
   s.uVar5 = (uint)DAT_0069eb50;
   s.sVar1 = *(short *)(&DAT_006dfa4e + s.uVar5 * 0x24);
   s.sVar2 = *(short *)(&DAT_006bec2e + (uint)DAT_0069eb3c * 0x24);
-  for (s.local_24 = 0; s.local_24 < 5; s.local_24 = s.local_24 + 1) {
-    s.iVar6 = rand();
-    s.iVar6 = (s.iVar6 * 5) / 0x7fff;
-    s.iVar7 = rand();
-    s.iVar7 = (s.iVar7 * 5) / 0x7fff;
+  for (s.local_24 = 0; s.local_24 < 5; s.local_24++) {
+    s.iVar6 = (rand() * 5) / 0x7fff;
+    s.iVar7 = (rand() * 5) / 0x7fff;
     s.uVar4 = *(undefined4 *)(&DAT_006bec30 + s.iVar6 * 0x24);
     *(undefined4 *)(&DAT_006bec30 + s.iVar6 * 0x24) = *(undefined4 *)(&DAT_006bec30 + s.iVar7 * 0x24);
     *(undefined4 *)(&DAT_006bec30 + s.iVar7 * 0x24) = s.uVar4;
-    s.uVar3 = *(undefined2 *)(&DAT_006bec2e + s.iVar6 * 0x24);
+    s.uVar3 = *(short *)(&DAT_006bec2e + s.iVar6 * 0x24);
     *(undefined2 *)(&DAT_006bec2e + s.iVar6 * 0x24) = *(undefined2 *)(&DAT_006bec2e + s.iVar7 * 0x24);
     *(undefined2 *)(&DAT_006bec2e + s.iVar7 * 0x24) = s.uVar3;
   }
-  for (s.local_24 = 0; s.local_24 < 5; s.local_24 = s.local_24 + 1) {
-    s.iVar6 = rand();
-    s.iVar6 = (s.iVar6 * 5) / 0x7fff;
-    s.iVar7 = rand();
-    s.iVar7 = (s.iVar7 * 5) / 0x7fff;
+  for (s.local_24 = 0; s.local_24 < 5; s.local_24++) {
+    s.iVar6 = (rand() * 5) / 0x7fff;
+    s.iVar7 = (rand() * 5) / 0x7fff;
     s.uVar4 = *(undefined4 *)(&DAT_006dfa50 + s.iVar6 * 0x24);
     *(undefined4 *)(&DAT_006dfa50 + s.iVar6 * 0x24) = *(undefined4 *)(&DAT_006dfa50 + s.iVar7 * 0x24);
     *(undefined4 *)(&DAT_006dfa50 + s.iVar7 * 0x24) = s.uVar4;
-    s.uVar3 = *(undefined2 *)(&DAT_006dfa4e + s.iVar6 * 0x24);
+    s.uVar3 = *(short *)(&DAT_006dfa4e + s.iVar6 * 0x24);
     *(undefined2 *)(&DAT_006dfa4e + s.iVar6 * 0x24) = *(undefined2 *)(&DAT_006dfa4e + s.iVar7 * 0x24);
     *(undefined2 *)(&DAT_006dfa4e + s.iVar7 * 0x24) = s.uVar3;
   }
