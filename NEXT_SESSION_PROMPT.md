@@ -1,23 +1,30 @@
-# Next session
+# Next session: byte matching toward 55%
 
-Read `docs/MATCHING.md` and `docs/ACCELERATION.md` (top section), then run `python tools/match.py next --resume`.
+Goal: **55% exact bytes** (694,757 of 1,262,784). Now at **51.14%** (645,807 B, 1,863/2,277 functions) — **48,726 bytes to go**. Read `docs/MATCHING.md` for the loop.
 
-Current checkpoint: **decompiled to C 1,842/2,277 functions, 631,637/1,262,784 bytes (50.02%)**. Rebuildable exact C plus scaffolds is 100%. Next milestone: 55% needs 62,895 more exact bytes.
+## Immediate: finish FUN_004a5ce0 (1,266 B, zero masked diffs!)
 
-This session: `FUN_004c32f0` (178 B) EXACT via separate if/else-if pairs. Improved partials: `FUN_004b28a0` (345 B, **0 masked diffs** — only the loop-test comparison operand order is wrong), `FUN_004ee1b0` (135 B, 2 diffs), `FUN_004653a0` (247 B, 8 diffs). New documented findings in `docs/MATCHING.md`:
+`src/match/fn_004a5ce0.c` — 0 masked diffs, byte 98.9%, NOT exact only because the prologue is `sub esp,0x38` vs oracle `sub esp,0x40` (frame 8 bytes small). A `_padlo[8]` at the struct start got close but the frame tool says 0 misplaced yet not exact — check whether pad placement moves fields (try 4/8/12 sizes at struct start, or pad AFTER `_padlo` interactions). Once exact, delete `build/match/masm/asm_004a5ce0.asm` scaffold handling per docs.
 
-- **Sequence-compare chains are separate if/else-if pairs** — the dead jump-over-else after each returning positive body is the signature.
-- **Truncating word store + dword-masked read = cast-pointer word write** on a uint local.
-- **Multiplication leaf order is fully canonicalised** — ~30 spellings all identical; the oracle's left-to-right order in `0x00409980` cannot come from any pure chain. Trigger unknown.
-- **Row-table base constants escape the scaling lea only when structurally outside the additive chain** — but the remaining evaluation-order inversion resisted all composites (`0x0046e920`).
-- **Comma-expression locals still spill at /Od** — the eax-resident clamp (`FUN_004653a0`) has no known clean-C shape.
+Key unlocks discovered this session (reusable!):
+- **Pre-pushed outer args**: `add esp,4` after a nested inner call means trailing constants belong to the OUTER call, pre-pushed right-to-left before the inner one-argument call: `OUTER(fmt, INNER(x), a, b, c, d)`.
+- Reversed inner branch polarity: oracle `jl` into the smaller-constant body wants `if (6 <= param_1) big else small` nesting.
+- Ghidra's same-value pointer temps in disjoint branches are ONE variable in the oracle.
 
-Priority targets:
+## Then: rows family (share FUN_004fb680/FUN_004a5ce0 patterns)
 
-1. `0x00462210` — 1,896 B, partial ~55% (menu dispatch)
-2. `0x0052c5d0` — 4,675 B network menu rows, 60.8%; `0x00510680` — 2,903 B, 60.1%; `0x0051ae30` — 2,645 B, 64.6%; `0x0052d820` — 2,721 B, 68.8%
-3. `0x0050cd80` — 10,352 B network session keys (biggest single prize)
-4. Near-exact partials to finish: `0x004b28a0` (0 masked diffs — needs the equality-operand-order trick), `0x004ee1b0` (2 diffs — jge-to-end threading), `0x004c32f0` done
-5. Multiplication-ordering family (`0x00409980`, `0x0046e920`, `0x0046dd90`): worth one focused investigation with `match.py probe` minimal repros of VC2's canonicalisation key — solving it unlocks several functions at once
+- `0x004ea070` (1,530 B menu rows), `0x005309c0` (1,496 B network rows), `0x004d8ab0` (1,765 B file rows), `0x00454f30` (1,641 B race rows), `0x004fc400` (2,288 B race rows)
+- `0x00423180` (2,495 B staff offer) — best bytes-per-diff starter
+- `0x0049de50` (7,127 B network key dispatch) — biggest single target
+- `python tools/match.py next --closest` for fresh rankings
 
-Remember: `match.py frame --solve` after zero masked diffs; delete redundant scaffolds; verify, refresh PROGRESS.html, commit and push.
+## Parked near-exact
+- `FUN_00412f40` — 98.9%, 1 masked diff (nested-ternary clamp shape)
+- `FUN_004b28a0` — canonicalisation blocker, 0 masked diffs but not EXACT
+
+## Environment reminders
+- Probing requires the hermes venv python (`C:\Users\alond\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe`) for capstone scripts; `python tools/match.py` works with plain python.
+- Write probe scripts as files in `build/tmp/`; shell quoting mangles them otherwise.
+- Never name a script `dis.py`/`inspect.py` in build/tmp — shadows stdlib.
+
+End of session: `python tools/match.py status --progress-html`, update PROGRESS.html + this file, `python tools/verify.py --fast`, commit and push.
