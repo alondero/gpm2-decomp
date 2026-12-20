@@ -1,4 +1,4 @@
-// MATCH: partial (masked 82.4%, 32 differ)
+// MATCH: partial (masked 87.1%, 27 differ)
 // Oracle function at virtual address 0x0047b800. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -88,17 +88,24 @@ int sprintf();
 void FUN_0047b800(void)
 
 {
+  struct {
+    char *slot0;
+    char *slot1;
+    char *slot2;
+  } s;
   undefined4 uVar1;
   int iVar2;
   char local_130 [300];
   
   if (DAT_00715090 == 0) {
     LoadStringA(DAT_006f7348,0x1f73,&DAT_006dace0,0xff);
+    s.slot0 = &DAT_006dace0;
     uVar1 = FUN_004a6370(*(undefined4 *)(&DAT_0067dc40 + (uint)DAT_0067dc25 * 4),
                          (&DAT_0067dc10)[DAT_0067dc25]);
-    sprintf(local_130,&DAT_006dace0,uVar1);
+    sprintf(local_130,s.slot0,uVar1);
     LoadStringA(DAT_006f7348,0x1ef1,&DAT_006dace0,0xff);
-    iVar2 = FUN_0044d760(DAT_006e932c,local_130,&DAT_006dace0,4);
+    s.slot1 = &DAT_006dace0;
+    iVar2 = FUN_0044d760(DAT_006e932c,local_130,s.slot1,4);
     if (iVar2 == 6) {
       FUN_00406e20(0);
       uVar1 = FUN_0044ff50(DAT_0069c99c + 0x14);
@@ -122,14 +129,15 @@ void FUN_0047b800(void)
       }
       LoadStringA(DAT_006f7348,0x1ef1,&DAT_006e8a00,0xff);
       LoadStringA(DAT_006f7348,0x1ef4,&DAT_006dace0,0xff);
-      FUN_0044d760(DAT_006e932c,&DAT_006dace0,&DAT_006e8a00,0);
+      s.slot2 = &DAT_006dace0;
+      FUN_0044d760(DAT_006e932c,s.slot2,&DAT_006e8a00,0);
     }
   }
   else if (DAT_00715090 == 1) {
     FUN_00406e20(0);
   }
-  else if (*(byte *)(DAT_00715090 + 0x67dc2e) != -1) {
-    DAT_0067dc25 = (char)DAT_00715090 - 2;
+  else if (*(byte *)(DAT_00715090 + 0x67dc2e) != 0xff) {
+    DAT_0067dc25 = DAT_00715090 - 2;
     FUN_0047b670();
     FUN_00407470();
   }

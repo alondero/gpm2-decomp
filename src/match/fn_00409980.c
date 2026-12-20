@@ -77,7 +77,7 @@ void FUN_00409980(int param_1,undefined4 param_2,undefined4 param_3,int param_4,
   f.local_44[0xb] = 0xe00;
   f.local_44[0xc] = 0xf00;
   f.palette = f.local_44;
-  f.local_8 = f.local_8 + (((param_1 << 0) * (param_5 * 1)) * param_4);
+  f.local_8 = f.local_8 + ((param_1 + sizeof(char) - 1) * param_5 * param_4);
   for (f.outer = 0; f.outer < param_5; f.outer = f.outer + 1) {
     for (f.inner = 0; f.inner < param_4; f.inner = f.inner + 1) {
       if ((*f.local_8 <= 6) && (*f.local_8 != 0)) {

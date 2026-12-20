@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.3%, 49 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00485790. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -72,59 +72,71 @@ int sprintf();
 void FUN_00485790(void)
 
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int local_78;
-  int local_74;
-  int local_70;
-  char local_68 [100];
+  struct frame {
+    char *slot2;
+    char *slot1;
+    char *slot0;
+    int y;
+    int height;
+    int x;
+    int width;
+    char local_68 [100];
+  } f;
   
-  local_74 = 0x44;
-  iVar1 = (int)*(short *)(_DAT_00645fcc * 0x606 + DAT_00638ba8);
-  local_70 = iVar1 + 0x14;
-  iVar2 = (int)*(short *)(_DAT_00645fcc * 0x606 + 2 + DAT_00638ba8);
-  local_78 = iVar2 + 0x14;
-  if (iVar1 + 0x82 >= 639) {
-    local_70 = 0x211;
+  f.width = 0x6e;
+  f.height = 0x44;
+  f.x = (int)*(short *)(_DAT_00645fcc * 0x606 + DAT_00638ba8) + 0x14;
+  f.y = (int)*(short *)(_DAT_00645fcc * 0x606 + 2 + DAT_00638ba8) + 0x14;
+  if (f.x + f.width >= 0x27f) {
+    f.x = 0x27f - f.width;
   }
-  if (iVar2 + 0x58 >= 410) {
-    local_78 = 0x156;
+  if (f.y + f.height >= 0x19a) {
+    f.y = 0x19a - f.height;
   }
   if (DAT_0066dc37 != '\x05') {
-    local_74 = 0x34;
+    f.height = f.height - 0x10;
   }
-  FUN_00409ad0(local_70,local_78,0x6e,local_74,0x700);
-  FUN_00407de0(local_70,local_78,local_70 + 0x6e,local_78 + local_74,10,10,0);
-  local_70 = local_70 + 3;
+  FUN_00409ad0(f.x,f.y,f.width,f.height,0x700);
+  FUN_00407de0(f.x,f.y,f.x + f.width,f.y + f.height,10,10,0);
+  f.x = f.x + 3;
+  if ((&DAT_0069eb3b)[*(short *)(_DAT_00645fcc * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == '\x01') {
+    DAT_006dd4f8 = 0x19;
+  }
+  else {
+    DAT_006dd4f8 = 0xa;
+  }
   if ((&DAT_0069eb3b)[*(short *)(_DAT_00645fcc * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == '\x01') {
     DAT_006dd4f8 = 0xdc;
   }
   else {
     DAT_006dd4f8 = 0xb;
   }
-  uVar3 = FUN_004087b0((int)*(short *)(_DAT_00645fcc * 0x606 + 0x22 + DAT_00638ba8),local_70,
-                       local_78 + 3,0);
-  FUN_004039a0(uVar3);
+  f.y = f.y + 3;
+  FUN_004039a0(FUN_004087b0((int)*(short *)(_DAT_00645fcc * 0x606 + 0x22 + DAT_00638ba8)),f.x,f.y,0);
+  f.y = f.y + 0x10;
   FUN_004039a0(&DAT_0069e0f0 +
                (uint)(byte)(&DAT_0069eb30)
                            [*(short *)(_DAT_00645fcc * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] * 0x14,
-               local_70,local_78 + 0x13,0);
+               f.x,f.y,0);
   LoadStringA(DAT_006f7348,0x25e6,&DAT_006dace0,0xff);
-  uVar3 = FUN_00527180(_DAT_00645fcc);
-  sprintf(local_68,&DAT_006dace0,uVar3);
-  FUN_004039a0(local_68,local_70,local_78 + 0x23,0);
+  f.slot0 = &DAT_006dace0;
+  sprintf(f.local_68,f.slot0,FUN_00527180(_DAT_00645fcc));
+  f.y = f.y + 0x10;
+  FUN_004039a0(f.local_68,f.x,f.y,0);
   if (DAT_0066dc37 == '\x05') {
     if (((*(short *)(_DAT_00645fcc * 0x606 + 6 + DAT_00638ba8) == 0x84) ||
         (*(short *)(_DAT_00645fcc * 0x606 + 6 + DAT_00638ba8) == 0x85)) ||
        (*(short *)(_DAT_00645fcc * 0x606 + 6 + DAT_00638ba8) == 0x86)) {
       LoadStringA(DAT_006f7348,0x3b99,&DAT_006dace0,0xff);
-      sprintf(local_68,&DAT_006dace0);
+      f.slot1 = &DAT_006dace0;
+      sprintf(f.local_68,f.slot1);
     }
     else {
       LoadStringA(DAT_006f7348,0x25e7,&DAT_006dace0,0xff);
-      sprintf(local_68,&DAT_006dace0,*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8) + 1);
+      f.slot2 = &DAT_006dace0;
+      sprintf(f.local_68,f.slot2,*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8) + 1);
     }
-    FUN_004039a0(local_68,local_70,local_78 + 0x33,0);
+    f.y = f.y + 0x10;
+    FUN_004039a0(f.local_68,f.x,f.y,0);
   }
 }

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 97.6%, 4 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00520490. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -49,46 +49,50 @@ extern unsigned int DAT_00638ba8;
 void FUN_00520490(undefined4 param_1,int param_2)
 
 {
-  int bVar1;
-  int local_80;
-  int aiStack_7c [5];
-  int aiStack_68 [5];
-  int aiStack_54 [5];
-  int aiStack_40 [5];
-  int aiStack_2c [5];
-  int aiStack_18 [5];
+#pragma pack(push, 1)
+  struct {
+    int bVar1;
+    int local_80;
+    int aiStack_7c [5];
+    int aiStack_68 [5];
+    int aiStack_54 [5];
+    int aiStack_40 [5];
+    int aiStack_2c [5];
+    int aiStack_18 [5];
+  } _f;
+#pragma pack(pop)
   
-  for (local_80 = 0; local_80 < 5; local_80 = local_80 + 1) {
-    aiStack_7c[local_80] = 0;
-    aiStack_68[local_80] = 0;
-    aiStack_54[local_80] = 0;
-    aiStack_40[local_80] = 0;
-    aiStack_2c[local_80] = 0;
-    aiStack_18[local_80] = 0;
+  for (_f.local_80 = 0; _f.local_80 < 5; _f.local_80 = _f.local_80 + 1) {
+    _f.aiStack_7c[_f.local_80] = 0;
+    _f.aiStack_68[_f.local_80] = 0;
+    _f.aiStack_54[_f.local_80] = 0;
+    _f.aiStack_40[_f.local_80] = 0;
+    _f.aiStack_2c[_f.local_80] = 0;
+    _f.aiStack_18[_f.local_80] = 0;
   }
-  for (local_80 = 0; local_80 < 0x118; local_80 = local_80 + 1) {
-    if (('\0' < *(byte *)(local_80 * 1 + param_2 * 0x606 + 0x19a + DAT_00638ba8)) &&
-       ('\0' < *(byte *)(local_80 * 1 + param_2 * 0x606 + 0x82 + DAT_00638ba8))) {
-      bVar1 = *(byte *)(local_80 * 1 + param_2 * 0x606 + 0x3ca + DAT_00638ba8);
-      aiStack_7c[bVar1] =
-           aiStack_7c[bVar1] + (int)*(byte *)(local_80 * 1 + param_2 * 0x606 + 0x19a + DAT_00638ba8);
-      aiStack_54[bVar1] = aiStack_54[bVar1] + 1;
-      bVar1 = *(byte *)(local_80 * 1 + param_2 * 0x606 + 0x2b2 + DAT_00638ba8);
-      aiStack_68[bVar1] =
-           aiStack_68[bVar1] + (int)*(byte *)(local_80 * 1 + param_2 * 0x606 + 0x82 + DAT_00638ba8);
-      aiStack_40[bVar1] = aiStack_40[bVar1] + 1;
+  for (_f.local_80 = 0; _f.local_80 < 0x118; _f.local_80 = _f.local_80 + 1) {
+    if (('\0' < *(byte *)(_f.local_80 * 1 + param_2 * 0x606 + 0x19a + DAT_00638ba8)) &&
+       ('\0' < *(byte *)(_f.local_80 * 1 + param_2 * 0x606 + 0x82 + DAT_00638ba8))) {
+      _f.bVar1 = *(byte *)(_f.local_80 * 1 + param_2 * 0x606 + 0x3ca + DAT_00638ba8);
+      _f.aiStack_7c[_f.bVar1] =
+           _f.aiStack_7c[_f.bVar1] + (int)*(byte *)((char *)(param_2 * 0x606 + DAT_00638ba8 + 0x19a) + _f.local_80);
+      _f.aiStack_54[_f.bVar1] = _f.aiStack_54[_f.bVar1] + 1;
+      _f.bVar1 = *(byte *)(_f.local_80 * 1 + param_2 * 0x606 + 0x2b2 + DAT_00638ba8);
+      _f.aiStack_68[_f.bVar1] =
+           _f.aiStack_68[_f.bVar1] + (int)*(byte *)((char *)(param_2 * 0x606 + DAT_00638ba8 + 0x82) + _f.local_80);
+      _f.aiStack_40[_f.bVar1] = _f.aiStack_40[_f.bVar1] + 1;
     }
   }
-  for (local_80 = 0; local_80 < 5; local_80 = local_80 + 1) {
-    if (0 < aiStack_54[local_80]) {
-      aiStack_2c[local_80] = aiStack_7c[local_80] / aiStack_54[local_80];
+  for (_f.local_80 = 0; _f.local_80 < 5; _f.local_80 = _f.local_80 + 1) {
+    if (0 < _f.aiStack_54[_f.local_80]) {
+      _f.aiStack_2c[_f.local_80] = _f.aiStack_7c[_f.local_80] / _f.aiStack_54[_f.local_80];
     }
-    if (0 < aiStack_40[local_80]) {
-      aiStack_18[local_80] = aiStack_68[local_80] / aiStack_40[local_80];
+    if (0 < _f.aiStack_40[_f.local_80]) {
+      _f.aiStack_18[_f.local_80] = _f.aiStack_68[_f.local_80] / _f.aiStack_40[_f.local_80];
     }
   }
-  for (local_80 = 0x109; local_80 < 0x10e; local_80 = local_80 + 1) {
-    *(undefined1 *)(local_80 * 1 + param_2 * 0x606 + 0x2b2 + DAT_00638ba8) = aiStack_18[local_80 - 0x109];
-    *(undefined1 *)(local_80 * 1 + param_2 * 0x606 + 0x3ca + DAT_00638ba8) = aiStack_2c[local_80 - 0x109];
+  for (_f.local_80 = 0x109; _f.local_80 < 0x10e; _f.local_80 = _f.local_80 + 1) {
+    *(undefined1 *)(_f.local_80 * 1 + param_2 * 0x606 + 0x2b2 + DAT_00638ba8) = _f.aiStack_18[_f.local_80 - 0x109];
+    *(undefined1 *)(_f.local_80 * 1 + param_2 * 0x606 + 0x3ca + DAT_00638ba8) = _f.aiStack_2c[_f.local_80 - 0x109];
   }
 }

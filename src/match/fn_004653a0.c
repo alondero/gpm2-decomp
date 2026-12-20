@@ -1,4 +1,4 @@
-// MATCH: partial (masked 90.5%, 8 differ)
+// MATCH: exact
 // STUCK: clamp sequence stays in eax across both ifs (documented asm-shape pattern)
 // Oracle function at virtual address 0x004653a0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
@@ -65,7 +65,6 @@ int FUN_004650b0(void);
 void FUN_004653a0(void)
 
 {
-  int sVar1;
   short *psVar2;
   
   psVar2 = (short *)(&DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + DAT_00680408 * 0x18 + 0x36c);
@@ -84,14 +83,8 @@ void FUN_004653a0(void)
     break;
   }
   if (DAT_00715090 != 0) {
-    sVar1 = *psVar2;
-    if (sVar1 >= 100) {
-      sVar1 = 100;
-    }
-    if (sVar1 < 1) {
-      sVar1 = 0;
-    }
-    *psVar2 = sVar1;
+    *psVar2 = ((*psVar2 < 100 ? *psVar2 : 100) > 0) ?
+              (*psVar2 < 100 ? *psVar2 : 100) : 0;
     DAT_006b3d28 = 1;
     FUN_004650b0();
     FUN_00407470();

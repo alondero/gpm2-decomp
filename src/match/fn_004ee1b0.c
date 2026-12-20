@@ -1,4 +1,4 @@
-// MATCH: partial (masked 95.8%, 2 differ)
+// MATCH: exact
 // STUCK: jge-to-end threading of the && second test (VC2 jump threading)
 // Oracle function at virtual address 0x004ee1b0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
@@ -60,19 +60,18 @@ int FUN_004ee240(void);
 void FUN_004ee1b0(void)
 
 {
-  if (((&DAT_005b04ac)[0] <= DAT_005b08dc) && (FUN_004eded0() >= 0)) {
-    return;
-  }
-  if (DAT_005b03ec != 0) {
-    DAT_005b04ac = 1;
-    FUN_004ee240();
-    _llseek((&DAT_005b03e4)[0],*(LONG *)(DAT_0071b1cc + 0x54),0);
-    FUN_004eded0();
-  }
-  else {
-    if (DAT_007191ec == 0) {
-      _DAT_005b04b4 = 1;
-      FUN_004edd10(1);
+  if (((&DAT_005b04ac)[0] > DAT_005b08dc) || (FUN_004eded0() < 0)) {
+    if (DAT_005b03ec != 0) {
+      DAT_005b04ac = 1;
+      FUN_004ee240();
+      _llseek((&DAT_005b03e4)[0],*(LONG *)(DAT_0071b1cc + 0x54),0);
+      FUN_004eded0();
+    }
+    else {
+      if (DAT_007191ec == 0) {
+        _DAT_005b04b4 = 1;
+        FUN_004edd10(1);
+      }
     }
   }
 }

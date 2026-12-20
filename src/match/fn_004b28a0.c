@@ -96,7 +96,7 @@ undefined4 FUN_004b28a0(LPCSTR param_1,LPCSTR param_2)
         _lclose(s.local_1c);
         return 1;
       }
-    } while ((s.local_24 & 0xffff) == (s.local_18 & 0xffff));
+    } while (((&s.local_24)[0] & 0xffff) == (s.local_18 & 0xffff));
     _lclose(s.local_8);
     _lclose(s.local_1c);
     return 1;

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 85.5%, 46 differ)
+// MATCH: partial (masked 93.4%, 18 differ)
 // Oracle function at virtual address 0x00415b20. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -50,6 +50,7 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
+extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern int DAT_0069c998;
 extern char DAT_0069ec20;
@@ -71,11 +72,11 @@ int FUN_005022a0(int param_1, int param_2, int param_3);
 void FUN_00415b20(void)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
+  int first;
+  int second;
   
-  if (DAT_00715090 == 0) {
+  switch(DAT_00715090) {
+  case 0:
     if (DAT_006b7588 == DAT_0069c998) {
       FUN_00406e20(0);
       if (DAT_0057b2ee != 0) {
@@ -85,48 +86,55 @@ void FUN_00415b20(void)
     else {
       DAT_006b3d28 = 1;
       FUN_00406e20(4);
-      uVar1 = *(undefined4 *)(&DAT_0069ec20 + DAT_0069c998 * 4 + DAT_006dc7e0 * 0xe78);
+      first = *(undefined4 *)(&DAT_0069ec20 + DAT_0069c998 * 4 + DAT_006dc7e0 * 0xe78);
       *(undefined4 *)(&DAT_0069ec20 + DAT_0069c998 * 4 + DAT_006dc7e0 * 0xe78) =
            *(undefined4 *)(&DAT_0069ec20 + (uint)DAT_006b7588 * 4 + DAT_006dc7e0 * 0xe78);
-      *(undefined4 *)(&DAT_0069ec20 + (uint)DAT_006b7588 * 4 + DAT_006dc7e0 * 0xe78) = uVar1;
-      iVar3 = FUN_004417d0((int)DAT_006dc7e0,DAT_006b7588);
-      iVar3 = iVar3 + -1;
-      iVar2 = FUN_004417d0((int)DAT_006dc7e0,DAT_0069c998);
-      iVar2 = iVar2 + -1;
-      (&DAT_006adb22)[iVar2 * 0xae] = DAT_006b7588;
-      (&DAT_006adb22)[iVar3 * 0xae] = (undefined1)DAT_0069c998;
+      *(undefined4 *)(&DAT_0069ec20 + (uint)DAT_006b7588 * 4 + DAT_006dc7e0 * 0xe78) = first;
+      first = FUN_004417d0((int)DAT_006dc7e0,DAT_006b7588) + -1;
+      second = FUN_004417d0((int)DAT_006dc7e0,DAT_0069c998) + -1;
+      (&DAT_006adb22)[second * 0xae] = DAT_006b7588;
+      (&DAT_006adb22)[first * 0xae] = (undefined1)DAT_0069c998;
       if ((int)(uint)DAT_006b7588 < (int)DAT_0069c998) {
-        if ((char)(&DAT_006adb36)[iVar2 * 0xae] < '\x04') {
-          (&DAT_006adb36)[iVar2 * 0xae] = (&DAT_006adb36)[iVar2 * 0xae] + '\x01';
+        if ((char)(&DAT_006adb36)[second * 0xae] < '\x04') {
+          (&DAT_006adb36)[second * 0xae]++;
+
         }
-        if ('\0' < (char)(&DAT_006adb36)[iVar3 * 0xae]) {
-          ((&DAT_006adb36)[iVar3 * 0xae])--;
+        if ('\0' < (char)(&DAT_006adb36)[first * 0xae]) {
+          ((&DAT_006adb36)[first * 0xae])--;
         }
       }
       else {
-        if ((char)(&DAT_006adb36)[iVar3 * 0xae] < '\x04') {
-          (&DAT_006adb36)[iVar3 * 0xae] = (&DAT_006adb36)[iVar3 * 0xae] + '\x01';
+        if ((char)(&DAT_006adb36)[first * 0xae] < '\x04') {
+          (&DAT_006adb36)[first * 0xae]++;
+
         }
-        if ('\0' < (char)(&DAT_006adb36)[iVar2 * 0xae]) {
-          ((&DAT_006adb36)[iVar2 * 0xae])--;
+        if ('\0' < (char)(&DAT_006adb36)[second * 0xae]) {
+          ((&DAT_006adb36)[second * 0xae])--;
         }
       }
-      if (((char)(&DAT_006adb36)[iVar3 * 0xae] < '\0') ||
-         ('\n' < (char)(&DAT_006adb36)[iVar3 * 0xae])) {
-        (&DAT_006adb36)[iVar3 * 0xae] = 0;
+      if (((char)(&DAT_006adb36)[first * 0xae] < '\0') ||
+         ('\n' < (char)(&DAT_006adb36)[first * 0xae])) {
+        (&DAT_006adb36)[first * 0xae] = 0;
       }
-      else if ('\x04' < (char)(&DAT_006adb36)[iVar3 * 0xae]) {
-        (&DAT_006adb36)[iVar3 * 0xae] = 4;
+      else if ('\x04' < (char)(&DAT_006adb36)[first * 0xae]) {
+        (&DAT_006adb36)[first * 0xae] = 4;
       }
-      FUN_005022a0(iVar3,0xb,1);
-      FUN_005022a0(iVar2,0xb,0xffffffff);
+      if (DAT_0057b2ee != 0) {
+        if (DAT_0057b2e6 == 0) {
+        }
+      }
+      FUN_005022a0(first,0xb,1);
+      FUN_005022a0(second,0xb,0xffffffff);
       FUN_0042b430();
       FUN_0044ea90(0);
     }
-  }
-  else if ((DAT_00715090 != 3) || ((iVar3 = FUN_004417d0((int)DAT_006dc7e0,2), iVar3 + 0) != 0)) {
-    DAT_006b7588 = (char)DAT_00715090 - 1;
-    FUN_004159b0();
-    FUN_00407470();
+    break;
+  default:
+    if ((DAT_00715090 != 3) || (FUN_004417d0((int)DAT_006dc7e0,2) != 0)) {
+      DAT_006b7588 = (char)DAT_00715090 - 1;
+      FUN_004159b0();
+      FUN_00407470();
+    }
+    break;
   }
 }

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 52.6%, 34 differ)
+// MATCH: partial (masked 71.7%, 18 differ)
 // Oracle function at virtual address 0x0046e410. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -51,23 +51,25 @@ extern unsigned char DAT_006b2250;
 int FUN_0046e410(int param_1,int param_2)
 
 {
-  int local_18;
-  int local_14;
-  int local_c;
+  struct {
+    int local_18;
+    int local_14;
+    int local_c;
+  } s;
   
-  local_14 = 0;
-  local_18 = 0x7fff;
-  for (local_c = 0; local_c < *(char *)((int)&DAT_0069ced4 + param_2); local_c = local_c + 1) {
+  s.local_14 = 0;
+  s.local_18 = 0x7fff;
+  for (s.local_c = 0; s.local_c < *(char *)((int)&DAT_0069ced4 + param_2); s.local_c = s.local_c + 1) {
     if (*(int *)(&DAT_006b2250 +
                 (param_2 * 0x10 +
-                (uint)(byte)(&DAT_0069f16c)[local_c + param_2 * 0x10 + param_1 * 0xe78]) * 6) <
-        local_18) {
-      local_14 = local_c;
-      local_18 = *(int *)(&DAT_006b2250 +
+                (uint)(byte)(&DAT_0069f16c)[s.local_c * 1 + param_2 * 0x10 + param_1 * 0xe78]) * 6) <
+        s.local_18) {
+      s.local_14 = s.local_c;
+      s.local_18 = *(int *)(&DAT_006b2250 +
                          (param_2 * 0x10 +
-                         (uint)(byte)(&DAT_0069f16c)[local_c + param_2 * 0x10 + param_1 * 0xe78]) *
+                         (uint)(byte)(&DAT_0069f16c)[s.local_c * 1 + param_2 * param_1 + 0x10 * 0xe78]) *
                          6);
     }
   }
-  return local_14;
+  return s.local_14;
 }
