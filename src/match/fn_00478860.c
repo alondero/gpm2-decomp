@@ -104,8 +104,8 @@ void FUN_00478860(void)
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x17ed,&DAT_006dace0,0xff);
   s.slot0 = &DAT_006dace0;
-  iVar1 = FUN_004039a0(s.slot0,0x28,0x32,4) + 10;
-  FUN_004039a0(local_d0,iVar1,0x32,6);
+  local_d8 = FUN_004039a0(s.slot0,0x28,0x32,4) + 10;
+  FUN_004039a0(local_d0,local_d8,0x32,6);
   DAT_006dd4f8 = 0xdc;
   if ((&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + DAT_0069c998] == 'd') {
     LoadStringA(DAT_006f7348,0x26c5,&DAT_006dace0,0xff);
