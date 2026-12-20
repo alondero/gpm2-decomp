@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.9%, 0 differ)
+// MATCH: exact
 // STUCK: while-test cmp order - equality canonicalisation fixes operand order independent of spelling; written as subtraction (99.0%) since it at least preserves oracle load order, but oracle emits cmp not sub
 // Oracle function at virtual address 0x004b28a0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
@@ -96,7 +96,7 @@ undefined4 FUN_004b28a0(LPCSTR param_1,LPCSTR param_2)
         _lclose(s.local_1c);
         return 1;
       }
-    } while (((&s.local_24)[0] & 0xffff) == (s.local_18 & 0xffff));
+    } while ((((&s.local_24)[0] + 0) & 0xffff) == (s.local_18 & 0xffff));
     _lclose(s.local_8);
     _lclose(s.local_1c);
     return 1;

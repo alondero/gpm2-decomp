@@ -381,6 +381,38 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   object expression directly rather than caching it in a local. Caching changes
   stack layout and suppresses the oracle's duplicate object loads. Unlocked
   `FUN_00508130`.
+- **Operand signedness controls the accumulation add shape**. `acc = acc + product`
+  emits direct memory add (`add [acc], eax`) when the product is signed int, but
+  load-add-store (`add eax, [acc]; mov [acc], eax`) when any factor is unsigned.
+  Match the oracle by choosing `*(int *)` vs `*(uint *)` on the loads; the emitted
+  multiplication is identical either way. Unlocked the three signed cases of
+  `FUN_0041e0c0` and the inverse (uint for load-add-store) in `FUN_004134c0`.
+- **Zero-composited reassociation controls additive evaluation order**. When the
+  oracle evaluates a small additive term before a multiplication chain, write the
+  reassociated form with a zero-composite on the small term:
+  `inner + 6 + 0 - rank + rank * 0xaf` evaluates `inner+6` first in eax and the
+  chain second in ecx/edx, with no extra instructions. Advanced `FUN_004134c0`
+  from 30 to 3 masked diffs.
+- **Parenthesised additive grouping controls memory-operand folding**. When the
+  oracle merges one scaled term into the indexed memory operand and folds another
+  multiplication into a final `lea`, grouping the first terms as a subexpression
+  (`(a * 0xe78 + b * 2) + c * 0x18`) can reproduce the exact shape where flat
+  written order cannot. Unlocked `FUN_00475ec0`.
+- **Dead-copy locals are real frame occupants**. A write-only copy assignment
+  (`s.copy = s.iVar4;`) that Ghidra drops as dead can be required to reproduce the
+  oracle frame size and slot layout. Check unexplained frame-size gaps for
+  one-write-zero-read slots. Unlocked `FUN_0044a590`.
+- **Arguments written relative to base locals**. When the oracle pushes
+  `kk + 0xa0` where Ghidra wrote the algebraically equal literal `0x122`, or
+  reuses `iVar1 + 0x10` instead of recomputing `cache * 0x14 + 0x92`, write the
+  oracle's relative form — the compiler does not fold or reuse across locals.
+  Unlocked `FUN_00475ec0`.
+- **Multiplication operand order for mem*mem pairs is fully canonicalised** — an
+  open problem. VC2 always evaluates the short/movsx operand first and uses the
+  memory form of `imul` when either operand is a plain memory expression, in both
+  written orders, with zero-composites, casts, `* 1`/`sizeof` folds, and
+  parenthesisation. No known spelling produces the oracle's dword-first
+  register-form order; affects `FUN_00409980` and `FUN_0041e0c0` case 6.
 - **Memory+memory addition operand order is canonicalised**, not written-order
   controlled: VC2 picks the same load/add arrangement regardless of how the sum
   is written, and `(x + 0)` composites do not override it. Declaring the operand
