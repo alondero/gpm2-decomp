@@ -495,6 +495,13 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   jumps into a chain of `cmp`/`je` at the end of the region, write `switch`
   with a trailing `break` in `default`; the hidden copy is the compiler-owned
   switch temporary and enlarges the frame. Unlocked `FUN_004fa5e0`.
+- **Consecutive-range `case` labels compile to range tests, not equality
+  chains.** When the oracle's compare chain is `cmp slot,low` / `jl` /
+  `cmp slot,high` / `jle`, the source is a `switch` whose cases span the
+  consecutive integers `low..high` sharing one body; Ghidra renders it as an
+  `(x >= low) && (x <= high)` if/else. Write the `switch` with one `case` per
+  integer and let the empty-body polarity follow the oracle's jump layout.
+  Unlocked `FUN_004e0fa0`.
 - **Call results consumed once can be written without any local**. When the
   oracle keeps a call result in `eax` straight into the next expression
   (byte-store truncation, scaled arithmetic, nested call argument), do not

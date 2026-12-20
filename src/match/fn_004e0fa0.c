@@ -1,4 +1,4 @@
-// MATCH: partial (masked 84.9%, 22 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004e0fa0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -64,49 +64,54 @@ FUN_004e0fa0(LPCSTR param_1,undefined4 param_2,undefined4 param_3,undefined4 par
             undefined4 param_5)
 
 {
-  undefined4 uVar1;
-  char local_78 [100];
-  char *local_14;
-  UINT local_10;
-  int local_c;
-  HFILE local_8;
+  char gg [100];
+  char *ww;
+  UINT jj;
+  int mm;
+  HFILE pp;
   
-  if ((DAT_005c80fa >= 0x25) && (0x27 >= DAT_005c80fa)) {
+  switch (DAT_005c80fa) {
+  case 0x25:
+  case 0x26:
+  case 0x27:
     DAT_005c8100 = 0;
-  }
-  else {
+    break;
+  default:
     FUN_00403340(param_1,&DAT_005c8100,5000);
-    local_8 = _lopen(param_1,0);
-    if (local_8 == -1) {
-      strcpy(local_78,&DAT_00715008);
-      strcat(local_78,param_1);
-      local_8 = _lopen(local_78,0);
-      if (local_8 == -1) {
+    pp = _lopen(param_1,0);
+    if (pp == -1) {
+      strcpy(gg,&DAT_00715008);
+      strcat(gg,param_1);
+      pp = _lopen(gg,0);
+      if (pp == -1) {
         return 0;
       }
     }
-    local_10 = _lread(local_8,&DAT_005c8100,5000);
-    _lclose(local_8);
-    local_14 = &DAT_005c8100;
-    for (local_c = 0; local_c < ((int)local_10 + 0); local_c = local_c + 1) {
-      if (*local_14 == '\r') {
-        *local_14 = ' ';
+    jj = _lread(pp,&DAT_005c8100,5000);
+    _lclose(pp);
+    ww = &DAT_005c8100;
+    for (mm = 0; mm < ((int)jj + 0); mm = mm + 1) {
+      if (*ww == '\r') {
+        *ww++ = ' ';
       }
-      else if (*local_14 == '\n') {
-        *local_14 = '~';
+      else if (*ww == '\n') {
+        *ww++ = '~';
       }
-      else if (*local_14 == '\x1a') break;
-      local_14 = 1 + local_14;
+      else if (*ww == '\x1a') break;
+      else ww++;
     }
-    *local_14 = '\0';
+    *ww = '\0';
+    break;
   }
-  if ((DAT_005c80fa >= 0x25) && (0x28 >= DAT_005c80fa)) {
-  }
-  else {
-    *(uint *)(&DAT_00716122 + (&DAT_006dc7e0)[0] * 4) =
-         *(uint *)(&DAT_00716122 + DAT_006dc7e0 * 4) | 1 << (DAT_005c80fa - 0x14 & 0x1f);
+  switch (DAT_005c80fa) {
+  case 0x25:
+  case 0x26:
+  case 0x27:
+  case 0x28:
+    break;
+  default:
+    *(uint *)(&DAT_00716122 + DAT_006dc7e0 * 4) |= 1 << (DAT_005c80fa - 0x14);
   }
   FUN_004e1190(&DAT_005c8100);
-  uVar1 = FUN_00406de0(&DAT_005c8100,param_2,param_3,param_4,param_5);
-  return uVar1;
+  return FUN_00406de0(&DAT_005c8100,param_2,param_3,param_4,param_5);
 }
