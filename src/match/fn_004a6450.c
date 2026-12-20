@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.6%, 19 differ)
+// MATCH: partial (masked 90.3%, 14 differ)
 // Oracle function at virtual address 0x004a6450. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -68,36 +68,45 @@ int strlen();
 void FUN_004a6450(char param_1,char *param_2,char *param_3,undefined4 param_4)
 
 {
-  size_t sVar1;
-  uint uVar2;
-  byte local_28;
-  char local_24 [20];
-  void *local_10;
-  undefined1 local_c;
-  byte local_8;
+  struct {
+    char count;
+    byte padC1;
+    byte padC2;
+    byte padC3;
+    char buf[20];
+    void *scan;
+    byte zero;
+    byte padB1;
+    byte padB2;
+    byte padB3;
+    byte len;
+    byte padA1;
+    byte padA2;
+    byte padA3;
+  } s;
   
-  local_10 = memchr(local_24,0,100);
-  local_c = 0;
-  sprintf(local_24,&DAT_00718b64,param_4);
-  sVar1 = strlen(local_24);
-  local_28 = (byte)sVar1;
-  uVar2 = (int)((sVar1 & 0xff) - 1) / 3;
-  local_8 = (byte)uVar2;
-  if (local_8 != 0) {
-    local_24[(sVar1 & 0xff) + (uVar2 & 0xff)] = '\0';
-    while (local_8 != 0) {
-      local_24[(uint)(local_28 - 1) + (uint)local_8] = local_24[(local_28 - 1)];
-      local_24[(uint)(local_28 - 2) + (uint)local_8] = local_24[(local_28 - 2)];
-      local_28 = local_28 - 3;
-      local_24[(uint)local_28 + (uint)local_8] = local_24[local_28];
-      (local_8)--;
-      local_24[(uint)local_28 + (uint)local_8] = ',';
+  s.scan = memchr(s.buf,0,100);
+  s.zero = 0;
+  sprintf(s.buf,&DAT_00718b64,param_4);
+  s.len = (byte)strlen(s.buf);
+  s.count = (byte)((s.len - 1) / 3);
+  if (0 < s.count) {
+    s.buf[(uint)s.len + (uint)s.count] = '\0';
+    while (0 < s.count) {
+      s.len--;
+      s.buf[(uint)s.len + (uint)s.count] = s.buf[s.len];
+      s.len--;
+      s.buf[(uint)s.len + (uint)s.count] = s.buf[s.len];
+      s.len--;
+      s.buf[(uint)s.len + (uint)s.count] = s.buf[s.len];
+      s.count--;
+      s.buf[(uint)s.len + (uint)s.count] = ',';
     }
   }
   if (*param_3 == '~') {
-    strcpy(param_2,local_24);
+    strcpy(param_2,s.buf);
   }
   else {
-    sprintf(param_2,s__s_c_s_00718b68,param_3,(int)param_1,local_24);
+    sprintf(param_2,s__s_c_s_00718b68,param_3,(int)param_1,s.buf);
   }
 }

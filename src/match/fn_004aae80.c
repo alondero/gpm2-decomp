@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.5%, 19 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004aae80. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -66,51 +66,53 @@ undefined4 FUN_004c32f0(int param_1,int param_2,int param_3,int param_4,int para
 void FUN_004aae80(void)
 
 {
-  int iVar2;
-  undefined1 local_ec [28];
-  int local_d0;
-  int local_cc;
-  int local_c8 [39];
-  undefined4 local_2c [2];
-  short local_24;
-  short local_22;
-  short local_20;
-  int local_10;
-  int local_c;
-  int local_8;
+  struct {
+    byte ec[28];
+    int d0;
+    int cc;
+    int arr[39];
+    undefined4 a2c[2];
+    short s24;
+    short s22;
+    short s20;
+    byte pad[12];
+    int local_10;
+    int local_c;
+    int local_8;
+  } f;
   
-  *(_copy_26 *)(local_2c) = *(_copy_26 *)((undefined4 *)FUN_004aad90(local_ec));
-  local_10 = (int)DAT_006b1fac;
-  local_8 = 0;
-  for (local_d0 = 0; local_d0 < DAT_006b1fac; local_d0 = local_d0 + 1) {
-    iVar2 = FUN_004c32f0(0,(int)(short)(&DAT_006b1ca8)[local_d0 * 0xd],
-                         (int)(short)(&DAT_006b1caa)[local_d0 * 0xd],
-                         (int)(short)(&DAT_006b1cac)[local_d0 * 0xd],0,(int)local_24,(int)local_22,
-                         (int)local_20);
-    if (iVar2 != 0) {
-      local_8 = local_8 + 1;
+  *(_copy_26 *)(f.a2c) = *(_copy_26 *)((undefined4 *)FUN_004aad90(f.ec));
+  f.local_10 = (int)DAT_006b1fac;
+  f.local_8 = 0;
+  for (f.d0 = 0; 0 + (int)DAT_006b1fac > f.d0; f.d0++) {
+    if (FUN_004c32f0(0,(int)(short)(&DAT_006b1ca8)[f.d0 * 0xd],
+                     (int)(short)(&DAT_006b1caa)[f.d0 * 0xd],
+                     (int)(short)(&DAT_006b1cac)[f.d0 * 0xd],0,(int)f.s24,(int)f.s22,
+                     (int)f.s20) != 0) {
+      f.local_8++;
     }
   }
-  if (local_8 <= 3) {
-    for (local_d0 = 0; local_d0 < (local_8 + 0); local_d0 = local_d0 + 1) {
-      local_c8[local_d0] = local_10 - (local_8 - local_d0);
+  if (3 < f.local_8) {
+    for (f.d0 = 0; f.d0 < f.local_8; f.d0++) {
+      f.arr[f.d0 + 3] = f.local_10 - (f.local_8 - f.d0);
     }
+    f.arr[0] = f.local_10 - 3;
+    f.arr[1] = f.local_10 - 2;
+    f.arr[2] = f.local_10 - 1;
   }
   else {
-    for (local_d0 = 0; local_d0 < local_8; local_d0 = local_d0 + 1) {
-      local_c8[local_d0 + 3] = local_10 - (local_8 - local_d0);
+    for (f.d0 = 0; f.d0 < f.local_8; f.d0++) {
+      f.arr[f.d0] = f.local_10 - (f.local_8 - f.d0);
     }
-    local_c8[0] = local_10 + -3;
-    local_c8[1] = local_10 + -2;
-    local_c8[2] = local_10 + -1;
   }
-  for (local_cc = 0; local_cc < local_8; local_cc = local_cc + 1) {
-    local_c = (int)(short)(&DAT_006b1ca0)[local_c8[local_cc] * 0xd];
-    if (local_cc < 3) {
+  for (f.cc = 0; f.cc + 0 < f.local_8; f.cc++) {
+    f.d0 = f.arr[f.cc];
+    f.local_c = (int)(short)(&DAT_006b1ca0)[f.d0 * 0xd];
+    if (f.cc < 3) {
       (DAT_006b1fac)--;
-      *(undefined2 *)(&DAT_006b1cb0 + local_c8[local_cc] * 0x1a) = 0;
-      *(char *)(local_c * 0x606 + 0x514 + DAT_00638ba8) =
-           *(byte *)(local_c * 0x606 + 0x514 + DAT_00638ba8) + '\x14';
+      *(undefined2 *)(&DAT_006b1cb0 + f.d0 * 0x1a) = 0;
+      *(char *)(f.local_c * 0x606 + 0x514 + DAT_00638ba8) =
+           *(byte *)(f.local_c * 0x606 + 0x514 + DAT_00638ba8) + '\x14';
     }
   }
 }

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 87.4%, 19 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00414700. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -64,45 +64,43 @@ int strcpy();
 void FUN_00414700(undefined4 param_1,int param_2,int param_3)
 
 {
-  int iVar1;
-  char *pcVar2;
-  short iVar3;
-  char local_d4 [200];
-  int local_c;
-  int local_8;
+  struct {
+    int ff;
+    int first;
+    int iVar1;
+    int iVar1c;
+    char buf[200];
+    int local_c;
+    int local_8;
+  } s;
   
-  local_8 = FUN_004417d0(param_1,param_2);
-  local_8 = local_8 + -1;
-  iVar1 = *(int *)(&DAT_00692f7c + (param_2 + 4) * 0x40) + 3;
-  local_c = (int)DAT_006dd4f8;
+  s.first = FUN_004417d0(param_1,param_2) - 1;
+  s.iVar1 = *(int *)(&DAT_00692f7c + (param_2 + 4) * 0x40) + 3;
+  s.iVar1c = s.iVar1;
+  s.local_c = (int)DAT_006dd4f8;
+  s.local_8 = s.first;
   if (param_3 != 0) {
-    FUN_0049d850(iVar1,0x192,100,0x10);
+    FUN_0049d850(s.iVar1c,0x192,100,0x10);
   }
   DAT_006dd4f8 = 0xb;
-  local_8 = 0xffffffff;
-  local_8 = FUN_0042ae80(param_1,param_2);
-  if (local_8 == -1) {
+  s.local_8 = 0xffffffff;
+  s.local_8 = FUN_0042ae80(param_1,param_2);
+  if (s.local_8 == -1) {
     LoadStringA(DAT_006f7348,0x21ff,&DAT_006e8a00,0xff);
-    FUN_004039a0(&DAT_006e8a00,iVar1,0x192,0);
+    s.ff = (int)&DAT_006e8a00;
+    FUN_004039a0(s.ff,s.iVar1c,0x192,0);
   }
   else {
-    iVar3 = 0x20;
-    pcVar2 = (char *)FUN_004087b0(local_8);
-    pcVar2 = strchr(pcVar2,iVar3);
-    if (pcVar2 == (char *)0x0) {
-      pcVar2 = (char *)FUN_004087b0(local_8);
-      strcpy(local_d4,pcVar2);
+    if (strchr((char *)FUN_004087b0(s.local_8),0x20) == (char *)0x0) {
+      strcpy(s.buf,(char *)FUN_004087b0(s.local_8));
     }
     else {
-      iVar3 = 0x20;
-      pcVar2 = (char *)FUN_004087b0(local_8);
-      pcVar2 = strchr(pcVar2,iVar3);
-      strcpy(local_d4,pcVar2 + 1);
+      strcpy(s.buf,strchr((char *)FUN_004087b0(s.local_8),0x20) + 1);
     }
-    FUN_004039a0(local_d4,iVar1,0x192,0);
+    FUN_004039a0(s.buf,s.iVar1c,0x192,0);
   }
-  DAT_006dd4f8 = (undefined1)local_c;
+  DAT_006dd4f8 = (undefined1)s.local_c;
   if (param_3 != 0) {
-    FUN_0044d6a0(iVar1,0x192,100,0x10);
+    FUN_0044d6a0(s.iVar1c,0x192,100,0x10);
   }
 }
