@@ -1036,3 +1036,11 @@ no amount of `break`/`return` rearrangement reproduces.
   and writing `(x * 926 << 2)` style nested-shift multiplications blocks lea-scale
   folding in context. Width constants used in many calls can be one cached local.
   Unlocked `FUN_0045b1e0`.
+- **Compare-chain switches may have no source-level default**. An explicit empty
+  `default: break;` emits two standalone pre-dispatch jumps in VC2; when the oracle has
+  only one, omit the `default` label entirely. Large exact frames can be ordered as one
+  ascending struct: reverse the cached compiler/string temporaries at the low end, keep
+  dead global/result copies as distinct fields, and consolidate reused coordinate values
+  only when the oracle proves they share a slot. If full-byte diffing then shows adjacent
+  temporaries swapped, renumber those fields in actual branch emission order rather than
+  changing control flow. Unlocked `FUN_00417c60` (3,435 bytes).
