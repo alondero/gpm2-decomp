@@ -387,6 +387,26 @@ through the `tools/match.py` runner, disassemble with `CoffObject` + `match.disa
   Match the oracle by choosing `*(int *)` vs `*(uint *)` on the loads; the emitted
   multiplication is identical either way. Unlocked the three signed cases of
   `FUN_0041e0c0` and the inverse (uint for load-add-store) in `FUN_004134c0`.
+- **A zero-composite inside a memory operand's index can control comparison
+  operand order**. When two structurally identical indexed memory operands
+  canonicalise in the wrong evaluation order inside a comparison or sum, adding
+  `+ 0` inside the index expression of the operand that must evaluate first
+  (`&DAT_x + idx + 0`) flips the tree while emitting no extra instructions.
+  Confirmed in place for the network-rows key handler; probes mislead here, so
+  always confirm with `match.py diff` in the real file. Advanced `FUN_004a68a0`.
+- **Unhoist Ghidra's base-address temps in copy loops**. Ghidra sometimes lifts
+  a table base into `iVar1 = (int)&DAT_table;` before a loop-copy assignment.
+  The oracle recomputes the scaled index per element; folding the base back
+  into the subscript expression removes the extra store and matches the
+  oracle's tighter loop. Advanced `FUN_004a68a0`.
+- **Reloading a cached string pointer must not round-trip through a second
+  local**. If the oracle stores `&DAT_string` once after `LoadStringA` and
+  reloads that same slot for the draw call, write a single assignment
+  `pcVar = &DAT_string;` and pass `pcVar` directly. Writing
+  `slot = &DAT; pcVar = slot;` emits copy round-trips the oracle does not have.
+  How the oracle's distinct per-block frame slots arise is unsolved (neither
+  per-block declarations nor a slot struct matched); the single-assignment
+  form still scores closest. Advanced `FUN_004a68a0`.
 - **Zero-composited reassociation controls additive evaluation order**. When the
   oracle evaluates a small additive term before a multiplication chain, write the
   reassociated form with a zero-composite on the small term:

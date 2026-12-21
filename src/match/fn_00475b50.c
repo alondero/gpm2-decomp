@@ -67,6 +67,8 @@ int FUN_00476520(int param_1);
 void FUN_00475b50(void)
 
 {
+  short iVar1;
+
   struct {
     char *slot7;
     char *slot6;
@@ -93,6 +95,19 @@ void FUN_00475b50(void)
     DAT_00692fd4 = 0xf;
     DAT_00693014 = 0x13;
     break;
+  case 2:
+    FUN_0040bd30(0x15);
+  iVar1 = (int)&DAT_006dace0;
+    LoadStringA(DAT_006f7348,0x17f4,iVar1,0xff);
+    s.slot4 = &DAT_006dace0;
+    FUN_004039a0(s.slot4,0x1e,0x40,6);
+    DAT_006dd4f8 = 0xdc;
+    LoadStringA(DAT_006f7348,0x17f5,&DAT_006dace0,0xff);
+    s.slot5 = &DAT_006dace0;
+    FUN_004039a0(s.slot5,0x1e,0x5a,0);
+    DAT_00692fd4 = 0x13;
+    DAT_00693014 = 0x11;
+    break;
   case 1:
     FUN_0040bd30(0x16);
     LoadStringA(DAT_006f7348,0x17f6,&DAT_006dace0,0xff);
@@ -104,18 +119,6 @@ void FUN_00475b50(void)
     FUN_004039a0(s.slot3,0x1e,0x5a,0);
     DAT_00692fd4 = 0x11;
     DAT_00693014 = 0xf;
-    break;
-  case 2:
-    FUN_0040bd30(0x15);
-    LoadStringA(DAT_006f7348,0x17f4,&DAT_006dace0,0xff);
-    s.slot4 = &DAT_006dace0;
-    FUN_004039a0(s.slot4,0x1e,0x40,6);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348,0x17f5,&DAT_006dace0,0xff);
-    s.slot5 = &DAT_006dace0;
-    FUN_004039a0(s.slot5,0x1e,0x5a,0);
-    DAT_00692fd4 = 0x13;
-    DAT_00693014 = 0x11;
     break;
   }
   _DAT_00692fd0 = DAT_00692fd4 + -1;

@@ -1,19 +1,17 @@
 # Next session: byte matching toward 60%
 
-Goal: **60% exact bytes** (757,671 of 1,262,784). Now at **55.17%** (696,680 B, 1,920/2,277 functions) — **60,991 bytes to go**. Read `docs/MATCHING.md` for the loop.
+Goal: **60% exact bytes** (757,671 of 1,262,784). Now at **55.36%** (699,106 B, 1,921/2,277 functions) — **58,565 bytes to go**. Read `docs/MATCHING.md` for the loop.
 
 ## Best next targets
 
-- Large starters with rows/menu semantics already proven in exact siblings: `FUN_004a5360` (2,426 B network menu rows, 96 diffs), `FUN_004d04d0` (2,019 B menu rows output, 85 diffs), `FUN_00477fe0` (1,585 B menu rows), `FUN_005126f0` (2,129 B radio-message dispatch), `FUN_00530580` (1,005 B network session output).
-- Dispatches and medium helpers: `FUN_004cf8e0` (661 B editor screen dispatch, 34 diffs), `FUN_0049d3a0` (645 B race key dispatch, 31 diffs), `FUN_004f3110` (1,345 B table painter — note its oracle self-indexes `DAT_0069ebxx` through `local_b0`, Ghidra misreads it), `FUN_004b20e0` (1,005 B save migration helper).
-- Partial sources after the parked walls: `FUN_00408860` (24 diffs), `FUN_0046e810` (25), `FUN_004ab2b0` (28), `FUN_0041de80`/`FUN_004777f0` (30 each). Use `python tools/match.py lines 0x<address>` first.
-- Parked walls, do not re-probe without a new lever: `FUN_00409980`/`FUN_0041e0c0` (total `imul` operand rotation — documented in MATCHING.md), `FUN_0046e920` (2 diffs, address folding).
+- **`FUN_004a68a0` (2,731 B network rows key handler) is at 13 masked diffs** — closest large partial. Remaining clusters, all unsolved ordering shapes: (a) ebx-chain-before-call at the `*(uint*)(&DAT_0069f4ec + row*0xe78) < FUN_004a7600()` comparison — oracle hoists the index chain into ebx BEFORE the call and emits `cmp [ebx*4+x], eax`; every probed spelling evaluates call-first (possibly an open problem like mem*mem); (b) the && double-jump `jg +5; jmp else` on the case-0x16 sum chain vs our single `jle`; (c) `mov ecx,0x64` division-constant placement; (d) frame slots for the cached string pointers (per-block distinct slots, neither per-block declarations nor slot struct matched). Frame solver reaches "2 misplaced" then stalls on the masked diffs.
+- Menu-rows siblings where the fresh ordering tricks apply directly: `FUN_004d04d0` (2,019 B, 85 diffs), `FUN_00477fe0` (1,585 B), `FUN_00528d40` (6,744 B network rows), `FUN_0041b680` (4,676 B), `FUN_0049de50` (7,127 B network key dispatch).
+- Smaller dispatches: `FUN_004cf8e0` (661 B, 34 diffs), `FUN_0049d3a0` (645 B, 31 diffs).
+- `FUN_00510680` (2,903 B) was started then abandoned — check git before re-attempting; its diffs are strength-reduced modulo arithmetic.
 
-## Freshly confirmed shapes (this push)
+## Freshly confirmed weapons (this push)
 
-- Nested negative range guards can be separate positive `continue` guards: `if ((a == b) && (c == d)) continue;` reproduces the oracle's body/increment jumps where one flattened conjunction does not.
-- A Ghidra flag-controlled infinite scan loop can be a direct `do { ... } while (flag == 0);`; dropping the artificial trailing empty/exit `if` removed all trailing jumps in `FUN_005244d0`.
-- Large-constant zero identity `(x + 0x40000000 - 0x40000000)` can win addition/comparison operand order even when `(x + 0)` is neutral.
-- Bit tests use equality against the mask, `(flags & 0x10) == 0x10`; when the branch layout is inverted, the double comparison `((flags & bit) == bit) == 0` can preserve both the memory test and positive branch.
-- Equality operand order can be pinned by putting `(global + 0)` or the large-constant identity on the global side; probe both because VC2 canonicalisation is context-dependent.
-- Batch-test harness: always invoke `sys.executable`, not `python` — the venv python on PATH lacks capstone and fails intermittently.
+- **`(&local_c)[0]` index spelling preloads the loop variable before a multiplication chain** — fixed all inc/dec/copy ordering in fn_004a68a0 (was an unsolvable-looking puzzle). Probes mislead; confirm in place.
+- **Zero-composite `+ 0` inside a memory operand's index** controls comparison/sum operand evaluation order — fixed the case-1 comparison and case-16 sum chains.
+- **`match_permute.py` now writes back partial improvements** to existing src/match files (previously discarded). Run `--auto --max-differences 60` early in the session; it lifted 3 partials this session. Best-of-run is still not guaranteed optimal — hand-check after.
+- Copy-loop base hoists (`iVar1 = (int)&DAT`) are Ghidra artifacts — unhoist them.

@@ -41,7 +41,7 @@ Pinned oracle: <code>GPM2/GPM2.EXE</code> (SHA-256 <code>266f2147&hellip;cd25354
 Detailed mechanical evidence: <code>python tools/match.py status</code>, the recovery atlas (<code>python tools/gpm2_progress.py</code>, then <code>build/progress/index.html</code>), and the documents under <code>docs/</code>.
 This page is the narrative milestone plan. Update it at the end of every working session before committing.</p>
 
-<p><!-- match:begin -->Decompiled to C: <strong>1920 of 2277 functions</strong> (55.17% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
+<p><!-- match:begin -->Decompiled to C: <strong>1921 of 2277 functions</strong> (55.36% of game code bytes). Rebuildable (C plus assembly scaffolds): 2277 functions (100.00% of game code bytes); 2277 attempted.<!-- match:end --></p>
 
 <div class="metrics">
   <div class="metric"><strong>1,920 / 2,277</strong>functions decompiled to C<br><span class="meta">84.32% of oracle game functions</span><div class="bar"><div class="fill" style="width:84.32%"></div></div></div>
@@ -53,9 +53,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - 55.2%: scan-loop control-flow shapes add three exact functions (2026-12-21)</h2>
-<p><strong>Decompiled to C: 1,920/2,277 functions, 696,680/1,262,784 game-code bytes (55.17%).</strong> Rebuildable exact C plus generated assembly scaffolds remains <strong>100.00%</strong> (2,277/2,277 functions). 60% needs 60,991 more exact bytes.</p>
-<p>Three exact conversions this session: <code>FUN_005244d0</code> (610 B), <code>FUN_00524aa0</code> (588 B) and <code>FUN_004eded0</code> (489 B). The reusable confirmations were positive <code>continue</code> guards, flag-controlled <code>do while</code> loops, equality-against-mask bit tests, and zero/large-constant identities for comparison operand order; the scan-loop shape is now an automatic <code>match_tune.py</code> rewrite. Next: large rows/menu starters (<code>FUN_004a5360</code>, <code>FUN_004d04d0</code>) and dispatch functions toward 60%.</p>
+<h2>Latest update - 55.4%: network menu rows exact, ordering-control weapons documented (2026-12-21)</h2>
+<p><strong>Decompiled to C: 1,921/2,277 functions, 699,106/1,262,784 game-code bytes (55.36%).</strong> Rebuildable exact C plus generated assembly scaffolds remains <strong>100.00%</strong> (2,277/2,277 functions). 60% needs 58,565 more exact bytes.</p>
+<p>One exact conversion this session: <code>FUN_004a5360</code> (2,426 B network menu rows). The network rows key handler <code>FUN_004a68a0</code> (2,731 B) advanced from 267 to 13 masked differences. Freshly proven ordering-control weapons: <code>(&amp;local)[0]</code> index spelling preloads a loop variable before multiplication chains, and zero-composite <code>+ 0</code> inside an index controls comparison operand order; <code>match_permute.py</code> now writes back partial improvements. Next: finish <code>FUN_004a68a0</code> (13 diffs) and the menu-rows siblings toward 60%.</p>
 </div>
 
 <div class="position">
@@ -134,6 +134,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-21</td><td><code>FUN_004a5360</code> (2,426 B network menu rows) exact; <code>FUN_004a68a0</code> advanced 267 to 13 masked diffs; total 1,921/2,277 and 699,106 bytes (55.36%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-21</td><td>Three exact conversions: <code>FUN_005244d0</code> (610 B scan loop), <code>FUN_00524aa0</code> (588 B repeated scan loop) and <code>FUN_004eded0</code> (489 B bit-test renderer guard); total 1,920/2,277 and 696,680 bytes (55.17%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-20</td><td>55% milestone passed: eleven exact conversions incl. <code>FUN_004134c0</code> (4,224 B), <code>FUN_00428a40</code> (1,643 B), <code>FUN_004569e0</code> (990 B), <code>FUN_00415b20</code> (950 B), <code>FUN_00426fe0</code> (845 B) and the min/max-ternary clamp family <code>FUN_004f60b0</code>/<code>FUN_004faf00</code>/<code>FUN_004f36f0</code>; total 1,919/2,277 and 694,993 bytes (55.04%)</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-20</td><td>Two exact conversions: <code>FUN_004e0fa0</code> (481 B, consecutive-range switch cases) and <code>FUN_0047b800</code> (723 B, compare-chain menu dispatch); total 1,904/2,277 and 678,463 bytes (53.73%)</td></tr>

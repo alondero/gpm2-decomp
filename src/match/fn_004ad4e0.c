@@ -83,9 +83,10 @@ int strncmp();
 undefined4 FUN_004ad4e0(LPCSTR param_1,int param_2,int param_3)
 
 {
+  int iVar1;
+
   HFILE HVar1;
   undefined4 uVar2;
-  size_t sVar3;
   int iVar4;
   char *pcVar5;
   char *pcVar6;
@@ -145,13 +146,13 @@ undefined4 FUN_004ad4e0(LPCSTR param_1,int param_2,int param_3)
     }
     else {
       if ((param_2 != 0x20) && (param_2 != 0x200)) {
-        sVar3 = strlen(local_ac);
-        _lread(HVar1,local_68,sVar3 + 1);
+        _lread(HVar1,local_68,strlen(local_ac) + 1);
         iVar4 = strcmp(local_68,local_ac);
         if (iVar4 != 0) {
           LoadStringA(DAT_006f7348,0x17b2,&DAT_006e8a00,0xff);
           LoadStringA(DAT_006f7348,0x17b1,&DAT_006dace0,0xff);
-          FUN_0044d760(DAT_006e932c,&DAT_006dace0,&DAT_006e8a00,0);
+  iVar1 = (int)&DAT_006dace0;
+          FUN_0044d760(DAT_006e932c,iVar1,&DAT_006e8a00,0);
           _lclose(HVar1);
           return 2;
         }
@@ -165,5 +166,4 @@ undefined4 FUN_004ad4e0(LPCSTR param_1,int param_2,int param_3)
       }
     }
   }
-  return uVar2;
 }

@@ -38,7 +38,7 @@ typedef int code();
 #define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
 #define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
 #define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
-#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
+#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (short)(b))
 #define CONCAT24(a, b) ((unsigned int)(b))
 #define CONCAT26(a, b) ((unsigned int)(b))
 #define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
@@ -95,6 +95,12 @@ int strchr();
 void FUN_004f38d0(void)
 
 {
+  struct {
+    char *slot3;
+    char *slot2;
+    char *slot1;
+    char *slot0;
+  } s;
   int iVar1;
   uint uVar2;
   undefined4 uVar3;
@@ -118,27 +124,25 @@ void FUN_004f38d0(void)
     local_8 = FUN_004f0f30(DAT_0069c998,iVar1);
     uVar2 = atol(&DAT_006dd5fa);
     LoadStringA(DAT_006f7348,0x270d,&DAT_006dace0,0xff);
+    s.slot0 = &DAT_006dace0;
     uVar3 = FUN_004a6370(uVar2);
-    sprintf(local_13c,&DAT_006dace0,iVar1,uVar3);
+    sprintf(local_13c,s.slot0,iVar1,uVar3);
     if ((((&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78] != '\x05') && (local_c != 0)) &&
        ((&DAT_0069eb3f)[DAT_006dc7e0 * 0xe78] != '\0')) {
       strcat(local_13c,&DAT_0071b304);
       LoadStringA(DAT_006f7348,0x2711,&DAT_006dace0,0xff);
+      s.slot1 = &DAT_006dace0;
       uVar3 = FUN_004a6370(local_c,&DAT_006bec10 +
                                    (uint)(byte)(&DAT_0069eb3c)[DAT_0069c994 * 0xe78] * 0x24);
-      _Format = &DAT_006dace0;
+      _Format = s.slot1;
       _Dest = strchr(local_13c,0);
       sprintf(_Dest,_Format,uVar3);
     }
     local_8 = FUN_004f1dc0(local_8,(int)*(short *)(&DAT_0069f968 + DAT_006dc7e0 * 0xe78),100);
-    if (uVar2 < local_8) {
+    if (uVar2 + 0 >= local_8) {
       LoadStringA(DAT_006f7348,0x2221,&DAT_006e8a00,0xff);
-      LoadStringA(DAT_006f7348,0x3aa8,&DAT_006dace0,0xff);
-      FUN_0044d760(DAT_006e932c,&DAT_006dace0,&DAT_006e8a00,0);
-    }
-    else {
-      LoadStringA(DAT_006f7348,0x2221,&DAT_006e8a00,0xff);
-      iVar4 = FUN_0044d760(DAT_006e932c,local_13c,&DAT_006e8a00,1);
+      s.slot2 = &DAT_006e8a00;
+      iVar4 = FUN_0044d760(DAT_006e932c,local_13c,s.slot2,1);
       if (iVar4 == 1) {
         if (local_c != 0) {
           FUN_00407a50((int)DAT_006dc7e0,-local_c);
@@ -153,6 +157,12 @@ void FUN_004f38d0(void)
         FUN_00406e20(0);
         FUN_0044ead0(0);
       }
+    }
+    else {
+      LoadStringA(DAT_006f7348,0x2221,&DAT_006e8a00,0xff);
+      LoadStringA(DAT_006f7348,0x3aa8,&DAT_006dace0,0xff);
+      s.slot3 = &DAT_006dace0;
+      FUN_0044d760(DAT_006e932c,s.slot3,&DAT_006e8a00,0);
     }
   }
   return;

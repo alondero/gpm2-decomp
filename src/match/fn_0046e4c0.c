@@ -75,7 +75,7 @@ int sprintf();
 void FUN_0046e4c0(int param_1,undefined4 param_2,int param_3,int param_4)
 
 {
-  int iVar1;
+  short iVar1;
   undefined4 uVar2;
   int local_134;
   int local_130;
@@ -101,7 +101,7 @@ void FUN_0046e4c0(int param_1,undefined4 param_2,int param_3,int param_4)
                                                 [local_124 + local_134 * 0x10 + param_1 * 0xe78]) *
                                     6);
           auStack_50[local_134] =
-               (uint)(char)(&DAT_0069f16c)[local_124 + local_134 * 0x10 + param_1 * 0xe78];
+               (uint)(char)(&DAT_0069f16c)[local_124 + local_134 * param_1 + 0x10 * 0xe78];
         }
       }
       local_130 = local_130 +
