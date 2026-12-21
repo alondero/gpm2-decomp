@@ -1048,9 +1048,47 @@ no amount of `break`/`return` rearrangement reproduces.
   small additive term must evaluate before a long multiplication chain but `(x + 0)`,
   bitwise identities and parentheses all canonicalise backwards, write
   `(x + 0x40000000 - 0x40000000) + chain`; VC2 folds the constants yet gives the small
-  term enough tree weight to load first. Mixed row-and-column stride-`0x4c` word accesses
+  term enough tree weight to load first. When the oracle's late subtraction is really
+  strength reduction for the multiplied term, collapse the algebra first: write
+  `(inner + 6 + 0x40000000 - 0x40000000) + rank * 0xae` rather than
+  `inner + 6 - rank + rank * 0xaf`. Mixed row-and-column stride-`0x4c` word accesses
   can need the row multiplication factored as `(row * 0x13) * 4` so the final scale stays
   in the memory operand, while stride-`0x4e` uses the compiler's natural chain. Preserve
   even dead sign-extended class-byte caches and give the final switch case its explicit
   `break` when the oracle has both case and default trampolines. Unlocked
-  `FUN_00423b40` (2,392 bytes).
+  `FUN_00423b40` (2,392 bytes) and the clamp-table indices of `FUN_004134c0`
+  (4,224 bytes).
+- **Branchless min/max clamps are nested ternaries, never ifs**. When the oracle selects
+  between a variable and a constant in `eax` and stores the result unconditionally
+  (`cmp eax, K; jl/jg skip; mov eax, K; skip: mov [slot], eax`), the source is a ternary
+  select, not an `if` — an `if` canonicalises to the cheap `cmp`-memory form no matter
+  how the comparison is spelled. A fused cap-then-floor with a single store is one
+  expression with the cap duplicated: `x = (x < hi ? x : hi) > lo ? (x < hi ? x : hi) : lo;`
+  (VC2 keeps the first select in `eax` for the second). A clamped-assign that reuses the
+  parameter already in `ecx` (`mov ecx, [param]; cmp eax, ecx; … mov eax, ecx`) is the
+  same min-ternary `x = x < p ? x : p;`. Comparison canonicalisation can still be flipped
+  by a zero-composite on the right operand: `a != (b + 0)`. Unlocked `FUN_004f60b0`
+  (595 bytes), `FUN_004faf00` (231 bytes) and `FUN_004f36f0` (476 bytes).
+- **Table scan loops order chain, counter, then column**. For
+  `table[row * 0xe78 + i + col * 0x10]` the oracle evaluates the stride-`0xe78` lea chain
+  first, adds the loop counter, then loads the column term into `ecx`; write
+  `[(row * 0xe78 + i + 0x40000000 - 0x40000000) + col * 0x10]` — the large-constant
+  identity on the chain-plus-counter group holds that order against VC2's reweighting.
+  Direct `switch`-case helper tests should call the helper in the `if` condition rather
+  than caching the result in a local Ghidra invented, and positive conjunctions written
+  as `(a != 0) && (b != 0) && (c == k)` reproduce the oracle's fallthrough layout where
+  the logically-inverse `||` form inverts every branch. Unlocked `FUN_004569e0`
+  (990 bytes).
+- **Scroll/state globals are manipulated directly in their declared width**. A global
+  that the oracle accesses with `mov ax, word ptr`/`mov word ptr` is an
+  `extern unsigned short`, and plain `g = g - 4`/`g = g + 0x23` assignments compile to
+  the load-op-store-word sequence; write `(byteg)++` for the `inc byte ptr` form because
+  `g = g + 1` on a byte global emits load/inc/store instead. Zero-extended width loads
+  feeding signed comparisons need no casts once the widths are right. Unlocked
+  `FUN_004eecc0` (274 bytes).
+- **Known-resistant wall: flattened three-term `imul` rotation**. For
+  `a * b * c` on plain `int` parameters VC2 totally canonicalises the operand order
+  (rotating the written order) across every tested spelling: zero-composites,
+  large-constant identities, explicit parentheses, casts, unsigned types and reversed
+  written order all emit identical bytes. `FUN_00409980` is parked at two diffs on this
+  wall; do not re-probe it without a new lever.

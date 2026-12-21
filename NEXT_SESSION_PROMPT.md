@@ -1,21 +1,17 @@
-# Next session: byte matching toward 55%
+# Next session: byte matching toward 60%
 
-Goal: **55% exact bytes** (694,532 of 1,262,784). Now at **53.73%** (678,463 B, 1,904/2,277 functions) — **16,069 bytes to go**. Read `docs/MATCHING.md` for the loop.
+Goal: **60% exact bytes** (757,671 of 1,262,784). Now at **55.04%** (694,993 B, 1,919/2,277 functions) — **62,678 bytes to go**. Read `docs/MATCHING.md` for the loop.
 
 ## Best next targets
 
-- `FUN_0046e920` (763 B) — 2 masked diffs, parked on address folding; inspect the two array-index expressions against the oracle before assuming it is impossible.
-- `FUN_00409980` (322 B) — 2 masked diffs, parked on total mem*mem imul canonicalisation.
-- `FUN_004134c0` (4,224 B race rows) — 3 masked diffs, parked on the clamp subtraction/emission-order shape; do not re-derive the dead ends listed in git history.
-- `FUN_0041e0c0` (479 B) — 10 masked diffs; same case6 imul-order wall as `FUN_00409980`.
-- `FUN_004f60b0` (595 B) — struct-copy/guard work done; parked on comparison operand order.
-- Larger partials with useful ROI: `FUN_0047bbc0` (2,068 B), `FUN_004f38d0` (1,136 B), `FUN_00415b20` (950 B), `FUN_004569e0` (990 B), `FUN_0051b890` (804 B).
+- Large starters with rows/menu semantics already proven in exact siblings: `FUN_004a5360` (2,426 B network menu rows, 96 diffs), `FUN_004d04d0` (2,019 B menu rows output, 85 diffs), `FUN_00477fe0` (1,585 B menu rows), `FUN_005126f0` (2,129 B radio-message dispatch), `FUN_00530580` (1,005 B network session output).
+- Dispatches: `FUN_004cf8e0` (661 B editor screen dispatch, 34 diffs), `FUN_0049d3a0` (645 B race key dispatch, 31 diffs), `FUN_004f3110` (1,345 B table painter — note its oracle self-indexes `DAT_0069ebxx` through `local_b0`, Ghidra misreads it).
+- Parked walls, do not re-probe without a new lever: `FUN_00409980`/`FUN_0041e0c0` (total `imul` operand rotation — documented in MATCHING.md), `FUN_0046e920` (2 diffs, address folding), `FUN_004134c0`'s clamp was solved but the reassociation notes still apply.
 
-## Freshly confirmed shapes
+## Freshly confirmed shapes (this push)
 
-- Small integer if/else-if chains can be compare-chain `switch` statements. The compiler copies the input into a hidden frame slot, emits bodies first, and jumps to the compare chain after them. This unlocked `FUN_0047b800`.
-- Consecutive small ranges can also be switch case runs rather than `&&` range tests; this unlocked `FUN_004e0fa0`.
-- For nested variadic calls, inspect stack cleanup: a byte pushed before a one-argument helper call can be the outer `sprintf` argument, not a helper parameter.
-- If full `diff` reports `no relocation ... where the oracle relocates an address`, rewrite numeric address arithmetic through the matching `DAT_` symbol (example: `(&DAT_0067dc2e)[DAT_00715090]`).
-
-End of session: `python tools/match.py status --progress-html`, update PROGRESS.html + this file, `python tools/verify.py --fast`, commit and push.
+- Branchless min/max clamps are nested ternaries, never ifs; fused cap+floor is one expression with the cap duplicated: `x = (x < hi ? x : hi) > lo ? (x < hi ? x : hi) : lo`. Unlocked the whole clamp family.
+- Zero-composite on the right operand flips comparison canonicalisation: `a != (b + 0)`.
+- Scan-loop index order chain/counter/column: `[(row * 0xe78 + i + 0x40000000 - 0x40000000) + col * 0x10]`.
+- Scroll/state word globals are manipulated directly in width; `(byteg)++` gives `inc byte ptr`.
+- Batch-test harness: always invoke `sys.executable`, not `python` — the venv python on PATH lacks capstone and fails intermittently.

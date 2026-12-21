@@ -1,4 +1,4 @@
-// MATCH: partial (masked 93.4%, 18 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00415b20. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -72,8 +72,12 @@ int FUN_005022a0(int param_1, int param_2, int param_3);
 void FUN_00415b20(void)
 
 {
-  int first;
-  int second;
+  struct {
+    int first;
+    int second;
+  } f;
+#define first f.first
+#define second f.second
   
   switch(DAT_00715090) {
   case 0:
@@ -86,10 +90,10 @@ void FUN_00415b20(void)
     else {
       DAT_006b3d28 = 1;
       FUN_00406e20(4);
-      first = *(undefined4 *)(&DAT_0069ec20 + DAT_0069c998 * 4 + DAT_006dc7e0 * 0xe78);
-      *(undefined4 *)(&DAT_0069ec20 + DAT_0069c998 * 4 + DAT_006dc7e0 * 0xe78) =
-           *(undefined4 *)(&DAT_0069ec20 + (uint)DAT_006b7588 * 4 + DAT_006dc7e0 * 0xe78);
-      *(undefined4 *)(&DAT_0069ec20 + (uint)DAT_006b7588 * 4 + DAT_006dc7e0 * 0xe78) = first;
+      first = *(undefined4 *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 0x40000000 - 0x40000000) * 4);
+      *(undefined4 *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 0x40000000 - 0x40000000) * 4) =
+           *(undefined4 *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + ((uint)DAT_006b7588 + 0x40000000 - 0x40000000) * 4);
+      *(undefined4 *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + ((uint)DAT_006b7588 + 0x40000000 - 0x40000000) * 4) = first;
       first = FUN_004417d0((int)DAT_006dc7e0,DAT_006b7588) + -1;
       second = FUN_004417d0((int)DAT_006dc7e0,DAT_0069c998) + -1;
       (&DAT_006adb22)[second * 0xae] = DAT_006b7588;
@@ -120,7 +124,7 @@ void FUN_00415b20(void)
         (&DAT_006adb36)[first * 0xae] = 4;
       }
       if (DAT_0057b2ee != 0) {
-        if (DAT_0057b2e6 == 0) {
+        if (DAT_0057b2e6 != 0) {
         }
       }
       FUN_005022a0(first,0xb,1);
@@ -131,7 +135,7 @@ void FUN_00415b20(void)
     break;
   default:
     if ((DAT_00715090 != 3) || (FUN_004417d0((int)DAT_006dc7e0,2) != 0)) {
-      DAT_006b7588 = (char)DAT_00715090 - 1;
+      DAT_006b7588 = DAT_00715090 - 1;
       FUN_004159b0();
       FUN_00407470();
     }

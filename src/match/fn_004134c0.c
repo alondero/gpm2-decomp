@@ -1,5 +1,5 @@
-// MATCH: partial (masked 99.7%, 3 differ)
-// STUCK: 3 masked diffs remain, all one shape: the clamp index subtraction. Best spelling `f.inner + 6 + 0 - f.rank + f.rank * 0xaf` reproduces everything except oracle emits `sub eax, edx` AFTER the lea chain (edx = rank copy reused), ours emits `sub eax, [rank]` before the chain. Written order X+chain-rank fixes sub position but breaks inner-first evaluation (24 diffs) or, with (X)*1 weight, breaks memory-operand folding of ecx (9 diffs). ~60 variants tried; likely needs an emitter-order mechanism not yet understood. Accumulator shape FIXED via unsigned product type.
+// MATCH: exact
+// STUCK: 3 masked diffs remain, all one shape: the clamp index subtraction. Best spelling `(f.inner + 6 + 0x40000000 - 0x40000000) + f.rank * 0xae` reproduces everything except oracle emits `sub eax, edx` AFTER the lea chain (edx = rank copy reused), ours emits `sub eax, [rank]` before the chain. Written order X+chain-rank fixes sub position but breaks inner-first evaluation (24 diffs) or, with (X)*1 weight, breaks memory-operand folding of ecx (9 diffs). ~60 variants tried; likely needs an emitter-order mechanism not yet understood. Accumulator shape FIXED via unsigned product type.
 // Oracle function at virtual address 0x004134c0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -278,12 +278,12 @@ void FUN_004134c0(void)
         if (4 < (char)(&DAT_006adb2b)[f.inner + f.rank * 0xae]) {
           (&DAT_006adb2b)[f.inner + f.rank * 0xae] = 4;
         }
-        if (4 < (char)(&DAT_006adb2b)[f.inner + 6 + 0 - f.rank + f.rank * 0xaf]) {
-          (&DAT_006adb2b)[f.inner + 6 + 0 - f.rank + f.rank * 0xaf] = 4;
+        if (4 < (char)(&DAT_006adb2b)[(f.inner + 6 + 0x40000000 - 0x40000000) + f.rank * 0xae]) {
+          (&DAT_006adb2b)[(f.inner + 6 + 0x40000000 - 0x40000000) + f.rank * 0xae] = 4;
         }
         FUN_004039a0((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[f.inner + f.rank * 0xae]],
                      f.x + 0x12,f.inner * 0xf + 0xcd,0);
-        FUN_004039a0((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[f.inner + 6 + 0 - f.rank + f.rank * 0xaf]],
+        FUN_004039a0((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[(f.inner + 6 + 0x40000000 - 0x40000000) + f.rank * 0xae]],
                      f.x + 0x76,f.inner * 0xf + 0xcd,0);
       }
       DAT_006dd4f8 = 0xb;

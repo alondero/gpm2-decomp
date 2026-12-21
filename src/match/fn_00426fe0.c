@@ -1,4 +1,4 @@
-// MATCH: partial (masked 85.7%, 36 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00426fe0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -80,59 +80,57 @@ void FUN_00426fe0(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   struct {
+    char *slot4;
+    char *slot3;
+    char *slot2;
     char *slot0;
     char *slot1;
-    char *slot2;
-    char *slot3;
-    char *slot4;
-  } s;
-  int iVar1;
-  undefined4 uVar2;
-  short iVar3;
-  char local_cc [200];
-  
-  if (((param_1 != -1) && (param_1 != 0x47)) && (param_1 != 0x48)) {
+    int iVar1;
+    uint uVar2;
+    int uVar3;
+    char local_cc[200];
+  } f;
+
+  if ((param_1 == -1) || ((param_1 == 0x47) || (param_1 == 0x48))) {
+  }
+  else {
     DAT_006dd4f8 = 100;
-    iVar1 = FUN_004039a0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14,
+    f.iVar1 = FUN_004039a0(&DAT_0069e0f0 + (uint)(byte)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14,
                          0x1e,DAT_006b742c + 0xf,0);
-    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] == '\0') {
-      LoadStringA(DAT_006f7348,0x19aa,&DAT_006dace0,0xff);
-      s.slot0 = &DAT_006dace0;
-      uVar2 = FUN_004a63f0(&DAT_00715f38,param_2,param_3);
-      sprintf(local_cc,s.slot0,uVar2);
+    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] != '\0') {
+      LoadStringA(DAT_006f7348,0x2769,&DAT_006dace0,0xff);
+      f.slot1 = &DAT_006dace0;
+      sprintf(f.local_cc,f.slot1,FUN_004a63f0(&DAT_00715f34,param_2),param_3);
     }
     else {
-      LoadStringA(DAT_006f7348,0x2769,&DAT_006dace0,0xff);
-      s.slot1 = &DAT_006dace0;
-      uVar2 = FUN_004a63f0(&DAT_00715f34,param_2,param_3);
-      sprintf(local_cc,s.slot1,uVar2);
+      LoadStringA(DAT_006f7348,0x19aa,&DAT_006dace0,0xff);
+      f.slot0 = &DAT_006dace0;
+      sprintf(f.local_cc,f.slot0,FUN_004a63f0(&DAT_00715f38,param_2),param_3);
     }
     DAT_006b742c = DAT_006b742c + 0xf;
-    FUN_004039a0(local_cc,iVar1 + 10,DAT_006b742c,0);
+    FUN_004039a0(f.local_cc,f.iVar1 + 10,DAT_006b742c,0);
     DAT_006dd4f8 = 0xb;
-    uVar2 = FUN_004087b0(DAT_0069c994);
-    uVar2 = FUN_00520450(uVar2,0x1e,DAT_006b742c + 0xf,0);
-    iVar1 = FUN_004039a0(uVar2);
+    f.uVar3 = FUN_004087b0(DAT_0069c994);
+    f.iVar1 = FUN_004039a0(FUN_00520450(f.uVar3),0x1e,DAT_006b742c + 0xf,0);
     if (param_1 == 0x4b) {
-      uVar2 = FUN_0042b1d0((int)DAT_006dc7e0,DAT_0069c998);
+      f.uVar2 = FUN_0042b1d0((int)DAT_006dc7e0,DAT_0069c998);
       LoadStringA(DAT_006f7348,0x3af5,&DAT_006dace0,0xff);
-      s.slot2 = &DAT_006dace0;
-      sprintf(local_cc,s.slot2,uVar2);
+      f.slot2 = &DAT_006dace0;
+      sprintf(f.local_cc,f.slot2,f.uVar2);
       DAT_006b742c = DAT_006b742c + 0xf;
-      FUN_004039a0(local_cc,iVar1 + 10,DAT_006b742c,0);
+      FUN_004039a0(f.local_cc,f.iVar1 + 10,DAT_006b742c,0);
     }
     else {
       DAT_006b742c = DAT_006b742c + 0xf;
       LoadStringA(DAT_006f7348,param_1 + 700,&DAT_006dace0,0xff);
-      s.slot3 = &DAT_006dace0;
-      FUN_004039a0(s.slot3,iVar1 + 10,DAT_006b742c,0);
+      f.slot3 = &DAT_006dace0;
+      FUN_004039a0(f.slot3,f.iVar1 + 10,DAT_006b742c,0);
     }
-    iVar3 = FUN_00417310((int)DAT_006dc7e0,DAT_0069c994);
-    if (iVar3 == 0) {
+    if (FUN_00417310((int)DAT_006dc7e0,DAT_0069c994) == 0) {
       DAT_006b742c = DAT_006b742c + 0xf;
       LoadStringA(DAT_006f7348,0x19ab,&DAT_006dace0,0xff);
-      s.slot4 = &DAT_006dace0;
-      FUN_004039a0(s.slot4,iVar1 + 10,DAT_006b742c,0);
+      f.slot4 = &DAT_006dace0;
+      FUN_004039a0(f.slot4,f.iVar1 + 10,DAT_006b742c,0);
       FUN_00450160(DAT_006ba6e4 + -1,0);
       FUN_00451620(DAT_006ba6e4 + -1,1);
     }

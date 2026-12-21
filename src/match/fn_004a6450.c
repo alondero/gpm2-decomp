@@ -1,4 +1,4 @@
-// MATCH: partial (masked 90.3%, 14 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004a6450. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -69,20 +69,20 @@ void FUN_004a6450(char param_1,char *param_2,char *param_3,undefined4 param_4)
 
 {
   struct {
-    char count;
-    byte padC1;
-    byte padC2;
-    byte padC3;
+    byte len;
+    byte padL1;
+    byte padL2;
+    byte padL3;
     char buf[20];
     void *scan;
     byte zero;
-    byte padB1;
-    byte padB2;
-    byte padB3;
-    byte len;
-    byte padA1;
-    byte padA2;
-    byte padA3;
+    byte padZ1;
+    byte padZ2;
+    byte padZ3;
+    unsigned char count;
+    byte padC1;
+    byte padC2;
+    byte padC3;
   } s;
   
   s.scan = memchr(s.buf,0,100);
@@ -91,16 +91,16 @@ void FUN_004a6450(char param_1,char *param_2,char *param_3,undefined4 param_4)
   s.len = (byte)strlen(s.buf);
   s.count = (byte)((s.len - 1) / 3);
   if (0 < s.count) {
-    s.buf[(uint)s.len + (uint)s.count] = '\0';
+    s.buf[(uint)(s.len + 0) + (uint)s.count] = '\0';
     while (0 < s.count) {
       s.len--;
-      s.buf[(uint)s.len + (uint)s.count] = s.buf[s.len];
+      s.buf[(uint)(s.len + 0) + (uint)s.count] = s.buf[s.len];
       s.len--;
-      s.buf[(uint)s.len + (uint)s.count] = s.buf[s.len];
+      s.buf[(uint)(s.len + 0) + (uint)s.count] = s.buf[s.len];
       s.len--;
-      s.buf[(uint)s.len + (uint)s.count] = s.buf[s.len];
+      s.buf[(uint)(s.len + 0) + (uint)s.count] = s.buf[s.len];
       s.count--;
-      s.buf[(uint)s.len + (uint)s.count] = ',';
+      s.buf[(uint)(s.len + 0) + (uint)s.count] = ',';
     }
   }
   if (*param_3 == '~') {
