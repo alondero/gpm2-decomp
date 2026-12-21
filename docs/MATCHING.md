@@ -1044,3 +1044,13 @@ no amount of `break`/`return` rearrangement reproduces.
   only when the oracle proves they share a slot. If full-byte diffing then shows adjacent
   temporaries swapped, renumber those fields in actual branch emission order rather than
   changing control flow. Unlocked `FUN_00417c60` (3,435 bytes).
+- **Large-constant zero identities can win where plain zero-composites cannot**. If a
+  small additive term must evaluate before a long multiplication chain but `(x + 0)`,
+  bitwise identities and parentheses all canonicalise backwards, write
+  `(x + 0x40000000 - 0x40000000) + chain`; VC2 folds the constants yet gives the small
+  term enough tree weight to load first. Mixed row-and-column stride-`0x4c` word accesses
+  can need the row multiplication factored as `(row * 0x13) * 4` so the final scale stays
+  in the memory operand, while stride-`0x4e` uses the compiler's natural chain. Preserve
+  even dead sign-extended class-byte caches and give the final switch case its explicit
+  `break` when the oracle has both case and default trampolines. Unlocked
+  `FUN_00423b40` (2,392 bytes).
