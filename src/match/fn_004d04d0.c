@@ -1,4 +1,4 @@
-// MATCH: partial (masked 97.2%, 24 differ)
+// MATCH: partial (masked 99.8%, 1 differ)
 // Oracle function at virtual address 0x004d04d0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -98,7 +98,6 @@ void FUN_004d04d0(void)
   } s;
   int iVar1;
   int iVar2;
-  undefined4 uVar3;
   int local_1ec;
   uint local_1e8;
   int local_1d8;
@@ -118,12 +117,19 @@ void FUN_004d04d0(void)
       local_8 = local_8 + FUN_004cff40((int)DAT_006dc7e0,local_1ec);
     }
   }
-  local_1d8 = 0;
+  iVar2 = 0;
   for (local_1ec = 0; local_1ec < 3; local_1ec = local_1ec + 1) {
     if (*(short *)(&DAT_006b47fa + local_1ec * 0x90 + DAT_006dc7e0 * 0x1b0) < (int)local_1e8) {
-      local_1d8 = local_1d8 + 1;
+      iVar2 = iVar2 + 1;
     }
   }
+  if (local_8 == 0) {
+    local_1d8 = 0;
+  }
+  else {
+    local_1d8 = (int)(*(uint *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78) / local_8);
+  }
+  local_1d8 = min(iVar2,local_1d8);
   DAT_006dd4f8 = 0xb;
   if (*(int *)(&DAT_0069def6 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x20) == 0) {
     LoadStringA(DAT_006f7348,0x26e7,&DAT_006dace0,0xff);
@@ -181,6 +187,7 @@ void FUN_004d04d0(void)
     local_1d8 = local_1d8 + 0x48;
   }
   if ((byte)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78] >= 100) {
+    iVar1 = local_1e8;
   }
   else {
     local_1e8 = *(ushort *)(&DAT_0069eb66 + DAT_006dc7e0 * 0xe78) - 0x7cc;
@@ -190,10 +197,10 @@ void FUN_004d04d0(void)
   LoadStringA(DAT_006f7348,0x26f7,&DAT_006dace0,0xff);
   s.slot7 = &DAT_006dace0;
   local_x = FUN_004039a0(s.slot7,0x28,local_1d8,0) + 5;
-  uVar3 = FUN_004d0030((int)DAT_006dc7e0,1);
+  iVar1 = FUN_004d0030((int)DAT_006dc7e0,1);
   LoadStringA(DAT_006f7348,0x26f4,&DAT_006dace0,0xff);
   s.slot8 = &DAT_006dace0;
-  sprintf(local_1cc,s.slot8,local_1e8 + 0x7cc,FUN_004a6370(uVar3));
+  sprintf(local_1cc,s.slot8,local_1e8 + 0x7cc,FUN_004a6370(iVar1));
   FUN_004039a0(local_1cc,local_x,local_1d8,0);
   iVar1 = *(int *)(&DAT_0069def6 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x20);
   if (iVar1 == 0) {
