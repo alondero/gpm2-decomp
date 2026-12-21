@@ -136,6 +136,10 @@ def permute(session, va, rounds, batch, seed, log=print, patience=None):
         destination.write_text(best_source, encoding="utf-8")
         match.stamp(destination, "exact")
         return True, "EXACT"
+    if path is not None and best is not None and best_source != source:
+        original = evaluate([source])[0]
+        if original is None or best["masked_differences"] < original["masked_differences"]:
+            path.write_text(best_source, encoding="utf-8")
     if path is None and best is not None and best_source != source:
         starter.write_text(best_source, encoding="utf-8")
         index_path = match.STARTERS / "index.json"

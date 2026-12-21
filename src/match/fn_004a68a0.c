@@ -1,4 +1,4 @@
-// MATCH: partial (masked 90.4%, 73 differ)
+// MATCH: partial (masked 96.1%, 34 differ)
 // Oracle function at virtual address 0x004a68a0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -106,12 +106,25 @@ int rand();
 void FUN_004a68a0(void)
 
 {
+  struct {
+    char *slot0;
+    char *slot1;
+    char *slot2;
+    char *slot3;
+    char *slot4;
+    char *slot5;
+    char *slot6;
+    char *slot7;
+  } s;
+  int iVar1;
+
   undefined1 local_pad[12];
 
   byte cVar1;
   char *pcVar5;
   char *pcVar6;
   uint uVar2;
+  uint uVar7;
   int iVar4;
   undefined2 local_20;
   undefined1 local_1e [14];
@@ -190,17 +203,21 @@ void FUN_004a68a0(void)
     if ((*(short *)(&DAT_006515b8 + DAT_0069c994 * 0x62) < 2) &&
        (*(short *)(&DAT_006515c4 + DAT_0069c994 * 0x62) >= 2)) {
       LoadStringA(DAT_006f7348,0x2404,&DAT_006e8a00,0xff);
-      pcVar5 = &DAT_006e8a00;
+      s.slot0 = &DAT_006e8a00;
+      pcVar5 = s.slot0;
       LoadStringA(DAT_006f7348,0x2401,&DAT_006dace0,0xff);
-      pcVar6 = &DAT_006dace0;
+      s.slot1 = &DAT_006dace0;
+      pcVar6 = s.slot1;
       FUN_0044d760(DAT_006e932c,pcVar6,pcVar5,0);
     }
     else if ((*(short *)(&DAT_006515b6 + DAT_0069c994 * 0x62) < 2) &&
             (*(short *)(&DAT_006515c2 + DAT_0069c994 * 0x62) >= 2)) {
       LoadStringA(DAT_006f7348,0x2404,&DAT_006e8a00,0xff);
-      pcVar5 = &DAT_006e8a00;
+      s.slot2 = &DAT_006e8a00;
+      pcVar5 = s.slot2;
       LoadStringA(DAT_006f7348,0x2402,&DAT_006dace0,0xff);
-      pcVar6 = &DAT_006dace0;
+      s.slot3 = &DAT_006dace0;
+      pcVar6 = s.slot3;
       FUN_0044d760(DAT_006e932c,pcVar6,pcVar5,0);
     }
     else if (((int)*(short *)(&DAT_006515be + DAT_0069c994 * 0x62) +
@@ -210,18 +227,23 @@ void FUN_004a68a0(void)
                   (int)*(short *)(&DAT_006515b4 + DAT_0069c994 * 0x62) +
                   (int)*(short *)(&DAT_006515b0 + DAT_0069c994 * 0x62) < 0xb)) {
       LoadStringA(DAT_006f7348,0x2404,&DAT_006e8a00,0xff);
-      pcVar5 = &DAT_006e8a00;
+      s.slot4 = &DAT_006e8a00;
+      pcVar5 = s.slot4;
       LoadStringA(DAT_006f7348,0x2403,&DAT_006dace0,0xff);
-      pcVar6 = &DAT_006dace0;
+      s.slot5 = &DAT_006dace0;
+      pcVar6 = s.slot5;
       FUN_0044d760(DAT_006e932c,pcVar6,pcVar5,0);
     }
     else {
       DAT_006b3d28 = 1;
-      if (*(uint *)(&DAT_0069f4ec + DAT_0069c994 * 0xe78) < FUN_004a7600(DAT_0069c994)) {
+      uVar7 = FUN_004a7600(DAT_0069c994);
+      if (*(uint *)(&DAT_0069f4ec + DAT_0069c994 * 0xe78) < uVar7) {
         LoadStringA(DAT_006f7348,0x1c5a,&DAT_006e8a00,0xff);
-        pcVar5 = &DAT_006e8a00;
+        s.slot6 = &DAT_006e8a00;
+        pcVar5 = s.slot6;
         LoadStringA(DAT_006f7348,0x1c59,&DAT_006dace0,0xff);
-        pcVar6 = &DAT_006dace0;
+        s.slot7 = &DAT_006dace0;
+        pcVar6 = s.slot7;
         FUN_0044d8a0(DAT_006e932c,pcVar6,pcVar5,0x30);
         *(ushort *)(&DAT_006515d4 + DAT_0069c994 * 0x62) =
              *(short *)(&DAT_006515d4 + DAT_0069c994 * 0x62) | 1;
@@ -250,7 +272,8 @@ void FUN_004a68a0(void)
       }
       for (local_c = 0; local_c < 6; local_c = local_c + 1) {
         *(undefined2 *)(&DAT_006514e0 + local_c * 2 + DAT_0069c994 * 0xe) =
-             *(undefined2 *)(&DAT_006515b0 + local_c * 2 + DAT_0069c994 * 0x62);
+  iVar1 = (int)&DAT_006515b0;
+             *(undefined2 *)(iVar1 + local_c * 2 + DAT_0069c994 * 0x62);
       }
       *(ushort *)(&DAT_006514ec + DAT_0069c994 * 0xe) =
            (ushort)(byte)(&DAT_00651610)[DAT_0069c994 * 0x62];
