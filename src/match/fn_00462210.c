@@ -94,11 +94,15 @@ int sprintf();
 void FUN_00462210(void)
 
 {
+  struct {
+    char *slot0;
+    char *slot1;
+    char *slot2;
+    char *slot3;
+  } s;
   int iVar1;
   unsigned char *pbVar2;
   short *psVar3;
-  undefined4 uVar4;
-  int iVar5;
   unsigned int iVar6;
   unsigned int iVar7;
   int local_160;
@@ -109,6 +113,7 @@ void FUN_00462210(void)
   int local_144;
   char local_130 [300];
   
+  local_144 = 0;
   iVar7 = (DAT_00717610 + -5) % 3;
   if (DAT_006e8ef0 == '\n') {
     local_154 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
@@ -156,14 +161,18 @@ void FUN_00462210(void)
     else {
       local_160 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
     }
-    if (local_160 < 100) {
+    if (local_160 >= 100) {
+      FUN_00450ad0();
+    }
+    else {
       if ((uint)*(byte *)((uint)(byte)(&DAT_00715f80)[iVar1] + DAT_006dc7e0 * 0xe78 + 0x69f16b +
                          iVar1 * 0x10) == (byte)(&DAT_00715f80)[iVar1] - 1) {
         FUN_00450770();
         DAT_00717610 = 9999;
         LoadStringA(DAT_006f7348,0x67,&DAT_006e8a00,0xff);
         LoadStringA(DAT_006f7348,0x1f2c,&DAT_006dace0,0xff);
-        FUN_0044d760(DAT_006e932c,&DAT_006dace0,&DAT_006e8a00,0);
+        s.slot0 = &DAT_006dace0;
+        FUN_0044d760(DAT_006e932c,s.slot0,&DAT_006e8a00,0);
       }
       else if ((byte)(&DAT_0069eb6d)[DAT_006dc7e0 * 0xe78 + iVar1] < 10) {
         if ((&DAT_0069ebf2)[DAT_006dc7e0 * 0xe78 + iVar1] == '\x01') {
@@ -191,14 +200,14 @@ void FUN_00462210(void)
             local_150 = 1000;
           }
           LoadStringA(DAT_006f7348,0x1d27,&DAT_006dace0,0xff);
-          uVar4 = FUN_004a6370(local_150);
-          sprintf(local_130,&DAT_006dace0,uVar4);
+          s.slot1 = &DAT_006dace0;
+          sprintf(local_130,s.slot1,FUN_004a6370(local_150));
           iVar6 = DAT_00717610;
           FUN_00450770();
           DAT_00717610 = 9999;
           LoadStringA(DAT_006f7348,0x1d28,&DAT_006dace0,0xff);
-          iVar5 = FUN_0044d760(DAT_006e932c,local_130,&DAT_006dace0,4);
-          if (iVar5 == 6) {
+          s.slot2 = &DAT_006dace0;
+          if (FUN_0044d760(DAT_006e932c,local_130,s.slot2,4) == 6) {
             FUN_00475390((int)DAT_006dc7e0,0xf,local_150);
             (&DAT_0069ebf2)[DAT_006dc7e0 * 0xe78 + iVar1] = 1;
             FUN_0040d630(1);
@@ -250,11 +259,10 @@ void FUN_00462210(void)
         DAT_00717610 = 9999;
         LoadStringA(DAT_006f7348,0x67,&DAT_006e8a00,0xff);
         LoadStringA(DAT_006f7348,0x23a6,&DAT_006dace0,0xff);
-        FUN_0044d760(DAT_006e932c,&DAT_006dace0,&DAT_006e8a00,0);
+        s.slot3 = &DAT_006dace0;
+        FUN_0044d760(DAT_006e932c,s.slot3,&DAT_006e8a00,0);
       }
     }
-    else {
-      FUN_00450ad0();
-    }
+    break;
   }
 }

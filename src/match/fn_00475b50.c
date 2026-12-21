@@ -1,4 +1,4 @@
-// MATCH: partial (masked 98.3%, 4 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00475b50. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -67,56 +67,57 @@ int FUN_00476520(int param_1);
 void FUN_00475b50(void)
 
 {
-  short iVar1;
-
+#pragma pack(push, 1)
   struct {
-    char *slot7;
-    char *slot6;
-    char *slot5;
-    char *slot4;
-    char *slot3;
-    char *slot2;
-    char *slot1;
-    char *slot0;
-  } s;
-  int local_c;
+    char * slot7;
+    char * slot6;
+    char * slot3;
+    char * slot2;
+    char * slot5;
+    char * slot4;
+    char * slot1;
+    char * slot0;
+    int local_c;
+    int iVar1;
+  } _f;
+#pragma pack(pop)
+
   
   DAT_006dd4f8 = 0xb;
   switch (DAT_0069c994) {
   case 0:
     FUN_0040bd30(0x14);
     LoadStringA(DAT_006f7348,0x17f2,&DAT_006dace0,0xff);
-    s.slot0 = &DAT_006dace0;
-    FUN_004039a0(s.slot0,0x1e,0x40,6);
+    _f.slot0 = &DAT_006dace0;
+    FUN_004039a0(_f.slot0,0x1e,0x40,6);
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348,0x17f3,&DAT_006dace0,0xff);
-    s.slot1 = &DAT_006dace0;
-    FUN_004039a0(s.slot1,0x1e,0x5a,0);
+    _f.slot1 = &DAT_006dace0;
+    _f.iVar1 = FUN_004039a0(_f.slot1,0x1e,0x5a,0);
     DAT_00692fd4 = 0xf;
     DAT_00693014 = 0x13;
     break;
   case 2:
     FUN_0040bd30(0x15);
-  iVar1 = (int)&DAT_006dace0;
-    LoadStringA(DAT_006f7348,0x17f4,iVar1,0xff);
-    s.slot4 = &DAT_006dace0;
-    FUN_004039a0(s.slot4,0x1e,0x40,6);
+    LoadStringA(DAT_006f7348,0x17f4,&DAT_006dace0,0xff);
+    _f.slot4 = &DAT_006dace0;
+    FUN_004039a0(_f.slot4,0x1e,0x40,6);
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348,0x17f5,&DAT_006dace0,0xff);
-    s.slot5 = &DAT_006dace0;
-    FUN_004039a0(s.slot5,0x1e,0x5a,0);
+    _f.slot5 = &DAT_006dace0;
+    _f.iVar1 = FUN_004039a0(_f.slot5,0x1e,0x5a,0);
     DAT_00692fd4 = 0x13;
     DAT_00693014 = 0x11;
     break;
   case 1:
     FUN_0040bd30(0x16);
     LoadStringA(DAT_006f7348,0x17f6,&DAT_006dace0,0xff);
-    s.slot2 = &DAT_006dace0;
-    FUN_004039a0(s.slot2,0x1e,0x40,6);
+    _f.slot2 = &DAT_006dace0;
+    FUN_004039a0(_f.slot2,0x1e,0x40,6);
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348,0x17f7,&DAT_006dace0,0xff);
-    s.slot3 = &DAT_006dace0;
-    FUN_004039a0(s.slot3,0x1e,0x5a,0);
+    _f.slot3 = &DAT_006dace0;
+    _f.iVar1 = FUN_004039a0(_f.slot3,0x1e,0x5a,0);
     DAT_00692fd4 = 0x11;
     DAT_00693014 = 0xf;
     break;
@@ -124,18 +125,18 @@ void FUN_00475b50(void)
   _DAT_00692fd0 = DAT_00692fd4 + -1;
   _DAT_00693010 = DAT_00693014 + -1;
   LoadStringA(DAT_006f7348,0x17f8,&DAT_006dace0,0xff);
-  s.slot6 = &DAT_006dace0;
-  FUN_004039a0(s.slot6,0x1e,0x6a,0);
+  _f.slot6 = &DAT_006dace0;
+  FUN_004039a0(_f.slot6,0x1e,0x6a,0);
   LoadStringA(DAT_006f7348,0x17f9,&DAT_006dace0,0xff);
-  s.slot7 = &DAT_006dace0;
-  FUN_004039a0(s.slot7,0x1e,0x7a,0);
-  for (local_c = 0; local_c < *(short *)(&DAT_0069ee9e + DAT_006dc7e0 * 0xe78 + DAT_0069c994 * 0x18)
-      ; local_c = local_c + 1) {
-    FUN_00475ec0(local_c,0,0);
+  _f.slot7 = &DAT_006dace0;
+  FUN_004039a0(_f.slot7,0x1e,0x7a,0);
+  for (_f.local_c = 0; _f.local_c < *(short *)(&DAT_0069ee9e + DAT_006dc7e0 * 0xe78 + DAT_0069c994 * 0x18)
+      ; _f.local_c = _f.local_c + 1) {
+    FUN_00475ec0(_f.local_c,0,0);
     DAT_006dd4f8 = 100;
-    FUN_004039a0((&PTR_s_Active_Suspension_0071e6f8)[local_c],0x32,local_c * 0x14 + 0x82,0);
-    FUN_004091c0((byte)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + local_c] / 0xb,0x1e,
-                 local_c * 0x14 + 0x7e,0x10,0x10,DAT_006f7344);
+    FUN_004039a0((&PTR_s_Active_Suspension_0071e6f8)[_f.local_c],0x32,_f.local_c * 0x14 + 0x82,0);
+    FUN_004091c0((byte)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + _f.local_c] / 0xb,0x1e,
+                 _f.local_c * 0x14 + 0x7e,0x10,0x10,DAT_006f7344);
   }
   FUN_00476520(0);
 }
