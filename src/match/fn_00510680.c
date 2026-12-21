@@ -139,7 +139,7 @@ void FUN_00510680(void)
       }
     }
   }
-  local_ac = *(short *)(&DAT_00651258 + DAT_0064745c * 0xe) * 6000 +
+  local_ac = *(short *)(&DAT_00651258 + (&DAT_0064745c)[0] * 0xe) * 6000 +
              *(short *)(&DAT_0065125a + DAT_0064745c * 0xe) * 100 +
              *(short *)(&DAT_00651256 + DAT_0064745c * 0xe) * 360000 +
              (int)*(short *)(&DAT_0065125c + DAT_0064745c * 0xe) / 100;
