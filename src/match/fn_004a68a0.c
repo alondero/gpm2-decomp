@@ -230,8 +230,7 @@ void FUN_004a68a0(void)
     }
     else {
       DAT_006b3d28 = 1;
-      uVar7 = FUN_004a7600(DAT_0069c994);
-      if (*(uint *)(&DAT_0069f4ec + DAT_0069c994 * 0xe78) < uVar7) {
+      if (*(uint *)(&DAT_0069f4ec + DAT_0069c994 * 0xe78) < (uint)FUN_004a7600(DAT_0069c994)) {
         LoadStringA(DAT_006f7348,0x1c5a,&DAT_006e8a00,0xff);
         pcVar5 = &DAT_006e8a00;
         LoadStringA(DAT_006f7348,0x1c59,&DAT_006dace0,0xff);

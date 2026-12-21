@@ -76,7 +76,6 @@ void FUN_0046e4c0(int param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   short iVar1;
-  undefined4 uVar2;
   int local_134;
   int local_130;
   int local_12c;
@@ -112,8 +111,7 @@ void FUN_0046e4c0(int param_1,undefined4 param_2,int param_3,int param_4)
   iVar1 = FUN_0046db80(param_1,local_12c,local_130);
   if (iVar1 != 0) {
     LoadStringA(DAT_006f7348,0x2718,&DAT_006dace0,0xff);
-    uVar2 = FUN_004a6370(local_130);
-    sprintf(local_120,&DAT_006dace0,uVar2);
+    sprintf(local_120,&DAT_006dace0,FUN_004a6370(local_130));
     LoadStringA(DAT_006f7348,0x26fa,&DAT_006e8a00,0xff);
     iVar1 = FUN_0044d760(DAT_006e932c,local_120,&DAT_006e8a00,1);
     if (iVar1 == 1) {
@@ -127,7 +125,7 @@ void FUN_0046e4c0(int param_1,undefined4 param_2,int param_3,int param_4)
             if (iVar1 != 0) {
               iVar1 = FUN_0046e810(param_1,local_134,0);
               FUN_0045bae0(param_1,param_2,local_134,
-                           (&DAT_0069f16c)[local_134 * 0x10 + iVar1 + param_1 * 0xe78]);
+                           (&DAT_0069f16c)[local_134 * 0x10 + iVar1 * 1 + param_1 * 0xe78]);
             }
           }
         }
