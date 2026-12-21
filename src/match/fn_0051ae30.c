@@ -64,7 +64,7 @@ extern char s_________0071c248[];
 extern char s__d___2d___3d_0071c250[];
 int FUN_004039a0();
 int FUN_00403d00(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4);
-int FUN_00407d40(int param_1,undefined4 param_2);
+int FUN_00407d40();
 undefined * FUN_004087b0(int param_1);
 int sprintf();
 int strcpy();
@@ -72,11 +72,23 @@ int strcpy();
 void FUN_0051ae30(void)
 
 {
+  struct {
+    char *slot0;
+    char *slot1;
+    char *slot2;
+    char *slot3;
+    char *slot4;
+    char *slot5;
+    char *slot6;
+    char *slot7;
+    char *slot8;
+    char *slot9;
+  } s;
   bool bVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
-  int local_1bc;
+  unsigned int local_1bc;
   int local_18c;
   int local_184;
   int aiStack_17c [39];
@@ -125,38 +137,48 @@ void FUN_0051ae30(void)
   }
   DAT_006dd4f8 = 10;
   LoadStringA(DAT_006f7348,0x2339,&DAT_006dace0,0xff);
-  FUN_00403d00(&DAT_006dace0,0x140,0x3f,9);
+  s.slot0 = &DAT_006dace0;
+  FUN_00403d00(s.slot0,0x140,0x3f,9);
   DAT_006dd4f8 = 0xe0;
   LoadStringA(DAT_006f7348,0x2339,&DAT_006dace0,0xff);
-  FUN_00403d00(&DAT_006dace0,0x140,0x3d,9);
+  s.slot1 = &DAT_006dace0;
+  FUN_00403d00(s.slot1,0x140,0x3d,9);
   DAT_006dd4f8 = 0xdc;
   LoadStringA(DAT_006f7348,0x1b99,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,7,0x88,0);
+  s.slot2 = &DAT_006dace0;
+  FUN_004039a0(s.slot2,7,0x88,0);
   LoadStringA(DAT_006f7348,0x1b99,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,0x145,0x88,0);
+  s.slot3 = &DAT_006dace0;
+  FUN_004039a0(s.slot3,0x145,0x88,0);
   LoadStringA(DAT_006f7348,0x1b9a,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,0x8e,0x88,0);
+  s.slot4 = &DAT_006dace0;
+  FUN_004039a0(s.slot4,0x8e,0x88,0);
   LoadStringA(DAT_006f7348,0x1b9a,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,0x1cc,0x88,0);
+  s.slot5 = &DAT_006dace0;
+  FUN_004039a0(s.slot5,0x1cc,0x88,0);
   LoadStringA(DAT_006f7348,0x1b9b,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,0xe4,0x88,0);
+  s.slot6 = &DAT_006dace0;
+  FUN_004039a0(s.slot6,0xe4,0x88,0);
   LoadStringA(DAT_006f7348,0x1b9b,&DAT_006dace0,0xff);
-  FUN_004039a0(&DAT_006dace0,0x223,0x88,0);
+  s.slot7 = &DAT_006dace0;
+  FUN_004039a0(s.slot7,0x223,0x88,0);
   if (DAT_0066dc37 == 5) {
     LoadStringA(DAT_006f7348,0x1b9c,&DAT_006dace0,0xff);
-    FUN_004039a0(&DAT_006dace0,0x125,0x88,0);
+    s.slot8 = &DAT_006dace0;
+    FUN_004039a0(s.slot8,0x125,0x88,0);
     LoadStringA(DAT_006f7348,0x1b9c,&DAT_006dace0,0xff);
-    FUN_004039a0(&DAT_006dace0,0x263,0x88,0);
+    s.slot9 = &DAT_006dace0;
+    FUN_004039a0(s.slot9,0x263,0x88,0);
   }
   DAT_006dd4f8 = 0xb;
   for (local_184 = 0; local_184 < 0x1a; local_184 = local_184 + 1) {
-    if (local_184 < 0xd) {
-      local_40 = 7;
-      local_1bc = local_184 << 4;
-    }
-    else {
+    if (local_184 >= 0xd) {
       local_40 = 0x145;
       local_1bc = (local_184 + -0xd) * 0x10;
+    }
+    else {
+      local_40 = 7;
+      local_1bc = local_184 << 4;
     }
     local_e0 = local_1bc + 0x98;
     iVar3 = aiStack_17c[local_184];
@@ -204,8 +226,7 @@ void FUN_0051ae30(void)
         }
         if (DAT_0066dc37 == 5) {
           iVar4 = local_40 + 0x12e;
-          iVar3 = FUN_00407d40(local_38,0,local_e0,0);
-          FUN_004039a0(local_38,iVar4 - iVar3);
+          FUN_004039a0(local_38,iVar4 - FUN_00407d40(local_38,0),local_e0,0);
         }
       }
     }

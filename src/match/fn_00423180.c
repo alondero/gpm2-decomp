@@ -162,6 +162,7 @@ FUN_00423180(int param_1,int param_2,int param_3,int param_4,int param_5,int par
     local_28 = (int)*(short *)(&DAT_0069d252 + param_3 * 0x4e);
     local_8 = (int)(char)(&DAT_0069d250)[param_3 * 0x4e];
     local_10 = (int)*(short *)(&DAT_0069d24e + param_3 * 0x4e);
+    break;
   }
   if (*local_c < 3) {
     DAT_0069c998 = (uint)(1 < *local_c);
@@ -178,11 +179,11 @@ FUN_00423180(int param_1,int param_2,int param_3,int param_4,int param_5,int par
           else {
             iVar2 = ((uint)(byte)(&DAT_0069f2a6)[local_20 * 0xe78] -
                     (uint)(byte)(&DAT_0069f2a8)[local_20 * 0xe78]) + 1;
-            if ((iVar2 <= 0) || (((iVar2 * 5 + 100) * local_14) / 100 <= param_4)) {
-              uVar1 = 0;
+            if ((iVar2 > 0) && (((iVar2 * 5 + 100) * local_14) / 100 > param_4)) {
+              uVar1 = 1;
             }
             else {
-              uVar1 = 1;
+              uVar1 = 0;
             }
           }
         }

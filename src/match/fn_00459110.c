@@ -1,4 +1,4 @@
-// MATCH: partial (masked 85.1%, 64 differ)
+// MATCH: partial (masked 86.8%, 58 differ)
 // Oracle function at virtual address 0x00459110. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
