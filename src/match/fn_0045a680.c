@@ -1,4 +1,4 @@
-// MATCH: partial (masked 85.0%, 53 differ)
+// MATCH: partial (masked 85.4%, 51 differ)
 // Oracle function at virtual address 0x0045a680. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -71,6 +71,8 @@ int sprintf();
 void FUN_0045a680(void)
 
 {
+  int iVar1;
+
   bool bVar1;
   int iVar2;
   int iVar3;
@@ -125,11 +127,11 @@ void FUN_0045a680(void)
   sprintf((char *)(local_5c + 0x20),s_part_part_d_edy_00717974,DAT_0069c99c);
   FUN_00403340(local_5c + 0x20,DAT_006f7344,0xa500);
   for (; (int)local_7c < 0x10; local_7c = local_7c + 1) {
-    if (*local_8 < 8) {
-      local_80 = (uint)*local_8;
+    if (*local_8 >= 8) {
+      local_80 = *local_8 - 8;
     }
     else {
-      local_80 = *local_8 - 8;
+      local_80 = (uint)*local_8;
     }
     if ((*(int *)(&DAT_006b2250 + (DAT_0069c99c * 0x10 + local_7c) * 6) >= 0) && (*local_8 != 0x10))
     {
@@ -154,7 +156,8 @@ void FUN_0045a680(void)
     }
   }
   for (local_7c = 0; (int)local_7c < 0x10; local_7c = local_7c + 1) {
-    if (((-1 < *(int *)(&DAT_006b2250 + (DAT_0069c99c * 0x10 + local_7c) * 6)) &&
+  iVar1 = (int)&DAT_006b2250;
+    if (((-1 < *(int *)(iVar1 + (DAT_0069c99c * 0x10 + local_7c) * 6)) &&
         ((&DAT_0069f16c)[DAT_0069c99c * 0x10 + DAT_006dc7e0 * 0xe78 + local_7c] != '\x10')) &&
        ((int)*(char *)((int)&DAT_0069ced4 + DAT_0069c99c) < (int)local_7c)) {
       FUN_004091c0(2,(uint)local_5c[local_7c + 0x10] + (local_7c & 3) * 0x45 + 0xc5,
