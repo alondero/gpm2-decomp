@@ -1,4 +1,4 @@
-// MATCH: partial (masked 85.6%, 63 differ)
+// MATCH: partial (masked 85.1%, 65 differ)
 // Oracle function at virtual address 0x00477fe0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -68,20 +68,18 @@ void FUN_00477fe0(void)
 {
   undefined1 local_pad[4];
 
-  struct {
-    char *slot0;
-    char *slot1;
-    char *slot2;
-    char *slot3;
-    char *slot4;
-    char *slot5;
-    char *slot6;
-    char *slot7;
-    char *slot8;
-    char *slot9;
-    char *slot10;
-    char *slot11;
-  } s;
+  char *slot0;
+  char *slot1;
+  char *slot2;
+  char *slot3;
+  char *slot4;
+  char *slot5;
+  char *slot6;
+  char *slot7;
+  char *slot8;
+  char *slot9;
+  char *slot10;
+  char *slot11;
   int iVar1;
   uint uVar2;
   int local_28;
@@ -95,22 +93,22 @@ void FUN_00477fe0(void)
   FUN_0040bd30(0x62);
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x17ed,&DAT_006dace0,0xff);
-  s.slot0 = &DAT_006dace0;
-  iVar1 = FUN_004039a0(s.slot0,0x28,0x32,4) + 10;
+  slot0 = &DAT_006dace0;
+  iVar1 = FUN_004039a0(slot0,0x28,0x32,4) + 10;
   LoadStringA(DAT_006f7348,0x3afd,&DAT_006dace0,0xff);
-  s.slot1 = &DAT_006dace0;
-  FUN_004039a0(s.slot1,iVar1,0x32,6);
+  slot1 = &DAT_006dace0;
+  FUN_004039a0(slot1,iVar1,0x32,6);
   DAT_006dd4f8 = 100;
   LoadStringA(DAT_006f7348,0x26c6,&DAT_006dace0,0xff);
-  s.slot2 = &DAT_006dace0;
-  FUN_004039a0(s.slot2,0xad,0x56,0);
+  slot2 = &DAT_006dace0;
+  FUN_004039a0(slot2,0xad,0x56,0);
   LoadStringA(DAT_006f7348,0x26c7,&DAT_006dace0,0xff);
-  s.slot3 = &DAT_006dace0;
-  FUN_004039a0(s.slot3,0x10e,0x56,0);
+  slot3 = &DAT_006dace0;
+  FUN_004039a0(slot3,0x10e,0x56,0);
   DAT_006dd4f8 = 0xdc;
   LoadStringA(DAT_006f7348,0x26be,&DAT_006dace0,0xff);
-  s.slot4 = &DAT_006dace0;
-  FUN_004039a0(s.slot4,0x28,0x46,0);
+  slot4 = &DAT_006dace0;
+  FUN_004039a0(slot4,0x28,0x46,0);
   for (local_28 = 0; local_28 < 9; local_28 = local_28 + 1) {
     uVar2 = (byte)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + local_28] / 10;
     if (uVar2 == 0) {
@@ -119,13 +117,13 @@ void FUN_00477fe0(void)
           (*(short *)(&DAT_0069eeb8 + DAT_006dc7e0 * 0xe78 + local_28 * 2) == 0)) &&
          (*(short *)(&DAT_0069eed0 + DAT_006dc7e0 * 0xe78 + local_28 * 2) == 0)) {
         LoadStringA(DAT_006f7348,0x26cc,&DAT_006dace0,0xff);
-        s.slot5 = &DAT_006dace0;
-        FUN_004039a0(s.slot5,0xae,local_1c + 2,0);
+        slot5 = &DAT_006dace0;
+        FUN_004039a0(slot5,0xae,local_1c + 2,0);
       }
       else {
         LoadStringA(DAT_006f7348,0x3b67,&DAT_006dace0,0xff);
-        s.slot6 = &DAT_006dace0;
-        FUN_004039a0(s.slot6,0xae,local_1c + -3,0);
+        slot6 = &DAT_006dace0;
+        FUN_004039a0(slot6,0xae,local_1c + -3,0);
       }
     }
     else if (uVar2 < 6) {
@@ -152,13 +150,13 @@ void FUN_00477fe0(void)
         DAT_006dd4f8 = 0xb;
         if (local_24 == 0) {
           LoadStringA(DAT_006f7348,0x26c8,&DAT_006dace0,0xff);
-          s.slot7 = &DAT_006dace0;
-          FUN_004039a0(s.slot7,0x10b,local_1c + 2,0);
+          slot7 = &DAT_006dace0;
+          FUN_004039a0(slot7,0x10b,local_1c + 2,0);
         }
         else if (local_24 == 0) {
           LoadStringA(DAT_006f7348,0x26c9,&DAT_006dace0,0xff);
-          s.slot8 = &DAT_006dace0;
-          FUN_004039a0(s.slot8,0x10b,local_1c + 2,0);
+          slot8 = &DAT_006dace0;
+          FUN_004039a0(slot8,0x10b,local_1c + 2,0);
         }
         else {
           local_24 = local_24 / 10;
@@ -182,12 +180,12 @@ void FUN_00477fe0(void)
   FUN_004555d0(1,0x1b3,0x1ab,0,0);
   DAT_006dd4f8 = 0xb;
   LoadStringA(DAT_006f7348,0x1c53,&DAT_006dace0,0xff);
-  s.slot9 = &DAT_006dace0;
-  FUN_004039a0(s.slot9,0xc3,0x19b,0);
+  slot9 = &DAT_006dace0;
+  FUN_004039a0(slot9,0xc3,0x19b,0);
   LoadStringA(DAT_006f7348,0x1c55,&DAT_006dace0,0xff);
-  s.slot10 = &DAT_006dace0;
-  FUN_004039a0(s.slot10,0x13b,0x19b,0);
+  slot10 = &DAT_006dace0;
+  FUN_004039a0(slot10,0x13b,0x19b,0);
   LoadStringA(DAT_006f7348,0x1c54,&DAT_006dace0,0xff);
-  s.slot11 = &DAT_006dace0;
-  FUN_004039a0(s.slot11,0x1b3,0x19b,0);
+  slot11 = &DAT_006dace0;
+  FUN_004039a0(slot11,0x1b3,0x19b,0);
 }
