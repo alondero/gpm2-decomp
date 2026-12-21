@@ -1,4 +1,4 @@
-// MATCH: partial (masked 94.8%, 35 differ)
+// MATCH: partial (masked 97.2%, 24 differ)
 // Oracle function at virtual address 0x004d04d0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -144,7 +144,7 @@ void FUN_004d04d0(void)
   for (local_1ec = 0; local_1ec < 3; local_1ec = local_1ec + 1) {
     DAT_006dd4f8 = 0xb;
     if ((((int)*(short *)(&DAT_006b47fa + local_1ec * 0x90 + DAT_006dc7e0 * 0x1b0) < (int)local_1e8)
-        && (99 < (byte)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78])) ||
+        && ((byte)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78] >= 100)) ||
        (*(short *)(&DAT_006b47fa + local_1ec * 0x90 + DAT_006dc7e0 * 0x1b0) == -1)) {
       DAT_006dd4f8 = 0xe0;
     }
@@ -186,15 +186,15 @@ void FUN_004d04d0(void)
     local_1e8 = *(ushort *)(&DAT_0069eb66 + DAT_006dc7e0 * 0xe78) - 0x7cc;
   }
   DAT_006dd4f8 = 100;
+  local_1d8 = 0x15e;
   LoadStringA(DAT_006f7348,0x26f7,&DAT_006dace0,0xff);
   s.slot7 = &DAT_006dace0;
-  iVar2 = FUN_004039a0(s.slot7,0x28,0x15e,0);
+  local_x = FUN_004039a0(s.slot7,0x28,local_1d8,0) + 5;
   uVar3 = FUN_004d0030((int)DAT_006dc7e0,1);
   LoadStringA(DAT_006f7348,0x26f4,&DAT_006dace0,0xff);
   s.slot8 = &DAT_006dace0;
-  uVar3 = FUN_004a6370(uVar3);
-  sprintf(local_1cc,s.slot8,local_1e8 + 0x7cc,uVar3);
-  FUN_004039a0(local_1cc,iVar2 + 5,0x15e,0);
+  sprintf(local_1cc,s.slot8,local_1e8 + 0x7cc,FUN_004a6370(uVar3));
+  FUN_004039a0(local_1cc,local_x,local_1d8,0);
   iVar1 = *(int *)(&DAT_0069def6 + (uint)(byte)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x20);
   if (iVar1 == 0) {
     LoadStringA(DAT_006f7348,0x26f6,&DAT_006dace0,0xff);
@@ -204,8 +204,7 @@ void FUN_004d04d0(void)
   else {
     LoadStringA(DAT_006f7348,0x26f5,&DAT_006dace0,0xff);
     s.slot10 = &DAT_006dace0;
-    uVar3 = FUN_004a6370(iVar1);
-    sprintf(local_1cc,s.slot10,uVar3);
+    sprintf(local_1cc,s.slot10,FUN_004a6370(iVar1));
   }
-  FUN_004039a0(local_1cc,iVar2 + 5,0x16e,0);
+  FUN_004039a0(local_1cc,local_x,local_1d8 + 0x10,0);
 }
