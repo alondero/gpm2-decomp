@@ -1114,3 +1114,30 @@ no amount of `break`/`return` rearrangement reproduces.
   large-constant identities, explicit parentheses, casts, unsigned types and reversed
   written order all emit identical bytes. `FUN_00409980` is parked at two diffs on this
   wall; do not re-probe it without a new lever.
+- **Loop bounds can be reassigned before the loop, not recomputed in the
+  condition**. When the oracle subtracts once and stores back into the bound
+  local before a countdown loop, write `bound = n - bound;` above the loop and
+  compare against the plain local. Unlocked `FUN_00476150`.
+- **Defensive colour arithmetic is written out, not folded**. When the oracle
+  computes `10 - x` into a real frame local and later reloads it for `+ 0x17`,
+  the original wrote the unfolded expression through a named local in each
+  branch; folding to `0x21 - x` loses both the local and the store/reload.
+  Unlocked `FUN_00476150`.
+- **Ghidra can invert sibling branch bodies and invent output-argument locals**.
+  When two symmetric branches decode with opposite string ids, check the oracle
+  byte order before trusting the pseudocode; `LoadStringA` output pointers and
+  sizes passed as immediates in the oracle mean the `lpBuffer`/`cchBufferMax`
+  locals never existed. Unlocked `FUN_005146b0`.
+- **A dead selector local can be real prologue state**. When the oracle opens by
+  copying a global into a frame slot and selecting between two constants
+  (0x1c/0xe) that nothing later reads, write exactly that; VC2 keeps the dead
+  stores. Post-decrement scan loops (`while (0 < len--)`) materialise their
+  temporaries as additional real frame occupants. Unlocked `FUN_00470430`.
+- **Oracle slot assignment can be invariant to declaration order**. When the
+  frame solver reports two locals each wanting the other's slot and swapping
+  declarations changes nothing, the real problem is usually the split of which
+  statements use which variable — check the oracle address ranges per slot
+  rather than permuting declarations. Unlocked `FUN_0050bfa0`.
+- **Full-size object directories fill the disk**. `build/match/obj-*` trees
+  accumulate gigabytes across long sessions; if a source file is mysteriously
+  truncated or compiles fail with C1085, check `df` and delete them.
