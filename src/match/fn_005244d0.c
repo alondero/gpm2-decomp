@@ -1,4 +1,4 @@
-// MATCH: partial (masked 93.0%, 12 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x005244d0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -68,68 +68,74 @@ int FUN_004051f0(int param_1, int param_2);
 void FUN_005244d0(void)
 
 {
-  int bVar1;
-  int uVar2;
-  int sVar3;
-  int local_2c;
-  int local_24;
-  int local_20;
-  int local_1c;
-  int local_18;
-  int local_14;
-  int local_10;
-  int local_c;
-  int local_8;
+#pragma pack(push, 1)
+  struct {
+    int uVar2;
+    int sVar3;
+    int local_2c;
+    int bVar1;
+    int local_24;
+    int local_20;
+    int local_1c;
+    int local_18;
+    int local_14;
+    int local_10;
+    int local_c;
+    int local_8;
+  } _f;
+#pragma pack(pop)
   
-  local_18 = 0;
-  local_c = 0;
-  local_18 = 0;
-  local_8 = 0;
-  local_20 = (int)(short)(&DAT_006811a2)[DAT_0068ec66 * 7];
-  local_2c = (int)(short)(&DAT_006811a4)[DAT_0068ec66 * 7];
-  sVar3 = (&DAT_006811a6)[DAT_0068ec66 * 7];
-  local_c = 0;
+  _f.sVar3 = 0;
+  _f.bVar1 = 0;
+  _f.local_18 = 0;
+  _f.local_8 = 0;
+  _f.local_20 = (int)(short)(&DAT_006811a2)[DAT_0068ec66 * 7];
+  _f.local_2c = (int)(short)(&DAT_006811a4)[DAT_0068ec66 * 7];
+  _f.sVar3 = (&DAT_006811a6)[DAT_0068ec66 * 7];
+  _f.local_c = 0;
   DAT_006dfb08 = 0xdc;
   do {
-    bVar1 = true;
-    for (local_10 = local_20 + -1; local_10 < local_20 + 2; local_10 = local_10 + 1) {
-      for (local_14 = local_2c + -1; local_14 < local_2c + 2; local_14 = local_14 + 1) {
-        if (((local_20 != local_10) || (local_2c != local_14)) &&
-           ((local_10 != local_1c || (local_14 != local_24)))) {
-          uVar2 = (ushort)*(byte *)(local_14 * 0x280 + local_10 + DAT_0067d820);
-          if (((uVar2 == 0x6e) || (uVar2 == 0x69)) || ((uVar2 >= 97 && (uVar2 < 0x69)))) {
-            bVar1 = false;
-            if ((uVar2 < 0x61) || (uVar2 > 104)) {
-              if ((uVar2 == 0x69) && (local_18 < 0xf)) {
-                *(short *)(&DAT_006907c2 + local_18 * 2) = (short)local_c;
-                local_18 = local_18 + 1;
-              }
-            }
-            else {
-              sVar3 = uVar2 - 0x61;
-            }
-            (&DAT_0068ec6a)[local_c * 7] = (short)local_10;
-            (&DAT_0068ec6c)[local_c * 7] = (short)local_14;
-            *(short *)(&DAT_0068ec6e + local_c * 0xe) = sVar3;
-            *(undefined2 *)(&DAT_0068ec72 + local_c * 0xe) = 0x46;
-            *(undefined2 *)(&DAT_0068ec74 + local_c * 0xe) = 0;
-            local_c = local_c + 1;
-            FUN_004051f0(local_20,local_2c);
-            local_1c = local_20;
-            local_24 = local_2c;
-            local_20 = local_10;
-            local_2c = local_14;
-            local_10 = local_10 + 2;
-            local_8 = local_8 + 1;
-            break;
+    _f.bVar1 = true;
+    for (_f.local_10 = _f.local_20 + -1; _f.local_10 < _f.local_20 + 2; _f.local_10 = _f.local_10 + 1) {
+      for (_f.local_14 = _f.local_2c + -1; _f.local_14 < _f.local_2c + 2; _f.local_14 = _f.local_14 + 1) {
+        if ((_f.local_10 == (_f.local_20 + 0)) && (_f.local_2c == _f.local_14)) {
+          continue;
+        }
+        if ((_f.local_10 == _f.local_1c) && (_f.local_14 == _f.local_24)) {
+          continue;
+        }
+        _f.uVar2 = (ushort)*(byte *)(_f.local_14 * 0x280 + _f.local_10 + DAT_0067d820);
+        if (((_f.uVar2 == 0x6e) || (_f.uVar2 == 0x69)) || ((_f.uVar2 >= 0x61 && (_f.uVar2 <= 0x68)))) {
+          _f.bVar1 = false;
+          if ((_f.uVar2 >= 0x61) && (_f.uVar2 <= 0x68)) {
+            _f.sVar3 = _f.uVar2 - 0x61;
           }
-          if ((uVar2 == 0x73) || (uVar2 == 0x60)) {
-            DAT_0068ec62 = local_8;
+          else {
+            if ((_f.uVar2 == 0x69) && (_f.local_18 < 0xf)) {
+              *(short *)(&DAT_006907c2 + _f.local_18 * 2) = (short)_f.local_c;
+              _f.local_18 = _f.local_18 + 1;
+            }
           }
+          (&DAT_0068ec6a)[_f.local_c * 7] = (short)_f.local_10;
+          (&DAT_0068ec6c)[_f.local_c * 7] = (short)_f.local_14;
+          *(short *)(&DAT_0068ec6e + _f.local_c * 0xe) = _f.sVar3;
+          *(undefined2 *)(&DAT_0068ec72 + _f.local_c * 0xe) = 0x46;
+          *(undefined2 *)(&DAT_0068ec74 + _f.local_c * 0xe) = 0;
+          _f.local_c = _f.local_c + 1;
+          FUN_004051f0(_f.local_20,_f.local_2c);
+          _f.local_1c = _f.local_20;
+          _f.local_24 = _f.local_2c;
+          _f.local_20 = _f.local_10;
+          _f.local_2c = _f.local_14;
+          _f.local_10 = _f.local_10 + 2;
+          _f.local_14 = _f.local_14 + 2;
+          _f.local_8 = _f.local_8 + 1;
+          break;
+        }
+        if ((_f.uVar2 == 0x73) || (_f.uVar2 == 0x60)) {
+          DAT_0068ec62 = _f.local_8;
         }
       }
     }
-    if (bVar1) {
-    }
-  } while( true );
+  } while (_f.bVar1 == 0);
 }

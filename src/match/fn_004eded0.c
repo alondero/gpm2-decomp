@@ -1,4 +1,4 @@
-// MATCH: partial (masked 86.9%, 21 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004eded0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
 
 #define WIN32_LEAN_AND_MEAN
@@ -56,7 +56,7 @@ typedef int code();
 
 extern unsigned int DAT_005b03e0;
 extern int DAT_005b03e8;
-extern int DAT_005b04a4;
+extern int DAT_005b04a4[];
 extern int DAT_005b04ac;
 extern int DAT_005b04b8;
 extern char DAT_005b04bc;
@@ -77,48 +77,54 @@ int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 int FUN_004eded0(void)
 
 {
-  int iVar1;
-  int local_20;
-  undefined4 local_1c [2];
-  int local_14;
-  uint local_10;
+#pragma pack(push, 1)
+  struct {
+    int local_24;
+    int iVar1;
+    int local_20;
+    int local_1c[2];
+    int local_14[4];
+  } _f;
+#pragma pack(pop)
   
-  local_20 = FUN_004ee7d0(&local_14,0x10);
-  if (local_20 >= 0) {
-    if ((local_10 & 0xffff) == 0xf1fa) {
-      iVar1 = local_14 + -0x10;
-      if ((0 < iVar1) && ((local_20 = FUN_004ee700(local_1c,iVar1), -1 + 0) < local_20)) {
-        local_20 = FUN_004ee820(local_1c,iVar1);
-        if ((-1 < local_20) &&
-           ((local_20 = FUN_004edd70(&local_14,local_1c[0]), DAT_005b03e8 != 0 &&
-            (DAT_005b04ac + 0 == DAT_005b08d8)))) {
-          for (local_20 = 0; local_20 < DAT_005b04a4; local_20 = local_20 + 1) {
+  _f.local_20 = FUN_004ee7d0(_f.local_14,0x10);
+  if (_f.local_20 >= 0) {
+    if ((_f.local_14[1] & 0xffff) == 0xf1fa) {
+      _f.iVar1 = _f.local_14[0] + -0x10;
+      if ((0 < _f.iVar1) && ((_f.local_20 = FUN_004ee700(_f.local_1c,_f.iVar1)) >= 0)) {
+        _f.local_20 = FUN_004ee820(_f.local_1c,_f.iVar1);
+        if (_f.local_20 >= 0) {
+          _f.local_20 = FUN_004edd70(_f.local_14,_f.local_1c[0]);
+          if (DAT_005b03e8 != 0 && (DAT_005b04ac + 0 == DAT_005b08d8)) {
+            for (_f.local_20 = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > _f.local_20; _f.local_20 = _f.local_20 + 1) {
+            }
           }
         }
-        FUN_004ee750(local_1c);
+        FUN_004ee750(_f.local_1c);
       }
-      if ((DAT_005b04bc & 1) == 0) {
-        if ((DAT_005b04bc & 2) == 0) {
-          WinGBitBlt(DAT_006dacd0,DAT_005b04b8,DAT_005b04c4,DAT_005b08d0,DAT_005b0a84,DAT_005b03e0,0
-                     ,0);
-        }
-        else {
-          WinGStretchBlt(DAT_006dacd0,0,0,0x280,0x1cc,DAT_005b03e0,0,0,DAT_005b08d0,DAT_005b0a84);
-        }
+      if (((DAT_005b04bc & 0x10) == 0x10) == 0) {
       }
-      else {
+      if ((DAT_005b04bc & 1) == 1) {
         WinGStretchBlt(DAT_006dacd0,DAT_005b04b8,DAT_005b04c4,DAT_005b08d0 * 2,DAT_005b0a84 * 2,
                        DAT_005b03e0,0,0,DAT_005b08d0,DAT_005b0a84);
       }
-      iVar1 = DAT_005b04ac;
-      DAT_005b04ac = DAT_005b04ac + 1;
-      if (DAT_005b08d8 == iVar1) {
+      else {
+        if ((DAT_005b04bc & 2) == 2) {
+          WinGStretchBlt(DAT_006dacd0,0,0,0x280,0x1cc,DAT_005b03e0,0,0,DAT_005b08d0,DAT_005b0a84);
+        }
+        else {
+          WinGBitBlt(DAT_006dacd0,DAT_005b04b8,DAT_005b04c4,DAT_005b08d0,DAT_005b0a84,DAT_005b03e0,0,0);
+        }
+      }
+      _f.local_24 = DAT_005b04ac;
+      DAT_005b04ac++;
+      if (_f.local_24 == (DAT_005b08d8 + 0x40000000 - 0x40000000)) {
         FUN_004ee3d0();
       }
     }
     else {
-      local_20 = -3;
+      _f.local_20 = -3;
     }
   }
-  return local_20;
+  return _f.local_20;
 }

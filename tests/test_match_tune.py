@@ -709,6 +709,34 @@ def test_if_without_else_can_move_body_into_else_after_inversion():
     assert variant.index("else") < variant.index("one();")
 
 
+def test_flag_controlled_do_while_becomes_the_loop_condition():
+    from tools.match_tune import flag_controlled_do_whiles
+
+    source = """void FUN(void)
+{
+  int done;
+
+  do {
+    done = scan();
+    if (done) {
+      return;
+    }
+  } while( true );
+}
+"""
+    variants = flag_controlled_do_whiles(source)
+    assert "flag-do-while-0" in variants
+    variant = variants["flag-do-while-0"]
+    assert "  } while (done == 0);" in variant
+    assert "if (done)" not in variant
+    assert "return;" not in variant
+
+    empty_guard = source.replace("      return;\n", "")
+    empty_variant = flag_controlled_do_whiles(empty_guard)["flag-do-while-0"]
+    assert "  } while (done == 0);" in empty_variant
+    assert flag_controlled_do_whiles in match_tune.RULES
+
+
 def test_conjunction_guard_can_be_split_into_early_returns():
     from tools.match_tune import split_conjunction_guards
 

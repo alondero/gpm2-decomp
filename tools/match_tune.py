@@ -769,6 +769,36 @@ def invert_if_without_else(source):
     return variants
 
 
+def flag_controlled_do_whiles(source):
+    """Rewrite a trailing empty/return flag test before `while (true)` as the loop condition."""
+    lines = source.splitlines(True)
+    variants = {}
+
+    for index, line in enumerate(lines):
+        found = re.match(r"^(\s*)if \(([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\) \{\s*$", line)
+        if not found:
+            continue
+        indent, flag = found.groups()
+        cursor = index + 1
+        while cursor < len(lines) and not lines[cursor].strip():
+            cursor += 1
+        if cursor < len(lines) and lines[cursor].strip() == "return;":
+            cursor += 1
+            while cursor < len(lines) and not lines[cursor].strip():
+                cursor += 1
+        if cursor >= len(lines) or lines[cursor] != indent + "}\n" or cursor + 1 >= len(lines):
+            continue
+        closing = re.match(r"^(\s*)\}\s*while\s*\(\s*true\s*\);\s*$", lines[cursor + 1])
+        if closing is None:
+            continue
+        changed = lines[:]
+        changed[index:cursor + 2] = [closing.group(1) + "} while (" + flag + " == 0);\n"]
+        variants["flag-do-while-%d" % len(variants)] = "".join(changed)
+        if len(variants) >= 4:
+            break
+    return variants
+
+
 def split_conjunction_guards(source):
     """Split a conjunctive body guard into equivalent early-return guards."""
     lines = source.splitlines(True)
@@ -2810,6 +2840,7 @@ RULES = (
     invert_if_else_branches,
     remove_empty_else_blocks,
     invert_if_without_else,
+    flag_controlled_do_whiles,
     split_conjunction_guards,
     extern_sign_flips,
     local_array_sign_flips,

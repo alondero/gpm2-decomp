@@ -5112,9 +5112,11 @@ def test_formation_transition_bit_invokes_detailed_516460(boot_exe):
         import time as _time
         for _ in range(2):
             press_enter(hwnd, 0.3)
-        for _ in range(3):
+        for session_index in range(3):
             start_running_session(process, hwnd)
             end_running_session_ok(process, hwnd)
+            if session_index < 2:
+                wait_for_trace(TRACE, f"weekend_hub_ready type={session_index + 2}", process)
             _time.sleep(0.2)
         wait_for_trace(TRACE, "formation_dialog_ready type=4", process)
         press_enter(hwnd)
