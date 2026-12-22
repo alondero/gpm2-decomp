@@ -20,7 +20,7 @@ extern unsigned int network_player;
 extern unsigned int network_players;
 extern unsigned int network_mode;
 extern unsigned int DAT_00589fa8;
-extern unsigned char DAT_00589fd8;
+extern unsigned char players_ready;
 extern unsigned char difficulty_choice;
 extern unsigned char team_names;
 extern unsigned char game_folder;
@@ -32,9 +32,9 @@ extern char s__s_SaveGame_Net_0071b92c[];
 int set_up_new_game(void);
 int move_players_first(void);
 int save_or_load(int mode, char *name);
-int send_file(unsigned int param_1, LPCSTR name, unsigned char param_3);
+int send_file(unsigned int target, LPCSTR name, unsigned char param_3);
 int show_waiting_notice(void);
-int FUN_005354c0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int send_dde_packet(unsigned int machine, unsigned int data, unsigned int size);
 int memcpy();
 int sprintf();
 int strcmp();
@@ -51,7 +51,7 @@ void FUN_00504470(int param_1)
         unsigned int local_1a6;
         unsigned int local_1a2;
         unsigned char local_19e_pad[2];
-        unsigned char local_19c;
+        unsigned char data;
         unsigned char buffer [199];
         int local_d4;
         int team;
@@ -120,9 +120,9 @@ void FUN_00504470(int param_1)
             f.local_1aa = 0;
             f.local_1a6 = 0;
             f.local_1a2 = f.local_d4 << 8 | f.j;
-            f.local_19c = (unsigned char)f.j;
+            f.data = (unsigned char)f.j;
             memcpy(f.buffer, &f.local_4[0], 0x12);
-            FUN_005354c0(f.j, &f.local_19c, 0x13);
+            send_dde_packet(f.j, &f.data, 0x13);
             goto send_increment;
         }
     send_done:
@@ -132,7 +132,7 @@ void FUN_00504470(int param_1)
             save_or_load(8, &DAT_0071b928);
         }
         DAT_00589fa8 = 1;
-        DAT_00589fd8 = 0;
+        players_ready = 0;
         _DAT_00589fd4 = 1;
         sprintf(f.name, s__s_SaveGame_Net_0071b92c, &game_folder);
         save_or_load(1, f.name);

@@ -5,7 +5,7 @@ __declspec(dllimport) int __stdcall GetWindowLongA(int, int);
 __declspec(dllimport) int __stdcall SetWindowLongA(int, int, int);
 __declspec(dllimport) int __stdcall RedrawWindow(int, int, int, int);
 
-void FUN_00537890(int handle)
+void remove_window_menu(int handle)
 {
     if ((GetWindowLongA(handle, -0x10) & 0x80000) == 0) {
     } else {

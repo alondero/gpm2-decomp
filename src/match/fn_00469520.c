@@ -5,7 +5,7 @@
 
 int find_driver(unsigned int team, unsigned int seat);
 
-unsigned int FUN_00469520(unsigned int team, int seat)
+unsigned int driver_can_report(unsigned int team, int seat)
 {
     int index;
 

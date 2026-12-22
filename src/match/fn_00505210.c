@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505210.
 
-extern int DAT_0057b2da;
+extern int chat_edit_box;
 extern int DAT_0057b2de;
 extern int DAT_0057b2e2;
 extern char DAT_0071ba28[];
 extern char DAT_0071ba30[];
 extern char DAT_0071ba34[];
-extern int FUN_00506540();
+extern int send_chat_line();
 __declspec(dllimport) int __stdcall CallWindowProcA(int, int, int, int, int);
 extern int __stdcall DragFinish(int);
 extern int __stdcall DragQueryFileA(int, int, int, int);
@@ -37,8 +37,8 @@ int __stdcall FUN_00505210(int handle, int message, int wparam, int lparam)
     case 0x100:
         if (wparam == 0xd) {
             SendMessageA(DAT_0057b2de, 0xf3, 1, 0);
-            FUN_00506540();
-            SendMessageA(DAT_0057b2da, 0xb1, 0, -1);
+            send_chat_line();
+            SendMessageA(chat_edit_box, 0xb1, 0, -1);
             SendMessageA(DAT_0057b2de, 0xf3, 0, 0);
             return 0;
         }
@@ -53,8 +53,8 @@ int __stdcall FUN_00505210(int handle, int message, int wparam, int lparam)
             do {
                 _f.local_1a0 = fgets((int)_f.text, 0xc7, _f.stream);
                 if (_f.local_1a0 != 0) {
-                    SetWindowTextA(DAT_0057b2da, (int)_f.text);
-                    FUN_00506540();
+                    SetWindowTextA(chat_edit_box, (int)_f.text);
+                    send_chat_line();
                 }
             } while (_f.local_1a0 != 0);
             fclose(_f.stream);

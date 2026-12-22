@@ -19,12 +19,12 @@ int draw_control(int control, unsigned int flags);
 int draw_car_name_button(int redraw);
 int draw_mechanics_bar(unsigned int x, unsigned int y, unsigned int redraw);
 int draw_gear_ratios(int redraw);
-int FUN_00457b20(int param_1, int redraw);
+int draw_tyre_pressure(int param_1, int redraw);
 int draw_wing_angles(int param_1, int redraw);
 int draw_chassis_weight(int team, int seat, int x, int y, int redraw);
 int draw_page_title(void);
 int FUN_0046af70(int redraw);
-int FUN_0046afe0(int redraw);
+int draw_brake_balance(int redraw);
 int FUN_0046d490(int param_1, int param_2);
 
 void draw_car_setup_page(void)
@@ -44,8 +44,8 @@ void draw_car_setup_page(void)
     draw_page_title();
     draw_gear_ratios(0);
     draw_wing_angles(4, 0);
-    FUN_00457b20(4, 0);
-    FUN_0046afe0(0);
+    draw_tyre_pressure(4, 0);
+    draw_brake_balance(0);
     FUN_0046af70(0);
     FUN_0046d490(0xffffffff, 0);
     text_colour = 0xb;

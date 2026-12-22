@@ -9,8 +9,8 @@ extern unsigned char session_type;
 extern int link_timer_procedure;
 extern int link_timer;
 int stop_link_timer();
-int FUN_00411ac0();
-int FUN_00411b50();
+int confirm_exit();
+int confirm_exit_timer();
 int stop_race_clock();
 int set_cursor();
 int hold_input();
@@ -24,10 +24,10 @@ void ask_to_leave_race(void)
         set_cursor(0x7f02);
         hold_input();
         stop_link_timer();
-        link_timer_procedure = (int)FUN_00411b50;
+        link_timer_procedure = (int)confirm_exit_timer;
         link_timer = (int)SetTimer((HWND)0, 0, 0x7d0, (TIMERPROC)link_timer_procedure);
     }
     else {
-        FUN_00411ac0();
+        confirm_exit();
     }
 }

@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x004428c0.
 
 int draw_chosen_circuit();
-int FUN_00442b50();
+int draw_circuit_details();
 
-void FUN_004428c0(int redraw)
+void redraw_circuit(int redraw)
 {
     draw_chosen_circuit(redraw);
-    FUN_00442b50(redraw);
+    draw_circuit_details(redraw);
 }

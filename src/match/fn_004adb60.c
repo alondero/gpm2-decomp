@@ -31,11 +31,11 @@ extern unsigned char currency_choice;
 extern unsigned char *manager_names;
 extern char s_GPM__v2_00_XX_00719198[];
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
-int FUN_004ada40(HFILE file, int param_2, int param_3);
+int read_names(HFILE file, int names, int count);
 int strcpy();
 int strncmp();
 
-unsigned int FUN_004adb60(HFILE file)
+unsigned int read_game(HFILE file)
 {
     int the_total;
     char header_3[252];
@@ -82,7 +82,7 @@ unsigned int FUN_004adb60(HFILE file)
         the_total = the_total + 0x140;
         _lread(file, &manufacturer_names, 0x140);
         the_total = the_total + 0x140;
-        FUN_004ada40(file, &manager_names, 0x10);
+        read_names(file, &manager_names, 0x10);
         for (this_loop[0] = 0; this_loop[0] < 0xe; this_loop[0]++) {
             _lread(file, &teams[this_loop[0]], 1);
             the_total = the_total + 1;

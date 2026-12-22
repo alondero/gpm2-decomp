@@ -9,7 +9,7 @@ extern unsigned int panel_control;
 extern unsigned int _DAT_0069c9a0;
 int close_panel(unsigned char flags);
 int show_customise_driver_panel(void);
-int FUN_0043fe60(unsigned int picture, int redraw);
+int draw_nationality(unsigned int picture, int redraw);
 
 void driver_nationality_panel_action(void)
 {
@@ -25,8 +25,8 @@ void driver_nationality_panel_action(void)
     default:
         old = _DAT_0069c9a0;
         _DAT_0069c9a0 = panel_control - 2;
-        FUN_0043fe60(old, 1);
-        FUN_0043fe60(_DAT_0069c9a0, 1);
+        draw_nationality(old, 1);
+        draw_nationality(_DAT_0069c9a0, 1);
         break;
     }
 }

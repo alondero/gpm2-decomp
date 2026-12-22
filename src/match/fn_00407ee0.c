@@ -5,7 +5,7 @@ extern unsigned int saved_screen;
 extern unsigned int framebuffer;
 int memcpy();
 
-void FUN_00407ee0(int param_1, int param_2)
+void restore_rows(int param_1, int param_2)
 {
     int source_2;
     int the_rows;

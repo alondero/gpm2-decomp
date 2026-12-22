@@ -4,9 +4,9 @@
 extern int network_player;
 extern int network_mode;
 extern int (*link_packet_handler)(char *, int);
-void FUN_00504130();
+void send_own_team_to_master();
 
-void FUN_005040e0()
+void send_own_team()
 {
     char aa[20];
 
@@ -16,7 +16,7 @@ void FUN_005040e0()
             *(int *)(aa + 10) = 0;
             link_packet_handler(aa, 0);
         } else {
-            FUN_00504130();
+            send_own_team_to_master();
         }
     }
 }

@@ -4,7 +4,7 @@
 #include "supplier.h"
 #include "team.h"
 
-extern int DAT_005b0220;
+extern int supplier_kind;
 extern int page_choice_2;
 extern char team_names[];
 extern char text_buffer[];
@@ -12,7 +12,7 @@ extern char text_colour;
 extern int app_instance;
 extern int draw_panel_text();
 extern int draw_box();
-extern int FUN_004f3660();
+extern int draw_approximate_price();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -39,7 +39,7 @@ void draw_supplier_offer_panel(void)
     a = 0x28;
     draw_box(0xd4, 0xa6, 0x125, 0x59, 3);
     text_colour = 0xdc;
-    switch (DAT_005b0220) {
+    switch (supplier_kind) {
     case 1:
         LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
         the_format = (int)text_buffer;
@@ -74,7 +74,7 @@ void draw_supplier_offer_panel(void)
                 count = 0;
                 b += 0x14;
             }
-            switch (DAT_005b0220) {
+            switch (supplier_kind) {
             case 1:
                 local_ac = teams[team_2].tyre_supplier;
                 break;
@@ -106,5 +106,5 @@ void draw_supplier_offer_panel(void)
     LoadStringA(app_instance, 0x3aa6, (int)text_buffer, 0xff);
     the_text = (int)text_buffer;
     draw_panel_text(the_text, 0x12, 0x9b, 0, 0xdc);
-    FUN_004f3660(0);
+    draw_approximate_price(0);
 }

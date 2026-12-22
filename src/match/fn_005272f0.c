@@ -29,7 +29,7 @@ int memcpy();
 int strcpy();
 int strlen();
 
-void FUN_005272f0(void)
+void share_waiting_cars(void)
 {
     struct frame {
         int count;

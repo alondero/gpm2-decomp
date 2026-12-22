@@ -5,7 +5,7 @@
 #include "team.h"
 
 int book_payment(unsigned int team, int item, int amount);
-int FUN_004d1570(int team);
+int reset_engine_test_laps(int team);
 
 void change_engine(int team, int engine)
 {
@@ -16,7 +16,7 @@ void change_engine(int team, int engine)
     teams[team].engine_seasons = 1;
     teams[team].field_006 = 3;
     if (teams[team].engine != teams[team].previous_engine) {
-        FUN_004d1570(team);
+        reset_engine_test_laps(team);
     }
     book_payment(team, 0x10, engines[engine].price * 3);
 }

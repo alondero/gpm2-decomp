@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-void FUN_004a8a10(void)
+void fit_test_best_car(void)
 {
     int i;
 

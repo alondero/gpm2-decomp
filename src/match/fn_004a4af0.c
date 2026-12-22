@@ -14,7 +14,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int draw_race_announcement_page(void);
 
-void FUN_004a4af0(int redraw)
+void draw_race_phases(int redraw)
 {
     char *this_slot0;
     char *this_slot2;

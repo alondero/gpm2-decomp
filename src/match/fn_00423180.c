@@ -15,7 +15,7 @@ extern char staff_kind;
 extern int count_assistants();
 extern int find_salary_ranges();
 
-int FUN_00423180(int team, int role, int person, int param_4, int param_5, int param_6, int param_7)
+int staff_reply(int team, int role, int person, int salary_2, int races, int race_bonus_2, int championship_bonus_2)
 {
 #pragma pack(push, 1)
     struct {
@@ -94,33 +94,33 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
         page_choice_2 = 0;
     }
     (*(char *)(_f.staff_talks))++;
-    if (param_5 > 5) {
+    if (races > 5) {
         return 0xe;
     }
     if ((team + 0) == _f.team) {
-        if (_f.salary < param_4) {
+        if (_f.salary < salary_2) {
             staff_kind = (char)role;
             find_salary_ranges();
             _f.local_18 = DAT_006b74b0 >> 2;
             _f.local_18 = (teams[_f.team].position >> 2) * _f.local_18;
             _f.local_18 = _f.local_18 / 0x20;
             _f.local_18 += DAT_006b74a8;
-            if (((&param_4)[0] + 0) < _f.local_18) {
+            if (((&salary_2)[0] + 0) < _f.local_18) {
                 return 7;
             }
             _f.local_18 = (teams[_f.team].position - teams[_f.team].last_position) + 1;
-            if (_f.local_18 > 0 && (_f.local_18 * 5 + 0x64) * _f.salary / 0x64 > param_4) {
+            if (_f.local_18 > 0 && (_f.local_18 * 5 + 0x64) * _f.salary / 0x64 > salary_2) {
                 return 1;
             }
             return 0;
         }
         return 7;
     }
-    if (_f.salary > param_4) {
-        if (param_4 * 0x64 / 0x5a >= _f.salary) {
+    if (_f.salary > salary_2) {
+        if (salary_2 * 0x64 / 0x5a >= _f.salary) {
             return 7;
         }
-        if (param_4 * 0x64 / 0x4b >= _f.salary) {
+        if (salary_2 * 0x64 / 0x4b >= _f.salary) {
             return 8;
         }
         if (_f.morale < 2) {
@@ -129,14 +129,14 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
         return 1;
     }
     if ((team + 0) == _f.team) {
-        if (param_5 < 1) {
+        if (races < 1) {
             return 0xa;
         }
-        if (((&param_6)[0] + 0) < _f.race_bonus || ((&param_7)[0] + 0) < _f.championship_bonus) {
+        if (((&race_bonus_2)[0] + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
             return 5;
         }
     }
-    if (param_5 < 1) {
+    if (races < 1) {
         return 2;
     }
     switch (_f.morale) {
@@ -161,7 +161,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
     }
     _f.local_18 += (teams[_f.team].position - teams[team].position) * 0xa;
     _f.local_18 = _f.local_18 > 1 ? _f.local_18 : 1;
-    if (_f.salary * _f.local_18 / 0x64 >= param_4) {
+    if (_f.salary * _f.local_18 / 0x64 >= salary_2) {
         if (_f.morale >= 2) {
             return 8;
         }
@@ -177,7 +177,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
         if (teams[_f.team].position < teams[team].position) {
             _f.local_18 = 3;
         }
-        if (((&param_5)[0] + 0) < _f.local_18) {
+        if (((&races)[0] + 0) < _f.local_18) {
             return 3;
         }
     }
@@ -185,16 +185,16 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
         staff_kind = (char)role;
         find_salary_ranges();
         if (role == 7) {
-            if (param_6 > 9) {
+            if (race_bonus_2 > 9) {
             }
             else {
-                if ((unsigned int)((unsigned int)(teams[_f.team].sponsor_income * param_6) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
+                if ((unsigned int)((unsigned int)(teams[_f.team].sponsor_income * race_bonus_2) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
                     return 5;
                 }
             }
         }
         else {
-            if (DAT_006b74b8 * 0x4b / 0x64 > param_6 || DAT_006b74d0 * 0x4b / 0x64 > param_7) {
+            if (DAT_006b74b8 * 0x4b / 0x64 > race_bonus_2 || DAT_006b74d0 * 0x4b / 0x64 > championship_bonus_2) {
                 return 5;
             }
         }
@@ -202,7 +202,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
     if (staff_kind == 7) {
     }
     else {
-        if (((&param_6)[0] + 0) < _f.race_bonus || ((&param_7)[0] + 0) < _f.championship_bonus) {
+        if (((&race_bonus_2)[0] + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
             return 5;
         }
     }

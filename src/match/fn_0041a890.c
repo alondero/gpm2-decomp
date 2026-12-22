@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-int FUN_0041a890(void)
+int count_absent_drivers(void)
 {
     int driver;
     int result;

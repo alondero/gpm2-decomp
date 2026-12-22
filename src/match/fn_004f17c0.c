@@ -26,8 +26,8 @@ int show_page(int flags);
 int icon_bar_action(void);
 int next_event(void);
 int leave_supplier_pages();
-int FUN_004f1c60(unsigned char fuel_supplier);
-int show_supplier_offer_panel(unsigned int param_1);
+int count_fuel_teams(unsigned char fuel_supplier);
+int show_supplier_offer_panel(unsigned int kind);
 int sprintf();
 
 void fuel_contract_page_action(void)
@@ -79,7 +79,7 @@ void fuel_contract_page_action(void)
         }
         if (_f.control_value < 100) {
             page_choice_2 = active_control - 2;
-            DAT_005b0224 = FUN_004f1c60(page_choice_2);
+            DAT_005b0224 = count_fuel_teams(page_choice_2);
             if (DAT_005b0224 > 4) {
                 LoadStringA(app_instance, 0x22f6, &text_buffer, 0xff);
                 _f.format = (int)&text_buffer;

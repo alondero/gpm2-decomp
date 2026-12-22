@@ -18,7 +18,7 @@ void add_text_field(int left, int top, int right, int bottom, int text_y, unsign
     page_controls[control_count - 1].type = 3;
     page_controls[control_count - 1].text_x = text_x;
     page_controls[control_count - 1].pressed_picture = length;
-    page_controls[control_count - 1].field_38 = right;
+    page_controls[control_count - 1].refresh_right = right;
     if (text_y == 0) {
         page_controls[control_count - 1].picture = top + 2;
     }

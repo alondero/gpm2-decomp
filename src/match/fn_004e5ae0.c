@@ -3,7 +3,7 @@
 
 #include "news.h"
 
-int FUN_004e5ae0()
+int news_count()
 {
     return latest_news.count;
 }

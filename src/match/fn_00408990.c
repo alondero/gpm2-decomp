@@ -4,7 +4,7 @@
 extern char shading[];
 extern int load_file();
 
-void FUN_00408990(void)
+void load_shading_maps(void)
 {
     load_file("map0.dat", (int)shading, 0x100);
     load_file("map1.dat", (int)(shading + 0x100), 0x100);

@@ -8,11 +8,11 @@ int load_internals_page(void);
 int load_externals_page(void);
 int load_driver_aids_page(void);
 int show_facilities_page(void);
-int FUN_004618a0(void);
+int load_manufacturing_page(void);
 int show_seat_and_car_page(void);
 int load_car_setup_page(void);
 
-void FUN_00453970(unsigned int icon)
+void open_car_page(unsigned int icon)
 {
     page_choice_1 = (int)player_team;
     switch(icon) {
@@ -36,7 +36,7 @@ void FUN_00453970(unsigned int icon)
         show_facilities_page();
         break;
     case 6:
-        FUN_004618a0();
+        load_manufacturing_page();
         break;
     }
 }

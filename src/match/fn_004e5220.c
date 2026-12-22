@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern char DAT_005be7c0;
+extern char high_scores;
 extern short page_context;
 extern char text_buffer;
 extern int main_window;
@@ -18,8 +18,8 @@ int show_page(unsigned int flags);
 int shade_control(int control, int redraw);
 int icon_bar_action(void);
 int next_event(void);
-int FUN_004cf1e0(void);
-int FUN_004e54c0(void);
+int ask_to_play_on(void);
+int clear_high_scores(void);
 int show_past_winners_page(void);
 
 void high_scores_page_action(void)
@@ -34,7 +34,7 @@ void high_scores_page_action(void)
             next_event();
         }
         else if (page_context == 0xb) {
-            FUN_004cf1e0();
+            ask_to_play_on();
         }
         else {
             show_past_winners_page();
@@ -45,8 +45,8 @@ void high_scores_page_action(void)
         text = (int)&text_buffer;
         if (show_message(main_window, text, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
             shade_control(2, 0);
-            FUN_004e54c0();
-            save_file(s_records_dat_0071abbc, &DAT_005be7c0, 0x3c2);
+            clear_high_scores();
+            save_file(s_records_dat_0071abbc, &high_scores, 0x3c2);
             show_page(0);
         }
         break;

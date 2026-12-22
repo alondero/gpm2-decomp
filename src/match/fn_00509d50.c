@@ -11,7 +11,7 @@ int sprintf();
 void send_file();
 void send_packet();
 
-void FUN_00509d50(int target, int type, int buffer_2, void *buffer, int size)
+void send_numbered_block(int target, int type, int buffer_2, void *buffer, int size)
 {
     char *this_copy;
     char this_path[100];

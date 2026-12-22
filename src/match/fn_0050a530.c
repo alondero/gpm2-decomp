@@ -12,7 +12,7 @@ void show_message();
 void show_career_options_page();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
-void FUN_0050a530(char param_1)
+void link_failed(char reason)
 {
     int the_first;
     int this_second;
@@ -23,7 +23,7 @@ void FUN_0050a530(char param_1)
     packet_count = 0;
     leave_network_game();
     close_notice();
-    switch (param_1) {
+    switch (reason) {
     case 2:
         LoadStringA(app_instance, 0x3b64, (char *)text_buffer, 0xff);
         this_second = (int)text_buffer;

@@ -1,16 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051e0a0.
 
+#include "coverage.h"
 #include "driver.h"
 
-extern int DAT_0054dfe0[];
-extern int DAT_0054dfe4[];
-extern int DAT_0054dfe8[];
-extern int DAT_0054dfec[];
 void send_mail();
 void add_news();
 
-void FUN_0051e0a0(int mode)
+void report_race_events(int mode)
 {
     int the_driver;
     int i;
@@ -18,11 +15,11 @@ void FUN_0051e0a0(int mode)
     int action_2;
 
     i = 0;
-    the_driver = DAT_0054dfe4[i * 4];
-    the_other_subject = DAT_0054dfe8[i * 4];
-    action_2 = DAT_0054dfec[i * 4];
+    the_driver = race_events[i].driver;
+    the_other_subject = race_events[i].other_subject;
+    action_2 = race_events[i].action;
     for (; i < 0x14; i++) {
-        switch (DAT_0054dfe0[i * 4]) {
+        switch (race_events[i].kind) {
         case 1:
             if (mode == 1) {
                 add_news(0x15, the_driver, the_other_subject);

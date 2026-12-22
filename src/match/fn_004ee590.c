@@ -3,7 +3,7 @@
 
 extern unsigned int movie_picture;
 
-void FUN_004ee590(int x, int y, unsigned char *pixels, unsigned short count)
+void copy_movie_pixels(int x, int y, unsigned char *pixels, unsigned short count)
 {
     unsigned char *local;
 

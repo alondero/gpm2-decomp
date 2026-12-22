@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535870.
 
-int FUN_00535870(int message)
+int packet_must_be_kept(int message)
 {
     switch (message) {
     case 0x4:

@@ -6,7 +6,7 @@ extern int active_control;
 extern int page_handler;
 int control_is_disabled();
 
-void FUN_004fa1c0()
+void testing_page_key()
 {
     if (pressed_key == 0x20) {
         if (control_is_disabled(8) == 0) {

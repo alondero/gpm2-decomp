@@ -3,9 +3,9 @@
 
 extern int framebuffer;
 extern char DAT_006e8f00[];
-void FUN_00402f30();
+void fill_bitmap_row();
 
-void FUN_00402fb0(void)
+void draw_test_pattern(void)
 {
     int screen;
     int i;
@@ -26,9 +26,9 @@ void FUN_00402fb0(void)
         }
         screen += 2;
     }
-    FUN_00402f30(DAT_006e8f00, framebuffer, 0, 0xff);
-    FUN_00402f30(DAT_006e8f00, framebuffer, 2, 0xff);
-    FUN_00402f30(DAT_006e8f00, framebuffer, 6, 0xff);
-    FUN_00402f30(DAT_006e8f00, framebuffer, 0x47, 0xff);
-    FUN_00402f30(DAT_006e8f00, framebuffer, 0x1ca, 0xff);
+    fill_bitmap_row(DAT_006e8f00, framebuffer, 0, 0xff);
+    fill_bitmap_row(DAT_006e8f00, framebuffer, 2, 0xff);
+    fill_bitmap_row(DAT_006e8f00, framebuffer, 6, 0xff);
+    fill_bitmap_row(DAT_006e8f00, framebuffer, 0x47, 0xff);
+    fill_bitmap_row(DAT_006e8f00, framebuffer, 0x1ca, 0xff);
 }

@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_page_background(char background);
-int FUN_00473450(void);
+int draw_loan_details(void);
 
 void draw_bank_loans_page(void)
 {
@@ -23,5 +23,5 @@ void draw_bank_loans_page(void)
     LoadStringA(app_instance, 0x3aff, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
     draw_panel_text(the_text, x_2, 0x40, 6, 0xb);
-    FUN_00473450();
+    draw_loan_details();
 }

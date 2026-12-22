@@ -28,7 +28,7 @@ extern char s_spons_visor_edy_00718520[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int strcpy();
 
-void FUN_0047a1a0(int position, unsigned int block, unsigned int buffer)
+void load_zone_picture(int position, unsigned int block, unsigned int buffer)
 {
     char name [60];
 

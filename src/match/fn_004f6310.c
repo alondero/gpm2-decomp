@@ -6,7 +6,7 @@ int no_key_action(void);
 int helicopter_view_title(char *text);
 int draw_helicopter_view(void);
 unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void open_helicopter_view(void)
 {

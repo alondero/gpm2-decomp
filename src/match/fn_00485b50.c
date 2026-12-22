@@ -9,9 +9,9 @@ extern int active_control;
 extern int _DAT_00645fcc;
 int close_panel(unsigned char flags);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_00485500(void);
+int pick_car_with_mouse(void);
 int show_car_details_panel(unsigned int car);
-unsigned int FUN_00485fc0(int car);
+unsigned int car_is_drawn(int car);
 int redraw_window(int window);
 int find_window(int kind);
 int push_window(int window);
@@ -33,13 +33,13 @@ void car_details_panel_action(void)
     if (panel_control == 0) {
         _DAT_00645fcc = -1;
         active_control = 1;
-        FUN_00485500();
+        pick_car_with_mouse();
     }
     else if (panel_control == 0x3df) {
         the_baseline = car_number(this_original);
         the_threshold = -1;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (FUN_00485fc0(_DAT_00645fcc) != 0) {
+            if (car_is_drawn(_DAT_00645fcc) != 0) {
                 if (car_number(_DAT_00645fcc) < the_baseline) {
                     if (the_threshold < car_number(_DAT_00645fcc)) {
                         the_selection = _DAT_00645fcc;
@@ -57,7 +57,7 @@ void car_details_panel_action(void)
         the_threshold = 9999;
         the_baseline = car_number(this_original);
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (FUN_00485fc0(_DAT_00645fcc) != 0) {
+            if (car_is_drawn(_DAT_00645fcc) != 0) {
                 if (the_baseline < car_number(_DAT_00645fcc)) {
                     if (car_number(_DAT_00645fcc) < the_threshold) {
                         the_selection = _DAT_00645fcc;
@@ -74,7 +74,7 @@ void car_details_panel_action(void)
     else if (panel_control == 3) {
         the_threshold = -1;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
+            if (((car_is_drawn(_DAT_00645fcc) != 0) &&
                 (((cars[_DAT_00645fcc].position) | 0) <
                 cars[this_original].position)) &&
                 (the_threshold < cars[_DAT_00645fcc].position)) {
@@ -90,7 +90,7 @@ void car_details_panel_action(void)
     else if (panel_control == 4) {
         the_threshold = 9999;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
+            if (((car_is_drawn(_DAT_00645fcc) != 0) &&
                 (cars[this_original].position <
                 ((cars[_DAT_00645fcc].position) | 0))) &&
                 (cars[_DAT_00645fcc].position < the_threshold)) {

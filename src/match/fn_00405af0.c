@@ -4,7 +4,7 @@
 extern char ui_mode;
 void show_page();
 
-void FUN_00405af0(int flags)
+void show_page_under_panel(int flags)
 {
     int aa;
 

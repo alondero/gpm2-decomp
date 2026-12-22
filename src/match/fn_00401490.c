@@ -7,24 +7,24 @@ extern int DAT_00715054;
 int save_file();
 int stop_page_timer();
 int resume_page_timer();
-int FUN_00408210();
+int free_buffers();
 int stop_time_limit();
-int FUN_0044dee0();
+int switch_system_colours();
 int free_memory_dc();
 int free_track_pictures();
 int free_race_cars();
 int stop_wave();
-int FUN_004f4ae0();
-int FUN_00504d70();
+int unregister_window_class();
+int end_link();
 
-void FUN_00401490(void)
+void shut_down(void)
 {
     stop_wave();
     stop_page_timer();
     resume_page_timer();
     stop_time_limit();
-    FUN_004f4ae0();
-    FUN_00504d70();
+    unregister_window_class();
+    end_link();
     save_file("scr_cfg.scg", &main_picture_file, 0x76);
     free_track_pictures();
     free_race_cars();
@@ -32,7 +32,7 @@ void FUN_00401490(void)
         free_memory_dc(memory_dc);
     }
     if (DAT_00715054 != 0) {
-        FUN_0044dee0(0);
+        switch_system_colours(0);
     }
-    FUN_00408210();
+    free_buffers();
 }

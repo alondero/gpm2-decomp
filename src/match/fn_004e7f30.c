@@ -7,7 +7,7 @@ extern int text_width();
 extern int strcpy();
 extern int strlen();
 
-void draw_wrapped_text(int text, int x, int y, char param_4, int font, int param_6)
+void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
 {
 #pragma pack(push, 1)
     struct {
@@ -26,8 +26,8 @@ void draw_wrapped_text(int text, int x, int y, char param_4, int font, int param
     strcpy(_f.text, text);
     do {
         _f.width = text_width(_f.text, font);
-        if (_f.width <= param_6) {
-            text_colour = param_4;
+        if (_f.width <= right) {
+            text_colour = colour;
             draw_centred_text(_f.text, x, y, font);
             _f.local_10 = 1;
         }
@@ -37,7 +37,7 @@ void draw_wrapped_text(int text, int x, int y, char param_4, int font, int param
                 if (_f.local_8 == 0x20 || _f.local_8 == 0x2d) {
                     *(char *)(_f.i * 1 + _f.text) = 0;
                     _f.width = text_width(_f.text, font);
-                    if (_f.width <= param_6) {
+                    if (_f.width <= right) {
                         draw_centred_text(_f.text, x, y, font);
                         if (font == 9 || font == 0xa) {
                             y += 0x1b;

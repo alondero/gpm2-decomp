@@ -11,7 +11,7 @@ extern int page_choice_3;
 extern unsigned char season_number;
 extern int show_career_end_page();
 extern int find_ended_team();
-extern int FUN_004d20a0();
+extern int end_careers();
 extern int add_news();
 
 void finish_career(void)
@@ -23,7 +23,7 @@ void finish_career(void)
             teams[team].total_points = teams[team].total_points + teams[team].points;
             teams[team].points = 0;
         }
-        FUN_004d20a0();
+        end_careers();
     }
     else {
         page_choice_2 = find_ended_team();
@@ -59,7 +59,7 @@ void finish_career(void)
                     }
                     break;
                 case 5:
-                    if (teams[0].championships >= 1 && teams[0].field_e46 >= 1) {
+                    if (teams[0].championships >= 1 && teams[0].driver_championships >= 1) {
                         page_choice_3 = 0x16;
                         DAT_005c9564 = 0;
                     }

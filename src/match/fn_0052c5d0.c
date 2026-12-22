@@ -132,7 +132,7 @@ void draw_two_cars_panel(int mask, int now)
                         restore_area(_f.x - 2, _f.y, 0xb4, 0x19);
                         _f.top = page_controls[_f.local_78].bottom - page_controls[_f.local_78].top;
                         if (_f.local_a4 != 0) {
-                            draw_picture(0, cars[_f.car].field_06e + _f.x, _f.y, 5, 0x15, (int)DAT_00680420);
+                            draw_picture(0, cars[_f.car].pace + _f.x, _f.y, 5, 0x15, (int)DAT_00680420);
                             draw_picture(0, cars[_f.car].fuel_mix + _f.x + 0x3c, _f.y, 5, 0x15, (int)DAT_00680420);
                             draw_picture(0, cars[_f.car].tyre_use + _f.x + 0x78, _f.y, 5, 0x15, (int)DAT_00680420);
                         }

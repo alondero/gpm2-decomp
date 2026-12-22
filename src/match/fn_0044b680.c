@@ -15,16 +15,16 @@ extern int close_panel();
 extern int show_career_options_page();
 extern int draw_wide_button();
 extern int show_link_play_panel();
-extern int FUN_0044b490();
+extern int set_link_play_buttons();
 extern int FUN_0044b5d0();
 extern int show_link_team_selection_panel();
 extern int use_game_link_handlers();
 extern int FUN_005030d0();
-extern int FUN_00503700();
+extern int show_link_settings_dialog();
 extern int FUN_00504470();
 extern int tell_players_leaving();
 extern int create_chat_window();
-extern int FUN_00533ff0();
+extern int ask_master_or_slave();
 
 void FUN_0044b680(void)
 {
@@ -108,7 +108,7 @@ void FUN_0044b680(void)
         case 2:
             link_choice = 2;
             use_game_link_handlers();
-            local_8 = FUN_00533ff0();
+            local_8 = ask_master_or_slave();
             switch (local_8) {
             case 3:
                 tell_players_leaving();
@@ -154,11 +154,11 @@ void FUN_0044b680(void)
             draw_wide_button(panel_controls[local_8 + 2].left, (local_8 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, local_8 - 1, 1);
             draw_wide_button(panel_controls[page_choice_1 + 2].left, (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
             FUN_0044b5d0(1);
-            FUN_0044b490(1);
+            set_link_play_buttons(1);
         }
         return;
     case 5:
-        FUN_00503700(page_choice_1);
+        show_link_settings_dialog(page_choice_1);
         return;
     }
 }

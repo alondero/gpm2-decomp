@@ -35,7 +35,7 @@ int add_customise_buttons(unsigned char buttons);
 int add_panel_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 char * trim_name(char *name, char *trimmed);
 
-void show_customise_engine_panel(int param_1)
+void show_customise_engine_panel(int choice)
 {
     char *the_first;
     int the_row;
@@ -49,7 +49,7 @@ void show_customise_engine_panel(int param_1)
     int this_selected;
 
     this_step = 0x14;
-    page_choice_2 = param_1;
+    page_choice_2 = choice;
     load_backdrop(s_custom_pcx_00717140, 0x14);
     if (page_choice_2 != 5) {
         c = 0x19e;

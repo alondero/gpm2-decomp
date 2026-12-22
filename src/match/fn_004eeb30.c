@@ -7,12 +7,12 @@ int no_key_action();
 int call_after();
 int load_backdrop();
 int fade_to_black();
-int FUN_004eeb90();
+int play_intro_movie();
 
-void FUN_004eeb30()
+void show_edcom_logo()
 {
     fade_to_black(no_key_action);
     load_file("pgmfont.edy", graphics_buffer, 0x2e40);
     load_backdrop("edcom.pcx", 0);
-    call_after(FUN_004eeb90, 0x1388);
+    call_after(play_intro_movie, 0x1388);
 }

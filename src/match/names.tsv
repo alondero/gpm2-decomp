@@ -1449,9 +1449,6 @@ sponsor_zone_width	0x00718040	width of each sponsor zone on the car
 sponsor_zone_height	0x00718098	height of each sponsor zone on the car
 prefers_two_cars_page	0x0054df34	1 once the player has changed to the two-car page
 lap_positions	0x00646670	position of each car after each lap, 90 a car; 0x63 is none
-tv_event_kind	0x0066dea0	first of the four numbers in each waiting TV event (FUN_005209f0)
-tv_event_car	0x0066dea4	car of each waiting TV event
-tv_event_other_car	0x0066dea8	other car of each waiting TV event
 race_message_texts	0x00646080	last ten race messages, 151 letters each
 movie_file	0x005b03e4	handle that read_movie reads from
 notice_stack	0x0054e140	notices behind the one that is open, 7 numbers each
@@ -1478,3 +1475,1058 @@ stall_cars	0x0051eff0	"%s stalls car!" for drivers with bad luck and little expe
 ideal_centre_of_gravity	0x0046d020	(team, seat) by the weight of the car
 brake_balance_error	0x004e2630	(team, seat) 1 when the ideal is more than 2 above the setting, 2 when it is below
 centre_of_gravity_error	0x004e2b20	(team, seat) 1 when the setting is too low, 2 when it is too high
+start_game	0x00401000	creates the window, buffers and palette, then loads the common pictures (win_main)
+load_command_line_save	0x00401350	loads the file named on the command line, once
+set_dib_colours	0x004013c0	copies the palette to the memory picture with WinGSetDIBColorTable
+shut_down	0x00401490	frees pictures, buffers and sound after the message loop ends
+win_main	0x00401510	the message loop
+paint_main_window	0x00401630	WinGBitBlt of the whole screen; shows mouse and page numbers when testing
+main_window_message	0x00401710	window procedure of the main window
+menu_key_pressed	0x00402590	Alt+F, Alt+O and Alt+H open the three menus
+movie_window_message	0x00402730	main_window_message hands over to it while a movie plays
+quit_game	0x00402a10	tells the other players, closes help and posts the quit message
+show_formatted_message	0x00402cb0	wvsprintf, then show_message
+use_test_palette	0x00402d00	ramps of one colour chosen by DAT_00715058
+use_game_palette	0x00402e20	sets the system colours from game_colours (gpm.pal)
+fill_bitmap_row	0x00402f30	fills one row, counting from the bottom when the height is positive
+draw_test_pattern	0x00402fb0	a line of each colour
+number_to_text	0x004030f0	_itoa into grouped_text
+load_common_pictures	0x00403110	gpm.pal, fonts, panel and button pictures
+load_file_from_game_folder	0x004032e0	puts game_path before the name
+load_file_or_default	0x004033d0	tries the name, then c:\gpm\
+random_below	0x004035a0	rand() scaled to 0..n-1
+mouse_is_in_tile	0x004036a0	a square of 32 pixels
+draw_plain_number	0x004037f0	_ltoa, then draw_text
+draw_vertical_text	0x00403950	one letter below the other
+big_font_letter_width	0x00403e30	letter_width for fonts 9 and 10
+title_font_letter_width	0x00404530	letter_width for fonts 2, 4, 5 and 6
+menu_font_letter_width	0x00404890	letter_width for font 7
+panel_font_letter_width	0x00404ba0	letter_width for font 8
+draw_menu_box	0x00404f90	frame of a menu from tiles 0 to 8 of menubox.edy
+draw_menu_separator	0x00405150	tiles 9 to 11 of menubox.edy, for ~ in a menu
+draw_dashed_line	0x004052d0	two pixels on, two off; straight lines only
+draw_shallow_line	0x00405410	draw_line when the width is the larger side
+draw_steep_line	0x004054a0	draw_line when the height is the larger side
+find_game_folder	0x004056c0	current folder, or [GPM_PATHS] in GPM2MICP.INI
+fill_screen	0x004057e0	one colour over the whole framebuffer
+draw_panel_box	0x00405830	frame of a panel from panel.edy (show_panel)
+show_page_under_panel	0x00405af0	show_page with ui_mode set to the page for the moment
+set_panel_text	0x00406da0	copies the text and redraws the control
+panel_mouse_down	0x00406ec0	main_window_message, button pressed while a panel is open
+panel_mouse_up	0x00407030	main_window_message, button released while a panel is open
+panel_mouse_move	0x004070e0	main_window_message, mouse moved while a panel is open
+panel_key_up	0x004072a0	main_window_message, key released while a panel is open
+panel_key_down	0x00407300	finds the control for pressed_key while a panel is open
+add_panel_press_hotspot	0x004073e0	add_panel_hotspot with type 9, like add_press_hotspot
+key_matches	0x00407560	a control's key against the key pressed; 0x4000 marks a virtual key
+draw_money_with_symbol	0x00407610	dollar, pound or yen by currency_choice, then the number
+call_after_in_second_slot	0x004076c0	call_after_in_slot with slot 1
+start_second_timer	0x004077b0	start_timer with slot 1
+draw_next_race_bar	0x00407bb0	"Next Race:" and the cash
+restore_rows	0x00407ee0	copies whole rows from saved_screen
+allocate_buffers	0x00407f50	GlobalAlloc of the 14 picture buffers
+lock_buffers	0x004080c0	GlobalLock of the 14 picture buffers
+unlock_buffers	0x004081c0	GlobalUnlock of the 14 picture buffers
+free_buffers	0x00408210	GlobalFree of the 14 picture buffers
+save_or_restore_screen	0x00408280	save_or_restore_area for the whole screen
+find_media_folder	0x00408400	[..] CD in the INI file, then looks for :\gpm2\tunnel1.wtd
+split_car_pictures	0x00408670	resulcar.edy into 16 files, one per livery
+load_shading_maps	0x00408990	map0.dat to map11.dat
+draw_font_letter	0x00408c30	picks the font's pictures by font number (draw_glyph)
+draw_letter_pixels	0x00408ea0	colour 15 becomes the text colour
+draw_small_tile	0x004090a0	8 by 8 pixels, colour 15 becomes the text colour
+shade_page_area	0x00409ba0	shades a rectangle through a table in shading
+show_about_message	0x0040a770	"About GPM 2"
+draw_open_menu	0x0040a8e0	draw_menu for File, Options or Help
+menu_mouse_move	0x0040ad20	highlights the line, or opens the menu next to it
+save_menu_area	0x0040ada0	keeps the pixels under a menu
+swap_menu_colours	0x0040afc0	swaps the text and background colours of one menu line
+draw_main_page	0x0040b2f0	open_page in show_main_page
+main_page_action	0x0040b310	open_page in show_main_page
+open_menu_page	0x0040b450	(icon, group) from the groups of main_page_action
+ready_to_race	0x0040b590	messages about missing spares, tyre and fuel contracts
+main_page_key	0x0040bc70	typing the secret word opens show_cheat_panel
+draw_menu_titles	0x0040d500	"File", "Options" and "Help"
+draw_team_name_and_logo	0x0040d6a0	team name and logo of the player
+draw_panel_tick	0x0040dd00	tick or cross beside one line of a panel
+list_toolbar_icons	0x0040ed20	the icons on the bar first, then the others (show_toolbar_options_page)
+draw_toolbar_icon_list	0x0040ee70	42 rows in three columns
+draw_toolbar_icon_row	0x0040eec0	picture and name (string 0x2580 onwards) of one icon
+move_toolbar_icon	0x0040f060	swaps the marked icon with a neighbour
+ordinal_text	0x0040f7c0	"%ldst", "%ldnd", "%ldrd", "%ldth"
+make_colour_maps	0x0040f900	writes map0.dat to map11.dat from allcols.pcx and mapcols.pcx
+restore_colours_after_report	0x0040fa50	remapfli.dat (tv_report_panel_action)
+change_colours_for_report	0x0040faa0	remapcol.dat (show_tv_report_panel)
+set_cheat_mode_label	0x0040fbc0	"Cheat Mode: On" or "Cheat Mode: Off"
+show_testers_cheat_panel	0x00410200	"Game Testers' Cheat Box!"
+ask_to_exit	0x004103e0	"Are you sure? This option will exit the Game."
+office_picture_name	0x00410870	"phot%c.pcx" by achievement_level
+achievement_level	0x004108b0	from the points of every season so far
+draw_credits_text	0x00410f70	strings 0x1388 onwards
+capitalise_words	0x004110d0	upper case after a space or punctuation
+points_in_season	0x004111c0	teams[team].history, written by set_points_in_season
+set_points_in_season	0x00411200	(team, season, teams[team].points)
+winning_team_points	0x00411240	by season; set_winning_team_points
+set_winning_team_points	0x00411260	(season, points of the champion team)
+winning_driver_points	0x00411290	by season; set_winning_driver_points
+set_winning_driver_points	0x004112b0	(season, season_points of the champion)
+ask_to_save_or_load	0x00411600	"Only the master may do this!", "Waiting for data from other players..."
+ask_to_restart	0x00411700	waits two seconds in a link game, then confirm_restart
+ask_to_restart_timer	0x00411780	timer started by ask_to_restart
+confirm_restart	0x004117b0	"Are you sure? This option will restart the game."
+leave_link_game	0x004118c0	(exit) tells the others, then exits or restarts after six seconds
+exit_after_leaving	0x00411980	timer started by leave_link_game
+restart_after_leaving	0x004119b0	timer started by leave_link_game
+confirm_exit	0x00411ac0	ask_to_exit, then leaves the game
+confirm_exit_timer	0x00411b50	timer started by ask_to_leave_race
+send_saved_game	0x00411b80	saves as SaveGame.GPS and sends the file to every player
+load_menu_strip	0x00411cd0	mtcstrip.pcx
+draw_menu_strip	0x00411d00	unpacks mtcstrip.pcx behind the menu titles
+load_backdrop_from_game_folder	0x00411d30	joins game_path to the name, then calls load_backdrop with the name alone
+unpack_pcx	0x00412380	run lengths of a PCX picture, optionally only inside picture_area
+keep_track_picture	0x00412720	copies the framebuffer to track_picture
+load_page_picture_area	0x004129e0	load_page_picture inside one rectangle
+open_personnel_page	0x00412a50	icons Chief Designer to Injured Drivers (string 0x2587 onwards)
+order_assistant_salaries	0x00412b30	nobody senior earns less than the grade below
+ask_amount	0x00412f40	the EditAmount dialog, kept between two limits
+ask_amount_dialog	0x00412fd0	dialog procedure of ask_amount
+ask_file_name_dialog	0x00413100	dialog procedure of ask_file_name
+draw_signed_driver	0x00414700	driver signed for the seat next, or "None"
+show_driver_options_panel	0x00414a10	"Extend Contract", "New Driver", "Swap Position", "Drop Next Driver"
+driver_options_panel_action	0x00414cd0	open_panel in show_driver_options_panel
+draw_team_drivers_row	0x00416b90	team name and its three drivers
+set_team_drivers_buttons	0x00416e20	the last three buttons only work on the player's own team
+draw_offered_seat	0x00417370	"Driver One", "Driver Two" or "Test Driver"
+draw_replaced_driver	0x004174c0	"PERSONNEL:" and "Car:" of the driver who holds the seat
+draw_termination_panel	0x00418f70	"You will have to pay %s to terminate your contract with %s."
+termination_panel_action	0x00419000	open_panel in driver_offer_page_action
+pick_spare_driver	0x004197a0	copies a driver without a team to the spare row 0x4e
+driver_reply	0x00419950	(team, driver, terms) number of the letter that answers the offer
+department_salaries	0x0041a3d0	head and assistants of one department
+driver_salaries	0x0041a610	drivers who are paid by the team
+money_from_drivers	0x0041a750	drivers who pay to drive
+count_absent_drivers	0x0041a890	drivers with absence_races left
+list_injured_drivers	0x0041a8f0	fills sponsor_order with drivers who are absent
+draw_injured_driver_rows	0x0041ac80	ten rows of the injured drivers page
+set_salary_fields	0x0041d550	(keep) takes the typed salaries first when keep is 1
+draw_assistant_salary	0x0041d970	salary of one grade of assistant
+keep_or_restore_assistants	0x0041e790	1 copies the numbers and salaries out, 0 puts them back
+draw_recruitment_row	0x0041ec30	"Your Best Assistant" or a person, with the team
+open_offer_after_transfer	0x0041f930	"This person is currently negotiating their contract with another player!"
+draw_sponsorship_share_label	0x00422870	"Percentage of income from sponsorship", left half
+draw_sponsorship_share_label_2	0x00422940	"Percentage of income from sponsorship", right half
+staff_reply	0x00423180	(team, role, person, terms) number of the letter that answers the offer
+hire_department_head	0x00423b40	swaps the person with the head the team has now
+limit_unemployed_staff	0x004244a0	morale and ability of a head without a team go below 3
+draw_staff_letter	0x00424d80	"We're offering you a SALARY of %s for %ld season." and the reply
+promote_assistant	0x004254e0	takes the best assistant off; returns the row of the person longest without a team
+find_largest_bonuses	0x00426f00	largest race and championship bonus of any driver
+draw_driver_letter	0x00426fe0	"We're offering you a SALARY of %s for %ld GP's." and the reply
+put_driver_in_seat	0x00427330	the driver who held the seat goes to the other team
+swap_driver_records	0x00427580	swaps two rows of drivers and corrects the contracts that name them
+swap_driver_teams	0x004277a0	swaps team and seat of two drivers
+put_driver_in_weakest_team	0x004278d0	the other two drivers move down one seat
+weakest_test_driver	0x004279b0	test driver of the computer team whose first driver has fewest points
+find_free_driver	0x00427ab0	no team and no next contract; failing that, no team
+draw_panel_letters	0x00427c90	font 8, ~ starts a new line
+panel_letter_width	0x00427d10	widths used by draw_panel_letters
+agree_contract	0x004281c0	works out what the old contract costs and opens the panel to sign
+draw_join_now_panel	0x00428990	"This driver must join immediately or not at all."
+join_now_panel_action	0x004289f0	open_panel in agree_contract
+draw_signing_panel	0x00428a40	"Do you want to start the new driver immediately?"
+signing_panel_action	0x00429170	"%s has agreed to be your next Driver."
+sign_next_contract	0x004297a0	fills teams[].contracts for the driver who comes next
+show_test_letter	0x0042a010	letter from "Malcolm Dugdale", for testing
+show_test_page	0x0042a090	steps through the letters, for testing
+show_next_test_page	0x0042a200	show_test_page, then the number after it
+draw_formula_one_drivers_panel	0x0042a450	open_panel with "FORMULA ONE DRIVERS"
+draw_formula_one_driver	0x0042a4c0	one name in the list; * marks a driver who pays
+draw_formula_one_driver_details	0x0042a680	"PERSONNEL:", "NAME:" of the marked driver
+formula_one_drivers_panel_action	0x0042a9b0	open_panel with "FORMULA ONE DRIVERS"
+draw_driver_salary	0x0042ace0	in brackets when the driver pays the team
+find_next_contract	0x0042b030	team and seat of the next contract a driver has signed; always ends at -1, -1
+driver_has_no_team	0x0042b2c0	no team, or a team that is not in the championship
+set_default_options	0x0042b4e0	main picture, icon bar and game options before scr_cfg.scg is read
+roll_new_driver_ratings	0x0042be60	drivers 48 to 77 without a race get new ratings, experience kept
+prepare_game_data	0x0042bf70	names, tables and button pictures at the start
+load_main_buttons	0x0042cbc0	mainbutt.edy
+reset_morale	0x00431000	by position of the team
+set_up_engines	0x00431410	the 16 engines at the start of a game
+find_engine_ranges	0x00431780	lowest and range of horsepower and weight
+set_up_drivers	0x00431ca0	the drivers at the start of a game
+set_up_tracks	0x00438bd0	"Interlagos" and the other circuits
+keep_original_names	0x0043ae60	copies every name table (restore_original_names)
+restore_original_names	0x0043b0e0	copies the name tables back when a game starts
+load_names_file	0x0043b340	persname.dat
+limit_colour_map	0x0043bb90	rewrites a map file so that system colours become 0x12
+difficulty_chosen	0x0043be10	drop-down list on the career options page
+draw_team_selection_row	0x0043c0e0	one team in the list
+set_up_player_teams	0x0043cad0	no suppliers yet, and the first four messages
+change_team_control	0x0043cca0	"You are currently playing a single player scenario..."
+draw_driver_rating	0x0043ebd0	one of the twelve ratings on the customise driver panel
+draw_nationality	0x0043fe60	flag and country name
+driver_rating_chosen	0x00440140	drop-down list on the customise driver panel
+draw_customise_engine_row	0x00440850	person or engine with its quality
+draw_swap_team_row	0x00441290	one team in the list
+draw_quality_rating_row	0x00441aa0	one rating in the list
+draw_choose_engine_row	0x00441e90	engine name, quality and logo
+redraw_circuit	0x004428c0	draw_chosen_circuit and draw_circuit_details
+can_test_at_circuit	0x00442a60	the home circuit, one already raced on, or one not in the season
+draw_circuit_details	0x00442b50	country, last winner, records and cost
+redraw_number	0x004432a0	"%d" through redraw_text
+redraw_long_number	0x004432f0	"%ld" through redraw_text
+draw_calendar_row	0x00443bd0	race number and circuit
+load_main_picture_page	0x00444d80	cfgmain.pcx
+main_picture_page_choice	0x00444df0	next picture, button layout, undo or done
+drag_main_button	0x00444fd0	moves one of the main page's buttons with the mouse
+draw_main_button	0x004452f0	one of the eleven buttons of the main page
+place_main_buttons	0x00445380	(layout) positions of the eleven buttons
+draw_swap_drivers_prompt	0x00445c10	"Please select the driver you wish to move."
+draw_select_team_row	0x00446680	team and manager
+draw_link_service_button	0x00446c30	one kind of connection for a link game
+draw_scenario_text	0x00446d90	seven lines, string scenario * 7 + 7
+draw_livery_prompt	0x00447270	"Select the livery you wish to change:"
+draw_livery_row	0x00447300	team name and its car
+move_clashing_livery	0x00447770	gives the old livery to the team that has the new one
+set_computer_tyres	0x00447820	tyre contracts of the computer teams by quality
+set_computer_fuel	0x00447990	fuel contracts, at most four teams a supplier
+set_computer_spares	0x00447bd0	spare parts contracts of the computer teams by quality
+set_computer_security	0x00447d40	security contracts of the computer teams by quality
+draw_time_limit_background	0x004488f0	timearea.edy
+draw_drop_down_button	0x00448940	a control of a page or a panel with its chosen value
+draw_customise_seat	0x004497d0	driver of one seat, or "No Driver!"
+draw_difficulty_row	0x00449b50	string 0x1cbb onwards
+draw_toolbar_menu_row	0x0044a590	picture and name of one line
+close_toolbar_menu	0x0044ac00	closes the panel and redraws its button
+add_link_service	0x0044b3c0	callback that lists the kinds of connection
+set_link_play_buttons	0x0044b490	pictures and keys of the three buttons for each step
+send_player_list	0x0044c1a0	"Players in the game:"
+draw_panel_heading	0x0044c800	the part up to the colon in font 4, the rest in font 6
+wait_for_link_players	0x0044c8e0	runs waiting_players_dialog, then sends SaveGame.Net
+waiting_players_dialog	0x0044ca00	"Waiting for players to join ........"
+show_link_teams_dialog	0x0044d190	dialog 0x68 with list_link_teams
+link_teams_dialog	0x0044d1e0	dialog procedure of show_link_teams_dialog
+show_message_over_race	0x0044d6d0	stops the race clock until the message is answered
+hook_message_box	0x0044d950	puts message_box_message in front of a dialog
+message_box_message	0x0044d9a0	centres the box and stops the player moving it
+clear_system_palette	0x0044ddc0	realises a palette that is all black
+switch_system_colours	0x0044dee0	(on) SetSysColors from a table while the game runs, the old colours afterwards
+create_memory_dc	0x0044dfc0	WinG bitmap the game draws in
+draw_red_button	0x0044f3c0	red_over.edy, 0x3c by 0x2c
+set_page_text	0x0044f4a0	copies the text and redraws the control
+page_mouse_down	0x0044f520	main_window_message, button pressed on a page
+page_mouse_up	0x0044f6e0	main_window_message, button released on a page
+page_mouse_move	0x0044f7b0	main_window_message, mouse moved on a page
+page_key_up	0x0044fa20	main_window_message, key released on a page
+page_key_down	0x0044fa80	space and enter press the focused control, tab moves on, F1 is help
+control_under_mouse_from	0x0044fd80	like control_under_mouse, starting at a given control
+shade_control_with_value	0x0044fee0	shade_control on every control with this value
+enable_control_with_value	0x0044ffb0	enable_control on every control with this value
+start_control_repeat	0x004505d0	half a second before a held control repeats
+speed_up_control_repeat	0x00450650	25 milliseconds between repeats
+repeat_control	0x004506e0	calls the handler again while the mouse is still on the control
+draw_icon_bar	0x00450820	pictures of the ten chosen icons
+draw_icon_bar_controls	0x00451140	pressed picture of each icon control
+show_icon_label	0x00451410	string 0x2580 onwards under the icon
+draw_engine_details	0x00451a80	weight, horsepower and manufacturer
+team_has_engine	0x004522f0	compares teams[team].engine
+engine_refusal	0x004523e0	why a manufacturer will not supply the team, 0 when it will
+open_car_page	0x00453970	icons Car Internals to Manufacturing (string 0x2580 onwards)
+internal_parts_cost	0x00454da0	components 0 to 7 of the three cars
+external_parts_cost	0x00454e70	components 11 to 18 of the three cars
+drag_gear_ratio	0x00455f10	moves the nearest gear with the mouse
+draw_internal_part_row	0x00456520	name and cost of one part
+draw_tyre_pressure	0x00457b20	dial of one pair of tyres
+tyre_pressure_string	0x00457e40	"Dangerous", "Very Low", "Low", "Standard", "High", "Very High"
+draw_car_name_strip	0x00458b00	the empty button behind the name of the car
+draw_centre_of_gravity	0x00458be0	marker at chassis centre_of_gravity
+draw_driver_aid	0x00459650	one of the nine aids
+draw_part_shelf_message	0x0045b1e0	"Please select one of the parts." and others
+draw_other_car_designs_row	0x0045ee00	team and "Position %d"
+copy_car_plans	0x0045fc30	"I can't copy the plans to car %d, because it's on the track."
+car_parts_cost	0x00460130	cost of the 19 fitted parts
+count_built_facilities	0x004617c0	facility_state 2
+count_missing_facilities	0x00461830	facility_state 0
+load_manufacturing_page	0x004618a0	pitbutts.edy and flasks.edy
+draw_engineers_split	0x00461de0	share of manufacturing and of research
+draw_engineers_free_time	0x00461ed0	"The Engineers have %d % time free."
+engineers_free_time	0x00461fe0	100 less every part_allocation
+draw_manufacturing_row	0x00462050	time given to a part, or "Complete!"
+draw_designers_split	0x00462c10	"%d%% on design, %d%% on R&D."
+buy_technology_panel_action	0x00464030	pays asking_price for another team's part
+ask_for_technology	0x004644d0	chooses between buying and swapping
+buy_designs_panel_action	0x00464750	"%s sells you its designs for %s."
+swap_technology_panel_action	0x00464920	each team gets a part from the other
+part_worth_swapping	0x00464cd0	component where the other team is furthest ahead, -1 for none
+car_report_page_key	0x00465a70	space presses button 8
+draw_range_bar	0x00467c90	value between a low and a high end
+driver_can_report	0x00469520	test drivers always; others need experience 3
+draw_brake_balance	0x0046afe0	"Brake Balance, at %d %% vs %d %%"
+unpack_car_setup	0x0046d0f0	reads what pack_car_setup wrote
+pack_car_setup	0x0046d250	send_car_setup
+replace_worn_parts	0x0046dd90	the same parts new, where condition is not 100
+fit_cheapest_parts	0x0046e0b0	new_parts_panel_action
+cheapest_part	0x0046e410	lowest cost among the parts a team owns
+fit_lowest_rated_parts	0x0046e4c0	new_parts_panel_action
+lowest_rated_part	0x0046e810	lowest score among the parts a team owns
+fit_best_parts	0x0046e920	"Replacing all parts with the best available will cost you %s."
+clear_setup_name	0x0046ec70	teams[].setup_name becomes "???"
+copy_to_saved_screen	0x0046ecc0	one rectangle of the framebuffer
+clear_team_car_reports	0x0046eeb0	clear_car_report for the three cars
+send_wing_angles	0x0046f080	front and rear wing to the other players
+send_tyre_pressure	0x0046f100	tyre_pressure to the other players
+send_gear_ratios	0x0046f160	gear count and seven ratios to the other players
+edit_field_at_end	0x00470770	puts the cursor at the end of the field
+leave_finance_pages	0x004707d0	back to the main page
+open_finance_page	0x004707e0	icons The Bank, Profit And Loss and Insurance
+reset_insurance	0x004724d0	premiums 0 and policies 1 for every team
+draw_insurance_costs	0x00472930	"Third Party: " and "Total Per Race: "
+choose_one_control	0x00473050	switches a group off, then toggles one
+control_is_on	0x004731c0	by the picture that toggle_control gives it
+draw_loan_details	0x00473450	"Sum Borrowed:"
+currency_amount_text	0x00474e00	$, pound or Y before the number
+race_of_month_text	0x00475480	"1st of ", "2nd of " by race_index
+open_research_page	0x00475820	icons R&D, New Chassis and Acquire Technology
+draw_research_bar	0x00475ec0	share of a department's time on one line
+draw_unallocated_research	0x00476390	"The designers have", "of R & D time unallocated."
+draw_department_split	0x00476520	both shares of the chosen department
+draw_technology_teams	0x00477030	teams that can be spied on, with the price
+open_research_projects_page	0x00477e70	radgfx.edy, then show_research_projects_page
+open_sponsor_zones_page	0x004793d0	asks the other players first in a link game
+sponsor_zones_page_key	0x00479850	in cheat mode a letter signs that sponsor everywhere
+draw_car_sponsors	0x00479d40	draw_car_sponsor for each zone
+redraw_chosen_zone	0x0047a030	draw_car_sponsor for page_choice_3
+load_zone_picture	0x0047a1a0	spons_visor.edy and the others by zone
+blink_sponsor_zone	0x0047a4d0	shows and hides the chosen zone in turn
+draw_3d_bar	0x0047c3e0	a bar of a chart with two shaded sides
+find_wanted_goods	0x0047c780	which kinds of merchandise a maker will take
+draw_goods_ticks	0x0047c8c0	cross for goods nobody wants, team logo for goods on sale
+draw_merchandise_income	0x0047cad0	"Merchandising should earn you %s before the end of the season."
+draw_goods_row	0x0047ccf0	name of one kind of merchandise
+draw_goods_details	0x0047d490	returns at once, so its text is never shown
+merchandise_income	0x0047df70	goods_value of goods that sell
+goods_name	0x0047e090	string 0x901 onwards: "Car", "Compact Disc"
+load_april_fool_picture	0x0047e2f0	jackbox2.edy on the first of April
+load_sponsor_buttons	0x0047e770	sponbutt.edy and sponpics.edy
+open_sponsors_time_page	0x0047e7d0	draws the background, then show_sponsors_time_page
+draw_sponsors_free_time	0x0047f1a0	"The department has %d % of its time available."
+sponsors_free_time	0x0047f2a0	100 less the time given to each sponsor
+open_sponsor_page	0x0047f430	icons Sponsors Time to Merchandise
+set_up_session	0x00480090	before each kind of session (start_session)
+race_page_key	0x00480d60	left and right arrows change race_speed
+draw_track_map	0x00481270	the circuit with its shaded points
+load_track_picture	0x004815c0	tracks\track%d.pcx and track%da.pcx
+clear_pit_queue	0x004816a0	race_step, start of a session
+add_to_pit_queue	0x004816c0	a car whose stop will be shown next
+pit_queue_length	0x004816f0	cars waiting in pit_queue
+remove_from_pit_queue	0x00481710	closes the gap in pit_queue
+show_next_pit_stop	0x00481790	show_pit_stops for the first car in pit_queue
+set_pit_lap_fields	0x00484bc0	the four planned stops on the race panel
+car_is_drawn	0x00485fc0	not retired, hidden or in the garage, by state
+take_grid_positions	0x00487020	position becomes grid_slot
+car_cannot_start	0x00489540	absent team, no driver, no engine or no chassis
+clear_split_times	0x00489770	0xffff in the first number of each split
+load_race_track	0x00489800	.trk, .ttd and .trd files and the split points
+limit_fuel	0x00489940	the tank cannot hold more than fuel_capacity
+fuel_tank_laps	0x00489a20	from the fuel tank fitted
+put_test_cars_in_pits	0x0048a030	put_car_in_garage for every car in a test
+record_track_path	0x0048a950	asks for a starting point, follows the line and writes track%d.trk
+follow_track_line	0x0048aa60	one step at a time along the coloured line
+draw_car_on_track	0x004940e0	picture by livery and heading; focus colours for the watched team
+draw_cars_on_track	0x00494590	race_view_on only
+restore_track_area	0x00494860	restore_area for the track
+finish_lap	0x004972e0	adds the lap, keeps times and records, ends the race at the last lap
+line_up_cars	0x0049bad0	for testing: puts a car in a row at the bottom of the screen
+aid_wears_out	0x0049d370	true for driver aid 2 only
+wing_error	0x0049d640	how far two wing angles are from those the weather needs
+find_track_point	0x0049d7a0	index in track_path of a position
+restore_pixel	0x0049d810	one pixel from saved_screen
+draw_times_heading	0x0049d8e0	"No", "Driver", "Team"
+draw_team_times	0x0049daa0	the three cars of race_team
+draw_best_times	0x0049dce0	the first eight of qualifying_times
+distance_ahead	0x004a0930	track points from one car to the other, going forwards
+draw_lap_time_bar	0x004a1580	"Car not started yet!", "Pits"
+watch_next_team	0x004a1eb0	next team with control 1
+fade_and_call	0x004a20c0	hides the windows, fades if the palette is black, calls the function
+stop_go_to_race_timer	0x004a3e30	KillTimer for the wait in go_to_race
+go_to_race_timer	0x004a3e10	closes the notice and stops the timer
+race_announcement_page_key	0x004a41b0	a changes the circuit and j injures a driver, for testing
+draw_two_colour_text	0x004a4260	label in one colour, value in another
+draw_race_phases	0x004a4af0	"You will be playing the following phases:"
+draw_transport_row	0x004a5ce0	staff or hospitality number of one row
+draw_shaded_money	0x004a6290	format_money, then draw_shaded_text
+redraw_money	0x004a6300	format_money, then redraw_text
+prefixed_money_text_2	0x004a6420	prefixed_money_text with a buffer of its own
+draw_next_scrutineer	0x004a8000	six pictures in turn
+apply_car_incidents	0x004a80f0	parts broken by car_incident lose their condition
+clear_race_results	0x004a8310	race_finishers, qualifying_times and the car flags
+choose_track	0x004a8720	track of the race or the test; sets session_track
+test_track_dialog	0x004a8840	dialog of choose_track, for testing
+fit_test_best_car	0x004a8a10	chassis[0][0] with the best parts, for testing
+fit_test_worst_car	0x004a8ad0	chassis[0][0] with the first parts, for testing
+start_race	0x004a8b90	car_is_legal for every team, then go_to_race
+start_link_race	0x004a8ce0	car_is_legal for one team, then go_to_race
+leave_qualifying_times	0x004aa140	failed-to-qualify page when somebody was too slow
+next_team_with_control	0x004ab510	goes up, 12 to 0
+previous_team_with_control	0x004ab590	goes down, 0 to 12
+count_teams	0x004ab6f0	teams whose control is not 2
+count_computer_teams	0x004ab760	control 0
+best_computer_team	0x004ab7d0	highest quality up to a maximum
+car_is_in_pits	0x004aba40	states 0x84, 0x85 and 0x86
+return_to_game_folder	0x004ac130	_chdir(game_folder)
+resume_saved_session	0x004accc0	loads the track pictures and opens the page for race_screen
+set_file_filters	0x004ad080	"All Files (*.*)", "Saved Game (*.GPS)"
+read_names	0x004ada40	length, then text, for a table of names
+write_names	0x004adac0	length, then text, for a table of names
+read_game	0x004adb60	"GPM  v2.00.XX" header, then every table
+write_game	0x004ae600	header, then every table
+write_car_setup	0x004b2080	one chassis, 0x90 bytes
+read_car_setup	0x004b20e0	charges the money and the mechanics' work for the changes
+setup_change_work	0x004b24d0	mechanics' work to turn one setup into another
+expand_block	0x004b2a00	0x7f and above is a run
+compress_block	0x004b2b00	runs of equal bytes, 50000 bytes at a time
+load_speech	0x004b2f80	spchexc wave files, two joined at !
+append_speech	0x004b3280	adds a second wave to the one in memory
+count_down_to_music	0x004b33f0	run_timer, then play_race_tune
+stop_waiting_for_music	0x004b3430	KillTimer 0x47
+load_mixer	0x004b3460	mix.wav, and LEVEL=MINIMAL in the INI file
+play_wave_file	0x004b3690	from the hard disk, or gpm2\wav or gpm2\wal on the CD
+play_with_mci	0x004b3770	waveaudio device
+sound_finished	0x004b3a50	MM_MCINOTIFY: starts the next piece of music
+play_sound_file	0x004b3e90	sndPlaySound when the sound option is on
+set_speech_path	0x004b3f80	spchexc\ on the hard disk or the CD
+add_number_word	0x004b7ef0	sound number for a number
+finish_race	0x004b82a0	everything between two races: money, sponsors, parts, contracts and events
+set_computer_wings	0x004bba90	from wing_reference_angle and the quality of the team
+swap_computer_technology	0x004bbba0	one race in three, a computer team gets a part from another
+find_wealth_groups	0x004bbf50	first and last sponsor of each wealth in sponsor_order
+sponsor_group_for_team	0x004bbff0	better teams get richer sponsors
+start_new_season	0x004bc0b0	next_event after the last race
+raise_supplier_prices	0x004bf350	fuel, tyres and the others, by raised_price
+order_computer_drivers	0x004c0ca0	the better paid driver of a computer team gets the higher seat
+work_out_departments	0x004c1130	output, available and capacity of the departments
+mechanics_capacity	0x004c1580	50 for each point of ability, 20 for each grade of each assistant
+take_mechanics_away	0x004c1620	less output and available time when assistants leave
+take_designers_away	0x004c18f0	less output and available time when assistants leave
+take_designers_work	0x004c1a30	like take_mechanics_work
+take_engineers_away	0x004c1b80	less output and available time when assistants leave
+take_engineers_work	0x004c1cc0	like take_mechanics_work
+keep_season_history	0x004c2ff0	points, position and drivers of the season
+finisher_is_ahead	0x004c33b0	compares four numbers of two results
+apply_new_rules	0x004c3a60	takes over the next banned aids, parts, engine capacity and weight
+team_in_position	0x004c3bb0	teams[].position
+send_and_start_events	0x004c3d30	the master sends the events to the others first
+disqualify_team	0x004c59e0	its cars go to the back of the results
+fit_legal_driver_aids	0x004c9870	every aid that is developed and not banned
+order_computer_teams	0x004c9d00	by last_position, best first
+compare_second_number	0x004c9de0	qsort in order_computer_teams
+show_message_to_team	0x004cba90	adds the team name to the title; only that player sees it
+receive_event	0x004cbc60	copies one event from a packet
+check_driver_seats	0x004cccf0	"drivers %d and %d point to the same seat"
+save_to_load	0x006dc714	1 when the command line named a file (load_command_line_save)
+game_path	0x006dadf0	game folder with a backslash (find_game_folder)
+picture_area	0x006b7600	rectangle that unpack_pcx stays inside when flag 0x200 is set
+main_picture_number	0x006b470e	0 to 0x13, main%d.pcx
+secret_letters_typed	0x006ba6e3	letters of the secret word typed so far (main_page_key)
+toolbar_choices	0x006ba680	icon and whether it is on the bar, 2 bytes each
+icons_on_toolbar	0x006ba6f1	used entries at the start of toolbar_choices
+link_service_ids	0x0069c8d0	copied by add_link_service
+link_service_names	0x0069c9b0	50 letters each
+link_service_count	0x006973dc	at most 10
+horsepower_range	0x006909e8	highest less lowest (find_engine_ranges)
+lowest_horsepower	0x006909f4	find_engine_ranges
+lowest_engine_weight	0x006909ec	find_engine_ranges
+engine_weight_range	0x006909f0	highest less lowest (find_engine_ranges)
+goods_wanted	0x00680380	1 when a maker will take this merchandise (find_wanted_goods)
+pit_queue_count	0x0067dbcc	cars in pit_queue
+pit_queue	0x006510e0	cars whose stops are still to be shown
+music_wait	0x0061b254	seconds waited so far (count_down_to_music)
+going_to_race	0x0066d108	cleared by stop_go_to_race_timer
+go_to_race_timer_number	0x0067d824	KillTimer in stop_go_to_race_timer
+finished_race	0x005caf40	race_index when finish_race began
+finished_track	0x005ca0b0	current_track when finish_race began
+next_minimum_weight	0x0069cf02	taken over by apply_new_rules
+changed_rules	0x0069cf08	bits of the rules that changed (apply_new_rules)
+wealth_groups	0x005ca150	first and last place in sponsor_order, 8 bytes each
+sponsorship_income	0x0047e000	sponsor_value of the 30 zones
+draw_speed_graph	0x004a0c50	lap_speed and best_speed of the watched car (telemetry window)
+record_lap_speed	0x004a10c0	adds one sample to lap_speed
+offer_home_sponsors	0x004ce040	mail from a sponsor whose country holds the race
+driver_can_be_replaced	0x004ce1c0	the test driver and the other driver are fit
+ask_to_play_on	0x004cf1e0	"GPM 2 - Mission Success", "Do you wish to carry on playing?"
+cost_of_new_chassis	0x004cffd0	chassis_cost of the first seats added up
+open_buy_parts_page	0x004d0100	chasbutt.edy, then show_buy_parts_page
+buy_missing_chassis	0x004d0140	show_buy_parts_page when a chassis is from last season or has no engine
+build_chassis	0x004d0200	new season_built and name, with the newest legal parts
+reset_engine_test_laps	0x004d1570	engine_test_laps of a new engine
+reset_chassis_test_laps	0x004d15d0	chassis_test_laps of a new design
+roll_haggles	0x004d1630	how far each kind of supplier will move, -5 to 5
+keep_first_team_parts	0x004d1fa0	copy that check_first_team_parts compares, for testing
+check_first_team_parts	0x004d2020	compares part_owned with the copy but does nothing about it
+end_careers	0x004d20a0	teams whose control became 5 (find_ended_team)
+show_own_career_end	0x004d2150	0x19 for ten seasons, 0x18 for no money
+open_developer_page	0x004d21d0	opt13but.edy; "OPTION 13 - SYSTEM SECURITY"
+show_developer_page	0x004d2240	open_page in open_developer_page
+draw_developer_page	0x004d2660	background, then draw_developer_screen
+developer_page_action	0x004d2690	open_page in show_developer_page
+draw_developer_screen	0x004d2dd0	(screen) starts with "OPTION 13 - SYSTEM SECURITY"
+blink_incorrect_password	0x004d3950	"INCORRECT PASSWORD" in two colours
+blink_password_cursor	0x004d39c0	a line of five pixels in two colours
+draw_developer_values	0x004d3a40	names and values of a team, driver or car
+show_next_test_picture	0x004d4f30	steps through the pictures of a file, size from the page's fields
+edit_drivers	0x004d5000	dialog DRIVER_EDIT
+edit_drivers_dialog	0x004d5040	dialog procedure of edit_drivers
+read_driver_fields	0x004d5190	from the dialog into drivers
+fill_driver_fields	0x004d54c0	from drivers into the dialog
+edit_tracks	0x004d5750	dialog TRACK_EDIT
+edit_tracks_dialog	0x004d5790	dialog procedure of edit_tracks
+read_track_fields	0x004d59a0	from the dialog into the track file
+fill_track_fields	0x004d5ca0	from the track file into the dialog
+show_cheating_dialog	0x004d5ef0	dialog CHEATING, jumped over
+cheating_dialog	0x004d5f30	dialog procedure of show_cheating_dialog
+run_cheat	0x004d6120	ends the career or takes all the money
+start_tag_game	0x004d6190	places the four tag_players
+send_tag_players	0x004d6240	positions and who is "IT!"
+show_tag_page	0x004d6290	open_page and the timer of the tag game
+draw_tag_page	0x004d62f0	open_page in show_tag_page
+draw_tag_names	0x004d6340	"IT!"; returns at once, so it is never shown
+restore_tag_player	0x004d6460	background where a tag player was
+draw_tag_player	0x004d64d0	picture 4 is the player who is "IT!"
+tag_page_action	0x004d65c0	tells the others and closes the page
+close_tag_page	0x004d6600	KillTimer, then the main page
+tag_page_key	0x004d6660	move_tag_player, or a packet to the master
+receive_tag_packet	0x004d69e0	1 moves a player, 2 places them all, 3 is a key, 4 ends
+pass_tag	0x004d6d80	whoever "IT" touches becomes "IT"
+tag_timer	0x004d6e60	half a second in show_tag_page
+open_office_page	0x004d71d0	icons Personnel, Rules, Diary and E-Mail
+move_or_drop_sponsor_offers	0x004d77a0	offers for a zone that has been sold go to a free zone
+delete_mail_of_kind	0x004d8450	kind made negative, then remove_deleted_mail
+delete_mail	0x004d8530	kind made negative, then remove_deleted_mail
+draw_personnel_mail	0x004d8ab0	"RE: PERSONNEL CONTRACTS"
+draw_designer_mail	0x004d91a0	"RE: RESEARCH WORK", "RE: FACILITIES"
+draw_sponsor_mail	0x004da0b0	"RE: SPONSORSHIP DEAL", "From: CEO of %s"
+draw_mannings_mail	0x004da3c0	"From: Mannings"
+draw_doctor_mail	0x004daca0	"From: Dr. Karen Walsh"
+draw_worn_parts_mail	0x004db4b0	"RE: WORN PARTS"
+draw_prize_money_mail	0x004db9d0	"RE: PRIZE MONEY"
+draw_merchandise_mail	0x004dc120	"RE: TOY MEMO", goods_name
+draw_bank_mail	0x004dc5f0	"RE: Bank Loan"
+draw_security_mail	0x004dcd80	"RE: Security"
+draw_supplier_mail	0x004dd340	"RE: Spare Parts", "Your spare parts contract with %s"
+count_mail_of_kind	0x004de500	messages of one team
+next_mail_of_kind	0x004de580	forwards with 1, backwards with -1; -1 for none
+draw_mail_from	0x004de820	open_page in show_mail_from
+mail_from_action	0x004de850	open_page in show_mail_from
+compare_second_number_2	0x004e2610	the same as compare_second_number
+chassis_is_too_heavy	0x004e2710	more than 100 over minimum_weight
+gear_ratio_error	0x004e2960	1 top gear too low, 2 too high, 3 first gear too high
+tyre_pressure_error	0x004e2aa0	1 when above the ideal step, 2 when below
+chassis_is_overweight	0x004e2c60	50 or more over minimum_weight
+send_test_mail	0x004e4860	one of each kind of message to team 0
+write_stats_file	0x004e4b90	stats.txt: "DRIVERS", "CARS IN RACE"
+add_high_score	0x004e5330	year, team, manager, position, points and wins
+load_high_scores	0x004e5490	records.dat, or an empty table
+clear_high_scores	0x004e54c0	position 0xff and no points
+insert_high_score	0x004e5540	sorts the table and saves records.dat
+compare_high_scores	0x004e5610	position, points, then wins
+add_random_high_score	0x004e5700	for testing
+make_test_high_scores	0x004e5760	"Benetton", "Phil McDonnell" and others
+news_count	0x004e5ae0	latest_news.count
+news_page_key	0x004e7a80	in cheat mode a, c, d and t add stories
+add_every_story	0x004e82b0	for testing (news_page_key)
+add_team_stories	0x004e8320	stories 0x23, 0x24 and 0x13 for each team, for testing
+write_every_story	0x004e8390	for testing (news_page_key)
+open_results_page	0x004e8470	icons Drivers' Championship to Past Winners
+open_race_results	0x004e85a0	"This is the first race of the season. There are no results available yet!"
+set_team_positions	0x004e9b20	teams[].position from the points
+list_drivers_by_position	0x004e9dd0	sponsor_order gets position and driver together
+sort_drivers_by_points	0x004ec420	drivers_by_points for the end of the season
+scroll_drivers_roll	0x004ec540	show_drivers_roll_page, a step at a time
+sort_teams_by_points	0x004eca40	teams_by_points for the end of the season
+scroll_teams_roll	0x004ecb70	show_teams_roll_page, a step at a time
+scroll_calendar_roll	0x004ed080	show_calendar_roll_page, a step at a time
+stop_movie_timer	0x004ed4c0	KillTimer 0x1f
+start_movie_timer	0x004ed4e0	"I'm sorry, I couldn't play the animation because there are no system timers availible!"
+play_looping_movie	0x004ed570	play_movie with movie_loops set
+draw_movie_runs	0x004ed780	FLI chunk 15, runs of a whole picture
+draw_movie_line_changes	0x004ed860	FLI chunk 12
+draw_movie_word_changes	0x004ed9a0	FLC chunk 7
+clear_movie_picture	0x004edb60	FLI chunk 13
+copy_movie_picture	0x004edb80	FLI chunk 16
+open_movie	0x004edbb0	header 0xaf11 or 0xaf12, on the hard disk or the CD
+draw_movie_frame	0x004edd70	one chunk after another
+next_movie_frame	0x004eded0	frame header 0xf1fa, then draw_movie_frame
+paint_movie	0x004ee0c0	double size, whole window or plain
+movie_step	0x004ee1b0	next frame, back to the start, or stop_movie
+skip_first_movie_frame	0x004ee240	where a looping movie starts again
+open_movie_script	0x004ee2b0	"FLI snd" text file with the sounds of a movie
+read_movie_script_line	0x004ee3d0	frame number and sounds
+close_movie_script	0x004ee530	fclose
+set_movie_pixel	0x004ee560	320 pixels a line
+copy_movie_pixels	0x004ee590	a run of different pixels
+repeat_movie_pixel	0x004ee5f0	a run of one colour
+repeat_movie_pair	0x004ee650	a run of two colours in turn
+allocate_movie_frame	0x004ee700	GlobalAlloc and GlobalLock
+free_movie_frame	0x004ee750	GlobalUnlock and GlobalFree
+open_movie_file	0x004ee790	sets movie_file, -4 when it is not there
+read_movie_frame	0x004ee820	read_movie in pieces of 0xfff0 bytes
+create_movie_dc	0x004ee8a0	WinG picture of any size
+create_movie_picture	0x004ee970	320 by 200
+free_movie_dc	0x004eea30	free_memory_dc for the movie
+show_intro	0x004eea60	starts with the MicroProse logo (win_main)
+leave_microprose_logo	0x004eeb00	fades out, then the next logo
+show_edcom_logo	0x004eeb30	edcom.pcx for five seconds
+play_intro_movie	0x004eeb90	flis\intro.fli and rintrolo.wav
+start_title_show	0x004eebf0	open_page with next_title_picture
+find_credits_pages	0x004eede0	pages of strings 5000 onwards end with - and the last with !
+next_title_picture	0x004eeec0	main%d.pcx with a page of the credits
+leave_title_page	0x004ef140	fades out, then the career options page
+draw_copyright_text	0x004ef170	"Licensed by FOCA to Fuji Television..."
+show_old_title_page	0x004ef2b0	gpmtitle.pcx, never called
+draw_old_title_page	0x004ef310	open_page in show_old_title_page
+leave_old_title_page	0x004ef330	open_page in show_old_title_page
+open_contract_page	0x004ef360	icons Engine Contract to Security Contract
+can_afford_spares	0x004efe60	"Sorry, my bank considers you a credit risk..."
+tyre_contract_length_ok	0x004f07e0	8 to 48 races
+fuel_contract_length_ok	0x004f08e0	8 to 48 races
+spares_contract_length_ok	0x004f09e0	16 to 48 races
+security_contract_length_ok	0x004f2d90	1 to 16 races
+draw_tyre_price	0x004f0ca0	"Approximate price: %s~(per race)"
+draw_fuel_price	0x004f1a20	"Approximate price: %s~(per race)"
+draw_spares_price	0x004f1e20	"Approximate price: %s~(per race)"
+draw_security_price	0x004f2c30	"Approximate price: %s~(per race)"
+draw_approximate_price	0x004f3660	by supplier_kind
+agree_tyre_contract	0x004f38d0	"We will support your request for a contract of %d races, costing %s per race."
+agree_fuel_contract	0x004f3d40	"We will support your request for a contract of %d races, costing %s per race."
+agree_spares_contract	0x004f4190	"We will support your request for a contract of %d races, costing %s per race."
+agree_security_contract	0x004f4600	"We will support your request for a contract of %d races, costing %s per race."
+computer_tyre_contract_length	0x004f0da0	longer when the supplier has few teams
+count_tyre_teams	0x004f0df0	teams with one tyre supplier
+computer_fuel_contract_length	0x004f1c20	counts the teams with the tyre supplier of the same number
+count_fuel_teams	0x004f1c60	teams with one fuel supplier
+computer_spares_contract_length	0x004f1f20	longer when the supplier has few teams
+count_spares_teams	0x004f1f70	teams with one parts supplier
+roll_tyre_quality	0x004f0e90	a different quality from 0 to 9 for four tyre suppliers
+share_out_fuel_suppliers	0x004f1b80	at most five engines a fuel supplier
+register_window_class	0x004f4a50	"ChildClass"
+unregister_window_class	0x004f4ae0	closes every window first
+create_window	0x004f4bd0	makes or reuses the entry in windows (open_window)
+activate_first_window	0x004f5050	lowest window that is in use
+window_in_use	0x004f5810	window_is_open
+child_window_message	0x004f5950	window procedure of ChildClass
+redraw_window_with_handle	0x004f5dc0	child_window_message
+window_with_handle	0x004f5e30	index in windows, -1 for none
+redraw_current_window	0x004f5ec0	by the window's flags: whole page, own drawing function or picture
+paint_window_with_handle	0x004f6020	paint_window by handle
+helicopter_view_key	0x004f64d0	arrows choose the car the view follows
+open_telemetry_windows	0x004f6880	"Telemetry"
+draw_telemetry_window	0x004f69f0	open_window 3 in open_telemetry_windows
+draw_course_window	0x004f6ac0	open_window 7 in open_telemetry_windows
+update_course_window	0x004f6bb0	moves one car in window 7
+draw_car_on_course	0x004f7070	point of the course or the pit lane, scaled to the window
+paint_telemetry_window	0x004f7450	paint_window 3 from record_lap_speed
+movie_loops	0x005b03ec	play_looping_movie; movie_step goes back to the start
+supplier_kind	0x005b0220	1 tyres, 2 fuel, 3 spares, 4 security (draw_approximate_price)
+drivers_by_points	0x005b0b10	pointers (sort_drivers_by_points)
+teams_by_points	0x005b0bd0	pointers (sort_teams_by_points)
+high_scores	0x005be7c0	16 records of 0x3c bytes in records.dat
+high_score_count	0x005beb80	at most 15
+movie_script	0x005b03e8	file with the sounds of the movie
+movie_dc	0x005b03e0	WinG picture of 320 by 200
+movie_script_frame	0x005b08d8	frame of the next line in movie_script
+movie_frame	0x005b04ac	frame being shown
+movie_width	0x005b08d0	paint_movie
+movie_height	0x005b0a84	paint_movie
+movie_x	0x005b04b0	left edge of the changes
+movie_y	0x005b08d4	top edge of the changes
+open_positions_window	0x004f7480	"Positions", window 5
+draw_positions_window	0x004f7540	open_window 5 in open_positions_window
+open_top_cars_window	0x004f7650	"Top Cars", window 6
+draw_top_cars_window	0x004f7710	open_window 6 in open_top_cars_window
+show_whole_window	0x004f8570	WinGBitBlt of the current window
+end_message_box	0x004f8950	counts it out, then push_window(0)
+lower_message_box_count	0x004f8970	down to 0
+set_up_main_window_entry	0x004f8990	windows[0] is the main window
+find_window_place	0x004f89e0	remembered rectangle for a kind of window, -1 for none
+remember_window_place	0x004f8ab0	keeps the rectangle of a kind of window, seven at most
+create_debug_window	0x004f8cd0	window of class DebugWin
+close_debug_window	0x004f8ea0	"The CloseDebugWindow function ha..."
+register_debug_window_class	0x004f8f80	"DebugWin"
+hook_debug_mouse	0x004f9020	returns before SetWindowsHook, so it is never hooked
+unhook_debug_mouse	0x004f9090	UnhookWindowsHook 7
+debug_mouse_hook	0x004f90d0	shows the mouse position in the debug window
+debug_window_message	0x004f9150	window procedure of DebugWin
+draw_debug_mouse_position	0x004f93c0	" X,Y: (%d,%d)"
+show_debug_options_dialog	0x004f94a0	dialog 0x6f
+debug_options_dialog	0x004f94f0	dialog procedure of show_debug_options_dialog
+write_debug_line	0x004f9850	builds one line for the debug window from the chosen parts
+debug_kind_name	0x004f9bd0	"String " and others
+open_testing_page	0x004f9f00	testbutt.edy, then show_testing_page
+testing_page_key	0x004fa1c0	space presses button 8
+dissolve_weather_picture	0x004fae40	400 random pixels at a time (testing_page_action)
+slide_weather_picture	0x004faf00	4 rows at a time (testing_page_action)
+training_area_chosen	0x004faff0	drop-down list on the testing page
+test_tyres_chosen	0x004fb070	0 dry, otherwise wet
+draw_test_tyres	0x004fb150	"Wet" or "Dry"
+draw_training_area	0x004fb250	string 0x1d93 onwards
+draw_test_results_summary	0x004fb310	"Results Summary"
+start_test_run	0x004fbcc0	checks the parts and laps before the car goes out ("Chief Mechanic")
+finish_test_run	0x004fc400	fills teams[].tests with what the test showed
+leave_testing	0x004fccf0	frees the track pictures and cars, then back to the page before
+read_palette_for_cycling	0x004fcd10	GetPaletteEntries into cycling_colours
+cycle_palette	0x004fcdd0	moves colours 10 to 0xfd one place
+receive_game_packet	0x004fceb0	the packet handler while a link game is played
+finish_link_wait	0x00502130	closes the notice and goes on by command
+send_three_numbers	0x005022a0	packet 0x35
+load_team_file	0x005022e0	a team, its transport and its chassis from DataFile.tmp
+send_team_file	0x00504160	a team, its transport and its chassis in DataFile.tmp
+show_link_settings_dialog	0x00503700	phone, cable or network folder, by mode
+network_folder_dialog	0x005037c0	dialog 0x86 of show_link_settings_dialog
+serial_settings_dialog	0x005039c0	"Direct Link - Settings"
+read_link_settings	0x00503d30	[NETWORK] in GPM2MICP.INI
+write_link_settings	0x00503f90	[NETWORK] in GPM2MICP.INI
+request_shared_save	0x005040a0	transfer 0x19 from ask_to_save_or_load
+send_own_team	0x005040e0	the master handles it itself, the others send_own_team_to_master
+send_own_team_to_master	0x00504130	send_team_file to 0xfc
+start_link	0x005048f0	clears the link state and reads the settings
+end_link	0x00504d70	writes the settings, tells the players and frees link_app
+register_chat_classes	0x00504db0	"ChatClass" and the edit box classes
+unregister_chat_class	0x00505000	"ChatClass"
+chat_window_is_open	0x005051e0	chat_window is not 0
+chat_window_message	0x00505ac0	window procedure of ChatClass
+chat_options_dialog	0x00505fb0	dialog 0x89 from chat_window_message
+send_chat_line	0x00506540	the player's name and the text to each chosen player
+set_link_event_handler	0x00506730	sets link_event_handler
+set_link_packet_handler	0x00506750	sets link_packet_handler
+join_link_players	0x00506790	copies one player into link_players; -1 when four are there
+remove_link_player	0x00506800	closes the gap in link_players
+request_transfer	0x00506b60	start_network_transfer without a function to call after
+notice_dialog	0x00507650	dialog procedure of open_notice; "File Transfer - Sending"
+ask_other_players	0x00507f10	packet 5 with the function to call with the answer
+reset_serial_link	0x00508030	empties the queue; the host holds the baton
+close_link_play	0x005080b0	close_direct_play_session, then stop_link_play
+try_to_send	0x00508490	sends the packet, or stores it when the link is busy
+send_serial_packet	0x00508590	writes the packet and waits for the answer
+read_serial_link	0x00508950	collects bytes into packets (poll_serial_link)
+send_with_baton	0x005092d0	"Baton = NO" after packets 1 and 7
+add_packet_byte	0x00509370	one byte at the end of the packet
+add_packet_bytes	0x005093a0	add_packet_byte for each
+watch_serial_link	0x005093e0	passes the baton on and gives up after too long
+set_baton_times	0x005094c0	how long the master and the others keep the baton
+send_stored_packets	0x00509780	"Stored Packets Sent"
+send_file_over_serial	0x00509b20	"File Transfer - Sending"
+receive_file_over_serial	0x00509c50	puts the file name into link_packet_handler
+send_numbered_block	0x00509d50	a number and a block, as DataFile.tmp or as a packet
+send_save_choice	0x0050a340	packet 0x60 with three numbers
+cull_waiting_packets	0x0050a390	cull_dde_packets or cull_packets by network_mode
+link_failed	0x0050a530	"Both machines chose to connect as master. One player must choose slave."
+windows_has_new_shell	0x0050a740	GetVersion 4 or above, or 3.95
+create_chat_edit	0x0050a790	"myedit" when windows_has_new_shell
+clear_notice_stack	0x0050a830	notice_stack_count = 0
+input_is_free	0x0050ab50	input_is_held is 0
+get_input_is_held	0x0050ab80	input_is_held
+clear_waiting_cursor	0x0050aba0	stop_waiting_cursor and waiting_cursor_shown = 0
+send_packet_250	0x0050ad70	packet 0xfa with player_team
+send_packet_251	0x0050ada0	packet 0xfb with player_team
+show_race_order_page	0x0050b0c0	show_race_list_page with race_screen 4
+draw_big_letters	0x0050b630	wide letters for the start lights page and the pit board
+light_next_start_light	0x0050b920	start_lights_page_action, five lights
+leave_start_lights	0x0050bca0	open_race_page and resume_race_clock
+next_session	0x0050beb0	session_type + 1, or end_race_session after the race
+end_race_session	0x0050bf00	hide_and_fade to show_after_session
+show_after_session	0x0050bf20	scrutineering after a race, a report after a test
+raise_morale_after_test	0x0050bfa0	half the time, staff and drivers below 4 gain 1
+fit_session_tyres	0x0050c410	a new set when fewer than four are worn
+send_out_qualifiers	0x0050c600	the cars without a time, one after the other
+put_car_before_line	0x0050c940	track_position is track_points less a distance
+fit_new_tyres	0x0050ca80	(car, compound, warm up) in the first free set
+wear_in_tyres	0x0050cbb0	3 laps on the set and a condition of 35 to 44
+play_out_race	0x0050cd80	decides the rest of the race from race_strength when nobody watches it
+play_out_last_laps	0x0050f5f0	adds the laps that are left at normal speed, then race_finishers
+end_race_at_two_hours	0x0050ffe0	race_finishers when the leader has raced for two hours
+rank_mechanics	0x00511670	teams in order of their mechanics' skill
+give_pit_places	0x005117d0	team_transport[].field_5e by rank_mechanics
+add_race_message	0x00512f50	moves nine messages up and adds one
+show_race_hint	0x00512ff0	string 0x44c onwards under the race panel
+report_slider_change	0x00513120	driver message when the player moves a slider
+control_with_value	0x00513170	number of the control on the page
+send_all_pit_stops	0x00513270	send_pit_stops to every player
+send_pit_stops	0x00513300	one player's cars before a session or stop
+pit_choice_is_fixed	0x005134f0	a seat whose car cannot be changed on the pit stops page
+pit_stops_page_key	0x00514450	space presses button 2
+draw_laps_to_stop	0x005144a0	laps_to_next_stop as a number
+draw_empty_pit_laps	0x00514a50	a box for each stop that is not planned
+tyre_name_string	0x00514f50	0x1dc4 and the kind of tyre
+leave_pit_stops_page	0x00516460	on to the race, or waits for the others
+wait_to_enter_race	0x005165f0	"Waiting to enter the race..."
+enter_race	0x005166c0	race pictures, then the race page or the two cars page
+sort_pit_laps	0x00516750	the four planned stops of both cars, 0xff last
+pit_tyres_chosen	0x00516bb0	drop-down list on the pit stops page
+show_hint_under_mouse	0x00517140	show_race_hint for the control under the mouse
+choose_tv_event	0x00517340	event and picture for the TV report
+pit_board_is_wanted	0x00518310	the watched car has just finished a lap
+hold_race_buttons	0x00518580	race buttons are not drawn while a panel is open
+release_race_buttons	0x005185a0	draws the race buttons if they changed meanwhile
+load_car_pictures	0x00518b30	tcars16a.edy, tcars16b.edy and race_30.edy
+load_slider_picture	0x00518c50	lrgslide.edy
+open_choose_circuit_page	0x00518c80	"There is no time left for further testing today!"
+start_test_session	0x00518d50	(yes, circuit) start_session(2)
+draw_test_programme_page	0x00518e90	"TESTING:", "During testing you can focus on improving two areas"
+test_programme_page_action	0x00518fc0	test_results[].programme
+draw_race_order_list	0x005197b0	draw_race_list_page
+draw_retirements_list	0x0051a3e0	"RETIREMENTS" on the race list page
+draw_qualifying_list	0x0051ae30	draw_race_list_page before the race
+draw_lap_chart	0x0051b890	"POSITION AT END OF EACH LAP "
+first_running_seat	0x0051bd00	first car of a team that is not out
+scroll_race_results	0x0051bd80	show_live_results_page, a step at a time
+scroll_qualifying_times	0x0051c0e0	show_live_results_page, a step at a time
+leave_race_page	0x0051dfa0	compicon.edy, then the live results
+keep_race_event	0x0051dff0	(kind, two drivers, value) one of twenty; kind 0 clears them
+report_race_events	0x0051e0a0	news and mail from the events of keep_race_event
+cause_collision	0x0051ed70	both cars may spin when the driver behind lacks experience
+return_stalled_car	0x0051f690	a stalled car starts from the pit lane
+clear_stalled_cars	0x0051f7a0	car_has_stalled = 0
+clear_test_benefits	0x0051fa20	after a race
+compare_lap_zones	0x00520490	the best lap's zones against this lap's, for the driver's messages
+set_computer_fuel_loads	0x00520720	fuel for the laps to the next stop
+drop_passed_pit_lap	0x005207e0	takes out a computer car's planned stop once that lap is past
+refuel_computer_car	0x00520980	fuel_laps from laps_to_next_stop
+clear_tv_events	0x00520e30	coverage_queue_length = 0
+send_tv_events	0x00520e70	packet 0x42
+sort_running_order	0x00521730	cars[].position by laps, then time
+retirement_reason	0x00521d40	"Unknown", "Out of Fuel" and others
+car_is_on_track	0x005221f0	colours of track_picture at two corners of the car
+set_start_fuel	0x00522300	fuel_laps for each kind of session
+gap_text	0x00522ac0	"%d Lap(s)", or the time between two cars
+clear_result_table	0x00522c70	count of a table of times becomes 0
+add_result	0x00522ca0	car, driver, team, time and laps to a table
+append_result	0x00522d30	0x1a bytes at the end of a table of 30
+insert_result	0x00522e30	keeps a table of times in order
+rename_options_menu	0x00523290	"Options" in the system menu
+menu_command	0x00523440	load, save, exit and the other lines of the menus
+set_car_speed	0x00523930	revs, gear and speed towards course.points[].speed
+find_course_point	0x00524aa0	exactly there, or one pixel away
+draw_editor_course	0x00524cf0	the points between the two marks in another colour
+mark_editor_point	0x00524f00	left or right mark under the mouse
+mark_editor_right_point	0x00524f90	mark_editor_point(1)
+draw_editor_labels	0x00524fb0	"L: Speed", "R: Speed"
+show_editor_speeds	0x00525030	speed at both marks
+track_edit_page_key	0x00525320	show_track_edit_page
+open_live_results	0x00525ac0	request_race_list_page with page_choice_1 10
+draw_view_car	0x00526450	name of the driver the helicopter view follows
+draw_focus_car_row	0x00526b70	car number and driver
+return_from_testing	0x005270f0	the main page or the car set-up page
+share_waiting_cars	0x005272f0	sends the cars that could go out to the other players
+clear_cars_out	0x00528030	car_out_count = 0
+show_qualifying_news	0x00528120	"%s is not going to qualify for the Grand Prix!", "%s moves up on the grid."
+raise_stop_counter	0x00528bb0	keeps stop_counter between 1 and 0xc8
+next_pit_lap	0x0052a830	first planned stop that is not behind the car, -1 for none
+next_running_car	0x0052b420	steps to the next car with a driver
+show_lap_times_of	0x0052b4d0	asks the master for the lap times, or shows them
+clear_two_cars_view	0x0052bc30	no cars and no messages
+send_lap_times	0x0052e2d0	the leading cars' laps to the other players
+add_two_cars_message	0x0052e550	(message, car, other_car) for the two cars page
+show_two_cars_message	0x0052e910	two_cars_message with its film
+end_two_cars_film	0x0052f3b0	back to the two cars page
+car_passes_check	0x0052fb30	"FIA": 10000 fine one time in three when the car is not legal
+pit_stop_time	0x0052fd50	tyre change, fuel, training and a chance of a slow stop
+record_pit_time	0x0052ffd0	fastest_pit_times, in the race only
+pit_time_to_ticks	0x00530560	value / 300 + 0x96
+wait_for_race	0x00530970	"Waiting to enter the race..."
+show_received_qualifying_times	0x005309c0	"Cut off time: %d:%.2d.%.3d" from a packet
+show_received_failures	0x00530fa0	the failed-to-qualify page from a packet
+read_car_setup_bytes	0x005315d0	what write_car_setup_bytes wrote
+write_car_setup_bytes	0x00531720	pit stops, tyres and fuel of one car
+send_car	0x00531840	packet 0x1e
+send_car_places	0x00531890	positions of the cars that are running
+send_race_panel	0x00531c30	the values on a player's race panel
+start_race_list_timer	0x005328d0	ten seconds
+stop_race_list_timer	0x00532910	KillTimer in race_list_timer
+race_list_timer	0x00532930	presses the button of the race list page
+run_race_action	0x00532e50	does what send_race_action sent
+send_view_10	0x00533ba0	packet 0x1d with 10 and a player
+send_view_5	0x00533bf0	packet 0x1d with 5 and a team
+send_view_9	0x00533c40	packet 0x1d with 9
+start_dde	0x00533d50	"Could not load NDDEAPI.DLL."
+stop_dde	0x00533fb0	close_dde and FreeLibrary
+ask_master_or_slave	0x00533ff0	dialog 0x66, returns dde_dialog_result
+dde_callback	0x00534030	answers of the Windows Dynamic Data Exchange library
+send_next_dde_packet	0x00534cb0	takes the sent packet off dde_queue
+resize	0x00534dd0	realloc, 8 when there is no memory
+share_dde_name	0x00534e70	makes the name visible to other computers
+show_dde_error	0x00534f80	"DMLERR_ADVACKTIMEOUT" and others
+start_net_dde	0x005351e0	runs NETDDE.EXE
+poke_packet	0x00535380	DdeClientTransaction with packet_topic
+post_dde_advise	0x00535470	DdePostAdvise
+send_dde_packet	0x005354c0	puts it in dde_queue and tells the players
+queue_dde_packet	0x00535510	adds it to dde_queue
+replace_dde_packet	0x00535760	a newer packet of the same kind takes the place of an old one
+packet_must_be_kept	0x00535870	kinds of packet that may not be dropped
+cull_dde_packets	0x00535a00	takes packets that need not be kept off dde_queue
+make_dde_data	0x00535b30	DdeCreateDataHandle for one entry of dde_queue
+create_dde_strings	0x00535c10	"GPM_JOINER", "GPM_TEAM_NAME", "TEAM_NAMES_USED"
+free_dde_strings	0x00535e20	DdeFreeStringHandle for each
+team_of_machine	0x00535fb0	by short_team_names
+machine_name_dialog	0x00536030	asks for a name, "You must enter a name before you can continue.", then master_or_slave_dialog
+master_or_slave_dialog	0x005361a0	dialog procedure of ask_master_or_slave
+list_free_teams	0x00536700	teams no other machine has
+list_machines	0x00536b90	"%s as %s"
+connect_dde	0x00536ce0	\\computer\NDDE$
+clear_machine_names	0x00536d70	link_machines
+receive_dde_packet	0x00537620	DdeGetData, then link_event
+remove_window_menu	0x00537890	clears the system menu style 0x80000
+add_window_menu	0x005378f0	sets the system menu style 0x80000
+first_free_team	0x00537a20	a team no machine has
+close_network_game	0x00537f10	IDirectPlay method at 0x10
+create_network_game	0x00537f50	DirectPlayCreate, then QueryInterface
+create_direct_play_player	0x00537fc0	IDirectPlay method at 0x18
+create_direct_play_session	0x00538030	IDirectPlay method at 0x60 with flag 2
+destroy_direct_play_player	0x005380d0	IDirectPlay method at 0x24
+list_direct_play_sessions	0x00538170	IDirectPlay method at 0x34 (sessions_dialog)
+read_session_details	0x00538260	size first, then the block
+network_game_is_open	0x00538360	network_game is not 0
+join_direct_play_session	0x00538390	IDirectPlay open with flag 1
+receive_direct_play	0x00538440	IDirectPlay method at 0x64
+release_network_game	0x005384a0	frees the session details and the object
+free_session_list	0x00538620	malloc blocks behind the list box
+start_direct_play	0x005386a0	create_network_game and the poll timer
+open_direct_play	0x005387b0	makes a session, or joins one
+stop_link_poll_timer	0x00538a00	"timer kill!"
+show_sessions_dialog	0x00538a50	dialog 0x8c
+sessions_dialog	0x00538a90	dialog procedure of show_sessions_dialog
+add_session_to_list	0x00538da0	callback of list_direct_play_sessions
+direct_play_system_message	0x00538f30	a player joined or left
+receive_link_packet	0x005391f0	poll_link_messages, a packet from another player
+player_count	0x00539830	network_players
+cycling_colours	0x0058a610	256 colours (cycle_palette)
+first_team_parts	0x005c9570	copy of part_owned (keep_first_team_parts)
+race_strength	0x00511300	the driver's ratings, the quality of the team and worn parts
+setup_penalty	0x005111e0	taken off race_strength; 0x1f4 for an extreme setup, more for a heavy car
+setup_is_extreme	0x0051f8a0	1 when either of two setup values is outside its limits
+next_invented_name	0x004075d0	0 to 0x31, then 0 again
+restart_second_timer_held	0x00407810	sets timer_is_held, then restart_timer(1)
+move_driver_to_team	0x00419450	and the driver who had the seat to a free row
+show_formula_one_drivers_panel	0x0042a220	"FORMULA ONE DRIVERS"
+find_driver_with_number	0x00440070	car_number by team and seat, -1 for none
+team_has_no_parts	0x00464e40	car_has_no_parts for the three cars
+car_has_no_parts	0x00464eb0	every condition is 0
+licence_value	0x0047d350	what a team licence for one kind of merchandise is worth
+agree_licence	0x0047da40	"No manufacturers of this kind of merchandise are interested in buying a team licence from you."
+draw_old_tick	0x0040f750	returns at once, so it is never drawn
+grey_out_screen	0x0040fac0	recolour_screen with mapgf.dat
+always_true	0x004015f0	1 either way
+show_salary_panel	0x00428040	returns at once; "Personnel Manager"
+draw_salary_panel	0x004280b0	open_panel in show_salary_panel
+salary_panel_action	0x00428180	open_panel in show_salary_panel
+contract_length_is_allowed	0x004290b0	races left and races entered against the length of two seasons
+car_reports_shown_for	0x0046eef0	field_e47 of the team
+set_car_reports_shown_for	0x0046ef20	field_e47 of the team
+clear_old_car_reports	0x0046ef50	when the value of car_reports_shown_for changes
+draw_old_research_page	0x004757c0	"R & D:" on td_rad.pcx, never called
+show_race_income_panel	0x0047a9f0	merchandise_income and sponsorship_income
+draw_race_income_panel	0x0047aad0	open_panel in show_race_income_panel
+race_income_panel_action	0x0047b000	open_panel in show_race_income_panel
+set_grid_from_qualifying	0x004877e0	grid_slot from qualifying_times
+set_up_session_cars	0x00487180	team, seat and driver of the 39 cars
+pick_car_with_mouse	0x00485500	show_car_details_panel for the car under the mouse
+line_up_grid	0x00487f10	puts each car on its grid slot
+place_cars	0x00488930	load_race_track, then the cars by kind of session
+put_car_in_garage	0x0048a090	state 0x85 at the pit place, with the planned stops of the session
+leave_qualifying_panel	0x00494020	set_grid_from_qualifying unless it is a test
+draw_qualifying_news_panel	0x00494050	qualdlog.pcx and the text of show_qualifying_news
+pit_stop_step	0x00495a20	a car in the pits: driving in, the work and driving out
+wear_car	0x0049bba0	tyres, fuel and parts after a lap
+tyre_wear	0x0049d3a0	by compound and weather, for one lap
+clear_team_times	0x0049fa30	empty rows for three or six cars
+draw_race_order	0x0049fc90	cars in order; draw_positions_window outside the race
+show_race_name_bar	0x004a1540	show_area for both halves of the bar
+draw_zone_strip	0x004a1880	one line for each sample below the speed graph
+keep_best_lap	0x004a18f0	copies lap_speed when the lap is the best so far
+save_or_load_grid	0x004a39e0	track%d.ttd, for the track editor
+end_qualifying	0x004a8f00	activate_window, then finish_qualifying
+send_running_cars	0x004a9310	numbers of the cars that are out
+finish_qualifying	0x004ab0e0	"The qualifying lap record was broken in this session by %s"
+send_qualifying_times	0x004ab2b0	the master sends every time to the others
+sort_cars_by_laps	0x004abed0	the cars of this session
+choose_file	0x004acee0	open or save dialog for *.gps and *.gcf files
+read_link_game	0x004af1d0	"Invalid File Header..."
+write_link_game	0x004afd40	header, then every table
+read_best_lap	0x004b05b0	"You cannot load this file, because it's not for this car!"
+play_effect	0x004b2de0	through mciSendCommand
+stop_sound	0x004b3620	sndPlaySound with no name
+play_no_music	0x004b39b0	play_with_mci with "none"
+stop_all_music	0x004b3a00	stop_music_device, "terminate_music"
+show_sound_on_state	0x004b8200	"S-ON:restart_sound=%d", for testing
+show_sound_off_state	0x004b8250	"S-OFF:restart_sound=%d", for testing
+renew_computer_sponsors	0x004bbd30	by find_wealth_groups
+start_season	0x004bc6b0	everything that begins again after the last race
+renew_computer_teams	0x004bedf0	departments, chassis, parts and assistants for the new season
+give_computer_teams_sponsors	0x004bf170	by find_wealth_groups at the start of a game
+renew_computer_drivers	0x004bf8a0	contracts with one race left or none
+plan_computer_contracts	0x004bfa50	teams by quality take the best people for the next season
+advance_lines	0x004c1e10	line_progress from the work of the departments
+work_on_line	0x004c2d30	output of three departments for one line
+plan_rule_changes	0x004c34b0	next_legal_part, next_minimum_weight and the others
+record_race_result	0x004c5be0	race_results, points, wins and records
+punish_illegal_cars	0x004c8680	counts times_cheated for banned aids, new parts and light cars, then fines
+choose_next_calendar	0x004c8a80	season_tracks with one or two circuits changed
+set_line_shares	0x004c9230	shares of the departments by last_position
+give_computer_assistants	0x004c99d0	numbers of assistants by order_computer_teams
+reassign_staff	0x004c9e00	assistants of every team when the heads move
+send_event	0x004cbb90	packet with an event for another player
+invent_department_head	0x004cbca0	invent_replacement and a contract for 25000
+count_down_supply_contracts	0x004cbd90	fuel, tyres, spares and security
+count_down_driver_contracts	0x004cc4b0	contract_races_left, then the next contract
+fill_empty_seats	0x004cc8c0	(first team, last team) drivers without a team
+start_staff_contract	0x004cd1d0	from teams[].contracts into the person's record
+invented_name_number	0x006adb1c	next_invented_name
+send_watched_car_out	0x0052f410	the watched car, if it is legal and not running
+lap_times	0x0066e540	lap.h: time of every lap; the lap times page
+race_time_at_lap	0x00662c80	lap.h: race time at the end of every lap (FUN_004972e0)
+best_laps	0x00638a40	lap.h: best lap of each car, saved with the race (FUN_0050cc30)
+tv_events	0x0066dea0	coverage.h: events waiting for TV coverage (FUN_005209f0)
+two_cars_messages	0x0067da2e	coverage.h: messages waiting for the two cars page (FUN_0052e690)
+two_cars_message_count	0x0067da2c	number of two_cars_messages (FUN_0052e550)
+race_events	0x0054dfe0	coverage.h: events kept for the news after the race (FUN_0051dff0)
+race_event_count	0x0054e120	number of race_events (FUN_0051dff0)
+dde_waiting	0x005498b4	wait_for_messages runs until it is 0
+game_identifier	0x00548778	the game's identifier for create_direct_play_session
+own_direct_play_player	0x005487dc	made by create_direct_play_player
+dde_instance_handle	0x005488f8	link_instance; dialogs of the DDE link
+dde_request	0x005498c4	which question dde_callback is answering
+file_being_sent	0x0055dc20	name without its folder, from send_file
+packet_length	0x0057b2fe	add_packet_byte adds one; write_link_packet
+ticks_without_baton	0x0057b3cc	watch_serial_link counts it up
+debug_kinds	0x0058aa20	bits for the kinds of line write_debug_line shows
+race_buttons_held	0x00651108	hold_race_buttons and release_race_buttons
+grid_is_set	0x00661137	line_up_grid sets the positions only while it is 0
+car_order	0x0066d200	0x4e bytes with the race state, one car for each place
+test_track	0x0066d250	start_test_session; choose_track adds one
+race_step_count	0x0067d82e	counts the steps in race_step
+time_per_point	0x0067dbd0	race time for one point of the course at normal speed
+enough_players	0x005487d4	1 once waiting_players_dialog stops waiting
+session_details	0x005487d8	buffer from read_session_details
+slave_leaving_string	0x005498dc	"GPM_SLAVE_LEAVING"
+dde_queue_type	0x005498f0	packet type by place in dde_queue_data
+team_names_used_string	0x0054a890	"TEAM_NAMES_USED"
+player_ready_string	0x0054cc10	"PLAYER_READY"
+can_send_string	0x0054cca8	"GPM_SERVER_YOU_CAN_SEND"
+test_connection_string	0x0054ce7c	"GPM_TEST_CONNECTION"
+joiner_string	0x0054cc14	"GPM_JOINER"
+team_name_string	0x0054b950	"GPM_TEAM_NAME"
+pit_stop_choice	0x0054e138	which planned stop the pit job menu changes
+notice_kind	0x0055d5cc	second number of open_notice
+notice_answer	0x0055d69c	function close_notice calls with the answer
+link_title	0x0057b2ce	title of the chat window and the dialogs
+chat_edit_box	0x0057b2da	send_chat_line reads and clears it
+link_extra_handler	0x0057b2fa	third function of set_link_handlers
+players_ready	0x00589fd8	receive_game_packet counts up to network_players
+weather_picture_step	0x00589fe0	dissolve_weather_picture and slide_weather_picture
+file_input_buffer	0x0061b340	compress_file and expand_file read 50000 bytes into it
+file_output_buffer	0x00629da0	compress_file and expand_file write from it
+race_clock_stopped	0x00638cf4	stop_race_clock and resume_race_clock
+zone_colours	0x00651110	draw_zone_strip draws one line in each colour
+qualifying_is_over	0x00651b48	end_qualifying
+deal_amount	0x0067dc08	the amount sign_sponsor gets from the sponsor deal page
+deal_races	0x00680394	the races sign_sponsor gets from the sponsor deal page
+track_path_y	0x00678a02	track_path holds x and y in turn; this is y

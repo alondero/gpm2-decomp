@@ -19,7 +19,7 @@ extern int main_window;
 extern int app_instance;
 extern int points_are_close();
 extern int driver_name();
-extern int FUN_004972e0();
+extern int finish_lap();
 extern int point_beside_car();
 extern int play_commentary();
 extern int report_incident();
@@ -107,7 +107,7 @@ int FUN_0049aa90(int car, int other_x, int other_y)
                         _f.track_position_2 = cars[_f.car].track_position;
                         cars[_f.car].track_position = cars[car].track_position + 0x12;
                         if (cars[_f.car].track_position < 0xc8 && track_points - 0x1f4 < _f.track_position_2) {
-                            FUN_004972e0(_f.car);
+                            finish_lap(_f.car);
                         }
                         if (cars[_f.car].track_position >= track_path * 2) {
                             cars[_f.car].track_position = (cars[_f.car].track_position - track_path * 2) + 2;

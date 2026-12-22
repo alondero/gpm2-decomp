@@ -3,7 +3,7 @@
 
 int draw_page_background(char background);
 int draw_panel_title(int param_1);
-int FUN_00446680(unsigned int team, int redraw);
+int draw_select_team_row(unsigned int team, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_select_team_panel(void)
@@ -15,6 +15,6 @@ void draw_select_team_panel(void)
     draw_panel_title(0);
     frame_controls(2, 0xe, 1);
     for (; i < 0xd; i = i + 1) {
-        FUN_00446680(i, 0);
+        draw_select_team_row(i, 0);
     }
 }

@@ -19,8 +19,8 @@ extern int show_message();
 extern int show_page();
 extern int release_control();
 extern int icon_bar_action();
-extern int FUN_00475ec0();
-extern int FUN_00476390();
+extern int draw_research_bar();
+extern int draw_unallocated_research();
 extern int unshared_line_percent();
 extern int show_research_projects_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -83,8 +83,8 @@ void research_project_page_action(void)
                 (teams[player_team].line_share[role_j].line[page_choice_2])++;
             }
             unsaved_changes = 1;
-            FUN_00475ec0(page_choice_2, role_j, 2);
-            FUN_00476390(role_j, 1);
+            draw_research_bar(page_choice_2, role_j, 2);
+            draw_unallocated_research(role_j, 1);
         }
         return;
     case 5:
@@ -104,8 +104,8 @@ void research_project_page_action(void)
                 (teams[player_team].line_share[role_j].line[page_choice_2])--;
             }
             unsaved_changes = 1;
-            FUN_00475ec0(page_choice_2, role_j, 2);
-            FUN_00476390(role_j, 1);
+            draw_research_bar(page_choice_2, role_j, 2);
+            draw_unallocated_research(role_j, 1);
         }
         return;
     case 6:
@@ -132,8 +132,8 @@ void research_project_page_action(void)
             local_1c_a = local_10_f + local_14_b;
         }
         *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) = local_1c_a;
-        FUN_00475ec0(page_choice_2, role_j, 2);
-        FUN_00476390(role_j, 1);
+        draw_research_bar(page_choice_2, role_j, 2);
+        draw_unallocated_research(role_j, 1);
         unsaved_changes = 1;
         return;
         break;

@@ -5,13 +5,13 @@ extern int dde_topic;
 extern int packet_topic;
 extern unsigned char DAT_0071c800;
 extern int dde_instance;
-void FUN_00535470(int param_1, int param_2, int param_3);
-void FUN_00535510();
+void post_dde_advise(int instance, int topic, int item);
+void queue_dde_packet();
 
-void FUN_005354c0(int param_1, int param_2, int param_3)
+void send_dde_packet(int machine, int data, int size)
 {
-    FUN_00535510(param_1, param_2, param_3);
+    queue_dde_packet(machine, data, size);
     if (DAT_0071c800 != 0) {
-        FUN_00535470(dde_instance, dde_topic, packet_topic);
+        post_dde_advise(dde_instance, dde_topic, packet_topic);
     }
 }

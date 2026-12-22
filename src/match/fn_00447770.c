@@ -7,7 +7,7 @@ extern int unused_0;
 extern int unused_1;
 extern unsigned int page_choice_2;
 
-void FUN_00447770(unsigned char param_1)
+void move_clashing_livery(unsigned char param_1)
 {
     int team;
 

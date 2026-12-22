@@ -21,7 +21,7 @@ __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
-int __stdcall FUN_005039c0(int handle, int param_2, int param_3, int param_4)
+int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int text_3;
     int j;

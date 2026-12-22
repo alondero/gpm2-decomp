@@ -14,22 +14,22 @@ void store_window();
 void push_window();
 void pop_window();
 void close_notice();
-int FUN_00518310();
-void FUN_00518580();
+int pit_board_is_wanted();
+void hold_race_buttons();
 void draw_pit_board_panel();
 void pit_board_panel_action();
 void disable_race_menus();
 void hide_race_windows();
-void FUN_00533c40();
+void send_view_9();
 
 int show_pit_board_panel(int mode)
 {
-    if (FUN_00518310(mode) == 0) {
+    if (pit_board_is_wanted(mode) == 0) {
         return 0;
     }
     page_choice_1 = mode;
     load_file("pgmfont.edy", graphics_buffer, 0x2e40);
-    FUN_00518580();
+    hold_race_buttons();
     close_notice();
     push_window(0);
     disable_race_menus();
@@ -40,6 +40,6 @@ int show_pit_board_panel(int mode)
     store_window(0, main_window);
     show_panel(0);
     pop_window();
-    FUN_00533c40();
+    send_view_9();
     return 1;
 }

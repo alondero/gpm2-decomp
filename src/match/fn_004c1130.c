@@ -12,10 +12,10 @@ extern unsigned char DAT_006b3d4c;
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
-int FUN_004c1580(int mechanic);
+int mechanics_capacity(int mechanic);
 unsigned int team_has_test_car(int team);
 
-void FUN_004c1130(unsigned int team)
+void work_out_departments(unsigned int team)
 {
     int person_index;
     int mm;
@@ -23,7 +23,7 @@ void FUN_004c1130(unsigned int team)
 
     person_index = find_mechanic(team);
     the_assistant = 0;
-    mm = FUN_004c1580(person_index);
+    mm = mechanics_capacity(person_index);
     teams[team].mechanics.output =
         (teams[team].line_share[2].overall * mm) / 100;
     teams[team].mechanics.available =
@@ -70,7 +70,7 @@ void FUN_004c1130(unsigned int team)
         ((100 - teams[team].line_share[1].overall) * mm) / 100;
     teams[team].engineering.capacity =
         teams[team].engineering.available;
-    teams[team].field_626 = 0;
-    teams[team].field_627 = 0;
-    teams[team].field_628 = 0;
+    teams[team].mechanics_refusals = 0;
+    teams[team].designers_refusals = 0;
+    teams[team].engineers_refusals = 0;
 }

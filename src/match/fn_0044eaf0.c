@@ -8,10 +8,10 @@ extern int (*page_draw)();
 extern int (*page_after_draw)();
 extern int page_is_opening;
 extern int control_count;
-int run_page_timer(unsigned int param_1);
+int run_page_timer(unsigned int flags);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_control(int control, unsigned int flags);
-int FUN_00451140(void);
+int draw_icon_bar_controls(void);
 
 void draw_page(int flags)
 {
@@ -20,7 +20,7 @@ void draw_page(int flags)
     control = 0;
     (*page_draw)();
     if (page_has_icon_bar != 0) {
-        FUN_00451140();
+        draw_icon_bar_controls();
     }
     for (; control < control_count; control = control + 1) {
         draw_control(control, 4);

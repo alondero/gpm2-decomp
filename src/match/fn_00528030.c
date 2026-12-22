@@ -3,7 +3,7 @@
 
 extern int car_out_count;
 
-void FUN_00528030()
+void clear_cars_out()
 {
     car_out_count = 0;
 }

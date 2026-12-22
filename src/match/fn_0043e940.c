@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
-int FUN_0043ebd0(int param_1, int redraw);
+int draw_driver_rating(int row, int redraw);
 
 void draw_customise_driver_panel(void)
 {
@@ -36,7 +36,7 @@ void draw_customise_driver_panel(void)
         LoadStringA(app_instance, j + 0x11b4, &text_buffer, 0xff);
         slot1_2 = &text_buffer;
         draw_panel_text(slot1_2, this_col1, i, 0, 0xdc);
-        FUN_0043ebd0(j, 0);
+        draw_driver_rating(j, 0);
         i = i + 0x14;
     }
     LoadStringA(app_instance, 0x11bb, &text_buffer, 0xff);
@@ -53,7 +53,7 @@ void draw_customise_driver_panel(void)
         LoadStringA(app_instance, j + 0x11bc, &text_buffer, 0xff);
         slot5_2 = &text_buffer;
         draw_panel_text(slot5_2, the_col2, i, 0, 0xdc);
-        FUN_0043ebd0(j + 6, 0);
+        draw_driver_rating(j + 6, 0);
         i = i + 0x14;
     }
     LoadStringA(app_instance, 0x11c2, &text_buffer, 0xff);

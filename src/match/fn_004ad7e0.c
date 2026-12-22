@@ -7,12 +7,12 @@ extern unsigned char session_type;
 extern int page_choice_2;
 extern short player_team;
 extern char DAT_00719158[];
-extern int FUN_004ae600();
-extern int FUN_004afd40();
+extern int write_game();
+extern int write_link_game();
 extern int FUN_004b00d0();
 extern int FUN_004b07a0();
 extern int write_race_state();
-extern int FUN_004b2080();
+extern int write_car_setup();
 __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _lcreat(int, int);
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
@@ -32,12 +32,12 @@ int write_save_file(int name, int mode, int param_3)
         return 1;
     }
     if (mode == 0x100) {
-        local_6 = FUN_004b2080(this_file);
+        local_6 = write_car_setup(this_file);
         strcpy((int)(teams[player_team].setup_name[page_choice_2]), name);
     }
     else {
         if (session_type == 0 && (mode == 1 || mode == 0x80 || mode == 4)) {
-            if (FUN_004afd40(this_file) != 0) {
+            if (write_link_game(this_file) != 0) {
                 local_6 = FUN_004b00d0(this_file);
             }
             if (param_3 != 0) {
@@ -46,7 +46,7 @@ int write_save_file(int name, int mode, int param_3)
         }
         else {
             if (mode == 2) {
-                local_6 = FUN_004ae600(this_file);
+                local_6 = write_game(this_file);
                 if (param_3 != 0) {
                     strcpy("*.gcf", name);
                 }
@@ -58,7 +58,7 @@ int write_save_file(int name, int mode, int param_3)
                 else {
                     if (mode == 0x80 || session_type != 0) {
                         local_6 = 0;
-                        if (FUN_004afd40(this_file) != 0 && FUN_004b00d0(this_file) != 0 && write_race_state(this_file) != 0) {
+                        if (write_link_game(this_file) != 0 && FUN_004b00d0(this_file) != 0 && write_race_state(this_file) != 0) {
                             if (param_3 != 0) {
                                 strcpy("none", name);
                             }

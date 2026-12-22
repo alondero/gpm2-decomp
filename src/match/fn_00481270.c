@@ -7,14 +7,14 @@ extern int unused_0;
 extern int network_player;
 extern int network_mode;
 extern char DAT_00647490[];
-extern char DAT_00651110[];
+extern char zone_colours[];
 extern short DAT_00662c78;
 extern short track_points;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char track_path[];
-extern char DAT_00678a02[];
+extern char track_path_y[];
 extern int track_picture;
 extern char team_logo[];
 extern char page_background;
@@ -22,15 +22,15 @@ extern int draw_half_size_picture();
 extern int load_backdrop();
 extern int restore_screen();
 extern int refresh_weather_button();
-extern int FUN_004815c0();
+extern int load_track_picture();
 extern int draw_race_buttons();
 extern int update_race_panel();
-extern int FUN_00494590();
+extern int draw_cars_on_track();
 extern int FUN_004a1840();
-extern int FUN_00531890();
+extern int send_car_places();
 extern int memset();
 
-void FUN_00481270(int param_1)
+void draw_track_map(int show)
 {
 #pragma pack(push, 1)
     struct {
@@ -59,15 +59,15 @@ void FUN_00481270(int param_1)
     _f.local_9 = 0xbf;
     _f.local_8 = 0xc2;
     if (page_background != 0x12) {
-        FUN_004815c0(param_1);
+        load_track_picture(show);
         _f.local_4 = 0;
         _f.count_2 = _f.local_4;
         _f.local_10 = _f.count_2;
         _f.local_1c = _f.local_c;
-        memset((int)DAT_00651110, _f.local_1c, 0x12c);
+        memset((int)zone_colours, _f.local_1c, 0x12c);
         memset((int)DAT_00647490, 0, 0x9c40);
         for (_f.local_28 = 2; track_points > _f.local_28; _f.local_28 += 2) {
-            _f.local_20 = *(unsigned char *)(*(short *)(DAT_00678a02 + _f.local_28 * 2) * 0x280 + *(short *)(track_path + _f.local_28 * 2) + track_picture);
+            _f.local_20 = *(unsigned char *)(*(short *)(track_path_y + _f.local_28 * 2) * 0x280 + *(short *)(track_path + _f.local_28 * 2) + track_picture);
             if (_f.local_20 >= 0x69 && _f.local_20 <= 0x6d) {
                 _f.local_20 -= 0x69;
                 _f.local_1c = *(unsigned char *)((char *)&_f.local_c + _f.local_20);
@@ -85,7 +85,7 @@ void FUN_00481270(int param_1)
                 _f.count_2 = 0;
                 _f.local_24 = (course.points[_f.local_28 >> 1].speed - 0x7d0) / 0x1388;
                 _f.local_24 = (_f.local_24 < 4 ? _f.local_24 : 4) > 0 ? (_f.local_24 < 4 ? _f.local_24 : 4) : 0;
-                *(char *)(DAT_00651110 + _f.count) = *(char *)((char *)&_f.local_c + _f.local_24);
+                *(char *)(zone_colours + _f.count) = *(char *)((char *)&_f.local_c + _f.local_24);
                 _f.count++;
             }
             _f.local_24 = (course.points[_f.local_28 >> 1].speed - 0x7d0) / 0x1388;
@@ -99,14 +99,14 @@ void FUN_00481270(int param_1)
     }
     else {
         restore_screen();
-        if (param_1 != 0) {
+        if (show != 0) {
             load_backdrop("dumrace.pcx", 0x104);
         }
     }
     if (network_mode != 0 && network_player == 0 && ((session_type != 5 && race_view_on != 0) || session_type == 5)) {
-        FUN_00531890(1, 0xfe, 0);
+        send_car_places(1, 0xfe, 0);
     }
-    if (param_1 == 0) {
+    if (show == 0) {
     }
     else {
         FUN_004a1840();
@@ -118,14 +118,14 @@ void FUN_00481270(int param_1)
         }
         if (network_mode != 0) {
             if (network_player == 0) {
-                FUN_00494590(0, 0);
+                draw_cars_on_track(0, 0);
             }
             else {
-                FUN_00494590(0, 0);
+                draw_cars_on_track(0, 0);
             }
         }
         else {
-            FUN_00494590(0, 0);
+            draw_cars_on_track(0, 0);
         }
     }
 }

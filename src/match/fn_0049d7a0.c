@@ -3,15 +3,15 @@
 
 extern short track_points;
 extern short track_path;
-extern char DAT_00678a02;
+extern char track_path_y;
 
-int FUN_0049d7a0(int param_1, int param_2)
+int find_track_point(int param_1, int param_2)
 {
     int index;
 
     for (index = 0; index < (int)track_points; index = index + 2) {
         if (((int)(&track_path)[index] == param_1) &&
-            ((int)*(short *)(&DAT_00678a02 + index * 2) == param_2)) {
+            ((int)*(short *)(&track_path_y + index * 2) == param_2)) {
             return index;
         }
     }

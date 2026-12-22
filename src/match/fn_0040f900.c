@@ -19,7 +19,7 @@ int save_screen(void);
 int memset();
 int sprintf();
 
-void FUN_0040f900(void)
+void make_colour_maps(void)
 {
     unsigned char tt;
     unsigned int j;

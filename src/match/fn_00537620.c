@@ -4,16 +4,16 @@
 extern int network_player;
 extern int DAT_0071c7f8;
 extern int dde_conversation;
-extern int DAT_0054cca8;
+extern int can_send_string;
 int __stdcall DdeGetData(int, int, int, int);
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 int allocate();
 void wait_for_network();
-void FUN_005354c0();
+void send_dde_packet();
 void release();
 void link_event();
 
-void FUN_00537620(int param_1)
+void receive_dde_packet(int data)
 {
     int the_service;
     int the_scan;
@@ -23,9 +23,9 @@ void FUN_00537620(int param_1)
     int this_type;
     int the_zero2;
 
-    data_5 = DdeGetData(param_1, 0, 0, 0);
+    data_5 = DdeGetData(data, 0, 0, 0);
     if (allocate(&the_ptr, data_5) == 0) {
-        DdeGetData(param_1, the_ptr, data_5, 0);
+        DdeGetData(data, the_ptr, data_5, 0);
         this_type = *(signed char *)the_ptr;
         if ((network_player + 0) != this_type) {
             the_scan = the_ptr + 1;
@@ -33,7 +33,7 @@ void FUN_00537620(int param_1)
             } else {
                 wait_for_network(0x5dc);
             }
-            FUN_005354c0(*(signed char *)the_ptr, the_ptr, data_5);
+            send_dde_packet(*(signed char *)the_ptr, the_ptr, data_5);
             release(&the_ptr);
             goto done;
         }
@@ -46,7 +46,7 @@ void FUN_00537620(int param_1)
         the_service = network_player;
         this_zero = 0;
         the_zero2 = 0;
-        DdeClientTransaction((int)&the_service, 4, dde_conversation, DAT_0054cca8, 1, 0x4090, -1, 0);
+        DdeClientTransaction((int)&the_service, 4, dde_conversation, can_send_string, 1, 0x4090, -1, 0);
     }
 done:
     ;

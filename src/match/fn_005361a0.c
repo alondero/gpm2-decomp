@@ -6,8 +6,8 @@
 extern char DAT_00536840[];
 extern char DAT_005370e0[];
 extern int connection_window;
-extern int DAT_005488f8;
-extern int DAT_005498c4;
+extern int dde_instance_handle;
+extern int dde_request;
 extern int DAT_005498d4;
 extern int DAT_0054b840;
 extern char computer_name[];
@@ -22,11 +22,11 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 extern int strcpy();
 
-int __stdcall FUN_005361a0(int handle, int param_2, int param_3, int param_4)
+int __stdcall master_or_slave_dialog(int handle, int param_2, int param_3, int param_4)
 {
     switch (param_2) {
     case 0x110:
-        DAT_005498c4 = 2;
+        dde_request = 2;
         centre_window(handle, connection_window);
         return 1;
     case 0x111:
@@ -36,7 +36,7 @@ int __stdcall FUN_005361a0(int handle, int param_2, int param_3, int param_4)
             DAT_0071c8c4 = 0;
             network_player = 1;
             DAT_0054b840 = (int)DAT_005370e0;
-            DialogBoxParamA(DAT_005488f8, 0x6b, connection_window, DAT_0054b840, 0);
+            DialogBoxParamA(dde_instance_handle, 0x6b, connection_window, DAT_0054b840, 0);
             return 1;
         case 0x3ef:
             DAT_0071c8d8 = 2;
@@ -46,7 +46,7 @@ int __stdcall FUN_005361a0(int handle, int param_2, int param_3, int param_4)
             DAT_0071c8c4 = 1;
             EndDialog(handle, 0);
             DAT_005498d4 = (int)DAT_00536840;
-            DialogBoxParamA(DAT_005488f8, 0x67, connection_window, DAT_005498d4, 0);
+            DialogBoxParamA(dde_instance_handle, 0x67, connection_window, DAT_005498d4, 0);
             return 1;
         case 2:
         case 0x3eb:

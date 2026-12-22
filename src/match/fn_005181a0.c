@@ -7,14 +7,14 @@ extern int network_mode;
 extern char tv_report;
 extern int DAT_0071be78;
 int draw_race_page();
-int FUN_00517340();
+int choose_tv_event();
 void tv_report_panel_action();
 
 void FUN_005181a0()
 {
     if (network_mode != 0 && (windows[0].page_draw != (int)draw_race_page || DAT_0071be78 != 0)) {
     } else {
-        if (FUN_00517340() == 0) {
+        if (choose_tv_event() == 0) {
             tv_report = 1;
             tv_report_panel_action();
         }

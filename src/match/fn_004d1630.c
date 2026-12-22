@@ -5,7 +5,7 @@
 
 int rand();
 
-void FUN_004d1630(void)
+void roll_haggles(void)
 {
     int team;
 

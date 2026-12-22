@@ -13,7 +13,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_00459650(unsigned int line, int redraw)
+void draw_driver_aid(unsigned int line, int redraw)
 {
     int local_4c [18];
 

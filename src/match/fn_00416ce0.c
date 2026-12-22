@@ -11,8 +11,8 @@ extern int panel_control;
 extern int active_control;
 int close_panel(unsigned char flags);
 int FUN_004148b0(void);
-int FUN_00416b90(int team, int param_2);
-int FUN_00416e20(void);
+int draw_team_drivers_row(int team, int param_2);
+int set_team_drivers_buttons(void);
 int show_page(unsigned int flags);
 
 void pick_driver_to_view_panel_action(void)
@@ -23,7 +23,7 @@ void pick_driver_to_view_panel_action(void)
     case 0:
         close_panel(0);
         FUN_004148b0();
-        FUN_00416e20();
+        set_team_drivers_buttons();
         show_page(0);
         break;
     case 1:
@@ -41,14 +41,14 @@ void pick_driver_to_view_panel_action(void)
             control_value = page_controls[active_control].value;
         }
         if (page_subject != control_value) {
-            FUN_00416b90(page_subject, 0);
+            draw_team_drivers_row(page_subject, 0);
             if (ui_mode == '\n') {
                 page_subject = panel_controls[panel_control].value;
             }
             else {
                 page_subject = page_controls[active_control].value;
             }
-            FUN_00416b90(page_subject, 1);
+            draw_team_drivers_row(page_subject, 1);
         }
         break;
     }

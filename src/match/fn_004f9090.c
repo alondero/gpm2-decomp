@@ -5,7 +5,7 @@ extern int DAT_0058aa3c;
 extern int DAT_0058aa40;
 __declspec(dllimport) int __stdcall UnhookWindowsHook(int, int);
 
-int FUN_004f9090()
+int unhook_debug_mouse()
 {
     if (DAT_0058aa3c != 0) {
         UnhookWindowsHook(7, DAT_0058aa3c);

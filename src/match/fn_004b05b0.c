@@ -13,7 +13,7 @@ extern int main_window;
 extern int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004b05b0(HFILE file)
+unsigned int read_best_lap(HFILE file)
 {
     int text_6;
     unsigned int this_buffer;

@@ -4,8 +4,8 @@
 #include "network.h"
 
 extern int DAT_005487d0;
-extern unsigned char DAT_005487d4;
-extern int DAT_005487dc;
+extern unsigned char enough_players;
+extern int own_direct_play_player;
 extern int network_player;
 extern int network_players;
 extern int DAT_0069c8b4;
@@ -22,7 +22,7 @@ __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall PostMessageA(int, int, int, int);
 extern int memcpy();
 
-void FUN_00538f30(int param_1)
+void direct_play_system_message(int other_message)
 {
 #pragma pack(push, 1)
     struct {
@@ -30,7 +30,7 @@ void FUN_00538f30(int param_1)
         char data;
         char local_e7;
         char buffer[14];
-        int local_d8;
+        int other_message;
         char data_2;
         char pad_1[203];
         int message;
@@ -38,20 +38,20 @@ void FUN_00538f30(int param_1)
     } _f;
 #pragma pack(pop)
 
-    switch ((unsigned int)*(int *)(param_1)) {
+    switch ((unsigned int)*(int *)(other_message)) {
     case 0x103:
         break;
     case 3:
-        _f.message = param_1;
+        _f.message = other_message;
         if (network_player == 0) {
-            if (network_players < 4 && DAT_005487d4 == 0) {
+            if (network_players < 4 && enough_players == 0) {
                 DAT_005487d0 = 0;
                 add_link_player(_f.message);
             }
             else {
                 _f.data_2 = 9;
                 DAT_005487d0 = 1;
-                send_direct_play(DAT_005487dc, *(int *)(_f.message + 8), 1, (int)&_f.data_2, 3);
+                send_direct_play(own_direct_play_player, *(int *)(_f.message + 8), 1, (int)&_f.data_2, 3);
             }
         }
         return;
@@ -62,8 +62,8 @@ void FUN_00538f30(int param_1)
             DAT_005487d0 = 0;
         }
         else {
-            if (DAT_005487d4 != 0 || *(int *)(param_1) != 5) {
-                if (network_player != 0 && *(int *)(param_1) == 5) {
+            if (enough_players != 0 || *(int *)(other_message) != 5) {
+                if (network_player != 0 && *(int *)(other_message) == 5) {
                 }
                 else {
                     stop_link_play();
@@ -72,9 +72,9 @@ void FUN_00538f30(int param_1)
             }
             else {
                 if (network_player == 0) {
-                    _f.local_d8 = param_1;
+                    _f.other_message = other_message;
                     for (_f.i = 0; ((&network_players)[0] + 0) > _f.i; _f.i++) {
-                        if (link_players[_f.i].connection == *(int *)(_f.local_d8 + 8)) {
+                        if (link_players[_f.i].connection == *(int *)(_f.other_message + 8)) {
                             *(char *)(link_team_player + link_players[_f.i].team) = 0x64;
                             _f.data = 7;
                             _f.local_e7 = (char)_f.i;

@@ -16,7 +16,7 @@ extern unsigned int app_instance;
 extern char s_dumgame_pcx_00715c18[];
 int no_key_action(void);
 int palette_is_black(void);
-int FUN_004118c0(int param_1);
+int leave_link_game(int param_1);
 int load_backdrop(char *name, unsigned int flags);
 int reset_game_data(void);
 int show_career_options_page(void);
@@ -25,7 +25,7 @@ int resume_race_clock(void);
 int fade_to_black(code *callback);
 int close_windows(void);
 
-void FUN_004117b0(void)
+void confirm_restart(void)
 {
     int iVar1;
     int title_k;
@@ -37,7 +37,7 @@ void FUN_004117b0(void)
     text_7 = (int)&text_buffer;
     if (show_message(main_window, text_7, title_k, 0x31) == 1) {
         if (network_mode != 0) {
-            FUN_004118c0(0);
+            leave_link_game(0);
         }
         else {
             close_windows();

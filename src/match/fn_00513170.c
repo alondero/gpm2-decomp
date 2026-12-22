@@ -5,7 +5,7 @@
 
 extern int control_count[];
 
-int FUN_00513170(int param_1)
+int control_with_value(int param_1)
 {
     int control;
 

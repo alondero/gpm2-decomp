@@ -7,7 +7,7 @@
 extern short player_team;
 int chassis_cost(int team, int seat);
 
-int FUN_004cffd0(unsigned int param_1, int param_2)
+int cost_of_new_chassis(unsigned int param_1, int param_2)
 {
     int seat;
     int result;

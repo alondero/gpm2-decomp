@@ -22,7 +22,7 @@ extern int draw_team_bar();
 extern int show_message();
 extern int draw_car_name_button();
 extern int draw_mechanics_bar();
-extern int FUN_0045fc30();
+extern int copy_car_plans();
 extern int send_car_setup();
 extern int reload_part_pictures();
 extern int save_or_load();
@@ -72,7 +72,7 @@ void copy_plans_panel_action(void)
         if (page_context == 6) {
             for (c = 0; c < 3; c++) {
                 local_9++;
-                if (FUN_0045fc30(page_choice_1, page_choice_2, this_team, c) != 0) {
+                if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
                     count_9++;
                 }
             }
@@ -81,7 +81,7 @@ void copy_plans_panel_action(void)
             for (c = 0; c < 3; c++) {
                 if (c != page_choice_2) {
                     local_9++;
-                    if (FUN_0045fc30(page_choice_1, page_choice_2, this_team, c) != 0) {
+                    if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
                         count_9++;
                     }
                 }
@@ -120,7 +120,7 @@ void copy_plans_panel_action(void)
             c = 0;
             break;
         }
-        if (FUN_0045fc30(page_choice_1, page_choice_2, this_team, c) != 0) {
+        if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
             LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
             title_7 = (int)title_buffer;
             LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
@@ -141,7 +141,7 @@ void copy_plans_panel_action(void)
             c = 1;
             break;
         }
-        if (FUN_0045fc30(page_choice_1, page_choice_2, this_team, c) != 0) {
+        if (copy_car_plans(page_choice_1, page_choice_2, this_team, c) != 0) {
             LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
             title_8 = (int)title_buffer;
             LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
@@ -152,7 +152,7 @@ void copy_plans_panel_action(void)
         break;
     case 4:
         if (page_context == 6) {
-            if (FUN_0045fc30(page_choice_1, page_choice_2, this_team, 2) != 0) {
+            if (copy_car_plans(page_choice_1, page_choice_2, this_team, 2) != 0) {
                 LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
                 title_9 = (int)title_buffer;
                 LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);

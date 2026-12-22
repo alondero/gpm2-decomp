@@ -6,7 +6,7 @@ extern int packet_count;
 extern unsigned char DAT_0071b940;
 extern int DAT_0071b974;
 void wait_for_network();
-int FUN_00509b20();
+int send_file_over_serial();
 
 int FUN_005088d0()
 {
@@ -17,7 +17,7 @@ int FUN_005088d0()
             DAT_0071b974 = 1;
             DAT_0071b940 = 0;
             packet_count = 0;
-            FUN_00509b20();
+            send_file_over_serial();
             return 1;
         }
     }

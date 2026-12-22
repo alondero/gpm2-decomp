@@ -9,7 +9,7 @@ extern unsigned char session_type;
 extern short race_seat;
 extern int draw_line();
 
-void FUN_004a0c50(int car)
+void draw_speed_graph(int car)
 {
     int local_9;
     int top_3;

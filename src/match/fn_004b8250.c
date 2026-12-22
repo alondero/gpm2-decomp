@@ -7,7 +7,7 @@ extern int main_window;
 int sprintf();
 __declspec(dllimport) int __stdcall SetWindowTextA(int, char *);
 
-void FUN_004b8250(int param_1)
+void show_sound_off_state(int param_1)
 {
     char text[200];
 

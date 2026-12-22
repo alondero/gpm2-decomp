@@ -10,7 +10,7 @@ extern int unused_0;
 extern unsigned char DAT_005b0ab0;
 extern unsigned char roll_row;
 extern int roll_y;
-extern int DAT_005b0bd0[];
+extern int teams_by_points[];
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char season_number;
@@ -24,7 +24,7 @@ extern unsigned char DAT_0071b1a4;
 extern unsigned char DAT_0071b1a8;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
-int FUN_004111c0(int team, int param_2);
+int points_in_season(int team, int season);
 int restore_screen(void);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_control(int control, unsigned int flags);
@@ -32,7 +32,7 @@ int control_under_mouse(void);
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_004ecb70(void)
+void scroll_teams_roll(void)
 {
     int unused;
     int this_xwidth;
@@ -47,34 +47,34 @@ void FUN_004ecb70(void)
     unused = 0;
     restore_screen();
     while ((the_ypos < 0x168) && ((int)this_index < ((int)page_choice_1 + 0))) {
-        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 0xb) == 2) {
+        if ((unsigned int)*(unsigned char *)(teams_by_points[this_index] + 0xb) == 2) {
             this_text[0] = 0;
         }
         else {
             sprintf(this_text, &DAT_0071b1a0,
-                *(short *)(DAT_005b0bd0[this_index] + 0x8b2 + (unsigned int)season_number * 0x1c) + 1);
+                *(short *)(teams_by_points[this_index] + 0x8b2 + (unsigned int)season_number * 0x1c) + 1);
         }
         draw_aligned_text(this_text, 0x34, the_ypos + 5, 10, 0, 0);
         draw_aligned_text(this_text, 0x32, the_ypos + 3, 0xdc, 0, 0);
-        draw_picture((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 3), 0x64, the_ypos, 0x80, 0x1e,
+        draw_picture((unsigned int)*(unsigned char *)(teams_by_points[this_index] + 3), 0x64, the_ypos, 0x80, 0x1e,
             graphics_buffer);
         the_ypos = the_ypos + 3;
-        draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[this_index] * 0x14, 0xf2,
+        draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)teams_by_points[this_index] * 0x14, 0xf2,
             the_ypos + 2, 10, 0, 0);
-        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 0xb) == 1) {
-            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[this_index] * 0x14, 0xf0, the_ypos,
+        if ((unsigned int)*(unsigned char *)(teams_by_points[this_index] + 0xb) == 1) {
+            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)teams_by_points[this_index] * 0x14, 0xf0, the_ypos,
                 0xe0, 0, 0);
         }
         else {
-            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[this_index] * 0x14, 0xf0, the_ypos,
+            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)teams_by_points[this_index] * 0x14, 0xf0, the_ypos,
                 0xdc, 0, 0);
         }
-        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 0xb) == 2) {
+        if ((unsigned int)*(unsigned char *)(teams_by_points[this_index] + 0xb) == 2) {
             this_text[0] = 0;
         }
         else {
             sprintf(this_text, &DAT_0071b1a4,
-                FUN_004111c0((unsigned int)(&DAT_005b0ab0)[this_index], (unsigned int)season_number));
+                points_in_season((unsigned int)(&DAT_005b0ab0)[this_index], (unsigned int)season_number));
         }
         draw_aligned_text(this_text, 0x21e, the_ypos + 2, 10, 0, 0);
         draw_aligned_text(this_text, 0x21c, the_ypos, 0xdc, 0, 0);

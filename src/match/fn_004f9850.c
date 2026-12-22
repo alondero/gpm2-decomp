@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f9850.
 
-extern int DAT_0058aa20;
+extern int debug_kinds;
 extern int DAT_0058aa24;
 extern int DAT_0058aa34;
 extern int debug_window;
 extern char DAT_0071b580[];
 extern char DAT_0071b584[];
 extern char DAT_0071b588[];
-extern int FUN_004f9bd0();
+extern int debug_kind_name();
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 extern int sprintf();
 extern int strcat();
@@ -16,7 +16,7 @@ extern int strchr();
 extern int strncpy();
 extern int tolower();
 
-void FUN_004f9850(int param_1, int param_2, int text, int param_4, int text_2, int param_6)
+void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, int param_6)
 {
     int text_4;
     char the_letter;
@@ -31,10 +31,10 @@ void FUN_004f9850(int param_1, int param_2, int text, int param_4, int text_2, i
 
     text_4 = (int)local_6;
     text_8 = (int)the_lparam;
-    if ((param_1 & DAT_0058aa20) != 0 && debug_window != 0) {
+    if ((kind & debug_kinds) != 0 && debug_window != 0) {
         *(char *)(text_8) = 0;
         if ((DAT_0058aa24 & 1) != 0) {
-            strcat(text_8, FUN_004f9bd0(param_1));
+            strcat(text_8, debug_kind_name(kind));
         }
         if ((DAT_0058aa24 & 4) != 0) {
             strcat(text_8, text);

@@ -5,16 +5,16 @@ extern int editor_left_position;
 extern int editor_right_position;
 extern int mouse_x;
 extern int mouse_y;
-int FUN_00524aa0();
-void FUN_00524cf0();
-void FUN_00525030();
+int find_course_point();
+void draw_editor_course();
+void show_editor_speeds();
 
-void FUN_00524f00(int param_1)
+void mark_editor_point(int param_1)
 {
     int pp;
     int mm;
 
-    pp = FUN_00524aa0(mouse_x, mouse_y);
+    pp = find_course_point(mouse_x, mouse_y);
     if (pp != -1) {
         if (param_1 == 0) {
             editor_left_position = pp;
@@ -26,7 +26,7 @@ void FUN_00524f00(int param_1)
             editor_left_position = editor_right_position;
             editor_right_position = mm;
         }
-        FUN_00524cf0(1);
-        FUN_00525030();
+        draw_editor_course(1);
+        show_editor_speeds();
     }
 }

@@ -22,11 +22,11 @@ extern char DAT_007170fc[];
 extern int draw_panel_control();
 extern int close_panel();
 extern int driver_name();
-extern int FUN_0043ebd0();
+extern int draw_driver_rating();
 extern int show_driver_history_panel();
 extern int show_driver_salary_panel();
 extern int show_driver_nationality_panel();
-extern int FUN_00440070();
+extern int find_driver_with_number();
 extern int show_customise_drivers_panel();
 extern int show_message();
 extern int next_panel_text_field();
@@ -40,7 +40,7 @@ extern int strcpy();
 
 void customise_driver_panel_action(void)
 {
-    int local_8;
+    int row;
     int local_12;
     char the_text[200];
     char the_trimmed[200];
@@ -81,7 +81,7 @@ void customise_driver_panel_action(void)
         return;
     case 0x1c:
         entered_2 = atoi((int)(panel_text + 0x578));
-        the_driver = FUN_00440070(entered_2);
+        the_driver = find_driver_with_number(entered_2);
         if (the_driver == -1 || the_driver == page_choice_2) {
             *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)entered_2;
         }
@@ -115,8 +115,8 @@ void customise_driver_panel_action(void)
         show_driver_salary_panel();
         return;
     default:
-        local_8 = (panel_control - 2) / 2;
-        local_12 = (int)(DAT_006adb20 + (page_choice_2 + 0) * 0xae + local_8 + 0xb);
+        row = (panel_control - 2) / 2;
+        local_12 = (int)(DAT_006adb20 + (page_choice_2 + 0) * 0xae + row + 0xb);
         if ((panel_control & 1) != 0) {
             if (*(char *)(local_12) < 4) {
                 (*(char *)(local_12))++;
@@ -127,7 +127,7 @@ void customise_driver_panel_action(void)
                 (*(char *)(local_12))--;
             }
         }
-        FUN_0043ebd0(local_8, 1);
+        draw_driver_rating(row, 1);
         return;
     }
 }

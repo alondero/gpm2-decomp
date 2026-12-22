@@ -15,16 +15,16 @@ extern unsigned int old_bitmap;
 extern unsigned char windows_are_shown;
 extern unsigned int current_window;
 extern char s_GPM_2_0071b318[];
-int FUN_004013c0(void);
+int set_dib_colours(void);
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
-HDC FUN_0044dfc0(void);
+HDC create_memory_dc(void);
 int start_page(unsigned int draw, unsigned int handler, unsigned int key_handler, int stop_timer);
-unsigned int FUN_004f4bd0(int window, unsigned int kind, int *place, unsigned char flags, LPCSTR title, unsigned int draw);
+unsigned int create_window(int window, unsigned int kind, int *place, unsigned char flags, LPCSTR title, unsigned int draw);
 int activate_window(int window);
 int destroy_window(int window);
 int store_window(int window, unsigned int handle);
 int restore_window(int window);
-int FUN_004f8570(void);
+int show_whole_window(void);
 int FUN_004f8620(void);
 int __stdcall WinGGetDIBPointer(int, int);
 
@@ -66,7 +66,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     if (current_window == 0) {
         return 0;
     }
-    dc_2 = (HDC)FUN_0044dfc0();
+    dc_2 = (HDC)create_memory_dc();
     old_object_2 = SelectObject(dc_2, old_bitmap);
     SelectObject(dc_2, old_object_2);
     use_palette(dc_2, palette, 0);
@@ -81,11 +81,11 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
         title = s_GPM_2_0071b318;
     }
     if ((flags & 4) != 0) {
-        local_4 = FUN_004f4bd0(current_window, kind, place, flags, title, (void *)FUN_004f8570,
+        local_4 = create_window(current_window, kind, place, flags, title, (void *)show_whole_window,
             (void *)FUN_004f8620);
     }
     else if ((flags & 2) != 0) {
-        local_4 = FUN_004f4bd0(current_window, kind, place, flags, title, draw, handler);
+        local_4 = create_window(current_window, kind, place, flags, title, draw, handler);
     }
     windows[current_window].kind = kind;
     *(HDC *)((int)&windows[current_window].memory_dc) = dc_2;
@@ -102,7 +102,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     *(HGLOBAL *)(&windows[current_window].saved_screen_memory) = GlobalAlloc(0, 0x47b80);
     *(LPVOID *)(&windows[current_window].saved_screen) =
         GlobalLock(*(HGLOBAL *)(&windows[current_window].saved_screen_memory));
-    FUN_004013c0();
+    set_dib_colours();
     if ((local_4 != 0) && (windows[current_window].memory_dc != 0) &&
         (windows[current_window].framebuffer != 0) &&
         (windows[current_window].saved_screen != 0)) {

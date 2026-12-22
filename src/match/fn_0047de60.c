@@ -5,9 +5,9 @@
 
 extern char DAT_007181f0[];
 extern char DAT_00718240[];
-extern int FUN_0047df70();
+extern int merchandise_income();
 
-int FUN_0047de60(int team, int param_2)
+int FUN_0047de60(int team, int goods)
 {
     int the_position;
     int local_8;
@@ -16,8 +16,8 @@ int FUN_0047de60(int team, int param_2)
     int local_1;
 
     the_position = teams[team].position;
-    local_12 = *(unsigned char *)(DAT_00718240 + param_2) * *(int *)(DAT_007181f0 + param_2 * 4) * 0x3e8;
-    local_1 = local_12 + FUN_0047df70(team);
+    local_12 = *(unsigned char *)(DAT_00718240 + goods) * *(int *)(DAT_007181f0 + goods * 4) * 0x3e8;
+    local_1 = local_12 + merchandise_income(team);
     if (the_position < 3) {
         local_8 = 5;
     }

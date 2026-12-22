@@ -45,13 +45,13 @@ int send_car_out(unsigned int seat, int team);
 int FUN_00489dd0(unsigned int seat, int team);
 int store_window(int window, unsigned int handle);
 HCURSOR set_cursor(LPCSTR cursor_id);
-int FUN_0050c940(int car, short param_2);
+int put_car_before_line(int car, short distance);
 unsigned int part_can_fail(unsigned int team, unsigned int seat, int component);
 int copy_performance_to_cars(void);
 int atoi();
 int sprintf();
 
-void FUN_004fbcc0(void)
+void start_test_run(void)
 {
     char *none_caption_2;
     char *low_body_7;
@@ -159,6 +159,6 @@ void FUN_004fbcc0(void)
     ticks_between_cars = 0;
     send_car_out(test_seat, (int)player_team);
     FUN_00489dd0(test_seat, (int)player_team);
-    FUN_0050c940(testing_car, 0x14);
+    put_car_before_line(testing_car, 0x14);
     start_race_clock();
 }

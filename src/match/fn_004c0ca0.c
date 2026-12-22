@@ -7,7 +7,7 @@
 extern int unused_0;
 int find_driver(unsigned int team, unsigned int seat);
 
-void FUN_004c0ca0(void)
+void order_computer_drivers(void)
 {
     int the_first;
     int this_second;

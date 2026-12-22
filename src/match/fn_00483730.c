@@ -21,7 +21,7 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_0;
-extern char DAT_0050beb0[];
+extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
 extern int network_mode;
@@ -32,7 +32,7 @@ extern int restart_sound;
 extern int DAT_00638ba8;
 extern char grid_slots[];
 extern short race_team;
-extern int DAT_00638cf4;
+extern int race_clock_stopped;
 extern short focus_car;
 extern short page_context;
 extern short leader_lap;
@@ -67,16 +67,16 @@ extern int follow_music_options();
 extern int FUN_00481810();
 extern int draw_race_buttons();
 extern int update_race_panel();
-extern int FUN_00484bc0();
+extern int set_pit_lap_fields();
 extern int show_pick_car_on_track_page();
 extern int resume_race_clock();
 extern int start_race_clock();
 extern int stop_race_clock();
-extern int FUN_0048a030();
-extern int FUN_00494590();
+extern int put_test_cars_in_pits();
+extern int draw_cars_on_track();
 extern int refresh_windows();
 extern int show_next_car();
-extern int FUN_004a1eb0();
+extern int watch_next_team();
 extern int hide_and_fade();
 extern int show_grid_editor_page();
 extern int FUN_004a83c0();
@@ -88,28 +88,28 @@ extern int redraw_window();
 extern int window_is_open();
 extern int find_window();
 extern int open_helicopter_view();
-extern int FUN_004f6880();
-extern int FUN_004f7480();
-extern int FUN_004f7650();
+extern int open_telemetry_windows();
+extern int open_positions_window();
+extern int open_top_cars_window();
 extern int store_window();
 extern int push_window();
 extern int pop_window();
 extern int send_packet();
-extern int FUN_0050bf00();
-extern int FUN_0050c600();
+extern int end_race_session();
+extern int send_out_qualifiers();
 extern int set_race_slider();
 extern int add_driver_message();
 extern int show_weather_report_panel();
 extern int draw_race_message();
-extern int FUN_00513120();
+extern int report_slider_change();
 extern int show_pit_stops();
-extern int FUN_00516750();
-extern int FUN_0051dfa0();
+extern int sort_pit_laps();
+extern int leave_race_page();
 extern int show_driver_orders_panel();
 extern int car_is_running();
 extern int show_track_edit_page();
 extern int open_two_cars_page();
-extern int FUN_0052f410();
+extern int send_watched_car_out();
 extern int request_race_list_page();
 extern int send_race_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -137,7 +137,7 @@ void race_page_action(void)
         int lap_target;
         int local_2c;
         int value;
-        int local_24;
+        int change;
         int data;
         int local_1c;
         int local_18;
@@ -188,7 +188,7 @@ void race_page_action(void)
             cars[1].laps_since_pit = cars[2].laps_since_pit;
             cars[0].laps_since_pit = cars[1].laps_since_pit;
             race_flags = race_flags & 0xff7f;
-            FUN_0048a030();
+            put_test_cars_in_pits();
             refresh_windows();
         }
         if ((race_flags & 0x200) == 0) {
@@ -202,7 +202,7 @@ void race_page_action(void)
         if (network_mode != 0) {
             break;
         }
-        FUN_004a1eb0();
+        watch_next_team();
     case 6:
         if (_f.control_value_3 == 6) {
             show_next_car();
@@ -210,13 +210,13 @@ void race_page_action(void)
                 send_race_action(0, focus_car, 0xf, network_player, 0);
             }
         }
-        FUN_00484bc0(focus_car);
+        set_pit_lap_fields(focus_car);
         store_window(0, main_window);
         update_race_panel(0xffff, 1);
         refresh_windows();
         draw_race_message((int)DAT_00718868);
         if ((race_flags & 0x100) == 0 && session_type == 5) {
-            FUN_00494590(0, 1);
+            draw_cars_on_track(0, 1);
         }
         break;
     case 7:
@@ -242,7 +242,7 @@ void race_page_action(void)
                 close_windows_of_kind(5);
             }
             else {
-                FUN_004f7480();
+                open_positions_window();
             }
             break;
         case 0xb:
@@ -250,7 +250,7 @@ void race_page_action(void)
                 close_windows_of_kind(3);
             }
             else {
-                FUN_004f6880();
+                open_telemetry_windows();
             }
             break;
         case 0xc:
@@ -258,12 +258,12 @@ void race_page_action(void)
                 close_windows_of_kind(6);
             }
             else {
-                FUN_004f7650();
+                open_top_cars_window();
             }
             break;
         case 0x10:
             race_flags = race_flags ^ 0x10;
-            FUN_00494590(0, 1);
+            draw_cars_on_track(0, 1);
             redraw_window(find_window(1));
             break;
         }
@@ -282,7 +282,7 @@ void race_page_action(void)
         if ((race_flags & 0x100) != 0) {
             stop_race_clock();
             DAT_0066d3b8 = 1;
-            DAT_00638cf4 = 0;
+            race_clock_stopped = 0;
             pause_music();
             sound_is_playing = 1;
         }
@@ -310,7 +310,7 @@ void race_page_action(void)
         if (show_message(main_window, _f.text_5, _f.title_5, 1) == 1) {
             close_windows();
             if (session_type == 2) {
-                FUN_0050c600();
+                send_out_qualifiers();
                 return;
             }
             else {
@@ -318,10 +318,10 @@ void race_page_action(void)
                 }
             }
             if (session_type >= 5 || (race_flags & 8) != 0) {
-                FUN_0050bf00();
+                end_race_session();
             }
             else {
-                hide_and_fade((int)DAT_0050beb0, 0);
+                hide_and_fade((int)next_session, 0);
             }
         }
         else {
@@ -355,27 +355,27 @@ void race_page_action(void)
         }
         break;
     case 0x21:
-        FUN_0052f410();
+        send_watched_car_out();
         break;
     case 0x1f:
         show_weather_report_panel();
         break;
     case 0x23:
-        FUN_0051dfa0();
+        leave_race_page();
         break;
     case 0x26:
     case 0x27:
     case 0x28:
         if (focus_car >= 0 && car_is_running(focus_car) != 0) {
-            _f.local_24 = 0;
+            _f.change = 0;
             _f.local_2c = *(short *)(focus_car * 0x606 + (_f.control_value_3 - 0x26) * 2 + DAT_00638ba8 + 0x6e);
             _f.value = (mouse_x - page_controls[active_control].left) - 2;
             set_race_slider(_f.control_value_3 - 0x26, _f.value);
             if (_f.local_2c != _f.value) {
                 if (_f.local_2c > _f.value) {
-                    _f.local_24 = 1;
+                    _f.change = 1;
                 }
-                FUN_00513120(_f.control_value_3 - 0x26, _f.local_24);
+                report_slider_change(_f.control_value_3 - 0x26, _f.change);
                 update_race_panel(1, 1);
                 if (network_mode != 0 && network_player != 0) {
                     send_race_action(0, focus_car, _f.control_value_3 - 0x25, _f.value, 0);
@@ -454,8 +454,8 @@ void race_page_action(void)
             }
         }
         push_window(0);
-        FUN_00516750(cars[focus_car].team);
-        FUN_00484bc0(focus_car);
+        sort_pit_laps(cars[focus_car].team);
+        set_pit_lap_fields(focus_car);
         update_race_panel(0x80, 1);
         store_window(0, main_window);
         pop_window();

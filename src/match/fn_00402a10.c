@@ -12,7 +12,7 @@ int play_silence();
 int stop_movie();
 int tell_players_leaving();
 
-void FUN_00402a10(void)
+void quit_game(void)
 {
     tell_players_leaving();
     stop_movie(0);

@@ -5,7 +5,7 @@ extern int main_window;
 extern int wanted_music;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_004b3430()
+void stop_waiting_for_music()
 {
     KillTimer(main_window, 0x47);
     wanted_music = 0;

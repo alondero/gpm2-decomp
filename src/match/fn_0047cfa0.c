@@ -28,24 +28,24 @@ extern int show_main_page();
 extern int show_message();
 extern int control_under_mouse();
 extern int icon_bar_action();
-extern int FUN_0047c780();
-extern int FUN_0047c8c0();
-extern int FUN_0047cad0();
-extern int FUN_0047ccf0();
-extern int FUN_0047d350();
-extern int FUN_0047d490();
-extern int FUN_0047da40(int, int, int, char);
-extern int FUN_0047e7d0();
+extern int find_wanted_goods();
+extern int draw_goods_ticks();
+extern int draw_merchandise_income();
+extern int draw_goods_row();
+extern int licence_value();
+extern int draw_goods_details();
+extern int agree_licence(int, int, int, char);
+extern int open_sponsors_time_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall ReleaseCapture(void);
 
 void merchandise_page_action(void)
 {
-    char local_15;
+    char races_2;
     int local_1;
     int text_4;
     int this_control_value;
-    int local_8;
+    int row_2;
     int title_9;
     int local_2;
     int local_3;
@@ -58,7 +58,7 @@ void merchandise_page_action(void)
     case 1:
         stop_page_timer();
         if (DAT_0067dc3c == 1) {
-            FUN_0047e7d0();
+            open_sponsors_time_page();
         }
         else {
             show_main_page();
@@ -112,15 +112,15 @@ void merchandise_page_action(void)
                 }
             }
             if (local_2 != 0) {
-                local_8 = page_choice_3;
+                row_2 = page_choice_3;
                 if (ui_mode == 0xa) {
                     page_choice_3 = panel_controls[panel_control].value;
                 }
                 else {
                     page_choice_3 = page_controls[active_control].value;
                 }
-                FUN_0047ccf0(local_8, 0, 1);
-                FUN_0047ccf0(page_choice_3, 1, 1);
+                draw_goods_row(row_2, 0, 1);
+                draw_goods_row(page_choice_3, 1, 1);
             }
             else {
                 if (ui_mode == 0xa) {
@@ -136,7 +136,7 @@ void merchandise_page_action(void)
                     windows[0].page_flags = DAT_00690a00;
                     ReleaseCapture();
                     if (teams[player_team].goods_state[page_choice_3] != 0xff) {
-                        FUN_0047d490(1);
+                        draw_goods_details(1);
                         LoadStringA(app_instance, 0x18c8, (int)title_buffer, 0xff);
                         title_9 = (int)title_buffer;
                         LoadStringA(app_instance, 0x18c7, (int)text_buffer, 0xff);
@@ -144,14 +144,14 @@ void merchandise_page_action(void)
                         show_message(main_window, text_4, title_9, 0);
                     }
                     else {
-                        local_15 = *(char *)(DAT_00718240 + page_choice_3);
-                        this_amount = FUN_0047d350(player_team, page_choice_3, (unsigned char)local_15);
-                        if (FUN_0047da40(player_team, page_choice_3, this_amount, local_15) != 0) {
+                        races_2 = *(char *)(DAT_00718240 + page_choice_3);
+                        this_amount = licence_value(player_team, page_choice_3, (unsigned char)races_2);
+                        if (agree_licence(player_team, page_choice_3, this_amount, races_2) != 0) {
                             unsaved_changes = 1;
-                            FUN_0047ccf0(page_choice_3, 1, 1);
-                            FUN_0047c780();
-                            FUN_0047c8c0(1);
-                            FUN_0047cad0(1);
+                            draw_goods_row(page_choice_3, 1, 1);
+                            find_wanted_goods();
+                            draw_goods_ticks(1);
+                            draw_merchandise_income(1);
                         }
                     }
                     active_control = control_under_mouse();

@@ -11,7 +11,7 @@ int draw_team_bar(int redraw);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_control(int control, unsigned int flags);
 int FUN_00454a30(int param_1, int param_2, int redraw);
-int FUN_00454e70(unsigned int team);
+int external_parts_cost(unsigned int team);
 int draw_component(int component);
 int draw_mechanics_bar(unsigned int x, unsigned int y, unsigned int redraw);
 int draw_chassis_weight(int team, int seat, int x, int y, int redraw);
@@ -25,7 +25,7 @@ void redraw_external_part(int param_1, int redraw)
     int n;
     int selected_2;
 
-    selected_2 = FUN_00454e70((int)player_team);
+    selected_2 = external_parts_cost((int)player_team);
     k = page_controls[param_1 + 5].left;
     n = page_controls[param_1 + 5].top;
     the_width = page_controls[param_1 + 5].right -

@@ -20,7 +20,7 @@ int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int sprintf();
 
-void FUN_0045ee00(unsigned int param_1, int redraw)
+void draw_other_car_designs_row(unsigned int row, int redraw)
 {
     int team;
     int this_format;
@@ -28,17 +28,17 @@ void FUN_0045ee00(unsigned int param_1, int redraw)
     char this_text [40];
 
     if (redraw != 0) {
-        shade_area(panel_x + 0x14, param_1 * 0x12 - -0x32 + panel_y, 0x118, 0x12, 0x700);
+        shade_area(panel_x + 0x14, row * 0x12 - -0x32 + panel_y, 0x118, 0x12, 0x700);
     }
-    team = panel_controls[param_1 + 2].value;
-    if (param_1 + 0 == page_choice_1) {
+    team = panel_controls[row + 2].value;
+    if (row + 0 == page_choice_1) {
         text_colour = -0x24;
     }
     else {
         text_colour = 11;
     }
     draw_panel_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x14,
-        param_1 * 0x12 + 0x32, 0, (int)text_colour);
+        row * 0x12 + 0x32, 0, (int)text_colour);
     if (teams[team].control == 2) {
         LoadStringA(app_instance, 0x17a5, &text_buffer, 0xff);
         this_format = (int)&text_buffer;
@@ -49,8 +49,8 @@ void FUN_0045ee00(unsigned int param_1, int redraw)
         format_2 = (int)&text_buffer;
         sprintf(this_text, format_2, teams[team].position + 1);
     }
-    draw_panel_text(this_text, 0xeb, param_1 * 0x12 + 0x32, 0, (int)text_colour);
+    draw_panel_text(this_text, 0xeb, row * 0x12 + 0x32, 0, (int)text_colour);
     if (redraw != 0) {
-        show_area(panel_x + 0x14, param_1 * 0x12 - -0x32 + panel_y, 0x118, 0x12);
+        show_area(panel_x + 0x14, row * 0x12 - -0x32 + panel_y, 0x118, 0x12);
     }
 }

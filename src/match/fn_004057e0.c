@@ -3,7 +3,7 @@
 
 extern char *framebuffer;
 
-void FUN_004057e0(char value)
+void fill_screen(char value)
 {
     char *cursor;
     int index;

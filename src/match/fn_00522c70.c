@@ -4,7 +4,7 @@ typedef struct {
     short word_030c;
 } Record522c70;
 
-int FUN_00522c70(Record522c70 *record)
+int clear_result_table(Record522c70 *record)
 {
     record->word_030c = 0;
     return 1;

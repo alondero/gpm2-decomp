@@ -18,13 +18,13 @@ extern char s_general_edy_0071aff8[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_achievement_page(void);
-int FUN_004e85a0(void);
+int open_race_results(void);
 int show_drivers_championship_page(void);
 int show_constructors_championship_page(void);
 int show_drivers_points_page(void);
 int show_past_winners_page(void);
 
-void FUN_004e8470(unsigned int icon)
+void open_results_page(unsigned int icon)
 {
     int the_title;
     int the_message;
@@ -56,7 +56,7 @@ void FUN_004e8470(unsigned int icon)
         }
         break;
     case 4:
-        FUN_004e85a0();
+        open_race_results();
         break;
     case 5:
         show_past_winners_page();

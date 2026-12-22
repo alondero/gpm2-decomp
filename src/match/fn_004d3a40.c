@@ -65,7 +65,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 char * trim_name(char *name, char *trimmed);
 int sprintf();
 
-void FUN_004d3a40(void)
+void draw_developer_values(void)
 {
     unsigned char this_trimmed [100];
     unsigned char the_trimmed [100];

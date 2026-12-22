@@ -12,7 +12,7 @@ extern int draw_panel_text();
 extern int close_panel();
 extern int driver_name();
 extern int show_area();
-extern int FUN_0052b4d0();
+extern int show_lap_times_of();
 
 void select_car_panel_action(void)
 {
@@ -25,7 +25,7 @@ void select_car_panel_action(void)
     switch (panel_control) {
     case 0:
         close_panel(4);
-        FUN_0052b4d0(panel_controls[page_choice_2].value);
+        show_lap_times_of(panel_controls[page_choice_2].value);
         return;
     case 1:
         close_panel(0);

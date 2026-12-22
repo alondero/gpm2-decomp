@@ -5,7 +5,7 @@
 
 int rand();
 
-void FUN_004f0e90(void)
+void roll_tyre_quality(void)
 {
     char roll;
     int i;

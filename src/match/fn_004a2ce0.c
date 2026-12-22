@@ -11,7 +11,7 @@ extern short car_count;
 extern short track_points;
 extern char track_path[];
 extern short focus_car;
-extern char DAT_00678a02[];
+extern char track_path_y[];
 extern int mouse_x;
 extern int mouse_y;
 extern char ui_mode;
@@ -20,7 +20,7 @@ extern int active_control;
 extern int show_page();
 extern int start_session();
 extern int point_beside_car();
-extern int FUN_004a39e0();
+extern int save_or_load_grid();
 
 void grid_editor_page_action(void)
 {
@@ -150,7 +150,7 @@ void grid_editor_page_action(void)
         local_20_b = 2;
         local_1c_a = 0x3e7;
         for (; (track_points + 0) > local_20_b; local_20_b += 2) {
-            if (((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] >= *(short *)(track_path + local_20_b * 2) - 2 && *(short *)(DAT_00678a02 + ((&local_20_b)[0] + 0) * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] <= *(short *)(track_path + local_20_b * 2) + 2 && cars[focus_car].y <= *(short *)(DAT_00678a02 + local_20_b * 2) + 2) {
+            if (((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] >= *(short *)(track_path + local_20_b * 2) - 2 && *(short *)(track_path_y + ((&local_20_b)[0] + 0) * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] <= *(short *)(track_path + local_20_b * 2) + 2 && cars[focus_car].y <= *(short *)(track_path_y + local_20_b * 2) + 2) {
                 cars[focus_car].track_position = local_20_b;
                 local_8 = 1;
                 break;
@@ -174,17 +174,17 @@ void grid_editor_page_action(void)
     case 0x1a:
         cars[focus_car].track_position = cars[focus_car].track_position + 2;
         cars[focus_car].x = *(short *)(track_path + cars[focus_car].track_position * 2);
-        cars[focus_car].y = *(short *)(DAT_00678a02 + cars[focus_car].track_position * 2);
+        cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
         local_8 = 1;
         break;
     case 8:
-        FUN_004a39e0(1);
+        save_or_load_grid(1);
         break;
     case 9:
-        FUN_004a39e0(2);
+        save_or_load_grid(2);
         break;
     case 0x12:
-        FUN_004a39e0(3);
+        save_or_load_grid(3);
         break;
     case 0x13:
         count = 0x82;
@@ -200,12 +200,12 @@ void grid_editor_page_action(void)
             *(short *)(grid_slots + count * 2) = cars[car_2].lane_offset;
             count++;
         }
-        FUN_004a39e0(4);
+        save_or_load_grid(4);
         break;
     }
     if (local_8 != 0) {
         cars[focus_car].x = *(short *)(track_path + cars[focus_car].track_position * 2);
-        cars[focus_car].y = *(short *)(DAT_00678a02 + cars[focus_car].track_position * 2);
+        cars[focus_car].y = *(short *)(track_path_y + cars[focus_car].track_position * 2);
         *(int *)local_14_b = point_beside_car(focus_car, cars[focus_car].lane_offset);
         cars[focus_car].x = *(short *)local_14_b;
         cars[focus_car].y = *(short *)((local_14_b + 2));

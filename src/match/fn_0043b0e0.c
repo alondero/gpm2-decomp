@@ -21,7 +21,7 @@ extern unsigned char DAT_006b7180;
 extern unsigned char *manager_names;
 int strcpy();
 
-void FUN_0043b0e0(void)
+void restore_original_names(void)
 {
     int i;
 

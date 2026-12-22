@@ -98,8 +98,8 @@ int draw_text();
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
-int FUN_00422870(void);
-int FUN_00422940(void);
+int draw_sponsorship_share_label(void);
+int draw_sponsorship_share_label_2(void);
 int draw_negotiation_strip(void);
 int disable_control(int control);
 int restore_area(int x, int y, int width, int height);
@@ -522,8 +522,8 @@ void draw_staff_offer_page(void)
         }
         break;
     case 7:
-        FUN_00422870();
-        FUN_00422940();
+        draw_sponsorship_share_label();
+        draw_sponsorship_share_label_2();
         draw_number(commercial_managers[page_subject].contract_length, aa + 5, 0x9c, 0);
         draw_text(&DAT_00715eac, draw_number(commercial_managers[page_subject].commission, kk + 5, 0xb5, 0) + 2, 0xb5, 0);
         draw_money(&DAT_00715eb0, commercial_managers[page_subject].salary, dd + 5,

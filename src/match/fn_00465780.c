@@ -26,7 +26,7 @@ int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int show_page(unsigned int flags);
-int FUN_00465a70(void);
+int car_report_page_key(void);
 int draw_mechanics_report_page(void);
 int car_report_page_action(void);
 int draw_drivers_report_page(void);
@@ -44,14 +44,14 @@ void show_car_report_page(int value)
     }
     if (value == 4) {
         if (page_context == 7) {
-            open_page(draw_drivers_report_page, car_report_page_action, FUN_00465a70);
+            open_page(draw_drivers_report_page, car_report_page_action, car_report_page_key);
         }
         else {
             open_page(draw_drivers_report_page, car_report_page_action, no_key_action);
         }
     }
     else if (page_context == 7) {
-        open_page(draw_mechanics_report_page, car_report_page_action, FUN_00465a70);
+        open_page(draw_mechanics_report_page, car_report_page_action, car_report_page_key);
     }
     else {
         open_page(draw_mechanics_report_page, car_report_page_action, no_key_action);

@@ -19,7 +19,7 @@ extern int draw_helicopter_view();
 extern int send_packet();
 extern int car_is_running();
 
-void FUN_00480d60(void)
+void race_page_key(void)
 {
     int car_2;
     int local_9;

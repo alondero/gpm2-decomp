@@ -15,7 +15,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int sprintf();
 
-void FUN_00462c10(unsigned int redraw)
+void draw_designers_split(unsigned int redraw)
 {
     char the_buffer[100];
     int the_value;

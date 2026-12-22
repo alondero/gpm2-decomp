@@ -8,7 +8,7 @@ __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 __declspec(dllimport) int __stdcall ModifyMenuA(int, int, int, int, int);
 
-void FUN_00523290()
+void rename_options_menu()
 {
     int menu_8;
     int mm;

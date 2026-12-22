@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00517340.
 
+#include "coverage.h"
 #include "car.h"
 #include "driver.h"
 #include "team.h"
@@ -12,9 +13,7 @@ extern char DAT_005181a0[];
 extern char DAT_0054df40[];
 extern int DAT_00647488;
 extern unsigned char tv_report;
-extern char tv_event_kind[];
-extern char tv_event_car[];
-extern char tv_event_other_car[];
+extern char DAT_0066dea0[];
 extern int window_dc;
 extern char text_buffer[];
 extern char text_colour;
@@ -34,7 +33,7 @@ extern int sprintf();
 extern int strcmp();
 extern int strcpy();
 
-int FUN_00517340(void)
+int choose_tv_event(void)
 {
     int format_b;
     int format_2;
@@ -57,11 +56,11 @@ int FUN_00517340(void)
     local_8 = 0;
     do {
         local_8 = 0;
-        tv_report = *(char *)(tv_event_kind + (DAT_00647488 << 4));
-        car_4 = *(int *)(tv_event_car + (DAT_00647488 << 4));
-        other_car_8 = *(int *)(tv_event_other_car + (DAT_00647488 << 4));
+        tv_report = *(char *)(DAT_0066dea0 + (DAT_00647488 << 4));
+        car_4 = tv_events[DAT_00647488].car;
+        other_car_8 = tv_events[DAT_00647488].other_car;
         for (b = 0; (DAT_00647488 + 0) > b; b++) {
-            if (*(int *)(tv_event_kind + (b << 4)) == tv_report && *(int *)(tv_event_car + (b << 4)) == car_4 && *(int *)(tv_event_other_car + (b << 4)) == other_car_8) {
+            if (tv_events[b].kind == tv_report && tv_events[b].car == car_4 && tv_events[b].other_car == other_car_8) {
                 local_8 = 1;
             }
         }

@@ -9,7 +9,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 
-void FUN_004280b0(void)
+void draw_salary_panel(void)
 {
     int this_text;
     int the_text;

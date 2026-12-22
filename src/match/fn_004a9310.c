@@ -11,7 +11,7 @@ unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 unsigned int car_is_running(int car);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 
-void FUN_004a9310(void)
+void send_running_cars(void)
 {
     struct frame {
         int car;

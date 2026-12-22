@@ -9,7 +9,7 @@ extern int unused_0;
 extern int control_count;
 int enable_control(int control, int redraw);
 
-void FUN_0044ffb0(int param_1, unsigned int redraw)
+void enable_control_with_value(int param_1, unsigned int redraw)
 {
     int control;
 

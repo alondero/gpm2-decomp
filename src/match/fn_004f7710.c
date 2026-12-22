@@ -14,13 +14,13 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 int fill_area(int x, int y, int width, int height, int colour);
 int restore_area(int x, int y, int width, int height);
-int FUN_0049d8e0(void);
-int FUN_0049dce0(void);
-int FUN_0049fc90(void);
+int draw_times_heading(void);
+int draw_best_times(void);
+int draw_race_order(void);
 int draw_race_name_bar(void);
 int find_window(int kind);
 
-void FUN_004f7710(void)
+void draw_top_cars_window(void)
 {
     int local_10[4];
 
@@ -40,12 +40,12 @@ void FUN_004f7710(void)
             draw_text(local_10[0], 0x9d - local_10[2] / 2, 0x5a, 10);
         }
         else {
-            FUN_0049d8e0();
+            draw_times_heading();
             if (session_type == 2) {
-                FUN_0049dce0();
+                draw_best_times();
             }
             else {
-                FUN_0049fc90();
+                draw_race_order();
             }
         }
     }

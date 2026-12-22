@@ -24,10 +24,10 @@ extern char manufacturer_names[];
 extern char currency_choice[];
 extern char DAT_007191d8[];
 extern char manager_names[];
-extern int FUN_004adac0();
+extern int write_names();
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
-int FUN_004afd40(int file)
+int write_link_game(int file)
 {
     short i;
 
@@ -86,7 +86,7 @@ int FUN_004afd40(int file)
     if (_lwrite(file, (int)manufacturer_names, 0x140) == -1) {
         return 0;
     }
-    FUN_004adac0(file, (int)manager_names, 0x10);
+    write_names(file, (int)manager_names, 0x10);
     if (_lwrite(file, (int)DAT_006b3d30, 0x980) == -1) {
         return 0;
     }

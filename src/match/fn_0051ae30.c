@@ -25,7 +25,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_0051ae30(void)
+void draw_qualifying_list(void)
 {
     int local_11;
     int local_7;

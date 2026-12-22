@@ -3,16 +3,16 @@
 
 extern int link_choice;
 extern int link_app;
-int FUN_00503f90();
+int write_link_settings();
 int tell_players_leaving();
-int FUN_00505000();
+int unregister_chat_class();
 int free();
 
-int FUN_00504d70()
+int end_link()
 {
-    FUN_00503f90(&link_choice);
+    write_link_settings(&link_choice);
     tell_players_leaving();
-    FUN_00505000();
+    unregister_chat_class();
     free(link_app);
     return 1;
 }

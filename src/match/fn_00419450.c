@@ -4,12 +4,12 @@
 #include "driver.h"
 #include "team.h"
 
-int FUN_00427580(int driver, int other_driver);
+int swap_driver_records(int driver, int other_driver);
 int find_driver(unsigned int team, unsigned int seat);
 int memcpy();
 int rand();
 
-void FUN_00419450(unsigned char team, int driver, unsigned char param_3)
+void move_driver_to_team(unsigned char team, int driver, unsigned char seat)
 {
     int target_8;
     int bestindex_9;
@@ -58,10 +58,10 @@ void FUN_00419450(unsigned char team, int driver, unsigned char param_3)
     low_done:
         ;
     }
-    FUN_00427580(target_8 + 0x1e, driver);
+    swap_driver_records(target_8 + 0x1e, driver);
     if (drivers[driver].team != 14) {
         drivers[driver].team = team;
-        drivers[driver].seat = param_3;
+        drivers[driver].seat = seat;
     }
     drivers[driver].absence_races = 0;
     drivers[driver].latest_position = 0xff;

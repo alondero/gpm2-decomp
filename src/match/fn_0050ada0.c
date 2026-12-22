@@ -4,7 +4,7 @@
 extern int player_team;
 int send_packet();
 
-void FUN_0050ada0()
+void send_packet_251()
 {
     send_packet(0xfb, 0, 0xfd, 0, &player_team, 2);
 }

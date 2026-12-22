@@ -18,12 +18,12 @@ extern int active_control;
 extern int advance_game();
 extern int show_main_page();
 extern int icon_bar_action();
-extern int FUN_004793d0();
+extern int open_sponsor_zones_page();
 extern int show_merchandise_page();
 extern int show_sponsors_time_page();
 extern int draw_merchandising_time();
-extern int FUN_0047f1a0();
-extern int FUN_0047f2a0();
+extern int draw_sponsors_free_time();
+extern int sponsors_free_time();
 extern int draw_sponsor_time();
 extern int show_sponsor_contracts_page();
 extern int show_advice_panel();
@@ -51,7 +51,7 @@ void sponsors_time_page_action(void)
         show_sponsor_contracts_page();
         return;
     case 3:
-        FUN_004793d0();
+        open_sponsor_zones_page();
         return;
     case 4:
         show_merchandise_page();
@@ -121,7 +121,7 @@ void sponsors_time_page_action(void)
                 local_1c_a = local_4_l;
                 break;
             }
-            local_10_f = FUN_0047f2a0(player_team) + *(unsigned char *)(local_8);
+            local_10_f = sponsors_free_time(player_team) + *(unsigned char *)(local_8);
             local_1c_a = (local_10_f < local_1c_a ? local_10_f : local_1c_a) > 0 ? (local_10_f < local_1c_a ? local_10_f : local_1c_a) : 0;
             if (local_10_f - local_1c_a > 0) {
                 *(char *)(local_8) = (char)local_1c_a;
@@ -130,7 +130,7 @@ void sponsors_time_page_action(void)
                 *(char *)(local_8) = (char)local_10_f;
             }
             draw_sponsor_time(row_a, 1);
-            FUN_0047f1a0(1);
+            draw_sponsors_free_time(1);
         }
         return;
     }

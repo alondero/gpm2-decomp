@@ -13,7 +13,7 @@ int refresh_area(int x, int y, int width, int height);
 
 #define CELL_OK(v) ((((v) >= 0x60) && ((v) <= 0x6d)) || (((v) == 0x70) || (((v) == 0x71) || (((v) == 0x72) || ((v) == 0x73)))))
 
-void FUN_0048aa60(unsigned int x, unsigned int y)
+void follow_track_line(unsigned int x, unsigned int y)
 {
     int this_flag1;
     int this_flag6;
@@ -54,7 +54,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag2 = 0;
         }
         if (this_flag2) {
-            FUN_0048aa60(x - 1, y);
+            follow_track_line(x - 1, y);
         }
         if (CELL_OK(*(unsigned char *)(local_8 + 1 + saved_screen))) {
             this_flag3 = 1;
@@ -63,7 +63,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag3 = 0;
         }
         if (this_flag3) {
-            FUN_0048aa60(x + 1, y);
+            follow_track_line(x + 1, y);
         }
         if (CELL_OK(*(unsigned char *)(local_8 - 0x280 + saved_screen))) {
             this_flag4 = 1;
@@ -72,7 +72,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag4 = 0;
         }
         if (this_flag4) {
-            FUN_0048aa60(x, y - 1);
+            follow_track_line(x, y - 1);
         }
         if (CELL_OK(*(unsigned char *)(local_8 + 0x280 + saved_screen))) {
             this_flag5 = 1;
@@ -81,7 +81,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag5 = 0;
         }
         if (this_flag5) {
-            FUN_0048aa60(x, y + 1);
+            follow_track_line(x, y + 1);
         }
         if (CELL_OK(*(unsigned char *)(local_8 - 0x281 + saved_screen))) {
             this_flag6 = 1;
@@ -90,7 +90,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag6 = 0;
         }
         if (this_flag6) {
-            FUN_0048aa60(x - 1, y - 1);
+            follow_track_line(x - 1, y - 1);
         }
         if (CELL_OK(*(unsigned char *)(local_8 + 0x281 + saved_screen))) {
             this_flag7 = 1;
@@ -99,7 +99,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag7 = 0;
         }
         if (this_flag7) {
-            FUN_0048aa60(x + 1, y + 1);
+            follow_track_line(x + 1, y + 1);
         }
         if (CELL_OK(*(unsigned char *)(local_8 - 0x27f + saved_screen))) {
             this_flag8 = 1;
@@ -108,7 +108,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag8 = 0;
         }
         if (this_flag8) {
-            FUN_0048aa60(x + 1, y - 1);
+            follow_track_line(x + 1, y - 1);
         }
         if (CELL_OK(*(unsigned char *)(local_8 + 0x27f + saved_screen))) {
             this_flag9 = 1;
@@ -117,7 +117,7 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             this_flag9 = 0;
         }
         if (this_flag9) {
-            FUN_0048aa60(x - 1, y + 1);
+            follow_track_line(x - 1, y + 1);
         }
     }
 }

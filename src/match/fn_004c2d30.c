@@ -9,7 +9,7 @@ extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
 
-struct block_8 FUN_004c2d30(int team, int line)
+struct block_8 work_on_line(int team, int line)
 {
     int local_18_b;
     int person_index;

@@ -6,7 +6,7 @@ int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void FUN_004d5ca0(int dialog, int index)
+void fill_track_fields(int dialog, int index)
 {
     int the_list;
     char the_text[100];

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fae40.
 
-extern int DAT_00589fe0;
+extern int weather_picture_step;
 extern unsigned int glyph_index;
 extern unsigned int scratch_buffer;
 int draw_pixel(int x, int y);
@@ -10,7 +10,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int show_page(unsigned int flags);
 int rand();
 
-void FUN_004fae40(void)
+void dissolve_weather_picture(void)
 {
     int i;
     int offset_2;
@@ -25,8 +25,8 @@ void FUN_004fae40(void)
         draw_pixel(i + 0x113, j + 0x4c);
     }
     show_area(0x113, 0x4c, 0x40, 0x40);
-    DAT_00589fe0 = DAT_00589fe0 + 1;
-    if (DAT_00589fe0 >= 0x14) {
+    weather_picture_step = weather_picture_step + 1;
+    if (weather_picture_step >= 0x14) {
         stop_page_timer();
         show_page(0);
     }

@@ -6,7 +6,7 @@ extern int pressed_key;
 extern int panel_control;
 int draw_panel_control();
 
-void FUN_004072a0(void)
+void panel_key_up(void)
 {
     if (pressed_key != 0) {
         if (panel_control != 0x270f) {

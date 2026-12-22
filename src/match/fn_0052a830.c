@@ -3,7 +3,7 @@
 
 extern unsigned char *DAT_00638ba8;
 
-int FUN_0052a830(int slot)
+int next_pit_lap(int slot)
 {
     int result;
     int i;

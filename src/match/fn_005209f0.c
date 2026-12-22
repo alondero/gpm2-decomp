@@ -1,13 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005209f0.
 
+#include "coverage.h"
 #include "car.h"
 
 extern unsigned char DAT_006510d1;
 extern unsigned char session_type;
-extern char tv_event_kind[];
-extern char tv_event_car[];
-extern char tv_event_other_car[];
 extern char coverage_flags[];
 extern int coverage_queue_length;
 extern int report_incident();
@@ -91,9 +89,9 @@ void queue_tv_event(int car, int other_car, int event)
                 return;
             }
         }
-        *(int *)(tv_event_kind + (coverage_queue_length << 4)) = event;
-        *(int *)(tv_event_car + (coverage_queue_length << 4)) = car;
-        *(int *)(tv_event_other_car + (coverage_queue_length << 4)) = other_car;
+        tv_events[coverage_queue_length].kind = event;
+        tv_events[coverage_queue_length].car = car;
+        tv_events[coverage_queue_length].other_car = other_car;
         coverage_queue_length++;
     }
 }

@@ -6,7 +6,7 @@
 
 extern int sponsor_order;
 
-int FUN_004e9dd0(void)
+int list_drivers_by_position(void)
 {
     int result;
     int position_6;

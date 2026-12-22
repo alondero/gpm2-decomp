@@ -32,7 +32,7 @@ int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigne
 int sprintf();
 int strcpy();
 
-void FUN_0045b1e0(unsigned int param_1)
+void draw_part_shelf_message(unsigned int param_1)
 {
     char *format3_2;
     char *format2_2;

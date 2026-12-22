@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern char DAT_005be7c0;
-extern short DAT_005beb80;
+extern char high_scores;
+extern short high_score_count;
 extern short page_context;
 extern char text_buffer;
 extern char text_colour;
@@ -55,10 +55,10 @@ void draw_high_scores_page(void)
         text_5 = (int)&text_buffer;
         draw_text(text_5, local_24[j], local_24[7], 0);
     }
-    local_1 = &DAT_005be7c0;
+    local_1 = &high_scores;
     text_colour = 0xb;
-    load_file(s_records_dat_0071abb0, &DAT_005be7c0, 0x3c2);
-    local_34 = (int)DAT_005beb80;
+    load_file(s_records_dat_0071abb0, &high_scores, 0x3c2);
+    local_34 = (int)high_score_count;
     if (0xf < local_34) {
         local_34 = 0xf;
     }

@@ -21,7 +21,7 @@ int restore_area(int x, int y, int width, int height);
 int strchr();
 int strcpy();
 
-void FUN_00414700(unsigned int team, int seat, int redraw)
+void draw_signed_driver(unsigned int team, int seat, int redraw)
 {
     int title_8;
     int first_8;

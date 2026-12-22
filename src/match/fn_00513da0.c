@@ -35,9 +35,9 @@ int save_screen(void);
 int restore_screen(void);
 int load_helmet(unsigned int driver);
 int draw_team_car(int team, int seat, int place, unsigned int flags);
-int FUN_005144a0(int redraw);
+int draw_laps_to_stop(int redraw);
 int draw_driver_comments(int redraw);
-int FUN_00514a50(int draw);
+int draw_empty_pit_laps(int draw);
 int draw_tyre_sets(int redraw);
 int car_number(int car);
 int sprintf();
@@ -135,7 +135,7 @@ void draw_pit_stops_page(void)
         LoadStringA(app_instance, 0x25eb, &text_buffer, 0xff);
         c_4 = (int)&text_buffer;
         width_9 = draw_text((char *)c_4, 0xc1, 0x72, 0);
-        FUN_005144a0(0);
+        draw_laps_to_stop(0);
         text_colour = 0xdc;
         p = 0xca;
         LoadStringA(app_instance, 0x25ec, &text_buffer, 0xff);
@@ -156,6 +156,6 @@ void draw_pit_stops_page(void)
         the_c_a4 = (int)&text_buffer;
         draw_text((char *)the_c_a4, 0x33, 0x97, 0);
         draw_driver_comments(0);
-        FUN_00514a50(0);
+        draw_empty_pit_laps(0);
     }
 }

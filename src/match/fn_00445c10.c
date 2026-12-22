@@ -13,7 +13,7 @@ int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00445c10(void)
+void draw_swap_drivers_prompt(void)
 {
     int text;
     int the_text;

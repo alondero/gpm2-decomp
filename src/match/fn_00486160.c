@@ -16,8 +16,8 @@ extern short DAT_0066120a;
 extern short running_seat;
 
 void copy_performance_to_cars(void);
-int FUN_004ab760(void);
-short FUN_004ab7d0(int count, int value);
+int count_computer_teams(void);
+short best_computer_team(int first, int maximum);
 
 void clear_session(void)
 {
@@ -27,13 +27,13 @@ void clear_session(void)
     session_over_ticks = 0;
     cars_finished = 0;
     memset(&DAT_00651b50, 0, 0x27);
-    ticks_between_cars = track_points / FUN_004ab760();
+    ticks_between_cars = track_points / count_computer_teams();
     DAT_0067db28 = ticks_between_cars;
     if (session_type == 1) {
         ticks_between_cars = ticks_between_cars * 4;
     }
     ticks_to_next_car = 0x10;
-    running_team = FUN_004ab7d0(0, 0xd);
+    running_team = best_computer_team(0, 0xd);
     DAT_0066120a = running_team;
     running_seat = 0;
 }

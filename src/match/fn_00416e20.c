@@ -6,7 +6,7 @@ extern int page_subject;
 int shade_control(int control, int redraw);
 int enable_control(int control, int redraw);
 
-void FUN_00416e20(void)
+void set_team_drivers_buttons(void)
 {
     if (player_team == page_subject) {
         enable_control(4, 0);

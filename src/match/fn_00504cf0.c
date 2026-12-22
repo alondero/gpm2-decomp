@@ -7,7 +7,7 @@ extern int network_mode;
 extern int main_window;
 int stop_link_timer();
 int close_chat_window();
-int FUN_005080b0();
+int close_link_play();
 void stop_notice_timer();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
@@ -21,7 +21,7 @@ int leave_network_game()
     if (network_mode == 2 && network_player != 0) {
         KillTimer(main_window, 0x1e);
     }
-    FUN_005080b0();
+    close_link_play();
     network_mode = 0;
     return 1;
 }

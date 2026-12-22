@@ -10,7 +10,7 @@ extern int panel_control;
 extern int active_control;
 int advance_game(char key);
 int leave_staff_pages(void);
-int FUN_0041ac80(int param_1, int redraw);
+int draw_injured_driver_rows(int param_1, int redraw);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
 int icon_bar_action(void);
@@ -43,7 +43,7 @@ void injured_drivers_page_action(void)
                 if (page_choice_1 == 0) {
                     dim_control(2, 1);
                 }
-                FUN_0041ac80(1, 1);
+                draw_injured_driver_rows(1, 1);
             }
             undim_control(3, 1);
         }
@@ -64,7 +64,7 @@ void injured_drivers_page_action(void)
                 if (page_choice_1 + 10 >= page_choice_2) {
                     dim_control(3, 1);
                 }
-                FUN_0041ac80(1, 1);
+                draw_injured_driver_rows(1, 1);
             }
             undim_control(2, 1);
         }

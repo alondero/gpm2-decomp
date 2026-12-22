@@ -9,7 +9,7 @@ extern int page_choice_3;
 extern unsigned char season_number;
 int show_career_end_page(void);
 
-void FUN_004d2150(void)
+void show_own_career_end(void)
 {
     page_choice_2 = network_player;
     if (season_number == '\n') {

@@ -6,7 +6,7 @@
 
 #pragma intrinsic(memset)
 
-extern int DAT_00589fe0;
+extern int weather_picture_step;
 extern unsigned int scratch_buffer;
 int stop_page_timer();
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -63,25 +63,25 @@ void FUN_004faa90(void)
     pp[0x27] = 0xffffffff;
     memset(pp + 0x28, 0, 0x18 * 4);
     restore_area(0x113, 0x4c, 0x40, 0x40);
-    if (DAT_00589fe0 < 5) {
+    if (weather_picture_step < 5) {
         for (i = 0; i < 8; i = i + 1) {
             for (j = 0; j < 8; j = j + 1) {
                 pictures = scratch_buffer + 0x1000;
                 pictures = pictures +
-                    *(int *)((int)pp + (DAT_00589fe0 * 8) * 4 + j * 4) * 0x40 + i * 0x200;
-                if (((int (*)[8])pp)[DAT_00589fe0][j] >= 0) {
+                    *(int *)((int)pp + (weather_picture_step * 8) * 4 + j * 4) * 0x40 + i * 0x200;
+                if (((int (*)[8])pp)[weather_picture_step][j] >= 0) {
                     draw_picture(0, 0x113, i * 8 + j + 0x4c, 0x40, 1, (char *)pictures);
                 }
             }
         }
     }
-    else if (DAT_00589fe0 < 10) {
+    else if (weather_picture_step < 10) {
         for (i = 0; i < 8; i = i + 1) {
             for (j = 0; j < 8; j = j + 1) {
                 pictures = scratch_buffer;
                 pictures = pictures +
-                    ((int (*)[8])pp)[9 - DAT_00589fe0][j] * 0x40 + i * 0x200;
-                if (((int (*)[8])pp)[9 - DAT_00589fe0][j] >= 0) {
+                    ((int (*)[8])pp)[9 - weather_picture_step][j] * 0x40 + i * 0x200;
+                if (((int (*)[8])pp)[9 - weather_picture_step][j] >= 0) {
                     draw_picture(0, 0x113, i * 8 + j + 0x4c, 0x40, 1, (char *)pictures);
                 }
             }
@@ -91,6 +91,6 @@ void FUN_004faa90(void)
         stop_page_timer();
         show_page(0);
     }
-    DAT_00589fe0 = DAT_00589fe0 + 1;
+    weather_picture_step = weather_picture_step + 1;
     show_area(0x113, 0x4c, 0x40, 0x40);
 }

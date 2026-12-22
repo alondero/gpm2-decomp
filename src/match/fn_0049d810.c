@@ -7,7 +7,7 @@
 extern int saved_screen;
 extern int framebuffer;
 
-void FUN_0049d810(int param_1, int param_2)
+void restore_pixel(int param_1, int param_2)
 {
     int jj;
     int screen_8;

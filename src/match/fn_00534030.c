@@ -10,33 +10,33 @@ extern char dde_queue[];
 extern int DAT_005498a0;
 extern int DAT_005498a4;
 extern int DAT_005498b0;
-extern int DAT_005498b4;
+extern int dde_waiting;
 extern int DAT_005498b8;
 extern int DAT_005498c0;
-extern int DAT_005498c4;
+extern int dde_request;
 extern int DAT_005498c8;
 extern int DAT_005498cc;
 extern int DAT_005498d8;
-extern int DAT_005498dc;
+extern int slave_leaving_string;
 extern int dde_topic;
-extern int DAT_0054a890;
+extern int team_names_used_string;
 extern char dde_queue_machine[];
-extern int DAT_0054b950;
+extern int team_name_string;
 extern int DAT_0054b9c2;
 extern int teams_topic;
 extern int DAT_0054cb00;
 extern int DAT_0054cb5c;
 extern char DAT_0054cb88[];
 extern char computer_name[];
-extern int DAT_0054cc10;
-extern int DAT_0054cc14;
+extern int player_ready_string;
+extern int joiner_string;
 extern char dde_dialog_result;
 extern int packet_topic;
-extern int DAT_0054cca8;
+extern int can_send_string;
 extern char DAT_0054ccac[];
 extern char DAT_0054ccb0[];
 extern int DAT_0054ce74;
-extern int DAT_0054ce7c;
+extern int test_connection_string;
 extern char DAT_0054ce80[];
 extern int here_we_go_topic;
 extern int network_player;
@@ -52,19 +52,19 @@ extern int dde_instance;
 extern int dde_conversation;
 extern int show_message_window();
 extern int allocate();
-extern int FUN_00534cb0();
+extern int send_next_dde_packet();
 extern int release();
 extern int close_dde();
 extern int find_free_machine();
 extern int find_machine_by_conversation();
 extern int find_machine();
-extern int FUN_00535fb0();
-extern int FUN_00536700();
-extern int FUN_00536b90();
-extern int FUN_00537620();
+extern int team_of_machine();
+extern int list_free_teams();
+extern int list_machines();
+extern int receive_dde_packet();
 extern int FUN_00537770();
 extern int clear_machines();
-extern int FUN_00537a20();
+extern int first_free_team();
 extern int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 extern int __stdcall DdeCmpStringHandles(int, int);
 extern int __stdcall DdeCreateDataHandle(int, int, int, int, int, int, int);
@@ -79,18 +79,18 @@ extern int memcpy();
 extern int strcpy();
 __declspec(dllimport) int wsprintfA();
 
-int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, int param_5, int param_6, int param_7, int param_8)
+int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, int param_5, int data, int param_7, int param_8)
 {
 #pragma pack(push, 1)
     struct {
         int text;
         int text_2;
         int result;
-        int local_23c;
+        int machine;
         char local_238[11];
         int local_22d;
         char pad_1[9];
-        int local_220;
+        int machine_2;
         char title[200];
         char text_3[200];
         int i;
@@ -102,8 +102,8 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
 
     switch ((unsigned int)param_1) {
     case 0x8080:
-        DAT_005498b4 = 0;
-        if (param_6 != 0) {
+        dde_waiting = 0;
+        if (data != 0) {
             DAT_005498b0 = 0;
         }
         else {
@@ -111,7 +111,7 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
         }
         break;
     case 0x20b0:
-        if (DdeCmpStringHandles(param_5, DAT_0054a890) == 0) {
+        if (DdeCmpStringHandles(param_5, team_names_used_string) == 0) {
             DdePostAdvise(dde_instance, dde_topic, teams_topic);
             return 0;
         }
@@ -120,11 +120,11 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
         if (param_2 != 1) {
             return 0;
         }
-        _f.wparam = DdeGetData(param_6, 0, 0, 0);
+        _f.wparam = DdeGetData(data, 0, 0, 0);
         if (DdeCmpStringHandles(param_5, teams_topic) == 0) {
-            switch (DAT_005498c4) {
+            switch (dde_request) {
             case 4:
-                DdeGetData(param_6, (int)DAT_0054ccb0, DAT_0071c8c0 << 2, 0);
+                DdeGetData(data, (int)DAT_0054ccb0, DAT_0071c8c0 << 2, 0);
                 if (*(char *)DAT_0054ccb0 == 0) {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
                     _f.text_2 = (int)text_buffer;
@@ -142,17 +142,17 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
                     EndDialog(DAT_005498c0, 0);
                     return 0x8000;
                 }
-                FUN_00536700(DAT_005498c0);
+                list_free_teams(DAT_005498c0);
                 DAT_0054cb5c = find_machine((int)computer_name);
                 network_player = link_machines[find_machine((int)computer_name)].player;
-                DAT_0069c940 = FUN_00535fb0(DAT_0054cb5c);
+                DAT_0069c940 = team_of_machine(DAT_0054cb5c);
                 DAT_0054b9c2 = DAT_0069c940;
                 break;
             }
         }
         else {
             if (DdeCmpStringHandles(param_5, here_we_go_topic) == 0) {
-                switch (DAT_005498c4) {
+                switch (dde_request) {
                 case 4:
                     DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x8048, -1, 0);
                     EndDialog(DAT_005498c0, 0);
@@ -161,16 +161,16 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
             }
             else {
                 if (allocate((int)&_f.lparam, _f.wparam) == 0) {
-                    DdeGetData(param_6, _f.lparam, _f.wparam, 0);
+                    DdeGetData(data, _f.lparam, _f.wparam, 0);
                     PostMessageA(connection_window, 0x466, _f.wparam, _f.lparam);
                     release((int)&_f.lparam);
-                    FUN_00537620(param_6);
+                    receive_dde_packet(data);
                 }
             }
         }
         return 0x8000;
     case 0x80c2:
-        switch (DAT_005498c4) {
+        switch (dde_request) {
         case 7:
             DAT_005498b8 = 1;
             break;
@@ -204,47 +204,47 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
         if (param_2 != 1) {
             return 0;
         }
-        if (DdeCmpStringHandles(param_5, DAT_0054cca8) == 0) {
-            DdeGetData(param_6, (int)&_f.local_220, 2, 0);
-            FUN_00534cb0(_f.local_220);
+        if (DdeCmpStringHandles(param_5, can_send_string) == 0) {
+            DdeGetData(data, (int)&_f.machine_2, 2, 0);
+            send_next_dde_packet(_f.machine_2);
             return 0x8000;
         }
-        _f.wparam = DdeGetData(param_6, 0, 0, 0);
+        _f.wparam = DdeGetData(data, 0, 0, 0);
         if (allocate((int)&_f.lparam, _f.wparam) == 0) {
-            DdeGetData(param_6, _f.lparam, _f.wparam, 0);
-            if (DdeCmpStringHandles(param_5, DAT_0054cc14) == 0) {
+            DdeGetData(data, _f.lparam, _f.wparam, 0);
+            if (DdeCmpStringHandles(param_5, joiner_string) == 0) {
                 *(int *)DAT_0054ccac = find_free_machine();
                 strcpy((int)(link_machines[*(int *)DAT_0054ccac].name), _f.lparam);
                 link_machines[*(int *)DAT_0054ccac].conversation = lparam;
-                DAT_0054cb00 = FUN_00537a20();
+                DAT_0054cb00 = first_free_team();
                 strcpy((int)(link_machines[*(int *)DAT_0054ccac].team_name), (int)(short_team_names + DAT_0054cb00 * 0xa));
-                FUN_00536b90(DAT_0054ce74);
-                FUN_00536700(DAT_0054ce74);
+                list_machines(DAT_0054ce74);
+                list_free_teams(DAT_0054ce74);
                 DAT_0071c8cc++;
                 PostMessageA(connection_window, 0x464, 0, lparam);
             }
             else {
-                if (DdeCmpStringHandles(param_5, DAT_0054b950) == 0) {
+                if (DdeCmpStringHandles(param_5, team_name_string) == 0) {
                     DAT_0054cb5c = find_machine_by_conversation(lparam);
                     wsprintfA((int)(link_machines[DAT_0054cb5c].team_name), _f.lparam);
-                    FUN_00536b90(DAT_0054ce74);
-                    FUN_00536700(DAT_0054ce74);
+                    list_machines(DAT_0054ce74);
+                    list_free_teams(DAT_0054ce74);
                     DdePostAdvise(dde_instance, dde_topic, teams_topic);
                 }
                 else {
-                    if (DdeCmpStringHandles(param_5, DAT_0054cc10) == 0) {
+                    if (DdeCmpStringHandles(param_5, player_ready_string) == 0) {
                         DAT_0054cb5c = find_machine(_f.lparam);
                         link_machines[DAT_0054cb5c].difficulty = *(int *)(_f.lparam + 0x36);
                         link_machines[DAT_0054cb5c].team = *(int *)(_f.lparam + 0x32);
                     }
                     else {
-                        if (DdeCmpStringHandles(param_5, DAT_0054ce7c) == 0) {
-                            if (DAT_005498c4 == 2) {
+                        if (DdeCmpStringHandles(param_5, test_connection_string) == 0) {
+                            if (dde_request == 2) {
                                 return 0;
                             }
                         }
                         else {
-                            if (DdeCmpStringHandles(param_5, DAT_005498dc) == 0) {
+                            if (DdeCmpStringHandles(param_5, slave_leaving_string) == 0) {
                                 DAT_0054cb5c = find_machine(_f.lparam);
                                 memcpy((int)DAT_005487e0, (int)DAT_0054ccb0, 0x118);
                                 *(int *)DAT_0054cb88 = 0;
@@ -261,16 +261,16 @@ int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, in
                                     (*(int *)DAT_0054cb88)++;
                                 }
                                 DAT_0071c8cc--;
-                                FUN_00536b90(DAT_0054ce74);
-                                FUN_00536700(DAT_0054ce74);
+                                list_machines(DAT_0054ce74);
+                                list_free_teams(DAT_0054ce74);
                                 DdePostAdvise(dde_instance, dde_topic, teams_topic);
                             }
                             else {
                                 PostMessageA(connection_window, 0x466, _f.wparam, _f.lparam);
-                                DdeGetData(param_6, (int)_f.local_238, 0x16, 0);
-                                _f.local_23c = _f.local_22d;
-                                FUN_00534cb0(_f.local_23c);
-                                FUN_00537620(param_6);
+                                DdeGetData(data, (int)_f.local_238, 0x16, 0);
+                                _f.machine = _f.local_22d;
+                                send_next_dde_packet(_f.machine);
+                                receive_dde_packet(data);
                             }
                         }
                     }

@@ -5,7 +5,7 @@
 
 extern int sponsor_order;
 
-int FUN_0041a8f0(void)
+int list_injured_drivers(void)
 {
     int driver;
     int result;

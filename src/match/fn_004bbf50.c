@@ -3,13 +3,10 @@
 
 #include "sponsor.h"
 
-extern unsigned char DAT_005ca150;
-extern unsigned char DAT_005ca154;
-extern unsigned int DAT_005ca174;
 extern unsigned int sponsor_order;
 int sort_sponsors(void);
 
-void FUN_004bbf50(void)
+void find_wealth_groups(void)
 {
     int i;
     int this_count;
@@ -18,14 +15,14 @@ void FUN_004bbf50(void)
     count = 0;
     sort_sponsors();
     this_count = 0;
-    *(int *)(&DAT_005ca150 + count * 8) = this_count;
+    wealth_groups[count].first = this_count;
     for (i = 0; i < 0x1a; i = i + 1) {
         if (sponsors[(&sponsor_order)[i]].wealth != this_count) {
-            *(int *)(&DAT_005ca154 + count * 8) = i - 1;
+            wealth_groups[count].last = i - 1;
             count = count + 1;
-            *(int *)(&DAT_005ca150 + count * 8) = i;
+            wealth_groups[count].first = i;
             this_count = this_count + 1;
         }
     }
-    DAT_005ca174 = 0x1a;
+    wealth_groups[4].last = 0x1a;
 }

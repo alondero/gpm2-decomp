@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004f1c60(unsigned char fuel_supplier)
+int count_fuel_teams(unsigned char fuel_supplier)
 {
     int team;
     int count;

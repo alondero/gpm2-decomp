@@ -21,7 +21,7 @@ extern int prefixed_money_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0047d490(int redraw)
+void draw_goods_details(int redraw)
 {
     int text_6;
     int text_5;

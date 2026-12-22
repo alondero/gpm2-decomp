@@ -5,9 +5,9 @@ extern short shown_cars[];
 extern short two_cars_view_on;
 extern short DAT_0067d9d8;
 extern short DAT_0067d9da[];
-extern short DAT_0067da2c;
+extern short two_cars_message_count;
 
-void FUN_0052bc30()
+void clear_two_cars_view()
 {
     int i;
 
@@ -19,5 +19,5 @@ void FUN_0052bc30()
     DAT_0067d9da[i] = -1;
     two_cars_view_on = 0;
     DAT_0067d9d8 = 0;
-    DAT_0067da2c = 0;
+    two_cars_message_count = 0;
 }

@@ -7,7 +7,7 @@ extern int glyph_index;
 extern int glyph_x;
 extern int glyph_y;
 
-void FUN_004090a0(int param_1)
+void draw_small_tile(int param_1)
 {
     int screen;
     int this_screen;

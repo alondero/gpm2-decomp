@@ -13,13 +13,13 @@ extern short minimum_weight;
 extern unsigned short banned_driver_aids;
 extern unsigned short next_banned_driver_aids;
 extern short next_engine_capacity;
-extern short DAT_0069cf02;
+extern short next_minimum_weight;
 extern char part_count[];
 extern int FUN_004c3a00();
-extern int FUN_004c3bb0();
+extern int team_in_position();
 extern int rand();
 
-void FUN_004c34b0(void)
+void plan_rule_changes(void)
 {
     int local_10_f;
     int p;
@@ -71,13 +71,13 @@ void FUN_004c34b0(void)
     if (((&*(char *)(next_legal_part + roll_j))[0] + 0) >= *(unsigned char *)(part_count + roll_j) - 1) {
         *(char *)(next_legal_part + roll_j) = *(unsigned char *)(part_count + roll_j) - 1;
     }
-    DAT_0069cf02 = minimum_weight;
-    if (rand() * 6 / 0x7fff == 1 && DAT_0069cf02 > 0x1f4) {
-        DAT_0069cf02 = DAT_0069cf02 - 0x19;
+    next_minimum_weight = minimum_weight;
+    if (rand() * 6 / 0x7fff == 1 && next_minimum_weight > 0x1f4) {
+        next_minimum_weight = next_minimum_weight - 0x19;
     }
     else {
-        if (rand() * 0xc / 0x7fff == 1 && DAT_0069cf02 < 0x320) {
-            DAT_0069cf02 = DAT_0069cf02 + 0x19;
+        if (rand() * 0xc / 0x7fff == 1 && next_minimum_weight < 0x320) {
+            next_minimum_weight = next_minimum_weight + 0x19;
         }
     }
     next_engine_capacity = engine_capacity;
@@ -90,7 +90,7 @@ void FUN_004c34b0(void)
         }
     }
     next_banned_driver_aids = (short)banned_driver_aids;
-    this_team = FUN_004c3bb0(0);
+    this_team = team_in_position(0);
     roll_j = rand() * 2 / 0x7fff + 1;
     for (p = 0; p < 9; p++) {
         if (FUN_004c3a00(p) != 0 && (1 << p & (banned_driver_aids + 0)) == 0) {
@@ -107,7 +107,7 @@ void FUN_004c34b0(void)
         }
     }
     for (p = 0xf; p >= 0; p--) {
-        this_team = FUN_004c3bb0(p);
+        this_team = team_in_position(p);
         if (teams[this_team].control != 2) {
             break;
         }

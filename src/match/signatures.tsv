@@ -128,7 +128,7 @@ send_mail	-	team	first index of mail
 add_news	-	kind subject other_subject	passes them to write_news_story
 send_race_action	-	- car action	
 send_car_action	-	- car action	reads cars[car] for the action
-send_file	-	- name -	copies the part after the last backslash
+send_file	-	target name -	copies the part after the last backslash
 report_incident	-	incident car other_car	
 play_music	-	tune	string 16999 + tune is the file name
 start_session	-	session	
@@ -314,7 +314,7 @@ list_link_teams	-	handle	SendMessageA
 send_direct_play	result	from to flags data size	the DirectPlay send method
 add_link_player	-	message	.connection is at +8 and the name at +0x20
 part_can_fail	can	team seat component	passes them to part_can_be_changed
-fit_part	-	team seat component part -	newest_part(team, component)
+fit_part	-	team seat component part show_picture	newest_part(team, component)
 time_is_faster	faster	hours minutes seconds fraction other_hours other_minutes other_seconds other_fraction	compares them in turn
 show_network_message	-	handle text title flags	show_message
 panel_control_under_mouse	control		index in panel_controls
@@ -368,7 +368,7 @@ draw_assistant_counts	-	redraw	the five grades on the staff page
 draw_contract_details	-	- text races	"CONTRACT DETAILS": supplier and races left; -1 first is no contract
 set_race_slider	-	setting value	one of the three sliders of focus_car
 draw_tile	-	pictures	16 x 16 picture glyph_index at glyph_x, glyph_y
-draw_weather_button	-	- -	picture of the weather button on the race and two-car pages
+draw_weather_button	-	- flags	picture of the weather button on the race and two-car pages
 draw_engine_row	-	engine redraw	name, team and position on the engine suppliers panel
 draw_wide_button	-	x y tiles pressed - - redraw	button with a string from the resources
 swap_teams	-	team other_team	exchanges the two records with their staff, drivers, engines and cars
@@ -412,12 +412,12 @@ fit_weather_tyres	-	car	new tyres of compound_for_weather
 choose_currency	-	currency	-1 keeps it; then the customise panel
 currency_name	-	currency text	"Dollars", "Pounds" or "Yen"
 cost_of_testing	-	team track	by distance and the size of the crew
-copy_file	-	name -	in blocks of 0xff00 bytes
+copy_file	-	name new_name	in blocks of 0xff00 bytes
 play_system_sound	-	name	sndPlaySoundA
 draw_time_limit	-	- redraw	minutes used and allowed
 add_driver_message	-	message	for focus_car, unless it repeats the last one
 send_fast_packet	-	type data size -	over the serial link, or send_packet on a network
-set_link_handlers	-	- - -	functions for each event of the link
+set_link_handlers	-	event_handler packet_handler -	functions for each event of the link
 draw_session_progress	-	done total now	bar on the race page
 choose_pit_car	-	team seat context	page choices for the pit stops page
 open_pit_stops_page	-	team seat context	choose_pit_car, then show_pit_stops_page
@@ -427,7 +427,7 @@ close_windows_of_kind	-	kind	close_window on each
 draw_wind_tunnel_speeds	-	redraw	"Straights" and "Corners" bars
 begin_session	-	restored	the start lights, or the race list page
 send_race_text	-	kind target - first second extra	packet 0x34 with two texts
-send_plain_race_text	-	target - first second flags	send_race_text of kind 0
+send_plain_race_text	-	target handle first second flags	send_race_text of kind 0
 write_link_packet	-	kind size	writes one packet to the serial link
 finish_network_transfer	-	transfer	what follows once every player has answered; callback of start_network_transfer
 send_team_cars	-	team	packet 0x3e with the three cars of a team
@@ -442,7 +442,7 @@ time_is_longer	-	hours minutes seconds fraction other_hours other_minutes other_
 team_has_test_car	-	team	seat 2 has a driver, a chassis of this season and an engine
 read_movie	-	buffer size	next bytes of the movie file
 change_price	-	price percent step	raised_price or discounted_price
-link_event	-	event -	shows and passes on what the link reports
+link_event	-	event lparam	shows and passes on what the link reports
 draw_driver_comments	-	redraw	"Driver Comments:" on the pit stops page
 draw_tyre_sets	-	redraw	the eight sets of tyres on the pit stops page
 free_memory_dc	-	dc	puts old_bitmap back, then DeleteDC
@@ -488,3 +488,190 @@ part_can_be_chosen	-	team seat component	(team, seat, component)
 ideal_centre_of_gravity	-	team seat	by the weight of the car
 brake_balance_error	-	team seat	1 when the ideal is more than 2 above the setting, 2 when it is below
 centre_of_gravity_error	-	team seat	1 when the setting is too low, 2 when it is too high
+add_two_cars_message	-	message car other_car	the same order as report_incident; car is tested against 2 and its position is read
+keep_race_event	-	event driver other_driver action	report_race_events passes them to add_news and send_mail
+refresh_weather_button	-	flags	how the function uses them
+points_in_season	-	team season	how the function uses them
+driver_name_from_byte	-	driver	how the function uses them
+show_supplier_offer_panel	-	kind	how the function uses them
+run_page_timer	-	flags	how the function uses them
+show_customise_engine_panel	-	choice	how the function uses them
+show_drop_down_panel	-	control menu -	how the function uses them
+draw_research_bar	-	line role flags	how the function uses them
+send_car_places	-	kind target	how the function uses them
+set_session_started	-	started	how the function uses them
+put_car_before_line	-	car distance	how the function uses them
+record_pit_time	-	car milliseconds	how the function uses them
+draw_wrapped_text	-	text x y colour font right	how the function uses them
+play_with_mci	-	flags handle -	how the function uses them
+draw_tag_player	-	player flags	how the function uses them
+copy_movie_pixels	-	x y pixels count	how the function uses them
+retirement_reason	-	incident text	how the function uses them
+switch_system_colours	-	on	how the function uses them
+menu_key_pressed	-	key -	how the function uses them
+key_matches	-	key shortcut	how the function uses them
+draw_next_race_bar	-	team flags	how the function uses them
+draw_toolbar_icon_row	-	row redraw	how the function uses them
+ordinal_text	-	number text	how the function uses them
+unpack_pcx	-	screen data screen_width width height flags	how the function uses them
+draw_signed_driver	-	team seat redraw	how the function uses them
+send_three_numbers	-	first second third	how the function uses them
+draw_replaced_driver	-	flags	how the function uses them
+draw_offered_seat	-	flags	how the function uses them
+move_driver_to_team	-	team driver seat	how the function uses them
+draw_driver_letter	-	letter_number amount races	how the function uses them
+draw_staff_letter	-	letter_number amount races	how the function uses them
+draw_recruitment_row	-	row redraw	how the function uses them
+keep_or_restore_assistants	-	role person restore	how the function uses them
+put_driver_in_seat	-	driver team seat salary races race_bonus -	how the function uses them
+clear_setup_name	-	team seat	how the function uses them
+set_car_reports_shown_for	-	team kind	how the function uses them
+draw_team_selection_row	-	row redraw	how the function uses them
+draw_driver_rating	-	row redraw	how the function uses them
+draw_customise_engine_row	-	row redraw	how the function uses them
+draw_quality_rating_row	-	row redraw	how the function uses them
+draw_calendar_row	-	row redraw	how the function uses them
+draw_main_button	-	button	how the function uses them
+draw_toolbar_menu_row	-	row redraw	how the function uses them
+send_gear_ratios	-	team seat	how the function uses them
+tyre_pressure_string	-	pressure	how the function uses them
+show_pick_internal_part_panel	-	component	how the function uses them
+send_wing_angles	-	team seat	how the function uses them
+draw_other_car_designs_row	-	row redraw	how the function uses them
+draw_manufacturing_row	-	row redraw	how the function uses them
+part_worth_swapping	-	team other_team component_to_skip	how the function uses them
+draw_range_bar	-	x y width height colour colour_2 first value last flags	how the function uses them
+draw_goods_row	-	row - redraw	how the function uses them
+draw_track_map	-	show	how the function uses them
+ask_amount	-	amount lowest highest	how the function uses them
+send_save_choice	-	target first second third	how the function uses them
+read_names	-	file names count	how the function uses them
+write_names	-	file names count	how the function uses them
+play_sound_file	-	name flags	how the function uses them
+sponsor_group_for_team	-	team first count	how the function uses them
+send_event	-	type team value - -	how the function uses them
+next_mail_of_kind	-	team kind start step	how the function uses them
+repeat_movie_pixel	-	x y colour count	how the function uses them
+send_team_file	-	target team -	how the function uses them
+packet_must_be_kept	-	message	how the function uses them
+first_running_seat	-	team	how the function uses them
+draw_focus_car_row	-	row redraw	how the function uses them
+show_lap_times_of	-	car	how the function uses them
+write_car_setup_bytes	-	car buffer	how the function uses them
+read_car_setup_bytes	-	car buffer	how the function uses them
+post_dde_advise	-	instance topic item	how the function uses them
+make_dde_data	-	machine	how the function uses them
+start_link	-	instance handle -	how the function uses them
+start_game	-	instance previous_instance show_command text	how the function uses them
+movie_window_message	-	handle message wparam lparam	how the function uses them
+main_window_message	-	handle message wparam lparam	how the function uses them
+menu_command	-	command	how the function uses them
+fill_bitmap_row	-	bitmap screen row colour	how the function uses them
+draw_steep_line	-	x y width height step	how the function uses them
+draw_shallow_line	-	x y width height step	how the function uses them
+draw_panel_box	-	x y tiles_across tiles_down text	how the function uses them
+draw_font_letter	-	colour font width height	how the function uses them
+draw_letter_pixels	-	picture colour width height	how the function uses them
+save_menu_area	-	x y right bottom	how the function uses them
+draw_menu_separator	-	x y tiles	how the function uses them
+swap_menu_colours	-	left top right bottom	how the function uses them
+show_toolbar_menu_panel	-	control menu -	how the function uses them
+shade_page_area	-	x y width height shade	how the function uses them
+load_page_picture_area	-	name area flags	how the function uses them
+move_toolbar_icon	-	step	how the function uses them
+draw_credits_text	-	flags	how the function uses them
+restart_second_timer_held	-	- held	how the function uses them
+driver_reply	-	team driver salary races race_bonus championship_bonus role	how the function uses them
+staff_reply	-	team role person salary races race_bonus championship_bonus	how the function uses them
+take_designers_away	-	team rank count	how the function uses them
+take_engineers_away	-	team rank count	how the function uses them
+take_mechanics_away	-	team rank count	how the function uses them
+limit_unemployed_staff	-	role person	how the function uses them
+find_next_contract	-	person team seat	how the function uses them
+panel_letter_width	-	letter	how the function uses them
+find_driver_with_number	-	car_number	how the function uses them
+start_test_session	-	- kind	how the function uses them
+draw_customise_seat	-	team seat x y colour redraw	how the function uses them
+control_under_mouse_from	-	first	how the function uses them
+draw_car_name_strip	-	control count	how the function uses them
+copy_to_saved_screen	-	x row width height	how the function uses them
+wing_error	-	- x y	how the function uses them
+send_tyre_pressure	-	team seat	how the function uses them
+pack_car_setup	-	buffer team seat	how the function uses them
+fit_lowest_rated_parts	-	team seat first_component end_component	how the function uses them
+fit_cheapest_parts	-	team seat first_component end_component	how the function uses them
+replace_worn_parts	-	team seat first_component end_component	how the function uses them
+fit_best_parts	-	team seat first_component end_component	how the function uses them
+delete_mail_of_kind	-	team kind	how the function uses them
+show_loan_amount_panel	-	choice	how the function uses them
+licence_value	-	team goods races	how the function uses them
+agree_licence	-	team goods amount races	how the function uses them
+change_screen	-	draw -	how the function uses them
+fade_and_call	-	draw -	how the function uses them
+report_slider_change	-	slider change	how the function uses them
+best_computer_team	-	first maximum	how the function uses them
+record_lap_speed	-	car speed	how the function uses them
+tyre_wear	-	compound car	how the function uses them
+draw_two_colour_text	-	text text_2 colour colour_2 x y font	how the function uses them
+department_salaries	-	team role	how the function uses them
+punish_illegal_cars	-	teams_done	how the function uses them
+report_race_events	-	mode	how the function uses them
+start_staff_contract	-	team role person	how the function uses them
+draw_developer_screen	-	screen	how the function uses them
+fill_track_fields	-	dialog track	how the function uses them
+read_track_fields	-	dialog track	how the function uses them
+run_cheat	-	cheat	how the function uses them
+goods_name	-	goods text	how the function uses them
+draw_plain_number	-	number x y font	how the function uses them
+winning_team_points	-	place	how the function uses them
+winning_driver_points	-	place	how the function uses them
+create_movie_picture	-	colours	how the function uses them
+set_movie_pixel	-	x y colour	how the function uses them
+repeat_movie_pair	-	x y colours count	how the function uses them
+draw_movie_word_changes	-	pixels	how the function uses them
+draw_movie_line_changes	-	pixels	how the function uses them
+draw_movie_runs	-	pixels	how the function uses them
+free_movie_frame	-	frame	how the function uses them
+draw_movie_frame	-	buffer chunk	how the function uses them
+allocate_movie_frame	-	frame size	how the function uses them
+read_movie_frame	-	frame size	how the function uses them
+create_movie_dc	-	width height	how the function uses them
+can_afford_spares	-	team supplier	how the function uses them
+tyre_contract_length_ok	-	team - races	how the function uses them
+fuel_contract_length_ok	-	team - races	how the function uses them
+spares_contract_length_ok	-	team - races	how the function uses them
+security_contract_length_ok	-	team - races	how the function uses them
+register_debug_window_class	-	instance	how the function uses them
+debug_kind_name	-	kind	how the function uses them
+send_race_panel	-	target team car	how the function uses them
+join_link_players	-	player	how the function uses them
+register_chat_classes	-	instance	how the function uses them
+read_link_settings	-	settings	how the function uses them
+write_link_settings	-	settings	how the function uses them
+add_packet_bytes	-	size data	how the function uses them
+link_failed	-	reason	how the function uses them
+rank_mechanics	-	- order	how the function uses them
+show_race_hint	-	hint	how the function uses them
+clear_old_car_reports	-	team kind	how the function uses them
+gap_text	-	car other_car text flags	how the function uses them
+finisher_is_ahead	-	buffer finisher	how the function uses them
+next_running_car	-	step	how the function uses them
+create_dde_strings	-	instance	how the function uses them
+free_dde_strings	-	instance	how the function uses them
+receive_dde_packet	-	data	how the function uses them
+team_of_machine	-	machine	how the function uses them
+send_next_dde_packet	-	machine	how the function uses them
+show_dde_error	-	handle text error	how the function uses them
+queue_dde_packet	-	machine data size	how the function uses them
+send_dde_packet	-	machine data size	how the function uses them
+replace_dde_packet	-	machine type data size	how the function uses them
+poke_packet	-	- data size	how the function uses them
+connect_dde	-	name	how the function uses them
+create_network_game	-	provider	how the function uses them
+destroy_direct_play_player	-	player	how the function uses them
+receive_link_packet	-	packet	how the function uses them
+direct_play_system_message	-	message	how the function uses them
+order_computer_teams	-	teams	how the function uses them
+update_course_window	-	car redraw	how the function uses them
+draw_car_on_course	-	car show	how the function uses them
+pit_stop_time	-	driver change_tyres fuel_to_add	0 leaves out the 4 to 5 seconds for tyres

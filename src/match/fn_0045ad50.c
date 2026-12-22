@@ -42,7 +42,7 @@ extern int show_pick_internal_part_panel();
 extern int fitted_part();
 extern int draw_chassis_weight();
 extern int FUN_0045aa80();
-extern int FUN_0045b1e0();
+extern int draw_part_shelf_message();
 extern int fit_part();
 extern int send_race_action();
 extern int send_car_action();
@@ -130,7 +130,7 @@ void part_shelf_panel_action(void)
             }
         }
         if (_f.local_14 != 0) {
-            FUN_0045b1e0(0, 1);
+            draw_part_shelf_message(0, 1);
         }
         else {
             if (ui_mode == 0xa) {
@@ -150,7 +150,7 @@ void part_shelf_panel_action(void)
                 }
             }
             if (_f.local_18 != 0) {
-                FUN_0045b1e0(panel_control - 1, 1);
+                draw_part_shelf_message(panel_control - 1, 1);
             }
             else {
                 if (ui_mode == 0xa) {
@@ -160,7 +160,7 @@ void part_shelf_panel_action(void)
                     _f.local_1c = page_flags & 1;
                 }
                 if (_f.local_1c != 0) {
-                    FUN_0045b1e0(panel_control - 1, 1);
+                    draw_part_shelf_message(panel_control - 1, 1);
                     for (_f.i = 0; _f.i < 0x10; _f.i++) {
                         if (*(unsigned char *)(DAT_0069f16c + page_choice_1 * 0xe78 + _f.i + page_choice_3 * 0x10) == _f.local_c) {
                             break;

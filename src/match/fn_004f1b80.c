@@ -5,7 +5,7 @@
 
 int rand();
 
-void FUN_004f1b80(void)
+void share_out_fuel_suppliers(void)
 {
     char this_counts[5];
     int the_counter;

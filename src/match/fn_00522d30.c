@@ -3,7 +3,7 @@
 
 int memcpy();
 
-int FUN_00522d30(int times, int buffer)
+int append_result(int times, int buffer)
 {
     if (*(short *)(times + 0x30c) < 0x1e) {
         memcpy((char *)times + *(short *)(times + 0x30c) * 0x1a, buffer, 0x1a);

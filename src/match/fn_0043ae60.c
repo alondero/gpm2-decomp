@@ -22,7 +22,7 @@ extern unsigned char *manager_names;
 char * trim_name(char *name, char *trimmed);
 int strcpy();
 
-void FUN_0043ae60(void)
+void keep_original_names(void)
 {
     int i;
 

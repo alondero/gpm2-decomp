@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "lap.h"
 #include "result.h"
 #include "car.h"
 #include "driver.h"
@@ -19,7 +20,6 @@ extern int unused_3;
 extern int unused_4;
 extern short DAT_0064604a;
 extern char DAT_00661140;
-extern unsigned char DAT_0066e54b;
 extern short DAT_006b1cb2;
 extern short qualifying_count;
 extern char text_buffer;
@@ -31,7 +31,7 @@ int add_car_out(int car, int kind, unsigned int value);
 int sprintf();
 int strcpy();
 
-void FUN_00528120(void)
+void show_qualifying_news(void)
 {
     int format_2;
     int this_format;
@@ -55,13 +55,13 @@ void FUN_00528120(void)
             for (; (b < 3 && (!local_8)); b = b + 1) {
                 car_2 = (int)teams[this_team].race_driver[b];
                 if (0 <= car_2) {
-                    if (((cars[car_2].field_5a8 == 0) &&
+                    if (((cars[car_2].told_not_qualifying == 0) &&
                         (cars[car_2].grid_slot < 0x1e)) &&
                         ((&DAT_006b1cb2)[cars[car_2].grid_slot * 0xd] == 2)) {
                         LoadStringA(app_instance, 0x2702, &text_buffer, 0xff);
                         the_format = (int)&text_buffer;
                         sprintf(text_9, the_format, driver_name((int)cars[car_2].driver));
-                        cars[car_2].field_5a8 = 1;
+                        cars[car_2].told_not_qualifying = 1;
                         local_8 = 1;
                     }
                     else if ((cars[car_2].provisional_grid_slot <
@@ -84,14 +84,12 @@ void FUN_00528120(void)
                         if ((time_is_faster(0, (int)last_lap_times[car_2].minutes,
                             (int)last_lap_times[car_2].seconds,
                             (int)last_lap_times[car_2].fraction, 0,
-                            (int)cars[car_2].field_5b0,
-                            (int)cars[car_2].field_5b2,
-                            (int)cars[car_2].field_5b4) != 0) &&
-                            (cars[car_2].field_5b0 != 9999) &&
+                            (int)cars[car_2].reported_minutes,
+                            (int)cars[car_2].reported_seconds,
+                            (int)cars[car_2].reported_fraction) != 0) &&
+                            (cars[car_2].reported_minutes != 9999) &&
                             (0 < cars[car_2].lap) &&
-                            ((&DAT_0066e54b)
-                            [((((unsigned int)cars[car_2].lap) - 1) * 3) * 4 +
-                            car_2 * 0x438] == 1)) {
+                            (lap_times[car_2][(unsigned int)cars[car_2].lap - 1].is_clean == 1)) {
                             LoadStringA(app_instance, 0x2704, &text_buffer, 0xff);
                             format_6 = (int)&text_buffer;
                             sprintf(text_9, format_6, driver_name((int)cars[car_2].driver));
@@ -102,11 +100,11 @@ void FUN_00528120(void)
                         ((&DAT_006b1cb2)[cars[car_2].grid_slot * 0xd] != 0)) {
                         cars[car_2].provisional_grid_slot =
                             cars[car_2].grid_slot;
-                        cars[car_2].field_5b0 =
+                        cars[car_2].reported_minutes =
                             last_lap_times[car_2].minutes;
-                        cars[car_2].field_5b2 =
+                        cars[car_2].reported_seconds =
                             last_lap_times[car_2].seconds;
-                        cars[car_2].field_5b4 =
+                        cars[car_2].reported_fraction =
                             last_lap_times[car_2].fraction;
                     }
                 }
@@ -132,8 +130,8 @@ void FUN_00528120(void)
                     for (p = 0; p < cars[car_2].grid_slot;
                         p = p + 1) {
                         if ((teams[qualifying_times[p].team].control == 0) &&
-                            (cars[car_2].field_5b8[qualifying_times[p].car] == 0)) {
-                            cars[car_2].field_5b8[qualifying_times[p].car] = 1;
+                            (cars[car_2].told_beaten_by[qualifying_times[p].car] == 0)) {
+                            cars[car_2].told_beaten_by[qualifying_times[p].car] = 1;
                             LoadStringA(app_instance, 0x2703, &text_buffer, 0xff);
                             format_2 = (int)&text_buffer;
                             sprintf(text_9, format_2, driver_name((int)qualifying_times[p].driver),

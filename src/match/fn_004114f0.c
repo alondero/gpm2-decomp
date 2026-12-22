@@ -7,14 +7,14 @@
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned int DAT_00589fa8;
-extern unsigned char DAT_00589fd8;
+extern unsigned char players_ready;
 extern unsigned char unsaved_changes;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern char s_Grand_Prix_Manager_2_00715030[];
 int load_team_logo(void);
-int FUN_00411b80(unsigned int param_1);
+int send_saved_game(unsigned int param_1);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int save_or_load(int mode, char *name);
 int show_waiting_notice(void);
@@ -37,9 +37,9 @@ void load_saved_game(unsigned char *name)
         DAT_00589fa8 = 1;
         if (save_or_load(8, name) == 0) {
             if ((network_mode != 0) && (network_player == 0)) {
-                DAT_00589fd8 = 1;
+                players_ready = 1;
                 wait_for_network(2000);
-                FUN_00411b80(0x20);
+                send_saved_game(0x20);
                 if (network_mode == 2) {
                     wait_for_network(2000);
                     show_waiting_notice();

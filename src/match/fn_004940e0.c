@@ -12,7 +12,7 @@ int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bott
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 unsigned int car_is_running(int car);
 
-unsigned int FUN_004940e0(unsigned int car)
+unsigned int draw_car_on_track(unsigned int car)
 {
     int local_c;
     int picture;

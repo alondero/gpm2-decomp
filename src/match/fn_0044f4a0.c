@@ -5,7 +5,7 @@ extern char page_text[];
 int strcpy();
 void draw_control();
 
-void FUN_0044f4a0(int control, int text)
+void set_page_text(int control, int text)
 {
     strcpy(&page_text[control * 50], text);
     draw_control(control, 0);

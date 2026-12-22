@@ -29,7 +29,7 @@ int raise_windows_count(void);
 int sprintf();
 int strcat();
 
-int FUN_004103e0(void)
+int ask_to_exit(void)
 {
     int result_4;
     char this_text[500];

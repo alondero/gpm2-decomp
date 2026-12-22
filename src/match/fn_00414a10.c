@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00414a10.
 
 extern char no_key_action[];
-extern char DAT_00414cd0[];
+extern char driver_options_panel_action[];
 extern int page_choice_2;
 extern char text_buffer[];
 extern int page_subject;
@@ -14,7 +14,7 @@ extern int contract_is_signed();
 extern int find_driver();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00414a10(void)
+void show_driver_options_panel(void)
 {
     int this_label;
     int label;
@@ -45,7 +45,7 @@ void FUN_00414a10(void)
     }
     LoadStringA(app_instance, 0x79, (int)text_buffer, 0xff);
     title_5 = (int)text_buffer;
-    open_panel(title_5, width_9, the_height, 0, (int)no_key_action, (int)DAT_00414cd0);
+    open_panel(title_5, width_9, the_height, 0, (int)no_key_action, (int)driver_options_panel_action);
     LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
     the_label = (int)text_buffer;
     add_panel_control(0, the_label, 0, 0, 2, 0x6f, 1, 0, 0x4100);

@@ -1,5 +1,5 @@
 // MATCH: exact
-int FUN_00530560(int value)
+int pit_time_to_ticks(int value)
 {
     return value / 300 + 0x96;
 }

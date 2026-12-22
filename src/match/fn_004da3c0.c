@@ -22,7 +22,7 @@ char * trim_name(char *name, char *trimmed);
 unsigned char * money_text(unsigned int amount);
 int sprintf();
 
-void FUN_004da3c0(int team)
+void draw_mannings_mail(int team)
 {
     char *slot23_2;
     char *slot22_2;

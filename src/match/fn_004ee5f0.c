@@ -3,7 +3,7 @@
 
 extern int movie_picture;
 
-void FUN_004ee5f0(int x, int y, char param_3, unsigned short count)
+void repeat_movie_pixel(int x, int y, char colour, unsigned short count)
 {
     int local_4;
 
@@ -11,7 +11,7 @@ void FUN_004ee5f0(int x, int y, char param_3, unsigned short count)
     local_4 += y * 0x140;
     local_4 += x;
     while (count-- != 0) {
-        *(char *)(local_4) = param_3;
+        *(char *)(local_4) = colour;
         local_4++;
     }
 }

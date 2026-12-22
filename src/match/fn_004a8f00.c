@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a8f00.
 
-extern short DAT_00651b48;
-int FUN_004ab0e0();
+extern short qualifying_is_over;
+int finish_qualifying();
 int activate_window();
 
-void FUN_004a8f00()
+void end_qualifying()
 {
     activate_window(0);
-    FUN_004ab0e0();
-    DAT_00651b48 = 1;
+    finish_qualifying();
+    qualifying_is_over = 1;
 }

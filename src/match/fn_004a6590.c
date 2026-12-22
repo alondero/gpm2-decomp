@@ -11,7 +11,7 @@ extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
-int FUN_004a5ce0(int driver, int redraw);
+int draw_transport_row(int driver, int redraw);
 
 void draw_transport_page(void)
 {
@@ -75,6 +75,6 @@ void draw_transport_page(void)
     text_7 = (int)&text_buffer;
     draw_text(text_7, 0x14e, 0x56, 0);
     for (; p < 7; p = p + 1) {
-        FUN_004a5ce0(p, 0);
+        draw_transport_row(p, 0);
     }
 }

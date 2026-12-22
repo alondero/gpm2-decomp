@@ -3,7 +3,7 @@
 
 #include "window.h"
 
-int FUN_004f5ec0(void);
+int redraw_current_window(void);
 int push_window(int window);
 int pop_window(void);
 
@@ -17,7 +17,7 @@ void redraw_window(int window)
         if (push_window(window) == -1) {
             iVar1 = 0;
         }
-        FUN_004f5ec0();
+        redraw_current_window();
         if (iVar1 != 0) {
             pop_window();
         }

@@ -25,11 +25,11 @@ struct Fun00538390Object {
     struct Fun00538390Vtbl *vtbl;
 };
 
-extern struct Fun00538390Guid *DAT_00548778;
+extern struct Fun00538390Guid *game_identifier;
 extern struct Fun00538390Object *network_game;
 int memset();
 
-int FUN_00538390(struct Fun00538390Guid *first)
+int join_direct_play_session(struct Fun00538390Guid *first)
 {
     struct {
         struct Fun00538390Query query;
@@ -42,8 +42,8 @@ int FUN_00538390(struct Fun00538390Guid *first)
     if (first != 0) {
         s.query.first = *first;
     }
-    if (DAT_00548778 != 0) {
-        s.query.second = *DAT_00548778;
+    if (game_identifier != 0) {
+        s.query.second = *game_identifier;
     }
     if (network_game != 0) {
         s.result = network_game->vtbl->method(network_game, &s.query, 1);

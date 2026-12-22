@@ -15,7 +15,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int load_backdrop();
-extern int FUN_0050b630();
+extern int draw_big_letters();
 extern int car_number();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -52,19 +52,19 @@ void draw_pit_board_panel(void)
     DAT_0066d408 = last_lap_times[page_choice_1].fraction;
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
-    FUN_0050b630((int)DAT_0066d110, a, q);
+    draw_big_letters((int)DAT_0066d110, a, q);
     LoadStringA(app_instance, 0x23bd, (int)text_buffer, 0xff);
     the_format = (int)text_buffer;
     sprintf((int)text_j, the_format, car_number(page_choice_1));
     q += 0x19;
-    FUN_0050b630((int)text_j, a, q);
+    draw_big_letters((int)text_j, a, q);
     if (session_type == 5) {
         position_6 = cars[page_choice_1].position + 1;
         LoadStringA(app_instance, 0x23be, (int)text_buffer, 0xff);
         format_5 = (int)text_buffer;
         sprintf((int)text_j, format_5, position_6);
         q += 0x1b;
-        FUN_0050b630((int)text_j, a, q);
+        draw_big_letters((int)text_j, a, q);
     }
     else {
         q += 0x1b;
@@ -76,7 +76,7 @@ void draw_pit_board_panel(void)
     format = (int)text_buffer;
     sprintf((int)text_j, format, the_minutes, this_seconds, fraction_6);
     q += 0x1a;
-    FUN_0050b630((int)text_j, a, q);
+    draw_big_letters((int)text_j, a, q);
     position_6 = cars[page_choice_1].position;
     for (other_car_7 = 0; car_count > other_car_7; other_car_7++) {
         if (cars[other_car_7].position == position_6 - 1) {
@@ -101,7 +101,7 @@ void draw_pit_board_panel(void)
         sprintf((int)text_j, format_7);
     }
     q += 0x1b;
-    FUN_0050b630((int)text_j, a, q);
+    draw_big_letters((int)text_j, a, q);
     if (car_3 != -1 && session_type == 5) {
         LoadStringA(app_instance, 0x23c1, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
@@ -113,5 +113,5 @@ void draw_pit_board_panel(void)
         sprintf((int)text_j, format_2);
     }
     q += 0x1b;
-    FUN_0050b630((int)text_j, a, q);
+    draw_big_letters((int)text_j, a, q);
 }

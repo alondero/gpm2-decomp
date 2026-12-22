@@ -105,7 +105,7 @@ void draw_race_panel(int mask, int now)
                 x = page_controls[this_control].left - 4;
                 restore_area(x, y, 0xb4, 0x1c);
                 if (local_e0 != 0) {
-                    draw_picture(0, cars[focus_car].field_06e + page_controls[this_control].left, y + 4, 5, 0x15, (int)DAT_00680420);
+                    draw_picture(0, cars[focus_car].pace + page_controls[this_control].left, y + 4, 5, 0x15, (int)DAT_00680420);
                     draw_picture(0, cars[focus_car].fuel_mix + page_controls[this_control + 1].left, y + 4, 5, 0x15, (int)DAT_00680420);
                     draw_picture(0, cars[focus_car].tyre_use + page_controls[this_control + 2].left, y + 4, 5, 0x15, (int)DAT_00680420);
                 }

@@ -121,10 +121,10 @@ void add_control(int value, int label, int x, int y, int tiles, int key, int key
     page_controls[control_count].right = page_controls[control_count].left + tiles;
     page_controls[control_count].bottom = page_controls[control_count].top + local_10;
     if ((flags & 2) != 0) {
-        page_controls[control_count].field_38 = page_controls[control_count].left + local_6 + 0x40;
+        page_controls[control_count].refresh_right = page_controls[control_count].left + local_6 + 0x40;
     }
     else {
-        page_controls[control_count].field_38 = page_controls[control_count].right;
+        page_controls[control_count].refresh_right = page_controls[control_count].right;
     }
     switch (page_controls[control_count].type) {
     case 1:

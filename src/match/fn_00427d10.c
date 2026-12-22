@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00427d10.
 
-int FUN_00427d10(unsigned char param_1)
+int panel_letter_width(unsigned char letter)
 {
     int the_result;
 
     the_result = 9;
-    switch (param_1) {
+    switch (letter) {
     case 0xc6:
         the_result = 0x10;
         break;

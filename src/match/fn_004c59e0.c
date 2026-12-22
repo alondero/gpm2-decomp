@@ -8,7 +8,7 @@ extern unsigned char roll_length;
 extern char car_incident[];
 extern short finisher_count;
 
-void FUN_004c59e0(int team)
+void disqualify_team(int team)
 {
     char local_1c[28];
     int this_car;

@@ -6,7 +6,7 @@ __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-int __stdcall FUN_00412fd0(int handle, int param_2, int param_3, int param_4)
+int __stdcall ask_amount_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int local_4;
 

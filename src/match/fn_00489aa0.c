@@ -20,7 +20,7 @@ int draw_race_buttons(unsigned int param_1, int redraw);
 int update_race_panel(unsigned int mask, unsigned int now);
 int team_car(int seat, int team);
 int put_car_in_pit(int car, int team);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void send_car_out(unsigned int seat, int team)
 {

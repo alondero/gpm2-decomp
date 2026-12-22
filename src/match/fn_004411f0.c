@@ -10,7 +10,7 @@ extern int panel_x;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_title(int param_1);
-int FUN_00441290(int team, int redraw);
+int draw_swap_team_row(int team, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_swap_team_panel(void)
@@ -26,6 +26,6 @@ void draw_swap_team_panel(void)
     the_text = (int)&text_buffer;
     draw_text(the_text, panel_x + 0x14, 0x4e, 0);
     for (i = 0; i < 0xd; i = i + 1) {
-        FUN_00441290(i, 0);
+        draw_swap_team_row(i, 0);
     }
 }

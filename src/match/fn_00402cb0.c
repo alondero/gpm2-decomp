@@ -5,7 +5,7 @@
 extern HWND main_window;
 int show_message();
 
-int FUN_00402cb0(char *format, ...)
+int show_formatted_message(char *format, ...)
 {
     char text[128];
 

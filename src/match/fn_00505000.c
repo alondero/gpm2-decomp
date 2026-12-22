@@ -4,7 +4,7 @@
 extern int link_instance;
 __declspec(dllimport) int __stdcall UnregisterClassA(int, int);
 
-int FUN_00505000()
+int unregister_chat_class()
 {
     return UnregisterClassA((int)"ChatClass", link_instance);
 }

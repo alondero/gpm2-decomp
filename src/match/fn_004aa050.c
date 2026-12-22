@@ -6,7 +6,7 @@
 extern unsigned short race_screen;
 extern char session_type;
 extern int active_control;
-int FUN_004aa140(void);
+int leave_qualifying_times(void);
 
 void qualifying_times_page_action(void)
 {
@@ -24,6 +24,6 @@ void qualifying_times_page_action(void)
             }
         }
         race_screen = 6;
-        FUN_004aa140();
+        leave_qualifying_times();
     }
 }

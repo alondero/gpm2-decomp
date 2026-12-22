@@ -7,7 +7,7 @@ extern int memory_dc;
 extern int palette;
 extern int __stdcall WinGSetDIBColorTable(int, int, int, void *);
 
-void FUN_004013c0(void)
+void set_dib_colours(void)
 {
     RGBQUAD rgb[256];
     PALETTEENTRY pe[256];

@@ -20,7 +20,7 @@ int fill_area(int x, int y, int width, int height, int colour);
 int sprintf();
 int strcpy();
 
-void FUN_004a1580(void)
+void draw_lap_time_bar(void)
 {
     char text_9[68];
     int format_4;

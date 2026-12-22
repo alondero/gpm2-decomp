@@ -12,7 +12,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int strcat();
 int strcpy();
 
-void FUN_004cba90(int team, unsigned int handle, unsigned int text, char *text_2, unsigned int flags
+void show_message_to_team(int team, unsigned int handle, unsigned int text, char *text_2, unsigned int flags
     )
 {
     char title [200];

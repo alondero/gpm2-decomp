@@ -7,9 +7,9 @@ typedef struct {
 
 extern Control517140 DAT_00692f78[];
 int control_under_mouse();
-void FUN_00512ff0();
+void show_race_hint();
 
-void FUN_00517140()
+void show_hint_under_mouse()
 {
     int metadata_0024_4;
     int mm;
@@ -17,6 +17,6 @@ void FUN_00517140()
     mm = control_under_mouse();
     if (mm != 9999) {
         metadata_0024_4 = DAT_00692f78[mm].metadata_0024;
-        FUN_00512ff0(metadata_0024_4 + 0x190);
+        show_race_hint(metadata_0024_4 + 0x190);
     }
 }

@@ -4,7 +4,7 @@
 void load_file();
 void draw_picture();
 
-void FUN_004488f0()
+void draw_time_limit_background()
 {
     char pictures[1680];
 

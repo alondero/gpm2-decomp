@@ -6,7 +6,7 @@ extern char s__c__ld_00717dc8[];
 int sprintf();
 int strcpy();
 
-void FUN_00474e00(int param_1, char *text)
+void currency_amount_text(int param_1, char *text)
 {
     char the_buffer[52];
     char the_currency;

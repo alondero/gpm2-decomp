@@ -15,7 +15,7 @@ extern int pressed_key;
 int ignore_key(void);
 int show_page(unsigned int flags);
 
-void FUN_004a41b0(void)
+void race_announcement_page_key(void)
 {
     if (pressed_key == 0x61) {
         ++(&season_tracks)[(int)(short)race_index];

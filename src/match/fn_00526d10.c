@@ -15,8 +15,8 @@ void enable_race_menus();
 int find_control();
 void set_controls_on();
 void draw_control();
-void FUN_00526450();
-void FUN_00526b70();
+void draw_view_car();
+void draw_focus_car_row();
 
 void pick_focus_car_panel_action(void)
 {
@@ -35,7 +35,7 @@ void pick_focus_car_panel_action(void)
             the_jj = find_control(-2);
             set_controls_on(the_jj, the_jj, 0, 1);
             draw_control(the_jj, 0);
-            FUN_00526450(1);
+            draw_view_car(1);
         }
     } else {
         the_ii = DAT_00646048;
@@ -45,8 +45,8 @@ void pick_focus_car_panel_action(void)
             DAT_00646048 = (short)page_controls[active_control].value;
         }
         if (DAT_00646048 != the_ii) {
-            FUN_00526b70(DAT_00646048, 1);
-            FUN_00526b70(the_ii, 1);
+            draw_focus_car_row(DAT_00646048, 1);
+            draw_focus_car_row(the_ii, 1);
         }
     }
 }

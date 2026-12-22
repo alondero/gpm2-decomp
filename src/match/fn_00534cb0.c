@@ -19,14 +19,14 @@ void FUN_00535420();
 int FUN_0050a9b0();
 void FUN_00537b30();
 void FUN_00537b70();
-void FUN_00535470();
+void post_dde_advise();
 
-void FUN_00534cb0(int param_1)
+void send_next_dde_packet(int machine)
 {
     int i;
 
     FUN_00535420();
-    if (FUN_0050a9b0(param_1) == 0) {
+    if (FUN_0050a9b0(machine) == 0) {
         return;
     }
     if (dde_queue_length[0] != 0) {
@@ -43,7 +43,7 @@ void FUN_00534cb0(int param_1)
     FUN_00537b70();
     if (dde_queue[DAT_005498d8] != 0) {
         DAT_0071c800 = 1;
-        FUN_00535470(dde_instance, dde_topic, packet_topic);
+        post_dde_advise(dde_instance, dde_topic, packet_topic);
     } else {
         DAT_0071c800 = 1;
     }

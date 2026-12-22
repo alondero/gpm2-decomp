@@ -5,7 +5,7 @@
 
 extern short minimum_weight;
 
-int FUN_004e2710(int team, int seat)
+int chassis_is_too_heavy(int team, int seat)
 {
     if (minimum_weight + 100 < (int)chassis[team][seat].weight) return 1;
     else return 0;

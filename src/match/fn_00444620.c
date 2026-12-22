@@ -21,7 +21,7 @@ extern int close_panel();
 extern int show_main_page();
 extern int name_every_chassis();
 extern int set_up_new_game();
-extern int FUN_0043cca0();
+extern int change_team_control();
 extern int show_customise_game_panel();
 extern int show_team_logo_panel();
 extern int show_choose_engine_panel();
@@ -60,7 +60,7 @@ void customise_teams_panel_action(void)
         return;
     case 2:
         if (this_team < 0xd) {
-            FUN_0043cca0(d, this_team);
+            change_team_control(d, this_team);
         }
         return;
     case 3:

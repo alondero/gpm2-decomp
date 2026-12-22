@@ -52,7 +52,7 @@ extern int add_rend_sound();
 extern int add_time_sound();
 extern int add_ord_sound();
 extern int add_th_sound();
-extern int FUN_004b7ef0();
+extern int add_number_word();
 extern int add_g_sound();
 extern int pause_for_sound();
 extern int send_packet();
@@ -127,7 +127,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             case 1:
                 add_d_sound(number_2, 0);
                 add_lap_sound(number, 1, 1);
-                FUN_004b7ef0(number_3, 1);
+                add_number_word(number_3, 1);
                 add_lap_sound(number, 1, 2);
                 break;
             case 2:
@@ -207,7 +207,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 add_number_sound(number_4, 1);
                 add_d_sound(number_2, 1);
                 add_lap_sound(number, 1, 2);
-                FUN_004b7ef0(number_3, 1);
+                add_number_word(number_3, 1);
                 add_lap_sound(number, 1, 3);
                 break;
             case 0x17:
@@ -811,7 +811,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 break;
             case 9:
                 add_endd_sound(number, 0, 1);
-                FUN_004b7ef0(number_2, 1);
+                add_number_word(number_2, 1);
                 add_endd_sound(number, 1, 2);
                 break;
             case 0xa:
@@ -824,7 +824,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 break;
             case 0xd:
                 add_d_sound(number_2, 0);
-                FUN_004b7ef0(number_3, 1);
+                add_number_word(number_3, 1);
                 add_endd_sound(number, 1, 0);
                 break;
             case 0x15:

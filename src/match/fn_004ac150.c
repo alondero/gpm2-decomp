@@ -31,9 +31,9 @@ extern int restart_timers();
 extern int load_team_logo();
 extern int show_message();
 extern int stop_race_clock();
-extern int FUN_004a8720();
-extern int FUN_004accc0();
-extern int FUN_004ad080();
+extern int choose_track();
+extern int resume_saved_session();
+extern int set_file_filters();
 extern int ask_open_name();
 extern int ask_save_name();
 extern int read_save_file();
@@ -44,7 +44,7 @@ extern int expand_file();
 extern int close_windows();
 extern int send_packet();
 extern int set_cursor();
-extern int FUN_0050a340();
+extern int send_save_choice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int _chdir();
 extern int _chdrive();
@@ -141,7 +141,7 @@ int save_or_load(int mode, int name)
             local_9 = 1;
         }
     }
-    FUN_004ad080(main_window, mode);
+    set_file_filters(main_window, mode);
     if (local_9 == 1) {
         switch (mode) {
         case 1:
@@ -270,12 +270,12 @@ int save_or_load(int mode, int name)
         close_windows();
         set_cursor(0x7f00);
         if (*(unsigned char *)session_type != 0) {
-            FUN_004a8720();
+            choose_track();
         }
         if (network_mode != 0 && network_player == 0) {
             send_packet(0x76, 0, 0xfe, 0, (int)session_type, 1);
         }
-        FUN_004accc0();
+        resume_saved_session();
         if (network_mode != 0 && network_mode == 2 && *(unsigned char *)session_type != 0 && two_cars_view_on != 0) {
             stop_race_clock();
         }
@@ -287,7 +287,7 @@ int save_or_load(int mode, int name)
     }
     if (mode == 1 || mode == 4 || mode == 0x80 || mode == 0) {
         if (network_mode != 0 && network_player == 0 && network_mode == 2 && the_result == 0 && local_9 != 0) {
-            FUN_0050a340(0xfe, 1, 0, 0);
+            send_save_choice(0xfe, 1, 0, 0);
         }
         restart_timers();
     }

@@ -6,7 +6,7 @@ extern int notice_stack[];
 extern int network_players[];
 void FUN_0050aac0();
 
-int FUN_0050a9b0(int param_1)
+int FUN_0050a9b0(int machine)
 {
     int unused_3;
     int this_result;
@@ -17,11 +17,11 @@ int FUN_0050a9b0(int param_1)
     return 1;
     if (notice_stack_count != 0) {
         the_queue = &notice_stack[(notice_stack_count - 1) * 7];
-        if (param_1 >= 0 && param_1 <= 3) {
-            if (the_queue[param_1 + 3] >= 1) {
-                the_queue[param_1 + 3]++;
+        if (machine >= 0 && machine <= 3) {
+            if (the_queue[machine + 3] >= 1) {
+                the_queue[machine + 3]++;
             }
-            if (the_queue[param_1 + 3] >= 0xa) {
+            if (the_queue[machine + 3] >= 0xa) {
                 FUN_0050aac0();
                 return 1;
             }

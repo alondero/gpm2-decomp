@@ -5,7 +5,7 @@ extern int panel_control;
 void close_panel();
 void sign_contract();
 
-void FUN_004289f0()
+void join_now_panel_action()
 {
     if (panel_control == 0) {
         close_panel(4);

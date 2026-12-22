@@ -16,8 +16,8 @@
 #undef strcat
 #undef strcpy
 
-extern unsigned char DAT_006dadf0;
-extern unsigned int DAT_006dc714;
+extern unsigned char game_path;
+extern unsigned int save_to_load;
 extern unsigned char game_folder;
 extern unsigned int game_drive;
 extern unsigned short DAT_0071525c;
@@ -38,13 +38,13 @@ int sprintf();
 int strcat();
 int strcpy();
 
-void FUN_004056c0(void)
+void find_game_folder(void)
 {
     unsigned short text [2];
     CHAR this_name [200];
 
     text[0] = DAT_0071525c;
-    if (DAT_006dc714 != 0) {
+    if (save_to_load != 0) {
         GetPrivateProfileStringA
             (s_GPM_PATHS_00715280, &DAT_00715278, s_c__gpm2_00715270, this_name, 200,
             s_GPM2MICP_INI_00715260);
@@ -52,14 +52,14 @@ void FUN_004056c0(void)
     }
     game_drive = _getdrive();
     _getdcwd(game_drive, &game_folder, 0x104);
-    strcpy(&DAT_006dadf0, &game_folder);
-    strcat(&DAT_006dadf0, (char *)text);
-    sprintf(this_name, s__stunnel1_wtd_0071528c, &DAT_006dadf0);
+    strcpy(&game_path, &game_folder);
+    strcat(&game_path, (char *)text);
+    sprintf(this_name, s__stunnel1_wtd_0071528c, &game_path);
     if (load_file(this_name, this_name, 0) == 0) {
         GetPrivateProfileStringA
-            (s_GPM_PATHS_007152bc, &DAT_007152b4, s_c__gpm2_007152ac, &DAT_006dadf0, 0x104,
+            (s_GPM_PATHS_007152bc, &DAT_007152b4, s_c__gpm2_007152ac, &game_path, 0x104,
             s_GPM2MICP_INI_0071529c);
-        strcat(&DAT_006dadf0, (char *)text);
+        strcat(&game_path, (char *)text);
     }
     return;
 }

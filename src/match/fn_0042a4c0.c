@@ -13,7 +13,7 @@ extern int shade_area();
 extern int show_area();
 extern int memcpy();
 
-void FUN_0042a4c0(int control, int redraw)
+void draw_formula_one_driver(int control, int redraw)
 {
     int the_buffer;
     int the_driver;

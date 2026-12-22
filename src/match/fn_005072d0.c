@@ -16,7 +16,7 @@ extern int log_list;
 extern int network_player;
 extern int link_event_handler;
 extern int link_packet_handler;
-extern int DAT_0057b2fa;
+extern int link_extra_handler;
 extern int main_window;
 extern int DAT_0071b958;
 extern int DAT_0071b95c;
@@ -97,8 +97,8 @@ void link_event(int event, int lparam)
         }
         return;
     case 5:
-        if (DAT_0057b2fa != 0) {
-            (*(int (*)())DAT_0057b2fa)(event, lparam_5 + 4, (int)&data);
+        if (link_extra_handler != 0) {
+            (*(int (*)())link_extra_handler)(event, lparam_5 + 4, (int)&data);
         }
         send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data);
         return;

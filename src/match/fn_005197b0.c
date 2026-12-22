@@ -34,7 +34,7 @@ extern int driver_name();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_005197b0(void)
+void draw_race_order_list(void)
 {
     int format;
     int local_26c_l;

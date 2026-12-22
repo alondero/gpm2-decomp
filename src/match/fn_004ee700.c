@@ -4,7 +4,7 @@
 __declspec(dllimport) int __stdcall GlobalAlloc(int, int);
 __declspec(dllimport) int __stdcall GlobalLock(int);
 
-int FUN_004ee700(int *out, int size)
+int allocate_movie_frame(int *out, int size)
 {
     int handle;
 

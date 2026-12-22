@@ -27,7 +27,7 @@ extern int page_subject;
 extern char staff_kind;
 int load_team_drivers_page(void);
 int show_letter_page(void);
-int FUN_00427330(int driver, unsigned int team, unsigned int seat, unsigned int param_4, unsigned char param_5, unsigned int param_6, unsigned int param_7);
+int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigned int salary, unsigned char races, unsigned int race_bonus, unsigned int param_7);
 int send_driver_teams(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int atoi();
@@ -49,7 +49,7 @@ void sign_contract(void)
     } frame;
 
     if (staff_kind == 8) {
-        frame.other_driver = FUN_00427330(page_choice_1, (int)player_team, page_choice_3,
+        frame.other_driver = put_driver_in_seat(page_choice_1, (int)player_team, page_choice_3,
             atol(&page_text + 0x32), atoi(&page_text + 0x64),
             atol(&page_text + 0x96), atol(&page_text + 0xc8));
         if (network_mode != 0) {

@@ -26,7 +26,7 @@ int open_acquire_technology_page(void);
 int newest_part(int team, int component);
 int send_news(unsigned int story, unsigned int subject, unsigned int other_subject);
 
-void FUN_00464030(void)
+void buy_technology_panel_action(void)
 {
     int the_title;
     int text;

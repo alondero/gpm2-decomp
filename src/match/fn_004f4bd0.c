@@ -13,14 +13,14 @@ extern int class_instance;
 extern int main_window;
 extern int current_window;
 extern int activate_window();
-extern int FUN_004f89e0();
-extern int FUN_0050a740();
+extern int find_window_place();
+extern int windows_has_new_shell();
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall GetVersion(void);
 __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
-int FUN_004f4bd0(int window, int kind, int place, int flags, int title, int draw)
+int create_window(int window, int kind, int place, int flags, int title, int draw)
 {
     int local_8;
     int local_12;
@@ -43,7 +43,7 @@ int FUN_004f4bd0(int window, int kind, int place, int flags, int title, int draw
     local_2 = 0xf0;
     local_1 = 0xf0;
     if (windows[window].handle == 0) {
-        local_12 = FUN_004f89e0(kind);
+        local_12 = find_window_place(kind);
         if (local_12 != -1) {
             local_18 = (int)(DAT_0058ab30 + local_12 * 0x14 + 4);
             local_5 = GetVersion();
@@ -65,7 +65,7 @@ int FUN_004f4bd0(int window, int kind, int place, int flags, int title, int draw
                 *(int *)(local_18 + 8) = *(int *)(place + 8);
                 *(int *)(local_18 + 0xc) = *(int *)(place + 0xc);
             }
-            if (FUN_0050a740() == 0) {
+            if (windows_has_new_shell() == 0) {
                 *(int *)(local_18 + 8) -= 4;
                 *(int *)(local_18 + 0xc) -= 2;
             }

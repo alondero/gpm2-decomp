@@ -8,9 +8,9 @@
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_006b4780[];
 extern short minimum_weight;
-char FUN_0051f8a0();
+char setup_is_extreme();
 
-int FUN_005111e0(int car)
+int setup_penalty(int car)
 {
     int the_first;
     unsigned char *this_row;
@@ -25,7 +25,7 @@ int FUN_005111e0(int car)
     if (teams[the_second].control != 1) {
         return 0;
     }
-    if (FUN_0051f8a0(car) == 1) {
+    if (setup_is_extreme(car) == 1) {
         return 0x1f4;
     }
     diff_2 = *(short *)(this_row + 0x74) - minimum_weight;

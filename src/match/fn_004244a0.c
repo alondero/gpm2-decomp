@@ -5,7 +5,7 @@
 
 int rand();
 
-void FUN_004244a0(unsigned int role, int person)
+void limit_unemployed_staff(unsigned int role, int person)
 {
     switch(role) {
     case 4:

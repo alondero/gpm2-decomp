@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5490.
 
-extern int DAT_005be7c0;
+extern int high_scores;
 int load_file();
-void FUN_004e54c0();
+void clear_high_scores();
 
-void FUN_004e5490()
+void load_high_scores()
 {
-    if (load_file("records.dat", &DAT_005be7c0, 0x3c2) == 0) {
-        FUN_004e54c0();
+    if (load_file("records.dat", &high_scores, 0x3c2) == 0) {
+        clear_high_scores();
     }
 }

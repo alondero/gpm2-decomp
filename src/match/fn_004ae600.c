@@ -19,10 +19,10 @@ extern char manufacturer_names[];
 extern char currency_choice[];
 extern char DAT_007191a8[];
 extern char manager_names[];
-extern int FUN_004adac0();
+extern int write_names();
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
-int FUN_004ae600(int file)
+int write_game(int file)
 {
     short the_buffer;
     short local_4;
@@ -81,7 +81,7 @@ int FUN_004ae600(int file)
         return 0;
     }
     the_count += 0x140;
-    FUN_004adac0(file, (int)manager_names, 0x10);
+    write_names(file, (int)manager_names, 0x10);
     for (local_4 = 0; local_4 < 0xe; local_4++) {
         if (_lwrite(file, (int)(&teams[local_4]), 1) == -1) {
             return 0;

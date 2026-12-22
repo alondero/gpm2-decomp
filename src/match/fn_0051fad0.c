@@ -4,7 +4,7 @@
 #include "testing.h"
 #include "team.h"
 
-extern short DAT_0066d250;
+extern short test_track;
 extern unsigned char player_team;
 int rand();
 void pick_test_teams(void);
@@ -17,7 +17,7 @@ void pick_test_teams(void)
     team = 0;
     count = 0;
     for (; team < 0xd && count < 4; team++) {
-        if (teams[team].home_circuit == DAT_0066d250 || ((rand() << 2) / 0x7fff) == 0) {
+        if (teams[team].home_circuit == test_track || ((rand() << 2) / 0x7fff) == 0) {
             if (teams[team].control == 0) {
                 test_results[count].team = team;
                 test_results[count].driver = 0;

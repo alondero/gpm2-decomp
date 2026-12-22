@@ -5,7 +5,7 @@
 
 unsigned int team_has_test_car(int team);
 
-void FUN_004d1570(int team)
+void reset_engine_test_laps(int team)
 {
     if (team_has_test_car(team) != 0) {
         teams[team].engine_test_laps = 200;

@@ -56,7 +56,7 @@ int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsign
 int show_page(unsigned int flags);
 int disable_control(int control);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
-int FUN_00480d60(void);
+int race_page_key(void);
 int follow_music_options(void);
 int draw_race_page(void);
 int FUN_00481810(int redraw);
@@ -72,7 +72,7 @@ int allow_windows(void);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int refresh_race_pages(void);
 int stop_waiting_cursor(void);
-int FUN_00517140(void);
+int show_hint_under_mouse(void);
 unsigned int car_is_running(int car);
 int rand();
 int sprintf();
@@ -101,8 +101,8 @@ void show_race_page(void)
         (&DAT_00645d12)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 10 + DAT_00638ba8);
     }
     follow_music_options();
-    open_page(draw_race_page, race_page_action, FUN_00480d60);
-    page_right_click = FUN_00517140;
+    open_page(draw_race_page, race_page_action, race_page_key);
+    page_right_click = show_hint_under_mouse;
     e = 0x167;
     add_control(0x19, &DAT_007187a0, e, f, 1, 0x70, 0, 1, 0x11);
     add_control(0x1c, &DAT_007187a4, e, the_right, 1, 0x6f, 0, 3, 0x11);

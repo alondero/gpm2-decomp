@@ -11,7 +11,7 @@ extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
 int draw_panel_title(int param_1);
-int FUN_00441e90(int engine, int redraw);
+int draw_choose_engine_row(int engine, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_choose_engine_panel(void)
@@ -28,6 +28,6 @@ void draw_choose_engine_panel(void)
     the_text = (int)&text_buffer;
     draw_text(the_text, panel_controls[2].left, 0x38, 0);
     for (i = 0; i < 0x10; i = i + 1) {
-        FUN_00441e90(i, 0);
+        draw_choose_engine_row(i, 0);
     }
 }

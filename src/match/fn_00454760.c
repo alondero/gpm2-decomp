@@ -9,7 +9,7 @@ extern short player_team;
 int draw_team_bar(int redraw);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_control(int control, unsigned int flags);
-int FUN_00454da0(unsigned int team);
+int internal_parts_cost(unsigned int team);
 int draw_component(int component);
 int draw_mechanics_bar(unsigned int x, unsigned int y, unsigned int redraw);
 int draw_chassis_weight(int team, int seat, int x, int y, int redraw);
@@ -24,7 +24,7 @@ void redraw_internal_part(int component, int redraw)
     int the_width;
     int the_local8;
 
-    the_dead = FUN_00454da0((int)player_team);
+    the_dead = internal_parts_cost((int)player_team);
     the_local8 = component + 5;
     if (component == 10) {
         the_local8 = the_local8 - 2;

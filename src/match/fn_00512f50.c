@@ -6,7 +6,7 @@ extern short race_message_shown;
 int strcpy();
 void show_race_message();
 
-void FUN_00512f50(char *text)
+void add_race_message(char *text)
 {
     int i;
 

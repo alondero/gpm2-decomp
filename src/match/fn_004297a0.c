@@ -13,7 +13,7 @@ int atoi();
 int atol();
 int memcpy();
 
-void FUN_004297a0(void)
+void sign_next_contract(void)
 {
     struct {
         char packet[2];

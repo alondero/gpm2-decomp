@@ -19,7 +19,7 @@ int sprintf();
 int strcat();
 int strcpy();
 
-char * FUN_00475480(char *text)
+char * race_of_month_text(char *text)
 {
     char *defaulttext_3;
     char *this_case3text;

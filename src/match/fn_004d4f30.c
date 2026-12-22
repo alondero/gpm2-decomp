@@ -9,7 +9,7 @@ int fill_area(int x, int y, int width, int height, int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int atoi();
 
-void FUN_004d4f30(void)
+void show_next_test_picture(void)
 {
     int the_width;
     unsigned int entered_4;

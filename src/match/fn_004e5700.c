@@ -3,13 +3,13 @@
 
 #include "team.h"
 
-int FUN_004e5330(int other_team);
+int add_high_score(int other_team);
 int rand();
 
-void FUN_004e5700(void)
+void add_random_high_score(void)
 {
     teams[0].position = (unsigned char)((rand() * 10) / 0x7fff);
     teams[0].points = (unsigned short)((rand() * 10) / 0x7fff);
     teams[0].season_wins = (unsigned char)((rand() * 10) / 0x7fff);
-    FUN_004e5330(0);
+    add_high_score(0);
 }

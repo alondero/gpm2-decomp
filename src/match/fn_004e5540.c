@@ -8,33 +8,33 @@
 #undef memmove
 #undef qsort
 
-extern char DAT_005be7c0;
-extern short DAT_005beb80;
+extern char high_scores;
+extern short high_score_count;
 extern char s_records_dat_0071abd4[];
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
-unsigned int FUN_004e5610();
+unsigned int compare_high_scores();
 int memmove();
 int qsort();
 
-void FUN_004e5540(int data)
+void insert_high_score(int data)
 {
     int index;
 
-    if ((int)(&DAT_005be7c0 + 0) + 0x384 != data) {
-        memmove((int)(&DAT_005be7c0 + 0) + 0x384, data, 0x3c);
+    if ((int)(&high_scores + 0) + 0x384 != data) {
+        memmove((int)(&high_scores + 0) + 0x384, data, 0x3c);
     }
-    qsort(&DAT_005be7c0, 0x10, 0x3c, FUN_004e5610);
-    data = (int)&DAT_005be7c0;
+    qsort(&high_scores, 0x10, 0x3c, compare_high_scores);
+    data = (int)&high_scores;
     for (index = 0; index < 0xf; index = index + 1) {
         if ((unsigned int)(unsigned char)*(char *)(data + 0x3a) != 0) {
             *(char *)(data + 0x3a) = 0;
-            if ((int)DAT_005beb80 < 0xf) {
-                ++DAT_005beb80;
+            if ((int)high_score_count < 0xf) {
+                ++high_score_count;
             }
         }
         else {
             data = data + 0x3c;
         }
     }
-    save_file(s_records_dat_0071abd4, &DAT_005be7c0, 0x3c2);
+    save_file(s_records_dat_0071abd4, &high_scores, 0x3c2);
 }

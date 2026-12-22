@@ -8,7 +8,7 @@ int send_file();
 int wait_for_network();
 int sprintf();
 
-void FUN_00411b80(int param_1)
+void send_saved_game(int param_1)
 {
     char name[200];
 

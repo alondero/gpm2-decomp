@@ -32,15 +32,15 @@ extern int find_commercial_manager();
 extern int show_message_box();
 extern int trim_name();
 extern int add_event();
-extern int FUN_004cbb90();
+extern int send_event();
 extern int FUN_004cce10();
-extern int FUN_004cd1d0();
+extern int start_staff_contract();
 extern int send_mail();
 extern int send_packet();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004c9e00(void)
+void reassign_staff(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -154,7 +154,7 @@ void FUN_004c9e00(void)
                 send_mail(_f.team, 0, 0xe, 7, teams[_f.team].engine_seasons, -1);
                 if (season_number != 9 || race_index != 0) {
                     add_event(0x13, _f.team, 1, -1);
-                    FUN_004cbb90(0x13, _f.team, 1, -1);
+                    send_event(0x13, _f.team, 1, -1);
                 }
             }
         }
@@ -237,16 +237,16 @@ void FUN_004c9e00(void)
     }
     for (_f.assistant = 0; _f.assistant < 0xd; _f.assistant++) {
         if (*(int *)(_f.local_670 + _f.assistant * 4) != -1 && *(int *)(_f.local_800 + _f.assistant * 4) >= 0 && *(int *)(_f.local_800 + _f.assistant * 4) < 0x20) {
-            FUN_004cd1d0(_f.assistant, 4, *(int *)(_f.local_800 + _f.assistant * 4));
+            start_staff_contract(_f.assistant, 4, *(int *)(_f.local_800 + _f.assistant * 4));
         }
         if (*(int *)(_f.local_498 + _f.assistant * 4) != -1 && *(int *)(_f.local_6a8 + _f.assistant * 4) >= 0 && *(int *)(_f.local_6a8 + _f.assistant * 4) < 0x20) {
-            FUN_004cd1d0(_f.assistant, 5, *(int *)(_f.local_6a8 + _f.assistant * 4));
+            start_staff_contract(_f.assistant, 5, *(int *)(_f.local_6a8 + _f.assistant * 4));
         }
         if (*(int *)(_f.local_634 + _f.assistant * 4) != -1 && *(int *)(_f.local_700 + _f.assistant * 4) >= 0 && *(int *)(_f.local_700 + _f.assistant * 4) < 0x20) {
-            FUN_004cd1d0(_f.assistant, 6, *(int *)(_f.local_700 + _f.assistant * 4));
+            start_staff_contract(_f.assistant, 6, *(int *)(_f.local_700 + _f.assistant * 4));
         }
         if (*(int *)(_f.local_7bc + _f.assistant * 4) != -1 && *(int *)(_f.local_5fc + _f.assistant * 4) >= 0 && *(int *)(_f.local_5fc + _f.assistant * 4) < 0x20) {
-            FUN_004cd1d0(_f.assistant, 7, *(int *)(_f.local_5fc + _f.assistant * 4));
+            start_staff_contract(_f.assistant, 7, *(int *)(_f.local_5fc + _f.assistant * 4));
         }
     }
     for (_f.team = 0; _f.team < 0xd; _f.team++) {
@@ -260,7 +260,7 @@ void FUN_004c9e00(void)
                 }
                 if (*(int *)(_f.local_800 + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(4, 0);
-                    FUN_004cd1d0(_f.team, 4, _f.local_7c8);
+                    start_staff_contract(_f.team, 4, _f.local_7c8);
                 }
             }
             if (*(int *)(_f.local_498 + _f.team * 4) != -1) {
@@ -272,7 +272,7 @@ void FUN_004c9e00(void)
                 }
                 if (*(int *)(_f.local_6a8 + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(5, 0);
-                    FUN_004cd1d0(_f.team, 5, _f.local_7c8);
+                    start_staff_contract(_f.team, 5, _f.local_7c8);
                 }
             }
             if (*(int *)(_f.local_634 + _f.team * 4) != -1) {
@@ -284,7 +284,7 @@ void FUN_004c9e00(void)
                 }
                 if (*(int *)(_f.local_700 + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(6, 0);
-                    FUN_004cd1d0(_f.team, 6, _f.local_7c8);
+                    start_staff_contract(_f.team, 6, _f.local_7c8);
                 }
             }
             if (*(int *)(_f.local_7bc + _f.team * 4) != -1) {
@@ -296,7 +296,7 @@ void FUN_004c9e00(void)
                 }
                 if (*(int *)(_f.local_5fc + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(7, 0);
-                    FUN_004cd1d0(_f.team, 7, _f.local_7c8);
+                    start_staff_contract(_f.team, 7, _f.local_7c8);
                 }
             }
         }

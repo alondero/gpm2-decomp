@@ -4,10 +4,10 @@
 #include "team.h"
 
 unsigned int copy_better_parts(int team, int other_team, int component);
-int FUN_00464cd0(int team, int other_team, int param_3);
+int part_worth_swapping(int team, int other_team, int component_to_skip);
 int rand();
 
-void FUN_004bbba0(void)
+void swap_computer_technology(void)
 {
     int the_other_team;
     int the_team;
@@ -39,7 +39,7 @@ void FUN_004bbba0(void)
                 }
             }
         } while (the_team == -1);
-        this_component = FUN_00464cd0(the_other_team, the_team, 0xffffffff);
+        this_component = part_worth_swapping(the_other_team, the_team, 0xffffffff);
         if (((this_component != -1) && (this_component != 10)) && (this_component != 0x12)) {
             copy_better_parts(the_team, the_other_team, this_component);
         }

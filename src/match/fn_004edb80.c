@@ -4,7 +4,7 @@
 extern int movie_picture;
 int memcpy();
 
-void FUN_004edb80(int buffer)
+void copy_movie_picture(int buffer)
 {
     memcpy(movie_picture, buffer, 0xfa00);
 }

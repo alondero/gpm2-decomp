@@ -19,7 +19,7 @@ int show_career_options_page(void);
 int FUN_0044c620();
 int save_or_load(int mode, char *name);
 unsigned int tell_players_leaving(void);
-int send_file(unsigned int param_1, LPCSTR name, unsigned char param_3);
+int send_file(unsigned int target, LPCSTR name, unsigned char param_3);
 int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
 int show_waiting_notice(void);
 int sprintf();

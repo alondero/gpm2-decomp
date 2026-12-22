@@ -16,7 +16,7 @@ extern short last_engine_capacity;
 extern char newest_legal_part;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
-extern int DAT_0069cf08;
+extern int changed_rules;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -141,7 +141,7 @@ void draw_rules_page(void)
                     draw_text(ccc, iii, y_4, 0);
                 }
                 text_colour = 0xdc;
-                if (((DAT_0069cf08 | 0) & dd) != 0) {
+                if (((changed_rules | 0) & dd) != 0) {
                     LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
                     text_3 = &text_buffer;
                     draw_text(text_3, fff, y_4, 0);
@@ -178,12 +178,12 @@ void draw_rules_page(void)
         sprintf(ccc, format_o, (int)minimum_weight);
         draw_text(ccc, iii, 0x6e, 0);
         text_colour = 0xdc;
-        if ((DAT_0069cf08 & 0x10000000) != 0) {
+        if ((changed_rules & 0x10000000) != 0) {
             LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
             hhh = &text_buffer;
             draw_text(hhh, fff, 0x6f, 0);
         }
-        if ((DAT_0069cf08 & 0x20000000) != 0) {
+        if ((changed_rules & 0x20000000) != 0) {
             LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
             eee = &text_buffer;
             draw_text(eee, fff, 0x5f, 0);
@@ -201,7 +201,7 @@ void draw_rules_page(void)
         for (jjj = 0; jjj < 9; jjj = jjj + 1) {
             text_colour = 0xb;
             mm = (unsigned int)banned_driver_aids & (1 << jjj);
-            gg = (unsigned int)((DAT_0069cf08 & 1 << jjj) != 0);
+            gg = (unsigned int)((changed_rules & 1 << jjj) != 0);
             draw_text((&research_line_names)[jjj], x_a, y_4, 0);
             if (mm != 0) {
                 LoadStringA(app_instance, 0x1054, &text_buffer, 0xff);
@@ -255,7 +255,7 @@ void draw_rules_page(void)
                     draw_text(ccc, iii, y_4, 0);
                 }
                 text_colour = 0xdc;
-                if (((DAT_0069cf08 | 0) & dd) != 0) {
+                if (((changed_rules | 0) & dd) != 0) {
                     LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
                     text_g = &text_buffer;
                     draw_text(text_g, fff, y_4, 0);

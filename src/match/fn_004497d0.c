@@ -13,8 +13,8 @@ int find_driver(unsigned int team, unsigned int seat);
 int shade_box(unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_004497d0(unsigned int team, unsigned int seat, unsigned int x, unsigned int y,
-    unsigned char param_5, int redraw)
+void draw_customise_seat(unsigned int team, unsigned int seat, unsigned int x, unsigned int y,
+    unsigned char colour, int redraw)
 {
     int the_saved;
     int this_result;
@@ -22,7 +22,7 @@ void FUN_004497d0(unsigned int team, unsigned int seat, unsigned int x, unsigned
 
     the_saved = (int)(char)text_colour;
     shade_box(x, y, 0x6a, 0xf, 0x700);
-    text_colour = param_5;
+    text_colour = colour;
     this_result = find_driver(team, seat) - 1;
     if (this_result == -1) {
         LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);

@@ -5,7 +5,7 @@
 
 extern short race_index;
 
-void FUN_0051fa20()
+void clear_test_benefits()
 {
     int team;
     int mask;
@@ -18,6 +18,6 @@ void FUN_0051fa20()
     }
     for (; team < 0xe; team++) {
         teams[team].test_benefits &= mask;
-        teams[team].field_0e2 = 0;
+        teams[team].test_went_wrong = 0;
     }
 }

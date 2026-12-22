@@ -19,7 +19,7 @@ extern int open_race_page();
 extern int resume_race_clock();
 extern int send_packet();
 extern int set_cursor();
-extern int FUN_00526450();
+extern int draw_view_car();
 extern int show_pick_focus_car_panel();
 extern int open_two_cars_page();
 extern int send_link_lobby_packet();
@@ -66,7 +66,7 @@ void tv_coverage_page_action(void)
             set_controls_on(active_control + 1, active_control + 1, 0, 1);
             draw_control(active_control, 0);
             draw_control(active_control + 1, 0);
-            FUN_00526450(1);
+            draw_view_car(1);
             break;
         case -3:
             view_follows_focus = 0;
@@ -74,7 +74,7 @@ void tv_coverage_page_action(void)
             set_controls_on(active_control, active_control, 1, 1);
             draw_control(active_control, 0);
             draw_control(active_control - 1, 0);
-            FUN_00526450(1);
+            draw_view_car(1);
             break;
         case -4:
             show_pick_focus_car_panel();

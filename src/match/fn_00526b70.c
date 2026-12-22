@@ -17,7 +17,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int car_number(int car);
 int sprintf();
 
-void FUN_00526b70(int param_1, int redraw)
+void draw_focus_car_row(int row, int redraw)
 {
     int columnbase_7;
     int this_carid;
@@ -26,22 +26,22 @@ void FUN_00526b70(int param_1, int redraw)
     char the_text[8];
     int i;
 
-    this_carid = (int)*(short *)(&DAT_00645fe6 + param_1 * 2);
-    if (param_1 >= 0xd) {
+    this_carid = (int)*(short *)(&DAT_00645fe6 + row * 2);
+    if (row >= 0xd) {
         i = 0xf0;
     }
     else {
         i = 0x23;
     }
-    if (param_1 >= 0xd) {
-        columnbase_7 = (param_1 - 0xd) * 0x10;
+    if (row >= 0xd) {
+        columnbase_7 = (row - 0xd) * 0x10;
     }
     else {
-        columnbase_7 = param_1 << 4;
+        columnbase_7 = row << 4;
     }
     j = columnbase_7 + 0x24;
     sprintf(the_text, &DAT_0071c4f0, car_number(this_carid));
-    if (DAT_00646048 == param_1) {
+    if (DAT_00646048 == row) {
         text_colour = 'd';
         shade_a = (int)(char)text_colour;
     }

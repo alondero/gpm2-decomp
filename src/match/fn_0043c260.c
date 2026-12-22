@@ -12,7 +12,7 @@ extern int active_control;
 extern short _DAT_00716254;
 int close_panel(unsigned char flags);
 int show_career_options_page(void);
-int FUN_0043c0e0(int param_1, int redraw);
+int draw_team_selection_row(int row, int redraw);
 int set_up_new_game(void);
 int restart_teams_panel(void);
 
@@ -45,8 +45,8 @@ void team_selection_panel_action(void)
         }
         page_choice_1 = the_value - 2;
         if (the_old != (page_choice_1 + 0)) {
-            FUN_0043c0e0(the_old, 1);
-            FUN_0043c0e0(page_choice_1, 1);
+            draw_team_selection_row(the_old, 1);
+            draw_team_selection_row(page_choice_1, 1);
         }
         break;
     }

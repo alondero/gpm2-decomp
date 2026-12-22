@@ -4,7 +4,7 @@
 int stop_link_play();
 int close_direct_play_session();
 
-void FUN_005080b0()
+void close_link_play()
 {
     close_direct_play_session();
     stop_link_play();

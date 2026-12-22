@@ -12,7 +12,7 @@ int sprintf();
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int handle, int item, int message, int wparam, int lparam);
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
-void FUN_00536b90(int handle)
+void list_machines(int handle)
 {
     char buf_2[128];
     int result_2;

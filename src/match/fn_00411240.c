@@ -3,7 +3,7 @@
 
 extern short DAT_0071615a[];
 
-int FUN_00411240(int param_1)
+int winning_team_points(int place)
 {
-    return DAT_0071615a[param_1];
+    return DAT_0071615a[place];
 }

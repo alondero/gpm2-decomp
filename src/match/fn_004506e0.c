@@ -11,7 +11,7 @@ int panel_control_under_mouse();
 int control_under_mouse();
 int release_control();
 
-void FUN_004506e0(void)
+void repeat_control(void)
 {
     if (message_box_state == 1) {
         release_control();

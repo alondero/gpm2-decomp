@@ -33,7 +33,7 @@ char *money_text(int amount);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 unsigned int change_price(unsigned int price, int percent, unsigned int step);
 unsigned int security_price(unsigned int supplier, int races);
-unsigned int FUN_004f2d90(unsigned int team, unsigned int param_2, int param_3);
+unsigned int security_contract_length_ok(unsigned int team, unsigned int param_2, int races);
 int send_staff_change(int team, int param_2, int param_3, int param_4);
 int atoi();
 int atol();
@@ -41,7 +41,7 @@ int sprintf();
 int strcat();
 int strchr();
 
-void FUN_004f4600(void)
+void agree_security_contract(void)
 {
     int this_format;
     int the_entered;
@@ -56,7 +56,7 @@ void FUN_004f4600(void)
 
     this_amount = 0;
     the_entered = atoi(&panel_text + 0xc8);
-    if (FUN_004f2d90((int)player_team, page_choice_2, the_entered) != 0) {
+    if (security_contract_length_ok((int)player_team, page_choice_2, the_entered) != 0) {
         if (teams[page_choice_1].security_adviser != 5) {
             this_amount = (unsigned int)teams[player_team].security_races_left *
                 teams[player_team].security_cost;

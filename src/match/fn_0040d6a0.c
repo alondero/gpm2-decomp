@@ -11,7 +11,7 @@ int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char co
 int fill_area(int x, int y, int width, int height, int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0040d6a0(int param_1)
+void draw_team_name_and_logo(int param_1)
 {
     fill_area(0x14, 0x19d, 200, 0x24, 0xb);
     draw_aligned_text(&team_names + (unsigned int)teams[player_team].name * 0x14, 0x19, 0x1a4,

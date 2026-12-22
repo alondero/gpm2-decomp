@@ -6,7 +6,7 @@ extern unsigned char DAT_005c9489;
 void draw_page_background();
 void draw_mail_message();
 
-void FUN_004de820()
+void draw_mail_from()
 {
     draw_page_background(0x1d);
     draw_mail_message(DAT_005c9489, DAT_005c9488);

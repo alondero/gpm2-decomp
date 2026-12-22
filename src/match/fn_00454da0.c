@@ -8,7 +8,7 @@ extern int page_choice_2;
 extern int page_choice_3;
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 
-int FUN_00454da0(unsigned int team)
+int internal_parts_cost(unsigned int team)
 {
     int the_save994;
     int this_sum;

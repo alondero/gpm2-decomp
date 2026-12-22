@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern char draw_driver_aids_page[];
-extern char DAT_00464030[];
+extern char buy_technology_panel_action[];
 extern char DAT_00475710[];
 extern unsigned char DAT_006909da;
 extern int page_draw;
@@ -35,7 +35,7 @@ extern int show_message();
 extern int enable_control();
 extern int FUN_00463ea0();
 extern int FUN_00464470();
-extern int FUN_004644d0();
+extern int ask_for_technology();
 extern int book_payment();
 extern int technology_cost();
 extern int prefixed_money_text();
@@ -69,7 +69,7 @@ void acquire_part_panel_action(void)
         }
         if (DAT_006909da == 1) {
             show_panel(0);
-            FUN_004644d0();
+            ask_for_technology();
             return;
         }
         if (FUN_00464470(player_team, page_choice_1, page_choice_3) == 1) {
@@ -95,7 +95,7 @@ void acquire_part_panel_action(void)
             panel_controls[0].key = 0x6e;
             enable_control(0, 1);
             enable_control(1, 1);
-            panel_handler = (int)DAT_00464030;
+            panel_handler = (int)buy_technology_panel_action;
             refresh_panel();
         }
         else {

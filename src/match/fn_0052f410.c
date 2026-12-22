@@ -24,23 +24,23 @@ extern int main_window;
 extern int app_instance;
 unsigned char * driver_name(int driver);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-unsigned int FUN_0044d6d0(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
+unsigned int show_message_over_race(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int trim_name(int name, int trimmed);
 int update_race_panel(unsigned int mask, unsigned int now);
-int FUN_00484bc0(int car);
+int set_pit_lap_fields(int car);
 int start_race_clock(void);
 int send_car_out(unsigned int seat, int team);
 int restore_area(int x, int y, int width, int height);
 int refresh_windows(void);
 int store_window(int window, unsigned int handle);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-unsigned int FUN_0052fb30(int car, UINT string_id);
+unsigned int car_passes_check(int car, UINT string_id);
 int send_plain_race_text(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 int sprintf();
 int strcpy();
 
-void FUN_0052f410(void)
+void send_watched_car_out(void)
 {
     struct {
         int title;
@@ -63,7 +63,7 @@ void FUN_0052f410(void)
         send_packet(0x39, 0, 0xfc, 0, &frame.first, 2);  }
     else {
         if (session_type != 5) {
-            if ((session_type == 2) && (FUN_0052fb30((int)focus_car, 0x3b6e) == 0)) {
+            if ((session_type == 2) && (car_passes_check((int)focus_car, 0x3b6e) == 0)) {
                 return;
             }
             if ((cars[focus_car].state == 0x87) ||
@@ -99,7 +99,7 @@ void FUN_0052f410(void)
                 else {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
                     frame.title = (int)&title_buffer;
-                    FUN_0044d6d0(main_window, frame.text, frame.title, 0);
+                    show_message_over_race(main_window, frame.text, frame.title, 0);
                 }
             }
             else if ((cars[focus_car].state == 0x8d) &&
@@ -133,7 +133,7 @@ void FUN_0052f410(void)
                 if ((network_mode != 0) && (network_player == 0)) {
                     send_race_action(0, 0, 0x74, (int)focus_car, 0);
                 }
-                FUN_00484bc0((int)focus_car);
+                set_pit_lap_fields((int)focus_car);
                 update_race_panel(0x80, 1);
                 store_window(0, main_window);
                 start_race_clock();

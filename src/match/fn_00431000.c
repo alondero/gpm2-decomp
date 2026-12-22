@@ -5,7 +5,7 @@
 #include "driver.h"
 #include "team.h"
 
-void FUN_00431000(void)
+void reset_morale(void)
 {
     int value_2;
     int the_row;

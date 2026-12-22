@@ -5,7 +5,7 @@ extern char text_buffer[];
 extern int app_instance;
 extern int draw_panel_text();
 extern int draw_page_background();
-extern int FUN_0041ac80();
+extern int draw_injured_driver_rows();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_injured_drivers_page(void)
@@ -51,5 +51,5 @@ void draw_injured_drivers_page(void)
     LoadStringA(app_instance, string_id_8, (int)text_buffer, 0xff);
     text_5 = (int)text_buffer;
     draw_panel_text(text_5, 0x154, y, 0, 0x64);
-    FUN_0041ac80(0, 0);
+    draw_injured_driver_rows(0, 0);
 }

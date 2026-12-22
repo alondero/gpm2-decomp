@@ -1,26 +1,26 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f3660.
 
-extern unsigned int DAT_005b0220;
-int FUN_004f0ca0(int redraw);
-int FUN_004f1a20(int redraw);
-int FUN_004f1e20(int redraw);
-int FUN_004f2c30(int redraw);
+extern unsigned int supplier_kind;
+int draw_tyre_price(int redraw);
+int draw_fuel_price(int redraw);
+int draw_spares_price(int redraw);
+int draw_security_price(int redraw);
 
-void FUN_004f3660(unsigned int redraw)
+void draw_approximate_price(unsigned int redraw)
 {
-    switch(DAT_005b0220) {
+    switch(supplier_kind) {
     case 1:
-        FUN_004f0ca0(redraw);
+        draw_tyre_price(redraw);
         break;
     case 2:
-        FUN_004f1a20(redraw);
+        draw_fuel_price(redraw);
         break;
     case 3:
-        FUN_004f1e20(redraw);
+        draw_spares_price(redraw);
         break;
     case 4:
-        FUN_004f2c30(redraw);
+        draw_security_price(redraw);
         break;
     }
 }

@@ -6,7 +6,7 @@
 
 extern unsigned int DAT_006e86a0;
 
-void FUN_004081c0(void)
+void unlock_buffers(void)
 {
     int i;
 

@@ -8,7 +8,7 @@
 extern short qualifying_count;
 extern int time_is_faster();
 
-void FUN_004877e0(void)
+void set_grid_from_qualifying(void)
 {
     int this_car;
     int this_other_car;

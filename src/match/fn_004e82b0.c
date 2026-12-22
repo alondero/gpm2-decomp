@@ -4,7 +4,7 @@
 extern unsigned char DAT_005b7980;
 int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 
-void FUN_004e82b0(void)
+void add_every_story(void)
 {
     int story;
 

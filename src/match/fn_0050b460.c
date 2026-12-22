@@ -26,7 +26,7 @@ int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
 int fill_area(int x, int y, int width, int height, int colour);
 int fade_to_black(code *callback);
-int FUN_0050b630(char *text, int x, unsigned int y);
+int draw_big_letters(char *text, int x, unsigned int y);
 int strcpy();
 
 void draw_start_lights_page(void)
@@ -62,14 +62,14 @@ void draw_start_lights_page(void)
     save_screen();
     page_background = 0xff;
     text_colour = 0xb;
-    FUN_0050b630(current_track.name, j, first_y_2);
+    draw_big_letters(current_track.name, j, first_y_2);
     strcpy(this_text, &DAT_0071becc);
     the_string_id = (unsigned int)session_type * 3 + 0x912;
     for (step_a = 0; step_a < 2; step_a = step_a + 1) {
         i = i + 0x1a;
         LoadStringA(app_instance, the_string_id++, &text_buffer, 0xff);
         format_2 = (int)&text_buffer;
-        FUN_0050b630(format_2, j, i);
+        draw_big_letters(format_2, j, i);
     }
     fill_area(j, i + 0x16, 0x14, 0x14, 0xb);
     draw_picture(target_weather + 0x4e, j, i + 0x16, 0x14, 0x14, icon_bar_pictures);

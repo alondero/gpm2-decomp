@@ -5,12 +5,12 @@ extern char DAT_0054ccb0[];
 extern char short_team_names[];
 int strcmp();
 
-int FUN_00535fb0(int param_1)
+int team_of_machine(int machine)
 {
     int i;
 
     for (i = 0; i < 0xd; i++) {
-        if (strcmp((char *)&((short *)DAT_0054ccb0)[param_1 * 35] + 0x18, &short_team_names[i * 10]) == 0) {
+        if (strcmp((char *)&((short *)DAT_0054ccb0)[machine * 35] + 0x18, &short_team_names[i * 10]) == 0) {
             return i;
         }
     }

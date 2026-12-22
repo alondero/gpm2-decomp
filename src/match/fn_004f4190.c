@@ -31,7 +31,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 char *money_text(int amount);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
-unsigned int FUN_004f09e0(unsigned int team, unsigned int param_2, int param_3);
+unsigned int spares_contract_length_ok(unsigned int team, unsigned int param_2, int races);
 unsigned int change_price(unsigned int price, int percent, unsigned int step);
 unsigned int spares_price(int supplier, int races);
 int send_staff_change(int team, int param_2, int param_3, int param_4);
@@ -41,7 +41,7 @@ int sprintf();
 int strcat();
 int strchr();
 
-void FUN_004f4190(void)
+void agree_spares_contract(void)
 {
     int this_format;
     int the_entered;
@@ -56,7 +56,7 @@ void FUN_004f4190(void)
 
     this_amount = 0;
     the_entered = atoi(&panel_text + 0xc8);
-    if (FUN_004f09e0((int)player_team, page_choice_2, the_entered) != 0) {
+    if (spares_contract_length_ok((int)player_team, page_choice_2, the_entered) != 0) {
         if (teams[page_choice_1].parts_supplier != 5) {
             this_amount = (unsigned int)teams[page_choice_1].parts_races_left *
                 teams[page_choice_1].parts_cost;

@@ -3,14 +3,14 @@
 
 extern int panel_control;
 void close_panel();
-void FUN_0041d550();
+void set_salary_fields();
 
-void FUN_00428180()
+void salary_panel_action()
 {
     close_panel(0);
     if (panel_control == 0) {
-        FUN_0041d550(1);
+        set_salary_fields(1);
     } else {
-        FUN_0041d550(0);
+        set_salary_fields(0);
     }
 }

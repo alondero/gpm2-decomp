@@ -7,7 +7,7 @@ extern int palette;
 extern int DAT_00715058;
 int set_system_colours();
 
-void FUN_00402d00(void)
+void use_test_palette(void)
 {
     int d;
     PALETTEENTRY pe[256];

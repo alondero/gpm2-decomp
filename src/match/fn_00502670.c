@@ -15,10 +15,10 @@ extern char ui_mode;
 extern int main_window;
 extern int app_instance;
 extern int show_main_page();
-extern int FUN_0041f930();
+extern int open_offer_after_transfer();
 extern int show_message();
 extern int show_sponsor_zones_page();
-extern int FUN_004a3e30();
+extern int stop_go_to_race_timer();
 extern int show_race_announcement_page();
 extern int close_waiting_notice();
 extern int stop_notice_timer();
@@ -80,7 +80,7 @@ void finish_network_transfer(int transfer)
             return;
         case 0x47:
             close_waiting_notice();
-            FUN_0041f930(local_2 == 0 ? 0 : 1);
+            open_offer_after_transfer(local_2 == 0 ? 0 : 1);
             return;
         case 0x4d:
             close_waiting_notice();
@@ -88,7 +88,7 @@ void finish_network_transfer(int transfer)
             return;
         case 0x32:
             close_waiting_notice();
-            FUN_004a3e30();
+            stop_go_to_race_timer();
             if (local_2 != 0) {
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
                 text_4 = (int)text_buffer;

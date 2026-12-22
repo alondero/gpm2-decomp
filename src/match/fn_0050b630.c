@@ -6,7 +6,7 @@ extern int draw_picture();
 extern int upper_case();
 extern int strcpy();
 
-void FUN_0050b630(int text, int x, int y)
+void draw_big_letters(int text, int x, int y)
 {
     char the_text[40];
     char the_picture;

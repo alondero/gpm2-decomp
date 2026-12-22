@@ -12,12 +12,12 @@ extern int report_car_incident();
 extern int car_number();
 extern int rand();
 
-int FUN_0049d3a0(int param_1, int car)
+int tyre_wear(int compound, int car)
 {
     int tyre_pressure_2;
     int the_result;
 
-    switch (param_1) {
+    switch (compound) {
     case 6:
         the_result = 1;
         if (weather_now == 0) {

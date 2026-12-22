@@ -56,5 +56,5 @@ void restore_window(int window)
     memcpy((int)&page_controls[0], (int)(windows[window].controls), 0x2f80);
     memcpy((int)&DAT_00692f30, (int)(windows[window].field_2fdc), 0x32);
     memcpy((int)&page_text, (int)(windows[window].text), 0x251c);
-    toolbar_pictures = windows[window].field_552a;
+    toolbar_pictures = windows[window].toolbar_pictures;
 }

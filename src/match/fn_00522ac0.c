@@ -16,7 +16,7 @@ extern int strchr();
 extern int strcpy();
 struct block_12 { char bytes[12]; };
 
-int FUN_00522ac0(int car, int other_car, int text, int param_4)
+int gap_text(int car, int other_car, int text, int flags)
 {
 #pragma pack(push, 1)
     struct {
@@ -51,7 +51,7 @@ int FUN_00522ac0(int car, int other_car, int text, int param_4)
         }
     }
     else {
-        if ((param_4 & 1) != 0) {
+        if ((flags & 1) != 0) {
             if (_f.local_1 != 0 && other_car != car) {
                 strcpy(text, (int)DAT_0071c320);
             }

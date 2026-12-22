@@ -24,7 +24,7 @@ extern char s__talk_4_wav__00717030[];
 extern char s_dumgame_pcx_00717000[];
 extern char s_talk_1_wav_0071700c[];
 int __stdcall DragAcceptFiles(int, int);
-int FUN_00401350(void);
+int load_command_line_save(void);
 int FUN_0040d7b0(void);
 int load_backdrop(char *name, unsigned int flags);
 int load_icon_bar(void);
@@ -46,7 +46,7 @@ unsigned int tell_players_leaving(void);
 int close_notice(void);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int release_input(void);
-int FUN_0050aba0(void);
+int clear_waiting_cursor(void);
 int set_window_title(int mode);
 int strcat();
 int strcpy();
@@ -71,7 +71,7 @@ void show_career_options_page(void)
     new_game_is_open = 1;
     stop_time_limit();
     close_windows();
-    FUN_0050aba0();
+    clear_waiting_cursor();
     release_input();
     _DAT_00716256 = 0;
     unsaved_changes = 0;
@@ -84,7 +84,7 @@ void show_career_options_page(void)
     set_cursor(0x7f00);
     DragAcceptFiles(main_window, 1);
     load_backdrop(s_dumgame_pcx_00717000, 0x104);
-    if (FUN_00401350() != 0) {
+    if (load_command_line_save() != 0) {
     }
     else {
         load_backdrop(&main_picture_file, 4);

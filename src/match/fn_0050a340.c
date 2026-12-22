@@ -4,14 +4,14 @@
 extern int network_mode;
 void send_packet();
 
-void FUN_0050a340(int target, int param_2, int param_3, int param_4)
+void send_save_choice(int target, int first, int second, int third)
 {
     int data[3];
 
     if (network_mode != 0) {
-        data[0] = param_2;
-        data[1] = param_3;
-        data[2] = param_4;
+        data[0] = first;
+        data[1] = second;
+        data[2] = third;
         send_packet(0x60, 0, target, 0, data, 0xc);
     }
 }

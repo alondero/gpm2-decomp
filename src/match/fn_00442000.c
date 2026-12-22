@@ -12,7 +12,7 @@ extern int app_instance;
 extern int panel_control;
 extern int show_panel();
 extern int close_panel();
-extern int FUN_00441e90();
+extern int draw_choose_engine_row();
 extern int return_to_teams_panel();
 extern int show_message();
 extern int count_engine_teams();
@@ -54,8 +54,8 @@ void choose_engine_panel_action(void)
         engine_index = *(int *)DAT_0069c8c8;
         *(int *)DAT_0069c8c8 = panel_control - 2;
         if (engine_index != *(int *)DAT_0069c8c8) {
-            FUN_00441e90(engine_index, 1);
-            FUN_00441e90(*(int *)DAT_0069c8c8, 1);
+            draw_choose_engine_row(engine_index, 1);
+            draw_choose_engine_row(*(int *)DAT_0069c8c8, 1);
         }
         return;
     }

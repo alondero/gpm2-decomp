@@ -15,7 +15,7 @@ int __stdcall WinGCreateBitmap(int, int, int);
 int __stdcall WinGCreateDC(void);
 int __stdcall WinGRecommendDIBFormat(int);
 
-HDC FUN_004ee8a0(unsigned int param_1, int param_2)
+HDC create_movie_dc(unsigned int width, int height)
 {
     unsigned char this_bitmap_info[0x428];
     HGDIOBJ j;
@@ -25,8 +25,8 @@ HDC FUN_004ee8a0(unsigned int param_1, int param_2)
     if (WinGRecommendDIBFormat(this_bitmap_info) == 0) {
         return (HDC)0x0;
     }
-    *(int *)(this_bitmap_info + 8) = -param_2;
-    *(unsigned int *)(this_bitmap_info + 4) = param_1;
+    *(int *)(this_bitmap_info + 8) = -height;
+    *(unsigned int *)(this_bitmap_info + 4) = width;
     dc_2 = (HDC)WinGCreateDC();
     if (dc_2 != (HDC)0x0) {
         j = (HGDIOBJ)WinGCreateBitmap(dc_2, this_bitmap_info, local_2);

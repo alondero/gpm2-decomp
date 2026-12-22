@@ -4,7 +4,7 @@
 #include "team.h"
 
 struct block_8 { char bytes[8]; };
-extern struct block_8 FUN_004c2d30();
+extern struct block_8 work_on_line();
 
 int technology_cost(int team, int line)
 {
@@ -52,7 +52,7 @@ int technology_cost(int team, int line)
     local_4c_p = 0x32;
     local_48_b = 0xa;
     local_44_b = 0x19;
-    *(struct block_8 *)local_10_f = FUN_004c2d30(team, line);
+    *(struct block_8 *)local_10_f = work_on_line(team, line);
     local_3c_p = *(short *)local_10_f + 1;
     local_4_l = local_c_g + 1;
     local_14_b = *(short *)((local_10_f + 2)) + 1;

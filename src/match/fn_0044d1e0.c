@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d1e0.
 
-extern int DAT_005487d8;
+extern int session_details;
 extern char link_choice[];
 extern char network_player;
 extern int DAT_0069c8b4;
@@ -10,7 +10,7 @@ extern int run_timer();
 extern int show_career_options_page();
 extern int list_link_teams();
 extern int centre_window();
-extern int FUN_00538260();
+extern int read_session_details();
 extern int stop_link_play();
 extern int close_direct_play_session();
 extern int send_link_packet();
@@ -21,7 +21,7 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int strcpy();
 extern int strlen();
 
-int __stdcall FUN_0044d1e0(int handle, int param_2, int timer, int param_4)
+int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -43,12 +43,12 @@ int __stdcall FUN_0044d1e0(int handle, int param_2, int timer, int param_4)
         _f.local_14 = GetDlgItem(handle, 0x3f5);
         list_link_teams(_f.local_14);
         _f.local_14 = GetDlgItem(handle, 0x3f7);
-        _f.local_8 = FUN_00538260();
+        _f.local_8 = read_session_details();
         if (_f.local_8 >= 0) {
-            SetWindowTextA(_f.local_14, *(int *)(DAT_005487d8 + 0x30));
+            SetWindowTextA(_f.local_14, *(int *)(session_details + 0x30));
         }
         _f.length = strlen("GPM2 - ");
-        strcpy((int)(link_choice + 0xfc), *(int *)(DAT_005487d8 + 0x30) + _f.length);
+        strcpy((int)(link_choice + 0xfc), *(int *)(session_details + 0x30) + _f.length);
         return 1;
     case 0x113:
         run_timer(timer);

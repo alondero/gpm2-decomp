@@ -7,7 +7,7 @@
 extern int wing_reference_angle();
 extern int rand();
 
-void FUN_004bba90(void)
+void set_computer_wings(void)
 {
     int the_part;
     int local_8;

@@ -1,47 +1,47 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ed9a0.
 
-extern int DAT_005b04b0;
-extern int DAT_005b08d0;
-extern int DAT_005b08d4;
-extern int FUN_004ee560();
-extern int FUN_004ee590();
-extern int FUN_004ee650(int, int, short, int);
+extern int movie_x;
+extern int movie_width;
+extern int movie_y;
+extern int set_movie_pixel();
+extern int copy_movie_pixels();
+extern int repeat_movie_pair(int, int, short, int);
 
-void FUN_004ed9a0(int param_1)
+void draw_movie_word_changes(int pixels)
 {
-    int local_8;
+    int y_2;
     int x;
     int y;
-    int local_12;
+    int x_2;
     int pixels_2;
     short local_1;
     int the_count;
     int the_pixels;
 
-    local_8 = DAT_005b08d0 + DAT_005b04b0 - 1;
-    pixels_2 = param_1;
+    y_2 = movie_width + movie_x - 1;
+    pixels_2 = pixels;
     local_1 = *(short *)(pixels_2);
     pixels_2 += 2;
-    y = DAT_005b08d4;
+    y = movie_y;
     goto LAB_004ed9e6;
 LAB_004ed9d9:
     ;
-    y -= (short)local_12;
+    y -= (short)x_2;
 LAB_004ed9e6:
     ;
-    *(short *)&local_12 = *(short *)(pixels_2);
+    *(short *)&x_2 = *(short *)(pixels_2);
     pixels_2 += 2;
-    if ((short)local_12 >= 0) {
+    if ((short)x_2 >= 0) {
     }
     else {
-        if (((unsigned short)local_12 & 0x4000) != 0) {
+        if (((unsigned short)x_2 & 0x4000) != 0) {
             goto LAB_004ed9d9;
         }
-        FUN_004ee560((short)local_12, local_8, y);
-        *(short *)&local_12 = *(short *)(pixels_2);
+        set_movie_pixel((short)x_2, y_2, y);
+        *(short *)&x_2 = *(short *)(pixels_2);
         pixels_2 += 2;
-        if ((short)local_12 == 0) {
+        if ((short)x_2 == 0) {
             y++;
             local_1--;
             if (local_1 > 0) {
@@ -50,7 +50,7 @@ LAB_004ed9e6:
             goto LAB_004edb50;
         }
     }
-    x = DAT_005b04b0;
+    x = movie_x;
 LAB_004eda6f:
     ;
     x += *(unsigned char *)(pixels_2);
@@ -58,11 +58,11 @@ LAB_004eda6f:
     the_count = *(char *)(pixels_2);
     pixels_2++;
     if ((the_count += the_count) >= 0) {
-        FUN_004ee590(x, y, pixels_2, the_count);
+        copy_movie_pixels(x, y, pixels_2, the_count);
         x += the_count;
         pixels_2 += the_count;
-        (*(short *)&local_12)--;
-        if ((short)local_12 != 0) {
+        (*(short *)&x_2)--;
+        if ((short)x_2 != 0) {
             goto LAB_004eda6f;
         }
         y++;
@@ -75,10 +75,10 @@ LAB_004eda6f:
         the_count = -the_count;
         the_pixels = pixels_2;
         pixels_2 += 2;
-        FUN_004ee650(x, y, *(short *)(the_pixels), the_count >> 1);
+        repeat_movie_pair(x, y, *(short *)(the_pixels), the_count >> 1);
         x += the_count;
-        (*(short *)&local_12)--;
-        if ((short)local_12 != 0) {
+        (*(short *)&x_2)--;
+        if ((short)x_2 != 0) {
             goto LAB_004eda6f;
         }
         y++;

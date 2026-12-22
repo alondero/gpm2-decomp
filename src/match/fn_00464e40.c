@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00464e40.
 
-unsigned int FUN_00464eb0(int team, int seat);
+unsigned int car_has_no_parts(int team, int seat);
 
-unsigned int FUN_00464e40(unsigned int team)
+unsigned int team_has_no_parts(unsigned int team)
 {
-    if ((FUN_00464eb0(team, 0)) && (FUN_00464eb0(team, 1)) && (FUN_00464eb0(team, 2))) {
+    if ((car_has_no_parts(team, 0)) && (car_has_no_parts(team, 1)) && (car_has_no_parts(team, 2))) {
         return 1;
     }
     else {

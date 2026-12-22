@@ -3,7 +3,7 @@
 
 #include "window.h"
 
-int FUN_004f5e30(int handle)
+int window_with_handle(int handle)
 {
     int window;
 

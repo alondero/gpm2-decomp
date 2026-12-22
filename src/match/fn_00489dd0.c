@@ -8,7 +8,7 @@ extern unsigned short focus_car;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern unsigned short cars_on_track;
-int FUN_0048a090(unsigned char car);
+int put_car_in_garage(unsigned char car);
 int team_car(int seat, int team);
 
 void FUN_00489dd0(int seat, int team)
@@ -38,7 +38,7 @@ void FUN_00489dd0(int seat, int team)
     }
     ++cars_on_track;
     if ((cars[this_result].state == 0x87) || ((race_flags & 8) != 0)) {
-        FUN_0048a090(this_result);
+        put_car_in_garage(this_result);
     }
     if (session_type == 1) {
         cars[this_result].pit_lap[0] = 0x12;

@@ -10,7 +10,7 @@
 extern unsigned char session_type;
 int car_in_place(int place);
 
-void FUN_00523930(int car)
+void set_car_speed(int car)
 {
     unsigned int the_gear;
     char *the_curve;
@@ -20,7 +20,7 @@ void FUN_00523930(int car)
     the_curve = chassis[cars[car].team][(unsigned int)cars[car].seat].part;
     this_target = (int)course.points[(int)cars[car].track_position >> 1].speed;
     if (cars[car].braking == 1) {
-        this_target = this_target - cars[car].field_5a2;
+        this_target = this_target - cars[car].brake_slowdown;
     }
     if (((session_type == 5) && (cars[car].laps_since_pit <= 1)) &&
         (cars[car].track_position < course.point_count >> 1)) {

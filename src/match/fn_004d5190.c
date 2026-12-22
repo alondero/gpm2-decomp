@@ -10,7 +10,7 @@ int atoi(char *);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void FUN_004d5190(int dialog, int index)
+void read_driver_fields(int dialog, int index)
 {
     char this_text[100];
     int this_length;
@@ -56,5 +56,5 @@ void FUN_004d5190(int dialog, int index)
     the_control = GetDlgItem(dialog, 0x3ea);
     this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
     this_text[this_length] = 0;
-    drivers[index].field_65 = atoi(this_text);
+    drivers[index].fame = atoi(this_text);
 }

@@ -19,7 +19,7 @@ int send_driver_teams(void);
 int find_driver(unsigned int team, unsigned int seat);
 int show_page_busy(int flags);
 int show_page(int flags);
-int FUN_005022a0(int param_1, int param_2, int param_3);
+int send_three_numbers(int first, int second, int third);
 
 void driver_new_role_panel_action(void)
 {
@@ -74,8 +74,8 @@ void driver_new_role_panel_action(void)
                 if (network_player != 0) {
                 }
             }
-            FUN_005022a0(first, 0xb, 1);
-            FUN_005022a0(second, 0xb, 0xffffffff);
+            send_three_numbers(first, 0xb, 1);
+            send_three_numbers(second, 0xb, 0xffffffff);
             send_driver_teams();
             show_page_busy(0);
         }

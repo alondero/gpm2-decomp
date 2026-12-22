@@ -4,8 +4,8 @@
 extern int glyph_index;
 extern int draw_horizontal_line();
 extern int draw_vertical_line();
-extern int FUN_00405410();
-extern int FUN_004054a0();
+extern int draw_shallow_line();
+extern int draw_steep_line();
 
 void draw_line(int left, int top, int right, int bottom, int colour)
 {
@@ -44,19 +44,19 @@ void draw_line(int left, int top, int right, int bottom, int colour)
             this_height = bottom - top;
             if (the_width > 0) {
                 if (this_height < the_width) {
-                    FUN_00405410(left, top, the_width, this_height, 1);
+                    draw_shallow_line(left, top, the_width, this_height, 1);
                 }
                 else {
-                    FUN_004054a0(left, top, the_width, this_height, 1);
+                    draw_steep_line(left, top, the_width, this_height, 1);
                 }
             }
             else {
                 the_width = -the_width;
                 if (this_height < the_width) {
-                    FUN_00405410(left, top, the_width, this_height, -1);
+                    draw_shallow_line(left, top, the_width, this_height, -1);
                 }
                 else {
-                    FUN_004054a0(left, top, the_width, this_height, -1);
+                    draw_steep_line(left, top, the_width, this_height, -1);
                 }
             }
         }

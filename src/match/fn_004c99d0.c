@@ -9,10 +9,10 @@ extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
 extern int find_commercial_manager();
-extern int FUN_004c9d00();
+extern int order_computer_teams();
 extern int rand();
 
-void FUN_004c99d0(void)
+void give_computer_assistants(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -25,7 +25,7 @@ void FUN_004c99d0(void)
         int local_50;
         unsigned char team;
         char pad_1[3];
-        int local_48;
+        int teams;
         int local_44;
         int assistant;
         char local_3c;
@@ -50,7 +50,7 @@ void FUN_004c99d0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_48 = (int)_f.local_2c;
+    _f.teams = (int)_f.local_2c;
     _f.local_3c = 3;
     _f.local_3b = 4;
     _f.local_3a = 0xff;
@@ -60,10 +60,10 @@ void FUN_004c99d0(void)
     _f.local_36 = 0xff;
     _f.local_35 = 0xff;
     _f.local_34 = 0xff;
-    _f.local_10 = FUN_004c9d00(_f.local_48);
+    _f.local_10 = order_computer_teams(_f.teams);
     for (_f.i = 0; _f.i <= _f.local_10; _f.i++) {
-        _f.team = *(char *)(_f.local_48);
-        _f.local_48++;
+        _f.team = *(char *)(_f.teams);
+        _f.teams++;
         if (_f.i < 3) {
             _f.local_4 = 0x1e;
             _f.local_18 = 4;

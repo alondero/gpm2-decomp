@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x0046ef50.
 
 extern short player_team;
-void FUN_0046eeb0(int team);
-int FUN_0046eef0(int team);
-void FUN_0046ef20(int team, char param_2);
+void clear_team_car_reports(int team);
+int car_reports_shown_for(int team);
+void set_car_reports_shown_for(int team, char kind);
 
-void FUN_0046ef50(unsigned int team, int param_2)
+void clear_old_car_reports(unsigned int team, int kind)
 {
-    if (FUN_0046eef0((int)player_team) != param_2) {
-        FUN_0046eeb0(team, 0);
-        FUN_0046eeb0(team, 1);
-        FUN_0046eeb0(team, 2);
-        FUN_0046ef20((int)player_team, param_2);
+    if (car_reports_shown_for((int)player_team) != kind) {
+        clear_team_car_reports(team, 0);
+        clear_team_car_reports(team, 1);
+        clear_team_car_reports(team, 2);
+        set_car_reports_shown_for((int)player_team, kind);
     }
 }

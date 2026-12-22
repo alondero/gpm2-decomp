@@ -17,7 +17,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_004daca0(int team)
+void draw_doctor_mail(int team)
 {
     int text_3;
     int text_2;

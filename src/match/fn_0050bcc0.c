@@ -5,7 +5,7 @@ extern int network_mode;
 extern short race_ticks;
 extern short DAT_0066de62;
 extern unsigned char DAT_0066d260;
-extern short DAT_0067d82e;
+extern short race_step_count;
 extern short two_cars_view_on;
 extern char session_started;
 extern int control_pictures;
@@ -32,7 +32,7 @@ void show_race_session(void)
     race_ticks = 0;
     DAT_0066de62 = 0;
     DAT_0066d260 = 0;
-    DAT_0067d82e = 0;
+    race_step_count = 0;
     control_pictures = page_button_pictures;
     load_car_speeds();
     if (two_cars_view_on != 0) {

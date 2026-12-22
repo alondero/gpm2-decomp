@@ -21,14 +21,20 @@ struct sponsor {
     int budget;                         /* +0x16 for the season, by wealth (FUN_00430f10) */
 };
 
+struct wealth_group {
+    int first;                          /* +0x00 place in sponsor_order */
+    int last;                           /* +0x04 */
+};
+
 #pragma pack(pop)
 
 extern struct sponsor sponsors[26];
+extern struct wealth_group wealth_groups[5]; /* 0x005ca150, by sponsors[].wealth (FUN_004bbf50) */
 
 /* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
 extern int sponsor_padding_0, sponsor_padding_1, sponsor_padding_2, sponsor_padding_3, sponsor_padding_4,
     sponsor_padding_5, sponsor_padding_6, sponsor_padding_7, sponsor_padding_8, sponsor_padding_9,
-    sponsor_padding_10, sponsor_padding_11, sponsor_padding_12, sponsor_padding_13, sponsor_padding_14;
+    sponsor_padding_10, sponsor_padding_11, sponsor_padding_12;
 
 #endif

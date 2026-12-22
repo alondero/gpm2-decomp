@@ -3,7 +3,7 @@
 
 extern int network_game;
 
-int FUN_00537f10()
+int close_network_game()
 {
     int result;
 

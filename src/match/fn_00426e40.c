@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-int FUN_004254e0(int role, int person);
+int promote_assistant(int role, int person);
 
 void hire_assistant(unsigned int role, int person)
 {
@@ -21,6 +21,6 @@ void hire_assistant(unsigned int role, int person)
         (commercial_managers[person].assistants[0])++;
         break;
     }
-    FUN_004254e0(role, person);
+    promote_assistant(role, person);
     return;
 }

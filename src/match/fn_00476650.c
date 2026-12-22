@@ -13,7 +13,7 @@ extern int advance_game();
 extern int show_page();
 extern int icon_bar_action();
 extern int leave_research_pages();
-extern int FUN_00476520();
+extern int draw_department_split();
 extern int unshared_line_percent();
 
 void design_spending_page_action(void)
@@ -54,13 +54,13 @@ void design_spending_page_action(void)
         if (teams[player_team].line_share[page_choice_1].overall < 0x64) {
             (teams[player_team].line_share[page_choice_1].overall)++;
         }
-        FUN_00476520(1);
+        draw_department_split(1);
         return;
     case 5:
         if (teams[player_team].line_share[page_choice_1].overall > 0) {
             (teams[player_team].line_share[page_choice_1].overall)--;
         }
-        FUN_00476520(1);
+        draw_department_split(1);
         return;
     case 6:
     case 9:

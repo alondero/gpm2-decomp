@@ -12,7 +12,7 @@ extern char s_ERROR_0071993c[];
 extern char s_drivers__d_and__d_point_to_the_s_0071990c[];
 int sprintf();
 
-void FUN_004cccf0(void)
+void check_driver_seats(void)
 {
     char the_text [200];
     int the_driver;

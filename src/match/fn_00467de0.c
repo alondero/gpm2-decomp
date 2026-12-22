@@ -31,7 +31,7 @@ int load_car_setup_page(void);
 int show_car_setup_page(void);
 int next_test_car(void);
 int next_seat_with_car(int seat);
-int FUN_004fccf0();
+int leave_testing();
 
 void car_report_page_action(void)
 {
@@ -59,7 +59,7 @@ void car_report_page_action(void)
             LoadStringA(app_instance, 0x3b72, &text_buffer, 0xff);
             this_text = &text_buffer;
             if (show_message(main_window, this_text, caption_2, 1) == 1) {
-                FUN_004fccf0();
+                leave_testing();
             }
             break;
         case 2:

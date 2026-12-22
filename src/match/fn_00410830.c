@@ -4,7 +4,7 @@
 extern int active_control;
 extern short page_context;
 void next_event();
-void FUN_004cf1e0();
+void ask_to_play_on();
 
 void best_team_vote_page_action()
 {
@@ -12,7 +12,7 @@ void best_team_vote_page_action()
         if (page_context == 10) {
             next_event();
         } else {
-            FUN_004cf1e0();
+            ask_to_play_on();
         }
     }
 }

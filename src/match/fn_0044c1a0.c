@@ -22,7 +22,7 @@ int strchr();
 int strcpy();
 int strlen();
 
-void FUN_0044c1a0(void)
+void send_player_list(void)
 {
     int the_text;
     int i;

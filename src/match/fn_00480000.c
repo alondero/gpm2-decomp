@@ -5,8 +5,8 @@ extern unsigned short race_flags;
 extern unsigned int page_choice_1;
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
-int FUN_00480090(void);
-int FUN_004a8720(void);
+int set_up_session(void);
+int choose_track(void);
 int load_race_pictures(void);
 
 void start_session(int session)
@@ -26,9 +26,9 @@ void start_session(int session)
     else if (session == 2) {
         race_flags = race_flags | 8;
     }
-    FUN_004a8720();
+    choose_track();
     load_race_pictures();
     control_pictures = page_button_pictures;
     page_choice_1 = session;
-    FUN_00480090();
+    set_up_session();
 }

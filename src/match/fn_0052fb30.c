@@ -19,7 +19,7 @@ int car_is_legal(int team, int seat, unsigned int *problems);
 int send_plain_race_text(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
 int rand();
 
-unsigned int FUN_0052fb30(int car, UINT string_id)
+unsigned int car_passes_check(int car, UINT string_id)
 {
     int the_title;
     int text;

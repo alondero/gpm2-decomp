@@ -23,7 +23,7 @@ extern char s___gps_00718cc8[];
 extern char s___gps_007190a8[];
 extern char s_tmp_back_zzz_007190b0[];
 extern char s_tmp_back_zzz_007190c0[];
-int FUN_004ad080(unsigned int handle, int mode);
+int set_file_filters(unsigned int handle, int mode);
 int ask_open_name(unsigned int handle, unsigned int param_2, unsigned int param_3);
 unsigned int read_save_file(LPCSTR name, int mode, int param_3);
 unsigned int write_save_file(LPCSTR name, int mode, int param_3);
@@ -32,7 +32,7 @@ int _chdrive();
 int strcmp();
 int strcpy();
 
-int FUN_004acee0(int mode)
+int choose_file(int mode)
 {
     int result;
 
@@ -56,7 +56,7 @@ int FUN_004acee0(int mode)
         _chdrive(game_drive);
         _chdir(s___gcf_00718ed8);
     }
-    FUN_004ad080(main_window, mode);
+    set_file_filters(main_window, mode);
     if (ask_open_name(main_window, s___gps_00718cc8, &DAT_0053e258) != 0) {
         write_save_file(s_tmp_back_zzz_007190b0, 1, 0);
         result = read_save_file(s___gps_00718cc8, mode, 0);

@@ -5,7 +5,7 @@
 
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 
-int FUN_00460130(unsigned int team, unsigned int seat)
+int car_parts_cost(unsigned int team, unsigned int seat)
 {
     int component;
     int result;

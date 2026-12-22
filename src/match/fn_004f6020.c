@@ -5,18 +5,18 @@
 #include <windows.h>
 
 extern int window_handle;
-int FUN_004f5e30(int handle);
+int window_with_handle(int handle);
 int paint_window(int window, int x, int y, int width, int height, unsigned char flags);
 int push_window(int window);
 int pop_window(void);
 
-void FUN_004f6020(int handle)
+void paint_window_with_handle(int handle)
 {
     int iVar1;
     RECT rect;
     int window_2;
 
-    window_2 = FUN_004f5e30(handle);
+    window_2 = window_with_handle(handle);
     iVar1 = 1;
     if (window_2 != -1) {
         GetClientRect(window_handle, &rect);

@@ -19,7 +19,7 @@ extern int show_message();
 extern int show_page();
 extern int money_text();
 extern int send_mail();
-extern int FUN_004f07e0();
+extern int tyre_contract_length_ok();
 extern int tyre_price();
 extern int change_price();
 extern int send_staff_change();
@@ -30,7 +30,7 @@ extern int sprintf();
 extern int strcat();
 extern int strchr();
 
-void FUN_004f38d0(void)
+void agree_tyre_contract(void)
 {
     int this_amount;
     int format_7;
@@ -46,7 +46,7 @@ void FUN_004f38d0(void)
 
     local_8 = 0;
     entered_l = atoi((int)(panel_text + 0xc8));
-    local_9 = FUN_004f07e0(player_team, *(int *)page_choice_2, entered_l);
+    local_9 = tyre_contract_length_ok(player_team, *(int *)page_choice_2, entered_l);
     if (local_9 != 0) {
         if (teams[player_team].tyre_supplier != 5) {
             local_8 = teams[page_choice_1].tyre_races_left * teams[page_choice_1].tyre_cost;

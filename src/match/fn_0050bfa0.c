@@ -11,7 +11,7 @@ int find_mechanic(int team);
 int find_driver(unsigned int team, unsigned int seat);
 int rand();
 
-void FUN_0050bfa0(void)
+void raise_morale_after_test(void)
 {
     int person;
     int this_designer;

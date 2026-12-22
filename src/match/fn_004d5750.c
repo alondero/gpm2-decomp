@@ -5,12 +5,12 @@ extern char DAT_005c9494;
 extern int DAT_0053e458;
 extern int main_window;
 extern int app_instance;
-int FUN_004d5790();
+int edit_tracks_dialog();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, char *, int, int, int);
 
-void FUN_004d5750()
+void edit_tracks()
 {
     DAT_005c9494 = 0;
-    DAT_0053e458 = (int)FUN_004d5790;
+    DAT_0053e458 = (int)edit_tracks_dialog;
     DialogBoxParamA(app_instance, "TRACK_EDIT", main_window, DAT_0053e458, 0);
 }

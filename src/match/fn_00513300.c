@@ -9,11 +9,11 @@ extern char session_started;
 extern unsigned int DAT_00718758;
 extern unsigned int DAT_0071be78;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int FUN_005134f0(int player, int slot);
+int pit_choice_is_fixed(int player, int slot);
 int show_pit_stops(int team, unsigned int seat, int param_3);
 int send_team_cars(int team);
 
-void FUN_00513300(int target, unsigned int seat, unsigned int param_3)
+void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
 {
     unsigned int local_12;
     unsigned int data_o;
@@ -50,9 +50,9 @@ void FUN_00513300(int target, unsigned int seat, unsigned int param_3)
     local_8 = 0;
     if (network_mode != 0) {
         send_team_cars(target);
-        local_38 = FUN_005134f0(target, 0);
-        local_10 = FUN_005134f0(target, 1);
-        local_5 = FUN_005134f0(target, 2);
+        local_38 = pit_choice_is_fixed(target, 0);
+        local_10 = pit_choice_is_fixed(target, 1);
+        local_5 = pit_choice_is_fixed(target, 2);
         local_1 = (int)*(short *)(target * 0x1212 + 6 + DAT_00638ba8);
         local_18 = (int)*(short *)((target * 3 + 1) * 0x606 + 6 + DAT_00638ba8);
         local_14 = (int)*(short *)((target * 3 + 2) * 0x606 + 6 + DAT_00638ba8);

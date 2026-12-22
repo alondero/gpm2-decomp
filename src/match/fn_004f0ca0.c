@@ -22,7 +22,7 @@ unsigned int tyre_price(int supplier, int races);
 int atoi();
 int sprintf();
 
-void FUN_004f0ca0(int redraw)
+void draw_tyre_price(int redraw)
 {
     char the_buffer[232];
     int value_2;

@@ -23,13 +23,13 @@ extern int unused_0;
 extern char DAT_0065125c[];
 extern char DAT_00651258[];
 extern short car_count;
-extern int DAT_0067dbd0;
+extern int time_per_point;
 extern char DAT_0069cbb0[];
-extern int FUN_00522c70();
-extern int FUN_00522ca0();
+extern int clear_result_table();
+extern int add_result();
 extern int rand();
 
-void FUN_0050f5f0(int car)
+void play_out_last_laps(int car)
 {
     int local_200_o;
     int lap_j;
@@ -58,13 +58,13 @@ void FUN_0050f5f0(int car)
     }
     lap_j = cars[car].lap_target - cars[car].lap;
     local_a4_h = current_track.fastest_lap_fraction + (current_track.fastest_lap_minutes * 0x3c + current_track.fastest_lap_seconds) * 0x3e8;
-    local_a0_h = (local_200_o + 0) * DAT_0067dbd0;
+    local_a0_h = (local_200_o + 0) * time_per_point;
     local_a0_h += lap_j * local_a4_h;
     for (car_e = 0; car_count > car_e; car_e++) {
         if (cars[car_e].status < 8) {
             local_1fc = race_times[car_e].fraction + ((race_times[car_e].hours * 0x3c + race_times[car_e].minutes) * 0x3c + race_times[car_e].seconds) * 0x3e8;
             local_1fc += cars[car_e].lap_fraction + (cars[car_e].lap_minutes * 0x3c + cars[car_e].lap_seconds) * 0x3e8;
-            local_1fc += (course.point_count - (cars[car_e].track_position >> 1)) * DAT_0067dbd0;
+            local_1fc += (course.point_count - (cars[car_e].track_position >> 1)) * time_per_point;
             local_1fc += lap_j * local_a4_h;
             local_1fc += rand() * 0xa / 0x7fff;
             cars[car_e].lap = cars[car_e].lap + lap_j;
@@ -121,9 +121,9 @@ void FUN_0050f5f0(int car)
             }
         }
     }
-    FUN_00522c70((int)DAT_0069cbb0);
+    clear_result_table((int)DAT_0069cbb0);
     for (car_5 = 0; car_5 < count_8; car_5++) {
         car_e = *(int *)(local_1e8_c + car_5 * 4);
-        FUN_00522ca0((int)DAT_0069cbb0, car_e, cars[car_e].race_hours, cars[car_e].race_minutes, cars[car_e].race_seconds, cars[car_e].race_fraction, cars[car_e].lap);
+        add_result((int)DAT_0069cbb0, car_e, cars[car_e].race_hours, cars[car_e].race_minutes, cars[car_e].race_seconds, cars[car_e].race_fraction, cars[car_e].lap);
     }
 }

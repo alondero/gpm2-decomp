@@ -9,7 +9,7 @@ extern int graphics_buffer;
 int load_file();
 int show_manufacturing_page();
 
-void FUN_004618a0()
+void load_manufacturing_page()
 {
     page_choice_1 = 0;
     page_choice_2 = 9;

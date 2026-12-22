@@ -17,7 +17,7 @@ extern int restore_area();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_00462050(int param_1, int redraw)
+void draw_manufacturing_row(int row, int redraw)
 {
     int the_text;
     int y;
@@ -26,23 +26,23 @@ void FUN_00462050(int param_1, int redraw)
     char text_2[12];
 
     i = 0x91;
-    y = param_1 * 0x14 + 0x90;
-    if (param_1 == 5 && page_choice_1 != 0) {
-        param_1++;
+    y = row * 0x14 + 0x90;
+    if (row == 5 && page_choice_1 != 0) {
+        row++;
     }
     else {
-        if (param_1 == 6 && page_choice_1 != 0) {
-            y = (param_1 - 1) * 0x14 + 0x90;
+        if (row == 6 && page_choice_1 != 0) {
+            y = (row - 1) * 0x14 + 0x90;
         }
     }
-    the_value = ((unsigned char (*)[3704])(DAT_0069ebcc + param_1 + page_choice_1))[player_team][0];
+    the_value = ((unsigned char (*)[3704])(DAT_0069ebcc + row + page_choice_1))[player_team][0];
     restore_area(i, y, 0x64, 0x10);
     restore_area(i + 0x96, y, 0x28, 0x10);
     draw_bar(i, y, 0x64, 0xf, the_value, 0x64, 4);
     text_colour = 0xb;
     sprintf((int)text_2, (int)DAT_00717aa0, the_value);
     draw_text((int)text_2, i + 0x96, y, 0);
-    if (((unsigned char (*)[3704])(DAT_0069eb6d + param_1 + page_choice_1))[player_team][0] >= 0xa) {
+    if (((unsigned char (*)[3704])(DAT_0069eb6d + row + page_choice_1))[player_team][0] >= 0xa) {
         text_colour = 0xb;
         LoadStringA(app_instance, 0x23a5, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;

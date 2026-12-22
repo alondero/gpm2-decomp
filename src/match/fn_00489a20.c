@@ -7,7 +7,7 @@
 extern char DAT_00718770[];
 extern int percentage_of_race();
 
-int FUN_00489a20(int car)
+int fuel_tank_laps(int car)
 {
     int the_result;
 

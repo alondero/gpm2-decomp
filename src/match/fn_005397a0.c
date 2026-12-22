@@ -3,7 +3,7 @@
 
 #include "network.h"
 
-extern int DAT_005487dc;
+extern int own_direct_play_player;
 int send_direct_play();
 
 int send_link_packet(int target, int data, int size)
@@ -19,7 +19,7 @@ int send_link_packet(int target, int data, int size)
         mm = 0;
         break;
     }
-    result_a = send_direct_play(DAT_005487dc, mm, 1, data, size);
+    result_a = send_direct_play(own_direct_play_player, mm, 1, data, size);
     if (result_a < 0) {
         return 0;
     }

@@ -9,14 +9,14 @@ extern unsigned char DAT_0055dbd0;
 extern int packet_count;
 extern int network_player;
 extern int DAT_0057b3c8;
-extern int DAT_0057b3cc;
+extern int ticks_without_baton;
 extern unsigned char DAT_0071b940;
 
-void FUN_00508030()
+void reset_serial_link()
 {
     DAT_0057b3c8 = 0xa;
     DAT_0055dbcc = 0xa;
-    DAT_0057b3cc = 0;
+    ticks_without_baton = 0;
     packet_count = 0;
     DAT_0055dbd0 = 0;
     DAT_0071b940 = 0;

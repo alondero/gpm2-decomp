@@ -22,7 +22,7 @@ int show_page(unsigned int flags);
 int icon_bar_action(void);
 int next_event(void);
 int leave_supplier_pages(void);
-int show_supplier_offer_panel(unsigned int param_1);
+int show_supplier_offer_panel(unsigned int kind);
 
 void tyre_contract_page_action(void)
 {

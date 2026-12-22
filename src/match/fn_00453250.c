@@ -7,7 +7,7 @@ extern short player_team;
 extern int page_subject;
 extern int panel_control;
 int close_panel(unsigned char flags);
-unsigned int FUN_004523e0(int team, unsigned int engine);
+unsigned int engine_refusal(int team, unsigned int engine);
 int draw_engine_row(unsigned int engine, int redraw);
 int show_engine_reply_panel(void);
 int show_engine_terms_panel(void);
@@ -19,7 +19,7 @@ void next_engine_panel_action(void)
     switch (panel_control) {
     case 1:
         close_panel(4);
-        page_choice_3 = FUN_004523e0((int)player_team, page_subject);
+        page_choice_3 = engine_refusal((int)player_team, page_subject);
         if (page_choice_3 < 0) {
             show_engine_terms_panel();
         }

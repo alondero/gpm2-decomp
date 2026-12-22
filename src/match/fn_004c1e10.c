@@ -8,12 +8,12 @@ extern unsigned char races_in_season;
 extern short race_index;
 struct block_8 { char bytes[8]; };
 extern int find_designer();
-extern struct block_8 FUN_004c2d30();
+extern struct block_8 work_on_line();
 extern int team_has_test_car();
 extern int send_mail();
 extern int rand();
 
-void FUN_004c1e10(int team)
+void advance_lines(int team)
 {
     int local_ec;
     int local_e4_i;
@@ -99,7 +99,7 @@ void FUN_004c1e10(int team)
     for (a = 0; a < 9; a++) {
         *(int *)(local_4c_a + a * 4) = teams[team].line_progress[a] / 0xa;
         if (teams[team].line_progress[a] < 0x64) {
-            *(struct block_8 *)local_dc_g = FUN_004c2d30(team, a);
+            *(struct block_8 *)local_dc_g = work_on_line(team, a);
             local_7c_a = *(short *)local_dc_g;
             local_10_g = local_7c_a;
             local_18_c = *(short *)((local_dc_g + 4));

@@ -22,7 +22,7 @@ int find_driver(unsigned int team, unsigned int seat);
 int sprintf();
 int strcpy();
 
-void FUN_004d8ab0(int team)
+void draw_personnel_mail(int team)
 {
     char *the_slot_a18_second;
     char *slot_a18_first_8;

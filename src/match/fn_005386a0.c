@@ -2,26 +2,26 @@
 // Oracle function at virtual address 0x005386a0.
 
 extern char DAT_005487c0[];
-extern int DAT_00548778;
+extern int game_identifier;
 extern int DAT_005487d0;
-extern char DAT_005487d4;
+extern char enough_players;
 extern int network_players;
 extern int network_mode;
 extern int network_game;
-int FUN_00537f50();
+int create_network_game();
 void start_link_poll_timer();
 
-int FUN_005386a0()
+int start_direct_play()
 {
     int pp;
 
-    DAT_005487d4 = 0;
+    enough_players = 0;
     network_players = 0;
     network_game = 0;
     network_players = 0;
     DAT_005487d0 = 0;
-    DAT_00548778 = (int)DAT_005487c0;
-    pp = FUN_00537f50(DAT_005487c0);
+    game_identifier = (int)DAT_005487c0;
+    pp = create_network_game(DAT_005487c0);
     if (pp < 0) {
         return 0;
     }

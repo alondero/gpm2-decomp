@@ -6,7 +6,7 @@
 
 unsigned int fuel_price(int supplier, int races);
 
-void FUN_00447990(void)
+void set_computer_fuel(void)
 {
     int team;
     int local_1c [5];

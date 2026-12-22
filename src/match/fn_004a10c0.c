@@ -9,12 +9,12 @@ extern short race_view_on;
 extern unsigned char session_type;
 extern int draw_line();
 extern int find_window();
-extern int FUN_004f7450();
+extern int paint_telemetry_window();
 extern int push_window();
 extern int pop_window();
 extern int rand();
 
-void FUN_004a10c0(int car, int param_2)
+void record_lap_speed(int car, int speed)
 {
     int window_2;
     int best_speed_2;
@@ -37,15 +37,15 @@ void FUN_004a10c0(int car, int param_2)
         else {
             local_8 = 0;
         }
-        param_2 -= rand() * 0x258 / 0x7fff;
-        param_2 = param_2 / 0x64;
-        if (param_2 > 0xff) {
-            param_2 = 0xff;
+        speed -= rand() * 0x258 / 0x7fff;
+        speed = speed / 0x64;
+        if (speed > 0xff) {
+            speed = 0xff;
         }
-        if (param_2 < 0) {
-            param_2 = 0;
+        if (speed < 0) {
+            speed = 0;
         }
-        cars[car].lap_speed[*(short *)(the_sample_count)] = (char)param_2;
+        cars[car].lap_speed[*(short *)(the_sample_count)] = (char)speed;
         cars[car].lap_zone[*(short *)(the_sample_count)] = *(char *)(car * 0x606 + DAT_00638ba8 + 0x28);
         if (race_view_on == 0) {
             return;
@@ -80,7 +80,7 @@ void FUN_004a10c0(int car, int param_2)
                         draw_line(this_left, top_6, this_left + 1, the_bottom, 0xe0);
                         draw_line(this_left, top_6 + 1, this_left + 1, the_bottom + 1, 0xe0);
                     }
-                    FUN_004f7450();
+                    paint_telemetry_window();
                     pop_window();
                 }
             }

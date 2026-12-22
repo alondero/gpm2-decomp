@@ -9,7 +9,7 @@ int sprintf();
 void draw_text();
 void show_area();
 
-void FUN_005144a0(int redraw)
+void draw_laps_to_stop(int redraw)
 {
     int the_value;
     char the_text[100];

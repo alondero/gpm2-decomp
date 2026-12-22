@@ -22,7 +22,7 @@ int dim_control(int control, int redraw);
 int disable_control(int control);
 int FUN_004508d0(void);
 int random_music(void);
-int FUN_004e7a80(void);
+int news_page_key(void);
 int draw_news_page(void);
 int news_page_action(void);
 
@@ -35,7 +35,7 @@ void show_news_page(int story, struct news_list *list)
     page_choice_1 = story;
     control_pictures = page_button_pictures;
     load_file(s_general_edy_0071af80, control_pictures, 0x3de0);
-    open_page(draw_news_page, news_page_action, FUN_004e7a80);
+    open_page(draw_news_page, news_page_action, news_page_key);
     add_control(1, &DAT_0071af8c, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     if (1 < shown_news->count) {
         add_control(2, &DAT_0071af90, 500, 0x199, 0, 0x4027, 0, 5, 0);

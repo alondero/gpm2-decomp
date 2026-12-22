@@ -18,7 +18,7 @@ extern short race_ticks;
 extern char DAT_0066d3d0;
 extern char session_type;
 extern unsigned short race_flags;
-extern short DAT_0067d82e;
+extern short race_step_count;
 extern short DAT_0067d830;
 extern short race_seat;
 extern int page_choice_1;
@@ -27,9 +27,9 @@ extern short player_team;
 extern short _DAT_0066de62;
 int work_out_performance(int for_race);
 int prepare_session(void);
-int FUN_00487180(void);
-int FUN_00488930(int param_1);
-int FUN_00489800(void);
+int set_up_session_cars(void);
+int place_cars(int param_1);
+int load_race_track(void);
 int FUN_004952d0(int car);
 int team_car(int seat, int team);
 int wait_for_network(unsigned int timeout);
@@ -37,14 +37,14 @@ int begin_session(int restored);
 int next_running_seat(unsigned int team, int seat);
 int focus_on_players(void);
 int focus_on_team(unsigned int team);
-int FUN_0051dff0(int param_1, unsigned int param_2, unsigned int c, unsigned int param_4);
+int keep_race_event(int event, unsigned int driver, unsigned int other_driver, unsigned int action);
 int remove_system_menu(void);
 int add_system_menu(void);
-int FUN_0052bc30(void);
+int clear_two_cars_view(void);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
 
-void FUN_00480090(void)
+void set_up_session(void)
 {
     int mode_2;
     int this_loop;
@@ -54,13 +54,13 @@ void FUN_00480090(void)
     if (((mode_2 == 2) || (mode_2 == 8)) || (mode_2 == 4)) {
         focus_on_players();
         focus_on_team((int)player_team);
-        FUN_0052bc30();
-        FUN_0051dff0(0, 0, 0, 0);
+        clear_two_cars_view();
+        keep_race_event(0, 0, 0, 0);
         race_ticks = 0;
         _DAT_0066de62 = 0;
         DAT_0066d3d0 = 0x14;
         DAT_0066d260 = 0;
-        DAT_0067d82e = 0;
+        race_step_count = 0;
         if (((network_mode != 0) && (network_player != 0)) && ((race_flags & 8) == 0)) {
         }
         else {
@@ -92,7 +92,7 @@ void FUN_00480090(void)
             send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);
             wait_for_network(0x5dc);
         }
-        FUN_00488930(0);
+        place_cars(0);
         if ((mode_2 == 4) || (mode_2 == 8)) {
             session_type = 1;
             for (this_loop = 0; this_loop < 0x27; this_loop = this_loop + 1) {
@@ -105,13 +105,13 @@ void FUN_00480090(void)
         }
     }
     else {
-        FUN_00489800();
+        load_race_track();
     }
     car_count = 0;
     DAT_0067d830 = car_count;
     prepare_session();
     if ((race_flags & 8) != 0) {
-        FUN_00487180();
+        set_up_session_cars();
     }
     race_seat = 0;
     race_seat = next_running_seat((int)race_team, 0);

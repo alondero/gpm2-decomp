@@ -5,7 +5,7 @@
 
 extern int tag_player_it;
 extern int tag_player_touches();
-extern int FUN_004d6d80();
+extern int pass_tag();
 extern int send_packet();
 
 void move_tag_player(int player, int key)
@@ -90,7 +90,7 @@ void move_tag_player(int player, int key)
         local_2 = local_8;
         local_1 = local_14;
         player = tag_player_it;
-        FUN_004d6d80();
+        pass_tag();
         if (player == tag_player_it && this_data == 1) {
             send_packet(0xfe, 0, 0xfb, 0, (int)&this_data, 0x14);
         }

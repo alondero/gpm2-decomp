@@ -19,7 +19,7 @@ extern int control_count;
 extern char s_general_edy_00715d6c[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
-int FUN_0041a8f0(void);
+int list_injured_drivers(void);
 int draw_injured_drivers_page(void);
 int injured_drivers_page_action(void);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -37,7 +37,7 @@ void show_injured_drivers_page(void)
     control_pictures = page_button_pictures;
     load_file(s_general_edy_00715d6c, control_pictures, 0x7bc0);
     page_choice_1 = 0;
-    page_choice_2 = FUN_0041a8f0();
+    page_choice_2 = list_injured_drivers();
     if (page_choice_2 == 0) {
         LoadStringA(app_instance, 0x1922, &title_buffer, 0xff);
         the_title = (int)&title_buffer;

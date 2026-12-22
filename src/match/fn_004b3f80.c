@@ -9,7 +9,7 @@ extern char s_spchexc__007194d8[];
 int strcat();
 int strcpy();
 
-void FUN_004b3f80(char *text)
+void set_speech_path(char *text)
 {
     char the_text[100];
 

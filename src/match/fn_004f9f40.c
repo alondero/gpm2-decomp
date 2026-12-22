@@ -28,7 +28,7 @@ int add_control(unsigned int value, unsigned int label, unsigned int x, int y, i
 int show_page(unsigned int flags);
 int disable_control(int control);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
-int FUN_004fa1c0(void);
+int testing_page_key(void);
 int draw_testing_page(void);
 int testing_page_action(void);
 int sprintf();
@@ -39,7 +39,7 @@ void show_testing_page(void)
 
     char text [20];
 
-    open_page(draw_testing_page, testing_page_action, FUN_004fa1c0);
+    open_page(draw_testing_page, testing_page_action, testing_page_key);
     add_control(0, &DAT_0071b59c, 0x23a, 0xd1, 0, 0x69, 0, 7, 0);
     add_control(0, &DAT_0071b5a0, 0x23a, 0x103, 0, 0x65, 0, 9, 0);
     add_control(0, &DAT_0071b5a4, 0x23a, 0x135, 0, 0x61, 0, 0xb, 0);

@@ -22,7 +22,7 @@ int send_acquired_part(int team, int other_team, int component, unsigned char pa
 int open_acquire_technology_page(void);
 int send_news(unsigned int story, unsigned int subject, unsigned int other_subject);
 
-void FUN_00464920(void)
+void swap_technology_panel_action(void)
 {
     int the_title;
     int text;

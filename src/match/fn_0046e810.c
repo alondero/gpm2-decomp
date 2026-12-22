@@ -14,7 +14,7 @@ extern int unused_1;
 extern int unused_0;
 extern unsigned char newest_legal_part;
 
-int FUN_0046e810(int team, unsigned int component)
+int lowest_rated_part(int team, unsigned int component)
 {
     int score_2;
     int the_score;

@@ -9,7 +9,7 @@ extern unsigned char DAT_00542311;
 extern int link_app;
 extern int network_player;
 extern int link_packet_handler;
-extern unsigned char DAT_0057b2fe;
+extern unsigned char packet_length;
 extern int DAT_0071b974;
 extern unsigned char DAT_0071b9e4;
 struct block_18 { char bytes[18]; };
@@ -18,10 +18,10 @@ extern int wait_for_network();
 extern int FUN_005088d0();
 extern int store_packet();
 extern int log_network_text();
-extern int FUN_00509b20();
+extern int send_file_over_serial();
 extern int __fastcall FUN_0053a060(int, int, int, int);
 
-char FUN_00508590(char kind)
+char send_serial_packet(char kind)
 {
 #pragma pack(push, 1)
     struct {
@@ -78,7 +78,7 @@ LAB_00508617:
             goto LAB_00508617;
         }
     }
-    (*(int (__fastcall *)(int, int, int))*(int *)(_f.local_c + 0x58))(_f.local_c, (int)DAT_00541ea8, DAT_0057b2fe);
+    (*(int (__fastcall *)(int, int, int))*(int *)(_f.local_c + 0x58))(_f.local_c, (int)DAT_00541ea8, packet_length);
     FUN_0053a060(_f.local_c, (int)packet_buffer, 2, 0xc8);
     if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
         *(char *)(packet_buffer + *(int *)(_f.local_c + 0x18)) = 0;
@@ -115,7 +115,7 @@ LAB_00508617:
         if (DAT_00541eac == 4) {
             wait_for_network(0x7d0);
             DAT_0071b974 = 1;
-            FUN_00509b20();
+            send_file_over_serial();
         }
         if (link_packet_handler != 0) {
             *(struct block_18 *)&_f.local_24 = *(struct block_18 *)(DAT_00541ea8 + 5);

@@ -4,7 +4,7 @@
 extern unsigned int framebuffer;
 extern unsigned int glyph_index;
 
-void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
+void draw_dashed_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
 {
     int local_8;
     int this_cache_y;

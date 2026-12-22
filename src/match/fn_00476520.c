@@ -13,7 +13,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_00476520(int param_1)
+void draw_department_split(int param_1)
 {
     int x_2;
     int i;

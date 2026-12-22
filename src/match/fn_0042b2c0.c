@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-unsigned int FUN_0042b2c0(unsigned int driver)
+unsigned int driver_has_no_team(unsigned int driver)
 {
     if ((drivers[driver].team >= 0xd) ||
         (teams[(unsigned int)drivers[driver].team].control == 2)) {

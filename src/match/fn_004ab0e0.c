@@ -19,14 +19,14 @@ extern int app_instance;
 extern short _DAT_0064604c;
 unsigned char * driver_name(int driver);
 int enable_control(int control, int redraw);
-int FUN_004ab2b0(void);
+int send_qualifying_times(void);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int add_system_menu(void);
-unsigned int FUN_0052fb30(int car, UINT string_id);
+unsigned int car_passes_check(int car, UINT string_id);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int sprintf();
 
-void FUN_004ab0e0(void)
+void finish_qualifying(void)
 {
     char this_text[200];
     int the_index;
@@ -39,7 +39,7 @@ void FUN_004ab0e0(void)
     if (network_mode == 0) {
         add_system_menu();
     }
-    FUN_004ab2b0();
+    send_qualifying_times();
     if (_DAT_0064604c != 0) {
         LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
         this_format = (char *)&text_buffer;
@@ -57,7 +57,7 @@ void FUN_004ab0e0(void)
     for (the_index = 0; the_index < 0x27; the_index = the_index + 1) {
         if ((cars[the_index].status < 8) &&
             (teams[cars[the_index].team].control == 1)) {
-            FUN_0052fb30(the_index, 0x3b9a);
+            car_passes_check(the_index, 0x3b9a);
         }
     }
 }

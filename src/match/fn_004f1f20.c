@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f1f20.
 
-int FUN_004f1f70(char);
+int count_spares_teams(char);
 
-int FUN_004f1f20(char parts_supplier)
+int computer_spares_contract_length(char parts_supplier)
 {
     int pp;
 
-    pp = FUN_004f1f70(parts_supplier);
+    pp = count_spares_teams(parts_supplier);
     if (pp >= 5) {
         return 0x10;
     } else {

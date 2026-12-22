@@ -7,7 +7,7 @@ extern unsigned char event_index;
 extern short player_team;
 extern unsigned int panel_control;
 int close_panel(unsigned char flags);
-int FUN_00419450(int team, int driver, unsigned char param_3);
+int move_driver_to_team(int team, int driver, unsigned char seat);
 int hire_assistant(unsigned int role, int person);
 int next_event(void);
 int contract_expired_panel_action(void);
@@ -17,7 +17,7 @@ void vacancy_panel_action(void)
     if (panel_control == 0) {
         close_panel(4);
         if (events[(unsigned int)event_index].kind == 17) {
-            FUN_00419450((int)player_team, events[(unsigned int)event_index].values[0],
+            move_driver_to_team((int)player_team, events[(unsigned int)event_index].values[0],
                 events[(unsigned int)event_index].values[1]);
         }
         else {

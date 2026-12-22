@@ -31,8 +31,8 @@ extern int book_payment();
 extern int prefixed_money_text();
 extern int next_event();
 extern int chassis_order_cost();
-extern int FUN_004d0200();
-extern int FUN_004d15d0();
+extern int build_chassis();
+extern int reset_chassis_test_laps();
 extern int FUN_004d1de0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -81,7 +81,7 @@ void buy_parts_page_action(void)
             teams[player_team].chassis_percent = 0;
             teams[player_team].chassis_work = 0;
             teams[player_team].chassis_year = local_8;
-            FUN_004d15d0(player_team);
+            reset_chassis_test_laps(player_team);
             LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
             title_a = (int)title_buffer;
             LoadStringA(app_instance, 0x26f8, (int)text_buffer, 0xff);
@@ -168,7 +168,7 @@ void buy_parts_page_action(void)
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     title_8 = (int)title_buffer;
                     if (show_message(main_window, (int)text_9, title_8, 1) == 1) {
-                        FUN_004d0200(player_team, control_value_4, season_m);
+                        build_chassis(player_team, control_value_4, season_m);
                         book_payment(player_team, 0xf, this_amount);
                         show_page(0);
                     }

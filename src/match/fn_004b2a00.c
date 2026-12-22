@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b2a00.
 
-extern char DAT_0061b340[];
+extern char file_input_buffer[];
 extern char DAT_0061b341[];
-extern char DAT_00629da0[];
+extern char file_output_buffer[];
 
-int FUN_004b2a00(void)
+int expand_block(void)
 {
     int this_count;
     int count;
@@ -17,19 +17,19 @@ int FUN_004b2a00(void)
     local_1 = 0;
     count = 0;
     while ((unsigned int)count < 0xc350) {
-        if (*(unsigned char *)(DAT_0061b340 + this_count) > 0x7e) {
-            for (i = 0; (unsigned int)(*(unsigned char *)(DAT_0061b340 + this_count) - 0x7f & 0xffff) > i; i++) {
-                *(char *)(DAT_00629da0 + count) = *(char *)(DAT_0061b341 + this_count);
+        if (*(unsigned char *)(file_input_buffer + this_count) > 0x7e) {
+            for (i = 0; (unsigned int)(*(unsigned char *)(file_input_buffer + this_count) - 0x7f & 0xffff) > i; i++) {
+                *(char *)(file_output_buffer + count) = *(char *)(DAT_0061b341 + this_count);
                 count++;
             }
             this_count++;
             this_count++;
         }
         else {
-            local_1 = *(unsigned char *)(DAT_0061b340 + this_count);
+            local_1 = *(unsigned char *)(file_input_buffer + this_count);
             this_count++;
             for (i = 0; (unsigned int)local_1 > i; i++) {
-                *(char *)(DAT_00629da0 + count) = *(char *)(DAT_0061b340 + this_count);
+                *(char *)(file_output_buffer + count) = *(char *)(file_input_buffer + this_count);
                 this_count++;
                 count++;
             }

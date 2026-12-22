@@ -3,10 +3,10 @@
 
 extern char session_type;
 void close_windows();
-void FUN_0050bf00();
+void end_race_session();
 void begin_session();
 
-void FUN_0050beb0()
+void next_session()
 {
     unsigned char pp;
 
@@ -14,7 +14,7 @@ void FUN_0050beb0()
     pp = session_type;
     session_type++;
     if (pp >= 5) {
-        FUN_0050bf00();
+        end_race_session();
     } else {
         begin_session(0);
     }

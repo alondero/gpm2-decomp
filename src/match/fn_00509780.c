@@ -13,18 +13,18 @@ extern unsigned char DAT_0053ecd0;
 extern unsigned char DAT_00541ea8;
 extern char has_baton;
 extern int packet_count;
-extern unsigned char DAT_0057b2fe;
+extern unsigned char packet_length;
 extern char s_BATON_BACK___message_sent_for_im_0071bdc4[];
 extern char s_Stored_Packets_Sent_0071bdb0[];
 extern char s_packet_bin____d_0071be18[];
 extern char s_packet_bin____d__done__d_0071bdfc[];
-char FUN_00508590(char kind);
+char send_serial_packet(char kind);
 int write_link_packet(unsigned char kind, int size);
 int log_network_text(LPARAM lparam);
 int memmove();
 int sprintf();
 
-void FUN_00509780(void)
+void send_stored_packets(void)
 {
     char the_final_text[100];
     char tag_4;
@@ -43,15 +43,15 @@ void FUN_00509780(void)
         do {
             out_4 = &DAT_00541ea8;
             packet_2 = &DAT_0053ecd0 + packet_index_9 * 0x7f;
-            DAT_0057b2fe = *packet_2;
+            packet_length = *packet_2;
             tag_4 = packet_2[4];
-            for (the_copy_index = 0; the_copy_index < (int)(unsigned int)DAT_0057b2fe; the_copy_index = the_copy_index + 1) {
+            for (the_copy_index = 0; the_copy_index < (int)(unsigned int)packet_length; the_copy_index = the_copy_index + 1) {
                 *out_4 = *packet_2;
                 packet_2 = packet_2 + 1;
                 out_4 = out_4 + 1;
             }
             *out_4 = 0;
-            if (FUN_00508590(tag_4) == 0) {
+            if (send_serial_packet(tag_4) == 0) {
                 for (the_copy_index = 0; the_copy_index < packet_count - packet_index_9; the_copy_index = the_copy_index + 1) {
                     memmove(&DAT_0053ecd0 + the_copy_index * 0x7f, &DAT_0053ecd0 + (packet_index_9 + the_copy_index) * 0x7f, 0x7f);
                 }

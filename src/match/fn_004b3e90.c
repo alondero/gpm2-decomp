@@ -17,7 +17,7 @@ int __stdcall sndPlaySoundA(int, int);
 int strcat();
 int strcpy();
 
-unsigned int FUN_004b3e90(LPCSTR name, unsigned int param_2)
+unsigned int play_sound_file(LPCSTR name, unsigned int flags)
 {
     char the_name [100];
     HFILE file;
@@ -37,7 +37,7 @@ unsigned int FUN_004b3e90(LPCSTR name, unsigned int param_2)
             strcpy(the_name, name);
         }
         _lclose(file);
-        sndPlaySoundA(the_name, param_2 | 2);
+        sndPlaySoundA(the_name, flags | 2);
         return 1;
     }
     else {

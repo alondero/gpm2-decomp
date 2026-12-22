@@ -14,7 +14,7 @@ extern char DAT_00717d88;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
-void FUN_00472930(void)
+void draw_insurance_costs(void)
 {
     int text;
     int the_text;

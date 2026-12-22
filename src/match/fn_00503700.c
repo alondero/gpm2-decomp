@@ -3,25 +3,25 @@
 
 extern int main_window;
 extern int app_instance;
-int FUN_005037c0();
-int FUN_005039c0();
+int network_folder_dialog();
+int serial_settings_dialog();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-void FUN_00503700(int mode)
+void show_link_settings_dialog(int mode)
 {
     int callback;
 
     switch (mode) {
     case 1:
-        callback = (int)FUN_005039c0;
+        callback = (int)serial_settings_dialog;
         DialogBoxParamA(app_instance, 0x70, main_window, callback, mode);
         break;
     case 0x63:
-        callback = (int)FUN_005039c0;
+        callback = (int)serial_settings_dialog;
         DialogBoxParamA(app_instance, 0x87, main_window, callback, mode);
         break;
     case 2:
-        callback = (int)FUN_005037c0;
+        callback = (int)network_folder_dialog;
         DialogBoxParamA(app_instance, 0x86, main_window, callback, mode);
         break;
     }

@@ -3,7 +3,7 @@
 
 int draw_car_sponsor(int team, int place, int position, unsigned int sponsor, int redraw);
 
-void FUN_00479d40(unsigned int team, unsigned int seat, int param_3)
+void draw_car_sponsors(unsigned int team, unsigned int seat, int param_3)
 {
     unsigned int local_60 [23];
 

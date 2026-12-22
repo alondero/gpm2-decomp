@@ -2,12 +2,12 @@
 extern int network_player;
 extern int race_list_owner;
 extern int active_control;
-void FUN_00532910();
+void stop_race_list_timer();
 void race_list_page_action();
 
-void __stdcall FUN_00532930(int a, int b, int c, int d)
+void __stdcall race_list_timer(int a, int b, int c, int d)
 {
-    FUN_00532910();
+    stop_race_list_timer();
     race_list_owner = network_player;
     active_control = 1;
     race_list_page_action();

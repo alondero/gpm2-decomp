@@ -5,7 +5,7 @@
 
 unsigned int spares_price(int supplier, int races);
 
-void FUN_00447bd0(void)
+void set_computer_spares(void)
 {
     int team;
 

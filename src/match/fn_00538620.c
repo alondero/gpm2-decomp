@@ -4,7 +4,7 @@
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 void free();
 
-void FUN_00538620(int handle)
+void free_session_list(int handle)
 {
     int pp;
     int mm;

@@ -35,7 +35,7 @@ int last_name(int name);
 int rand();
 int sprintf();
 
-void FUN_00424d80(int letter_number, unsigned int amount, unsigned int param_3)
+void draw_staff_letter(int letter_number, unsigned int amount, unsigned int races)
 {
     char *this_slot9;
     char *this_slot8;
@@ -64,7 +64,7 @@ void FUN_00424d80(int letter_number, unsigned int amount, unsigned int param_3)
         , letter_y + 0xf, 0);
     LoadStringA(app_instance, 0x197b, &text_buffer, 0xff);
     slot0_2 = &text_buffer;
-    sprintf(the_text, slot0_2, prefixed_money_text(&DAT_00715f00, amount), param_3);
+    sprintf(the_text, slot0_2, prefixed_money_text(&DAT_00715f00, amount), races);
     letter_y = letter_y + 0xf;
     draw_text(the_text, i + 10, letter_y, 0);
     text_colour = 0xb;

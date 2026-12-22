@@ -22,7 +22,7 @@ int finish_career(void);
 int find_ended_team(void);
 unsigned int leave_network_game(void);
 
-void FUN_004cf1e0(void)
+void ask_to_play_on(void)
 {
     int the_index;
     char *the_second_string;

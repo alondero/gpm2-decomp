@@ -36,9 +36,9 @@ int restore_screen(void);
 int load_helmet(unsigned int driver);
 int draw_page_title(void);
 int draw_team_car(int team, int seat, int place, unsigned int flags);
-int FUN_004fb150(int redraw);
-int FUN_004fb250(int redraw);
-int FUN_004fb310(int redraw);
+int draw_test_tyres(int redraw);
+int draw_training_area(int redraw);
+int draw_test_results_summary(int redraw);
 int sprintf();
 
 void draw_testing_page(void)
@@ -107,8 +107,8 @@ void draw_testing_page(void)
         draw_text(text_6, 0x2d, 0x50, 0);
         text_colour = 0xb;
         draw_text(driver_name(the_local8), 0x82, 0x50, 0);
-        FUN_004fb150(0);
+        draw_test_tyres(0);
     }
-    FUN_004fb250(0);
-    FUN_004fb310(0);
+    draw_training_area(0);
+    draw_test_results_summary(0);
 }

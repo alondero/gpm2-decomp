@@ -4,7 +4,7 @@
 extern int waiting_cursor_shown;
 int stop_waiting_cursor();
 
-void FUN_0050aba0()
+void clear_waiting_cursor()
 {
     stop_waiting_cursor();
     waiting_cursor_shown = 0;

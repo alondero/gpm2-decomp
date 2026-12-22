@@ -7,7 +7,7 @@ extern short race_view_on;
 extern int page_choice_1;
 int show_race_list_page();
 
-void FUN_0050b0c0()
+void show_race_order_page()
 {
     page_context = 0;
     page_choice_1 = 12;

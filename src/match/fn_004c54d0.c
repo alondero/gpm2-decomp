@@ -17,7 +17,7 @@ extern int show_message();
 extern int book_payment();
 extern int money_text();
 extern int next_event();
-extern int FUN_004c59e0();
+extern int disqualify_team();
 extern int add_news();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
@@ -116,11 +116,11 @@ void fia_notice_page_action(void)
             teams[player_team].absent = (char)amount;
         }
         if (local_15 != 0) {
-            FUN_004c59e0(player_team);
+            disqualify_team(player_team);
         }
         local_16 = -1;
         if (local_15 != 0) {
-            FUN_004c59e0(player_team);
+            disqualify_team(player_team);
             local_16 = 1;
         }
         if (this_amount != 0) {

@@ -9,6 +9,7 @@
 #undef memcpy
 #undef memset
 #undef strcpy
+#include "lap.h"
 #include "supplier.h"
 #include "transport.h"
 #include "network.h"
@@ -29,10 +30,8 @@ extern char DAT_005bb150;
 extern char mail_count;
 extern char car_incident;
 extern char DAT_00661110;
-extern char DAT_00662c80;
 extern char DAT_0066d3c0;
 extern char session_type;
-extern char DAT_0066e540;
 extern char shown_cars;
 extern short two_cars_view_on;
 extern char engine_capacity;
@@ -82,8 +81,8 @@ unsigned int FUN_004af9c0(HFILE file)
     _lread(file, latest_news.stories, 0x3662);
     _lread(file, race_news.stories, 0x3662);
     _lread(file, &DAT_005bb150, 0x3662);
-    _lread(file, &DAT_0066e540, 0xa488);
-    _lread(file, &DAT_00662c80, 0xa488);
+    _lread(file, lap_times[0], 0xa488);
+    _lread(file, race_time_at_lap[0], 0xa488);
     _lread(file, &shown_cars, 0x126);
     _lread(file, &car_incident, 0x27);
     _lread(file, &race_finishers[0], 0x30e);

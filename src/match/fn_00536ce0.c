@@ -8,14 +8,14 @@ int __stdcall DdeCreateStringHandleA();
 int __stdcall DdeConnect();
 int __stdcall DdeFreeStringHandle();
 
-int FUN_00536ce0(int param_1)
+int connect_dde(int name)
 {
     int the_server;
     int the_conversation;
     char text_6[24];
     int the_service;
 
-    wsprintfA(text_6, "\\\\%s\\NDDE$", param_1);
+    wsprintfA(text_6, "\\\\%s\\NDDE$", name);
     the_server = DdeCreateStringHandleA(dde_instance, text_6, 0);
     the_service = DdeCreateStringHandleA(dde_instance, DAT_0054cb10, 0);
     the_conversation = DdeConnect(dde_instance, the_server, the_service, 0);

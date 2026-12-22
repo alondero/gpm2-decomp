@@ -10,17 +10,17 @@ extern char s_tracks_trakbase_pcx_00718804[];
 extern char s_tracks_trakbase_pcx_0071882c[];
 int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
-int FUN_00412720(void);
+int keep_track_picture(void);
 int sprintf();
 
-void FUN_004815c0(int param_1)
+void load_track_picture(int show)
 {
     char name [200];
 
     sprintf(name, s_tracks_track_d_pcx_007187dc, (int)track_number);
     load_backdrop(name, 0x14);
-    FUN_00412720();
-    if (param_1 != 0) {
+    keep_track_picture();
+    if (show != 0) {
         sprintf(name, s_tracks_track_da_pcx_007187f0, (int)track_number);
         load_backdrop(name, 4);
         load_backdrop(s_tracks_trakbase_pcx_00718804, 0x34);

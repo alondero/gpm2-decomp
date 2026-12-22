@@ -14,7 +14,7 @@ extern unsigned char DAT_006907e0;
 int put_car_in_pit(int car, int team);
 int memset();
 
-void FUN_0048a090(unsigned char car)
+void put_car_in_garage(unsigned char car)
 {
     int n;
     int stop;

@@ -6,7 +6,7 @@
 extern unsigned char DAT_006adb2b;
 int rand();
 
-void FUN_0042be60(void)
+void roll_new_driver_ratings(void)
 {
     int j;
     int the_experience;

@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern short DAT_005beb80;
+extern short high_score_count;
 extern short page_context;
 extern int control_pictures;
 extern short player_team;
@@ -26,7 +26,7 @@ int add_icon_bar(void);
 int play_position_tune(int team);
 int draw_high_scores_page(void);
 int high_scores_page_action(void);
-int FUN_004e5490(void);
+int load_high_scores(void);
 
 void show_high_scores_page(void)
 {
@@ -36,11 +36,11 @@ void show_high_scores_page(void)
         load_file(s_contcanc_edy_0071ab8c, control_pictures, 0x14a0);
     }
     load_file_block(s_cfghots_edy_0071ab9c, control_pictures + 0x14a0, 0x14a0, 2);
-    FUN_004e5490();
+    load_high_scores();
     open_page((void *)draw_high_scores_page, (void *)high_scores_page_action, (void *)no_key_action);
     add_control(0, &DAT_0071aba8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, &DAT_0071abac, 500, 0x199, 0, 0x401b, 0, 3, 0);
-    if (DAT_005beb80 == 0) {
+    if (high_score_count == 0) {
         disable_control(control_count - 1);
     }
     if (page_context == 0) {

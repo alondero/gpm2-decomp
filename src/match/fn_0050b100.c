@@ -5,7 +5,7 @@
 
 extern char no_key_action[];
 extern char draw_start_lights_page[];
-extern char DAT_0050b920[];
+extern char light_next_start_light[];
 extern char start_lights_page_action[];
 extern int network_player;
 extern int network_mode;
@@ -14,7 +14,7 @@ extern short DAT_0061b26e;
 extern int session_over_ticks;
 extern short ticks_between_cars;
 extern short ticks_to_next_car;
-extern short DAT_00651b48;
+extern short qualifying_is_over;
 extern int DAT_006610fc;
 extern char DAT_0066d268;
 extern short race_view_on;
@@ -39,15 +39,15 @@ extern int add_control();
 extern int show_page();
 extern int disable_control();
 extern int prepare_session();
-extern int FUN_00487020();
+extern int take_grid_positions();
 extern int play_music();
 extern int store_window();
 extern int send_packet();
 extern int begin_session();
 extern int set_session_started();
-extern int FUN_0050b0c0();
-extern int FUN_0050bf20();
-extern int FUN_0050c410();
+extern int show_race_order_page();
+extern int show_after_session();
+extern int fit_session_tyres();
 extern int remove_system_menu();
 
 void show_start_lights_page(void)
@@ -97,29 +97,29 @@ void show_start_lights_page(void)
         store_window(0, main_window);
         if (session_type == 5) {
             DAT_006610fc = 0;
-            start_page_timer((int)DAT_0050b920, 2);
+            start_page_timer((int)light_next_start_light, 2);
         }
     }
     else {
-        FUN_0050c410();
+        fit_session_tyres();
         if (session_type == 2) {
         }
         else {
-            if (DAT_00651b48 != 0 && session_type >= 2) {
-                DAT_00651b48 = 0;
+            if (qualifying_is_over != 0 && session_type >= 2) {
+                qualifying_is_over = 0;
                 session_type--;
             }
             set_session_started(0);
             local_24 = (char)session_type;
             session_type++;
             if (local_24 >= 5) {
-                FUN_0050bf20();
+                show_after_session();
             }
             else {
                 if (session_type == 4) {
-                    FUN_00487020();
+                    take_grid_positions();
                     if (((unsigned int)stages_to_play >> 4 & 1) != 0 || ((unsigned int)stages_to_play >> 3 & 1) != 0) {
-                        FUN_0050b0c0();
+                        show_race_order_page();
                         DAT_0066d268 = 1;
                     }
                     else {

@@ -4,7 +4,7 @@
 extern int movie_file;
 __declspec(dllimport) int __stdcall _lopen(int, int);
 
-int FUN_004ee790(int name)
+int open_movie_file(int name)
 {
     movie_file = _lopen(name, 0);
     if (movie_file == -1) {

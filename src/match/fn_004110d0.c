@@ -4,7 +4,7 @@
 extern int strlen();
 extern int toupper();
 
-int FUN_004110d0(int text)
+int capitalise_words(int text)
 {
     int i;
     unsigned char local_1;

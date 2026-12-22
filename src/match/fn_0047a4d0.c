@@ -12,7 +12,7 @@ extern int draw_picture();
 extern int show_area();
 extern int restore_area();
 
-void FUN_0047a4d0(int redraw)
+void blink_sponsor_zone(int redraw)
 {
     if (DAT_00718148 != 0) {
         draw_picture(0, *(int *)(sponsor_zone_x + DAT_00680395 * 4), *(int *)(sponsor_zone_y + DAT_00680395 * 4), *(int *)(sponsor_zone_width + DAT_00680395 * 4), *(int *)(sponsor_zone_height + DAT_00680395 * 4), graphics_buffer + 0x4e20);

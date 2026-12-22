@@ -10,7 +10,7 @@ int advance_game(char key);
 int show_page(unsigned int flags);
 int set_up_control(int control, char *label, unsigned int key, int key_position, int picture, unsigned int flags);
 int icon_bar_action(void);
-int FUN_004707d0(void);
+int leave_finance_pages(void);
 int next_event(void);
 
 void finance_page_action(void)
@@ -26,7 +26,7 @@ void finance_page_action(void)
             next_event();
         }
         else {
-            FUN_004707d0();
+            leave_finance_pages();
         }
         break;
     case 2:

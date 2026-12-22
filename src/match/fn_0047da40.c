@@ -5,7 +5,7 @@
 
 extern int unused_0;
 extern int unused_1;
-extern char DAT_00680380[];
+extern char goods_wanted[];
 extern char DAT_0069ee24[];
 extern char text_buffer[];
 extern char title_buffer[];
@@ -19,7 +19,7 @@ extern int send_mail();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-int FUN_0047da40(int team, int param_2, int amount, char param_4)
+int agree_licence(int team, int goods, int amount, char races)
 {
     int result_2;
     int format;
@@ -35,7 +35,7 @@ int FUN_0047da40(int team, int param_2, int amount, char param_4)
 
     result_2 = 1;
     the_position = teams[team].position;
-    if (*(unsigned char *)(DAT_00680380 + param_2) == 0) {
+    if (*(unsigned char *)(goods_wanted + goods) == 0) {
         LoadStringA(app_instance, 0x1fa5, (int)title_buffer, 0xff);
         title_a = (int)title_buffer;
         LoadStringA(app_instance, 0x1fa4, (int)text_buffer, 0xff);
@@ -43,37 +43,37 @@ int FUN_0047da40(int team, int param_2, int amount, char param_4)
         show_message(main_window, this_text, title_a, 0);
         return 0;
     }
-    if ((*(unsigned char *)(DAT_00718480 + param_2) & 8) != 0) {
+    if ((*(unsigned char *)(DAT_00718480 + goods) & 8) != 0) {
         LoadStringA(app_instance, 0x1fa6, (int)text_buffer, 0xff);
         format = (int)text_buffer;
-        sprintf((int)text_9, format, money_text(amount), (unsigned char)param_4);
+        sprintf((int)text_9, format, money_text(amount), (unsigned char)races);
         LoadStringA(app_instance, 0x1fa5, (int)title_buffer, 0xff);
         title_3 = (int)title_buffer;
         if (show_message(main_window, (int)text_9, title_3, 4) == 6) {
-            teams[team].goods_state[param_2] = 0x1a;
-            *(int *)(DAT_0069ee24 + (param_2 << 2) + team * 0xe78) = amount;
-            teams[team].goods_races_left[param_2] = param_4;
-            teams[team].goods_races[param_2] = param_4;
-            send_mail(team, 0, 6, 0, param_2, amount, (unsigned char)param_4);
+            teams[team].goods_state[goods] = 0x1a;
+            *(int *)(DAT_0069ee24 + (goods << 2) + team * 0xe78) = amount;
+            teams[team].goods_races_left[goods] = races;
+            teams[team].goods_races[goods] = races;
+            send_mail(team, 0, 6, 0, goods, amount, (unsigned char)races);
             return 1;
         }
         else {
             return 0;
         }
     }
-    result_2 = FUN_0047de60(team, param_2);
+    result_2 = FUN_0047de60(team, goods);
     if (result_2 == 0) {
         LoadStringA(app_instance, 0x1fa7, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
-        sprintf((int)text_9, this_format, money_text(amount), (unsigned char)param_4);
+        sprintf((int)text_9, this_format, money_text(amount), (unsigned char)races);
         LoadStringA(app_instance, 0x1fa5, (int)title_buffer, 0xff);
         title = (int)title_buffer;
         if (show_message(main_window, (int)text_9, title, 4) == 6) {
-            teams[team].goods_state[param_2] = 0;
-            *(int *)(DAT_0069ee24 + (param_2 << 2) + team * 0xe78) = amount;
-            teams[team].goods_races_left[param_2] = param_4;
-            teams[team].goods_races[param_2] = param_4;
-            send_mail(team, 0, 6, 1, param_2, amount, (unsigned char)param_4);
+            teams[team].goods_state[goods] = 0;
+            *(int *)(DAT_0069ee24 + (goods << 2) + team * 0xe78) = amount;
+            teams[team].goods_races_left[goods] = races;
+            teams[team].goods_races[goods] = races;
+            send_mail(team, 0, 6, 1, goods, amount, (unsigned char)races);
             result_2 = 1;
         }
         else {

@@ -25,18 +25,18 @@ extern char DAT_00715860[];
 extern char DAT_00715870[];
 extern int load_file_block(int, int, int, char);
 extern int draw_text();
-extern int FUN_00407bb0();
+extern int draw_next_race_bar();
 extern int text_width();
 extern int draw_picture();
-extern int FUN_00409ba0();
-extern int FUN_0040d500();
+extern int shade_page_area();
+extern int draw_menu_titles();
 extern int load_team_logo();
-extern int FUN_00410870();
+extern int office_picture_name();
 extern int load_backdrop();
 extern int save_screen();
 extern int restore_screen();
-extern int FUN_004129e0();
-extern int FUN_00450820();
+extern int load_page_picture_area();
+extern int draw_icon_bar();
 extern int FUN_004f16f0();
 extern int draw_race_flag();
 extern int memcpy();
@@ -48,7 +48,7 @@ void draw_page_background(char background)
     int local_5;
     int m;
     int local_4;
-    int local_544;
+    int area_k;
     int local_3;
     int local_2;
     int local_1;
@@ -535,7 +535,7 @@ void draw_page_background(char background)
         local_14 = 0;
         break;
     case 0x5a:
-        FUN_00410870((int)&this_name);
+        office_picture_name((int)&this_name);
         x_a = 0;
         local_14 = 0;
         break;
@@ -603,21 +603,21 @@ void draw_page_background(char background)
     if (page_background != background) {
         load_backdrop((int)&this_name, 0x14);
         if (local_14 != 0) {
-            FUN_0040d500();
+            draw_menu_titles();
         }
         switch (background) {
         case 0x2d:
             load_backdrop("build.pcx", 0x34);
-            FUN_00450820();
+            draw_icon_bar();
             break;
         case 0x43:
             *(short *)&local_4 = teams[player_team].chassis_percent;
-            local_544 = 0;
+            area_k = 0;
             local_3 = 0;
             local_2 = (local_4 & 0xffff) * 0x1fc / 0x64 + 0x28;
             local_1 = 0x1cc;
-            FUN_00409ba0(0xe, 0x30, 0xb4, 0x91, 0x700);
-            FUN_004129e0("cars\\10.pcx", (int)&local_544, 0x14);
+            shade_page_area(0xe, 0x30, 0xb4, 0x91, 0x700);
+            load_page_picture_area("cars\\10.pcx", (int)&area_k, 0x14);
             break;
         case 0x50:
         case 0x55:
@@ -685,7 +685,7 @@ void draw_page_background(char background)
     }
     if (local_14 == 1) {
         team_bar_shown = 1;
-        FUN_00407bb0(player_team, 4);
+        draw_next_race_bar(player_team, 4);
     }
     else {
         team_bar_shown = 0;

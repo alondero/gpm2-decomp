@@ -8,16 +8,16 @@
 #define ZEXT14(x) ((unsigned int)(unsigned char)(x))
 
 extern unsigned char season_number;
-int FUN_004111c0(int team, int param_2);
+int points_in_season(int team, int season);
 
-unsigned int FUN_004108b0(int team)
+unsigned int achievement_level(int team)
 {
     int local_c4;
-    int local_c8;
-    unsigned int local_c0;
+    int season;
+    unsigned int achievement_step_2;
     int local_bc [46];
 
-    local_c8 = 0;
+    season = 0;
     local_bc[0] = 1;
     local_bc[1] = 2;
     local_bc[2] = 4;
@@ -64,21 +64,21 @@ unsigned int FUN_004108b0(int team)
     local_bc[0x2b] = 18000;
     local_bc[0x2c] = 20000;
     local_bc[0x2d] = 25000;
-    for (local_c4 = 0; local_c8 <= (int)(unsigned int)season_number; local_c8 = 1 + local_c8) {
-        local_c4 = local_c4 + FUN_004111c0(team, local_c8);
+    for (local_c4 = 0; season <= (int)(unsigned int)season_number; season = 1 + season) {
+        local_c4 = local_c4 + points_in_season(team, season);
     }
-    local_c0 = (unsigned int)teams[team].field_aea;
-    while (local_bc[local_c0] < local_c4) {
-        local_c0 = local_c0 + 1;
-        if (local_c0 >= 0x2e) break;
+    achievement_step_2 = (unsigned int)teams[team].achievement_step;
+    while (local_bc[achievement_step_2] < local_c4) {
+        achievement_step_2 = achievement_step_2 + 1;
+        if (achievement_step_2 >= 0x2e) break;
     }
-    if ((int)(unsigned int)teams[team].field_aea < (int)local_c0) {
-        teams[team].field_aea = (unsigned char)local_c0;
-        teams[team].field_aeb++;
+    if ((int)(unsigned int)teams[team].achievement_step < (int)achievement_step_2) {
+        teams[team].achievement_step = (unsigned char)achievement_step_2;
+        teams[team].achievement_level++;
 
-        if (9 <= teams[team].field_aeb) {
-            teams[team].field_aeb = 9;
+        if (9 <= teams[team].achievement_level) {
+            teams[team].achievement_level = 9;
         }
     }
-    return ZEXT14(teams[team].field_aeb);
+    return ZEXT14(teams[team].achievement_level);
 }

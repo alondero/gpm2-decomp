@@ -4,7 +4,7 @@
 extern int DAT_0071c7fc;
 int realloc();
 
-int FUN_00534dd0(int *param_1, int param_2)
+int resize(int *param_1, int param_2)
 {
     int pp;
 

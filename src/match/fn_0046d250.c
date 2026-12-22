@@ -3,47 +3,47 @@
 
 #include "chassis.h"
 
-int FUN_0046d250(int param_1, int team, int seat)
+int pack_car_setup(int buffer, int team, int seat)
 {
     int this_part;
     int f;
 
     this_part = (int)(chassis[team][seat].part);
-    *(int *)(param_1) = team;
-    param_1 += 4;
-    *(int *)(param_1) = seat;
-    param_1 += 4;
-    *(int *)(param_1) = 7;
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x2a);
-    param_1 += 4;
+    *(int *)(buffer) = team;
+    buffer += 4;
+    *(int *)(buffer) = seat;
+    buffer += 4;
+    *(int *)(buffer) = 7;
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x2a);
+    buffer += 4;
     for (f = 0; f < 7; f++) {
-        *(int *)(param_1) = *(short *)(this_part + f * 2 + 0x1c);
-        param_1 += 4;
+        *(int *)(buffer) = *(short *)(this_part + f * 2 + 0x1c);
+        buffer += 4;
     }
-    *(int *)(param_1) = *(short *)(this_part + 0x1a);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x16);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x18);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x1a);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x72);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x76);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x74);
-    param_1 += 4;
-    *(int *)(param_1) = *(short *)(this_part + 0x2c);
-    param_1 += 4;
-    *(int *)(param_1) = *(unsigned char *)(this_part + 0x89);
-    param_1 += 4;
-    *(int *)(param_1) = *(unsigned char *)(this_part + 0x8a);
-    param_1 += 4;
-    *(int *)(param_1) = *(unsigned char *)(this_part + 0x8b);
-    param_1 += 4;
-    *(int *)(param_1) = *(unsigned char *)(this_part + 0x8c);
-    param_1 += 4;
-    return param_1;
+    *(int *)(buffer) = *(short *)(this_part + 0x1a);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x16);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x18);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x1a);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x72);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x76);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x74);
+    buffer += 4;
+    *(int *)(buffer) = *(short *)(this_part + 0x2c);
+    buffer += 4;
+    *(int *)(buffer) = *(unsigned char *)(this_part + 0x89);
+    buffer += 4;
+    *(int *)(buffer) = *(unsigned char *)(this_part + 0x8a);
+    buffer += 4;
+    *(int *)(buffer) = *(unsigned char *)(this_part + 0x8b);
+    buffer += 4;
+    *(int *)(buffer) = *(unsigned char *)(this_part + 0x8c);
+    buffer += 4;
+    return buffer;
 }

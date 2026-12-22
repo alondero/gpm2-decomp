@@ -2,20 +2,20 @@
 // Oracle function at virtual address 0x00536030.
 
 extern int connection_window;
-extern int DAT_005488f8;
+extern int dde_instance_handle;
 extern unsigned char DAT_0054b9d0[];
 extern int DAT_0054cc2c;
 extern unsigned char text_buffer[];
 extern int app_instance;
 void centre_window(int handle, int other_handle);
-int FUN_005361a0();
+int master_or_slave_dialog();
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int handle, int item, int message, int wparam, int lparam);
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 __declspec(dllimport) int __stdcall MessageBoxA(int handle, char *text, char *title, int flags);
 __declspec(dllimport) int __stdcall EndDialog(int handle, int result);
 __declspec(dllimport) int __stdcall DialogBoxParamA(int instance, int template, int handle, int proc, int lparam);
 
-int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
+int __stdcall machine_name_dialog(int dialog, int message, int wparam, int lparam)
 {
     unsigned short len;
     char *error;
@@ -37,8 +37,8 @@ int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
                 break;
             }
             EndDialog(dialog, 0);
-            DAT_0054cc2c = (int)FUN_005361a0;
-            DialogBoxParamA(DAT_005488f8, 0x66, connection_window, DAT_0054cc2c, 0);
+            DAT_0054cc2c = (int)master_or_slave_dialog;
+            DialogBoxParamA(dde_instance_handle, 0x66, connection_window, DAT_0054cc2c, 0);
             return 1;
         case 2:
             EndDialog(dialog, 0);

@@ -7,13 +7,13 @@ extern unsigned short race_flags;
 extern char session_started;
 int send_packet();
 
-void set_session_started(int param_1)
+void set_session_started(int started)
 {
     int data;
 
-    if (network_mode != 0 && network_player == 0 && session_started != param_1 && (race_flags & 8) == 0) {
-        data = param_1;
+    if (network_mode != 0 && network_player == 0 && session_started != started && (race_flags & 8) == 0) {
+        data = started;
         send_packet(0x88, 0, 0xfe, 0, &data, 4);
     }
-    session_started = param_1;
+    session_started = started;
 }

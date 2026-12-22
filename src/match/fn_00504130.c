@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00504130.
 
 extern short player_team;
-void FUN_00504160();
+void send_team_file();
 
-void FUN_00504130()
+void send_own_team_to_master()
 {
-    FUN_00504160(0xfc, player_team, 0x4f);
+    send_team_file(0xfc, player_team, 0x4f);
 }

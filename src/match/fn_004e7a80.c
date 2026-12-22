@@ -4,21 +4,21 @@
 extern unsigned char cheats_on;
 extern unsigned int pressed_key;
 int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
-int FUN_004e82b0(void);
-int FUN_004e8320(void);
-int FUN_004e8390(void);
+int add_every_story(void);
+int add_team_stories(void);
+int write_every_story(void);
 
-void FUN_004e7a80(void)
+void news_page_key(void)
 {
     if (cheats_on != 0) {
         if (pressed_key == 0x61) {
-            FUN_004e82b0();
+            add_every_story();
         }
         if (pressed_key == 100) {
-            FUN_004e8390();
+            write_every_story();
         }
         if (pressed_key == 0x74) {
-            FUN_004e8320();
+            add_team_stories();
         }
         if (pressed_key == 99) {
             add_news(0, 0, 0);

@@ -4,7 +4,7 @@
 int sprintf();
 void redraw_text();
 
-void FUN_004432f0(int param_1, int x, int y, int width, int font)
+void redraw_long_number(int param_1, int x, int y, int width, int font)
 {
     char text[20];
 

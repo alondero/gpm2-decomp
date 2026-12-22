@@ -5,7 +5,7 @@
 
 int activate_window(int window);
 
-void FUN_004f5050(void)
+void activate_first_window(void)
 {
     int window;
 

@@ -17,7 +17,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 
-void FUN_00418f70(void)
+void draw_termination_panel(void)
 {
     char *format;
     char this_text [200];

@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004032e0.
 
-extern char DAT_006dadf0[];
+extern char game_path[];
 int load_file();
 int strcpy();
 int strcat();
 
-void FUN_004032e0(char *text, int buffer, int size)
+void load_file_from_game_folder(char *text, int buffer, int size)
 {
     char local[260];
 
-    strcpy(local, DAT_006dadf0);
+    strcpy(local, game_path);
     strcat(local, text);
     load_file(local, buffer, size);
     return;

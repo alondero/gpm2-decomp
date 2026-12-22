@@ -20,7 +20,7 @@ int disable_control(int control);
 int add_icon_bar(void);
 int draw_mail_list_page(void);
 int mail_list_page_action(void);
-int FUN_004d77a0(void);
+int move_or_drop_sponsor_offers(void);
 
 void show_mail_list_page(void)
 {
@@ -28,7 +28,7 @@ void show_mail_list_page(void)
 
     i = 1;
     load_file(s_handfont_edy_0071a830, &letter_font, 0xe000);
-    FUN_004d77a0();
+    move_or_drop_sponsor_offers();
     open_page(draw_mail_list_page, mail_list_page_action, ignore_key);
     add_control(0, &DAT_0071a840, 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
     add_control(0, &DAT_0071a844, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);

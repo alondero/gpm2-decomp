@@ -13,7 +13,7 @@ int show_new_mail_page(void);
 int remove_deleted_mail(int team);
 int abs();
 
-void FUN_004de850(void)
+void mail_from_action(void)
 {
     switch (active_control) {
     case 0:

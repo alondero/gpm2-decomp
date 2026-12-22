@@ -4,7 +4,7 @@
 int sprintf();
 void redraw_text();
 
-void FUN_004432a0(int age, int x, int y, int width, int font)
+void redraw_number(int age, int x, int y, int width, int font)
 {
     char text[20];
 

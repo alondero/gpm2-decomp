@@ -9,7 +9,7 @@ int next_event(void);
 int show_buy_parts_page(void);
 int close_notice(void);
 
-void FUN_004d0140(void)
+void buy_missing_chassis(void)
 {
     int the_seat;
     int seat;

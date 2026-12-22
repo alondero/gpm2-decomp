@@ -7,22 +7,22 @@ extern unsigned char text_buffer[];
 extern int app_instance;
 extern int main_window;
 extern unsigned char page_background;
-void FUN_00508030();
+void reset_serial_link();
 void load_team_logo();
 void close_notice();
 void next_event();
 int find_ended_team();
-void FUN_004d20a0();
+void end_careers();
 void announce_next_race();
-void FUN_004accc0();
+void resume_saved_session();
 int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
-void FUN_00502130(int command)
+void finish_link_wait(int command)
 {
     char *text;
 
-    FUN_00508030();
+    reset_serial_link();
     player_team = network_player;
     load_team_logo();
     close_notice();
@@ -41,19 +41,19 @@ void FUN_00502130(int command)
             show_message(main_window, text, "Grand Prix Manager 2", 0);
         }
         page_background = 0xff;
-        FUN_004accc0();
+        resume_saved_session();
         break;
     case 0x70:
         close_notice();
         if (find_ended_team() != -1) {
-            FUN_004d20a0();
+            end_careers();
         } else {
             announce_next_race();
         }
         break;
     default:
         page_background = 0xff;
-        FUN_004accc0();
+        resume_saved_session();
         break;
     }
 }

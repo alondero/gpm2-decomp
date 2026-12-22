@@ -10,7 +10,7 @@ extern unsigned char DAT_006b47ac[];
 #define CARB(off) ((unsigned char *)DAT_00638ba8)[car * 0x606 + (off)]
 #define MIXED(base) *(short *)&base[CARB(0x26) * 0x90 + CARW(0x24) * 0x1b0]
 
-char FUN_0051f8a0(int car)
+char setup_is_extreme(int car)
 {
     int value;
 

@@ -17,7 +17,7 @@ int text_width(int text, unsigned int font);
 unsigned char * driver_name(int driver);
 int car_in_place(int place);
 
-void FUN_0049fa30(void)
+void clear_team_times(void)
 {
     int this_row_count;
     int final_measure_3;

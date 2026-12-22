@@ -11,17 +11,17 @@
 int strcpy();
 int strlen();
 
-unsigned int FUN_004adac0(HFILE file, int param_2, int param_3)
+unsigned int write_names(HFILE file, int names, int count)
 {
     short the_len;
     char the_text[52];
 
-    while (param_3-- > 0) {
-        the_len = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
+    while (count-- > 0) {
+        the_len = (short)(strlen(*(char **)(names + count * 4)) + 1);
         if (_lwrite(file, (LPCCH)&the_len, 2) == 0xffffffff) {
             return 0;
         }
-        strcpy(the_text, *(char **)(param_2 + param_3 * 4));
+        strcpy(the_text, *(char **)(names + count * 4));
         if (_lwrite(file, the_text, (int)the_len) == 0xffffffff) {
             return 0;
         }

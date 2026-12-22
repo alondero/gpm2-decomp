@@ -32,18 +32,18 @@ void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int load_file();
 extern int load_backdrop();
-extern int FUN_0042cbc0();
+extern int load_main_buttons();
 extern int load_large_buttons();
 extern int reset_game_data();
 extern int FUN_0043a250();
-extern int FUN_0043ae60();
-extern int FUN_0043b340();
+extern int keep_original_names();
+extern int load_names_file();
 extern int trim_name();
 extern int name_suppliers();
 extern int strcpy();
 extern int strlen();
 
-void FUN_0042bf70(void)
+void prepare_game_data(void)
 {
     int j;
     int i;
@@ -196,8 +196,8 @@ void FUN_0042bf70(void)
     *(char *)((local_4_l + 3)) = 0;
     player_team = 0;
     load_file((int)DAT_007162f8, (int)tick_cross_pictures, 0x10e0);
-    FUN_0043b340();
-    FUN_0043ae60();
+    load_names_file();
+    keep_original_names();
     for (i = 0; i < 0x32; i++) {
         trim_name((int)(invented_names + i * 0x14), (int)(invented_names + i * 0x14));
     }
@@ -377,6 +377,6 @@ void FUN_0042bf70(void)
     reset_game_data();
     load_backdrop((int)DAT_00716308, 0x104);
     menu_mode = 0xb;
-    FUN_0042cbc0();
+    load_main_buttons();
     load_large_buttons();
 }

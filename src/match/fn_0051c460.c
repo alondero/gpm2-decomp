@@ -40,7 +40,7 @@ int draw_aligned_text();
 int car_in_place(int place);
 char * last_name(char *name);
 int * gap_between_cars(int *param_1, int car, int other_car);
-unsigned int FUN_00522ac0(int car, int other_car, char *text, unsigned char param_4);
+unsigned int gap_text(int car, int other_car, char *text, unsigned char flags);
 int car_number(int car);
 int sprintf();
 
@@ -231,7 +231,7 @@ void FUN_0051c460(void)
                 (unsigned int)cars[focus_car].lap);
         }
         else {
-            FUN_00522ac0((int)focus_car, f.car, f.text_7, 1);
+            gap_text((int)focus_car, f.car, f.text_7, 1);
         }
         f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
         text_colour = 0xb;
@@ -318,7 +318,7 @@ void FUN_0051c460(void)
                     (unsigned int)cars[f.car].lap);
             }
             else {
-                FUN_00522ac0((int)focus_car, f.car, f.text_7, 1);
+                gap_text((int)focus_car, f.car, f.text_7, 1);
             }
             f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
             text_colour = 0xb;

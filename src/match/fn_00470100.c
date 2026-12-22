@@ -19,8 +19,8 @@ extern int pressed_key;
 extern int panel_control;
 extern int active_control;
 extern int label_letter_width(char);
-extern int FUN_00406ec0();
-extern int FUN_0044f520();
+extern int panel_mouse_down();
+extern int page_mouse_down();
 extern int finish_text_field();
 extern int draw_text_field();
 extern int strlen();
@@ -52,14 +52,14 @@ void place_text_cursor(void)
                     (*(int (*)())panel_handler)();
                     panel_control = 0x270f;
                 }
-                FUN_00406ec0();
+                panel_mouse_down();
             }
             else {
                 if (active_control != 0x270f) {
                     (*(int (*)())page_handler)();
                     active_control = 0x270f;
                 }
-                FUN_0044f520();
+                page_mouse_down();
             }
         }
     }

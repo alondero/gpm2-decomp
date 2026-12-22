@@ -6,7 +6,7 @@
 extern int DAT_0069eb3b[];
 int laps_to_next_stop();
 
-void FUN_00520980(int car)
+void refuel_computer_car(int car)
 {
     if (*(unsigned char *)&DAT_0069eb3b[cars[car].team * 926] == 0) {
         cars[car].fuel_laps = laps_to_next_stop(car);

@@ -4,7 +4,7 @@
 extern int page_choice_1;
 extern char DAT_0069ec30[];
 
-int FUN_0047f2a0(int team)
+int sponsors_free_time(int team)
 {
     int i;
     int this_result;

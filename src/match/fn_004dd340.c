@@ -27,7 +27,7 @@ extern int draw_money();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004dd340(int team)
+void draw_supplier_mail(int team)
 {
 #pragma pack(push, 1)
     struct {

@@ -7,10 +7,10 @@ extern unsigned char session_type;
 extern char fastest_pit_times[];
 void add_race_time();
 
-void FUN_0052ffd0(int car, int param_2)
+void record_pit_time(int car, int milliseconds)
 {
-    if (param_2 != 0 && session_type == 5) {
-        add_race_time(fastest_pit_times, car, 0, 0, param_2 / 1000, (param_2 - (param_2 / 1000) * 1000) / 100,
+    if (milliseconds != 0 && session_type == 5) {
+        add_race_time(fastest_pit_times, car, 0, 0, milliseconds / 1000, (milliseconds - (milliseconds / 1000) * 1000) / 100,
             cars[car].lap);
     }
 }

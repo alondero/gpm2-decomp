@@ -19,7 +19,7 @@ int newest_part(int team, int component);
 void add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 int rand();
 
-void FUN_004c8680(int param_1)
+void punish_illegal_cars(int teams_done)
 {
     struct {
         int override_level;
@@ -64,7 +64,7 @@ void FUN_004c8680(int param_1)
                 if (((((int)((0x13 - (unsigned int)teams[f.driver].position) * rand()) / 0x7fff < (int)f.value) ||
                     ((banned_driver_aids & (*(unsigned short *)(&DAT_006b4794 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4)) & 4 | 0x40)) != 0)) ||
                     (*(short *)(&DAT_006b47f4 + ((f.session * 9) << 4) + ((f.driver * 0x1b) << 4)) < minimum_weight)) &&
-                    (*(unsigned char *)(f.driver + param_1) == 0)) {
+                    (*(unsigned char *)(f.driver + teams_done) == 0)) {
                     f.amount = 0;
                     f.small_level = 0;
                     f.not_two = 0;
@@ -93,10 +93,10 @@ void FUN_004c8680(int param_1)
                     if (((race_index & 7) == 0) && (teams[f.driver].control == 0)) {
                         add_news(0x10, f.driver, ((rand() * 10) / 0x7fff) << 2);
                     }
-                    *(unsigned char *)(f.driver + param_1) = 1;
+                    *(unsigned char *)(f.driver + teams_done) = 1;
                 }
                 else {
-                    *(unsigned char *)(f.driver + param_1) = 0;
+                    *(unsigned char *)(f.driver + teams_done) = 0;
                 }
             }
         }

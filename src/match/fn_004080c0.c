@@ -30,7 +30,7 @@ extern int large_buttons;
 extern int scratch_buffer;
 __declspec(dllimport) int __stdcall GlobalLock(int);
 
-void FUN_004080c0()
+void lock_buffers()
 {
     DAT_006b75ec = GlobalLock(DAT_006e86a0);
     saved_screen = DAT_006b75ec;

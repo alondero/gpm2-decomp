@@ -25,8 +25,8 @@ extern int draw_text();
 extern int text_width();
 extern int driver_name();
 extern int fill_area();
-extern int FUN_0049fa30();
-extern int FUN_004f7540();
+extern int clear_team_times();
+extern int draw_positions_window();
 extern int last_split_passed();
 extern int split_time();
 extern int gap_between_cars();
@@ -34,7 +34,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_0049fc90(void)
+void draw_race_order(void)
 {
     int text_8;
     int text_7;
@@ -73,14 +73,14 @@ void FUN_0049fc90(void)
 
     local_14 = (int)&local_13;
     if ((race_flags & 8) != 0 || session_type != 5) {
-        FUN_004f7540();
+        draw_positions_window();
         return;
     }
     else {
         if ((race_flags & 0x200) != 0 || session_type != 5) {
         }
         else {
-            FUN_0049fa30();
+            clear_team_times();
             return;
         }
     }

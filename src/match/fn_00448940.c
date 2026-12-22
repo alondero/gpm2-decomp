@@ -16,7 +16,7 @@ extern unsigned char *PTR_s_xxxxx_00715fc0;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 
-void FUN_00448940(int control, int param_2)
+void draw_drop_down_button(int control, int param_2)
 {
     int i;
     int x_9;

@@ -9,7 +9,7 @@ int upper_case(unsigned char *text);
 int strchr();
 int strcpy();
 
-int FUN_0044c800(char *text)
+int draw_panel_heading(char *text)
 {
     char *the_text;
     int this_x;

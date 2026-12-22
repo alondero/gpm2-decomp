@@ -3,8 +3,8 @@
 
 #include "driver.h"
 
-extern char DAT_0042a450[];
-extern char DAT_0042a9b0[];
+extern char draw_formula_one_drivers_panel[];
+extern char formula_one_drivers_panel_action[];
 extern int marked_driver_row;
 extern char text_buffer[];
 extern char title_buffer[];
@@ -20,7 +20,7 @@ extern int driver_is_known();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0042a220(void)
+void show_formula_one_drivers_panel(void)
 {
     int count_7;
     int local_8;
@@ -33,7 +33,7 @@ void FUN_0042a220(void)
 
     LoadStringA(app_instance, 0x1914, (int)text_buffer, 0xff);
     title_2 = (int)text_buffer;
-    open_panel(title_2, 0, 0, 1, (int)DAT_0042a450, (int)DAT_0042a9b0);
+    open_panel(title_2, 0, 0, 1, (int)draw_formula_one_drivers_panel, (int)formula_one_drivers_panel_action);
     LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
     label_4 = (int)text_buffer;
     add_panel_control(0, label_4, 0, 0, 2, 0x6f, 1, 0, 0x4100);

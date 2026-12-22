@@ -5,12 +5,12 @@
 #include <windows.h>
 
 typedef struct { unsigned int values[4]; } rectangle_004129e0;
-extern rectangle_004129e0 DAT_006b7600;
+extern rectangle_004129e0 picture_area;
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 
-void FUN_004129e0(unsigned int name, unsigned int *param_2, unsigned int param_3)
+void load_page_picture_area(unsigned int name, unsigned int *area, unsigned int flags)
 {
-    DAT_006b7600 = *(rectangle_004129e0 *)param_2;
-    load_page_picture(name, 0, 0, 0x280, 0x1cc, param_3 | 0x200);
+    picture_area = *(rectangle_004129e0 *)area;
+    load_page_picture(name, 0, 0, 0x280, 0x1cc, flags | 0x200);
     return;
 }

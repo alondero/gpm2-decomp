@@ -8,7 +8,7 @@ extern char car_incident;
 int part_can_fail(int team, int seat, int component);
 int rand();
 
-void FUN_004a80f0(void)
+void apply_car_incidents(void)
 {
     char *the_row;
     int this_random;

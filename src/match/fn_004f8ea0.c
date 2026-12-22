@@ -9,7 +9,7 @@ extern int debug_window;
 extern char s_Debug_Window_0071b4b0[];
 extern char s_The_CloseDebugWindow_function_ha_0071b4c0[];
 
-unsigned int FUN_004f8ea0(void)
+unsigned int close_debug_window(void)
 {
     unsigned int result;
 

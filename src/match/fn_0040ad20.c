@@ -10,7 +10,7 @@ int restore_menu_area(void);
 int highlight_menu_line(int line);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0040ad20(void)
+void menu_mouse_move(void)
 {
     int menu;
 

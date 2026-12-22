@@ -5,7 +5,7 @@ int cancel_delayed_call();
 int show_career_options_page();
 int fade_to_black();
 
-void FUN_004ef330()
+void leave_old_title_page()
 {
     cancel_delayed_call();
     fade_to_black(show_career_options_page);

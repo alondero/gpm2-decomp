@@ -3,12 +3,12 @@
 
 void send_packet();
 
-void FUN_005022a0(int param_1, int param_2, int param_3)
+void send_three_numbers(int first, int second, int third)
 {
     int data[3];
 
-    data[0] = param_1;
-    data[1] = param_2;
-    data[2] = param_3;
+    data[0] = first;
+    data[1] = second;
+    data[2] = third;
     send_packet(0x35, 0, 0xfc, 0, data, 0xc);
 }

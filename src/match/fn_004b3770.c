@@ -18,7 +18,7 @@ int stop_wave(void);
 int __stdcall mciGetErrorStringA(int, int, int);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
+MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int param_3)
 {
     struct frame {
         unsigned char local_f0 [4];
@@ -49,7 +49,7 @@ MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
         }
     }
     f.handle = handle;
-    if ((param_1 & 1) != 0) {
+    if ((flags & 1) != 0) {
         f.local_d8 = DAT_0061b230;
     }
     else {

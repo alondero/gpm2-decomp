@@ -32,7 +32,7 @@ int set_cursor(int cursor_id);
 int sprintf();
 int strcpy();
 
-void FUN_005309c0(unsigned char *name)
+void show_received_qualifying_times(unsigned char *name)
 {
     int this_count;
     unsigned char *the_base;

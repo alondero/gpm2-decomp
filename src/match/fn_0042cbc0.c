@@ -4,7 +4,7 @@
 extern int DAT_006be73c;
 int load_file();
 
-void FUN_0042cbc0()
+void load_main_buttons()
 {
     load_file("mainbutt.edy", DAT_006be73c, 0xce40);
 }

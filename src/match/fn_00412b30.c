@@ -6,7 +6,7 @@
 extern int page_subject;
 extern char staff_kind;
 
-void FUN_00412b30(void)
+void order_assistant_salaries(void)
 {
     int i;
 

@@ -9,7 +9,7 @@ extern short player_team;
 extern int memset();
 extern int rand();
 
-void FUN_004197a0(void)
+void pick_spare_driver(void)
 {
     int the_driver;
     int local_1;
@@ -27,7 +27,7 @@ void FUN_004197a0(void)
     drivers[the_driver].latest_points = 0;
     drivers[the_driver].latest_position = 0xff;
     drivers[the_driver].championships = 0;
-    drivers[the_driver].field_65 = 0;
+    drivers[the_driver].fame = 0;
     drivers[the_driver].morale = 0;
     teams[player_team].driver_talks[the_driver] = 0;
 }

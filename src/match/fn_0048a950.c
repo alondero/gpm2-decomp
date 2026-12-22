@@ -17,13 +17,13 @@ extern short track_number;
 extern char s_tracks_track_d_trk_00718904[];
 extern char s_tracks_track_d_ttd_00718918[];
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
-int FUN_00412f40(long param_1, int param_2, int param_3);
+int ask_amount(long amount, int lowest, int highest);
 int ask_file_name(void);
-int FUN_0048aa60(unsigned int x, unsigned int y);
+int follow_track_line(unsigned int x, unsigned int y);
 int sprintf();
 int strcpy();
 
-void FUN_0048a950(void)
+void record_track_path(void)
 {
     unsigned int i;
     char text_3[32];
@@ -36,9 +36,9 @@ void FUN_0048a950(void)
     DAT_00661138 = track_write_point;
     track_write_point = track_write_point + 4;
     DAT_00647458 = 0;
-    i = FUN_00412f40(i, 0x280, 0);
-    j = FUN_00412f40(j, 0x1cc, 0);
-    FUN_0048aa60(i, j);
+    i = ask_amount(i, 0x280, 0);
+    j = ask_amount(j, 0x1cc, 0);
+    follow_track_line(i, j);
     *(short *)DAT_00661138 = DAT_00647458 - 2;
     sprintf(text_3, s_tracks_track_d_ttd_00718918, (int)track_number);
     strcpy(&file_name_buffer, text_3);

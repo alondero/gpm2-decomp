@@ -4,14 +4,14 @@
 #include "popup.h"
 
 extern unsigned int menu_line_shown;
-int FUN_0040afc0(unsigned int param_1, unsigned int top, unsigned int param_3, unsigned int bottom);
+int swap_menu_colours(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void highlight_menu_line(int line)
 {
     if ((line != 9999) && (menu_line_shown != line)) {
         if (menu_line_shown != 9999) {
-            FUN_0040afc0(menu_lines[menu_line_shown].left + 1,
+            swap_menu_colours(menu_lines[menu_line_shown].left + 1,
                 menu_lines[menu_line_shown].top,
                 menu_lines[menu_line_shown].right - 1,
                 menu_lines[menu_line_shown].bottom);
@@ -22,7 +22,7 @@ void highlight_menu_line(int line)
         }
         if (line < 0xf) {
             menu_line_shown = line;
-            FUN_0040afc0(menu_lines[line].left + 1,
+            swap_menu_colours(menu_lines[line].left + 1,
                 menu_lines[line].top,
                 menu_lines[line].right - 1,
                 menu_lines[line].bottom);

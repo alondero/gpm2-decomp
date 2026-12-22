@@ -7,7 +7,7 @@ int open_panel();
 int add_panel_buttons();
 int add_panel_control();
 int show_panel();
-int FUN_0040fbc0();
+int set_cheat_mode_label();
 int cheat_panel_action();
 int draw_cheat_panel();
 
@@ -25,6 +25,6 @@ void show_cheat_panel()
     add_panel_control(0, "Play All Waves", 0, 0x5a, 6, 0x65, 2, 0, 0x800);
     add_panel_control(0, "Improve Driver Aids", 0, 0x96, 6, 0x62, 1, 0, 0x400);
     add_panel_control(0, "Cheat Mode", 0, 0x96, 6, 0x65, 2, 0, 0x800);
-    FUN_0040fbc0();
+    set_cheat_mode_label();
     show_panel(0);
 }

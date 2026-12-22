@@ -10,7 +10,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_00458be0(int redraw)
+void draw_centre_of_gravity(int redraw)
 {
     restore_area(0xf, 0x65, 200, 0xc);
     draw_picture(0, (int)chassis[page_choice_1][page_choice_2].centre_of_gravity, 0x65,

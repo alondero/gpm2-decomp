@@ -3,11 +3,11 @@
 
 extern char text_colour;
 int draw_centred_text();
-int FUN_00411d00();
+int draw_menu_strip();
 
 void draw_title_text(int text)
 {
-    FUN_00411d00();
+    draw_menu_strip();
     text_colour = 10;
     draw_centred_text(text, 0x140, 4, 7);
 }

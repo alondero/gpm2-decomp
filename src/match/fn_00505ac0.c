@@ -1,20 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505ac0.
 
-extern char DAT_00505fb0[];
+extern char chat_options_dialog[];
 extern int DAT_0053e888;
 extern int DAT_00542390;
 extern int DAT_005423ac;
 extern int chat_window;
 extern int log_list;
-extern int DAT_0057b2da;
+extern int chat_edit_box;
 extern int DAT_0057b2de;
 extern char text_buffer[];
 extern int app_instance;
 extern char DAT_0071ba58[];
 extern char DAT_0071ba60[];
-extern int FUN_00506540();
-extern int FUN_0050a790();
+extern int send_chat_line();
+extern int create_chat_edit();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
@@ -33,7 +33,7 @@ __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, i
 extern int sprintf();
 extern int strlen();
 
-int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
+int __stdcall chat_window_message(int handle, int message, int wparam, int lparam)
 {
     int format_b;
     int format_2;
@@ -59,7 +59,7 @@ int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
     case 0x112:
         switch (wparam) {
         case 1:
-            local_2 = (int)DAT_00505fb0;
+            local_2 = (int)chat_options_dialog;
             DialogBoxParamA(app_instance, 0x89, chat_window, local_2, 0);
             break;
         }
@@ -74,8 +74,8 @@ int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
         GetClientRect(handle, (int)rect_2);
         DAT_005423ac = CreateWindowExA(0, (int)DAT_0071ba58, 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
         log_list = DAT_005423ac;
-        DAT_0053e888 = FUN_0050a790(handle);
-        DAT_0057b2da = DAT_0053e888;
+        DAT_0053e888 = create_chat_edit(handle);
+        chat_edit_box = DAT_0053e888;
         LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
         sprintf((int)this_text, format_2);
@@ -108,7 +108,7 @@ int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
         break;
     case 0x111:
         if ((lparam & 0xffff) == DAT_00542390) {
-            FUN_00506540();
+            send_chat_line();
         }
         break;
     case 0x24:

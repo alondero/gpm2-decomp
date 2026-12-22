@@ -27,13 +27,13 @@ extern int driver_name();
 extern int draw_page_background();
 extern int load_backdrop();
 extern int tyre_pressure_step();
-extern int FUN_00457e40();
-extern int FUN_00467c90();
+extern int tyre_pressure_string();
+extern int draw_range_bar();
 extern int gearbox_is_strong_enough();
 extern int cooling_is_good_enough();
 extern int part_can_be_changed();
 extern int component_has_choice();
-extern int FUN_0052a830();
+extern int next_pit_lap();
 extern int FUN_0052a910();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -182,7 +182,7 @@ void draw_car_data_page(void)
     }
     draw_text((int)&_f.text_33, _f.x_3 + 3, _f.y, 0);
     text_colour = 0xdc;
-    _f.number = FUN_0052a830(focus_car);
+    _f.number = next_pit_lap(focus_car);
     if (_f.number == -1) {
         LoadStringA(app_instance, 0x274e, (int)text_buffer, 0xff);
         _f.text_26 = (int)text_buffer;
@@ -302,7 +302,7 @@ void draw_car_data_page(void)
     _f.text_15 = (int)text_buffer;
     _f.x_3 = draw_text(_f.text_15, _f.x_5, _f.y, 0);
     text_colour = 0xb;
-    _f.local_d8 = FUN_00457e40(tyre_pressure_step(chassis[cars[focus_car].team][cars[focus_car].seat].tyre_pressure));
+    _f.local_d8 = tyre_pressure_string(tyre_pressure_step(chassis[cars[focus_car].team][cars[focus_car].seat].tyre_pressure));
     LoadStringA(app_instance, _f.local_d8, (int)title_buffer, 0xff);
     _f.title = (int)title_buffer;
     draw_text(_f.title, _f.x_3 + 3, _f.y, 0);
@@ -367,7 +367,7 @@ void draw_car_data_page(void)
         if (component_has_choice(_f.component) != 0) {
             if (part_can_be_changed(cars[focus_car].team, cars[focus_car].seat, _f.component) != 0) {
                 sprintf((int)&_f.text_33, (int)DAT_0071c534, *(short *)(_f.part + _f.component * 2 + 0x2e));
-                FUN_00467c90(_f.x, _f.y, 0x64, 0xe, 0x1e, 0xdc, 0, *(short *)(_f.part + _f.component * 2 + 0x2e), 0x64, 1);
+                draw_range_bar(_f.x, _f.y, 0x64, 0xe, 0x1e, 0xdc, 0, *(short *)(_f.part + _f.component * 2 + 0x2e), 0x64, 1);
             }
             else {
                 LoadStringA(app_instance, 0x275d, (int)text_buffer, 0xff);
@@ -403,13 +403,13 @@ void draw_car_data_page(void)
         if (component_has_choice(_f.component) != 0) {
             if (part_can_be_changed(cars[focus_car].team, cars[focus_car].seat, _f.component) != 0) {
                 sprintf((int)&_f.text_33, (int)DAT_0071c53c, *(short *)(_f.part + _f.component * 2 + 0x2e));
-                FUN_00467c90(_f.x, _f.y, 0x64, 0xe, 0x1e, 0xdc, 0, *(short *)(_f.part + _f.component * 2 + 0x2e), 0x64, 1);
+                draw_range_bar(_f.x, _f.y, 0x64, 0xe, 0x1e, 0xdc, 0, *(short *)(_f.part + _f.component * 2 + 0x2e), 0x64, 1);
             }
             else {
                 LoadStringA(app_instance, 0x275d, (int)text_buffer, 0xff);
                 _f.format = (int)text_buffer;
                 sprintf((int)&_f.text_33, _f.format);
-                FUN_00467c90(_f.x, _f.y, 0x64, 0xe, 0x1e, 0xdc, 0, 0x64, 0x64, 1);
+                draw_range_bar(_f.x, _f.y, 0x64, 0xe, 0x1e, 0xdc, 0, 0x64, 0x64, 1);
             }
             draw_centred_text((int)&_f.text_33, _f.x + 0x32, _f.y, 0);
             _f.y += 0x10;

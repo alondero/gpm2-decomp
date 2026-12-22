@@ -24,7 +24,7 @@ int load_external_part_pictures(void);
 int load_internal_part_pictures(void);
 int draw_internals_page(void);
 int draw_externals_page(void);
-int FUN_0045ee00(int param_1, int redraw);
+int draw_other_car_designs_row(int row, int redraw);
 
 void other_car_designs_panel_action(void)
 {
@@ -79,9 +79,9 @@ void other_car_designs_panel_action(void)
         if (panel_control - 2 != page_choice_1) {
             this_previous = page_choice_1;
             page_choice_1 = 0xffffffff;
-            FUN_0045ee00(this_previous, 1);
+            draw_other_car_designs_row(this_previous, 1);
             page_choice_1 = panel_control - 2;
-            FUN_0045ee00(page_choice_1, 1);
+            draw_other_car_designs_row(page_choice_1, 1);
         }
         break;
     }

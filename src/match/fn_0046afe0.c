@@ -20,7 +20,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_0046afe0(int redraw)
+void draw_brake_balance(int redraw)
 {
     int the_percent;
     int local_1;

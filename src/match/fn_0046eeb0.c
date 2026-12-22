@@ -3,7 +3,7 @@
 
 void clear_car_report();
 
-void FUN_0046eeb0(int team)
+void clear_team_car_reports(int team)
 {
     int i;
 

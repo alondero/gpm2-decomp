@@ -3,7 +3,7 @@
 
 int call_after_in_slot();
 
-void FUN_004076c0(int callback, int milliseconds)
+void call_after_in_second_slot(int callback, int milliseconds)
 {
     call_after_in_slot(callback, milliseconds, 1);
 }

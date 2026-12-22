@@ -7,7 +7,7 @@ extern char game_colours[];
 extern int palette;
 int set_system_colours();
 
-void FUN_00402e20(void)
+void use_game_palette(void)
 {
     int d;
     PALETTEENTRY pe[256];

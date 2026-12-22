@@ -16,7 +16,7 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 int draw_money_right(unsigned int prefix, unsigned int amount, int right, unsigned int y, unsigned int font);
 int atol();
 
-void FUN_0041d970(int control, int param_2)
+void draw_assistant_salary(int control, int param_2)
 {
     int width_9;
     long value_2;

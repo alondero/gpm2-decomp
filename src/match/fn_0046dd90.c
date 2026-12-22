@@ -18,7 +18,7 @@ extern unsigned int app_instance;
 int close_panel(unsigned char flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
-unsigned int fit_part(int team, int seat, int component, int part, int param_5);
+unsigned int fit_part(int team, int seat, int component, int part, int show_picture);
 unsigned int take_spare_parts(int team, int work);
 int send_fitted_parts(int team, int seat);
 unsigned int can_refit_car(int team, int work, unsigned int amount);
@@ -27,7 +27,7 @@ unsigned char * money_text(unsigned int amount);
 unsigned int part_can_be_changed(unsigned int team, unsigned int seat, int component);
 int sprintf();
 
-void FUN_0046dd90(int team, int seat, int param_3, int param_4)
+void replace_worn_parts(int team, int seat, int first_component, int end_component)
 {
     struct frame {
         int cached_title;
@@ -41,7 +41,7 @@ void FUN_0046dd90(int team, int seat, int param_3, int param_4)
 
     f.amount = 0;
     f.work = 0;
-    for (f.component = param_3; f.component < param_4; f.component = f.component + 1) {
+    for (f.component = first_component; f.component < end_component; f.component = f.component + 1) {
         if ((part_can_be_changed(team, seat, f.component) != 0) &&
             (chassis[team][seat].condition[f.component] != 100)) {
             f.part = fitted_part(team, seat, f.component, 0, 2);
@@ -56,7 +56,7 @@ void FUN_0046dd90(int team, int seat, int param_3, int param_4)
         LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
         f.cached_title = (int)&title_buffer;
         if (show_message(main_window, f.text, (char *)f.cached_title, 1) == 1) {
-            for (f.component = param_3; f.component < param_4; f.component = f.component + 1) {
+            for (f.component = first_component; f.component < end_component; f.component = f.component + 1) {
                 if ((part_can_be_changed(team, seat, f.component) != 0) &&
                     (chassis[team][seat].condition[f.component] != 100)) {
                     f.part = fitted_part(team, seat, f.component, 0, 2);

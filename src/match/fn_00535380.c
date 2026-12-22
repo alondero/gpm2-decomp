@@ -6,13 +6,13 @@ extern int DAT_0071c7f8;
 extern int dde_conversation;
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 
-void FUN_00535380(int param_1, int param_2, int param_3)
+void poke_packet(int param_1, int data, int size)
 {
-    if (param_2 == 0 || param_3 == 0) {
+    if (data == 0 || size == 0) {
         return;
     }
     if (packet_topic != 0) {
-        DdeClientTransaction(param_2, param_3, dde_conversation, packet_topic, 1, 0x4090, -1, 0);
+        DdeClientTransaction(data, size, dde_conversation, packet_topic, 1, 0x4090, -1, 0);
         DAT_0071c7f8 = 1;
     }
 }

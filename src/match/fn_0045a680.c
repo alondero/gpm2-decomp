@@ -20,7 +20,7 @@ extern int draw_bevel();
 extern int draw_picture();
 extern int draw_see_through_picture();
 extern int load_backdrop();
-extern int FUN_0045b1e0();
+extern int draw_part_shelf_message();
 extern int sprintf();
 
 void draw_part_shelf_panel(void)
@@ -178,5 +178,5 @@ void draw_part_shelf_panel(void)
             draw_picture(2, _f.left + 0xf, _f.top + 9, 0x28, 0x24, (int)tick_cross_pictures);
         }
     }
-    FUN_0045b1e0(0, 0);
+    draw_part_shelf_message(0, 0);
 }

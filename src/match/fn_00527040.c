@@ -8,7 +8,7 @@ extern unsigned char session_type;
 void hide_windows();
 void lower_windows_count();
 void close_notice();
-void FUN_00533ba0();
+void send_view_10();
 
 void hide_race_windows()
 {
@@ -18,7 +18,7 @@ void hide_race_windows()
         close_notice();
         if (network_mode != 0) {
             if (page_context != 5) {
-                FUN_00533ba0(network_player);
+                send_view_10(network_player);
             }
         }
     }

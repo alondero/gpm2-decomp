@@ -22,7 +22,7 @@ int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
-void FUN_00451410(void)
+void show_icon_label(void)
 {
     struct {
         int hidden;

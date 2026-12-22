@@ -9,7 +9,7 @@ extern int main_window;
 extern int message_box_state;
 int release_control(void);
 
-void FUN_00450650(void)
+void speed_up_control_repeat(void)
 {
     KillTimer(main_window, 10);
     if (message_box_state == 1) {

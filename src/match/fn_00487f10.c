@@ -11,17 +11,17 @@ extern int network_mode;
 extern int DAT_00638ba8;
 extern char grid_slots[];
 extern unsigned char DAT_00651240;
-extern char DAT_00661137;
+extern char grid_is_set;
 extern short laps_to_run;
 extern short car_count;
 extern unsigned char session_type;
 extern int fit_weather_tyres();
 extern int laps_to_next_stop();
-extern int FUN_0051f690();
-extern int FUN_00520720();
+extern int return_stalled_car();
+extern int set_computer_fuel_loads();
 extern int rand();
 
-void FUN_00487f10(void)
+void line_up_grid(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -88,7 +88,7 @@ void FUN_00487f10(void)
                 cars[_f.car].sample_count = 0;
                 cars[_f.car].stop_time = 0;
             }
-            if (DAT_00661137 == 0) {
+            if (grid_is_set == 0) {
                 if (cars[_f.car].fuel_laps < 0xa) {
                     cars[_f.car].fuel_laps = 0x14;
                 }
@@ -101,7 +101,7 @@ void FUN_00487f10(void)
                 fit_weather_tyres(_f.car);
                 _f.i = session_track.laps;
             }
-            if (DAT_00661137 == 0 || DAT_00651240 == 1) {
+            if (grid_is_set == 0 || DAT_00651240 == 1) {
                 for (_f.j = 0; _f.j < 4; _f.j++) {
                     ((char (*)[1542])(DAT_00638ba8 + 0x5e))[_f.car][_f.j] = 0xff;
                 }
@@ -132,8 +132,8 @@ void FUN_00487f10(void)
     }
     car_count = 0x27;
     if (session_type == 5) {
-        FUN_0051f690();
-        FUN_00520720();
+        return_stalled_car();
+        set_computer_fuel_loads();
     }
-    DAT_00661137 = 1;
+    grid_is_set = 1;
 }

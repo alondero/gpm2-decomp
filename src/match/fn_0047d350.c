@@ -7,7 +7,7 @@ extern short race_index;
 extern unsigned char DAT_007181f0;
 extern unsigned char DAT_00718480;
 
-unsigned int FUN_0047d350(int team, int param_2, int param_3)
+unsigned int licence_value(int team, int goods, int races)
 {
     unsigned int result;
     int local_48 [17];
@@ -29,9 +29,9 @@ unsigned int FUN_0047d350(int team, int param_2, int param_3)
     local_48[0xe] = 0x5a;
     local_48[0xf] = 0x5a;
     local_48[0x10] = 0x5a;
-    result = *(int *)(&DAT_007181f0 + param_2 * 4) * param_3 * 1000;
+    result = *(int *)(&DAT_007181f0 + goods * 4) * races * 1000;
     if (5 < race_index) {
-        if (((&DAT_00718480)[param_2] & 8) != 0) {
+        if (((&DAT_00718480)[goods] & 8) != 0) {
             result = local_48[0x10 - (unsigned int)teams[team].position] * result;
         }
         else {

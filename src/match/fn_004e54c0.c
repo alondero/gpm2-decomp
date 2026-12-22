@@ -5,13 +5,13 @@ extern unsigned short DAT_005be7ea;
 extern unsigned short DAT_005be7ec;
 extern unsigned short DAT_005be7ee;
 extern unsigned char DAT_005be7fa;
-extern unsigned short DAT_005beb80;
+extern unsigned short high_score_count;
 
-void FUN_004e54c0(void)
+void clear_high_scores(void)
 {
     int i;
 
-    DAT_005beb80 = 0;
+    high_score_count = 0;
     for (i = 0; i <= 0xf; i = i + 1) {
         (&DAT_005be7ea)[i * 0x1e] = 0xff;
         (&DAT_005be7ec)[i * 0x1e] = 0;

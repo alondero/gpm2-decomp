@@ -12,12 +12,12 @@ extern int main_window;
 extern int app_instance;
 extern char DAT_00719118[];
 extern int show_message();
-extern int FUN_004adb60();
-extern int FUN_004af1d0();
+extern int read_game();
+extern int read_link_game();
 extern int FUN_004af9c0();
-extern int FUN_004b05b0();
+extern int read_best_lap();
 extern int read_race_state();
-extern int FUN_004b20e0();
+extern int read_car_setup();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _llseek(int, int, int);
@@ -45,7 +45,7 @@ int read_save_file(int name, int mode, int param_3)
         return 1;
     }
     if (mode == 8) {
-        local_9 = FUN_004af1d0(the_file);
+        local_9 = read_link_game(the_file);
         if (local_9 == 1) {
             FUN_004af9c0(the_file);
             _lread(the_file, (int)the_buffer, 3);
@@ -63,18 +63,18 @@ int read_save_file(int name, int mode, int param_3)
     }
     else {
         if (mode == 0x10) {
-            local_9 = FUN_004adb60(the_file);
+            local_9 = read_game(the_file);
             if (local_9 != 0 && param_3 != 0) {
                 strcpy("*.gcf", name);
             }
         }
         else {
             if (mode == 0x20) {
-                local_9 = FUN_004b05b0(the_file);
+                local_9 = read_best_lap(the_file);
             }
             else {
                 if (mode == 0x200) {
-                    local_9 = FUN_004b20e0(the_file);
+                    local_9 = read_car_setup(the_file);
                     if (local_9 != 0) {
                         strcpy((int)(teams[player_team].setup_name[page_choice_2]), name);
                     }

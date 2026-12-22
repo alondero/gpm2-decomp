@@ -28,9 +28,9 @@ int load_team_logo();
 int name_every_chassis(void);
 int set_up_new_game(void);
 int show_winning_points_panel(void);
-int show_customise_engine_panel(int param_1);
+int show_customise_engine_panel(int choice);
 int show_race_calendar_page(void);
-int FUN_00443f30();
+int return_to_teams_panel();
 int show_swap_drivers_panel(void);
 unsigned int show_time_control_panel(void);
 int start_time_limit(void);
@@ -119,7 +119,7 @@ void customise_game_panel_action(void)
         break;
     case 0xc:
         close_panel(4);
-        FUN_00443f30();
+        return_to_teams_panel();
         break;
     case 0xd:
         show_race_calendar_page();

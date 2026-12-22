@@ -5,7 +5,7 @@ extern char DAT_0058ab30[];
 extern int DAT_005b0204;
 extern int memcpy();
 
-int FUN_004f8ab0(int kind, int buffer)
+int remember_window_place(int kind, int buffer)
 {
     int the_result;
     int i;

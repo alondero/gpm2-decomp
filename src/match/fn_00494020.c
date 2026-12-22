@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x00494020.
 
 extern unsigned short race_flags;
-void FUN_004877e0();
+void set_grid_from_qualifying();
 void show_page();
 
-void FUN_00494020()
+void leave_qualifying_panel()
 {
     if (race_flags & 8) {
     } else {
-        FUN_004877e0();
+        set_grid_from_qualifying();
         show_page(0);
     }
 }

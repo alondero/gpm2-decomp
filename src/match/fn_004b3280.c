@@ -11,7 +11,7 @@ extern int DAT_005f3180;
 extern int DAT_0061b234;
 extern int DAT_0061b24c;
 
-char FUN_004b3280(unsigned int tune, LPCSTR name)
+char append_speech(unsigned int tune, LPCSTR name)
 {
     HFILE hFile;
 

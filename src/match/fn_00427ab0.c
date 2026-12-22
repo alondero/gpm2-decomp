@@ -5,7 +5,7 @@
 
 extern int driver_has_next_contract();
 
-int FUN_00427ab0(void)
+int find_free_driver(void)
 {
     int the_driver;
 

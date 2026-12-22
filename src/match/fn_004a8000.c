@@ -8,7 +8,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_004a8000(void)
+void draw_next_scrutineer(void)
 {
     restore_area(page_choice_1, 100, 0x46, 0x3c);
     draw_picture(DAT_00718794, page_choice_1, 100, 0x46, 0x3c, scratch_buffer);

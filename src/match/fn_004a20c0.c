@@ -6,7 +6,7 @@ int palette_is_black();
 void fade_to_black();
 void show_windows();
 
-void FUN_004a20c0(void (*param_1)(), int param_2)
+void fade_and_call(void (*param_1)(), int param_2)
 {
     hide_windows();
     if (palette_is_black() != 0) {

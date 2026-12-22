@@ -6,7 +6,7 @@
 
 extern unsigned int network_player;
 extern unsigned int network_mode;
-extern unsigned short DAT_00651b48;
+extern unsigned short qualifying_is_over;
 extern unsigned char DAT_0067db30;
 extern unsigned int common_button_pictures;
 extern unsigned int control_pictures;
@@ -53,7 +53,7 @@ void show_qualifying_times_page(int busy)
         set_cursor((LPCSTR)0x7f02);
     }
     show_page(0);
-    DAT_00651b48 = (unsigned short)busy;
+    qualifying_is_over = (unsigned short)busy;
     store_window(0, main_window);
     remove_system_menu();
 }

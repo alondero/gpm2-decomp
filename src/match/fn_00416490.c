@@ -23,7 +23,7 @@ extern int refresh_panel();
 extern int draw_pick_driver_to_hire_panel();
 extern int open_driver_offer();
 extern int driver_can_be_approached();
-extern int FUN_0042a220();
+extern int show_formula_one_drivers_panel();
 extern int FUN_0042aa90();
 extern int driver_has_next_contract();
 extern int find_driver();
@@ -89,7 +89,7 @@ void pick_driver_to_hire_panel_action(void)
         return;
     case 2:
         close_panel(4);
-        FUN_0042a220();
+        show_formula_one_drivers_panel();
         return;
     case 3:
         close_panel(4);

@@ -5,7 +5,7 @@ typedef int code();
 
 extern short race_screen;
 extern short race_team;
-extern unsigned int DAT_00651108;
+extern unsigned int race_buttons_held;
 extern short race_view_on;
 extern unsigned char session_type;
 extern short two_cars_view_on;
@@ -30,16 +30,16 @@ int load_backdrop(char *name, int flags);
 int load_icon_bar();
 int load_large_buttons();
 int open_race_page(void);
-int FUN_004815c0(int param_1);
-int FUN_00489800(void);
+int load_track_picture(int show);
+int load_race_track(void);
 int fade_to_black(code *callback);
 int free_track_pictures(void);
 int free_race_cars(void);
 int show_qualifying_times_page(int busy);
 int show_failed_to_qualify_page();
-int FUN_004ab0e0(void);
+int finish_qualifying(void);
 int close_windows(void);
-int FUN_0050b0c0();
+int show_race_order_page();
 int show_start_lights_page(void);
 int focus_on_players();
 int show_pit_stops(int team, int seat, int b);
@@ -48,15 +48,15 @@ int remove_system_menu();
 int add_system_menu(void);
 int open_two_cars_page();
 
-void FUN_004accc0(void)
+void resume_saved_session(void)
 {
     if (session_type != 0) {
         fade_to_black((void *)no_key_action);
         control_pictures = page_button_pictures;
         load_race_pictures();
-        FUN_00489800();
-        FUN_004815c0(1);
-        DAT_00651108 = 0;
+        load_race_track();
+        load_track_picture(1);
+        race_buttons_held = 0;
         focus_on_players();
         switch(race_screen) {
         case 1:
@@ -71,7 +71,7 @@ void FUN_004accc0(void)
             break;
         case 5:
             show_qualifying_times_page(0);
-            FUN_004ab0e0();
+            finish_qualifying();
             load_backdrop(s_dumgame_pcx_0071904c, 0x104);
             break;
         case 6:
@@ -79,7 +79,7 @@ void FUN_004accc0(void)
             load_backdrop(s_dumgame_pcx_00719058, 0x104);
             break;
         case 4:
-            FUN_0050b0c0();
+            show_race_order_page();
             load_backdrop(s_dumgame_pcx_00719064, 0x104);
             break;
         case 2:

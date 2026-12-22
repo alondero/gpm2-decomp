@@ -8,7 +8,7 @@
 #undef sprintf
 #undef strlen
 
-extern unsigned char DAT_0058aa20;
+extern unsigned char debug_kinds;
 extern unsigned int debug_window;
 extern unsigned int DAT_0058aa44;
 extern unsigned int DAT_0058aa48;
@@ -16,7 +16,7 @@ extern char s_X_Y____d__d_0071b558[];
 int sprintf();
 int strlen();
 
-void FUN_004f93c0(HDC dc)
+void draw_debug_mouse_position(HDC dc)
 {
     struct {
         TEXTMETRICA metrics;
@@ -25,7 +25,7 @@ void FUN_004f93c0(HDC dc)
         char text[200];
     } frame;
 
-    if ((DAT_0058aa20 & 0x20) == 0x20) {
+    if ((debug_kinds & 0x20) == 0x20) {
         GetClientRect(debug_window, &frame.client);
         GetWindowRect(debug_window, &frame.window);
         GetTextMetricsA(dc, &frame.metrics);

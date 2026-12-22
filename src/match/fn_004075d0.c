@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004075d0.
 
-extern short DAT_006adb1c;
+extern short invented_name_number;
 
-int FUN_004075d0()
+int next_invented_name()
 {
-    DAT_006adb1c++;
-    if (DAT_006adb1c == 0x32) {
-        DAT_006adb1c = 0;
+    invented_name_number++;
+    if (invented_name_number == 0x32) {
+        invented_name_number = 0;
     }
-    return DAT_006adb1c;
+    return invented_name_number;
 }

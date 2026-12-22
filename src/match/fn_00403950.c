@@ -3,7 +3,7 @@
 
 int draw_text();
 
-void FUN_00403950(char *text, int x, int y, int font)
+void draw_vertical_text(char *text, int x, int y, int font)
 {
     char buf[2];
 

@@ -15,7 +15,7 @@ extern char DAT_006ac4fc[];
 extern char DAT_006ad16c[];
 extern char DAT_006b3d4c[];
 
-int FUN_004254e0(int role, int person)
+int promote_assistant(int role, int person)
 {
     int seasons_without_team;
     int local_c_g;

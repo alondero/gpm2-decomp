@@ -3,16 +3,16 @@
 
 #include "team.h"
 
-extern int DAT_005c9570[][0x1a];
+extern int first_team_parts[][0x1a];
 
-void FUN_004d2020(void)
+void check_first_team_parts(void)
 {
     int j;
     int i;
 
     for (j = 0; j < 0x13; j++) {
         for (i = 0; i < 0x10; i++) {
-            if (teams[0].part_owned[j][i] != DAT_005c9570[j][i]) {
+            if (teams[0].part_owned[j][i] != first_team_parts[j][i]) {
             }
         }
     }

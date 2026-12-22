@@ -8,7 +8,7 @@
 
 extern unsigned char roll_row;
 extern int roll_y;
-extern unsigned char DAT_005b0b10;
+extern unsigned char drivers_by_points;
 extern int page_choice_1;
 extern unsigned char DAT_0069eb33;
 extern unsigned char DAT_0069eb3b;
@@ -20,7 +20,7 @@ extern int active_control;
 extern unsigned char DAT_0071b180;
 extern unsigned char DAT_0071b184;
 extern unsigned char DAT_0071b188;
-unsigned char * driver_name_from_byte(int param_1);
+unsigned char * driver_name_from_byte(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text();
 int restore_screen(void);
@@ -30,7 +30,7 @@ int control_under_mouse(void);
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_004ec540(void)
+void scroll_drivers_roll(void)
 {
     int the_text;
     int text;
@@ -45,26 +45,26 @@ void FUN_004ec540(void)
     pp = 0;
     restore_screen();
     while (y_3 < 0x168 && (page_choice_1 + 0) > gg) {
-        sprintf(this_text, &DAT_0071b180, *(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 0x38) + 1);
+        sprintf(this_text, &DAT_0071b180, *(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 0x38) + 1);
         draw_aligned_text(this_text, 0x34, y_3 + 5, 10, 0, 0);
         draw_aligned_text(this_text, 0x32, y_3 + 3, 0xdc, 0, 0);
-        if ((*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) < 0xd) &&
-            ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78] !=
+        if ((*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) < 0xd) &&
+            ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) * 0xe78] !=
             2)) {
             draw_picture((&DAT_0069eb33)
-                [(unsigned int)*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78], 100,
+                [(unsigned int)*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) * 0xe78], 100,
                 y_3, 0x80, 0x1e, graphics_buffer);
         }
         y_3 = y_3 + 3;
-        draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf2, y_3 + 2, 10, 0, 0);
-        if ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78] ==
+        draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf2, y_3 + 2, 10, 0, 0);
+        if ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) * 0xe78] ==
             1) {
-            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf0, y_3, 0xe0, 0, 0);
+            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf0, y_3, 0xe0, 0, 0);
         }
         else {
-            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf0, y_3, 0xdc, 0, 0);
+            draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf0, y_3, 0xdc, 0, 0);
         }
-        sprintf(this_text, &DAT_0071b184, (unsigned int)*(unsigned short *)(*(int *)(&DAT_005b0b10 + gg * 4) + 0x3a));
+        sprintf(this_text, &DAT_0071b184, (unsigned int)*(unsigned short *)(*(int *)(&drivers_by_points + gg * 4) + 0x3a));
         draw_aligned_text(this_text, 0x21e, y_3 + 2, 10, 0, 0);
         draw_aligned_text(this_text, 0x21c, y_3, 0xdc, 0, 0);
         y_3 = y_3 + 0x20;

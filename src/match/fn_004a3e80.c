@@ -35,8 +35,8 @@ int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler)
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int show_page(unsigned int flags);
 int disable_control(int control);
-int FUN_004a3e30(void);
-int FUN_004a41b0(void);
+int stop_go_to_race_timer(void);
+int race_announcement_page_key(void);
 int draw_race_announcement_page(void);
 int race_announcement_page_action(void);
 int allocate_race(void);
@@ -58,7 +58,7 @@ void show_race_announcement_page(void)
         race_flags = 0;
         memset(&DAT_0066d1b4, 0, 4);
         allocate_race();
-        FUN_004a3e30();
+        stop_go_to_race_timer();
         start_link_poll_timer(1);
     }
     DAT_00645dd7 = 0;
@@ -75,7 +75,7 @@ void show_race_announcement_page(void)
     }
     DAT_00589fa2 = 1;
     if (DAT_0071505c != 0) {
-        open_page(draw_race_announcement_page, race_announcement_page_action, FUN_004a41b0);
+        open_page(draw_race_announcement_page, race_announcement_page_action, race_announcement_page_key);
     }
     else {
         open_page(draw_race_announcement_page, race_announcement_page_action, no_key_action);

@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004f1f70(unsigned char parts_supplier)
+int count_spares_teams(unsigned char parts_supplier)
 {
     int team;
     int count;

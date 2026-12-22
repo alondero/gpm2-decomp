@@ -17,15 +17,15 @@ extern unsigned char DAT_0066d268;
 extern unsigned char page_background;
 void send_team_cars(int);
 void send_link_lobby_packet();
-void FUN_005166c0();
-void FUN_005165f0();
-void FUN_00481790();
+void enter_race();
+void wait_to_enter_race();
+void show_next_pit_stop();
 int next_human_team(int);
 void load_race_pictures();
 void begin_session(int);
 void show_pit_stops(int, int, int);
 
-void FUN_00516460()
+void leave_pit_stops_page()
 {
     int result;
 
@@ -36,14 +36,14 @@ void FUN_00516460()
     if (network_mode != 0) {
         if (session_started != 0 || DAT_0071875c == 0) {
             send_link_lobby_packet();
-            FUN_005166c0();
+            enter_race();
         } else {
             DAT_0067d9c6 = 1;
-            FUN_005165f0();
+            wait_to_enter_race();
         }
     } else {
         if (session_type == 5 && session_started != 0) {
-            FUN_00481790();
+            show_next_pit_stop();
             return;
         }
         if ((race_flags & 8) == 0 &&
@@ -57,7 +57,7 @@ void FUN_00516460()
         }
         result = next_human_team(page_choice_1);
         if (result == 0 || session_started != 0) {
-            FUN_005166c0();
+            enter_race();
         } else {
             DAT_0066d268 = 1;
             page_background = 0;

@@ -3,7 +3,7 @@
 
 extern char network_players;
 
-char FUN_00539830(void)
+char player_count(void)
 {
     return network_players;
 }

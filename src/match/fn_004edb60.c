@@ -4,7 +4,7 @@
 extern int movie_picture;
 int memset();
 
-void FUN_004edb60()
+void clear_movie_picture()
 {
     memset(movie_picture, 0xa, 0xfa00);
 }

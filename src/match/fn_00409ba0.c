@@ -4,7 +4,7 @@
 extern unsigned char shading;
 extern unsigned int framebuffer;
 
-void FUN_00409ba0(int param_1, int param_2, int param_3, int param_4, int param_5)
+void shade_page_area(int x, int y, int width, int height, int shade)
 {
     int inner_2;
     int the_outer;
@@ -13,13 +13,13 @@ void FUN_00409ba0(int param_1, int param_2, int param_3, int param_4, int param_
 
     this_dead = 0;
     this_ptr = (unsigned char *)framebuffer;
-    this_ptr += param_2 * 0x280 + param_1;
-    for (the_outer = 0; the_outer < param_4; the_outer++) {
-        for (inner_2 = 0; inner_2 < param_3; inner_2++) {
-            *this_ptr = (&shading)[param_5 + (unsigned int)*this_ptr];
+    this_ptr += y * 0x280 + x;
+    for (the_outer = 0; the_outer < height; the_outer++) {
+        for (inner_2 = 0; inner_2 < width; inner_2++) {
+            *this_ptr = (&shading)[shade + (unsigned int)*this_ptr];
             this_ptr++;
         }
         this_ptr += 0x280;
-        this_ptr -= param_3;
+        this_ptr -= width;
     }
 }

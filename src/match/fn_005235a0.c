@@ -24,9 +24,9 @@ void copy_performance_to_cars(void)
     {
         for (; other_car < 0x27; other_car = other_car + 1) {
             part_index = (int)chassis[cars[other_car].team][(unsigned int)cars[other_car].seat].part;
-            cars[other_car].field_5a2 =
+            cars[other_car].brake_slowdown =
                 *(unsigned short *)(part_index + 0x7c);
-            cars[other_car].field_5a4 =
+            cars[other_car].base_brake_slowdown =
                 *(unsigned short *)(part_index + 0x7c);
             cars[other_car].acceleration =
                 *(unsigned short *)(part_index + 0x80);

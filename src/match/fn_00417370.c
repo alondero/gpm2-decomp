@@ -14,7 +14,7 @@ extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00417370(int param_1)
+void draw_offered_seat(int flags)
 {
     int the_left;
     int this_top[1];
@@ -43,7 +43,7 @@ void FUN_00417370(int param_1)
         the_text_else = &text_buffer;
         draw_text(the_text_else, this_top[0] + the_left, 100, 0);
     }
-    if ((param_1 & 4) == 0) {
+    if ((flags & 4) == 0) {
         refresh_area(the_left + 0x2b, 100, 10, 0x75);
     }
 }

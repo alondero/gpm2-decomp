@@ -25,7 +25,7 @@ __declspec(dllimport) int __stdcall IsDlgButtonChecked(int, int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 
-int __stdcall FUN_00505fb0(int handle, int param_2, int param_3, int param_4)
+int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {

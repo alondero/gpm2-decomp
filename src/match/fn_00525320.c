@@ -19,13 +19,13 @@ extern int next_page_text_field();
 extern int open_race_page();
 extern int course_from_picture();
 extern int pit_course_from_picture();
-extern int FUN_00524cf0();
-extern int FUN_00525030();
+extern int draw_editor_course();
+extern int show_editor_speeds();
 extern int refresh_editor_positions();
 extern int atoi();
 extern int sprintf();
 
-void FUN_00525320(void)
+void track_edit_page_key(void)
 {
     int this_control_value;
     int the_control_value;
@@ -79,12 +79,12 @@ void FUN_00525320(void)
             }
             editor_left_position = editor_right_position;
             editor_right_position = local_c_g;
-            FUN_00524cf0(1);
-            FUN_00525030();
+            draw_editor_course(1);
+            show_editor_speeds();
             return;
         case 3:
             course_from_picture();
-            FUN_00524cf0(1);
+            draw_editor_course(1);
             refresh_editor_positions(1);
             return;
         case 4:
@@ -176,7 +176,7 @@ void FUN_00525320(void)
         case 0xe:
             editor_right_position = *(short *)DAT_006811a0;
             refresh_editor_positions(1);
-            FUN_00524cf0(1);
+            draw_editor_course(1);
             return;
         case 0xf:
         case 0x10:

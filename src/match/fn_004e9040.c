@@ -22,7 +22,7 @@ int dim_control(int control, int redraw);
 int add_icon_bar(void);
 int championship_page_action(void);
 int draw_drivers_championship_page(void);
-int FUN_004e9dd0(void);
+int list_drivers_by_position(void);
 
 void show_drivers_championship_page(void)
 {
@@ -30,7 +30,7 @@ void show_drivers_championship_page(void)
     if (page_context == 10) {
         load_file(s_continue_edy_0071b050, control_pictures, 0x14a0);
     }
-    page_choice_3 = FUN_004e9dd0();
+    page_choice_3 = list_drivers_by_position();
     page_choice_2 = 0;
     open_page(draw_drivers_championship_page, championship_page_action, no_key_action);
     add_control(2, &DAT_0071b060, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);

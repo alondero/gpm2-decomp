@@ -49,7 +49,7 @@ extern int show_externals_page();
 extern int draw_wing_angles();
 extern int work_out_performance();
 extern int show_car_setup_page();
-extern int FUN_0046f080();
+extern int send_wing_angles();
 extern int book_payment();
 extern int wing_angle_for_weather();
 extern int wing_reference_angle();
@@ -241,7 +241,7 @@ void wind_tunnel_page_action(void)
             break;
         }
         if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (_f.local_50 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0)) {
-            FUN_0046f080(page_choice_1, page_choice_2);
+            send_wing_angles(page_choice_1, page_choice_2);
         }
     }
     else {

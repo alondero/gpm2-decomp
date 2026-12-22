@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-void FUN_004e9b20(void)
+void set_team_positions(void)
 {
     int local_14c;
     int local_148;

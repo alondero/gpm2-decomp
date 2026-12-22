@@ -31,7 +31,7 @@ int restore_area(int x, int y, int width, int height);
 int sprintf();
 int strchr();
 
-void FUN_004ed080(void)
+void scroll_calendar_roll(void)
 {
     int zero_2;
     char this_text[52];

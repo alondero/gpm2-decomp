@@ -24,7 +24,7 @@ char * trim_name(char *name, char *trimmed);
 unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 
-void FUN_004da0b0(int team)
+void draw_sponsor_mail(int team)
 {
     char text_9[252];
     int text_2;

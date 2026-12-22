@@ -33,7 +33,7 @@ int restore_area(int x, int y, int width, int height);
 char * last_name(char *name);
 int strcpy();
 
-void FUN_0051c0e0(void)
+void scroll_qualifying_times(void)
 {
     char this_text[52];
     int this_row;

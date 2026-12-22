@@ -14,24 +14,24 @@ extern unsigned char DAT_0055d430;
 extern int link_window;
 extern int link_instance;
 extern int link_app;
-extern int DAT_0057b2ce;
+extern int link_title;
 extern int network_players;
 extern int network_mode;
 extern int link_event_handler;
 extern int link_packet_handler;
-extern int DAT_0057b2fa;
+extern int link_extra_handler;
 extern int main_window;
 extern unsigned char DAT_0071ba00;
 extern int _DAT_0054e6c8;
 extern int _DAT_0054e6d0;
 extern int _DAT_0054e6d4;
 extern int _DAT_0054e6d8;
-int FUN_00503d30(int *param_1);
-int FUN_00504db0(HINSTANCE param_1);
+int read_link_settings(int *settings);
+int register_chat_classes(HINSTANCE instance);
 int calloc();
 int strcpy();
 
-int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3)
+int start_link(unsigned int instance, unsigned int handle, unsigned int param_3)
 {
     unsigned int *puVar1;
     int result;
@@ -41,11 +41,11 @@ int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3
     network_players = 0;
     network_mode = 0;
     link_window = handle;
-    link_instance = param_1;
+    link_instance = instance;
     link_packet_handler = 0;
     link_event_handler = 0;
-    DAT_0057b2fa = 0;
-    DAT_0057b2ce = param_3;
+    link_extra_handler = 0;
+    link_title = param_3;
     puVar1 = calloc(1, 0x8a6);
     if (puVar1 == (unsigned int *)0x0) {
         return 0;
@@ -90,11 +90,11 @@ int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3
     _DAT_0054e6d4 = 8;
     _DAT_0054e6d8 = 1;
     strcpy(&(&link_choice)[0x20], &DAT_0071ba00);
-    FUN_00503d30(&link_choice);
+    read_link_settings(&link_choice);
     for (n = 0; n < 5; n = n + 1) {
         *(unsigned int *)(&DAT_0055d430 + n * 0x32) = 0;
     }
-    if (FUN_00504db0(param_1) != 0) {
+    if (register_chat_classes(instance) != 0) {
         result = 1;
     }
     return result;

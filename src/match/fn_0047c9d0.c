@@ -10,9 +10,9 @@ extern unsigned char title_buffer;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int FUN_0047c8c0(int redraw);
-int FUN_0047cad0(int redraw);
-int FUN_0047ccf0(int param_1, int param_2, int redraw);
+int draw_goods_ticks(int redraw);
+int draw_merchandise_income(int redraw);
+int draw_goods_row(int row, int param_2, int redraw);
 unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int x, unsigned int y);
 
 void draw_merchandise_page(void)
@@ -35,9 +35,9 @@ void draw_merchandise_page(void)
     LoadStringA(app_instance, 0x3b2b, &text_buffer, 0xff);
     text_3 = (int)&text_buffer;
     draw_text(text_3, 0xfa, 0xed, 4);
-    FUN_0047c8c0(0);
+    draw_goods_ticks(0);
     for (; g < 0x14; g = g + 1) {
-        FUN_0047ccf0(g, 0, 0);
+        draw_goods_row(g, 0, 0);
     }
-    FUN_0047cad0(0);
+    draw_merchandise_income(0);
 }

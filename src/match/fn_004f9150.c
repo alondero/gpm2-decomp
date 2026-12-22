@@ -2,12 +2,12 @@
 // Oracle function at virtual address 0x004f9150.
 
 extern int DAT_0053e868;
-extern int DAT_0058aa20;
+extern int debug_kinds;
 extern int DAT_0058aa34;
 extern int debug_window;
-extern int FUN_004f9090();
-extern int FUN_004f93c0();
-extern int FUN_004f94a0();
+extern int unhook_debug_mouse();
+extern int draw_debug_mouse_position();
+extern int show_debug_options_dialog();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
@@ -21,7 +21,7 @@ __declspec(dllimport) int __stdcall MessageBoxA(int, int, int, int);
 __declspec(dllimport) int __stdcall MoveWindow(int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 
-int __stdcall FUN_004f9150(int handle, int param_2, int wparam, int lparam)
+int __stdcall debug_window_message(int handle, int param_2, int wparam, int lparam)
 {
     int local_6;
     int local_5;
@@ -40,7 +40,7 @@ int __stdcall FUN_004f9150(int handle, int param_2, int wparam, int lparam)
     switch (param_2 & 0xffff) {
     case 0xf:
         dc_2 = BeginPaint(handle, (int)the_paint);
-        FUN_004f93c0(dc_2);
+        draw_debug_mouse_position(dc_2);
         EndPaint(handle, (int)the_paint);
         break;
     case 1:
@@ -49,7 +49,7 @@ int __stdcall FUN_004f9150(int handle, int param_2, int wparam, int lparam)
         ReleaseDC(handle, dc_2);
         GetClientRect(handle, (int)&rect_4);
         local_4 = this_metrics + 2;
-        if ((DAT_0058aa20 & 0x20) != 0) {
+        if ((debug_kinds & 0x20) != 0) {
             local_2 -= local_4;
         }
         local_2 = local_2 / 2;
@@ -65,12 +65,12 @@ int __stdcall FUN_004f9150(int handle, int param_2, int wparam, int lparam)
         }
         break;
     case 2:
-        FUN_004f9090();
+        unhook_debug_mouse();
         debug_window = 0;
         return 0;
     case 0x111:
         if (wparam == 0x9c57) {
-            FUN_004f94a0();
+            show_debug_options_dialog();
             break;
         }
         else {

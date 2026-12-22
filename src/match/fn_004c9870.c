@@ -6,7 +6,7 @@
 
 extern unsigned short banned_driver_aids;
 
-void FUN_004c9870(int team, int seat)
+void fit_legal_driver_aids(int team, int seat)
 {
     int i;
 

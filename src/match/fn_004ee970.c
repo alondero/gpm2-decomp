@@ -8,26 +8,26 @@
 #undef WinGGetDIBPointer
 #undef WinGSetDIBColorTable
 
-extern unsigned int DAT_005b03e0;
+extern unsigned int movie_dc;
 extern unsigned int DAT_005b0480;
 extern unsigned int DAT_005b04c0;
 extern unsigned int old_bitmap;
-HDC FUN_004ee8a0(unsigned int param_1, int param_2);
+HDC create_movie_dc(unsigned int width, int height);
 int __stdcall WinGGetDIBPointer(int, int);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
-unsigned int FUN_004ee970(unsigned int param_1)
+unsigned int create_movie_picture(unsigned int colours)
 {
     unsigned char local_42c [1064];
 
-    DAT_005b03e0 = (HDC)FUN_004ee8a0(0x140, 200);
-    if (DAT_005b03e0 != (HDC)0x0) {
-        DAT_005b04c0 = SelectObject(DAT_005b03e0, old_bitmap);
+    movie_dc = (HDC)create_movie_dc(0x140, 200);
+    if (movie_dc != (HDC)0x0) {
+        DAT_005b04c0 = SelectObject(movie_dc, old_bitmap);
         if (DAT_005b04c0 != (HGDIOBJ)0x0) {
-            if (SelectObject(DAT_005b03e0, DAT_005b04c0) != (HGDIOBJ)0x0) {
+            if (SelectObject(movie_dc, DAT_005b04c0) != (HGDIOBJ)0x0) {
                 DAT_005b0480 = WinGGetDIBPointer(DAT_005b04c0, local_42c);
                 if (DAT_005b0480 != 0) {
-                    WinGSetDIBColorTable(DAT_005b03e0, 0, 0x100, param_1);
+                    WinGSetDIBColorTable(movie_dc, 0, 0x100, colours);
                     return 1;
                 }
             }

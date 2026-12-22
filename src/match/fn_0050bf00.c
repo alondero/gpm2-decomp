@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0050bf00.
 
 int hide_and_fade();
-int FUN_0050bf20();
+int show_after_session();
 
-void FUN_0050bf00()
+void end_race_session()
 {
-    hide_and_fade(FUN_0050bf20, 0);
+    hide_and_fade(show_after_session, 0);
 }

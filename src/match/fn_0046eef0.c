@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_0046eef0(int team)
+int car_reports_shown_for(int team)
 {
-    return teams[team].field_e47;
+    return teams[team].car_reports_for;
 }

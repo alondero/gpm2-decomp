@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-int FUN_004033d0(char *name, void *param_2, int param_3)
+int load_file_or_default(char *name, void *param_2, int param_3)
 {
     char buf[100];
     int fd;

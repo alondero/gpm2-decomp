@@ -12,11 +12,11 @@ extern unsigned int restart_sound;
 extern unsigned short game_options;
 extern unsigned short music_device;
 extern char s_play_fx_sample_007193b0[];
-int FUN_004b3690(unsigned int param_1, LPCSTR name);
+int play_wave_file(unsigned int param_1, LPCSTR name);
 int pause_for_sound(void);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-void FUN_004b2de0(unsigned int name, int param_2)
+void play_effect(unsigned int name, int param_2)
 {
     int pad_high;
     int command_2;
@@ -35,6 +35,6 @@ void FUN_004b2de0(unsigned int name, int param_2)
         DAT_0061b230 = the_result;
         restart_sound = 1;
         pause_for_sound(s_play_fx_sample_007193b0);
-        FUN_004b3690(param_2, name);
+        play_wave_file(param_2, name);
     }
 }

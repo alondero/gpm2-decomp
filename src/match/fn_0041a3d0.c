@@ -12,13 +12,13 @@ int find_engineer(int team);
 int find_mechanic(int team);
 int find_commercial_manager(int team);
 
-int FUN_0041a3d0(unsigned int team, unsigned int param_2)
+int department_salaries(unsigned int team, unsigned int role)
 {
     int the_assistant;
     int person;
     int this_salary;
 
-    switch(param_2) {
+    switch(role) {
     case 4:
         person = find_designer(team);
         this_salary = designers[person].salary;
@@ -37,7 +37,7 @@ int FUN_0041a3d0(unsigned int team, unsigned int param_2)
         break;
     }
     for (the_assistant = 0; the_assistant < 5; the_assistant = 1 + the_assistant) {
-        switch(param_2) {
+        switch(role) {
         case 4:
             this_salary = this_salary + (int)designers[person].assistants[the_assistant] *
                 designers[person].assistant_salary[the_assistant];

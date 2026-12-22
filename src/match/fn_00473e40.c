@@ -14,8 +14,8 @@ extern int active_control;
 int advance_game(char key);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int icon_bar_action(void);
-int FUN_004707d0();
-int show_loan_amount_panel(int param_1);
+int leave_finance_pages();
+int show_loan_amount_panel(int choice);
 int largest_loan(void);
 
 void bank_loans_page_action(void)
@@ -32,7 +32,7 @@ void bank_loans_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_004707d0();
+        leave_finance_pages();
         break;
     case 2:
         if (teams[player_team].loan_remaining != 0) {

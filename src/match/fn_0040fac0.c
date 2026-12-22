@@ -3,7 +3,7 @@
 
 int recolour_screen();
 
-void FUN_0040fac0(int redraw)
+void grey_out_screen(int redraw)
 {
     recolour_screen("mapgf.dat", redraw);
 }

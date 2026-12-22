@@ -11,7 +11,7 @@ extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
 int frame_controls(int first, int last, unsigned int flags);
-int FUN_00477030(void);
+int draw_technology_teams(void);
 
 void draw_acquire_technology_page(void)
 {
@@ -26,7 +26,7 @@ void draw_acquire_technology_page(void)
     draw_page_background(0x27);
     frame_controls(3, page_controls[1].value + 2, 1);
     text_colour = 100;
-    FUN_00477030();
+    draw_technology_teams();
     text_colour = 0xb;
     LoadStringA(app_instance, 0x17ed, &text_buffer, 0xff);
     text_4 = (int)&text_buffer;

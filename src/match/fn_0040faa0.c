@@ -3,7 +3,7 @@
 
 int recolour_screen();
 
-void FUN_0040faa0(int redraw)
+void change_colours_for_report(int redraw)
 {
     recolour_screen("remapcol.dat", redraw);
 }

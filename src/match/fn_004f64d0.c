@@ -11,7 +11,7 @@ extern unsigned int pressed_key;
 int refresh_helicopter_title(void);
 int draw_helicopter_view(void);
 
-void FUN_004f64d0(void)
+void helicopter_view_key(void)
 {
     int the_car;
     int car;

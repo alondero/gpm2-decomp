@@ -9,7 +9,7 @@ unsigned int sponsor_is_available(int team, unsigned int sponsor);
 int sponsor_offer(int team, int sponsor, int zone);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
-void FUN_004ce040(void)
+void offer_home_sponsors(void)
 {
     int local_8;
     int h;

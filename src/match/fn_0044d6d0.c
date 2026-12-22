@@ -9,7 +9,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int resume_race_clock(void);
 int stop_race_clock(void);
 
-unsigned int FUN_0044d6d0(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags)
+unsigned int show_message_over_race(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags)
 {
     int the_state_copy;
     int context_copy_2;

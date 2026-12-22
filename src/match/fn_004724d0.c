@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-void FUN_004724d0(void)
+void reset_insurance(void)
 {
     int team;
 

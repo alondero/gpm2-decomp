@@ -6,7 +6,7 @@ extern short currency_choice;
 int draw_grouped_number(long number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 
-void FUN_00407610(int number, unsigned int x, unsigned int y, unsigned int font)
+void draw_money_with_symbol(int number, unsigned int x, unsigned int y, unsigned int font)
 {
     int old_colour;
     char text[2];

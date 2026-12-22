@@ -5,7 +5,7 @@
 
 extern unsigned char DAT_0069ed20;
 
-int FUN_0047e000(int team)
+int sponsorship_income(int team)
 {
     int i;
     int result;

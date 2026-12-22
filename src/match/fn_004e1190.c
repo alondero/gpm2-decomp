@@ -36,10 +36,10 @@ extern int part_name();
 extern int trim_name();
 extern int sponsor_is_available();
 extern int brake_balance_error();
-extern int FUN_004e2710();
+extern int chassis_is_too_heavy();
 extern int top_gear_is_wrong();
-extern int FUN_004e2960();
-extern int FUN_004e2aa0();
+extern int gear_ratio_error();
+extern int tyre_pressure_error();
 extern int centre_of_gravity_error();
 extern int wing_angle_for_weather();
 extern int wing_reference_angle();
@@ -180,7 +180,7 @@ void FUN_004e1190(int format)
                 break;
             }
             if (top_gear_is_wrong(player_team, DAT_00680404) > 0) {
-                switch (FUN_004e2960(player_team, DAT_00680404)) {
+                switch (gear_ratio_error(player_team, DAT_00680404)) {
                 case 1:
                     LoadStringA(app_instance, 0x3b5a, (int)text_buffer, 0xff);
                     _f.text_18 = (int)text_buffer;
@@ -207,7 +207,7 @@ void FUN_004e1190(int format)
             }
         }
         else {
-            switch (FUN_004e2aa0(player_team, DAT_00680404)) {
+            switch (tyre_pressure_error(player_team, DAT_00680404)) {
             case 1:
                 LoadStringA(app_instance, 0x2435, (int)text_buffer, 0xff);
                 _f.text_14 = (int)text_buffer;
@@ -221,7 +221,7 @@ void FUN_004e1190(int format)
                 DAT_005c948b = 1;
                 break;
             }
-            if (FUN_004e2710(player_team, DAT_00680404) == 1) {
+            if (chassis_is_too_heavy(player_team, DAT_00680404) == 1) {
                 LoadStringA(app_instance, 0x23b5, (int)text_buffer, 0xff);
                 _f.text_12 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_12);

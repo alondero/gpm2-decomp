@@ -14,11 +14,11 @@ extern char text_colour;
 extern int app_instance;
 extern char DAT_0071a8f8;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
-int FUN_004037f0(int param_1, unsigned int x, unsigned int y, unsigned int font);
+int draw_plain_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(int text, unsigned int x, unsigned int y, unsigned int font);
-int driver_name_from_byte(int param_1);
+int driver_name_from_byte(int driver);
 int draw_page_background(char background);
-int FUN_004111c0(int team, int param_2);
+int points_in_season(int team, int season);
 int sprintf();
 
 void draw_achievement_page(void)
@@ -107,7 +107,7 @@ void draw_achievement_page(void)
     LoadStringA(app_instance, 0x103a, &text_buffer, 0xff);
     text_7 = (int)&text_buffer;
     draw_text(text_7, 0x40, a, 0);
-    FUN_004037f0(FUN_004111c0((int)player_team, page_choice_1), 0xf4, a, 0);
+    draw_plain_number(points_in_season((int)player_team, page_choice_1), 0xf4, a, 0);
     a = a + 0x10;
     LoadStringA(app_instance, 0x103b, &text_buffer, 0xff);
     text_8 = (int)&text_buffer;

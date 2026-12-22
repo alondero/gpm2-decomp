@@ -2,15 +2,15 @@
 // Oracle function at virtual address 0x00401350.
 
 extern int DAT_006dc710;
-extern int DAT_006dc714;
+extern int save_to_load;
 int save_or_load();
 
-int FUN_00401350()
+int load_command_line_save()
 {
     int result;
 
-    if (DAT_006dc714 != 0) {
-        DAT_006dc714 = 0;
+    if (save_to_load != 0) {
+        save_to_load = 0;
         result = save_or_load(8, (char *)&DAT_006dc710 + 8);
         return result == 0;
     } else {

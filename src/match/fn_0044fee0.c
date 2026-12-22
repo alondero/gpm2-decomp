@@ -9,7 +9,7 @@ extern int unused_0;
 extern int control_count;
 int shade_control(int control, int redraw);
 
-int FUN_0044fee0(int param_1, unsigned int redraw)
+int shade_control_with_value(int param_1, unsigned int redraw)
 {
     int the_control;
     int the_result;

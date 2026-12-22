@@ -21,7 +21,7 @@ extern int FUN_00409980();
 extern int draw_toolbar_button();
 extern int refresh_area();
 extern int show_area();
-extern int FUN_0044f3c0();
+extern int draw_red_button();
 extern int draw_page_text_field();
 
 void draw_control(int control, int flags)
@@ -96,7 +96,7 @@ void draw_control(int control, int flags)
                             if ((flags & 4) != 0) {
                                 return;
                             }
-                            refresh_area(page_controls[control].left, page_controls[control].top, page_controls[control].field_38, page_controls[control].bottom + 1);
+                            refresh_area(page_controls[control].left, page_controls[control].top, page_controls[control].refresh_right, page_controls[control].bottom + 1);
                             return;
                         }
                         else {
@@ -105,14 +105,14 @@ void draw_control(int control, int flags)
                                 if ((flags & 4) != 0) {
                                     return;
                                 }
-                                refresh_area(page_controls[control].left, page_controls[control].top, page_controls[control].field_38, page_controls[control].bottom + 1);
+                                refresh_area(page_controls[control].left, page_controls[control].top, page_controls[control].refresh_right, page_controls[control].bottom + 1);
                                 return;
                             }
                             else {
                                 if (page_controls[control].type == 0xb) {
                                     draw_toolbar_button(control, 0);
                                     if (focused_control == control) {
-                                        FUN_0044f3c0(control, flags, 0);
+                                        draw_red_button(control, flags, 0);
                                     }
                                     if ((flags & 4) != 0) {
                                         return;
@@ -125,7 +125,7 @@ void draw_control(int control, int flags)
                     }
                 }
             }
-            if (page_controls[control].field_14 == 0) {
+            if (page_controls[control].is_picture_button == 0) {
                 draw_shadowed_picture(picture_6, f, h, 0x20, 0x20, (int)panel_pictures);
                 picture_6++;
                 if (the_tiles > 0) {
@@ -163,7 +163,7 @@ void draw_control(int control, int flags)
                     top_9 -= 5;
                     local_18 += 0xa;
                     local_1 += 0xa;
-                    FUN_0044f3c0(control, flags, 0);
+                    draw_red_button(control, flags, 0);
                 }
             }
             text_colour = 0xb;
@@ -175,15 +175,15 @@ void draw_control(int control, int flags)
                 x_2 = page_controls[control].text_x + local_12;
                 draw_text((int)(page_text + control * 0x32), x_2, page_controls[control].top + local_8 + 8, 0xb);
             }
-            if (page_controls[control].field_30 != 0) {
-                draw_line(page_controls[control].field_34 + x_2 - 1, page_controls[control].top + local_8 + 0x13, page_controls[control].field_30 + page_controls[control].field_34 + x_2 - 1, page_controls[control].top + local_8 + 0x13, 0xa);
-                draw_line(page_controls[control].field_34 + x_2, page_controls[control].top + local_8 + 0x14, page_controls[control].field_30 + page_controls[control].field_34 + x_2, page_controls[control].top + local_8 + 0x14, 0xb);
+            if (page_controls[control].underline_width != 0) {
+                draw_line(page_controls[control].underline_x + x_2 - 1, page_controls[control].top + local_8 + 0x13, page_controls[control].underline_width + page_controls[control].underline_x + x_2 - 1, page_controls[control].top + local_8 + 0x13, 0xa);
+                draw_line(page_controls[control].underline_x + x_2, page_controls[control].top + local_8 + 0x14, page_controls[control].underline_width + page_controls[control].underline_x + x_2, page_controls[control].top + local_8 + 0x14, 0xb);
             }
         }
         if ((flags & 4) != 0) {
         }
         else {
-            refresh_area(page_controls[control].left, page_controls[control].top, page_controls[control].field_38, page_controls[control].bottom + 4);
+            refresh_area(page_controls[control].left, page_controls[control].top, page_controls[control].refresh_right, page_controls[control].bottom + 4);
         }
     }
 }

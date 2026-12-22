@@ -23,7 +23,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int icon_bar_action(void);
 int show_sponsor_offers_panel(void);
 int show_sponsors_time_page(void);
-int FUN_004d77a0(void);
+int move_or_drop_sponsor_offers(void);
 
 void sponsor_zones_page_action(void)
 {
@@ -35,11 +35,11 @@ void sponsor_zones_page_action(void)
     if (page_choice_2 == 0) {
         switch(active_control) {
         case 0:
-            FUN_004d77a0();
+            move_or_drop_sponsor_offers();
             advance_game(0);
             break;
         case 1:
-            FUN_004d77a0();
+            move_or_drop_sponsor_offers();
             if (DAT_0067dc3c == 1) {
                 show_sponsors_time_page();
             }
@@ -55,7 +55,7 @@ void sponsor_zones_page_action(void)
                 control_value_2 = page_controls[active_control].value;
             }
             if (control_value_2 >= 100) {
-                FUN_004d77a0();
+                move_or_drop_sponsor_offers();
                 icon_bar_action();
                 break;
             }

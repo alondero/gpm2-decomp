@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-void FUN_00489770(void)
+void clear_split_times(void)
 {
     int car;
 

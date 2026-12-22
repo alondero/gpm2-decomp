@@ -3,7 +3,7 @@
 
 extern char DAT_0069f3e0[];
 
-int FUN_00411200(int team, int season, int points)
+int set_points_in_season(int team, int season, int points)
 {
     *(short *)&DAT_0069f3e0[team * 3704 + season * 28] = points;
     return points;

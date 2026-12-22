@@ -4,11 +4,11 @@
 #include "car.h"
 
 extern int unused_0;
-unsigned int FUN_00489a20(int car);
+unsigned int fuel_tank_laps(int car);
 
-void FUN_00489940(int car)
+void limit_fuel(int car)
 {
-    cars[car].fuel_capacity = FUN_00489a20(car);
+    cars[car].fuel_capacity = fuel_tank_laps(car);
     if ((int)cars[car].fuel_capacity <
         (int)((unsigned int)cars[car].fuel_to_add +
         (int)cars[car].fuel_laps)) {

@@ -19,7 +19,7 @@ extern int FUN_004aae80();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_00530fa0(int name)
+void show_received_failures(int name)
 {
     int format_b;
     int format_2;

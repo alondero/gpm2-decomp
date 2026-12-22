@@ -27,7 +27,7 @@ extern char DAT_00715f3c;
 extern char DAT_00715f40;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
-int FUN_004290b0(int driver);
+int contract_length_is_allowed(int driver);
 int driver_can_be_approached(int driver);
 unsigned int next_contract_salary(unsigned int team, unsigned int role);
 int driver_is_known(int driver);
@@ -37,7 +37,7 @@ char *money_text(int amount);
 char *prefixed_money_text(int prefix, int amount);
 int sprintf();
 
-void FUN_00428a40(void)
+void draw_signing_panel(void)
 {
     char *this_slot9;
     char *slot8_3;
@@ -117,7 +117,7 @@ void FUN_00428a40(void)
                 return;
                 goto join;
             }
-            if ((FUN_004290b0(this_driver) == 0) || (this_driver < 0)) {
+            if ((contract_length_is_allowed(this_driver) == 0) || (this_driver < 0)) {
                 LoadStringA(app_instance, 0x1fea, &text_buffer, 0xff);
                 slot6_3 = &text_buffer;
                 draw_text(slot6_3, g, i, 0);

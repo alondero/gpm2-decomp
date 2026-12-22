@@ -17,7 +17,7 @@ int draw_race_page(void);
 unsigned int car_is_running(int car);
 int sprintf();
 
-void FUN_00484bc0(int car)
+void set_pit_lap_fields(int car)
 {
     unsigned int this_other_control;
     int the_control;

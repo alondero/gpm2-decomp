@@ -4,7 +4,7 @@
 extern int glyph_index;
 extern int framebuffer;
 extern int regular_font;
-int FUN_00408c30(char colour, char font, int param_3, int param_4);
+int draw_font_letter(char colour, char font, int width, int height);
 
 void draw_glyph(char colour, char font)
 {
@@ -18,19 +18,19 @@ void draw_glyph(char colour, char font)
     }
     {
         if (font == 4) {
-            FUN_00408c30(colour, font, 0x10, 0x18);
+            draw_font_letter(colour, font, 0x10, 0x18);
         }
         else if (font == 6) {
-            FUN_00408c30(colour, font, 0x14, 0x10);
+            draw_font_letter(colour, font, 0x14, 0x10);
         }
         else if (font == 9) {
-            FUN_00408c30(colour, font, 0x1a, 0x1a);
+            draw_font_letter(colour, font, 0x1a, 0x1a);
         }
         else if (font == '\n') {
-            FUN_00408c30(colour, font, 0x1a, 0x1a);
+            draw_font_letter(colour, font, 0x1a, 0x1a);
         }
         else {
-            FUN_00408c30(colour, font, 0x10, 0x10);
+            draw_font_letter(colour, font, 0x10, 0x10);
         }
     }
     return;

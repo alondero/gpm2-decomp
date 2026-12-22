@@ -1,24 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047f430.
 
-int FUN_004793d0(void);
+int open_sponsor_zones_page(void);
 int show_merchandise_page(void);
-int FUN_0047e770(void);
-int FUN_0047e7d0(void);
+int load_sponsor_buttons(void);
+int open_sponsors_time_page(void);
 int show_sponsor_contracts_page(void);
 
-void FUN_0047f430(unsigned int icon)
+void open_sponsor_page(unsigned int icon)
 {
-    FUN_0047e770();
+    load_sponsor_buttons();
     switch(icon) {
     case 0:
-        FUN_0047e7d0();
+        open_sponsors_time_page();
         break;
     case 1:
         show_sponsor_contracts_page();
         break;
     case 2:
-        FUN_004793d0();
+        open_sponsor_zones_page();
         break;
     case 3:
         show_merchandise_page();

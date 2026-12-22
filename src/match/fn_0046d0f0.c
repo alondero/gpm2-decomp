@@ -3,7 +3,7 @@
 
 extern char DAT_006b4780[];
 
-int FUN_0046d0f0(int buffer)
+int unpack_car_setup(int buffer)
 {
     int the_team;
     int local_1;

@@ -21,9 +21,9 @@ int show_main_page(void);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int restore_area(int x, int y, int width, int height);
-int FUN_005270f0(void);
+int return_from_testing(void);
 
-void FUN_00518fc0(void)
+void test_programme_page_action(void)
 {
     int bit_3;
     int state_2;
@@ -39,7 +39,7 @@ void FUN_00518fc0(void)
         teams[player_team].races_since_test = 0;
         teams[player_team].tests_today++;
         DAT_006ba645 = 1;
-        FUN_005270f0();
+        return_from_testing();
         break;
     case 2:
         show_main_page();

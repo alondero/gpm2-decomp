@@ -9,10 +9,10 @@
 
 extern int unused_0;
 extern int unused_1;
-int FUN_004c9de0(int param_1, int param_2);
+int compare_second_number(int param_1, int param_2);
 int qsort();
 
-int FUN_004c9d00(unsigned char *param_1)
+int order_computer_teams(unsigned char *teams_2)
 {
     unsigned int the_team;
     unsigned int local_70 [26];
@@ -25,10 +25,10 @@ int FUN_004c9d00(unsigned char *param_1)
             local_8 = local_8 + 1;
         }
     }
-    qsort(local_70, local_8, 8, FUN_004c9de0);
+    qsort(local_70, local_8, 8, compare_second_number);
     for (the_team = 0; (int)the_team < (int)local_8; the_team = the_team + 1) {
-        *param_1 = (char)local_70[the_team * 2];
-        param_1 = param_1 + 1;
+        *teams_2 = (char)local_70[the_team * 2];
+        teams_2 = teams_2 + 1;
     }
     return local_8 - 1;
 }

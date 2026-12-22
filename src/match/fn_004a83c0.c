@@ -15,7 +15,7 @@ struct block_19 { char bytes[19]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int save_file();
-extern int FUN_00412f40();
+extern int ask_amount();
 extern int ask_file_name();
 extern int refresh_area();
 extern int sprintf();
@@ -39,12 +39,12 @@ void FUN_004a83c0(void)
     track_write_point = (int)track_path;
     DAT_00661138 = track_write_point;
     track_write_point += 4;
-    x = FUN_00412f40(x, 0x27e, 1);
+    x = ask_amount(x, 0x27e, 1);
     x_2 = x;
-    y = FUN_00412f40(y, 0x1cc, 1);
+    y = ask_amount(y, 0x1cc, 1);
     y_3 = y;
-    x_3 = FUN_00412f40(x, 0x27e, 1);
-    y_4 = FUN_00412f40(y, 0x1cc, 1);
+    x_3 = ask_amount(x, 0x27e, 1);
+    y_4 = ask_amount(y, 0x1cc, 1);
     DAT_00647458 = 0;
     *(short *)(track_write_point) = x;
     track_write_point += 2;

@@ -9,7 +9,7 @@ int __stdcall DdeDisconnect(int);
 __declspec(dllimport) int __stdcall EndDialog(int handle, int result);
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int handle, int item, int message, int wparam, int lparam);
 int allocate();
-void FUN_00535380();
+void poke_packet();
 void release();
 
 int __stdcall FUN_00536f80(int dialog, int message, int wparam, int lparam)
@@ -30,7 +30,7 @@ int __stdcall FUN_00536f80(int dialog, int message, int wparam, int lparam)
             len = SendDlgItemMessageA(dialog, 0x3ed, 0xe, 0, 0) + 1;
             if (allocate(&ptr, len) == 0) {
                 SendDlgItemMessageA(dialog, 0x3ed, 0xd, len, ptr);
-                FUN_00535380(0, ptr, len);
+                poke_packet(0, ptr, len);
                 release(&ptr);
             }
             return 1;

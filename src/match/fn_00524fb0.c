@@ -9,7 +9,7 @@ int clear_screen();
 int save_screen();
 int draw_editor_positions();
 
-void FUN_00524fb0()
+void draw_editor_labels()
 {
     clear_screen(0xa);
     text_colour = 11;

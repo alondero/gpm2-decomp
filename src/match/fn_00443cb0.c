@@ -16,13 +16,13 @@ extern int panel_control;
 extern int active_control;
 extern int show_customise_game_panel();
 extern int draw_chosen_circuit();
-extern int FUN_00443bd0();
+extern int draw_calendar_row();
 extern int show_area();
 extern int restore_area();
 
 void race_calendar_page_action(void)
 {
-    int local_1;
+    int row_j;
     int i;
     int control_value_o;
     int local_c;
@@ -50,11 +50,11 @@ void race_calendar_page_action(void)
             control_value_o = page_controls[active_control].value;
         }
         if (control_value_o == 1) {
-            local_1 = calendar_race;
+            row_j = calendar_race;
             calendar_race = active_control - 0x17;
-            if ((calendar_race + 0) != local_1) {
-                FUN_00443bd0(local_1, 1);
-                FUN_00443bd0(calendar_race, 1);
+            if ((calendar_race + 0) != row_j) {
+                draw_calendar_row(row_j, 1);
+                draw_calendar_row(calendar_race, 1);
                 restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
                 show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
                 chosen_circuit = *(char *)(season_tracks + calendar_race * 2);
@@ -68,7 +68,7 @@ void race_calendar_page_action(void)
             chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
             *(short *)(season_tracks + calendar_race * 2) = chosen_circuit;
             draw_chosen_circuit(1);
-            FUN_00443bd0(calendar_race, 1);
+            draw_calendar_row(calendar_race, 1);
             show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
         }
         return;

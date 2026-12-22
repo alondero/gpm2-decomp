@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef WinGSetDIBColorTable
 
-extern char DAT_0058a610;
+extern char cycling_colours;
 extern unsigned int framebuffer;
 extern int window_dc;
 extern int memory_dc;
@@ -15,7 +15,7 @@ UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int set_system_colours(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
-void FUN_004fcdd0(void)
+void cycle_palette(void)
 {
     int saved_2;
     int first_3;
@@ -23,15 +23,15 @@ void FUN_004fcdd0(void)
     unsigned int the_counter;
 
     saved_2 = framebuffer;
-    this_entry = (int *)&DAT_0058a610;
-    this_entry = (int *)&DAT_0058a610 + 10;
+    this_entry = (int *)&cycling_colours;
+    this_entry = (int *)&cycling_colours + 10;
     first_3 = *this_entry;
     for (the_counter = 10; the_counter < 0xfe; the_counter = the_counter + 1) {
         *this_entry = this_entry[1];
         this_entry = this_entry + 1;
     }
     this_entry[-1] = first_3;
-    palette = set_system_colours(&DAT_0058a610, 0x100);
+    palette = set_system_colours(&cycling_colours, 0x100);
     use_palette(window_dc, palette, 0);
-    WinGSetDIBColorTable(memory_dc, 0, 0x100, &DAT_0058a610);
+    WinGSetDIBColorTable(memory_dc, 0, 0x100, &cycling_colours);
 }

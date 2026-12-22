@@ -17,7 +17,7 @@ extern int draw_bevel();
 extern int shade_area();
 extern int show_area();
 extern int tyre_pressure_step();
-extern int FUN_00457e40();
+extern int tyre_pressure_string();
 extern int restore_area();
 __declspec(dllimport) int __stdcall CreatePen(int, int, int);
 __declspec(dllimport) int __stdcall DeleteObject(int);
@@ -28,7 +28,7 @@ __declspec(dllimport) int __stdcall SelectObject(int, int);
 extern double cos();
 extern double sin();
 
-void FUN_00457b20(int param_1, int redraw)
+void draw_tyre_pressure(int param_1, int redraw)
 {
     int text_6;
     int m;
@@ -61,7 +61,7 @@ void FUN_00457b20(int param_1, int redraw)
         m = 0x147;
         shade_area(k, m, 0x55, 0x14, 0x700);
         draw_bevel(k, m, k + 0x54, m + 0x13, 0xb, 0xa, 0);
-        *(short *)&local_14 = FUN_00457e40(tyre_pressure_step(tyre_pressure_p));
+        *(short *)&local_14 = tyre_pressure_string(tyre_pressure_step(tyre_pressure_p));
         text_colour = 0xb;
         LoadStringA(app_instance, local_14 & 0xffff, (int)text_buffer, 0xff);
         text_6 = (int)text_buffer;

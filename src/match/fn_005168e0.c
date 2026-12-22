@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005168e0.
 
-extern int DAT_0054e138;
+extern int pit_stop_choice;
 extern int panel_y;
 extern char text_buffer[];
 extern int panel_x;
@@ -24,7 +24,7 @@ void show_pit_job_menu_panel(int mode)
     int the_value;
 
     the_value = 0;
-    DAT_0054e138 = mode;
+    pit_stop_choice = mode;
     open_panel((int)&DAT_0071bfc0, 0xa0, 0x70, 0, (int)draw_pit_job_menu_panel, (int)pit_job_menu_panel_action);
     panel_flags |= 0x20;
     panel_y = mode * 0x16 + 0xca;

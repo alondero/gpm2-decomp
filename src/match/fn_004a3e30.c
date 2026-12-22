@@ -4,16 +4,16 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_0066d108;
-extern unsigned int DAT_0067d824;
+extern unsigned int going_to_race;
+extern unsigned int go_to_race_timer_number;
 
-void FUN_004a3e30(void)
+void stop_go_to_race_timer(void)
 {
-    if (DAT_0066d108 != 0) {
+    if (going_to_race != 0) {
     }
-    DAT_0066d108 = 0;
-    if (DAT_0067d824 != 0) {
-        KillTimer((HWND)0x0, DAT_0067d824);
+    going_to_race = 0;
+    if (go_to_race_timer_number != 0) {
+        KillTimer((HWND)0x0, go_to_race_timer_number);
     }
-    DAT_0067d824 = 0;
+    go_to_race_timer_number = 0;
 }

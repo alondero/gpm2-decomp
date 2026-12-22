@@ -8,9 +8,9 @@ int contract_is_signed(int team, int role);
 unsigned int signed_person(int team, int role);
 unsigned char * next_contract(int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
-int FUN_004cc8c0(int team, int other_team);
+int fill_empty_seats(int team, int other_team);
 
-void FUN_004cc4b0(void)
+void count_down_driver_contracts(void)
 {
     int team_9;
     unsigned int auStack_3[78];
@@ -78,5 +78,5 @@ void FUN_004cc4b0(void)
             }
         }
     }
-    FUN_004cc8c0(0, 0xc);
+    fill_empty_seats(0, 0xc);
 }

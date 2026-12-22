@@ -22,7 +22,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int sprintf();
 int strcpy();
 
-void FUN_004fb310(int redraw)
+void draw_test_results_summary(int redraw)
 {
     int the_empty_format;
     int this_heading4;

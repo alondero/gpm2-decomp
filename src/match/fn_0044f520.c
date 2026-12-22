@@ -14,10 +14,10 @@ extern unsigned int pressed_key;
 extern unsigned int active_control;
 int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
-int FUN_004505d0(void);
+int start_control_repeat(void);
 int edit_page_text_field(int control);
 
-void FUN_0044f520(void)
+void page_mouse_down(void)
 {
     int selected;
 
@@ -51,7 +51,7 @@ void FUN_0044f520(void)
                 draw_control(active_control, 0x40);
                 if ((page_controls[active_control].type == 8) ||
                     (page_controls[active_control].type == 0x10)) {
-                    FUN_004505d0();
+                    start_control_repeat();
                 }
             }
         }

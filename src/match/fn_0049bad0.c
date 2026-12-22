@@ -5,7 +5,7 @@
 
 extern short car_count;
 
-void FUN_0049bad0(int car)
+void line_up_cars(int car)
 {
     int the_car;
 

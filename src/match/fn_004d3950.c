@@ -5,7 +5,7 @@ extern unsigned int page_choice_2;
 extern char s_INCORRECT_PASSWORD_0071a290[];
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
 
-void FUN_004d3950(void)
+void blink_incorrect_password(void)
 {
     unsigned int colour;
 

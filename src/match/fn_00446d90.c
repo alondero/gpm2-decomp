@@ -14,7 +14,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_box(int x, int y, int width, int height, int style);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00446d90(int redraw)
+void draw_scenario_text(int redraw)
 {
     int i;
     int j;

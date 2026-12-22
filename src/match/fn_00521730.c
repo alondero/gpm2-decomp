@@ -10,7 +10,7 @@ extern short laps_to_run;
 extern short car_count;
 int rand();
 
-void FUN_00521730(void)
+void sort_running_order(void)
 {
     int the_inner;
     int this_final_loop;

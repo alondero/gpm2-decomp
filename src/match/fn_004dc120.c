@@ -20,11 +20,11 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
 int find_commercial_manager(int team);
 char * trim_name(char *name, char *trimmed);
-int FUN_0047e090(int param_1, char *text);
+int goods_name(int goods, char *text);
 unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 
-void FUN_004dc120(int team)
+void draw_merchandise_mail(int team)
 {
     int format_2;
     int this_format;
@@ -60,7 +60,7 @@ void FUN_004dc120(int team)
             this_text = (int)&text_buffer;
             draw_text(this_text, 0x78, 100, 0);
         }
-        FUN_0047e090(mail[team][page_choice_3].values[1], the_temp2);
+        goods_name(mail[team][page_choice_3].values[1], the_temp2);
         LoadStringA(app_instance, 0x100f, &text_buffer, 0xff);
         the_cache100f = (int)&text_buffer;
         sprintf(text_9, the_cache100f, the_temp2);

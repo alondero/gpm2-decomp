@@ -24,7 +24,7 @@ extern int draw_panel_text();
 extern int draw_page_background();
 extern int draw_assistant_counts();
 extern int draw_department_wages();
-extern int FUN_00422870();
+extern int draw_sponsorship_share_label();
 extern int draw_offer_bar();
 extern int draw_negotiation_strip();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -123,7 +123,7 @@ void draw_staff_page(void)
     _f.text_25 = (int)text_buffer;
     _f.local_18 = draw_panel_text(_f.text_25, _f.x_2, 0xb4, 0, 0xc1);
     if (staff_kind == 7) {
-        FUN_00422870();
+        draw_sponsorship_share_label();
     }
     else {
         LoadStringA(app_instance, 0x2692, (int)text_buffer, 0xff);

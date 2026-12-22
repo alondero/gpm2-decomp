@@ -32,7 +32,7 @@ int find_commercial_manager(int team);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int find_control(int value);
 void disable_control(int control);
-void FUN_0047a030();
+void redraw_chosen_zone();
 void sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races);
 void draw_sponsor_offers_panel(void);
 void restore_area(int x, int y, int width, int height);
@@ -69,7 +69,7 @@ void sponsor_offers_panel_action(void)
                 *(unsigned int *)(&sponsor_zone_y + page_choice_3 * 4),
                 *(unsigned int *)(&sponsor_zone_width + page_choice_3 * 4),
                 *(unsigned int *)(&sponsor_zone_height + page_choice_3 * 4));
-            FUN_0047a030();
+            redraw_chosen_zone();
         }
         else {
             if (((rand() * 2) / 0x7fff == 0) &&

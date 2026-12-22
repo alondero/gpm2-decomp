@@ -30,7 +30,7 @@ extern int component_has_choice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-int fit_part(int team, int seat, int component, int other_part, int param_5)
+int fit_part(int team, int seat, int component, int other_part, int show_picture)
 {
     int result_2;
     int this_format;
@@ -82,12 +82,12 @@ int fit_part(int team, int seat, int component, int other_part, int param_5)
         book_payment(team, 0xf, local_14);
         chassis[team][seat].condition[component] = 0x64;
         if (teams[team].best_part[component] < part_index && component != 0xa) {
-            chassis[team][seat].field_56[component] = 0;
+            chassis[team][seat].laps_used[component] = 0;
         }
         chassis[team][seat].weight = chassis_parts_score(team, seat);
         fitted_part(team, seat, component, other_part, 1);
         teams[team].best_part[component] = teams[team].best_part[component] > part_index ? teams[team].best_part[component] : part_index;
-        if (param_5 == 1 && teams[team].control == 1) {
+        if (show_picture == 1 && teams[team].control == 1) {
             if (component >= 0xb) {
                 the_component = component - 0xb;
             }

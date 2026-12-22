@@ -5,10 +5,10 @@
 #include <windows.h>
 
 extern unsigned char DAT_005c9495;
-int FUN_004d5190(HWND dialog, int index);
-int FUN_004d54c0(HWND dialog, int index);
+int read_driver_fields(HWND dialog, int index);
+int fill_driver_fields(HWND dialog, int index);
 
-unsigned int __stdcall FUN_004d5040(HWND handle, unsigned short param_2, unsigned short param_3, int param_4)
+unsigned int __stdcall edit_drivers_dialog(HWND handle, unsigned short param_2, unsigned short param_3, int param_4)
 {
     HWND pHVar1_2;
     int i;
@@ -19,7 +19,7 @@ unsigned int __stdcall FUN_004d5040(HWND handle, unsigned short param_2, unsigne
         for (i = 0; i < 0x4e; i = i + 1) {
         }
         SendMessageA(pHVar1_2, 0x186, 0, 0);
-        FUN_004d54c0(handle, 0);
+        fill_driver_fields(handle, 0);
         return 1;
     case 0x111:
         switch (param_3) {
@@ -28,9 +28,9 @@ unsigned int __stdcall FUN_004d5040(HWND handle, unsigned short param_2, unsigne
             return 1;
         case 0x3ee:
             pHVar1_2 = GetDlgItem(handle, 0x3ee);
-            FUN_004d5190(handle, DAT_005c9495);
+            read_driver_fields(handle, DAT_005c9495);
             DAT_005c9495 = SendMessageA(pHVar1_2, 0x188, 0, 0);
-            FUN_004d54c0(handle, DAT_005c9495);
+            fill_driver_fields(handle, DAT_005c9495);
             return 1;
         }
         break;

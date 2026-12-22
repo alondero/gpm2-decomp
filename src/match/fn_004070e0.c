@@ -13,7 +13,7 @@ extern int DAT_00715098;
 int draw_panel_control(int control, unsigned char flags);
 int panel_control_under_mouse(void);
 
-void FUN_004070e0(void)
+void panel_mouse_move(void)
 {
     int control;
 

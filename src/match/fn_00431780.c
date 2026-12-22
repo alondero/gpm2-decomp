@@ -3,12 +3,12 @@
 
 #include "engine.h"
 
-extern int DAT_006909e8;
-extern int DAT_006909ec;
-extern int DAT_006909f0;
-extern int DAT_006909f4;
+extern int horsepower_range;
+extern int lowest_engine_weight;
+extern int engine_weight_range;
+extern int lowest_horsepower;
 
-void FUN_00431780(void)
+void find_engine_ranges(void)
 {
     int local_1;
     int local_c;
@@ -27,8 +27,8 @@ void FUN_00431780(void)
         local_c = engines[n].weight > local_c ? engines[n].weight : local_c;
         local_1 = engines[n].weight < local_1 ? engines[n].weight : local_1;
     }
-    DAT_006909f4 = local_2;
-    DAT_006909e8 = local_10 - local_2;
-    DAT_006909ec = local_1;
-    DAT_006909f0 = local_c - local_1;
+    lowest_horsepower = local_2;
+    horsepower_range = local_10 - local_2;
+    lowest_engine_weight = local_1;
+    engine_weight_range = local_c - local_1;
 }

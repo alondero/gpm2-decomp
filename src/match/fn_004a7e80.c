@@ -8,7 +8,7 @@ extern unsigned char season_number;
 extern char s_cars_carovr_d_pcx_00718ba8[];
 extern char s_cars_scars_d_pcx_00718bbc[];
 int load_backdrop(char *name, unsigned int flags);
-int FUN_00479d40(unsigned int team, unsigned int seat, int param_3);
+int draw_car_sponsors(unsigned int team, unsigned int seat, int param_3);
 int sprintf();
 
 void draw_team_car(int team, int seat, int other_seat, unsigned int flags)
@@ -42,6 +42,6 @@ void draw_team_car(int team, int seat, int other_seat, unsigned int flags)
         }
     }
     if ((flags & 1) != 0) {
-        FUN_00479d40(team, other_seat, 0);
+        draw_car_sponsors(team, other_seat, 0);
     }
 }

@@ -28,7 +28,7 @@ int qsort();
 int rand();
 int strcpy();
 
-void FUN_004bfa50(void)
+void plan_computer_contracts(void)
 {
     unsigned int auStack_6b4_7[32];
     int count_5;

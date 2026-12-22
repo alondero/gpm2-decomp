@@ -16,7 +16,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int count_human_teams(void);
 int count_absent_teams(void);
 
-void FUN_0043cca0(int y, int team)
+void change_team_control(int y, int team)
 {
     int initial_2;
     char *first_message_4;

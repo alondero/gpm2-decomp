@@ -12,7 +12,7 @@ extern short player_team;
 extern int active_control;
 void send_packet();
 void return_to_race_page();
-void FUN_0052b420();
+void next_running_car();
 void show_select_car_panel();
 void open_two_cars_page();
 
@@ -34,10 +34,10 @@ void lap_times_page_action(void)
         show_select_car_panel();
         break;
     case 3:
-        FUN_0052b420(1);
+        next_running_car(1);
         break;
     case 4:
-        FUN_0052b420(-1);
+        next_running_car(-1);
         break;
     }
 }

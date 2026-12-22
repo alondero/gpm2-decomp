@@ -5,7 +5,7 @@
 
 int find_driver(unsigned int team, unsigned int seat);
 
-int FUN_0041a750(unsigned int team)
+int money_from_drivers(unsigned int team)
 {
     int the_driver;
     int driver;

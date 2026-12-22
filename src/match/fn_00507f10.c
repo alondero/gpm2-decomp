@@ -5,7 +5,7 @@ struct rec24 { int x[6]; };
 extern int DAT_0055dbb0[];
 int send_packet();
 
-void FUN_00507f10(int target, int param_2, int param_3, int param_4)
+void ask_other_players(int target, int param_2, int param_3, int param_4)
 {
     int pp;
 

@@ -10,14 +10,14 @@ extern int window_handle;
 extern int message_box_state;
 extern int page_is_opening;
 extern int current_window;
-extern int __stdcall FUN_00401710(int, int, int, int);
+extern int __stdcall main_window_message(int, int, int, int);
 extern int use_palette();
 extern int destroy_window();
-extern int FUN_004f5dc0();
-extern int FUN_004f5e30();
+extern int redraw_window_with_handle();
+extern int window_with_handle();
 extern int store_window();
 extern int restore_window();
-extern int FUN_004f8ab0();
+extern int remember_window_place();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
 __declspec(dllimport) int __stdcall EndPaint(int, int);
@@ -26,7 +26,7 @@ __declspec(dllimport) int __stdcall GetWindowRect(int, int);
 __declspec(dllimport) int __stdcall IsIconic(int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
+int __stdcall child_window_message(int handle, int message, int wparam, int lparam)
 {
     int the_other_window;
     char rect_3[8];
@@ -40,10 +40,10 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
     char this_rect[8];
     int local_3;
 
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0x200:
         if (handle == window_handle) {
-            return FUN_00401710(handle, param_2, wparam, lparam);
+            return main_window_message(handle, message, wparam, lparam);
         }
         else {
             return 0;
@@ -53,7 +53,7 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
         if (windows[current_window].handle != handle) {
             SendMessageA(handle, 6, 1, handle);
         }
-        return FUN_00401710(handle, param_2, wparam, lparam);
+        return main_window_message(handle, message, wparam, lparam);
     case 0x201:
     case 0x202:
     case 0x204:
@@ -64,13 +64,13 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
         }
         mouse_x = lparam & 0xffff;
         mouse_y = (unsigned int)lparam >> 0x10 & 0xffff;
-        return FUN_00401710(handle, param_2, wparam, lparam);
+        return main_window_message(handle, message, wparam, lparam);
     case 0xf:
         dc_2 = BeginPaint(handle, (int)the_paint);
         if (palette != 0) {
             use_palette(dc_2, palette, 0);
         }
-        FUN_004f5dc0(handle);
+        redraw_window_with_handle(handle);
         EndPaint(handle, (int)the_paint);
         return 0;
     case 6:
@@ -84,12 +84,12 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
             break;
         default:
             if (wparam == 1 || wparam == 2) {
-                this_window = FUN_004f5e30(handle);
+                this_window = window_with_handle(handle);
                 restore_window(this_window);
             }
             else {
                 if (handle == window_handle) {
-                    this_window = FUN_004f5e30(handle);
+                    this_window = window_with_handle(handle);
                     store_window(this_window, handle);
                     window_handle = 0;
                     current_window = 0;
@@ -105,16 +105,16 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
         }
     case 3:
         if (IsIconic(handle) == 0) {
-            the_other_window = FUN_004f5e30(handle);
+            the_other_window = window_with_handle(handle);
             GetWindowRect(windows[the_other_window].handle, (int)this_rect);
             GetClientRect(windows[the_other_window].handle, (int)rect_3);
             local_6 = local_3;
             local_5 = local_2;
-            FUN_004f8ab0(windows[the_other_window].kind, (int)this_rect);
+            remember_window_place(windows[the_other_window].kind, (int)this_rect);
         }
         break;
     case 0x24:
-        the_other_window = FUN_004f5e30(handle);
+        the_other_window = window_with_handle(handle);
         if (the_other_window != -1) {
             the_lparam = lparam;
             *(int *)(the_lparam + 0x20) = windows[the_other_window].width;
@@ -125,5 +125,5 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
         destroy_window(current_window);
         return 0;
     }
-    return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);
+    return DefWindowProcA(handle, message & 0xffff, wparam, lparam);
 }

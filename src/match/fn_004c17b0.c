@@ -25,9 +25,9 @@ unsigned int take_mechanics_work(int team, int work)
         LoadStringA(app_instance, 0x1afe, &text_buffer, 0xff);
         text = &text_buffer;
         show_message(main_window, text, the_title, 0);
-        teams[team].field_626++;
+        teams[team].mechanics_refusals++;
 
-        if (teams[team].field_626 == 25) {
+        if (teams[team].mechanics_refusals == 25) {
             if (0 < mechanics[find_mechanic(team)].morale) {
                 (mechanics[find_mechanic(team)].morale)--;
             }

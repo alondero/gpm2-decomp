@@ -7,11 +7,11 @@ extern int unused_0;
 extern char newest_legal_part[];
 extern char part_count[];
 extern int fitted_part();
-extern int FUN_00460130();
+extern int car_parts_cost();
 extern int book_payment();
-extern int FUN_004c9870();
+extern int fit_legal_driver_aids();
 extern int newest_part();
-extern int FUN_004c9d00();
+extern int order_computer_teams();
 extern int set_ideal_suspension();
 extern int memcpy();
 extern int rand();
@@ -20,18 +20,18 @@ void give_teams_parts(void)
 {
     int the_part;
     int i;
-    int local_1c;
+    int teams_p;
     int the_component;
     int the_team;
     int local_8;
     char local_9[16];
 
-    local_1c = (int)local_9;
+    teams_p = (int)local_9;
     i = 0;
-    local_8 = FUN_004c9d00(local_1c);
+    local_8 = order_computer_teams(teams_p);
     for (i = 0; local_8 >= i; i++) {
-        the_team = *(unsigned char *)(local_1c);
-        local_1c++;
+        the_team = *(unsigned char *)(teams_p);
+        teams_p++;
         for (the_component = 0; the_component < 0x13; the_component++) {
             if (i < 3) {
                 the_part = *(unsigned char *)(part_count + the_component);
@@ -68,12 +68,12 @@ void give_teams_parts(void)
             }
             fitted_part(the_team, 0, the_component, the_part, 1);
         }
-        FUN_004c9870(the_team, 0);
+        fit_legal_driver_aids(the_team, 0);
         memcpy((int)(chassis[the_team][1].part), (int)(chassis[the_team]), 0x90);
         memcpy((int)(chassis[the_team][2].part), (int)(chassis[the_team]), 0x90);
         set_ideal_suspension(the_team, 0);
         set_ideal_suspension(the_team, 1);
         set_ideal_suspension(the_team, 2);
-        book_payment(the_team, 0xf, FUN_00460130(the_team, 0) * 3);
+        book_payment(the_team, 0xf, car_parts_cost(the_team, 0) * 3);
     }
 }

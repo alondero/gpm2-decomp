@@ -10,15 +10,15 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004f2d90(unsigned int team, unsigned int param_2, int param_3)
+unsigned int security_contract_length_ok(unsigned int team, unsigned int param_2, int races)
 {
     int the_title;
     int text;
 
-    if (param_3 < 1) {
+    if (races < 1) {
     }
     else {
-        if (param_3 > 0x10) {
+        if (races > 0x10) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
             the_title = (int)&title_buffer;
             LoadStringA(app_instance, 0x2712, &text_buffer, 0xff);

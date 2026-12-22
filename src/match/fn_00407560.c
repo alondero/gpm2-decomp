@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-unsigned int FUN_00407560(unsigned int key, unsigned int param_2)
+unsigned int key_matches(unsigned int key, unsigned int shortcut)
 {
     if ((key & 0x4000) != 0) {
-        if ((key & 0xffffbfff) == param_2) {
+        if ((key & 0xffffbfff) == shortcut) {
             return 1;
         }
         else {
@@ -15,7 +15,7 @@ unsigned int FUN_00407560(unsigned int key, unsigned int param_2)
         }
     }
     else {
-        if ((int)VkKeyScanA((CHAR)key) == param_2) {
+        if ((int)VkKeyScanA((CHAR)key) == shortcut) {
             return 1;
         }
         else {

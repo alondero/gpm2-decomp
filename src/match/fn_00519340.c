@@ -30,9 +30,9 @@ int disable_control(int control);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int draw_live_results_page(void);
 int live_results_page_action(void);
-int FUN_0051bd80(void);
-int FUN_0051c0e0(void);
-int FUN_00522300(int restored);
+int scroll_race_results(void);
+int scroll_qualifying_times(void);
+int set_start_fuel(int restored);
 int remove_system_menu(void);
 int send_team_cars(int team);
 unsigned int wait_for_messages(unsigned int timeout);
@@ -45,7 +45,7 @@ void show_live_results_page(int param_1)
         remove_system_menu();
     }
     if (((network_mode != 0) && (network_player == 0)) && (param_1 == 0xc)) {
-        FUN_00522300(0);
+        set_start_fuel(0);
         send_team_cars(1);
         wait_for_messages(0x4b0);
         data = 1;
@@ -70,10 +70,10 @@ void show_live_results_page(int param_1)
     show_page(0);
     if (network_mode != 0) {
         (*(unsigned char *)((char *)&DAT_0071be7c + 0)) = 2;
-        start_page_timer((void *)FUN_0051bd80, 1);
-        FUN_0051bd80();
+        start_page_timer((void *)scroll_race_results, 1);
+        scroll_race_results();
     }
     else {
-        start_page_timer((void *)FUN_0051c0e0, 0xf);
+        start_page_timer((void *)scroll_qualifying_times, 0xf);
     }
 }

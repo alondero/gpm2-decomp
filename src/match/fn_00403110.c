@@ -22,7 +22,7 @@ extern int small_pictures;
 extern int letter_font_2;
 int load_file();
 
-void FUN_00403110()
+void load_common_pictures()
 {
     load_file("gpm.pal", &game_colours, 0x300);
     load_file("menubox.edy", &DAT_006dc7f0, 0xc00);

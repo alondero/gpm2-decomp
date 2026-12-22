@@ -2,7 +2,7 @@
 extern int network_mode;
 int send_packet();
 
-void FUN_00533ba0(int value)
+void send_view_10(int value)
 {
     int the_player;
     int data;

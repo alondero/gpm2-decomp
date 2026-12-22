@@ -22,7 +22,7 @@ extern int newest_part();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0046e920(int team, int seat, int param_3, int param_4)
+void fit_best_parts(int team, int seat, int first_component, int end_component)
 {
     int title;
     int format;
@@ -34,7 +34,7 @@ void FUN_0046e920(int team, int seat, int param_3, int param_4)
 
     amount = 0;
     work_3 = 0;
-    for (the_component = param_3; (the_component + 0) < param_4; the_component++) {
+    for (the_component = first_component; (the_component + 0) < end_component; the_component++) {
         if (part_can_be_chosen(team, seat, the_component) != 0) {
             the_part = newest_part(team, the_component);
             amount += parts[teams[team].part_owned[the_component][the_part] + (the_component << 4)].cost;
@@ -48,7 +48,7 @@ void FUN_0046e920(int team, int seat, int param_3, int param_4)
         LoadStringA(app_instance, 0x26fa, (int)title_buffer, 0xff);
         title = (int)title_buffer;
         if (show_message(main_window, (int)text_9, title, 1) == 1) {
-            for (the_component = param_3; (the_component + 0) < param_4; the_component++) {
+            for (the_component = first_component; (the_component + 0) < end_component; the_component++) {
                 if (part_can_be_chosen(team, seat, the_component) != 0) {
                     the_part = newest_part(team, the_component);
                     if (fit_part(team, seat, the_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0], 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0]) != 0) {

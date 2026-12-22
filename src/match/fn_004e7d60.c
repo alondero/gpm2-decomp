@@ -28,7 +28,7 @@ int enable_control(int control, int redraw);
 int icon_bar_action(void);
 int next_event(void);
 int show_career_end_page(void);
-int FUN_004d21d0(void);
+int open_developer_page(void);
 int memcpy();
 
 void news_page_action(void)
@@ -82,7 +82,7 @@ void news_page_action(void)
         AppendMenuA(the_menu, 0, 100, s_Click_Me_For_A_Cheat__0071afc0);
         break;
     case 5:
-        FUN_004d21d0();
+        open_developer_page();
         break;
     default:
         icon_bar_action();

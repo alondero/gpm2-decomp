@@ -11,22 +11,22 @@
 extern unsigned int movie_file;
 extern unsigned char media_folder;
 int stop_movie(int run_callback);
-unsigned int FUN_004ee790(LPCSTR name);
+unsigned int open_movie_file(LPCSTR name);
 unsigned int read_movie(LPVOID buffer, int size);
 int strcat();
 int strcpy();
 
-int FUN_004edbb0(int buffer, char *text)
+int open_movie(int buffer, char *text)
 {
     char the_text [200];
     int result;
 
-    result = FUN_004ee790(text);
+    result = open_movie_file(text);
     if (result < 0) {
         strcpy(the_text, &media_folder);
         strcat(the_text, text);
         text = the_text;
-        result = FUN_004ee790(text);
+        result = open_movie_file(text);
     }
     if (result >= 0) {
         result = read_movie(buffer, 0x80);

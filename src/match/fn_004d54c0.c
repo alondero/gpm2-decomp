@@ -8,7 +8,7 @@ int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void FUN_004d54c0(int dialog, int index)
+void fill_driver_fields(int dialog, int index)
 {
     char this_text[100];
     int the_control;
@@ -40,7 +40,7 @@ void FUN_004d54c0(int dialog, int index)
     the_control = GetDlgItem(dialog, 0x3f6);
     SendMessageA(the_control, 0xc, 0, (int)this_text);
 
-    sprintf(this_text, "%d", drivers[index].field_65);
+    sprintf(this_text, "%d", drivers[index].fame);
     the_control = GetDlgItem(dialog, 0x3ea);
     SendMessageA(the_control, 0xc, 0, (int)this_text);
 }

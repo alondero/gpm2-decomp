@@ -4,7 +4,7 @@
 extern char link_choice[];
 extern int DAT_0054e6c4;
 extern int link_window;
-extern int DAT_0057b2ce;
+extern int link_title;
 extern int page_choice_1;
 extern char team_names[];
 extern char text_buffer[];
@@ -15,7 +15,7 @@ void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int use_game_link_handlers();
 extern int create_chat_window();
-extern int FUN_00506790();
+extern int join_link_players();
 extern int FUN_005072c0();
 extern int FUN_00507f70();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -33,7 +33,7 @@ int FUN_005030d0(int param_1)
         int local_148;
         char pad_2[284];
         int local_28;
-        char local_24;
+        char player;
         char pad_3[1];
         short local_22;
         char text_2;
@@ -45,7 +45,7 @@ int FUN_005030d0(int param_1)
 #pragma pack(pop)
 
     *(struct block_314 *)&_f.local_164 = *(struct block_314 *)link_choice;
-    _f.local_24 = 1;
+    _f.player = 1;
     _f.local_22 = 0;
     _f.text_2 = DAT_0071b824;
     memset(_f.buffer, 0, 0x13);
@@ -58,7 +58,7 @@ int FUN_005030d0(int param_1)
     _f.local_164 = page_choice_1;
     strcpy((int)&_f.text_2, (int)team_names);
     if (param_1 == 0) {
-        _f.local_24 = 0;
+        _f.player = 0;
         _f.local_22 = 1;
         strcpy((int)&_f.text_2, (int)(team_names + 0x14));
     }
@@ -67,17 +67,17 @@ int FUN_005030d0(int param_1)
             return 0;
         }
     }
-    if (FUN_00506790((int)&_f.local_24) == -1) {
+    if (join_link_players((int)&_f.player) == -1) {
         return 0;
     }
     if (FUN_00507f70((int)&_f.local_164) == 0) {
         LoadStringA(app_instance, 0x3b5c, (int)text_buffer, 0xff);
         _f.text = (int)text_buffer;
-        MessageBoxA(link_window, _f.text, DAT_0057b2ce, 0x30);
+        MessageBoxA(link_window, _f.text, link_title, 0x30);
         return 0;
     }
     else {
-        if (page_choice_1 != 0x63 && FUN_00506790((int)&_f.local_24) == -1) {
+        if (page_choice_1 != 0x63 && join_link_players((int)&_f.player) == -1) {
             return 0;
         }
         *(int *)link_choice = _f.local_164;

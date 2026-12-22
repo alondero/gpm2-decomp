@@ -6,7 +6,7 @@
 int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 int write_news_story(unsigned int list, unsigned int kind, int subject, unsigned int other_subject);
 
-void FUN_004e8320(void)
+void add_team_stories(void)
 {
     int i;
 

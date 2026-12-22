@@ -12,7 +12,7 @@ extern char DAT_00715de8;
 extern char DAT_00715dec;
 extern char DAT_00715df0;
 extern char DAT_00715df4;
-int FUN_00412b30(void);
+int order_assistant_salaries(void);
 int draw_term_values(void);
 int draw_department_wages(unsigned char redraw);
 int find_salary_ranges(void);
@@ -20,7 +20,7 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 int atol();
 int sprintf();
 
-void FUN_0041d550(int param_1)
+void set_salary_fields(int param_1)
 {
     int i;
 
@@ -31,7 +31,7 @@ void FUN_0041d550(int param_1)
             for (i = 1; i < 6; i = i + 1) {
                 *(long *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
-            FUN_00412b30();
+            order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, &DAT_00715de8,
@@ -47,7 +47,7 @@ void FUN_0041d550(int param_1)
             for (; i < 6; i = i + 1) {
                 *(long *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
-            FUN_00412b30();
+            order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, &DAT_00715dec,
@@ -63,7 +63,7 @@ void FUN_0041d550(int param_1)
             for (; i < 6; i = i + 1) {
                 *(long *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
-            FUN_00412b30();
+            order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, &DAT_00715df0,
@@ -79,7 +79,7 @@ void FUN_0041d550(int param_1)
             for (; i < 6; i = i + 1) {
                 *(long *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e) = atol(&page_text + i * 0x32);
             }
-            FUN_00412b30();
+            order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
             sprintf(&page_text + i * 0x32, &DAT_00715df4,

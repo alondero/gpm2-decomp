@@ -21,11 +21,11 @@ extern int active_control;
 extern int draw_mechanics_bar();
 extern int draw_gear_ratios();
 extern int setup_item_changed();
-extern int FUN_0046f160();
+extern int send_gear_ratios();
 extern int take_mechanics_work();
 extern int abs();
 
-void FUN_00455f10(void)
+void drag_gear_ratio(void)
 {
     int local_14_b;
     int p;
@@ -57,7 +57,7 @@ LAB_00456044:
         draw_mechanics_bar(0x56, 0x3a, 1);
         setup_item_changed(page_choice_1, page_choice_2, 1);
         if (network_mode != 0) {
-            FUN_0046f160(page_choice_1, page_choice_2);
+            send_gear_ratios(page_choice_1, page_choice_2);
         }
     }
     if (page_choice_3 > 0 && chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 - 1] + 5 > local_4_l) {

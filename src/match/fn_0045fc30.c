@@ -33,13 +33,13 @@ int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned in
 int chassis_parts_score(int team, int seat);
 int send_car_setup(unsigned int target, unsigned int team, unsigned int seat);
 int clear_car_report(int team, int seat);
-int FUN_004b24d0(int part, int other_part);
+int setup_change_work(int part, int other_part);
 int mechanics_have_work(int team, int work);
 unsigned int car_is_running(int car);
 int sprintf();
 int strcpy();
 
-unsigned int FUN_0045fc30(int team, int seat, int other_team, int other_seat)
+unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
 {
     int loop_2;
     int format_6;
@@ -73,7 +73,7 @@ unsigned int FUN_0045fc30(int team, int seat, int other_team, int other_seat)
         }
         return 0;
     }
-    result_2 = FUN_004b24d0((int)(chassis[other_team][other_seat].part), the_base);
+    result_2 = setup_change_work((int)(chassis[other_team][other_seat].part), the_base);
     if (mechanics_have_work(page_choice_1, result_2) == 0) {
         LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
         the_title = (int)&title_buffer;

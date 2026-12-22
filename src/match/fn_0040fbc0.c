@@ -7,7 +7,7 @@ extern char s_Cheat_Mode__Off_00715a54[];
 extern char s_Cheat_Mode__On_00715a44[];
 int strcpy();
 
-void FUN_0040fbc0(void)
+void set_cheat_mode_label(void)
 {
     if (cheats_on != 0) {
         strcpy(&panel_text + 0x1f4, s_Cheat_Mode__On_00715a44);

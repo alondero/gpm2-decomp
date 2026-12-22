@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x00410870.
 
 extern short player_team;
-int FUN_004108b0();
+int achievement_level();
 int sprintf();
 
-void FUN_00410870(int text)
+void office_picture_name(int text)
 {
     int pp;
 
     pp = 0;
-    pp = FUN_004108b0(player_team);
+    pp = achievement_level(player_team);
     sprintf(text, "phot%c.pcx", pp + 0x61);
 }

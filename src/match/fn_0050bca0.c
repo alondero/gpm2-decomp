@@ -4,7 +4,7 @@
 int open_race_page();
 int resume_race_clock();
 
-void FUN_0050bca0()
+void leave_start_lights()
 {
     open_race_page();
     resume_race_clock();

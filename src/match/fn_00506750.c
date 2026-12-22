@@ -3,7 +3,7 @@
 
 extern int link_packet_handler;
 
-void FUN_00506750(int a1)
+void set_link_packet_handler(int a1)
 {
     link_packet_handler = a1;
 }

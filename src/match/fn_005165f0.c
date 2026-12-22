@@ -16,7 +16,7 @@ void stop_notice_timer();
 void load_race_pictures();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_005165f0(void)
+void wait_to_enter_race(void)
 {
     int text;
 

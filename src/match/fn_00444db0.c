@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x00444db0.
 
 extern int active_control;
-void FUN_00444fd0();
+void drag_main_button();
 
 void main_picture_page_action()
 {
     switch (active_control) {
     case 1:
-        FUN_00444fd0();
+        drag_main_button();
         break;
     }
 }

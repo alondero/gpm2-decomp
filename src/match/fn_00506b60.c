@@ -3,7 +3,7 @@
 
 int start_network_transfer();
 
-void FUN_00506b60(int a, int flags, int header)
+void request_transfer(int a, int flags, int header)
 {
     start_network_transfer(a, flags, header, 0);
 }

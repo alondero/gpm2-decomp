@@ -51,9 +51,9 @@ extern Session487180 DAT_006515b6[];
 extern short car_count;
 extern short player_team;
 int find_driver();
-int FUN_00489540();
+int car_cannot_start();
 
-void FUN_00487180()
+void set_up_session_cars()
 {
     int pp;
     int i;
@@ -85,7 +85,7 @@ void FUN_00487180()
         } else if (DAT_00638ba8[i].team_0024 == test_results[3].team) {
             pp = 1;
         }
-        if (pp == 0 || FUN_00489540(i) == 0) {
+        if (pp == 0 || car_cannot_start(i) == 0) {
             DAT_00638ba8[i].state_0006 = 0x8e;
         } else {
             DAT_00638ba8[i].state_0006 = 0x8d;

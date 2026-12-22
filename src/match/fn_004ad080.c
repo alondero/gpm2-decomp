@@ -45,7 +45,7 @@ extern unsigned char DAT_00719114;
 int memset();
 int strcpy();
 
-void FUN_004ad080(unsigned int handle, int mode)
+void set_file_filters(unsigned int handle, int mode)
 {
     int this_inner;
     int text_2;

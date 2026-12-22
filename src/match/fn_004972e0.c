@@ -9,6 +9,8 @@
 #undef rand
 #undef sprintf
 #undef strcpy
+#include "coverage.h"
+#include "lap.h"
 #include "testing.h"
 #include "result.h"
 #include "track.h"
@@ -16,6 +18,13 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -62,9 +71,9 @@ extern char DAT_0066d3e6;
 extern char DAT_0066d3e8;
 extern short race_view_on;
 extern unsigned char session_type;
-extern char tv_event_kind;
-extern char tv_event_car;
-extern char tv_event_other_car;
+extern char DAT_0066dea0;
+extern char DAT_0066dea4;
+extern char DAT_0066dea8;
 extern unsigned short race_flags;
 extern int coverage_queue_length;
 extern char DAT_0066e540;
@@ -102,31 +111,31 @@ int update_race_panel(unsigned int mask, unsigned int now);
 int compound_for_weather();
 int FUN_004952d0(int car);
 int record_split_time(int car, int split);
-int FUN_0049bba0(int car);
+int wear_car(int car);
 int car_in_place(int place);
 int refresh_windows(void);
-int FUN_004a18f0(int car);
-char FUN_004aba40(int car);
+int keep_best_lap(int car);
+char car_is_in_pits(int car);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 unsigned int time_is_faster(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int redraw_window(int window);
 int find_window(int kind);
-int FUN_004fc400(int param_1);
-void FUN_0050ca80(int car, int param_2, int param_3);
+int finish_test_run(int param_1);
+void fit_new_tyres(int car, int param_2, int param_3);
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int plan_incident(int car, unsigned char incident);
 int add_race_time(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 int car_number(int car);
-int FUN_0052e550(unsigned int car, unsigned int other_car, unsigned int pit_request);
+int add_two_cars_message(unsigned int message, unsigned int car, unsigned int other_car);
 int report_incident(unsigned int incident, int car, int other_car);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 int rand();
 int sprintf();
 int strcpy();
 
-char FUN_004972e0(int car)
+char finish_lap(int car)
 {
     char *this_slot9;
     char *slot10_2;
@@ -149,10 +158,8 @@ char FUN_004972e0(int car)
     unsigned char *local_6c;
     char this_text[100];
 
-    local_6c = &DAT_0066e540 +
-        car * 0x438 + (unsigned int)cars[car].lap * 0xc;
-    local_70 = &DAT_00662c80 +
-        car * 0x438 + (unsigned int)cars[car].lap * 0xc;
+    local_6c = &lap_times[car][(unsigned int)cars[car].lap];
+    local_70 = &race_time_at_lap[car][(unsigned int)cars[car].lap];
     if (((cars[car].lap_minutes < 1) &&
         (0 < cars[car].lap)) &&
         (cars[car].lap_seconds < 0x1e)) {
@@ -165,9 +172,9 @@ char FUN_004972e0(int car)
         setup_becomes_known((int)cars[car].team,
             cars[car].seat);
     }
-    FUN_0049bba0(car);
+    wear_car(car);
     FUN_004952d0(car);
-    FUN_004a18f0(car, 1);
+    keep_best_lap(car, 1);
     if ((session_type == 5) &&
         (teams[cars[car].team].control == 1)) {
         this_other_car = (rand() * 10) / 0x7fff;
@@ -242,8 +249,8 @@ char FUN_004972e0(int car)
         if (session_type == 5) {
             this_other_car = car_in_place(cars[car].position + 1);
             this_car = car_in_place(cars[car].position + 2);
-            if (((FUN_004aba40(car) == 0) && (FUN_004aba40(this_car) == 0)) &&
-                (FUN_004aba40(this_other_car) == 0)) {
+            if (((car_is_in_pits(car) == 0) && (car_is_in_pits(this_car) == 0)) &&
+                (car_is_in_pits(this_other_car) == 0)) {
                 if (cars[car].lap < 1) {
                     play_commentary(0x41, 0, 1, (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
                 }
@@ -426,14 +433,14 @@ lap_valid_done:
                     cars[car].tyres[(unsigned int)cars[car].tyre_set].condition = 100;
                     cars[car].fuel_laps = 10;
                     cars[car].stability = 100;
-                    FUN_0049bba0(car);
+                    wear_car(car);
                 }
             }
             else {
-                FUN_0049bba0(car);
-                FUN_0049bba0(car);
+                wear_car(car);
+                wear_car(car);
             }
-            FUN_0050ca80(car, compound_for_weather(), 0);
+            fit_new_tyres(car, compound_for_weather(), 0);
         }
         if ((time_is_faster(0, (int)cars[car].lap_minutes,
             (int)cars[car].lap_seconds,
@@ -653,11 +660,11 @@ lap_valid_done:
                     cars[car].lap);
                 if ((first_finisher == -1) || 0) {
                     first_finisher = (short)car;
-                    *(unsigned int *)(&tv_event_kind + coverage_queue_length * 0x10) = 9;
-                    *(int *)(&tv_event_car + coverage_queue_length * 0x10) = car;
-                    *(unsigned int *)(&tv_event_other_car + coverage_queue_length * 0x10) = 0xffffffff;
+                    tv_events[coverage_queue_length].kind = 9;
+                    tv_events[coverage_queue_length].car = car;
+                    tv_events[coverage_queue_length].other_car = 0xffffffff;
                     coverage_queue_length = coverage_queue_length + 1;
-                    FUN_0052e550(6, car, 0);
+                    add_two_cars_message(6, car, 0);
                     for (this_car = 0; this_car < 0x27; this_car = this_car + 1) {
                         if (cars[this_car].status >= 8) {
                             continue;
@@ -732,7 +739,7 @@ lap_valid_done:
     }
     if (((race_flags & 8) != 0) &&
         (1 <= cars[car].laps_since_pit)) {
-        FUN_004fc400(1);
+        finish_test_run(1);
         return 1;
     }
     return 0;

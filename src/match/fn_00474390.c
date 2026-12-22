@@ -25,7 +25,7 @@ int draw_team_bar(int redraw);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page(unsigned int flags);
-int FUN_00473450(void);
+int draw_loan_details(void);
 int FUN_00473900(char param_1);
 int book_payment(unsigned int team, int item, int amount);
 int largest_loan(void);
@@ -200,7 +200,7 @@ void loan_amount_panel_action(void)
                     teams[player_team].loan_races_left,
                     teams[player_team].loan_instalment, 0xffffffff);
             }
-            FUN_00473450();
+            draw_loan_details();
             show_area(0x14, 0x14, 0xf0, 0xf9);
             draw_team_bar(1);
         }

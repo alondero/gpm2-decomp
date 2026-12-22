@@ -15,7 +15,7 @@ extern int fit_part();
 extern int take_spare_parts();
 extern int send_fitted_parts();
 extern int can_refit_car();
-extern int FUN_0046e810();
+extern int lowest_rated_part();
 extern int part_can_be_chosen();
 extern int reload_part_pictures();
 extern int money_text();
@@ -23,7 +23,7 @@ extern int newest_part();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0046e0b0(int team, int seat, int param_3, int param_4)
+void fit_cheapest_parts(int team, int seat, int first_component, int end_component)
 {
     int the_cost;
     char local_8[76];
@@ -39,7 +39,7 @@ void FUN_0046e0b0(int team, int seat, int param_3, int param_4)
 
     amount_5 = 0;
     the_work = 0;
-    for (this_component = param_3; this_component < param_4; this_component++) {
+    for (this_component = first_component; this_component < end_component; this_component++) {
         if (part_can_be_chosen(team, seat, this_component) != 0) {
             the_cost = 0x7fffffff;
             part_2 = newest_part(team, this_component);
@@ -61,9 +61,9 @@ void FUN_0046e0b0(int team, int seat, int param_3, int param_4)
         LoadStringA(app_instance, 0x26fa, (int)title_buffer, 0xff);
         title_m = (int)title_buffer;
         if (show_message(main_window, (int)this_text, title_m, 1) == 1) {
-            for (this_component = param_3; this_component < param_4; this_component++) {
+            for (this_component = first_component; this_component < end_component; this_component++) {
                 if (part_can_be_chosen(team, seat, this_component) != 0 && fit_part(team, seat, this_component, *(int *)(local_8 + this_component * 4), 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + i))[this_component][0]) != 0) {
-                    fit_part(team, seat, this_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][FUN_0046e810(team, this_component)]))[this_component][0], 0);
+                    fit_part(team, seat, this_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][lowest_rated_part(team, this_component)]))[this_component][0], 0);
                 }
             }
             send_fitted_parts(team, seat);

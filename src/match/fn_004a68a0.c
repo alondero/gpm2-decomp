@@ -42,14 +42,14 @@ extern int restore_control_area();
 extern int start_session();
 extern int free_track_pictures();
 extern int free_race_cars();
-extern int FUN_004a5ce0();
+extern int draw_transport_row();
 extern int share_out_staff();
 extern int cost_of_transport();
-extern int FUN_004a8310();
-extern int FUN_005022a0();
+extern int clear_race_results();
+extern int send_three_numbers();
 extern int send_packet();
 extern int wait_for_network();
-extern int FUN_00530970();
+extern int wait_for_race();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memcpy();
 extern int rand();
@@ -86,7 +86,7 @@ void transport_page_action(void)
         _f.driver = (active_control - 1) / 3;
         if (team_transport[page_choice_1].available[_f.driver] > team_transport[page_choice_1].taken[_f.driver]) {
             (team_transport[page_choice_1].taken[_f.driver])++;
-            FUN_004a5ce0(_f.driver, 1);
+            draw_transport_row(_f.driver, 1);
         }
         return;
     case 2:
@@ -98,7 +98,7 @@ void transport_page_action(void)
         _f.driver = (active_control - 2) / 3;
         if (team_transport[page_choice_1].taken[_f.driver] > 0) {
             (team_transport[page_choice_1].taken[_f.driver])--;
-            FUN_004a5ce0(_f.driver, 1);
+            draw_transport_row(_f.driver, 1);
         }
         return;
     case 3:
@@ -111,14 +111,14 @@ void transport_page_action(void)
         _f.local_4 = team_transport[page_choice_1].available[_f.driver] * (mouse_x - 0x78) / 0x64;
         _f.local_4 = (team_transport[page_choice_1].available[_f.driver] < _f.local_4 + 1 ? team_transport[page_choice_1].available[_f.driver] : _f.local_4 + 1) > 0 ? (team_transport[page_choice_1].available[_f.driver] < _f.local_4 + 1 ? team_transport[page_choice_1].available[_f.driver] : _f.local_4 + 1) : 0;
         team_transport[page_choice_1].taken[_f.driver] = _f.local_4;
-        FUN_004a5ce0(_f.driver, 1);
+        draw_transport_row(_f.driver, 1);
         return;
     case 0x13:
         (team_transport[page_choice_1].hospitality)++;
         if (team_transport[page_choice_1].hospitality >= 5) {
             team_transport[page_choice_1].hospitality = 4;
         }
-        FUN_004a5ce0(6, 1);
+        draw_transport_row(6, 1);
         return;
     case 0x14:
         _f.hospitality = team_transport[page_choice_1].hospitality;
@@ -126,12 +126,12 @@ void transport_page_action(void)
         if (_f.hospitality == 0) {
             team_transport[page_choice_1].hospitality = 0;
         }
-        FUN_004a5ce0(6, 1);
+        draw_transport_row(6, 1);
         return;
     case 0x15:
         _f.local_4 = ((mouse_x - 0x78) * 5) / 0x64;
         team_transport[page_choice_1].hospitality = (_f.local_4 < 4 ? _f.local_4 : 4) > 0 ? (_f.local_4 < 4 ? _f.local_4 : 4) : 0;
-        FUN_004a5ce0(6, 1);
+        draw_transport_row(6, 1);
         return;
     case 0x17:
         load_team_logo();
@@ -216,21 +216,21 @@ void transport_page_action(void)
                 }
                 if (network_mode != 0 && network_player != 0) {
                 }
-                FUN_005022a0(_f.driver, 9, 1);
+                send_three_numbers(_f.driver, 9, 1);
                 wait_for_network(0x5dc);
             }
         }
         if (network_mode != 0) {
-            FUN_004a8310();
+            clear_race_results();
             disable_control(active_control);
             restore_control_area(active_control, 1);
-            FUN_00530970();
+            wait_for_race();
             return;
         }
         do {
             page_choice_1++;
             if (page_choice_1 == 0xd) {
-                FUN_004a8310();
+                clear_race_results();
                 start_session(4);
                 return;
             }

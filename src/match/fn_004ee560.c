@@ -3,7 +3,7 @@
 
 extern char *movie_picture;
 
-void FUN_004ee560(int param_1, int param_2, char y)
+void set_movie_pixel(int x, int y_2, char y)
 {
-    movie_picture[param_2 * 320 + param_1] = y;
+    movie_picture[y_2 * 320 + x] = y;
 }

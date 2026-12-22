@@ -25,9 +25,9 @@ extern int undim_control();
 extern int icon_bar_action();
 extern int show_sponsor_deal_page();
 extern int show_mail_list_page();
-extern int FUN_004d8530();
+extern int delete_mail();
 extern int draw_mail_message();
-extern int FUN_004de580();
+extern int next_mail_of_kind();
 extern int remove_deleted_mail();
 extern int abs();
 
@@ -51,7 +51,7 @@ void mail_message_page_action(void)
         switch (the_control_value) {
         case 2:
             if (abs(mail[player_team][page_choice_3].kind) == 0) {
-                FUN_004d8530(player_team, page_choice_3);
+                delete_mail(player_team, page_choice_3);
             }
             remove_deleted_mail(player_team);
             show_mail_list_page();
@@ -60,7 +60,7 @@ void mail_message_page_action(void)
             mail[player_team][page_choice_3].kind = -(mail[player_team][page_choice_3].kind);
             unsaved_changes = 1;
         case 3:
-            local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, 1);
+            local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, 1);
             if (local_8 == -1) {
                 if (active_control == 1) {
                     remove_deleted_mail(player_team);
@@ -72,7 +72,7 @@ void mail_message_page_action(void)
                 page_choice_3 = local_8;
                 draw_mail_message(player_team, page_choice_3);
                 show_area(0x64, 0x32, 0x1c2, 0x12c);
-                local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, 1);
+                local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, 1);
                 if (local_8 == -1) {
                     dim_control(3, 1);
                 }
@@ -80,7 +80,7 @@ void mail_message_page_action(void)
             }
             return;
         case 4:
-            local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, -1);
+            local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, -1);
             if (local_8 == -1) {
             }
             else {
@@ -88,7 +88,7 @@ void mail_message_page_action(void)
                 page_choice_3 = local_8;
                 draw_mail_message(player_team, page_choice_3);
                 show_area(0x64, 0x32, 0x1c2, 0x12c);
-                local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, -1);
+                local_8 = next_mail_of_kind(player_team, page_choice_1, page_choice_3, -1);
                 if (local_8 == -1) {
                     dim_control(4, 1);
                 }

@@ -7,7 +7,7 @@ extern unsigned char races_in_season;
 extern short season_tracks;
 extern short race_index;
 
-unsigned int FUN_00442a60(int team, unsigned int home_circuit)
+unsigned int can_test_at_circuit(int team, unsigned int home_circuit)
 {
     int i;
 

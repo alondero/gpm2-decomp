@@ -3,7 +3,7 @@
 
 extern int coverage_queue_length;
 
-void FUN_00520e30()
+void clear_tv_events()
 {
     coverage_queue_length = 0;
 }

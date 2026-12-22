@@ -30,7 +30,7 @@ int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int show_page(int flags);
 int add_icon_bar();
-int FUN_00479850(void);
+int sponsor_zones_page_key(void);
 int draw_sponsor_zones_page(void);
 int sponsor_zones_page_action(void);
 unsigned int sponsor_is_available(int team, unsigned int sponsor);
@@ -91,7 +91,7 @@ void show_sponsor_zones_page(int param_1)
             }
         }
         page_choice_2 = 0;
-        open_page((void *)draw_sponsor_zones_page, (void *)sponsor_zones_page_action, (void *)FUN_00479850);
+        open_page((void *)draw_sponsor_zones_page, (void *)sponsor_zones_page_action, (void *)sponsor_zones_page_key);
         add_control(99, &DAT_007184a8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         for (a = 0; a < 0x16; a = a + 1) {
             if (((&DAT_0067dc20)[*(int *)(&zone_class + a * 4)] == 1) &&

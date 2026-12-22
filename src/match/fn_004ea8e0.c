@@ -26,8 +26,8 @@ extern unsigned char DAT_0071b118;
 extern unsigned char DAT_0071b11c;
 int draw_text(int text, int x, int y, int font);
 int draw_page_background(char background);
-int FUN_00411240(int param_1);
-int FUN_00411290(int param_1);
+int winning_team_points(int place);
+int winning_driver_points(int place);
 int dim_control(int control, int redraw);
 int sprintf();
 
@@ -81,7 +81,7 @@ void draw_past_winners_page(void)
         draw_text((int)this_text, 0x43, i, 0);
         sprintf(this_text, &DAT_0071b10c, (int)(&team_names + the_bytevalue * 0x14));
         draw_text((int)this_text, 0x6b, i, 0);
-        sprintf(this_text, &DAT_0071b110, FUN_00411240(this_index));
+        sprintf(this_text, &DAT_0071b110, winning_team_points(this_index));
         draw_text((int)this_text, 0xee, i, 0);
         the_bytevalue = (unsigned int)(unsigned char)(&DAT_007161d2)[this_index];
         if ((unsigned int)teams[the_bytevalue].control == 1) {
@@ -100,7 +100,7 @@ void draw_past_winners_page(void)
         draw_text((int)this_text, 0x106, i, 0);
         sprintf(this_text, &DAT_0071b118, (int)(&team_names + the_bytevalue * 0x14));
         draw_text((int)this_text, 0x1ab, i, 0);
-        sprintf(this_text, &DAT_0071b11c, FUN_00411290(this_index));
+        sprintf(this_text, &DAT_0071b11c, winning_driver_points(this_index));
         draw_text((int)this_text, 0x22d, i, 0);
         i = i + 0x10;
         this_index = this_index + 1;

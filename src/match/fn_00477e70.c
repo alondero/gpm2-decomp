@@ -5,7 +5,7 @@ extern int page_button_pictures;
 int load_file();
 int show_research_projects_page();
 
-void FUN_00477e70()
+void open_research_projects_page()
 {
     load_file("radgfx.edy", page_button_pictures, 0x1388);
     show_research_projects_page();

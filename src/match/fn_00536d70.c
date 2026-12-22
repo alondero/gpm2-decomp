@@ -5,7 +5,7 @@
 
 extern char DAT_0054ccc4[];
 
-void FUN_00536d70()
+void clear_machine_names()
 {
     int i;
 

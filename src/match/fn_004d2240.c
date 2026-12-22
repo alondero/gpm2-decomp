@@ -34,12 +34,12 @@ int show_page(unsigned int flags);
 int edit_page_text_field(int control);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int place_text_cursor(void);
-int FUN_004d2660(void);
-int FUN_004d2690(void);
-int FUN_004d39c0(void);
+int draw_developer_page(void);
+int developer_page_action(void);
+int blink_password_cursor(void);
 int strcpy();
 
-void FUN_004d2240(void)
+void show_developer_page(void)
 {
     char this_keys[12];
     int count_9;
@@ -61,7 +61,7 @@ void FUN_004d2240(void)
     this_keys[9] = '0';
     this_keys[10] = '-';
     this_keys[11] = '=';
-    open_page((void *)FUN_004d2660, (void *)FUN_004d2690, (void *)no_key_action);
+    open_page((void *)draw_developer_page, (void *)developer_page_action, (void *)no_key_action);
     if (page_choice_1 == 0) {
         DAT_00690a42 = 0;
         add_text_field(0x15e, 0x8c, 0x1d6, 0x9e, 0, 0x14, &page_text + 0x32, 8);
@@ -104,7 +104,7 @@ void FUN_004d2240(void)
         }
         add_hotspot(the_index + 5, 0x1b8, 0x127, 0x82, 0x1e);
         page_controls[the_index + 1].key = 0x400d;
-        start_page_timer((void *)FUN_004d39c0, 3);
+        start_page_timer((void *)blink_password_cursor, 3);
     }
     add_control(0x66, &DAT_00719f74, 0x235, 0x19d, 0, 0x401b, 0, 1, 0);
     add_drag_hotspot(100, 0x20a, 0x182, 0x2c, 0x23);

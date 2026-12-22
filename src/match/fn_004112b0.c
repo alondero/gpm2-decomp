@@ -3,7 +3,7 @@
 
 extern short DAT_007161fa[];
 
-int FUN_004112b0(int season, int season_points)
+int set_winning_driver_points(int season, int season_points)
 {
     DAT_007161fa[season] = season_points;
     return season_points;

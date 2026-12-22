@@ -13,9 +13,9 @@ extern int main_window;
 extern int app_instance;
 extern char component_names[];
 extern int driver_name();
-extern int FUN_00512f50();
+extern int add_race_message();
 extern int last_name();
-extern int FUN_00521d40();
+extern int retirement_reason();
 extern int car_number();
 extern int show_network_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -64,10 +64,10 @@ void report_car_incident(int car, int other_car, int incident, int component)
             sprintf((int)text_9, format_3, name_9);
             if (*(char *)(car_incident + car) == 0) {
                 *(char *)(car_incident + car) = 1;
-                FUN_00521d40(*(char *)(car_incident + car), strchr((int)text_9, 0));
+                retirement_reason(*(char *)(car_incident + car), strchr((int)text_9, 0));
             }
             else {
-                FUN_00521d40(*(char *)(car_incident + car), strchr((int)text_9, 0));
+                retirement_reason(*(char *)(car_incident + car), strchr((int)text_9, 0));
             }
             if (session_type == 2 && race_view_on == 0 && *(char *)(car_incident + car) == 2) {
             }
@@ -184,5 +184,5 @@ void report_car_incident(int car, int other_car, int incident, int component)
     default:
         return;
     }
-    FUN_00512f50((int)text_9);
+    add_race_message((int)text_9);
 }

@@ -49,7 +49,7 @@ extern char DAT_00717c8c[];
 extern char DAT_00717c90[];
 extern int advance_game();
 extern int show_main_page();
-extern int FUN_0040b590();
+extern int ready_to_race();
 extern int find_driver();
 extern int show_drop_down_panel();
 extern int show_message();
@@ -62,8 +62,8 @@ extern int icon_bar_action();
 extern int draw_mechanics_bar();
 extern int set_default_gears();
 extern int draw_gear_ratios();
-extern int FUN_00455f10();
-extern int FUN_00457b20();
+extern int drag_gear_ratio();
+extern int draw_tyre_pressure();
 extern int draw_wing_angles();
 extern int choose_next_seat();
 extern int draw_chassis_weight();
@@ -74,21 +74,21 @@ extern int show_car_report_page();
 extern int return_to_car_report();
 extern int fill_setup_fields();
 extern int FUN_0046af70();
-extern int FUN_0046afe0();
+extern int draw_brake_balance();
 extern int ideal_centre_of_gravity();
 extern int send_car_setup();
-extern int FUN_0046ec70();
+extern int clear_setup_name();
 extern int setup_item_changed();
-extern int FUN_0046f080();
-extern int FUN_0046f100();
-extern int FUN_0046f160();
+extern int send_wing_angles();
+extern int send_tyre_pressure();
+extern int send_gear_ratios();
 extern int show_research_menu_page();
 extern int save_or_load();
 extern int mechanics_have_work();
 extern int take_mechanics_work();
-extern int FUN_004f9f00();
+extern int open_testing_page();
 extern int open_pit_stops_page();
-extern int FUN_00518c80();
+extern int open_choose_circuit_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
 extern double atan2();
@@ -178,7 +178,7 @@ void car_setup_page_action(void)
             else {
                 if (page_context == 7) {
                     if (setup_is_for_testing != 0) {
-                        FUN_004f9f00();
+                        open_testing_page();
                     }
                     else {
                         return_to_car_report();
@@ -220,8 +220,8 @@ void car_setup_page_action(void)
         return;
     case 6:
         DAT_0066d1a4 = 1;
-        if ((unsigned char)FUN_0040b590(player_team, 3) != 0) {
-            FUN_00518c80();
+        if ((unsigned char)ready_to_race(player_team, 3) != 0) {
+            open_choose_circuit_page();
         }
         return;
     case 7:
@@ -254,7 +254,7 @@ void car_setup_page_action(void)
     }
     else {
         unsaved_changes = 1;
-        FUN_0046ec70(player_team, page_choice_2);
+        clear_setup_name(player_team, page_choice_2);
         switch (_f.control_value_6) {
         case 1:
         case 2:
@@ -308,7 +308,7 @@ void car_setup_page_action(void)
                     }
                     if (_f.control_value_3 == 3) {
                         if (!((_f.local_48 = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0) || ((_f.local_4c = ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) != 0 && mechanics_have_work(player_team, 1) != 0)) {
-                            FUN_00455f10(1);
+                            drag_gear_ratio(1);
                         }
                         else {
                             release_control();
@@ -343,7 +343,7 @@ void car_setup_page_action(void)
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 1);
                 if (network_mode != 0) {
-                    FUN_0046f160(page_choice_1, page_choice_2);
+                    send_gear_ratios(page_choice_1, page_choice_2);
                 }
             }
             return;
@@ -422,7 +422,7 @@ void car_setup_page_action(void)
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 0);
                 if (network_mode == 2 || ((_f.local_70 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && _f.control_value_6 == 0xe)) {
-                    FUN_0046f080(page_choice_1, page_choice_2);
+                    send_wing_angles(page_choice_1, page_choice_2);
                 }
             }
             return;
@@ -499,7 +499,7 @@ void car_setup_page_action(void)
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 0);
                 if (network_mode == 2 || ((_f.local_90 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && _f.control_value_6 == 0x18)) {
-                    FUN_0046f080(page_choice_1, page_choice_2);
+                    send_wing_angles(page_choice_1, page_choice_2);
                 }
             }
             return;
@@ -540,11 +540,11 @@ void car_setup_page_action(void)
                     }
                 }
             }
-            FUN_00457b20(4, 1);
+            draw_tyre_pressure(4, 1);
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 4);
             if (network_mode != 0 && (network_mode == 2 || ((_f.local_98 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && _f.control_value_6 == 0x20))) {
-                FUN_0046f100(page_choice_1, page_choice_2);
+                send_tyre_pressure(page_choice_1, page_choice_2);
             }
             return;
         case 0x23:
@@ -569,7 +569,7 @@ void car_setup_page_action(void)
             _f.local_20 = (DAT_0068118c - 0x18 << 7) / 0x1fc;
             _f.local_20 = (_f.local_20 < 0x80 ? _f.local_20 : 0x80) > 0 ? (_f.local_20 < 0x80 ? _f.local_20 : 0x80) : 0;
             *(short *)(_f.brake_balance) = _f.local_20;
-            FUN_0046afe0(1);
+            draw_brake_balance(1);
             setup_item_changed(page_choice_1, page_choice_2, 3);
             if (network_mode != 0) {
                 send_car_setup(0xfe, page_choice_1, page_choice_2);

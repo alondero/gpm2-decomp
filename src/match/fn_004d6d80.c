@@ -6,11 +6,11 @@
 extern unsigned int network_player;
 extern unsigned int tag_player_it;
 int show_page(unsigned int flags);
-int FUN_004d6240(void);
+int send_tag_players(void);
 int tag_player_touches(int player);
 int rand();
 
-void FUN_004d6d80(void)
+void pass_tag(void)
 {
     int count;
 
@@ -25,7 +25,7 @@ void FUN_004d6d80(void)
                     tag_players[tag_player_it].ticks = 100;
                 } while (tag_player_touches(tag_player_it) != 0);
                 tag_player_it = count;
-                FUN_004d6240();
+                send_tag_players();
                 show_page(0);
             }
         }

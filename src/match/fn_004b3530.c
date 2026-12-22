@@ -13,7 +13,7 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern char s_end_play_music_sample_00719448[];
 extern char s_play_music_sample__early_exit_00719428[];
-int FUN_004b3690(unsigned int param_1, LPCSTR name);
+int play_wave_file(unsigned int param_1, LPCSTR name);
 int pause_for_sound(void);
 int strcpy();
 
@@ -32,7 +32,7 @@ void play_music(int tune)
         LoadStringA(app_instance, tune + 16999, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
         strcpy(text, the_text);
-        FUN_004b3690(0, text);
+        play_wave_file(0, text);
         current_music = tune;
     }
     else {

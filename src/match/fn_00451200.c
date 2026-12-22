@@ -6,20 +6,20 @@ extern short page_context;
 extern int DAT_0066d1a4;
 extern unsigned char season_number;
 extern short player_team;
-extern int FUN_0040b590();
-extern int FUN_00412a50();
-extern int FUN_00453970();
-extern int FUN_004707e0();
-extern int FUN_00475820();
-extern int FUN_0047f430();
-extern int FUN_004a8b90();
-extern int FUN_004a8ce0();
-extern int FUN_004c0ca0();
-extern int FUN_004d71d0();
+extern int ready_to_race();
+extern int open_personnel_page();
+extern int open_car_page();
+extern int open_finance_page();
+extern int open_research_page();
+extern int open_sponsor_page();
+extern int start_race();
+extern int start_link_race();
+extern int order_computer_drivers();
+extern int open_office_page();
 extern int show_all_news();
-extern int FUN_004e8470();
-extern int FUN_004ef360();
-extern int FUN_00518c80();
+extern int open_results_page();
+extern int open_contract_page();
+extern int open_choose_circuit_page();
 
 void icon_bar_choice(int icon)
 {
@@ -32,7 +32,7 @@ void icon_bar_choice(int icon)
     case 4:
     case 5:
     case 6:
-        FUN_00453970(icon);
+        open_car_page(icon);
         return;
     case 7:
     case 8:
@@ -40,7 +40,7 @@ void icon_bar_choice(int icon)
     case 0xa:
     case 0xb:
     case 0xc:
-        FUN_00412a50(icon - 7);
+        open_personnel_page(icon - 7);
         return;
     case 0xd:
     case 0xe:
@@ -48,46 +48,46 @@ void icon_bar_choice(int icon)
     case 0x10:
     case 0x11:
     case 0x12:
-        FUN_004e8470(icon - 0xd);
+        open_results_page(icon - 0xd);
         return;
     case 0x13:
     case 0x14:
     case 0x15:
-        FUN_00475820(icon - 0x13);
+        open_research_page(icon - 0x13);
         return;
     case 0x16:
     case 0x17:
     case 0x18:
     case 0x19:
-        FUN_0047f430(icon - 0x16);
+        open_sponsor_page(icon - 0x16);
         return;
     case 0x1a:
         show_all_news(0);
         return;
     case 0x1b:
         DAT_0066d1a4 = 0;
-        if (FUN_0040b590(player_team, 3) != 0) {
-            FUN_00518c80();
+        if (ready_to_race(player_team, 3) != 0) {
+            open_choose_circuit_page();
         }
         return;
     case 0x1c:
     case 0x1d:
     case 0x1e:
         page_context = 0;
-        FUN_004707e0(icon - 0x1c);
+        open_finance_page(icon - 0x1c);
         return;
     case 0x1f:
         if (season_number > 0) {
-            FUN_004c0ca0();
+            order_computer_drivers();
         }
         if (network_mode != 0) {
-            if (FUN_0040b590(player_team, 1) != 0) {
-                FUN_004a8ce0(player_team);
+            if (ready_to_race(player_team, 1) != 0) {
+                start_link_race(player_team);
             }
             return;
         }
-        if (FUN_0040b590(-1, 1) != 0) {
-            FUN_004a8b90();
+        if (ready_to_race(-1, 1) != 0) {
+            start_race();
         }
         return;
     case 0x20:
@@ -95,9 +95,9 @@ void icon_bar_choice(int icon)
     case 0x22:
     case 0x23:
         if (season_number > 0) {
-            FUN_004c0ca0();
+            order_computer_drivers();
         }
-        FUN_004d71d0(icon - 0x20);
+        open_office_page(icon - 0x20);
         return;
     case 0x24:
     case 0x25:
@@ -106,7 +106,7 @@ void icon_bar_choice(int icon)
     case 0x28:
     case 0x29:
         page_context = 0;
-        FUN_004ef360(icon - 0x24);
+        open_contract_page(icon - 0x24);
         return;
     }
 }

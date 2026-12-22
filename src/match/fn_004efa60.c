@@ -20,19 +20,19 @@ extern int show_message();
 extern int show_page();
 extern int icon_bar_action();
 extern int toggle_control();
-extern int FUN_00473050();
+extern int choose_one_control();
 extern int set_controls_on();
-extern int FUN_004731c0();
+extern int control_is_on();
 extern int next_event();
 extern int send_mail();
 extern int leave_supplier_pages();
-extern int FUN_004efe60();
+extern int can_afford_spares();
 extern int show_supplier_offer_panel();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void spares_contract_page_action(void)
 {
-    int local_8;
+    int supplier_2;
     int control_value_4;
     int this_text;
     int this_control_value;
@@ -77,15 +77,15 @@ void spares_contract_page_action(void)
         }
         return;
         if (active_control >= 7 && active_control <= 0xb) {
-            local_8 = active_control - 7;
-            if (FUN_004731c0(active_control, 0) != 0) {
+            supplier_2 = active_control - 7;
+            if (control_is_on(active_control, 0) != 0) {
                 toggle_control(active_control, 0);
                 teams[page_choice_1].parts_renewal = 0xa;
             }
             else {
-                if (FUN_004efe60(page_choice_1, local_8) != 0) {
-                    FUN_00473050(7, 0xb, active_control, 0);
-                    teams[page_choice_1].parts_supplier = (char)local_8;
+                if (can_afford_spares(page_choice_1, supplier_2) != 0) {
+                    choose_one_control(7, 0xb, active_control, 0);
+                    teams[page_choice_1].parts_supplier = (char)supplier_2;
                     teams[page_choice_1].parts_renewal = teams[page_choice_1].parts_supplier;
                 }
                 else {
@@ -102,9 +102,9 @@ void spares_contract_page_action(void)
             this_control_value = page_controls[active_control].value;
         }
         if (this_control_value < 0x64) {
-            local_8 = active_control - 2;
-            if (FUN_004efe60(page_choice_1, local_8) != 0) {
-                teams[page_choice_1].parts_supplier = (char)local_8;
+            supplier_2 = active_control - 2;
+            if (can_afford_spares(page_choice_1, supplier_2) != 0) {
+                teams[page_choice_1].parts_supplier = (char)supplier_2;
                 set_controls_on(7, 0xb, 0, 0);
                 if (teams[page_choice_1].parts_renewal < 6) {
                     teams[page_choice_1].parts_renewal = teams[page_choice_1].parts_supplier;

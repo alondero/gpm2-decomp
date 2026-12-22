@@ -3,11 +3,11 @@
 
 extern int link_event_handler;
 extern int link_packet_handler;
-extern int DAT_0057b2fa;
+extern int link_extra_handler;
 
-void set_link_handlers(int a1, int a2, int a3)
+void set_link_handlers(int event_handler, int packet_handler, int a3)
 {
-    link_packet_handler = a2;
-    link_event_handler = a1;
-    DAT_0057b2fa = a3;
+    link_packet_handler = packet_handler;
+    link_event_handler = event_handler;
+    link_extra_handler = a3;
 }

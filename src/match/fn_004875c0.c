@@ -8,7 +8,7 @@
 
 extern int network_player;
 extern unsigned int network_mode;
-extern unsigned int DAT_00638cf4;
+extern unsigned int race_clock_stopped;
 extern short first_finisher;
 extern unsigned int DAT_0065123c;
 extern char DAT_0066d254;
@@ -20,21 +20,21 @@ int start_page_timer(unsigned int callback, unsigned int rate);
 int draw_race_buttons(unsigned int param_1, int redraw);
 int race_timer(void);
 int FUN_0049de50(void);
-int set_session_started(int param_1);
+int set_session_started(int started);
 int stall_cars(void);
-int FUN_0051f690(void);
+int return_stalled_car(void);
 
 void start_race_clock(void)
 {
     _DAT_0066d3b8 = 0;
-    DAT_00638cf4 = 1;
+    race_clock_stopped = 1;
     if (((&network_mode)[0] != 0) && (network_player != 0)) {
     }
     else {
         if (session_type == 5) {
             FUN_0049de50();
             if (session_started == 0) {
-                FUN_0051f690();
+                return_stalled_car();
                 stall_cars();
                 first_finisher = 0xffff;
                 DAT_0065123c = 0;

@@ -5,7 +5,7 @@
 
 unsigned int tyre_price(int supplier, int races);
 
-void FUN_00447820(void)
+void set_computer_tyres(void)
 {
     int team;
 

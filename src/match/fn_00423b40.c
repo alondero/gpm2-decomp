@@ -12,13 +12,13 @@ extern unsigned char DAT_0069f318;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
-int FUN_004244a0(unsigned int role, int person);
+int limit_unemployed_staff(unsigned int role, int person);
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
 int find_commercial_manager(int team);
 
-void FUN_00423b40(int role, int person, int team, unsigned int param_4, unsigned int param_5,
+void hire_department_head(int role, int person, int team, unsigned int param_4, unsigned int param_5,
     unsigned int param_6, unsigned int param_7)
 {
     struct {
@@ -54,7 +54,7 @@ void FUN_00423b40(int role, int person, int team, unsigned int param_4, unsigned
             designers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
         (&DAT_0069f2b5)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
-        FUN_004244a0(role, frame.iVar3);
+        limit_unemployed_staff(role, frame.iVar3);
         break;
     case 5:
         frame.iVar3 = find_engineer(team);
@@ -79,7 +79,7 @@ void FUN_00423b40(int role, int person, int team, unsigned int param_4, unsigned
             engineers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
         (&DAT_0069f2f7)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
-        FUN_004244a0(role, frame.iVar3);
+        limit_unemployed_staff(role, frame.iVar3);
         break;
     case 6:
         frame.iVar3 = find_mechanic(team);
@@ -104,7 +104,7 @@ void FUN_00423b40(int role, int person, int team, unsigned int param_4, unsigned
             mechanics[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
         (&DAT_0069f2d6)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
-        FUN_004244a0(role, frame.iVar3);
+        limit_unemployed_staff(role, frame.iVar3);
         break;
     case 7:
         frame.iVar3 = find_commercial_manager(team);
@@ -128,7 +128,7 @@ void FUN_00423b40(int role, int person, int team, unsigned int param_4, unsigned
             commercial_managers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
         (&DAT_0069f318)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
-        FUN_004244a0(role, frame.iVar3);
+        limit_unemployed_staff(role, frame.iVar3);
         break;
     }
     (&DAT_0069eee4)[(role - 4) * 0x34 + team * 0xe78] = 0x21;

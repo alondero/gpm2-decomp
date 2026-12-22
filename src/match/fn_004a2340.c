@@ -10,7 +10,7 @@ extern char grid_slots;
 extern short car_count;
 extern short track_points;
 extern short track_path;
-extern char DAT_00678a02;
+extern char track_path_y;
 extern char text_buffer;
 extern int control_pictures;
 extern int page_button_pictures;
@@ -63,7 +63,7 @@ void show_grid_editor_page(void)
             cars[car_3].x =
                 (&track_path)[cars[car_3].track_position] - 4;
             cars[car_3].y =
-                *(short *)(&DAT_00678a02 + cars[car_3].track_position * 2) - 0xd;
+                *(short *)(&track_path_y + cars[car_3].track_position * 2) - 0xd;
             cars[car_3].heading = 4;
             if ((car_3 & 1) != 0) {
                 cars[car_3].lane_offset = 4;

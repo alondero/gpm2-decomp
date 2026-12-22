@@ -2,8 +2,8 @@
 // Oracle function at virtual address 0x00502f90.
 
 extern char session_started;
-void FUN_005166c0();
-void FUN_005165f0();
+void enter_race();
+void wait_to_enter_race();
 
 void FUN_00502f90(int *param_1, int *param_2, char *param_3)
 {
@@ -20,9 +20,9 @@ void FUN_00502f90(int *param_1, int *param_2, char *param_3)
         session_started = *param_3;
         if (*param_2 == 0) {
             if (session_started != 0) {
-                FUN_005166c0();
+                enter_race();
             } else {
-                FUN_005165f0();
+                wait_to_enter_race();
             }
         }
         break;

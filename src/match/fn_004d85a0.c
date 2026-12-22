@@ -18,18 +18,18 @@ extern unsigned char *manager_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int restore_area(int x, int y, int width, int height);
 int FUN_004d88d0(int team);
-int FUN_004d8ab0(int team);
-int FUN_004d91a0(int team);
-int FUN_004da0b0(int team);
-int FUN_004da3c0(int team);
-int FUN_004daca0(int team);
-int FUN_004db4b0(int team);
-int FUN_004db9d0(int team);
+int draw_personnel_mail(int team);
+int draw_designer_mail(int team);
+int draw_sponsor_mail(int team);
+int draw_mannings_mail(int team);
+int draw_doctor_mail(int team);
+int draw_worn_parts_mail(int team);
+int draw_prize_money_mail(int team);
 int FUN_004dbcf0(int team);
-int FUN_004dc120(int team);
-int FUN_004dc5f0(int team);
-int FUN_004dcd80(int team);
-int FUN_004dd340(int team);
+int draw_merchandise_mail(int team);
+int draw_bank_mail(int team);
+int draw_security_mail(int team);
+int draw_supplier_mail(int team);
 int sprintf();
 
 void draw_mail_message(int team, int message)
@@ -66,40 +66,40 @@ void draw_mail_message(int team, int message)
         FUN_004d88d0(team);
         break;
     case 1:
-        FUN_004d91a0(team);
+        draw_designer_mail(team);
         break;
     case 3:
-        FUN_004da0b0(team);
+        draw_sponsor_mail(team);
         break;
     case 4:
         FUN_004dbcf0(team);
         break;
     case 5:
-        FUN_004dc5f0(team);
+        draw_bank_mail(team);
         break;
     case 6:
-        FUN_004dc120(team);
+        draw_merchandise_mail(team);
         break;
     case 9:
-        FUN_004daca0(team);
+        draw_doctor_mail(team);
         break;
     case 10:
-        FUN_004da3c0(team);
+        draw_mannings_mail(team);
         break;
     case 7:
-        FUN_004d8ab0(team);
+        draw_personnel_mail(team);
         break;
     case 0xb:
-        FUN_004db9d0(team);
+        draw_prize_money_mail(team);
         break;
     case 0xc:
-        FUN_004db4b0(team);
+        draw_worn_parts_mail(team);
         break;
     case 8:
-        FUN_004dcd80(team);
+        draw_security_mail(team);
         break;
     case 0xe:
-        FUN_004dd340(team);
+        draw_supplier_mail(team);
         break;
     case 2:
     case 0xd:

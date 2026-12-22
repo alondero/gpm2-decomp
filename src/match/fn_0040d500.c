@@ -13,10 +13,10 @@ extern char DAT_00715920;
 extern char DAT_00715928;
 extern char DAT_00715930;
 int draw_text(unsigned char *text, int x, int y, int font);
-int FUN_00411d00(void);
+int draw_menu_strip(void);
 int sprintf();
 
-void FUN_0040d500(void)
+void draw_menu_titles(void)
 {
     int the_text;
     int text_3;
@@ -26,7 +26,7 @@ void FUN_0040d500(void)
     int the_old_colour;
 
     the_old_colour = (int)text_colour;
-    FUN_00411d00();
+    draw_menu_strip();
     text_colour = 10;
     LoadStringA(app_instance, 0x2522, &text_buffer, 0xff);
     the_text = (int)&text_buffer;

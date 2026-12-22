@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5610.
 
-unsigned int FUN_004e5610(int param_1, int param_2)
+unsigned int compare_high_scores(int param_1, int param_2)
 {
     int the_first;
     int the_second;

@@ -7,7 +7,7 @@ int show_area();
 int show_page();
 int resume_race_clock();
 
-void FUN_0052f3b0()
+void end_two_cars_film()
 {
     fill_area(0x115, 0x25, 0x140, 0xc8, 0xa);
     show_area(0x115, 0x25, 0x140, 0xc8);

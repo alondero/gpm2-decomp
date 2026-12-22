@@ -12,9 +12,9 @@ extern char DAT_0071b444[];
 extern char DAT_0071b458[];
 extern char DAT_0071b46c[];
 
-int FUN_004f9bd0(int param_1)
+int debug_kind_name(int kind)
 {
-    switch (param_1) {
+    switch (kind) {
     case 1:
         return (int)"String ";
     case 2:
@@ -36,7 +36,7 @@ int FUN_004f9bd0(int param_1)
     case 0x200:
         return (int)(DAT_0071b458 + 4);
     default:
-        if ((param_1 & 0x1c) != 0) {
+        if ((kind & 0x1c) != 0) {
             return (int)(DAT_0071b46c + 4);
         }
     }

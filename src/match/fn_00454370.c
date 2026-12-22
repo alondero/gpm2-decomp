@@ -22,7 +22,7 @@ unsigned char * driver_name(int driver);
 int find_driver(unsigned int team, unsigned int seat);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_control(int control, unsigned int flags);
-int FUN_00458b00(int control, int param_2);
+int draw_car_name_strip(int control, int count);
 int sprintf();
 
 void draw_car_name_button(unsigned int redraw)
@@ -36,7 +36,7 @@ void draw_car_name_button(unsigned int redraw)
     driver_number = find_driver(page_choice_1, page_choice_2);
     x = 0xb8;
     DAT_00680404 = page_choice_2;
-    FUN_00458b00(4, 4);
+    draw_car_name_strip(4, 4);
     if (page_context == 5) {
         x = x - 0x20;
     }

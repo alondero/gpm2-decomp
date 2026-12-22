@@ -12,7 +12,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00447270(int redraw)
+void draw_livery_prompt(int redraw)
 {
     int text;
 

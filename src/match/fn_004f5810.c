@@ -3,7 +3,7 @@
 
 #include "window.h"
 
-unsigned int FUN_004f5810(int window)
+unsigned int window_in_use(int window)
 {
     if ((((window >= 0) && (window < 7)) && (windows[window].handle != 0))
         && (windows[window].in_use != 0)) {

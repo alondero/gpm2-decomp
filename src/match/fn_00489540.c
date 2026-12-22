@@ -6,7 +6,7 @@
 #include "driver.h"
 #include "team.h"
 
-unsigned int FUN_00489540(int car)
+unsigned int car_cannot_start(int car)
 {
     if (!((((((teams[cars[car].team].absent == 0) &&
         (teams[cars[car].team].control != 2)) &&

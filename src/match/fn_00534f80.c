@@ -28,14 +28,14 @@ extern char s_DMLERR_UNFOUND_QUEUE_ID_0071ca80[];
 extern char s_Grand_Prix_Manager_2_00715030[];
 int strcpy();
 
-void FUN_00534f80(HWND handle, unsigned int text, int param_3)
+void show_dde_error(HWND handle, unsigned int text, int error)
 {
     char the_text [128];
 
-    if (param_3 == 0) {
+    if (error == 0) {
     }
     else {
-        switch(param_3) {
+        switch(error) {
         case 0x4000:
             strcpy(the_text, s_DMLERR_ADVACKTIMEOUT_0071c908);
             break;

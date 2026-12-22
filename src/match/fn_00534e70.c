@@ -8,10 +8,10 @@ extern char text_buffer[];
 extern char DAT_0071c8f8[];
 extern char DAT_0071c8fc[];
 extern char DAT_0071c900[];
-int FUN_00534f80();
-int FUN_005351e0();
+int show_dde_error();
+int start_net_dde();
 
-int FUN_00534e70(int handle, char *param_2, int param_3, int param_4)
+int share_dde_name(int handle, char *param_2, int param_3, int param_4)
 {
     int zero_3;
     char buf_2[0x70];
@@ -34,10 +34,10 @@ int FUN_00534e70(int handle, char *param_2, int param_3, int param_4)
     if (zero_3 != 0) {
         LoadStringA(app_instance, 0x3e8b, text_buffer, 0xff);
         the_error2 = text_buffer;
-        FUN_00534f80(handle, the_error2, zero_3);
+        show_dde_error(handle, the_error2, zero_3);
         return 0;
     }
-    if (FUN_005351e0() == 0) {
+    if (start_net_dde() == 0) {
         LoadStringA(app_instance, 0x3e8c, text_buffer, 0xff);
         this_error1 = text_buffer;
         MessageBoxA(handle, this_error1, "Grand Prix Manager 2", 0);

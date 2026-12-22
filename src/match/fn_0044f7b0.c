@@ -12,9 +12,9 @@ extern int active_control;
 extern unsigned int DAT_00717618;
 int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
-int FUN_0044fd80(int param_1);
+int control_under_mouse_from(int first);
 
-void FUN_0044f7b0(void)
+void page_mouse_move(void)
 {
     int the_control;
     int control;
@@ -22,7 +22,7 @@ void FUN_0044f7b0(void)
     the_control = control_under_mouse();
     if ((active_control < (control_count + 0)) && (page_controls[active_control].type == 10)) {
         if (((the_control + 0) < control_count) && (page_controls[the_control].type != 10)) {
-            control = FUN_0044fd80(the_control + 1);
+            control = control_under_mouse_from(the_control + 1);
             if (((control != 9999) && (control_count > (control + 0))) &&
                 (100 < page_controls[control].value)) {
             }
@@ -36,7 +36,7 @@ void FUN_0044f7b0(void)
     }
     if ((control_count + 0) < active_control) {
         if (((the_control + 0) < control_count) && (page_controls[the_control].type != 10)) {
-            control = FUN_0044fd80(the_control + 1);
+            control = control_under_mouse_from(the_control + 1);
             if (((control != 9999) && (control_count > (control + 0))) &&
                 (100 < page_controls[control].value)) {
             }

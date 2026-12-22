@@ -18,7 +18,7 @@ int unshared_line_percent(int team, int role);
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_00476390(int role, int redraw)
+void draw_unallocated_research(int role, int redraw)
 {
     int the_text;
     int text_2;

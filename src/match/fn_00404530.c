@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00404530.
 
-unsigned int FUN_00404530(unsigned char letter)
+unsigned int title_font_letter_width(unsigned char letter)
 {
     unsigned int result;
 

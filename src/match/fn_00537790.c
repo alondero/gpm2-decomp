@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00537790.
 
 extern int DAT_005498b0;
-extern int DAT_005498b4;
+extern int dde_waiting;
 extern int DAT_005498b8;
 void __stdcall FUN_00537870(int, int, int, int);
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
@@ -33,7 +33,7 @@ int wait_for_messages(int timeout)
     s.timer = SetTimer(0, 0, timeout & 0xffff, s.callback);
     DAT_005498b0 = 1;
     DAT_005498b8 = 0;
-    while (DAT_005498b4 != 0) {
+    while (dde_waiting != 0) {
         if (DAT_005498b8 != 0) {
             break;
         }

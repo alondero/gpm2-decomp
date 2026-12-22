@@ -9,13 +9,13 @@ int allocate();
 int release();
 int __stdcall DdeCreateDataHandle();
 
-int FUN_00535b30(int param_1)
+int make_dde_data(int machine)
 {
     int aa[2];
 
     aa[0] = 0;
-    if (allocate(&aa[1], dde_queue_size[param_1]) == 0) {
-        aa[0] = DdeCreateDataHandle(dde_instance, dde_queue_data[param_1], dde_queue_size[param_1], 0, packet_topic, 1, 0);
+    if (allocate(&aa[1], dde_queue_size[machine]) == 0) {
+        aa[0] = DdeCreateDataHandle(dde_instance, dde_queue_data[machine], dde_queue_size[machine], 0, packet_topic, 1, 0);
         release(&aa[1]);
     }
     return aa[0];

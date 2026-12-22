@@ -16,7 +16,7 @@ extern char DAT_0069c880;
 extern char DAT_0069c882;
 extern char DAT_0069c910;
 extern char main_picture_file;
-extern short DAT_006b470e;
+extern short main_picture_number;
 extern char main_button_x;
 extern char main_button_y;
 extern char page_background;
@@ -25,7 +25,7 @@ extern char DAT_007172b0;
 extern int active_control;
 extern int window_handle;
 int show_main_page(void);
-int FUN_00445380(int param_1);
+int place_main_buttons(int param_1);
 int show_page(unsigned int flags);
 int activate_window(int window);
 int close_window(int window);
@@ -33,7 +33,7 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_00444df0(void)
+void main_picture_page_choice(void)
 {
     char text_9[52];
     char this_text[52];
@@ -45,18 +45,18 @@ void FUN_00444df0(void)
     case 0:
         break;
     case 1:
-        if (DAT_006b470e >= 0x13) {
-            DAT_006b470e = 0;
+        if (main_picture_number >= 0x13) {
+            main_picture_number = 0;
         }
         else {
-            DAT_006b470e = 1 + DAT_006b470e;
+            main_picture_number = 1 + main_picture_number;
         }
         page_background = 0xff;
-        if ((DAT_006b470e < 0) || (0x13 < DAT_006b470e)) {
-            DAT_006b470e = 0;
+        if ((main_picture_number < 0) || (0x13 < main_picture_number)) {
+            main_picture_number = 0;
         }
         strcpy(this_text, &DAT_007172a8);
-        _itoa(DAT_006b470e + 1, text_9, 10);
+        _itoa(main_picture_number + 1, text_9, 10);
         strcat(this_text, text_9);
         strcat(this_text, &DAT_007172b0);
         strcpy(&main_picture_file, this_text);
@@ -75,7 +75,7 @@ void FUN_00444df0(void)
         show_main_page();
         break;
     default:
-        FUN_00445380(active_control - 2);
+        place_main_buttons(active_control - 2);
         activate_window(0);
         show_page(0);
         break;

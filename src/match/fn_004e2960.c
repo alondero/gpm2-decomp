@@ -4,7 +4,7 @@
 #include "chassis.h"
 #include "track.h"
 
-int FUN_004e2960(int team, int seat)
+int gear_ratio_error(int team, int seat)
 {
     int local_8;
     int the_gear_ratio;

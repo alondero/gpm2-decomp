@@ -10,7 +10,7 @@ __declspec(dllimport) int __stdcall RealizePalette(int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SelectPalette(int, int, int);
 
-void FUN_0044ddc0(void)
+void clear_system_palette(void)
 {
 #pragma pack(push, 1)
     struct {

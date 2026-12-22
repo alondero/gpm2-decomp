@@ -12,7 +12,7 @@ extern char staff_kind;
 extern int app_instance;
 extern short current_year;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
-int FUN_0041ec30(int param_1, int redraw);
+int draw_recruitment_row(int row, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 int sprintf();
 
@@ -73,22 +73,22 @@ void draw_recruitment_panel(void)
     switch(staff_kind) {
     case 4:
         for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
-            FUN_0041ec30(loop_index_4 - the_base_index, 0);
+            draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     case 5:
         for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
-            FUN_0041ec30(loop_index_4 - the_base_index, 0);
+            draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     case 6:
         for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
-            FUN_0041ec30(loop_index_4 - the_base_index, 0);
+            draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     case 7:
         for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
-            FUN_0041ec30(loop_index_4 - the_base_index, 0);
+            draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     }

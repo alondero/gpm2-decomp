@@ -9,19 +9,19 @@ extern int network_players;
 extern unsigned int network_mode;
 extern unsigned char season_number;
 extern unsigned char DAT_006adb2b;
-int FUN_0042be60(void);
+int roll_new_driver_ratings(void);
 int clear_team_season(void);
 int find_driver(unsigned int team, unsigned int seat);
-int FUN_004724d0(void);
-int FUN_004bc6b0(void);
-int FUN_004bedf0(void);
-int FUN_004bf170(void);
+int reset_insurance(void);
+int start_season(void);
+int renew_computer_teams(void);
+int give_computer_teams_sponsors(void);
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
-int FUN_004cbb90(unsigned char param_1, unsigned char team, unsigned char param_3);
-int FUN_004d1630(void);
+int send_event(unsigned char type, unsigned char team, unsigned char value);
+int roll_haggles(void);
 int rand();
 
-void FUN_004bc0b0(void)
+void start_new_season(void)
 {
     int roll;
     int dd;
@@ -80,17 +80,17 @@ void FUN_004bc0b0(void)
     if ((network_mode != 0) && (network_player == 0)) {
         for (dd = 1; dd < (network_players + 0); dd = dd + 1) {
             if (teams[dd].control == 1) {
-                FUN_004cbb90(0x26, dd, 1, 1, 0xffffffff);
+                send_event(0x26, dd, 1, 1, 0xffffffff);
             }
         }
     }
-    FUN_004d1630();
-    FUN_004bc6b0();
+    roll_haggles();
+    start_season();
     clear_team_season();
-    FUN_0042be60();
-    FUN_004bedf0();
-    FUN_004724d0();
-    FUN_004bf170();
+    roll_new_driver_ratings();
+    renew_computer_teams();
+    reset_insurance();
+    give_computer_teams_sponsors();
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         driver_a = find_driver(dd, other_seat);
         leadership_9 = (int)(char)drivers[driver_a].leadership;
@@ -119,7 +119,7 @@ void FUN_004bc0b0(void)
     if ((network_mode != 0) && (network_player == 0)) {
         for (dd = 1; dd < (network_players + 0); dd = dd + 1) {
             if (teams[dd].control == 1) {
-                FUN_004cbb90(9, dd, 1, 1, 0xffffffff);
+                send_event(9, dd, 1, 1, 0xffffffff);
             }
         }
     }

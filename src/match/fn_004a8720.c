@@ -8,7 +8,7 @@
 #include "track.h"
 
 extern void *DAT_0053e188;
-extern short DAT_0066d250;
+extern short test_track;
 extern short DAT_0066d262;
 extern unsigned short race_flags;
 extern short season_tracks;
@@ -25,13 +25,13 @@ extern unsigned short _DAT_006514ce;
 extern unsigned short _DAT_0066d3cc;
 extern char s_tracks_track_d_ttd_00718c18[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
-unsigned int __stdcall FUN_004a8840();
+unsigned int __stdcall test_track_dialog();
 int sprintf();
 
-void FUN_004a8720(void)
+void choose_track(void)
 {
     if ((race_flags & 8) != 0) {
-        track_number = DAT_0066d250 + 1;
+        track_number = test_track + 1;
     }
     else {
         track_number = (&season_tracks)[race_index] + 1;
@@ -45,7 +45,7 @@ void FUN_004a8720(void)
     DAT_0066d262 = 0;
     _DAT_006514ce = 0;
     if (DAT_0071505c != 0) {
-        DAT_0053e188 = (void *)FUN_004a8840;
+        DAT_0053e188 = (void *)test_track_dialog;
         DialogBoxParamA(app_instance, &DAT_00718c30, main_window, DAT_0053e188, 0);
     }
     session_track = tracks[track_number - 1];

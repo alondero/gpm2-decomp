@@ -8,8 +8,8 @@ void play_music();
 void disable_control();
 void stop_page_timer();
 void start_page_timer();
-int FUN_0050b920();
-void FUN_0050bca0();
+int light_next_start_light();
+void leave_start_lights();
 void wait_for_network();
 void add_system_menu();
 
@@ -22,9 +22,9 @@ void start_lights_page_action()
             disable_control(0);
             disable_control(1);
             stop_page_timer();
-            start_page_timer(FUN_0050b920, 8);
+            start_page_timer(light_next_start_light, 8);
         } else {
-            FUN_0050bca0();
+            leave_start_lights();
             wait_for_network(0x5dc);
             if (network_mode != 0 && network_mode == 2) {
                 add_system_menu();

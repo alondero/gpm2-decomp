@@ -19,7 +19,7 @@ int book_payment(unsigned int team, int item, int amount);
 unsigned char * money_text(unsigned int amount);
 int chassis_cost(int team, int seat);
 int chassis_order_cost(unsigned int team, int count);
-int FUN_004d0200(int team, int seat, unsigned short season);
+int build_chassis(int team, int seat, unsigned short season);
 int sprintf();
 
 int offer_new_chassis(int team, int seat)
@@ -40,7 +40,7 @@ int offer_new_chassis(int team, int seat)
         LoadStringA(app_instance, 0x67, &text_buffer, 0xff);
         title2_3 = &text_buffer;
         if (show_message(main_window, this_text, title2_3, 4) == 6) {
-            FUN_004d0200(team, seat, teams[player_team].chassis_year - 0x7cc);
+            build_chassis(team, seat, teams[player_team].chassis_year - 0x7cc);
             book_payment((int)player_team, 0xf, chassis_order_cost(team, 1));
             book_payment((int)player_team, 0x10,
                 engines[(unsigned int)teams[player_team].engine].price);

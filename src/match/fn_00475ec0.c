@@ -7,7 +7,7 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_00475ec0(int param_1, int role, int param_3)
+void draw_research_bar(int line, int role, int flags)
 {
     unsigned int y;
     int x;
@@ -17,9 +17,9 @@ void FUN_00475ec0(int param_1, int role, int param_3)
     restore_area(x, y, 100, 0x10);
     restore_area(x + 0xa0, y, 0x28, 0x10);
     draw_bar(x, y, 100, 0x10,
-        (int)*(short *)(&DAT_0069eea0 + (player_team * 0xe78 + param_1 * 2) + role * 0x18),
+        (int)*(short *)(&DAT_0069eea0 + (player_team * 0xe78 + line * 2) + role * 0x18),
         100, 0);
-    if ((param_3 & 2) != 0) {
+    if ((flags & 2) != 0) {
         refresh_area(x, y, x + 0xc8, y + 0x10);
     }
 }

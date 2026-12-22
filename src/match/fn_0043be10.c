@@ -4,7 +4,7 @@
 extern short game_difficulty;
 void show_page();
 
-void FUN_0043be10(char param_1)
+void difficulty_chosen(char param_1)
 {
     if (param_1 != -1) {
         game_difficulty = param_1;

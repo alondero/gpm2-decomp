@@ -21,7 +21,7 @@ struct chassis {
     short brake_balance;                /* +0x2c compared in FUN_004e2630 */
     short condition[19];                /* +0x2e percent, by component */
     char unknown_54[2];                 /* +0x54 */
-    unsigned char field_56[20];         /* +0x56 by component */
+    unsigned char laps_used[20];        /* +0x56 by component, laps since it was fitted; 0 brings "%s needs testing." */
     char unknown_6a[8];                 /* +0x6a */
     short centre_of_gravity;            /* +0x72 */
     short weight;                       /* +0x74 FUN_00459eb0 */

@@ -3,14 +3,14 @@
 
 #include "car.h"
 
-int FUN_0051bd00(int param_1)
+int first_running_seat(int team)
 {
     int i;
     int this_car;
 
     i = 0;
     for (i = 0; i < 3; i++) {
-        this_car = param_1 * 3 + i;
+        this_car = team * 3 + i;
         if (cars[this_car].status < 8) {
             return i;
         }

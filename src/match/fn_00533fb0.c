@@ -6,7 +6,7 @@ extern int DAT_0054b97c;
 void close_dde();
 __declspec(dllimport) int __stdcall FreeLibrary(int);
 
-void FUN_00533fb0()
+void stop_dde()
 {
     close_dde(connection_window, 0x465, 0, 0);
     if (DAT_0054b97c != 0) {

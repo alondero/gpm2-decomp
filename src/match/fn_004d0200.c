@@ -9,7 +9,7 @@ int name_chassis(int team, int seat);
 unsigned char fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 unsigned char * newest_part(int team, int component);
 
-void FUN_004d0200(int team, int seat, int season)
+void build_chassis(int team, int seat, int season)
 {
     int component;
     int part;

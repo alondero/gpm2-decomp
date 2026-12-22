@@ -4,25 +4,25 @@
 #include <windows.h>
 
 extern int network_mode;
-extern int DAT_006dc714;
-int FUN_00401000();
-int FUN_00401490();
-int FUN_004015f0();
+extern int save_to_load;
+int start_game();
+int shut_down();
+int always_true();
 int show_career_options_page();
-int FUN_004eea60();
+int show_intro();
 int poll_link_messages();
 
-int __stdcall FUN_00401510(int param_1, int param_2, int text, int param_4)
+int __stdcall win_main(int instance, int previous_instance, int text, int show_command)
 {
     MSG msg;
 
-    if (FUN_00401000(param_1, param_2, param_4, text) == 0) {
+    if (start_game(instance, previous_instance, show_command, text) == 0) {
         return 0;
     }
-    if (DAT_006dc714 != 0) {
+    if (save_to_load != 0) {
         show_career_options_page();
     } else {
-        FUN_004eea60();
+        show_intro();
     }
     while (1) {
         if (PeekMessageA(&msg, 0, 0, 0, 1) != 0) {
@@ -31,18 +31,18 @@ int __stdcall FUN_00401510(int param_1, int param_2, int text, int param_4)
             }
             TranslateMessage(&msg);
             DispatchMessageA(&msg);
-            FUN_004015f0();
+            always_true();
         } else {
             if (network_mode != 0) {
                 poll_link_messages();
             }
-            if (FUN_004015f0() != 0) {
+            if (always_true() != 0) {
                 WaitMessage();
                 goto loop_end;
             }
         }
     loop_end:;
     }
-    FUN_00401490();
+    shut_down();
     return msg.wParam;
 }

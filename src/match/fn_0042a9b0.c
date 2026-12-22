@@ -11,10 +11,10 @@ extern unsigned int panel_control;
 int close_panel(unsigned char flags);
 int show_pick_driver_to_hire_panel(void);
 int open_driver_offer(void);
-int FUN_0042a4c0(int control, int redraw);
-int FUN_0042a680(int redraw);
+int draw_formula_one_driver(int control, int redraw);
+int draw_formula_one_driver_details(int redraw);
 
-void FUN_0042a9b0(void)
+void formula_one_drivers_panel_action(void)
 {
     int control;
 
@@ -34,9 +34,9 @@ void FUN_0042a9b0(void)
     default:
         control = marked_driver_row;
         marked_driver_row = panel_control;
-        FUN_0042a4c0(control, 1);
-        FUN_0042a4c0(marked_driver_row, 1);
-        FUN_0042a680(1);
+        draw_formula_one_driver(control, 1);
+        draw_formula_one_driver(marked_driver_row, 1);
+        draw_formula_one_driver_details(1);
         break;
     }
 }

@@ -12,10 +12,10 @@ extern int panel_control;
 extern unsigned int panel_event;
 int draw_panel_control(int control, unsigned char flags);
 int panel_control_under_mouse(void);
-int FUN_004505d0(void);
+int start_control_repeat(void);
 int edit_panel_text_field(int control);
 
-void FUN_00406ec0(void)
+void panel_mouse_down(void)
 {
     panel_flags = panel_flags | 4;
     if (((pressed_key == 0) && (panel_control == 9999)) ||
@@ -40,7 +40,7 @@ void FUN_00406ec0(void)
                 else {
                     if ((panel_controls[panel_control].type == 8) ||
                         (panel_controls[panel_control].type == 0x10)) {
-                        FUN_004505d0();
+                        start_control_repeat();
                     }
                     if (panel_control < panel_control_count + 0) {
                         draw_panel_control(panel_control, 0x40);

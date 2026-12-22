@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0046d070.
 
 extern int network_mode;
-int FUN_0046d250();
+int pack_car_setup();
 int send_packet();
 
 void send_car_setup(int target, int team, int seat)
@@ -16,7 +16,7 @@ void send_car_setup(int target, int team, int seat)
         *(int *)&data[4] = 7;
         *(int *)&data[8] = team;
         *(int *)&data[12] = seat;
-        the_data = FUN_0046d250(&data[16], team, seat);
+        the_data = pack_car_setup(&data[16], team, seat);
     }
     send_packet(0x33, 0, target, 0, data, 0x80);
 }

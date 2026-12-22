@@ -6,14 +6,14 @@ int call_after();
 int load_backdrop();
 int show_area();
 int fade_to_black();
-int FUN_004ef140();
-int FUN_004ef170();
+int leave_title_page();
+int draw_copyright_text();
 
 void draw_title_page()
 {
     fade_to_black(no_key_action);
     load_backdrop("gpmtitle.pcx", 4);
-    FUN_004ef170();
+    draw_copyright_text();
     show_area(0, 0, 0x280, 0x1cc);
-    call_after(FUN_004ef140, 0x1b58);
+    call_after(leave_title_page, 0x1b58);
 }

@@ -3,7 +3,7 @@
 
 __declspec(dllimport) int __stdcall GetVersion();
 
-int FUN_0050a740()
+int windows_has_new_shell()
 {
     int pp;
 

@@ -26,9 +26,9 @@ unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
 int load_helmet(unsigned int driver);
-int FUN_00414700(unsigned int team, int seat, int redraw);
+int draw_signed_driver(unsigned int team, int seat, int redraw);
 int draw_negotiation_strip(void);
-unsigned int FUN_0042ace0(int driver, unsigned int x, unsigned int y, int param_4);
+unsigned int draw_driver_salary(int driver, unsigned int x, unsigned int y, int param_4);
 int find_driver(unsigned int team, unsigned int seat);
 int sprintf();
 
@@ -169,7 +169,7 @@ void draw_team_drivers_page(void)
         the_xcache = page_controls[outer_2 + 4].right + 3;
         draw_text(this_text, the_xcache, 0x183, 0);
         text_colour = 0xb;
-        FUN_00414700(page_subject, outer_2, 0);
+        draw_signed_driver(page_subject, outer_2, 0);
         if (rank_4 < 0) {
             LoadStringA(app_instance, 0x18f2, &text_buffer, 0xff);
             slot18_2 = &text_buffer;
@@ -249,7 +249,7 @@ void draw_team_drivers_page(void)
             draw_number(drivers[rank_4].fastest_laps, k + 0x5f, 0x85, 3);
             draw_number(drivers[rank_4].points_finishes, k + 0x5f, 0x94, 3);
             draw_number(drivers[rank_4].championships, k + 0x82, 0xa3, 3);
-            FUN_0042ace0(rank_4, k + 0x78, 0x140, 0);
+            draw_driver_salary(rank_4, k + 0x78, 0x140, 0);
             the_accumulator = the_accumulator + (unsigned int)drivers[rank_4].salary;
             chain_2 = draw_number(drivers[rank_4].contract_races_left, k + 0x78, 0x14f, 0);
             chain_2 = draw_text(&DAT_00715cf0, chain_2, 0x14f, 0);

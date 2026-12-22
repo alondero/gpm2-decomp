@@ -13,7 +13,7 @@ extern char s_FLI_Play_0071b1dc[];
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int stop_movie(int run_callback);
 
-int FUN_004ed4e0(void)
+int start_movie_timer(void)
 {
     int text_3;
 

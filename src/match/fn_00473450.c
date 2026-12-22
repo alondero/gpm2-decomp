@@ -23,7 +23,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
-void FUN_00473450(void)
+void draw_loan_details(void)
 {
     int the_text;
     int text_5;
@@ -70,7 +70,7 @@ void FUN_00473450(void)
     text_4 = (int)&text_buffer;
     draw_text(text_4, i, c, 0);
     text_colour = 0xb;
-    draw_money(&DAT_00717db0, teams[player_team].field_9c4, this_temp, c, 0);
+    draw_money(&DAT_00717db0, teams[player_team].total_debt, this_temp, c, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x225a, &text_buffer, 0xff);
     text_5 = (int)&text_buffer;

@@ -21,8 +21,8 @@ extern int active_control;
 extern int close_panel();
 extern int driver_name();
 extern int draw_team_bar();
-extern int FUN_00414700();
-extern int FUN_00414a10();
+extern int draw_signed_driver();
+extern int show_driver_options_panel();
 extern int show_driver_new_role_panel();
 extern int show_pick_driver_to_hire_panel();
 extern int open_driver_offer();
@@ -44,7 +44,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memcpy();
 extern int sprintf();
 
-void FUN_00414cd0(void)
+void driver_options_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -221,8 +221,8 @@ void FUN_00414cd0(void)
                 }
                 close_panel(4);
                 draw_team_bar(1);
-                FUN_00414700(*(short *)player_team, page_choice_2, 1);
-                FUN_00414a10();
+                draw_signed_driver(*(short *)player_team, page_choice_2, 1);
+                show_driver_options_panel();
             }
         }
         else {

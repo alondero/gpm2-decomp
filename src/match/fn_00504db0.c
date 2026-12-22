@@ -18,9 +18,9 @@ extern char s_myedit_0071ba14[];
 int FUN_00505210();
 LRESULT FUN_005053e0();
 int FUN_00505a40();
-LRESULT FUN_00505ac0();
+LRESULT chat_window_message();
 
-unsigned int FUN_00504db0(HINSTANCE param_1)
+unsigned int register_chat_classes(HINSTANCE instance)
 {
     struct frame {
         HWND hWnd;
@@ -29,8 +29,8 @@ unsigned int FUN_00504db0(HINSTANCE param_1)
         LONG temp;
     } s;
 
-    if (param_1 == (HINSTANCE)0x0) {
-        param_1 = (HINSTANCE)GetWindowLongA(link_window, -6);
+    if (instance == (HINSTANCE)0x0) {
+        instance = (HINSTANCE)GetWindowLongA(link_window, -6);
     }
     s.hWnd = CreateWindowExA(0, &DAT_0071ba0c, &DAT_0071ba08, 0x40000000, 0, 0, 0, 0, main_window, (HMENU)0x0,
         class_instance, (LPVOID)0x0);
@@ -53,7 +53,7 @@ unsigned int FUN_00504db0(HINSTANCE param_1)
     s.local_34.lpszMenuName = (LPCSTR)0x0;
     s.local_34.lpszClassName = s_CMBClass_0071b9d0;
     s.local_34.hbrBackground = GetStockObject(1);
-    s.local_34.hInstance = param_1;
+    s.local_34.hInstance = instance;
     s.local_34.style = 0x1003;
     s.local_34.lpfnWndProc = (void *)FUN_005053e0;
     s.local_34.cbWndExtra = 0;
@@ -65,7 +65,7 @@ unsigned int FUN_00504db0(HINSTANCE param_1)
     s.local_34.lpszMenuName = (LPCSTR)0x0;
     s.local_34.lpszClassName = s_NullClass_0071b9c0;
     s.local_34.hbrBackground = (HBRUSH)0x6;
-    s.local_34.hInstance = param_1;
+    s.local_34.hInstance = instance;
     s.local_34.style = 0x1003;
     s.local_34.lpfnWndProc = (void *)FUN_00505a40;
     s.local_34.cbWndExtra = 0;
@@ -76,9 +76,9 @@ unsigned int FUN_00504db0(HINSTANCE param_1)
     s.local_34.lpszMenuName = (LPCSTR)0x0;
     s.local_34.lpszClassName = s_ChatClass_0071b9b0;
     s.local_34.hbrBackground = GetStockObject(1);
-    s.local_34.hInstance = param_1;
+    s.local_34.hInstance = instance;
     s.local_34.style = 0x1003;
-    s.local_34.lpfnWndProc = (void *)FUN_00505ac0;
+    s.local_34.lpfnWndProc = (void *)chat_window_message;
     s.local_34.cbWndExtra = 0;
     s.local_34.cbClsExtra = 0;
     return RegisterClassA(&s.local_34);

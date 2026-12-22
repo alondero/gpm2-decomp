@@ -9,7 +9,7 @@ int find_machine();
 int strcmp();
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int handle, int item, int message, int wparam, int lparam);
 
-void FUN_00536700(int handle)
+void list_free_teams(int handle)
 {
     int this_wparam;
     int machine;

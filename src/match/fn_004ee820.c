@@ -6,21 +6,21 @@
 
 unsigned int read_movie(LPVOID buffer, int size);
 
-int FUN_004ee820(int *param_1, unsigned int param_2)
+int read_movie_frame(int *frame, unsigned int size)
 {
     unsigned int the_position;
     unsigned int the_chunk;
     int the_result;
 
-    the_position = *param_1;
-    while (param_2 != 0) {
-        the_chunk = param_2 < 0xfff0 ? param_2 : 0xfff0;
+    the_position = *frame;
+    while (size != 0) {
+        the_chunk = size < 0xfff0 ? size : 0xfff0;
         the_result = read_movie(the_position, the_chunk);
         if (the_result < 0) {
             return the_result;
         }
         the_position += the_chunk;
-        param_2 -= the_chunk;
+        size -= the_chunk;
     }
     return 0;
 }

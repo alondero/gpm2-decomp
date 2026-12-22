@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-void FUN_0043bb90(LPCSTR name)
+void limit_colour_map(LPCSTR name)
 {
     struct {
         unsigned int loop;

@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eea30.
 
-extern int DAT_005b03e0;
+extern int movie_dc;
 void free_memory_dc();
 
-void FUN_004eea30()
+void free_movie_dc()
 {
-    if (DAT_005b03e0 != 0) {
-        free_memory_dc(DAT_005b03e0);
+    if (movie_dc != 0) {
+        free_memory_dc(movie_dc);
     }
 }

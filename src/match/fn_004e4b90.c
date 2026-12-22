@@ -14,7 +14,7 @@ extern int fclose();
 extern int fopen();
 extern int fprintf();
 
-void FUN_004e4b90(void)
+void write_stats_file(void)
 {
     int the_other_driver;
     int this_stream;

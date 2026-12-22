@@ -31,11 +31,11 @@ extern int DAT_0071877c;
 extern int DAT_00718780;
 extern int find_mechanic();
 extern int clear_session();
-extern int FUN_00487020();
+extern int take_grid_positions();
 extern int fit_weather_tyres();
-extern int FUN_00489770();
-extern int FUN_0048a090();
-extern int FUN_004c1580();
+extern int clear_split_times();
+extern int put_car_in_garage();
+extern int mechanics_capacity();
 extern int clear_driver_messages();
 
 void prepare_session(void)
@@ -52,7 +52,7 @@ void prepare_session(void)
 
     count_p = 0;
     clear_session();
-    FUN_00489770();
+    clear_split_times();
     for (this_car = 0; this_car < 0xd; this_car++) {
         *(int *)(local_2 + this_car * 4) = teams[this_car].position;
     }
@@ -105,7 +105,7 @@ void prepare_session(void)
             cars[this_car].pit_request = 0;
             cars[this_car].sample_count = 0;
             cars[this_car].best_lap_is_new = 0;
-            FUN_0048a090(this_car);
+            put_car_in_garage(this_car);
             cars[this_car].state = 0x8d;
             cars[this_car].flags = cars[this_car].flags & -0x20;
             cars[this_car].lap_limit = 0xc;
@@ -167,7 +167,7 @@ void prepare_session(void)
     }
     if (DAT_0066d268 == 0) {
         for (this_car = 0; this_car < 0x27; this_car++) {
-            cars[this_car].field_06e = 0x17;
+            cars[this_car].pace = 0x17;
             cars[this_car].fuel_mix = 0x17;
             cars[this_car].tyre_use = 0x17;
             cars[this_car].orders = 0;
@@ -203,7 +203,7 @@ void prepare_session(void)
             teams[this_car].mechanics.available = local_1 >> 2;
         }
         else {
-            teams[this_car].mechanics.available = FUN_004c1580(find_mechanic(this_car)) >> 2;
+            teams[this_car].mechanics.available = mechanics_capacity(find_mechanic(this_car)) >> 2;
         }
     }
     leader_lap = 0;
@@ -232,7 +232,7 @@ void prepare_session(void)
             cars[this_car].field_5a6 = 0;
         }
     }
-    FUN_00487020();
+    take_grid_positions();
     DAT_0071877c = 0x63;
     DAT_00718780 = 0;
 }

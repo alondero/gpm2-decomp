@@ -37,18 +37,18 @@ extern int announce_next_race();
 extern int go_to_race();
 extern int save_or_load();
 extern int play_music();
-extern int FUN_004bc0b0();
-extern int FUN_004c2ff0();
+extern int start_new_season();
+extern int keep_season_history();
 extern int show_fia_notice_page();
-extern int FUN_004c5be0();
+extern int record_race_result();
 extern int FUN_004c8f40();
-extern int FUN_004cc4b0();
+extern int count_down_driver_contracts();
 extern int finish_career();
 extern int find_ended_team();
 extern int show_contract_expired_panel();
-extern int FUN_004d0100();
-extern int FUN_004d0140();
-extern int FUN_004d2020();
+extern int open_buy_parts_page();
+extern int buy_missing_chassis();
+extern int check_first_team_parts();
 extern int load_new_mail_page();
 extern int show_achievement_page();
 extern int show_high_scores_page();
@@ -71,7 +71,7 @@ extern int show_security_contract_page();
 extern int send_file();
 extern int send_packet();
 extern int show_waiting_notice();
-extern int FUN_0050ada0();
+extern int send_packet_251();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 extern int sprintf();
 
@@ -132,7 +132,7 @@ void next_event(void)
             if (network_mode != 0) {
                 player_team = network_player;
             }
-            FUN_004d2020();
+            check_first_team_parts();
             show_main_page();
             break;
         case 2:
@@ -162,7 +162,7 @@ void next_event(void)
                 if (network_mode != 0 && network_player != 0) {
                 }
                 else {
-                    FUN_004c5be0();
+                    record_race_result();
                 }
                 local_8 = 1;
                 if (network_mode != 0 && network_player == 0) {
@@ -244,7 +244,7 @@ void next_event(void)
                 local_8 = 1;
             }
             else {
-                FUN_004cc4b0();
+                count_down_driver_contracts();
                 local_8 = 1;
                 if (*(short *)race_index == 0) {
                     FUN_004c8f40();
@@ -279,7 +279,7 @@ void next_event(void)
                 local_8 = 1;
             }
             else {
-                FUN_004d0100();
+                open_buy_parts_page();
             }
             break;
         case 0x16:
@@ -315,7 +315,7 @@ void next_event(void)
         case 0x1b:
             show_season_end_page();
             for (other_team = 0; other_team < 0xd; other_team++) {
-                FUN_004c2ff0(other_team);
+                keep_season_history(other_team);
             }
             break;
         case 0x19:
@@ -359,11 +359,11 @@ void next_event(void)
             if (network_mode != 0 && network_player != 0) {
             }
             else {
-                FUN_004bc0b0();
+                start_new_season();
             }
             if (network_mode != 0) {
                 show_waiting_notice();
-                FUN_0050ada0();
+                send_packet_251();
                 send_packet(0x57, 0, 0xfc, 0, (int)race_index, 1);
             }
             else {
@@ -375,7 +375,7 @@ void next_event(void)
                 local_8 = 1;
             }
             else {
-                FUN_004d0140();
+                buy_missing_chassis();
             }
             break;
         }

@@ -3,7 +3,7 @@
 
 extern unsigned int framebuffer;
 
-void FUN_0040afc0(unsigned int param_1, unsigned int top, unsigned int param_3, unsigned int bottom)
+void swap_menu_colours(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom)
 {
     int y;
     int j;
@@ -12,7 +12,7 @@ void FUN_0040afc0(unsigned int param_1, unsigned int top, unsigned int param_3, 
 
     this_base = framebuffer;
     for (y = top; y < (bottom + sizeof(char) - 1); y = y + 1) {
-        for (j = param_1; j < param_3; j = j + 1) {
+        for (j = left; j < right; j = j + 1) {
             pointer_6 = y * 5 * 0x80 + this_base + (j * 1);
             if (*(unsigned char *)pointer_6 == 0x3f) {
                 *(unsigned char *)pointer_6 = 0xe;

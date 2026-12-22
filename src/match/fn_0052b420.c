@@ -3,9 +3,9 @@
 
 extern int page_choice_1;
 extern int DAT_0069f621[];
-void FUN_0052b4d0();
+void show_lap_times_of();
 
-void FUN_0052b420(int step)
+void next_running_car(int step)
 {
     int this_result;
     int the_value;
@@ -21,7 +21,7 @@ void FUN_0052b420(int step)
         }
         this_result = ((signed char *)&DAT_0069f621[(the_value / 3) * 926])[the_value % 3];
         if (this_result >= 0) {
-            FUN_0052b4d0(this_result);
+            show_lap_times_of(this_result);
             break;
         }
     }

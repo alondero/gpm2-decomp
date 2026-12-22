@@ -7,7 +7,7 @@ int no_key_action(void);
 int fade_to_black(code *callback);
 int FUN_004ef280(void);
 
-void FUN_004eeb00(void)
+void leave_microprose_logo(void)
 {
     int aa = 0x7f;
     int bb = 0x161;

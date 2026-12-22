@@ -6,7 +6,7 @@ extern int control_pictures;
 int load_file();
 void show_testing_page();
 
-void FUN_004f9f00()
+void open_testing_page()
 {
     control_pictures = page_button_pictures + 0x400;
     load_file("testbutt.edy", control_pictures, 0xce40);

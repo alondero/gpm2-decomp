@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538030.
 
-extern int DAT_00548778;
+extern int game_identifier;
 extern int network_game;
 int memset();
 
-int FUN_00538030(int param_1)
+int create_direct_play_session(int param_1)
 {
     struct copy16 {
         int data[4];
@@ -22,8 +22,8 @@ int FUN_00538030(int param_1)
     aa.leading[1] = 0x44;
     aa.rest[0] = 4;
     aa.rest[2] = param_1;
-    if (DAT_00548778 != 0) {
-        aa.guid = *(struct copy16 *)DAT_00548778;
+    if (game_identifier != 0) {
+        aa.guid = *(struct copy16 *)game_identifier;
     }
     if (network_game != 0) {
         aa.result = (*(int (__stdcall **)(int, int *, int))(*(int *)network_game + 0x60))(network_game, &aa, 2);

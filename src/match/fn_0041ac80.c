@@ -19,7 +19,7 @@ unsigned char * driver_name();
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_0041ac80(int param_1, int redraw)
+void draw_injured_driver_rows(int param_1, int redraw)
 {
     int this_end;
     int this_row;

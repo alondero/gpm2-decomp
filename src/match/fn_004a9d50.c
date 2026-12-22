@@ -13,7 +13,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int draw_wrapped_text(char *text, unsigned int x, int y, unsigned char param_4, int font, int param_6);
+int draw_wrapped_text(char *text, unsigned int x, int y, unsigned char colour, int font, int right);
 int sprintf();
 
 void draw_qualifying_times_page(void)

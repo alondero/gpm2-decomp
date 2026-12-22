@@ -3,8 +3,7 @@
 
 #include "control.h"
 
-extern char DAT_004d3950[];
-extern char DAT_004d4f30[];
+extern char show_next_test_picture[];
 extern char page_text[];
 extern int page_choice_1;
 extern int page_choice_2;
@@ -24,20 +23,20 @@ extern int start_page_timer();
 extern int stop_page_timer();
 extern int draw_picture();
 extern int show_main_page();
-extern int FUN_0040f900();
+extern int make_colour_maps();
 extern int fill_area();
 extern int show_area();
 extern int show_message();
 extern int show_page();
 extern int next_page_text_field();
-extern int FUN_004d2240();
+extern int show_developer_page();
 extern int FUN_004d3660();
 extern int FUN_004d38a0();
-extern int FUN_004d3950();
-extern int FUN_004d3a40();
-extern int FUN_004d5000();
-extern int FUN_004d5750();
-extern int FUN_004d6190();
+extern int blink_incorrect_password();
+extern int draw_developer_values();
+extern int edit_drivers();
+extern int edit_tracks();
+extern int start_tag_game();
 extern int FUN_004d6ed0();
 __declspec(dllimport) int __stdcall GlobalAlloc(int, int);
 __declspec(dllimport) int __stdcall GlobalFree(int);
@@ -48,7 +47,7 @@ extern int _stricmp();
 extern int atoi();
 extern int sprintf();
 
-void FUN_004d2690(void)
+void developer_page_action(void)
 {
     char this_name[16];
     int control_value_n;
@@ -115,11 +114,11 @@ void FUN_004d2690(void)
                     }
                     else {
                         if (_stricmp("drivers", (int)(page_text + 0x32)) == 0) {
-                            FUN_004d5000();
+                            edit_drivers();
                         }
                         else {
                             if (_stricmp("tracks", (int)(page_text + 0x32)) == 0) {
-                                FUN_004d5750();
+                                edit_tracks();
                             }
                             else {
                                 if (_stricmp((int)DAT_00719f9c, (int)(page_text + 0x32)) == 0) {
@@ -127,12 +126,12 @@ void FUN_004d2690(void)
                                 }
                                 else {
                                     if (_stricmp("wash", (int)(page_text + 0x32)) == 0) {
-                                        FUN_0040f900();
+                                        make_colour_maps();
                                     }
                                     else {
                                         if (_stricmp((int)DAT_00719fac, (int)(page_text + 0x32)) == 0) {
                                             stop_page_timer();
-                                            FUN_004d6190();
+                                            start_tag_game();
                                             return;
                                         }
                                     }
@@ -144,12 +143,12 @@ void FUN_004d2690(void)
             }
             if (page_choice_1 != 0) {
                 stop_page_timer();
-                FUN_004d2240();
+                show_developer_page();
             }
             else {
                 ui_mode = 0xb;
-                FUN_004d3950();
-                start_page_timer((int)DAT_004d3950, 3);
+                blink_incorrect_password();
+                start_page_timer((int)blink_incorrect_password, 3);
             }
         }
         return;
@@ -168,7 +167,7 @@ void FUN_004d2690(void)
             show_main_page();
             return;
         }
-        FUN_004d2240();
+        show_developer_page();
         return;
     case 2:
         if (active_control == 0xa) {
@@ -210,7 +209,7 @@ void FUN_004d2690(void)
         }
         else {
             page_choice_3 = active_control - 1;
-            FUN_004d3a40();
+            draw_developer_values();
         }
         return;
     case 0xb:
@@ -246,7 +245,7 @@ void FUN_004d2690(void)
                     }
                     else {
                         DAT_00719a18 = 0;
-                        start_page_timer((int)DAT_004d4f30, atoi((int)(page_text + 0x15e)));
+                        start_page_timer((int)show_next_test_picture, atoi((int)(page_text + 0x15e)));
                     }
                 }
             }
@@ -260,7 +259,7 @@ void FUN_004d2690(void)
     }
     if (local_12 != 0) {
         page_choice_1 = 1;
-        FUN_004d2240();
+        show_developer_page();
     }
     else {
         FUN_004d38a0(active_control - 1, 1);

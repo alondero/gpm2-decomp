@@ -15,20 +15,20 @@
 #undef strcmp
 #undef strcpy
 
-extern unsigned int DAT_005b03e8;
+extern unsigned int movie_script;
 extern unsigned char media_folder;
 extern unsigned char DAT_0071b1e8;
 extern unsigned char DAT_0071b1f0;
 extern unsigned char DAT_0071b1f4;
 extern char s__FLI_snd_0071b1f8[];
-int FUN_004ee3d0(void);
+int read_movie_script_line(void);
 int fgets();
 int fopen();
 int strcat();
 int strcmp();
 int strcpy();
 
-unsigned int FUN_004ee2b0(char *name)
+unsigned int open_movie_script(char *name)
 {
     char the_line[80];
     char the_path[200];
@@ -37,22 +37,22 @@ unsigned int FUN_004ee2b0(char *name)
         (strcmp(name, &DAT_0071b1e8) == 0)) {
         if (name == (char *)0x0) {
         }
-        DAT_005b03e8 = 0;
+        movie_script = 0;
         return 1;
     }
-    DAT_005b03e8 = fopen(name, &DAT_0071b1f0);
-    if (DAT_005b03e8 == 0) {
+    movie_script = fopen(name, &DAT_0071b1f0);
+    if (movie_script == 0) {
         strcpy(the_path, &media_folder);
         strcat(the_path, name);
-        DAT_005b03e8 = fopen(the_path, &DAT_0071b1f4);
-        if (DAT_005b03e8 == 0) {
+        movie_script = fopen(the_path, &DAT_0071b1f4);
+        if (movie_script == 0) {
             return 0;
         }
     }
-    fgets(the_line, 0x4e, DAT_005b03e8);
+    fgets(the_line, 0x4e, movie_script);
     if (strcmp(the_line, s__FLI_snd_0071b1f8) != 0) {
         return 0;
     }
-    FUN_004ee3d0();
+    read_movie_script_line();
     return 1;
 }

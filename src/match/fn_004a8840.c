@@ -11,11 +11,11 @@ extern unsigned char file_name_buffer;
 extern unsigned short track_number;
 extern unsigned short _DAT_006514ce;
 extern unsigned short _DAT_0066d3cc;
-int FUN_004a8a10(void);
-int FUN_004a8ad0(void);
+int fit_test_best_car(void);
+int fit_test_worst_car(void);
 int atoi();
 
-unsigned int __stdcall FUN_004a8840(HWND handle, short param_2, short param_3, unsigned int param_4)
+unsigned int __stdcall test_track_dialog(HWND handle, short param_2, short param_3, unsigned int param_4)
 {
     HWND control;
 
@@ -39,11 +39,11 @@ unsigned int __stdcall FUN_004a8840(HWND handle, short param_2, short param_3, u
             DAT_0066d262 = (short)IsDlgButtonChecked(handle, 0x3f1);
             _DAT_006514ce = (short)IsDlgButtonChecked(handle, 0x3f2);
             if (IsDlgButtonChecked(handle, 0x3eb) != 0) {
-                FUN_004a8a10();
+                fit_test_best_car();
             }
             else {
                 if (IsDlgButtonChecked(handle, 0x3ec) != 0) {
-                    FUN_004a8ad0();
+                    fit_test_worst_car();
                 }
             }
             EndDialog(handle, 0);

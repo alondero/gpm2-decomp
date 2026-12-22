@@ -3,7 +3,7 @@
 
 int show_area();
 
-void FUN_004a1540()
+void show_race_name_bar()
 {
     show_area(0x1a, 6, 0x82, 0xe);
     show_area(0xa6, 6, 0x7f, 0xe);

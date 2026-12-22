@@ -51,7 +51,7 @@ void draw_panel_control(int control, int flags)
             draw_shadowed_picture(the_picture, i, j, 0x14, 0x14, &DAT_006db300);
             if ((flags & 4) != 0) goto function_end;
             refresh_area(panel_controls[control].left, panel_controls[control].top,
-                panel_controls[control].field_38,
+                panel_controls[control].refresh_right,
                 panel_controls[control].bottom + 1);
             return;
         }
@@ -60,7 +60,7 @@ void draw_panel_control(int control, int flags)
             draw_shadowed_picture(the_picture, i, j, 0x20, 0x20, &panel_pictures);
             if ((flags & 4) != 0) goto function_end;
             refresh_area(panel_controls[control].left, panel_controls[control].top,
-                panel_controls[control].field_38,
+                panel_controls[control].refresh_right,
                 panel_controls[control].bottom + 1);
             return;
         }
@@ -76,7 +76,7 @@ void draw_panel_control(int control, int flags)
             }
             return;
         }
-        if (panel_controls[control].field_14 == 0) {
+        if (panel_controls[control].is_picture_button == 0) {
             draw_shadowed_picture(the_picture, i, j, 0x20, 0x20, &panel_pictures);
             the_picture = the_picture + 1;
             if (0 < this_tiles) {
@@ -105,22 +105,22 @@ void draw_panel_control(int control, int flags)
             draw_text(&panel_text + control * 0x32, x_2,
                 panel_controls[control].top + local_9 + 8, 0xb);
         }
-        if (panel_controls[control].field_30 != 0) {
-            draw_line(panel_controls[control].field_34 + x_2 - 1,
+        if (panel_controls[control].underline_width != 0) {
+            draw_line(panel_controls[control].underline_x + x_2 - 1,
                 panel_controls[control].top + local_9 + 0x13,
-                (panel_controls[control].field_30 | 0) +
-                panel_controls[control].field_34 + x_2 - 1,
+                (panel_controls[control].underline_width | 0) +
+                panel_controls[control].underline_x + x_2 - 1,
                 panel_controls[control].top + local_9 + 0x13, 10);
-            draw_line(panel_controls[control].field_34 + x_2,
+            draw_line(panel_controls[control].underline_x + x_2,
                 panel_controls[control].top + local_9 + 0x14,
-                (panel_controls[control].field_30 | 0) +
-                panel_controls[control].field_34 + x_2,
+                (panel_controls[control].underline_width | 0) +
+                panel_controls[control].underline_x + x_2,
                 panel_controls[control].top + local_9 + 0x14, 0xb);
         }
     }
     if ((flags & 4) != 0) goto function_end;
     refresh_area(panel_controls[control].left, panel_controls[control].top,
-        panel_controls[control].field_38,
+        panel_controls[control].refresh_right,
         panel_controls[control].bottom + 1);
 function_end:
     ;

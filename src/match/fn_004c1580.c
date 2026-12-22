@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-int FUN_004c1580(int mechanic)
+int mechanics_capacity(int mechanic)
 {
     int the_assistant;
     int result;

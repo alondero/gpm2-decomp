@@ -8,7 +8,7 @@
 #include "team.h"
 
 extern unsigned char DAT_0067dc07;
-extern unsigned int DAT_0067dc08;
+extern unsigned int deal_amount;
 extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
@@ -48,7 +48,7 @@ void draw_sponsor_deal_page(void)
     LoadStringA(app_instance, 0x1889, &text_buffer, 0xff);
     format2_2 = (int)&text_buffer;
     sprintf(this_text, format2_2,
-        prefixed_money_text((int)&DAT_00718670, DAT_0067dc08),
+        prefixed_money_text((int)&DAT_00718670, deal_amount),
         &team_names + (unsigned int)teams[player_team].name * 0x14);
     draw_text(this_text, i, 0x14a, 0);
     LoadStringA(app_instance, 0x188a, &text_buffer, 0xff);

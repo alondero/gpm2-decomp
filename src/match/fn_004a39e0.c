@@ -11,7 +11,7 @@
 
 extern char grid_slots;
 extern short track_path;
-extern char DAT_00678a02;
+extern char track_path_y;
 extern char file_name_buffer;
 extern short track_number;
 extern char s_tracks_track_d_ttd_00718a88[];
@@ -23,7 +23,7 @@ unsigned int point_beside_car(int car, int offset);
 int sprintf();
 int strcpy();
 
-void FUN_004a39e0(int param_1)
+void save_or_load_grid(int param_1)
 {
     int this_dead_constant;
     int the_packed_index;
@@ -78,7 +78,7 @@ void FUN_004a39e0(int param_1)
             cars[row_o].x =
                 (&track_path)[cars[row_o].track_position];
             cars[row_o].y =
-                *(unsigned short *)(&DAT_00678a02 + cars[row_o].track_position * 2);
+                *(unsigned short *)(&track_path_y + cars[row_o].track_position * 2);
             the_unpack_index = the_unpack_index + 2;
             cars[row_o].heading =
                 *(unsigned short *)(&grid_slots + the_unpack_index * 2);

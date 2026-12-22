@@ -16,7 +16,7 @@ struct team_order_entry {
 };
 #pragma pack(pop)
 
-void FUN_00511670(int unused, char *out)
+void rank_mechanics(int unused, char *out)
 {
     struct team_order_entry entries[39];
     int index;

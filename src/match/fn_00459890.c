@@ -25,7 +25,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 int icon_bar_action(void);
 int leave_car_pages();
-int FUN_00459650(unsigned int line, int redraw);
+int draw_driver_aid(unsigned int line, int redraw);
 unsigned int choose_next_seat(int seat);
 int chassis_parts_score(int team, int seat);
 int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
@@ -36,9 +36,9 @@ int offer_new_chassis(int team, int seat);
 int return_to_car_report();
 int show_research_menu_page(void);
 int start_session(int session);
-int FUN_0049d370(int line);
+int aid_wears_out(int line);
 int open_pit_stops_page(int team, int seat, int context);
-int send_race_action(int param_1, int car, int action, int param_4, int param_5);
+int send_race_action(int to_one, int car, int action, int param_4, int param_5);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 
 void driver_aids_page_action(void)
@@ -140,8 +140,8 @@ void driver_aids_page_action(void)
                     else {
                         control_value_6 = page_controls[active_control].value;
                     }
-                    if (FUN_0049d370(control_value_6) != 0) {
-                        chassis[page_choice_1][page_choice_2].field_56[6] = 0;
+                    if (aid_wears_out(control_value_6) != 0) {
+                        chassis[page_choice_1][page_choice_2].laps_used[6] = 0;
                     }
                     if (ui_mode == '\n') {
                         control_value_7 = panel_controls[panel_control].value;
@@ -160,7 +160,7 @@ void driver_aids_page_action(void)
                     else {
                         control_value_8 = page_controls[active_control].value;
                     }
-                    FUN_00459650(control_value_8, 1);
+                    draw_driver_aid(control_value_8, 1);
                     draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 1);
                 }
                 if ((network_mode != 0) && (page_context == 0)) {

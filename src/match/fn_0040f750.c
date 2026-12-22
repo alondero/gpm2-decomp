@@ -7,7 +7,7 @@ extern int draw_picture();
 extern int show_area();
 extern int restore_area();
 
-void FUN_0040f750(void)
+void draw_old_tick(void)
 {
     int x;
 

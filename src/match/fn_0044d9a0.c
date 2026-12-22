@@ -9,7 +9,7 @@ __declspec(dllimport) int __stdcall DefDlgProcA(int, int, int, int);
 __declspec(dllimport) int __stdcall GetWindowRect(int, int);
 __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, int);
 
-int __stdcall FUN_0044d9a0(int handle, int param_2, int param_3, int param_4)
+int __stdcall message_box_message(int handle, int param_2, int param_3, int param_4)
 {
     int rect_3;
     int local_8;

@@ -8,7 +8,7 @@ extern unsigned int movie_file;
 extern unsigned int movie;
 unsigned int read_movie(LPVOID buffer, int size);
 
-int FUN_004ee240(void)
+int skip_first_movie_frame(void)
 {
     int result;
     int buffer [4];

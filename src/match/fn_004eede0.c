@@ -15,7 +15,7 @@ extern unsigned int app_instance;
 extern unsigned int _DAT_005b0228;
 int strncpy();
 
-void FUN_004eede0(void)
+void find_credits_pages(void)
 {
     int text;
 

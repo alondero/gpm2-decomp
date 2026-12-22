@@ -15,7 +15,7 @@ extern int draw_picture();
 extern int draw_half_size_picture();
 extern int draw_page_background();
 extern int draw_aligned_text();
-extern int FUN_00526450();
+extern int draw_view_car();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_tv_coverage_page(void)
@@ -121,5 +121,5 @@ void draw_tv_coverage_page(void)
     LoadStringA(app_instance, 0x2686, (int)text_buffer, 0xff);
     text_7 = (int)text_buffer;
     draw_text(text_7, page_controls[4].left + 0x1c, page_controls[4].top + 4, 0);
-    FUN_00526450(0);
+    draw_view_car(0);
 }

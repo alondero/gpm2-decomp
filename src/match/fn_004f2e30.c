@@ -9,7 +9,7 @@
 #undef strcpy
 #include "supplier.h"
 
-extern unsigned int DAT_005b0220;
+extern unsigned int supplier_kind;
 extern unsigned int page_choice_2;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
@@ -28,7 +28,7 @@ int supplier_offer_panel_action(void);
 int sprintf();
 int strcpy();
 
-void show_supplier_offer_panel(unsigned int param_1)
+void show_supplier_offer_panel(unsigned int kind)
 {
     int this_text;
     unsigned int this_price;
@@ -39,8 +39,8 @@ void show_supplier_offer_panel(unsigned int param_1)
     int the_text;
     int cccc_2;
 
-    DAT_005b0220 = param_1;
-    switch(DAT_005b0220) {
+    supplier_kind = kind;
+    switch(supplier_kind) {
     case 1:
         LoadStringA(app_instance, 0x22eb, &text_buffer, 0xff);
         this_text = (int)&text_buffer;

@@ -5,9 +5,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_0061b340;
-extern unsigned char DAT_00629da0;
-unsigned int FUN_004b2a00(void);
+extern unsigned char file_input_buffer;
+extern unsigned char file_output_buffer;
+unsigned int expand_block(void);
 
 unsigned int expand_file(LPCSTR name, LPCSTR other_name)
 {
@@ -42,12 +42,12 @@ unsigned int expand_file(LPCSTR name, LPCSTR other_name)
             }
             else if (s.buffer[0] == 'X') {
                 _lread(s.file, &s.buffer_2, 2);
-                *(unsigned short *)&s.local_18 = (unsigned short)_lread(s.file, &DAT_0061b340, s.buffer_2 & 0xffff);
-                s.size = FUN_004b2a00();
+                *(unsigned short *)&s.local_18 = (unsigned short)_lread(s.file, &file_input_buffer, s.buffer_2 & 0xffff);
+                s.size = expand_block();
                 if (50000 < (int)s.size) {
                     s.size = 50000;
                 }
-                _lwrite(s.file_2, &DAT_00629da0, s.size);
+                _lwrite(s.file_2, &file_output_buffer, s.size);
                 s.local_10 = s.size + s.local_10;
             }
             else {

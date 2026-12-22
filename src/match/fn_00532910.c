@@ -4,7 +4,7 @@
 extern int DAT_0054e128;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_00532910()
+void stop_race_list_timer()
 {
     KillTimer(0, DAT_0054e128);
 }

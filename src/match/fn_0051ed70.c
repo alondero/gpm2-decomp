@@ -8,7 +8,7 @@ extern unsigned char car_incident;
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int rand();
 
-void FUN_0051ed70(int car, int other_car)
+void cause_collision(int car, int other_car)
 {
     if ((char)drivers[cars[other_car].driver].experience + 2 < (rand() * 7) / 0x7fff) {
         cars[other_car].state = 0x80;

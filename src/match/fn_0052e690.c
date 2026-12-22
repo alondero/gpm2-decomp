@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e690.
 
+#include "coverage.h"
 #include "car.h"
 #include "team.h"
 
@@ -11,13 +12,9 @@ extern short race_ticks;
 extern unsigned char session_type;
 extern char shown_cars[];
 extern short two_cars_view_on;
-extern short DAT_0067da2c;
-extern short DAT_0067da2e;
-extern short DAT_0067da30;
-extern short DAT_0067da32;
-extern short DAT_0067da34;
+extern short two_cars_message_count;
 extern int draw_two_cars_panel();
-extern int FUN_0052e2d0();
+extern int send_lap_times();
 extern int send_race_action();
 extern int memcpy();
 
@@ -48,24 +45,24 @@ void report_incident(int incident, int car, int other_car)
                     }
                 }
                 if (i != 0) {
-                    FUN_0052e2d0();
+                    send_lap_times();
                 }
             }
         }
         if (two_cars_view_on == 0) {
         }
         else {
-            if (DAT_0067da2c >= 0x13) {
-                DAT_0067da2c--;
+            if (two_cars_message_count >= 0x13) {
+                two_cars_message_count--;
             }
-            for (i = DAT_0067da2c; i >= 0; i--) {
+            for (i = two_cars_message_count; i >= 0; i--) {
                 memcpy((int)(shown_cars + (i + 1) * 0xa + 0x5e), (int)(shown_cars + i * 0xa + 0x5e), 0xa);
             }
-            DAT_0067da2e = incident;
-            DAT_0067da30 = car;
-            DAT_0067da32 = other_car;
-            DAT_0067da34 = race_ticks;
-            DAT_0067da2c++;
+            two_cars_messages[0].kind = incident;
+            two_cars_messages[0].car = car;
+            two_cars_messages[0].other_car = other_car;
+            two_cars_messages[0].tick = race_ticks;
+            two_cars_message_count++;
             if (incident <= 2 && car > 2 && cars[car].position != 0) {
             }
             switch (incident) {

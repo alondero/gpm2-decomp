@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-unsigned char FUN_004aba40(int car)
+unsigned char car_is_in_pits(int car)
 {
     if (((int)cars[car].state == 0x84) ||
         ((int)cars[car].state == 0x85) ||

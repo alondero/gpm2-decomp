@@ -9,7 +9,7 @@ int team_car(int seat, int team);
 int next_seat_with_car(int seat);
 int show_testing_page(void);
 int FUN_004fbcb0(void);
-int FUN_004fccf0(void);
+int leave_testing(void);
 
 void test_report_page_action(void)
 {
@@ -26,7 +26,7 @@ void test_report_page_action(void)
         test_seat = next_seat_with_car(test_seat);
         if (test_seat == -1) {
             FUN_004fbcb0();
-            FUN_004fccf0();
+            leave_testing();
         }
         else {
             testing_car = team_car(test_seat, test_team);

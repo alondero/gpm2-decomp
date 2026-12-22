@@ -14,7 +14,7 @@ struct session_order_entry {
 };
 #pragma pack(pop)
 
-void FUN_00516750(int team)
+void sort_pit_laps(int team)
 {
     int outer;
     struct frame {

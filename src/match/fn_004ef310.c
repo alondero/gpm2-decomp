@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x004ef310.
 
 int load_backdrop();
-int FUN_004ef170();
+int draw_copyright_text();
 
-void FUN_004ef310()
+void draw_old_title_page()
 {
     load_backdrop("gpmtitle.pcx", 4);
-    FUN_004ef170();
+    draw_copyright_text();
 }

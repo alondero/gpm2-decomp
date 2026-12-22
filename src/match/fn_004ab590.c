@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004ab590(int team, unsigned int control)
+int previous_team_with_control(int team, unsigned int control)
 {
     int i;
 

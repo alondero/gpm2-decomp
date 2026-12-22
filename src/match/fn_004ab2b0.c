@@ -16,7 +16,7 @@ extern char DAT_006b1cac[];
 extern char qualifying_count[];
 extern int send_packet();
 
-void FUN_004ab2b0(void)
+void send_qualifying_times(void)
 {
 #pragma pack(push, 1)
     struct {

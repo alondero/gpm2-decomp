@@ -7,7 +7,7 @@ extern char DAT_00680420[];
 extern int page_button_pictures;
 extern int icon_bar_pictures;
 void load_file();
-void FUN_00518c50();
+void load_slider_picture();
 
 void load_race_pictures()
 {
@@ -18,6 +18,6 @@ void load_race_pictures()
         load_file("racebutt.edy", icon_bar_pictures, 0x9c40);
         load_file("slidebar.edy", DAT_00680420, 0x120);
         load_file("carcrash.edy", DAT_00661210, 0x1a68);
-        FUN_00518c50();
+        load_slider_picture();
     }
 }

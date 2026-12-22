@@ -31,11 +31,11 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_page_background(char background);
 int load_helmet(int driver);
 int driver_will_not_talk(int team, int driver);
-int FUN_00417370(int param_1);
-int FUN_004174c0(int param_1);
+int draw_offered_seat(int flags);
+int draw_replaced_driver(int flags);
 int draw_negotiation_strip(void);
-unsigned int FUN_0042ace0(int driver, unsigned int x, unsigned int y, int param_4);
-unsigned int FUN_0042b2c0(unsigned int driver);
+unsigned int draw_driver_salary(int driver, unsigned int x, unsigned int y, int param_4);
+unsigned int driver_has_no_team(unsigned int driver);
 int find_driver(unsigned int team, unsigned int seat);
 int restore_area(int x, int y, int width, int height);
 int draw_money(int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
@@ -130,8 +130,8 @@ void draw_driver_offer_page(void)
         draw_panel_text(slot6_2, x_2, 0x14e, 0, 100);
     }
     draw_negotiation_strip();
-    FUN_00417370(4);
-    FUN_004174c0(4);
+    draw_offered_seat(4);
+    draw_replaced_driver(4);
     LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
     slot7_2 = &text_buffer;
     draw_panel_text(slot7_2, the_x, 0x3c, 4, 0xb);
@@ -190,7 +190,7 @@ void draw_driver_offer_page(void)
     }
     load_helmet(page_choice_1);
     draw_picture(0, the_x + 0xc9, 0x38, 0x40, 0x40, scratch_buffer);
-    FUN_0042ace0(page_choice_1, local_18 + 5, 0xa1, 1);
+    draw_driver_salary(page_choice_1, local_18 + 5, 0xa1, 1);
     sprintf(text_o, s__d__d_00715d4c, (unsigned int)drivers[page_choice_1].contract_races_left,
         (unsigned int)drivers[page_choice_1].contract_races);
     draw_text(text_o, local_25 + 5, 0xa1, 0);
@@ -200,7 +200,7 @@ void draw_driver_offer_page(void)
         draw_money(&DAT_00715d58, drivers[page_choice_1].championship_bonus, local_1 + 5,
             0xc4, 0);
     }
-    if (FUN_0042b2c0(page_choice_1) != 0) {
+    if (driver_has_no_team(page_choice_1) != 0) {
         if (drivers[page_choice_1].age >= 0x15) {
             draw_text(&team_names + 0x104, local_2 + 5, 0x82, 0);
         }

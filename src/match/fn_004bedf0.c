@@ -11,16 +11,16 @@ extern unsigned char season_number;
 extern unsigned char part_count;
 int name_chassis(int team, int seat);
 unsigned int copy_better_parts(int team, int other_team, int component);
-int FUN_004c3bb0(unsigned int position);
-int FUN_004c9230(int team, int last_position);
+int team_in_position(unsigned int position);
+int set_line_shares(int team, int last_position);
 int give_teams_parts(void);
 unsigned char * newest_part(int team, int component);
-int FUN_004c99d0(void);
-int FUN_004c9d00(unsigned char *param_1);
+int give_computer_assistants(void);
+int order_computer_teams(unsigned char *teams);
 int memset();
 int rand();
 
-void FUN_004bedf0(void)
+void renew_computer_teams(void)
 {
     struct {
         int random_rear;
@@ -49,11 +49,11 @@ void FUN_004bedf0(void)
     f.dead[7] = -1;
     f.dead[8] = -1;
     memset(f.flags, 0, 0xd);
-    f.count = FUN_004c9d00(f.cursor);
+    f.count = order_computer_teams(f.cursor);
     for (f.outer = 0; f.outer <= f.count; f.outer = f.outer + 1) {
         f.car = *f.cursor;
         f.cursor = f.cursor + 1;
-        FUN_004c9230(f.car, f.outer);
+        set_line_shares(f.car, f.outer);
         chassis[(unsigned int)f.car][0].season_built = (unsigned short)season_number;
         chassis[(unsigned int)f.car][1].season_built = (unsigned short)season_number;
         chassis[(unsigned int)f.car][2].season_built = (unsigned short)season_number;
@@ -78,8 +78,8 @@ void FUN_004bedf0(void)
         }
     }
     give_teams_parts();
-    FUN_004c99d0();
-    f.selector = FUN_004c3bb0(0xc);
+    give_computer_assistants();
+    f.selector = team_in_position(0xc);
     if (teams[f.selector].control == 0) {
         f.random_front = rand() * 0xd / 0x7fff;
         f.random_rear = rand() * 0x1c / 0x7fff;

@@ -6,12 +6,12 @@
 extern int network_players;
 extern int network_mode;
 extern int tag_player_it;
-int FUN_004d6240(void);
-int FUN_004d6290(void);
+int send_tag_players(void);
+int show_tag_page(void);
 int memcpy();
 int rand();
 
-void FUN_004d6190(void)
+void start_tag_game(void)
 {
     unsigned int local_12;
     unsigned int local_8;
@@ -41,9 +41,9 @@ void FUN_004d6190(void)
     tag_player_it = (rand() * network_players) / 0x7fff;
     memcpy(&tag_players[0], &buffer_o, 0x30);
     if (network_mode != 0) {
-        FUN_004d6240();
+        send_tag_players();
     }
     else {
-        FUN_004d6290();
+        show_tag_page();
     }
 }

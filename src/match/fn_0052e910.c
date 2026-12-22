@@ -1,20 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e910.
 
+#include "coverage.h"
 #include "window.h"
 #include "car.h"
 #include "team.h"
 
 extern char draw_two_cars_page[];
-extern char DAT_0052f3b0[];
 extern char DAT_0054df40[];
 extern unsigned short race_ticks;
 extern short two_cars_view_on;
 extern int DAT_0067da28;
-extern short DAT_0067da2c;
-extern char DAT_0067da2e[];
-extern char DAT_0067da30[];
-extern char DAT_0067da32[];
+extern short two_cars_message_count;
 extern int DAT_00695f00;
 extern char team_names[];
 extern char text_buffer[];
@@ -31,21 +28,21 @@ extern int load_file_block(int, int, int, char);
 extern int draw_text();
 extern int driver_name();
 extern int draw_picture();
-extern int FUN_0040fac0();
+extern int grey_out_screen();
 extern int load_page_picture();
 extern int load_helmet();
 extern int show_area();
 extern int stop_race_clock();
 extern int play_movie();
 extern int draw_weather_report_panel();
-extern int FUN_0052f3b0();
+extern int end_two_cars_film();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
 extern int strcmp();
 extern int strcpy();
 
-void FUN_0052e910(void)
+void show_two_cars_message(void)
 {
     int text_8;
     int text_7;
@@ -59,8 +56,8 @@ void FUN_0052e910(void)
     int text_2;
     int the_text;
     int the_car;
-    int local_1;
-    int local_7c;
+    int other_car_o;
+    int kind_4;
     char name_2[20];
     char this_other_name;
     char unused_16[96];
@@ -68,30 +65,30 @@ void FUN_0052e910(void)
     if (two_cars_view_on == 0) {
     }
     else {
-        if (DAT_0067da2c != 0) {
-            DAT_0067da2c--;
+        if (two_cars_message_count != 0) {
+            two_cars_message_count--;
             if (ui_mode != 0xb) {
                 return;
             }
             if (DAT_00695f00 != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
                 return;
             }
-            local_7c = *(short *)(DAT_0067da2e + DAT_0067da2c * 0xa);
-            the_car = *(short *)(DAT_0067da30 + DAT_0067da2c * 0xa);
-            local_1 = *(short *)(DAT_0067da32 + DAT_0067da2c * 0xa);
-            switch (local_7c) {
+            kind_4 = two_cars_messages[two_cars_message_count].kind;
+            the_car = two_cars_messages[two_cars_message_count].car;
+            other_car_o = two_cars_messages[two_cars_message_count].other_car;
+            switch (kind_4) {
             case 0xb:
                 draw_weather_report_panel();
                 break;
             case 0xe:
                 stop_race_clock();
-                FUN_0040fac0(1);
-                sprintf((int)&this_other_name, "flis\\%d%c.fli", the_car, (char)(local_1 + 0x61));
+                grey_out_screen(1);
+                sprintf((int)&this_other_name, "flis\\%d%c.fli", the_car, (char)(other_car_o + 0x61));
                 if (strcmp((int)&this_other_name, (int)DAT_0054df40) == 0) {
                     return;
                 }
-                if (play_movie((int)&this_other_name, (int)DAT_0071c670, 0xa, 0x114, 0x24, 0, (int)DAT_0052f3b0) == 0) {
-                    FUN_0052f3b0();
+                if (play_movie((int)&this_other_name, (int)DAT_0071c670, 0xa, 0x114, 0x24, 0, (int)end_two_cars_film) == 0) {
+                    end_two_cars_film();
                 }
                 else {
                     strcpy((int)DAT_0054df40, (int)&this_other_name);
@@ -101,7 +98,7 @@ void FUN_0052e910(void)
             default:
                 this_other_name = 0;
                 sprintf((int)name_2, "tvs\\tyre%c.pcx", teams[cars[the_car].team].livery + 0x41);
-                switch (local_7c) {
+                switch (kind_4) {
                 case 1:
                 case 2:
                     LoadStringA(app_instance, 0x3ad3, (int)text_buffer, 0xff);
@@ -168,7 +165,7 @@ void FUN_0052e910(void)
                     sprintf((int)name_2, "tvs\\stall%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0xf:
-                    if (local_1 != 0) {
+                    if (other_car_o != 0) {
                         LoadStringA(app_instance, 0x3b36, (int)text_buffer, 0xff);
                         text_7 = (int)text_buffer;
                         strcpy((int)&this_other_name, text_7);
@@ -193,8 +190,8 @@ void FUN_0052e910(void)
                 break;
             }
             DAT_0067da28 = race_ticks + 0xc8;
-            if (DAT_0067da2c == 0) {
-                DAT_0067da2c = 1;
+            if (two_cars_message_count == 0) {
+                two_cars_message_count = 1;
             }
         }
         else {

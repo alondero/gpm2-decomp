@@ -17,7 +17,7 @@ void open_two_cars_page();
 void open_race_page();
 void resume_race_clock();
 
-void FUN_005166c0()
+void enter_race()
 {
     focus_car = team_car(page_choice_2, page_choice_1);
     race_seat = page_choice_2;

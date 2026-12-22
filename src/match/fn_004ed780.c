@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ed780.
 
-extern int DAT_005b04b0;
-extern int DAT_005b08d0;
-extern int DAT_005b08d4;
-extern int DAT_005b0a84;
-extern int FUN_004ee590(int, int, int, short);
-extern int FUN_004ee5f0(int, int, char, short);
+extern int movie_x;
+extern int movie_width;
+extern int movie_y;
+extern int movie_height;
+extern int copy_movie_pixels(int, int, int, short);
+extern int repeat_movie_pixel(int, int, char, short);
 
-void FUN_004ed780(int param_1)
+void draw_movie_runs(int pixels)
 {
     int local_8;
     int pixels_2;
@@ -18,12 +18,12 @@ void FUN_004ed780(int param_1)
     int y;
     char the_count;
 
-    local_1 = DAT_005b0a84;
-    pixels_2 = param_1;
-    y = DAT_005b08d4;
-    local_8 = DAT_005b08d0 + DAT_005b04b0;
+    local_1 = movie_height;
+    pixels_2 = pixels;
+    y = movie_y;
+    local_8 = movie_width + movie_x;
     while (--local_1 >= 0) {
-        x = DAT_005b04b0;
+        x = movie_x;
         pixels_2++;
         the_count = 0;
         while (((x += the_count) + 0) < local_8) {
@@ -32,11 +32,11 @@ void FUN_004ed780(int param_1)
             if (the_count >= 0) {
                 the_pixels = pixels_2;
                 pixels_2++;
-                FUN_004ee5f0(x, y, *(char *)(the_pixels), the_count);
+                repeat_movie_pixel(x, y, *(char *)(the_pixels), the_count);
             }
             else {
                 the_count = -the_count;
-                FUN_004ee590(x, y, pixels_2, the_count);
+                copy_movie_pixels(x, y, pixels_2, the_count);
                 pixels_2 += the_count;
             }
         }

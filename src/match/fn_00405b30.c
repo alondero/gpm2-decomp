@@ -19,7 +19,7 @@ extern unsigned char team_bar_shown;
 extern unsigned int current_window;
 extern unsigned int _DAT_006e8b00;
 int resume_page_timer(void);
-int FUN_00408280(unsigned int flags);
+int save_or_restore_screen(unsigned int flags);
 int upper_case(unsigned char *text);
 int hide_control_label(void);
 int activate_window(int window);
@@ -67,6 +67,6 @@ void open_panel(char *title, unsigned int width, unsigned int height, int place,
         panel_flags = panel_flags | 8;
     }
     else {
-        FUN_00408280(1);
+        save_or_restore_screen(1);
     }
 }

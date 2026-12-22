@@ -3,7 +3,7 @@
 
 extern int DAT_0053e000;
 
-int FUN_004015f0()
+int always_true()
 {
     if (DAT_0053e000 > 0) {
         return 1;

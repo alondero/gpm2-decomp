@@ -19,7 +19,7 @@ int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bott
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int restore_area(int x, int y, int width, int height);
-int FUN_00514f50(int compound);
+int tyre_name_string(int compound);
 int sprintf();
 
 void draw_tyre_sets(int redraw)
@@ -74,7 +74,7 @@ void draw_tyre_sets(int redraw)
                 draw_text(text_7, 0x9c, f, 0);
             }
             else {
-                uid_4 = FUN_00514f50((unsigned int)cars[page_choice_3].tyres[this_loop].compound);
+                uid_4 = tyre_name_string((unsigned int)cars[page_choice_3].tyres[this_loop].compound);
                 LoadStringA(app_instance, uid_4, &text_buffer, 0xff);
                 text_8 = (int)&text_buffer;
                 this_temp = draw_text(text_8, 0x9c, f, 0);

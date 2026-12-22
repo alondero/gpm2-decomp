@@ -7,7 +7,7 @@
 extern char text_colour;
 extern int panel_y[];
 extern int panel_x;
-void FUN_00427c90();
+void draw_panel_letters();
 
 void draw_coloured_panel_text(int text, int x, int y, char colour)
 {
@@ -15,6 +15,6 @@ void draw_coloured_panel_text(int text, int x, int y, char colour)
 
     old_colour = text_colour;
     text_colour = colour;
-    FUN_00427c90(text, x + panel_x, panel_y[0] + y);
+    draw_panel_letters(text, x + panel_x, panel_y[0] + y);
     text_colour = old_colour;
 }

@@ -119,7 +119,7 @@ struct team {
     unsigned char races_since_test;     /* +0x0df at 4 the staff lose morale and it starts again */
     unsigned char technology_enquiries; /* +0x0e0 string 0x1edd: more only after the next race */
     unsigned char test_benefits;        /* +0x0e1 one bit for each test programme, strings 0x234b to 0x2350 */
-    unsigned char field_0e2;            /* +0x0e2 */
+    unsigned char test_went_wrong;      /* +0x0e2 1 when a car left the track; adds "not" to the post-test report */
     char unknown_0e3;                   /* +0x0e3 */
     int insurance_premium[3];           /* +0x0e4 by seat; docs/FINANCE.md */
     int insurance_policy[3];            /* +0x0f0 by seat, bits */
@@ -148,9 +148,9 @@ struct team {
     struct department mechanics;        /* +0x602 */
     struct department design;           /* +0x60e */
     struct department engineering;      /* +0x61a */
-    unsigned char field_626;            /* +0x626 */
-    unsigned char field_627;            /* +0x627 */
-    unsigned char field_628;            /* +0x628 */
+    unsigned char mechanics_refusals;   /* +0x626 times there was no time for the work; at 25 the mechanic loses morale */
+    unsigned char designers_refusals;   /* +0x627 the same for the designer */
+    unsigned char engineers_refusals;   /* +0x628 the same for the engineer */
     unsigned char best_part[19];        /* +0x629 highest part number reached, by component */
     unsigned char part_owned[19][16];   /* +0x63c by component and part number; 0x10 is empty */
     int last_merchandising_time;        /* +0x76c copy taken when the interest of the sponsors is worked out */
@@ -180,7 +180,7 @@ struct team {
     int loan_repay;                     /* +0x9b8 "Repay" */
     int cash;                           /* +0x9bc "Cash in bank" */
     int loan_interest;                  /* +0x9c0 */
-    int field_9c4;                      /* +0x9c4 */
+    int total_debt;                     /* +0x9c4 "Total Debt:" */
     int loan_races_left;                /* +0x9c8 */
     int loan_instalment;                /* +0x9cc next payment */
     int loan_remaining;                 /* +0x9d0 */
@@ -193,8 +193,8 @@ struct team {
     int field_9e6;                      /* +0x9e6 */
     int race_ledger[32];                /* +0x9ea by category; docs/FINANCE.md */
     int year_ledger[32];                /* +0xa6a */
-    unsigned char field_aea;            /* +0xaea */
-    unsigned char field_aeb;            /* +0xaeb */
+    unsigned char achievement_step;     /* +0xaea place of the points so far in the list in FUN_004108b0 */
+    unsigned char achievement_level;    /* +0xaeb rises with achievement_step, 9 at most */
     unsigned short points;              /* +0xaec this season */
     unsigned char car_number[3];        /* +0xaee by seat */
     char race_driver[3];                /* +0xaf1 */
@@ -214,8 +214,8 @@ struct team {
     unsigned char parts_races;          /* +0xe40 length of the parts contract */
     unsigned char parts_races_left;     /* +0xe41 */
     int parts_cost;                     /* +0xe42 per race */
-    unsigned char field_e46;            /* +0xe46 */
-    unsigned char field_e47;            /* +0xe47 */
+    unsigned char driver_championships; /* +0xe46 championships won by its drivers */
+    unsigned char car_reports_for;      /* +0xe47 clear_old_car_reports compares it */
     unsigned char setup_is_known[6][3]; /* +0xe48 by setup item and seat: 1 after a lap with it, 0 when it changes */
     unsigned char difficulty;           /* +0xe5a */
     char unknown_e5b[29];               /* +0xe5b */

@@ -7,9 +7,9 @@
 extern unsigned int network_mode;
 extern unsigned short DAT_00645fe4;
 extern unsigned char DAT_006b3380;
-unsigned int FUN_00522c70(int param_1);
+unsigned int clear_result_table(int param_1);
 
-void FUN_004a8310(void)
+void clear_race_results(void)
 {
     int car;
     int local_8;
@@ -27,7 +27,7 @@ void FUN_004a8310(void)
     if (network_mode != 0) {
         DAT_00645fe4 = 0;
     }
-    FUN_00522c70(&race_finishers[0]);
-    FUN_00522c70(&qualifying_times[0]);
-    FUN_00522c70(&DAT_006b3380);
+    clear_result_table(&race_finishers[0]);
+    clear_result_table(&qualifying_times[0]);
+    clear_result_table(&DAT_006b3380);
 }

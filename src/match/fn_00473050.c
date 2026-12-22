@@ -4,7 +4,7 @@
 int toggle_control();
 int set_controls_on();
 
-void FUN_00473050(int first, int last, int control, int style)
+void choose_one_control(int first, int last, int control, int style)
 {
     set_controls_on(first, last, 0, style);
     toggle_control(control, style);

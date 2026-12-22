@@ -19,7 +19,7 @@ int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
-char * FUN_0040f7c0(int param_1, char *text);
+char * ordinal_text(int number, char *text);
 int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
 unsigned int helmet_number(int driver);
@@ -48,7 +48,7 @@ void draw_scrutineering_page(void)
             page_choice_1 = (int)cars[the_row].position;
         }
         text_colour = 0xb;
-        draw_text(FUN_0040f7c0(this_loop + 1, this_text), this_loop * 0xd6 + 0x37, 0x19a, 9);
+        draw_text(ordinal_text(this_loop + 1, this_text), this_loop * 0xd6 + 0x37, 0x19a, 9);
         load_file_block(s_helm1_edy_00718b9c, graphics_buffer, 0x1000, helmet_number((int)cars[the_row].driver));
         draw_picture(0, this_loop * 0xd6 + 0x78, 0x108, 0x40, 0x40, graphics_buffer);
     }

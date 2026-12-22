@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004816c0.
 
-extern char DAT_006510e0[];
-extern unsigned char DAT_0067dbcc;
+extern char pit_queue[];
+extern unsigned char pit_queue_count;
 
-void FUN_004816c0(char car)
+void add_to_pit_queue(char car)
 {
-    DAT_006510e0[DAT_0067dbcc] = car;
-    DAT_0067dbcc++;
+    pit_queue[pit_queue_count] = car;
+    pit_queue_count++;
 }

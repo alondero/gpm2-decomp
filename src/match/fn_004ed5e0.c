@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef WinGSetDIBColorTable
 
-extern unsigned int DAT_005b03e0;
+extern unsigned int movie_dc;
 extern unsigned char DAT_005b04a8;
 extern unsigned char DAT_005b04d0;
 extern unsigned char DAT_005b04d1;
@@ -63,8 +63,8 @@ void FUN_004ed5e0(short *param_1)
         DeleteObject(palette);
     }
     palette = (HGDIOBJ)set_system_colours((int)&DAT_005b04d0, 0x100);
-    use_palette((HDC)DAT_005b03e0, (HPALETTE)palette, 0);
+    use_palette((HDC)movie_dc, (HPALETTE)palette, 0);
     use_palette((HDC)window_dc, (HPALETTE)palette, 0);
-    WinGSetDIBColorTable(DAT_005b03e0, 0, 0x100, (int)&DAT_005b04d0);
+    WinGSetDIBColorTable(movie_dc, 0, 0x100, (int)&DAT_005b04d0);
     WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)&DAT_005b04d0);
 }

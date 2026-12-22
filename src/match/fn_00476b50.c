@@ -16,7 +16,7 @@ int add_control(unsigned int value, unsigned int label, unsigned int x, int y, i
 int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
-unsigned int FUN_00464e40(unsigned int team);
+unsigned int team_has_no_parts(unsigned int team);
 int draw_acquire_technology_page(void);
 int acquire_technology_page_action(void);
 int show_advice_panel(int advice);
@@ -57,7 +57,7 @@ void show_acquire_technology_page(void)
     add_control(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; the_values[0] < 0xd; the_values[0] = the_values[0] + 1) {
         if (((player_team + 0) != the_values[0]) && (teams[the_values[0]].control != 2)) {
-            if (FUN_00464e40(the_values[0]) == 0) {
+            if (team_has_no_parts(the_values[0]) == 0) {
                 the_copy = the_count;
                 the_count = the_count + 1;
                 add_hotspot(the_values[0], 0x28, the_copy * 0x10 + 0x6e, 0x14a, 0x10);

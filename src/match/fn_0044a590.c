@@ -21,7 +21,7 @@ int shade_area(int x, int y, int width, int height, int shade);
 int fill_area(int x, int y, int width, int height, int colour);
 int show_area(int x, int y, int width, int height);
 
-void FUN_0044a590(int param_1, int redraw)
+void draw_toolbar_menu_row(int row, int redraw)
 {
     int i;
     int the_string_id;
@@ -31,13 +31,13 @@ void FUN_0044a590(int param_1, int redraw)
     int this_picture;
     int the_copy;
 
-    the_string_id = *(int *)(&DAT_00716fd0 + (unsigned int)drop_down_menu * 4) + param_1;
+    the_string_id = *(int *)(&DAT_00716fd0 + (unsigned int)drop_down_menu * 4) + row;
     i = (unsigned int)menu_left + 1;
-    j = (param_1 * 0x10 + 0) + (unsigned int)menu_top + 1;
+    j = (row * 0x10 + 0) + (unsigned int)menu_top + 1;
     the_width = (panel_controls[0].right - i) - 2;
     the_copy = j;
-    this_picture = param_1 * 2 + DAT_0069743c;
-    if (menu_row != param_1) {
+    this_picture = row * 2 + DAT_0069743c;
+    if (menu_row != row) {
         shade_area(i, j, the_width, 0x10, 0x600);
         draw_shadowed_picture(this_picture + 1, i, j, 0x10, 0x10, &DAT_00697450);
         text_colour = 0xb;

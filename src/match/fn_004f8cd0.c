@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f8cd0.
 
-extern int DAT_0058aa20;
+extern int debug_kinds;
 extern int DAT_0058aa24;
 extern int DAT_0058aa30;
 extern int debug_window;
 extern int main_window;
 extern char DAT_0071b488[];
 extern int FUN_004f8f10();
-extern int FUN_004f8f80();
-extern int FUN_004f9020();
+extern int register_debug_window_class();
+extern int hook_debug_mouse();
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall GetClassInfoA(int, int, int);
 __declspec(dllimport) int __stdcall GetDesktopWindow(void);
@@ -18,7 +18,7 @@ __declspec(dllimport) int __stdcall GetWindowRect(int, int);
 __declspec(dllimport) int __stdcall MessageBoxA(int, int, int, int);
 __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
-int FUN_004f8cd0(int param_1, int param_2, int param_3)
+int create_debug_window(int param_1, int param_2, int param_3)
 {
     int this_result;
     int local_6;
@@ -45,7 +45,7 @@ int FUN_004f8cd0(int param_1, int param_2, int param_3)
         DAT_0058aa30 = param_3;
         local_1 = GetWindowLongA(main_window, -6);
         if (GetClassInfoA(local_1, "DebugWin", (int)local_2) == 0) {
-            this_result = FUN_004f8f80(0);
+            this_result = register_debug_window_class(0);
         }
         this_result = 1;
         if (this_result != 0) {
@@ -73,13 +73,13 @@ int FUN_004f8cd0(int param_1, int param_2, int param_3)
                 else {
                     ShowWindow(debug_window, 5);
                 }
-                DAT_0058aa20 = param_2;
+                debug_kinds = param_2;
                 DAT_0058aa24 = -1;
                 if (param_1 > 1) {
                     param_1 = 1;
                 }
                 FUN_004f8f10();
-                if (FUN_004f9020() == 0) {
+                if (hook_debug_mouse() == 0) {
                     MessageBoxA(main_window, "Message Hook failed to open", (int)DAT_0071b488, 0);
                 }
             }

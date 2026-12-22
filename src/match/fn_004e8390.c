@@ -5,7 +5,7 @@
 
 void write_news_story();
 
-void FUN_004e8390()
+void write_every_story()
 {
     int i;
 

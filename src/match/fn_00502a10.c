@@ -34,7 +34,7 @@ extern int control_is_disabled();
 extern int control_is_dimmed();
 extern int save_or_load();
 extern int FUN_005032c0();
-extern int FUN_00504160();
+extern int send_team_file();
 extern int send_file();
 extern int start_network_transfer();
 extern int send_packet();
@@ -62,11 +62,11 @@ void FUN_00502a10(int param_1, int param_2)
         return;
     case 0x1f:
         wait_for_network(0x3e8);
-        FUN_00504160(0xfc, player_team, 0x21);
+        send_team_file(0xfc, player_team, 0x21);
         wait_for_network(0x3e8);
         return;
     case 0x19:
-        FUN_00504160(0xfc, player_team, 0x10);
+        send_team_file(0xfc, player_team, 0x10);
         wait_for_network(0x3e8);
         return;
     case 2:

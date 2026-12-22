@@ -8,21 +8,21 @@ extern unsigned int network_mode;
 extern unsigned char menus_are_on;
 extern unsigned int main_window;
 extern unsigned int link_is_blocked;
-int FUN_004103e0(void);
-int FUN_004118c0(int param_1);
+int ask_to_exit(void);
+int leave_link_game(int param_1);
 int play_silence(void);
-int FUN_0050a830(void);
+int clear_notice_stack(void);
 
-void FUN_00411ac0(void)
+void confirm_exit(void)
 {
-    if (FUN_004103e0() == 1) {
+    if (ask_to_exit() == 1) {
         play_silence();
         if ((link_is_blocked == 0) && (network_mode == 1)) {
             DestroyWindow(main_window);
         }
         else if (network_mode != 0) {
-            FUN_0050a830();
-            FUN_004118c0(1);
+            clear_notice_stack();
+            leave_link_game(1);
         }
         else {
             DestroyWindow(main_window);

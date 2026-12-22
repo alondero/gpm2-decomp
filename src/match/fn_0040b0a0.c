@@ -10,7 +10,7 @@ extern char main_button_y;
 extern short DAT_006b4740;
 extern char DAT_006b9550;
 extern unsigned char DAT_006ba645;
-extern char DAT_006ba6e3;
+extern char secret_letters_typed;
 extern int DAT_006be73c;
 extern int control_pictures;
 extern char DAT_00715428;
@@ -19,9 +19,9 @@ extern char DAT_00715430;
 extern unsigned char DAT_00716fc0;
 extern int control_count;
 int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
-int FUN_0040b2f0();
-int FUN_0040b310(void);
-int FUN_0040bc70(void);
+int draw_main_page();
+int main_page_action(void);
+int main_page_key(void);
 int load_icon_bar();
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -43,11 +43,11 @@ void show_main_page(void)
         load_icon_bar();
     }
     DAT_006b9550 = race_index & 7;
-    DAT_006ba6e3 = 0;
+    secret_letters_typed = 0;
     random_music();
     DAT_006ba645 = 0;
     page_context = 0;
-    open_page((void *)FUN_0040b2f0, (void *)FUN_0040b310, (void *)FUN_0040bc70);
+    open_page((void *)draw_main_page, (void *)main_page_action, (void *)main_page_key);
     for (; i < 9; i = i + 1) {
         if ((unsigned char)(&DAT_00716fc0)[i] > 1) {
             FUN_0044e780(i, (int)*(short *)(&main_button_x + i * 2),

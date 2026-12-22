@@ -23,10 +23,10 @@ int FUN_00489dd0(unsigned int seat, int team);
 int fade_to_black(code *callback);
 int show_qualifying_times_page(int busy);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int FUN_0050c940(int car, short param_2);
-int FUN_0050ca80();
+int put_car_before_line(int car, short distance);
+int fit_new_tyres();
 
-void FUN_0050c600(void)
+void send_out_qualifiers(void)
 {
     unsigned int data;
     unsigned int local_c;
@@ -53,7 +53,7 @@ void FUN_0050c600(void)
                 }
                 else {
                     if (!(target_weather < 2)) {
-                        FUN_0050ca80(car, compound_for_weather(), 0);
+                        fit_new_tyres(car, compound_for_weather(), 0);
                     }
                     if (cars[car].fuel_laps < 5) {
                         cars[car].fuel_laps = 5;
@@ -62,7 +62,7 @@ void FUN_0050c600(void)
                         (int)cars[car].team);
                     FUN_00489dd0(cars[car].seat,
                         (int)cars[car].team);
-                    FUN_0050c940(car, car * 6 + 0x14);
+                    put_car_before_line(car, car * 6 + 0x14);
                 }
             }
         }

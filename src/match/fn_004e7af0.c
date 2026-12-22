@@ -27,7 +27,7 @@ int draw_page_background(char background);
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 unsigned int helmet_number(int driver);
 char * date_text(char *text, unsigned int day, int month, int year);
-int draw_wrapped_text(char *text, unsigned int x, int y, unsigned char param_4, int font, int param_6);
+int draw_wrapped_text(char *text, unsigned int x, int y, unsigned char colour, int font, int right);
 int sprintf();
 
 void draw_news_page(void)

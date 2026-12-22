@@ -11,7 +11,7 @@ void redraw_text();
 void show_area(int x, int y, int width, int height);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
-void FUN_00512ff0(int object)
+void show_race_hint(int object)
 {
     int text;
 

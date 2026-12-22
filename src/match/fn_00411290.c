@@ -3,7 +3,7 @@
 
 extern short DAT_007161fa[];
 
-int FUN_00411290(int param_1)
+int winning_driver_points(int place)
 {
-    return DAT_007161fa[param_1];
+    return DAT_007161fa[place];
 }

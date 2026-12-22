@@ -10,7 +10,7 @@ extern char DAT_0069eed0[];
 extern char DAT_0069f050[];
 extern int rand();
 
-void FUN_004c9230(int team, int last_position)
+void set_line_shares(int team, int last_position)
 {
     int local_12;
     int local_18;

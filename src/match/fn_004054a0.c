@@ -3,7 +3,7 @@
 
 int draw_pixel(int x, int y);
 
-void FUN_004054a0(int x, int y, int width, int height, int param_5)
+void draw_steep_line(int x, int y, int width, int height, int step)
 {
     int jj;
     int pp;
@@ -15,7 +15,7 @@ void FUN_004054a0(int x, int y, int width, int height, int param_5)
     draw_pixel(x, y);
     while (height-- != 0) {
         if (0 <= mm) {
-            x = x + param_5;
+            x = x + step;
             mm = mm + pp;
         }
         else {

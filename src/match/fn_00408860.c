@@ -4,23 +4,23 @@
 extern char driver_names[];
 extern char invented_names[];
 
-int driver_name_from_byte(char param_1)
+int driver_name_from_byte(char driver)
 {
-    char local_4;
+    char the_driver;
 
-    local_4 = param_1;
-    if (local_4 < 0) {
-        local_4 = -local_4;
-        local_4--;
-        return (int)(invented_names + local_4 * 0x14);
+    the_driver = driver;
+    if (the_driver < 0) {
+        the_driver = -the_driver;
+        the_driver--;
+        return (int)(invented_names + the_driver * 0x14);
     }
     else {
-        if (local_4 > 0x4e) {
-            local_4 = 0xff - local_4;
-            return (int)(invented_names + local_4 * 0x14);
+        if (the_driver > 0x4e) {
+            the_driver = 0xff - the_driver;
+            return (int)(invented_names + the_driver * 0x14);
         }
         else {
-            return (int)(driver_names + local_4 * 0x15);
+            return (int)(driver_names + the_driver * 0x15);
         }
     }
 }

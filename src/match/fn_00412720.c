@@ -5,7 +5,7 @@ extern int framebuffer;
 extern int track_picture;
 int memcpy();
 
-void FUN_00412720()
+void keep_track_picture()
 {
     int the_screen;
     int this_buffer;

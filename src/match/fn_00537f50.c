@@ -5,13 +5,13 @@ extern int DAT_00714110;
 extern int network_game;
 int __stdcall FUN_0053a04e();
 
-int FUN_00537f50(int param_1)
+int create_network_game(int provider)
 {
     int aa[2];
 
     aa[0] = 0x80004005;
     aa[1] = 0;
-    aa[0] = FUN_0053a04e(param_1, &aa[1], 0);
+    aa[0] = FUN_0053a04e(provider, &aa[1], 0);
     if (aa[0] == 0 && aa[1] != 0) {
         aa[0] = (*(int (__stdcall **)(int, int *, int *))(*(int *)aa[1]))(aa[1], &DAT_00714110, &network_game);
         (*(int (__stdcall **)(int))(*(int *)aa[1] + 8))(aa[1]);

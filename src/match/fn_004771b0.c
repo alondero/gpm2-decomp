@@ -26,7 +26,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int icon_bar_action(void);
 int add_to_ledger(int team, int item, int amount);
 int leave_research_pages(void);
-int FUN_00477030(void);
+int draw_technology_teams(void);
 unsigned int FUN_004777f0(int team, int other_team);
 int show_research_menu_page(void);
 unsigned char * money_text(unsigned int amount);
@@ -124,7 +124,7 @@ void acquire_technology_page_action(void)
             else {
                 page_choice_1 = page_controls[active_control].value;
             }
-            FUN_00477030();
+            draw_technology_teams();
             show_area(0x32, 0x6e, 0x140, 0x100);
         }
         else {

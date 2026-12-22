@@ -25,7 +25,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int show_title_page(void);
 int sprintf();
 
-void FUN_004eeec0(void)
+void next_title_picture(void)
 {
     char the_filename[52];
     int color_8;

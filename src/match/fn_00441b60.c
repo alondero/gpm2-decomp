@@ -11,11 +11,11 @@ extern int page_choice_3;
 extern int panel_control;
 extern int close_panel();
 extern int show_customise_engine_panel();
-extern int FUN_00441aa0();
+extern int draw_quality_rating_row();
 
 void quality_ratings_panel_action(void)
 {
-    int local_4;
+    int row;
 
     switch (panel_control) {
     case 0:
@@ -41,11 +41,11 @@ void quality_ratings_panel_action(void)
         show_customise_engine_panel(page_choice_2);
         return;
     default:
-        local_4 = *(int *)chosen_value;
+        row = *(int *)chosen_value;
         *(int *)chosen_value = panel_control - 2;
-        if (*(int *)chosen_value != local_4) {
-            FUN_00441aa0(panel_control - 2, 1);
-            FUN_00441aa0(local_4, 1);
+        if (*(int *)chosen_value != row) {
+            draw_quality_rating_row(panel_control - 2, 1);
+            draw_quality_rating_row(row, 1);
         }
         return;
     }

@@ -13,7 +13,7 @@ int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bott
 int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_004fb150(int redraw)
+void draw_test_tyres(int redraw)
 {
     int text;
     int the_text;

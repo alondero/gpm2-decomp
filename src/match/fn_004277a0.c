@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-void FUN_004277a0(int driver, int other_driver)
+void swap_driver_teams(int driver, int other_driver)
 {
     unsigned char uVar1;
 

@@ -22,7 +22,7 @@ void set_race_slider(unsigned int setting, int value)
     }
     *(short *)(focus_car * 0x606 + setting * 2 - -0x6e + DAT_00638ba8) = (short)value;
     if (*pit_wish != 100) {
-        local_c = (int)cars[focus_car].field_06e;
+        local_c = (int)cars[focus_car].pace;
         if (local_c < cars[focus_car].fuel_mix) {
             local_c = (int)cars[focus_car].fuel_mix;
         }

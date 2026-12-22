@@ -3,12 +3,12 @@
 
 #include "driver.h"
 
-extern unsigned char DAT_005b0b10;
+extern unsigned char drivers_by_points;
 extern unsigned int page_choice_1;
 unsigned int compare_unsigned(unsigned int *param_1, unsigned int *param_2);
 int qsort();
 
-void FUN_004ec420(void)
+void sort_drivers_by_points(void)
 {
     int local_1dc;
     unsigned char abStack_1d8 [464];
@@ -27,7 +27,7 @@ void FUN_004ec420(void)
     }
     qsort(&local_1dc, 0x4e, 6, compare_unsigned);
     for (driver_2 = 0; driver_2 < 0x4e; driver_2 = driver_2 + 1) {
-        *(unsigned char **)(&DAT_005b0b10 + driver_2 * 4) =
+        *(unsigned char **)(&drivers_by_points + driver_2 * 4) =
             &drivers[(unsigned int)abStack_1d8[driver_2 * 6]];
     }
 }

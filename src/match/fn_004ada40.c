@@ -11,15 +11,15 @@
 int strcpy();
 int strlen();
 
-void FUN_004ada40(HFILE file, int param_2, int param_3)
+void read_names(HFILE file, int names, int count)
 {
     char this_text[52];
     short the_len[2];
 
-    while (param_3-- > 0) {
-        the_len[0] = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
+    while (count-- > 0) {
+        the_len[0] = (short)(strlen(*(char **)(names + count * 4)) + 1);
         _lread(file, the_len, 2);
         _lread(file, this_text, (int)the_len[0]);
-        strcpy(*(char **)(param_2 + param_3 * 4), this_text);
+        strcpy(*(char **)(names + count * 4), this_text);
     }
 }

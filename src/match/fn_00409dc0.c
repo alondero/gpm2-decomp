@@ -21,7 +21,7 @@ extern short current_year;
 extern int menu_title_at_mouse();
 extern int open_menu(char);
 extern int show_help();
-extern int FUN_0040a770();
+extern int show_about_message();
 extern int close_menu();
 extern int menu_line_at_mouse();
 extern int restore_menu_area();
@@ -31,8 +31,8 @@ extern int show_sound_options_panel();
 extern int show_toolbar_options_page();
 extern int show_credits_panel();
 extern int load_saved_game();
-extern int FUN_00411600();
-extern int FUN_00411700();
+extern int ask_to_save_or_load();
+extern int ask_to_restart();
 extern int ask_to_leave_race();
 extern int save_screen();
 extern int show_customise_game_panel();
@@ -173,18 +173,18 @@ void advance_game(char key)
                     break;
                 case 1:
                     close_menu();
-                    FUN_00411600(4);
+                    ask_to_save_or_load(4);
                     menus_are_on = 1;
                     break;
                 case 2:
                     close_menu();
                     menus_are_on = 0;
-                    FUN_00411600(1);
+                    ask_to_save_or_load(1);
                     menus_are_on = 1;
                     break;
                 case 3:
                     close_menu();
-                    FUN_00411700();
+                    ask_to_restart();
                     break;
                 case 4:
                     close_menu();
@@ -314,7 +314,7 @@ void advance_game(char key)
                     break;
                 case 2:
                     close_menu();
-                    FUN_0040a770();
+                    show_about_message();
                     break;
                 case 1:
                     close_menu();

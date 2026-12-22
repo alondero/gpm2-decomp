@@ -28,11 +28,11 @@ int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int text_width(int text, unsigned int font);
 unsigned char * driver_name(int driver);
-int FUN_00521d40(unsigned int param_1, char *text);
+int retirement_reason(unsigned int incident, char *text);
 int sprintf();
 int strcpy();
 
-void FUN_0051a3e0(void)
+void draw_retirements_list(void)
 {
     int zero_2;
     int order_k[39];
@@ -196,7 +196,7 @@ void FUN_0051a3e0(void)
             (unsigned int)teams[race_times[driver_5].team].name * 0x14
             , b + 0x87, r, 0);
         if (cars[driver_5].state == 0x82) {
-            FUN_00521d40((int)(char)(&car_incident)[driver_5], text_j);
+            retirement_reason((int)(char)(&car_incident)[driver_5], text_j);
         }
         else {
             LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);

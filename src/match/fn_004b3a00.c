@@ -7,7 +7,7 @@ int stop_music_device();
 int pause_for_sound();
 int strcpy();
 
-void FUN_004b3a00()
+void stop_all_music()
 {
     restart_sound = 0;
     DAT_0061b250 = 0;

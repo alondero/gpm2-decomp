@@ -3,10 +3,10 @@
 
 extern int page_choice_1;
 int draw_page_background();
-int FUN_004d2dd0();
+int draw_developer_screen();
 
-void FUN_004d2660()
+void draw_developer_page()
 {
     draw_page_background(0x1d);
-    FUN_004d2dd0(page_choice_1);
+    draw_developer_screen(page_choice_1);
 }

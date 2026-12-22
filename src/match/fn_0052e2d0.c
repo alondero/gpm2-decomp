@@ -13,7 +13,7 @@ extern unsigned char session_type;
 int car_in_place(int place);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
-void FUN_0052e2d0(void)
+void send_lap_times(void)
 {
     struct frame {
         int local_174;

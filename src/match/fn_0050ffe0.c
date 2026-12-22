@@ -15,9 +15,9 @@ extern unsigned char DAT_00651256;
 extern unsigned char DAT_00651258;
 extern unsigned char DAT_0065125a;
 extern unsigned char DAT_0065125c;
-int FUN_00522ca0(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
+int add_result(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 
-void FUN_0050ffe0(void)
+void end_race_at_two_hours(void)
 {
     int kk;
     int other_car;
@@ -101,7 +101,7 @@ void FUN_0050ffe0(void)
             cars[other_car].race_seconds = 0;
             cars[other_car].race_fraction = 0;
         }
-        FUN_00522ca0(&race_finishers[0], other_car, (int)cars[other_car].race_hours,
+        add_result(&race_finishers[0], other_car, (int)cars[other_car].race_hours,
             (int)cars[other_car].race_minutes,
             (int)cars[other_car].race_seconds,
             (int)cars[other_car].race_fraction,

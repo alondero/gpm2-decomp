@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f94f0.
 
-extern int DAT_0058aa20;
+extern int debug_kinds;
 extern int DAT_0058aa24;
 extern int DAT_0058aa34;
 __declspec(dllimport) int __stdcall EndDialog(int, int);
@@ -11,7 +11,7 @@ __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 extern int memset();
 
-int __stdcall FUN_004f94f0(int handle, int param_2, int param_3, int param_4)
+int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -40,7 +40,7 @@ int __stdcall FUN_004f94f0(int handle, int param_2, int param_3, int param_4)
         }
         for (_f.i = 0; _f.i < 0xa; _f.i++) {
             _f.local_cc = GetDlgItem(handle, _f.i + 0x3f6);
-            if ((DAT_0058aa20 & 1 << (char)_f.i) != 0) {
+            if ((debug_kinds & 1 << (char)_f.i) != 0) {
                 SendMessageA(_f.local_cc, 0xf1, 1, 0);
             }
             else {
@@ -63,10 +63,10 @@ int __stdcall FUN_004f94f0(int handle, int param_2, int param_3, int param_4)
             for (_f.i = 0; _f.i < 0xa; _f.i++) {
                 _f.local_cc = GetDlgItem(handle, _f.i + 0x3f6);
                 if (SendMessageA(_f.local_cc, 0xf0, 0, 0) != 0) {
-                    DAT_0058aa20 |= 1 << (char)_f.i;
+                    debug_kinds |= 1 << (char)_f.i;
                 }
                 else {
-                    DAT_0058aa20 &= ~(1 << (char)_f.i);
+                    debug_kinds &= ~(1 << (char)_f.i);
                 }
             }
             memset((int)_f.lparam, 0x2d, 0xc8);

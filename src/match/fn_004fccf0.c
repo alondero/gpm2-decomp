@@ -3,11 +3,11 @@
 
 int free_track_pictures();
 int free_race_cars();
-int FUN_005270f0();
+int return_from_testing();
 
-void FUN_004fccf0()
+void leave_testing()
 {
     free_track_pictures();
     free_race_cars();
-    FUN_005270f0();
+    return_from_testing();
 }

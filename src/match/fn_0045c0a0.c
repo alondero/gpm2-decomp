@@ -30,7 +30,7 @@ extern int find_driver();
 extern int fitted_part();
 extern int tyre_pressure_step();
 extern int ideal_centre_of_gravity();
-extern int FUN_0049d640();
+extern int wing_error();
 extern int part_can_be_changed();
 extern int ideal_suspension();
 extern int ideal_tyre_pressure();
@@ -254,7 +254,7 @@ void work_out_performance(int for_race)
                         }
                     }
                 }
-                *(int *)local_c4_h = FUN_0049d640(0, *(short *)(part_2 + 0x16), *(short *)(part_2 + 0x18));
+                *(int *)local_c4_h = wing_error(0, *(short *)(part_2 + 0x16), *(short *)(part_2 + 0x18));
                 local_b4_h -= *(short *)((local_c4_h + 2)) * 0x2d;
                 local_c0_h += *(short *)local_c4_h * 0x3c;
                 the_part = top_gear_is_wrong(team_4, seat);

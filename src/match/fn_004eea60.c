@@ -3,7 +3,7 @@
 
 int show_microprose_logo_page();
 
-void FUN_004eea60()
+void show_intro()
 {
     show_microprose_logo_page();
 }

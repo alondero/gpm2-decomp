@@ -3,7 +3,7 @@
 
 extern char has_baton;
 extern unsigned int network_mode;
-extern unsigned int DAT_0057b3cc;
+extern unsigned int ticks_without_baton;
 extern unsigned char DAT_0066d254;
 extern unsigned int DAT_0066e53c;
 extern unsigned char DAT_00718760;
@@ -23,7 +23,7 @@ void race_timer(void)
             DAT_0066d254++;
             if ((7 < DAT_0066d254) && (has_baton != 0)) {
                 DAT_0066d254 = 0;
-                DAT_0057b3cc = 0;
+                ticks_without_baton = 0;
                 write_link_packet(1, 0);
             }
         }

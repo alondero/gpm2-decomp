@@ -11,15 +11,15 @@ extern unsigned char game_difficulty;
 extern unsigned char zone_class;
 int load_team_logo(void);
 int reset_sponsors(void);
-int FUN_0043cad0(void);
+int set_up_player_teams(void);
 int find_driver(unsigned int team, unsigned int seat);
 int move_players_first(void);
-int FUN_00447820(void);
-int FUN_00447990(void);
-int FUN_00447bd0(void);
-int FUN_00447d40(void);
-int FUN_004724d0(void);
-int FUN_004f1b80(void);
+int set_computer_tyres(void);
+int set_computer_fuel(void);
+int set_computer_spares(void);
+int set_computer_security(void);
+int reset_insurance(void);
+int share_out_fuel_suppliers(void);
 int rand();
 
 void set_up_new_game(void)
@@ -137,13 +137,13 @@ void set_up_new_game(void)
         }
     }
     load_team_logo();
-    FUN_004f1b80();
-    FUN_0043cad0();
-    FUN_00447820();
-    FUN_00447990();
-    FUN_00447bd0();
-    FUN_00447d40();
-    FUN_004724d0();
+    share_out_fuel_suppliers();
+    set_up_player_teams();
+    set_computer_tyres();
+    set_computer_fuel();
+    set_computer_spares();
+    set_computer_security();
+    reset_insurance();
     the_countdown = (rand() * 3) / 0x7fff;
     for (the_row = 0; the_row < 0x1a; the_row++) {
         if ((sponsors[the_row].wealth == 4) && (the_countdown-- == 0)) {

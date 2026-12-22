@@ -10,13 +10,13 @@ extern int network_mode;
 extern unsigned char menus_are_on;
 extern int link_timer_procedure;
 extern int link_timer;
-int FUN_00411980(void);
-int FUN_004119b0(void);
+int exit_after_leaving(void);
+int restart_after_leaving(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int hold_input(void);
 
-void FUN_004118c0(int param_1)
+void leave_link_game(int param_1)
 {
     unsigned char local_4[2];
 
@@ -31,10 +31,10 @@ void FUN_004118c0(int param_1)
     set_cursor(0x7f02);
     hold_input();
     if (param_1 != 0) {
-        link_timer_procedure = FUN_00411980;
+        link_timer_procedure = exit_after_leaving;
     }
     else {
-        link_timer_procedure = FUN_004119b0;
+        link_timer_procedure = restart_after_leaving;
     }
     link_timer = SetTimer((HWND)0x0, 0, 6000, link_timer_procedure);
 }

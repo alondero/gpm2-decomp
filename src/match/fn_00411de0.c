@@ -23,7 +23,7 @@ extern unsigned char media_folder;
 extern char s_I_don_t_think_this_is_a_real_PCX_00715c54[];
 extern char s_PCX_loader_00715c48[];
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
-unsigned int FUN_00412380(unsigned char *screen, unsigned char *param_2, int param_3, int width, int height, unsigned int flags);
+unsigned int unpack_pcx(unsigned char *screen, unsigned char *data, int screen_width, int width, int height, unsigned int flags);
 int FUN_004127b0(int colours);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -155,7 +155,7 @@ valid_header:
     }
     f.encoded_cursor = f.encoded_allocation;
     if (((flags & 0x100) == 0) || 0) {
-        FUN_00412380(f.screen, f.encoded_cursor, f.x_start, f.x_end, f.height, flags);
+        unpack_pcx(f.screen, f.encoded_cursor, f.x_start, f.x_end, f.height, flags);
     }
     free(f.encoded_allocation);
     if ((flags & 0x80) != 0) {

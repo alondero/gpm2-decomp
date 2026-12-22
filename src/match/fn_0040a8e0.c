@@ -5,9 +5,9 @@ extern char DAT_00715074;
 extern unsigned char *PTR_s__Help_0071ccc0;
 extern unsigned char *PTR_s__Open____0071cc00;
 extern unsigned char *PTR_s__Sound_0071cc78;
-int draw_menu(int x, int y, int param_3, unsigned int param_4, char *param_5);
+int draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5);
 
-void FUN_0040a8e0(void)
+void draw_open_menu(void)
 {
     switch ((int)DAT_00715074) {
     case 1:

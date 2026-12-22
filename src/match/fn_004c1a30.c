@@ -13,7 +13,7 @@ extern unsigned int app_instance;
 int find_designer(int team);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004c1a30(int team, int param_2)
+unsigned int take_designers_work(int team, int param_2)
 {
     char *this_second;
     char *the_first;
@@ -28,8 +28,8 @@ unsigned int FUN_004c1a30(int team, int param_2)
         LoadStringA(app_instance, 0x1b00, &text_buffer, 0xff);
         this_second = &text_buffer;
         show_message(main_window, this_second, the_first, 0);
-        ++teams[team].field_627;
-        if (teams[team].field_627 == 25) {
+        ++teams[team].designers_refusals;
+        if (teams[team].designers_refusals == 25) {
             if (0 < designers[find_designer(team)].morale) {
                 the_helper = find_designer(team);
                 --designers[the_helper].morale;

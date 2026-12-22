@@ -11,10 +11,10 @@ extern int app_instance;
 int draw_number(int number, int x, int y, int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_0047f2a0(int team);
+int sponsors_free_time(int team);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_0047f1a0(int redraw)
+void draw_sponsors_free_time(int redraw)
 {
     unsigned int i;
     unsigned int address2_2;
@@ -26,7 +26,7 @@ void FUN_0047f1a0(int redraw)
     address1_2 = (unsigned int)&text_buffer;
     i = draw_text((unsigned char *)address1_2, 0x1e, 0x16d, 6);
     text_colour = 0xb;
-    i = draw_number(FUN_0047f2a0((int)player_team), i, 0x16d, 6);
+    i = draw_number(sponsors_free_time((int)player_team), i, 0x16d, 6);
     text_colour = 100;
     LoadStringA(app_instance, 0x2272, &text_buffer, 0xff);
     address2_2 = (unsigned int)&text_buffer;

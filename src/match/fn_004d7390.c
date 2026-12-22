@@ -15,7 +15,7 @@ extern char title_buffer;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int FUN_004de500(int team, int kind);
+int count_mail_of_kind(int team, int kind);
 unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int x, unsigned int y);
 int sprintf();
 int strcpy();
@@ -46,7 +46,7 @@ void draw_mail_list_page(void)
     draw_text(text_6, 0x5f, 0x4b, 0);
     text_colour = 0xb;
     for (; i < 0xf; i = i + 1) {
-        cccc = FUN_004de500((int)player_team, i);
+        cccc = count_mail_of_kind((int)player_team, i);
         if (cccc == 0) {
             LoadStringA(app_instance, 0x9f6, &text_buffer, 0xff);
             text_7 = (int)&text_buffer;

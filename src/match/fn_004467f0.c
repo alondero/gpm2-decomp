@@ -10,7 +10,7 @@ extern int close_panel();
 extern int move_players_first();
 extern int next_human_team();
 extern int show_quick_start_page();
-extern int FUN_00446680();
+extern int draw_select_team_row();
 
 void select_team_panel_action(void)
 {
@@ -32,8 +32,8 @@ void select_team_panel_action(void)
         the_other_team = DAT_0069c8b8;
         DAT_0069c8b8 = panel_control - 2;
         if (DAT_0069c8b8 != the_other_team) {
-            FUN_00446680(the_other_team, 1);
-            FUN_00446680(DAT_0069c8b8, 1);
+            draw_select_team_row(the_other_team, 1);
+            draw_select_team_row(DAT_0069c8b8, 1);
         }
         return;
     }

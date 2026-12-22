@@ -6,7 +6,7 @@ extern int page_button_pictures;
 int load_file();
 int show_buy_parts_page();
 
-void FUN_004d0100()
+void open_buy_parts_page()
 {
     control_pictures = page_button_pictures;
     load_file("chasbutt.edy", control_pictures, 0x2940);

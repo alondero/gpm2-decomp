@@ -7,7 +7,7 @@ int show_career_options_page();
 int fade_to_black();
 int play_silence();
 
-void FUN_004ef140()
+void leave_title_page()
 {
     play_silence();
     fade_to_black(no_key_action);

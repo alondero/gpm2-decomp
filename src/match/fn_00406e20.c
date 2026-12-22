@@ -9,7 +9,7 @@ extern char ui_mode;
 extern char panel_flags;
 extern char team_bar_shown;
 int resume_page_timer(void);
-int FUN_00408280(unsigned int flags);
+int save_or_restore_screen(unsigned int flags);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void close_panel(int flags)
@@ -19,7 +19,7 @@ void close_panel(int flags)
     else {
         if ((flags & 8) == 0) {
             if (((panel_flags & 8) == 8) == 0) {
-                FUN_00408280(2);
+                save_or_restore_screen(2);
             }
         }
         ui_mode = 11;

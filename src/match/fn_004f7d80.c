@@ -70,5 +70,5 @@ void store_window(int window, unsigned int handle)
     memcpy((int)(windows[window].controls), (int)&page_controls[0], 0x2f80);
     memcpy((int)(windows[window].field_2fdc), (int)&DAT_00692f30, 0x32);
     memcpy((int)(windows[window].text), (int)&page_text, 0x251c);
-    windows[window].field_552a = toolbar_pictures;
+    windows[window].toolbar_pictures = toolbar_pictures;
 }

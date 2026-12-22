@@ -6,7 +6,7 @@ extern int pressed_key;
 extern int active_control;
 int draw_control();
 
-void FUN_0044fa20(void)
+void page_key_up(void)
 {
     if (pressed_key != 0) {
         if (active_control != 0x270f) {

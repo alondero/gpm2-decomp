@@ -19,7 +19,7 @@ struct mode_record {
 extern struct mode_record DAT_006ac440;
 extern struct mode_record DAT_006b65f0[];
 
-void FUN_005270f0()
+void return_from_testing()
 {
     int pp;
 

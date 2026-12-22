@@ -16,7 +16,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
-int FUN_004497d0(unsigned int team, unsigned int seat, unsigned int x, unsigned int y, unsigned char param_5, int redraw);
+int draw_customise_seat(unsigned int team, unsigned int seat, unsigned int x, unsigned int y, unsigned char colour, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_customise_drivers_panel(void)
@@ -60,9 +60,9 @@ void draw_customise_drivers_panel(void)
         text_colour = 0xdc;
         draw_text(&team_names + (unsigned int)teams[row_2].name * 0x14,
             panel_x + 0x14, the_position, 0);
-        FUN_004497d0(row_2, 0, x1_3 + panel_x, the_position, 0xb, 0);
-        FUN_004497d0(row_2, 1, x2_3 + panel_x, the_position, 0xb, 0);
-        FUN_004497d0(row_2, 2, x3_3 + panel_x, the_position, 0xb, 0);
+        draw_customise_seat(row_2, 0, x1_3 + panel_x, the_position, 0xb, 0);
+        draw_customise_seat(row_2, 1, x2_3 + panel_x, the_position, 0xb, 0);
+        draw_customise_seat(row_2, 2, x3_3 + panel_x, the_position, 0xb, 0);
     }
     for (row_2 = 0; row_2 < 0xd; row_2 = row_2 + 1) {
         the_position = row_2 * 0x10 + 0x40 + panel_y;

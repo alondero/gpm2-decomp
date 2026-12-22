@@ -6,7 +6,7 @@ int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned in
 int format_money(char currency, char *text, char *prefix, unsigned int amount);
 int memchr();
 
-void FUN_004a6300(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y,
+void redraw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y,
     unsigned int width, unsigned int font)
 {
     struct {

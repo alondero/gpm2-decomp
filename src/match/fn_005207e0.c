@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-void FUN_005207e0(int car)
+void drop_passed_pit_lap(int car)
 {
     int i;
     unsigned int t;

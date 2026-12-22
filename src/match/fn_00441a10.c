@@ -9,7 +9,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_title(int param_1);
-int FUN_00441aa0(int param_1, int redraw);
+int draw_quality_rating_row(int row, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_quality_ratings_panel(void)
@@ -25,6 +25,6 @@ void draw_quality_ratings_panel(void)
     the_text = (int)&text_buffer;
     draw_text(the_text, 200, 0x4e, 0);
     for (i = 0; i < 10; i = i + 1) {
-        FUN_00441aa0(i, 0);
+        draw_quality_rating_row(i, 0);
     }
 }

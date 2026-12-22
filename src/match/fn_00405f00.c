@@ -41,7 +41,7 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     panel_controls[panel_control_count].flags = 0;
     local_14 = tiles - 2 << 5;
     tiles <<= 5;
-    panel_controls[panel_control_count].field_38 = panel_controls[panel_control_count].left + tiles;
+    panel_controls[panel_control_count].refresh_right = panel_controls[panel_control_count].left + tiles;
     if ((flags & 0x80) != 0) {
         x = 0x10;
     }
@@ -118,13 +118,13 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
             }
         }
     }
-    panel_controls[panel_control_count].field_14 = picture;
-    if (panel_controls[panel_control_count].field_14 != 0 && panel_controls[panel_control_count].type != -0x8000) {
+    panel_controls[panel_control_count].is_picture_button = picture;
+    if (panel_controls[panel_control_count].is_picture_button != 0 && panel_controls[panel_control_count].type != -0x8000) {
         tiles = 0x3c;
         local_2 = 0x2c;
     }
     if ((flags & 2) == 0) {
-        panel_controls[panel_control_count].field_38 = panel_controls[panel_control_count].left + tiles;
+        panel_controls[panel_control_count].refresh_right = panel_controls[panel_control_count].left + tiles;
     }
     panel_controls[panel_control_count].left = x + panel_x;
     panel_controls[panel_control_count].top = y + panel_y;
@@ -134,14 +134,14 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
         key = tolower(*(char *)(key_position * 1 + label - 1));
     }
     panel_controls[panel_control_count].key = key;
-    panel_controls[panel_control_count].field_30 = 0;
-    panel_controls[panel_control_count].field_34 = 0;
+    panel_controls[panel_control_count].underline_width = 0;
+    panel_controls[panel_control_count].underline_x = 0;
     local_1 = 0;
     if (label_2 != 0) {
         while (*(char *)(label_2) != 0) {
             if (--key_position == 0) {
-                panel_controls[panel_control_count].field_30 = label_letter_width(*(char *)(label_2)) - 1;
-                panel_controls[panel_control_count].field_34 = local_1;
+                panel_controls[panel_control_count].underline_width = label_letter_width(*(char *)(label_2)) - 1;
+                panel_controls[panel_control_count].underline_x = local_1;
             }
             this_label = label_2;
             label_2++;
@@ -171,21 +171,21 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
         panel_controls[panel_control_count].picture = 0;
         break;
     }
-    panel_controls[panel_control_count].field_14 = picture;
-    if (panel_controls[panel_control_count].field_14 != 0) {
+    panel_controls[panel_control_count].is_picture_button = picture;
+    if (panel_controls[panel_control_count].is_picture_button != 0) {
         if (panel_controls[panel_control_count].type == -0x8000) {
             panel_controls[panel_control_count].right = panel_controls[panel_control_count].left + 0x14;
             panel_controls[panel_control_count].bottom = panel_controls[panel_control_count].top + 0x14;
-            panel_controls[panel_control_count].field_38 = panel_controls[panel_control_count].left + 0x14;
+            panel_controls[panel_control_count].refresh_right = panel_controls[panel_control_count].left + 0x14;
         }
         else {
             panel_controls[panel_control_count].right = panel_controls[panel_control_count].left + 0x3c;
             panel_controls[panel_control_count].bottom = panel_controls[panel_control_count].top + 0x2c;
-            panel_controls[panel_control_count].field_38 = panel_controls[panel_control_count].left + 0x3c;
+            panel_controls[panel_control_count].refresh_right = panel_controls[panel_control_count].left + 0x3c;
         }
         panel_controls[panel_control_count].pressed_picture = picture - 1;
         panel_controls[panel_control_count].picture = picture;
-        panel_controls[panel_control_count].field_14 = 1;
+        panel_controls[panel_control_count].is_picture_button = 1;
     }
     strcpy((int)(panel_text + panel_control_count * 0x32), label);
     panel_control_count++;

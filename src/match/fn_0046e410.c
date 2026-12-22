@@ -7,7 +7,7 @@
 extern unsigned char newest_legal_part;
 extern unsigned char DAT_0069f16c;
 
-int FUN_0046e410(int team, int param_2)
+int cheapest_part(int team, int param_2)
 {
     int this_part;
     int this_best;

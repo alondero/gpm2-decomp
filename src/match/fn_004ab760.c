@@ -7,7 +7,7 @@ typedef struct {
 
 extern Team4ab760 DAT_0069eb30[];
 
-int FUN_004ab760()
+int count_computer_teams()
 {
     int count;
     int i;

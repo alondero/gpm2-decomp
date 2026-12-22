@@ -7,7 +7,7 @@
 
 extern unsigned int network_player;
 extern unsigned int network_mode;
-extern unsigned int DAT_00651108;
+extern unsigned int race_buttons_held;
 extern unsigned char DAT_00651b80;
 extern unsigned int DAT_0066d1a8;
 extern short race_view_on;
@@ -27,7 +27,7 @@ void draw_race_buttons(unsigned int param_1, int redraw)
         return;
         goto LAB_0048242e;
     }
-    if (DAT_00651108 != 0) {
+    if (race_buttons_held != 0) {
         DAT_0066d1a8 = 1;
         return;
     }

@@ -5,7 +5,7 @@
 
 extern char ui_mode;
 
-unsigned int FUN_004731c0(int control, int param_2)
+unsigned int control_is_on(int control, int param_2)
 {
     int picture;
 

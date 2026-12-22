@@ -14,7 +14,7 @@ extern char next_legal_part;
 extern short minimum_weight;
 extern short banned_driver_aids;
 extern short next_banned_driver_aids;
-extern int DAT_0069cf08;
+extern int changed_rules;
 extern char DAT_0069eb5a;
 extern char DAT_0069eccc;
 extern char DAT_0069f050;
@@ -30,9 +30,9 @@ int close_panel(unsigned char flags);
 int refresh_panel(void);
 unsigned int change_cash(int team, int amount);
 int draw_team_bar(int redraw);
-int FUN_0040fbc0(void);
+int set_cheat_mode_label(void);
 int draw_cheat_panel(void);
-int play_speech(int tune, int param_2);
+int play_speech(int tune, int number);
 unsigned int replace_removed_part(int team, int component);
 int newest_part(int team, int component);
 
@@ -85,7 +85,7 @@ void cheat_panel_action(void)
         minimum_weight = 0;
         banned_driver_aids = 0;
         next_banned_driver_aids = banned_driver_aids;
-        DAT_0069cf08 = 0;
+        changed_rules = 0;
         break;
     case 6:
         change_cash((int)player_team, 5000000);
@@ -125,7 +125,7 @@ void cheat_panel_action(void)
         break;
     case 10:
         cheats_on = 1 - (unsigned char)cheats_on;
-        FUN_0040fbc0();
+        set_cheat_mode_label();
         draw_panel_control(10, 0);
     default:
         break;

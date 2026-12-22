@@ -24,7 +24,7 @@ int loan_amount_panel_action(void);
 int largest_loan(void);
 int sprintf();
 
-void show_loan_amount_panel(int param_1)
+void show_loan_amount_panel(int choice)
 {
     char *this_slot0;
     char *this_slot1;
@@ -34,8 +34,8 @@ void show_loan_amount_panel(int param_1)
     char *this_slot5;
     char this_text [80];
 
-    page_choice_1 = param_1;
-    if (param_1 == 1) {
+    page_choice_1 = choice;
+    if (choice == 1) {
         LoadStringA(app_instance, 0x2430, &text_buffer, 0xff);
         this_slot0 = &text_buffer;
         open_panel(this_slot0, 0x118, 0xb4, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
@@ -47,7 +47,7 @@ void show_loan_amount_panel(int param_1)
     }
     panel_y = 0x82;
     panel_x = panel_y;
-    if (param_1 == 1) {
+    if (choice == 1) {
         LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
         this_slot2 = &text_buffer;
         add_panel_control(0, this_slot2, 0, 0, 2, 0x6f, 1, 0, 0x4100);
@@ -63,7 +63,7 @@ void show_loan_amount_panel(int param_1)
         this_slot5 = &text_buffer;
         add_panel_control(0, this_slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
     }
-    if (param_1 == 1) {
+    if (choice == 1) {
         sprintf(this_text, &DAT_00717dc0, largest_loan());
         add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, this_text, 0);
     }

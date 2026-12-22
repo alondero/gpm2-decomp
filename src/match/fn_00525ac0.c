@@ -4,7 +4,7 @@
 extern int page_choice_1;
 int request_race_list_page();
 
-void FUN_00525ac0()
+void open_live_results()
 {
     page_choice_1 = 10;
     request_race_list_page();

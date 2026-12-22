@@ -13,7 +13,7 @@ extern int current_window;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-void FUN_004f8570(void)
+void show_whole_window(void)
 {
     HWND hWnd;
     RECT the_rect;

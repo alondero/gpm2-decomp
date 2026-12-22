@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-int FUN_00522e30();
+int insert_result();
 
 int add_race_time(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap, int param_8)
 {
@@ -17,5 +17,5 @@ int add_race_time(int times, int car, int race_hours, int race_minutes, int race
     buffer[5] = race_seconds;
     buffer[6] = race_fraction;
     buffer[7] = lap;
-    return FUN_00522e30(times, buffer);
+    return insert_result(times, buffer);
 }

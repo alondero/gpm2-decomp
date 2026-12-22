@@ -13,7 +13,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int fill_area(int x, int y, int width, int height, int colour);
 int find_driver(unsigned int team, unsigned int seat);
-int FUN_004a1580(void);
+int draw_lap_time_bar(void);
 int sprintf();
 
 void draw_race_name_bar(void)
@@ -31,6 +31,6 @@ void draw_race_name_bar(void)
         sprintf(text, &DAT_00718a48, driver_name(driver));
         draw_text(text, 0x1c, 5, 0);
         draw_text(&team_names + (unsigned int)teams[race_team].name * 0x14, 0xa8, 5, 0);
-        FUN_004a1580();
+        draw_lap_time_bar();
     }
 }

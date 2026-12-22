@@ -7,7 +7,7 @@
 extern short player_team;
 extern int rand();
 
-int FUN_0052fd50(int driver, int param_2, int fuel_to_add)
+int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
 {
 #pragma pack(push, 1)
     struct {
@@ -24,7 +24,7 @@ int FUN_0052fd50(int driver, int param_2, int fuel_to_add)
     _f.roll_2 = 0;
     _f.roll_4 = 0;
     _f.roll_3 = 0;
-    if (param_2 != 0) {
+    if (change_tyres != 0) {
         _f.roll_2 = rand() * 0x3e8 / 0x7fff + 0xfa0;
     }
     if (fuel_to_add != 0) {
@@ -40,7 +40,7 @@ int FUN_0052fd50(int driver, int param_2, int fuel_to_add)
         _f.roll_3 = rand() * 3 / 0x7fff + 1;
         switch (_f.roll_3) {
         case 1:
-            if (param_2 != 0) {
+            if (change_tyres != 0) {
                 _f.local_14 += rand() * 0xbb8 / 0x7fff + 0xbb8;
             }
             else {

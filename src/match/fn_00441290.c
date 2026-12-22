@@ -16,7 +16,7 @@ int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00441290(int team, int redraw)
+void draw_swap_team_row(int team, int redraw)
 {
     int x;
     int y;

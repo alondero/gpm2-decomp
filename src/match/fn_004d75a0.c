@@ -25,8 +25,8 @@ int icon_bar_action(void);
 int leave_office_pages(void);
 int show_mail_list_page(void);
 int show_mail_message_page(void);
-int FUN_004de500(int team, int kind);
-int FUN_004de580(int team, int param_2, int param_3, int param_4);
+int count_mail_of_kind(int team, int kind);
+int next_mail_of_kind(int team, int kind, int start, int step);
 
 void mail_list_page_action(void)
 {
@@ -68,7 +68,7 @@ void mail_list_page_action(void)
         }
         else {
             page_choice_1 = active_control - 2;
-            page_choice_2 = FUN_004de500((int)player_team, page_choice_1);
+            page_choice_2 = count_mail_of_kind((int)player_team, page_choice_1);
             if (page_choice_2 == 0) {
                 LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
                 the_title = (int)&title_buffer;
@@ -77,7 +77,7 @@ void mail_list_page_action(void)
                 show_message(main_window, the_text, the_title, 0x30);
             }
             else {
-                page_choice_3 = FUN_004de580((int)player_team, page_choice_1, 0xffffffff, 1);
+                page_choice_3 = next_mail_of_kind((int)player_team, page_choice_1, 0xffffffff, 1);
                 show_mail_message_page();
             }
         }

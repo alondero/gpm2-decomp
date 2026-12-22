@@ -1,24 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00481710.
 
-extern unsigned char DAT_006510e0;
-extern unsigned char DAT_0067dbcc;
+extern unsigned char pit_queue;
+extern unsigned char pit_queue_count;
 
-void FUN_00481710(unsigned int param_1)
+void remove_from_pit_queue(unsigned int param_1)
 {
     int i;
     int count;
 
     count = 0;
-    if (DAT_0067dbcc == 0) {
+    if (pit_queue_count == 0) {
     }
     else {
-        for (i = 0; i < (int)(unsigned int)DAT_0067dbcc; i = i + 1) {
+        for (i = 0; i < (int)(unsigned int)pit_queue_count; i = i + 1) {
             if (i != param_1) {
-                (&DAT_006510e0)[count] = (&DAT_006510e0)[i];
+                (&pit_queue)[count] = (&pit_queue)[i];
                 count = count + 1;
             }
         }
-        --DAT_0067dbcc;
+        --pit_queue_count;
     }
 }

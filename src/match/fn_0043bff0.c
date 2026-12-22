@@ -12,7 +12,7 @@ extern int app_instance;
 extern short _DAT_00716256;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
-int FUN_0043c0e0(int param_1, int redraw);
+int draw_team_selection_row(int row, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 int sprintf();
 
@@ -33,6 +33,6 @@ void draw_team_selection_panel(void)
     sprintf(text, format_2, title);
     draw_panel_text(text, 0x14, 0x10e, 0, 0xdc);
     for (; h < 0xd; h = h + 1) {
-        FUN_0043c0e0(h, 0);
+        draw_team_selection_row(h, 0);
     }
 }

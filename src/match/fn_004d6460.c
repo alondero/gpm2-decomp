@@ -6,7 +6,7 @@
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_004d6460(int player, int redraw)
+void restore_tag_player(int player, int redraw)
 {
     restore_area(tag_players[player].x,
         tag_players[player].y, 0x10, 0x10);

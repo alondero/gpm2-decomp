@@ -3,7 +3,7 @@
 
 extern int chat_window;
 
-int FUN_005051e0()
+int chat_window_is_open()
 {
     if (chat_window != 0) {
         return 1;

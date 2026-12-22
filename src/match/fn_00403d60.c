@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00403d60.
 
-int FUN_00403e30(char);
+int big_font_letter_width(char);
 int label_letter_width(char);
-int FUN_00404530(char);
-int FUN_00404890(char);
-int FUN_00404ba0(char);
+int title_font_letter_width(char);
+int menu_font_letter_width(char);
+int panel_font_letter_width(char);
 
 int letter_width(char letter, int font)
 {
@@ -14,21 +14,21 @@ int letter_width(char letter, int font)
     width = 0;
     switch (font) {
     case 7:
-        width += FUN_00404890(letter);
+        width += menu_font_letter_width(letter);
         break;
     case 4:
         width++;
     case 2:
     case 5:
     case 6:
-        width += FUN_00404530(letter);
+        width += title_font_letter_width(letter);
         break;
     case 9:
     case 10:
-        width += FUN_00403e30(letter);
+        width += big_font_letter_width(letter);
         break;
     case 8:
-        width += FUN_00404ba0(letter);
+        width += panel_font_letter_width(letter);
         break;
     case 3:
     default:

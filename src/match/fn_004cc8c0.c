@@ -20,7 +20,7 @@ extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned char * driver_name(int driver);
-int FUN_00427580(int driver, int other_driver);
+int swap_driver_records(int driver, int other_driver);
 unsigned char * next_contract(int team, int role);
 unsigned int driver_has_next_contract(unsigned int driver);
 int find_driver(unsigned int team, unsigned int seat);
@@ -29,7 +29,7 @@ unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int rand();
 int sprintf();
 
-void FUN_004cc8c0(int team, int other_team)
+void fill_empty_seats(int team, int other_team)
 {
     int the_caption_string;
     int the_format_string;
@@ -58,7 +58,7 @@ void FUN_004cc8c0(int team, int other_team)
                         slot_9 = slot_9 + 1;
                     }
                     if (slot_9 >= 0x4e) {
-                        slot_9 = (int)(char)FUN_00427580(0xffffffff, slot_9);
+                        slot_9 = (int)(char)swap_driver_records(0xffffffff, slot_9);
                     }
                     else {
                         record_8 = &drivers[slot_9];

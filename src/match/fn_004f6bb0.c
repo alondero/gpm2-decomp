@@ -11,12 +11,12 @@ extern int current_window;
 extern int draw_race_name_bar();
 extern int find_window();
 extern int redraw_whole_window();
-extern int FUN_004f7070();
+extern int draw_car_on_course();
 extern int push_window();
 extern int pop_window();
 extern int send_race_action();
 
-void FUN_004f6bb0(int car, int param_2)
+void update_course_window(int car, int redraw)
 {
     int local_8;
     int the_window;
@@ -27,8 +27,8 @@ void FUN_004f6bb0(int car, int param_2)
     if (the_window != -1) {
         push_window(the_window);
         if (windows[current_window].in_use != 0 && windows[current_window].handle != 0) {
-            FUN_004f7070(car, param_2, 1);
-            if (param_2 == 0) {
+            draw_car_on_course(car, redraw, 1);
+            if (redraw == 0) {
                 draw_race_name_bar();
                 redraw_whole_window();
             }

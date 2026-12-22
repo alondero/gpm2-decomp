@@ -13,7 +13,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_page_background(char background);
 int draw_chosen_circuit(int redraw);
-int FUN_00443bd0(int param_1, int redraw);
+int draw_calendar_row(int row, int redraw);
 int draw_box(int x, int y, int width, int height, int style);
 char * trim_name(char *name, char *trimmed);
 
@@ -43,7 +43,7 @@ void draw_race_calendar_page(void)
         draw_centred_text(buf_2, i + 0x22, j + 0x46, 0);
     }
     for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 2 - 1) {
-        FUN_00443bd0(the_counter, 0);
+        draw_calendar_row(the_counter, 0);
     }
     draw_chosen_circuit(1);
 }

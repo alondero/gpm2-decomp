@@ -5,7 +5,7 @@
 
 int find_driver(unsigned int team, unsigned int seat);
 
-unsigned int FUN_004ce1c0(int driver)
+unsigned int driver_can_be_replaced(int driver)
 {
     int team;
     int the_driver_number;

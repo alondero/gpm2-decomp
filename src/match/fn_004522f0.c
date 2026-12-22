@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004522f0(int team, unsigned int engine)
+int team_has_engine(int team, unsigned int engine)
 {
     int local_4;
 

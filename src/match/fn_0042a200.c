@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x0042a200.
 
 extern int DAT_00715ca4;
-int FUN_0042a090();
+int show_test_page();
 
-void FUN_0042a200()
+void show_next_test_page()
 {
-    FUN_0042a090();
+    show_test_page();
     DAT_00715ca4++;
 }

@@ -6,7 +6,7 @@
 extern unsigned char event_count;
 extern int events_to_run;
 
-void FUN_004cbc60(int buffer)
+void receive_event(int buffer)
 {
     events[event_count] = *(struct event *)buffer;
     events_to_run++;

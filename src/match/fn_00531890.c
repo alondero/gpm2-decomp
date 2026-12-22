@@ -11,7 +11,7 @@ unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int send_fast_packet(unsigned int type, void *data, size_t size, int param_4);
 int car_is_running(int car);
 
-void FUN_00531890(int param_1, unsigned int target)
+void send_car_places(int kind, unsigned int target)
 {
     struct {
         unsigned int loop;
@@ -23,11 +23,11 @@ void FUN_00531890(int param_1, unsigned int target)
 
     frame.out = frame.payload;
     frame.count = 0;
-    if (param_1 == 2) {
+    if (kind == 2) {
         frame.type = 1;
     }
     else {
-        frame.type = (unsigned char)param_1;
+        frame.type = (unsigned char)kind;
     }
     for (frame.loop = 0; (int)frame.loop < 0x27; frame.loop = frame.loop + 1) {
         if ((((car_is_running(frame.loop) != 0) &&
@@ -54,7 +54,7 @@ void FUN_00531890(int param_1, unsigned int target)
     if ((network_mode == 99) || (network_mode == 1)) {
         send_fast_packet(0x4c, &frame.count, (int)frame.out - (int)&frame.count, 1);
     }
-    else if (param_1 == 2) {
+    else if (kind == 2) {
         send_packet(0x8a, 0, target, 0, &frame.count, (int)frame.out - (int)&frame.count);
     }
     else {

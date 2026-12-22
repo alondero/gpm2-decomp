@@ -10,7 +10,7 @@ extern char draw_externals_page[];
 extern char draw_driver_aids_page[];
 extern char draw_car_setup_page[];
 extern char draw_start_lights_page[];
-extern char DAT_0050b920[];
+extern char light_next_start_light[];
 extern int network_player;
 extern short focus_car;
 extern short leader_lap;
@@ -38,25 +38,25 @@ extern int part_name();
 extern int fit_part();
 extern int work_out_performance();
 extern int fill_setup_fields();
-extern int FUN_0046d0f0();
+extern int unpack_car_setup();
 extern int open_race_page();
 extern int refresh_weather_button();
 extern int draw_race_buttons();
 extern int update_race_panel();
-extern int FUN_00484bc0();
+extern int set_pit_lap_fields();
 extern int stop_race_clock();
-extern int FUN_004a4af0();
+extern int draw_race_phases();
 extern int redraw_window();
 extern int find_window();
 extern int store_window();
-extern int FUN_0050a390();
-extern int FUN_00513300();
-extern int FUN_0052e2d0();
-extern int FUN_0052e550();
+extern int cull_waiting_packets();
+extern int send_pit_stops();
+extern int send_lap_times();
+extern int add_two_cars_message();
 extern int report_incident();
-extern int FUN_00533bf0();
+extern int send_view_5();
 
-void FUN_00532e50(int buffer)
+void run_race_action(int buffer)
 {
     int this_other_team;
     char other_part_l[4];
@@ -89,7 +89,7 @@ void FUN_00532e50(int buffer)
             buffer += 4;
             return;
         case 1:
-            cars[car_4].field_06e = *(int *)(buffer);
+            cars[car_4].pace = *(int *)(buffer);
             buffer += 4;
             return;
         case 0x69:
@@ -114,7 +114,7 @@ void FUN_00532e50(int buffer)
         case 0x74:
             cars[*(int *)(buffer)].pit_request = 0;
             if (focus_car == *(int *)(buffer)) {
-                FUN_00484bc0(focus_car);
+                set_pit_lap_fields(focus_car);
                 update_race_panel(0x80, 1);
                 store_window(0, main_window);
             }
@@ -122,7 +122,7 @@ void FUN_00532e50(int buffer)
         case 4:
             cars[car_4].orders = *(char *)(buffer);
             buffer += 4;
-            cars[car_4].field_06e = *(int *)(buffer);
+            cars[car_4].pace = *(int *)(buffer);
             buffer += 4;
             cars[car_4].fuel_mix = *(int *)(buffer);
             buffer += 4;
@@ -222,7 +222,7 @@ void FUN_00532e50(int buffer)
             session_type = *(char *)(buffer);
             buffer += 4;
             if (local_14 == 0x72 && page_choice_1 == 0) {
-                FUN_004a4af0(1);
+                draw_race_phases(1);
             }
             return;
         case 7:
@@ -232,7 +232,7 @@ void FUN_00532e50(int buffer)
             seat_6 = *(int *)(this_buffer);
             this_buffer += 4;
             this_part = (int)(chassis[local_9][seat_6].part);
-            FUN_0046d0f0(this_buffer);
+            unpack_car_setup(this_buffer);
             if (page_draw == (int)draw_car_setup_page && local_9 == page_choice_1 && seat_6 == page_choice_2) {
                 fill_setup_fields();
                 show_page(0);
@@ -245,8 +245,8 @@ void FUN_00532e50(int buffer)
             return;
         case 0xa:
             stop_race_clock();
-            FUN_00533bf0(cars[car_4].team);
-            FUN_00513300(cars[car_4].team, cars[car_4].seat, 1);
+            send_view_5(cars[car_4].team);
+            send_pit_stops(cars[car_4].team, cars[car_4].seat, 1);
             return;
         case 0xb:
             cars[car_4].pit_lap[0] = *(char *)(buffer);
@@ -293,7 +293,7 @@ void FUN_00532e50(int buffer)
             buffer += 4;
             other_car_6 = *(int *)(buffer);
             buffer += 4;
-            FUN_0052e550(car_4, local_9, other_car_6);
+            add_two_cars_message(car_4, local_9, other_car_6);
             return;
         case 0x6e:
             local_9 = *(int *)(buffer);
@@ -309,7 +309,7 @@ void FUN_00532e50(int buffer)
             buffer += 4;
             *(char *)(DAT_0064604f + local_9) = *(unsigned char *)(DAT_0064604f + local_9) | 1 << (char)other_car_6;
             if (local_9 == 0 && network_player == 0) {
-                FUN_0052e2d0();
+                send_lap_times();
             }
             return;
         case 0xe:
@@ -319,14 +319,14 @@ void FUN_00532e50(int buffer)
             buffer += 4;
             *(char *)(DAT_0064604f + local_9) = *(unsigned char *)(DAT_0064604f + local_9) & ~(1 << (char)other_car_6);
             if (local_9 == 0) {
-                FUN_0050a390();
+                cull_waiting_packets();
             }
             return;
         case 0xf:
             *(char *)(player_focus_cars + *(int *)(buffer)) = (char)car_4;
             return;
         case 0x73:
-            start_page_timer((int)DAT_0050b920, 8);
+            start_page_timer((int)light_next_start_light, 8);
             return;
         }
     }

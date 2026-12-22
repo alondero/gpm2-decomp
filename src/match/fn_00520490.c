@@ -5,7 +5,7 @@
 
 extern unsigned int DAT_00638ba8;
 
-void FUN_00520490(unsigned int faster, int car)
+void compare_lap_zones(unsigned int faster, int car)
 {
     int this_aiStack_2c[5];
     int aiStack_18[5];

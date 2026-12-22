@@ -3,20 +3,20 @@
 
 #include "car.h"
 
-extern unsigned char DAT_006510e0;
-int FUN_004816f0(void);
-int FUN_00481710(int param_1);
+extern unsigned char pit_queue;
+int pit_queue_length(void);
+int remove_from_pit_queue(int param_1);
 int show_pit_stops(int team, unsigned int seat, unsigned int param_3);
-int FUN_005166c0(void);
+int enter_race(void);
 
-void FUN_00481790(void)
+void show_next_pit_stop(void)
 {
-    if (FUN_004816f0() != 0) {
-        show_pit_stops((int)cars[(unsigned int)(&DAT_006510e0)[0]].team,
-            cars[(unsigned int)DAT_006510e0].seat, 1);
-        FUN_00481710(0);
+    if (pit_queue_length() != 0) {
+        show_pit_stops((int)cars[(unsigned int)(&pit_queue)[0]].team,
+            cars[(unsigned int)pit_queue].seat, 1);
+        remove_from_pit_queue(0);
     }
     else {
-        FUN_005166c0();
+        enter_race();
     }
 }

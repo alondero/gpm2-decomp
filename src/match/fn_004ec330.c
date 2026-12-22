@@ -14,18 +14,18 @@ int show_page();
 int play_music();
 int draw_drivers_roll_page();
 int drivers_roll_page_action();
-int FUN_004ec420();
-int FUN_004ec540();
+int sort_drivers_by_points();
+int scroll_drivers_roll();
 
 void show_drivers_roll_page()
 {
     play_music(0x22, 0);
-    FUN_004ec420();
+    sort_drivers_by_points();
     roll_row = 0;
     roll_y = 350;
     open_page(draw_drivers_roll_page, drivers_roll_page_action, no_key_action);
     add_control(2, &DAT_0071b16c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     show_page(0);
     load_file("resulcar.edy", graphics_buffer, 0xf230);
-    start_page_timer(FUN_004ec540, 0xf);
+    start_page_timer(scroll_drivers_roll, 0xf);
 }

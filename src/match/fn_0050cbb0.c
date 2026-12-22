@@ -5,7 +5,7 @@
 
 int rand();
 
-void FUN_0050cbb0(int car)
+void wear_in_tyres(int car)
 {
     int tyres;
 

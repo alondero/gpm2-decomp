@@ -7,11 +7,11 @@ extern unsigned char DAT_00715084;
 void run_delayed_call();
 void run_page_timer();
 void count_minute();
-void FUN_00450650();
-void FUN_004506e0();
-void FUN_00451410();
-void FUN_004b33f0();
-void FUN_004ee1b0();
+void speed_up_control_repeat();
+void repeat_control();
+void show_icon_label();
+void count_down_to_music();
+void movie_step();
 void FUN_00504870();
 void poll_link_messages();
 
@@ -23,13 +23,13 @@ void run_timer(int timer)
         DAT_00715084 = 1;
     }
     if (timer == 0xb) {
-        FUN_004506e0();
+        repeat_control();
     } else if (timer == 10) {
-        FUN_00450650();
+        speed_up_control_repeat();
     } else if (timer == 3) {
         run_delayed_call();
     } else if (timer == 0x47) {
-        FUN_004b33f0();
+        count_down_to_music();
     } else if (timer == 1) {
         switch (ui_mode) {
         case 0xb:
@@ -50,9 +50,9 @@ void run_timer(int timer)
     } else if (timer == 6) {
         count_minute();
     } else if (timer == 0x1f) {
-        FUN_004ee1b0();
+        movie_step();
     } else if (timer == 0xc) {
-        FUN_00451410();
+        show_icon_label();
     } else if (timer == 0x1e) {
         FUN_00504870();
     } else if (timer == 0x11) {

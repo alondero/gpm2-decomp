@@ -7,9 +7,9 @@ extern int page_choice_1;
 extern char icon_bar_icons[];
 extern char DAT_006b4757;
 extern int DAT_006ba648;
-extern char DAT_006ba680[];
+extern char toolbar_choices[];
 extern char DAT_006ba681[];
-extern unsigned char DAT_006ba6f1;
+extern unsigned char icons_on_toolbar;
 extern int mouse_y;
 extern char text_buffer[];
 extern char title_buffer[];
@@ -22,8 +22,8 @@ extern char DAT_007159b4[];
 extern int active_control;
 extern int load_file();
 extern int show_main_page();
-extern int FUN_0040eec0();
-extern int FUN_0040f060();
+extern int draw_toolbar_icon_row();
+extern int move_toolbar_icon();
 extern int show_message();
 extern int show_page_busy();
 extern int draw_control();
@@ -63,12 +63,12 @@ void toolbar_options_page_action(void)
         return;
     case 0xb:
         load_file((int)DAT_007159b4, (int)_f.buffer, 0x76);
-        DAT_006ba6f1 = 0;
+        icons_on_toolbar = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
             *(char *)(DAT_006ba681 + _f.i * 2) = 0;
         }
         memset((int)_f.buffer_2, 0, 0x30);
-        DAT_006ba6f1 = 0;
+        icons_on_toolbar = 0;
         _f.count_2 = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
             if (*(unsigned char *)(_f.buffer_2 + _f.i) == 0) {
@@ -85,9 +85,9 @@ void toolbar_options_page_action(void)
             return;
         }
         if (page_choice_1 > 0) {
-            FUN_0040f060(-1);
-            FUN_0040eec0(page_choice_1, 1);
-            FUN_0040eec0(page_choice_1 + 1, 1);
+            move_toolbar_icon(-1);
+            draw_toolbar_icon_row(page_choice_1, 1);
+            draw_toolbar_icon_row(page_choice_1 + 1, 1);
             _f.i = page_controls[page_choice_1 + 11].pressed_picture;
             page_controls[page_choice_1 + 11].pressed_picture = page_controls[page_choice_1 + 10].pressed_picture;
             page_controls[page_choice_1 + 10].pressed_picture = _f.i;
@@ -103,9 +103,9 @@ void toolbar_options_page_action(void)
             return;
         }
         if (page_choice_1 < 0x29) {
-            FUN_0040f060(1);
-            FUN_0040eec0(page_choice_1, 1);
-            FUN_0040eec0(page_choice_1 - 1, 1);
+            move_toolbar_icon(1);
+            draw_toolbar_icon_row(page_choice_1, 1);
+            draw_toolbar_icon_row(page_choice_1 - 1, 1);
             _f.i = page_controls[page_choice_1 + 10].pressed_picture;
             page_controls[page_choice_1 + 10].pressed_picture = page_controls[page_choice_1 + 9].pressed_picture;
             page_controls[page_choice_1 + 9].pressed_picture = _f.i;
@@ -120,7 +120,7 @@ void toolbar_options_page_action(void)
         _f.count = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
             if (*(unsigned char *)(DAT_006ba681 + _f.i * 2) != 0) {
-                *(char *)(icon_bar_icons + _f.count) = *(char *)(DAT_006ba680 + _f.i * 2);
+                *(char *)(icon_bar_icons + _f.count) = *(char *)(toolbar_choices + _f.i * 2);
                 _f.count++;
             }
         }
@@ -136,9 +136,9 @@ void toolbar_options_page_action(void)
         if (_f.count < 0x2a && _f.count != page_choice_1) {
             _f.i = page_choice_1;
             page_choice_1 = -1;
-            FUN_0040eec0(_f.i, 1);
+            draw_toolbar_icon_row(_f.i, 1);
             page_choice_1 = _f.count;
-            FUN_0040eec0(page_choice_1, 1);
+            draw_toolbar_icon_row(page_choice_1, 1);
         }
         return;
     case 5:
@@ -146,14 +146,14 @@ void toolbar_options_page_action(void)
         if (_f.count < 0x2a) {
             if (*(unsigned char *)(DAT_006ba681 + _f.count * 2) != 0) {
                 *(char *)(DAT_006ba681 + _f.count * 2) = *(unsigned char *)(DAT_006ba681 + _f.count * 2) ^ 1;
-                DAT_006ba6f1--;
+                icons_on_toolbar--;
                 toggle_control(active_control, 0);
                 draw_control(active_control, 0);
             }
             else {
-                if (DAT_006ba6f1 < 0xa) {
+                if (icons_on_toolbar < 0xa) {
                     *(char *)(DAT_006ba681 + _f.count * 2) = *(unsigned char *)(DAT_006ba681 + _f.count * 2) ^ 1;
-                    DAT_006ba6f1++;
+                    icons_on_toolbar++;
                     toggle_control(active_control, 0);
                     draw_control(active_control, 0);
                 }

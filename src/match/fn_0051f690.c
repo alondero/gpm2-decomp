@@ -10,7 +10,7 @@ extern unsigned char *DAT_00638ba8;
 extern unsigned short grid_slots[];
 void put_car_in_pit();
 
-void FUN_0051f690(void)
+void return_stalled_car(void)
 {
     int car;
     int jj;

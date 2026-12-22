@@ -16,7 +16,7 @@ int load_team_drivers_page(void);
 int show_injured_drivers_page(void);
 int show_staff_page(void);
 
-void FUN_00412a50(unsigned int icon)
+void open_personnel_page(unsigned int icon)
 {
     text_colour = 0xb;
     control_pictures = page_button_pictures;

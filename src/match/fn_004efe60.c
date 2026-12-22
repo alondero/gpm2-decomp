@@ -15,14 +15,14 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 unsigned char * money_text(unsigned int amount);
 int sprintf();
 
-int FUN_004efe60(int team, int param_2)
+int can_afford_spares(int team, int supplier)
 {
     int the_address1;
     char this_text[200];
     unsigned int the_cost;
     int the_address2;
 
-    the_cost = parts_suppliers[param_2].quality;
+    the_cost = parts_suppliers[supplier].quality;
     the_cost = the_cost * 1000000;
     if (teams[team].cash >= the_cost) {
         return 1;

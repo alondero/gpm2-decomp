@@ -4,7 +4,7 @@
 extern int main_window;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_004ed4c0()
+void stop_movie_timer()
 {
     KillTimer(main_window, 0x1f);
 }

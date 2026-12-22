@@ -6,14 +6,14 @@
 extern int network_mode;
 int send_packet();
 
-void FUN_0046f100(int team, int param_2)
+void send_tyre_pressure(int team, int seat)
 {
     int data[3];
 
     if (network_mode != 0) {
         data[0] = team;
-        data[1] = param_2;
-        data[2] = *(short *)((char *)&chassis[team][0].tyre_pressure + param_2 * 144);
+        data[1] = seat;
+        data[2] = *(short *)((char *)&chassis[team][0].tyre_pressure + seat * 144);
         send_packet(0x6c, 0, 0xfe, 0, data, 0xc);
     }
 }

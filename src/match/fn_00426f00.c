@@ -6,7 +6,7 @@
 extern unsigned int sponsor_order;
 extern unsigned int DAT_006b7434;
 
-void FUN_00426f00(void)
+void find_largest_bonuses(void)
 {
     int driver;
 

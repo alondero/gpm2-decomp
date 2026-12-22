@@ -7,7 +7,7 @@ extern int panel_handler;
 extern int page_handler;
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
-void FUN_004505d0()
+void start_control_repeat()
 {
     SetTimer(main_window, 0xa, 0x1f4, 0);
     if (ui_mode == 0xa) {

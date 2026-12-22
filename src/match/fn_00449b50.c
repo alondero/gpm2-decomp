@@ -13,7 +13,7 @@ int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00449b50(int param_1, int redraw)
+void draw_difficulty_row(int param_1, int redraw)
 {
     int title;
 

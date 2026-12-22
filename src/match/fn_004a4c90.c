@@ -25,7 +25,7 @@ int toggle_control(int control, int style);
 int show_banned_teams_page(void);
 int show_diary_page(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int send_race_action(int param_1, int car, int action, int param_4, int param_5);
+int send_race_action(int to_one, int car, int action, int param_4, int param_5);
 
 void race_announcement_page_action(void)
 {

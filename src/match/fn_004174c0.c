@@ -31,7 +31,7 @@ int restore_area(int x, int y, int width, int height);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
-void FUN_004174c0(int param_1)
+void draw_replaced_driver(int flags)
 {
     int c_f8_4;
     int c_f4_4;
@@ -141,7 +141,7 @@ void FUN_004174c0(int param_1)
             load_helmet(driver_j);
             draw_picture(0, 0xed, 0x38, 0x40, 0x40, scratch_buffer);
         }
-        if ((param_1 & 4) == 0) {
+        if ((flags & 4) == 0) {
             refresh_area(0x154, 0x37, 0x118, 0xe1);
         }
     }

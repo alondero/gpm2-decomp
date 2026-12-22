@@ -22,7 +22,7 @@ extern int active_control;
 extern int close_panel();
 extern int shade_area();
 extern int show_customise_game_panel();
-extern int FUN_00440850();
+extern int draw_customise_engine_row();
 extern int show_swap_team_panel();
 extern int next_panel_text_field();
 extern int save_or_load();
@@ -100,7 +100,7 @@ void customise_engine_panel_action(void)
             person_2 <<= 1;
             person_2 += local_8;
             shade_area(panel_controls[person_2].left + 0x14, panel_controls[person_2].top, 0x50, 0x14, 0x400);
-            FUN_00440850((person_2 - local_8) / 2, 1);
+            draw_customise_engine_row((person_2 - local_8) / 2, 1);
         }
         else {
             if (page_choice_2 == 5) {

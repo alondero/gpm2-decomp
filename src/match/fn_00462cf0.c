@@ -15,7 +15,7 @@ extern int active_control;
 int advance_game(char key);
 int icon_bar_action(void);
 int leave_car_pages(void);
-int FUN_00462c10(int redraw);
+int draw_designers_split(int redraw);
 
 void car_design_page_action(void)
 {
@@ -36,20 +36,20 @@ void car_design_page_action(void)
             (*this_line_share)--;
             unsaved_changes = 1;
         }
-        FUN_00462c10(1);
+        draw_designers_split(1);
         break;
     case 3:
         if (*this_line_share < 100) {
             (*this_line_share)++;
             unsaved_changes = 1;
         }
-        FUN_00462c10(1);
+        draw_designers_split(1);
         break;
     case 4:
         pp = mouse_x - 0x14;
         *this_line_share = 100 - max(0, min(pp, 100));
         unsaved_changes = 1;
-        FUN_00462c10(1);
+        draw_designers_split(1);
         break;
     default:
         if (ui_mode == '\n') {

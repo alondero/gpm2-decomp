@@ -1,12 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052abb0.
 
+#include "lap.h"
 #include "car.h"
 
-extern char DAT_0066e540[];
-extern char DAT_0066e544[];
-extern char DAT_0066e546[];
-extern char DAT_0066e548[];
 extern int page_choice_1;
 extern char text_buffer[];
 extern char text_colour;
@@ -85,7 +82,7 @@ void draw_lap_times_page(void)
     _f.local_70 = 0x14;
     _f.car = page_choice_1;
     _f.local_54 = -1;
-    _f.local_80 = (int)(DAT_0066e540 + _f.car * 0x438);
+    _f.local_80 = (int)(lap_times[_f.car]);
     _f.local_50 = 0;
     _f.count_3 = 0;
     _f.count_4 = 0;
@@ -129,7 +126,7 @@ void draw_lap_times_page(void)
         }
         _f.local_80 += 0xc;
     }
-    _f.local_80 = (int)(DAT_0066e540 + _f.car * 0x438 + 0xc);
+    _f.local_80 = (int)(&lap_times[_f.car][1]);
     _f.count = 0;
     _f.count_2 = _f.count;
     _f.local_84 = *(int *)((char *)&_f.local_10 + _f.count * 4);
@@ -145,9 +142,9 @@ void draw_lap_times_page(void)
             sprintf((int)_f.text_7, (int)DAT_0071c574, _f.i);
             draw_text((int)_f.text_7, _f.local_84 - text_width((int)_f.text_7, 0), _f.y, 0);
             goto LAB_0052b0da;
-            _f.local_a4 = *(short *)(DAT_0066e548 + _f.car * 0x438) + *(short *)(_f.local_80 + 8);
-            _f.local_a0 = *(short *)(DAT_0066e546 + _f.car * 0x438) + *(short *)(_f.local_80 + 6);
-            _f.local_a8 = *(short *)(DAT_0066e544 + _f.car * 0x438) + *(short *)(_f.local_80 + 4);
+            _f.local_a4 = lap_times[_f.car][0].fraction + *(short *)(_f.local_80 + 8);
+            _f.local_a0 = lap_times[_f.car][0].seconds + *(short *)(_f.local_80 + 6);
+            _f.local_a8 = lap_times[_f.car][0].minutes + *(short *)(_f.local_80 + 4);
             if (_f.local_a4 >= 0x3e8) {
                 _f.local_a4 -= 0x3e8;
                 _f.local_a0++;

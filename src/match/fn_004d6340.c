@@ -13,7 +13,7 @@ extern int draw_text();
 extern int show_area();
 extern int restore_area();
 
-void FUN_004d6340(int redraw)
+void draw_tag_names(int redraw)
 {
 #pragma pack(push, 1)
     struct {

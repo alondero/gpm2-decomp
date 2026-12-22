@@ -9,11 +9,11 @@ void show_page();
 void set_cursor();
 int send_packet();
 
-void FUN_0052b4d0(int param_1)
+void show_lap_times_of(int car)
 {
     int data[3];
 
-    page_choice_1 = param_1;
+    page_choice_1 = car;
     if (network_mode != 0 && network_player != 0) {
         focus_car = page_choice_1;
         set_cursor(0x7f02);

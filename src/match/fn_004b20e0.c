@@ -20,13 +20,13 @@ extern int app_instance;
 extern int show_message();
 extern int chassis_parts_score();
 extern int clear_car_report();
-extern int FUN_004b24d0();
+extern int setup_change_work();
 extern int mechanics_have_work();
 extern int take_mechanics_work();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lread(int, int, int);
 
-int FUN_004b20e0(int file)
+int read_car_setup(int file)
 {
     int the_part;
     int d;
@@ -49,7 +49,7 @@ int FUN_004b20e0(int file)
     DAT_006abfe6 = teams[page_choice_1].race_ledger[15];
     DAT_006ac066 = teams[page_choice_1].year_ledger[15];
     DAT_006abbc6 = teams[page_choice_1].mechanics.available;
-    work_3 = FUN_004b24d0(this_buffer, the_part);
+    work_3 = setup_change_work(this_buffer, the_part);
     if (mechanics_have_work(page_choice_1, work_3) == 0) {
         LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
         the_title = (int)title_buffer;

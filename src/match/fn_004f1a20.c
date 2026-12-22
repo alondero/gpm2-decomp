@@ -22,7 +22,7 @@ unsigned int fuel_price(int supplier, int races);
 int atoi();
 int sprintf();
 
-void FUN_004f1a20(int redraw)
+void draw_fuel_price(int redraw)
 {
     char the_buffer[232];
     int value_2;

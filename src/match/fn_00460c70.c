@@ -22,7 +22,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int draw_build_facility_panel(void);
 int build_facility_panel_action(void);
-int FUN_00461830(int team);
+int count_missing_facilities(int team);
 
 void show_build_facility_panel(void)
 {
@@ -36,7 +36,7 @@ void show_build_facility_panel(void)
 
     facility = 0;
     y_4 = 0x32;
-    if (FUN_00461830((int)(&player_team)[0]) == 0) {
+    if (count_missing_facilities((int)(&player_team)[0]) == 0) {
         show_area(0, 0, 0x280, 0x1cc);
         LoadStringA(app_instance, 0x1cd4, &title_buffer, 0xff);
         the_title = (int)&title_buffer;

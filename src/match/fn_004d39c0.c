@@ -5,7 +5,7 @@ extern unsigned int page_choice_2;
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_004d39c0(void)
+void blink_password_cursor(void)
 {
     unsigned int colour;
 

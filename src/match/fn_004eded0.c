@@ -8,67 +8,67 @@
 #undef WinGBitBlt
 #undef WinGStretchBlt
 
-extern unsigned int DAT_005b03e0;
-extern int DAT_005b03e8;
+extern unsigned int movie_dc;
+extern int movie_script;
 extern int DAT_005b04a4[];
-extern int DAT_005b04ac;
+extern int movie_frame;
 extern int DAT_005b04b8;
 extern char DAT_005b04bc;
 extern int DAT_005b04c4;
-extern int DAT_005b08d0;
-extern int DAT_005b08d8;
-extern int DAT_005b0a84;
+extern int movie_width;
+extern int movie_script_frame;
+extern int movie_height;
 extern unsigned int window_dc;
-unsigned int FUN_004edd70(int buffer, int *param_2);
-int FUN_004ee3d0(void);
-int FUN_004ee700(int *out, int size);
-int FUN_004ee750(int *param_1);
+unsigned int draw_movie_frame(int buffer, int *chunk);
+int read_movie_script_line(void);
+int allocate_movie_frame(int *frame, int size);
+int free_movie_frame(int *frame);
 unsigned int read_movie(LPVOID buffer, int size);
-int FUN_004ee820(int *param_1, unsigned int param_2);
+int read_movie_frame(int *frame, unsigned int size);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 
-int FUN_004eded0(void)
+int next_movie_frame(void)
 {
     int buffer[4];
     int i;
     int local_4;
-    int local_1[2];
-    int iVar1;
+    int frame_2[2];
+    int this_size;
 
     i = read_movie(buffer, 0x10);
     if (i >= 0) {
         if ((buffer[1] & 0xffff) == 0xf1fa) {
-            iVar1 = buffer[0] - 0x10;
-            if ((0 < iVar1) && ((i = FUN_004ee700(local_1, iVar1)) >= 0)) {
-                i = FUN_004ee820(local_1, iVar1);
+            this_size = buffer[0] - 0x10;
+            if ((0 < this_size) && ((i = allocate_movie_frame(frame_2, this_size)) >= 0)) {
+                i = read_movie_frame(frame_2, this_size);
                 if (i >= 0) {
-                    i = FUN_004edd70(buffer, local_1[0]);
-                    if (DAT_005b03e8 != 0 && (DAT_005b04ac + 0 == DAT_005b08d8)) {
+                    i = draw_movie_frame(buffer, frame_2[0]);
+                    if (movie_script != 0 && (movie_frame + 0 == movie_script_frame)) {
                         for (i = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > i; i = i + 1) {
                         }
                     }
                 }
-                FUN_004ee750(local_1);
+                free_movie_frame(frame_2);
             }
             if (((DAT_005b04bc & 0x10) == 0x10) == 0) {
             }
             if ((DAT_005b04bc & 1) == 1) {
-                WinGStretchBlt(window_dc, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0 * 2, DAT_005b0a84 * 2,
-                    DAT_005b03e0, 0, 0, DAT_005b08d0, DAT_005b0a84);
+                WinGStretchBlt(window_dc, DAT_005b04b8, DAT_005b04c4, movie_width * 2, movie_height * 2,
+                    movie_dc, 0, 0, movie_width, movie_height);
             }
             else {
                 if ((DAT_005b04bc & 2) == 2) {
-                    WinGStretchBlt(window_dc, 0, 0, 0x280, 0x1cc, DAT_005b03e0, 0, 0, DAT_005b08d0, DAT_005b0a84);
+                    WinGStretchBlt(window_dc, 0, 0, 0x280, 0x1cc, movie_dc, 0, 0, movie_width, movie_height);
                 }
                 else {
-                    WinGBitBlt(window_dc, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0, DAT_005b0a84, DAT_005b03e0, 0, 0);
+                    WinGBitBlt(window_dc, DAT_005b04b8, DAT_005b04c4, movie_width, movie_height, movie_dc, 0, 0);
                 }
             }
-            local_4 = DAT_005b04ac;
-            DAT_005b04ac++;
-            if (local_4 == (DAT_005b08d8 + 0x40000000 - 0x40000000)) {
-                FUN_004ee3d0();
+            local_4 = movie_frame;
+            movie_frame++;
+            if (local_4 == (movie_script_frame + 0x40000000 - 0x40000000)) {
+                read_movie_script_line();
             }
         }
         else {

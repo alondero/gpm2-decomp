@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bbff0.
 
+#include "sponsor.h"
 #include "team.h"
 
 extern unsigned char DAT_005ca150;
-extern unsigned int DAT_005ca174;
 
-void FUN_004bbff0(int team, int *param_2, int *param_3)
+void sponsor_group_for_team(int team, int *first, int *count)
 {
     int local_8;
 
@@ -30,6 +30,6 @@ void FUN_004bbff0(int team, int *param_2, int *param_3)
         local_8 = 3;
         break;
     }
-    *param_2 = local_8;
-    *param_3 = DAT_005ca174 - *(int *)(&DAT_005ca150 + *param_2 * 8);
+    *first = local_8;
+    *count = wealth_groups[4].last - *(int *)(&DAT_005ca150 + *first * 8);
 }

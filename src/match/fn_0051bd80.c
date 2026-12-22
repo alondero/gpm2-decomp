@@ -33,7 +33,7 @@ int control_under_mouse(void);
 char * last_name(char *name);
 int strcpy();
 
-void FUN_0051bd80(void)
+void scroll_race_results(void)
 {
     int this_participant;
     int i;

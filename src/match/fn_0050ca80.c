@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0050ca80.
 
 extern unsigned char *DAT_00638ba8;
-void FUN_0050cbb0();
+void wear_in_tyres();
 
-void FUN_0050ca80(int car, int param_2, int param_3)
+void fit_new_tyres(int car, int param_2, int param_3)
 {
     int i;
 
@@ -18,7 +18,7 @@ void FUN_0050ca80(int car, int param_2, int param_3)
             DAT_00638ba8[i * 3 + car * 0x606 + 0x518] = 0;
             DAT_00638ba8[i * 3 + car * 0x606 + 0x519] = 100;
             if (param_3 != 0) {
-                FUN_0050cbb0(car);
+                wear_in_tyres(car);
             }
             break;
         }

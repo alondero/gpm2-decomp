@@ -8,7 +8,7 @@ void draw_bevel();
 void show_area(int, int, int, int);
 void restore_area();
 
-void FUN_00514a50(int draw)
+void draw_empty_pit_laps(int draw)
 {
     int pp;
     int mm;

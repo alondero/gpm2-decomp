@@ -5,7 +5,7 @@
 
 extern int page_choice_1;
 
-int FUN_00461fe0(int team)
+int engineers_free_time(int team)
 {
     int score_9;
     int this_dead;

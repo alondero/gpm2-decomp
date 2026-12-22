@@ -13,7 +13,7 @@ extern int current_window;
 int show_page(unsigned int flags);
 int paint_window(int window, int x, int y, int width, int height, unsigned char flags);
 
-void FUN_004f5ec0(void)
+void redraw_current_window(void)
 {
     RECT rect;
 

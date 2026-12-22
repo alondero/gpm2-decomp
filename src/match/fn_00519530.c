@@ -5,10 +5,10 @@ extern int page_choice_1;
 void load_backdrop();
 void draw_page_background();
 void draw_race_flag();
-void FUN_005197b0();
-void FUN_0051a3e0();
-void FUN_0051ae30();
-void FUN_0051b890();
+void draw_race_order_list();
+void draw_retirements_list();
+void draw_qualifying_list();
+void draw_lap_chart();
 void draw_car_data_page();
 void draw_fastest_pit_times_page();
 
@@ -18,21 +18,21 @@ void draw_race_list_page(void)
     case 0:
         load_backdrop("lastpos.pcx", 4);
         draw_race_flag();
-        FUN_005197b0();
+        draw_race_order_list();
         break;
     case 1:
         load_backdrop("lastrace.pcx", 4);
         draw_race_flag();
-        FUN_0051a3e0();
+        draw_retirements_list();
         break;
     case 3:
         load_backdrop("lastlap.pcx", 4);
         draw_race_flag();
-        FUN_0051ae30();
+        draw_qualifying_list();
         break;
     case 5:
         load_backdrop("im0012_2.pcx", 4);
-        FUN_0051b890();
+        draw_lap_chart();
         break;
     case 6:
         draw_car_data_page();

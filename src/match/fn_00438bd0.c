@@ -67,7 +67,7 @@ extern char DAT_00716814[];
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
-void FUN_00438bd0(void)
+void set_up_tracks(void)
 {
 #pragma pack(push, 1)
     struct {

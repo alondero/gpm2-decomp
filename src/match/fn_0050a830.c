@@ -3,7 +3,7 @@
 
 extern int notice_stack_count;
 
-void FUN_0050a830()
+void clear_notice_stack()
 {
     notice_stack_count = 0;
 }

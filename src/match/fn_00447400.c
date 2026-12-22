@@ -14,8 +14,8 @@ extern int active_control;
 extern int close_panel();
 extern int restart_teams_panel();
 extern int return_to_teams_panel();
-extern int FUN_00447270();
-extern int FUN_00447300();
+extern int draw_livery_prompt();
+extern int draw_livery_row();
 extern int shade_control();
 extern int enable_control();
 extern int restore_control_area();
@@ -58,10 +58,10 @@ void car_colours_panel_action(void)
         else {
             control_value_2 = page_controls[active_control].value;
         }
-        FUN_00447300(control_value_2, 1);
-        FUN_00447300(this_livery, 1);
+        draw_livery_row(control_value_2, 1);
+        draw_livery_row(this_livery, 1);
         page_choice_3 = 0;
-        FUN_00447270(1);
+        draw_livery_prompt(1);
         shade_control(2, 0);
         restore_control_area(2, 1);
         return;
@@ -74,10 +74,10 @@ void car_colours_panel_action(void)
             else {
                 page_choice_2 = page_controls[active_control].value;
             }
-            FUN_00447300(this_livery, 1);
-            FUN_00447300(page_choice_2, 1);
+            draw_livery_row(this_livery, 1);
+            draw_livery_row(page_choice_2, 1);
             page_choice_3 = 1;
-            FUN_00447270(1);
+            draw_livery_prompt(1);
             enable_control(2, 1);
         }
         else {
@@ -104,10 +104,10 @@ void car_colours_panel_action(void)
             else {
                 control_value_7 = page_controls[active_control].value;
             }
-            FUN_00447300(control_value_7, 1);
-            FUN_00447300(this_livery, 1);
+            draw_livery_row(control_value_7, 1);
+            draw_livery_row(this_livery, 1);
             page_choice_3 = 0;
-            FUN_00447270(1);
+            draw_livery_prompt(1);
             shade_control(2, 0);
             restore_control_area(2, 1);
         }

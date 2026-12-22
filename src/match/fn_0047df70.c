@@ -7,7 +7,7 @@
 struct row_0069ee10 { unsigned char flags[0x14]; int values[0x14]; char rest[0xe14]; };
 extern struct row_0069ee10 DAT_0069ee10[];
 
-int FUN_0047df70(int team)
+int merchandise_income(int team)
 {
     int i;
     int result;

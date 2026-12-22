@@ -11,7 +11,7 @@ int show_panel();
 int cheat_panel_action();
 int draw_cheat_panel();
 
-void FUN_00410200()
+void show_testers_cheat_panel()
 {
     DAT_006ba6f0 = 0;
     open_panel("Game Testers' Cheat Box!", 0x1c0, 0x11c, 0, draw_cheat_panel, cheat_panel_action);

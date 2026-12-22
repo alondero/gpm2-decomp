@@ -12,11 +12,11 @@ extern int mouse_y;
 extern char ui_mode;
 extern int panel_flags;
 extern int mouse_is_inside();
-extern int FUN_004452f0();
+extern int draw_main_button();
 extern int show_area();
 extern int restore_area();
 
-void FUN_00444fd0(void)
+void drag_main_button(void)
 {
     int local_30_d;
     int r;
@@ -60,10 +60,10 @@ void FUN_00444fd0(void)
         local_18_c = (local_20 > this_y ? local_20 : this_y) + 0x2c;
         for (b = 0; b < 0xb; b++) {
             if ((*(short *)(main_button_x + b * 2) >= x_p && *(short *)(main_button_x + b * 2) <= local_c_g) || (*(short *)(main_button_y + b * 2) >= y_a && *(short *)(main_button_y + b * 2) <= local_18_c) || (*(short *)(main_button_x + b * 2) + 0x3c >= x_p && *(short *)(main_button_x + b * 2) + 0x3c <= local_c_g) || (*(short *)(main_button_y + b * 2) + 0x2c >= y_a && *(short *)(main_button_y + b * 2) + 0x2c <= local_18_c) || page_choice_1 != b) {
-                FUN_004452f0(b);
+                draw_main_button(b);
             }
         }
-        FUN_004452f0(page_choice_1);
+        draw_main_button(page_choice_1);
         show_area(x_p, y_a, local_c_g - x_p, local_18_c - y_a);
     }
 }

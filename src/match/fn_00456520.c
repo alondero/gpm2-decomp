@@ -33,7 +33,7 @@ unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 int strcpy();
 
-void FUN_00456520(int part, int redraw)
+void draw_internal_part_row(int part, int redraw)
 {
     int the_cached_385_else;
     int the_cached_12e0;

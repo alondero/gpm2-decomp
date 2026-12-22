@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514f50.
 
-int FUN_00514f50(int compound)
+int tyre_name_string(int compound)
 {
     int aa[12];
 

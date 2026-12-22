@@ -5,7 +5,7 @@ extern unsigned char icon_bar_icons;
 extern unsigned int icon_bar_pictures;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 
-void FUN_00450820(void)
+void draw_icon_bar(void)
 {
     int count;
 

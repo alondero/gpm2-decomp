@@ -6,7 +6,7 @@
 extern unsigned char DAT_00651480;
 extern unsigned char session_type;
 
-void FUN_004abed0(void)
+void sort_cars_by_laps(void)
 {
     int the_order[39];
     int this_temp;

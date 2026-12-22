@@ -3,10 +3,10 @@
 
 int call_after();
 int load_backdrop();
-int FUN_004eeb00();
+int leave_microprose_logo();
 
 void draw_microprose_logo_page()
 {
     load_backdrop("mplogo.pcx", 0);
-    call_after(FUN_004eeb00, 0xbb8);
+    call_after(leave_microprose_logo, 0xbb8);
 }

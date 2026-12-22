@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_0071b344;
 
-void FUN_004f8970(void)
+void lower_message_box_count(void)
 {
     if (DAT_0071b344 != 0) {
         --DAT_0071b344;

@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ee530.
 
-extern int DAT_005b03e8;
-extern int DAT_005b08d8;
+extern int movie_script;
+extern int movie_script_frame;
 int fclose();
 
-void FUN_004ee530()
+void close_movie_script()
 {
-    if (DAT_005b03e8 != 0) {
-        fclose(DAT_005b03e8);
-        DAT_005b08d8 = 0;
+    if (movie_script != 0) {
+        fclose(movie_script);
+        movie_script_frame = 0;
     }
 }

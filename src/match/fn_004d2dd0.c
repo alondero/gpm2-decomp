@@ -58,13 +58,13 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
 int FUN_004d38a0(int team, int redraw);
 
-void FUN_004d2dd0(unsigned int param_1)
+void draw_developer_screen(unsigned int screen)
 {
     int team;
 
     team = 0;
     text_colour = 0xb;
-    switch(param_1) {
+    switch(screen) {
     case 0:
         draw_text(s_OPTION_13___SYSTEM_SECURITY_00719fe8, 0xfa, 0x23, 0);
         draw_text(&DAT_0071a004, 0x96, 0x50, 0);

@@ -6,9 +6,9 @@
 extern short player_team;
 int finish_career(void);
 
-void FUN_004d6120(int param_1)
+void run_cheat(int cheat)
 {
-    switch(param_1) {
+    switch(cheat) {
     case 0:
         finish_career();
         break;

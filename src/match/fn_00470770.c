@@ -9,7 +9,7 @@ extern unsigned char ui_mode;
 int edit_page_text_field(int control);
 int place_text_cursor(void);
 
-void FUN_00470770(int control)
+void edit_field_at_end(int control)
 {
     int old_mouse_x;
     unsigned int old_mouse_y;

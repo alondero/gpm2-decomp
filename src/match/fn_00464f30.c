@@ -13,7 +13,7 @@ int open_panel(char *title, unsigned int width, unsigned int height, unsigned ch
 int add_panel_buttons(unsigned char buttons);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(unsigned char flags);
-int FUN_004073e0(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_panel_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_staff_time_panel(void);
 int staff_time_panel_action(void);
 
@@ -39,7 +39,7 @@ void show_staff_time_panel(int param_1)
         open_panel(title, 0x140, 0x8c, 0, draw_staff_time_panel, staff_time_panel_action);
     }
     add_panel_buttons(1);
-    FUN_004073e0(0, 0xf, 0x46, 0x6e, 0x14);
+    add_panel_press_hotspot(0, 0xf, 0x46, 0x6e, 0x14);
     add_panel_control(0, &DAT_00717ae8, 0xaa, 0x46, 0, 0x3d, 0, 0, 8);
     add_panel_control(0, &DAT_00717aec, 0x96, 0x46, 0, 0x2d, 0, 0, 0x10);
     show_panel(0);

@@ -5,7 +5,7 @@ extern char DAT_0058ab30[];
 extern int DAT_005b01fc;
 extern int DAT_005b0204;
 
-int FUN_004f89e0(int kind)
+int find_window_place(int kind)
 {
     int local_1;
     int i;

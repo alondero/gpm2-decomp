@@ -5,7 +5,7 @@
 
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
-void FUN_004e4860(void)
+void send_test_mail(void)
 {
     send_mail(0, 0, 1, 3, 0, 0xffffffff);
     send_mail(0, 0, 1, 3, 1, 0xffffffff);

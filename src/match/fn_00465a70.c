@@ -5,7 +5,7 @@ extern int pressed_key;
 extern int active_control;
 extern int page_handler;
 
-void FUN_00465a70()
+void car_report_page_key()
 {
     if (pressed_key == 0x20) {
         active_control = 8;

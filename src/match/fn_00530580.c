@@ -19,13 +19,13 @@ extern int load_backdrop();
 extern int restore_screen();
 extern int show_area();
 extern int refresh_weather_button();
-extern int FUN_004940e0();
-extern int FUN_00494860();
+extern int draw_car_on_track();
+extern int restore_track_area();
 extern int restore_area();
 extern int fade_to_black();
 extern int FUN_004f54e0();
 extern int find_window();
-extern int FUN_004f6bb0();
+extern int update_course_window();
 extern int push_window();
 extern int pop_window();
 
@@ -65,7 +65,7 @@ void FUN_00530580(int data)
     data++;
     if (redraw_a != 0) {
         if (local_4 == 1) {
-            FUN_00494860();
+            restore_track_area();
             refresh_weather_button(0);
         }
         else {
@@ -105,7 +105,7 @@ void FUN_00530580(int data)
             *(char *)(DAT_00645d11 + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 2);
             *(char *)(DAT_00645d12 + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 0xa);
             if (redraw_a != 0 && ui_mode == 0xb) {
-                FUN_004940e0(the_other_car);
+                draw_car_on_track(the_other_car);
             }
         }
     }
@@ -113,6 +113,6 @@ void FUN_00530580(int data)
         show_area(0, 0, 0x280, 0x190);
         pop_window();
         FUN_004f54e0(find_window(1));
-        FUN_004f6bb0(focus_car, 0);
+        update_course_window(focus_car, 0);
     }
 }

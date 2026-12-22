@@ -11,7 +11,7 @@ int add_control(unsigned int value, unsigned int label, unsigned int x, int y, i
 int add_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
-int FUN_0047c780(void);
+int find_wanted_goods(void);
 int draw_merchandise_page(void);
 int merchandise_page_action(void);
 int show_advice_panel(int advice);
@@ -27,7 +27,7 @@ void show_merchandise_page(void)
     for (; i < 0x14; i = i + 1) {
         add_drag_hotspot(i, (&DAT_00718150)[i] - 8, (&DAT_007181a0)[i] - 8, 0x30, 0x30);
     }
-    FUN_0047c780();
+    find_wanted_goods();
     for (i = 0; i < 0x14; i = i + 1) {
         add_drag_hotspot(i, 0x14, i * 0x10 + 0x50, 0xf5, 0x10);
     }

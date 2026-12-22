@@ -9,14 +9,14 @@ extern short minimum_weight;
 extern short banned_driver_aids;
 extern short next_banned_driver_aids;
 extern short next_engine_capacity;
-extern short DAT_0069cf02;
-extern int DAT_0069cf08;
+extern short next_minimum_weight;
+extern int changed_rules;
 extern char races_in_season;
 extern short race_index;
 extern char season_number;
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
 
-void FUN_004c3a60(void)
+void apply_new_rules(void)
 {
     int the_loop;
     int the_mask;
@@ -35,12 +35,12 @@ void FUN_004c3a60(void)
         last_engine_capacity = engine_capacity;
         engine_capacity = next_engine_capacity;
     }
-    if ((minimum_weight + 0) != DAT_0069cf02) {
+    if ((minimum_weight + 0) != next_minimum_weight) {
         the_mask = the_mask | 0x10000000;
-        minimum_weight = DAT_0069cf02;
+        minimum_weight = next_minimum_weight;
     }
-    DAT_0069cf08 = the_mask;
-    if ((DAT_0069cf08 != 0) &&
+    changed_rules = the_mask;
+    if ((changed_rules != 0) &&
         (((unsigned int)(unsigned char)season_number != 9) || ((int)(unsigned char)races_in_season > race_index + 1))) {
         add_event(1, 0, 1, 1, the_mask, 0xffffffff);
     }

@@ -6,7 +6,7 @@ __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 int atoi(char *);
 
-void FUN_004d59a0(int dialog, int index)
+void read_track_fields(int dialog, int index)
 {
     int base_3;
     int this_control;

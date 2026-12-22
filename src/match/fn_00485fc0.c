@@ -5,7 +5,7 @@
 
 extern short car_count;
 
-unsigned int FUN_00485fc0(int car)
+unsigned int car_is_drawn(int car)
 {
     if ((car < 0) || (car_count < car)) {
         return 0;

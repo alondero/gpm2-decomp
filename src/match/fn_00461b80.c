@@ -17,9 +17,9 @@ extern unsigned char *component_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
-int FUN_00461de0(int redraw);
-int FUN_00461ed0(int redraw);
-int FUN_00462050(int param_1, int redraw);
+int draw_engineers_split(int redraw);
+int draw_engineers_free_time(int redraw);
+int draw_manufacturing_row(int row, int redraw);
 
 void draw_manufacturing_page(void)
 {
@@ -52,7 +52,7 @@ void draw_manufacturing_page(void)
     draw_text(slot1_3, i + 8, 0x41, 6);
     for (local_1 = 0; local_1 < (&iVar1)[0]; local_1 = local_1 + 1, local_8 = local_8 + 1) {
         if ((((local_8 != 8) && (local_8 != 9)) && (local_8 != 10)) && (local_8 != 0x10)) {
-            FUN_00462050(the_count, 0);
+            draw_manufacturing_row(the_count, 0);
             text_colour = 100;
             draw_text((&component_names)[local_8], 0x32, the_count * 0x14 + 0x91, 0);
             draw_picture(min(teams[player_team].part_stage[local_8], 9), 0x1e, the_count * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
@@ -69,6 +69,6 @@ void draw_manufacturing_page(void)
     LoadStringA(app_instance, 0x1d65, &text_buffer, 0xff);
     slot4_3 = &text_buffer;
     draw_text(slot4_3, 0x1e, 0x75, 0);
-    FUN_00461de0(0);
-    FUN_00461ed0(0);
+    draw_engineers_split(0);
+    draw_engineers_free_time(0);
 }

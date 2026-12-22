@@ -13,14 +13,14 @@ extern int unused_4;
 extern unsigned char DAT_0053e018;
 extern unsigned char DAT_0053e030;
 
-void FUN_0041e790(unsigned int param_1, int person, int param_3)
+void keep_or_restore_assistants(unsigned int role, int person, int restore)
 {
     int assistant;
 
     for (assistant = 0; assistant < 5; assistant = assistant + 1) {
-        switch(param_1) {
+        switch(role) {
         case 4:
-            if (param_3 == 1) {
+            if (restore == 1) {
                 *(int *)(&DAT_0053e018 + assistant * 4) =
                     (int)designers[person].assistants[assistant];
                 *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
@@ -34,7 +34,7 @@ void FUN_0041e790(unsigned int param_1, int person, int param_3)
             }
             break;
         case 5:
-            if (param_3 == 1) {
+            if (restore == 1) {
                 *(int *)(&DAT_0053e018 + assistant * 4) =
                     (int)engineers[person].assistants[assistant];
                 *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
@@ -48,7 +48,7 @@ void FUN_0041e790(unsigned int param_1, int person, int param_3)
             }
             break;
         case 6:
-            if (param_3 == 1) {
+            if (restore == 1) {
                 *(int *)(&DAT_0053e018 + assistant * 4) =
                     (int)mechanics[person].assistants[assistant];
                 *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
@@ -62,7 +62,7 @@ void FUN_0041e790(unsigned int param_1, int person, int param_3)
             }
             break;
         case 7:
-            if (param_3 == 1) {
+            if (restore == 1) {
                 *(int *)(&DAT_0053e018 + assistant * 4) =
                     (int)commercial_managers[person].assistants[assistant];
                 *(unsigned int *)(&DAT_0053e030 + assistant * 4) =

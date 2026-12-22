@@ -7,7 +7,7 @@ extern unsigned char mail_count;
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 int rand();
 
-void FUN_0043cad0(void)
+void set_up_player_teams(void)
 {
     int team;
 

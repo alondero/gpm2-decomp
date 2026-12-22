@@ -11,12 +11,12 @@ extern int app_instance;
 extern char DAT_00715c14[];
 extern int show_message();
 extern int save_or_load();
-extern int FUN_005040a0();
+extern int request_shared_save();
 extern int open_notice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
-void FUN_00411600(int mode)
+void ask_to_save_or_load(int mode)
 {
     char text[200];
     int the_text;
@@ -34,7 +34,7 @@ void FUN_00411600(int mode)
         the_text = (int)text_buffer;
         strcpy((int)text, the_text);
         open_notice((int)text, 1, 0);
-        FUN_005040a0(mode);
+        request_shared_save(mode);
     }
     else {
     LAB_004116d0:

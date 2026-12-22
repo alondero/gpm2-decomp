@@ -3,7 +3,7 @@
 
 extern int network_game;
 
-int FUN_00538360()
+int network_game_is_open()
 {
     return network_game != 0 ? 1 : 0;
 }

@@ -3,7 +3,7 @@
 
 int draw_pixel(int x, int y);
 
-void FUN_00405410(int x, int y, int width, int height, int step)
+void draw_shallow_line(int x, int y, int width, int height, int step)
 {
     int jj;
     int mm;

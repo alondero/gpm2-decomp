@@ -7,7 +7,7 @@ extern int icon_bar_pictures;
 extern int control_count;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 
-void FUN_00451140(void)
+void draw_icon_bar_controls(void)
 {
     int i;
     int control;

@@ -3,9 +3,9 @@
 
 #include "team.h"
 
-int FUN_004d2150(void);
+int show_own_career_end(void);
 
-void FUN_004d20a0(void)
+void end_careers(void)
 {
     int team;
     int count_7;
@@ -23,5 +23,5 @@ void FUN_004d20a0(void)
         }
     }
     local_8 = count_7;
-    FUN_004d2150(local_1c);
+    show_own_career_end(local_1c);
 }

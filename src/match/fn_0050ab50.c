@@ -3,7 +3,7 @@
 
 extern int input_is_held;
 
-int FUN_0050ab50()
+int input_is_free()
 {
     return input_is_held == 0 ? 1 : 0;
 }

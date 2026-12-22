@@ -12,7 +12,7 @@ struct pair49d640
 int wing_angle_for_weather(void);
 int wing_reference_angle(void);
 
-struct pair49d640 FUN_0049d640(int unused, int x, int y)
+struct pair49d640 wing_error(int unused, int x, int y)
 {
     int pp;
     int mm;

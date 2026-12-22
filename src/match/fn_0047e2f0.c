@@ -6,7 +6,7 @@ int load_file();
 int FUN_00539b88();
 int FUN_00539c5a();
 
-void FUN_0047e2f0(void)
+void load_april_fool_picture(void)
 {
     int t;
     int *tm;

@@ -12,11 +12,11 @@ int no_key_action(void);
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 int save_screen(void);
 int show_page(unsigned int flags);
-int FUN_004f7710(void);
+int draw_top_cars_window(void);
 unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
-void FUN_004f7650(void)
+void open_top_cars_window(void)
 {
     unsigned int local_8;
     unsigned int local_2;
@@ -30,7 +30,7 @@ void FUN_004f7650(void)
     local_8 = 0xe2;
     LoadStringA(app_instance, 0x25f2, &text_buffer, 0xff);
     text_4 = (unsigned int)&text_buffer;
-    if (open_window(6, &the_place, text_4, 0x24, FUN_004f7710, no_key_action, 0) != 0) {
+    if (open_window(6, &the_place, text_4, 0x24, draw_top_cars_window, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 2, network_player);
         load_page_picture(s_racepan_pcx_0071b388, 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();

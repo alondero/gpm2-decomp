@@ -15,7 +15,7 @@ int __stdcall WinGCreateBitmap(int, int, int);
 int __stdcall WinGCreateDC(void);
 int __stdcall WinGRecommendDIBFormat(int);
 
-HDC FUN_0044dfc0(void)
+HDC create_memory_dc(void)
 {
     unsigned char this_bitmap_info[0x428];
     HGDIOBJ j;

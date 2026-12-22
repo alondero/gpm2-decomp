@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00531c30.
 
+#include "lap.h"
 #include "result.h"
 #include "car.h"
 #include "chassis.h"
@@ -16,13 +17,12 @@ extern char DAT_0065125a[];
 extern char DAT_0065125c[];
 extern char laps_to_run;
 extern char coverage_flags[];
-extern char DAT_0066e540[];
 extern char fastest_pit_times[];
 extern int send_packet();
 extern int choose_race_drivers();
 extern int memcpy();
 
-void FUN_00531c30(int target, int team, int param_3)
+void send_race_panel(int target, int team, int car_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -42,13 +42,13 @@ void FUN_00531c30(int target, int team, int param_3)
     } _f;
 #pragma pack(pop)
 
-    _f.local_334 = param_3 / 3;
-    _f.local_328 = param_3 % 3;
+    _f.local_334 = car_4 / 3;
+    _f.local_328 = car_4 % 3;
     for (_f.target_2 = 0; ((&network_players)[0] + 0) > _f.target_2; _f.target_2++) {
         _f.target = (char)target;
         _f.car = *(unsigned char *)(player_focus_cars + _f.target_2);
         if (((&target)[0] + 0) == _f.target_2) {
-            _f.car = param_3;
+            _f.car = car_4;
         }
         switch (team) {
         case 0:
@@ -125,11 +125,11 @@ void FUN_00531c30(int target, int team, int param_3)
         case 4:
         case 0xb:
             if (((&target)[0] + 0) == _f.target_2) {
-                _f.car = param_3;
+                _f.car = car_4;
             }
             _f.lap = cars[_f.car].lap * 0xc;
             _f.lap_2 = cars[_f.car].lap;
-            memcpy((int)&_f.buffer_2, (int)(DAT_0066e540 + _f.car * 0x438), _f.lap);
+            memcpy((int)&_f.buffer_2, (int)(lap_times[_f.car]), _f.lap);
             _f.data = (int)&_f.target;
             _f.lap += 3;
             break;

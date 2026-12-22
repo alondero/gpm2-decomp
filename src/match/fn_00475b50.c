@@ -16,8 +16,8 @@ extern unsigned char *research_line_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
-int FUN_00475ec0(int param_1, int role, unsigned char param_3);
-int FUN_00476520(int param_1);
+int draw_research_bar(int line, int role, unsigned char flags);
+int draw_department_split(int param_1);
 
 void draw_design_spending_page(void)
 {
@@ -81,11 +81,11 @@ void draw_design_spending_page(void)
     draw_text(slot7_2, 0x1e, 0x7a, 0);
     for (j = 0; j < teams[player_team].line_share[page_choice_1].active_lines
         ; j = j + 1) {
-        FUN_00475ec0(j, 0, 0);
+        draw_research_bar(j, 0, 0);
         text_colour = 100;
         draw_text((&research_line_names)[j], 0x32, j * 0x14 + 0x82, 0);
         draw_picture(teams[player_team].line_progress[j] / 0xb, 0x1e,
             j * 0x14 + 0x7e, 0x10, 0x10, graphics_buffer);
     }
-    FUN_00476520(0);
+    draw_department_split(0);
 }

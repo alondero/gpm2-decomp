@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b24d0.
 
-int FUN_004b24d0(int part, int other_part)
+int setup_change_work(int part, int other_part)
 {
     int i;
     int count;

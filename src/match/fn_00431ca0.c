@@ -13,7 +13,7 @@ extern unsigned char DAT_006adb46;
 extern unsigned char DAT_006adb48;
 extern unsigned char DAT_006adb4a;
 
-void FUN_00431ca0(void)
+void set_up_drivers(void)
 {
     int driver;
 

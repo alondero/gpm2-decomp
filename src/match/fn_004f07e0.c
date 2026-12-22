@@ -10,14 +10,14 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004f07e0(unsigned int team, unsigned int param_2, int param_3)
+unsigned int tyre_contract_length_ok(unsigned int team, unsigned int param_2, int races)
 {
     char *the_low_message;
     char *low_title_5;
     char *this_high_title;
     char *the_high_message;
 
-    if (param_3 < 8) {
+    if (races < 8) {
         LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
         low_title_5 = &title_buffer;
         LoadStringA(app_instance, 0x270b, &text_buffer, 0xff);
@@ -25,7 +25,7 @@ unsigned int FUN_004f07e0(unsigned int team, unsigned int param_2, int param_3)
         show_message(main_window, the_low_message, low_title_5, 0);
     }
     else {
-        if (0x30 < param_3) {
+        if (0x30 < races) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
             this_high_title = &title_buffer;
             LoadStringA(app_instance, 0x270c, &text_buffer, 0xff);

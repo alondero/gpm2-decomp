@@ -4,12 +4,12 @@
 void stop_link_timer();
 void set_cursor();
 void release_input();
-void FUN_00411ac0();
+void confirm_exit();
 
-void __stdcall FUN_00411b50(int param_1, int param_2, int param_3, int param_4)
+void __stdcall confirm_exit_timer(int param_1, int param_2, int param_3, int param_4)
 {
     stop_link_timer();
     set_cursor(0x7f00);
     release_input();
-    FUN_00411ac0();
+    confirm_exit();
 }

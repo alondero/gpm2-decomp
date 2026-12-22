@@ -21,8 +21,8 @@ int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int fon
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
 int upper_case(unsigned char *text);
-int FUN_00475ec0(int param_1, int role, unsigned char param_3);
-int FUN_00476390(int role, int redraw);
+int draw_research_bar(int line, int role, unsigned char flags);
+int draw_unallocated_research(int role, int redraw);
 int sprintf();
 int strcpy();
 
@@ -76,7 +76,7 @@ void draw_research_project_page(void)
     slot4_2 = &text_buffer;
     draw_text(slot4_2, 0x82, 0x6e, 0);
     for (k = 0; k < 3; k = k + 1) {
-        FUN_00475ec0(page_choice_2, k, 0);
+        draw_research_bar(page_choice_2, k, 0);
         text_colour = 0xb;
         LoadStringA(app_instance, k + 0x26bf, &text_buffer, 0xff);
         slot5_2 = &text_buffer;
@@ -127,7 +127,7 @@ void draw_research_project_page(void)
             }
         }
     }
-    FUN_00476390(0, 0);
-    FUN_00476390(1, 0);
-    FUN_00476390(2, 0);
+    draw_unallocated_research(0, 0);
+    draw_unallocated_research(1, 0);
+    draw_unallocated_research(2, 0);
 }

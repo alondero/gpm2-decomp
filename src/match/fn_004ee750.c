@@ -4,10 +4,10 @@
 __declspec(dllimport) int __stdcall GlobalUnlock(int);
 __declspec(dllimport) int __stdcall GlobalFree(int);
 
-void FUN_004ee750(int *param_1)
+void free_movie_frame(int *frame)
 {
-    if (param_1[1] != 0) {
-        GlobalUnlock(param_1[1]);
-        GlobalFree(param_1[1]);
+    if (frame[1] != 0) {
+        GlobalUnlock(frame[1]);
+        GlobalFree(frame[1]);
     }
 }

@@ -5,7 +5,7 @@ extern short player_team;
 extern int page_choice_3;
 void draw_car_sponsor();
 
-void FUN_0047a030()
+void redraw_chosen_zone()
 {
     draw_car_sponsor(player_team, 0, page_choice_3, -1, 1);
 }

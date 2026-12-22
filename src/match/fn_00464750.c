@@ -31,7 +31,7 @@ int open_acquire_technology_page(void);
 unsigned char * newest_part(int team, int component);
 int sprintf();
 
-void FUN_00464750(void)
+void buy_designs_panel_action(void)
 {
     char the_text[200];
     int the_head;

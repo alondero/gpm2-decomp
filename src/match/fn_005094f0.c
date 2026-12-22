@@ -16,7 +16,7 @@ extern unsigned char DAT_00541ea8;
 extern unsigned char DAT_00541eac;
 extern unsigned char DAT_00541ead;
 extern int packet_count;
-extern unsigned char DAT_0057b2fe;
+extern unsigned char packet_length;
 extern unsigned char race_speed;
 extern unsigned char session_type;
 extern char s_Duplicate_FAST_packet__replaced_0071bd18[];
@@ -63,7 +63,7 @@ void store_packet(void)
                         log_network_text(s_Duplicate_SPEECH_packet__replace_0071bd38);
                     }
                 }
-                if (memcmp(f.packet, f.source, (unsigned int)DAT_0057b2fe) == 0) {
+                if (memcmp(f.packet, f.source, (unsigned int)packet_length) == 0) {
                     log_network_text(s_Duplicate_Stored_Packet_Prevente_0071bd5c);
                     return;
                 }
@@ -72,7 +72,7 @@ void store_packet(void)
         log_network_text(s_Store_Packet_0071bd80);
         f.source = &DAT_00541ea8;
         f.packet = &DAT_0053ecd0 + packet_count * 0x7f;
-        for (f.counter = 0; f.counter < (int)(unsigned int)DAT_0057b2fe; f.counter = f.counter + 1) {
+        for (f.counter = 0; f.counter < (int)(unsigned int)packet_length; f.counter = f.counter + 1) {
             *f.packet = *f.source;
             f.source = f.source + 1;
             f.packet = f.packet + 1;

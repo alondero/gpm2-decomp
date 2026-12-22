@@ -14,7 +14,7 @@ int close_panel(unsigned char flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_race_results_page(void);
 
-void FUN_004e85a0(void)
+void open_race_results(void)
 {
     char *the_title;
     char *the_message;

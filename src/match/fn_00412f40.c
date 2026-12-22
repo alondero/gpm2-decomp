@@ -13,24 +13,24 @@ extern unsigned char grouped_text;
 extern unsigned int main_window;
 extern int app_instance;
 extern char s_EditAmount_00715cb8[];
-unsigned int FUN_00412fd0();
+unsigned int ask_amount_dialog();
 int _ltoa();
 int atol();
 
-int FUN_00412f40(long param_1, int param_2, int param_3)
+int ask_amount(long amount, int lowest, int highest)
 {
     long result;
 
-    _ltoa(param_1, &grouped_text, 10);
-    DAT_0053e044 = (void *)FUN_00412fd0;
+    _ltoa(amount, &grouped_text, 10);
+    DAT_0053e044 = (void *)ask_amount_dialog;
     DialogBoxParamA(app_instance, s_EditAmount_00715cb8, main_window, DAT_0053e044, 0);
     result = atol(&grouped_text);
-    if (param_2 < result) {
-        return param_2;
+    if (lowest < result) {
+        return lowest;
     }
     else {
-        if (result < param_3) {
-            return param_3;
+        if (result < highest) {
+            return highest;
         }
     }
     return result;

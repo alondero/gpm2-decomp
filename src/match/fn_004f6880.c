@@ -14,14 +14,14 @@ unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height,
 int save_screen(void);
 int show_page(unsigned int flags);
 int draw_race_name_bar(void);
-int FUN_004a1880(void);
-int FUN_004f69f0(void);
-int FUN_004f6ac0(void);
+int draw_zone_strip(void);
+int draw_telemetry_window(void);
+int draw_course_window(void);
 int draw_course(void);
 unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
-void FUN_004f6880(void)
+void open_telemetry_windows(void)
 {
     int the_first[4];
     int this_second[4];
@@ -38,16 +38,16 @@ void FUN_004f6880(void)
     this_second[3] = 0xe2;
     LoadStringA(app_instance, 0x25ef, &text_buffer, 0xff);
     this_cache_first = (int)&text_buffer;
-    if (open_window(3, the_first, this_cache_first, 0x24, FUN_004f69f0, no_key_action, 0) != 0) {
+    if (open_window(3, the_first, this_cache_first, 0x24, draw_telemetry_window, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 1, network_player);
         load_page_picture(s_racepan2_pcx_0071b358, 0, 0, 0x280, 0x1cc, 0x14);
-        FUN_004a1880();
+        draw_zone_strip();
         save_screen();
         show_page(0);
     }
     LoadStringA(app_instance, 0x25f0, &text_buffer, 0xff);
     the_cache_second = (int)&text_buffer;
-    if (open_window(7, this_second, the_cache_second, 0x24, FUN_004f6ac0, no_key_action, 0) != 0) {
+    if (open_window(7, this_second, the_cache_second, 0x24, draw_course_window, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 5, network_player);
         load_page_picture(s_racepan2_pcx_0071b368, 0, 0, 0x280, 0x1cc, 0x14);
         draw_race_name_bar();

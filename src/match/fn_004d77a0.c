@@ -8,7 +8,7 @@ extern char mail_count;
 extern short player_team;
 int remove_deleted_mail(int team);
 
-void FUN_004d77a0(void)
+void move_or_drop_sponsor_offers(void)
 {
     int the_message;
     int i;

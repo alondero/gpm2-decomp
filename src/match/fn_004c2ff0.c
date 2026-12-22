@@ -14,16 +14,16 @@ typedef struct {
 } F432_ROW;
 
 extern unsigned char season_number;
-unsigned int FUN_00411200(int team, int season, unsigned int points);
+unsigned int set_points_in_season(int team, int season, unsigned int points);
 int find_driver(unsigned int team, unsigned int seat);
 
-void FUN_004c2ff0(int team)
+void keep_season_history(int team)
 {
     int the_result;
     int the_counter;
 
     the_counter = 0;
-    FUN_00411200(team, season_number, teams[team].points);
+    set_points_in_season(team, season_number, teams[team].points);
     teams[team].history[(unsigned int)season_number].position =
         (unsigned short)teams[team].position;
     for (; the_counter < 3; the_counter = the_counter + 1) {

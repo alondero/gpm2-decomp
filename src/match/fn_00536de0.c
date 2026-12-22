@@ -9,7 +9,7 @@ extern int DAT_0071c8cc;
 extern int centre_window();
 extern int allocate();
 extern int release();
-extern int FUN_005354c0();
+extern int send_dde_packet();
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int, int, int, int, int);
 
@@ -35,7 +35,7 @@ int __stdcall FUN_00536de0(int handle, int param_2, int param_3, int param_4)
             the_wparam = SendDlgItemMessageA(handle, 0x3ee, 0xe, 0, 0) + 1;
             if (allocate((int)&this_lparam, the_wparam) == 0) {
                 SendDlgItemMessageA(handle, 0x3ee, 0xd, the_wparam, this_lparam);
-                FUN_005354c0(DAT_0054ce78, this_lparam, the_wparam);
+                send_dde_packet(DAT_0054ce78, this_lparam, the_wparam);
                 release((int)&this_lparam);
             }
             return 1;

@@ -12,7 +12,7 @@ extern char s_sponpics_edy_007186d0[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int sort_sponsors(void);
 
-void FUN_0047e770(void)
+void load_sponsor_buttons(void)
 {
     sort_sponsors();
     page_choice_1 = 0;

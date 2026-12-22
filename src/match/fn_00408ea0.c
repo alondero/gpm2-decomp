@@ -13,7 +13,7 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 
-void FUN_00408ea0(int param_1, char colour, int param_3, int param_4)
+void draw_letter_pixels(int picture, char colour, int width, int height)
 {
     int screen;
     int j;
@@ -26,24 +26,24 @@ void FUN_00408ea0(int param_1, char colour, int param_3, int param_4)
     screen_2 = framebuffer;
     local_1 = glyph_x;
     colour_5 = colour;
-    param_1 += (int)((unsigned int)glyph_index * param_3) * param_4;
+    picture += (int)((unsigned int)glyph_index * width) * height;
     screen_2 += glyph_y * 0x280 + glyph_x;
     screen = screen_2;
-    for (k = 0; k < param_4; k++) {
+    for (k = 0; k < height; k++) {
         local_2 = glyph_x;
-        for (j = 0; j < param_3 && local_2 < 0x280; j++) {
-            if (*(unsigned char *)(param_1) == 0xf) {
+        for (j = 0; j < width && local_2 < 0x280; j++) {
+            if (*(unsigned char *)(picture) == 0xf) {
                 *(char *)(screen_2) = colour_5;
             }
             else {
-                if (*(unsigned char *)(param_1) != 0) {
-                    *(char *)(screen_2) = *(char *)(param_1);
+                if (*(unsigned char *)(picture) != 0) {
+                    *(char *)(screen_2) = *(char *)(picture);
                 }
             }
-            param_1++;
+            picture++;
             screen_2++;
         }
-        screen_2 -= param_3;
+        screen_2 -= width;
         screen_2 += 0x280;
     }
 }

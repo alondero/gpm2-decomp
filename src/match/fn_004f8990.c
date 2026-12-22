@@ -6,7 +6,7 @@
 extern int main_window;
 int store_window();
 
-void FUN_004f8990()
+void set_up_main_window_entry()
 {
     windows[0].kind = 4294967295;
     windows[0].field_04 = 0;

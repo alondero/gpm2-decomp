@@ -6,7 +6,7 @@ extern int pressed_key;
 int move_tag_player();
 int send_packet();
 
-void FUN_004d6660()
+void tag_page_key()
 {
     int data[3];
 

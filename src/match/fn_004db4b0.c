@@ -19,7 +19,7 @@ extern int find_driver();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004db4b0(int team)
+void draw_worn_parts_mail(int team)
 {
     int text_3;
     int text_2;

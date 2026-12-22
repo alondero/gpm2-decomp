@@ -65,12 +65,12 @@ extern char text_colour;
 extern int app_instance;
 extern char DAT_0071aa94;
 int draw_number(int number, int x, int y, int font);
-int FUN_00403950(char *text, int x, int y, int font);
+int draw_vertical_text(char *text, int x, int y, int font);
 int draw_text(byte *text, int x, int y, int font);
 int draw_line();
 int draw_page_background(char background);
-int FUN_004111c0(int team, int param_2);
-int FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9);
+int points_in_season(int team, int season);
+int draw_3d_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9);
 int sprintf();
 int strcpy();
 
@@ -153,8 +153,8 @@ void draw_achievement_graph_page(void)
   }
   else {
     for (f.loop = 0; f.loop < (f.drivers + 0); f.loop = f.loop + 1) {
-      if ((int)f.maxval < FUN_004111c0((int)player_team,f.loop)) {
-        f.maxval = FUN_004111c0((int)player_team,f.loop);
+      if ((int)f.maxval < points_in_season((int)player_team,f.loop)) {
+        f.maxval = points_in_season((int)player_team,f.loop);
       }
     }
     f.local_8 = f.maxval;
@@ -182,12 +182,12 @@ void draw_achievement_graph_page(void)
       f.barheight = (0xf - *(short *)((unsigned char (*)[0x1c])(&DAT_0069f3e2 + player_team * 0xe78))[f.loop]) * 0x10;
     }
     else {
-      f.helper = FUN_004111c0((int)player_team,f.loop);
+      f.helper = points_in_season((int)player_team,f.loop);
       f.barheight = ((f.widtharea + 0) * f.helper) / f.scaledmax;
     }
-    FUN_0047c3e0(f.loop * 0x23 + 0x3c,f.ybase,0x1e,-f.barheight,8,0xc,0xdc,0xca,0xbc);
+    draw_3d_bar(f.loop * 0x23 + 0x3c,f.ybase,0x1e,-f.barheight,8,0xc,0xdc,0xca,0xbc);
     sprintf(f.text,&DAT_0071aa94,f.loop + 0x7cc);
-    FUN_00403950(f.text,f.loop * 0x23 + 0x43,0x168,0);
+    draw_vertical_text(f.text,f.loop * 0x23 + 0x43,0x168,0);
   }
   text_colour = 0xdc;
   LoadStringA(app_instance,0x1062,&text_buffer,0xff);

@@ -4,21 +4,21 @@
 #include "driver.h"
 #include "team.h"
 
-int FUN_00427ab0(void);
+int find_free_driver(void);
 unsigned int driver_has_next_contract(unsigned int driver);
-int FUN_0042b030(unsigned int person, int *param_2, int *param_3);
+int find_next_contract(unsigned int person, int *team, int *seat);
 int rand();
 
-int FUN_00427580(int driver, int other_driver)
+int swap_driver_records(int driver, int other_driver)
 {
-    int local_8;
+    int seat_index;
     int the_other_team;
     unsigned int local_bc[44];
-    int local_c0;
+    int this_seat;
     int other_team;
 
     if ((other_driver < 0) || (other_driver >= 78)) {
-        other_driver = FUN_00427ab0();
+        other_driver = find_free_driver();
     }
     if ((driver < 0) || (driver >= 78)) {
         do {
@@ -28,13 +28,13 @@ int FUN_00427580(int driver, int other_driver)
     *(struct driver *)(local_bc) = drivers[other_driver];
     drivers[other_driver] = drivers[driver];
     drivers[driver] = *(struct driver *)(local_bc);
-    FUN_0042b030(other_driver, &other_team, &local_c0);
-    FUN_0042b030(driver, &the_other_team, &local_8);
+    find_next_contract(other_driver, &other_team, &this_seat);
+    find_next_contract(driver, &the_other_team, &seat_index);
     if (driver_has_next_contract(other_driver) != 0) {
-        teams[other_team].contracts[local_c0 + 4].person = (unsigned char)driver;
+        teams[other_team].contracts[this_seat + 4].person = (unsigned char)driver;
     }
     if (driver_has_next_contract(driver) != 0) {
-        teams[the_other_team].contracts[local_8 + 4].person = (unsigned char)other_driver;
+        teams[the_other_team].contracts[seat_index + 4].person = (unsigned char)other_driver;
     }
     return other_driver;
 }

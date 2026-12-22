@@ -20,7 +20,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
-void FUN_0047cad0(int redraw)
+void draw_merchandise_income(int redraw)
 {
     unsigned int mm_6;
     int g;

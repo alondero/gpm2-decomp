@@ -17,7 +17,7 @@ extern unsigned char DAT_00715f68;
 extern unsigned char DAT_00715f6c;
 extern unsigned char *country_names;
 int draw_text();
-unsigned char * driver_name_from_byte(int param_1);
+unsigned char * driver_name_from_byte(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int load_helmet(unsigned int driver);
 int draw_box(int x, int y, int width, int height, int style);
@@ -25,7 +25,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
-void FUN_0042a680(int redraw)
+void draw_formula_one_driver_details(int redraw)
 {
     int text_4;
     int text_3;

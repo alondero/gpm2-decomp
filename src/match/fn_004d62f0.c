@@ -6,16 +6,16 @@
 
 extern int network_players;
 int restore_screen(void);
-int FUN_004d6340(void);
-int FUN_004d64d0(int player, unsigned char param_2);
+int draw_tag_names(void);
+int draw_tag_player(int player, unsigned char flags);
 
-void FUN_004d62f0(void)
+void draw_tag_page(void)
 {
     int i;
 
     restore_screen();
     for (i = 0; i < network_players; i = i + 1) {
-        FUN_004d64d0(i, 0);
+        draw_tag_player(i, 0);
     }
-    FUN_004d6340(0);
+    draw_tag_names(0);
 }

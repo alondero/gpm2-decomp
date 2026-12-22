@@ -7,7 +7,7 @@ int show_failed_to_qualify_page(void);
 int show_start_lights_page(void);
 int choose_race_drivers(void);
 
-void FUN_004aa140(void)
+void leave_qualifying_times(void)
 {
     int bVar1;
     int i;

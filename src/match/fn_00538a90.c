@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538a90.
 
-extern char DAT_00538da0[];
+extern char add_session_to_list[];
 extern int DAT_005425c4;
 extern int DAT_005425c8;
 extern char DAT_005487a0[];
@@ -11,8 +11,8 @@ extern char text_buffer[];
 extern int app_instance;
 extern char DAT_0071eb08[];
 extern int centre_window();
-extern int FUN_00538170();
-extern int FUN_00538620();
+extern int list_direct_play_sessions();
+extern int free_session_list();
 __declspec(dllimport) int __stdcall EnableWindow(int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
@@ -24,7 +24,7 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int sprintf();
 struct block_16 { char bytes[16]; };
 
-int __stdcall FUN_00538a90(int handle, int param_2, int param_3, int param_4)
+int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int local_1;
     char the_lparam[200];
@@ -36,7 +36,7 @@ int __stdcall FUN_00538a90(int handle, int param_2, int param_3, int param_4)
     case 0x110:
         centre_window(handle, link_window);
         DAT_005425c8 = GetDlgItem(handle, 0x3ee);
-        local_2 = FUN_00538170(0, (int)DAT_00538da0, DAT_005425c8, 0);
+        local_2 = list_direct_play_sessions(0, (int)add_session_to_list, DAT_005425c8, 0);
         if (local_2 < 0) {
             EndDialog(handle, 0);
             return 0;
@@ -81,7 +81,7 @@ int __stdcall FUN_00538a90(int handle, int param_2, int param_3, int param_4)
                 *(struct block_16 *)DAT_005487a0 = *(struct block_16 *)(local_1);
             }
         case 2:
-            FUN_00538620(DAT_005425c8);
+            free_session_list(DAT_005425c8);
             EndDialog(handle, param_3 == 1 ? 1 : 0);
             break;
         }

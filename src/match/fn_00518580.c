@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518580.
 
-extern int DAT_00651108;
+extern int race_buttons_held;
 extern int DAT_0066d1a8;
 
-void FUN_00518580()
+void hold_race_buttons()
 {
-    DAT_00651108 = 1;
+    race_buttons_held = 1;
     DAT_0066d1a8 = 0;
 }

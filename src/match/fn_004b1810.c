@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "lap.h"
 #include "speed.h"
 #include "transport.h"
 #include "result.h"
@@ -14,7 +15,6 @@ extern unsigned char DAT_0061b26e;
 extern unsigned char DAT_00638800;
 extern unsigned char DAT_00638a32;
 extern unsigned char DAT_00638a33;
-extern unsigned char DAT_00638a40;
 extern unsigned char driver_message_first;
 extern unsigned char pole_driver;
 extern unsigned char grid_slots;
@@ -42,7 +42,7 @@ extern unsigned char car_incident;
 extern unsigned char tv_report;
 extern unsigned char DAT_006510d1;
 extern unsigned char running_team;
-extern unsigned char DAT_00651110;
+extern unsigned char zone_colours;
 extern unsigned char DAT_00651240;
 extern unsigned char session_over_ticks;
 extern unsigned char DAT_006514ce;
@@ -56,14 +56,14 @@ extern unsigned char DAT_00651b50;
 extern unsigned char DAT_00651b78;
 extern unsigned char DAT_006610f8;
 extern unsigned char race_speed;
-extern unsigned char DAT_00661137;
+extern unsigned char grid_is_set;
 extern unsigned char DAT_00661208;
 extern unsigned char DAT_0066120a;
 extern unsigned char DAT_00662c78;
 extern unsigned char teams_to_run_count;
-extern unsigned char DAT_0066d200;
+extern unsigned char car_order;
 extern unsigned char cars_finished;
-extern unsigned char DAT_0066d250;
+extern unsigned char test_track;
 extern unsigned char laps_to_run;
 extern unsigned char DAT_0066d260;
 extern unsigned char DAT_0066d261;
@@ -89,14 +89,14 @@ extern unsigned char race_flags;
 extern unsigned char driver_message_next;
 extern unsigned char DAT_006789d0;
 extern unsigned char cars_on_track;
-extern unsigned char DAT_0067d82e;
+extern unsigned char race_step_count;
 extern unsigned char DAT_0067d840;
 extern unsigned char DAT_0067d9c6;
 extern unsigned char DAT_0067db00;
 extern unsigned char race_page_open;
 extern unsigned char session_started;
 extern unsigned char race_seat;
-extern unsigned char DAT_0067dbd0;
+extern unsigned char time_per_point;
 extern unsigned char race_message_shown;
 extern unsigned char last_driver_message;
 extern unsigned char fastest_pit_times;
@@ -123,14 +123,14 @@ void read_race_state(HFILE file)
     _lread(file, corner_speeds[0], 0x1f8);
     _lread(file, &first_finisher, 2);
     _lread(file, &target_weather, 1);
-    _lread(file, &DAT_00661137, 1);
+    _lread(file, &grid_is_set, 1);
     _lread(file, &DAT_00651240, 1);
     _lread(file, &focus_car, 2);
     _lread(file, &race_seat, 2);
     _lread(file, &race_team, 2);
     _lread(file, &track_number, 2);
     _lread(file, &DAT_00662c78, 2);
-    _lread(file, &DAT_00651110, 300);
+    _lread(file, &zone_colours, 300);
     _lread(file, &race_results[0], 0x222);
     _lread(file, &race_times[0], 0x222);
     _lread(file, &last_lap_times[0], 0x222);
@@ -139,11 +139,11 @@ void read_race_state(HFILE file)
     _lread(file, &car_incident, 0x27);
     _lread(file, &car_has_stalled, 0x27);
     _lread(file, &leader_lap, 2);
-    _lread(file, &DAT_0067dbd0, 4);
+    _lread(file, &time_per_point, 4);
     _lread(file, &race_flags, 2);
-    _lread(file, &DAT_0066d200, 0x4e);
-    _lread(file, &DAT_00661137, 1);
-    _lread(file, &DAT_00638a40, 0x138);
+    _lread(file, &car_order, 0x4e);
+    _lread(file, &grid_is_set, 1);
+    _lread(file, &best_laps[0], 0x138);
     _lread(file, &DAT_00651b50, 0x27);
     _lread(file, &race_page_open, 1);
     _lread(file, &roll_length, 1);
@@ -157,7 +157,7 @@ void read_race_state(HFILE file)
     _lread(file, &cars_finished, 2);
     _lread(file, &DAT_00638a32, 1);
     _lread(file, transport_plans[0].wanted, 0xb6);
-    _lread(file, &DAT_0067dbd0, 4);
+    _lread(file, &time_per_point, 4);
     _lread(file, &DAT_00661208, 2);
     _lread(file, &race_message_texts, 0x5e6);
     _lread(file, &race_message_shown, 2);
@@ -176,17 +176,17 @@ void read_race_state(HFILE file)
     _lread(file, &DAT_0066d261, 1);
     _lread(file, &DAT_006610f8, 1);
     _lread(file, &grid_slots, 0x140);
-    _lread(file, &DAT_00651110, 300);
+    _lread(file, &zone_colours, 300);
     _lread(file, &DAT_00651240, 1);
     _lread(file, &lap_positions, 0xdb6);
     _lread(file, &DAT_0066d3cc, 2);
     _lread(file, &DAT_0066d262, 2);
     _lread(file, &DAT_006514ce, 2);
-    _lread(file, &DAT_0066d250, 2);
+    _lread(file, &test_track, 2);
     _lread(file, &DAT_0066d3d0, 1);
     _lread(file, &DAT_00647457, 1);
     _lread(file, &DAT_0066d260, 1);
-    _lread(file, &DAT_0067d82e, 1);
+    _lread(file, &race_step_count, 1);
     _lread(file, &weather_now, 1);
     _lread(file, &race_ticks, 2);
     _lread(file, &target_weather, 1);

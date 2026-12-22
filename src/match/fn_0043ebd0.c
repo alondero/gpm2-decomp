@@ -10,7 +10,7 @@ int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0043ebd0(int param_1, int redraw)
+void draw_driver_rating(int row, int redraw)
 {
     int the_ypos;
     int the_xpos;
@@ -19,8 +19,8 @@ void FUN_0043ebd0(int param_1, int redraw)
 
     this_xlow = 0x9a;
     xhigh_2 = 0x171;
-    the_ypos = param_1 * 0x14 + 0x34;
-    if (param_1 < 6) {
+    the_ypos = row * 0x14 + 0x34;
+    if (row < 6) {
         the_xpos = this_xlow;
     }
     else {
@@ -30,7 +30,7 @@ void FUN_0043ebd0(int param_1, int redraw)
     if (redraw != 0) {
         shade_area(the_xpos + panel_x, the_ypos + panel_y, 0x4b, 0x10, 0x400);
     }
-    draw_panel_text((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[param_1 + page_choice_2 * 0xae]],
+    draw_panel_text((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[row + page_choice_2 * 0xae]],
         the_xpos, the_ypos, 0, 0xdc);
     if (redraw != 0) {
         show_area(the_xpos + panel_x, the_ypos + panel_y, 0x50, 0x10);

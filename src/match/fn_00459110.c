@@ -21,7 +21,7 @@ extern int text_width();
 extern int draw_picture();
 extern int draw_page_background();
 extern int draw_car_name_button();
-extern int FUN_00459650();
+extern int draw_driver_aid();
 extern int draw_chassis_weight();
 extern int draw_page_title();
 extern int draw_bar();
@@ -144,7 +144,7 @@ void draw_driver_aids_page(void)
         }
         draw_bar(_f.local_8 - 0x24, *(int *)((char *)&_f.local_74 + _f.i * 4) + 0x2f, 0x46, 0xc, _f.value, 0x64, 4);
         draw_text((int)_f.text_2, _f.local_8 - (text_width((int)_f.text_2, 0) >> 1), *(int *)((char *)&_f.local_74 + _f.i * 4) + 0x2e, 0);
-        FUN_00459650(_f.i, 0);
+        draw_driver_aid(_f.i, 0);
         if (page_context == 6) {
             _f.local_90 = *(unsigned char *)(DAT_0069f050 + _f.i + page_choice_1 * 0xe78);
             _f.local_8c = *(unsigned char *)(DAT_0069f050 + _f.i + player_team * 0xe78);

@@ -22,13 +22,13 @@ int add_control(unsigned int value, unsigned int label, unsigned int x, int y, i
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int add_icon_bar(void);
-int FUN_004e9dd0(void);
+int list_drivers_by_position(void);
 int draw_drivers_points_page(void);
 int drivers_points_page_action(void);
 
 void show_drivers_points_page(void)
 {
-    page_choice_3 = FUN_004e9dd0();
+    page_choice_3 = list_drivers_by_position();
     page_choice_1 = 0;
     page_choice_2 = 0;
     load_file(s_general_edy_0071b0a0, control_pictures, 0xce40);

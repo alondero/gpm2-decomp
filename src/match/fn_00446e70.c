@@ -12,7 +12,7 @@ int show_main_page(void);
 int show_career_options_page(void);
 int set_up_new_game(void);
 int draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw);
-int FUN_00446d90(int redraw);
+int draw_scenario_text(int redraw);
 
 void scenarios_panel_action(void)
 {
@@ -40,7 +40,7 @@ void scenarios_panel_action(void)
             draw_wide_button(panel_x + 0x14, old * 0x23 + panel_y + 0x37, 3, 0, 1, old, 1);
             draw_wide_button(panel_x + 0x14, page_choice_1 * 0x23 + panel_y + 0x37, 3, 1, 1, page_choice_1,
                 1);
-            FUN_00446d90(1);
+            draw_scenario_text(1);
         }
         break;
     case 7:

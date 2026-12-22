@@ -9,10 +9,10 @@ extern int DAT_0067d828;
 extern short two_cars_view_on;
 extern unsigned char race_page_open;
 int palette_is_black();
-void FUN_004a20c0(void (*param_1)(), int param_2);
+void fade_and_call(void (*param_1)(), int param_2);
 void choose_pit_car(int team, int seat, int context);
 void show_pit_stops_page();
-void FUN_00516460();
+void leave_pit_stops_page();
 
 void show_pit_stops(int player, int a, int b)
 {
@@ -23,11 +23,11 @@ void show_pit_stops(int player, int a, int b)
     DAT_0054e12c = 0;
     race_page_open = 0;
     if (team_transport[player].flags & 1) {
-        FUN_00516460();
+        leave_pit_stops_page();
     } else {
         choose_pit_car(player, a, b);
         if (palette_is_black() != 0) {
-            FUN_004a20c0(show_pit_stops_page, 0);
+            fade_and_call(show_pit_stops_page, 0);
         } else {
             show_pit_stops_page();
         }

@@ -9,10 +9,10 @@ extern unsigned char text_buffer;
 extern unsigned int DAT_006e86a0;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
-int FUN_004080c0(void);
+int lock_buffers(void);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_00407f50(void)
+unsigned int allocate_buffers(void)
 {
     int counter_9;
     int sizes_8[14];
@@ -54,6 +54,6 @@ unsigned int FUN_00407f50(void)
             (&DAT_006e86a0)[counter_9] = 0;
         }
     }
-    FUN_004080c0();
+    lock_buffers();
     return 1;
 }

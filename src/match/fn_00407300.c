@@ -9,9 +9,9 @@ extern int pressed_key;
 extern int panel_control_count;
 extern int panel_control;
 int draw_panel_control(int control, unsigned char flags);
-unsigned int FUN_00407560(unsigned int key, unsigned int param_2);
+unsigned int key_matches(unsigned int key, unsigned int shortcut);
 
-void FUN_00407300(void)
+void panel_key_down(void)
 {
     int control;
 
@@ -20,7 +20,7 @@ void FUN_00407300(void)
     }
     else {
         for (; control + 0 < panel_control_count; control = control + 1) {
-            if (FUN_00407560(panel_controls[control].key, pressed_key) == 1) {
+            if (key_matches(panel_controls[control].key, pressed_key) == 1) {
                 if (((((&DAT_006e575c)[control * 0x40] & 1) == 1) == 0)) {
                     if (panel_controls[control].type == 4) {
                         panel_control = control;

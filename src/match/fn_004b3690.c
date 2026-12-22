@@ -16,11 +16,11 @@ extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern char s_gpm2_wal__0071946c[];
 extern char s_gpm2_wav__00719460[];
-MCIERROR FUN_004b3770(unsigned char param_1, unsigned int handle, unsigned int param_3);
+MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int param_3);
 int strcat();
 int strcpy();
 
-void FUN_004b3690(unsigned int param_1, LPCSTR name)
+void play_wave_file(unsigned int param_1, LPCSTR name)
 {
     char text [100];
     HFILE file;
@@ -43,6 +43,6 @@ void FUN_004b3690(unsigned int param_1, LPCSTR name)
     strcat(text, name);
     strcpy(&DAT_007192c0, text);
     strcpy(&DAT_007191f8, text);
-    FUN_004b3770(0, main_window, text);
+    play_with_mci(0, main_window, text);
     return;
 }

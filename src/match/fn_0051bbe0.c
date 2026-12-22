@@ -16,14 +16,14 @@ void send_packet();
 void stop_page_timer();
 void load_file();
 void send_link_lobby_packet();
-void FUN_00518c50();
+void load_slider_picture();
 void open_two_cars_page();
 void open_race_page();
 void resume_race_clock();
-void FUN_005117d0();
-void FUN_00487f10();
-void FUN_00513270();
-int FUN_0051bd00();
+void give_pit_places();
+void line_up_grid();
+void send_all_pit_stops();
+int first_running_seat();
 void show_pit_stops();
 
 void live_results_page_action(void)
@@ -37,7 +37,7 @@ void live_results_page_action(void)
         if (page_context == 1) {
             send_link_lobby_packet();
             if (two_cars_view_on != 0) {
-                FUN_00518c50();
+                load_slider_picture();
                 open_two_cars_page();
             } else {
                 open_race_page();
@@ -46,16 +46,16 @@ void live_results_page_action(void)
                 }
             }
         } else {
-            FUN_005117d0();
-            FUN_00487f10();
+            give_pit_places();
+            line_up_grid();
             if (network_mode != 0) {
                 if (network_player == 0) {
                     DAT_00645fd0 = 0;
-                    FUN_00513270();
+                    send_all_pit_stops();
                     goto end;
                 }
             } else {
-                show_pit_stops(0, FUN_0051bd00(0), 1);
+                show_pit_stops(0, first_running_seat(0), 1);
             }
         }
     end:

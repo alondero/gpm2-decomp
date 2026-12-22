@@ -10,7 +10,7 @@ extern int unused_0;
 unsigned int tyre_pressure_step(int pressure);
 int ideal_tyre_pressure(int pressure);
 
-unsigned int FUN_004e2aa0(int team, int seat)
+unsigned int tyre_pressure_error(int team, int seat)
 {
     int first;
     int second;

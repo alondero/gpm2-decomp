@@ -4,10 +4,10 @@
 #include "car.h"
 
 extern unsigned int testing_car;
-int FUN_004fb150(int redraw);
+int draw_test_tyres(int redraw);
 int reset_tyre_pressure(int car);
 
-void FUN_004fb070(char param_1)
+void test_tyres_chosen(char param_1)
 {
     if (param_1 != -1) {
         cars[testing_car].tyres[0].condition = 100;
@@ -21,5 +21,5 @@ void FUN_004fb070(char param_1)
         cars[testing_car].tyre_set = 0;
         reset_tyre_pressure(testing_car);
     }
-    FUN_004fb150(1);
+    draw_test_tyres(1);
 }

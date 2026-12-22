@@ -3,7 +3,7 @@
 
 int show_main_page();
 
-void FUN_004707d0()
+void leave_finance_pages()
 {
     show_main_page();
 }

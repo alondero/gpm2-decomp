@@ -13,16 +13,16 @@ struct control {
     int top;                            /* +0x08 */
     int right;                          /* +0x0c */
     int bottom;                         /* +0x10 */
-    int field_14;                       /* +0x14 */
+    int is_picture_button;              /* +0x14 1 when a picture of its own replaces the tiles */
     int key;                            /* +0x18 keyboard shortcut */
     int text_x;                         /* +0x1c */
     int pressed_picture;                /* +0x20 picture while the mouse button is down (FUN_0044eb90) */
     int picture;                        /* +0x24 picture at other times */
     int tiles;                          /* +0x28 width in tiles, less the two ends */
     int value;                          /* +0x2c what the control stands for; the handler reads it */
-    int field_30;                       /* +0x30 */
-    int field_34;                       /* +0x34 */
-    int field_38;                       /* +0x38 */
+    int underline_width;                /* +0x30 line below the letter of the shortcut; 0 is none */
+    int underline_x;                    /* +0x34 from the start of the text */
+    int refresh_right;                  /* +0x38 right edge of the area that is redrawn */
     int flags;                          /* +0x3c bits; docs/CONTROL-SYSTEM.md */
 };
 

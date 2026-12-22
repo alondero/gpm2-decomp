@@ -4,7 +4,7 @@
 extern int network_player;
 extern int dde_queue_length[];
 extern int dde_queue[];
-extern int DAT_005498f0[];
+extern int dde_queue_type[];
 extern int dde_queue_machine[];
 extern int dde_queue_data[];
 extern int dde_queue_size[];
@@ -35,7 +35,7 @@ void FUN_00537b70(void)
         for (i = 0; dde_queue_length[0] > i; i++) {
             if (dde_queue[i] == 0) {
                 for (pp.i = i; pp.i < dde_queue_length[0]; pp.i++) {
-                    DAT_005498f0[pp.i] = DAT_005498f0[pp.i + 1];
+                    dde_queue_type[pp.i] = dde_queue_type[pp.i + 1];
                     dde_queue[pp.i] = dde_queue[pp.i + 1];
                     dde_queue_machine[pp.i] = dde_queue_machine[pp.i + 1];
                     dde_queue_data[pp.i] = dde_queue_data[pp.i + 1];

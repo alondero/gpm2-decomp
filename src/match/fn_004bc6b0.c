@@ -59,13 +59,13 @@ extern unsigned char DAT_007161d2;
 extern unsigned char DAT_00716260;
 extern char DAT_00716290;
 extern short _DAT_00716256;
-unsigned int FUN_00411200(int team, int season, unsigned int points);
-unsigned int FUN_00411260(int season, unsigned int points);
-unsigned int FUN_004112b0(int season, unsigned int season_points);
-int FUN_004197a0(void);
-int FUN_00427330(int driver, unsigned int team, unsigned int seat, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
+unsigned int set_points_in_season(int team, int season, unsigned int points);
+unsigned int set_winning_team_points(int season, unsigned int points);
+unsigned int set_winning_driver_points(int season, unsigned int season_points);
+int pick_spare_driver(void);
+int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigned int salary, unsigned int races, unsigned int race_bonus, unsigned int param_7);
 int clear_team_season(void);
-int FUN_00431000(void);
+int reset_morale(void);
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
@@ -78,19 +78,19 @@ unsigned int replace_removed_part(int team, int component);
 int change_engine(int team, int engine);
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
 unsigned char * newest_part(int team, int component);
-int FUN_004c9e00(void);
-int FUN_004cba90(int team, unsigned int handle, unsigned int text, char *text_2, unsigned int flags);
-int FUN_004cc8c0(int team, int other_team);
+int reassign_staff(void);
+int show_message_to_team(int team, unsigned int handle, unsigned int text, char *text_2, unsigned int flags);
+int fill_empty_seats(int team, int other_team);
 int FUN_004d1de0(unsigned int target, int team);
-int FUN_004e5330(int other_team);
+int add_high_score(int other_team);
 int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
-int FUN_004f1b80(void);
+int share_out_fuel_suppliers(void);
 unsigned int compare_unsigned();
 int memset();
 int qsort();
 int rand();
 
-void FUN_004bc6b0(void)
+void start_season(void)
 {
     int this_temp_1e8;
     char *the_text;
@@ -145,17 +145,17 @@ void FUN_004bc6b0(void)
             (&DAT_007161aa)[season_number] = drivers[local_54].id;
             (&DAT_007161d2)[season_number] =
                 teams[(unsigned int)drivers[local_54].team].name;
-            FUN_004112b0(season_number, drivers[local_54].season_points);
+            set_winning_driver_points(season_number, drivers[local_54].season_points);
         }
         if (((local_54 < 0xd) && (teams[local_54].position == 0)) &&
             (teams[local_54].control != 2)) {
             (&DAT_00716132)[season_number] = teams[local_54].name;
-            FUN_00411260(season_number, teams[local_54].points);
+            set_winning_team_points(season_number, teams[local_54].points);
         }
     }
     for (team_7 = 0; team_7 < 0xe; team_7 = team_7 + 1) {
         if (teams[team_7].control == 1) {
-            FUN_004e5330(team_7);
+            add_high_score(team_7);
         }
     }
     local_58 = count_absent_teams();
@@ -184,7 +184,7 @@ void FUN_004bc6b0(void)
             other_team_2 = team_7;
             teams[team_7].control = 0;
             add_news(0x23, team_7, 0);
-            FUN_004cc8c0(team_7, team_7);
+            fill_empty_seats(team_7, team_7);
             teams[team_7].contracts[4].is_signed = 0;
             teams[team_7].contracts[5].is_signed = 0;
             teams[team_7].contracts[6].is_signed = 0;
@@ -264,7 +264,7 @@ void FUN_004bc6b0(void)
             teams[other_team_2].points = 0;
             for (local_58 = 0; local_58 < (int)(unsigned int)season_number; local_58 = local_58 + 1) {
                 teams[other_team_2].history[local_58].position = 0xf;
-                FUN_00411200(other_team_2, local_58, 0);
+                set_points_in_season(other_team_2, local_58, 0);
             }
         }
     }
@@ -276,7 +276,7 @@ void FUN_004bc6b0(void)
             sponsors[team_7].wealth;
         sponsors[team_7].wealth = local_58;
     }
-    FUN_00431000();
+    reset_morale();
     clear_team_season();
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {
         if (teams[team_7].control == 2) {
@@ -415,7 +415,7 @@ void FUN_004bc6b0(void)
                 title = &title_buffer;
                 LoadStringA(app_instance, 0x1e8c, &text_buffer, 0xff);
                 the_text = &text_buffer;
-                FUN_004cba90(team_7, main_window, the_text, title, 0);
+                show_message_to_team(team_7, main_window, the_text, title, 0);
             }
             for (component_k = 0; (int)component_k < 0x13; component_k = component_k + 1) {
                 this_part = newest_part(team_7, component_k);
@@ -440,7 +440,7 @@ void FUN_004bc6b0(void)
             }
         }
     }
-    FUN_004c9e00();
+    reassign_staff();
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {
         the_abStack_b0[team_7 * 6] = (unsigned char)team_7;
         *(unsigned int *)((int)&local_b4 + team_7 * 6) = (unsigned int)teams[team_7].quality;
@@ -511,9 +511,9 @@ void FUN_004bc6b0(void)
                         drivers[local_58].seat = 1;
                     }
                     if (teams[local_9[0x10]].control == 0) {
-                        FUN_004197a0();
+                        pick_spare_driver();
                         DAT_006b7428 = DAT_006b7428 + 0x4e;
-                        FUN_00427330(0x4e, local_9[0x10], 2,
+                        put_driver_in_seat(0x4e, local_9[0x10], 2,
                             55000 - (unsigned int)teams[local_9[0x10]].quality * 2000,
                             (unsigned int)races_in_season, 500, 5000);
                     }
@@ -557,7 +557,7 @@ void FUN_004bc6b0(void)
         other_team_2 = other_team_2 + 1;
     }
     if ((rand() * 10) / 0x7fff < 8) {
-        FUN_004f1b80();
+        share_out_fuel_suppliers();
     }
     memset(buffer_9, 0, 0x40);
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {

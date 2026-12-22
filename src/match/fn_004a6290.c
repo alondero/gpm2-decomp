@@ -6,7 +6,7 @@ int draw_shaded_text(unsigned int text, unsigned int x, unsigned int y, unsigned
 int format_money(char currency, char *text, char *prefix, unsigned int amount);
 int memchr();
 
-void FUN_004a6290(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y,
+void draw_shaded_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y,
     unsigned int width, unsigned int shade)
 {
     struct {

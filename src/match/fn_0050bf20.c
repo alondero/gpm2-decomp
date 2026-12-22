@@ -7,19 +7,19 @@ extern unsigned char page_background;
 int load_backdrop();
 int load_icon_bar();
 int show_scrutineering_page();
-int FUN_0050bfa0();
-int FUN_0050cd80();
+int raise_morale_after_test();
+int play_out_race();
 int show_post_test_report_page();
 __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 
-void FUN_0050bf20()
+void show_after_session()
 {
     load_backdrop("dumgame.pcx", 0x104);
     load_icon_bar();
     if ((race_flags & 8) != 0) {
-        FUN_0050bfa0();
+        raise_morale_after_test();
     } else {
-        FUN_0050cd80();
+        play_out_race();
     }
     page_background = 0xff;
     if ((race_flags & 8) == 0) {

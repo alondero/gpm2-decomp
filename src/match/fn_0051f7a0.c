@@ -2,7 +2,7 @@
 extern unsigned char car_has_stalled[];
 extern int DAT_0054dfb0;
 
-void FUN_0051f7a0()
+void clear_stalled_cars()
 {
     int i;
 

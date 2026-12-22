@@ -23,27 +23,27 @@ void set_up_control(int control, char *label, unsigned int key, int key_position
         key = tolower((int)label[key_position - 1]);
     }
     page_controls[control].key = key;
-    page_controls[control].field_30 = 0;
-    page_controls[control].field_34 = 0;
+    page_controls[control].underline_width = 0;
+    page_controls[control].underline_x = 0;
     if (the_cursor != (char *)0x0) {
         while (*the_cursor != 0) {
             key_position = key_position - 1;
             if (key_position == 0) {
-                page_controls[control].field_30 = label_letter_width(*the_cursor) - 1;
-                page_controls[control].field_34 = the_total;
+                page_controls[control].underline_width = label_letter_width(*the_cursor) - 1;
+                page_controls[control].underline_x = the_total;
             }
             the_total = the_total + label_letter_width(*the_cursor++);
         }
     }
     page_controls[control].text_x =
         (page_controls[control].left * 1) + ((the_width - the_total) >> 1);
-    page_controls[control].field_14 = picture;
-    if (page_controls[control].field_14 != 0) {
+    page_controls[control].is_picture_button = picture;
+    if (page_controls[control].is_picture_button != 0) {
         if ((page_controls[control].type != -0x8000) &&
             (page_controls[control].type != 0x11)) {
             page_controls[control].right = page_controls[control].left + 0x3c;
             page_controls[control].bottom = page_controls[control].top + 0x2c;
-            page_controls[control].field_38 = page_controls[control].left + 0x3c;
+            page_controls[control].refresh_right = page_controls[control].left + 0x3c;
         }
         if (picture < 0) {
             page_controls[control].pressed_picture = picture;
@@ -53,7 +53,7 @@ void set_up_control(int control, char *label, unsigned int key, int key_position
             page_controls[control].pressed_picture = picture - 1;
             page_controls[control].picture = picture;
         }
-        page_controls[control].field_14 = 1;
+        page_controls[control].is_picture_button = 1;
     }
     strcpy(&page_text + control * 0x32, label);
 }

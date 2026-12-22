@@ -19,7 +19,7 @@ extern short current_year;
 extern int show_panel();
 extern int close_panel();
 extern int team_with_next_staff();
-extern int FUN_0041ec30();
+extern int draw_recruitment_row();
 extern int invent_replacement();
 extern int show_staff_offer_page();
 extern int show_message();
@@ -41,7 +41,7 @@ void recruitment_panel_action(void)
     int local_1;
     int person_2;
     char unused_5[4];
-    int local_12;
+    int row_2;
     char text[200];
     int text_6;
 
@@ -58,16 +58,16 @@ void recruitment_panel_action(void)
             LoadStringA(app_instance, 0x23fa, (int)text_buffer, 0xff);
             text_5 = (int)text_buffer;
             strcpy((int)(panel_text + 0x32), text_5);
-            panel_controls[1].field_30 = 7;
-            panel_controls[1].field_34 = 0;
+            panel_controls[1].underline_width = 7;
+            panel_controls[1].underline_x = 0;
         }
         else {
             LoadStringA(app_instance, 0x12f3, (int)text_buffer, 0xff);
             text_6 = (int)text_buffer;
             strcpy((int)(panel_text + 0x32), text_6);
             panel_controls[1].key = 0x6e;
-            panel_controls[1].field_30 = 7;
-            panel_controls[1].field_34 = 0;
+            panel_controls[1].underline_width = 7;
+            panel_controls[1].underline_x = 0;
         }
         page_choice_1 = 0x10 - page_choice_1;
         if (page_choice_1 != 0) {
@@ -113,13 +113,13 @@ void recruitment_panel_action(void)
         }
         return;
     default:
-        local_12 = page_choice_2 - page_choice_1;
-        local_12 = page_choice_2;
+        row_2 = page_choice_2 - page_choice_1;
+        row_2 = page_choice_2;
         page_choice_2 = panel_control - 4 + page_choice_1;
         page_choice_2 = panel_control - 4;
-        if ((page_choice_2 + 0) != local_12) {
-            FUN_0041ec30(local_12, 1);
-            FUN_0041ec30(page_choice_2, 1);
+        if ((page_choice_2 + 0) != row_2) {
+            draw_recruitment_row(row_2, 1);
+            draw_recruitment_row(page_choice_2, 1);
         }
         return;
     }

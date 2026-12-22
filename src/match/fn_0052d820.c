@@ -35,18 +35,18 @@ extern int restore_control_area();
 extern int open_race_page();
 extern int resume_race_clock();
 extern int stop_race_clock();
-extern int FUN_004a1eb0();
+extern int watch_next_team();
 extern int store_window();
-extern int FUN_0050bf00();
+extern int end_race_session();
 extern int set_race_slider();
-extern int FUN_00516750();
+extern int sort_pit_laps();
 extern int show_driver_orders_panel();
 extern int add_system_menu();
-extern int FUN_00525ac0();
+extern int open_live_results();
 extern int open_two_cars_page();
 extern int draw_two_cars_panel();
-extern int FUN_0052e550();
-extern int FUN_0052e910();
+extern int add_two_cars_message();
+extern int show_two_cars_message();
 extern int request_race_list_page();
 extern int send_race_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -107,12 +107,12 @@ void two_cars_page_action(void)
             }
             if (cars[focus_car].pit_request == 0) {
                 cars[focus_car].pit_request = 1;
-                FUN_0052e550(0xf, _f.car, cars[_f.car].pit_request);
+                add_two_cars_message(0xf, _f.car, cars[_f.car].pit_request);
             }
             else {
                 if (cars[focus_car].pit_request == 1) {
                     cars[focus_car].pit_request = 0;
-                    FUN_0052e550(0xf, _f.car, cars[_f.car].pit_request);
+                    add_two_cars_message(0xf, _f.car, cars[_f.car].pit_request);
                 }
             }
             if (network_mode != 0 && network_player != 0) {
@@ -138,7 +138,7 @@ void two_cars_page_action(void)
                 break;
             }
             _f.other_control = race_team;
-            FUN_004a1eb0();
+            watch_next_team();
             if ((race_team + 0) != _f.other_control) {
                 open_two_cars_page();
             }
@@ -184,7 +184,7 @@ void two_cars_page_action(void)
                 }
             }
             _f.control_3 = find_control(_f.local_c * 5 + 0x32);
-            FUN_00516750(cars[focus_car].team);
+            sort_pit_laps(cars[focus_car].team);
             _f.i = 0;
             _f.other_control = _f.control;
             for (; _f.i < 4; _f.other_control++, _f.i++, _f.control_3++) {
@@ -217,7 +217,7 @@ void two_cars_page_action(void)
         case 0x50:
             _f.local_20 = 0;
             _f.other_control = (_f.control_value - 0x3c) / 2;
-            _f.local_28 = ((short (*)[771])((int)&cars[0].field_06e))[((&focus_car)[0] + 0)][_f.other_control];
+            _f.local_28 = ((short (*)[771])((int)&cars[0].pace))[((&focus_car)[0] + 0)][_f.other_control];
             _f.value = (mouse_x - page_controls[active_control].left) - 2;
             if (network_mode != 0 && network_player != 0) {
                 send_race_action(0, focus_car, _f.other_control + 1, _f.value, 0);
@@ -237,7 +237,7 @@ void two_cars_page_action(void)
         LoadStringA(app_instance, 0x1bef, (int)text_buffer, 0xff);
         _f.text_3 = (int)text_buffer;
         if (show_message(main_window, _f.text_3, _f.title_3, 1) == 1) {
-            FUN_0050bf00();
+            end_race_session();
         }
         else {
             resume_race_clock();
@@ -255,10 +255,10 @@ void two_cars_page_action(void)
         }
         break;
     case 3:
-        FUN_0052e550(0xe, 0xa, 1);
+        add_two_cars_message(0xe, 0xa, 1);
         break;
     case 5:
-        FUN_0052e910();
+        show_two_cars_message();
         break;
     case 0x21:
         page_choice_1 = 9;
@@ -300,10 +300,10 @@ void two_cars_page_action(void)
         request_race_list_page();
         break;
     case 0x24:
-        FUN_00525ac0();
+        open_live_results();
         break;
     case 0x25:
-        FUN_0052e550(0xb, -1, -1);
+        add_two_cars_message(0xb, -1, -1);
         break;
     }
     if (active_control == -2) {

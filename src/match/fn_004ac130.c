@@ -4,7 +4,7 @@
 extern int game_folder;
 int _chdir();
 
-void FUN_004ac130()
+void return_to_game_folder()
 {
     _chdir(&game_folder);
 }

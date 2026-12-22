@@ -27,13 +27,13 @@ int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned in
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int restore_area(int x, int y, int width, int height);
-int FUN_004a6300();
+int redraw_money();
 int cost_of_transport(int team);
 int hospitality_cost(int team);
 int sprintf();
 int strcpy();
 
-void FUN_004a5ce0(int driver, int redraw)
+void draw_transport_row(int driver, int redraw)
 {
     int this_maximum;
     unsigned int x_3;
@@ -92,29 +92,29 @@ void FUN_004a5ce0(int driver, int redraw)
         redraw_text(this_text, e + 0x9b, f, 0x28, 0);
     }
     if (driver < 4) {
-        FUN_004a6300(&DAT_00718b48,
+        redraw_money(&DAT_00718b48,
             (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62) *
             team_transport[page_choice_1].person_cost, e + 0xd7, f, 0x3c, 0);
     }
     else if (driver == 4) {
-        FUN_004a6300(&DAT_00718b4c,
+        redraw_money(&DAT_00718b4c,
             (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62) *
             team_transport[page_choice_1].car_cost, e + 0xd7, f, 0x3c, 0);
     }
     else if (driver == 5) {
-        FUN_004a6300(&DAT_00718b50,
+        redraw_money(&DAT_00718b50,
             (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62) *
             team_transport[page_choice_1].parts_cost, e + 0xd7, f, 0x3c, 0);
     }
     else if (driver == 6) {
-        FUN_004a6300(&DAT_00718b54, hospitality_cost(page_choice_1), e + 0xd7, f, 0x3c, 0);
+        redraw_money(&DAT_00718b54, hospitality_cost(page_choice_1), e + 0xd7, f, 0x3c, 0);
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1c1c, &text_buffer, 0xff);
     ptr_40 = &text_buffer;
     x_3 = redraw_text(ptr_40, 0x1e, 0x133, 0x82, 0);
     text_colour = 0xb;
-    FUN_004a6300(&DAT_00718b58, cost_of_transport(page_choice_1), x_3, 0x133, 0x3c, 0);
+    redraw_money(&DAT_00718b58, cost_of_transport(page_choice_1), x_3, 0x133, 0x3c, 0);
     if (redraw != 0) {
         show_area(e, f, 0x140, 0x11);
         show_area(e + 0x64, f, 0xdc, 0x28);

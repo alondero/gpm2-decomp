@@ -3,11 +3,11 @@
 
 extern char fastest_pit_times[];
 extern char DAT_006b1ca0[];
-extern int FUN_004c33b0();
-extern int FUN_00522d30();
+extern int finisher_is_ahead();
+extern int append_result();
 extern int memcpy();
 
-int FUN_00522e30(int times, int buffer)
+int insert_result(int times, int buffer)
 {
     int local_1;
     int j;
@@ -17,20 +17,20 @@ int FUN_00522e30(int times, int buffer)
     k = 0;
     local_1 = 0;
     if (*(short *)(times + 0x30c) == 0) {
-        FUN_00522d30(times, buffer);
+        append_result(times, buffer);
     }
     else {
         *(short *)(*(short *)(times + 0x30c) * 0x1a + times + 0xe) = *(short *)(buffer + 0xe);
         *(short *)(*(short *)(times + 0x30c) * 0x1a + times + 6) = 0x270f;
         for (; *(short *)(times + 0x30c) >= k; k++) {
-            if ((*(short *)(k * 0x1a + times + 0xe) == *(short *)(buffer + 0xe) && FUN_004c33b0(buffer, k * 0x1a + times) != 0) || *(short *)(k * 0x1a + times + 0xe) < *(short *)(buffer + 0xe)) {
+            if ((*(short *)(k * 0x1a + times + 0xe) == *(short *)(buffer + 0xe) && finisher_is_ahead(buffer, k * 0x1a + times) != 0) || *(short *)(k * 0x1a + times + 0xe) < *(short *)(buffer + 0xe)) {
                 local_c = 1;
             }
             else {
                 local_c = 0;
             }
             if (times == (int)fastest_pit_times) {
-                local_c = FUN_004c33b0(buffer, k * 0x1a + times);
+                local_c = finisher_is_ahead(buffer, k * 0x1a + times);
             }
             if (local_c != 0) {
                 for (j = *(short *)(times + 0x30c); j >= k; j--) {

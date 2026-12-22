@@ -5,8 +5,8 @@ extern int network_player;
 extern int network_players;
 extern int network_mode;
 void close_direct_play_session();
-int FUN_00537f10();
-int FUN_005384a0();
+int close_network_game();
+int release_network_game();
 
 int stop_link_play()
 {
@@ -14,13 +14,13 @@ int stop_link_play()
     int mm;
 
     close_direct_play_session();
-    pp = FUN_00537f10();
+    pp = close_network_game();
     network_mode = 0;
     network_players = 0;
     if (network_player != 0) {
         return 1;
     }
-    mm = FUN_005384a0();
+    mm = release_network_game();
     if (pp < 0 || mm < 0) {
         return 0;
     }

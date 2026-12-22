@@ -10,7 +10,7 @@ unsigned int signed_person(int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 int count_engine_teams(unsigned int engine);
 
-unsigned int FUN_004523e0(int team, unsigned int engine)
+unsigned int engine_refusal(int team, unsigned int engine)
 {
     int this_temp;
     int this_loop;

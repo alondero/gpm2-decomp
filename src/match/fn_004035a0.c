@@ -3,7 +3,7 @@
 
 int rand();
 
-int FUN_004035a0(int param_1)
+int random_below(int param_1)
 {
     int the_roll;
     int bb;

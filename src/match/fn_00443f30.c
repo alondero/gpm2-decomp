@@ -3,7 +3,7 @@
 
 int show_customise_teams_panel();
 
-void FUN_00443f30()
+void return_to_teams_panel()
 {
     show_customise_teams_panel(0);
 }

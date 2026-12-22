@@ -10,9 +10,9 @@ extern unsigned int active_control;
 int advance_game(char key);
 int leave_staff_pages(void);
 int FUN_004148b0(void);
-int FUN_00414a10(void);
+int show_driver_options_panel(void);
 int show_pick_driver_to_view_panel(void);
-int FUN_00416e20(void);
+int set_team_drivers_buttons(void);
 int show_page(unsigned int flags);
 int show_contract_expired_panel(void);
 
@@ -39,7 +39,7 @@ void team_drivers_page_action(void)
             }
         } while (teams[page_subject].control == 2);
         FUN_004148b0();
-        FUN_00416e20();
+        set_team_drivers_buttons();
         break;
     case 2:
         bVar1 = 0;
@@ -58,7 +58,7 @@ void team_drivers_page_action(void)
     case 5:
     case 6:
         page_choice_2 = active_control - 4;
-        FUN_00414a10();
+        show_driver_options_panel();
         bVar1 = 0;
         break;
     }

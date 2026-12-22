@@ -9,7 +9,7 @@ extern int page_choice_3;
 extern int panel_control;
 extern int close_panel();
 extern int show_customise_engine_panel();
-extern int FUN_00441290();
+extern int draw_swap_team_row();
 extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
@@ -56,8 +56,8 @@ void swap_team_panel_action(void)
         _f.team = *(int *)chosen_value;
         *(int *)chosen_value = panel_control - 2;
         if (_f.team != *(int *)chosen_value) {
-            FUN_00441290(*(int *)chosen_value, 1);
-            FUN_00441290(_f.team, 1);
+            draw_swap_team_row(*(int *)chosen_value, 1);
+            draw_swap_team_row(_f.team, 1);
         }
         return;
     }

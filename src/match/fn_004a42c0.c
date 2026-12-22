@@ -30,8 +30,8 @@ extern int draw_text();
 extern int draw_panel_text();
 extern int draw_picture();
 extern int draw_page_background();
-extern int FUN_004a4260();
-extern int FUN_004a4af0();
+extern int draw_two_colour_text();
+extern int draw_race_phases();
 extern int draw_text_file();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -108,12 +108,12 @@ void draw_race_announcement_page(void)
     r = 0x56;
     LoadStringA(app_instance, 0x1c12, (int)text_buffer, 0xff);
     the_text = (int)text_buffer;
-    FUN_004a4260(the_text, (int)DAT_006ac440, 0xdc, 0xb, 0x24, r, 0);
+    draw_two_colour_text(the_text, (int)DAT_006ac440, 0xdc, 0xb, 0x24, r, 0);
     strcpy((int)last_grand_prix, (int)DAT_006ac440);
     r += 0x12;
     LoadStringA(app_instance, 0x1c13, (int)text_buffer, 0xff);
     text_b = (int)text_buffer;
-    FUN_004a4260(text_b, *(int *)(country_names + current_track.country * 4), 0xdc, 0xb, 0x24, r, 0);
+    draw_two_colour_text(text_b, *(int *)(country_names + current_track.country * 4), 0xdc, 0xb, 0x24, r, 0);
     r += 0x12;
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_3 = (int)text_buffer;
@@ -125,7 +125,7 @@ void draw_race_announcement_page(void)
     }
     LoadStringA(app_instance, 0x3b00, (int)text_buffer, 0xff);
     text_c = (int)text_buffer;
-    b = FUN_004a4260(text_c, (int)text_9, 0xdc, 0xb, 0x24, r, 0) + 2;
+    b = draw_two_colour_text(text_c, (int)text_9, 0xdc, 0xb, 0x24, r, 0) + 2;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1c16, (int)text_buffer, 0xff);
     text_4 = (int)text_buffer;
@@ -150,7 +150,7 @@ void draw_race_announcement_page(void)
     }
     LoadStringA(app_instance, 0x1c15, (int)text_buffer, 0xff);
     text_e = (int)text_buffer;
-    b = FUN_004a4260(text_e, (int)text_9, 0xdc, 0xb, 0x24, r, 0);
+    b = draw_two_colour_text(text_e, (int)text_9, 0xdc, 0xb, 0x24, r, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1c16, (int)text_buffer, 0xff);
     text_6 = (int)text_buffer;
@@ -167,13 +167,13 @@ void draw_race_announcement_page(void)
     r += 0x12;
     LoadStringA(app_instance, 0x1c17, (int)text_buffer, 0xff);
     text_7 = (int)text_buffer;
-    FUN_004a4260(text_7, (int)(current_track.last_winner), 0xdc, 0xb, 0x24, r, 0);
+    draw_two_colour_text(text_7, (int)(current_track.last_winner), 0xdc, 0xb, 0x24, r, 0);
     r += 0x12;
     LoadStringA(app_instance, 0x1c18, (int)text_buffer, 0xff);
     text_g = (int)text_buffer;
-    FUN_004a4260(text_g, (int)(current_track.last_winning_team), 0xdc, 0xb, 0x24, r, 0);
+    draw_two_colour_text(text_g, (int)(current_track.last_winning_team), 0xdc, 0xb, 0x24, r, 0);
     if (network_mode != 0 && network_player != 0 && page_choice_1 == 0) {
-        FUN_004a4af0(0);
+        draw_race_phases(0);
     }
     else {
         if (page_choice_1 == 0) {

@@ -14,8 +14,8 @@ int add_control(unsigned int value, unsigned int label, unsigned int x, int y, i
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int add_icon_bar(void);
-int FUN_0047df70(int team);
-int FUN_0047e000(int team);
+int merchandise_income(int team);
+int sponsorship_income(int team);
 int draw_sponsor_contracts_page(void);
 int sponsor_contracts_page_action(void);
 
@@ -54,7 +54,7 @@ void show_sponsor_contracts_page(void)
     if (page_choice_2 - 10 < 0) {
         dim_control(control_count - 1, 0);
     }
-    if ((FUN_0047df70((int)player_team) != 0) || (FUN_0047e000((int)player_team) != 0)) {
+    if ((merchandise_income((int)player_team) != 0) || (sponsorship_income((int)player_team) != 0)) {
         add_control(0, &DAT_00718734, 0x23a, 0x167, 2, 0x67, 1, 3, 0);
     }
     add_icon_bar();

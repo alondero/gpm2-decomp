@@ -8,7 +8,7 @@ extern unsigned int DAT_005c948c;
 extern unsigned int DAT_005c94d0;
 int show_main_page(void);
 
-void FUN_004d6600(void)
+void close_tag_page(void)
 {
     if (DAT_005c948c != 0) {
     }

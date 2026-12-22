@@ -8,7 +8,7 @@ extern unsigned char roll_length;
 extern unsigned char DAT_006b1ca2;
 extern unsigned char qualifying_count;
 
-void FUN_00487020(void)
+void take_grid_positions(void)
 {
     int car;
 

@@ -9,7 +9,7 @@ extern unsigned int app_instance;
 extern int panel_control_count;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int frame_controls(int first, int last, unsigned int flags);
-int FUN_0045ee00(int param_1, int redraw);
+int draw_other_car_designs_row(int row, int redraw);
 
 void draw_other_car_designs_panel(void)
 {
@@ -23,6 +23,6 @@ void draw_other_car_designs_panel(void)
     the_text = (int)&text_buffer;
     draw_panel_text(the_text, 0x14, 0x1e, 0, 0xdc);
     for (; (i < 0xd && (i < panel_control_count - 2)); i = i + 1) {
-        FUN_0045ee00(i, 0);
+        draw_other_car_designs_row(i, 0);
     }
 }

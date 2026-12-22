@@ -23,7 +23,7 @@ extern int driver_name();
 extern int load_team_drivers_page();
 extern int show_illegal_car_letter_page();
 extern int driver_can_be_approached();
-extern int FUN_004297a0();
+extern int sign_next_contract();
 extern int sign_contract();
 extern int next_contract_salary();
 extern int show_message();
@@ -31,7 +31,7 @@ extern int book_payment();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_00429170(void)
+void signing_panel_action(void)
 {
     int the_text;
     int this_title;
@@ -48,7 +48,7 @@ void FUN_00429170(void)
 
     if (panel_control == 0) {
         if (driver_can_be_approached(offered_driver) == 0) {
-            FUN_004297a0();
+            sign_next_contract();
             LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
             format = (int)text_buffer;
             sprintf((int)this_text, format, driver_name(offered_driver));
@@ -109,7 +109,7 @@ void FUN_00429170(void)
                     this_amount = next_contract_salary(team_3, seat_index);
                     if ((unsigned int)teams[team_3].cash > this_amount) {
                         book_payment(team_3, 0xe, this_amount);
-                        FUN_004297a0();
+                        sign_next_contract();
                         LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
                         this_format = (int)text_buffer;
                         sprintf((int)this_text, this_format, driver_name(offered_driver));

@@ -11,7 +11,7 @@ extern char s_td_rad_pcx_00717e14[];
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int load_backdrop(char *name, unsigned int flags);
 
-void FUN_004757c0(void)
+void draw_old_research_page(void)
 {
     int text;
 

@@ -10,7 +10,7 @@ int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject
 unsigned int raised_price(unsigned int price, int percent, unsigned int step);
 int rand();
 
-void FUN_004bf350(void)
+void raise_supplier_prices(void)
 {
     int quality_3;
     int i;

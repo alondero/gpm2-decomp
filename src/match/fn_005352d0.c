@@ -8,7 +8,7 @@ extern int dde_instance;
 extern int dde_conversation;
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 int __stdcall DdeDisconnect(int);
-void FUN_00535e20();
+void free_dde_strings();
 int __stdcall DdeCreateStringHandleA(int, char *, int);
 int __stdcall DdeNameService(int, int, int, int);
 int __stdcall DdeFreeStringHandle(int, int);
@@ -22,7 +22,7 @@ int close_dde()
         DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x8040, -1, 0);
     }
     DdeDisconnect(dde_conversation);
-    FUN_00535e20(dde_instance);
+    free_dde_strings(dde_instance);
     pp = DdeCreateStringHandleA(dde_instance, "Grand Prix Manager 2", 0);
     DdeNameService(dde_instance, pp, 0, 2);
     DdeFreeStringHandle(dde_instance, pp);

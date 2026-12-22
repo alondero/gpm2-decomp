@@ -6,7 +6,7 @@
 extern short DAT_00645ddc;
 extern unsigned char *track_picture;
 
-char FUN_005221f0(int car)
+char car_is_on_track(int car)
 {
     char ok;
     ok = 1;

@@ -12,7 +12,7 @@ extern int load_file_block();
 extern int draw_picture();
 extern int show_area();
 extern int fitted_part();
-extern int FUN_0046ecc0();
+extern int copy_to_saved_screen();
 extern int newest_part();
 extern int sprintf();
 extern int strcpy();
@@ -122,7 +122,7 @@ void FUN_00454a30(int param_1, int param_2, int redraw)
             the_y = (&the_y)[0] < j ? (&the_y)[0] : j;
             local_2 = the_width * 1 + i > local_2 ? the_width * 1 + i : local_2;
             local_3 = height_8 + j > local_3 ? height_8 + j : local_3;
-            FUN_0046ecc0(i, j, the_width, height_8);
+            copy_to_saved_screen(i, j, the_width, height_8);
         }
     }
     if (redraw != 0) {

@@ -12,7 +12,7 @@ int FUN_004078a0(void);
 int restart_timers(void);
 int activate_window(int window);
 int store_window(int window, unsigned int handle);
-int FUN_004f8950(void);
+int end_message_box(void);
 
 int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags)
 {
@@ -28,7 +28,7 @@ int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned in
     MessageBeep(flags & 0xffff);
     the_result = MessageBoxA((HWND)0x0, text, title, (unsigned int)(unsigned short)flags | 0x2000);
     activate_window(0);
-    FUN_004f8950();
+    end_message_box();
     message_box_state = 0;
     if (race_page_open == 1) {
         restart_timers();

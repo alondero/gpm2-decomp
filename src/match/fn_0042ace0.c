@@ -11,7 +11,7 @@ extern int draw_grouped_number();
 extern int draw_text();
 extern int draw_money();
 
-int FUN_0042ace0(int driver, int x, int y, int param_4)
+int draw_driver_salary(int driver, int x, int y, int param_4)
 {
     if (drivers[driver].pays_to_drive != 0) {
         x = draw_text((int)DAT_00715f70, x, y, 0);

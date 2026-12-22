@@ -20,8 +20,8 @@ extern int app_instance;
 extern int active_control;
 extern int draw_page_background();
 extern int restart_teams_panel();
-extern int FUN_004428c0();
-extern int FUN_00442a60();
+extern int redraw_circuit();
+extern int can_test_at_circuit();
 extern int cost_of_testing();
 extern int return_to_teams_panel();
 extern int show_area();
@@ -31,7 +31,7 @@ extern int book_payment();
 extern int restore_area();
 extern int money_text();
 extern int money_text_2();
-extern int FUN_00518d50();
+extern int start_test_session();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -69,7 +69,7 @@ void choose_circuit_page_action(void)
                 title_3 = (int)title_buffer;
                 if (show_message(main_window, (int)text_9, title_3, 4) == 6) {
                     book_payment(player_team, 0x15, cost_of_testing(player_team, chosen_circuit));
-                    FUN_00518d50(1, chosen_circuit);
+                    start_test_session(1, chosen_circuit);
                 }
             }
             else {
@@ -78,7 +78,7 @@ void choose_circuit_page_action(void)
                 LoadStringA(app_instance, 0x21e9, (int)text_buffer, 0xff);
                 text = (int)text_buffer;
                 show_message(main_window, text, the_title, 0);
-                FUN_00518d50(0, 0);
+                start_test_session(0, 0);
             }
             return;
         }
@@ -99,12 +99,12 @@ void choose_circuit_page_action(void)
                 load_car_setup_page();
             }
             else {
-                FUN_00518d50(0, 0);
+                start_test_session(0, 0);
             }
         }
         return;
     default:
-        if (page_context == 7 && FUN_00442a60(player_team, active_control - 3) == 0) {
+        if (page_context == 7 && can_test_at_circuit(player_team, active_control - 3) == 0) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
             this_title = (int)title_buffer;
             LoadStringA(app_instance, 0x3b33, (int)text_buffer, 0xff);
@@ -115,7 +115,7 @@ void choose_circuit_page_action(void)
         restore_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         chosen_circuit = active_control - 3;
         chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
-        FUN_004428c0(1);
+        redraw_circuit(1);
         show_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         return;
     case 0:

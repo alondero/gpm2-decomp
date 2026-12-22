@@ -1,7 +1,7 @@
 // MATCH: exact
 #include <windows.h>
 
-void FUN_004b3620()
+void stop_sound()
 {
     sndPlaySoundA(0, 3);
     return;

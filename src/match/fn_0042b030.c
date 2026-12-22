@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-void FUN_0042b030(unsigned int person, int *param_2, int *param_3)
+void find_next_contract(unsigned int person, int *team, int *seat)
 {
     int other_team;
     int i;
@@ -13,12 +13,12 @@ void FUN_0042b030(unsigned int person, int *param_2, int *param_3)
             for (i = 0; i < 3; i = i + 1) {
                 if ((teams[other_team].contracts[i + 4].is_signed != 0) &&
                     (teams[other_team].contracts[i + 4].person == person)) {
-                    *param_2 = other_team;
-                    *param_3 = i;
+                    *team = other_team;
+                    *seat = i;
                 }
             }
         }
     }
-    *param_2 = -1;
-    *param_3 = -1;
+    *team = -1;
+    *seat = -1;
 }

@@ -64,7 +64,7 @@ struct car {
     unsigned char spin_ticks;           /* +0x06a the spin ends after 11 */
     char unknown_06b;                   /* +0x06b */
     short lane_marker;                  /* +0x06c last overtaking marker on the track */
-    short field_06e;                    /* +0x06e */
+    short pace;                         /* +0x06e "Alter The Car's Speed", the first race slider; 23 is neutral */
     short fuel_mix;                     /* +0x070 23 is neutral; higher burns more fuel */
     short tyre_use;                     /* +0x072 23 is neutral; higher wears the tyres faster */
     short flags;                        /* +0x074 bits: 0x20 set a best lap, 0x200 pit board shown */
@@ -130,17 +130,17 @@ struct car {
     short time_at_line[6];              /* +0x594 the same */
     unsigned char last_split;           /* +0x5a0 FUN_0049a8f0 always leaves 0 */
     unsigned char stability;            /* +0x5a1 */
-    short field_5a2;                    /* +0x5a2 */
-    short field_5a4;                    /* +0x5a4 */
+    short brake_slowdown;               /* +0x5a2 taken off the target speed while braking; grows with the wear */
+    short base_brake_slowdown;          /* +0x5a4 the same before any wear, from the car itself (FUN_005235a0) */
     short field_5a6;                    /* +0x5a6 */
-    short field_5a8;                    /* +0x5a8 */
+    short told_not_qualifying;          /* +0x5a8 1 once string 0x2702 has been shown */
     short provisional_grid_slot;        /* +0x5aa 9999 is none; compared with grid_slot for strings 0x2705 and 0x2706 */
     char unknown_5ac[4];                /* +0x5ac */
-    short field_5b0;                    /* +0x5b0 */
-    short field_5b2;                    /* +0x5b2 */
-    short field_5b4;                    /* +0x5b4 */
+    short reported_minutes;             /* +0x5b0 best lap in the latest qualifying news; 9999 is none */
+    short reported_seconds;             /* +0x5b2 */
+    short reported_fraction;            /* +0x5b4 */
     char unknown_5b6[2];                /* +0x5b6 */
-    short field_5b8[39];                /* +0x5b8 by car */
+    short told_beaten_by[39];           /* +0x5b8 by car; 1 once string 0x2703 has been shown */
 };
 
 #pragma pack(pop)

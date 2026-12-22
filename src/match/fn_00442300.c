@@ -16,8 +16,8 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
-int FUN_004428c0(unsigned int redraw);
-unsigned int FUN_00442a60(int team, unsigned int home_circuit);
+int redraw_circuit(unsigned int redraw);
+unsigned int can_test_at_circuit(int team, unsigned int home_circuit);
 int draw_box(int x, int y, int width, int height, int style);
 char * trim_name(char *name, char *trimmed);
 
@@ -41,7 +41,7 @@ void draw_choose_circuit_page(void)
         trim_name((&country_names)[tracks[the_counter].country], the_text);
         draw_centred_text(the_text, i + 0x22, j + 0x46, 0);
         if (page_context == 7) {
-            if (FUN_00442a60((int)player_team, the_counter) == 0) {
+            if (can_test_at_circuit((int)player_team, the_counter) == 0) {
                 draw_picture(0, i + 0xc, j + 0xe, 0x28, 0x24, &tick_cross_pictures);
             }
         }
@@ -132,5 +132,5 @@ void draw_choose_circuit_page(void)
         slots_k[0] = &text_buffer;
         draw_text(slots_k[0], the_right, j, 0);
     }
-    FUN_004428c0(0);
+    redraw_circuit(0);
 }

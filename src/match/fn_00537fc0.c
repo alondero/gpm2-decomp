@@ -4,7 +4,7 @@
 extern int network_game;
 int memset();
 
-int FUN_00537fc0(int param_1, int param_2, int param_3, int param_4, int param_5)
+int create_direct_play_player(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
     int result_2;
     int buffer[4];

@@ -33,7 +33,7 @@ char *money_text(int amount);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 unsigned int change_price(unsigned int price, int percent, unsigned int step);
 unsigned int fuel_price(unsigned int supplier, int races);
-unsigned int FUN_004f08e0(unsigned int team, unsigned int param_2, int param_3);
+unsigned int fuel_contract_length_ok(unsigned int team, unsigned int param_2, int races);
 int send_staff_change(int team, int param_2, int param_3, int param_4);
 int atoi();
 int atol();
@@ -41,7 +41,7 @@ int sprintf();
 int strcat();
 int strchr();
 
-void FUN_004f3d40(void)
+void agree_fuel_contract(void)
 {
     int this_format;
     int the_entered;
@@ -56,7 +56,7 @@ void FUN_004f3d40(void)
 
     this_amount = 0;
     the_entered = atoi(&panel_text + 0xc8);
-    if (FUN_004f08e0((int)player_team, page_choice_2, the_entered) != 0) {
+    if (fuel_contract_length_ok((int)player_team, page_choice_2, the_entered) != 0) {
         if (teams[player_team].fuel_supplier != 5) {
             this_amount = (unsigned int)teams[player_team].fuel_races_left *
                 teams[player_team].fuel_cost;

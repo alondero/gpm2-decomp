@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004816a0.
 
-extern char DAT_0067dbcc;
+extern char pit_queue_count;
 
-void FUN_004816a0()
+void clear_pit_queue()
 {
-    DAT_0067dbcc = 0;
+    pit_queue_count = 0;
 }

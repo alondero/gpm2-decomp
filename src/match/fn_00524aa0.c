@@ -3,7 +3,7 @@
 
 #include "course.h"
 
-int FUN_00524aa0(int x, int y)
+int find_course_point(int x, int y)
 {
     int local_1;
     int k;

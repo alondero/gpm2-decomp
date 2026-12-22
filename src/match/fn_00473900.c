@@ -24,7 +24,7 @@ void FUN_00473900(char param_1)
                 (int)((unsigned int)teams[player_team].loan_rate * loan_remaining) / 0x640;
             loan_remaining = loan_remaining - loan_remaining / 0x20;
         }
-        teams[player_team].field_9c4 =
+        teams[player_team].total_debt =
             teams[player_team].loan_interest +
             teams[player_team].loan;
         teams[player_team].loan_instalment =
@@ -53,7 +53,7 @@ void FUN_00473900(char param_1)
                 (int)((unsigned int)teams[player_team].loan_rate * loan_remaining) / 0x640;
             loan_remaining = loan_remaining - loan_remaining / 0x20;
         }
-        teams[player_team].field_9c4 =
+        teams[player_team].total_debt =
             teams[player_team].loan_interest +
             teams[player_team].loan;
         teams[player_team].loan_instalment =

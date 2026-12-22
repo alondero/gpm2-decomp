@@ -26,10 +26,10 @@ extern char DAT_00715ed8[];
 extern int active_control;
 extern int advance_game();
 extern int show_staff_page();
-extern int FUN_00423180();
-extern int FUN_00424d80();
+extern int staff_reply();
+extern int draw_staff_letter();
 extern int show_illegal_car_letter_page();
-extern int FUN_004281c0();
+extern int agree_contract();
 extern int show_message();
 extern int draw_control();
 extern int next_page_text_field();
@@ -156,9 +156,9 @@ void staff_offer_page_action(void)
         }
         return;
     case 6:
-        the_letter_number = FUN_00423180(player_team, staff_kind, page_choice_1, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
+        the_letter_number = staff_reply(player_team, staff_kind, page_choice_1, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
         if (the_letter_number != 0) {
-            FUN_00424d80(the_letter_number, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
+            draw_staff_letter(the_letter_number, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
             if (the_letter_number == 0x48) {
                 letter_staff_kind = staff_kind;
                 switch (staff_kind) {
@@ -179,7 +179,7 @@ void staff_offer_page_action(void)
             }
         }
         else {
-            FUN_004281c0();
+            agree_contract();
         }
         return;
     }

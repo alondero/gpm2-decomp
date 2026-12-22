@@ -9,9 +9,9 @@ extern unsigned int class_instance;
 extern unsigned int _DAT_005b01fc;
 extern char s_APPICON_0071b348[];
 extern char s_ChildClass_0071b330[];
-LRESULT FUN_004f5950();
+LRESULT child_window_message();
 
-void FUN_004f4a50(void)
+void register_window_class(void)
 {
     WNDCLASSA local_2c;
 
@@ -22,7 +22,7 @@ void FUN_004f4a50(void)
     local_2c.hbrBackground = (HBRUSH)0x6;
     local_2c.hInstance = class_instance;
     local_2c.style = 0x1003;
-    local_2c.lpfnWndProc = (void *)FUN_004f5950;
+    local_2c.lpfnWndProc = (void *)child_window_message;
     local_2c.cbWndExtra = 0;
     local_2c.cbClsExtra = 0;
     RegisterClassA(&local_2c);

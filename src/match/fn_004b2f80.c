@@ -9,15 +9,15 @@ extern char DAT_005f3190[];
 extern int DAT_0061b234;
 extern int DAT_0061b248;
 extern int DAT_0061b24c;
-extern char FUN_004b3280();
-extern int FUN_004b3f80();
+extern char append_speech();
+extern int set_speech_path();
 __declspec(dllimport) int __stdcall _hread(int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _lopen(int, int);
 extern int strchr();
 extern int strcpy();
 
-char FUN_004b2f80(int tune, int text, int param_3)
+char load_speech(int tune, int text, int number)
 {
     int local_1;
     int local_3;
@@ -37,7 +37,7 @@ char FUN_004b2f80(int tune, int text, int param_3)
         *(char *)(local_3) = 0;
         text_3 = local_3 + 1;
     }
-    FUN_004b3f80((int)text_6);
+    set_speech_path((int)text_6);
     this_file = _lopen((int)DAT_005cafe0, 0);
     if (this_file == -1) {
         return 0;
@@ -68,8 +68,8 @@ char FUN_004b2f80(int tune, int text, int param_3)
                     *(char *)(local_3) = 0;
                 }
                 text_3 = local_3 + 1;
-                FUN_004b3f80((int)text_6);
-                if ((char)FUN_004b3280(tune, (int)DAT_005cafe0, param_3) == 0) {
+                set_speech_path((int)text_6);
+                if ((char)append_speech(tune, (int)DAT_005cafe0, number) == 0) {
                     return 0;
                 }
             }
@@ -91,7 +91,7 @@ char FUN_004b2f80(int tune, int text, int param_3)
         local_2++;
         local_1++;
     }
-    FUN_004b3280(tune, "fade.wav", param_3);
+    append_speech(tune, "fade.wav", number);
     DAT_0061b248 = (unsigned int)((DAT_0061b234 - 0x38) * 0xa) / 0x2b11;
     return 1;
 }

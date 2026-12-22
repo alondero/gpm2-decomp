@@ -10,7 +10,7 @@ extern int add_event();
 extern int memset();
 extern int rand();
 
-void FUN_004c8a80(void)
+void choose_next_calendar(void)
 {
     int k;
     int roll_3;

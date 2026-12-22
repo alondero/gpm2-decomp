@@ -14,10 +14,10 @@ extern int main_window;
 extern unsigned char team_bar_shown;
 int open_menu();
 int close_menu();
-int FUN_0044ac00();
-int FUN_00523440();
+int close_toolbar_menu();
+int menu_command();
 
-int FUN_00402590(unsigned short param_1, int param_2)
+int menu_key_pressed(unsigned short key, int command)
 {
     unsigned short aa[3];
     unsigned short ff[3];
@@ -29,30 +29,30 @@ int FUN_00402590(unsigned short param_1, int param_2)
         ff[0] = 0x46;
         ff[1] = 0x4f;
         ff[2] = 0x48;
-        FUN_0044ac00();
+        close_toolbar_menu();
         if (ui_mode == 2) {
             close_menu();
         }
-        if (aa[0] == param_1 || ff[0] == param_1) {
+        if (aa[0] == key || ff[0] == key) {
             open_menu(1);
             return 0;
         }
-        else if (aa[1] == param_1 || ff[1] == param_1) {
+        else if (aa[1] == key || ff[1] == key) {
             open_menu(2);
             return 0;
         }
-        else if (aa[2] == param_1 || ff[2] == param_1) {
+        else if (aa[2] == key || ff[2] == key) {
             open_menu(3);
             return 0;
         }
     } else {
-        if (param_2 == 0x64) {
+        if (command == 0x64) {
             GetSystemMenu((HWND)main_window, 1);
             MessageBeep(0x10);
             teams[player_team].cash <<= 1;
         }
     }
-    if (FUN_00523440(param_2) != 0) {
+    if (menu_command(command) != 0) {
         return 0;
     }
     return 1;

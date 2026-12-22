@@ -37,7 +37,7 @@ extern char manager_names[];
 extern int set_engine_acceleration();
 extern int log_players();
 extern int show_message();
-extern int FUN_004ada40();
+extern int read_names();
 extern int swap_teams();
 extern int send_packet();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -49,7 +49,7 @@ extern int strcmp();
 extern int strcpy();
 extern int strncmp();
 
-int FUN_004af1d0(int file)
+int read_link_game(int file)
 {
     int the_text;
     int title;
@@ -166,7 +166,7 @@ int FUN_004af1d0(int file)
         _lread(file, (int)commercial_manager_names, 0x294);
         _lread(file, (int)engine_names, 0x140);
         _lread(file, (int)manufacturer_names, 0x140);
-        FUN_004ada40(file, (int)manager_names, 0x10);
+        read_names(file, (int)manager_names, 0x10);
         _lread(file, (int)DAT_006b3d30, 0x980);
         _lread(file, (int)DAT_006ac4e0, 0x980);
         _lread(file, (int)DAT_006ad150, 0x980);

@@ -24,7 +24,7 @@ int draw_pick_internal_part_panel(void);
 int pick_internal_part_panel_action(void);
 unsigned int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 
-void show_pick_internal_part_panel(int param_1)
+void show_pick_internal_part_panel(int component)
 {
     int row_2;
     int this_keys[16];
@@ -50,7 +50,7 @@ void show_pick_internal_part_panel(int param_1)
     this_keys[0xd] = 0x79;
     this_keys[0xe] = 0x75;
     this_keys[0xf] = 0x69;
-    page_choice_3 = param_1;
+    page_choice_3 = component;
     LoadStringA(app_instance, 0x1a0e, &text_buffer, 0xff);
     the_title = (int)&text_buffer;
     open_panel(the_title, 0x140, 0x180, 0, draw_pick_internal_part_panel, pick_internal_part_panel_action);

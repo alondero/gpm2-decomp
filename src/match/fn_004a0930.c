@@ -5,7 +5,7 @@
 
 extern short track_points;
 
-int FUN_004a0930(int car, int other_car)
+int distance_ahead(int car, int other_car)
 {
     int result;
 

@@ -7,9 +7,9 @@
 extern short track_points;
 void FUN_0049d630();
 
-void FUN_0050c940(int car, int param_2)
+void put_car_before_line(int car, int distance)
 {
-    *(short *)(((int)&cars[car]) + 4) = track_points - param_2;
+    *(short *)(((int)&cars[car]) + 4) = track_points - distance;
     *(short *)(((int)&cars[car]) + 0x28) = 0;
     *(short *)(((int)&cars[car]) + 0x7a) = 0;
     *(short *)(((int)&cars[car]) + 6) = 8;

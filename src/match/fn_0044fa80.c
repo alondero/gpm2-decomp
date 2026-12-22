@@ -41,14 +41,14 @@ extern int focused_control;
 extern int pressed_key;
 extern int control_count;
 extern int active_control;
-unsigned int FUN_00407560(unsigned int key, unsigned int param_2);
+unsigned int key_matches(unsigned int key, unsigned int shortcut);
 int show_help(void);
 int draw_control(int control, unsigned int flags);
 int FUN_0044f460(int control, int param_2);
 int hide_control_label(void);
 int tolower();
 
-void FUN_0044fa80(void)
+void page_key_down(void)
 {
     int candidate;
     int index;
@@ -98,7 +98,7 @@ void FUN_0044fa80(void)
     scan_start:
         {
             for (index = 0; index < control_count; index = index + 1) {
-                if (FUN_00407560(page_controls[index].key, pressed_key) == 1) {
+                if (key_matches(page_controls[index].key, pressed_key) == 1) {
                     if (((struct record_flag_bit *)(&page_controls[index].flags))->enabled == 0) {
                         if (page_controls[index].type == 4) {
                             active_control = index;

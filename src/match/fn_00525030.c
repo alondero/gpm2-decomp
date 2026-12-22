@@ -13,7 +13,7 @@ void show_page();
 void store_window();
 void pop_window();
 
-void FUN_00525030()
+void show_editor_speeds()
 {
     push_window(1);
     sprintf((char *)((int)&page_text[0] + 0x32), "%d", course.points[editor_left_position].speed);

@@ -26,13 +26,13 @@ int load_external_part_pictures(void);
 int load_internal_part_pictures(void);
 int redraw_internal_part(int component, int redraw);
 int redraw_external_part(int param_1, int redraw);
-int FUN_00456520(int part, int redraw);
+int draw_internal_part_row(int part, int redraw);
 int fitted_part(int team, int seat, unsigned int component, int part, int mode);
 int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
 int show_part_shelf_panel(void);
 unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
-unsigned int fit_part(int team, int seat, int component, int part, int param_5);
-int send_race_action(int param_1, int car, int action, int param_4, int param_5);
+unsigned int fit_part(int team, int seat, int component, int part, int show_picture);
+int send_race_action(int to_one, int car, int action, int param_4, int param_5);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 
 void pick_internal_part_panel_action(void)
@@ -106,7 +106,7 @@ void pick_internal_part_panel_action(void)
                     the_part))) {
                     car_2 = car_2 + 1;
                 }
-                FUN_00456520(car_2, 1);
+                draw_internal_part_row(car_2, 1);
                 if (ui_mode == '\n') {
                     local_18 = panel_controls[panel_control].value;
                 }
@@ -114,7 +114,7 @@ void pick_internal_part_panel_action(void)
                     local_18 = page_controls[active_control].value;
                 }
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, local_18, 1);
-                FUN_00456520(panel_control - 3, 1);
+                draw_internal_part_row(panel_control - 3, 1);
             }
         }
         break;

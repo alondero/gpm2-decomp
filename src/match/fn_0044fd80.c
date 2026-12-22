@@ -8,11 +8,11 @@ extern char DAT_00692fac;
 extern int control_count;
 char mouse_is_inside(int left, int top, int right, int bottom);
 
-int FUN_0044fd80(int param_1)
+int control_under_mouse_from(int first)
 {
     int index;
 
-    for (index = param_1; index < control_count; index = index + 1) {
+    for (index = first; index < control_count; index = index + 1) {
         if (((((&DAT_00692fac)[index * 0x40] & 1) == 1) == 0)) {
             if (mouse_is_inside(page_controls[index].left,
                 page_controls[index].top,

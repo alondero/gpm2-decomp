@@ -12,7 +12,7 @@ void stop_page_timer();
 void call_after(int, int);
 int show_race_session();
 
-void FUN_0050b920()
+void light_next_start_light()
 {
     int index;
     int positions[6];

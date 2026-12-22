@@ -30,7 +30,7 @@ int team_with_next_staff(int kind, unsigned int person);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
-void FUN_0041ec30(int param_1, int redraw)
+void draw_recruitment_row(int row, int redraw)
 {
     int this_color;
     char this_text[52];
@@ -50,8 +50,8 @@ void FUN_0041ec30(int param_1, int redraw)
     LoadStringA(app_instance, 0x25e4, &text_buffer, 0xff);
     the_cache = (int)&text_buffer;
     strcpy(this_text, (char *)the_cache);
-    c = c + (param_1 << 4);
-    if ((param_1 == -1) && (page_choice_1 == 0)) {
+    c = c + (row << 4);
+    if ((row == -1) && (page_choice_1 == 0)) {
         LoadStringA(app_instance, 0x1942, &text_buffer, 0xff);
         the_rowtext = (int)&text_buffer;
         this_name = &team_names + (unsigned int)teams[player_team].name * 0x14;
@@ -68,10 +68,10 @@ void FUN_0041ec30(int param_1, int redraw)
             dead8_7 = 0xf;
         }
         else {
-            param_1 = param_1 + 0x10;
+            row = row + 0x10;
             dead8_7 = 0x20;
         }
-        the_row = param_1;
+        the_row = row;
         if (page_choice_2 + page_choice_1 == the_row) {
             this_color = 0xdc;
         }

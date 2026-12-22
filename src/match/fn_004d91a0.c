@@ -27,7 +27,7 @@ extern int find_engineer();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004d91a0(int team)
+void draw_designer_mail(int team)
 {
     int format_b;
     int text_h;

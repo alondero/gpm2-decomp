@@ -17,7 +17,7 @@ int show_diary_page(void);
 int show_rules_page(void);
 int show_personnel_summary_page(void);
 
-void FUN_004d71d0(unsigned int icon)
+void open_office_page(unsigned int icon)
 {
     control_pictures = page_button_pictures;
     load_file(s_handfont_edy_0071a804, &letter_font, 0xe000);

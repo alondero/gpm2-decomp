@@ -42,7 +42,7 @@ int rand();
 int strcpy();
 int strrchr();
 
-void FUN_004fc400(int param_1)
+void finish_test_run(int param_1)
 {
     unsigned int training_area_3;
     short *rec_4;
@@ -156,7 +156,7 @@ void FUN_004fc400(int param_1)
     }
     for (the_counter = 0; the_counter < 0x13; the_counter = the_counter + 1) {
         if ((part_can_be_changed((int)player_team, test_seat, the_counter) != 0) &&
-            (chassis[(int)player_team][test_seat].field_56[the_counter] == 0)) {
+            (chassis[(int)player_team][test_seat].laps_used[the_counter] == 0)) {
             *out_3 = 0x2724;
             *(short *)(out_3 + 1) = (short)the_counter;
             out_3 = out_3 + 2;

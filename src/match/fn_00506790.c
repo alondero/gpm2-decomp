@@ -12,7 +12,7 @@ struct player_record {
 
 extern struct player_record link_players[];
 
-int FUN_00506790(struct player_record *param_1)
+int join_link_players(struct player_record *player)
 {
     int pp;
 
@@ -21,7 +21,7 @@ int FUN_00506790(struct player_record *param_1)
         return -1;
     }
     network_player = network_players;
-    network_player = *(short *)((char *)param_1 + 2);
-    link_players[network_player] = *param_1;
+    network_player = *(short *)((char *)player + 2);
+    link_players[network_player] = *player;
     return network_player;
 }

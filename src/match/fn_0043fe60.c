@@ -13,7 +13,7 @@ extern int draw_picture();
 extern int shade_area();
 extern int show_area();
 
-void FUN_0043fe60(int picture, int redraw)
+void draw_nationality(int picture, int redraw)
 {
     int x;
     int y;

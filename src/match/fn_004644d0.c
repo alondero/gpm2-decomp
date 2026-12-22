@@ -30,16 +30,16 @@ int label_letter_width(unsigned char letter);
 int refresh_panel(void);
 int enable_control(int control, int redraw);
 int draw_driver_aids_page(void);
-int FUN_00464030(void);
-int FUN_00464750(void);
-int FUN_00464920(void);
-int FUN_00464cd0(int team, int other_team, int param_3);
+int buy_technology_panel_action(void);
+int buy_designs_panel_action(void);
+int swap_technology_panel_action(void);
+int part_worth_swapping(int team, int other_team, int component_to_skip);
 int technology_cost(int team, int line);
 unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 int strcpy();
 
-void FUN_004644d0(void)
+void ask_for_technology(void)
 {
     int local_8;
     int the_text;
@@ -52,11 +52,11 @@ void FUN_004644d0(void)
     the_text = (int)&text_buffer;
     strcpy(&panel_text, the_text);
     panel_controls[0].key = 0x6e;
-    panel_controls[0].field_30 = label_letter_width(panel_text);
+    panel_controls[0].underline_width = label_letter_width(panel_text);
     enable_control(0, 0);
     enable_control(1, 0);
-    panel_handler = FUN_00464030;
-    local_8 = FUN_00464cd0(page_choice_1, (int)player_team, page_choice_3);
+    panel_handler = buy_technology_panel_action;
+    local_8 = part_worth_swapping(page_choice_1, (int)player_team, page_choice_3);
     if (local_8 == -1) {
         if (page_draw == draw_driver_aids_page) {
             local_1 = technology_cost(page_choice_1, page_choice_3 - 0x13);
@@ -71,7 +71,7 @@ void FUN_004644d0(void)
             prefixed_money_text(&DAT_00717ae0, local_1));
         text_colour = 0xb;
         draw_text(text_2, 0xaf, 0x140, 0);
-        panel_handler = FUN_00464750;
+        panel_handler = buy_designs_panel_action;
         asking_price = local_1;
     }
     else {
@@ -82,7 +82,7 @@ void FUN_004644d0(void)
             (&component_names)[local_8]);
         text_colour = 0xb;
         draw_text(text_2, 0xaf, 0x140, 0);
-        panel_handler = FUN_00464920;
+        panel_handler = swap_technology_panel_action;
         asking_price = local_8;
     }
     refresh_panel();

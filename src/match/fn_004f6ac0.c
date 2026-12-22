@@ -10,11 +10,11 @@ int fill_area(int x, int y, int width, int height, int colour);
 int draw_race_name_bar(void);
 int find_window(int kind);
 int draw_course(void);
-int FUN_004f7070(int car, int param_2);
+int draw_car_on_course(int car, int show);
 int push_window(int window);
 int pop_window(void);
 
-void FUN_004f6ac0(void)
+void draw_course_window(void)
 {
     int window_2;
     int mm;
@@ -31,7 +31,7 @@ void FUN_004f6ac0(void)
             fill_area(0x1a, 0x22, 0x108, 0x8a, 10);
             DAT_005b01f8 = 0;
             draw_course();
-            FUN_004f7070((int)focus_car, 0xe0, 0);
+            draw_car_on_course((int)focus_car, 0xe0, 0);
         }
         if (mm != 0) {
             pop_window();

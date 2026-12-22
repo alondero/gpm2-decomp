@@ -14,7 +14,7 @@ extern unsigned int app_instance;
 extern unsigned short current_year;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int FUN_00462c10(int redraw);
+int draw_designers_split(int redraw);
 int sprintf();
 
 void draw_car_design_page(void)
@@ -46,5 +46,5 @@ void draw_car_design_page(void)
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) > 0 ?
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) : 0);
     draw_text(this_text, 0x14, 0x92, 0);
-    FUN_00462c10(0);
+    draw_designers_split(0);
 }

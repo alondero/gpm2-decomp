@@ -59,7 +59,7 @@ struct driver {
     char unknown_61;                    /* +0x61 */
     unsigned short last_season_points;  /* +0x62 */
     unsigned char championships;        /* +0x64 */
-    unsigned char field_65;             /* +0x65 */
+    unsigned char fame;                 /* +0x65 "Fame rating" in the developers' driver dialog */
     char unknown_66;                    /* +0x66 */
     unsigned char field_67;             /* +0x67 */
     unsigned char helmet;               /* +0x68 picture in helm1.edy (FUN_00414580) */

@@ -15,9 +15,9 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_car_design_page(void);
 int load_research_pictures(void);
 int show_acquire_technology_page(void);
-int FUN_00477e70(void);
+int open_research_projects_page(void);
 
-void FUN_00475820(int icon)
+void open_research_page(int icon)
 {
     int the_title;
     int text;
@@ -26,7 +26,7 @@ void FUN_00475820(int icon)
     load_research_pictures();
     switch (icon) {
     case 0:
-        FUN_00477e70();
+        open_research_projects_page();
         break;
     case 1:
         show_car_design_page();

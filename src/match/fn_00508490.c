@@ -8,9 +8,9 @@ extern int packet_count;
 
 void log_network_text(char *lparam);
 void store_packet(void);
-char FUN_00508590(char kind);
+char send_serial_packet(char kind);
 
-char FUN_00508490(char command)
+char try_to_send(char command)
 {
     char result;
 
@@ -39,7 +39,7 @@ char FUN_00508490(char command)
         }
     }
 process:
-    result = FUN_00508590(command);
+    result = send_serial_packet(command);
     DAT_0071b988 = 0;
     return result;
 }

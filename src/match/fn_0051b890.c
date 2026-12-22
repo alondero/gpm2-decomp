@@ -10,15 +10,15 @@ extern char text_colour;
 extern int app_instance;
 extern char DAT_0071c268[];
 extern char DAT_0071c26c[];
-extern int FUN_00403950();
+extern int draw_vertical_text();
 extern int draw_text();
 extern int draw_line();
 extern int driver_name();
-extern int FUN_0047c3e0();
+extern int draw_3d_bar();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_0051b890(void)
+void draw_lap_chart(void)
 {
     int text_5;
     int text_4;
@@ -60,7 +60,7 @@ void FUN_0051b890(void)
             break;
         }
         local_14 = 0x1b - *(char *)(lap_positions + h + focus_car * 0x5a) << 3;
-        FUN_0047c3e0(h * 7 + 0x18, local_9, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
+        draw_3d_bar(h * 7 + 0x18, local_9, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
         if ((h - 1) / 5 * 5 == h - 1) {
             text_colour = 0xdc;
             sprintf((int)text_9, (int)DAT_0071c268, *(char *)(lap_positions + h + focus_car * 0x5a) + 1);
@@ -76,5 +76,5 @@ void FUN_0051b890(void)
     draw_text(text_4, 0x12c, 0x179, 0);
     LoadStringA(app_instance, 0x2338, (int)text_buffer, 0xff);
     text_5 = (int)text_buffer;
-    FUN_00403950(text_5, 0xb, 0xaa, 0);
+    draw_vertical_text(text_5, 0xb, 0xaa, 0);
 }

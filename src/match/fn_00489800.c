@@ -26,7 +26,7 @@ unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int sprintf();
 
-void FUN_00489800(void)
+void load_race_track(void)
 {
     char name [100];
 

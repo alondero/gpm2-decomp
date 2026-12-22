@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_00461830(int team)
+int count_missing_facilities(int team)
 {
     int the_facility;
     int the_result;

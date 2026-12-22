@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-unsigned int FUN_00464eb0(int team, int seat)
+unsigned int car_has_no_parts(int team, int seat)
 {
     int the_index;
     short *this_cursor;

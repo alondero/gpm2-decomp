@@ -10,7 +10,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 
-void FUN_0049d8e0(void)
+void draw_times_heading(void)
 {
     char *this_slot5;
     char *slot0_2;

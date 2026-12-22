@@ -22,15 +22,15 @@ extern int active_control;
 extern int advance_game();
 extern int draw_team_bar();
 extern int show_message();
-extern int FUN_00450650();
+extern int speed_up_control_repeat();
 extern int release_control();
 extern int icon_bar_action();
 extern int leave_car_pages();
 extern int show_manufacturing_page();
-extern int FUN_00461de0();
-extern int FUN_00461ed0();
-extern int FUN_00461fe0();
-extern int FUN_00462050();
+extern int draw_engineers_split();
+extern int draw_engineers_free_time();
+extern int engineers_free_time();
+extern int draw_manufacturing_row();
 extern int book_payment();
 extern int money_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -94,13 +94,13 @@ void manufacturing_page_action(void)
         if (*(short *)(line_share_2) > 0) {
             (*(short *)(line_share_2))--;
         }
-        FUN_00461de0(1);
+        draw_engineers_split(1);
         return;
     case 4:
         if (*(short *)(line_share_2) < 0x64) {
             (*(short *)(line_share_2))++;
         }
-        FUN_00461de0(1);
+        draw_engineers_split(1);
         return;
     default:
         if (ui_mode == 0xa) {
@@ -174,7 +174,7 @@ void manufacturing_page_action(void)
                     teams[player_team].part_facility_hired[local_12] = 1;
                     draw_team_bar(1);
                     active_control = control_a;
-                    FUN_00450650();
+                    speed_up_control_repeat();
                 }
                 else {
                     local_13 = 0;
@@ -185,7 +185,7 @@ void manufacturing_page_action(void)
                 unsaved_changes = 1;
                 if (local_8 == 2) {
                     local_158 = (mouse_x - page_controls[active_control].left) - 0x19;
-                    local_16 = FUN_00461fe0(player_team) + *(unsigned char *)(part_allocation_6);
+                    local_16 = engineers_free_time(player_team) + *(unsigned char *)(part_allocation_6);
                     local_158 = (local_16 < local_158 ? local_16 : local_158) > 0 ? (local_16 < local_158 ? local_16 : local_158) : 0;
                     if (local_16 - local_158 > 0) {
                         *(char *)(part_allocation_6) = (char)local_158;
@@ -195,7 +195,7 @@ void manufacturing_page_action(void)
                     }
                 }
                 else {
-                    if (local_8 == 0 && FUN_00461fe0(player_team) > 0) {
+                    if (local_8 == 0 && engineers_free_time(player_team) > 0) {
                         (*(char *)(part_allocation_6))++;
                     }
                     else {
@@ -204,8 +204,8 @@ void manufacturing_page_action(void)
                         }
                     }
                 }
-                FUN_00462050(this_control_value, 1);
-                FUN_00461ed0(1);
+                draw_manufacturing_row(this_control_value, 1);
+                draw_engineers_free_time(1);
                 if (local_13 == 2) {
                     release_control();
                 }

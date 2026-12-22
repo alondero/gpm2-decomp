@@ -11,7 +11,7 @@ extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
 int strcpy();
 
-void FUN_004cd1d0(int team, int role, int person)
+void start_staff_contract(int team, int role, int person)
 {
     char *iVar1;
 

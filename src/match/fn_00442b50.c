@@ -23,15 +23,15 @@ extern char country_names[];
 extern int cost_of_testing();
 extern int draw_shaded_text();
 extern int show_area();
-extern int FUN_004a6290();
+extern int draw_shaded_money();
 extern int prefixed_money_text();
-extern int FUN_004a6420();
+extern int prefixed_money_text_2();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 extern int strncmp();
 
-void FUN_00442b50(int redraw)
+void draw_circuit_details(int redraw)
 {
     int format_2;
     int text_7;
@@ -104,15 +104,15 @@ void FUN_00442b50(int redraw)
             amount_5 = (int)((unsigned int)(*(int *)(DAT_007168d8 + (((short *)season_tracks)[j] << 2) + tracks[the_track].country * 0x54)) + amount_5);
         }
         k += 0x30;
-        FUN_004a6290((int)DAT_007171c8, amount_5, 0x1f4, k, 0x6a, 0x700);
+        draw_shaded_money((int)DAT_007171c8, amount_5, 0x1f4, k, 0x6a, 0x700);
     }
     else {
         amount_6 = cost_of_testing(player_team, chosen_circuit);
         LoadStringA(app_instance, 0x129a, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
-        sprintf((int)text, format_2, prefixed_money_text((int)DAT_007171d0, amount_6), FUN_004a6420((int)DAT_007171cc, 0x7d0));
+        sprintf((int)text, format_2, prefixed_money_text((int)DAT_007171d0, amount_6), prefixed_money_text_2((int)DAT_007171cc, 0x7d0));
         k += 0x20;
-        FUN_004a6290((int)DAT_007171d4, amount_6, 0x1f4, k, 0x6a, 0x700);
+        draw_shaded_money((int)DAT_007171d4, amount_6, 0x1f4, k, 0x6a, 0x700);
     }
     if (redraw != 0) {
         show_area(0x1d6, 0x37, 0x96, 0x172);

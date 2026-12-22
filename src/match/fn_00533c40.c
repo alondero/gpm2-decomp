@@ -2,7 +2,7 @@
 extern int network_mode;
 int send_packet();
 
-void FUN_00533c40()
+void send_view_9()
 {
     int pp;
     int data;

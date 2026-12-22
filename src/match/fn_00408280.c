@@ -3,7 +3,7 @@
 
 int save_or_restore_area();
 
-void FUN_00408280(int flags)
+void save_or_restore_screen(int flags)
 {
     save_or_restore_area(0, 0, 0x280, 0x1cc, flags);
 }

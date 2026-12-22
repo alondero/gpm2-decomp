@@ -4,10 +4,10 @@
 #include "staff.h"
 #include "driver.h"
 
-extern char DAT_00428990[];
-extern char DAT_004289f0[];
-extern char DAT_00428a40[];
-extern char DAT_00429170[];
+extern char draw_join_now_panel[];
+extern char join_now_panel_action[];
+extern char draw_signing_panel[];
+extern char signing_panel_action[];
 extern int DAT_0069c920;
 extern int page_choice_1;
 extern int page_choice_3;
@@ -37,16 +37,16 @@ extern int show_panel();
 extern int driver_name();
 extern int load_team_drivers_page();
 extern int contract_value();
-extern int FUN_004290b0();
+extern int contract_length_is_allowed();
 extern int driver_can_be_approached();
-extern int FUN_004297a0();
+extern int sign_next_contract();
 extern int sign_contract();
 extern int find_driver();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004281c0(void)
+void agree_contract(void)
 {
     int the_label;
     int label_5;
@@ -120,7 +120,7 @@ void FUN_004281c0(void)
             if (replaced_driver == -1 && driver_can_be_approached(offered_driver) == 1) {
                 LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
                 title_3 = (int)text_buffer;
-                open_panel(title_3, 0x140, 0xc0, 0, (int)DAT_00428990, (int)DAT_004289f0);
+                open_panel(title_3, 0x140, 0xc0, 0, (int)draw_join_now_panel, (int)join_now_panel_action);
                 add_panel_buttons(0x10);
                 show_panel(0);
             }
@@ -128,8 +128,8 @@ void FUN_004281c0(void)
                 if (replaced_driver != offered_driver) {
                     LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
                     the_title = (int)text_buffer;
-                    open_panel(the_title, 0x140, 0xe0, 0, (int)DAT_00428a40, (int)DAT_00429170);
-                    local_164 = FUN_004290b0(replaced_driver);
+                    open_panel(the_title, 0x140, 0xe0, 0, (int)draw_signing_panel, (int)signing_panel_action);
+                    local_164 = contract_length_is_allowed(replaced_driver);
                     if (page_subject != 0xe && driver_can_be_approached(offered_driver) == 1) {
                         LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
                         label_5 = (int)text_buffer;
@@ -158,7 +158,7 @@ void FUN_004281c0(void)
                     LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
                     title_m = (int)title_buffer;
                     show_message(main_window, (int)this_text, title_m, 0);
-                    FUN_004297a0();
+                    sign_next_contract();
                     load_team_drivers_page();
                 }
             }

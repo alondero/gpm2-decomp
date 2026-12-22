@@ -3,11 +3,11 @@
 
 #include "team.h"
 
-void FUN_004c1b80(int team, int param_2, int param_3)
+void take_engineers_away(int team, int rank, int count)
 {
     int iVar1;
 
-    iVar1 = (param_2 + 1) * param_3 * 0x14;
+    iVar1 = (rank + 1) * count * 0x14;
     teams[team].engineering.output =
         teams[team].engineering.output -
         (teams[team].line_share[1].overall * iVar1) / 100;

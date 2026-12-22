@@ -27,7 +27,7 @@ extern char s_cfghots_edy_00715994[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int draw_toolbar_options_page(void);
-int FUN_0040ed20(void);
+int list_toolbar_icons(void);
 int toolbar_options_page_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -47,7 +47,7 @@ void show_toolbar_options_page(void)
     for (; i < 10; i = i + 1) {
         *(unsigned short *)(&DAT_0069c880 + i * 4) = (unsigned short)(unsigned char)(&icon_bar_icons)[i];
     }
-    FUN_0040ed20();
+    list_toolbar_icons();
     control_pictures = page_button_pictures;
     load_file(s_cfghots_edy_00715994, control_pictures, 0x7bc0);
     open_page(draw_toolbar_options_page, toolbar_options_page_action, no_key_action);

@@ -5,11 +5,11 @@ extern int network_player;
 extern int network_players[];
 extern int network_mode;
 extern int DAT_00718758;
-int FUN_0051bd00();
-void FUN_00513300();
+int first_running_seat();
+void send_pit_stops();
 void show_pit_stops();
 
-void FUN_00513270()
+void send_all_pit_stops()
 {
     int i;
 
@@ -17,7 +17,7 @@ void FUN_00513270()
         if (network_player == 0) {
             DAT_00718758 = 1;
             for (i = 0; network_players[0] > i; i++) {
-                FUN_00513300(i, FUN_0051bd00(i), 1);
+                send_pit_stops(i, first_running_seat(i), 1);
             }
             DAT_00718758 = 0;
         }

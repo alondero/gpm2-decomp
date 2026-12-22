@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern unsigned char DAT_006b4780;
-int FUN_0049d370(int line);
+int aid_wears_out(int line);
 
 unsigned int FUN_0049d120(int team, int param_2)
 {
@@ -14,7 +14,7 @@ unsigned int FUN_0049d120(int team, int param_2)
 
     p = &DAT_006b4780 + team * 0x1b0 + param_2 * 0x90;
     for (i = 0; i < 9; i = i + 1) {
-        if (((FUN_0049d370(i) == 1) &&
+        if (((aid_wears_out(i) == 1) &&
             (((unsigned int)*(unsigned short *)(p + 0x14) & (1 << i)) != 0)) &&
             (teams[team].line_progress[i] / 10 > (unsigned char)p[6] + 1)) {
             return 1;

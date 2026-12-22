@@ -3,7 +3,7 @@
 
 void draw_page_background();
 
-void FUN_0040b2f0()
+void draw_main_page()
 {
     int aa;
 

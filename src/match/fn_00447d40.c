@@ -5,7 +5,7 @@
 
 unsigned int security_price(int supplier, int races);
 
-void FUN_00447d40(void)
+void set_computer_security(void)
 {
     int team;
 

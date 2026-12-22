@@ -12,7 +12,7 @@ extern int panel_x;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_title(int param_1);
-int FUN_00440850(int param_1, int redraw);
+int draw_customise_engine_row(int row, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_customise_engine_panel(void)
@@ -34,7 +34,7 @@ void draw_customise_engine_panel(void)
         local_20[7] = 0xd;
     }
     for (local_20[6] = 0; local_20[6] < local_20[7] + 0; local_20[6] = local_20[6] + 1) {
-        FUN_00440850(local_20[6], 0);
+        draw_customise_engine_row(local_20[6], 0);
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x11ea, &text_buffer, 0xff);

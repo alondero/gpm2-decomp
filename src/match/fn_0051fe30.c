@@ -60,7 +60,7 @@ void draw_post_test_report_page(void)
     LoadStringA(app_instance, 0x2349, &text_buffer, 0xff);
     text_2 = (int)&text_buffer;
     x = draw_text(text_2, 0x20, g, 0);
-    if (teams[player_team].field_0e2 != 0) {
+    if (teams[player_team].test_went_wrong != 0) {
         LoadStringA(app_instance, 0x234a, &text_buffer, 0xff);
         cache_driver_j = (int)&text_buffer;
         strcpy(the_driver, cache_driver_j);

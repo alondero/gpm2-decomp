@@ -26,14 +26,14 @@ extern int draw_page_background();
 extern int load_helmet();
 extern int find_driver();
 extern int draw_page_title();
-extern int FUN_00469520();
+extern int driver_can_report();
 extern int is_setup_known();
 extern int ideal_suspension();
 extern int brake_balance_error();
-extern int FUN_004e2710();
+extern int chassis_is_too_heavy();
 extern int top_gear_is_wrong();
-extern int FUN_004e2960();
-extern int FUN_004e2aa0();
+extern int gear_ratio_error();
+extern int tyre_pressure_error();
 extern int centre_of_gravity_error();
 extern int wing_angle_for_weather();
 extern int wing_reference_angle();
@@ -159,7 +159,7 @@ void draw_drivers_report_page(void)
         case 0:
             _f.local_fc = 0;
             _f.local_e8 = wing_angle_for_weather();
-            if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+            if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                 if (*(short *)(_f.part + 0x16) < _f.local_e8) {
                     LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
                     _f.text_36 = (int)text_buffer;
@@ -204,7 +204,7 @@ void draw_drivers_report_page(void)
                 }
             }
             _f.local_e8 = wing_reference_angle();
-            if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+            if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                 if (*(short *)(_f.part + 0x18) < _f.local_e8) {
                     LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
                     _f.text_31 = (int)text_buffer;
@@ -256,8 +256,8 @@ void draw_drivers_report_page(void)
             break;
         case 1:
             if (top_gear_is_wrong(page_choice_1, page_choice_2) > 0) {
-                if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
-                    switch (FUN_004e2960(page_choice_1, page_choice_2)) {
+                if (driver_can_report(page_choice_1, page_choice_2) != 0) {
+                    switch (gear_ratio_error(page_choice_1, page_choice_2)) {
                     case 1:
                         LoadStringA(app_instance, 0x3b5a, (int)text_buffer, 0xff);
                         _f.text_25 = (int)text_buffer;
@@ -288,7 +288,7 @@ void draw_drivers_report_page(void)
             }
             break;
         case 2:
-            if (FUN_004e2710(page_choice_1, page_choice_2) == 1) {
+            if (chassis_is_too_heavy(page_choice_1, page_choice_2) == 1) {
                 LoadStringA(app_instance, 0x23b5, (int)text_buffer, 0xff);
                 _f.text_20 = (int)text_buffer;
                 strcpy((int)&_f.text_42, _f.text_20);
@@ -296,7 +296,7 @@ void draw_drivers_report_page(void)
             else {
                 switch (centre_of_gravity_error(page_choice_1, page_choice_2)) {
                 case 1:
-                    if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+                    if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                         LoadStringA(app_instance, 0x23b8, (int)text_buffer, 0xff);
                         _f.text_19 = (int)text_buffer;
                         strcpy((int)&_f.text_42, _f.text_19);
@@ -308,7 +308,7 @@ void draw_drivers_report_page(void)
                     }
                     break;
                 case 2:
-                    if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+                    if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                         LoadStringA(app_instance, 0x23b9, (int)text_buffer, 0xff);
                         _f.text_17 = (int)text_buffer;
                         strcpy((int)&_f.text_42, _f.text_17);
@@ -325,7 +325,7 @@ void draw_drivers_report_page(void)
         case 3:
             switch (brake_balance_error(page_choice_1, page_choice_2)) {
             case 1:
-                if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+                if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                     LoadStringA(app_instance, 0x23b6, (int)text_buffer, 0xff);
                     _f.text_15 = (int)text_buffer;
                     strcpy((int)&_f.text_42, _f.text_15);
@@ -337,7 +337,7 @@ void draw_drivers_report_page(void)
                 }
                 break;
             case 2:
-                if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+                if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                     LoadStringA(app_instance, 0x23b7, (int)text_buffer, 0xff);
                     _f.text_13 = (int)text_buffer;
                     strcpy((int)&_f.text_42, _f.text_13);
@@ -351,10 +351,10 @@ void draw_drivers_report_page(void)
             }
             break;
         case 4:
-            _f.count_3 = FUN_004e2aa0(page_choice_1, page_choice_2);
+            _f.count_3 = tyre_pressure_error(page_choice_1, page_choice_2);
             switch (_f.count_3) {
             case 1:
-                if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+                if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                     LoadStringA(app_instance, 0x2435, (int)text_buffer, 0xff);
                     _f.text_11 = (int)text_buffer;
                     strcpy((int)&_f.text_42, _f.text_11);
@@ -366,7 +366,7 @@ void draw_drivers_report_page(void)
                 }
                 break;
             case 2:
-                if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
+                if (driver_can_report(page_choice_1, page_choice_2) != 0) {
                     LoadStringA(app_instance, 0x2434, (int)text_buffer, 0xff);
                     _f.text_9 = (int)text_buffer;
                     strcpy((int)&_f.text_42, _f.text_9);

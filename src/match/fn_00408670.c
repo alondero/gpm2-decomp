@@ -10,7 +10,7 @@ extern char s_resulcar_edy_00715348[];
 extern char s_tc_rc_d_edy_00715358[];
 int sprintf();
 
-void FUN_00408670(void)
+void split_car_pictures(void)
 {
     struct {
         HFILE hFile;

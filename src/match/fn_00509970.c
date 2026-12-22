@@ -10,8 +10,8 @@ extern char DAT_0071b988;
 extern char DAT_0071b98c;
 extern char DAT_0071b990;
 extern unsigned char DAT_0071b9e8;
-void FUN_00508950();
-void FUN_005093e0();
+void read_serial_link();
+void watch_serial_link();
 
 void poll_serial_link(void)
 {
@@ -42,9 +42,9 @@ void poll_serial_link(void)
     if (*(unsigned int *)(oo + 0x18) > 0) {
         packet_buffer[*(int *)(oo + 0x18)] = 0;
         if (packet_buffer[0] == 0xab) {
-            FUN_00508950();
+            read_serial_link();
         }
     }
-    FUN_005093e0();
+    watch_serial_link();
     DAT_0071b9e8 = 0;
 }

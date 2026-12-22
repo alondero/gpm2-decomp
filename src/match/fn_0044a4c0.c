@@ -10,7 +10,7 @@ extern int DAT_0069743c;
 extern int DAT_00716fd0;
 extern unsigned char DAT_00716fc0;
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
-int FUN_0044a590(int param_1, int redraw);
+int draw_toolbar_menu_row(int row, int redraw);
 
 void draw_toolbar_menu_panel(void)
 {
@@ -30,7 +30,7 @@ void draw_toolbar_menu_panel(void)
     the_ycopy = h;
     unused_global = DAT_0069743c;
     for (; this_row < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[drop_down_menu]; this_row = this_row + 1) {
-        FUN_0044a590(this_row, 0);
+        draw_toolbar_menu_row(this_row, 0);
     }
     draw_bevel(x, the_ycopy, (width_a + x) - 2,
         (unsigned int)(unsigned char)(&DAT_00716fc0)[drop_down_menu] * 0x10 + the_ycopy + 1,

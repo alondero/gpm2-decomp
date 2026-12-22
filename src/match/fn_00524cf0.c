@@ -11,7 +11,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int push_window(int window);
 int pop_window(void);
 
-void FUN_00524cf0(int redraw)
+void draw_editor_course(int redraw)
 {
     short *local_c;
     int local_8;

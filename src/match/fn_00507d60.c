@@ -4,20 +4,20 @@
 extern int DAT_0055d5c0;
 extern int notice_window;
 extern int DAT_0055d5c8;
-extern int DAT_0055d5cc;
+extern int notice_kind;
 extern int DAT_0055d5d0;
-extern int DAT_0055d69c;
+extern int notice_answer;
 extern int link_window;
 extern int network_player;
 extern unsigned char session_type;
 extern int DAT_0071b948;
 extern int DAT_0071b94c;
 extern int DAT_0071b974;
-int FUN_00507650();
+int notice_dialog();
 int close_notice();
 int FUN_0050a690();
 int hold_input();
-int FUN_0050ab80();
+int get_input_is_held();
 int set_cursor();
 int strcpy();
 __declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, int owner, int proc, int param);
@@ -34,13 +34,13 @@ int open_notice(int text, int param_2, int param_3)
     }
     close_notice();
     strcpy((char *)&DAT_0055d5c0 + 0x14, text);
-    DAT_0055d5c0 = (int)FUN_00507650;
+    DAT_0055d5c0 = (int)notice_dialog;
     notice_window = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, DAT_0055d5c0, 2);
-    DAT_0055d5cc = param_2;
-    DAT_0055d69c = param_3;
+    notice_kind = param_2;
+    notice_answer = param_3;
     DAT_0055d5c8 = 0;
     DAT_0055d5d0 = 0;
-    if (FUN_0050ab80() == 0) {
+    if (get_input_is_held() == 0) {
         hold_input();
         DAT_0055d5d0 = 1;
     }

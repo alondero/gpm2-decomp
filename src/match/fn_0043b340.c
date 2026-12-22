@@ -33,7 +33,7 @@ int fopen();
 int strchr();
 int strcpy();
 
-void FUN_0043b340(void)
+void load_names_file(void)
 {
     char this_text[80];
     FILE *the_file;

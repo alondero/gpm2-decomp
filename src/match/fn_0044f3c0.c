@@ -7,7 +7,7 @@ extern unsigned char DAT_00695f20;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0044f3c0(int control, char flags, int redraw)
+void draw_red_button(int control, char flags, int redraw)
 {
     unsigned int x;
     unsigned int y;

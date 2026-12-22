@@ -3,14 +3,14 @@
 
 extern int DAT_0054cc2c;
 extern int connection_window;
-extern int DAT_005488f8;
+extern int dde_instance_handle;
 extern unsigned char dde_dialog_result;
-int FUN_005361a0();
+int master_or_slave_dialog();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-int FUN_00533ff0()
+int ask_master_or_slave()
 {
-    DAT_0054cc2c = (int)FUN_005361a0;
-    DialogBoxParamA(DAT_005488f8, 0x66, connection_window, DAT_0054cc2c, 0);
+    DAT_0054cc2c = (int)master_or_slave_dialog;
+    DialogBoxParamA(dde_instance_handle, 0x66, connection_window, DAT_0054cc2c, 0);
     return dde_dialog_result;
 }

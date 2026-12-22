@@ -24,7 +24,7 @@ extern char s_ceuro_00719834[];
 int strcat();
 int strcpy();
 
-void FUN_004b7ef0(unsigned int number, char param_2)
+void add_number_word(unsigned int number, char param_2)
 {
     char text [20];
 

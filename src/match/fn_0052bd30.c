@@ -158,7 +158,7 @@ void show_two_cars_page(void)
             }
             for (stop_index = 0; stop_index < 4; stop_index = stop_index + 1) {
                 add_hotspot(i * 5 + stop_index + 0x32, the_xpos, this_consty, 0x14, 0x10);
-                page_controls[control_count - 1].field_38 = the_xpos + 0x14;
+                page_controls[control_count - 1].refresh_right = the_xpos + 0x14;
                 if ((car_is_running((int)*(short *)(&shown_cars + i * 2)) == 0) ||
                     (cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index] != 0xff)) {
                     disable_control(control_count - 1);

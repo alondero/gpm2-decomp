@@ -8,7 +8,7 @@ extern unsigned int panel_width;
 extern unsigned char panel_title;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_split(int x, int width);
-int FUN_0044c800(char *text);
+int draw_panel_heading(char *text);
 int memmove();
 int strchr();
 int strcpy();
@@ -22,7 +22,7 @@ int draw_panel_title(int param_1)
 
     draw_split(panel_x + 7, panel_width - 0xe, 0);
     if (param_1 != 0) {
-        the_result = FUN_0044c800(&panel_title);
+        the_result = draw_panel_heading(&panel_title);
     }
     else {
         text_colour = 0xb;

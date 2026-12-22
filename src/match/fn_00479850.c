@@ -15,7 +15,7 @@ int draw_car_sponsor(int team, int place, int position, unsigned int sponsor, in
 int sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races);
 int sprintf();
 
-void FUN_00479850(void)
+void sponsor_zones_page_key(void)
 {
     int j;
     char name [200];

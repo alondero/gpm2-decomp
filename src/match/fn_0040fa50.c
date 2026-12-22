@@ -6,7 +6,7 @@ extern int window_dc;
 void recolour_screen();
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-void FUN_0040fa50(int param_1)
+void restore_colours_after_report(int param_1)
 {
     recolour_screen("remapfli.dat", 0);
     if (param_1 != 0) {

@@ -10,7 +10,7 @@ void draw_text();
 void draw_picture();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
-void FUN_00518e90(void)
+void draw_test_programme_page(void)
 {
     int x_2;
     int e;

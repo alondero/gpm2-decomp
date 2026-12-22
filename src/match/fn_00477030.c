@@ -10,10 +10,10 @@ extern unsigned char text_colour;
 extern unsigned char DAT_00717e68;
 extern unsigned char *manager_names;
 int draw_text(unsigned char *text, int x, int y, int font);
-unsigned int FUN_00464e40(unsigned int team);
+unsigned int team_has_no_parts(unsigned int team);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
-void FUN_00477030(void)
+void draw_technology_teams(void)
 {
     int other_team;
     int i;
@@ -21,7 +21,7 @@ void FUN_00477030(void)
 
     for (other_team = 0, local_10 = 0; other_team < 0xd; other_team = other_team + 1) {
         if ((other_team != player_team) && (teams[other_team].control != 2)) {
-            if (FUN_00464e40(other_team) == 0) {
+            if (team_has_no_parts(other_team) == 0) {
                 if (other_team == page_choice_1[0] + 0) {
                     text_colour = 0xdc;
                 }

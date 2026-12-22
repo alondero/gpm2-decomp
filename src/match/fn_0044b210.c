@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern unsigned int link_choice;
-extern unsigned int DAT_006973dc;
+extern unsigned int link_service_count;
 extern unsigned int page_choice_1;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
@@ -24,7 +24,7 @@ int open_panel(char *title, unsigned int width, unsigned int height, unsigned ch
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
 int show_panel(unsigned char flags);
-char FUN_0044b3c0();
+char add_link_service();
 int draw_link_play_panel(void);
 int link_play_panel_action(void);
 unsigned int tell_players_leaving(void);
@@ -61,7 +61,7 @@ void show_link_play_panel(void)
     panel_y = this_saved_be744;
     add_panel_hotspot_key(10, 0, 0, 1, 1, 0x4009);
     add_panel_hotspot_key(10, 0, 0, 1, 1, 0x4009);
-    DAT_006973dc = 0;
-    DirectPlayEnumerateA_0053a048((int)FUN_0044b3c0, 0);
+    link_service_count = 0;
+    DirectPlayEnumerateA_0053a048((int)add_link_service, 0);
     show_panel(0);
 }

@@ -3,43 +3,43 @@
 
 extern short DAT_005b04a8;
 extern int FUN_004ed5e0();
-extern int FUN_004ed780();
-extern int FUN_004ed860();
-extern int FUN_004ed9a0();
-extern int FUN_004edb60();
-extern int FUN_004edb80();
+extern int draw_movie_runs();
+extern int draw_movie_line_changes();
+extern int draw_movie_word_changes();
+extern int clear_movie_picture();
+extern int copy_movie_picture();
 
-int FUN_004edd70(int buffer, int param_2)
+int draw_movie_frame(int buffer, int chunk)
 {
     int i;
-    int local_1;
+    int the_chunk;
 
     for (i = 0; *(short *)(buffer + 6) > i; i++) {
-        local_1 = param_2;
-        param_2 += *(int *)(local_1);
-        switch (*(unsigned short *)(local_1 + 4)) {
+        the_chunk = chunk;
+        chunk += *(int *)(the_chunk);
+        switch (*(unsigned short *)(the_chunk + 4)) {
         case 0xc:
-            FUN_004ed860(local_1 + 6);
+            draw_movie_line_changes(the_chunk + 6);
             break;
         case 0xf:
-            FUN_004ed780(local_1 + 6);
+            draw_movie_runs(the_chunk + 6);
             break;
         case 4:
             DAT_005b04a8 = 0;
-            FUN_004ed5e0(local_1 + 6);
+            FUN_004ed5e0(the_chunk + 6);
             break;
         case 7:
-            FUN_004ed9a0(local_1 + 6);
+            draw_movie_word_changes(the_chunk + 6);
             break;
         case 0xb:
             DAT_005b04a8 = 2;
-            FUN_004ed5e0(local_1 + 6);
+            FUN_004ed5e0(the_chunk + 6);
             break;
         case 0xd:
-            FUN_004edb60(local_1 + 6);
+            clear_movie_picture(the_chunk + 6);
             break;
         case 0x10:
-            FUN_004edb80(local_1 + 6);
+            copy_movie_picture(the_chunk + 6);
             break;
         default:
             break;

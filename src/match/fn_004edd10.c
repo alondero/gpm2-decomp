@@ -8,7 +8,7 @@ extern unsigned int movie_file;
 extern int (*DAT_005b047c)();
 extern unsigned int main_window;
 extern unsigned int movie;
-int FUN_004ee530(void);
+int close_movie_script(void);
 
 void stop_movie(int run_callback)
 {
@@ -17,7 +17,7 @@ void stop_movie(int run_callback)
         _lclose(movie_file);
         movie = 0;
     }
-    FUN_004ee530();
+    close_movie_script();
     if (run_callback != 0) {
         (*DAT_005b047c)();
     }

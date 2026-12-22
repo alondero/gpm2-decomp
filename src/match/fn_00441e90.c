@@ -16,7 +16,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00441e90(int engine, int redraw)
+void draw_choose_engine_row(int engine, int redraw)
 {
     int i;
     int j;

@@ -45,13 +45,13 @@ int show_page_busy(int flags);
 int disable_control(int control);
 int fade_to_black(code *callback);
 int draw_scrutineering_page(void);
-int FUN_004a8000(void);
+int draw_next_scrutineer(void);
 int scrutineering_page_action(void);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 int close_windows(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int wait_for_network(int timeout);
-int FUN_0050ada0();
+int send_packet_251();
 int set_window_title(int mode);
 
 void show_scrutineering_page(void)
@@ -124,7 +124,7 @@ void show_scrutineering_page(void)
     if ((network_mode != 0) && (network_player == 0)) {
         wait_for_network(5000);
     }
-    start_page_timer((void *)FUN_004a8000, 5);
+    start_page_timer((void *)draw_next_scrutineer, 5);
     if (network_mode != 0) {
         if (network_player == 0) {
             tail_2[0] = 3;
@@ -132,7 +132,7 @@ void show_scrutineering_page(void)
             tail_2[2] = (int)race_finishers[1].car;
             tail_2[3] = (int)race_finishers[2].car;
             send_packet(0x1d, 0, 0xfe, 0, tail_2, 0x10);
-            FUN_0050ada0();
+            send_packet_251();
             active_control = 1;
             call_after((void *)scrutineering_page_action, 5000);
         }

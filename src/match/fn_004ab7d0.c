@@ -9,7 +9,7 @@ typedef struct {
 
 extern Team4ab7d0 DAT_0069eb30[];
 
-int FUN_004ab7d0(int first, int maximum)
+int best_computer_team(int first, int maximum)
 {
     int the_result;
     int the_quality_0776;

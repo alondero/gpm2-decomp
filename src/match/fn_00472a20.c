@@ -29,7 +29,7 @@ int show_page(unsigned int flags);
 int icon_bar_action(void);
 int toggle_control(int control, int style);
 int work_out_insurance(unsigned int team);
-int FUN_004d8450(int team, int param_2);
+int delete_mail_of_kind(int team, int kind);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void insurance_page_action(void)
@@ -51,7 +51,7 @@ void insurance_page_action(void)
         if ((((&DAT_0069ec20)[player_team * 0xe78] != DAT_00680398) ||
             ((&DAT_0069ec24)[player_team * 0xe78] != DAT_00680399)) ||
             ((&DAT_0069ec28)[player_team * 0xe78] != DAT_0068039a)) {
-            FUN_004d8450((int)player_team, 10);
+            delete_mail_of_kind((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
         }
         show_main_page();
@@ -118,7 +118,7 @@ void insurance_page_action(void)
         if ((((&DAT_0069ec20)[player_team * 0xe78] != DAT_00680398) ||
             ((&DAT_0069ec24)[player_team * 0xe78] != DAT_00680399)) ||
             ((&DAT_0069ec28)[player_team * 0xe78] != DAT_0068039a)) {
-            FUN_004d8450((int)player_team, 10);
+            delete_mail_of_kind((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
             unsaved_changes = 1;
         }

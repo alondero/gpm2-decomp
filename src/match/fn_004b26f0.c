@@ -6,9 +6,9 @@
 #include <windows.h>
 #undef _unlink
 
-extern unsigned char DAT_0061b340;
-extern unsigned char DAT_00629da0;
-int FUN_004b2b00(void);
+extern unsigned char file_input_buffer;
+extern unsigned char file_output_buffer;
+int compress_block(void);
 int _unlink();
 
 unsigned int compress_file(LPCSTR name, LPCSTR other_name)
@@ -37,8 +37,8 @@ unsigned int compress_file(LPCSTR name, LPCSTR other_name)
     }
     f.read_count = 0;
     do {
-        f.read_count = _lread(f.input, &DAT_0061b340, 50000);
-        f.compressed_size = FUN_004b2b00();
+        f.read_count = _lread(f.input, &file_input_buffer, 50000);
+        f.compressed_size = compress_block();
         if (50000 < f.compressed_size) {
             f.compressed_size = 50000;
         }
@@ -53,7 +53,7 @@ unsigned int compress_file(LPCSTR name, LPCSTR other_name)
                 f.failed = 1;
             }
             else {
-                f.write_count = _lwrite(f.output, &DAT_00629da0, f.compressed_size);
+                f.write_count = _lwrite(f.output, &file_output_buffer, f.compressed_size);
                 if ((f.write_count == 0xffffffff) || (f.write_count == 0)) {
                     f.failed = 1;
                 }

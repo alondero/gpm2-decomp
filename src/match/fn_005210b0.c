@@ -21,7 +21,7 @@ int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int fon
 int text_width(int text, unsigned int font);
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
-int FUN_00521d40(unsigned int param_1, char *text);
+int retirement_reason(unsigned int incident, char *text);
 int sprintf();
 
 void draw_retirements_page(void)
@@ -122,7 +122,7 @@ void draw_retirements_page(void)
                     0x14, g + 0x87, i, 0);
                 if ((cars[this_car].state == 0x82) ||
                     ((&car_incident)[this_car] != 0)) {
-                    FUN_00521d40((int)(char)(&car_incident)[this_car], this_text);
+                    retirement_reason((int)(char)(&car_incident)[this_car], this_text);
                 }
                 else {
                     LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);

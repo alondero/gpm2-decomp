@@ -15,7 +15,7 @@ extern char s__s__s__s_0071541c[];
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int sprintf();
 
-void FUN_0040a770(void)
+void show_about_message(void)
 {
     int the_title;
     int text;

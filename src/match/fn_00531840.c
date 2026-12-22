@@ -4,13 +4,13 @@
 #include "car.h"
 
 int send_packet();
-int FUN_00531720();
+int write_car_setup_bytes();
 
-void FUN_00531840(int target, int car)
+void send_car(int target, int car)
 {
     char data[24];
 
     data[0] = car;
-    FUN_00531720((int)&cars[car], &data[1]);
+    write_car_setup_bytes((int)&cars[car], &data[1]);
     send_packet(0x1e, 0, target, 0, data, 0x17);
 }

@@ -64,7 +64,7 @@ extern int find_driver();
 extern int part_name();
 extern int work_out_performance();
 extern int draw_page_title();
-extern int FUN_00467c90();
+extern int draw_range_bar();
 extern int FUN_0049d120();
 extern int gearbox_is_strong_enough();
 extern int cooling_is_good_enough();
@@ -209,7 +209,7 @@ void draw_mechanics_report_page(void)
         int local_5b0;
         int local_5ac;
         char pad_28[64];
-        int local_568;
+        int value;
         int part;
         int local_560;
         int part_3;
@@ -230,12 +230,12 @@ void draw_mechanics_report_page(void)
         int local_210;
         int local_20c;
         int width;
-        int local_204;
+        int last;
         char text_18;
         char pad_29[499];
         int count;
         int local_8;
-        int local_4;
+        int first;
     } _f;
 #pragma pack(pop)
 
@@ -336,9 +336,9 @@ void draw_mechanics_report_page(void)
         _f.count = 0;
         switch (_f.j) {
         case 0:
-            _f.local_568 = *(short *)(_f.other_part + 0x82);
-            _f.local_204 = _f.local_5e0;
-            _f.local_4 = 0;
+            _f.value = *(short *)(_f.other_part + 0x82);
+            _f.last = _f.local_5e0;
+            _f.first = 0;
             if (engines[teams[page_choice_1].engine].horsepower != _f.horsepower) {
                 LoadStringA(app_instance, 0x265a, (int)text_buffer, 0xff);
                 _f.text_13 = (int)text_buffer;
@@ -368,7 +368,7 @@ void draw_mechanics_report_page(void)
                 LoadStringA(app_instance, 0x2658, (int)text_buffer, 0xff);
                 _f.text_12 = (int)text_buffer;
                 strcpy((int)&_f.text_18, _f.text_12);
-                _f.local_568 = _f.local_204;
+                _f.value = _f.last;
             }
             else {
                 LoadStringA(app_instance, _f.count + 0x264f, (int)text_buffer, 0xff);
@@ -414,9 +414,9 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 1:
-            _f.local_568 = *(short *)(_f.other_part + 0x80);
-            _f.local_204 = _f.local_5d4;
-            _f.local_4 = 0;
+            _f.value = *(short *)(_f.other_part + 0x80);
+            _f.last = _f.local_5d4;
+            _f.first = 0;
             if ((banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != _f.line_progress_3) {
                 _f.local_840 = _f.count;
                 _f.count++;
@@ -441,7 +441,7 @@ void draw_mechanics_report_page(void)
                 LoadStringA(app_instance, 0x2659, (int)text_buffer, 0xff);
                 _f.text_9 = (int)text_buffer;
                 strcpy((int)&_f.text_18, _f.text_9);
-                _f.local_568 = _f.local_204;
+                _f.value = _f.last;
             }
             else {
                 if (_f.count > 3) {
@@ -453,9 +453,9 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 2:
-            _f.local_568 = ((&_f.local_5ac)[0] + 0) + _f.local_5b0 - *(short *)(_f.other_part + 0x7e);
-            _f.local_204 = _f.local_5b0;
-            _f.local_4 = _f.local_5ac;
+            _f.value = ((&_f.local_5ac)[0] + 0) + _f.local_5b0 - *(short *)(_f.other_part + 0x7e);
+            _f.last = _f.local_5b0;
+            _f.first = _f.local_5ac;
             _f.count = 0;
             if (*(short *)(_f.other_part + 0x7a) < season_number) {
                 LoadStringA(app_instance, 0x265d, (int)text_buffer, 0xff);
@@ -503,7 +503,7 @@ void draw_mechanics_report_page(void)
                 LoadStringA(app_instance, 0x2660, (int)text_buffer, 0xff);
                 _f.text_7 = (int)text_buffer;
                 strcpy((int)&_f.text_18, _f.text_7);
-                _f.local_568 = _f.local_204;
+                _f.value = _f.last;
             }
             else {
                 if (_f.count > 3) {
@@ -515,9 +515,9 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 3:
-            _f.local_568 = _f.local_5c8 + _f.local_5c4 - *(short *)(_f.other_part + 0x7c);
-            _f.local_204 = _f.local_5c8;
-            _f.local_4 = _f.local_5c4;
+            _f.value = _f.local_5c8 + _f.local_5c4 - *(short *)(_f.other_part + 0x7c);
+            _f.last = _f.local_5c8;
+            _f.first = _f.local_5c4;
             if ((banned_driver_aids & 0x100) == 0 && teams[page_choice_1].line_progress[8] != _f.line_progress_9) {
                 _f.local_884 = _f.count;
                 _f.count++;
@@ -567,7 +567,7 @@ void draw_mechanics_report_page(void)
                 LoadStringA(app_instance, 0x265c, (int)text_buffer, 0xff);
                 _f.text_6 = (int)text_buffer;
                 strcpy((int)&_f.text_18, _f.text_6);
-                _f.local_568 = _f.local_204;
+                _f.value = _f.last;
             }
             else {
                 if (_f.count > 3) {
@@ -600,16 +600,16 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 5:
-            _f.local_568 = *(short *)(_f.other_part + 0x74);
-            _f.local_204 = minimum_weight;
-            _f.local_4 = 0;
-            if ((_f.local_204 + 0) > _f.local_568) {
+            _f.value = *(short *)(_f.other_part + 0x74);
+            _f.last = minimum_weight;
+            _f.first = 0;
+            if ((_f.last + 0) > _f.value) {
                 LoadStringA(app_instance, 0x2648, (int)text_buffer, 0xff);
                 _f.format_8 = (int)text_buffer;
-                sprintf((int)&_f.text_18, _f.format_8, _f.local_204 - _f.local_568);
+                sprintf((int)&_f.text_18, _f.format_8, _f.last - _f.value);
             }
             else {
-                if ((_f.local_204 + 0) == _f.local_568) {
+                if ((_f.last + 0) == _f.value) {
                     LoadStringA(app_instance, 0x2649, (int)text_buffer, 0xff);
                     _f.format_7 = (int)text_buffer;
                     sprintf((int)&_f.text_18, _f.format_7);
@@ -617,7 +617,7 @@ void draw_mechanics_report_page(void)
                 else {
                     LoadStringA(app_instance, 0x264a, (int)text_buffer, 0xff);
                     _f.format_6 = (int)text_buffer;
-                    sprintf((int)&_f.text_18, _f.format_6, _f.local_568 - _f.local_204);
+                    sprintf((int)&_f.text_18, _f.format_6, _f.value - _f.last);
                     strcat((int)&_f.text_18, (int)DAT_00717b38);
                     for (_f.component = 0; _f.component < 0x13 && _f.count < 3; _f.component++) {
                         if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
@@ -642,19 +642,19 @@ void draw_mechanics_report_page(void)
                     }
                 }
             }
-            _f.local_204 <<= 1;
+            _f.last <<= 1;
             break;
         case 4:
             _f.local_560 = 0;
             _f.local_8 = 0x7fff;
-            _f.local_568 = 0;
-            _f.local_4 = 0;
+            _f.value = 0;
+            _f.first = 0;
             _f.component = 0;
-            _f.local_204 = 0;
+            _f.last = 0;
             for (_f.local_7f4 = 0; _f.local_7f4 < 0x13; _f.local_7f4++) {
                 if (part_can_be_changed(page_choice_1, page_choice_2, _f.local_7f4) != 0) {
-                    _f.local_204 += 0x64;
-                    _f.local_568 += *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
+                    _f.last += 0x64;
+                    _f.value += *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
                     *(int *)((char *)&_f.local_7f0 + _f.component * 6) = *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
                     *(char *)((char *)&_f.local_7ec + _f.component * 6) = (char)_f.local_7f4;
                     _f.component++;
@@ -703,11 +703,11 @@ void draw_mechanics_report_page(void)
         _f.text = (int)text_buffer;
         draw_text(_f.text, 0x1e, _f.y + 2, 0);
         if (_f.j == 5) {
-            FUN_00467c90(_f.x, _f.y, _f.width, _f.height, 0xdc, 0x19, _f.local_4, _f.local_568, _f.local_204, 0);
+            draw_range_bar(_f.x, _f.y, _f.width, _f.height, 0xdc, 0x19, _f.first, _f.value, _f.last, 0);
             draw_line((_f.width >> 1) + _f.x, _f.y - 2, (_f.width >> 1) + _f.x, _f.height + _f.y + 2, 0xa);
         }
         else {
-            FUN_00467c90(_f.x, _f.y, _f.width, _f.height, 0x5b, 0xe0, _f.local_4, _f.local_568, _f.local_204, 0);
+            draw_range_bar(_f.x, _f.y, _f.width, _f.height, 0x5b, 0xe0, _f.first, _f.value, _f.last, 0);
         }
         text_colour = 0xb;
         draw_text((int)&_f.text_18, _f.x, _f.y + 0x13, 0);

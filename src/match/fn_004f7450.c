@@ -4,7 +4,7 @@
 int find_window();
 void paint_window();
 
-void FUN_004f7450()
+void paint_telemetry_window()
 {
     paint_window(find_window(3), 0, 0, 0x13a, 0xe6, 0);
 }

@@ -15,7 +15,7 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_0;
 
-void FUN_005022e0(LPCSTR name)
+void load_team_file(LPCSTR name)
 {
     struct frame {
         unsigned char buffer [24];

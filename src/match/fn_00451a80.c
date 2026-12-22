@@ -23,7 +23,7 @@ extern char s_compicon_edy_00717654[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
-int FUN_004432a0(unsigned int age, unsigned int x, unsigned int y, unsigned int width, unsigned int font);
+int redraw_number(unsigned int age, unsigned int x, unsigned int y, unsigned int width, unsigned int font);
 int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int count_engine_teams(unsigned int engine);
@@ -31,7 +31,7 @@ char * trim_name(char *name, char *trimmed);
 int restore_area(int x, int y, int width, int height);
 int draw_contract_details(int param_1, unsigned int text, unsigned int races);
 
-void FUN_00451a80(int redraw)
+void draw_engine_details(int redraw)
 {
     int the_tempy;
     int this_cache;
@@ -55,7 +55,7 @@ void FUN_00451a80(int redraw)
     draw_number((int)engines[page_subject].horsepower, p, 0x91, 0);
     redraw_text(&manufacturer_names + engines[page_subject].manufacturer * 0x14, p, 0x7d, 100, 0
         );
-    FUN_004432a0((int)engines[page_subject].age, p, 0xb9, 0x28, 0);
+    redraw_number((int)engines[page_subject].age, p, 0xb9, 0x28, 0);
     this_count = 0;
     for (this_driverloop = 0; this_driverloop < 0xd; this_driverloop = this_driverloop + 1) {
         if ((teams[this_driverloop].engine == page_subject) &&

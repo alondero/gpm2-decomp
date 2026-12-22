@@ -14,7 +14,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00447300(int team, int redraw)
+void draw_livery_row(int team, int redraw)
 {
     int y;
 

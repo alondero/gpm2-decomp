@@ -12,14 +12,14 @@ extern int page_choice_2;
 extern int page_choice_3;
 int next_running_seat();
 int team_car();
-void FUN_00489940();
+void limit_fuel();
 
 void choose_pit_car(int team, int seat, int context)
 {
     page_choice_1 = team;
     page_choice_2 = next_running_seat(team, seat);
     page_choice_3 = team_car(seat, team);
-    FUN_00489940(page_choice_3);
+    limit_fuel(page_choice_3);
     DAT_0054dfcc = team;
     DAT_0054dfc4 = seat;
     DAT_0054dfc0 = context;

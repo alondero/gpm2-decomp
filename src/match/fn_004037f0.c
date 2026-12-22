@@ -5,8 +5,8 @@ extern int grouped_text;
 int draw_text();
 int _ltoa();
 
-int FUN_004037f0(int a1, int x, int y, int font)
+int draw_plain_number(int number, int x, int y, int font)
 {
-    _ltoa(a1, &grouped_text, 0xa);
+    _ltoa(number, &grouped_text, 0xa);
     return draw_text(&grouped_text, x, y, font);
 }

@@ -4,15 +4,15 @@
 #include "control.h"
 
 extern int unused_0;
-extern int DAT_00548778;
+extern int game_identifier;
 extern char DAT_005487c0[];
 extern int link_choice;
 extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
-extern int DAT_006973dc;
-extern char DAT_0069c8d0[];
+extern int link_service_count;
+extern char link_service_ids[];
 extern int page_choice_1;
-extern char DAT_0069c9b0[];
+extern char link_service_names[];
 extern int panel_y;
 extern char text_buffer[];
 extern char ui_mode;
@@ -24,17 +24,17 @@ extern int active_control;
 struct block_16 { char bytes[16]; };
 extern int close_panel();
 extern int show_career_options_page();
-extern int FUN_00446c30();
-extern int FUN_0044c8e0();
+extern int draw_link_service_button();
+extern int wait_for_link_players();
 extern int show_message();
 extern int use_game_link_handlers();
 extern int set_cursor();
 extern int hold_input();
 extern int release_input();
 extern int FUN_00538320();
-extern int FUN_005386a0();
+extern int start_direct_play();
 extern int stop_link_play();
-extern int FUN_005387b0();
+extern int open_direct_play();
 __declspec(dllimport) int __stdcall GetComputerNameA(int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int _strnicmp();
@@ -64,7 +64,7 @@ void link_play_panel_action(void)
     if (control_value == 0xa) {
         p = page_choice_1;
         p++;
-        if ((p + 0) >= DAT_006973dc) {
+        if ((p + 0) >= link_service_count) {
             p = 0;
         }
         panel_control = p + 5;
@@ -73,23 +73,23 @@ void link_play_panel_action(void)
     }
     else {
         if (panel_control >= 0 && panel_control <= 2) {
-            if (panel_control != 0 && *(int *)(DAT_0069c8d0 + page_choice_1 * 4) != 0) {
-                *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(DAT_0069c8d0 + page_choice_1 * 4));
-                DAT_00548778 = (int)DAT_005487c0;
+            if (panel_control != 0 && *(int *)(link_service_ids + page_choice_1 * 4) != 0) {
+                *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(link_service_ids + page_choice_1 * 4));
+                game_identifier = (int)DAT_005487c0;
                 link_choice = page_choice_1;
-                if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "Modem", 3) == 0) {
+                if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "Modem", 3) == 0) {
                     DAT_0054e7f2 = 0;
                 }
                 else {
-                    if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "Serial", 3) == 0) {
+                    if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "Serial", 3) == 0) {
                         DAT_0054e7f2 = 1;
                     }
                     else {
-                        if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "IPX", 3) == 0) {
+                        if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "IPX", 3) == 0) {
                             DAT_0054e7f2 = 2;
                         }
                         else {
-                            if (strstr((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "TCP", 3) != 0) {
+                            if (strstr((int)(link_service_names + page_choice_1 * 0x32), "TCP", 3) != 0) {
                                 DAT_0054e7f2 = 3;
                             }
                         }
@@ -97,8 +97,8 @@ void link_play_panel_action(void)
                 }
                 DAT_0054e7f6 = 0x7530;
             }
-            for (p = 0; (p + 0) < DAT_006973dc; p++) {
-                free(*(int *)(DAT_0069c8d0 + p * 4));
+            for (p = 0; (p + 0) < link_service_count; p++) {
+                free(*(int *)(link_service_ids + p * 4));
             }
         }
         switch (panel_control) {
@@ -110,7 +110,7 @@ void link_play_panel_action(void)
             p = 0;
             set_cursor(0x7f02);
             hold_input();
-            if (FUN_005386a0() != 0) {
+            if (start_direct_play() != 0) {
                 local_d8_h = FUN_00538320();
                 local_d8_h -= 0x12;
                 local_d8_h -= 0xa;
@@ -118,7 +118,7 @@ void link_play_panel_action(void)
                     DAT_0054e7f6 = local_d8_h;
                 }
                 set_cursor(0x7f02);
-                if (FUN_005387b0((int)DAT_00717480, 0) != 0) {
+                if (open_direct_play((int)DAT_00717480, 0) != 0) {
                     use_game_link_handlers();
                     p = 1;
                 }
@@ -145,16 +145,16 @@ void link_play_panel_action(void)
             strcpy((int)text_9, "GPM2 - ");
             local_4_l = 0xc8 - strlen((int)text_9);
             GetComputerNameA(strchr((int)text_9, 0), (int)&local_4_l);
-            if (FUN_005386a0() != 0) {
+            if (start_direct_play() != 0) {
                 local_d8_h = FUN_00538320();
                 local_d8_h -= 0x12;
                 local_d8_h -= 0xa;
                 if ((unsigned int)DAT_0054e7f6 > local_d8_h) {
                     DAT_0054e7f6 = local_d8_h;
                 }
-                if (FUN_005387b0((int)text_9, 1) != 0) {
+                if (open_direct_play((int)text_9, 1) != 0) {
                     use_game_link_handlers();
-                    FUN_0044c8e0();
+                    wait_for_link_players();
                     p = 1;
                 }
             }
@@ -173,8 +173,8 @@ void link_play_panel_action(void)
             if (panel_control - 5 != page_choice_1) {
                 local_8 = page_choice_1;
                 page_choice_1 = panel_control - 5;
-                FUN_00446c30(panel_controls[local_8 + 5].left, local_8 * 0x1e + panel_y + 0x20, 5, 0, 0x3a9a, local_8, 1);
-                FUN_00446c30(panel_controls[page_choice_1 + 5].left, page_choice_1 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, page_choice_1, 1);
+                draw_link_service_button(panel_controls[local_8 + 5].left, local_8 * 0x1e + panel_y + 0x20, 5, 0, 0x3a9a, local_8, 1);
+                draw_link_service_button(panel_controls[page_choice_1 + 5].left, page_choice_1 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, page_choice_1, 1);
             }
             return;
         }

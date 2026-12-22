@@ -15,7 +15,7 @@ extern int show_area();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0041f930(int param_1)
+void open_offer_after_transfer(int param_1)
 {
     int the_title;
     int the_text;

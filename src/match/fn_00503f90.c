@@ -15,7 +15,7 @@ typedef struct {
     char master[1];
 } Record;
 
-void FUN_00503f90(Record *record)
+void write_link_settings(Record *record)
 {
     char buf[200];
 

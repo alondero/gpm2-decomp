@@ -23,7 +23,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(unsigned int flags);
 int book_payment(unsigned int team, int item, int amount);
 
-void FUN_00419000(void)
+void termination_panel_action(void)
 {
     int the_title;
     int text;

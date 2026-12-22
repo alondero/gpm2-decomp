@@ -18,12 +18,12 @@ extern unsigned char DAT_007192c0;
 extern unsigned char DAT_007194a0;
 int play_race_tune(void);
 int play_music(int tune);
-int FUN_004b3690(unsigned int param_1, LPCSTR name);
-MCIERROR FUN_004b3770(unsigned char param_1, unsigned int handle, unsigned int param_3);
+int play_wave_file(unsigned int param_1, LPCSTR name);
+MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int param_3);
 int stop_wave(void);
 int strcmp();
 
-void FUN_004b3a50(void)
+void sound_finished(void)
 {
     char *name;
 
@@ -32,7 +32,7 @@ void FUN_004b3a50(void)
     else {
         if (DAT_0061b250 == 1) {
             name = (char *)&DAT_007192c0 + 0xb;
-            FUN_004b3690(1, name);
+            play_wave_file(1, name);
         }
         else if (restart_sound == 1) {
             if (strcmp(&DAT_007191f8, &DAT_007194a0) != 0) {
@@ -58,7 +58,7 @@ void FUN_004b3a50(void)
             stop_wave();
         }
         if (DAT_0061b25c == current_music) {
-            FUN_004b3770(0, main_window, &DAT_007191f8);
+            play_with_mci(0, main_window, &DAT_007191f8);
         }
     }
 }

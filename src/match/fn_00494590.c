@@ -10,12 +10,12 @@ extern int network_mode;
 extern short car_count;
 extern short race_view_on;
 extern int show_area();
-extern int FUN_004940e0();
-extern int FUN_00494860();
+extern int draw_car_on_track();
+extern int restore_track_area();
 extern int restore_area();
 extern int car_is_running();
 
-void FUN_00494590(int param_1, int redraw)
+void draw_cars_on_track(int param_1, int redraw)
 {
     int y_2;
     int local_4;
@@ -35,7 +35,7 @@ void FUN_00494590(int param_1, int redraw)
     }
     else {
         if (network_mode != 0 && network_player != 0) {
-            FUN_00494860();
+            restore_track_area();
         }
         else {
             for (this_car = 0; car_count > this_car; this_car++) {
@@ -52,7 +52,7 @@ void FUN_00494590(int param_1, int redraw)
             }
         }
         for (this_car = 0; car_count > this_car; this_car++) {
-            if (FUN_004940e0(this_car) != 0) {
+            if (draw_car_on_track(this_car) != 0) {
                 x_2 = cars[this_car].x < x_2 ? cars[this_car].x : x_2;
                 local_4 = cars[this_car].x + 8 > local_4 ? cars[this_car].x + 8 : local_4;
                 y_2 = cars[this_car].y < y_2 ? cars[this_car].y : y_2;

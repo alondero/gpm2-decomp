@@ -7,7 +7,7 @@
 #undef strcpy
 
 extern unsigned char main_picture_file;
-extern unsigned short DAT_006b470e;
+extern unsigned short main_picture_number;
 extern unsigned char icon_bar_icons;
 extern unsigned short game_options;
 extern unsigned char stages_to_play;
@@ -19,14 +19,14 @@ extern unsigned int _DAT_0071612e;
 extern char s_main3_pcx_007162d0[];
 extern char s_scr_cfg_scg_007162dc[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
-int FUN_00411cd0(void);
+int load_menu_strip(void);
 int load_icon_bar(void);
-int FUN_00445380(int param_1);
-unsigned int FUN_004b3460(void);
-int FUN_00518b30(void);
+int place_main_buttons(int param_1);
+unsigned int load_mixer(void);
+int load_car_pictures(void);
 int strcpy();
 
-void FUN_0042b4e0(void)
+void set_default_options(void)
 {
     int i;
     unsigned int local_2c [10];
@@ -42,11 +42,11 @@ void FUN_0042b4e0(void)
     local_2c[7] = 0x1d;
     local_2c[8] = 0x23;
     local_2c[9] = 0x29;
-    FUN_00411cd0();
-    FUN_00518b30();
-    FUN_004b3460();
+    load_menu_strip();
+    load_car_pictures();
+    load_mixer();
     strcpy(&main_picture_file, s_main3_pcx_007162d0);
-    DAT_006b470e = 0;
+    main_picture_number = 0;
     game_options = 0;
     stages_to_play = 0x3f;
     game_options = game_options & 0xfff7;
@@ -57,7 +57,7 @@ void FUN_0042b4e0(void)
     _DAT_00716126 = 0xffffffff;
     _DAT_0071612a = 0xffffffff;
     _DAT_0071612e = 0xffffffff;
-    FUN_00445380(0);
+    place_main_buttons(0);
     load_icon_bar();
     for (i = 0; i < 0xc; i = i + 1) {
         (&icon_bar_icons)[i] = 0xfa;

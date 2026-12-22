@@ -8,11 +8,11 @@ extern unsigned char session_type;
 extern unsigned short race_flags;
 int refresh_windows(void);
 unsigned int time_is_faster(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
-int FUN_00520490(unsigned int faster, int car);
+int compare_lap_zones(unsigned int faster, int car);
 int memcpy();
 int memset();
 
-void FUN_004a18f0(int car)
+void keep_best_lap(int car)
 {
     int sVar1;
     unsigned int faster_6;
@@ -39,7 +39,7 @@ void FUN_004a18f0(int car)
             (void *)((int)cars[car].lap_zone), 0x118);
     }
     if (((race_flags & 8) != 0) && (2 < cars[car].laps_since_pit)) {
-        FUN_00520490(faster_6, car);
+        compare_lap_zones(faster_6, car);
     }
     cars[car].sample_count = 0;
     memset((void *)((int)cars[car].lap_speed), 0, 0x118);

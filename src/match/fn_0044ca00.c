@@ -4,7 +4,7 @@
 #include "network.h"
 
 extern int DAT_0053e114;
-extern char DAT_005487d4;
+extern char enough_players;
 extern int link_window;
 extern int network_player;
 extern int network_players;
@@ -28,7 +28,7 @@ __declspec(dllimport) int __stdcall SendDlgItemMessageA(int, int, int, int, int)
 __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int memset();
 
-int __stdcall FUN_0044ca00(int handle, int param_2, int param_3, int param_4)
+int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int this_wparam;
     int local_8;
@@ -84,7 +84,7 @@ int __stdcall FUN_0044ca00(int handle, int param_2, int param_3, int param_4)
             else {
                 local_8 = 2;
             }
-            DAT_005487d4 = 1;
+            enough_players = 1;
             EndDialog(handle, local_8);
             create_chat_window();
             start_link_game(local_8);

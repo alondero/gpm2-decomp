@@ -2,7 +2,7 @@
 extern unsigned short race_flags;
 void add_driver_message();
 
-void FUN_00513120(int first, int second)
+void report_slider_change(int first, int second)
 {
     int message;
 

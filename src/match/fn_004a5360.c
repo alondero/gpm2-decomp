@@ -43,9 +43,9 @@ int draw_transport_page(void);
 int transport_page_action(void);
 int cost_of_transport(int team);
 int allocate_race();
-int FUN_004a8310(void);
+int clear_race_results(void);
 int set_cursor(int cursor_id);
-int FUN_00530970();
+int wait_for_race();
 
 void show_transport_page(void)
 {
@@ -163,7 +163,7 @@ void show_transport_page(void)
             page_choice_1 = (int)player_team;
         }
         else {
-            FUN_00530970();
+            wait_for_race();
             return;
         }
     }
@@ -184,7 +184,7 @@ void show_transport_page(void)
         }
     }
     if (page_choice_1 == -1) {
-        FUN_004a8310();
+        clear_race_results();
         start_session(4);
     }
     else {

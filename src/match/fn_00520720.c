@@ -7,7 +7,7 @@ extern unsigned char *DAT_00638ba8;
 extern int DAT_0069eb3b[];
 int laps_to_next_stop();
 
-void FUN_00520720()
+void set_computer_fuel_loads()
 {
     int unused;
     int the_car;

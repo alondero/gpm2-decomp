@@ -6,7 +6,7 @@
 extern unsigned int network_mode;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
-void FUN_004cbb90(unsigned char param_1, unsigned char team, unsigned char param_3, int param_4, ...)
+void send_event(unsigned char type, unsigned char team, unsigned char value_2, int param_4, ...)
 {
     struct {
         unsigned char counter;
@@ -22,9 +22,9 @@ void FUN_004cbb90(unsigned char param_1, unsigned char team, unsigned char param
     if ((teams[(unsigned int)team].control != 1) || (team == 0)) {
     }
     else {
-        frame.first = param_1;
+        frame.first = type;
         frame.second = team;
-        frame.third = param_3;
+        frame.third = value_2;
         frame.cursor = &param_4;
         do {
             frame.cursor = frame.cursor + 1;

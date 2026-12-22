@@ -14,7 +14,7 @@ int draw_race_buttons(unsigned int param_1, int redraw);
 int activate_window(int window);
 int close_window(int window);
 int find_window(int kind);
-int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void destroy_window(int window)
 {

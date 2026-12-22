@@ -14,7 +14,7 @@ int show_page();
 int play_music();
 int draw_calendar_roll_page();
 int calendar_roll_page_action();
-int FUN_004ed080();
+int scroll_calendar_roll();
 
 void show_calendar_roll_page()
 {
@@ -25,5 +25,5 @@ void show_calendar_roll_page()
     add_control(2, &DAT_0071b1ac, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     show_page(0);
     load_file("resulcar.edy", graphics_buffer, 0xf230);
-    start_page_timer(FUN_004ed080, 0xf);
+    start_page_timer(scroll_calendar_roll, 0xf);
 }

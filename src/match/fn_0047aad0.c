@@ -28,7 +28,7 @@ int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int sprintf();
 
-void FUN_0047aad0(void)
+void draw_race_income_panel(void)
 {
     int cache_fallback_a;
     int this_post;

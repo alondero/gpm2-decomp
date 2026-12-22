@@ -12,7 +12,7 @@ int clear_events(void);
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
 int start_events(void);
 
-void FUN_004a8ce0(int team)
+void start_link_race(int team)
 {
     int result_2;
     int this_offer;

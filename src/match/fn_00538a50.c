@@ -3,15 +3,15 @@
 
 extern int link_window;
 extern int class_instance;
-int FUN_00538a90();
+int sessions_dialog();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-int FUN_00538a50()
+int show_sessions_dialog()
 {
     int result_a;
     int mm;
 
-    mm = (int)FUN_00538a90;
+    mm = (int)sessions_dialog;
     result_a = DialogBoxParamA(class_instance, 0x8c, link_window, mm, 0);
     return result_a;
 }

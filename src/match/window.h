@@ -40,7 +40,7 @@ struct window {
     struct control controls[190];       /* +0x005c */
     char field_2fdc[50];                /* +0x2fdc */
     char text[190][50];                 /* +0x300e */
-    int field_552a;                     /* +0x552a */
+    int toolbar_pictures;               /* +0x552a kept while another window is active */
     char unknown_552e[16];              /* +0x552e */
     int ui_mode;                        /* +0x553e */
     int framebuffer;                    /* +0x5542 */

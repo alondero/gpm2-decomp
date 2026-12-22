@@ -10,7 +10,7 @@ int tv_events_waiting();
 void enable_race_menus();
 void show_race_windows();
 void show_car_out_panel();
-void FUN_00528030();
+void clear_cars_out();
 int cars_out_waiting();
 
 void car_out_panel_action()
@@ -20,7 +20,7 @@ void car_out_panel_action()
         if (ui_mode == 0xa) {
             close_panel(0);
         }
-        FUN_00528030();
+        clear_cars_out();
         if (tv_events_waiting() != 0) {
             show_tv_report_panel();
         } else {

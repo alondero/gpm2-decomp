@@ -14,7 +14,7 @@ __declspec(dllimport) int __stdcall EndDialog(int handle, int result);
 __declspec(dllimport) int __stdcall GetDC(int handle);
 __declspec(dllimport) int __stdcall ReleaseDC(int handle, int dc);
 
-int __stdcall FUN_005037c0(int dialog, int message, int wparam, int lparam)
+int __stdcall network_folder_dialog(int dialog, int message, int wparam, int lparam)
 {
     int dc;
 

@@ -14,7 +14,7 @@ int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
 int stop_page_key_timers(void);
 
-void FUN_0044f6e0(void)
+void page_mouse_up(void)
 {
     page_flags = page_flags & 0xfffffffb;
     ReleaseCapture();

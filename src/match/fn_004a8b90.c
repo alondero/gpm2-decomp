@@ -10,10 +10,10 @@ int go_to_race(void);
 int car_is_legal(int team, int seat, unsigned int *problems);
 int clear_events(void);
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
-int FUN_004c3d30(void);
-int FUN_004c9870(int team, int seat);
+int send_and_start_events(void);
+int fit_legal_driver_aids(int team, int seat);
 
-void FUN_004a8b90(void)
+void start_race(void)
 {
     int local_8;
     int other_team;
@@ -37,7 +37,7 @@ void FUN_004a8b90(void)
                             local_8 = 0;
                         }
                         else {
-                            FUN_004c9870(other_team, the_seat);
+                            fit_legal_driver_aids(other_team, the_seat);
                         }
                     }
                 }
@@ -50,6 +50,6 @@ void FUN_004a8b90(void)
         go_to_race();
     }
     else {
-        FUN_004c3d30();
+        send_and_start_events();
     }
 }

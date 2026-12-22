@@ -24,7 +24,7 @@ int redraw_whole_window(void);
 int sprintf();
 int strcpy();
 
-void FUN_0049daa0(void)
+void draw_team_times(void)
 {
     int the_loop;
     int i;

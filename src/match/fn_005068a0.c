@@ -8,7 +8,7 @@ extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
 extern char DAT_0054e800[];
 extern char DAT_0055d414;
-extern char DAT_0055dc20[];
+extern char file_being_sent[];
 extern int DAT_0055dc38;
 extern int DAT_0055dc3c;
 extern int network_player;
@@ -44,10 +44,10 @@ void send_file(int target, int name, int param_3)
     strcpy((int)DAT_0054e800, name);
     name_9 = strrchr(name, 0x5c);
     if (name_9 != 0) {
-        strcpy((int)DAT_0055dc20, name_9 + 1);
+        strcpy((int)file_being_sent, name_9 + 1);
     }
     else {
-        strcpy((int)DAT_0055dc20, name);
+        strcpy((int)file_being_sent, name);
     }
     DAT_0055dc38 = param_3;
     DAT_0055dc3c = target;

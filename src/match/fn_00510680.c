@@ -19,9 +19,9 @@ extern char DAT_0066dc46[];
 extern char DAT_0066dc48[];
 extern char DAT_0066dc4a[];
 extern char DAT_0066dc4c[];
-extern int DAT_0067dbd0;
+extern int time_per_point;
 extern char DAT_0069cbb0[];
-extern int FUN_004a0930();
+extern int distance_ahead();
 extern int add_race_time();
 
 void FUN_00510680(void)
@@ -100,7 +100,7 @@ void FUN_00510680(void)
         race_times[car_2].driver = cars[car_2].driver;
         race_times[car_2].team = cars[car_2].team;
         if (race_times[first_finisher].laps - 1 <= race_times[car_2].laps && the_car != 0) {
-            local_b4_h = FUN_004a0930(car_2, first_finisher) * DAT_0067dbd0;
+            local_b4_h = distance_ahead(car_2, first_finisher) * time_per_point;
             *(unsigned int *)&local_b4_h >>= 1;
             local_1f8_a = (unsigned int)local_b4_h / 0x8ca0;
             local_b4_h -= local_1f8_a * 0x8ca0;

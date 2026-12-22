@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004c3bb0(int position)
+int team_in_position(int position)
 {
     int team;
 

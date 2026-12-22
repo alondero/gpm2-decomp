@@ -30,9 +30,9 @@ extern char s_general_edy_00717250[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int draw_main_picture_page(void);
-int FUN_00444d80(void);
+int load_main_picture_page(void);
 int main_picture_page_action(void);
-int FUN_00444df0(void);
+int main_picture_page_choice(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -75,7 +75,7 @@ void show_main_picture_page(void)
     }
     local_1 = 0x232;
     local_8 = 0x35;
-    if (open_window(10, &the_place, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
+    if (open_window(10, &the_place, 0, 0xd4, load_main_picture_page, main_picture_page_choice, no_key_action) != 0) {
         disable_control(0);
         add_control(0, &DAT_00717268, 5, 5, 0, 0x20, 0, 0xd, 0x81);
         add_control(0, &DAT_0071726c, 0x4b, 5, 0, 0x31, 0, 3, 0x81);

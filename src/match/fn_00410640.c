@@ -15,8 +15,8 @@ extern int app_instance;
 extern short current_year;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_page_background(char background);
-char * FUN_0040f7c0();
-int FUN_004108b0();
+char * ordinal_text();
+int achievement_level();
 int sprintf();
 
 void draw_best_team_vote_page(void)
@@ -37,7 +37,7 @@ void draw_best_team_vote_page(void)
         &team_names + (unsigned int)teams[player_team].name * 0x14, (int)current_year
         );
     draw_centred_text(text_9, 0x140, 0x191, 8);
-    if (FUN_004108b0((int)player_team) >= 9) {
+    if (achievement_level((int)player_team) >= 9) {
         LoadStringA(app_instance, 0x241d, &text_buffer, 0xff);
         this_format = (int)&text_buffer;
         sprintf(text_9, this_format,
@@ -48,7 +48,7 @@ void draw_best_team_vote_page(void)
         format_2 = (int)&text_buffer;
         sprintf(text_9, format_2,
             &team_names + (unsigned int)teams[player_team].name * 0x14,
-            FUN_0040f7c0(10 - FUN_004108b0((int)player_team), this_text));
+            ordinal_text(10 - achievement_level((int)player_team), this_text));
     }
     draw_centred_text(text_9, 0x140, 0x1b2, 8);
 }

@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-void FUN_00528bb0(int car)
+void raise_stop_counter(int car)
 {
     if (cars[car].stop_counter == 0) {
         cars[car].stop_counter = 1;

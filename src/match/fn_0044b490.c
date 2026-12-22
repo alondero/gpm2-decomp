@@ -9,7 +9,7 @@ int disable_control(int control);
 int enable_control(int control, int redraw);
 int restore_control_area(int control, int redraw);
 
-void FUN_0044b490(int redraw)
+void set_link_play_buttons(int redraw)
 {
     int control;
 

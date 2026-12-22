@@ -12,11 +12,11 @@ extern int app_instance;
 extern int draw_centred_text();
 extern int show_panel();
 extern int refresh_panel();
-extern int FUN_004110d0();
+extern int capitalise_words();
 extern int palette_is_black();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00410f70(int param_1)
+void draw_credits_text(int flags)
 {
     int local_1;
     int string_id_5;
@@ -25,7 +25,7 @@ void FUN_00410f70(int param_1)
     int the_text;
 
     string_id_5 = 0x1388;
-    if ((param_1 & 4) != 0) {
+    if ((flags & 4) != 0) {
     }
     else {
         show_panel(4);
@@ -49,7 +49,7 @@ void FUN_00410f70(int param_1)
         else {
             text_colour = 0xdc;
         }
-        FUN_004110d0(the_text);
+        capitalise_words(the_text);
         draw_centred_text(the_text, 0x140, y, 0);
         y += 0x10;
     }
@@ -58,7 +58,7 @@ void FUN_00410f70(int param_1)
     if ((DAT_005b0234 + 0) < local_2) {
         DAT_005b022c = 0;
     }
-    if ((param_1 & 4) != 0) {
+    if ((flags & 4) != 0) {
     }
     else {
         refresh_panel();

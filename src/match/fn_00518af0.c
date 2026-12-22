@@ -4,7 +4,7 @@
 int close_panel();
 int push_window();
 int pop_window();
-int FUN_005185a0();
+int release_race_buttons();
 int enable_race_menus();
 int show_race_windows();
 int car_out_panel_action();
@@ -18,6 +18,6 @@ void pit_board_panel_action()
     show_race_windows();
     enable_race_menus();
     send_link_lobby_packet();
-    FUN_005185a0();
+    release_race_buttons();
     car_out_panel_action();
 }

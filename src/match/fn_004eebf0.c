@@ -10,17 +10,17 @@ int add_hotspot_key();
 int show_page();
 int fade_to_black();
 int show_title_page();
-int FUN_004eede0();
-int FUN_004eeec0();
+int find_credits_pages();
+int next_title_picture();
 
-void FUN_004eebf0()
+void start_title_show()
 {
     DAT_0071b208 = 1;
     DAT_005b0238 = 3;
-    FUN_004eede0();
+    find_credits_pages();
     fade_to_black(no_key_action);
-    open_page(FUN_004eeec0, show_title_page, show_title_page);
+    open_page(next_title_picture, show_title_page, show_title_page);
     add_hotspot_key(2, 0, 0, 0x280, 0x1cc, 0x20);
     show_page(0);
-    start_page_timer(FUN_004eeec0, 1);
+    start_page_timer(next_title_picture, 1);
 }

@@ -4,10 +4,9 @@
 #include "control.h"
 #include "car.h"
 
-extern char DAT_00516bb0[];
 extern int DAT_0054dfa4;
 extern int DAT_0054e12c;
-extern int DAT_0054e138;
+extern int pit_stop_choice;
 extern int network_player;
 extern int network_mode;
 extern int setup_is_for_testing;
@@ -49,21 +48,21 @@ extern int team_car();
 extern int send_packet();
 extern int next_running_seat_after();
 extern int open_pit_stops_page();
-extern int FUN_005144a0();
+extern int draw_laps_to_stop();
 extern int draw_driver_comments();
-extern int FUN_00514a50();
+extern int draw_empty_pit_laps();
 extern int draw_tyre_sets();
-extern int FUN_00516460();
-extern int FUN_00516750();
-extern int FUN_00516bb0();
+extern int leave_pit_stops_page();
+extern int sort_pit_laps();
+extern int pit_tyres_chosen();
 extern int reset_tyre_pressure();
 extern int show_pit_repair_panel();
 extern int show_driver_orders_panel();
 extern int add_system_menu();
-extern int FUN_00528bb0();
-extern int FUN_0052fd50();
-extern int FUN_0052ffd0();
-extern int FUN_00530560();
+extern int raise_stop_counter();
+extern int pit_stop_time();
+extern int record_pit_time();
+extern int pit_time_to_ticks();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atoi();
 extern int memcpy();
@@ -138,14 +137,14 @@ void pit_stops_page_action(void)
             show_message(main_window, _f.text_10, _f.title_10, 0);
             return;
         }
-        *(int *)_f.local_8 = FUN_0052fd50(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - DAT_0054dfa4 == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
+        *(int *)_f.local_8 = pit_stop_time(cars[page_choice_3].driver, cars[page_choice_3].tyre_set - DAT_0054dfa4 == 0 ? 0 : 1, cars[page_choice_3].fuel_to_add);
         cars[page_choice_3].stop_time = *(short *)_f.local_8;
         if (DAT_0067d828 != 0) {
             cars[page_choice_3].stop_time = (unsigned short)cars[page_choice_3].stop_time + (DAT_0054e12c * 0x64 & 0xffff);
         }
         cars[page_choice_3].fuel_laps = *(char *)(page_choice_3 * 0x606 + DAT_00638ba8 + 0x7e) + cars[page_choice_3].fuel_to_add;
         cars[page_choice_3].fuel_to_add = 0;
-        FUN_00516750(page_choice_1);
+        sort_pit_laps(page_choice_1);
     case 0x16:
         if (active_control == 0x16) {
             memcpy((int)&cars[page_choice_3], scratch_buffer + 0x7bc0, 0x606);
@@ -161,7 +160,7 @@ void pit_stops_page_action(void)
                 strcat((int)_f.text_12, _f.text_9);
             }
             if (active_control == 1) {
-                FUN_0052ffd0(page_choice_3, *(short *)_f.local_8);
+                record_pit_time(page_choice_3, *(short *)_f.local_8);
             }
             LoadStringA(app_instance, 0x1cb8, (int)text_buffer, 0xff);
             _f.title_9 = (int)text_buffer;
@@ -170,9 +169,9 @@ void pit_stops_page_action(void)
         else {
             cars[page_choice_3].stop_time = 0;
         }
-        cars[page_choice_3].stop_counter = FUN_00530560((unsigned short)cars[page_choice_3].stop_time);
+        cars[page_choice_3].stop_counter = pit_time_to_ticks((unsigned short)cars[page_choice_3].stop_time);
         cars[page_choice_3].stop_time = 0;
-        FUN_00528bb0(page_choice_3);
+        raise_stop_counter(page_choice_3);
         if (network_mode != 0 && session_type == 5 && network_player != 0) {
             _f.control = active_control;
             _f.local_f0 = page_choice_3;
@@ -185,12 +184,12 @@ void pit_stops_page_action(void)
         if (network_mode != 0) {
             add_system_menu();
         }
-        FUN_00516460();
+        leave_pit_stops_page();
         return;
     case 2:
         cars[page_choice_3].fuel_laps = atoi((int)(page_text + 0x96));
         cars[page_choice_3].fuel_to_add = 0;
-        FUN_00516750(page_choice_1);
+        sort_pit_laps(page_choice_1);
         open_pit_stops_page(page_choice_1, next_running_seat_after(page_choice_1, page_choice_2), page_choice_2 == 0 ? 1 : 0);
         return;
     case 3:
@@ -268,13 +267,13 @@ void pit_stops_page_action(void)
                 reset_tyre_pressure(page_choice_3);
             }
             if ((*(unsigned char *)((active_control - 6) * 3 + page_choice_3 * 0x606 + DAT_00638ba8 + 0x517) == 0 || *(char *)((active_control - 6) * 3 + page_choice_3 * 0x606 + DAT_00638ba8 + 0x519) == 0x64) && active_control != 0xd) {
-                DAT_0054e138 = active_control - 6;
-                FUN_00516bb0(2, 0xe);
+                pit_stop_choice = active_control - 6;
+                pit_tyres_chosen(2, 0xe);
                 goto LAB_00515cd1;
-                DAT_0054e138 = active_control - 6;
+                pit_stop_choice = active_control - 6;
                 _f.car = page_controls[active_control].right;
                 page_controls[active_control].right = 0x104;
-                show_drop_down_panel(active_control, 0xe, (int)DAT_00516bb0);
+                show_drop_down_panel(active_control, 0xe, (int)pit_tyres_chosen);
                 page_controls[active_control].right = _f.car;
             LAB_00515cd1:
                 ;
@@ -306,7 +305,7 @@ void pit_stops_page_action(void)
             player_team = page_choice_1;
             cars[page_choice_3].fuel_laps = atoi((int)(page_text + 0x96));
             cars[page_choice_3].fuel_to_add = 0;
-            FUN_00516750(page_choice_1);
+            sort_pit_laps(page_choice_1);
             switch (active_control) {
             case 0x18:
                 load_internals_page();
@@ -382,7 +381,7 @@ void pit_stops_page_action(void)
                     }
                 }
             }
-            FUN_00516750(page_choice_1);
+            sort_pit_laps(page_choice_1);
             for (_f.car = 0; _f.car < 4; _f.car++) {
                 sprintf((int)(page_text + ((_f.car * 2 + 0xf) * 5) * 0xa), (int)DAT_0071bfb8, cars[page_choice_3].pit_lap[_f.car]);
                 if (cars[page_choice_3].pit_lap[_f.car] == 0xff) {
@@ -392,8 +391,8 @@ void pit_stops_page_action(void)
                     enable_control(_f.car * 2 + 0xf, 0);
                 }
             }
-            FUN_00514a50(1);
-            FUN_005144a0(1);
+            draw_empty_pit_laps(1);
+            draw_laps_to_stop(1);
             return;
         }
     }

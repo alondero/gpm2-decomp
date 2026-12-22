@@ -10,7 +10,7 @@ extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
 extern short race_team;
 extern unsigned short focus_car;
-extern unsigned int DAT_00651108;
+extern unsigned int race_buttons_held;
 extern unsigned int DAT_0066d1a8;
 extern unsigned short race_view_on;
 extern unsigned char session_type;
@@ -19,11 +19,11 @@ extern short race_seat;
 extern unsigned int DAT_0071b634;
 extern unsigned int _DAT_0066d3b8;
 int show_race_page(void);
-int change_screen(code *param_1, int param_2);
+int change_screen(code *draw, int param_2);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int open_two_cars_page(void);
 int send_team_cars(int team);
-int FUN_00531890(int param_1, unsigned int target);
+int send_car_places(int kind, unsigned int target);
 int set_window_title(int mode);
 
 void open_race_page(void)
@@ -39,7 +39,7 @@ void open_race_page(void)
             the_values[0] = 0;
             for (this_loop = 1; network_players > this_loop; this_loop = this_loop + 1) {
                 send_team_cars(this_loop);
-                FUN_00531890(2, this_loop, 0);
+                send_car_places(2, this_loop, 0);
                 the_values[1] = (int)*(short *)(this_loop * 0x1212 + 0xc + DAT_00638ba8);
                 the_values[2] = (int)*(short *)((this_loop * 3 + 1) * 0x606 + 0xc + DAT_00638ba8);
                 the_values[3] = (int)*(short *)((this_loop * 3 + 2) * 0x606 + 0xc + DAT_00638ba8);
@@ -56,7 +56,7 @@ void open_race_page(void)
         race_view_on = 1;
         change_screen(show_race_page, 1);
         DAT_0066d1a8 = 0;
-        DAT_00651108 = 0;
+        race_buttons_held = 0;
         _DAT_0066d3b8 = 1;
     }
 }

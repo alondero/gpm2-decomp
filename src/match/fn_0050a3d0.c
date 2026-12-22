@@ -6,9 +6,9 @@ extern int packet_count;
 extern unsigned char DAT_0053ecd0[];
 int sprintf();
 int memmove();
-void FUN_00535a00();
+void cull_dde_packets();
 void log_network_text();
-int FUN_00535870();
+int packet_must_be_kept();
 
 void cull_packets(void)
 {
@@ -23,7 +23,7 @@ void cull_packets(void)
 
     if (network_mode != 0) {
         if (network_mode == 2) {
-            FUN_00535a00();
+            cull_dde_packets();
         }
         goto continuation;
     }
@@ -38,7 +38,7 @@ continuation:
         the_ptr5 = record_8 + 5;
         the_ptr17 = record_8 + 0x17;
         if (type_8 == 2) {
-            if (FUN_00535870(*(int *)(the_ptr5 + 2)) == 0) {
+            if (packet_must_be_kept(*(int *)(the_ptr5 + 2)) == 0) {
                 if (*(int *)(the_ptr5 + 2) != 0x33 || *(int *)(the_ptr17 + 2) != 0x66) {
                     goto delete;
                 }

@@ -4,7 +4,7 @@
 extern int DAT_0056c6a0;
 extern int DAT_0056c6a4;
 extern int DAT_0056c6a8;
-extern int DAT_0057b2ce;
+extern int link_title;
 extern int main_window;
 void centre_window(int handle, int other_handle);
 int send_packet();
@@ -27,7 +27,7 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
     case 0x110:
         DAT_0056c6a0 = dialog;
         centre_window(dialog, main_window);
-        SetWindowTextA(dialog, DAT_0057b2ce);
+        SetWindowTextA(dialog, link_title);
         ShowWindow(dialog, 5);
         DAT_0056c6a4 = SetTimer(dialog, 1, 0x7d0, 0);
         return 1;

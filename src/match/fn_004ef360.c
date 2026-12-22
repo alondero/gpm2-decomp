@@ -19,7 +19,7 @@ int show_tyre_contract_page(void);
 int show_fuel_contract_page(void);
 int show_security_contract_page(void);
 
-void FUN_004ef360(unsigned int icon)
+void open_contract_page(unsigned int icon)
 {
     control_pictures = page_button_pictures;
     text_colour = 0xb;

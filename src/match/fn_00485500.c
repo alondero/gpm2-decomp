@@ -13,12 +13,12 @@ int show_race_page(void);
 void show_page(int flags);
 int draw_pick_car_on_track_page(void);
 int show_car_details_panel(unsigned int car);
-unsigned int FUN_00485fc0(int car);
+unsigned int car_is_drawn(int car);
 int resume_race_clock(void);
 int restore_window(int window);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
-void FUN_00485500(void)
+void pick_car_with_mouse(void)
 {
     int the_index;
     int this_packetzero;
@@ -27,7 +27,7 @@ void FUN_00485500(void)
     switch (active_control) {
     case 1:
         for (the_index = (int)car_count - 1; the_index >= 0; the_index = the_index - 1) {
-            if (FUN_00485fc0(the_index) != 0) {
+            if (car_is_drawn(the_index) != 0) {
                 if (mouse_is_inside(cars[the_index].x - 1,
                     cars[the_index].y - 1,
                     cars[the_index].x + 0x11,

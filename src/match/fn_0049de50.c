@@ -24,7 +24,7 @@ extern short focus_car;
 extern short first_finisher;
 extern char DAT_00651256[];
 extern char DAT_00651258[];
-extern char DAT_0066d200[];
+extern char car_order[];
 extern short car_count;
 extern short race_view_on;
 extern unsigned char session_type;
@@ -47,10 +47,10 @@ extern int text_width();
 extern int driver_name();
 extern int fill_area();
 extern int update_race_panel();
-extern int FUN_0049fa30();
+extern int clear_team_times();
 extern int car_in_place();
 extern int team_car();
-extern int FUN_004aba40();
+extern int car_is_in_pits();
 extern int window_is_open();
 extern int find_window();
 extern int redraw_whole_window();
@@ -200,7 +200,7 @@ void FUN_0049de50(void)
         }
         for (_f.other_car = 0; _f.other_car < 0x1a; _f.other_car++) {
             cars[*(int *)(_f.local_438 + _f.other_car * 4)].position = _f.other_car;
-            *(short *)(DAT_0066d200 + _f.other_car * 2) = *(int *)(_f.local_438 + _f.other_car * 4);
+            *(short *)(car_order + _f.other_car * 2) = *(int *)(_f.local_438 + _f.other_car * 4);
             *(int *)((char *)&_f.car_9 + _f.other_car * 4) = *(int *)(_f.local_438 + _f.other_car * 4);
         }
         if (network_mode != 0 && network_player == 0 && race_view_on != 0) {
@@ -260,7 +260,7 @@ void FUN_0049de50(void)
         if ((race_flags & 0x200) != 0) {
         }
         else {
-            FUN_0049fa30();
+            clear_team_times();
             pop_window();
             return;
         }
@@ -358,7 +358,7 @@ void FUN_0049de50(void)
             }
             else {
                 draw_number(_f.j + 1, 0x21, _f.y, 0);
-                if ((cars[_f.car_5].laps_since_pit < 0 && cars[_f.car_5].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_5].state == 0x8d || (char)FUN_004aba40(_f.car_5) != 0) {
+                if ((cars[_f.car_5].laps_since_pit < 0 && cars[_f.car_5].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_5].state == 0x8d || (char)car_is_in_pits(_f.car_5) != 0) {
                     LoadStringA(app_instance, 0x2671, (int)text_buffer, 0xff);
                     _f.text_5 = (int)text_buffer;
                     strcpy((int)&_f.text_8, _f.text_5);
@@ -411,7 +411,7 @@ void FUN_0049de50(void)
             _f.count_2++;
         }
         if (_f.car_7 == 0 && session_type == 5 && car_count != 0) {
-            if ((char)FUN_004aba40(_f.car_4) != 0 || (cars[_f.car_4].laps_since_pit <= 0 && cars[_f.car_4].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_4].state == 0x8d) {
+            if ((char)car_is_in_pits(_f.car_4) != 0 || (cars[_f.car_4].laps_since_pit <= 0 && cars[_f.car_4].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_4].state == 0x8d) {
                 LoadStringA(app_instance, 0x2671, (int)text_buffer, 0xff);
                 _f.text_2 = (int)text_buffer;
                 strcpy((int)&_f.text_8, _f.text_2);

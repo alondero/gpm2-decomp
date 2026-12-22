@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-extern short DAT_006adb1c;
+extern short invented_name_number;
 extern char designer_names;
 extern char engineer_names;
 extern char mechanic_names;
@@ -11,7 +11,7 @@ extern char commercial_manager_names;
 extern char invented_names;
 extern short player_team;
 extern char staff_kind;
-int FUN_004075d0(void);
+int next_invented_name(void);
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
@@ -33,8 +33,8 @@ void invent_replacement(void)
         designers[32].championship_bonus = designers[person].championship_bonus;
         designers[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         designers[32].contract_length = 1;
-        FUN_004075d0();
-        strcpy(&designer_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
+        next_invented_name();
+        strcpy(&designer_names + 0x280, &invented_names + invented_name_number * 0x14);
         break;
     case 5:
         person = find_engineer((int)player_team);
@@ -45,8 +45,8 @@ void invent_replacement(void)
         engineers[32].championship_bonus = engineers[person].championship_bonus;
         engineers[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         engineers[32].contract_length = 1;
-        FUN_004075d0();
-        strcpy(&engineer_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
+        next_invented_name();
+        strcpy(&engineer_names + 0x280, &invented_names + invented_name_number * 0x14);
         break;
     case 6:
         person = find_mechanic((int)player_team);
@@ -57,8 +57,8 @@ void invent_replacement(void)
         mechanics[32].championship_bonus = mechanics[person].championship_bonus;
         mechanics[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         mechanics[32].contract_length = 1;
-        FUN_004075d0();
-        strcpy(&mechanic_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
+        next_invented_name();
+        strcpy(&mechanic_names + 0x280, &invented_names + invented_name_number * 0x14);
         break;
     case 7:
         person = find_commercial_manager((int)player_team);
@@ -70,8 +70,8 @@ void invent_replacement(void)
         commercial_managers[32].commission = 1;
         commercial_managers[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         commercial_managers[32].contract_length = 1;
-        FUN_004075d0();
-        strcpy(&commercial_manager_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
+        next_invented_name();
+        strcpy(&commercial_manager_names + 0x280, &invented_names + invented_name_number * 0x14);
         break;
     }
 }

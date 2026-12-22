@@ -5,7 +5,7 @@ extern int class_instance;
 int close_windows();
 __declspec(dllimport) int __stdcall UnregisterClassA(int, int);
 
-void FUN_004f4ae0()
+void unregister_window_class()
 {
     close_windows();
     UnregisterClassA((int)"ChildClass", class_instance);

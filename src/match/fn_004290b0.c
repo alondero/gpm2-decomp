@@ -8,7 +8,7 @@ extern unsigned char races_in_season;
 extern short race_index;
 int atoi();
 
-unsigned int FUN_004290b0(int driver)
+unsigned int contract_length_is_allowed(int driver)
 {
     int entered;
     unsigned int contract_races_left;

@@ -7,12 +7,12 @@ extern char staff_kind;
 extern int DAT_00715ca4;
 int show_main_page(void);
 int draw_page_background(char background);
-int FUN_00424d80(int letter_number, unsigned int amount, unsigned int param_3);
+int draw_staff_letter(int letter_number, unsigned int amount, unsigned int races);
 int show_illegal_car_letter_page(int letter_number);
-int FUN_00426fe0(int letter_number, unsigned int amount, unsigned int param_3);
+int draw_driver_letter(int letter_number, unsigned int amount, unsigned int races);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0042a090(void)
+void show_test_page(void)
 {
     switch(DAT_00715ca4) {
     case 0:
@@ -32,7 +32,7 @@ void FUN_0042a090(void)
             page_choice_1 = 4;
             draw_page_background(8);
             letter_y = 0x100;
-            FUN_00426fe0(DAT_00715ca4 - 4, 10000, 1, 500, 5000);
+            draw_driver_letter(DAT_00715ca4 - 4, 10000, 1, 500, 5000);
             show_area(0, 0, 0x280, 0x1cc);
         }
         else if (DAT_00715ca4 < 0x88) {
@@ -40,7 +40,7 @@ void FUN_0042a090(void)
             staff_kind = 6;
             draw_page_background(7);
             letter_y = 0x100;
-            FUN_00424d80((int)(DAT_00715ca4 - 0x11) / 4, 10000, 1,
+            draw_staff_letter((int)(DAT_00715ca4 - 0x11) / 4, 10000, 1,
                 500, 5000);
             show_area(0, 0, 0x280, 0x1cc);
         }

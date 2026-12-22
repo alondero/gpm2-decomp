@@ -29,11 +29,11 @@ extern char DAT_0069f2a6[];
 extern int sponsor_order;
 extern int DAT_006b7434;
 extern short player_team;
-extern int FUN_00426f00();
+extern int find_largest_bonuses();
 extern int contract_is_signed();
 extern int contract_races_to_come();
 
-int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, int param_6, int role)
+int driver_reply(int team, int driver, int salary, int races, int race_bonus, int championship_bonus_2, int role)
 {
     int the_race_bonus;
     int this_position;
@@ -47,7 +47,7 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
     int this_morale;
     int driver_talks_n;
 
-    if (contract_is_signed(team, role) != 0 && (local_14_b = contract_races_to_come(player_team, role)) != 0 && local_14_b < param_4) {
+    if (contract_is_signed(team, role) != 0 && (local_14_b = contract_races_to_come(player_team, role)) != 0 && local_14_b < races) {
         return 0x4b;
     }
     driver_talks_n = (int)(&teams[team].driver_talks[(&driver)[0]]);
@@ -67,47 +67,47 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
     }
     (*(char *)(driver_talks_n))++;
     if (drivers[driver].pays_to_drive != 0) {
-        if (drivers[driver].asking_price * 0xb / 0xa < param_3) {
+        if (drivers[driver].asking_price * 0xb / 0xa < salary) {
             return 0x12;
         }
         else {
             return 0;
         }
     }
-    if (param_4 > 0x30) {
+    if (races > 0x30) {
         return 0x10;
     }
     if ((the_team + 0) == team) {
-        if (salary_p < param_3) {
+        if (salary_p < salary) {
             local_18_b = (teams[the_team].position - teams[the_team].last_position) + 1;
-            if (local_18_b > 0 && (local_18_b * 5 + 0x64) * salary_p / 0x64 > param_3) {
+            if (local_18_b > 0 && (local_18_b * 5 + 0x64) * salary_p / 0x64 > salary) {
                 return 2;
             }
-            if (contract_races_left_2 > param_4) {
+            if (contract_races_left_2 > races) {
                 return 0xd;
             }
-            if (contract_races_left_2 < param_4) {
+            if (contract_races_left_2 < races) {
                 local_c_g = salary_p + salary_p * 5 / 0x64;
-                local_c_g += (param_4 >> 4) * salary_p * 5 / 0x64;
-                if ((param_3 + 0) < local_c_g) {
+                local_c_g += (races >> 4) * salary_p * 5 / 0x64;
+                if ((salary + 0) < local_c_g) {
                     return 9;
                 }
             }
-            if (the_race_bonus > param_5) {
+            if (the_race_bonus > race_bonus) {
                 return 6;
             }
-            if (championship_bonus > param_6) {
+            if (championship_bonus > championship_bonus_2) {
                 return 6;
             }
             return 0;
         }
         else {
             if (drivers[driver].team == the_team) {
-                if (salary_p > param_3) {
-                    if (param_3 * 0x64 / 0x5a >= salary_p) {
+                if (salary_p > salary) {
+                    if (salary * 0x64 / 0x5a >= salary_p) {
                         return 9;
                     }
-                    if (param_3 * 0x64 / 0x4b >= salary_p) {
+                    if (salary * 0x64 / 0x4b >= salary_p) {
                         return 0xa;
                     }
                     if (this_morale < 2) {
@@ -115,16 +115,16 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
                     }
                 }
                 else {
-                    if (salary_p == param_3) {
+                    if (salary_p == salary) {
                         return 0xe;
                     }
                 }
             }
             else {
-                if (param_3 * 0x64 / 0x5a >= salary_p) {
+                if (salary * 0x64 / 0x5a >= salary_p) {
                     return 2;
                 }
-                if (param_3 * 0x64 / 0x4b >= salary_p) {
+                if (salary * 0x64 / 0x4b >= salary_p) {
                     return 3;
                 }
                 if (this_morale < 2) {
@@ -134,13 +134,13 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
             return 1;
         }
     }
-    if ((0x78 - (5 - (char)drivers[driver].character) * 5) * salary_p / 0x64 > param_3) {
+    if ((0x78 - (5 - (char)drivers[driver].character) * 5) * salary_p / 0x64 > salary) {
         return 1;
     }
-    if ((0x6e - (5 - (char)drivers[driver].ambition) * 2) * salary_p / 0x64 > param_3) {
+    if ((0x6e - (5 - (char)drivers[driver].ambition) * 2) * salary_p / 0x64 > salary) {
         return 1;
     }
-    if (param_4 < 0x10 && drivers[driver].field_65 > 0x10) {
+    if (races < 0x10 && drivers[driver].fame > 0x10) {
         return 5;
     }
     switch (this_morale) {
@@ -178,23 +178,23 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
         local_18_b -= 5;
     }
     local_18_b = local_18_b > 0 ? local_18_b : 0;
-    if (salary_p * local_18_b / 0x64 > param_3 && this_morale > 2) {
+    if (salary_p * local_18_b / 0x64 > salary && this_morale > 2) {
         return 9;
     }
-    if (salary_p * this_position / 0x64 > param_3) {
+    if (salary_p * this_position / 0x64 > salary) {
         return 3;
     }
-    if (this_morale > 2 && param_4 < 0x10) {
-        if (teams[the_team].position < *(unsigned char *)(DAT_0069f2a6 + team * 0xe78) && param_4 < 0x1f) {
+    if (this_morale > 2 && races < 0x10) {
+        if (teams[the_team].position < *(unsigned char *)(DAT_0069f2a6 + team * 0xe78) && races < 0x1f) {
             return 0xd;
         }
         else {
             return 0xc;
         }
     }
-    if (teams[the_team].position < 3 && the_race_bonus > param_5 && championship_bonus > param_6) {
-        FUN_00426f00();
-        if (sponsor_order * 0x4b / 0x64 > param_5 || DAT_006b7434 * 0x4b / 0x64 > param_6) {
+    if (teams[the_team].position < 3 && the_race_bonus > race_bonus && championship_bonus > championship_bonus_2) {
+        find_largest_bonuses();
+        if (sponsor_order * 0x4b / 0x64 > race_bonus || DAT_006b7434 * 0x4b / 0x64 > championship_bonus_2) {
             return 6;
         }
     }

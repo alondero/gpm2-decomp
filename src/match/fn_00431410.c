@@ -4,9 +4,9 @@
 #include "engine.h"
 
 int set_engine_acceleration(void);
-int FUN_00431780(void);
+int find_engine_ranges(void);
 
-void FUN_00431410(void)
+void set_up_engines(void)
 {
     unsigned char gg [16];
     int this_engine;
@@ -137,6 +137,6 @@ void FUN_00431410(void)
     engines[13].horsepower = 0x280;
     engines[14].horsepower = 0x28a;
     engines[15].horsepower = 700;
-    FUN_00431780();
+    find_engine_ranges();
     set_engine_acceleration();
 }

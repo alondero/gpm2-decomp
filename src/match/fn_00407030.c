@@ -12,7 +12,7 @@ int draw_panel_control(int control, unsigned char flags);
 int panel_control_under_mouse(void);
 int stop_page_key_timers(void);
 
-void FUN_00407030(void)
+void panel_mouse_up(void)
 {
     panel_flags = panel_flags & 0xfffffffb;
     if ((pressed_key != 0) || (panel_control == 9999)) {

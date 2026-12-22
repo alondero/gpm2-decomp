@@ -10,7 +10,7 @@ extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_00422940(void)
+void draw_sponsorship_share_label_2(void)
 {
     int the_original;
     char *first_7;

@@ -8,9 +8,9 @@ extern short car_count;
 extern unsigned char session_type;
 unsigned int compound_for_weather(void);
 int FUN_0050c5f0(void);
-int FUN_0050ca80(int car, int param_2, int param_3);
+int fit_new_tyres(int car, int param_2, int param_3);
 
-void FUN_0050c410(void)
+void fit_session_tyres(void)
 {
     int this_car;
     int other_tyre_set_2;
@@ -35,7 +35,7 @@ void FUN_0050c410(void)
                 if (the_count < 4) {
                     other_tyre_set_2 = cars[this_car].tyre_set;
                     if ((compound_for_weather() != 6) && ((session_type == 2 || (session_type == 3)))) {
-                        FUN_0050ca80(this_car, 9, 1);
+                        fit_new_tyres(this_car, 9, 1);
                     }
                     cars[this_car].tyre_set = other_tyre_set_2;
                 }

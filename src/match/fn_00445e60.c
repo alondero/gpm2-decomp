@@ -12,7 +12,7 @@ extern int panel_control;
 extern int close_panel();
 extern int show_customise_game_panel();
 extern int find_driver();
-extern int FUN_00445c10();
+extern int draw_swap_drivers_prompt();
 extern int draw_team_driver();
 extern int shade_control();
 extern int enable_control();
@@ -46,7 +46,7 @@ void swap_drivers_panel_action(void)
         page_choice_1 = 0;
         shade_control(2, 1);
         draw_team_driver(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xb, 0, 1);
-        FUN_00445c10(1);
+        draw_swap_drivers_prompt(1);
         return;
     default:
         if (other_team < 0xd) {
@@ -56,7 +56,7 @@ void swap_drivers_panel_action(void)
                 *(int *)page_choice_3 = other_team;
                 enable_control(2, 1);
                 draw_team_driver(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xdc, 0, 1);
-                FUN_00445c10(1);
+                draw_swap_drivers_prompt(1);
             }
             else {
                 page_choice_1 = 0;
@@ -73,7 +73,7 @@ void swap_drivers_panel_action(void)
                 draw_team_driver(other_team, other_team, panel_control - 3, 0xb, 0, 1);
                 draw_team_driver(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xb, 0, 1);
                 shade_control(2, 1);
-                FUN_00445c10(1);
+                draw_swap_drivers_prompt(1);
             }
         }
         return;

@@ -14,7 +14,7 @@ int fill_area(int x, int y, int width, int height, int colour);
 int redraw_whole_window(void);
 int sprintf();
 
-void FUN_0049dce0(void)
+void draw_best_times(void)
 {
     int this_max;
     char this_text[100];

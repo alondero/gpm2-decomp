@@ -8,14 +8,14 @@ extern int network_mode;
 extern unsigned char session_type;
 extern int link_timer_procedure;
 extern int link_timer;
-int FUN_00411780();
-int FUN_004117b0();
+int ask_to_restart_timer();
+int confirm_restart();
 int stop_link_timer();
 int stop_race_clock();
 int set_cursor();
 int hold_input();
 
-void FUN_00411700(void)
+void ask_to_restart(void)
 {
     if (session_type != 0) {
         stop_race_clock();
@@ -24,10 +24,10 @@ void FUN_00411700(void)
         set_cursor(0x7f02);
         hold_input();
         stop_link_timer();
-        link_timer_procedure = (int)FUN_00411780;
+        link_timer_procedure = (int)ask_to_restart_timer;
         link_timer = (int)SetTimer((HWND)0, 0, 0x7d0, (TIMERPROC)link_timer_procedure);
     }
     else {
-        FUN_004117b0();
+        confirm_restart();
     }
 }

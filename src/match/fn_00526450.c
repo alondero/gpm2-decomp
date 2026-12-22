@@ -12,7 +12,7 @@ int driver_name();
 void draw_text();
 void show_area(int x, int y, int width, int height);
 
-void FUN_00526450(int draw)
+void draw_view_car(int draw)
 {
     int text;
 

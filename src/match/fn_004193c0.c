@@ -8,8 +8,8 @@ extern char ui_mode;
 extern int panel_control;
 extern int active_control;
 int close_panel(unsigned char flags);
-int FUN_00417370(unsigned char param_1);
-int FUN_004174c0(unsigned char param_1);
+int draw_offered_seat(unsigned char flags);
+int draw_replaced_driver(unsigned char flags);
 
 void choose_seat_panel_action(void)
 {
@@ -23,8 +23,8 @@ void choose_seat_panel_action(void)
         }
     case 0:
         close_panel(0);
-        FUN_00417370(0);
-        FUN_004174c0(0);
+        draw_offered_seat(0);
+        draw_replaced_driver(0);
         break;
     }
 }

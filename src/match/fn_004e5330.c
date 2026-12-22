@@ -4,17 +4,17 @@
 #include "team.h"
 
 extern unsigned int network_mode;
-extern int DAT_005be7c0;
+extern int high_scores;
 extern unsigned char team_names;
 extern unsigned short current_year;
 extern unsigned char *manager_names;
-int FUN_004e5490(void);
-int FUN_004e5540(unsigned short *data);
+int load_high_scores(void);
+int insert_high_score(unsigned short *data);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int _strdate();
 int strcpy();
 
-void FUN_004e5330(int other_team)
+void add_high_score(int other_team)
 {
     struct Record {
         unsigned short id;
@@ -27,8 +27,8 @@ void FUN_004e5330(int other_team)
         unsigned char valid;
     } *record;
 
-    FUN_004e5490();
-    record = (struct Record *)&DAT_005be7c0 + 15;
+    load_high_scores();
+    record = (struct Record *)&high_scores + 15;
     record->id = current_year;
     strcpy(record->name, &team_names + (unsigned int)teams[other_team].name * 0x14);
     strcpy(record->team, (&manager_names)[teams[other_team].manager]);
@@ -40,5 +40,5 @@ void FUN_004e5330(int other_team)
     if (network_mode != 0) {
         send_packet(0x69, 0, 0xfe, 0, record, 0x3c);
     }
-    FUN_004e5540(record);
+    insert_high_score(record);
 }

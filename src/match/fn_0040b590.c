@@ -13,7 +13,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-char FUN_0040b590(int team, int param_2)
+char ready_to_race(int team, int param_2)
 {
     int text_7;
     int text_6;

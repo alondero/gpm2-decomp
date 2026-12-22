@@ -8,7 +8,7 @@ unsigned int driver_has_next_contract(unsigned int driver);
 int find_driver(unsigned int team, unsigned int seat);
 int rand();
 
-void FUN_004bf8a0(void)
+void renew_computer_drivers(void)
 {
     int the_outer;
     int the_inner1;

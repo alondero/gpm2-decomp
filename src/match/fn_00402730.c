@@ -9,17 +9,17 @@ extern char text_buffer[];
 extern char title_buffer[];
 extern int app_instance;
 extern int palette;
-extern int FUN_00402590();
-extern int FUN_00402a10();
+extern int menu_key_pressed();
+extern int quit_game();
 extern int run_timer();
 extern int use_palette();
 extern int show_message();
-extern int FUN_004b3a50();
+extern int sound_finished();
 extern int play_silence();
-extern int FUN_004ed4c0();
-extern int FUN_004ed4e0();
+extern int stop_movie_timer();
+extern int start_movie_timer();
 extern int stop_movie();
-extern int FUN_004ee0c0();
+extern int paint_movie();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
 __declspec(dllimport) int __stdcall EndPaint(int, int);
@@ -29,7 +29,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
+int __stdcall movie_window_message(int handle, int message, int wparam, int lparam)
 {
     int the_result;
     char the_paint[64];
@@ -37,7 +37,7 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
     int title_8;
     int dc_2;
 
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0x113:
         run_timer(wparam);
         break;
@@ -51,10 +51,10 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
         if (wparam == 1) {
             sound_is_playing = 0;
         }
-        FUN_004b3a50(lparam & 0xffff);
+        sound_finished(lparam & 0xffff);
         break;
     case 0x112:
-        if (FUN_00402590(lparam, wparam) != 0) {
+        if (menu_key_pressed(lparam, wparam) != 0) {
             break;
         }
         else {
@@ -78,25 +78,25 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
             use_palette(dc_2, palette, 1);
         }
         WinGBitBlt(window_dc, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
-        FUN_004ee0c0();
+        paint_movie();
         EndPaint(handle, (int)the_paint);
         return 0;
     case 0x10:
-        FUN_004ed4c0();
+        stop_movie_timer();
         LoadStringA(app_instance, 0x12ef, (int)title_buffer, 0xff);
         title_8 = (int)title_buffer;
         LoadStringA(app_instance, 0x12ee, (int)text_buffer, 0xff);
         text_3 = (int)text_buffer;
         if (show_message(handle, text_3, title_8, 0x31) == 1) {
-            FUN_00402a10();
+            quit_game();
         }
         else {
-            FUN_004ed4e0();
+            start_movie_timer();
         }
         return 0;
     case 2:
         play_silence();
         return 0;
     }
-    return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);
+    return DefWindowProcA(handle, message & 0xffff, wparam, lparam);
 }

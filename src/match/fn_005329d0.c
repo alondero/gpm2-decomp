@@ -7,7 +7,7 @@
 extern int network_player;
 extern int send_packet();
 
-void send_car_action(int param_1, int car, int action, int param_4, int param_5)
+void send_car_action(int to_one, int car, int action, int param_4, int param_5)
 {
     int this_type;
     int local_7;
@@ -25,7 +25,7 @@ void send_car_action(int param_1, int car, int action, int param_4, int param_5)
     action_2 = action;
     local_4 = param_4;
     local_3 = param_5;
-    if (param_1 != 0) {
+    if (to_one != 0) {
         this_type = 0x89;
     }
     switch (action) {
@@ -38,7 +38,7 @@ void send_car_action(int param_1, int car, int action, int param_4, int param_5)
         break;
     case 4:
         local_4 = cars[car].orders;
-        local_3 = cars[car].field_06e;
+        local_3 = cars[car].pace;
         local_2 = cars[car].fuel_mix;
         local_1 = cars[car].tyre_use;
         local_7 = 0x18;

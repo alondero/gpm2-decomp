@@ -15,7 +15,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00440850(int param_1, int redraw)
+void draw_customise_engine_row(int row, int redraw)
 {
     int this_height;
     int i;
@@ -26,30 +26,30 @@ void FUN_00440850(int param_1, int redraw)
     switch(page_choice_2) {
     case 1:
         text_2 = &team_names +
-            (unsigned int)teams[(char)designers[param_1].team].name * 0x14;
-        the_text = (&PTR_s_Fair_0071cd30)[(char)designers[param_1].ability];
+            (unsigned int)teams[(char)designers[row].team].name * 0x14;
+        the_text = (&PTR_s_Fair_0071cd30)[(char)designers[row].ability];
         break;
     case 2:
         text_2 = &team_names +
-            (unsigned int)teams[(char)engineers[param_1].team].name * 0x14;
-        the_text = (&PTR_s_Fair_0071cd30)[(char)engineers[param_1].ability];
+            (unsigned int)teams[(char)engineers[row].team].name * 0x14;
+        the_text = (&PTR_s_Fair_0071cd30)[(char)engineers[row].ability];
         break;
     case 3:
         text_2 = &team_names +
-            (unsigned int)teams[(char)mechanics[param_1].team].name * 0x14;
-        the_text = (&PTR_s_Fair_0071cd30)[(char)mechanics[param_1].ability];
+            (unsigned int)teams[(char)mechanics[row].team].name * 0x14;
+        the_text = (&PTR_s_Fair_0071cd30)[(char)mechanics[row].ability];
         break;
     case 4:
         text_2 = &team_names +
-            (unsigned int)teams[(char)commercial_managers[param_1].team].name * 0x14;
-        the_text = (&PTR_s_Fair_0071cd30)[(char)commercial_managers[param_1].ability];
+            (unsigned int)teams[(char)commercial_managers[row].team].name * 0x14;
+        the_text = (&PTR_s_Fair_0071cd30)[(char)commercial_managers[row].ability];
         break;
     case 5:
-        the_text = (&PTR_s_Fair_0071cd30)[(char)engines[param_1].quality];
+        the_text = (&PTR_s_Fair_0071cd30)[(char)engines[row].quality];
         break;
     }
     text_colour = 0xb;
-    i = this_height * param_1 + 0x4f;
+    i = this_height * row + 0x4f;
     if (page_choice_2 != 5) {
         draw_text(text_2, panel_x + 200, i, 0);
         draw_text(the_text, 0x15d, i, 0);

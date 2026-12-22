@@ -33,7 +33,7 @@ int draw_term_values(void);
 int draw_staff_page(void);
 int staff_page_action(void);
 int find_salary_ranges(void);
-int FUN_0041e790(unsigned int param_1, int person, int param_3);
+int keep_or_restore_assistants(unsigned int role, int person, int restore);
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
@@ -67,7 +67,7 @@ void show_staff_page(void)
         page_subject = find_commercial_manager((int)player_team);
         break;
     }
-    FUN_0041e790((int)staff_kind, page_subject, 1);
+    keep_or_restore_assistants((int)staff_kind, page_subject, 1);
     open_page(draw_staff_page, staff_page_action, ignore_key);
     for (; i < 5; i = i + 1) {
         switch(staff_kind) {

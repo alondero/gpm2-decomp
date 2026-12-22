@@ -20,7 +20,7 @@ __declspec(dllimport) int __stdcall _lread(int, int, int);
 extern int sprintf();
 extern int toupper();
 
-int FUN_00408400(void)
+int find_media_folder(void)
 {
     int title;
     int this_format;

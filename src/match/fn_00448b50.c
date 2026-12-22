@@ -26,7 +26,7 @@ int draw_drop_down_panel(void);
 int drop_down_panel_action(void);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void show_drop_down_panel(int control, unsigned char param_2, unsigned int param_3)
+void show_drop_down_panel(int control, unsigned char menu, unsigned int param_3)
 {
     int i;
     int the_width;
@@ -52,7 +52,7 @@ void show_drop_down_panel(int control, unsigned char param_2, unsigned int param
         0x20) {
         DAT_0069c8cd = 1;
     }
-    drop_down_menu = param_2;
+    drop_down_menu = menu;
     menu_row = 0xff;
     the_dead = 0x12f0;
     DAT_0069c948 = 1;
@@ -75,12 +75,12 @@ void show_drop_down_panel(int control, unsigned char param_2, unsigned int param
         menu_top = (short)(j + 0x14);
         j = j - 0xc;
     }
-    for (; loop_l < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)param_2 * 2);
+    for (; loop_l < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)menu * 2);
         loop_l = loop_l + 1) {
         add_panel_drag_hotspot(loop_l, menu_left - 0x10, j, the_width, 0x10);
         j = j + 0x10;
     }
     add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);
     show_panel(0);
-    panel_control = (unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)param_2 * 2);
+    panel_control = (unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)menu * 2);
 }

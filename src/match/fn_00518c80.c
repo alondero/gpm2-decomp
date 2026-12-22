@@ -14,7 +14,7 @@ void show_message();
 void play_music();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
-void FUN_00518c80()
+void open_choose_circuit_page()
 {
     int the_title;
     int the_body;

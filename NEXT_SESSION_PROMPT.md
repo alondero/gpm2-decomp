@@ -5,18 +5,18 @@ All 2,277 game functions are exact C. Adam chose readable code as the next job (
 ## Done so far
 
 - Plain C types, indentation and constants everywhere (`match_read.py tidy`).
-- Structures in `src/match/*.h` for teams, cars, drivers, chassis, staff, engines, tracks, results, windows, controls, mail, parts, events, sponsors, network players and machines, news, suppliers, transport, the course, test results, pop-up lines and car speeds.
-- 1,478 names in `src/match/names.tsv` and 487 rows in `src/match/signatures.tsv`.
+- Structures in `src/match/*.h` for teams, cars, drivers, chassis, staff, engines, tracks, results, windows, controls, mail, parts, events, sponsors, network players and machines, news, suppliers, transport, the course, test results, pop-up lines, car speeds, lap times and coverage queues.
+- 2,530 names in `src/match/names.tsv` and 673 rows in `src/match/signatures.tsv`.
 - The invented frame structures (`_f` and others) are ordinary locals in about 715 functions (`tools/match_split.py`).
 
 Read "Making exact code readable" in `docs/MATCHING.md` first. It has the commands.
 
 ## Next, in this order
 
-1. **More names.** `python tools/match_uses.py --rank 40` lists the most used unnamed symbols, and `match_uses.py SYMBOL ...` shows their uses with the on-screen text. Most used now: `DAT_00678a02` (the y half of `track_path`), `DAT_0071be78`, `DAT_0066d268`; functions `FUN_0049de50`, `FUN_004972e0`, `FUN_0049d630`, `FUN_0050bf00`, `FUN_004952d0`.
-2. **More parameter meanings:** `python tools/match_variables.py --missing` lists the called functions, most called first. Unnamed locals mostly need reading, not rules.
-3. **Tables without a header:** lap times `0x0066e540` and `0x00662c80` (0x438 a car, 12 bytes a lap), waiting TV events `0x0066dea0` (0x10; named as three separate globals), race incidents `0x0067da2e` (0x0a), `0x00638a40` (8), `0x005ca150` (8).
-4. **Members still called `field_XXX`:** car `field_06e` (the first of the three race sliders; no simulation code reads it); many in `news.h`, `sponsor.h` and `network.h`. What the last five of the six speeds in `speed.h` stand for is not proven.
+1. **Globals.** About 2,400 `DAT_` symbols are still numbers. `python tools/match_uses.py --rank 40` lists the most used, and `match_uses.py SYMBOL ...` shows their uses with the on-screen text. Most used now: `DAT_005b7980` (story on the news page; the word `news_story` is taken), `DAT_0066d268`, `DAT_0071b974`, `DAT_0071be78`, `DAT_0071c800`. Many single bytes belong to the race state that `write_race_state` saves.
+2. **The last 212 functions.** Not settled: `FUN_0049de50`, `FUN_0049d630`, `FUN_004952d0`, `FUN_00494890`, `FUN_0052a910`, `FUN_0051c460`, and the link-play dialogs from `0x00502a10` to `0x00508300` and `0x00536360` to `0x005370e0`. Leave empty functions unnamed.
+3. **More parameter meanings:** `python tools/match_variables.py --missing`. Still open: the first parameter of `send_race_action`, the fourth of `part_name`, and the numbers `play_commentary` takes.
+4. **Members still called `field_XXX`:** about 39, most of them written and never read. Worth a look: `cars[].field_02a` (from the driver's quickness), `teams[].field_2c2` (which ledger column a sponsor is booked in), `contract.field_32`. What the last five of the six speeds in `speed.h` stand for is not proven.
 5. **Order marks.** About 200 files still need `(x + 0)` or `(&x)[0]` to keep an operand order. A search over declaration orders without them (`match_split.proposals` does this for split files) may remove more.
 
 ## Known gaps

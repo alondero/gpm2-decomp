@@ -14,14 +14,14 @@ extern char DAT_00542313;
 extern char DAT_00542314;
 extern char has_baton;
 extern char DAT_0055d6a0[];
-extern char DAT_0055dc20[];
+extern char file_being_sent[];
 extern char DAT_0055dc40[];
 extern char DAT_0056c820[];
 extern char DAT_0056c821;
 extern int link_app;
 extern char network_player[];
 extern int link_packet_handler;
-extern int DAT_0057b3cc;
+extern int ticks_without_baton;
 extern char difficulty_choice;
 extern char text_buffer[];
 extern int main_window;
@@ -36,17 +36,17 @@ extern int send_packet();
 extern int link_event();
 extern int close_notice();
 extern int write_link_packet();
-extern int FUN_005094c0();
-extern int FUN_00509780();
+extern int set_baton_times();
+extern int send_stored_packets();
 extern int log_network_text();
-extern int FUN_00509c50();
+extern int receive_file_over_serial();
 extern int __fastcall FUN_0053a060(int, int, int, int);
 extern int __fastcall FUN_0053a110(int, int, int, int);
 extern int __fastcall FUN_0053a1d0(int, int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memcpy();
 
-void FUN_00508950(void)
+void read_serial_link(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -172,14 +172,14 @@ LAB_005089ce:
                     switch (_f.local_10) {
                     case 7:
                         if (*(int *)network_player != 0) {
-                            DAT_0057b3cc = 0;
+                            ticks_without_baton = 0;
                             has_baton = 1;
                             write_link_packet(1, 0);
                             return;
                         }
                     case 1:
                         log_network_text("Baton = YES");
-                        DAT_0057b3cc = 0;
+                        ticks_without_baton = 0;
                         has_baton = 1;
                         if (DAT_0071b994 > 0) {
                             DAT_0071b994++;
@@ -192,7 +192,7 @@ LAB_005089ce:
                                 _f.text = (int)text_buffer;
                                 show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
                                 link_is_blocked = 1;
-                                FUN_005094c0(0x64, 0x64);
+                                set_baton_times(0x64, 0x64);
                                 if (*(int *)network_player != 0) {
                                     _f.data = *(char *)network_player;
                                     _f.local_43 = difficulty_choice;
@@ -205,7 +205,7 @@ LAB_005089ce:
                                 }
                             }
                         }
-                        FUN_00509780();
+                        send_stored_packets();
                         return;
                     case 0xa:
                         if (*(int *)network_player == 0) {
@@ -215,8 +215,8 @@ LAB_005089ce:
                         return;
                     case 4:
                         log_network_text("In M_ZMODEM_REC");
-                        *(struct block_32 *)DAT_0055dc20 = *(struct block_32 *)((char *)&DAT_0053e891 + 4);
-                        FUN_00509c50();
+                        *(struct block_32 *)file_being_sent = *(struct block_32 *)((char *)&DAT_0053e891 + 4);
+                        receive_file_over_serial();
                         return;
                     case 2:
                         link_event((int)(DAT_0053e890 + 5), (int)(DAT_0053e890 + 0x17));

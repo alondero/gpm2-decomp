@@ -11,10 +11,10 @@
 #undef strlen
 
 extern int unused_0;
-extern int DAT_005b03e8;
+extern int movie_script;
 extern unsigned char DAT_005b0490;
 extern int DAT_005b04a4;
-extern int DAT_005b08d8;
+extern int movie_script_frame;
 extern unsigned char DAT_005b08e0;
 extern unsigned char DAT_005b0a70;
 extern unsigned char DAT_005b0a90;
@@ -22,7 +22,7 @@ int atoi();
 int fgets();
 int strlen();
 
-void FUN_004ee3d0(void)
+void read_movie_script_line(void)
 {
     struct frame {
         size_t length;
@@ -31,23 +31,23 @@ void FUN_004ee3d0(void)
     } f;
 
     f.i = 0;
-    fgets(f.text, 0x62, DAT_005b03e8);
+    fgets(f.text, 0x62, movie_script);
     goto parse_header;
-    DAT_005b08d8 = DAT_005b08d8 - 1;
+    movie_script_frame = movie_script_frame - 1;
     goto function_end;
 parse_header:
-    DAT_005b08d8 = atoi(f.text);
-    fgets(f.text, 0x62, DAT_005b03e8);
+    movie_script_frame = atoi(f.text);
+    fgets(f.text, 0x62, movie_script);
     DAT_005b04a4 = atoi(f.text);
     for (; f.i < (DAT_005b04a4 + 0); f.i = f.i + 1) {
-        fgets(&DAT_005b08e0 + f.i * 0x50, 0x62, DAT_005b03e8);
+        fgets(&DAT_005b08e0 + f.i * 0x50, 0x62, movie_script);
         f.length = strlen(&DAT_005b08e0 + f.i * 0x50);
         *(unsigned char *)(f.length + (int)&DAT_005b08e0 - 1 + f.i * 0x50) = 0;
-        fgets(f.text, 0x62, DAT_005b03e8);
+        fgets(f.text, 0x62, movie_script);
         *(int *)(&DAT_005b0490 + f.i * 4) = atoi(f.text);
-        fgets(f.text, 0x62, DAT_005b03e8);
+        fgets(f.text, 0x62, movie_script);
         *(int *)(&DAT_005b0a70 + f.i * 4) = atoi(f.text);
-        fgets(f.text, 0x62, DAT_005b03e8);
+        fgets(f.text, 0x62, movie_script);
         *(int *)(&DAT_005b0a90 + f.i * 4) = atoi(f.text);
     }
 function_end:

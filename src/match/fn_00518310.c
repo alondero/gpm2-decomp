@@ -11,7 +11,7 @@ extern short focus_car;
 extern short race_view_on;
 extern short two_cars_view_on;
 
-int FUN_00518310(int car)
+int pit_board_is_wanted(int car)
 {
     if (network_mode != 0 && network_player != 0) {
         if (*(short *)&((char *)&cars[0])[car * 0x606 + 0x24] != network_player) {

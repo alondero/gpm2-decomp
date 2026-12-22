@@ -11,7 +11,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_page_background(char background);
 int draw_negotiation_strip(void);
-int FUN_00451a80(int redraw);
+int draw_engine_details(int redraw);
 
 void draw_engine_contract_page(void)
 {
@@ -68,5 +68,5 @@ void draw_engine_contract_page(void)
     LoadStringA(app_instance, this_resourcetemp2, &text_buffer, 0xff);
     text_7 = &text_buffer;
     draw_text(text_7, 200, 0x69, 0);
-    FUN_00451a80(0);
+    draw_engine_details(0);
 }

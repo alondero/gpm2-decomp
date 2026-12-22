@@ -18,7 +18,7 @@ extern int draw_text();
 extern int draw_line();
 extern int fill_area();
 extern int currency_name();
-extern int FUN_0047c3e0();
+extern int draw_3d_bar();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -105,14 +105,14 @@ void draw_sponsorship_revenue_panel(void)
             }
         }
         local_24_b = (unsigned int)(local_3c_a * local_34_b) / local_30_b;
-        FUN_0047c3e0(i * 0x17 + 0xa0, local_20_b, 0x12, -local_24_b, 8, 0xa, 0xdc, 0xca, 0xbc);
+        draw_3d_bar(i * 0x17 + 0xa0, local_20_b, 0x12, -local_24_b, 8, 0xa, 0xdc, 0xca, 0xbc);
         local_1c_a = 0;
         for (p = 0; p < 0x14; p++) {
             if (teams[player_team].goods_state[p] == 0 && teams[player_team].goods_races_left[p] - i > 0) {
                 local_1c_a += (unsigned int)teams[player_team].goods_value[p] / teams[player_team].goods_races[p];
             }
         }
-        FUN_0047c3e0(i * 0x17 + 0xa0, local_20_b - local_24_b, 0x12, -((unsigned int)(local_1c_a * local_34_b) / local_30_b), 8, 0xa, 0x64, 0xe0, 0x19);
+        draw_3d_bar(i * 0x17 + 0xa0, local_20_b - local_24_b, 0x12, -((unsigned int)(local_1c_a * local_34_b) / local_30_b), 8, 0xa, 0x64, 0xe0, 0x19);
         if (((&races_in_season)[0] + 0) <= race_index + i) {
             draw_number(race_index + i - 0xf, i * 0x17 + 0xaa, local_20_b + 3, 0);
         }

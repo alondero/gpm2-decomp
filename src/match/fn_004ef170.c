@@ -16,7 +16,7 @@ int fill_area(int x, int y, int width, int height, int colour);
 int strchr();
 int strcpy();
 
-void FUN_004ef170(void)
+void draw_copyright_text(void)
 {
     char *the_current;
     int j;

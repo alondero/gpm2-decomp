@@ -62,9 +62,9 @@ int activate_window(int window);
 int store_window(int window, unsigned int handle);
 int lower_windows_count(void);
 int stop_waiting_cursor(void);
-int FUN_005134f0(int player, int slot);
+int pit_choice_is_fixed(int player, int slot);
 int draw_pit_stops_page(void);
-int FUN_00514450(void);
+int pit_stops_page_key(void);
 int pit_stops_page_action(void);
 int remove_system_menu(void);
 int memcpy();
@@ -110,12 +110,12 @@ void show_pit_stops_page(void)
             }
         }
     }
-    open_page(draw_pit_stops_page, pit_stops_page_action, FUN_00514450);
+    open_page(draw_pit_stops_page, pit_stops_page_action, pit_stops_page_key);
     add_control(0, &DAT_0071bf2c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
     frame.label = (int)&text_buffer;
     add_control(0, frame.label, 0x113, 0x6b, 2, 100, 1, 0, 0);
-    if (FUN_005134f0(page_choice_1, page_choice_2) == 0) {
+    if (pit_choice_is_fixed(page_choice_1, page_choice_2) == 0) {
         disable_control(control_count - 1);
     }
     if (cars[page_choice_3].fuel_laps < 0) {

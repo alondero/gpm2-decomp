@@ -6,7 +6,7 @@
 
 int find_driver(unsigned int team, unsigned int seat);
 
-int FUN_004279b0(void)
+int weakest_test_driver(void)
 {
     int the_best_value;
     int the_result;

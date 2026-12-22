@@ -10,7 +10,7 @@ extern unsigned char session_type;
 extern char session_started;
 int next_running_seat_after();
 
-int FUN_005134f0(int player, int slot)
+int pit_choice_is_fixed(int player, int slot)
 {
     int other_seat;
     int mm;

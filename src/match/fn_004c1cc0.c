@@ -13,7 +13,7 @@ extern int app_instance;
 int find_engineer(int team);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004c1cc0(int team, int param_2)
+unsigned int take_engineers_work(int team, int param_2)
 {
     char *the_title;
     char *text;
@@ -27,9 +27,9 @@ unsigned int FUN_004c1cc0(int team, int param_2)
         LoadStringA(app_instance, 0x1b02, &text_buffer, 0xff);
         text = &text_buffer;
         show_message(main_window, text, the_title, 0);
-        teams[team].field_628++;
+        teams[team].engineers_refusals++;
 
-        if (teams[team].field_628 == 25) {
+        if (teams[team].engineers_refusals == 25) {
             if (0 < engineers[find_engineer(team)].morale) {
                 (engineers[find_engineer(team)].morale)--;
             }

@@ -7,7 +7,7 @@ int finish_network_transfer();
 int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
 int wait_for_other_players(void);
 
-void FUN_004793d0(void)
+void open_sponsor_zones_page(void)
 {
     unsigned int val_8;
     unsigned int unused_1;

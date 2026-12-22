@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-void FUN_0046ef20(int team, char param_2)
+void set_car_reports_shown_for(int team, char kind)
 {
-    teams[team].field_e47 = param_2;
+    teams[team].car_reports_for = kind;
 }

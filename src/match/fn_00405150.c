@@ -7,17 +7,17 @@ extern unsigned int glyph_y;
 extern unsigned int _DAT_006dfb08;
 int draw_tile(char *pictures);
 
-void FUN_00405150(int x, unsigned int y, int param_3)
+void draw_menu_separator(int x, unsigned int y, int tiles)
 {
     int i;
 
-    param_3 = param_3 - 2;
+    tiles = tiles - 2;
     _DAT_006dfb08 = 9;
     glyph_x = x;
     glyph_y = glyph_y + 0x10;
     draw_tile(&DAT_006dc7f0);
     _DAT_006dfb08 = 10;
-    for (i = 0; param_3 > (i + 0); i = i + 1) {
+    for (i = 0; tiles > (i + 0); i = i + 1) {
         glyph_x = glyph_x + 0x10;
         draw_tile(&DAT_006dc7f0);
     }

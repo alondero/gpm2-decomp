@@ -12,7 +12,7 @@ extern char DAT_006b47ae[];
 extern int part_can_fail();
 extern double sqrt();
 
-int FUN_00511300(int car)
+int race_strength(int car)
 {
     int other_team;
     int local_8;

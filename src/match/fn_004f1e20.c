@@ -22,7 +22,7 @@ unsigned int spares_price(int supplier, int races);
 int atoi();
 int sprintf();
 
-void FUN_004f1e20(int redraw)
+void draw_spares_price(int redraw)
 {
     char the_buffer[232];
     int value_2;

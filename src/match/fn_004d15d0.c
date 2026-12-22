@@ -5,7 +5,7 @@
 
 unsigned int team_has_test_car(int team);
 
-void FUN_004d15d0(int team)
+void reset_chassis_test_laps(int team)
 {
     if (team_has_test_car(team) != 0) {
         teams[team].chassis_test_laps = 0x15e;

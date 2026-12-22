@@ -7,8 +7,8 @@ extern int DAT_0054247c;
 extern int connection_window;
 extern char DAT_005424f0[];
 extern int DAT_005498a0;
-extern int DAT_005498b4;
-extern int DAT_005498c4;
+extern int dde_waiting;
+extern int dde_request;
 extern int dde_topic;
 extern int teams_topic;
 extern char computer_name[];
@@ -25,8 +25,8 @@ extern int dde_instance;
 extern char DAT_0071cb98[];
 extern int centre_window();
 extern int close_dde();
-extern int FUN_00536700();
-extern int FUN_00536b90();
+extern int list_free_teams();
+extern int list_machines();
 extern int FUN_00536cd0();
 extern int wait_for_messages();
 extern int __stdcall DdePostAdvise(int, int, int);
@@ -48,11 +48,11 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
     switch (param_2) {
     case 0x110:
         centre_window(handle, connection_window);
-        DAT_005498c4 = 3;
+        dde_request = 3;
         DAT_005498a0 = 1;
         DAT_0054ce74 = handle;
-        FUN_00536b90(handle);
-        FUN_00536700(handle);
+        list_machines(handle);
+        list_free_teams(handle);
         sprintf((int)DAT_005424f0, (int)DAT_0071cb98, (int)computer_name);
         DAT_0054247c = GetDlgItem(handle, 0x3f7);
         SetWindowTextA(DAT_0054247c, (int)DAT_005424f0);
@@ -87,7 +87,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
                 }
             }
             else {
-                DAT_005498b4 = 1;
+                dde_waiting = 1;
                 DAT_005498a0 = 0;
                 DdePostAdvise(dde_instance, dde_topic, here_we_go_topic);
                 wait_for_messages(0x7d0);
@@ -104,7 +104,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
             EndDialog(handle, 0);
             dde_dialog_result = 0;
             *(char *)DAT_0054ccb0 = 0;
-            DAT_005498b4 = 1;
+            dde_waiting = 1;
             DdePostAdvise(dde_instance, dde_topic, teams_topic);
             wait_for_messages(0xfa0);
             close_dde(0, 0, 0, 0);

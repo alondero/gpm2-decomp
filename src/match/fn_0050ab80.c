@@ -3,7 +3,7 @@
 
 extern int input_is_held;
 
-int FUN_0050ab80()
+int get_input_is_held()
 {
     return input_is_held;
 }

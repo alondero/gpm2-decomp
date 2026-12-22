@@ -6,10 +6,10 @@
 
 extern unsigned char *DAT_00638ba8;
 extern unsigned char session_type;
-int FUN_00489a20();
+int fuel_tank_laps();
 int laps_to_next_stop();
 
-void FUN_00522300(int restored)
+void set_start_fuel(int restored)
 {
     int aa;
     int car;
@@ -23,7 +23,7 @@ void FUN_00522300(int restored)
                     aa = 0;
                 } else {
                     if (cars[car].fuel_laps <= 5) {
-                        aa = FUN_00489a20(car);
+                        aa = fuel_tank_laps(car);
                     }
                 }
                 aa = laps_to_next_stop(car);

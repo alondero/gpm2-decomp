@@ -7,14 +7,14 @@ extern int DAT_006be73c;
 extern unsigned int large_buttons;
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 
-void FUN_004452f0(int param_1)
+void draw_main_button(int button)
 {
-    if (param_1 < 9) {
-        draw_shadowed_picture(param_1 * 2 + 1, (int)*(short *)(&main_button_x + param_1 * 2),
-            (int)*(short *)(&main_button_y + param_1 * 2), 0x3c, 0x2c, (&DAT_006be73c)[0]);
+    if (button < 9) {
+        draw_shadowed_picture(button * 2 + 1, (int)*(short *)(&main_button_x + button * 2),
+            (int)*(short *)(&main_button_y + button * 2), 0x3c, 0x2c, (&DAT_006be73c)[0]);
     }
     else {
-        draw_shadowed_picture((param_1 - 8) * 2 + 1, (int)*(short *)(&main_button_x + param_1 * 2),
-            (int)*(short *)(&main_button_y + param_1 * 2), 0x3c, 0x2c, (&large_buttons)[0]);
+        draw_shadowed_picture((button - 8) * 2 + 1, (int)*(short *)(&main_button_x + button * 2),
+            (int)*(short *)(&main_button_y + button * 2), 0x3c, 0x2c, (&large_buttons)[0]);
     }
 }

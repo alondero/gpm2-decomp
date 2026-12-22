@@ -2,12 +2,12 @@
 // Oracle function at virtual address 0x0047e7d0.
 
 int draw_page_background();
-int FUN_0047e770();
+int load_sponsor_buttons();
 int show_sponsors_time_page();
 
-void FUN_0047e7d0()
+void open_sponsors_time_page()
 {
-    FUN_0047e770();
+    load_sponsor_buttons();
     draw_page_background(0xd);
     show_sponsors_time_page();
 }

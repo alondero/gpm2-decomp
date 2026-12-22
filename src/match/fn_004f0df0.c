@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004f0df0(unsigned char tyre_supplier)
+int count_tyre_teams(unsigned char tyre_supplier)
 {
     int team;
     int count;

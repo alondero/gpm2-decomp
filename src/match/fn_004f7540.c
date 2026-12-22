@@ -11,12 +11,12 @@ extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 int restore_area(int x, int y, int width, int height);
-int FUN_0049d8e0(void);
-int FUN_0049daa0(void);
+int draw_times_heading(void);
+int draw_team_times(void);
 int FUN_0049de50(void);
 int draw_race_name_bar(void);
 
-void FUN_004f7540(void)
+void draw_positions_window(void)
 {
     int the_width;
     int text_3;
@@ -34,9 +34,9 @@ void FUN_004f7540(void)
         draw_text(text_4, 0x9d - the_width / 2, 0x5a, 10);
     }
     else {
-        FUN_0049d8e0();
+        draw_times_heading();
         if ((&session_type)[0] == 2) {
-            FUN_0049daa0();
+            draw_team_times();
         }
         else {
             FUN_0049de50();

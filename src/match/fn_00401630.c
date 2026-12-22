@@ -11,7 +11,7 @@ int draw_number();
 int fill_rectangle();
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-int FUN_00401630(int param_1, int param_2)
+int paint_main_window(int param_1, int param_2)
 {
     if (memory_dc != 0) {
         if (DAT_00715070 == 1) {

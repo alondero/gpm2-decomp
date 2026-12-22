@@ -10,7 +10,7 @@ extern unsigned char sponsor_zone_width;
 extern unsigned char sponsor_zone_height;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_0047a1a0(int position, unsigned int block, unsigned int buffer);
+int load_zone_picture(int position, unsigned int block, unsigned int buffer);
 
 void draw_car_sponsor(unsigned int team, int seat, int position, unsigned int sponsor, int redraw)
 {
@@ -37,7 +37,7 @@ void draw_car_sponsor(unsigned int team, int seat, int position, unsigned int sp
             x = x + 0x1ae;
             break;
         }
-        FUN_0047a1a0(position, the_sponsor, &DAT_0067dc70);
+        load_zone_picture(position, the_sponsor, &DAT_0067dc70);
         draw_picture(0, x, *(unsigned int *)(&sponsor_zone_y + position * 4),
             *(unsigned int *)(&sponsor_zone_width + position * 4),
             *(unsigned int *)(&sponsor_zone_height + position * 4), &DAT_0067dc70);

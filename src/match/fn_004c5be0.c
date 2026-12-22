@@ -10,8 +10,8 @@ extern int unused_3;
 extern char compare_unsigned[];
 extern unsigned char DAT_005ca000;
 extern char DAT_005ca0a0[];
-extern char DAT_005ca0b0[];
-extern unsigned char DAT_005caf40;
+extern char finished_track[];
+extern unsigned char finished_race;
 extern unsigned char pole_driver;
 extern int DAT_00638ba8;
 extern char car_incident[];
@@ -57,8 +57,8 @@ extern int book_payment();
 extern int time_is_faster();
 extern int send_mail();
 extern int add_news();
-extern int FUN_004e5ae0();
-extern int FUN_004e9b20();
+extern int news_count();
+extern int set_team_positions();
 extern int part_can_fail();
 extern int memset();
 extern int qsort();
@@ -75,7 +75,7 @@ extern int unused_1;
 #include "team.h"
 #include "track.h"
 
-void FUN_004c5be0(void)
+void record_race_result(void)
 {
     char local_84_d[4];
     char local_80_d[16];
@@ -108,9 +108,9 @@ void FUN_004c5be0(void)
     team_2 = 0;
     race_j = race_index;
     count_7 = 0;
-    race_index = DAT_005caf40;
+    race_index = finished_race;
     local_18_c = (char)DAT_005ca000;
-    current_track = *(struct track *)DAT_005ca0b0;
+    current_track = *(struct track *)finished_track;
     memset((int)the_buffer, 0, 0xe);
     for (driver_a = 0; driver_a < 0x4e; driver_a++) {
         drivers[driver_a].latest_position = 0xff;
@@ -306,7 +306,7 @@ void FUN_004c5be0(void)
             }
         }
     }
-    FUN_004e9b20();
+    set_team_positions();
     for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
         if (driver_2 < 0xd && teams[driver_2].control != 2) {
             if (teams[driver_2].position == 0 && (race_index == 6 || race_index == 9 || race_index == 0xe)) {
@@ -368,7 +368,7 @@ void FUN_004c5be0(void)
         }
         if (races_in_season - 1 == race_index && drivers[driver_2].position == 0 && teams[drivers[driver_2].team].control != 2 && drivers[driver_2].seat < 2) {
             (drivers[driver_2].championships)++;
-            (teams[drivers[driver_2].team].field_e46)++;
+            (teams[drivers[driver_2].team].driver_championships)++;
             if (drivers[driver_2].championships == 1) {
                 add_news(0xa, driver_2, 0);
             }
@@ -538,7 +538,7 @@ void FUN_004c5be0(void)
             }
         }
     }
-    if (FUN_004e5ae0() == 0) {
+    if (news_count() == 0) {
         add_news(0x36, 0, 0);
     }
 }

@@ -6,7 +6,7 @@ extern int app_instance;
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
-void FUN_00521d40(int param_1, int text)
+void retirement_reason(int incident, int text)
 {
     int text_e;
     int text_16;
@@ -27,7 +27,7 @@ void FUN_00521d40(int param_1, int text)
     int text_5;
     int text_7;
 
-    switch (param_1) {
+    switch (incident) {
     case 1:
         LoadStringA(app_instance, 0x2324, (int)text_buffer, 0xff);
         text_9 = (int)text_buffer;

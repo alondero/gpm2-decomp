@@ -50,7 +50,7 @@ typedef int code();
 extern unsigned char DAT_00000067;
 extern unsigned int link_window;
 extern unsigned int link_instance;
-extern unsigned char DAT_00589fd8;
+extern unsigned char players_ready;
 extern unsigned char game_folder;
 extern unsigned char DAT_007174a8;
 extern unsigned int _DAT_00589fd4;
@@ -59,16 +59,16 @@ extern char s_sending_FILE_007174e0[];
 extern char s_sending_SM_MSG_LOADED_GAME_START_007174bc[];
 int FUN_00402aa0(void);
 int show_main_page(void);
-undefined4 FUN_0044ca00();
+undefined4 waiting_players_dialog();
 int save_or_load(int mode, char *name);
-int send_file(undefined4 param_1, LPCSTR name, undefined1 param_3);
+int send_file(undefined4 target, LPCSTR name, undefined1 param_3);
 undefined4 send_packet(int type, int param_2, int target, uint flags);
 int show_waiting_notice(void);
 int no_action(void);
 int sprintf();
 
 
-void FUN_0044c8e0(void)
+void wait_for_link_players(void)
 
 {
   INT_PTR data;
@@ -76,7 +76,7 @@ void FUN_0044c8e0(void)
   char name [200];
   
   FUN_00402aa0();
-  local_d0 = (void *)FUN_0044ca00;
+  local_d0 = (void *)waiting_players_dialog;
   data = DialogBoxParamA(link_instance,(LPSTR)0x67,link_window,(void *)local_d0,0);
   if (data == 1) {
   }
@@ -86,7 +86,7 @@ void FUN_0044c8e0(void)
   if (data != 0) {
     sprintf(name,s__s_SaveGame_Net_007174ac,&game_folder);
     save_or_load(1,name);
-    DAT_00589fd8 = 0;
+    players_ready = 0;
     _DAT_00589fd4 = 1;
     no_action(s_sending_SM_MSG_LOADED_GAME_START_007174bc);
     send_packet(0x82,0,0xfc,0,&data,1);

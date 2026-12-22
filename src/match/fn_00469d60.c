@@ -9,7 +9,7 @@ int show_main_page(void);
 int show_driver_new_role_panel(void);
 int icon_bar_action(void);
 int show_swap_car_panel(void);
-int FUN_004d0100(void);
+int open_buy_parts_page(void);
 
 void seat_and_car_page_action(void)
 {
@@ -21,7 +21,7 @@ void seat_and_car_page_action(void)
         show_main_page();
         break;
     case 2:
-        FUN_004d0100();
+        open_buy_parts_page();
         break;
     case 3:
     case 4:

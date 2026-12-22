@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned char unsaved_changes;
-extern short DAT_0066d250;
+extern short test_track;
 extern short player_team;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -16,7 +16,7 @@ int next_seat_with_car();
 void free_track_pictures();
 void free_race_cars();
 void show_main_page();
-void FUN_0046ef50();
+void clear_old_car_reports();
 void show_car_report_page();
 
 #pragma pack(push, 1)
@@ -28,14 +28,14 @@ struct copy_record {
 extern struct copy_record DAT_0066d110;
 extern struct copy_record DAT_006ac440;
 
-void FUN_00518d50(int param_1, int param_2)
+void start_test_session(int param_1, int kind)
 {
     int pp;
 
     pp = 0;
     if (param_1 != 0) {
         unsaved_changes = 1;
-        DAT_0066d250 = param_2;
+        test_track = kind;
         allocate_race();
         pick_test_teams();
         start_session(2);
@@ -52,7 +52,7 @@ void FUN_00518d50(int param_1, int param_2)
         teams[player_team].training_area = 0;
         teams[player_team].test_laps = 3;
         teams[player_team].tests_today++;
-        FUN_0046ef50(player_team, param_2);
+        clear_old_car_reports(player_team, kind);
         page_context = 7;
         show_car_report_page(4);
     } else {

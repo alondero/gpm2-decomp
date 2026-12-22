@@ -7,7 +7,7 @@ extern unsigned int framebuffer;
 extern int saved_screen;
 extern int framebuffer;
 
-void FUN_0046ecc0(int x, int row, int width, int height)
+void copy_to_saved_screen(int x, int row, int width, int height)
 {
     int screen;
     int the_saved;

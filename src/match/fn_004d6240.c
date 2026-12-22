@@ -7,7 +7,7 @@ extern int tag_player_it;
 void send_packet();
 int memcpy();
 
-void FUN_004d6240()
+void send_tag_players()
 {
     char data[64];
 

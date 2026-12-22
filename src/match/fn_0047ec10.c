@@ -23,7 +23,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_page_background(char background);
 unsigned int sponsor_is_available(int team, unsigned int sponsor);
 int draw_merchandising_time(int redraw);
-int FUN_0047f1a0(int redraw);
+int draw_sponsors_free_time(int redraw);
 int draw_sponsor_time(int row, int redraw);
 unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int x, unsigned int y);
 
@@ -51,7 +51,7 @@ void draw_sponsors_time_page(void)
     i = page_choice_1;
     draw_page_background(0xd);
     draw_merchandising_time(0);
-    FUN_0047f1a0(0);
+    draw_sponsors_free_time(0);
     y = 0x87;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1f41, &text_buffer, 0xff);

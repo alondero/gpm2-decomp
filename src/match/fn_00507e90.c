@@ -4,7 +4,7 @@
 extern int notice_window;
 extern int DAT_0055d5c8;
 extern int DAT_0055d5d0;
-extern int (*DAT_0055d69c)(int);
+extern int (*notice_answer)(int);
 void set_cursor();
 void stop_notice_timer();
 int release_input();
@@ -17,8 +17,8 @@ void close_notice()
         notice_window = 0;
         stop_notice_timer();
         set_cursor(0x7f00);
-        if (DAT_0055d69c != 0) {
-            DAT_0055d69c(DAT_0055d5c8 == 0);
+        if (notice_answer != 0) {
+            notice_answer(DAT_0055d5c8 == 0);
         }
         if (DAT_0055d5d0 != 0) {
             release_input();

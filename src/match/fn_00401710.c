@@ -5,11 +5,11 @@
 
 extern char no_key_action[];
 extern char draw_car_setup_page[];
-extern char DAT_004d62f0[];
+extern char draw_tag_page[];
 extern int DAT_0053e000;
 extern int chat_window;
 extern int network_mode;
-extern int DAT_005b03ec;
+extern int movie_loops;
 extern int current_music;
 extern char music_is_paused;
 extern char commentary_text[];
@@ -40,41 +40,41 @@ extern int current_window;
 extern int DAT_0071b950;
 extern int DAT_0071b954;
 extern int DAT_0071b96c;
-extern int FUN_00402590();
-extern int __stdcall FUN_00402730(int, int, int, int);
-extern int FUN_00402a10();
+extern int menu_key_pressed();
+extern int __stdcall movie_window_message(int, int, int, int);
+extern int quit_game();
 extern int run_timer();
-extern int FUN_00406ec0();
-extern int FUN_00407030();
-extern int FUN_004070e0();
-extern int FUN_004072a0();
-extern int FUN_00407300();
-extern int FUN_004080c0();
-extern int FUN_004081c0();
+extern int panel_mouse_down();
+extern int panel_mouse_up();
+extern int panel_mouse_move();
+extern int panel_key_up();
+extern int panel_key_down();
+extern int lock_buffers();
+extern int unlock_buffers();
 extern int use_palette();
 extern int advance_game();
 extern int close_menu();
-extern int FUN_0040ad20();
+extern int menu_mouse_move();
 extern int clear_screen();
 extern int load_saved_game();
 extern int ask_to_leave_race();
 extern int load_backdrop();
 extern int save_screen();
 extern int show_message();
-extern int FUN_0044dee0();
+extern int switch_system_colours();
 extern int show_page_busy();
-extern int FUN_0044f520();
-extern int FUN_0044f6e0();
-extern int FUN_0044f7b0();
-extern int FUN_0044fa20();
-extern int FUN_0044fa80();
+extern int page_mouse_down();
+extern int page_mouse_up();
+extern int page_mouse_move();
+extern int page_key_up();
+extern int page_key_down();
 extern int text_field_key();
 extern int place_text_cursor();
 extern int save_or_load();
 extern int play_speech();
 extern int pause_music();
 extern int resume_music();
-extern int FUN_004b3a50();
+extern int sound_finished();
 extern int pause_for_sound();
 extern int draw_text_file();
 extern int play_movie();
@@ -85,11 +85,11 @@ extern int restore_window();
 extern int centre_window();
 extern int show_message_window();
 extern int create_chat_window();
-extern int FUN_005051e0();
+extern int chat_window_is_open();
 extern int send_file();
 extern int poll_serial_link();
 extern int release_input();
-extern int FUN_0050ab80();
+extern int get_input_is_held();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall BringWindowToTop(int);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
@@ -111,7 +111,7 @@ extern int strchr();
 extern int strcpy();
 extern int strlen();
 
-int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
+int __stdcall main_window_message(int handle, int message, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {
@@ -140,31 +140,31 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
     } _f;
 #pragma pack(pop)
 
-    if (movie != 0 && DAT_005b03ec == 0) {
-        return FUN_00402730(handle, param_2, wparam, lparam);
+    if (movie != 0 && movie_loops == 0) {
+        return movie_window_message(handle, message, wparam, lparam);
     }
-    switch (param_2 & 0xffff) {
+    switch (message & 0xffff) {
     case 0x200:
         if ((handle + 0) == window_handle) {
             mouse_x = lparam & 0xffff;
             mouse_y = (unsigned int)lparam >> 0x10 & 0xffff;
             if (ui_mode == 0xa) {
-                FUN_004070e0();
+                panel_mouse_move();
             }
             else {
                 if (ui_mode == 0xb) {
-                    FUN_0044f7b0();
+                    page_mouse_move();
                 }
                 else {
                     if (ui_mode == 2) {
-                        FUN_0040ad20();
+                        menu_mouse_move();
                     }
                 }
             }
         }
         return 0;
     case 0x204:
-        if (FUN_0050ab80() != 0) {
+        if (get_input_is_held() != 0) {
             return 0;
         }
         mouse_x = lparam & 0xffff;
@@ -194,7 +194,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         else {
             if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".pcx") == 0) {
                 load_backdrop((int)_f.name, 0);
-                if (page_draw == (int)DAT_004d62f0) {
+                if (page_draw == (int)draw_tag_page) {
                     save_screen();
                     send_file(0xfe, (int)_f.name, 0xfd);
                 }
@@ -247,7 +247,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         }
         break;
     case 0x202:
-        if (FUN_0050ab80() != 0) {
+        if (get_input_is_held() != 0) {
             return 0;
         }
         mouse_x = lparam & 0xffff;
@@ -257,17 +257,17 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
             advance_game(0xd);
             break;
         case 0xb:
-            FUN_0044f6e0();
+            page_mouse_up();
             break;
         case 0xa:
-            FUN_00407030();
+            panel_mouse_up();
             break;
         }
         return 0;
     case 0x201:
         mouse_x = lparam & 0xffff;
         mouse_y = (unsigned int)lparam >> 0x10 & 0xffff;
-        if (FUN_0050ab80() != 0) {
+        if (get_input_is_held() != 0) {
             return 0;
         }
         switch (ui_mode) {
@@ -278,30 +278,30 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
             place_text_cursor();
             break;
         case 0xb:
-            FUN_0044f520();
+            page_mouse_down();
             break;
         case 0xa:
-            FUN_00406ec0();
+            panel_mouse_down();
             break;
         }
         return 0;
     case 0x102:
         return 0;
     case 0x101:
-        if (FUN_0050ab80() != 0) {
+        if (get_input_is_held() != 0) {
             return 0;
         }
         switch (ui_mode) {
         case 0xa:
-            FUN_004072a0();
+            panel_key_up();
             break;
         case 0xb:
-            FUN_0044fa20();
+            page_key_up();
             break;
         }
         return 0;
     case 0x100:
-        if (FUN_0050ab80() != 0) {
+        if (get_input_is_held() != 0) {
             return 0;
         }
         switch (ui_mode) {
@@ -316,15 +316,15 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
             break;
         case 0xb:
             pressed_key = wparam;
-            FUN_0044fa80();
+            page_key_down();
             break;
         case 0xa:
             pressed_key = wparam;
-            FUN_00407300();
+            panel_key_down();
             break;
         }
         if (network_mode != 0 && DAT_0071b954 != 0 && (DAT_0071b950 + 0) == wparam) {
-            if (FUN_005051e0() == 0) {
+            if (chat_window_is_open() == 0) {
                 create_chat_window();
             }
             if (DAT_0071b96c != 0) {
@@ -353,7 +353,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         if (wparam == 1) {
             sound_is_playing = 0;
         }
-        FUN_004b3a50(lparam & 0xffff);
+        sound_finished(lparam & 0xffff);
         break;
     case 0x113:
         run_timer(wparam);
@@ -381,7 +381,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         }
         break;
     case 0x112:
-        if (FUN_00402590(lparam, wparam) != 0) {
+        if (menu_key_pressed(lparam, wparam) != 0) {
             break;
         }
         else {
@@ -400,16 +400,16 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
                 pause_music();
                 sound_is_playing = 1;
             }
-            FUN_004081c0();
+            unlock_buffers();
         }
         else {
             if (DAT_00715004 == 0) {
                 show_windows();
             }
-            FUN_004080c0();
+            lock_buffers();
             SetFocus(main_window);
             if (DAT_00715054 == 0) {
-                FUN_0044dee0(DAT_0053e000);
+                switch_system_colours(DAT_0053e000);
                 if (palette != 0) {
                     _f.dc = GetDC(handle);
                     use_palette(_f.dc, palette, 0);
@@ -432,7 +432,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         }
         return 0;
     case 2:
-        FUN_00402a10();
+        quit_game();
         release_input();
         return 0;
     case 0x10:
@@ -483,5 +483,5 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
     case 0x85:
         ;
     }
-    return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);
+    return DefWindowProcA(handle, message & 0xffff, wparam, lparam);
 }

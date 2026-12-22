@@ -13,7 +13,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_cash(int team);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00407bb0(unsigned int team, int param_2)
+void draw_next_race_bar(unsigned int team, int flags)
 {
     int saved_2;
     int the_width;
@@ -32,7 +32,7 @@ void FUN_00407bb0(unsigned int team, int param_2)
         draw_text(current_track.name, the_width + 4, 4, 7);
         draw_cash(team);
         text_colour = (char)saved_2;
-        if ((param_2 & 4) == 0) {
+        if ((flags & 4) == 0) {
             show_area(box_x_2, 4, 0x8c, 0x14);
         }
     }

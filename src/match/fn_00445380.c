@@ -4,7 +4,7 @@
 extern unsigned char main_button_x;
 extern unsigned char main_button_y;
 
-void FUN_00445380(int param_1)
+void place_main_buttons(int param_1)
 {
     int i;
     unsigned short local_1[110];

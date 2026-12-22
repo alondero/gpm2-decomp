@@ -7,7 +7,7 @@ void no_action();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 __declspec(dllimport) int __stdcall TerminateThread(int, int);
 
-void FUN_00538a00()
+void stop_link_poll_timer()
 {
     KillTimer(link_window, 0x11);
     no_action("timer kill!");

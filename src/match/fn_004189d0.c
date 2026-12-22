@@ -4,8 +4,8 @@
 #include "control.h"
 #include "driver.h"
 
-extern char DAT_00418f70[];
-extern char DAT_00419000[];
+extern char draw_termination_panel[];
+extern char termination_panel_action[];
 extern short page_context;
 extern char page_text[];
 extern int DAT_0069c920;
@@ -31,11 +31,11 @@ extern int advance_game();
 extern int load_team_drivers_page();
 extern int contract_value();
 extern int show_choose_seat_panel();
-extern int FUN_00419450();
-extern int FUN_00419950();
+extern int move_driver_to_team();
+extern int driver_reply();
 extern int show_illegal_car_letter_page();
-extern int FUN_00426fe0();
-extern int FUN_004281c0();
+extern int draw_driver_letter();
+extern int agree_contract();
 extern int show_message();
 extern int draw_control();
 extern int next_page_text_field();
@@ -86,14 +86,14 @@ void driver_offer_page_action(void)
     if (active_control > 5) {
         switch (the_control_value) {
         case 1:
-            letter_number_6 = FUN_00419950(player_team, page_choice_1, atol((int)(page_text + 0x32)), atoi((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), page_choice_3);
+            letter_number_6 = driver_reply(player_team, page_choice_1, atol((int)(page_text + 0x32)), atoi((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), page_choice_3);
             if (letter_number_6 != 0) {
-                FUN_00426fe0(letter_number_6, atol((int)(page_text + 0x32)), atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)));
+                draw_driver_letter(letter_number_6, atol((int)(page_text + 0x32)), atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)));
                 if (letter_number_6 == 0x47) {
                     letter_staff_kind = 8;
                     letter_subject = page_choice_1;
                     show_illegal_car_letter_page(letter_number_6);
-                    FUN_00419450(player_team, page_choice_1, page_choice_3);
+                    move_driver_to_team(player_team, page_choice_1, page_choice_3);
                 }
                 else {
                     if (letter_number_6 == 0x48 && drivers[page_choice_1].team != player_team) {
@@ -105,12 +105,12 @@ void driver_offer_page_action(void)
             }
             else {
                 DAT_006b7418 = 0;
-                FUN_004281c0();
+                agree_contract();
             }
             return;
         case 3:
             DAT_006b7418 = 1;
-            FUN_004281c0();
+            agree_contract();
             return;
         case 2:
             if (page_choice_2 == 1 && drivers[page_choice_1].contract_races_left == 0 && drivers[page_choice_1].team == player_team) {
@@ -125,7 +125,7 @@ void driver_offer_page_action(void)
             DAT_0069c920 = driver_name(page_choice_1);
             LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
             title_7 = (int)text_buffer;
-            open_panel(title_7, 0x140, 0x100, 0, (int)DAT_00418f70, (int)DAT_00419000);
+            open_panel(title_7, 0x140, 0x100, 0, (int)draw_termination_panel, (int)termination_panel_action);
             LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
             label = (int)text_buffer;
             add_panel_control(0, label, 0, 0, 2, 0x79, 1, 0, 0x5000);

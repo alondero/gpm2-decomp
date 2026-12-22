@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x004f8950.
 
 int push_window();
-int FUN_004f8970();
+int lower_message_box_count();
 
-void FUN_004f8950()
+void end_message_box()
 {
-    FUN_004f8970();
+    lower_message_box_count();
     push_window(0);
 }

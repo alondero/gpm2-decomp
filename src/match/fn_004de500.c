@@ -8,7 +8,7 @@
 extern int unused_0;
 extern unsigned char mail_count;
 
-int FUN_004de500(int team, int kind)
+int count_mail_of_kind(int team, int kind)
 {
     int message;
     int this_count;

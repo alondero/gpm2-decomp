@@ -5,7 +5,7 @@ extern int DAT_0054cb04;
 __declspec(dllimport) int __stdcall FindWindowA(char *, int);
 __declspec(dllimport) unsigned int __stdcall WinExec(char *, unsigned int);
 
-int FUN_005351e0()
+int start_net_dde()
 {
     unsigned int pp;
 

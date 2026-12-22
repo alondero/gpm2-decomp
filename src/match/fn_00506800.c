@@ -12,7 +12,7 @@ struct player_record {
 
 extern struct player_record link_players[];
 
-int FUN_00506800(int param_1)
+int remove_link_player(int param_1)
 {
     int i;
 

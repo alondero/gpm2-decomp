@@ -10,9 +10,9 @@ extern unsigned short player_team;
 extern unsigned int main_window;
 extern unsigned char DAT_0071a7c8;
 extern char s_NO_SPACE_IN_COMBO_BOX_0071a7cc[];
-int FUN_004d6120(int param_1);
+int run_cheat(int cheat);
 
-unsigned int __stdcall FUN_004d5f30(HWND handle, unsigned int param_2, unsigned int param_3, int param_4)
+unsigned int __stdcall cheating_dialog(HWND handle, unsigned int param_2, unsigned int param_3, int param_4)
 {
     WPARAM local_c;
     HWND the_pHVar1;
@@ -40,7 +40,7 @@ unsigned int __stdcall FUN_004d5f30(HWND handle, unsigned int param_2, unsigned 
             the_pHVar1 = GetDlgItem(handle, 0x3ff);
             player_team = (unsigned short)SendMessageA(the_pHVar1, 0x147, 0, 0);
             the_pHVar1 = GetDlgItem(handle, 0x3ee);
-            FUN_004d6120(SendMessageA(the_pHVar1, 0x188, 0, 0));
+            run_cheat(SendMessageA(the_pHVar1, 0x188, 0, 0));
         case 2:
             EndDialog(handle, 0);
             return 1;

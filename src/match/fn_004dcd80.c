@@ -17,7 +17,7 @@ extern int draw_coloured_panel_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004dcd80(int team)
+void draw_security_mail(int team)
 {
     int format_2;
     int text_7;

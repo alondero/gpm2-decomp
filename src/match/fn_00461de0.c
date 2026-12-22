@@ -12,7 +12,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_00461de0(int redraw)
+void draw_engineers_split(int redraw)
 {
     char this_text[12];
     int this_percent;

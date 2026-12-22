@@ -5,7 +5,7 @@ extern int DAT_00541ea0;
 extern char DAT_0055d5c0[];
 extern int notice_window;
 extern int DAT_0055d5c8;
-extern int DAT_0055d5cc;
+extern int notice_kind;
 extern int DAT_0055dc00;
 extern char text_buffer[];
 extern int main_window;
@@ -25,7 +25,7 @@ __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _lopen(int, int);
 extern int strlen();
 
-int __stdcall FUN_00507650(int handle, int param_2, int param_3, int param_4)
+int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
 {
     char paint_7[64];
     int text_3;
@@ -68,7 +68,7 @@ int __stdcall FUN_00507650(int handle, int param_2, int param_3, int param_4)
             break;
         }
         file_2 = _lopen("c:\\gpm2\\clear.bat", 0);
-        if (file_2 == -1 && DAT_0055d5cc == 1) {
+        if (file_2 == -1 && notice_kind == 1) {
             ShowWindow(GetDlgItem(handle, 2), 0);
         }
         _lclose(file_2);

@@ -4,7 +4,7 @@
 extern int mouse_x;
 extern int mouse_y;
 
-char FUN_004036a0(int param_1, int param_2)
+char mouse_is_in_tile(int param_1, int param_2)
 {
     if (param_1 > (mouse_x + 0)) {
         return 0;

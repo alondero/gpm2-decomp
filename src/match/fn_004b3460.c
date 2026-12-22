@@ -18,7 +18,7 @@ extern char s_MINIMAL_0071941c[];
 extern char s_mix_wav_007193e8[];
 int strcmp();
 
-char FUN_004b3460(void)
+char load_mixer(void)
 {
     char this_profile[50];
     int the_filename;

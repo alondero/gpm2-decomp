@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x005092d0.
 
 extern unsigned char has_baton;
-extern int DAT_0057b3cc;
+extern int ticks_without_baton;
 extern unsigned char DAT_0066d254;
-char FUN_00508490(char);
+char try_to_send(char);
 void log_network_text();
 
-char FUN_005092d0(char kind)
+char send_with_baton(char kind)
 {
     char result;
     result = 0;
-    result = FUN_00508490(kind);
+    result = try_to_send(kind);
     switch (kind) {
     case 1:
     case 7:
@@ -19,7 +19,7 @@ char FUN_005092d0(char kind)
             log_network_text("Baton = NO");
             has_baton = 0;
             DAT_0066d254 = 0;
-            DAT_0057b3cc = 0;
+            ticks_without_baton = 0;
         } else {
             log_network_text("Baton Failed");
         }

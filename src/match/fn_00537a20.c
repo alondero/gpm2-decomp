@@ -5,7 +5,7 @@ extern char DAT_0054ccb0[];
 extern char short_team_names[];
 int strcmp();
 
-int FUN_00537a20()
+int first_free_team()
 {
     int i;
     int j;

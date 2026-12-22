@@ -19,7 +19,7 @@ extern char DAT_00717d80;
 int draw_panel_text();
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
-int FUN_00472930(void);
+int draw_insurance_costs(void);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
@@ -87,5 +87,5 @@ void draw_insurance_page(void)
         draw_money(&DAT_00717d80, *(unsigned int *)(&DAT_0069ec14 + (player_team * 0xe78 + 0) + the_loop * 4),
             0x16a, the_position, 0);
     }
-    FUN_00472930();
+    draw_insurance_costs();
 }

@@ -5,13 +5,13 @@ extern int restart_sound;
 extern int current_music;
 extern unsigned short game_options;
 extern int main_window;
-void FUN_004b3770();
+void play_with_mci();
 
-void FUN_004b39b0()
+void play_no_music()
 {
     restart_sound = 0;
     current_music = 0;
     if ((game_options & 1) != 0) {
-        FUN_004b3770(0, main_window, "none");
+        play_with_mci(0, main_window, "none");
     }
 }
